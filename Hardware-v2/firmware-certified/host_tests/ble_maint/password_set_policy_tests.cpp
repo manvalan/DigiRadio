@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9BEC-FEAF-E632-2551
+// uses-cert: stamp-file GOLD 5655-A306-434C-354A
 /// @file
 /// Host tests of the password set policy: who may set or change the password.
 
@@ -63,13 +63,14 @@ private:
 };
 
 /// A stored record of the maximal verifier length.
-// uses-cert: stamp GOLD 779D-6CF5-408E-1749
+// uses-cert: stamp GOLD 455C-4CB1-F863-22FB
 PasswordRecord storedRecord()
 {
     const std::array<std::uint8_t, ble_maint::kSrpSaltBytes> salt{};
     const std::vector<std::uint8_t> verifier(
         ble_maint::kSrpVerifierMaxBytes, ble_maint_test::kVerifierFill);
-    const ble_maint::PasswordHash hash{};
+    const ble_maint::PasswordHash hash{{}, {},
+                                 ble_maint::kDefaultPbkdf2Iterations};
     return PasswordRecord::make(salt, verifier, hash).value();
 }
 

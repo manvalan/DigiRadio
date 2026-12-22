@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 99B7-47F5-1D8A-A6C5
+// uses-cert: stamp-file GOLD F182-3F4D-FBBE-EBC9
 /// @file
 /// Limits of the health sections and the names they cannot take.
 #pragma once
@@ -48,9 +48,8 @@ constexpr std::size_t kMaxHealthBodyBytes =
     kMaxHealthSections *
         (kMaxHealthSectionBytes + kMaxHealthMemberOverheadBytes);
 
-/// Names no section can take: the members the card already has, then the
-/// names held for sections still to come. The change that brings one of
-/// those sections takes its name out.
+/// Names no section can take: the members the card already has. "radio"
+/// and "bt" are free: their chapters register them as sections.
 constexpr auto kReservedHealthNames = std::to_array<std::string_view>({
     kJsonFirmwareField,
     kJsonSlotField,
@@ -76,7 +75,6 @@ constexpr auto kReservedHealthNames = std::to_array<std::string_view>({
     kJsonSerialField,
     kJsonEui64Field,
     kJsonChipsField,
-    kJsonBtField,
 });
 
 }  // namespace boot

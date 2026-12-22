@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2CC7-5E85-AC13-40D2
+// uses-cert: stamp-file GOLD 4FF0-B9B9-FC10-885F
 /// @file
 /// Host tests of the command dispatcher.
 
@@ -137,14 +137,15 @@ TEST(CommandDispatcher, AnotherCommandIsABadArgumentWithNoCall)
     EXPECT_EQ(control.ons + control.offs + control.reads, 0);
 }
 
-// uses-cert: stamp GOLD 058F-3FE3-21DD-BCD5
+// uses-cert: stamp GOLD B7C2-D037-8253-0038
 TEST(CommandDispatcher, OnlyAnalogOnPowersTheRealDomain)
 {
     platform_test::FakePowerDomain domain;
     const power_test::FakeAnalogPreference preference;
+    power::BootPresetLatch preset;
     power::AnalogControl control{
         domain.gate, power::ChargeSafety::fromBoot(power::StartupReport{}),
-        preference};
+        {preference, preset}};
     const CommandDispatcher dispatcher;
 
     ASSERT_TRUE(dispatcher.handleAnalog(

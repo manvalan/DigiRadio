@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6554-4758-8358-F8B6
+// uses-cert: stamp-file GOLD C18F-5B5B-33E4-12FF
 /// @file
 /// Syntax tokens, member names and value names of the JSON the device sends.
 #pragma once
@@ -257,9 +257,6 @@ constexpr char kJsonScanFailed[] = "scan_failed";
 /// Name of a refused move to another node.
 constexpr char kJsonRoamFailed[] = "roam_failed";
 
-/// Name kept for the member of the Bluetooth health section.
-constexpr char kJsonBtField[] = "bt";
-
 /// Name of the member with the state of the maintenance BLE.
 constexpr char kJsonBleField[] = "ble";
 
@@ -272,6 +269,21 @@ constexpr char kJsonBleTransportFailed[] = "transport_failed";
 constexpr char kJsonBleRunning[] = "running";
 constexpr char kJsonBleLocked[] = "locked";
 constexpr char kJsonBleStopped[] = "stopped";
+
+/// Name of the member with the state of the Bluetooth module.
+constexpr char kJsonBtField[] = "bt";
+
+/// Names of the states of the Bluetooth module, in the order of BtStatus.
+constexpr char kJsonBtNotStarted[] = "not_started";
+constexpr char kJsonBtAnalogOff[] = "analog_off";
+constexpr char kJsonBtResetting[] = "resetting";
+constexpr char kJsonBtWaitingModule[] = "waiting";
+constexpr char kJsonBtConfiguring[] = "configuring";
+constexpr char kJsonBtReady[] = "ready";
+constexpr char kJsonBtNoAnswer[] = "no_answer";
+constexpr char kJsonBtSettingsNotPersisted[] = "settings_not_persisted";
+constexpr char kJsonBtSettingsRefused[] = "settings_refused";
+constexpr char kJsonBtStopped[] = "stopped";
 
 /// Digits of an address, in lower case.
 constexpr char kJsonHexDigits[] = "0123456789abcdef";

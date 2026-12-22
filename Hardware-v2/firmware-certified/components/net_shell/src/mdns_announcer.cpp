@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F734-4F06-DFE9-6A1C
+// uses-cert: stamp-file GOLD 38FA-2DDB-1D90-ADCB
 /// @file
 /// Name of the radio and the steps of its announcement.
 
@@ -61,11 +61,11 @@ std::expected<void, MdnsError> MdnsAnnouncer::applyHostname()
     return {};
 }
 
-// uses-cert: stamp GOLD B675-0C00-02CC-FAE7
+// uses-cert: stamp GOLD 0E47-E4D2-1D63-3BA0
 std::expected<void, MdnsError> MdnsAnnouncer::publishService()
 {
     const MdnsService service{hostname_.c_str(), kServiceType, kServiceProto,
-                              boot::kHttpPort};
+                              boot::kHttpPort.value().value()};
     if (!api_.addService(service)) {
         return std::unexpected(MdnsError::ServiceFailed);
     }

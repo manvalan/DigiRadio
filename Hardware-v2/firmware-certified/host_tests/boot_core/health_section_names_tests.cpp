@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ED42-4970-7809-E6F4
+// uses-cert: stamp-file GOLD CD04-02DC-64A5-2BC7
 /// @file
 /// Host tests of the names no health section can take.
 
@@ -58,12 +58,10 @@ TEST(HealthSectionNamesTest, RefusesEveryReservedName)
     }
 }
 
-/// The name of the section still to come and of the Wi-Fi state. "radio"
-/// is free: the radio chapter registers it as a section.
-// uses-cert: stamp GOLD F2E0-9DBD-B0E2-CD63
-TEST(HealthSectionNamesTest, RefusesBtAndWifiState)
+/// The Wi-Fi state is a member of the card, so no section can take it.
+// uses-cert: stamp GOLD 23C8-95DF-4091-C638
+TEST(HealthSectionNamesTest, RefusesTheWifiState)
 {
-    expectRefused(boot::kJsonBtField);
     expectRefused(boot::kJsonWifiStateField);
 }
 
