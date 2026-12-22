@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ED7D-5646-26D1-86B4
+// uses-cert: stamp-file GOLD 0B43-11EC-4620-FE0E
 /// @file
 /// Values of the crystal calibration tests.
 #pragma once
@@ -38,5 +38,8 @@ constexpr std::uint8_t kFutureVersion = 2;
 /// One past the largest trim and bias.
 constexpr std::uint8_t kBiasPastRange = 128;
 constexpr std::uint8_t kTrimPastRange = 64;
+
+/// Turns of the concurrent test.
+constexpr int kChurnTurns = 2000;
 
 }  // namespace radio_test

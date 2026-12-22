@@ -816,6 +816,8 @@ add_test(NAME bt_at_line_tests COMMAND bt_at_line_tests)
 add_library(radio_core
   ../components/radio_core/src/si_command.cpp
   ../components/radio_core/src/xtal_record.cpp
+  ../components/radio_core/src/crystal_resolver.cpp
+  ../components/radio_core/src/crystal_settings.cpp
   ../components/radio_core/src/si_reply.cpp
   ../components/radio_core/src/dab_channel.cpp
   ../components/radio_core/src/command_bytes.cpp
@@ -1722,3 +1724,8 @@ endforeach()
 add_executable(xtal_record_tests radio_core/xtal_record_tests.cpp)
 target_link_libraries(xtal_record_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME xtal_record_tests COMMAND xtal_record_tests)
+add_executable(crystal_resolver_tests
+  radio_core/crystal_resolver_tests.cpp)
+target_link_libraries(crystal_resolver_tests
+  PRIVATE radio_core GTest::gtest_main)
+add_test(NAME crystal_resolver_tests COMMAND crystal_resolver_tests)
