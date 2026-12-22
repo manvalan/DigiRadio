@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9A1E-AC4F-2F7E-7F14
+// uses-cert: stamp-file GOLD 2D01-462A-A569-1659
 /// @file
 /// Tests of the deferred restart: the caller returns before the board
 /// reboots, the reboot runs once in its own task, and a task that cannot
@@ -122,6 +122,15 @@ TEST_F(DeferredRestartTest, BootControlReturnsBeforeTheBoardRestarts)
     runStartedTask();
     ASSERT_EQ(chip_.delays().size(), 1U);
     EXPECT_EQ(chip_.delays().front(), boot::kRestartDelayMs);
+}
+
+// uses-cert: stamp GOLD F6BC-6500-50B6-9A34
+TEST_F(DeferredRestartTest, BootControlReportsThePendingRestart)
+{
+    boot_shell::IdfBootControl control{ota_, restart_};
+    EXPECT_EQ(control.restartState(), RestartState::Idle);
+    control.restart();
+    EXPECT_EQ(control.restartState(), RestartState::Scheduled);
 }
 
 }  // namespace

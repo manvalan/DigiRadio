@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2954-868B-C164-E4D1
+// uses-cert: stamp-file GOLD AC26-CAA6-C66C-CCFF
 /// @file
 /// Endpoint that receives a firmware image and boots it from the other slot.
 #pragma once
@@ -22,7 +22,7 @@ namespace boot {
 /// neither running nor safe. The write is checked twice, once when the slot
 /// is chosen and once right before the first byte, so a changed table can
 /// never send bytes into the safe image.
-// uses-cert: stamp GOLD 03DB-C317-AA32-6F6B
+// uses-cert: stamp GOLD 6FC2-CD9E-7B52-55A3
 class OtaEndpoint {
 public:
     /// Binds the endpoint to the slot table, the sink and the boot control.
@@ -30,6 +30,8 @@ public:
                 IBootControl& control) noexcept;
 
     /// Stores the body as the new image and boots it; answers the request.
+    /// With a restart pending the answer is a conflict and nothing is
+    /// written: the slot just activated must stay as it is.
     [[nodiscard]] HttpResponse upload(IBodyReader& body);
 
 private:

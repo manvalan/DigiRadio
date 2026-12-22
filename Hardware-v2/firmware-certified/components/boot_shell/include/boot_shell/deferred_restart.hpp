@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B6E6-D0EB-4F7E-04B5
+// uses-cert: stamp-file GOLD 6935-D2F8-6C54-FB9A
 /// @file
 /// Restart that is only programmed by the caller and runs in its own task.
 #pragma once
@@ -11,22 +11,15 @@
 
 namespace boot_shell {
 
-/// What has been done about a restart.
-enum class RestartState : std::uint8_t {
-    /// Nobody has asked for a restart.
-    Idle,
-    /// The restart task has been asked for and the caller went on.
-    Scheduled,
-    /// The restart task could not start: the restart ran in the caller.
-    Immediate,
-};
+/// The states are those the boot path knows.
+using RestartState = boot::RestartState;
 
 /// Programs the restart of the blocking seam in a task of its own, so that
 /// the caller returns and can send its reply. A dedicated task, not an
 /// esp_timer callback: the restart runs shutdown handlers that may block,
 /// which a timer callback must not do.
-// uses-cert: stamp GOLD 03FD-6B6B-4CDF-BAB6
-class DeferredRestart final : public IEspRestartApi {
+// uses-cert: stamp GOLD 729D-25C8-733E-3441
+class DeferredRestart final : public IEspDeferredRestart {
 public:
     /// Works through the task seam and the blocking restart seam, which must
     /// outlive this object, as must this object the task it starts.
@@ -39,7 +32,7 @@ public:
     void restartAfter(std::uint32_t delayMs) override;
 
     /// What has been done about a restart so far.
-    [[nodiscard]] RestartState state() const noexcept;
+    [[nodiscard]] RestartState state() const noexcept override;
 
 private:
     static void entry(void* context);

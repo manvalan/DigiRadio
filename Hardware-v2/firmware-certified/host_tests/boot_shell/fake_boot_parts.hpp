@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 21AD-5160-6287-9B95
+// uses-cert: stamp-file GOLD 6600-C24E-C161-BCAB
 /// @file
 /// Fake endpoint and fake boot control of the boot-shell tests. The endpoint
 /// answers a fixed status and body; the boot control counts every command it
@@ -60,7 +60,7 @@ public:
 };
 
 /// Boot control that counts every command it receives.
-// uses-cert: stamp GOLD 600D-F1A7-D623-C36B
+// uses-cert: stamp GOLD F9A2-2ADD-67D1-ABEE
 class FakeBootControl final : public boot::IBootControl {
 public:
     /// Number of selectSlot calls.
@@ -106,6 +106,14 @@ public:
     /// Counts the restart.
     // uses-cert: stamp GOLD A251-50C7-B591-F2F2
     void restart() override { ++restarts; }
+
+    /// Scheduled once a restart has been counted.
+    // uses-cert: stamp GOLD A7BF-9E45-573E-D71C
+    [[nodiscard]] boot::RestartState restartState() const noexcept override
+    {
+        return restarts == 0 ? boot::RestartState::Idle
+                             : boot::RestartState::Scheduled;
+    }
 };
 
 }  // namespace boot_shell_test

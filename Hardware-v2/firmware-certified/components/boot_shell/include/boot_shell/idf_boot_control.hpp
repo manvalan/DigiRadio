@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B1BE-59C7-C613-4420
+// uses-cert: stamp-file GOLD 3944-8807-1179-181B
 /// @file
 /// Selection and confirmation of the booted image, through the OTA seam.
 #pragma once
@@ -14,12 +14,12 @@ namespace boot_shell {
 
 /// Decides nothing: it forwards the commands of the boot core to the OTA
 /// seam. Only confirmRunning() marks the running image valid.
-// uses-cert: stamp GOLD E01A-36FE-7004-3FDF
+// uses-cert: stamp GOLD 7202-386D-2FF2-9E29
 class IdfBootControl final : public boot::IBootControl {
 public:
     /// Works through the OTA and restart seams, which must outlive the
     /// control.
-    IdfBootControl(IEspOtaApi& ota, IEspRestartApi& restart) noexcept;
+    IdfBootControl(IEspOtaApi& ota, IEspDeferredRestart& restart) noexcept;
 
     /// Makes the slot with the given index the one booted next.
     [[nodiscard]] std::expected<void, boot::BootError> selectSlot(
@@ -36,9 +36,12 @@ public:
     /// Asks the restart seam for a reboot after the approved delay.
     void restart() override;
 
+    /// What the restart seam has done about a restart.
+    [[nodiscard]] boot::RestartState restartState() const noexcept override;
+
 private:
     IEspOtaApi& ota_;
-    IEspRestartApi& restart_;
+    IEspDeferredRestart& restart_;
 };
 
 }  // namespace boot_shell
