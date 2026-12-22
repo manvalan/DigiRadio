@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1B79-7854-AE9C-5C66
+// uses-cert: stamp-file GOLD 6CC6-85FA-CE81-AFCA
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -15,6 +15,7 @@
 #include "boot/wifi_roam_constants.hpp"
 #include "boot_shell/nvs_namespaces.hpp"
 #include "firmware_constants.hpp"
+#include "radio_wiring.hpp"
 #include "services_constants.hpp"
 
 namespace firmware {
@@ -99,26 +100,26 @@ boot::ConfirmConditions conditionsOf(Confirmation& confirmation)
 
 /// Members the components add to the health card. The list cannot be
 /// refused: each section has its own name, not one of the card's.
-// uses-cert: stamp GOLD AD99-5960-98FD-C6ED
+// uses-cert: stamp GOLD 8F8E-0266-8567-6EF0
 boot::HealthSections healthSections(const Foundations& base,
-                                    const boot::IHealthSection& recovery,
-                                    const boot::IHealthSection& record)
+                                    const HealthMembers& members)
 {
     const auto list = std::to_array<const boot::IHealthSection*>(
-        {&base.bluetooth.section, &base.confirmation.section, &recovery,
-         &record});
+        {&base.bluetooth.section, &base.confirmation.section,
+         &members.recovery, &members.record, &members.radioSection});
     return boot::HealthSections::create(list).value_or(
         boot::HealthSections{});
 }
 
 /// The routes of the application API: diagnostics and analog are composed;
 /// the others answer not_composed until their stage.
-// uses-cert: stamp GOLD D258-F75A-2C24-DEF0
+// uses-cert: stamp GOLD D845-1705-1AD0-74A2
 net_shell::ApiEndpoints routesOf(ApiSide& api)
 {
     boot::IEndpoint& none = api.notComposed;
     return net_shell::ApiEndpoints{
-        .tuner = {none, none, none, none, none, none},
+        .tuner = {api.tuner.status, api.tuner.services, api.tuner.tune,
+                  api.tuner.play, api.tuner.seek, none},
         .audioProfile = none,
         .stations = {none, none, none, none, none},
         .diag = api.diag,
@@ -179,11 +180,11 @@ HealthMembers::HealthMembers(const Foundations& base)
 
 /// The web side reads the health through the bridge, bound later by the
 /// supervision that builds the health source.
-// uses-cert: stamp GOLD 557D-7E34-48D0-00CE
+// uses-cert: stamp GOLD BA0E-2CA1-0D1C-1EB1
 Web::Web(Foundations& base, RadioSeams& radio)
     : members(base),
       healthEndpoint(bridge, boot::BuildInfo{kFirmwareName}, members.identity,
-                     healthSections(base, members.recovery, members.record)),
+                     healthSections(base, members)),
       recoveryEndpoint(base.persistence.table, base.persistence.control),
       upload(base.persistence.table, base.roaming.update,
              base.persistence.control),
@@ -256,11 +257,10 @@ PowerStores::PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs)
 }
 
 /// The task beats in the link monitor and ticks the power side.
-// uses-cert: stamp GOLD 95B9-7BC4-951E-3D1E
-Services::Services(const ServicesParts& parts,
-                   const boot::NetworkStackStatusCell& stack)
+// uses-cert: stamp GOLD E630-F144-A599-2471
+Services::Services(const ServicesParts& parts, const ServicesViews& views)
     : power(parts.platform, parts.storage.nvs),
-      mdns(stack),
+      mdns(views.stack),
       work(power.side, mdns.paced),
       task(parts.link.tasks,
            boot_shell::PeriodicParts{work, parts.link.monitor,
@@ -269,7 +269,8 @@ Services::Services(const ServicesParts& parts,
            boot_shell::PeriodicPlan{kServicesTaskId, kServicesTaskName,
                                     kServicesTaskStackWords,
                                     kServicesTaskPriority, kServicesPeriod}),
-      api(parts, power)
+      radio(parts, views.analog),
+      api(parts, power, radio.tuner)
 {
 }
 
@@ -295,8 +296,9 @@ AnalogRoutes::AnalogRoutes(const api::AnalogPowerPorts& power,
 
 /// The diagnostics read the self-test, the peripherals and the identity;
 /// the analog routes the power side; the server takes every route.
-// uses-cert: stamp GOLD 532F-27E9-686F-1355
-ApiSide::ApiSide(const ServicesParts& parts, PowerStores& power)
+// uses-cert: stamp GOLD A0C5-76D1-DD51-3D91
+ApiSide::ApiSide(const ServicesParts& parts, PowerStores& power,
+                 api::ITunerControl& tuner)
     : diagSource(composition::DiagSources{parts.diagnostics.checks,
                                           parts.diagnostics.peripherals,
                                           parts.identity}),
@@ -304,6 +306,7 @@ ApiSide::ApiSide(const ServicesParts& parts, PowerStores& power)
       analog(api::AnalogPowerPorts{power.dispatcher, power.side.control(),
                                    parts.link.clock, gate},
              api::AnalogAutoPorts{power.dispatcher, power.preference, gate}),
+      tuner(tuner, gate),
       server(parts.http, routesOf(*this))
 {
 }
@@ -397,7 +400,7 @@ BleSide::BleSide(const BleSideParts& parts)
 }
 
 /// Builds the groups in the order they depend on each other.
-// uses-cert: stamp GOLD F479-78F1-985D-522B
+// uses-cert: stamp GOLD 4974-B24E-7334-B137
 Board::Board()
     : base(seams),
       web(base, seams.radio),
@@ -409,7 +412,8 @@ Board::Board()
       services(ServicesParts{base.platform, seams.storage, base.link,
                              supervision.run, seams.radio.http, diagnostics,
                              web.members.identity},
-               base.maintenance.start.stackStatus),
+               ServicesViews{base.maintenance.start.stackStatus,
+                             base.confirmation.analog}),
       ble(BleSideParts{base.maintenance, base.bluetooth, web, base.link,
                      supervision})
 {
@@ -478,7 +482,7 @@ void startServices(Board& board)
 /// starts the Wi-Fi, BLE, services and confirm tasks. They start only when
 /// the boot stays in this image; in minimal mode there are no checks, no
 /// services, so the charge stays off, and no confirm task.
-// uses-cert: stamp GOLD 2443-86DD-B85C-7C09
+// uses-cert: stamp GOLD 029B-9C1A-7E9E-E88E
 void runBoot(Board& board)
 {
     board.diagnostics.analogGate.onBootSafe(
@@ -497,6 +501,7 @@ void runBoot(Board& board)
         return;
     }
     board.diagnostics.checks.runBootChecks();
+    startRadio(board);
     startServices(board);
     static_cast<void>(board.supervision.confirm.start());
     static_cast<void>(board.services.power.side.markBootComplete(

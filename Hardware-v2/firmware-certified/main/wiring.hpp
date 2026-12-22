@@ -333,7 +333,7 @@ struct Confirmation {
 
 /// HTTP side: the bridge the health route reads through, the three endpoints
 /// and the server that serves them.
-// uses-cert: stamp GOLD C0FC-28F2-D9C7-4B26
+// uses-cert: stamp GOLD E58D-EEBB-4BB4-E56A
 struct Web {
     /// Builds the endpoints and the server over the radio seams and the
     /// foundations: persistence, the roaming whose update state wraps the
@@ -470,7 +470,7 @@ struct BleSide {
 
 /// The whole board, built in dependency order. It lives in the frame of the
 /// entry point, which parks instead of returning.
-// uses-cert: stamp GOLD 46C1-B5C3-A116-C7CB
+// uses-cert: stamp GOLD 80C0-DB48-7BB7-9EF3
 struct Board {
     /// Builds every group over the seams it holds.
     Board();
