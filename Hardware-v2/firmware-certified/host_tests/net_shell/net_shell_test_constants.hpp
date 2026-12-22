@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FC9E-CD7B-CA39-F1C1
+// uses-cert: stamp-file GOLD 57B9-C2F1-61D6-FCA9
 /// @file
 /// Numbers of the net_shell tests.
 #pragma once
@@ -8,6 +8,7 @@
 #include <cstdint>
 
 #include "api/route_paths.hpp"
+#include "api/route_table.hpp"
 #include "boot_shell/esp_values.hpp"
 #include "net_shell/mdns_constants.hpp"
 
@@ -69,5 +70,12 @@ constexpr boot_shell::EspCode kMdnsServiceExists = 0x102;
 /// ESP_ERR_INVALID_STATE: what the strict fake answers to a second init,
 /// so that an announcer starting the responder twice is caught.
 constexpr boot_shell::EspCode kMdnsAlreadyStarted = 0x103;
+
+/// The row of the long route tests.
+constexpr api::ApiRoute kLongRow{"/api/test/long", boot::HttpMethod::Post,
+                                 commands::CommandId::RadioControl};
+
+/// Requests of the test that loads the long worker.
+constexpr int kStormRequests = 200;
 
 }  // namespace net_shell_test

@@ -262,6 +262,7 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/upload_route.cpp
   ../components/boot_shell/src/exchange_body_reader.cpp
   ../components/boot_shell/src/text_body.cpp
+  ../components/boot_shell/src/deferred_exchange.cpp
   ../components/boot_shell/src/http_server.cpp
   ../components/boot_shell/src/health_probe.cpp
   ../components/boot_shell/src/http_answer.cpp
@@ -1496,6 +1497,8 @@ add_test(NAME route_table_tests COMMAND route_table_tests)
 
 add_library(net_shell_logic
   ../components/net_shell/src/api_server.cpp
+  ../components/net_shell/src/long_route.cpp
+  ../components/net_shell/src/long_worker_task.cpp
   ../components/net_shell/src/mdns_announcer.cpp)
 target_include_directories(net_shell_logic PUBLIC
   ../components/net_shell/include)
@@ -1506,6 +1509,12 @@ target_include_directories(api_server_tests PRIVATE net_api boot_shell)
 target_link_libraries(api_server_tests PRIVATE net_shell_logic
   boot_shell_fakes GTest::gtest_main)
 add_test(NAME api_server_tests COMMAND api_server_tests)
+
+add_executable(long_route_tests net_shell/long_route_tests.cpp)
+target_include_directories(long_route_tests PRIVATE boot_shell)
+target_link_libraries(long_route_tests PRIVATE net_shell_logic
+  boot_shell_fakes GTest::gtest_main Threads::Threads)
+add_test(NAME long_route_tests COMMAND long_route_tests)
 
 add_executable(mdns_announcer_tests net_shell/mdns_announcer_tests.cpp)
 target_link_libraries(mdns_announcer_tests PRIVATE net_shell_logic
