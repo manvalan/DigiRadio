@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3CDF-BEEC-C63B-AECF
+// uses-cert: stamp-file GOLD 7150-FA3C-C265-7BA5
 /// @file
 /// Host tests of the SPI NOR flash driver.
 
@@ -19,6 +19,7 @@ namespace {
 
 using platform::PlatformError;
 using storage::FlashPart;
+using storage_test::Fault;
 using storage_test::Frame;
 
 /// A driver over a fake flash that answers with the given ID.
@@ -197,7 +198,7 @@ TEST(SpiNorFlash, RefusesEveryOperationBeforeIdentify)
     EXPECT_TRUE(rig.spi.frames().empty());
 }
 
-// uses-cert: stamp GOLD 8664-A754-6547-5CA8
+// uses-cert: stamp GOLD FB88-2A93-9735-9AAD
 TEST(SpiNorFlash, ProgramSendsWriteEnableThenTheCommand)
 {
     Rig rig;
@@ -205,12 +206,14 @@ TEST(SpiNorFlash, ProgramSendsWriteEnableThenTheCommand)
     ASSERT_TRUE(rig.flash.programPage(storage_test::kInPageAddress,
                                       storage_test::kPayload));
     const auto& frames = rig.spi.frames();
-    ASSERT_GT(frames.size(), 2U);
+    ASSERT_GT(frames.size(), storage_test::kCommandFrame);
     EXPECT_EQ(frames[1], Frame{storage::kOpWriteEnable});
-    EXPECT_EQ(frames[2], frameOf(storage_test::kProgramFrame));
+    EXPECT_EQ(frames[2], frameOf(storage_test::kStatusFrame));
+    EXPECT_EQ(frames[storage_test::kCommandFrame],
+              frameOf(storage_test::kProgramFrame));
 }
 
-// uses-cert: stamp GOLD A053-BC53-D1CC-D588
+// uses-cert: stamp GOLD 6022-D212-2123-E544
 TEST(SpiNorFlash, ProgramOnlyClearsBits)
 {
     Rig rig;
@@ -218,8 +221,9 @@ TEST(SpiNorFlash, ProgramOnlyClearsBits)
     auto& cell = rig.spi.memory()[0];
     cell = storage_test::kLowNibble;
     const Frame data{storage_test::kHighNibble};
-    ASSERT_TRUE(rig.flash.programPage(0, data));
+    expectError(rig.flash.programPage(0, data), PlatformError::Driver);
     EXPECT_EQ(cell, 0U);
+    expectUnusable(rig);
 }
 
 // uses-cert: stamp GOLD F456-5D28-6271-E6B4
@@ -270,7 +274,7 @@ TEST(SpiNorFlash, RefusesAddressesBeyondThePart)
     EXPECT_EQ(rig.spi.frames().size(), 1U);
 }
 
-// uses-cert: stamp GOLD 9B62-DB93-8554-5D3C
+// uses-cert: stamp GOLD CEB7-854B-1BBC-E9F5
 TEST(SpiNorFlash, YieldsOnceForEachBusyPoll)
 {
     Rig rig;
@@ -279,10 +283,10 @@ TEST(SpiNorFlash, YieldsOnceForEachBusyPoll)
     ASSERT_TRUE(rig.flash.eraseSector(storage_test::kSectorAddress));
     EXPECT_EQ(rig.time.yields(), storage_test::kBusyPolls);
     EXPECT_EQ(countOf(rig, storage::kOpReadStatus),
-              storage_test::kBusyPolls + 1);
+              storage_test::kBusyPolls + 2);
 }
 
-// uses-cert: stamp GOLD 49AE-7387-9161-1490
+// uses-cert: stamp GOLD 18E8-5AB3-5988-A66F
 TEST(SpiNorFlash, AnEraseThatNeverEndsTimesOutWithoutBusyLoop)
 {
     static_assert(storage::kStatusPollMs <= storage::kMaxBusyLoopMs);
@@ -293,7 +297,7 @@ TEST(SpiNorFlash, AnEraseThatNeverEndsTimesOutWithoutBusyLoop)
     const auto polls =
         storage::kSectorEraseTimeoutMs / storage::kStatusPollMs;
     EXPECT_EQ(rig.time.yields(), polls);
-    EXPECT_EQ(countOf(rig, storage::kOpReadStatus), polls + 1);
+    EXPECT_EQ(countOf(rig, storage::kOpReadStatus), polls + 2);
     expectUnusable(rig);
 }
 
@@ -322,13 +326,14 @@ TEST(SpiNorFlash, TheWaitSurvivesAWrapOfTheClock)
               storage::kPageProgramTimeoutMs / storage::kStatusPollMs);
 }
 
-// uses-cert: stamp GOLD 35AC-EDFD-0D61-76E8
+// uses-cert: stamp GOLD 3FE5-1238-5FA0-89C1
 TEST(SpiNorFlash, ABusErrorWhileWritingIsReportedAndForgetsThePart)
 {
     Rig rig;
     identifyU3(rig);
-    rig.spi.failOn(storage::kOpReadStatus);
+    rig.spi.inject(Fault::DeadAfterWrite);
     expectError(rig.flash.eraseSector(0), PlatformError::Driver);
+    EXPECT_EQ(countOf(rig, storage::kOpSectorErase), 1U);
     expectUnusable(rig);
 }
 
@@ -369,7 +374,7 @@ TEST(SpiNorFlash, ABusErrorInReadIsReported)
     expectError(rig.flash.read(0, out), PlatformError::Driver);
 }
 
-// uses-cert: stamp GOLD C2EF-7865-E8CA-5269
+// uses-cert: stamp GOLD 40A2-EB43-07E4-F911
 TEST(SpiNorFlash, EraseThenReadGivesErasedBytes)
 {
     Rig rig;
@@ -380,5 +385,76 @@ TEST(SpiNorFlash, EraseThenReadGivesErasedBytes)
     ASSERT_TRUE(rig.flash.read(storage_test::kSectorAddress, out));
     EXPECT_EQ(out, Frame(out.size(), storage::kErasedByte));
     const auto& frames = rig.spi.frames();
-    EXPECT_EQ(frames[2], frameOf(storage_test::kEraseFrame));
+    EXPECT_EQ(frames[storage_test::kCommandFrame],
+              frameOf(storage_test::kEraseFrame));
+}
+
+// uses-cert: stamp GOLD 2082-DA8C-5573-F2E6
+TEST(SpiNorFlash, AProtectedFlashGetsNoProgramOrErase)
+{
+    Rig rig;
+    identifyU3(rig);
+    rig.spi.inject(Fault::WriteProtected);
+    expectError(rig.flash.programPage(0, storage_test::kPayload),
+                PlatformError::WriteProtected);
+    expectError(rig.flash.eraseSector(0), PlatformError::WriteProtected);
+    EXPECT_EQ(countOf(rig, storage::kOpPageProgram), 0U);
+    EXPECT_EQ(countOf(rig, storage::kOpSectorErase), 0U);
+    EXPECT_TRUE(rig.flash.identity().part.has_value());
+}
+
+// uses-cert: stamp GOLD ECC3-E308-6029-6E9E
+TEST(SpiNorFlash, AnIgnoredProgramIsNotAnsweredOk)
+{
+    Rig rig;
+    identifyU3(rig);
+    rig.spi.inject(Fault::IgnoreWrites);
+    expectError(rig.flash.programPage(0, storage_test::kPayload),
+                PlatformError::Driver);
+    expectUnusable(rig);
+}
+
+// uses-cert: stamp GOLD 40F2-1EFA-9CC4-DC76
+TEST(SpiNorFlash, AnIgnoredEraseIsNotAnsweredOk)
+{
+    Rig rig;
+    identifyU3(rig);
+    rig.spi.memory()[storage_test::kLastSectorByte] = 0;
+    rig.spi.inject(Fault::IgnoreWrites);
+    expectError(rig.flash.eraseSector(storage_test::kSectorAddress),
+                PlatformError::Driver);
+    expectUnusable(rig);
+}
+
+// uses-cert: stamp GOLD 1029-F0CA-B3D0-C574
+TEST(SpiNorFlash, ReadsTheProgrammedBytesBack)
+{
+    Rig rig;
+    identifyU3(rig);
+    ASSERT_TRUE(rig.flash.programPage(storage_test::kInPageAddress,
+                                      storage_test::kPayload));
+    EXPECT_EQ(rig.spi.frames().back().front(), storage::kOpReadData);
+    EXPECT_EQ(countOf(rig, storage::kOpReadData), 1U);
+}
+
+// uses-cert: stamp GOLD C183-73AD-84B0-9940
+TEST(SpiNorFlash, ReadsTheWholeErasedSectorBack)
+{
+    Rig rig;
+    identifyU3(rig);
+    ASSERT_TRUE(rig.flash.eraseSector(storage_test::kSectorAddress));
+    EXPECT_EQ(rig.spi.frames().back().front(), storage::kOpReadData);
+    EXPECT_EQ(countOf(rig, storage::kOpReadData),
+              storage::kSectorBytes / storage::kPageBytes);
+}
+
+// uses-cert: stamp GOLD D131-E6BF-A5C5-B8D3
+TEST(SpiNorFlash, ABusErrorInTheReadBackForgetsThePart)
+{
+    Rig rig;
+    identifyU3(rig);
+    rig.spi.failOn(storage::kOpReadData);
+    expectError(rig.flash.programPage(0, storage_test::kPayload),
+                PlatformError::Driver);
+    expectUnusable(rig);
 }

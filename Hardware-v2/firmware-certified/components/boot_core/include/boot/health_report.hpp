@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7268-FDE2-F5CC-30D8
+// uses-cert: stamp-file GOLD ADB9-3931-89DE-AD64
 /// @file
 /// Everything the health endpoint reports, gathered as plain values.
 #pragma once
@@ -27,10 +27,11 @@ struct BuildInfo {
 /// Facts about the slots that the health card shows: the running slot and
 /// whether a safe image is present on the other one.
 /// A plain value, grouped so that the report keeps its field count small.
-// uses-cert: stamp GOLD DEDF-4C89-6D04-6F3E
+// uses-cert: stamp GOLD 9A52-8374-A600-51CA
 struct SlotFacts {
-    /// Index of the slot the running firmware was started from.
-    std::uint8_t index;
+    /// Number of the slot the running firmware was started from, as the
+    /// board reports it.
+    SlotNumber index{0};
     /// What the running slot holds.
     SlotContent content;
     /// True when a safe image is present on the other slot.

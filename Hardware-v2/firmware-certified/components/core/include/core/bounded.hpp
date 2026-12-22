@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2057-115C-3F64-F01C
+// uses-cert: stamp-file GOLD 852A-F4EE-A294-30FB
 /// @file
 /// A value that is always inside its range.
 #pragma once
@@ -14,7 +14,9 @@ enum class RangeError : std::uint8_t {
     /// Smaller than the minimum of the range.
     BelowMin,
     /// Larger than the maximum of the range.
-    AboveMax
+    AboveMax,
+    /// Inside the range but not present on the chip.
+    Gap
 };
 
 namespace detail {

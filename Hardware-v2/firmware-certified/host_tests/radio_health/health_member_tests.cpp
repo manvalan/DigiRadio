@@ -1,10 +1,9 @@
-// uses-cert: stamp-file GOLD C6C4-2408-5476-F39A
+// uses-cert: stamp-file GOLD 1E68-1FD7-747C-3987
 /// @file
 /// Exact text of the "radio" member of the health card.
 
 #include <gtest/gtest.h>
 
-#include "boot/json_constants.hpp"
 #include "health_test_constants.hpp"
 #include "radio_health/health_member.hpp"
 
