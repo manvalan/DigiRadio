@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3A0A-68BF-C4DB-5A37
+// uses-cert: stamp-file GOLD 25C9-DB57-F1C6-9F69
 /// @file
 /// Host tests of the read-only check of U14 in the DSP task.
 
@@ -10,6 +10,7 @@
 
 #include "dsp/dsp_service_constants.hpp"
 #include "mailbox_test_constants.hpp"
+#include "safeload_log.hpp"
 #include "u14_bench.hpp"
 #include "u14_test_constants.hpp"
 
@@ -205,4 +206,20 @@ TEST(U14Service, IsAskedFromAnotherThreadWhileItWorks)
     other.join();
     bench.finish();
     EXPECT_EQ(bench.u14.report().state, U14State::Same);
+}
+
+/// The silence before the reset is not the user's mute: a change of source
+/// after the read lets the audio through again.
+// uses-cert: stamp GOLD 7691-186E-E745-3DBC
+TEST(U14Service, TheSilenceBeforeTheResetIsNotKept)
+{
+    Running bench;
+    ASSERT_TRUE(bench.request());
+    bench.finish();
+    bench.task.tick();
+    ASSERT_TRUE(bench.dsp.controls.selectSource(dsp::SourceIndex::Bluetooth));
+    EXPECT_EQ(dsp::test::wordsOf(
+                  bench.dsp.board.bus, dsp::test::kSourceMuteLeftCell)
+                  .back(),
+        dsp::test::kUnityCell);
 }

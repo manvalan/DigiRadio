@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6645-E4A1-7B3A-7135
+// uses-cert: stamp-file GOLD 4D10-0924-5BDE-ABA3
 /// @file
 /// Lending the chip without a pop.
 #pragma once
@@ -13,7 +13,7 @@ namespace dsp {
 
 /// Ramps the source to silence before the service lends the chip, whose reset
 /// would otherwise be heard. Only for the task that owns the bus.
-// uses-cert: stamp GOLD FB5B-CE16-46F2-4B9F
+// uses-cert: stamp GOLD DE10-EB83-5188-C1E9
 class MutedMaintenance final : public IDspMaintenance {
 public:
     /// Uses the service and its controls, which must outlive this object.
@@ -21,8 +21,8 @@ public:
     MutedMaintenance(DspService& service, AudioControls& controls) noexcept
         : service_(service), controls_(controls) {}
 
-    /// Mutes a running program, then takes the chip. A mute that fails does
-    /// not stop it: the chip is reset anyway.
+    /// Silences a running program, then takes the chip. A silence that fails
+    /// does not stop it: the chip is reset anyway.
     [[nodiscard]] std::expected<void, DspError> beginMaintenance() override;
 
     /// Gives the chip back to the service.
