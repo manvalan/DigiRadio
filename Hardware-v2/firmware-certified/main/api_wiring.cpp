@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 72E7-CB2A-FD95-1F8D
+// uses-cert: stamp-file GOLD D534-8FFF-216C-E5D4
 /// @file
 /// Composition of the application API: its routes, the stand-ins of the
 /// parts not composed yet and the worker of the long routes.
@@ -9,16 +9,17 @@
 namespace firmware {
 namespace {
 
-/// The tuner and the extended radio routes, not composed in this image.
-// uses-cert: stamp GOLD 2EB2-47BB-65B3-303D
+/// The four tuner routes over the radio; the extended radio routes are not
+/// composed in this image.
+// uses-cert: stamp GOLD 4573-23AF-8685-E9C5
 net_shell::TunerApiEndpoints tunerRoutesOf(ApiSide& api)
 {
     boot::IEndpoint& none = api.notComposed.plain;
     return net_shell::TunerApiEndpoints{
-        .status = none,
-        .services = none,
-        .tune = none,
-        .play = none,
+        .status = api.play.tuner.status,
+        .services = api.play.tuner.services,
+        .tune = api.play.tuner.tune,
+        .play = api.play.tuner.play,
         .radio = {.follow = none,
                   .signal = none,
                   .spectrum = none,
@@ -54,12 +55,14 @@ net_shell::BluetoothApiEndpoints bluetoothRoutesOf(boot::IEndpoint& none)
                      .autoReconnect = none}};
 }
 
-/// The sound routes, not composed in this image.
-// uses-cert: stamp GOLD 7367-536E-CFBB-A4A6
-net_shell::AudioApiEndpoints audioRoutesOf(boot::IEndpoint& none)
+/// The audio profile over the DSP; the other sound routes are not composed
+/// in this image.
+// uses-cert: stamp GOLD FE63-8704-C2C7-0705
+net_shell::AudioApiEndpoints audioRoutesOf(ApiSide& api)
 {
+    boot::IEndpoint& none = api.notComposed.plain;
     return net_shell::AudioApiEndpoints{
-        .profile = none,
+        .profile = api.play.profile,
         .enhancement = {none, none, none, none},
         .dsp = dspRoutesOf(none),
         .presets = {none, none, none, none, none},
@@ -81,15 +84,15 @@ net_shell::SystemApiEndpoints systemRoutesOf(boot::IEndpoint& none)
                                          .page = net_shell::boardPage()};
 }
 
-/// The routes of the application API: diagnostics, analog and tuner are
-/// composed.
-// uses-cert: stamp GOLD 7672-2E59-7A16-2C96
+/// The routes of the application API: diagnostics, analog, tuner and audio
+/// profile are composed.
+// uses-cert: stamp GOLD 7BAE-9547-E59C-2730
 net_shell::ApiEndpoints routesOf(ApiSide& api)
 {
     boot::IEndpoint& none = api.notComposed.plain;
     return net_shell::ApiEndpoints{
         .tuner = tunerRoutesOf(api),
-        .audio = audioRoutesOf(none),
+        .audio = audioRoutesOf(api),
         .stations = {none, none, none, none, none},
         .diag = api.diag.endpoint,
         .analog = {api.analog.on, api.analog.off, api.analog.autoOn,
@@ -146,14 +149,14 @@ DiagRoute::DiagRoute(const ServicesParts& parts,
 
 /// The routes read the diagnostics and the analog side; the server takes
 /// every route, the long ones through the worker.
-// uses-cert: stamp GOLD E806-32E8-6BD8-9C86
+// uses-cert: stamp GOLD 8F8E-5BEC-848E-AA53
 ApiSide::ApiSide(const ServicesParts& parts, PowerStores& power,
-                 api::ITunerControl& tuner)
+                 const PlayPorts& ports)
     : diag(parts, gate),
       analog(api::AnalogPowerPorts{power.dispatcher, power.side.control(),
                                    parts.link.clock, gate},
              api::AnalogAutoPorts{power.dispatcher, power.preference, gate}),
-      tuner(tuner, gate),
+      play(ports, gate),
       longWork(parts.link.tasks, parts.run),
       server(parts.http, routesOf(*this), longPartsOf(*this))
 {

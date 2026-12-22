@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 776F-78E0-4383-ABF1
+// uses-cert: stamp-file GOLD DC86-CD43-5234-9EE7
 /// @file
 /// The audio side of the board: the single owner of SPI2, shared by the
 /// tuner and the DSP, and the DSP with its own supervised task.
@@ -30,6 +30,8 @@
 #include "dsp/sound_restoring_setup.hpp"
 #include "dsp/spi_adau_bus.hpp"
 #include "dsp/verified_stage_writer.hpp"
+#include "dsp_ports/audio_control_adapter.hpp"
+#include "dsp_ports/dsp_sound.hpp"
 #include "dsp_shell/absent_board_options.hpp"
 #include "dsp_shell/dsp_clock_adapter.hpp"
 #include "dsp_shell/dsp_periodic.hpp"
@@ -162,12 +164,14 @@ struct DspCore {
 };
 
 /// The parts the task of the DSP stands on.
-// uses-cert: stamp GOLD 4D41-276C-6309-8057
+// uses-cert: stamp GOLD F693-A37B-7F36-923B
 struct DspTaskParts {
     /// The service and its commands.
     DspCore& core;
     /// The sound writers.
     DspSoundParts& sound;
+    /// Mailbox and snapshot shared with the other tasks.
+    DspExchange& exchange;
     /// Time of the DSP.
     const dsp_shell::DspClockAdapter& clock;
     /// Tasks, heartbeat and clock of the board.
@@ -177,15 +181,11 @@ struct DspTaskParts {
 };
 
 /// The supervised task that owns the work on the chip.
-// uses-cert: stamp GOLD 1CC4-B125-7C6C-A11D
+// uses-cert: stamp GOLD 1870-2CE4-DE0A-4D63
 struct DspTask {
     /// Builds the tick and the task; starts nothing.
     explicit DspTask(const DspTaskParts& parts);
 
-    /// Commands of the other tasks.
-    dsp::AudioMailbox mailbox;
-    /// Status for the other tasks.
-    dsp::AudioSnapshot snapshot;
     /// No long work borrows the chip yet.
     dsp_shell::IdleDspJob job;
     /// One step of the service and the commands.
@@ -200,7 +200,7 @@ struct DspTask {
 
 /// The DSP: chip, program and sound built with the board; service and task
 /// only once the program parsed.
-// uses-cert: stamp GOLD 21E3-35FF-567D-3C0F
+// uses-cert: stamp GOLD 0769-CFF9-F0B9-C918
 struct DspSide {
     /// Builds the chip, the program and the sound writers.
     DspSide(platform::ISpiDevice& device, PlatformSide& side,
@@ -215,6 +215,8 @@ struct DspSide {
     DspProgram program;
     /// The sound writers.
     DspSoundParts sound;
+    /// What the other tasks exchange with the DSP task.
+    DspExchange exchange;
     /// The service, from the start on.
     std::optional<DspCore> core;
     /// The task, from the start on.

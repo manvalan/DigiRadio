@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AD8E-054C-4319-BA89
+// uses-cert: stamp-file GOLD 0091-0778-BF7E-B9AB
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -47,6 +47,7 @@
 #include "net_shell/long_worker_task.hpp"
 #include "boot_shell/idf_deferring_api.hpp"
 #include "net_shell/idf_mdns_api.hpp"
+#include "api/audio_endpoint.hpp"
 #include "audio_wiring.hpp"
 #include "platform_side.hpp"
 #include "power_shell/nvs_analog_preference.hpp"
@@ -216,6 +217,27 @@ struct TunerRoutes {
     api::TunerPlayEndpoint play;
 };
 
+/// The ports the playing routes reach: the tuner and the DSP.
+// uses-cert: stamp GOLD DCBD-056D-8A23-B489
+struct PlayPorts {
+    /// The tuner; Unavailable until the radio exists.
+    api::ITunerControl& tuner;
+    /// The audio processing, through the mailbox of the DSP task.
+    api::IAudioControl& audio;
+};
+
+/// What plays: the tuner routes and the audio profile.
+// uses-cert: stamp GOLD 90EC-A582-2D65-750F
+struct PlayRoutes {
+    /// Builds the routes over the ports and the command gate.
+    PlayRoutes(const PlayPorts& ports, const api::ICommandGate& gate) noexcept;
+
+    /// The four tuner routes.
+    TunerRoutes tuner;
+    /// GET and PUT /api/audio/profile: sound, source and volume.
+    api::AudioProfileEndpoint profile;
+};
+
 /// The four analog routes: power on and off, automatic power-on on and off.
 // uses-cert: stamp GOLD 55A1-9DCA-2F1D-5249
 struct AnalogRoutes {
@@ -275,12 +297,12 @@ struct DiagRoute {
 /// The application API of this image: diagnostics, analog and tuner. The
 /// other routes, long ones included, answer 503 not_composed until the
 /// stage that composes them; GET / serves the board page.
-// uses-cert: stamp GOLD 789E-D2FD-8380-E846
+// uses-cert: stamp GOLD ECA8-581C-0C60-C9C2
 struct ApiSide {
     /// Builds the routes over the power side, the diagnostics and the
     /// tuner port.
     ApiSide(const ServicesParts& parts, PowerStores& power,
-            api::ITunerControl& tuner);
+            const PlayPorts& ports);
 
     /// The answers of the routes not composed yet.
     NotComposed notComposed;
@@ -290,8 +312,8 @@ struct ApiSide {
     DiagRoute diag;
     /// The analog routes.
     AnalogRoutes analog;
-    /// The tuner routes.
-    TunerRoutes tuner;
+    /// The tuner routes and the audio profile.
+    PlayRoutes play;
     /// The worker of the long routes.
     LongSide longWork;
     /// Adds the routes to the server; started after the boot server.

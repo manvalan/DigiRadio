@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1C82-B408-7C4D-A753
+// uses-cert: stamp-file GOLD 0ECD-6905-A694-10CF
 /// @file
 /// The audio side of the board: SPI2 shared by the tuner and the DSP, and
 /// the DSP with its own task.
@@ -102,11 +102,19 @@ DspCore::DspCore(const DspCoreParts& parts) noexcept
 {
 }
 
+/// The port reads and writes only through the mailbox and the snapshot.
+// uses-cert: stamp GOLD 5BBF-B3B1-BD3A-D3FD
+DspExchange::DspExchange() noexcept
+    : sound(mailbox, snapshot), control(mailbox, snapshot, sound)
+{
+}
+
 /// The task is pinned to the core of the DSP and fed to the heartbeat.
-// uses-cert: stamp GOLD F6D9-29E4-7FF0-4003
+// uses-cert: stamp GOLD 3075-F39C-2056-8023
 DspTask::DspTask(const DspTaskParts& parts)
     : tick(dsp::DspTaskPorts{
-          parts.core.service, parts.core.controls, mailbox, snapshot,
+          parts.core.service, parts.core.controls, parts.exchange.mailbox,
+          parts.exchange.snapshot,
           parts.clock,
           {parts.core.sound, parts.core.paths, parts.sound.features},
           {parts.core.origin, job}}),
@@ -121,7 +129,7 @@ DspTask::DspTask(const DspTaskParts& parts)
 }
 
 /// The DSP asks the analog supply from the view of the gate.
-// uses-cert: stamp GOLD 0F05-22C2-0A3B-0715
+// uses-cert: stamp GOLD 4662-6F3B-D624-FBAB
 DspSide::DspSide(platform::ISpiDevice& device, PlatformSide& side,
                  const analog_views::AnalogGateView& analog,
                  const core::IMonotonicClock& uptime)
@@ -141,7 +149,7 @@ AudioSide::AudioSide(PlatformSide& side,
 {
 }
 
-// uses-cert: stamp GOLD 402E-0BBC-A95A-3A17
+// uses-cert: stamp GOLD 5376-1051-8462-38B6
 void startDsp(Board& board)
 {
     Services& services = board.services;
@@ -152,8 +160,9 @@ void startDsp(Board& board)
     const analog_views::AnalogGateView& analog =
         board.base.confirmation.analog;
     dsp.core.emplace(DspCoreParts{dsp.chip, dsp.program, dsp.sound, analog});
-    dsp.task.emplace(DspTaskParts{*dsp.core, dsp.sound, dsp.clock,
-                                  board.base.link, board.supervision.run});
+    dsp.task.emplace(DspTaskParts{*dsp.core, dsp.sound, dsp.exchange,
+                                  dsp.clock, board.base.link,
+                                  board.supervision.run});
     static_cast<void>(dsp.task->task.start());
 }
 

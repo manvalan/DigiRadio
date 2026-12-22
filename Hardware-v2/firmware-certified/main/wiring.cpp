@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 053A-9898-F143-EDAE
+// uses-cert: stamp-file GOLD 11AF-EA9D-0C73-F60F
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -240,7 +240,7 @@ PowerStores::PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs)
 }
 
 /// The task beats in the link monitor and ticks the power side.
-// uses-cert: stamp GOLD E154-E109-5B52-4CD9
+// uses-cert: stamp GOLD A5DE-B68A-8F76-5861
 Services::Services(const ServicesParts& parts, const ServicesViews& views)
     : power(parts.platform, parts.storage.nvs),
       mdns(views.stack),
@@ -254,7 +254,8 @@ Services::Services(const ServicesParts& parts, const ServicesViews& views)
                                     kServicesTaskPriority, kServicesPeriod}),
       audio(parts.platform, views.analog, parts.link.clock),
       radio(parts, views.analog),
-      api(parts, power, radio.tuner)
+      api(parts, power,
+          PlayPorts{radio.tuner, audio.dsp.exchange.control})
 {
 }
 
