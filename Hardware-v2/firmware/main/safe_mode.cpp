@@ -23,6 +23,7 @@
 #include "board_pins.hpp"
 #include "board_v2.hpp"
 #include "chip_temp.hpp"
+#include "crash_record.hpp"
 #include "i2s_journal.hpp"
 #include "i2s_line_test.hpp"
 #include "i2s_line_test_bt.hpp"
@@ -2067,6 +2068,10 @@ void run()
     gPrevVprintf = esp_log_set_vprintf(&logHook);
     holdAnalogOff();
     initNvs();
+#if CONFIG_DIGIRADIO_I2S_TEST
+    // Before anything can arm it again: what a reset left in RTC memory.
+    crash_record::takeOverAtBoot();
+#endif
     if (board::pins::I2cSda != 51) {
         // Pad 61 left as a plain input, no pull: it must not load the bus.
         gpio_reset_pin(GPIO_NUM_51);

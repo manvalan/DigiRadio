@@ -8,6 +8,8 @@
 
 #include "i2s_journal.hpp"
 
+#include "crash_record.hpp"
+
 #include "esp_heap_caps.h"
 #include "esp_system.h"
 #include "esp_timer.h"
@@ -56,11 +58,13 @@ void begin()
         (void)nvs_commit(h);
         nvs_close(h);
     }
+    crash_record::arm();
     step("inizio");
 }
 
 void step(const char* name)
 {
+    crash_record::step(name);
     nvs_handle_t h = 0;
     if (!openRw(h)) {
         return;
@@ -91,6 +95,7 @@ void partial(const std::string& reportSoFar)
 
 void end()
 {
+    crash_record::disarm();
     nvs_handle_t h = 0;
     if (openRw(h)) {
         (void)nvs_erase_all(h);
@@ -107,14 +112,19 @@ std::string previousRun()
     }
     const std::string last = getStr(h, "step");
     const std::string part = getStr(h, "part");
+    const std::string crash = getStr(h, "crash");
     nvs_close(h);
     if (last.empty()) {
         return {};
     }
-    char why[96];
-    std::snprintf(why, sizeof(why), "(motivo del riavvio di questo avvio: %d)\n",
-                  static_cast<int>(esp_reset_reason()));
-    return "PROVA PRECEDENTE INTERROTTA. Ultimo passo iniziato: " + last + "\n" + why
+    // The reset reason of this boot is not the one of the fault (the board
+    // went through the safe firmware): only the RTC record can tell.
+    const std::string cause = !crash.empty()
+        ? crash
+        : "MISURATO: nessun registro RTC del guasto.\nDEDOTTO: alimentazione mancata del "
+          "tutto (la memoria RTC si perde) oppure registro riscritto dalla sicura; la causa "
+          "non si può stabilire.\n";
+    return "PROVA PRECEDENTE INTERROTTA. Ultimo passo iniziato (NVS): " + last + "\n" + cause
            + "Risultati registrati fino a lì:\n" + (part.empty() ? "(nessuno)\n" : part);
 }
 
