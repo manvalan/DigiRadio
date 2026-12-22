@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2986-DCEE-C8E3-BF59
+// uses-cert: stamp-file GOLD 335D-604F-3579-2986
 /// @file
 /// Reading of the firmware version of the BT1058.
 
@@ -6,6 +6,8 @@
 
 #include <algorithm>
 #include <array>
+#include <cstddef>
+#include <utility>
 
 #include "bt1058/bt_version_constants.hpp"
 
@@ -49,6 +51,18 @@ ModuleFirmware parseModuleFirmware(std::string_view version)
     }
     return UnknownFirmware{
         std::string(version.substr(0, kBtVersionTextMax))};
+}
+
+// uses-cert: stamp GOLD AAD8-37D8-7E9F-300E
+std::span<const RoleCommand> roleCommands(
+    const ModuleFirmware& firmware) noexcept
+{
+    const auto* known = std::get_if<KnownFirmware>(&firmware);
+    if (known == nullptr) {
+        return kBtRolesUnknown;
+    }
+    return kBtRolesByVersion[static_cast<std::size_t>(
+        std::to_underlying(*known))];
 }
 
 }  // namespace bt1058

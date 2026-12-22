@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 1708-28E2-0F88-F31F
+// uses-cert: stamp-file GOLD 34F0-D968-D130-6819
 /// @file
 /// Tests of the firmware version of the BT1058.
 #include <gtest/gtest.h>
 
 #include <string>
 #include <string_view>
+#include <vector>
 
 #include "bt1058/bt_module_firmware.hpp"
 #include "bt1058/bt_version_constants.hpp"
@@ -48,6 +49,25 @@ TEST(ModuleFirmwareTest, AnUnknownTextIsBounded)
     const std::string text(bt1058::kBtVersionTextMax + 1, 'x');
     const auto read = std::get<UnknownFirmware>(parseModuleFirmware(text));
     EXPECT_EQ(read.text, std::string(bt1058::kBtVersionTextMax, 'x'));
+}
+
+/// The role command of each known version, and both, MODCFG first, on an
+/// unknown one.
+// uses-cert: stamp GOLD 417F-B9EE-15CF-9F49
+TEST(ModuleFirmwareTest, EachVersionHasItsRoleCommands)
+{
+    using bt1058::RoleCommand;
+    const auto roles = [](const ModuleFirmware& firmware) {
+        const auto order = bt1058::roleCommands(firmware);
+        return std::vector<RoleCommand>(order.begin(), order.end());
+    };
+    EXPECT_EQ(roles(KnownFirmware::V2_1_0),
+              (std::vector{RoleCommand::ModcfgSource}));
+    EXPECT_EQ(roles(KnownFirmware::V2_1_2),
+              (std::vector{RoleCommand::ProfileSource}));
+    EXPECT_EQ(roles(UnknownFirmware{}),
+              (std::vector{RoleCommand::ModcfgSource,
+                           RoleCommand::ProfileSource}));
 }
 
 }  // namespace
