@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BF52-3EAA-9835-FAA9
+// uses-cert: stamp-file GOLD 6F28-D92C-A32E-48B4
 /// @file
 /// Exact text of the "radio" member of the health card.
 
@@ -13,7 +13,7 @@ namespace {
 using radio_health::renderRadioMember;
 
 /// The DAB measure of the sample ensemble.
-// uses-cert: stamp GOLD E2A6-72BD-200E-7730
+// uses-cert: stamp GOLD 73C3-A119-BF0D-797F
 radio::DabSignal sampleDab()
 {
     return radio::DabSignal{
@@ -21,7 +21,8 @@ radio::DabSignal sampleDab()
                    radio_test::kSampleDabCnr},
         .fic = {radio_test::kSampleFicQuality, radio_test::kSampleFicErrors,
                 true},
-        .lock = {true, true, radio_test::kSampleDabIndex}};
+        .lock = {radio::Acquisition::Acquired,
+                 radio::SignalValidity::Valid, radio_test::kSampleDabIndex}};
 }
 
 /// A powered radio that booted the firmware of the given band.
@@ -36,10 +37,10 @@ radio::RadioHealth bootedRadio(const radio::Band band)
 }
 
 /// The FM measure of the sample channel.
-// uses-cert: stamp GOLD 48C9-BBD9-A026-705A
+// uses-cert: stamp GOLD 3DEA-3E35-79FF-BE9A
 radio::FmSignal sampleFm()
 {
-    return radio::FmSignal{.rssiDbuv = radio_test::kSampleFmRssi,
+    return radio::FmSignal{.rssi = {radio_test::kSampleFmRssi},
                            .snr =
                                core::Level<core::dB>{radio_test::kSampleFmSnr},
                            .frequency =

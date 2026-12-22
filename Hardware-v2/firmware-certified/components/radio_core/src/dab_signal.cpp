@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6546-9141-30F1-8D6D
+// uses-cert: stamp-file GOLD EEA6-F80F-1304-F6BE
 /// @file
 /// Reading of DAB_DIGRAD_STATUS.
 
@@ -13,10 +13,10 @@ namespace {
 
 using Payload = std::span<const std::uint8_t>;
 
-// uses-cert: stamp GOLD 556A-2541-6906-2FDB
+// uses-cert: stamp GOLD F273-1CF6-493B-CB41
 DabLevels levelsOf(Payload payload) noexcept
 {
-    return {static_cast<std::int8_t>(payload[kDigradRssiAt]),
+    return {{static_cast<std::int8_t>(payload[kDigradRssiAt])},
             core::Level<core::dB>{
                 static_cast<std::int8_t>(payload[kDigradSnrAt])},
             core::Level<core::dB>{payload[kDigradCnrAt]}};
@@ -30,11 +30,14 @@ DabFic ficOf(Payload payload) noexcept
             (payload[kDigradFlagsAt] & kDigradFicErrorBit) != 0};
 }
 
-// uses-cert: stamp GOLD 9F77-0EEE-E241-4D2C
+// uses-cert: stamp GOLD 3D21-DE54-8E5B-4AB6
 DabLock lockOf(Payload payload) noexcept
 {
-    return {(payload[kDigradFlagsAt] & kDigradAcquiredBit) != 0,
-            payload[kDigradFicQualityAt] > 0,
+    const bool acquired =
+        (payload[kDigradFlagsAt] & kDigradAcquiredBit) != 0;
+    const bool received = payload[kDigradFicQualityAt] > 0;
+    return {acquired ? Acquisition::Acquired : Acquisition::Searching,
+            received ? SignalValidity::Valid : SignalValidity::Invalid,
             DabChannelIndex{payload[kDigradTuneIndexAt]}};
 }
 

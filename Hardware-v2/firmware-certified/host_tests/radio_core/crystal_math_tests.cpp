@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0B96-8F0E-868B-3855
+// uses-cert: stamp-file GOLD C330-7289-6542-19F4
 /// @file
 /// Tests of the pure calculations of the calibration.
 
@@ -16,13 +16,13 @@ namespace {
 using radio_test::kBody;
 
 /// A good reading with that error.
-// uses-cert: stamp GOLD CAEC-E579-95FD-CAF6
+// uses-cert: stamp GOLD 2B21-A84B-D52C-6D0F
 radio::FmSignal reading(std::int32_t ppm)
 {
-    return radio::FmSignal{.rssiDbuv = radio_test::kGoodRssi,
+    return radio::FmSignal{.rssi = {radio_test::kGoodRssi},
                            .snr = core::Level<core::dB>{radio_test::kGoodSnr},
                            .freqOffset = core::Deviation<core::ppm>(ppm),
-                           .valid = true};
+                           .validity = radio::SignalValidity::Valid};
 }
 
 /// A full set of equal readings.
@@ -51,12 +51,12 @@ radio::XtalError refused(const std::vector<radio::FmSignal>& readings)
 }
 
 /// Makes all readings but the first count bad.
-// uses-cert: stamp GOLD 5391-E447-08F5-937E
+// uses-cert: stamp GOLD 567E-A907-9AF7-2A36
 std::vector<radio::FmSignal> onlyGood(std::size_t count)
 {
     auto readings = steady();
     for (std::size_t i = count; i < readings.size(); ++i) {
-        readings[i].valid = false;
+        readings[i].validity = radio::SignalValidity::Invalid;
     }
     return readings;
 }
@@ -92,11 +92,11 @@ TEST(EstimateOffset, NeedsEnoughGoodReadings)
     EXPECT_EQ(estimated(onlyGood(radio_test::kEnoughGood)), kBody);
 }
 
-// uses-cert: stamp GOLD DA61-9D1C-30BA-FDD7
+// uses-cert: stamp GOLD C20F-2AB6-1B28-2EA7
 TEST(EstimateOffset, IgnoresReadingsThatCannotBeTrusted)
 {
     auto readings = onlyGood(radio_test::kEnoughGood);
-    readings[0].rssiDbuv = radio_test::kWeakRssi;
+    readings[0].rssi.dbuv = radio_test::kWeakRssi;
     EXPECT_EQ(refused(readings), radio::XtalError::WeakSignal);
     readings[0] = reading(kBody);
     readings[0].snr = core::Level<core::dB>{radio_test::kWeakSnr};

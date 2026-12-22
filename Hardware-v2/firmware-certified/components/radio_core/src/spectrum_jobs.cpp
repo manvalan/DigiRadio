@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A389-1AEF-2F10-3DDB
+// uses-cert: stamp-file GOLD EB4D-47BF-551B-DF2F
 /// @file
 /// The two spectra.
 
@@ -26,23 +26,23 @@ core::Ratio<core::percent> shareOf(std::size_t done, std::size_t all) noexcept
 }
 
 /// The point of a FM measure at the frequency asked.
-// uses-cert: stamp GOLD 3712-8B73-60CB-9B08
+// uses-cert: stamp GOLD BB59-324A-D22C-2E4B
 SpectrumPoint fmPoint(core::Frequency<core::kHz> at,
                       const FmSignal& signal) noexcept
 {
     return {.frequency = at,
-            .rssi = SignalStrength{signal.rssiDbuv},
+            .rssi = signal.rssi,
             .snr = signal.snr};
 }
 
 /// The point of a DAB channel.
-// uses-cert: stamp GOLD F174-BDDD-9AED-393C
+// uses-cert: stamp GOLD 2C19-8EB9-DD66-25C6
 SpectrumPoint dabPoint(const DabChannel& channel,
                        const DabSignal& signal) noexcept
 {
     return {.frequency = channel.frequency(),
             .channel = channel,
-            .rssi = SignalStrength{signal.levels.rssi},
+            .rssi = signal.levels.rssi,
             .snr = signal.levels.snr,
             .dab = DabPointLevels{signal.levels.cnr, signal.fic.quality}};
 }
