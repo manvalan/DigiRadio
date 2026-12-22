@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6DAA-2A6B-D77B-BF9A
+// uses-cert: stamp-file GOLD 0A3D-20E9-CEB5-F646
 /// @file
 /// What the radio task can be asked to do.
 #pragma once
@@ -50,8 +50,9 @@ struct StartService {
 // uses-cert: stamp GOLD 9A99-4CB5-E197-AD77
 struct StopService {};
 
-/// Read the signal of the running band again, for the health. Ok, with
-/// nothing to do, when no application runs.
+/// Read the signal of the running band again, for the health, and on DAB
+/// the service list when the chip has a new one. Ok, with nothing to do,
+/// when no application runs.
 // uses-cert: stamp GOLD A88D-90FD-E498-852C
 struct Refresh {};
 
