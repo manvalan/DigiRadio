@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 2566
+      "gold": 2570
     },
     "class": {
-      "gold": 2811
+      "gold": 2815
     },
     "function": {
-      "gold": 10496
+      "gold": 10506
     }
   },
   "failures": {},
@@ -234557,6 +234557,58 @@
     },
     {
       "kind": "module",
+      "name": "components/setup_ap/include/setup_ap/wifi_setup_adapter.hpp",
+      "path": "components/setup_ap/include/setup_ap/wifi_setup_adapter.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        35
+      ],
+      "sha256": "02cea60474efd25257ae5c12995b51da948771eef5a49a69c20a9204b9cae968",
+      "metrics": {
+        "length_lines": 33,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "8BB9-8DCE-7FA4-34A8",
+      "children": [
+        {
+          "kind": "class",
+          "name": "setup_ap::WifiSetupAdapter",
+          "path": "components/setup_ap/include/setup_ap/wifi_setup_adapter.hpp",
+          "language": "cpp",
+          "lines": [
+            17,
+            33
+          ],
+          "sha256": "4e2e65b25adff398a7d2b870442b877b40f9830fa46d8d3ff29178ea34070dd2",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 3,
+            "length_lines": 17,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 5
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9E10-E076-2684-9941",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/setup_ap/src/rank_networks.cpp",
       "path": "components/setup_ap/src/rank_networks.cpp",
       "language": "cpp",
@@ -234840,12 +234892,164 @@
     },
     {
       "kind": "module",
+      "name": "components/setup_ap/src/wifi_setup_adapter.cpp",
+      "path": "components/setup_ap/src/wifi_setup_adapter.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        31
+      ],
+      "sha256": "c10bb21dc5ad160f87448427630d52387120d2b09b640ccfc38e299ddd4157a1",
+      "metrics": {
+        "length_lines": 31,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "B677-35FC-EEB4-1A68",
+      "children": [
+        {
+          "kind": "class",
+          "name": "setup_ap::WifiSetupAdapter",
+          "path": "components/setup_ap/src/wifi_setup_adapter.cpp",
+          "language": "cpp",
+          "lines": [
+            8,
+            29
+          ],
+          "sha256": "e887cfb51a690f55bd2f6d5e647ad23f6d9be0e835ff9e08d65365373dc31260",
+          "metrics": {
+            "length_lines": 22
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "952A-B597-96FE-49C2",
+          "children": [
+            {
+              "kind": "function",
+              "name": "setup_ap::WifiSetupAdapter::WifiSetupAdapter",
+              "path": "components/setup_ap/src/wifi_setup_adapter.cpp",
+              "language": "cpp",
+              "lines": [
+                8,
+                12
+              ],
+              "sha256": "dfffcd3f8fa8f4aeb8a10985849dfd7de1ef2f80a5fe609c0da809b39838fa35",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 5,
+                "max_line_width": 74,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "AAF1-CD7D-E8AE-3788",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "setup_ap::WifiSetupAdapter::store",
+              "path": "components/setup_ap/src/wifi_setup_adapter.cpp",
+              "language": "cpp",
+              "lines": [
+                14,
+                24
+              ],
+              "sha256": "e28fa626627ce14e7549050954fbe9fc0fb9ab10b1c04a2e3465c64c861924fd",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 11,
+                "max_line_width": 62,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "8926-7C8B-0C6F-B79C",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "setup_ap::WifiSetupAdapter::forget",
+              "path": "components/setup_ap/src/wifi_setup_adapter.cpp",
+              "language": "cpp",
+              "lines": [
+                26,
+                29
+              ],
+              "sha256": "accaa3fb8cfce2a2f20810b1e991fcaec890d8d3a6d4a3766b50f4f0e227e762",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 64,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "9318-371B-C8D7-EECC",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/setup_ap_shell/include/setup_ap_shell/idf_scan_driver.hpp",
       "path": "components/setup_ap_shell/include/setup_ap_shell/idf_scan_driver.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        17
+        2,
+        19
       ],
       "sha256": "d6a3e7678f8ea6984f7fb193434c9ff92f16e854854e2ab35a4b19ff476da621",
       "metrics": {
@@ -234868,8 +235072,8 @@
           "path": "components/setup_ap_shell/include/setup_ap_shell/idf_scan_driver.hpp",
           "language": "cpp",
           "lines": [
-            11,
-            15
+            13,
+            17
           ],
           "sha256": "fcf8179ca261e50766418d23ef29f5e0d247205fd8d24a0c87882f6cf077fee4",
           "metrics": {
@@ -234896,8 +235100,8 @@
       "path": "components/setup_ap_shell/include/setup_ap_shell/scan_shell_constants.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        13
+        2,
+        14
       ],
       "sha256": "23d149ac9382c4ed15b179929b5162fc6588aebab7f9695b472c80e2741ab0d8",
       "metrics": {
@@ -234921,8 +235125,8 @@
       "path": "components/setup_ap_shell/src/idf_scan_driver.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        102
+        2,
+        109
       ],
       "sha256": "745d341adef0bc8ed360cfd454f6f2b2db87b89ae2b5ed14f53bcea66b63a5a7",
       "metrics": {
@@ -234945,8 +235149,8 @@
           "path": "components/setup_ap_shell/src/idf_scan_driver.cpp",
           "language": "cpp",
           "lines": [
-            37,
-            43
+            39,
+            45
           ],
           "sha256": "4efdcf94f62836773eac94631e22e35b7844a332242690dd03fe33f2d4005b35",
           "metrics": {
@@ -234980,8 +235184,8 @@
           "path": "components/setup_ap_shell/src/idf_scan_driver.cpp",
           "language": "cpp",
           "lines": [
-            46,
-            50
+            49,
+            53
           ],
           "sha256": "17e0b7d51c25d114148f76ec30718bb4b730cf861952f138a425f24fa4929dc9",
           "metrics": {
@@ -235015,8 +235219,8 @@
           "path": "components/setup_ap_shell/src/idf_scan_driver.cpp",
           "language": "cpp",
           "lines": [
-            53,
-            58
+            57,
+            62
           ],
           "sha256": "c7d3ccc386b1e85515ce00eb909f4d460aeb40773863aa390f5e5b8bfa8d4b7a",
           "metrics": {
@@ -235050,8 +235254,8 @@
           "path": "components/setup_ap_shell/src/idf_scan_driver.cpp",
           "language": "cpp",
           "lines": [
-            61,
-            69
+            66,
+            74
           ],
           "sha256": "8bcd1c4c8e6fda2007cbaeff4161232ba27c7daebbae01dab6418a21bdbd522e",
           "metrics": {
@@ -235085,8 +235289,8 @@
           "path": "components/setup_ap_shell/src/idf_scan_driver.cpp",
           "language": "cpp",
           "lines": [
-            72,
-            88
+            78,
+            94
           ],
           "sha256": "df38d39527cd2c4a36a55ad5aa1820a7d5e9103574642ccba23a776742c5ae75",
           "metrics": {
@@ -235120,8 +235324,8 @@
           "path": "components/setup_ap_shell/src/idf_scan_driver.cpp",
           "language": "cpp",
           "lines": [
-            92,
-            100
+            99,
+            107
           ],
           "sha256": "e15f490a681cf916260fa051af3748b00d38c60bef0a4f0ca60e64b1d3e9ee2c",
           "metrics": {
@@ -235139,8 +235343,8 @@
               "path": "components/setup_ap_shell/src/idf_scan_driver.cpp",
               "language": "cpp",
               "lines": [
-                92,
-                100
+                99,
+                107
               ],
               "sha256": "54e5761db24e0e0b4f9357b6acb98000887ded9fbfc3f9e6c2304d850d581437",
               "metrics": {
@@ -493082,6 +493286,31 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/setup_ap/setup_test_constants.hpp",
+      "path": "host_tests/setup_ap/setup_test_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        13
+      ],
+      "sha256": "43efc3e522d39a4ded62a58168bed7456c512c80cb3ce0f4c1e4fb8c0b042019",
+      "metrics": {
+        "length_lines": 12,
+        "max_line_width": 53,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "0759-80E2-B34B-BA23",
+      "children": []
+    },
+    {
+      "kind": "module",
       "name": "host_tests/setup_ap/wifi_scan_tests.cpp",
       "path": "host_tests/setup_ap/wifi_scan_tests.cpp",
       "language": "cpp",
@@ -493602,6 +493831,330 @@
           "level": "gold",
           "certified": true,
           "stamp": "5868-4CBC-905F-E4ED",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/setup_ap/wifi_setup_tests.cpp",
+      "path": "host_tests/setup_ap/wifi_setup_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        89
+      ],
+      "sha256": "468e12c24e43d08d097bb3ad27080ad4aea7b9d152d4661bbfcbf39a86b0cdfb",
+      "metrics": {
+        "length_lines": 79,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "D5A4-EA5F-40F4-5619",
+      "children": [
+        {
+          "kind": "class",
+          "name": "setup_ap_test::FakeSink",
+          "path": "host_tests/setup_ap/wifi_setup_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            21,
+            45
+          ],
+          "sha256": "447e0c2fab31790fd82d0391d410418cabe94917a55cf7375449582cbbee0d32",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 3,
+            "length_lines": 22,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 4
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1749-1F58-9170-9496",
+          "children": [
+            {
+              "kind": "function",
+              "name": "setup_ap_test::FakeSink::FakeSink",
+              "path": "host_tests/setup_ap/wifi_setup_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                25,
+                25
+              ],
+              "sha256": "ec5f644ff266b589f66b614f25b82824dbb6d5f26bb8b9e88c4167a3d2872975",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 1,
+                "max_line_width": 73,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "1A31-FCE6-EA15-3F3A",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "setup_ap_test::FakeSink::fail",
+              "path": "host_tests/setup_ap/wifi_setup_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                29,
+                29
+              ],
+              "sha256": "2446a8d21951b194a9ddf8bd5f317a055f09f7f1ef78e9ab963163e59d7f278f",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 36,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "59E3-9AA0-03DC-3CCA",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "setup_ap_test::FakeSink::save",
+              "path": "host_tests/setup_ap/wifi_setup_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                32,
+                40
+              ],
+              "sha256": "22e7138f9afeaafed408ce4960d2fa3c5f9a628102baf47a1ad5683458ae508a",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 9,
+                "max_line_width": 70,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "5578-9CD4-167B-8E45",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "setup_ap_test::WifiSetupAdapterTest",
+          "path": "host_tests/setup_ap/wifi_setup_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            49,
+            57
+          ],
+          "sha256": "156e0df88346bb9d451278bd5af5309853b2edb073762abe4231a9dadbf6a881",
+          "metrics": {
+            "field_count": 5,
+            "method_count": 0,
+            "length_lines": 9,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BA98-570C-CCE2-7741",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "setup_ap_test::TEST_F(WifiSetupAdapterTest,savesThroughTheSink)",
+          "path": "host_tests/setup_ap/wifi_setup_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            60,
+            64
+          ],
+          "sha256": "ad45691f6badbbd175a39ab2b993165d63642fc597670434b9a502fef0b6a283",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 55,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "541B-BDFE-0234-E55F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "setup_ap_test::TEST_F(WifiSetupAdapterTest,writesNothingDuringAnUpdate)",
+          "path": "host_tests/setup_ap/wifi_setup_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            67,
+            72
+          ],
+          "sha256": "d37b4feb78a39ef06cf310f59178a1f3223e1ad24952f04ba4bb327222b7a59f",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9CD1-75CC-0072-24D0",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "setup_ap_test::TEST_F(WifiSetupAdapterTest,reportsAFailedSave)",
+          "path": "host_tests/setup_ap/wifi_setup_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            75,
+            79
+          ],
+          "sha256": "21c1807fe3fcd3089bff661294d37d0a80dbc31102b491b48c9c8a692cedacc7",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E106-6F69-0C00-4C3F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "setup_ap_test::TEST_F(WifiSetupAdapterTest,doesNotOfferToForget)",
+          "path": "host_tests/setup_ap/wifi_setup_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            82,
+            86
+          ],
+          "sha256": "97cafa641852c07879dee3a55a140b984da4febf64ac6402e498f9b506e8cfc2",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4E4D-0EFF-7D68-972C",
           "children": []
         }
       ]
@@ -507826,5 +508379,5 @@
       ]
     }
   ],
-  "certificate_id": "EB07-A8E6-4C41-4A85"
+  "certificate_id": "F1AA-9BDE-B015-3B2C"
 }
