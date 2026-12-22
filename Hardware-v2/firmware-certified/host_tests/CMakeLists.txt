@@ -1639,6 +1639,7 @@ add_library(net_shell_logic
   ../components/net_shell/src/api_server.cpp
   ../components/net_shell/src/long_route.cpp
   ../components/net_shell/src/slide_route.cpp
+  ../components/net_shell/src/static_page_route.cpp
   ../components/net_shell/src/long_worker_task.cpp
   ../components/net_shell/src/mdns_announcer.cpp)
 target_include_directories(net_shell_logic PUBLIC
@@ -2455,6 +2456,12 @@ target_include_directories(slide_route_tests PRIVATE net_api boot_shell)
 target_link_libraries(slide_route_tests PRIVATE net_shell_logic
   boot_shell_fakes GTest::gtest_main)
 add_test(NAME slide_route_tests COMMAND slide_route_tests)
+
+add_executable(static_page_route_tests
+  net_shell/static_page_route_tests.cpp)
+target_link_libraries(static_page_route_tests PRIVATE net_shell_logic
+  boot_shell_fakes GTest::gtest_main)
+add_test(NAME static_page_route_tests COMMAND static_page_route_tests)
 
 add_executable(antenna_calibration_tests
   net_api/antenna_calibration_tests.cpp)
