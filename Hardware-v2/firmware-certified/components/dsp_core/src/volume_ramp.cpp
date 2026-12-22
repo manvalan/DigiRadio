@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 71AC-44A4-C415-D74B
+// uses-cert: stamp-file GOLD DAB5-DE6D-D5F1-1190
 /// @file
 /// Volume that moves in small steps on the ADAU1452.
 
@@ -26,7 +26,21 @@ std::expected<std::int32_t, DspError> volumeWord(double db)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 1507-B221-5EBA-FCF9
+// uses-cert: stamp GOLD 2C37-89BB-86ED-D02C
+std::expected<void, DspError> VolumeRamp::setLoudness(
+    LoudnessMode mode, const ChannelLevels& held)
+{
+    loudness_ = mode;
+    if (mode == LoudnessMode::Off) {
+        return writer_.writeWord(kCellLoudnessLevel, kLoudnessFlat);
+    }
+    return volumeWord(std::min(held.leftDb, held.rightDb))
+        .and_then([this](std::int32_t word) {
+            return writer_.writeWord(kCellLoudnessLevel, word);
+        });
+}
+
+// uses-cert: stamp GOLD 4933-D374-384B-30DC
 std::expected<void, DspError> VolumeRamp::rampTo(
     const ChannelLevels& from, double targetDb)
 {
@@ -48,7 +62,7 @@ std::expected<void, DspError> VolumeRamp::rampTo(
 
 // Uneven channels (a step cut short by a bus error) are both brought to the
 // lower of the two levels, so that none gets louder.
-// uses-cert: stamp GOLD 681E-1CD0-688F-1159
+// uses-cert: stamp GOLD FEE3-DBF5-D84C-4E19
 std::expected<void, DspError> VolumeRamp::balance(const ChannelLevels& from)
 {
     if (from.leftDb == from.rightDb) {
@@ -58,13 +72,15 @@ std::expected<void, DspError> VolumeRamp::balance(const ChannelLevels& from)
         .transform([this] { delay_.waitMs(kVolumeStepWaitMs); });
 }
 
-// uses-cert: stamp GOLD DCBE-0F7B-8D2E-9DA8
+// uses-cert: stamp GOLD 595A-17A4-38F7-43BB
 std::expected<void, DspError> VolumeRamp::writeStep(double db)
 {
     const auto loadAll = [this](std::int32_t word) {
+        const auto level =
+            loudness_ == LoudnessMode::On ? word : kLoudnessFlat;
         return writer_.writeStereo(kMasterVolCells, word).and_then(
-            [this, word] {
-                return writer_.writeWord(kCellLoudnessLevel, word);
+            [this, level] {
+                return writer_.writeWord(kCellLoudnessLevel, level);
             });
     };
     return volumeWord(db).and_then(loadAll).transform(

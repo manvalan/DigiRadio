@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 37CC-86D0-994B-BBE8
+// uses-cert: stamp-file GOLD 3C20-A320-6C3E-939D
 /// @file
 /// In-memory fakes of the ADAU1452 ports. Pins, delay and bus write into one
 /// shared log, so a test can check the order across all of them.
@@ -224,7 +224,7 @@ private:
 };
 
 /// Delay that records each wait with its length, without waiting.
-// uses-cert: stamp GOLD 47E8-DF03-343B-4B5F
+// uses-cert: stamp GOLD 266F-DFCD-B890-0323
 class FakeDelay : public IDspDelay {
 public:
     /// Binds the delay to the shared call log.
@@ -236,6 +236,13 @@ public:
     void waitMs(std::uint32_t milliseconds) override
     {
         log_.push_back("delay.wait " + std::to_string(milliseconds));
+    }
+
+    /// Records one short wait in microseconds; no time passes.
+    // uses-cert: stamp GOLD ADC8-4D99-2681-5E03
+    void wait(core::Delay<core::us> time) override
+    {
+        log_.push_back("delay.wait_us " + std::to_string(time.value()));
     }
 
 private:

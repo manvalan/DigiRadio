@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 095A-70DC-A794-6519
+// uses-cert: stamp-file GOLD 8B2D-AB7B-A4F9-24E7
 /// @file
 /// Host tests of the audio control over the DSP task.
 
@@ -20,15 +20,25 @@ using dsp::DspState;
 using dsp::SourceIndex;
 using dsp_ports::test::ScriptedDsp;
 
+/// Enhancement levels as a chip holding them would be read.
+// uses-cert: stamp GOLD 6974-513A-38E2-B284
+dsp::EnhancementLevels levelsAt(int percent)
+{
+    const auto level = dsp::EnhanceLevel::make(percent).value();
+    return {level, level};
+}
+
 /// An adapter over a status the test publishes.
-// uses-cert: stamp GOLD D45E-55F7-A325-92AC
+// uses-cert: stamp GOLD DF30-B745-B85B-2A84
 struct AdapterBench {
     /// Publishes a state, with the chip on the radio input if it runs.
-    // uses-cert: stamp GOLD 09AE-DBB1-968E-45A2
-    void publish(DspState state)
+    // uses-cert: stamp GOLD FF4B-8F29-4C69-C5FB
+    void publish(DspState state,
+                 int percent = dsp::test::kLevelFull)
     {
         snapshot.publish({state, std::nullopt, dsp::AudioSettings{
-            dsp_ports::test::kOtherDb, false, SourceIndex::Radio}});
+            dsp_ports::test::kOtherDb, false, SourceIndex::Radio},
+            {}, {}, levelsAt(percent)});
     }
 
     /// Commands of the adapter.
@@ -86,6 +96,21 @@ TEST(AudioControlAdapter, ShowsThePublishedStatus)
     ASSERT_TRUE(seen);
     EXPECT_EQ(seen->source, api::AudioSource::Radio);
     EXPECT_EQ(seen->master.leftDb, dsp_ports::test::kOtherDb);
+}
+
+/// The levels shown are those read from the chip, and a profile that
+/// repeats them is accepted.
+// uses-cert: stamp GOLD 473B-D2B6-24BB-FA65
+TEST(AudioControlAdapter, ShowsAndAcceptsTheLevelsReadFromTheChip)
+{
+    AdapterBench bench;
+    bench.publish(DspState::Running, dsp::test::kLevelHalf);
+    const auto seen = bench.adapter.profile();
+    ASSERT_TRUE(seen);
+    EXPECT_EQ(seen->enhancements.stereoLevel, dsp::test::kLevelHalf);
+    EXPECT_EQ(seen->enhancements.bassLevel, dsp::test::kLevelHalf);
+    ScriptedDsp chip{bench.mailbox};
+    EXPECT_TRUE(bench.adapter.apply(*seen));
 }
 
 /// Reading the profile reaches neither the bus nor the mailbox.
