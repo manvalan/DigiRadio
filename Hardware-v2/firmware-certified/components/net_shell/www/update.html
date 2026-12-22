@@ -3,10 +3,1059 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aggiornamento DigiRadio</title>
+<title>Aggiorna la radio</title>
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; margin: 0 auto;
+    max-width: 32rem; padding: 1rem; line-height: 1.45;
+    background: #f3f2ef; color: #1c1c1e; }
+  h1 { font-size: 1.5rem; }
+  button { display: block; width: 100%; margin: 0.75rem 0; padding: 0.9rem;
+    font: inherit; font-weight: 600; border: 0; border-radius: 0.6rem;
+    background: #a84f00; color: #fff; }
+  button:disabled { opacity: 0.5; }
+  [hidden] { display: none !important; }
+  progress { width: 100%; }
+  .box { border: 2px solid #a84f00; border-radius: 0.6rem; padding: 0.75rem;
+    background: #fff; white-space: pre-line; }
+  #notes { white-space: pre-line; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #0b0c10; color: #f1f2f4; }
+    .box { background: #16181d; }
+  }
+</style>
 </head>
 <body>
-<h1>Aggiornamento DigiRadio</h1>
-<p>La pagina di aggiornamento non &egrave; ancora disponibile.</p>
+<h1>Aggiorna la radio</h1>
+<p id="running"></p>
+<p id="offer"></p>
+<p id="notes"></p>
+<p id="status" role="status" aria-live="polite">Un momento…</p>
+<progress id="progress" max="1" value="0" hidden></progress>
+<p id="warning" class="box" hidden></p>
+<button id="download" type="button" hidden>Scarica</button>
+<button id="save" type="button" hidden>Salva il file</button>
+<button id="install" type="button" hidden>Aggiorna</button>
+<p id="rescue" class="box" hidden></p>
+<noscript><p>Per aggiornare la radio serve JavaScript.</p></noscript>
+<script>
+// Every address, limit, time and offset of the update page: no code here.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  DR.config = Object.freeze({
+    // The only site the page reads from. Tests replace it.
+    siteBase: "https://digiradio.michelebigi.it",
+    firmwarePath: "/firmware/v2/",
+    manifestName: "manifest.json",
+    board: "digiradio-v2",
+    project: "digiradio_certified",
+    safeMarker: "DigiRadio v2",
+    // Where the safe image answers on its own access point.
+    safeApAddress: "192.168.4.1",
+  });
+
+  DR.limits = Object.freeze({
+    manifestBytes: 4096,
+    imageBytes: 4 * 1024 * 1024,
+    replyBytes: 64 * 1024,
+    approvedEntries: 16,
+    versionTextLength: 31,
+    digestHexDigits: 64,
+  });
+
+  DR.times = Object.freeze({
+    requestTimeoutMs: 4000,
+    siteTimeoutMs: 15000,
+    stallTimeoutMs: 30000,
+    deliveryTimeoutMs: 180000,
+    pollMs: 2000,
+    safeWaitMs: 120000,
+    productionWaitMs: 180000,
+    safeSettleMs: 30000,
+  });
+
+  DR.http = Object.freeze({
+    ok: 200,
+    badRequest: 400,
+    notFound: 404,
+    conflict: 409,
+    serverError: 500,
+  });
+
+  // ESP-IDF v6.1, components/esp_app_format/include/esp_app_desc.h and
+  // components/bootloader_support/include/esp_app_format.h:
+  //   esp_image_header_t          24 bytes; magic 0xE9 at 0,
+  //                               hash_appended at 23
+  //   esp_image_segment_header_t   8 bytes
+  //   esp_app_desc_t at 32 (256 bytes):
+  //     +0   magic_word 0xABCD5432, little endian  -> file offset 32
+  //     +16  version[32]                           -> file offset 48
+  //     +48  project_name[32]                      -> file offset 80
+  DR.imageLayout = Object.freeze({
+    imageMagic: 0xe9,
+    hashAppendedAt: 23,
+    hashAppendedYes: 1,
+    descriptorAt: 32,
+    descriptorBytes: 256,
+    descriptorMagic: 0xabcd5432,
+    versionAt: 48,
+    projectAt: 80,
+    textBytes: 32,
+    digestBytes: 32,
+  });
+}
+// The numbers of SHA-256 (FIPS 180-4): no code here.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  DR.shaNumbers = Object.freeze({
+    blockBytes: 64,
+    lengthBytes: 8,
+    rounds: 64,
+    inputWords: 16,
+    wordBytes: 4,
+    wordBits: 32,
+    byteBits: 8,
+    wordHexDigits: 8,
+    padMarker: 0x80,
+    wordRange: 0x100000000,
+  });
+
+  // Rotations and shifts of the four mixing functions (4.1.2).
+  DR.shaMix = Object.freeze({
+    small0: { first: 7, second: 18, shift: 3 },
+    small1: { first: 17, second: 19, shift: 10 },
+    big0: { first: 2, second: 13, third: 22 },
+    big1: { first: 6, second: 11, third: 25 },
+  });
+
+  // How far back the message schedule looks (6.2.2).
+  DR.shaLookback = Object.freeze({ far: 16, early: 15, middle: 7, near: 2 });
+
+  DR.shaInitial = Object.freeze([
+    0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
+    0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19]);
+
+  DR.shaRounds = Object.freeze([
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1,
+    0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3,
+    0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786,
+    0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147,
+    0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13,
+    0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b,
+    0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a,
+    0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208,
+    0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2]);
+}
+// The page's error type and the small text helpers.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  // A message for the person, in Italian.
+  DR.UpdateError = class extends Error {};
+
+  const hexRadix = "0123456789abcdef".length;
+
+  // Every value of `values` as `digits` lowercase hex digits, joined.
+  DR.toHex = (values, digits) => Array.from(values,
+    (value) => value.toString(hexRadix).padStart(digits, "0")).join("");
+
+  // The value, or null when the bytes are not UTF-8 JSON.
+  DR.parseJson = (bytes) => {
+    try {
+      return JSON.parse(new TextDecoder("utf-8", { fatal: true })
+        .decode(bytes));
+    } catch (error) {
+      return null;
+    }
+  };
+}
+// SHA-256 (FIPS 180-4) in plain JavaScript: crypto.subtle does not exist on
+// an http page.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+  const sizes = DR.shaNumbers;
+
+  const rotate = (x, n) => (x >>> n) | (x << (sizes.wordBits - n));
+
+  const small = (x, mix) =>
+    rotate(x, mix.first) ^ rotate(x, mix.second) ^ (x >>> mix.shift);
+
+  const big = (x, mix) =>
+    rotate(x, mix.first) ^ rotate(x, mix.second) ^ rotate(x, mix.third);
+
+  // The big-endian word that starts at `at`.
+  const wordAt = (data, at) => new DataView(data.buffer,
+    data.byteOffset + at, sizes.wordBytes).getInt32(0);
+
+  function schedule(w, data, offset) {
+    const back = DR.shaLookback;
+    for (let i = 0; i < sizes.inputWords; i += 1) {
+      w[i] = wordAt(data, offset + i * sizes.wordBytes);
+    }
+    for (let i = sizes.inputWords; i < sizes.rounds; i += 1) {
+      const s0 = small(w[i - back.early], DR.shaMix.small0);
+      const s1 = small(w[i - back.near], DR.shaMix.small1);
+      w[i] = (w[i - back.far] + s0 + w[i - back.middle] + s1) | 0;
+    }
+  }
+
+  // One round: the eight working variables, with `keyed` = K[i] + W[i].
+  function round([a, b, c, d, e, f, g, h], keyed) {
+    const choose = (e & f) ^ (~e & g);
+    const t1 = (h + big(e, DR.shaMix.big1) + choose + keyed) | 0;
+    const majority = (a & b) ^ (a & c) ^ (b & c);
+    const t2 = (big(a, DR.shaMix.big0) + majority) | 0;
+    return [(t1 + t2) | 0, a, b, c, (d + t1) | 0, e, f, g];
+  }
+
+  function compress(state, w) {
+    let working = Array.from(state);
+    for (let i = 0; i < sizes.rounds; i += 1) {
+      working = round(working, (DR.shaRounds[i] + w[i]) | 0);
+    }
+    working.forEach((word, i) => {
+      state[i] += word;
+    });
+  }
+
+  // The padding that closes a message of `length` bytes, `held` of them
+  // still waiting for a whole block.
+  function padding(length, held) {
+    const spare = sizes.blockBytes - sizes.lengthBytes;
+    const blocks = held < spare ? 1 : 2;
+    const tail = new Uint8Array(blocks * sizes.blockBytes - held);
+    tail[0] = sizes.padMarker;
+    const bits = length * sizes.byteBits;
+    const view = new DataView(tail.buffer);
+    const at = tail.length - sizes.lengthBytes;
+    view.setUint32(at, Math.floor(bits / sizes.wordRange));
+    view.setUint32(at + sizes.wordBytes, bits >>> 0);
+    return tail;
+  }
+
+  class Sha256 {
+    constructor() {
+      this.state = new Int32Array(DR.shaInitial);
+      this.words = new Int32Array(sizes.rounds);
+      this.pending = new Uint8Array(sizes.blockBytes);
+      this.held = 0;
+      this.length = 0;
+    }
+
+    block(data, offset) {
+      schedule(this.words, data, offset);
+      compress(this.state, this.words);
+    }
+
+    // Takes any Uint8Array, of any length.
+    update(data) {
+      this.length += data.length;
+      let offset = this.held > 0 ? this.fill(data) : 0;
+      for (; offset + sizes.blockBytes <= data.length;
+        offset += sizes.blockBytes) {
+        this.block(data, offset);
+      }
+      if (offset < data.length) {
+        this.pending.set(data.subarray(offset), 0);
+        this.held = data.length - offset;
+      }
+    }
+
+    fill(data) {
+      const taken = Math.min(sizes.blockBytes - this.held, data.length);
+      this.pending.set(data.subarray(0, taken), this.held);
+      this.held += taken;
+      if (this.held === sizes.blockBytes) {
+        this.block(this.pending, 0);
+        this.held = 0;
+      }
+      return taken;
+    }
+
+    // Closes the hash: call it once.
+    hex() {
+      this.update(padding(this.length, this.held));
+      return DR.toHex(new Uint32Array(this.state.buffer),
+        sizes.wordHexDigits);
+    }
+  }
+
+  DR.Sha256 = Sha256;
+  DR.sha256Hex = (data) => {
+    const hash = new Sha256();
+    hash.update(data);
+    return hash.hex();
+  };
+}
+// Versions are esp_app_desc texts: three numbers, an optional leading "v"
+// and an optional "-suffix". Only the three numbers order them.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  const shape = /^v?(\d+)\.(\d+)\.(\d+)(-[0-9A-Za-z.+_-]+)?$/;
+
+  // The three numbers, or null when the text is not a version.
+  DR.parseVersion = (text) => {
+    if (typeof text !== "string" ||
+        text.length > DR.limits.versionTextLength) {
+      return null;
+    }
+    const match = shape.exec(text);
+    // Group 0 is the whole text, the last group the suffix.
+    return match && match.slice(1, -1).map(Number);
+  };
+
+  // 1 newer, -1 older, 0 equal, null when either is not a version.
+  DR.compareVersions = (left, right) => {
+    const a = DR.parseVersion(left);
+    const b = DR.parseVersion(right);
+    if (!a || !b) {
+      return null;
+    }
+    const at = a.findIndex((part, index) => part !== b[index]);
+    return at < 0 ? 0 : Math.sign(a[at] - b[at]);
+  };
+}
+// The release manifest, with the rules of the radio's own parser: fixed
+// host, https only, under /firmware/v2/, at most 4096 bytes.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  const hexDigits = /^[0-9a-fA-F]*$/;
+  // Plain path segments that do not start with a dot: no "..", no "%".
+  const segment = "[A-Za-z0-9_-][A-Za-z0-9._-]*";
+  const filePath = new RegExp(`^(${segment}/)*${segment}$`);
+
+  const isDigest = (value) => typeof value === "string" &&
+    value.length === DR.limits.digestHexDigits && hexDigits.test(value);
+
+  function isFirmwareUrl(value) {
+    const prefix = DR.config.siteBase + DR.config.firmwarePath;
+    return typeof value === "string" && value.startsWith(prefix) &&
+      filePath.test(value.slice(prefix.length));
+  }
+
+  const rules = {
+    schema: (value) => value === 1,
+    board: (value) => value === DR.config.board,
+    project: (value) => value === DR.config.project,
+    version: (value) => DR.parseVersion(value) !== null,
+    size: (value) => Number.isInteger(value) && value > 0 &&
+      value <= DR.limits.imageBytes,
+    sha256: isDigest,
+    url: isFirmwareUrl,
+    notes: (value) => typeof value === "string",
+    approved: (value) => Array.isArray(value) &&
+      value.length <= DR.limits.approvedEntries && value.every(isDigest),
+  };
+
+  const invalid = () => new DR.UpdateError(
+    "Le informazioni sull'aggiornamento sul sito non sono valide.");
+
+  DR.parseManifest = (bytes) => {
+    const manifest = bytes.length <= DR.limits.manifestBytes &&
+      DR.parseJson(bytes);
+    if (!manifest || !Object.entries(rules)
+      .every(([name, holds]) => holds(manifest[name]))) {
+      throw invalid();
+    }
+    return { ...manifest, sha256: manifest.sha256.toLowerCase() };
+  };
+}
+// What the page checks in a downloaded image before the radio gets it.
+// The layout of the image is DR.imageLayout.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  const printable = /^[\x20-\x7e]+$/;
+
+  const fail = (message) => {
+    throw new DR.UpdateError(message);
+  };
+
+  // A NUL-terminated printable ASCII text, or null.
+  function readText(image, at) {
+    const field = image.subarray(at, at + DR.imageLayout.textBytes);
+    const end = field.indexOf(0);
+    const text = end < 0 ? null : String.fromCharCode(...field.slice(0, end));
+    return text && printable.test(text) ? text : null;
+  }
+
+  function isAppImage(image) {
+    const layout = DR.imageLayout;
+    if (image.length < layout.descriptorAt + layout.descriptorBytes) {
+      return false;
+    }
+    const view = new DataView(image.buffer, image.byteOffset);
+    return image[0] === layout.imageMagic &&
+      view.getUint32(layout.descriptorAt, true) === layout.descriptorMagic;
+  }
+
+  // The digest ESP-IDF appends to the image: the one that
+  // esp_partition_get_sha256 reports for a running app.
+  function appendedDigest(image) {
+    const layout = DR.imageLayout;
+    if (image[layout.hashAppendedAt] !== layout.hashAppendedYes) {
+      return null;
+    }
+    return DR.toHex(image.subarray(image.length - layout.digestBytes), 2);
+  }
+
+  function checkShape(image, manifest) {
+    if (image.length !== manifest.size ||
+        image.length > DR.limits.imageBytes) {
+      fail("Il file scaricato ha una dimensione sbagliata.");
+    }
+    if (!isAppImage(image)) {
+      fail("Il file scaricato non è un firmware.");
+    }
+  }
+
+  function checkIdentity(image, manifest) {
+    if (readText(image, DR.imageLayout.projectAt) !== DR.config.project) {
+      fail("Il file scaricato non è per questa radio.");
+    }
+    if (readText(image, DR.imageLayout.versionAt) !== manifest.version) {
+      fail("La versione del file non è quella annunciata dal sito.");
+    }
+  }
+
+  function checkContent(image, manifest, running) {
+    const digest = DR.sha256Hex(image);
+    if (digest !== manifest.sha256) {
+      fail("Il file scaricato è rovinato (impronta diversa).");
+    }
+    const installed = String(running.sha256).toLowerCase();
+    if (installed === digest || installed === appendedDigest(image)) {
+      fail("Questa versione è già installata nella radio.");
+    }
+  }
+
+  // Throws an UpdateError on the first check that fails.
+  DR.checkImage = (image, manifest, running) => {
+    checkShape(image, manifest);
+    checkIdentity(image, manifest);
+    checkContent(image, manifest, running);
+  };
+}
+// Requests that always end: a silence longer than the timeout aborts them.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  async function chunks(response, onChunk) {
+    const reader = response.body.getReader();
+    for (let part = await reader.read(); !part.done;
+      part = await reader.read()) {
+      onChunk(part.value);
+    }
+  }
+
+  function join(parts, length) {
+    const bytes = new Uint8Array(length);
+    parts.reduce((at, part) => {
+      bytes.set(part, at);
+      return at + part.length;
+    }, 0);
+    return bytes;
+  }
+
+  // At most `limit` bytes of the body; `seen` hears every chunk.
+  async function readBody(response, limit, seen) {
+    const parts = [];
+    let length = 0;
+    await chunks(response, (part) => {
+      length += part.length;
+      if (length > limit) {
+        throw new DR.UpdateError("La risposta del sito è troppo grande.");
+      }
+      parts.push(part);
+      seen(length);
+    });
+    return join(parts, length);
+  }
+
+  // An abort signal that fires after timeoutMs without a call of alive().
+  function watchdog(timeoutMs) {
+    const abort = new AbortController();
+    let timer;
+    const alive = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => abort.abort(), timeoutMs);
+    };
+    const stop = () => {
+      clearTimeout(timer);
+      abort.abort();
+    };
+    alive();
+    return { signal: abort.signal, alive, stop };
+  }
+
+  // Resolves to { status, bytes }. `request` holds url, options, limit,
+  // timeoutMs and, optionally, onProgress(bytesSoFar).
+  DR.exchange = async (fetchImpl, request) => {
+    const guard = watchdog(request.timeoutMs);
+    try {
+      const response = await fetchImpl(request.url,
+        { ...request.options, signal: guard.signal });
+      const bytes = await readBody(response, request.limit, (length) => {
+        guard.alive();
+        (request.onProgress || (() => {}))(length);
+      });
+      return { status: response.status, bytes };
+    } finally {
+      guard.stop();
+    }
+  };
+}
+// The radio, as the page sees it from its own origin.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  // What the safe image's answer to the image means.
+  function verdict(status, body) {
+    if (status === DR.http.ok && body.status === "stored") {
+      return { kind: "stored" };
+    }
+    const refused = status === DR.http.badRequest ||
+      status === DR.http.serverError;
+    return refused ?
+      { kind: "rejected", reason: String(body.error || status) } :
+      { kind: "lost" };
+  }
+
+  class Radio {
+    constructor(fetchImpl) {
+      this.fetch = fetchImpl;
+    }
+
+    send(url, options, timeoutMs = DR.times.requestTimeoutMs) {
+      return DR.exchange(this.fetch, {
+        url, timeoutMs, limit: DR.limits.replyBytes,
+        options: { cache: "no-store", ...options },
+      });
+    }
+
+    // { kind: "production", info }, { kind: "safe" } or { kind: "none" }.
+    // Only GETs: it changes nothing.
+    async probe() {
+      try {
+        const reply = await this.send("/api/system/version", {});
+        const info = reply.status === DR.http.ok &&
+          DR.parseJson(reply.bytes);
+        if (info && info.board === DR.config.board) {
+          return { kind: "production", info };
+        }
+        return reply.status === DR.http.notFound ?
+          await this.probeSafe() : { kind: "none" };
+      } catch (error) {
+        return { kind: "none" };
+      }
+    }
+
+    async probeSafe() {
+      const page = await this.send("/", {});
+      const safe = page.status === DR.http.ok &&
+        new TextDecoder().decode(page.bytes).includes(DR.config.safeMarker);
+      return { kind: safe ? "safe" : "none" };
+    }
+
+    // "ok", "refused" (409), "error" or "lost" (no answer).
+    async enterSafe() {
+      try {
+        const { status } = await this.send("/api/recovery/safe", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: "{}",
+        });
+        if (status === DR.http.ok) {
+          return "ok";
+        }
+        return status === DR.http.conflict ? "refused" : "error";
+      } catch (error) {
+        return "lost";
+      }
+    }
+
+    // { kind: "stored" }, { kind: "rejected", reason } or { kind: "lost" }.
+    async deliver(image) {
+      try {
+        const reply = await this.send("/api/system/ota", {
+          method: "POST",
+          headers: { "Content-Type": "application/octet-stream" },
+          body: image.slice().buffer,
+        }, DR.times.deliveryTimeoutMs);
+        return verdict(reply.status, DR.parseJson(reply.bytes) || {});
+      } catch (error) {
+        return { kind: "lost" };
+      }
+    }
+  }
+
+  DR.Radio = Radio;
+}
+// The project's site: the manifest and the image, over https with CORS.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  const unreachable = "Non riesco a scaricare dal sito. Controlla che il " +
+    "telefono sia collegato a Internet e riprova.";
+
+  class Site {
+    constructor(fetchImpl) {
+      this.fetch = fetchImpl;
+    }
+
+    // `request` holds url, limit, timeoutMs and, optionally, onProgress.
+    async bytes(request) {
+      const options = { mode: "cors", redirect: "error",
+        credentials: "omit", cache: "no-store" };
+      try {
+        const reply = await DR.exchange(this.fetch,
+          { ...request, options });
+        if (reply.status === DR.http.ok) {
+          return reply.bytes;
+        }
+      } catch (error) {
+        if (error instanceof DR.UpdateError) {
+          throw error;
+        }
+      }
+      throw new DR.UpdateError(unreachable);
+    }
+
+    async manifest() {
+      const url = DR.config.siteBase + DR.config.firmwarePath +
+        DR.config.manifestName;
+      return DR.parseManifest(await this.bytes({ url,
+        limit: DR.limits.manifestBytes,
+        timeoutMs: DR.times.siteTimeoutMs }));
+    }
+
+    // The announced file; onProgress(done, total).
+    image(manifest, onProgress) {
+      return this.bytes({ url: manifest.url, limit: manifest.size,
+        timeoutMs: DR.times.stallTimeoutMs,
+        onProgress: (done) => onProgress(done, manifest.size) });
+    }
+  }
+
+  DR.Site = Site;
+}
+// The way of an image into the radio: to the safe image, then into the
+// other slot, then back to production.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  const failed = (message, retry = true) =>
+    ({ status: "failed", message, retry });
+
+  const silentRadio = "La radio non risponde. Controlla che sia accesa e " +
+    "che il telefono sia sulla stessa rete Wi-Fi.";
+
+  const updated = (info) => ({
+    status: "updated",
+    message: `Aggiornata alla versione ${info.version}.` +
+      (info.trial ? " Resta in prova finché non è confermata." : ""),
+  });
+
+  const refusedByRadio = () => failed("La radio non può aggiornarsi " +
+    "adesso. Non è cambiato nulla. Spegnila, riaccendila e riapri questa " +
+    "pagina.", false);
+
+  const safeNeverCame = (state) => failed(state.kind === "production" ?
+    "La radio è rimasta com'era. Riprova." :
+    "La radio non risponde in modalità di aggiornamento. Segui le " +
+    "istruzioni di emergenza qui sotto, oppure riprova.");
+
+  const stillSafe = (lost) => failed((lost ?
+    "La radio non ha ricevuto il file." : "La versione nuova non è partita.") +
+    " La radio aspetta ancora: premi Riprova.");
+
+  class Delivery {
+    constructor(radio, { sleep, now }) {
+      this.radio = radio;
+      this.clock = { sleep, now };
+    }
+
+    // `release` holds version and image; also the retry.
+    async carry(release, onStep) {
+      const state = await this.radio.probe();
+      if (state.kind === "none") {
+        return failed(silentRadio);
+      }
+      if (state.kind === "production") {
+        const stopped = await this.leaveProduction(state.info,
+          release.version, onStep);
+        if (stopped) {
+          return stopped;
+        }
+      }
+      return await this.waitForSafe(onStep) || this.deliver(release, onStep);
+    }
+
+    async leaveProduction(info, version, onStep) {
+      if (info.version === version) {
+        return updated(info);
+      }
+      onStep("Preparo la radio…");
+      const answer = await this.radio.enterSafe();
+      if (answer === "refused") {
+        return refusedByRadio();
+      }
+      return answer === "error" ?
+        failed("La radio ha risposto con un errore. Riprova.") : null;
+    }
+
+    // Probes every pollMs until `decide` returns a value or time is up.
+    async poll(limitMs, decide) {
+      const deadline = this.clock.now() + limitMs;
+      let state;
+      do {
+        await this.clock.sleep(DR.times.pollMs);
+        state = await this.radio.probe();
+        const result = decide(state);
+        if (result !== undefined) {
+          return { result, state };
+        }
+      } while (this.clock.now() < deadline);
+      return { result: undefined, state };
+    }
+
+    // null when the safe image answers.
+    async waitForSafe(onStep) {
+      onStep("Aspetto che la radio sia pronta…");
+      const { result, state } = await this.poll(DR.times.safeWaitMs,
+        (seen) => (seen.kind === "safe" ? null : undefined));
+      return result === null ? null : safeNeverCame(state);
+    }
+
+    async deliver(release, onStep) {
+      const fresh = await this.radio.probe();
+      if (fresh.kind !== "safe") {
+        return failed("La radio non risponde. Riprova.");
+      }
+      onStep("Invio l'aggiornamento alla radio…");
+      const answer = await this.radio.deliver(release.image);
+      if (answer.kind === "rejected") {
+        return failed(`La radio ha rifiutato il file (${answer.reason}). ` +
+          "Riprova.");
+      }
+      onStep("Aspetto che la radio si riavvii…");
+      return this.waitForProduction(release.version, answer.kind === "lost");
+    }
+
+    // A safe image that stays safeSettleMs did not take the new version.
+    async waitForProduction(version, lost) {
+      let safeSince = null;
+      const { result } = await this.poll(DR.times.productionWaitMs,
+        (state) => {
+          if (state.kind === "production") {
+            return this.verdictOn(state.info, version);
+          }
+          safeSince = state.kind === "safe" ?
+            (safeSince ?? this.clock.now()) : null;
+          return safeSince !== null && this.clock.now() - safeSince >=
+            DR.times.safeSettleMs ? stillSafe(lost) : undefined;
+        });
+      return result || failed("La radio non è tornata. Aspetta qualche " +
+        "minuto, poi premi Riprova o segui le istruzioni di emergenza.");
+    }
+
+    verdictOn(info, version) {
+      return info.version === version ? updated(info) :
+        failed(`La radio è ripartita con la versione ${info.version}: ` +
+          "l'aggiornamento non è riuscito. Puoi riprovare.");
+    }
+  }
+
+  DR.Delivery = Delivery;
+  DR.silentRadio = silentRadio;
+}
+// The steps of an update, without the screen. Every dependency is given to
+// the constructor: fetch, sleep(ms) and now().
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  const ipv4 = /^\d{1,3}(\.\d{1,3}){3}$/;
+
+  const isAddress = (host) => ipv4.test(host) || host.startsWith("[");
+
+  // Why the announced version is not installed, or null when it is newer.
+  function reasonToStop(manifest, running) {
+    const order = DR.compareVersions(manifest.version, running.version);
+    if (order === null) {
+      return "Versione non riconosciuta: non aggiorno.";
+    }
+    if (manifest.sha256 === String(running.sha256).toLowerCase() ||
+        order === 0) {
+      return `La radio è già aggiornata (versione ${running.version}).`;
+    }
+    return order < 0 ? "La versione sul sito è più vecchia di quella " +
+      "installata: non la installo." : null;
+  }
+
+  class UpdateFlow {
+    constructor({ fetch: fetchImpl, sleep, now }) {
+      this.site = new DR.Site(fetchImpl);
+      this.radio = new DR.Radio(fetchImpl);
+      this.delivery = new DR.Delivery(this.radio, { sleep, now });
+      this.offer = null;
+      this.image = null;
+    }
+
+    // { status: "redirect", url }, { status: "stop", message, ... } or
+    // { status: "available", running, manifest }.
+    async start({ hostname, port }) {
+      const state = await this.radio.probe();
+      if (state.kind !== "production") {
+        throw new DR.UpdateError(DR.silentRadio);
+      }
+      const running = state.info;
+      if (!isAddress(hostname) && isAddress(String(running.ip))) {
+        const at = running.ip + (port ? `:${port}` : "");
+        return { status: "redirect", url: `http://${at}/update` };
+      }
+      return this.consider(running, await this.site.manifest());
+    }
+
+    consider(running, manifest) {
+      const message = reasonToStop(manifest, running);
+      this.offer = message ? null : { running, manifest };
+      return message ? { status: "stop", message, running, manifest } :
+        { status: "available", running, manifest };
+    }
+
+    // Keeps the image only when every check passes.
+    async download(onProgress = () => {}) {
+      if (!this.offer) {
+        throw new DR.UpdateError("Non c'è nulla da scaricare.");
+      }
+      const { manifest, running } = this.offer;
+      const bytes = await this.site.image(manifest, onProgress);
+      DR.checkImage(bytes, manifest, running);
+      this.image = bytes;
+      return bytes;
+    }
+
+    // Also the retry: it first looks at where the radio is.
+    async install(onStep = () => {}) {
+      if (!this.image) {
+        throw new DR.UpdateError("Prima scarica l'aggiornamento.");
+      }
+      return this.delivery.carry(
+        { version: this.offer.manifest.version, image: this.image }, onStep);
+    }
+  }
+
+  DR.UpdateFlow = UpdateFlow;
+}
+// The elements of the page. Every text from the site or the radio goes in
+// as textContent.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  const warningText = "Non chiudere questa pagina e tieni lo schermo " +
+    "acceso fino alla fine. Non togliere la corrente alla radio.\n" +
+    "Su iPhone: Impostazioni, Schermo e luminosità, Blocco automatico, Mai.";
+
+  const rescueText = (address) =>
+    "Se la pagina si chiude o la radio non si riprende:\n" +
+    `1. Apri nel browser ${"http://" + address}/\n` +
+    "2. Se non si apre, collega il telefono alla rete Wi-Fi che comincia " +
+    "con DigiRadio-SAFE (password: digiradio) e apri " +
+    `${"http://" + DR.config.safeApAddress}/\n` +
+    "3. Sotto «Firmware OTA» scegli il file salvato e premi «Upload».";
+
+  class View {
+    constructor(document) {
+      this.document = document;
+    }
+
+    at(id) {
+      return this.document.getElementById(id);
+    }
+
+    say(message) {
+      this.at("status").textContent = message;
+    }
+
+    show(id, visible = true) {
+      this.at(id).hidden = !visible;
+    }
+
+    lock(locked) {
+      this.at("download").disabled = locked;
+      this.at("install").disabled = locked;
+    }
+
+    offer(result) {
+      this.at("running").textContent =
+        `Versione nella radio: ${result.running.version}`;
+      this.at("offer").textContent =
+        `Versione sul sito: ${result.manifest.version}`;
+      this.at("notes").textContent = result.manifest.notes;
+      const available = result.status === "available";
+      this.say(available ? "C'è una versione nuova." : result.message);
+      this.show("download", available);
+    }
+
+    downloaded(address) {
+      this.show("download", false);
+      this.show("save");
+      this.show("install");
+      this.at("rescue").textContent = rescueText(address);
+      this.show("rescue");
+      this.say("File controllato. Premi «Salva il file» per tenerne una " +
+        "copia, poi «Aggiorna».");
+    }
+
+    installing() {
+      this.at("warning").textContent = warningText;
+      this.show("warning");
+      this.show("install", false);
+    }
+
+    installed(result) {
+      const done = result.status === "updated";
+      this.at("install").textContent = "Riprova";
+      this.show("install", !done && result.retry);
+      this.show("warning", !done && result.retry);
+      this.show("rescue", !done);
+    }
+  }
+
+  DR.View = View;
+}
+// The screen: what each button does. `win` is the browser's window.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  const browserDeps = (win) => ({
+    fetch: (url, options) => win.fetch(url, options),
+    sleep: (ms) => new Promise((done) => win.setTimeout(done, ms)),
+    now: () => win.Date.now(),
+  });
+
+  // Only secure pages have wakeLock: on the radio it is usually missing.
+  async function keepAwake(win) {
+    try {
+      return await win.navigator.wakeLock.request("screen");
+    } catch (error) {
+      return null;
+    }
+  }
+
+  class Page {
+    constructor(win) {
+      this.win = win;
+      this.view = new DR.View(win.document);
+      this.flow = new DR.UpdateFlow(browserDeps(win));
+      this.busy = false;
+    }
+
+    // One action at a time; an UpdateError becomes the status line.
+    async oneAtATime(action) {
+      if (this.busy) {
+        return;
+      }
+      this.busy = true;
+      this.view.lock(true);
+      try {
+        await action.call(this);
+      } catch (error) {
+        this.view.say(error instanceof DR.UpdateError ? error.message :
+          "Qualcosa è andato storto. Ricarica la pagina.");
+      } finally {
+        this.busy = false;
+        this.view.lock(false);
+        this.view.show("progress", false);
+      }
+    }
+
+    async open() {
+      this.view.say("Controllo se c'è una versione nuova…");
+      const result = await this.flow.start(this.win.location);
+      if (result.status === "redirect") {
+        this.win.location.replace(result.url);
+        return;
+      }
+      this.view.offer(result);
+    }
+
+    async download() {
+      this.view.say("Scarico l'aggiornamento…");
+      this.view.show("progress");
+      await this.flow.download((done, total) => {
+        this.view.at("progress").value = done / total;
+      });
+      this.view.downloaded(this.flow.offer.running.ip);
+    }
+
+    save() {
+      const link = this.win.document.createElement("a");
+      const blob = new this.win.Blob([this.flow.image],
+        { type: "application/octet-stream" });
+      link.href = this.win.URL.createObjectURL(blob);
+      link.download = this.flow.offer.manifest.url.split("/").pop();
+      link.click();
+    }
+
+    async install() {
+      this.view.installing();
+      const lock = await keepAwake(this.win);
+      let result = { retry: true };
+      try {
+        result = await this.flow.install((text) => this.view.say(text));
+        this.view.say(result.message);
+      } finally {
+        if (lock) {
+          lock.release();
+        }
+        this.view.installed(result);
+      }
+    }
+
+    // Asks before leaving while the radio may be waiting for the file.
+    guard(event) {
+      if (this.busy && this.flow.image) {
+        event.preventDefault();
+      }
+    }
+
+    wire() {
+      const on = (id, action) => this.view.at(id)
+        .addEventListener("click", action);
+      on("download", () => this.oneAtATime(this.download));
+      on("save", () => this.save());
+      on("install", () => this.oneAtATime(this.install));
+      this.win.addEventListener("beforeunload",
+        (event) => this.guard(event));
+      return this.oneAtATime(this.open);
+    }
+  }
+
+  DR.Page = Page;
+  if (globalThis.document) {
+    new Page(globalThis).wire();
+  }
+}
+</script>
 </body>
 </html>
