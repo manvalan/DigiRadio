@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 1152
+      "gold": 1156
     },
     "class": {
-      "gold": 1152
+      "gold": 1157
     },
     "function": {
-      "gold": 4862
+      "gold": 4868
     }
   },
   "failures": {},
@@ -72342,6 +72342,84 @@
     },
     {
       "kind": "module",
+      "name": "components/radio_core/include/radio/dab_time_source.hpp",
+      "path": "components/radio_core/include/radio/dab_time_source.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        31
+      ],
+      "sha256": "9f22de270bac631cc799b284eb29af1554544f46b968133f56bdaeb9508e1fe5",
+      "metrics": {
+        "length_lines": 31,
+        "max_line_width": 79,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "B77D-0CB4-A069-3C33",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio::DabTimeReading",
+          "path": "components/radio_core/include/radio/dab_time_source.hpp",
+          "language": "cpp",
+          "lines": [
+            13,
+            18
+          ],
+          "sha256": "20dacdd1a07a3ff13eab3b98dd94ba7a8ac2f807a25f76ffbdcdeebe0194aa37",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F4A8-750A-1D7F-432D",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "radio::IDabTimeSource",
+          "path": "components/radio_core/include/radio/dab_time_source.hpp",
+          "language": "cpp",
+          "lines": [
+            21,
+            29
+          ],
+          "sha256": "68018d76a083b73eb44e10150e01f35db892af64fe5e6358f202117de1bff9bd",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 2,
+            "length_lines": 9,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A639-DF09-4FC4-9ACA",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/radio_core/include/radio/flash_reader.hpp",
       "path": "components/radio_core/include/radio/flash_reader.hpp",
       "language": "cpp",
@@ -92485,8 +92563,8 @@
       "path": "components/services_shell/include/svc_shell/clock_health_constants.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        41
+        2,
+        42
       ],
       "sha256": "4bb16db220f57e7c4f7488ed7ef165ad7a61e25dc14bab10b9b65ac092673286",
       "metrics": {
@@ -92510,8 +92588,8 @@
       "path": "components/services_shell/include/svc_shell/clock_health_part.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        34
+        2,
+        36
       ],
       "sha256": "0c23de8e75340aacc02d282d550f956e74f638e2cbfaa284051cd4ceed3a2011",
       "metrics": {
@@ -92534,8 +92612,8 @@
           "path": "components/services_shell/include/svc_shell/clock_health_part.hpp",
           "language": "cpp",
           "lines": [
-            18,
-            32
+            20,
+            34
           ],
           "sha256": "450b7c5c319b74095da4bf4fa65da45d18e088e9c54fcf5f82af2d22e9a393c8",
           "metrics": {
@@ -92556,7 +92634,7 @@
               "value": 2,
               "threshold": 0,
               "operator": "==",
-              "line": 18,
+              "line": 20,
               "suppressed": false
             }
           ],
@@ -92564,6 +92642,70 @@
           "level": "gold",
           "certified": true,
           "stamp": "26B6-55F8-4174-C26D",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/services_shell/include/svc_shell/dab_time_source.hpp",
+      "path": "components/services_shell/include/svc_shell/dab_time_source.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        24
+      ],
+      "sha256": "e0f267830d6fa7c17e942ccf1394183c151272113321afa8f8ba9cc03ad88013",
+      "metrics": {
+        "length_lines": 24,
+        "max_line_width": 73,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "BAFF-9646-F562-42F9",
+      "children": [
+        {
+          "kind": "class",
+          "name": "svc_shell::DabTimeSource",
+          "path": "components/services_shell/include/svc_shell/dab_time_source.hpp",
+          "language": "cpp",
+          "lines": [
+            13,
+            22
+          ],
+          "sha256": "9f11c0182335a1aff19173ab89400633b242c5dd6663bf74965d3a4bf2f308a1",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 2,
+            "length_lines": 10,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 1,
+            "weighted_complexity": 3
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 1,
+              "threshold": 0,
+              "operator": "==",
+              "line": 13,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E1E7-649B-D5B0-DAFB",
           "children": []
         }
       ]
@@ -93089,8 +93231,8 @@
       "path": "components/services_shell/src/clock_health_part.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        77
+        2,
+        85
       ],
       "sha256": "39df69824c8bd5379204c58b27cca5ee7afee00484cba0c37faabcc1625a394e",
       "metrics": {
@@ -93113,8 +93255,8 @@
           "path": "components/services_shell/src/clock_health_part.cpp",
           "language": "cpp",
           "lines": [
-            18,
-            22
+            20,
+            24
           ],
           "sha256": "9ca514921dc78bd0bdbb110ea097d17b2e76f3ce895cf563e042fdaf2ff963e7",
           "metrics": {
@@ -93148,8 +93290,8 @@
           "path": "components/services_shell/src/clock_health_part.cpp",
           "language": "cpp",
           "lines": [
-            25,
-            33
+            28,
+            36
           ],
           "sha256": "35dfe25ae90eaa047c67315ee4837562ea13cd76bf9dcf449771ca5a6e8603a4",
           "metrics": {
@@ -93183,8 +93325,8 @@
           "path": "components/services_shell/src/clock_health_part.cpp",
           "language": "cpp",
           "lines": [
-            36,
-            45
+            40,
+            49
           ],
           "sha256": "3a89f74bf17a5b0682af421e721ffee9d1f9580114cb670f29f90ca0d19564ae",
           "metrics": {
@@ -93218,8 +93360,8 @@
           "path": "components/services_shell/src/clock_health_part.cpp",
           "language": "cpp",
           "lines": [
-            48,
-            53
+            53,
+            58
           ],
           "sha256": "87e74b7d54cbe140068bd25c78f1dbbbfd850399eb96c32cdd40c400ab01833a",
           "metrics": {
@@ -93253,8 +93395,8 @@
           "path": "components/services_shell/src/clock_health_part.cpp",
           "language": "cpp",
           "lines": [
-            57,
-            75
+            63,
+            83
           ],
           "sha256": "2447693d14744bea47ca13e5bb5383ddc9ba776189b2b96d801cb5881040d71f",
           "metrics": {
@@ -93272,8 +93414,8 @@
               "path": "components/services_shell/src/clock_health_part.cpp",
               "language": "cpp",
               "lines": [
-                57,
-                62
+                63,
+                68
               ],
               "sha256": "c89e25336a1b9af89fc86dce39e250e264c8851644f7a7971100e4bded5810a3",
               "metrics": {
@@ -93307,8 +93449,8 @@
               "path": "components/services_shell/src/clock_health_part.cpp",
               "language": "cpp",
               "lines": [
-                64,
-                64
+                71,
+                71
               ],
               "sha256": "fa503849b6f18711bc023d5f3cc017eb04dcf80c9d332cae09f72df8f3badf1b",
               "metrics": {
@@ -93342,8 +93484,8 @@
               "path": "components/services_shell/src/clock_health_part.cpp",
               "language": "cpp",
               "lines": [
-                66,
-                75
+                74,
+                83
               ],
               "sha256": "635c82a9e2fdd235958422aec3b82b932200a71b9b1e838dd3b9dcb9eb75cf43",
               "metrics": {
@@ -93369,6 +93511,123 @@
               "level": "gold",
               "certified": true,
               "stamp": "30E6-197A-D834-DACB",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/services_shell/src/dab_time_source.cpp",
+      "path": "components/services_shell/src/dab_time_source.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        23
+      ],
+      "sha256": "1006b5598bc0994dd3f94efb3fadbc4f55c2bd68f0f0383281b1198e3de6789f",
+      "metrics": {
+        "length_lines": 23,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "5B7C-1B8B-3968-61D5",
+      "children": [
+        {
+          "kind": "class",
+          "name": "svc_shell::DabTimeSource",
+          "path": "components/services_shell/src/dab_time_source.cpp",
+          "language": "cpp",
+          "lines": [
+            8,
+            21
+          ],
+          "sha256": "549c4c617f930d7364c85f4803ced6c06084f55037651dd2c6e19e5754049e8a",
+          "metrics": {
+            "length_lines": 14
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "AA69-F65C-61BA-0778",
+          "children": [
+            {
+              "kind": "function",
+              "name": "svc_shell::DabTimeSource::DabTimeSource",
+              "path": "components/services_shell/src/dab_time_source.cpp",
+              "language": "cpp",
+              "lines": [
+                8,
+                11
+              ],
+              "sha256": "8ab6f6ed7b53c7b5aaf081a519abf1f4251d194d0e203ed0cda21bd93b067e84",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 64,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "3777-0AB8-A228-58D3",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc_shell::DabTimeSource::latest",
+              "path": "components/services_shell/src/dab_time_source.cpp",
+              "language": "cpp",
+              "lines": [
+                13,
+                21
+              ],
+              "sha256": "17b0fa7864cb1ac1d42fea66b1bd6a13dbbd62117acffa0764a50034b1f369fa",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 9,
+                "max_line_width": 77,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "7D56-B743-C619-1D36",
               "children": []
             }
           ]
@@ -216046,8 +216305,8 @@
       "path": "host_tests/services_shell/clock_health_part_tests.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        125
+        2,
+        140
       ],
       "sha256": "354d7147eee2a2240e167e7e99e71c5a1f169e46e98d1c058aee3e1c5676f81c",
       "metrics": {
@@ -216070,8 +216329,8 @@
           "path": "host_tests/services_shell/clock_health_part_tests.cpp",
           "language": "cpp",
           "lines": [
-            18,
-            42
+            20,
+            48
           ],
           "sha256": "5fc809eac4c2560a7eeed0896947b4d04845aea4733a57e19bf995c8d966cc36",
           "metrics": {
@@ -216095,8 +216354,8 @@
               "path": "host_tests/services_shell/clock_health_part_tests.cpp",
               "language": "cpp",
               "lines": [
-                21,
-                21
+                24,
+                24
               ],
               "sha256": "c8a7b542c1782868ffb89ac17b515a4466e814f2d7e5db1f9b40b55aa6d76951",
               "metrics": {
@@ -216130,8 +216389,8 @@
               "path": "host_tests/services_shell/clock_health_part_tests.cpp",
               "language": "cpp",
               "lines": [
-                23,
-                27
+                27,
+                31
               ],
               "sha256": "6010c16ecc3c4ad435a116a7e16a7aa99993968a7df82a19c391076e2c00776c",
               "metrics": {
@@ -216165,8 +216424,8 @@
               "path": "host_tests/services_shell/clock_health_part_tests.cpp",
               "language": "cpp",
               "lines": [
-                29,
-                33
+                34,
+                38
               ],
               "sha256": "2d2b69edcba9e4db523a5c6542c279d7ab03f8a07deb5f2ea4de64f45d448bbd",
               "metrics": {
@@ -216200,8 +216459,8 @@
               "path": "host_tests/services_shell/clock_health_part_tests.cpp",
               "language": "cpp",
               "lines": [
-                35,
-                38
+                41,
+                44
               ],
               "sha256": "0ef4cc171572a05fe0096b25de2ebae08482459ebc1875942897f2831a55ce82",
               "metrics": {
@@ -216237,8 +216496,8 @@
           "path": "host_tests/services_shell/clock_health_part_tests.cpp",
           "language": "cpp",
           "lines": [
-            45,
-            57
+            52,
+            65
           ],
           "sha256": "e660a4ae4aed8ad1dbd369b145e44012f92184263c4a1b3257fed27c29524bb2",
           "metrics": {
@@ -216262,8 +216521,8 @@
               "path": "host_tests/services_shell/clock_health_part_tests.cpp",
               "language": "cpp",
               "lines": [
-                53,
-                56
+                61,
+                64
               ],
               "sha256": "fa7525afa8532e6bd26ca3ce2d984d9e922632fe9f2f5b07470d302b809f3fa9",
               "metrics": {
@@ -216299,8 +216558,8 @@
           "path": "host_tests/services_shell/clock_health_part_tests.cpp",
           "language": "cpp",
           "lines": [
-            60,
-            63
+            69,
+            72
           ],
           "sha256": "e5676ce2358e1c39a7e93484803f4e80e152be49f6aaf23d5536588c30f51ce8",
           "metrics": {
@@ -216334,8 +216593,8 @@
           "path": "host_tests/services_shell/clock_health_part_tests.cpp",
           "language": "cpp",
           "lines": [
-            66,
-            69
+            76,
+            79
           ],
           "sha256": "06a1701c5da7715dd57cfc92ff557a2535cfda8e40c0a1d7a8145f386070eda5",
           "metrics": {
@@ -216360,8 +216619,8 @@
           "path": "host_tests/services_shell/clock_health_part_tests.cpp",
           "language": "cpp",
           "lines": [
-            76,
-            80
+            87,
+            91
           ],
           "sha256": "00cbe6c4bbdae398550be3da94d71dcf35e25f1312c06e16c9f1229b30a3fb24",
           "metrics": {
@@ -216395,8 +216654,8 @@
           "path": "host_tests/services_shell/clock_health_part_tests.cpp",
           "language": "cpp",
           "lines": [
-            82,
-            87
+            94,
+            99
           ],
           "sha256": "cfe29f6dfd8beba34deee42e7defc8a5552909298e98f30e325a75b65701c5c4",
           "metrics": {
@@ -216430,8 +216689,8 @@
           "path": "host_tests/services_shell/clock_health_part_tests.cpp",
           "language": "cpp",
           "lines": [
-            89,
-            96
+            102,
+            109
           ],
           "sha256": "079294c923577ce9fb1f1d35fd4687a62b1f20d6654a440c37c61b0271d18cd9",
           "metrics": {
@@ -216465,8 +216724,8 @@
           "path": "host_tests/services_shell/clock_health_part_tests.cpp",
           "language": "cpp",
           "lines": [
-            98,
-            107
+            112,
+            121
           ],
           "sha256": "710df1423f1608ea61828e434572a55c73fb3da849e93ec5eb4aad1345b2924a",
           "metrics": {
@@ -216500,8 +216759,8 @@
           "path": "host_tests/services_shell/clock_health_part_tests.cpp",
           "language": "cpp",
           "lines": [
-            109,
-            123
+            124,
+            138
           ],
           "sha256": "03842b46ed36dd1e56afcd78937f3c9a4e58051dc4a67f18a3cf3aa35c151d80",
           "metrics": {
@@ -216555,6 +216814,199 @@
       "certified": true,
       "stamp": "6634-FA68-28B8-BE8B",
       "children": []
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/services_shell/dab_time_source_tests.cpp",
+      "path": "host_tests/services_shell/dab_time_source_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        48
+      ],
+      "sha256": "d87b8d1e30c7f5c1efb8d86df7ffa74969140195e189b8640edabb75f67da5ff",
+      "metrics": {
+        "length_lines": 48,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "4DE0-6DC3-4FB2-C284",
+      "children": [
+        {
+          "kind": "class",
+          "name": "FakeDabTime",
+          "path": "host_tests/services_shell/dab_time_source_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            15,
+            27
+          ],
+          "sha256": "7f9105d8d89660f59c975a5df8f4e0cc5a7233a5d360261f31a6749ea163be14",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 2,
+            "length_lines": 13,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 2
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "EB10-6954-C083-F2CF",
+          "children": [
+            {
+              "kind": "function",
+              "name": "FakeDabTime::set",
+              "path": "host_tests/services_shell/dab_time_source_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                18,
+                18
+              ],
+              "sha256": "3d7c3de887a41bc949455c5a42bb63d2156551302de6a9ad0c1ec347feb72490",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 1,
+                "max_line_width": 74,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "4A70-396D-3F77-C622",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "FakeDabTime::latestTime",
+              "path": "host_tests/services_shell/dab_time_source_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                20,
+                23
+              ],
+              "sha256": "8d05ef26bb33f2c2f9f55eb74d638cff6a5ec2cd09f130d4480cbc4a7086109a",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 68,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "59AB-C354-A49E-ED61",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "TEST(DabTimeSource,IsSilentBeforeTheFirstReading)",
+          "path": "host_tests/services_shell/dab_time_source_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            29,
+            34
+          ],
+          "sha256": "4f2225b721d397047b494c49652afc92cb28421c92932a26aa4608e481c0789a",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 50,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5402-8E81-FDD9-A67D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(DabTimeSource,TurnsAReadingIntoADabSample)",
+          "path": "host_tests/services_shell/dab_time_source_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            36,
+            46
+          ],
+          "sha256": "57f2d1a6342f32e02fff6be7aa774a737a8c240c14ac96a7ce459a3ea3dcd084",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E3D5-AC8A-C8FF-1B8C",
+          "children": []
+        }
+      ]
     },
     {
       "kind": "module",
@@ -229668,5 +230120,5 @@
       ]
     }
   ],
-  "certificate_id": "11C2-1FCB-F6C0-360A"
+  "certificate_id": "0A7F-1C2A-A74B-1E9E"
 }
