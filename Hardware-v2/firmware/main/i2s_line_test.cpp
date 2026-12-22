@@ -16,6 +16,7 @@
 
 #include "board_pins.hpp"
 #include "board_v2.hpp"
+#include "chip_temp.hpp"
 #include "i2s_line_test_bt.hpp"
 
 #include "core/FrequencyKHz.hpp"
@@ -757,42 +758,36 @@ void dspSweep(EspI2sDuplex& io, std::vector<LineVerdict>& out)
         return "FAIL";
     case LineResult::Skip:
         return "SALTATA";
+    case LineResult::Info:
+        return "INFO";
     case LineResult::NotTestable:
     default:
         return "NON PROVABILE DA SOLA";
     }
 }
 
-} // namespace
-
-std::vector<LineVerdict> run(const RunOptions& options)
+/** The lines in one analog cycle; temps collects the heat log. */
+void runLines(const RunOptions& options, std::vector<LineVerdict>& out, std::string& temps)
 {
-    const bool forceEspI2s = options.forceEspI2s;
-    std::vector<LineVerdict> out;
-    board_v2::ignoreEspI2sOption(forceEspI2s);
-    if (board_v2::espI2sDisabled()) {
-        out.push_back({"Opzione 'I2S ESP32 spento' della scheda", LineResult::Skip,
-                       forceEspI2s ? "attiva, ignorata per questa prova (forza_esp_i2s=1)"
-                                   : "attiva: linee 1 e 2 saltate (forza_esp_i2s=1 per provarle)"});
-    }
     AnalogCycle analog;
     if (!analog.on() || !board_v2::initBuses()) {
         out.push_back({"3V3_AUDIO e bus", LineResult::Fail, "accensione o bus falliti"});
-        return out;
+        return;
     }
     // Si4684 held in reset until its own step, as /api/analog does.
     const auto rst = static_cast<gpio_num_t>(board::pins::Si4684Rstb);
     gpio_set_level(rst, 0);
     gpio_set_direction(rst, GPIO_MODE_OUTPUT);
     const DspStart dsp = startDsp(out);
+    temps += chip_temp::snapshot("DSP avviato");
     if (!dsp.running) {
-        return out;
+        return;
     }
     if (board_v2::espI2sLinkOff()) {
         out.push_back({"2 ESP32 GPIO48 -> DSP IN2", LineResult::Skip,
                        "opzione 'I2S ESP32 spento': nessun clock su GPIO46/47"});
     } else {
-        // On the heap: three tone buffers do not fit the task stack.
+        // On the heap: four tone buffers do not fit the task stack.
         auto io = std::make_unique<EspI2sDuplex>();
         if (!io->open()) {
             out.push_back({"2 ESP32 GPIO48 -> DSP IN2", LineResult::Fail, "I2S1 non si apre"});
@@ -804,8 +799,30 @@ std::vector<LineVerdict> run(const RunOptions& options)
             }
         }
     }
+    temps += chip_temp::snapshot("dopo linee 1-2");
     lineSiToDsp(out, options.sweep);
+    temps += chip_temp::snapshot("dopo linea 3");
     lineBtAndToslink(out);
+}
+
+} // namespace
+
+std::vector<LineVerdict> run(const RunOptions& options)
+{
+    std::vector<LineVerdict> out;
+    board_v2::ignoreEspI2sOption(options.forceEspI2s);
+    if (board_v2::espI2sDisabled()) {
+        out.push_back({"Opzione 'I2S ESP32 spento' della scheda", LineResult::Skip,
+                       options.forceEspI2s
+                           ? "attiva, ignorata per questa prova (forza_esp_i2s=1)"
+                           : "attiva: linee 1 e 2 saltate (forza_esp_i2s=1 per provarle)"});
+    }
+    // Heat log (Michele 22/12): start, during, and end with the analog side
+    // off again (runLines has returned, so AnalogCycle is gone).
+    std::string temps = chip_temp::snapshot("inizio, analogica spenta");
+    runLines(options, out, temps);
+    temps += chip_temp::snapshot("fine, analogica spenta");
+    out.push_back({"Temperature (solo informativo)", LineResult::Info, temps});
     return out;
 }
 

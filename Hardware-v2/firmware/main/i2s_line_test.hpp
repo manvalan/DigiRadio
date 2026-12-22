@@ -19,7 +19,8 @@
 namespace i2s_line_test {
 
 /** Outcome of one line. */
-enum class LineResult { Pass, Fail, Skip, NotTestable };
+/** Info: measured and reported, never a pass or a fail (temperatures). */
+enum class LineResult { Pass, Fail, Skip, NotTestable, Info };
 
 /** What a run does besides the six lines. */
 struct RunOptions {

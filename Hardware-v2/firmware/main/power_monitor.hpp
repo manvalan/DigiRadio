@@ -33,6 +33,18 @@ namespace power_monitor {
 void limitCharging();
 
 /**
+ * @brief    chargerThermalRegulation — BQ25896 REG0E bit 7 (THERM_STAT).
+ *
+ * @dname    chargerThermalRegulation
+ * @return   1 when the charger is limiting itself because it is too hot,
+ *           0 when not, -1 when the register cannot be read. Read only.
+ *
+ * @author   Michele Bigi
+ * @date     2026-12-22
+ */
+[[nodiscard]] int chargerThermalRegulation();
+
+/**
  * @brief    start — poll both chips in a low priority task.
  *
  * @dname    start

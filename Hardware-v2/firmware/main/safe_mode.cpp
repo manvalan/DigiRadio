@@ -22,6 +22,7 @@
 
 #include "board_pins.hpp"
 #include "board_v2.hpp"
+#include "chip_temp.hpp"
 #include "i2s_line_test.hpp"
 #include "i2s_line_test_bt.hpp"
 #include "power_monitor.hpp"
@@ -1377,6 +1378,16 @@ esp_err_t handleBtRestore(httpd_req_t* req)
     (void)xTaskCreate(btRestoreTask, "bt_restore", 8192, nullptr, 4, nullptr);
     return httpd_resp_sendstr(req, "started, read /api/bt/scan/result");
 }
+
+/**
+ * GET /api/temp — ESP32-S31 die temperature and the BQ25896 thermal
+ * regulation flag (REG0E bit 7). Read only, any time, also during a test.
+ */
+esp_err_t handleTemp(httpd_req_t* req)
+{
+    const std::string line = chip_temp::snapshot("ora");
+    return httpd_resp_sendstr(req, line.c_str());
+}
 #endif
 #endif
 
@@ -1988,6 +1999,7 @@ void startServer()
         {.uri = "/api/bt/scan", .method = HTTP_GET, .handler = &handleBtScan, .user_ctx = nullptr},
         {.uri = "/api/bt/scan/result", .method = HTTP_GET, .handler = &handleBtScanResult, .user_ctx = nullptr},
         {.uri = "/api/bt/restore", .method = HTTP_GET, .handler = &handleBtRestore, .user_ctx = nullptr},
+        {.uri = "/api/temp", .method = HTTP_GET, .handler = &handleTemp, .user_ctx = nullptr},
 #endif
     };
     for (const auto& u : pinExtra) {

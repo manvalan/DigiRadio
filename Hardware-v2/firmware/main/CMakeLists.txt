@@ -11,6 +11,7 @@ idf_component_register(
         "power_monitor.cpp"
         "safe_mode.cpp"
         "i2s_line_test.cpp"
+        "chip_temp.cpp"
         "i2s_line_test_bt.cpp"
         "sigma_bridge.cpp"
         "dsp_features.cpp"
@@ -27,5 +28,5 @@ idf_component_register(
         "${V1_MAIN}/dab_slideshow.cpp"
     INCLUDE_DIRS "." "${V1_MAIN}"
     REQUIRES core net secure_store adau1452 si4684 tuner audio bt1035 bluetooth station integration ota eeprom24aa webradio esp_driver_gpio esp_driver_i2c esp_driver_i2s esp_driver_spi esp_driver_pcnt
-    PRIV_REQUIRES esp_wifi esp_http_server esp_event esp_timer esp_netif nvs_flash esp_http_client mbedtls app_update lwip mdns esp_partition spi_flash bt esp_app_format joltwallet__littlefs
+    PRIV_REQUIRES esp_driver_tsens esp_wifi esp_http_server esp_event esp_timer esp_netif nvs_flash esp_http_client mbedtls app_update lwip mdns esp_partition spi_flash bt esp_app_format joltwallet__littlefs
 )

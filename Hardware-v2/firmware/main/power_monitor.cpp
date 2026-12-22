@@ -61,6 +61,9 @@ constexpr std::uint8_t kBqTimerControl = 0x07U;
 constexpr std::uint8_t kBqWatchdogMask = 0x30U;
 constexpr std::uint8_t kBqStatus = 0x0BU;
 constexpr std::uint8_t kBqFault = 0x0CU;
+/** REG0E: bit 7 THERM_STAT, 1 = in thermal regulation (BQ25896 ds 8.5). */
+constexpr std::uint8_t kBqThermStatus = 0x0EU;
+constexpr std::uint8_t kBqThermStatBit = 0x80U;
 
 i2c_master_dev_handle_t gGauge = nullptr;
 i2c_master_dev_handle_t gCharger = nullptr;
@@ -239,6 +242,18 @@ void limitCharging()
         gCharger = addDevice(board::pins::Bq25896Addr);
     }
     configureCharger();
+}
+
+int chargerThermalRegulation()
+{
+    if (gCharger == nullptr) {
+        gCharger = addDevice(board::pins::Bq25896Addr);
+    }
+    std::uint8_t reg = 0U;
+    if (gCharger == nullptr || !readBytes(gCharger, kBqThermStatus, &reg, 1U)) {
+        return -1;
+    }
+    return (reg & kBqThermStatBit) != 0U ? 1 : 0;
 }
 
 bool start()
