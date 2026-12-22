@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 358F-9C4D-6D23-39AC
+// uses-cert: stamp-file GOLD A999-68AE-AD0E-9F96
 /// @file
 /// JSON of the station list.
 
@@ -10,7 +10,7 @@
 
 namespace compose {
 
-// uses-cert: stamp GOLD 97A3-9AB2-67F9-C83E
+// uses-cert: stamp GOLD 12EA-E4AA-CFF5-D20D
 StationsHealth::StationsHealth(const svc::IStationStore& stations,
                                const svc::IMigrationStatus& migration,
                                const StationLoadWatch& watch) noexcept
@@ -18,11 +18,14 @@ StationsHealth::StationsHealth(const svc::IStationStore& stations,
 {
 }
 
-// uses-cert: stamp GOLD 97ED-8CAE-CEE9-CF88
-std::string_view StationsHealth::name() const { return kStationsPartName; }
+// uses-cert: stamp GOLD CE1E-0ED0-0286-F8C7
+boot::SectionName StationsHealth::name() const
+{
+    return boot::SectionName::fixed(kStationsPartName);
+}
 
-// uses-cert: stamp GOLD C53D-3670-4AE2-E5C4
-std::optional<std::string> StationsHealth::renderValue() const
+// uses-cert: stamp GOLD 7343-A03A-C9F9-F757
+std::optional<boot::SectionValue> StationsHealth::renderValue() const
 {
     // Before it is settled the services task may still be writing the list.
     const bool settled = watch_.settled();
@@ -34,7 +37,7 @@ std::optional<std::string> StationsHealth::renderValue() const
     json.addNumber(kCountField, settled ? stations_.list().size() : 0);
     json.addText(kMigrationField, wordOf(kMigrationWords, report.outcome));
     json.addNumber(kSkippedField, report.skipped);
-    return json.str();
+    return boot::sectionValueOrNone(json.str());
 }
 
 }  // namespace compose

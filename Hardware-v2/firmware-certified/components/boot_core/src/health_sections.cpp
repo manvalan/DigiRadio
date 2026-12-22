@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EE96-B427-524D-56DD
+// uses-cert: stamp-file GOLD 3819-43A8-2C5C-1424
 /// @file
 /// Checks of the sections given to the health card.
 
@@ -7,7 +7,6 @@
 #include <algorithm>
 #include <optional>
 #include <string_view>
-#include <utility>
 
 #include "boot/json_constants.hpp"
 
@@ -16,35 +15,18 @@ namespace boot {
 namespace {
 
 /// Whether one of the sections already has the name.
-// uses-cert: stamp GOLD 1157-458F-5A6A-6084
+// uses-cert: stamp GOLD 7316-157C-4C57-AC4D
 bool isTaken(std::span<const IHealthSection* const> sections,
              std::string_view name)
 {
     return std::ranges::any_of(sections, [name](const auto* section) {
-        return section->name() == name;
+        return section->name().text() == name;
     });
-}
-
-/// Checks that the card can take this section after the earlier ones.
-// uses-cert: stamp GOLD B4E8-523B-5153-0CF0
-std::expected<void, HealthSectionError> checkCardSection(
-    std::span<const IHealthSection* const> earlier,
-    const IHealthSection* section)
-{
-    const auto checked = checkHealthSection(earlier, section);
-    if (!checked.has_value()) {
-        return checked;
-    }
-    if (std::ranges::find(kReservedHealthNames, section->name()) !=
-        kReservedHealthNames.end()) {
-        return std::unexpected(HealthSectionError::ReservedName);
-    }
-    return {};
 }
 
 }  // namespace
 
-// uses-cert: stamp GOLD FBB3-9B38-3616-F91D
+// uses-cert: stamp GOLD 3881-7411-4904-691B
 std::expected<void, HealthSectionError> checkHealthSection(
     std::span<const IHealthSection* const> earlier,
     const IHealthSection* section)
@@ -52,30 +34,24 @@ std::expected<void, HealthSectionError> checkHealthSection(
     if (section == nullptr) {
         return std::unexpected(HealthSectionError::MissingSection);
     }
-    if (section->name().empty()) {
-        return std::unexpected(HealthSectionError::EmptyName);
-    }
-    if (section->name().size() > kMaxHealthSectionNameBytes) {
-        return std::unexpected(HealthSectionError::NameTooLong);
-    }
-    if (isTaken(earlier, section->name())) {
+    if (isTaken(earlier, section->name().text())) {
         return std::unexpected(HealthSectionError::DuplicateName);
     }
     return {};
 }
 
-// uses-cert: stamp GOLD DE57-0523-97F3-5BEE
+// uses-cert: stamp GOLD 7B53-0897-D2DE-9DE8
 std::string healthValueOrNull(const IHealthSection& section,
                               std::size_t maxBytes)
 {
-    std::optional<std::string> value = section.renderValue();
-    if (!value.has_value() || value->empty() || value->size() > maxBytes) {
+    const std::optional<SectionValue> value = section.renderValue();
+    if (!value.has_value() || value->text().size() > maxBytes) {
         return kJsonNull;
     }
-    return std::move(*value);
+    return std::string(value->text());
 }
 
-// uses-cert: stamp GOLD 78B5-4C30-708C-DF36
+// uses-cert: stamp GOLD 3C3C-0907-F181-BB34
 std::expected<HealthSections, HealthSectionError> HealthSections::create(
     std::span<const IHealthSection* const> sections)
 {
@@ -84,7 +60,7 @@ std::expected<HealthSections, HealthSectionError> HealthSections::create(
     }
     for (std::size_t index = 0; index < sections.size(); ++index) {
         const auto checked =
-            checkCardSection(sections.first(index), sections[index]);
+            checkHealthSection(sections.first(index), sections[index]);
         if (!checked.has_value()) {
             return std::unexpected(checked.error());
         }

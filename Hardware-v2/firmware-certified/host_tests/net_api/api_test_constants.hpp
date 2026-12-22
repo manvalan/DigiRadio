@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C04C-96A7-6122-23DC
+// uses-cert: stamp-file GOLD 995D-9070-8576-7D82
 /// @file
 /// Values used only by the net_api host tests.
 #pragma once
@@ -93,5 +93,7 @@ constexpr std::string_view kAppPlay =
     R"({"service_id":42,"component_id":7})";
 constexpr std::string_view kAppSeekUp = R"({"direction":"up"})";
 constexpr std::string_view kAppSeekDown = R"({"direction":"down"})";
+/// Clock reading at which a power command arrives.
+constexpr std::uint32_t kCommandAtMs = 12345;
 
 }  // namespace api_test
