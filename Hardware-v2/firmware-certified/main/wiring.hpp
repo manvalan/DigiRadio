@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D60A-4668-9290-95A1
+// uses-cert: stamp-file GOLD C8D7-2539-271A-0366
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -19,7 +19,6 @@
 #include "ble_shell/idf_password_hasher.hpp"
 #include "ble_shell/idf_random_source.hpp"
 #include "ble_shell/idf_srp_math.hpp"
-#include "ble_shell/idf_wide_clock.hpp"
 #include "ble_shell/nvs_password_store.hpp"
 #include "boot/application.hpp"
 #include "boot/ble_status.hpp"
@@ -72,6 +71,7 @@
 #include "boot_shell/safe_wifi_credentials.hpp"
 #include "boot_shell/self_test_runner.hpp"
 #include "boot_shell/wifi_station.hpp"
+#include "core/monotonic_clock.hpp"
 
 namespace firmware {
 
@@ -164,7 +164,7 @@ struct Link {
 
 /// Roaming between the nodes of the network: the update state that it reads,
 /// the service and what the Wi-Fi task runs.
-// uses-cert: stamp GOLD 4DE2-2491-62F1-55CB
+// uses-cert: stamp GOLD 8ECD-8D23-B331-C0E7
 struct Roaming {
     /// Builds the roaming over the radio seams, the station and the sink of
     /// the firmware image.
@@ -220,23 +220,26 @@ struct MaintenanceCrypto {
     ble_maint::HashPasswordCheck check;
 };
 
-// uses-cert: stamp GOLD B4B2-198B-8BD6-2243
+// uses-cert: stamp GOLD 0281-4DBB-00DE-648E
 struct MaintenanceGuard {
-    /// Builds the guard and the clock and presence it reads.
-    explicit MaintenanceGuard(const boot::IResetHistory& resets);
+    /// Builds the guard and the presence it reads, over the board clock.
+    MaintenanceGuard(const boot::IResetHistory& resets,
+                     const core::IMonotonicClock& clock);
 
-    /// Uptime on 64 bits.
-    ble_shell::IdfWideClock clock;
+    /// Monotonic clock of the board, the one of the link.
+    const core::IMonotonicClock& clock;
     /// Counts the wrong passwords and spaces the attempts.
     ble_maint::BruteForceGuard guard;
     /// Tells whether someone is at the board.
     ble_maint::PhysicalPresence presence;
 };
 
-// uses-cert: stamp GOLD 76ED-46BE-DA26-26AF
+// uses-cert: stamp GOLD 1AD6-1415-541D-E7EF
 struct Maintenance {
-    /// Builds the maintenance pieces over the storage and the persistence.
-    Maintenance(StorageSeams& storage, Persistence& persistence);
+    /// Builds the maintenance pieces over the storage, the persistence and
+    /// the board clock.
+    Maintenance(StorageSeams& storage, Persistence& persistence,
+                const core::IMonotonicClock& clock);
 
     /// Stores of the password and of the Wi-Fi credentials.
     MaintenanceStores stores;
@@ -348,7 +351,7 @@ struct Seams {
     TimeSeams time;
 };
 
-// uses-cert: stamp GOLD FD3A-46DB-74EC-DBF3
+// uses-cert: stamp GOLD 761F-EB38-453A-629C
 struct Foundations {
     /// Builds the groups every other group stands on, over the seams.
     explicit Foundations(Seams& seams);

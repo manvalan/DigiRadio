@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4A3C-0F08-FD29-C4A7
+// uses-cert: stamp-file GOLD 77CE-B9AF-9100-A812
 /// @file
 /// Host tests of the compact BLE status: its members, its bound and the
 /// endpoint the BLE status command reaches.
@@ -15,6 +15,7 @@
 #include "ble_maint/compact_status_endpoint.hpp"
 #include "compact_status_test_constants.hpp"
 #include "flat_json_checker.hpp"
+#include "../instant_at.hpp"
 
 namespace {
 
@@ -25,11 +26,12 @@ using ble_maint::SubsystemStates;
 using ble_maint_test::isFlatJsonObject;
 
 /// A connected board with a confirmed image.
-// uses-cert: stamp GOLD FF36-3B86-0200-B2E6
+// uses-cert: stamp GOLD 6BB7-5545-F377-4C56
 boot::HealthReport exampleReport()
 {
     boot::HealthReport report{};
-    report.snapshot.uptimeMs = ble_maint_test::kExampleUptimeMs;
+    report.snapshot.uptime =
+        test_time::at(ble_maint_test::kExampleUptime);
     report.snapshot.wifiConnected = true;
     report.reset = boot::ResetKind::Panic;
     report.slot.index = 1;
@@ -41,11 +43,12 @@ boot::HealthReport exampleReport()
 }
 
 /// Every member at its longest value.
-// uses-cert: stamp GOLD 405A-4305-8E6D-7EF1
+// uses-cert: stamp GOLD CF03-A3C4-9362-E6CD
 boot::HealthReport worstReport()
 {
     boot::HealthReport report = exampleReport();
-    report.snapshot.uptimeMs = ble_maint_test::kLargestNumber;
+    report.snapshot.uptime =
+        test_time::at(ble_maint_test::kLongestUptime);
     report.snapshot.wifiConnected = false;
     report.reset = boot::ResetKind::DeepSleep;
     report.slot.index = ble_maint_test::kLargestSlot;

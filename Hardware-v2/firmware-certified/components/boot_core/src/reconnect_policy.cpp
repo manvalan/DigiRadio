@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5265-1A39-ECED-FE94
+// uses-cert: stamp-file GOLD 86FC-DFA7-7D26-392E
 /// @file
 /// Growth of the wait between Wi-Fi reconnection attempts.
 
@@ -13,35 +13,35 @@ namespace boot {
 namespace {
 
 /// Wait that follows the given one after a failed attempt, capped.
-// uses-cert: stamp GOLD 0CF5-DEA6-FE56-3D1D
-std::uint32_t grownDelay(std::uint32_t delayMs) noexcept
+// uses-cert: stamp GOLD 2696-E251-56D7-D134
+core::Delay<core::ms> grownDelay(core::Delay<core::ms> delay) noexcept
 {
-    return std::min(delayMs * kReconnectGrowthFactor, kReconnectMaxDelayMs);
+    return std::min(delay * kReconnectGrowthFactor, kReconnectMaxDelay);
 }
 
 }  // namespace
 
-// uses-cert: stamp GOLD 0460-A85C-8A6A-1C3C
-ReconnectPolicy::ReconnectPolicy() noexcept : delayMs_(kReconnectBaseDelayMs)
+// uses-cert: stamp GOLD 3F6C-E8DF-F89D-D0A1
+ReconnectPolicy::ReconnectPolicy() noexcept : delay_(kReconnectBaseDelay)
 {
 }
 
-// uses-cert: stamp GOLD FE00-3EAA-1931-4AB0
-std::uint32_t ReconnectPolicy::nextDelayMs() const noexcept
+// uses-cert: stamp GOLD A726-BA40-E7D0-18A5
+core::Delay<core::ms> ReconnectPolicy::nextDelay() const noexcept
 {
-    return delayMs_;
+    return delay_;
 }
 
-// uses-cert: stamp GOLD C84D-C121-DAA4-371D
+// uses-cert: stamp GOLD 83B5-2FE4-1B0F-07DE
 void ReconnectPolicy::recordFailure() noexcept
 {
-    delayMs_ = grownDelay(delayMs_);
+    delay_ = grownDelay(delay_);
 }
 
-// uses-cert: stamp GOLD D354-B30D-671E-F8F2
+// uses-cert: stamp GOLD E2AA-CEA7-FF81-033A
 void ReconnectPolicy::recordSuccess() noexcept
 {
-    delayMs_ = kReconnectBaseDelayMs;
+    delay_ = kReconnectBaseDelay;
 }
 
 }  // namespace boot
