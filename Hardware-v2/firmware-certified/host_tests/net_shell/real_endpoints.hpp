@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A7DB-3940-5B8F-FA50
+// uses-cert: stamp-file GOLD 6833-F68F-37EF-81C9
 /// @file
 /// Every real endpoint of net_api over its fake port, as the ApiServer tests
 /// compose them.
@@ -64,6 +64,7 @@
 #include "fake_stored_audio_profile.hpp"
 #include "fake_tuner_control.hpp"
 #include "fake_wifi_ports.hpp"
+#include "fake_pages.hpp"
 #include "net_shell/api_server.hpp"
 #include "roaming_fakes.hpp"
 
@@ -486,7 +487,7 @@ struct LongSide {
 };
 
 /// Every real endpoint over its fake port.
-// uses-cert: stamp GOLD 9F91-59EE-2D82-D472
+// uses-cert: stamp GOLD FB7C-2BD0-0B1F-1B0A
 struct RealEndpoints {
     Ports ports;
     TunerSide tuner{ports};
@@ -506,15 +507,23 @@ struct RealEndpoints {
                 extended.calibration.apply};
     }
 
-    /// The references the server takes.
-    // uses-cert: stamp GOLD D6F5-C5B3-4080-1291
-    net_shell::ApiEndpoints all()
+    /// The tuner references the server takes.
+    // uses-cert: stamp GOLD BC02-F036-D266-C2E8
+    net_shell::TunerApiEndpoints tunerEndpoints()
     {
-        return {{tuner.status, tuner.services, tuner.tune, tuner.play,
-                 {extended.meters.af, extended.meters.signal,
-                  extended.meters.spectrum,
-                  {extended.meters.slides, ports.gate},
-                  extended.calibration.antenna}},
+        return {tuner.status, tuner.services, tuner.tune, tuner.play,
+                {extended.meters.af, extended.meters.signal,
+                 extended.meters.spectrum,
+                 {extended.meters.slides, ports.gate},
+                 extended.calibration.antenna}};
+    }
+
+    /// The references the server takes, over the given page sources.
+    // uses-cert: stamp GOLD BA2A-2FAF-EF61-A156
+    net_shell::ApiEndpoints all(
+        const net_shell::PageContents& pages = fakePages())
+    {
+        return {tunerEndpoints(),
                 audio.all(),
                 {stations.list, stations.remove, stations.reorder,
                  stations.reset, stations.tune},
@@ -525,8 +534,7 @@ struct RealEndpoints {
                  extended.system.safe, extended.system.power,
                  {extended.battery.yes, extended.battery.no},
                  extended.system.version,
-                 {std::as_bytes(std::span{kFakePage}),
-                  std::as_bytes(std::span{kFakeUpdatePage})}},
+                 pages},
                 {extended.timer.sleepTimer, extended.timer.alarms,
                  extended.timer.alarmRefusal, extended.timer.clock.api}};
     }

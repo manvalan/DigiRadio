@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4DE7-B20B-47E4-7A8B
+// uses-cert: stamp-file GOLD D5C9-CFFC-9081-A147
 /// @file
 /// Paths of the application API and the sizes of its route tables.
 #pragma once
@@ -96,6 +96,9 @@ constexpr char kPagePath[] = "/";
 
 /// The page that updates the radio from the site.
 constexpr char kUpdatePath[] = "/update";
+
+/// The page that gives the radio its Wi-Fi network.
+constexpr char kSetupPath[] = "/setup";
 
 /// Lists the stations of a band.
 constexpr char kTunerFullScanPath[] = "/api/tuner/scan/full";
@@ -274,7 +277,7 @@ constexpr std::size_t kBluetoothRouteCount = 11;
 constexpr std::size_t kSlideRouteCount = 1;
 
 /// Rows of the routes that send a page.
-constexpr std::size_t kPageRouteCount = 2;
+constexpr std::size_t kPageRouteCount = 3;
 
 /// Rows of the Wi-Fi routes completed by the long worker.
 constexpr std::size_t kWifiLongRouteCount = 1;

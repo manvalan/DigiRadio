@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6CC8-126E-2C8D-09CF
+// uses-cert: stamp-file GOLD 454E-FC71-CD56-B412
 /// @file
 /// Registers the application API on the HTTP server of the boot path.
 ///
@@ -108,14 +108,15 @@ struct BatteryApiEndpoints {
     boot::IEndpoint& no;
 };
 
-/// The gzip pages, such as boardPage() and updatePage(); their bytes outlive
-/// the server.
-// uses-cert: stamp GOLD F6F9-83D3-3A8E-0596
+/// The sources of the gzip pages; they outlive the server.
+// uses-cert: stamp GOLD E1D7-5E6A-5638-353F
 struct PageContents {
-    /// Served by GET /.
-    std::span<const std::byte> board;
+    /// Served by GET /; the composition gives a SwitchedPage here.
+    const IPageSource& board;
     /// Served by GET /update.
-    std::span<const std::byte> update;
+    const IPageSource& update;
+    /// Served by GET /setup.
+    const IPageSource& setup;
 };
 
 /// The endpoints of Wi-Fi and system, all on the server task.
@@ -318,7 +319,7 @@ struct LongApiParts {
 };
 
 /// Serves every row of api::kApiRouteTable with its endpoint.
-// uses-cert: stamp GOLD E4E1-2CA3-6EB8-1664
+// uses-cert: stamp GOLD 9B6B-24B5-3986-C551
 class ApiServer {
 public:
     /// Uses the seam, the endpoints and the long parts, which must outlive

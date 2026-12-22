@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0094-B202-543A-F48A
+// uses-cert: stamp-file GOLD 1CDF-C558-D26C-4FA0
 /// @file
 /// One endpoint route per table row, registered in table order.
 
@@ -169,7 +169,7 @@ std::array<LongRoute, api::kLongRouteCount> makeLongRoutes(
 
 }  // namespace
 
-// uses-cert: stamp GOLD 02F9-9776-4DD0-687A
+// uses-cert: stamp GOLD AD07-5B76-34E3-F9DF
 ApiServer::ApiServer(boot_shell::IEspHttpApi& http,
                      const ApiEndpoints& endpoints,
                      const LongApiParts& parts)
@@ -180,7 +180,8 @@ ApiServer::ApiServer(boot_shell::IEspHttpApi& http,
       slide_(endpoints.tuner.radio.slide.store,
              endpoints.tuner.radio.slide.gate),
       pages_{StaticPageRoute(endpoints.system.pages.board),
-             StaticPageRoute(endpoints.system.pages.update)},
+             StaticPageRoute(endpoints.system.pages.update),
+             StaticPageRoute(endpoints.system.pages.setup)},
       longRoutes_(makeLongRoutes(
           parts, std::make_index_sequence<api::kLongRouteCount>{}))
 {

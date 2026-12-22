@@ -3179,6 +3179,11 @@ target_link_libraries(static_page_route_tests PRIVATE net_shell_logic
   boot_shell_fakes GTest::gtest_main)
 add_test(NAME static_page_route_tests COMMAND static_page_route_tests)
 
+add_executable(switched_page_tests net_shell/switched_page_tests.cpp)
+target_link_libraries(switched_page_tests PRIVATE net_shell_logic
+  GTest::gtest_main)
+add_test(NAME switched_page_tests COMMAND switched_page_tests)
+
 add_executable(antenna_calibration_tests
   net_api/antenna_calibration_tests.cpp)
 target_link_libraries(antenna_calibration_tests PRIVATE net_api

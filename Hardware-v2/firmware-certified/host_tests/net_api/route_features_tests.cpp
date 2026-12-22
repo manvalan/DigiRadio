@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD F574-4ECD-133E-1AD3
+// uses-cert: stamp-file GOLD 2024-CE1B-7E59-4E4F
 /// @file
 /// The features of the route tables.
 #include <gtest/gtest.h>
 
+#include <algorithm>
 #include <array>
 #include <string_view>
 #include <vector>
@@ -71,4 +72,21 @@ TEST(RouteFeatures, UpdateIsListedOnlyWithItsPage)
         {{Feature::Page, api::kRootPageRoutes}});
 
     EXPECT_EQ(api::featuresOf(served), (Names{"page"}));
+}
+
+// uses-cert: stamp GOLD 4B5C-3B98-33E6-E970
+TEST(RouteFeatures, TheSetupPageBelongsToWifi)
+{
+    constexpr auto served = std::to_array<RouteGroup>(
+        {{Feature::Wifi, api::kSetupPageRoutes}});
+    const auto ofSetup = [](const RouteGroup& group) {
+        return group.routes.size() == 1 &&
+               std::string_view(group.routes.front().path) ==
+                   api::kSetupPath;
+    };
+    const auto* found = std::ranges::find_if(api::kRouteGroups, ofSetup);
+
+    ASSERT_NE(found, api::kRouteGroups.end());
+    EXPECT_EQ(found->feature, Feature::Wifi);
+    EXPECT_EQ(api::featuresOf(served), (Names{"wifi"}));
 }

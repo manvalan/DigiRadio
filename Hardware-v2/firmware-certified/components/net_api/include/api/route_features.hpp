@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E5EE-06E4-4B33-3773
+// uses-cert: stamp-file GOLD C73A-4E14-649E-8D82
 /// @file
 /// The feature each route table stands for, so that a client learns what the
 /// radio serves from the tables themselves.
@@ -66,6 +66,7 @@ constexpr auto kRouteGroups = std::to_array<RouteGroup>({
     {Feature::RadioTools, kSlideRoutes},
     {Feature::Page, kRootPageRoutes},
     {Feature::Update, kUpdatePageRoutes},
+    {Feature::Wifi, kSetupPageRoutes},
     {Feature::Wifi, kWifiLongRoutes},
     {Feature::Tuner, kTunerLongRoutes},
     {Feature::Bluetooth, kBluetoothLongRoutes},
