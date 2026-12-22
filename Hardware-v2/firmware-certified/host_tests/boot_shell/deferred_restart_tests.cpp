@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2D01-462A-A569-1659
+// uses-cert: stamp-file GOLD 2C4A-363C-149A-1449
 /// @file
 /// Tests of the deferred restart: the caller returns before the board
 /// reboots, the reboot runs once in its own task, and a task that cannot
@@ -70,14 +70,14 @@ TEST_F(DeferredRestartTest, TaskRestartsOnceAfterTheDelayAsked)
     EXPECT_TRUE(tasks_.suspended());
 }
 
-// uses-cert: stamp GOLD B424-C828-51EF-E595
+// uses-cert: stamp GOLD A6FF-39E2-25B3-E4F9
 TEST_F(DeferredRestartTest, TaskHasItsOwnNameStackAndPriority)
 {
     restart_.restartAfter(kSampleDelayMs);
     ASSERT_TRUE(tasks_.started().has_value());
     EXPECT_STREQ(tasks_.started()->name, boot_shell::kRestartTaskName);
     EXPECT_EQ(tasks_.started()->stackWords,
-              boot_shell::kRestartTaskStackWords);
+              boot_shell::kRestartTaskStackBytes);
     EXPECT_EQ(tasks_.started()->priority, boot_shell::kRestartTaskPriority);
 }
 

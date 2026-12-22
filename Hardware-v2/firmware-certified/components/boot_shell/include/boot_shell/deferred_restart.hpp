@@ -18,7 +18,7 @@ using RestartState = boot::RestartState;
 /// the caller returns and can send its reply. A dedicated task, not an
 /// esp_timer callback: the restart runs shutdown handlers that may block,
 /// which a timer callback must not do.
-// uses-cert: stamp GOLD 729D-25C8-733E-3441
+// uses-cert: stamp GOLD 3DA1-D952-2AE7-6810
 class DeferredRestart final : public IEspDeferredRestart {
 public:
     /// Works through the task seam and the blocking restart seam, which must

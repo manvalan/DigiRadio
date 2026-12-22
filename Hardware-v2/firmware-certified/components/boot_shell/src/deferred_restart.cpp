@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DED5-D3A1-C31C-4C58
+// uses-cert: stamp-file GOLD E2E0-06DA-EE3D-9168
 /// @file
 /// The restart task: it waits and reboots while the caller goes on.
 
@@ -50,11 +50,11 @@ void DeferredRestart::entry(void* context)
 }
 
 /// The task runs the entry with this object as its context.
-// uses-cert: stamp GOLD 3993-3A94-311C-9A5E
+// uses-cert: stamp GOLD D7A6-AC63-CEAA-C8F0
 TaskSpec DeferredRestart::spec() noexcept
 {
     return TaskSpec{&DeferredRestart::entry, this, kRestartTaskName,
-                    kRestartTaskStackWords, kRestartTaskPriority};
+                    kRestartTaskStackBytes, kRestartTaskPriority};
 }
 
 }  // namespace boot_shell

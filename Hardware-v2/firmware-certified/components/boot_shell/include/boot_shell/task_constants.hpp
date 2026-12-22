@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A40F-3634-49A5-4478
+// uses-cert: stamp-file GOLD DE92-67EA-90D1-F7D4
 /// @file
 /// Identity, stack and priority of the confirm task.
 #pragma once
@@ -61,7 +61,7 @@ constexpr char kRestartTaskName[] = "restart_task";
 
 /// Stack of the restart task, in bytes in ESP-IDF: the shutdown handlers of
 /// the system run on it.
-constexpr std::uint32_t kRestartTaskStackWords = 4096;
+constexpr std::uint32_t kRestartTaskStackBytes = 4096;
 
 /// Priority of the restart task, the same as the confirm task.
 constexpr std::uint32_t kRestartTaskPriority = 5;
