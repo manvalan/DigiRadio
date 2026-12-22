@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CD52-9864-FD0E-5ADA
+// uses-cert: stamp-file GOLD FA6E-9692-74C8-3404
 /// @file
 /// Host tests of the peripherals added to the boot self-test, judged by the
 /// real confirm policy.
@@ -17,10 +17,11 @@ namespace {
 
 using diag::Outcome;
 
-/// Everything the owner and the analog domain can give: the full hour and the
-/// consent.
+/// Everything the owner and the analog domain can give: the full hour, the
+/// consent and the recorded stable boot.
 constexpr boot::ConfirmEvidence kFullEvidence{boot::kConfirmAnalogWindow,
-                                              boot::ConfirmConsent::Granted};
+                                              boot::ConfirmConsent::Granted,
+                                              boot::StableWrite::Recorded};
 
 /// The confirm window as an uptime.
 constexpr auto kWindowMs =

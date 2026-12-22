@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 09F1-A71C-2BA9-F20C
+// uses-cert: stamp-file GOLD 4E1F-61EB-BCDA-0D6E
 /// @file
 /// Contract tests of GET /api/tuner/status.
 
@@ -53,13 +53,16 @@ TEST(TunerStatusCodec, WritesTheLegacyDabBody)
               R"("playing_component_id":7},"fm":null})");
 }
 
-// uses-cert: stamp GOLD 24FC-1F72-18EA-D3D9
+// uses-cert: stamp GOLD ED0C-A3F5-1B8F-67D6
 TEST(TunerStatusCodec, WritesEveryFmMemberInTheLegacyOrder)
 {
     api::TunerStatusView status = fmStatus();
     status.fm->signal.freqOff = core::Deviation<core::ppm>(api_test::kFreqOff);
-    status.fm->rds = {"RAI \"1\"", "text", {"song", "band"},
-                      api_test::kProgramId, {api_test::kFmKhz}};
+    status.fm->rds = {"RAI \"1\"", "text",
+                      {api::UiText{"song"}, api::UiText{"band"}},
+                      *radio::RdsProgramId::make(api_test::kProgramId)};
+    status.fm->rds.alternates.add(
+        core::Frequency<core::kHz>{api_test::kFmKhz});
     const std::string body = api::serializeTunerStatus(status);
     EXPECT_NE(body.find(R"("freqoff_ppm":-4,"stereo":true,)"
                         R"("station_name":"RAI \"1\"","radiotext":"text",)"
@@ -69,14 +72,29 @@ TEST(TunerStatusCodec, WritesEveryFmMemberInTheLegacyOrder)
         << body;
 }
 
-// uses-cert: stamp GOLD BB29-72D8-6C7C-B687
+/// PTY and clock time are the fields added after the legacy ones.
+// uses-cert: stamp GOLD CA2E-D59F-06B3-027B
+TEST(TunerStatusCodec, AddsProgrammeTypeAndClock)
+{
+    api::TunerStatusView status = fmStatus();
+    status.fm->rds.programmeType =
+        *radio::ProgrammeType::make(api_test::kProgrammeType);
+    status.fm->rds.clockUtc =
+        radio::UtcTime{core::Delay<core::s>{api_test::kClockSeconds}};
+    const std::string body = api::serializeTunerStatus(status);
+    EXPECT_NE(body.find(R"("stereo":true,"pty":10,"ct_utc":1797917400})"),
+              std::string::npos)
+        << body;
+}
+
+// uses-cert: stamp GOLD FE9B-3889-FC47-336E
 TEST(TunerStatusCodec, WritesEveryDabMemberInTheLegacyOrder)
 {
     api::TunerStatusView status = dabStatus();
     status.dab->signal = {api_test::kDabIndex, api_test::kFicQuality,
                           api_test::kSnr, api_test::kRssi};
-    status.dab->programme.dynamicLabel = "now";
-    status.dab->programme.dlPlus.artist = "band";
+    status.dab->programme.dynamicLabel = api::UiText{"now"};
+    status.dab->programme.dlPlus.artist = api::UiText{"band"};
     status.dab->programme.slideId = api_test::kSlideId;
     const std::string body = api::serializeTunerStatus(status);
     EXPECT_NE(body.find(R"("fic_quality":90,"cnr_db":25,"rssi_dbuv":-20,)"),

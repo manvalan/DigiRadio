@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FEFC-9156-01F6-F4EB
+// uses-cert: stamp-file GOLD D306-3BE5-FA28-9AF5
 /// @file
 /// Layout of the stored Wi-Fi credentials record.
 #pragma once
@@ -22,8 +22,8 @@ constexpr std::size_t kWifiRecordPassLengthAt = 2;
 /// Bytes before the network name: version, name length, passphrase length.
 constexpr std::size_t kWifiRecordHeaderBytes = 3;
 
-/// Largest well-formed record: the header and the longest name and passphrase.
+/// Largest well-formed record: the header, the longest name and a hex key.
 constexpr std::size_t kWifiRecordMaxBytes =
-    kWifiRecordHeaderBytes + kWifiSsidMaxBytes + kWifiPassphraseMaxBytes;
+    kWifiRecordHeaderBytes + kWifiSsidMaxBytes + kWifiPskHexDigits;
 
 }  // namespace boot

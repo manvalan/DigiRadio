@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E69F-6353-BCC7-8901
+// uses-cert: stamp-file GOLD 6551-3E93-F368-18B5
 /// @file
 /// Bytes of the DAB commands.
 
@@ -65,6 +65,12 @@ SiCommand dabTakeEvents() noexcept
 SiCommand getDigitalServiceList() noexcept
 {
     return withoutArguments(kOpGetDigitalServiceList);
+}
+
+// uses-cert: stamp GOLD 5A78-4D01-86AA-0A5C
+SiCommand dabGetEnsembleInfo() noexcept
+{
+    return withoutArguments(kOpDabGetEnsembleInfo);
 }
 
 // uses-cert: stamp GOLD CF34-EC77-4F61-4B3C

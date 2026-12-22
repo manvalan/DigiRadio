@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8D5B-C1C0-8BBF-3A6B
+// uses-cert: stamp-file GOLD 3617-D1C1-7231-121E
 /// @file
 /// The values of the radio as the HTTP layer shows them.
 #pragma once
@@ -7,15 +7,26 @@
 
 #include "api/tuner_views.hpp"
 #include "radio/dab_service_list.hpp"
+#include "radio/programme_metadata.hpp"
 #include "radio/radio_health.hpp"
+#include "radio/rds_snapshot.hpp"
 
 namespace radio_api {
 
 /// The tuner status of a health. The volume is the step of the chip
 /// attenuator (0 to 63), 0 while nothing is booted. RDS, stereo and the
-/// programme on air are left empty: the health has none.
+/// programme on air are left empty: the health has none (addProgramme).
 [[nodiscard]] api::TunerStatusView statusViewOf(
     const radio::RadioHealth& health);
+
+/// Writes the dynamic label and the DL Plus tags into the DAB part of the
+/// view; nothing when the view has no DAB part.
+void addProgramme(api::TunerStatusView& view,
+                  const radio::ProgrammeMetadata& metadata);
+
+/// What the RDS says, as the status shows it; what was not received is
+/// left empty.
+[[nodiscard]] api::FmRdsView rdsViewOf(const radio::RdsSnapshot& rds);
 
 /// One programme per service, played through its first component, as the
 /// legacy firmware lists them. A service without components is left out.

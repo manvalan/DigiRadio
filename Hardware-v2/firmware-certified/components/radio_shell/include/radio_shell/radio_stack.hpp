@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6D73-DD2E-9332-1D40
+// uses-cert: stamp-file GOLD 9529-5C7F-FC82-AC81
 /// @file
 /// The whole radio over the seams of the board.
 #pragma once
@@ -6,6 +6,7 @@
 #include <expected>
 
 #include "api/calibration_control.hpp"
+#include "api/radio_scan.hpp"
 #include "api/tuner_control.hpp"
 #include "boot/boot_error.hpp"
 #include "core/monotonic_clock.hpp"
@@ -13,7 +14,9 @@
 #include "boot/run_condition.hpp"
 #include "boot_shell/esp_clock_api.hpp"
 #include "boot_shell/esp_task_api.hpp"
+#include "radio/fm_time_source.hpp"
 #include "radio/radio_health_source.hpp"
+#include "radio/rds_source.hpp"
 #include "radio/radio_service.hpp"
 #include "radio_shell/radio_parts_board.hpp"
 #include "radio_shell/radio_task.hpp"
@@ -25,7 +28,7 @@ namespace radio_shell {
 /// crystal records once (the NVS must be initialised, and no other task may
 /// be using the bus of the EEPROM); no line and no bus of the chip is
 /// touched until a command finds the analog side on.
-// uses-cert: stamp GOLD B38C-E871-0898-7B0B
+// uses-cert: stamp GOLD 2A0F-827A-1747-88D3
 class RadioStack final {
 public:
     /// The seams must outlive the stack.
@@ -38,11 +41,26 @@ public:
     /// The published health, readable from any task.
     [[nodiscard]] const radio::IRadioHealthSource& health() const noexcept;
 
+    /// The published RDS, readable from any task: the health card.
+    [[nodiscard]] const radio::IRdsSource& programme() const noexcept;
+
+    /// The time of the FM station, for the clock of the device.
+    [[nodiscard]] const radio::IFmTimeSource& fmTime() const noexcept;
+
     /// The tuner port of the HTTP layer.
     [[nodiscard]] api::ITunerControl& tuner() noexcept;
 
     /// The calibration port of the HTTP layer.
     [[nodiscard]] api::IRadioCalibration& calibration() noexcept;
+
+    /// The scan port of the HTTP layer.
+    [[nodiscard]] api::IRadioScan& scan() noexcept;
+
+    /// The spectrum port of the HTTP layer.
+    [[nodiscard]] api::ISpectrum& spectrum() noexcept;
+
+    /// The published scan data, for the health section of the scans.
+    [[nodiscard]] const radio::IScanSource& scans() const noexcept;
 
     /// The loop of the radio task, for start() and for the host tests.
     [[nodiscard]] RadioTask& task() noexcept;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0B96-8F0E-868B-3855
+// uses-cert: stamp-file GOLD ABF8-5F4D-A8D2-E015
 /// @file
 /// Tests of the pure calculations of the calibration.
 
@@ -190,4 +190,24 @@ TEST(ProposeCrystal, RefusesAnImplausibleMeasureOrFrequency)
         high, core::Deviation<core::ppm>(radio_test::kPushesAboveTop));
     ASSERT_FALSE(beyond.has_value());
     EXPECT_EQ(beyond.error(), radio::XtalError::OutOfLimits);
+}
+
+// uses-cert: stamp GOLD BCA5-A97E-A2F1-A807
+TEST(EstimateOffset, IgnoresTheBottomOfTheFieldWithoutTheRailFlag)
+{
+    auto readings = onlyGood(radio_test::kEnoughGood);
+    readings[0] = reading(radio_test::kBottomScale);
+    EXPECT_EQ(refused(readings), radio::XtalError::WeakSignal);
+}
+
+// uses-cert: stamp GOLD F18F-8E5E-EA27-E6F6
+TEST(ProposeCrystal, RefusesAnImplausibleMeasureThatStaysInRange)
+{
+    auto high = radio_test::kRecordParams;
+    high.crystal = radio::CrystalFrequency::fixed(
+        core::Frequency<core::Hz>(radio_test::kNearTopHertz));
+    const auto next = radio::proposeCrystal(
+        high, core::Deviation<core::ppm>(radio_test::kImplausible));
+    ASSERT_FALSE(next.has_value());
+    EXPECT_EQ(next.error(), radio::XtalError::OutOfLimits);
 }

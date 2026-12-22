@@ -1,7 +1,9 @@
-// uses-cert: stamp-file GOLD 6DFF-A7ED-FF15-664B
+// uses-cert: stamp-file GOLD 54D8-AF04-793E-95B0
 /// @file
 /// Limits and tokens of the JSON exchanged with the app.
 #pragma once
+
+#include "core/quantity.hpp"
 
 #include <cstddef>
 #include <cstdint>
@@ -170,5 +172,8 @@ constexpr std::size_t kMaxDiagChecks = 32;
 
 /// Most task stacks of a diagnostic report.
 constexpr std::size_t kMaxDiagTasks = 16;
+
+/// Time a seek may take: the app gives up at 15 s.
+constexpr core::Delay<core::ms> kSeekDeadline{14000};
 
 }  // namespace api

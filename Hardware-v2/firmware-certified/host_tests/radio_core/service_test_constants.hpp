@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD 1AC9-DDA2-8DF8-58C0
+// uses-cert: stamp-file GOLD 99DB-8BF5-45D0-721D
 /// @file
 /// Values that the radio service tests expect. Every byte is synthetic.
 #pragma once
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 
@@ -11,12 +12,18 @@ namespace radio_test {
 /// Opcodes of the tuner commands, from AN649.
 constexpr std::uint8_t kSeenFmTune = 0x30;
 constexpr std::uint8_t kSeenFmRsq = 0x32;
+constexpr std::uint8_t kSeenFmRds = 0x34;
+
+/// FM_RDS_STATUS with one group of PI 0x5204 left to read.
+constexpr std::array<std::uint8_t, 21> kRdsNamedPi = {
+    0, 0x80, 0, 0, 0, 0, 0x02, 0, 0, 0, 0, 1, 0, 0x04, 0x52};
 constexpr std::uint8_t kSeenServiceList = 0x80;
 constexpr std::uint8_t kSeenStart = 0x81;
 constexpr std::uint8_t kSeenStop = 0x82;
 constexpr std::uint8_t kSeenDabTune = 0xB0;
 constexpr std::uint8_t kSeenDigrad = 0xB2;
 constexpr std::uint8_t kSeenEvents = 0xB3;
+constexpr std::uint8_t kSeenData = 0x84;
 
 /// RESP4 flag of a new service list.
 constexpr std::uint8_t kListNewsBit = 0x01;

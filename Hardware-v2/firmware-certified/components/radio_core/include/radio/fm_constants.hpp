@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 89AE-52B9-02D0-66FB
+// uses-cert: stamp-file GOLD 2F9E-4859-635E-8A44
 /// @file
 /// Numbers of the FM side of the Si4684 (Silicon Labs AN649).
 #pragma once
@@ -51,6 +51,19 @@ constexpr std::uint8_t kFmRsqAfcRailBit = 0x02;
 
 /// Unit of FREQOFF, in ppm.
 constexpr int kFmFreqOffPpm = 2;
+
+/// Opcode of FM_SEEK_START.
+constexpr std::uint8_t kOpFmSeekStart = 0x31;
+
+/// ARG2 bits of FM_SEEK_START: SEEKUP and WRAP.
+constexpr std::uint8_t kFmSeekUpBit = 0x02;
+constexpr std::uint8_t kFmSeekWrapBit = 0x01;
+
+/// ARG1 bit of FM_RSQ_STATUS that aborts a seek (CANCEL).
+constexpr std::uint8_t kFmRsqCancelBit = 0x02;
+
+/// Flag bit of RESP5 that says a seek hit the band limit (BLTF).
+constexpr std::uint8_t kFmRsqBandLimitBit = 0x80;
 
 /// STATUS0 bit that says a tune or seek is complete (STCINT).
 constexpr std::uint8_t kStatusStcInt = 0x01;
