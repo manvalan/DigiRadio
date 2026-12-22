@@ -150,7 +150,7 @@ struct RadioChip {
 };
 
 /// What the other tasks reach the radio through, and its own loop.
-// uses-cert: stamp GOLD 6A86-CF88-5E38-365F
+// uses-cert: stamp GOLD 1358-9F35-3587-5A19
 struct RadioFront {
     /// Over the service.
     RadioFront(radio::RadioService& service, RadioPace& pace,

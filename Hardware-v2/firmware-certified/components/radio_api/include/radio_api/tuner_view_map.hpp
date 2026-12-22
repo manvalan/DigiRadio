@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8D5B-C1C0-8BBF-3A6B
+// uses-cert: stamp-file GOLD B191-5E5A-3514-9B8B
 /// @file
 /// The values of the radio as the HTTP layer shows them.
 #pragma once
@@ -8,6 +8,7 @@
 #include "api/tuner_views.hpp"
 #include "radio/dab_service_list.hpp"
 #include "radio/radio_health.hpp"
+#include "radio/rds_snapshot.hpp"
 
 namespace radio_api {
 
@@ -16,6 +17,10 @@ namespace radio_api {
 /// programme on air are left empty: the health has none.
 [[nodiscard]] api::TunerStatusView statusViewOf(
     const radio::RadioHealth& health);
+
+/// What the RDS says, as the status shows it; what was not received is
+/// left empty.
+[[nodiscard]] api::FmRdsView rdsViewOf(const radio::RdsSnapshot& rds);
 
 /// One programme per service, played through its first component, as the
 /// legacy firmware lists them. A service without components is left out.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 32A9-E24A-FAC1-077B
+// uses-cert: stamp-file GOLD E223-5A5D-2FCB-DD9A
 /// @file
 /// Host tests of the radio behind the tuner port.
 
@@ -9,6 +9,8 @@
 #include "fake_radio_command_queue.hpp"
 #include "fake_radio_health_source.hpp"
 #include "fake_radio_time.hpp"
+#include "radio/rds_box.hpp"
+#include "radio/rds_decoder.hpp"
 #include "radio_api/reply_budget_constants.hpp"
 #include "radio_api/tuner_control_adapter.hpp"
 #include "radio_api_samples.hpp"
@@ -21,13 +23,15 @@ using radio_api_test::Submitted;
 namespace command = radio::command;
 
 /// The adapter over the fakes.
-// uses-cert: stamp GOLD 3FF6-CA26-79AA-698E
+// uses-cert: stamp GOLD C0E5-D062-646B-DC06
 struct Rig {
     radio_api_test::FakeRadioCommandQueue queue;
     radio_test::FakeRadioHealthSource health;
     radio::ServiceListBox lists;
     radio_test::FakeRadioTime time;
-    radio_api::TunerControlAdapter adapter{{queue, health, lists, time}};
+    radio::RdsBox programme;
+    radio_api::TunerControlAdapter adapter{
+        {queue, health, lists, time, programme}};
 };
 
 /// A command the radio refused.
@@ -235,6 +239,36 @@ TEST(TunerControlAdapter, cannotSeek)
     Rig rig;
     EXPECT_EQ(rig.adapter.seek(api::SeekDirection::Up).error(),
               PortFailure::Unavailable);
+    EXPECT_TRUE(rig.queue.commands.empty());
+}
+
+/// A snapshot whose station has a PI, a PTY and a clock time.
+// uses-cert: stamp GOLD 0A27-6DC6-0FDF-9938
+radio::RdsSnapshot heard()
+{
+    radio::RdsSnapshot snapshot{};
+    snapshot.station = {*radio::RdsProgramId::make(1),
+                        *radio::ProgrammeType::make(2)};
+    snapshot.clock.latest = radio::FmTimeReading{
+        radio::UtcTime{core::Delay<core::s>{1}},
+        core::Instant<core::ms>{core::Delay<core::ms>{0}}};
+    return snapshot;
+}
+
+/// The status of FM carries the published RDS and asks nothing.
+// uses-cert: stamp GOLD 127D-7387-1F50-8E9A
+TEST(TunerControlAdapter, addsThePublishedRdsOnFm)
+{
+    Rig rig;
+    rig.health.value.fm = radio::FmSignal{};
+    rig.programme.publish(heard());
+    const auto status = rig.adapter.status();
+    ASSERT_TRUE(status.has_value() && status->fm.has_value());
+    ASSERT_TRUE(status->fm->rds.programId.has_value());
+    EXPECT_EQ(status->fm->rds.programId->value(), 1);
+    EXPECT_EQ(status->fm->rds.programmeType->value(), 2);
+    EXPECT_EQ(status->fm->rds.clockUtc->fromOrigin().value(), 1);
+    EXPECT_TRUE(status->fm->rds.stationName.empty());
     EXPECT_TRUE(rig.queue.commands.empty());
 }
 
