@@ -1,11 +1,11 @@
-// uses-cert: stamp-file GOLD 5C30-516B-8EDE-2693
+// uses-cert: stamp-file GOLD 9E6D-2EA6-CE53-2140
 /// @file
 /// Dispatch of the commands that need a token.
 #include "commands/command_dispatcher.hpp"
 
 namespace commands {
 
-// uses-cert: stamp GOLD F6E3-2BFD-A5C3-3A0C
+// uses-cert: stamp GOLD 25E7-00AC-81BC-ECC4
 std::optional<platform::ExplicitCommand> CommandDispatcher::token(
     CommandId id, Channel channel) const noexcept
 {
@@ -19,7 +19,7 @@ std::optional<platform::ExplicitCommand> CommandDispatcher::token(
         platform::CommandLayerKey{}, source);
 }
 
-// uses-cert: stamp GOLD FD32-53C9-086C-5131
+// uses-cert: stamp GOLD C13F-3DBA-AF73-709E
 platform::PlatformStatus CommandDispatcher::handleAnalog(
     CommandId id, Channel channel, power::IAnalogControl& control,
     std::uint32_t nowMs) const
@@ -37,7 +37,7 @@ platform::PlatformStatus CommandDispatcher::handleAnalog(
     return control.turnOff(*command);
 }
 
-// uses-cert: stamp GOLD 58E7-4B5A-C7E7-3FA6
+// uses-cert: stamp GOLD 47CA-40A4-377B-D102
 platform::PlatformStatus CommandDispatcher::handleAnalogAuto(
     CommandId id, Channel channel,
     power::IAnalogPreference& preference) const
@@ -54,7 +54,22 @@ platform::PlatformStatus CommandDispatcher::handleAnalogAuto(
                                         : power::AutoPreference::Off);
 }
 
-// uses-cert: stamp GOLD 77A2-D997-FC23-1AC8
+// uses-cert: stamp GOLD F1D2-E8A0-0480-A67F
+platform::PlatformStatus CommandDispatcher::handleBatteryFitted(
+    CommandId id, Channel channel, power::IBatteryFitment& fitment,
+    power::BatteryFitted fitted) const
+{
+    if (id != CommandId::BatteryFittedSet) {
+        return std::unexpected(platform::PlatformError::BadArgument);
+    }
+    const auto command = token(id, channel);
+    if (!command) {
+        return std::unexpected(platform::PlatformError::Denied);
+    }
+    return fitment.set(*command, fitted);
+}
+
+// uses-cert: stamp GOLD BE6D-9AF2-A654-0557
 std::optional<platform::ExplicitCommand> CommandDispatcher::presetToken(
     const power::IAnalogAutoPolicy& policy, PresetReason reason,
     std::uint32_t nowMs) const

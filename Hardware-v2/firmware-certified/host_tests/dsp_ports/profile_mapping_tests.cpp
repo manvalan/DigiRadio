@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ABEC-B43D-AA73-253A
+// uses-cert: stamp-file GOLD 93E7-DE99-79E4-87A2
 /// @file
 /// Host tests of the translation between app profile and DSP values.
 
@@ -50,7 +50,7 @@ TEST(ProfileMapping, ShowsTheSettingsOfTheChip)
 }
 
 /// The three inputs with a name, both ways; the ESP32 input has none.
-// uses-cert: stamp GOLD 5136-C82F-7907-BD05
+// uses-cert: stamp GOLD 937D-56D9-9671-213F
 TEST(ProfileMapping, NamesTheInputs)
 {
     EXPECT_EQ(seenOn(SourceIndex::Bluetooth)->source,
@@ -61,6 +61,7 @@ TEST(ProfileMapping, NamesTheInputs)
     EXPECT_EQ(dsp_ports::inputOf(AudioSource::Bluetooth),
               SourceIndex::Bluetooth);
     EXPECT_EQ(dsp_ports::inputOf(AudioSource::Beep), SourceIndex::Beep);
+    EXPECT_EQ(dsp_ports::inputOf(AudioSource::Esp32), SourceIndex::Esp32);
 }
 
 /// Unequal or too loud channels cannot be applied.
