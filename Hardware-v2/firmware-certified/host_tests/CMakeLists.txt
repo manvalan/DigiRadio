@@ -921,6 +921,7 @@ add_library(radio_core
   ../components/radio_core/src/boot_sequence.cpp
   ../components/radio_core/src/dab_tuner.cpp
   ../components/radio_core/src/fm_tuner.cpp
+  ../components/radio_core/src/fm_seek_link.cpp
   ../components/radio_core/src/tuner_link.cpp
   ../components/radio_core/src/stc_waiter.cpp
   ../components/radio_core/src/boot_status.cpp
@@ -2123,3 +2124,9 @@ target_include_directories(profile_shell_tests PRIVATE
 target_link_libraries(profile_shell_tests PRIVATE svc_profiles svc_source
   boot_core GTest::gtest_main)
 add_test(NAME profile_shell_tests COMMAND profile_shell_tests)
+
+add_executable(scan_seek_link_tests radio_core/scan_seek_link_tests.cpp)
+target_include_directories(scan_seek_link_tests PRIVATE radio_core)
+target_link_libraries(scan_seek_link_tests PRIVATE radio_core
+  GTest::gtest_main)
+add_test(NAME scan_seek_link_tests COMMAND scan_seek_link_tests)
