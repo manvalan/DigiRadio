@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3787-347A-7491-E2A2
+// uses-cert: stamp-file GOLD 1BCD-8F9F-FD1C-A385
 /// @file
 /// Host tests of the profile sink, against a published status and against
 /// the real DSP task.
@@ -13,6 +13,7 @@
 #include <utility>
 #include <variant>
 
+#include "banded_profile.hpp"
 #include "dsp/cell_read.hpp"
 #include "dsp_ports/dsp_ports_constants.hpp"
 #include "dsp_ports/sound_profile_sink_adapter.hpp"
@@ -68,21 +69,6 @@ struct SinkBench {
     /// The sink under test.
     SoundProfileSinkAdapter sink{mailbox, snapshot};
 };
-
-/// A profile with a band in one stage, softer than the calibration.
-// uses-cert: stamp GOLD 72A8-7FB5-5D55-24DB
-core::SoundProfile bluetoothProfile()
-{
-    const core::EqBand band{
-        core::EqFrequency::make(values::kProfileHz).value(),
-        core::QFactor::make(values::kProfileQ).value(),
-        core::EqGain::make(values::kProfileGain).value()};
-    return core::SoundProfile::factory()
-        .withLevel(core::TrimGain::make(values::kSourceLevel).value())
-        .withStage(
-            core::EqStageIndex::make(values::kProfileBandStage).value(), band)
-        .value();
-}
 
 /// The sink over the real task on a fake chip.
 // uses-cert: stamp GOLD 8D7B-D83E-FBE9-3735
@@ -194,14 +180,14 @@ TEST(SoundProfileSink, FailsAtOnceWithAFullMailbox)
 }
 
 /// On the real task the profile reaches the cells, within the time.
-// uses-cert: stamp GOLD 81E7-4774-9267-6415
+// uses-cert: stamp GOLD 093B-0386-FD26-4B02
 TEST(SoundProfileSinkEndToEnd, WritesTheProfileInTime)
 {
     LiveSink bench;
     bench.task.tick();
     Result done;
     const auto took =
-        timed([&] { done = bench.applied(bluetoothProfile()); });
+        timed([&] { done = bench.applied(values::bandedProfile()); });
     ASSERT_TRUE(done);
     EXPECT_LT(took, dsp_ports::kProfileReplyBound);
     EXPECT_TRUE(
