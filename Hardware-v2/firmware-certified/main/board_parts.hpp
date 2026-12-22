@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B7D2-EAD0-0BE8-BCD9
+// uses-cert: stamp-file GOLD 7ADF-60BF-0D85-279C
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -15,6 +15,7 @@
 #include "composition/platform_steps.hpp"
 #include "composition/power_side.hpp"
 #include "diag/diag_registry.hpp"
+#include "diag/expected_checks.hpp"
 #include "diag/self_test_with_peripherals.hpp"
 #include "platform_side.hpp"
 #include "power_shell/nvs_analog_preference.hpp"
@@ -55,13 +56,16 @@ struct DiagnosticsParts {
 };
 
 /// Self-test of the board and the platform steps of the start.
-// uses-cert: stamp GOLD 396E-15B4-6CD0-EBCF
+// uses-cert: stamp GOLD D947-79F0-EEBF-DEE5
 struct Diagnostics {
     /// Builds the self-test, the registry and the platform steps.
     explicit Diagnostics(const DiagnosticsParts& parts);
 
     /// Self-test runner of chapter 1.
     boot_shell::SelfTestRunner checks;
+    /// Checks this start expects: all of them until the start reads the
+    /// declared battery, so nothing is left out by mistake.
+    diag::ExpectedChecks expected;
     /// Registry of the peripheral checks. A peripheral that no step
     /// registered reads NotRun, so the image cannot confirm without it.
     diag::DiagRegistry registry;

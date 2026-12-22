@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 764A-547D-0381-8151
+// uses-cert: stamp-file GOLD 9618-7995-58D2-1E49
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -181,13 +181,14 @@ Web::Web(Foundations& base, RadioSeams& radio)
 
 /// The self-test reads the same storage, link and state as the boot does;
 /// the platform steps record into their checks and into the identity.
-// uses-cert: stamp GOLD 3E5F-7755-0D23-9023
+// uses-cert: stamp GOLD 77A1-6A45-A3E8-4EDC
 Diagnostics::Diagnostics(const DiagnosticsParts& parts)
     : checks(boot_shell::SelfTestInputs{
           parts.storage.nvs, parts.base.link.station, parts.base.link.probe,
           parts.base.link.monitor, parts.base.link.clock,
           parts.base.persistence.guard, parts.base.persistence.table}),
-      registry(),
+      expected(diag::expectedChecks(power::BatteryFitted::Yes)),
+      registry(parts.base.link.clock, expected),
       confirmChecks(checks, registry),
       platformChecks(),
       platformSteps(composition::PlatformStepParts{
@@ -378,13 +379,16 @@ void openI2cBus(BusSide& bus)
     }
 }
 
-/// Opens the bus, runs the platform steps and registers their checks. A
-/// refused registration makes the peripheral summary fail; the boot goes on.
-// uses-cert: stamp GOLD CAF2-89DE-3D29-92BB
+/// Opens the bus, reads which checks the declared battery needs, runs the
+/// platform steps and registers their checks. A refused registration makes
+/// the peripheral summary fail; the boot goes on.
+// uses-cert: stamp GOLD F627-F980-1AED-E5C4
 void runPlatformSteps(Board& board)
 {
     openI2cBus(board.base.platform.bus);
     Diagnostics& diagnostics = board.diagnostics;
+    diagnostics.expected =
+        diag::expectedChecks(board.services.power.fitment.fitted());
     diagnostics.platformSteps.run();
     static_cast<void>(diagnostics.registry.add(
         diag::PeripheralCheck::Charger, diagnostics.platformChecks.charger));

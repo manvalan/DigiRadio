@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D2D0-EECB-57A3-72F0
+// uses-cert: stamp-file GOLD A742-86B3-644F-4AC8
 /// @file
 /// The platform groups of the board: the analog power switch and pins, the
 /// gate over them, the I2C bus, the charger and the EEPROM.
@@ -9,6 +9,7 @@
 
 #include "composition/late_i2c_bus.hpp"
 #include "platform/analog_gate.hpp"
+#include "platform/analog_pin_bank.hpp"
 #include "platform/board_constants.hpp"
 #include "platform/power_rails.hpp"
 #include "platform_shell/idf_gpio_pin.hpp"
@@ -24,19 +25,6 @@
 #include "storage_shell/idf_yield.hpp"
 
 namespace firmware {
-
-/// One ESP-IDF pin for each entry of kAnalogDomainPins, and the list of
-/// them that the gate takes: list[i] is the pin of kAnalogDomainPins[i].
-// uses-cert: stamp GOLD 2FA2-69C9-3719-E9AB
-struct AnalogPinSet {
-    /// Builds the pins without touching them and binds the list.
-    AnalogPinSet();
-    /// The pins, in the order of kAnalogDomainPins.
-    std::array<platform_shell::IdfGpioPin, platform::kAnalogDomainPins.size()>
-        pins;
-    /// Pointers to the pins, the form the gate takes.
-    std::array<platform::IGpioPin*, platform::kAnalogDomainPins.size()> list{};
-};
 
 /// The I2C bus as ESP-IDF opened it, or the error of the open. Built only
 /// by the start step that opens the bus, never with the board.
@@ -91,7 +79,7 @@ struct MemorySide {
 
 /// The platform: the analog power switch and pins, the gate over them, the
 /// I2C bus, the charger and the EEPROM. Built without any I/O.
-// uses-cert: stamp GOLD AAD4-2A2B-B715-BAB3
+// uses-cert: stamp GOLD F0AC-57DA-1093-12D2
 struct PlatformSide {
     /// Builds the platform pieces in dependency order.
     PlatformSide();
@@ -99,8 +87,8 @@ struct PlatformSide {
     platform_shell::IdfGpioPin enable;
     /// The analog power switch.
     platform::PowerRails rails;
-    /// The analog pins.
-    AnalogPinSet analog;
+    /// The analog pins, from which the drivers take their own.
+    platform::AnalogPinBank<platform_shell::IdfGpioPin> analog;
     /// The gate of the analog domain.
     platform::AnalogGate gate;
     /// The I2C bus.
