@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 47A9-4228-B23F-DEBA
+// uses-cert: stamp-file GOLD C871-5DC4-BD87-0990
 /// @file
 /// The composition step of the ADAU1452: brings the chip up once when the
 /// analog supply is on. It never switches that supply, never writes an
@@ -22,6 +22,7 @@
 #include "dsp/dsp_pins.hpp"
 #include "dsp/program_image.hpp"
 #include "dsp/program_loader.hpp"
+#include "dsp/program_setup.hpp"
 #include "dsp/program_origin.hpp"
 
 namespace dsp {
@@ -33,6 +34,8 @@ enum class DspState : std::uint8_t {
     Loading,
     Running,
     Failed,
+    /// The chip runs another program for a while: see beginMaintenance.
+    Maintenance,
 };
 
 /// Stable text of the state for health.
@@ -57,19 +60,30 @@ struct DspServicePorts {
     IDspPins& pins;
 };
 
+/// What a download reports to and then completes. Both must outlive the
+/// service.
+// uses-cert: stamp GOLD A8FF-26FE-0C5C-5B5B
+struct ProgramHooks {
+    /// Told that the firmware's program is on the chip.
+    IProgramOrigin& origin;
+    /// Completes a downloaded program.
+    IProgramSetup& setup;
+};
+
 /// One attempt for each time the analog supply comes on, then watch over
 /// the running core. step() and core() belong to the task that owns the SPI
 /// bus; state(), lastError() and heartbeat() may be asked from any task.
-// uses-cert: stamp GOLD 9F17-502B-295E-71E2
+// uses-cert: stamp GOLD DC6A-0631-633F-14E9
 class DspService final {
 public:
     /// Starts in AnalogOff and touches nothing. The ports, the probe and the
-    /// origin must outlive the service. Each finished download tells the
-    /// origin that the firmware's program is on the chip.
-    // uses-cert: stamp GOLD B841-BE42-20B0-A22B
+    /// hooks must outlive the service. Each finished download tells the
+    /// origin that the firmware's program is on the chip. Running is reached
+    /// only after the setup has succeeded on the downloaded program.
+    // uses-cert: stamp GOLD 7399-31D8-5D4C-D76A
     DspService(DspServicePorts ports, const ICoreProbe& probe,
-        IProgramOrigin& origin) noexcept
-        : ports_(ports), watch_(probe), origin_(origin) {}
+               ProgramHooks hooks) noexcept
+        : ports_(ports), watch_(probe), hooks_(hooks) {}
 
     /// One cooperative tick. The first tick that sees the supply on runs the
     /// whole bring-up, blocking until it ends in Running or Failed. In
@@ -81,6 +95,15 @@ public:
     /// bring-up ends it in AnalogOff, not Failed, within the same tick; the
     /// gated ports make sure that nothing is driven after it is gone.
     void step(BootInstant now);
+
+    /// Lends the chip to another program: no watch and no reload until
+    /// endMaintenance. NotPowered while the service is off. Only the task
+    /// that steps the service may call it.
+    [[nodiscard]] std::expected<void, DspError> beginMaintenance();
+
+    /// Takes the chip back: the next step resets it and downloads the program
+    /// as after a power-on. Nothing changes unless the chip was lent.
+    void endMaintenance();
 
     /// What is known of the core.
     // uses-cert: stamp GOLD 9349-119D-1BF3-CD7E
@@ -108,12 +131,11 @@ private:
     void goOff();
     void bringUp();
     void supervise(BootInstant now);
-    std::expected<void, DspError> download(Esp32I2s option);
     void conclude(const std::expected<void, DspError>& outcome);
 
     DspServicePorts ports_;
     CoreWatch watch_;
-    IProgramOrigin& origin_;
+    ProgramHooks hooks_;
     std::atomic<DspState> state_{DspState::AnalogOff};
     std::atomic<std::optional<DspError>> lastError_{};
     std::atomic<std::uint32_t> heartbeat_{0};

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9DFE-1B55-F5F1-DA62
+// uses-cert: stamp-file GOLD B85A-AD41-46E3-5BA7
 /// @file
 /// Sample rate and limits of the parametric EQ. Values only: no function
 /// lives here.
@@ -34,5 +34,19 @@ constexpr double kEqPeakingDbDivisor = 40.0;
 
 /// Stage that holds the fixed 20 Hz high-pass and cannot be changed.
 constexpr std::size_t kEqLockedStage = 0;
+
+/// First stage the app's audio profile can change.
+constexpr std::size_t kEqFirstProfileStage = 1;
+
+/// Stages the app's audio profile can change, from the first one.
+constexpr std::size_t kEqProfileStages = 5;
+
+/// First stage after the profile's: the program ships it and those after it
+/// flat.
+constexpr std::size_t kEqFirstFreeStage =
+    kEqFirstProfileStage + kEqProfileStages;
+
+/// Stages from the first free one to the end of the block.
+constexpr std::size_t kEqFreeStages = 4;
 
 }  // namespace dsp
