@@ -3402,3 +3402,22 @@ foreach(glue_test resume_after_power resume_steps listener_ports)
     boot_shell_fakes net_api GTest::gtest_main)
   add_test(NAME ${glue_test}_tests COMMAND ${glue_test}_tests)
 endforeach()
+
+# The volume flow of the app over the composition of main/.
+add_executable(app_contract_tests
+  main_glue/app_contract_tests.cpp
+  ../main/services_wiring.cpp
+  ../components/services_shell/src/locked_station_store.cpp
+  ../components/composition/src/late_tuner_control.cpp)
+target_include_directories(app_contract_tests PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/dsp_core
+  ${CMAKE_CURRENT_SOURCE_DIR}/net_api
+  ${CMAKE_CURRENT_SOURCE_DIR}/services ../main
+  ../components/radio_api/include ../components/composition/include)
+target_compile_definitions(app_contract_tests PRIVATE
+  DSP_PROGRAM_V5_PATH="${DSP_PROGRAM_V5}"
+  SELFBOOT_V5_PATH="${DSP_DATA}/selfboot_v5.bin"
+  EEPROM_WRITER_PATH="${DSP_DATA}/eeprom_writer.bin")
+target_link_libraries(app_contract_tests PRIVATE dsp_ports compose_lib
+  svc_shell_lib boot_shell_fakes net_api GTest::gtest_main)
+add_test(NAME app_contract_tests COMMAND app_contract_tests)

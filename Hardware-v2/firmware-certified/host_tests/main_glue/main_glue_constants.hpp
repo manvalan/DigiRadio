@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5AF2-F05B-48B1-F75E
+// uses-cert: stamp-file GOLD A3B9-9E21-0FF9-7C0A
 /// @file
 /// Values used by the tests of the composition in main/.
 #pragma once
@@ -48,6 +48,9 @@ constexpr auto kQuietLevel =
     core::VolumeLevel::fixed(core::Level<core::ddB>{-420});
 constexpr auto kLoudLevel =
     core::VolumeLevel::fixed(core::Level<core::ddB>{-60});
+
+/// How close the volume read back from the chip is to the one asked, in dB.
+constexpr double kShownTolerance = 0.01;
 
 /// The start-up ceiling.
 constexpr auto kCeiling =
