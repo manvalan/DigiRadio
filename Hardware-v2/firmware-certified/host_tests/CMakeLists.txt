@@ -596,6 +596,12 @@ add_library(dsp_core
   ../components/dsp_core/src/dsp_service.cpp
   ../components/dsp_core/src/dsp_task_tick.cpp
   ../components/dsp_core/src/big_endian.cpp
+  ../components/dsp_core/src/sigma_server.cpp
+  ../components/dsp_core/src/sigma_connection_loop.cpp
+  ../components/dsp_core/src/bridge_tick.cpp
+  ../components/dsp_core/src/bridge_session.cpp
+  ../components/dsp_core/src/bridge_exchange.cpp
+  ../components/dsp_core/src/bridge_controller.cpp
   ../components/dsp_core/src/biquad.cpp
   ../components/dsp_core/src/eq_settings.cpp
   ../components/dsp_core/src/eq_words.cpp
@@ -632,6 +638,10 @@ add_executable(dsp_core_tests
   dsp_core/adau_registers_tests.cpp
   dsp_core/audio_controls_tests.cpp
   dsp_core/audio_mailbox_tests.cpp
+  dsp_core/bridge_exchange_tests.cpp
+  dsp_core/bridge_session_tests.cpp
+  dsp_core/bridge_tick_tests.cpp
+  dsp_core/sigma_server_tests.cpp
   dsp_core/core_watch_tests.cpp
   dsp_core/dsp_constants_tests.cpp
   dsp_core/dsp_service_tests.cpp
