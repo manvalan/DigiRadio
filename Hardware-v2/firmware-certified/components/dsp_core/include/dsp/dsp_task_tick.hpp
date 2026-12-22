@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4CEE-6EF7-DF19-ADCB
+// uses-cert: stamp-file GOLD FA31-31D4-FF9D-0296
 /// @file
 /// One period of the DSP task: the service step, the mailbox and the
 /// published status.
@@ -61,7 +61,7 @@ struct DspTaskPorts {
 };
 
 /// Runs in the task that owns the SPI bus, every kDspServicePeriod.
-// uses-cert: stamp GOLD 8C60-A9C2-9F07-C657
+// uses-cert: stamp GOLD AE6A-C453-7C1A-53F6
 class DspTaskTick {
 public:
     /// Touches nothing until the first tick.
@@ -83,6 +83,7 @@ private:
     void serveOne();
     void refuseAll(DspState state);
     void readChip();
+    void noteChip();
     void refuseForeign();
     void publish();
 

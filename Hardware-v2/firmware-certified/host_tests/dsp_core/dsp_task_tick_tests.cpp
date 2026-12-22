@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5A73-DCCD-A5B9-9A57
+// uses-cert: stamp-file GOLD 05C7-09A3-0898-7555
 /// @file
 /// Host tests of one tick of the DSP task: service step, one mailbox command
 /// and the published snapshot.
@@ -28,6 +28,23 @@ std::expected<void, dsp::DspError> answerOf(
     TaskBench& bench, dsp::AudioMailbox::Ticket ticket)
 {
     return bench.mailbox.awaitResult(ticket, kNoWait);
+}
+
+/// The reload takes the next tick and forgets what the chip was told.
+// uses-cert: stamp GOLD 4C7A-3E92-3C54-0C85
+TEST(DspTaskTick, ReloadsTheProgramWhenAsked)
+{
+    TaskBench bench;
+    bench.task.tick();
+    ASSERT_TRUE(bench.served(dsp::PathCommand{
+        dsp::SetOutputMute{dsp::MuteState::Muted}}));
+    ASSERT_TRUE(bench.served(dsp::ReloadProgram{}));
+    EXPECT_EQ(bench.snapshot.latest().state, State::Booting);
+    EXPECT_FALSE(bench.snapshot.latest().audio);
+    EXPECT_EQ(bench.snapshot.latestPaths().output, dsp::MuteState::Passing);
+    bench.task.tick();
+    EXPECT_EQ(bench.snapshot.latest().state, State::Running);
+    EXPECT_TRUE(bench.snapshot.latest().audio);
 }
 
 }  // namespace
@@ -305,4 +322,3 @@ TEST(DspTaskTick, ServesAgainAfterTheFirmwareReload)
     EXPECT_EQ(bench.origin.origin(), dsp::ProgramOrigin::Firmware);
     EXPECT_TRUE(bench.snapshot.latest().audio.has_value());
 }
-

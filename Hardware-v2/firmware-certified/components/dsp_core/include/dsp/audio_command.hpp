@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 37AA-8719-5C57-B99B
+// uses-cert: stamp-file GOLD DE82-1282-C44C-03D8
 /// @file
 /// The commands other tasks may give to the DSP task.
 #pragma once
@@ -56,9 +56,14 @@ struct ApplySourceSound {
     SetBassEnhancer bass;
 };
 
+/// Silence the program, download it again and forget what it was told.
+// uses-cert: stamp GOLD EA32-D8C1-DFB2-2C22
+struct ReloadProgram {};
+
 /// One command for the DSP task.
 using AudioCommand = std::variant<SetVolumeDb, Mute, Unmute, SetSourceIndex,
                                   SoundCommand, PathCommand,
-                                  ChangeFeature, ApplySourceSound>;
+                                  ChangeFeature, ApplySourceSound,
+                                  ReloadProgram>;
 
 }  // namespace dsp
