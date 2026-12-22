@@ -1,6 +1,6 @@
-// uses-cert: stamp-file GOLD 8FEA-8E9B-FDE3-6C52
+// uses-cert: stamp-file GOLD CFFA-230C-9768-585C
 /// @file
-/// The recall: tune, then play.
+/// The recall: tune, play, saved profile, last station.
 
 #include "api/station_recaller.hpp"
 
@@ -8,49 +8,53 @@ namespace api {
 
 namespace {
 
-/// What a failure of the tuner means for the recall.
-// uses-cert: stamp GOLD AC72-DE86-B4FA-7E9D
-RecallFailure recallFailureOf(PortFailure failure)
+/// The failure of a step with what its port answered.
+// uses-cert: stamp GOLD E426-A354-52A3-9EA6
+std::unexpected<RecallFailure> failedAt(RecallStep step, RecallCause cause)
 {
-    switch (failure) {
-    case PortFailure::Unavailable:
-        return RecallFailure::TunerUnavailable;
-    case PortFailure::AnalogOff:
-        return RecallFailure::AnalogOff;
-    case PortFailure::NotBooted:
-        return RecallFailure::NotBooted;
-    case PortFailure::StoreFailed:
-        return RecallFailure::StoreFailed;
-    default:
-        return RecallFailure::TuneFailed;
-    }
+    return std::unexpected(RecallFailure{step, cause});
 }
 
 }  // namespace
 
-// uses-cert: stamp GOLD 24C5-664F-0AA6-433B
+// uses-cert: stamp GOLD 2A55-7792-8E32-D5E3
 std::expected<void, RecallFailure> StationRecaller::recall(
     const svc::Station &station)
 {
-    const auto done = perform(recallOf(station.tuneTarget()));
-    if (!done) {
-        return std::unexpected(recallFailureOf(done.error()));
+    const svc::TuneTarget target = station.tuneTarget();
+    if (const auto done = perform(recallOf(target)); !done) {
+        return done;
     }
-    return {};
+    return keep(target);
 }
 
-// uses-cert: stamp GOLD F861-4AD4-5C27-9698
-std::expected<void, PortFailure> StationRecaller::perform(
+// uses-cert: stamp GOLD 37D7-2A30-59AE-F483
+std::expected<void, RecallFailure> StationRecaller::perform(
     const StationRecall &recall)
 {
-    const auto tuned = tuner_.tune(recall.tune);
-    if (!tuned) {
-        return std::unexpected(tuned.error());
+    if (const auto tuned = tuner_.tune(recall.tune); !tuned) {
+        return failedAt(RecallStep::Tune, tuned.error());
     }
     if (!recall.play) {
         return {};
     }
-    return tuner_.play(*recall.play);
+    if (const auto played = tuner_.play(*recall.play); !played) {
+        return failedAt(RecallStep::Play, played.error());
+    }
+    return {};
+}
+
+// uses-cert: stamp GOLD D6F0-A030-C4B2-94D2
+std::expected<void, RecallFailure> StationRecaller::keep(
+    const svc::TuneTarget &target)
+{
+    if (const auto applied = profile_.reapply(); !applied) {
+        return failedAt(RecallStep::Reapply, applied.error());
+    }
+    if (const auto kept = last_.remember(target); !kept) {
+        return failedAt(RecallStep::Remember, kept.error());
+    }
+    return {};
 }
 
 }  // namespace api

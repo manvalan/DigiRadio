@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E5CA-42C0-F958-8B8A
+// uses-cert: stamp-file GOLD 03D0-8E5C-FF54-E259
 /// @file
 /// ApiServer over the fake HTTP seam.
 #include <gtest/gtest.h>
@@ -25,8 +25,10 @@
 #include "fake_boot_parts.hpp"
 #include "fake_diag_source.hpp"
 #include "fake_esp_http_api.hpp"
+#include "fake_last_station.hpp"
 #include "fake_station_reset.hpp"
 #include "fake_station_store.hpp"
+#include "fake_stored_audio_profile.hpp"
 #include "fake_tuner_control.hpp"
 #include "net_shell/api_server.hpp"
 #include "net_shell_test_constants.hpp"
@@ -50,8 +52,15 @@ using net_shell_test::kProfileFake;
 using net_shell_test::kSeekFake;
 using net_shell_test::kTuneFake;
 
+/// The two ports only the station recall uses.
+// uses-cert: stamp GOLD FBA3-2019-863C-CC7C
+struct RecallPorts {
+    api_test::FakeStoredAudioProfile profile;
+    api_test::FakeLastStation last;
+};
+
 /// The fake ports and gate under the real endpoints.
-// uses-cert: stamp GOLD 7B87-ECB4-EF99-9227
+// uses-cert: stamp GOLD 13BE-E583-A499-8747
 struct Ports {
     api_test::FakeTunerControl tuner;
     api_test::FakeAudioControl audio;
@@ -59,6 +68,7 @@ struct Ports {
     api_test::FakeStationReset reset;
     api_test::FakeDiagSource diag;
     api_test::FakeCommandGate gate;
+    RecallPorts recall;
 };
 
 /// The real tuner endpoints of net_api.
@@ -82,15 +92,15 @@ struct TunerSide {
 };
 
 /// The real station endpoints of net_api.
-// uses-cert: stamp GOLD C379-1F97-8C4B-7A0F
+// uses-cert: stamp GOLD FE73-6E2E-4CD0-D506
 struct StationSide {
-    // uses-cert: stamp GOLD FB89-3D79-EC66-4558
+    // uses-cert: stamp GOLD BA57-0846-9428-1C6E
     explicit StationSide(Ports& ports)
         : list(ports.stations, ports.gate),
           remove(ports.stations, ports.gate),
           reorder(ports.stations, ports.gate),
           reset(ports.reset, ports.gate),
-          recaller(ports.tuner),
+          recaller(ports.tuner, ports.recall.profile, ports.recall.last),
           tune(ports.stations, recaller, ports.gate)
     {
     }

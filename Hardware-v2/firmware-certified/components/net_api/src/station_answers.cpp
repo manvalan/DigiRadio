@@ -1,12 +1,13 @@
-// uses-cert: stamp-file GOLD 365A-04BA-4C14-F1B0
+// uses-cert: stamp-file GOLD 0BEF-AF7F-F0F6-E91E
 /// @file
-/// The one table of the store errors: reason and statuses.
+/// The tables of the station errors: reason and statuses.
 
 #include "api/station_answers.hpp"
 
 #include <array>
 #include <cstddef>
 #include <string_view>
+#include <variant>
 
 #include "api/endpoint_answers.hpp"
 #include "api/json_keys.hpp"
@@ -43,20 +44,42 @@ static_assert(kStoreRows.size() ==
                       svc::StationListError::NotUnreadable) + 1,
               "every store error needs its row");
 
-/// The answer of a tuner that cannot be used yet, as the tuner commands
-/// give it: 503 unavailable or analog_off, 409 not_booted (the app shows
-/// "radio not ready" for that pair).
-// uses-cert: stamp GOLD 88A4-0A21-4FC8-6485
-boot::HttpResponse notReadyResponse(PortFailure failure)
-{
-    return portFailureResponse(PortDomain::Tuner, failure);
-}
+/// The reason of a failed step, in the order of RecallStep.
+constexpr auto kRecallReasons = std::to_array<std::string_view>({
+    tokens::kTuneFailed,
+    tokens::kTuneFailed,
+    tokens::kAudioFailed,
+    tokens::kStoreFailed,
+});
 
-/// A recall the tuner or the store could not do.
+static_assert(kRecallReasons.size() ==
+                  static_cast<std::size_t>(RecallStep::Remember) + 1,
+              "every recall step needs its reason");
+
+/// A recall that could not be done.
 // uses-cert: stamp GOLD C965-D014-351B-1265
 boot::HttpResponse failedResponse(std::string_view reason)
 {
     return boot::HttpResponse{HttpStatus::InternalError, errorAnswer(reason)};
+}
+
+/// A tune or a play that failed. A tuner that cannot be used yet answers as
+/// the tuner commands do: 503 unavailable or analog_off, 409 not_booted
+/// (the app shows "radio not ready" for that pair).
+// uses-cert: stamp GOLD A400-A123-A6C3-D7D3
+boot::HttpResponse tunerStepResponse(PortFailure failure,
+                                     std::string_view reason)
+{
+    switch (failure) {
+    case PortFailure::Unavailable:
+    case PortFailure::AnalogOff:
+    case PortFailure::NotBooted:
+        return portFailureResponse(PortDomain::Tuner, failure);
+    case PortFailure::StoreFailed:
+        return failedResponse(tokens::kStoreFailed);
+    default:
+        return failedResponse(reason);
+    }
 }
 
 }  // namespace
@@ -86,21 +109,18 @@ std::optional<boot::HttpResponse> stationListStop(
                               errorAnswer(tokens::kStationsUnreadable)};
 }
 
-// uses-cert: stamp GOLD 45B3-A546-A561-3DC5
+// uses-cert: stamp GOLD 9F42-5F78-DE2B-5DE8
 boot::HttpResponse recallFailureResponse(RecallFailure failure)
 {
-    switch (failure) {
-    case RecallFailure::TunerUnavailable:
-        return notReadyResponse(PortFailure::Unavailable);
-    case RecallFailure::AnalogOff:
-        return notReadyResponse(PortFailure::AnalogOff);
-    case RecallFailure::NotBooted:
-        return notReadyResponse(PortFailure::NotBooted);
-    case RecallFailure::StoreFailed:
-        return failedResponse(tokens::kStoreFailed);
-    default:
-        return failedResponse(tokens::kTuneFailed);
+    const std::string_view reason =
+        kRecallReasons[static_cast<std::size_t>(failure.step)];
+    const PortFailure *port = std::get_if<PortFailure>(&failure.cause);
+    const bool tunerStep = failure.step == RecallStep::Tune ||
+                           failure.step == RecallStep::Play;
+    if (tunerStep && port != nullptr) {
+        return tunerStepResponse(*port, reason);
     }
+    return failedResponse(reason);
 }
 
 }  // namespace api

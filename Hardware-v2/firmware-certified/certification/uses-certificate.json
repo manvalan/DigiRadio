@@ -25,10 +25,10 @@
       "gold": 1499
     },
     "class": {
-      "gold": 1503
+      "gold": 1504
     },
     "function": {
-      "gold": 6215
+      "gold": 6226
     }
   },
   "failures": {},
@@ -66486,10 +66486,10 @@
         2,
         174
       ],
-      "sha256": "a0104bb15322850150894599a5d24e06db511088e41799c2c5a2ab087deeeda2",
+      "sha256": "b222810e66214efe4967549d7d10801f9fceddd1a41954f624cc202646ae80fd",
       "metrics": {
         "length_lines": 171,
-        "max_line_width": 77,
+        "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -66499,7 +66499,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "A9AA-9CB7-8DBF-1580",
+      "stamp": "6DFF-A7ED-FF15-664B",
       "children": [
         {
           "kind": "class",
@@ -67629,11 +67629,11 @@
       "language": "cpp",
       "lines": [
         2,
-        172
+        173
       ],
-      "sha256": "88bb83c273d01c6f1c350b56a5cd58c36ac69cfae4b5459577f73fb638e022b2",
+      "sha256": "9265fb53d81337b7d8079e9aa0df72a2ebc98719546e1f16b997b4aa36ff901c",
       "metrics": {
-        "length_lines": 171,
+        "length_lines": 172,
         "max_line_width": 72,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -67644,7 +67644,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "D614-A520-DF6A-35A6",
+      "stamp": "E7A3-4F1E-0B6E-6D73",
       "children": []
     },
     {
@@ -68186,11 +68186,11 @@
       "language": "cpp",
       "lines": [
         2,
-        58
+        60
       ],
-      "sha256": "acc1cb5d8e46796612a778501db3e4b5b0c27a29611ab34871027c7fd4d2035e",
+      "sha256": "9dbc3492ffd0ecba21318f7783127736ead0b196cdba463ce5e499c945ed4d91",
       "metrics": {
-        "length_lines": 57,
+        "length_lines": 59,
         "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -68201,7 +68201,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "06E6-777E-6CB4-70C8",
+      "stamp": "DE88-05F0-884E-A910",
       "children": []
     },
     {
@@ -68527,12 +68527,12 @@
       "language": "cpp",
       "lines": [
         2,
-        54
+        80
       ],
-      "sha256": "50dbe0f10f6f152a1e9103eace955e47ea891f170c4618d4bd65b0665fa836be",
+      "sha256": "81cd6e62eb0a8c636e4a4e20670817e692786e09f604477e48655a362cf90d34",
       "metrics": {
-        "length_lines": 51,
-        "max_line_width": 78,
+        "length_lines": 76,
+        "max_line_width": 75,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -68542,32 +68542,58 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "6FC2-C347-ECB8-23BE",
+      "stamp": "F3E9-99FA-38D9-6B26",
       "children": [
+        {
+          "kind": "class",
+          "name": "api::RecallFailure",
+          "path": "components/net_api/include/api/station_recaller.hpp",
+          "language": "cpp",
+          "lines": [
+            37,
+            45
+          ],
+          "sha256": "b7ac8813412f6d3f508e880a7caa57a14c93285a01cb752670ba34bdd7dc1c0e",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 1,
+            "length_lines": 9,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7AC7-B178-A4DD-75DE",
+          "children": []
+        },
         {
           "kind": "class",
           "name": "api::StationRecaller",
           "path": "components/net_api/include/api/station_recaller.hpp",
           "language": "cpp",
           "lines": [
-            37,
-            52
+            55,
+            78
           ],
-          "sha256": "76cb663cd6b1af7b4240ee4277221c68dfd525488524c6b780997bb797ef1d9d",
+          "sha256": "8b0fc80a562744cc2469a394387faedde64dc41169067aceba6340c6a70916e8",
           "metrics": {
-            "field_count": 1,
-            "method_count": 3,
-            "length_lines": 15,
+            "field_count": 3,
+            "method_count": 4,
+            "length_lines": 23,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
-            "weighted_complexity": 6
+            "weighted_complexity": 10
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "4F30-0958-1F00-511A",
+          "stamp": "8773-B947-A231-4D6A",
           "children": [
             {
               "kind": "function",
@@ -68575,22 +68601,22 @@
               "path": "components/net_api/include/api/station_recaller.hpp",
               "language": "cpp",
               "lines": [
-                41,
-                41
+                59,
+                63
               ],
-              "sha256": "0ff9c2e0d611d695e12e3e8e9b051af2c2a86663b32a016c21b6c6a75f256045",
+              "sha256": "9aa930a2e935b1e9b9db57546f2a9449ad794a5f6bb276ba9df09fb88038d269",
               "metrics": {
                 "cyclomatic_complexity": 1,
-                "parameter_count": 1,
-                "length_lines": 1,
-                "max_line_width": 78,
+                "parameter_count": 3,
+                "length_lines": 5,
+                "max_line_width": 71,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
                 "max_nesting": 0,
                 "return_count": 0,
                 "boolean_parameters": 0,
-                "activated_objects": 1,
+                "activated_objects": 3,
                 "global_statements": 0,
                 "mixes_command_and_query": false,
                 "has_docstring": true,
@@ -68601,7 +68627,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "7B42-6D32-2180-686C",
+              "stamp": "1228-E0BC-3E01-3B82",
               "children": []
             }
           ]
@@ -68703,12 +68729,12 @@
       "language": "cpp",
       "lines": [
         2,
-        47
+        48
       ],
-      "sha256": "55aed42bed0c994cc81a103acca4ebdde74884b84076550006664ea67d3c3c7e",
+      "sha256": "a86b112f48e069dcf0c1835936de2001abdb66bfa128ad4cef131de4722728e5",
       "metrics": {
-        "length_lines": 44,
-        "max_line_width": 75,
+        "length_lines": 45,
+        "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -68718,7 +68744,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "D7DC-3927-EB6C-FCF6",
+      "stamp": "067D-B30F-3381-86CD",
       "children": [
         {
           "kind": "class",
@@ -68726,10 +68752,10 @@
           "path": "components/net_api/include/api/station_tune_endpoint.hpp",
           "language": "cpp",
           "lines": [
-            24,
-            45
+            25,
+            46
           ],
-          "sha256": "5d151745071759d1c48e20d70c22d5b50c99f6a88ffaed43d6a0cb189a2dbf51",
+          "sha256": "07361e191c22b77b76fad2bf54f2ca8d60c8512aa7434933623d74775aa9f823",
           "metrics": {
             "field_count": 3,
             "method_count": 3,
@@ -68743,7 +68769,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "2484-486D-7C3C-08C0",
+          "stamp": "FE44-D48B-E900-DE88",
           "children": [
             {
               "kind": "function",
@@ -68751,8 +68777,8 @@
               "path": "components/net_api/include/api/station_tune_endpoint.hpp",
               "language": "cpp",
               "lines": [
-                29,
-                33
+                30,
+                34
               ],
               "sha256": "0eb4b8818828e6c374c2d278db5f208910f95fe952bd329ad8058be110558892",
               "metrics": {
@@ -74725,11 +74751,11 @@
       "language": "cpp",
       "lines": [
         2,
-        106
+        126
       ],
-      "sha256": "743be2033f702c210072716aa1be74775c3ebbc0aae95d922eba4e97d930806d",
+      "sha256": "de43e40ad3b091d318fb9a4da48bd38a3a220ed4449367d4f7509ef3e564881d",
       "metrics": {
-        "length_lines": 99,
+        "length_lines": 119,
         "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -74740,7 +74766,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "365A-04BA-4C14-F1B0",
+      "stamp": "0BEF-AF7F-F0F6-E91E",
       "children": [
         {
           "kind": "class",
@@ -74748,8 +74774,8 @@
           "path": "components/net_api/src/station_answers.cpp",
           "language": "cpp",
           "lines": [
-            23,
-            27
+            24,
+            28
           ],
           "sha256": "e763e93ed80d40d557f67050df4d8bc5f65f2b20c419181f33b7bece5bb6ac23",
           "metrics": {
@@ -74770,47 +74796,12 @@
         },
         {
           "kind": "function",
-          "name": "api::notReadyResponse",
-          "path": "components/net_api/src/station_answers.cpp",
-          "language": "cpp",
-          "lines": [
-            50,
-            53
-          ],
-          "sha256": "5a4817358be8c4c257069aae5e2d7c9baa3fa6ef24fc86d0058fc1fba8633bf8",
-          "metrics": {
-            "cyclomatic_complexity": 1,
-            "parameter_count": 1,
-            "length_lines": 4,
-            "max_line_width": 59,
-            "generic_name": false,
-            "swallowed_errors": 0,
-            "magic_numbers": 0,
-            "max_nesting": 0,
-            "return_count": 1,
-            "boolean_parameters": 0,
-            "activated_objects": 1,
-            "global_statements": 0,
-            "mixes_command_and_query": false,
-            "has_docstring": true,
-            "is_public": false,
-            "duplicate_count": 0
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "88A4-0A21-4FC8-6485",
-          "children": []
-        },
-        {
-          "kind": "function",
           "name": "api::failedResponse",
           "path": "components/net_api/src/station_answers.cpp",
           "language": "cpp",
           "lines": [
-            57,
-            60
+            61,
+            64
           ],
           "sha256": "806be8ac177e7e79560ea47637222320d51af37d227a83ab046a1bb5dad150d8",
           "metrics": {
@@ -74840,12 +74831,47 @@
         },
         {
           "kind": "function",
+          "name": "api::tunerStepResponse",
+          "path": "components/net_api/src/station_answers.cpp",
+          "language": "cpp",
+          "lines": [
+            70,
+            83
+          ],
+          "sha256": "1d3679932ad050c1bcb66865699c50b61539f29f6f7db42602353530cfd3abb3",
+          "metrics": {
+            "cyclomatic_complexity": 5,
+            "parameter_count": 2,
+            "length_lines": 14,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 3,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A400-A123-A6C3-D7D3",
+          "children": []
+        },
+        {
+          "kind": "function",
           "name": "api::stationRefusal",
           "path": "components/net_api/src/station_answers.cpp",
           "language": "cpp",
           "lines": [
-            65,
-            72
+            88,
+            95
           ],
           "sha256": "c3f0da1dafd26090cb0bee13b4eb834c716822ba74ad95467f800de330d0a1ee",
           "metrics": {
@@ -74879,8 +74905,8 @@
           "path": "components/net_api/src/station_answers.cpp",
           "language": "cpp",
           "lines": [
-            75,
-            87
+            98,
+            110
           ],
           "sha256": "badfa25375ec54aec059d0a569d2fa9d68a1975b1740e6067a457a504240ba5f",
           "metrics": {
@@ -74914,45 +74940,33 @@
           "path": "components/net_api/src/station_answers.cpp",
           "language": "cpp",
           "lines": [
-            90,
-            104
+            113,
+            124
           ],
-          "sha256": "30b350f3bb7c54cfa679f60fb3ee208106db10493f5c0e6dc54e5c7069b296f9",
+          "sha256": "daab8057ed0515cf324b05d72c1761764efbb89e8ec70976d0f1f0f32dafecee",
           "metrics": {
-            "cyclomatic_complexity": 5,
+            "cyclomatic_complexity": 4,
             "parameter_count": 1,
-            "length_lines": 15,
-            "max_line_width": 63,
+            "length_lines": 12,
+            "max_line_width": 71,
             "generic_name": false,
             "swallowed_errors": 0,
             "magic_numbers": 0,
             "max_nesting": 1,
-            "return_count": 5,
+            "return_count": 2,
             "boolean_parameters": 0,
-            "activated_objects": 1,
+            "activated_objects": 4,
             "global_statements": 0,
             "mixes_command_and_query": false,
             "has_docstring": false,
             "is_public": false,
             "duplicate_count": 0
           },
-          "violations": [
-            {
-              "rule_id": "CC-006",
-              "severity": "info",
-              "title": "At most 4 returns per function",
-              "metric": "return_count",
-              "value": 5,
-              "threshold": 4,
-              "operator": "<=",
-              "line": 90,
-              "suppressed": false
-            }
-          ],
-          "score": 98,
+          "violations": [],
+          "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "45B3-A546-A561-3DC5",
+          "stamp": "9F42-5F78-DE2B-5DE8",
           "children": []
         }
       ]
@@ -76217,12 +76231,12 @@
       "language": "cpp",
       "lines": [
         2,
-        56
+        60
       ],
-      "sha256": "a51aa7a11d968393a2c5e7a3408807c4ab4dba2f81984a8f37e17c7d6cc156ed",
+      "sha256": "e114f15aa4d8a8562fc5b1ac7512d7ce8db8780234f638f33fd8dc3cce1fa657",
       "metrics": {
-        "length_lines": 52,
-        "max_line_width": 62,
+        "length_lines": 55,
+        "max_line_width": 75,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -76232,53 +76246,41 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "8FEA-8E9B-FDE3-6C52",
+      "stamp": "CFFA-230C-9768-585C",
       "children": [
         {
           "kind": "function",
-          "name": "api::recallFailureOf",
+          "name": "api::failedAt",
           "path": "components/net_api/src/station_recaller.cpp",
           "language": "cpp",
           "lines": [
             13,
-            27
+            16
           ],
-          "sha256": "2e691963410c4cf31ebc9edaac7e5b66653e1ad5f4a2e20d6401bd45fddf7003",
+          "sha256": "703fc1320f2ef134f5901fc3a0ea553ef12339512203474a05062713c9d49fee",
           "metrics": {
-            "cyclomatic_complexity": 5,
-            "parameter_count": 1,
-            "length_lines": 15,
-            "max_line_width": 50,
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 4,
+            "max_line_width": 75,
             "generic_name": false,
             "swallowed_errors": 0,
             "magic_numbers": 0,
-            "max_nesting": 1,
-            "return_count": 5,
+            "max_nesting": 0,
+            "return_count": 1,
             "boolean_parameters": 0,
-            "activated_objects": 1,
+            "activated_objects": 2,
             "global_statements": 0,
             "mixes_command_and_query": false,
             "has_docstring": true,
             "is_public": false,
             "duplicate_count": 0
           },
-          "violations": [
-            {
-              "rule_id": "CC-006",
-              "severity": "info",
-              "title": "At most 4 returns per function",
-              "metric": "return_count",
-              "value": 5,
-              "threshold": 4,
-              "operator": "<=",
-              "line": 13,
-              "suppressed": false
-            }
-          ],
-          "score": 98,
+          "violations": [],
+          "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "AC72-DE86-B4FA-7E9D",
+          "stamp": "E426-A354-52A3-9EA6",
           "children": []
         },
         {
@@ -76287,18 +76289,18 @@
           "path": "components/net_api/src/station_recaller.cpp",
           "language": "cpp",
           "lines": [
-            32,
-            54
+            21,
+            58
           ],
-          "sha256": "7a23566b34a5e3223e5e2d1c4333710f2d2defc078f73f9aad424935d116c444",
+          "sha256": "7a2166d742e3298b1d2acc8aa22328cede3844d2ed5bac26d753d501c9e5d326",
           "metrics": {
-            "length_lines": 22
+            "length_lines": 36
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "E00E-F97A-78B7-B5E7",
+          "stamp": "97A8-6DA9-78AD-0E4D",
           "children": [
             {
               "kind": "function",
@@ -76306,55 +76308,20 @@
               "path": "components/net_api/src/station_recaller.cpp",
               "language": "cpp",
               "lines": [
-                32,
-                40
+                21,
+                29
               ],
-              "sha256": "776a3f76aeae58f5e052aa1a965f1fabcdbf73750538be9c419a201d6a91d970",
+              "sha256": "b0ad6b7abe63123a27f607e80f52e541896cffdaa6755456e679e6abe81d1395",
               "metrics": {
                 "cyclomatic_complexity": 2,
                 "parameter_count": 1,
                 "length_lines": 9,
-                "max_line_width": 62,
+                "max_line_width": 61,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
                 "max_nesting": 1,
                 "return_count": 2,
-                "boolean_parameters": 0,
-                "activated_objects": 2,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": false,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "24C5-664F-0AA6-433B",
-              "children": []
-            },
-            {
-              "kind": "function",
-              "name": "api::StationRecaller::perform",
-              "path": "components/net_api/src/station_recaller.cpp",
-              "language": "cpp",
-              "lines": [
-                43,
-                54
-              ],
-              "sha256": "f34e2eedeee210b8ec2fd077699eb6b3cffea2fa8651ba5640481f1618194bdb",
-              "metrics": {
-                "cyclomatic_complexity": 3,
-                "parameter_count": 1,
-                "length_lines": 12,
-                "max_line_width": 58,
-                "generic_name": true,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 1,
-                "return_count": 3,
                 "boolean_parameters": 0,
                 "activated_objects": 3,
                 "global_statements": 0,
@@ -76367,7 +76334,77 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "F861-4AD4-5C27-9698",
+              "stamp": "2A55-7792-8E32-D5E3",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "api::StationRecaller::perform",
+              "path": "components/net_api/src/station_recaller.cpp",
+              "language": "cpp",
+              "lines": [
+                32,
+                45
+              ],
+              "sha256": "6eeaf3b3c47207693e39316907a616387a466fcddd21fba69d61bd3b8070df64",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 1,
+                "length_lines": 14,
+                "max_line_width": 65,
+                "generic_name": true,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 4,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "37D7-2A30-59AE-F483",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "api::StationRecaller::keep",
+              "path": "components/net_api/src/station_recaller.cpp",
+              "language": "cpp",
+              "lines": [
+                48,
+                58
+              ],
+              "sha256": "8071e5383c6eafa4970604ce6bac2e06c8b94b3b0b6b49f91471e8ededc23f27",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 11,
+                "max_line_width": 62,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D6F0-A030-C4B2-94D2",
               "children": []
             }
           ]
@@ -76475,12 +76512,12 @@
       "language": "cpp",
       "lines": [
         2,
-        62
+        63
       ],
-      "sha256": "4f5811f7d3843bf7e1d0050112a17c47d2783236658c63549a92838d1e1739e5",
+      "sha256": "7acb28c136fb086e8e3e88c31696667c20b967e5980cf5e350f0cea57c6dbcad",
       "metrics": {
-        "length_lines": 59,
-        "max_line_width": 74,
+        "length_lines": 60,
+        "max_line_width": 75,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -76490,7 +76527,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "E814-F693-CC92-97B2",
+      "stamp": "B0A2-29AD-D31B-B237",
       "children": [
         {
           "kind": "class",
@@ -76498,10 +76535,10 @@
           "path": "components/net_api/src/station_tune_endpoint.cpp",
           "language": "cpp",
           "lines": [
-            24,
-            60
+            25,
+            61
           ],
-          "sha256": "37ab66fdcd61bb02a14fd88455e45ca50689d8b41b4a674a39cc7961d10484f0",
+          "sha256": "c9e13fd612d7a9ae531bda43920105f9094748485916d4446c62a320b0df4966",
           "metrics": {
             "length_lines": 36
           },
@@ -76509,7 +76546,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "FC7A-A58C-9738-2EA5",
+          "stamp": "784C-FC2F-1845-C806",
           "children": [
             {
               "kind": "function",
@@ -76517,8 +76554,8 @@
               "path": "components/net_api/src/station_tune_endpoint.cpp",
               "language": "cpp",
               "lines": [
-                24,
-                43
+                25,
+                44
               ],
               "sha256": "2b28b188bb39f151e6a5baaaf8967f98d09682e95ef50942df2834fe74813400",
               "metrics": {
@@ -76548,7 +76585,7 @@
                   "value": 5,
                   "threshold": 4,
                   "operator": "<=",
-                  "line": 24,
+                  "line": 25,
                   "suppressed": false
                 }
               ],
@@ -76564,15 +76601,15 @@
               "path": "components/net_api/src/station_tune_endpoint.cpp",
               "language": "cpp",
               "lines": [
-                46,
-                60
+                47,
+                61
               ],
-              "sha256": "3fb7f520d0608d601ce1026382bd3857b579a13bc22ce4f3247b12e142b83195",
+              "sha256": "6dd26ed4f5097c1b9b292b1e6a7d77154834c0e40c9730ae0dbb4e496b2e80a2",
               "metrics": {
                 "cyclomatic_complexity": 3,
                 "parameter_count": 1,
                 "length_lines": 15,
-                "max_line_width": 74,
+                "max_line_width": 73,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
@@ -76590,7 +76627,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "F1AC-D48C-04F8-6462",
+              "stamp": "D88A-1D47-7F04-A189",
               "children": []
             }
           ]
@@ -225033,12 +225070,12 @@
       "language": "cpp",
       "lines": [
         2,
-        108
+        154
       ],
-      "sha256": "2f8c8cbd762c32e0a009f151465456a2e907b7b496cf9ee06f42cd5256f584cb",
+      "sha256": "60dfca605ce3d43e57747160bd7d1ef8c9a7fae505ec40bb77fca881ba61c7c4",
       "metrics": {
-        "length_lines": 99,
-        "max_line_width": 73,
+        "length_lines": 141,
+        "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -225048,7 +225085,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "E240-3353-9E3A-44FB",
+      "stamp": "5545-D349-C135-3B8B",
       "children": [
         {
           "kind": "class",
@@ -225056,24 +225093,24 @@
           "path": "host_tests/net_api/station_recaller_tests.cpp",
           "language": "cpp",
           "lines": [
-            21,
-            34
+            24,
+            48
           ],
-          "sha256": "2eacf047f691bfd0bd47a245138d88b94e51ab84711e1906dfdf4986b247cb08",
+          "sha256": "9c491d941c4042976d6057d86ffe24fbb751ecbd2b64cec2650d194de28b093b",
           "metrics": {
-            "field_count": 2,
-            "method_count": 1,
-            "length_lines": 13,
+            "field_count": 4,
+            "method_count": 2,
+            "length_lines": 23,
             "has_docstring": true,
             "is_public": false,
             "undocumented_public_members": 0,
-            "weighted_complexity": 2
+            "weighted_complexity": 3
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "93FF-2AF7-0ABC-359B",
+          "stamp": "2E86-A87A-46A8-F2BA",
           "children": [
             {
               "kind": "function",
@@ -225081,15 +225118,15 @@
               "path": "host_tests/net_api/station_recaller_tests.cpp",
               "language": "cpp",
               "lines": [
-                28,
-                33
+                33,
+                39
               ],
-              "sha256": "12283c02a90834e9ee491ff6688e9bbb4595736fcbcc83665127d96af9800b95",
+              "sha256": "3a009fc1e475139c26f59ef8a849c086a0fc60cbd9b2d1cadffa7cdeaabafe16",
               "metrics": {
                 "cyclomatic_complexity": 2,
                 "parameter_count": 0,
-                "length_lines": 6,
-                "max_line_width": 66,
+                "length_lines": 7,
+                "max_line_width": 68,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
@@ -225107,36 +225144,45 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "DEC1-D4AD-59FD-68C8",
+              "stamp": "E832-4FBC-F162-FC60",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "StationRecallerTest::expectNothingKept",
+              "path": "host_tests/net_api/station_recaller_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                43,
+                47
+              ],
+              "sha256": "aaac82b626556b2e01be7b2a744e5937655d741d1b622ca128a42c7a7b89bf5a",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 46,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "BDCD-248F-FDCF-6836",
               "children": []
             }
           ]
-        },
-        {
-          "kind": "class",
-          "name": "ReportRow",
-          "path": "host_tests/net_api/station_recaller_tests.cpp",
-          "language": "cpp",
-          "lines": [
-            38,
-            41
-          ],
-          "sha256": "047aa33ff3b452db69129e4a4824f1b644a79a943a565a822333b1cdd0f018e1",
-          "metrics": {
-            "field_count": 2,
-            "method_count": 0,
-            "length_lines": 4,
-            "has_docstring": true,
-            "is_public": false,
-            "undocumented_public_members": 0,
-            "weighted_complexity": 0
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "DA20-5AE2-4795-E652",
-          "children": []
         },
         {
           "kind": "function",
@@ -225144,8 +225190,8 @@
           "path": "host_tests/net_api/station_recaller_tests.cpp",
           "language": "cpp",
           "lines": [
-            56,
-            63
+            51,
+            58
           ],
           "sha256": "fa6fcfbf5284444da485f448274cdc7bcbea8b496a4e3dce9e70a29cd2f23ea1",
           "metrics": {
@@ -225179,8 +225225,8 @@
           "path": "host_tests/net_api/station_recaller_tests.cpp",
           "language": "cpp",
           "lines": [
-            66,
-            73
+            61,
+            68
           ],
           "sha256": "6c47b83c4eab27421d7a05df139f5acd4e72cb285eda6c0a4ed2cc86fcea49c1",
           "metrics": {
@@ -225214,8 +225260,8 @@
           "path": "host_tests/net_api/station_recaller_tests.cpp",
           "language": "cpp",
           "lines": [
-            76,
-            86
+            71,
+            81
           ],
           "sha256": "7b0a60292db6dfc0b3f116427c7edfafd6fb4cd6e0528e04d0d26c7681ca8277",
           "metrics": {
@@ -225245,26 +225291,26 @@
         },
         {
           "kind": "function",
-          "name": "TEST_F(StationRecallerTest,AFailedTunePlaysNothing)",
+          "name": "TEST_F(StationRecallerTest,TuneThenPlayThenProfileThenLastStation)",
           "path": "host_tests/net_api/station_recaller_tests.cpp",
           "language": "cpp",
           "lines": [
-            89,
-            96
+            84,
+            95
           ],
-          "sha256": "ae3e5e62e192eea63a598f48911d3108f905d9d7261d8bc0cdf69bfc8f910694",
+          "sha256": "8a35f204b674e46e3837aedaa781d78675b89c08d7821fe0ef47fe0406084ed2",
           "metrics": {
-            "cyclomatic_complexity": 2,
+            "cyclomatic_complexity": 1,
             "parameter_count": 2,
-            "length_lines": 8,
-            "max_line_width": 52,
+            "length_lines": 12,
+            "max_line_width": 77,
             "generic_name": false,
             "swallowed_errors": 0,
             "magic_numbers": 0,
-            "max_nesting": 1,
+            "max_nesting": 0,
             "return_count": 0,
             "boolean_parameters": 0,
-            "activated_objects": 1,
+            "activated_objects": 2,
             "global_statements": 0,
             "mixes_command_and_query": false,
             "has_docstring": false,
@@ -225275,24 +225321,59 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "186F-B594-72A1-C574",
+          "stamp": "A967-2F09-8AEE-8FD5",
           "children": []
         },
         {
           "kind": "function",
-          "name": "TEST_F(StationRecallerTest,AFailedPlayIsReported)",
+          "name": "TEST_F(StationRecallerTest,ASuccessRemembersTheTargetOnce)",
           "path": "host_tests/net_api/station_recaller_tests.cpp",
           "language": "cpp",
           "lines": [
-            99,
+            98,
             106
           ],
-          "sha256": "2c51b62f145021b3ea616a64114cdfb8f6df332977f98520dd4a21e583f50a42",
+          "sha256": "6a6cf4946935b59c434849c27f282493516851d48ab1e51ad4403a34538cf681",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3CB0-F08C-BC7C-A95A",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(StationRecallerTest,AFailedTuneStopsThere)",
+          "path": "host_tests/net_api/station_recaller_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            109,
+            118
+          ],
+          "sha256": "01a0ec46488a51f710c1b7fe6499daad695554bd6d4a53e03a6a3bc86148912c",
           "metrics": {
             "cyclomatic_complexity": 2,
             "parameter_count": 2,
-            "length_lines": 8,
-            "max_line_width": 50,
+            "length_lines": 10,
+            "max_line_width": 62,
             "generic_name": false,
             "swallowed_errors": 0,
             "magic_numbers": 0,
@@ -225310,7 +225391,112 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "9A9F-92DC-E660-B49E",
+          "stamp": "E15C-4FF5-0C8A-37AD",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(StationRecallerTest,AFailedPlayStopsThere)",
+          "path": "host_tests/net_api/station_recaller_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            121,
+            130
+          ],
+          "sha256": "67331934a4adae9e1a121f93a99ba00e1a8aa187d28d2a872a9f9aab9c160749",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3C57-1B9D-2DE0-3D3E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(StationRecallerTest,AFailedProfileRemembersNothing)",
+          "path": "host_tests/net_api/station_recaller_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            133,
+            141
+          ],
+          "sha256": "1b57c9f18a57fbde53e6e5a17fc59024b7936a3d7d2244321b92c0d3be706bd6",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F84E-3877-7688-D388",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(StationRecallerTest,AFailedMemoryIsReported)",
+          "path": "host_tests/net_api/station_recaller_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            144,
+            152
+          ],
+          "sha256": "7c7077436138e3756a24803b5bd411c79cc21ae3eb3296a5b9dce9376d36bf19",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "345C-791C-EBB1-F7EB",
           "children": []
         }
       ]
@@ -225786,11 +225972,11 @@
       "language": "cpp",
       "lines": [
         2,
-        217
+        274
       ],
-      "sha256": "6d7ddb4f209d72e6d62e9f091ef92152864d1321d091c248bf82f32bd4c6530f",
+      "sha256": "07d342c0a3c47616792d95477c7a20f8c34f3e8feeade99c86e16115f1c7990a",
       "metrics": {
-        "length_lines": 198,
+        "length_lines": 250,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -225801,7 +225987,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "BAFB-72FD-5993-7F2E",
+      "stamp": "0DF3-681D-6769-456A",
       "children": [
         {
           "kind": "class",
@@ -225809,8 +225995,8 @@
           "path": "host_tests/net_api/station_tune_endpoint_tests.cpp",
           "language": "cpp",
           "lines": [
-            30,
-            34
+            32,
+            36
           ],
           "sha256": "cafc9d252e5fc8ae6cec7651cbc557aa983df34cbf1f81cbe8357fcf139297ba",
           "metrics": {
@@ -225835,8 +226021,8 @@
           "path": "host_tests/net_api/station_tune_endpoint_tests.cpp",
           "language": "cpp",
           "lines": [
-            51,
-            54
+            53,
+            56
           ],
           "sha256": "c8e8ecf1d1af4d28edf3e6bb9848cd10cf39eee9ebf80f6906dfaca8bc1c5ee8",
           "metrics": {
@@ -225870,24 +226056,24 @@
           "path": "host_tests/net_api/station_tune_endpoint_tests.cpp",
           "language": "cpp",
           "lines": [
-            59,
-            100
+            61,
+            120
           ],
-          "sha256": "eb84f840097c8006400dbaf2bc903dfdb7bb7d94e08b7ea29cd291f041b04dd3",
+          "sha256": "de4dc61bfac523f2ad969ee198e7097d5c8309a0c5bc71c2422af8d91177917f",
           "metrics": {
-            "field_count": 5,
-            "method_count": 4,
-            "length_lines": 38,
+            "field_count": 7,
+            "method_count": 6,
+            "length_lines": 54,
             "has_docstring": true,
             "is_public": false,
             "undocumented_public_members": 0,
-            "weighted_complexity": 4
+            "weighted_complexity": 6
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "82E3-849D-9E57-6B2E",
+          "stamp": "EE6F-9DAE-E537-2B55",
           "children": [
             {
               "kind": "function",
@@ -225895,8 +226081,8 @@
               "path": "host_tests/net_api/station_tune_endpoint_tests.cpp",
               "language": "cpp",
               "lines": [
-                68,
-                71
+                72,
+                75
               ],
               "sha256": "2a1fc6bd71c598ed23163d7fa097b39bfbcde1eee005a7ae8bdba9ca9a310a8b",
               "metrics": {
@@ -225930,8 +226116,8 @@
               "path": "host_tests/net_api/station_tune_endpoint_tests.cpp",
               "language": "cpp",
               "lines": [
-                75,
-                79
+                79,
+                83
               ],
               "sha256": "c261e5276b909fc9a3acc37020e59d6609411f004a4c53740a64562ac5c8860d",
               "metrics": {
@@ -225965,10 +226151,10 @@
               "path": "host_tests/net_api/station_tune_endpoint_tests.cpp",
               "language": "cpp",
               "lines": [
-                83,
-                89
+                87,
+                93
               ],
-              "sha256": "b359d77edad2e68165f9941c52bff0a4c9a335eefda00fc8095afc26ac4a99eb",
+              "sha256": "7ad902984298e8881014c54bdf591972bcb08fccfbd94a8e94bfdaafa9214198",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 3,
@@ -225980,7 +226166,7 @@
                 "max_nesting": 0,
                 "return_count": 0,
                 "boolean_parameters": 0,
-                "activated_objects": 4,
+                "activated_objects": 3,
                 "global_statements": 0,
                 "mixes_command_and_query": false,
                 "has_docstring": true,
@@ -225991,7 +226177,77 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "B4AB-E2B5-39DB-8AED",
+              "stamp": "BDCA-D365-AEA2-DABB",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "StationTuneTest::expectNoRecall",
+              "path": "host_tests/net_api/station_tune_endpoint_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                97,
+                101
+              ],
+              "sha256": "698c810d4816a8e8bd5c2f44745d7b12e584910730ac4695e342350166637ad2",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 45,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "0549-2D03-15D1-5675",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "StationTuneTest::expectNothingKept",
+              "path": "host_tests/net_api/station_tune_endpoint_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                105,
+                109
+              ],
+              "sha256": "aaac82b626556b2e01be7b2a744e5937655d741d1b622ca128a42c7a7b89bf5a",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 46,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "AF88-AA4E-E5E2-F7E6",
               "children": []
             },
             {
@@ -226000,8 +226256,8 @@
               "path": "host_tests/net_api/station_tune_endpoint_tests.cpp",
               "language": "cpp",
               "lines": [
-                93,
-                99
+                113,
+                119
               ],
               "sha256": "5d553f5d02f8497f78ec822887d58801fd36759c3b3e39c5d3d5dc6196196a18",
               "metrics": {
@@ -226037,8 +226293,8 @@
           "path": "host_tests/net_api/station_tune_endpoint_tests.cpp",
           "language": "cpp",
           "lines": [
-            103,
-            114
+            123,
+            134
           ],
           "sha256": "2858e60f63afb7c3ce15b1d7a56da762b2efaa475e9522acbf4df24ab4a68588",
           "metrics": {
@@ -226072,8 +226328,8 @@
           "path": "host_tests/net_api/station_tune_endpoint_tests.cpp",
           "language": "cpp",
           "lines": [
-            117,
-            127
+            137,
+            147
           ],
           "sha256": "a59742a4fe2e9f2691d83e95c08eadb574d14d87ba4f2ccda63158205cf892c8",
           "metrics": {
@@ -226107,8 +226363,8 @@
           "path": "host_tests/net_api/station_tune_endpoint_tests.cpp",
           "language": "cpp",
           "lines": [
-            130,
-            142
+            150,
+            162
           ],
           "sha256": "a21082859daa89b7dfe70d2f326a627917c20be8fe9aa3f0a39fc79d2626b0e1",
           "metrics": {
@@ -226142,14 +226398,14 @@
           "path": "host_tests/net_api/station_tune_endpoint_tests.cpp",
           "language": "cpp",
           "lines": [
-            145,
-            152
+            165,
+            173
           ],
-          "sha256": "3dc51895b404debd95e43ee66c14284fa6bbf179138068a63258717fe8ac04ec",
+          "sha256": "0de523abf58acd78a99894e867a8f466cc80984b8d63503034e6819e2e2070ea",
           "metrics": {
             "cyclomatic_complexity": 2,
             "parameter_count": 2,
-            "length_lines": 8,
+            "length_lines": 9,
             "max_line_width": 64,
             "generic_name": false,
             "swallowed_errors": 0,
@@ -226168,7 +226424,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "A903-25EA-F69A-7726",
+          "stamp": "335D-F22D-B6A4-0EDB",
           "children": []
         },
         {
@@ -226177,14 +226433,14 @@
           "path": "host_tests/net_api/station_tune_endpoint_tests.cpp",
           "language": "cpp",
           "lines": [
-            155,
-            162
+            176,
+            184
           ],
-          "sha256": "b80c352ec3b1156c226ddf3e062df10849b1a12ae773f2cc06c61d6fa55ccb89",
+          "sha256": "c3fd2d26066b68d98fff94d2127953baae731e397c68a51c4e3132a2dd7ca85d",
           "metrics": {
             "cyclomatic_complexity": 2,
             "parameter_count": 2,
-            "length_lines": 8,
+            "length_lines": 9,
             "max_line_width": 49,
             "generic_name": false,
             "swallowed_errors": 0,
@@ -226203,7 +226459,112 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "8E77-58B8-6CFE-72B1",
+          "stamp": "A532-5FDD-0A9A-8917",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(StationTuneTest,ASuccessReappliesThenRemembersTheStation)",
+          "path": "host_tests/net_api/station_tune_endpoint_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            187,
+            196
+          ],
+          "sha256": "57a3ac2cd1cfcc6e95112d920b36054e789a120c8836093374b49aeb39a71ae5",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1E11-7A2C-0EA5-7C03",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(StationTuneTest,EveryFailedProfileIsAudioFailedAndRemembersNothing)",
+          "path": "host_tests/net_api/station_tune_endpoint_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            199,
+            207
+          ],
+          "sha256": "9d9ea2996a10030d432fbc068327484ca828cd02ff325dc734497e196c6a2e70",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9921-B90D-548A-998C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(StationTuneTest,ARefusedMemoryIsStoreFailed)",
+          "path": "host_tests/net_api/station_tune_endpoint_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            210,
+            219
+          ],
+          "sha256": "64e6d90364fcbdf85c130881f21618dc6f0604509349ea906e20ec827242df5b",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 58,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6E22-385E-0EF6-7D56",
           "children": []
         },
         {
@@ -226212,8 +226573,8 @@
           "path": "host_tests/net_api/station_tune_endpoint_tests.cpp",
           "language": "cpp",
           "lines": [
-            165,
-            168
+            222,
+            225
           ],
           "sha256": "876000e68395bbf5adff380f5b74fb1abfe9da034da4a6ac631d4a1699527279",
           "metrics": {
@@ -226247,8 +226608,8 @@
           "path": "host_tests/net_api/station_tune_endpoint_tests.cpp",
           "language": "cpp",
           "lines": [
-            171,
-            176
+            228,
+            233
           ],
           "sha256": "b7462bfdccbc3b438749ad5e152fbc62c78c31bdc304625616e95b8502c33930",
           "metrics": {
@@ -226282,8 +226643,8 @@
           "path": "host_tests/net_api/station_tune_endpoint_tests.cpp",
           "language": "cpp",
           "lines": [
-            179,
-            186
+            236,
+            243
           ],
           "sha256": "9f2dec7033f3b5d75496ba597ff0991e6248d3e52efb4981b73ba82fecbe2007",
           "metrics": {
@@ -226317,8 +226678,8 @@
           "path": "host_tests/net_api/station_tune_endpoint_tests.cpp",
           "language": "cpp",
           "lines": [
-            189,
-            196
+            246,
+            253
           ],
           "sha256": "593ac9882a511f6818014e1ac4627ea08a283ebbe79343056a8136fa2f100517",
           "metrics": {
@@ -226352,10 +226713,10 @@
           "path": "host_tests/net_api/station_tune_endpoint_tests.cpp",
           "language": "cpp",
           "lines": [
-            199,
-            206
+            256,
+            263
           ],
-          "sha256": "c6dc2401ced7f083524b0c4dacf1aa547fdcda57f936f4b8fd9bbbd9a19a55aa",
+          "sha256": "04b497be0496c16692bfe227e86cdaaac933519dc32ea86cb8124a516f07d62d",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 2,
@@ -226378,7 +226739,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "2017-7760-EE9C-6C45",
+          "stamp": "30B0-260A-3F8D-C843",
           "children": []
         },
         {
@@ -226387,10 +226748,10 @@
           "path": "host_tests/net_api/station_tune_endpoint_tests.cpp",
           "language": "cpp",
           "lines": [
-            209,
-            215
+            266,
+            272
           ],
-          "sha256": "8c2ba6b980802671d57491f7d4b6ecd77b81879d37ba5d06124432ccd1d41ac4",
+          "sha256": "572f79f968b5213b37bf65bb85e05043457b05b1a4ac2a9ba145e971b0c09f72",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 2,
@@ -226413,7 +226774,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "FDF1-C6DE-5402-C86F",
+          "stamp": "F858-FAC4-797E-76EE",
           "children": []
         }
       ]
@@ -228541,11 +228902,11 @@
       "language": "cpp",
       "lines": [
         2,
-        355
+        365
       ],
-      "sha256": "8de4ee4afd4261d734d7d41f9a883e1075c58665f6c7e16e128d053fae00a75f",
+      "sha256": "8994d09555bfa0930a4f40613b218c0ac71964fec7354d44ce9ab33010661567",
       "metrics": {
-        "length_lines": 330,
+        "length_lines": 339,
         "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -228556,22 +228917,22 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "E5CA-42C0-F958-8B8A",
+      "stamp": "03D0-8E5C-FF54-E259",
       "children": [
         {
           "kind": "class",
-          "name": "Ports",
+          "name": "RecallPorts",
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            55,
-            62
+            57,
+            60
           ],
-          "sha256": "c6796a33406ceccdd70fdf96fb553aba6144da37478f2bba29761e28b94800a3",
+          "sha256": "74bbb34e6f9806a33164256b5fdf1e6196d36c69d6876ca527d18a0fd3bef4a6",
           "metrics": {
-            "field_count": 6,
+            "field_count": 2,
             "method_count": 0,
-            "length_lines": 8,
+            "length_lines": 4,
             "has_docstring": true,
             "is_public": false,
             "undocumented_public_members": 0,
@@ -228581,7 +228942,33 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "7B87-ECB4-EF99-9227",
+          "stamp": "FBA3-2019-863C-CC7C",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "Ports",
+          "path": "host_tests/net_shell/api_server_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            64,
+            72
+          ],
+          "sha256": "88989687be62d2121d14d3bc828c055f785df95d04940788a995fbdf9cc0072e",
+          "metrics": {
+            "field_count": 7,
+            "method_count": 0,
+            "length_lines": 9,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "13BE-E583-A499-8747",
           "children": []
         },
         {
@@ -228590,8 +228977,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            66,
-            82
+            76,
+            92
           ],
           "sha256": "7847ce60439e31ad83571fa81ef6d91546fe4d2a2735ce899a67c374011ee9fa",
           "metrics": {
@@ -228615,8 +229002,8 @@
               "path": "host_tests/net_shell/api_server_tests.cpp",
               "language": "cpp",
               "lines": [
-                68,
-                75
+                78,
+                85
               ],
               "sha256": "c4dc1f360e06f87be9ea66005b33a5154586d349dc3b54e036264755d4dce7b6",
               "metrics": {
@@ -228652,10 +229039,10 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            86,
-            104
+            96,
+            114
           ],
-          "sha256": "3ff226c73f52b1a0bddfc7ec388545223d1d3b3813312b83843398a8cb7d4b94",
+          "sha256": "59de78e97cf30f0aa5e5cf3ceb2de27345ea4bff02a28a28524556e00ff7e0c0",
           "metrics": {
             "field_count": 6,
             "method_count": 1,
@@ -228669,7 +229056,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "C379-1F97-8C4B-7A0F",
+          "stamp": "FE73-6E2E-4CD0-D506",
           "children": [
             {
               "kind": "function",
@@ -228677,15 +229064,15 @@
               "path": "host_tests/net_shell/api_server_tests.cpp",
               "language": "cpp",
               "lines": [
-                88,
-                96
+                98,
+                106
               ],
-              "sha256": "4e78527c5922a03aa833f1e44996a56d987d62a7e9860728477ce4de55ee482c",
+              "sha256": "f3749e8421bf4b4afe5e3b42bcd4d87700e78fdec0a745f8aa62672fb498af19",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 1,
                 "length_lines": 9,
-                "max_line_width": 52,
+                "max_line_width": 73,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
@@ -228703,7 +229090,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "FB89-3D79-EC66-4558",
+              "stamp": "BA57-0846-9428-1C6E",
               "children": []
             }
           ]
@@ -228714,8 +229101,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            108,
-            126
+            118,
+            136
           ],
           "sha256": "3039b7f086693bd89d501647145fad6fff8f822e319d069506892f03e673d34e",
           "metrics": {
@@ -228739,8 +229126,8 @@
               "path": "host_tests/net_shell/api_server_tests.cpp",
               "language": "cpp",
               "lines": [
-                117,
-                125
+                127,
+                135
               ],
               "sha256": "6e1ad367d619e4809764671b36ffb30b21880c2b2008a30791317a32ef7782a0",
               "metrics": {
@@ -228776,8 +229163,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            129,
-            144
+            139,
+            154
           ],
           "sha256": "b34c6a0a6463ee918d6351478e83f60dd84bbeb66f95c7d106976af8b9d783af",
           "metrics": {
@@ -228801,8 +229188,8 @@
               "path": "host_tests/net_shell/api_server_tests.cpp",
               "language": "cpp",
               "lines": [
-                137,
-                143
+                147,
+                153
               ],
               "sha256": "ab2152d85f6112c16eca1cb16c5909e847652207fba9b23dc5ce4af46aa106fc",
               "metrics": {
@@ -228838,8 +229225,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            148,
-            172
+            158,
+            182
           ],
           "sha256": "cb320d5391b2d9bf81524af3777f38c88578c896fef62ba94be2676c5440f929",
           "metrics": {
@@ -228863,8 +229250,8 @@
               "path": "host_tests/net_shell/api_server_tests.cpp",
               "language": "cpp",
               "lines": [
-                163,
-                171
+                173,
+                181
               ],
               "sha256": "83576c3557d019fc01c2f3b5026a6b88a52f13231808a1132c2a24bb088db8ff",
               "metrics": {
@@ -228900,8 +229287,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            177,
-            188
+            187,
+            198
           ],
           "sha256": "160cdd2b381cb58746b573950ad771921f19b4fc1ee34e7012ef3ee5140d195f",
           "metrics": {
@@ -228935,8 +229322,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            191,
-            200
+            201,
+            210
           ],
           "sha256": "6134bc3d04732fe1b5e3db27c7ed5d80c7915f2da8d8c6da689f1068a6852d3c",
           "metrics": {
@@ -228970,8 +229357,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            203,
-            219
+            213,
+            229
           ],
           "sha256": "97a2308cf38da3b9e5cfd3abf7dff9b66f59116890b74061f3fea24835af50d6",
           "metrics": {
@@ -229005,8 +229392,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            222,
-            233
+            232,
+            243
           ],
           "sha256": "440950824ea51b18bf0df62fe871299df3e7a7167e1e536699069d0f0f902dc5",
           "metrics": {
@@ -229040,8 +229427,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            236,
-            246
+            246,
+            256
           ],
           "sha256": "3719930674327428275d99d61b47ebea9ffcb373cd8242edfd0044b1655bcfc3",
           "metrics": {
@@ -229075,8 +229462,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            249,
-            263
+            259,
+            273
           ],
           "sha256": "7a85c48cf1c4f2218330f22b07c994d3d2ff7da69a33946ceb81dc82913ebe19",
           "metrics": {
@@ -229110,8 +229497,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            266,
-            276
+            276,
+            286
           ],
           "sha256": "e3ff2f3f230320db4aa954fa40e8ee074eaf6320dcac686e10ca15b5434707e8",
           "metrics": {
@@ -229145,8 +229532,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            279,
-            287
+            289,
+            297
           ],
           "sha256": "748f51ef4fd9dba550651462e805793a78fdc10f332796a93f7e44fe3229cb28",
           "metrics": {
@@ -229180,8 +229567,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            291,
-            302
+            301,
+            312
           ],
           "sha256": "5cb04ec17786e4028407b10e4df4752c20573a29b0676e410a199d55c30bf574",
           "metrics": {
@@ -229215,8 +229602,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            305,
-            314
+            315,
+            324
           ],
           "sha256": "e8f185c5e914cbd62c9bc874ab6a7a053065d9d5d1ddaf94b6a624356054b077",
           "metrics": {
@@ -229250,8 +229637,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            317,
-            326
+            327,
+            336
           ],
           "sha256": "8afa166c7b61b6595e324ae6998b9d4381cfb70e86e2cb832407893ebe4319ce",
           "metrics": {
@@ -229285,8 +229672,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            329,
-            340
+            339,
+            350
           ],
           "sha256": "2bc56411a28c32cb002bc5c389ddf6e5139922de5b912f0267f0773b52569637",
           "metrics": {
@@ -229320,8 +229707,8 @@
           "path": "host_tests/net_shell/api_server_tests.cpp",
           "language": "cpp",
           "lines": [
-            343,
-            355
+            353,
+            365
           ],
           "sha256": "ca710bc692c41452110d35062e4af4fd3cdc7336ee78c03997924b753983125b",
           "metrics": {
@@ -295258,5 +295645,5 @@
       ]
     }
   ],
-  "certificate_id": "7593-225C-3790-97F9"
+  "certificate_id": "6AC1-B2BC-35B0-944B"
 }
