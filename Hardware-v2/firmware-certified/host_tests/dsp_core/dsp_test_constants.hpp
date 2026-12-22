@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 51DF-5D34-2B07-4519
+// uses-cert: stamp-file GOLD 15BA-D73D-C457-F53B
 /// @file
 /// Expected values of the ADAU1452 host tests, kept here so that the test
 /// sources hold no number.
 #pragma once
 
 #include <array>
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
 #include <limits>
