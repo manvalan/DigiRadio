@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 65DB-7C2F-1BEC-D93E
+// uses-cert: stamp-file GOLD 94E1-F886-62AC-148E
 /// @file
 /// BLE transport on protocomm and NimBLE: the secure session, the
 /// command endpoints, and the session events that feed the gate.
@@ -80,16 +80,16 @@ void onSessionEvent(void* arg, esp_event_base_t base, int32_t id, void* data)
     }
 }
 
-/// The names and characteristics of the endpoints.
-// uses-cert: stamp GOLD 30BE-7642-D8DC-5AB8
+/// The names and characteristics of the endpoints, in the IDF type.
+// uses-cert: stamp GOLD 6049-942C-D439-853C
 std::array<protocomm_ble_name_uuid_t, kBleEndpointCount> endpointNames()
 {
-    return {{{kSessionEndpoint, kSessionUuid},
-             {kStatusEndpoint, kStatusUuid},
-             {kWifiSetEndpoint, kWifiSetUuid},
-             {kSafeRestartEndpoint, kSafeRestartUuid},
-             {kBtStatusEndpoint, kBtStatusUuid},
-             {kBtPairEndpoint, kBtPairUuid}}};
+    std::array<protocomm_ble_name_uuid_t, kBleEndpointCount> names{};
+    std::ranges::transform(
+        kBleEndpoints, names.begin(), [](const BleEndpoint& endpoint) {
+            return protocomm_ble_name_uuid_t{endpoint.name, endpoint.uuid};
+        });
+    return names;
 }
 
 /// The configuration of the BLE side of protocomm.
@@ -106,12 +106,6 @@ protocomm_ble_config_t bleConfig(
     config.nu_lookup = names.data();
     return config;
 }
-
-/// Names of the command endpoints, in the order of the bindings.
-constexpr auto kCommandNames = std::to_array<const char*>(
-    {kStatusEndpoint, kWifiSetEndpoint, kSafeRestartEndpoint,
-     kBtStatusEndpoint, kBtPairEndpoint});
-static_assert(kCommandNames.size() == kBleCommandCount);
 
 }  // namespace
 
@@ -179,7 +173,7 @@ void IdfBleTransport::startStack()
     }
 }
 
-// uses-cert: stamp GOLD 27DF-559D-4557-252E
+// uses-cert: stamp GOLD B595-20AA-B482-F375
 bool IdfBleTransport::configureStack()
 {
     const protocomm_security2_params_t params = {
@@ -189,6 +183,8 @@ bool IdfBleTransport::configureStack()
         static_cast<uint16_t>(verifier_.size())};
     protocomm_ble_config_t config = bleConfig(names_);
     return protocomm_ble_start(pc_, &config) == ESP_OK &&
+           protocomm_set_version(pc_, kProtoVersionEndpoint,
+                                 kProtoVersion) == ESP_OK &&
            protocomm_set_security(pc_, kSessionEndpoint, &protocomm_security2,
                                   &params) == ESP_OK &&
            addCommandEndpoints() &&

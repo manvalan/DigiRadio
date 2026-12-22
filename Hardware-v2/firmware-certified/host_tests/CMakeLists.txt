@@ -2917,3 +2917,9 @@ add_executable(ram_confirm_consent_tests boot_core/ram_confirm_consent_tests.cpp
 target_link_libraries(ram_confirm_consent_tests
   PRIVATE boot_core GTest::gtest_main)
 add_test(NAME ram_confirm_consent_tests COMMAND ram_confirm_consent_tests)
+
+add_executable(ble_endpoint_table_tests
+  ble_shell/ble_endpoint_table_tests.cpp)
+target_link_libraries(ble_endpoint_table_tests PRIVATE ble_shell_logic
+  GTest::gtest_main)
+add_test(NAME ble_endpoint_table_tests COMMAND ble_endpoint_table_tests)
