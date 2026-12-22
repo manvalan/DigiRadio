@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 130D-55BB-545E-9434
+// uses-cert: stamp-file GOLD 0192-CE6B-6450-70DE
 /// @file
 /// One period of the DSP task.
 
@@ -91,7 +91,7 @@ struct CommandRunner {
 
 }  // namespace
 
-// uses-cert: stamp GOLD 97D8-8ABD-772F-1583
+// uses-cert: stamp GOLD 1451-02CC-97E3-C828
 void DspTaskTick::tick()
 {
     ports_.service.step(ports_.clock.now());
@@ -99,6 +99,10 @@ void DspTaskTick::tick()
     if (state != DspState::Running
         || ports_.service.core().seen != CoreSeen::Running) {
         refuseAll(state);
+        return;
+    }
+    if (ports_.origin.origin() == ProgramOrigin::Foreign) {
+        refuseForeign();
         return;
     }
     if (!audio_ || !enhancements_) {
@@ -113,7 +117,7 @@ void DspTaskTick::tick()
 }
 
 /// Carries out the oldest command, reads the chip again and answers.
-// uses-cert: stamp GOLD B98F-2AA1-7975-FF18
+// uses-cert: stamp GOLD E479-FD1F-05F5-7204
 void DspTaskTick::serveOne()
 {
     const auto next = ports_.mailbox.takeNext();
@@ -127,7 +131,7 @@ void DspTaskTick::serveOne()
     ports_.mailbox.complete(next->ticket, outcome);
 }
 
-// uses-cert: stamp GOLD 8A08-26A8-81DA-3982
+// uses-cert: stamp GOLD 4485-4B72-759D-037B
 void DspTaskTick::readChip()
 {
     audio_ = ports_.controls.settings();
@@ -136,7 +140,7 @@ void DspTaskTick::readChip()
 
 /// Forgets the audio and answers what waits or was taken. It does so in one
 /// pass, so that a busy producer cannot hold the tick.
-// uses-cert: stamp GOLD 1361-4267-9F35-0537
+// uses-cert: stamp GOLD 6A9F-606F-392F-CE3B
 void DspTaskTick::refuseAll(DspState state)
 {
     const bool unpowered = state == DspState::AnalogOff;
@@ -149,7 +153,16 @@ void DspTaskTick::refuseAll(DspState state)
         unpowered ? DspError::NotPowered : DspError::Unhealthy);
 }
 
-// uses-cert: stamp GOLD DF93-CBCE-1CA1-9094
+/// The cells of a foreign program are unknown: nothing is read or written.
+// uses-cert: stamp GOLD 25DF-2DCB-142E-0C7D
+void DspTaskTick::refuseForeign()
+{
+    audio_ = std::unexpected(DspError::ForeignProgram);
+    publish();
+    ports_.mailbox.abandonInFlight(DspError::ForeignProgram);
+}
+
+// uses-cert: stamp GOLD 1AAF-223F-A560-21AF
 void DspTaskTick::publish()
 {
     // Timed here: a start or a command may have taken long.

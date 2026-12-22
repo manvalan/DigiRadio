@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 48DE-D415-88A3-291B
+// uses-cert: stamp-file GOLD A1B7-D274-167D-D878
 /// @file
 /// The DSP service on fake hardware, shared by the host tests of the
 /// service and of its task tick.
@@ -136,9 +136,16 @@ struct SoundBench {
     dsp::SoundRestoringSetup startup{compressor, features};
 };
 
+/// The origin of the program on the chip, which outlives the service.
+// uses-cert: stamp GOLD 063C-BD03-E444-9707
+struct OriginBench {
+    /// Told by each finished download, or by a test that plays the bridge.
+    dsp::ProgramOriginTracker origin;
+};
+
 /// The service with the real boot and loader, over an image.
-// uses-cert: stamp GOLD D4DB-5C29-0A19-C468
-struct Bench {
+// uses-cert: stamp GOLD D2F6-9E69-E4B6-7A62
+struct Bench : OriginBench {
     /// A chip that answers as a healthy one.
     // uses-cert: stamp GOLD 7136-2068-852D-810C
     explicit Bench(Buffer source = committedImage())
@@ -185,7 +192,7 @@ struct Bench {
     /// The service under test.
     dsp::DspService service{{board.power, parts.boot, parts.loader, image,
                              options, parts.registers, parts.pins},
-                            parts.probe, sound.startup};
+                            parts.probe, {origin, sound.startup}};
 };
 
 }  // namespace dsp::test

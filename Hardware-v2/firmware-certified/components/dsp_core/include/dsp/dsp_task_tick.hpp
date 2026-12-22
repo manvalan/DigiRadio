@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 03A7-E1D9-4A09-AF18
+// uses-cert: stamp-file GOLD F0F5-C882-1DB7-E561
 /// @file
 /// One period of the DSP task: the service step, the mailbox and the
 /// published status.
@@ -15,6 +15,7 @@
 #include "dsp/feature_applier.hpp"
 #include "dsp/path_controls.hpp"
 #include "dsp/sound_controls.hpp"
+#include "dsp/program_origin.hpp"
 
 namespace dsp {
 
@@ -31,7 +32,7 @@ struct SoundPorts {
 };
 
 /// What the tick uses. All of them must outlive it.
-// uses-cert: stamp GOLD 4839-198B-9E5A-0C67
+// uses-cert: stamp GOLD E039-18D8-82D1-FB51
 struct DspTaskPorts {
     /// Brings the chip up and tells where it stands.
     DspService& service;
@@ -45,10 +46,12 @@ struct DspTaskPorts {
     const IDspClock& clock;
     /// The sound of the running program.
     SoundPorts sounds;
+    /// Whether the cells of the firmware's program are on the chip.
+    const IProgramOrigin& origin;
 };
 
 /// Runs in the task that owns the SPI bus, every kDspServicePeriod.
-// uses-cert: stamp GOLD 904B-C9D9-5A60-044D
+// uses-cert: stamp GOLD 74BE-4140-4AFD-EADD
 class DspTaskTick {
 public:
     /// Touches nothing until the first tick.
@@ -59,14 +62,17 @@ public:
     /// again the sound the chip may have lost and carries out at most
     /// kCommandsPerTick commands; otherwise it refuses every
     /// unanswered one without touching the bus: NotPowered in AnalogOff,
-    /// Unhealthy else. The status is published before any command is
-    /// answered, so a waiter reads what its command left.
+    /// Unhealthy else. A foreign program refuses them too, with
+    /// ForeignProgram: no cell is read or written. The status is published
+    /// before any command is answered, so a waiter reads what its command
+    /// left.
     void tick();
 
 private:
     void serveOne();
     void refuseAll(DspState state);
     void readChip();
+    void refuseForeign();
     void publish();
 
     DspTaskPorts ports_;

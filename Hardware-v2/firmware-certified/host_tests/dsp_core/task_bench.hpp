@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C6A9-50AD-D97F-595F
+// uses-cert: stamp-file GOLD DE2F-90BF-0D28-966C
 /// @file
 /// The DSP task on fake hardware, shared by the host tests of its tick and
 /// of the adapters that command it.
@@ -19,7 +19,7 @@
 namespace dsp::test {
 
 /// The service with its controls, mailbox, snapshot and tick.
-// uses-cert: stamp GOLD 1FB4-7D7A-05B7-04F2
+// uses-cert: stamp GOLD D057-0FAE-4DBF-312B
 struct TaskBench : dsp::test::Bench {
     /// A chip holding the start volume, with the source not muted.
     // uses-cert: stamp GOLD AA09-17BF-6087-F67A
@@ -64,7 +64,7 @@ struct TaskBench : dsp::test::Bench {
     dsp::PathControls paths{{parts.bus, board.delay, parts.probe}, controls};
     /// The tick under test.
     dsp::DspTaskTick task{{service, controls, mailbox, snapshot, board.clock,
-                           {effects, paths, sound.features}}};
+                           {effects, paths, sound.features}, origin}};
 };
 
 }  // namespace dsp::test

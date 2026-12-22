@@ -2,10 +2,12 @@
 # They speak to it only through dsp_core's mailbox and snapshot.
 idf_component_register(SRCS
     "src/audio_control_adapter.cpp"
+    "src/bridge_health_section.cpp"
     "src/command_call.cpp"
     "src/dsp_sound.cpp"
     "src/factory_sound.cpp"
     "src/mute_adapter.cpp"
+    "src/ota_update_activity.cpp"
     "src/profile_mapping.cpp"
     "src/routed_source_adapter.cpp"
     "src/sound_profile_sink_adapter.cpp"
@@ -13,4 +15,4 @@ idf_component_register(SRCS
     "src/source_sound_mapping.cpp"
     "src/volume_adapter.cpp"
     INCLUDE_DIRS "include"
-    REQUIRES core dsp_core services net_api)
+    REQUIRES core dsp_core services net_api boot_core)

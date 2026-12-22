@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 46D9-A84D-BD68-64E9
+// uses-cert: stamp-file GOLD FC5B-DA66-EF1F-D13D
 /// @file
 /// The composition step of the ADAU1452: brings the chip up once when the
 /// analog supply is on. It never switches that supply, never writes an
@@ -23,6 +23,7 @@
 #include "dsp/program_image.hpp"
 #include "dsp/program_loader.hpp"
 #include "dsp/program_setup.hpp"
+#include "dsp/program_origin.hpp"
 
 namespace dsp {
 
@@ -57,19 +58,30 @@ struct DspServicePorts {
     IDspPins& pins;
 };
 
+/// What a download reports to and then completes. Both must outlive the
+/// service.
+// uses-cert: stamp GOLD A8FF-26FE-0C5C-5B5B
+struct ProgramHooks {
+    /// Told that the firmware's program is on the chip.
+    IProgramOrigin& origin;
+    /// Completes a downloaded program.
+    IProgramSetup& setup;
+};
+
 /// One attempt for each time the analog supply comes on, then watch over
 /// the running core. step() and core() belong to the task that owns the SPI
 /// bus; state(), lastError() and heartbeat() may be asked from any task.
-// uses-cert: stamp GOLD 86A3-4B20-0EED-442A
+// uses-cert: stamp GOLD 27DD-312E-30FD-38BB
 class DspService final {
 public:
     /// Starts in AnalogOff and touches nothing. The ports, the probe and the
-    /// setup must outlive the service. Running is reached only after the
-    /// setup has succeeded on the downloaded program.
-    // uses-cert: stamp GOLD 74EC-C17B-2992-410A
+    /// hooks must outlive the service. Each finished download tells the
+    /// origin that the firmware's program is on the chip. Running is reached
+    /// only after the setup has succeeded on the downloaded program.
+    // uses-cert: stamp GOLD 7399-31D8-5D4C-D76A
     DspService(DspServicePorts ports, const ICoreProbe& probe,
-               IProgramSetup& setup) noexcept
-        : ports_(ports), watch_(probe), setup_(setup) {}
+               ProgramHooks hooks) noexcept
+        : ports_(ports), watch_(probe), hooks_(hooks) {}
 
     /// One cooperative tick. The first tick that sees the supply on runs the
     /// whole bring-up, blocking until it ends in Running or Failed. In
@@ -113,7 +125,7 @@ private:
 
     DspServicePorts ports_;
     CoreWatch watch_;
-    IProgramSetup& setup_;
+    ProgramHooks hooks_;
     std::atomic<DspState> state_{DspState::AnalogOff};
     std::atomic<std::optional<DspError>> lastError_{};
     std::atomic<std::uint32_t> heartbeat_{0};
