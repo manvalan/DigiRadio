@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5CB3-D348-3132-86A1
+// uses-cert: stamp-file GOLD 5FD0-DEB2-5445-C8C1
 /// @file
 /// The tuner as the HTTP layer sees it. The owners of the domain map their
 /// state into these values when the application is composed.
@@ -130,7 +130,7 @@ struct DabServiceView {
 };
 
 /// Body of a tune request; only the field of its band is meaningful.
-// uses-cert: stamp GOLD CC8D-5C32-FC59-6012
+// uses-cert: stamp GOLD DF49-4C25-75A2-2100
 struct TuneRequest {
     /// Band to tune.
     TunerBand band = TunerBand::Fm;
@@ -138,7 +138,7 @@ struct TuneRequest {
     std::uint32_t frequencyKhz = 0;
     /// DAB ensemble index.
     std::uint8_t freqIndex = 0;
-    /// Antenna capacitor override; absent uses the calibration.
+    /// Antenna capacitor override; absent lets the chip choose.
     std::optional<std::uint8_t> antCap;
 };
 

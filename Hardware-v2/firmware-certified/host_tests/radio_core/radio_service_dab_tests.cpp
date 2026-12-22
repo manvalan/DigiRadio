@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DC69-348D-1F90-A9CE
+// uses-cert: stamp-file GOLD 328C-D49E-4A5F-FE72
 /// @file
 /// Host tests of the DAB services and of the refresh of the radio service.
 
@@ -7,6 +7,8 @@
 
 #include <gtest/gtest.h>
 
+#include "dab_test_constants.hpp"
+#include "fm_test_constants.hpp"
 #include "service_rig.hpp"
 
 namespace {
@@ -255,6 +257,27 @@ TEST(RadioServiceThreads, HealthIsReadWhileCommandsRun)
                     .outcome.has_value());
     reader.join();
     EXPECT_EQ(seen, radio_test::kConcurrentReads);
+}
+
+/// The capacitor of a command reaches the tune bytes of the chip.
+// uses-cert: stamp GOLD C95E-76A9-24C7-F647
+TEST(RadioServiceDab, ATuneCommandCarriesTheAntennaCapacitor)
+{
+    ServiceRig rig;
+    const auto dab =
+        radio::AntennaCapacitor::make(radio_test::kDabForcedAntCap);
+    const auto fm =
+        radio::AntennaCapacitor::make(radio_test::kForcedAntCap);
+    const radio::RadioCommand tuneDab = radio::command::TuneDab{
+        *radio::DabChannel::fromIndex(radio_test::kLastIndex), *dab};
+    ASSERT_TRUE(rig.service.handle(tuneDab).outcome.has_value());
+    EXPECT_TRUE(std::ranges::equal(rig.chip.tune(),
+                                   radio_test::kTuneLastForcedBytes));
+    const radio::RadioCommand tuneFm = radio::command::TuneFm{
+        *radio::FmFrequency::fromKHz(radio_test::kMidKhz), *fm};
+    ASSERT_TRUE(rig.service.handle(tuneFm).outcome.has_value());
+    EXPECT_TRUE(std::ranges::equal(rig.chip.tune(),
+                                   radio_test::kTuneMidForcedBytes));
 }
 
 /// Booted on DAB and never asked for the services, a tune still gives the

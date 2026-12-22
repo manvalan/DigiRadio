@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9009-19FB-5A77-F66B
+// uses-cert: stamp-file GOLD E2CE-65AD-875C-285E
 /// @file
 /// Bytes of the DAB commands of the Si4684, as the legacy driver sends them.
 #pragma once
@@ -6,6 +6,7 @@
 #include <array>
 #include <cstdint>
 
+#include "radio/antenna_capacitor.hpp"
 #include "radio/dab_channel.hpp"
 #include "radio/si_command.hpp"
 #include "radio/stc_ack.hpp"
@@ -13,7 +14,9 @@
 namespace radio {
 
 /// DAB_TUNE_FREQ: tunes a channel of the installed frequency list.
-[[nodiscard]] SiCommand dabTuneFreq(DabChannel channel) noexcept;
+[[nodiscard]] SiCommand dabTuneFreq(
+    DabChannel channel,
+    AntennaCapacitor capacitor = AntennaCapacitor::automatic()) noexcept;
 
 /// DAB_DIGRAD_STATUS: asks for the signal quality of the tuned channel.
 [[nodiscard]] SiCommand dabDigradStatus(StcAck ack) noexcept;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 226C-7C4E-8733-00B4
+// uses-cert: stamp-file GOLD 502C-CF44-0315-6553
 /// @file
 /// Host tests of the bytes of the FM commands.
 
@@ -46,4 +46,28 @@ TEST(FmCommand, RsqStatusSendsStcAckOnlyWhenAsked)
     EXPECT_TRUE(std::ranges::equal(
         radio::fmRsqStatus(radio::StcAck::Clear).bytes(),
         radio_test::kRsqClearBytes));
+}
+
+/// A forced capacitor travels in the ANTCAP bytes.
+// uses-cert: stamp GOLD 1BF9-EFE3-82D2-7983
+TEST(FmCommand, TuneCarriesTheAntennaCapacitor)
+{
+    const auto capacitor =
+        radio::AntennaCapacitor::make(radio_test::kForcedAntCap);
+    const auto frequency = radio::FmFrequency::fromKHz(radio_test::kMidKhz);
+    ASSERT_TRUE(capacitor.has_value() && frequency.has_value());
+    EXPECT_TRUE(std::ranges::equal(
+        radio::fmTuneFreq(*frequency, *capacitor).bytes(),
+        radio_test::kTuneMidForcedBytes));
+}
+
+/// Past 128 the chip has no capacitor.
+// uses-cert: stamp GOLD 2001-987E-1FA3-7DFC
+TEST(AntennaCapacitor, RefusesPastTheRangeOfTheChip)
+{
+    const auto past =
+        radio::AntennaCapacitor::make(radio_test::kAntCapPastMax);
+    ASSERT_FALSE(past.has_value());
+    EXPECT_EQ(past.error(), radio::RadioError::BadArgument);
+    EXPECT_EQ(radio::AntennaCapacitor::automatic().chipValue(), 0);
 }

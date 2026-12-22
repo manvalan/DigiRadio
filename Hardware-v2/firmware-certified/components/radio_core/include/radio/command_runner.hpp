@@ -12,7 +12,7 @@ namespace radio {
 
 /// Does what a command says. It does not ask about the analog side: the
 /// service calls it only when the chip may be used.
-// uses-cert: stamp GOLD 4A78-4208-B51E-25F0
+// uses-cert: stamp GOLD 75AD-142B-4474-6FEA
 class CommandRunner {
 public:
     /// The hardware must outlive the runner.

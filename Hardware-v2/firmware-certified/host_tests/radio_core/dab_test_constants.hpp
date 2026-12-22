@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9135-8F2C-50A2-F432
+// uses-cert: stamp-file GOLD 90E1-E8C9-4E4A-E022
 /// @file
 /// Values that the DAB host tests expect, written from the legacy driver
 /// and the Band III plan, not from the code under test.
@@ -24,6 +24,11 @@ constexpr std::uint32_t kLastKhz = 239200;
 /// antenna capacitor 0 (automatic) as 16 bits.
 constexpr std::array<std::uint8_t, 6> kTuneLastBytes = {
     0xB0, 0x00, 37, 0x00, 0x00, 0x00};
+
+/// The same with ANTCAP 100 in its two bytes, low first.
+constexpr std::uint16_t kDabForcedAntCap = 100;
+constexpr std::array<std::uint8_t, 6> kTuneLastForcedBytes = {
+    0xB0, 0x00, 37, 0x00, 100, 0x00};
 
 /// DAB_DIGRAD_STATUS with STC_ACK (bit 0) and without it.
 constexpr std::array<std::uint8_t, 2> kDigradAckBytes = {0xB2, 0x01};

@@ -31,7 +31,7 @@ struct TunerAdapterPorts {
 /// services() read what is published and ask nothing of the radio. tune()
 /// and play() answer synchronously, each within one budget
 /// (reply_budget_constants.hpp). It never powers the analog side.
-// uses-cert: stamp GOLD AA30-57DF-3A90-5E11
+// uses-cert: stamp GOLD 47FD-E13E-A1E0-C4DD
 class TunerControlAdapter final : public api::ITunerControl {
 public:
     /// The collaborators must outlive the adapter.

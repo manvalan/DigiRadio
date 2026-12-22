@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 63DF-E6AE-7527-78EA
+// uses-cert: stamp-file GOLD E851-45B4-CFB5-A7DB
 /// @file
 /// Bytes of the DAB commands.
 
@@ -36,13 +36,14 @@ SiCommand serviceCommand(std::uint8_t opcode,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 381C-F3D4-2943-DBEC
-SiCommand dabTuneFreq(DabChannel channel) noexcept
+// uses-cert: stamp GOLD 2272-B327-FA23-E792
+SiCommand dabTuneFreq(DabChannel channel,
+                      AntennaCapacitor capacitor) noexcept
 {
     SiCommand command = withoutArguments(kOpDabTuneFreq);
     command.append(channel.index());
     command.append(0);
-    appendLe16(command, kDabAntCapAuto);
+    appendLe16(command, capacitor.chipValue());
     return command;
 }
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 707D-5158-23B0-1E7D
+// uses-cert: stamp-file GOLD 0C28-A2DE-82E7-03B2
 /// @file
 /// Test doubles of the radio service: a chip that boots either band and
 /// answers the tuners, the analog side and the watchdog.
@@ -133,7 +133,7 @@ private:
 
 /// The boot chip, made to run the application that was loaded and to answer
 /// the status and list queries of the tuners.
-// uses-cert: stamp GOLD CD97-7F3A-9B76-76B1
+// uses-cert: stamp GOLD 2864-4D3D-FA6A-26C8
 class ServiceChip final : public platform::ISpiDevice {
 public:
     /// The inner chip must outlive this one.
@@ -143,6 +143,13 @@ public:
     /// Every transfer, reads and writes.
     // uses-cert: stamp GOLD 32C3-DC48-71EB-9318
     [[nodiscard]] std::size_t transfers() const noexcept { return count_; }
+
+    /// The last FM or DAB tune command written.
+    // uses-cert: stamp GOLD E6EF-4B6F-2A0F-AFA2
+    [[nodiscard]] const std::vector<std::uint8_t>& tune() const noexcept
+    {
+        return tune_;
+    }
 
     /// What the chip answers to the tuners.
     // uses-cert: stamp GOLD D666-4013-C2D1-A378
@@ -193,10 +200,13 @@ private:
     }
 
     /// Keeps the command written, and which image was loaded.
-    // uses-cert: stamp GOLD 02EC-ED06-7889-F011
+    // uses-cert: stamp GOLD 42BC-AC5B-BCCD-C1CE
     void note(std::span<const std::uint8_t> out)
     {
         last_ = out.front();
+        if (last_ == kSeenFmTune || last_ == kSeenDabTune) {
+            tune_.assign(out.begin(), out.end());
+        }
         if (last_ == kSeenFmTune) {
             replies_.tuned(static_cast<std::uint16_t>(
                 out[kTuneLowAt] | (out[kTuneHighAt] << kByteBits)));
@@ -215,6 +225,7 @@ private:
     bool broken_ = false;
     ChipReplies replies_;
     std::function<void()> hook_;
+    std::vector<std::uint8_t> tune_;
 };
 
 /// Analog side that the test switches.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BCCF-6A6B-60F2-101E
+// uses-cert: stamp-file GOLD ADBB-C4B5-6B96-B63A
 /// @file
 /// Host tests of the radio behind the tuner port.
 
@@ -78,7 +78,7 @@ TEST(TunerControlAdapter, readsTheStatusWithoutTheQueue)
     EXPECT_TRUE(rig.queue.commands.empty());
 }
 
-// uses-cert: stamp GOLD 97D5-75DF-B35F-51FB
+// uses-cert: stamp GOLD CEE2-D5D3-D4DC-E12C
 TEST(TunerControlAdapter, tunesFmAndAnswersTheStateAfterIt)
 {
     Rig rig;
@@ -91,6 +91,7 @@ TEST(TunerControlAdapter, tunesFmAndAnswersTheStateAfterIt)
     EXPECT_TRUE(status->booted);
     const auto& sent = std::get<command::TuneFm>(rig.queue.commands.at(0));
     EXPECT_EQ(sent.frequency.kHz(), radio_api_test::kFmKhz);
+    EXPECT_EQ(sent.capacitor.chipValue(), 0);
     expectDeadlines(rig, 1, radio_api::kTuneReplyBudget);
 }
 
@@ -102,6 +103,32 @@ TEST(TunerControlAdapter, tunesDab)
     const auto& sent = std::get<command::TuneDab>(rig.queue.commands.at(0));
     EXPECT_EQ(sent.channel.index(), radio_api_test::kDabIndex);
     expectDeadlines(rig, 1, radio_api::kTuneReplyBudget);
+}
+
+/// The capacitor of the request reaches the command of both bands.
+// uses-cert: stamp GOLD 1A2C-9322-4D76-B779
+TEST(TunerControlAdapter, carriesTheAntennaCapacitor)
+{
+    Rig rig;
+    api::TuneRequest fm = fmRequest();
+    api::TuneRequest dab = dabRequest();
+    fm.antCap = dab.antCap = radio_api_test::kAntCap;
+    ASSERT_TRUE(rig.adapter.tune(fm) && rig.adapter.tune(dab));
+    const auto& first = std::get<command::TuneFm>(rig.queue.commands.at(0));
+    const auto& second = std::get<command::TuneDab>(rig.queue.commands.at(1));
+    EXPECT_EQ(first.capacitor.chipValue(), radio_api_test::kAntCap);
+    EXPECT_EQ(second.capacitor.chipValue(), radio_api_test::kAntCap);
+}
+
+/// A capacitor past the chip sends nothing.
+// uses-cert: stamp GOLD B231-D97A-DB25-260F
+TEST(TunerControlAdapter, rejectsACapacitorPastTheChip)
+{
+    Rig rig;
+    api::TuneRequest request = fmRequest();
+    request.antCap = radio_api_test::kBadAntCap;
+    EXPECT_EQ(rig.adapter.tune(request).error(), PortFailure::Rejected);
+    EXPECT_TRUE(rig.queue.commands.empty());
 }
 
 // uses-cert: stamp GOLD 902A-45F4-FA9E-806B

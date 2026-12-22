@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B3CC-C883-3F4F-976A
+// uses-cert: stamp-file GOLD 3C6F-0662-6D90-01F7
 /// @file
 /// Times and sizes of the FM and DAB tuners. Nothing else in the tuners
 /// holds a number.
@@ -51,5 +51,11 @@ constexpr std::size_t kListReplyBytes =
     kHostLoadHeaderBytes + kMaxHostLoadPayload;
 constexpr std::size_t kMaxReadableListBytes =
     kListReplyBytes - kStcReplyBytes;
+
+/// ANTCAP of FM_TUNE_FREQ and DAB_TUNE_FREQ (AN649, commands 0x30 and
+/// 0xB0): 0 lets the chip choose, 1 to 128 are (n - 1) * 250 fF, 31.75 pF
+/// at most.
+constexpr std::uint16_t kAntCapAutomatic = 0;
+constexpr std::uint16_t kAntCapMax = 128;
 
 }  // namespace radio

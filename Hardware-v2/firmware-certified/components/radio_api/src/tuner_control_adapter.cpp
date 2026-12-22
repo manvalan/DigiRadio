@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6C59-9DF7-1433-6E08
+// uses-cert: stamp-file GOLD DCF5-BCA7-3B57-BB18
 /// @file
 /// The tuner port over the queue of the radio task.
 
@@ -12,23 +12,37 @@ namespace radio_api {
 
 namespace {
 
-/// The command of a tune; Rejected outside the plan of its band.
-// uses-cert: stamp GOLD 481B-E6EB-066B-9086
-std::expected<radio::RadioCommand, api::PortFailure> tuneCommandOf(
+/// The capacitor a request asks for, automatic when it asks for none;
+/// Rejected past the range of the chip.
+// uses-cert: stamp GOLD D54D-902B-4547-E3A9
+std::expected<radio::AntennaCapacitor, api::PortFailure> capacitorOf(
     const api::TuneRequest& request)
+{
+    if (!request.antCap) {
+        return radio::AntennaCapacitor::automatic();
+    }
+    return radio::AntennaCapacitor::make(*request.antCap)
+        .transform_error(
+            [](radio::RadioError) { return api::PortFailure::Rejected; });
+}
+
+/// The command of a tune; Rejected outside the plan of its band.
+// uses-cert: stamp GOLD BC40-D28E-180C-9DB6
+std::expected<radio::RadioCommand, api::PortFailure> tuneCommandOf(
+    const api::TuneRequest& request, radio::AntennaCapacitor capacitor)
 {
     if (request.band == api::TunerBand::Fm) {
         const auto fm = radio::FmFrequency::fromKHz(request.frequencyKhz);
         if (!fm) {
             return std::unexpected(api::PortFailure::Rejected);
         }
-        return radio::command::TuneFm{*fm};
+        return radio::command::TuneFm{*fm, capacitor};
     }
     const auto dab = radio::DabChannel::fromIndex(request.freqIndex);
     if (!dab) {
         return std::unexpected(api::PortFailure::Rejected);
     }
-    return radio::command::TuneDab{*dab};
+    return radio::command::TuneDab{*dab, capacitor};
 }
 
 /// Whether a list must be read from the ensemble again.
@@ -55,10 +69,13 @@ TunerControlAdapter::status() const
 }
 
 std::expected<api::TunerStatusView, api::PortFailure>
-// uses-cert: stamp GOLD BDA6-D197-91EA-CBE8
+// uses-cert: stamp GOLD 40B1-27AF-ECEE-F3A5
 TunerControlAdapter::tune(const api::TuneRequest& request)
 {
-    return tuneCommandOf(request)
+    return capacitorOf(request)
+        .and_then([&](radio::AntennaCapacitor capacitor) {
+            return tuneCommandOf(request, capacitor);
+        })
         .and_then([&](const radio::RadioCommand& command) {
             return run(command, deadlineAfter(kTuneReplyBudget));
         })

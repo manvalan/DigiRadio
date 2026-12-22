@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9D24-1CDD-4850-035A
+// uses-cert: stamp-file GOLD F4C9-FE6A-5116-851B
 /// @file
 /// Numbers of the FM side of the Si4684 (Silicon Labs AN649).
 #pragma once
@@ -21,9 +21,6 @@ constexpr std::uint32_t kFmChipUnitKhz = 10;
 
 /// Opcode of FM_TUNE_FREQ.
 constexpr std::uint8_t kOpFmTuneFreq = 0x30;
-
-/// ANTCAP value that lets the chip choose the antenna capacitor.
-constexpr std::uint16_t kFmAntCapAuto = 0;
 
 /// PROG_ID of FM_TUNE_FREQ: no HD program selected.
 constexpr std::uint8_t kFmProgramId = 0;
