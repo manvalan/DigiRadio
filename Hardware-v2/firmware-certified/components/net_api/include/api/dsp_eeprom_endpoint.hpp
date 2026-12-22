@@ -1,7 +1,9 @@
-// uses-cert: stamp-file GOLD DC4F-03A5-1066-8D1C
+// uses-cert: stamp-file GOLD 192F-AAD5-C553-56FD
 /// @file
 /// The endpoint of the self boot EEPROM of the DSP.
 #pragma once
+
+#include <optional>
 
 #include "api/command_gate.hpp"
 #include "api/u14_control.hpp"
@@ -12,7 +14,7 @@ namespace api {
 
 /// GET answers what is known and changes nothing; POST asks for one read,
 /// with the token the dispatcher gives for that command over HTTP.
-// uses-cert: stamp GOLD 45DD-6F74-4143-20B9
+// uses-cert: stamp GOLD CF46-1232-524A-250E
 class DspEepromEndpoint final : public boot::IEndpoint {
 public:
     /// Uses the port, the gate and the dispatcher, which must outlive the
@@ -25,6 +27,11 @@ public:
     /// Answers one request.
     [[nodiscard]] boot::HttpResponse handle(
         const boot::HttpRequest& request) override;
+
+    /// Asks for one read with this token, once the gate has let the request
+    /// through; without a token the request is forbidden.
+    [[nodiscard]] boot::HttpResponse start(
+        const std::optional<platform::ExplicitCommand>& token);
 
 private:
     [[nodiscard]] boot::HttpResponse report(
