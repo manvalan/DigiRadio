@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2AAE-4FC9-2D07-C18A
+// uses-cert: stamp-file GOLD C711-B47B-723D-F6BD
 /// @file
 /// L1: from the tuner to the DSP.
 
@@ -18,7 +18,7 @@ FailReason failureOf(const LineResult& result)
     return std::get<LineFail>(result).why;
 }
 
-// uses-cert: stamp GOLD 3069-6E74-8853-45E3
+// uses-cert: stamp GOLD FC24-CC03-5FC8-C673
 TEST(RadioLineTest, PassesWhenTheToneComesAndGoes)
 {
     Board board;
@@ -26,7 +26,7 @@ TEST(RadioLineTest, PassesWhenTheToneComesAndGoes)
     ASSERT_TRUE(std::holds_alternative<LinePass>(result));
     const Contrast seen = *std::get<LinePass>(result).seen;
     EXPECT_EQ(seen.on.left, fakes::kLoud);
-    EXPECT_EQ(seen.muted.left, fakes::kQuiet);
+    EXPECT_EQ(seen.muted->left, fakes::kQuiet);
 }
 
 // uses-cert: stamp GOLD D853-1A51-8916-E557

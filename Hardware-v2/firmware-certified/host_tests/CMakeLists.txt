@@ -3237,7 +3237,8 @@ add_test(NAME slide_collector_tests COMMAND slide_collector_tests)
 add_library(audio_test
   ../components/audio_test/src/verdict.cpp
   ../components/audio_test/src/radio_line.cpp
-  ../components/audio_test/src/bt_line.cpp)
+  ../components/audio_test/src/bt_line.cpp
+  ../components/audio_test/src/esp32_lines.cpp)
 target_include_directories(audio_test PUBLIC
   ../components/audio_test/include ../components/radio_api/include
   ../components/bt1058/include ../components/audio_io/include
@@ -3246,7 +3247,8 @@ target_link_libraries(audio_test PUBLIC core dsp_core)
 
 add_executable(audio_test_tests
   audio_test/radio_line_tests.cpp
-  audio_test/bt_line_tests.cpp)
+  audio_test/bt_line_tests.cpp
+  audio_test/esp32_line_tests.cpp)
 target_include_directories(audio_test_tests PRIVATE
   ${CMAKE_CURRENT_SOURCE_DIR}/audio_test)
 target_link_libraries(audio_test_tests PRIVATE audio_test GTest::gtest_main)

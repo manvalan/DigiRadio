@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 1F92-4679-80B0-6D7B
+// uses-cert: stamp-file GOLD 21ED-7C9C-3B7E-FF45
 /// @file
 /// Times, levels and tones of the audio test. Values only.
 #pragma once
 
 #include <cstddef>
 
+#include "aio/i2s_probe.hpp"
 #include "core/quantity.hpp"
 #include "core/unit_ranges.hpp"
 #include "dsp/meter_types.hpp"
@@ -31,6 +32,26 @@ constexpr dsp::StereoMeter kRadioMeter{
 
 constexpr dsp::StereoMeter kSpeakerMeter{
     dsp::MeterId::OutBluetoothLeft, dsp::MeterId::OutBluetoothRight};
+
+constexpr dsp::StereoMeter kEsp32Meter{
+    dsp::MeterId::Esp32Left, dsp::MeterId::Esp32Right};
+
+/// What the ESP32 must hear of the DSP tone.
+constexpr aio::ToneExpectation kDspToneAtEsp32{
+    aio::ProbeFrequency::fixed(core::Frequency<core::Hz>{1000}),
+    aio::ProbeLevel::fixed(core::Level<core::ddBFS>{-400})};
+/// What the ESP32 sends to the DSP, and for how long.
+constexpr aio::ProbeTone kEsp32Tone{
+    aio::ProbeFrequency::fixed(core::Frequency<core::Hz>{1000}),
+    aio::ProbeLevel::fixed(core::Level<core::ddBFS>{-120}),
+    aio::ProbeChannels::Both};
+constexpr aio::ProbeDuration kEsp32ToneTime =
+    aio::ProbeDuration::fixed(core::Delay<core::ms>{700});
+/// How long after the send begins the DSP reads its input: inside the tone
+/// with a tick of the DSP task to spare on either side.
+constexpr core::Delay<core::ms> kEsp32ProbeDelay{400};
+/// Least level of the ESP32 tone at the DSP input.
+constexpr core::Level<core::ddBFS> kOnEsp32Input{-200};
 
 /// Master volume while the tone may reach a speaker: quiet but audible.
 constexpr core::VolumeLevel kTestVolume =

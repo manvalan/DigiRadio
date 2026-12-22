@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A537-785A-3D87-B1CA
+// uses-cert: stamp-file GOLD 8E49-BBEF-4680-DA90
 /// @file
 /// The test of each line. Each leaves its own source stopped; the output
 /// mute, test signal and volume are put back by the runner.
@@ -14,5 +14,11 @@ namespace atest {
 
 /// L2: the DSP tone to the speaker, at kTestVolume, and the A2DP state.
 [[nodiscard]] LineResult runDspToBtLine(const AudioTestPorts& ports);
+
+/// L3: the DSP tone heard by the ESP32. Needs the ESP32 I2S option.
+[[nodiscard]] LineResult runDspToEsp32Line(const AudioTestPorts& ports);
+
+/// L4: a tone of the ESP32 at the DSP input. Needs the ESP32 I2S option.
+[[nodiscard]] LineResult runEsp32ToDspLine(const AudioTestPorts& ports);
 
 }  // namespace atest

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A92D-70AF-D156-DD18
+// uses-cert: stamp-file GOLD 4B2B-F170-04B2-3D15
 /// @file
 /// What the audio test says of each line and of the whole.
 #pragma once
@@ -53,13 +53,13 @@ enum class NotRunReason : std::uint8_t {
     Deadline,
 };
 
-/// The levels with the source on and with it silenced.
-// uses-cert: stamp GOLD 1E50-90C8-56A5-D2C5
+/// The levels with the source on and, where it can be done, silenced.
+// uses-cert: stamp GOLD 7474-1CE7-B191-735D
 struct Contrast {
     /// Source on.
     dsp::StereoLevel on;
     /// Source silenced.
-    dsp::StereoLevel muted;
+    std::optional<dsp::StereoLevel> muted{};
 
     /// Same levels.
     bool operator==(const Contrast&) const = default;

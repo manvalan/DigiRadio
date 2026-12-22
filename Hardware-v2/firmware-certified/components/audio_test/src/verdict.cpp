@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D2A7-B508-FA5D-CCC4
+// uses-cert: stamp-file GOLD 9194-E2DA-6E0F-04DC
 /// @file
 /// The steps every line shares, and the judgement of what they measured.
 
@@ -16,11 +16,11 @@ bool reaches(const dsp::StereoLevel& seen, core::Level<core::ddBFS> least)
 }
 
 /// Both channels fall by kContrast when the source is silenced.
-// uses-cert: stamp GOLD B5E0-7CBC-A9CB-8CD3
-bool falls(const Contrast& seen)
+// uses-cert: stamp GOLD D465-FAC4-FC04-D9E0
+bool falls(const dsp::StereoLevel& muted, const dsp::StereoLevel& on)
 {
-    return core::gainBetween(seen.muted.left, seen.on.left) >= kContrast
-        && core::gainBetween(seen.muted.right, seen.on.right) >= kContrast;
+    return core::gainBetween(muted.left, on.left) >= kContrast
+        && core::gainBetween(muted.right, on.right) >= kContrast;
 }
 
 }  // namespace
@@ -54,7 +54,7 @@ Measured measureAfter(const Bench& bench, dsp::StereoMeter meter,
         .transform_error(dspResult);
 }
 
-// uses-cert: stamp GOLD D166-D5BE-4396-3843
+// uses-cert: stamp GOLD 290A-7D24-8918-9E65
 LineResult judge(
     const Contrasted& measured, core::Level<core::ddBFS> least)
 {
@@ -64,7 +64,7 @@ LineResult judge(
     if (!reaches(measured->on, least)) {
         return LineFail{FailReason::BelowThreshold, *measured};
     }
-    if (!falls(*measured)) {
+    if (measured->muted && !falls(*measured->muted, measured->on)) {
         return LineFail{FailReason::NoContrast, *measured};
     }
     return LinePass{*measured};

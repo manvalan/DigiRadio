@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8500-9FBA-4DCF-F2AD
+// uses-cert: stamp-file GOLD E804-2265-636B-ED67
 /// @file
 /// Values of the audio test tests. Values only.
 #pragma once
@@ -20,5 +20,9 @@ constexpr core::Level<core::ddBFS> kTooFaint{-500};
 constexpr std::int32_t kBelowSpeaker = -810;
 /// Answer of the module after the settle and some polls.
 constexpr core::Delay<core::ms> kLateReading{500};
+
+/// What the ESP32 hears.
+constexpr core::Level<core::ddBFS> kHeardRms{-230};
+constexpr core::Level<core::ddBFS> kHeardTone{-200};
 
 }  // namespace atest::fakes
