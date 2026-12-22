@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 70AE-01B0-277C-04C0
+// uses-cert: stamp-file GOLD 91E4-B1C2-25B9-A4EE
 /// @file
 /// Host tests of the session gate: failed sessions make the next ones wait.
 
@@ -45,13 +45,13 @@ TEST_F(GateFixture, SessionsAreAdmittedWhileTheChannelIsFree)
 
 /// After the tolerated failed sessions the next ones wait, until the wait
 /// is over.
-// uses-cert: stamp GOLD 7C67-1720-0A5C-D737
+// uses-cert: stamp GOLD 27AA-A58A-568B-F51F
 TEST_F(GateFixture, FailedSessionsMakeTheNextOnesWait)
 {
     failTheTolerated();
 
     EXPECT_EQ(gate_.admit(), SessionVerdict::Wait);
-    clock_.setMs(ble_maint::kBleBaseWaitMs);
+    clock_.setUptime(ble_maint::kBleBaseWait);
     EXPECT_EQ(gate_.admit(), SessionVerdict::Admit);
 }
 

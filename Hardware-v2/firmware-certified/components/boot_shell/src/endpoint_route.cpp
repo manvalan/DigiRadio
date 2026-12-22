@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD DEB1-9BFC-289A-FF09
+// uses-cert: stamp-file GOLD FD15-ACC2-A1F0-1B46
 /// @file
 /// Route of an endpoint: reads the body, builds the request, sends the answer.
 
 #include "boot_shell/endpoint_route.hpp"
 
+#include <atomic>
 #include <cstddef>
 #include <expected>
 #include <string>
@@ -19,7 +20,7 @@
 
 namespace boot_shell {
 
-// uses-cert: stamp GOLD A79B-60E9-D20B-020C
+// uses-cert: stamp GOLD F0A5-5203-A61C-268A
 EndpointRoute::EndpointRoute(boot::IEndpoint& endpoint,
                              boot::HttpMethod method, std::string_view path,
                              std::size_t maxBodyBytes)
@@ -28,15 +29,15 @@ EndpointRoute::EndpointRoute(boot::IEndpoint& endpoint,
 {
 }
 
-// uses-cert: stamp GOLD 2F29-F411-7339-2EB2
+// uses-cert: stamp GOLD 3AAC-21FB-20CC-0185
 void EndpointRoute::onRequest(IEspHttpExchange& exchange)
 {
     if (sendAnswer(exchange, answerFor(exchange))) {
-        served_ = true;
+        served_.store(true, std::memory_order_relaxed);
     }
 }
 
-// uses-cert: stamp GOLD 7043-4900-0FB6-855B
+// uses-cert: stamp GOLD F4B5-5F7D-5477-D8C7
 boot::HttpResponse EndpointRoute::answerFor(IEspHttpExchange& exchange)
 {
     auto body = readBody(exchange);
@@ -47,7 +48,7 @@ boot::HttpResponse EndpointRoute::answerFor(IEspHttpExchange& exchange)
         boot::HttpRequest{method_, path_, std::move(*body)});
 }
 
-// uses-cert: stamp GOLD C3AA-AE6E-9252-BC2C
+// uses-cert: stamp GOLD BCB7-FB0E-6837-EF87
 std::expected<std::string, boot::HttpResponse> EndpointRoute::readBody(
     IEspHttpExchange& exchange)
 {
@@ -68,16 +69,16 @@ std::expected<std::string, boot::HttpResponse> EndpointRoute::readBody(
     return text;
 }
 
-// uses-cert: stamp GOLD 34D3-B541-FAED-8C2C
+// uses-cert: stamp GOLD 9529-9388-2E21-2ABE
 std::string_view EndpointRoute::path() const noexcept
 {
     return path_;
 }
 
-// uses-cert: stamp GOLD 4D98-E54D-E984-4EA2
+// uses-cert: stamp GOLD 6525-C0EC-2C13-49DB
 bool EndpointRoute::served() const noexcept
 {
-    return served_;
+    return served_.load(std::memory_order_relaxed);
 }
 
 }  // namespace boot_shell
