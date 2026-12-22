@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 01AB-FE0F-36EF-48FE
+// uses-cert: stamp-file GOLD 36D7-3CDE-A5A4-BDEC
 /// @file
 /// Values of the FSC-BT1058 AT interface: the lines the board sends and the
 /// limits of the device name. Everything here is a fact of the module or of
@@ -57,8 +57,9 @@ constexpr char kAtNameNoSuffix[] = ",0\r\n";
 constexpr char kAtNameMacSuffix[] = ",1\r\n";
 
 /// Longest line of the module that is kept, in bytes. A longer one is
-/// dropped whole and counted, so that a noisy UART never grows a buffer.
-constexpr std::size_t kBtLineMaxBytes = 128;
+/// dropped whole and counted, so that a noisy UART never grows a buffer. A
+/// +SCAN line may carry a name of 248 bytes.
+constexpr std::size_t kBtLineMaxBytes = 320;
 
 /// Lines that wait to be read; one more is dropped and counted.
 constexpr std::size_t kBtPendingLinesMax = 16;

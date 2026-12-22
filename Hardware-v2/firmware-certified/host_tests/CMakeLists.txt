@@ -3412,3 +3412,9 @@ target_sources(composition PRIVATE ../components/composition/src/bt_check.cpp)
 add_executable(bt_check_tests composition/bt_check_tests.cpp)
 target_link_libraries(bt_check_tests PRIVATE composition GTest::gtest_main)
 add_test(NAME bt_check_tests COMMAND bt_check_tests)
+
+# BT1058 speakers: search, connection, unpairing (cap. 7.B section 8).
+target_sources(bt1058 PRIVATE ../components/bt1058/src/bt_speaker_lines.cpp)
+add_executable(bt_speaker_line_tests bt1058/bt_speaker_line_tests.cpp)
+target_link_libraries(bt_speaker_line_tests PRIVATE bt1058 GTest::gtest_main)
+add_test(NAME bt_speaker_line_tests COMMAND bt_speaker_line_tests)

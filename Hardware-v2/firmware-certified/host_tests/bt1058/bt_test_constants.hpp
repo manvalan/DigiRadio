@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C178-93DB-8635-9D57
+// uses-cert: stamp-file GOLD BD63-2F69-BDD5-FFFA
 /// @file
 /// Values the BT1058 tests use.
 #pragma once
@@ -38,5 +38,15 @@ constexpr std::uint32_t kManySteps = 2000;
 
 /// Bytes of noise larger than what one tick may read.
 constexpr std::size_t kFloodBytes = 700;
+
+}  // namespace bt1058_test
+
+namespace bt1058_test {
+
+/// Signal of the first speaker of the measured search, in dBm.
+constexpr int kEdifierRssi = -57;
+
+/// Length of a +SCAN line with the longest name of Bluetooth.
+constexpr std::size_t kLongScanLine = 300;
 
 }  // namespace bt1058_test
