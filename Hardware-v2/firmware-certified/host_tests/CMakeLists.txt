@@ -1304,7 +1304,7 @@ add_library(storage_core
   ../components/storage_core/src/fs_mount.cpp)
 target_include_directories(storage_core PUBLIC
   ../components/storage_core/include)
-target_link_libraries(storage_core PUBLIC platform_core)
+target_link_libraries(storage_core PUBLIC platform_core core)
 
 add_executable(jedec_id_tests storage_core/jedec_id_tests.cpp)
 target_link_libraries(jedec_id_tests PRIVATE storage_core GTest::gtest_main)

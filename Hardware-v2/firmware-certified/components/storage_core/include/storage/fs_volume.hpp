@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0189-37A5-ED4B-0089
+// uses-cert: stamp-file GOLD 176F-0F19-3B3A-56F2
 /// @file
 /// Seam to the board filesystem: where it can live and what can be done
 /// with it. The shell over the real filesystem implements it.
@@ -21,7 +21,7 @@ enum class FsTarget : std::uint8_t {
 };
 
 /// Filesystem volume on one of the targets.
-// uses-cert: stamp GOLD 7406-8618-3D35-136A
+// uses-cert: stamp GOLD 2F40-AB98-07EC-8490
 class IFsVolume {
 public:
     /// Implementations are released through this interface.
@@ -31,8 +31,10 @@ public:
     /// mount fails.
     [[nodiscard]] virtual platform::PlatformStatus mount(FsTarget target) = 0;
 
-    /// Erases the target and writes an empty filesystem. It leaves the
-    /// target unmounted, also when it was mounted or when it fails.
+    /// Writes an empty filesystem on the target; every file is lost. How
+    /// much of the flash it erases is the business of the filesystem, one
+    /// block at a time and yielding between blocks. It leaves the target
+    /// unmounted, also when it was mounted or when it fails.
     [[nodiscard]] virtual platform::PlatformStatus format(
         FsTarget target) = 0;
 };

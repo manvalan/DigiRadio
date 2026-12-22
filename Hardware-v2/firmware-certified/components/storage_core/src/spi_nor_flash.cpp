@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C89E-0A18-C51D-92B6
+// uses-cert: stamp-file GOLD 5CCA-B554-480C-C2EA
 /// @file
 /// SPI NOR flash driver: identity gate, commands and cooperative wait.
 #include "storage/spi_nor_flash.hpp"
@@ -148,13 +148,14 @@ platform::PlatformStatus SpiNorFlash::eraseSector(std::uint32_t address)
                      .repeats = kSectorBytes / kPageBytes});
 }
 
-// uses-cert: stamp GOLD CE50-0572-2D96-9C14
+// uses-cert: stamp GOLD 28EA-8F9F-2929-4BC7
 bool SpiNorFlash::holds(std::uint32_t address, std::size_t length) const
 {
     if (!part_) {
         return false;
     }
-    const std::uint32_t size = capacityBytes(*part_).value_or(0);
+    const auto size = static_cast<std::uint32_t>(
+        capacityBytes(*part_).value_or(core::Size<core::bytes>{0}).value());
     return address <= size && length <= size - address;
 }
 
