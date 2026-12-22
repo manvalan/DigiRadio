@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 202E-3986-1780-98B8
+// uses-cert: stamp-file GOLD 84EC-A1F3-27A9-D538
 /// @file
 /// Timing and policy values of the boot path.
 #pragma once
@@ -40,21 +40,20 @@ constexpr core::GpioNumber kBootButtonGpio = core::GpioNumber::fixed(61);
 /// Abnormal resets in a row that send the device to the safe image.
 constexpr std::uint8_t kMaxAbnormalResets = 3;
 
-/// Stability window approved by the Architect: ten minutes (600 s). Shorter
-/// windows confirm an image before it has proved itself under load.
-constexpr core::Delay<core::ms> kApprovedStabilityWindow{600000};
+/// Uptime without a reset after which the boot counts as stable and the
+/// abnormal resets counted before it are forgotten, confirmed or not.
+constexpr core::Delay<core::s> kGuardStableUptime{600};
 
-/// Uptime after which a boot counts as stable and may be confirmed.
-constexpr core::Delay<core::ms> kStabilityWindow = kApprovedStabilityWindow;
+/// Continuous time with the analog domain on, in the current boot, before the
+/// running image may be confirmed: one hour (Michele, 22/12).
+constexpr core::Delay<core::s> kConfirmAnalogWindow{3600};
 
-/// Lowest stability window the product accepts; the approved value.
-constexpr core::Delay<core::ms> kMinimumStabilityWindow =
-    kApprovedStabilityWindow;
+static_assert(kConfirmAnalogWindow >= core::Delay<core::s>{3600},
+              "the confirm window must be one hour with analog on");
 
-static_assert(kStabilityWindow >= kMinimumStabilityWindow,
-              "the stability window must not drop below the approved value");
-static_assert(kMinimumStabilityWindow >= core::Delay<core::ms>{600000},
-              "the minimum stability window must be ten minutes");
+/// Uptime after which a safe image that is still missing fails its check:
+/// ten minutes, the time the safe image may take to be placed on the flash.
+constexpr core::Delay<core::ms> kSafeSlotGrace{600000};
 
 /// Period of the task that asks the boot policy whether to confirm the image.
 constexpr core::Delay<core::ms> kConfirmPoll{1000};

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 724A-4D4B-4B86-505C
+// uses-cert: stamp-file GOLD D2C8-37A3-86DE-3C79
 /// @file
 /// Fakes of one whole board and the fixture that wires the application over
 /// them, shared by the host tests of the start order.
@@ -18,6 +18,7 @@
 #include "fakes.hpp"
 #include "fakes_io.hpp"
 #include "self_test_fixtures.hpp"
+#include "test_constants.hpp"
 
 /// Index of the first OTA slot.
 inline constexpr std::uint8_t kFirstSlot = 0;
@@ -96,18 +97,19 @@ public:
 };
 
 /// Every fake of one board, with the application built over them.
-// uses-cert: stamp GOLD 3E23-82A6-0514-03C5
+// uses-cert: stamp GOLD 1DF9-296E-A9F9-3470
 class ApplicationTest : public ::testing::Test {
 protected:
     /// Board whose recovery button reads the given level.
-    // uses-cert: stamp GOLD 1FAB-9E7D-235B-28A8
+    // uses-cert: stamp GOLD 0BFD-2420-EBE0-7DB4
     explicit ApplicationTest(
         boot::ButtonLevel level = boot::ButtonLevel::Released)
         : recovery_(log_, level)
     {
         fakes::arrangeProductionRunningBesideSafe(recovery_.slots);
-        health_.setReport(healthAt(boot::kStabilityWindow));
+        health_.setReport(healthAt(boot_test::kOneHourMs));
         selfTest_.setReport(fixtures::passedReport());
+        conditions_.arrange(test_time::at(core::Delay<core::ms>{0}));
     }
 
     /// Application over the board's fakes.
@@ -118,18 +120,19 @@ protected:
     }
 
     /// Services that wire the fakes of this board.
-    // uses-cert: stamp GOLD BB5D-9975-9446-3B13
+    // uses-cert: stamp GOLD 0246-1F36-FFCF-6218
     boot::Services services()
     {
-        return boot::Services{guard_, recovery_.services(),
-                              network_.services(), health_, selfTest_};
+        return boot::Services{guarding_.guard, recovery_.services(),
+                              network_.services(), health_, selfTest_,
+                              conditions_.conditions()};
     }
 
     fakes::CallLog log_;
-    fakes::FakeResetHistory history_{log_};
-    boot::BootLoopGuard guard_{history_, boot::kMaxAbnormalResets};
+    fakes::FakeGuarding guarding_{log_};
     RecoveryFakes recovery_;
     NetworkFakes network_{log_};
     fakes::FakeHealthSource health_;
     fakes::FakeSelfTestSource selfTest_;
+    fakes::FakeConfirmation conditions_;
 };

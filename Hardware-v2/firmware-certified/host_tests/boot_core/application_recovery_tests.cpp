@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D3B8-9507-4764-3B28
+// uses-cert: stamp-file GOLD FF1A-F42C-7922-599B
 /// @file
 /// Host tests of the start order around the recovery: how long the button is
 /// followed after the window.
@@ -82,11 +82,11 @@ private:
 };
 
 /// A board whose BOOT button plays one press over the recovery window.
-// uses-cert: stamp GOLD E019-EC5C-D0CC-904C
+// uses-cert: stamp GOLD 84B9-ED64-1AB3-5C5C
 class TimedPressTest : public ApplicationTest {
 protected:
     /// Runs the start order with the button following the press.
-    // uses-cert: stamp GOLD 69B5-883A-D647-B17D
+    // uses-cert: stamp GOLD C37C-6212-03B3-6278
     [[nodiscard]] std::expected<boot::StartOutcome, boot::BootError> startWith(
         Press press)
     {
@@ -94,7 +94,7 @@ protected:
         boot::Services wired = services();
         boot::Application app(boot::Services{
             wired.guard, recoveryWith(button), wired.network, wired.health,
-            wired.selfTest});
+            wired.selfTest, wired.conditions});
         return app.startOrder();
     }
 
@@ -174,7 +174,7 @@ TEST(RecoverySamplingLimit, IsTheWindowPlusTheHold)
 }
 
 /// Which step of the return to the safe image fails.
-// uses-cert: stamp GOLD 47AF-E49C-BAC1-CEFA
+// uses-cert: stamp GOLD 4DFA-31F7-59BC-E8F1
 class FailedSafeReturnTest : public TimedPressTest {
 protected:
     /// Makes the safe slot unreadable.
@@ -186,11 +186,11 @@ protected:
     void failSelect() { recovery_.control.failSelect(); }
 
     /// Makes this boot the one at which the guard asks for the safe image.
-    // uses-cert: stamp GOLD C772-8385-B9F1-37B3
+    // uses-cert: stamp GOLD DB48-CB11-273D-0183
     void makeGuardAskSafe()
     {
-        history_.setLastReset(boot::ResetKind::Panic);
-        history_.setAbnormalCount(boot::kMaxAbnormalResets - 1);
+        guarding_.history.setLastReset(boot::ResetKind::Panic);
+        guarding_.history.setAbnormalCount(boot::kMaxAbnormalResets - 1);
     }
 
     /// The boot went on: stack, station and server started, and the failure

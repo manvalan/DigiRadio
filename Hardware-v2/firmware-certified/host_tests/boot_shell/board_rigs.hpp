@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E5BE-AF92-FE8A-5592
+// uses-cert: stamp-file GOLD 2C79-2C1D-918B-66CB
 /// @file
 /// Groups of fakes and real boot-shell classes that the host tests of the
 /// board wire together. Each group keeps its members in dependency order.
@@ -25,7 +25,7 @@
 namespace boot_shell_test {
 
 /// The fake endpoints behind the routes that are not the upload.
-// uses-cert: stamp GOLD E447-449A-9F5C-14AC
+// uses-cert: stamp GOLD B8D1-0E2C-192F-4996
 struct RouteFakes {
     /// Answers the health route.
     FakeEndpoint health;
@@ -33,11 +33,13 @@ struct RouteFakes {
     FakeEndpoint recovery;
     /// Answers the maintenance route.
     FakeEndpoint maintenance;
+    /// Answers the consent route.
+    FakeEndpoint consent;
 };
 
 /// Server side of the board: the HTTP server with its three routes, over the
 /// OTA seam and the slot table of the fixture.
-// uses-cert: stamp GOLD DA9C-1713-3A23-E7E5
+// uses-cert: stamp GOLD FB67-D6A2-C10A-6A1E
 class ServerRig {
 public:
     /// Builds the upload path over the given OTA seam and slot table.
@@ -124,7 +126,7 @@ struct NetworkRig {
 
 /// Application over the rigs: the services of the boot path, with fake
 /// button, delay, credentials, station and listener on the shared log.
-// uses-cert: stamp GOLD D90B-C4F8-8383-9415
+// uses-cert: stamp GOLD 4D39-EE4C-60B4-9737
 class AppRig {
 public:
     /// Builds the application over the wiring it is given.
@@ -132,6 +134,8 @@ public:
 
     /// Fake health source the application reads.
     fakes::FakeHealthSource health;
+    /// Analog view on since the start and consent given, at construction.
+    fakes::FakeConfirmation conditions;
     /// Fake BOOT button, released.
     fakes::FakeButton button;
     /// Fake delay of the recovery window.

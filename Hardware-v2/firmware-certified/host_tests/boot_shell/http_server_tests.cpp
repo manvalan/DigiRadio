@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A1F7-89D3-E0D7-5387
+// uses-cert: stamp-file GOLD 7BF8-8EF8-465B-6D19
 /// @file
 /// Tests of HttpServer on the fake HTTP seam: the three routes, the listening
 /// state, and the served-request rule behind isResponding().
@@ -31,7 +31,7 @@ using boot_shell_test::FakeHttpExchange;
 
 /// Fixture: the server over the fake HTTP seam, with the OTA endpoint built
 /// on the real slot table and sink over the fake OTA flash.
-// uses-cert: stamp GOLD FF55-A316-CB2F-C026
+// uses-cert: stamp GOLD D185-25A1-5385-9BC0
 class HttpServerFixture : public boot_shell_test::OtaFixture {
 protected:
     /// Starts the server and expects success.
@@ -49,12 +49,12 @@ protected:
     boot_shell::HttpServer server_{
         http_, boot_shell::ServerEndpoints{
             routes_.health, routes_.recovery, upload_, routes_.maintenance,
-            boot_shell_test::kMaintenancePath}};
+            boot_shell_test::kMaintenancePath, routes_.consent}};
 };
 
 }  // namespace
 
-// uses-cert: stamp GOLD 3D0A-7B5B-39BD-7E34
+// uses-cert: stamp GOLD F697-2AD2-FB7E-8C1F
 TEST_F(HttpServerFixture, StartRegistersTheThreeBootRoutes)
 {
     startServer();
@@ -72,6 +72,10 @@ TEST_F(HttpServerFixture, StartRegistersTheThreeBootRoutes)
         http_.state.routes[boot_shell_test::kMaintenanceRouteIndex];
     EXPECT_EQ(extra.path, boot_shell_test::kMaintenancePath);
     EXPECT_EQ(extra.method, HttpMethod::Post);
+    const auto& consent =
+        http_.state.routes[boot_shell_test::kConsentRouteIndex];
+    EXPECT_EQ(consent.path, boot::kConfirmConsentPath);
+    EXPECT_EQ(consent.method, HttpMethod::Post);
 }
 
 /// The maintenance route answers with the status of its endpoint.

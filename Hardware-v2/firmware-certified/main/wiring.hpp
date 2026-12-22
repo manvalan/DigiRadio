@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F259-07E9-44D5-9B9C
+// uses-cert: stamp-file GOLD DDDF-306E-81CA-D80B
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -25,6 +25,10 @@
 #include "boot/credential_presence.hpp"
 #include "boot/fallback_credential_source.hpp"
 #include "boot/boot_loop_guard.hpp"
+#include "boot/analog_view.hpp"
+#include "boot/confirm_progress.hpp"
+#include "boot/confirm_section.hpp"
+#include "boot/consent_endpoint.hpp"
 #include "boot/bt_health_section.hpp"
 #include "boot/bt_status.hpp"
 #include "boot/health_endpoint.hpp"
@@ -65,6 +69,7 @@
 #include "boot_shell/idf_wifi_api.hpp"
 #include "boot_shell/network_stack.hpp"
 #include "boot_shell/nvs_blob_store.hpp"
+#include "boot_shell/nvs_confirm_consent.hpp"
 #include "boot_shell/nvs_namespaces.hpp"
 #include "boot_shell/nvs_reset_history.hpp"
 #include "boot_shell/nvs_wifi_prod_store.hpp"
@@ -286,9 +291,43 @@ struct Bluetooth {
     boot::BtHealthSection section{status};
 };
 
+/// State of the running image and the progress of its confirmation, which
+/// the confirm cycle and the consent route share.
+// uses-cert: stamp GOLD B339-3EC3-3575-01AC
+struct ConsentGate {
+    /// Read-only state of the running image.
+    boot_shell::IdfBootStateQuery image;
+    /// Readiness published by the confirm task.
+    boot::ConfirmProgress progress{image};
+};
+
+/// What the confirmation of the image waits for, and how it is shown and
+/// given: the analog-on window, the consent, its route and its health member.
+// uses-cert: stamp GOLD A74D-8A4C-CE99-9EEC
+struct Confirmation {
+    /// Builds the confirmation over the storage seams and the board clock.
+    Confirmation(StorageSeams& storage, const core::IMonotonicClock& clock);
+
+    /// Blobs of the platform namespace, where the consent is kept.
+    boot_shell::NvsBlobStore blobs;
+    /// Consent for the running image.
+    boot_shell::NvsConfirmConsent consent;
+    /// Analog view: the domain is not composed yet, so it is always off and
+    /// nothing is confirmed until the gate's view replaces it.
+    boot::NoAnalogView analog;
+    /// Continuous analog-on time of this boot.
+    boot::AnalogOnWindow window;
+    /// The "confirm" member of the health card.
+    boot::ConfirmSection section;
+    /// Image state and progress of the confirmation.
+    ConsentGate gate;
+    /// Route that gives and takes back the consent.
+    boot::ConsentEndpoint endpoint;
+};
+
 /// HTTP side: the bridge the health route reads through, the three endpoints
 /// and the server that serves them.
-// uses-cert: stamp GOLD 79D0-8F0C-C187-1EC4
+// uses-cert: stamp GOLD 31A6-8357-550B-4317
 struct Web {
     /// Builds the endpoints and the server over the radio seams and the
     /// foundations: persistence, the roaming whose update state wraps the
@@ -305,7 +344,7 @@ struct Web {
     boot::RecoveryEndpoint recoveryEndpoint;
     /// Firmware upload route.
     boot::OtaEndpoint upload;
-    /// HTTP server with the three routes.
+    /// HTTP server with the boot routes.
     boot_shell::HttpServer server;
 };
 
@@ -340,10 +379,11 @@ struct SupervisionParts {
 
 /// Decisions of the boot: the health source, the application, the stop
 /// condition of the loops, the confirm task and the Wi-Fi sampling task.
-// uses-cert: stamp GOLD A931-0D37-A591-01C9
+// uses-cert: stamp GOLD 3403-B7A4-7BDE-7F3E
 struct Supervision {
-    /// Builds the decisions over the parts they are given.
-    explicit Supervision(SupervisionParts parts);
+    /// Builds the decisions over the parts they are given and over what the
+    /// confirmation waits for.
+    Supervision(SupervisionParts parts, Confirmation& confirmation);
 
     /// Read-only state of the running image, which gives the confirmed flag.
     boot_shell::IdfBootStateQuery image;
@@ -372,7 +412,7 @@ struct Seams {
     TimeSeams time;
 };
 
-// uses-cert: stamp GOLD 761F-EB38-453A-629C
+// uses-cert: stamp GOLD 8975-F8EB-463B-E375
 struct Foundations {
     /// Builds the groups every other group stands on, over the seams.
     explicit Foundations(Seams& seams);
@@ -387,6 +427,8 @@ struct Foundations {
     Maintenance maintenance;
     /// Bluetooth module: its status and its health section.
     Bluetooth bluetooth;
+    /// What the confirmation of the image waits for.
+    Confirmation confirmation;
 };
 
 // uses-cert: stamp GOLD 992D-3D4B-EF15-54F4
@@ -426,7 +468,7 @@ struct BleSide {
 
 /// The whole board, built in dependency order. It lives in the frame of the
 /// entry point, which parks instead of returning.
-// uses-cert: stamp GOLD 2CE1-1CFC-1157-7C63
+// uses-cert: stamp GOLD E230-E839-9984-DD1D
 struct Board {
     /// Builds every group over the seams it holds.
     Board();

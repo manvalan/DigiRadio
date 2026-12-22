@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3EEC-0369-1B68-FFBF
+// uses-cert: stamp-file GOLD E9CE-A0F4-9E50-8590
 /// @file
 /// In-memory fakes of the sinks, readers, controls and sources of the boot
 /// path, shared by the host tests.
@@ -12,10 +12,15 @@
 #include <string>
 #include <vector>
 
+#include "boot/analog_view.hpp"
 #include "boot/byte_size.hpp"
+#include "boot/confirm_cycle.hpp"
+#include "boot/confirm_consent.hpp"
+#include "boot/confirm_progress.hpp"
 #include "boot/network_stack.hpp"
 #include "boot/body_reader.hpp"
 #include "boot/boot_control.hpp"
+#include "boot/boot_loop_guard.hpp"
 #include "boot/boot_error.hpp"
 #include "boot/health_report.hpp"
 #include "boot/health_source.hpp"
@@ -26,6 +31,8 @@
 #include "boot/wifi.hpp"
 #include "boot/wifi_credential_source.hpp"
 #include "boot/wifi_credentials.hpp"
+#include "fake_boot_state_query.hpp"
+#include "fake_confirmation.hpp"
 #include "fakes.hpp"
 
 namespace fakes {
