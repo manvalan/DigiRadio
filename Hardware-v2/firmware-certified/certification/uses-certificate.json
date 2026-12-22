@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 1203
+      "gold": 1211
     },
     "class": {
-      "gold": 1186
+      "gold": 1193
     },
     "function": {
-      "gold": 5109
+      "gold": 5125
     }
   },
   "failures": {},
@@ -97663,6 +97663,110 @@
     },
     {
       "kind": "module",
+      "name": "components/services_compose/include/compose/playback_write_job.hpp",
+      "path": "components/services_compose/include/compose/playback_write_job.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        26
+      ],
+      "sha256": "581c08cbd38710acb1060d9ec1b7392067003e6beb80109525446b38ea46319a",
+      "metrics": {
+        "length_lines": 26,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "6246-ACB0-BE29-33A9",
+      "children": [
+        {
+          "kind": "class",
+          "name": "compose::PlaybackWriteJob",
+          "path": "components/services_compose/include/compose/playback_write_job.hpp",
+          "language": "cpp",
+          "lines": [
+            13,
+            24
+          ],
+          "sha256": "88d850ea54b67e3fb17231bb5519f7fdf27484547ebae9037cf253bd24fdc384",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 2,
+            "length_lines": 12,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 2
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7ED7-38B4-FB8E-BE43",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/services_compose/include/compose/resume_job.hpp",
+      "path": "components/services_compose/include/compose/resume_job.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        32
+      ],
+      "sha256": "e93df06da8425daa96d5675f7b02fb69041b056afbea2e784eda54b53b866493",
+      "metrics": {
+        "length_lines": 32,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "6878-C4C2-2A21-4710",
+      "children": [
+        {
+          "kind": "class",
+          "name": "compose::ResumeJob",
+          "path": "components/services_compose/include/compose/resume_job.hpp",
+          "language": "cpp",
+          "lines": [
+            16,
+            30
+          ],
+          "sha256": "4476fea0f396669a06b45dd0a7d50ffb5e7d9b6db6324a9a250299b2ce5dbc38",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 3,
+            "length_lines": 15,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 3
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F1BD-A8B2-D966-5F33",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/services_compose/include/compose/selector_resume.hpp",
       "path": "components/services_compose/include/compose/selector_resume.hpp",
       "language": "cpp",
@@ -97819,6 +97923,58 @@
     },
     {
       "kind": "module",
+      "name": "components/services_compose/include/compose/source_sync_job.hpp",
+      "path": "components/services_compose/include/compose/source_sync_job.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        37
+      ],
+      "sha256": "a41a5d87081d00ec690d7781c059da6119f6dae5d660d48eaee4bb4c7e32cc52",
+      "metrics": {
+        "length_lines": 37,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "4606-FC6D-048F-D115",
+      "children": [
+        {
+          "kind": "class",
+          "name": "compose::SourceSyncJob",
+          "path": "components/services_compose/include/compose/source_sync_job.hpp",
+          "language": "cpp",
+          "lines": [
+            19,
+            35
+          ],
+          "sha256": "a089fe6d0fdee54a7ec8ac9d18bec86e5f91cb6be5f29c1073121a55cc132447",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 3,
+            "length_lines": 17,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 6
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D0A0-1DBB-F850-C925",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/services_compose/include/compose/standby_ledger.hpp",
       "path": "components/services_compose/include/compose/standby_ledger.hpp",
       "language": "cpp",
@@ -97917,6 +98073,67 @@
           "level": "gold",
           "certified": true,
           "stamp": "32B4-CD48-A924-2FFE",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/services_compose/include/compose/wrapped_millis.hpp",
+      "path": "components/services_compose/include/compose/wrapped_millis.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        19
+      ],
+      "sha256": "00f64e06c4950fc9f813f4577ab5539136643e0e3fc1ea0958dfedd994cc1ffd",
+      "metrics": {
+        "length_lines": 19,
+        "max_line_width": 73,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "7E69-5AA2-3709-7C53",
+      "children": [
+        {
+          "kind": "function",
+          "name": "compose::wrappedMillis",
+          "path": "components/services_compose/include/compose/wrapped_millis.hpp",
+          "language": "cpp",
+          "lines": [
+            13,
+            17
+          ],
+          "sha256": "9212adfa2f4aa3bb23076faf79966305fa84aa9ad370c5f77bc2651479f80d6d",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 5,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": true,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1A07-2E03-82D9-D051",
           "children": []
         }
       ]
@@ -98184,6 +98401,275 @@
               "level": "gold",
               "certified": true,
               "stamp": "AC1E-B35B-1233-1DAE",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/services_compose/src/playback_write_job.cpp",
+      "path": "components/services_compose/src/playback_write_job.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        20
+      ],
+      "sha256": "18ea4f2bd2e056e4609115488fa485ca383142ebc7f4a654cc2d82ff86e994f4",
+      "metrics": {
+        "length_lines": 20,
+        "max_line_width": 72,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "C02B-C891-FD1D-A7D9",
+      "children": [
+        {
+          "kind": "class",
+          "name": "compose::PlaybackWriteJob",
+          "path": "components/services_compose/src/playback_write_job.cpp",
+          "language": "cpp",
+          "lines": [
+            8,
+            18
+          ],
+          "sha256": "ca661ef7c8ea36298b689689a98da05dd5e8b8ed8fe3048c49047aec83f93c6c",
+          "metrics": {
+            "length_lines": 11
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "30CF-70F8-DF2A-D551",
+          "children": [
+            {
+              "kind": "function",
+              "name": "compose::PlaybackWriteJob::PlaybackWriteJob",
+              "path": "components/services_compose/src/playback_write_job.cpp",
+              "language": "cpp",
+              "lines": [
+                8,
+                12
+              ],
+              "sha256": "5e45a1189496e5cfdced34a54a4e5a7bb339d401695767f485d707e630efa0b1",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 53,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "E22C-8991-3E42-56CF",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "compose::PlaybackWriteJob::tick",
+              "path": "components/services_compose/src/playback_write_job.cpp",
+              "language": "cpp",
+              "lines": [
+                14,
+                18
+              ],
+              "sha256": "ab82d247500a775b46675c96c9bce7b3803d5c2076ac99bc38b6d25bb34debe7",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 72,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "AC54-0DDD-6136-0B62",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/services_compose/src/resume_job.cpp",
+      "path": "components/services_compose/src/resume_job.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        21
+      ],
+      "sha256": "f4a8710f5187c425424a07776a4a5344ca880773863e7d6392baeeba56cbd128",
+      "metrics": {
+        "length_lines": 21,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "5D42-95CB-BA2C-44C0",
+      "children": [
+        {
+          "kind": "class",
+          "name": "compose::ResumeJob",
+          "path": "components/services_compose/src/resume_job.cpp",
+          "language": "cpp",
+          "lines": [
+            8,
+            19
+          ],
+          "sha256": "a807b9e3e04fc486f91203ca3d4d578b1de01f97f2a6e55c0d6b3f0e35aabc1e",
+          "metrics": {
+            "length_lines": 12
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "285D-EFB8-A2B7-3A02",
+          "children": [
+            {
+              "kind": "function",
+              "name": "compose::ResumeJob::ResumeJob",
+              "path": "components/services_compose/src/resume_job.cpp",
+              "language": "cpp",
+              "lines": [
+                8,
+                10
+              ],
+              "sha256": "dab4e5308de46b8eb824dc5c0c71313006621f74fdac1195aa90f5ce84f01d63",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 3,
+                "max_line_width": 76,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D928-B210-EAEC-7F21",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "compose::ResumeJob::tick",
+              "path": "components/services_compose/src/resume_job.cpp",
+              "language": "cpp",
+              "lines": [
+                12,
+                17
+              ],
+              "sha256": "62a3d64e1256f1eb62196fba23ab69cbe26c7c85652b8d4bf16ae7264c75268b",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 6,
+                "max_line_width": 67,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "40CF-012C-231D-A233",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "compose::ResumeJob::stage",
+              "path": "components/services_compose/src/resume_job.cpp",
+              "language": "cpp",
+              "lines": [
+                19,
+                19
+              ],
+              "sha256": "609f989144471363d5a6cd85e33b072023f7be6a92f9997805c3bc71aa145898",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 60,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "91D8-22A9-0705-6ADC",
               "children": []
             }
           ]
@@ -98593,6 +99079,158 @@
               "level": "gold",
               "certified": true,
               "stamp": "B984-91C5-DC6F-5B34",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/services_compose/src/source_sync_job.cpp",
+      "path": "components/services_compose/src/source_sync_job.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        27
+      ],
+      "sha256": "d721e666500d778a9723cb225cc28bab81d331963a3bcc7574dd0b2fb4930dc1",
+      "metrics": {
+        "length_lines": 27,
+        "max_line_width": 71,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "3490-5EAC-4BE8-FB97",
+      "children": [
+        {
+          "kind": "class",
+          "name": "compose::SourceSyncJob",
+          "path": "components/services_compose/src/source_sync_job.cpp",
+          "language": "cpp",
+          "lines": [
+            8,
+            25
+          ],
+          "sha256": "2ebc3c3977d1af3f33ca359e07e41c86b66a82ace70011d08d6196f51eccde60",
+          "metrics": {
+            "length_lines": 18
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4AF0-FC26-0C5B-4AC4",
+          "children": [
+            {
+              "kind": "function",
+              "name": "compose::SourceSyncJob::SourceSyncJob",
+              "path": "components/services_compose/src/source_sync_job.cpp",
+              "language": "cpp",
+              "lines": [
+                8,
+                12
+              ],
+              "sha256": "03710d7dd4f15c77f9752fbd978cc363bdb3e1c7b1da2beb2c52b6f3607cddcc",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 5,
+                "max_line_width": 71,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "E3EF-FFFE-972E-EEAB",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "compose::SourceSyncJob::tick",
+              "path": "components/services_compose/src/source_sync_job.cpp",
+              "language": "cpp",
+              "lines": [
+                14,
+                23
+              ],
+              "sha256": "0c94ec2a3359ed68b4fc2ac3dcfcd4534189069a9688c5a94a1c56630eb83cba",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 1,
+                "length_lines": 10,
+                "max_line_width": 70,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "208C-BC25-376E-5097",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "compose::SourceSyncJob::route",
+              "path": "components/services_compose/src/source_sync_job.cpp",
+              "language": "cpp",
+              "lines": [
+                25,
+                25
+              ],
+              "sha256": "3440227b1702139fa7bd1d61d0466270d76c61e9107d28860c7e6ea1f254f797",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 66,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "27C6-2382-577D-DC41",
               "children": []
             }
           ]
@@ -228028,6 +228666,304 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/services_compose/services_jobs_tests.cpp",
+      "path": "host_tests/services_compose/services_jobs_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        137
+      ],
+      "sha256": "4fc3c0d7c65f56298ea9e85bc8cc8a7246be7c3824640700b952af2bc179be3a",
+      "metrics": {
+        "length_lines": 137,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "FC42-F4D4-A5F7-5D76",
+      "children": [
+        {
+          "kind": "class",
+          "name": "JobsFixture",
+          "path": "host_tests/services_compose/services_jobs_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            28,
+            41
+          ],
+          "sha256": "390f845518d375f21a02f54726730f1f99d91e1a4357091d01c16df286a7e3ad",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 1,
+            "length_lines": 14,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D1B5-603D-7BB4-4C4D",
+          "children": [
+            {
+              "kind": "function",
+              "name": "JobsFixture::round",
+              "path": "host_tests/services_compose/services_jobs_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                31,
+                35
+              ],
+              "sha256": "54b73d33e8e9be69eddcacdde451009a2b0c22916dcba3c0f2c836c32476ce49",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 43,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "F040-6ACC-D9CB-75E0",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(JobsFixture,WritesTheChoiceWhenItIsDue)",
+          "path": "host_tests/services_compose/services_jobs_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            46,
+            58
+          ],
+          "sha256": "bd3684b20eb13907733c295ea6779d3eb6435765174f4d681a85e2342f4a5948",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4448-F74A-A150-41B0",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(JobsFixture,SupplyOffLeavesEveryPortAlone)",
+          "path": "host_tests/services_compose/services_jobs_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            61,
+            69
+          ],
+          "sha256": "72d7d9495b6fda1dac91fdf18bbcce744f49a680394b446d1ed515e906ef1cd5",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C2CA-9C45-8767-C7F8",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(JobsFixture,SupplyOnRestoresTheRememberedSourceAndStation)",
+          "path": "host_tests/services_compose/services_jobs_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            72,
+            86
+          ],
+          "sha256": "893003eee897720d93692526424de40bc6de5c78b24c253ed765c4b61d8dd8ba",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 15,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "AD57-191B-84C6-9D21",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(JobsFixture,NoSyncBeforeTheRestoreChoseTheSource)",
+          "path": "host_tests/services_compose/services_jobs_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            89,
+            101
+          ],
+          "sha256": "8af7e3af07d41ad80fa903d1c44241f7ecc6a5e1dd2d498395c64c409a621c5b",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "ABA5-86A3-9373-9B9B",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(JobsFixture,FailedSyncIsReportedAndRetried)",
+          "path": "host_tests/services_compose/services_jobs_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            104,
+            118
+          ],
+          "sha256": "1094275a3184738353a294ddea5e319104f705e79835649e0759c90349b9bba1",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 15,
+            "max_line_width": 59,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "117C-8318-CDC2-DB3B",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(JobsFixture,StageAndRouteAreReadFromAnotherTask)",
+          "path": "host_tests/services_compose/services_jobs_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            121,
+            137
+          ],
+          "sha256": "c84179b2a5fde09bff7e77f2dcd9da81b736ff5e8c989628bdcbe574d0df7222",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 17,
+            "max_line_width": 56,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8D9C-53F9-EC9A-48A2",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/services_compose/station_load_watch_tests.cpp",
       "path": "host_tests/services_compose/station_load_watch_tests.cpp",
       "language": "cpp",
@@ -240361,5 +241297,5 @@
       ]
     }
   ],
-  "certificate_id": "E890-41B9-ABB6-16E3"
+  "certificate_id": "DB95-125C-4333-2D85"
 }
