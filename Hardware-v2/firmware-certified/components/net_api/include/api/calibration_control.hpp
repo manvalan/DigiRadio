@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0363-BF2F-1240-9B0F
+// uses-cert: stamp-file GOLD BB51-3D0E-0720-849E
 /// @file
 /// Port through which the HTTP layer calibrates the crystal.
 #pragma once
@@ -34,11 +34,13 @@ enum class CalibrationFailure : std::uint8_t {
     Timeout,
     /// The radio could not serve the request.
     Unavailable,
+    /// 409 not_measured: the values are not those of the last measure.
+    NotMeasured,
 };
 
 /// The calibration commands. Both are explicit and answer synchronously:
 /// measure within 30 s, apply within 10 s. A GET never calibrates.
-// uses-cert: stamp GOLD 2801-3BAB-A3EF-8DC6
+// uses-cert: stamp GOLD 8E8B-097D-ACB9-D522
 class IRadioCalibration {
 public:
     /// Lets the concrete port release its resources.
@@ -49,7 +51,8 @@ public:
                                         CalibrationFailure>
     measureCrystal(const CrystalMeasureRequest& request) = 0;
 
-    /// Boots with the values and stores them.
+    /// Boots with the values and stores them, only when they are those the
+    /// last measure proposed.
     [[nodiscard]] virtual std::expected<CrystalAppliedView,
                                         CalibrationFailure>
     applyCrystal(const CrystalChange& change) = 0;

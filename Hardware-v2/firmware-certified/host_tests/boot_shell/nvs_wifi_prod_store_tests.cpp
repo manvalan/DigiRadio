@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F660-C860-79C3-0C24
+// uses-cert: stamp-file GOLD 67CD-5293-CE87-C589
 /// @file
 /// Host tests of the production Wi-Fi credentials store over the fake NVS:
 /// they live in the production namespace only, a corrupt record is an error
@@ -10,6 +10,7 @@
 
 #include <gtest/gtest.h>
 
+#include "boot/wifi_constants.hpp"
 #include "boot/wifi_credential_record.hpp"
 #include "boot_shell/esp_constants.hpp"
 #include "boot_shell/nvs_blob_store.hpp"
@@ -24,6 +25,10 @@ namespace {
 constexpr char kSsid[] = "test-ssid";
 constexpr char kPassphrase[] = "fake-pass-for-tests";
 constexpr char kOtherSsid[] = "other-ssid";
+/// Ten bytes, one of them outside ASCII (0xE8).
+constexpr char kEightBitPassphrase[] =
+    "pass\xE8"
+    "word!";
 
 /// Name the fake stores the record under.
 // uses-cert: stamp GOLD C858-705C-C0A9-DB4A
@@ -74,6 +79,38 @@ TEST_F(WifiProdFixture, SavedCredentialsReadBack)
     EXPECT_EQ(read->ssid(), kSsid);
     EXPECT_EQ(read->password().reveal(), kPassphrase);
     EXPECT_EQ(nvs_.state.blobs.values.count(recordKey()), 1U);
+}
+
+/// A passphrase may hold any byte: it is accepted, saved and read back whole.
+// uses-cert: stamp GOLD 178A-6018-43F3-AC1B
+TEST_F(WifiProdFixture, APassphraseWithAByteOutsideAsciiReadsBackWhole)
+{
+    const auto made =
+        boot::WifiCredentials::create(kSsid, kEightBitPassphrase);
+    ASSERT_TRUE(made);
+    ASSERT_TRUE(store_.save(*made));
+
+    const auto read = store_.read();
+
+    ASSERT_TRUE(read);
+    EXPECT_EQ(read->password().reveal(), kEightBitPassphrase);
+}
+
+/// The longest record, a full SSID with a hex key, is saved and read back.
+// uses-cert: stamp GOLD A7CA-6E4F-A044-B202
+TEST_F(WifiProdFixture, TheLongestRecordReadsBack)
+{
+    const std::string ssid(boot::kWifiSsidMaxBytes, 's');
+    const std::string key(boot::kWifiPskHexDigits, 'a');
+    const auto made = boot::WifiCredentials::create(ssid, key);
+    ASSERT_TRUE(made);
+    ASSERT_TRUE(store_.save(*made));
+
+    const auto read = store_.read();
+
+    ASSERT_TRUE(read);
+    EXPECT_EQ(read->ssid(), ssid);
+    EXPECT_EQ(read->password().reveal(), key);
 }
 
 /// Only the production namespace is ever opened: the safe one is not.

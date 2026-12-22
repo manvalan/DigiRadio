@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CC75-4019-FFA4-307A
+// uses-cert: stamp-file GOLD A063-AFFE-CCD3-8F7C
 /// @file
 /// The groups a RadioStack is made of.
 
@@ -19,12 +19,13 @@ RadioLines::RadioLines(const RadioBoardSeams& board)
 {
 }
 
-// uses-cert: stamp GOLD BE17-D922-C1A7-1F6F
+// uses-cert: stamp GOLD 9749-C7B4-E422-009F
 RadioPace::RadioPace(const RadioSystemSeams& system)
     : clock(system.timer),
       delay(system.ticks),
       alive(system.monitor, kRadioTaskId, system.uptime),
-      beating(delay, alive)
+      beating(delay, alive),
+      scans{radio::ScanBox{clock}}
 {
 }
 
@@ -43,13 +44,31 @@ RadioChip::RadioChip(const RadioBoardSeams& board, RadioLines& lines,
 {
 }
 
-// uses-cert: stamp GOLD EEC0-2997-4EF8-2307
+// uses-cert: stamp GOLD 31E7-248D-ED2A-FAB8
+RadioProgramme::RadioProgramme(const core::IMonotonicClock& clock)
+    : data(box), job(buffer, data), rdsJob(rdsBox),
+      activities({job, rdsJob}, clock)
+{
+}
+
+// uses-cert: stamp GOLD 43DD-465C-2DDF-0BEF
+RadioScanFront::RadioScanFront(RadioMailbox& mailbox, RadioPace& pace)
+    : call({mailbox, pace.scans.box, pace.clock, pace.delay}), ports(call)
+{
+}
+
+// uses-cert: stamp GOLD 6A13-6F2D-BC84-7FCD
 RadioFront::RadioFront(radio::RadioService& service, RadioPace& pace,
-                       IRadioSignals& signals)
+                       IRadioSignals& signals,
+                       const radio::IAnalogState& analog)
     : mailbox(signals, pace.clock),
-      tuner({mailbox, service, lists, pace.clock}),
-      calibration(mailbox, pace.clock),
-      task({service, mailbox, lists, pace.clock})
+      programme(pace.clock),
+      scan(mailbox, pace),
+      tuner({mailbox, service, lists, pace.clock, programme.box,
+             programme.rdsBox, scan.call}),
+      calibration(mailbox, pace.clock, analog),
+      task({service, mailbox, lists, pace.clock, programme.activities,
+            programme.rdsBox})
 {
 }
 

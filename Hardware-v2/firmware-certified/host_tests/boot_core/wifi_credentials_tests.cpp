@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C327-5098-8B6E-D98B
+// uses-cert: stamp-file GOLD 28D3-B046-D5F0-DF94
 /// @file
 /// Host tests of the validated Wi-Fi credentials and of their secret password.
 
@@ -19,6 +19,10 @@ constexpr char kHomeSsid[] = "test-network-ssid";
 
 /// Passphrase used by the tests that do not check its length.
 constexpr char kHomePassphrase[] = "fake-passphrase-for-tests";
+
+/// A pre-shared key of 64 hex digits, in both cases.
+constexpr char kHexKey[] =
+    "0123456789abcdef0123456789ABCDEF0123456789abcdef0123456789ABCDEF";
 
 /// Text of the given length, made of one repeated character.
 // uses-cert: stamp GOLD 759A-D696-3C5B-DADE
@@ -99,13 +103,37 @@ TEST(WifiCredentials, RejectsPassphraseShorterThanTheMinimum)
 }
 
 /// A passphrase one byte longer than the maximum is refused.
-// uses-cert: stamp GOLD 225D-487F-76AF-A14A
+// uses-cert: stamp GOLD 2A7A-7FEE-0923-4457
 TEST(WifiCredentials, RejectsPassphraseLongerThanTheMaximum)
 {
     const auto made = boot::WifiCredentials::create(
-        kHomeSsid, textOfLength(boot::kWifiPassphraseMaxBytes + 1));
+        kHomeSsid, textOfLength(boot::kWifiPskHexDigits + 1));
     ASSERT_FALSE(made.has_value());
     EXPECT_EQ(made.error(), boot::CredError::PassphraseTooLong);
+}
+
+/// A key of 64 hex digits is accepted and kept whole.
+// uses-cert: stamp GOLD D8EF-927D-F989-C865
+TEST(WifiCredentials, KeepsAHexKeyWhole)
+{
+    const auto made = boot::WifiCredentials::create(kHomeSsid, kHexKey);
+    ASSERT_TRUE(made.has_value());
+    EXPECT_EQ(made->password().reveal().size(), boot::kWifiPskHexDigits);
+    EXPECT_EQ(made->password().reveal(), kHexKey);
+}
+
+/// As long as a key, a text with any other character is refused: the bytes
+/// on either side of each hex range are tried.
+// uses-cert: stamp GOLD C432-928B-E818-E5BB
+TEST(WifiCredentials, RejectsAKeyLongTextThatIsNotHex)
+{
+    for (const char wrong : std::string("/:@G`g ")) {
+        std::string text = kHexKey;
+        text.back() = wrong;
+        const auto made = boot::WifiCredentials::create(kHomeSsid, text);
+        ASSERT_FALSE(made.has_value()) << wrong;
+        EXPECT_EQ(made.error(), boot::CredError::PassphraseNotHex);
+    }
 }
 
 /// The accepted values come back unchanged.

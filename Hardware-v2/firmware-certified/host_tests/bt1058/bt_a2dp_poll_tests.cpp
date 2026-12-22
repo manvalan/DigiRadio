@@ -1,0 +1,136 @@
+// uses-cert: stamp-file GOLD 4A14-2F4D-B69E-DEDF
+/// @file
+/// Tests of the periodic query of the A2DP state of the BT1058.
+#include <gtest/gtest.h>
+
+#include <cstdint>
+#include <string>
+
+#include "bt1058/bt_channel_constants.hpp"
+#include "bt1058/bt_constants.hpp"
+#include "bt_session_rig.hpp"
+
+namespace {
+
+using boot::BtStatus;
+using bt1058_test::at;
+using bt1058::ModuleSignal;
+using bt1058_test::kPing;
+using bt1058_test::kPoll;
+using bt1058_test::kStartMs;
+using bt1058_test::kStepMs;
+using bt1058_test::ModuleModel;
+using bt1058_test::SessionFixture;
+
+// uses-cert: stamp GOLD A8C5-C687-965E-7D95
+TEST_F(SessionFixture, A2dpIsAskedTwoSecondsAfterDoneAndThenEveryTwo)
+{
+    settle();
+    const std::uint32_t period = bt1058::kBtA2dpPollPeriodMs;
+    tickAt(kStartMs + period - 1);
+    EXPECT_EQ(write(), "");
+    tickAt(kStartMs + period);
+    EXPECT_EQ(write(), kPoll);
+    say("OK");
+    tickAt(nowMs_ + bt1058::kBtPingPeriodMs);
+    EXPECT_EQ(write(), kPing);
+    say("OK");
+    tickAt(kStartMs + period + period - 1);
+    EXPECT_EQ(write(), "");
+    tickAt(kStartMs + period + period);
+    EXPECT_EQ(write(), kPoll);
+}
+
+// uses-cert: stamp GOLD E9C1-FB09-5226-0A9F
+TEST_F(SessionFixture, A2dpIsNotAskedBeforeTheSettingsAreDone)
+{
+    ModuleModel model;
+    tickAt(kStartMs);
+    while (status() != BtStatus::Ready) {
+        const std::string line = write();
+        ASSERT_FALSE(line.empty());
+        tickAt(nowMs_ + bt1058::kBtA2dpPollPeriodMs - kStepMs);
+        answer(model, line);
+    }
+    EXPECT_EQ(count(kPoll), 0);
+    tickAt(nowMs_ + bt1058::kBtA2dpPollPeriodMs);
+    EXPECT_EQ(write(), bt1058_test::kPairOff);
+    say("OK");
+    EXPECT_EQ(write(), kPoll);
+}
+
+// uses-cert: stamp GOLD 9D31-C976-A0D2-174A
+TEST_F(SessionFixture, RefusedSettingsAreNeverFollowedByAQuery)
+{
+    tickAt(kStartMs);
+    write();
+    say("ERROR");
+    ModuleModel model;
+    converse(model, bt1058_test::kManySteps);
+    EXPECT_EQ(count(kPoll), 0);
+}
+
+// uses-cert: stamp GOLD 1850-8BED-7C00-6222
+TEST_F(SessionFixture, TheAnswerToTheQueryTellsTheA2dpState)
+{
+    reachPoll();
+    say("+A2DPSTAT=4");
+    say("OK");
+    EXPECT_EQ(session_.features().a2dp(), bt1058::A2dpState::Streaming);
+}
+
+// uses-cert: stamp GOLD 0B4F-0F48-E706-13CA
+TEST_F(SessionFixture, ACodeOutOfRangeLeavesTheA2dpState)
+{
+    reachPoll();
+    say("+A2DPSTAT=3");
+    say("OK");
+    tickAt(nowMs_ + bt1058::kBtA2dpPollPeriodMs);
+    ASSERT_EQ(write(), kPoll);
+    say("+A2DPSTAT=7");
+    say("OK");
+    EXPECT_EQ(session_.features().a2dp(), bt1058::A2dpState::Connected);
+}
+
+// uses-cert: stamp GOLD 6D56-690B-AF1B-2B95
+TEST_F(SessionFixture, NoQueryWhileAnotherCommandIsInFlight)
+{
+    reachPoll();
+    say("OK");
+    tickAt(nowMs_ + bt1058::kBtPingPeriodMs);
+    ASSERT_EQ(write(), kPing);
+    tickAt(nowMs_ + bt1058::kBtPingPeriodMs);
+    EXPECT_FALSE(session_.nextLine(at(nowMs_)).has_value());
+    say("OK");
+    EXPECT_EQ(write(), kPoll);
+}
+
+// uses-cert: stamp GOLD 9414-6714-01A4-4BFB
+TEST_F(SessionFixture, ThePairingGoesBeforeTheQuery)
+{
+    settle();
+    session_.openPairing(at(nowMs_));
+    tickAt(kStartMs + bt1058::kBtA2dpPollPeriodMs);
+    EXPECT_EQ(write(), "AT+PAIR=1\r\n");
+    say("OK");
+    EXPECT_EQ(write(), kPoll);
+}
+
+// uses-cert: stamp GOLD B500-2266-AF6A-B39F
+TEST_F(SessionFixture, AnAnsweredQueryForgetsTheMissedOnes)
+{
+    reachPoll();
+    for (std::uint32_t miss = 1; miss < bt1058::kBtPingMissesForLost;
+         ++miss) {
+        tickAt(nowMs_ + bt1058::kBtCommandTimeoutMs);
+        ASSERT_EQ(write(), kPoll);
+    }
+    say("OK");
+    session_.consumeSignal();
+    tickAt(nowMs_ + bt1058::kBtCommandTimeoutMs);
+    ASSERT_EQ(write(), kPoll);
+    tickAt(nowMs_ + bt1058::kBtCommandTimeoutMs);
+    EXPECT_EQ(session_.moduleSignal(), ModuleSignal::Silent);
+}
+
+}  // namespace

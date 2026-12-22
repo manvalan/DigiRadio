@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DE9B-F35B-2F01-BFA8
+// uses-cert: stamp-file GOLD C829-43E3-9045-1BEF
 /// @file
 /// Cycle that asks the confirm policy about the running image and acts on it.
 #pragma once
@@ -17,12 +17,14 @@
 #include "boot/health_snapshot.hpp"
 #include "boot/health_source.hpp"
 #include "boot/self_test_source.hpp"
+#include "boot/stability_record.hpp"
 #include "core/point.hpp"
 
 namespace boot {
 
-/// The analog evidence and the consent the confirmation waits for.
-// uses-cert: stamp GOLD 5E6B-9FD4-83F6-E045
+/// The analog evidence, the consent and the stable boot the confirmation
+/// waits for.
+// uses-cert: stamp GOLD D099-6003-73CA-7EF5
 struct ConfirmConditions {
     /// Read-only view of the analog domain.
     const IAnalogView& analog;
@@ -32,6 +34,8 @@ struct ConfirmConditions {
     const IConfirmConsent& consent;
     /// Where the cycle publishes whether the consent may be given.
     ConfirmProgress& progress;
+    /// Write that marks the boot as stable.
+    StabilityRecord& stability;
 };
 
 /// Collaborators of the confirm cycle, passed as one object.
@@ -50,7 +54,7 @@ struct ConfirmSources {
 /// Decides once per period whether the running image is confirmed or
 /// rejected. Once it has confirmed or rejected, it does nothing more: a fault
 /// after confirmation is left to the watchdog and to the boot guard.
-// uses-cert: stamp GOLD A735-E161-AE5A-B948
+// uses-cert: stamp GOLD 5E08-E335-E60C-3F0C
 class ConfirmCycle {
 public:
     /// Binds the cycle to its sources and to the analog-on window.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0ED6-5105-1237-0BD7
+// uses-cert: stamp-file GOLD 89DE-9F4E-CCF4-8E01
 /// @file
 /// The consent to confirm the running image, and the port that keeps it.
 #pragma once
@@ -15,7 +15,7 @@ enum class ConfirmConsent : std::uint8_t { Withheld, Granted };
 /// Why the consent could not be changed.
 enum class ConsentError : std::uint8_t { StoreFailed };
 
-/// Consent for the running image only: a new image starts Withheld.
+/// Consent for the running image, for one boot: every boot starts Withheld.
 // uses-cert: stamp GOLD 4C30-3EC8-5CBB-CEE6
 class IConfirmConsent {
 public:

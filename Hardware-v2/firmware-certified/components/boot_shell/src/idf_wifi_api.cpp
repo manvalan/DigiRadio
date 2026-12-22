@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5530-B661-31A4-DA6A
+// uses-cert: stamp-file GOLD 308F-CCCF-1751-510F
 /// @file
 /// ESP-IDF forwarders of the Wi-Fi station seam. Each method is a short run
 /// of ESP-IDF calls; no event handler is registered.
@@ -89,13 +89,13 @@ EspResult<void> IdfWifiApi::setTxPowerQuarterDbm(std::int8_t quarterDbm)
     return statusOf(esp_wifi_set_max_tx_power(quarterDbm));
 }
 
-// uses-cert: stamp GOLD F118-E1F2-1836-3B9F
+// uses-cert: stamp GOLD 0D60-A5BB-C1A2-D78A
 EspResult<void> IdfWifiApi::configure(std::string_view ssid,
                                       std::string_view password)
 {
     wifi_config_t config{};
-    fillWholeField(config.sta.ssid, ssid);
-    fillTerminatedField(config.sta.password, password);
+    fillCredentialFields(config.sta.ssid, config.sta.password, ssid,
+                         password);
     if (!password.empty()) {
         config.sta.threshold.authmode = WIFI_AUTH_WPA2_PSK;
     }

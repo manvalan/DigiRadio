@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C239-F940-128B-F781
+// uses-cert: stamp-file GOLD C11B-6328-539E-C006
 /// @file
 /// Which failure of the tuner port each error of the radio is.
 #pragma once
@@ -27,6 +27,7 @@ constexpr auto kPortFailures = std::to_array<api::PortFailure>({
     api::PortFailure::Unavailable,  // Gpio
     api::PortFailure::AnalogOff,    // AnalogOff
     api::PortFailure::NotFound,     // UnknownService
+    api::PortFailure::Busy,         // Busy
 });
 
 static_assert(kPortFailures.size() ==

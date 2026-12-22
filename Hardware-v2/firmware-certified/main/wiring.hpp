@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7A9E-9A10-C8D7-CF5D
+// uses-cert: stamp-file GOLD 4F27-44ED-40D1-71C4
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -29,6 +29,7 @@
 #include "boot/confirm_progress.hpp"
 #include "boot/confirm_section.hpp"
 #include "boot/consent_endpoint.hpp"
+#include "boot/ram_confirm_consent.hpp"
 #include "boot/bt_health_section.hpp"
 #include "boot/bt_status.hpp"
 #include "boot/health_endpoint.hpp"
@@ -40,6 +41,7 @@
 #include "boot/recovery_endpoint.hpp"
 #include "boot/roaming_service.hpp"
 #include "board_parts.hpp"
+#include "boot/stability_record.hpp"
 #include "boot_shell/board_health_source.hpp"
 #include "boot_shell/clock_adapter.hpp"
 #include "boot_shell/confirm_task.hpp"
@@ -69,7 +71,6 @@
 #include "boot_shell/idf_wifi_api.hpp"
 #include "boot_shell/network_stack.hpp"
 #include "boot_shell/nvs_blob_store.hpp"
-#include "boot_shell/nvs_confirm_consent.hpp"
 #include "boot_shell/nvs_namespaces.hpp"
 #include "boot_shell/nvs_reset_history.hpp"
 #include "boot_shell/nvs_wifi_prod_store.hpp"
@@ -293,36 +294,37 @@ struct Bluetooth {
     boot::BtHealthSection section{status};
 };
 
-/// State of the running image and the progress of its confirmation, which
-/// the confirm cycle and the consent route share.
-// uses-cert: stamp GOLD B339-3EC3-3575-01AC
+/// State of the running image, the progress of its confirmation and the
+/// stable boot write, which the confirm task shares with the consent route
+/// and the health card.
+// uses-cert: stamp GOLD 3AF0-CEF6-9388-823B
 struct ConsentGate {
     /// Read-only state of the running image.
     boot_shell::IdfBootStateQuery image;
     /// Readiness published by the confirm task.
     boot::ConfirmProgress progress{image};
+    /// Write that marks the boot as stable.
+    boot::StabilityRecord stability{};
 };
 
 /// What the confirmation of the image waits for, and how it is shown and
 /// given: the analog-on window, the consent, its route and its health member.
-// uses-cert: stamp GOLD A74D-8A4C-CE99-9EEC
+// uses-cert: stamp GOLD 2212-786F-077F-F38F
 struct Confirmation {
     /// Builds the confirmation over the storage seams and the board clock.
     Confirmation(StorageSeams& storage, const core::IMonotonicClock& clock);
 
-    /// Blobs of the platform namespace, where the consent is kept.
-    boot_shell::NvsBlobStore blobs;
-    /// Consent for the running image.
-    boot_shell::NvsConfirmConsent consent;
+    /// Consent of this boot, kept in RAM only.
+    boot::RamConfirmConsent consent;
     /// Analog view: the domain is not composed yet, so it is always off and
     /// nothing is confirmed until the gate's view replaces it.
     boot::NoAnalogView analog;
     /// Continuous analog-on time of this boot.
     boot::AnalogOnWindow window;
-    /// The "confirm" member of the health card.
-    boot::ConfirmSection section;
     /// Image state and progress of the confirmation.
     ConsentGate gate;
+    /// The "confirm" member of the health card.
+    boot::ConfirmSection section;
     /// Route that gives and takes back the consent.
     boot::ConsentEndpoint endpoint;
 };

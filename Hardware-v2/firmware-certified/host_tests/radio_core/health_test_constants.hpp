@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FB2B-5F03-A26E-8EE1
+// uses-cert: stamp-file GOLD D3CF-FAC0-5476-547B
 /// @file
 /// Sample values of the radio health tests.
 #pragma once
@@ -33,6 +33,7 @@ constexpr auto kErrorNames =
         {radio::RadioError::Gpio, "gpio"},
         {radio::RadioError::AnalogOff, "analog_off"},
         {radio::RadioError::UnknownService, "unknown_service"},
+        {radio::RadioError::Busy, "busy"},
     });
 
 /// Boot time of the sample chip, in milliseconds.

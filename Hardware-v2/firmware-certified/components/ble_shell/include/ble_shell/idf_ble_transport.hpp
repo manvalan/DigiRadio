@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F326-A9E2-75A1-BE93
+// uses-cert: stamp-file GOLD 4EE9-21FE-9E86-FDCA
 /// @file
 /// ESP-IDF implementation of the BLE transport: protocomm over NimBLE, with
 /// the SRP secure session (security version 2). Compiled for the target only.
@@ -32,7 +32,7 @@ struct EndpointBinding {
 /// starting the stack and off by stopping it, which also ends any session;
 /// protocomm does not let the interval be chosen (it is 160 ms), so the
 /// interval of the policy is not applied.
-// uses-cert: stamp GOLD FB11-A358-2E6E-178F
+// uses-cert: stamp GOLD DC13-4D87-8CD4-0A5F
 class IdfBleTransport final : public ble_maint::IBleTransport {
 public:
     /// Runs commands through the router and reports sessions to the gate;
@@ -63,7 +63,7 @@ private:
     void stopStack();
 
     ble_maint::SessionGate& gate_;
-    std::array<EndpointBinding, 3> bindings_;
+    std::array<EndpointBinding, kBleCommandCount> bindings_;
     std::vector<std::uint8_t> salt_;
     std::vector<std::uint8_t> verifier_;
     std::array<protocomm_ble_name_uuid_t, kBleEndpointCount> names_;

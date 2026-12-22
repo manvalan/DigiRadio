@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CE13-AC32-EA98-B36D
+// uses-cert: stamp-file GOLD 042C-08ED-4A3F-F468
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -87,12 +87,13 @@ boot_shell::PeriodicPlan blePlan()
 }
 
 /// What the confirm cycle reads of the confirmation of the image.
-// uses-cert: stamp GOLD B277-8A0C-8455-3B1F
+// uses-cert: stamp GOLD E341-A748-3911-ED19
 boot::ConfirmConditions conditionsOf(Confirmation& confirmation)
 {
     return boot::ConfirmConditions{confirmation.analog, confirmation.window,
                                    confirmation.consent,
-                                   confirmation.gate.progress};
+                                   confirmation.gate.progress,
+                                   confirmation.gate.stability};
 }
 
 /// Members the components add to the health card. The list cannot be
@@ -261,15 +262,13 @@ Maintenance::Maintenance(StorageSeams& storage, Persistence& persistence,
 {
 }
 
-/// The consent is kept with the other preferences of the platform; the route
-/// and the health member read it.
-// uses-cert: stamp GOLD C2ED-5D0C-D032-33B1
+/// The consent is in RAM and starts Withheld at every boot; the route and
+/// the health member read it.
+// uses-cert: stamp GOLD 8741-7772-5720-600F
 Confirmation::Confirmation(StorageSeams& storage,
                            const core::IMonotonicClock& clock)
-    : blobs(storage.nvs, boot_shell::kPlatformNamespace),
-      consent(storage.app, blobs),
-      section(window, consent, clock),
-      gate{boot_shell::IdfBootStateQuery{storage.ota}},
+    : gate{boot_shell::IdfBootStateQuery{storage.ota}},
+      section(window, consent, clock, gate.stability),
       endpoint(consent, gate.progress)
 {
 }
@@ -365,13 +364,12 @@ void runPlatformSteps(Board& board)
 /// starts the Wi-Fi, BLE and confirm tasks. They start only when the boot
 /// stays in this image; in minimal mode there are no checks and no confirm
 /// task.
-// uses-cert: stamp GOLD 25C7-2270-514A-4EB1
+// uses-cert: stamp GOLD A6A8-7CE6-407F-F008
 void runBoot(Board& board)
 {
     static_cast<void>(board.base.platform.gate.bootSafe());
     initStorage(board.seams.storage);
     runPlatformSteps(board);
-    board.base.confirmation.consent.load();
     const auto outcome = board.supervision.app.startOrder();
     if (!outcome || *outcome == boot::StartOutcome::SafeRequested) {
         return;

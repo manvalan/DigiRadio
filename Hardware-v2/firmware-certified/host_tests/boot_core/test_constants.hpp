@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD A583-4938-A7A4-5B98
+// uses-cert: stamp-file GOLD 7794-E414-C49B-2943
 /// @file
 /// Constants used only by the host tests of the boot core.
 #pragma once
 
+#include <chrono>
 #include <array>
 #include <cstddef>
 #include <cstdint>
@@ -114,5 +115,15 @@ constexpr core::Delay<core::ms> kReleaseSeen{5520};
 
 /// Longest the sampling of the button may last: window plus hold.
 constexpr core::Delay<core::ms> kExpectedSamplingLimit{8000};
+
+/// Confirmations raced against the consent route, one fresh cycle each.
+constexpr std::size_t kRaceRounds = 20;
+
+/// Pause of the confirmation, wide enough for a withdrawal to slip in.
+constexpr std::chrono::milliseconds kRaceWindow{5};
+
+/// Pause between two requests of the consent route, so that the cycle also
+/// gets the progress.
+constexpr std::chrono::microseconds kRacePostPause{100};
 
 }  // namespace boot_test

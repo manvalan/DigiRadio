@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5DB6-8134-661A-5808
+// uses-cert: stamp-file GOLD E6D4-70C1-C7C6-B9AD
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -29,6 +29,8 @@ constexpr std::string_view kRtPlus = "rt_plus";
 constexpr std::string_view kTitle = "title";
 constexpr std::string_view kArtist = "artist";
 constexpr std::string_view kPi = "pi";
+constexpr std::string_view kPty = "pty";
+constexpr std::string_view kCtUtc = "ct_utc";
 constexpr std::string_view kAfKhz = "af_khz";
 constexpr std::string_view kFreqIndex = "freq_index";
 constexpr std::string_view kFicQuality = "fic_quality";
@@ -156,6 +158,7 @@ constexpr std::string_view kHardwareFailed = "hardware_failed";
 constexpr std::string_view kTunerError = "tuner_error";
 /// Reasons of the other failures.
 constexpr std::string_view kStoreFailed = "store_failed";
+constexpr std::string_view kBusy = "busy";
 constexpr std::string_view kAudioFailed = "audio_failed";
 constexpr std::string_view kNotFound = "not_found";
 constexpr std::string_view kTimeout = "timeout";

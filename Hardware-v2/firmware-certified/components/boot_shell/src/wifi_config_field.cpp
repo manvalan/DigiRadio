@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C081-AEC4-C4B1-8307
+// uses-cert: stamp-file GOLD B039-1471-4B93-46FA
 /// @file
 /// Copy of the Wi-Fi texts into the fixed fields of the driver settings.
 
@@ -18,15 +18,14 @@ void fillWholeField(std::span<std::uint8_t> field,
     std::ranges::fill(field.subspan(count), 0);
 }
 
-// uses-cert: stamp GOLD 232D-049D-E41E-F9C5
-void fillTerminatedField(std::span<std::uint8_t> field,
-                         std::string_view text) noexcept
+// uses-cert: stamp GOLD A079-6DA5-251F-6022
+void fillCredentialFields(std::span<std::uint8_t> ssidField,
+                          std::span<std::uint8_t> passwordField,
+                          std::string_view ssid,
+                          std::string_view password) noexcept
 {
-    if (field.empty()) {
-        return;
-    }
-    fillWholeField(field.first(field.size() - 1), text);
-    field.back() = 0;
+    fillWholeField(ssidField, ssid);
+    fillWholeField(passwordField, password);
 }
 
 }  // namespace boot_shell

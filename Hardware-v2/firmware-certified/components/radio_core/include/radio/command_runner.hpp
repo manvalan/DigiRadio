@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD FC3C-1A25-70F2-8036
+// uses-cert: stamp-file GOLD 00EA-997C-E471-344A
 /// @file
 /// Carries out the radio commands on the chip.
 #pragma once
 
+#include "radio/radio_publications.hpp"
 #include "radio/radio_command.hpp"
 #include "radio/radio_error.hpp"
 #include "radio/radio_hardware.hpp"
@@ -12,7 +13,7 @@ namespace radio {
 
 /// Does what a command says. It does not ask about the analog side: the
 /// service calls it only when the chip may be used.
-// uses-cert: stamp GOLD B8D1-372C-FAF0-F8A7
+// uses-cert: stamp GOLD 6E82-888D-D6E3-F18E
 class CommandRunner {
 public:
     /// The hardware must outlive the runner.
@@ -21,8 +22,8 @@ public:
     /// Carries out the command.
     [[nodiscard]] RadioStatus run(const RadioCommand& command);
 
-    /// The loaded DAB services.
-    [[nodiscard]] std::optional<ServiceList> services() const noexcept;
+    /// The DAB services and the FM RDS.
+    [[nodiscard]] RadioPublications publications() const noexcept;
 
     /// Adds band, boot and measures to the readings.
     void addReadings(RadioHealth& readings) const noexcept;

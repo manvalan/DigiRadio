@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 86F4-F095-B492-37CA
+// uses-cert: stamp-file GOLD 8AE7-CF41-D995-2F98
 /// @file
 /// Tests of the two crystal records.
 
@@ -6,6 +6,8 @@
 
 #include <vector>
 
+#include "core/crc32.hpp"
+#include "radio/radio_constants.hpp"
 #include "radio/xtal_record.hpp"
 #include "xtal_record_values.hpp"
 #include "xtal_test_constants.hpp"
@@ -19,6 +21,20 @@ std::vector<std::uint8_t> spoiled(std::size_t at, std::uint8_t value)
     std::vector<std::uint8_t> image(radio_test::kRecordImage.begin(),
                                     radio_test::kRecordImage.end());
     image[at] = value;
+    return image;
+}
+
+/// The NVS image of another version, with the CRC of its own bytes.
+// uses-cert: stamp GOLD 3248-4ECD-F33B-8912
+std::vector<std::uint8_t> resealed(std::uint8_t version)
+{
+    auto image = spoiled(radio_test::kSpoiledVersionAt, version);
+    std::uint32_t crc =
+        core::crc32(std::span(image).first(radio::kXtalCrcAt));
+    for (std::size_t i = radio::kXtalCrcAt; i < image.size(); ++i) {
+        image[i] = static_cast<std::uint8_t>(crc);
+        crc >>= radio::kBitsPerByte;
+    }
     return image;
 }
 
@@ -107,4 +123,16 @@ TEST(XtalRecord, ValidIsNotAReasonToFail)
 {
     const auto read = radio::RecordRead::failed(radio::RecordState::Valid);
     EXPECT_EQ(read.state(), radio::RecordState::Corrupt);
+}
+
+// uses-cert: stamp GOLD C746-B2E9-E598-0D37
+TEST(XtalRecord, RefusesAnotherVersionWithItsOwnValidCrc)
+{
+    const auto read = radio::decodeXtalRecord(
+        resealed(radio_test::kFutureVersion));
+    EXPECT_EQ(read.state(), radio::RecordState::Corrupt);
+    EXPECT_EQ(radio::decodeXtalRecord(
+                  resealed(radio::kXtalRecordVersion))
+                  .state(),
+              radio::RecordState::Valid);
 }
