@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5B88-B455-D907-284A
+// uses-cert: stamp-file GOLD 2302-C285-98D5-CB66
 /// @file
 /// What igiRadio does to change the volume, on the composition of main/.
 /// Also run under ThreadSanitizer.
@@ -78,6 +78,20 @@ TEST(AppContract, TheNextPowerOnResumesTheVolumeOfTheApp)
     radio.run(glue_test::kManyRounds);
     EXPECT_EQ(savedDb(radio), app_test::kLowDb);
     EXPECT_NEAR(shownDb(radio), app_test::kLowDb,
+                glue_test::kShownTolerance);
+}
+
+/// The bottom of the slider is below what can be saved: the quietest level
+/// is saved, not the volume before.
+// uses-cert: stamp GOLD 81EF-3EAD-0B68-E90A
+TEST(AppContract, TheBottomOfTheSliderIsSavedAsTheQuietestVolume)
+{
+    Board board;
+    chooseAndSave(board, app_test::kSliderMute);
+    AppRadio radio(board);
+    radio.run(glue_test::kManyRounds);
+    EXPECT_EQ(savedDb(radio), app_test::kQuietestSavedDb);
+    EXPECT_NEAR(shownDb(radio), app_test::kQuietestSavedDb,
                 glue_test::kShownTolerance);
 }
 

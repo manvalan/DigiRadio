@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 0320-8295-CEFF-0E19
+// uses-cert: stamp-file GOLD 92BB-7F65-6C5B-007A
 /// @file
 /// Composition of the services: the glue adapters and the groups, built in
 /// the order of the approved recipe (composizione-servizi.md, section 10).
 #include "services_wiring.hpp"
 
+#include <algorithm>
 #include <array>
 #include <cmath>
 #include <variant>
@@ -346,6 +347,20 @@ api::PortFailure portFailureOf(svc::SourceError error) noexcept
     }
 }
 
+/// The volume to remember for one the DSP took, in dB. The app goes below
+/// the range that can be saved: the nearest volume of the range is kept.
+// uses-cert: stamp GOLD E313-2AD3-8734-7236
+core::VolumeLevel savedVolumeOf(double db) noexcept
+{
+    using Tenth = core::ddB::Scale;
+    using Range = core::VolumeRange;
+    const double tenths = db * Tenth::den / Tenth::num;
+    const double held = std::clamp<double>(
+        tenths, Range::kMin.value(), Range::kMax.value());
+    return *core::VolumeLevel::make(core::Level<core::ddB>{
+        static_cast<core::Level<core::ddB>::Rep>(std::lround(held))});
+}
+
 /// Whether the source is one of the two radio bands.
 // uses-cert: stamp GOLD D82E-9D8B-6294-61C8
 bool isRadioBand(svc::AudioSource source) noexcept
@@ -355,7 +370,7 @@ bool isRadioBand(svc::AudioSource source) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 99C6-E5D4-1F1D-BBE7
+// uses-cert: stamp GOLD 33F6-0A73-AB52-A79C
 ListenerDesk::ListenerDesk(svc::ISourceSelect& selection,
                            svc::IListenerChoice& choice,
                            const core::IMonotonicClock& clock) noexcept
@@ -363,7 +378,7 @@ ListenerDesk::ListenerDesk(svc::ISourceSelect& selection,
 {
 }
 
-// uses-cert: stamp GOLD E3B7-FFA8-1E14-ACF2
+// uses-cert: stamp GOLD A262-674E-3DEF-A6B4
 void ListenerDesk::stationChosen(const svc::TuneTarget& station,
                                  svc::AudioSource band)
 {
@@ -375,20 +390,13 @@ void ListenerDesk::stationChosen(const svc::TuneTarget& station,
     }
 }
 
-// uses-cert: stamp GOLD 0344-5E96-B275-BA44
+// uses-cert: stamp GOLD 91EA-176F-4660-D8DE
 void ListenerDesk::volumeChosen(double db)
 {
-    using Tenth = core::ddB::Scale;
-    using Rep = core::Level<core::ddB>::Rep;
-    const auto tenths = std::lround(db * Tenth::den / Tenth::num);
-    const auto level = core::VolumeLevel::make(
-        core::Level<core::ddB>{static_cast<Rep>(tenths)});
-    if (level) {
-        static_cast<void>(choice_.chooseVolume(*level, clock_.now()));
-    }
+    static_cast<void>(choice_.chooseVolume(savedVolumeOf(db), clock_.now()));
 }
 
-// uses-cert: stamp GOLD 8F8F-BABB-A379-B7A8
+// uses-cert: stamp GOLD 3326-3C34-02E9-535F
 std::expected<void, svc::SourceError> ListenerDesk::askSource(
     api::AudioSource asked)
 {
@@ -400,7 +408,7 @@ std::expected<void, svc::SourceError> ListenerDesk::askSource(
     return selected;
 }
 
-// uses-cert: stamp GOLD 5A25-AF00-3C97-A8AE
+// uses-cert: stamp GOLD 03DA-D255-2825-710C
 void ListenerDesk::recordSource(svc::AudioSource source)
 {
     static_cast<void>(choice_.chooseSource(source, clock_.now()));

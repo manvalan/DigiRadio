@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EA3F-C6B9-C149-9B5A
+// uses-cert: stamp-file GOLD 29D4-0942-5327-2979
 /// @file
 /// Composition of the services (chapter 10): their stores, the source
 /// selector with its wait after the mute, the resume of the saved playback
@@ -274,7 +274,7 @@ struct ServicesSide {
 /// Acts on what the listener asked through a route: brings the source there
 /// through the selector and records the choice, which the loop writes to
 /// NVS once it has been quiet.
-// uses-cert: stamp GOLD 5DE7-54DF-5303-9AED
+// uses-cert: stamp GOLD 08F3-6370-1049-CE71
 class ListenerDesk final {
 public:
     /// All three must outlive the desk.
@@ -284,7 +284,7 @@ public:
     /// Records a station that plays and, with the radio selected, its band.
     void stationChosen(const svc::TuneTarget& station, svc::AudioSource band);
 
-    /// Records a volume the DSP took, in dB; one out of range is dropped.
+    /// Records a volume the DSP took, in dB, held within the saved range.
     void volumeChosen(double db);
 
     /// Selects the source and records it; a beep is not recorded.
