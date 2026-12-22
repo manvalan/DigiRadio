@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2CE4-8625-1821-92AF
+// uses-cert: stamp-file GOLD A82B-44E6-224C-E50C
 /// @file
 /// Port through which the HTTP layer reaches the tuner.
 #pragma once
@@ -17,7 +17,7 @@ namespace api {
 /// Timeout past it. No call switches the analog supply on: with the supply
 /// off a call that needs it answers AnalogOff. The const calls change
 /// nothing.
-// uses-cert: stamp GOLD 95F7-BBFE-127B-9521
+// uses-cert: stamp GOLD 61C0-7CDF-73EF-E25E
 class ITunerControl {
 public:
     /// Lets the concrete port release its resources.
@@ -35,9 +35,9 @@ public:
     [[nodiscard]] virtual std::expected<void, PortFailure> play(
         const PlayRequest &request) = 0;
 
-    /// Seeks an FM station and answers the frequency reached, in kHz.
-    [[nodiscard]] virtual std::expected<std::uint32_t, PortFailure> seek(
-        SeekDirection direction) = 0;
+    /// Seeks an FM station and answers the frequency reached.
+    [[nodiscard]] virtual std::expected<core::Frequency<core::kHz>, PortFailure>
+    seek(SeekDirection direction) = 0;
 
     /// The programmes of the DAB ensemble.
     [[nodiscard]] virtual std::expected<std::vector<DabServiceView>,

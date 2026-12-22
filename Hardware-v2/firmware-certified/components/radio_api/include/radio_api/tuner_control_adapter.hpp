@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 733E-241C-CFDF-7E6D
+// uses-cert: stamp-file GOLD 53B1-3C9D-F0AF-C4A8
 /// @file
 /// The radio behind the tuner port of the HTTP layer.
 #pragma once
@@ -30,7 +30,7 @@ struct TunerAdapterPorts {
 /// services() read what is published and ask nothing of the radio. tune()
 /// and play() answer synchronously, each within one budget
 /// (reply_budget_constants.hpp). It never powers the analog side.
-// uses-cert: stamp GOLD D7F9-54C1-B007-44C9
+// uses-cert: stamp GOLD B9F4-F78D-3F7E-6C0C
 class TunerControlAdapter final : public api::ITunerControl {
 public:
     /// The collaborators must outlive the adapter.
@@ -51,8 +51,8 @@ public:
         const api::PlayRequest& request) override;
 
     /// Not supported: always Unavailable.
-    [[nodiscard]] std::expected<std::uint32_t, api::PortFailure> seek(
-        api::SeekDirection direction) override;
+    [[nodiscard]] std::expected<core::Frequency<core::kHz>, api::PortFailure>
+    seek(api::SeekDirection direction) override;
 
     /// The programmes of the list last published; none when there is no
     /// list.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BED2-71CE-712D-CB02
+// uses-cert: stamp-file GOLD 562F-196E-109E-81DF
 /// @file
 /// The tuner commands: gate, body, one call of the port, answer.
 
@@ -55,7 +55,7 @@ boot::HttpResponse TunerPlayEndpoint::handle(
     return okResponse(statusAnswer(tokens::kPlaying));
 }
 
-// uses-cert: stamp GOLD 5428-25CE-3C7C-29C7
+// uses-cert: stamp GOLD 5BD9-628D-034C-7ED6
 boot::HttpResponse TunerSeekEndpoint::handle(
     const boot::HttpRequest &request)
 {
@@ -66,11 +66,11 @@ boot::HttpResponse TunerSeekEndpoint::handle(
     if (!direction) {
         return requestErrorResponse(BodyRule::ByMember, direction.error());
     }
-    const auto khz = tuner_.seek(*direction);
-    if (!khz) {
-        return portFailureResponse(PortDomain::Tuner, khz.error());
+    const auto reached = tuner_.seek(*direction);
+    if (!reached) {
+        return portFailureResponse(PortDomain::Tuner, reached.error());
     }
-    return okResponse(serializeSeekResult(*khz));
+    return okResponse(serializeSeekResult(*reached));
 }
 
 }  // namespace api
