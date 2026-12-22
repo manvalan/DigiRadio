@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 1496
+      "gold": 1498
     },
     "class": {
-      "gold": 1499
+      "gold": 1501
     },
     "function": {
-      "gold": 6211
+      "gold": 6213
     }
   },
   "failures": {},
@@ -68808,6 +68808,58 @@
       "certified": true,
       "stamp": "F5C1-CB90-FB25-4B1D",
       "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/net_api/include/api/stored_audio_profile.hpp",
+      "path": "components/net_api/include/api/stored_audio_profile.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        30
+      ],
+      "sha256": "f9f885eaa639bf0c8f3a0066cdd7ccd79fb029fd2b239749bf62e438922c7086",
+      "metrics": {
+        "length_lines": 28,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "8A7E-03A2-F87F-1A73",
+      "children": [
+        {
+          "kind": "class",
+          "name": "api::IStoredAudioProfile",
+          "path": "components/net_api/include/api/stored_audio_profile.hpp",
+          "language": "cpp",
+          "lines": [
+            18,
+            28
+          ],
+          "sha256": "df991bb98e657b1da6827fcc17900adc3273424bb5d83c5cb2b3372a22fdffea",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 2,
+            "length_lines": 11,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B247-FE13-1363-39D9",
+          "children": []
+        }
+      ]
     },
     {
       "kind": "module",
@@ -219815,6 +219867,94 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/net_api/fake_stored_audio_profile.hpp",
+      "path": "host_tests/net_api/fake_stored_audio_profile.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        36
+      ],
+      "sha256": "06c0f787c7767e01d76a2d4b577fe547c9c71d05b8c99cc23b1376a6a2311786",
+      "metrics": {
+        "length_lines": 33,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "2A3C-D515-C744-08F7",
+      "children": [
+        {
+          "kind": "class",
+          "name": "api_test::FakeStoredAudioProfile",
+          "path": "host_tests/net_api/fake_stored_audio_profile.hpp",
+          "language": "cpp",
+          "lines": [
+            17,
+            34
+          ],
+          "sha256": "c1e0ef85f13946e10b636e5d28432651420d4af137d8a1539fbde2ab1e24d476",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 1,
+            "length_lines": 17,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 2
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4DE9-5A39-81F2-B5B0",
+          "children": [
+            {
+              "kind": "function",
+              "name": "api_test::FakeStoredAudioProfile::reapply",
+              "path": "host_tests/net_api/fake_stored_audio_profile.hpp",
+              "language": "cpp",
+              "lines": [
+                26,
+                33
+              ],
+              "sha256": "81d0204c78233011a4f39af3e96c2e51ee1568d1df57b45d9c4767843d0e1d7e",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 8,
+                "max_line_width": 74,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "5189-985F-7B02-D729",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/net_api/fake_tuner_control.hpp",
       "path": "host_tests/net_api/fake_tuner_control.hpp",
       "language": "cpp",
@@ -222988,12 +223128,12 @@
       "language": "cpp",
       "lines": [
         2,
-        37
+        51
       ],
-      "sha256": "5aa774dda952780e2af931a2be4587734f17e17a262c7432acc8b78e13551c50",
+      "sha256": "c44a310c84e29de308199558000ce43b50d259999ad7e6c054f8f96a50f0bd3b",
       "metrics": {
-        "length_lines": 34,
-        "max_line_width": 72,
+        "length_lines": 47,
+        "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -223003,7 +223143,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "A601-7D56-BC3C-16A2",
+      "stamp": "7E3D-A975-8C6A-B816",
       "children": [
         {
           "kind": "function",
@@ -223011,8 +223151,8 @@
           "path": "host_tests/net_api/port_fakes_tests.cpp",
           "language": "cpp",
           "lines": [
-            14,
-            22
+            15,
+            23
           ],
           "sha256": "82739e103ac41f343e3881d5a2d9dee6f2dcf1b223ecc0a469bf1f3fcd2852df",
           "metrics": {
@@ -223046,8 +223186,8 @@
           "path": "host_tests/net_api/port_fakes_tests.cpp",
           "language": "cpp",
           "lines": [
-            26,
-            35
+            27,
+            36
           ],
           "sha256": "2feaac08e55c84f8ff6b65698c2347ee5399cc04d536c8dceda7292a210b44b8",
           "metrics": {
@@ -223073,6 +223213,41 @@
           "level": "gold",
           "certified": true,
           "stamp": "1AF9-8A8B-3096-BFE3",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(PortFakesTest,StoredProfileFailureIsAnsweredAndTheCallCounted)",
+          "path": "host_tests/net_api/port_fakes_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            40,
+            49
+          ],
+          "sha256": "4c6142ffdbf327b5caf658d6f8bba11e9c390d679c7fb824db4382d109575cf5",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "AC69-DC34-A352-FF46",
           "children": []
         }
       ]
@@ -294910,5 +295085,5 @@
       ]
     }
   ],
-  "certificate_id": "48CA-A9DD-35E6-7FB1"
+  "certificate_id": "C353-46AF-F998-8E2E"
 }
