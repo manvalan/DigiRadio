@@ -1451,7 +1451,7 @@ add_library(aio_lib
   ../components/audio_io/src/i2s_link.cpp)
 
 target_include_directories(aio_lib PUBLIC ../components/audio_io/include)
-target_link_libraries(aio_lib PUBLIC platform_core)
+target_link_libraries(aio_lib PUBLIC platform_core core)
 
 add_executable(i2s_link_config_tests audio_io/i2s_link_config_tests.cpp)
 target_link_libraries(i2s_link_config_tests PRIVATE aio_lib GTest::gtest_main)
@@ -1561,6 +1561,58 @@ add_executable(station_endpoint_tests net_api/station_endpoint_tests.cpp)
 target_link_libraries(station_endpoint_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME station_endpoint_tests COMMAND station_endpoint_tests)
 
+# ---- legacy station migration (10.8-P1) -------------------------------
+add_library(svc_migration
+  ../components/services/src/legacy_text.cpp
+  ../components/services/src/legacy_station_json.cpp
+  ../components/services/src/legacy_stations_codec.cpp
+  ../components/services/src/legacy_station_reader.cpp
+  ../components/services/src/legacy_list_split.cpp
+  ../components/services/src/station_migration.cpp
+  ../components/services/src/utf8_text.cpp)
+target_include_directories(svc_migration PUBLIC ../components/services/include)
+target_link_libraries(svc_migration PUBLIC svc_stations)
+
+add_executable(utf8_text_tests services/utf8_text_tests.cpp)
+target_link_libraries(utf8_text_tests PRIVATE svc_migration GTest::gtest_main)
+add_test(NAME utf8_text_tests COMMAND utf8_text_tests)
+
+add_executable(legacy_text_tests services/legacy_text_tests.cpp)
+target_link_libraries(legacy_text_tests PRIVATE svc_migration GTest::gtest_main)
+add_test(NAME legacy_text_tests COMMAND legacy_text_tests)
+
+add_executable(legacy_station_json_tests services/legacy_station_json_tests.cpp)
+target_link_libraries(legacy_station_json_tests PRIVATE svc_migration GTest::gtest_main)
+add_test(NAME legacy_station_json_tests COMMAND legacy_station_json_tests)
+
+add_executable(legacy_stations_codec_tests services/legacy_stations_codec_tests.cpp)
+target_link_libraries(legacy_stations_codec_tests PRIVATE svc_migration GTest::gtest_main)
+add_test(NAME legacy_stations_codec_tests COMMAND legacy_stations_codec_tests)
+
+add_executable(station_migration_tests services/station_migration_tests.cpp)
+target_link_libraries(station_migration_tests PRIVATE svc_migration GTest::gtest_main)
+add_test(NAME station_migration_tests COMMAND station_migration_tests)
+
+add_library(svc_migration_shell
+  ../components/services_shell/src/nvs_legacy_stations.cpp
+  ../components/services_shell/src/station_reloader.cpp)
+target_include_directories(svc_migration_shell PUBLIC
+  ../components/services_shell/include)
+target_link_libraries(svc_migration_shell PUBLIC svc_migration core
+  boot_shell_logic)
+
+add_executable(nvs_legacy_stations_tests
+  services_shell/nvs_legacy_stations_tests.cpp)
+target_include_directories(nvs_legacy_stations_tests PRIVATE services)
+target_link_libraries(nvs_legacy_stations_tests PRIVATE svc_migration_shell
+  boot_shell_fakes GTest::gtest_main)
+add_test(NAME nvs_legacy_stations_tests COMMAND nvs_legacy_stations_tests)
+
+add_executable(station_reloader_tests
+  services_shell/station_reloader_tests.cpp)
+target_link_libraries(station_reloader_tests PRIVATE svc_migration_shell
+  GTest::gtest_main)
+add_test(NAME station_reloader_tests COMMAND station_reloader_tests)
 foreach(app_contract request response)
   set(app_test app_${app_contract}_contract_tests)
   add_executable(${app_test} net_api/${app_test}.cpp)
