@@ -1,23 +1,25 @@
-// uses-cert: stamp-file GOLD D047-7A5E-A054-1789
+// uses-cert: stamp-file GOLD FC3C-BB08-0ED1-0A7A
 /// @file
 /// Health member of the SigmaStudio+ bridge.
 
 #include "dsp_ports/bridge_health_section.hpp"
 
 #include <cstddef>
+#include <utility>
 
 #include "dsp_ports/dsp_ports_constants.hpp"
 
 namespace dsp_ports {
 
-// uses-cert: stamp GOLD BD23-4FAE-5F22-505E
-std::string_view BridgeHealthSection::name() const
+// uses-cert: stamp GOLD B04C-7826-54B4-A05A
+boot::SectionName BridgeHealthSection::name() const
 {
-    return kBridgeSectionName;
+    return boot::SectionName::fixed(kBridgeSectionName);
 }
 
-// uses-cert: stamp GOLD F6AF-1432-A77E-4F3A
-std::optional<std::string> BridgeHealthSection::renderValue() const
+// uses-cert: stamp GOLD 4444-5361-F439-45DB
+std::optional<boot::SectionValue> BridgeHealthSection::renderValue()
+    const
 {
     const dsp::BridgeStatusView status = control_.status();
     std::string json{R"({"bridge":")"};
@@ -27,7 +29,7 @@ std::optional<std::string> BridgeHealthSection::renderValue() const
     json += R"(","closed":")";
     json += kBridgeCloseTokens[static_cast<std::size_t>(status.closed)];
     json += R"("})";
-    return json;
+    return boot::sectionValueOrNone(std::move(json));
 }
 
 }  // namespace dsp_ports
