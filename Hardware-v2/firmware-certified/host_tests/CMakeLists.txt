@@ -3406,3 +3406,9 @@ target_include_directories(bt_firmware_cases_tests PRIVATE bt1058)
 target_link_libraries(bt_firmware_cases_tests PRIVATE bt1058 GTest::gtest_main)
 add_test(NAME bt_firmware_cases_tests COMMAND bt_firmware_cases_tests)
 target_sources(bt1058 PRIVATE ../components/bt1058/src/bt_backoff.cpp)
+
+# Diag check of the Bluetooth module.
+target_sources(composition PRIVATE ../components/composition/src/bt_check.cpp)
+add_executable(bt_check_tests composition/bt_check_tests.cpp)
+target_link_libraries(bt_check_tests PRIVATE composition GTest::gtest_main)
+add_test(NAME bt_check_tests COMMAND bt_check_tests)

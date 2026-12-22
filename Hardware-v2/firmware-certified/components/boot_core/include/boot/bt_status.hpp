@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 484E-B656-6D65-DCAD
+// uses-cert: stamp-file GOLD 2417-7D7E-C2D3-9DE0
 /// @file
 /// Where the Bluetooth module (BT1058) is, shared between the service that
 /// drives it and the health card that shows it.
@@ -39,13 +39,16 @@ enum class BtStatus : std::uint8_t {
     Stopped,
 };
 
+/// Whether the module does not answer or does not take its settings.
+[[nodiscard]] bool isBtFailure(BtStatus status) noexcept;
+
 /// The name of the state, as the device sends it in JSON.
 [[nodiscard]] std::string_view btStatusName(BtStatus status) noexcept;
 
 /// The status of the Bluetooth module, written by its task and read by the
 /// HTTP task. The status is a single atomic value, so that neither side waits
 /// for the other; the version text is copied under a short lock.
-// uses-cert: stamp GOLD 73CC-E8CF-1547-D1D8
+// uses-cert: stamp GOLD 059F-D105-880B-6346
 class BtStatusCell {
 public:
     /// Starts at NotStarted.
@@ -57,6 +60,10 @@ public:
     /// The status last published.
     [[nodiscard]] BtStatus get() const noexcept;
 
+    /// What a health check judges: the status, or the last failure while the
+    /// retries that follow it have not reached Ready or lost the supply.
+    [[nodiscard]] BtStatus verdict() const noexcept;
+
     /// Keeps the text of the version the module told.
     void reportFirmware(std::string_view version);
 
@@ -65,6 +72,8 @@ public:
 
 private:
     std::atomic<BtStatus> status_{BtStatus::NotStarted};
+    /// The failure not yet overcome; NotStarted when there is none.
+    std::atomic<BtStatus> failure_{BtStatus::NotStarted};
     mutable std::mutex lock_;
     std::string firmware_;
 };
