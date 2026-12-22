@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B946-ACF6-F9EC-8979
+// uses-cert: stamp-file GOLD 4088-FBCF-4674-D380
 /// @file
 /// Host tests of the "confirm" member of the health card.
 
@@ -46,29 +46,29 @@ protected:
 
 }  // namespace
 
-// uses-cert: stamp GOLD DCAF-D86F-489C-070A
+// uses-cert: stamp GOLD F3F2-3FC3-B314-EB4C
 TEST_F(ConfirmSectionTest, ItsNameIsAccepted)
 {
-    EXPECT_EQ(section_.name(), "confirm");
+    EXPECT_EQ(section_.name().text(), "confirm");
     const auto list =
         std::to_array<const boot::IHealthSection*>({&section_});
     EXPECT_TRUE(boot::HealthSections::create(list).has_value());
 }
 
-// uses-cert: stamp GOLD 634B-ABDB-C76D-78BD
+// uses-cert: stamp GOLD F7E4-7751-8F99-1D5F
 TEST_F(ConfirmSectionTest, AtTheStartNothingIsMaturedNorGiven)
 {
-    EXPECT_EQ(section_.renderValue(),
+    EXPECT_EQ(section_.renderValue().value().text(),
               "{\"confirm_window_s\":0,\"confirm_consent\":\"withheld\"}");
 }
 
-// uses-cert: stamp GOLD 375F-C10E-2E25-3814
+// uses-cert: stamp GOLD E8CA-73FB-D188-E37B
 TEST_F(ConfirmSectionTest, ShowsTheMaturedSecondsAndTheConsent)
 {
     analog_.powerOn();
     window_.observe(boot::sampleOf(analog_), at(core::Delay<core::ms>{0}));
     static_cast<void>(consent_.grant());
     clock_.set(boot_test::kOneHourMs);
-    EXPECT_EQ(section_.renderValue(),
+    EXPECT_EQ(section_.renderValue().value().text(),
               "{\"confirm_window_s\":3600,\"confirm_consent\":\"granted\"}");
 }

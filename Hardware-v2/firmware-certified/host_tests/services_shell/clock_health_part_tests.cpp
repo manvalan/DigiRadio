@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AA0F-041D-5E5A-633C
+// uses-cert: stamp-file GOLD 5944-046E-81A2-C89C
 /// @file
 /// Tests of the member "clock" of the health card.
 #include <gtest/gtest.h>
@@ -6,6 +6,7 @@
 #include <algorithm>
 #include <string>
 
+#include "../section_text.hpp"
 #include "fake_sntp.hpp"
 #include "svc_shell/clock_health_part.hpp"
 
@@ -48,7 +49,7 @@ private:
 };
 
 /// The part over the doubles.
-// uses-cert: stamp GOLD BE9C-614F-4543-BF72
+// uses-cert: stamp GOLD 24E1-AF98-C976-5FA0
 struct Rig {
     FixedView view;
     FakeSntpApi api;
@@ -57,10 +58,10 @@ struct Rig {
     svc_shell::ClockHealthPart part{view, sntp, clock};
 
     /// The value of the member.
-    // uses-cert: stamp GOLD EDA4-779B-BA9F-0F1B
+    // uses-cert: stamp GOLD 71E9-AFDC-2DDB-3B82
     [[nodiscard]] std::string value() const
     {
-        return part.renderValue().value_or("");
+        return boot_test::textOf(part.renderValue()).value_or("");
     }
 };
 
@@ -83,11 +84,11 @@ constexpr SourceWord kSourceWords[] = {{TimeSource::Network, "net"},
                                        {TimeSource::App, "app"},
                                        {TimeSource::Retained, "ret"}};
 
-// uses-cert: stamp GOLD 2BFC-D0B8-66E2-036C
+// uses-cert: stamp GOLD 84A7-78C4-4162-A665
 TEST(ClockHealthPart, IsTheMemberClock)
 {
     const Rig rig;
-    EXPECT_EQ(rig.part.name(), "clock");
+    EXPECT_EQ(rig.part.name().text(), "clock");
 }
 
 // uses-cert: stamp GOLD FFA5-8A30-CB33-065C

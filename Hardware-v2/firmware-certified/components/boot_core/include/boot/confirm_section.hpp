@@ -1,11 +1,9 @@
-// uses-cert: stamp-file GOLD E29C-577C-9839-DB75
+// uses-cert: stamp-file GOLD 0480-C2D2-B69B-7E1F
 /// @file
 /// The member of the health card about the confirmation of the image.
 #pragma once
 
 #include <optional>
-#include <string>
-#include <string_view>
 
 #include "boot/analog_on_window.hpp"
 #include "boot/confirm_consent.hpp"
@@ -16,7 +14,7 @@ namespace boot {
 
 /// Writes "confirm": the matured analog-on seconds and the consent. It reads
 /// cached values only and changes nothing.
-// uses-cert: stamp GOLD 48B0-D81A-CCE6-3552
+// uses-cert: stamp GOLD 81B6-8169-56F4-7E0F
 class ConfirmSection final : public IHealthSection {
 public:
     /// Reads the window, the consent and the clock, which must outlive it.
@@ -25,10 +23,10 @@ public:
                    const core::IMonotonicClock& clock) noexcept;
 
     /// The name of the member, "confirm".
-    [[nodiscard]] std::string_view name() const override;
+    [[nodiscard]] SectionName name() const override;
 
     /// The object with "confirm_window_s" and "confirm_consent".
-    [[nodiscard]] std::optional<std::string> renderValue() const override;
+    [[nodiscard]] std::optional<SectionValue> renderValue() const override;
 
 private:
     const AnalogOnWindow& window_;

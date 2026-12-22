@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 13C1-3161-6A3C-C293
+// uses-cert: stamp-file GOLD ABAC-B1B6-4E39-2C7B
 /// @file
 /// Host tests of the "recovery" section of the health card.
 
@@ -18,41 +18,44 @@
 #include "health_sections_test_constants.hpp"
 
 /// The section has the fixed name of its member.
-// uses-cert: stamp GOLD 3953-F702-6A05-0512
+// uses-cert: stamp GOLD E088-67C9-95C6-A5C7
 TEST(RecoverySectionTest, IsNamedRecovery)
 {
     const boot::SafeReturnStatusCell cell;
     const boot::RecoverySection section{cell};
-    EXPECT_EQ(section.name(), "recovery");
+    EXPECT_EQ(section.name().text(), "recovery");
 }
 
 /// With no failed request the return to the safe image is ok.
-// uses-cert: stamp GOLD 5056-86F9-5198-BD38
+// uses-cert: stamp GOLD CF4F-4EDE-5328-F9E1
 TEST(RecoverySectionTest, ReportsOkWhenNothingFailed)
 {
     const boot::SafeReturnStatusCell cell;
     const boot::RecoverySection section{cell};
-    EXPECT_EQ(section.renderValue(), "{\"safe_return\":\"ok\"}");
+    EXPECT_EQ(section.renderValue().value().text(),
+              "{\"safe_return\":\"ok\"}");
 }
 
 /// A failure published after the composition is read at the next call.
-// uses-cert: stamp GOLD 9538-0D9B-6732-6DA8
+// uses-cert: stamp GOLD 278D-C5D6-7BF3-3108
 TEST(RecoverySectionTest, ReportsAFailedReturn)
 {
     boot::SafeReturnStatusCell cell;
     const boot::RecoverySection section{cell};
     cell.set(boot::SafeReturnStatus::Failed);
-    EXPECT_EQ(section.renderValue(), "{\"safe_return\":\"failed\"}");
+    EXPECT_EQ(section.renderValue().value().text(),
+              "{\"safe_return\":\"failed\"}");
 }
 
 /// The minimal mode is told apart from a failed return.
-// uses-cert: stamp GOLD C014-EB90-07E2-CF43
+// uses-cert: stamp GOLD FBD1-DE7A-D4A6-90A3
 TEST(RecoverySectionTest, ReportsTheMinimalMode)
 {
     boot::SafeReturnStatusCell cell;
     const boot::RecoverySection section{cell};
     cell.set(boot::SafeReturnStatus::MinimalMode);
-    EXPECT_EQ(section.renderValue(), "{\"safe_return\":\"minimal_mode\"}");
+    EXPECT_EQ(section.renderValue().value().text(),
+              "{\"safe_return\":\"minimal_mode\"}");
 }
 
 /// The whole answer of the health route carries the section, and the card

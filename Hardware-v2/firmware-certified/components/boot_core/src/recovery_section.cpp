@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0948-0B12-F8E5-7F1B
+// uses-cert: stamp-file GOLD C946-F2AA-38E0-1B12
 /// @file
 /// JSON value of the "recovery" health section.
 
@@ -28,24 +28,24 @@ const char* safeReturnText(SafeReturnStatus status) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD C8C5-DA46-131D-BC24
+// uses-cert: stamp GOLD AA40-054C-52D4-7642
 RecoverySection::RecoverySection(const SafeReturnStatusCell& safeReturn)
     : safeReturn_(safeReturn)
 {
 }
 
-// uses-cert: stamp GOLD FF36-E752-33F3-B1C8
-std::string_view RecoverySection::name() const
+// uses-cert: stamp GOLD 0817-6C59-D177-5776
+SectionName RecoverySection::name() const
 {
-    return kRecoverySectionName;
+    return SectionName::fixed(kRecoverySectionName);
 }
 
-// uses-cert: stamp GOLD 4665-FDF1-D76C-8C00
-std::optional<std::string> RecoverySection::renderValue() const
+// uses-cert: stamp GOLD 70FF-5434-5F28-D8D8
+std::optional<SectionValue> RecoverySection::renderValue() const
 {
     JsonObjectBuilder json;
     json.addText(kRecoverySafeReturnField, safeReturnText(safeReturn_.get()));
-    return json.str();
+    return sectionValueOrNone(json.str());
 }
 
 }  // namespace boot

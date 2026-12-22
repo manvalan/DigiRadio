@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 026A-D931-278F-8323
+// uses-cert: stamp-file GOLD 4847-E58C-3437-1C81
 /// @file
 /// Health member of the password record.
 
@@ -9,7 +9,7 @@
 
 namespace ble_maint {
 
-// uses-cert: stamp GOLD 706E-8744-C154-4BB1
+// uses-cert: stamp GOLD 58BA-6EF3-90EB-FE9C
 void RecordHealthSection::note(
     const std::expected<std::optional<PasswordRecord>, StoreError>&
         loaded) noexcept
@@ -20,13 +20,17 @@ void RecordHealthSection::note(
     newer_ = !loaded && loaded.error() == StoreError::NewerVersion;
 }
 
-// uses-cert: stamp GOLD 9FFE-A3EF-C712-F939
-std::string_view RecordHealthSection::name() const { return kRecordHealthName; }
-
-// uses-cert: stamp GOLD F5C1-9B0E-F9BD-8648
-std::optional<std::string> RecordHealthSection::renderValue() const
+// uses-cert: stamp GOLD 5672-2650-2E99-6167
+boot::SectionName RecordHealthSection::name() const
 {
-    return std::string(newer_ ? kRecordHealthNewer : boot::kJsonNull);
+    return boot::SectionName::fixed(kRecordHealthName);
+}
+
+// uses-cert: stamp GOLD 6E5D-0E56-B4BC-A0FA
+std::optional<boot::SectionValue> RecordHealthSection::renderValue() const
+{
+    return boot::sectionValueOrNone(
+        std::string(newer_ ? kRecordHealthNewer : boot::kJsonNull));
 }
 
 }  // namespace ble_maint

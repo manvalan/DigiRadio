@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ABF7-5F45-A340-5C15
+// uses-cert: stamp-file GOLD 8D4F-535C-43A4-1C6C
 /// @file
 /// Reading of the state of the image store.
 
@@ -14,18 +14,6 @@
 namespace radio {
 
 namespace {
-
-/// The header at the start of the store; an error when there is none.
-// uses-cert: stamp GOLD D90C-3E22-611D-2FD0
-RadioResult<StoreHeader> readHeader(const IFlashReader& flash)
-{
-    std::array<std::uint8_t, kStoreHeaderSize> bytes{};
-    const auto got = flash.read(0, bytes);
-    if (!got) {
-        return std::unexpected(got.error());
-    }
-    return parseStoreHeader(std::span(bytes).first(*got));
-}
 
 /// Identity of one image, and whether it can be loaded: a whole number of
 /// words, as AN649 images are, with the CRC of the header.
@@ -50,12 +38,23 @@ StoreState stateOf(std::span<const ImageReport> images)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 0912-2DAC-78B2-7210
+// uses-cert: stamp GOLD 36C5-8754-6BE5-B721
+RadioResult<StoreHeader> readStoreHeader(const IFlashReader& flash)
+{
+    std::array<std::uint8_t, kStoreHeaderSize> bytes{};
+    const auto got = flash.read(0, bytes);
+    if (!got) {
+        return std::unexpected(got.error());
+    }
+    return parseStoreHeader(std::span(bytes).first(*got));
+}
+
+// uses-cert: stamp GOLD 4D2B-2070-EE2C-A967
 StoreReport inspectStore(const IFlashReader& flash,
                          std::span<std::uint8_t> scratch)
 {
     StoreReport report{};
-    const auto header = readHeader(flash);
+    const auto header = readStoreHeader(flash);
     if (!header) {
         return report;
     }
