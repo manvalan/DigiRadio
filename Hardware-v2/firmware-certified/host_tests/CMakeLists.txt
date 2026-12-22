@@ -2986,3 +2986,14 @@ add_executable(ram_confirm_consent_tests boot_core/ram_confirm_consent_tests.cpp
 target_link_libraries(ram_confirm_consent_tests
   PRIVATE boot_core GTest::gtest_main)
 add_test(NAME ram_confirm_consent_tests COMMAND ram_confirm_consent_tests)
+
+# ---- announcement on the local network in the composition (stage 1) ----
+target_sources(composition PRIVATE
+  ../components/composition/src/mdns_periodic.cpp)
+target_link_libraries(composition PUBLIC net_shell_logic)
+
+add_executable(mdns_periodic_tests composition/mdns_periodic_tests.cpp)
+target_include_directories(mdns_periodic_tests PRIVATE net_shell)
+target_link_libraries(mdns_periodic_tests PRIVATE composition
+  GTest::gtest_main)
+add_test(NAME mdns_periodic_tests COMMAND mdns_periodic_tests)

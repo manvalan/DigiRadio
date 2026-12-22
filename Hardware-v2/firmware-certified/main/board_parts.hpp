@@ -1,10 +1,12 @@
-// uses-cert: stamp-file GOLD F94B-FD7D-C554-9B07
+// uses-cert: stamp-file GOLD 85DC-556A-4C53-FA5D
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
 #pragma once
 
 #include "ble_maint/record_health_section.hpp"
+#include "boot/network_stack_status.hpp"
+#include "boot/periodic_compose.hpp"
 #include "boot/run_condition.hpp"
 #include "boot/recovery_section.hpp"
 #include "boot_shell/idf_nvs_api.hpp"
@@ -15,12 +17,15 @@
 #include "api/command_gate.hpp"
 #include "api/diag_endpoint.hpp"
 #include "composition/app_identity_cache.hpp"
+#include "composition/mdns_periodic.hpp"
+#include "composition/sta_mac.hpp"
 #include "composition/board_diag_source.hpp"
 #include "composition/not_composed_endpoint.hpp"
 #include "composition/peripheral_diagnostics.hpp"
 #include "composition/platform_steps.hpp"
 #include "composition/power_side.hpp"
 #include "net_shell/api_server.hpp"
+#include "net_shell/idf_mdns_api.hpp"
 #include "platform_side.hpp"
 #include "power_shell/nvs_analog_preference.hpp"
 #include "power_shell/nvs_battery_fitment.hpp"
@@ -153,14 +158,38 @@ struct ApiSide {
     net_shell::ApiServer server;
 };
 
-/// The services task, the power side it ticks and the application API.
-// uses-cert: stamp GOLD 79E2-11CE-649A-2DDD
+/// The announcement of the board on the local network, tried again at a slow
+/// pace until it succeeds.
+// uses-cert: stamp GOLD CC15-18EE-0B26-7BC3
+struct MdnsSide {
+    /// Builds the announcement over the status of the network stack.
+    explicit MdnsSide(const boot::NetworkStackStatusCell& stack) noexcept;
+
+    /// The mDNS responder.
+    net_shell::IdfMdnsApi api;
+    /// The station address the name is made of.
+    composition::IdfStaMac mac;
+    /// Announces once the stack runs.
+    composition::MdnsPeriodic announcement;
+    /// Spaces the attempts of the announcement.
+    boot::ThrottledPeriodic paced;
+};
+
+/// The services task, the power side and the announcement it ticks, and the
+/// application API.
+// uses-cert: stamp GOLD D386-8393-7514-BED3
 struct Services {
-    /// Builds the power side, the task and the API; starts nothing.
-    explicit Services(const ServicesParts& parts);
+    /// Builds the power side, the announcement, the task and the API over
+    /// the status of the network stack; starts nothing.
+    Services(const ServicesParts& parts,
+             const boot::NetworkStackStatusCell& stack);
 
     /// The power side.
     PowerStores power;
+    /// The announcement on the local network.
+    MdnsSide mdns;
+    /// The power side, then the announcement, at every period.
+    boot::PeriodicPair work;
     /// The services loop, its own supervised task.
     boot_shell::PeriodicTask task;
     /// The application API.

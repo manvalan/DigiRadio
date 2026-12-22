@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 226B-630B-2117-BB0B
+// uses-cert: stamp-file GOLD 1403-65DB-1B22-A6EE
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -256,17 +256,28 @@ PowerStores::PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs)
 }
 
 /// The task beats in the link monitor and ticks the power side.
-// uses-cert: stamp GOLD FCD3-B9EA-2B10-8AEE
-Services::Services(const ServicesParts& parts)
+// uses-cert: stamp GOLD 95B9-7BC4-951E-3D1E
+Services::Services(const ServicesParts& parts,
+                   const boot::NetworkStackStatusCell& stack)
     : power(parts.platform, parts.storage.nvs),
+      mdns(stack),
+      work(power.side, mdns.paced),
       task(parts.link.tasks,
-           boot_shell::PeriodicParts{power.side, parts.link.monitor,
+           boot_shell::PeriodicParts{work, parts.link.monitor,
                                      parts.link.clock, parts.link.delay,
                                      parts.run},
            boot_shell::PeriodicPlan{kServicesTaskId, kServicesTaskName,
                                     kServicesTaskStackWords,
                                     kServicesTaskPriority, kServicesPeriod}),
       api(parts, power)
+{
+}
+
+/// The name is read from the station address once the stack runs.
+// uses-cert: stamp GOLD 9BCB-11F8-D85D-226D
+MdnsSide::MdnsSide(const boot::NetworkStackStatusCell& stack) noexcept
+    : announcement(api, mac, stack),
+      paced(announcement, kMdnsRetryPeriod)
 {
 }
 
@@ -384,7 +395,7 @@ BleSide::BleSide(const BleSideParts& parts)
 }
 
 /// Builds the groups in the order they depend on each other.
-// uses-cert: stamp GOLD 45CB-EFC6-34AA-A792
+// uses-cert: stamp GOLD F479-78F1-985D-522B
 Board::Board()
     : base(seams),
       web(base, seams.radio),
@@ -395,7 +406,8 @@ Board::Board()
                   base.confirmation),
       services(ServicesParts{base.platform, seams.storage, base.link,
                              supervision.run, seams.radio.http, diagnostics,
-                             web.members.identity}),
+                             web.members.identity},
+               base.maintenance.start.stackStatus),
       ble(BleSideParts{base.maintenance, base.bluetooth, web, base.link,
                      supervision})
 {
