@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 75F8-A461-3C29-DB74
+// uses-cert: stamp-file GOLD 9C74-8706-EF84-DD5A
 /// @file
 /// A model of the settings of the BT1058 that answers the AT lines.
 #pragma once
@@ -28,14 +28,9 @@ inline ModelSettings rightSettings() { return {"1", "3", "35"}; }
 // uses-cert: stamp GOLD 6D90-B494-4B59-8473
 inline ModelSettings wrongSettings() { return {"0", "3", "35"}; }
 
-/// The PROFILE value of a source, taken from the line the board sends.
-// uses-cert: stamp GOLD 0020-6CB7-B946-9872
-inline std::string sourceProfile()
-{
-    const std::string_view line = bt1058::kAtProfileSetSource;
-    const std::size_t from = line.find('=') + 1;
-    return std::string(line.substr(from, line.find('\r') - from));
-}
+/// What PROFILE reads on a source: measured on board 3, 22/12 21:01 UTC.
+// uses-cert: stamp GOLD D541-83EF-ADC7-480B
+inline std::string sourceProfile() { return "339"; }
 
 /// The commands of the role a firmware accepts.
 enum class Roles { Modcfg, Profile, Neither };
@@ -67,7 +62,7 @@ inline Firmware v900(Roles roles) { return {"V9.0.0", roles}; }
 using Replies = std::vector<std::string>;
 
 /// Answers gets with the value and OK, everything else with OK.
-// uses-cert: stamp GOLD 3BAB-C25B-7C6C-6073
+// uses-cert: stamp GOLD FD5F-D359-701E-2BDF
 class ModuleModel {
 public:
     /// Starts with the settings of the factory.
@@ -115,7 +110,7 @@ private:
                (profile && firmware_.roles != Roles::Profile);
     }
 
-    // uses-cert: stamp GOLD CB5B-DEE2-3EB5-7791
+    // uses-cert: stamp GOLD 7FB4-52CF-6D44-D531
     void takeProfile(std::string_view line, Replies& replies)
     {
         constexpr std::string_view kSet = "AT+PROFILE=";
@@ -124,6 +119,8 @@ private:
         } else if (line.starts_with(kSet) && memory_ == Memory::Keeps) {
             profile_ = line.substr(kSet.size());
             profile_.erase(profile_.find('\r'));
+            // V2.1.2 takes 343 and reads it back without one bit.
+            profile_ = profile_ == "343" ? sourceProfile() : profile_;
         }
     }
 

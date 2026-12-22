@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5725-3F4B-323E-7A95
+// uses-cert: stamp-file GOLD A0D0-0FC4-838C-D1D2
 /// @file
 /// The command of the role of the BT1058.
 
@@ -13,20 +13,12 @@ namespace bt1058 {
 
 namespace {
 
-/// The value of a set line: what is between its equals sign and its end.
-// uses-cert: stamp GOLD F59A-E52D-94A7-AE1F
-constexpr std::string_view valueOf(std::string_view line) noexcept
-{
-    const std::string_view value = line.substr(line.find('=') + 1);
-    return value.substr(0, value.find('\r'));
-}
-
 /// The settings of the role, in the order of RoleCommand.
 constexpr auto kRoleSettings = std::to_array<BtSetting>({
     {kKeyModeSetting, kModeSource, BtAtCommand::ModeGet,
      BtAtCommand::ModeSetSource, SettingRestart::ByReboot},
-    {kKeyProfileSetting, valueOf(kAtProfileSetSource),
-     BtAtCommand::ProfileGet, BtAtCommand::ProfileSetSource,
+    {kKeyProfileSetting, kAtProfileReadSource, BtAtCommand::ProfileGet,
+     BtAtCommand::ProfileSetSource,
      SettingRestart::ByItself},
 });
 

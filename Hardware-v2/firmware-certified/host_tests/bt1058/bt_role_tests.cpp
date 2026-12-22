@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2C1D-0848-5CB3-7670
+// uses-cert: stamp-file GOLD 9FA1-007F-5880-5BAE
 /// @file
 /// The role of the module on each firmware, over a fake module.
 #include <gtest/gtest.h>
@@ -107,6 +107,21 @@ TEST_F(RoleFixture, V212SetsTheRoleWithProfile)
     EXPECT_EQ(reconciler_.action(), ReconcileAction::Done);
     EXPECT_EQ(writes(), 1);
     EXPECT_EQ(count("AT+MODCFG\r\n"), 0);
+}
+
+/// The module reads 339 after 343 was written: that is a source, on this
+/// power-up and on the next one.
+// uses-cert: stamp GOLD 8351-884D-75D8-9B8E
+TEST_F(RoleFixture, ASourceReadBackIsNotWrittenAgain)
+{
+    auto model = module(bt1058_test::v212());
+    runRound(model, KnownFirmware::V2_1_2);
+    runRound(model, KnownFirmware::V2_1_2);
+    reconciler_.newPowerUp();
+    runRound(model, KnownFirmware::V2_1_2);
+    EXPECT_EQ(model.profile(), bt1058_test::sourceProfile());
+    EXPECT_EQ(reconciler_.action(), ReconcileAction::Done);
+    EXPECT_EQ(count(kProfileSet), 1);
 }
 
 /// Settings already right: nothing is written, on every firmware.
