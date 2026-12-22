@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 28A7-0ADA-9589-3D0C
+// uses-cert: stamp-file GOLD 59FE-6530-50E0-B2E1
 /// @file
 /// The routes of the application API: path, method and the command each one
 /// needs. The static checks keep a GET from ever changing state.
@@ -139,6 +139,8 @@ constexpr std::array<ApiRoute, kDspRouteCount> kDspRoutes{{
     {kBeepPath, boot::HttpMethod::Post, commands::CommandId::AudioWrite},
     {kAudioResetPath, boot::HttpMethod::Post,
      commands::CommandId::AudioWrite},
+    {kAudioLevelsPath, boot::HttpMethod::Get, commands::CommandId::DspRead},
+    {kDspVuPath, boot::HttpMethod::Get, commands::CommandId::DspRead},
 }};
 
 /// The route that sends a binary body in blocks; its own handler serves it.

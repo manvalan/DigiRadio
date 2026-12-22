@@ -1312,7 +1312,9 @@ add_library(net_api
   ../components/net_api/src/calibration_failure.cpp
   ../components/net_api/src/enhancement_codec.cpp
   ../components/net_api/src/enhancement_endpoints.cpp
-  ../components/net_api/src/dsp_answers.cpp)
+  ../components/net_api/src/dsp_answers.cpp
+  ../components/net_api/src/meter_codec.cpp
+  ../components/net_api/src/meter_endpoints.cpp)
 target_include_directories(net_api PUBLIC ../components/net_api/include)
 target_link_libraries(net_api PUBLIC commands core boot_core svc_stations svc_clock
   power_core)
@@ -1544,6 +1546,10 @@ add_executable(enhancement_endpoint_tests
 target_link_libraries(enhancement_endpoint_tests PRIVATE net_api
   GTest::gtest_main)
 add_test(NAME enhancement_endpoint_tests COMMAND enhancement_endpoint_tests)
+
+add_executable(meter_endpoint_tests net_api/meter_endpoint_tests.cpp)
+target_link_libraries(meter_endpoint_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME meter_endpoint_tests COMMAND meter_endpoint_tests)
 
 add_executable(sleep_endpoint_tests net_api/sleep_endpoint_tests.cpp)
 target_link_libraries(sleep_endpoint_tests PRIVATE net_api GTest::gtest_main)

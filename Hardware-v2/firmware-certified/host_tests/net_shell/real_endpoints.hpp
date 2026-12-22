@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5CCC-A38D-F038-BF4B
+// uses-cert: stamp-file GOLD 067E-F827-0260-C510
 /// @file
 /// Every real endpoint of net_api over its fake port, as the ApiServer tests
 /// compose them.
@@ -12,6 +12,7 @@
 #include "api/clock_endpoint.hpp"
 #include "api/diag_endpoint.hpp"
 #include "api/enhancement_endpoints.hpp"
+#include "api/meter_endpoints.hpp"
 #include "api/follow_endpoints.hpp"
 #include "api/legacy_recovery_answer.hpp"
 #include "api/power_endpoint.hpp"
@@ -34,6 +35,7 @@
 #include "fake_enhancement_control.hpp"
 #include "fake_esp_http_api.hpp"
 #include "fake_follow_ports.hpp"
+#include "fake_level_meters.hpp"
 #include "fake_last_station.hpp"
 #include "fake_long_parts.hpp"
 #include "fake_radio_calibration.hpp"
@@ -274,7 +276,7 @@ struct CalibrationSide {
 };
 
 /// The real enhancement endpoints over their fake port.
-// uses-cert: stamp GOLD 9628-4FAB-F561-DCC9
+// uses-cert: stamp GOLD 1B9C-8BAC-C161-3130
 struct SoundSide {
     // uses-cert: stamp GOLD FE26-60F0-D648-D9B4
     explicit SoundSide(Ports& ports)
@@ -293,11 +295,39 @@ struct SoundSide {
     api::AudioProfileEndpoint profile;
 
     /// The references the server takes.
-    // uses-cert: stamp GOLD FCA2-CCB6-2789-3395
-    net_shell::AudioApiEndpoints all()
+    // uses-cert: stamp GOLD A8EE-76BD-813F-A156
+    net_shell::AudioApiEndpoints all(net_shell::DspApiEndpoints dsp)
     {
-        return {profile, {stereo, bass, beep, reset}};
+        return {profile, {stereo, bass, beep, reset}, dsp};
     }
+};
+
+/// The real DSP endpoints over their fake ports.
+// uses-cert: stamp GOLD C63C-7F9E-C6B4-3180
+struct DspSide {
+    // uses-cert: stamp GOLD 3FF6-C961-D941-F470
+    explicit DspSide(Ports& ports)
+        : levels(meters, ports.gate), vu(meters, ports.gate)
+    {
+    }
+
+    api_test::FakeLevelMeters meters;
+    api::LevelsEndpoint levels;
+    api::VuEndpoint vu;
+
+    /// The references the server takes.
+    // uses-cert: stamp GOLD 0FC2-A491-CAFA-05C5
+    net_shell::DspApiEndpoints all() { return {levels, vu}; }
+};
+
+/// The sides of the sound and of the DSP.
+// uses-cert: stamp GOLD F918-5B6C-2B9D-2F33
+struct SoundSides {
+    // uses-cert: stamp GOLD 00AF-3A7D-9109-6A95
+    explicit SoundSides(Ports& ports) : sound(ports), dsp(ports) {}
+
+    SoundSide sound;
+    DspSide dsp;
 };
 
 /// The sides of the extended routes.
@@ -335,11 +365,11 @@ struct LongSide {
 };
 
 /// Every real endpoint over its fake port.
-// uses-cert: stamp GOLD 656C-DE66-87CE-A038
+// uses-cert: stamp GOLD B8DD-C122-8DDB-4E12
 struct RealEndpoints {
     Ports ports;
     TunerSide tuner{ports};
-    SoundSide sound{ports};
+    SoundSides audio{ports};
     StationSide stations{ports};
     api::DiagEndpoint diag{ports.diag, ports.gate};
     AnalogSide analog{ports};
@@ -356,7 +386,7 @@ struct RealEndpoints {
     }
 
     /// The references the server takes.
-    // uses-cert: stamp GOLD A186-748E-ED1E-BC38
+    // uses-cert: stamp GOLD 2866-7345-5523-788A
     net_shell::ApiEndpoints all()
     {
         return {{tuner.status, tuner.services, tuner.tune, tuner.play,
@@ -364,7 +394,7 @@ struct RealEndpoints {
                   extended.meters.spectrum,
                   {extended.meters.slides, ports.gate},
                   extended.calibration.antenna}},
-                sound.all(),
+                audio.sound.all(audio.dsp.all()),
                 {stations.list, stations.remove, stations.reorder,
                  stations.reset, stations.tune},
                 diag,

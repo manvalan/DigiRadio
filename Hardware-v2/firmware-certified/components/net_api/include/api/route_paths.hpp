@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B628-EA7E-D0B9-781E
+// uses-cert: stamp-file GOLD A9EE-8603-A9C8-6B82
 /// @file
 /// Paths of the application API and the sizes of its route tables.
 #pragma once
@@ -124,6 +124,12 @@ constexpr char kBeepPath[] = "/api/audio/beep";
 /// Factory sound.
 constexpr char kAudioResetPath[] = "/api/audio/reset";
 
+/// Levels of the sound.
+constexpr char kAudioLevelsPath[] = "/api/audio/levels";
+
+/// Meters and analyser of the DSP.
+constexpr char kDspVuPath[] = "/api/dsp/vu";
+
 /// Rows of the tuner routes answered on the server task.
 constexpr std::size_t kTunerRouteCount = 4;
 
@@ -149,7 +155,7 @@ constexpr std::size_t kTimerRouteCount = 6;
 constexpr std::size_t kRadioRouteCount = 6;
 
 /// Rows of the audio and DSP routes.
-constexpr std::size_t kDspRouteCount = 4;
+constexpr std::size_t kDspRouteCount = 6;
 
 /// Rows of the routes that send a binary body in blocks.
 constexpr std::size_t kSlideRouteCount = 1;

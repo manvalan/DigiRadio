@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 79CA-5AC6-9CB7-A011
+// uses-cert: stamp-file GOLD C760-5F14-7A0A-4177
 /// @file
 /// Limits and tokens of the JSON exchanged with the app.
 #pragma once
@@ -115,6 +115,9 @@ constexpr int kMaxDecimals = 2;
 
 /// Most decimals of a number written finely, such as the Q of a filter.
 constexpr int kFineDecimals = 3;
+
+/// Significant digits a C++ stream prints by default.
+constexpr int kGeneralDigits = 6;
 
 /// Room for the longest double written without exponent.
 constexpr std::size_t kDecimalBufferSize = 320;

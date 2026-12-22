@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CBA8-BCA4-F2F4-1DB2
+// uses-cert: stamp-file GOLD 68D7-F3BD-3B34-6258
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -150,6 +150,19 @@ constexpr std::string_view kComplete = "complete";
 
 /// Members of the alternate frequency following.
 constexpr std::string_view kEnabled = "enabled";
+/// Members of the levels and of the meters.
+constexpr std::string_view kRadioInLeftDb = "radio_in_left_db";
+constexpr std::string_view kRadioInRightDb = "radio_in_right_db";
+constexpr std::string_view kBluetoothInLeftDb = "bluetooth_in_left_db";
+constexpr std::string_view kBluetoothInRightDb = "bluetooth_in_right_db";
+constexpr std::string_view kOutputLeftDb = "output_left_db";
+constexpr std::string_view kOutputRightDb = "output_right_db";
+constexpr std::string_view kRadio = "radio";
+constexpr std::string_view kBt = "bt";
+constexpr std::string_view kEsp32 = "esp32";
+constexpr std::string_view kOutBt = "out_bt";
+constexpr std::string_view kOutLine = "out_line";
+constexpr std::string_view kBands = "bands";
 /// Member of an enhancement level.
 constexpr std::string_view kLevel = "level";
 constexpr std::string_view kHunts = "hunts";
@@ -325,5 +338,8 @@ constexpr std::string_view kStationsDisagree = "stations_disagree";
 constexpr std::string_view kOutOfLimits = "out_of_limits";
 constexpr std::string_view kBootFailed = "boot_failed";
 constexpr std::string_view kNotMeasured = "not_measured";
+
+/// Error of the meters when the DSP cannot be read.
+constexpr std::string_view kDspUnavailable = "dsp_unavailable";
 
 }  // namespace api::tokens
