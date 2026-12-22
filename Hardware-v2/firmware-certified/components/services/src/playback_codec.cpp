@@ -1,7 +1,9 @@
-// uses-cert: stamp-file GOLD 6A43-8806-103B-7418
+// uses-cert: stamp-file GOLD E661-AFB4-FC29-D7B5
 /// @file
 /// Byte layout of the stored playback state.
 
+#include "core/crc32.hpp"
+#include "core/little_endian.hpp"
 #include "svc/playback_codec.hpp"
 
 #include <cstddef>
@@ -11,9 +13,8 @@
 #include <span>
 #include <vector>
 
-#include "ble_maint/crc32.hpp"
-#include "svc/little_endian.hpp"
 #include "svc/playback_constants.hpp"
+#include "svc/stored_volume.hpp"
 #include "svc/tune_target_codec.hpp"
 
 namespace svc {
@@ -44,30 +45,43 @@ std::expected<std::optional<TuneTarget>, PlaybackDecodeError> stationAt(
 }
 
 /// Checks the CRC-32 stored after the fields.
-// uses-cert: stamp GOLD 7E9D-BC8C-DF88-A663
+// uses-cert: stamp GOLD B5A3-90F0-9403-D28A
 std::expected<void, PlaybackDecodeError> checkChecksum(
     std::span<const std::uint8_t> bytes)
 {
-    const std::uint32_t stored =
-        readWord(bytes.subspan(kPlaybackChecksumOffset));
-    if (ble_maint::crc32(bytes.first(kPlaybackChecksumOffset)) != stored) {
+    const std::size_t body = bytes.size() - kPlaybackChecksumBytes;
+    if (core::crc32(bytes.first(body)) != core::readU32Le(bytes, body)) {
         return std::unexpected(PlaybackDecodeError::Corrupt);
     }
     return {};
 }
 
+/// Bytes of a stored state of that version, or nothing for an unknown one.
+// uses-cert: stamp GOLD C5F8-E9CE-89AD-6603
+std::optional<std::size_t> storedBytesOf(std::uint8_t version)
+{
+    if (version == kPlaybackFormatVersion) {
+        return kPlaybackStoredBytes;
+    }
+    if (version == kPlaybackSecondFormatVersion) {
+        return kPlaybackSecondStoredBytes;
+    }
+    return std::nullopt;
+}
+
 /// Checks that there is something, of a known version and of the right size.
-// uses-cert: stamp GOLD 67A6-62E4-63A5-37CF
+// uses-cert: stamp GOLD 98ED-3BFF-8DA5-CADC
 std::expected<void, PlaybackDecodeError> checkFrame(
     std::span<const std::uint8_t> bytes)
 {
     if (bytes.empty()) {
         return std::unexpected(PlaybackDecodeError::Corrupt);
     }
-    if (bytes[kPlaybackVersionOffset] != kPlaybackFormatVersion) {
+    const auto size = storedBytesOf(bytes[kPlaybackVersionOffset]);
+    if (!size) {
         return std::unexpected(PlaybackDecodeError::UnknownVersion);
     }
-    if (bytes.size() != kPlaybackStoredBytes) {
+    if (bytes.size() != *size) {
         return std::unexpected(PlaybackDecodeError::Corrupt);
     }
     return checkChecksum(bytes);
@@ -84,30 +98,11 @@ bool hasKnownFields(std::span<const std::uint8_t> bytes)
                static_cast<std::uint8_t>(AudioSource::Esp32);
 }
 
-}  // namespace
-
-// uses-cert: stamp GOLD CBEA-AD74-EB4C-4C30
-std::vector<std::uint8_t> PlaybackCodec::encode(const PlaybackState& state)
-{
-    const auto station = state.lastStation();
-    std::vector<std::uint8_t> bytes{
-        kPlaybackFormatVersion,
-        static_cast<std::uint8_t>(station.has_value())};
-    TuneTargetCodec::append(bytes, station.value_or(TuneTarget{}));
-    bytes.push_back(static_cast<std::uint8_t>(state.volumeDb()));
-    bytes.push_back(static_cast<std::uint8_t>(state.source()));
-    appendWord(bytes, ble_maint::crc32(bytes));
-    return bytes;
-}
-
-// uses-cert: stamp GOLD 42B0-D0E8-93D9-598D
-std::expected<PlaybackState, PlaybackDecodeError> PlaybackCodec::decode(
+/// The state of the fields of a checked frame, in the current layout.
+// uses-cert: stamp GOLD 787B-0515-3C52-63B1
+std::expected<PlaybackState, PlaybackDecodeError> readFields(
     std::span<const std::uint8_t> bytes)
 {
-    const std::expected<void, PlaybackDecodeError> frame = checkFrame(bytes);
-    if (!frame) {
-        return std::unexpected(frame.error());
-    }
     if (!hasKnownFields(bytes)) {
         return std::unexpected(PlaybackDecodeError::Corrupt);
     }
@@ -115,10 +110,47 @@ std::expected<PlaybackState, PlaybackDecodeError> PlaybackCodec::decode(
     if (!station) {
         return std::unexpected(station.error());
     }
+    const auto volume = readVolume(bytes, kPlaybackVolumeOffset);
+    if (!volume) {
+        return std::unexpected(PlaybackDecodeError::OutOfRange);
+    }
     return PlaybackState::create(
-        *station,
-        static_cast<std::int8_t>(bytes[kPlaybackVolumeOffset]),
+        *station, *volume,
         static_cast<AudioSource>(bytes[kPlaybackSourceOffset]));
+}
+
+}  // namespace
+
+// uses-cert: stamp GOLD DB2E-CB67-A128-DBCE
+std::vector<std::uint8_t> PlaybackCodec::encode(const PlaybackState& state)
+{
+    const auto station = state.lastStation();
+    std::vector<std::uint8_t> bytes{
+        kPlaybackFormatVersion,
+        static_cast<std::uint8_t>(station.has_value())};
+    if (station) {
+        TuneTargetCodec::append(bytes, *station);
+    } else {
+        TuneTargetCodec::appendAbsent(bytes);
+    }
+    appendVolume(bytes, state.volume());
+    bytes.push_back(static_cast<std::uint8_t>(state.source()));
+    core::appendU32Le(bytes, core::crc32(bytes));
+    return bytes;
+}
+
+// uses-cert: stamp GOLD 0578-E518-8D41-C5AA
+std::expected<PlaybackState, PlaybackDecodeError> PlaybackCodec::decode(
+    std::span<const std::uint8_t> bytes)
+{
+    const std::expected<void, PlaybackDecodeError> frame = checkFrame(bytes);
+    if (!frame) {
+        return std::unexpected(frame.error());
+    }
+    if (bytes[kPlaybackVersionOffset] == kPlaybackSecondFormatVersion) {
+        return readFields(withWideVolume(bytes, kPlaybackVolumeOffset));
+    }
+    return readFields(bytes);
 }
 
 }  // namespace svc

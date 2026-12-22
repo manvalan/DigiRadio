@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DF90-75C4-9341-3E74
+// uses-cert: stamp-file GOLD B238-A44B-5DAF-1E6B
 /// @file
 /// Host tests of one tick of the DSP task: service step, one mailbox command
 /// and the published snapshot.
@@ -8,47 +8,19 @@
 #include <cstdint>
 #include <vector>
 
+#include "dsp/dsp_service_constants.hpp"
 #include "dsp/dsp_task_tick.hpp"
-#include "dsp/safeload.hpp"
+#include "dsp/snapshot_run_state.hpp"
 #include "dsp_test_constants.hpp"
 #include "mailbox_test_constants.hpp"
 #include "safeload_log.hpp"
-#include "service_bench.hpp"
+#include "task_bench.hpp"
 
 namespace {
 
 using dsp::test::kNoWait;
 using State = dsp::DspState;
-
-/// The service with its controls, mailbox, snapshot and tick.
-// uses-cert: stamp GOLD C724-CE41-A8A3-191A
-struct TaskBench : dsp::test::Bench {
-    // uses-cert: stamp GOLD 3369-FAC4-0B2C-53B9
-    TaskBench()
-    {
-        preload(dsp::test::kMasterVolLeftCell, dsp::test::kStartWord);
-        preload(dsp::test::kMasterVolRightCell, dsp::test::kStartWord);
-        preload(dsp::test::kSourceMuteLeftCell, dsp::test::kUnityCell);
-        preload(dsp::test::kSourceMuteRightCell, dsp::test::kUnityCell);
-    }
-
-    /// Puts one word in a cell of the chip.
-    // uses-cert: stamp GOLD 21C0-3401-C017-7E60
-    void preload(std::uint16_t cell, std::int32_t word)
-    {
-        const auto bytes = dsp::cellBytes(word);
-        board.bus.preload(cell, {bytes.begin(), bytes.end()});
-    }
-
-    /// Controls over the service.
-    dsp::AudioControls controls{{board.bus, board.delay, service}};
-    /// Commands of the other tasks.
-    dsp::AudioMailbox mailbox;
-    /// Published status.
-    dsp::AudioSnapshot snapshot;
-    /// The tick under test.
-    dsp::DspTaskTick task{{service, controls, mailbox, snapshot}};
-};
+using dsp::test::TaskBench;
 
 /// The answer a command already has.
 // uses-cert: stamp GOLD 1874-142D-F1CA-9891
@@ -86,7 +58,7 @@ TEST(DspTaskTick, RefusesAllCommandsWithoutSupply)
 }
 
 /// A failed bring-up refuses commands and publishes its cause.
-// uses-cert: stamp GOLD 4DB1-552E-ACD3-DC35
+// uses-cert: stamp GOLD F256-D2B6-E1A2-88EF
 TEST(DspTaskTick, RefusesCommandsAfterAFailedStart)
 {
     TaskBench bench;
@@ -95,13 +67,26 @@ TEST(DspTaskTick, RefusesCommandsAfterAFailedStart)
     const auto actions = bench.board.log.size();
     const auto ticket = bench.mailbox.submit(dsp::Mute{}).value();
     bench.task.tick();
-    EXPECT_EQ(answerOf(bench, ticket).error(),
-              dsp::DspError::CoreNotRunning);
+    EXPECT_EQ(answerOf(bench, ticket).error(), dsp::DspError::Unhealthy);
     EXPECT_EQ(bench.board.log.size(), actions);
     const auto seen = bench.snapshot.latest();
     EXPECT_EQ(seen.state, State::Failed);
     EXPECT_EQ(seen.lastError, dsp::DspError::PllNoLock);
     EXPECT_EQ(seen.audio.error(), dsp::DspError::CoreNotRunning);
+}
+
+/// A command taken and never completed is answered once the service no
+/// longer runs, so its slot does not stay taken.
+// uses-cert: stamp GOLD C5AA-67ED-9569-613E
+TEST(DspTaskTick, AnswersATakenCommandWhenTheSupplyGoes)
+{
+    TaskBench bench;
+    bench.task.tick();
+    const auto ticket = bench.mailbox.submit(dsp::Mute{}).value();
+    ASSERT_TRUE(bench.mailbox.takeNext());
+    bench.board.power.switchOff();
+    bench.task.tick();
+    EXPECT_EQ(answerOf(bench, ticket).error(), dsp::DspError::NotPowered);
 }
 
 /// Running: the snapshot holds what the chip holds, not a default.
@@ -190,13 +175,13 @@ TEST(DspTaskTick, DoesNotCarryOutATimedOutCommand)
 }
 
 /// A command that fails gives its cause to its waiter.
-// uses-cert: stamp GOLD 00F6-A982-6624-487F
+// uses-cert: stamp GOLD C4B8-CE65-8DD8-1DAE
 TEST(DspTaskTick, AnswersWithTheCauseOfAFailedCommand)
 {
     TaskBench bench;
     bench.task.tick();
     const auto ticket = bench.mailbox.submit(
-        dsp::SetVolumeDb{dsp::test::kAboveFullDb}).value();
+        dsp::SetVolumeDb{dsp::test::kAboveTopDb}).value();
     bench.task.tick();
     EXPECT_EQ(answerOf(bench, ticket).error(), dsp::DspError::BadArgument);
 }
@@ -225,4 +210,53 @@ TEST(DspTaskTick, ForgetsTheAudioWhenTheSupplyGoes)
     EXPECT_EQ(seen.state, State::AnalogOff);
     ASSERT_FALSE(seen.audio);
     EXPECT_EQ(seen.audio.error(), dsp::DspError::NotPowered);
+}
+
+/// The status carries what is known of the core and when it was taken.
+// uses-cert: stamp GOLD DB10-73E8-DB52-9735
+TEST(DspTaskTick, PublishesTheCoreAndTheInstant)
+{
+    TaskBench bench;
+    bench.board.clock.advance(dsp::kSnapshotStale);
+    bench.task.tick();
+    const auto seen = bench.snapshot.latest();
+    EXPECT_EQ(seen.core.seen, dsp::CoreSeen::Running);
+    EXPECT_EQ(seen.takenAt, bench.board.clock.now());
+}
+
+/// While the core is suspect the commands are refused and the audio is not
+/// claimed; a good read brings both back.
+// uses-cert: stamp GOLD 6201-C831-B6C0-9A9B
+TEST(DspTaskTick, RefusesCommandsWhileTheCoreIsSuspect)
+{
+    TaskBench bench;
+    bench.task.tick();
+    bench.task.tick();
+    bench.serve(dsp::test::kCoreStatusAddress, dsp::test::kStoppedCore);
+    bench.board.clock.advance(dsp::kCoreCheckPeriod);
+    const auto writes = bench.board.bus.writes().size();
+    const auto ticket = bench.mailbox.submit(dsp::Mute{}).value();
+    bench.task.tick();
+    EXPECT_EQ(answerOf(bench, ticket).error(), dsp::DspError::Unhealthy);
+    EXPECT_EQ(bench.board.bus.writes().size(), writes);
+    EXPECT_EQ(bench.snapshot.latest().state, State::Running);
+    EXPECT_EQ(bench.snapshot.latest().core.seen, dsp::CoreSeen::Suspect);
+    EXPECT_FALSE(bench.snapshot.latest().audio);
+    bench.serve(dsp::test::kCoreStatusAddress, dsp::test::kCoreRunning);
+    bench.task.tick();
+    EXPECT_EQ(bench.snapshot.latest().core.seen, dsp::CoreSeen::Running);
+    EXPECT_TRUE(bench.snapshot.latest().audio);
+}
+
+/// The query of the other tasks is answered without touching the bus.
+// uses-cert: stamp GOLD CA76-1776-309B-7713
+TEST(DspTaskTick, RunStateQueryLeavesTheBusAlone)
+{
+    TaskBench bench;
+    bench.task.tick();
+    const dsp::SnapshotRunState state{
+        bench.snapshot, bench.board.power, bench.board.clock};
+    const auto actions = bench.board.log.size();
+    EXPECT_TRUE(state.running());
+    EXPECT_EQ(bench.board.log.size(), actions);
 }
