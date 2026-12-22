@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 71A3-BE24-65D7-474B
+// uses-cert: stamp-file GOLD 4DCD-5543-1F65-7C4D
 /// @file
 /// Fields of the "radio" object, in the order the card shows them.
 
@@ -12,19 +12,20 @@
 #include "radio/dab_channel.hpp"
 #include "radio/radio_error_name.hpp"
 #include "radio_health/health_member_constants.hpp"
+#include "radio_health/store_member.hpp"
+#include "radio_health/store_member_constants.hpp"
 
 namespace radio_health {
 
 namespace {
 
-/// Writes the band and the outcome of the last boot.
-// uses-cert: stamp GOLD 41BE-1AE0-0481-8B2E
-void addBoot(boot::JsonObjectBuilder& json, const radio::RadioBoot& chip)
+/// Writes the band and whether the chip runs its firmware.
+// uses-cert: stamp GOLD E81B-387E-7F5C-4CC2
+void addBand(boot::JsonObjectBuilder& json, const radio::RadioBoot& chip)
 {
     json.addText(kBandField, kBandNames[std::to_underlying(chip.band)]);
     json.addLiteral(kBootedField,
                     chip.booted ? boot::kJsonTrue : boot::kJsonFalse);
-    json.addNumber(kBootMsField, chip.durationMs);
 }
 
 /// Writes a number that may be negative.
@@ -88,19 +89,30 @@ void addError(boot::JsonObjectBuilder& json, const radio::RadioHealth& health)
     }
 }
 
+/// Writes the store, when it was inspected.
+// uses-cert: stamp GOLD 6696-9291-7790-82C6
+void addStore(boot::JsonObjectBuilder& json, const radio::RadioHealth& health)
+{
+    if (health.store.has_value()) {
+        json.addLiteral(kStoreField, renderStoreMember(*health.store));
+    }
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD 2B7B-2CFA-E32C-E0E2
+// uses-cert: stamp GOLD F427-F9EC-A07B-7394
 std::string renderRadioMember(const radio::RadioHealth& health)
 {
     boot::JsonObjectBuilder json;
     json.addLiteral(kAnalogField,
                     health.analog ? boot::kJsonTrue : boot::kJsonFalse);
     if (health.analog) {
-        addBoot(json, health.chip);
+        addBand(json, health.chip);
+        json.addNumber(kBootMsField, health.chip.durationMs);
         addMeasure(json, health);
         addError(json, health);
     }
+    addStore(json, health);
     return json.str();
 }
 
