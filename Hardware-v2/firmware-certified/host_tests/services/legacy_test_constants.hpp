@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD 4782-57B9-EBA2-04E6
+// uses-cert: stamp-file GOLD 3CE6-F438-BFE5-21C2
 /// @file
 /// Values used by the tests of the legacy station migration.
 #pragma once
 
+#include "core/quantity.hpp"
 #include <array>
 #include <cstddef>
 #include <cstdint>
@@ -68,7 +69,7 @@ inline constexpr char kValidList[] =
     R"("dab_freq_index":12,"dab_service_id":20993,"dab_component_id":7}]})";
 inline constexpr char kFirstName[] = "Rai 3";
 inline constexpr char kSecondName[] = "Radio X";
-inline constexpr std::uint32_t kFirstKhz = 99500;
+inline constexpr core::Frequency<core::kHz> kFirstKhz{99500};
 inline constexpr int kFirstSlot = 1;
 inline constexpr std::uint8_t kSecondIndex = 12;
 inline constexpr std::uint32_t kSecondService = 20993;
@@ -137,8 +138,8 @@ inline constexpr char kListStart[] = "{\"stations\":[";
 inline constexpr char kListEnd[] = "]}";
 inline constexpr char kStationStart[] =
     "{\"name\":\"N\",\"band\":\"fm\",\"fm_frequency_khz\":";
-inline constexpr std::uint32_t kSpacingKhz = 100;
-inline constexpr std::uint32_t kLowestKhz = 87500;
+inline constexpr core::Frequency<core::kHz> kSpacingKhz{100};
+inline constexpr core::Frequency<core::kHz> kLowestKhz{87500};
 inline constexpr std::size_t kOneTooMany = 21;
 inline constexpr std::size_t kManyEmptyObjects = 300;
 inline constexpr int kCounterCeiling = 255;
