@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DF13-5F48-72CF-541D
+// uses-cert: stamp-file GOLD D03B-52F2-2A0F-BF75
 /// @file
 /// What a RadioService is given.
 #pragma once
@@ -6,6 +6,7 @@
 #include "radio/alive.hpp"
 #include "radio/analog_window.hpp"
 #include "radio/boot_loader.hpp"
+#include "radio/crystal_settings.hpp"
 #include "radio/flash_reader.hpp"
 #include "radio/si_transport.hpp"
 #include "radio/stc_waiter.hpp"
@@ -14,7 +15,7 @@ namespace radio {
 
 /// Collaborators of the service. All must outlive it. Only the task that
 /// runs the service may use the loader, the transport and the waiter.
-// uses-cert: stamp GOLD 9FA5-1ED9-E541-67FB
+// uses-cert: stamp GOLD BD11-D775-1A09-F065
 struct RadioParts {
     /// Boot of the chip.
     BootLoader& loader;
@@ -29,6 +30,8 @@ struct RadioParts {
     AnalogWindow& window;
     /// Watchdog of the task.
     IAlive& alive;
+    /// The crystal values in use; the loader boots with them.
+    const CrystalSettings& crystal;
 };
 
 }  // namespace radio

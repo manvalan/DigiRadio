@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4DCD-5543-1F65-7C4D
+// uses-cert: stamp-file GOLD 7716-9256-9ADD-4DEE
 /// @file
 /// Fields of the "radio" object, in the order the card shows them.
 
@@ -14,6 +14,8 @@
 #include "radio_health/health_member_constants.hpp"
 #include "radio_health/store_member.hpp"
 #include "radio_health/store_member_constants.hpp"
+#include "radio_health/xtal_member.hpp"
+#include "radio_health/xtal_member_constants.hpp"
 
 namespace radio_health {
 
@@ -98,9 +100,19 @@ void addStore(boot::JsonObjectBuilder& json, const radio::RadioHealth& health)
     }
 }
 
+/// Writes the crystal, when it is known.
+// uses-cert: stamp GOLD 4DFD-7DFB-433E-35E3
+void addCrystal(boot::JsonObjectBuilder& json,
+                const radio::RadioHealth& health)
+{
+    if (health.crystal.has_value()) {
+        json.addLiteral(kXtalField, renderXtalMember(*health.crystal));
+    }
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD F427-F9EC-A07B-7394
+// uses-cert: stamp GOLD 807E-65BB-A1F7-E7F0
 std::string renderRadioMember(const radio::RadioHealth& health)
 {
     boot::JsonObjectBuilder json;
@@ -113,6 +125,7 @@ std::string renderRadioMember(const radio::RadioHealth& health)
         addError(json, health);
     }
     addStore(json, health);
+    addCrystal(json, health);
     return json.str();
 }
 

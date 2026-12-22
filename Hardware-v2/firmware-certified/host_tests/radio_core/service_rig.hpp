@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B100-AC6A-1140-0393
+// uses-cert: stamp-file GOLD 8E25-DD79-A675-28B7
 /// @file
 /// A RadioService over the fakes.
 #pragma once
@@ -9,6 +9,7 @@
 #include "crystal_values.hpp"
 #include "fake_flash_reader.hpp"
 #include "image_test_constants.hpp"
+#include "radio/crystal_settings.hpp"
 #include "radio/gated_reset_pin.hpp"
 #include "radio/gated_spi_device.hpp"
 #include "radio/post_boot_configurator.hpp"
@@ -28,7 +29,7 @@ enum class StoreSetup : std::uint8_t {
 };
 
 /// Flash, analog side and watchdog.
-// uses-cert: stamp GOLD 9B31-C800-533E-2848
+// uses-cert: stamp GOLD A010-15D6-DC31-C6D6
 struct ServiceSeams {
     /// Prepares the store.
     // uses-cert: stamp GOLD 5EAD-08AB-FD4F-AFCB
@@ -65,7 +66,7 @@ struct ServiceSeams {
     /// Watchdog.
     FakeAlive alive;
     /// Crystal values of the boot.
-    FixedPowerUp source;
+    radio::CrystalSettings crystal{kBootResolved};
 };
 
 /// The analog window and the gates of the chip.
@@ -123,7 +124,7 @@ struct ServiceWires {
 };
 
 /// The service and everything around it.
-// uses-cert: stamp GOLD F955-557A-45D1-0234
+// uses-cert: stamp GOLD FB29-FFD9-5442-45CC
 struct ServiceRig {
     /// A rig with this store.
     // uses-cert: stamp GOLD 7122-38AB-E928-187D
@@ -144,11 +145,11 @@ struct ServiceRig {
         {wires.transport, wires.gates.rstb, wires.delay, bench.time,
          wires.setup},
         {images.patch, images.fm, images.dab},
-        seams.source};
+        seams.crystal};
     /// The unit under test.
     radio::RadioService service{{loader, wires.transport, wires.stc,
                                  seams.flash, wires.gates.window,
-                                 seams.alive}};
+                                 seams.alive, seams.crystal}};
 
     /// The opcodes written to the chip, oldest first.
     // uses-cert: stamp GOLD D0C2-3DF8-61DD-8BD7

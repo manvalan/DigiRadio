@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A4C5-2D39-4043-9A78
+// uses-cert: stamp-file GOLD 6FAB-60ED-A9F3-DEBE
 /// @file
 /// The groups a RadioStack is made of.
 #pragma once
@@ -13,6 +13,7 @@
 #include "radio/analog_window.hpp"
 #include "radio/beating_delay.hpp"
 #include "radio/boot_loader.hpp"
+#include "radio/crystal_settings.hpp"
 #include "radio/cts_waiter.hpp"
 #include "radio/gated_reset_pin.hpp"
 #include "radio/gated_spi_device.hpp"
@@ -40,7 +41,7 @@
 namespace radio_shell {
 
 /// The lines of the chip and what gates them. All must outlive the stack.
-// uses-cert: stamp GOLD C703-E51D-3D71-995D
+// uses-cert: stamp GOLD 756D-AE61-16DC-B714
 struct RadioBoardSeams {
     /// Analog gate, which also floats the lines below.
     const platform::AnalogGate& gate;
@@ -54,8 +55,8 @@ struct RadioBoardSeams {
     IReopenableSpi& spi;
     /// Main flash, which holds the image store.
     const IFlashChipApi& flash;
-    /// Crystal values of the next boot.
-    const radio::IPowerUpSource& crystal;
+    /// Crystal values in use.
+    const radio::CrystalSettings& crystal;
 };
 
 /// Time and tasks. All must outlive the stack.

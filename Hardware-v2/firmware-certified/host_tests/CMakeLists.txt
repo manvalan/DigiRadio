@@ -967,6 +967,7 @@ add_test(NAME radio_health_tests COMMAND radio_health_tests)
 add_library(radio_health
   ../components/radio_health/src/health_member.cpp
   ../components/radio_health/src/store_member.cpp
+  ../components/radio_health/src/xtal_member.cpp
   ../components/radio_health/src/radio_health_section.cpp
   ../components/radio_health/src/radio_health_bridge.cpp)
 target_include_directories(radio_health PUBLIC
@@ -1526,7 +1527,8 @@ add_test(NAME radio_brief_tests COMMAND radio_brief_tests)
 add_library(radio_api
   ../components/radio_api/src/port_failure_map.cpp
   ../components/radio_api/src/tuner_view_map.cpp
-  ../components/radio_api/src/tuner_control_adapter.cpp)
+  ../components/radio_api/src/tuner_control_adapter.cpp
+  ../components/radio_api/src/xtal_diag.cpp)
 target_include_directories(radio_api PUBLIC
   ../components/radio_api/include)
 target_link_libraries(radio_api PUBLIC radio_core net_api)
@@ -1738,3 +1740,13 @@ target_include_directories(crystal_adapters_tests PRIVATE radio_core
 target_link_libraries(crystal_adapters_tests
   PRIVATE radio_shell_logic boot_shell_fakes GTest::gtest_main)
 add_test(NAME crystal_adapters_tests COMMAND crystal_adapters_tests)
+add_executable(xtal_member_tests radio_health/xtal_member_tests.cpp)
+target_include_directories(xtal_member_tests PRIVATE radio_core)
+target_link_libraries(xtal_member_tests
+  PRIVATE radio_health GTest::gtest_main)
+add_test(NAME xtal_member_tests COMMAND xtal_member_tests)
+
+add_executable(xtal_diag_tests radio_api/xtal_diag_tests.cpp)
+target_include_directories(xtal_diag_tests PRIVATE radio_core)
+target_link_libraries(xtal_diag_tests PRIVATE radio_api GTest::gtest_main)
+add_test(NAME xtal_diag_tests COMMAND xtal_diag_tests)

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3951-F276-1E38-9DC0
+// uses-cert: stamp-file GOLD 0126-98A2-F5EB-E379
 /// @file
 /// Host tests of the beating pause: the longest silence of a cold tune.
 
@@ -101,7 +101,7 @@ struct BeatingWires {
 };
 
 /// A service whose waits beat, on a chip the test can hold back.
-// uses-cert: stamp GOLD 6AC3-3C4F-651C-2FEE
+// uses-cert: stamp GOLD 09C7-1666-6261-B843
 struct ColdTune {
     radio_test::Bench bench;
     radio_test::ServiceChip chip{bench.chip};
@@ -112,10 +112,10 @@ struct ColdTune {
         {wires.transport, wires.lines.gates.rstb, wires.pause.delay, bench.time,
          wires.setup},
         {images.patch, images.fm, images.dab},
-        seams.source};
+        seams.crystal};
     radio::RadioService service{{loader, wires.transport, wires.stc,
                                  seams.flash, wires.lines.gates.window,
-                                 wires.pause.alive}};
+                                 wires.pause.alive, seams.crystal}};
 };
 
 // uses-cert: stamp GOLD 259C-ACDB-17E7-E8CA
