@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5337-340C-D5C2-B68F
+// uses-cert: stamp-file GOLD 26CE-1C77-861E-77F8
 /// @file
 /// MdnsAnnouncer over a fake responder.
 #include <gtest/gtest.h>
@@ -38,7 +38,7 @@ TEST(MdnsHostname, PadsEveryByteToTwoDigits)
     EXPECT_EQ(net_shell::mdnsHostname(kPaddedMac), "igiradio-0A0001");
 }
 
-// uses-cert: stamp GOLD D7F5-3B25-48CE-D6A6
+// uses-cert: stamp GOLD FF7E-A283-FE5A-4A85
 TEST_F(MdnsAnnouncerTest, AnnouncesTheHostnameAndTheHttpService)
 {
     ASSERT_TRUE(announcer_.announce().has_value());
@@ -48,7 +48,7 @@ TEST_F(MdnsAnnouncerTest, AnnouncesTheHostnameAndTheHttpService)
     EXPECT_EQ(api_.state.service.instance, api_.state.hostname);
     EXPECT_EQ(api_.state.service.type, "_http");
     EXPECT_EQ(api_.state.service.proto, "_tcp");
-    EXPECT_EQ(api_.state.service.port, boot::kHttpPort);
+    EXPECT_EQ(api_.state.service.port, boot::kHttpPort.value().value());
 }
 
 // uses-cert: stamp GOLD B1E5-9EF2-1651-8381

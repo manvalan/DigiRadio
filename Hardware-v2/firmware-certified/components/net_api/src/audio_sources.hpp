@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 81A6-6DEC-A8AD-E2FE
+// uses-cert: stamp-file GOLD 3F2D-2B4E-AFBF-3549
 /// @file
 /// The token of each audio source, for writing and for reading.
 #pragma once
@@ -20,7 +20,7 @@ struct AudioSourceToken {
     std::string_view token;
 };
 
-/// Every source.
+/// Every source the app has a token for.
 inline constexpr std::array<AudioSourceToken, 3> kAudioSources{{
     {AudioSource::Radio, tokens::kSourceRadio},
     {AudioSource::Bluetooth, tokens::kSourceBluetooth},

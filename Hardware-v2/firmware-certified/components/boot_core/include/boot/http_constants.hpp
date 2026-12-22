@@ -1,14 +1,17 @@
-// uses-cert: stamp-file GOLD 9ACE-4D97-97E3-0391
+// uses-cert: stamp-file GOLD 0EA8-7425-031F-D26D
 /// @file
 /// Port and paths of the HTTP endpoints used by the boot path.
 #pragma once
 
 #include <cstdint>
 
+#include "core/id_ranges.hpp"
+
 namespace boot {
 
 /// TCP port of the device HTTP server.
-constexpr std::uint16_t kHttpPort = 80;
+constexpr core::TcpPort kHttpPort =
+    core::TcpPort::fixed(core::Id<core::TcpPortTag>{80});
 
 /// Endpoint that reports the state of the device.
 constexpr char kHealthPath[] = "/api/health";

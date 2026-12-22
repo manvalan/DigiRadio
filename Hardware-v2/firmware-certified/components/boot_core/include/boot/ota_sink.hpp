@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5FC3-0EB1-1667-5DD0
+// uses-cert: stamp-file GOLD 20A8-C282-C84A-4D5B
 /// @file
 /// Destination of the bytes of a firmware image being received.
 #pragma once
@@ -7,6 +7,9 @@
 #include <cstdint>
 #include <expected>
 #include <span>
+
+#include "boot/slot_info.hpp"
+#include "core/quantity.hpp"
 
 namespace boot {
 
@@ -17,15 +20,15 @@ enum class SinkError { Rejected, StorageFailed };
 ///
 /// A session calls begin() once, then write() for each block and finish()
 /// once. abort() is called when the transfer is given up, after any error.
-// uses-cert: stamp GOLD 39BC-50AF-3093-39A5
+// uses-cert: stamp GOLD FC24-DB23-FF77-B2F7
 class IOtaSink {
 public:
     /// Lets the concrete sink release its resources.
     virtual ~IOtaSink() = default;
 
-    /// Prepares the slot to receive size bytes.
-    virtual std::expected<void, SinkError> begin(std::uint8_t slot,
-                                                 std::size_t size) = 0;
+    /// Prepares the slot to receive an image of the given size.
+    virtual std::expected<void, SinkError> begin(
+        SlotNumber slot, core::Size<core::bytes> size) = 0;
 
     /// Stores the next block of the image.
     virtual std::expected<void, SinkError> write(

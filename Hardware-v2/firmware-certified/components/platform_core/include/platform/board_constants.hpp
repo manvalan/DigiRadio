@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7F40-105E-61E8-827A
+// uses-cert: stamp-file GOLD A00D-6F72-B9B5-4BBC
 /// @file
 /// Pin numbers, bus addresses and probe limits of the DigiRadio v2 board.
 /// This file holds values only, so that every number has one name.
@@ -118,6 +118,11 @@ constexpr std::uint32_t kProbeMaxSeconds = 300;
 /// Milliseconds after ENABLE_ANALOG goes high before the analog pins may be
 /// driven.
 constexpr std::uint32_t kAnalogSettleMs = 100;
+
+/// Elapsed time, in milliseconds, from which a difference of two clock
+/// readings means the later one was taken before power-on: half the range
+/// of the 32-bit clock.
+constexpr std::uint32_t kAnalogBeforePowerOnMs = 0x80000000U;
 
 /// Number of ESP32 pins the schematic wires to the analog domain.
 constexpr std::size_t kAnalogDomainPinCount = 18;

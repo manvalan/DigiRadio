@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5D26-86F5-CDC2-94D0
+// uses-cert: stamp-file GOLD 14DF-09F9-99FA-35C9
 /// @file
 /// Host tests of the OTA session, run against a fake sink.
 
@@ -10,6 +10,7 @@
 
 #include <gtest/gtest.h>
 
+#include "boot/byte_size.hpp"
 #include "boot/ota_session.hpp"
 #include "boot/ota_sink.hpp"
 #include "boot/partition_constants.hpp"
@@ -24,7 +25,7 @@ using Block = std::vector<std::uint8_t>;
 using Result = std::expected<void, OtaSessionError>;
 
 /// Index of the slot the image is written to.
-constexpr std::uint8_t kTargetSlot = 0;
+constexpr boot::SlotNumber kTargetSlot{0};
 
 /// Size of the first block of the usual transfer.
 constexpr std::size_t kFirstBlockBytes = 1;
@@ -48,16 +49,17 @@ struct SinkEvent {
 };
 
 /// Sink that records every call and fails the one asked for.
-// uses-cert: stamp GOLD 7EEE-5301-2BCD-037F
+// uses-cert: stamp GOLD 828F-3797-D922-9BCE
 class FakeSink final : public boot::IOtaSink {
 public:
     /// Records the call; fails it when asked to.
-    // uses-cert: stamp GOLD FA05-DCF3-3F76-B3D0
-    std::expected<void, SinkError> begin(std::uint8_t slot,
-                                         std::size_t size) override
+    // uses-cert: stamp GOLD 25D1-420F-7FCC-7E8E
+    std::expected<void, SinkError> begin(boot::SlotNumber slot,
+                                         core::Size<core::bytes> size) override
     {
         beginSlot_ = slot;
-        record(SinkCall::Begin, size);
+        record(SinkCall::Begin,
+               static_cast<std::size_t>(size.value()));
         if (failBegin_) {
             return std::unexpected(SinkError::Rejected);
         }
@@ -123,8 +125,8 @@ public:
     }
 
     /// Slot passed to the last begin().
-    // uses-cert: stamp GOLD E52F-5D70-F4FA-15AA
-    [[nodiscard]] std::uint8_t beginSlot() const noexcept
+    // uses-cert: stamp GOLD 3F1B-5459-00F0-3172
+    [[nodiscard]] boot::SlotNumber beginSlot() const noexcept
     {
         return beginSlot_;
     }
@@ -152,11 +154,11 @@ private:
     bool failBegin_ = false;
     bool failFinish_ = false;
     std::size_t failWriteNumber_ = 0;
-    std::uint8_t beginSlot_ = 0;
+    boot::SlotNumber beginSlot_{0};
 };
 
 /// Fixture: a session on a fake sink with a real slot capacity.
-// uses-cert: stamp GOLD 83F0-8D3C-5BAE-3263
+// uses-cert: stamp GOLD CEDE-3FD4-9F49-8918
 class OtaSessionTest : public ::testing::Test {
 protected:
     /// Pushes a block of the given size filled with zeros.
@@ -167,10 +169,10 @@ protected:
     }
 
     /// Starts the usual transfer into the target slot.
-    // uses-cert: stamp GOLD 54CD-D40A-EC66-643B
+    // uses-cert: stamp GOLD CED9-E6F7-1259-B7AB
     Result startUsualTransfer()
     {
-        return session.start(kTargetSlot, kDeclaredBytes);
+        return session.start(kTargetSlot, boot::byteSize(kDeclaredBytes));
     }
 
     FakeSink sink;
@@ -220,10 +222,11 @@ TEST_F(OtaSessionTest, SecondStartIsWrongStateAndLeavesTheSinkAlone)
     EXPECT_EQ(sink.events().size(), 1U);
 }
 
-// uses-cert: stamp GOLD 6F71-42D1-8029-03C2
+// uses-cert: stamp GOLD 9257-274E-F990-4C4E
 TEST_F(OtaSessionTest, ZeroDeclaredSizeIsRefusedWithoutTouchingTheSink)
 {
-    expectRefused(session.start(kTargetSlot, 0), OtaSessionError::SizeZero);
+    expectRefused(session.start(kTargetSlot, boot::byteSize(0)),
+                  OtaSessionError::SizeZero);
     EXPECT_TRUE(sink.events().empty());
     EXPECT_EQ(session.state(), OtaState::Idle);
 }
@@ -235,17 +238,18 @@ TEST_F(OtaSessionTest, SizeEqualToTheCapacityIsAccepted)
         session.start(kTargetSlot, boot::kOtaSlotCapacityBytes).has_value());
 }
 
-// uses-cert: stamp GOLD 81B8-0F34-B0F1-B9A7
+// uses-cert: stamp GOLD 0EC8-5A36-A0A3-8DAF
 TEST_F(OtaSessionTest, SizeAboveTheCapacityIsRefusedWithoutTouchingTheSink)
 {
     expectRefused(
-        session.start(kTargetSlot, boot::kOtaSlotCapacityBytes + 1),
+        session.start(kTargetSlot,
+                      boot::kOtaSlotCapacityBytes + boot::byteSize(1)),
         OtaSessionError::SizeExceedsSlot);
     EXPECT_TRUE(sink.events().empty());
     EXPECT_EQ(session.state(), OtaState::Idle);
 }
 
-// uses-cert: stamp GOLD F436-D048-AA38-619E
+// uses-cert: stamp GOLD 8448-0872-E4C4-55F9
 TEST_F(OtaSessionTest, FullTransferReachesFinishedInOrder)
 {
     ASSERT_TRUE(startUsualTransfer().has_value());
@@ -253,7 +257,7 @@ TEST_F(OtaSessionTest, FullTransferReachesFinishedInOrder)
     EXPECT_TRUE(pushBytes(kSecondBlockBytes).has_value());
     EXPECT_TRUE(session.finish().has_value());
     EXPECT_EQ(session.state(), OtaState::Finished);
-    EXPECT_EQ(session.received(), kDeclaredBytes);
+    EXPECT_EQ(session.received(), boot::byteSize(kDeclaredBytes));
     EXPECT_EQ(sink.events(),
               (std::vector<SinkEvent>{
                   {SinkCall::Begin, kDeclaredBytes},
@@ -275,10 +279,12 @@ TEST_F(OtaSessionTest, SecondFinishIsWrongStateAndDoesNotFinishTwice)
     EXPECT_EQ(sink.events().back().call, SinkCall::Finish);
 }
 
-// uses-cert: stamp GOLD B53B-B7A6-712F-5A76
+// uses-cert: stamp GOLD 7F79-A7D1-F2D5-8E67
 TEST_F(OtaSessionTest, BlockBeyondTheDeclaredSizeAbortsWithoutWriting)
 {
-    ASSERT_TRUE(session.start(kTargetSlot, kFirstBlockBytes).has_value());
+    ASSERT_TRUE(
+        session.start(kTargetSlot, boot::byteSize(kFirstBlockBytes))
+            .has_value());
     expectRefused(pushBytes(kSecondBlockBytes),
                   OtaSessionError::OverrunDeclared);
     EXPECT_EQ(sink.events(),
