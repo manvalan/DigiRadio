@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 3BFB-5EEE-3BA8-9D34
+// uses-cert: stamp-file GOLD 86EC-4E8B-08E0-350A
 /// @file
 /// Numbers of the RDS element. Nothing else in it holds a number.
 #pragma once
 
 #include <cstddef>
+#include <cstdint>
 
 namespace radio {
 
@@ -12,5 +13,48 @@ inline constexpr std::size_t kPsCharacters = 8;
 
 /// Most characters of a RadioText (IEC 62106).
 inline constexpr std::size_t kRtCharacters = 64;
+
+/// FM_RDS_STATUS (AN649 p.35-38).
+inline constexpr std::uint8_t kOpFmRdsStatus = 0x34;
+
+/// ARG1 of FM_RDS_STATUS: clear RDSINT. STATUSONLY and MTFIFO stay 0.
+inline constexpr std::uint8_t kFmRdsIntAckBit = 0x01;
+
+/// Places in the payload (RESP4 is 0): RESP5, RESP10, RESP11.
+inline constexpr std::size_t kFmRdsFlagsAt = 1;
+inline constexpr std::size_t kFmRdsUsedAt = 6;
+inline constexpr std::size_t kFmRdsGroupAt = 7;
+
+/// Bits of RESP5.
+inline constexpr std::uint8_t kFmRdsLostBit = 0x01;
+inline constexpr std::uint8_t kFmRdsSyncBit = 0x02;
+
+/// Blocks of a group, A to D.
+inline constexpr std::size_t kRdsBlocks = 4;
+
+/// Bytes of the four blocks, low byte first.
+inline constexpr std::size_t kRdsBlockBytes = 8;
+
+/// RESP11 to RESP19: the error byte and the blocks.
+inline constexpr std::size_t kRdsGroupBytes = 1 + kRdsBlockBytes;
+
+/// Payload of a whole reply, up to RESP19.
+inline constexpr std::size_t kFmRdsPayload = kFmRdsGroupAt + kRdsGroupBytes;
+
+/// Groups the chip FIFO holds (datasheet p.21): the most read in one turn.
+inline constexpr std::size_t kRdsDrainLimit = 25;
+
+/// Bits of a byte and of one BLE field.
+inline constexpr unsigned kRdsByteBits = 8;
+inline constexpr unsigned kRdsBleBits = 2;
+
+/// Mask of one BLE field; BLE 1 is corrected, 2 and 3 are refused.
+inline constexpr unsigned kRdsBleMask = 0x03;
+
+/// Where the BLE of block A sits in the error byte.
+inline constexpr unsigned kRdsBleTopShift = 6;
+
+/// Where the group type and version sit in block B.
+inline constexpr unsigned kRdsGroupCodeShift = 11;
 
 }  // namespace radio

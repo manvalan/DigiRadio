@@ -945,6 +945,8 @@ add_library(radio_core
   ../components/radio_core/src/running_application.cpp
   ../components/radio_core/src/post_boot_plan.cpp
   ../components/radio_core/src/broadcast_text.cpp
+  ../components/radio_core/src/rds_group.cpp
+  ../components/radio_core/src/fm_rds_command.cpp
   ../components/radio_core/src/post_boot_configurator.cpp)
 target_include_directories(radio_core PUBLIC ../components/radio_core/include)
 target_link_libraries(radio_core PUBLIC platform_core core)
@@ -2129,3 +2131,8 @@ add_executable(broadcast_text_tests radio_core/broadcast_text_tests.cpp)
 target_include_directories(broadcast_text_tests PRIVATE radio_core)
 target_link_libraries(broadcast_text_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME broadcast_text_tests COMMAND broadcast_text_tests)
+
+add_executable(fm_rds_command_tests radio_core/fm_rds_command_tests.cpp)
+target_include_directories(fm_rds_command_tests PRIVATE radio_core)
+target_link_libraries(fm_rds_command_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME fm_rds_command_tests COMMAND fm_rds_command_tests)

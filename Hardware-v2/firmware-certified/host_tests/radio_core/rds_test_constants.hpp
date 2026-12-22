@@ -1,0 +1,60 @@
+// uses-cert: stamp-file GOLD 6C88-870F-B006-D5CA
+/// @file
+/// Numbers of the RDS tests.
+#pragma once
+
+#include <array>
+#include <cstddef>
+#include <cstdint>
+
+#include "radio/rds_constants.hpp"
+
+namespace radio_test {
+
+/// Blocks of a group.
+inline constexpr std::size_t kBlocks = 4;
+
+/// Bits of a byte.
+inline constexpr unsigned kByteBits = 8;
+
+/// Bytes of a whole FM_RDS_STATUS reply: lead-in, status, RESP4 to 19.
+inline constexpr std::size_t kRdsReplyLength = 21;
+
+/// STATUS0 with ERR_CMD.
+inline constexpr std::uint8_t kReplyErr = 0x40;
+
+/// STATUS0 with CTS.
+inline constexpr std::uint8_t kReplyCts = 0x80;
+
+/// Places of RESP5, RESP10 and RESP11 in the whole reply.
+inline constexpr std::size_t kRdsFlagsOffset = 6;
+inline constexpr std::size_t kRdsUsedOffset = 11;
+inline constexpr std::size_t kRdsGroupOffset = 12;
+
+/// RESP5: synchronized; groups lost.
+inline constexpr std::uint8_t kFlagSync = 0x02;
+inline constexpr std::uint8_t kFlagLost = 0x01;
+
+/// Error bytes: BLEB at 1 (corrected), 2 and 3 (rejected).
+inline constexpr std::uint8_t kBleBCorrected = 0x10;
+inline constexpr std::uint8_t kBleBHeavy = 0x20;
+inline constexpr std::uint8_t kBleBLost = 0x30;
+
+/// Error byte with BLE A=0, B=1, C=2, D=3.
+inline constexpr std::uint8_t kBleRising = 0x1B;
+
+/// Four different blocks.
+inline constexpr std::array<std::uint16_t, kBlocks> kWords = {
+    0x5204, 0x2015, 0x4142, 0x4344};
+
+/// The group code of kWords: type 2, version A.
+inline constexpr std::uint8_t kWordsCode = 4;
+
+/// Bytes of FM_RDS_STATUS without and with INTACK.
+inline constexpr std::array<std::uint8_t, 2> kRdsStatusKeep = {0x34, 0x00};
+inline constexpr std::array<std::uint8_t, 2> kRdsStatusAck = {0x34, 0x01};
+
+/// More groups than the FIFO holds.
+inline constexpr std::uint8_t kBeyondFifo = 26;
+
+}  // namespace radio_test
