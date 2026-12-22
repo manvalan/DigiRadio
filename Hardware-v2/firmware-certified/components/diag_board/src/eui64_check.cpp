@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F32D-126B-7B84-6CF9
+// uses-cert: stamp-file GOLD 4B29-9DA7-A141-DD84
 /// @file
 /// Verdict of the factory identifier.
 
@@ -11,11 +11,14 @@ namespace diag {
 
 namespace {
 
-/// The words of a failed read. The driver answers Driver for a short read.
-// uses-cert: stamp GOLD 1451-5857-DD57-2109
+/// The words of a failed read. The driver answers Driver for a short read
+/// and BadArgument for bytes that are all FF or all 00.
+// uses-cert: stamp GOLD 3298-60F8-2C95-AABB
 const char* detailOf(platform::PlatformError error) noexcept
 {
     switch (error) {
+    case platform::PlatformError::BadArgument:
+        return kBlankEuiDetail;
     case platform::PlatformError::Nack:
         return kNackDetail;
     case platform::PlatformError::Driver:

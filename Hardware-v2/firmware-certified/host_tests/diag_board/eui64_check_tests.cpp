@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F660-8B5A-017C-3592
+// uses-cert: stamp-file GOLD 82D1-F8F6-49A4-D006
 /// @file
 /// Host tests of the check of the factory identifier, fed by the real
 /// EEPROM driver over a fake bus.
@@ -100,4 +100,19 @@ TEST(Eui64Check, FailsForAShortRead)
     rig.bus.faults().shortBy = 1;
     rig.readOnce();
     expectReading(rig.check, Outcome::Failed, "short_read");
+}
+
+/// The emulator answers at 0x50 with an EEPROM that holds nothing: the
+/// driver refuses its bytes with BadArgument, which is not a bad argument
+/// of the caller but a blank identifier.
+// uses-cert: stamp GOLD 920C-98DE-8621-51AE
+TEST(Eui64Check, ReadsBlankWhereTheDriverAnswersBadArgument)
+{
+    for (const auto& blank : {storage_test::kEuiHigh, storage_test::kEuiLow}) {
+        Rig rig;
+        preload(rig, blank);
+        EXPECT_EQ(rig.eeprom.readEui64().error(), PlatformError::BadArgument);
+        rig.readOnce();
+        expectReading(rig.check, Outcome::Failed, "blank");
+    }
 }
