@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A003-D18F-9E8C-2239
+// uses-cert: stamp-file GOLD CCEB-F8FE-E808-4A20
 /// @file
 /// Assembly of the health report from its live and recorded sources.
 
@@ -20,7 +20,7 @@ BoardHealthSource::BoardHealthSource(LiveSources live,
 }
 
 /// The report is the snapshot, the boot records and the last slot facts.
-// uses-cert: stamp GOLD D847-C48F-2E59-2087
+// uses-cert: stamp GOLD D433-A73E-C96E-147D
 boot::HealthReport BoardHealthSource::report() const
 {
     return boot::HealthReport{
@@ -30,7 +30,8 @@ boot::HealthReport BoardHealthSource::report() const
                         facts_.safeSlotAvailable},
         isConfirmed(),
         boot::RadioHealth{live_.radio.linkInfo(), live_.roaming.stats(),
-                          live_.ble.get()}};
+                          live_.ble.get(), records_.credentials.get(),
+                          records_.stack.get()}};
 }
 
 /// Describes the running slot, then looks for a safe image on the other one.
@@ -53,13 +54,13 @@ std::expected<void, boot::BootError> BoardHealthSource::refreshSlotFacts()
 
 /// Uptime from the clock, the link and the server, the stuck flag from the
 /// heartbeats and the history flag from the guard.
-// uses-cert: stamp GOLD 912D-8A25-E8EC-F1ED
+// uses-cert: stamp GOLD 72EC-9A19-FCAC-52FD
 boot::HealthSnapshot BoardHealthSource::snapshot() const
 {
-    const std::uint32_t nowMs = live_.clock.nowMs();
-    return boot::HealthSnapshot{nowMs, live_.wifi.isConnected(),
+    const core::Instant<core::ms> now = live_.clock.now();
+    return boot::HealthSnapshot{now, live_.wifi.isConnected(),
                                 live_.http.isResponding(),
-                                live_.tasks.anyStuck(nowMs),
+                                live_.tasks.anyStuck(now),
                                 historyHealth()};
 }
 

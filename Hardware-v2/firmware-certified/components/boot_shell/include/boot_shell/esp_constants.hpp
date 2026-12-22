@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 57E5-BDCB-08FE-71E5
+// uses-cert: stamp-file GOLD E842-0068-4733-A34F
 /// @file
 /// Values of the ESP-IDF interface the boot shell depends on: result codes,
 /// partition subtypes and the reset-cause table size.
@@ -11,6 +11,10 @@ namespace boot_shell {
 
 /// Result code of a successful ESP-IDF call (ESP_OK).
 constexpr std::int32_t kEspOk = 0;
+
+/// Result code of a call made in the wrong state (ESP_ERR_INVALID_STATE):
+/// for the network start it means "already started".
+constexpr std::int32_t kEspErrInvalidState = 0x103;
 
 /// Result code of a lookup that finds nothing (ESP_ERR_NOT_FOUND).
 constexpr std::int32_t kEspErrNotFound = 0x105;
@@ -53,10 +57,6 @@ constexpr char kLoopbackHost[] = "127.0.0.1";
 
 /// Bytes of the text of an IPv4 address, terminator included.
 constexpr std::size_t kIpv4TextBytes = 16;
-
-/// Microseconds in one millisecond, to convert the delays of the boot path
-/// into the units of the ESP-IDF timers.
-constexpr std::uint64_t kMicrosPerMilli = 1000;
 
 /// Partition reference that means "no partition" (a null partition pointer).
 constexpr std::uintptr_t kNoPartitionRef = 0;

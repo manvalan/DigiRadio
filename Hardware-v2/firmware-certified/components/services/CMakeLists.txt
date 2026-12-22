@@ -5,7 +5,8 @@ set(srcs)
 # Stations and presets (10.1-10.4).
 list(APPEND srcs "src/station.cpp" "src/station_list.cpp"
      "src/station_blob_codec.cpp"
-     "src/station_store.cpp")
+     "src/station_store.cpp" "src/little_endian.cpp"
+     "src/tune_target_codec.cpp")
 
 # Playback memory (10.5-10.6).
 list(APPEND srcs "src/playback_state.cpp"
@@ -13,7 +14,21 @@ list(APPEND srcs "src/playback_state.cpp"
      "src/playback_memory.cpp")
 
 # Source selection (10.7).
-list(APPEND srcs src/source_selector.cpp)
+list(APPEND srcs "src/source_selector.cpp"
+     "src/output_gate.cpp"
+     "src/route_keeper.cpp")
+
+# Alarms (10.11-10.12).
+list(APPEND srcs "src/alarm.cpp"
+     "src/alarm_schedule.cpp"
+     "src/alarm_schedule_codec.cpp"
+     "src/alarm_ramp.cpp")
+
+# Clock and sleep timer (10.10, 10.13).
+list(APPEND srcs "src/civil_calendar.cpp"
+     "src/rome_time.cpp"
+     "src/clock.cpp"
+     "src/sleep_timer.cpp")
 
 idf_component_register(SRCS ${srcs} INCLUDE_DIRS "include"
                        PRIV_REQUIRES ble_maint)

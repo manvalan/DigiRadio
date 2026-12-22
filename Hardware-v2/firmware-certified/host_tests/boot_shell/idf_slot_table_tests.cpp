@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6C12-9D57-032B-6134
+// uses-cert: stamp-file GOLD 9BF9-2304-69A3-BA06
 /// @file
 /// Tests of the slot table: what each slot holds, what the flash reads show,
 /// and that describing a slot never changes it.
@@ -89,12 +89,22 @@ TEST_F(SlotTableTest, MarkerSplitAcrossTwoBlocksIsFound)
               SlotContent::Safe);
 }
 
-// uses-cert: stamp GOLD 9E9F-954E-0721-9B8D
-TEST_F(SlotTableTest, MarkerBeyondScanLimitIsIgnored)
+// uses-cert: stamp GOLD A271-0354-B6A3-A1B7
+TEST_F(SlotTableTest, MarkerPastThreeMegabytesMakesSafe)
 {
-    installPair(*this, imageWithMarkerAt(boot::kScanLimitBytes));
+    installPair(*this,
+                imageWithMarkerAt(boot_shell_test::kPastThreeMegabytesOffset));
     EXPECT_EQ(contentOf(table_, boot_shell_test::kOtherSlotIndex),
-              SlotContent::Production);
+              SlotContent::Safe);
+}
+
+// uses-cert: stamp GOLD CCC7-2284-145E-24FA
+TEST_F(SlotTableTest, MarkerAtTheEndOfTheSlotMakesSafe)
+{
+    installPair(*this, imageWithMarkerAt(boot::kOtaSlotCapacityBytes
+                                         - boot::kSafeMarkerLength));
+    EXPECT_EQ(contentOf(table_, boot_shell_test::kOtherSlotIndex),
+              SlotContent::Safe);
 }
 
 // uses-cert: stamp GOLD D556-A81E-4D6B-F543

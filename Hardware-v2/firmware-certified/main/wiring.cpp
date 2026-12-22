@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5CBE-6CC7-9CC6-9319
+// uses-cert: stamp-file GOLD 4AED-5150-AA12-12FA
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -33,24 +33,47 @@ boot_shell::LiveSources liveSources(const SupervisionParts& parts)
         parts.maintenance.bleStatus};
 }
 
+/// Records of the health: guard, history, slots, image state and what the
+/// start published.
+// uses-cert: stamp GOLD B017-377A-7BA1-1F8B
+boot_shell::RecordSources recordSources(
+    const SupervisionParts& parts, const boot::IBootStateQuery& image)
+{
+    return boot_shell::RecordSources{
+        parts.persistence.guard, parts.persistence.history,
+        parts.persistence.table, image, parts.maintenance.wifiPresence,
+        parts.maintenance.stackStatus};
+}
+
+/// Collaborators of the network start: the stack, the stored credentials,
+/// the station and the server.
+// uses-cert: stamp GOLD 4B48-9A33-3663-A3A5
+boot::NetworkServices networkServices(const SupervisionParts& parts)
+{
+    return boot::NetworkServices{
+        parts.link.network, parts.maintenance.stores.credentials,
+        parts.link.station, parts.web.server,
+        parts.maintenance.wifiPresence, parts.maintenance.stackStatus};
+}
+
 /// Identity, size and period of the Wi-Fi sampling task.
-// uses-cert: stamp GOLD 9F11-01EF-0378-DAF9
+// uses-cert: stamp GOLD 418A-4916-5550-B100
 boot_shell::PeriodicPlan wifiPlan()
 {
     return boot_shell::PeriodicPlan{
         boot_shell::kWifiTaskId, boot_shell::kWifiTaskName,
         boot_shell::kWifiTaskStackWords, boot_shell::kWifiTaskPriority,
-        boot_shell::kWifiSamplePeriodMs};
+        boot_shell::kWifiSamplePeriod};
 }
 
 /// Identity, size and period of the BLE maintenance task.
-// uses-cert: stamp GOLD E5C8-6378-9D64-C4C9
+// uses-cert: stamp GOLD 9BFC-4ED9-F65E-C4C3
 boot_shell::PeriodicPlan blePlan()
 {
     return boot_shell::PeriodicPlan{
         boot_shell::kBleTaskId, boot_shell::kBleTaskName,
         boot_shell::kBleTaskStackWords, boot_shell::kBleTaskPriority,
-        boot_shell::kBleSamplePeriodMs};
+        boot_shell::kBleSamplePeriod};
 }
 
 }  // namespace
@@ -70,9 +93,10 @@ Persistence::Persistence(StorageSeams& storage, RadioSeams& radio)
 
 /// The link is built over the radio and time seams; the confirm loop starts
 /// its task through the same task seam.
-// uses-cert: stamp GOLD 733A-CFB7-382D-EE6A
+// uses-cert: stamp GOLD 17C8-AEC3-7793-D50A
 Link::Link(RadioSeams& radio, TimeSeams& time)
     : station(radio.wifi),
+      network(radio.netif),
       probe(radio.http),
       clock(time.clock),
       delay(time.delay),
@@ -82,13 +106,13 @@ Link::Link(RadioSeams& radio, TimeSeams& time)
 
 /// The roaming reads the station through the seam; it never moves while an
 /// update is being received.
-// uses-cert: stamp GOLD 4891-E43E-C93E-E36C
+// uses-cert: stamp GOLD 6458-9017-8781-91BD
 Roaming::Roaming(RadioSeams& radio, boot_shell::WifiStation& station,
                  boot::IOtaSink& sink)
     : update(sink),
       radio(radio.roaming),
       service(this->radio, update),
-      poll(service, boot::kRoamPollMs),
+      poll(service, boot::kRoamPoll),
       loop(station, poll)
 {
 }
@@ -120,20 +144,17 @@ Diagnostics::Diagnostics(StorageSeams& storage, Persistence& persistence,
 
 /// The health source is bound to the bridge of the web side, so that the
 /// health route answers from the same source the confirm policy reads.
-// uses-cert: stamp GOLD A026-C175-D2E0-C67C
+// uses-cert: stamp GOLD ED44-9A1A-08DD-4906
 Supervision::Supervision(SupervisionParts parts)
     : image(parts.storage.ota),
       health(liveSources(parts),
-             boot_shell::RecordSources{parts.persistence.guard,
-                                       parts.persistence.history,
-                                       parts.persistence.table, image}),
+             recordSources(parts, image)),
       app(boot::Services{
           parts.persistence.guard,
           boot::RecoveryServices{parts.persistence.button, parts.link.delay,
                                  parts.persistence.table,
                                  parts.persistence.control},
-          boot::NetworkServices{parts.maintenance.stores.credentials,
-                                parts.link.station, parts.web.server},
+          networkServices(parts),
           health, parts.diagnostics.checks}),
       run(),
       confirm(parts.link.tasks,
@@ -167,17 +188,19 @@ MaintenanceCrypto::MaintenanceCrypto()
 }
 
 /// The presence reads the reset history of the boot guard.
-// uses-cert: stamp GOLD 16EB-FE0A-30C5-A2C4
-MaintenanceGuard::MaintenanceGuard(const boot::IResetHistory& resets)
-    : presence(resets)
+// uses-cert: stamp GOLD 2DD4-6A31-099A-5948
+MaintenanceGuard::MaintenanceGuard(const boot::IResetHistory& resets,
+                                   const core::IMonotonicClock& clock)
+    : clock(clock), presence(resets)
 {
 }
 
 /// The password route works over the stores, the crypto and the guard.
-// uses-cert: stamp GOLD 0A73-A8B2-E060-1744
-Maintenance::Maintenance(StorageSeams& storage, Persistence& persistence)
+// uses-cert: stamp GOLD D686-4341-78BC-822F
+Maintenance::Maintenance(StorageSeams& storage, Persistence& persistence,
+                         const core::IMonotonicClock& clock)
     : stores(storage, persistence.credentials),
-      guarding(persistence.history),
+      guarding(persistence.history, clock),
       passwordEndpoint(ble_maint::PasswordEndpointParts{
           stores.passwords, crypto.factory, crypto.check, guarding.guard,
           guarding.presence, guarding.clock})
@@ -185,12 +208,12 @@ Maintenance::Maintenance(StorageSeams& storage, Persistence& persistence)
 }
 
 /// The groups every other group stands on, in dependency order.
-// uses-cert: stamp GOLD 166E-E300-B436-D9BB
+// uses-cert: stamp GOLD E2D9-8E1D-77A1-28C1
 Foundations::Foundations(Seams& seams)
     : persistence(seams.storage, seams.radio),
       link(seams.radio, seams.time),
       roaming(seams.radio, link.station, persistence.sink),
-      maintenance(seams.storage, persistence)
+      maintenance(seams.storage, persistence, link.clock)
 {
 }
 
