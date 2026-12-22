@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D3B0-8E95-241C-6977
+// uses-cert: stamp-file GOLD FCA9-601E-DC5C-2FEA
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -7,7 +7,10 @@
 
 #include "composition/idf_running_image.hpp"
 
+#include <algorithm>
 #include <array>
+#include <cstddef>
+#include <utility>
 
 #include "boot/wifi_roam_constants.hpp"
 #include "firmware_constants.hpp"
@@ -151,15 +154,20 @@ Web::Web(Foundations& base, RadioSeams& radio)
 {
 }
 
-/// The self-test reads the same storage, link and state as the boot does.
-// uses-cert: stamp GOLD 188F-68CD-6840-22E8
-Diagnostics::Diagnostics(StorageSeams& storage, Persistence& persistence,
-                         Link& link)
-    : checks(boot_shell::SelfTestInputs{storage.nvs, link.station, link.probe,
-                                        link.monitor, link.clock,
-                                        persistence.guard, persistence.table}),
+/// The self-test reads the same storage, link and state as the boot does;
+/// the platform steps record into their checks and into the identity.
+// uses-cert: stamp GOLD AFFC-E9D4-8E50-B3E8
+Diagnostics::Diagnostics(const DiagnosticsParts& parts)
+    : checks(boot_shell::SelfTestInputs{
+          parts.storage.nvs, parts.base.link.station, parts.base.link.probe,
+          parts.base.link.monitor, parts.base.link.clock,
+          parts.base.persistence.guard, parts.base.persistence.table}),
       registry(),
-      confirmChecks(checks, registry)
+      confirmChecks(checks, registry),
+      platformChecks(),
+      platformSteps(composition::PlatformStepParts{
+          parts.base.platform.charge.boot, parts.base.platform.memory.eeprom,
+          platformChecks, parts.identity})
 {
 }
 
@@ -229,7 +237,7 @@ Maintenance::Maintenance(StorageSeams& storage, Persistence& persistence,
 }
 
 /// The groups every other group stands on, in dependency order.
-// uses-cert: stamp GOLD D32A-49B0-EE9A-F0C0
+// uses-cert: stamp GOLD D636-6443-CBCD-9EC8
 Foundations::Foundations(Seams& seams)
     : persistence(seams.storage, seams.radio),
       link(seams.radio, seams.time),
@@ -263,11 +271,11 @@ BleSide::BleSide(const BleSideParts& parts)
 }
 
 /// Builds the groups in the order they depend on each other.
-// uses-cert: stamp GOLD 077F-973B-2AEF-59B0
+// uses-cert: stamp GOLD 5055-C534-8298-EAAD
 Board::Board()
     : base(seams),
       web(base, seams.radio),
-      diagnostics(seams.storage, base.persistence, base.link),
+      diagnostics(DiagnosticsParts{seams.storage, base, web.identity}),
       supervision(SupervisionParts{seams.storage, base.persistence, base.link,
                                    web, diagnostics, base.roaming,
                                    base.maintenance}),
@@ -284,13 +292,44 @@ void initStorage(StorageSeams& storage)
     static_cast<void>(storage.nvs.initialize());
 }
 
+namespace {
+
+/// Opens the I2C bus and attaches it under the drivers; a bus that did not
+/// open stays detached, so every driver over it fails with Driver.
+// uses-cert: stamp GOLD D65D-3FA0-1EC7-FC61
+void openI2cBus(BusSide& bus)
+{
+    bus.opened.emplace(platform_shell::I2cBusPins{});
+    if (bus.opened->result) {
+        bus.late.attach(*bus.opened->result);
+    }
+}
+
+/// Opens the bus, runs the platform steps and registers their checks. A
+/// refused registration makes the peripheral summary fail; the boot goes on.
+// uses-cert: stamp GOLD CAF2-89DE-3D29-92BB
+void runPlatformSteps(Board& board)
+{
+    openI2cBus(board.base.platform.bus);
+    Diagnostics& diagnostics = board.diagnostics;
+    diagnostics.platformSteps.run();
+    static_cast<void>(diagnostics.registry.add(
+        diag::PeripheralCheck::Charger, diagnostics.platformChecks.charger));
+    static_cast<void>(diagnostics.registry.add(
+        diag::PeripheralCheck::Eui64, diagnostics.platformChecks.eui64));
+}
+
+}  // namespace
+
 /// Runs the start order, then reads the slots once, runs the boot checks and
 /// starts the Wi-Fi, BLE and confirm tasks. They start only when the boot
 /// continued in this image.
-// uses-cert: stamp GOLD E2EA-690A-392F-1586
+// uses-cert: stamp GOLD 30E8-3F3C-9C9B-0874
 void runBoot(Board& board)
 {
+    static_cast<void>(board.base.platform.gate.bootSafe());
     initStorage(board.seams.storage);
+    runPlatformSteps(board);
     const auto outcome = board.supervision.app.startOrder();
     if (!outcome || *outcome == boot::StartOutcome::SafeRequested) {
         return;

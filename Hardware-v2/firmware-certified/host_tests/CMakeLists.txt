@@ -2048,3 +2048,26 @@ target_link_libraries(composition PUBLIC boot_core)
 add_executable(app_identity_cache_tests composition/app_identity_cache_tests.cpp)
 target_link_libraries(app_identity_cache_tests PRIVATE composition GTest::gtest_main)
 add_test(NAME app_identity_cache_tests COMMAND app_identity_cache_tests)
+target_sources(composition PRIVATE
+  ../components/composition/src/late_i2c_bus.cpp
+  ../components/composition/src/platform_steps.cpp
+  ../components/composition/src/step_check.cpp)
+target_link_libraries(composition PUBLIC diag_core platform_core power_core
+  storage_core)
+
+add_executable(step_check_tests composition/step_check_tests.cpp)
+target_link_libraries(step_check_tests PRIVATE composition GTest::gtest_main)
+add_test(NAME step_check_tests COMMAND step_check_tests)
+
+add_executable(late_i2c_bus_tests composition/late_i2c_bus_tests.cpp)
+target_include_directories(late_i2c_bus_tests PRIVATE storage_core)
+target_link_libraries(late_i2c_bus_tests PRIVATE composition
+  GTest::gtest_main)
+add_test(NAME late_i2c_bus_tests COMMAND late_i2c_bus_tests)
+
+add_executable(platform_steps_tests composition/platform_steps_tests.cpp)
+target_include_directories(platform_steps_tests PRIVATE storage_core
+  platform_core)
+target_link_libraries(platform_steps_tests PRIVATE composition
+  GTest::gtest_main)
+add_test(NAME platform_steps_tests COMMAND platform_steps_tests)

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C083-7015-0EBD-1207
+// uses-cert: stamp-file GOLD 983D-E3CA-8D01-AF1E
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -73,6 +73,8 @@
 #include "boot_shell/self_test_runner.hpp"
 #include "boot_shell/wifi_station.hpp"
 #include "composition/app_identity_cache.hpp"
+#include "composition/platform_steps.hpp"
+#include "platform_side.hpp"
 #include "core/monotonic_clock.hpp"
 #include "diag/diag_registry.hpp"
 #include "diag/self_test_with_peripherals.hpp"
@@ -299,14 +301,34 @@ struct Web {
     boot_shell::HttpServer server;
 };
 
-/// Self-test of the board, built over the storage, the link and the state.
-// uses-cert: stamp GOLD 61F0-5864-6CDA-E40F
-struct Diagnostics {
-    /// Builds the self-test over the seams and the boot state.
-    Diagnostics(StorageSeams& storage, Persistence& persistence, Link& link);
+/// What the self-test and the platform steps are built over.
+// uses-cert: stamp GOLD 312D-9930-7ED8-2C50
+struct DiagnosticsParts {
+    /// NVS seam, read by the self-test.
+    StorageSeams& storage;
+    /// Persistence, link and platform.
+    Foundations& base;
+    /// Identity cache of the web side, where the EEPROM identifier goes.
+    composition::AppIdentityCache& identity;
+};
 
-    /// Self-test runner that the confirm policy reads.
+/// Self-test of the board and the platform steps of the start.
+// uses-cert: stamp GOLD E5C6-ABCE-8874-28A7
+struct Diagnostics {
+    /// Builds the self-test, the registry and the platform steps.
+    explicit Diagnostics(const DiagnosticsParts& parts);
+
+    /// Self-test runner of chapter 1.
     boot_shell::SelfTestRunner checks;
+    /// Registry of the peripheral checks. A peripheral that no step
+    /// registered reads NotRun, so the image cannot confirm without it.
+    diag::DiagRegistry registry;
+    /// What the confirm policy reads: the runner plus the peripheral summary.
+    diag::SelfTestWithPeripherals confirmChecks;
+    /// Checks the platform steps record.
+    composition::PlatformChecks platformChecks;
+    /// The platform steps of the start.
+    composition::PlatformSteps platformSteps;
 };
 
 /// Groups the decisions of the boot are built over, passed as one object.
@@ -362,7 +384,7 @@ struct Seams {
     TimeSeams time;
 };
 
-// uses-cert: stamp GOLD 761F-EB38-453A-629C
+// uses-cert: stamp GOLD BF22-1CF7-B6F1-BEFE
 struct Foundations {
     /// Builds the groups every other group stands on, over the seams.
     explicit Foundations(Seams& seams);
@@ -377,6 +399,8 @@ struct Foundations {
     Maintenance maintenance;
     /// Bluetooth module: its status and its health section.
     Bluetooth bluetooth;
+    /// Analog gate, I2C bus, charger and EEPROM.
+    PlatformSide platform;
 };
 
 // uses-cert: stamp GOLD 992D-3D4B-EF15-54F4
@@ -416,7 +440,7 @@ struct BleSide {
 
 /// The whole board, built in dependency order. It lives in the frame of the
 /// entry point, which parks instead of returning.
-// uses-cert: stamp GOLD 2CE1-1CFC-1157-7C63
+// uses-cert: stamp GOLD 682C-0CDF-3D4C-0CF8
 struct Board {
     /// Builds every group over the seams it holds.
     Board();
