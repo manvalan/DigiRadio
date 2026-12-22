@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 929D-F163-ED86-A1FA
+// uses-cert: stamp-file GOLD 324D-BD25-DA2F-4BA0
 /// @file
 /// Choice of the filesystem target and its mount.
 #include "storage/fs_mount.hpp"
@@ -22,7 +22,7 @@ FsDecision decideFsTarget(FlashPart u3) noexcept
     return {FsTarget::None, FsReason::UnknownPart};
 }
 
-// uses-cert: stamp GOLD 4A8B-89EE-A72D-F540
+// uses-cert: stamp GOLD 3C36-C93A-F640-FC5F
 platform::PlatformStatus FsMount::mountFor(const JedecId& u3Read)
 {
     readId_ = u3Read;
@@ -33,10 +33,13 @@ platform::PlatformStatus FsMount::mountFor(const JedecId& u3Read)
     return mountDecided();
 }
 
-// uses-cert: stamp GOLD 223A-4AF7-69FC-3474
+// uses-cert: stamp GOLD F515-3F0B-0CB8-5051
 platform::PlatformStatus FsMount::formatOnCommand(
-    const platform::ExplicitCommand& /*command*/)
+    const platform::ExplicitCommand& command)
 {
+    if (!platform::isPersonCommand(command.source())) {
+        return std::unexpected{platform::PlatformError::Denied};
+    }
     if (state_.target == FsTarget::None) {
         return std::unexpected{platform::PlatformError::BadArgument};
     }
@@ -48,7 +51,7 @@ platform::PlatformStatus FsMount::formatOnCommand(
     return mountDecided();
 }
 
-// uses-cert: stamp GOLD B5CC-9465-C817-48FF
+// uses-cert: stamp GOLD B0A7-EF64-B203-4FAD
 FsDiag FsMount::diag() const noexcept
 {
     const Verdict verdict =
@@ -56,7 +59,7 @@ FsDiag FsMount::diag() const noexcept
     return {verdict, state_.reason, state_.target, readId_};
 }
 
-// uses-cert: stamp GOLD 7A56-4396-8E02-EFDB
+// uses-cert: stamp GOLD 11C6-50CF-B56A-A374
 platform::PlatformStatus FsMount::mountDecided()
 {
     const platform::PlatformStatus mounted = volume_.mount(state_.target);

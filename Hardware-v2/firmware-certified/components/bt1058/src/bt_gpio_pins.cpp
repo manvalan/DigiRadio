@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F257-B29B-A0FF-1F8F
+// uses-cert: stamp-file GOLD F5BB-1A25-B913-E5A3
 /// @file
 /// The control pins of the BT1058 over GPIO.
 
@@ -23,14 +23,15 @@ platform::PlatformStatus applyMode(platform::IGpioPin& line, BtPinMode mode)
 
 }  // namespace
 
-// uses-cert: stamp GOLD EFAC-D4E0-33BF-084D
+// uses-cert: stamp GOLD 6C81-F731-DC3F-D059
 BtGpioPins::BtGpioPins(platform::IGpioPin& reset, platform::IGpioPin& sysCtrl,
-    const IBtAnalogView& analog, const boot::IClock& clock) noexcept
+    const IBtAnalogView& analog,
+    const core::IMonotonicClock& clock) noexcept
     : reset_(reset), sysCtrl_(sysCtrl), analog_(analog), clock_(clock)
 {
 }
 
-// uses-cert: stamp GOLD 0E8E-A5B8-EA09-11FD
+// uses-cert: stamp GOLD 5C83-52BA-1584-2915
 void BtGpioPins::set(BtPin pin, BtPinMode mode)
 {
     if (mode != BtPinMode::Float && supplyIsOff()) {
@@ -41,7 +42,7 @@ void BtGpioPins::set(BtPin pin, BtPinMode mode)
     apply(pin, mode);
 }
 
-// uses-cert: stamp GOLD 9D17-5D1D-F7E9-4EC4
+// uses-cert: stamp GOLD 25CD-70AE-0A13-D4B2
 void BtGpioPins::apply(BtPin pin, BtPinMode mode)
 {
     platform::IGpioPin& line = pin == BtPin::Reset ? reset_ : sysCtrl_;
@@ -50,19 +51,22 @@ void BtGpioPins::apply(BtPin pin, BtPinMode mode)
     }
 }
 
-// uses-cert: stamp GOLD 5961-F1A7-1F0E-8A22
+// uses-cert: stamp GOLD 035E-5FF4-1CB9-BEE2
 std::uint32_t BtGpioPins::failures() const noexcept { return failures_; }
 
-// uses-cert: stamp GOLD 5558-F789-746C-3024
+// uses-cert: stamp GOLD 11FE-5B83-52B7-37C0
 std::uint32_t BtGpioPins::refusedDrives() const noexcept
 {
     return refusedDrives_;
 }
 
-// uses-cert: stamp GOLD B58E-C3E6-19A6-22F1
+// uses-cert: stamp GOLD 88B6-1573-A599-2B10
 bool BtGpioPins::supplyIsOff() const
 {
-    return analog_.analog(clock_.nowMs()) == AnalogState::Off;
+    // The view takes the wrapping 32-bit count of the analog gate.
+    const auto nowMs =
+        static_cast<std::uint32_t>(clock_.now().fromOrigin().value());
+    return analog_.analog(nowMs) == AnalogState::Off;
 }
 
 }  // namespace bt1058
