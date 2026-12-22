@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 59AE-1B71-9FAB-DC38
+// uses-cert: stamp-file GOLD 13EC-836E-3976-70E2
 /// @file
 /// Host tests of the maintenance service: whether the BLE runs depends on the
 /// stored password, the advertising follows the Wi-Fi link, and failed
@@ -10,6 +10,7 @@
 #include <gtest/gtest.h>
 
 #include "ble_service_fixture.hpp"
+#include "password_test_constants.hpp"
 
 /// With no password stored, the BLE stays off and the transport is not asked
 /// to do anything.
@@ -483,4 +484,20 @@ TEST_F(ServiceFixture, TheNewsOfANewerRecordLastsUntilTheRecordIsRead)
 
     EXPECT_NE(card().find(kNoRecordNews), std::string::npos);
     EXPECT_EQ(service_.state(), BleState::Running);
+}
+
+/// A network that stays out of reach for a quarter of an hour leaves the BLE
+/// advertising, fast, and never stops it.
+// uses-cert: stamp GOLD 2283-3723-5093-38B7
+TEST_F(ServiceFixture, TheBleStaysAdvertisedWhileThereIsNoNetwork)
+{
+    rig_.installPassword(kPassword);
+    link_.takeDown();
+    for (Delay now{0}; now <= ble_maint_test::kQuarterOfAnHour;
+         now = now + ble_maint::kBleRecheck) {
+        service_.tick(at(now));
+    }
+    ASSERT_FALSE(transportLog_.advertised.empty());
+    EXPECT_EQ(transportLog_.advertised.back().mode, AdvertisingMode::Fast);
+    EXPECT_EQ(transportLog_.stops, 0U);
 }
