@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3B7E-99A4-1CE5-023F
+// uses-cert: stamp-file GOLD D4A0-2B01-6E75-8EBD
 /// @file
 /// Values used only by the tests of the core functions and flash regions.
 #pragma once
@@ -8,10 +8,6 @@
 #include <string_view>
 
 namespace core_test {
-
-/// The standard check input of CRC-32 and its published result.
-constexpr std::string_view kCrc32CheckInput = "123456789";
-constexpr std::uint32_t kCrc32CheckValue = 0xCBF43926;
 
 /// A threshold in dBm, a hysteresis in dB and their sum.
 constexpr std::int32_t kThreshold = -70;

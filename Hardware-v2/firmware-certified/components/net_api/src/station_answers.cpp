@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8185-8B30-B3AC-6686
+// uses-cert: stamp-file GOLD 1B51-95D0-0AC8-8A26
 /// @file
 /// The one table of the store errors: reason and statuses.
 
@@ -8,6 +8,7 @@
 #include <cstddef>
 #include <string_view>
 
+#include "api/endpoint_answers.hpp"
 #include "api/json_keys.hpp"
 #include "api/status_answers.hpp"
 
@@ -42,6 +43,14 @@ static_assert(kStoreRows.size() ==
                       svc::StationListError::NotUnreadable) + 1,
               "every store error needs its row");
 
+/// The reason of a failed recall, in the order of RecallFailure.
+constexpr auto kRecallReasons = std::to_array<std::string_view>(
+    {tokens::kTuneFailed, tokens::kStoreFailed});
+
+static_assert(kRecallReasons.size() ==
+                  static_cast<std::size_t>(RecallFailure::StoreFailed) + 1,
+              "every recall failure needs its reason");
+
 }  // namespace
 
 // uses-cert: stamp GOLD 0207-89F5-CC44-03D4
@@ -52,6 +61,28 @@ boot::HttpResponse stationRefusal(StationChange change,
     const HttpStatus status =
         change == StationChange::Move ? row.moved : row.edited;
     return boot::HttpResponse{status, errorAnswer(row.reason)};
+}
+
+// uses-cert: stamp GOLD 3EEB-EFA6-9728-9DC8
+std::optional<boot::HttpResponse> stationListStop(
+    svc::StationListCondition condition)
+{
+    if (condition == svc::StationListCondition::Loaded) {
+        return std::nullopt;
+    }
+    if (condition == svc::StationListCondition::NotLoaded) {
+        return portFailureResponse(PortDomain::Tuner,
+                                   PortFailure::Unavailable);
+    }
+    return boot::HttpResponse{HttpStatus::ServiceUnavailable,
+                              errorAnswer(tokens::kStationsUnreadable)};
+}
+
+// uses-cert: stamp GOLD 05D1-D758-3A69-456E
+boot::HttpResponse recallFailureResponse(RecallFailure failure)
+{
+    const auto reason = kRecallReasons[static_cast<std::size_t>(failure)];
+    return boot::HttpResponse{HttpStatus::InternalError, errorAnswer(reason)};
 }
 
 }  // namespace api

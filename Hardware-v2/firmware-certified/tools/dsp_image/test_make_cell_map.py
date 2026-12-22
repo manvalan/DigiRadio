@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 6C8B-CFD8-36AE-F105
+# uses-cert: stamp-file GOLD E75F-0E31-D0D9-50F5
 """Tests of the cell map generator on a synthetic PARAM header."""
 
 import contextlib
@@ -17,7 +17,7 @@ import image_constants as const  # noqa: E402
 import make_cell_map  # noqa: E402
 
 
-# uses-cert: stamp GOLD 45D8-2F17-9836-8360
+# uses-cert: stamp GOLD 4A43-5DE1-9DC1-0A82
 class CellMapTest(unittest.TestCase):
     """The generator goes through its command line."""
 
@@ -83,6 +83,37 @@ class CellMapTest(unittest.TestCase):
         status, message = self._run(extra=compare)
         self.assertEqual(status, 1)
         self.assertIn("differs", message)
+
+    # uses-cert: stamp GOLD 0580-AA6C-674D-935A
+    def test_eq_stages_become_bases_order_and_defaults(self):
+        """The header holds the order, the bases and the shipped words."""
+        status, _ = self._run()
+        self.assertEqual(status, 0)
+        text = self.output.read_text(encoding="utf-8")
+        for line in samples.EXPECTED_EQ_LINES:
+            self.assertIn(line, text)
+
+    # uses-cert: stamp GOLD F97F-0A2C-2378-433B
+    def test_bad_eq_stage_is_refused(self):
+        """A stage that is not five consecutive 8.24 cells stops it all."""
+        for old, new in samples.EQ_DAMAGES:
+            with self.subTest(new=new):
+                self.assertIn(old, samples.PARAM_HEADER)
+                status, message = self._run(
+                    samples.PARAM_HEADER.replace(old, new))
+                self.assertEqual(status, 1)
+                self.assertIn("make_cell_map:", message)
+                self.assertFalse(self.output.exists())
+
+    # uses-cert: stamp GOLD 63C6-90E0-11CC-AD53
+    def test_stages_in_different_orders_are_refused(self):
+        """One order serves every stage, so they must agree."""
+        text = samples.PARAM_HEADER
+        for old, new in samples.EQ_SWAP:
+            text = text.replace(old, new)
+        status, message = self._run(text)
+        self.assertEqual(status, 1)
+        self.assertIn("order", message)
 
 
 if __name__ == "__main__":

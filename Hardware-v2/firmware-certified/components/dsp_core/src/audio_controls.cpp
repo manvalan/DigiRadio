@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 426D-C101-0166-1381
+// uses-cert: stamp-file GOLD 5870-E9F4-80B0-87ED
 /// @file
 /// Volume, mute and source commands of the DSP program.
 
@@ -8,58 +8,72 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD F973-1EB1-B6B1-4EBF
+// uses-cert: stamp GOLD 93FE-2F52-6850-1E00
 std::expected<void, DspError> AudioControls::setVolume(double db)
 {
-    return requireRunning().and_then(
-        [this, db] { return ramp_.rampTo(db); });
+    return requireRunning(runState_)
+        .and_then([this] { return readMasterVolume(bus_); })
+        .and_then([this, db](const ChannelLevels& from) {
+            return ramp_.rampTo(from, db);
+        });
 }
 
-// uses-cert: stamp GOLD 79C9-2273-7ED5-0DF9
+// uses-cert: stamp GOLD A6DB-9D48-D555-5D4B
 std::expected<void, DspError> AudioControls::mute()
 {
-    return requireRunning().and_then([this] {
+    return requireRunning(runState_).and_then([this] {
         // Remembered even if the write fails: the wish was silence.
         muted_ = true;
         return writer_.writeStereo(kSourceMuteCells, kMuteClosed);
     });
 }
 
-// uses-cert: stamp GOLD EDEC-16B9-1590-EF06
+// uses-cert: stamp GOLD C2EC-C3B4-3666-5918
 std::expected<void, DspError> AudioControls::unmute()
 {
-    return requireRunning()
+    return requireRunning(runState_)
         .and_then([this] {
             return writer_.writeStereo(kSourceMuteCells, kMuteOpen);
         })
         .transform([this] { muted_ = false; });
 }
 
-// uses-cert: stamp GOLD 4CE9-4F3F-5B54-E108
+// uses-cert: stamp GOLD 63AA-5844-050E-55FB
 std::expected<void, DspError> AudioControls::selectSource(SourceIndex source)
 {
-    return requireRunning().and_then(
+    return requireRunning(runState_).and_then(
         [this, source] { return switchMuted(source); });
 }
 
-// uses-cert: stamp GOLD 64A2-8BD6-A342-16F7
-std::expected<void, DspError> AudioControls::requireRunning() const
+// uses-cert: stamp GOLD BB94-8ECA-A247-7CEB
+std::expected<void, DspError> AudioControls::routeTo(SourceIndex source)
 {
-    if (!runState_.running()) {
-        return std::unexpected(DspError::CoreNotRunning);
-    }
-    return {};
+    return requireRunning(runState_).and_then(
+        [this, source] { return writeIndex(source); });
 }
 
-// uses-cert: stamp GOLD 47F2-FB69-7F59-8DDA
+// uses-cert: stamp GOLD D1FE-DC5E-DA00-8B39
+std::expected<AudioSettings, DspError> AudioControls::settings() const
+{
+    return requireRunning(runState_).and_then(
+        [this] { return readAudioSettings(bus_); });
+}
+
+// uses-cert: stamp GOLD 1312-91C9-9473-0110
+std::expected<void, DspError> AudioControls::writeIndex(SourceIndex source)
+{
+    return writer_.writeWord(
+        kCellSourceSelectIndex, static_cast<std::int32_t>(source));
+}
+
+// uses-cert: stamp GOLD 838A-16F2-F534-BB63
 std::expected<void, DspError> AudioControls::switchMuted(SourceIndex source)
 {
     const auto switched =
         writer_.writeStereo(kSourceMuteCells, kMuteClosed)
             .and_then([this, source] {
                 delay_.waitMs(kSourceMuteSlewMs);
-                return writer_.writeWord(kCellSourceSelectIndex,
-                                         static_cast<std::int32_t>(source));
+                return writeIndex(source);
             });
     if (!switched || muted_) {
         return switched;
