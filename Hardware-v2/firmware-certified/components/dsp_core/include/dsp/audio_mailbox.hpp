@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7C8B-042C-01D4-A751
+// uses-cert: stamp-file GOLD 8843-35C9-E324-E5E3
 /// @file
 /// Hand over of audio commands from other tasks to the DSP task.
 #pragma once
@@ -19,7 +19,7 @@ namespace dsp {
 
 /// Bounded queue of commands and their answers. Any task submits and waits;
 /// only the DSP task takes and completes. It never touches the chip.
-// uses-cert: stamp GOLD C519-CED9-DE85-3EE9
+// uses-cert: stamp GOLD BC95-25C5-0E38-B5AA
 class AudioMailbox {
 public:
     /// Name of one submitted command; it is never given twice.
@@ -34,9 +34,9 @@ public:
         AudioCommand command;
     };
 
-    /// Queues a command. The caller collects its answer with awaitResult.
-    /// Busy when kAudioMailboxCapacity commands are unanswered; answers
-    /// nobody collected give up their room, oldest first.
+    /// Queues a command. The caller must collect its answer with
+    /// awaitResult: an answer keeps its room until then. Busy when
+    /// kAudioMailboxCapacity commands are unanswered or uncollected.
     [[nodiscard]] std::expected<Ticket, DspError> submit(
         AudioCommand command);
 
@@ -44,8 +44,8 @@ public:
     /// Timeout means the command was still queued, is now cancelled and is
     /// never carried out; OutcomeUnknown means it was in progress and may
     /// or may not take effect, its answer being dropped. OutcomeUnknown is
-    /// also given for a ticket no longer held, such as an answer that gave
-    /// up its room.
+    /// also given for a ticket no longer held, such as one already
+    /// collected.
     [[nodiscard]] std::expected<void, DspError> awaitResult(
         Ticket ticket, std::chrono::milliseconds timeout);
 
@@ -54,6 +54,11 @@ public:
 
     /// Answers a command that was taken.
     void complete(Ticket ticket, std::expected<void, DspError> outcome);
+
+    /// For the DSP task when it stops serving: answers every queued and
+    /// taken command with the cause. A later complete() of one of them is
+    /// ignored.
+    void abandonInFlight(DspError cause);
 
 private:
     /// Where the command of a slot stands.
@@ -75,6 +80,7 @@ private:
     };
 
     [[nodiscard]] static DspError giveUp(Slot* slot);
+    static void settle(Slot& slot, std::expected<void, DspError> outcome);
     [[nodiscard]] Ticket following() const;
     [[nodiscard]] Slot* find(Ticket ticket);
     [[nodiscard]] Slot* oldest(Stage stage);

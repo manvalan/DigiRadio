@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3DD8-4217-870A-8622
+// uses-cert: stamp-file GOLD 4B51-4100-2F2A-C553
 /// @file
 /// Which source is really connected to the output.
 
@@ -17,48 +17,70 @@ bool isRadio(AudioSource source)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 6992-4050-38C9-7ADE
-RouteKeeper::RouteKeeper(ISourceRoute& route, AudioSource initial)
+// uses-cert: stamp GOLD E99D-59F0-8865-E8C0
+RouteKeeper::RouteKeeper(ISourceRoute& route, ISourceProfile& profile,
+                         AudioSource initial)
     : route_(route),
+      profile_(profile),
       current_(initial),
       lastRadio_(isRadio(initial) ? initial : AudioSource::Fm)
 {
 }
 
-// uses-cert: stamp GOLD 7EB3-56CD-29FE-82FC
-void RouteKeeper::accept(AudioSource source) noexcept
-{
-    current_ = source;
-    state_ = RouteState::Routed;
-    if (isRadio(source)) {
-        lastRadio_ = source;
-    }
-}
-
-// uses-cert: stamp GOLD B853-3C9E-A6F1-D962
+// uses-cert: stamp GOLD DE80-EE82-E8B4-B025
 bool RouteKeeper::holds(AudioSource source) const noexcept
 {
     return state_ == RouteState::Routed && source == current_;
 }
 
-// uses-cert: stamp GOLD 7F76-3431-11A4-416E
+// uses-cert: stamp GOLD 4ADB-0E2F-2FA0-3D56
 void RouteKeeper::suspend() noexcept
 {
-    if (state_ == RouteState::Routed) {
+    if (state_ == RouteState::Routed ||
+        state_ == RouteState::ProfilePending) {
         state_ = RouteState::Pending;
     }
 }
 
-// uses-cert: stamp GOLD EB0F-6DE0-09A3-8D50
+// uses-cert: stamp GOLD 9A08-89F9-96C3-5400
 std::expected<void, SourceError> RouteKeeper::route(AudioSource target)
 {
-    if (route_.route(target)) {
-        accept(target);
-        return {};
+    if (!route_.route(target)) {
+        restore();
+        return std::unexpected(SourceError::RouteFailed);
     }
-    const bool restored = route_.route(current_).has_value();
-    state_ = restored ? RouteState::Routed : RouteState::Pending;
-    return std::unexpected(SourceError::RouteFailed);
+    current_ = target;
+    if (isRadio(target)) {
+        lastRadio_ = target;
+    }
+    return shape();
+}
+
+// uses-cert: stamp GOLD 2554-61AD-8BAF-7228
+std::expected<void, SourceError> RouteKeeper::shape()
+{
+    if (!profile_.apply(current_)) {
+        state_ = RouteState::ProfilePending;
+        return std::unexpected(SourceError::ProfileFailed);
+    }
+    state_ = RouteState::Routed;
+    return {};
+}
+
+// uses-cert: stamp GOLD 51A6-27ED-D59F-CC4A
+void RouteKeeper::restore()
+{
+    const bool shaped = state_ == RouteState::Routed;
+    if (!route_.route(current_)) {
+        state_ = RouteState::Pending;
+        return;
+    }
+    state_ = RouteState::Routed;
+    if (!shaped) {
+        // The route error is the one reported; a pending profile is kept in
+        // the state.
+        static_cast<void>(shape());
+    }
 }
 
 }  // namespace svc

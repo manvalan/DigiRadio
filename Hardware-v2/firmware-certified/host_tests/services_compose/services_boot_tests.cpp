@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CF0D-DE7D-734D-611B
+// uses-cert: stamp-file GOLD 53A9-7988-DB52-7B66
 /// @file
 /// Tests of the start-up loads of the services.
 #include <gtest/gtest.h>
@@ -39,35 +39,36 @@ TEST_F(ServicesBootFixture, EmptyStoresAreReadyWithoutAnyWrite)
 }
 
 /// Stations first (the migration asks before the store), playback after.
-// uses-cert: stamp GOLD 5059-0789-E037-91E2
+// uses-cert: stamp GOLD D82A-21BD-7621-6437
 TEST_F(ServicesBootFixture, LoadsStationsThenPlayback)
 {
     static_cast<void>(boot_.run());
 
-    const std::vector<std::string> expected{
-        svc::kStationsKey, svc::kStationsKey, svc::kPlaybackKey};
+    using svc::StoreKey;
+    const std::vector<StoreKey> expected{
+        StoreKey::Stations, StoreKey::Stations, StoreKey::Playback};
     EXPECT_EQ(rig_.kv.keys(), expected);
 }
 
 /// A list that cannot be read does not stop the playback state.
-// uses-cert: stamp GOLD 77F5-623E-5483-C122
+// uses-cert: stamp GOLD 4AD4-5453-C2EA-50EE
 TEST_F(ServicesBootFixture, FailedStationsDoNotStopPlayback)
 {
-    rig_.kv.broken.insert(svc::kStationsKey);
+    rig_.kv.broken.insert(svc::StoreKey::Stations);
 
     const compose::BootReport report = boot_.run();
 
     EXPECT_EQ(report.stations, LoadOutcome::Failed);
     EXPECT_EQ(report.playback, LoadOutcome::Ready);
-    EXPECT_EQ(rig_.kv.keys().back(), svc::kPlaybackKey);
+    EXPECT_EQ(rig_.kv.keys().back(), svc::StoreKey::Playback);
     EXPECT_EQ(rig_.kv.values.state().writes, 0U);
 }
 
 /// A damaged playback state leaves the defaults and is not written over.
-// uses-cert: stamp GOLD 45E4-6F6A-28C3-44E8
+// uses-cert: stamp GOLD 74A3-10BB-A612-7875
 TEST_F(ServicesBootFixture, CorruptPlaybackFailsAloneAndKeepsDefaults)
 {
-    rig_.kv.values.state().values[svc::kPlaybackKey] = {1};
+    rig_.kv.values.state().values[svc::StoreKey::Playback] = {1};
 
     const compose::BootReport report = boot_.run();
 

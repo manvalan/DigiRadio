@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2862-AC62-33CD-75D3
+// uses-cert: stamp-file GOLD 03F6-45E8-F370-2A3D
 /// @file
 /// The playback memory behind a mutex, for the tasks that share it.
 #pragma once
@@ -7,6 +7,8 @@
 #include <expected>
 #include <mutex>
 
+#include "core/point.hpp"
+#include "core/unit_ranges.hpp"
 #include "svc/key_value_store.hpp"
 #include "svc/listener_choice.hpp"
 #include "svc/playback_memory.hpp"
@@ -15,7 +17,7 @@
 namespace svc_shell {
 
 /// svc::PlaybackMemory made safe between the HTTP and the services tasks.
-// uses-cert: stamp GOLD 63B2-B9F8-0BD4-C0A5
+// uses-cert: stamp GOLD 6395-2617-4EBE-70D9
 class LockedPlaybackMemory final : public svc::IListenerChoice,
                                    public svc::IPlaybackView {
 public:
@@ -27,19 +29,19 @@ public:
 
     /// As svc::PlaybackMemory::tick.
     [[nodiscard]] std::expected<void, svc::StoreError> tick(
-        std::uint32_t nowMs);
+        core::Instant<core::ms> now);
 
     /// Takes the station at once; it is written later.
     [[nodiscard]] std::expected<void, svc::PlaybackError> chooseStation(
-        const svc::TuneTarget& target, std::uint32_t nowMs) override;
+        const svc::TuneTarget& target, core::Instant<core::ms> now) override;
 
     /// Takes the volume at once; it is written later.
     [[nodiscard]] std::expected<void, svc::PlaybackError> chooseVolume(
-        int volumeDb, std::uint32_t nowMs) override;
+        core::VolumeLevel volume, core::Instant<core::ms> now) override;
 
     /// Takes the source at once; it is written later.
     [[nodiscard]] std::expected<void, svc::PlaybackError> chooseSource(
-        svc::AudioSource source, std::uint32_t nowMs) override;
+        svc::AudioSource source, core::Instant<core::ms> now) override;
 
     /// A copy of the state that is playing.
     [[nodiscard]] svc::PlaybackState current() const override;
