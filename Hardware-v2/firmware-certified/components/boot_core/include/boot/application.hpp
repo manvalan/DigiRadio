@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5530-F19F-E5E2-9CD7
+// uses-cert: stamp-file GOLD EBC7-8B4F-6228-7434
 /// @file
 /// Start order of the boot path: wiring of the collaborators, no decisions
 /// of its own beyond the order in which they are asked.
@@ -28,9 +28,10 @@
 
 namespace boot {
 
-/// What the start order ended with: the normal boot, or a restart into the
-/// safe image that has already been requested.
-enum class StartOutcome { Continued, SafeRequested };
+/// What the start order ended with: the normal boot, a restart into the safe
+/// image that has already been requested, or the minimal mode, in which the
+/// board stays up without confirming the image and never restarts by itself.
+enum class StartOutcome { Continued, SafeRequested, MinimalMode };
 
 /// Collaborators of the recovery window and of the boot decision to safe.
 // uses-cert: stamp GOLD B8E8-B883-5C9F-1DDD
@@ -82,18 +83,20 @@ struct Services {
 /// Runs the start order: record the boot, sample the recovery button, apply
 /// the guard, start the stack, connect, serve. Confirmation runs later, through
 /// confirmTick().
-// uses-cert: stamp GOLD 9872-0ED0-475C-7B5C
+// uses-cert: stamp GOLD 984A-F14D-0D9D-F467
 class Application {
 public:
     /// Wires the application to its services.
     explicit Application(Services services) noexcept;
 
     /// Runs the start order once. Returns SafeRequested when a restart into
-    /// the safe image was asked, which ends the start.
+    /// the safe image was asked, which ends the start. When neither the
+    /// network nor the safe image can be had, a counted restart is asked and
+    /// the error is returned; at the limit of the guard, MinimalMode.
     [[nodiscard]] std::expected<StartOutcome, BootError> startOrder();
 
     /// Gives the confirm cycle and the rule of the missing credentials the
-    /// uptime of the board, once per period.
+    /// uptime of the board, once per period. In minimal mode it does nothing.
     [[nodiscard]] std::expected<void, BootError> confirmTick(
         std::uint32_t nowMs);
 
@@ -102,6 +105,9 @@ private:
     [[nodiscard]] std::expected<StartOutcome, BootError> goToSafe();
     [[nodiscard]] std::expected<StartOutcome, BootError> startNetwork();
     [[nodiscard]] std::expected<StartOutcome, BootError> startNetworkOrSafe();
+    [[nodiscard]] std::expected<StartOutcome, BootError> restartOrStay(
+        BootError cause);
+    void enterMinimalMode();
     void connectWifi();
     [[nodiscard]] std::expected<void, BootError> superviseCredentials(
         std::uint32_t nowMs);
@@ -111,6 +117,7 @@ private:
     ConfirmCycle confirm_;
     NoCredentialsPolicy noCredentials_{0};
     bool leftForSafe_ = false;
+    StartOutcome outcome_ = StartOutcome::Continued;
 };
 
 }  // namespace boot

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4BC8-887D-3770-1C1C
+// uses-cert: stamp-file GOLD B797-9748-22A0-2E1A
 /// @file
 /// Host tests of the start order around the recovery: how long the button is
 /// followed after the window.
@@ -172,7 +172,7 @@ TEST(RecoverySamplingLimit, IsTheWindowPlusTheHold)
 }
 
 /// Which step of the return to the safe image fails.
-// uses-cert: stamp GOLD AF57-7D24-998C-4DCB
+// uses-cert: stamp GOLD 47AF-E49C-BAC1-CEFA
 class FailedSafeReturnTest : public TimedPressTest {
 protected:
     /// Makes the safe slot unreadable.
@@ -193,17 +193,36 @@ protected:
 
     /// The boot went on: stack, station and server started, and the failure
     /// is published.
-    // uses-cert: stamp GOLD E52A-16E5-D814-E9C0
+    // uses-cert: stamp GOLD 77FF-B1C2-97C4-C18B
     void expectBootContinued(
         const std::expected<boot::StartOutcome, boot::BootError>& outcome)
     {
+        expectServing(outcome, boot::StartOutcome::Continued);
+        EXPECT_EQ(recovery_.safeReturn.get(), boot::SafeReturnStatus::Failed);
+    }
+
+    /// The boot went on in minimal mode, with the same services started.
+    // uses-cert: stamp GOLD E6B2-4EEE-51CD-1EE6
+    void expectMinimalMode(
+        const std::expected<boot::StartOutcome, boot::BootError>& outcome)
+    {
+        expectServing(outcome, boot::StartOutcome::MinimalMode);
+        EXPECT_EQ(recovery_.safeReturn.get(),
+                  boot::SafeReturnStatus::MinimalMode);
+    }
+
+private:
+    // uses-cert: stamp GOLD BCC6-ECBB-3519-9759
+    void expectServing(
+        const std::expected<boot::StartOutcome, boot::BootError>& outcome,
+        boot::StartOutcome expected)
+    {
         ASSERT_TRUE(outcome.has_value());
-        EXPECT_EQ(*outcome, boot::StartOutcome::Continued);
+        EXPECT_EQ(*outcome, expected);
         EXPECT_EQ(log_.countOf("stack.start"), 1U);
         EXPECT_EQ(log_.countOf("wifi.connect"), 1U);
         EXPECT_EQ(log_.countOf("http.start"), 1U);
         EXPECT_EQ(log_.countOf("control.restart"), 0U);
-        EXPECT_EQ(recovery_.safeReturn.get(), boot::SafeReturnStatus::Failed);
     }
 };
 
@@ -224,21 +243,21 @@ TEST_F(FailedSafeReturnTest, ButtonWithRefusedActivationContinues)
 }
 
 /// The guard asks for safe and the slot cannot be read.
-// uses-cert: stamp GOLD 3AA9-7CAF-7318-134A
-TEST_F(FailedSafeReturnTest, GuardWithUnreadableSlotContinues)
+// uses-cert: stamp GOLD 4254-312B-0BB5-572F
+TEST_F(FailedSafeReturnTest, GuardWithUnreadableSlotStaysInMinimalMode)
 {
     makeGuardAskSafe();
     failDescribe();
-    expectBootContinued(application().startOrder());
+    expectMinimalMode(application().startOrder());
 }
 
 /// The guard asks for safe and the activation is refused.
-// uses-cert: stamp GOLD E0C7-74EC-75C5-85E1
-TEST_F(FailedSafeReturnTest, GuardWithRefusedActivationContinues)
+// uses-cert: stamp GOLD 9F06-6626-24BD-7F1A
+TEST_F(FailedSafeReturnTest, GuardWithRefusedActivationStaysInMinimalMode)
 {
     makeGuardAskSafe();
     failSelect();
-    expectBootContinued(application().startOrder());
+    expectMinimalMode(application().startOrder());
 }
 
 /// With no server and no safe image the start still ends with the error.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2ED6-7A34-B79A-AC02
+// uses-cert: stamp-file GOLD 0C8B-3FB4-1BBC-0716
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -234,10 +234,11 @@ Foundations::Foundations(Seams& seams)
 
 /// The BLE status reads the health source of the web side; the safe restart is
 /// its recovery endpoint; new credentials go to the production namespace.
-// uses-cert: stamp GOLD 4928-C1FF-C74B-D323
+// uses-cert: stamp GOLD 54B4-A5DA-122A-C929
 BleSide::BleSide(const BleSideParts& parts)
     : wifiSet(parts.maintenance.stores.wifi),
-      status(parts.web.bridge, boot::BuildInfo{kFirmwareName}),
+      status(parts.web.bridge, boot::BuildInfo{kFirmwareName},
+             parts.maintenance.start.safeReturn),
       router(ble_maint::BleEndpoints{status, wifiSet,
                                      parts.web.recoveryEndpoint}),
       gate(parts.maintenance.guarding.guard,
@@ -278,8 +279,9 @@ void initStorage(StorageSeams& storage)
 
 /// Runs the start order, then reads the slots once, runs the boot checks and
 /// starts the Wi-Fi, BLE and confirm tasks. They start only when the boot
-/// continued in this image.
-// uses-cert: stamp GOLD E2EA-690A-392F-1586
+/// stays in this image; in minimal mode there are no checks and no confirm
+/// task.
+// uses-cert: stamp GOLD 0875-D131-ECAD-13FC
 void runBoot(Board& board)
 {
     initStorage(board.seams.storage);
@@ -290,6 +292,9 @@ void runBoot(Board& board)
     static_cast<void>(board.supervision.wifiTask.start());
     static_cast<void>(board.ble.task.start());
     static_cast<void>(board.supervision.health.refreshSlotFacts());
+    if (*outcome == boot::StartOutcome::MinimalMode) {
+        return;
+    }
     board.diagnostics.checks.runBootChecks();
     static_cast<void>(board.supervision.confirm.start());
 }

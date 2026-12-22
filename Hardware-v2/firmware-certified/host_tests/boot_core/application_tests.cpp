@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3DD2-DB52-8372-3896
+// uses-cert: stamp-file GOLD C994-C447-C217-5A76
 /// @file
 /// Host tests of the start order: record the boot first, read the recovery
 /// button, apply the guard, connect, serve, and confirm only after the window.
@@ -76,7 +76,7 @@ TEST_F(ApplicationTest, GuardGoToSafeStopsTheStart)
 }
 
 /// With the safe image already running, a request to go to safe boots nothing.
-// uses-cert: stamp GOLD 476C-E088-7A51-0362
+// uses-cert: stamp GOLD 9675-E300-5836-E688
 TEST_F(ApplicationTest, GoToSafeWhileSafeRunsBootsNothing)
 {
     recovery_.slots.setRunning(kSecondSlot);
@@ -85,7 +85,7 @@ TEST_F(ApplicationTest, GoToSafeWhileSafeRunsBootsNothing)
     auto app = application();
     const auto outcome = app.startOrder();
     ASSERT_TRUE(outcome.has_value());
-    EXPECT_EQ(*outcome, boot::StartOutcome::Continued);
+    EXPECT_EQ(*outcome, boot::StartOutcome::MinimalMode);
     EXPECT_EQ(log_.countOf("control.restart"), 0U);
 }
 

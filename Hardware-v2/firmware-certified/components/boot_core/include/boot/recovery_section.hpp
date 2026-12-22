@@ -14,7 +14,7 @@ namespace boot {
 
 /// Tells whether a return to the safe image failed, read from the cell the
 /// start writes; the cell must outlive the section.
-// uses-cert: stamp GOLD B1D9-6261-5649-1F78
+// uses-cert: stamp GOLD EF19-3111-A2CC-6E6A
 class RecoverySection final : public IHealthSection {
 public:
     /// Reads the cell it is given.

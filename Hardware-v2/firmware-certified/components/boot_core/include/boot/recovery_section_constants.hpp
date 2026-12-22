@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CB27-6B1A-B7CA-FA40
+// uses-cert: stamp-file GOLD 35DE-5A97-4DD8-F81B
 /// @file
 /// Member and value names of the "recovery" health section.
 #pragma once
@@ -16,5 +16,8 @@ constexpr char kRecoverySafeReturnOk[] = "ok";
 
 /// A return to the safe image failed.
 constexpr char kRecoverySafeReturnFailed[] = "failed";
+
+/// The safe image is needed and cannot be had: the board is in minimal mode.
+constexpr char kRecoverySafeReturnMinimal[] = "minimal_mode";
 
 }  // namespace boot

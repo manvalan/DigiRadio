@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C8AB-A7AA-BE35-05FE
+// uses-cert: stamp-file GOLD 13C1-3161-6A3C-C293
 /// @file
 /// Host tests of the "recovery" section of the health card.
 
@@ -43,6 +43,16 @@ TEST(RecoverySectionTest, ReportsAFailedReturn)
     const boot::RecoverySection section{cell};
     cell.set(boot::SafeReturnStatus::Failed);
     EXPECT_EQ(section.renderValue(), "{\"safe_return\":\"failed\"}");
+}
+
+/// The minimal mode is told apart from a failed return.
+// uses-cert: stamp GOLD C014-EB90-07E2-CF43
+TEST(RecoverySectionTest, ReportsTheMinimalMode)
+{
+    boot::SafeReturnStatusCell cell;
+    const boot::RecoverySection section{cell};
+    cell.set(boot::SafeReturnStatus::MinimalMode);
+    EXPECT_EQ(section.renderValue(), "{\"safe_return\":\"minimal_mode\"}");
 }
 
 /// The whole answer of the health route carries the section, and the card

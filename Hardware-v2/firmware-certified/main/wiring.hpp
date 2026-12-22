@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9ACC-5242-3440-A688
+// uses-cert: stamp-file GOLD 0C1D-AA4B-DE0D-09FA
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -374,7 +374,7 @@ struct BleSideParts {
     Supervision& supervision;
 };
 
-// uses-cert: stamp GOLD 2662-A8FF-DAC4-7656
+// uses-cert: stamp GOLD D3D0-CBB4-4A4F-D6C3
 struct BleSide {
     /// Builds the BLE maintenance over the parts it is given.
     explicit BleSide(const BleSideParts& parts);
@@ -418,7 +418,8 @@ struct Board {
 
 /// Runs the boot: NVS first (never erased), then the start order, which
 /// records the boot before anything else, then the boot checks and the
-/// confirm task, unless the boot went to the safe image.
+/// confirm task, unless the boot went to the safe image; in minimal mode the
+/// checks and the confirm task are left out.
 void runBoot(Board& board);
 
 }  // namespace firmware

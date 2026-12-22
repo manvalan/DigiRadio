@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2DF8-15C6-9176-DD12
+// uses-cert: stamp-file GOLD 43B5-820A-3AB2-EE6D
 /// @file
 /// Start order of the boot path, in the order the boot must follow.
 
@@ -41,7 +41,7 @@ std::expected<StartOutcome, BootError> requestSafeImage(
 
 }  // namespace
 
-// uses-cert: stamp GOLD C274-7EEC-15D1-092A
+// uses-cert: stamp GOLD 001A-BCBD-0DD0-1529
 Application::Application(Services services) noexcept
     : services_(services),
       timeline_(kRecoveryWindowMs, kRecoveryHoldMs),
@@ -49,7 +49,7 @@ Application::Application(Services services) noexcept
 {
 }
 
-// uses-cert: stamp GOLD BF29-D059-7CAD-3AE2
+// uses-cert: stamp GOLD 1480-9E09-18FC-7F57
 std::expected<StartOutcome, BootError> Application::startOrder()
 {
     services_.guard.recordBoot();
@@ -60,18 +60,27 @@ std::expected<StartOutcome, BootError> Application::startOrder()
         goToSafe() == StartOutcome::SafeRequested) {
         return StartOutcome::SafeRequested;
     }
-    return startNetworkOrSafe();
+    if (!guardAsksSafe) {
+        return startNetworkOrSafe();
+    }
+    services_.guard.holdAtLimit();
+    enterMinimalMode();
+    static_cast<void>(startNetwork());
+    return outcome_;
 }
 
-// uses-cert: stamp GOLD D78C-E4BA-5BD9-F855
+// uses-cert: stamp GOLD 2EC7-26F5-2E3E-0846
 std::expected<void, BootError> Application::confirmTick(std::uint32_t nowMs)
 {
+    if (outcome_ == StartOutcome::MinimalMode) {
+        return {};
+    }
     const auto stepped = confirm_.step(nowMs);
     const auto supervised = superviseCredentials(nowMs);
     return stepped ? supervised : stepped;
 }
 
-// uses-cert: stamp GOLD 8959-2E05-A6CE-EE6C
+// uses-cert: stamp GOLD 6887-8FD5-581A-237C
 bool Application::runRecoveryWindow()
 {
     for (std::uint32_t elapsed = 0; elapsed < kRecoverySamplingLimitMs;
@@ -85,7 +94,7 @@ bool Application::runRecoveryWindow()
     return timeline_.action() == ButtonAction::GoToSafe;
 }
 
-// uses-cert: stamp GOLD B57D-A161-4458-775A
+// uses-cert: stamp GOLD 64F3-051D-6A93-A1FE
 std::expected<StartOutcome, BootError> Application::goToSafe()
 {
     const auto requested = requestSafeImage(services_.recovery);
@@ -97,18 +106,23 @@ std::expected<StartOutcome, BootError> Application::goToSafe()
 
 /// A server that cannot start leaves the board unreachable, so the start asks
 /// for the safe image. Where there is none to go to, the boot goes on and the
-/// self-test of the server fails the image at its window.
-// uses-cert: stamp GOLD 530F-5402-9E05-F6C9
+/// self-test of the server fails the image at its window. Where the safe image
+/// cannot be had either, the board is restarted or kept up.
+// uses-cert: stamp GOLD BE85-D4CA-6FEF-B6D0
 std::expected<StartOutcome, BootError> Application::startNetworkOrSafe()
 {
     const auto network = startNetwork();
     if (network) {
         return network;
     }
-    return goToSafe();
+    const auto safe = goToSafe();
+    if (safe) {
+        return safe;
+    }
+    return restartOrStay(safe.error());
 }
 
-// uses-cert: stamp GOLD 9EB4-9381-6EDB-B72E
+// uses-cert: stamp GOLD 38C3-2E03-311D-9C1A
 std::expected<StartOutcome, BootError> Application::startNetwork()
 {
     const auto stack = services_.network.stack.start();
@@ -124,7 +138,7 @@ std::expected<StartOutcome, BootError> Application::startNetwork()
     return StartOutcome::Continued;
 }
 
-// uses-cert: stamp GOLD 9B7A-5BD5-F0BB-AA8F
+// uses-cert: stamp GOLD B45E-7BF2-DD2F-2F9B
 void Application::connectWifi()
 {
     const auto credentials = services_.network.credentials.read();
@@ -138,7 +152,7 @@ void Application::connectWifi()
 /// Without credentials the rule looks at the BLE; its verdict is acted on
 /// until the safe slot has been asked for, or found missing, once. A failure
 /// is tried again at the next period.
-// uses-cert: stamp GOLD B3ED-FF92-30AC-37C6
+// uses-cert: stamp GOLD E76A-275F-39AB-FB2D
 std::expected<void, BootError> Application::superviseCredentials(
     std::uint32_t nowMs)
 {
@@ -153,6 +167,30 @@ std::expected<void, BootError> Application::superviseCredentials(
     }
     return goToSafe().transform(
         [this](StartOutcome) { leftForSafe_ = true; });
+}
+
+/// The failed boot is counted before the restart, which the next boot sees
+/// as a normal one; at the limit there is no restart.
+// uses-cert: stamp GOLD 96E7-2C2A-789C-2850
+std::expected<StartOutcome, BootError> Application::restartOrStay(
+    BootError cause)
+{
+    services_.guard.recordFailedBoot();
+    if (services_.guard.action() == GuardAction::GoToSafe) {
+        enterMinimalMode();
+        return outcome_;
+    }
+    services_.recovery.control.restart();
+    return std::unexpected(cause);
+}
+
+/// From here on confirmTick() does nothing: no confirmation, no rejection and
+/// no return to the safe image, so nothing restarts the board by itself.
+// uses-cert: stamp GOLD 22DD-E190-E763-8200
+void Application::enterMinimalMode()
+{
+    outcome_ = StartOutcome::MinimalMode;
+    services_.recovery.safeReturn.set(SafeReturnStatus::MinimalMode);
 }
 
 }  // namespace boot
