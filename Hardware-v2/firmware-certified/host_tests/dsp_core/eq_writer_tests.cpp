@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8D2A-3463-08F6-97E9
+// uses-cert: stamp-file GOLD CCE2-18D8-C1C6-CBA3
 /// @file
 /// Host tests of the EQ writer: one safeload per band, locked stage, restore.
 
@@ -135,7 +135,8 @@ TEST(EqWriter, StageZeroIsLocked)
     EXPECT_TRUE(bench.log.empty());
 }
 
-/// Restoring writes exactly the export defaults, stage 0 included.
+/// Restoring writes exactly the export defaults, stage 0 included. The even
+/// stages lie in DM0 and the odd ones in DM1: both use one count register.
 // uses-cert: stamp GOLD 01DF-00B3-0617-518C
 TEST(EqWriter, RestoreWritesTheShippedWords)
 {
