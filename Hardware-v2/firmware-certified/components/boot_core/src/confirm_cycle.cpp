@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AE08-7483-D56A-18FB
+// uses-cert: stamp-file GOLD D80F-BF62-778F-3BFF
 /// @file
 /// Confirm cycle: builds the snapshot, asks the policy, applies the answer.
 
@@ -10,35 +10,35 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD AFB9-32A6-8AB4-65B9
+// uses-cert: stamp GOLD B0E8-47F6-2C7B-0763
 ConfirmCycle::ConfirmCycle(ConfirmSources sources,
-                           std::uint32_t stabilityWindowMs) noexcept
-    : sources_(sources), policy_(stabilityWindowMs)
+                           core::Delay<core::ms> stabilityWindow) noexcept
+    : sources_(sources), policy_(stabilityWindow)
 {
 }
 
 /// The checks are read again once per recheck period, not at every poll: the
 /// first step always rechecks, then the period is counted from the last one.
-// uses-cert: stamp GOLD 2714-3EB2-9C84-12AA
-void ConfirmCycle::recheckIfDue(std::uint32_t nowMs)
+// uses-cert: stamp GOLD 6347-CD08-56E3-CE96
+void ConfirmCycle::recheckIfDue(core::Instant<core::ms> now)
 {
-    if (lastRecheckMs_ && nowMs - *lastRecheckMs_ < kRecheckPeriodMs) {
+    if (lastRecheck_ && now - *lastRecheck_ < kRecheckPeriod) {
         return;
     }
     sources_.selfTest.recheck();
-    lastRecheckMs_ = nowMs;
+    lastRecheck_ = now;
 }
 
-// uses-cert: stamp GOLD 9F07-F2A7-D1FA-0247
-std::expected<void, BootError> ConfirmCycle::step(std::uint32_t nowMs)
+// uses-cert: stamp GOLD BDA5-03BD-A198-468E
+std::expected<void, BootError> ConfirmCycle::step(core::Instant<core::ms> now)
 {
     if (settled_) {
         return {};
     }
-    recheckIfDue(nowMs);
+    recheckIfDue(now);
     const SelfTestReport selfTest = sources_.selfTest.report();
     const ConfirmDecision decision =
-        policy_.evaluate(snapshotAt(nowMs), selfTest);
+        policy_.evaluate(snapshotAt(now), selfTest);
     if (decision == ConfirmDecision::Confirm) {
         return confirm();
     }
@@ -48,16 +48,16 @@ std::expected<void, BootError> ConfirmCycle::step(std::uint32_t nowMs)
     return {};
 }
 
-// uses-cert: stamp GOLD 72A3-7E12-BA99-9787
-HealthSnapshot ConfirmCycle::snapshotAt(std::uint32_t nowMs) const
+// uses-cert: stamp GOLD E3C5-BD6D-EB2C-12C5
+HealthSnapshot ConfirmCycle::snapshotAt(core::Instant<core::ms> now) const
 {
     const HealthSnapshot current = sources_.health.report().snapshot;
-    return HealthSnapshot{nowMs, current.wifiConnected,
+    return HealthSnapshot{now, current.wifiConnected,
                           current.httpResponding, current.taskStuck,
                           current.historyWrite};
 }
 
-// uses-cert: stamp GOLD 140C-7E9F-45AB-429B
+// uses-cert: stamp GOLD 7A11-F214-08D4-FCBD
 std::expected<void, BootError> ConfirmCycle::confirm()
 {
     const auto outcome = sources_.control.confirmRunning();
@@ -69,7 +69,7 @@ std::expected<void, BootError> ConfirmCycle::confirm()
     return {};
 }
 
-// uses-cert: stamp GOLD BAB2-CDBD-76D9-E2D1
+// uses-cert: stamp GOLD 9293-8E77-BAA3-433B
 std::expected<void, BootError> ConfirmCycle::reject()
 {
     const auto rejected = sources_.control.rejectRunning();
