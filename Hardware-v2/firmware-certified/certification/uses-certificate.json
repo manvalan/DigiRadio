@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 2505
+      "gold": 2509
     },
     "class": {
-      "gold": 2756
+      "gold": 2759
     },
     "function": {
-      "gold": 10268
+      "gold": 10275
     }
   },
   "failures": {},
@@ -140283,6 +140283,58 @@
     },
     {
       "kind": "module",
+      "name": "components/radio_api/include/radio_api/slide_store_adapter.hpp",
+      "path": "components/radio_api/include/radio_api/slide_store_adapter.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        36
+      ],
+      "sha256": "128f34a6fc265f4b00c7194d6610887bf602aefcb4a9abee58609f3ba3275ee3",
+      "metrics": {
+        "length_lines": 34,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "A7F5-1700-9595-E02C",
+      "children": [
+        {
+          "kind": "class",
+          "name": "radio_api::SlideStoreAdapter",
+          "path": "components/radio_api/include/radio_api/slide_store_adapter.hpp",
+          "language": "cpp",
+          "lines": [
+            17,
+            34
+          ],
+          "sha256": "150be2938fd9efc0955fe74dfd8feb541ccecd37cae669c4aa86c9752a311434",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 3,
+            "length_lines": 18,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 4
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2C57-17A6-746C-7958",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/radio_api/include/radio_api/tuner_control_adapter.hpp",
       "path": "components/radio_api/include/radio_api/tuner_control_adapter.hpp",
       "language": "cpp",
@@ -143087,6 +143139,193 @@
               "level": "gold",
               "certified": true,
               "stamp": "93D3-0188-2EFE-F461",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/radio_api/src/slide_store_adapter.cpp",
+      "path": "components/radio_api/src/slide_store_adapter.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        45
+      ],
+      "sha256": "737547ea96ac56ff8e31eaf44200e0ac387d52149c3137ce08293d27a105a10f",
+      "metrics": {
+        "length_lines": 40,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "C73E-60A3-D77C-A87C",
+      "children": [
+        {
+          "kind": "function",
+          "name": "radio_api::imageTypeOf",
+          "path": "components/radio_api/src/slide_store_adapter.cpp",
+          "language": "cpp",
+          "lines": [
+            9,
+            13
+          ],
+          "sha256": "ef420ef3713672daada91296dda68f788de519ca1ccb7adba29f6dfda17fc580",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 5,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3F93-FB78-9F62-166B",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "radio_api::SlideStoreAdapter",
+          "path": "components/radio_api/src/slide_store_adapter.cpp",
+          "language": "cpp",
+          "lines": [
+            18,
+            43
+          ],
+          "sha256": "f83c2dbeb350b554ab23313f37351c972a100b26b0318d3b4e11775e50ce9e5d",
+          "metrics": {
+            "length_lines": 24
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "FB65-0BBD-A443-9448",
+          "children": [
+            {
+              "kind": "function",
+              "name": "radio_api::SlideStoreAdapter::SlideStoreAdapter",
+              "path": "components/radio_api/src/slide_store_adapter.cpp",
+              "language": "cpp",
+              "lines": [
+                18,
+                21
+              ],
+              "sha256": "7f7d78692720ab9e7e35477f1656246b243de5fb0f37bf752248735f29e4d8b0",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 77,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "157B-3485-C916-FFBE",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio_api::SlideStoreAdapter::current",
+              "path": "components/radio_api/src/slide_store_adapter.cpp",
+              "language": "cpp",
+              "lines": [
+                24,
+                33
+              ],
+              "sha256": "d10e2b907c3ebe2f30a6075ca8cc51546f9108886ff26fa2632d4f2c50d8ccb1",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 10,
+                "max_line_width": 76,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "48E5-75BA-66FE-F092",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "radio_api::SlideStoreAdapter::read",
+              "path": "components/radio_api/src/slide_store_adapter.cpp",
+              "language": "cpp",
+              "lines": [
+                37,
+                43
+              ],
+              "sha256": "d1b87b1d52c275f51fe5fe64edda52c125fc76e43737602e721f8027497ea7cc",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 3,
+                "length_lines": 7,
+                "max_line_width": 75,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "4AB7-82F4-0575-354B",
               "children": []
             }
           ]
@@ -405998,6 +406237,188 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/radio_api/slide_store_adapter_tests.cpp",
+      "path": "host_tests/radio_api/slide_store_adapter_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        71
+      ],
+      "sha256": "17fbf576b7dcb9c34fbc88ff36c1026bc79ca42d24d2620f1d5bb1a19b729724",
+      "metrics": {
+        "length_lines": 66,
+        "max_line_width": 73,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "0758-E855-2D73-4271",
+      "children": [
+        {
+          "kind": "class",
+          "name": "Rig",
+          "path": "host_tests/radio_api/slide_store_adapter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            23,
+            27
+          ],
+          "sha256": "4865ee0c8cdf1f47e0f719dc9cc6d517977f44657cebd701a7bbd23940327cca",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 0,
+            "length_lines": 5,
+            "has_docstring": false,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1F46-6A32-6DFE-B1EF",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SlideStoreAdapter,SaysNotFoundWithoutAPicture)",
+          "path": "host_tests/radio_api/slide_store_adapter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            30,
+            35
+          ],
+          "sha256": "79f6f4e640d106fac054b42ead4d732b3b564e65852332016778e49406f2aa79",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7F5C-8D99-7BF9-2D2E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SlideStoreAdapter,DescribesAndReadsThePictureOnShow)",
+          "path": "host_tests/radio_api/slide_store_adapter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            38,
+            54
+          ],
+          "sha256": "ce19e1647396858f14bc2fe7b3606d560695a37f3b823fe2c3e0bff1a94cb9b4",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 17,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1B9F-137A-3737-4A53",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SlideStoreAdapter,SaysNotFoundForAPictureGone)",
+          "path": "host_tests/radio_api/slide_store_adapter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            57,
+            69
+          ],
+          "sha256": "bcc818b5521a7e5d0d34ffd828b1017a960f7babdfed6d4073f58bfd9f9ff4c9",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4AE9-60AF-CE41-9356",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/radio_api/slide_store_values.hpp",
+      "path": "host_tests/radio_api/slide_store_values.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        13
+      ],
+      "sha256": "1bc5956d0bd7eb8f9346929512ad5d5481f6ad065e91a9ee5e509aa7aba8b054",
+      "metrics": {
+        "length_lines": 12,
+        "max_line_width": 50,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "D5EE-FDDE-48EB-EAC2",
+      "children": []
+    },
+    {
+      "kind": "module",
       "name": "host_tests/radio_api/tuner_control_adapter_tests.cpp",
       "path": "host_tests/radio_api/tuner_control_adapter_tests.cpp",
       "language": "cpp",
@@ -496872,5 +497293,5 @@
       ]
     }
   ],
-  "certificate_id": "80A3-178C-9102-3D55"
+  "certificate_id": "ED60-3F44-5606-A348"
 }
