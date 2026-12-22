@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CF9B-6D01-7CF1-1F74
+// uses-cert: stamp-file GOLD 606D-3888-859E-37C6
 /// @file
 /// Status and code of each answer of the password endpoint.
 
@@ -54,15 +54,16 @@ boot::HttpResponse answerResponse(PasswordAnswer answer)
     return boot::HttpResponse{text.status, json.str()};
 }
 
-// uses-cert: stamp GOLD 6AA9-8046-FA81-E62E
-boot::HttpResponse waitResponse(std::uint64_t waitMs)
+// uses-cert: stamp GOLD F210-3D7D-FAC8-1122
+boot::HttpResponse waitResponse(core::Delay<core::ms> wait)
 {
-    constexpr std::uint64_t kLargest =
+    constexpr std::int64_t kLargest =
         std::numeric_limits<std::uint32_t>::max();
     boot::JsonObjectBuilder json;
     json.addText(boot::kJsonErrorField, kErrorWaiting);
     json.addNumber(kRetryAfterField,
-                   static_cast<std::uint32_t>(std::min(waitMs, kLargest)));
+                   static_cast<std::uint32_t>(
+                       std::min(wait.value(), kLargest)));
     return boot::HttpResponse{boot::HttpStatus::TooManyRequests, json.str()};
 }
 

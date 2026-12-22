@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D92B-3CFA-1C1B-63DB
+// uses-cert: stamp-file GOLD EECA-EC7C-6D41-05E3
 /// @file
 /// Positions on a scale with an origin: instants and addresses.
 #pragma once
@@ -70,11 +70,19 @@ struct BootOrigin {};
 // uses-cert: stamp GOLD B810-72ED-A0FE-E3C5
 struct FlashOrigin {};
 
+/// Origin of the positions in a partition: its first byte.
+// uses-cert: stamp GOLD 7592-0665-1FE5-4319
+struct PartitionOrigin {};
+
 /// A reading of the monotonic clock.
 template <UnitOf<dim::Time> U>
 using Instant = Point<U, BootOrigin>;
 
 /// An address in flash.
 using FlashOffset = Point<bytes, FlashOrigin>;
+
+
+/// An address inside a partition.
+using PartitionOffset = Point<bytes, PartitionOrigin>;
 
 }  // namespace core

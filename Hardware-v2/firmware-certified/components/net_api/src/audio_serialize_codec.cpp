@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8546-2C5C-CB48-420F
+// uses-cert: stamp-file GOLD 3957-FA87-BB6A-153F
 /// @file
 /// The JSON of the audio profile, member by member in the legacy order.
 
@@ -14,7 +14,8 @@ namespace api {
 
 namespace {
 
-/// The token of a source.
+/// The token of a source. One without a token, as Esp32, is written "radio":
+/// the app fails to decode any other value.
 // uses-cert: stamp GOLD 2583-D3C3-8B36-BDBB
 std::string_view sourceToken(AudioSource source)
 {

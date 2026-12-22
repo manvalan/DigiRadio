@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AB43-9D82-93D6-9E17
+// uses-cert: stamp-file GOLD 673B-0B93-43A0-4829
 /// @file
 /// Service of the maintenance BLE: starts the link when a password is stored
 /// and follows the Wi-Fi link with the advertising.
@@ -15,8 +15,8 @@
 #include "ble_maint/record_health_section.hpp"
 #include "ble_maint/session_gate.hpp"
 #include "boot/ble_status.hpp"
-#include "boot/periodic.hpp"
 #include "boot/wifi.hpp"
+#include "core/periodic.hpp"
 
 namespace ble_maint {
 
@@ -41,19 +41,19 @@ struct BleServiceParts {
 using BleState = boot::BleStatus;
 
 /// Driven once per period by the BLE task. While the BLE is closed it looks
-/// again for a password every kBleRecheckMs, so that setting the password
+/// again for a password every kBleRecheck, so that setting the password
 /// over Wi-Fi opens it without a restart; while it runs, the same check
 /// restarts the transport when the record has changed. The advertising is off
 /// while the session gate makes the clients wait.
-// uses-cert: stamp GOLD 0154-9D37-7427-7699
-class BleService final : public boot::IPeriodic {
+// uses-cert: stamp GOLD E217-076A-F7CE-6FF9
+class BleService final : public core::IPeriodic {
 public:
     /// Works with the given parts.
     explicit BleService(const BleServiceParts& parts) noexcept;
 
     /// Checks the record when it is due and keeps the advertising in step
     /// with the Wi-Fi link.
-    void tick(std::uint32_t nowMs) override;
+    void tick(core::Instant<core::ms> now) override;
 
     /// Where the service is now.
     [[nodiscard]] BleState state() const noexcept;
@@ -62,8 +62,8 @@ public:
     void shutdown();
 
 private:
-    [[nodiscard]] bool isCheckDue(std::uint32_t nowMs) const noexcept;
-    void checkRecord(std::uint32_t nowMs);
+    [[nodiscard]] bool isCheckDue(core::Instant<core::ms> now) const noexcept;
+    void checkRecord(core::Instant<core::ms> now);
     void startTransport(const PasswordRecord& record);
     void followRecord(const std::expected<std::optional<PasswordRecord>,
                                           StoreError>& loaded);
@@ -75,7 +75,7 @@ private:
     BleServiceParts parts_;
     AdvertisingPolicy policy_;
     BleState state_ = BleState::NotStarted;
-    std::uint32_t lastCheckMs_ = 0;
+    core::Instant<core::ms> lastCheck_{core::Delay<core::ms>{0}};
     std::optional<AdvertisingMode> lastMode_;
     std::vector<std::uint8_t> startedRecord_;
     std::uint32_t misses_ = 0;

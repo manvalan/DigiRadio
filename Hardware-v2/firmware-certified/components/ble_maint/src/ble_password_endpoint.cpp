@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3DDE-9B84-377B-E59C
+// uses-cert: stamp-file GOLD D610-8E08-E802-3FFA
 /// @file
 /// Password endpoint: parse, ask the policy, build the record, save it.
 
@@ -76,14 +76,14 @@ boot::HttpResponse BlePasswordEndpoint::handle(
     return change(*parsed);
 }
 
-// uses-cert: stamp GOLD 149B-9E38-12AD-9A24
+// uses-cert: stamp GOLD F832-7AE0-98C9-621F
 boot::HttpResponse BlePasswordEndpoint::change(const PasswordRequest& request)
 {
     const auto loaded = parts_.store.load();
     if (!loaded && loaded.error() == StoreError::ReadFailed) {
         return answerResponse(PasswordAnswer::StoreReadFailed);
     }
-    if (!loaded && !parts_.presence.isPresent(parts_.clock.nowMs())) {
+    if (!loaded && !parts_.presence.isPresent(parts_.clock.now())) {
         return answerResponse(refusalOf(loaded.error()));
     }
     const std::optional<PasswordRecord> stored =
@@ -91,20 +91,21 @@ boot::HttpResponse BlePasswordEndpoint::change(const PasswordRequest& request)
     return decide(request, stored);
 }
 
-// uses-cert: stamp GOLD 631E-6AAB-61E6-A977
+// uses-cert: stamp GOLD 2799-F194-1D4A-1AD0
 boot::HttpResponse BlePasswordEndpoint::decide(
     const PasswordRequest& request, const std::optional<PasswordRecord>& stored)
 {
     const bool compares = stored && request.current;
-    const std::uint64_t wait =
-        compares ? parts_.guard.waitMs(parts_.clock.nowMs()) : 0;
-    if (wait > 0) {
+    const core::Delay<core::ms> wait =
+        compares ? parts_.guard.remainingWait(parts_.clock.now())
+                 : core::Delay<core::ms>{0};
+    if (wait > core::Delay<core::ms>{0}) {
         return waitResponse(wait);
     }
     return verdict(request, stored);
 }
 
-// uses-cert: stamp GOLD CE11-E31C-9C62-B8E1
+// uses-cert: stamp GOLD 973A-72AD-059C-FDBC
 boot::HttpResponse BlePasswordEndpoint::verdict(
     const PasswordRequest& request, const std::optional<PasswordRecord>& stored)
 {
@@ -117,7 +118,7 @@ boot::HttpResponse BlePasswordEndpoint::verdict(
     case SetDecision::RefusedWrongCurrent:
         break;
     }
-    parts_.guard.recordFailure(parts_.clock.nowMs());
+    parts_.guard.recordFailure(parts_.clock.now());
     return answerResponse(PasswordAnswer::WrongCurrent);
 }
 
