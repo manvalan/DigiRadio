@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 94E1-F886-62AC-148E
+// uses-cert: stamp-file GOLD 5A6E-E7E7-99D9-9922
 /// @file
 /// BLE transport on protocomm and NimBLE: the secure session, the
 /// command endpoints, and the session events that feed the gate.
@@ -11,7 +11,9 @@
 #include <string>
 #include <string_view>
 
+#include "ble_maint/device_name.hpp"
 #include "esp_event.h"
+#include "esp_mac.h"
 #include "protocomm_security.h"
 #include "protocomm_security2.h"
 
@@ -92,13 +94,23 @@ std::array<protocomm_ble_name_uuid_t, kBleEndpointCount> endpointNames()
     return names;
 }
 
+/// The name of this board, from its Bluetooth address. An address that
+/// cannot be read stays at zero: the board is still found.
+// uses-cert: stamp GOLD 76C3-696D-B88D-9F4A
+std::string boardDeviceName()
+{
+    ble_maint::BoardMac mac{};
+    static_cast<void>(esp_read_mac(mac.data(), ESP_MAC_BT));
+    return ble_maint::deviceName(mac);
+}
+
 /// The configuration of the BLE side of protocomm.
-// uses-cert: stamp GOLD F291-F9AD-54BF-A374
+// uses-cert: stamp GOLD 48CB-BA12-D121-80F1
 protocomm_ble_config_t bleConfig(
     std::array<protocomm_ble_name_uuid_t, kBleEndpointCount>& names)
 {
     protocomm_ble_config_t config{};
-    std::strncpy(config.device_name, kBleDeviceName,
+    std::strncpy(config.device_name, boardDeviceName().c_str(),
                  sizeof(config.device_name) - 1);
     std::copy(kBleServiceUuid.begin(), kBleServiceUuid.end(),
               config.service_uuid);

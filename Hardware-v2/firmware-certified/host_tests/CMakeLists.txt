@@ -494,7 +494,8 @@ add_library(ble_maint
   ../components/ble_maint/src/ble_password_endpoint.cpp
   ../components/ble_maint/src/compact_status.cpp
   ../components/ble_maint/src/compact_status_endpoint.cpp
-  ../components/ble_maint/src/record_health_section.cpp)
+  ../components/ble_maint/src/record_health_section.cpp
+  ../components/ble_maint/src/device_name.cpp)
 target_include_directories(ble_maint PUBLIC ../components/ble_maint/include)
 target_link_libraries(ble_maint PUBLIC commands boot_core core)
 
@@ -2923,3 +2924,7 @@ add_executable(ble_endpoint_table_tests
 target_link_libraries(ble_endpoint_table_tests PRIVATE ble_shell_logic
   GTest::gtest_main)
 add_test(NAME ble_endpoint_table_tests COMMAND ble_endpoint_table_tests)
+
+add_executable(device_name_tests ble_maint/device_name_tests.cpp)
+target_link_libraries(device_name_tests PRIVATE ble_maint GTest::gtest_main)
+add_test(NAME device_name_tests COMMAND device_name_tests)

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CAB2-4F45-A855-F6E0
+// uses-cert: stamp-file GOLD 45F7-7F47-BF7E-2E5D
 /// @file
 /// Names and identifiers of the maintenance BLE service.
 #pragma once
@@ -8,9 +8,6 @@
 #include <cstdint>
 
 namespace ble_shell {
-
-/// Name the board advertises under.
-constexpr char kBleDeviceName[] = "DigiRadio-MAINT";
 
 /// 128-bit UUID of the maintenance service, least significant byte first.
 constexpr std::array<std::uint8_t, 16> kBleServiceUuid = {
