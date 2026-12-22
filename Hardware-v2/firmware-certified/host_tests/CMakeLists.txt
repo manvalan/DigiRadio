@@ -730,6 +730,11 @@ uses_certifier_check(PROJECT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/..")
 
 add_library(dsp_core
   ../components/dsp_core/src/adau_boot.cpp
+  ../components/dsp_core/src/meter_id.cpp
+  ../components/dsp_core/src/meter_level.cpp
+  ../components/dsp_core/src/level_meter.cpp
+  ../components/dsp_core/src/meter_probe_job.cpp
+  ../components/dsp_core/src/spdif_probe_job.cpp
   ../components/dsp_core/src/compressor.cpp
   ../components/dsp_core/src/compressor_setup.cpp
   ../components/dsp_core/src/toslink_delay_control.cpp
@@ -837,6 +842,13 @@ add_executable(dsp_core_tests
   dsp_core/fixed_point_tests.cpp
   dsp_core/gated_ports_tests.cpp
   dsp_core/healthy_read_tests.cpp
+  dsp_core/meter_id_tests.cpp
+  dsp_core/meter_level_tests.cpp
+  dsp_core/level_meter_tests.cpp
+  dsp_core/request_slot_tests.cpp
+  dsp_core/meter_probe_job_tests.cpp
+  dsp_core/spdif_probe_job_tests.cpp
+  dsp_core/path_state_tests.cpp
   dsp_core/i2s_option_tests.cpp
   dsp_core/net_address_tests.cpp
   dsp_core/platform_adapters_tests.cpp
@@ -2381,6 +2393,7 @@ add_library(dsp_ports
   ../components/dsp_ports/src/audio_control_adapter.cpp
   ../components/dsp_ports/src/bridge_health_section.cpp
   ../components/dsp_ports/src/command_call.cpp
+  ../components/dsp_ports/src/dsp_line_probe.cpp
   ../components/dsp_ports/src/dsp_sound.cpp
   ../components/dsp_ports/src/factory_sound.cpp
   ../components/dsp_ports/src/mute_adapter.cpp
@@ -2401,6 +2414,7 @@ add_executable(dsp_ports_tests
   dsp_ports/audio_control_adapter_tests.cpp
   dsp_ports/bridge_health_section_tests.cpp
   dsp_ports/command_call_tests.cpp
+  dsp_ports/dsp_line_probe_tests.cpp
   dsp_ports/dsp_sound_tests.cpp
   dsp_ports/end_to_end_tests.cpp
   dsp_ports/factory_sound_tests.cpp
@@ -3191,6 +3205,7 @@ target_link_libraries(dsp_shell_tests PRIVATE dsp_shell_logic platform_core
   boot_shell_fakes
   GTest::gtest_main)
 add_test(NAME dsp_shell_tests COMMAND dsp_shell_tests)
+
 # ---- platform_core: the single owner of the audio SPI host (C2) ----
 target_sources(platform_core PRIVATE
   ../components/platform_core/src/spi_session.cpp
@@ -3230,3 +3245,30 @@ add_executable(slide_collector_tests radio_core/slide_collector_tests.cpp
 target_link_libraries(slide_collector_tests PRIVATE radio_core
   GTest::gtest_main)
 add_test(NAME slide_collector_tests COMMAND slide_collector_tests)
+
+# The audio test on request.
+add_library(audio_test
+  ../components/audio_test/src/verdict.cpp
+  ../components/audio_test/src/radio_line.cpp
+  ../components/audio_test/src/bt_line.cpp
+  ../components/audio_test/src/esp32_lines.cpp
+  ../components/audio_test/src/toslink_line.cpp
+  ../components/audio_test/src/runner.cpp
+  ../components/audio_test/src/job.cpp)
+target_include_directories(audio_test PUBLIC
+  ../components/audio_test/include ../components/radio_api/include
+  ../components/bt1058/include ../components/audio_io/include
+  ../components/services/include)
+target_link_libraries(audio_test PUBLIC core dsp_core)
+
+add_executable(audio_test_tests
+  audio_test/radio_line_tests.cpp
+  audio_test/bt_line_tests.cpp
+  audio_test/esp32_line_tests.cpp
+  audio_test/toslink_line_tests.cpp
+  audio_test/runner_tests.cpp
+  audio_test/job_tests.cpp)
+target_include_directories(audio_test_tests PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR}/audio_test)
+target_link_libraries(audio_test_tests PRIVATE audio_test GTest::gtest_main)
+add_test(NAME audio_test_tests COMMAND audio_test_tests)

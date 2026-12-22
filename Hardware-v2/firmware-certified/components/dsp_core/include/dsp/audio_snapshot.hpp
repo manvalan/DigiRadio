@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A3B5-F7CC-9CCF-D1C8
+// uses-cert: stamp-file GOLD 2617-D6D9-BEAA-1CCA
 /// @file
 /// Copy of the DSP status for tasks that may not use the bus.
 #pragma once
@@ -13,6 +13,7 @@
 #include "dsp/dsp_error.hpp"
 #include "dsp/dsp_service.hpp"
 #include "dsp/enhancements_read.hpp"
+#include "dsp/path_state.hpp"
 #include "dsp/sound_settings.hpp"
 
 namespace dsp {
@@ -39,7 +40,7 @@ struct DspSnapshot {
 };
 
 /// Last published status. The DSP task publishes; any task reads.
-// uses-cert: stamp GOLD 7F73-FEB8-5AB1-854C
+// uses-cert: stamp GOLD 213F-C31D-D4D5-4F6F
 class AudioSnapshot {
 public:
     /// Replaces the status.
@@ -48,9 +49,16 @@ public:
     /// A copy of the status published last.
     [[nodiscard]] DspSnapshot latest() const;
 
+    /// Replaces the output mute and test signal.
+    void publishPaths(const PathState& paths);
+
+    /// The output mute and test signal published last.
+    [[nodiscard]] PathState latestPaths() const;
+
 private:
     mutable std::mutex mutex_;
     DspSnapshot status_{};
+    PathState paths_{};
 };
 
 }  // namespace dsp
