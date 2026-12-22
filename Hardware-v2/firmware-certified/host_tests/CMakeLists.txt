@@ -2793,6 +2793,21 @@ target_include_directories(power_side_tests PRIVATE power_core
 target_link_libraries(power_side_tests PRIVATE composition
   GTest::gtest_main)
 add_test(NAME power_side_tests COMMAND power_side_tests)
+
+target_sources(composition PRIVATE
+  ../components/composition/src/board_diag_source.cpp
+  ../components/composition/src/not_composed_endpoint.cpp
+  ../components/composition/src/peripheral_diagnostics.cpp)
+target_link_libraries(composition PUBLIC diag_api)
+
+add_executable(peripheral_diagnostics_tests
+  composition/peripheral_diagnostics_tests.cpp)
+target_include_directories(peripheral_diagnostics_tests PRIVATE diag_core
+  boot_core)
+target_link_libraries(peripheral_diagnostics_tests PRIVATE composition
+  GTest::gtest_main)
+add_test(NAME peripheral_diagnostics_tests
+  COMMAND peripheral_diagnostics_tests)
 add_executable(dab_text_tests radio_core/dab_text_tests.cpp)
 target_link_libraries(dab_text_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME dab_text_tests COMMAND dab_text_tests)

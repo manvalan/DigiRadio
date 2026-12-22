@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7ADF-60BF-0D85-279C
+// uses-cert: stamp-file GOLD F94B-FD7D-C554-9B07
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -11,12 +11,16 @@
 #include "boot_shell/periodic_task.hpp"
 #include "boot_shell/self_test_runner.hpp"
 #include "commands/command_dispatcher.hpp"
+#include "api/analog_endpoints.hpp"
+#include "api/command_gate.hpp"
+#include "api/diag_endpoint.hpp"
 #include "composition/app_identity_cache.hpp"
+#include "composition/board_diag_source.hpp"
+#include "composition/not_composed_endpoint.hpp"
+#include "composition/peripheral_diagnostics.hpp"
 #include "composition/platform_steps.hpp"
 #include "composition/power_side.hpp"
-#include "diag/diag_registry.hpp"
-#include "diag/expected_checks.hpp"
-#include "diag/self_test_with_peripherals.hpp"
+#include "net_shell/api_server.hpp"
 #include "platform_side.hpp"
 #include "power_shell/nvs_analog_preference.hpp"
 #include "power_shell/nvs_battery_fitment.hpp"
@@ -56,21 +60,18 @@ struct DiagnosticsParts {
 };
 
 /// Self-test of the board and the platform steps of the start.
-// uses-cert: stamp GOLD D947-79F0-EEBF-DEE5
+// uses-cert: stamp GOLD F717-7E9F-A0E9-D5E8
 struct Diagnostics {
-    /// Builds the self-test, the registry and the platform steps.
+    /// Builds the self-test, the peripherals and the platform steps.
     explicit Diagnostics(const DiagnosticsParts& parts);
 
     /// Self-test runner of chapter 1.
     boot_shell::SelfTestRunner checks;
-    /// Checks this start expects: all of them until the start reads the
-    /// declared battery, so nothing is left out by mistake.
-    diag::ExpectedChecks expected;
-    /// Registry of the peripheral checks. A peripheral that no step
-    /// registered reads NotRun, so the image cannot confirm without it.
-    diag::DiagRegistry registry;
-    /// What the confirm policy reads: the runner plus the peripheral summary.
-    diag::SelfTestWithPeripherals confirmChecks;
+    /// Peripheral registry, built once the start reads the declared battery,
+    /// and the self-test with the peripheral summary the confirm reads. A
+    /// peripheral no step registered reads NotRun, so nothing confirms
+    /// without it.
+    composition::PeripheralDiagnostics peripherals;
     /// Checks the platform steps record.
     composition::PlatformChecks platformChecks;
     /// The platform steps of the start.
@@ -95,7 +96,7 @@ struct PowerStores {
 };
 
 /// What the services task is built over.
-// uses-cert: stamp GOLD A3FB-AAC3-69F5-EEC2
+// uses-cert: stamp GOLD 502D-BD35-EC66-1A2A
 struct ServicesParts {
     /// The platform: charger, gauge, alert line and gate.
     PlatformSide& platform;
@@ -105,18 +106,65 @@ struct ServicesParts {
     Link& link;
     /// Stop condition of the loop; the board never stops it.
     const boot::IRunCondition& run;
+    /// HTTP seam of the server the API routes are added to.
+    boot_shell::IEspHttpApi& http;
+    /// Self-test and peripherals, read by the diagnostics route.
+    const Diagnostics& diagnostics;
+    /// Identity with the identifier the start read.
+    const composition::AppIdentityCache& identity;
 };
 
-/// The services task and the power side it ticks.
-// uses-cert: stamp GOLD 6E8E-9A45-60D1-F170
+/// The four analog routes: power on and off, automatic power-on on and off.
+// uses-cert: stamp GOLD 55A1-9DCA-2F1D-5249
+struct AnalogRoutes {
+    /// Builds the routes over the ports.
+    AnalogRoutes(const api::AnalogPowerPorts& power,
+                 const api::AnalogAutoPorts& automatic) noexcept;
+
+    /// POST /api/analog/on.
+    api::AnalogPowerEndpoint on;
+    /// POST /api/analog/off.
+    api::AnalogPowerEndpoint off;
+    /// POST /api/analog/auto/on.
+    api::AnalogAutoEndpoint autoOn;
+    /// POST /api/analog/auto/off.
+    api::AnalogAutoEndpoint autoOff;
+};
+
+/// The application API of this image: diagnostics and analog. The radio,
+/// station, audio and DSP EEPROM routes answer 503 not_composed until the
+/// stage that composes them.
+// uses-cert: stamp GOLD 6AD8-7FEC-CF5A-BF61
+struct ApiSide {
+    /// Builds the routes over the power side and the diagnostics.
+    ApiSide(const ServicesParts& parts, PowerStores& power);
+
+    /// The answer of the routes not composed yet.
+    composition::NotComposedEndpoint notComposed;
+    /// The command registry on the HTTP channel.
+    api::HttpCommandGate gate;
+    /// What GET /api/diag reads.
+    composition::BoardDiagSource diagSource;
+    /// GET /api/diag.
+    api::DiagEndpoint diag;
+    /// The analog routes.
+    AnalogRoutes analog;
+    /// Adds the routes to the server; started after the boot server.
+    net_shell::ApiServer server;
+};
+
+/// The services task, the power side it ticks and the application API.
+// uses-cert: stamp GOLD 79E2-11CE-649A-2DDD
 struct Services {
-    /// Builds the power side and the task; starts nothing.
+    /// Builds the power side, the task and the API; starts nothing.
     explicit Services(const ServicesParts& parts);
 
     /// The power side.
     PowerStores power;
     /// The services loop, its own supervised task.
     boot_shell::PeriodicTask task;
+    /// The application API.
+    ApiSide api;
 };
 
 }  // namespace firmware

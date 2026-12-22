@@ -373,7 +373,7 @@ struct SupervisionParts {
 
 /// Decisions of the boot: the health source, the application, the stop
 /// condition of the loops, the confirm task and the Wi-Fi sampling task.
-// uses-cert: stamp GOLD CC3D-B72C-D126-20AE
+// uses-cert: stamp GOLD 8FC1-9D88-17FA-B9D1
 struct Supervision {
     /// Builds the decisions over the parts they are given and over what the
     /// confirmation waits for.
@@ -468,7 +468,7 @@ struct BleSide {
 
 /// The whole board, built in dependency order. It lives in the frame of the
 /// entry point, which parks instead of returning.
-// uses-cert: stamp GOLD C214-6C74-1D54-071F
+// uses-cert: stamp GOLD 3493-5E37-E39C-6BA5
 struct Board {
     /// Builds every group over the seams it holds.
     Board();

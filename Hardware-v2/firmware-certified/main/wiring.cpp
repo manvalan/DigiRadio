@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9618-7995-58D2-1E49
+// uses-cert: stamp-file GOLD 226B-630B-2117-BB0B
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -111,6 +111,22 @@ boot::HealthSections healthSections(const Foundations& base,
         boot::HealthSections{});
 }
 
+/// The routes of the application API: diagnostics and analog are composed;
+/// the others answer not_composed until their stage.
+// uses-cert: stamp GOLD D258-F75A-2C24-DEF0
+net_shell::ApiEndpoints routesOf(ApiSide& api)
+{
+    boot::IEndpoint& none = api.notComposed;
+    return net_shell::ApiEndpoints{
+        .tuner = {none, none, none, none, none, none},
+        .audioProfile = none,
+        .stations = {none, none, none, none, none},
+        .diag = api.diag,
+        .analog = {api.analog.on, api.analog.off, api.analog.autoOn,
+                   api.analog.autoOff},
+        .dspEeprom = none};
+}
+
 }  // namespace
 
 /// The state is built from the seams it reads and writes through.
@@ -181,15 +197,13 @@ Web::Web(Foundations& base, RadioSeams& radio)
 
 /// The self-test reads the same storage, link and state as the boot does;
 /// the platform steps record into their checks and into the identity.
-// uses-cert: stamp GOLD 77A1-6A45-A3E8-4EDC
+// uses-cert: stamp GOLD 39ED-5455-2CF5-69CB
 Diagnostics::Diagnostics(const DiagnosticsParts& parts)
     : checks(boot_shell::SelfTestInputs{
           parts.storage.nvs, parts.base.link.station, parts.base.link.probe,
           parts.base.link.monitor, parts.base.link.clock,
           parts.base.persistence.guard, parts.base.persistence.table}),
-      expected(diag::expectedChecks(power::BatteryFitted::Yes)),
-      registry(parts.base.link.clock, expected),
-      confirmChecks(checks, registry),
+      peripherals(checks, parts.base.link.clock),
       platformChecks(),
       platformSteps(composition::PlatformStepParts{
           parts.base.platform.charge.boot, parts.base.platform.memory.eeprom,
@@ -199,7 +213,7 @@ Diagnostics::Diagnostics(const DiagnosticsParts& parts)
 
 /// The health source is bound to the bridge of the web side, so that the
 /// health route answers from the same source the confirm policy reads.
-// uses-cert: stamp GOLD 444A-9FB9-842D-9EC1
+// uses-cert: stamp GOLD E7F6-2C96-9C8B-2510
 Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation)
     : image(parts.storage.ota),
       health(liveSources(parts),
@@ -211,7 +225,7 @@ Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation)
                                  parts.persistence.control,
                                  parts.maintenance.start.safeReturn},
           networkServices(parts),
-          health, parts.diagnostics.confirmChecks,
+          health, parts.diagnostics.peripherals,
           conditionsOf(confirmation)}),
       run(),
       confirm(parts.link.tasks,
@@ -242,7 +256,7 @@ PowerStores::PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs)
 }
 
 /// The task beats in the link monitor and ticks the power side.
-// uses-cert: stamp GOLD 9B76-ACBA-B5D1-C39D
+// uses-cert: stamp GOLD FCD3-B9EA-2B10-8AEE
 Services::Services(const ServicesParts& parts)
     : power(parts.platform, parts.storage.nvs),
       task(parts.link.tasks,
@@ -251,7 +265,35 @@ Services::Services(const ServicesParts& parts)
                                      parts.run},
            boot_shell::PeriodicPlan{kServicesTaskId, kServicesTaskName,
                                     kServicesTaskStackWords,
-                                    kServicesTaskPriority, kServicesPeriod})
+                                    kServicesTaskPriority, kServicesPeriod}),
+      api(parts, power)
+{
+}
+
+/// Power on and off go to the control; the automatic power-on to the
+/// stored preference.
+// uses-cert: stamp GOLD A506-F308-CA3F-8D6C
+AnalogRoutes::AnalogRoutes(const api::AnalogPowerPorts& power,
+                           const api::AnalogAutoPorts& automatic) noexcept
+    : on(power, api::AnalogSwitch::On),
+      off(power, api::AnalogSwitch::Off),
+      autoOn(automatic, api::AnalogSwitch::On),
+      autoOff(automatic, api::AnalogSwitch::Off)
+{
+}
+
+/// The diagnostics read the self-test, the peripherals and the identity;
+/// the analog routes the power side; the server takes every route.
+// uses-cert: stamp GOLD 532F-27E9-686F-1355
+ApiSide::ApiSide(const ServicesParts& parts, PowerStores& power)
+    : diagSource(composition::DiagSources{parts.diagnostics.checks,
+                                          parts.diagnostics.peripherals,
+                                          parts.identity}),
+      diag(diagSource, gate),
+      analog(api::AnalogPowerPorts{power.dispatcher, power.side.control(),
+                                   parts.link.clock, gate},
+             api::AnalogAutoPorts{power.dispatcher, power.preference, gate}),
+      server(parts.http, routesOf(*this))
 {
 }
 
@@ -342,7 +384,7 @@ BleSide::BleSide(const BleSideParts& parts)
 }
 
 /// Builds the groups in the order they depend on each other.
-// uses-cert: stamp GOLD 30BE-12E4-E6B0-225B
+// uses-cert: stamp GOLD 45CB-EFC6-34AA-A792
 Board::Board()
     : base(seams),
       web(base, seams.radio),
@@ -352,7 +394,8 @@ Board::Board()
                                    base.maintenance},
                   base.confirmation),
       services(ServicesParts{base.platform, seams.storage, base.link,
-                             supervision.run}),
+                             supervision.run, seams.radio.http, diagnostics,
+                             web.members.identity}),
       ble(BleSideParts{base.maintenance, base.bluetooth, web, base.link,
                      supervision})
 {
@@ -382,24 +425,25 @@ void openI2cBus(BusSide& bus)
 /// Opens the bus, reads which checks the declared battery needs, runs the
 /// platform steps and registers their checks. A refused registration makes
 /// the peripheral summary fail; the boot goes on.
-// uses-cert: stamp GOLD F627-F980-1AED-E5C4
+// uses-cert: stamp GOLD DFD3-A899-D966-E575
 void runPlatformSteps(Board& board)
 {
     openI2cBus(board.base.platform.bus);
     Diagnostics& diagnostics = board.diagnostics;
-    diagnostics.expected =
-        diag::expectedChecks(board.services.power.fitment.fitted());
+    diagnostics.peripherals.start(board.services.power.fitment.fitted());
     diagnostics.platformSteps.run();
-    static_cast<void>(diagnostics.registry.add(
+    static_cast<void>(diagnostics.peripherals.add(
         diag::PeripheralCheck::Charger, diagnostics.platformChecks.charger));
-    static_cast<void>(diagnostics.registry.add(
+    static_cast<void>(diagnostics.peripherals.add(
         diag::PeripheralCheck::Eui64, diagnostics.platformChecks.eui64));
 }
 
 /// Builds the power side from the outcome of the charger start-up, then
-/// starts the services task that ticks it. The guard let the boot continue.
+/// starts the services task that ticks it and adds the API routes to the
+/// boot server, which the start order started. The guard let the boot
+/// continue.
 /// The alert line is made an input first: R11 pulls it up.
-// uses-cert: stamp GOLD F692-FF35-1D23-D878
+// uses-cert: stamp GOLD 6ACC-280C-510B-42AD
 void startServices(Board& board)
 {
     static_cast<void>(board.base.platform.charge.alertPin.releaseToHighZ());
@@ -409,6 +453,7 @@ void startServices(Board& board)
             board.diagnostics.platformSteps.startup()),
         .guard = boot::GuardAction::ContinueBoot});
     static_cast<void>(services.task.start());
+    static_cast<void>(services.api.server.start());
 }
 
 }  // namespace
