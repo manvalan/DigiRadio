@@ -1,10 +1,12 @@
-// uses-cert: stamp-file GOLD 0DD6-B39F-5AD3-4039
+// uses-cert: stamp-file GOLD 9E7D-888C-3A5E-613B
 /// @file
 /// Numbers of the RDS element. Nothing else in it holds a number.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+#include "radio/rds_types.hpp"
 
 namespace radio {
 
@@ -101,5 +103,45 @@ inline constexpr std::size_t kRtWidthB = 2;
 
 /// Carriage return: the end of a short text.
 inline constexpr std::byte kRtEnd{0x0D};
+
+}  // namespace radio
+
+namespace radio {
+
+/// Group 3A, the announcement of open data applications.
+inline constexpr RdsGroupCode kRdsOdaGroup{6};
+
+/// Application group of an ODA in block B of 3A; 0 and 31 carry none.
+inline constexpr unsigned kOdaCarrierMask = 0x1F;
+
+/// Application id of RadioText Plus.
+inline constexpr std::uint16_t kRtPlusAid = 0x4BD7;
+
+/// Item running in block B of an RT+ group, and the bits of the first tag.
+inline constexpr std::uint16_t kRtPlusRunningBit = 0x08;
+inline constexpr std::uint16_t kRtPlusHighMask = 0x07;
+
+/// Bits of blocks C and D in the 35 bits of the two tags.
+inline constexpr unsigned kRtPlusBlockCShift = 16;
+inline constexpr unsigned kRtPlusBlockBShift = 32;
+
+/// Places of content type, start and length marker of the two tags.
+inline constexpr unsigned kRtPlusTypeShift1 = 29;
+inline constexpr unsigned kRtPlusStartShift1 = 23;
+inline constexpr unsigned kRtPlusLengthShift1 = 17;
+inline constexpr unsigned kRtPlusTypeShift2 = 11;
+inline constexpr unsigned kRtPlusStartShift2 = 5;
+inline constexpr unsigned kRtPlusLengthShift2 = 0;
+
+/// Masks: six bits, and the five of the second length.
+inline constexpr unsigned kRtPlusSixBits = 0x3F;
+inline constexpr unsigned kRtPlusFiveBits = 0x1F;
+
+/// Content types of the title and of the artist.
+inline constexpr std::uint8_t kRtPlusTitle = 1;
+inline constexpr std::uint8_t kRtPlusArtist = 4;
+
+/// Tags of an RT+ group.
+inline constexpr std::size_t kRtPlusTagCount = 2;
 
 }  // namespace radio

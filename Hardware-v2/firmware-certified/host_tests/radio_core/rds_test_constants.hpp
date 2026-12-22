@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7D9A-ADEC-F1C4-FE08
+// uses-cert: stamp-file GOLD 5BD4-13B1-A488-BB6E
 /// @file
 /// Numbers of the RDS tests.
 #pragma once
@@ -6,6 +6,7 @@
 #include <array>
 #include <cstddef>
 #include <cstdint>
+#include <string_view>
 
 #include "radio/rds_constants.hpp"
 
@@ -102,5 +103,38 @@ inline constexpr std::uint16_t kRtFlagBit = 0x10;
 
 /// Characters of one 2A segment.
 inline constexpr std::size_t kRtWidthA = 4;
+
+}  // namespace radio_test
+
+namespace radio_test {
+
+/// Block B of group 3A carrying the RT+ group 11A.
+inline constexpr std::uint16_t kType3A = 0x3000;
+inline constexpr std::uint16_t kCarrierCode = 22;
+
+/// The RT+ application id and another one.
+inline constexpr std::uint16_t kRtPlusAid = 0x4BD7;
+inline constexpr std::uint16_t kOtherAid = 0xCD46;
+
+/// Blocks B, C and D of an RT+ group.
+using RtPlusWords = std::array<std::uint16_t, 3>;
+
+/// The text of the legacy RT+ vectors, padded to whole segments.
+inline constexpr std::string_view kSongText =
+    "Vasco Rossi - Albachiara\r   ";
+inline constexpr std::string_view kArtistText = "Vasco Rossi";
+inline constexpr std::string_view kTitleText = "Albachiara";
+
+/// Artist at 0 for 11, title at 14 for 10, item running.
+inline constexpr RtPlusWords kSongTags = {0xB008, 0x8014, 0x09C9};
+
+/// The same with the item not running.
+inline constexpr RtPlusWords kStoppedTags = {0xB000, 0x8014, 0x09C9};
+
+/// Title then artist, past the end of the text and dummy.
+inline constexpr RtPlusWords kBeyondTags = {0xB008, 0x3F82, 0x0000};
+
+/// Title from 14 to beyond the end of the text.
+inline constexpr RtPlusWords kLongTitleTags = {0xB008, 0x277E, 0x0000};
 
 }  // namespace radio_test

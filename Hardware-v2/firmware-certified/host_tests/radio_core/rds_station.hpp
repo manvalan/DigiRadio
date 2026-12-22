@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 067F-4E6C-2E9C-E3C7
+// uses-cert: stamp-file GOLD F550-3F9A-1FF3-A7DB
 /// @file
 /// The groups a station sends, for the tests of the text decoders.
 #pragma once
@@ -83,6 +83,27 @@ void feedRt(Decoder& decoder, std::string_view text,
          ++segment) {
         decoder.apply(rtGroup(text, segment, flag, errors));
     }
+}
+
+}  // namespace radio_test
+
+namespace radio_test {
+
+/// The 3A group that says the carrier group holds RT+.
+// uses-cert: stamp GOLD E1BB-AE18-7CEE-E4E9
+[[nodiscard]] inline radio::RdsGroup odaGroup(std::uint16_t aid,
+                                              std::uint8_t errors = 0) noexcept
+{
+    return groupOf({{kPi, kType3A | kCarrierCode, 0, aid}, errors});
+}
+
+/// An RT+ group: item running or not, and two tags packed as on air.
+// uses-cert: stamp GOLD 4A2E-A789-2956-2D35
+[[nodiscard]] inline radio::RdsGroup plusGroup(
+    const RtPlusWords& blocks,
+    std::uint8_t errors = 0) noexcept
+{
+    return groupOf({{kPi, blocks[0], blocks[1], blocks[2]}, errors});
 }
 
 }  // namespace radio_test
