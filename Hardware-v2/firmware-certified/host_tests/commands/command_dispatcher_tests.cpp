@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A532-3BBC-0745-5A5E
+// uses-cert: stamp-file GOLD B0C4-47FE-2C1E-098B
 /// @file
 /// Host tests of the command dispatcher.
 
@@ -8,6 +8,7 @@
 
 #include <gtest/gtest.h>
 
+#include "../instant_at.hpp"
 #include "fake_battery_fitment.hpp"
 
 #include "../power_core/fake_analog_preference.hpp"
@@ -23,7 +24,7 @@ using commands::CommandId;
 using platform::PlatformError;
 
 /// Time of the commands of these tests.
-constexpr std::uint32_t kNowMs = 0;
+constexpr auto kNow = test_time::at(core::Delay<core::ms>{0});
 
 /// The chapter 5 commands, each asked for by a person over HTTP only.
 constexpr std::array kDspAndBoardCommands{
@@ -32,13 +33,13 @@ constexpr std::array kDspAndBoardCommands{
     CommandId::BridgeOpenProgram, CommandId::BridgeClose};
 
 /// Control that only counts what it is asked.
-// uses-cert: stamp GOLD 2C07-47AB-4EE9-81C5
+// uses-cert: stamp GOLD 740B-0882-760B-CA6B
 class FakeAnalogControl final : public power::IAnalogControl {
 public:
-    // uses-cert: stamp GOLD 8EDE-3CFE-DF67-75A6
+    // uses-cert: stamp GOLD DD5A-56DD-C1ED-BC9B
     platform::PlatformStatus turnOn(
         const platform::ExplicitCommand& command,
-        std::uint32_t /*nowMs*/) override
+        core::Instant<core::ms> /*now*/) override
     {
         ++ons;
         source = command.source();
@@ -54,8 +55,8 @@ public:
         return {};
     }
 
-    // uses-cert: stamp GOLD B5DE-C4BA-5464-F916
-    power::AnalogStatus state(std::uint32_t /*nowMs*/) const override
+    // uses-cert: stamp GOLD CB9A-C09F-9DB8-6DFE
+    power::AnalogStatus state(core::Instant<core::ms> /*now*/) const override
     {
         ++reads;
         return {power::AnalogState::Off, power::Refusal::None,
@@ -95,26 +96,26 @@ TEST(CommandDispatcher, TheTokenNamesTheChannel)
               platform::CommandSource::Ble);
 }
 
-// uses-cert: stamp GOLD B95D-0379-86D5-2A00
+// uses-cert: stamp GOLD 5749-B478-7570-0837
 TEST(CommandDispatcher, AnalogOnOverHttpTurnsOn)
 {
     FakeAnalogControl control;
 
     const auto answer = CommandDispatcher{}.handleAnalog(
-        CommandId::AnalogOn, Channel::Http, control, kNowMs);
+        CommandId::AnalogOn, Channel::Http, control, kNow);
 
     EXPECT_TRUE(answer.has_value());
     EXPECT_EQ(control.ons, 1);
     EXPECT_EQ(control.offs, 0);
 }
 
-// uses-cert: stamp GOLD 9CCE-34A0-189A-A5C7
+// uses-cert: stamp GOLD 7957-34CE-83E8-6B95
 TEST(CommandDispatcher, AnalogOffOverBleTurnsOff)
 {
     FakeAnalogControl control;
 
     const auto answer = CommandDispatcher{}.handleAnalog(
-        CommandId::AnalogOff, Channel::Ble, control, kNowMs);
+        CommandId::AnalogOff, Channel::Ble, control, kNow);
 
     EXPECT_TRUE(answer.has_value());
     EXPECT_EQ(control.offs, 1);
@@ -122,31 +123,31 @@ TEST(CommandDispatcher, AnalogOffOverBleTurnsOff)
     EXPECT_EQ(control.source, platform::CommandSource::Ble);
 }
 
-// uses-cert: stamp GOLD DB67-4081-2D13-6E7C
+// uses-cert: stamp GOLD 5E96-315D-6826-98E1
 TEST(CommandDispatcher, AnalogOnOverBleIsDeniedWithNoCall)
 {
     FakeAnalogControl control;
 
     const auto answer = CommandDispatcher{}.handleAnalog(
-        CommandId::AnalogOn, Channel::Ble, control, kNowMs);
+        CommandId::AnalogOn, Channel::Ble, control, kNow);
 
     EXPECT_EQ(answer.error(), PlatformError::Denied);
     EXPECT_EQ(control.ons + control.offs + control.reads, 0);
 }
 
-// uses-cert: stamp GOLD C3BA-A0B7-F265-9CE8
+// uses-cert: stamp GOLD C42B-C6B2-3E1D-474E
 TEST(CommandDispatcher, AnotherCommandIsABadArgumentWithNoCall)
 {
     FakeAnalogControl control;
 
     const auto answer = CommandDispatcher{}.handleAnalog(
-        CommandId::Status, Channel::Http, control, kNowMs);
+        CommandId::Status, Channel::Http, control, kNow);
 
     EXPECT_EQ(answer.error(), PlatformError::BadArgument);
     EXPECT_EQ(control.ons + control.offs + control.reads, 0);
 }
 
-// uses-cert: stamp GOLD B7C2-D037-8253-0038
+// uses-cert: stamp GOLD 619C-A086-4C86-8A77
 TEST(CommandDispatcher, OnlyAnalogOnPowersTheRealDomain)
 {
     platform_test::FakePowerDomain domain;
@@ -158,10 +159,10 @@ TEST(CommandDispatcher, OnlyAnalogOnPowersTheRealDomain)
     const CommandDispatcher dispatcher;
 
     ASSERT_TRUE(dispatcher.handleAnalog(
-        CommandId::AnalogOff, Channel::Http, control, kNowMs));
+        CommandId::AnalogOff, Channel::Http, control, kNow));
     EXPECT_FALSE(domain.rails.analogEnabled());
     ASSERT_TRUE(dispatcher.handleAnalog(
-        CommandId::AnalogOn, Channel::Http, control, kNowMs));
+        CommandId::AnalogOn, Channel::Http, control, kNow));
     EXPECT_TRUE(domain.rails.analogEnabled());
 }
 

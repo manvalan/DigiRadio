@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5F53-E668-E0D4-3734
+// uses-cert: stamp-file GOLD C7C5-FECB-1B69-1DF1
 /// @file
 /// The control pins of the BT1058 over GPIO.
 
@@ -7,14 +7,14 @@
 namespace bt1058 {
 namespace {
 
-// uses-cert: stamp GOLD E9B1-1179-B027-21E9
+// uses-cert: stamp GOLD 6751-D6AA-5784-695A
 platform::PlatformStatus applyMode(platform::IGpioPin& line, BtPinMode mode)
 {
     switch (mode) {
         case BtPinMode::Low:
-            return line.setOutput(0);
+            return line.setOutput(core::PinLevel::Low);
         case BtPinMode::High:
-            return line.setOutput(1);
+            return line.setOutput(core::PinLevel::High);
         case BtPinMode::Float:
             break;
     }

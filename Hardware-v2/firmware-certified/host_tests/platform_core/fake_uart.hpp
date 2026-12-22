@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E8FB-4D6B-61D6-3FE2
+// uses-cert: stamp-file GOLD 9C5C-80D6-9BFD-5FD7
 /// @file
 /// Test double of one UART port. Bytes that the test queues are handed to
 /// the driver in order; the bytes the driver writes are recorded. The
@@ -12,13 +12,14 @@
 #include <span>
 #include <vector>
 
+#include "platform/byte_count.hpp"
 #include "platform/platform_error.hpp"
 #include "platform/uart_port.hpp"
 
 namespace platform_test {
 
 /// UART fake with a queue of incoming bytes and a record of written bytes.
-// uses-cert: stamp GOLD EA1D-9758-0F60-47CA
+// uses-cert: stamp GOLD 0699-8834-E922-9CE0
 class FakeUart final : public platform::IUart {
 public:
     /// Adds bytes to the end of the queue of incoming bytes.
@@ -36,19 +37,19 @@ public:
     }
 
     /// Records the bytes and reports them all as sent.
-    // uses-cert: stamp GOLD 5346-63CE-6F0C-6966
-    [[nodiscard]] platform::PlatformResult<std::size_t> write(
+    // uses-cert: stamp GOLD F802-4729-2837-6FED
+    [[nodiscard]] platform::PlatformResult<core::Size<core::bytes>> write(
         std::span<const std::uint8_t> data) override
     {
         written_.insert(written_.end(), data.begin(), data.end());
-        return data.size();
+        return platform::byteCount(data.size());
     }
 
     /// Moves queued bytes into the buffer. An empty queue is a Timeout, and
     /// so is an empty buffer that is not a request for zero bytes.
-    // uses-cert: stamp GOLD 7FE1-A0CA-A73D-406F
-    [[nodiscard]] platform::PlatformResult<std::size_t> read(
-        std::span<std::uint8_t> buffer, std::uint32_t) override
+    // uses-cert: stamp GOLD 4634-A80B-9204-9EE2
+    [[nodiscard]] platform::PlatformResult<core::Size<core::bytes>> read(
+        std::span<std::uint8_t> buffer, platform::RxTimeout) override
     {
         if (incoming_.empty()) {
             return std::unexpected(platform::PlatformError::Timeout);
@@ -61,7 +62,7 @@ public:
             incoming_.begin(), static_cast<std::ptrdiff_t>(count));
         std::copy(incoming_.begin(), last, buffer.begin());
         incoming_.erase(incoming_.begin(), last);
-        return count;
+        return platform::byteCount(count);
     }
 
 private:

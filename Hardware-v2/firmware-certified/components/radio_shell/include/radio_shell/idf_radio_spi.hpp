@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D05B-D5CA-9007-B5C8
+// uses-cert: stamp-file GOLD 12FF-60C9-6186-3CD9
 /// @file
 /// ESP-IDF SPI bus and device of the Si4684. Compiled for the target only.
 #pragma once
@@ -16,14 +16,14 @@ namespace radio_shell {
 
 /// The control SPI bus of the board with the chip select of the tuner. It
 /// owns SPI2: a second user of that bus needs a shared owner first.
-// uses-cert: stamp GOLD 681C-CCE4-A827-AD64
+// uses-cert: stamp GOLD 090F-9FC6-94B4-463F
 class IdfRadioSpi final : public IReopenableSpi {
 public:
     /// See the interface.
     [[nodiscard]] platform::PlatformStatus reopen() override;
 
     /// One frame on the open device; NotPowered before the first reopen.
-    [[nodiscard]] platform::PlatformResult<std::size_t> transfer(
+    [[nodiscard]] platform::PlatformResult<core::Size<core::bytes>> transfer(
         std::span<const std::uint8_t> out,
         std::span<std::uint8_t> in) override;
 

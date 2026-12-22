@@ -1,41 +1,41 @@
-// uses-cert: stamp-file GOLD 1B1C-BDE9-9602-9927
+// uses-cert: stamp-file GOLD 4C42-5627-3C2F-5F96
 /// @file
 /// Power rules of an OTA.
 #include "power/ota_power_guard.hpp"
 
 namespace power {
 
-// uses-cert: stamp GOLD FBBD-EE55-BAEB-643D
+// uses-cert: stamp GOLD 7A31-CEE7-C782-BD17
 platform::PlatformStatus OtaPowerGuard::begin()
 {
-    if (active_) {
+    if (session_ == OtaSession::Running) {
         return std::unexpected(platform::PlatformError::BadArgument);
     }
-    active_ = true;
+    session_ = OtaSession::Running;
     parts_.gate.lockForOta();
     const platform::PlatformStatus radio = parts_.radio.setReducedTx();
     const platform::PlatformStatus off = parts_.gate.shutDown();
     return radio.has_value() ? off : radio;
 }
 
-// uses-cert: stamp GOLD 022D-7426-92C8-EE55
+// uses-cert: stamp GOLD 8C0A-6242-649F-384E
 void OtaPowerGuard::succeeded() noexcept
 {
-    active_ = false;
+    session_ = OtaSession::Idle;
 }
 
-// uses-cert: stamp GOLD 932A-821B-387F-0C45
-platform::PlatformStatus OtaPowerGuard::failed(std::uint32_t /*nowMs*/)
+// uses-cert: stamp GOLD 6DDA-7158-7FE7-2713
+platform::PlatformStatus OtaPowerGuard::failed()
 {
-    if (!active_) {
+    if (session_ == OtaSession::Idle) {
         return std::unexpected(platform::PlatformError::BadArgument);
     }
-    active_ = false;
+    session_ = OtaSession::Idle;
     parts_.gate.unlockAfterOta();
     return parts_.radio.setNormalTx();
 }
 
-// uses-cert: stamp GOLD E7B9-53EA-47D7-E096
+// uses-cert: stamp GOLD EE62-2DCF-0901-4528
 bool OtaPowerGuard::analogOffByOta() const noexcept
 {
     return parts_.gate.analogOffByOta();

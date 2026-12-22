@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 05A7-A864-F9A1-B541
+// uses-cert: stamp-file GOLD 36AD-3552-7178-062C
 /// @file
 /// Host tests of the I2S link configuration.
 
@@ -17,14 +17,14 @@ using aio::I2sConfigError;
 using aio::I2sLinkConfig;
 
 /// The board pins, to be altered one at a time by a test.
-// uses-cert: stamp GOLD F20C-F348-9C23-0504
+// uses-cert: stamp GOLD DD79-855C-71F1-E872
 I2sGpioNumbers boardPins()
 {
     return {
-        core::GpioNumber::fixed(platform::kPinI2sBclk),
-        core::GpioNumber::fixed(platform::kPinI2sWs),
-        core::GpioNumber::fixed(platform::kPinI2sDout),
-        core::GpioNumber::fixed(platform::kPinI2sDin)};
+        platform::kPinI2sBclk,
+        platform::kPinI2sWs,
+        platform::kPinI2sDout,
+        platform::kPinI2sDin};
 }
 
 }  // namespace
@@ -72,11 +72,11 @@ TEST(I2sLinkConfig, CreateRefusesAPinUsedTwice)
     EXPECT_EQ(config.error(), I2sConfigError::DuplicatePin);
 }
 
-// uses-cert: stamp GOLD B91F-1280-F150-E73A
+// uses-cert: stamp GOLD 380D-137B-95C3-32EF
 TEST(I2sLinkConfig, CreateRefusesAPinOutsideTheAnalogDomain)
 {
     auto pins = boardPins();
-    pins.dout = core::GpioNumber::fixed(platform::kPinI2cScl);
+    pins.dout = platform::kPinI2cScl;
     const auto config = I2sLinkConfig::make(pins, aio::kI2sSampleRate);
     ASSERT_FALSE(config.has_value());
     EXPECT_EQ(config.error(), I2sConfigError::NotAnalogDomainPin);

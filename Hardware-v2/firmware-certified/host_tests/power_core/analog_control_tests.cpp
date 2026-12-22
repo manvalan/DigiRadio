@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D776-714A-ADD1-D388
+// uses-cert: stamp-file GOLD 4A53-124D-7DA9-AEB7
 /// @file
 /// Host tests of the explicit command control of the analog domain.
 
@@ -19,7 +19,7 @@ using platform_test::FakeGpioPin;
 using power::AnalogState;
 using power::Refusal;
 using power_test::command;
-using power_test::kStartMs;
+using power_test::kStart;
 
 /// Outcome of a start-up that configured the charger.
 const platform::PlatformResult<power::StartupReport> kBootOk{
@@ -29,7 +29,7 @@ const platform::PlatformResult<power::StartupReport> kBootFailed{
     std::unexpected(PlatformError::Nack)};
 
 /// A control over the fake power domain, after a good or a bad start-up.
-// uses-cert: stamp GOLD 398F-7811-37DD-DB2A
+// uses-cert: stamp GOLD 0B95-B6EF-5884-B1CE
 struct ControlRig {
     // uses-cert: stamp GOLD 5F80-BDC2-A060-E83E
     explicit ControlRig(
@@ -40,23 +40,23 @@ struct ControlRig {
     }
 
     /// True when the enable line was never driven high and the domain is off.
-    // uses-cert: stamp GOLD C740-E7CA-7601-C73D
+    // uses-cert: stamp GOLD ABF3-AE4F-B02F-EC6E
     [[nodiscard]] bool stayedOff() const
     {
-        return domain.enable.outputLevel() == 0 &&
+        return domain.enable.outputLevel() == core::PinLevel::Low &&
                !domain.rails.analogEnabled();
     }
 
-    // uses-cert: stamp GOLD E508-CEFF-0A74-8E17
+    // uses-cert: stamp GOLD 5011-4A14-9F2B-7830
     [[nodiscard]] AnalogState stateNow() const
     {
-        return control.state(kStartMs).state;
+        return control.state(kStart).state;
     }
 
-    // uses-cert: stamp GOLD 4240-B8F7-CEEC-19EA
+    // uses-cert: stamp GOLD 99A7-9745-53CE-8441
     [[nodiscard]] Refusal refusal() const
     {
-        return control.state(kStartMs).lastRefusal;
+        return control.state(kStart).lastRefusal;
     }
 
     platform_test::FakePowerDomain domain;
@@ -68,25 +68,25 @@ struct ControlRig {
 /// Powers the domain through the gate itself, as a charge-safe control
 /// would have done, and drives every analog pin high, so that a turnOff
 /// that does nothing leaves them driven.
-// uses-cert: stamp GOLD 1D25-8532-7D1B-0E3E
+// uses-cert: stamp GOLD 2567-5BA3-3099-5AF8
 void powerOnAndDrivePins(ControlRig& rig)
 {
     ASSERT_TRUE(
-        rig.domain.gate.enableAnalog(command(), kStartMs).has_value());
+        rig.domain.gate.enableAnalog(command(), kStart).has_value());
     for (FakeGpioPin& pin : rig.domain.analog.pins) {
-        ASSERT_TRUE(pin.setOutput(1).has_value());
+        ASSERT_TRUE(pin.setOutput(core::PinLevel::High).has_value());
     }
-    ASSERT_EQ(rig.domain.enable.outputLevel(), 1);
+    ASSERT_EQ(rig.domain.enable.outputLevel(), core::PinLevel::High);
 }
 
 /// Checks that every analog pin floats and the enable line is low.
-// uses-cert: stamp GOLD D647-E656-4D07-BC18
+// uses-cert: stamp GOLD BAAA-BFE6-7A07-91B7
 void expectDomainShutDown(const ControlRig& rig)
 {
     for (const FakeGpioPin& pin : rig.domain.analog.pins) {
         EXPECT_EQ(pin.state(), FakeGpioPin::PinState::HighZ);
     }
-    EXPECT_EQ(rig.domain.enable.outputLevel(), 0);
+    EXPECT_EQ(rig.domain.enable.outputLevel(), core::PinLevel::Low);
     EXPECT_FALSE(rig.domain.rails.analogEnabled());
 }
 
@@ -115,12 +115,12 @@ TEST(AnalogControl, BootTurnOffAndAFailedOtaPowerNothing)
     EXPECT_TRUE(rig.stayedOff());
 }
 
-// uses-cert: stamp GOLD 7CB8-8CC2-8418-65FD
+// uses-cert: stamp GOLD 3BB0-4B3F-411D-3CCD
 TEST(AnalogControl, UnsafeChargeRefusesWithoutTouchingThePin)
 {
     ControlRig rig{kBootFailed};
 
-    const auto answer = rig.control.turnOn(command(), kStartMs);
+    const auto answer = rig.control.turnOn(command(), kStart);
 
     EXPECT_EQ(answer.error(), PlatformError::NotPowered);
     EXPECT_EQ(rig.refusal(), Refusal::ChargeNotSafe);
@@ -153,13 +153,13 @@ TEST(AnalogControl, TurnOffDuringAnOtaFloatsPinsAndCutsPower)
     expectDomainShutDown(rig);
 }
 
-// uses-cert: stamp GOLD B3A7-30C1-4BF3-C770
+// uses-cert: stamp GOLD 5CF7-1370-4B8E-6DC4
 TEST(AnalogControl, AnOtaRefusesTurnOnButNotTurnOff)
 {
     ControlRig rig;
     rig.domain.gate.lockForOta();
 
-    const auto answer = rig.control.turnOn(command(), kStartMs);
+    const auto answer = rig.control.turnOn(command(), kStart);
 
     EXPECT_EQ(answer.error(), PlatformError::OtaInProgress);
     EXPECT_EQ(rig.refusal(), Refusal::Ota);
@@ -168,40 +168,40 @@ TEST(AnalogControl, AnOtaRefusesTurnOnButNotTurnOff)
     EXPECT_TRUE(rig.stayedOff());
 }
 
-// uses-cert: stamp GOLD F761-5184-CED2-402D
+// uses-cert: stamp GOLD A13B-E710-7424-C102
 TEST(AnalogControl, APinErrorIsReturnedAndRemembered)
 {
     ControlRig rig;
     rig.domain.enable.failNext(PlatformError::Driver);
 
-    const auto answer = rig.control.turnOn(command(), kStartMs);
+    const auto answer = rig.control.turnOn(command(), kStart);
 
     EXPECT_EQ(answer.error(), PlatformError::Driver);
     EXPECT_EQ(rig.refusal(), Refusal::PinError);
     EXPECT_TRUE(rig.stayedOff());
 }
 
-// uses-cert: stamp GOLD 9753-F69B-A109-894C
+// uses-cert: stamp GOLD 4821-6F9D-33D1-B338
 TEST(AnalogControl, AnAcceptedTurnOnForgetsTheRefusal)
 {
     ControlRig rig;
     rig.domain.enable.failNext(PlatformError::Driver);
-    ASSERT_FALSE(rig.control.turnOn(command(), kStartMs).has_value());
+    ASSERT_FALSE(rig.control.turnOn(command(), kStart).has_value());
 
-    ASSERT_TRUE(rig.control.turnOn(command(), kStartMs).has_value());
+    ASSERT_TRUE(rig.control.turnOn(command(), kStart).has_value());
 
     EXPECT_EQ(rig.refusal(), Refusal::None);
 }
 
-// uses-cert: stamp GOLD 304A-4ADD-2495-BDD2
+// uses-cert: stamp GOLD 9928-BA35-59F6-E71F
 TEST(AnalogControl, StateGoesFromOffToSettlingToOnAndBack)
 {
     ControlRig rig;
-    ASSERT_TRUE(rig.control.turnOn(command(), kStartMs).has_value());
-    EXPECT_EQ(rig.domain.enable.outputLevel(), 1);
+    ASSERT_TRUE(rig.control.turnOn(command(), kStart).has_value());
+    EXPECT_EQ(rig.domain.enable.outputLevel(), core::PinLevel::High);
     EXPECT_EQ(rig.stateNow(), AnalogState::Settling);
 
-    const auto later = kStartMs + platform::kAnalogSettleMs;
+    const auto later = kStart + platform::kAnalogSettle;
     EXPECT_EQ(rig.control.state(later).state, AnalogState::On);
 
     ASSERT_TRUE(rig.control.turnOff(command()).has_value());

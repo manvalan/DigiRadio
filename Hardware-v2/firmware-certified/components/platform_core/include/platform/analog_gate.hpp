@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AC81-1757-2EC2-5FE0
+// uses-cert: stamp-file GOLD C6FB-DA41-16B6-F3C9
 /// @file
 /// Keeps the ESP32 pins wired to the analog domain floating while it is off.
 #pragma once
@@ -6,10 +6,12 @@
 #include <algorithm>
 #include <array>
 #include <cstddef>
-#include <cstdint>
 #include <mutex>
-#include <span>
 
+#include "core/gpio_number.hpp"
+#include "core/point.hpp"
+#include "core/power_epoch.hpp"
+#include "platform/analog_pins.hpp"
 #include "platform/board_constants.hpp"
 #include "platform/explicit_command.hpp"
 #include "platform/gate_record.hpp"
@@ -21,9 +23,10 @@ namespace platform {
 
 /// True when the list names the GPIO.
 template <std::size_t Count>
-// uses-cert: stamp GOLD 1D04-6DB6-4746-B8A4
+// uses-cert: stamp GOLD 4181-B4C5-1263-FE2C
 [[nodiscard]] constexpr bool containsPin(
-    const std::array<std::uint8_t, Count>& pins, std::uint8_t gpio) noexcept
+    const std::array<core::GpioNumber, Count>& pins,
+    core::GpioNumber gpio) noexcept
 {
     return std::ranges::find(pins, gpio) != pins.end();
 }
@@ -38,8 +41,9 @@ static_assert(!containsPin(kAnalogDomainPins, kPinEnableAnalog));
 static_assert(!containsPin(kAnalogDomainPins, kPinBootButton));
 
 /// True when the GPIO is wired to the analog domain.
-// uses-cert: stamp GOLD BD27-FF9D-B3C5-E540
-[[nodiscard]] inline bool isAnalogDomainPin(std::uint8_t gpio) noexcept
+// uses-cert: stamp GOLD 328E-F73A-AEAA-060C
+[[nodiscard]] inline bool isAnalogDomainPin(
+    core::GpioNumber gpio) noexcept
 {
     return containsPin(kAnalogDomainPins, gpio);
 }
@@ -52,16 +56,11 @@ static_assert(!containsPin(kAnalogDomainPins, kPinBootButton));
 /// const queries meanwhile; they do not wait. The grant of mayUseAnalogPins
 /// is withdrawn before the first pin floats, but a task already between
 /// asking and driving a pin is not waited for.
-// uses-cert: stamp GOLD BD13-98A9-606B-B351
+// uses-cert: stamp GOLD 0B2F-E7C4-7D28-6B5A
 class AnalogGate {
 public:
-    /// One pin for each entry of kAnalogDomainPins.
-    using AnalogPins =
-        std::span<IGpioPin* const, kAnalogDomainPins.size()>;
-
-    /// Takes the power switch and the analog pins: entry i must be the pin
-    /// of GPIO kAnalogDomainPins[i], which only the caller can check. The
-    /// list, the pins and the switch outlive the gate.
+    /// Takes the power switch and the analog pins. The pins and the switch
+    /// outlive the gate.
     // uses-cert: stamp GOLD DC69-6240-4A08-D5D1
     AnalogGate(PowerRails& rails, AnalogPins analogPins) noexcept
         : rails_{rails}, analogPins_{analogPins}
@@ -89,7 +88,7 @@ public:
     /// off.
     /// A success says whether this call powered the domain on.
     [[nodiscard]] PlatformResult<PowerChange> enableAnalog(
-        const ExplicitCommand& command, std::uint32_t nowMs);
+        const ExplicitCommand& command, core::Instant<core::ms> now);
 
     /// Refuses every power-on until unlockAfterOta. Call it before shutting
     /// the domain down for an OTA.
@@ -111,18 +110,19 @@ public:
 
     /// True when the analog domain is on and settled, and the pins were not
     /// floated since the latest power-on command.
-    [[nodiscard]] bool mayUseAnalogPins(std::uint32_t nowMs) const noexcept;
+    [[nodiscard]] bool mayUseAnalogPins(
+        core::Instant<core::ms> now) const noexcept;
 
-    /// Times the domain went from off to on since boot. A driver that sees
-    /// it change knows its chip lost power and must start again. It may
-    /// wrap; only a change matters.
-    [[nodiscard]] std::uint32_t powerCycles() const noexcept;
+    /// The epoch of the analog supply: a new one at every change from off
+    /// to on. A driver that sees it change knows its chip lost power and
+    /// must start again.
+    [[nodiscard]] core::PowerEpoch powerEpoch() const noexcept;
 
 private:
     /// Floats every analog pin before a power-on from off, then asks the
     /// switch. An already powered domain keeps its pins.
     [[nodiscard]] PlatformResult<PowerChange> raise(
-        const ExplicitCommand& command, std::uint32_t nowMs);
+        const ExplicitCommand& command, core::Instant<core::ms> now);
 
     PowerRails& rails_;
     AnalogPins analogPins_;

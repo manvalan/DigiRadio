@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 05A0-8CC8-18C2-7172
+// uses-cert: stamp-file GOLD 9E7E-D9AD-FD12-8767
 /// @file
 /// Registers and scales of the MAX17048 fuel gauge, from the Analog Devices
 /// MAX17048/MAX17049 datasheet. This file holds values only, so that every
@@ -8,14 +8,31 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "core/ids.hpp"
+
 namespace power {
 
+/// The MAX17048 as the owner of its registers.
+// uses-cert: stamp GOLD 704F-2F34-2DF2-B9A0
+struct Max17048Chip {
+    /// Width of a register address.
+    using RegisterRep = std::uint8_t;
+    /// Width of a register.
+    using ValueRep = std::uint16_t;
+};
+
+/// Number of a MAX17048 register.
+using GaugeRegister = core::RegisterAddress<Max17048Chip>;
+
+/// Content, or mask, of a MAX17048 register.
+using GaugeWord = core::RegisterValue<Max17048Chip>;
+
 /// Address of VCELL, the cell voltage (p.10).
-constexpr std::uint8_t kRegVcell = 0x02;
+constexpr GaugeRegister kRegVcell{0x02};
 /// Address of SOC, the state of charge (p.10).
-constexpr std::uint8_t kRegSoc = 0x04;
+constexpr GaugeRegister kRegSoc{0x04};
 /// Address of VERSION, the production version (p.10-11).
-constexpr std::uint8_t kRegVersion = 0x08;
+constexpr GaugeRegister kRegVersion{0x08};
 
 /// Bytes of one register.
 constexpr std::size_t kGaugeWordBytes = 2;
@@ -29,8 +46,8 @@ constexpr std::uint64_t kNvPerMv = 1000000;
 
 /// Bits of VERSION that name the family; the low four are the revision
 /// (p.10-11).
-constexpr std::uint16_t kVersionFamilyMask = 0xFFF0;
+constexpr GaugeWord kVersionFamilyMask{0xFFF0};
 /// Family bits of a MAX17048: VERSION reads 0x001x (p.10-11).
-constexpr std::uint16_t kVersionFamily = 0x0010;
+constexpr GaugeWord kVersionFamily{0x0010};
 
 }  // namespace power

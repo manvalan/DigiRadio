@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A185-D1BA-F761-584B
+// uses-cert: stamp-file GOLD 3F7B-E360-776F-7BE4
 /// @file
 /// ESP-IDF forwarders of the lines of one UART port.
 
@@ -31,7 +31,7 @@ std::uint64_t maskOf(platform::GpioNumber gpio)
 }
 
 /// Speed and frame of the port.
-// uses-cert: stamp GOLD ECA9-DDD4-E9D7-EB21
+// uses-cert: stamp GOLD 4F8A-4263-A93C-962F
 platform::PlatformStatus setUpPort(const platform::UartLinkFields& link)
 {
     uart_config_t setup{};
@@ -41,17 +41,17 @@ platform::PlatformStatus setUpPort(const platform::UartLinkFields& link)
     setup.stop_bits = UART_STOP_BITS_1;
     setup.flow_ctrl = UART_HW_FLOWCTRL_DISABLE;
     setup.source_clk = UART_SCLK_DEFAULT;
-    return statusOf(uart_param_config(portOf(link), &setup));
+    return statusOf(espCodeOf(uart_param_config(portOf(link), &setup)));
 }
 
 /// The driver with a receive buffer and no send buffer.
-// uses-cert: stamp GOLD 359A-D772-9E81-DAA4
+// uses-cert: stamp GOLD 3748-B6A2-0ED7-7E8C
 platform::PlatformStatus installDriver(const platform::UartLinkFields& link)
 {
     const auto rxBytes =
         static_cast<int>(std::to_underlying(link.rxBuffer));
-    return statusOf(uart_driver_install(
-        portOf(link), rxBytes, 0, 0, nullptr, 0));
+    return statusOf(espCodeOf(uart_driver_install(
+        portOf(link), rxBytes, 0, 0, nullptr, 0)));
 }
 
 }  // namespace
@@ -70,18 +70,19 @@ platform::PlatformResult<IdfUartLines> IdfUartLines::install(
     return lines;
 }
 
-// uses-cert: stamp GOLD DF44-FEF9-7EA6-F457
+// uses-cert: stamp GOLD 0B15-D440-DE91-82B0
 platform::PlatformStatus IdfUartLines::connect()
 {
     const auto& link = config_.fields();
-    const auto routed = statusOf(uart_set_pin(portOf(link),
+    const auto routed = statusOf(espCodeOf(uart_set_pin(portOf(link),
         std::to_underlying(link.tx), std::to_underlying(link.rx),
-        UART_PIN_NO_CHANGE, UART_PIN_NO_CHANGE));
-    return routed.and_then(
-        [&link] { return statusOf(uart_flush_input(portOf(link))); });
+        UART_PIN_NO_CHANGE, UART_PIN_NO_CHANGE)));
+    return routed.and_then([&link] {
+        return statusOf(espCodeOf(uart_flush_input(portOf(link))));
+    });
 }
 
-// uses-cert: stamp GOLD A4CF-AAA2-592C-9758
+// uses-cert: stamp GOLD A233-ABA5-4A6D-8FD6
 platform::PlatformStatus IdfUartLines::release()
 {
     // gpio_config takes the pins off the UART without the pull-up that
@@ -93,7 +94,7 @@ platform::PlatformStatus IdfUartLines::release()
     floating.pull_up_en = GPIO_PULLUP_DISABLE;
     floating.pull_down_en = GPIO_PULLDOWN_DISABLE;
     floating.intr_type = GPIO_INTR_DISABLE;
-    return statusOf(gpio_config(&floating));
+    return statusOf(espCodeOf(gpio_config(&floating)));
 }
 
 }  // namespace platform_shell

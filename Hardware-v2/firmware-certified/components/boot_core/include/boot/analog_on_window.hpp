@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4FD3-C5C8-332A-3573
+// uses-cert: stamp-file GOLD 8668-2E7E-5E72-3463
 /// @file
 /// Continuous time the analog domain has been on in the current boot.
 #pragma once
@@ -9,6 +9,7 @@
 
 #include "boot/analog_view.hpp"
 #include "core/point.hpp"
+#include "core/power_epoch.hpp"
 
 namespace boot {
 
@@ -16,12 +17,12 @@ namespace boot {
 enum class AnalogState : std::uint8_t { Off, On };
 
 /// One reading of the analog view.
-// uses-cert: stamp GOLD 7417-9602-62D9-9331
+// uses-cert: stamp GOLD 7D87-1E0C-53F0-9C75
 struct AnalogSample {
     /// Whether the domain is on.
     AnalogState state;
-    /// Times the domain was powered on since boot.
-    std::uint32_t powerCycles;
+    /// Which power-on of the domain the reading saw.
+    core::PowerEpoch powerEpoch;
 };
 
 /// The reading of the view now.
@@ -30,7 +31,7 @@ struct AnalogSample {
 /// Counts the continuous time with the analog domain on. Any reading that is
 /// off, or that shows a new power-on, starts the count again. It is written
 /// by the confirm task and read by the health route.
-// uses-cert: stamp GOLD 5C49-6BF3-0F97-FBF8
+// uses-cert: stamp GOLD 3EEA-6D94-D7A0-CA32
 class AnalogOnWindow {
 public:
     /// Takes the reading made at the instant.
@@ -43,7 +44,7 @@ public:
 private:
     mutable std::mutex mutex_;
     std::optional<core::Instant<core::ms>> since_;
-    std::uint32_t powerCycles_ = 0;
+    core::PowerEpoch powerEpoch_{core::PowerEpoch::first()};
 };
 
 }  // namespace boot

@@ -1,10 +1,8 @@
-// uses-cert: stamp-file GOLD 53C9-F4A3-7180-906F
+// uses-cert: stamp-file GOLD 099B-7739-09F4-AFA3
 /// @file
 /// The analog supply of the BT1058, read from the analog gate.
 
 #include "bt1058/gate_analog_view.hpp"
-
-#include <cstdint>
 
 namespace bt1058 {
 
@@ -14,20 +12,17 @@ GateAnalogView::GateAnalogView(const platform::AnalogGate& gate) noexcept
 {
 }
 
-// uses-cert: stamp GOLD 4FF0-ECCB-3A30-F1C3
+// uses-cert: stamp GOLD AB68-808C-6BD4-CBE1
 AnalogState GateAnalogView::analog(core::Instant<core::ms> now) const
 {
-    // The gate takes a 32-bit millisecond count, which wraps.
-    const auto wrappingMs =
-        static_cast<std::uint32_t>(now.fromOrigin().value());
-    return gate_.mayUseAnalogPins(wrappingMs) ? AnalogState::On
-                                              : AnalogState::Off;
+    return gate_.mayUseAnalogPins(now) ? AnalogState::On
+                                       : AnalogState::Off;
 }
 
-// uses-cert: stamp GOLD FF04-941A-6A5C-96C0
+// uses-cert: stamp GOLD A996-31EC-420E-E015
 core::PowerEpoch GateAnalogView::powerEpoch() const
 {
-    return core::PowerEpoch::ofPowerUps(gate_.powerCycles());
+    return gate_.powerEpoch();
 }
 
 }  // namespace bt1058

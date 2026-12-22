@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1129-F2A6-2A8B-2728
+// uses-cert: stamp-file GOLD 8B5C-F347-C73B-DFAB
 /// @file
 /// 24AA025E64 driver: reads, page writes where needed and acknowledge
 /// polling.
@@ -9,6 +9,7 @@
 #include <cstddef>
 
 #include "platform/board_constants.hpp"
+#include "platform/byte_count.hpp"
 
 namespace storage {
 namespace {
@@ -52,7 +53,7 @@ EepromPageSet changedPages(
     return changed;
 }
 
-// uses-cert: stamp GOLD 0EE7-AE9A-041D-1EEF
+// uses-cert: stamp GOLD 10B7-22AF-99C5-3E9D
 platform::PlatformStatus Eeprom24::read(
     std::uint8_t address, std::span<std::uint8_t> out)
 {
@@ -61,11 +62,11 @@ platform::PlatformStatus Eeprom24::read(
     }
     const std::array<std::uint8_t, 1> request{address};
     const auto count = bus_.writeRead(
-        {platform::kAddrEeprom, request, out, {kEepromTransferTimeoutMs}});
+        {platform::kAddrEeprom, request, out, kEepromTransferTimeout});
     if (!count) {
         return std::unexpected{count.error()};
     }
-    if (*count != out.size()) {
+    if (*count != platform::byteCount(out.size())) {
         return std::unexpected{platform::PlatformError::Driver};
     }
     return {};
@@ -122,7 +123,7 @@ platform::PlatformStatus Eeprom24::writePages(
     return {};
 }
 
-// uses-cert: stamp GOLD 6F37-EB7E-8391-A864
+// uses-cert: stamp GOLD 6B51-C28A-BBD0-6104
 platform::PlatformStatus Eeprom24::writePage(
     std::uint8_t address, std::span<const std::uint8_t> data)
 {
@@ -130,17 +131,17 @@ platform::PlatformStatus Eeprom24::writePage(
     std::ranges::copy(data, frame.begin() + 1);
     return bus_
         .write(platform::kAddrEeprom, std::span{frame}.first(1 + data.size()),
-               {kEepromTransferTimeoutMs})
+               kEepromTransferTimeout)
         .and_then([this] { return waitWritten(); });
 }
 
-// uses-cert: stamp GOLD DBCF-33E7-572B-2B83
+// uses-cert: stamp GOLD E982-207C-730A-74A6
 platform::PlatformStatus Eeprom24::waitWritten()
 {
     const std::uint32_t start = clock_.nowMs();
     while (true) {
         const auto answer = bus_.probe(
-            platform::kAddrEeprom, {kEepromTransferTimeoutMs});
+            platform::kAddrEeprom, kEepromTransferTimeout);
         if (answer || !meansBusy(answer.error())) {
             return answer;
         }

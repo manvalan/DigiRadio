@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0C11-8182-EB5A-B7AB
+// uses-cert: stamp-file GOLD 3D88-1E2C-4A23-D2FB
 /// @file
 /// Values of the pin probe: line levels, request parsing and the HTTP
 /// answers. This file holds values only, so that every number has one name.
@@ -7,6 +7,8 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "core/quantity.hpp"
+
 namespace platform {
 
 /// Level of a probed line driven low.
@@ -14,8 +16,14 @@ constexpr std::uint8_t kProbeLevelLow = 0;
 /// Level of a probed line driven high.
 constexpr std::uint8_t kProbeLevelHigh = 1;
 
-/// Milliseconds in one second.
-constexpr std::uint32_t kMillisPerSecond = 1000;
+/// Time one probe may last, both ends included.
+// uses-cert: stamp GOLD 3588-D4DF-DDFC-06A2
+struct ProbeDurationRange {
+    /// Shortest probe.
+    static constexpr core::Delay<core::s> kMin{1};
+    /// Longest probe.
+    static constexpr core::Delay<core::s> kMax{300};
+};
 
 /// Base of the numbers a probe request carries.
 constexpr int kDecimalBase = 10;
