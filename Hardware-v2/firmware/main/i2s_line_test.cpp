@@ -791,6 +791,12 @@ void runLines(const RunOptions& options, std::vector<LineVerdict>& out, std::str
     if (!dsp.running) {
         return;
     }
+    if (options.phoneSeconds > 0) {
+        i2s_journal::step("prova col telefono");
+        phoneToDsp(out, options.phoneSeconds);
+        temps += chip_temp::snapshot("dopo la prova col telefono");
+        return;
+    }
     if (board_v2::espI2sLinkOff()) {
         out.push_back({"2 ESP32 GPIO48 -> DSP IN2", LineResult::Skip,
                        "opzione 'I2S ESP32 spento': nessun clock su GPIO46/47"});

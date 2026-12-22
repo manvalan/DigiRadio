@@ -43,6 +43,7 @@
 #include <cctype>
 #include <cmath>
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <mutex>
 #include <string>
@@ -92,12 +93,22 @@ constexpr int kBtScanMs = 20000;
 
 // --------------------------------------------------------------- BT1058
 
+/** A setting the module's firmware does not have (it answers ERROR). */
+const std::string kNa = "NA";
+
+/** AT+PROFILE bits (Feasycom AT manual, profile table; 2b/Q1). */
+constexpr int kProfileA2dpSink = 1 << 5;
+constexpr int kProfileA2dpSource = 1 << 6;
+
 /** AT commands to the BT1058 over UART1; every line goes in the log. */
 class Bt1058At {
 public:
     [[nodiscard]] bool powerUp();
     /** Sends cmd, returns what follows "+key=" up to the line end. */
     [[nodiscard]] std::string query(const char* cmd, const char* key);
+    /** As query, but kNa when the module answers ERROR (command not in its
+     *  firmware, e.g. AT+MODCFG on V2.1.2), "" when it does not answer. */
+    [[nodiscard]] std::string queryOrNa(const char* cmd, const char* key);
     /** Sends cmd and waits for OK. */
     [[nodiscard]] bool command(const std::string& cmd, int waitMs = kAnswerMs);
     /** Sends cmd, keeps reading until endTag or waitMs; returns all. */
@@ -208,6 +219,19 @@ std::string Bt1058At::query(const char* cmd, const char* key)
     const auto at = rx.find(tag);
     if (at == std::string::npos) {
         return {};
+    }
+    const auto from = at + tag.size();
+    const auto to = rx.find_first_of("\r\n", from);
+    return rx.substr(from, to == std::string::npos ? std::string::npos : to - from);
+}
+
+std::string Bt1058At::queryOrNa(const char* cmd, const char* key)
+{
+    const std::string rx = exchange(cmd, kAnswerMs);
+    const std::string tag = std::string("+") + key + "=";
+    const auto at = rx.find(tag);
+    if (at == std::string::npos) {
+        return rx.find("ERROR") != std::string::npos ? kNa : std::string{};
     }
     const auto from = at + tag.size();
     const auto to = rx.find_first_of("\r\n", from);
@@ -618,15 +642,69 @@ void lineBtToDsp(Bt1058At& at, esp_bd_addr_t bt, const std::string& espMac,
 
 // -------------------------------------------------------------- driver
 
-/** The three settings the test may change, as read at the start. */
+/** The settings the test may change, as read at the start. kNa = the
+ *  module's firmware has no such setting (never written, never compared).
+ *  V2.1.0 (board 1) has MODCFG; V2.1.2 (board 3) has no MODCFG and picks
+ *  its roles with the AT+PROFILE bits. */
 struct BtSettings {
     std::string name;
     std::string mod;
     std::string aux;
     std::string i2s;
+    std::string prof;
 };
 
-/** MODCFG to the wanted role (AUXCFG 3 and I2SCFG 35 checked), one reboot. */
+[[nodiscard]] bool has(const std::string& v)
+{
+    return !v.empty() && v != kNa;
+}
+
+/** Write cmd=value only for a setting the module has and that differs. */
+void putBack(Bt1058At& at, const char* cmd, const char* key, const std::string& value)
+{
+    if (has(value) && at.queryOrNa(cmd, key) != value) {
+        (void)at.command(std::string(cmd) + "=" + value);
+    }
+}
+
+/** Every setting the module has reads back as given (kNa ones skipped). */
+[[nodiscard]] bool readsBack(Bt1058At& at, const BtSettings& v)
+{
+    auto same = [&](const char* cmd, const char* key, const std::string& want) {
+        return !has(want) || at.queryOrNa(cmd, key) == want;
+    };
+    return at.query("AT+NAME", "NAME") == v.name && same("AT+MODCFG", "MODCFG", v.mod)
+           && same("AT+AUXCFG", "AUXCFG", v.aux) && same("AT+I2SCFG", "I2SCFG", v.i2s)
+           && same("AT+PROFILE", "PROFILE", v.prof);
+}
+
+/** V2.1.2: source role by AT+PROFILE. First source added to sink (235 from
+ *  171); if the module refuses or does not read it back, source alone
+ *  (sink bit off, 203). AUXCFG 3 = I2S input, I2SCFG 35. Every answer is
+ *  in the AT log. */
+[[nodiscard]] bool setSourceByProfile(Bt1058At& at, int profile)
+{
+    const int tries[2] = {profile | kProfileA2dpSource,
+                          (profile | kProfileA2dpSource) & ~kProfileA2dpSink};
+    for (const int p : tries) {
+        at.note("provo AT+PROFILE=" + std::to_string(p) + "\n");
+        const bool sent = at.command("AT+PROFILE=" + std::to_string(p));
+        (void)at.command("AT+AUXCFG=3");
+        (void)at.command("AT+I2SCFG=35");
+        if (!sent || !at.reboot()) {
+            continue;
+        }
+        const std::string back = at.query("AT+PROFILE", "PROFILE");
+        at.note("PROFILE riletto: " + back + "\n");
+        if (!back.empty() && (std::atoi(back.c_str()) & kProfileA2dpSource) != 0) {
+            return true;
+        }
+    }
+    return false;
+}
+
+/** MODCFG to the wanted role (AUXCFG 3 and I2SCFG 35 checked), one reboot.
+ *  V2.1.0 only (modules with MODCFG). */
 [[nodiscard]] bool setRole(Bt1058At& at, const char* mod)
 {
     // AUXCFG picks the audio INPUT of the source role. On board 1 (22/12)
@@ -647,8 +725,8 @@ struct BtSettings {
     return sent && at.reboot() && at.query("AT+MODCFG", "MODCFG") == mod;
 }
 
-/** Puts name, MODCFG, AUXCFG, I2SCFG back and drops the ESP32 pairing;
- *  true once the module reads back exactly the values given. */
+/** Puts name and every setting the module has back, drops the ESP32
+ *  pairing; true once the module reads back exactly the values given. */
 [[nodiscard]] bool restore(Bt1058At& at, const BtSettings& was, const std::string& espMac)
 {
     (void)at.command("AT+PLIST=" + espMac);
@@ -656,15 +734,14 @@ struct BtSettings {
     at.note(list.find(espMac) == std::string::npos
                 ? "abbinamento con l'ESP32 tolto dal BT1058 (AT+PLIST)\n"
                 : "ATTENZIONE: l'ESP32 resta nella lista abbinamenti del BT1058\n");
-    const bool same = at.query("AT+MODCFG", "MODCFG") == was.mod
-                      && at.query("AT+AUXCFG", "AUXCFG") == was.aux
-                      && at.query("AT+I2SCFG", "I2SCFG") == was.i2s;
-    if (!same) {
-        // MODCFG first: AUXCFG is refused while the module is a sink.
-        (void)at.command("AT+MODCFG=" + was.mod);
-        (void)at.command("AT+I2SCFG=" + was.i2s);
+    if (!readsBack(at, was)) {
+        // Role first (MODCFG or PROFILE): AUXCFG is refused while the
+        // module is a sink (board 1, 22/12).
+        putBack(at, "AT+MODCFG", "MODCFG", was.mod);
+        putBack(at, "AT+PROFILE", "PROFILE", was.prof);
+        putBack(at, "AT+I2SCFG", "I2SCFG", was.i2s);
         (void)at.reboot();
-        if (at.query("AT+AUXCFG", "AUXCFG") != was.aux) {
+        if (has(was.aux) && at.queryOrNa("AT+AUXCFG", "AUXCFG") != was.aux) {
             (void)at.command("AT+AUXCFG=" + was.aux);
             (void)at.reboot();
         }
@@ -675,10 +752,7 @@ struct BtSettings {
     if (!was.name.empty() && at.query("AT+NAME", "NAME") != was.name) {
         (void)at.command("AT+NAME=" + was.name + ",0");
     }
-    const bool ok = at.query("AT+NAME", "NAME") == was.name
-                    && at.query("AT+MODCFG", "MODCFG") == was.mod
-                    && at.query("AT+AUXCFG", "AUXCFG") == was.aux
-                    && at.query("AT+I2SCFG", "I2SCFG") == was.i2s;
+    const bool ok = readsBack(at, was);
     at.note(ok ? "impostazioni e nome BT1058 come all'inizio (riletti)\n"
                : "ATTENZIONE: il BT1058 non rilegge i valori iniziali\n");
     return ok;
@@ -690,7 +764,7 @@ struct BtSettings {
 // leaves them there, and the next /api/i2s/run or /api/bt/restore puts the
 // module back first.
 constexpr char kNvsNs[] = "i2s_bt1058";
-constexpr char kKeys[4][8] = {"name", "mod", "aux", "i2s"};
+constexpr char kKeys[5][8] = {"name", "mod", "aux", "i2s", "prof"};
 
 [[nodiscard]] bool saveStart(const BtSettings& was)
 {
@@ -698,9 +772,9 @@ constexpr char kKeys[4][8] = {"name", "mod", "aux", "i2s"};
     if (nvs_open(kNvsNs, NVS_READWRITE, &h) != ESP_OK) {
         return false;
     }
-    const std::string* v[4] = {&was.name, &was.mod, &was.aux, &was.i2s};
+    const std::string* v[5] = {&was.name, &was.mod, &was.aux, &was.i2s, &was.prof};
     bool ok = true;
-    for (int i = 0; i < 4; ++i) {
+    for (int i = 0; i < 5; ++i) {
         ok = ok && nvs_set_str(h, kKeys[i], v[i]->c_str()) == ESP_OK;
     }
     ok = ok && nvs_commit(h) == ESP_OK;
@@ -714,13 +788,15 @@ constexpr char kKeys[4][8] = {"name", "mod", "aux", "i2s"};
     if (nvs_open(kNvsNs, NVS_READONLY, &h) != ESP_OK) {
         return false;
     }
-    std::string* v[4] = {&was.name, &was.mod, &was.aux, &was.i2s};
+    std::string* v[5] = {&was.name, &was.mod, &was.aux, &was.i2s, &was.prof};
     bool ok = true;
-    for (int i = 0; i < 4 && ok; ++i) {
+    for (int i = 0; i < 5 && ok; ++i) {
         char buf[64] = {};
         std::size_t len = sizeof(buf);
-        ok = nvs_get_str(h, kKeys[i], buf, &len) == ESP_OK;
-        *v[i] = buf;
+        // "prof" is missing in records of older test images: not there.
+        const esp_err_t err = nvs_get_str(h, kKeys[i], buf, &len);
+        ok = err == ESP_OK || (i == 4 && err == ESP_ERR_NVS_NOT_FOUND);
+        *v[i] = err == ESP_OK ? std::string(buf) : kNa;
     }
     nvs_close(h);
     return ok && !was.mod.empty();
@@ -751,12 +827,127 @@ void clearStart()
         return true;
     }
     at.note("trovati i valori di una prova interrotta, li rimetto: nome " + left.name
-            + ", MODCFG " + left.mod + ", AUXCFG " + left.aux + ", I2SCFG " + left.i2s + "\n");
+            + ", MODCFG " + left.mod + ", AUXCFG " + left.aux + ", I2SCFG " + left.i2s
+            + ", PROFILE " + left.prof + "\n");
     if (!restore(at, left, espBtMac())) {
         return false;
     }
     clearStart();
     return true;
+}
+
+/** Reads the starting values; "" in the result names what failed. */
+[[nodiscard]] BtSettings readStart(Bt1058At& at)
+{
+    at.note("firmware: " + at.query("AT+VER", "VER") + "\n");
+    BtSettings was{at.query("AT+NAME", "NAME"), at.queryOrNa("AT+MODCFG", "MODCFG"),
+                   at.queryOrNa("AT+AUXCFG", "AUXCFG"), at.query("AT+I2SCFG", "I2SCFG"),
+                   at.queryOrNa("AT+PROFILE", "PROFILE")};
+    const std::string found = "nome " + was.name + ", MODCFG " + was.mod + ", AUXCFG "
+                              + was.aux + ", I2SCFG " + was.i2s + ", PROFILE " + was.prof;
+    at.note("trovato: " + found + "\n");
+    std::snprintf(gFound, sizeof(gFound), "BT1058 prima della prova: %s", found.c_str());
+    return was;
+}
+
+/** "" = no answer: nothing could be put back, so no change. kNa = the
+ *  firmware has no such setting: fine, but a role setting is needed
+ *  (MODCFG on V2.1.0, PROFILE on V2.1.2). Then saved in NVS. */
+[[nodiscard]] bool startUsable(const BtSettings& was, std::string& why)
+{
+    const bool roleKnown = has(was.mod) || has(was.prof);
+    if (was.name.empty() || was.mod.empty() || was.aux.empty() || was.i2s.empty()
+        || was.prof.empty() || !roleKnown) {
+        why = "impostazioni iniziali non lette tutte, il BT1058 non viene toccato\n";
+        return false;
+    }
+    if (!saveStart(was)) {
+        why = "valori iniziali non salvati in NVS: il BT1058 non viene toccato\n";
+        return false;
+    }
+    return true;
+}
+
+/** Receiver with I2S out on: MODCFG=0 (V2.1.0) or the starting PROFILE
+ *  (sink) plus I2SCFG=35 (V2.1.2), read back after the reboot. */
+[[nodiscard]] bool setSink(Bt1058At& at, const BtSettings& was)
+{
+    if (has(was.mod)) {
+        return setRole(at, "0");
+    }
+    return at.command("AT+PROFILE=" + was.prof) && at.command("AT+I2SCFG=35") && at.reboot()
+           && at.query("AT+I2SCFG", "I2SCFG") == "35";
+}
+
+constexpr int kPhoneReportEveryS = 10;
+constexpr float kPhoneFloorDb = -200.0F;
+
+[[nodiscard]] adau1452::VuLevels readVuNow()
+{
+    adau1452::VuLevels v{};
+    v.fill(kPhoneFloorDb);
+    if (auto vu = board_v2::dsp().readVu(); vu) {
+        v = *vu;
+    }
+    return v;
+}
+
+[[nodiscard]] std::string twoDb(const char* f, float a, float b)
+{
+    char line[96];
+    std::snprintf(line, sizeof(line), f, static_cast<double>(a), static_cast<double>(b));
+    return line;
+}
+
+void phoneLine(std::vector<LineVerdict>& out, int seconds)
+{
+    const char* name = "5 BT1058 I2S out -> DSP IN1 (telefono)";
+    Bt1058At at;
+    if (!at.powerUp() || !restorePending(at)) {
+        out.push_back({name, LineResult::Fail, "BT1058 non risponde o ripristino fallito\n" + at.log()});
+        return;
+    }
+    const BtSettings was = readStart(at);
+    std::string why;
+    if (!startUsable(was, why)) {
+        out.push_back({name, LineResult::Skip, why + at.log()});
+        return;
+    }
+    std::string d;
+    LineResult res = LineResult::Fail;
+    if (!setSink(at, was) || !at.command("AT+PAIR=1")) {
+        d = "il BT1058 non va in ricezione con l'I2S acceso\n";
+    } else {
+        d = "BT1058 visibile in ricezione per " + std::to_string(seconds)
+            + " s: collegare il telefono e far partire la musica\n";
+        const auto quiet = readVuNow();
+        float maxL = kPhoneFloorDb;
+        float maxR = kPhoneFloorDb;
+        for (int s = 1; s <= seconds; ++s) {
+            vTaskDelay(pdMS_TO_TICKS(1000));
+            const auto v = readVuNow();
+            maxL = std::max(maxL, v[kVuBtL]);
+            maxR = std::max(maxR, v[kVuBtR]);
+            if (s % kPhoneReportEveryS == 0) {
+                d += "  " + std::to_string(s) + " s:" + twoDb(" IN1 L %.0f R %.0f dB\n", v[kVuBtL], v[kVuBtR]);
+            }
+        }
+        d += twoDb("silenzio all'inizio: L %.0f R %.0f dB; ", quiet[kVuBtL], quiet[kVuBtR]);
+        d += twoDb("massimo con il telefono: L %.0f R %.0f dB\n", maxL, maxR);
+        const bool loud = maxL > kOnDb && maxR > kOnDb;
+        const bool contrast = maxL - quiet[kVuBtL] >= kContrastDb
+                              && maxR - quiet[kVuBtR] >= kContrastDb;
+        res = loud && contrast ? LineResult::Pass : LineResult::Fail;
+        d += loud ? "" : "musica non arrivata su IN1 (telefono non collegato o linea ferma)\n";
+    }
+    // The phone stays in the BT1058 pairing list (Michele may want it);
+    // the list is written in the AT log for the record.
+    at.note("abbinamenti del BT1058 a fine prova:\n"
+            + at.collect("AT+PLIST", "+PLIST=E", kAnswerMs * 2));
+    if (restore(at, was, "000000000000")) {
+        clearStart();
+    }
+    out.push_back({name, res, d + "\nregistro AT del BT1058:\n" + at.log()});
 }
 
 void btLines(std::vector<LineVerdict>& out)
@@ -772,23 +963,10 @@ void btLines(std::vector<LineVerdict>& out)
                            + at.log()});
         return;
     }
-    const BtSettings was{at.query("AT+NAME", "NAME"), at.query("AT+MODCFG", "MODCFG"),
-                         at.query("AT+AUXCFG", "AUXCFG"), at.query("AT+I2SCFG", "I2SCFG")};
-    const std::string found = "nome " + was.name + ", MODCFG " + was.mod + ", AUXCFG "
-                              + was.aux + ", I2SCFG " + was.i2s;
-    at.note("trovato: " + found + "\n");
-    std::snprintf(gFound, sizeof(gFound), "BT1058 prima della prova: %s", found.c_str());
-    if (was.name.empty() || was.mod.empty() || was.aux.empty() || was.i2s.empty()) {
-        // Without every starting value nothing could be put back: no change.
-        out.push_back({"4-5 BT1058", LineResult::Skip,
-                       "impostazioni iniziali non lette tutte, il BT1058 non viene toccato\n"
-                           + at.log()});
-        return;
-    }
-    if (!saveStart(was)) {
-        out.push_back({"4-5 BT1058", LineResult::Skip,
-                       "valori iniziali non salvati in NVS: il BT1058 non viene toccato\n"
-                           + at.log()});
+    const BtSettings was = readStart(at);
+    std::string why;
+    if (!startUsable(was, why)) {
+        out.push_back({"4-5 BT1058", LineResult::Skip, why + at.log()});
         return;
     }
     esp_bd_addr_t bt = {};
@@ -804,13 +982,22 @@ void btLines(std::vector<LineVerdict>& out)
     out.push_back({"Dispositivi Bluetooth vicini (solo informativo)", LineResult::Skip,
                    espInquiry(at) + bt1058Scan(at)});
     i2s_journal::step("linea 4");
-    if (setRole(at, "1")) {
+    const bool byProfile = !has(was.mod);
+    const bool source = byProfile ? setSourceByProfile(at, std::atoi(was.prof.c_str()))
+                                  : setRole(at, "1");
+    if (source) {
         lineDspToBt(at, espMac, bt, out);
+    } else if (byProfile) {
+        out.push_back({"4 DSP OUT0 -> BT1058 I2S in", LineResult::NotTestable,
+                       "il BT1058 non accetta il ruolo sorgente con AT+PROFILE (risposte esatte "
+                       "nel registro AT)"});
     } else {
         out.push_back({"4 DSP OUT0 -> BT1058 I2S in", LineResult::Fail, "BT1058 non va in modo source"});
     }
     i2s_journal::step("linea 5");
-    if (setRole(at, "0") && at.command("AT+PAIR=1")) {
+    // Sink: V2.1.0 by MODCFG=0; V2.1.2 by its own starting PROFILE (sink)
+    // with the I2S output on.
+    if (setSink(at, was) && at.command("AT+PAIR=1")) {
         lineBtToDsp(at, bt, espMac, out);
     } else {
         out.push_back({"5 BT1058 I2S out -> DSP IN1", LineResult::Fail, "BT1058 non va in modo sink"});
@@ -959,6 +1146,11 @@ std::string scanNearby(bool viaBt1058)
         text += at.powerUp() ? bt1058Scan(at) : "BT1058 non risponde agli AT\n";
     }
     return text;
+}
+
+void phoneToDsp(std::vector<LineVerdict>& out, int seconds)
+{
+    phoneLine(out, seconds);
 }
 
 void lineBtAndToslink(std::vector<LineVerdict>& out)

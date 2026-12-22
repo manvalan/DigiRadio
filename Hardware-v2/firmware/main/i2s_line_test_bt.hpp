@@ -24,6 +24,15 @@ namespace i2s_line_test {
 void lineBtAndToslink(std::vector<LineVerdict>& out);
 
 /**
+ * Line 5 with a real phone, the ADAU1452 already running: the BT1058 as a
+ * visible receiver with its I2S output on for `seconds`; whoever connects a
+ * phone and plays music makes the BT meters (IN1) move. Levels every
+ * second, kept as max and a line every 10 s. Settings put back at the end,
+ * the phone's pairing removed from the BT1058.
+ */
+void phoneToDsp(std::vector<LineVerdict>& out, int seconds);
+
+/**
  * Bluetooth devices nearby, without connecting or pairing: ESP32 Classic
  * inquiry (about 13 s, no analog side needed), and with viaBt1058 also the
  * BT1058's own AT+SCAN (needs the analog side already on).

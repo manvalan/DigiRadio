@@ -1255,6 +1255,8 @@ esp_err_t handleMemU7Result(httpd_req_t* req) { return handleText(req, gU7Log); 
 std::string gI2sLog = "not run";
 std::atomic<bool> gI2sRan{false};
 i2s_line_test::RunOptions gI2sOptions;
+constexpr int kPhoneMinS = 30;
+constexpr int kPhoneMaxS = 600;
 
 void i2sTask(void* /*arg*/)
 {
@@ -1268,7 +1270,8 @@ void i2sTask(void* /*arg*/)
 }
 
 /**
- * GET /api/i2s/run[?forza_esp_i2s=1][&scansione=radio,esp,dsp|1] — every digital audio line, by itself, in one analog
+ * GET /api/i2s/run[?forza_esp_i2s=1][&scansione=radio,esp,dsp|1] — every
+ * line; GET /api/i2s/run?telefono=180 — only line 5 with a real phone. Every digital audio line, by itself, in one analog
  * cycle that also ends in 3V3_AUDIO off. Once per boot, and only on a boot
  * where the analog side was never switched on. Writes nothing to U3, U7,
  * U14 or the firmware slots. GET /api/i2s/result returns the report.
@@ -1302,7 +1305,13 @@ esp_err_t handleI2sRun(httpd_req_t* req)
     auto wants = [&](const char* name) {
         return hasSweep && (std::strcmp(sweep, "1") == 0 || std::strstr(sweep, name) != nullptr);
     };
-    gI2sOptions = {flag("forza_esp_i2s"), wants("radio"), wants("esp"), wants("dsp")};
+    // telefono=N: line 5 with a real phone for N seconds (30-600), alone.
+    char phone[8] = {};
+    int phoneS = 0;
+    if (hasQuery && httpd_query_key_value(query, "telefono", phone, sizeof(phone)) == ESP_OK) {
+        phoneS = std::clamp(std::atoi(phone), kPhoneMinS, kPhoneMaxS);
+    }
+    gI2sOptions = {flag("forza_esp_i2s"), wants("radio"), wants("esp"), wants("dsp"), phoneS};
     gI2sRan = true;
     gI2sRunning = true;
     gLongBusy = true;

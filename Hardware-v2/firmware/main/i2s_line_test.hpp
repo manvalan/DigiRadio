@@ -34,6 +34,9 @@ struct RunOptions {
     bool sweepEsp = false;
     /** DSP test tone at each frequency, captured from OUT1: */
     bool sweepDsp = false;
+    /** Above 0: phone test only (line 5 with a real phone) for this many
+     *  seconds, in place of the six lines. */
+    int phoneSeconds = 0;
 };
 
 /** One line of the report: name, outcome and the numbers measured. */
