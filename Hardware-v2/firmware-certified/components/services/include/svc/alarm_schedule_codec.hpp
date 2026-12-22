@@ -17,7 +17,7 @@ namespace svc {
 enum class AlarmBlobError : std::uint8_t { UnknownVersion, Corrupt };
 
 /// Turns the alarms into the bytes that are stored.
-// uses-cert: stamp GOLD 3EDD-A5F8-C0BA-A852
+// uses-cert: stamp GOLD 8707-E6F8-AC59-DC52
 class AlarmScheduleCodec {
 public:
     /// The bytes of the alarms.

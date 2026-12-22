@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2861-E2A1-DFD5-09C7
+// uses-cert: stamp-file GOLD F259-07E9-44D5-9B9C
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -39,6 +39,7 @@
 #include "boot_shell/board_health_source.hpp"
 #include "boot_shell/clock_adapter.hpp"
 #include "boot_shell/confirm_task.hpp"
+#include "boot_shell/deferred_restart.hpp"
 #include "boot_shell/delay_adapter.hpp"
 #include "boot_shell/esp_wifi_roaming.hpp"
 #include "boot_shell/health_bridge.hpp"
@@ -81,7 +82,7 @@ struct Foundations;
 
 /// ESP-IDF seams of the storage: OTA partitions, NVS, reset cause, restart,
 /// running app.
-// uses-cert: stamp GOLD 7370-DADA-D5C4-792C
+// uses-cert: stamp GOLD 0858-628B-F021-105D
 struct StorageSeams {
     /// OTA partition calls.
     boot_shell::IdfOtaApi ota;
@@ -91,8 +92,12 @@ struct StorageSeams {
     boot_shell::IdfResetApi reset;
     /// Description of the running app.
     boot_shell::IdfAppApi app;
-    /// Restart of the chip.
-    boot_shell::IdfRestartApi restart;
+    /// Blocking restart of the chip.
+    boot_shell::IdfRestartApi chipRestart;
+    /// Task creation of the restart task.
+    boot_shell::IdfTaskApi restartTasks;
+    /// Restart that lets the reply leave first.
+    boot_shell::DeferredRestart restart{restartTasks, chipRestart};
 };
 
 /// ESP-IDF seams of the radio and of the pins: GPIO, Wi-Fi, HTTP server.

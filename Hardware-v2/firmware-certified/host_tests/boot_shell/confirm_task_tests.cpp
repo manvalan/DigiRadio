@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 92FB-3F14-FB5A-DC0E
+// uses-cert: stamp-file GOLD 3873-6D86-E2DB-AE9D
 /// @file
 /// Host tests of the confirm task: it starts one task, beats, checks and asks
 /// the application at each period, and never confirms before the window.
@@ -43,7 +43,7 @@ constexpr std::size_t kPeriodsBeforeWindow =
     boot::kConfirmPoll.value();
 
 /// A supervised task that is not the confirm task, for the stuck case.
-constexpr auto kOtherTask = static_cast<boot::TaskId>(2);
+constexpr auto kOtherTask = boot::TaskId::Wifi;
 
 /// Delay that moves the clock like the fake timeline, and lets the Wi-Fi
 /// station join once the clock has reached the join time.
