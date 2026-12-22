@@ -33,5 +33,7 @@ idf_component_register(
          "src/running_application.cpp"
          "src/post_boot_plan.cpp" "src/post_boot_configurator.cpp"
          "src/utf8_char.cpp" "src/dab_text.cpp"
+         "src/service_data.cpp"
+         "src/service_data_reader.cpp"
     INCLUDE_DIRS "include"
     REQUIRES platform_core core)
