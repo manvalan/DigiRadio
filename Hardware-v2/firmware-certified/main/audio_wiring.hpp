@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DC86-CD43-5234-9EE7
+// uses-cert: stamp-file GOLD 866F-87BA-39BF-4D41
 /// @file
 /// The audio side of the board: the single owner of SPI2, shared by the
 /// tuner and the DSP, and the DSP with its own supervised task.
@@ -44,6 +44,7 @@
 #include "radio_shell/idf_rtos_tick_api.hpp"
 
 #include "boot_shell/periodic_task.hpp"
+#include "bt_wiring.hpp"
 #include "platform_side.hpp"
 
 namespace firmware {
@@ -224,7 +225,7 @@ struct DspSide {
 };
 
 /// SPI2 and the DSP.
-// uses-cert: stamp GOLD 5B1D-0E70-453A-A377
+// uses-cert: stamp GOLD 857B-EEB8-6000-429D
 struct AudioSide {
     /// Builds the shared host and the DSP; starts nothing.
     AudioSide(PlatformSide& side, const analog_views::AnalogGateView& analog,
@@ -234,13 +235,16 @@ struct AudioSide {
     AudioSpi spi;
     /// The DSP.
     DspSide dsp;
+    /// The Bluetooth output.
+    BtSide bt;
 };
 
 /// Builds the service and the task of the DSP and starts the task. A program
 /// that did not parse leaves the DSP off; the start goes on.
 void startDsp(Board& board);
 
-/// Starts the radio, then the DSP: the two chips of SPI2.
+/// Starts the radio and the DSP, the two chips of SPI2, then the Bluetooth
+/// output.
 void startAudio(Board& board);
 
 }  // namespace firmware
