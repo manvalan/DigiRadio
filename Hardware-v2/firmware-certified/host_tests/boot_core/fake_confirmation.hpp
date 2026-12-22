@@ -1,18 +1,23 @@
-// uses-cert: stamp-file GOLD 792A-751F-D46C-5E3A
+// uses-cert: stamp-file GOLD 6BD7-2417-21C2-0858
 /// @file
 /// Fakes of what the confirmation waits for and of the guard, shared by the
 /// host tests of the confirm cycle and of the start order.
 #pragma once
 
+#include <array>
 #include <expected>
+#include <vector>
 
 #include "boot/analog_view.hpp"
 #include "boot/boot_loop_guard.hpp"
 #include "boot/confirm_consent.hpp"
 #include "boot/confirm_cycle.hpp"
 #include "boot/confirm_progress.hpp"
+#include "boot/image_approval.hpp"
+#include "boot/site_consent_hook.hpp"
 #include "fake_boot_state_query.hpp"
 #include "fakes.hpp"
+#include "test_constants.hpp"
 
 namespace fakes {
 
@@ -97,15 +102,77 @@ private:
     std::size_t writes_ = 0;
 };
 
+/// Digest of the image the fake board runs.
+// uses-cert: stamp GOLD A029-E28E-1165-C3AB
+[[nodiscard]] inline core::Sha256Digest runningImage()
+{
+    std::array<std::uint8_t, core::Sha256Tag::kLength> raw{};
+    raw.fill(boot_test::kRunningImageByte);
+    return core::Sha256Digest{raw};
+}
+
+/// Approval source that answers what the test sets, and counts the reads.
+// uses-cert: stamp GOLD 8EC7-B4F5-DED3-EEDB
+class FakeImageApproval final : public boot::IImageApproval {
+public:
+    /// Makes every later read answer Approved.
+    // uses-cert: stamp GOLD B4C5-793A-1967-FCBA
+    void approve() noexcept { verdict_ = boot::ApprovalVerdict::Approved; }
+
+    /// Reads made so far.
+    // uses-cert: stamp GOLD DFA9-AD58-AF00-42DB
+    [[nodiscard]] std::size_t reads() const noexcept
+    {
+        return asked_.size();
+    }
+
+    /// Whether the last read asked about the running image.
+    // uses-cert: stamp GOLD AC94-72D6-5C5F-DC04
+    [[nodiscard]] bool askedTheRunningImage() const noexcept
+    {
+        return !asked_.empty() && asked_.back() == runningImage();
+    }
+
+    /// The verdict last set, noting the read.
+    // uses-cert: stamp GOLD 1665-BE7A-BEF2-EFF2
+    [[nodiscard]] boot::ApprovalVerdict approvalOf(
+        const core::Sha256Digest& image) const override
+    {
+        asked_.push_back(image);
+        return verdict_;
+    }
+
+private:
+    boot::ApprovalVerdict verdict_ = boot::ApprovalVerdict::Withheld;
+    mutable std::vector<core::Sha256Digest> asked_;
+};
+
+/// The site of one board: its fake approval and the real hook over it.
+// uses-cert: stamp GOLD D0E4-3D26-ACF9-1306
+struct FakeSite {
+    /// Hook over the consent and the progress of the board.
+    // uses-cert: stamp GOLD AEBB-9BED-3E77-76EA
+    FakeSite(boot::IConfirmConsent& consent, boot::ConfirmProgress& progress)
+        : hook(boot::SiteConsentParts{approval, consent, progress},
+               runningImage())
+    {
+    }
+
+    /// Fake approval source.
+    FakeImageApproval approval;
+    /// Real hook over it.
+    boot::SiteConsentHook hook;
+};
+
 /// The analog view, the window and the consent of one board.
-// uses-cert: stamp GOLD 3B67-15E9-F987-238A
+// uses-cert: stamp GOLD 4103-D603-B677-34D3
 struct FakeConfirmation {
     /// Conditions as the confirm cycle takes them.
-    // uses-cert: stamp GOLD 3523-D451-5F33-6019
+    // uses-cert: stamp GOLD 17C2-CA51-AEFC-E9ED
     [[nodiscard]] boot::ConfirmConditions conditions() noexcept
     {
         return boot::ConfirmConditions{analog, window, consent, progress,
-                                       stability};
+                                       stability, site.hook};
     }
 
     /// Powers the domain on at the instant and gives the consent.
@@ -129,6 +196,8 @@ struct FakeConfirmation {
     boot::ConfirmProgress progress{image};
     /// Stable boot write, not tried until something records it.
     boot::StabilityRecord stability;
+    /// Site, which approves nothing until told to.
+    FakeSite site{consent, progress};
 };
 
 /// Reset history in memory and the real guard over it.

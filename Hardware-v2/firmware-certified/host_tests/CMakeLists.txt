@@ -136,6 +136,8 @@ add_library(boot_core
   ../components/boot_core/src/ram_confirm_consent.cpp
   ../components/boot_core/src/confirm_progress.cpp
   ../components/boot_core/src/confirm_section.cpp
+  ../components/boot_core/src/image_approval.cpp
+  ../components/boot_core/src/site_consent_hook.cpp
   ../components/boot_core/src/stability_record.cpp
   ../components/boot_core/src/application.cpp
   ../components/boot_core/src/credential_presence.cpp
@@ -3338,3 +3340,7 @@ foreach(page_test sha256 version manifest image_check flow delivery page)
 endforeach()
 add_test(NAME setup_page_tests COMMAND ${NODE_EXECUTABLE}
   --test ${CMAKE_CURRENT_SOURCE_DIR}/js/setup_page.test.js)
+add_executable(site_consent_hook_tests boot_core/site_consent_hook_tests.cpp)
+target_link_libraries(site_consent_hook_tests
+  PRIVATE boot_core GTest::gtest_main Threads::Threads)
+add_test(NAME site_consent_hook_tests COMMAND site_consent_hook_tests)
