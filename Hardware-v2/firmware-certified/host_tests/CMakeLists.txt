@@ -815,6 +815,7 @@ add_test(NAME bt_at_line_tests COMMAND bt_at_line_tests)
 
 add_library(radio_core
   ../components/radio_core/src/si_command.cpp
+  ../components/radio_core/src/xtal_record.cpp
   ../components/radio_core/src/si_reply.cpp
   ../components/radio_core/src/dab_channel.cpp
   ../components/radio_core/src/command_bytes.cpp
@@ -1716,3 +1717,8 @@ foreach(radio_piece rails_radio_analog epoch_spi_device radio_stack)
     boot_shell_fakes GTest::gtest_main Threads::Threads)
   add_test(NAME ${radio_piece}_tests COMMAND ${radio_piece}_tests)
 endforeach()
+
+# ---- crystal calibration (chapter 6.8) ----
+add_executable(xtal_record_tests radio_core/xtal_record_tests.cpp)
+target_link_libraries(xtal_record_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME xtal_record_tests COMMAND xtal_record_tests)
