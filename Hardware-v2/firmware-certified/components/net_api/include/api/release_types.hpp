@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1D67-87FA-6FA2-D381
+// uses-cert: stamp-file GOLD F70A-F5C2-21E1-1486
 /// @file
 /// The checked values that describe a release: each one can only be built
 /// from text or bytes that pass its rules.
@@ -16,7 +16,8 @@
 
 namespace api {
 
-/// The SHA-256 of a whole image file.
+/// A SHA-256 that identifies an image: of the whole file, or the one
+/// appended to it.
 // uses-cert: stamp GOLD 438F-972C-5D99-ED8E
 class ImageDigest {
 public:

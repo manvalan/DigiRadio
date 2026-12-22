@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 351A-0DA5-D1C8-9600
+// uses-cert: stamp-file GOLD F5D9-BC2F-C585-C025
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -239,6 +239,7 @@ constexpr std::string_view kSchema = "schema";
 constexpr std::string_view kBoard = "board";
 constexpr std::string_view kProject = "project";
 constexpr std::string_view kSha256 = "sha256";
+constexpr std::string_view kElfSha256 = "elf_sha256";
 constexpr std::string_view kSize = "size";
 constexpr std::string_view kUrl = "url";
 constexpr std::string_view kNotes = "notes";

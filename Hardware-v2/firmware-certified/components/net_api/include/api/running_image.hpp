@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AC32-7F65-A985-47FC
+// uses-cert: stamp-file GOLD 2C7B-1D68-6803-3CAB
 /// @file
 /// Port to the description of the image that runs.
 #pragma once
@@ -18,7 +18,7 @@ enum class BootSlot : std::uint8_t { Ota0, Ota1 };
 enum class TrialState : std::uint8_t { Trial, Confirmed };
 
 /// The running image, as the chip describes it.
-// uses-cert: stamp GOLD 7BC9-78AB-80B9-250D
+// uses-cert: stamp GOLD A295-DDDB-BFF7-13BE
 struct RunningImageView {
     /// Board the firmware is built for.
     BoardModel board;
@@ -26,12 +26,15 @@ struct RunningImageView {
     ProjectName project;
     /// Its version.
     ImageVersion version;
-    /// SHA-256 of its whole image file.
+    /// The digest appended to its image, the one an approval names.
     ImageDigest sha256;
     /// Slot it runs from.
     BootSlot slot;
     /// Whether it is on trial.
     TrialState trial;
+    /// The ELF digest of its descriptor. Information only, never the
+    /// ground of a consent: another image may carry the same value.
+    core::Sha256Digest elfSha256;
 };
 
 /// The running image. A read changes nothing.

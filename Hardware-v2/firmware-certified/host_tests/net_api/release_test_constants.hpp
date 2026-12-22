@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 63E4-F22B-5A3A-A664
+// uses-cert: stamp-file GOLD 86C4-E98D-476F-F435
 /// @file
 /// Values of the release tests.
 #pragma once
@@ -8,6 +8,8 @@
 #include <cstdint>
 #include <string_view>
 
+#include "core/ids.hpp"
+
 namespace api_test {
 
 /// Digest of 64 lowercase hexadecimal digits, and its first and last byte.
@@ -15,6 +17,10 @@ constexpr std::string_view kDigestHex =
     "00112233445566778899aabbccddeeff102132435465768798a9babbdcddfeff";
 constexpr std::uint8_t kDigestSecondByte = 0x11;
 constexpr std::uint8_t kDigestLastByte = 0xFF;
+
+/// The ELF digest the fake image reports, unlike the appended one.
+constexpr std::array<std::uint8_t, core::Sha256Tag::kLength> kElfBytes{1, 2,
+                                                                     3};
 
 /// Another digest.
 constexpr std::string_view kOtherDigestHex =

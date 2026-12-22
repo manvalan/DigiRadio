@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 43B0-26B3-597F-7872
+// uses-cert: stamp-file GOLD 3BDB-5628-0D1D-E858
 /// @file
 /// Reads the running image through its seams.
 
@@ -60,7 +60,7 @@ std::optional<api::TrialState> trialOf(const EspResult<EspCode>& state)
 }  // namespace
 
 std::expected<api::RunningImageView, api::PortFailure>
-// uses-cert: stamp GOLD 4D7F-FA41-A3A2-D7C6
+// uses-cert: stamp GOLD 318A-EED4-B21F-81C3
 IdfRunningImage::current() const
 {
     const auto names = checked(sources_.release.runningNames());
@@ -75,15 +75,16 @@ IdfRunningImage::current() const
                                  names->version,
                                  *sha256,
                                  *slot,
-                                 *trial};
+                                 *trial,
+                                 sources_.release.runningElfSha256()};
 }
 
-// uses-cert: stamp GOLD D5BD-6A90-D533-A96B
+// uses-cert: stamp GOLD 13AF-9B26-152D-3C65
 std::optional<api::ImageDigest> IdfRunningImage::digest() const
 {
     const std::scoped_lock lock(mutex_);
     if (!digest_) {
-        const auto read = sources_.release.runningImageSha256();
+        const auto read = sources_.appended.appendedDigest();
         if (read) {
             digest_.emplace(*read);
         }

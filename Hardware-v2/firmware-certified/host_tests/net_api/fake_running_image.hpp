@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E567-9B3D-C9FE-0110
+// uses-cert: stamp-file GOLD 115D-5CE2-DEC5-C844
 /// @file
 /// The running image and the station address the version tests answer with.
 #pragma once
@@ -17,7 +17,7 @@
 namespace api_test {
 
 /// A production image in ota_0, confirmed.
-// uses-cert: stamp GOLD 03F3-0EA8-7BFE-E804
+// uses-cert: stamp GOLD A912-D31A-C16A-81C4
 inline api::RunningImageView productionImage()
 {
     return {api::BoardModel::DigiRadioV2,
@@ -25,7 +25,8 @@ inline api::RunningImageView productionImage()
             *api::ImageVersion::make("1.2.0"),
             *api::ImageDigest::fromHex(kDigestHex),
             api::BootSlot::Ota0,
-            api::TrialState::Confirmed};
+            api::TrialState::Confirmed,
+            core::Sha256Digest{kElfBytes}};
 }
 
 /// Answers what the test chose.

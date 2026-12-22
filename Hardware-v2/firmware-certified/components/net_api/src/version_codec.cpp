@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 886D-7CAF-5BE0-DA2B
+// uses-cert: stamp-file GOLD F56E-9877-C4B9-2D91
 /// @file
 /// Writes the version answer.
 
@@ -39,13 +39,14 @@ std::string dottedText(const core::Ipv4Address& address)
 }
 
 /// The members that name the image.
-// uses-cert: stamp GOLD 6B41-D32F-E7F0-08E9
+// uses-cert: stamp GOLD B040-E2A9-1974-5FFB
 void addImage(JsonBuilder& body, const RunningImageView& image)
 {
     body.addText(keys::kBoard, boardName(image.board));
     body.addText(keys::kProject, image.project.text());
     body.addText(keys::kVersion, image.version.text());
     body.addText(keys::kSha256, image.sha256.hex());
+    body.addText(keys::kElfSha256, ImageDigest{image.elfSha256}.hex());
     body.addText(keys::kSlot, kSlotWords[std::to_underlying(image.slot)]);
     body.addBool(keys::kTrial, {image.trial == TrialState::Trial});
 }

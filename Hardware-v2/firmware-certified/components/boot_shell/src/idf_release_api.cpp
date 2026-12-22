@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D30E-A8C2-7704-9270
+// uses-cert: stamp-file GOLD 9D9B-9BBA-EF6D-E609
 /// @file
 /// ESP-IDF forwarders of the release seam.
 
@@ -61,7 +61,7 @@ EspResult<core::Sha256Digest> digestOfBytes(esp_partition_t partition,
 
 }  // namespace
 
-// uses-cert: stamp GOLD B145-7AB2-0C2E-98BC
+// uses-cert: stamp GOLD 3E95-216E-3617-B2AA
 EspAppNames IdfReleaseApi::runningNames() const
 {
     const esp_app_desc_t* description = esp_app_get_description();
@@ -69,7 +69,14 @@ EspAppNames IdfReleaseApi::runningNames() const
             fieldText(description->version)};
 }
 
-// uses-cert: stamp GOLD CBD3-84B4-4370-D722
+// uses-cert: stamp GOLD 66AC-64F5-4BCE-86CA
+core::Sha256Digest IdfReleaseApi::runningElfSha256() const
+{
+    return core::Sha256Digest{
+        std::to_array(esp_app_get_description()->app_elf_sha256)};
+}
+
+// uses-cert: stamp GOLD CDE1-D6E2-EAFC-39A8
 EspResult<core::Sha256Digest> IdfReleaseApi::runningImageSha256() const
 {
     const esp_partition_t* running = esp_ota_get_running_partition();

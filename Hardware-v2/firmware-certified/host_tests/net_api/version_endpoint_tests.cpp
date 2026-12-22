@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 081C-10F5-9A3D-999E
+// uses-cert: stamp-file GOLD 8E98-C962-9BF1-36A7
 /// @file
 /// GET /api/system/version over fake ports.
 #include <gtest/gtest.h>
@@ -25,6 +25,11 @@ constexpr std::string_view kFeatureList =
 const std::string kNoTrial =
     R"("trial_audio_s":null,"trial_required_s":3600,"checks_pending":[],)";
 
+/// The member with the ELF digest, information only.
+const std::string kElf =
+    R"("elf_sha256":"0102030000000000000000000000000000000000)"
+    R"(000000000000000000000000",)";
+
 /// The member that names the safe access point.
 const std::string kSafeAp = R"("safe_ap":"DigiRadio-SAFE-0A9F",)";
 
@@ -46,14 +51,14 @@ struct Rig {
     }
 };
 
-// uses-cert: stamp GOLD D5B1-308F-2ABA-4800
+// uses-cert: stamp GOLD E6FB-ECCA-FDAF-3A6D
 std::string bodyWith(const std::string& middle,
                      const std::string& progress = kNoTrial,
                      std::string_view site = "not_checked")
 {
     return R"({"board":"digiradio-v2","project":"digiradio_certified",)"
            R"("version":"1.2.0","sha256":")" +
-           std::string(api_test::kDigestHex) + "\"," + middle + kSafeAp +
+           std::string(api_test::kDigestHex) + "\"," + kElf + middle + kSafeAp +
            progress + R"("site_approval":")" + std::string(site) + "\"," +
            std::string(kFeatureList);
 }

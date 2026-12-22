@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C5CB-DCB1-1CD6-23D7
+// uses-cert: stamp-file GOLD C459-E9A1-F9A0-CABB
 /// @file
 /// JSON of GET /api/system/version.
 #pragma once
@@ -31,9 +31,11 @@ struct VersionAnswer {
     SiteApprovalOutcome siteApproval;
 };
 
-/// {"board","project","version","sha256","slot","trial","ip","safe_ap",
-/// "trial_audio_s","trial_required_s","checks_pending","site_approval",
-/// "features"}; ip is null while the station has no address, trial_audio_s
+/// {"board","project","version","sha256","elf_sha256","slot","trial","ip",
+/// "safe_ap","trial_audio_s","trial_required_s","checks_pending",
+/// "site_approval","features"}; sha256 is the digest appended to the running
+/// image, elf_sha256 information only; ip is null while the station has no
+/// address, trial_audio_s
 /// once confirmed. site_approval is "not_checked", "approved", "not_listed",
 /// "unreachable" or "invalid".
 [[nodiscard]] std::string serializeVersion(
