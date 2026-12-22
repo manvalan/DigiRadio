@@ -30,6 +30,7 @@ idf_component_register(
         "src/endpoint_route.cpp"
         "src/upload_route.cpp"
         "src/exchange_body_reader.cpp"
+        "src/text_body.cpp"
         "src/http_answer.cpp"
         "src/http_status_line.cpp"
         "src/http_server.cpp"

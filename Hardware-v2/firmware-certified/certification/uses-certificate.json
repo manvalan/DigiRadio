@@ -22,7 +22,7 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 1693
+      "gold": 1695
     },
     "class": {
       "gold": 1693
@@ -25849,11 +25849,11 @@
       "language": "cpp",
       "lines": [
         2,
-        57
+        54
       ],
-      "sha256": "e4c54570883103f9c5e15c8525f57596953235fab1d4dc66ea2e200ac70206b3",
+      "sha256": "33044c84b45ecdea967a5c418429c48d017c7e233ab7782b4c96c2965f58597e",
       "metrics": {
-        "length_lines": 55,
+        "length_lines": 52,
         "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -25864,7 +25864,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "0D27-83CE-8B63-CD81",
+      "stamp": "A1ED-DAED-B326-381C",
       "children": [
         {
           "kind": "class",
@@ -25872,24 +25872,24 @@
           "path": "components/boot_shell/include/boot_shell/endpoint_route.hpp",
           "language": "cpp",
           "lines": [
-            27,
-            55
+            26,
+            52
           ],
-          "sha256": "51e3281e48bdc65128c9d75c8bb03fa8933a1d47eb0281901c301e50dc855771",
+          "sha256": "78eff9b8b150bf6ed7acbc2dc56749366a21c1e45515eef4cc23a449625eaf26",
           "metrics": {
             "field_count": 6,
-            "method_count": 5,
-            "length_lines": 29,
+            "method_count": 4,
+            "length_lines": 27,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
-            "weighted_complexity": 10
+            "weighted_complexity": 6
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "9251-0B05-8A50-8184",
+          "stamp": "0FF0-AD38-EBCD-533A",
           "children": []
         }
       ]
@@ -29113,6 +29113,31 @@
     },
     {
       "kind": "module",
+      "name": "components/boot_shell/include/boot_shell/text_body.hpp",
+      "path": "components/boot_shell/include/boot_shell/text_body.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        24
+      ],
+      "sha256": "9c04bfca797fe3abc172da1a01ad7c9325cebb8666ac637a87b8aed228de5256",
+      "metrics": {
+        "length_lines": 23,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "6FA6-98C1-65AF-B9CF",
+      "children": []
+    },
+    {
+      "kind": "module",
       "name": "components/boot_shell/include/boot_shell/upload_route.hpp",
       "path": "components/boot_shell/include/boot_shell/upload_route.hpp",
       "language": "cpp",
@@ -30262,11 +30287,11 @@
       "language": "cpp",
       "lines": [
         2,
-        79
+        55
       ],
-      "sha256": "e4ef5c3f8485e93f680b259951197f7084886c6aaef6c155391152bf8fe7b5d0",
+      "sha256": "9169d9c17a83dd0bfe1832ab44315ed7a115f2361740ebfb867f6130855e96ed",
       "metrics": {
-        "length_lines": 73,
+        "length_lines": 50,
         "max_line_width": 79,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -30277,7 +30302,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "A909-F590-F068-5369",
+      "stamp": "1A12-9B86-3D7C-30D2",
       "children": [
         {
           "kind": "class",
@@ -30285,18 +30310,18 @@
           "path": "components/boot_shell/src/endpoint_route.cpp",
           "language": "cpp",
           "lines": [
-            25,
-            77
+            22,
+            53
           ],
-          "sha256": "fca90f7dc07da41df8ff58a6513c46b2012c66268252f9c52c83f13a34c51abd",
+          "sha256": "5c0bfe4500e71877e4db8c5d6f3504423bdaaee9e78738b59d5c9c5aead01c32",
           "metrics": {
-            "length_lines": 49
+            "length_lines": 29
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "6F3B-B9BD-2A3B-D4C3",
+          "stamp": "8B85-0EE8-9A6F-E99F",
           "children": [
             {
               "kind": "function",
@@ -30304,10 +30329,10 @@
               "path": "components/boot_shell/src/endpoint_route.cpp",
               "language": "cpp",
               "lines": [
-                25,
-                31
+                22,
+                28
               ],
-              "sha256": "e6d1c2b6a553ec404758e94c9e2cc462d53194df6dd1cd1559e137685a09e9a0",
+              "sha256": "6202dddfe243a129d15deab14d0662433b8c64fb0478d8215081282e4fff655c",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 4,
@@ -30335,14 +30360,14 @@
                   "value": 4,
                   "threshold": 3,
                   "operator": "<=",
-                  "line": 25,
+                  "line": 22,
                   "suppressed": false
                 }
               ],
               "score": 98,
               "level": "gold",
               "certified": true,
-              "stamp": "CFE8-48EA-50AD-C0B5",
+              "stamp": "5C0B-36DF-A2E3-A69E",
               "children": []
             },
             {
@@ -30351,10 +30376,10 @@
               "path": "components/boot_shell/src/endpoint_route.cpp",
               "language": "cpp",
               "lines": [
-                34,
-                39
+                31,
+                36
               ],
-              "sha256": "11790efbd7a6bfc464afff6164997211a635340f1bfc102bce38d67dbd74fda8",
+              "sha256": "059a0b103e706a09f71a01cbcaa31ca1b5b65ff6bb02b3fff0b55e996fb84877",
               "metrics": {
                 "cyclomatic_complexity": 2,
                 "parameter_count": 1,
@@ -30377,7 +30402,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "1FA6-48EC-2D42-6440",
+              "stamp": "381F-DDCB-D4D3-0C18",
               "children": []
             },
             {
@@ -30386,10 +30411,10 @@
               "path": "components/boot_shell/src/endpoint_route.cpp",
               "language": "cpp",
               "lines": [
-                42,
-                50
+                39,
+                47
               ],
-              "sha256": "753f63c64c7c8c3322326b6d03b738154356d0270a7cabad822e438a5fe662c3",
+              "sha256": "41459f52cfb46d4dbb59531498eab0d8c13502ac824cc85c50d27fdfc698f58f",
               "metrics": {
                 "cyclomatic_complexity": 2,
                 "parameter_count": 1,
@@ -30401,7 +30426,7 @@
                 "max_nesting": 1,
                 "return_count": 2,
                 "boolean_parameters": 0,
-                "activated_objects": 5,
+                "activated_objects": 7,
                 "global_statements": 0,
                 "mixes_command_and_query": false,
                 "has_docstring": false,
@@ -30412,42 +30437,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "4261-7225-0395-438E",
-              "children": []
-            },
-            {
-              "kind": "function",
-              "name": "boot_shell::EndpointRoute::readBody",
-              "path": "components/boot_shell/src/endpoint_route.cpp",
-              "language": "cpp",
-              "lines": [
-                53,
-                71
-              ],
-              "sha256": "343f4d1d6bba8deae32358318b66f97e5bd97fa46d651a5ab6228cc77b3f358b",
-              "metrics": {
-                "cyclomatic_complexity": 4,
-                "parameter_count": 1,
-                "length_lines": 19,
-                "max_line_width": 71,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 2,
-                "return_count": 3,
-                "boolean_parameters": 0,
-                "activated_objects": 5,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": false,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "51BC-7E96-7860-AB56",
+              "stamp": "E7C8-A9D4-B259-E39E",
               "children": []
             },
             {
@@ -30456,10 +30446,10 @@
               "path": "components/boot_shell/src/endpoint_route.cpp",
               "language": "cpp",
               "lines": [
-                74,
-                77
+                50,
+                53
               ],
-              "sha256": "b74296ae54e2251b37e3ad737d9991c9e81c8b179c8c7ebf6aa7960a6a53c532",
+              "sha256": "bc20fe72bb5582fb48fdf7d7d81659c2988073369f55aec4df7a0567137494cc",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 0,
@@ -30482,7 +30472,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "6AD9-067D-4A4F-F4CF",
+              "stamp": "6D86-DDCF-263C-9383",
               "children": []
             }
           ]
@@ -38031,6 +38021,67 @@
               "children": []
             }
           ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/boot_shell/src/text_body.cpp",
+      "path": "components/boot_shell/src/text_body.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        37
+      ],
+      "sha256": "02e11c287f76449ba973b426f5bb6554853ba2b8dc1f1155b3602fb1f19fe761",
+      "metrics": {
+        "length_lines": 35,
+        "max_line_width": 70,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "2A79-F75F-9944-23F2",
+      "children": [
+        {
+          "kind": "function",
+          "name": "boot_shell::readTextBody",
+          "path": "components/boot_shell/src/text_body.cpp",
+          "language": "cpp",
+          "lines": [
+            16,
+            35
+          ],
+          "sha256": "0b7f3f66f98201deee32d8e82422b11d0e90f2374a116b9c78e22626589c898f",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 3,
+            "length_lines": 20,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 2,
+            "return_count": 3,
+            "boolean_parameters": 0,
+            "activated_objects": 6,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "FEA5-CAC6-D6A3-D326",
+          "children": []
         }
       ]
     },
@@ -331108,5 +331159,5 @@
       ]
     }
   ],
-  "certificate_id": "0F56-6153-8A6B-4BDE"
+  "certificate_id": "37C3-3806-DDE3-7316"
 }
