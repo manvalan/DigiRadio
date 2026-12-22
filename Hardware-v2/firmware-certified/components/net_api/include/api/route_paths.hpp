@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A0E1-4A93-FD0F-AAD9
+// uses-cert: stamp-file GOLD 79B5-B0E0-CB9D-7A8C
 /// @file
 /// Paths of the application API and the sizes of its route tables.
 #pragma once
@@ -76,6 +76,9 @@ constexpr char kBatteryYesPath[] = "/api/battery/fitted/yes";
 /// Declares that no battery is fitted.
 constexpr char kBatteryNoPath[] = "/api/battery/fitted/no";
 
+/// Sleep timer, read and driven.
+constexpr char kSystemSleepPath[] = "/api/system/sleep";
+
 /// Rows of the tuner routes.
 constexpr std::size_t kTunerRouteCount = 5;
 
@@ -94,13 +97,17 @@ constexpr std::size_t kAnalogRouteCount = 4;
 /// Rows of the Wi-Fi and system routes answered on the server task.
 constexpr std::size_t kSystemRouteCount = 7;
 
+/// Rows of the timer and clock routes.
+constexpr std::size_t kTimerRouteCount = 2;
+
 /// Rows of the routes completed by the long worker.
 constexpr std::size_t kLongRouteCount = 1;
 
 /// Rows answered on the server task.
 constexpr std::size_t kEndpointRouteCount =
     kTunerRouteCount + kAudioRouteCount + kStationRouteCount +
-    kDiagRouteCount + kAnalogRouteCount + kSystemRouteCount;
+    kDiagRouteCount + kAnalogRouteCount + kSystemRouteCount +
+    kTimerRouteCount;
 
 /// Rows of all the route tables. The HTTP server keeps one slot for each.
 constexpr std::size_t kApiRouteCount = kEndpointRouteCount + kLongRouteCount;

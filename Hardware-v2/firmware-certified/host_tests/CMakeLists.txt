@@ -1293,7 +1293,9 @@ add_library(net_api
   ../components/net_api/src/system_codec.cpp
   ../components/net_api/src/power_endpoint.cpp
   ../components/net_api/src/platform_answers.cpp
-  ../components/net_api/src/battery_endpoint.cpp)
+  ../components/net_api/src/battery_endpoint.cpp
+  ../components/net_api/src/timer_codec.cpp
+  ../components/net_api/src/sleep_endpoint.cpp)
 target_include_directories(net_api PUBLIC ../components/net_api/include)
 target_link_libraries(net_api PUBLIC commands core boot_core svc_stations power_core)
 
@@ -1518,6 +1520,10 @@ target_include_directories(battery_endpoint_tests PRIVATE power_core)
 target_link_libraries(battery_endpoint_tests PRIVATE net_api
   GTest::gtest_main)
 add_test(NAME battery_endpoint_tests COMMAND battery_endpoint_tests)
+
+add_executable(sleep_endpoint_tests net_api/sleep_endpoint_tests.cpp)
+target_link_libraries(sleep_endpoint_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME sleep_endpoint_tests COMMAND sleep_endpoint_tests)
 
 add_executable(route_table_tests net_api/route_table_tests.cpp)
 target_link_libraries(route_table_tests PRIVATE net_api GTest::gtest_main)

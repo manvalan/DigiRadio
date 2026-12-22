@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3D62-ECB1-1976-E682
+// uses-cert: stamp-file GOLD 7E0B-531B-EE6C-2087
 /// @file
 /// Values used only by the net_api host tests.
 #pragma once
@@ -112,5 +112,12 @@ constexpr std::uint8_t kWifiChannel = 6;
 
 /// Time the Wi-Fi changes leave before the restart, of the contract.
 constexpr core::Delay<core::s> kRestartDelay{3};
+
+/// Time a fading sleep still has.
+constexpr core::Delay<core::s> kSecondsLeft{25};
+
+/// Length of a sleep asked, and the longest one of the contract.
+constexpr int kSleepMinutes = 30;
+constexpr int kLongestSleepMinutes = 720;
 
 }  // namespace api_test

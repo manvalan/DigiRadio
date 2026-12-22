@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C45D-39A9-5A7A-98D9
+// uses-cert: stamp-file GOLD F043-2F3B-0649-57B3
 /// @file
 /// Every real endpoint of net_api over its fake port, as the ApiServer tests
 /// compose them.
@@ -10,6 +10,7 @@
 #include "api/diag_endpoint.hpp"
 #include "api/legacy_recovery_answer.hpp"
 #include "api/power_endpoint.hpp"
+#include "api/sleep_endpoint.hpp"
 #include "api/station_endpoints.hpp"
 #include "api/station_reset_endpoint.hpp"
 #include "api/station_tune_endpoint.hpp"
@@ -24,6 +25,7 @@
 #include "fake_esp_http_api.hpp"
 #include "fake_last_station.hpp"
 #include "fake_long_parts.hpp"
+#include "fake_sleep_control.hpp"
 #include "fake_standby_control.hpp"
 #include "fake_station_reset.hpp"
 #include "fake_station_store.hpp"
@@ -175,18 +177,29 @@ struct BatterySide {
     api::BatteryFittedEndpoint no{ports_, power::BatteryFitted::No};
 };
 
+/// The real timer endpoints over fakes.
+// uses-cert: stamp GOLD 8167-5B09-B4C9-0DB9
+struct TimerSide {
+    // uses-cert: stamp GOLD 58FA-9D22-40AC-A810
+    explicit TimerSide(Ports& ports) : sleepTimer(sleep, ports.gate) {}
+
+    api_test::FakeSleepMailbox sleep;
+    api::SleepTimerEndpoint sleepTimer;
+};
+
 /// The sides of the extended routes.
-// uses-cert: stamp GOLD 815E-A097-CCD7-3CCA
+// uses-cert: stamp GOLD E66D-43DE-F8BD-4482
 struct ExtendedSide {
-    // uses-cert: stamp GOLD 9A61-7B16-07E1-4A52
+    // uses-cert: stamp GOLD FD3F-B12D-666E-CC1C
     explicit ExtendedSide(Ports& ports)
-        : wifi(ports), system(ports), battery(ports)
+        : wifi(ports), system(ports), battery(ports), timer(ports)
     {
     }
 
     WifiSide wifi;
     SystemSide system;
     BatterySide battery;
+    TimerSide timer;
 };
 
 /// The worker and the holding seam behind the long routes.
@@ -203,7 +216,7 @@ struct LongSide {
 };
 
 /// Every real endpoint over its fake port.
-// uses-cert: stamp GOLD AD28-53D9-48FF-7396
+// uses-cert: stamp GOLD 0678-677B-8C28-77F4
 struct RealEndpoints {
     Ports ports;
     TunerSide tuner{ports};
@@ -214,7 +227,7 @@ struct RealEndpoints {
     ExtendedSide extended{ports};
 
     /// The references the server takes.
-    // uses-cert: stamp GOLD 085E-65D7-125E-322D
+    // uses-cert: stamp GOLD 0D89-F9F9-80E7-1099
     net_shell::ApiEndpoints all()
     {
         return {{tuner.status, tuner.services, tuner.tune, tuner.play,
@@ -227,7 +240,8 @@ struct RealEndpoints {
                  analog.autoOff},
                 {extended.wifi.provision, extended.wifi.reset,
                  extended.system.safe, extended.system.power,
-                 extended.battery.yes, extended.battery.no}};
+                 extended.battery.yes, extended.battery.no},
+                {extended.timer.sleepTimer}};
     }
 };
 

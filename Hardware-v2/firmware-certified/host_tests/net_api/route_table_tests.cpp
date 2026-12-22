@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E0DF-156D-8578-3633
+// uses-cert: stamp-file GOLD 0D08-1912-6C97-45CE
 /// @file
 /// The checks of the route table, on tables that break them.
 #include <gtest/gtest.h>
@@ -154,6 +154,8 @@ constexpr std::array<Registration, api::kApiRouteCount> kRegistrationOrder{{
     {api::kSystemPowerPath, HttpMethod::Post},
     {api::kBatteryYesPath, HttpMethod::Post},
     {api::kBatteryNoPath, HttpMethod::Post},
+    {api::kSystemSleepPath, HttpMethod::Get},
+    {api::kSystemSleepPath, HttpMethod::Post},
     {api::kWifiScanPath, HttpMethod::Post}}};
 
 }  // namespace
@@ -168,7 +170,7 @@ TEST(RouteTable, TheRowsKeepTheOrderTheyAreRegisteredIn)
     }
 }
 
-// uses-cert: stamp GOLD 3B05-6C4A-650F-1B10
+// uses-cert: stamp GOLD 1B53-209B-45A8-D206
 TEST(RouteTable, TheGroupTablesAddUpToTheWholeTable)
 {
     const std::size_t sum = api::kTunerRoutes.size() +
@@ -177,6 +179,7 @@ TEST(RouteTable, TheGroupTablesAddUpToTheWholeTable)
                             api::kDiagRoutes.size() +
                             api::kAnalogRoutes.size() +
                             api::kSystemRoutes.size() +
+                            api::kTimerRoutes.size() +
                             api::kLongRoutes.size();
 
     EXPECT_EQ(sum, api::kApiRouteTable.size());

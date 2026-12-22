@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E01F-0BCD-5485-AA74
+// uses-cert: stamp-file GOLD 75DA-6E6A-F36B-A8D9
 /// @file
 /// Registers the application API on the HTTP server of the boot path.
 ///
@@ -89,8 +89,15 @@ struct SystemApiEndpoints {
     boot::IEndpoint& batteryNo;
 };
 
+/// The endpoints of the timers and the clock.
+// uses-cert: stamp GOLD 94EC-0867-369B-315E
+struct TimerApiEndpoints {
+    /// GET and POST the sleep timer.
+    boot::IEndpoint& sleep;
+};
+
 /// The endpoints of the application API, grouped by topic.
-// uses-cert: stamp GOLD BBC0-05F4-BC63-9FAC
+// uses-cert: stamp GOLD 22F6-AB35-282A-533A
 struct ApiEndpoints {
     /// The tuner.
     TunerApiEndpoints tuner;
@@ -104,6 +111,8 @@ struct ApiEndpoints {
     AnalogApiEndpoints analog;
     /// Wi-Fi and system.
     SystemApiEndpoints system;
+    /// Timers and clock.
+    TimerApiEndpoints timer;
 };
 
 /// What the long routes are built of; everything outlives the server.

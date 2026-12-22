@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E104-B07F-8241-2E02
+// uses-cert: stamp-file GOLD 1E6D-C515-82BE-A1DD
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -124,6 +124,11 @@ constexpr std::string_view kChannel = "channel";
 /// Member of the standby body.
 constexpr std::string_view kState = "state";
 
+/// Members of the sleep timer.
+constexpr std::string_view kMinutes = "minutes";
+constexpr std::string_view kActive = "active";
+constexpr std::string_view kSecondsLeft = "seconds_left";
+
 }  // namespace api::keys
 
 namespace api::tokens {
@@ -211,5 +216,9 @@ constexpr std::string_view kDspFailed = "dsp_failed";
 /// Values of "status" of the battery routes.
 constexpr std::string_view kYes = "yes";
 constexpr std::string_view kNo = "no";
+
+/// Reasons of a refused sleep timer body.
+constexpr std::string_view kEmptyBody = "empty_body";
+constexpr std::string_view kInvalidMinutes = "invalid_minutes";
 
 }  // namespace api::tokens
