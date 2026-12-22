@@ -652,6 +652,10 @@ add_library(dsp_core
   ../components/dsp_core/src/audio_snapshot.cpp
   ../components/dsp_core/src/cell_override.cpp
   ../components/dsp_core/src/cell_read.cpp
+  ../components/dsp_core/src/muted_maintenance.cpp
+  ../components/dsp_core/src/u14_gate.cpp
+  ../components/dsp_core/src/u14_writer_session.cpp
+  ../components/dsp_core/src/u14_service.cpp
   ../components/dsp_core/src/u14_classify.cpp
   ../components/dsp_core/src/u14_read_job.cpp
   ../components/dsp_core/src/cell_spi_link.cpp
@@ -690,7 +694,7 @@ add_library(dsp_core
   ../components/dsp_core/src/volume_readback.cpp
   ../components/dsp_core/src/zone_fit.cpp)
 target_include_directories(dsp_core PUBLIC ../components/dsp_core/include)
-target_link_libraries(dsp_core PUBLIC core platform_core)
+target_link_libraries(dsp_core PUBLIC core platform_core boot_core)
 
 add_executable(dsp_core_tests
   dsp_core/adau_boot_tests.cpp
@@ -703,6 +707,7 @@ add_executable(dsp_core_tests
   dsp_core/dsp_maintenance_tests.cpp
   dsp_core/dsp_task_tick_tests.cpp
   dsp_core/u14_read_tests.cpp
+  dsp_core/u14_service_tests.cpp
   dsp_core/cell_spi_link_tests.cpp
   dsp_core/eeprom_25aa1024_tests.cpp
   dsp_core/eq_design_tests.cpp

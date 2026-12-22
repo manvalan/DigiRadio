@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B47D-BBD9-E16F-299C
+// uses-cert: stamp-file GOLD DE71-CA5A-950A-CC11
 /// @file
 /// Expected values of the U14 host tests, kept here so that the test sources
 /// hold no number.
@@ -51,5 +51,8 @@ inline const std::vector<std::uint8_t> kFirstReadCommand{0x03, 0, 0, 0};
 
 /// A transaction that fails in the middle of the chunks.
 constexpr std::size_t kFailedTransaction = 40;
+
+/// Ticks of the concurrency test: enough for more than one read.
+constexpr std::size_t kConcurrentTicks = 1200;
 
 }  // namespace dsp::test

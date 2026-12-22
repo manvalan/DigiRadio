@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CDD3-E587-656C-B290
+// uses-cert: stamp-file GOLD A5FF-B77B-FBD8-E64F
 /// @file
 /// One period of the DSP task.
 
@@ -49,12 +49,25 @@ struct CommandRunner {
     }
 };
 
+/// What a command is told in a state that cannot serve it.
+// uses-cert: stamp GOLD C108-E784-A161-F332
+DspError refusalIn(DspState state)
+{
+    if (state == DspState::AnalogOff) {
+        return DspError::NotPowered;
+    }
+    const bool lent =
+        state == DspState::Maintenance || state == DspState::Booting;
+    return lent ? DspError::Busy : DspError::Unhealthy;
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD 651F-EAA7-4B7D-3AC1
+// uses-cert: stamp GOLD 655B-96EE-7CEE-EB00
 void DspTaskTick::tick()
 {
     ports_.service.step(ports_.clock.now());
+    ports_.job.step(ports_.clock.now());
     const DspState state = ports_.service.state();
     if (state != DspState::Running
         || ports_.service.core().seen != CoreSeen::Running) {
@@ -71,7 +84,7 @@ void DspTaskTick::tick()
 }
 
 /// Carries out the oldest command, reads the chip again and answers.
-// uses-cert: stamp GOLD 303B-1806-8099-AC84
+// uses-cert: stamp GOLD 7AF0-8161-F65B-D5E5
 void DspTaskTick::serveOne()
 {
     const auto next = ports_.mailbox.takeNext();
@@ -87,18 +100,19 @@ void DspTaskTick::serveOne()
 
 /// Forgets the audio and answers what waits or was taken. It does so in one
 /// pass, so that a busy producer cannot hold the tick.
-// uses-cert: stamp GOLD CACF-0AE0-C73F-A294
+// uses-cert: stamp GOLD 7C90-57A1-3CF3-BBDB
 void DspTaskTick::refuseAll(DspState state)
 {
-    const bool unpowered = state == DspState::AnalogOff;
-    audio_ = std::unexpected(
-        unpowered ? DspError::NotPowered : DspError::CoreNotRunning);
+    const DspError refusal = refusalIn(state);
+    // The status of a core that stopped keeps saying so.
+    audio_ = std::unexpected(refusal == DspError::Unhealthy
+            ? DspError::CoreNotRunning
+            : refusal);
     publish();
-    ports_.mailbox.abandonInFlight(
-        unpowered ? DspError::NotPowered : DspError::Unhealthy);
+    ports_.mailbox.abandonInFlight(refusal);
 }
 
-// uses-cert: stamp GOLD 03A6-9747-9A5E-4AE9
+// uses-cert: stamp GOLD 5EBC-EBC6-6B38-9C20
 void DspTaskTick::publish()
 {
     // Timed here: a start or a command may have taken long.

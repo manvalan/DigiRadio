@@ -7,6 +7,10 @@ idf_component_register(SRCS
     "src/audio_snapshot.cpp"
     "src/cell_override.cpp"
     "src/cell_read.cpp"
+    "src/muted_maintenance.cpp"
+    "src/u14_gate.cpp"
+    "src/u14_writer_session.cpp"
+    "src/u14_service.cpp"
     "src/u14_classify.cpp"
     "src/u14_read_job.cpp"
     "src/cell_spi_link.cpp"
@@ -45,5 +49,5 @@ idf_component_register(SRCS
     "src/volume_readback.cpp"
     "src/zone_fit.cpp"
     INCLUDE_DIRS "include"
-    REQUIRES core platform_core
+    REQUIRES core platform_core boot_core
     EMBED_FILES "data/selfboot_v5.bin" "data/eeprom_writer.bin")
