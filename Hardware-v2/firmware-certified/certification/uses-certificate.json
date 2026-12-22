@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 2675
+      "gold": 2677
     },
     "class": {
-      "gold": 2970
+      "gold": 2991
     },
     "function": {
-      "gold": 10809
+      "gold": 10828
     }
   },
   "failures": {},
@@ -519279,6 +519279,1221 @@
     },
     {
       "kind": "module",
+      "name": "main/services_wiring.cpp",
+      "path": "main/services_wiring.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        208
+      ],
+      "sha256": "83651475228d41dce7e3053c4646f9b172e7678bc17ff31353d524253348bb27",
+      "metrics": {
+        "length_lines": 190,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "0699-DB5A-BDB1-03D1",
+      "children": [
+        {
+          "kind": "function",
+          "name": "firmware::tuneErrorOf",
+          "path": "main/services_wiring.cpp",
+          "language": "cpp",
+          "lines": [
+            16,
+            30
+          ],
+          "sha256": "cf17a112505bdd2cedffe3eddbf881c6f22b8814b7dabd40b3666d57c6bb47a2",
+          "metrics": {
+            "cyclomatic_complexity": 6,
+            "parameter_count": 1,
+            "length_lines": 15,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 4,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0A3F-67E7-D022-2494",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "firmware::SourceWait",
+          "path": "main/services_wiring.cpp",
+          "language": "cpp",
+          "lines": [
+            35,
+            38
+          ],
+          "sha256": "411154857a9db541d6708517ed51c28059fbab60d1e580c5df0cbe81d33d8ca9",
+          "metrics": {
+            "length_lines": 4
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B31A-9096-FD7F-7673",
+          "children": [
+            {
+              "kind": "function",
+              "name": "firmware::SourceWait::wait",
+              "path": "main/services_wiring.cpp",
+              "language": "cpp",
+              "lines": [
+                35,
+                38
+              ],
+              "sha256": "d835cb7e88333a2e080003fcafcffcc22eafcdb3f148ae0f00a576a2f1377724",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 49,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "840F-027F-ED30-0ACA",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "firmware::TunerTarget",
+          "path": "main/services_wiring.cpp",
+          "language": "cpp",
+          "lines": [
+            41,
+            84
+          ],
+          "sha256": "9b0c1b0b487b845294f9ed004a9cfc7c9ef27b0d83945d2dc0f65175c05890ea",
+          "metrics": {
+            "length_lines": 42
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3832-0D92-A5D2-443E",
+          "children": [
+            {
+              "kind": "function",
+              "name": "firmware::TunerTarget::tune",
+              "path": "main/services_wiring.cpp",
+              "language": "cpp",
+              "lines": [
+                41,
+                55
+              ],
+              "sha256": "57f554b625295e3fa6bf130dd49425077aff568f83a48905f0a9bc4b0a8ba9f7",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 15,
+                "max_line_width": 65,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "0070-7362-B53D-FA60",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "firmware::TunerTarget::request",
+              "path": "main/services_wiring.cpp",
+              "language": "cpp",
+              "lines": [
+                58,
+                66
+              ],
+              "sha256": "5769e2918845faf32eb5d1f08b69681c4c417b743419ee61c7c8b7f34e49ff6f",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 9,
+                "max_line_width": 59,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "80DC-EF4C-A0ED-59A3",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "firmware::TunerTarget::tuneDab",
+              "path": "main/services_wiring.cpp",
+              "language": "cpp",
+              "lines": [
+                69,
+                84
+              ],
+              "sha256": "6aa419f575fdb14118a95591e0a79a6098f512da7efadf9244ed65ebf31d25ab",
+              "metrics": {
+                "cyclomatic_complexity": 5,
+                "parameter_count": 1,
+                "length_lines": 16,
+                "max_line_width": 62,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "86A0-C3C7-9256-0188",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "firmware::NoSourceProfile",
+          "path": "main/services_wiring.cpp",
+          "language": "cpp",
+          "lines": [
+            87,
+            91
+          ],
+          "sha256": "732a09c5d7b7fc36de3c9f8f12ee9801369581ebf469f6030bd2da1142c8cb48",
+          "metrics": {
+            "length_lines": 5
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7C5B-3CF6-C16A-5E7F",
+          "children": [
+            {
+              "kind": "function",
+              "name": "firmware::NoSourceProfile::apply",
+              "path": "main/services_wiring.cpp",
+              "language": "cpp",
+              "lines": [
+                87,
+                91
+              ],
+              "sha256": "35e7b13fedd7d81f1de97de72429122aec3eeaf29776ed59f1eed3ae22323417",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 61,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "9E53-0813-8EB0-FD17",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "firmware::ServicesHealthBridge",
+          "path": "main/services_wiring.cpp",
+          "language": "cpp",
+          "lines": [
+            94,
+            113
+          ],
+          "sha256": "f98d06465b1c1c8123bed7127b82a92343afbed0ea1a909bdcb5d45968e33a37",
+          "metrics": {
+            "length_lines": 18
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "44FC-4CF4-F01E-4F42",
+          "children": [
+            {
+              "kind": "function",
+              "name": "firmware::ServicesHealthBridge::bind",
+              "path": "main/services_wiring.cpp",
+              "language": "cpp",
+              "lines": [
+                94,
+                97
+              ],
+              "sha256": "cb0820b161d1f33516a3629494976edfbe8753d23378ef4747f53ed1ea4c88fb",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 77,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D963-090D-BBF2-C143",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "firmware::ServicesHealthBridge::name",
+              "path": "main/services_wiring.cpp",
+              "language": "cpp",
+              "lines": [
+                100,
+                103
+              ],
+              "sha256": "34d5ac3b662aa5c9fc67d8d02c247137ba89126bfb371d697c4da24f0972a57e",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 52,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "8DDE-DA1B-73FC-7064",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "firmware::ServicesHealthBridge::renderValue",
+              "path": "main/services_wiring.cpp",
+              "language": "cpp",
+              "lines": [
+                106,
+                113
+              ],
+              "sha256": "2410201afb81d9efa8c6a4c540f07adddfb0602ac56ee68fb4579a50b319d663",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 8,
+                "max_line_width": 75,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "A14E-C995-0203-EBBF",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "firmware::LibrarySide",
+          "path": "main/services_wiring.cpp",
+          "language": "cpp",
+          "lines": [
+            116,
+            125
+          ],
+          "sha256": "40e44170a323d6836633fde7a989007b0cbdc5c5c191450273ff532e52abdbed",
+          "metrics": {
+            "length_lines": 10
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3350-436C-6EA7-7E2E",
+          "children": [
+            {
+              "kind": "function",
+              "name": "firmware::LibrarySide::LibrarySide",
+              "path": "main/services_wiring.cpp",
+              "language": "cpp",
+              "lines": [
+                116,
+                125
+              ],
+              "sha256": "572cd6e81f1e7243745bfeb463b82d52609ccc53581dc709cc38eeec64c64d7a",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 10,
+                "max_line_width": 53,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "418E-9C60-62F6-56EA",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "firmware::ListeningAdapters",
+          "path": "main/services_wiring.cpp",
+          "language": "cpp",
+          "lines": [
+            128,
+            135
+          ],
+          "sha256": "98f0e35f144cd81ac1067d20f534605784f42bdb32dee74e7c79212708af1f19",
+          "metrics": {
+            "length_lines": 8
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "69E6-BF48-C87D-4459",
+          "children": [
+            {
+              "kind": "function",
+              "name": "firmware::ListeningAdapters::ListeningAdapters",
+              "path": "main/services_wiring.cpp",
+              "language": "cpp",
+              "lines": [
+                128,
+                135
+              ],
+              "sha256": "41478ff67b0f1cf09aade710cf50a68e582eb3e5535541c52fd5da1aac44b2d9",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 8,
+                "max_line_width": 77,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "F9E6-6B7F-E436-AEC2",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "firmware::ListeningSide",
+          "path": "main/services_wiring.cpp",
+          "language": "cpp",
+          "lines": [
+            139,
+            151
+          ],
+          "sha256": "748ebf4f319ccd0f188038ee395313d22057bdf29eb92d7e6f5a030045ebb639",
+          "metrics": {
+            "length_lines": 13
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CADB-BA37-16F4-7175",
+          "children": [
+            {
+              "kind": "function",
+              "name": "firmware::ListeningSide::ListeningSide",
+              "path": "main/services_wiring.cpp",
+              "language": "cpp",
+              "lines": [
+                139,
+                151
+              ],
+              "sha256": "62f5ee02fd7a99f8b281d63d976406932c20c78825c334047fdf41a20ee61ea1",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 13,
+                "max_line_width": 77,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "73AD-7526-8158-D085",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "firmware::listOf",
+          "path": "main/services_wiring.cpp",
+          "language": "cpp",
+          "lines": [
+            157,
+            164
+          ],
+          "sha256": "6713846ebc32cbd5c1fbbf1e058ef7827fc8640779290b526379979ed4e3da6c",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "EE21-E86F-854E-AD53",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "firmware::ServiceJobs",
+          "path": "main/services_wiring.cpp",
+          "language": "cpp",
+          "lines": [
+            169,
+            175
+          ],
+          "sha256": "eca671cd9ead33cd68be7daa1b4ffa60abe87981b0f8b3098696b634ef0649a0",
+          "metrics": {
+            "length_lines": 7
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2AAE-1245-D9F2-6D31",
+          "children": [
+            {
+              "kind": "function",
+              "name": "firmware::ServiceJobs::ServiceJobs",
+              "path": "main/services_wiring.cpp",
+              "language": "cpp",
+              "lines": [
+                169,
+                175
+              ],
+              "sha256": "c9a68eb3659f9e9e45ef738cb11f0cf091649f2c3fda1f0bc7dbe50288c2898b",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 7,
+                "max_line_width": 72,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "7946-E7B4-1D22-5CA4",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "firmware::ServicesSections",
+          "path": "main/services_wiring.cpp",
+          "language": "cpp",
+          "lines": [
+            178,
+            189
+          ],
+          "sha256": "3ad64f20b01da606e5e4640652ac396278599cdd8a346d841bdb6cc069cded7f",
+          "metrics": {
+            "length_lines": 12
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1949-5AD5-6D14-AC59",
+          "children": [
+            {
+              "kind": "function",
+              "name": "firmware::ServicesSections::ServicesSections",
+              "path": "main/services_wiring.cpp",
+              "language": "cpp",
+              "lines": [
+                178,
+                189
+              ],
+              "sha256": "623aa3d5738ede1b31af7bc1c59598b1f8de144e072269171aaf86e5ae7f65e3",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 3,
+                "length_lines": 12,
+                "max_line_width": 67,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "9C89-F7C2-3447-9C35",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "firmware::ServicesSide",
+          "path": "main/services_wiring.cpp",
+          "language": "cpp",
+          "lines": [
+            192,
+            198
+          ],
+          "sha256": "3fcbd40bb506d6d0aaa632443111a7fbfb9e6764baf43ed514ef2ca5537bb9fd",
+          "metrics": {
+            "length_lines": 7
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3CE9-AFAA-FF1A-1A27",
+          "children": [
+            {
+              "kind": "function",
+              "name": "firmware::ServicesSide::ServicesSide",
+              "path": "main/services_wiring.cpp",
+              "language": "cpp",
+              "lines": [
+                192,
+                198
+              ],
+              "sha256": "f68f3d99c6821ae2a03b557a9c9ed12d05d3889c5ab916d277ad5b82bd5671e4",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 7,
+                "max_line_width": 58,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "12A4-7210-A173-AF9C",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "firmware::loadServices",
+          "path": "main/services_wiring.cpp",
+          "language": "cpp",
+          "lines": [
+            201,
+            206
+          ],
+          "sha256": "19e69444c357c4b04eafd9a9c4589f26ce0f2d480d16d9792aec379762683fe7",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 6,
+            "max_line_width": 52,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "68B8-486C-189C-ECBF",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "main/services_wiring.hpp",
+      "path": "main/services_wiring.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        245
+      ],
+      "sha256": "1a5d3717e228f333c1c65f9dae1cd43be4e28e8e86dcae469220ce627fdcf3c0",
+      "metrics": {
+        "length_lines": 231,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "9F21-2747-6CD6-C424",
+      "children": [
+        {
+          "kind": "class",
+          "name": "firmware::ServicesSideParts",
+          "path": "main/services_wiring.hpp",
+          "language": "cpp",
+          "lines": [
+            44,
+            59
+          ],
+          "sha256": "f83cecc9c1ffd010592c8dbee27274a4bdc85fda056561f8440dcfa25f39eaa3",
+          "metrics": {
+            "field_count": 7,
+            "method_count": 0,
+            "length_lines": 16,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E0F6-31F3-30A2-2821",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "firmware::SourceWait",
+          "path": "main/services_wiring.hpp",
+          "language": "cpp",
+          "lines": [
+            63,
+            74
+          ],
+          "sha256": "14fb358f302591c6d2e39ac21ea277a141a39ad5a4f5e92c63940d5aaf05def1",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 2,
+            "length_lines": 11,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 2
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7864-D79E-C47F-678C",
+          "children": [
+            {
+              "kind": "function",
+              "name": "firmware::SourceWait::SourceWait",
+              "path": "main/services_wiring.hpp",
+              "language": "cpp",
+              "lines": [
+                67,
+                67
+              ],
+              "sha256": "6d9588d9051e13a862895ef47f53b0e01059d7b06d8ca6cb0ad60d4b29edce6e",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 1,
+                "max_line_width": 72,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "9EF3-3767-0167-BC12",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "firmware::TunerTarget",
+          "path": "main/services_wiring.hpp",
+          "language": "cpp",
+          "lines": [
+            79,
+            98
+          ],
+          "sha256": "e310638bdc006215f21e14b2fcdf9b688a02d51ccb83b3b447ce1b97e1eb629a",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 4,
+            "length_lines": 19,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 11
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9691-D6C5-3631-0A0C",
+          "children": [
+            {
+              "kind": "function",
+              "name": "firmware::TunerTarget::TunerTarget",
+              "path": "main/services_wiring.hpp",
+              "language": "cpp",
+              "lines": [
+                83,
+                85
+              ],
+              "sha256": "7e67dd999d457b400a2f09feaa998eb715ab5443b5d9d663aa7d8856816a98d0",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 3,
+                "max_line_width": 76,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "92DA-9630-8F7B-960A",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "firmware::NoSourceProfile",
+          "path": "main/services_wiring.hpp",
+          "language": "cpp",
+          "lines": [
+            103,
+            108
+          ],
+          "sha256": "28172efe036262582893332d133460c0980d8e658f634268d7f756b2d39d0adb",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 1,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E91E-7D94-333A-8F73",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "firmware::ServicesHealthBridge",
+          "path": "main/services_wiring.hpp",
+          "language": "cpp",
+          "lines": [
+            113,
+            127
+          ],
+          "sha256": "9beb1e849d89ca25913aa66fc11a42eff1282ca52ae70c039c24b0f37db42b51",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 3,
+            "length_lines": 15,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 4
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BD6B-ADF1-6535-14BF",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "firmware::LibrarySide",
+          "path": "main/services_wiring.hpp",
+          "language": "cpp",
+          "lines": [
+            131,
+            149
+          ],
+          "sha256": "49906f00d3cf44a8a5a95357e9a4ac29565fb8a2cf447fd4ebf75a36163f798a",
+          "metrics": {
+            "field_count": 7,
+            "method_count": 1,
+            "length_lines": 19,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6310-CC39-CAD4-DB75",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "firmware::ListeningAdapters",
+          "path": "main/services_wiring.hpp",
+          "language": "cpp",
+          "lines": [
+            154,
+            169
+          ],
+          "sha256": "8b9ca3a566c78fcae669e8b143531fc08b0d64b2f37ce680eef2153ffffabbd9",
+          "metrics": {
+            "field_count": 5,
+            "method_count": 1,
+            "length_lines": 16,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3447-8375-CFD3-8295",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "firmware::ListeningSide",
+          "path": "main/services_wiring.hpp",
+          "language": "cpp",
+          "lines": [
+            173,
+            188
+          ],
+          "sha256": "628b308c07ac100f238b892f6835cda554d0d4f34cbf5bb7513261f8b2e018d3",
+          "metrics": {
+            "field_count": 5,
+            "method_count": 1,
+            "length_lines": 16,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D94C-B32E-83A7-0CB2",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "firmware::ServiceJobs",
+          "path": "main/services_wiring.hpp",
+          "language": "cpp",
+          "lines": [
+            193,
+            205
+          ],
+          "sha256": "1881f9c2cbc66304f13cc4b7e5990e7879c7c502ba0ea39a718a017bd3611ce6",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 1,
+            "length_lines": 13,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "120F-99AF-EF29-93D4",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "firmware::ServicesSections",
+          "path": "main/services_wiring.hpp",
+          "language": "cpp",
+          "lines": [
+            209,
+            222
+          ],
+          "sha256": "825f5fa489964ed39d716bbd2f0451ee1b27b53d034bbcf9f6445c764f2cace8",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 1,
+            "length_lines": 14,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5492-7FF9-2279-0860",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "firmware::ServicesSide",
+          "path": "main/services_wiring.hpp",
+          "language": "cpp",
+          "lines": [
+            226,
+            238
+          ],
+          "sha256": "942bf83dd2322204e9d3c2d467a5c2a341b10e45fa403343fa68bc6c815f4935",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 1,
+            "length_lines": 13,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D7BD-B2A6-4B97-05D8",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "main/wiring.cpp",
       "path": "main/wiring.cpp",
       "language": "cpp",
@@ -525574,5 +526789,5 @@
       ]
     }
   ],
-  "certificate_id": "D1B7-E816-2A3C-BDA4"
+  "certificate_id": "2425-0AA6-538A-CBF4"
 }
