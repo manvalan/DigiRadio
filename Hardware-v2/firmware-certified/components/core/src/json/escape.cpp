@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7F0C-2121-C16B-D636
+// uses-cert: stamp-file GOLD 7473-BDCA-2B1F-CE92
 /// @file
 /// The escapes of a string, surrogate pairs included.
 
@@ -70,16 +70,16 @@ Character takeLowHalf(std::string_view &rest, char32_t high)
 }
 
 /// Reads what follows the u: one unit, or a surrogate pair. The null
-/// character is refused because it would cut the text short for C code.
-// uses-cert: stamp GOLD 6A85-8F86-6D7B-DF94
+/// character is a character like any other (RFC 8259): a caller that hands
+/// the decoded text to C code must refuse it where it decodes.
+// uses-cert: stamp GOLD 865F-DB94-3834-8D6B
 Character takeUnicode(std::string_view &rest)
 {
     const Character unit = takeHexUnit(rest);
     if (!unit) {
         return unit;
     }
-    if (*unit == 0 ||
-        (*unit >= kLowSurrogateFirst && *unit <= kLowSurrogateLast)) {
+    if (*unit >= kLowSurrogateFirst && *unit <= kLowSurrogateLast) {
         return badEscape();
     }
     if (*unit >= kHighSurrogateFirst && *unit < kLowSurrogateFirst) {
