@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 2575
+      "gold": 2580
     },
     "class": {
-      "gold": 2820
+      "gold": 2830
     },
     "function": {
-      "gold": 10514
+      "gold": 10535
     }
   },
   "failures": {},
@@ -234378,6 +234378,162 @@
     },
     {
       "kind": "module",
+      "name": "components/setup_ap/include/setup_ap/access_point.hpp",
+      "path": "components/setup_ap/include/setup_ap/access_point.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        28
+      ],
+      "sha256": "78e866647446f6d189f2031892ddf4ff296000ee1dc1339db3ffd87ca399d400",
+      "metrics": {
+        "length_lines": 26,
+        "max_line_width": 71,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "0F82-9E25-98D1-8BC5",
+      "children": [
+        {
+          "kind": "class",
+          "name": "setup_ap::IAccessPoint",
+          "path": "components/setup_ap/include/setup_ap/access_point.hpp",
+          "language": "cpp",
+          "lines": [
+            15,
+            26
+          ],
+          "sha256": "3560f36a64892ffd7f24274e05289a0b7a8a5447cbda719b62244b37592af552",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 3,
+            "length_lines": 12,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E6C0-9122-14FE-5EC9",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/setup_ap/include/setup_ap/access_point_controller.hpp",
+      "path": "components/setup_ap/include/setup_ap/access_point_controller.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        67
+      ],
+      "sha256": "1fac8d56d279bbc2741fc0e59a2869e0662788a59475c45ad4e3f950f4485e83",
+      "metrics": {
+        "length_lines": 63,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "1021-EFC7-9306-4248",
+      "children": [
+        {
+          "kind": "class",
+          "name": "setup_ap::NetworkSources",
+          "path": "components/setup_ap/include/setup_ap/access_point_controller.hpp",
+          "language": "cpp",
+          "lines": [
+            19,
+            26
+          ],
+          "sha256": "5af704c86bc8e155218a5668b45fbf34c09e226d5c5c4793fd09139cbab0c632",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 0,
+            "length_lines": 8,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DCAB-1481-8D86-4A7B",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "setup_ap::ControllerParts",
+          "path": "components/setup_ap/include/setup_ap/access_point_controller.hpp",
+          "language": "cpp",
+          "lines": [
+            30,
+            41
+          ],
+          "sha256": "8adc28511210680a234d1d48e406d7a1b45f3d7e63c0d26e4661677f49bad0cc",
+          "metrics": {
+            "field_count": 5,
+            "method_count": 0,
+            "length_lines": 12,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3EE9-C524-A4A1-CCD1",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "setup_ap::AccessPointController",
+          "path": "components/setup_ap/include/setup_ap/access_point_controller.hpp",
+          "language": "cpp",
+          "lines": [
+            46,
+            65
+          ],
+          "sha256": "2eb5fede6ae14f4f91c52b904171bc65e59522f1e96942c3dc80857261c9fdb1",
+          "metrics": {
+            "field_count": 5,
+            "method_count": 6,
+            "length_lines": 20,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 14
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E648-893E-8225-0C4A",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/setup_ap/include/setup_ap/access_point_policy.hpp",
       "path": "components/setup_ap/include/setup_ap/access_point_policy.hpp",
       "language": "cpp",
@@ -234867,6 +235023,263 @@
       "certified": true,
       "stamp": "91DE-173A-2F40-F14D",
       "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/setup_ap/src/access_point_controller.cpp",
+      "path": "components/setup_ap/src/access_point_controller.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        71
+      ],
+      "sha256": "1c62c7870a19772724c473f3b1f390987c17b7a72dc9cb2afa6df163baa6ed22",
+      "metrics": {
+        "length_lines": 68,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "F16E-AD7C-975A-3220",
+      "children": [
+        {
+          "kind": "class",
+          "name": "setup_ap::AccessPointController",
+          "path": "components/setup_ap/src/access_point_controller.cpp",
+          "language": "cpp",
+          "lines": [
+            10,
+            69
+          ],
+          "sha256": "fbd6a4790499024bffe2b760b8a115f1514689ab37a6d665a844289c812e7628",
+          "metrics": {
+            "length_lines": 59
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A43D-2FE7-D57C-49BF",
+          "children": [
+            {
+              "kind": "function",
+              "name": "setup_ap::AccessPointController::AccessPointController",
+              "path": "components/setup_ap/src/access_point_controller.cpp",
+              "language": "cpp",
+              "lines": [
+                10,
+                18
+              ],
+              "sha256": "4ccb8ee5ca01aa62d86877c89784af1f4803d2cd17489c6fdf8808fd3df80a23",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 9,
+                "max_line_width": 45,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "A5B9-9910-0A92-5527",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "setup_ap::AccessPointController::tick",
+              "path": "components/setup_ap/src/access_point_controller.cpp",
+              "language": "cpp",
+              "lines": [
+                21,
+                30
+              ],
+              "sha256": "17127cfba10da99af0fd5f424ca0808724500d5e6e92746050be4f1082ad0ec2",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 10,
+                "max_line_width": 61,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "E47C-6B3F-84DC-6B21",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "setup_ap::AccessPointController::observe",
+              "path": "components/setup_ap/src/access_point_controller.cpp",
+              "language": "cpp",
+              "lines": [
+                32,
+                41
+              ],
+              "sha256": "2016bc7b12509b552d1a87672c9583e4bd31750fdff94fd790275d729560d18a",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 0,
+                "length_lines": 10,
+                "max_line_width": 63,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "9F17-929F-0B44-61F2",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "setup_ap::AccessPointController::open",
+              "path": "components/setup_ap/src/access_point_controller.cpp",
+              "language": "cpp",
+              "lines": [
+                43,
+                55
+              ],
+              "sha256": "1a80040265da5f62c22c927d6108f0606d515315a21c11a4d8afc0a6f00b89a4",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 1,
+                "length_lines": 13,
+                "max_line_width": 68,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "F5E1-DC67-1661-0EA6",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "setup_ap::AccessPointController::close",
+              "path": "components/setup_ap/src/access_point_controller.cpp",
+              "language": "cpp",
+              "lines": [
+                57,
+                63
+              ],
+              "sha256": "7bc2d1684745eb7532a1ed94c6c22bea6492209075aa3af6cd1169667dd0af4a",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 7,
+                "max_line_width": 67,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "806C-016B-14C3-DCB4",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "setup_ap::AccessPointController::fail",
+              "path": "components/setup_ap/src/access_point_controller.cpp",
+              "language": "cpp",
+              "lines": [
+                65,
+                69
+              ],
+              "sha256": "3f890df6aad39690b403a125f21fa35e63e93e219716502bb307f890ed0c3fe3",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 5,
+                "max_line_width": 76,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "EFAB-3451-A06F-A08A",
+              "children": []
+            }
+          ]
+        }
+      ]
     },
     {
       "kind": "module",
@@ -493696,6 +494109,242 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/setup_ap/ap_controller_tests.cpp",
+      "path": "host_tests/setup_ap/ap_controller_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        96
+      ],
+      "sha256": "70fdd06733d8741513cf47030dc2fd0fd5742ae805058510b099b3302d291188",
+      "metrics": {
+        "length_lines": 89,
+        "max_line_width": 72,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "6354-1AB8-2AB4-505F",
+      "children": [
+        {
+          "kind": "function",
+          "name": "TEST(ApControllerTest,OpensAndPublishesIt)",
+          "path": "host_tests/setup_ap/ap_controller_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            22,
+            29
+          ],
+          "sha256": "121a57d69f0c82ecbe0e0be049b3ec265e5dd702775e41f25fc68b8e0f8a1db8",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 54,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DB6B-3FCC-8F37-648E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ApControllerTest,NeverStartsWithoutAPassphrase)",
+          "path": "host_tests/setup_ap/ap_controller_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            32,
+            40
+          ],
+          "sha256": "7972ae641f4baf5984b4c58cf39fdb809eccb6e02294e23586e67a89d2d51fad",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 53,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F4BC-1335-70F0-3F44",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ApControllerTest,WaitsBeforeTryingAFailedStartAgain)",
+          "path": "host_tests/setup_ap/ap_controller_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            43,
+            55
+          ],
+          "sha256": "5eafe12c2da94c1d26b594ed814675b6e0dba3db6f69c5ac3b96e7d5a266e44b",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 58,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6B0C-7203-4110-D536",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ApControllerTest,ClosesAfterTheLingerOnAConnectedRadio)",
+          "path": "host_tests/setup_ap/ap_controller_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            58,
+            67
+          ],
+          "sha256": "e37e2baf5b2e2800547c159f18db21ed84f59593272c3bebb8976116a876480f",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5EA3-9A44-7368-8E37",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ApControllerTest,StaysOnAndRetriesWhenTheCloseFails)",
+          "path": "host_tests/setup_ap/ap_controller_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            70,
+            83
+          ],
+          "sha256": "80b37c504ce25158afdc9b0d2e12f39d3101e2ed9932e461e289389458986441",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 14,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F667-278A-D025-8BF7",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ApControllerTest,TouchesNothingDuringAnUpdate)",
+          "path": "host_tests/setup_ap/ap_controller_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            86,
+            94
+          ],
+          "sha256": "26668422d7fbf1add352228c3236e656cec47c7d2a0af030d636b0fbc22fe732",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 52,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A1C7-F8EF-7359-E279",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/setup_ap/ap_opening_tests.cpp",
       "path": "host_tests/setup_ap/ap_opening_tests.cpp",
       "language": "cpp",
@@ -494476,6 +495125,505 @@
           "certified": true,
           "stamp": "F7FD-FAD0-36F8-6095",
           "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/setup_ap/controller_rig.hpp",
+      "path": "host_tests/setup_ap/controller_rig.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        129
+      ],
+      "sha256": "27fc759bf9724bbddfbf177cd57f1abf217f28161de9c873653dfec22076a08f",
+      "metrics": {
+        "length_lines": 114,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "9A67-94EB-5F28-65C4",
+      "children": [
+        {
+          "kind": "class",
+          "name": "setup_ap_test::FakeStation",
+          "path": "host_tests/setup_ap/controller_rig.hpp",
+          "language": "cpp",
+          "lines": [
+            20,
+            40
+          ],
+          "sha256": "a0c39b05cc55639cb25075dab5ac46e1ebc4180b7fb3388a86773c78800cc29f",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 3,
+            "length_lines": 18,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 3
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "56C1-3355-E4E9-8280",
+          "children": [
+            {
+              "kind": "function",
+              "name": "setup_ap_test::FakeStation::connect",
+              "path": "host_tests/setup_ap/controller_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                27,
+                31
+              ],
+              "sha256": "e970e1e0df66d5d978727441022665bbf461ca6fb26bf3fb9d943df26e5994c2",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 49,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "06F0-4966-C851-05D6",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "setup_ap_test::FakeStation::isConnected",
+              "path": "host_tests/setup_ap/controller_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                35,
+                35
+              ],
+              "sha256": "296bbf1949a621d4f79ce496db7a816aa1580e503ba8ede266b04d8c2b0409ae",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 59,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "3F11-7619-D586-FE85",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "setup_ap_test::FakeStation::ipAddress",
+              "path": "host_tests/setup_ap/controller_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                39,
+                39
+              ],
+              "sha256": "2890ede5bb401dd166430267d77479fea398c664cf79af7b31231ed073520d82",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 57,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "EE14-FB2B-EC2A-4440",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "setup_ap_test::FakeOtaFlag",
+          "path": "host_tests/setup_ap/controller_rig.hpp",
+          "language": "cpp",
+          "lines": [
+            44,
+            52
+          ],
+          "sha256": "e7ff1ad9f35774a343a940159947c0f2646c967f0caaff1480a29bcf5492b914",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 1,
+            "length_lines": 8,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4EF4-C0BE-798D-0748",
+          "children": [
+            {
+              "kind": "function",
+              "name": "setup_ap_test::FakeOtaFlag::inProgress",
+              "path": "host_tests/setup_ap/controller_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                51,
+                51
+              ],
+              "sha256": "5116f8f94ab17ccfe2b71879ce9f004d7e1f87f8153b75b6f914067d083acc12",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 56,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "350D-E09A-7E09-5EE0",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "setup_ap_test::FakeAccessPoint",
+          "path": "host_tests/setup_ap/controller_rig.hpp",
+          "language": "cpp",
+          "lines": [
+            56,
+            88
+          ],
+          "sha256": "c73b65e0370bad75a412e5975d197681245513666b368945b00d963361a21926",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 3,
+            "length_lines": 30,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 4
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5797-A423-1889-B8CF",
+          "children": [
+            {
+              "kind": "function",
+              "name": "setup_ap_test::FakeAccessPoint::start",
+              "path": "host_tests/setup_ap/controller_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                65,
+                69
+              ],
+              "sha256": "366266b172882717e5fe42c814af2449c9ff7a461fee008389f5b5282177485d",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 66,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "C895-2B9F-F5ED-85F2",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "setup_ap_test::FakeAccessPoint::stop",
+              "path": "host_tests/setup_ap/controller_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                73,
+                76
+              ],
+              "sha256": "6908d060901e6131d8548a03474bc91a7a25b8bedc4005fa32af03e850376de7",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 58,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "87EA-7107-9558-4D9A",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "setup_ap_test::FakeAccessPoint::record",
+              "path": "host_tests/setup_ap/controller_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                80,
+                87
+              ],
+              "sha256": "855fc4ac5b3a9def92b7fbc1f5c771862fe8479989d236b16e78dd9f44c0dfb4",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 8,
+                "max_line_width": 74,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "C813-3A4B-B006-B91E",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "setup_ap_test::FakeNetwork",
+          "path": "host_tests/setup_ap/controller_rig.hpp",
+          "language": "cpp",
+          "lines": [
+            92,
+            96
+          ],
+          "sha256": "4dc31da2f9d7fe9d6ff3f148954bd559d997cc6fcaa0ed6d0d08fe96da4c8769",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 0,
+            "length_lines": 5,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 3,
+            "weighted_complexity": 0
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 3,
+              "threshold": 0,
+              "operator": "==",
+              "line": 92,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5DA7-8BE9-A1A6-3817",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "setup_ap_test::ControllerRig",
+          "path": "host_tests/setup_ap/controller_rig.hpp",
+          "language": "cpp",
+          "lines": [
+            100,
+            127
+          ],
+          "sha256": "724162c92297aeb39194da871e811c217392bc33f1b2884cc8a8a5f2e95364d1",
+          "metrics": {
+            "field_count": 6,
+            "method_count": 2,
+            "length_lines": 26,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 6,
+            "weighted_complexity": 2
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 6,
+              "threshold": 0,
+              "operator": "==",
+              "line": 100,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "73B2-FF54-4FEA-9AB5",
+          "children": [
+            {
+              "kind": "function",
+              "name": "setup_ap_test::ControllerRig::ControllerRig",
+              "path": "host_tests/setup_ap/controller_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                115,
+                119
+              ],
+              "sha256": "3b7ac6adb137d158cbd20dd491c2713b494596b717cedca533ccc7c4420919f0",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 64,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "F8F6-E2B7-6F29-51EE",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "setup_ap_test::ControllerRig::tickAt",
+              "path": "host_tests/setup_ap/controller_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                123,
+                126
+              ],
+              "sha256": "d0e30750fef02db3a0d26acb83f91a263140678b5f38e87706e502e80e10eaa2",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 46,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "1FA4-D2D2-CCC4-B7A2",
+              "children": []
+            }
+          ]
         }
       ]
     },
@@ -508910,5 +510058,5 @@
       ]
     }
   ],
-  "certificate_id": "1359-5CEA-45DA-3C85"
+  "certificate_id": "3DC7-82D1-3270-F73C"
 }
