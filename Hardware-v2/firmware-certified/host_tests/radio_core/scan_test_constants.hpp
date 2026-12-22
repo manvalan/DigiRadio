@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2CAA-3F85-AE93-7130
+// uses-cert: stamp-file GOLD B8D0-78DA-7BB0-6E98
 /// @file
 /// Values of the scan tests.
 #pragma once
@@ -76,6 +76,16 @@ constexpr std::uint16_t kMidStation = 9500;
 constexpr std::uint16_t kHighStation = 10450;
 constexpr std::int32_t kLowStationKhz = 89200;
 constexpr std::int32_t kMidStationKhz = 95000;
+
+/// Stations the first scan puts on the air.
+constexpr std::size_t kThreeStations = 3;
+
+/// A channel next to kMidStation; signals; a spacing of separate stations.
+constexpr std::uint16_t kMidNeighbour = 9510;
+constexpr std::int32_t kMidNeighbourKhz = 95100;
+constexpr std::uint8_t kWeakerSnr = 20;
+constexpr std::uint8_t kTooLowSnr = 5;
+constexpr std::size_t kApartUnits = 20;
 
 /// A seek that needs more looks than its short budget allows.
 constexpr std::size_t kSlowLooks = 100;
