@@ -142,7 +142,6 @@ add_library(boot_core
   ../components/boot_core/src/network_stack_status.cpp
   ../components/boot_core/src/safe_return_status.cpp
   ../components/boot_core/src/recovery_section.cpp
-  ../components/boot_core/src/no_credentials_policy.cpp
   ../components/boot_core/src/app_identity.cpp)
 target_include_directories(boot_core PUBLIC ../components/boot_core/include)
 target_link_libraries(boot_core PUBLIC core)
@@ -1215,8 +1214,6 @@ add_test(NAME si_command_tests COMMAND si_command_tests)
 
 
 
-
-
 add_executable(si_reply_tests radio_core/si_reply_tests.cpp)
 target_include_directories(si_reply_tests PRIVATE radio_core)
 target_link_libraries(si_reply_tests PRIVATE radio_core GTest::gtest_main)
@@ -2123,11 +2120,6 @@ target_link_libraries(network_stack_tests PRIVATE boot_shell_fakes
   GTest::gtest_main)
 add_test(NAME network_stack_tests COMMAND network_stack_tests)
 
-add_executable(no_credentials_policy_tests
-  boot_core/no_credentials_policy_tests.cpp)
-target_link_libraries(no_credentials_policy_tests PRIVATE boot_core
-  GTest::gtest_main)
-add_test(NAME no_credentials_policy_tests COMMAND no_credentials_policy_tests)
 # ---- audio_shell (chapter 8.4) ----
 add_library(aio_shell_logic ../components/audio_shell/src/esp_i2s_link.cpp)
 target_include_directories(aio_shell_logic PUBLIC
@@ -2331,7 +2323,6 @@ target_include_directories(radio_task_tests PRIVATE radio_core)
 target_link_libraries(radio_task_tests PRIVATE radio_shell_logic
   GTest::gtest_main Threads::Threads)
 add_test(NAME radio_task_tests COMMAND radio_task_tests)
-
 
 # ---- legacy station migration (10.8-P1) -------------------------------
 add_library(svc_migration
