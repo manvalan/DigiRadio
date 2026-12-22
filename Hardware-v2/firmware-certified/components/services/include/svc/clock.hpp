@@ -1,38 +1,39 @@
-// uses-cert: stamp-file GOLD A0A1-58C7-BB12-ED14
+// uses-cert: stamp-file GOLD 9A53-8F8B-5889-1FA5
 /// @file
-/// The local time, valid only after the clock was synchronized.
+/// The time of the device, extrapolated from the best sample received.
 #pragma once
 
-#include <cstdint>
-#include <expected>
+#include <mutex>
+#include <optional>
 
-#include "svc/local_time.hpp"
+#include "svc/clock_view.hpp"
+#include "svc/time_ports.hpp"
 
 namespace svc {
 
-/// Whether the time of the device can be trusted.
-enum class ClockState : std::uint8_t { NotSynced, Synced };
-
-/// Why the clock gives no time.
-enum class ClockError : std::uint8_t { NotSynced };
-
-/// Gives the time of Rome once somebody has synchronized the device; the
-/// instant comes from the caller.
-// uses-cert: stamp GOLD 9F94-1CB8-0E0F-B6C7
-class Clock {
+/// Keeps one sample and adds to it the monotonic time gone by since. Every
+/// method may be called from any task.
+// uses-cert: stamp GOLD 05C2-0FCA-5218-96FA
+class Clock final : public ITimeSink, public IClockView {
 public:
-    /// Records that the time of the device is now right.
-    void markSynced() noexcept;
+    [[nodiscard]] std::expected<void, SyncRefusal> offer(
+        const TimeSample& sample) override;
 
-    /// The local time at the instant, or NotSynced.
     [[nodiscard]] std::expected<LocalTime, ClockError> now(
-        std::int64_t epochSeconds) const;
+        core::Instant<core::ms> at) const override;
 
-    /// Whether the clock was synchronized.
-    [[nodiscard]] ClockState state() const noexcept;
+    [[nodiscard]] std::expected<UtcTime, ClockError> utc(
+        core::Instant<core::ms> at) const override;
+
+    [[nodiscard]] ClockStatus status(
+        core::Instant<core::ms> at) const override;
 
 private:
-    ClockState state_{ClockState::NotSynced};
+    /// A copy of the sample in use.
+    [[nodiscard]] std::optional<TimeSample> current() const;
+
+    mutable std::mutex mutex_;
+    std::optional<TimeSample> sample_;
 };
 
 }  // namespace svc

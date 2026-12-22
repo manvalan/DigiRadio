@@ -14,7 +14,7 @@ namespace svc {
 
 /// Records a recalled station as a choice of the listener made now; volume
 /// and source stay as they are.
-// uses-cert: stamp GOLD 6BEB-C365-A265-9C7A
+// uses-cert: stamp GOLD 1723-D4CD-FDAE-3175
 class LastStationMemory final : public ILastStation {
 public:
     /// Both must outlive this. The choice port protects itself between

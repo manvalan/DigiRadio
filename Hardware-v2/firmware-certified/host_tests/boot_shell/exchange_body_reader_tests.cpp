@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1280-3D5A-66C3-DAA7
+// uses-cert: stamp-file GOLD 4C3D-4FD3-05B2-C4F7
 /// @file
 /// Tests of ExchangeBodyReader: a request body streamed in blocks.
 #include <gtest/gtest.h>
@@ -9,6 +9,7 @@
 #include <span>
 #include <string>
 
+#include "core/text_size.hpp"
 #include "boot/boot_error.hpp"
 #include "boot_shell/exchange_body_reader.hpp"
 #include "fake_esp_http_api.hpp"
@@ -28,7 +29,7 @@ std::string textOf(std::span<const std::uint8_t> bytes)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 4823-F5E4-F420-FA13
+// uses-cert: stamp GOLD A4B0-D62C-2FAC-A05B
 TEST(ExchangeBodyReaderTest, ReportsTheDeclaredLength)
 {
     FakeHttpExchange exchange{boot_shell_test::kStreamedBody};
@@ -36,7 +37,7 @@ TEST(ExchangeBodyReaderTest, ReportsTheDeclaredLength)
     boot_shell::ExchangeBodyReader reader{exchange, storage};
 
     EXPECT_EQ(reader.contentLength(),
-              std::string_view(boot_shell_test::kStreamedBody).size());
+              core::sizeOf(boot_shell_test::kStreamedBody));
 }
 
 // uses-cert: stamp GOLD EFA7-C83D-F954-4924
