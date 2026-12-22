@@ -1,12 +1,12 @@
-// uses-cert: stamp-file GOLD 2DDD-DB05-4AD1-BBE9
+// uses-cert: stamp-file GOLD 32D9-4449-AB52-C5D5
 /// @file
 /// A RadioStack over fakes of the board.
 #pragma once
 
 #include "../boot_shell/fake_timing_apis.hpp"
 #include "../platform_core/fake_gpio_pin.hpp"
-#include "../radio_core/fake_antenna_store.hpp"
 #include "../platform_core/fake_spi_host_api.hpp"
+#include "../radio_core/fake_antenna_store.hpp"
 #include "fake_analog_state.hpp"
 #include "fake_radio_signals.hpp"
 #include "fake_rtos_tick_api.hpp"
