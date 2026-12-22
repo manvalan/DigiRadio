@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EAFB-9065-D683-7668
+// uses-cert: stamp-file GOLD 0A48-8002-FF90-AA41
 /// @file
 /// Session gate: the guard, read on the 64-bit clock.
 
@@ -6,24 +6,25 @@
 
 namespace ble_maint {
 
-// uses-cert: stamp GOLD 8C9D-7395-EE5B-C8B1
+// uses-cert: stamp GOLD 927B-E8F8-0391-D6BE
 SessionGate::SessionGate(BruteForceGuard& guard,
-                         const IWideClock& clock) noexcept
+                         const core::IMonotonicClock& clock) noexcept
     : guard_(guard), clock_(clock)
 {
 }
 
-// uses-cert: stamp GOLD 47C0-6955-4292-2F77
+// uses-cert: stamp GOLD 8E95-C036-C118-9F4D
 SessionVerdict SessionGate::admit() const
 {
-    const bool waiting = guard_.waitMs(clock_.nowMs()) > 0;
+    const bool waiting =
+        guard_.remainingWait(clock_.now()) > core::Delay<core::ms>{0};
     return waiting ? SessionVerdict::Wait : SessionVerdict::Admit;
 }
 
-// uses-cert: stamp GOLD D9C7-5BCF-F220-EFD7
-void SessionGate::failed() { guard_.recordFailure(clock_.nowMs()); }
+// uses-cert: stamp GOLD 324B-BF1E-24CE-1B51
+void SessionGate::failed() { guard_.recordFailure(clock_.now()); }
 
-// uses-cert: stamp GOLD 47B1-B3E5-68C2-0C09
+// uses-cert: stamp GOLD E184-90C2-B191-CDCC
 void SessionGate::succeeded() { guard_.recordSuccess(); }
 
 }  // namespace ble_maint
