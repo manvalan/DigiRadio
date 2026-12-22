@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 35FB-2C10-1707-904B
+// uses-cert: stamp-file GOLD 1ED0-AB9E-EB1D-2BC2
 /// @file
 /// Tests of the status lines the server sends for the boot-path codes.
 #include <gtest/gtest.h>
@@ -13,10 +13,12 @@
 #include "boot/http_types.hpp"
 #include "boot_shell/http_status_line.hpp"
 
-// uses-cert: stamp GOLD 0C31-06B2-5332-FD47
+// uses-cert: stamp GOLD 07E9-D9CA-95D3-0711
 TEST(HttpStatusLineTest, EachBootCodeHasItsStatusLine)
 {
     EXPECT_EQ(boot_shell::statusLineOf(boot::kHttpStatusOk), "200 OK");
+    EXPECT_EQ(boot_shell::statusLineOf(boot::kHttpStatusAccepted),
+              "202 Accepted");
     EXPECT_EQ(boot_shell::statusLineOf(boot::kHttpStatusBadRequest),
               "400 Bad Request");
     EXPECT_EQ(boot_shell::statusLineOf(boot::kHttpStatusNotFound),

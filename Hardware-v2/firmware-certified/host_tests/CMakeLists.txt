@@ -1412,6 +1412,14 @@ target_compile_definitions(no_format_on_mount_tests PRIVATE
 target_link_libraries(no_format_on_mount_tests PRIVATE GTest::gtest_main)
 add_test(NAME no_format_on_mount_tests COMMAND no_format_on_mount_tests)
 
+# Commanded format of the filesystem over HTTP.
+target_sources(net_api PRIVATE ../components/net_api/src/fs_format_endpoint.cpp)
+
+add_executable(fs_format_endpoint_tests net_api/fs_format_endpoint_tests.cpp)
+target_link_libraries(fs_format_endpoint_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME fs_format_endpoint_tests COMMAND fs_format_endpoint_tests)
+
 # Services NVS adapter (10.8).
 add_library(svc_shell_lib
   ../components/services_shell/src/nvs_services_store.cpp)

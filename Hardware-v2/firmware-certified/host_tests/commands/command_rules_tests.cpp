@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4C18-9219-FE2D-F14E
+// uses-cert: stamp-file GOLD 9D25-E04E-DF7E-8EEA
 /// @file
 /// Host tests of the command registry: every command on every channel.
 
@@ -50,6 +50,7 @@ constexpr std::array<ExpectedVerdicts, commands::kCommandCount> kExpected{{
     {CommandId::AudioWrite, Verdict::Allowed, Verdict::Denied},
     {CommandId::AnalogAutoOn, Verdict::Allowed, Verdict::Denied},
     {CommandId::AnalogAutoOff, Verdict::Allowed, Verdict::Allowed},
+    {CommandId::FsFormat, Verdict::Allowed, Verdict::Denied},
 }};
 
 /// True when the side effect writes, erases or confirms an image or a memory,
@@ -193,6 +194,14 @@ TEST(CommandRules, AnalogOnIsHttpOnlyAndAnalogOffIsOnBothChannels)
               Verdict::Allowed);
     EXPECT_EQ(effectOf(CommandId::AnalogOn), SideEffect::AnalogPower);
     EXPECT_EQ(effectOf(CommandId::AnalogOff), SideEffect::AnalogPower);
+}
+
+// uses-cert: stamp GOLD ECCF-D3B1-9ED3-03B4
+TEST(CommandRules, FormattingTheFilesystemIsAnEraseOverHttpOnly)
+{
+    EXPECT_EQ(commands::allows(CommandId::FsFormat, Channel::Ble),
+              Verdict::Denied);
+    EXPECT_EQ(effectOf(CommandId::FsFormat), SideEffect::Erase);
 }
 
 // The preference rows store configuration; only removing it works over BLE.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D614-A520-DF6A-35A6
+// uses-cert: stamp-file GOLD 4DEF-EF9F-D583-71D6
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -123,6 +123,9 @@ constexpr std::string_view kRemoved = "removed";
 constexpr std::string_view kReordered = "reordered";
 constexpr std::string_view kTuned = "tuned";
 constexpr std::string_view kReset = "reset";
+
+/// A request that a later step serves.
+constexpr std::string_view kAccepted = "accepted";
 
 /// Values of "band".
 constexpr std::string_view kBandFm = "fm";

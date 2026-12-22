@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 28DA-274F-2277-4205
+// uses-cert: stamp-file GOLD 0716-8BA9-A55D-59A6
 /// @file
 /// Command registry: which command may arrive over which channel.
 #pragma once
@@ -54,6 +54,8 @@ enum class CommandId : std::uint8_t {
     AnalogAutoOn,
     /// Stores that only a command powers the analog domain on.
     AnalogAutoOff,
+    /// Formats the missing filesystem of U3; every file of it is lost.
+    FsFormat,
 };
 
 /// The channels a command can arrive over.
@@ -145,6 +147,7 @@ constexpr std::array<CommandRule, kCommandCount> kCommandTable{{
     {CommandId::AnalogOff, kBothChannels, SideEffect::AnalogPower},
     {CommandId::AnalogAutoOn, kHttpOnly, SideEffect::ConfigWrite},
     {CommandId::AnalogAutoOff, kBothChannels, SideEffect::ConfigWrite},
+    {CommandId::FsFormat, kHttpOnly, SideEffect::Erase},
 }};
 
 /// The table row of a command, or nothing when the id is not in the table.
@@ -215,6 +218,8 @@ static_assert(allows(CommandId::AudioRead, Channel::Ble) == Verdict::Denied,
               "AudioRead must not be admitted over BLE");
 static_assert(allows(CommandId::AudioWrite, Channel::Ble) == Verdict::Denied,
               "AudioWrite must not be admitted over BLE");
+static_assert(allows(CommandId::FsFormat, Channel::Ble) == Verdict::Denied,
+              "FsFormat must not be admitted over BLE");
 static_assert(allows(CommandId::AnalogOn, Channel::Ble) == Verdict::Denied,
               "AnalogOn must not be admitted over BLE");
 static_assert(allows(CommandId::AnalogOff, Channel::Ble) == Verdict::Allowed,

@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD A9AA-9CB7-8DBF-1580
+// uses-cert: stamp-file GOLD 18E8-844A-20F4-E0AE
 /// @file
 /// Limits and tokens of the JSON exchanged with the app.
 #pragma once
 
 #include <cstddef>
+#include <string_view>
 #include <cstdint>
 
 namespace api {
@@ -170,5 +171,8 @@ constexpr std::size_t kMaxDiagChecks = 32;
 
 /// Most task stacks of a diagnostic report.
 constexpr std::size_t kMaxDiagTasks = 16;
+
+/// Text the caller sends to confirm the format of the filesystem.
+constexpr std::string_view kFsFormatConfirmation = "erase-filesystem";
 
 }  // namespace api
