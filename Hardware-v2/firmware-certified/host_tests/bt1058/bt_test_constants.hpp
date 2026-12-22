@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C4F2-A067-4EED-6EB7
+// uses-cert: stamp-file GOLD C5E9-BC5D-18E3-2921
 /// @file
 /// Values the BT1058 tests use.
 #pragma once
@@ -51,5 +51,9 @@ constexpr std::size_t kLongScanLine = 300;
 
 /// A command budget far above the usual one, in ms.
 constexpr std::uint32_t kSlowBudgetMs = 30000;
+
+/// Seconds a test search asks, and when its listening ends, in ms.
+constexpr std::uint32_t kInquiryS = 10;
+constexpr std::uint32_t kInquiryEndMs = 13000;
 
 }  // namespace bt1058_test
