@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DE34-7C5D-DA0D-4A7C
+// uses-cert: stamp-file GOLD 6A70-EB0A-368E-6ABF
 /// @file
 /// Host tests of the units and of the quantities.
 
@@ -71,10 +71,8 @@ static_assert(!Addable<Level<ddBFS>, Level<dBm>>);
 static_assert(!Truncatable<ddB, ddBFS> && !Truncatable<dBFS, dB>);
 static_assert(ExactlyConvertible<ddegC, degC>);
 static_assert(!ExactlyConvertible<degC, ddegC>);
-static_assert(!Addable<Temperature<ddegC>, Temperature<ddegC>>);
-static_assert(Subtractable<Temperature<ddegC>, Temperature<ddegC>>);
-static_assert(!EqualComparable<Temperature<degC>, Level<dB>>);
-static_assert(!std::is_constructible_v<Temperature<ddegC>, float>);
+static_assert(!EqualComparable<TemperatureInterval<degC>, Level<dB>>);
+static_assert(!std::is_constructible_v<TemperatureInterval<ddegC>, float>);
 static_assert(!std::is_convertible_v<Level<ddBFS>, Level<ddB>>);
 static_assert(!Subtractable<Level<dBFS>, Level<dBFS>>);
 static_assert(!Subtractable<Level<ddBFS>, Level<ddBFS>>);
@@ -126,12 +124,11 @@ TEST(Quantity, ConvertsExactlyToAFinerUnit)
     EXPECT_EQ(convertTo<ddBFS>(Level<dBFS>{kGainDb}).value(), kGainDdb);
 }
 
-// uses-cert: stamp GOLD 2290-D282-18D4-7C4A
-TEST(Quantity, TemperaturesConvertAndDiffer)
+// uses-cert: stamp GOLD 25EA-FE7A-E19E-CDAC
+TEST(Quantity, TemperatureIntervalsConvertExactly)
 {
-    const auto chip = convertTo<ddegC>(Temperature<degC>{kChipDegC});
-    EXPECT_EQ(chip, Temperature<ddegC>{kChipDdegC});
-    EXPECT_EQ(chip - chip, Temperature<ddegC>{0});
+    EXPECT_EQ(convertTo<ddegC>(TemperatureInterval<degC>{kChipDegC}),
+              TemperatureInterval<ddegC>{kChipDdegC});
 }
 
 // uses-cert: stamp GOLD E9DC-A1D6-AC01-2E4A

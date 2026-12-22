@@ -5,13 +5,13 @@
 
 namespace analog_views {
 
-// uses-cert: stamp GOLD 96B2-193D-F2AD-E6AC
+// uses-cert: stamp GOLD F1F8-369B-950C-F3E7
 bool AnalogGateView::analogOn() const
 {
     return gate_.mayUseAnalogPins(clock_.now());
 }
 
-// uses-cert: stamp GOLD 1548-1495-ED99-E7D2
+// uses-cert: stamp GOLD 73E3-EAB8-1744-6580
 core::PowerEpoch AnalogGateView::powerEpoch() const
 {
     return gate_.powerEpoch();

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 36C2-A8E2-6233-8900
+// uses-cert: stamp-file GOLD 11A0-409D-58E9-8B45
 /// @file
 /// A number that carries its unit in its type, and explicit conversions.
 #pragma once
@@ -13,7 +13,7 @@
 namespace core {
 
 /// A count of units; only quantities of the same unit combine.
-// uses-cert: stamp GOLD DB68-087A-0482-61FB
+// uses-cert: stamp GOLD D96C-DB3B-2794-DAFE
 template <Unit U>
 class Quantity {
 public:
@@ -40,11 +40,9 @@ public:
     [[nodiscard]] constexpr auto operator<=>(
         const Quantity &) const noexcept = default;
 
-    /// Sum; the result must fit the representation. Two temperatures
-    /// on the Celsius scale do not add up, so they have no sum.
-    // uses-cert: stamp GOLD 26F3-2425-4364-3A55
+    /// Sum; the result must fit the representation.
+    // uses-cert: stamp GOLD BEAB-456D-AFCD-CC84
     [[nodiscard]] constexpr Quantity operator+(Quantity other) const noexcept
-        requires(!UnitOf<U, dim::Temperature>)
     {
         return Quantity(count_ + other.count_);
     }
@@ -105,10 +103,9 @@ using Level = Quantity<U>;
     return Level<ddB>(to.value() - from.value());
 }
 
-/// A temperature on the Celsius scale; the difference of two is a
-/// temperature in the same unit.
+/// A temperature interval: the difference between two temperatures.
 template <UnitOf<dim::Temperature> U>
-using Temperature = Quantity<U>;
+using TemperatureInterval = Quantity<U>;
 
 /// An electric current.
 template <UnitOf<dim::Current> U>
