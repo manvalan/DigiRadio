@@ -1532,6 +1532,29 @@ target_link_libraries(compact_status_tests PRIVATE ble_maint
   GTest::gtest_main)
 add_test(NAME compact_status_tests COMMAND compact_status_tests)
 
+# ---- dsp_ports: adapters of the DSP task ----
+add_library(dsp_ports
+  ../components/dsp_ports/src/audio_control_adapter.cpp
+  ../components/dsp_ports/src/command_call.cpp
+  ../components/dsp_ports/src/mute_adapter.cpp
+  ../components/dsp_ports/src/profile_mapping.cpp
+  ../components/dsp_ports/src/source_route_adapter.cpp)
+target_include_directories(dsp_ports PUBLIC ../components/dsp_ports/include)
+target_link_libraries(dsp_ports PUBLIC dsp_core svc_source net_api)
+
+add_executable(dsp_ports_tests
+  dsp_ports/audio_control_adapter_tests.cpp
+  dsp_ports/end_to_end_tests.cpp
+  dsp_ports/profile_mapping_tests.cpp
+  dsp_ports/mute_adapter_tests.cpp
+  dsp_ports/source_route_adapter_tests.cpp)
+target_include_directories(dsp_ports_tests PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR}/dsp_core
+  ${CMAKE_CURRENT_SOURCE_DIR}/net_api)
+target_compile_definitions(dsp_ports_tests PRIVATE
+  DSP_PROGRAM_V5_PATH="${DSP_PROGRAM_V5}")
+target_link_libraries(dsp_ports_tests PRIVATE dsp_ports GTest::gtest_main)
+add_test(NAME dsp_ports_tests COMMAND dsp_ports_tests)
 # Analog ports of the other chapters, answered from the gate.
 add_library(analog_views ../components/analog_views/src/analog_gate_view.cpp)
 target_include_directories(analog_views PUBLIC

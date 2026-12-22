@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E991-BAA7-37C8-2BEE
+// uses-cert: stamp-file GOLD B07A-047F-7EEA-9E01
 /// @file
 /// One period of the DSP task: the service step, the mailbox and the
 /// published status.
@@ -28,7 +28,7 @@ struct DspTaskPorts {
 };
 
 /// Runs in the task that owns the SPI bus, every kDspServicePeriodMs.
-// uses-cert: stamp GOLD 193B-D357-42BD-1834
+// uses-cert: stamp GOLD DD98-CA11-E070-8A9A
 class DspTaskTick {
 public:
     /// Touches nothing until the first tick.
@@ -36,14 +36,15 @@ public:
     explicit DspTaskTick(DspTaskPorts ports) noexcept : ports_(ports) {}
 
     /// Steps the service. In Running it carries out at most
-    /// kCommandsPerTick commands; otherwise it refuses every waiting one
-    /// without touching the bus. The status is published before any command
+    /// kCommandsPerTick commands; otherwise it refuses every unanswered one
+    /// without touching the bus: NotPowered in AnalogOff, Unhealthy in any
+    /// other state. The status is published before any command
     /// is answered, so a waiter reads what its command left.
     void tick();
 
 private:
     void serveOne();
-    void refuseAll(DspError cause);
+    void refuseAll(DspState state);
     void publish();
 
     DspTaskPorts ports_;
