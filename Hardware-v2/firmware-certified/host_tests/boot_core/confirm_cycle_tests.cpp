@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E104-2F5C-0802-7FA7
+// uses-cert: stamp-file GOLD D484-49A7-1A96-22F6
 /// @file
 /// Host tests of the confirm cycle: it confirms only after the stability
 /// window with every check passed, and rejects at once on a fault.
@@ -26,14 +26,14 @@ namespace {
 using test_time::at;
 
 /// Health of a board that is working, with the given uptime.
-// uses-cert: stamp GOLD E876-EC23-5AF8-227C
+// uses-cert: stamp GOLD 5DDB-8E3C-0D33-982D
 boot::HealthReport healthAt(core::Delay<core::ms> uptime)
 {
     boot::HealthReport report{};
     report.snapshot = boot::HealthSnapshot{at(uptime), true, true, false,
                                            boot::HistoryHealth::Ok};
     report.reset = boot::ResetKind::PowerOn;
-    report.slot.index = 0;
+    report.slot.index = boot::SlotNumber{0};
     report.slot.content = boot::SlotContent::Production;
     return report;
 }

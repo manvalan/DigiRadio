@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DA49-3494-A075-7C94
+// uses-cert: stamp-file GOLD 7512-7EDB-71C0-956B
 /// @file
 /// Selection and confirmation of the booted image, through the OTA seam.
 #pragma once
@@ -14,7 +14,7 @@ namespace boot_shell {
 
 /// Decides nothing: it forwards the commands of the boot core to the OTA
 /// seam. Only confirmRunning() marks the running image valid.
-// uses-cert: stamp GOLD 0657-E041-40CA-E603
+// uses-cert: stamp GOLD 4649-4D89-2B09-49CD
 class IdfBootControl final : public boot::IBootControl {
 public:
     /// Works through the OTA and restart seams, which must outlive the
@@ -23,7 +23,7 @@ public:
 
     /// Makes the slot with the given index the one booted next.
     [[nodiscard]] std::expected<void, boot::BootError> selectSlot(
-        std::uint8_t index) override;
+        boot::SlotNumber number) override;
 
     /// Marks the running image as good, so that it is not rolled back.
     [[nodiscard]] std::expected<void, boot::BootError> confirmRunning()

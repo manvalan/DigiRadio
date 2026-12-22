@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E894-BF01-7B6C-7DAC
+// uses-cert: stamp-file GOLD A08B-CC64-4F27-E612
 /// @file
 /// Decision to move to a stronger node of the same network.
 #pragma once
@@ -9,6 +9,7 @@
 
 #include "boot/roam_types.hpp"
 #include "core/point.hpp"
+#include "core/quantity.hpp"
 
 namespace boot {
 
@@ -27,7 +28,7 @@ struct RoamInput {
 
 /// Pure rule of the roaming: weak signal for several readings, a node that
 /// is better by the hysteresis, a pause between moves, never during an update.
-// uses-cert: stamp GOLD 3C58-04B2-0023-E101
+// uses-cert: stamp GOLD C634-C4CB-808F-8C01
 class RoamPolicy {
 public:
     /// Starts with no weak reading and no earlier move.
@@ -41,7 +42,7 @@ public:
 
 private:
     /// Counts the weak readings in a row.
-    void countWeak(std::int8_t rssi) noexcept;
+    void countWeak(core::Level<core::dBm> rssi) noexcept;
 
     /// True when the pause since the last move has passed.
     [[nodiscard]] bool pauseElapsed(core::Instant<core::ms> now) const noexcept;
