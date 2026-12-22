@@ -100,6 +100,7 @@ add_library(boot_core
   ../components/boot_core/src/bt_health_section.cpp
   ../components/boot_core/src/health_render.cpp
   ../components/boot_core/src/health_sections.cpp
+  ../components/boot_core/src/group_health_section.cpp
   ../components/boot_core/src/json_writer.cpp
   ../components/boot_core/src/ota_endpoint.cpp
   ../components/boot_core/src/recovery_endpoint.cpp
@@ -1620,7 +1621,50 @@ target_link_libraries(station_tune_endpoint_tests PRIVATE net_api
   GTest::gtest_main)
 add_test(NAME station_tune_endpoint_tests COMMAND station_tune_endpoint_tests)
 
+# ---- composition of the services (10.9) -------------------------------
+add_library(compose_lib
+  ../components/services_shell/src/locked_playback_memory.cpp
+  ../components/services_compose/src/station_load_watch.cpp
+  ../components/services_compose/src/services_boot.cpp
+  ../components/services_compose/src/analog_cycle_view.cpp
+  ../components/services_compose/src/chosen_volume_view.cpp
+  ../components/services_compose/src/selector_resume.cpp
+  ../components/services_compose/src/standby_ledger.cpp
+  ../components/services_compose/src/playback_write_job.cpp
+  ../components/services_compose/src/resume_job.cpp
+  ../components/services_compose/src/source_sync_job.cpp
+  ../components/services_compose/src/stations_health.cpp
+  ../components/services_compose/src/playback_health.cpp
+  ../components/services_compose/src/source_health.cpp)
+target_include_directories(compose_lib PUBLIC
+  ../components/services_compose/include)
+target_link_libraries(compose_lib PUBLIC svc_migration_shell svc_playback
+  svc_source boot_core)
+
+foreach(compose_test services_boot station_load_watch
+    listening_adapters services_jobs health_parts)
+  add_executable(${compose_test}_tests
+    services_compose/${compose_test}_tests.cpp)
+  target_include_directories(${compose_test}_tests PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR})
+  target_link_libraries(${compose_test}_tests PRIVATE compose_lib
+    GTest::gtest_main)
+  add_test(NAME ${compose_test}_tests COMMAND ${compose_test}_tests)
+endforeach()
 add_executable(bt_health_section_tests boot_core/bt_health_section_tests.cpp)
 target_link_libraries(bt_health_section_tests PRIVATE net_api
   GTest::gtest_main)
 add_test(NAME bt_health_section_tests COMMAND bt_health_section_tests)
+
+# ---- boot_core: grouped health section (10.9-N14) ----
+add_executable(group_health_section_tests
+  boot_core/group_health_section_tests.cpp)
+target_link_libraries(group_health_section_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME group_health_section_tests COMMAND group_health_section_tests)
+
+# ---- boot_core: list of periodic works (10.9-N1) ----
+add_executable(periodic_list_tests boot_core/periodic_list_tests.cpp)
+target_link_libraries(periodic_list_tests PRIVATE boot_core
+  GTest::gtest_main)
+add_test(NAME periodic_list_tests COMMAND periodic_list_tests)
