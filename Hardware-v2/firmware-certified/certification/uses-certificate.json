@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 1118
+      "gold": 1122
     },
     "class": {
       "gold": 1120
     },
     "function": {
-      "gold": 4752
+      "gold": 4760
     }
   },
   "failures": {},
@@ -82463,6 +82463,31 @@
     },
     {
       "kind": "module",
+      "name": "components/services/include/svc/stored_volume.hpp",
+      "path": "components/services/include/svc/stored_volume.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        31
+      ],
+      "sha256": "409cb1d72fba0bfaa3cdd3418341e3681e960f24751162bb6d9bb91bc063c23e",
+      "metrics": {
+        "length_lines": 31,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "DFE7-F1A0-34DC-D337",
+      "children": []
+    },
+    {
+      "kind": "module",
       "name": "components/services/include/svc/tune_target_codec.hpp",
       "path": "components/services/include/svc/tune_target_codec.hpp",
       "language": "cpp",
@@ -90779,6 +90804,172 @@
               "children": []
             }
           ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/services/src/stored_volume.cpp",
+      "path": "components/services/src/stored_volume.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        53
+      ],
+      "sha256": "0b463beff4fbb160e774f9459c394a39b735926edff3925ff609ed334920a8c0",
+      "metrics": {
+        "length_lines": 53,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "14E0-0043-02DE-B3F4",
+      "children": [
+        {
+          "kind": "function",
+          "name": "svc::appendTenths",
+          "path": "components/services/src/stored_volume.cpp",
+          "language": "cpp",
+          "lines": [
+            14,
+            20
+          ],
+          "sha256": "346705be73d96d6a2520346474fb664c5f6370aadfb140a0f0e8ba8333bce074",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0670-B8CA-246C-F545",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "svc::appendVolume",
+          "path": "components/services/src/stored_volume.cpp",
+          "language": "cpp",
+          "lines": [
+            24,
+            27
+          ],
+          "sha256": "c8bb72c8f3ee414d68d6e1a2100e023aab60c53cd13dff8f917875b876dcec63",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 4,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "304B-4EC7-9B91-8784",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "svc::readVolume",
+          "path": "components/services/src/stored_volume.cpp",
+          "language": "cpp",
+          "lines": [
+            29,
+            40
+          ],
+          "sha256": "c92e54b86466327de1c2c3fb50eb84c09942ec6cc33a2c90a4d0eead7a3aacb8",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "01D2-DC39-A6CE-7BE9",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "svc::withWideVolume",
+          "path": "components/services/src/stored_volume.cpp",
+          "language": "cpp",
+          "lines": [
+            42,
+            51
+          ],
+          "sha256": "373764e569d2c3fcdb72b88ced387c8f852461c35d7f6da98442e2845843b270",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "810B-2ECB-E907-4C1D",
+          "children": []
         }
       ]
     },
@@ -211623,6 +211814,197 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/services/stored_volume_test_constants.hpp",
+      "path": "host_tests/services/stored_volume_test_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        40
+      ],
+      "sha256": "27b0702890cae4edd86fbe9e722322a3431661dc9bd1045cc3b0f88ee4538015",
+      "metrics": {
+        "length_lines": 40,
+        "max_line_width": 59,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "C36F-C803-EC34-4902",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/services/stored_volume_tests.cpp",
+      "path": "host_tests/services/stored_volume_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        45
+      ],
+      "sha256": "9f298bbff7373eabd6e2dd275a7005b6c9e55d97b9d7cd264f6538185b013464",
+      "metrics": {
+        "length_lines": 45,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "8FED-66CA-9724-4A8E",
+      "children": [
+        {
+          "kind": "function",
+          "name": "TEST(StoredVolume,IsWrittenInTenthsLowByteFirst)",
+          "path": "host_tests/services/stored_volume_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            17,
+            22
+          ],
+          "sha256": "e203fad6635029115189136e011fbd1161b86d5c3f79a4dc69da538bdfff0b27",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7533-9815-AC11-CAA2",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(StoredVolume,IsReadBackFromItsOffset)",
+          "path": "host_tests/services/stored_volume_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            24,
+            30
+          ],
+          "sha256": "442aab1fa708b3ce4c32eac1b8be712fb76962d9d6213deab1f619e3855102dd",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9606-0819-9CE8-5F23",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(StoredVolume,OutsideTheRangeIsNothing)",
+          "path": "host_tests/services/stored_volume_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            32,
+            36
+          ],
+          "sha256": "3ba746287351c78334d65755500203554e9a9193d9a84a69d6733875c88a852b",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 45,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BB5A-04BD-611A-99F9",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(StoredVolume,AWholeDecibelByteIsWidenedInPlace)",
+          "path": "host_tests/services/stored_volume_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            38,
+            43
+          ],
+          "sha256": "085d4a9968e71b3e6d6a11c0ad1076bcd23e0b09d6868a26c8fab85f820517e5",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6B0C-4818-211B-3195",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/services/typed_values.hpp",
       "path": "host_tests/services/typed_values.hpp",
       "language": "cpp",
@@ -223992,5 +224374,5 @@
       ]
     }
   ],
-  "certificate_id": "2D78-91F0-E1C9-0D5B"
+  "certificate_id": "53AA-B6D4-44B6-1E76"
 }
