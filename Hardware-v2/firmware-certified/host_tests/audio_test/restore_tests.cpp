@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 3A1B-9C4F-668A-3FD1
+// uses-cert: stamp-file GOLD 743B-4677-67B7-6E43
 /// @file
 /// A test signal that does not go back: retry, reload, mute with fault.
 
 #include <gtest/gtest.h>
 
 #include "atest/audio_test_constants.hpp"
+#include "atest/restore_guard.hpp"
 #include "atest/runner.hpp"
 #include "fake_board.hpp"
 
@@ -60,6 +61,25 @@ TEST_F(RestoreTest, AStuckSignalMutesTheSpeakerAndReloadsOnce)
     EXPECT_EQ(board_.sound.output, dsp::MuteState::Muted);
     EXPECT_EQ(report.restore, Restore::MutedWithFault);
     EXPECT_EQ(report.overall, Overall::Fail);
+}
+
+/// The lines leave the speaker muted; a guard that finds it open with the
+/// tone on must close it before anything else.
+// uses-cert: stamp GOLD FEA4-AE9E-3960-9687
+TEST_F(RestoreTest, ATonePlayingOnAnOpenSpeakerIsMutedBeforeTheReload)
+{
+    const dsp::DspRestorePoint point{
+        board_.sound.volume, board_.sound.output, board_.sound.signal};
+    board_.sound.signal = dsp::TestSignal::Tone;
+    board_.dsp.fault.refusals = fakes::kStuckForGood;
+    board_.dsp.fault.reloadRefused = true;
+    Restore outcome = Restore::Done;
+    {
+        const RestoreGuard guard{board_.ports, point, outcome};
+    }
+    EXPECT_EQ(board_.dsp.fault.speakerAtReload, dsp::MuteState::Muted);
+    EXPECT_EQ(board_.sound.output, dsp::MuteState::Muted);
+    EXPECT_EQ(outcome, Restore::MutedWithFault);
 }
 
 // uses-cert: stamp GOLD 9E68-65C2-680C-4BE2
