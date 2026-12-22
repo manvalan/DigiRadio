@@ -1,6 +1,6 @@
-// uses-cert: stamp-file GOLD E678-5B7F-1FC0-E2CD
+// uses-cert: stamp-file GOLD D7C9-7255-767F-DC09
 /// @file
-/// Fakes of the Wi-Fi and restart ports.
+/// Fakes of the Wi-Fi ports.
 #pragma once
 
 #include <cstddef>
@@ -8,7 +8,6 @@
 #include <string>
 #include <vector>
 
-#include "api/restart_scheduler.hpp"
 #include "api/wifi_scan.hpp"
 #include "api/wifi_setup.hpp"
 
@@ -79,26 +78,6 @@ public:
             return std::unexpected(*failure);
         }
         return report;
-    }
-};
-
-/// A scheduler that only records the delays asked.
-// uses-cert: stamp GOLD F9EE-7F08-6871-1BBB
-class FakeRestartScheduler final : public api::IRestartScheduler {
-public:
-    /// Failure every call answers, when set.
-    std::optional<api::PortFailure> failure;
-    /// Delay of every restart asked.
-    std::vector<core::Delay<core::s>> delays;
-
-    /// Records the request.
-    // uses-cert: stamp GOLD 1611-FD0A-00BB-F07A
-    [[nodiscard]] std::expected<void, api::PortFailure> restartAfter(
-        core::Delay<core::s> after) override
-    {
-        delays.push_back(after);
-        return failure ? std::unexpected(*failure)
-                       : std::expected<void, api::PortFailure>{};
     }
 };
 
