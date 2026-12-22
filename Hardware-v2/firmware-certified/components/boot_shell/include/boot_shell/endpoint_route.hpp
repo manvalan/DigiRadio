@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD E98C-9419-2BE0-68AD
+// uses-cert: stamp-file GOLD 60EC-591A-A67F-04D5
 /// @file
 /// Route of a boot endpoint: the request, with its text body when it has one,
 /// is answered by the endpoint's handle().
 #pragma once
 
 #include <array>
+#include <atomic>
 #include <cstdint>
 #include <expected>
 #include <string>
@@ -21,7 +22,7 @@ namespace boot_shell {
 /// Serves one path and method with an endpoint of the boot core, and keeps
 /// track of whether a request has been answered. A body longer than
 /// the limit of the route is refused, and so is one that can not be read.
-// uses-cert: stamp GOLD 6585-D14A-2E0F-012E
+// uses-cert: stamp GOLD A309-0D63-F56B-6E33
 class EndpointRoute final : public IEspHttpHandler {
 public:
     /// Serves the endpoint on the path and method, which must outlive the
@@ -49,7 +50,9 @@ private:
     boot::HttpMethod method_;
     std::string path_;
     std::size_t maxBodyBytes_;
-    bool served_ = false;
+    /// Written by the server task, read by the health and confirm tasks.
+    /// Relaxed: the flag publishes no other data.
+    std::atomic<bool> served_ = false;
     std::array<std::uint8_t, kRequestBodyBlockBytes> block_{};
 };
 

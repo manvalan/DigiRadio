@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BEB9-0197-3223-3D57
+// uses-cert: stamp-file GOLD 7AD4-E7FA-C461-396E
 /// @file
 /// Fakes of the seams of the BT1058 service, and the rig that ties them.
 #pragma once
@@ -109,7 +109,7 @@ public:
 };
 
 /// Fixture: the service over the fakes.
-// uses-cert: stamp GOLD 467D-5818-7957-09B9
+// uses-cert: stamp GOLD 459B-8096-638A-052E
 class ServiceFixture : public ::testing::Test {
 protected:
     /// The fakes the service works with.
@@ -140,11 +140,12 @@ protected:
     // uses-cert: stamp GOLD 633B-4B26-10D9-EAEB
     boot::BtStatus status() const { return board_.cell.get(); }
 
-    // uses-cert: stamp GOLD FE17-A32D-F9C0-BF02
+    // uses-cert: stamp GOLD E0B5-CF69-FDF8-2B7E
     void step()
     {
         nowMs_ += kStepMs;
-        service_.tick(nowMs_);
+        service_.tick(core::Instant<core::ms>{
+            core::Delay<core::ms>{nowMs_}});
     }
 
     /// Ticks until the module is waited for.

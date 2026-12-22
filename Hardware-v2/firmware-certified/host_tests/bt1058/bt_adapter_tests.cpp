@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0A75-CEAE-5814-8025
+// uses-cert: stamp-file GOLD FE00-5461-6842-732E
 /// @file
 /// Host tests of the adapters that join the BT1058 to the board layer: its
 /// control pins over GPIO and its view of the analog supply.
@@ -40,15 +40,18 @@ const platform::ExplicitCommand kCommand =
         platform::CommandSource::Ble);
 
 /// A clock that shows the time it is told.
-// uses-cert: stamp GOLD 7C39-2480-9A82-682B
-class SetClock final : public boot::IClock {
+// uses-cert: stamp GOLD 6F61-0CD7-47AA-63D6
+class SetClock final : public core::IMonotonicClock {
 public:
     /// The time the next reads see, in ms.
-    std::uint32_t now = kStartMs;
+    std::uint32_t timeMs = kStartMs;
 
     /// The time it was told.
-    // uses-cert: stamp GOLD 5F43-9767-D662-3C2B
-    [[nodiscard]] std::uint32_t nowMs() const override { return now; }
+    // uses-cert: stamp GOLD ACAA-A2D3-2F6E-CE6D
+    [[nodiscard]] core::Instant<core::ms> now() const override
+    {
+        return core::Instant<core::ms>{core::Delay<core::ms>{timeMs}};
+    }
 };
 
 /// A view that answers as told and notes when it was looked at.
@@ -242,12 +245,12 @@ TEST_P(BtGpioPinsEachPin, FloatReleasesWithoutLookingAtTheSupply)
     EXPECT_EQ(rig.pins.refusedDrives(), 0U);
 }
 
-// uses-cert: stamp GOLD 9FF2-20E4-DC21-1AD1
+// uses-cert: stamp GOLD CEB2-AD42-FAD6-DEA4
 TEST_P(BtGpioPinsEachPin, TheSupplyIsReadAgainBeforeEveryLevel)
 {
     PinsRig rig;
     rig.pins.set(GetParam(), BtPinMode::Low);
-    rig.clock.now = kSettledMs;
+    rig.clock.timeMs = kSettledMs;
     rig.pins.set(GetParam(), BtPinMode::High);
     rig.pins.set(GetParam(), BtPinMode::High);
     const std::vector<std::uint32_t> expected{kStartMs, kSettledMs, kSettledMs};

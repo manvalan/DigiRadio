@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0248-A471-5CA8-3E76
+// uses-cert: stamp-file GOLD BE36-31F2-6A36-084A
 /// @file
 /// Physical presence: a power-on boot, and the window right after it.
 
@@ -8,17 +8,17 @@
 
 namespace ble_maint {
 
-// uses-cert: stamp GOLD E3DE-CAAA-7408-453B
+// uses-cert: stamp GOLD 7F15-69E2-1752-CD27
 PhysicalPresence::PhysicalPresence(const boot::IResetHistory& resets) noexcept
     : resets_(resets)
 {
 }
 
-// uses-cert: stamp GOLD D9C9-F9AA-9D06-F154
-bool PhysicalPresence::isPresent(std::uint64_t nowMs) const noexcept
+// uses-cert: stamp GOLD 49CF-A566-DBE4-76D8
+bool PhysicalPresence::isPresent(core::Instant<core::ms> now) const noexcept
 {
     return resets_.lastReset() == boot::ResetKind::PowerOn &&
-           nowMs < kRecoveryWindowMs;
+           now.fromOrigin() < kRecoveryWindow;
 }
 
 }  // namespace ble_maint
