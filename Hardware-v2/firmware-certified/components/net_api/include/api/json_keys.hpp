@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E6D4-70C1-C7C6-B9AD
+// uses-cert: stamp-file GOLD 592D-7A69-3951-7C68
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -111,6 +111,18 @@ constexpr std::string_view kMillivolts = "mv";
 constexpr std::string_view kPercent = "percent";
 constexpr std::string_view kChargerStatus = "bq_status";
 constexpr std::string_view kChargerFault = "bq_fault";
+
+/// Members of service following.
+constexpr std::string_view kEnabled = "enabled";
+constexpr std::string_view kHunts = "hunts";
+constexpr std::string_view kSwitches = "switches";
+constexpr std::string_view kLastFromKhz = "last_from_khz";
+constexpr std::string_view kLastToKhz = "last_to_khz";
+constexpr std::string_view kDabHunts = "dab_hunts";
+constexpr std::string_view kDabSwitches = "dab_switches";
+constexpr std::string_view kDabReturnMin = "dab_return_min";
+constexpr std::string_view kOnFmFallback = "on_fm_fallback";
+constexpr std::string_view kDabReturns = "dab_returns";
 
 }  // namespace api::keys
 

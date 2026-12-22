@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 33C1-A746-FE77-4CAB
+// uses-cert: stamp-file GOLD B46D-6F11-6D8D-9CB2
 /// @file
 /// A RadioStack over fakes of the board.
 #pragma once
@@ -9,6 +9,8 @@
 #include "fake_radio_signals.hpp"
 #include "fake_reopenable_spi.hpp"
 #include "fake_rtos_tick_api.hpp"
+#include "../radio_core/fake_af_store.hpp"
+#include "../radio_core/fake_radio_use.hpp"
 #include "../radio_core/fake_xtal_stores.hpp"
 #include "radio/boot_constants.hpp"
 #include "radio_shell/radio_stack.hpp"
@@ -69,7 +71,7 @@ struct RigSystem {
 };
 
 /// Every seam of the radio, and the radio over them.
-// uses-cert: stamp GOLD C478-28B4-29C9-F224
+// uses-cert: stamp GOLD 4B8F-B751-C93B-FE79
 struct RadioStackRig {
     /// The board.
     RigBoard board;
@@ -79,20 +81,24 @@ struct RadioStackRig {
     radio_test::FakeXtalStore store;
     /// Legacy record of the EEPROM.
     radio_test::FakeLegacyXtal legacy;
+    /// Settings of following.
+    radio_test::FakeAfStore following;
+    /// What the user listens to.
+    radio_test::FakeRadioUse use;
     /// What the stack takes from the board.
-    // uses-cert: stamp GOLD 2247-EA25-7AFB-89A2
+    // uses-cert: stamp GOLD F1DE-F089-D369-ACE7
     [[nodiscard]] radio_shell::RadioBoardSeams boardSeams()
     {
         return {board.analog, board.rstb, board.smode, board.intb,
-                board.spi,    board.flash, {store, legacy}};
+                board.spi,    board.flash, {{store, legacy}, following}};
     }
 
     /// Time and tasks of the stack.
-    // uses-cert: stamp GOLD B8D6-7938-E2F8-C486
+    // uses-cert: stamp GOLD 6649-48BF-78C6-6ACF
     [[nodiscard]] radio_shell::RadioSystemSeams systemSeams()
     {
         return {system.timer,   system.uptime, system.ticks, system.signals,
-                system.monitor, system.tasks,  system.run};
+                system.monitor, {system.tasks, system.run}, use};
     }
 
     /// The unit under test.

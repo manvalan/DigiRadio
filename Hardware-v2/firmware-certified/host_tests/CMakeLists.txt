@@ -1097,6 +1097,22 @@ add_library(radio_core
   ../components/radio_core/src/reply_bytes.cpp
   ../components/radio_core/src/dab_signal.cpp
   ../components/radio_core/src/dab_service_list.cpp
+  ../components/radio_core/src/dab_events.cpp
+  ../components/radio_core/src/dab_linking.cpp
+  ../components/radio_core/src/dab_link_store.cpp
+  ../components/radio_core/src/dab_link_reader.cpp
+  ../components/radio_core/src/follow_desk.cpp
+  ../components/radio_core/src/hunt_gate.cpp
+  ../components/radio_core/src/fm_follow_policy.cpp
+  ../components/radio_core/src/fm_station_identity.cpp
+  ../components/radio_core/src/fm_hunt.cpp
+  ../components/radio_core/src/fm_following.cpp
+  ../components/radio_core/src/dab_return.cpp
+  ../components/radio_core/src/dab_follow_policy.cpp
+  ../components/radio_core/src/dab_hunt.cpp
+  ../components/radio_core/src/dab_following.cpp
+  ../components/radio_core/src/af_control_box.cpp
+  ../components/radio_core/src/follow_controller.cpp
   ../components/radio_core/src/fm_frequency.cpp
   ../components/radio_core/src/fm_command.cpp
   ../components/radio_core/src/fm_signal.cpp
@@ -1210,6 +1226,36 @@ add_executable(dab_signal_tests radio_core/dab_signal_tests.cpp)
 target_include_directories(dab_signal_tests PRIVATE radio_core)
 target_link_libraries(dab_signal_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME dab_signal_tests COMMAND dab_signal_tests)
+
+add_executable(dab_events_tests radio_core/dab_events_tests.cpp)
+target_include_directories(dab_events_tests PRIVATE radio_core)
+target_link_libraries(dab_events_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME dab_events_tests COMMAND dab_events_tests)
+
+add_executable(dab_linking_tests radio_core/dab_linking_tests.cpp)
+target_include_directories(dab_linking_tests PRIVATE radio_core)
+target_link_libraries(dab_linking_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME dab_linking_tests COMMAND dab_linking_tests)
+
+add_executable(follow_desk_tests radio_core/follow_desk_tests.cpp)
+target_include_directories(follow_desk_tests PRIVATE radio_core)
+target_link_libraries(follow_desk_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME follow_desk_tests COMMAND follow_desk_tests)
+
+add_executable(fm_following_tests radio_core/fm_following_tests.cpp)
+target_include_directories(fm_following_tests PRIVATE radio_core)
+target_link_libraries(fm_following_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME fm_following_tests COMMAND fm_following_tests)
+
+add_executable(dab_following_tests radio_core/dab_following_tests.cpp)
+target_include_directories(dab_following_tests PRIVATE radio_core)
+target_link_libraries(dab_following_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME dab_following_tests COMMAND dab_following_tests)
+
+add_executable(af_control_box_tests radio_core/af_control_box_tests.cpp)
+target_include_directories(af_control_box_tests PRIVATE radio_core)
+target_link_libraries(af_control_box_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME af_control_box_tests COMMAND af_control_box_tests)
 
 add_executable(dab_service_list_tests radio_core/dab_service_list_tests.cpp)
 target_include_directories(dab_service_list_tests PRIVATE radio_core)
@@ -1421,6 +1467,7 @@ add_library(radio_shell_logic
   ../components/radio_shell/src/epoch_spi_device.cpp
   ../components/radio_shell/src/radio_parts_board.cpp
   ../components/radio_shell/src/radio_stack.cpp
+  ../components/radio_shell/src/nvs_af_settings_store.cpp
   ../components/radio_shell/src/nvs_xtal_store.cpp
   ../components/radio_shell/src/eeprom_xtal_record.cpp)
 target_include_directories(radio_shell_logic PUBLIC
@@ -1471,7 +1518,9 @@ add_library(net_api
   ../components/net_api/src/station_recall.cpp
   ../components/net_api/src/station_tune_endpoint.cpp
   ../components/net_api/src/station_recaller.cpp
-  ../components/net_api/src/analog_endpoints.cpp)
+  ../components/net_api/src/analog_endpoints.cpp
+  ../components/net_api/src/af_codec.cpp
+  ../components/net_api/src/af_endpoint.cpp)
 target_include_directories(net_api PUBLIC ../components/net_api/include)
 target_link_libraries(net_api PUBLIC commands core boot_core svc_stations
   power_core radio_core)
@@ -1941,7 +1990,8 @@ add_library(radio_api
   ../components/radio_api/src/xtal_diag.cpp
   ../components/radio_api/src/calibration_map.cpp
   ../components/radio_api/src/calibration_control_adapter.cpp
-  ../components/radio_api/src/crystal_proposal_memory.cpp)
+  ../components/radio_api/src/crystal_proposal_memory.cpp
+  ../components/radio_api/src/af_follow_adapter.cpp)
 target_include_directories(radio_api PUBLIC
   ../components/radio_api/include)
 target_link_libraries(radio_api PUBLIC radio_core net_api)
@@ -2365,6 +2415,14 @@ add_executable(crystal_resolver_tests
 target_link_libraries(crystal_resolver_tests
   PRIVATE radio_core GTest::gtest_main)
 add_test(NAME crystal_resolver_tests COMMAND crystal_resolver_tests)
+add_executable(nvs_af_settings_store_tests
+  radio_shell/nvs_af_settings_store_tests.cpp)
+target_include_directories(nvs_af_settings_store_tests PRIVATE radio_core
+  boot_shell platform_core)
+target_link_libraries(nvs_af_settings_store_tests
+  PRIVATE radio_shell_logic boot_shell_fakes GTest::gtest_main)
+add_test(NAME nvs_af_settings_store_tests
+  COMMAND nvs_af_settings_store_tests)
 add_executable(crystal_adapters_tests
   radio_shell/crystal_adapters_tests.cpp)
 target_include_directories(crystal_adapters_tests PRIVATE radio_core
@@ -2753,6 +2811,22 @@ add_test(NAME scan_health_tests COMMAND scan_health_tests)
 add_executable(json_writer_tests boot_core/json_writer_tests.cpp)
 target_link_libraries(json_writer_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME json_writer_tests COMMAND json_writer_tests)
+
+add_executable(follow_controller_tests
+  radio_core/follow_controller_tests.cpp)
+target_include_directories(follow_controller_tests PRIVATE radio_core)
+target_link_libraries(follow_controller_tests
+  PRIVATE radio_core GTest::gtest_main)
+add_test(NAME follow_controller_tests COMMAND follow_controller_tests)
+
+add_executable(af_endpoint_tests net_api/af_endpoint_tests.cpp)
+target_link_libraries(af_endpoint_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME af_endpoint_tests COMMAND af_endpoint_tests)
+
+add_executable(af_follow_adapter_tests radio_api/af_follow_adapter_tests.cpp)
+target_link_libraries(af_follow_adapter_tests
+  PRIVATE radio_api GTest::gtest_main)
+add_test(NAME af_follow_adapter_tests COMMAND af_follow_adapter_tests)
 
 add_executable(confirm_race_tests boot_core/confirm_race_tests.cpp)
 target_link_libraries(confirm_race_tests

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2BB8-0525-AAE2-4131
+// uses-cert: stamp-file GOLD A3D6-3E2F-E4D4-F80D
 /// @file
 /// The seek commands.
 
@@ -15,13 +15,14 @@ namespace radio {
 namespace {
 
 /// Where a seek stands, from the status byte and the signal.
-// uses-cert: stamp GOLD 85C8-36E6-2B5E-36C9
+// uses-cert: stamp GOLD 818C-5278-866C-AD36
 SeekPhase phaseOf(const SiReply& reply, const FmSignal& signal) noexcept
 {
     if (!stcReached(reply)) {
         return SeekPhase::Running;
     }
-    return signal.valid ? SeekPhase::Found : SeekPhase::BandLimit;
+    return signal.validity == SignalValidity::Valid
+               ? SeekPhase::Found : SeekPhase::BandLimit;
 }
 
 /// What BLTF says of a reply that parsed.

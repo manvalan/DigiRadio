@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 056F-E6D8-0D8A-1261
+// uses-cert: stamp-file GOLD 08DC-64E7-DDFE-1FDF
 /// @file
 /// The collection of the stations.
 
@@ -11,10 +11,11 @@ namespace radio {
 namespace {
 
 /// Whether the measure is a station for the list.
-// uses-cert: stamp GOLD 4045-B829-7755-9583
+// uses-cert: stamp GOLD F9E6-2885-D109-30B6
 bool isStation(const FmSignal& signal) noexcept
 {
-    return signal.valid && signal.rssiDbuv >= kScanMinRssiDbuv &&
+    return signal.validity == SignalValidity::Valid &&
+           signal.rssi.dbuv >= kScanMinRssiDbuv &&
            signal.snr.value() >= kScanMinSnrDb;
 }
 
