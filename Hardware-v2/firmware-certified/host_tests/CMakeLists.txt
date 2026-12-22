@@ -1611,7 +1611,8 @@ add_library(dsp_ports
   ../components/dsp_ports/src/mute_adapter.cpp
   ../components/dsp_ports/src/profile_mapping.cpp
   ../components/dsp_ports/src/routed_source_adapter.cpp
-  ../components/dsp_ports/src/source_route_adapter.cpp)
+  ../components/dsp_ports/src/source_route_adapter.cpp
+  ../components/dsp_ports/src/u14_control_adapter.cpp)
 target_include_directories(dsp_ports PUBLIC ../components/dsp_ports/include)
 target_link_libraries(dsp_ports PUBLIC dsp_core svc_source net_api)
 
@@ -1622,12 +1623,16 @@ add_executable(dsp_ports_tests
   dsp_ports/profile_mapping_tests.cpp
   dsp_ports/mute_adapter_tests.cpp
   dsp_ports/routed_source_adapter_tests.cpp
-  dsp_ports/source_route_adapter_tests.cpp)
+  dsp_ports/source_route_adapter_tests.cpp
+  dsp_ports/u14_control_adapter_tests.cpp)
 target_include_directories(dsp_ports_tests PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR}
   ${CMAKE_CURRENT_SOURCE_DIR}/dsp_core
   ${CMAKE_CURRENT_SOURCE_DIR}/net_api)
 target_compile_definitions(dsp_ports_tests PRIVATE
-  DSP_PROGRAM_V5_PATH="${DSP_PROGRAM_V5}")
+  DSP_PROGRAM_V5_PATH="${DSP_PROGRAM_V5}"
+  SELFBOOT_V5_PATH="${DSP_DATA}/selfboot_v5.bin"
+  EEPROM_WRITER_PATH="${DSP_DATA}/eeprom_writer.bin")
 target_link_libraries(dsp_ports_tests PRIVATE dsp_ports GTest::gtest_main)
 add_test(NAME dsp_ports_tests COMMAND dsp_ports_tests)
 add_executable(health_sections_tests boot_core/health_sections_tests.cpp)

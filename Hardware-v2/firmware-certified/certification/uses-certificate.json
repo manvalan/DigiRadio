@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 1265
+      "gold": 1268
     },
     "class": {
-      "gold": 1257
+      "gold": 1260
     },
     "function": {
-      "gold": 5390
+      "gold": 5400
     }
   },
   "failures": {},
@@ -61532,6 +61532,94 @@
     },
     {
       "kind": "module",
+      "name": "components/dsp_ports/include/dsp_ports/u14_control_adapter.hpp",
+      "path": "components/dsp_ports/include/dsp_ports/u14_control_adapter.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        36
+      ],
+      "sha256": "34eff8fcb02538bfc63aa71454c6f3b990154bf15bebfb70318d0cd0688f8080",
+      "metrics": {
+        "length_lines": 33,
+        "max_line_width": 73,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "72A9-97F3-8C8E-2641",
+      "children": [
+        {
+          "kind": "class",
+          "name": "dsp_ports::U14ControlAdapter",
+          "path": "components/dsp_ports/include/dsp_ports/u14_control_adapter.hpp",
+          "language": "cpp",
+          "lines": [
+            16,
+            34
+          ],
+          "sha256": "cf73ec7e2682757e4ef3843a3ddb36bcaed482814cf81e7d8095ec39153008ef",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 3,
+            "length_lines": 18,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 3
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C7FE-4C62-5700-7258",
+          "children": [
+            {
+              "kind": "function",
+              "name": "dsp_ports::U14ControlAdapter::U14ControlAdapter",
+              "path": "components/dsp_ports/include/dsp_ports/u14_control_adapter.hpp",
+              "language": "cpp",
+              "lines": [
+                20,
+                21
+              ],
+              "sha256": "41abaf54d02c4aaa47648e9fd40ddf7e1c7a5eec01aab426a1d582a4f2e328d2",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 2,
+                "max_line_width": 65,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "A7E9-658E-874E-B11E",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/dsp_ports/src/audio_control_adapter.cpp",
       "path": "components/dsp_ports/src/audio_control_adapter.cpp",
       "language": "cpp",
@@ -62861,6 +62949,228 @@
               "level": "gold",
               "certified": true,
               "stamp": "63F1-D0D2-6FB0-AFAE",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/dsp_ports/src/u14_control_adapter.cpp",
+      "path": "components/dsp_ports/src/u14_control_adapter.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        94
+      ],
+      "sha256": "3de1b5f9554038481a7836eb5798364389e2b69bb4d24a138e0616a19a514e08",
+      "metrics": {
+        "length_lines": 88,
+        "max_line_width": 79,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "45F5-B7F5-A5C6-7AB7",
+      "children": [
+        {
+          "kind": "function",
+          "name": "dsp_ports::reasonOf",
+          "path": "components/dsp_ports/src/u14_control_adapter.cpp",
+          "language": "cpp",
+          "lines": [
+            38,
+            45
+          ],
+          "sha256": "38048d5c58ee069ee3ca527363a9a3b9bd5967efc0ff7eef8fb291a6f434dbe5",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 8,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "60EE-BE31-3CF6-C4C7",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "dsp_ports::failureOf",
+          "path": "components/dsp_ports/src/u14_control_adapter.cpp",
+          "language": "cpp",
+          "lines": [
+            49,
+            54
+          ],
+          "sha256": "57766a296457b948dc413c3b05e804099488e2f3513e83ac0228fad068fa71ef",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 6,
+            "max_line_width": 51,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9432-DCD7-A52E-9B80",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "dsp_ports::viewOf",
+          "path": "components/dsp_ports/src/u14_control_adapter.cpp",
+          "language": "cpp",
+          "lines": [
+            58,
+            73
+          ],
+          "sha256": "db58b75f8c681c3ac70bcf149d0250a21dab0b41d278f76e4ee943708f4bac2a",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 16,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "49CE-93C8-97DE-33F2",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "dsp_ports::U14ControlAdapter",
+          "path": "components/dsp_ports/src/u14_control_adapter.cpp",
+          "language": "cpp",
+          "lines": [
+            78,
+            92
+          ],
+          "sha256": "93ba703f272e0badc534198047732b0640959dd0648931b728e8f21b79864403",
+          "metrics": {
+            "length_lines": 14
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B41E-A757-0A5A-FD7F",
+          "children": [
+            {
+              "kind": "function",
+              "name": "dsp_ports::U14ControlAdapter::status",
+              "path": "components/dsp_ports/src/u14_control_adapter.cpp",
+              "language": "cpp",
+              "lines": [
+                78,
+                81
+              ],
+              "sha256": "cd7a466783dc6cda29b2d3a78d4e3181b2cd42664e0c032577c8a36532852a3b",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 79,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D577-0F51-3A96-3E03",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "dsp_ports::U14ControlAdapter::read",
+              "path": "components/dsp_ports/src/u14_control_adapter.cpp",
+              "language": "cpp",
+              "lines": [
+                84,
+                92
+              ],
+              "sha256": "f9546ae1a7f50dcfdffb9db2c6214eb6ecf5c4512988b27d478a2bbfa511367f",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 9,
+                "max_line_width": 62,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2746-097F-E519-FCED",
               "children": []
             }
           ]
@@ -191216,6 +191526,199 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/dsp_ports/u14_control_adapter_tests.cpp",
+      "path": "host_tests/dsp_ports/u14_control_adapter_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        79
+      ],
+      "sha256": "c44a7b4c1070e180dee4eb60bcc4c48139e4fc72e75ae507d8777ba420d8fbe9",
+      "metrics": {
+        "length_lines": 73,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "4232-600D-F691-755B",
+      "children": [
+        {
+          "kind": "class",
+          "name": "Rig",
+          "path": "host_tests/dsp_ports/u14_control_adapter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            17,
+            27
+          ],
+          "sha256": "00cbe329c782ca4347ba0e50afa79b512f5cae47a2a3084c1c850bd140fb6014",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 1,
+            "length_lines": 10,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A5DB-F2D6-CF96-6EE7",
+          "children": [
+            {
+              "kind": "function",
+              "name": "Rig::Rig",
+              "path": "host_tests/dsp_ports/u14_control_adapter_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                19,
+                23
+              ],
+              "sha256": "b07b014e269f28fffb56ff4198317a2116bfe4a22bdc09cd7c41e60984c50f83",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 52,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D76C-D5BD-96B3-A3DF",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "TEST(U14ControlAdapter,ReadsOnACommandAndShowsTheVerdict)",
+          "path": "host_tests/dsp_ports/u14_control_adapter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            33,
+            47
+          ],
+          "sha256": "71cbb32ce637371f6b7a2a7b2c484c0570712b878120f90c7cc7b3ba7bb218e8",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 15,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DF87-24AC-94B4-7EAD",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(U14ControlAdapter,RefusalsAreFailuresOfThePort)",
+          "path": "host_tests/dsp_ports/u14_control_adapter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            51,
+            63
+          ],
+          "sha256": "1a1249ea565701ea866e1120f3f596743a0946e2f6822ef66cbbdea9c03e6e25",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B48A-7280-CBAD-C623",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(U14ControlAdapter,ShowsTheReasonOfAFailure)",
+          "path": "host_tests/dsp_ports/u14_control_adapter_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            67,
+            79
+          ],
+          "sha256": "3fa1960d6b7c30f07e7e915d2b32bd41feba0f4df09282b1146c330017ba3eb8",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4329-E7F7-770E-AA8E",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/instant_at.hpp",
       "path": "host_tests/instant_at.hpp",
       "language": "cpp",
@@ -253734,5 +254237,5 @@
       ]
     }
   ],
-  "certificate_id": "ABB6-286D-208B-227D"
+  "certificate_id": "8A81-9015-6DFC-486C"
 }
