@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7342-F5AD-800E-1A26
+// uses-cert: stamp-file GOLD F274-3004-C144-A497
 /// @file
 /// Host tests of the whole radio over fakes of the board.
 
@@ -34,6 +34,16 @@ TEST(RadioStack, AnalogOffTouchesNothing)
     EXPECT_EQ(rig.board.spi.reopened, 0);
     EXPECT_EQ(rig.board.spi.transfers, 0);
     EXPECT_EQ(rig.stack.health().health().analog, radio::AnalogSupply::Off);
+}
+
+/// Before anything is heard the RDS and its time are empty.
+// uses-cert: stamp GOLD F9DD-DA67-41D8-87AE
+TEST(RadioStack, PublishesNoRdsAtStart)
+{
+    const RadioStackRig rig;
+    EXPECT_FALSE(rig.stack.programme().snapshot().name.has_value());
+    EXPECT_EQ(rig.stack.programme().reception().read, 0);
+    EXPECT_FALSE(rig.stack.fmTime().latestTime().has_value());
 }
 
 /// Powered by a person, a boot selects SPI, opens the bus and drives the
