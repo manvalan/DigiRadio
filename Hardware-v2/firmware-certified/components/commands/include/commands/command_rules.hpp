@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BAAE-57E7-166B-9AE6
+// uses-cert: stamp-file GOLD 39DC-F3FB-D999-4314
 /// @file
 /// Command registry: which command may arrive over which channel.
 #pragma once
@@ -101,6 +101,8 @@ enum class CommandId : std::uint8_t {
     BtStatus,
     /// Opens the Bluetooth pairing window.
     BtPair,
+    /// Formats the missing filesystem of U3; every file of it is lost.
+    FsFormat,
 };
 
 /// The channels a command can arrive over.
@@ -249,6 +251,7 @@ constexpr std::array<CommandRule, kCommandCount> kCommandTable{{
     {CommandId::GrantConfirmConsent, kHttpOnly, SideEffect::ConfigWrite},
     {CommandId::BtStatus, kBothChannels, SideEffect::ReadOnly},
     {CommandId::BtPair, kBothChannels, SideEffect::RadioVisibility},
+    {CommandId::FsFormat, kHttpOnly, SideEffect::Erase},
 }};
 
 /// The table row of a command, or nothing when the id is not in the table.
@@ -335,6 +338,8 @@ static_assert(allows(CommandId::AudioRead, Channel::Ble) == Verdict::Denied,
               "AudioRead must not be admitted over BLE");
 static_assert(allows(CommandId::AudioWrite, Channel::Ble) == Verdict::Denied,
               "AudioWrite must not be admitted over BLE");
+static_assert(allows(CommandId::FsFormat, Channel::Ble) == Verdict::Denied,
+              "FsFormat must not be admitted over BLE");
 static_assert(allows(CommandId::AnalogOn, Channel::Ble) == Verdict::Denied,
               "AnalogOn must not be admitted over BLE");
 static_assert(allows(CommandId::AnalogOff, Channel::Ble) == Verdict::Allowed,

@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 26A3-9E3E-49F4-BA8A
+// uses-cert: stamp-file GOLD 9D9A-0448-F836-99D6
 /// @file
 /// Verdict of the battery faults.
 
 #include "diag_board/battery_check.hpp"
 
+#include "diag_board/bus_error_detail.hpp"
 #include "diag_board/diag_board_constants.hpp"
 #include "power/fault_set.hpp"
 
@@ -11,28 +12,14 @@ namespace diag {
 
 namespace {
 
-/// The words of a failed reading of the charger.
-// uses-cert: stamp GOLD 8AA4-6C5F-CC57-49E7
-const char* errorDetailOf(platform::PlatformError error) noexcept
-{
-    if (error == platform::PlatformError::Nack) {
-        return kNackDetail;
-    }
-    if (error == platform::PlatformError::WrongDevice) {
-        return kWrongDeviceDetail;
-    }
-    return error == platform::PlatformError::Timeout ? kTimeoutDetail
-                                                     : kBusErrorDetail;
-}
-
 /// The verdict of one reading; anything but a clean status fails.
-// uses-cert: stamp GOLD 531D-A57E-8523-AA95
+// uses-cert: stamp GOLD 3CD0-E76D-00DD-1651
 Reading verdictOf(
     const platform::PlatformResult<power::ChargerStatus>& status,
     std::uint32_t nowMs) noexcept
 {
     if (!status.has_value()) {
-        return makeReading(Outcome::Failed, errorDetailOf(status.error()),
+        return makeReading(Outcome::Failed, busErrorDetail(status.error()),
                            nowMs);
     }
     if (status->faults.present.battery() == power::FaultState::Raised) {
