@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A520-5C3B-2ADC-A6CC
+// uses-cert: stamp-file GOLD F229-8A07-D73B-BE3D
 /// @file
 /// Wi-Fi station: start once, configure, join; the link is sampled by tick.
 
@@ -59,11 +59,15 @@ std::string WifiStation::ipAddress() const
     return api_.ipAddress();
 }
 
-// uses-cert: stamp GOLD D550-DC44-FED0-D9CD
+// uses-cert: stamp GOLD 7A14-631C-2DD1-0F34
 void WifiStation::tick(core::Instant<core::ms> now)
 {
     if (phase_ == Phase::NotJoined) {
         return;
+    }
+    chooser_.refresh();
+    if (chooser_.change() == boot::CredentialsChange::Changed) {
+        radio_ = RadioState::Started;
     }
     if (isConnected()) {
         if (phase_ != Phase::Online) {

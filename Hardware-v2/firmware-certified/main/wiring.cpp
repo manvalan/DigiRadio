@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4978-06AC-23B2-CC37
+// uses-cert: stamp-file GOLD 7318-A823-234C-DD77
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -121,12 +121,12 @@ Persistence::Persistence(StorageSeams& storage, RadioSeams& radio)
 }
 
 /// The chooser starts from the production credentials.
-// uses-cert: stamp GOLD 9A58-7E61-7362-768F
+// uses-cert: stamp GOLD 7CE2-0B1F-0F29-2DCF
 HomeWifi::HomeWifi(StorageSeams& storage,
                    const boot::IWifiCredentialSource& safe)
     : wifiBlobs(storage.nvs, boot_shell::kWifiProdNamespace),
       wifi(wifiBlobs),
-      chooser(wifi, safe)
+      chooser(wifi, safe, revisions)
 {
 }
 
@@ -273,10 +273,11 @@ Foundations::Foundations(Seams& seams)
 }
 
 /// The BLE status reads the health source of the web side; the safe restart is
-/// its recovery endpoint; new credentials go to the production namespace.
-// uses-cert: stamp GOLD 2D63-31C0-44E0-385A
+/// its recovery endpoint; new credentials are stored for production and
+/// announced to the Wi-Fi task.
+// uses-cert: stamp GOLD 8BA5-43A0-9235-51DC
 BleSide::BleSide(const BleSideParts& parts)
-    : wifiSet(parts.maintenance.stores.home.wifi),
+    : wifiSet(parts.maintenance.stores.home.sink),
       status(parts.web.bridge, boot::BuildInfo{kFirmwareName},
              parts.bluetooth.status, parts.maintenance.start.safeReturn),
       router(ble_maint::BleEndpoints{status, wifiSet,

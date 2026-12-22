@@ -110,6 +110,8 @@ add_library(boot_core
   ../components/boot_core/src/wifi_credentials.cpp
   ../components/boot_core/src/wifi_credential_record.cpp
   ../components/boot_core/src/credential_chooser.cpp
+  ../components/boot_core/src/credential_revision_cell.cpp
+  ../components/boot_core/src/announcing_credential_sink.cpp
   ../components/boot_core/src/wifi_origin_section.cpp
   ../components/boot_core/src/reconnect_policy.cpp
   ../components/boot_core/src/roam_policy.cpp
@@ -217,6 +219,13 @@ add_executable(wifi_origin_section_tests
 target_link_libraries(wifi_origin_section_tests PRIVATE boot_core
   GTest::gtest_main)
 add_test(NAME wifi_origin_section_tests COMMAND wifi_origin_section_tests)
+
+add_executable(announcing_credential_sink_tests
+  boot_core/announcing_credential_sink_tests.cpp)
+target_link_libraries(announcing_credential_sink_tests PRIVATE boot_core
+  GTest::gtest_main)
+add_test(NAME announcing_credential_sink_tests
+  COMMAND announcing_credential_sink_tests)
 
 add_executable(wifi_status_tests boot_core/wifi_status_tests.cpp)
 target_link_libraries(wifi_status_tests PRIVATE boot_core GTest::gtest_main)

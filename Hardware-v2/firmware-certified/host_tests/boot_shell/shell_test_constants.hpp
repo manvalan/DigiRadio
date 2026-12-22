@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AC41-BB74-64C8-C617
+// uses-cert: stamp-file GOLD 7740-84ED-09BF-A331
 /// @file
 /// Constants used only by the boot-shell host tests: byte patterns, image
 /// offsets and the ESP-IDF error codes the fakes return.
@@ -226,6 +226,9 @@ constexpr std::uint8_t kUnwrittenByte = 170;
 
 /// Network name of the safe store in the tests of the station.
 constexpr char kSafeTestSsid[] = "safe-network";
+
+/// Network name saved while the station runs.
+constexpr char kNewTestSsid[] = "new-network";
 
 /// Time between two ticks of the station.
 constexpr core::Delay<core::ms> kStationSample{1000};

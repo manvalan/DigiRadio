@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A021-D993-87D7-F7A0
+// uses-cert: stamp-file GOLD 8E3E-1C5A-7A90-4AE6
 /// @file
 /// The Wi-Fi station of the board: joins the home network and retries with
 /// the backoff of ReconnectPolicy, driven by the link events.
@@ -22,8 +22,9 @@ namespace boot_shell {
 /// a lost link is joined again after the backoff delay of ReconnectPolicy.
 /// No event handler of the driver is involved. A join that ends without an
 /// address is a failed attempt for the chooser; when the chooser moves to the
-/// other store, its credentials are given to the driver before the next join.
-// uses-cert: stamp GOLD CAD7-CF6A-01AA-3A63
+/// other store, or new credentials are saved, they are given to the driver
+/// before the next join; a link that works is left alone.
+// uses-cert: stamp GOLD 9D39-B4F5-B319-027C
 class WifiStation final : public boot::IWifi, public core::IPeriodic {
 public:
     /// Drives the station through the seam. The seam, the chooser of the

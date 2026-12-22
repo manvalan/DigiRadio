@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1AFE-7C09-F77D-D2E1
+// uses-cert: stamp-file GOLD F7D5-61CE-5D1D-0E32
 /// @file
 /// Alternation of the production and safe credentials.
 
@@ -21,17 +21,32 @@ CredentialOrigin otherThan(CredentialOrigin origin) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD CD38-9584-386C-23F2
+// uses-cert: stamp GOLD D6A7-3615-F523-06B6
 CredentialChooser::CredentialChooser(
     const IWifiCredentialSource& production,
-    const IWifiCredentialSource& safe) noexcept
-    : production_(production), safe_(safe)
+    const IWifiCredentialSource& safe,
+    const CredentialRevisionCell& revisions) noexcept
+    : production_(production), safe_(safe), revisions_(revisions)
 {
+}
+
+// uses-cert: stamp GOLD E42E-B3FC-7B2D-98EB
+void CredentialChooser::refresh() noexcept
+{
+    change_ = CredentialsChange::Unchanged;
+    const CredentialRevision current = revisions_.current();
+    if (current == seen_) {
+        return;
+    }
+    seen_ = current;
+    failures_ = 0;
+    origin_ = CredentialOrigin::Production;
+    change_ = CredentialsChange::Changed;
 }
 
 /// A join keeps the store that made it, even if the other one gets
 /// credentials later.
-// uses-cert: stamp GOLD F1C8-3214-C543-217C
+// uses-cert: stamp GOLD 43A4-DB99-C46E-5D6E
 void CredentialChooser::observe(AttemptOutcome outcome) noexcept
 {
     change_ = CredentialsChange::Unchanged;
@@ -46,13 +61,13 @@ void CredentialChooser::observe(AttemptOutcome outcome) noexcept
     }
 }
 
-// uses-cert: stamp GOLD 3B3A-61B5-57A5-73AA
+// uses-cert: stamp GOLD D402-84CA-B219-E4F9
 CredentialsChange CredentialChooser::change() const noexcept
 {
     return change_;
 }
 
-// uses-cert: stamp GOLD 95ED-4E2C-A9CC-215D
+// uses-cert: stamp GOLD BE7F-CE50-B94F-40AF
 std::expected<WifiCredentials, CredError> CredentialChooser::read() const
 {
     auto credentials = sourceOf(origin_).read();
@@ -62,7 +77,7 @@ std::expected<WifiCredentials, CredError> CredentialChooser::read() const
     return sourceOf(otherThan(origin_)).read();
 }
 
-// uses-cert: stamp GOLD 5606-D843-12EB-8415
+// uses-cert: stamp GOLD 56CD-64AF-950D-7F3E
 CredentialOrigin CredentialChooser::origin() const noexcept
 {
     if (sourceOf(origin_).read() ||
@@ -72,7 +87,7 @@ CredentialOrigin CredentialChooser::origin() const noexcept
     return otherThan(origin_);
 }
 
-// uses-cert: stamp GOLD 6D5B-3F8B-242B-4213
+// uses-cert: stamp GOLD 7CB0-EB4A-A9AC-F2B6
 const IWifiCredentialSource& CredentialChooser::sourceOf(
     CredentialOrigin origin) const noexcept
 {
@@ -81,7 +96,7 @@ const IWifiCredentialSource& CredentialChooser::sourceOf(
 
 /// The count restarts whether or not the other store can take over: it is
 /// looked at again after as many failures.
-// uses-cert: stamp GOLD 1838-925E-7AE2-3C66
+// uses-cert: stamp GOLD 0CEE-194F-4FFA-2D76
 void CredentialChooser::switchStore() noexcept
 {
     failures_ = 0;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F1AA-9FF7-5164-DD90
+// uses-cert: stamp-file GOLD 01B4-706A-7B8A-51FE
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -24,9 +24,11 @@
 #include "boot/application.hpp"
 #include "boot/ble_status.hpp"
 #include "boot/credential_presence.hpp"
+#include "boot/credential_revision_cell.hpp"
 #include "boot/credential_chooser.hpp"
 #include "boot/boot_loop_guard.hpp"
 #include "boot/analog_view.hpp"
+#include "boot/announcing_credential_sink.hpp"
 #include "boot/confirm_progress.hpp"
 #include "boot/confirm_section.hpp"
 #include "boot/consent_endpoint.hpp"
@@ -159,16 +161,19 @@ struct Persistence {
 
 /// Home Wi-Fi: the production credentials, the choice between them and the
 /// safe ones, and what the Wi-Fi task publishes.
-// uses-cert: stamp GOLD ABDB-C940-297F-C44F
+// uses-cert: stamp GOLD E43E-D1FD-9404-279B
 struct HomeWifi {
     /// Builds the pieces over the NVS seam and the safe credentials.
     HomeWifi(StorageSeams& storage, const boot::IWifiCredentialSource& safe);
 
     /// Blobs of the production Wi-Fi namespace.
     boot_shell::NvsBlobStore wifiBlobs;
-    /// Production Wi-Fi credentials: read, and written by the wifi-set
-    /// command; the safe namespace is never written.
+    /// Production Wi-Fi credentials; the safe namespace is never written.
     boot_shell::NvsWifiProdStore wifi;
+    /// Number of the last save, from the BLE task to the Wi-Fi task.
+    boot::CredentialRevisionCell revisions;
+    /// What wifi-set writes through: saves, then announces.
+    boot::AnnouncingCredentialSink sink{wifi, revisions};
     /// Credentials in use: the production ones, or the safe ones after
     /// repeated failures.
     boot::CredentialChooser chooser;
@@ -469,7 +474,7 @@ struct BleSideParts {
     Supervision& supervision;
 };
 
-// uses-cert: stamp GOLD FCCA-09FC-5BF1-0846
+// uses-cert: stamp GOLD 27E1-7D9D-B330-E071
 struct BleSide {
     /// Builds the BLE maintenance over the parts it is given.
     explicit BleSide(const BleSideParts& parts);

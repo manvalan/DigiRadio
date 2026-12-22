@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 18B1-976D-83F5-FE26
+// uses-cert: stamp-file GOLD FF99-E750-3737-B229
 /// @file
 /// Host tests of the choice between the production and the safe credentials:
 /// five failures in a row move to the other store (K9).
@@ -47,7 +47,7 @@ public:
 };
 
 /// Fixture: both stores hold credentials.
-// uses-cert: stamp GOLD 3926-A399-8F06-90AF
+// uses-cert: stamp GOLD F42C-9F82-9889-B723
 class CredentialChooserFixture : public ::testing::Test {
 protected:
     /// Reports the given number of failed attempts.
@@ -69,7 +69,8 @@ protected:
 
     StoredSource production_{kProdSsid};
     StoredSource safe_{kSafeSsid};
-    boot::CredentialChooser chooser_{production_, safe_};
+    boot::CredentialRevisionCell revisions_;
+    boot::CredentialChooser chooser_{production_, safe_, revisions_};
 };
 
 /// Failures that are one short of a switch.
@@ -178,4 +179,41 @@ TEST_F(CredentialChooserFixture, BothStoresEmptyGiveTheErrorOfTheOther)
 
     ASSERT_FALSE(read);
     EXPECT_EQ(read.error(), boot::CredError::SsidMissing);
+}
+
+// uses-cert: stamp GOLD 7AA9-04E4-1FF8-5E7F
+TEST_F(CredentialChooserFixture, NewCredentialsStartAgainFromProduction)
+{
+    fail(boot::kCredentialSwitchAfterFailures);
+    fail(kAlmost);
+
+    revisions_.advance();
+    chooser_.refresh();
+
+    EXPECT_EQ(chooser_.change(), CredentialsChange::Changed);
+    EXPECT_EQ(chooser_.origin(), CredentialOrigin::Production);
+    fail(kAlmost);
+    EXPECT_EQ(ssid(), kProdSsid);
+}
+
+// uses-cert: stamp GOLD F978-0E9A-9B6A-D077
+TEST_F(CredentialChooserFixture, ARefreshWithNothingNewChangesNothing)
+{
+    fail(kAlmost);
+
+    chooser_.refresh();
+
+    EXPECT_EQ(chooser_.change(), CredentialsChange::Unchanged);
+    fail(1);
+    EXPECT_EQ(ssid(), kSafeSsid);
+}
+
+// uses-cert: stamp GOLD A109-023B-B527-3E9D
+TEST_F(CredentialChooserFixture, ARevisionIsSeenOnce)
+{
+    revisions_.advance();
+    chooser_.refresh();
+    chooser_.refresh();
+
+    EXPECT_EQ(chooser_.change(), CredentialsChange::Unchanged);
 }
