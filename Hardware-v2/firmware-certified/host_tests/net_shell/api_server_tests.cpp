@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 480C-A553-8E1F-8175
+// uses-cert: stamp-file GOLD 8472-58D2-29BB-337C
 /// @file
 /// ApiServer over the fake HTTP seam.
 #include <gtest/gtest.h>
@@ -18,6 +18,7 @@
 #include "api/station_tune_endpoint.hpp"
 #include "api/tuner_command_endpoints.hpp"
 #include "api/tuner_query_endpoints.hpp"
+#include "api/wifi_endpoints.hpp"
 #include "audio_test_profile.hpp"
 #include "boot_shell/shell_constants.hpp"
 #include "concurrent_reader.hpp"
@@ -31,7 +32,9 @@
 #include "fake_station_reset.hpp"
 #include "fake_station_store.hpp"
 #include "fake_stored_audio_profile.hpp"
+#include "fake_long_parts.hpp"
 #include "fake_tuner_control.hpp"
+#include "fake_wifi_ports.hpp"
 #include "net_shell/api_server.hpp"
 #include "net_shell_test_constants.hpp"
 #include "shell_test_constants.hpp"
@@ -58,6 +61,8 @@ using net_shell_test::kPlayFake;
 using net_shell_test::kProfileFake;
 using net_shell_test::kSeekFake;
 using net_shell_test::kTuneFake;
+using net_shell_test::kWifiProvisionFake;
+using net_shell_test::kWifiResetFake;
 
 /// The two ports only the station recall uses.
 // uses-cert: stamp GOLD FBA3-2019-863C-CC7C
@@ -148,8 +153,40 @@ struct AnalogSide {
     api::AnalogAutoEndpoint autoOff{autos, api::AnalogSwitch::Off};
 };
 
+/// The real Wi-Fi endpoints of net_api and their fake ports.
+// uses-cert: stamp GOLD 63B2-9521-03FB-E8E6
+struct WifiSide {
+    // uses-cert: stamp GOLD A541-86EF-0C68-8F18
+    explicit WifiSide(Ports& ports)
+        : provision(setup, restart, ports.gate),
+          reset(setup, restart, ports.gate),
+          scan(scanner, ports.gate)
+    {
+    }
+
+    api_test::FakeWifiSetup setup;
+    api_test::FakeWifiScan scanner;
+    api_test::FakeRestartScheduler restart;
+    api::WifiProvisionEndpoint provision;
+    api::WifiResetEndpoint reset;
+    api::WifiScanEndpoint scan;
+};
+
+/// The worker and the holding seam behind the long routes.
+// uses-cert: stamp GOLD 14D3-AAAE-98F8-31C4
+struct LongSide {
+    net_shell_test::InlineWorker worker;
+    net_shell_test::FakeDeferringApi deferring;
+
+    // uses-cert: stamp GOLD 0C4F-C0BC-4355-9A2C
+    net_shell::LongApiParts parts(api::ILongEndpoint& wifiScan)
+    {
+        return {worker, deferring, wifiScan};
+    }
+};
+
 /// Every real endpoint over its fake port.
-// uses-cert: stamp GOLD 8F56-B7E2-F768-E8F7
+// uses-cert: stamp GOLD B2A6-FE79-011A-9906
 struct RealEndpoints {
     Ports ports;
     TunerSide tuner{ports};
@@ -157,9 +194,10 @@ struct RealEndpoints {
     StationSide stations{ports};
     api::DiagEndpoint diag{ports.diag, ports.gate};
     AnalogSide analog{ports};
+    WifiSide wifi{ports};
 
     /// The references the server takes.
-    // uses-cert: stamp GOLD 210A-933E-C2E1-7163
+    // uses-cert: stamp GOLD F9B2-273E-72A0-96F3
     net_shell::ApiEndpoints all()
     {
         return {{tuner.status, tuner.services, tuner.tune, tuner.play,
@@ -169,16 +207,19 @@ struct RealEndpoints {
                  stations.reset, stations.tune},
                 diag,
                 {analog.on, analog.off, analog.autoOn,
-                 analog.autoOff}};
+                 analog.autoOff},
+                {wifi.provision, wifi.reset}};
     }
 };
 
-// uses-cert: stamp GOLD 1A0F-2045-9F7F-0B23
+// uses-cert: stamp GOLD D1D2-95B5-289E-236C
 class ApiServerTest : public ::testing::Test {
 protected:
     FakeEspHttpApi http_;
     RealEndpoints endpoints_;
-    net_shell::ApiServer server_{http_, endpoints_.all()};
+    LongSide long_;
+    net_shell::ApiServer server_{http_, endpoints_.all(),
+                                 long_.parts(endpoints_.wifi.scan)};
 
     /// Sends one request and returns the status answered, zero for none.
     // uses-cert: stamp GOLD 418F-E98F-F489-A9F2
@@ -192,10 +233,12 @@ protected:
 };
 
 /// The server over one fake endpoint per endpoint reference.
-// uses-cert: stamp GOLD BF5E-E3D2-C132-A4A1
+// uses-cert: stamp GOLD B3AD-C438-9F49-D7A7
 struct MappingRig {
     FakeEspHttpApi http;
     std::array<FakeEndpoint, kFakeCount> fakes;
+    net_shell_test::FakeLongEndpoint wifiScan;
+    LongSide longSide;
     net_shell::ApiServer server{
         http, {{fakes[0], fakes[1], fakes[2], fakes[kPlayFake],
                 fakes[kSeekFake]},
@@ -205,7 +248,9 @@ struct MappingRig {
                fakes[kDiagFake],
                {fakes[kAnalogOnFake], fakes[kAnalogOffFake],
                 fakes[kAnalogAutoOnFake],
-                fakes[kAnalogAutoOffFake]}}};
+                fakes[kAnalogAutoOffFake]},
+               {fakes[kWifiProvisionFake], fakes[kWifiResetFake]}},
+        longSide.parts(wifiScan)};
 
     /// True when a request of the row reaches the endpoint it belongs to.
     // uses-cert: stamp GOLD 0308-59D7-7601-5861
@@ -390,13 +435,13 @@ TEST_F(ApiServerTest, ARefusedRegistrationIsListenFailed)
     EXPECT_TRUE(http_.state.routes.empty());
 }
 
-// uses-cert: stamp GOLD 1287-6079-9115-DCBB
+// uses-cert: stamp GOLD 0A63-CF79-AC1E-9C0D
 TEST(ApiServerMapping, EachRowReachesItsOwnEndpoint)
 {
     MappingRig rig;
     ASSERT_TRUE(rig.server.start().has_value());
 
-    for (std::size_t row = 0; row < api::kApiRouteCount; ++row) {
+    for (std::size_t row = 0; row < api::kEndpointRouteCount; ++row) {
         EXPECT_TRUE(rig.reachesItsEndpoint(row))
             << api::kApiRouteTable[row].path;
     }
@@ -431,21 +476,47 @@ TEST_F(ApiServerTest, TheStationTuneIsRegisteredForPost)
     EXPECT_EQ(endpoints_.ports.tuner.calls.mutations, 1U);
 }
 
-// uses-cert: stamp GOLD 1D26-96F8-9C4C-885E
+// uses-cert: stamp GOLD 9B95-C86D-E37A-CB40
 TEST_F(ApiServerTest, TheAnalogRoutesReachTheDispatcherPorts)
 {
     ASSERT_TRUE(server_.start().has_value());
 
-    for (const api::ApiRoute& route : api::kApiRouteTable) {
-        if (route.command >= commands::CommandId::AnalogOn) {
-            EXPECT_EQ(send(route, ""), boot::kHttpStatusOk) << route.path;
-        }
+    for (const api::ApiRoute& route : api::kAnalogRoutes) {
+        EXPECT_EQ(send(route, ""), boot::kHttpStatusOk) << route.path;
     }
 
     const AnalogFakes& fakes = endpoints_.analog.fakes;
     EXPECT_EQ(fakes.control.calls.ons, 1U);
     EXPECT_EQ(fakes.control.calls.offs, 1U);
     EXPECT_EQ(fakes.store.writes, 2U);
+}
+
+// uses-cert: stamp GOLD 5363-86D0-F125-7DD2
+TEST_F(ApiServerTest, TheWifiScanRunsOnTheLongWorker)
+{
+    ASSERT_TRUE(server_.start().has_value());
+
+    FakeHttpExchange exchange{std::string("{}")};
+    static_cast<void>(http_.deliver(HttpMethod::Post, api::kWifiScanPath,
+                                    exchange));
+
+    EXPECT_EQ(long_.worker.works, 1U);
+    EXPECT_EQ(endpoints_.wifi.scanner.deadlines.size(), 1U);
+    ASSERT_EQ(long_.deferring.held.size(), 1U);
+    EXPECT_TRUE(long_.deferring.held.front().answer.has_value());
+    EXPECT_TRUE(server_.isServing());
+}
+
+// uses-cert: stamp GOLD E80C-1F6E-7B56-DF17
+TEST_F(ApiServerTest, NoImageConfirmationRouteExists)
+{
+    ASSERT_TRUE(server_.start().has_value());
+
+    for (const HttpMethod method : {HttpMethod::Get, HttpMethod::Post}) {
+        FakeHttpExchange exchange{std::string()};
+        EXPECT_FALSE(http_.deliver(method, "/api/system/confirm", exchange)
+                         .has_value());
+    }
 }
 
 // uses-cert: stamp GOLD BC90-5923-E38E-CFDC

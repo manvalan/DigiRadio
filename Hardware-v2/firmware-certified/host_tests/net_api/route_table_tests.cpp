@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3907-9561-8C9F-74B7
+// uses-cert: stamp-file GOLD 762D-3717-E4F6-365A
 /// @file
 /// The checks of the route table, on tables that break them.
 #include <gtest/gtest.h>
@@ -101,10 +101,14 @@ TEST(RouteTable, ARowThatStatesNoBodyLimitTakesTheDefault)
     EXPECT_EQ(route.maxBody, api::kDefaultBodyBytes);
 }
 
-// uses-cert: stamp GOLD 1891-32E0-7F50-533C
+// uses-cert: stamp GOLD 890D-E9F5-2145-3E1C
 TEST(RouteTable, TheRowsOfTheAppKeepTheLimitTheyHad)
 {
-    for (const ApiRoute& route : api::kApiRouteTable) {
+    constexpr auto app = api::joinRows(
+        api::kTunerRoutes, api::kAudioRoutes, api::kStationRoutes,
+        api::kDiagRoutes, api::kAnalogRoutes);
+
+    for (const ApiRoute& route : app) {
         EXPECT_EQ(route.maxBody, api::kMaxBodyBytes) << route.path;
     }
 }
@@ -142,7 +146,10 @@ constexpr std::array<Registration, api::kApiRouteCount> kRegistrationOrder{{
     {api::kAnalogOnPath, HttpMethod::Post},
     {api::kAnalogOffPath, HttpMethod::Post},
     {api::kAnalogAutoOnPath, HttpMethod::Post},
-    {api::kAnalogAutoOffPath, HttpMethod::Post}}};
+    {api::kAnalogAutoOffPath, HttpMethod::Post},
+    {api::kWifiPath, HttpMethod::Post},
+    {api::kWifiResetPath, HttpMethod::Post},
+    {api::kWifiScanPath, HttpMethod::Post}}};
 
 }  // namespace
 
@@ -156,19 +163,21 @@ TEST(RouteTable, TheRowsKeepTheOrderTheyAreRegisteredIn)
     }
 }
 
-// uses-cert: stamp GOLD A6F2-C353-BF32-9518
+// uses-cert: stamp GOLD 3B05-6C4A-650F-1B10
 TEST(RouteTable, TheGroupTablesAddUpToTheWholeTable)
 {
     const std::size_t sum = api::kTunerRoutes.size() +
                             api::kAudioRoutes.size() +
                             api::kStationRoutes.size() +
                             api::kDiagRoutes.size() +
-                            api::kAnalogRoutes.size();
+                            api::kAnalogRoutes.size() +
+                            api::kSystemRoutes.size() +
+                            api::kLongRoutes.size();
 
     EXPECT_EQ(sum, api::kApiRouteTable.size());
 }
 
-// uses-cert: stamp GOLD 12E4-4D26-1B39-7AC9
+// uses-cert: stamp GOLD A7DE-08BF-7238-60A1
 TEST(RouteTable, TheSameRowInTwoGroupsIsFoundWhenTheyAreJoined)
 {
     constexpr std::array<ApiRoute, 1> first{
@@ -176,7 +185,7 @@ TEST(RouteTable, TheSameRowInTwoGroupsIsFoundWhenTheyAreJoined)
     constexpr std::array<ApiRoute, 1> second{
         {{"/api/x", HttpMethod::Get, CommandId::AudioRead}}};
 
-    constexpr auto joined = api::joinRoutes(first, second);
+    constexpr auto joined = api::joinRows(first, second);
 
     EXPECT_EQ(joined.size(), first.size() + second.size());
     EXPECT_FALSE(api::routesUnique(joined));

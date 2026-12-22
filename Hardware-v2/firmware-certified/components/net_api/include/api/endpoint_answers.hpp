@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C3BB-E549-9E05-C83F
+// uses-cert: stamp-file GOLD 67B1-4EA9-57E5-6ABE
 /// @file
 /// The HTTP answers the application endpoints share.
 #pragma once
@@ -16,7 +16,8 @@ namespace api {
 
 /// Family of the port that failed; a time-out has its own status in each.
 /// TunerStatus is the status query, which answers apart from the commands.
-enum class PortDomain { Tuner, Audio, Diagnostics, TunerStatus };
+/// System (Wi-Fi, standby and timers) answers as audio does.
+enum class PortDomain { Tuner, Audio, Diagnostics, TunerStatus, System };
 
 /// How the legacy firmware names the refusal of a request body.
 enum class BodyRule {

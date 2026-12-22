@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E3D3-868A-0CD9-BA44
+// uses-cert: stamp-file GOLD CB1B-4D47-1048-8DDA
 /// @file
 /// The routes of the application API: path, method and the command each one
 /// needs. The static checks keep a GET from ever changing state.
@@ -87,22 +87,36 @@ constexpr std::array<ApiRoute, kAnalogRouteCount> kAnalogRoutes{{
      commands::CommandId::AnalogAutoOff, kMaxBodyBytes},
 }};
 
+/// The routes of Wi-Fi and system answered on the server task.
+constexpr std::array<ApiRoute, kSystemRouteCount> kSystemRoutes{{
+    {kWifiPath, boot::HttpMethod::Post, commands::CommandId::WifiSet},
+    {kWifiResetPath, boot::HttpMethod::Post,
+     commands::CommandId::WifiForget},
+}};
+
+/// The routes completed by the long worker.
+constexpr std::array<ApiRoute, kLongRouteCount> kLongRoutes{{
+    {kWifiScanPath, boot::HttpMethod::Post,
+     commands::CommandId::NetworkRead},
+}};
+
 /// The rows of the tables, one table after the other.
-template <std::size_t... Sizes>
-// uses-cert: stamp GOLD 0673-F55C-D4FF-CA78
-constexpr std::array<ApiRoute, (Sizes + ...)> joinRoutes(
-    const std::array<ApiRoute, Sizes>&... tables)
+template <typename Row, std::size_t... Sizes>
+// uses-cert: stamp GOLD 9BF4-CFB8-27AF-C6E3
+constexpr std::array<Row, (Sizes + ...)> joinRows(
+    const std::array<Row, Sizes>&... tables)
 {
-    std::array<ApiRoute, (Sizes + ...)> all{};
+    std::array<Row, (Sizes + ...)> all{};
     auto next = all.begin();
     ((next = std::ranges::copy(tables, next).out), ...);
     return all;
 }
 
-/// Every route, in the order they are registered. The checks below hold for
-/// the tables taken together.
-constexpr std::array<ApiRoute, kApiRouteCount> kApiRouteTable = joinRoutes(
-    kTunerRoutes, kAudioRoutes, kStationRoutes, kDiagRoutes, kAnalogRoutes);
+/// Every route, in the order they are registered: the long ones come last.
+/// The checks below hold for the tables taken together.
+constexpr std::array<ApiRoute, kApiRouteCount> kApiRouteTable = joinRows(
+    kTunerRoutes, kAudioRoutes, kStationRoutes, kDiagRoutes, kAnalogRoutes,
+    kSystemRoutes, kLongRoutes);
 
 /// True when every GET row has a command that changes nothing. A command
 /// missing from the registry counts as changing something.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2541-821E-4A60-F0A0
+// uses-cert: stamp-file GOLD 2A20-8A8C-37AE-88DF
 /// @file
 /// One endpoint route per table row, registered in table order.
 
@@ -15,13 +15,21 @@ namespace net_shell {
 
 namespace {
 
-/// The endpoint of every row, in the order of api::kApiRouteTable.
-using RowEndpoints = std::array<boot::IEndpoint*, api::kApiRouteCount>;
+/// The endpoint of every row answered on the server task, in the order of
+/// api::kApiRouteTable.
+using RowEndpoints =
+    std::array<boot::IEndpoint*, api::kEndpointRouteCount>;
 
-/// Puts the endpoints in the order of the table rows. The audio profile
-/// and the station list appear twice: one row to read and one to write.
-// uses-cert: stamp GOLD 316B-E2F8-2EA3-2BB6
-RowEndpoints inRowOrder(const ApiEndpoints& endpoints)
+/// Rows of the tables that were served before the extended routes.
+constexpr std::size_t kCoreRouteCount =
+    api::kEndpointRouteCount - api::kSystemRouteCount;
+
+/// The endpoints of the tuner, audio, station, diagnostics and analog rows.
+/// The audio profile and the station list appear twice: one row to read and
+/// one to write.
+// uses-cert: stamp GOLD BCE3-E044-DDB5-9D29
+std::array<boot::IEndpoint*, kCoreRouteCount> coreRows(
+    const ApiEndpoints& endpoints)
 {
     const TunerApiEndpoints& tuner = endpoints.tuner;
     const StationApiEndpoints& stations = endpoints.stations;
@@ -37,10 +45,25 @@ RowEndpoints inRowOrder(const ApiEndpoints& endpoints)
             &analog.autoOn,          &analog.autoOff};
 }
 
+/// The endpoints of the Wi-Fi and system rows.
+// uses-cert: stamp GOLD BD51-413A-0639-4DE4
+std::array<boot::IEndpoint*, api::kSystemRouteCount> systemRows(
+    const SystemApiEndpoints& system)
+{
+    return {&system.wifiProvision, &system.wifiReset};
+}
+
+/// Puts the endpoints in the order of the table rows.
+// uses-cert: stamp GOLD D492-5023-D193-7F8E
+RowEndpoints inRowOrder(const ApiEndpoints& endpoints)
+{
+    return api::joinRows(coreRows(endpoints), systemRows(endpoints.system));
+}
+
 /// Builds the route of each row over its endpoint.
 template <std::size_t... Row>
-// uses-cert: stamp GOLD 40C2-F07F-76A9-C93A
-std::array<boot_shell::EndpointRoute, api::kApiRouteCount> makeRoutes(
+// uses-cert: stamp GOLD D5FD-016D-FD17-7969
+std::array<boot_shell::EndpointRoute, api::kEndpointRouteCount> makeRoutes(
     const RowEndpoints& endpoints, std::index_sequence<Row...>)
 {
     return {boot_shell::EndpointRoute(
@@ -49,33 +72,55 @@ std::array<boot_shell::EndpointRoute, api::kApiRouteCount> makeRoutes(
         api::kApiRouteTable[Row].maxBody)...};
 }
 
+/// Builds the long route of each long row, in the order of the table.
+// uses-cert: stamp GOLD 9AF4-3FB6-B453-3EAE
+std::array<LongRoute, api::kLongRouteCount> makeLongRoutes(
+    const LongApiParts& parts)
+{
+    return {LongRoute(parts.wifiScan, parts.worker, parts.deferring,
+                      api::kLongRoutes[0])};
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD E7F2-6F86-A06B-B321
+// uses-cert: stamp GOLD 5244-F2A2-3DDE-23CE
 ApiServer::ApiServer(boot_shell::IEspHttpApi& http,
-                     const ApiEndpoints& endpoints)
+                     const ApiEndpoints& endpoints,
+                     const LongApiParts& parts)
     : http_(http),
-      routes_(makeRoutes(inRowOrder(endpoints),
-                         std::make_index_sequence<api::kApiRouteCount>{}))
+      routes_(makeRoutes(
+          inRowOrder(endpoints),
+          std::make_index_sequence<api::kEndpointRouteCount>{})),
+      longRoutes_(makeLongRoutes(parts))
 {
 }
 
-// uses-cert: stamp GOLD 1D23-AF8F-2815-2943
+// uses-cert: stamp GOLD 02FA-F209-0758-23DF
 std::expected<void, boot::BootError> ApiServer::start()
 {
-    for (std::size_t row = 0; row < routes_.size(); ++row) {
+    for (std::size_t row = 0; row < api::kApiRouteTable.size(); ++row) {
         const api::ApiRoute& route = api::kApiRouteTable[row];
-        if (!http_.registerRoute(route.path, route.method, routes_[row])) {
+        if (!http_.registerRoute(route.path, route.method, handlerOf(row))) {
             return std::unexpected(boot::BootError::ListenFailed);
         }
     }
     return {};
 }
 
-// uses-cert: stamp GOLD 526D-62E5-2BAD-2DE7
+// uses-cert: stamp GOLD 4693-78CB-B972-608D
 bool ApiServer::isServing() const noexcept
 {
-    return std::ranges::any_of(routes_, &boot_shell::EndpointRoute::served);
+    return std::ranges::any_of(routes_, &boot_shell::EndpointRoute::served) ||
+           std::ranges::any_of(longRoutes_, &LongRoute::served);
+}
+
+// uses-cert: stamp GOLD 7E8A-A4AE-CA63-FB25
+boot_shell::IEspHttpHandler& ApiServer::handlerOf(std::size_t row)
+{
+    if (row < routes_.size()) {
+        return routes_[row];
+    }
+    return longRoutes_[row - routes_.size()];
 }
 
 }  // namespace net_shell

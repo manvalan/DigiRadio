@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7311-D3CC-90FE-20B3
+// uses-cert: stamp-file GOLD 9AFF-FCA5-C6BB-3F7E
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -112,6 +112,15 @@ constexpr std::string_view kPercent = "percent";
 constexpr std::string_view kChargerStatus = "bq_status";
 constexpr std::string_view kChargerFault = "bq_fault";
 
+/// Members of the Wi-Fi requests and answers.
+constexpr std::string_view kSsid = "ssid";
+constexpr std::string_view kPassword = "password";
+constexpr std::string_view kRebootInSec = "reboot_in_sec";
+constexpr std::string_view kNetworks = "networks";
+constexpr std::string_view kRssiDbm = "rssi_dbm";
+constexpr std::string_view kAuth = "auth";
+constexpr std::string_view kChannel = "channel";
+
 }  // namespace api::keys
 
 namespace api::tokens {
@@ -179,5 +188,10 @@ constexpr std::string_view kStationsUnreadable = "stations_unreadable";
 constexpr std::string_view kOtaInProgress = "ota_in_progress";
 constexpr std::string_view kChargeNotSafe = "charge_not_safe";
 constexpr std::string_view kPinError = "pin_error";
+
+/// Reasons of the Wi-Fi routes.
+constexpr std::string_view kInvalidSsid = "invalid_ssid";
+constexpr std::string_view kInvalidPassword = "invalid_password";
+constexpr std::string_view kScanFailed = "scan_failed";
 
 }  // namespace api::tokens

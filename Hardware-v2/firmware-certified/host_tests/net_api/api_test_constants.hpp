@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 68FD-0A65-1C1C-2530
+// uses-cert: stamp-file GOLD 3D62-ECB1-1976-E682
 /// @file
 /// Values used only by the net_api host tests.
 #pragma once
@@ -6,6 +6,8 @@
 #include <cstddef>
 #include <cstdint>
 #include <string_view>
+
+#include "core/quantity.hpp"
 
 namespace api_test {
 
@@ -101,5 +103,14 @@ constexpr std::string_view kAppSeekUp = R"({"direction":"up"})";
 constexpr std::string_view kAppSeekDown = R"({"direction":"down"})";
 /// Clock reading at which a power command arrives.
 constexpr std::uint32_t kCommandAtMs = 12345;
+
+/// Signal of a network seen by a scan, in dBm.
+constexpr int kRssiDbm = -48;
+
+/// Channel of a network seen by a scan.
+constexpr std::uint8_t kWifiChannel = 6;
+
+/// Time the Wi-Fi changes leave before the restart, of the contract.
+constexpr core::Delay<core::s> kRestartDelay{3};
 
 }  // namespace api_test

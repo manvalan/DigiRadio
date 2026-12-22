@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FAD3-936A-7D61-86F8
+// uses-cert: stamp-file GOLD 0477-E3DD-4B27-7751
 /// @file
 /// Paths of the application API and the sizes of its route tables.
 #pragma once
@@ -55,6 +55,15 @@ constexpr char kAnalogAutoOnPath[] = "/api/analog/auto/on";
 /// Stores that only a command powers the analog domain on.
 constexpr char kAnalogAutoOffPath[] = "/api/analog/auto/off";
 
+/// Stores new Wi-Fi credentials.
+constexpr char kWifiPath[] = "/api/wifi";
+
+/// Lists the networks nearby.
+constexpr char kWifiScanPath[] = "/api/wifi/scan";
+
+/// Forgets the Wi-Fi credentials.
+constexpr char kWifiResetPath[] = "/api/wifi/reset";
+
 /// Rows of the tuner routes.
 constexpr std::size_t kTunerRouteCount = 5;
 
@@ -70,9 +79,18 @@ constexpr std::size_t kDiagRouteCount = 1;
 /// Rows of the analog routes.
 constexpr std::size_t kAnalogRouteCount = 4;
 
+/// Rows of the Wi-Fi and system routes answered on the server task.
+constexpr std::size_t kSystemRouteCount = 2;
+
+/// Rows of the routes completed by the long worker.
+constexpr std::size_t kLongRouteCount = 1;
+
+/// Rows answered on the server task.
+constexpr std::size_t kEndpointRouteCount =
+    kTunerRouteCount + kAudioRouteCount + kStationRouteCount +
+    kDiagRouteCount + kAnalogRouteCount + kSystemRouteCount;
+
 /// Rows of all the route tables. The HTTP server keeps one slot for each.
-constexpr std::size_t kApiRouteCount = kTunerRouteCount + kAudioRouteCount +
-                                       kStationRouteCount + kDiagRouteCount +
-                                       kAnalogRouteCount;
+constexpr std::size_t kApiRouteCount = kEndpointRouteCount + kLongRouteCount;
 
 }  // namespace api

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8F83-D8D8-E18C-560A
+// uses-cert: stamp-file GOLD 9431-3A04-F0A6-8687
 /// @file
 /// Fakes of the long route and worker tests: the held requests, the signal,
 /// the stop condition and the endpoint.
@@ -15,6 +15,7 @@
 #include "api/long_endpoint.hpp"
 #include "boot/run_condition.hpp"
 #include "boot_shell/deferred_exchange.hpp"
+#include "net_shell/long_worker.hpp"
 #include "net_shell/work_signal.hpp"
 
 namespace net_shell_test {
@@ -185,6 +186,26 @@ public:
                                             done.error());
         }
         return api::okResponse(request.body);
+    }
+};
+
+/// A worker that completes every work before submit() returns.
+// uses-cert: stamp GOLD D764-FE0F-2A56-493A
+class InlineWorker final : public net_shell::ILongWorker {
+public:
+    /// Works taken.
+    std::size_t works = 0;
+
+    /// Completes the work, answers it and releases its request.
+    // uses-cert: stamp GOLD 7E90-EC8C-F430-D1F4
+    [[nodiscard]] std::expected<void, api::PortFailure> submit(
+        const net_shell::LongWork& work) override
+    {
+        ++works;
+        static_cast<void>(
+            work.exchange.reply(work.endpoint.complete(work.request)));
+        work.exchange.release();
+        return {};
     }
 };
 

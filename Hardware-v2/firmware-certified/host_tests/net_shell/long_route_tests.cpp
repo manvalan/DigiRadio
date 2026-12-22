@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4FBE-8345-30AB-4312
+// uses-cert: stamp-file GOLD F73D-9AA5-D059-EB8F
 /// @file
 /// The long route over the long worker: refusals, busy worker, closed
 /// client, deadline and the release of every held request.
@@ -195,6 +195,30 @@ TEST_F(RunningLongRoute, EveryHeldRequestIsReleasedOnceUnderLoad)
         EXPECT_EQ(held.releases, 1);
         ASSERT_TRUE(held.answer);
     }
+}
+
+// uses-cert: stamp GOLD 874E-0C62-E214-15DF
+TEST_F(LongRouteRig, IsNotServingBeforeAnyRequest)
+{
+    EXPECT_FALSE(route.served());
+}
+
+// uses-cert: stamp GOLD 673B-C4E3-274A-C9D5
+TEST_F(LongRouteRig, ARefusalSentAtOnceCountsAsServed)
+{
+    endpoint.refused = boot::HttpResponse{HttpStatus::Forbidden, "{}"};
+
+    send();
+
+    EXPECT_TRUE(route.served());
+}
+
+// uses-cert: stamp GOLD 8407-03D7-DEDF-E258
+TEST_F(LongRouteRig, ARequestHandedToTheWorkerCountsAsServed)
+{
+    send();
+
+    EXPECT_TRUE(route.served());
 }
 
 }  // namespace

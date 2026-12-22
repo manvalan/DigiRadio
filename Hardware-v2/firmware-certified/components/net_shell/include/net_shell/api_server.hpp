@@ -1,16 +1,18 @@
-// uses-cert: stamp-file GOLD 7FBB-2F59-F5E9-F69D
+// uses-cert: stamp-file GOLD FAEF-5BD4-FD86-1B65
 /// @file
 /// Registers the application API on the HTTP server of the boot path.
 ///
 /// Composition, in the composition root: build the ports, the command gate
-/// (api::HttpCommandGate) and the sixteen endpoints of net_api, pass them in
-/// an ApiEndpoints to an ApiServer over the same IEspHttpApi as the boot
+/// (api::HttpCommandGate), the endpoints of net_api and the long worker,
+/// pass them in an ApiEndpoints and a LongApiParts to an ApiServer over the
+/// same IEspHttpApi as the boot
 /// HttpServer, and call start() only after the boot HttpServer has started:
 /// this class never starts the server, it only adds routes to it. Everything
 /// given to it, and the ApiServer itself, must live as long as the server.
 #pragma once
 
 #include <array>
+#include <cstddef>
 #include <expected>
 
 #include "api/route_table.hpp"
@@ -19,6 +21,8 @@
 #include "boot_shell/endpoint_route.hpp"
 #include "boot_shell/esp_http_api.hpp"
 #include "boot_shell/shell_constants.hpp"
+#include "net_shell/long_route.hpp"
+#include "net_shell/long_worker.hpp"
 
 namespace net_shell {
 
@@ -68,8 +72,17 @@ struct StationApiEndpoints {
     boot::IEndpoint& tune;
 };
 
+/// The endpoints of Wi-Fi and system, all on the server task.
+// uses-cert: stamp GOLD 8FC6-468C-6757-7C14
+struct SystemApiEndpoints {
+    /// POST the Wi-Fi credentials.
+    boot::IEndpoint& wifiProvision;
+    /// POST the erase of the Wi-Fi credentials.
+    boot::IEndpoint& wifiReset;
+};
+
 /// The endpoints of the application API, grouped by topic.
-// uses-cert: stamp GOLD 6E02-8F5E-D5C0-93EA
+// uses-cert: stamp GOLD BBC0-05F4-BC63-9FAC
 struct ApiEndpoints {
     /// The tuner.
     TunerApiEndpoints tuner;
@@ -81,15 +94,29 @@ struct ApiEndpoints {
     boot::IEndpoint& diag;
     /// The analog domain.
     AnalogApiEndpoints analog;
+    /// Wi-Fi and system.
+    SystemApiEndpoints system;
+};
+
+/// What the long routes are built of; everything outlives the server.
+// uses-cert: stamp GOLD 38E9-C6E3-9F9B-EA0B
+struct LongApiParts {
+    /// Completes the long operations.
+    ILongWorker& worker;
+    /// Holds a request while it is completed.
+    boot_shell::IDeferringApi& deferring;
+    /// POST the search of the networks.
+    api::ILongEndpoint& wifiScan;
 };
 
 /// Serves every row of api::kApiRouteTable with its endpoint.
-// uses-cert: stamp GOLD 1890-CE7D-4C2A-E60D
+// uses-cert: stamp GOLD 8343-CB96-2F87-89D8
 class ApiServer {
 public:
-    /// Uses the seam and the endpoints, which must outlive the server.
-    ApiServer(boot_shell::IEspHttpApi& http,
-              const ApiEndpoints& endpoints);
+    /// Uses the seam, the endpoints and the long parts, which must outlive
+    /// the server.
+    ApiServer(boot_shell::IEspHttpApi& http, const ApiEndpoints& endpoints,
+              const LongApiParts& parts);
 
     /// Registers the routes on the listening server. Stops at the first
     /// refusal and answers ListenFailed.
@@ -99,8 +126,11 @@ public:
     [[nodiscard]] bool isServing() const noexcept;
 
 private:
+    [[nodiscard]] boot_shell::IEspHttpHandler& handlerOf(std::size_t row);
+
     boot_shell::IEspHttpApi& http_;
-    std::array<boot_shell::EndpointRoute, api::kApiRouteCount> routes_;
+    std::array<boot_shell::EndpointRoute, api::kEndpointRouteCount> routes_;
+    std::array<LongRoute, api::kLongRouteCount> longRoutes_;
 };
 
 }  // namespace net_shell

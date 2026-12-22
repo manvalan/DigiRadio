@@ -1286,7 +1286,9 @@ add_library(net_api
   ../components/net_api/src/station_recall.cpp
   ../components/net_api/src/station_tune_endpoint.cpp
   ../components/net_api/src/station_recaller.cpp
-  ../components/net_api/src/analog_endpoints.cpp)
+  ../components/net_api/src/analog_endpoints.cpp
+  ../components/net_api/src/wifi_codec.cpp
+  ../components/net_api/src/wifi_endpoints.cpp)
 target_include_directories(net_api PUBLIC ../components/net_api/include)
 target_link_libraries(net_api PUBLIC commands core boot_core svc_stations power_core)
 
@@ -1490,6 +1492,10 @@ add_test(NAME endpoint_route_limit_tests COMMAND endpoint_route_limit_tests)
 add_executable(analog_endpoint_tests net_api/analog_endpoint_tests.cpp)
 target_link_libraries(analog_endpoint_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME analog_endpoint_tests COMMAND analog_endpoint_tests)
+
+add_executable(wifi_endpoint_tests net_api/wifi_endpoint_tests.cpp)
+target_link_libraries(wifi_endpoint_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME wifi_endpoint_tests COMMAND wifi_endpoint_tests)
 
 add_executable(route_table_tests net_api/route_table_tests.cpp)
 target_link_libraries(route_table_tests PRIVATE net_api GTest::gtest_main)
