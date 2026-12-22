@@ -14,10 +14,12 @@
 #include "esp_system.h"
 #include "esp_task_wdt.h"
 #include "esp_timer.h"
+#include "heap_memory_layout.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "nvs.h"
 
+#include <cstddef>
 #include <cstdint>
 #include <cstdio>
 
@@ -31,8 +33,8 @@ constexpr std::uint32_t kMagic = 0x12C5A1E5U;
 constexpr int kTextLen = 48;
 constexpr int kHeartbeatUs = 250000;
 
-/** Kept in RTC memory by a panic, a watchdog or a software reset; garbage
- *  after a power loss (then the magic pair does not match). */
+/** Kept in LP RAM by a panic, a watchdog or a software reset; garbage
+ *  after a power loss (then magic or checksum do not match). */
 struct Record {
     std::uint32_t magic;
     std::uint32_t notMagic;
@@ -45,14 +47,42 @@ struct Record {
     char step[kTextLen];
     char reason[kTextLen];
     char task[kTextLen];
+    std::uint32_t sum;
 };
 
-RTC_NOINIT_ATTR Record gRec;
+// Fixed place at the top of the 32 KB LP RAM, under IDF .rtc_reserved
+// (0x2e007fe8). Verifica 1 (22/12, esp-emu, both safe images 7fa360d6 and
+// 35a864eb) filled LP RAM with a pattern at a panic: the safe firmware
+// rewrote only 0x2e000000-0x2e0002ec (its LP heap control) and left the
+// rest. Its LP heap allocates from the bottom; the top is the last place it
+// would reach. Reserved here so this image's own heap never uses it.
+constexpr std::uintptr_t kRecordAddr = 0x2e007e00U;
+constexpr std::uintptr_t kRecordEnd = 0x2e007fd0U;
+static_assert(sizeof(Record) <= kRecordEnd - kRecordAddr, "crash record too big");
+SOC_RESERVE_MEMORY_REGION(kRecordAddr, kRecordEnd, i2s_crash_record);
+
+Record& gRec = *reinterpret_cast<Record*>(kRecordAddr);
 esp_timer_handle_t gBeat = nullptr;
+
+/** Sum of every word but the last; written after each change. */
+IRAM_ATTR std::uint32_t checksum()
+{
+    const auto* w = reinterpret_cast<const std::uint32_t*>(&gRec);
+    std::uint32_t sum = 0x5EEDU;
+    for (std::size_t i = 0; i < offsetof(Record, sum) / sizeof(std::uint32_t); ++i) {
+        sum = (sum << 1 | sum >> 31) ^ w[i];
+    }
+    return sum;
+}
+
+IRAM_ATTR void seal()
+{
+    gRec.sum = checksum();
+}
 
 [[nodiscard]] bool valid()
 {
-    return gRec.magic == kMagic && gRec.notMagic == ~kMagic;
+    return gRec.magic == kMagic && gRec.notMagic == ~kMagic && gRec.sum == checksum();
 }
 
 /** Copy without library calls: also runs inside the panic handler. */
@@ -73,6 +103,7 @@ IRAM_ATTR std::uint32_t nowMs()
 void beat(void* /*arg*/)
 {
     gRec.aliveMs = nowMs();
+    seal();
 }
 
 [[nodiscard]] std::string describe()
@@ -122,6 +153,7 @@ void arm()
     gRec.notMagic = ~kMagic;
     gRec.armed = 1U;
     gRec.aliveMs = nowMs();
+    seal();
     const esp_timer_create_args_t args = {
         .callback = &beat,
         .arg = nullptr,
@@ -141,6 +173,7 @@ void step(const char* name)
 {
     copyText(gRec.step, name);
     gRec.aliveMs = nowMs();
+    seal();
 }
 
 void disarm()
@@ -149,6 +182,7 @@ void disarm()
         (void)esp_timer_stop(gBeat);
     }
     gRec.armed = 0U;
+    seal();
 }
 
 } // namespace crash_record
@@ -157,6 +191,7 @@ void disarm()
 extern "C" IRAM_ATTR void esp_task_wdt_isr_user_handler(void)
 {
     crash_record::gRec.taskWdt = 1U;
+    crash_record::seal();
 }
 
 extern "C" IRAM_ATTR void __wrap_esp_panic_handler(panic_info_t* info)
@@ -169,6 +204,7 @@ extern "C" IRAM_ATTR void __wrap_esp_panic_handler(panic_info_t* info)
         crash_record::copyText(gRec.reason, info->reason);
         TaskHandle_t self = xTaskGetCurrentTaskHandle();
         crash_record::copyText(gRec.task, self != nullptr ? pcTaskGetName(self) : "?");
+        crash_record::seal();
     }
     __real_esp_panic_handler(info);
 }
