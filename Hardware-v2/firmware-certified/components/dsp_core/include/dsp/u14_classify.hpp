@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 843D-99F9-6A88-31CB
+// uses-cert: stamp-file GOLD A4F2-F46F-711B-15F6
 /// @file
 /// The verdict on what was read from U14.
 #pragma once
@@ -21,8 +21,9 @@ struct U14Sample {
 };
 
 /// Compares the content with the image, byte for byte. A chip that is not a
-/// 25AA1024, or a read of another length, is Unreadable; a content of all
-/// 0x00 or all 0xFF is Blank; neither is ever Same.
+/// 25AA1024, a read of another length or a content of all 0x00 (a bus
+/// that answers nothing) is Unreadable; all 0xFF is Blank; neither is
+/// ever Same.
 [[nodiscard]] U14State classifyU14(
     const U14Sample& sample, const SelfBootImage& image);
 

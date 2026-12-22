@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 707F-BFE9-91C0-36B7
+// uses-cert: stamp-file GOLD 56E5-3019-2486-D13B
 /// @file
 /// Host tests of the stepped read of U14 and of its verdict.
 
@@ -66,14 +66,21 @@ TEST(U14Read, OneByteMakesItDifferent)
     }
 }
 
-/// An erased or all-zero chip is Blank, never Same.
-// uses-cert: stamp GOLD 1AF3-3ED1-1533-23E2
-TEST(U14Read, AnEmptyChipIsBlank)
+/// An erased chip (all 0xFF) is Blank, never Same.
+// uses-cert: stamp GOLD AF01-7A74-7C61-E5B5
+TEST(U14Read, AnErasedChipIsBlank)
 {
     Reader reader;
     EXPECT_EQ(reader.verdict(), U14State::Blank);
+}
+
+/// All 0x00 is a bus that answers nothing: Unreadable, never writable.
+// uses-cert: stamp GOLD 1C59-3C69-90EC-C8E4
+TEST(U14Read, AllZeroIsUnreadable)
+{
+    Reader reader;
     std::ranges::fill(reader.link.content, 0);
-    EXPECT_EQ(reader.verdict(), U14State::Blank);
+    EXPECT_EQ(reader.verdict(), U14State::Unreadable);
 }
 
 /// Another signature ends the read at once, without reading a byte.
