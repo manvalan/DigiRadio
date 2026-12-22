@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7872-1196-B295-B8CE
+// uses-cert: stamp-file GOLD 431A-1574-A3AF-6B0C
 /// @file
 /// Values of the adapter tests, kept here so that the test sources hold no
 /// number.
@@ -8,6 +8,8 @@
 #include <cstdint>
 
 #include "api/audio_views.hpp"
+#include "core/eq_stage.hpp"
+#include "core/quantity.hpp"
 
 namespace dsp_ports::test {
 
@@ -47,5 +49,31 @@ constexpr std::size_t kRepeatedReads = 100;
 
 /// A band of the profile that a test changes: a peaking stage.
 constexpr std::size_t kChangedBand = 2;
+
+/// A band of a sound profile, in the units of core and in those of the DSP.
+constexpr core::Quantity<core::Hz> kProfileHz{1000};
+constexpr core::Quantity<core::percent> kProfileQ{141};
+constexpr core::Quantity<core::ddB> kProfileGain{-35};
+constexpr double kProfileHzAsked = 1000;
+constexpr double kProfileQAsked = 1.41;
+constexpr double kProfileGainDb = -3.5;
+
+/// Levels of a source and calibrations of an input, and the trims they give.
+constexpr core::Quantity<core::ddB> kSourceLevel{-60};
+constexpr double kSourceLevelDb = -6.0;
+constexpr core::Quantity<core::ddB> kCalibrationUp{60};
+constexpr core::Quantity<core::ddB> kLevelUp{80};
+constexpr core::Quantity<core::ddB> kCalibrationDown{-10};
+constexpr core::Quantity<core::ddB> kLevelBottom{-240};
+constexpr double kTrimTopDb = 12.0;
+constexpr double kTrimBottomDb = -24.0;
+
+/// Bass intensity of a source, in percent of the compiled one.
+constexpr core::Quantity<core::percent> kSourceBass{150};
+constexpr int kSourceBassPercent = 150;
+
+/// Stage that holds a free band in the profile of the tests.
+constexpr std::uint8_t kFreeBandStage = 7;
+constexpr std::uint8_t kProfileBandStage = 3;
 
 }  // namespace dsp_ports::test

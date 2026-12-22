@@ -1,12 +1,14 @@
-// uses-cert: stamp-file GOLD D3CA-9B98-320B-AAD1
+// uses-cert: stamp-file GOLD 5A2E-FBF1-4603-2AC0
 /// @file
 /// Waits and fixed audio settings of the DSP adapters. Values only: no
 /// function lives here.
 #pragma once
 
+#include <array>
 #include <chrono>
 
 #include "api/api_constants.hpp"
+#include "core/quantity.hpp"
 
 namespace dsp_ports {
 
@@ -17,6 +19,13 @@ constexpr std::chrono::milliseconds kCommandTimeout{900};
 /// task, its writes included. With two commands of kCommandTimeout, the most
 /// one call needs, it stays within the reply time of the HTTP ports.
 constexpr std::chrono::milliseconds kSoundCommandTimeout{180};
+
+/// Calibration of the inputs Radio, Bluetooth and Esp32, in the order of
+/// dsp::TrimInput: what the level of a source is relative to. The program
+/// ships every trim at 0 dB and nothing sets a calibration yet.
+constexpr std::array<core::Level<core::ddB>, 3> kInputCalibration{
+    core::Level<core::ddB>{0}, core::Level<core::ddB>{0},
+    core::Level<core::ddB>{0}};
 
 /// Steps in one unit of the numbers of the audio profile, as the JSON writes
 /// them: api::kMaxDecimals decimals for a gain, api::kFineDecimals for a Q.
