@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C99D-C6C1-F1F9-6079
+// uses-cert: stamp-file GOLD 820B-7496-7F32-E96B
 /// @file
 /// Host tests of the order of the DSP start-up: download, compressor curve,
 /// wanted equalizer, Running, and only then volume and unmute.
@@ -46,9 +46,9 @@ bool isVolume(const Loaded& loaded)
         || loaded.cell == dsp::test::kMasterVolRightCell;
 }
 
-/// A chip that was running with one wanted band and lost its supply.
-// uses-cert: stamp GOLD DF32-6D9B-3785-F37C
-void wantOneBandThenPowerOff(TaskBench& bench)
+/// A running chip that was given one wanted band.
+// uses-cert: stamp GOLD E587-80CB-3458-4B48
+void wantOneBand(TaskBench& bench)
 {
     bench.task.tick();
     dsp::ProfileBands bands;
@@ -57,6 +57,13 @@ void wantOneBandThenPowerOff(TaskBench& bench)
                                                     dsp::test::kRefGainDb)
                                .value();
     ASSERT_TRUE(bench.served(dsp::ChangeFeature{bands}));
+}
+
+/// A chip that was running with one wanted band and lost its supply.
+// uses-cert: stamp GOLD 4B44-0CEC-93B9-30E7
+void wantOneBandThenPowerOff(TaskBench& bench)
+{
+    wantOneBand(bench);
     bench.board.power.switchOff();
     bench.task.tick();
 }
