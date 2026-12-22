@@ -888,6 +888,7 @@ target_link_libraries(bt_at_line_tests PRIVATE bt1058 GTest::gtest_main)
 add_test(NAME bt_at_line_tests COMMAND bt_at_line_tests)
 
 add_library(radio_core
+  ../components/radio_core/src/radio_activities.cpp
   ../components/radio_core/src/dls.cpp
   ../components/radio_core/src/item_tags.cpp
   ../components/radio_core/src/dynamic_label_state.cpp
@@ -2146,3 +2147,7 @@ add_test(NAME dls_tests COMMAND dls_tests)
 add_executable(radio_service_poll_tests radio_core/radio_service_poll_tests.cpp)
 target_link_libraries(radio_service_poll_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME radio_service_poll_tests COMMAND radio_service_poll_tests)
+
+add_executable(radio_activities_tests radio_core/radio_activities_tests.cpp)
+target_link_libraries(radio_activities_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME radio_activities_tests COMMAND radio_activities_tests)

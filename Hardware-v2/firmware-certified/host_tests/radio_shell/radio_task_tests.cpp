@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AF53-6C7B-8995-1902
+// uses-cert: stamp-file GOLD D5A1-0CE6-C70B-3550
 /// @file
 /// Host tests of the loop of the radio task, without FreeRTOS.
 
@@ -59,15 +59,48 @@ private:
     radio_test::FakeRadioTime& time_;
 };
 
+/// Activities whose job is due when the test says, and only counted.
+// uses-cert: stamp GOLD BD8E-27F9-1026-9471
+class FakeActivities final : public radio::IRadioActivities {
+public:
+    // uses-cert: stamp GOLD 6662-F0FD-C7AF-02F7
+    explicit FakeActivities(const core::IMonotonicClock& clock) noexcept
+        : clock_(clock)
+    {
+    }
+
+    // uses-cert: stamp GOLD BEA5-7605-0BFC-FA7F
+    void afterCommand(radio::RadioService&) override { ++followed; }
+
+    // uses-cert: stamp GOLD E6C8-0CAB-97B3-BD55
+    void runDue(radio::RadioService&) override { ++runs; }
+
+    // uses-cert: stamp GOLD E4D4-9612-F7E0-58D8
+    [[nodiscard]] core::Instant<core::ms> nextDue() const override
+    {
+        const core::Delay<core::ms> later =
+            kRefreshPeriod + kRefreshPeriod;
+        return alwaysDue ? clock_.now() : clock_.now() + later;
+    }
+
+    bool alwaysDue{false};
+    int runs{0};
+    int followed{0};
+
+private:
+    const core::IMonotonicClock& clock_;
+};
+
 /// The task over a service on the bench.
-// uses-cert: stamp GOLD BFF6-C4CC-23EE-4BD6
+// uses-cert: stamp GOLD 5F43-AEB5-CEF7-45A3
 struct Rig {
     radio_test::ServiceRig radio;
     BenchSignals signals{radio.bench.time};
     radio_shell::RadioMailbox mailbox{signals, radio.bench.time};
     radio::ServiceListBox lists;
+    FakeActivities activities{radio.bench.time};
     radio_shell::RadioTask task{
-        {radio.service, mailbox, lists, radio.bench.time}};
+        {radio.service, mailbox, lists, radio.bench.time, activities}};
 
     /// Submits, with the task stepping while the caller waits: twice at
     /// most, as the first turn may be a refresh.
@@ -181,6 +214,27 @@ TEST(RadioTask, RefreshWithTheAnalogSideOffTouchesNothing)
     for (const auto& event : rig.radio.bench.journal) {
         EXPECT_NE(event.step, radio_test::Step::Rstb);
     }
+}
+
+/// A job that is always due does not starve the commands.
+// uses-cert: stamp GOLD EB1C-039C-434C-E917
+TEST(RadioTask, ACommandPassesUnderAJobThatIsAlwaysDue)
+{
+    Rig rig;
+    rig.activities.alwaysDue = true;
+    EXPECT_TRUE(rig.call(command::Boot{radio::Band::Fm}));
+    EXPECT_TRUE(rig.call(command::StopService{}));
+    EXPECT_GT(rig.activities.runs, 0);
+}
+
+// uses-cert: stamp GOLD 4FC0-54BC-44A7-0BAB
+TEST(RadioTask, TheActivitiesFollowEveryCommand)
+{
+    Rig rig;
+    rig.task.step();
+    const int refreshed = rig.activities.followed;
+    ASSERT_TRUE(rig.call(command::Boot{radio::Band::Fm}));
+    EXPECT_GT(rig.activities.followed, refreshed);
 }
 
 }  // namespace

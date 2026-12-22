@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7342-F5AD-800E-1A26
+// uses-cert: stamp-file GOLD 5272-C618-9453-554E
 /// @file
 /// Host tests of the whole radio over fakes of the board.
 
@@ -38,13 +38,14 @@ TEST(RadioStack, AnalogOffTouchesNothing)
 
 /// Powered by a person, a boot selects SPI, opens the bus and drives the
 /// chip; a mute chip is left in reset.
-// uses-cert: stamp GOLD 56C2-DC5C-F581-AD4D
+// uses-cert: stamp GOLD A1C1-DFD5-1D58-7D17
 TEST(RadioStack, BootsThroughTheGatedLines)
 {
     RadioStackRig rig;
     rig.powerOn();
-    rig.system.signals.duringWait = [&] { rig.stack.task().step(); };
+    // The first turn is the refresh; the next one serves the tune.
     rig.stack.task().step();
+    rig.system.signals.duringWait = [&] { rig.stack.task().step(); };
     const auto tuned = rig.stack.tuner().tune(
         {.band = api::TunerBand::Dab, .freqIndex = kAnyChannel});
     EXPECT_FALSE(tuned.has_value());

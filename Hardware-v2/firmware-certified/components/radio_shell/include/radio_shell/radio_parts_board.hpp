@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2859-998E-1C9B-33D6
+// uses-cert: stamp-file GOLD 94B1-32F9-C0C5-3850
 /// @file
 /// The groups a RadioStack is made of.
 #pragma once
@@ -19,6 +19,7 @@
 #include "radio/gated_reset_pin.hpp"
 #include "radio/gated_spi_device.hpp"
 #include "radio/post_boot_configurator.hpp"
+#include "radio/radio_activities.hpp"
 #include "radio/radio_parts.hpp"
 #include "radio/radio_service.hpp"
 #include "radio/service_list_box.hpp"
@@ -148,8 +149,22 @@ struct RadioChip {
     radio::BootLoader loader;
 };
 
+/// Stands where the job of the programme data will be: it reads nothing.
+// uses-cert: stamp GOLD E7C6-F1FE-EC8D-DFDD
+class IdleDataWork final : public radio::IFollowingWork {
+public:
+    // uses-cert: stamp GOLD 0383-6280-8EE0-DD5B
+    [[nodiscard]] radio::RadioStatus run(radio::RadioHardware&) override
+    {
+        return {};
+    }
+
+    // uses-cert: stamp GOLD A05B-9FC2-F177-D8CA
+    void follow(const radio::Listening&) override {}
+};
+
 /// What the other tasks reach the radio through, and its own loop.
-// uses-cert: stamp GOLD FD5E-C0DA-9389-A82E
+// uses-cert: stamp GOLD D982-0B3D-717D-CC55
 struct RadioFront {
     /// Over the service.
     RadioFront(radio::RadioService& service, RadioPace& pace,
@@ -163,6 +178,10 @@ struct RadioFront {
     radio_api::TunerControlAdapter tuner;
     /// Calibration port of the HTTP layer.
     radio_api::CalibrationControlAdapter calibration;
+    /// Job of the programme data.
+    IdleDataWork data;
+    /// Jobs of the task besides the commands.
+    radio::RadioActivities activities;
     /// Loop of the task.
     RadioTask task;
 };

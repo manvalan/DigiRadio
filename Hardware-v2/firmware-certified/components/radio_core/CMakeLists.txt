@@ -33,6 +33,7 @@ idf_component_register(
          "src/running_application.cpp"
          "src/post_boot_plan.cpp" "src/post_boot_configurator.cpp"
          "src/utf8_char.cpp" "src/dab_text.cpp"
+         "src/radio_activities.cpp"
          "src/dls.cpp"
          "src/item_tags.cpp"
          "src/dynamic_label_state.cpp"
