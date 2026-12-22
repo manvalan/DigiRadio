@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B6E0-1B68-BA4E-2764
+// uses-cert: stamp-file GOLD 9BD7-CD6A-812F-9E25
 /// @file
 /// Host tests of the OTA endpoint: slot choice, streaming, error answers and
 /// the rule that the safe image is never written.
@@ -37,11 +37,10 @@ constexpr auto kTooLargeLength =
 
 /// Body of a refusal because the production image runs.
 constexpr char kRebootIntoSafeBody[] =
-    "{\"error\":\"reboot_into_safe_first\","
-    "\"message\":\"riavvia nella build sicura\"}";
+    "{\"error\":\"reboot_into_safe_first\"}";
 
-/// Body of an answer that the board restarts into the new image.
-constexpr char kRestartingBody[] = "{\"status\":\"restarting\"}";
+/// Body of an accepted image, as the legacy firmware.
+constexpr char kStoredBody[] = R"({"status":"stored","reboot_sec":3})";
 
 /// Body of a refusal because a restart is already pending.
 constexpr char kRestartPendingBody[] =
@@ -141,13 +140,13 @@ protected:
 
 /// From the safe image the production image goes to the other slot, and that
 /// slot is booted after the bytes are stored.
-// uses-cert: stamp GOLD 1AC7-E02F-ACFC-6AA5
+// uses-cert: stamp GOLD 4823-D9B8-6DD0-70F2
 TEST_F(OtaEndpointTest, UploadFromSafeImageWritesTheOtherSlotAndBootsIt)
 {
     setUpSafeRunning();
     const boot::HttpResponse response = uploadSample();
     EXPECT_EQ(response.status, boot::HttpStatus::Ok);
-    EXPECT_EQ(response.body, kRestartingBody);
+    EXPECT_EQ(response.body, kStoredBody);
     EXPECT_EQ(sink_.beganSlot(), std::optional<std::uint8_t>(kFirstSlot));
     EXPECT_EQ(sink_.storedBytes(), boot_test::kSampleBodyBytes);
     EXPECT_TRUE(sink_.finished());

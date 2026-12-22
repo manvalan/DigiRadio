@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 70D4-9859-7D9F-CB87
+// uses-cert: stamp-file GOLD 1FD2-A0A1-81B3-0E8C
 /// @file
 /// Host tests of the whole radio over fakes of the board.
 
@@ -34,6 +34,17 @@ TEST(RadioStack, AnalogOffTouchesNothing)
     EXPECT_EQ(rig.board.spi.reopened, 0);
     EXPECT_EQ(rig.board.spi.transfers, 0);
     EXPECT_EQ(rig.stack.health().health().analog, radio::AnalogSupply::Off);
+}
+
+/// The reading ports answer from what the radio left, sending nothing.
+// uses-cert: stamp GOLD D4E9-1EB5-6359-9E86
+TEST(RadioStack, ServesSignalAndSlidesWithNothingHeard)
+{
+    const RadioStackRig rig;
+    const auto& readers = rig.stack.readers();
+    EXPECT_EQ(readers.signal.quality().error(), api::PortFailure::AnalogOff);
+    EXPECT_EQ(readers.slides.current().error(), api::PortFailure::NotFound);
+    EXPECT_EQ(rig.board.spi.transfers, 0);
 }
 
 /// Before anything is heard the RDS and its time are empty.
@@ -126,15 +137,16 @@ TEST(RadioStack, StartsFromTheLegacyRecordItIsGiven)
 }
 
 /// The following port stores through the seam of the board.
-// uses-cert: stamp GOLD 16E6-B7C5-DA44-078C
+// uses-cert: stamp GOLD DC82-817A-D52B-F926
 TEST(RadioStack, ServesFollowingFromItsStore)
 {
     RadioStackRig rig;
+    rig.powerOn();
 
     ASSERT_TRUE(
-        rig.stack.following().apply({radio::AfFollow::Enabled, {}}));
+        rig.stack.following().apply({api::AfFollow::Enabled, {}}));
 
-    ASSERT_TRUE(rig.following.kept.has_value());
-    EXPECT_EQ(rig.following.kept->follow, radio::AfFollow::Enabled);
+    ASSERT_TRUE(rig.settings.following.kept.has_value());
+    EXPECT_EQ(rig.settings.following.kept->follow, radio::AfFollow::Enabled);
     EXPECT_EQ(rig.board.spi.transfers, 0);
 }

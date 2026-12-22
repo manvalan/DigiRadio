@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5619-BBB2-10EA-B733
+// uses-cert: stamp-file GOLD F44F-54EE-4EF8-64D1
 /// @file
 /// Tests of the status lines the server sends for the boot-path codes.
 #include <gtest/gtest.h>
@@ -39,7 +39,7 @@ TEST(HttpStatusLineTest, UnknownCodeIsAnInternalError)
 
 /// Every status a boot endpoint can answer has a line of its own, starting
 /// with its code; none falls back to the unknown line by mistake.
-// uses-cert: stamp GOLD 013C-52C6-57E9-7DAE
+// uses-cert: stamp GOLD 3DE3-1C97-19BE-4E0D
 TEST(HttpStatusLineTest, EveryHttpStatusHasItsOwnLine)
 {
     using boot::HttpStatus;
@@ -48,11 +48,20 @@ TEST(HttpStatusLineTest, EveryHttpStatusHasItsOwnLine)
         HttpStatus::Accepted,
         HttpStatus::Forbidden, HttpStatus::NotFound,
         HttpStatus::Conflict, HttpStatus::PayloadTooLarge,
-        HttpStatus::TooManyRequests, HttpStatus::InternalError};
+        HttpStatus::TooManyRequests, HttpStatus::InternalError,
+        HttpStatus::UnprocessableContent, HttpStatus::BadGateway};
 
     for (const HttpStatus status : all) {
         const auto code = static_cast<std::uint16_t>(status);
         const std::string_view line = boot_shell::statusLineOf(code);
         EXPECT_TRUE(line.starts_with(std::to_string(code))) << line;
     }
+}
+
+// uses-cert: stamp GOLD 8DA3-2649-6130-2AEA
+TEST(HttpStatusLineTest, AcceptedHasItsOwnLine)
+{
+    const auto code = static_cast<std::uint16_t>(boot::HttpStatus::Accepted);
+
+    EXPECT_EQ(boot_shell::statusLineOf(code), "202 Accepted");
 }

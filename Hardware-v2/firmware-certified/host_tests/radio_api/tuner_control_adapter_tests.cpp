@@ -1,10 +1,13 @@
-// uses-cert: stamp-file GOLD 35DF-4253-1E63-3323
+// uses-cert: stamp-file GOLD 3AE1-D39F-4B5E-B1A3
 /// @file
 /// Host tests of the radio behind the tuner port.
 
 #include <variant>
 
 #include <gtest/gtest.h>
+
+#include "../radio_core/fake_antenna_store.hpp"
+#include "api/long_constants.hpp"
 
 #include "radio/metadata_box.hpp"
 
@@ -30,14 +33,15 @@ namespace command = radio::command;
 constexpr core::Delay<core::ms> kDeadline = api::kSeekDeadline;
 
 /// What the radio publishes and the adapter reads.
-// uses-cert: stamp GOLD E16A-DBDA-34F2-0D21
+// uses-cert: stamp GOLD 21C9-D147-7FF0-5987
 struct Published {
     radio::ServiceListBox lists;
     radio::MetadataBox programme;
     radio::RdsBox rds;
+    radio_test::FakeAntennaStore antennas;
 };
 
-// uses-cert: stamp GOLD 6F6D-37B4-9D71-956D
+// uses-cert: stamp GOLD FE52-F3E5-F63C-A533
 struct Rig {
     radio_api_test::FakeRadioCommandQueue queue;
     radio_test::FakeRadioHealthSource health;
@@ -47,7 +51,8 @@ struct Rig {
     radio_api::ScanCall scans{{queue, box, time, time}};
     radio_api::TunerControlAdapter adapter{
         {queue, health, published.lists, time, published.programme,
-         published.rds, scans}};
+         published.rds, scans},
+        published.antennas};
 };
 
 /// A command the radio refused.
@@ -139,6 +144,23 @@ TEST(TunerControlAdapter, carriesTheAntennaCapacitor)
     const auto& first = std::get<command::TuneFm>(rig.queue.commands.at(0));
     const auto& second = std::get<command::TuneDab>(rig.queue.commands.at(1));
     EXPECT_EQ(first.capacitor.chipValue(), radio_api_test::kAntCap);
+    EXPECT_EQ(second.capacitor.chipValue(), radio_api_test::kAntCap);
+}
+
+/// Without one in the request the capacitor kept for the band is used.
+// uses-cert: stamp GOLD 4D7B-2833-85A1-DA9F
+TEST(TunerControlAdapter, usesTheKeptCapacitorOfTheBand)
+{
+    Rig rig;
+    const auto kept =
+        radio::AntennaCapacitor::make(radio_api_test::kAntCap).value();
+    ASSERT_TRUE(rig.published.antennas.save(radio::Band::Dab, kept));
+    ASSERT_TRUE(rig.adapter.tune(fmRequest()));
+    ASSERT_TRUE(rig.adapter.tune(dabRequest()));
+    const auto& first = std::get<command::TuneFm>(rig.queue.commands.at(0));
+    const auto& second = std::get<command::TuneDab>(rig.queue.commands.at(1));
+    EXPECT_EQ(first.capacitor.chipValue(),
+              radio::AntennaCapacitor::automatic().chipValue());
     EXPECT_EQ(second.capacitor.chipValue(), radio_api_test::kAntCap);
 }
 

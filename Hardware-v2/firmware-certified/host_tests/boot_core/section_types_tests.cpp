@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 83B6-B3C0-AA05-2BF2
+// uses-cert: stamp-file GOLD C1D1-6413-84C6-A8DC
 /// @file
 /// Host tests of the checked name and value of a health section.
 
@@ -21,6 +21,7 @@ using boot::SectionValueError;
 
 static_assert(SectionName::fixed("tuner").text() == "tuner");
 static_assert(!SectionName::check(boot::kJsonStatusField).has_value());
+static_assert(!SectionName::check("a-b").has_value());
 
 }  // namespace
 
@@ -40,14 +41,46 @@ TEST(SectionNameTest, TakesTheLongestNameAndRefusesOneMoreByte)
     EXPECT_EQ(SectionName::check(over).error(), SectionNameError::TooLong);
 }
 
-// uses-cert: stamp GOLD DEA1-3C61-9D4E-68E0
+// uses-cert: stamp GOLD FF85-A1E0-10DC-C9C3
 TEST(SectionNameTest, RefusesEveryReservedName)
 {
-    for (const auto name : boot::kReservedHealthNames) {
+    for (const std::string_view name : boot::kReservedHealthNames) {
+        if (name == boot::kJsonSerialField) {
+            continue;
+        }
         const auto checked = SectionName::check(name);
         ASSERT_FALSE(checked.has_value()) << name;
         EXPECT_EQ(checked.error(), SectionNameError::Reserved) << name;
     }
+}
+
+/// Lower case letters, digits and the underscore make a name.
+// uses-cert: stamp GOLD 61E3-A08D-EEC1-DADF
+TEST(SectionNameTest, TakesLowerCaseDigitsAndUnderscore)
+{
+    for (const char *name : boot_test::kGoodNames) {
+        EXPECT_TRUE(SectionName::check(name).has_value()) << name;
+    }
+}
+
+/// Any other byte is refused.
+// uses-cert: stamp GOLD 5999-7A0D-703D-9EA6
+TEST(SectionNameTest, RefusesEveryOtherCharacter)
+{
+    for (const char *name : boot_test::kBadNames) {
+        const auto checked = SectionName::check(name);
+        ASSERT_FALSE(checked.has_value()) << name;
+        EXPECT_EQ(checked.error(), SectionNameError::BadCharacter) << name;
+    }
+}
+
+/// The characters are checked before the reserved names, so the one
+/// reserved name with a capital letter is refused for its letter.
+// uses-cert: stamp GOLD 3F18-A510-E1E0-79FE
+TEST(SectionNameTest, ChecksTheCharactersBeforeTheReservedNames)
+{
+    EXPECT_EQ(SectionName::check(boot::kJsonSerialField).error(),
+              SectionNameError::BadCharacter);
 }
 
 // uses-cert: stamp GOLD BA41-CB12-37EE-8C46
@@ -65,6 +98,29 @@ TEST(SectionValueTest, RefusesAnEmptyText)
 {
     EXPECT_EQ(SectionValue::make("").error(), SectionValueError::Empty);
     EXPECT_FALSE(boot::sectionValueOrNone("").has_value());
+}
+
+/// Every kind of JSON value is taken as it is written.
+// uses-cert: stamp GOLD 6E91-B54B-8D79-C4BE
+TEST(SectionValueTest, TakesEveryKindOfJsonValue)
+{
+    for (const char *text : boot_test::kGoodValues) {
+        const auto value = SectionValue::make(text);
+        ASSERT_TRUE(value.has_value()) << text;
+        EXPECT_EQ(value->text(), text);
+    }
+}
+
+/// A text that is not one JSON value, or nests too deep, is refused.
+// uses-cert: stamp GOLD 6A9E-8B26-8EE1-1ED5
+TEST(SectionValueTest, RefusesATextThatIsNotJson)
+{
+    for (const char *text : boot_test::kNotJsonValues) {
+        const auto value = SectionValue::make(text);
+        ASSERT_FALSE(value.has_value()) << text;
+        EXPECT_EQ(value.error(), SectionValueError::NotJson) << text;
+        EXPECT_FALSE(boot::sectionValueOrNone(text).has_value()) << text;
+    }
 }
 
 // uses-cert: stamp GOLD C4E3-8BE8-24CC-A719

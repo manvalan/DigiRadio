@@ -1,8 +1,10 @@
-// uses-cert: stamp-file GOLD 2DA5-1574-FB99-4FD4
+// uses-cert: stamp-file GOLD 043F-1CC2-14C9-8B30
 /// @file
 /// Constants used only by the boot-shell host tests: byte patterns, image
 /// offsets and the ESP-IDF error codes the fakes return.
 #pragma once
+
+#include <string_view>
 
 #include <array>
 #include <cstddef>
@@ -217,6 +219,9 @@ constexpr int kReaderRounds = 20;
 /// A table that lets one reader in at a time makes it wait all of it.
 constexpr std::uint32_t kInterleaveWaitMs = 2000;
 
+/// Body of the chunked answer tests and the size of its blocks.
+constexpr std::string_view kChunkedBody = "abcde";
+constexpr core::Size<core::bytes> kStreamBlockBytes{2};
 /// Bytes of the SSID and passphrase fields of the driver settings.
 constexpr std::size_t kSsidFieldBytes = 32;
 constexpr std::size_t kPassphraseFieldBytes = 64;

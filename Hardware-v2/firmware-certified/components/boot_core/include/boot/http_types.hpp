@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CF48-3C6E-0BBF-54C7
+// uses-cert: stamp-file GOLD BE93-6C3C-6376-307D
 /// @file
 /// Value types of the HTTP requests and answers the boot path handles.
 #pragma once
@@ -11,8 +11,8 @@
 namespace boot {
 
 /// Methods a request can use. The boot-path endpoints serve Get and Post
-/// only and answer not-served to Put.
-enum class HttpMethod { Get, Post, Put };
+/// only and answer not-served to Put and Delete.
+enum class HttpMethod { Get, Post, Put, Delete };
 
 /// Status codes the boot-path endpoints answer with.
 enum class HttpStatus : std::uint16_t {
@@ -25,7 +25,9 @@ enum class HttpStatus : std::uint16_t {
     PayloadTooLarge = kHttpStatusPayloadTooLarge,
     TooManyRequests = kHttpStatusTooManyRequests,
     InternalError = kHttpStatusInternalError,
-    ServiceUnavailable = kHttpStatusServiceUnavailable
+    ServiceUnavailable = kHttpStatusServiceUnavailable,
+    UnprocessableContent = kHttpStatusUnprocessableContent,
+    BadGateway = kHttpStatusBadGateway
 };
 
 /// A request as an endpoint sees it. The body is text; a firmware image is

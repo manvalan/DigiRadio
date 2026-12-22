@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1B79-7854-AE9C-5C66
+// uses-cert: stamp-file GOLD 64E4-FDCF-89F4-22F0
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -109,22 +109,6 @@ boot::HealthSections healthSections(const Foundations& base,
          &record});
     return boot::HealthSections::create(list).value_or(
         boot::HealthSections{});
-}
-
-/// The routes of the application API: diagnostics and analog are composed;
-/// the others answer not_composed until their stage.
-// uses-cert: stamp GOLD D258-F75A-2C24-DEF0
-net_shell::ApiEndpoints routesOf(ApiSide& api)
-{
-    boot::IEndpoint& none = api.notComposed;
-    return net_shell::ApiEndpoints{
-        .tuner = {none, none, none, none, none, none},
-        .audioProfile = none,
-        .stations = {none, none, none, none, none},
-        .diag = api.diag,
-        .analog = {api.analog.on, api.analog.off, api.analog.autoOn,
-                   api.analog.autoOff},
-        .dspEeprom = none};
 }
 
 }  // namespace
@@ -281,33 +265,6 @@ MdnsSide::MdnsSide(const boot::NetworkStackStatusCell& stack) noexcept
 {
 }
 
-/// Power on and off go to the control; the automatic power-on to the
-/// stored preference.
-// uses-cert: stamp GOLD A506-F308-CA3F-8D6C
-AnalogRoutes::AnalogRoutes(const api::AnalogPowerPorts& power,
-                           const api::AnalogAutoPorts& automatic) noexcept
-    : on(power, api::AnalogSwitch::On),
-      off(power, api::AnalogSwitch::Off),
-      autoOn(automatic, api::AnalogSwitch::On),
-      autoOff(automatic, api::AnalogSwitch::Off)
-{
-}
-
-/// The diagnostics read the self-test, the peripherals and the identity;
-/// the analog routes the power side; the server takes every route.
-// uses-cert: stamp GOLD 532F-27E9-686F-1355
-ApiSide::ApiSide(const ServicesParts& parts, PowerStores& power)
-    : diagSource(composition::DiagSources{parts.diagnostics.checks,
-                                          parts.diagnostics.peripherals,
-                                          parts.identity}),
-      diag(diagSource, gate),
-      analog(api::AnalogPowerPorts{power.dispatcher, power.side.control(),
-                                   parts.link.clock, gate},
-             api::AnalogAutoPorts{power.dispatcher, power.preference, gate}),
-      server(parts.http, routesOf(*this))
-{
-}
-
 /// The stores read and write through the NVS seam, in the namespaces of the
 /// production firmware; the safe credentials come after the production ones.
 // uses-cert: stamp GOLD 3131-B0D0-0542-356F
@@ -459,7 +416,7 @@ void runPlatformSteps(Board& board)
 /// boot server, which the start order started. The guard let the boot
 /// continue.
 /// The alert line is made an input first: R11 pulls it up.
-// uses-cert: stamp GOLD 6ACC-280C-510B-42AD
+// uses-cert: stamp GOLD 7CF1-7034-2B27-B1A8
 void startServices(Board& board)
 {
     static_cast<void>(board.base.platform.charge.alertPin.releaseToHighZ());
@@ -469,6 +426,7 @@ void startServices(Board& board)
             board.diagnostics.platformSteps.startup()),
         .guard = boot::GuardAction::ContinueBoot});
     static_cast<void>(services.task.start());
+    static_cast<void>(services.api.longWork.worker.start());
     static_cast<void>(services.api.server.start());
 }
 

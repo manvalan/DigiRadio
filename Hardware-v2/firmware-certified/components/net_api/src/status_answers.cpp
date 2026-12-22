@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A881-9C3C-8AE6-D6E5
+// uses-cert: stamp-file GOLD 090E-8DD3-5866-E398
 /// @file
 /// The short bodies that only say how a request went.
 
@@ -23,6 +23,14 @@ std::string errorAnswer(std::string_view reason)
     JsonBuilder body;
     body.addText(keys::kStatus, tokens::kError);
     body.addText(keys::kReason, reason);
+    return body.str();
+}
+
+// uses-cert: stamp GOLD 4CE7-13D0-2D61-1050
+std::string legacyErrorAnswer(std::string_view token)
+{
+    JsonBuilder body;
+    body.addText(keys::kError, token);
     return body.str();
 }
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7BFC-E7C3-D4A3-C07E
+// uses-cert: stamp-file GOLD 742D-64D5-560E-B28E
 /// @file
 /// Values of the tests of the calibration port.
 #pragma once
@@ -16,15 +16,18 @@ namespace radio_api_test {
 constexpr core::Frequency<core::kHz> kInBand{100000};
 constexpr core::Frequency<core::kHz> kOutOfBand{120000};
 
-/// A crystal the chip accepts and one it does not.
+/// A crystal the chip accepts.
 constexpr core::Frequency<core::Hz> kAccepted{19199750};
-constexpr core::Frequency<core::Hz> kRefused{19300000};
 
 /// Settings of a change.
 constexpr std::uint8_t kBiasSetting = 80;
 constexpr std::uint8_t kTrimSetting = 3;
 
-/// The clock of the adapter and the two budgets.
+/// The time the calls are given.
+constexpr core::Delay<core::ms> kMeasureWithin{30000};
+constexpr core::Delay<core::ms> kApplyWithin{10000};
+
+/// The clock of the adapter and the two deadlines.
 constexpr std::uint64_t kNow = 1000;
 constexpr std::uint64_t kMeasureDeadline = 31000;
 constexpr std::uint64_t kApplyDeadline = 11000;

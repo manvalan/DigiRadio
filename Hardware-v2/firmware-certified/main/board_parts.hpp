@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A90B-1292-7DF7-6ED9
+// uses-cert: stamp-file GOLD 4D1D-200A-43BD-BF92
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -26,6 +26,9 @@
 #include "composition/platform_steps.hpp"
 #include "composition/power_side.hpp"
 #include "net_shell/api_server.hpp"
+#include "net_shell/idf_work_signal.hpp"
+#include "net_shell/long_worker_task.hpp"
+#include "boot_shell/idf_deferring_api.hpp"
 #include "net_shell/idf_mdns_api.hpp"
 #include "platform_side.hpp"
 #include "power_shell/nvs_analog_preference.hpp"
@@ -139,24 +142,63 @@ struct AnalogRoutes {
     api::AnalogAutoEndpoint autoOff;
 };
 
-/// The application API of this image: diagnostics and analog. The radio,
-/// station, audio and DSP EEPROM routes answer 503 not_composed until the
-/// stage that composes them.
-// uses-cert: stamp GOLD 6AD8-7FEC-CF5A-BF61
+/// The stand-ins of the parts a later stage composes.
+// uses-cert: stamp GOLD C9BD-10E7-19C4-3CB3
+struct NotComposed {
+    /// 503 not_composed for an ordinary route.
+    composition::NotComposedEndpoint plain;
+    /// 503 not_composed for a long route, refused before the worker.
+    composition::NotComposedLongEndpoint longRoute;
+    /// No slide without the radio.
+    composition::NoSlideStore slide;
+};
+
+/// The worker that completes the long routes and the way a request waits
+/// for it.
+// uses-cert: stamp GOLD E5B3-172A-D535-CAD3
+struct LongSide {
+    /// Builds the worker over the board tasks; it starts with the API.
+    LongSide(boot_shell::IEspTaskApi& tasks,
+             const boot::IRunCondition& run) noexcept;
+
+    /// Wakes the worker.
+    net_shell::IdfWorkSignal signal;
+    /// The task of the long work.
+    net_shell::LongWorkerTask worker;
+    /// Holds a request while it is completed.
+    boot_shell::IdfDeferringApi deferring;
+};
+
+/// GET /api/diag and what it reads.
+// uses-cert: stamp GOLD F885-26F6-E780-EC20
+struct DiagRoute {
+    /// Builds the source over the diagnostics and the route over the gate.
+    DiagRoute(const ServicesParts& parts, const api::ICommandGate& gate);
+
+    /// What GET /api/diag reads.
+    composition::BoardDiagSource source;
+    /// GET /api/diag.
+    api::DiagEndpoint endpoint;
+};
+
+/// The application API of this image: diagnostics and analog. The other
+/// routes, long ones included, answer 503 not_composed until the stage that
+/// composes them; GET / serves the board page.
+// uses-cert: stamp GOLD A885-DBE9-6337-3C00
 struct ApiSide {
     /// Builds the routes over the power side and the diagnostics.
     ApiSide(const ServicesParts& parts, PowerStores& power);
 
-    /// The answer of the routes not composed yet.
-    composition::NotComposedEndpoint notComposed;
+    /// The answers of the routes not composed yet.
+    NotComposed notComposed;
     /// The command registry on the HTTP channel.
     api::HttpCommandGate gate;
-    /// What GET /api/diag reads.
-    composition::BoardDiagSource diagSource;
     /// GET /api/diag.
-    api::DiagEndpoint diag;
+    DiagRoute diag;
     /// The analog routes.
     AnalogRoutes analog;
+    /// The worker of the long routes.
+    LongSide longWork;
     /// Adds the routes to the server; started after the boot server.
     net_shell::ApiServer server;
 };

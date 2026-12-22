@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 844F-C415-E4FB-92A7
+// uses-cert: stamp-file GOLD 0C90-5965-7312-69D1
 /// @file
 /// Only the values of the last measure are stored: the port over a real radio
 /// service and a fake record.
@@ -7,12 +7,15 @@
 
 #include <optional>
 
+#include "../radio_core/fake_antenna_store.hpp"
+#include "calibration_adapter_values.hpp"
 #include "calibration_rig.hpp"
 #include "radio_api/calibration_control_adapter.hpp"
 
 namespace {
 
 using Failure = api::CalibrationFailure;
+constexpr core::Delay<core::ms> kWithin = radio_api_test::kApplyWithin;
 
 /// Carries out each command at once on the service.
 // uses-cert: stamp GOLD 38B4-78E0-66D0-53C6
@@ -46,35 +49,37 @@ public:
 };
 
 /// The port over a radio that hears one station off.
-// uses-cert: stamp GOLD E1DF-FB53-8B10-5AB0
+// uses-cert: stamp GOLD F1DD-33BC-E853-F2DB
 struct Rig {
     radio_test::CalibrationRig radio;
     ServiceQueue queue{radio.service};
     StillClock clock;
+    radio_test::FakeAntennaStore antennas;
     radio_api::CalibrationControlAdapter adapter{queue, clock,
-                                                 radio.seams.analog};
+                                                 radio.seams.analog,
+                                                 antennas};
 
-    // uses-cert: stamp GOLD 088F-0BAA-6688-E52C
+    // uses-cert: stamp GOLD 43AF-2813-2CD3-19F0
     [[nodiscard]] std::expected<api::CrystalProposalView, Failure> measure()
     {
         return adapter.measureCrystal(
             {radio_test::station(radio_test::kFirstStationKhz).frequency(),
-             std::nullopt, api::InterruptChoice::Keep});
+             std::nullopt, api::ListeningPolicy::Keep},
+            radio_api_test::kMeasureWithin);
     }
 
     /// The change that confirms what a measure proposed.
-    // uses-cert: stamp GOLD A56E-01CC-DD3F-B33A
+    // uses-cert: stamp GOLD 729F-C121-97E5-133D
     [[nodiscard]] api::CrystalChange proposed()
     {
-        const auto view = measure().value().proposed;
-        return {view.bias, view.crystal, view.trim};
+        return measure().value().proposed;
     }
 
     /// Why the change is refused; the record must stay untouched.
-    // uses-cert: stamp GOLD AC5A-133A-4772-72D6
+    // uses-cert: stamp GOLD FD50-49ED-3035-87F5
     [[nodiscard]] Failure refusal(const api::CrystalChange& change)
     {
-        const auto applied = adapter.applyCrystal(change);
+        const auto applied = adapter.applyCrystal(change, kWithin);
         EXPECT_FALSE(applied.has_value());
         EXPECT_FALSE(radio.seams.store.saved.has_value());
         return applied.error();
@@ -82,41 +87,51 @@ struct Rig {
 };
 
 /// The change with another bias than the proposed one.
-// uses-cert: stamp GOLD 6082-231F-9F1F-2E25
+// uses-cert: stamp GOLD 6A9A-26D0-4268-72F1
 api::CrystalChange otherBias(api::CrystalChange change)
 {
-    const auto next = static_cast<std::uint8_t>(change.bias->value() + 1);
-    change.bias = api::CrystalBiasSetting::make(next).value();
+    const auto next =
+        static_cast<std::uint8_t>(change.bias.value().value() + 1);
+    change.bias =
+        api::CrystalBiasSetting::make(core::Id<api::CrystalBiasTag>{next})
+            .value();
     return change;
 }
 
 /// The change with another crystal than the proposed one.
-// uses-cert: stamp GOLD 7E41-C990-9D1C-66CB
+// uses-cert: stamp GOLD 972F-3F0B-7AE6-4176
 api::CrystalChange otherCrystal(api::CrystalChange change)
 {
-    change.crystal = core::Frequency<core::Hz>{change.crystal->value() + 1};
+    const core::Frequency<core::Hz> next{change.frequency.value().value() + 1};
+    change.frequency = api::CrystalFrequencySetting::make(next).value();
     return change;
 }
 
 }  // namespace
 
-// uses-cert: stamp GOLD 542C-3042-E51F-D058
+// uses-cert: stamp GOLD 5699-B131-D546-A4D4
 TEST(CalibrationConfirmation, RefusesWithoutAMeasure)
 {
     Rig rig;
-    const api::CrystalChange change{std::nullopt, std::nullopt, std::nullopt};
+    const api::CrystalChange change{
+        api::CrystalFrequencySetting::make(radio_api_test::kAccepted).value(),
+        api::CrystalBiasSetting::make(core::Id<api::CrystalBiasTag>{0})
+            .value(),
+        api::CrystalTrimSetting::make(core::Id<api::CrystalTrimTag>{0})
+            .value()};
     EXPECT_EQ(rig.refusal(change), Failure::NotMeasured);
 }
 
-// uses-cert: stamp GOLD 9964-4ED9-3F39-02DF
+// uses-cert: stamp GOLD A751-54BA-3C83-5533
 TEST(CalibrationConfirmation, StoresTheProposedValuesOnce)
 {
     Rig rig;
     const auto change = rig.proposed();
-    ASSERT_TRUE(rig.adapter.applyCrystal(change).has_value());
+    ASSERT_TRUE(rig.adapter.applyCrystal(change, kWithin).has_value());
     ASSERT_TRUE(rig.radio.seams.store.saved.has_value());
-    EXPECT_EQ(rig.radio.seams.store.saved->crystal.value(), change.crystal);
-    const auto again = rig.adapter.applyCrystal(change);
+    EXPECT_EQ(rig.radio.seams.store.saved->crystal.value(),
+              change.frequency.value());
+    const auto again = rig.adapter.applyCrystal(change, kWithin);
     ASSERT_FALSE(again.has_value());
     EXPECT_EQ(again.error(), Failure::NotMeasured);
 }

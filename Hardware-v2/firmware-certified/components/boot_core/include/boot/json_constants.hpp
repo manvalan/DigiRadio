@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3551-C664-9A09-2ACF
+// uses-cert: stamp-file GOLD B909-9756-442D-6F9D
 /// @file
 /// Syntax tokens, member names and value names of the JSON the device sends.
 #pragma once
@@ -168,6 +168,12 @@ constexpr char kJsonChipBt1035Alias[] = "bt1035";
 
 /// Status of an accepted image or recovery: the board restarts.
 constexpr char kJsonStatusRestarting[] = "restarting";
+
+/// Value of the status field of an image written by the upload.
+constexpr char kJsonStatusStored[] = "stored";
+
+/// Field with the seconds before the restart into the new image.
+constexpr char kJsonRebootSecField[] = "reboot_sec";
 
 /// Error code: the production image runs and no safe image is reachable.
 constexpr char kErrorRebootIntoSafe[] = "reboot_into_safe_first";

@@ -3,5 +3,6 @@ idf_component_register(
         "app_main.cpp"
         "wiring.cpp"
         "platform_side.cpp"
+        "api_wiring.cpp"
     INCLUDE_DIRS "."
     REQUIRES core boot_core boot_shell ble_maint ble_shell commands diag_core composition platform_core platform_shell diag_board analog_views net_api net_shell diag_api power_core power_shell storage_core storage_shell)
