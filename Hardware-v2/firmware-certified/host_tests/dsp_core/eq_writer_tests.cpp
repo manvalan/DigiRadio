@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1651-189C-2E55-4BC6
+// uses-cert: stamp-file GOLD 29C2-36F9-F294-6661
 /// @file
 /// Host tests of the EQ writer: one safeload per band, locked stage, restore.
 
@@ -17,7 +17,7 @@
 namespace {
 
 /// The writer on fake ports.
-// uses-cert: stamp GOLD 863E-BD42-4CF9-436F
+// uses-cert: stamp GOLD 32F1-B5AB-F478-7DCB
 struct Bench {
     /// Shared call log.
     dsp::fakes::CallLog log;
@@ -26,11 +26,11 @@ struct Bench {
     /// Recording delay.
     dsp::fakes::FakeDelay delay{log};
     /// Core that runs until stopped.
-    dsp::fakes::FakeRunState run;
+    dsp::fakes::FakeCoreProbe probe;
     /// Safeload over the bus.
     dsp::SafeloadWriter safeload{bus, delay};
     /// Writer under test.
-    dsp::EqWriter writer{safeload, run};
+    dsp::EqWriter writer{safeload, probe};
 };
 
 /// The reference band of the test constants.
@@ -131,11 +131,11 @@ TEST(EqWriter, RestoreWritesTheShippedWords)
 }
 
 /// With the core stopped nothing touches the bus.
-// uses-cert: stamp GOLD 8080-F40C-E353-8034
+// uses-cert: stamp GOLD B934-BD76-940E-A355
 TEST(EqWriter, NothingIsWrittenWhileTheCoreIsStopped)
 {
     Bench bench;
-    bench.run.stop();
+    bench.probe.stop();
     for (const auto& done :
          {bench.writer.setBand(stage(dsp::test::kFreeStage), referenceBand()),
           bench.writer.restoreBand(stage(dsp::test::kFreeStage))}) {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3FB1-3BE3-DF0C-8EBD
+// uses-cert: stamp-file GOLD 2984-3BA2-53A4-364F
 /// @file
 /// Host tests of the DSP ports over the platform interfaces, run through the
 /// platform fakes.
@@ -18,6 +18,7 @@
 #include "dsp/rails_analog_power.hpp"
 #include "dsp/spi_adau_bus.hpp"
 #include "dsp_test_constants.hpp"
+#include "fakes.hpp"
 #include "platform/explicit_command.hpp"
 #include "platform_core/command_key_for_tests.hpp"
 #include "platform_core/fake_gpio_pin.hpp"
@@ -27,6 +28,7 @@
 namespace {
 
 using dsp::DspError;
+using dsp::fakes::FakeDspClock;
 using dsp::GpioDspPins;
 using dsp::RailsAnalogPower;
 using dsp::SpiAdauBus;
@@ -67,22 +69,6 @@ public:
 private:
     FakeSpiDevice device_;
     std::vector<std::array<std::size_t, 2>> lengths_;
-};
-
-/// Clock that reads what the test set.
-// uses-cert: stamp GOLD 6BCC-FDB7-997A-1ED5
-class FakeDspClock final : public dsp::IDspClock {
-public:
-    /// Moves the clock to the given reading.
-    // uses-cert: stamp GOLD 9C8B-5BDE-C7CE-5CE1
-    void set(std::uint32_t nowMs) noexcept { nowMs_ = nowMs; }
-
-    /// The reading.
-    // uses-cert: stamp GOLD 88AA-7C49-CBBB-3267
-    [[nodiscard]] std::uint32_t nowMs() const override { return nowMs_; }
-
-private:
-    std::uint32_t nowMs_ = 0;
 };
 
 /// Bytes of the header of a transfer at kDistinctAddress, then the rest.
