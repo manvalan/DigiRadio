@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E954-8020-F03F-4BEF
+// uses-cert: stamp-file GOLD 4998-5B4C-1655-CA85
 /// @file
 /// Tests of the SigmaStudio+ bridge: policy and execution on a fake bus.
 
@@ -18,21 +18,23 @@ namespace dsp::test {
 namespace {
 
 /// A bridge on fakes, driven by whole frames.
-// uses-cert: stamp GOLD 67AA-549E-3F8F-16C1
+// uses-cert: stamp GOLD BB30-7101-365B-D6D4
 struct BridgeRig {
     fakes::CallLog log;
     fakes::FakeAdauBus bus{log};
     fakes::FakeDelay delay{log};
     fakes::FakeAnalogPower power;
-    SigmaBridgeCore bridge{bus, delay, SigmaPolicy{power}};
+    ProgramOriginTracker origin;
+    SigmaBridgeCore bridge{bus, delay, SigmaPolicy{power}, origin};
+    BridgeScope scope = BridgeScope::Program;
 
     /// Parses one frame and executes it.
-    // uses-cert: stamp GOLD 65EE-E21C-31BA-658C
+    // uses-cert: stamp GOLD 65FD-4141-03FB-3C4D
     std::expected<void, DspError> send(std::span<const std::uint8_t> frame)
     {
         SigmaFrameParser parser;
         EXPECT_TRUE(parser.feed(frame).has_value());
-        return bridge.execute(parser.next().value());
+        return bridge.execute(parser.next().value(), scope);
     }
 
     /// The answer of the last request.
@@ -48,16 +50,16 @@ struct BridgeRig {
 };
 
 /// Expects the frame to be refused without any bus transfer.
-// uses-cert: stamp GOLD 6693-216B-64BB-0EAD
+// uses-cert: stamp GOLD 31E1-FE31-40DF-20DC
 void expectKeptFromChip(
     BridgeRig& rig, const Frame& frame, DspError cause)
 {
     EXPECT_EQ(rig.send(frame).error(), cause);
     EXPECT_TRUE(rig.log.empty());
-    EXPECT_FALSE(rig.bridge.foreignProgram());
+    EXPECT_EQ(rig.origin.origin(), ProgramOrigin::Firmware);
 }
 
-// uses-cert: stamp GOLD 22D6-B5DA-DD94-162A
+// uses-cert: stamp GOLD E10C-146D-53EC-C7E0
 TEST(SigmaBridgeCore, WritesABlockAsOneTransfer)
 {
     BridgeRig rig;
@@ -66,7 +68,7 @@ TEST(SigmaBridgeCore, WritesABlockAsOneTransfer)
     EXPECT_EQ(rig.bus.writes().front().address, kSigmaDataAddress);
     EXPECT_EQ(rig.bus.writes().front().data, frameOf(kSigmaPayload));
     EXPECT_TRUE(rig.answer().empty());
-    EXPECT_FALSE(rig.bridge.foreignProgram());
+    EXPECT_EQ(rig.origin.origin(), ProgramOrigin::Firmware);
 }
 
 // uses-cert: stamp GOLD 1812-748C-A1D6-5A91
@@ -199,32 +201,32 @@ TEST(SigmaBridgeCore, RefusesAnotherChipSuchAsTheEeprom)
     expectKeptFromChip(rig, frame, DspError::BadArgument);
 }
 
-// uses-cert: stamp GOLD 76A4-FDA5-4886-AE47
+// uses-cert: stamp GOLD D04F-B69D-36E6-010C
 TEST(SigmaBridgeCore, MarksAProgramMemoryWriteAsForeign)
 {
     BridgeRig rig;
     rig.bus.failOnCall(1);
     EXPECT_FALSE(rig.send(writeFrame(kProgramFirstAddress, kSigmaOneWord)));
-    EXPECT_TRUE(rig.bridge.foreignProgram());
+    EXPECT_EQ(rig.origin.origin(), ProgramOrigin::Foreign);
     EXPECT_TRUE(rig.send(kSigmaWriteFrame).has_value());
-    EXPECT_TRUE(rig.bridge.foreignProgram());
+    EXPECT_EQ(rig.origin.origin(), ProgramOrigin::Foreign);
 }
 
-// uses-cert: stamp GOLD 05B4-2249-FB17-6341
+// uses-cert: stamp GOLD CF0E-4DD6-3A8F-A360
 TEST(SigmaBridgeCore, MarksASoftResetAsForeignAndWaits)
 {
     BridgeRig rig;
     EXPECT_TRUE(rig.send(writeFrame(kSoftResetAddress, 2)).has_value());
-    EXPECT_TRUE(rig.bridge.foreignProgram());
+    EXPECT_EQ(rig.origin.origin(), ProgramOrigin::Foreign);
     EXPECT_TRUE(rig.waitedForSlowRegister());
 }
 
-// uses-cert: stamp GOLD 358F-6B7C-1E7E-6845
+// uses-cert: stamp GOLD AB5E-95A2-1CFA-7185
 TEST(SigmaBridgeCore, WaitsAfterStartingTheCoreWithoutMarking)
 {
     BridgeRig rig;
     EXPECT_TRUE(rig.send(writeFrame(kStartCoreAddress, 2)).has_value());
-    EXPECT_FALSE(rig.bridge.foreignProgram());
+    EXPECT_EQ(rig.origin.origin(), ProgramOrigin::Firmware);
     EXPECT_TRUE(rig.waitedForSlowRegister());
 }
 
@@ -252,6 +254,62 @@ TEST(SigmaBridgeCore, ReadsOnlyInsideTheZones)
     rig.log.clear();
     expectKeptFromChip(rig,
         readFrame(kSigmaHoleAddress, kSigmaOneWord), DspError::BadArgument);
+}
+
+// uses-cert: stamp GOLD C551-700F-A05F-FB15
+TEST(SigmaBridgeScope, ParametersWritesDataMemoryAndSafeload)
+{
+    BridgeRig rig;
+    rig.scope = BridgeScope::Parameters;
+    EXPECT_TRUE(rig.send(writeFrame(kSigmaDataAddress, kSigmaOneWord)));
+    EXPECT_TRUE(rig.send(writeFrame(kSigmaDm1Address, kSigmaOneWord)));
+    EXPECT_TRUE(rig.send(safeloadFrame(kSigmaDataAddress, kSigmaOneWord)));
+}
+
+// uses-cert: stamp GOLD B91B-869C-AD32-6E36
+TEST(SigmaBridgeScope, ParametersNeverWritesProgramOrRegisters)
+{
+    BridgeRig rig;
+    rig.scope = BridgeScope::Parameters;
+    for (const auto address : {kProgramFirstAddress, kSoftResetAddress,
+                               kStartCoreAddress, kSigmaMasterPinFirst}) {
+        expectKeptFromChip(
+            rig, writeFrame(address, kSigmaOneWord), DspError::BadArgument);
+    }
+}
+
+// uses-cert: stamp GOLD 6868-6208-83D5-68EC
+TEST(SigmaBridgeScope, ParametersReadsEveryZone)
+{
+    BridgeRig rig;
+    rig.scope = BridgeScope::Parameters;
+    EXPECT_TRUE(rig.send(readFrame(kProgramFirstAddress, kSigmaOneWord)));
+    EXPECT_TRUE(rig.send(readFrame(kSigmaMasterPinFirst, 2)));
+}
+
+// uses-cert: stamp GOLD E43C-3D7E-D5CA-976C
+TEST(SigmaBridgeScope, NoScopeWritesTheMasterPortPins)
+{
+    BridgeRig rig;
+    for (const auto& frame : {
+             writeFrame(kSigmaMasterPinFirst, 2),
+             writeFrame(kSigmaMasterPinLast, 2),
+             writeFrame(kSigmaBeforeMasterPins, kSigmaTwoRegisters)}) {
+        expectKeptFromChip(rig, frame, DspError::BadArgument);
+    }
+    EXPECT_TRUE(rig.send(writeFrame(kSigmaBeforeMasterPins, 2)));
+    EXPECT_TRUE(rig.send(writeFrame(kSigmaAfterMasterPins, 2)));
+}
+
+// uses-cert: stamp GOLD 85A8-78CB-DE49-976A
+TEST(ProgramOriginTracker, FollowsForeignAndFirmwareLoads)
+{
+    ProgramOriginTracker tracker;
+    EXPECT_EQ(tracker.origin(), ProgramOrigin::Firmware);
+    tracker.markForeign();
+    EXPECT_EQ(tracker.origin(), ProgramOrigin::Foreign);
+    tracker.firmwareLoaded();
+    EXPECT_EQ(tracker.origin(), ProgramOrigin::Firmware);
 }
 
 }  // namespace

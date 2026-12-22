@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5D7F-A9B6-89F7-3A7C
+// uses-cert: stamp-file GOLD B185-51A2-139A-8FEA
 /// @file
 /// The whole program v5 sent as SigmaStudio+ messages reaches a fake chip
 /// unchanged.
@@ -30,17 +30,18 @@ Buffer joined(const std::vector<fakes::BusWrite>& writes)
 }
 
 /// A bridge on a fresh fake chip.
-// uses-cert: stamp GOLD 6099-13CE-873C-BED9
+// uses-cert: stamp GOLD 88B7-0E42-CF2F-5A39
 struct Chip {
     fakes::CallLog log;
     fakes::FakeAdauBus bus{log};
     fakes::FakeDelay delay{log};
     fakes::FakeAnalogPower power;
-    SigmaBridgeCore bridge{bus, delay, SigmaPolicy{power}};
+    ProgramOriginTracker origin;
+    SigmaBridgeCore bridge{bus, delay, SigmaPolicy{power}, origin};
 };
 
 /// Sends one record of the image as one message and checks what arrives.
-// uses-cert: stamp GOLD EE8C-C9F5-C696-CB2B
+// uses-cert: stamp GOLD 8671-414F-5811-500E
 void expectDownloaded(const ImageRecord& record)
 {
     Chip chip;
@@ -48,7 +49,8 @@ void expectDownloaded(const ImageRecord& record)
     std::ranges::copy(record.data, frame.begin() + kSigmaHeaderSize);
     SigmaFrameParser parser;
     ASSERT_TRUE(parser.feed(frame).has_value());
-    ASSERT_TRUE(chip.bridge.execute(parser.next().value()).has_value());
+    ASSERT_TRUE(chip.bridge.execute(
+        parser.next().value(), BridgeScope::Program).has_value());
     EXPECT_EQ(joined(chip.bus.writes()),
               Buffer(record.data.begin(), record.data.end()));
 }

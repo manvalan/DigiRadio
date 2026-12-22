@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F32F-E4FF-66D6-B79D
+// uses-cert: stamp-file GOLD EA55-E6E5-BC74-FF84
 /// @file
 /// Byte layout of the SigmaStudio+ TCP/IP protocol, as the legacy bridge
 /// spoke it (firmware/main/sigma_bridge.cpp at da6594af, cited as "legacy"
@@ -66,6 +66,12 @@ constexpr std::size_t kSigmaReceiveBytes = 4096;
 /// one chunk.
 constexpr std::size_t kSigmaBufferBytes =
     kSigmaHeaderBytes + kSigmaMaxMessageBytes + kSigmaReceiveBytes;
+
+/// Registers of the pins of the DSP master port (MP0 to MP3), no write of a
+/// bridge client may reach them: they are on the path to the EEPROM. The
+/// addresses still await confirmation on the data sheet.
+constexpr std::uint16_t kSigmaMasterPinsFirst = 0xF510;
+constexpr std::uint16_t kSigmaMasterPinsEnd = 0xF514;
 
 /// Writes that start at these registers are followed by a wait: soft reset,
 /// hibernate, core start and PLL enable (legacy 46-50).

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0E9D-7779-98F0-56F2
+// uses-cert: stamp-file GOLD 7A77-76F8-D5FA-663F
 /// @file
 /// Expected values of the SigmaStudio+ bridge tests.
 #pragma once
@@ -31,5 +31,14 @@ constexpr std::uint16_t kSigmaTwoGroupsWords = 10;
 constexpr std::size_t kSigmaTwoWordBytes = 8;
 /// Ordinal of the transfer that carries the second block.
 constexpr std::size_t kSecondTransfer = 2;
+
+/// First and last register of the DSP master port pins, and the registers
+/// around them.
+constexpr std::uint16_t kSigmaMasterPinFirst = 0xF510;
+constexpr std::uint16_t kSigmaMasterPinLast = 0xF513;
+constexpr std::uint16_t kSigmaBeforeMasterPins = 0xF50F;
+constexpr std::uint16_t kSigmaAfterMasterPins = 0xF514;
+/// Two registers.
+constexpr std::size_t kSigmaTwoRegisters = 4;
 
 }  // namespace dsp::test
