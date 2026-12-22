@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9F21-2747-6CD6-C424
+// uses-cert: stamp-file GOLD E2FE-C5AF-83CD-4299
 /// @file
 /// Composition of the services (chapter 10): their stores, the source
 /// selector with its wait after the mute, the resume of the saved playback
@@ -10,11 +10,13 @@
 #include <expected>
 #include <optional>
 
+#include "api/audio_control.hpp"
 #include "api/tuner_control.hpp"
 #include "boot/delay.hpp"
 #include "boot/group_health_section.hpp"
 #include "boot/periodic_compose.hpp"
 #include "boot_shell/esp_nvs_api.hpp"
+#include "core/monotonic_clock.hpp"
 #include "compose/analog_cycle_view.hpp"
 #include "compose/chosen_volume_view.hpp"
 #include "compose/playback_health.hpp"
@@ -74,8 +76,10 @@ private:
 };
 
 /// The saved station tuned through the tuner port of the radio: the band,
-/// then the DAB programme when the target names one.
-// uses-cert: stamp GOLD 9691-D6C5-3631-0A0C
+/// then the DAB programme when the target names one. A radio already on the
+/// ensemble is not tuned again, which would drop its list of services, so a
+/// restore tried again finds the list filled meanwhile.
+// uses-cert: stamp GOLD 54A7-C528-DB0B-209E
 class TunerTarget final : public svc::ITuneTarget {
 public:
     /// The tuner must outlive the target.
@@ -93,6 +97,9 @@ private:
         const api::TuneRequest& asked);
     [[nodiscard]] std::expected<void, svc::TuneError> tuneDab(
         const svc::DabTarget& target);
+    [[nodiscard]] std::expected<void, svc::TuneError> reachEnsemble(
+        radio::DabChannel channel);
+    [[nodiscard]] bool isOnEnsemble(radio::DabChannel channel) const;
 
     api::ITunerControl& tuner_;
 };
@@ -235,6 +242,121 @@ struct ServicesSide {
     ServiceJobs jobs;
     /// The health parts.
     ServicesSections sections;
+};
+
+/// Acts on what the listener asked through a route: brings the source there
+/// through the selector and records the choice, which the loop writes to
+/// NVS once it has been quiet.
+// uses-cert: stamp GOLD 5DE7-54DF-5303-9AED
+class ListenerDesk final {
+public:
+    /// All three must outlive the desk.
+    ListenerDesk(svc::ISourceSelect& selection, svc::IListenerChoice& choice,
+                 const core::IMonotonicClock& clock) noexcept;
+
+    /// Records a station that plays and, with the radio selected, its band.
+    void stationChosen(const svc::TuneTarget& station, svc::AudioSource band);
+
+    /// Records a volume the DSP took, in dB; one out of range is dropped.
+    void volumeChosen(double db);
+
+    /// Selects the source and records it; a beep is not recorded.
+    [[nodiscard]] std::expected<void, svc::SourceError> askSource(
+        api::AudioSource asked);
+
+private:
+    void recordSource(svc::AudioSource source);
+
+    svc::ISourceSelect& selection_;
+    svc::IListenerChoice& choice_;
+    const core::IMonotonicClock& clock_;
+};
+
+/// The tuner port of the routes: what plays because of it is recorded. A DAB
+/// tune alone plays nothing; its programme is recorded when it plays.
+// uses-cert: stamp GOLD 9EFA-B367-1629-BB9E
+class RecordingTuner final : public api::ITunerControl {
+public:
+    /// Both must outlive the port.
+    RecordingTuner(api::ITunerControl& tuner, ListenerDesk& desk) noexcept;
+
+    /// The tuner's state.
+    [[nodiscard]] std::expected<api::TunerStatusView, api::PortFailure>
+    status() const override;
+
+    /// Tunes; records an FM frequency.
+    [[nodiscard]] std::expected<api::TunerStatusView, api::PortFailure> tune(
+        const api::TuneRequest& request) override;
+
+    /// Plays; records the ensemble and the programme.
+    [[nodiscard]] std::expected<void, api::PortFailure> play(
+        const api::PlayRequest& request) override;
+
+    /// Seeks; records the frequency reached.
+    [[nodiscard]] std::expected<core::Frequency<core::kHz>, api::PortFailure>
+    seek(api::SeekDirection direction,
+         core::Delay<core::ms> within) override;
+
+    /// The tuner's programmes.
+    [[nodiscard]] std::expected<std::vector<api::DabServiceView>,
+                                api::PortFailure>
+    services() const override;
+
+private:
+    void recordFm(core::Frequency<core::kHz> frequency);
+    void recordProgramme(const api::PlayRequest& request);
+
+    api::ITunerControl& tuner_;
+    ListenerDesk& desk_;
+};
+
+/// The audio port of the routes: the DSP port takes sound and volume with
+/// its source unchanged, the selector changes the source, and both are
+/// recorded.
+// uses-cert: stamp GOLD 5F53-DF68-2F50-F4D8
+class RecordingAudio final : public api::IAudioControl {
+public:
+    /// Both must outlive the port.
+    RecordingAudio(api::IAudioControl& audio, ListenerDesk& desk) noexcept;
+
+    /// The DSP's profile.
+    [[nodiscard]] std::expected<api::AudioProfileView, api::PortFailure>
+    profile() const override;
+
+    /// Applies the profile; a refused one changes and records nothing.
+    [[nodiscard]] std::expected<void, api::PortFailure> apply(
+        const api::AudioProfileView& profile) override;
+
+private:
+    api::IAudioControl& audio_;
+    ListenerDesk& desk_;
+};
+
+/// What the ports of the routes are built over.
+// uses-cert: stamp GOLD B85F-32E4-5959-CF4B
+struct ListenerPortParts {
+    /// The radio.
+    api::ITunerControl& tuner;
+    /// The audio processing.
+    api::IAudioControl& audio;
+    /// Selector and saved state.
+    ServicesSide& services;
+    /// The clock the choices are dated with.
+    const core::IMonotonicClock& clock;
+};
+
+/// The ports the routes are given in place of the radio and the DSP ones.
+// uses-cert: stamp GOLD 327C-47AC-1189-9A0E
+struct ListenerPorts {
+    /// Builds them; commands nothing.
+    explicit ListenerPorts(const ListenerPortParts& parts) noexcept;
+
+    /// Selector and records.
+    ListenerDesk desk;
+    /// For the tuner routes.
+    RecordingTuner tuner;
+    /// For the audio profile route.
+    RecordingAudio audio;
 };
 
 /// Loads stations, then playback state, before the loop starts. A failed
