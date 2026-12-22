@@ -612,6 +612,7 @@ add_library(dsp_core
   ../components/dsp_core/src/gpio_dsp_pins.cpp
   ../components/dsp_core/src/healthy_read.cpp
   ../components/dsp_core/src/i2s_option.cpp
+  ../components/dsp_core/src/net_address.cpp
   ../components/dsp_core/src/platform_errors.cpp
   ../components/dsp_core/src/program_image.cpp
   ../components/dsp_core/src/program_loader.cpp
@@ -652,6 +653,7 @@ add_executable(dsp_core_tests
   dsp_core/gated_ports_tests.cpp
   dsp_core/healthy_read_tests.cpp
   dsp_core/i2s_option_tests.cpp
+  dsp_core/net_address_tests.cpp
   dsp_core/platform_adapters_tests.cpp
   dsp_core/program_image_tests.cpp
   dsp_core/program_loader_tests.cpp
@@ -1409,6 +1411,7 @@ add_library(dsp_ports
   ../components/dsp_ports/src/command_call.cpp
   ../components/dsp_ports/src/factory_sound.cpp
   ../components/dsp_ports/src/mute_adapter.cpp
+  ../components/dsp_ports/src/ota_update_activity.cpp
   ../components/dsp_ports/src/profile_mapping.cpp
   ../components/dsp_ports/src/routed_source_adapter.cpp
   ../components/dsp_ports/src/source_route_adapter.cpp)
@@ -1422,6 +1425,7 @@ add_executable(dsp_ports_tests
   dsp_ports/factory_sound_tests.cpp
   dsp_ports/profile_mapping_tests.cpp
   dsp_ports/mute_adapter_tests.cpp
+  dsp_ports/ota_update_activity_tests.cpp
   dsp_ports/routed_source_adapter_tests.cpp
   dsp_ports/source_route_adapter_tests.cpp)
 target_include_directories(dsp_ports_tests PRIVATE

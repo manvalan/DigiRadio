@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 56AD-50D6-7916-011B
+// uses-cert: stamp-file GOLD FD6C-16D0-0030-B3FA
 /// @file
 /// Network address and port of the bridge. Types of their own until core
 /// has them.
@@ -6,6 +6,8 @@
 
 #include <array>
 #include <cstdint>
+#include <optional>
+#include <string_view>
 
 #include "dsp/net_constants.hpp"
 
@@ -36,6 +38,10 @@ public:
 private:
     Ipv4Octets octets_;
 };
+
+/// The address of one host written as four decimal numbers with dots;
+/// nothing for any other text, for 0.x.x.x and from 224.x.x.x up.
+[[nodiscard]] std::optional<Ipv4Address> parseIpv4(std::string_view text);
 
 /// A TCP port.
 // uses-cert: stamp GOLD 2986-7C79-F4E2-BBD3

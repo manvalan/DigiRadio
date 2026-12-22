@@ -28,6 +28,7 @@ idf_component_register(SRCS
     "src/gpio_dsp_pins.cpp"
     "src/healthy_read.cpp"
     "src/i2s_option.cpp"
+    "src/net_address.cpp"
     "src/platform_errors.cpp"
     "src/program_image.cpp"
     "src/program_loader.cpp"

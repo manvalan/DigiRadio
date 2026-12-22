@@ -6,8 +6,9 @@ idf_component_register(SRCS
     "src/command_call.cpp"
     "src/factory_sound.cpp"
     "src/mute_adapter.cpp"
+    "src/ota_update_activity.cpp"
     "src/profile_mapping.cpp"
     "src/routed_source_adapter.cpp"
     "src/source_route_adapter.cpp"
     INCLUDE_DIRS "include"
-    REQUIRES dsp_core services net_api)
+    REQUIRES dsp_core services net_api boot_core)

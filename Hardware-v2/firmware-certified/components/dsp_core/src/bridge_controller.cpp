@@ -8,7 +8,7 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD E467-6AB8-C628-A116
+// uses-cert: stamp GOLD 91CB-9F44-C7DE-FFB5
 std::expected<void, BridgeError> BridgeController::open(
     const platform::ExplicitCommand& /*command*/,
     const BridgeOpenRequest& request)
@@ -27,14 +27,14 @@ std::expected<void, BridgeError> BridgeController::open(
     return opened;
 }
 
-// uses-cert: stamp GOLD D45C-FE55-2F35-7091
+// uses-cert: stamp GOLD 9CF9-685B-2B57-F836
 void BridgeController::close(const platform::ExplicitCommand& /*command*/)
 {
     const std::lock_guard<std::mutex> lock(mutex_);
     session_.close(BridgeCloseReason::Command);
 }
 
-// uses-cert: stamp GOLD 44B7-A0FE-1C1D-CD13
+// uses-cert: stamp GOLD 1D45-B707-91A9-479E
 void BridgeController::supervise()
 {
     const std::lock_guard<std::mutex> lock(mutex_);
@@ -47,7 +47,7 @@ void BridgeController::supervise()
     }
 }
 
-// uses-cert: stamp GOLD B43F-902E-8F69-5CEF
+// uses-cert: stamp GOLD 8D1C-014E-1FD9-2120
 std::expected<void, BridgeError> BridgeController::connect(
     const Ipv4Address& peer)
 {
@@ -55,28 +55,28 @@ std::expected<void, BridgeError> BridgeController::connect(
     return session_.connect(peer);
 }
 
-// uses-cert: stamp GOLD 3413-C6F4-0D54-0F1A
+// uses-cert: stamp GOLD C2F8-1B21-821F-1B20
 void BridgeController::disconnect()
 {
     const std::lock_guard<std::mutex> lock(mutex_);
     session_.disconnect();
 }
 
-// uses-cert: stamp GOLD B901-5A50-04E8-48A6
+// uses-cert: stamp GOLD 690C-C45D-0B9E-6EFA
 void BridgeController::activity()
 {
     const std::lock_guard<std::mutex> lock(mutex_);
     session_.activity(clock_.now());
 }
 
-// uses-cert: stamp GOLD 8A5D-8D92-1DA2-6277
+// uses-cert: stamp GOLD E931-A413-C6BD-D836
 void BridgeController::listenFailed()
 {
     const std::lock_guard<std::mutex> lock(mutex_);
     session_.close(BridgeCloseReason::ListenFailed);
 }
 
-// uses-cert: stamp GOLD 4B76-EB92-9F47-3F8E
+// uses-cert: stamp GOLD 2788-A1DA-1C8C-DEAE
 BridgeStatusView BridgeController::status() const
 {
     const std::lock_guard<std::mutex> lock(mutex_);
@@ -85,7 +85,7 @@ BridgeStatusView BridgeController::status() const
     return view;
 }
 
-// uses-cert: stamp GOLD 0A05-4B75-5BF2-0226
+// uses-cert: stamp GOLD F3C8-3130-99C2-1317
 bool BridgeController::awaitOpen(std::chrono::milliseconds wait)
 {
     std::unique_lock<std::mutex> lock(mutex_);
@@ -95,7 +95,7 @@ bool BridgeController::awaitOpen(std::chrono::milliseconds wait)
 }
 
 /// The mutex must be held.
-// uses-cert: stamp GOLD 3C1D-4046-DA9D-5ABF
+// uses-cert: stamp GOLD 3057-E341-C228-51FB
 std::expected<void, BridgeError> BridgeController::guardsAllow() const
 {
     if (!guards_.power.analogOn()) {
