@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6429-A93B-AEAD-C9D2
+// uses-cert: stamp-file GOLD 1DD7-2A8A-DE1F-8727
 /// @file
 /// Contract of the health card with the app: HealthResponse of the iOS
 /// client, decoded with a JSON reader.
@@ -18,8 +18,11 @@
 #include "identity_test_constants.hpp"
 #include "self_test_fixtures.hpp"
 #include "test_constants.hpp"
+#include "../instant_at.hpp"
 
 namespace {
+
+using test_time::at;
 
 /// The confirm decision takes the health values and the self-test and
 /// nothing else: the health card and its status are not among its inputs. A
@@ -132,29 +135,29 @@ TEST_F(HealthIdentityTest, UnreadIdentityIsNeverMadeUp)
     EXPECT_EQ(decoded.text("fw"), "");
 }
 
-/// A blank EEPROM keeps the legacy serial and gives no eui64.
-// uses-cert: stamp GOLD 9826-2A7F-DFFF-7662
-TEST_F(HealthIdentityTest, BlankEuiKeepsTheLegacySerial)
+/// A blank EEPROM gives the legacy unknown serial and no eui64.
+// uses-cert: stamp GOLD 784F-9F1C-98DD-E87A
+TEST_F(HealthIdentityTest, BlankEuiGivesUnknownSerial)
 {
     identity.current.eui64 = boot_test::kErasedEui;
 
     const std::string body = answer();
 
     const auto decoded = decode(body);
-    EXPECT_EQ(decoded.text("serialNumber"), boot_test::kErasedSerial);
+    EXPECT_EQ(decoded.text("serialNumber"), boot_test::kUnreadSerial);
     EXPECT_EQ(decoded.text("eui64"), "");
 }
 
 /// "status":"ok" says that HTTP answers, not that the board is well: the
 /// card of a board the policy rejects says it too.
-// uses-cert: stamp GOLD 943A-E822-1965-BD68
+// uses-cert: stamp GOLD B340-8F17-F00C-1BAC
 TEST_F(HealthIdentityTest, StatusOkIsNotABoardVerdict)
 {
     boot::HealthReport report{};
-    report.snapshot = {boot::kStabilityWindowMs, true, true, true,
+    report.snapshot = {at(boot::kStabilityWindow), true, true, true,
                        boot::HistoryHealth::Ok};
     health.setReport(report);
-    const boot::BootConfirmPolicy policy{boot::kStabilityWindowMs};
+    const boot::BootConfirmPolicy policy{boot::kStabilityWindow};
 
     const std::string body = answer();
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0DEA-A2CD-8DD0-8472
+// uses-cert: stamp-file GOLD 7C76-CD26-D684-38FF
 /// @file
 /// The audio profile as the HTTP layer sees it. The owners of the domain map
 /// their state into these values when the application is composed.
@@ -12,8 +12,9 @@
 
 namespace api {
 
-/// What feeds the equalizer.
-enum class AudioSource { Radio, Bluetooth, Beep };
+/// What feeds the equalizer. Esp32 is web radio and phone audio; the app has
+/// no token for it, so the profile writes it as "radio" and never reads it.
+enum class AudioSource : std::uint8_t { Radio, Bluetooth, Beep, Esp32 };
 
 /// Master volume in dB.
 // uses-cert: stamp GOLD 914C-5BAE-2430-18AA

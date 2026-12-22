@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C8AC-D38A-4B3B-9497
+// uses-cert: stamp-file GOLD EB4C-B2FC-2CDE-8811
 /// @file
 /// ESP-IDF forwarder of the restart seam. The delay runs in the calling task:
 /// a caller that still has a reply to send goes through DeferredRestart.
@@ -13,10 +13,10 @@
 
 namespace boot_shell {
 
-// uses-cert: stamp GOLD 934C-761C-9D16-7AC5
-void IdfRestartApi::restartAfter(std::uint32_t delayMs)
+// uses-cert: stamp GOLD 5AF7-D6F2-827A-6AE9
+void IdfRestartApi::restartAfter(core::Delay<core::ms> delay)
 {
-    vTaskDelay(pdMS_TO_TICKS(delayMs));
+    vTaskDelay(pdMS_TO_TICKS(delay.value()));
     esp_restart();
 }
 
