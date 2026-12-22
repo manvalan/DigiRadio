@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D72B-CE23-A593-C822
+// uses-cert: stamp-file GOLD 4608-FAF5-00CE-4E01
 /// @file
 /// The radio health handed to the health card as one of its sections.
 
@@ -9,20 +9,20 @@
 
 namespace radio_health {
 
-// uses-cert: stamp GOLD DF55-77D6-821D-471D
+// uses-cert: stamp GOLD 0AB2-4EDC-71EE-CB65
 RadioHealthSection::RadioHealthSection(
     const radio::IRadioHealthSource& radio) noexcept
     : radio_(radio)
 {
 }
 
-// uses-cert: stamp GOLD 8ABC-CC18-61A7-82CF
-std::string_view RadioHealthSection::name() const
+// uses-cert: stamp GOLD CF4D-FF4E-4512-5412
+boot::SectionName RadioHealthSection::name() const
 {
-    return kRadioSectionName;
+    return boot::SectionName::fixed(kRadioSectionName);
 }
 
-// uses-cert: stamp GOLD 086C-9FC5-5853-4D38
+// uses-cert: stamp GOLD 42D0-D4C3-FA5E-DAB2
 std::optional<std::string> RadioHealthSection::renderValue() const
 {
     return renderRadioMember(radio_.health());

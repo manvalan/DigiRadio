@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 6FAE-669F-E5CF-63D3
+// uses-cert: stamp-file GOLD D5D5-B020-99D8-DBFB
 /// @file
 /// The sections of the health card, checked once at composition.
 #pragma once
 
 #include <array>
 #include <cstddef>
+#include <cstdint>
 #include <expected>
 #include <span>
 #include <string>
@@ -15,19 +16,15 @@
 namespace boot {
 
 /// Why a list of sections is refused.
-enum class HealthSectionError {
+enum class HealthSectionError : std::uint8_t {
     TooMany,
     MissingSection,
-    EmptyName,
-    NameTooLong,
-    ReservedName,
-    DuplicateName,
-    QuotaOverflow
+    DuplicateName
 };
 
 /// Immutable, bounded list of sections in the order they are written. It
 /// does not own them: they must outlive it and every copy of it.
-// uses-cert: stamp GOLD 23E5-5049-BF80-89AD
+// uses-cert: stamp GOLD F337-4CA2-FFD6-C48E
 class HealthSections {
 public:
     /// A list with no section.
@@ -46,7 +43,7 @@ private:
 };
 
 /// Checks that a section can join the ones accepted before it: it exists and
-/// its name is neither empty, too long nor already taken. Pure.
+/// its name is not already taken. Pure.
 [[nodiscard]] std::expected<void, HealthSectionError> checkHealthSection(
     std::span<const IHealthSection* const> earlier,
     const IHealthSection* section);

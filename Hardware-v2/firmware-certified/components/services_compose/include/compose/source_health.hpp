@@ -1,11 +1,10 @@
-// uses-cert: stamp-file GOLD A96E-D44D-6FB5-CA55
+// uses-cert: stamp-file GOLD 7EBC-3A60-CEF0-655C
 /// @file
 /// Part "source" of the "services" health section.
 #pragma once
 
 #include <optional>
 #include <string>
-#include <string_view>
 
 #include "boot/health_section.hpp"
 #include "compose/source_sync_job.hpp"
@@ -15,7 +14,7 @@
 namespace compose {
 
 /// Chosen source, standby and route. It never waits on the selector.
-// uses-cert: stamp GOLD 9733-286D-9FA6-F62B
+// uses-cert: stamp GOLD CC91-B707-EDE6-7354
 class SourceHealth final : public boot::IHealthSection {
 public:
     /// All must outlive the part.
@@ -24,7 +23,7 @@ public:
                  const SourceSyncJob& sync) noexcept;
 
     /// "source".
-    [[nodiscard]] std::string_view name() const override;
+    [[nodiscard]] boot::SectionName name() const override;
 
     /// Source and route words and the standby flag.
     [[nodiscard]] std::optional<std::string> renderValue() const override;

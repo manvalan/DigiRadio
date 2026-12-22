@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 51DE-9231-9A7F-0D58
+// uses-cert: stamp-file GOLD 0CD5-8E66-8B9B-DA74
 /// @file
 /// Tests of the periodic work and of the health part of the profiles.
 #include <gtest/gtest.h>
@@ -59,10 +59,10 @@ TEST_F(ProfileShellFixture, TheTickWritesTheDueChange)
     EXPECT_EQ(store_.state().writes, 1U);
 }
 
-// uses-cert: stamp GOLD 8CA8-8E8C-BCBE-6674
+// uses-cert: stamp GOLD 73E3-F6C9-4CBD-C00D
 TEST_F(ProfileShellFixture, IsThePartNamedProfiles)
 {
-    EXPECT_EQ(health_.name(), "profiles");
+    EXPECT_EQ(health_.name().text(), "profiles");
     EXPECT_EQ(value(), words("not_loaded", "none", "none"));
 }
 
@@ -104,7 +104,7 @@ TEST_F(ProfileShellFixture, SaysHowTheWriteAndTheApplyWent)
     EXPECT_EQ(value(), words("loaded", "written", "applied"));
 }
 
-// uses-cert: stamp GOLD 9CA7-888E-0968-15EC
+// uses-cert: stamp GOLD 4459-0ED8-66DF-B04F
 TEST_F(ProfileShellFixture, TheLongestValueFitsItsShare)
 {
     ASSERT_TRUE(book_.load().has_value());
@@ -115,7 +115,7 @@ TEST_F(ProfileShellFixture, TheLongestValueFitsItsShare)
     EXPECT_FALSE(book_.load().has_value());
 
     EXPECT_EQ(value(), words("unknown_version", "written", "applied"));
-    EXPECT_LE(health_.name().size() + kMemberPunctuationBytes +
+    EXPECT_LE(health_.name().text().size() + kMemberPunctuationBytes +
                   value().size(),
               boot::kProfilesPartBytes);
 }

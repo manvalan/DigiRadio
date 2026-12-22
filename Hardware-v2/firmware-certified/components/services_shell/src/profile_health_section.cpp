@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E6BD-9DE2-0056-0333
+// uses-cert: stamp-file GOLD DBAF-11F8-7948-BB02
 /// @file
 /// JSON of the health part of the profiles.
 
@@ -11,7 +11,7 @@
 
 namespace svc_shell {
 
-// uses-cert: stamp GOLD B21A-7CDF-C7C8-403E
+// uses-cert: stamp GOLD A996-F8EF-F862-4DDD
 ProfileHealthSection::ProfileHealthSection(
     const svc::ProfileBook& book,
     const svc::ProfileApplier& applier) noexcept
@@ -19,13 +19,13 @@ ProfileHealthSection::ProfileHealthSection(
 {
 }
 
-// uses-cert: stamp GOLD 84C3-B464-2A6B-5A23
-std::string_view ProfileHealthSection::name() const
+// uses-cert: stamp GOLD 2857-CC92-3557-33CF
+boot::SectionName ProfileHealthSection::name() const
 {
-    return kProfilesPartName;
+    return boot::SectionName::fixed(kProfilesPartName);
 }
 
-// uses-cert: stamp GOLD 3C69-4E1F-5141-D69E
+// uses-cert: stamp GOLD 3564-687C-78E2-A495
 std::optional<std::string> ProfileHealthSection::renderValue() const
 {
     const svc::ProfileStatus status = book_.status();

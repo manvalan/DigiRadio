@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 753D-D4B0-153C-6532
+// uses-cert: stamp-file GOLD 303E-18A4-B034-1016
 /// @file
 /// Tests of the three parts of the "services" health section.
 #include <gtest/gtest.h>
@@ -25,10 +25,10 @@ using svc::AudioSource;
 using test_time::at;
 
 /// Bytes of the part as a member of its section.
-// uses-cert: stamp GOLD 9FF4-2B37-F814-4B77
+// uses-cert: stamp GOLD 66DF-4FD5-6A0F-DA14
 std::size_t memberBytes(const boot::IHealthSection& part)
 {
-    return part.name().size() + kMemberMarkBytes +
+    return part.name().text().size() + kMemberMarkBytes +
            part.renderValue().value_or("").size();
 }
 
@@ -63,10 +63,10 @@ protected:
 }  // namespace
 
 /// Before any load the list is not loaded and counts nothing.
-// uses-cert: stamp GOLD 3E06-0E9C-1B8D-50EC
+// uses-cert: stamp GOLD 00F0-BB85-10D8-20CA
 TEST_F(StationsHealthFixture, SaysNotLoadedBeforeTheBoot)
 {
-    EXPECT_EQ(part_.name(), "stations");
+    EXPECT_EQ(part_.name().text(), "stations");
     EXPECT_EQ(part_.renderValue(),
               R"({"list":"not_loaded","n":0,"mig":"not_run","skip":0})");
 }
@@ -124,10 +124,10 @@ TEST_F(StationsHealthFixture, RendersWhileTheLoopLoads)
 }
 
 /// Loads, writes and the stage of the restore.
-// uses-cert: stamp GOLD 91C7-264D-2E33-3464
+// uses-cert: stamp GOLD D928-E6AE-5656-34DB
 TEST_F(ListeningHealthFixture, PlaybackShowsLoadWriteAndResume)
 {
-    EXPECT_EQ(playback_.name(), "playback");
+    EXPECT_EQ(playback_.name().text(), "playback");
     EXPECT_EQ(
         playback_.renderValue(),
         R"({"load":"not_loaded","write":"none","resume":"waiting"})");
@@ -152,10 +152,10 @@ TEST_F(ListeningHealthFixture, LongestPlaybackFitsTheQuota)
 }
 
 /// Source, standby and route, before and after the supply comes on.
-// uses-cert: stamp GOLD 3C1D-5B99-1090-9897
+// uses-cert: stamp GOLD 858F-3066-3999-33D5
 TEST_F(ListeningHealthFixture, SourceShowsSourceStandbyAndRoute)
 {
-    EXPECT_EQ(source_.name(), "source");
+    EXPECT_EQ(source_.name().text(), "source");
     EXPECT_EQ(source_.renderValue(),
               R"({"now":"fm","standby":false,"route":"pending"})");
     rig_.board.analog_.on = true;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EBD3-0947-E8C6-A76A
+// uses-cert: stamp-file GOLD DDB8-E210-7D78-D08B
 /// @file
 /// Host tests of the sections the chapters add to the health card.
 
@@ -179,12 +179,12 @@ std::vector<FakeSection> longestSections()
 }
 
 /// The members of the sections as the card must write them.
-// uses-cert: stamp GOLD 69DB-5261-B959-EC8E
+// uses-cert: stamp GOLD 0D99-C4BD-630C-0E27
 std::string membersOf(const std::vector<FakeSection>& sections)
 {
     std::string members;
     for (const FakeSection& section : sections) {
-        members += "," + boot::quoteJsonText(section.name()) + ":" +
+        members += "," + boot::quoteJsonText(section.name().text()) + ":" +
                    section.renderValue().value_or(boot::kJsonNull);
     }
     return members;
@@ -323,15 +323,6 @@ TEST(HealthSectionsTest, RefusesDuplicateNames)
     EXPECT_EQ(refusal(list), boot::HealthSectionError::DuplicateName);
 }
 
-/// A member needs a name.
-// uses-cert: stamp GOLD 87B1-4B12-2FE6-8771
-TEST(HealthSectionsTest, RefusesAnEmptyName)
-{
-    const FakeSection section{"", std::nullopt};
-    const std::array<const boot::IHealthSection*, 1> list{&section};
-    EXPECT_EQ(refusal(list), boot::HealthSectionError::EmptyName);
-}
-
 /// A null entry is a composition error, not a crash.
 // uses-cert: stamp GOLD D382-9260-CF7C-2CA5
 TEST(HealthSectionsTest, RefusesAMissingSection)
@@ -378,19 +369,6 @@ TEST(HealthSectionsTest, EndpointWithIdentityAnswersWithTheSections)
     EXPECT_EQ(response.body,
               boot::renderHealth(health.report(), sectionsBuild(),
                                  identity.identity(), *sections));
-}
-
-/// The longest name is accepted, one byte more is refused.
-// uses-cert: stamp GOLD 355A-452A-1C25-9A8A
-TEST(HealthSectionsTest, RefusesATooLongName)
-{
-    const std::string longest(boot::kMaxHealthSectionNameBytes, 'n');
-    const FakeSection fits{longest, std::nullopt};
-    const FakeSection over{longest + "n", std::nullopt};
-    const std::array<const boot::IHealthSection*, 1> accepted{&fits};
-    const std::array<const boot::IHealthSection*, 1> refused{&over};
-    EXPECT_EQ(refusal(accepted), std::nullopt);
-    EXPECT_EQ(refusal(refused), boot::HealthSectionError::NameTooLong);
 }
 
 /// The longest card and app members stay within their shares of the limit.

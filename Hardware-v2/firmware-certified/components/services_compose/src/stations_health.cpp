@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 358F-9C4D-6D23-39AC
+// uses-cert: stamp-file GOLD D2B1-89B1-B0E1-C720
 /// @file
 /// JSON of the station list.
 
@@ -10,7 +10,7 @@
 
 namespace compose {
 
-// uses-cert: stamp GOLD 97A3-9AB2-67F9-C83E
+// uses-cert: stamp GOLD B1A4-387B-66C6-7BC4
 StationsHealth::StationsHealth(const svc::IStationStore& stations,
                                const svc::IMigrationStatus& migration,
                                const StationLoadWatch& watch) noexcept
@@ -18,10 +18,13 @@ StationsHealth::StationsHealth(const svc::IStationStore& stations,
 {
 }
 
-// uses-cert: stamp GOLD 97ED-8CAE-CEE9-CF88
-std::string_view StationsHealth::name() const { return kStationsPartName; }
+// uses-cert: stamp GOLD F9DC-CC81-29CB-C9BB
+boot::SectionName StationsHealth::name() const
+{
+    return boot::SectionName::fixed(kStationsPartName);
+}
 
-// uses-cert: stamp GOLD C53D-3670-4AE2-E5C4
+// uses-cert: stamp GOLD EFD2-39CA-1B17-6812
 std::optional<std::string> StationsHealth::renderValue() const
 {
     // Before it is settled the services task may still be writing the list.

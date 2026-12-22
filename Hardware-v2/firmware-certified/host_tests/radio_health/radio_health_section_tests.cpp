@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2CD8-B7E7-1EBC-F3B0
+// uses-cert: stamp-file GOLD 080E-B85C-51FF-EB00
 /// @file
 /// Host tests of the "radio" section of the health card.
 
@@ -39,12 +39,12 @@ radio::DabSignal widestDab()
         .lock = {true, true, radio_test::kSampleDabIndex}};
 }
 
-// uses-cert: stamp GOLD 1917-6F8D-390D-73B0
+// uses-cert: stamp GOLD DA67-4F0F-767D-0AE6
 TEST(RadioHealthSection, isTheRadioMember)
 {
     const radio_test::FakeRadioHealthSource radio;
     const radio_health::RadioHealthSection section(radio);
-    EXPECT_EQ(section.name(), "radio");
+    EXPECT_EQ(section.name().text(), "radio");
 }
 
 // uses-cert: stamp GOLD 1960-4935-EF39-4D87

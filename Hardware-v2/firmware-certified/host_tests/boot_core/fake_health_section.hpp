@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5C74-92FC-EFD1-C6FA
+// uses-cert: stamp-file GOLD A7AB-888C-934A-DB52
 /// @file
 /// The section the health card tests register, and their common helpers.
 #pragma once
@@ -17,7 +17,7 @@
 namespace boot_test {
 
 /// A section that answers the name and the value the test chose.
-// uses-cert: stamp GOLD C52F-5CC5-4A44-43EF
+// uses-cert: stamp GOLD 0366-F36E-0DC3-9B03
 class FakeSection final : public boot::IHealthSection {
 public:
     /// Section with a name and a value; nullopt is a failed rendering.
@@ -27,9 +27,12 @@ public:
     {
     }
 
-    /// The chosen name.
-    // uses-cert: stamp GOLD AB92-8241-0D53-B005
-    [[nodiscard]] std::string_view name() const override { return name_; }
+    /// The chosen name, which must be one a section can take.
+    // uses-cert: stamp GOLD D0F7-4DF3-0D6C-C105
+    [[nodiscard]] boot::SectionName name() const override
+    {
+        return boot::SectionName::check(name_).value();
+    }
 
     /// The chosen value.
     // uses-cert: stamp GOLD A412-B498-856B-55E8

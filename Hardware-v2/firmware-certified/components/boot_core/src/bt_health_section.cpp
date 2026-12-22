@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DEA1-E181-B02E-38F4
+// uses-cert: stamp-file GOLD CD40-20CD-4E5E-7A0D
 /// @file
 /// Health section of the Bluetooth module.
 
@@ -9,19 +9,19 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD 2DB4-2916-5248-16DF
+// uses-cert: stamp GOLD 2BBF-E97C-7C12-4EFF
 BtHealthSection::BtHealthSection(const BtStatusCell& status) noexcept
     : status_(status)
 {
 }
 
-// uses-cert: stamp GOLD 3700-92DC-D8ED-145D
-std::string_view BtHealthSection::name() const
+// uses-cert: stamp GOLD 82DA-F360-6467-9A89
+SectionName BtHealthSection::name() const
 {
-    return kJsonBtField;
+    return SectionName::fixed(kJsonBtField);
 }
 
-// uses-cert: stamp GOLD 8B41-4B8B-2DCB-34D7
+// uses-cert: stamp GOLD 60B0-D490-026D-D4B0
 std::optional<std::string> BtHealthSection::renderValue() const
 {
     JsonObjectBuilder json;

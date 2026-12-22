@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 729E-C1CE-0EC1-D082
+// uses-cert: stamp-file GOLD DCD3-8F37-FBF5-15D0
 /// @file
 /// Tests of the health section of the Bluetooth module.
 #include <array>
@@ -44,12 +44,12 @@ std::string answerWith(const boot::IHealthSection& section)
 }  // namespace
 
 /// The member is called "bt".
-// uses-cert: stamp GOLD FF17-9EB2-47B3-8A48
+// uses-cert: stamp GOLD 16B1-8342-4B37-7E48
 TEST(BtHealthSectionTest, IsNamedBt)
 {
     const boot::BtStatusCell cell;
 
-    EXPECT_EQ(boot::BtHealthSection{cell}.name(), "bt");
+    EXPECT_EQ(boot::BtHealthSection{cell}.name().text(), "bt");
 }
 
 /// Each state is written as an object with its name.
