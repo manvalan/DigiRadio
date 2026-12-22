@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 32F9-8E00-6AC2-ED53
+// uses-cert: stamp-file GOLD F61B-8EAC-5637-F1CE
 /// @file
 /// Values of the host tests of the checks of the board.
 #pragma once
@@ -6,6 +6,7 @@
 #include <cstdint>
 
 #include "core/quantity.hpp"
+#include "storage/jedec_id.hpp"
 
 namespace diag_test {
 
@@ -36,5 +37,19 @@ inline constexpr core::Voltage<core::mV> kBelowFullScale{5118};
 inline constexpr std::uint16_t kChargeRegister = 0x5000;
 /// A SOC register that reads blank.
 inline constexpr std::uint16_t kBlankRegister = 0xFFFF;
+
+
+/// ID of a GD25Q128.
+inline constexpr storage::JedecId kGd25q128Id{0xC8, 0x40, 0x18};
+/// ID of a W25Q128JV.
+inline constexpr storage::JedecId kW25q128jvId{0xEF, 0x40, 0x18};
+/// ID of a W25Q16JW, the part of U7.
+inline constexpr storage::JedecId kW25q16jwId{0xEF, 0x60, 0x15};
+/// ID of a part that the boards do not carry.
+inline constexpr storage::JedecId kStrangerId{0xC2, 0x20, 0x18};
+/// Answer with every bit high.
+inline constexpr storage::JedecId kHighId{0xFF, 0xFF, 0xFF};
+/// Answer with every bit low.
+inline constexpr storage::JedecId kLowId{0x00, 0x00, 0x00};
 
 }  // namespace diag_test

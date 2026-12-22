@@ -2716,10 +2716,11 @@ add_library(diag_board
   ../components/diag_board/src/bus_error_detail.cpp
   ../components/diag_board/src/hex_reading.cpp
   ../components/diag_board/src/charger_check.cpp
-  ../components/diag_board/src/gauge_check.cpp)
+  ../components/diag_board/src/gauge_check.cpp
+  ../components/diag_board/src/flash_u3_check.cpp)
 target_include_directories(diag_board PUBLIC
   ../components/diag_board/include)
-target_link_libraries(diag_board PUBLIC diag_core power_core)
+target_link_libraries(diag_board PUBLIC diag_core power_core storage_core)
 
 add_executable(charger_check_tests diag_board/charger_check_tests.cpp)
 target_include_directories(charger_check_tests PRIVATE diag_core)
@@ -2731,6 +2732,12 @@ add_executable(gauge_check_tests diag_board/gauge_check_tests.cpp)
 target_include_directories(gauge_check_tests PRIVATE diag_core)
 target_link_libraries(gauge_check_tests PRIVATE diag_board GTest::gtest_main)
 add_test(NAME gauge_check_tests COMMAND gauge_check_tests)
+
+add_executable(flash_u3_check_tests diag_board/flash_u3_check_tests.cpp)
+target_include_directories(flash_u3_check_tests PRIVATE diag_core)
+target_link_libraries(flash_u3_check_tests PRIVATE diag_board
+  GTest::gtest_main)
+add_test(NAME flash_u3_check_tests COMMAND flash_u3_check_tests)
 
 add_executable(reading_cell_tests diag_core/reading_cell_tests.cpp)
 target_link_libraries(reading_cell_tests PRIVATE diag_core GTest::gtest_main)

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E5B7-3E4A-A169-AEC2
+// uses-cert: stamp-file GOLD 26C1-8BD9-1650-4A36
 /// @file
 /// Words of the checks of the board. This file holds values only.
 #pragma once
@@ -7,6 +7,7 @@
 #include <cstdint>
 
 #include "core/quantity.hpp"
+#include "storage/jedec_id.hpp"
 
 namespace diag {
 
@@ -67,5 +68,25 @@ inline constexpr char kNotAGaugeDetail[] = "not_a_gauge";
 inline constexpr char kImplausibleDetail[] = "implausible";
 /// Detail of a reading taken before the gauge is ready.
 inline constexpr char kWarmingDetail[] = "warming";
+
+
+/// The parts that U3 may carry: a GD25Q128 or a W25Q128JV.
+inline constexpr std::array kU3Parts{storage::FlashPart::Gd25q128,
+                                     storage::FlashPart::W25q128jv};
+
+/// Words before the ID of an accepted flash.
+inline constexpr char kPassedPartWords[] = "ok ";
+/// Words before the ID of a part the board does not know.
+inline constexpr char kUnknownPartWords[] = "unknown_part ";
+/// Words before the ID of a known part of another socket.
+inline constexpr char kWrongPartWords[] = "wrong_part ";
+/// Detail of a flash that does not answer.
+inline constexpr char kFlashAbsentDetail[] = "absent";
+/// Detail of an exchange that gave no ID.
+inline constexpr char kSpiErrorDetail[] = "spi_error";
+/// Detail of a good ID that the driver did not take.
+inline constexpr char kUnidentifiedDetail[] = "unidentified";
+/// Detail of a flash that refuses to be written.
+inline constexpr char kWriteProtectedDetail[] = "write_protected";
 
 }  // namespace diag
