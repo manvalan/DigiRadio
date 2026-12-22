@@ -1,33 +1,29 @@
-// uses-cert: stamp-file GOLD D99B-A104-501C-F44D
+// uses-cert: stamp-file GOLD B7CC-59C8-7D99-03FD
 /// @file
 /// When a new load of the station list is due.
 
 #include "svc_shell/station_reloader.hpp"
 
-#include <cstdint>
-
 #include "svc_shell/services_shell_constants.hpp"
 
 namespace svc_shell {
 
-// uses-cert: stamp GOLD 0EEC-BAF0-FB4F-7658
+// uses-cert: stamp GOLD D4FF-2F22-2C05-20F5
 StationReloader::StationReloader(svc::IStationLoad& load) noexcept
     : load_(load)
 {
 }
 
-// uses-cert: stamp GOLD C89B-6D2B-8F9E-1EF8
-void StationReloader::tick(std::uint32_t nowMs)
+// uses-cert: stamp GOLD 5089-A7BF-2B63-1244
+void StationReloader::tick(core::Instant<core::ms> now)
 {
     if (load_.condition() != svc::StationListCondition::NotLoaded) {
         return;
     }
-    // The unsigned difference stays right when the counter wraps.
-    if (lastMs_ &&
-        core::Delay<core::ms>{nowMs - *lastMs_} < kStationsReloadPeriod) {
+    if (last_ && now - *last_ < kStationsReloadPeriod) {
         return;
     }
-    lastMs_ = nowMs;
+    last_ = now;
     // A failure leaves the list NotLoaded, so a later tick tries again.
     static_cast<void>(load_.load());
 }

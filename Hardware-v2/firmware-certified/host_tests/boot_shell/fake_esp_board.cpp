@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5F80-0CE4-B472-E81E
+// uses-cert: stamp-file GOLD F236-D620-40FD-159D
 /// @file
 /// Implementation of the reset, GPIO and restart fakes of the boot tests.
 #include "fake_esp_board.hpp"
@@ -39,14 +39,15 @@ std::uint8_t FakeEspGpioApi::readLevel(std::uint8_t pin) const
     return state.level;
 }
 
-// uses-cert: stamp GOLD 13BD-D76A-ACE5-14F6
-void FakeEspRestartApi::restartAfter(std::uint32_t delayMs)
+// uses-cert: stamp GOLD A0F6-43D3-E333-2BF2
+void FakeEspRestartApi::restartAfter(core::Delay<core::ms> delay)
 {
-    delays_.push_back(delayMs);
+    delays_.push_back(delay);
 }
 
-// uses-cert: stamp GOLD A4CD-C191-B705-8FE2
-const std::vector<std::uint32_t>& FakeEspRestartApi::delays() const noexcept
+// uses-cert: stamp GOLD 6412-49AD-447F-5D14
+const std::vector<core::Delay<core::ms>>& FakeEspRestartApi::delays()
+    const noexcept
 {
     return delays_;
 }

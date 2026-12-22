@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B89C-C936-74F9-66D9
+// uses-cert: stamp-file GOLD 30B0-84F1-E17E-7240
 /// @file
 /// Values of the compact status tests.
 #pragma once
@@ -7,18 +7,25 @@
 #include <cstdint>
 #include <limits>
 
+#include "core/quantity.hpp"
+
 namespace ble_maint_test {
 
 /// Uptime of the example report, in milliseconds.
-constexpr std::uint32_t kExampleUptimeMs = 61999;
+constexpr core::Delay<core::ms> kExampleUptime{61999};
 
 /// Signal of the example node, in dBm.
-constexpr std::int8_t kExampleRssiDbm = -57;
+constexpr core::Level<core::dBm> kExampleRssiDbm{-57};
 
 /// Most negative signal a node can report.
-constexpr std::int8_t kWorstRssiDbm = std::numeric_limits<std::int8_t>::min();
+constexpr core::Level<core::dBm> kWorstRssiDbm{
+    std::numeric_limits<std::int8_t>::min()};
 
-/// Largest uptime, slot index and counter.
+/// Longest uptime the clock can count.
+constexpr core::Delay<core::ms> kLongestUptime{
+    std::numeric_limits<std::int64_t>::max()};
+
+/// Largest slot index and counter.
 constexpr std::uint32_t kLargestNumber =
     std::numeric_limits<std::uint32_t>::max();
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2CEE-61C6-82B9-7CFE
+// uses-cert: stamp-file GOLD D271-8782-E2AC-9E88
 /// @file
 /// Timeline that reads the BOOT button in the recovery window and decides
 /// whether the user asked for the safe image.
@@ -7,6 +7,7 @@
 #include <cstdint>
 
 #include "boot/button.hpp"
+#include "core/quantity.hpp"
 
 namespace boot {
 
@@ -20,16 +21,17 @@ enum class ButtonAction { None, Waiting, GoToSafe };
 ///
 /// The elapsed time given to sample() counts from the start of the window,
 /// which is the boot.
-// uses-cert: stamp GOLD 8B0C-BEA3-3943-C831
+// uses-cert: stamp GOLD 4333-5835-7A92-AE51
 class RecoveryButtonTimeline {
 public:
     /// Sets the window during which a press counts and the time it must be
     /// held to select the safe image.
-    RecoveryButtonTimeline(std::uint32_t windowMs,
-                           std::uint32_t holdMs) noexcept;
+    RecoveryButtonTimeline(core::Delay<core::ms> window,
+                           core::Delay<core::ms> hold) noexcept;
 
-    /// Feeds one sample of the button taken at the given uptime.
-    void sample(std::uint32_t elapsedMs, ButtonLevel level) noexcept;
+    /// Feeds one sample of the button taken at the given elapsed time.
+    void sample(core::Delay<core::ms> elapsed,
+        ButtonLevel level) noexcept;
 
     /// Decision for the button at the last sample.
     [[nodiscard]] ButtonAction action() const noexcept;
@@ -42,26 +44,30 @@ private:
     enum class Phase { Armed, Pressing, Completed, Expired };
 
     /// Handles a sample while no press is in progress.
-    void sampleArmed(std::uint32_t elapsedMs, ButtonLevel level) noexcept;
+    void sampleArmed(core::Delay<core::ms> elapsed,
+        ButtonLevel level) noexcept;
 
     /// Handles a sample while a press is in progress.
-    void samplePressing(std::uint32_t elapsedMs, ButtonLevel level) noexcept;
+    void samplePressing(core::Delay<core::ms> elapsed,
+        ButtonLevel level) noexcept;
 
-    /// Opens a press that began at the given uptime.
-    void startPress(std::uint32_t elapsedMs) noexcept;
+    /// Opens a press that began at the given elapsed time.
+    void startPress(core::Delay<core::ms> elapsed) noexcept;
 
     /// Ends a press after a confirmed release.
-    void releasePress(std::uint32_t elapsedMs) noexcept;
+    void releasePress(core::Delay<core::ms> elapsed) noexcept;
 
-    /// True once the window has closed at the given uptime.
-    [[nodiscard]] bool windowClosed(std::uint32_t elapsedMs) const noexcept;
+    /// True once the window has closed at the given elapsed time.
+    [[nodiscard]] bool windowClosed(
+        core::Delay<core::ms> elapsed) const noexcept;
 
-    /// Milliseconds the current press has been held at the given uptime.
-    [[nodiscard]] std::uint32_t heldMs(std::uint32_t elapsedMs) const noexcept;
+    /// How long the current press has been held at the given elapsed time.
+    [[nodiscard]] core::Delay<core::ms> held(
+        core::Delay<core::ms> elapsed) const noexcept;
 
-    std::uint32_t windowMs_;
-    std::uint32_t holdMs_;
-    std::uint32_t pressedSinceMs_ = 0;
+    core::Delay<core::ms> window_;
+    core::Delay<core::ms> hold_;
+    core::Delay<core::ms> pressedSince_{0};
     std::uint8_t releasedRun_ = 0;
     Phase phase_ = Phase::Armed;
 };

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1F46-1964-D9E5-FBDF
+// uses-cert: stamp-file GOLD B1D6-98E1-F462-7FAA
 /// @file
 /// Tests of the retry of a station list that could not be loaded.
 #include <gtest/gtest.h>
@@ -6,6 +6,7 @@
 #include <cstddef>
 #include <expected>
 
+#include "reloader_test_constants.hpp"
 #include "services_shell_test_constants.hpp"
 #include "svc_shell/station_reloader.hpp"
 
@@ -86,9 +87,9 @@ TEST_F(ReloaderFixture, StopsOnceTheListIsKnown)
     }
 }
 
-/// The period is measured across the wrap of the millisecond counter.
-// uses-cert: stamp GOLD FD44-4FF9-F58F-3D0A
-TEST_F(ReloaderFixture, MeasuresThePeriodAcrossTheWrap)
+/// The period is measured beyond the range of a 32-bit millisecond counter.
+// uses-cert: stamp GOLD 117A-4917-5E31-40E9
+TEST_F(ReloaderFixture, MeasuresThePeriodBeyondThe32BitRange)
 {
     reloader_.tick(kNearWrapMs);
 
