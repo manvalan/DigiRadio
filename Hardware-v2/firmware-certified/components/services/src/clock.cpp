@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D35D-BBB7-46F2-13DB
+// uses-cert: stamp-file GOLD BCA6-CA6B-A61D-59C2
 /// @file
 /// The time of the device from one sample and the monotonic clock.
 
@@ -8,6 +8,7 @@
 #include <chrono>
 
 #include "svc/rome_time.hpp"
+#include "svc/sync_policy.hpp"
 
 namespace svc {
 namespace {
@@ -23,12 +24,15 @@ core::Delay<core::s> elapsed(const TimeSample& sample,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 60DF-4C79-6C6A-6B99
+// uses-cert: stamp GOLD D357-C216-E2D6-42E8
 std::expected<void, SyncRefusal> Clock::offer(const TimeSample& sample)
 {
     const std::scoped_lock lock(mutex_);
-    sample_ = sample;
-    return {};
+    const auto verdict = SyncPolicy::verdict(sample_, sample);
+    if (verdict) {
+        sample_ = sample;
+    }
+    return verdict;
 }
 
 // uses-cert: stamp GOLD 0C27-9A53-5448-CA1A

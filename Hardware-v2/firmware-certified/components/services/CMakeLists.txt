@@ -30,6 +30,7 @@ list(APPEND srcs "src/alarm.cpp"
 # Clock and sleep timer (10.10, 10.13).
 list(APPEND srcs "src/rome_time.cpp"
      "src/clock.cpp"
+     "src/sync_policy.cpp"
      "src/sleep_timer.cpp")
 
 # Migration of the legacy station list (10.8-P1).

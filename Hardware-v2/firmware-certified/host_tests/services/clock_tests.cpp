@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1C2A-8865-B2B9-638E
+// uses-cert: stamp-file GOLD DD7A-786A-13BA-6EBD
 /// @file
 /// Tests of the clock that keeps one sample and extrapolates from it.
 #include <gtest/gtest.h>
@@ -84,6 +84,19 @@ TEST(Clock, NeverShowsANegativeAge)
     give(clock);
     EXPECT_EQ(clock.status(atMs(kBeforeTheSampleMs)).age,
               core::Delay<core::s>{0});
+}
+
+// uses-cert: stamp GOLD BAB3-53E2-A2CE-C9DC
+TEST(Clock, KeepsTheBetterSampleAfterARefusal)
+{
+    svc::Clock clock;
+    give(clock);
+    const auto refused =
+        clock.offer(sampleOf(TimeSource::Dab, kOneSecondLaterMs));
+    ASSERT_FALSE(refused.has_value());
+    EXPECT_EQ(refused.error(), svc::SyncRefusal::BetterSourceActive);
+    EXPECT_EQ(clock.status(atMs(kOneSecondLaterMs)).source,
+              TimeSource::Network);
 }
 
 // uses-cert: stamp GOLD 29EE-0A90-F955-2C90
