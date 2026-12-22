@@ -1,6 +1,6 @@
-// uses-cert: stamp-file GOLD 651F-D216-7F87-2F0A
+// uses-cert: stamp-file GOLD C5D6-F10A-F67A-3B55
 /// @file
-/// Host tests of the 16-bit register access and of the run-state query.
+/// Host tests of the 16-bit register access and of the core probe.
 
 #include <cstdint>
 #include <vector>
@@ -9,19 +9,19 @@
 
 #include "dsp/adau_registers.hpp"
 #include "dsp/dsp_constants.hpp"
-#include "dsp/dsp_run_state.hpp"
+#include "dsp/core_probe.hpp"
 #include "dsp_test_constants.hpp"
 #include "fakes.hpp"
 
 namespace {
 
-/// Register access and run state over a fake bus.
-// uses-cert: stamp GOLD 746A-8A40-C065-6362
+/// Register access and core probe over a fake bus.
+// uses-cert: stamp GOLD 5336-C2C7-A509-8F77
 struct Bench {
     dsp::fakes::CallLog log;
     dsp::fakes::FakeAdauBus bus{log};
     dsp::AdauRegisters registers{bus};
-    dsp::DspRunState state{registers};
+    dsp::CoreProbe probe{registers};
 
     /// Makes the core status register read the given value.
     // uses-cert: stamp GOLD A2B7-962D-8FEE-626A
@@ -88,27 +88,37 @@ TEST(AdauRegisters, BusFailureIsReturned)
               dsp::DspError::Spi);
 }
 
-/// Only the "running" status counts as running.
-// uses-cert: stamp GOLD 5E81-AF5F-394F-B7C3
-TEST(DspRunState, RunningOnlyOnTheRunningValue)
+/// The running value is the only answer that proves a running core.
+// uses-cert: stamp GOLD 8852-C624-0A57-1894
+TEST(CoreProbe, GivesTheWordOfARunningCore)
 {
     Bench bench;
     bench.serveCoreStatus(dsp::test::kCoreRunning);
-    EXPECT_TRUE(bench.state.running());
+    EXPECT_EQ(bench.probe.check(),
+              dsp::CoreStatusWord{dsp::test::kCoreRunning});
+}
+
+/// A silent chip and a stopped core keep their own cause.
+// uses-cert: stamp GOLD B9C5-84AF-52A1-91D7
+TEST(CoreProbe, TellsWhyTheCoreDoesNotRun)
+{
+    Bench bench;
     for (const std::uint16_t value :
-         {dsp::test::kSilentLow, dsp::test::kSilentHigh,
-          dsp::test::kStoppedCore}) {
+         {dsp::test::kSilentLow, dsp::test::kSilentHigh}) {
         bench.serveCoreStatus(value);
-        EXPECT_FALSE(bench.state.running()) << value;
+        EXPECT_EQ(bench.probe.check().error(), dsp::DspError::Unhealthy)
+            << value;
     }
+    bench.serveCoreStatus(dsp::test::kStoppedCore);
+    EXPECT_EQ(bench.probe.check().error(), dsp::DspError::CoreNotRunning);
 }
 
 /// A core that cannot be read is not running.
-// uses-cert: stamp GOLD F3C6-18CF-A9A1-F8E3
-TEST(DspRunState, BusFailureIsNotRunning)
+// uses-cert: stamp GOLD 5578-BAF4-06F7-8F08
+TEST(CoreProbe, PassesOnABusFailure)
 {
     Bench bench;
     bench.serveCoreStatus(dsp::test::kCoreRunning);
     bench.bus.failOnCall(dsp::test::kFirstCall);
-    EXPECT_FALSE(bench.state.running());
+    EXPECT_EQ(bench.probe.check().error(), dsp::DspError::Spi);
 }
