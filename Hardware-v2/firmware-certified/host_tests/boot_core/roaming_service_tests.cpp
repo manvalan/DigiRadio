@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7F30-B453-98F9-4867
+// uses-cert: stamp-file GOLD CAC1-2F86-CCCB-E7A7
 /// @file
 /// Host tests of the service that reads the signal and moves the station.
 
@@ -20,8 +20,8 @@ namespace {
 using test_time::at;
 
 /// The link of the station at the given signal.
-// uses-cert: stamp GOLD F6CE-B3A6-CDCC-FDF0
-boot::LinkInfo linkAt(std::int8_t rssi)
+// uses-cert: stamp GOLD 7690-BFB6-6DC5-299A
+boot::LinkInfo linkAt(core::Level<core::dBm> rssi)
 {
     return boot::LinkInfo{rssi, roam_test::kCurrent, roam_test::kChannel};
 }

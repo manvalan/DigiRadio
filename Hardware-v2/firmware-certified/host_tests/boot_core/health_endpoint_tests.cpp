@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 487F-8ED5-84E4-7ECE
+// uses-cert: stamp-file GOLD 4F74-9773-8CF6-CBF9
 /// @file
 /// Host tests of the health endpoint: a pure query that never changes the
 /// confirmation of the running image.
@@ -27,7 +27,7 @@ using test_time::at;
 constexpr char kSampleFirmware[] = "digiradio-v2";
 
 /// Health of a board that is working, past the stability window.
-// uses-cert: stamp GOLD C78E-6C06-7873-2F51
+// uses-cert: stamp GOLD 12EF-D59D-1AA9-FB93
 boot::HealthReport matureReport()
 {
     boot::HealthReport report{};
@@ -37,7 +37,7 @@ boot::HealthReport matureReport()
         false, boot::HistoryHealth::Ok};
     report.reset = boot::ResetKind::PowerOn;
     report.abnormalCount = 0;
-    report.slot.index = 0;
+    report.slot.index = boot::SlotNumber{0};
     report.slot.content = boot::SlotContent::Production;
     report.slot.safeAvailable = true;
     report.confirmed = false;

@@ -1,10 +1,8 @@
-// uses-cert: stamp-file GOLD 3CA3-F9CF-50DA-633D
+// uses-cert: stamp-file GOLD BFD5-5C68-7BAC-2BD0
 /// @file
 /// Test double of the I2S channel seam.
 #pragma once
 
-#include <cstddef>
-#include <cstdint>
 #include <map>
 #include <optional>
 #include <span>
@@ -12,11 +10,12 @@
 #include <vector>
 
 #include "audio_shell/esp_i2s_channel_api.hpp"
+#include "core/quantity.hpp"
 
 namespace aio_shell_test {
 
 /// Logs the calls and fails the steps that a test names.
-// uses-cert: stamp GOLD 5466-3C83-06CD-D465
+// uses-cert: stamp GOLD D4A4-37A2-BEAA-1B05
 class FakeEspI2sChannelApi final : public aio_shell::IEspI2sChannelApi {
 public:
     /// Names of the calls, oldest first.
@@ -26,9 +25,9 @@ public:
     /// Configuration of the last channel set up.
     std::optional<aio::I2sLinkConfig> config;
     /// Timeout of the last transfer.
-    std::uint32_t lastTimeoutMs = 0;
+    core::Delay<core::ms> lastTimeout{0};
     /// Bytes that a transfer reports as moved.
-    std::size_t movedBytes = 0;
+    core::Size<core::bytes> movedBytes{0};
 
     /// Records the creation of the pair.
     // uses-cert: stamp GOLD 979A-F7F7-4C21-CA32
@@ -70,20 +69,20 @@ public:
     }
 
     /// Records the timeout and answers as scripted.
-    // uses-cert: stamp GOLD 0088-1EC7-1D63-D886
-    [[nodiscard]] aio_shell::EspResult<std::size_t> read(
-        std::span<std::int32_t>, std::uint32_t timeoutMs) override
+    // uses-cert: stamp GOLD CFA6-1373-FBEE-2DAE
+    [[nodiscard]] aio_shell::EspResult<core::Size<core::bytes>> read(
+        std::span<aio::PcmFrame>, core::Delay<core::ms> timeout) override
     {
-        noteTimeout(timeoutMs);
+        noteTimeout(timeout);
         return transfer("read");
     }
 
     /// Records the timeout and answers as scripted.
-    // uses-cert: stamp GOLD 9B92-9B82-9D63-07C7
-    [[nodiscard]] aio_shell::EspResult<std::size_t> write(
-        std::span<const std::int32_t>, std::uint32_t timeoutMs) override
+    // uses-cert: stamp GOLD 696A-6725-1638-4E6F
+    [[nodiscard]] aio_shell::EspResult<core::Size<core::bytes>> write(
+        std::span<const aio::PcmFrame>, core::Delay<core::ms> timeout) override
     {
-        noteTimeout(timeoutMs);
+        noteTimeout(timeout);
         return transfer("write");
     }
 
@@ -111,12 +110,12 @@ private:
     void keep(const aio::I2sLinkConfig& wanted) { config = wanted; }
 
     /// Keeps the timeout of a transfer.
-    // uses-cert: stamp GOLD 0423-0BA1-FE69-C345
-    void noteTimeout(std::uint32_t timeoutMs) { lastTimeoutMs = timeoutMs; }
+    // uses-cert: stamp GOLD ED90-5403-AC46-C76C
+    void noteTimeout(core::Delay<core::ms> timeout) { lastTimeout = timeout; }
 
     /// Logs one transfer and answers as scripted.
-    // uses-cert: stamp GOLD F0F6-7281-EC6E-7DAF
-    [[nodiscard]] aio_shell::EspResult<std::size_t> transfer(
+    // uses-cert: stamp GOLD 133B-F75A-A445-44D8
+    [[nodiscard]] aio_shell::EspResult<core::Size<core::bytes>> transfer(
         const std::string& name)
     {
         const auto outcome = step(name);
