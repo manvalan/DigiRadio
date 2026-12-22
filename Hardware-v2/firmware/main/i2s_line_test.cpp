@@ -791,6 +791,12 @@ void runLines(const RunOptions& options, std::vector<LineVerdict>& out, std::str
     if (!dsp.running) {
         return;
     }
+    if (!options.speakerMac.empty()) {
+        i2s_journal::step("linea 4 verso la cassa");
+        dspToSpeaker(out, options.speakerMac);
+        temps += chip_temp::snapshot("dopo la prova con la cassa");
+        return;
+    }
     if (options.phoneSeconds > 0) {
         i2s_journal::step("prova col telefono");
         phoneToDsp(out, options.phoneSeconds);

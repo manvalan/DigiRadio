@@ -39,6 +39,8 @@ struct RunOptions {
     int phoneSeconds = 0;
     /** Above 0: AT+PROFILE value tried first for the BT1058 source role. */
     int sourceProfile = 0;
+    /** Not empty: only line 4, to this Bluetooth speaker (12 hex digits). */
+    std::string speakerMac;
 };
 
 /** One line of the report: name, outcome and the numbers measured. */

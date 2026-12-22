@@ -37,6 +37,12 @@ void phoneToDsp(std::vector<LineVerdict>& out, int seconds);
  *  value at the end in every case. */
 void chooseSourceProfile(int profile);
 
+/** Line 4 to a real speaker: BT1058 as source, AT+SCAN=1, AT+A2DPCONN=mac,
+ *  DSP tone at low level for 10 s; PASS when the module reports
+ *  +A2DPSTAT=5 (streaming). The module's role, settings, name and the
+ *  speaker's pairing are put back as at the start. */
+void dspToSpeaker(std::vector<LineVerdict>& out, const std::string& mac);
+
 /**
  * Bluetooth devices nearby, without connecting or pairing: ESP32 Classic
  * inquiry (about 13 s, no analog side needed), and with viaBt1058 also the

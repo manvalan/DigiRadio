@@ -1319,8 +1319,14 @@ esp_err_t handleI2sRun(httpd_req_t* req)
     if (hasQuery && httpd_query_key_value(query, "profilo", prof, sizeof(prof)) == ESP_OK) {
         profileN = std::clamp(std::atoi(prof), 0, kProfileMax);
     }
+    // cassa=<MAC>: only line 4, to that Bluetooth speaker.
+    char speaker[24] = {};
+    if (hasQuery
+        && httpd_query_key_value(query, "cassa", speaker, sizeof(speaker)) != ESP_OK) {
+        speaker[0] = '\0';
+    }
     gI2sOptions = {flag("forza_esp_i2s"), wants("radio"), wants("esp"), wants("dsp"), phoneS,
-                   profileN};
+                   profileN, speaker};
     gI2sRan = true;
     gI2sRunning = true;
     gLongBusy = true;

@@ -38,6 +38,9 @@
 #include "nvs.h"
 #include "i2s_journal.hpp"
 
+#include "core/GainDb.hpp"
+
+#include <algorithm>
 #include <array>
 #include <atomic>
 #include <cctype>
@@ -78,6 +81,10 @@ constexpr int kAnswerMs = 1500;
 constexpr int kRebootMs = 6000;
 constexpr int kConnectMs = 20000;
 constexpr int kStartMs = 10000;
+/** Speaker check: tone length and DSP master gain (tone -20 dB + this). */
+constexpr int kSpeakerToneMs = 10000;
+constexpr float kSpeakerGainDb = -20.0F;
+constexpr std::size_t kMacHexLen = 12U;
 
 // Event bits from the Bluedroid callbacks.
 constexpr EventBits_t kConnected = 1U << 0;
@@ -125,6 +132,9 @@ public:
     [[nodiscard]] bool command(const std::string& cmd, int waitMs = kAnswerMs);
     /** Sends cmd, keeps reading until endTag or waitMs; returns all. */
     [[nodiscard]] std::string collect(const std::string& cmd, const char* endTag, int waitMs);
+    /** Sends nothing, reads what the module says by itself until one of
+     *  the tags or waitMs; returns all. */
+    [[nodiscard]] std::string waitFor(const std::vector<std::string>& tags, int waitMs);
     /** AT+REBOOT, then AT until OK. */
     [[nodiscard]] bool reboot();
     [[nodiscard]] const std::string& log() const { return log_; }
@@ -210,6 +220,25 @@ std::string Bt1058At::collect(const std::string& cmd, const char* endTag, int wa
     const TickType_t end = xTaskGetTickCount() + pdMS_TO_TICKS(waitMs);
     while (xTaskGetTickCount() < end && rx.find(endTag) == std::string::npos
            && rx.find("ERR") == std::string::npos) {
+        const int n = uart_read_bytes(kUart, buf.data(), buf.size(), pdMS_TO_TICKS(50));
+        if (n > 0) {
+            rx.append(buf.data(), static_cast<std::size_t>(n));
+        }
+    }
+    log_ += rx + "\n";
+    return rx;
+}
+
+std::string Bt1058At::waitFor(const std::vector<std::string>& tags, int waitMs)
+{
+    std::string rx;
+    std::array<char, 128> buf = {};
+    const TickType_t end = xTaskGetTickCount() + pdMS_TO_TICKS(waitMs);
+    auto found = [&rx, &tags] {
+        return std::any_of(tags.begin(), tags.end(),
+                           [&rx](const std::string& t) { return rx.find(t) != std::string::npos; });
+    };
+    while (xTaskGetTickCount() < end && !found()) {
         const int n = uart_read_bytes(kUart, buf.data(), buf.size(), pdMS_TO_TICKS(50));
         if (n > 0) {
             rx.append(buf.data(), static_cast<std::size_t>(n));
@@ -931,6 +960,111 @@ constexpr float kPhoneFloorDb = -200.0F;
     return line;
 }
 
+// ---------------------------------------------------------- speaker
+
+/** "A0:9A:8E:85:C6:BF", "a09a8e85c6bf" -> "A09A8E85C6BF"; "" if not a MAC.
+ *  A '%' (URL-encoded ':') is refused rather than guessed. */
+[[nodiscard]] std::string speakerMac(const std::string& in)
+{
+    std::string mac;
+    for (const char c : in) {
+        if (c == ':' || c == '-') {
+            continue;
+        }
+        if (std::isxdigit(static_cast<unsigned char>(c)) == 0) {
+            return {};
+        }
+        mac += static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
+    }
+    return mac.size() == kMacHexLen ? mac : std::string{};
+}
+
+/** BT1058 (source) to the speaker: scan, connect, start the stream, DSP
+ *  tone at kSpeakerGainDb for kSpeakerToneMs. PASS on +A2DPSTAT=5. */
+[[nodiscard]] LineResult speakerStream(Bt1058At& at, const std::string& mac, std::string& d)
+{
+    const std::string seen = at.collect("AT+SCAN=1", "+SCAN=E", kBtScanMs);
+    d += seen.find(mac) != std::string::npos ? "la cassa compare nella ricerca del BT1058\n"
+                                             : "la cassa NON compare nella ricerca del BT1058\n";
+    (void)at.command("AT+A2DPCONN=" + mac, kAnswerMs);
+    const std::string conn = at.waitFor({"+A2DPSTAT=3", "+A2DPSTAT=4", "+A2DPSTAT=5"},
+                                        kConnectMs);
+    const bool linked = conn.find("+A2DPSTAT=3") != std::string::npos
+                        || conn.find("+A2DPSTAT=4") != std::string::npos
+                        || conn.find("+A2DPSTAT=5") != std::string::npos;
+    if (!linked) {
+        d += "il BT1058 non si collega alla cassa (nessun +A2DPSTAT=3)\n";
+        return LineResult::Fail;
+    }
+    auto& dsp = board_v2::dsp();
+    const auto low = core::GainDb::tryFromDb(kSpeakerGainDb);
+    if (low) {
+        (void)dsp.setMasterVolume(*low, *low);
+    }
+    (void)dsp.setMuted(false);
+    (void)dsp.setTestSignal(adau1452::TestSignal::Tone);
+    // V2.1.2 answers ERROR to AT+A2DPAUDIO=1 and streams anyway (board 3,
+    // 22/12): the verdict is +A2DPSTAT=5, not the answer.
+    (void)at.command("AT+A2DPAUDIO=1", kAnswerMs);
+    const bool streaming =
+        conn.find("+A2DPSTAT=5") != std::string::npos
+        || at.waitFor({"+A2DPSTAT=5"}, kStartMs).find("+A2DPSTAT=5") != std::string::npos;
+    if (streaming) {
+        d += "streaming verso la cassa (+A2DPSTAT=5): tono 1 kHz per 10 s\n";
+        vTaskDelay(pdMS_TO_TICKS(kSpeakerToneMs));
+    } else {
+        d += "collegato, ma lo streaming non parte (nessun +A2DPSTAT=5)\n";
+    }
+    (void)dsp.setTestSignal(adau1452::TestSignal::Off);
+    (void)dsp.setMuted(true);
+    (void)at.command("AT+A2DPAUDIO=0", kAnswerMs);
+    return streaming ? LineResult::Pass : LineResult::Fail;
+}
+
+void speakerLine(std::vector<LineVerdict>& out, const std::string& macIn)
+{
+    const char* name = "4 DSP OUT0 -> BT1058 -> cassa Bluetooth";
+    const std::string mac = speakerMac(macIn);
+    if (mac.empty()) {
+        out.push_back({name, LineResult::Fail,
+                       "MAC della cassa non valido: 12 cifre esadecimali, anche con ':' "
+                       "(niente %3A); il BT1058 non è stato toccato"});
+        return;
+    }
+    Bt1058At at;
+    if (!at.powerUp()) {
+        out.push_back({name, LineResult::Fail, "il BT1058 non risponde agli AT\n" + at.log()});
+        return;
+    }
+    if (!restorePending(at)) {
+        out.push_back({name, LineResult::Skip,
+                       "ripristino di una prova interrotta non riuscito: nessun'altra modifica\n"
+                           + at.log()});
+        return;
+    }
+    const BtSettings was = readStart(at);
+    std::string d;
+    if (!startUsable(was, d)) {
+        out.push_back({name, LineResult::Skip, d + at.log()});
+        return;
+    }
+    i2s_journal::step("linea 4 verso la cassa");
+    const bool byProfile = !has(was.mod);
+    const bool source = byProfile ? setSourceByProfile(at, std::atoi(was.prof.c_str()))
+                                  : setRole(at, "1");
+    const LineResult res = source ? speakerStream(at, mac, d) : LineResult::Fail;
+    if (!source) {
+        d += "il BT1058 non va in modo sorgente\n";
+    }
+    i2s_journal::step("ripristino BT1058");
+    // restore() drops the speaker's pairing (AT+PLIST=<mac>) and reboots
+    // the module into its starting role, which also ends the link.
+    if (restore(at, was, mac)) {
+        clearStart();
+    }
+    out.push_back({name, res, d + "\nregistro AT del BT1058:\n" + at.log()});
+}
+
 void phoneLine(std::vector<LineVerdict>& out, int seconds)
 {
     const char* name = "5 BT1058 I2S out -> DSP IN1 (telefono)";
@@ -1183,6 +1317,11 @@ std::string scanNearby(bool viaBt1058)
 void phoneToDsp(std::vector<LineVerdict>& out, int seconds)
 {
     phoneLine(out, seconds);
+}
+
+void dspToSpeaker(std::vector<LineVerdict>& out, const std::string& mac)
+{
+    speakerLine(out, mac);
 }
 
 void chooseSourceProfile(int profile)
