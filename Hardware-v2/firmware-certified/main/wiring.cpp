@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3E95-FC62-2E10-C55A
+// uses-cert: stamp-file GOLD 0F2C-09FC-B683-CC54
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -89,10 +89,11 @@ boot::HealthSections healthSections(const boot::IHealthSection& tuner)
 }
 
 /// Services of the board that the radio task runs on.
-// uses-cert: stamp GOLD 2D8F-77D4-67C2-D2B6
+// uses-cert: stamp GOLD 7FD7-4A1C-98E9-5355
 RadioHost radioHost(Board& board)
 {
-    return RadioHost{board.seams.time.clock, board.base.link.clock,
+    return RadioHost{board.seams.storage.nvs,
+                     board.seams.time.clock, board.base.link.clock,
                      board.base.link.monitor, board.seams.time.tasks,
                      board.supervision.run};
 }

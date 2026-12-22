@@ -1123,7 +1123,8 @@ add_library(radio_shell_logic
   ../components/radio_shell/src/radio_parts_board.cpp
   ../components/radio_shell/src/radio_stack.cpp
   ../components/radio_shell/src/nvs_xtal_store.cpp
-  ../components/radio_shell/src/eeprom_xtal_record.cpp)
+  ../components/radio_shell/src/eeprom_xtal_record.cpp
+  ../components/radio_shell/src/crystal_boot.cpp)
 target_include_directories(radio_shell_logic PUBLIC
   ../components/radio_shell/include)
 target_link_libraries(radio_shell_logic PUBLIC radio_core radio_api

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 90AA-00C0-445F-2AEE
+// uses-cert: stamp-file GOLD DAEE-4BEB-955C-C740
 /// @file
 /// Composition of the analog gate and of the radio behind it.
 #pragma once
@@ -7,6 +7,7 @@
 #include <memory>
 
 #include "boot/boot_error.hpp"
+#include "boot_shell/esp_nvs_api.hpp"
 #include "platform/analog_gate.hpp"
 #include "platform/analog_pin_bank.hpp"
 #include "platform/board_constants.hpp"
@@ -36,8 +37,10 @@ struct AnalogDomain {
 struct RadioRuntime;
 
 /// The services of the board the radio task runs on.
-// uses-cert: stamp GOLD 6C24-D262-662D-335B
+// uses-cert: stamp GOLD 4D3E-847A-A3DA-8104
 struct RadioHost {
+    /// NVS, initialised before the radio is built.
+    boot_shell::IEspNvsApi& nvs;
     /// Timer of the uptime.
     const boot_shell::IEspClockApi& timer;
     /// Uptime of the board.

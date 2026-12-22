@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BE56-EE0E-D37D-1120
+// uses-cert: stamp-file GOLD 1BE2-829D-BC2C-FAE8
 /// @file
 /// The ESP-IDF seams of the radio and its static construction.
 
@@ -7,43 +7,47 @@
 #include <new>
 
 #include "radio/crystal_settings.hpp"
+#include "platform_shell/idf_i2c_bus.hpp"
+#include "radio_shell/crystal_boot.hpp"
 #include "radio_shell/idf_flash_chip_api.hpp"
 #include "radio_shell/idf_radio_signals.hpp"
 #include "radio_shell/idf_radio_spi.hpp"
 #include "radio_shell/idf_rtos_tick_api.hpp"
+#include "radio_shell/nvs_xtal_store.hpp"
+#include "storage/eeprom24.hpp"
+#include "storage_shell/idf_clock.hpp"
+#include "storage_shell/idf_yield.hpp"
 
 namespace firmware {
 
 namespace {
 
-/// The values of a board with no record.
-constexpr radio::ResolvedCrystal kFactoryCrystal{
-    radio::kDefaultPowerUp, radio::CrystalOrigin::Default,
-    radio::RecordState::Absent, radio::RecordState::Absent};
-
-/// No record until the composition of the calibration.
-// uses-cert: stamp GOLD 56CB-49E9-FC5C-C3D6
-class NoXtalStore final : public radio::IXtalStore {
-public:
-    /// Nothing is stored.
-    // uses-cert: stamp GOLD DAAF-05B2-B487-3DD2
-    [[nodiscard]] radio::RecordRead read() const noexcept override
-    {
-        return radio::RecordRead::failed(radio::RecordState::Absent);
+/// The crystal values at start. The bus of the EEPROM is opened only for
+/// this read and closed again, so that it does not keep the port from the
+/// other drivers.
+// uses-cert: stamp GOLD 34E1-2BA8-3A00-42A5
+radio::ResolvedCrystal crystalAtStart(const radio::IXtalStore& store)
+{
+    auto bus = platform_shell::IdfI2cBus::open({});
+    if (!bus) {
+        return radio_shell::resolveCrystal(store);
     }
-
-    /// Nothing can be.
-    // uses-cert: stamp GOLD 216E-3638-C4F3-5641
-    [[nodiscard]] std::expected<void, radio::XtalError> save(
-        const radio::PowerUpParams&) noexcept override
-    {
-        return std::unexpected(radio::XtalError::SaveFailed);
-    }
-};
+    storage_shell::IdfClock clock;
+    storage_shell::IdfYield yield;
+    storage::Eeprom24 eeprom{{*bus, clock, yield}};
+    return radio_shell::resolveCrystal(store, eeprom);
+}
 
 /// ESP-IDF seams only the radio uses.
-// uses-cert: stamp GOLD 3EF8-FAA4-28FE-4D68
+// uses-cert: stamp GOLD 3739-5D0D-6B63-4FAB
 struct RadioHardware {
+    /// Reads the crystal records; built after NVS.
+    // uses-cert: stamp GOLD 791C-4BA6-5955-DFFE
+    explicit RadioHardware(boot_shell::IEspNvsApi& nvs)
+        : store(nvs), crystal(crystalAtStart(store))
+    {
+    }
+
     /// Main flash, read only.
     radio_shell::IdfFlashChipApi flash;
     /// SPI bus of the tuner; opened at the first transfer.
@@ -52,10 +56,10 @@ struct RadioHardware {
     radio_shell::IdfRtosTickApi ticks;
     /// Semaphores of the mailbox.
     radio_shell::IdfRadioSignals signals;
-    /// Crystal values: the factory ones.
-    radio::CrystalSettings crystal{kFactoryCrystal};
     /// Record of a calibration.
-    NoXtalStore store;
+    radio_shell::NvsXtalStore store;
+    /// Crystal values in use.
+    radio::CrystalSettings crystal;
 };
 
 /// The lines of the tuner, the same pins the gate floats.
@@ -83,12 +87,13 @@ radio_shell::RadioSystemSeams systemSeams(const RadioHost& host,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 8238-675F-2F64-708F
+// uses-cert: stamp GOLD 74D7-D57A-F8D8-83CB
 struct RadioRuntime {
     /// Builds the radio over the pins of the gate and the host.
-    // uses-cert: stamp GOLD 2FB9-D2D8-0915-A601
+    // uses-cert: stamp GOLD A673-BA0C-17A6-27DC
     RadioRuntime(AnalogDomain& analog, const RadioHost& host)
-        : stack(boardSeams(analog, hardware), systemSeams(host, hardware))
+        : hardware(host.nvs),
+          stack(boardSeams(analog, hardware), systemSeams(host, hardware))
     {
     }
 
