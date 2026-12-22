@@ -1,0 +1,54 @@
+// uses-cert: stamp-file GOLD E820-A3E0-8BBB-E6FB
+/// @file
+/// Memory, selector and restore wired as main/ wires them, over fake ports.
+#pragma once
+
+#include "compose/analog_cycle_view.hpp"
+#include "compose/chosen_volume_view.hpp"
+#include "compose/selector_resume.hpp"
+#include "services/fake_key_value_store.hpp"
+#include "services/fake_resume_board.hpp"
+#include "services/source_selector_fakes.hpp"
+#include "svc/playback_resume.hpp"
+#include "svc/source_selector.hpp"
+#include "svc_shell/locked_playback_memory.hpp"
+
+namespace compose_test {
+
+/// The memory with the two views the selection needs of it and the supply.
+// uses-cert: stamp GOLD 4E03-8AEB-D1EE-4DD4
+struct RememberedRig {
+    /// The NVS of the services.
+    station_test::FakeKeyValueStore kv;
+    /// What was playing.
+    svc_shell::LockedPlaybackMemory memory{kv};
+    /// The ports of the selection and their log.
+    svc_test::FakeBoard board;
+    /// The two views the composition adds.
+    compose::ChosenVolumeView chosen{memory};
+    /// The supply as the restore reads it.
+    compose::AnalogCycleView cycle{board.analog_};
+};
+
+/// The restore over the real selector; the analog supply starts off.
+// uses-cert: stamp GOLD 31F1-576A-F1CC-E893
+struct ListeningRig : RememberedRig {
+    /// Switches the supply off before anything reads it.
+    // uses-cert: stamp GOLD 24B6-2044-C0C6-8B90
+    ListeningRig() { board.analog_.on = false; }
+
+    /// Tuner of the restore; its log has the stations.
+    svc_test::FakeResumeBoard tuner;
+    /// The real selection.
+    svc::SourceSelector selector{{board.route_, board.mute_, board.analog_,
+                                  board.wait_, board.volume_, chosen,
+                                  board.profile_},
+                                 svc::AudioSource::Fm};
+    /// The selection as the restore asks for it.
+    compose::SelectorResume source{selector, memory};
+    /// The real restore.
+    svc::PlaybackResume resume{
+        {memory, board.volume_, source, tuner, cycle}};
+};
+
+}  // namespace compose_test

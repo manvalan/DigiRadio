@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3FBD-AF71-1F0C-18C6
+// uses-cert: stamp-file GOLD 6FFD-F7CE-F929-F457
 /// @file
 /// Helpers that find the safe image on the flash and boot into a slot.
 #pragma once
@@ -16,12 +16,12 @@ namespace boot {
 /// Index of the slot that holds the safe image and is not running, or no
 /// value when there is none. A slot that cannot be read is an error, never
 /// taken for an empty flash.
-[[nodiscard]] std::expected<std::optional<std::uint8_t>, BootError>
+[[nodiscard]] std::expected<std::optional<core::SlotIndex>, BootError>
 findRestorableSafeSlot(ISlotTable& slots);
 
 /// Selects the slot for the next boot and restarts the board. The restart is
 /// asked only once the selection has succeeded.
-[[nodiscard]] std::expected<void, BootError> bootIntoSlot(IBootControl& control,
-                                                          std::uint8_t index);
+[[nodiscard]] std::expected<void, BootError> bootIntoSlot(
+    IBootControl& control, core::SlotIndex index);
 
 }  // namespace boot

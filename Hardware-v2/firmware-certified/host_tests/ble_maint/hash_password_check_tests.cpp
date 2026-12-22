@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 06DB-D6EE-9EEF-28E2
+// uses-cert: stamp-file GOLD 85D5-C3C0-BB49-EA7D
 /// @file
 /// Host tests of the current-password check: the hash of the given password,
 /// with the salt of the record, must equal the stored hash, compared in
@@ -21,6 +21,7 @@
 #include "ble_maint/hash_password_check.hpp"
 #include "ble_maint/maintenance_password.hpp"
 #include "ble_maint/password_hasher.hpp"
+#include "iteration_test_constants.hpp"
 #include "password_test_constants.hpp"
 
 namespace {
@@ -42,17 +43,25 @@ constexpr char kOtherText[] = "fake-other-password!";
 
 using ble_maint_test::kHashSaltFill;
 
-/// A record whose hash is the one the fake gives for the stored password.
-// uses-cert: stamp GOLD CAAE-A9D2-1473-01D7
-PasswordRecord recordOfStoredPassword()
+/// A record whose hash is the one the fake gives for the stored password
+/// after that many iterations.
+// uses-cert: stamp GOLD BC9B-D796-79A8-6B8F
+PasswordRecord recordHashedWith(ble_maint::Pbkdf2Iterations iterations)
 {
-    PasswordHash hash{};
+    PasswordHash hash{{}, {}, iterations};
     hash.salt.fill(kHashSaltFill);
     const auto password = MaintenancePassword::create(kStoredText).value();
-    hash.hash = FakeHasher::mixed(password, hash.salt);
+    hash.hash = FakeHasher::mixed(password, hash.salt, iterations);
     const std::array<std::uint8_t, ble_maint::kSrpSaltBytes> srpSalt{};
     const std::vector<std::uint8_t> verifier(ble_maint::kSrpSaltBytes, 1);
     return PasswordRecord::make(srpSalt, verifier, hash).value();
+}
+
+/// The record of the stored password with the default iterations.
+// uses-cert: stamp GOLD 4014-1115-D0E1-6CFB
+PasswordRecord recordOfStoredPassword()
+{
+    return recordHashedWith(ble_maint::kDefaultPbkdf2Iterations);
 }
 
 }  // namespace
@@ -106,6 +115,34 @@ TEST(HashPasswordCheck, AHasherThatFailsRefusesTheMatch)
     EXPECT_EQ(check.matches(password, recordOfStoredPassword()),
               PasswordMatch::Mismatch);
     EXPECT_EQ(log.calls, 1U);
+}
+
+// uses-cert: stamp GOLD 32D6-B295-D077-E84E
+TEST(HashPasswordCheck, ThePasswordOfALegacyRecordStillMatches)
+{
+    HasherLog log;
+    const FakeHasher hasher(log);
+    const HashPasswordCheck check(hasher);
+    const auto password =
+        MaintenancePassword::create(ble_maint_test::kLegacyPassword).value();
+    const auto record =
+        PasswordRecord::parse(ble_maint_test::kLegacyRecord);
+    ASSERT_TRUE(record.has_value());
+
+    EXPECT_EQ(check.matches(password, *record), PasswordMatch::Match);
+}
+
+// uses-cert: stamp GOLD F1AF-3579-30A8-6E11
+TEST(HashPasswordCheck, TheHasherGetsTheIterationsOfTheRecord)
+{
+    HasherLog log;
+    const FakeHasher hasher(log);
+    const HashPasswordCheck check(hasher);
+    const auto password = MaintenancePassword::create(kStoredText).value();
+    const auto record = recordHashedWith(ble_maint_test::otherIterations());
+
+    EXPECT_EQ(check.matches(password, record), PasswordMatch::Match);
+    EXPECT_EQ(log.lastIterations, record.hash().iterations);
 }
 
 // uses-cert: stamp GOLD 533F-1448-275C-1CC9

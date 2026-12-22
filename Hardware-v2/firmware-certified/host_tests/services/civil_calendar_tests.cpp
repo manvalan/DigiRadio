@@ -1,30 +1,31 @@
-// uses-cert: stamp-file GOLD E913-DE2B-0DA3-3B28
+// uses-cert: stamp-file GOLD B7E1-80B1-EB00-38DC
 /// @file
-/// Tests of the civil calendar arithmetic.
+/// Tests of the calendar arithmetic the time of Rome relies on.
 #include <gtest/gtest.h>
 
+#include <chrono>
+
 #include "clock_test_constants.hpp"
-#include "svc/civil_calendar.hpp"
 
 namespace {
 
 using namespace svc_test;
+using std::chrono::days;
+using std::chrono::sys_days;
+using std::chrono::year_month_day;
 
-// uses-cert: stamp GOLD 91C2-A36F-0968-3DB8
+// uses-cert: stamp GOLD FB76-DD70-EC25-792A
 TEST(CivilCalendar, CountsTheDaysFromTheEpoch)
 {
-    EXPECT_EQ(svc::daysFromCivil({kEpochYear, 1, 1}), 0);
-    EXPECT_EQ(svc::daysFromCivil({kLeapYear, kLeapMonth, kLeapDay}),
-              kLeapDayDays);
+    EXPECT_EQ(sys_days(kEpochDate).time_since_epoch(), days{0});
+    EXPECT_EQ(sys_days(kLeapDate).time_since_epoch(), days{kLeapDayDays});
 }
 
-// uses-cert: stamp GOLD 4D78-2677-38E7-C2C4
+// uses-cert: stamp GOLD 4EF6-B144-35A8-E008
 TEST(CivilCalendar, FindsTheDateOfADayCount)
 {
-    const svc::CivilDate leap = svc::civilFromDays(kLeapDayDays);
-    EXPECT_EQ(leap, (svc::CivilDate{kLeapYear, kLeapMonth, kLeapDay}));
-    EXPECT_EQ(svc::civilFromDays(-1),
-              (svc::CivilDate{kEpochYear - 1, kDecember, kLastOfDecember}));
+    EXPECT_EQ(year_month_day(sys_days(days{kLeapDayDays})), kLeapDate);
+    EXPECT_EQ(year_month_day(sys_days(days{-1})), kDayBeforeTheEpoch);
 }
 
 }  // namespace

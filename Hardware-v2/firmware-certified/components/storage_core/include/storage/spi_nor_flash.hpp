@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4504-E4F1-DC11-50F0
+// uses-cert: stamp-file GOLD D532-F9AF-C2FB-87F3
 /// @file
 /// Driver of one SPI NOR flash that is used only after its JEDEC ID has
 /// been read and accepted.
@@ -26,13 +26,28 @@ struct FlashIdentity {
     std::optional<JedecId> readId;
 };
 
+/// What the flash must hold after a program or erase: repeats copies of
+/// pattern, one after the other, from address on.
+// uses-cert: stamp GOLD B879-ED09-6959-5DB4
+struct ExpectedContent {
+    /// First byte written.
+    std::uint32_t address;
+    /// At most a page.
+    std::span<const std::uint8_t> pattern;
+    /// Copies of the pattern.
+    std::size_t repeats;
+};
+
 /// SPI NOR flash on a full duplex SPI device: the reply byte at a position
 /// is clocked in while the command byte at that position is clocked out.
 /// Read, program and erase fail with BadArgument, without any SPI traffic,
 /// until identify has accepted the part, and for addresses beyond its
-/// size. A program or erase that fails on the bus or times out leaves the
-/// device unidentified, because the flash may still be busy.
-// uses-cert: stamp GOLD E47C-97BD-2EC2-ADDF
+/// size. A program or erase is answered OK only after its content has been
+/// read back. One that fails on the bus, times out or reads back wrong
+/// leaves the device unidentified, because the flash may still be busy or
+/// is not to be trusted. A flash that does not enable writing fails with
+/// WriteProtected, gets no command and stays identified.
+// uses-cert: stamp GOLD 8C1B-4726-19E0-641A
 class SpiNorFlash {
 public:
     /// What the driver works with. All must outlive the driver.
@@ -73,14 +88,19 @@ public:
     [[nodiscard]] platform::PlatformResult<std::size_t> read(
         std::uint32_t address, std::span<std::uint8_t> out);
 
-    /// Programs data, which can only turn bits from 1 to 0, and waits for
-    /// the end. Empty data or data that crosses a page boundary fail with
-    /// BadArgument.
+    /// Programs data, waits for the end and reads it back. Programming only
+    /// turns bits from 1 to 0, so data that needs a 0 turned into 1 reads
+    /// back different and fails with Driver. Empty data or data that
+    /// crosses a page boundary fail with BadArgument. A page write takes up
+    /// to about 10 ms with HZ 100, because the wait yields one tick; that
+    /// is accepted, as writes are rare and never in the audio path.
     [[nodiscard]] platform::PlatformStatus programPage(
         std::uint32_t address, std::span<const std::uint8_t> data);
 
-    /// Erases the sector that starts at address and waits for the end. An
-    /// address that is not sector aligned fails with BadArgument.
+    /// Erases the sector that starts at address, waits for the end and reads
+    /// it back a page at a time. A byte that is not erased fails with
+    /// Driver. An address that is not sector aligned fails with
+    /// BadArgument.
     [[nodiscard]] platform::PlatformStatus eraseSector(
         std::uint32_t address);
 
@@ -96,9 +116,11 @@ private:
     [[nodiscard]] platform::PlatformStatus readChunk(
         std::uint32_t address, std::span<std::uint8_t> out);
 
-    /// Write enable, then the command, then the wait for the end.
+    /// Write enable, checked in the status register, then the command, the
+    /// wait for the end and the read-back.
     [[nodiscard]] platform::PlatformStatus runWrite(
-        std::span<const std::uint8_t> command, std::uint32_t timeoutMs);
+        std::span<const std::uint8_t> command, std::uint32_t timeoutMs,
+        const ExpectedContent& expected);
 
     /// Polls the status register, yielding between polls, until the flash
     /// is idle. Fails with Timeout once timeoutMs have passed.
