@@ -5,5 +5,7 @@ idf_component_register(
         "src/ap_ssid.cpp"
         "src/ap_passphrase.cpp"
         "src/access_point_policy.cpp"
+        "src/ap_state_cell.cpp"
+        "src/board_ap_config.cpp"
     INCLUDE_DIRS "include"
     REQUIRES core boot_core)

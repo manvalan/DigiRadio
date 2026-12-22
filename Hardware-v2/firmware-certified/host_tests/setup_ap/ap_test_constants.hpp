@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5E7C-2AA3-16F7-581A
+// uses-cert: stamp-file GOLD 0D8D-5712-76D4-4110
 /// @file
 /// Values of the tests of the access point.
 #pragma once
@@ -74,5 +74,8 @@ constexpr core::Delay<core::ms> kJustBeforeRetry{29999};
 
 /// The retry is due.
 constexpr core::Delay<core::ms> kRetryDue{30000};
+
+/// Publications of the concurrent test.
+constexpr int kTurns = 10000;
 
 }  // namespace setup_ap_test

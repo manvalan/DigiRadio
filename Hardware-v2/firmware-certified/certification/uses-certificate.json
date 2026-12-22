@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 2566
+      "gold": 2575
     },
     "class": {
-      "gold": 2811
+      "gold": 2820
     },
     "function": {
-      "gold": 10501
+      "gold": 10514
     }
   },
   "failures": {},
@@ -234482,6 +234482,84 @@
     },
     {
       "kind": "module",
+      "name": "components/setup_ap/include/setup_ap/ap_config.hpp",
+      "path": "components/setup_ap/include/setup_ap/ap_config.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        35
+      ],
+      "sha256": "709d83c98efe24d2fbdfb1c034277d3b3cb17798a5eb58f171ddd098d06e1f28",
+      "metrics": {
+        "length_lines": 32,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "9A7C-9854-5F38-6CF2",
+      "children": [
+        {
+          "kind": "class",
+          "name": "setup_ap::ApConfig",
+          "path": "components/setup_ap/include/setup_ap/ap_config.hpp",
+          "language": "cpp",
+          "lines": [
+            16,
+            21
+          ],
+          "sha256": "d9b9f6cc05587ae3dbb1272f1e30c6233b3cf8ec8eecf8442b139869f061ec7c",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "55CA-2AFD-C3F9-CC04",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "setup_ap::IApConfigSource",
+          "path": "components/setup_ap/include/setup_ap/ap_config.hpp",
+          "language": "cpp",
+          "lines": [
+            25,
+            33
+          ],
+          "sha256": "827e2068a839ddb7aaf485590131f70575edcabfa8782323de41c40b4231c002",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 2,
+            "length_lines": 9,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "549B-3EB9-82D7-1066",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/setup_ap/include/setup_ap/ap_passphrase.hpp",
       "path": "components/setup_ap/include/setup_ap/ap_passphrase.hpp",
       "language": "cpp",
@@ -234611,6 +234689,162 @@
     },
     {
       "kind": "module",
+      "name": "components/setup_ap/include/setup_ap/ap_state_cell.hpp",
+      "path": "components/setup_ap/include/setup_ap/ap_state_cell.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        35
+      ],
+      "sha256": "00586c0894caea561818153b34b9d76d10656114043f23ca0c96e4c64ee07065",
+      "metrics": {
+        "length_lines": 33,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "540F-0108-D477-DAF4",
+      "children": [
+        {
+          "kind": "class",
+          "name": "setup_ap::ApStateCell",
+          "path": "components/setup_ap/include/setup_ap/ap_state_cell.hpp",
+          "language": "cpp",
+          "lines": [
+            16,
+            33
+          ],
+          "sha256": "15bc43789ce8c8d9c549afd4be8920525f36b42ba25b0f8f2b25becdcdadd9e8",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 4,
+            "length_lines": 18,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 3
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "46D2-88B9-0EB0-D410",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/setup_ap/include/setup_ap/board_ap_config.hpp",
+      "path": "components/setup_ap/include/setup_ap/board_ap_config.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        33
+      ],
+      "sha256": "f58b185ee46ea822bc3c09a7f08ca1e032e76b5c3be8c501be144d1bb9fcdbea",
+      "metrics": {
+        "length_lines": 31,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "637F-A4B7-70B6-DCEE",
+      "children": [
+        {
+          "kind": "class",
+          "name": "setup_ap::BoardApConfig",
+          "path": "components/setup_ap/include/setup_ap/board_ap_config.hpp",
+          "language": "cpp",
+          "lines": [
+            18,
+            31
+          ],
+          "sha256": "11cd0849a172a94b5b0abb73ee6f24195fb6c11c7d6e87fcbfef9db535d45107",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 2,
+            "length_lines": 14,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 4
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2710-A7BF-1DBE-B857",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/setup_ap/include/setup_ap/board_ap_secret.hpp",
+      "path": "components/setup_ap/include/setup_ap/board_ap_secret.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        24
+      ],
+      "sha256": "ffc2615d2cb7f998da8b97c199dbdff80ea348ca00087367b94961dc5461c5b3",
+      "metrics": {
+        "length_lines": 22,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "F407-EE6E-56C0-058A",
+      "children": [
+        {
+          "kind": "class",
+          "name": "setup_ap::IBoardApSecret",
+          "path": "components/setup_ap/include/setup_ap/board_ap_secret.hpp",
+          "language": "cpp",
+          "lines": [
+            14,
+            22
+          ],
+          "sha256": "6b3a06dc2944d50c23f3e41d14e7e8f51962fe54a37d43591bfdf1938e8699d4",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 2,
+            "length_lines": 9,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6292-6CC2-1931-7F49",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/setup_ap/include/setup_ap/setup_ap_constants.hpp",
       "path": "components/setup_ap/include/setup_ap/setup_ap_constants.hpp",
       "language": "cpp",
@@ -234641,7 +234875,7 @@
       "language": "cpp",
       "lines": [
         2,
-        83
+        88
       ],
       "sha256": "774efac5d9bb1569501c1952f05c60ec9d6350ca5494d6010d67963dab937ec1",
       "metrics": {
@@ -234665,7 +234899,7 @@
           "language": "cpp",
           "lines": [
             10,
-            81
+            86
           ],
           "sha256": "6ed2675e0e95ae3fa000b932e1d222f707566adabdbbf8d17b43bb19cb9c8dd2",
           "metrics": {
@@ -234753,8 +234987,8 @@
               "path": "components/setup_ap/src/access_point_policy.cpp",
               "language": "cpp",
               "lines": [
-                33,
-                36
+                34,
+                37
               ],
               "sha256": "0b9237d8d42a9cabac830406c49397208b9f3f165dc8838621a35ea0d30c9533",
               "metrics": {
@@ -234788,8 +235022,8 @@
               "path": "components/setup_ap/src/access_point_policy.cpp",
               "language": "cpp",
               "lines": [
-                38,
-                48
+                40,
+                50
               ],
               "sha256": "9167c0a0dba0646a05fcc6db5ce0e57ea030706bc47e383cc36971814d5ab2d8",
               "metrics": {
@@ -234823,8 +235057,8 @@
               "path": "components/setup_ap/src/access_point_policy.cpp",
               "language": "cpp",
               "lines": [
-                50,
-                62
+                53,
+                65
               ],
               "sha256": "05d2a4cbef6ce7a0ae67ac4a0e38e4e3faa3fb6b7940a22903898312624a8f73",
               "metrics": {
@@ -234858,8 +235092,8 @@
               "path": "components/setup_ap/src/access_point_policy.cpp",
               "language": "cpp",
               "lines": [
-                64,
-                71
+                68,
+                75
               ],
               "sha256": "0ebf646bc469e99bb34849aff1a7af80edf12d8b3e3ec5a1637e3e4342a67952",
               "metrics": {
@@ -234893,8 +235127,8 @@
               "path": "components/setup_ap/src/access_point_policy.cpp",
               "language": "cpp",
               "lines": [
-                73,
-                81
+                78,
+                86
               ],
               "sha256": "226fb77cc1b034fcc8628cfab5cfd09076d179be82ddca9163d9b69b1a0aa2dc",
               "metrics": {
@@ -235224,6 +235458,275 @@
               "level": "gold",
               "certified": true,
               "stamp": "51B7-7699-F2EB-50F2",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/setup_ap/src/ap_state_cell.cpp",
+      "path": "components/setup_ap/src/ap_state_cell.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        28
+      ],
+      "sha256": "b34f94a42273ade5582eabbb4c9ba6b13b04ba80b349d4e7257015dc72c152b5",
+      "metrics": {
+        "length_lines": 24,
+        "max_line_width": 64,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "396A-1CE1-F246-F2F6",
+      "children": [
+        {
+          "kind": "class",
+          "name": "setup_ap::ApStateCell",
+          "path": "components/setup_ap/src/ap_state_cell.cpp",
+          "language": "cpp",
+          "lines": [
+            10,
+            26
+          ],
+          "sha256": "f1716a93abc5cf9c988f0a600d0d49fd0e84d66f6becb508c0ba1de71a4dcd6d",
+          "metrics": {
+            "length_lines": 15
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "95E8-D025-1463-FD8C",
+          "children": [
+            {
+              "kind": "function",
+              "name": "setup_ap::ApStateCell::publish",
+              "path": "components/setup_ap/src/ap_state_cell.cpp",
+              "language": "cpp",
+              "lines": [
+                10,
+                14
+              ],
+              "sha256": "9391a84e8942596aa72cce91d6955c066ec21c2aae6ceb70c3ad0c7c7f6d6a9b",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 5,
+                "max_line_width": 64,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "4F11-17F4-9C53-5127",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "setup_ap::ApStateCell::state",
+              "path": "components/setup_ap/src/ap_state_cell.cpp",
+              "language": "cpp",
+              "lines": [
+                17,
+                20
+              ],
+              "sha256": "1dd0dd28191be892d29240f54b743f54aadd851d879f21d4a90124c488c1ff3b",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 43,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "800B-4DF4-1EA4-E2D2",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "setup_ap::ApStateCell::fault",
+              "path": "components/setup_ap/src/ap_state_cell.cpp",
+              "language": "cpp",
+              "lines": [
+                23,
+                26
+              ],
+              "sha256": "6a3a9b294465cfd19691cca21174444e98508e60962ffda34ee72b6f770ca526",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 43,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "0783-964B-E14B-ACE4",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/setup_ap/src/board_ap_config.cpp",
+      "path": "components/setup_ap/src/board_ap_config.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        32
+      ],
+      "sha256": "aa887ccc6cae0532a714fb22860eb95b70fdeb849791dfad58c42a9331f9b8a3",
+      "metrics": {
+        "length_lines": 29,
+        "max_line_width": 68,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "74CE-390A-ED7F-542C",
+      "children": [
+        {
+          "kind": "class",
+          "name": "setup_ap::BoardApConfig",
+          "path": "components/setup_ap/src/board_ap_config.cpp",
+          "language": "cpp",
+          "lines": [
+            12,
+            30
+          ],
+          "sha256": "fa60d2ca4a9c3f1e3b8f4af7657e92042f2e43a0bc99429b21c31d9abc8c41e2",
+          "metrics": {
+            "length_lines": 18
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F7D8-BC9C-8C56-0683",
+          "children": [
+            {
+              "kind": "function",
+              "name": "setup_ap::BoardApConfig::BoardApConfig",
+              "path": "components/setup_ap/src/board_ap_config.cpp",
+              "language": "cpp",
+              "lines": [
+                12,
+                16
+              ],
+              "sha256": "c8698dfe5f947b7e3540585a954225ac667bb6b7c44f481f8dd83230ae534d8d",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 5,
+                "max_line_width": 66,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "652D-FCF8-75A9-C123",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "setup_ap::BoardApConfig::config",
+              "path": "components/setup_ap/src/board_ap_config.cpp",
+              "language": "cpp",
+              "lines": [
+                19,
+                30
+              ],
+              "sha256": "b4b3a6b437407327e65310721c6ff00661cbf32cf1021ce4331234db0883c3ab",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 0,
+                "length_lines": 12,
+                "max_line_width": 68,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "3072-9313-6A1B-E5A9",
               "children": []
             }
           ]
@@ -493359,16 +493862,182 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/setup_ap/ap_state_cell_tests.cpp",
+      "path": "host_tests/setup_ap/ap_state_cell_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        58
+      ],
+      "sha256": "5d3899bab89b4ddc40d12a09e14081e187c2f80ddd8879bf273672339e273c32",
+      "metrics": {
+        "length_lines": 53,
+        "max_line_width": 62,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "2F62-9B6D-F00A-A01D",
+      "children": [
+        {
+          "kind": "function",
+          "name": "publishInTurns",
+          "path": "host_tests/setup_ap/ap_state_cell_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            20,
+            26
+          ],
+          "sha256": "9fe5fadc44ed828864ac6d2ee391dc633f33bade6f849e85495a33958614cdc1",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 7,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "65EE-A789-A625-82C7",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ApStateCellTest,StartsClosedWithoutAFault)",
+          "path": "host_tests/setup_ap/ap_state_cell_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            29,
+            34
+          ],
+          "sha256": "da3f91555a30fadeaf9da828e485cf3a7b0b6b90266642106c253e5fc3e738ca",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 48,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E487-F87A-AC85-21D4",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ApStateCellTest,GivesWhatWasPublishedLast)",
+          "path": "host_tests/setup_ap/ap_state_cell_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            37,
+            43
+          ],
+          "sha256": "8117232ddcb22c159073e35d2e8adf613f6552ffee74bd38c106c402b7b400a8",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 53,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F2D6-EEAD-058A-4861",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ApStateCellTest,IsReadWhileAnotherTaskPublishes)",
+          "path": "host_tests/setup_ap/ap_state_cell_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            46,
+            56
+          ],
+          "sha256": "f510cf2282eb5418289d6bb52a38e82fe052112ec486815ca404d73104a32fde",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9A81-923B-00CB-C5CE",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/setup_ap/ap_test_constants.hpp",
       "path": "host_tests/setup_ap/ap_test_constants.hpp",
       "language": "cpp",
       "lines": [
         2,
-        78
+        81
       ],
-      "sha256": "fc14b1ce01847ad21189cacce0be519f98796925d8712ec7d96ed09cecbc2a7e",
+      "sha256": "15810bc2f26e29910eb4750168269df5af997f8c00f7a90a6ebfbf9d99ae7f9a",
       "metrics": {
-        "length_lines": 77,
+        "length_lines": 80,
         "max_line_width": 74,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -493379,7 +494048,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "5E7C-2AA3-16F7-581A",
+      "stamp": "0D8D-5712-76D4-4110",
       "children": []
     },
     {
@@ -493650,6 +494319,251 @@
           "certified": true,
           "stamp": "6122-183D-1B95-60FC",
           "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/setup_ap/board_ap_config_tests.cpp",
+      "path": "host_tests/setup_ap/board_ap_config_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        54
+      ],
+      "sha256": "cbf2e5082063b6e03924690ba8dae32f474c1bfdfe5295fe028c8e7cf9545cad",
+      "metrics": {
+        "length_lines": 49,
+        "max_line_width": 71,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "1875-2464-1E88-4E66",
+      "children": [
+        {
+          "kind": "class",
+          "name": "ConfigRig",
+          "path": "host_tests/setup_ap/board_ap_config_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            19,
+            22
+          ],
+          "sha256": "f72de23a76ce341c55a2b944c8f7d7077abd7d9ae498cace370d95b9c8b874ba",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 4,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D013-788C-0A27-5E48",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BoardApConfigTest,GivesTheNameAndThePassphraseOfTheBoard)",
+          "path": "host_tests/setup_ap/board_ap_config_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            25,
+            33
+          ],
+          "sha256": "3900c2a35471b8a73cfc14f3cafe438f32503cdabf97a91ce5888279c88d52d3",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F65D-EB33-40EA-C7C3",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BoardApConfigTest,HasNoConfigurationWithoutARecord)",
+          "path": "host_tests/setup_ap/board_ap_config_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            36,
+            42
+          ],
+          "sha256": "2ee0be2b1f7ad8802052e7f3d881c629a1efcb071df12b04c4d0621297121e91",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 57,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A4EE-A2B7-27BF-F58E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BoardApConfigTest,HasNoConfigurationWithAShortPassphrase)",
+          "path": "host_tests/setup_ap/board_ap_config_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            45,
+            52
+          ],
+          "sha256": "a3ff4d42310fe4d1700602eca5dd4ed6d03e8129f2fe3f4f4ab74b7f3f1f0bf2",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F7FD-FAD0-36F8-6095",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/setup_ap/fake_board_ap_secret.hpp",
+      "path": "host_tests/setup_ap/fake_board_ap_secret.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        35
+      ],
+      "sha256": "0ca75548ea7d369729814d4dbd7d8b109b9257210e79f95aa954cffaf292abef",
+      "metrics": {
+        "length_lines": 32,
+        "max_line_width": 65,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "70FB-DB7A-FAE7-4B20",
+      "children": [
+        {
+          "kind": "class",
+          "name": "setup_ap_test::FakeBoardApSecret",
+          "path": "host_tests/setup_ap/fake_board_ap_secret.hpp",
+          "language": "cpp",
+          "lines": [
+            15,
+            33
+          ],
+          "sha256": "4eac3698fe04d51343f31ca8dda78d345dd976fc8b1fa868a06878bcd3dab3f8",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 1,
+            "length_lines": 18,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 3
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7267-AD54-BABE-409F",
+          "children": [
+            {
+              "kind": "function",
+              "name": "setup_ap_test::FakeBoardApSecret::secret",
+              "path": "host_tests/setup_ap/fake_board_ap_secret.hpp",
+              "language": "cpp",
+              "lines": [
+                22,
+                32
+              ],
+              "sha256": "0a09dd124ee167d89c2f5490ca680f06ff96076c9943046b5163608c5cc50657",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 0,
+                "length_lines": 11,
+                "max_line_width": 61,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "3A7C-BBF7-A1F9-6859",
+              "children": []
+            }
+          ]
         }
       ]
     },
@@ -507996,5 +508910,5 @@
       ]
     }
   ],
-  "certificate_id": "9301-DE90-3446-8DAB"
+  "certificate_id": "1359-5CEA-45DA-3C85"
 }
