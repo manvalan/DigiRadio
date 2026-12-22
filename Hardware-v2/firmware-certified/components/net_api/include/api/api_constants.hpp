@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4377-CB74-39E7-E65E
+// uses-cert: stamp-file GOLD D62C-C976-879F-8084
 /// @file
 /// Limits and tokens of the JSON exchanged with the app.
 #pragma once
@@ -7,6 +7,7 @@
 #include "radio/follow_constants.hpp"
 
 #include <cstddef>
+#include <string_view>
 #include <cstdint>
 
 namespace api {
@@ -180,5 +181,8 @@ constexpr std::size_t kMaxDiagTasks = 16;
 
 /// Time a seek may take: the app gives up at 15 s.
 constexpr core::Delay<core::ms> kSeekDeadline{14000};
+
+/// Text the caller sends to confirm the format of the filesystem.
+constexpr std::string_view kFsFormatConfirmation = "erase-filesystem";
 
 }  // namespace api

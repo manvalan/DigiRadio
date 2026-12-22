@@ -47,7 +47,7 @@ struct ExpectedContent {
 /// leaves the device unidentified, because the flash may still be busy or
 /// is not to be trusted. A flash that does not enable writing fails with
 /// WriteProtected, gets no command and stays identified.
-// uses-cert: stamp GOLD 4D1C-3FAF-4A40-E6C3
+// uses-cert: stamp GOLD D802-E761-7ECE-C072
 class SpiNorFlash {
 public:
     /// What the driver works with. All must outlive the driver.

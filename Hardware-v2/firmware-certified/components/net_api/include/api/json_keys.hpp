@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 592D-7A69-3951-7C68
+// uses-cert: stamp-file GOLD A067-9386-D175-2C5C
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -140,6 +140,9 @@ constexpr std::string_view kReset = "reset";
 /// Values of "status" of the analog domain routes.
 constexpr std::string_view kOn = "on";
 constexpr std::string_view kOff = "off";
+
+/// A request that a later step serves.
+constexpr std::string_view kAccepted = "accepted";
 
 /// Values of "band".
 constexpr std::string_view kBandFm = "fm";

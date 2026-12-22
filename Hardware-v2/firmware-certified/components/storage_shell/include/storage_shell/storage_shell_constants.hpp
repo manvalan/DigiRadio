@@ -1,9 +1,11 @@
-// uses-cert: stamp-file GOLD 9E8E-84EA-5BBF-1B7E
+// uses-cert: stamp-file GOLD EFC1-8CFD-A220-2149
 /// @file
 /// Unit conversions of the storage adapters.
 #pragma once
 
 #include <cstdint>
+
+#include "core/quantity.hpp"
 
 namespace storage_shell {
 
@@ -12,5 +14,18 @@ inline constexpr std::uint64_t kMillisPerSecond = 1000;
 
 /// Microseconds in one millisecond.
 inline constexpr std::int64_t kMicrosPerMilli = 1000;
+
+/// Where the volume is mounted.
+inline constexpr char kMountPath[] = "/storage";
+/// Directory of the slides, the only files of the volume.
+inline constexpr char kSlidesPath[] = "/storage/slides";
+/// Permissions of the directory; the filesystem keeps none.
+inline constexpr unsigned kDirectoryMode = 0775;
+
+/// Flash erased between two yields of a format: one 64 KiB block, the
+/// largest block erase of the SPI NOR parts.
+inline constexpr core::Size<core::bytes> kFormatEraseBytes{65536};
+/// Pause after each erased block: one tick at HZ 100.
+inline constexpr std::uint32_t kFormatYieldMs = 10;
 
 }  // namespace storage_shell
