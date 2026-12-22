@@ -1,0 +1,7 @@
+# Store filler: on top of sdkconfig.defaults. See README.md, "Store filler".
+CONFIG_DIGIRADIO_STORE_FILLER=y
+CONFIG_SI4684_EMBEDDED_IMAGES=y
+# The radio calibration stays in RAM: the filler writes no NVS key.
+CONFIG_ESP_PHY_CALIBRATION_AND_DATA_STORAGE=n
+# Let the other tasks, idle included, run during the 1 MB erase.
+CONFIG_SPI_FLASH_YIELD_DURING_ERASE=y

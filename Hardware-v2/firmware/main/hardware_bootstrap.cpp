@@ -64,6 +64,10 @@
 #include <span>
 #include <vector>
 
+#if CONFIG_DIGIRADIO_STORE_FILLER
+#error "hardware_bootstrap.cpp (U7/U14 writes) must not be part of the store filler image"
+#endif
+
 namespace hardware {
 
 namespace {

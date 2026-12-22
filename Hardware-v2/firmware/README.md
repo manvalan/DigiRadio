@@ -104,6 +104,67 @@ Over the air with the FeasyBlue app, as [Feasycom documents](https://document.fe
 4. Only then connect the battery: the charge current is already at the firmware's value from the first lines of the boot.
 5. Listen; tune the DSP with SigmaStudio+ over port 8086 and the settings of `/api/dsp/features`.
 
+## Store filler
+
+A one-shot image that writes the Si4684 ROM patch, DAB and FM images into the ESP32's own flash at `0x860000` (2 MB, outside the partition table), in the format the certified firmware reads, and does nothing else. It builds only `main/store_filler*.cpp`: no chip is started, U7, U14 and U3 are not touched, ENABLE_ANALOG stays low, no NVS key or otadata record is written and the image is never confirmed. Charging is switched off in the BQ25896 while it runs.
+
+**The `.bin` contains the proprietary images: never commit or publish it.**
+
+### 1. Build on the Mac
+
+With the three images in `../../Software/Firmware/Si4684-Firmware`, check first that the certified reader accepts them (needs a C++23 compiler; `CXX=g++-14` to choose one):
+
+```bash
+tools/store_check/check.sh
+```
+
+Note the three sizes and CRC32 it prints. Then build in a folder and with an `sdkconfig` of its own, so the normal build is left alone:
+
+```bash
+idf.py -B build-filler -D SDKCONFIG=build-filler/sdkconfig -D 'SDKCONFIG_DEFAULTS=sdkconfig.defaults;sdkconfig.defaults.filler' --preview set-target esp32s31
+```
+
+```bash
+idf.py -B build-filler -D SDKCONFIG=build-filler/sdkconfig -D 'SDKCONFIG_DEFAULTS=sdkconfig.defaults;sdkconfig.defaults.filler' --preview build
+```
+
+The image is `build-filler/digiradio_v2.bin`.
+
+### 2. Emulate
+
+Run that exact file in esp-emu, with the board's partition table and the safe image in the other slot, before any board. Expected: the safe image accepts the OTA; `GET /api/store/state` goes to `"ready"`, `"written"`; the restart returns to the safe image, whose slot is unchanged.
+
+### 3. Install from the safe image
+
+1. The board runs the safe image (`GET /` shows it and its slot). Use a good USB supply.
+2. One upload; the safe image writes it to the *other* slot, replacing what was there, and reboots:
+
+```bash
+curl -m 180 -X POST --data-binary @build-filler/digiradio_v2.bin http://<IP>/api/system/ota
+```
+
+Never confirm it. It has no confirm and no OTA route.
+
+### 4. Read the state
+
+```bash
+curl http://<IP>/api/store/state
+```
+
+The filler joins the home network the safe image saved; otherwise join `DigiRadio-FILL-xxxx` (password `digiradio`) and use `192.168.4.1`. The fill starts when an address arrives, or after 30 s.
+
+| Field | Meaning |
+|---|---|
+| `state` | `waiting`, `writing`, `ready`, `failed` |
+| `result` | `written`, `already_present`, `bad_image_size` (empty or not a multiple of 4), `write_failed` |
+| `images` | size and CRC32 of each image as verified in flash; must equal what `check.sh` printed |
+| `pending_verify` | must be `true`: it is what makes the restart return to the safe image |
+| `restart_in_s` | time left before the automatic restart (10 minutes after the fill) |
+
+### 5. Back to the safe image
+
+Wait for the restart, or power cycle the board: the unconfirmed image is rolled back by the bootloader. Check that `GET /` is the safe image again. If the power fails mid-write the board also returns to the safe image and the store has no valid header: upload the filler again.
+
 ## To check at bring-up
 
 These were written from documents or by analogy, and only a board can confirm them.

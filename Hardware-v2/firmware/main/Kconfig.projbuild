@@ -9,6 +9,29 @@ config DIGIRADIO_SAFE_MODE
         only serves a setup access point, a Wi-Fi form and POST
         /api/system/ota. It never halts on a missing chip.
 
+config DIGIRADIO_STORE_FILLER
+    bool "One-shot image that only fills the Si4684 image store"
+    default n
+    depends on !DIGIRADIO_SAFE_MODE
+    select SI4684_EMBEDDED_IMAGES
+    help
+        Writes the embedded Si4684 ROM patch, DAB and FM images to the
+        ESP32 flash at 0x860000 (the store the certified firmware reads),
+        reports the outcome on GET /api/store/state and restarts. It builds
+        only store_filler*.cpp: no chip bring-up, no U7 or U14 writes, no
+        analog power, no OTA confirmation. Build it with
+        sdkconfig.defaults.filler and install it from the safe image; see
+        README.md, "Store filler".
+
+config DIGIRADIO_STORE_FILLER_RESTART_S
+    int "Seconds after the fill before restarting"
+    depends on DIGIRADIO_STORE_FILLER
+    range 60 3600
+    default 600
+    help
+        The image is never confirmed, so this restart makes the bootloader
+        roll back to the previous slot (the safe image).
+
 config DIGIRADIO_I2C_SDA_GPIO
     int "I2C SDA GPIO"
     default 51

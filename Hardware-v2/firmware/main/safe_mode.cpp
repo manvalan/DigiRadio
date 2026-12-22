@@ -23,6 +23,11 @@
 #include "board_pins.hpp"
 #include "board_v2.hpp"
 #include "power_monitor.hpp"
+#include "sdkconfig.h"
+
+#if CONFIG_DIGIRADIO_STORE_FILLER
+#error "safe_mode.cpp must not be part of the store filler image"
+#endif
 
 #include "driver/gpio.h"
 #include "driver/i2c_master.h"
