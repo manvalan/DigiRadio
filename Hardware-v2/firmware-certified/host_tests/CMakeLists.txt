@@ -3421,3 +3421,12 @@ target_compile_definitions(app_contract_tests PRIVATE
 target_link_libraries(app_contract_tests PRIVATE dsp_ports compose_lib
   svc_shell_lib boot_shell_fakes net_api GTest::gtest_main)
 add_test(NAME app_contract_tests COMMAND app_contract_tests)
+
+add_executable(kept_enhancements_tests
+  composition/kept_enhancements_tests.cpp
+  ../components/composition/src/kept_enhancements.cpp)
+target_include_directories(kept_enhancements_tests PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR} ../components/composition/include)
+target_link_libraries(kept_enhancements_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME kept_enhancements_tests COMMAND kept_enhancements_tests)

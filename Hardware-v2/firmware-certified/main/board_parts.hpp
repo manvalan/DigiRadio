@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F3F9-6C19-78E4-A524
+// uses-cert: stamp-file GOLD 1A10-0AB4-1833-975C
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -19,6 +19,8 @@
 #include "api/analog_endpoints.hpp"
 #include "api/command_gate.hpp"
 #include "api/diag_endpoint.hpp"
+#include "api/enhancement_endpoints.hpp"
+#include "composition/kept_enhancements.hpp"
 #include "composition/app_identity_cache.hpp"
 #include "diag_board/analog_gate_check.hpp"
 #include "composition/mdns_periodic.hpp"
@@ -256,8 +258,22 @@ struct PlayPorts {
     api::IAudioControl& audio;
 };
 
-/// What plays: the tuner routes and the audio profile.
-// uses-cert: stamp GOLD 90EC-A582-2D65-750F
+/// The two level routes of the enhancements, which change nothing yet.
+// uses-cert: stamp GOLD 0D01-FFC7-68DC-B245
+struct EnhanceRoutes {
+    /// Builds the routes over the command gate.
+    explicit EnhanceRoutes(const api::ICommandGate& gate) noexcept;
+
+    /// Takes the levels and keeps the sound.
+    composition::KeptEnhancements port;
+    /// POST /api/audio/stereo-enhance.
+    api::EnhanceEndpoint stereo;
+    /// POST /api/audio/bass-enhance.
+    api::EnhanceEndpoint bass;
+};
+
+/// What plays: the tuner routes, the audio profile and the enhancements.
+// uses-cert: stamp GOLD C605-5EA7-7429-4A81
 struct PlayRoutes {
     /// Builds the routes over the ports and the command gate.
     PlayRoutes(const PlayPorts& ports, const api::ICommandGate& gate) noexcept;
@@ -266,6 +282,8 @@ struct PlayRoutes {
     TunerRoutes tuner;
     /// GET and PUT /api/audio/profile: sound, source and volume.
     api::AudioProfileEndpoint profile;
+    /// The stereo and bass levels.
+    EnhanceRoutes enhance;
 };
 
 /// The four analog routes: power on and off, automatic power-on on and off.

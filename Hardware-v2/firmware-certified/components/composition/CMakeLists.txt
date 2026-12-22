@@ -2,6 +2,7 @@ idf_component_register(SRCS "src/app_identity_cache.cpp" "src/board_diag_source.
     "src/idf_running_image.cpp" "src/idf_sta_mac.cpp"
     "src/late_analog_control.cpp" "src/mdns_periodic.cpp"
     "src/late_i2c_bus.cpp" "src/late_tuner_control.cpp"
+    "src/kept_enhancements.cpp"
     "src/radio_ports.cpp"
     "src/not_composed_endpoint.cpp" "src/peripheral_diagnostics.cpp"
     "src/platform_steps.cpp" "src/power_side.cpp" "src/step_check.cpp"

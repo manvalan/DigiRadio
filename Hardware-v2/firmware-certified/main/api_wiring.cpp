@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D534-8FFF-216C-E5D4
+// uses-cert: stamp-file GOLD 4387-DD9C-4502-8D28
 /// @file
 /// Composition of the application API: its routes, the stand-ins of the
 /// parts not composed yet and the worker of the long routes.
@@ -55,15 +55,16 @@ net_shell::BluetoothApiEndpoints bluetoothRoutesOf(boot::IEndpoint& none)
                      .autoReconnect = none}};
 }
 
-/// The audio profile over the DSP; the other sound routes are not composed
-/// in this image.
-// uses-cert: stamp GOLD FE63-8704-C2C7-0705
+/// The audio profile over the DSP and the two level routes; the other sound
+/// routes are not composed in this image.
+// uses-cert: stamp GOLD 293B-11A5-446D-90E0
 net_shell::AudioApiEndpoints audioRoutesOf(ApiSide& api)
 {
     boot::IEndpoint& none = api.notComposed.plain;
     return net_shell::AudioApiEndpoints{
         .profile = api.play.profile,
-        .enhancement = {none, none, none, none},
+        .enhancement = {api.play.enhance.stereo, api.play.enhance.bass,
+                        none, none},
         .dsp = dspRoutesOf(none),
         .presets = {none, none, none, none, none},
         .espI2s = {none, none, none},
@@ -84,8 +85,8 @@ net_shell::SystemApiEndpoints systemRoutesOf(boot::IEndpoint& none)
                                          .page = net_shell::boardPage()};
 }
 
-/// The routes of the application API: diagnostics, analog, tuner and audio
-/// profile are composed.
+/// The routes of the application API: diagnostics, analog, tuner, audio
+/// profile and enhancement levels are composed.
 // uses-cert: stamp GOLD 7BAE-9547-E59C-2730
 net_shell::ApiEndpoints routesOf(ApiSide& api)
 {
@@ -125,6 +126,14 @@ AnalogRoutes::AnalogRoutes(const api::AnalogPowerPorts& power,
       off(power, api::AnalogSwitch::Off),
       autoOn(automatic, api::AnalogSwitch::On),
       autoOff(automatic, api::AnalogSwitch::Off)
+{
+}
+
+/// Both levels go to the same port, which keeps the sound as it is.
+// uses-cert: stamp GOLD F953-6FDF-7371-FCE8
+EnhanceRoutes::EnhanceRoutes(const api::ICommandGate& gate) noexcept
+    : stereo(port, gate, api::EnhanceKind::Stereo),
+      bass(port, gate, api::EnhanceKind::Bass)
 {
 }
 
