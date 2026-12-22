@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2271-EA35-390E-1F86
+// uses-cert: stamp-file GOLD 1FD2-A0A1-81B3-0E8C
 /// @file
 /// Host tests of the whole radio over fakes of the board.
 
@@ -34,6 +34,17 @@ TEST(RadioStack, AnalogOffTouchesNothing)
     EXPECT_EQ(rig.board.spi.reopened, 0);
     EXPECT_EQ(rig.board.spi.transfers, 0);
     EXPECT_EQ(rig.stack.health().health().analog, radio::AnalogSupply::Off);
+}
+
+/// The reading ports answer from what the radio left, sending nothing.
+// uses-cert: stamp GOLD D4E9-1EB5-6359-9E86
+TEST(RadioStack, ServesSignalAndSlidesWithNothingHeard)
+{
+    const RadioStackRig rig;
+    const auto& readers = rig.stack.readers();
+    EXPECT_EQ(readers.signal.quality().error(), api::PortFailure::AnalogOff);
+    EXPECT_EQ(readers.slides.current().error(), api::PortFailure::NotFound);
+    EXPECT_EQ(rig.board.spi.transfers, 0);
 }
 
 /// Before anything is heard the RDS and its time are empty.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A637-2EDD-77E3-D79D
+// uses-cert: stamp-file GOLD CF15-468D-EB2D-5151
 /// @file
 /// The groups a RadioStack is made of.
 #pragma once
@@ -46,6 +46,8 @@
 #include "radio_api/af_follow_adapter.hpp"
 #include "radio_api/calibration_control_adapter.hpp"
 #include "radio_api/radio_scan_adapter.hpp"
+#include "radio_api/signal_meter_adapter.hpp"
+#include "radio_api/slide_store_adapter.hpp"
 #include "radio_api/tuner_control_adapter.hpp"
 #include "radio_shell/epoch_spi_device.hpp"
 #include "radio_shell/flash_chip_api.hpp"
@@ -296,8 +298,17 @@ struct RadioScanFront {
     radio_api::RadioScanAdapter ports;
 };
 
+/// The ports that only read what the radio left.
+// uses-cert: stamp GOLD BD28-442E-688B-702F
+struct RadioReaders {
+    /// The reception and its score.
+    radio_api::SignalMeterAdapter signal;
+    /// The pictures of the slideshow.
+    radio_api::SlideStoreAdapter slides;
+};
+
 /// The ports of the HTTP layer besides the scans.
-// uses-cert: stamp GOLD 1670-5AC5-27ED-BD3A
+// uses-cert: stamp GOLD 1ABD-14E9-FAC3-813C
 struct RadioPorts {
     /// Tuner port.
     radio_api::TunerControlAdapter tuner;
@@ -305,6 +316,8 @@ struct RadioPorts {
     radio_api::CalibrationControlAdapter calibration;
     /// Service following port.
     radio_api::AfFollowAdapter follow;
+    /// The ports that only read.
+    RadioReaders readers;
 };
 
 /// What the front takes from the composition.
@@ -319,7 +332,7 @@ struct FrontSeams {
 };
 
 /// What the other tasks reach the radio through, and its own loop.
-// uses-cert: stamp GOLD 0447-51A6-72CD-290E
+// uses-cert: stamp GOLD A610-0EE1-50FB-C7DA
 struct RadioFront {
     /// Over the service and the seams of the board.
     RadioFront(radio::RadioService& service, RadioPace& pace,

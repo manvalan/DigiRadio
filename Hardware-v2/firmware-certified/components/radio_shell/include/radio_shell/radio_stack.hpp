@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D0EE-EDA8-4B70-A899
+// uses-cert: stamp-file GOLD 79C1-9223-DC94-58AF
 /// @file
 /// The whole radio over the seams of the board.
 #pragma once
@@ -7,8 +7,6 @@
 
 #include "api/af_follow.hpp"
 #include "api/radio_calibration.hpp"
-#include "api/radio_scan.hpp"
-#include "api/spectrum.hpp"
 #include "api/tuner_control.hpp"
 #include "boot/boot_error.hpp"
 #include "core/monotonic_clock.hpp"
@@ -31,7 +29,7 @@ namespace radio_shell {
 /// crystal records once (the NVS must be initialised, and no other task may
 /// be using the bus of the EEPROM); no line and no bus of the chip is
 /// touched until a command finds the analog side on.
-// uses-cert: stamp GOLD C29A-EEB4-4836-5515
+// uses-cert: stamp GOLD 36B1-49F3-69B4-B354
 class RadioStack final {
 public:
     /// The seams must outlive the stack. The composition owns the shelf of
@@ -62,11 +60,12 @@ public:
     /// The service following port of the HTTP layer.
     [[nodiscard]] api::IAfFollow& following() noexcept;
 
-    /// The scan port of the HTTP layer.
-    [[nodiscard]] api::IRadioScan& scan() noexcept;
+    /// The sweeps of the band: the scan port and the spectrum port of the
+    /// HTTP layer.
+    [[nodiscard]] radio_api::RadioScanAdapter& sweeps() noexcept;
 
-    /// The spectrum port of the HTTP layer.
-    [[nodiscard]] api::ISpectrum& spectrum() noexcept;
+    /// The signal port and the slide port of the HTTP layer.
+    [[nodiscard]] const RadioReaders& readers() const noexcept;
 
     /// The published scan data, for the health section of the scans.
     [[nodiscard]] const radio::IScanSource& scans() const noexcept;
