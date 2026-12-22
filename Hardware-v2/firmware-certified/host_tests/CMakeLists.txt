@@ -1521,7 +1521,7 @@ add_test(NAME compact_status_tests COMMAND compact_status_tests)
 add_library(analog_views ../components/analog_views/src/analog_gate_view.cpp)
 target_include_directories(analog_views PUBLIC
   ../components/analog_views/include)
-target_link_libraries(analog_views PUBLIC platform_core boot_core dsp_core
+target_link_libraries(analog_views PUBLIC platform_core core dsp_core
   svc_source)
 
 add_executable(analog_gate_view_tests

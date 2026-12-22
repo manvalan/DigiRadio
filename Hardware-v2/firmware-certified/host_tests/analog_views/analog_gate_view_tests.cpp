@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FD94-B59B-C153-E76E
+// uses-cert: stamp-file GOLD 6A2E-B436-B7E8-35F8
 /// @file
 /// Host tests of the analog ports answered from the gate.
 
@@ -17,26 +17,30 @@ using platform_test::kExpectedSettleMs;
 using platform_test::kPowerOnMs;
 
 /// Clock whose reading the test sets.
-// uses-cert: stamp GOLD 718D-9CAA-EB3C-D1E2
-class FakeClock final : public boot::IClock {
+// uses-cert: stamp GOLD E6D5-829D-FFAD-A396
+class FakeClock final : public core::IMonotonicClock {
 public:
-    // uses-cert: stamp GOLD 181D-73B5-4287-DB84
-    [[nodiscard]] std::uint32_t nowMs() const override { return now; }
+    // uses-cert: stamp GOLD E70D-3E1A-B5B7-30A1
+    [[nodiscard]] core::Instant<core::ms> now() const override
+    {
+        return core::Instant<core::ms>{core::Delay<core::ms>{uptimeMs}};
+    }
 
-    std::uint32_t now{kPowerOnMs};
+    std::uint32_t uptimeMs{kPowerOnMs};
 };
 
 /// The view over the fake power domain.
-// uses-cert: stamp GOLD 1F60-A501-64EF-59FC
+// uses-cert: stamp GOLD 6298-75BE-2524-8A07
 struct ViewRig {
     /// Powers the domain on as a person's command would, at the clock time.
-    // uses-cert: stamp GOLD D149-9203-849B-F504
+    // uses-cert: stamp GOLD 54DF-AB1E-355D-49C1
     void powerOn()
     {
         const auto command = platform::CommandAuthority::fromCommand(
             platform_test::CommandKeyForTests::make(),
             platform::CommandSource::Http);
-        EXPECT_TRUE(domain.gate.enableAnalog(command, clock.now).has_value());
+        const auto change = domain.gate.enableAnalog(command, clock.uptimeMs);
+        EXPECT_TRUE(change.has_value());
     }
 
     /// What the port of the services answers.
@@ -72,7 +76,7 @@ TEST(AnalogGateView, IsOffBeforeAnyCommandAndSwitchesNothing)
     EXPECT_TRUE(rig.domain.enable.calls().empty());
 }
 
-// uses-cert: stamp GOLD 3363-0FDA-F0AE-43D2
+// uses-cert: stamp GOLD 4332-851D-83EC-0C80
 TEST(AnalogGateView, IsOnOnlyOnceTheDomainHasSettled)
 {
     ViewRig rig;
@@ -80,19 +84,19 @@ TEST(AnalogGateView, IsOnOnlyOnceTheDomainHasSettled)
     EXPECT_FALSE(rig.services());
     EXPECT_FALSE(rig.processor());
 
-    rig.clock.now = kPowerOnMs + kExpectedSettleMs;
+    rig.clock.uptimeMs = kPowerOnMs + kExpectedSettleMs;
 
     EXPECT_TRUE(rig.services());
     EXPECT_TRUE(rig.processor());
 }
 
 // A failed cut leaves the rail on, as it is in the middle of a shutdown.
-// uses-cert: stamp GOLD ED84-B501-0FD4-634F
+// uses-cert: stamp GOLD 2DF6-98FA-0370-16C9
 TEST(AnalogGateView, IsOffAsSoonAsThePinsAreWithdrawn)
 {
     ViewRig rig;
     rig.powerOn();
-    rig.clock.now = kPowerOnMs + kExpectedSettleMs;
+    rig.clock.uptimeMs = kPowerOnMs + kExpectedSettleMs;
     rig.domain.enable.failNext(platform::PlatformError::Driver);
 
     ASSERT_FALSE(rig.domain.gate.shutDown().has_value());
@@ -100,4 +104,16 @@ TEST(AnalogGateView, IsOffAsSoonAsThePinsAreWithdrawn)
     EXPECT_TRUE(rig.domain.gate.analogEnabled());
     EXPECT_FALSE(rig.services());
     EXPECT_FALSE(rig.processor());
+}
+
+// uses-cert: stamp GOLD E041-8A08-B18C-D120
+TEST(AnalogGateView, CountsThePowerOnsOfTheGate)
+{
+    ViewRig rig;
+    const svc::IAnalogStatus& port = rig.view;
+    EXPECT_EQ(port.powerCycles(), 0U);
+
+    rig.powerOn();
+
+    EXPECT_EQ(port.powerCycles(), 1U);
 }
