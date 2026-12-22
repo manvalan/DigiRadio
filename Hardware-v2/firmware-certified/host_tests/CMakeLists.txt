@@ -950,6 +950,8 @@ add_library(radio_core
   ../components/radio_core/src/image_streamer.cpp
   ../components/radio_core/src/boot_parts.cpp
   ../components/radio_core/src/boot_loader.cpp
+  ../components/radio_core/src/beating_delay.cpp
+  ../components/radio_core/src/service_list_box.cpp
   ../components/radio_core/src/boot_sequence.cpp
   ../components/radio_core/src/dab_tuner.cpp
   ../components/radio_core/src/fm_tuner.cpp
@@ -1207,12 +1209,17 @@ target_link_libraries(radio_service_fault_tests PRIVATE radio_core
 add_test(NAME radio_service_fault_tests COMMAND radio_service_fault_tests)
 
 add_library(radio_shell_logic
+  ../components/radio_shell/src/heartbeat_alive.cpp
+  ../components/radio_shell/src/mailbox_slots.cpp
+  ../components/radio_shell/src/radio_mailbox.cpp
+  ../components/radio_shell/src/radio_task.cpp
   ../components/radio_shell/src/radio_clock.cpp
   ../components/radio_shell/src/radio_delay.cpp
   ../components/radio_shell/src/store_flash_reader.cpp)
 target_include_directories(radio_shell_logic PUBLIC
   ../components/radio_shell/include)
-target_link_libraries(radio_shell_logic PUBLIC radio_core boot_shell_logic)
+target_link_libraries(radio_shell_logic PUBLIC radio_core radio_api
+  boot_core boot_shell_logic)
 
 add_executable(radio_clock_tests radio_shell/radio_clock_tests.cpp)
 target_link_libraries(radio_clock_tests PRIVATE radio_shell_logic
@@ -1888,6 +1895,41 @@ add_test(NAME station_reset_endpoint_tests
 add_executable(station_endpoint_tests net_api/station_endpoint_tests.cpp)
 target_link_libraries(station_endpoint_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME station_endpoint_tests COMMAND station_endpoint_tests)
+
+# ---- radio task (chapter 6.9) ----
+add_executable(beating_delay_tests radio_core/beating_delay_tests.cpp)
+target_include_directories(beating_delay_tests PRIVATE radio_core)
+target_link_libraries(beating_delay_tests PRIVATE radio_core boot_core
+  GTest::gtest_main)
+add_test(NAME beating_delay_tests COMMAND beating_delay_tests)
+
+add_executable(heartbeat_alive_tests radio_shell/heartbeat_alive_tests.cpp)
+target_link_libraries(heartbeat_alive_tests PRIVATE radio_shell_logic
+  GTest::gtest_main)
+add_test(NAME heartbeat_alive_tests COMMAND heartbeat_alive_tests)
+
+add_executable(radio_mailbox_tests radio_shell/radio_mailbox_tests.cpp)
+target_include_directories(radio_mailbox_tests PRIVATE radio_core)
+target_link_libraries(radio_mailbox_tests PRIVATE radio_shell_logic
+  GTest::gtest_main Threads::Threads)
+add_test(NAME radio_mailbox_tests COMMAND radio_mailbox_tests)
+
+add_executable(radio_mailbox_race_tests
+  radio_shell/radio_mailbox_race_tests.cpp)
+target_link_libraries(radio_mailbox_race_tests PRIVATE radio_shell_logic
+  GTest::gtest_main Threads::Threads)
+add_test(NAME radio_mailbox_race_tests COMMAND radio_mailbox_race_tests)
+
+add_executable(service_list_box_tests radio_core/service_list_box_tests.cpp)
+target_link_libraries(service_list_box_tests PRIVATE radio_core
+  GTest::gtest_main Threads::Threads)
+add_test(NAME service_list_box_tests COMMAND service_list_box_tests)
+
+add_executable(radio_task_tests radio_shell/radio_task_tests.cpp)
+target_include_directories(radio_task_tests PRIVATE radio_core)
+target_link_libraries(radio_task_tests PRIVATE radio_shell_logic
+  GTest::gtest_main Threads::Threads)
+add_test(NAME radio_task_tests COMMAND radio_task_tests)
 
 # ---- legacy station migration (10.8-P1) -------------------------------
 add_library(svc_migration
