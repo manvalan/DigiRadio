@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 2561
+      "gold": 2565
     },
     "class": {
-      "gold": 2806
+      "gold": 2811
     },
     "function": {
-      "gold": 10483
+      "gold": 10493
     }
   },
   "failures": {},
@@ -234378,6 +234378,110 @@
     },
     {
       "kind": "module",
+      "name": "components/setup_ap/include/setup_ap/access_point_policy.hpp",
+      "path": "components/setup_ap/include/setup_ap/access_point_policy.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        65
+      ],
+      "sha256": "ab1d8d5e41c7a4745264d9c77607a23c96009774bfcc732742769fbe37c884a1",
+      "metrics": {
+        "length_lines": 61,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "FFB1-2295-621F-B249",
+      "children": [
+        {
+          "kind": "class",
+          "name": "setup_ap::NetworkObservation",
+          "path": "components/setup_ap/include/setup_ap/access_point_policy.hpp",
+          "language": "cpp",
+          "lines": [
+            18,
+            25
+          ],
+          "sha256": "3d438ba16a2cda999cf36223af0b8852c6146a0804105bffbd5ba8651b4b30ad",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 0,
+            "length_lines": 8,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CF54-46B3-CC0C-7E10",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "setup_ap::ApTiming",
+          "path": "components/setup_ap/include/setup_ap/access_point_policy.hpp",
+          "language": "cpp",
+          "lines": [
+            29,
+            36
+          ],
+          "sha256": "dd0e11ed517c964df8dc688c247117ba124546ea2b74a5e5e94e52473fd3c236",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 0,
+            "length_lines": 8,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DD29-8394-CC5C-1A9C",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "setup_ap::AccessPointPolicy",
+          "path": "components/setup_ap/include/setup_ap/access_point_policy.hpp",
+          "language": "cpp",
+          "lines": [
+            44,
+            63
+          ],
+          "sha256": "e064098e781ad98f99ee0a1b7a2b63f651823802bb3f6de04ad1a3299d9546db",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 4,
+            "length_lines": 20,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 9
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DC82-A17E-06BF-AA3F",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/setup_ap/include/setup_ap/ap_passphrase.hpp",
       "path": "components/setup_ap/include/setup_ap/ap_passphrase.hpp",
       "language": "cpp",
@@ -234529,6 +234633,193 @@
       "certified": true,
       "stamp": "91DE-173A-2F40-F14D",
       "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/setup_ap/src/access_point_policy.cpp",
+      "path": "components/setup_ap/src/access_point_policy.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        48
+      ],
+      "sha256": "7290591bd1f460001d06814b48fab35d30035c65b6c64cf40046d20b70ca6fed",
+      "metrics": {
+        "length_lines": 45,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "C0DE-0B35-101C-33F7",
+      "children": [
+        {
+          "kind": "class",
+          "name": "setup_ap::AccessPointPolicy",
+          "path": "components/setup_ap/src/access_point_policy.cpp",
+          "language": "cpp",
+          "lines": [
+            10,
+            46
+          ],
+          "sha256": "e2117ef0098e276c70a7e49d4b1c22b9805a28b9cd91e7b0d9ca5b2e8e2c5f53",
+          "metrics": {
+            "length_lines": 36
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A8AA-F2DD-86B1-255B",
+          "children": [
+            {
+              "kind": "function",
+              "name": "setup_ap::AccessPointPolicy::AccessPointPolicy",
+              "path": "components/setup_ap/src/access_point_policy.cpp",
+              "language": "cpp",
+              "lines": [
+                10,
+                13
+              ],
+              "sha256": "13bd9383decd882c998afbf1640e97e3950dcb803e3b44ffdb334faba3a95a56",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 69,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "7E7D-5B0E-34E8-493D",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "setup_ap::AccessPointPolicy::decide",
+              "path": "components/setup_ap/src/access_point_policy.cpp",
+              "language": "cpp",
+              "lines": [
+                16,
+                22
+              ],
+              "sha256": "7926b460bfdb801c707803dfb4af51177eadb791bb518cc5e8a20130b6bf6fd6",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 3,
+                "length_lines": 7,
+                "max_line_width": 73,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "8983-F9C5-08C5-28F9",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "setup_ap::AccessPointPolicy::trackLink",
+              "path": "components/setup_ap/src/access_point_policy.cpp",
+              "language": "cpp",
+              "lines": [
+                24,
+                32
+              ],
+              "sha256": "6061670ead13e367b3668b2fa6f7c8147e1c21ec76799354ad8f36ed73cbb764",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 2,
+                "length_lines": 9,
+                "max_line_width": 71,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D5D8-51A6-0A92-C65D",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "setup_ap::AccessPointPolicy::decideClosed",
+              "path": "components/setup_ap/src/access_point_policy.cpp",
+              "language": "cpp",
+              "lines": [
+                34,
+                46
+              ],
+              "sha256": "c206ff5d6e5aa6d4a0a46d3f384565daba9041b4b04d22dd8795229690bec3ac",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 2,
+                "length_lines": 13,
+                "max_line_width": 77,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "F966-8528-1C8A-3122",
+              "children": []
+            }
+          ]
+        }
+      ]
     },
     {
       "kind": "module",
@@ -234688,8 +234979,8 @@
       "path": "components/setup_ap/src/ap_ssid.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        41
+        2,
+        45
       ],
       "sha256": "7282b3f8e19bb9e109c9cf691a66229bc09c4cf23a214a789f22968b997d5d65",
       "metrics": {
@@ -234712,8 +235003,8 @@
           "path": "components/setup_ap/src/ap_ssid.cpp",
           "language": "cpp",
           "lines": [
-            16,
-            21
+            18,
+            23
           ],
           "sha256": "f91f503eeca9fa9927dfe5371256cd0cd45344236186e28e7c0bd1cbfcbe4cf4",
           "metrics": {
@@ -234747,8 +235038,8 @@
           "path": "components/setup_ap/src/ap_ssid.cpp",
           "language": "cpp",
           "lines": [
-            25,
-            39
+            28,
+            43
           ],
           "sha256": "c9c4204194b2307971942028197ec6e58f1a46e86deed441e54aecc13f9b1dc1",
           "metrics": {
@@ -234766,8 +235057,8 @@
               "path": "components/setup_ap/src/ap_ssid.cpp",
               "language": "cpp",
               "lines": [
-                25,
-                34
+                28,
+                37
               ],
               "sha256": "b6a60950cdfbbcf8bd70e24c922e425b6b41003a9bfd8a12032cf43f2092ddb8",
               "metrics": {
@@ -234801,8 +235092,8 @@
               "path": "components/setup_ap/src/ap_ssid.cpp",
               "language": "cpp",
               "lines": [
-                36,
-                39
+                40,
+                43
               ],
               "sha256": "fcc37e730432d998213ffd200e04d31ef15fb2cd9cb61ba008c6087a2134fc95",
               "metrics": {
@@ -492596,17 +492887,17 @@
     },
     {
       "kind": "module",
-      "name": "host_tests/setup_ap/ap_test_constants.hpp",
-      "path": "host_tests/setup_ap/ap_test_constants.hpp",
+      "name": "host_tests/setup_ap/ap_opening_tests.cpp",
+      "path": "host_tests/setup_ap/ap_opening_tests.cpp",
       "language": "cpp",
       "lines": [
         2,
-        35
+        49
       ],
-      "sha256": "770e75e1bb261d8406eb029f8290dc5419a0018817f700c9551cbe21a1faf272",
+      "sha256": "619d4d194e1c36edfd2310ff9e3fcfb54b3df937ce9aaca6abc1f22e71fc0949",
       "metrics": {
-        "length_lines": 34,
-        "max_line_width": 69,
+        "length_lines": 44,
+        "max_line_width": 72,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -492616,7 +492907,173 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "46B0-8EA9-556A-6AF5",
+      "stamp": "F4BF-FE2E-ABF1-1D3F",
+      "children": [
+        {
+          "kind": "function",
+          "name": "TEST(ApOpeningTest,OpensAtOnceWhenNothingIsStored)",
+          "path": "host_tests/setup_ap/ap_opening_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            15,
+            19
+          ],
+          "sha256": "869bf506199c1e39a111eb4a7d25ca0301ff00b09dd459da37577a94c88c23c7",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 59,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DE20-3673-AB8F-5CC7",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ApOpeningTest,WaitsTheWholeDelayWhenCredentialsAreStored)",
+          "path": "host_tests/setup_ap/ap_opening_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            22,
+            28
+          ],
+          "sha256": "83635386a96a4ae9e4e87629427ba659f71df707921d0d3881a9e00c3598661f",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D58C-C74F-7F96-A43A",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ApOpeningTest,CountsAgainFromTheLastLoss)",
+          "path": "host_tests/setup_ap/ap_opening_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            31,
+            39
+          ],
+          "sha256": "b544771d3ec2347ae619ac1ca73fa5964cf1a7bd300f025e67bd125d459b570e",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A41B-4057-0184-7D8E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ApOpeningTest,NeverOpensOnAConnectedRadio)",
+          "path": "host_tests/setup_ap/ap_opening_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            42,
+            47
+          ],
+          "sha256": "563a06ea10936094dd2ac00b4e769c98012a15de9c1d87acef76c79af11b85e4",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D154-D2FA-588A-578C",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/setup_ap/ap_test_constants.hpp",
+      "path": "host_tests/setup_ap/ap_test_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        60
+      ],
+      "sha256": "8275b018869f3d33c9961fc7b5d83fab35fb5b030d33f0a4444e188f2d291070",
+      "metrics": {
+        "length_lines": 59,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "8934-3F77-B450-6C8B",
       "children": []
     },
     {
@@ -492887,6 +493344,129 @@
           "certified": true,
           "stamp": "6122-183D-1B95-60FC",
           "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/setup_ap/policy_rig.hpp",
+      "path": "host_tests/setup_ap/policy_rig.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        51
+      ],
+      "sha256": "799a98a6972d8f72053ece1304732654f09ce4a6da1069a08273c5b2e0f3a390",
+      "metrics": {
+        "length_lines": 47,
+        "max_line_width": 72,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "18E6-7B76-4F01-076A",
+      "children": [
+        {
+          "kind": "class",
+          "name": "setup_ap_test::PolicyRig",
+          "path": "host_tests/setup_ap/policy_rig.hpp",
+          "language": "cpp",
+          "lines": [
+            29,
+            49
+          ],
+          "sha256": "ff91f53627b39adba808c45298f6a93ac5ae9b515d0b65d455aff730ea9c1b0d",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 2,
+            "length_lines": 19,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 2
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B706-858E-883F-BA2B",
+          "children": [
+            {
+              "kind": "function",
+              "name": "setup_ap_test::PolicyRig::at",
+              "path": "host_tests/setup_ap/policy_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                35,
+                40
+              ],
+              "sha256": "3619dedb3e6ff48ff87a7e5a9439c0dc7872ab440008a7f3dbd668816eadf0f2",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 3,
+                "length_lines": 6,
+                "max_line_width": 68,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "1BF8-52F1-D2D9-BD32",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "setup_ap_test::PolicyRig::closed",
+              "path": "host_tests/setup_ap/policy_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                44,
+                48
+              ],
+              "sha256": "91afe28fa19a61491d364ecebb276659128e4a1f7dcf18120b5264e207489786",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 5,
+                "max_line_width": 72,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "E63C-68DD-74D2-8EB6",
+              "children": []
+            }
+          ]
         }
       ]
     },
@@ -507110,5 +507690,5 @@
       ]
     }
   ],
-  "certificate_id": "A268-3BDC-02A0-42BB"
+  "certificate_id": "A9CD-3DD6-DF76-6C74"
 }
