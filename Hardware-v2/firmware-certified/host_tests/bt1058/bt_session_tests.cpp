@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ACE6-8412-4920-1D83
+// uses-cert: stamp-file GOLD B63D-5DCE-CF64-98C7
 /// @file
 /// Tests of the conversation with a powered BT1058.
 #include <gtest/gtest.h>
@@ -358,6 +358,26 @@ TEST_F(SessionFixture, APairingAskedWhileUnpoweredIsDropped)
     ModuleModel model;
     converse(model, bt1058_test::kSettleSteps);
     EXPECT_EQ(count("AT+PAIR=1\r\n"), 0);
+}
+
+/// Settings queries left without answer are tried again after growing
+/// pauses.
+// uses-cert: stamp GOLD 260B-6572-4766-3BE4
+TEST_F(SessionFixture, SilentSettingsAreRetriedLessAndLessOften)
+{
+    tickAt(kStartMs);
+    identify();
+    write();
+    tickAt(nowMs_ + bt1058::kBtCommandTimeoutMs);
+    tickAt(nowMs_ + bt1058::kBtRetryPauseMs);
+    ASSERT_EQ(status(), BtStatus::Configuring);
+    identify();
+    write();
+    tickAt(nowMs_ + bt1058::kBtCommandTimeoutMs);
+    tickAt(nowMs_ + bt1058::kBtRetryPauseMs);
+    EXPECT_EQ(status(), BtStatus::NoAnswer);
+    tickAt(nowMs_ + bt1058::kBtRetryPauseMs);
+    EXPECT_EQ(status(), BtStatus::Configuring);
 }
 
 }  // namespace

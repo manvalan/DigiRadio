@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 8FC2-C7AB-F7FC-F516
+// uses-cert: stamp-file GOLD 01AB-FE0F-36EF-48FE
 /// @file
 /// Values of the FSC-BT1058 AT interface: the lines the board sends and the
 /// limits of the device name. Everything here is a fact of the module or of
 /// its use in the board, kept apart from the code that sends it.
 #pragma once
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 
@@ -102,5 +103,10 @@ constexpr std::uint32_t kBtPingPeriodMs = 1000;
 
 /// Time to wait after a failed power-up before the next one, in ms.
 constexpr std::uint32_t kBtRetryPauseMs = 30000;
+
+/// The pauses after one, two, three... failures in a row, in ms; the last
+/// one is the ceiling.
+inline constexpr auto kBtRetryPausesMs = std::to_array<std::uint32_t>(
+    {kBtRetryPauseMs, 60000, 120000, 300000});
 
 }  // namespace bt1058

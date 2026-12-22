@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3D75-C3D7-5BBF-B593
+// uses-cert: stamp-file GOLD 4D1C-A6DF-92AA-1140
 /// @file
 /// The reconciliation of the settings of the BT1058, with its waits.
 #pragma once
@@ -6,6 +6,7 @@
 #include <cstdint>
 #include <string_view>
 
+#include "bt1058/bt_backoff.hpp"
 #include "bt1058/bt_command_channel.hpp"
 #include "bt1058/bt_event.hpp"
 #include "bt1058/bt_module_identity.hpp"
@@ -16,10 +17,10 @@ namespace bt1058 {
 
 /// Every pass starts by asking the firmware, so that the reconciler uses its
 /// role command. Gives the reconciler the time it does not have: how long a
-/// restart may take, and the pause before trying again after no answer. A
-/// refusal or a setting that does not persist is final until begin() or
-/// newPowerUp().
-// uses-cert: stamp GOLD D3EF-8BDF-D112-6C00
+/// restart may take, and the growing pauses before trying again after no
+/// answer. A refusal or a setting that does not persist is final until
+/// begin() or newPowerUp().
+// uses-cert: stamp GOLD D32E-F324-93DD-F68D
 class BtSettingsSupervisor {
 public:
     /// Starts a pass over the settings; see BtSettingsReconciler::begin().
@@ -58,6 +59,7 @@ private:
 
     BtModuleIdentity identity_;
     BtSettingsReconciler reconciler_;
+    BtBackoff backoff_;
     /// When the reboot was written, or when the answer was given up.
     core::Instant<core::ms> since_{core::Delay<core::ms>{0}};
 };
