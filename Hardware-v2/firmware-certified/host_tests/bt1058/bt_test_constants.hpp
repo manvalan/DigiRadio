@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BD63-2F69-BDD5-FFFA
+// uses-cert: stamp-file GOLD C4F2-A067-4EED-6EB7
 /// @file
 /// Values the BT1058 tests use.
 #pragma once
@@ -48,5 +48,8 @@ constexpr int kEdifierRssi = -57;
 
 /// Length of a +SCAN line with the longest name of Bluetooth.
 constexpr std::size_t kLongScanLine = 300;
+
+/// A command budget far above the usual one, in ms.
+constexpr std::uint32_t kSlowBudgetMs = 30000;
 
 }  // namespace bt1058_test

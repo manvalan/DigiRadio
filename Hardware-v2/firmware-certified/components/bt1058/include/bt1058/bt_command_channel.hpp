@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3B64-BD5B-E45A-7EA0
+// uses-cert: stamp-file GOLD EE20-8C84-8122-02FA
 /// @file
 /// The one AT command of the BT1058 that is waiting for its answer.
 #pragma once
@@ -6,6 +6,7 @@
 #include <cstdint>
 #include <optional>
 
+#include "bt1058/bt_channel_constants.hpp"
 #include "bt1058/bt_event.hpp"
 #include "core/point.hpp"
 
@@ -50,18 +51,21 @@ struct BtCommandAnswer {
 /// here, on a monotonic instant. The caller
 /// reads and consumes the answer after every onEvent() and tick(): a later
 /// answer replaces one not consumed.
-// uses-cert: stamp GOLD BA6E-3B6D-73BF-6388
+// uses-cert: stamp GOLD 69B9-DF79-2BA2-96B4
 class BtCommandChannel {
 public:
-    /// Records that a line of the owner was just written. With a command
-    /// already in flight it is not recorded, and counts in rejected().
-    void submit(BtCommandOwner owner, core::Instant<core::ms> now) noexcept;
+    /// Records that a line of the owner was just written, and how long its
+    /// answer may take. With a command already in flight it is not
+    /// recorded, and counts in rejected().
+    void submit(BtCommandOwner owner, core::Instant<core::ms> now,
+                core::Delay<core::ms> budget = core::Delay<core::ms>{
+                    kBtCommandTimeoutMs}) noexcept;
 
     /// Ok and Error end the command in flight; with none in flight they
     /// count in unexpected(). Other lines end nothing.
     void onEvent(const BtEvent& event) noexcept;
 
-    /// Ends the command in flight when kBtCommandTimeoutMs have passed.
+    /// Ends the command in flight when its budget has passed.
     void tick(core::Instant<core::ms> now) noexcept;
 
     /// The answer was taken: forgets it.
@@ -85,12 +89,14 @@ public:
 
 private:
     /// The command waiting for its answer.
-    // uses-cert: stamp GOLD B26F-7944-8694-040D
+    // uses-cert: stamp GOLD D341-CCF4-5104-237A
     struct InFlight {
         /// Who wrote it.
         BtCommandOwner owner;
         /// When it was written.
         core::Instant<core::ms> sent;
+        /// How long its answer may take.
+        core::Delay<core::ms> budget;
     };
 
     void finish(BtAnswerOutcome outcome) noexcept;
