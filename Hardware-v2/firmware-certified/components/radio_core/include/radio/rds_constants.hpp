@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BA73-7BF4-2075-BF1B
+// uses-cert: stamp-file GOLD 39A0-4402-9D98-2DB5
 /// @file
 /// Numbers of the RDS element. Nothing else in it holds a number.
 #pragma once
@@ -67,5 +67,21 @@ inline constexpr std::uint8_t kProgrammeTypes = 32;
 /// Where PTY sits in block B (IEC 62106).
 inline constexpr unsigned kRdsPtyShift = 5;
 inline constexpr unsigned kRdsPtyMask = 0x1F;
+
+}  // namespace radio
+
+namespace radio {
+
+/// Group types of the decoders.
+inline constexpr std::uint8_t kRdsPsType = 0;
+inline constexpr std::uint8_t kRdsRtType = 2;
+
+/// PS segments of two characters and the mask of their address.
+inline constexpr std::size_t kPsSegments = 4;
+inline constexpr unsigned kPsSegmentMask = 0x03;
+
+/// Characters below this are control codes; 0x7F is DEL.
+inline constexpr std::byte kRdsFirstPrintable{0x20};
+inline constexpr std::byte kRdsDelete{0x7F};
 
 }  // namespace radio
