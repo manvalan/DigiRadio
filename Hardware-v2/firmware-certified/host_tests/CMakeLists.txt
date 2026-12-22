@@ -617,7 +617,8 @@ add_test(NAME uart_tests COMMAND uart_tests)
 # Analog power domain.
 target_sources(platform_core PRIVATE
   ../components/platform_core/src/power_rails.cpp
-  ../components/platform_core/src/analog_gate.cpp)
+  ../components/platform_core/src/analog_gate.cpp
+  ../components/platform_core/src/gate_record.cpp)
 
 add_executable(explicit_command_tests
   platform_core/explicit_command_tests.cpp)
@@ -1530,6 +1531,20 @@ target_include_directories(compact_status_tests PRIVATE ble_maint)
 target_link_libraries(compact_status_tests PRIVATE ble_maint
   GTest::gtest_main)
 add_test(NAME compact_status_tests COMMAND compact_status_tests)
+
+# Analog ports of the other chapters, answered from the gate.
+add_library(analog_views ../components/analog_views/src/analog_gate_view.cpp)
+target_include_directories(analog_views PUBLIC
+  ../components/analog_views/include)
+target_link_libraries(analog_views PUBLIC platform_core core dsp_core
+  svc_source)
+
+add_executable(analog_gate_view_tests
+  analog_views/analog_gate_view_tests.cpp)
+target_include_directories(analog_gate_view_tests PRIVATE platform_core)
+target_link_libraries(analog_gate_view_tests PRIVATE analog_views
+  GTest::gtest_main)
+add_test(NAME analog_gate_view_tests COMMAND analog_gate_view_tests)
 
 add_executable(health_sections_tests boot_core/health_sections_tests.cpp)
 target_link_libraries(health_sections_tests PRIVATE net_api GTest::gtest_main)

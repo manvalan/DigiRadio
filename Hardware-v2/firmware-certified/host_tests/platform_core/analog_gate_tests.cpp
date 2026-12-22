@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A8A6-BBBD-6F42-762A
+// uses-cert: stamp-file GOLD F02C-F93C-C942-3C70
 /// @file
 /// Host tests of the analog gate, run through GPIO pin fakes that share one
 /// log, so that the order of the calls across pins shows.
@@ -446,6 +446,52 @@ TEST(AnalogGate, ARefusedPowerOnKeepsThePinsWithdrawn)
     EXPECT_FALSE(rig.gate.shutDown().has_value());
     EXPECT_FALSE(rig.gate.enableAnalog(kCommand, settledMs).has_value());
     EXPECT_FALSE(rig.gate.mayUseAnalogPins(settledMs));
+}
+
+// uses-cert: stamp GOLD 435A-DD3B-1782-61AB
+TEST(AnalogGate, PowersOnOnlyAfterReleasingEveryAnalogPin)
+{
+    GateRig rig;
+    driveAnalogPins(rig);
+    EXPECT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOnMs).has_value());
+    CallLog expected = releaseOfEveryPin();
+    expected.emplace_back(kDrive);
+    EXPECT_EQ(rig.log, expected);
+    expectAnalogPinsFloating(rig);
+}
+
+// uses-cert: stamp GOLD 4E8A-507B-D8FF-068D
+TEST(AnalogGate, APinThatCannotBeReleasedKeepsThePowerOff)
+{
+    for (std::size_t failing = 0; failing < kPinCount; ++failing) {
+        GateRig rig;
+        rig.analog[failing].pin.failNext(PlatformError::Busy);
+        const auto result = rig.gate.enableAnalog(kCommand, kPowerOnMs);
+        ASSERT_FALSE(result.has_value());
+        EXPECT_EQ(result.error(), PlatformError::Busy);
+        EXPECT_EQ(rig.log, releaseOfEveryPin());
+        EXPECT_FALSE(rig.gate.analogEnabled());
+    }
+}
+
+// uses-cert: stamp GOLD 552C-F79B-4471-A61F
+TEST(AnalogGate, ACommandWhileOnTouchesNoPin)
+{
+    GateRig rig;
+    ASSERT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOnMs).has_value());
+    rig.log.clear();
+    EXPECT_TRUE(rig.gate.enableAnalog(kCommand, kPowerOnMs).has_value());
+    EXPECT_TRUE(rig.log.empty());
+}
+
+// uses-cert: stamp GOLD 5A70-C9DD-B3BD-D564
+TEST(AnalogGate, SaysWhetherTheCallPoweredTheDomain)
+{
+    GateRig rig;
+    EXPECT_EQ(rig.gate.enableAnalog(kCommand, kPowerOnMs),
+              platform::PowerChange::PoweredOn);
+    EXPECT_EQ(rig.gate.enableAnalog(kCommand, kPowerOnMs),
+              platform::PowerChange::Unchanged);
 }
 
 // The thread sanitizer build turns a data race here into a failure.
