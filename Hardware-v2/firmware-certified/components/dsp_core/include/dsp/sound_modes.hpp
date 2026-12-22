@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A5B7-995A-8F49-1DE5
+// uses-cert: stamp-file GOLD 7CD0-0CFA-D8E9-7FA9
 /// @file
 /// Two-state and few-state choices of the sound and path commands.
 #pragma once
@@ -27,5 +27,8 @@ enum class TestSignal : std::uint8_t { Programme, Tone, Pink };
 
 /// Inputs with a level trim.
 enum class TrimInput : std::uint8_t { Radio, Bluetooth, Esp32 };
+
+/// Curve of the multiband compressor: the v1 one, or none.
+enum class CompressorProfile : std::uint8_t { Factory, Bypass };
 
 }  // namespace dsp

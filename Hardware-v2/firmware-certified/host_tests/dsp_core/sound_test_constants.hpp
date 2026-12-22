@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D62E-F65B-1ACB-5FE1
+// uses-cert: stamp-file GOLD D588-6C51-9181-EAA3
 /// @file
 /// Expected cells and words of the sound and path commands, repeated as
 /// literals on purpose.
@@ -80,5 +80,30 @@ constexpr std::int32_t kDelayLongestSamples = 7200;
 
 /// Accepted error of the word of -6.0206 dB.
 constexpr std::int32_t kHalfTolerance = 64;
+
+/// First cell of each compressor table: left bands, then right bands.
+constexpr std::array<std::uint16_t, 8> kCompressorTables{
+    566, 620, 674, 728, 193, 247, 301, 355};
+/// Places of the last curve point and of the word after it.
+constexpr std::size_t kLastPoint = 52;
+constexpr std::size_t kExtraWord = 53;
+
+/// Words at the first, last and extra places of a table.
+// uses-cert: stamp GOLD B096-94F3-6F08-F64F
+struct CurveProbe {
+    /// First point.
+    std::int32_t first;
+    /// Last point.
+    std::int32_t last;
+    /// The word after the points.
+    std::int32_t extra;
+};
+
+/// The v1 curve (its 5.23 words doubled) and the flat tables of the export.
+constexpr CurveProbe kFactoryProbe{0x0100CC36, 0x003FD12E, 0x00B504F3};
+constexpr CurveProbe kBypassProbe{0x01000000, 0x01000000, 0x00B504F3};
+
+/// Calls after the first tick that fall inside the curves.
+constexpr std::size_t kCallsIntoTheCurves = 200;
 
 }  // namespace dsp::test

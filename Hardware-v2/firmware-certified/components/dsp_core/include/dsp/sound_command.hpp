@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7672-5698-FCF4-B6B7
+// uses-cert: stamp-file GOLD 5023-4528-8A40-4577
 /// @file
 /// The commands that change the sound of the running program.
 #pragma once
@@ -59,8 +59,15 @@ struct SetMatrix {
     MatrixSetting matrix;
 };
 
+/// Load the compressor curves.
+// uses-cert: stamp GOLD 8773-0EE4-6FF6-7B92
+struct LoadCompressor {
+    /// Wanted curve.
+    CompressorProfile profile;
+};
+
 /// One change of the sound.
 using SoundCommand = std::variant<SetLoudness, SetBassEnhancer, SetBassBoost,
-    SetSpread, SetMatrix>;
+    SetSpread, SetMatrix, LoadCompressor>;
 
 }  // namespace dsp
