@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5C19-2199-8981-F48C
+// uses-cert: stamp-file GOLD 92C9-5EAB-B6FB-E97F
 /// @file
 /// Composition of the parts of a health section within their shares.
 
@@ -86,13 +86,13 @@ void addPart(JsonObjectBuilder& json, const IHealthSection& part,
 
 }  // namespace
 
-// uses-cert: stamp GOLD FDB6-C5E6-4BE2-8842
+// uses-cert: stamp GOLD 2362-FA88-1FCA-0E1D
 GroupHealthSection::GroupHealthSection(SectionName name) noexcept
     : name_(name)
 {
 }
 
-// uses-cert: stamp GOLD 4F42-F8EB-F6F1-B9A2
+// uses-cert: stamp GOLD 018C-D660-AEA3-E0C8
 std::expected<GroupHealthSection, GroupHealthError> GroupHealthSection::make(
     SectionName name, std::span<const IHealthSection* const> parts)
 {
@@ -106,17 +106,17 @@ std::expected<GroupHealthSection, GroupHealthError> GroupHealthSection::make(
     return group;
 }
 
-// uses-cert: stamp GOLD D725-710A-0183-D062
+// uses-cert: stamp GOLD 4B51-20AC-764E-3729
 SectionName GroupHealthSection::name() const { return name_; }
 
-// uses-cert: stamp GOLD 850E-81F2-54F6-8A15
-std::optional<std::string> GroupHealthSection::renderValue() const
+// uses-cert: stamp GOLD 986D-39D3-4148-ECD7
+std::optional<SectionValue> GroupHealthSection::renderValue() const
 {
     JsonObjectBuilder json;
     for (const IHealthSection* part : std::span(parts_).first(count_)) {
         addPart(json, *part, count_);
     }
-    return json.str();
+    return sectionValueOrNone(json.str());
 }
 
 }  // namespace boot

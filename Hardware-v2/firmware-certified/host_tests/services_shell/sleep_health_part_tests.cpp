@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D65E-4E3B-D8BB-A51F
+// uses-cert: stamp-file GOLD 826B-6A90-A7E1-1D93
 /// @file
 /// Tests of the part "sleep" of the "services" health section.
 #include <gtest/gtest.h>
@@ -8,6 +8,7 @@
 #include "api/json_reader.hpp"
 #include "sleep_health_test_constants.hpp"
 #include "svc_shell/sleep_health_part.hpp"
+#include "../section_text.hpp"
 
 namespace {
 
@@ -38,12 +39,13 @@ private:
 };
 
 /// The value written for that status.
-// uses-cert: stamp GOLD A41A-7527-5E0E-DF2D
+// uses-cert: stamp GOLD CFA2-9D67-0442-7965
 std::string written(const svc::SleepStatus& status)
 {
     FakeSleepControl control;
     control.shown() = status;
-    return svc_shell::SleepHealthPart(control).renderValue().value_or("");
+    const svc_shell::SleepHealthPart part(control);
+    return boot_test::textOf(part.renderValue()).value_or("");
 }
 
 // uses-cert: stamp GOLD 7C02-C1E6-8F63-99BF

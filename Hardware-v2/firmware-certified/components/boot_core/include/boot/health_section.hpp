@@ -1,12 +1,12 @@
-// uses-cert: stamp-file GOLD CE6C-6E1D-E44E-299D
+// uses-cert: stamp-file GOLD 2312-C66B-D698-3D53
 /// @file
 /// Port of one member a chapter adds to the health card.
 #pragma once
 
 #include <optional>
-#include <string>
 
 #include "boot/section_name.hpp"
+#include "boot/section_value.hpp"
 
 namespace boot {
 
@@ -14,7 +14,7 @@ namespace boot {
 /// Both calls run in the HTTP handler: they must not block and must not
 /// access a bus, so they answer from cached values, safely against the task
 /// that updates them.
-// uses-cert: stamp GOLD 212C-712C-FC68-6BD1
+// uses-cert: stamp GOLD 05CF-75D6-6BD8-770D
 class IHealthSection {
 public:
     /// Lets the concrete section release its resources.
@@ -26,8 +26,8 @@ public:
 
     /// JSON value of the member (object, array, string or literal), or
     /// nullopt on failure. It must be valid JSON, proven by the tests of the
-    /// section, and at most kMaxHealthSectionBytes long.
-    [[nodiscard]] virtual std::optional<std::string> renderValue() const = 0;
+    /// section.
+    [[nodiscard]] virtual std::optional<SectionValue> renderValue() const = 0;
 };
 
 }  // namespace boot

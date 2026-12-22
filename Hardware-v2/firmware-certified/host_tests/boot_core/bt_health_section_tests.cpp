@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DCD3-8F37-FBF5-15D0
+// uses-cert: stamp-file GOLD 9A8F-AA59-E2CA-6A51
 /// @file
 /// Tests of the health section of the Bluetooth module.
 #include <array>
@@ -13,6 +13,7 @@
 #include "boot/bt_health_section.hpp"
 #include "boot/health_render.hpp"
 #include "boot/health_sections.hpp"
+#include "../section_text.hpp"
 
 namespace {
 
@@ -53,7 +54,7 @@ TEST(BtHealthSectionTest, IsNamedBt)
 }
 
 /// Each state is written as an object with its name.
-// uses-cert: stamp GOLD 0826-3BF7-A982-F241
+// uses-cert: stamp GOLD EA5C-D4F1-0E74-1AC7
 TEST(BtHealthSectionTest, WritesEachStatusByName)
 {
     using boot::BtStatus;
@@ -74,7 +75,7 @@ TEST(BtHealthSectionTest, WritesEachStatusByName)
 
     for (const auto& [status, value] : expected) {
         cell.set(status);
-        EXPECT_EQ(section.renderValue(), value);
+        EXPECT_EQ(boot_test::textOf(section.renderValue()), value);
     }
 }
 

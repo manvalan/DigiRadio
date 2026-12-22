@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DDB8-E210-7D78-D08B
+// uses-cert: stamp-file GOLD 3F6A-505F-BCCA-AC36
 /// @file
 /// Host tests of the sections the chapters add to the health card.
 
@@ -26,6 +26,7 @@
 #include "fakes.hpp"
 #include "fakes_io.hpp"
 #include "health_sections_test_constants.hpp"
+#include "../section_text.hpp"
 
 namespace {
 
@@ -179,13 +180,14 @@ std::vector<FakeSection> longestSections()
 }
 
 /// The members of the sections as the card must write them.
-// uses-cert: stamp GOLD 0D99-C4BD-630C-0E27
+// uses-cert: stamp GOLD 16A4-B63F-ED6C-622E
 std::string membersOf(const std::vector<FakeSection>& sections)
 {
     std::string members;
     for (const FakeSection& section : sections) {
         members += "," + boot::quoteJsonText(section.name().text()) + ":" +
-                   section.renderValue().value_or(boot::kJsonNull);
+                   boot_test::textOf(section.renderValue())
+                       .value_or(boot::kJsonNull);
     }
     return members;
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2D1A-BD83-4CEB-1EE9
+// uses-cert: stamp-file GOLD 3819-43A8-2C5C-1424
 /// @file
 /// Checks of the sections given to the health card.
 
@@ -7,7 +7,6 @@
 #include <algorithm>
 #include <optional>
 #include <string_view>
-#include <utility>
 
 #include "boot/json_constants.hpp"
 
@@ -41,15 +40,15 @@ std::expected<void, HealthSectionError> checkHealthSection(
     return {};
 }
 
-// uses-cert: stamp GOLD DE57-0523-97F3-5BEE
+// uses-cert: stamp GOLD 7B53-0897-D2DE-9DE8
 std::string healthValueOrNull(const IHealthSection& section,
                               std::size_t maxBytes)
 {
-    std::optional<std::string> value = section.renderValue();
-    if (!value.has_value() || value->empty() || value->size() > maxBytes) {
+    const std::optional<SectionValue> value = section.renderValue();
+    if (!value.has_value() || value->text().size() > maxBytes) {
         return kJsonNull;
     }
-    return std::move(*value);
+    return std::string(value->text());
 }
 
 // uses-cert: stamp GOLD 3C3C-0907-F181-BB34

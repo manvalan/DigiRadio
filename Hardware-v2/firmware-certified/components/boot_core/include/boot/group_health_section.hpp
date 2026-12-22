@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5495-3F02-63FB-3631
+// uses-cert: stamp-file GOLD 0EAE-892D-87CA-C4CD
 /// @file
 /// One health section composed of the parts of several components.
 #pragma once
@@ -9,7 +9,6 @@
 #include <expected>
 #include <optional>
 #include <span>
-#include <string>
 
 #include "boot/health_group_constants.hpp"
 #include "boot/health_section.hpp"
@@ -29,7 +28,7 @@ enum class GroupHealthError : std::uint8_t {
 /// the part. A part that cannot be written, or is longer than its share, is
 /// null and leaves the others as they are. It does not own the parts nor the
 /// name: they must outlive it.
-// uses-cert: stamp GOLD DB1B-4AC4-37F9-9477
+// uses-cert: stamp GOLD D3FF-4142-D712-B559
 class GroupHealthSection final : public IHealthSection {
 public:
     /// The group of the given parts, or why they are refused. A group of
@@ -42,7 +41,7 @@ public:
     [[nodiscard]] SectionName name() const override;
 
     /// The object of the parts, at most kMaxHealthSectionBytes long.
-    [[nodiscard]] std::optional<std::string> renderValue() const override;
+    [[nodiscard]] std::optional<SectionValue> renderValue() const override;
 
 private:
     /// An empty group of this name.

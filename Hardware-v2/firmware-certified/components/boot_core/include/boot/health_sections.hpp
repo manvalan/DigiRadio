@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D5D5-B020-99D8-DBFB
+// uses-cert: stamp-file GOLD 4A6F-D3B8-2799-64FF
 /// @file
 /// The sections of the health card, checked once at composition.
 #pragma once
@@ -48,7 +48,7 @@ private:
     std::span<const IHealthSection* const> earlier,
     const IHealthSection* section);
 
-/// The value of a section, or null when it fails, is empty or is longer than
+/// The value of a section, or null when it has none or it is longer than
 /// maxBytes.
 [[nodiscard]] std::string healthValueOrNull(const IHealthSection& section,
                                             std::size_t maxBytes);

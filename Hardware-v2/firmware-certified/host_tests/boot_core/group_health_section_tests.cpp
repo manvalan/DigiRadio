@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4F5D-9A97-7EB9-04E7
+// uses-cert: stamp-file GOLD EEA3-7914-6EF3-BCF9
 /// @file
 /// Host tests of the health section composed of parts.
 
@@ -18,13 +18,14 @@
 #include "boot/health_section_constants.hpp"
 #include "boot/json_constants.hpp"
 #include "group_health_test_constants.hpp"
+#include "../section_text.hpp"
 
 namespace {
 
 using boot::GroupHealthError;
 
 /// A part with a chosen name and value.
-// uses-cert: stamp GOLD E94B-4D80-5BD6-9408
+// uses-cert: stamp GOLD 165E-39E7-27C1-4A2A
 class FakePart final : public boot::IHealthSection {
 public:
     /// Part with a name and a value; nullopt is a failed rendering.
@@ -42,10 +43,11 @@ public:
     }
 
     /// The chosen value.
-    // uses-cert: stamp GOLD 5C08-1B8F-8314-D1BB
-    [[nodiscard]] std::optional<std::string> renderValue() const override
+    // uses-cert: stamp GOLD 45A7-5121-B834-BD25
+    [[nodiscard]] std::optional<boot::SectionValue> renderValue()
+        const override
     {
-        return value_;
+        return value_.and_then(boot::sectionValueOrNone);
     }
 
 private:
@@ -112,14 +114,14 @@ std::optional<GroupHealthError> refusal(
 }
 
 /// The value written by the group of these parts, which must be accepted.
-// uses-cert: stamp GOLD 93E0-C28C-C66B-E933
+// uses-cert: stamp GOLD 2322-B28D-D779-87C1
 std::string valueOf(const std::vector<FakePart>& parts)
 {
     const auto group = boot::GroupHealthSection::make(
         boot::SectionName::fixed(boot_test::kGroupName),
                                                       pointersTo(parts));
     EXPECT_TRUE(group.has_value());
-    return group->renderValue().value_or(std::string{});
+    return boot_test::textOf(group->renderValue()).value_or(std::string{});
 }
 
 /// The two sample parts, the first with the given value.
@@ -132,7 +134,7 @@ std::vector<FakePart> samplePair(std::optional<std::string> first)
 
 }  // namespace
 
-// uses-cert: stamp GOLD B4E7-F333-0352-0843
+// uses-cert: stamp GOLD 42A3-D02F-D551-ED5D
 TEST(GroupHealthSection, KeepsItsNameAndWritesThePartsInOrder)
 {
     const auto parts = samplePair(boot_test::kFirstPartValue);
@@ -142,7 +144,8 @@ TEST(GroupHealthSection, KeepsItsNameAndWritesThePartsInOrder)
                                                       pointers);
     ASSERT_TRUE(group.has_value());
     EXPECT_EQ(group->name().text(), boot_test::kGroupName);
-    EXPECT_EQ(group->renderValue(), boot_test::kTwoPartsObject);
+    EXPECT_EQ(boot_test::textOf(group->renderValue()),
+              boot_test::kTwoPartsObject);
 }
 
 // uses-cert: stamp GOLD 0C9B-3B1F-5EE2-F748

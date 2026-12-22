@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0CD5-8E66-8B9B-DA74
+// uses-cert: stamp-file GOLD 24AF-3FE2-7F69-7ACD
 /// @file
 /// Tests of the periodic work and of the health part of the profiles.
 #include <gtest/gtest.h>
@@ -12,6 +12,7 @@
 #include "profile_values.hpp"
 #include "svc_shell/profile_health_section.hpp"
 #include "svc_shell/profile_ticker.hpp"
+#include "../section_text.hpp"
 
 namespace {
 
@@ -21,7 +22,7 @@ using svc::ProfiledSource;
 using svc::StoreError;
 
 /// Ticker and health over a book and an applier with fakes.
-// uses-cert: stamp GOLD 91F2-7790-B90D-8510
+// uses-cert: stamp GOLD 925D-E68F-F2F0-5EF9
 class ProfileShellFixture : public ::testing::Test {
 protected:
     station_test::FakeKeyValueStore store_;
@@ -32,8 +33,11 @@ protected:
     svc_shell::ProfileHealthSection health_{book_, applier_};
 
     /// The value of the part.
-    // uses-cert: stamp GOLD 261C-653D-58CE-427A
-    std::string value() const { return health_.renderValue().value(); }
+    // uses-cert: stamp GOLD 8696-C717-6A7B-3D96
+    std::string value() const
+    {
+        return boot_test::textOf(health_.renderValue()).value();
+    }
 
     /// The value with those three words.
     // uses-cert: stamp GOLD BD65-010B-C6CD-7229
