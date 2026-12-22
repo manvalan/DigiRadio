@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5E4F-8EF0-D433-97E4
+// uses-cert: stamp-file GOLD 4277-D726-A294-7D8A
 /// @file
 /// Numbers of the host tests of the slideshow.
 #pragma once
@@ -42,5 +42,52 @@ constexpr std::uint16_t kOtherTransport = 7;
 constexpr std::uint16_t kSomeSegment = 3;
 constexpr std::uint16_t kTopSegment = 1023;
 constexpr std::uint16_t kPastSegment = 1024;
+
+/// Content types of MOT.
+constexpr std::uint8_t kImage = 2;
+constexpr std::uint8_t kText = 1;
+constexpr std::uint16_t kJfif = 1;
+constexpr std::uint16_t kPng = 3;
+constexpr std::uint16_t kBmp = 2;
+
+constexpr std::uint32_t kCoreSize = 7;
+constexpr std::uint32_t kSomeBody = 7;
+constexpr std::uint32_t kLargestBody = 65536;
+constexpr std::uint32_t kTooLargeBody = 65537;
+
+/// Parameters: PLI and ParamId.
+constexpr std::uint8_t kNameShort = 0xCC;
+constexpr std::uint8_t kTimeFour = 0x85;
+constexpr std::uint8_t kTimeLong = 0xC5;
+constexpr std::uint8_t kNameOne = 0x4C;
+constexpr std::uint8_t kUnknownNone = 0x04;
+constexpr std::uint8_t kUnknownOne = 0x44;
+constexpr std::uint8_t kUnknownFour = 0x84;
+constexpr std::uint8_t kUnknownLong = 0xC4;
+constexpr std::uint8_t kExtendedLength = 0x80;
+constexpr std::uint8_t kLatinSet = 0x40;
+constexpr std::size_t kLongNameBytes = 80;
+constexpr std::size_t kManyNameBytes = 130;
+
+/// TriggerTime words: MJD 60000, 12:34, and 56 seconds.
+constexpr std::uint32_t kValid = 0x80000000;
+constexpr std::uint32_t kUtcLong = 0x800;
+constexpr std::uint32_t kDay = 60000U << 14;
+constexpr std::uint32_t kNoon = (12U << 6) | 34U;
+constexpr std::uint32_t kBadHour = 24U << 6;
+constexpr std::uint32_t kBadMinute = 60U;
+constexpr std::uint16_t kSeconds56 = 56U << 10;
+constexpr std::uint16_t kSeconds60 = 60U << 10;
+/// (60000 - 40587) days, 12:34, from 1970.
+constexpr std::int64_t kNoonEpoch = 1677328440;
+constexpr std::int64_t kNoonEpochSeconds = 1677328496;
+
+/// Layout of the header core.
+constexpr unsigned kCoreBodyShift0 = 20;
+constexpr unsigned kCoreBodyShift1 = 12;
+constexpr unsigned kCoreBodyShift2 = 4;
+constexpr unsigned kCoreSizeShift = 9;
+constexpr unsigned kCoreLowShift = 7;
+constexpr std::uint32_t kCoreNibble = 0x0F;
 
 }  // namespace radio_test

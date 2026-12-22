@@ -69,6 +69,6 @@ idf_component_register(
          "src/dynamic_label_state.cpp"
          "src/service_data.cpp"
          "src/service_data_reader.cpp"
-         "src/msc_group.cpp"
+         "src/msc_group.cpp" "src/mot_header.cpp"
     INCLUDE_DIRS "include"
     REQUIRES platform_core core)
