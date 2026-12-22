@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 92BA-957D-144D-09A7
+// uses-cert: stamp-file GOLD 9C61-79CD-8462-DFE7
 /// @file
 /// The fixed list of the peripheral checks, their names and the sizes of a
 /// reading. This file holds values only. The Wi-Fi is not listed: it is a
@@ -12,6 +12,9 @@
 namespace diag {
 
 /// Every peripheral the board must check before an image is confirmed.
+/// FlashU7 sits on the NVSPI of the Si4684: the radio service registers it
+/// and reads it through the tuner, read only and only with the analog domain
+/// powered; with the domain off it is NotRun.
 enum class PeripheralCheck {
     Charger,
     Gauge,

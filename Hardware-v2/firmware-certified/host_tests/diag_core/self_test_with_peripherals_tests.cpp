@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EEF3-612C-7A9F-0D7B
+// uses-cert: stamp-file GOLD F934-FD30-751F-5903
 /// @file
 /// Host tests of the peripherals added to the boot self-test, judged by the
 /// real confirm policy.
@@ -175,4 +175,16 @@ TEST(SelfTestWithPeripherals, NotRunStillWaitsAfterThreeWindows)
         .historyWrite = boot::HistoryHealth::Ok};
     EXPECT_EQ(policy.evaluate(old, source.report()),
               boot::ConfirmDecision::Wait);
+}
+
+/// U7 is behind the Si4684: until the radio service has read it, the image
+/// is not confirmed.
+// uses-cert: stamp GOLD 5E04-D427-F2C0-F598
+TEST(SelfTestWithPeripherals, AnUnreadU7HoldsTheConfirm)
+{
+    diag_test::FilledRegistry filled;
+    constexpr auto kU7 =
+        static_cast<std::size_t>(diag::PeripheralCheck::FlashU7);
+    filled.checks[kU7].outcome = Outcome::NotRun;
+    EXPECT_EQ(decisionFor(filled.registry), boot::ConfirmDecision::Wait);
 }

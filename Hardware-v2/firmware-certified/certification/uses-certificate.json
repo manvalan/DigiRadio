@@ -28,7 +28,7 @@
       "gold": 900
     },
     "function": {
-      "gold": 3862
+      "gold": 3863
     }
   },
   "failures": {},
@@ -37173,11 +37173,11 @@
       "language": "cpp",
       "lines": [
         2,
-        119
+        122
       ],
-      "sha256": "fba18c259c45f608437cd5108347dc931e8e83ac52eef819c394d3b80307df40",
+      "sha256": "d8b6ed73d87e49b7ddb4828b6c86dfeed446451ca8f533db55906ac290d971b2",
       "metrics": {
-        "length_lines": 118,
+        "length_lines": 121,
         "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -37188,7 +37188,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "92BA-957D-144D-09A7",
+      "stamp": "9C61-79CD-8462-DFE7",
       "children": []
     },
     {
@@ -128437,11 +128437,11 @@
       "language": "cpp",
       "lines": [
         2,
-        178
+        190
       ],
-      "sha256": "9c8760848a4a70b0d8d7a2a689e7c70eeff4c4d3e1a3416c78c2be4e4e71c9c8",
+      "sha256": "75e79d15e2e35e26e36f135bf21197c43b46c30ac79131e993c3a211d48fdf3b",
       "metrics": {
-        "length_lines": 161,
+        "length_lines": 172,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -128452,7 +128452,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "EEF3-612C-7A9F-0D7B",
+      "stamp": "F934-FD30-751F-5903",
       "children": [
         {
           "kind": "class",
@@ -129004,6 +129004,41 @@
           "level": "gold",
           "certified": true,
           "stamp": "1C6A-F739-F704-ABA3",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SelfTestWithPeripherals,AnUnreadU7HoldsTheConfirm)",
+          "path": "host_tests/diag_core/self_test_with_peripherals_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            183,
+            190
+          ],
+          "sha256": "7ddd4d11aef403011ec319b3a6a4f058f9eca5505dd0026bf19c926f10887e87",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5E04-D427-F2C0-F598",
           "children": []
         }
       ]
@@ -181573,5 +181608,5 @@
       ]
     }
   ],
-  "certificate_id": "15D7-8634-66C2-7B1D"
+  "certificate_id": "CAB8-AA13-D7EC-E7E7"
 }
