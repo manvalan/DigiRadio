@@ -1630,7 +1630,8 @@ add_test(NAME version_endpoint_tests COMMAND version_endpoint_tests)
 add_library(boot_shell_release
   ../components/boot_shell/src/idf_running_image.cpp
   ../components/boot_shell/src/idf_safe_ap_name.cpp
-  ../components/boot_shell/src/wifi_station_address.cpp)
+  ../components/boot_shell/src/wifi_station_address.cpp
+  ../components/boot_shell/src/idf_site_fetch.cpp)
 target_link_libraries(boot_shell_release PUBLIC net_api boot_shell_logic)
 
 add_executable(idf_running_image_tests
@@ -1638,6 +1639,12 @@ add_executable(idf_running_image_tests
 target_link_libraries(idf_running_image_tests PRIVATE boot_shell_release
   boot_shell_fakes GTest::gtest_main)
 add_test(NAME idf_running_image_tests COMMAND idf_running_image_tests)
+
+add_executable(idf_site_fetch_tests
+  boot_shell/idf_site_fetch_tests.cpp)
+target_link_libraries(idf_site_fetch_tests PRIVATE boot_shell_release
+  boot_shell_fakes GTest::gtest_main)
+add_test(NAME idf_site_fetch_tests COMMAND idf_site_fetch_tests)
 
 add_executable(idf_safe_ap_name_tests
   boot_shell/idf_safe_ap_name_tests.cpp)
@@ -3349,3 +3356,17 @@ add_executable(site_consent_hook_tests boot_core/site_consent_hook_tests.cpp)
 target_link_libraries(site_consent_hook_tests
   PRIVATE boot_core GTest::gtest_main Threads::Threads)
 add_test(NAME site_consent_hook_tests COMMAND site_consent_hook_tests)
+
+# The test site of the emulator is refused outside a test build.
+set(test_site ${CMAKE_CURRENT_SOURCE_DIR}/../main/test_site.cmake)
+foreach(case "none;;OFF" "test;https://t.example/m.json;ON"
+        "release;https://t.example/m.json;OFF" "http;http://t.example/m;ON")
+    list(GET case 0 name)
+    list(GET case 1 url)
+    list(GET case 2 build)
+    add_test(NAME test_site_${name}
+        COMMAND ${CMAKE_COMMAND} "-DURL=${url}" "-DTEST_BUILD=${build}"
+            -P ${test_site})
+endforeach()
+set_tests_properties(test_site_release test_site_http
+    PROPERTIES WILL_FAIL TRUE)

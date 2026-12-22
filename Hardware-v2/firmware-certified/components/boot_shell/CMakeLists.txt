@@ -52,6 +52,8 @@ idf_component_register(
         "src/idf_delay_api.cpp"
         "src/idf_task_api.cpp"
         "src/idf_running_image.cpp"
+        "src/idf_site_api.cpp"
+        "src/idf_site_fetch.cpp"
         "src/idf_mac_api.cpp"
         "src/idf_safe_ap_name.cpp"
         "src/idf_release_api.cpp"
@@ -61,4 +63,4 @@ idf_component_register(
              esp_driver_gpio
              esp_app_format esp_system esp_hw_support bootloader_support
              freertos esp_wifi esp_netif esp_event esp_http_server
-             esp_http_client esp_timer)
+             esp_http_client esp-tls mbedtls esp_timer)

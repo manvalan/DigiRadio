@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7917-DB07-E21C-C642
+// uses-cert: stamp-file GOLD B7A9-D21C-E471-DB39
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -7,6 +7,7 @@
 
 #include <array>
 
+#include "api/release_constants.hpp"
 #include "boot/wifi_roam_constants.hpp"
 #include "boot_shell/nvs_namespaces.hpp"
 #include "firmware_constants.hpp"
@@ -242,13 +243,25 @@ Maintenance::Maintenance(StorageSeams& storage, Persistence& persistence,
 {
 }
 
+/// The manifest must be of this board and of this project.
+// uses-cert: stamp GOLD 991D-37DB-971B-908C
+SiteReading::SiteReading(const core::IMonotonicClock& clock)
+    : fetch(boot_shell::SiteFetchParts{http, clock, kTestSiteUrl}),
+      approval(fetch, api::ExpectedRelease{
+                          api::BoardModel::DigiRadioV2,
+                          *api::ProjectName::make(api::kReleaseProjectName)})
+{
+}
+
 /// The consent is in RAM and starts Withheld at every boot; the route and
 /// the release site give it, the health member reads it.
-// uses-cert: stamp GOLD 6BD6-47F2-38C6-7F7D
+// uses-cert: stamp GOLD 6D11-F09B-DB39-AFEF
 Confirmation::Confirmation(StorageSeams& storage,
                            const core::IMonotonicClock& clock)
-    : gate{boot_shell::IdfBootStateQuery{storage.ota}},
-      siteHook(boot::SiteConsentParts{gate.approval, consent, gate.progress},
+    : gate{.image = boot_shell::IdfBootStateQuery{storage.ota},
+           .site = SiteReading{clock}},
+      siteHook(boot::SiteConsentParts{gate.site.approval, consent,
+                                      gate.progress},
                storage.app.runningImageDigest()),
       section(boot::ConfirmReadings{window, consent, gate.stability, siteHook},
               clock),

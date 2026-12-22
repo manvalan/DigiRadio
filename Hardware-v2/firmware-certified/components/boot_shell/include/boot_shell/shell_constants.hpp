@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6FAA-DB83-5033-BD2C
+// uses-cert: stamp-file GOLD C175-3536-2A7B-6621
 /// @file
 /// Names of the NVS storage the boot shell uses for the abnormal-reset
 /// counter, and the buffer sizes of the safe Wi-Fi values it reads.
@@ -64,5 +64,20 @@ constexpr char kBodyUnreadableAnswer[] = "{\"error\":\"body_unreadable\"}";
 /// for the password endpoint, which derives a PBKDF2 key and an SRP verifier
 /// on this task; 16 KB ran the whole scenario in the emulator.
 constexpr std::size_t kHttpServerStackBytes = 16384;
+
+/// Longest a fetch of the release site takes: the deadline of the confirm
+/// task.
+constexpr core::Delay<core::ms> kSiteFetchDeadline{15000};
+
+/// Bytes asked of the HTTPS client at a time, so that the deadline is
+/// looked at between them.
+constexpr std::size_t kSiteReadChunkBytes = 512;
+
+/// The only status a site answer is read with.
+constexpr std::uint16_t kHttpStatusOk = 200;
+
+/// The statuses of the redirects: from the first, before the second.
+constexpr std::uint16_t kHttpFirstRedirect = 300;
+constexpr std::uint16_t kHttpFirstClientError = 400;
 
 }  // namespace boot_shell

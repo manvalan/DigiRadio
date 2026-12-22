@@ -3,4 +3,16 @@ idf_component_register(
         "app_main.cpp"
         "wiring.cpp"
     INCLUDE_DIRS "."
-    REQUIRES core boot_core boot_shell ble_maint ble_shell commands)
+    REQUIRES core boot_core boot_shell ble_maint ble_shell commands net_api)
+
+# The test site of the emulator: see test_site.cmake.
+option(DIGIRADIO_TEST_BUILD "Emulator test build, never released" OFF)
+set(DIGIRADIO_TEST_SITE_URL "" CACHE STRING
+    "Manifest URL of an emulator test build; empty in every release")
+include("${CMAKE_CURRENT_LIST_DIR}/test_site.cmake")
+digiradio_check_test_site("${DIGIRADIO_TEST_SITE_URL}"
+    "${DIGIRADIO_TEST_BUILD}")
+if(NOT DIGIRADIO_TEST_SITE_URL STREQUAL "")
+    target_compile_definitions(${COMPONENT_LIB} PRIVATE
+        "DIGIRADIO_TEST_SITE_URL=\"${DIGIRADIO_TEST_SITE_URL}\"")
+endif()
