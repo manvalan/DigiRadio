@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F400-4312-68ED-E038
+// uses-cert: stamp-file GOLD EEA3-7914-6EF3-BCF9
 /// @file
 /// Host tests of the health section composed of parts.
 
@@ -18,13 +18,14 @@
 #include "boot/health_section_constants.hpp"
 #include "boot/json_constants.hpp"
 #include "group_health_test_constants.hpp"
+#include "../section_text.hpp"
 
 namespace {
 
-using boot::HealthSectionError;
+using boot::GroupHealthError;
 
 /// A part with a chosen name and value.
-// uses-cert: stamp GOLD 93A9-2C90-D549-62E2
+// uses-cert: stamp GOLD 165E-39E7-27C1-4A2A
 class FakePart final : public boot::IHealthSection {
 public:
     /// Part with a name and a value; nullopt is a failed rendering.
@@ -35,14 +36,18 @@ public:
     }
 
     /// The chosen name.
-    // uses-cert: stamp GOLD 22D9-F5E4-3F32-6724
-    [[nodiscard]] std::string_view name() const override { return name_; }
+    // uses-cert: stamp GOLD 5DA3-A19A-00C7-5C01
+    [[nodiscard]] boot::SectionName name() const override
+    {
+        return boot::SectionName::check(name_).value();
+    }
 
     /// The chosen value.
-    // uses-cert: stamp GOLD 5C08-1B8F-8314-D1BB
-    [[nodiscard]] std::optional<std::string> renderValue() const override
+    // uses-cert: stamp GOLD 45A7-5121-B834-BD25
+    [[nodiscard]] std::optional<boot::SectionValue> renderValue()
+        const override
     {
-        return value_;
+        return value_.and_then(boot::sectionValueOrNone);
     }
 
 private:
@@ -95,10 +100,11 @@ std::vector<FakePart> sizedParts(std::span<const std::string_view> names,
 }
 
 /// Why the group of these parts is refused; nullopt when it is accepted.
-// uses-cert: stamp GOLD A1DD-741A-45B0-90B6
-std::optional<HealthSectionError> refusal(
+// uses-cert: stamp GOLD 606E-291F-4EC6-8BB3
+std::optional<GroupHealthError> refusal(
     std::span<const boot::IHealthSection* const> parts,
-    std::string_view name = boot_test::kGroupName)
+    boot::SectionName name = boot::SectionName::fixed(
+        boot_test::kGroupName))
 {
     const auto group = boot::GroupHealthSection::make(name, parts);
     if (group.has_value()) {
@@ -108,13 +114,14 @@ std::optional<HealthSectionError> refusal(
 }
 
 /// The value written by the group of these parts, which must be accepted.
-// uses-cert: stamp GOLD C7A1-CC2C-272D-0E26
+// uses-cert: stamp GOLD 2322-B28D-D779-87C1
 std::string valueOf(const std::vector<FakePart>& parts)
 {
-    const auto group = boot::GroupHealthSection::make(boot_test::kGroupName,
+    const auto group = boot::GroupHealthSection::make(
+        boot::SectionName::fixed(boot_test::kGroupName),
                                                       pointersTo(parts));
     EXPECT_TRUE(group.has_value());
-    return group->renderValue().value_or(std::string{});
+    return boot_test::textOf(group->renderValue()).value_or(std::string{});
 }
 
 /// The two sample parts, the first with the given value.
@@ -127,16 +134,18 @@ std::vector<FakePart> samplePair(std::optional<std::string> first)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 1200-D31E-24B1-55B4
+// uses-cert: stamp GOLD 42A3-D02F-D551-ED5D
 TEST(GroupHealthSection, KeepsItsNameAndWritesThePartsInOrder)
 {
     const auto parts = samplePair(boot_test::kFirstPartValue);
     const auto pointers = pointersTo(parts);
-    const auto group = boot::GroupHealthSection::make(boot_test::kGroupName,
+    const auto group = boot::GroupHealthSection::make(
+        boot::SectionName::fixed(boot_test::kGroupName),
                                                       pointers);
     ASSERT_TRUE(group.has_value());
-    EXPECT_EQ(group->name(), boot_test::kGroupName);
-    EXPECT_EQ(group->renderValue(), boot_test::kTwoPartsObject);
+    EXPECT_EQ(group->name().text(), boot_test::kGroupName);
+    EXPECT_EQ(boot_test::textOf(group->renderValue()),
+              boot_test::kTwoPartsObject);
 }
 
 // uses-cert: stamp GOLD 0C9B-3B1F-5EE2-F748
@@ -145,50 +154,49 @@ TEST(GroupHealthSection, WithoutPartsIsAnEmptyObject)
     EXPECT_EQ(valueOf({}), "{}");
 }
 
-// uses-cert: stamp GOLD 2CB9-79CF-ECC3-E636
+// uses-cert: stamp GOLD 1CA0-C531-21AD-4E59
 TEST(GroupHealthSection, TakesSevenPartsAndRefusesEight)
 {
     const auto seven = plainParts(boot::kMaxHealthParts, "true");
     EXPECT_EQ(refusal(pointersTo(seven)), std::nullopt);
     const auto eight = plainParts(boot_test::kPlainNames.size(), "true");
-    EXPECT_EQ(refusal(pointersTo(eight)), HealthSectionError::TooMany);
+    EXPECT_EQ(refusal(pointersTo(eight)), GroupHealthError::TooMany);
 }
 
-// uses-cert: stamp GOLD 29F3-59CF-0215-4BDC
+// uses-cert: stamp GOLD 9696-A455-B40F-649E
 TEST(GroupHealthSection, RefusesAMissingPart)
 {
     const std::vector<const boot::IHealthSection*> parts{nullptr};
-    EXPECT_EQ(refusal(parts), HealthSectionError::MissingSection);
+    EXPECT_EQ(refusal(parts), GroupHealthError::MissingSection);
 }
 
-// uses-cert: stamp GOLD D581-765B-CA39-5F39
-TEST(GroupHealthSection, RefusesEmptyNames)
-{
-    EXPECT_EQ(refusal({}, ""), HealthSectionError::EmptyName);
-    const FakePart nameless("", "true");
-    const std::vector<const boot::IHealthSection*> parts{&nameless};
-    EXPECT_EQ(refusal(parts), HealthSectionError::EmptyName);
-}
-
-// uses-cert: stamp GOLD 6F13-34A7-0BA4-9626
-TEST(GroupHealthSection, RefusesDoubleAndTooLongPartNames)
+// uses-cert: stamp GOLD 31A0-4DC8-AD85-44CF
+TEST(GroupHealthSection, RefusesDoublePartNames)
 {
     const FakePart part("a", "true");
     const std::vector<const boot::IHealthSection*> twice{&part, &part};
-    EXPECT_EQ(refusal(twice), HealthSectionError::DuplicateName);
-    const FakePart longNamed(boot_test::kTooLongPartName, "true");
-    const std::vector<const boot::IHealthSection*> parts{&longNamed};
-    EXPECT_EQ(refusal(parts), HealthSectionError::NameTooLong);
+    EXPECT_EQ(refusal(twice), GroupHealthError::DuplicateName);
 }
 
-// uses-cert: stamp GOLD F57E-0171-2350-EFE2
+/// The names refused by the group before are not names at all.
+// uses-cert: stamp GOLD 7FDD-E24B-1D0B-58FB
+TEST(GroupHealthSection, EmptyAndTooLongNamesCannotBeMade)
+{
+    EXPECT_EQ(boot::SectionName::check("").error(),
+              boot::SectionNameError::Empty);
+    EXPECT_EQ(
+        boot::SectionName::check(boot_test::kTooLongPartName).error(),
+        boot::SectionNameError::TooLong);
+}
+
+// uses-cert: stamp GOLD 2A4D-8C6D-D507-3E35
 TEST(GroupHealthSection, RefusesPartsWhoseQuotasDoNotFit)
 {
     std::vector<FakePart> parts;
     for (const auto name : boot_test::kOverflowNames) {
         parts.emplace_back(name, "true");
     }
-    EXPECT_EQ(refusal(pointersTo(parts)), HealthSectionError::QuotaOverflow);
+    EXPECT_EQ(refusal(pointersTo(parts)), GroupHealthError::QuotaOverflow);
 }
 
 // uses-cert: stamp GOLD F9B8-A435-D69B-ED60

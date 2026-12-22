@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5353-2391-762F-2F47
+// uses-cert: stamp-file GOLD 9DD6-EE0F-0EE7-48BA
 /// @file
 /// Tests of the incremental SigmaStudio+ frame parser.
 
@@ -9,6 +9,7 @@
 
 #include "dsp/sigma_parser.hpp"
 #include "sigma_frames.hpp"
+#include "sigma_test_constants.hpp"
 
 namespace dsp::test {
 namespace {
@@ -140,6 +141,17 @@ TEST(SigmaFrameParser, RefusesOversizeAndEmptyReads)
     expectRefused(parser);
     parser.reset();
     EXPECT_FALSE(parser.feed(readFrame(kSigmaDataAddress, 0)));
+}
+
+// uses-cert: stamp GOLD BF1D-A3DA-38D9-CC04
+TEST(SigmaFrameParser, TakesTheLargestMessage)
+{
+    SigmaFrameParser parser;
+    EXPECT_TRUE(parser.feed(writeFrame(kSigmaDm1Address, kSigmaLargest)));
+    const auto write = std::get<SigmaWrite>(parser.next().value());
+    EXPECT_EQ(write.data.size(), kSigmaLargest);
+    parser.reset();
+    EXPECT_TRUE(parser.feed(readFrame(kSigmaDm1Address, kSigmaLargest)));
 }
 
 // uses-cert: stamp GOLD 6FE5-A719-36D0-C3BD

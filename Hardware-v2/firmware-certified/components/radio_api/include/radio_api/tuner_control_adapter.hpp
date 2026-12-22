@@ -1,0 +1,79 @@
+// uses-cert: stamp-file GOLD 35DC-A0A1-3E14-ACE7
+/// @file
+/// The radio behind the tuner port of the HTTP layer.
+#pragma once
+
+#include <optional>
+
+#include "api/tuner_control.hpp"
+#include "radio/radio_health_source.hpp"
+#include "radio/service_list_box.hpp"
+#include "radio/time_seams.hpp"
+#include "radio/wait_time.hpp"
+#include "radio_api/radio_command_queue.hpp"
+
+namespace radio_api {
+
+/// What the adapter is given. All must outlive it.
+// uses-cert: stamp GOLD 195A-F360-4BCA-8452
+struct TunerAdapterPorts {
+    /// The way to the radio task.
+    IRadioCommandQueue& queue;
+    /// The published health.
+    const radio::IRadioHealthSource& health;
+    /// The published DAB services.
+    const radio::IServiceListSource& services;
+    /// The clock the deadlines are told on.
+    const radio::IClockMs& clock;
+};
+
+/// Implements api::ITunerControl over the radio task. status() and
+/// services() read what is published and ask nothing of the radio. tune()
+/// and play() answer synchronously, each within one budget
+/// (reply_budget_constants.hpp). It never powers the analog side.
+// uses-cert: stamp GOLD AA30-57DF-3A90-5E11
+class TunerControlAdapter final : public api::ITunerControl {
+public:
+    /// The collaborators must outlive the adapter.
+    explicit TunerControlAdapter(const TunerAdapterPorts& ports) noexcept;
+
+    /// The state of the tuner as last published; it never fails.
+    [[nodiscard]] std::expected<api::TunerStatusView, api::PortFailure>
+    status() const override;
+
+    /// Tunes, booting the band when needed. Rejected, with nothing asked of
+    /// the radio, for a frequency or index outside the plan. The antenna
+    /// capacitor override is not supported and is ignored.
+    [[nodiscard]] std::expected<api::TunerStatusView, api::PortFailure> tune(
+        const api::TuneRequest& request) override;
+
+    /// Plays a service, loading the list first when none is published.
+    [[nodiscard]] std::expected<void, api::PortFailure> play(
+        const api::PlayRequest& request) override;
+
+    /// Not supported: always Unavailable.
+    [[nodiscard]] std::expected<std::uint32_t, api::PortFailure> seek(
+        api::SeekDirection direction) override;
+
+    /// The programmes of the list last published; none when there is no
+    /// list.
+    [[nodiscard]] std::expected<std::vector<api::DabServiceView>,
+                                api::PortFailure>
+    services() const override;
+
+private:
+    /// The instant the budget ends.
+    [[nodiscard]] radio::Deadline deadlineAfter(radio::WaitMs budget) const;
+
+    /// Submits a command; the health after it when it worked.
+    [[nodiscard]] std::expected<radio::RadioHealth, api::PortFailure> run(
+        const radio::RadioCommand& command, radio::Deadline deadline);
+
+    /// Loads the list when none, or an empty one, is published.
+    [[nodiscard]] std::expected<void, api::PortFailure> ensureList(
+        radio::Deadline deadline);
+
+    TunerAdapterPorts ports_;
+};
+
+}  // namespace radio_api

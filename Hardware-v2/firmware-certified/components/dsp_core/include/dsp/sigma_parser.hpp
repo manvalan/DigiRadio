@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A2A6-8BF0-CC42-C975
+// uses-cert: stamp-file GOLD 2B35-9DC0-1F37-3FDF
 /// @file
 /// Incremental parser of the SigmaStudio+ requests. Pure.
 #pragma once
@@ -17,9 +17,9 @@ namespace dsp {
 /// Fed with arbitrary chunks, it offers the requests one at a time. An
 /// unknown command, a wrong or oversize length, or more bytes than
 /// kSigmaBufferBytes make it refuse all input until reset(). Take every
-/// request (next, drop) after each feed: chunks of up to one largest frame
-/// then always fit.
-// uses-cert: stamp GOLD 6E39-9266-859C-812A
+/// request (next, drop) after each feed: chunks of up to kSigmaReceiveBytes
+/// then always fit. The buffer is reserved at the first feed.
+// uses-cert: stamp GOLD 6213-7228-A0DC-9493
 class SigmaFrameParser {
 public:
     /// Takes the next bytes of the stream.
