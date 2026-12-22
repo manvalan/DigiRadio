@@ -21,6 +21,7 @@ idf_component_register(
          "src/adjacent_merge.cpp" "src/fm_hit_job.cpp"
          "src/name_order.cpp" "src/fm_name_job.cpp" "src/fm_scan_job.cpp"
          "src/dab_ensemble_reader.cpp" "src/dab_sweep_job.cpp"
+         "src/spectrum_jobs.cpp"
          "src/tuner_link.cpp"
          "src/stc_waiter.cpp"
          "src/boot_status.cpp"
