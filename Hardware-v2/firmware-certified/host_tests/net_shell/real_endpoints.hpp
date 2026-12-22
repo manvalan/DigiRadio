@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B9EE-9288-09DF-D61C
+// uses-cert: stamp-file GOLD EB2A-23B3-A927-1E05
 /// @file
 /// Every real endpoint of net_api over its fake port, as the ApiServer tests
 /// compose them.
@@ -11,6 +11,7 @@
 #include "api/calibration_endpoints.hpp"
 #include "api/clock_endpoint.hpp"
 #include "api/diag_endpoint.hpp"
+#include "api/dsp_bridge_endpoint.hpp"
 #include "api/dsp_features_endpoint.hpp"
 #include "api/dsp_param_endpoint.hpp"
 #include "api/enhancement_endpoints.hpp"
@@ -36,6 +37,7 @@
 #include "fake_battery_fitment.hpp"
 #include "fake_diag_source.hpp"
 #include "fake_dsp_features.hpp"
+#include "fake_sigma_bridge.hpp"
 #include "fake_dsp_params.hpp"
 #include "fake_enhancement_control.hpp"
 #include "fake_esp_http_api.hpp"
@@ -309,8 +311,24 @@ struct SoundSide {
     }
 };
 
+/// The bridge endpoints over their fake service.
+// uses-cert: stamp GOLD 8FD3-3D35-3B27-B06D
+struct BridgeSide {
+    // uses-cert: stamp GOLD 6051-AB9E-60FD-2EBC
+    explicit BridgeSide(const api::ICommandGate& gate)
+        : on({dispatcher, service, gate}, api::BridgeSwitch::On),
+          off({dispatcher, service, gate}, api::BridgeSwitch::Off)
+    {
+    }
+
+    commands::CommandDispatcher dispatcher;
+    api_test::FakeSigmaBridge service;
+    api::DspBridgeEndpoint on;
+    api::DspBridgeEndpoint off;
+};
+
 /// The real DSP endpoints over their fake ports.
-// uses-cert: stamp GOLD DC88-A9E0-CC22-989B
+// uses-cert: stamp GOLD 9265-8EC9-AB21-037F
 struct DspSide {
     // uses-cert: stamp GOLD FDAC-2CA1-60EF-A24B
     explicit DspSide(Ports& ports)
@@ -328,8 +346,11 @@ struct DspSide {
     api::DspFeaturesEndpoint features;
 
     /// The references the server takes.
-    // uses-cert: stamp GOLD 9E0F-8242-00FA-2ABF
-    net_shell::DspApiEndpoints all() { return {levels, vu, params, features}; }
+    // uses-cert: stamp GOLD A44F-851E-0BA9-A61D
+    net_shell::DspApiEndpoints all(BridgeSide& bridge)
+    {
+        return {levels, vu, params, features, bridge.on, bridge.off};
+    }
 };
 
 /// The preset endpoints over their fake bank.
@@ -359,17 +380,18 @@ struct PresetSide {
 };
 
 /// The sides of the sound and of the DSP.
-// uses-cert: stamp GOLD A83E-A975-2A60-6BCB
+// uses-cert: stamp GOLD 4C0C-BC48-2CDC-2359
 struct SoundSides {
-    // uses-cert: stamp GOLD C939-9D21-BAEC-F5AC
+    // uses-cert: stamp GOLD 3471-B9ED-A50F-1C9E
     explicit SoundSides(Ports& ports)
-        : sound(ports), dsp(ports), presets(ports)
+        : sound(ports), dsp(ports), presets(ports), bridge(ports.gate)
     {
     }
 
     SoundSide sound;
     DspSide dsp;
     PresetSide presets;
+    BridgeSide bridge;
 };
 
 /// The sides of the extended routes.
@@ -407,7 +429,7 @@ struct LongSide {
 };
 
 /// Every real endpoint over its fake port.
-// uses-cert: stamp GOLD 0CE2-27AF-7276-1F7A
+// uses-cert: stamp GOLD AD9A-65F6-FDCE-89C7
 struct RealEndpoints {
     Ports ports;
     TunerSide tuner{ports};
@@ -428,7 +450,7 @@ struct RealEndpoints {
     }
 
     /// The references the server takes.
-    // uses-cert: stamp GOLD 7770-46A9-A64B-6E81
+    // uses-cert: stamp GOLD EE03-1448-71EF-F730
     net_shell::ApiEndpoints all()
     {
         return {{tuner.status, tuner.services, tuner.tune, tuner.play,
@@ -436,7 +458,8 @@ struct RealEndpoints {
                   extended.meters.spectrum,
                   {extended.meters.slides, ports.gate},
                   extended.calibration.antenna}},
-                audio.sound.all(audio.dsp.all(), audio.presets.all()),
+                audio.sound.all(audio.dsp.all(audio.bridge),
+                                audio.presets.all()),
                 {stations.list, stations.remove, stations.reorder,
                  stations.reset, stations.tune},
                 diag,

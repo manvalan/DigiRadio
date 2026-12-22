@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D16B-1BFC-02FF-3153
+// uses-cert: stamp-file GOLD 3904-9D14-CE41-FA80
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -163,6 +163,9 @@ constexpr std::string_view kEsp32 = "esp32";
 constexpr std::string_view kOutBt = "out_bt";
 constexpr std::string_view kOutLine = "out_line";
 constexpr std::string_view kBands = "bands";
+/// Member of the bridge body.
+constexpr std::string_view kPeer = "peer";
+
 /// Members of the preset bodies.
 constexpr std::string_view kId = "id";
 constexpr std::string_view kSlot = "slot";
@@ -362,5 +365,9 @@ constexpr std::string_view kInvalidFeatures = "invalid_features";
 
 /// Reason of a recall of an empty slot.
 constexpr std::string_view kEmptySlot = "empty_slot";
+
+/// Reasons of a bridge that cannot open.
+constexpr std::string_view kNoMemory = "no_memory";
+constexpr std::string_view kAlreadyOpen = "already_open";
 
 }  // namespace api::tokens

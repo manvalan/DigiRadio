@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 50A3-9EAB-83F3-6F30
+// uses-cert: stamp-file GOLD 93A1-429E-9A15-8ABC
 /// @file
 /// Paths of the application API and the sizes of its route tables.
 #pragma once
@@ -154,6 +154,12 @@ constexpr char kPresetDeletePath[] = "/api/audio/presets/delete";
 /// Default presets of the sources.
 constexpr char kPresetDefaultsPath[] = "/api/audio/presets/defaults";
 
+/// The SigmaStudio+ bridge, opened.
+constexpr char kBridgeOnPath[] = "/api/dsp/bridge/on";
+
+/// The SigmaStudio+ bridge, closed.
+constexpr char kBridgeOffPath[] = "/api/dsp/bridge/off";
+
 /// Rows of the tuner routes answered on the server task.
 constexpr std::size_t kTunerRouteCount = 4;
 
@@ -179,7 +185,7 @@ constexpr std::size_t kTimerRouteCount = 6;
 constexpr std::size_t kRadioRouteCount = 6;
 
 /// Rows of the audio and DSP routes.
-constexpr std::size_t kDspRouteCount = 15;
+constexpr std::size_t kDspRouteCount = 17;
 
 /// Rows of the routes that send a binary body in blocks.
 constexpr std::size_t kSlideRouteCount = 1;
