@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 127D-FE4D-7385-C48B
+// uses-cert: stamp-file GOLD 0412-9A33-A296-B02A
 /// @file
 /// Window in which the BT1058 is visible for pairing.
 #pragma once
@@ -8,6 +8,7 @@
 
 #include "bt1058/bt_at_line.hpp"
 #include "bt1058/bt_command_channel.hpp"
+#include "core/point.hpp"
 
 namespace bt1058 {
 
@@ -34,14 +35,13 @@ enum class PairingHealth : std::uint8_t {
 /// The pairing window, confirmed by the module: Closed until a command opens
 /// it, then Opening until OK to PairOn, Open until a command closes it or
 /// kBtPairWindowMs have passed, Closing until OK to PairOff. It does no I/O:
-/// it says which line is to be sent, on the time it is given (32-bit
-/// milliseconds, with wrap).
-// uses-cert: stamp GOLD D83A-61B2-C0BB-20DA
+/// it says which line is to be sent, on the instant it is given.
+// uses-cert: stamp GOLD B382-AE1A-BF5B-67FA
 class BtPairingWindow {
 public:
     /// Asks for the window, or renews it: it lasts from this time on. An
     /// open window stays open with nothing to send.
-    void open(std::uint32_t nowMs) noexcept;
+    void open(core::Instant<core::ms> now) noexcept;
 
     /// Starts closing a window that is opening or open. Otherwise nothing.
     void close() noexcept;
@@ -51,7 +51,7 @@ public:
     void closeAtStart() noexcept;
 
     /// Closes the window when its time has passed.
-    void tick(std::uint32_t nowMs) noexcept;
+    void tick(core::Instant<core::ms> now) noexcept;
 
     /// The module lost its power or is being reset: Closed, with nothing to
     /// send.
@@ -96,7 +96,7 @@ private:
     Line line_ = Line::Due;
     Start start_ = Start::Owed;
     std::uint32_t failures_ = 0;
-    std::uint32_t openedMs_ = 0;
+    core::Instant<core::ms> opened_{core::Delay<core::ms>{0}};
 };
 
 }  // namespace bt1058

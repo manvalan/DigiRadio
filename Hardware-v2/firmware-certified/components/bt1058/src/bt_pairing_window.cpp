@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6D5E-613C-E5E4-D766
+// uses-cert: stamp-file GOLD DDBF-D6CE-F7F5-3C38
 /// @file
 /// Pairing window of the BT1058.
 
@@ -11,17 +11,17 @@
 
 namespace bt1058 {
 
-// uses-cert: stamp GOLD 4623-5C0A-3BE3-1602
-void BtPairingWindow::open(std::uint32_t nowMs) noexcept
+// uses-cert: stamp GOLD AF42-5C5E-83C0-4F98
+void BtPairingWindow::open(core::Instant<core::ms> now) noexcept
 {
-    openedMs_ = nowMs;
+    opened_ = now;
     if (state_ == BtPairingState::Closed ||
         state_ == BtPairingState::Closing) {
         enter(BtPairingState::Opening);
     }
 }
 
-// uses-cert: stamp GOLD FF0D-03B4-EDF0-DA67
+// uses-cert: stamp GOLD 263E-0E69-635C-4DE9
 void BtPairingWindow::close() noexcept
 {
     if (state_ == BtPairingState::Opening || state_ == BtPairingState::Open) {
@@ -29,7 +29,7 @@ void BtPairingWindow::close() noexcept
     }
 }
 
-// uses-cert: stamp GOLD C65A-88D6-9900-43CC
+// uses-cert: stamp GOLD A3F7-C681-28E4-C362
 void BtPairingWindow::closeAtStart() noexcept
 {
     if (start_ == Start::Owed && state_ == BtPairingState::Closed) {
@@ -38,16 +38,15 @@ void BtPairingWindow::closeAtStart() noexcept
     start_ = Start::Done;
 }
 
-// uses-cert: stamp GOLD 69C7-DBF0-DCD3-5E21
-void BtPairingWindow::tick(std::uint32_t nowMs) noexcept
+// uses-cert: stamp GOLD 19AC-48C4-6AD1-5285
+void BtPairingWindow::tick(core::Instant<core::ms> now) noexcept
 {
-    // The unsigned difference stays right across the wrap of the time.
-    if (nowMs - openedMs_ >= kBtPairWindowMs) {
+    if (now - opened_ >= core::Delay<core::ms>{kBtPairWindowMs}) {
         close();
     }
 }
 
-// uses-cert: stamp GOLD 37A3-9853-E1B6-3894
+// uses-cert: stamp GOLD BAB8-DAF4-DE48-F071
 void BtPairingWindow::forget() noexcept
 {
     state_ = BtPairingState::Closed;
@@ -56,10 +55,10 @@ void BtPairingWindow::forget() noexcept
     failures_ = 0;
 }
 
-// uses-cert: stamp GOLD 4858-F344-A31D-4201
+// uses-cert: stamp GOLD 3F6C-1F8D-CD71-99CC
 void BtPairingWindow::markSent() noexcept { line_ = Line::Sent; }
 
-// uses-cert: stamp GOLD 4E7F-B7E0-1748-650D
+// uses-cert: stamp GOLD 8375-F52D-0BCF-AC3F
 void BtPairingWindow::onAnswer(BtAnswerOutcome outcome) noexcept
 {
     const Line answered = line_;
@@ -69,10 +68,10 @@ void BtPairingWindow::onAnswer(BtAnswerOutcome outcome) noexcept
     }
 }
 
-// uses-cert: stamp GOLD 548D-468F-436C-3C24
+// uses-cert: stamp GOLD DE92-F276-EF4E-05E9
 BtPairingState BtPairingWindow::state() const noexcept { return state_; }
 
-// uses-cert: stamp GOLD 94C6-7A20-5B61-68AF
+// uses-cert: stamp GOLD CC74-7A15-AE44-4675
 PairingHealth BtPairingWindow::health() const noexcept
 {
     const bool stuck = state_ == BtPairingState::Closing &&
@@ -80,7 +79,7 @@ PairingHealth BtPairingWindow::health() const noexcept
     return stuck ? PairingHealth::Stuck : PairingHealth::Ok;
 }
 
-// uses-cert: stamp GOLD 0A82-CBCF-2FB8-D6AA
+// uses-cert: stamp GOLD 2FD5-8D2B-DFDE-1DD6
 std::optional<BtAtCommand> BtPairingWindow::pending() const noexcept
 {
     if (line_ != Line::Due || health() == PairingHealth::Stuck) {
@@ -95,7 +94,7 @@ std::optional<BtAtCommand> BtPairingWindow::pending() const noexcept
     return std::nullopt;
 }
 
-// uses-cert: stamp GOLD C595-7874-FEA3-56E4
+// uses-cert: stamp GOLD B7F3-740B-63EA-22C5
 void BtPairingWindow::enter(BtPairingState state) noexcept
 {
     state_ = state;
@@ -106,7 +105,7 @@ void BtPairingWindow::enter(BtPairingState state) noexcept
     }
 }
 
-// uses-cert: stamp GOLD 7A5F-4728-4AA2-168F
+// uses-cert: stamp GOLD C381-DA88-FDC0-7857
 void BtPairingWindow::takeAnswer(BtAnswerOutcome outcome) noexcept
 {
     const bool opening = state_ == BtPairingState::Opening;

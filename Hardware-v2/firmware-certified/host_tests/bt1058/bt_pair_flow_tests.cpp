@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A28F-93A2-C634-2308
+// uses-cert: stamp-file GOLD A669-B4CB-CEA1-FC16
 /// @file
 /// Tests of the pairing window through the session and the service of the
 /// BT1058: the closing of the start, the retries and the reset.
@@ -13,6 +13,7 @@
 
 namespace {
 
+using bt1058_test::at;
 using bt1058::BtPairingState;
 using bt1058::ModuleSignal;
 using bt1058_test::kPairOff;
@@ -33,11 +34,11 @@ TEST_F(SessionFixture, PairOffIsSentOnceAsSoonAsTheSettingsAreDone)
     EXPECT_EQ(count(kPairOff), 1);
 }
 
-// uses-cert: stamp GOLD 46AB-8644-9193-CE59
+// uses-cert: stamp GOLD 3CD3-875B-ECC9-0778
 TEST_F(SessionFixture, ThreeUnansweredPairOffsLoseTheModule)
 {
     settle();
-    session_.openPairing(nowMs_);
+    session_.openPairing(at(nowMs_));
     ASSERT_EQ(write(), kPairOn);
     say("OK");
     session_.consumeSignal();

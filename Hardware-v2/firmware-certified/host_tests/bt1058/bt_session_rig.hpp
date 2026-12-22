@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4CED-90DF-F9A7-B81C
+// uses-cert: stamp-file GOLD 0F98-C6D9-6073-31BD
 /// @file
 /// Fixture of the tests of the conversation with a powered BT1058.
 #pragma once
@@ -13,6 +13,7 @@
 
 #include "bt1058/bt_module_session.hpp"
 #include "bt1058/bt_session_constants.hpp"
+#include "bt_instants.hpp"
 #include "bt_module_model.hpp"
 #include "bt_test_constants.hpp"
 
@@ -29,35 +30,35 @@ constexpr std::string_view kPairOn = "AT+PAIR=1\r\n";
 constexpr std::string_view kPairOff = "AT+PAIR=0\r\n";
 
 /// Fixture: a session ticked by hand, and every line it wrote.
-// uses-cert: stamp GOLD 32A6-67D4-7FC5-C3AB
+// uses-cert: stamp GOLD E53F-C421-3719-C889
 class SessionFixture : public ::testing::Test {
 protected:
     bt1058::BtModuleSession session_;
     std::vector<std::string> written_;
     std::uint32_t nowMs_ = kStartMs;
 
-    // uses-cert: stamp GOLD A7C3-4B54-3D16-AFCD
+    // uses-cert: stamp GOLD 35DB-E0B4-B225-7772
     void say(std::string_view line)
     {
-        session_.onEvent(bt1058::parseBtLine(line), nowMs_);
+        session_.onEvent(bt1058::parseBtLine(line), at(nowMs_));
     }
 
-    // uses-cert: stamp GOLD C206-1384-60E3-7655
+    // uses-cert: stamp GOLD B2AF-4838-F084-1ECD
     void tickAt(std::uint32_t nowMs, BtPhase phase = BtPhase::Ready)
     {
         nowMs_ = nowMs;
-        session_.tick(nowMs_, phase);
+        session_.tick(at(nowMs_), phase);
     }
 
     /// Writes the pending line, if any, and returns it.
-    // uses-cert: stamp GOLD AEC0-119A-485C-698E
+    // uses-cert: stamp GOLD 49F4-FA02-AAF9-C142
     std::string write()
     {
-        const auto out = session_.nextLine(nowMs_);
+        const auto out = session_.nextLine(at(nowMs_));
         if (!out) {
             return {};
         }
-        session_.markWritten(out->owner, nowMs_);
+        session_.markWritten(out->owner, at(nowMs_));
         written_.emplace_back(out->line);
         return written_.back();
     }

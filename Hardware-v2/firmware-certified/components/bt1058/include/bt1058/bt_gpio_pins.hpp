@@ -18,7 +18,7 @@ namespace bt1058 {
 /// supply was being cut; only the few microseconds between that read and the
 /// write stay open. A pin that fails is counted: IBtPins has no way to
 /// return the error, and the call is not repeated.
-// uses-cert: stamp GOLD 71E8-0A8C-BBB4-333E
+// uses-cert: stamp GOLD EBE6-91B5-1E11-C385
 class BtGpioPins final : public IBtPins {
 public:
     /// Takes the RESET pin (kPinBtReset) and the SYS_CTRL pin

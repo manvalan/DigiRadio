@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 09D3-149E-2F80-967E
+// uses-cert: stamp-file GOLD F718-A7A9-0D55-506D
 /// @file
 /// What the module offers on top of the link: the pairing window and the
 /// A2DP state. No input or output.
@@ -12,11 +12,12 @@
 #include "bt1058/bt_command_channel.hpp"
 #include "bt1058/bt_event.hpp"
 #include "bt1058/bt_pairing_window.hpp"
+#include "core/point.hpp"
 
 namespace bt1058 {
 
 /// The pairing window with the refusals of its commands, and the A2DP state.
-// uses-cert: stamp GOLD 5A07-B608-57DC-6626
+// uses-cert: stamp GOLD 6C5F-DABC-C598-BB93
 class BtLinkFeatures {
 public:
     /// Takes in one event of the module, for the A2DP state.
@@ -27,10 +28,10 @@ public:
     void onAnswer(const BtCommandAnswer& answer) noexcept;
 
     /// Closes the pairing window when its time has passed.
-    void tick(std::uint32_t nowMs) noexcept;
+    void tick(core::Instant<core::ms> now) noexcept;
 
     /// Makes the module visible for pairing, or renews the window.
-    void openPairing(std::uint32_t nowMs) noexcept;
+    void openPairing(core::Instant<core::ms> now) noexcept;
 
     /// Ends the visibility for pairing.
     void closePairing() noexcept;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A4BA-D6C6-5AE9-B81A
+// uses-cert: stamp-file GOLD 05BC-4996-EFDF-2868
 /// @file
 /// The conversation with a powered BT1058, with no input or output.
 #pragma once
@@ -13,6 +13,7 @@
 #include "bt1058/bt_link_watch.hpp"
 #include "bt1058/bt_power_sequencer.hpp"
 #include "bt1058/bt_settings_supervisor.hpp"
+#include "core/point.hpp"
 #include "boot/bt_status.hpp"
 
 namespace bt1058 {
@@ -26,30 +27,30 @@ struct BtOutgoing {
     BtCommandOwner owner;
 };
 
-/// Decides what to say to the module and takes in what it says, on the time
-/// it is given (32-bit milliseconds, with wrap). The caller reads the lines,
+/// Decides what to say to the module and takes in what it says, on the
+/// instant it is given. The caller reads the lines,
 /// writes the ones of nextLine() and tells the phase of the power sequence.
 /// One command is in flight at a time: any in phase Ready, only the ping in
 /// phase WaitingModule. When the settings are done the pairing window is
 /// closed once. Off, ResetLow and NoAnswer drop the pairing window.
-// uses-cert: stamp GOLD 5D37-95D8-BD02-B26E
+// uses-cert: stamp GOLD 9679-A756-B825-E664
 class BtModuleSession {
 public:
     /// Takes in one line of the module.
-    void onEvent(const BtEvent& event, std::uint32_t nowMs);
+    void onEvent(const BtEvent& event, core::Instant<core::ms> now);
 
     /// Moves on to the time and to the phase of the power sequence.
-    void tick(std::uint32_t nowMs, BtPhase phase);
+    void tick(core::Instant<core::ms> now, BtPhase phase);
 
     /// The line to write now, when there is one: settings first, then the
     /// pairing window, then the query of the A2DP state every
     /// kBtA2dpPollPeriodMs while Ready with the settings done, then the
     /// ping.
     [[nodiscard]] std::optional<BtOutgoing> nextLine(
-        std::uint32_t nowMs) const;
+        core::Instant<core::ms> now) const;
 
     /// Records that the line of nextLine() was written.
-    void markWritten(BtCommandOwner owner, std::uint32_t nowMs);
+    void markWritten(BtCommandOwner owner, core::Instant<core::ms> now);
 
     /// What the power sequencer is to be told: Lost also when the pairing
     /// window cannot be closed.
@@ -59,7 +60,7 @@ public:
     void consumeSignal() noexcept;
 
     /// Makes the module visible for pairing, or renews the window.
-    void openPairing(std::uint32_t nowMs) noexcept;
+    void openPairing(core::Instant<core::ms> now) noexcept;
 
     /// Ends the visibility for pairing.
     void closePairing() noexcept;
@@ -71,8 +72,8 @@ public:
     [[nodiscard]] boot::BtStatus status(BtPhase phase) const noexcept;
 
 private:
-    void routeAnswer(std::uint32_t nowMs);
-    void enterPhase(std::uint32_t nowMs, BtPhase phase);
+    void routeAnswer(core::Instant<core::ms> now);
+    void enterPhase(core::Instant<core::ms> now, BtPhase phase);
 
     BtCommandChannel channel_;
     BtSettingsSupervisor settings_;

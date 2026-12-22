@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 34CF-6EF6-4ED7-21D6
+// uses-cert: stamp-file GOLD BE2B-F192-41A6-4F92
 /// @file
 /// Periodic service of the BT1058: the UART, the pins and the status around
 /// the power sequencer and the module session.
@@ -15,6 +15,7 @@
 #include "bt1058/bt_remote_cells.hpp"
 #include "bt1058/bt_serial_hookup.hpp"
 #include "boot/bt_status.hpp"
+#include "core/point.hpp"
 #include "core/periodic.hpp"
 #include "core/power_epoch.hpp"
 #include "platform/uart_lines.hpp"
@@ -46,7 +47,7 @@ struct Bt1058ServiceParts {
 /// bytes only while the lines are connected.
 /// A supply cut and raised between two ticks is taken as an Off and then an
 /// On in the same tick: lines, reset and session start over.
-// uses-cert: stamp GOLD A5F3-89D3-1B1C-F642
+// uses-cert: stamp GOLD 82A4-DAB9-894E-1F25
 class Bt1058Service final : public core::IPeriodic {
 public:
     /// Works with the given parts.
@@ -67,12 +68,12 @@ private:
     /// Whether the service still works.
     enum class Run { Active, Stopped };
 
-    void listen(AnalogState analog, std::uint32_t nowMs);
-    void advance(std::uint32_t nowMs);
-    void stepWith(AnalogState analog, std::uint32_t nowMs);
-    void readModule(std::uint32_t nowMs);
-    void takeLines(std::uint32_t nowMs);
-    void writeNextLine(std::uint32_t nowMs);
+    void listen(AnalogState analog, core::Instant<core::ms> now);
+    void advance(core::Instant<core::ms> now);
+    void stepWith(AnalogState analog, core::Instant<core::ms> now);
+    void readModule(core::Instant<core::ms> now);
+    void takeLines(core::Instant<core::ms> now);
+    void writeNextLine(core::Instant<core::ms> now);
     void publish();
 
     Bt1058ServiceParts parts_;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7B1D-A51C-28DD-0637
+// uses-cert: stamp-file GOLD 4A14-2F4D-B69E-DEDF
 /// @file
 /// Tests of the periodic query of the A2DP state of the BT1058.
 #include <gtest/gtest.h>
@@ -13,6 +13,7 @@
 namespace {
 
 using boot::BtStatus;
+using bt1058_test::at;
 using bt1058::ModuleSignal;
 using bt1058_test::kPing;
 using bt1058_test::kPoll;
@@ -91,7 +92,7 @@ TEST_F(SessionFixture, ACodeOutOfRangeLeavesTheA2dpState)
     EXPECT_EQ(session_.features().a2dp(), bt1058::A2dpState::Connected);
 }
 
-// uses-cert: stamp GOLD 6BF4-7918-8AD7-9824
+// uses-cert: stamp GOLD 6D56-690B-AF1B-2B95
 TEST_F(SessionFixture, NoQueryWhileAnotherCommandIsInFlight)
 {
     reachPoll();
@@ -99,16 +100,16 @@ TEST_F(SessionFixture, NoQueryWhileAnotherCommandIsInFlight)
     tickAt(nowMs_ + bt1058::kBtPingPeriodMs);
     ASSERT_EQ(write(), kPing);
     tickAt(nowMs_ + bt1058::kBtPingPeriodMs);
-    EXPECT_FALSE(session_.nextLine(nowMs_).has_value());
+    EXPECT_FALSE(session_.nextLine(at(nowMs_)).has_value());
     say("OK");
     EXPECT_EQ(write(), kPoll);
 }
 
-// uses-cert: stamp GOLD 4F8B-9335-5777-759B
+// uses-cert: stamp GOLD 9414-6714-01A4-4BFB
 TEST_F(SessionFixture, ThePairingGoesBeforeTheQuery)
 {
     settle();
-    session_.openPairing(nowMs_);
+    session_.openPairing(at(nowMs_));
     tickAt(kStartMs + bt1058::kBtA2dpPollPeriodMs);
     EXPECT_EQ(write(), "AT+PAIR=1\r\n");
     say("OK");

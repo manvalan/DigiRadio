@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 789A-17A0-F5EF-0EC8
+// uses-cert: stamp-file GOLD 6054-1474-2D02-FDB3
 /// @file
 /// Tests of the conversation with a powered BT1058.
 #include <gtest/gtest.h>
@@ -16,6 +16,7 @@
 namespace {
 
 using boot::BtStatus;
+using bt1058_test::at;
 using bt1058::BtPhase;
 using bt1058::ModuleSignal;
 using bt1058_test::kStartMs;
@@ -40,14 +41,14 @@ TEST_F(SessionFixture, StatusFollowsThePhase)
     EXPECT_EQ(status(), BtStatus::Configuring);
 }
 
-// uses-cert: stamp GOLD 9E56-A250-0948-BE5D
+// uses-cert: stamp GOLD F639-BCD1-F20F-EBD1
 TEST_F(SessionFixture, NothingIsWrittenBeforeTheFirstPingTime)
 {
-    session_.openPairing(kStartMs);
+    session_.openPairing(at(kStartMs));
     for (const BtPhase phase : {BtPhase::Off, BtPhase::ResetLow,
                                 BtPhase::WaitingModule, BtPhase::NoAnswer}) {
         tickAt(kStartMs, phase);
-        EXPECT_FALSE(session_.nextLine(nowMs_).has_value());
+        EXPECT_FALSE(session_.nextLine(at(nowMs_)).has_value());
     }
 }
 
@@ -137,28 +138,28 @@ TEST_F(SessionFixture, AQueryAnsweredWithoutItsValueIsNoAnswer)
     EXPECT_EQ(status(), BtStatus::NoAnswer);
 }
 
-// uses-cert: stamp GOLD EE8C-89D6-69BF-3705
+// uses-cert: stamp GOLD 7FF8-C45C-0F9F-D692
 TEST_F(SessionFixture, OnlyOneCommandIsInFlight)
 {
     tickAt(kStartMs);
     write();
-    session_.openPairing(kStartMs);
-    EXPECT_FALSE(session_.nextLine(kStartMs).has_value());
+    session_.openPairing(at(kStartMs));
+    EXPECT_FALSE(session_.nextLine(at(kStartMs)).has_value());
     ModuleModel model;
     answer(model, kModeGet);
     EXPECT_EQ(write(), "AT+AUXCFG\r\n");
 }
 
-// uses-cert: stamp GOLD F04D-9153-AC32-4324
+// uses-cert: stamp GOLD 4B15-A7DB-5251-1FDB
 TEST_F(SessionFixture, PairingFollowsTheSettingsAndRefusalsAreCounted)
 {
     ModuleModel model;
     converse(model, bt1058_test::kSettleSteps);
-    session_.openPairing(nowMs_);
+    session_.openPairing(at(nowMs_));
     EXPECT_EQ(write(), "AT+PAIR=1\r\n");
     say("ERROR");
     EXPECT_EQ(session_.features().pairingRefusals(), 1);
-    session_.openPairing(nowMs_);
+    session_.openPairing(at(nowMs_));
     EXPECT_EQ(write(), "AT+PAIR=1\r\n");
     say("OK");
     session_.closePairing();
@@ -167,12 +168,12 @@ TEST_F(SessionFixture, PairingFollowsTheSettingsAndRefusalsAreCounted)
     EXPECT_EQ(session_.features().pairingRefusals(), 1);
 }
 
-// uses-cert: stamp GOLD EC04-E8CB-9E93-F117
+// uses-cert: stamp GOLD FB4A-0551-101D-CC3E
 TEST_F(SessionFixture, ThePairingWindowClosesByItself)
 {
     ModuleModel model;
     converse(model, bt1058_test::kSettleSteps);
-    session_.openPairing(nowMs_);
+    session_.openPairing(at(nowMs_));
     converse(model, bt1058_test::kManySteps);
     EXPECT_EQ(count("AT+PAIR=1\r\n"), 1);
     EXPECT_EQ(count("AT+PAIR=0\r\n"), 2);
@@ -214,12 +215,12 @@ TEST_F(SessionFixture, AnAnsweredPingForgetsTheMissedOnes)
     EXPECT_EQ(session_.moduleSignal(), ModuleSignal::Silent);
 }
 
-// uses-cert: stamp GOLD 370C-0911-6F62-090D
+// uses-cert: stamp GOLD 5DD3-28EF-CF39-1ACA
 TEST_F(SessionFixture, ARestartIsAskedAfterItsSettleTime)
 {
     ModuleModel model(bt1058_test::wrongSettings());
     reachRestart(model);
-    session_.openPairing(nowMs_);
+    session_.openPairing(at(nowMs_));
     tickAt(kStartMs + bt1058::kBtRestartSettleMs - 1);
     EXPECT_EQ(write(), "");
     tickAt(kStartMs + bt1058::kBtRestartSettleMs);
@@ -257,11 +258,11 @@ TEST_F(SessionFixture, OnlyACutSupplyAllowsAnotherReboot)
     EXPECT_EQ(count(kReboot), 2);
 }
 
-// uses-cert: stamp GOLD F1D7-497B-24D9-29C0
+// uses-cert: stamp GOLD 0CC4-5380-43BB-9655
 TEST_F(SessionFixture, WaitingForTheModuleAsksOnlyThePing)
 {
     tickAt(kStartMs, BtPhase::WaitingModule);
-    session_.openPairing(nowMs_);
+    session_.openPairing(at(nowMs_));
     tickAt(kStartMs + bt1058::kBtFirstPingMs - 1, BtPhase::WaitingModule);
     EXPECT_EQ(write(), "");
     tickAt(kStartMs + bt1058::kBtFirstPingMs, BtPhase::WaitingModule);
@@ -309,26 +310,26 @@ TEST_F(SessionFixture, APingOfTheWaitThatTimesOutInReadyIsNotAMiss)
     EXPECT_EQ(session_.moduleSignal(), ModuleSignal::Silent);
 }
 
-// uses-cert: stamp GOLD 33EE-71F1-9FED-83D3
+// uses-cert: stamp GOLD 69C7-13A3-B2E6-67B1
 TEST_F(SessionFixture, ALostSupplyOrAResetForgetsThePairing)
 {
     ModuleModel model;
     converse(model, bt1058_test::kSettleSteps);
     for (const BtPhase phase :
          {BtPhase::Off, BtPhase::ResetLow, BtPhase::NoAnswer}) {
-        session_.openPairing(nowMs_);
+        session_.openPairing(at(nowMs_));
         tickAt(nowMs_, phase);
         converse(model, bt1058_test::kSettleSteps);
         EXPECT_EQ(count("AT+PAIR=1\r\n"), 0);
     }
 }
 
-// uses-cert: stamp GOLD 3C50-540D-E779-6862
+// uses-cert: stamp GOLD F500-3CB8-7FEB-B304
 TEST_F(SessionFixture, AWrittenPairOnIsNotFollowedByPairOffAfterAPowerCut)
 {
     ModuleModel model;
     converse(model, bt1058_test::kSettleSteps);
-    session_.openPairing(nowMs_);
+    session_.openPairing(at(nowMs_));
     ASSERT_EQ(write(), "AT+PAIR=1\r\n");
     say("OK");
     tickAt(nowMs_, BtPhase::Off);
@@ -337,11 +338,11 @@ TEST_F(SessionFixture, AWrittenPairOnIsNotFollowedByPairOffAfterAPowerCut)
     EXPECT_EQ(count("AT+PAIR=0\r\n"), 2);
 }
 
-// uses-cert: stamp GOLD D94E-46D5-110A-C953
+// uses-cert: stamp GOLD 0263-2E59-022A-18C1
 TEST_F(SessionFixture, APairingAskedWhileUnpoweredIsDropped)
 {
     tickAt(kStartMs, BtPhase::Off);
-    session_.openPairing(nowMs_);
+    session_.openPairing(at(nowMs_));
     tickAt(nowMs_ + kStepMs, BtPhase::Off);
     ModuleModel model;
     converse(model, bt1058_test::kSettleSteps);

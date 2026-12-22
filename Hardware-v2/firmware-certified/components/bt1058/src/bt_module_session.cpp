@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E6B1-3FF3-BA83-979E
+// uses-cert: stamp-file GOLD ADAC-7BE8-62D4-4602
 /// @file
 /// Conversation with a powered BT1058.
 
@@ -37,23 +37,24 @@ void takePingAnswer(BtAnswerOutcome outcome, BtSettingsSupervisor& settings,
 
 /// The end of a command of the settings: once they are done, the pairing
 /// window is closed once.
-// uses-cert: stamp GOLD A3B2-F4F6-8FC8-C564
-void takeSettingsAnswer(const BtCommandAnswer& answer, std::uint32_t nowMs,
+// uses-cert: stamp GOLD E368-5E2A-5E19-5F1E
+void takeSettingsAnswer(const BtCommandAnswer& answer,
+                        core::Instant<core::ms> now,
                         BtSettingsSupervisor& settings,
                         BtLinkFeatures& features)
 {
-    settings.onAnswer(answer.outcome, nowMs);
+    settings.onAnswer(answer.outcome, now);
     if (settings.action() == ReconcileAction::Done) {
         features.closePairingAtStart();
     }
 }
 
 /// The ping, when it is due.
-// uses-cert: stamp GOLD 6D38-9E8B-9C7F-943F
+// uses-cert: stamp GOLD E15B-23A0-185E-36B2
 std::optional<BtOutgoing> pingLine(const BtLinkWatch& link,
-                                   std::uint32_t nowMs)
+                                   core::Instant<core::ms> now)
 {
-    if (link.isPingDue(nowMs)) {
+    if (link.isPingDue(now)) {
         return BtOutgoing{atLine(BtAtCommand::Ping), BtCommandOwner::Ping};
     }
     return std::nullopt;
@@ -61,16 +62,16 @@ std::optional<BtOutgoing> pingLine(const BtLinkWatch& link,
 
 /// The query of the A2DP state when it is due and the settings are done,
 /// else the ping when it is due.
-// uses-cert: stamp GOLD 0831-26F8-4422-575E
+// uses-cert: stamp GOLD 09E8-5D4B-17D0-8767
 std::optional<BtOutgoing> probeLine(const BtLinkWatch& link,
                                     ReconcileAction action,
-                                    std::uint32_t nowMs)
+                                    core::Instant<core::ms> now)
 {
-    if (action == ReconcileAction::Done && link.isQueryDue(nowMs)) {
+    if (action == ReconcileAction::Done && link.isQueryDue(now)) {
         return BtOutgoing{atLine(BtAtCommand::A2dpStatus),
                           BtCommandOwner::Poll};
     }
-    return pingLine(link, nowMs);
+    return pingLine(link, now);
 }
 
 /// The pairing line or else the probe, when the settings have nothing to
@@ -111,11 +112,11 @@ constexpr auto kPhaseStatus = std::to_array<boot::BtStatus>(
 
 }  // namespace
 
-// uses-cert: stamp GOLD B6F7-86B1-FC1C-9C8E
-void BtModuleSession::onEvent(const BtEvent& event, std::uint32_t nowMs)
+// uses-cert: stamp GOLD 8D99-22CC-5438-88D3
+void BtModuleSession::onEvent(const BtEvent& event, core::Instant<core::ms> now)
 {
     channel_.onEvent(event);
-    routeAnswer(nowMs);
+    routeAnswer(now);
     if (event.kind == BtEventKind::Ok || event.kind == BtEventKind::Banner) {
         link_.hear();
     }
@@ -125,34 +126,35 @@ void BtModuleSession::onEvent(const BtEvent& event, std::uint32_t nowMs)
     }
 }
 
-// uses-cert: stamp GOLD 11AB-F4C8-8ED0-1E8D
-void BtModuleSession::tick(std::uint32_t nowMs, BtPhase phase)
+// uses-cert: stamp GOLD 233F-BB27-B830-2411
+void BtModuleSession::tick(core::Instant<core::ms> now, BtPhase phase)
 {
     if (phase != phase_) {
-        enterPhase(nowMs, phase);
+        enterPhase(now, phase);
     }
-    channel_.tick(nowMs);
-    routeAnswer(nowMs);
-    features_.tick(nowMs);
+    channel_.tick(now);
+    routeAnswer(now);
+    features_.tick(now);
     if (phase_ == BtPhase::Ready) {
-        settings_.tick(nowMs);
+        settings_.tick(now);
     } else if (phase_ != BtPhase::WaitingModule) {
         // Unpowered or in reset: a window asked meanwhile is dropped too.
         features_.dropPairing();
     }
     // The first query of the A2DP state comes a period after Ready.
     if (status(phase_) != boot::BtStatus::Ready) {
-        link_.deferQuery(nowMs);
+        link_.deferQuery(now);
     }
 }
 
-// uses-cert: stamp GOLD 5191-52E1-7AA1-134E
-std::optional<BtOutgoing> BtModuleSession::nextLine(std::uint32_t nowMs) const
+// uses-cert: stamp GOLD 6D84-E884-285E-95F8
+std::optional<BtOutgoing> BtModuleSession::nextLine(
+    core::Instant<core::ms> now) const
 {
     const bool idle = channel_.isIdle();
     // A module that sends no banner is found by its OK to a ping.
     if (idle && phase_ == BtPhase::WaitingModule) {
-        return pingLine(link_, nowMs);
+        return pingLine(link_, now);
     }
     if (!idle || phase_ != BtPhase::Ready) {
         return std::nullopt;
@@ -161,35 +163,36 @@ std::optional<BtOutgoing> BtModuleSession::nextLine(std::uint32_t nowMs) const
         return BtOutgoing{settings_.lineToSend(), BtCommandOwner::Settings};
     }
     return otherLine(features_.pairing().pending(), settings_.action(),
-                     probeLine(link_, settings_.action(), nowMs));
+                     probeLine(link_, settings_.action(), now));
 }
 
-// uses-cert: stamp GOLD ECB8-FD48-C2AF-A7BB
-void BtModuleSession::markWritten(BtCommandOwner owner, std::uint32_t nowMs)
+// uses-cert: stamp GOLD EA0E-C915-7DE3-48C7
+void BtModuleSession::markWritten(BtCommandOwner owner,
+                                  core::Instant<core::ms> now)
 {
-    channel_.submit(owner, nowMs);
+    channel_.submit(owner, now);
     switch (owner) {
         case BtCommandOwner::Settings:
-            settings_.markSent(nowMs);
+            settings_.markSent(now);
             if (settings_.action() == ReconcileAction::AwaitRestart) {
-                link_.schedulePing(nowMs, kBtRestartSettleMs);
+                link_.schedulePing(now, kBtRestartSettleMs);
             }
             break;
         case BtCommandOwner::Pairing:
             features_.markPairingSent();
             break;
         case BtCommandOwner::Ping:
-            link_.pingSent(nowMs, phase_);
+            link_.pingSent(now, phase_);
             break;
         case BtCommandOwner::Poll:
-            link_.querySent(nowMs, phase_);
+            link_.querySent(now, phase_);
             break;
         case BtCommandOwner::Audio:
             break;
     }
 }
 
-// uses-cert: stamp GOLD 736A-5332-0BCA-04CF
+// uses-cert: stamp GOLD 8AE1-413D-E2DF-F7C4
 ModuleSignal BtModuleSession::moduleSignal() const noexcept
 {
     if (features_.pairing().health() == PairingHealth::Stuck) {
@@ -198,25 +201,25 @@ ModuleSignal BtModuleSession::moduleSignal() const noexcept
     return link_.signal();
 }
 
-// uses-cert: stamp GOLD F343-73C8-B861-7560
+// uses-cert: stamp GOLD C629-2163-E8BE-B1B6
 void BtModuleSession::consumeSignal() noexcept { link_.consumeHeard(); }
 
-// uses-cert: stamp GOLD 6E81-2FF4-36B7-09FA
-void BtModuleSession::openPairing(std::uint32_t nowMs) noexcept
+// uses-cert: stamp GOLD 9022-630A-10FD-1602
+void BtModuleSession::openPairing(core::Instant<core::ms> now) noexcept
 {
-    features_.openPairing(nowMs);
+    features_.openPairing(now);
 }
 
-// uses-cert: stamp GOLD C852-5CF0-3928-151D
+// uses-cert: stamp GOLD 3A94-A01F-C785-01CC
 void BtModuleSession::closePairing() noexcept { features_.closePairing(); }
 
-// uses-cert: stamp GOLD 9E7B-74C8-F20E-DFBF
+// uses-cert: stamp GOLD 7304-BEE9-4B82-407F
 const BtLinkFeatures& BtModuleSession::features() const noexcept
 {
     return features_;
 }
 
-// uses-cert: stamp GOLD 6C13-FE5A-E8DA-814F
+// uses-cert: stamp GOLD 06A6-644B-A69E-53B4
 boot::BtStatus BtModuleSession::status(BtPhase phase) const noexcept
 {
     if (phase == BtPhase::Ready) {
@@ -228,8 +231,8 @@ boot::BtStatus BtModuleSession::status(BtPhase phase) const noexcept
     return kPhaseStatus[static_cast<std::size_t>(std::to_underlying(phase))];
 }
 
-// uses-cert: stamp GOLD EAD4-3FB7-DD27-CFC6
-void BtModuleSession::routeAnswer(std::uint32_t nowMs)
+// uses-cert: stamp GOLD 6948-40F7-2DCB-D3D6
+void BtModuleSession::routeAnswer(core::Instant<core::ms> now)
 {
     const auto answer = channel_.answer();
     if (!answer) {
@@ -238,7 +241,7 @@ void BtModuleSession::routeAnswer(std::uint32_t nowMs)
     channel_.consumeAnswer();
     switch (answer->owner) {
         case BtCommandOwner::Settings:
-            takeSettingsAnswer(*answer, nowMs, settings_, features_);
+            takeSettingsAnswer(*answer, now, settings_, features_);
             break;
         case BtCommandOwner::Ping:
         case BtCommandOwner::Poll:
@@ -251,11 +254,11 @@ void BtModuleSession::routeAnswer(std::uint32_t nowMs)
     }
 }
 
-// uses-cert: stamp GOLD E891-F261-7354-4AA3
-void BtModuleSession::enterPhase(std::uint32_t nowMs, BtPhase phase)
+// uses-cert: stamp GOLD 9C1C-503D-C950-B3B9
+void BtModuleSession::enterPhase(core::Instant<core::ms> now, BtPhase phase)
 {
     phase_ = phase;
-    link_.schedulePing(nowMs, kBtFirstPingMs);
+    link_.schedulePing(now, kBtFirstPingMs);
     if (phase == BtPhase::Ready) {
         settings_.begin();
     } else if (phase != BtPhase::WaitingModule) {

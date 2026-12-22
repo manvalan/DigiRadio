@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C5F0-A3E6-EF99-E2DD
+// uses-cert: stamp-file GOLD A508-B818-97DB-DA97
 /// @file
 /// Fakes of the seams of the BT1058 service, and the rig that ties them.
 #pragma once
@@ -16,6 +16,7 @@
 
 #include "bt1058/bt1058_service.hpp"
 #include "bt_module_model.hpp"
+#include "bt_instants.hpp"
 #include "bt_test_constants.hpp"
 
 namespace bt1058_test {
@@ -170,12 +171,12 @@ public:
 };
 
 /// Analog supply the test switches.
-// uses-cert: stamp GOLD 425C-CC7C-200B-EEA8
+// uses-cert: stamp GOLD ECB3-CB15-6E6E-F2BE
 class FakeAnalog final : public bt1058::IBtAnalogView {
 public:
     /// Reports the state the test set.
-    // uses-cert: stamp GOLD 650C-E076-1860-4C46
-    bt1058::AnalogState analog(std::uint32_t) const override
+    // uses-cert: stamp GOLD A47A-AFC5-A0E3-2FC2
+    bt1058::AnalogState analog(core::Instant<core::ms>) const override
     {
         return state;
     }
@@ -191,7 +192,7 @@ public:
 };
 
 /// Fixture: the service over the fakes.
-// uses-cert: stamp GOLD 099F-EF37-0420-4DF6
+// uses-cert: stamp GOLD 3A4F-1DED-A319-365B
 class ServiceFixture : public ::testing::Test {
 protected:
     /// The fakes the service works with.
@@ -222,12 +223,11 @@ protected:
     // uses-cert: stamp GOLD 633B-4B26-10D9-EAEB
     boot::BtStatus status() const { return board_.cell.get(); }
 
-    // uses-cert: stamp GOLD E0B5-CF69-FDF8-2B7E
+    // uses-cert: stamp GOLD 8DA0-5C2F-8D28-D23F
     void step()
     {
         nowMs_ += kStepMs;
-        service_.tick(core::Instant<core::ms>{
-            core::Delay<core::ms>{nowMs_}});
+        service_.tick(at(nowMs_));
     }
 
     /// Ticks until the module is waited for.

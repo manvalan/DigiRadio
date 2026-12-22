@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F5BB-1A25-B913-E5A3
+// uses-cert: stamp-file GOLD 5F53-E668-E0D4-3734
 /// @file
 /// The control pins of the BT1058 over GPIO.
 
@@ -60,13 +60,10 @@ std::uint32_t BtGpioPins::refusedDrives() const noexcept
     return refusedDrives_;
 }
 
-// uses-cert: stamp GOLD 88B6-1573-A599-2B10
+// uses-cert: stamp GOLD FF50-0837-93A9-8558
 bool BtGpioPins::supplyIsOff() const
 {
-    // The view takes the wrapping 32-bit count of the analog gate.
-    const auto nowMs =
-        static_cast<std::uint32_t>(clock_.now().fromOrigin().value());
-    return analog_.analog(nowMs) == AnalogState::Off;
+    return analog_.analog(clock_.now()) == AnalogState::Off;
 }
 
 }  // namespace bt1058

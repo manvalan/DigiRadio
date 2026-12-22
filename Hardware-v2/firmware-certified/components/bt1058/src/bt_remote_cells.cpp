@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0843-16C9-75CD-C237
+// uses-cert: stamp-file GOLD 7E60-0261-A5D1-1C3B
 /// @file
 /// Cells shared between the commands and the task of the BT1058.
 
@@ -6,18 +6,18 @@
 
 namespace bt1058 {
 
-// uses-cert: stamp GOLD 0772-03C7-8301-3CAB
+// uses-cert: stamp GOLD 8DD7-5345-D99C-C341
 void BtPairRequestCell::requestOpen() noexcept
 {
     openAsked_.store(true, std::memory_order_relaxed);
 }
 
-// uses-cert: stamp GOLD 2407-621C-335B-3812
+// uses-cert: stamp GOLD DCB1-BDC8-BFE2-FAB4
 void BtPairRequestCell::passTo(BtModuleSession& session,
-                               std::uint32_t nowMs) noexcept
+                               core::Instant<core::ms> now) noexcept
 {
     if (openAsked_.exchange(false, std::memory_order_relaxed)) {
-        session.openPairing(nowMs);
+        session.openPairing(now);
     }
 }
 
