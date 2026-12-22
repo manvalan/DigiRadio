@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E053-8088-0174-DB61
+// uses-cert: stamp-file GOLD CE32-EDBF-7CAB-56C8
 /// @file
 /// The groups a RadioStack is made of.
 #pragma once
@@ -28,6 +28,7 @@
 #include "radio/store_images.hpp"
 #include "radio/xtal_stores.hpp"
 #include "radio_api/calibration_control_adapter.hpp"
+#include "radio_api/radio_scan_adapter.hpp"
 #include "radio_api/tuner_control_adapter.hpp"
 #include "radio_shell/epoch_spi_device.hpp"
 #include "radio_shell/flash_chip_api.hpp"
@@ -160,7 +161,7 @@ struct RadioChip {
 };
 
 /// What the other tasks reach the radio through, and its own loop.
-// uses-cert: stamp GOLD BB77-FA27-D2E4-ED14
+// uses-cert: stamp GOLD 4AAE-3B7F-67D5-44BD
 struct RadioFront {
     /// Over the service.
     RadioFront(radio::RadioService& service, RadioPace& pace,
@@ -176,6 +177,8 @@ struct RadioFront {
     radio_api::TunerControlAdapter tuner;
     /// Calibration port of the HTTP layer.
     radio_api::CalibrationControlAdapter calibration;
+    /// Scan and spectrum ports of the HTTP layer.
+    radio_api::RadioScanAdapter scanPorts;
     /// Loop of the task.
     RadioTask task;
 };

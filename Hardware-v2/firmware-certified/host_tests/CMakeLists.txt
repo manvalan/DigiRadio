@@ -1695,6 +1695,8 @@ add_library(radio_api
   ../components/radio_api/src/tuner_view_map.cpp
   ../components/radio_api/src/tuner_control_adapter.cpp
   ../components/radio_api/src/scan_call.cpp
+  ../components/radio_api/src/scan_view_map.cpp
+  ../components/radio_api/src/radio_scan_adapter.cpp
   ../components/radio_api/src/xtal_diag.cpp
   ../components/radio_api/src/calibration_map.cpp
   ../components/radio_api/src/calibration_control_adapter.cpp
@@ -2185,3 +2187,8 @@ target_include_directories(scan_spectrum_tests PRIVATE radio_core)
 target_link_libraries(scan_spectrum_tests PRIVATE radio_core
   GTest::gtest_main)
 add_test(NAME scan_spectrum_tests COMMAND scan_spectrum_tests)
+
+add_executable(scan_adapter_tests radio_api/radio_scan_adapter_tests.cpp)
+target_include_directories(scan_adapter_tests PRIVATE radio_api radio_core)
+target_link_libraries(scan_adapter_tests PRIVATE radio_api GTest::gtest_main)
+add_test(NAME scan_adapter_tests COMMAND scan_adapter_tests)

@@ -2,6 +2,7 @@
 idf_component_register(
     SRCS "src/port_failure_map.cpp" "src/tuner_view_map.cpp"
          "src/tuner_control_adapter.cpp" "src/scan_call.cpp"
+         "src/scan_view_map.cpp" "src/radio_scan_adapter.cpp"
          "src/xtal_diag.cpp"
          "src/calibration_map.cpp" "src/calibration_control_adapter.cpp"
          "src/crystal_proposal_memory.cpp"

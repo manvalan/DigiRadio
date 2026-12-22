@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 88A6-74C5-5F9D-CC8C
+// uses-cert: stamp-file GOLD 721A-B948-F3F7-A7C8
 /// @file
 /// The whole radio over the seams of the board.
 
@@ -8,7 +8,7 @@
 
 namespace radio_shell {
 
-// uses-cert: stamp GOLD F048-8614-C386-F639
+// uses-cert: stamp GOLD D004-69F4-A161-5C3D
 RadioStack::RadioStack(const RadioBoardSeams& board,
                        const RadioSystemSeams& system)
     : system_(system),
@@ -27,7 +27,7 @@ RadioStack::RadioStack(const RadioBoardSeams& board,
 {
 }
 
-// uses-cert: stamp GOLD BA22-4137-7CC4-76B0
+// uses-cert: stamp GOLD 88FA-9C33-D938-EC19
 std::expected<void, boot::BootError> RadioStack::start()
 {
     const auto registered =
@@ -44,31 +44,43 @@ std::expected<void, boot::BootError> RadioStack::start()
     return {};
 }
 
-// uses-cert: stamp GOLD 5239-C580-067A-D481
+// uses-cert: stamp GOLD 6E6A-097C-78DA-7F3E
 const radio::IRadioHealthSource& RadioStack::health() const noexcept
 {
     return service_;
 }
 
-// uses-cert: stamp GOLD A770-9C5A-43B7-2242
+// uses-cert: stamp GOLD 4EA2-57BD-7702-7C4B
 api::ITunerControl& RadioStack::tuner() noexcept
 {
     return front_.tuner;
 }
 
-// uses-cert: stamp GOLD E423-988F-E2AF-D28F
+// uses-cert: stamp GOLD 09B9-2633-276F-6FAE
 api::IRadioCalibration& RadioStack::calibration() noexcept
 {
     return front_.calibration;
 }
 
-// uses-cert: stamp GOLD C057-4936-7F1D-3422
+// uses-cert: stamp GOLD 7A79-9C88-FDA4-F045
+api::IRadioScan& RadioStack::scan() noexcept
+{
+    return front_.scanPorts;
+}
+
+// uses-cert: stamp GOLD 8D5D-C1EB-8F19-6A0E
+api::ISpectrum& RadioStack::spectrum() noexcept
+{
+    return front_.scanPorts;
+}
+
+// uses-cert: stamp GOLD C0BB-E84E-8687-C39A
 RadioTask& RadioStack::task() noexcept
 {
     return front_.task;
 }
 
-// uses-cert: stamp GOLD BE72-7822-CF3F-0E09
+// uses-cert: stamp GOLD 4E7A-72ED-142B-71EA
 void RadioStack::entry(void* context)
 {
     auto* stack = static_cast<RadioStack*>(context);

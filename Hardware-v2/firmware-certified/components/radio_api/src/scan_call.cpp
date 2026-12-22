@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 71B6-C680-9B65-C87F
+// uses-cert: stamp-file GOLD 73D1-18D6-95D8-B6BC
 /// @file
 /// The wait for a scan.
 
@@ -8,12 +8,12 @@
 
 namespace radio_api {
 
-// uses-cert: stamp GOLD CF03-D9ED-BDBE-34AD
+// uses-cert: stamp GOLD 6020-498A-26DE-698E
 ScanCall::ScanCall(const ScanCallPorts& ports) noexcept : ports_(ports)
 {
 }
 
-// uses-cert: stamp GOLD 3B17-0758-CBA1-DFD9
+// uses-cert: stamp GOLD 3514-752C-C4E3-56D2
 std::expected<radio::ScanReport, api::PortFailure> ScanCall::run(
     const radio::ScanRequest& request, core::Delay<core::ms> limit)
 {
@@ -23,13 +23,21 @@ std::expected<radio::ScanReport, api::PortFailure> ScanCall::run(
     });
 }
 
-// uses-cert: stamp GOLD 6C34-8C95-852D-0757
+// uses-cert: stamp GOLD B11A-F870-5DA8-9C7B
+std::expected<void, api::PortFailure> ScanCall::launch(
+    const radio::ScanRequest& request, core::Delay<core::ms> limit)
+{
+    return send(radio::command::StartScan{request},
+                ports_.clock.now() + limit);
+}
+
+// uses-cert: stamp GOLD 2D84-7145-DB22-25CB
 const radio::IScanSource& ScanCall::source() const noexcept
 {
     return ports_.source;
 }
 
-// uses-cert: stamp GOLD E3BE-7C57-04BF-92E1
+// uses-cert: stamp GOLD 0183-C28E-CEDF-6E9E
 std::expected<void, api::PortFailure> ScanCall::send(
     const radio::RadioCommand& command, core::Instant<core::ms> until)
 {
@@ -41,7 +49,7 @@ std::expected<void, api::PortFailure> ScanCall::send(
         [](radio::RadioError error) { return portFailureOf(error); });
 }
 
-// uses-cert: stamp GOLD 66ED-C79E-182D-91B0
+// uses-cert: stamp GOLD 5E7E-9C74-B5C0-A3AD
 std::expected<radio::ScanReport, api::PortFailure> ScanCall::await(
     core::Instant<core::ms> until)
 {
