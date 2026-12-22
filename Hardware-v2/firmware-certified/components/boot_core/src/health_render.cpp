@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5F30-B136-14A2-8052
+// uses-cert: stamp-file GOLD 9D5A-AF6C-45A9-4FAA
 /// @file
 /// Fields of the health card, in the order the endpoint sends them.
 
@@ -266,11 +266,11 @@ void addAppMembers(JsonObjectBuilder& json, const AppIdentity& identity)
 
 /// Writes the member of one section, as null when its value would take the
 /// body past the limit once the reserved bytes are kept.
-// uses-cert: stamp GOLD 1F44-4EC2-1AA1-BB36
+// uses-cert: stamp GOLD B395-0E22-C941-EF26
 void addSection(JsonObjectBuilder& json, const IHealthSection& section,
                 std::size_t reserved)
 {
-    const std::string_view name = section.name();
+    const std::string_view name = section.name().text();
     std::string value = healthValueOrNull(section, kMaxHealthSectionBytes);
     const std::size_t member = quoteJsonText(name).size() +
                                sizeof(kJsonNameSeparator) - 1 +

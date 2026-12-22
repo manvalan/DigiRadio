@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F42D-6AE3-E200-BE04
+// uses-cert: stamp-file GOLD 3A62-F91D-0351-7056
 /// @file
 /// Health member of the SigmaStudio+ bridge.
 #pragma once
@@ -14,7 +14,7 @@ namespace dsp_ports {
 
 /// Tells whether the bridge is open and whether an external program may be
 /// on the DSP. It reads the controller only, never the bus.
-// uses-cert: stamp GOLD EB1B-5BA3-75A8-3CFE
+// uses-cert: stamp GOLD A4DF-D795-6F9D-9429
 class BridgeHealthSection final : public boot::IHealthSection {
 public:
     /// The controller must outlive the section.
@@ -24,10 +24,11 @@ public:
         : control_(control) {}
 
     /// "sigma_bridge".
-    [[nodiscard]] std::string_view name() const override;
+    [[nodiscard]] boot::SectionName name() const override;
 
     /// {"bridge":state,"program":origin,"closed":last reason}.
-    [[nodiscard]] std::optional<std::string> renderValue() const override;
+    [[nodiscard]] std::optional<boot::SectionValue> renderValue()
+        const override;
 
 private:
     const dsp::BridgeController& control_;

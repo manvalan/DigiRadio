@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A39F-AFEB-81DA-358D
+// uses-cert: stamp-file GOLD B995-1427-7122-BE57
 /// @file
 /// Builds one flat JSON object member by member.
 #pragma once
@@ -37,7 +37,8 @@ private:
     std::string members_;
 };
 
-/// Quotes a text as a JSON string, escaping the quote and the backslash.
+/// Quotes a text as a JSON string, escaping the quote, the backslash and
+/// the control characters.
 [[nodiscard]] std::string quoteJsonText(std::string_view text);
 
 }  // namespace boot

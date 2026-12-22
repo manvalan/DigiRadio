@@ -120,6 +120,7 @@ add_library(boot_core
   ../components/boot_core/src/bt_health_section.cpp
   ../components/boot_core/src/health_render.cpp
   ../components/boot_core/src/health_sections.cpp
+  ../components/boot_core/src/section_value.cpp
   ../components/boot_core/src/group_health_section.cpp
   ../components/boot_core/src/json_writer.cpp
   ../components/boot_core/src/ota_endpoint.cpp
@@ -209,6 +210,10 @@ add_executable(render_health_tests boot_core/render_health_tests.cpp)
 target_include_directories(render_health_tests PRIVATE boot_core)
 target_link_libraries(render_health_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME render_health_tests COMMAND render_health_tests)
+
+add_executable(section_types_tests boot_core/section_types_tests.cpp)
+target_link_libraries(section_types_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME section_types_tests COMMAND section_types_tests)
 
 add_executable(http_types_tests boot_core/http_types_tests.cpp)
 target_link_libraries(http_types_tests PRIVATE boot_core GTest::gtest_main)
@@ -1276,9 +1281,10 @@ add_library(net_api
   ../components/net_api/src/station_reset_endpoint.cpp
   ../components/net_api/src/station_recall.cpp
   ../components/net_api/src/station_tune_endpoint.cpp
-  ../components/net_api/src/station_recaller.cpp)
+  ../components/net_api/src/station_recaller.cpp
+  ../components/net_api/src/analog_endpoints.cpp)
 target_include_directories(net_api PUBLIC ../components/net_api/include)
-target_link_libraries(net_api PUBLIC commands boot_core svc_stations core)
+target_link_libraries(net_api PUBLIC commands core boot_core svc_stations power_core)
 
 add_executable(json_reader_parse_tests net_api/json_reader_parse_tests.cpp)
 target_link_libraries(json_reader_parse_tests PRIVATE net_api GTest::gtest_main)
@@ -1476,6 +1482,10 @@ add_executable(endpoint_route_limit_tests
 target_link_libraries(endpoint_route_limit_tests PRIVATE boot_shell_fakes
   GTest::gtest_main)
 add_test(NAME endpoint_route_limit_tests COMMAND endpoint_route_limit_tests)
+
+add_executable(analog_endpoint_tests net_api/analog_endpoint_tests.cpp)
+target_link_libraries(analog_endpoint_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME analog_endpoint_tests COMMAND analog_endpoint_tests)
 
 add_executable(route_table_tests net_api/route_table_tests.cpp)
 target_link_libraries(route_table_tests PRIVATE net_api GTest::gtest_main)
@@ -2283,3 +2293,8 @@ target_include_directories(profile_shell_tests PRIVATE
 target_link_libraries(profile_shell_tests PRIVATE svc_profiles svc_source
   boot_core GTest::gtest_main)
 add_test(NAME profile_shell_tests COMMAND profile_shell_tests)
+
+# ---- boot_core: quoting of JSON texts (9.B2) ----
+add_executable(json_writer_tests boot_core/json_writer_tests.cpp)
+target_link_libraries(json_writer_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME json_writer_tests COMMAND json_writer_tests)
