@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 79C7-DAB5-46E1-DA98
+// uses-cert: stamp-file GOLD B4BA-39AA-9D8D-031B
 /// @file
 /// Tests of the legacy JSON turned into a station list.
 #include <gtest/gtest.h>
@@ -6,6 +6,7 @@
 #include <cstddef>
 #include <string>
 
+#include "typed_values.hpp"
 #include "legacy_test_constants.hpp"
 #include "svc/legacy_station_constants.hpp"
 #include "svc/legacy_stations_codec.hpp"
@@ -13,19 +14,21 @@
 
 namespace {
 
+using svc_test::channelOf;
+
 using namespace legacy_test;
 using svc::LegacyStationsCodec;
 
 /// A list of one station more than the radio keeps.
-// uses-cert: stamp GOLD 377F-E982-3791-54D4
+// uses-cert: stamp GOLD 8DE4-A552-8CD6-52CB
 std::string overfullList()
 {
     std::string json = kListStart;
     for (std::size_t number = 0; number < kOneTooMany; ++number) {
         const auto khz =
-            kLowestKhz + static_cast<std::uint32_t>(number) * kSpacingKhz;
+            kLowestKhz + kSpacingKhz * static_cast<std::int32_t>(number);
         json += (number == 0 ? "" : ",") + std::string(kStationStart) +
-                std::to_string(khz) + "}";
+                std::to_string(khz.value()) + "}";
     }
     return json + kListEnd;
 }
@@ -44,7 +47,7 @@ std::string listOfEmptyObjects()
 }  // namespace
 
 /// The list of the plan comes back field by field.
-// uses-cert: stamp GOLD B5FD-8D9D-2AF0-C7EB
+// uses-cert: stamp GOLD 0205-3AD7-1419-5252
 TEST(LegacyStationsCodecTest, ImportsFmAndDabStations)
 {
     const auto read = LegacyStationsCodec::decode(kValidList);
@@ -53,12 +56,13 @@ TEST(LegacyStationsCodecTest, ImportsFmAndDabStations)
     EXPECT_EQ(read->skipped, 0);
     const auto& fm = read->list.stations().front();
     EXPECT_EQ(fm.name(), kFirstName);
-    EXPECT_EQ(fm.fmKhz(), kFirstKhz);
+    EXPECT_EQ(fm.fmFrequency(), kFirstKhz);
     EXPECT_EQ(fm.presetSlot()->number(), kFirstSlot);
     const auto& dab = read->list.stations().back();
     EXPECT_EQ(dab.name(), kSecondName);
-    EXPECT_EQ(dab.dabTarget(), (svc::DabTarget{kSecondIndex, kSecondService,
-                                               kSecondComponent}));
+    EXPECT_EQ(dab.dabTarget(),
+              (svc::DabTarget{channelOf(kSecondIndex), kSecondService,
+                              kSecondComponent}));
     EXPECT_FALSE(dab.presetSlot().has_value());
 }
 
