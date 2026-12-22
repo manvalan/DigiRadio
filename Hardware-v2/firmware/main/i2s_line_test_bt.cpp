@@ -99,8 +99,15 @@ const std::string kNa = "NA";
 /** AT+PROFILE bits (Feasycom AT manual, profile table; 2b/Q1). */
 constexpr int kProfileA2dpSink = 1 << 5;
 constexpr int kProfileA2dpSource = 1 << 6;
-constexpr int kProfileAvrcpController = 1 << 7;
 constexpr int kProfileAvrcpTarget = 1 << 8;
+constexpr int kProfileSpp = 1 << 0;
+constexpr int kProfileGattServer = 1 << 1;
+constexpr int kProfileGattClient = 1 << 2;
+constexpr int kProfileHfpAg = 1 << 4;
+/** Classic source set of the AT manual = 343. */
+constexpr int kProfileManualSource = kProfileSpp | kProfileGattServer | kProfileGattClient
+                                     | kProfileHfpAg | kProfileA2dpSource | kProfileAvrcpTarget;
+static_assert(kProfileManualSource == 343, "AT+PROFILE source set");
 
 /** AT commands to the BT1058 over UART1; every line goes in the log. */
 class Bt1058At {
@@ -680,9 +687,8 @@ void putBack(Bt1058At& at, const char* cmd, const char* key, const std::string& 
            && same("AT+PROFILE", "PROFILE", v.prof);
 }
 
-/** V2.1.2: source role by AT+PROFILE: source on and sink off (203 from
- *  171); if refused or not read back, also AVRCP Target for Controller
- *  (331). AUXCFG 3 = I2S input, I2SCFG 35. Every answer is
+/** V2.1.2: source role by AT+PROFILE: the manual's source set (343),
+ *  then the starting value with source on and sink off (203). AUXCFG 3 = I2S input, I2SCFG 35. Every answer is
  *  in the AT log. */
 [[nodiscard]] bool setSourceByProfile(Bt1058At& at, int profile)
 {
@@ -690,9 +696,12 @@ void putBack(Bt1058At& at, const char* cmd, const char* key, const std::string& 
     // Sink cannot operate simultaneously (you can configure this with
     // AT+PROFILE)". So source ON and sink OFF (171 -> 203); then also AVRCP
     // Target in place of Controller, the usual pair for a source (-> 331).
+    // The BT1058 AT manual (AT+PROFILE) lists the source set: SPP, GATTS,
+    // GATTC, HFP-AG, A2DP-SOURCE, AVRCP-TARGET = 343 (6-bt1058-v212-
+    // ricerca.md). That first; then the starting value with only the A2DP
+    // bits swapped (171 -> 203).
     const int sourceOnly = (profile | kProfileA2dpSource) & ~kProfileA2dpSink;
-    const int tries[2] = {sourceOnly,
-                          (sourceOnly & ~kProfileAvrcpController) | kProfileAvrcpTarget};
+    const int tries[2] = {kProfileManualSource, sourceOnly};
     for (const int p : tries) {
         at.note("provo AT+PROFILE=" + std::to_string(p) + "\n");
         const bool sent = at.command("AT+PROFILE=" + std::to_string(p));
