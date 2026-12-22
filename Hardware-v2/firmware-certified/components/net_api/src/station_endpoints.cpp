@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B625-41AB-86EF-313F
+// uses-cert: stamp-file GOLD DA4C-C7A4-C28B-D8A0
 /// @file
 /// The saved stations: gate, loaded list, body, one call of the store, answer.
 
@@ -80,7 +80,7 @@ boot::HttpResponse StationsEndpoint::save(const boot::HttpRequest &request)
     return okResponse(statusAnswer(tokens::kSaved));
 }
 
-// uses-cert: stamp GOLD 4345-3664-2CEF-3F2D
+// uses-cert: stamp GOLD 9D26-503E-DB58-2F31
 boot::HttpResponse StationRemoveEndpoint::handle(
     const boot::HttpRequest &request)
 {
@@ -93,14 +93,18 @@ boot::HttpResponse StationRemoveEndpoint::handle(
         return requestErrorResponse(BodyRule::AlwaysMissingField,
                                     index.error());
     }
-    const auto removed = stations_.removeAt(*index);
+    if (!*index) {
+        return stationRefusal(StationChange::Edit,
+                              svc::StationListError::NotFound);
+    }
+    const auto removed = stations_.removeAt(**index);
     if (!removed) {
         return stationRefusal(StationChange::Edit, removed.error());
     }
     return okResponse(statusAnswer(tokens::kRemoved));
 }
 
-// uses-cert: stamp GOLD 62EA-1D8B-E823-4BCB
+// uses-cert: stamp GOLD 424B-8FB7-9E75-D9E8
 boot::HttpResponse StationReorderEndpoint::handle(
     const boot::HttpRequest &request)
 {
@@ -113,7 +117,11 @@ boot::HttpResponse StationReorderEndpoint::handle(
         return requestErrorResponse(BodyRule::AlwaysMissingField,
                                     move.error());
     }
-    const auto moved = stations_.reorder(move->from, move->to);
+    if (!*move) {
+        return stationRefusal(StationChange::Move,
+                              svc::StationListError::NotFound);
+    }
+    const auto moved = stations_.reorder((*move)->from, (*move)->to);
     if (!moved) {
         return stationRefusal(StationChange::Move, moved.error());
     }

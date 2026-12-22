@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E372-B460-2FB0-120B
+// uses-cert: stamp-file GOLD F92A-08EE-0B67-302E
 /// @file
 /// Translation between the audio profile of the HTTP layer and the DSP
 /// values.
@@ -61,7 +61,7 @@ bool canApply(const api::MasterView& master)
         && master.leftDb <= dsp::kMaxVolumeDb;
 }
 
-// uses-cert: stamp GOLD EA30-82F6-A974-5C87
+// uses-cert: stamp GOLD EFD4-DB04-AD61-7C5D
 dsp::SourceIndex inputOf(api::AudioSource source)
 {
     switch (source) {
@@ -69,6 +69,8 @@ dsp::SourceIndex inputOf(api::AudioSource source)
         return dsp::SourceIndex::Bluetooth;
     case api::AudioSource::Beep:
         return dsp::SourceIndex::Beep;
+    case api::AudioSource::Esp32:
+        return dsp::SourceIndex::Esp32;
     case api::AudioSource::Radio:
         break;
     }
