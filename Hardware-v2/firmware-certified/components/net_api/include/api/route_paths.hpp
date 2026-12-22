@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8D5D-93FA-CB2D-A0B5
+// uses-cert: stamp-file GOLD B628-EA7E-D0B9-781E
 /// @file
 /// Paths of the application API and the sizes of its route tables.
 #pragma once
@@ -112,6 +112,18 @@ constexpr char kTunerXtalMeasurePath[] = "/api/tuner/xtal-measure";
 /// Applies and saves a measured crystal calibration.
 constexpr char kTunerXtalCalibratePath[] = "/api/tuner/xtal-calibrate";
 
+/// Stereo enhancement level.
+constexpr char kStereoEnhancePath[] = "/api/audio/stereo-enhance";
+
+/// Bass enhancement level.
+constexpr char kBassEnhancePath[] = "/api/audio/bass-enhance";
+
+/// Test tone, on or off.
+constexpr char kBeepPath[] = "/api/audio/beep";
+
+/// Factory sound.
+constexpr char kAudioResetPath[] = "/api/audio/reset";
+
 /// Rows of the tuner routes answered on the server task.
 constexpr std::size_t kTunerRouteCount = 4;
 
@@ -136,6 +148,9 @@ constexpr std::size_t kTimerRouteCount = 6;
 /// Rows of the extended radio routes answered on the server task.
 constexpr std::size_t kRadioRouteCount = 6;
 
+/// Rows of the audio and DSP routes.
+constexpr std::size_t kDspRouteCount = 4;
+
 /// Rows of the routes that send a binary body in blocks.
 constexpr std::size_t kSlideRouteCount = 1;
 
@@ -146,7 +161,7 @@ constexpr std::size_t kLongRouteCount = 6;
 constexpr std::size_t kEndpointRouteCount =
     kTunerRouteCount + kAudioRouteCount + kStationRouteCount +
     kDiagRouteCount + kAnalogRouteCount + kSystemRouteCount +
-    kTimerRouteCount + kRadioRouteCount;
+    kTimerRouteCount + kRadioRouteCount + kDspRouteCount;
 
 /// Rows of all the route tables. The HTTP server keeps one slot for each.
 constexpr std::size_t kApiRouteCount =

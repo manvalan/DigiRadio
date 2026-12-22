@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6D59-E92A-6B6D-2FDD
+// uses-cert: stamp-file GOLD BB9C-8100-4375-9C79
 /// @file
 /// Numbers of the net_shell tests.
 #pragma once
@@ -65,6 +65,12 @@ constexpr std::size_t kSignalFake = 26;
 constexpr std::size_t kSpectrumFake = 27;
 constexpr std::size_t kAntennaFake = 28;
 
+/// Positions of the enhancement endpoints among the fakes.
+constexpr std::size_t kStereoFake = 29;
+constexpr std::size_t kBassFake = 30;
+constexpr std::size_t kBeepFake = 31;
+constexpr std::size_t kResetSoundFake = 32;
+
 /// Rows that share their endpoint with the row before them.
 constexpr std::size_t kSharedRows = 7;
 
@@ -78,7 +84,7 @@ constexpr std::array<std::size_t, api::kEndpointRouteCount> kFakeOfRow{
     0, 1, 2,  3,  4,  4,  5,  5,  6,
     7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17,
     18, 18, 19, 20, 21, 21, 22, 23, 24, 24,
-    25, 25, 26, 27, 27, 28};
+    25, 25, 26, 27, 27, 28, 29, 30, 31, 32};
 
 /// Positions of the long endpoints, in the order of the long rows.
 constexpr std::size_t kWifiScanLong = 0;

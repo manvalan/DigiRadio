@@ -1309,7 +1309,10 @@ add_library(net_api
   ../components/net_api/src/spectrum_endpoint.cpp
   ../components/net_api/src/calibration_codec.cpp
   ../components/net_api/src/calibration_endpoints.cpp
-  ../components/net_api/src/calibration_failure.cpp)
+  ../components/net_api/src/calibration_failure.cpp
+  ../components/net_api/src/enhancement_codec.cpp
+  ../components/net_api/src/enhancement_endpoints.cpp
+  ../components/net_api/src/dsp_answers.cpp)
 target_include_directories(net_api PUBLIC ../components/net_api/include)
 target_link_libraries(net_api PUBLIC commands core boot_core svc_stations svc_clock
   power_core)
@@ -1535,6 +1538,12 @@ target_include_directories(battery_endpoint_tests PRIVATE power_core)
 target_link_libraries(battery_endpoint_tests PRIVATE net_api
   GTest::gtest_main)
 add_test(NAME battery_endpoint_tests COMMAND battery_endpoint_tests)
+
+add_executable(enhancement_endpoint_tests
+  net_api/enhancement_endpoint_tests.cpp)
+target_link_libraries(enhancement_endpoint_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME enhancement_endpoint_tests COMMAND enhancement_endpoint_tests)
 
 add_executable(sleep_endpoint_tests net_api/sleep_endpoint_tests.cpp)
 target_link_libraries(sleep_endpoint_tests PRIVATE net_api GTest::gtest_main)

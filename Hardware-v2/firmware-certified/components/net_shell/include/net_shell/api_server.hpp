@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4902-0FAC-0B87-29D1
+// uses-cert: stamp-file GOLD 7BBA-859F-72B8-69A9
 /// @file
 /// Registers the application API on the HTTP server of the boot path.
 ///
@@ -127,13 +127,35 @@ struct TimerApiEndpoints {
     boot::IEndpoint& clock;
 };
 
+/// The endpoints that change the enhancements and the test tone, all POST.
+// uses-cert: stamp GOLD 8520-C825-39F1-B266
+struct EnhancementApiEndpoints {
+    /// POST the stereo level.
+    boot::IEndpoint& stereo;
+    /// POST the bass level.
+    boot::IEndpoint& bass;
+    /// POST the test tone.
+    boot::IEndpoint& beep;
+    /// POST the factory sound.
+    boot::IEndpoint& reset;
+};
+
+/// The endpoints of the sound and of the DSP.
+// uses-cert: stamp GOLD 7497-45EC-1845-A45A
+struct AudioApiEndpoints {
+    /// GET and PUT of the audio profile.
+    boot::IEndpoint& profile;
+    /// The enhancements.
+    EnhancementApiEndpoints enhancement;
+};
+
 /// The endpoints of the application API, grouped by topic.
-// uses-cert: stamp GOLD 22F6-AB35-282A-533A
+// uses-cert: stamp GOLD F771-ABAD-FFD4-A131
 struct ApiEndpoints {
     /// The tuner.
     TunerApiEndpoints tuner;
-    /// GET and PUT of the audio profile.
-    boot::IEndpoint& audioProfile;
+    /// The sound.
+    AudioApiEndpoints audio;
     /// The saved stations.
     StationApiEndpoints stations;
     /// GET the diagnostics.

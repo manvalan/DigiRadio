@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5195-E813-B83B-7E06
+// uses-cert: stamp-file GOLD 5CCC-A38D-F038-BF4B
 /// @file
 /// Every real endpoint of net_api over its fake port, as the ApiServer tests
 /// compose them.
@@ -11,6 +11,7 @@
 #include "api/calibration_endpoints.hpp"
 #include "api/clock_endpoint.hpp"
 #include "api/diag_endpoint.hpp"
+#include "api/enhancement_endpoints.hpp"
 #include "api/follow_endpoints.hpp"
 #include "api/legacy_recovery_answer.hpp"
 #include "api/power_endpoint.hpp"
@@ -30,6 +31,7 @@
 #include "fake_time_sink.hpp"
 #include "fake_battery_fitment.hpp"
 #include "fake_diag_source.hpp"
+#include "fake_enhancement_control.hpp"
 #include "fake_esp_http_api.hpp"
 #include "fake_follow_ports.hpp"
 #include "fake_last_station.hpp"
@@ -271,6 +273,33 @@ struct CalibrationSide {
     api::CrystalCalibrationEndpoint apply;
 };
 
+/// The real enhancement endpoints over their fake port.
+// uses-cert: stamp GOLD 9628-4FAB-F561-DCC9
+struct SoundSide {
+    // uses-cert: stamp GOLD FE26-60F0-D648-D9B4
+    explicit SoundSide(Ports& ports)
+        : stereo(port, ports.gate, api::EnhanceKind::Stereo),
+          bass(port, ports.gate, api::EnhanceKind::Bass),
+          beep(port, ports.gate), reset(port, ports.gate),
+          profile(ports.audio, ports.gate)
+    {
+    }
+
+    api_test::FakeEnhancementControl port;
+    api::EnhanceEndpoint stereo;
+    api::EnhanceEndpoint bass;
+    api::BeepEndpoint beep;
+    api::AudioResetEndpoint reset;
+    api::AudioProfileEndpoint profile;
+
+    /// The references the server takes.
+    // uses-cert: stamp GOLD FCA2-CCB6-2789-3395
+    net_shell::AudioApiEndpoints all()
+    {
+        return {profile, {stereo, bass, beep, reset}};
+    }
+};
+
 /// The sides of the extended routes.
 // uses-cert: stamp GOLD 9695-DF42-1013-A66B
 struct ExtendedSide {
@@ -306,11 +335,11 @@ struct LongSide {
 };
 
 /// Every real endpoint over its fake port.
-// uses-cert: stamp GOLD 18AD-C375-5AC8-DFE3
+// uses-cert: stamp GOLD 656C-DE66-87CE-A038
 struct RealEndpoints {
     Ports ports;
     TunerSide tuner{ports};
-    api::AudioProfileEndpoint profile{ports.audio, ports.gate};
+    SoundSide sound{ports};
     StationSide stations{ports};
     api::DiagEndpoint diag{ports.diag, ports.gate};
     AnalogSide analog{ports};
@@ -327,7 +356,7 @@ struct RealEndpoints {
     }
 
     /// The references the server takes.
-    // uses-cert: stamp GOLD BBE6-7C62-AA48-B0A3
+    // uses-cert: stamp GOLD A186-748E-ED1E-BC38
     net_shell::ApiEndpoints all()
     {
         return {{tuner.status, tuner.services, tuner.tune, tuner.play,
@@ -335,7 +364,7 @@ struct RealEndpoints {
                   extended.meters.spectrum,
                   {extended.meters.slides, ports.gate},
                   extended.calibration.antenna}},
-                profile,
+                sound.all(),
                 {stations.list, stations.remove, stations.reorder,
                  stations.reset, stations.tune},
                 diag,

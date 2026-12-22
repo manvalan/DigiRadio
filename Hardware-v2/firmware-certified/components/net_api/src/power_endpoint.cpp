@@ -1,12 +1,12 @@
-// uses-cert: stamp-file GOLD 00C3-F061-D445-A369
+// uses-cert: stamp-file GOLD C6C1-C4E4-8936-5CB5
 /// @file
 /// The standby route: gate, body, one port call, answer.
 
 #include "api/power_endpoint.hpp"
 
+#include "api/dsp_answers.hpp"
 #include "api/endpoint_answers.hpp"
 #include "api/json_keys.hpp"
-#include "api/status_answers.hpp"
 #include "api/system_codec.hpp"
 
 namespace api {
@@ -16,12 +16,11 @@ namespace {
 using commands::CommandId;
 
 /// The answer of a change that failed.
-// uses-cert: stamp GOLD 88AA-9B1B-5DB8-5256
+// uses-cert: stamp GOLD 4066-C500-C616-CC10
 boot::HttpResponse changeFailure(PortFailure failure)
 {
     if (failure == PortFailure::Rejected) {
-        return {boot::HttpStatus::InternalError,
-                errorAnswer(tokens::kDspFailed)};
+        return dspFailureResponse(failure);
     }
     return portFailureResponse(PortDomain::System, failure);
 }

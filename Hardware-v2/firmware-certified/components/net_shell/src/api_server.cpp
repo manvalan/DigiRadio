@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7969-76FB-2FE3-1EE9
+// uses-cert: stamp-file GOLD D810-881C-A595-8E4B
 /// @file
 /// One endpoint route per table row, registered in table order.
 
@@ -24,12 +24,13 @@ using RowEndpoints =
 constexpr std::size_t kCoreRouteCount = api::kEndpointRouteCount -
                                         api::kSystemRouteCount -
                                         api::kTimerRouteCount -
-                                        api::kRadioRouteCount;
+                                        api::kRadioRouteCount -
+                                        api::kDspRouteCount;
 
 /// The endpoints of the tuner, audio, station, diagnostics and analog rows.
 /// The audio profile and the station list appear twice: one row to read and
 /// one to write.
-// uses-cert: stamp GOLD 1DA6-6022-0D5E-ECD6
+// uses-cert: stamp GOLD 9E85-FBCA-4C5C-E93F
 std::array<boot::IEndpoint*, kCoreRouteCount> coreRows(
     const ApiEndpoints& endpoints)
 {
@@ -38,7 +39,7 @@ std::array<boot::IEndpoint*, kCoreRouteCount> coreRows(
     const AnalogApiEndpoints& analog = endpoints.analog;
     return {&tuner.status,           &tuner.services,
             &tuner.tune,             &tuner.play,
-            &endpoints.audioProfile, &endpoints.audioProfile,
+            &endpoints.audio.profile, &endpoints.audio.profile,
             &stations.list,
             &stations.list,          &stations.remove,
             &stations.reorder,       &stations.reset,
@@ -75,13 +76,23 @@ std::array<boot::IEndpoint*, api::kRadioRouteCount> radioRows(
             &radio.spectrum, &radio.antenna};
 }
 
+/// The endpoints of the sound and DSP rows.
+// uses-cert: stamp GOLD A287-5094-F125-D27B
+std::array<boot::IEndpoint*, api::kDspRouteCount> soundRows(
+    const AudioApiEndpoints& audio)
+{
+    const EnhancementApiEndpoints& effects = audio.enhancement;
+    return {&effects.stereo, &effects.bass, &effects.beep, &effects.reset};
+}
+
 /// Puts the endpoints in the order of the table rows.
-// uses-cert: stamp GOLD 3286-5647-CD0B-E677
+// uses-cert: stamp GOLD 29EB-38A1-CA01-1BD0
 RowEndpoints inRowOrder(const ApiEndpoints& endpoints)
 {
     return api::joinRows(coreRows(endpoints), systemRows(endpoints.system),
                          timerRows(endpoints.timer),
-                         radioRows(endpoints.tuner.radio));
+                         radioRows(endpoints.tuner.radio),
+                         soundRows(endpoints.audio));
 }
 
 /// Builds the route of each row over its endpoint.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 492C-C96C-8417-BFD8
+// uses-cert: stamp-file GOLD CBA8-BCA4-F2F4-1DB2
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -150,6 +150,8 @@ constexpr std::string_view kComplete = "complete";
 
 /// Members of the alternate frequency following.
 constexpr std::string_view kEnabled = "enabled";
+/// Member of an enhancement level.
+constexpr std::string_view kLevel = "level";
 constexpr std::string_view kHunts = "hunts";
 constexpr std::string_view kSwitches = "switches";
 constexpr std::string_view kLastFromKhz = "last_from_khz";
