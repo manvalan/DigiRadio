@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2551-58A8-288D-785E
+// uses-cert: stamp-file GOLD 7672-5698-FCF4-B6B7
 /// @file
 /// The commands that change the sound of the running program.
 #pragma once
@@ -7,6 +7,7 @@
 
 #include "dsp/enhance_level.hpp"
 #include "dsp/sound_modes.hpp"
+#include "dsp/sound_values.hpp"
 
 namespace dsp {
 
@@ -40,8 +41,26 @@ struct SetSpread {
     EnhanceLevel level;
 };
 
+/// Balance, width and mono of the output matrix.
+// uses-cert: stamp GOLD EE7A-AB2A-1776-7033
+struct MatrixSetting {
+    /// Side the sound leans to.
+    Balance balance;
+    /// Width, ignored in mono.
+    StereoWidth width;
+    /// Sum of the channels on both outputs.
+    MonoMode mono;
+};
+
+/// Set the output matrix.
+// uses-cert: stamp GOLD EE6E-6133-D9FF-9B76
+struct SetMatrix {
+    /// Wanted matrix.
+    MatrixSetting matrix;
+};
+
 /// One change of the sound.
-using SoundCommand =
-    std::variant<SetLoudness, SetBassEnhancer, SetBassBoost, SetSpread>;
+using SoundCommand = std::variant<SetLoudness, SetBassEnhancer, SetBassBoost,
+    SetSpread, SetMatrix>;
 
 }  // namespace dsp

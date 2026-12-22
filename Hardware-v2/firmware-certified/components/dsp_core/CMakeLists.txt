@@ -1,5 +1,10 @@
 idf_component_register(SRCS
     "src/adau_boot.cpp"
+    "src/toslink_delay_control.cpp"
+    "src/test_signal_control.cpp"
+    "src/source_trims.cpp"
+    "src/sound_values.cpp"
+    "src/ducking.cpp"
     "src/word_mix.cpp"
     "src/table_write.cpp"
     "src/stereo_image.cpp"

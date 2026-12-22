@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C34C-7C22-FD2E-3D98
+// uses-cert: stamp-file GOLD 62C0-2262-4575-4F57
 /// @file
 /// Carries out the sound commands on the running program.
 
@@ -11,43 +11,49 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD 54A5-022E-A043-0838
+// uses-cert: stamp GOLD 4921-7F27-9B3C-95AE
 std::expected<void, DspError> SoundControls::run(const SoundCommand& command)
 {
     return runChange(probe_, command,
         [this](const auto& wanted) { return apply(wanted); });
 }
 
-// uses-cert: stamp GOLD 1DD7-78DA-0FE7-7A7E
+// uses-cert: stamp GOLD 0926-DCBF-C35F-561A
 std::expected<void, DspError> SoundControls::apply(const SetLoudness& wanted)
 {
     return controls_.setLoudness(wanted.mode);
 }
 
-// uses-cert: stamp GOLD 3029-BFB6-6025-DFDB
+// uses-cert: stamp GOLD C650-5771-5C49-CB4D
 std::expected<EnhancementLevels, DspError> SoundControls::enhancements() const
 {
     return requireRunning(probe_).and_then(
         [this] { return readEnhancements(bus_); });
 }
 
-// uses-cert: stamp GOLD 9D83-0B22-D540-9DFB
+// uses-cert: stamp GOLD 9EBD-917A-91C4-C2A6
 std::expected<void, DspError> SoundControls::apply(
     const SetBassEnhancer& wanted)
 {
     return BassEnhancer{writer_}.set(wanted);
 }
 
-// uses-cert: stamp GOLD EBCA-C134-DEFB-3A66
+// uses-cert: stamp GOLD 8F20-3658-AA6A-EB59
 std::expected<void, DspError> SoundControls::apply(const SetBassBoost& wanted)
 {
     return BassBoost{writer_, silent_}.set(wanted.level);
 }
 
-// uses-cert: stamp GOLD 2D8C-4B84-E8B2-3280
+// uses-cert: stamp GOLD B624-853F-7D10-0E1E
 std::expected<void, DspError> SoundControls::apply(const SetSpread& wanted)
 {
     return StereoImage{writer_}.setSpread(wanted.level);
+}
+
+// uses-cert: stamp GOLD 8B6F-A495-51B8-C915
+std::expected<void, DspError> SoundControls::apply(const SetMatrix& wanted)
+{
+    return StereoImage{writer_}.setMatrix(wanted.matrix);
 }
 
 }  // namespace dsp

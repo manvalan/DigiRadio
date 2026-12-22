@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E620-80D1-25F2-A926
+// uses-cert: stamp-file GOLD 8235-CB99-5D4B-9C4E
 /// @file
 /// Host tests of the loudness and output mute commands through the task.
 
@@ -63,17 +63,15 @@ TEST(SoundCommand, OutputMuteLeavesTheVolume)
 }
 
 /// A stopped core refuses both and nothing is written.
-// uses-cert: stamp GOLD 6799-3D38-FCC1-4558
+// uses-cert: stamp GOLD 961F-55A8-8BA2-B2DC
 TEST(SoundCommand, StoppedCoreWritesNothing)
 {
     TaskBench bench;
     bench.task.tick();
     bench.serve(dsp::test::kCoreStatusAddress, dsp::test::kStoppedCore);
     const auto writes = bench.board.bus.writes().size();
-    dsp::PathControls paths{{bench.parts.bus, bench.board.delay,
-                             bench.parts.probe}};
     const auto outcome =
-        paths.run(dsp::SetOutputMute{dsp::MuteState::Muted});
+        bench.paths.run(dsp::SetOutputMute{dsp::MuteState::Muted});
     EXPECT_EQ(outcome.error(), dsp::DspError::CoreNotRunning);
     EXPECT_EQ(bench.board.bus.writes().size(), writes);
 }

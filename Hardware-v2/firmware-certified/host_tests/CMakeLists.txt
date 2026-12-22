@@ -584,6 +584,11 @@ uses_certifier_check(PROJECT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/..")
 
 add_library(dsp_core
   ../components/dsp_core/src/adau_boot.cpp
+  ../components/dsp_core/src/toslink_delay_control.cpp
+  ../components/dsp_core/src/test_signal_control.cpp
+  ../components/dsp_core/src/source_trims.cpp
+  ../components/dsp_core/src/sound_values.cpp
+  ../components/dsp_core/src/ducking.cpp
   ../components/dsp_core/src/word_mix.cpp
   ../components/dsp_core/src/table_write.cpp
   ../components/dsp_core/src/stereo_image.cpp
@@ -654,6 +659,7 @@ add_executable(dsp_core_tests
   dsp_core/i2s_option_tests.cpp
   dsp_core/platform_adapters_tests.cpp
   dsp_core/enhancement_command_tests.cpp
+  dsp_core/path_command_tests.cpp
   dsp_core/sound_command_tests.cpp
   dsp_core/program_image_tests.cpp
   dsp_core/program_loader_tests.cpp
