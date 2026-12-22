@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 97BA-B428-79A7-87D8
+// uses-cert: stamp-file GOLD 8220-04DF-39B1-ED70
 /// @file
 /// Fakes shared by the host tests of the peripheral checks.
 #pragma once
@@ -11,6 +11,7 @@
 #include "diag/diag_check.hpp"
 #include "diag/diag_checks.hpp"
 #include "diag/diag_registry.hpp"
+#include "diag/expected_checks.hpp"
 
 namespace diag_test {
 
@@ -25,6 +26,13 @@ public:
     // uses-cert: stamp GOLD 1152-AB88-1292-DD33
     [[nodiscard]] std::uint32_t nowMs() const override { return now; }
 };
+
+/// Every check expected, as with a battery declared.
+// uses-cert: stamp GOLD 5B28-59D9-FEC1-DF93
+inline diag::ExpectedChecks allExpected() noexcept
+{
+    return diag::expectedChecks(power::BatteryFitted::Yes);
+}
 
 /// The reads a fake check has served.
 // uses-cert: stamp GOLD 7452-D45D-28BB-3601
@@ -60,12 +68,14 @@ public:
 };
 
 /// One passing check for every expected peripheral, and their registry.
-// uses-cert: stamp GOLD 067A-7436-974B-EE3E
+// uses-cert: stamp GOLD 3EDA-F2CC-FD76-7FB9
 struct FilledRegistry {
     /// Registers every check but the one at the skipped position.
-    // uses-cert: stamp GOLD 37DF-2A29-D70C-9099
+    // uses-cert: stamp GOLD 8BBE-5ACA-1597-43A1
     explicit FilledRegistry(
-        std::size_t skipped = diag::kPeripheralCheckCount)
+        std::size_t skipped = diag::kPeripheralCheckCount,
+        power::BatteryFitted battery = power::BatteryFitted::Yes)
+        : registry{clock, diag::expectedChecks(battery)}
     {
         for (std::size_t at = 0; at < checks.size(); ++at) {
             if (at != skipped) {
@@ -80,7 +90,7 @@ struct FilledRegistry {
     /// The clock of the registry, at the instant of the readings.
     FakeClock clock;
     /// The registry they are registered in.
-    diag::DiagRegistry registry{clock};
+    diag::DiagRegistry registry;
 };
 
 }  // namespace diag_test

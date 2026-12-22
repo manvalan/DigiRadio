@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F878-27E5-5054-3B95
+// uses-cert: stamp-file GOLD 4657-E297-5F89-F45B
 /// @file
 /// Registration and reading of the peripheral checks.
 
@@ -10,7 +10,7 @@
 namespace diag {
 
 /// A refused registration keeps the checks as they were and is remembered.
-// uses-cert: stamp GOLD 51A0-D484-5F19-03E5
+// uses-cert: stamp GOLD 3C08-4E34-2A0A-102B
 platform::PlatformStatus DiagRegistry::add(PeripheralCheck check,
                                            const IDiagCheck& source)
 {
@@ -23,20 +23,36 @@ platform::PlatformStatus DiagRegistry::add(PeripheralCheck check,
     return {};
 }
 
-/// An id outside the list has no check either, so it reads the same way.
-// uses-cert: stamp GOLD 0A8E-20F4-187B-CFEC
-Reading DiagRegistry::reading(PeripheralCheck check) const
+// uses-cert: stamp GOLD 7FA3-C9E2-2105-DB87
+bool DiagRegistry::expects(PeripheralCheck check) const noexcept
+{
+    return expected_.contains(check);
+}
+
+/// An id outside the list is not expected, so it has no source either.
+// uses-cert: stamp GOLD 9A17-55D6-3A50-7B02
+const IDiagCheck* DiagRegistry::sourceOf(PeripheralCheck check) const noexcept
 {
     const auto index = static_cast<std::size_t>(check);
-    if (index >= checks_.size() || checks_[index] == nullptr) {
-        return makeReading(Outcome::NotRun, kNotRegisteredDetail);
+    return expects(check) ? checks_[index] : nullptr;
+}
+
+// uses-cert: stamp GOLD 2C48-7FA7-6542-2790
+Reading DiagRegistry::reading(PeripheralCheck check) const
+{
+    const IDiagCheck* source = sourceOf(check);
+    if (source == nullptr) {
+        const bool listed = static_cast<std::size_t>(check) < checks_.size();
+        return makeReading(Outcome::NotRun, listed && !expects(check)
+                                                ? kNotExpectedDetail
+                                                : kNotRegisteredDetail);
     }
-    const Reading read = checks_[index]->read();
+    const Reading read = source->read();
     return read.outcome == Outcome::Passed ? judged(check, read) : read;
 }
 
 /// The clock is read after the check, so a reading is never from the future.
-// uses-cert: stamp GOLD 224F-87C9-CD52-37A9
+// uses-cert: stamp GOLD A76B-170B-5CCA-3104
 Reading DiagRegistry::judged(PeripheralCheck check, const Reading& pass) const
 {
     if (!pass.takenAtMs.has_value()) {
@@ -51,14 +67,14 @@ Reading DiagRegistry::judged(PeripheralCheck check, const Reading& pass) const
 }
 
 /// The subtraction is unsigned, so it holds across a wrap of the clock.
-// uses-cert: stamp GOLD A00B-4AFD-4AC1-1258
+// uses-cert: stamp GOLD D235-EBC5-570E-1EF6
 std::optional<std::uint32_t> DiagRegistry::ageMs(PeripheralCheck check) const
 {
-    const auto index = static_cast<std::size_t>(check);
-    if (index >= checks_.size() || checks_[index] == nullptr) {
+    const IDiagCheck* source = sourceOf(check);
+    if (source == nullptr) {
         return std::nullopt;
     }
-    const auto takenAt = checks_[index]->read().takenAtMs;
+    const auto takenAt = source->read().takenAtMs;
     if (!takenAt.has_value()) {
         return std::nullopt;
     }
@@ -67,7 +83,7 @@ std::optional<std::uint32_t> DiagRegistry::ageMs(PeripheralCheck check) const
 
 /// Each check is read once, so one that changes during the walk cannot be
 /// seen twice with two outcomes.
-// uses-cert: stamp GOLD B459-C1B3-D69C-D89B
+// uses-cert: stamp GOLD 7014-E012-2125-B6B0
 Outcome DiagRegistry::summary() const
 {
     if (registrations_ == Registrations::Refused) {
@@ -75,6 +91,9 @@ Outcome DiagRegistry::summary() const
     }
     Outcome total = Outcome::Passed;
     for (const auto check : kExpectedChecks) {
+        if (!expects(check)) {
+            continue;
+        }
         const Outcome outcome = reading(check).outcome;
         if (outcome == Outcome::Failed) {
             return outcome;
@@ -86,7 +105,7 @@ Outcome DiagRegistry::summary() const
     return total;
 }
 
-// uses-cert: stamp GOLD FE59-CBC2-A013-E4E1
+// uses-cert: stamp GOLD 43A7-31F2-6447-DA68
 Registrations DiagRegistry::registrations() const noexcept
 {
     return registrations_;

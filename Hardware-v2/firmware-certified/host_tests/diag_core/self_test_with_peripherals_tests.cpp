@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F934-FD30-751F-5903
+// uses-cert: stamp-file GOLD DCE4-B54B-39B0-C2FB
 /// @file
 /// Host tests of the peripherals added to the boot self-test, judged by the
 /// real confirm policy.
@@ -62,11 +62,12 @@ boot::ConfirmDecision decisionFor(const diag::DiagRegistry& registry)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 4576-EC06-B1CE-703E
+// uses-cert: stamp GOLD 1B2C-1317-8AD7-6143
 TEST(SelfTestWithPeripherals, EmptyRegistryIsNeverConfirmed)
 {
     const diag_test::FakeClock clock;
-    const diag::DiagRegistry registry{clock};
+    const diag::DiagRegistry registry{clock,
+                                        diag_test::allExpected()};
     EXPECT_EQ(decisionFor(registry), boot::ConfirmDecision::Wait);
 }
 
@@ -130,12 +131,13 @@ TEST(SelfTestWithPeripherals, KeepsTheInnerChecksAndLeavesTheSource)
     EXPECT_EQ(inner.rechecks, 0);
 }
 
-// uses-cert: stamp GOLD 0207-05BF-A703-8C50
+// uses-cert: stamp GOLD BA4D-7E0E-172D-C11A
 TEST(SelfTestWithPeripherals, RecheckGoesToTheInnerSource)
 {
     FakeSelfTest inner;
     const diag_test::FakeClock clock;
-    const diag::DiagRegistry registry{clock};
+    const diag::DiagRegistry registry{clock,
+                                        diag_test::allExpected()};
     diag::SelfTestWithPeripherals source{inner, registry};
     source.recheck();
     EXPECT_EQ(inner.rechecks, 1);

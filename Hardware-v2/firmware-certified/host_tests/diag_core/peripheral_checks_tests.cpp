@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 376C-2B29-26A0-1ADA
+// uses-cert: stamp-file GOLD B438-07B5-CF0E-3F22
 /// @file
 /// Host tests of the peripheral checks as the API reports them.
 
@@ -57,22 +57,24 @@ TEST(PeripheralChecks, MapsOutcomeAndDetail)
     EXPECT_EQ(views.at(2).outcome, CheckOutcome::NotRun);
 }
 
-// uses-cert: stamp GOLD F520-F810-0538-57F7
+// uses-cert: stamp GOLD 8763-0464-39C5-260E
 TEST(PeripheralChecks, UnregisteredChecksAreSkippedNeverOk)
 {
     const diag_test::FakeClock clock;
-    const diag::DiagRegistry registry{clock};
+    const diag::DiagRegistry registry{clock,
+                                        diag_test::allExpected()};
     for (const auto& view : diag::peripheralChecks(registry)) {
         EXPECT_EQ(view.outcome, CheckOutcome::NotRun);
         EXPECT_EQ(view.detail, "not_registered");
     }
 }
 
-// uses-cert: stamp GOLD 2D2F-238B-8E7D-4FD1
+// uses-cert: stamp GOLD 7DEE-AE2D-8B43-35BE
 TEST(PeripheralChecks, UnterminatedDetailStopsAtTheBufferEnd)
 {
     const diag_test::FakeClock clock;
-    diag::DiagRegistry registry{clock};
+    diag::DiagRegistry registry{clock,
+                                        diag_test::allExpected()};
     const UnterminatedCheck check;
     ASSERT_TRUE(registry.add(diag::PeripheralCheck::Charger, check));
     EXPECT_EQ(diag::peripheralChecks(registry).front().detail,

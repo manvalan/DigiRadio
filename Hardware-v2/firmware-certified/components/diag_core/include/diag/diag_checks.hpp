@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A39F-164F-9F72-47F2
+// uses-cert: stamp-file GOLD 787A-C306-03D7-BBD4
 /// @file
 /// The fixed list of the peripheral checks, their names and the sizes of a
 /// reading. This file holds values only. The Wi-Fi is not listed: it is a
@@ -32,7 +32,8 @@ enum class PeripheralCheck {
 /// Number of expected checks. Changing the list must change this value too.
 inline constexpr std::size_t kPeripheralCheckCount = 10;
 
-/// Every expected check, in the order it is reported.
+/// Every check there is, in the order it is reported; expectedChecks() says
+/// which of them are expected at one start.
 inline constexpr std::array kExpectedChecks = {
     PeripheralCheck::Charger, PeripheralCheck::Gauge,
     PeripheralCheck::FlashU3, PeripheralCheck::FlashU7,
@@ -114,6 +115,9 @@ inline constexpr char kNotReadDetail[] = "not_read";
 
 /// Detail of a passed reading.
 inline constexpr char kOkDetail[] = "ok";
+
+/// Detail of the reading of a check that is not expected at this start.
+inline constexpr char kNotExpectedDetail[] = "not_expected";
 
 /// Detail of a pass that carries no instant.
 inline constexpr char kNoTimeDetail[] = "no_time";

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BBC8-03EF-FDB8-5A63
+// uses-cert: stamp-file GOLD E262-EA7F-7B58-1BBE
 /// @file
 /// Registry of the peripheral checks, one for each expected peripheral.
 #pragma once
@@ -10,6 +10,7 @@
 #include "boot/clock.hpp"
 #include "diag/diag_check.hpp"
 #include "diag/diag_checks.hpp"
+#include "diag/expected_checks.hpp"
 #include "platform/platform_error.hpp"
 
 namespace diag {
@@ -17,22 +18,27 @@ namespace diag {
 /// Whether the registry took every check it was given.
 enum class Registrations { AllAccepted, Refused };
 
-/// Holds the check of each expected peripheral. Every check is added during
-/// the start, before any other task reads the registry. A peripheral that
-/// nothing registered reads as NotRun, so it is never counted as good. A
-/// refused registration is remembered and makes the summary Failed; the
-/// boot goes on. add() runs before the tasks start, so the plain fields
-/// need no lock.
-// uses-cert: stamp GOLD 144F-3A1F-8D18-09E3
+/// Holds the check of each peripheral and judges the expected ones. Every
+/// check is added during the start, before any other task reads the
+/// registry. An expected peripheral that nothing registered reads as NotRun,
+/// so it is never counted as good. A refused registration is remembered and
+/// makes the summary Failed; the boot goes on. add() runs before the tasks
+/// start, so the plain fields need no lock.
+// uses-cert: stamp GOLD 8F84-305A-4FC0-D3F9
 class DiagRegistry {
 public:
     /// Judges the age of the readings on this clock, which must outlive the
-    /// registry.
-    // uses-cert: stamp GOLD F34A-97E7-75D1-EC55
-    explicit DiagRegistry(const boot::IClock& clock) noexcept
-        : clock_(clock)
+    /// registry, and only the expected checks.
+    // uses-cert: stamp GOLD 8D21-1EDD-23C5-B93D
+    DiagRegistry(const boot::IClock& clock,
+                 const ExpectedChecks& expected) noexcept
+        : clock_(clock), expected_(expected)
     {
     }
+
+    /// True when the check counts at this start. A check that does not is
+    /// taken by add() and then never read.
+    [[nodiscard]] bool expects(PeripheralCheck check) const noexcept;
 
     /// Milliseconds since the reading of the check was taken; empty without
     /// a check or without an instant.
@@ -62,7 +68,13 @@ private:
     [[nodiscard]] Reading judged(PeripheralCheck check,
                                  const Reading& pass) const;
 
+    /// The source of a check to read: null without one or when the check is
+    /// not expected.
+    [[nodiscard]] const IDiagCheck* sourceOf(
+        PeripheralCheck check) const noexcept;
+
     const boot::IClock& clock_;
+    ExpectedChecks expected_;
     std::array<const IDiagCheck*, kPeripheralCheckCount> checks_{};
     Registrations registrations_ = Registrations::AllAccepted;
 };

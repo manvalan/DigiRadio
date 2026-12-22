@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C466-B80B-EE4E-0043
+// uses-cert: stamp-file GOLD 2C00-35B4-58CF-2CD5
 /// @file
 /// Host tests of the registry of the peripheral checks.
 
@@ -19,19 +19,21 @@ using diag::PeripheralCheck;
 
 }  // namespace
 
-// uses-cert: stamp GOLD F022-1FBA-2BDD-474E
+// uses-cert: stamp GOLD 3A17-50F3-DD94-0C48
 TEST(DiagRegistry, EmptyRegistryHasNotRun)
 {
     const diag_test::FakeClock clock;
-    const diag::DiagRegistry registry{clock};
+    const diag::DiagRegistry registry{clock,
+                                        diag_test::allExpected()};
     EXPECT_EQ(registry.summary(), Outcome::NotRun);
 }
 
-// uses-cert: stamp GOLD C0F2-0E9F-95D7-1FC5
+// uses-cert: stamp GOLD 7CD2-703F-5CD9-41F3
 TEST(DiagRegistry, UnregisteredCheckReadsAsNotRegistered)
 {
     const diag_test::FakeClock clock;
-    const diag::DiagRegistry registry{clock};
+    const diag::DiagRegistry registry{clock,
+                                        diag_test::allExpected()};
     const auto reading = registry.reading(PeripheralCheck::Gauge);
     EXPECT_EQ(reading.outcome, Outcome::NotRun);
     EXPECT_STREQ(reading.detail.data(), "not_registered");
@@ -95,11 +97,12 @@ TEST(DiagRegistry, DuplicateIsRefusedAndTheFirstIsKept)
               Outcome::Passed);
 }
 
-// uses-cert: stamp GOLD 063C-EC8A-6EB9-85BC
+// uses-cert: stamp GOLD 56B1-910E-4534-3814
 TEST(DiagRegistry, IdOutsideTheListIsRefused)
 {
     const diag_test::FakeClock clock;
-    diag::DiagRegistry registry{clock};
+    diag::DiagRegistry registry{clock,
+                                        diag_test::allExpected()};
     const diag_test::FakeCheck check;
     const auto outside =
         static_cast<PeripheralCheck>(diag::kPeripheralCheckCount);
@@ -160,7 +163,7 @@ TEST(DiagRegistryAge, AnOldFailureStaysFailed)
               Outcome::Failed);
 }
 
-// uses-cert: stamp GOLD 7514-4658-5ABE-C5B2
+// uses-cert: stamp GOLD 85F5-5AC6-E76B-B0CC
 TEST(DiagRegistryAge, AgeIsTheTimeSinceTheReadingAcrossTheClockWrap)
 {
     diag_test::FilledRegistry filled;
@@ -171,7 +174,7 @@ TEST(DiagRegistryAge, AgeIsTheTimeSinceTheReadingAcrossTheClockWrap)
     filled.checks.front().takenAtMs.reset();
     EXPECT_FALSE(filled.registry.ageMs(PeripheralCheck::Charger));
     const diag_test::FakeClock clock;
-    const diag::DiagRegistry empty{clock};
+    const diag::DiagRegistry empty{clock, diag_test::allExpected()};
     EXPECT_FALSE(empty.ageMs(PeripheralCheck::Charger));
 }
 

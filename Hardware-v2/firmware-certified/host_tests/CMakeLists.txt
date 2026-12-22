@@ -1226,9 +1226,10 @@ add_library(diag_core
   ../components/diag_core/src/diag_check.cpp
   ../components/diag_core/src/diag_registry.cpp
   ../components/diag_core/src/self_test_with_peripherals.cpp
-  ../components/diag_core/src/reading_cell.cpp)
+  ../components/diag_core/src/reading_cell.cpp
+  ../components/diag_core/src/expected_checks.cpp)
 target_include_directories(diag_core PUBLIC ../components/diag_core/include)
-target_link_libraries(diag_core PUBLIC platform_core boot_core)
+target_link_libraries(diag_core PUBLIC platform_core boot_core power_core)
 
 add_library(diag_api
   ../components/diag_api/src/peripheral_checks.cpp
@@ -1283,3 +1284,8 @@ target_include_directories(analog_gate_check_tests PRIVATE diag_core)
 target_link_libraries(analog_gate_check_tests PRIVATE diag_board
   GTest::gtest_main)
 add_test(NAME analog_gate_check_tests COMMAND analog_gate_check_tests)
+
+add_executable(expected_checks_tests diag_core/expected_checks_tests.cpp)
+target_link_libraries(expected_checks_tests PRIVATE diag_api
+  GTest::gtest_main)
+add_test(NAME expected_checks_tests COMMAND expected_checks_tests)

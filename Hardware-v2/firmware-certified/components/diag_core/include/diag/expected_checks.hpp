@@ -1,0 +1,45 @@
+// uses-cert: stamp-file GOLD 5E77-B76C-38A6-00F1
+/// @file
+/// Which checks an image needs at this start.
+#pragma once
+
+#include <bitset>
+#include <cstddef>
+
+#include "diag/diag_checks.hpp"
+#include "power/i_battery_fitment.hpp"
+
+namespace diag {
+
+/// The set of checks expected at this start. Only expectedChecks() builds
+/// one, so it is the only place that can leave a check out.
+// uses-cert: stamp GOLD 4A19-CE63-F11D-2592
+class ExpectedChecks {
+public:
+    /// True when the check is expected; false for an id outside the list.
+    [[nodiscard]] bool contains(PeripheralCheck check) const noexcept;
+
+    /// Number of expected checks.
+    [[nodiscard]] std::size_t count() const noexcept;
+
+private:
+    // uses-cert: stamp GOLD ACB9-C7BC-BCA2-E876
+    explicit ExpectedChecks(
+        const std::bitset<kPeripheralCheckCount>& set) noexcept
+        : set_(set)
+    {
+    }
+
+    friend ExpectedChecks expectedChecks(power::BatteryFitted fitted) noexcept;
+
+    std::bitset<kPeripheralCheckCount> set_;
+};
+
+/// Every check with a battery declared. Without one, the checks of the
+/// battery parts are not expected; nothing else can leave the list. The
+/// composition calls it once at the start, so a new declaration counts from
+/// the next start.
+[[nodiscard]] ExpectedChecks expectedChecks(
+    power::BatteryFitted fitted) noexcept;
+
+}  // namespace diag
