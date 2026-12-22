@@ -22,10 +22,6 @@ constexpr std::uint32_t kServicesTaskStackWords = 4096;
 /// Priority of the services task, below the Wi-Fi one.
 constexpr std::uint32_t kServicesTaskPriority = 4;
 
-/// Wait between two periods: short, so that the alert line is sampled often;
-/// the power monitor reads the chips at its own pace.
-constexpr core::Delay<core::ms> kServicesPeriod{100};
-
 /// Wait between two attempts of the announcement on the local network: the
 /// first comes at once, the others while the network is not up yet.
 constexpr core::Delay<core::ms> kMdnsRetryPeriod{5000};

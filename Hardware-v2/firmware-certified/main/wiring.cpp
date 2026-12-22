@@ -18,6 +18,7 @@
 #include "diag_wiring.hpp"
 #include "radio_wiring.hpp"
 #include "services_constants.hpp"
+#include "svc_shell/services_shell_constants.hpp"
 
 namespace firmware {
 
@@ -262,7 +263,8 @@ Services::Services(const ServicesParts& parts, const ServicesViews& views)
                                      parts.run},
            boot_shell::PeriodicPlan{kServicesTaskId, kServicesTaskName,
                                     kServicesTaskStackWords,
-                                    kServicesTaskPriority, kServicesPeriod}),
+                                    kServicesTaskPriority,
+                                    svc_shell::kServicesPeriod}),
       audio(parts.platform, views.analog, parts.link.clock),
       radio(parts, views.analog),
       api(parts, power,

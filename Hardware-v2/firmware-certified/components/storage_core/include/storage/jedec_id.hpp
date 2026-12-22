@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EFB3-EB98-B5A7-A61D
+// uses-cert: stamp-file GOLD 147C-DF08-0DF0-9A22
 /// @file
 /// Identity of a SPI flash as its JEDEC ID states it, and the diagnostic
 /// verdict that compares it with the part the board should carry.
@@ -8,6 +8,7 @@
 #include <cstdint>
 #include <span>
 
+#include "core/quantity.hpp"
 #include "platform/platform_error.hpp"
 #include "storage/jedec_id_constants.hpp"
 
@@ -42,14 +43,14 @@ enum class FlashPart : std::uint8_t {
 };
 
 /// One known part: the ID it answers, its name and its size.
-// uses-cert: stamp GOLD A228-BBDB-42CF-D3DB
+// uses-cert: stamp GOLD DED2-199C-0F85-B0D0
 struct FlashIdEntry {
     /// Its JEDEC ID.
     JedecId id;
     /// Its name.
     FlashPart part;
-    /// Its size in bytes.
-    std::uint32_t bytes;
+    /// Its size.
+    core::Size<core::bytes> size;
 };
 
 /// Result of the flash diagnostic.
@@ -90,9 +91,9 @@ struct FlashVerdict {
 /// Part named by the ID.
 [[nodiscard]] FlashPart identify(const JedecId& id) noexcept;
 
-/// Size of the part in bytes. Absent and Unknown fail with BadArgument.
-[[nodiscard]] platform::PlatformResult<std::uint32_t> capacityBytes(
-    FlashPart part);
+/// Size of the part. Absent and Unknown fail with BadArgument.
+[[nodiscard]] platform::PlatformResult<core::Size<core::bytes>>
+capacityBytes(FlashPart part);
 
 /// Verdict on the ID read where one of the accepted parts should be, as
 /// U3 accepts a GD25Q128 or a W25Q128JV. A known part that is not listed
