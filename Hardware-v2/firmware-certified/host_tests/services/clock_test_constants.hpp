@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 29DE-0B57-CF73-7441
+// uses-cert: stamp-file GOLD 5E0D-2E9C-F863-4A64
 /// @file
 /// Values used by the tests of the local clock.
 #pragma once
@@ -59,5 +59,26 @@ constexpr int kThreeOClock = 3;
 constexpr int kThirteen = 13;
 constexpr int kLastHour = 23;
 constexpr int kLastMinute = 59;
+
+/// Wednesday 2026-12-23 12:00:00 UTC, 13:00 in Rome.
+constexpr std::int64_t kWednesdayNoonUtc = 1798027200;
+
+/// When the sample of the tests is taken, in milliseconds from the boot.
+constexpr std::int64_t kTakenAtMs = 10000;
+
+/// One minute after the sample; just before and at one second after it.
+constexpr std::int64_t kOneMinuteLaterMs = 70000;
+constexpr std::int64_t kJustBeforeOneSecondMs = 10999;
+constexpr std::int64_t kOneSecondLaterMs = 11000;
+
+/// Just before the sample was taken.
+constexpr std::int64_t kBeforeTheSampleMs = 9999;
+
+/// Further than a 32-bit millisecond counter reaches, and its seconds.
+constexpr std::int64_t kPastTheWrapMs = 4294977296;
+constexpr std::int64_t kPastTheWrapSeconds = 4294967;
+
+/// Rounds of the concurrency tests.
+constexpr int kConcurrentRounds = 2000;
 
 }  // namespace svc_test

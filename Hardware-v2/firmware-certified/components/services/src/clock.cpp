@@ -1,27 +1,70 @@
-// uses-cert: stamp-file GOLD A074-0276-73F4-943E
+// uses-cert: stamp-file GOLD D35D-BBB7-46F2-13DB
 /// @file
-/// The local time of a synchronized device.
+/// The time of the device from one sample and the monotonic clock.
 
 #include "svc/clock.hpp"
+
+#include <algorithm>
+#include <chrono>
 
 #include "svc/rome_time.hpp"
 
 namespace svc {
+namespace {
 
-// uses-cert: stamp GOLD 6FC6-2C2A-8D36-E765
-std::expected<LocalTime, ClockError> Clock::now(
-    UtcTime utc) const
+/// Whole seconds from the sample to the instant, rounded down.
+// uses-cert: stamp GOLD 900E-CB30-DB80-75F5
+core::Delay<core::s> elapsed(const TimeSample& sample,
+                             core::Instant<core::ms> at)
 {
-    if (state_ == ClockState::NotSynced) {
-        return std::unexpected(ClockError::NotSynced);
-    }
-    return RomeTime::fromUtc(utc);
+    return core::fromChrono<core::s>(std::chrono::floor<std::chrono::seconds>(
+        core::toChrono(at - sample.takenAt)));
 }
 
-// uses-cert: stamp GOLD 667D-35EB-8D78-20E5
-ClockState Clock::state() const noexcept { return state_; }
+}  // namespace
 
-// uses-cert: stamp GOLD F779-FB69-BDF4-6C66
-void Clock::markSynced() noexcept { state_ = ClockState::Synced; }
+// uses-cert: stamp GOLD 60DF-4C79-6C6A-6B99
+std::expected<void, SyncRefusal> Clock::offer(const TimeSample& sample)
+{
+    const std::scoped_lock lock(mutex_);
+    sample_ = sample;
+    return {};
+}
+
+// uses-cert: stamp GOLD 0C27-9A53-5448-CA1A
+std::expected<LocalTime, ClockError> Clock::now(
+    core::Instant<core::ms> at) const
+{
+    return utc(at).transform(&RomeTime::fromUtc);
+}
+
+// uses-cert: stamp GOLD 18E4-7682-9294-D2B9
+std::expected<UtcTime, ClockError> Clock::utc(
+    core::Instant<core::ms> at) const
+{
+    const std::optional<TimeSample> sample = current();
+    if (!sample) {
+        return std::unexpected(ClockError::NotSynced);
+    }
+    return sample->utc + elapsed(*sample, at);
+}
+
+// uses-cert: stamp GOLD 3F3F-E5F9-633C-7279
+ClockStatus Clock::status(core::Instant<core::ms> at) const
+{
+    const std::optional<TimeSample> sample = current();
+    if (!sample) {
+        return {ClockState::NotSynced, {}, {}};
+    }
+    const auto age = std::max(elapsed(*sample, at), core::Delay<core::s>{0});
+    return {ClockState::Synced, sample->source, age};
+}
+
+// uses-cert: stamp GOLD EFFC-A2FE-13BC-B08D
+std::optional<TimeSample> Clock::current() const
+{
+    const std::scoped_lock lock(mutex_);
+    return sample_;
+}
 
 }  // namespace svc

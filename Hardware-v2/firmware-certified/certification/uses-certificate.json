@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 1125
+      "gold": 1129
     },
     "class": {
-      "gold": 1124
+      "gold": 1129
     },
     "function": {
-      "gold": 4782
+      "gold": 4794
     }
   },
   "failures": {},
@@ -79593,13 +79593,13 @@
       "path": "components/services/include/svc/clock.hpp",
       "language": "cpp",
       "lines": [
-        2,
-        39
+        1,
+        37
       ],
-      "sha256": "527302cf72af3ca536fe6fc5ba7591987fcad70392fb6a6cf84e5e6acb82ac67",
+      "sha256": "21c50e8412e06f264e1f33370dfb215e8cb7136ee3d4c4be9b87f677d81ffad7",
       "metrics": {
         "length_lines": 37,
-        "max_line_width": 73,
+        "max_line_width": 75,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -79609,7 +79609,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "161A-DE7A-CB85-CA2D",
+      "stamp": "9A53-8F8B-5889-1FA5",
       "children": [
         {
           "kind": "class",
@@ -79617,24 +79617,36 @@
           "path": "components/services/include/svc/clock.hpp",
           "language": "cpp",
           "lines": [
-            23,
-            37
+            15,
+            35
           ],
-          "sha256": "9b30bdcee6d4de26dcb5897e3e2257c186982e51704d744c812780a1de2f7bab",
+          "sha256": "ab4373782da2a30774e0db3cda805af6406a6f0e49e5544075f1ccd116813e2f",
           "metrics": {
-            "field_count": 1,
-            "method_count": 3,
-            "length_lines": 15,
+            "field_count": 2,
+            "method_count": 5,
+            "length_lines": 21,
             "has_docstring": true,
             "is_public": true,
-            "undocumented_public_members": 0,
-            "weighted_complexity": 4
+            "undocumented_public_members": 4,
+            "weighted_complexity": 7
           },
-          "violations": [],
-          "score": 100,
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 4,
+              "threshold": 0,
+              "operator": "==",
+              "line": 15,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
           "level": "gold",
           "certified": true,
-          "stamp": "32DE-3062-40A0-C1BF",
+          "stamp": "22C9-C6B7-6E99-0667",
           "children": []
         }
       ]
@@ -79663,6 +79675,96 @@
       "certified": true,
       "stamp": "F79D-CD39-AB07-5215",
       "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/services/include/svc/clock_view.hpp",
+      "path": "components/services/include/svc/clock_view.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        51
+      ],
+      "sha256": "4acd6301882a4573c65464ca04b7500d2ffa379401db09d3ca4f5b268a45c911",
+      "metrics": {
+        "length_lines": 51,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "B125-EA63-EAEB-395E",
+      "children": [
+        {
+          "kind": "class",
+          "name": "svc::ClockStatus",
+          "path": "components/services/include/svc/clock_view.hpp",
+          "language": "cpp",
+          "lines": [
+            23,
+            30
+          ],
+          "sha256": "4dc55b6e88855952ee02ce473bb9a143f2bb8b49edb90158ea938292745c6f54",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 1,
+            "length_lines": 8,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 3,
+            "weighted_complexity": 0
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 3,
+              "threshold": 0,
+              "operator": "==",
+              "line": 23,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "81B8-8AE0-AAC4-DA5B",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "svc::IClockView",
+          "path": "components/services/include/svc/clock_view.hpp",
+          "language": "cpp",
+          "lines": [
+            33,
+            49
+          ],
+          "sha256": "1bc1ab9d0c2015cee8b39151e66556f14c090fea379cf5dc3891cfb5d1601557",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 4,
+            "length_lines": 17,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0FEC-6759-9148-D88D",
+          "children": []
+        }
+      ]
     },
     {
       "kind": "module",
@@ -82592,6 +82694,148 @@
     },
     {
       "kind": "module",
+      "name": "components/services/include/svc/time_ports.hpp",
+      "path": "components/services/include/svc/time_ports.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        33
+      ],
+      "sha256": "bf5be353617cf12460fb340877be7a9a5e862285f932973c92035ccab8b42dce",
+      "metrics": {
+        "length_lines": 33,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "7B8A-A251-B1AC-70A6",
+      "children": [
+        {
+          "kind": "class",
+          "name": "svc::ITimeSink",
+          "path": "components/services/include/svc/time_ports.hpp",
+          "language": "cpp",
+          "lines": [
+            13,
+            21
+          ],
+          "sha256": "42cd7c64b59dabc7aa36a8397d7edefead778f620f39aa00817a29c5974962b4",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 2,
+            "length_lines": 9,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "505A-4AA0-2558-09F1",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "svc::ITimeSource",
+          "path": "components/services/include/svc/time_ports.hpp",
+          "language": "cpp",
+          "lines": [
+            24,
+            31
+          ],
+          "sha256": "278603d98f2daf97788ac1d29c770c785fb36108350cd6a84c4400e7a75723a4",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 2,
+            "length_lines": 8,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8D62-62E5-F2FB-0666",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/services/include/svc/time_sample.hpp",
+      "path": "components/services/include/svc/time_sample.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        33
+      ],
+      "sha256": "354a9e17184032422cd6dcc91bca6cf2f1abf87016ff04345f030006e701e718",
+      "metrics": {
+        "length_lines": 33,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "1193-B737-35C3-5DBA",
+      "children": [
+        {
+          "kind": "class",
+          "name": "svc::TimeSample",
+          "path": "components/services/include/svc/time_sample.hpp",
+          "language": "cpp",
+          "lines": [
+            24,
+            31
+          ],
+          "sha256": "5bb8c2f03bf894b94845cc489cb7b4a80325f61e860e222fd7b2676970fc1d41",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 1,
+            "length_lines": 8,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 3,
+            "weighted_complexity": 0
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 3,
+              "threshold": 0,
+              "operator": "==",
+              "line": 24,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CA41-514B-8179-5D86",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/services/include/svc/tune_target_codec.hpp",
       "path": "components/services/include/svc/tune_target_codec.hpp",
       "language": "cpp",
@@ -84138,13 +84382,13 @@
       "path": "components/services/src/clock.cpp",
       "language": "cpp",
       "lines": [
-        2,
-        27
+        1,
+        63
       ],
-      "sha256": "2ef950649a3b3c2fb2c8397b5988d4e3b6c4a4c54409815af34918e8c1110777",
+      "sha256": "94b65f86bdabb0ae9e0bb0ab00e6aac827b2ef0a52f1ac7dcf9f0535d7e61d56",
       "metrics": {
-        "length_lines": 23,
-        "max_line_width": 66,
+        "length_lines": 63,
+        "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -84154,49 +84398,84 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "A074-0276-73F4-943E",
+      "stamp": "D35D-BBB7-46F2-13DB",
       "children": [
+        {
+          "kind": "function",
+          "name": "svc::elapsed",
+          "path": "components/services/src/clock.cpp",
+          "language": "cpp",
+          "lines": [
+            15,
+            20
+          ],
+          "sha256": "bf78082407a6461a95e909f34190fe719b565d5d3137fb1fdd3c1dd88f7ba30e",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 78,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "900E-CB30-DB80-75F5",
+          "children": []
+        },
         {
           "kind": "class",
           "name": "svc::Clock",
           "path": "components/services/src/clock.cpp",
           "language": "cpp",
           "lines": [
-            12,
-            25
+            24,
+            61
           ],
-          "sha256": "4758b5fa7bb4b98666aa5c47190679001f902bd0a622ab150fe061c82f85fc98",
+          "sha256": "d79273d307ba137546b373668e80c527625e5404234e461c352af229e36592fb",
           "metrics": {
-            "length_lines": 12
+            "length_lines": 38
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "A1C5-9C04-8B02-2487",
+          "stamp": "AA21-03EB-0F4E-0129",
           "children": [
             {
               "kind": "function",
-              "name": "svc::Clock::now",
+              "name": "svc::Clock::offer",
               "path": "components/services/src/clock.cpp",
               "language": "cpp",
               "lines": [
-                12,
-                19
+                24,
+                29
               ],
-              "sha256": "a2394e1fc7728bf4667a814e99b2a0a4d9f0aa69be3d89b325556ee1f1791e33",
+              "sha256": "75acdd467118129f54d35ec963f9210f195fac8b95b78a0e57606cedb1eef69c",
               "metrics": {
-                "cyclomatic_complexity": 2,
+                "cyclomatic_complexity": 1,
                 "parameter_count": 1,
-                "length_lines": 8,
-                "max_line_width": 54,
+                "length_lines": 6,
+                "max_line_width": 71,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
-                "max_nesting": 1,
-                "return_count": 2,
+                "max_nesting": 0,
+                "return_count": 1,
                 "boolean_parameters": 0,
-                "activated_objects": 2,
+                "activated_objects": 3,
                 "global_statements": 0,
                 "mixes_command_and_query": false,
                 "has_docstring": false,
@@ -84207,24 +84486,24 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "6FC6-2C2A-8D36-E765",
+              "stamp": "60DF-4C79-6C6A-6B99",
               "children": []
             },
             {
               "kind": "function",
-              "name": "svc::Clock::state",
+              "name": "svc::Clock::now",
               "path": "components/services/src/clock.cpp",
               "language": "cpp",
               "lines": [
-                22,
-                22
+                31,
+                35
               ],
-              "sha256": "db6370843f89e76f111e005953318ae6364b7b12c1bb06beb44e94b23a394f97",
+              "sha256": "eca1f63a57341805e9fe7f77c1bf2a0b4ca2bddc574b76da5a7f0ca461768817",
               "metrics": {
                 "cyclomatic_complexity": 1,
-                "parameter_count": 0,
-                "length_lines": 1,
-                "max_line_width": 59,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 49,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
@@ -84242,31 +84521,31 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "667D-35EB-8D78-20E5",
+              "stamp": "0C27-9A53-5448-CA1A",
               "children": []
             },
             {
               "kind": "function",
-              "name": "svc::Clock::markSynced",
+              "name": "svc::Clock::utc",
               "path": "components/services/src/clock.cpp",
               "language": "cpp",
               "lines": [
-                25,
-                25
+                37,
+                45
               ],
-              "sha256": "ab000d7ba6a2226c0920723ca9db70b960bd82e0cccc95a84e1f1a7de9a338c4",
+              "sha256": "1d16f39f41b8d1b61e5decd2e9444aead89552805a73de384814063bc67f55cb",
               "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 0,
-                "length_lines": 1,
-                "max_line_width": 66,
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 9,
+                "max_line_width": 55,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 0,
+                "max_nesting": 1,
+                "return_count": 2,
                 "boolean_parameters": 0,
-                "activated_objects": 1,
+                "activated_objects": 2,
                 "global_statements": 0,
                 "mixes_command_and_query": false,
                 "has_docstring": false,
@@ -84277,7 +84556,77 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "F779-FB69-BDF4-6C66",
+              "stamp": "18E4-7682-9294-D2B9",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::Clock::status",
+              "path": "components/services/src/clock.cpp",
+              "language": "cpp",
+              "lines": [
+                47,
+                55
+              ],
+              "sha256": "ad3c5af8898332d549997d00ff7649fdc87438bcb608e922bb469052b244cfa0",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 9,
+                "max_line_width": 77,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "3F3F-E5F9-633C-7279",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "svc::Clock::current",
+              "path": "components/services/src/clock.cpp",
+              "language": "cpp",
+              "lines": [
+                57,
+                61
+              ],
+              "sha256": "aeff6cabbdbd5fab262908c8443c51a25f0754de022a0f3d4d7d22eb3c7d1f7e",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 48,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "EFFC-A2FE-13BC-B08D",
               "children": []
             }
           ]
@@ -202157,11 +202506,11 @@
       "language": "cpp",
       "lines": [
         2,
-        63
+        84
       ],
-      "sha256": "da766cf750a2a427cdfd206f2084216f7c58a06a710dd5d51754087198812e1c",
+      "sha256": "8085567f48bff7ed8daff965578164740e00dd5ad80f22d40a1bba3e1a086c54",
       "metrics": {
-        "length_lines": 62,
+        "length_lines": 83,
         "max_line_width": 80,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -202172,22 +202521,22 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "29DE-0B57-CF73-7441",
+      "stamp": "5E0D-2E9C-F863-4A64",
       "children": []
     },
     {
       "kind": "module",
-      "name": "host_tests/services/clock_tests.cpp",
-      "path": "host_tests/services/clock_tests.cpp",
+      "name": "host_tests/services/clock_test_values.hpp",
+      "path": "host_tests/services/clock_test_values.hpp",
       "language": "cpp",
       "lines": [
-        2,
-        37
+        1,
+        32
       ],
-      "sha256": "dca817065cd82cb546ab3ce8da9ad9ea134478d0d04a18c846ac58915000e35d",
+      "sha256": "1516dcfda4cc66322b6bd84f1b11da7004187a501be66385da7eadc8f5d3ac61",
       "metrics": {
-        "length_lines": 34,
-        "max_line_width": 53,
+        "length_lines": 32,
+        "max_line_width": 72,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -202197,58 +202546,329 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "6F96-C755-D24C-3812",
+      "stamp": "67ED-E12A-6743-1ABA",
       "children": [
         {
           "kind": "function",
-          "name": "TEST(Clock,GivesNoTimeBeforeTheSynchronization)",
-          "path": "host_tests/services/clock_tests.cpp",
+          "name": "svc_test::atMs",
+          "path": "host_tests/services/clock_test_values.hpp",
           "language": "cpp",
           "lines": [
-            17,
-            24
+            14,
+            17
           ],
-          "sha256": "5be2c9b95430a3d586eb6ca2545696c9bc94b3af7f25f17789bf6adb6a94709d",
+          "sha256": "ed902c5ab620315be9d57407732d754485f94324207b8c468b912ed829de88c2",
           "metrics": {
             "cyclomatic_complexity": 1,
-            "parameter_count": 2,
-            "length_lines": 8,
-            "max_line_width": 52,
+            "parameter_count": 1,
+            "length_lines": 4,
+            "max_line_width": 72,
             "generic_name": false,
             "swallowed_errors": 0,
             "magic_numbers": 0,
             "max_nesting": 0,
-            "return_count": 0,
+            "return_count": 1,
             "boolean_parameters": 0,
-            "activated_objects": 2,
+            "activated_objects": 1,
             "global_statements": 0,
             "mixes_command_and_query": false,
-            "has_docstring": false,
-            "is_public": false,
+            "has_docstring": true,
+            "is_public": true,
             "duplicate_count": 0
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "3BFB-15AB-C3CB-DF49",
+          "stamp": "060B-93CA-B009-5682",
           "children": []
         },
         {
           "kind": "function",
-          "name": "TEST(Clock,GivesTheTimeOfRomeOnceSynchronized)",
-          "path": "host_tests/services/clock_tests.cpp",
+          "name": "svc_test::utcOf",
+          "path": "host_tests/services/clock_test_values.hpp",
           "language": "cpp",
           "lines": [
-            27,
-            35
+            20,
+            23
           ],
-          "sha256": "121e0fc4a5c3e9f1dddc1251b02834deb475744a4eb09fbace6bdd9d147dd659",
+          "sha256": "bd51c619123ba085e735a43b08d638267c0823b7124ed38fa0c30f4cf0d372e5",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 4,
+            "max_line_width": 55,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": true,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9844-CE63-0EB0-9D7B",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "svc_test::sampleOf",
+          "path": "host_tests/services/clock_test_values.hpp",
+          "language": "cpp",
+          "lines": [
+            26,
+            30
+          ],
+          "sha256": "51f74c451fc943c4e24e0f396115021c6f449b90adf1a7c57286b4c682585392",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 2,
-            "length_lines": 9,
-            "max_line_width": 53,
+            "length_lines": 5,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": true,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F8C2-58EB-F6AC-B9D8",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/services/clock_tests.cpp",
+      "path": "host_tests/services/clock_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        98
+      ],
+      "sha256": "f7bdbfe990f3d1092de25b36b6bd675c5bc8db719d8fdcd43d41654e3f41d1b3",
+      "metrics": {
+        "length_lines": 98,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "1C2A-8865-B2B9-638E",
+      "children": [
+        {
+          "kind": "function",
+          "name": "give",
+          "path": "host_tests/services/clock_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            19,
+            22
+          ],
+          "sha256": "a7fddfac4d32d75d2faee2fd88545dffa58c5c87792e23ee6abe084cb1f781fc",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 4,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5FCD-9609-8BB8-FD41",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(Clock,GivesNoTimeBeforeTheFirstSample)",
+          "path": "host_tests/services/clock_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            24,
+            33
+          ],
+          "sha256": "5289b09202f30b0a051c5731d3cff0ae8b27a69e00da2e09f38001e2b0532c98",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0999-1B0B-0CF2-64FA",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(Clock,GivesTheTimeOfRomeFromTheSample)",
+          "path": "host_tests/services/clock_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            35,
+            42
+          ],
+          "sha256": "15be73c08b6e4495766a68cf06b3e175d31fd907932b22cdf2113f745e60fcf6",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 78,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2531-73C5-DBBE-F363",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(Clock,AddsOnlyWholeSecondsElapsed)",
+          "path": "host_tests/services/clock_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            44,
+            54
+          ],
+          "sha256": "0d1a480b70a0729cb3cf9351af7fbbdfa55aed92dca32889a61147d7497e28c4",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 54,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7903-A117-1D8A-BA35",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(Clock,CountsBeyondTheWrapOfThirtyTwoBits)",
+          "path": "host_tests/services/clock_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            56,
+            62
+          ],
+          "sha256": "b28f76ffb260a70700c9df17e3a3915239966c631038e98c74ddafcfb5d1c392",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8360-304E-1822-86B0",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(Clock,IsSyncedWithTheSourceAndAgeOfTheSample)",
+          "path": "host_tests/services/clock_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            64,
+            71
+          ],
+          "sha256": "4b2c6f528dba9b07c11f7d7e4e088ce8cd4bd6795a0d0510a4a79a4f68d0eefe",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 73,
             "generic_name": false,
             "swallowed_errors": 0,
             "magic_numbers": 0,
@@ -202266,7 +202886,77 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "9DDC-CC54-38F2-4E0C",
+          "stamp": "1530-9005-8494-E07D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(Clock,NeverShowsANegativeAge)",
+          "path": "host_tests/services/clock_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            73,
+            79
+          ],
+          "sha256": "7c3e22abb6eed45e19cb39fc18f64f7564a87e980265e2951e6a68f609ac1cfa",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 57,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C7F6-8172-E6AF-F7DE",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(Clock,IsSharedBetweenAWriterAndAReader)",
+          "path": "host_tests/services/clock_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            81,
+            96
+          ],
+          "sha256": "a6d6b4afe1dcfe538506b475fc8e6f3a61004e81c26dd31aa6ae4886232b5f33",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 2,
+            "length_lines": 16,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "29EE-0A90-F955-2C90",
           "children": []
         }
       ]
@@ -225328,5 +226018,5 @@
       ]
     }
   ],
-  "certificate_id": "CA8C-CD07-DD03-3710"
+  "certificate_id": "3AB9-0BBA-0CDE-B40A"
 }
