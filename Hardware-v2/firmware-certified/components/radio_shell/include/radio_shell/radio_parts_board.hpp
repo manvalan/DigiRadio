@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CC3D-635E-89C7-AFE2
+// uses-cert: stamp-file GOLD 093A-C2E9-5238-B079
 /// @file
 /// The groups a RadioStack is made of.
 #pragma once
@@ -38,6 +38,7 @@
 #include "radio/stc_waiter.hpp"
 #include "radio/store_images.hpp"
 #include "radio/xtal_stores.hpp"
+#include "radio_api/af_follow_adapter.hpp"
 #include "radio_api/calibration_control_adapter.hpp"
 #include "radio_api/radio_scan_adapter.hpp"
 #include "radio_api/tuner_control_adapter.hpp"
@@ -243,16 +244,18 @@ struct RadioScanFront {
 };
 
 /// The ports of the HTTP layer besides the scans.
-// uses-cert: stamp GOLD C194-1A53-0244-EB75
+// uses-cert: stamp GOLD 1670-5AC5-27ED-BD3A
 struct RadioPorts {
     /// Tuner port.
     radio_api::TunerControlAdapter tuner;
     /// Calibration port.
     radio_api::CalibrationControlAdapter calibration;
+    /// Service following port.
+    radio_api::AfFollowAdapter follow;
 };
 
 /// What the other tasks reach the radio through, and its own loop.
-// uses-cert: stamp GOLD AB8D-581B-BC8B-52EF
+// uses-cert: stamp GOLD 8076-E703-DA9A-7334
 struct RadioFront {
     /// Over the service.
     RadioFront(radio::RadioService& service, RadioPace& pace,
@@ -268,7 +271,7 @@ struct RadioFront {
     RadioProgramme programme;
     /// Scans of the HTTP layer.
     RadioScanFront scan;
-    /// Tuner and calibration ports of the HTTP layer.
+    /// Tuner, calibration and following ports of the HTTP layer.
     RadioPorts ports;
     /// Loop of the task.
     RadioTask task;

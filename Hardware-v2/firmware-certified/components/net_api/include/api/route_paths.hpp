@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A51C-87BC-BFA8-46E3
+// uses-cert: stamp-file GOLD EE78-C0BB-9CF4-4044
 /// @file
 /// Paths of the application API and the size of its route table.
 #pragma once
@@ -55,7 +55,10 @@ constexpr char kAnalogAutoOnPath[] = "/api/analog/auto/on";
 /// Stores that only a command powers the analog domain on.
 constexpr char kAnalogAutoOffPath[] = "/api/analog/auto/off";
 
+/// Service following, read and set.
+constexpr char kTunerFollowPath[] = "/api/tuner/af";
+
 /// Rows of the route table.
-constexpr std::size_t kApiRouteCount = 18;
+constexpr std::size_t kApiRouteCount = 20;
 
 }  // namespace api

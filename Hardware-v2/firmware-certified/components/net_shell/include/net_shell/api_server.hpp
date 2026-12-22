@@ -1,9 +1,9 @@
-// uses-cert: stamp-file GOLD 7FBB-2F59-F5E9-F69D
+// uses-cert: stamp-file GOLD BDEA-526D-768E-8E77
 /// @file
 /// Registers the application API on the HTTP server of the boot path.
 ///
 /// Composition, in the composition root: build the ports, the command gate
-/// (api::HttpCommandGate) and the sixteen endpoints of net_api, pass them in
+/// (api::HttpCommandGate) and the seventeen endpoints of net_api, pass them in
 /// an ApiEndpoints to an ApiServer over the same IEspHttpApi as the boot
 /// HttpServer, and call start() only after the boot HttpServer has started:
 /// this class never starts the server, it only adds routes to it. Everything
@@ -26,7 +26,7 @@ static_assert(api::kApiRouteCount <= boot_shell::kApplicationRouteSlots,
               "the HTTP server has no room for the API route table");
 
 /// The endpoints of the tuner.
-// uses-cert: stamp GOLD DA49-F41D-2473-148A
+// uses-cert: stamp GOLD 9E1C-BB46-1EF9-7BE3
 struct TunerApiEndpoints {
     /// GET the state.
     boot::IEndpoint& status;
@@ -38,6 +38,8 @@ struct TunerApiEndpoints {
     boot::IEndpoint& play;
     /// POST a seek.
     boot::IEndpoint& seek;
+    /// GET and POST of service following.
+    boot::IEndpoint& follow;
 };
 
 /// The endpoints of the analog domain, all POST.

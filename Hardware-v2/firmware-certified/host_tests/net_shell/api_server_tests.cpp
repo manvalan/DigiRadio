@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4EB1-5FFE-2DD0-715A
+// uses-cert: stamp-file GOLD A978-4793-5424-C849
 /// @file
 /// ApiServer over the fake HTTP seam.
 #include <gtest/gtest.h>
@@ -7,6 +7,7 @@
 #include <cstddef>
 #include <string>
 
+#include "api/af_endpoint.hpp"
 #include "api/analog_endpoints.hpp"
 #include "api/api_constants.hpp"
 #include "api/audio_codec.hpp"
@@ -22,6 +23,7 @@
 #include "boot_shell/shell_constants.hpp"
 #include "concurrent_reader.hpp"
 #include "endpoint_test_support.hpp"
+#include "fake_af_follow.hpp"
 #include "fake_analog_ports.hpp"
 #include "fake_audio_control.hpp"
 #include "fake_boot_parts.hpp"
@@ -50,6 +52,7 @@ using net_shell_test::kAnalogOnFake;
 using net_shell_test::kDiagFake;
 using net_shell_test::kFakeCount;
 using net_shell_test::kFakeOfRow;
+using net_shell_test::kFollowFake;
 using net_shell_test::kListFake;
 using net_shell_test::kRemoveFake;
 using net_shell_test::kReorderFake;
@@ -79,23 +82,26 @@ struct Ports {
 };
 
 /// The real tuner endpoints of net_api.
-// uses-cert: stamp GOLD E13E-B545-59C5-0177
+// uses-cert: stamp GOLD E56E-0AE3-FD41-B5D1
 struct TunerSide {
-    // uses-cert: stamp GOLD CE28-8FD6-97C1-1C2A
+    // uses-cert: stamp GOLD 24BF-BCF2-6B7A-C039
     explicit TunerSide(Ports& ports)
         : status(ports.tuner, ports.gate),
           services(ports.tuner, ports.gate),
           tune(ports.tuner, ports.gate),
           play(ports.tuner, ports.gate),
-          seek(ports.tuner, ports.gate)
+          seek(ports.tuner, ports.gate),
+          follow(following, ports.gate)
     {
     }
 
+    api_test::FakeAfFollow following;
     api::TunerStatusEndpoint status;
     api::TunerServicesEndpoint services;
     api::TunerTuneEndpoint tune;
     api::TunerPlayEndpoint play;
     api::TunerSeekEndpoint seek;
+    api::AfFollowEndpoint follow;
 };
 
 /// The real station endpoints of net_api.
@@ -149,7 +155,7 @@ struct AnalogSide {
 };
 
 /// Every real endpoint over its fake port.
-// uses-cert: stamp GOLD 8F56-B7E2-F768-E8F7
+// uses-cert: stamp GOLD 9904-86F1-73EE-72C2
 struct RealEndpoints {
     Ports ports;
     TunerSide tuner{ports};
@@ -159,11 +165,11 @@ struct RealEndpoints {
     AnalogSide analog{ports};
 
     /// The references the server takes.
-    // uses-cert: stamp GOLD 210A-933E-C2E1-7163
+    // uses-cert: stamp GOLD 9F88-5F77-E895-1AB8
     net_shell::ApiEndpoints all()
     {
         return {{tuner.status, tuner.services, tuner.tune, tuner.play,
-                 tuner.seek},
+                 tuner.seek, tuner.follow},
                 profile,
                 {stations.list, stations.remove, stations.reorder,
                  stations.reset, stations.tune},
@@ -192,13 +198,13 @@ protected:
 };
 
 /// The server over one fake endpoint per endpoint reference.
-// uses-cert: stamp GOLD BF5E-E3D2-C132-A4A1
+// uses-cert: stamp GOLD 2323-0442-1030-6D56
 struct MappingRig {
     FakeEspHttpApi http;
     std::array<FakeEndpoint, kFakeCount> fakes;
     net_shell::ApiServer server{
         http, {{fakes[0], fakes[1], fakes[2], fakes[kPlayFake],
-                fakes[kSeekFake]},
+                fakes[kSeekFake], fakes[kFollowFake]},
                fakes[kProfileFake],
                {fakes[kListFake], fakes[kRemoveFake],
                 fakes[kReorderFake], fakes[kResetFake], fakes[kTuneFake]},

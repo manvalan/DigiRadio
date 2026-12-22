@@ -1378,7 +1378,9 @@ add_library(net_api
   ../components/net_api/src/station_recall.cpp
   ../components/net_api/src/station_tune_endpoint.cpp
   ../components/net_api/src/station_recaller.cpp
-  ../components/net_api/src/analog_endpoints.cpp)
+  ../components/net_api/src/analog_endpoints.cpp
+  ../components/net_api/src/af_codec.cpp
+  ../components/net_api/src/af_endpoint.cpp)
 target_include_directories(net_api PUBLIC ../components/net_api/include)
 target_link_libraries(net_api PUBLIC commands core boot_core svc_stations
   power_core radio_core)
@@ -1848,7 +1850,8 @@ add_library(radio_api
   ../components/radio_api/src/xtal_diag.cpp
   ../components/radio_api/src/calibration_map.cpp
   ../components/radio_api/src/calibration_control_adapter.cpp
-  ../components/radio_api/src/crystal_proposal_memory.cpp)
+  ../components/radio_api/src/crystal_proposal_memory.cpp
+  ../components/radio_api/src/af_follow_adapter.cpp)
 target_include_directories(radio_api PUBLIC
   ../components/radio_api/include)
 target_link_libraries(radio_api PUBLIC radio_core net_api)
@@ -2588,3 +2591,12 @@ target_include_directories(follow_controller_tests PRIVATE radio_core)
 target_link_libraries(follow_controller_tests
   PRIVATE radio_core GTest::gtest_main)
 add_test(NAME follow_controller_tests COMMAND follow_controller_tests)
+
+add_executable(af_endpoint_tests net_api/af_endpoint_tests.cpp)
+target_link_libraries(af_endpoint_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME af_endpoint_tests COMMAND af_endpoint_tests)
+
+add_executable(af_follow_adapter_tests radio_api/af_follow_adapter_tests.cpp)
+target_link_libraries(af_follow_adapter_tests
+  PRIVATE radio_api GTest::gtest_main)
+add_test(NAME af_follow_adapter_tests COMMAND af_follow_adapter_tests)
