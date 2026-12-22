@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5CFB-72CA-7C9A-C90B
+// uses-cert: stamp-file GOLD 58BA-387C-5766-2664
 /// @file
 /// The last scan for the health card.
 
@@ -13,21 +13,21 @@
 
 namespace radio_health {
 
-// uses-cert: stamp GOLD 22AB-588C-A4B7-5666
+// uses-cert: stamp GOLD C34F-56A0-D3D0-7491
 ScanHealthSection::ScanHealthSection(
     const radio::IScanSource& source) noexcept
     : source_(source)
 {
 }
 
-// uses-cert: stamp GOLD 7D11-4320-3BF1-33D9
-std::string_view ScanHealthSection::name() const
+// uses-cert: stamp GOLD A25D-DC4D-7B61-B55A
+boot::SectionName ScanHealthSection::name() const
 {
-    return kScanSectionName;
+    return boot::SectionName::fixed(kScanSectionName);
 }
 
-// uses-cert: stamp GOLD F748-82A5-A0EA-9CF6
-std::optional<std::string> ScanHealthSection::renderValue() const
+// uses-cert: stamp GOLD CE39-E2F2-5BAC-DACE
+std::optional<boot::SectionValue> ScanHealthSection::renderValue() const
 {
     const radio::ScanReport report = source_.report();
     boot::JsonObjectBuilder json;
@@ -41,7 +41,7 @@ std::optional<std::string> ScanHealthSection::renderValue() const
         report.completeness == radio::ScanCompleteness::Complete;
     json.addLiteral(kScanCompleteField,
                     whole ? boot::kJsonTrue : boot::kJsonFalse);
-    return json.str();
+    return boot::sectionValueOrNone(json.str());
 }
 
 }  // namespace radio_health

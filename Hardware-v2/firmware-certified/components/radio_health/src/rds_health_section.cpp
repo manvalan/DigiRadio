@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2FF9-3A49-3B2E-BA5A
+// uses-cert: stamp-file GOLD 8E7E-EBD4-862D-7E93
 /// @file
 /// The "rds" section.
 
@@ -10,20 +10,20 @@
 
 namespace radio_health {
 
-// uses-cert: stamp GOLD 38ED-09C6-60B6-AAC3
+// uses-cert: stamp GOLD EBB6-7807-2A9A-CB8E
 RdsHealthSection::RdsHealthSection(const radio::IRdsSource& rds) noexcept
     : rds_(rds)
 {
 }
 
-// uses-cert: stamp GOLD 58BB-764B-B584-2E6A
-std::string_view RdsHealthSection::name() const
+// uses-cert: stamp GOLD 3D5B-0388-2756-DD67
+boot::SectionName RdsHealthSection::name() const
 {
-    return kRdsSectionName;
+    return boot::SectionName::fixed(kRdsSectionName);
 }
 
-// uses-cert: stamp GOLD D018-3E4D-7ADB-ED8C
-std::optional<std::string> RdsHealthSection::renderValue() const
+// uses-cert: stamp GOLD 3FFB-7BAF-6EF9-C9D6
+std::optional<boot::SectionValue> RdsHealthSection::renderValue() const
 {
     const radio::RdsStats counted = rds_.reception();
     const bool locked = rds_.snapshot().sync == radio::RdsSync::Locked;
@@ -33,7 +33,7 @@ std::optional<std::string> RdsHealthSection::renderValue() const
     json.addNumber(kRdsGroupsField, counted.read);
     json.addNumber(kRdsRejectedField, counted.rejected);
     json.addNumber(kRdsLostField, counted.losses);
-    return json.str();
+    return boot::sectionValueOrNone(json.str());
 }
 
 }  // namespace radio_health

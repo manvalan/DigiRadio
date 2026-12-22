@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 54DF-D6F4-DADB-CA6A
+// uses-cert: stamp-file GOLD E6D4-70C1-C7C6-B9AD
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -125,6 +125,9 @@ constexpr std::string_view kRemoved = "removed";
 constexpr std::string_view kReordered = "reordered";
 constexpr std::string_view kTuned = "tuned";
 constexpr std::string_view kReset = "reset";
+/// Values of "status" of the analog domain routes.
+constexpr std::string_view kOn = "on";
+constexpr std::string_view kOff = "off";
 
 /// Values of "band".
 constexpr std::string_view kBandFm = "fm";
@@ -156,6 +159,7 @@ constexpr std::string_view kTunerError = "tuner_error";
 /// Reasons of the other failures.
 constexpr std::string_view kStoreFailed = "store_failed";
 constexpr std::string_view kBusy = "busy";
+constexpr std::string_view kAudioFailed = "audio_failed";
 constexpr std::string_view kNotFound = "not_found";
 constexpr std::string_view kTimeout = "timeout";
 constexpr std::string_view kAnalogOff = "analog_off";
@@ -171,5 +175,9 @@ constexpr std::string_view kNotConfirmed = "not_confirmed";
 constexpr std::string_view kNotUnreadable = "not_unreadable";
 /// Reason of a saved station list that cannot be read.
 constexpr std::string_view kStationsUnreadable = "stations_unreadable";
+/// Reasons of a refused or failed analog command.
+constexpr std::string_view kOtaInProgress = "ota_in_progress";
+constexpr std::string_view kChargeNotSafe = "charge_not_safe";
+constexpr std::string_view kPinError = "pin_error";
 
 }  // namespace api::tokens

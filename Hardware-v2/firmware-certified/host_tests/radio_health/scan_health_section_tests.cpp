@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9DA0-F097-0301-5B4B
+// uses-cert: stamp-file GOLD 7C48-643F-B891-C6AB
 /// @file
 /// Host tests of the scan section of the health card.
 
@@ -18,17 +18,17 @@ struct Rig {
     radio_health::ScanHealthSection section{box};
 };
 
-// uses-cert: stamp GOLD 2A42-6CA2-5694-DC52
+// uses-cert: stamp GOLD A8C1-83D9-CB2E-482B
 TEST(ScanHealthSection, saysIdleBeforeAnyScan)
 {
     Rig rig;
 
-    EXPECT_EQ(rig.section.name(), "scan");
-    EXPECT_EQ(rig.section.renderValue(),
+    EXPECT_EQ(rig.section.name().text(), "scan");
+    EXPECT_EQ(rig.section.renderValue()->text(),
               R"({"state":"idle","kind":"full","ms":0,"complete":true})");
 }
 
-// uses-cert: stamp GOLD 303C-9185-15F6-E525
+// uses-cert: stamp GOLD DAD5-6EA4-96A6-73A1
 TEST(ScanHealthSection, saysHowTheLastScanEnded)
 {
     Rig rig;
@@ -37,7 +37,7 @@ TEST(ScanHealthSection, saysHowTheLastScanEnded)
     rig.box.finish({.state = radio::ScanState::Failed,
                     .completeness = radio::ScanCompleteness::Incomplete});
 
-    EXPECT_EQ(rig.section.renderValue(),
+    EXPECT_EQ(rig.section.renderValue()->text(),
               R"({"state":"failed","kind":"seek","ms":2,"complete":false})");
 }
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3F3E-9B61-CE6D-FA8C
+// uses-cert: stamp-file GOLD 65C8-97C4-9810-676C
 /// @file
 /// Host tests of the radio service when the analog side drops while a
 /// command runs.
@@ -139,3 +139,17 @@ TEST(RadioServiceAnalog, APowerCycleDuringACommandForgetsTheChip)
     EXPECT_TRUE(rig.service.handle(tuneFm()).outcome.has_value());
 }
 
+
+/// With the analog side off no command reaches the runner: not even the
+/// waits of a boot happen.
+// uses-cert: stamp GOLD C2EB-5253-6FCD-A299
+TEST(RadioServiceAnalog, ACommandWithAnalogOffNeverReachesTheRunner)
+{
+    ServiceRig rig;
+    rig.seams.analog.on = false;
+    expectAnalogOff(rig.service.handle(tuneFm()));
+    expectAnalogOff(rig.service.handle(
+        radio::command::Calibration{radio::command::ApplyCrystal{}}));
+    EXPECT_TRUE(rig.bench.journal.empty());
+    EXPECT_EQ(rig.chip.transfers(), 0);
+}

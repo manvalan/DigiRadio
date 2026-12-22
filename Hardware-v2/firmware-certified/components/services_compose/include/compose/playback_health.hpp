@@ -1,11 +1,9 @@
-// uses-cert: stamp-file GOLD 2091-6BE6-64CE-BD0E
+// uses-cert: stamp-file GOLD BE99-6188-57F1-E8A4
 /// @file
 /// Part "playback" of the "services" health section.
 #pragma once
 
 #include <optional>
-#include <string>
-#include <string_view>
 
 #include "boot/health_section.hpp"
 #include "svc/playback_view.hpp"
@@ -14,7 +12,7 @@
 namespace compose {
 
 /// Last load, last write and stage of the restore.
-// uses-cert: stamp GOLD DB70-43B4-C1D1-1952
+// uses-cert: stamp GOLD B4E7-59F8-DA2A-8635
 class PlaybackHealth final : public boot::IHealthSection {
 public:
     /// Both must outlive the part and answer from any task: the locked
@@ -23,10 +21,11 @@ public:
                    const svc::IResumeStatus& resume) noexcept;
 
     /// "playback".
-    [[nodiscard]] std::string_view name() const override;
+    [[nodiscard]] boot::SectionName name() const override;
 
     /// The three words.
-    [[nodiscard]] std::optional<std::string> renderValue() const override;
+    [[nodiscard]] std::optional<boot::SectionValue> renderValue()
+        const override;
 
 private:
     const svc::IPlaybackView& view_;

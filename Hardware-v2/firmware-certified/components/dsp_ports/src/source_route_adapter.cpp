@@ -1,17 +1,18 @@
-// uses-cert: stamp-file GOLD 1DE9-FECE-74F1-F594
+// uses-cert: stamp-file GOLD 3F89-9187-F52A-9120
 /// @file
 /// Routes a source of the services to the DSP selector.
 
 #include "dsp_ports/source_route_adapter.hpp"
 
 #include "dsp_ports/command_call.hpp"
+#include "dsp_ports/dsp_ports_constants.hpp"
 
 namespace dsp_ports {
 
 namespace {
 
 /// Selector input that carries the source; the tuner is the radio input.
-// uses-cert: stamp GOLD B9CF-CFBD-81FE-6C61
+// uses-cert: stamp GOLD 3696-DDA9-F868-0017
 dsp::SourceIndex inputOf(svc::AudioSource source)
 {
     switch (source) {
@@ -19,6 +20,8 @@ dsp::SourceIndex inputOf(svc::AudioSource source)
         return dsp::SourceIndex::Bluetooth;
     case svc::AudioSource::Esp32:
         return dsp::SourceIndex::Esp32;
+    case svc::AudioSource::Beep:
+        return dsp::SourceIndex::Beep;
     case svc::AudioSource::Fm:
     case svc::AudioSource::Dab:
         break;
@@ -37,11 +40,12 @@ svc::SourceError routeError(dsp::DspError cause)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 63F1-D0D2-6FB0-AFAE
+// uses-cert: stamp GOLD DD5E-337D-C234-435B
 std::expected<void, svc::SourceError> SourceRouteAdapter::route(
     svc::AudioSource source)
 {
-    return carryOut(mailbox_, dsp::SetSourceIndex{inputOf(source)})
+    return carryOut(mailbox_, dsp::SetSourceIndex{inputOf(source)},
+                    kCommandTimeout)
         .transform_error(routeError);
 }
 

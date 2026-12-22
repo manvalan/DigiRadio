@@ -1,11 +1,14 @@
-// uses-cert: stamp-file GOLD 4FF0-B9B9-FC10-885F
+// uses-cert: stamp-file GOLD A532-3BBC-0745-5A5E
 /// @file
 /// Host tests of the command dispatcher.
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 
 #include <gtest/gtest.h>
+
+#include "fake_battery_fitment.hpp"
 
 #include "../power_core/fake_analog_preference.hpp"
 #include "commands/command_dispatcher.hpp"
@@ -21,6 +24,12 @@ using platform::PlatformError;
 
 /// Time of the commands of these tests.
 constexpr std::uint32_t kNowMs = 0;
+
+/// The chapter 5 commands, each asked for by a person over HTTP only.
+constexpr std::array kDspAndBoardCommands{
+    CommandId::DspEepromRead,     CommandId::BoardOptionWrite,
+    CommandId::DspEepromWrite,    CommandId::BridgeOpen,
+    CommandId::BridgeOpenProgram, CommandId::BridgeClose};
 
 /// Control that only counts what it is asked.
 // uses-cert: stamp GOLD 2C07-47AB-4EE9-81C5
@@ -205,4 +214,57 @@ TEST(CommandDispatcher, AnotherCommandNeverTouchesThePreference)
 
     EXPECT_EQ(answer.error(), PlatformError::BadArgument);
     EXPECT_EQ(preference.writes, 0);
+}
+
+// uses-cert: stamp GOLD F20D-5BE8-B961-823B
+TEST(CommandDispatcher, BatteryFittedOverHttpReachesThePreference)
+{
+    power_test::FakeBatteryFitment fitment;
+
+    const auto answer = CommandDispatcher{}.handleBatteryFitted(
+        CommandId::BatteryFittedSet, Channel::Http, fitment,
+        power::BatteryFitted::Yes);
+
+    EXPECT_TRUE(answer.has_value());
+    EXPECT_EQ(fitment.value, power::BatteryFitted::Yes);
+    EXPECT_EQ(fitment.source, platform::CommandSource::Http);
+}
+
+// uses-cert: stamp GOLD 24D8-8E8C-FD9F-088F
+TEST(CommandDispatcher, BatteryFittedOverBleIsDeniedWithNoCall)
+{
+    power_test::FakeBatteryFitment fitment;
+
+    const auto answer = CommandDispatcher{}.handleBatteryFitted(
+        CommandId::BatteryFittedSet, Channel::Ble, fitment,
+        power::BatteryFitted::Yes);
+
+    EXPECT_EQ(answer.error(), PlatformError::Denied);
+    EXPECT_EQ(fitment.writes, 0);
+}
+
+// uses-cert: stamp GOLD 7575-CED6-205F-CB98
+TEST(CommandDispatcher, AnotherCommandNeverTouchesTheBatteryFitted)
+{
+    power_test::FakeBatteryFitment fitment;
+
+    const auto answer = CommandDispatcher{}.handleBatteryFitted(
+        CommandId::AnalogOn, Channel::Http, fitment,
+        power::BatteryFitted::Yes);
+
+    EXPECT_EQ(answer.error(), PlatformError::BadArgument);
+    EXPECT_EQ(fitment.writes, 0);
+}
+
+// Their token is a person's: never a stored preference or an alarm.
+// uses-cert: stamp GOLD 77E6-80EF-8C63-3C1F
+TEST(CommandDispatcher, DspAndBoardCommandsGetAPersonTokenOverHttpOnly)
+{
+    const CommandDispatcher dispatcher;
+    for (const CommandId id : kDspAndBoardCommands) {
+        const auto command = dispatcher.token(id, Channel::Http);
+        ASSERT_TRUE(command.has_value());
+        EXPECT_EQ(command->source(), platform::CommandSource::Http);
+        EXPECT_FALSE(dispatcher.token(id, Channel::Ble).has_value());
+    }
 }

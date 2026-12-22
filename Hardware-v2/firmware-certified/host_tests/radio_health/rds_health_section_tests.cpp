@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 03E4-643C-BC29-FED7
+// uses-cert: stamp-file GOLD 9753-225C-85A5-43D3
 /// @file
 /// Host tests of the "rds" section of the health card.
 
@@ -11,18 +11,18 @@
 #include "radio_health/rds_health_section.hpp"
 
 /// Nothing heard yet.
-// uses-cert: stamp GOLD C44F-12DE-9906-7777
+// uses-cert: stamp GOLD D27E-4709-BCB9-DFE4
 TEST(RdsHealthSection, RendersAnEmptyReception)
 {
     const radio::RdsBox box;
     const radio_health::RdsHealthSection section(box);
-    EXPECT_EQ(section.name(), "rds");
-    EXPECT_EQ(section.renderValue(),
+    EXPECT_EQ(section.name().text(), "rds");
+    EXPECT_EQ(section.renderValue()->text(),
               R"({"sync":false,"groups":0,"rejected":0,"lost":0})");
 }
 
 /// The published synchronization and counters; the widest still fit.
-// uses-cert: stamp GOLD 5821-7B45-7EC9-DAC4
+// uses-cert: stamp GOLD D7BE-07E9-5ADB-93FE
 TEST(RdsHealthSection, RendersTheCounters)
 {
     radio::RdsBox box;
@@ -32,6 +32,7 @@ TEST(RdsHealthSection, RendersTheCounters)
     box.publish(snapshot, {most, most, most});
     const auto value = radio_health::RdsHealthSection(box).renderValue();
     ASSERT_TRUE(value.has_value());
-    EXPECT_NE(value->find(R"({"sync":true,"groups":)"), std::string::npos);
-    EXPECT_LE(value->size(), boot::kMaxHealthSectionBytes);
+    EXPECT_NE(value->text().find(R"({"sync":true,"groups":)"),
+              std::string_view::npos);
+    EXPECT_LE(value->text().size(), boot::kMaxHealthSectionBytes);
 }

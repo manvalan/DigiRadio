@@ -1,6 +1,7 @@
-// uses-cert: stamp-file GOLD 8490-B16B-C7A8-77ED
+// uses-cert: stamp-file GOLD B0A2-29AD-D31B-B237
 /// @file
-/// The recall: gate, loaded list, body, recall, answer.
+/// The request: gate, loaded list, body, recall (tune, play, profile, last
+/// station), answer.
 
 #include "api/station_tune_endpoint.hpp"
 
@@ -42,15 +43,15 @@ boot::HttpResponse StationTuneEndpoint::handle(
     return recall(**index);
 }
 
-// uses-cert: stamp GOLD 4642-4427-814C-B332
+// uses-cert: stamp GOLD D88A-1D47-7F04-A189
 boot::HttpResponse StationTuneEndpoint::recall(svc::PresetIndex index)
 {
-    const auto &stations = stations_.list();
+    const auto stations = stations_.list();
     if (index.value() >= stations.size()) {
         return stationRefusal(StationChange::Edit,
                               svc::StationListError::NotFound);
     }
-    // A copy: no reference into the list is held while the tuner answers.
+    // A copy: no reference into the list is held while the ports answer.
     const svc::Station station = stations[index.value()];
     const auto done = recaller_.recall(station);
     if (!done) {

@@ -1,0 +1,220 @@
+// uses-cert: stamp-file GOLD D11C-42C5-671F-98D8
+/// @file
+/// Tests of the periodic service of the BT1058 on fake UART, pins and supply.
+#include <gtest/gtest.h>
+
+#include <string>
+
+#include "bt1058/bt_constants.hpp"
+#include "bt1058/bt_session_constants.hpp"
+#include "bt_service_rig.hpp"
+
+namespace {
+
+using boot::BtStatus;
+using bt1058::AnalogState;
+using bt1058::BtPinMode;
+using bt1058_test::kStepMs;
+using bt1058_test::Memory;
+using bt1058_test::ModuleModel;
+using bt1058_test::ServiceFixture;
+using bt1058_test::Writes;
+
+constexpr char kModeGet[] = "AT+MODCFG\r\n";
+constexpr char kPing[] = "AT\r\n";
+constexpr char kReboot[] = "AT+REBOOT\r\n";
+
+// uses-cert: stamp GOLD 8B42-42AC-5FFA-93D9
+TEST_F(ServiceFixture, AnalogOffMovesNoByteAndDrivesNoPin)
+{
+    board_.analog.state = AnalogState::Off;
+    board_.log.incoming = "OK\r\n";
+    for (std::uint32_t done = 0; done < bt1058_test::kManySteps; ++done) {
+        step();
+    }
+    EXPECT_EQ(board_.log.reads, 0);
+    EXPECT_TRUE(board_.log.written.empty());
+    EXPECT_EQ(board_.pins.reset, BtPinMode::Float);
+    EXPECT_EQ(board_.pins.sysCtrl, BtPinMode::Float);
+    EXPECT_EQ(status(), BtStatus::AnalogOff);
+}
+
+// uses-cert: stamp GOLD 2095-DB3B-F327-5B8E
+TEST_F(ServiceFixture, ResetsWaitsThenAsksTheModeOnTheBanner)
+{
+    step();
+    EXPECT_EQ(status(), BtStatus::Resetting);
+    EXPECT_EQ(board_.pins.reset, BtPinMode::Low);
+    step();
+    EXPECT_EQ(status(), BtStatus::WaitingModule);
+    EXPECT_EQ(board_.pins.sysCtrl, BtPinMode::High);
+    EXPECT_TRUE(board_.log.written.empty());
+    board_.log.incoming = "+VER=1\r\n";
+    step();
+    EXPECT_EQ(status(), BtStatus::Configuring);
+    ASSERT_EQ(board_.log.written.size(), 1);
+    EXPECT_EQ(board_.log.written.front(), kModeGet);
+}
+
+// uses-cert: stamp GOLD 6044-0577-8FAB-D44F
+TEST_F(ServiceFixture, RightSettingsMakeItReady)
+{
+    ModuleModel model;
+    startWith(model, bt1058_test::kSettleSteps);
+    EXPECT_EQ(status(), BtStatus::Ready);
+    EXPECT_EQ(count(kReboot), 0);
+}
+
+// uses-cert: stamp GOLD F7F2-33BD-A6B4-B7FB
+TEST_F(ServiceFixture, WrongSettingsTakeOneReboot)
+{
+    ModuleModel model(bt1058_test::wrongSettings());
+    startWith(model, bt1058_test::kSettleSteps);
+    EXPECT_EQ(status(), BtStatus::Ready);
+    EXPECT_EQ(count(kReboot), 1);
+}
+
+// uses-cert: stamp GOLD 4D5A-2299-293E-3B99
+TEST_F(ServiceFixture, SettingsThatDoNotPersistAreReported)
+{
+    ModuleModel model(bt1058_test::wrongSettings(), Memory::Forgets);
+    startWith(model, bt1058_test::kManySteps);
+    EXPECT_EQ(status(), BtStatus::SettingsNotPersisted);
+    EXPECT_EQ(count(kReboot), 1);
+}
+
+// uses-cert: stamp GOLD E414-0975-C1F9-27DE
+TEST_F(ServiceFixture, ARefusalIsReported)
+{
+    reachWaiting();
+    board_.log.incoming = "+VER=1\r\n";
+    step();
+    board_.log.incoming = "ERROR\r\n";
+    step();
+    EXPECT_EQ(status(), BtStatus::SettingsRefused);
+}
+
+// uses-cert: stamp GOLD D651-764A-694C-B162
+TEST_F(ServiceFixture, ASilentModuleIsNoAnswer)
+{
+    reachWaiting();
+    nowMs_ += bt1058::kBtBannerTimeoutMs;
+    step();
+    EXPECT_EQ(status(), BtStatus::NoAnswer);
+    EXPECT_TRUE(board_.log.written.empty());
+}
+
+// uses-cert: stamp GOLD CA11-3C9C-F6A3-6AEF
+TEST_F(ServiceFixture, WithoutABannerAnOkToThePingMakesItReady)
+{
+    reachWaiting();
+    const std::uint32_t highMs = nowMs_;
+    while (nowMs_ < highMs + bt1058::kBtFirstPingMs - kStepMs) {
+        step();
+    }
+    EXPECT_TRUE(board_.log.written.empty());
+    step();
+    ASSERT_EQ(board_.log.written.size(), 1);
+    EXPECT_EQ(board_.log.written.front(), kPing);
+    board_.log.incoming = "OK\r\n";
+    step();
+    EXPECT_EQ(status(), BtStatus::Configuring);
+    EXPECT_EQ(board_.log.written.back(), kModeGet);
+    ModuleModel model;
+    answer(model, kModeGet);
+    converse(model, bt1058_test::kSettleSteps);
+    EXPECT_EQ(status(), BtStatus::Ready);
+}
+
+// uses-cert: stamp GOLD 061F-BA8A-4D6D-7999
+TEST_F(ServiceFixture, AModuleThatIgnoresThePingsIsNoAnswerOnTime)
+{
+    reachWaiting();
+    const std::uint32_t highMs = nowMs_;
+    while (nowMs_ < highMs + bt1058::kBtBannerTimeoutMs) {
+        step();
+        ASSERT_EQ(status(), BtStatus::WaitingModule);
+    }
+    step();
+    EXPECT_EQ(status(), BtStatus::NoAnswer);
+    EXPECT_FALSE(board_.log.written.empty());
+    EXPECT_EQ(count(kPing), board_.log.written.size());
+}
+
+// uses-cert: stamp GOLD 9235-8C9B-D7A1-1BB6
+TEST_F(ServiceFixture, LostPingsResetTheModuleAgain)
+{
+    ModuleModel model;
+    startWith(model, bt1058_test::kSettleSteps);
+    for (std::uint32_t done = 0;
+         done < bt1058_test::kManySteps && status() == BtStatus::Ready;
+         ++done) {
+        step();
+    }
+    EXPECT_EQ(status(), BtStatus::NoAnswer);
+    nowMs_ += bt1058::kBtRetryPauseMs;
+    step();
+    EXPECT_EQ(status(), BtStatus::Resetting);
+    EXPECT_EQ(board_.pins.reset, BtPinMode::Low);
+}
+
+// uses-cert: stamp GOLD C107-B53D-51E7-993E
+TEST_F(ServiceFixture, AFailedWriteIsRepeatedAtTheNextTick)
+{
+    reachWaiting();
+    board_.log.writes = Writes::Fail;
+    board_.log.incoming = "+VER=1\r\n";
+    step();
+    EXPECT_TRUE(board_.log.written.empty());
+    board_.log.writes = Writes::Succeed;
+    step();
+    ASSERT_EQ(board_.log.written.size(), 1);
+    EXPECT_EQ(board_.log.written.front(), kModeGet);
+}
+
+// uses-cert: stamp GOLD F564-C3E9-781D-BED2
+TEST_F(ServiceFixture, CuttingTheSupplyDropsTheHalfLineAndThePins)
+{
+    reachWaiting();
+    board_.log.incoming = "+VE";
+    step();
+    board_.analog.state = AnalogState::Off;
+    step();
+    EXPECT_EQ(board_.pins.reset, BtPinMode::Float);
+    EXPECT_EQ(status(), BtStatus::AnalogOff);
+    board_.analog.state = AnalogState::On;
+    reachWaiting();
+    board_.log.incoming = "R=1\r\n";
+    step();
+    EXPECT_EQ(status(), BtStatus::WaitingModule);
+}
+
+// uses-cert: stamp GOLD 1456-E60F-0EEB-556A
+TEST_F(ServiceFixture, OneTickReadsABoundedNumberOfBlocks)
+{
+    board_.log.incoming = std::string(bt1058_test::kFloodBytes, 'x');
+    step();
+    EXPECT_EQ(board_.log.reads, bt1058::kBtReadChunksPerTick);
+    EXPECT_EQ(board_.log.incoming.size(),
+              bt1058_test::kFloodBytes -
+                  bt1058::kBtReadChunksPerTick * bt1058::kBtReadChunkBytes);
+}
+
+// uses-cert: stamp GOLD 4F1E-FC43-45FC-7041
+TEST_F(ServiceFixture, ShutDownReleasesThePinsAndStopsForGood)
+{
+    reachWaiting();
+    service_.shutDown();
+    EXPECT_EQ(board_.pins.reset, BtPinMode::Float);
+    EXPECT_EQ(board_.pins.sysCtrl, BtPinMode::Float);
+    EXPECT_EQ(status(), BtStatus::Stopped);
+    const std::size_t reads = board_.log.reads;
+    board_.log.incoming = "+VER=1\r\n";
+    step();
+    EXPECT_EQ(board_.log.reads, reads);
+    EXPECT_TRUE(board_.log.written.empty());
+    EXPECT_EQ(board_.pins.reset, BtPinMode::Float);
+    EXPECT_EQ(status(), BtStatus::Stopped);
+}
+
+}  // namespace
