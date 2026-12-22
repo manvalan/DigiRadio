@@ -1,6 +1,6 @@
-// uses-cert: stamp-file GOLD 86C9-9EE7-0DC9-AC45
+// uses-cert: stamp-file GOLD 7A21-1DD0-FA8C-44D8
 /// @file
-/// Keeps the verdict of U3 true after the boot, without talking to U3.
+/// Keeps the verdict of U3 true after the boot, by reading its ID again.
 /// It is in diag_board because it feeds a check: storage must not depend on
 /// the diagnostic.
 #pragma once
@@ -9,25 +9,29 @@
 
 #include "core/monotonic_clock.hpp"
 #include "diag_board/flash_u3_check.hpp"
+#include "storage/external_flash_identity.hpp"
 #include "storage/fs_service.hpp"
 #include "storage/u3_boot_look.hpp"
 
 namespace diag {
 
-/// After the hand-over to esp_flash nothing may identify U3 again, so the
-/// identity of the boot is published again while the filesystem on U3 is
-/// healthy, and the failure of the filesystem is published instead when it
-/// is not. A boot that did not pass is never replaced.
+/// While the filesystem on U3 is healthy, the ID of U3 is read again
+/// through its owner and compared with the one of the boot: only a real
+/// reading renews the pass. A failure of the filesystem is published
+/// instead when it is not healthy. A boot that did not pass is never
+/// replaced.
 ///
 /// Call booted() once, before the task that ticks starts; tick() from that
 /// one task.
-// uses-cert: stamp GOLD 60C3-87CE-509D-1A59
+// uses-cert: stamp GOLD D4E0-F984-1901-017B
 class U3Watch {
 public:
-    /// The check it feeds and the service it asks; both must outlive it.
-    // uses-cert: stamp GOLD 298D-AEEC-A25B-BB6C
-    U3Watch(FlashU3Check& flash, const storage::FsService& files) noexcept
-        : flash_{flash}, files_{files}
+    /// The check it feeds, the service it asks and the chip it reads; all
+    /// must outlive it.
+    // uses-cert: stamp GOLD D2D4-6D45-7479-D156
+    U3Watch(FlashU3Check& flash, const storage::FsService& files,
+            storage::IExternalFlashIdentity& identity) noexcept
+        : flash_{flash}, files_{files}, identity_{identity}
     {
     }
 
@@ -36,7 +40,8 @@ public:
 
     /// Publishes the verdict when a period has passed, or at once when the
     /// health of the volume changed. It does nothing while the volume is
-    /// not yet mounted or is being formatted.
+    /// not yet mounted or is being formatted. While U3 is busy it publishes
+    /// nothing, so the last pass ages, and it asks again at the next tick.
     void tick(core::Instant<core::ms> now);
 
 private:
@@ -57,8 +62,12 @@ private:
     /// Gives the check what the health calls for.
     void publish(const Published& next);
 
+    /// Reads the ID again and gives the check what it says.
+    void reread(core::Instant<core::ms> at);
+
     FlashU3Check& flash_;
     const storage::FsService& files_;
+    storage::IExternalFlashIdentity& identity_;
     std::optional<storage::U3Look> passed_;
     std::optional<Published> last_;
 };

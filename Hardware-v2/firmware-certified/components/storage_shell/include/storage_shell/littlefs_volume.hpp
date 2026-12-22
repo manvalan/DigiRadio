@@ -1,10 +1,12 @@
-// uses-cert: stamp-file GOLD 5466-6062-E60D-4B3F
+// uses-cert: stamp-file GOLD A121-119A-EBFD-5A3C
 /// @file
 /// The volume of the filesystem over esp_littlefs on U3.
 #pragma once
 
+#include <atomic>
 #include <optional>
 
+#include "storage/external_flash_identity.hpp"
 #include "storage/flash_attach.hpp"
 #include "storage/fs_volume.hpp"
 #include "storage/ota_state.hpp"
@@ -28,9 +30,10 @@ struct LittleFsParts {
 };
 
 /// IFsVolume on U3. Calls are serialised by the caller (FsService). It
-/// never formats on its own.
-// uses-cert: stamp GOLD 0A6C-F9A3-23FB-D731
-class LittleFsVolume final : public storage::IFsVolume {
+/// never formats on its own. activity() may be asked by any task.
+// uses-cert: stamp GOLD 2AA1-6896-FEAF-8041
+class LittleFsVolume final : public storage::IFsVolume,
+                             public storage::IU3Activity {
 public:
     /// Build it after the probe: only an ID read from an idle U3 is kept,
     /// and without one nothing is attached.
@@ -53,6 +56,13 @@ public:
     [[nodiscard]] platform::PlatformResult<storage::FsUsage> usage()
         const override;
 
+    /// Erasing for as long as a format() runs.
+    // uses-cert: stamp GOLD 29F4-A8E6-64DA-FF7A
+    [[nodiscard]] storage::U3Activity activity() const override
+    {
+        return activity_.load();
+    }
+
 private:
     /// The partition of the target, attached with the probed ID.
     [[nodiscard]] platform::PlatformResult<storage::PartitionHandle>
@@ -62,6 +72,11 @@ private:
     [[nodiscard]] platform::PlatformStatus updateGuard() const;
 
     [[nodiscard]] platform::PlatformStatus unmountIfMounted();
+
+    /// Erases the partition and writes an empty filesystem on it, showing
+    /// U3 as erasing meanwhile.
+    [[nodiscard]] platform::PlatformStatus wipe(
+        const storage::PartitionHandle& partition);
 
     /// Erases the partition, only when it lies in kU3FsRegion.
     [[nodiscard]] platform::PlatformStatus eraseAll(
@@ -74,6 +89,7 @@ private:
     LittleFsParts parts_;
     std::optional<storage::JedecId> probed_;
     std::optional<storage::PartitionHandle> mounted_;
+    std::atomic<storage::U3Activity> activity_{storage::U3Activity::Idle};
 };
 
 }  // namespace storage_shell

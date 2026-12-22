@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C2F2-2ECC-8770-0CFF
+// uses-cert: stamp-file GOLD 51B1-5279-572F-F992
 /// @file
 /// Host tests of the hand-over of U3 to esp_flash over a fake of its calls.
 
@@ -9,6 +9,7 @@
 #include <gtest/gtest.h>
 
 #include "external_flash_test_constants.hpp"
+#include "storage_shell/esp_flash_identity.hpp"
 #include "storage_shell/external_flash_attach.hpp"
 
 namespace {
@@ -150,6 +151,51 @@ TEST(PartitionValues, RefuseWhatCannotBe)
     EXPECT_FALSE(storage::PartitionHandle::make(nullptr));
     EXPECT_FALSE(storage::PartitionLabel::make(""));
     EXPECT_FALSE(storage::PartitionLabel::make(storage_test::kLongLabel));
+}
+
+/// A U3 whose activity the test sets.
+// uses-cert: stamp GOLD 5709-7FD5-6863-16AC
+class FakeActivity final : public storage::IU3Activity {
+public:
+    // uses-cert: stamp GOLD D255-3ED7-4D05-ABC3
+    [[nodiscard]] storage::U3Activity activity() const override
+    {
+        return now;
+    }
+
+    storage::U3Activity now{storage::U3Activity::Idle};
+};
+
+// uses-cert: stamp GOLD D573-A0DC-24D1-48A2
+TEST(EspFlashIdentity, AsksTheDriverThatOwnsU3)
+{
+    FakeEspFlash api;
+    const FakeActivity activity;
+    storage_shell::EspFlashIdentity identity{api, activity};
+    api.id = kOther;
+    EXPECT_EQ(identity.readId(), kOther);
+    EXPECT_EQ(api.calls, "id ");
+}
+
+// uses-cert: stamp GOLD D71B-F6A2-C496-6BAF
+TEST(EspFlashIdentity, PassesOnTheFailureOfTheDriver)
+{
+    FakeEspFlash api;
+    const FakeActivity activity;
+    storage_shell::EspFlashIdentity identity{api, activity};
+    api.id = std::unexpected{PlatformError::Driver};
+    EXPECT_EQ(identity.readId().error(), PlatformError::Driver);
+}
+
+// uses-cert: stamp GOLD 6FEA-2CBA-DE8A-AB96
+TEST(EspFlashIdentity, IsBusyWithoutCallingTheDriverWhileU3Erases)
+{
+    FakeEspFlash api;
+    FakeActivity activity;
+    activity.now = storage::U3Activity::Erasing;
+    storage_shell::EspFlashIdentity identity{api, activity};
+    EXPECT_EQ(identity.readId().error(), PlatformError::Busy);
+    EXPECT_EQ(api.calls, "");
 }
 
 }  // namespace

@@ -1,13 +1,13 @@
-// uses-cert: stamp-file GOLD C120-D0BD-9CAE-8780
+// uses-cert: stamp-file GOLD 25A4-5CD4-7FC7-02FA
 /// @file
-/// Republish the boot verdict, or the failure of the volume.
+/// Read the ID again, or publish the failure of the volume.
 #include "diag_board/u3_watch.hpp"
 
 #include "diag_board/diag_board_constants.hpp"
 
 namespace diag {
 
-// uses-cert: stamp GOLD 09D5-1274-CC51-797A
+// uses-cert: stamp GOLD 022B-4366-DCE2-5887
 void U3Watch::booted(const storage::U3Look& look, core::Instant<core::ms> at)
 {
     flash_.onIdentify(look.outcome, look.identity, at);
@@ -17,7 +17,7 @@ void U3Watch::booted(const storage::U3Look& look, core::Instant<core::ms> at)
     }
 }
 
-// uses-cert: stamp GOLD 701C-C5DD-E3ED-A899
+// uses-cert: stamp GOLD E5B0-E561-8298-F57F
 void U3Watch::tick(core::Instant<core::ms> now)
 {
     if (!passed_) {
@@ -33,7 +33,7 @@ void U3Watch::tick(core::Instant<core::ms> now)
     publish({health, now});
 }
 
-// uses-cert: stamp GOLD 7816-A6A8-E30A-62D9
+// uses-cert: stamp GOLD 9D63-3F13-76E9-79EB
 U3Watch::Health U3Watch::healthOf(
     const storage::FsSnapshot& snapshot) noexcept
 {
@@ -49,17 +49,34 @@ U3Watch::Health U3Watch::healthOf(
     return snapshot.usage ? Health::Sound : Health::Io;
 }
 
-// uses-cert: stamp GOLD 927F-C953-8184-D696
+// uses-cert: stamp GOLD 169A-6A55-7F43-DB74
 void U3Watch::publish(const Published& next)
 {
-    last_ = next;
     if (next.health == Health::Sound) {
-        flash_.onIdentify(passed_->outcome, passed_->identity, next.at);
+        reread(next.at);
         return;
     }
+    last_ = next;
     flash_.onVolumeFault(next.health == Health::Io ? VolumeFault::Io
                                                    : VolumeFault::Unavailable,
                          next.at);
+}
+
+// uses-cert: stamp GOLD 8AEC-0908-3A6E-9F0A
+void U3Watch::reread(core::Instant<core::ms> at)
+{
+    const auto id = identity_.readId();
+    if (!id && id.error() == platform::PlatformError::Busy) {
+        return;
+    }
+    last_ = Published{Health::Sound, at};
+    if (!id) {
+        flash_.onRereadFault(RereadFault::ReadFailed, at);
+    } else if (*id != passed_->identity.readId) {
+        flash_.onRereadFault(RereadFault::Changed, at);
+    } else {
+        flash_.onIdentify(passed_->outcome, passed_->identity, at);
+    }
 }
 
 }  // namespace diag

@@ -1,6 +1,7 @@
 idf_component_register(SRCS "src/delay_ticks.cpp" "src/idf_yield.cpp"
     "src/idf_clock.cpp" "src/posix_file_io.cpp"
     "src/external_flash_attach.cpp" "src/idf_esp_flash_api.cpp"
+    "src/esp_flash_identity.cpp"
     "src/littlefs_volume.cpp" "src/idf_littlefs_api.cpp"
     "src/idf_u3_pads.cpp"
     INCLUDE_DIRS "include"

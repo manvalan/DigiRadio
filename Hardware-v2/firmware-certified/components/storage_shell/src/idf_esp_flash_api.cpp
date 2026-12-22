@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0F10-8E35-3A42-16D4
+// uses-cert: stamp-file GOLD 0436-A098-489D-06E4
 /// @file
 /// The esp_flash and esp_partition calls on U3.
 #include "storage_shell/idf_esp_flash_api.hpp"
@@ -31,9 +31,13 @@ platform::PlatformStatus IdfEspFlashApi::init()
     return idfStatus(esp_flash_init(chip_));
 }
 
-// uses-cert: stamp GOLD 7823-1195-B214-EEEC
+// uses-cert: stamp GOLD 209B-7507-0B2D-C359
 platform::PlatformResult<storage::JedecId> IdfEspFlashApi::readId()
 {
+    // esp_flash takes a null chip as the flash of the module.
+    if (chip_ == nullptr) {
+        return std::unexpected{platform::PlatformError::NotPowered};
+    }
     std::uint32_t raw = 0;
     if (const auto read = idfStatus(esp_flash_read_id(chip_, &raw)); !read) {
         return std::unexpected{read.error()};

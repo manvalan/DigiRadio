@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0F57-8047-003F-9707
+// uses-cert: stamp-file GOLD 2722-AC19-9AF6-9EBD
 /// @file
 /// Host tests of the volume over fakes of the attach and of the library.
 
@@ -253,6 +253,31 @@ TEST(LittleFsVolumeFormat, ReportsAFailedFormat)
     rig.library.formatResult = std::unexpected{PlatformError::Driver};
     EXPECT_EQ(rig.volume.format(FsTarget::ExternalFlash).error(),
               PlatformError::Driver);
+}
+
+// uses-cert: stamp GOLD 0C4C-A49C-2690-4713
+TEST(LittleFsVolume, SaysItErasesWhileAFormatRuns)
+{
+    Rig rig;
+    std::vector<storage::U3Activity> seen;
+    rig.library.erases.after = [&] {
+        seen.push_back(rig.volume.activity());
+    };
+    EXPECT_EQ(rig.volume.activity(), storage::U3Activity::Idle);
+    ASSERT_TRUE(rig.volume.format(FsTarget::ExternalFlash));
+    ASSERT_FALSE(seen.empty());
+    EXPECT_EQ(std::ranges::count(seen, storage::U3Activity::Erasing),
+              std::ssize(seen));
+    EXPECT_EQ(rig.volume.activity(), storage::U3Activity::Idle);
+}
+
+// uses-cert: stamp GOLD 9DCD-B44A-4101-F10C
+TEST(LittleFsVolume, IsIdleAgainAfterAFailedFormat)
+{
+    Rig rig;
+    rig.library.erases.result = std::unexpected{PlatformError::Timeout};
+    EXPECT_FALSE(rig.volume.format(FsTarget::ExternalFlash));
+    EXPECT_EQ(rig.volume.activity(), storage::U3Activity::Idle);
 }
 
 }  // namespace

@@ -1880,7 +1880,8 @@ add_test(NAME posix_file_io_tests COMMAND posix_file_io_tests)
 
 # Hand-over of U3 to esp_flash, over a fake of its calls.
 add_library(storage_attach
-  ../components/storage_shell/src/external_flash_attach.cpp)
+  ../components/storage_shell/src/external_flash_attach.cpp
+  ../components/storage_shell/src/esp_flash_identity.cpp)
 target_include_directories(storage_attach PUBLIC
   ../components/storage_shell/include)
 target_link_libraries(storage_attach PUBLIC storage_core)
@@ -3101,6 +3102,6 @@ target_sources(diag_board PRIVATE
 
 add_executable(u3_watch_tests diag_board/u3_watch_tests.cpp)
 target_include_directories(u3_watch_tests PRIVATE diag_core storage_core
-  platform_core)
+  platform_core ../components/storage_shell/include)
 target_link_libraries(u3_watch_tests PRIVATE diag_board GTest::gtest_main)
 add_test(NAME u3_watch_tests COMMAND u3_watch_tests)

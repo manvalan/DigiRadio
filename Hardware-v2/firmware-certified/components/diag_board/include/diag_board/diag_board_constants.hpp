@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0B1E-A0DB-7A7C-9DE8
+// uses-cert: stamp-file GOLD 5FEF-FF1C-0C03-1E67
 /// @file
 /// Words of the checks of the board. This file holds values only.
 #pragma once
@@ -92,6 +92,10 @@ inline constexpr char kWriteProtectedDetail[] = "write_protected";
 inline constexpr char kVolumeUnavailableDetail[] = "volume_unavailable";
 /// Detail of a mounted volume that failed a call.
 inline constexpr char kVolumeIoDetail[] = "volume_io";
+/// Detail of an ID read again that is not the one of the boot.
+inline constexpr char kIdentityChangedDetail[] = "identity_changed";
+/// Detail of an ID that could not be read again.
+inline constexpr char kReadFailedDetail[] = "read_failed";
 
 
 /// Detail of an EEPROM that gave fewer bytes than asked.
@@ -103,7 +107,7 @@ inline constexpr char kBlankEuiDetail[] = "blank";
 
 
 /// Time between two reads of the EEPROM identifier, and between two
-/// publications of the verdict of U3. Three of them fit in the longest age
+/// reads of the ID of U3. Three of them fit in the longest age
 /// the registry gives these passes.
 inline constexpr core::Delay<core::ms> kIdentityRefresh{60000};
 

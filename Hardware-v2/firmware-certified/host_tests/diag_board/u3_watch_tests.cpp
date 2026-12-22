@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0667-79F5-BEA0-C85C
+// uses-cert: stamp-file GOLD 93F8-E042-6256-24A4
 /// @file
 /// Host tests of the verdict of U3 after the boot, over the real filesystem
 /// service on a fake volume.
@@ -9,14 +9,19 @@
 #include <gtest/gtest.h>
 
 #include "command_key_for_tests.hpp"
+#include "diag/diag_registry.hpp"
+#include "diag_board/diag_board_constants.hpp"
 #include "diag_board/u3_watch.hpp"
+#include "diag_fakes.hpp"
 #include "diag_board_test_constants.hpp"
 #include "expect_reading.hpp"
 #include "fake_file_io.hpp"
 #include "fake_fs_volume.hpp"
 #include "fake_ota_state.hpp"
 #include "file_store_test_constants.hpp"
+#include "storage/external_flash_identity.hpp"
 #include "storage/fs_service.hpp"
+#include "storage_shell/storage_shell_constants.hpp"
 
 namespace {
 
@@ -50,6 +55,21 @@ storage::U3Look badLook()
             .probe = U3Probe::failed()};
 }
 
+/// The chip as its owner answers it.
+// uses-cert: stamp GOLD D532-E1D8-0FBE-7412
+class FakeIdentity final : public storage::IExternalFlashIdentity {
+public:
+    // uses-cert: stamp GOLD 9EEA-DC76-F0B7-E355
+    [[nodiscard]] platform::PlatformResult<storage::JedecId> readId() override
+    {
+        count.noteRead();
+        return answer;
+    }
+
+    platform::PlatformResult<storage::JedecId> answer{diag_test::kGd25q128Id};
+    diag_test::ReadCount count;
+};
+
 /// What the filesystem service works on.
 // uses-cert: stamp GOLD B501-FA53-528C-E227
 struct FakeStorage {
@@ -59,7 +79,7 @@ struct FakeStorage {
 };
 
 /// The watch over a service whose volume is a fake.
-// uses-cert: stamp GOLD E29E-8F53-A160-9E47
+// uses-cert: stamp GOLD 3B72-096B-F5E6-1423
 struct Rig {
     // uses-cert: stamp GOLD 786D-534E-997F-C2F5
     Rig()
@@ -95,7 +115,8 @@ struct Rig {
                                 .volume = fakes.volume,
                                 .io = fakes.io, .ota = fakes.ota}};
     diag::FlashU3Check flash;
-    diag::U3Watch watch{flash, service};
+    FakeIdentity identity;
+    diag::U3Watch watch{flash, service, identity};
 };
 
 /// Expects the boot pass, taken at the given uptime.
@@ -215,5 +236,131 @@ TEST(U3Watch, KeepsTheBootFailureWithNoVolume)
     expectReading(rig.flash, Outcome::Failed, "spi_error");
     EXPECT_EQ(rig.flash.read().takenAtMs, diag_test::kFirstReadMs);
 }
+
+// uses-cert: stamp GOLD 9978-F7CE-5D44-20A1
+TEST(U3Watch, ReadsTheIdentityAgainBeforeItRenewsThePass)
+{
+    Rig rig;
+    rig.boot(goodLook());
+    rig.watch.tick(at(diag_test::kBeforeRefresh));
+    EXPECT_EQ(rig.identity.count.reads, 0);
+    rig.watch.tick(at(diag_test::kAtRefresh));
+    EXPECT_EQ(rig.identity.count.reads, 1);
+    expectPassAt(rig, diag_test::kAtRefreshMs);
+}
+
+// uses-cert: stamp GOLD B73F-B04F-0D2D-D948
+TEST(U3Watch, FailsWhenAnotherIdAnswersAfterTheAttach)
+{
+    Rig rig;
+    rig.boot(goodLook());
+    rig.identity.answer = diag_test::kW25q128jvId;
+    rig.watch.tick(at(diag_test::kAtRefresh));
+    expectReading(rig.flash, Outcome::Failed, "identity_changed");
+    EXPECT_EQ(rig.flash.read().takenAtMs, diag_test::kAtRefreshMs);
+}
+
+// uses-cert: stamp GOLD 7BBE-C6AC-8188-8299
+TEST(U3Watch, FailsWhenTheIdentityCannotBeRead)
+{
+    Rig rig;
+    rig.boot(goodLook());
+    rig.identity.answer = std::unexpected{platform::PlatformError::Driver};
+    rig.watch.tick(at(diag_test::kAtRefresh));
+    expectReading(rig.flash, Outcome::Failed, "read_failed");
+}
+
+// uses-cert: stamp GOLD 5942-FA7C-153E-5512
+TEST(U3Watch, ReadsAgainAPeriodAfterAFailedRead)
+{
+    Rig rig;
+    rig.boot(goodLook());
+    rig.identity.answer = std::unexpected{platform::PlatformError::Driver};
+    rig.watch.tick(at(diag_test::kAtRefresh));
+    rig.identity.answer = diag_test::kGd25q128Id;
+    rig.watch.tick(at(diag_test::kBeforeThird));
+    expectReading(rig.flash, Outcome::Failed, "read_failed");
+    rig.watch.tick(at(diag_test::kAtThird));
+    expectPassAt(rig, diag_test::kAtThirdMs);
+}
+
+// uses-cert: stamp GOLD 7744-5117-8E83-1A8D
+TEST(U3Watch, LeavesTheAgeWhileTheDriverIsBusy)
+{
+    Rig rig;
+    rig.boot(goodLook());
+    rig.identity.answer = std::unexpected{platform::PlatformError::Busy};
+    rig.watch.tick(at(diag_test::kAtRefresh));
+    expectPassAt(rig, diag_test::kFirstReadMs);
+    rig.identity.answer = diag_test::kGd25q128Id;
+    rig.watch.tick(at(diag_test::kBeforeThird));
+    expectPassAt(rig, diag_test::kBeforeThirdMs);
+}
+
+// uses-cert: stamp GOLD 258C-4074-48C5-C12E
+TEST(U3Watch, LetsThePassGoStaleWhenBusyLastsTooLong)
+{
+    Rig rig;
+    diag_test::FakeClock clock;
+    diag::DiagRegistry registry{clock, diag_test::allExpected()};
+    ASSERT_TRUE(registry.add(diag::PeripheralCheck::FlashU3, rig.flash));
+    rig.boot(goodLook());
+    rig.identity.answer = std::unexpected{platform::PlatformError::Busy};
+    clock.uptime = diag_test::kFirstReadMs + diag::kIdentityMaxAgeMs + 1;
+    rig.watch.tick(at(core::Delay<core::ms>{clock.uptime}));
+    const auto seen = registry.reading(diag::PeripheralCheck::FlashU3);
+    EXPECT_EQ(seen.outcome, Outcome::NotRun);
+    expectPassAt(rig, diag_test::kFirstReadMs);
+}
+
+// uses-cert: stamp GOLD 2CD0-35A9-D09C-D67C
+TEST(U3Watch, DoesNotReadWhileAFormatRuns)
+{
+    Rig rig;
+    rig.fakes.volume.mountResult =
+        std::unexpected{platform::PlatformError::Driver};
+    rig.boot(goodLook());
+    rig.watch.tick(at(diag_test::kBeforeRefresh));
+    rig.fakes.volume.duringFormat = [&rig] {
+        rig.watch.tick(at(diag_test::kAtThird));
+        rig.fakes.volume.mountResult = {};
+    };
+    EXPECT_TRUE(rig.service.requestFormat(
+        platform::CommandAuthority::fromCommand(
+            platform_test::CommandKeyForTests::make(),
+            platform::CommandSource::Ble)));
+    EXPECT_TRUE(rig.service.step());
+    EXPECT_EQ(rig.identity.count.reads, 0);
+    EXPECT_EQ(rig.flash.read().takenAtMs, diag_test::kBeforeRefreshMs);
+}
+
+// uses-cert: stamp GOLD 0EE2-A2B9-6944-2687
+TEST(U3Watch, DoesNotReadWithoutAVolume)
+{
+    Rig rig;
+    rig.fakes.volume.mountResult =
+        std::unexpected{platform::PlatformError::Driver};
+    rig.boot(goodLook());
+    rig.watch.tick(at(diag_test::kAtRefresh));
+    EXPECT_EQ(rig.identity.count.reads, 0);
+    expectReading(rig.flash, Outcome::Failed, "volume_unavailable");
+}
+
+// uses-cert: stamp GOLD 31B1-1227-E21F-DE41
+TEST(U3Watch, DoesNotReadAfterAFailedBootLook)
+{
+    Rig rig;
+    rig.boot(badLook());
+    rig.watch.tick(at(diag_test::kAtRefresh));
+    EXPECT_EQ(rig.identity.count.reads, 0);
+    expectReading(rig.flash, Outcome::Failed, "spi_error");
+}
+
+/// One formatting block at its worst, with the period before the next look,
+/// stays inside the age the registry gives the pass of U3.
+static_assert(diag::kIdentityRefresh.value() +
+                  storage_shell::kBlockEraseWorstMs +
+                  storage_shell::kFormatYieldMs <
+              diag::kIdentityMaxAgeMs);
 
 }  // namespace
