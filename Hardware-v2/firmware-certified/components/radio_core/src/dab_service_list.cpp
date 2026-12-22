@@ -101,7 +101,7 @@ RadioResult<ServiceList> readServices(Payload rest,
 
 }  // namespace
 
-// uses-cert: stamp GOLD AFFE-438D-158B-6DCA
+// uses-cert: stamp GOLD E637-091B-A386-CAED
 std::string_view DabService::name() const noexcept
 {
     return label.data();
