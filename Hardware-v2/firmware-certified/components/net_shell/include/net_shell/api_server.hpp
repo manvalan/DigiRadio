@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 61CA-4E46-8A20-FFC9
+// uses-cert: stamp-file GOLD 6CC8-126E-2C8D-09CF
 /// @file
 /// Registers the application API on the HTTP server of the boot path.
 ///
@@ -108,8 +108,18 @@ struct BatteryApiEndpoints {
     boot::IEndpoint& no;
 };
 
+/// The gzip pages, such as boardPage() and updatePage(); their bytes outlive
+/// the server.
+// uses-cert: stamp GOLD F6F9-83D3-3A8E-0596
+struct PageContents {
+    /// Served by GET /.
+    std::span<const std::byte> board;
+    /// Served by GET /update.
+    std::span<const std::byte> update;
+};
+
 /// The endpoints of Wi-Fi and system, all on the server task.
-// uses-cert: stamp GOLD DBE2-9617-1A76-7AF0
+// uses-cert: stamp GOLD 4297-AAC1-D679-7E6F
 struct SystemApiEndpoints {
     /// POST the Wi-Fi credentials.
     boot::IEndpoint& wifiProvision;
@@ -123,8 +133,8 @@ struct SystemApiEndpoints {
     BatteryApiEndpoints battery;
     /// GET the running version.
     boot::IEndpoint& version;
-    /// The gzip page of GET /, such as boardPage(); it outlives the server.
-    std::span<const std::byte> page;
+    /// The gzip pages.
+    PageContents pages;
 };
 
 /// The endpoints of the timers and the clock.
@@ -308,7 +318,7 @@ struct LongApiParts {
 };
 
 /// Serves every row of api::kApiRouteTable with its endpoint.
-// uses-cert: stamp GOLD 127B-021E-0AC8-F46E
+// uses-cert: stamp GOLD E4E1-2CA3-6EB8-1664
 class ApiServer {
 public:
     /// Uses the seam, the endpoints and the long parts, which must outlive
@@ -329,7 +339,7 @@ private:
     boot_shell::IEspHttpApi& http_;
     std::array<boot_shell::EndpointRoute, api::kEndpointRouteCount> routes_;
     SlideRoute slide_;
-    StaticPageRoute page_;
+    std::array<StaticPageRoute, api::kPageRouteCount> pages_;
     std::array<LongRoute, api::kLongRouteCount> longRoutes_;
 };
 

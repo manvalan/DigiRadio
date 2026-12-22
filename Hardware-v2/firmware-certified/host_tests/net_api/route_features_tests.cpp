@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CCE0-6544-F917-B43C
+// uses-cert: stamp-file GOLD F574-4ECD-133E-1AD3
 /// @file
 /// The features of the route tables.
 #include <gtest/gtest.h>
@@ -42,13 +42,13 @@ TEST(RouteFeatures, AMissingGroupOrAnotherOrderIsFound)
     EXPECT_FALSE(api::groupsCoverTable(swapped, table));
 }
 
-// uses-cert: stamp GOLD DC87-E1CC-72CB-BC63
+// uses-cert: stamp GOLD AA64-9275-894F-0B16
 TEST(RouteFeatures, AreListedOnceEachInTheOrderOfTheContract)
 {
     const Names expected{"tuner",  "stations",  "audio",       "diag",
                          "analog", "wifi",      "system",      "timer",
                          "clock",  "radio_tools", "dsp",       "bluetooth",
-                         "page"};
+                         "page",   "update"};
 
     EXPECT_EQ(api::featuresOf(api::kRouteGroups), expected);
 }
@@ -62,4 +62,13 @@ TEST(RouteFeatures, AGroupThatIsNotServedIsNotListed)
          {Feature::Dsp, api::kDspEepromRoutes}});
 
     EXPECT_EQ(api::featuresOf(served), (Names{"tuner", "dsp"}));
+}
+
+// uses-cert: stamp GOLD 6522-8953-2447-8083
+TEST(RouteFeatures, UpdateIsListedOnlyWithItsPage)
+{
+    constexpr auto served = std::to_array<RouteGroup>(
+        {{Feature::Page, api::kRootPageRoutes}});
+
+    EXPECT_EQ(api::featuresOf(served), (Names{"page"}));
 }

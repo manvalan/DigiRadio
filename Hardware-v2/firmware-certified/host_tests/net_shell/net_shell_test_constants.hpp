@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A85F-679E-F7E7-CECC
+// uses-cert: stamp-file GOLD E0DB-21EC-3E6C-A0D8
 /// @file
 /// Numbers of the net_shell tests.
 #pragma once
@@ -17,6 +17,9 @@ namespace net_shell_test {
 
 /// The page the ApiServer tests serve instead of the embedded one.
 constexpr std::string_view kFakePage{"fake gzip page"};
+
+/// The update page the ApiServer tests serve.
+constexpr std::string_view kFakeUpdatePage{"fake gzip update page"};
 
 /// Position of the play endpoint among the fakes.
 constexpr std::size_t kPlayFake = 3;

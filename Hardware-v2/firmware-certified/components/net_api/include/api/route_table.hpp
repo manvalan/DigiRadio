@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 109E-754C-21BF-ED50
+// uses-cert: stamp-file GOLD AEAE-819E-9EB7-B4AF
 /// @file
 /// The routes of the application API: path, method and the command each one
 /// needs. The static checks keep a GET from ever changing state.
@@ -232,11 +232,20 @@ constexpr std::array<ApiRoute, kSlideRouteCount> kSlideRoutes{{
      commands::CommandId::RadioRead},
 }};
 
-/// The page of the board; its own handler serves it and asks no gate, so
-/// its row names the read-only status command.
-constexpr std::array<ApiRoute, kPageRouteCount> kPageRoutes{{
+/// The page of the board at the root.
+constexpr std::array<ApiRoute, 1> kRootPageRoutes{{
     {kPagePath, boot::HttpMethod::Get, commands::CommandId::Status},
 }};
+
+/// The page that updates the radio from the site.
+constexpr std::array<ApiRoute, 1> kUpdatePageRoutes{{
+    {kUpdatePath, boot::HttpMethod::Get, commands::CommandId::Status},
+}};
+
+/// The pages; their own handler serves them and asks no gate, so their rows
+/// name the read-only status command.
+constexpr std::array<ApiRoute, kPageRouteCount> kPageRoutes =
+    joinRows(kRootPageRoutes, kUpdatePageRoutes);
 
 /// The Wi-Fi routes completed by the long worker.
 constexpr std::array<ApiRoute, kWifiLongRouteCount> kWifiLongRoutes{{

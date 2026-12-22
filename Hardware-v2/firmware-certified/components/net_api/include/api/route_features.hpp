@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 07A9-0090-57A3-4C83
+// uses-cert: stamp-file GOLD E5EE-06E4-4B33-3773
 /// @file
 /// The feature each route table stands for, so that a client learns what the
 /// radio serves from the tables themselves.
@@ -30,13 +30,14 @@ enum class Feature : std::uint8_t {
     RadioTools,
     Dsp,
     Bluetooth,
-    Page
+    Page,
+    Update
 };
 
 /// The name of each feature, indexed by its value.
 constexpr auto kFeatureNames = std::to_array<std::string_view>(
     {"tuner", "stations", "audio", "diag", "analog", "wifi", "system",
-     "timer", "clock", "radio_tools", "dsp", "bluetooth", "page"});
+     "timer", "clock", "radio_tools", "dsp", "bluetooth", "page", "update"});
 
 /// One route table and its feature.
 // uses-cert: stamp GOLD 636E-8F53-2B08-6C4F
@@ -63,7 +64,8 @@ constexpr auto kRouteGroups = std::to_array<RouteGroup>({
     {Feature::Dsp, kDspEepromRoutes},
     {Feature::Bluetooth, kBluetoothRoutes},
     {Feature::RadioTools, kSlideRoutes},
-    {Feature::Page, kPageRoutes},
+    {Feature::Page, kRootPageRoutes},
+    {Feature::Update, kUpdatePageRoutes},
     {Feature::Wifi, kWifiLongRoutes},
     {Feature::Tuner, kTunerLongRoutes},
     {Feature::Bluetooth, kBluetoothLongRoutes},

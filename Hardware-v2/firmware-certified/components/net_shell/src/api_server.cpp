@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 181E-8F38-2860-4E81
+// uses-cert: stamp-file GOLD 0094-B202-543A-F48A
 /// @file
 /// One endpoint route per table row, registered in table order.
 
@@ -169,7 +169,7 @@ std::array<LongRoute, api::kLongRouteCount> makeLongRoutes(
 
 }  // namespace
 
-// uses-cert: stamp GOLD 3C3F-6D0F-41AF-84B1
+// uses-cert: stamp GOLD 02F9-9776-4DD0-687A
 ApiServer::ApiServer(boot_shell::IEspHttpApi& http,
                      const ApiEndpoints& endpoints,
                      const LongApiParts& parts)
@@ -179,13 +179,14 @@ ApiServer::ApiServer(boot_shell::IEspHttpApi& http,
           std::make_index_sequence<api::kEndpointRouteCount>{})),
       slide_(endpoints.tuner.radio.slide.store,
              endpoints.tuner.radio.slide.gate),
-      page_(endpoints.system.page),
+      pages_{StaticPageRoute(endpoints.system.pages.board),
+             StaticPageRoute(endpoints.system.pages.update)},
       longRoutes_(makeLongRoutes(
           parts, std::make_index_sequence<api::kLongRouteCount>{}))
 {
 }
 
-// uses-cert: stamp GOLD FC64-B150-E33A-7F3D
+// uses-cert: stamp GOLD D272-2B47-7CC5-9CCB
 std::expected<void, boot::BootError> ApiServer::start()
 {
     for (std::size_t row = 0; row < api::kApiRouteTable.size(); ++row) {
@@ -197,15 +198,16 @@ std::expected<void, boot::BootError> ApiServer::start()
     return {};
 }
 
-// uses-cert: stamp GOLD E21F-EE2D-AE57-B468
+// uses-cert: stamp GOLD C590-DB43-A4EB-DE39
 bool ApiServer::isServing() const noexcept
 {
-    return slide_.served() || page_.served() ||
+    return slide_.served() ||
+           std::ranges::any_of(pages_, &StaticPageRoute::served) ||
            std::ranges::any_of(routes_, &boot_shell::EndpointRoute::served) ||
            std::ranges::any_of(longRoutes_, &LongRoute::served);
 }
 
-// uses-cert: stamp GOLD 59EC-9222-5649-2C14
+// uses-cert: stamp GOLD F9F5-9F66-6A05-5859
 boot_shell::IEspHttpHandler& ApiServer::handlerOf(std::size_t row)
 {
     if (row < routes_.size()) {
@@ -216,7 +218,7 @@ boot_shell::IEspHttpHandler& ApiServer::handlerOf(std::size_t row)
         return slide_;
     }
     if (row < pageRow + api::kPageRouteCount) {
-        return page_;
+        return pages_[row - pageRow];
     }
     return longRoutes_[row - pageRow - api::kPageRouteCount];
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A7C3-9D34-36C6-F9A1
+// uses-cert: stamp-file GOLD 3D76-6F69-6838-1460
 /// @file
 /// The routes of the legacy contract listed in section 1.2 of the plan of
 /// the extended API, and the ones this release leaves out. Data only.
@@ -128,6 +128,7 @@ constexpr auto kLeftOutRoutes = std::to_array<LeftOutRoute>({
 /// Routes the legacy firmware never had; only the v2 serves them.
 constexpr auto kVersionTwoRoutes = std::to_array<LegacyRoute>({
     {HttpMethod::Get, "/api/system/version"},
+    {HttpMethod::Get, "/update"},
 });
 
 }  // namespace api_test

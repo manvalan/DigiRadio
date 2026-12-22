@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 01B5-2106-4793-6323
+// uses-cert: stamp-file GOLD 97AD-D493-4FA1-6BE6
 /// @file
 /// GET /api/system/version over fake ports.
 #include <gtest/gtest.h>
@@ -18,7 +18,8 @@ using boot::HttpMethod;
 /// The features of every route table, as the answer lists them.
 constexpr std::string_view kFeatureList =
     R"("features":["tuner","stations","audio","diag","analog","wifi",)"
-    R"("system","timer","clock","radio_tools","dsp","bluetooth","page"]})";
+    R"("system","timer","clock","radio_tools","dsp","bluetooth","page",)"
+    R"("update"]})";
 
 // uses-cert: stamp GOLD 56D4-D706-6D6B-733F
 struct Rig {

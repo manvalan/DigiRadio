@@ -1636,6 +1636,13 @@ target_link_libraries(wifi_station_address_tests PRIVATE boot_shell_release
   GTest::gtest_main)
 add_test(NAME wifi_station_address_tests COMMAND wifi_station_address_tests)
 
+add_test(NAME update_page_gzip_is_reproducible
+  COMMAND ${CMAKE_COMMAND}
+    -DPACK=${CMAKE_CURRENT_SOURCE_DIR}/../components/net_shell/gzip_page.cmake
+    -DPAGE=${CMAKE_CURRENT_SOURCE_DIR}/../components/net_shell/www/update.html
+    -DWORK=${CMAKE_CURRENT_BINARY_DIR}/gzip_check
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/net_shell/check_gzip_reproducible.cmake)
+
 add_executable(json_reader_parse_tests net_api/json_reader_parse_tests.cpp)
 target_link_libraries(json_reader_parse_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME json_reader_parse_tests COMMAND json_reader_parse_tests)
