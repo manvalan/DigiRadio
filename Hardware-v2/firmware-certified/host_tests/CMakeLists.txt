@@ -2930,6 +2930,7 @@ target_link_libraries(dsp_shell_logic PUBLIC dsp_core boot_shell_logic
   radio_shell_logic)
 
 add_executable(dsp_shell_tests
+  dsp_shell/absent_board_options_tests.cpp
   dsp_shell/idle_dsp_job_tests.cpp
   dsp_shell/dsp_task_plan_tests.cpp
   dsp_shell/dsp_periodic_tests.cpp

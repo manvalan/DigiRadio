@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 2306
+      "gold": 2308
     },
     "class": {
-      "gold": 2403
+      "gold": 2404
     },
     "function": {
-      "gold": 9401
+      "gold": 9403
     }
   },
   "failures": {},
@@ -93157,6 +93157,94 @@
     },
     {
       "kind": "module",
+      "name": "components/dsp_shell/include/dsp_shell/absent_board_options.hpp",
+      "path": "components/dsp_shell/include/dsp_shell/absent_board_options.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        23
+      ],
+      "sha256": "d9cf20657a331f8c75be151049b209b59bf025d05d029282501e127e0632273c",
+      "metrics": {
+        "length_lines": 23,
+        "max_line_width": 73,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "5C64-8D67-DA95-BBFB",
+      "children": [
+        {
+          "kind": "class",
+          "name": "dsp_shell::AbsentBoardOptions",
+          "path": "components/dsp_shell/include/dsp_shell/absent_board_options.hpp",
+          "language": "cpp",
+          "lines": [
+            14,
+            21
+          ],
+          "sha256": "763fb445874717d201a6ad7e9d846bbfe6cb6b015cc7adf454dac9b209f8d299",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 1,
+            "length_lines": 8,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B7D7-7746-9142-8F14",
+          "children": [
+            {
+              "kind": "function",
+              "name": "dsp_shell::AbsentBoardOptions::espI2s",
+              "path": "components/dsp_shell/include/dsp_shell/absent_board_options.hpp",
+              "language": "cpp",
+              "lines": [
+                17,
+                20
+              ],
+              "sha256": "0a19888942adb6627d3529cd60cefcd887f8a93fe1e3c903f6dd2d3a5386f2ac",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 59,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "A532-6B6B-B413-88AA",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/dsp_shell/include/dsp_shell/busy_wait_api.hpp",
       "path": "components/dsp_shell/include/dsp_shell/busy_wait_api.hpp",
       "language": "cpp",
@@ -93439,8 +93527,8 @@
       "path": "components/dsp_shell/include/dsp_shell/idf_busy_wait_api.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        16
+        2,
+        18
       ],
       "sha256": "ef7646f4a4e6fdbb5bd08ac2ec3a9272275b7e19e8e113a531714c496e1f2aaf",
       "metrics": {
@@ -93463,8 +93551,8 @@
           "path": "components/dsp_shell/include/dsp_shell/idf_busy_wait_api.hpp",
           "language": "cpp",
           "lines": [
-            10,
-            14
+            12,
+            16
           ],
           "sha256": "1e47cf8897c09d0bfe6dd279e574ea3b70463289b03f7fa485cb11850a4193b5",
           "metrics": {
@@ -93667,8 +93755,8 @@
       "path": "components/dsp_shell/include/dsp_shell/pinned_task_api.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        27
+        2,
+        30
       ],
       "sha256": "2aaa577bb74bf7202f8c7f9b792c6784275da59ecbf3633623f283a2dcd2e2cc",
       "metrics": {
@@ -93691,8 +93779,8 @@
           "path": "components/dsp_shell/include/dsp_shell/pinned_task_api.hpp",
           "language": "cpp",
           "lines": [
-            11,
-            25
+            13,
+            28
           ],
           "sha256": "c7007b56b732bd1fb12157dfa02f01f7b8e6aecba35c0d9a88ec36b1014939ec",
           "metrics": {
@@ -93716,8 +93804,8 @@
               "path": "components/dsp_shell/include/dsp_shell/pinned_task_api.hpp",
               "language": "cpp",
               "lines": [
-                14,
-                14
+                17,
+                17
               ],
               "sha256": "a456ed420b63270d8f0b211e08ccac11dafaff6d9b3edfaaf7f75a96306594f4",
               "metrics": {
@@ -93980,8 +94068,8 @@
       "path": "components/dsp_shell/src/idf_busy_wait_api.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        17
+        2,
+        19
       ],
       "sha256": "4e5cafc01d251efd61c829761ca87cb3c87682dae1496070ed0fcf5a8595c9af",
       "metrics": {
@@ -94004,8 +94092,8 @@
           "path": "components/dsp_shell/src/idf_busy_wait_api.cpp",
           "language": "cpp",
           "lines": [
-            12,
-            15
+            14,
+            17
           ],
           "sha256": "ce7ef4f0141f86167bdc8a549d91e14ed0bb0fb90ff076a2b4254e589545ca53",
           "metrics": {
@@ -94023,8 +94111,8 @@
               "path": "components/dsp_shell/src/idf_busy_wait_api.cpp",
               "language": "cpp",
               "lines": [
-                12,
-                15
+                14,
+                17
               ],
               "sha256": "826db74a01c4e130793ff2102589d0f0d902ea27233355f4e5e68ccb3665d4bd",
               "metrics": {
@@ -94179,8 +94267,8 @@
       "path": "components/dsp_shell/src/pinned_task_api.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        25
+        2,
+        28
       ],
       "sha256": "91e3493e4246fa34166511f035ecb999dbd0c768d5fea0218ff90512319a35fb",
       "metrics": {
@@ -94203,8 +94291,8 @@
           "path": "components/dsp_shell/src/pinned_task_api.cpp",
           "language": "cpp",
           "lines": [
-            12,
-            23
+            14,
+            26
           ],
           "sha256": "7db8c1698a1f18218597423e3fc3430ed3617eb93c22ca2b6cdb11550113ea14",
           "metrics": {
@@ -94222,8 +94310,8 @@
               "path": "components/dsp_shell/src/pinned_task_api.cpp",
               "language": "cpp",
               "lines": [
-                12,
-                18
+                14,
+                20
               ],
               "sha256": "330cefd9bf9c513f777845e67e9e7bcf588e7594c6710ce643539adecc2d75ab",
               "metrics": {
@@ -94257,8 +94345,8 @@
               "path": "components/dsp_shell/src/pinned_task_api.cpp",
               "language": "cpp",
               "lines": [
-                20,
-                23
+                23,
+                26
               ],
               "sha256": "a0cf23d19f4187056a20b19c8f3c7c32975d554a6de16c0d61965fea625881fb",
               "metrics": {
@@ -326361,6 +326449,67 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/dsp_shell/absent_board_options_tests.cpp",
+      "path": "host_tests/dsp_shell/absent_board_options_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        21
+      ],
+      "sha256": "7ffe968d51058faed4a269b3c81999a447e543bf1f54c78adde2938d4af12a60",
+      "metrics": {
+        "length_lines": 21,
+        "max_line_width": 64,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "9FE3-1ED1-9946-5055",
+      "children": [
+        {
+          "kind": "function",
+          "name": "TEST",
+          "path": "host_tests/dsp_shell/absent_board_options_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            10,
+            19
+          ],
+          "sha256": "3fd5b444da669ea0062c0b3c2924e705af90c459384bd13cc3261f3654acee0b",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 57,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A894-066F-F91E-5F20",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/dsp_shell/dsp_clock_adapter_tests.cpp",
       "path": "host_tests/dsp_shell/dsp_clock_adapter_tests.cpp",
       "language": "cpp",
@@ -451755,5 +451904,5 @@
       ]
     }
   ],
-  "certificate_id": "35C2-DB22-1B48-A4EB"
+  "certificate_id": "4906-C2B0-BA3F-1736"
 }
