@@ -96,6 +96,8 @@ add_library(boot_core
   ../components/boot_core/src/periodic_compose.cpp
   ../components/boot_core/src/ota_activity_sink.cpp
   ../components/boot_core/src/ble_status.cpp
+  ../components/boot_core/src/bt_status.cpp
+  ../components/boot_core/src/bt_health_section.cpp
   ../components/boot_core/src/health_render.cpp
   ../components/boot_core/src/health_sections.cpp
   ../components/boot_core/src/json_writer.cpp
@@ -551,6 +553,10 @@ add_test(NAME partitions_match_firmware
 add_executable(ble_status_tests boot_core/ble_status_tests.cpp)
 target_link_libraries(ble_status_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME ble_status_tests COMMAND ble_status_tests)
+
+add_executable(bt_status_tests boot_core/bt_status_tests.cpp)
+target_link_libraries(bt_status_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME bt_status_tests COMMAND bt_status_tests)
 
 add_executable(roam_policy_tests boot_core/roam_policy_tests.cpp)
 target_include_directories(roam_policy_tests PRIVATE boot_core)
@@ -1063,7 +1069,8 @@ add_library(net_api
   ../components/net_api/src/station_answers.cpp
   ../components/net_api/src/station_reset_endpoint.cpp
   ../components/net_api/src/station_recall.cpp
-  ../components/net_api/src/station_tune_endpoint.cpp)
+  ../components/net_api/src/station_tune_endpoint.cpp
+  ../components/net_api/src/station_recaller.cpp)
 target_include_directories(net_api PUBLIC ../components/net_api/include)
 target_link_libraries(net_api PUBLIC commands boot_core svc_stations)
 
@@ -1596,8 +1603,17 @@ add_executable(station_recall_tests net_api/station_recall_tests.cpp)
 target_link_libraries(station_recall_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME station_recall_tests COMMAND station_recall_tests)
 
+add_executable(station_recaller_tests net_api/station_recaller_tests.cpp)
+target_link_libraries(station_recaller_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME station_recaller_tests COMMAND station_recaller_tests)
+
 add_executable(station_tune_endpoint_tests
   net_api/station_tune_endpoint_tests.cpp)
 target_link_libraries(station_tune_endpoint_tests PRIVATE net_api
   GTest::gtest_main)
 add_test(NAME station_tune_endpoint_tests COMMAND station_tune_endpoint_tests)
+
+add_executable(bt_health_section_tests boot_core/bt_health_section_tests.cpp)
+target_link_libraries(bt_health_section_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME bt_health_section_tests COMMAND bt_health_section_tests)
