@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E9AD-4F94-16DB-22F5
+// uses-cert: stamp-file GOLD D30E-D789-ADC8-3CEB
 /// @file
 /// One endpoint route per table row, registered in table order.
 
@@ -95,11 +95,15 @@ std::array<boot::IEndpoint*, api::kDspRouteCount> soundRows(
 }
 
 /// The endpoints of the Bluetooth rows.
-// uses-cert: stamp GOLD FF0C-F507-3A03-F594
+// uses-cert: stamp GOLD 6534-0AE0-B12F-C57F
 std::array<boot::IEndpoint*, api::kBluetoothRouteCount> bluetoothRows(
     const BluetoothApiEndpoints& bt)
 {
-    return {&bt.status, &bt.paired, &bt.codec, &bt.speaker};
+    const BluetoothCommandEndpoints& drive = bt.commands;
+    return {&bt.status,        &bt.paired,      &bt.codec,
+            &bt.speaker,       &drive.pair,     &drive.pairStop,
+            &drive.disconnect, &bt.speaker,     &bt.speaker,
+            &drive.autoReconnect, &bt.codec};
 }
 
 /// Puts the endpoints in the order of the table rows.

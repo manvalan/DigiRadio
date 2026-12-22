@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 04EF-197D-05A4-5131
+// uses-cert: stamp-file GOLD 7F67-3896-82B3-5E8B
 /// @file
 /// Fakes of the Bluetooth ports.
 #pragma once
@@ -11,6 +11,7 @@
 #include "api/bluetooth_state.hpp"
 #include "bluetooth_test_constants.hpp"
 #include "fake_answer.hpp"
+#include "fake_outcome.hpp"
 
 namespace api_test {
 
@@ -70,7 +71,7 @@ private:
 };
 
 /// The saved speaker.
-// uses-cert: stamp GOLD 6F0F-4767-8516-8C2D
+// uses-cert: stamp GOLD B622-59CF-1BFB-750A
 class FakeSpeakerStore final : public api::IBluetoothSpeakerStore {
 public:
     /// Failure every call answers, when set.
@@ -79,6 +80,23 @@ public:
     std::optional<api::BtSpeaker> speaker;
     /// Queries received.
     mutable std::size_t reads = 0;
+    /// Changes asked.
+    std::size_t writes = 0;
+
+    /// Keeps the speaker.
+    // uses-cert: stamp GOLD 1BBF-1EFD-13C5-3AEF
+    [[nodiscard]] std::expected<void, api::PortFailure> save(
+        const api::BtSpeaker& wanted) override
+    {
+        return change(wanted);
+    }
+
+    /// Forgets the speaker.
+    // uses-cert: stamp GOLD 71A6-9DC9-BF9E-DD88
+    [[nodiscard]] std::expected<void, api::PortFailure> clear() override
+    {
+        return change(std::nullopt);
+    }
 
     /// The saved speaker.
     [[nodiscard]] std::expected<std::optional<api::BtSpeaker>,
@@ -91,6 +109,17 @@ public:
     }
 
 private:
+    // uses-cert: stamp GOLD 2F33-D9E2-0E98-01EA
+    std::expected<void, api::PortFailure> change(
+        const std::optional<api::BtSpeaker>& wanted)
+    {
+        ++writes;
+        if (!failure) {
+            speaker = wanted;
+        }
+        return outcomeOf(failure);
+    }
+
     // uses-cert: stamp GOLD 4075-C0A3-4367-03C1
     void countQuery() const { ++reads; }
 };

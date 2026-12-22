@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B116-82DF-7B9C-87BE
+// uses-cert: stamp-file GOLD C568-60CC-3F24-D93A
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -227,6 +227,8 @@ constexpr std::string_view kDevices = "devices";
 constexpr std::string_view kMac = "mac";
 constexpr std::string_view kConfigured = "configured";
 constexpr std::string_view kCodec = "codec";
+constexpr std::string_view kCodecMask = "codec_mask";
+constexpr std::string_view kTimes = "times";
 
 }  // namespace api::keys
 
@@ -406,5 +408,11 @@ constexpr std::string_view kAptxAdaptive = "aptx-adaptive";
 /// Reasons of a Bluetooth module that did not do what was asked.
 constexpr std::string_view kAtTimeout = "at_timeout";
 constexpr std::string_view kAtError = "at_error";
+
+/// Values of "status" of the Bluetooth commands.
+constexpr std::string_view kPairingOpen = "pairing";
+constexpr std::string_view kIdle = "idle";
+constexpr std::string_view kDisconnected = "disconnected";
+constexpr std::string_view kCleared = "cleared";
 
 }  // namespace api::tokens

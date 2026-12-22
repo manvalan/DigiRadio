@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FC1A-B9E2-1A2F-A11C
+// uses-cert: stamp-file GOLD 2582-F9B1-1276-5EAC
 /// @file
 /// The values of the Bluetooth ports, as the app sees the module.
 #pragma once
@@ -46,6 +46,21 @@ struct ReconnectAttemptsRange {
 /// Attempts of the automatic reconnection.
 using ReconnectAttempts =
     core::Bounded<std::uint8_t, ReconnectAttemptsRange>;
+
+/// Which codecs may be negotiated, one bit each; SBC always may.
+// uses-cert: stamp GOLD 4D35-ADA8-FC78-8057
+struct CodecMaskRange {
+    /// SBC only.
+    static constexpr std::uint8_t kMin = 0;
+    /// Every codec of the module.
+    static constexpr std::uint8_t kMax = kMaxCodecMask;
+};
+
+/// The codecs admitted.
+using A2dpCodecMask = core::Bounded<std::uint8_t, CodecMaskRange>;
+
+/// Whether to open or close the pairing window.
+enum class PairingRequest : std::uint8_t { Start, Stop };
 
 /// Name of another device: at most kMaxPeerNameBytes bytes and no control
 /// character; it may be empty, as many devices tell none.

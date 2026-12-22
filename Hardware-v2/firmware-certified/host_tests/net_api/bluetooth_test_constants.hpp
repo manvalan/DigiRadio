@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0A47-BEAE-9AE4-1B89
+// uses-cert: stamp-file GOLD 26F8-5A82-92E9-B63C
 /// @file
 /// Values of the Bluetooth tests.
 #pragma once
@@ -24,5 +24,11 @@ constexpr std::uint8_t kReportedAttempts = 3;
 
 /// Longest peer name, in bytes.
 constexpr std::size_t kLongestPeerName = 248;
+
+/// The body that asks the most attempts.
+constexpr char kMostAttemptsBody[] = R"({"times":15})";
+
+/// The body that admits every codec.
+constexpr char kEveryCodecBody[] = R"({"codec_mask":63})";
 
 }  // namespace api_test

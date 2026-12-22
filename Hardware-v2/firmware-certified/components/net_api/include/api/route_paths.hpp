@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2864-A993-4550-C894
+// uses-cert: stamp-file GOLD 852C-EB4B-9C86-9FE7
 /// @file
 /// Paths of the application API and the sizes of its route tables.
 #pragma once
@@ -181,6 +181,18 @@ constexpr char kBtCodecPath[] = "/api/bluetooth/a2dp-codec";
 /// Saved speaker.
 constexpr char kBtSpeakerPath[] = "/api/bluetooth/speaker";
 
+/// Opens the pairing window.
+constexpr char kBtPairPath[] = "/api/bluetooth/pair";
+
+/// Closes the pairing window.
+constexpr char kBtPairStopPath[] = "/api/bluetooth/pair/stop";
+
+/// Drops the connection.
+constexpr char kBtDisconnectPath[] = "/api/bluetooth/disconnect";
+
+/// Reconnection attempts.
+constexpr char kBtAutoReconnectPath[] = "/api/bluetooth/auto-reconnect";
+
 /// Rows of the tuner routes answered on the server task.
 constexpr std::size_t kTunerRouteCount = 4;
 
@@ -209,7 +221,7 @@ constexpr std::size_t kRadioRouteCount = 6;
 constexpr std::size_t kDspRouteCount = 20;
 
 /// Rows of the Bluetooth routes answered on the server task.
-constexpr std::size_t kBluetoothRouteCount = 4;
+constexpr std::size_t kBluetoothRouteCount = 11;
 
 /// Rows of the routes that send a binary body in blocks.
 constexpr std::size_t kSlideRouteCount = 1;

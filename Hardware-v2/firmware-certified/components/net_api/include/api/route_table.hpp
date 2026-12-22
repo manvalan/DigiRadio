@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E498-88EA-1505-C4D1
+// uses-cert: stamp-file GOLD 6B57-F3C0-5F67-D1C9
 /// @file
 /// The routes of the application API: path, method and the command each one
 /// needs. The static checks keep a GET from ever changing state.
@@ -173,6 +173,20 @@ constexpr std::array<ApiRoute, kBluetoothRouteCount> kBluetoothRoutes{{
      commands::CommandId::BluetoothRead},
     {kBtSpeakerPath, boot::HttpMethod::Get,
      commands::CommandId::BluetoothRead},
+    {kBtPairPath, boot::HttpMethod::Post,
+     commands::CommandId::BluetoothControl},
+    {kBtPairStopPath, boot::HttpMethod::Post,
+     commands::CommandId::BluetoothControl},
+    {kBtDisconnectPath, boot::HttpMethod::Post,
+     commands::CommandId::BluetoothControl},
+    {kBtSpeakerPath, boot::HttpMethod::Post,
+     commands::CommandId::BluetoothControl},
+    {kBtSpeakerPath, boot::HttpMethod::Delete,
+     commands::CommandId::BluetoothControl},
+    {kBtAutoReconnectPath, boot::HttpMethod::Post,
+     commands::CommandId::BluetoothControl},
+    {kBtCodecPath, boot::HttpMethod::Post,
+     commands::CommandId::BluetoothControl},
 }};
 
 /// The route that sends a binary body in blocks; its own handler serves it.

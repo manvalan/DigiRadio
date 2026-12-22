@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C3C6-4040-171B-89FF
+// uses-cert: stamp-file GOLD 4E33-215F-1B26-5F57
 /// @file
 /// Port to the saved Bluetooth speaker.
 #pragma once
@@ -13,7 +13,7 @@ namespace api {
 
 /// The speaker the device reconnects to. Every call answers within
 /// kPortReplyTimeoutMs and works with the module off.
-// uses-cert: stamp GOLD 6981-D459-B1F7-C9D0
+// uses-cert: stamp GOLD E060-CD9E-5C3B-F348
 class IBluetoothSpeakerStore {
 public:
     /// Lets the concrete port release its resources.
@@ -23,6 +23,13 @@ public:
     [[nodiscard]] virtual std::expected<std::optional<BtSpeaker>,
                                         PortFailure>
     saved() const = 0;
+
+    /// Keeps the speaker in place of the saved one.
+    [[nodiscard]] virtual std::expected<void, PortFailure> save(
+        const BtSpeaker& speaker) = 0;
+
+    /// Forgets the saved speaker; succeeds when there is none.
+    [[nodiscard]] virtual std::expected<void, PortFailure> clear() = 0;
 };
 
 }  // namespace api

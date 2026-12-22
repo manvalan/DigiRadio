@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2738-AA94-6BA2-0C2C
+// uses-cert: stamp-file GOLD 3DB5-A1D1-A329-10BC
 /// @file
 /// GET /api/bluetooth/status, paired, a2dp-codec and speaker.
 
@@ -7,7 +7,9 @@
 #include <string>
 
 #include "api/bluetooth_query_endpoints.hpp"
+#include "api/bluetooth_setting_endpoints.hpp"
 #include "endpoint_test_support.hpp"
+#include "fake_bluetooth_control.hpp"
 #include "fake_bluetooth_ports.hpp"
 
 namespace {
@@ -18,16 +20,23 @@ using boot::HttpMethod;
 using boot::HttpStatus;
 using bt1058::A2dpState;
 
-/// The fakes and the four endpoints over them.
-// uses-cert: stamp GOLD 910F-14CF-7F74-CF89
-struct Rig {
+/// The fakes under the endpoints.
+// uses-cert: stamp GOLD 7D2B-51AD-4D10-4503
+struct Fakes {
     api_test::FakeBluetoothState state;
+    api_test::FakeBluetoothControl control;
     api_test::FakeSpeakerStore store;
     api_test::FakeCommandGate gate;
-    api::BluetoothStatusEndpoint status{state, gate};
-    api::PairedDevicesEndpoint paired{state, gate};
-    api::A2dpCodecEndpoint codec{state, gate};
-    api::SavedSpeakerEndpoint speaker{store, gate};
+};
+
+/// The fakes and the four endpoints over them.
+// uses-cert: stamp GOLD FDE2-C390-03F2-A8D8
+struct Rig {
+    Fakes fakes;
+    api::BluetoothStatusEndpoint status{fakes.state, fakes.gate};
+    api::PairedDevicesEndpoint paired{fakes.state, fakes.gate};
+    api::A2dpCodecEndpoint codec{fakes.state, fakes.control, fakes.gate};
+    api::SavedSpeakerEndpoint speaker{fakes.store, fakes.gate};
 };
 
 // uses-cert: stamp GOLD 88F5-006E-9C2C-FDF4
@@ -73,11 +82,11 @@ constexpr auto kCodecWords = std::to_array<CodecWord>({
 
 }  // namespace
 
-// uses-cert: stamp GOLD 4137-37DA-F6F8-A0B9
+// uses-cert: stamp GOLD EFAD-D5F5-44A8-7B6A
 TEST(BluetoothStatus, AReadyModuleIsBootedAsTheLegacyWroteIt)
 {
     Rig rig;
-    rig.state.view = {BtStatus::Ready, api::PairingState::Open,
+    rig.fakes.state.view = {BtStatus::Ready, api::PairingState::Open,
                       A2dpState::Streaming,
                       *bt1058::BtDeviceName::create("DigiRadio"),
                       api::ReconnectAttempts::fixed(
@@ -88,23 +97,23 @@ TEST(BluetoothStatus, AReadyModuleIsBootedAsTheLegacyWroteIt)
               R"("device_name":"DigiRadio","auto_reconnect":3})");
 }
 
-// uses-cert: stamp GOLD 20F1-5C4F-B7DC-5374
+// uses-cert: stamp GOLD 60D3-BF80-6D7B-47E7
 TEST(BluetoothStatus, AModuleWithoutPowerIsNotBootedAndHasNoName)
 {
     Rig rig;
-    rig.state.view.module = BtStatus::AnalogOff;
+    rig.fakes.state.view.module = BtStatus::AnalogOff;
 
     EXPECT_EQ(get(rig.status),
               R"({"booted":false,"pairing":false,"a2dp":"unknown",)"
               R"("device_name":"","auto_reconnect":0})");
 }
 
-// uses-cert: stamp GOLD 7D95-93C7-BC0F-F91A
+// uses-cert: stamp GOLD A1C4-B8E1-3E70-EB21
 TEST(BluetoothStatus, EveryA2dpStateHasItsWord)
 {
     Rig rig;
     for (const Word& entry : kA2dpWords) {
-        rig.state.view.a2dp = entry.state;
+        rig.fakes.state.view.a2dp = entry.state;
         const std::string member =
             std::string(R"("a2dp":")") + entry.word + '"';
 
@@ -112,11 +121,11 @@ TEST(BluetoothStatus, EveryA2dpStateHasItsWord)
     }
 }
 
-// uses-cert: stamp GOLD ADA4-89FC-CDD1-7DEE
+// uses-cert: stamp GOLD DD9D-11C2-2119-35A8
 TEST(PairedDevices, TheListKeepsTheOrderAndEscapesTheNames)
 {
     Rig rig;
-    rig.state.devices = {
+    rig.fakes.state.devices = {
         {api::BtDeviceIndex(api_test::kPairedIndex),
          core::MacAddress(api_test::kSpeakerMac),
          *api::BtPeerName::make(R"(Sala "A")")},
@@ -138,12 +147,12 @@ TEST(PairedDevices, NoDeviceIsAnEmptyList)
     EXPECT_EQ(get(rig.paired), R"({"devices":[]})");
 }
 
-// uses-cert: stamp GOLD CEC9-1043-6BEB-609B
+// uses-cert: stamp GOLD 3E23-EED4-8736-D761
 TEST(A2dpCodecQuery, EveryCodecHasItsLegacyWord)
 {
     Rig rig;
     for (const CodecWord& entry : kCodecWords) {
-        rig.state.negotiated = entry.codec;
+        rig.fakes.state.negotiated = entry.codec;
 
         EXPECT_EQ(get(rig.codec),
                   std::string(R"({"codec":")") + entry.word + R"("})");
@@ -158,22 +167,22 @@ TEST(SavedSpeaker, NoneSavedIsNotConfigured)
     EXPECT_EQ(get(rig.speaker), R"({"configured":false})");
 }
 
-// uses-cert: stamp GOLD B940-0C2A-16A2-40CC
+// uses-cert: stamp GOLD 9697-00C9-D374-D965
 TEST(SavedSpeaker, TheSavedOneIsShownWithItsName)
 {
     Rig rig;
-    rig.store.speaker = api_test::boseSpeaker();
+    rig.fakes.store.speaker = api_test::boseSpeaker();
 
     EXPECT_EQ(get(rig.speaker),
               R"({"configured":true,"mac":"000C8A78AB62","name":"Bose"})");
 }
 
-// uses-cert: stamp GOLD 58EB-0F9C-941A-49B3
+// uses-cert: stamp GOLD 3F07-093A-F34A-D6C2
 TEST(BluetoothQueries, EveryFailureHasTheLegacyStatusAndToken)
 {
     Rig rig;
-    rig.state.failure = api::PortFailure::NotBooted;
-    rig.store.failure = api::PortFailure::Timeout;
+    rig.fakes.state.failure = api::PortFailure::NotBooted;
+    rig.fakes.store.failure = api::PortFailure::Timeout;
     const auto status = rig.status.handle(requestOf(HttpMethod::Get));
     const auto speaker = rig.speaker.handle(requestOf(HttpMethod::Get));
 
@@ -183,13 +192,13 @@ TEST(BluetoothQueries, EveryFailureHasTheLegacyStatusAndToken)
     EXPECT_EQ(speaker.body, R"({"status":"error","reason":"at_timeout"})");
 }
 
-// uses-cert: stamp GOLD 785C-A7CF-B89D-F904
+// uses-cert: stamp GOLD BD69-284D-FD39-0932
 TEST(BluetoothQueries, ARejectionIsAtErrorAndAnalogOffIs503)
 {
     Rig rig;
-    rig.state.failure = api::PortFailure::Rejected;
+    rig.fakes.state.failure = api::PortFailure::Rejected;
     const auto rejected = rig.paired.handle(requestOf(HttpMethod::Get));
-    rig.state.failure = api::PortFailure::AnalogOff;
+    rig.fakes.state.failure = api::PortFailure::AnalogOff;
     const auto off = rig.codec.handle(requestOf(HttpMethod::Get));
 
     EXPECT_EQ(rejected.body, R"({"status":"error","reason":"at_error"})");
@@ -197,20 +206,34 @@ TEST(BluetoothQueries, ARejectionIsAtErrorAndAnalogOffIs503)
     EXPECT_EQ(off.body, R"({"status":"error","reason":"analog_off"})");
 }
 
-// uses-cert: stamp GOLD 41EA-4DBE-3FF6-CD1A
+// uses-cert: stamp GOLD 1909-A9BB-8E2B-EF91
 TEST(BluetoothQueries, ARefusedCommandReachesNoPort)
 {
     Rig rig;
-    rig.gate.answer = commands::Verdict::Denied;
+    rig.fakes.gate.answer = commands::Verdict::Denied;
 
     for (boot::IEndpoint* endpoint :
          std::to_array<boot::IEndpoint*>(
              {&rig.status, &rig.paired, &rig.codec, &rig.speaker})) {
         api_test::expectForbidden(
             endpoint->handle(requestOf(HttpMethod::Get)));
-        EXPECT_EQ(rig.gate.asked, commands::CommandId::BluetoothRead);
+        EXPECT_EQ(rig.fakes.gate.asked, commands::CommandId::BluetoothRead);
     }
-    EXPECT_EQ(rig.state.reads + rig.store.reads, 0U);
+    EXPECT_EQ(rig.fakes.state.reads + rig.fakes.store.reads, 0U);
+    EXPECT_EQ(rig.fakes.control.writes + rig.fakes.store.writes, 0U);
+}
+
+// uses-cert: stamp GOLD 056F-08FB-1892-AB50
+TEST(BluetoothQueries, NoQueryAsksTheModuleAnything)
+{
+    Rig rig;
+    for (boot::IEndpoint* endpoint :
+         std::to_array<boot::IEndpoint*>(
+             {&rig.status, &rig.paired, &rig.codec, &rig.speaker})) {
+        static_cast<void>(get(*endpoint));
+    }
+
+    EXPECT_EQ(rig.fakes.control.writes + rig.fakes.store.writes, 0U);
 }
 
 // uses-cert: stamp GOLD D682-0182-9265-001B

@@ -1330,7 +1330,10 @@ add_library(net_api
   ../components/net_api/src/bluetooth_views.cpp
   ../components/net_api/src/bluetooth_answers.cpp
   ../components/net_api/src/bluetooth_codec.cpp
-  ../components/net_api/src/bluetooth_query_endpoints.cpp)
+  ../components/net_api/src/bluetooth_query_endpoints.cpp
+  ../components/net_api/src/bluetooth_parse.cpp
+  ../components/net_api/src/bluetooth_command_endpoints.cpp
+  ../components/net_api/src/bluetooth_setting_endpoints.cpp)
 target_include_directories(net_api PUBLIC ../components/net_api/include)
 target_link_libraries(net_api PUBLIC commands core boot_core svc_stations svc_clock
   power_core dsp_core bt1058)
@@ -1540,6 +1543,12 @@ add_executable(bluetooth_query_tests net_api/bluetooth_query_tests.cpp)
 target_link_libraries(bluetooth_query_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME bluetooth_query_tests COMMAND bluetooth_query_tests)
 
+add_executable(bluetooth_command_tests
+  net_api/bluetooth_command_tests.cpp)
+target_link_libraries(bluetooth_command_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME bluetooth_command_tests COMMAND bluetooth_command_tests)
+
 add_executable(wifi_endpoint_tests net_api/wifi_endpoint_tests.cpp)
 target_link_libraries(wifi_endpoint_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME wifi_endpoint_tests COMMAND wifi_endpoint_tests)
@@ -1633,6 +1642,13 @@ target_include_directories(api_server_tests PRIVATE net_api boot_shell
 target_link_libraries(api_server_tests PRIVATE net_shell_logic
   boot_shell_fakes GTest::gtest_main)
 add_test(NAME api_server_tests COMMAND api_server_tests)
+
+add_executable(bluetooth_server_tests net_shell/bluetooth_server_tests.cpp)
+target_include_directories(bluetooth_server_tests PRIVATE net_api boot_shell
+  power_core boot_core)
+target_link_libraries(bluetooth_server_tests PRIVATE net_shell_logic
+  boot_shell_fakes GTest::gtest_main)
+add_test(NAME bluetooth_server_tests COMMAND bluetooth_server_tests)
 
 add_executable(long_route_tests net_shell/long_route_tests.cpp)
 target_include_directories(long_route_tests PRIVATE boot_shell)

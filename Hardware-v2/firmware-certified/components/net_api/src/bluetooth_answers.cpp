@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8E89-A1C3-1560-5F4A
+// uses-cert: stamp-file GOLD 97FB-F909-6367-74C2
 /// @file
 /// The answer of a Bluetooth operation that failed.
 #include "api/bluetooth_answers.hpp"
@@ -39,6 +39,25 @@ boot::HttpResponse bluetoothFailureResponse(PortFailure failure)
         return portFailureResponse(PortDomain::Audio, failure);
     }
     return {boot::HttpStatus::InternalError, errorAnswer(token)};
+}
+
+// uses-cert: stamp GOLD 48C8-5507-FFA6-5BB4
+boot::HttpResponse bluetoothBodyResponse(ApiError error)
+{
+    const std::string_view reason = error == ApiError::MissingField
+                                        ? tokens::kMissingField
+                                        : tokens::kInvalidJson;
+    return {boot::HttpStatus::BadRequest, errorAnswer(reason)};
+}
+
+// uses-cert: stamp GOLD 2FE1-F321-2EC1-1435
+boot::HttpResponse bluetoothChangeResponse(
+    const std::expected<void, PortFailure>& done, std::string_view status)
+{
+    if (!done) {
+        return bluetoothFailureResponse(done.error());
+    }
+    return okResponse(statusAnswer(status));
 }
 
 }  // namespace api
