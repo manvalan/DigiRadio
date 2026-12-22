@@ -1,11 +1,14 @@
-// uses-cert: stamp-file GOLD 176F-0F19-3B3A-56F2
+// uses-cert: stamp-file GOLD A8DB-6021-DD6B-7067
 /// @file
 /// Seam to the board filesystem: where it can live and what can be done
 /// with it. The shell over the real filesystem implements it.
 #pragma once
 
 #include <cstdint>
+#include <expected>
 
+#include "core/bounded.hpp"
+#include "core/quantity.hpp"
 #include "platform/platform_error.hpp"
 
 namespace storage {
@@ -14,14 +17,61 @@ namespace storage {
 enum class FsTarget : std::uint8_t {
     /// The external flash U3.
     ExternalFlash,
-    /// The partition of the internal flash.
-    InternalPartition,
     /// No place: nothing may be mounted or formatted.
     None,
 };
 
+/// Room of a mounted volume; what is used never exceeds the total.
+// uses-cert: stamp GOLD CAC7-7D4C-5B00-858B
+class FsUsage {
+public:
+    /// The figures, or AboveMax when used is larger than total.
+    // uses-cert: stamp GOLD 550A-2397-E9BA-C2AF
+    [[nodiscard]] static std::expected<FsUsage, core::RangeError> make(
+        core::Size<core::bytes> total,
+        core::Size<core::bytes> used) noexcept
+    {
+        if (used > total) {
+            return std::unexpected{core::RangeError::AboveMax};
+        }
+        return FsUsage{total, used};
+    }
+
+    /// Bytes the volume can hold.
+    // uses-cert: stamp GOLD 2AA3-98E9-EEDB-E1CE
+    [[nodiscard]] core::Size<core::bytes> total() const noexcept
+    {
+        return total_;
+    }
+
+    /// Bytes taken.
+    // uses-cert: stamp GOLD 6D76-0B4D-2F0F-F773
+    [[nodiscard]] core::Size<core::bytes> used() const noexcept
+    {
+        return used_;
+    }
+
+    /// Bytes still free.
+    // uses-cert: stamp GOLD 421C-C05C-EE20-7499
+    [[nodiscard]] core::Size<core::bytes> free() const noexcept
+    {
+        return total_ - used_;
+    }
+
+private:
+    // uses-cert: stamp GOLD 55EF-F4FA-380E-E68B
+    FsUsage(core::Size<core::bytes> total,
+            core::Size<core::bytes> used) noexcept
+        : total_{total}, used_{used}
+    {
+    }
+
+    core::Size<core::bytes> total_;
+    core::Size<core::bytes> used_;
+};
+
 /// Filesystem volume on one of the targets.
-// uses-cert: stamp GOLD 2F40-AB98-07EC-8490
+// uses-cert: stamp GOLD CAD4-77B4-F66C-4E3E
 class IFsVolume {
 public:
     /// Implementations are released through this interface.
@@ -37,6 +87,10 @@ public:
     /// unmounted, also when it was mounted or when it fails.
     [[nodiscard]] virtual platform::PlatformStatus format(
         FsTarget target) = 0;
+
+    /// Room of the mounted volume; fails while nothing is mounted.
+    [[nodiscard]] virtual platform::PlatformResult<FsUsage> usage()
+        const = 0;
 };
 
 }  // namespace storage

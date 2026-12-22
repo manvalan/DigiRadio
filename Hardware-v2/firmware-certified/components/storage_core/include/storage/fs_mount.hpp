@@ -1,15 +1,17 @@
-// uses-cert: stamp-file GOLD CB24-22D4-EF00-E6B4
+// uses-cert: stamp-file GOLD 5BCE-8D17-779C-28A7
 /// @file
 /// Decides where the board filesystem lives from the identity of U3, and
 /// mounts it there. Nothing formats without a person's command.
 #pragma once
 
 #include <cstdint>
+#include <optional>
 
 #include "platform/explicit_command.hpp"
 #include "platform/platform_error.hpp"
 #include "storage/fs_volume.hpp"
 #include "storage/jedec_id.hpp"
+#include "storage/u3_probe.hpp"
 
 namespace storage {
 
@@ -24,6 +26,12 @@ enum class FsReason : std::uint8_t {
     /// U3 holds a known part that must not be used, as when U3 and U7 are
     /// swapped.
     WrongPart,
+    /// Nothing answers where U3 should be, so there is no volume.
+    Absent,
+    /// The bus failed while U3 was read.
+    ReadFailed,
+    /// U3 stayed busy.
+    Busy,
     /// The target did not mount.
     MountFailed,
     /// The commanded format failed.
@@ -40,7 +48,7 @@ struct FsDecision {
 };
 
 /// Result of the filesystem diagnostic.
-// uses-cert: stamp GOLD C49B-9D6C-C692-ABE7
+// uses-cert: stamp GOLD F817-55AB-8E48-4828
 struct FsDiag {
     /// Pass only when the target is mounted.
     Verdict verdict;
@@ -48,30 +56,33 @@ struct FsDiag {
     FsReason reason;
     /// The decided target, mounted only on Pass.
     FsTarget target;
-    /// The ID read from U3; zero before the first mountFor.
-    JedecId readId;
+    /// The ID read from U3; nothing before a read that answered.
+    std::optional<JedecId> readId;
 };
 
 /// Target for the part found where U3 should be.
 [[nodiscard]] FsDecision decideFsTarget(FlashPart u3) noexcept;
 
 /// Mounts the board filesystem on the target that U3 calls for.
-// uses-cert: stamp GOLD 00E7-D100-FFB9-421D
+// uses-cert: stamp GOLD B4E4-44F2-0D1A-88DD
 class FsMount {
 public:
     /// Works on the given volume, which must outlive this object.
     // uses-cert: stamp GOLD 31C6-2BD1-01A3-6A10
     explicit FsMount(IFsVolume& volume) noexcept : volume_{volume} {}
 
-    /// Decides the target from the ID read from U3 and mounts it. With no
-    /// target it calls nothing and fails with BadArgument; a failed mount
-    /// returns the error of the volume and is not followed by a format.
-    [[nodiscard]] platform::PlatformStatus mountFor(const JedecId& u3Read);
+    /// Decides the target from the probe of U3 and mounts it. With no
+    /// target it calls no volume and fails: Driver for a failed read, Busy
+    /// for a busy part, BadArgument otherwise. A failed mount returns the
+    /// error of the volume and is not followed by a format. While a volume
+    /// is mounted it fails with Busy and changes nothing.
+    [[nodiscard]] platform::PlatformStatus mountFor(const U3Probe& probe);
 
     /// Formats the decided target, then mounts it. It erases the files, so
     /// it asks for a person's command: a stored preference or an alarm is
-    /// Denied. With no target, also before mountFor, it calls nothing and
-    /// fails with BadArgument.
+    /// Denied. It acts only while the volume of a known part is missing,
+    /// after a failed mount or format; otherwise, also before mountFor, it
+    /// calls nothing and fails with BadArgument.
     [[nodiscard]] platform::PlatformStatus formatOnCommand(
         const platform::ExplicitCommand& command);
 
@@ -79,11 +90,17 @@ public:
     [[nodiscard]] FsDiag diag() const noexcept;
 
 private:
+    /// Whether the target is mounted.
+    [[nodiscard]] bool mounted() const noexcept;
+
+    /// Whether there is a target whose volume did not come up.
+    [[nodiscard]] bool volumeMissing() const noexcept;
+
     [[nodiscard]] platform::PlatformStatus mountDecided();
 
     IFsVolume& volume_;
     FsDecision state_{FsTarget::None, FsReason::NotRun};
-    JedecId readId_{};
+    std::optional<JedecId> readId_;
 };
 
 }  // namespace storage

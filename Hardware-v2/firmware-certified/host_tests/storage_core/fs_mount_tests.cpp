@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A45E-142E-09BE-E6B7
+// uses-cert: stamp-file GOLD E206-1956-1296-A87A
 /// @file
 /// Host tests of the choice of the filesystem target and of its mount.
 
@@ -20,6 +20,7 @@ using storage::FlashPart;
 using storage::FsMount;
 using storage::FsReason;
 using storage::FsTarget;
+using storage::U3Probe;
 using storage::Verdict;
 using storage_test::FakeFsVolume;
 using storage_test::FsCall;
@@ -42,13 +43,11 @@ struct Rig {
     FsMount fs{volume};
 };
 
-/// Expects the decision for a part.
-// uses-cert: stamp GOLD 9E7B-758C-6B7F-5AEB
-void expectDecision(FlashPart part, FsTarget target, FsReason reason)
+/// A probe that read the answer.
+// uses-cert: stamp GOLD A3A1-3677-7A50-D615
+U3Probe readOf(const Answer& answer)
 {
-    const storage::FsDecision got = storage::decideFsTarget(part);
-    EXPECT_EQ(got.target, target);
-    EXPECT_EQ(got.reason, reason);
+    return U3Probe::read(storage::parseJedecId(answer));
 }
 
 /// Expects the diagnostic of the policy.
@@ -63,154 +62,180 @@ void expectDiag(const FsMount& fs, FsReason reason, FsTarget target)
     EXPECT_EQ(got.target, target);
 }
 
-/// Expects that the answer of U3 mounts the target and passes.
-// uses-cert: stamp GOLD 7ABB-B02D-D7BD-47E7
-void expectMounts(const Answer& answer, FsTarget target)
+/// Expects that the probe touches no volume and fails.
+// uses-cert: stamp GOLD 29FC-077C-9B16-533B
+void expectRefused(const U3Probe& probe, FsReason reason,
+                   PlatformError error)
 {
     Rig rig;
-    EXPECT_TRUE(rig.fs.mountFor(storage::parseJedecId(answer)));
-    EXPECT_EQ(rig.volume.calls, (Calls{{FsOp::Mount, target}}));
-    expectDiag(rig.fs, FsReason::None, target);
-}
-
-/// Expects that the answer of U3 touches no volume and fails.
-// uses-cert: stamp GOLD AC32-318F-34FF-F639
-void expectRefused(const Answer& answer, FsReason reason)
-{
-    Rig rig;
-    const storage::JedecId id = storage::parseJedecId(answer);
-    EXPECT_EQ(rig.fs.mountFor(id).error(), PlatformError::BadArgument);
+    EXPECT_EQ(rig.fs.mountFor(probe).error(), error);
     EXPECT_TRUE(rig.volume.calls.empty());
     expectDiag(rig.fs, reason, FsTarget::None);
-    EXPECT_EQ(rig.fs.diag().readId, id);
+    EXPECT_EQ(rig.fs.diag().readId, probe.id());
 }
 
-// uses-cert: stamp GOLD 24E6-A077-B4C2-FD8F
-TEST(FsDecision, PutsTheBomPartsOnExternalFlash)
+/// A rig whose U3 is the BOM part with a volume that does not mount.
+// uses-cert: stamp GOLD 199B-1C4A-8FCA-B95C
+void leaveMissing(Rig& rig)
 {
-    expectDecision(
-        FlashPart::Gd25q128, FsTarget::ExternalFlash, FsReason::None);
-    expectDecision(
-        FlashPart::W25q128jv, FsTarget::ExternalFlash, FsReason::None);
+    rig.volume.mountResult = std::unexpected{PlatformError::Driver};
+    EXPECT_FALSE(rig.fs.mountFor(readOf(storage_test::kGd25q128Answer)));
+    rig.volume.calls.clear();
+    rig.volume.mountResult = {};
 }
 
-// uses-cert: stamp GOLD 327D-502D-1391-5BB8
-TEST(FsDecision, PutsAnAbsentPartOnTheInternalPartition)
+// uses-cert: stamp GOLD A84E-D6E5-CF20-F274
+TEST(FsDecision, OnlyTheBomPartsGetATarget)
 {
-    expectDecision(
-        FlashPart::Absent, FsTarget::InternalPartition, FsReason::None);
+    for (const FlashPart part : {FlashPart::Gd25q128, FlashPart::W25q128jv}) {
+        const auto got = storage::decideFsTarget(part);
+        EXPECT_EQ(got.target, FsTarget::ExternalFlash);
+        EXPECT_EQ(got.reason, FsReason::None);
+    }
 }
 
-// uses-cert: stamp GOLD 00F2-1E93-B710-39FE
-TEST(FsDecision, GivesNoTargetToAWrongOrUnknownPart)
+// uses-cert: stamp GOLD B24E-8DB7-F616-FF45
+TEST(FsDecision, NamesWhyThereIsNoTarget)
 {
-    expectDecision(FlashPart::W25q16jw, FsTarget::None, FsReason::WrongPart);
-    expectDecision(FlashPart::Unknown, FsTarget::None, FsReason::UnknownPart);
+    using Row = std::pair<FlashPart, FsReason>;
+    for (const Row& row : {Row{FlashPart::Absent, FsReason::Absent},
+                           Row{FlashPart::W25q16jw, FsReason::WrongPart},
+                           Row{FlashPart::Unknown, FsReason::UnknownPart}}) {
+        const auto got = storage::decideFsTarget(row.first);
+        EXPECT_EQ(got.target, FsTarget::None);
+        EXPECT_EQ(got.reason, row.second);
+    }
 }
 
-// uses-cert: stamp GOLD EBDA-4A5F-B51C-4B70
+// uses-cert: stamp GOLD AF91-0A3E-CAC6-B036
 TEST(FsMount, MountsTheBomPartsOnExternalFlash)
 {
-    expectMounts(storage_test::kGd25q128Answer, FsTarget::ExternalFlash);
-    expectMounts(storage_test::kW25q128jvAnswer, FsTarget::ExternalFlash);
+    for (const Answer& answer : {storage_test::kGd25q128Answer,
+                                 storage_test::kW25q128jvAnswer}) {
+        Rig rig;
+        EXPECT_TRUE(rig.fs.mountFor(readOf(answer)));
+        EXPECT_EQ(rig.volume.calls,
+                  (Calls{{FsOp::Mount, FsTarget::ExternalFlash}}));
+        expectDiag(rig.fs, FsReason::None, FsTarget::ExternalFlash);
+    }
 }
 
-// uses-cert: stamp GOLD E213-B8BA-BBBB-E1E1
-TEST(FsMount, MountsTheInternalPartitionWhenU3IsAbsent)
+// uses-cert: stamp GOLD 4346-F92B-2847-B747
+TEST(FsMount, MountsNothingWithoutAKnownPart)
 {
-    expectMounts(storage_test::kHighAnswer, FsTarget::InternalPartition);
-    expectMounts(storage_test::kLowAnswer, FsTarget::InternalPartition);
+    expectRefused(readOf(storage_test::kHighAnswer), FsReason::Absent,
+                  PlatformError::BadArgument);
+    expectRefused(readOf(storage_test::kW25q16jwAnswer),
+                  FsReason::WrongPart, PlatformError::BadArgument);
+    expectRefused(readOf(storage_test::kStrangerAnswer),
+                  FsReason::UnknownPart, PlatformError::BadArgument);
 }
 
-// uses-cert: stamp GOLD A3F0-A855-798C-1870
-TEST(FsMount, MountsNothingForAWrongOrUnknownPart)
+// A failed SPI exchange must never look like an absent part.
+// uses-cert: stamp GOLD B983-DBA8-1CD7-95A7
+TEST(FsMount, MountsNothingWhenU3WasNotRead)
 {
-    expectRefused(storage_test::kW25q16jwAnswer, FsReason::WrongPart);
-    expectRefused(storage_test::kStrangerAnswer, FsReason::UnknownPart);
+    expectRefused(U3Probe::failed(), FsReason::ReadFailed,
+                  PlatformError::Driver);
 }
 
-// uses-cert: stamp GOLD 34C4-C6C0-80EE-2E63
+// uses-cert: stamp GOLD 0294-DDB4-BAE6-6E3E
+TEST(FsMount, MountsNothingWhileU3IsBusy)
+{
+    const auto id =
+        storage::parseJedecId(storage_test::kGd25q128Answer);
+    expectRefused(U3Probe::busy(id), FsReason::Busy, PlatformError::Busy);
+}
+
+// uses-cert: stamp GOLD 6CAB-1E14-6242-2C6C
+TEST(FsMount, HasNoIdBeforeTheFirstProbe)
+{
+    const Rig rig;
+    expectDiag(rig.fs, FsReason::NotRun, FsTarget::None);
+    EXPECT_FALSE(rig.fs.diag().readId.has_value());
+}
+
+// uses-cert: stamp GOLD 8129-3975-ED20-A191
+TEST(FsMount, RefusesASecondMountOfAMountedVolume)
+{
+    Rig rig;
+    EXPECT_TRUE(rig.fs.mountFor(readOf(storage_test::kGd25q128Answer)));
+    rig.volume.calls.clear();
+    EXPECT_EQ(rig.fs.mountFor(U3Probe::failed()).error(),
+              PlatformError::Busy);
+    EXPECT_TRUE(rig.volume.calls.empty());
+    expectDiag(rig.fs, FsReason::None, FsTarget::ExternalFlash);
+}
+
+// uses-cert: stamp GOLD DC84-EDD5-5D9C-20CB
 TEST(FsMount, NeverFormatsAfterAFailedMount)
 {
     Rig rig;
     rig.volume.mountResult = std::unexpected{PlatformError::Driver};
-    const auto id = storage::parseJedecId(storage_test::kGd25q128Answer);
-    EXPECT_EQ(rig.fs.mountFor(id).error(), PlatformError::Driver);
+    EXPECT_EQ(
+        rig.fs.mountFor(readOf(storage_test::kGd25q128Answer)).error(),
+        PlatformError::Driver);
     EXPECT_EQ(rig.volume.calls,
               (Calls{{FsOp::Mount, FsTarget::ExternalFlash}}));
     expectDiag(rig.fs, FsReason::MountFailed, FsTarget::ExternalFlash);
 }
 
-// uses-cert: stamp GOLD 700C-2EE8-A62D-5A0C
-TEST(FsMount, FailsBeforeItRuns)
-{
-    const Rig rig;
-    expectDiag(rig.fs, FsReason::NotRun, FsTarget::None);
-}
-
-// uses-cert: stamp GOLD C0AA-0739-652F-CD8D
-TEST(FsFormat, FormatsThenMountsOnCommand)
+// uses-cert: stamp GOLD 6B49-A114-C2A1-54F2
+TEST(FsFormat, FormatsThenMountsAMissingVolumeOnCommand)
 {
     Rig rig;
-    rig.volume.mountResult = std::unexpected{PlatformError::Driver};
-    const auto id = storage::parseJedecId(storage_test::kHighAnswer);
-    EXPECT_FALSE(rig.fs.mountFor(id));
-    rig.volume.calls.clear();
-    rig.volume.mountResult = {};
+    leaveMissing(rig);
     EXPECT_TRUE(rig.fs.formatOnCommand(kCommand));
     EXPECT_EQ(rig.volume.calls,
-              (Calls{{FsOp::Format, FsTarget::InternalPartition},
-                     {FsOp::Mount, FsTarget::InternalPartition}}));
-    expectDiag(rig.fs, FsReason::None, FsTarget::InternalPartition);
+              (Calls{{FsOp::Format, FsTarget::ExternalFlash},
+                     {FsOp::Mount, FsTarget::ExternalFlash}}));
+    expectDiag(rig.fs, FsReason::None, FsTarget::ExternalFlash);
 }
 
-// uses-cert: stamp GOLD 9442-7C11-3B3C-D602
-TEST(FsFormat, FailsWithoutAMountWhenTheFormatFails)
+// uses-cert: stamp GOLD 4EEA-CB15-9273-7A89
+TEST(FsFormat, IsRefusedWhileTheVolumeIsThere)
 {
     Rig rig;
-    const auto id = storage::parseJedecId(storage_test::kGd25q128Answer);
-    EXPECT_TRUE(rig.fs.mountFor(id));
+    EXPECT_TRUE(rig.fs.mountFor(readOf(storage_test::kGd25q128Answer)));
     rig.volume.calls.clear();
+    EXPECT_EQ(rig.fs.formatOnCommand(kCommand).error(),
+              PlatformError::BadArgument);
+    EXPECT_TRUE(rig.volume.calls.empty());
+}
+
+// uses-cert: stamp GOLD 9750-A9AE-C009-7D11
+TEST(FsFormat, CanBeRepeatedAfterAFailedFormat)
+{
+    Rig rig;
+    leaveMissing(rig);
     rig.volume.formatResult = std::unexpected{PlatformError::Timeout};
     EXPECT_EQ(rig.fs.formatOnCommand(kCommand).error(),
               PlatformError::Timeout);
-    EXPECT_EQ(rig.volume.calls,
-              (Calls{{FsOp::Format, FsTarget::ExternalFlash}}));
     expectDiag(rig.fs, FsReason::FormatFailed, FsTarget::ExternalFlash);
+    rig.volume.formatResult = {};
+    EXPECT_TRUE(rig.fs.formatOnCommand(kCommand));
 }
 
-// uses-cert: stamp GOLD 62C6-60BA-69F8-8258
-TEST(FsFormat, IsRefusedBeforeMountFor)
-{
-    Rig rig;
-    EXPECT_EQ(rig.fs.formatOnCommand(kCommand).error(),
-              PlatformError::BadArgument);
-    EXPECT_TRUE(rig.volume.calls.empty());
-    expectDiag(rig.fs, FsReason::NotRun, FsTarget::None);
-}
-
-// uses-cert: stamp GOLD 29D3-4163-59E2-1FEF
+// uses-cert: stamp GOLD 708A-3AEA-BF32-9C58
 TEST(FsFormat, IsRefusedWithoutATarget)
 {
     Rig rig;
-    const auto id = storage::parseJedecId(storage_test::kW25q16jwAnswer);
-    EXPECT_FALSE(rig.fs.mountFor(id));
-    EXPECT_EQ(rig.fs.formatOnCommand(kCommand).error(),
-              PlatformError::BadArgument);
+    for (const U3Probe& probe : {U3Probe::failed(),
+                                 readOf(storage_test::kStrangerAnswer),
+                                 readOf(storage_test::kLowAnswer)}) {
+        EXPECT_FALSE(rig.fs.mountFor(probe));
+        EXPECT_EQ(rig.fs.formatOnCommand(kCommand).error(),
+                  PlatformError::BadArgument);
+    }
     EXPECT_TRUE(rig.volume.calls.empty());
-    expectDiag(rig.fs, FsReason::WrongPart, FsTarget::None);
 }
 
-}  // namespace
-
 // A stored preference or an alarm may never erase the files.
-// uses-cert: stamp GOLD 2579-4362-1872-F72D
+// uses-cert: stamp GOLD BAB0-0FBA-D561-1EAD
 TEST(FsFormat, IsDeniedToAPresetOrAnAlarm)
 {
     Rig rig;
-    EXPECT_TRUE(rig.fs.mountFor(
-        storage::parseJedecId(storage_test::kHighAnswer)));
-    rig.volume.calls.clear();
+    leaveMissing(rig);
     for (const auto source : {platform::CommandSource::UserPreset,
                               platform::CommandSource::Alarm}) {
         const auto token = platform::CommandAuthority::fromCommand(
@@ -220,3 +245,13 @@ TEST(FsFormat, IsDeniedToAPresetOrAnAlarm)
     }
     EXPECT_TRUE(rig.volume.calls.empty());
 }
+
+// uses-cert: stamp GOLD D1FC-1EB0-A737-E799
+TEST(FsUsageValue, NeverUsesMoreThanItHolds)
+{
+    using Bytes = core::Size<core::bytes>;
+    EXPECT_TRUE(storage::FsUsage::make(Bytes{2}, Bytes{2}));
+    EXPECT_FALSE(storage::FsUsage::make(Bytes{1}, Bytes{2}));
+}
+
+}  // namespace
