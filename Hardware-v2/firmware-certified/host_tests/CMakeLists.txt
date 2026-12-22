@@ -1177,6 +1177,18 @@ target_link_libraries(station_list_tests PRIVATE svc_stations
 add_test(NAME station_list_tests COMMAND station_list_tests)
 
 # Playback memory (10.5-10.6).
+# The volume as the stored formats spell it, shared with the alarms.
+add_library(svc_stored_volume
+  ../components/services/src/stored_volume.cpp)
+target_include_directories(svc_stored_volume PUBLIC
+  ../components/services/include)
+target_link_libraries(svc_stored_volume PUBLIC core)
+
+add_executable(stored_volume_tests services/stored_volume_tests.cpp)
+target_link_libraries(stored_volume_tests PRIVATE svc_stored_volume
+  GTest::gtest_main)
+add_test(NAME stored_volume_tests COMMAND stored_volume_tests)
+
 add_library(svc_playback
   ../components/services/src/playback_state.cpp
   ../components/services/src/playback_codec.cpp
@@ -1184,7 +1196,7 @@ add_library(svc_playback
   ../components/services/src/last_station_memory.cpp
   ../components/services/src/playback_resume.cpp)
 target_include_directories(svc_playback PUBLIC ../components/services/include)
-target_link_libraries(svc_playback PUBLIC svc_stations)
+target_link_libraries(svc_playback PUBLIC svc_stations svc_stored_volume)
 
 add_executable(playback_state_tests services/playback_state_tests.cpp)
 target_link_libraries(playback_state_tests PRIVATE svc_playback
@@ -1415,7 +1427,7 @@ add_library(svc_alarms
   ../components/services/src/alarm_schedule_codec.cpp
   ../components/services/src/alarm_ramp.cpp)
 target_include_directories(svc_alarms PUBLIC ../components/services/include)
-target_link_libraries(svc_alarms PUBLIC svc_stations)
+target_link_libraries(svc_alarms PUBLIC svc_stations svc_stored_volume)
 
 add_executable(alarm_tests services/alarm_tests.cpp)
 target_link_libraries(alarm_tests PRIVATE svc_alarms GTest::gtest_main)

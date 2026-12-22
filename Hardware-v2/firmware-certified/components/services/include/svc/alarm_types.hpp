@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 60EF-4C9B-4246-EAF1
+// uses-cert: stamp-file GOLD F5C7-0100-D537-CCFF
 /// @file
 /// The values of an alarm, each valid by construction.
 #pragma once
@@ -92,9 +92,9 @@ struct AlarmTime {
 };
 
 /// How an alarm sounds once it has turned the radio on.
-// uses-cert: stamp GOLD EDA7-DCA9-7A98-B54C
+// uses-cert: stamp GOLD 7B19-CFCE-A53F-C646
 struct AlarmSound {
-    /// Volume reached by the fade-in; whole dB, at most 0 dB.
+    /// Volume reached by the fade-in: any volume of the radio.
     core::VolumeLevel volume{kDefaultVolume};
     /// Time until standby.
     AlarmDuration duration{AlarmDuration::fixed(core::Delay<svc::minute>{0})};
@@ -103,7 +103,7 @@ struct AlarmSound {
 
     /// The sound, or the first value outside its range.
     [[nodiscard]] static std::expected<AlarmSound, AlarmError> make(
-        core::Level<core::dB> volume, core::Delay<svc::minute> duration,
+        core::Level<core::ddB> volume, core::Delay<svc::minute> duration,
         core::Delay<core::s> fadeIn) noexcept;
 };
 

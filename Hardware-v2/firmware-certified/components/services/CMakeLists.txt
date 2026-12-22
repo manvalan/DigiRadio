@@ -13,7 +13,8 @@ list(APPEND srcs "src/playback_state.cpp"
      "src/playback_codec.cpp"
      "src/playback_memory.cpp"
      "src/last_station_memory.cpp"
-     "src/playback_resume.cpp")
+     "src/playback_resume.cpp"
+     "src/stored_volume.cpp")
 
 # Source selection (10.7).
 list(APPEND srcs "src/source_selector.cpp"

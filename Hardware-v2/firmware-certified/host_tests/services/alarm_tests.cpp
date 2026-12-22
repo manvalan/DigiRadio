@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DAAC-D94D-3E39-512C
+// uses-cert: stamp-file GOLD B6B6-FAD8-6709-2AB1
 /// @file
 /// Tests of one alarm and of its limits.
 #include <gtest/gtest.h>
@@ -107,8 +107,8 @@ TEST(Alarm, RefusesAStationThatCannotBeTuned)
 }
 
 /// A spec with that sound and every other value accepted.
-// uses-cert: stamp GOLD 46F7-433E-789A-579D
-AlarmSpec sounding(core::Level<core::dB> volume,
+// uses-cert: stamp GOLD E44B-5102-6531-0675
+AlarmSpec sounding(core::Level<core::ddB> volume,
                    core::Delay<svc::minute> duration,
                    core::Delay<core::s> fadeIn)
 {
@@ -118,8 +118,8 @@ AlarmSpec sounding(core::Level<core::dB> volume,
 }
 
 /// Why the sound is refused, or nothing when it is accepted.
-// uses-cert: stamp GOLD D431-E971-A8D3-BF6B
-std::optional<AlarmError> soundRefusal(core::Level<core::dB> volume,
+// uses-cert: stamp GOLD 4242-3C8A-BC4E-255E
+std::optional<AlarmError> soundRefusal(core::Level<core::ddB> volume,
                                        core::Delay<svc::minute> duration,
                                        core::Delay<core::s> fadeIn)
 {
@@ -127,66 +127,61 @@ std::optional<AlarmError> soundRefusal(core::Level<core::dB> volume,
     return sound ? std::nullopt : std::optional(sound.error());
 }
 
-/// A spec with that volume, built without the factory of the sound.
-// uses-cert: stamp GOLD 44C0-4601-16F2-F6D8
-AlarmSpec atLevel(core::Level<core::ddB> level)
-{
-    AlarmSpec spec = turnOn(svc::TuneTarget{kFmKhz});
-    spec.sound.volume = *core::VolumeLevel::make(level);
-    return spec;
-}
-
-// uses-cert: stamp GOLD 074E-387A-4A3A-94D2
+// uses-cert: stamp GOLD 9CF4-E585-8253-A083
 TEST(Alarm, AcceptsTheEdgesOfTheSound)
 {
-    EXPECT_FALSE(refusal(sounding(kLowestVolumeDb, kNoDuration, kNoFade)));
-    EXPECT_FALSE(refusal(sounding(kLoudestVolumeDb, kLongestMinutes,
+    EXPECT_FALSE(refusal(sounding(kLowestVolume, kNoDuration, kNoFade)));
+    EXPECT_FALSE(refusal(sounding(kLoudestVolume, kLongestMinutes,
                                   kLongestFadeSeconds)));
 }
 
-// uses-cert: stamp GOLD 5F26-A99E-15ED-17F6
+// uses-cert: stamp GOLD EA07-0BC3-5CCC-AF02
 TEST(Alarm, RefusesAVolumeOutOfRange)
 {
-    EXPECT_EQ(soundRefusal(kVolumeBelowRangeDb, kNoDuration, kNoFade),
+    EXPECT_EQ(soundRefusal(kVolumeBelowRange, kNoDuration, kNoFade),
               AlarmError::BadVolume);
-    EXPECT_EQ(soundRefusal(kAboveZeroVolumeDb, kNoDuration, kNoFade),
+    EXPECT_EQ(soundRefusal(kVolumeAboveRange, kNoDuration, kNoFade),
               AlarmError::BadVolume);
 }
 
-// uses-cert: stamp GOLD 5E4F-4FA5-0233-DED8
-TEST(Alarm, RefusesAVolumeTheRadioCannotPlay)
+// uses-cert: stamp GOLD 035A-1C22-4301-9ECF
+TEST(Alarm, AcceptsEveryVolumeOfTheRadio)
 {
-    EXPECT_EQ(refusal(atLevel(kAboveZeroVolume)), AlarmError::BadVolume);
-    EXPECT_EQ(refusal(atLevel(kFractionalVolume)), AlarmError::BadVolume);
+    for (const auto volume : {kTenthsVolume, kLoudestVolume}) {
+        const auto alarm =
+            Alarm::create(sounding(volume, kNoDuration, kNoFade));
+        ASSERT_TRUE(alarm);
+        EXPECT_EQ(alarm->spec().sound.volume.value(), volume);
+    }
 }
 
-// uses-cert: stamp GOLD FE5B-C321-207C-A650
+// uses-cert: stamp GOLD 415E-9BEA-1D75-FA31
 TEST(Alarm, RefusesADurationOutOfRange)
 {
-    EXPECT_EQ(soundRefusal(kLoudestVolumeDb, kNegativeDuration, kNoFade),
+    EXPECT_EQ(soundRefusal(kLoudestVolume, kNegativeDuration, kNoFade),
               AlarmError::BadDuration);
-    EXPECT_EQ(soundRefusal(kLoudestVolumeDb, kMinutesAboveRange, kNoFade),
+    EXPECT_EQ(soundRefusal(kLoudestVolume, kMinutesAboveRange, kNoFade),
               AlarmError::BadDuration);
 }
 
-// uses-cert: stamp GOLD 25CE-126C-0925-FBFE
+// uses-cert: stamp GOLD 1E8D-7ADA-D262-6D81
 TEST(Alarm, RefusesAFadeInOutOfRange)
 {
-    EXPECT_EQ(soundRefusal(kLoudestVolumeDb, kNoDuration, kNegativeFade),
+    EXPECT_EQ(soundRefusal(kLoudestVolume, kNoDuration, kNegativeFade),
               AlarmError::BadFadeIn);
     EXPECT_EQ(
-        soundRefusal(kLoudestVolumeDb, kNoDuration, kFadeAboveRangeSeconds),
+        soundRefusal(kLoudestVolume, kNoDuration, kFadeAboveRangeSeconds),
         AlarmError::BadFadeIn);
 }
 
-// uses-cert: stamp GOLD 3E40-AAD0-9831-291A
+// uses-cert: stamp GOLD 71AE-B5EC-75A8-5893
 TEST(Alarm, KeepsTheCheckedValues)
 {
     const auto alarm =
-        Alarm::create(sounding(kLowestVolumeDb, kOneMinute, kTwoSeconds));
+        Alarm::create(sounding(kLowestVolume, kOneMinute, kTwoSeconds));
     ASSERT_TRUE(alarm);
     EXPECT_EQ(alarm->spec().sound.volume.value(),
-              core::convertTo<core::ddB>(kLowestVolumeDb));
+              kLowestVolume);
     EXPECT_EQ(alarm->spec().sound.duration.value(), kOneMinute);
     EXPECT_EQ(alarm->spec().sound.fadeIn.value(), kTwoSeconds);
 }
