@@ -1,8 +1,8 @@
-// uses-cert: stamp-file GOLD 25E0-72B5-8B3B-E69A
+// uses-cert: stamp-file GOLD EBD4-57E3-377D-4E89
 /// @file
 /// Host tests of the heartbeat monitor that watches the boot tasks.
 
-#include <cstddef>
+#include <array>
 #include <atomic>
 #include <cstddef>
 #include <cstdint>
@@ -133,6 +133,51 @@ TEST_F(HeartbeatMonitorTest, RegistersUpToTheLimitThenRefuses)
         monitor_.registerTask(taskAt(boot::kMaxSupervisedTasks), at(Delay{0}));
     ASSERT_FALSE(refused.has_value());
     EXPECT_EQ(refused.error(), boot::MonitorError::TableFull);
+}
+
+/// The table holds ten tasks: an eleventh one is refused.
+// uses-cert: stamp GOLD A708-D61C-3F75-4771
+TEST_F(HeartbeatMonitorTest, TenTasksRegisterAndTheEleventhIsRefused)
+{
+    for (std::size_t position = 0;
+         position < boot_test::kExpectedSupervisedTasks; ++position) {
+        ASSERT_TRUE(monitor_.registerTask(taskAt(position), at(Delay{0}))
+                        .has_value());
+    }
+    const auto refused = monitor_.registerTask(
+        taskAt(boot_test::kExpectedSupervisedTasks), at(Delay{0}));
+    ASSERT_FALSE(refused.has_value());
+    EXPECT_EQ(refused.error(), boot::MonitorError::TableFull);
+}
+
+/// Every named place is inside the table, and all of them register together.
+// uses-cert: stamp GOLD 82E6-A91F-39A0-D90B
+TEST_F(HeartbeatMonitorTest, EveryNamedTaskHasAPlaceInTheTable)
+{
+    using boot::TaskId;
+    constexpr auto kTasks = std::to_array<TaskId>(
+        {TaskId::Confirm, TaskId::Wifi, TaskId::Ble,
+         TaskId::Radio, TaskId::Dsp, TaskId::Bt,
+         TaskId::Output, TaskId::Services});
+    static_assert(kTasks.size() == boot_test::kExpectedTaskPlaces.size());
+    for (const TaskId task : kTasks) {
+        EXPECT_LT(static_cast<std::size_t>(task), boot::kMaxSupervisedTasks);
+        EXPECT_TRUE(monitor_.registerTask(task, at(Delay{0})).has_value());
+    }
+}
+
+/// Each name keeps the place decided for it.
+// uses-cert: stamp GOLD 1244-38FD-6243-9155
+TEST_F(HeartbeatMonitorTest, NamedTasksHaveTheDecidedPlaces)
+{
+    using boot::TaskId;
+    constexpr auto kTasks = std::to_array<TaskId>(
+        {TaskId::Confirm, TaskId::Wifi, TaskId::Ble, TaskId::Radio,
+         TaskId::Dsp, TaskId::Bt, TaskId::Output, TaskId::Services});
+    for (std::size_t index = 0; index < kTasks.size(); ++index) {
+        EXPECT_EQ(static_cast<std::size_t>(kTasks[index]),
+                  boot_test::kExpectedTaskPlaces.at(index));
+    }
 }
 
 /// Publishes one beat per round: the beat is recorded first, then the round

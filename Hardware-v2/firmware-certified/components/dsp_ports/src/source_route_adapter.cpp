@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1DE9-FECE-74F1-F594
+// uses-cert: stamp-file GOLD 9C27-2DD3-3280-8D34
 /// @file
 /// Routes a source of the services to the DSP selector.
 
@@ -11,7 +11,7 @@ namespace dsp_ports {
 namespace {
 
 /// Selector input that carries the source; the tuner is the radio input.
-// uses-cert: stamp GOLD B9CF-CFBD-81FE-6C61
+// uses-cert: stamp GOLD 3696-DDA9-F868-0017
 dsp::SourceIndex inputOf(svc::AudioSource source)
 {
     switch (source) {
@@ -19,6 +19,8 @@ dsp::SourceIndex inputOf(svc::AudioSource source)
         return dsp::SourceIndex::Bluetooth;
     case svc::AudioSource::Esp32:
         return dsp::SourceIndex::Esp32;
+    case svc::AudioSource::Beep:
+        return dsp::SourceIndex::Beep;
     case svc::AudioSource::Fm:
     case svc::AudioSource::Dab:
         break;
