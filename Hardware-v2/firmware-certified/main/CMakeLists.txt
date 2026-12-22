@@ -3,4 +3,4 @@ idf_component_register(
         "app_main.cpp"
         "wiring.cpp"
     INCLUDE_DIRS "."
-    REQUIRES core boot_core boot_shell ble_maint ble_shell commands)
+    REQUIRES core boot_core boot_shell ble_maint ble_shell commands diag_api)

@@ -2397,7 +2397,8 @@ target_link_libraries(diag_core PUBLIC platform_core boot_core power_core)
 
 add_library(diag_api
   ../components/diag_api/src/peripheral_checks.cpp
-  ../components/diag_api/src/boot_checks.cpp)
+  ../components/diag_api/src/boot_checks.cpp
+  ../components/diag_api/src/board_trial_progress.cpp)
 target_include_directories(diag_api PUBLIC ../components/diag_api/include)
 target_link_libraries(diag_api PUBLIC diag_core net_api)
 
@@ -2421,6 +2422,13 @@ add_executable(peripheral_checks_tests diag_core/peripheral_checks_tests.cpp)
 target_link_libraries(peripheral_checks_tests PRIVATE diag_api
   GTest::gtest_main)
 add_test(NAME peripheral_checks_tests COMMAND peripheral_checks_tests)
+
+add_executable(board_trial_progress_tests
+  diag_core/board_trial_progress_tests.cpp)
+target_include_directories(board_trial_progress_tests PRIVATE boot_core)
+target_link_libraries(board_trial_progress_tests PRIVATE diag_api
+  GTest::gtest_main)
+add_test(NAME board_trial_progress_tests COMMAND board_trial_progress_tests)
 
 # The confirm task decides over the runner plus the peripheral checks.
 target_include_directories(confirm_task_tests PRIVATE diag_core)

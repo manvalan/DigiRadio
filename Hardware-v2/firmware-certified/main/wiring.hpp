@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 71E1-B2C6-8289-A829
+// uses-cert: stamp-file GOLD 8ECA-E2A2-294F-37AD
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -82,6 +82,7 @@
 #include "boot_shell/self_test_runner.hpp"
 #include "boot_shell/wifi_station.hpp"
 #include "core/monotonic_clock.hpp"
+#include "diag_api/board_trial_progress.hpp"
 
 namespace firmware {
 
@@ -309,8 +310,9 @@ struct ConsentGate {
 };
 
 /// What the confirmation of the image waits for, and how it is shown and
-/// given: the analog-on window, the consent, its route and its health member.
-// uses-cert: stamp GOLD 2212-786F-077F-F38F
+/// given: the analog-on window, the consent, its route, its health member and
+/// the trial progress of the version route.
+// uses-cert: stamp GOLD A92E-41E6-E8C3-6719
 struct Confirmation {
     /// Builds the confirmation over the storage seams and the board clock.
     Confirmation(StorageSeams& storage, const core::IMonotonicClock& clock);
@@ -328,6 +330,8 @@ struct Confirmation {
     boot::ConfirmSection section;
     /// Route that gives and takes back the consent.
     boot::ConsentEndpoint endpoint;
+    /// Trial progress, for the version route of the API.
+    diag::BoardTrialProgress trial;
 };
 
 /// HTTP side: the bridge the health route reads through, the three endpoints
