@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6409-7FE1-76AE-FC2A
+// uses-cert: stamp-file GOLD 874E-BB86-8E1F-F465
 /// @file
 /// Host tests of the DSP service: one cooperative step at a time, with the
 /// real boot, loader and committed program on fake ports.
@@ -7,8 +7,6 @@
 
 #include <algorithm>
 #include <cstddef>
-#include <fstream>
-#include <iterator>
 #include <span>
 #include <vector>
 
@@ -16,99 +14,14 @@
 #include "dsp/register_span.hpp"
 #include "dsp_test_constants.hpp"
 #include "fakes.hpp"
+#include "service_bench.hpp"
 
 namespace {
 
-using Buffer = std::vector<std::uint8_t>;
+using dsp::test::Bench;
+using dsp::test::Buffer;
+using dsp::test::registerBytes;
 using State = dsp::DspState;
-
-/// The bytes of a register value, high byte first.
-// uses-cert: stamp GOLD EE1E-6FA1-6B11-F624
-Buffer registerBytes(std::uint16_t value)
-{
-    return {static_cast<std::uint8_t>(value >> dsp::kByteBits),
-            static_cast<std::uint8_t>(value & dsp::kByteMask)};
-}
-
-/// The committed image of program v5.
-// uses-cert: stamp GOLD 2CCF-091B-BB35-F125
-Buffer committedImage()
-{
-    std::ifstream file{DSP_PROGRAM_V5_PATH, std::ios::binary};
-    return {std::istreambuf_iterator<char>{file}, {}};
-}
-
-/// Delay that also notes the state of the service at each wait.
-// uses-cert: stamp GOLD F0F6-6134-2698-5A92
-class ProbeDelay : public dsp::fakes::FakeDelay {
-public:
-    using FakeDelay::FakeDelay;
-
-    /// Looks at this service from now on.
-    // uses-cert: stamp GOLD 0CBE-44A8-923D-63DA
-    void watch(const dsp::DspService& service) { service_ = &service; }
-
-    /// Records the wait and the state seen during it.
-    // uses-cert: stamp GOLD AB4A-E609-BBEC-5FE7
-    void waitMs(std::uint32_t milliseconds) override
-    {
-        FakeDelay::waitMs(milliseconds);
-        if (service_ != nullptr) {
-            seen_.push_back(service_->state());
-        }
-    }
-
-    /// The states seen, in order.
-    // uses-cert: stamp GOLD 6547-B51A-91B0-9F8F
-    [[nodiscard]] const std::vector<State>& seen() const { return seen_; }
-
-private:
-    const dsp::DspService* service_ = nullptr;
-    std::vector<State> seen_;
-};
-
-/// The fake hardware.
-// uses-cert: stamp GOLD B592-DF18-5243-31EA
-struct Board {
-    dsp::fakes::CallLog log;
-    dsp::fakes::FakeDspPins pins{log};
-    ProbeDelay delay{log};
-    dsp::fakes::FakeAnalogPower power;
-    dsp::fakes::FakeAdauBus bus{log};
-    dsp::AdauRegisters registers{bus};
-};
-
-/// The service with the real boot and loader, over an image.
-// uses-cert: stamp GOLD 47E4-9236-9F46-5404
-struct Bench {
-    // uses-cert: stamp GOLD FB8F-2CDE-8314-20F6
-    explicit Bench(Buffer source = committedImage())
-        : bytes(std::move(source))
-    {
-        serve(dsp::test::kPllLockAddress, dsp::test::kPllLocked);
-        serve(dsp::test::kCoreStatusAddress, dsp::test::kCoreRunning);
-        serve(dsp::test::kSerialByte50Address,
-              dsp::test::kExportSerialByte);
-        board.delay.watch(service);
-    }
-
-    /// Forces the value of a register of the chip.
-    // uses-cert: stamp GOLD A688-14F3-19F8-DE98
-    void serve(std::uint16_t address, std::uint16_t value)
-    {
-        board.bus.serve(address, registerBytes(value));
-    }
-
-    Board board;
-    dsp::fakes::FakeBoardOptions options;
-    Buffer bytes;
-    dsp::ProgramImage image{*dsp::ProgramImage::parse(bytes)};
-    dsp::AdauBoot boot{board.registers,
-                       {board.pins, board.delay, board.power}};
-    dsp::ProgramLoader loader{board.bus, board.delay};
-    dsp::DspService service{{board.power, boot, loader, image, options,
-                             board.registers, board.pins}};
-};
 
 /// Steps the service many times.
 // uses-cert: stamp GOLD B3DC-9D3C-EA6E-2563
