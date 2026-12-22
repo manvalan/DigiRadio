@@ -1,8 +1,10 @@
-// uses-cert: stamp-file GOLD 61B0-8861-11B4-78E5
+// uses-cert: stamp-file GOLD 1F54-28D4-8BE2-53F5
 /// @file
 /// Block reader of a request body, on top of the exchange seam.
 
 #include "boot_shell/exchange_body_reader.hpp"
+
+#include "boot/byte_size.hpp"
 
 #include <algorithm>
 #include <cstddef>
@@ -15,20 +17,20 @@
 
 namespace boot_shell {
 
-// uses-cert: stamp GOLD AD2E-FBBA-F547-BB3F
+// uses-cert: stamp GOLD E339-40A5-8F34-F487
 ExchangeBodyReader::ExchangeBodyReader(IEspHttpExchange& exchange,
                                        std::span<std::uint8_t> storage) noexcept
     : exchange_(exchange), storage_(storage)
 {
 }
 
-// uses-cert: stamp GOLD 29DA-38D4-86EB-9B61
-std::size_t ExchangeBodyReader::contentLength() const
+// uses-cert: stamp GOLD FD66-94DE-258D-3200
+core::Size<core::bytes> ExchangeBodyReader::contentLength() const
 {
-    return exchange_.contentLength();
+    return boot::byteSize(exchange_.contentLength());
 }
 
-// uses-cert: stamp GOLD 5582-C56B-17D0-24D7
+// uses-cert: stamp GOLD 6F1E-1C8E-3395-C81D
 std::expected<void, boot::BootError> ExchangeBodyReader::readChunk()
 {
     if (atEnd()) {
@@ -48,25 +50,25 @@ std::expected<void, boot::BootError> ExchangeBodyReader::readChunk()
     return {};
 }
 
-// uses-cert: stamp GOLD 75D8-A47D-88D6-7E64
+// uses-cert: stamp GOLD 243A-90A7-9B86-7DED
 std::span<const std::uint8_t> ExchangeBodyReader::chunk() const
 {
     return storage_.first(chunkBytes_);
 }
 
-// uses-cert: stamp GOLD AC90-EA02-5491-2E5B
+// uses-cert: stamp GOLD 03CF-E488-4E47-6CD3
 bool ExchangeBodyReader::atEnd() const
 {
     return remaining() == 0;
 }
 
-// uses-cert: stamp GOLD FCA4-315B-409F-293B
+// uses-cert: stamp GOLD 6E47-22D7-7806-642F
 std::size_t ExchangeBodyReader::remaining() const noexcept
 {
-    return contentLength() - received_;
+    return exchange_.contentLength() - received_;
 }
 
-// uses-cert: stamp GOLD E403-F2D6-747B-31BB
+// uses-cert: stamp GOLD 50B5-4743-AF35-F064
 std::size_t ExchangeBodyReader::blockLimit() const noexcept
 {
     return std::min(storage_.size(), remaining());

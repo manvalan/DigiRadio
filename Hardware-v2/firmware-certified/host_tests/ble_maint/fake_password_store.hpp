@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 251E-80F6-03E4-2C68
+// uses-cert: stamp-file GOLD 15EC-4776-D340-3BE8
 /// @file
 /// Fakes of the password store and of the clock, shared by the tests of the
 /// maintenance link. The store keeps its counters in an external log.
@@ -10,8 +10,9 @@
 #include <optional>
 
 #include "ble_maint/password_store.hpp"
-#include "ble_maint/wide_clock.hpp"
 #include "boot/reset_history.hpp"
+#include "core/monotonic_clock.hpp"
+#include "../instant_at.hpp"
 
 namespace ble_maint_test {
 
@@ -98,19 +99,22 @@ private:
 };
 
 /// Clock whose reading the test sets.
-// uses-cert: stamp GOLD A227-63AE-7B7D-0FF1
-class FakeClock final : public ble_maint::IWideClock {
+// uses-cert: stamp GOLD 8CF0-2FDE-65FC-8141
+class FakeClock final : public core::IMonotonicClock {
 public:
-    /// Sets the milliseconds that the next reads give.
-    // uses-cert: stamp GOLD 5D25-7EBE-8202-8A05
-    void setMs(std::uint64_t nowMs) { nowMs_ = nowMs; }
+    /// Sets the uptime that the next reads give.
+    // uses-cert: stamp GOLD 2D2D-3953-F6BA-A144
+    void setUptime(core::Delay<core::ms> uptime) { uptime_ = uptime; }
 
-    /// The milliseconds set last, zero at the start.
-    // uses-cert: stamp GOLD 60D3-417E-CFE5-95FA
-    std::uint64_t nowMs() const override { return nowMs_; }
+    /// The instant set last, the boot at the start.
+    // uses-cert: stamp GOLD 4E8E-4C0A-3B6D-0156
+    core::Instant<core::ms> now() const override
+    {
+        return test_time::at(uptime_);
+    }
 
 private:
-    std::uint64_t nowMs_ = 0;
+    core::Delay<core::ms> uptime_{0};
 };
 
 /// Reset history that gives the reset kind the test sets, and no counter.

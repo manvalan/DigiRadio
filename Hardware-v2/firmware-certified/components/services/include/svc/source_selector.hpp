@@ -1,46 +1,73 @@
-// uses-cert: stamp-file GOLD 8AD8-577B-5299-0CAC
+// uses-cert: stamp-file GOLD 0F77-2B74-D147-DA97
 /// @file
 /// Change of the audio source, silent and only with the analog supply on.
 #pragma once
 
 #include <cstdint>
 #include <expected>
+#include <mutex>
 
 #include "svc/audio_source.hpp"
+#include "svc/output_gate.hpp"
+#include "svc/route_keeper.hpp"
+#include "svc/source_control.hpp"
 #include "svc/source_ports.hpp"
 
 namespace svc {
 
-/// Whether the output may still be muted by a switch that failed half way.
-enum class OutputSound : std::uint8_t { Audible, MaybeMuted };
-
-/// Keeps the current source and changes it through the ports.
-// uses-cert: stamp GOLD 4D08-7396-CE47-5821
-class SourceSelector {
+/// Keeps the current source and changes it through the ports. Any task may
+/// call it: what changes the sound takes the mutex, what reads the source
+/// does not wait.
+// uses-cert: stamp GOLD F34E-CCA0-5DCD-C609
+class SourceSelector final : public ISourceSelect, public IStandby {
 public:
-    /// Starts on the source already routed. The ports must outlive this.
-    SourceSelector(ISourceRoute& route, IMute& mute,
-                   const IAnalogStatus& analog, AudioSource initial);
+    /// Nothing is routed until sync or select. The ports must outlive this.
+    SourceSelector(SourcePorts ports, AudioSource initial);
 
-    /// Changes the source; refuses while the analog supply is off.
-    [[nodiscard]] std::expected<void, SourceError> select(AudioSource source);
+    /// Changes the source; refuses a source that cannot be listened to, and
+    /// any change while the analog supply is off.
+    [[nodiscard]] std::expected<void, SourceError> select(
+        AudioSource source) override;
 
-    /// The source routed to the output.
-    [[nodiscard]] AudioSource current() const noexcept;
+    /// Brings the DSP in line with the chosen source; does nothing while the
+    /// analog supply is off.
+    [[nodiscard]] std::expected<void, SourceError> sync();
+
+    /// Writes volume and source again, as to a DSP just powered; the
+    /// start-up volume is set before the unmute.
+    [[nodiscard]] std::expected<void, SourceError> reapply();
+
+    /// Shuts the output until leave; refuses while the analog supply is off.
+    [[nodiscard]] std::expected<void, SourceError> enter() override;
+
+    /// Reopens the output, routing first if something is left to write.
+    [[nodiscard]] std::expected<void, SourceError> leave() override;
+
+    /// The chosen source.
+    [[nodiscard]] AudioSource current() const noexcept override;
+
+    /// The radio band last selected, FM before any.
+    [[nodiscard]] AudioSource lastRadio() const noexcept override;
 
 private:
-    /// Routes the source on a muted output, then unmutes.
-    [[nodiscard]] std::expected<void, SourceError> switchMuted(
-        AudioSource source);
+    /// Forgets route and standby when the supply was switched on again.
+    void refreshPower();
 
-    /// Unmutes an output left muted by an earlier failure.
-    [[nodiscard]] std::expected<void, SourceError> unmuteIfLeftMuted();
+    /// Mute, one wait, start-up volume if due, route, unmute.
+    [[nodiscard]] std::expected<void, SourceError> switchTo(
+        AudioSource target);
 
-    ISourceRoute& route_;
-    IMute& mute_;
-    const IAnalogStatus& analog_;
-    AudioSource current_;
-    OutputSound output_{OutputSound::Audible};
+    /// Gives up a change whose mute failed.
+    [[nodiscard]] std::expected<void, SourceError> abortSwitch();
+
+    /// Sets the start-up volume of a DSP just powered.
+    [[nodiscard]] std::expected<void, SourceError> applyDueVolume();
+
+    SourcePorts ports_;
+    OutputGate gate_;
+    RouteKeeper keeper_;
+    std::uint32_t powerCycle_{0};
+    std::mutex mutex_;
 };
 
 }  // namespace svc

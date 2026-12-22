@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8366-540A-C2F6-4E8E
+// uses-cert: stamp-file GOLD 4784-484C-F531-B5F4
 /// @file
 /// Registration, heartbeats and stuck-task query of the heartbeat monitor.
 
@@ -8,21 +8,9 @@
 
 namespace boot {
 
-namespace {
-
-/// Milliseconds of silence since the last heartbeat. A clock that did not
-/// move forward counts as no silence at all.
-// uses-cert: stamp GOLD E8D2-3B75-F3CF-DE91
-std::uint32_t silenceMs(std::uint32_t nowMs, std::uint32_t lastBeatMs) noexcept
-{
-    return nowMs >= lastBeatMs ? nowMs - lastBeatMs : 0;
-}
-
-}  // namespace
-
-// uses-cert: stamp GOLD A3C9-52A5-44EF-E930
+// uses-cert: stamp GOLD B17A-ED6D-4C62-F800
 std::expected<void, MonitorError> HeartbeatMonitor::registerTask(
-    TaskId task, std::uint32_t nowMs) noexcept
+    TaskId task, core::Instant<core::ms> now) noexcept
 {
     const std::lock_guard<std::mutex> lock(mutex_);
     if (findEntry(task).has_value()) {
@@ -31,38 +19,38 @@ std::expected<void, MonitorError> HeartbeatMonitor::registerTask(
     if (count_ == kMaxSupervisedTasks) {
         return std::unexpected(MonitorError::TableFull);
     }
-    entries_[count_] = Entry{task, nowMs};
+    entries_[count_] = Entry{task, now};
     ++count_;
     return {};
 }
 
-// uses-cert: stamp GOLD 6974-A39E-C79C-15ED
+// uses-cert: stamp GOLD E345-9EE3-4135-D9B9
 std::expected<void, MonitorError> HeartbeatMonitor::beat(
-    TaskId task, std::uint32_t nowMs) noexcept
+    TaskId task, core::Instant<core::ms> now) noexcept
 {
     const std::lock_guard<std::mutex> lock(mutex_);
     const std::optional<std::size_t> position = findEntry(task);
     if (!position.has_value()) {
         return std::unexpected(MonitorError::UnknownTask);
     }
-    entries_[*position].lastBeatMs = nowMs;
+    entries_[*position].lastBeat = now;
     return {};
 }
 
-// uses-cert: stamp GOLD 8FBF-006C-F611-62C3
-bool HeartbeatMonitor::anyStuck(std::uint32_t nowMs) const noexcept
+// uses-cert: stamp GOLD DCB8-2E60-215A-54FD
+bool HeartbeatMonitor::anyStuck(core::Instant<core::ms> now) const noexcept
 {
     const std::lock_guard<std::mutex> lock(mutex_);
     for (std::size_t position = 0; position < count_; ++position) {
-        if (silenceMs(nowMs, entries_[position].lastBeatMs)
-            > kHeartbeatTimeoutMs) {
+        // Signed: a beat newer than now is silence below zero.
+        if (now - entries_[position].lastBeat > kHeartbeatTimeout) {
             return true;
         }
     }
     return false;
 }
 
-// uses-cert: stamp GOLD BD00-1340-397D-64CA
+// uses-cert: stamp GOLD 8E3D-34BF-43DE-297A
 std::optional<std::size_t> HeartbeatMonitor::findEntry(
     TaskId task) const noexcept
 {
