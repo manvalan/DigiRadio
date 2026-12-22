@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 079D-0A8B-5513-473E
+// uses-cert: stamp-file GOLD 69EE-0D80-A760-8023
 /// @file
 /// Numbers of the RDS tests.
 #pragma once
@@ -168,5 +168,39 @@ inline constexpr std::uint8_t kBleCCorrected = 0x04;
 inline constexpr std::uint16_t kFirstPair = 0x0102;
 inline constexpr std::uint16_t kPairStep = 0x0202;
 inline constexpr std::size_t kPairsBeyondList = 14;
+
+}  // namespace radio_test
+
+namespace radio_test {
+
+/// Blocks B, C and D of 4A groups for 22/12/2026 (MJD 61396) with a local
+/// offset of one hour, coded as redsea reads them.
+using ClockWords = std::array<std::uint16_t, 3>;
+inline constexpr ClockWords kAt0530 = {0x4001, 0xDFA8, 0x5782};
+inline constexpr ClockWords kAt0531 = {0x4001, 0xDFA8, 0x57C2};
+inline constexpr ClockWords kAt0545 = {0x4001, 0xDFA8, 0x5B42};
+
+/// 1797917400 s: 05:30 UTC of that day.
+inline constexpr std::int64_t kUnixAt0530 = 1797917400;
+
+/// Not set (all zero), hour 24, minute 60, before 1970 and after 2099.
+inline constexpr ClockWords kNotSet = {0x4000, 0x0000, 0x0000};
+inline constexpr ClockWords kHour24 = {0x4001, 0xDFA9, 0x8002};
+inline constexpr ClockWords kMinute60 = {0x4001, 0xDFA8, 0x5F02};
+inline constexpr ClockWords kBefore1970 = {0x4001, 0x3D14, 0x0002};
+inline constexpr ClockWords kAfter2099 = {0x4002, 0xB00A, 0x0002};
+
+/// The last minute of 2099.
+inline constexpr ClockWords kLastMinute = {0x4002, 0xB009, 0x7EC2};
+inline constexpr std::int64_t kUnixLastMinute = 4102444740;
+
+/// Reading instants: one minute later, within and beyond the 2 s.
+inline constexpr std::int64_t kReadMs = 100000;
+inline constexpr std::int64_t kMinuteLaterMs = 160000;
+inline constexpr std::int64_t kWithinMs = 162000;
+inline constexpr std::int64_t kBeyondMs = 162001;
+
+/// Error byte of block D badly corrected.
+inline constexpr std::uint8_t kBleDLost = 0x03;
 
 }  // namespace radio_test

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E3B3-5F47-5A87-F2B8
+// uses-cert: stamp-file GOLD C02D-D40F-2EB1-D71B
 /// @file
 /// Numbers of the RDS element. Nothing else in it holds a number.
 #pragma once
@@ -6,6 +6,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "core/quantity.hpp"
 #include "radio/rds_types.hpp"
 
 namespace radio {
@@ -161,5 +162,39 @@ inline constexpr std::int32_t kAfStepKhz = 100;
 
 /// Frequencies the list holds (the most a 0A list announces).
 inline constexpr std::size_t kAfCapacity = 25;
+
+}  // namespace radio
+
+namespace radio {
+
+/// Group 4A, the clock time (IEC 62106).
+inline constexpr RdsGroupCode kRdsClockGroup{8};
+
+/// Bits of block B that are the top of the MJD, and where they go.
+inline constexpr std::uint32_t kCtMjdHighMask = 0x03;
+inline constexpr unsigned kCtMjdHighShift = 15;
+
+/// Hour: one bit of block C above four of block D. Minute: block D.
+inline constexpr unsigned kCtHourHighShift = 4;
+inline constexpr unsigned kCtHourLowShift = 12;
+inline constexpr unsigned kCtMinuteShift = 6;
+inline constexpr unsigned kCtMinuteMask = 0x3F;
+
+/// Limits of the fields.
+inline constexpr unsigned kCtHours = 24;
+inline constexpr unsigned kCtMinutes = 60;
+
+/// MJD of 1970-01-01 and of the last day of 2099.
+inline constexpr std::int64_t kCtMjdUnixOrigin = 40587;
+inline constexpr std::int64_t kCtMjdLast = 88068;
+
+/// Seconds of a day, an hour and a minute; milliseconds of a second.
+inline constexpr std::int64_t kSecondsPerDay = 86400;
+inline constexpr std::int64_t kSecondsPerHour = 3600;
+inline constexpr std::int64_t kSecondsPerMinute = 60;
+inline constexpr std::int64_t kMsPerSecond = 1000;
+
+/// Most two clock times may disagree with the board clock between them.
+inline constexpr core::Delay<core::ms> kCtCoherence{2000};
 
 }  // namespace radio
