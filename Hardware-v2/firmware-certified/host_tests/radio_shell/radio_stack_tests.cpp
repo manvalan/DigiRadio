@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 70D4-9859-7D9F-CB87
+// uses-cert: stamp-file GOLD 1780-BB2F-6BA4-323A
 /// @file
 /// Host tests of the whole radio over fakes of the board.
 
@@ -24,16 +24,27 @@ constexpr core::Instant<core::ms> kBoot{core::Delay<core::ms>{0}};
 }  // namespace
 
 /// With the analog side off a turn of the task uses no line and no bus.
-// uses-cert: stamp GOLD D63A-2978-8128-B398
+// uses-cert: stamp GOLD 4D52-0714-0850-303C
 TEST(RadioStack, AnalogOffTouchesNothing)
 {
     RadioStackRig rig;
     rig.stack.task().step();
     EXPECT_TRUE(rig.board.rstb.calls().empty());
     EXPECT_TRUE(rig.board.smode.calls().empty());
-    EXPECT_EQ(rig.board.spi.reopened, 0);
-    EXPECT_EQ(rig.board.spi.transfers, 0);
+    EXPECT_TRUE(rig.board.spi.host.calls.empty());
+    EXPECT_TRUE(rig.board.spi.host.frames.empty());
     EXPECT_EQ(rig.stack.health().health().analog, radio::AnalogSupply::Off);
+}
+
+/// The reading ports answer from what the radio left, sending nothing.
+// uses-cert: stamp GOLD A575-B47C-1AD1-9637
+TEST(RadioStack, ServesSignalAndSlidesWithNothingHeard)
+{
+    const RadioStackRig rig;
+    const auto& readers = rig.stack.readers();
+    EXPECT_EQ(readers.signal.quality().error(), api::PortFailure::AnalogOff);
+    EXPECT_EQ(readers.slides.current().error(), api::PortFailure::NotFound);
+    EXPECT_TRUE(rig.board.spi.host.frames.empty());
 }
 
 /// Before anything is heard the RDS and its time are empty.
@@ -48,7 +59,7 @@ TEST(RadioStack, PublishesNoRdsAtStart)
 
 /// Powered by a person, a boot selects SPI, opens the bus and drives the
 /// chip; a mute chip is left in reset.
-// uses-cert: stamp GOLD A1C1-DFD5-1D58-7D17
+// uses-cert: stamp GOLD DD69-DC68-296F-4922
 TEST(RadioStack, BootsThroughTheGatedLines)
 {
     RadioStackRig rig;
@@ -61,8 +72,8 @@ TEST(RadioStack, BootsThroughTheGatedLines)
     EXPECT_FALSE(tuned.has_value());
     EXPECT_EQ(rig.board.smode.state(), FakeGpioPin::PinState::Output);
     EXPECT_EQ(rig.board.rstb.outputLevel(), radio::kRstbAsserted);
-    EXPECT_EQ(rig.board.spi.reopened, 1);
-    EXPECT_GT(rig.board.spi.transfers, 0);
+    EXPECT_EQ(rig.board.spi.host.count("init"), 1);
+    EXPECT_FALSE(rig.board.spi.host.frames.empty());
 }
 
 /// The task is supervised before it exists.
@@ -126,15 +137,16 @@ TEST(RadioStack, StartsFromTheLegacyRecordItIsGiven)
 }
 
 /// The following port stores through the seam of the board.
-// uses-cert: stamp GOLD 16E6-B7C5-DA44-078C
+// uses-cert: stamp GOLD E6C4-2452-C6A9-C0CE
 TEST(RadioStack, ServesFollowingFromItsStore)
 {
     RadioStackRig rig;
+    rig.powerOn();
 
     ASSERT_TRUE(
-        rig.stack.following().apply({radio::AfFollow::Enabled, {}}));
+        rig.stack.following().apply({api::AfFollow::Enabled, {}}));
 
-    ASSERT_TRUE(rig.following.kept.has_value());
-    EXPECT_EQ(rig.following.kept->follow, radio::AfFollow::Enabled);
-    EXPECT_EQ(rig.board.spi.transfers, 0);
+    ASSERT_TRUE(rig.settings.following.kept.has_value());
+    EXPECT_EQ(rig.settings.following.kept->follow, radio::AfFollow::Enabled);
+    EXPECT_TRUE(rig.board.spi.host.frames.empty());
 }

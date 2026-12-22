@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F5C1-CB90-FB25-4B1D
+// uses-cert: stamp-file GOLD FC78-6DA9-6D64-94DB
 /// @file
 /// The short bodies that only say how a request went.
 #pragma once
@@ -14,5 +14,9 @@ namespace api {
 /// The body {"status":"error","reason":reason}. The reason is a short
 /// token, never a secret.
 [[nodiscard]] std::string errorAnswer(std::string_view reason);
+
+/// The body {"error":token}, the error body of the legacy firmware. The
+/// token is a short word, never a secret.
+[[nodiscard]] std::string legacyErrorAnswer(std::string_view token);
 
 }  // namespace api

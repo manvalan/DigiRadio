@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 84CC-4A34-F43C-0B2C
+// uses-cert: stamp-file GOLD 1FF4-22B5-CDF9-4A68
 /// @file
 /// Every row of the status and reason tables, and the command gate.
 
@@ -81,7 +81,7 @@ constexpr auto kStatusRows = std::to_array<StatusRow>({
     {PortFailure::Rejected, HttpStatus::InternalError},
     {PortFailure::NotFound, HttpStatus::InternalError},
     {PortFailure::StoreFailed, HttpStatus::InternalError},
-    {PortFailure::Busy, HttpStatus::InternalError},
+    {PortFailure::Busy, HttpStatus::Conflict},
     {PortFailure::TuneFailed, HttpStatus::InternalError},
 });
 

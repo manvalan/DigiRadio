@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C5E4-90EF-C4BE-F595
+// uses-cert: stamp-file GOLD 320D-0747-F514-33DC
 /// @file
 /// One HTTP request and its answer, as the ESP-IDF server hands it over.
 #pragma once
@@ -8,12 +8,14 @@
 #include <span>
 #include <string_view>
 
+#include "boot/http_types.hpp"
+#include "boot_shell/content_type.hpp"
 #include "boot_shell/esp_values.hpp"
 
 namespace boot_shell {
 
 /// The request being served. Reading the body consumes it block by block.
-// uses-cert: stamp GOLD 1577-C42A-5181-0E39
+// uses-cert: stamp GOLD EC63-F89C-9100-B341
 class IEspHttpExchange {
 public:
     /// Lets the concrete exchange release its resources.
@@ -30,9 +32,25 @@ public:
     /// Bytes read by the last readBody(); zero means the body has ended.
     [[nodiscard]] virtual std::size_t bytesRead() const = 0;
 
-    /// Sends the answer: a status code and a text body.
-    [[nodiscard]] virtual EspResult<void> reply(std::uint16_t statusCode,
+    /// Sends the answer: a status and a text body.
+    [[nodiscard]] virtual EspResult<void> reply(boot::HttpStatus status,
                                                 std::string_view body) = 0;
+
+    /// Declares what the body holds. Effective only before the answer
+    /// starts; the status of a chunked answer is 200.
+    [[nodiscard]] virtual EspResult<void> setContentType(
+        ContentType type) = 0;
+
+    /// Adds a header to the answer, before the answer starts.
+    [[nodiscard]] virtual EspResult<void> setHeader(HeaderField field) = 0;
+
+    /// Sends the next block of a chunked body. An empty block sends nothing,
+    /// because on the wire it would end the answer.
+    [[nodiscard]] virtual EspResult<void> sendChunk(
+        std::span<const std::byte> chunk) = 0;
+
+    /// Ends a chunked body with its final empty chunk.
+    [[nodiscard]] virtual EspResult<void> endChunks() = 0;
 };
 
 }  // namespace boot_shell

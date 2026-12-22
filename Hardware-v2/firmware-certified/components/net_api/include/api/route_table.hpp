@@ -1,22 +1,25 @@
-// uses-cert: stamp-file GOLD AA07-A6EC-B964-6AA3
+// uses-cert: stamp-file GOLD DD8C-D515-3616-F49E
 /// @file
 /// The routes of the application API: path, method and the command each one
 /// needs. The static checks keep a GET from ever changing state.
 #pragma once
 
+#include <algorithm>
 #include <array>
 #include <cstddef>
 #include <span>
 #include <string_view>
 
+#include "api/api_constants.hpp"
 #include "api/route_paths.hpp"
 #include "boot/http_types.hpp"
 #include "commands/command_rules.hpp"
+#include "core/quantity.hpp"
 
 namespace api {
 
 /// One route of the application API.
-// uses-cert: stamp GOLD A72D-7B96-226C-6FAE
+// uses-cert: stamp GOLD A5CA-EC12-9AA1-52D2
 struct ApiRoute {
     /// Path served; a string with static storage.
     const char* path;
@@ -24,50 +27,231 @@ struct ApiRoute {
     boot::HttpMethod method;
     /// Command the endpoint of the route asks the registry about.
     commands::CommandId command;
+    /// Longest request body the route accepts; a longer one is 413.
+    core::Size<core::bytes> maxBody = kDefaultBodyBytes;
 };
 
-/// The routes, in the order they are registered.
-constexpr std::array<ApiRoute, kApiRouteCount> kApiRouteTable{{
-    {kTunerStatusPath, boot::HttpMethod::Get, commands::CommandId::RadioRead},
+/// The routes of the tuner.
+constexpr std::array<ApiRoute, kTunerRouteCount> kTunerRoutes{{
+    {kTunerStatusPath, boot::HttpMethod::Get,
+     commands::CommandId::RadioRead, kMaxBodyBytes},
     {kTunerServicesPath, boot::HttpMethod::Get,
-     commands::CommandId::RadioRead},
+     commands::CommandId::RadioRead, kMaxBodyBytes},
     {kTunerTunePath, boot::HttpMethod::Post,
-     commands::CommandId::RadioControl},
+     commands::CommandId::RadioControl, kMaxBodyBytes},
     {kTunerPlayPath, boot::HttpMethod::Post,
-     commands::CommandId::RadioControl},
-    {kTunerSeekPath, boot::HttpMethod::Post,
-     commands::CommandId::RadioControl},
+     commands::CommandId::RadioControl, kMaxBodyBytes},
+}};
+
+/// The routes of the audio profile.
+constexpr std::array<ApiRoute, kAudioRouteCount> kAudioRoutes{{
     {kAudioProfilePath, boot::HttpMethod::Get,
-     commands::CommandId::AudioRead},
+     commands::CommandId::AudioRead, kProfileBodyBytes},
     {kAudioProfilePath, boot::HttpMethod::Put,
-     commands::CommandId::AudioWrite},
+     commands::CommandId::AudioWrite, kProfileBodyBytes},
+}};
+
+/// The routes of the saved stations.
+constexpr std::array<ApiRoute, kStationRouteCount> kStationRoutes{{
     {kStationsPath, boot::HttpMethod::Get,
-     commands::CommandId::StationsRead},
+     commands::CommandId::StationsRead, kMaxBodyBytes},
     {kStationsPath, boot::HttpMethod::Post,
-     commands::CommandId::StationsWrite},
+     commands::CommandId::StationsWrite, kMaxBodyBytes},
     {kStationsRemovePath, boot::HttpMethod::Post,
-     commands::CommandId::StationsWrite},
+     commands::CommandId::StationsWrite, kMaxBodyBytes},
     {kStationsReorderPath, boot::HttpMethod::Post,
-     commands::CommandId::StationsWrite},
+     commands::CommandId::StationsWrite, kMaxBodyBytes},
     {kStationsResetPath, boot::HttpMethod::Post,
-     commands::CommandId::StationsWrite},
+     commands::CommandId::StationsWrite, kMaxBodyBytes},
     {kStationsTunePath, boot::HttpMethod::Post,
-     commands::CommandId::RadioControl},
-    {kDiagPath, boot::HttpMethod::Get, commands::CommandId::Diag},
-    {kAnalogOnPath, boot::HttpMethod::Post, commands::CommandId::AnalogOn},
-    {kAnalogOffPath, boot::HttpMethod::Post, commands::CommandId::AnalogOff},
+     commands::CommandId::RadioControl, kMaxBodyBytes},
+}};
+
+/// The routes of the diagnostics.
+constexpr std::array<ApiRoute, kDiagRouteCount> kDiagRoutes{{
+    {kDiagPath, boot::HttpMethod::Get,
+     commands::CommandId::Diag, kMaxBodyBytes},
+}};
+
+/// The routes of the analog domain.
+constexpr std::array<ApiRoute, kAnalogRouteCount> kAnalogRoutes{{
+    {kAnalogOnPath, boot::HttpMethod::Post,
+     commands::CommandId::AnalogOn, kMaxBodyBytes},
+    {kAnalogOffPath, boot::HttpMethod::Post,
+     commands::CommandId::AnalogOff, kMaxBodyBytes},
     {kAnalogAutoOnPath, boot::HttpMethod::Post,
-     commands::CommandId::AnalogAutoOn},
+     commands::CommandId::AnalogAutoOn, kMaxBodyBytes},
     {kAnalogAutoOffPath, boot::HttpMethod::Post,
-     commands::CommandId::AnalogAutoOff},
+     commands::CommandId::AnalogAutoOff, kMaxBodyBytes},
+}};
+
+/// The routes of Wi-Fi and system answered on the server task.
+constexpr std::array<ApiRoute, kSystemRouteCount> kSystemRoutes{{
+    {kWifiPath, boot::HttpMethod::Post, commands::CommandId::WifiSet},
+    {kWifiResetPath, boot::HttpMethod::Post,
+     commands::CommandId::WifiForget},
+    {kSystemSafePath, boot::HttpMethod::Post,
+     commands::CommandId::SafeRestart},
+    {kSystemPowerPath, boot::HttpMethod::Get,
+     commands::CommandId::SystemRead},
+    {kSystemPowerPath, boot::HttpMethod::Post,
+     commands::CommandId::PowerControl},
+    {kBatteryYesPath, boot::HttpMethod::Post,
+     commands::CommandId::BatteryFittedSet},
+    {kBatteryNoPath, boot::HttpMethod::Post,
+     commands::CommandId::BatteryFittedSet},
+}};
+
+/// The routes of the timers and the clock.
+constexpr std::array<ApiRoute, kTimerRouteCount> kTimerRoutes{{
+    {kSystemSleepPath, boot::HttpMethod::Get,
+     commands::CommandId::TimerRead},
+    {kSystemSleepPath, boot::HttpMethod::Post,
+     commands::CommandId::TimerWrite},
+    {kAlarmsPath, boot::HttpMethod::Get, commands::CommandId::TimerRead},
+    {kAlarmsPath, boot::HttpMethod::Put, commands::CommandId::TimerWrite,
+     kAlarmBodyBytes},
+    {kClockPath, boot::HttpMethod::Get, commands::CommandId::ClockRead},
+    {kClockPath, boot::HttpMethod::Post, commands::CommandId::ClockWrite},
+}};
+
+/// The extended routes of the radio.
+constexpr std::array<ApiRoute, kRadioRouteCount> kRadioRoutes{{
+    {kTunerAfPath, boot::HttpMethod::Get, commands::CommandId::RadioRead},
+    {kTunerAfPath, boot::HttpMethod::Post,
+     commands::CommandId::RadioControl},
+    {kTunerSignalPath, boot::HttpMethod::Get,
+     commands::CommandId::RadioRead},
+    {kTunerSpectrumPath, boot::HttpMethod::Get,
+     commands::CommandId::RadioRead},
+    {kTunerSpectrumPath, boot::HttpMethod::Post,
+     commands::CommandId::RadioControl},
+    {kTunerAntennaPath, boot::HttpMethod::Post,
+     commands::CommandId::RadioCalibrate},
+}};
+
+/// The routes of the sound and of the DSP.
+constexpr std::array<ApiRoute, kDspRouteCount> kDspRoutes{{
+    {kStereoEnhancePath, boot::HttpMethod::Post,
+     commands::CommandId::AudioWrite},
+    {kBassEnhancePath, boot::HttpMethod::Post,
+     commands::CommandId::AudioWrite},
+    {kBeepPath, boot::HttpMethod::Post, commands::CommandId::AudioWrite},
+    {kAudioResetPath, boot::HttpMethod::Post,
+     commands::CommandId::AudioWrite},
+    {kAudioLevelsPath, boot::HttpMethod::Get, commands::CommandId::DspRead},
+    {kDspVuPath, boot::HttpMethod::Get, commands::CommandId::DspRead},
+    {kDspParamsPath, boot::HttpMethod::Get, commands::CommandId::DspRead},
+    {kDspParamPath, boot::HttpMethod::Put, commands::CommandId::DspWrite},
+    {kDspFeaturesPath, boot::HttpMethod::Get, commands::CommandId::DspRead},
+    {kDspFeaturesPath, boot::HttpMethod::Put, commands::CommandId::DspWrite,
+     kDspFeaturesBodyBytes},
+    {kPresetsPath, boot::HttpMethod::Get, commands::CommandId::AudioRead},
+    {kPresetApplyPath, boot::HttpMethod::Post, commands::CommandId::AudioWrite},
+    {kPresetSavePath, boot::HttpMethod::Post, commands::CommandId::AudioWrite},
+    {kPresetDeletePath, boot::HttpMethod::Post,
+     commands::CommandId::AudioWrite},
+    {kPresetDefaultsPath, boot::HttpMethod::Post,
+     commands::CommandId::AudioWrite},
+    {kBridgeOnPath, boot::HttpMethod::Post, commands::CommandId::BridgeOpen},
+    {kBridgeOffPath, boot::HttpMethod::Post,
+     commands::CommandId::BridgeClose},
+    {kEspI2sPath, boot::HttpMethod::Get, commands::CommandId::Status},
+    {kEspI2sOnPath, boot::HttpMethod::Post,
+     commands::CommandId::BoardOptionWrite},
+    {kEspI2sOffPath, boot::HttpMethod::Post,
+     commands::CommandId::BoardOptionWrite},
+}};
+
+/// The routes of the self boot EEPROM of the DSP.
+constexpr std::array<ApiRoute, kDspEepromRouteCount> kDspEepromRoutes{{
     {kDspEepromPath, boot::HttpMethod::Get, commands::CommandId::AudioRead},
     {kDspEepromReadPath, boot::HttpMethod::Post,
      commands::CommandId::DspEepromRead},
-    {kTunerFollowPath, boot::HttpMethod::Get,
-     commands::CommandId::RadioRead},
-    {kTunerFollowPath, boot::HttpMethod::Post,
-     commands::CommandId::RadioControl},
 }};
+
+/// The Bluetooth routes answered on the server task.
+constexpr std::array<ApiRoute, kBluetoothRouteCount> kBluetoothRoutes{{
+    {kBtStatusPath, boot::HttpMethod::Get,
+     commands::CommandId::BluetoothRead},
+    {kBtPairedPath, boot::HttpMethod::Get,
+     commands::CommandId::BluetoothRead},
+    {kBtCodecPath, boot::HttpMethod::Get,
+     commands::CommandId::BluetoothRead},
+    {kBtSpeakerPath, boot::HttpMethod::Get,
+     commands::CommandId::BluetoothRead},
+    {kBtPairPath, boot::HttpMethod::Post,
+     commands::CommandId::BluetoothControl},
+    {kBtPairStopPath, boot::HttpMethod::Post,
+     commands::CommandId::BluetoothControl},
+    {kBtDisconnectPath, boot::HttpMethod::Post,
+     commands::CommandId::BluetoothControl},
+    {kBtSpeakerPath, boot::HttpMethod::Post,
+     commands::CommandId::BluetoothControl},
+    {kBtSpeakerPath, boot::HttpMethod::Delete,
+     commands::CommandId::BluetoothControl},
+    {kBtAutoReconnectPath, boot::HttpMethod::Post,
+     commands::CommandId::BluetoothControl},
+    {kBtCodecPath, boot::HttpMethod::Post,
+     commands::CommandId::BluetoothControl},
+}};
+
+/// The route that sends a binary body in blocks; its own handler serves it.
+constexpr std::array<ApiRoute, kSlideRouteCount> kSlideRoutes{{
+    {kTunerSlidePath, boot::HttpMethod::Get,
+     commands::CommandId::RadioRead},
+}};
+
+/// The page of the board; its own handler serves it and asks no gate, so
+/// its row names the read-only status command.
+constexpr std::array<ApiRoute, kPageRouteCount> kPageRoutes{{
+    {kPagePath, boot::HttpMethod::Get, commands::CommandId::Status},
+}};
+
+/// The routes completed by the long worker.
+constexpr std::array<ApiRoute, kLongRouteCount> kLongRoutes{{
+    {kWifiScanPath, boot::HttpMethod::Post,
+     commands::CommandId::NetworkRead},
+    {kTunerSeekPath, boot::HttpMethod::Post,
+     commands::CommandId::RadioControl, kMaxBodyBytes},
+    {kTunerScanPath, boot::HttpMethod::Post,
+     commands::CommandId::RadioControl},
+    {kTunerFullScanPath, boot::HttpMethod::Post,
+     commands::CommandId::RadioControl},
+    {kTunerXtalMeasurePath, boot::HttpMethod::Post,
+     commands::CommandId::RadioCalibrate},
+    {kTunerXtalCalibratePath, boot::HttpMethod::Post,
+     commands::CommandId::RadioCalibrate},
+    {kBtEnablePath, boot::HttpMethod::Post,
+     commands::CommandId::BluetoothControl},
+    {kBtDisablePath, boot::HttpMethod::Post,
+     commands::CommandId::BluetoothControl},
+    {kBtScanPath, boot::HttpMethod::Post,
+     commands::CommandId::BluetoothControl},
+    {kBtConnectPath, boot::HttpMethod::Post,
+     commands::CommandId::BluetoothControl},
+    {kBtReconnectPath, boot::HttpMethod::Post,
+     commands::CommandId::BluetoothControl},
+}};
+
+/// The rows of the tables, one table after the other.
+template <typename Row, std::size_t... Sizes>
+// uses-cert: stamp GOLD 9BF4-CFB8-27AF-C6E3
+constexpr std::array<Row, (Sizes + ...)> joinRows(
+    const std::array<Row, Sizes>&... tables)
+{
+    std::array<Row, (Sizes + ...)> all{};
+    auto next = all.begin();
+    ((next = std::ranges::copy(tables, next).out), ...);
+    return all;
+}
+
+/// Every route, in the order they are registered: the long ones come last.
+/// The checks below hold for the tables taken together.
+constexpr std::array<ApiRoute, kApiRouteCount> kApiRouteTable = joinRows(
+    kTunerRoutes, kAudioRoutes, kStationRoutes, kDiagRoutes, kAnalogRoutes,
+    kSystemRoutes, kTimerRoutes, kRadioRoutes, kDspRoutes,
+    kDspEepromRoutes, kBluetoothRoutes, kSlideRoutes, kPageRoutes, kLongRoutes);
 
 /// True when every GET row has a command that changes nothing. A command
 /// missing from the registry counts as changing something.

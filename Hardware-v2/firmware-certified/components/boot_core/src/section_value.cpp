@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CE9F-EB97-319A-6E08
+// uses-cert: stamp-file GOLD 3FDE-C40A-75D6-B11C
 /// @file
 /// Checks of the value of a health section.
 
@@ -7,15 +7,26 @@
 #include <utility>
 
 #include "boot/health_section_constants.hpp"
+#include "core/json.hpp"
 
 namespace boot {
+
+namespace {
+
+/// What a section value may be: one JSON value within these bounds.
+constexpr core::json::Limits kValueLimits{
+    core::Size<core::bytes>{kMaxHealthSectionBytes},
+    core::json::NestingDepth::fixed(kMaxSectionValueDepth),
+    core::json::MemberCount::fixed(kMaxSectionValueMembers)};
+
+}  // namespace
 
 // uses-cert: stamp GOLD 171E-4916-147E-F78F
 SectionValue::SectionValue(std::string json) noexcept : json_(std::move(json))
 {
 }
 
-// uses-cert: stamp GOLD 43CA-91E1-0157-43F0
+// uses-cert: stamp GOLD 550D-7405-0DA4-2641
 std::expected<SectionValue, SectionValueError> SectionValue::make(
     std::string json)
 {
@@ -24,6 +35,9 @@ std::expected<SectionValue, SectionValueError> SectionValue::make(
     }
     if (json.size() > kMaxHealthSectionBytes) {
         return std::unexpected(SectionValueError::TooLarge);
+    }
+    if (!core::json::recognize(json, kValueLimits).has_value()) {
+        return std::unexpected(SectionValueError::NotJson);
     }
     return SectionValue{std::move(json)};
 }

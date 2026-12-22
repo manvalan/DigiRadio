@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E407-5372-664A-3006
+// uses-cert: stamp-file GOLD 8354-9E9B-065A-6A6C
 /// @file
 /// Host tests of the JSON recogniser: strings, escapes and UTF-8.
 
@@ -24,22 +24,23 @@ TEST(JsonString, AcceptsPlainAndEveryOneLetterEscape)
     }
 }
 
-// uses-cert: stamp GOLD C14C-AEB5-4607-A05E
+// uses-cert: stamp GOLD D4C1-A83C-4F75-9391
 TEST(JsonString, AcceptsUnicodeEscapesAndSurrogatePairs)
 {
     for (const char *text :
          {R"("\u0041")", R"("\u00e9")", R"("\uFFFF")", R"("\u0001")",
-          R"("\uD800\uDC00")", R"("\uDBFF\uDFFF")", R"("\uD7FF\uE000")"}) {
+          R"("\u0000")", R"("\uD800\uDC00")", R"("\uDBFF\uDFFF")",
+          R"("\uD7FF\uE000")"}) {
         expectValid(text);
     }
 }
 
-// uses-cert: stamp GOLD 8602-DC4F-94C5-3DD6
+// uses-cert: stamp GOLD 706B-8BD9-73B8-F652
 TEST(JsonString, RefusesBadEscapes)
 {
     for (const char *text :
          {R"("\x")", R"("\U0041")", R"("\u00G0")", R"("\u12")",
-          R"("\u-001")", R"("\u0000")", R"("\uD800")", R"("\uDC00")",
+          R"("\u-001")", R"("\uD800")", R"("\uDC00")",
           R"("\uD800x")", R"("\uD800\n")", R"("\uD800\u0041")",
           R"("\uD800\uD800")"}) {
         expectRefused(text, SyntaxError::BadEscape);

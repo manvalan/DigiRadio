@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4C37-D906-3E68-B22B
+// uses-cert: stamp-file GOLD BEB8-C543-25ED-9780
 /// @file
 /// The scan data as the HTTP ports answer it.
 #pragma once
@@ -6,16 +6,17 @@
 #include <vector>
 
 #include "api/scan_views.hpp"
+#include "api/spectrum_views.hpp"
 #include "radio/scan_ports.hpp"
 
 namespace radio_api {
 
 /// Every FM station published.
-[[nodiscard]] std::vector<api::FmStationView> fmViewsOf(
+[[nodiscard]] std::vector<api::FmStationHit> fmHitsOf(
     const radio::IScanSource& source);
 
 /// Every DAB service published.
-[[nodiscard]] std::vector<api::DabStationView> dabViewsOf(
+[[nodiscard]] std::vector<api::DabStationHit> dabHitsOf(
     const radio::IScanSource& source);
 
 /// The spectrum of the last report; Idle and empty when the last operation
@@ -24,7 +25,7 @@ namespace radio_api {
     const radio::IScanSource& source);
 
 /// What a Find that ended says.
-[[nodiscard]] api::SearchView searchViewOf(const radio::IScanSource& source,
-                                           const radio::ScanReport& report);
+[[nodiscard]] api::ScanOutcome outcomeOf(const radio::IScanSource& source,
+                                         const radio::ScanReport& report);
 
 }  // namespace radio_api
