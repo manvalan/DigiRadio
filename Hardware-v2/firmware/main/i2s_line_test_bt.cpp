@@ -99,6 +99,8 @@ const std::string kNa = "NA";
 /** AT+PROFILE bits (Feasycom AT manual, profile table; 2b/Q1). */
 constexpr int kProfileA2dpSink = 1 << 5;
 constexpr int kProfileA2dpSource = 1 << 6;
+constexpr int kProfileAvrcpController = 1 << 7;
+constexpr int kProfileAvrcpTarget = 1 << 8;
 
 /** AT commands to the BT1058 over UART1; every line goes in the log. */
 class Bt1058At {
@@ -678,14 +680,19 @@ void putBack(Bt1058At& at, const char* cmd, const char* key, const std::string& 
            && same("AT+PROFILE", "PROFILE", v.prof);
 }
 
-/** V2.1.2: source role by AT+PROFILE. First source added to sink (235 from
- *  171); if the module refuses or does not read it back, source alone
- *  (sink bit off, 203). AUXCFG 3 = I2S input, I2SCFG 35. Every answer is
+/** V2.1.2: source role by AT+PROFILE: source on and sink off (203 from
+ *  171); if refused or not read back, also AVRCP Target for Controller
+ *  (331). AUXCFG 3 = I2S input, I2SCFG 35. Every answer is
  *  in the AT log. */
 [[nodiscard]] bool setSourceByProfile(Bt1058At& at, int profile)
 {
-    const int tries[2] = {profile | kProfileA2dpSource,
-                          (profile | kProfileA2dpSource) & ~kProfileA2dpSink};
+    // Feasycom support (Aug. 2026, before V2.1.2): "A2DP Source and A2DP
+    // Sink cannot operate simultaneously (you can configure this with
+    // AT+PROFILE)". So source ON and sink OFF (171 -> 203); then also AVRCP
+    // Target in place of Controller, the usual pair for a source (-> 331).
+    const int sourceOnly = (profile | kProfileA2dpSource) & ~kProfileA2dpSink;
+    const int tries[2] = {sourceOnly,
+                          (sourceOnly & ~kProfileAvrcpController) | kProfileAvrcpTarget};
     for (const int p : tries) {
         at.note("provo AT+PROFILE=" + std::to_string(p) + "\n");
         const bool sent = at.command("AT+PROFILE=" + std::to_string(p));
