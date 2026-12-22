@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A5FE-EE63-24C7-99CA
+// uses-cert: stamp-file GOLD FC9F-E130-84EB-365D
 /// @file
 /// Values that the FM host tests expect, worked out from the datasheet
 /// (AN649) and the legacy driver, not from the code under test.
@@ -20,8 +20,11 @@ constexpr std::uint16_t kMidChipUnits = 10000;
 constexpr std::uint32_t kBelowBandKhz = 87400;
 constexpr std::uint32_t kAboveBandKhz = 108100;
 
-/// Inside the band but between two channels.
-constexpr std::uint32_t kOffGridKhz = 100050;
+/// Inside the band but between two channels of the 50 kHz grid.
+constexpr std::uint32_t kOffGridKhz = 100020;
+
+/// Italian station on the 50 kHz grid (101.55 MHz): must be tunable.
+constexpr std::uint32_t kHalfChannelKhz = 101550;
 
 /// Length of an FM_TUNE_FREQ command.
 constexpr std::size_t kTuneLength = 7;

@@ -1,7 +1,7 @@
-// uses-cert: stamp-file GOLD 7757-B97D-DE02-6D36
+// uses-cert: stamp-file GOLD EB4C-B2FC-2CDE-8811
 /// @file
-/// ESP-IDF forwarder of the restart seam. The delay runs in the calling task,
-/// so the caller must have sent its reply before it asks for a restart.
+/// ESP-IDF forwarder of the restart seam. The delay runs in the calling task:
+/// a caller that still has a reply to send goes through DeferredRestart.
 
 #include "boot_shell/idf_restart_api.hpp"
 

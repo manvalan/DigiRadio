@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 876A-8A19-4720-70CF
+// uses-cert: stamp-file GOLD F7E6-328A-2FA4-A641
 /// @file
 /// Host tests of the host load of one image, piece by piece.
 
@@ -25,7 +25,7 @@ struct Rig {
 }  // namespace
 
 /// An image one byte longer than two pieces needs three host loads.
-// uses-cert: stamp GOLD 8EA5-2283-10D4-32B6
+// uses-cert: stamp GOLD AB98-7E26-7AB2-64DB
 TEST(ImageStreamer, CutsTheImageInPieces)
 {
     Rig rig;
@@ -33,8 +33,9 @@ TEST(ImageStreamer, CutsTheImageInPieces)
     EXPECT_TRUE(rig.streamer.load(image).has_value());
     ASSERT_EQ(rig.bench.chip.loads().size(),
               radio_test::kThreeChunkTransfers.size());
-    EXPECT_TRUE(std::ranges::equal(rig.bench.chip.loads(),
-                                   radio_test::kThreeChunkTransfers));
+    EXPECT_TRUE(std::ranges::equal(
+        radio_test::sizesOf(rig.bench.chip.loads()),
+        radio_test::kThreeChunkTransfers));
 }
 
 /// An image that reads short is a bus error.

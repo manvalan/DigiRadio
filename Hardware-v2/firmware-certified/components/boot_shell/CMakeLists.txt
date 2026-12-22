@@ -13,6 +13,7 @@ idf_component_register(
         "src/idf_reset_api.cpp"
         "src/idf_gpio_api.cpp"
         "src/idf_restart_api.cpp"
+        "src/deferred_restart.cpp"
         "src/idf_wifi_api.cpp"
         "src/wifi_config_field.cpp"
         "src/network_stack.cpp"

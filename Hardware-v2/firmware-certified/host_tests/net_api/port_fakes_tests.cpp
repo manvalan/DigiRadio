@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD A601-7D56-BC3C-16A2
+// uses-cert: stamp-file GOLD 7E3D-A975-8C6A-B816
 /// @file
 /// The fake ports count queries apart from commands.
 
 #include <gtest/gtest.h>
 
 #include "fake_audio_control.hpp"
+#include "fake_stored_audio_profile.hpp"
 #include "fake_tuner_control.hpp"
 
 namespace {
@@ -32,6 +33,19 @@ TEST(PortFakesTest, AudioFailureIsAnsweredAndTheCallCounted)
 
     EXPECT_EQ(outcome.error(), api::PortFailure::Timeout);
     EXPECT_EQ(audio.calls.mutations, 1U);
+}
+
+/// The stored profile port answers the scripted failure and counts the call.
+// uses-cert: stamp GOLD AC69-DC34-A352-FF46
+TEST(PortFakesTest, StoredProfileFailureIsAnsweredAndTheCallCounted)
+{
+    api_test::FakeStoredAudioProfile profile;
+    profile.failure = api::PortFailure::AnalogOff;
+
+    const auto outcome = profile.reapply();
+
+    EXPECT_EQ(outcome.error(), api::PortFailure::AnalogOff);
+    EXPECT_EQ(profile.reapplications, 1U);
 }
 
 }  // namespace
