@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 2678
+      "gold": 2682
     },
     "class": {
-      "gold": 2973
+      "gold": 2975
     },
     "function": {
-      "gold": 10815
+      "gold": 10820
     }
   },
   "failures": {},
@@ -45141,6 +45141,58 @@
     },
     {
       "kind": "module",
+      "name": "components/bt1058/include/bt1058/bt_module_firmware.hpp",
+      "path": "components/bt1058/include/bt1058/bt_module_firmware.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        32
+      ],
+      "sha256": "89639daeb39fc193794d0f547ead6890c0be948448873c4d2370c735d3eaee3a",
+      "metrics": {
+        "length_lines": 30,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "89AA-8DF1-46B5-D0BF",
+      "children": [
+        {
+          "kind": "class",
+          "name": "bt1058::UnknownFirmware",
+          "path": "components/bt1058/include/bt1058/bt_module_firmware.hpp",
+          "language": "cpp",
+          "lines": [
+            17,
+            23
+          ],
+          "sha256": "0fd090bcb44fc7080bcde53ff19c5cab4e499b001b580927f98148d2c4875e5c",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 1,
+            "length_lines": 7,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6A5A-5D0F-6171-C7F0",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/bt1058/include/bt1058/bt_module_session.hpp",
       "path": "components/bt1058/include/bt1058/bt_module_session.hpp",
       "language": "cpp",
@@ -45733,6 +45785,31 @@
           "children": []
         }
       ]
+    },
+    {
+      "kind": "module",
+      "name": "components/bt1058/include/bt1058/bt_version_constants.hpp",
+      "path": "components/bt1058/include/bt1058/bt_version_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        22
+      ],
+      "sha256": "b229b0de0e3ce60a42a74a1026b866865f3bc4b5be7fdf8483bc3147504efd19",
+      "metrics": {
+        "length_lines": 21,
+        "max_line_width": 69,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "82A7-B7E0-78BA-4170",
+      "children": []
     },
     {
       "kind": "module",
@@ -49348,6 +49425,128 @@
               "children": []
             }
           ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/bt1058/src/bt_module_firmware.cpp",
+      "path": "components/bt1058/src/bt_module_firmware.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        52
+      ],
+      "sha256": "92e753d0a5d43ad240195aefcd31bf597ec3f420df09d714af12db1e1035eb24",
+      "metrics": {
+        "length_lines": 50,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "2986-DCEE-C8E3-BF59",
+      "children": [
+        {
+          "kind": "class",
+          "name": "bt1058::NamedVersion",
+          "path": "components/bt1058/src/bt_module_firmware.cpp",
+          "language": "cpp",
+          "lines": [
+            18,
+            21
+          ],
+          "sha256": "89f99f99a15c92524d6edc98c5e914e2cf7ac4c50223bf9557263cdb46495594",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 4,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2598-5A61-0B2C-4FE5",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "bt1058::versionField",
+          "path": "components/bt1058/src/bt_module_firmware.cpp",
+          "language": "cpp",
+          "lines": [
+            29,
+            37
+          ],
+          "sha256": "48a283e6d5c627c3b9b1eb7a39d2a629d24d738e49a321cf2a3aecf1cd3d366b",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 9,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "576C-DD1E-7AF3-6DFF",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "bt1058::parseModuleFirmware",
+          "path": "components/bt1058/src/bt_module_firmware.cpp",
+          "language": "cpp",
+          "lines": [
+            41,
+            50
+          ],
+          "sha256": "2ac0243c28a722492c90442335a3311743380ea32b07254baf2594dd892ba062",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 10,
+            "max_line_width": 78,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "80A2-3734-EBC7-6F40",
+          "children": []
         }
       ]
     },
@@ -325091,6 +325290,137 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/bt1058/bt_version_tests.cpp",
+      "path": "host_tests/bt1058/bt_version_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        53
+      ],
+      "sha256": "1a8f70df717fd70b10ab6ef8e44adad22618a5c3e4b3005a9a78d8ab02c89e46",
+      "metrics": {
+        "length_lines": 49,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "1708-28E2-0F88-F31F",
+      "children": [
+        {
+          "kind": "function",
+          "name": "TEST(ModuleFirmwareTest,TheKnownVersionsAreRecognised)",
+          "path": "host_tests/bt1058/bt_version_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            21,
+            29
+          ],
+          "sha256": "48c987755bd36dce58109570d515b34a0cc965c5ce8976d36d23b46f0286ee80",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4E88-37AA-0F08-A4C4",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ModuleFirmwareTest,AnythingElseIsUnknownWithItsText)",
+          "path": "host_tests/bt1058/bt_version_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            33,
+            42
+          ],
+          "sha256": "199634fafa89c126ebe3ab22849cf39378564a2626f7d07a2e0a4e4fe02d6666",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "FCA2-50CE-0D3A-F4B3",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ModuleFirmwareTest,AnUnknownTextIsBounded)",
+          "path": "host_tests/bt1058/bt_version_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            46,
+            51
+          ],
+          "sha256": "854d70b450973d9bf1908f5db615e0c6274bf4e63b2c56aa952f7c2568129f3e",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "44A6-8160-B7CB-F8AD",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/commands/command_dispatcher_tests.cpp",
       "path": "host_tests/commands/command_dispatcher_tests.cpp",
       "language": "cpp",
@@ -517518,7 +517848,7 @@
       "language": "cpp",
       "lines": [
         2,
-        268
+        269
       ],
       "sha256": "152958833948bb6814797e2148867a4b6715a7bd4dc9c566db44c466d3b174ab",
       "metrics": {
@@ -517697,8 +518027,8 @@
           "path": "main/audio_wiring.hpp",
           "language": "cpp",
           "lines": [
-            171,
-            183
+            172,
+            184
           ],
           "sha256": "bae1d1a7990974d5e33cffd41cbe5eb8ed38ffbd94dcc135add03c0a1c97e5d9",
           "metrics": {
@@ -517723,8 +518053,8 @@
           "path": "main/audio_wiring.hpp",
           "language": "cpp",
           "lines": [
-            187,
-            200
+            188,
+            201
           ],
           "sha256": "0c23971acc1baf1f853a8bbc281f8f4a3b62f28f2e887b0a28020bdd3dc84f3c",
           "metrics": {
@@ -517749,8 +518079,8 @@
           "path": "main/audio_wiring.hpp",
           "language": "cpp",
           "lines": [
-            204,
-            218
+            205,
+            219
           ],
           "sha256": "12c48c68bd20f84c50cb3bdbddb75b153d12b889861436087181e2d7e55990e3",
           "metrics": {
@@ -517775,8 +518105,8 @@
           "path": "main/audio_wiring.hpp",
           "language": "cpp",
           "lines": [
-            223,
-            243
+            224,
+            244
           ],
           "sha256": "b1de92aeb05ad67191742ec9188fcd1ecf8e716de8cbe2ca3ac49cfe7fd8d1b8",
           "metrics": {
@@ -517801,8 +518131,8 @@
           "path": "main/audio_wiring.hpp",
           "language": "cpp",
           "lines": [
-            247,
-            258
+            248,
+            259
           ],
           "sha256": "624a022191ed3ae4b536ee15e730af5b46b8ea2146315c9550d1c9f814d00cac",
           "metrics": {
@@ -525929,5 +526259,5 @@
       ]
     }
   ],
-  "certificate_id": "1807-BC4E-17F0-4922"
+  "certificate_id": "3258-1B5B-40EB-36CC"
 }

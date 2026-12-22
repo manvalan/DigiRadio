@@ -3386,3 +3386,10 @@ add_executable(not_composed_tests composition/not_composed_tests.cpp)
 target_link_libraries(not_composed_tests PRIVATE composition
   GTest::gtest_main)
 add_test(NAME not_composed_tests COMMAND not_composed_tests)
+
+# BT1058 firmware versions.
+target_sources(bt1058 PRIVATE
+  ../components/bt1058/src/bt_module_firmware.cpp)
+add_executable(bt_version_tests bt1058/bt_version_tests.cpp)
+target_link_libraries(bt_version_tests PRIVATE bt1058 GTest::gtest_main)
+add_test(NAME bt_version_tests COMMAND bt_version_tests)
