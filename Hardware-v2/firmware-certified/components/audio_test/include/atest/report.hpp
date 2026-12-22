@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4B2B-F170-04B2-3D15
+// uses-cert: stamp-file GOLD 602C-BDDB-DD46-32A6
 /// @file
 /// What the audio test says of each line and of the whole.
 #pragma once
@@ -97,14 +97,27 @@ enum class Overall : std::uint8_t { Pass, PassWithNotRun, Fail, Aborted };
 /// Whether what the test changed was put back.
 enum class Restore : std::uint8_t { Done, Failed };
 
+/// Why the test was not admitted: nothing was touched.
+enum class Refusal : std::uint8_t {
+    AnalogOff,
+    Updating,
+    RestartScheduled,
+    Fading,
+    BridgeOpen,
+    DspLoading,
+    DspUnavailable,
+};
+
 /// The whole report.
-// uses-cert: stamp GOLD A341-BC95-B0CF-5E06
+// uses-cert: stamp GOLD 7500-10FE-7DB7-7A7A
 struct AudioTestReport {
     /// One result for each AudioLine; NotStarted until tried.
     std::array<LineResult, kAudioLineCount> lines{LineNotRun{},
         LineNotRun{}, LineNotRun{}, LineNotRun{}, LineNotRun{}};
     /// The verdict.
     Overall overall = Overall::Aborted;
+    /// Set when the test was refused.
+    std::optional<Refusal> refused{};
     /// Volume, output mute and test signal.
     Restore restore = Restore::Done;
     /// When the test began.

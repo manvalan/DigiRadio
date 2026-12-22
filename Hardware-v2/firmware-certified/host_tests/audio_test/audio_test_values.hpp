@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E804-2265-636B-ED67
+// uses-cert: stamp-file GOLD 873A-86EF-1C9C-52D3
 /// @file
 /// Values of the audio test tests. Values only.
 #pragma once
@@ -24,5 +24,13 @@ constexpr core::Delay<core::ms> kLateReading{500};
 /// What the ESP32 hears.
 constexpr core::Level<core::ddBFS> kHeardRms{-230};
 constexpr core::Level<core::ddBFS> kHeardTone{-200};
+
+/// A volume a test starts from, other than kUserVolume.
+constexpr core::VolumeLevel kOtherVolume =
+    core::VolumeLevel::fixed(core::Level<core::ddB>{-550});
+/// More than the whole test may take.
+constexpr core::Delay<core::ms> kTooLong{31000};
+/// Meters armed by a run with every line: two, two, two and none.
+constexpr std::size_t kMeasuresOfAFullRun = 6;
 
 }  // namespace atest::fakes

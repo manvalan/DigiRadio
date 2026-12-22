@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 21ED-7C9C-3B7E-FF45
+// uses-cert: stamp-file GOLD F565-472A-D955-32EB
 /// @file
 /// Times, levels and tones of the audio test. Values only.
 #pragma once
@@ -15,6 +15,9 @@ namespace atest {
 
 /// Lines the test tries.
 constexpr std::size_t kAudioLineCount = 5;
+
+/// Time after which the test gives up the lines not yet tried.
+constexpr core::Delay<core::ms> kWholeTestTimeout{30000};
 
 /// Wait after the source or its tone changes.
 constexpr core::Delay<core::ms> kSettleAfterSource{1000};
