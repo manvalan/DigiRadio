@@ -25,7 +25,7 @@
       "gold": 2675
     },
     "class": {
-      "gold": 2968
+      "gold": 2970
     },
     "function": {
       "gold": 10809
@@ -516836,11 +516836,11 @@
       "language": "cpp",
       "lines": [
         2,
-        195
+        199
       ],
-      "sha256": "35689b00186896be83f3aa0817f7eabcbab3ef697f66c30fa7eb2d7bcab51f22",
+      "sha256": "18c5a364273b5aa56f2a79c88aba62cec2b5a1ccf92a52f9e4f557b76fae81d4",
       "metrics": {
-        "length_lines": 181,
+        "length_lines": 185,
         "max_line_width": 79,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -516851,7 +516851,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "EB55-4464-EEFE-343B",
+      "stamp": "48C4-2140-AA9F-4ACE",
       "children": [
         {
           "kind": "class",
@@ -517169,39 +517169,60 @@
           ]
         },
         {
-          "kind": "function",
-          "name": "firmware::DspExchange::DspExchange",
+          "kind": "class",
+          "name": "firmware::DspExchange",
           "path": "main/audio_wiring.cpp",
           "language": "cpp",
           "lines": [
             108,
-            111
+            115
           ],
-          "sha256": "99bf2e5417ddacdd30b29ee0f6f6abc5e4fc78499c9e85a0c6df4337d39a50ac",
+          "sha256": "597a1e8e801c237c491d00e72d02cb08536de35265b4eb259adb94949db58148",
           "metrics": {
-            "cyclomatic_complexity": 1,
-            "parameter_count": 0,
-            "length_lines": 4,
-            "max_line_width": 65,
-            "generic_name": false,
-            "swallowed_errors": 0,
-            "magic_numbers": 0,
-            "max_nesting": 0,
-            "return_count": 0,
-            "boolean_parameters": 0,
-            "activated_objects": 0,
-            "global_statements": 0,
-            "mixes_command_and_query": false,
-            "has_docstring": true,
-            "is_public": false,
-            "duplicate_count": 0
+            "length_lines": 8
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "5BBF-B3B1-BD3A-D3FD",
-          "children": []
+          "stamp": "B123-D2E6-CD9F-DC00",
+          "children": [
+            {
+              "kind": "function",
+              "name": "firmware::DspExchange::DspExchange",
+              "path": "main/audio_wiring.cpp",
+              "language": "cpp",
+              "lines": [
+                108,
+                115
+              ],
+              "sha256": "33bdd5ee7d61a81e8f8fb24f62f4f82418706b4658b3cc3df4201228fffa7319",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 8,
+                "max_line_width": 40,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "8ADC-0EF8-2A0F-A5FB",
+              "children": []
+            }
+          ]
         },
         {
           "kind": "class",
@@ -517209,8 +517230,8 @@
           "path": "main/audio_wiring.cpp",
           "language": "cpp",
           "lines": [
-            115,
-            130
+            119,
+            134
           ],
           "sha256": "8be1c68309b472bf4cfd205a9e084086edf2c3a0ac939bb4f5bba259d0960f10",
           "metrics": {
@@ -517228,8 +517249,8 @@
               "path": "main/audio_wiring.cpp",
               "language": "cpp",
               "lines": [
-                115,
-                130
+                119,
+                134
               ],
               "sha256": "c5da517d8a1d115e35043301cf9bf12003b0e7e6fc08459e9c15264f37e33ecb",
               "metrics": {
@@ -517265,8 +517286,8 @@
           "path": "main/audio_wiring.cpp",
           "language": "cpp",
           "lines": [
-            134,
-            142
+            138,
+            146
           ],
           "sha256": "8a9260bb3bdcf9d3bb5e6f8f76f732d6cf8bd729b66c80d4883ce2c8c402c9c0",
           "metrics": {
@@ -517284,8 +517305,8 @@
               "path": "main/audio_wiring.cpp",
               "language": "cpp",
               "lines": [
-                134,
-                142
+                138,
+                146
               ],
               "sha256": "5be21bc8d50e94f2e807647338575e989d720b9149590469fd196663500f8c3c",
               "metrics": {
@@ -517315,7 +517336,7 @@
                   "value": 4,
                   "threshold": 3,
                   "operator": "<=",
-                  "line": 134,
+                  "line": 138,
                   "suppressed": false
                 }
               ],
@@ -517333,8 +517354,8 @@
           "path": "main/audio_wiring.cpp",
           "language": "cpp",
           "lines": [
-            146,
-            151
+            150,
+            155
           ],
           "sha256": "4ddd072cb197f213595d1c06d4c7866d36e805670a8009da6cb17a67aad576fb",
           "metrics": {
@@ -517352,8 +517373,8 @@
               "path": "main/audio_wiring.cpp",
               "language": "cpp",
               "lines": [
-                146,
-                151
+                150,
+                155
               ],
               "sha256": "1416628f24eeac2b965834a35778e134ccada60570ea7e78d5a75e9b4293bf12",
               "metrics": {
@@ -517389,8 +517410,8 @@
           "path": "main/audio_wiring.cpp",
           "language": "cpp",
           "lines": [
-            158,
-            166
+            162,
+            170
           ],
           "sha256": "cae23255a75abde64e8479c676b704202c2df0975228f94d956f9ca27a89088f",
           "metrics": {
@@ -517424,8 +517445,8 @@
           "path": "main/audio_wiring.cpp",
           "language": "cpp",
           "lines": [
-            171,
-            186
+            175,
+            190
           ],
           "sha256": "e7278b71cd7054829892199707ef65805494ea75604c59d7249bf3476a7f346c",
           "metrics": {
@@ -517459,8 +517480,8 @@
           "path": "main/audio_wiring.cpp",
           "language": "cpp",
           "lines": [
-            189,
-            193
+            193,
+            197
           ],
           "sha256": "2f51235dffeb0acb2fe1ff0215fdc0c5b18a5ef978004b27882388e3635994a8",
           "metrics": {
@@ -517497,11 +517518,11 @@
       "language": "cpp",
       "lines": [
         2,
-        246
+        271
       ],
-      "sha256": "be87a790f3b81bad8aec770c97abf0cda63ee93d76f4e06ba9e327efb1a5748d",
+      "sha256": "44206795806a231ccf455fd8192a25994edae1d4b1ce2e7eb816c46d5181091f",
       "metrics": {
-        "length_lines": 235,
+        "length_lines": 259,
         "max_line_width": 79,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -517512,7 +517533,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "DC86-CD43-5234-9EE7",
+      "stamp": "E214-258A-1ABD-824E",
       "children": [
         {
           "kind": "class",
@@ -517520,8 +517541,8 @@
           "path": "main/audio_wiring.hpp",
           "language": "cpp",
           "lines": [
-            57,
-            69
+            60,
+            72
           ],
           "sha256": "7b4b621064d04454abc4112fbd42c95724a421a4821c3b9dbea38793b2d65871",
           "metrics": {
@@ -517546,8 +517567,8 @@
           "path": "main/audio_wiring.hpp",
           "language": "cpp",
           "lines": [
-            74,
-            93
+            77,
+            96
           ],
           "sha256": "9b13a63944eb35e0c358af1b7889bb96fc64f0864d08f28c1e7925f40c43fbf4",
           "metrics": {
@@ -517572,8 +517593,8 @@
           "path": "main/audio_wiring.hpp",
           "language": "cpp",
           "lines": [
-            97,
-            109
+            100,
+            112
           ],
           "sha256": "a5e08e96a51ad2a0c397058dec27ff030203ff815fa8704353c643d64ec68702",
           "metrics": {
@@ -517598,8 +517619,8 @@
           "path": "main/audio_wiring.hpp",
           "language": "cpp",
           "lines": [
-            113,
-            131
+            116,
+            134
           ],
           "sha256": "7d46cecc59b8583dff40bcf4839a9963ef08663ddea57fb100fccd653d237999",
           "metrics": {
@@ -517624,8 +517645,8 @@
           "path": "main/audio_wiring.hpp",
           "language": "cpp",
           "lines": [
-            135,
-            144
+            138,
+            147
           ],
           "sha256": "c33b62d15004e84e27e20bd59b196ae6b656fccbc989c24caf24dd1b8db89ae1",
           "metrics": {
@@ -517650,8 +517671,8 @@
           "path": "main/audio_wiring.hpp",
           "language": "cpp",
           "lines": [
-            148,
-            164
+            151,
+            167
           ],
           "sha256": "52598e502ff64ea04b3f713c7d827509b51d7aabfb33048a510fff8290156216",
           "metrics": {
@@ -517672,12 +517693,38 @@
         },
         {
           "kind": "class",
+          "name": "firmware::DspExchange",
+          "path": "main/audio_wiring.hpp",
+          "language": "cpp",
+          "lines": [
+            171,
+            189
+          ],
+          "sha256": "fae8a38afef92c9cebc29b1c69154adba514cfe6cfe2fcec282455bf3df29a47",
+          "metrics": {
+            "field_count": 7,
+            "method_count": 1,
+            "length_lines": 19,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F003-1713-41EB-4F04",
+          "children": []
+        },
+        {
+          "kind": "class",
           "name": "firmware::DspTaskParts",
           "path": "main/audio_wiring.hpp",
           "language": "cpp",
           "lines": [
-            168,
-            181
+            193,
+            206
           ],
           "sha256": "0c23971acc1baf1f853a8bbc281f8f4a3b62f28f2e887b0a28020bdd3dc84f3c",
           "metrics": {
@@ -517702,8 +517749,8 @@
           "path": "main/audio_wiring.hpp",
           "language": "cpp",
           "lines": [
-            185,
-            199
+            210,
+            224
           ],
           "sha256": "12c48c68bd20f84c50cb3bdbddb75b153d12b889861436087181e2d7e55990e3",
           "metrics": {
@@ -517728,8 +517775,8 @@
           "path": "main/audio_wiring.hpp",
           "language": "cpp",
           "lines": [
-            204,
-            224
+            229,
+            249
           ],
           "sha256": "b1de92aeb05ad67191742ec9188fcd1ecf8e716de8cbe2ca3ac49cfe7fd8d1b8",
           "metrics": {
@@ -517754,8 +517801,8 @@
           "path": "main/audio_wiring.hpp",
           "language": "cpp",
           "lines": [
-            228,
-            237
+            253,
+            262
           ],
           "sha256": "cd8bc89ef6e28e83f17d792349fe99eccae7665b8044a7738680fb5ab056f068",
           "metrics": {
@@ -525527,5 +525574,5 @@
       ]
     }
   ],
-  "certificate_id": "576F-C62A-F9F3-BD44"
+  "certificate_id": "D1B7-E816-2A3C-BDA4"
 }

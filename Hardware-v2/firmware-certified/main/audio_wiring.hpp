@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DC86-CD43-5234-9EE7
+// uses-cert: stamp-file GOLD E214-258A-1ABD-824E
 /// @file
 /// The audio side of the board: the single owner of SPI2, shared by the
 /// tuner and the DSP, and the DSP with its own supervised task.
@@ -32,6 +32,9 @@
 #include "dsp/verified_stage_writer.hpp"
 #include "dsp_ports/audio_control_adapter.hpp"
 #include "dsp_ports/dsp_sound.hpp"
+#include "dsp_ports/mute_adapter.hpp"
+#include "dsp_ports/source_route_adapter.hpp"
+#include "dsp_ports/volume_adapter.hpp"
 #include "dsp_shell/absent_board_options.hpp"
 #include "dsp_shell/dsp_clock_adapter.hpp"
 #include "dsp_shell/dsp_periodic.hpp"
@@ -161,6 +164,28 @@ struct DspCore {
     dsp::SoundControls sound;
     /// Paths and outputs.
     dsp::PathControls paths;
+};
+
+/// What the other tasks exchange with the DSP task, and the ports over it.
+// uses-cert: stamp GOLD F003-1713-41EB-4F04
+struct DspExchange {
+    /// Builds the ports over an empty mailbox; sends nothing.
+    DspExchange() noexcept;
+
+    /// Commands towards the DSP task.
+    dsp::AudioMailbox mailbox;
+    /// Status the DSP task publishes.
+    dsp::AudioSnapshot snapshot;
+    /// The sound section of the audio profile.
+    dsp_ports::DspSound sound;
+    /// The audio port of the HTTP routes.
+    dsp_ports::AudioControlAdapter control;
+    /// Volume of the services.
+    dsp_ports::VolumeAdapter volume;
+    /// Source mute of the services.
+    dsp_ports::MuteAdapter mute;
+    /// Source route of the services.
+    dsp_ports::SourceRouteAdapter route;
 };
 
 /// The parts the task of the DSP stands on.
