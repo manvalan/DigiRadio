@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F079-714C-A812-8D2E
+// uses-cert: stamp-file GOLD 1C4B-F506-741C-0410
 /// @file
 /// The JSON of the service list and of the seek answer.
 
@@ -39,11 +39,12 @@ std::string serializeServices(std::span<const DabServiceView> services)
     return body.str();
 }
 
-// uses-cert: stamp GOLD D22A-B540-7813-06F2
-std::string serializeSeekResult(std::uint32_t frequencyKhz)
+// uses-cert: stamp GOLD 1233-A055-6310-411C
+std::string serializeSeekResult(core::Frequency<core::kHz> frequency)
 {
     JsonBuilder body;
-    body.addUnsigned(keys::kFrequencyKhz, frequencyKhz);
+    body.addUnsigned(keys::kFrequencyKhz,
+        static_cast<std::uint64_t>(frequency.value()));
     return body.str();
 }
 

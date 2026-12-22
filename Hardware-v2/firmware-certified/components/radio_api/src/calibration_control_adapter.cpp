@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D9DA-02FC-C578-869A
+// uses-cert: stamp-file GOLD DED0-4AF8-2FA0-9EB5
 /// @file
 /// The calibration port over the queue of the radio task.
 
@@ -11,44 +11,67 @@
 
 namespace radio_api {
 
-// uses-cert: stamp GOLD 08DD-F97A-91ED-FE85
+// uses-cert: stamp GOLD E9D8-A71C-11CF-7971
 CalibrationControlAdapter::CalibrationControlAdapter(
-    IRadioCommandQueue& queue, const core::IMonotonicClock& clock) noexcept
-    : queue_(queue), clock_(clock)
+    IRadioCommandQueue& queue, const core::IMonotonicClock& clock,
+    const radio::IAnalogState& analog) noexcept
+    : queue_(queue), clock_(clock), analog_(analog)
 {
 }
 
 std::expected<api::CrystalProposalView, api::CalibrationFailure>
-// uses-cert: stamp GOLD 05D2-DE69-F55F-7D4B
+// uses-cert: stamp GOLD C0BA-2912-C3B9-8CCC
 CalibrationControlAdapter::measureCrystal(
     const api::CrystalMeasureRequest& request)
 {
-    return measureCommandOf(request)
-        .and_then([&](const radio::command::MeasureCrystal& command) {
+    const core::PowerEpoch measured = analog_.powerCycles();
+    const auto answer = measureCommandOf(request).and_then(
+        [&](const radio::command::MeasureCrystal& command) {
             return run(command, kMeasureReplyBudget);
-        })
-        .transform([](const auto& answer) {
-            return proposalViewOf(
-                std::get<radio::CrystalProposal>(answer));
         });
+    if (!answer) {
+        memory_.forget();
+        return std::unexpected(answer.error());
+    }
+    const auto& proposal = std::get<radio::CrystalProposal>(*answer);
+    memory_.keep(proposal.proposed, measured);
+    return proposalViewOf(proposal);
 }
 
 std::expected<api::CrystalAppliedView, api::CalibrationFailure>
-// uses-cert: stamp GOLD 0BB0-17DA-DC81-64AF
+// uses-cert: stamp GOLD BEBB-E7A7-B037-5F9C
 CalibrationControlAdapter::applyCrystal(const api::CrystalChange& change)
 {
     return applyCommandOf(change)
         .and_then([&](const radio::command::ApplyCrystal& command) {
+            return confirmed(command);
+        })
+        .and_then([&](const radio::command::ApplyCrystal& command) {
             return run(command, kApplyReplyBudget);
         })
-        .transform([](const auto& answer) {
+        .transform([&](const auto& answer) {
+            memory_.forget();
             return appliedViewOf(std::get<radio::ApplyReport>(answer));
         });
 }
 
+std::expected<radio::command::ApplyCrystal, api::CalibrationFailure>
+// uses-cert: stamp GOLD CB80-291C-1C3E-D503
+CalibrationControlAdapter::confirmed(
+    const radio::command::ApplyCrystal& command) const
+{
+    if (!analog_.analogOn()) {
+        return std::unexpected(api::CalibrationFailure::AnalogOff);
+    }
+    if (!memory_.confirms(command, analog_.powerCycles())) {
+        return std::unexpected(api::CalibrationFailure::NotMeasured);
+    }
+    return command;
+}
+
 std::expected<radio::CalibrationOutcome::value_type,
               api::CalibrationFailure>
-// uses-cert: stamp GOLD 1E28-82A2-3E6C-587A
+// uses-cert: stamp GOLD 700A-8A12-3A8C-670E
 CalibrationControlAdapter::run(const radio::command::Calibration& request,
                                core::Delay<core::ms> budget)
 {

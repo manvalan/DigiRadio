@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D5E1-A3FF-5FAD-14CF
+// uses-cert: stamp-file GOLD 65DE-342C-AAE6-AADF
 /// @file
 /// Settings the plan gives the running application. Source: legacy driver
 /// Si4684Driver.cpp, configureAfterBoot (lines 572 to 733). Page numbers are
@@ -26,7 +26,9 @@ constexpr KiloHertz kSeekStep{50};
 constexpr DbMicroVolt kValidRssiThreshold{5};
 constexpr Decibel kValidSnrThreshold{3};
 
-/// RDS groups before the interrupt (legacy line 672); no page quoted.
+/// RDS groups before the interrupt (legacy line 672). With
+/// FM_RDS_CONFIG (0x3C02, tolerances of blocks B and C/D at 2) these are
+/// inside what AN649 p.113-114 allows (0x3C01: 0 to 25; 0x3C02: 0 to 2).
 constexpr std::uint8_t kRdsFifoGroups = 1;
 
 }  // namespace radio

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 882B-933D-BEEE-2F38
+// uses-cert: stamp-file GOLD 06A3-3893-3DD5-9737
 /// @file
 /// Length limits of Wi-Fi credentials, from the IEEE 802.11 and WPA2 rules.
 #pragma once
@@ -18,6 +18,11 @@ constexpr std::size_t kWifiPassphraseMinBytes = 8;
 
 /// Longest WPA2 passphrase in bytes.
 constexpr std::size_t kWifiPassphraseMaxBytes = 63;
+
+/// Hexadecimal digits of a pre-shared key given in place of a passphrase
+/// (IEEE 802.11i). It is also the size of the driver's password field, which
+/// such a key fills with no terminator.
+constexpr std::size_t kWifiPskHexDigits = 64;
 
 /// Longest time a Wi-Fi scan takes, as seen in the emulator (about 2.4 s); to
 /// be confirmed on the board.

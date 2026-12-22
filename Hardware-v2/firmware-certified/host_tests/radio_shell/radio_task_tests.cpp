@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AF53-6C7B-8995-1902
+// uses-cert: stamp-file GOLD 1F9B-7BA9-2B11-04C1
 /// @file
 /// Host tests of the loop of the radio task, without FreeRTOS.
 
@@ -8,9 +8,13 @@
 #include <gtest/gtest.h>
 
 #include "mailbox_test_constants.hpp"
+#include "radio/rds_job.hpp"
 #include "radio_shell/radio_task.hpp"
 #include "radio_shell/task_period_constants.hpp"
+#include "fake_band.hpp"
+#include "scan_test_constants.hpp"
 #include "service_rig.hpp"
+#include "service_test_constants.hpp"
 
 namespace {
 
@@ -59,15 +63,49 @@ private:
     radio_test::FakeRadioTime& time_;
 };
 
+/// Activities whose job is due when the test says, and only counted.
+// uses-cert: stamp GOLD BD8E-27F9-1026-9471
+class FakeActivities final : public radio::IRadioActivities {
+public:
+    // uses-cert: stamp GOLD 6662-F0FD-C7AF-02F7
+    explicit FakeActivities(const core::IMonotonicClock& clock) noexcept
+        : clock_(clock)
+    {
+    }
+
+    // uses-cert: stamp GOLD BEA5-7605-0BFC-FA7F
+    void afterCommand(radio::RadioService&) override { ++followed; }
+
+    // uses-cert: stamp GOLD E6C8-0CAB-97B3-BD55
+    void runDue(radio::RadioService&) override { ++runs; }
+
+    // uses-cert: stamp GOLD E4D4-9612-F7E0-58D8
+    [[nodiscard]] core::Instant<core::ms> nextDue() const override
+    {
+        const core::Delay<core::ms> later =
+            kRefreshPeriod + kRefreshPeriod;
+        return alwaysDue ? clock_.now() : clock_.now() + later;
+    }
+
+    bool alwaysDue{false};
+    int runs{0};
+    int followed{0};
+
+private:
+    const core::IMonotonicClock& clock_;
+};
+
 /// The task over a service on the bench.
-// uses-cert: stamp GOLD BFF6-C4CC-23EE-4BD6
+// uses-cert: stamp GOLD BDAD-9844-0FF5-7809
 struct Rig {
     radio_test::ServiceRig radio;
     BenchSignals signals{radio.bench.time};
     radio_shell::RadioMailbox mailbox{signals, radio.bench.time};
     radio::ServiceListBox lists;
-    radio_shell::RadioTask task{
-        {radio.service, mailbox, lists, radio.bench.time}};
+    FakeActivities activities{radio.bench.time};
+    radio::RdsBox programmes;
+    radio_shell::RadioTask task{{radio.service, mailbox, lists,
+                                 radio.bench.time, activities, programmes}};
 
     /// Submits, with the task stepping while the caller waits: twice at
     /// most, as the first turn may be a refresh.
@@ -183,4 +221,101 @@ TEST(RadioTask, RefreshWithTheAnalogSideOffTouchesNothing)
     }
 }
 
+/// A job that is always due does not starve the commands.
+// uses-cert: stamp GOLD EB1C-039C-434C-E917
+TEST(RadioTask, ACommandPassesUnderAJobThatIsAlwaysDue)
+{
+    Rig rig;
+    rig.activities.alwaysDue = true;
+    EXPECT_TRUE(rig.call(command::Boot{radio::Band::Fm}));
+    EXPECT_TRUE(rig.call(command::StopService{}));
+    EXPECT_GT(rig.activities.runs, 0);
+}
+
+// uses-cert: stamp GOLD 4FC0-54BC-44A7-0BAB
+TEST(RadioTask, TheActivitiesFollowEveryCommand)
+{
+    Rig rig;
+    rig.task.step();
+    const int refreshed = rig.activities.followed;
+    ASSERT_TRUE(rig.call(command::Boot{radio::Band::Fm}));
+    EXPECT_GT(rig.activities.followed, refreshed);
+}
+
+/// A task with a seek under way on a slow band.
+// uses-cert: stamp GOLD E85F-683C-D192-4C36
+struct SeekingTask : Rig {
+    // uses-cert: stamp GOLD C4A1-8EBA-6F8A-BECB
+    SeekingTask()
+    {
+        radio.chip.replies().air().fm = &band;
+        band.air(radio_test::kMidStation);
+        band.slowDown(radio_test::kSlowLooks);
+        const radio::ScanRequest seek{
+            .kind = radio::ScanKind::Seek,
+            .budget = radio_test::kAmpleBudget};
+        started = call(command::StartScan{seek});
+    }
+
+    /// Whether the seek still runs.
+    // uses-cert: stamp GOLD C4C2-BC68-A82B-E7E0
+    [[nodiscard]] bool scanning() const
+    {
+        return radio.service.scanActivity() == radio::ScanActivity::Running;
+    }
+
+    /// Steps until the seek ends, at most kMostTurns times.
+    // uses-cert: stamp GOLD 5581-D240-2674-610C
+    void stepToEnd()
+    {
+        for (std::size_t turn = 0;
+             turn < radio_test::kMostTurns && scanning(); ++turn) {
+            task.step();
+        }
+    }
+
+    radio_test::FakeBand band;
+    bool started = false;
+};
+
+// uses-cert: stamp GOLD 9741-6C23-1AE5-5736
+TEST(RadioTaskScan, givesTheScanItsTurnsUntilItEnds)
+{
+    SeekingTask rig;
+    ASSERT_TRUE(rig.started);
+
+    rig.stepToEnd();
+
+    EXPECT_FALSE(rig.scanning());
+    EXPECT_EQ(rig.radio.seams.scans.box.report().state,
+              radio::ScanState::Done);
+}
+
+// uses-cert: stamp GOLD 07D8-CC9E-5C34-5049
+TEST(RadioTaskScan, takesACommandBeforeTheNextTurn)
+{
+    SeekingTask rig;
+    rig.task.step();
+
+    EXPECT_TRUE(rig.call(command::CancelScan{}));
+
+    EXPECT_FALSE(rig.scanning());
+}
+
 }  // namespace
+
+/// The RDS a job read is published again after a command.
+// uses-cert: stamp GOLD A838-01F2-ECBF-6DE0
+TEST(RadioTask, PublishesTheRds)
+{
+    Rig rig;
+    radio::RdsBox polled;
+    radio::RdsJob job{polled};
+    rig.radio.chip.replies().answerWith(radio_test::kSeenFmRds,
+                                        radio_test::kRdsNamedPi);
+    ASSERT_TRUE(rig.call(command::Boot{radio::Band::Fm}));
+    ASSERT_TRUE(rig.radio.service.poll(job));
+    ASSERT_TRUE(rig.radio.service.poll(job));
+    ASSERT_TRUE(rig.call(command::StopService{}));
+    EXPECT_TRUE(rig.programmes.snapshot().station.programId.has_value());
+}

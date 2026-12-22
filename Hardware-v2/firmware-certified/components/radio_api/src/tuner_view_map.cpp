@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 14ED-B436-4395-0E61
+// uses-cert: stamp-file GOLD A714-D43B-9C2B-7191
 /// @file
 /// The views of the radio values.
 
@@ -49,6 +49,14 @@ std::uint8_t attenuatorLevel(const radio::RadioBoot& chip)
     return static_cast<std::uint8_t>(level.step());
 }
 
+/// The text, or nothing when it was not received.
+template <typename Text>
+// uses-cert: stamp GOLD AB8C-5F4E-DBE4-AA88
+std::string textOf(const std::optional<Text>& text)
+{
+    return text ? std::string(text->view()) : std::string{};
+}
+
 /// Adds the measure of the band of the view, and whether it is locked.
 // uses-cert: stamp GOLD 3848-A901-ABB0-EF39
 void addMeasure(api::TunerStatusView& view, const radio::RadioHealth& health)
@@ -76,6 +84,33 @@ api::TunerStatusView statusViewOf(const radio::RadioHealth& health)
     view.volume = attenuatorLevel(health.chip);
     addMeasure(view, health);
     return view;
+}
+
+// uses-cert: stamp GOLD 44DE-9703-49B5-E19C
+void addProgramme(api::TunerStatusView& view,
+                  const radio::ProgrammeMetadata& metadata)
+{
+    if (!view.dab) {
+        return;
+    }
+    api::DabProgrammeView& programme = view.dab->programme;
+    programme.dynamicLabel = api::UiText{metadata.label.text.text()};
+    programme.dlPlus = {api::UiText{metadata.label.item.title.text()},
+                        api::UiText{metadata.label.item.artist.text()}};
+}
+
+// uses-cert: stamp GOLD D9A0-1ABD-E280-D731
+api::FmRdsView rdsViewOf(const radio::RdsSnapshot& rds)
+{
+    return {.stationName = textOf(rds.name),
+            .radiotext = textOf(rds.text),
+            .rtPlus = {api::UiText{textOf(rds.item.title)},
+                        api::UiText{textOf(rds.item.artist)}},
+            .programId = rds.station.programId,
+            .alternates = rds.alternates,
+            .programmeType = rds.station.programmeType,
+            .clockUtc = rds.clock.latest.transform(
+                [](const radio::FmTimeReading& read) { return read.utc; })};
 }
 
 // uses-cert: stamp GOLD 8851-83E3-B495-10BB
