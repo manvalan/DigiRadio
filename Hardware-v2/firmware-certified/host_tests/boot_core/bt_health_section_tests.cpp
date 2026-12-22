@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E7A3-176E-C1DD-657D
+// uses-cert: stamp-file GOLD BEE7-CD9C-B704-478C
 /// @file
 /// Tests of the health section of the Bluetooth module.
 #include <array>
@@ -94,3 +94,18 @@ TEST(BtHealthSectionTest, AnswerHasBtOnce)
     EXPECT_EQ(occurrences(json, R"("bt":{"status":"ready"})"), 1U) << json;
     EXPECT_TRUE(api::JsonReader::parse(json).has_value()) << json;
 }
+
+/// The version the module told is written beside the status.
+// uses-cert: stamp GOLD 8451-6A67-2EA9-4A68
+TEST(BtHealthSectionTest, WritesTheFirmwareOnceTold)
+{
+    boot::BtStatusCell cell;
+    const boot::BtHealthSection section{cell};
+
+    cell.reportFirmware("FSC-BT1058,V2.1.2,1");
+    cell.set(boot::BtStatus::Ready);
+
+    EXPECT_EQ(boot_test::textOf(section.renderValue()),
+              R"({"status":"ready","fw":"FSC-BT1058,V2.1.2,1"})");
+}
+

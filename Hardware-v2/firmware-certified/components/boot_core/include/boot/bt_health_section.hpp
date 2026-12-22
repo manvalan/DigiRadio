@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CF52-A3EE-D183-B216
+// uses-cert: stamp-file GOLD BAD5-88A9-CA78-414A
 /// @file
 /// The member of the health card about the Bluetooth module.
 #pragma once
@@ -11,7 +11,7 @@
 namespace boot {
 
 /// Writes "bt" as an object with the state last published in the cell.
-// uses-cert: stamp GOLD 28E0-C755-E8F8-DCC0
+// uses-cert: stamp GOLD B9D3-7D23-36BF-DA82
 class BtHealthSection final : public IHealthSection {
 public:
     /// Reads the cell, which must outlive the section.
@@ -20,7 +20,8 @@ public:
     /// The name of the member, "bt".
     [[nodiscard]] SectionName name() const override;
 
-    /// The object with the member "status", the name of the state.
+    /// The object with the member "status", the name of the state, and "fw",
+    /// the version of the module, once it told it.
     [[nodiscard]] std::optional<SectionValue> renderValue() const override;
 
 private:

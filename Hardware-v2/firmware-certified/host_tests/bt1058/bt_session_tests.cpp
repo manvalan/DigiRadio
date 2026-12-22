@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 689B-9DDD-EDBA-2C37
+// uses-cert: stamp-file GOLD ACE6-8412-4920-1D83
 /// @file
 /// Tests of the conversation with a powered BT1058.
 #include <gtest/gtest.h>
@@ -23,6 +23,7 @@ using bt1058_test::kStartMs;
 using bt1058_test::kStepMs;
 using bt1058_test::Memory;
 using bt1058_test::kModeGet;
+using bt1058_test::kVersionGet;
 using bt1058_test::kPing;
 using bt1058_test::kPoll;
 using bt1058_test::kReboot;
@@ -65,10 +66,11 @@ TEST_F(SessionFixture, OkOrBannerIsHeardUntilConsumed)
     EXPECT_EQ(session_.moduleSignal(), ModuleSignal::Silent);
 }
 
-// uses-cert: stamp GOLD 0BC9-3C32-396A-8E2F
-TEST_F(SessionFixture, ReadyStartsWithTheModeQuery)
+// uses-cert: stamp GOLD 6B21-AF8C-F748-D05B
+TEST_F(SessionFixture, ReadyAsksTheVersionThenTheMode)
 {
     tickAt(kStartMs);
+    identify();
     EXPECT_EQ(write(), kModeGet);
 }
 
@@ -101,10 +103,11 @@ TEST_F(SessionFixture, SettingsLostByTheRebootNeverRebootAgain)
     EXPECT_EQ(count(kReboot), 1);
 }
 
-// uses-cert: stamp GOLD 2D2B-848B-3E98-4DE4
+// uses-cert: stamp GOLD EF26-C3E3-C8C9-7FFB
 TEST_F(SessionFixture, ARefusalStaysAndIsNotRetried)
 {
     tickAt(kStartMs);
+    identify();
     write();
     say("+MODCFG=1");
     say("OK");
@@ -117,10 +120,11 @@ TEST_F(SessionFixture, ARefusalStaysAndIsNotRetried)
     EXPECT_EQ(count(kModeGet), 1);
 }
 
-// uses-cert: stamp GOLD FC5A-B534-9342-FC33
+// uses-cert: stamp GOLD 5C06-3F34-065C-CA8F
 TEST_F(SessionFixture, NoAnswerIsRetriedAfterThePause)
 {
     tickAt(kStartMs);
+    identify();
     write();
     const std::uint32_t lost = kStartMs + bt1058::kBtCommandTimeoutMs;
     tickAt(lost);
@@ -129,22 +133,24 @@ TEST_F(SessionFixture, NoAnswerIsRetriedAfterThePause)
     EXPECT_EQ(status(), BtStatus::NoAnswer);
     tickAt(lost + bt1058::kBtRetryPauseMs);
     EXPECT_EQ(status(), BtStatus::Configuring);
-    EXPECT_EQ(write(), kModeGet);
+    EXPECT_EQ(write(), kVersionGet);
 }
 
-// uses-cert: stamp GOLD 9046-E84F-A3BD-B77F
+// uses-cert: stamp GOLD 0396-E9F9-E29F-4955
 TEST_F(SessionFixture, AQueryAnsweredWithoutItsValueIsNoAnswer)
 {
     tickAt(kStartMs);
+    identify();
     write();
     say("OK");
     EXPECT_EQ(status(), BtStatus::NoAnswer);
 }
 
-// uses-cert: stamp GOLD 7FF8-C45C-0F9F-D692
+// uses-cert: stamp GOLD 7944-BBAC-397F-8B6E
 TEST_F(SessionFixture, OnlyOneCommandIsInFlight)
 {
     tickAt(kStartMs);
+    identify();
     write();
     session_.openPairing(at(kStartMs));
     EXPECT_FALSE(session_.nextLine(at(kStartMs)).has_value());
@@ -218,7 +224,7 @@ TEST_F(SessionFixture, AnAnsweredPingForgetsTheMissedOnes)
     EXPECT_EQ(session_.moduleSignal(), ModuleSignal::Silent);
 }
 
-// uses-cert: stamp GOLD 5DD3-28EF-CF39-1ACA
+// uses-cert: stamp GOLD 97B2-8C63-E8F9-5836
 TEST_F(SessionFixture, ARestartIsAskedAfterItsSettleTime)
 {
     ModuleModel model(bt1058_test::wrongSettings());
@@ -229,7 +235,7 @@ TEST_F(SessionFixture, ARestartIsAskedAfterItsSettleTime)
     tickAt(kStartMs + bt1058::kBtRestartSettleMs);
     EXPECT_EQ(write(), kPing);
     say("OK");
-    EXPECT_EQ(write(), kModeGet);
+    EXPECT_EQ(write(), kVersionGet);
 }
 
 // uses-cert: stamp GOLD 783E-2865-3022-5D21
@@ -293,7 +299,7 @@ TEST_F(SessionFixture, PingsMissedWhileWaitingNeverLoseTheModule)
     }
 }
 
-// uses-cert: stamp GOLD 720B-3950-213E-8E38
+// uses-cert: stamp GOLD 9BFD-2B2B-D8F3-2E93
 TEST_F(SessionFixture, APingOfTheWaitThatTimesOutInReadyIsNotAMiss)
 {
     tickAt(kStartMs, BtPhase::WaitingModule);
@@ -302,6 +308,8 @@ TEST_F(SessionFixture, APingOfTheWaitThatTimesOutInReadyIsNotAMiss)
     const std::uint32_t readyMs = nowMs_;
     tickAt(readyMs);
     tickAt(readyMs + bt1058::kBtCommandTimeoutMs);
+    EXPECT_EQ(write(), kVersionGet);
+    tickAt(nowMs_ + bt1058::kBtCommandTimeoutMs);
     EXPECT_EQ(write(), kModeGet);
     tickAt(nowMs_ + bt1058::kBtCommandTimeoutMs);
     tickAt(readyMs + bt1058::kBtFirstPingMs);

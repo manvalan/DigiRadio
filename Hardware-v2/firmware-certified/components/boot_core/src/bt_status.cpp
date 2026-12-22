@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BA58-28CA-1D5E-D6A2
+// uses-cert: stamp-file GOLD 43B5-7A5A-B96A-36A8
 /// @file
 /// Shared status of the Bluetooth module.
 
@@ -37,16 +37,30 @@ std::string_view btStatusName(BtStatus status) noexcept
     return kBtNames[std::to_underlying(status)];
 }
 
-// uses-cert: stamp GOLD 7824-9691-D6A9-5803
+// uses-cert: stamp GOLD 6D8C-D145-68EA-BAB1
 void BtStatusCell::set(BtStatus status) noexcept
 {
     status_.store(status, std::memory_order_relaxed);
 }
 
-// uses-cert: stamp GOLD 49E1-57D4-0557-9EE9
+// uses-cert: stamp GOLD 3054-2FDE-9FB6-4DE3
 BtStatus BtStatusCell::get() const noexcept
 {
     return status_.load(std::memory_order_relaxed);
+}
+
+// uses-cert: stamp GOLD 7E3E-915E-1C15-4103
+void BtStatusCell::reportFirmware(std::string_view version)
+{
+    const std::scoped_lock guard{lock_};
+    firmware_ = version;
+}
+
+// uses-cert: stamp GOLD B82F-3902-D07F-12E0
+std::string BtStatusCell::firmware() const
+{
+    const std::scoped_lock guard{lock_};
+    return firmware_;
 }
 
 }  // namespace boot

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7688-B58E-3799-28D3
+// uses-cert: stamp-file GOLD 777A-B5B1-3B3A-31EB
 /// @file
 /// Periodic service of the BT1058.
 
@@ -13,6 +13,7 @@
 
 #include "bt1058/bt_event.hpp"
 #include "bt1058/bt_session_constants.hpp"
+#include "bt1058/bt_version_constants.hpp"
 
 namespace bt1058 {
 
@@ -126,12 +127,17 @@ void Bt1058Service::readModule(core::Instant<core::ms> now)
     }
 }
 
-// uses-cert: stamp GOLD 4D3A-9727-B0BA-8A79
+// uses-cert: stamp GOLD CB47-6098-FA30-EE00
 void Bt1058Service::takeLines(core::Instant<core::ms> now)
 {
     while (lines_.hasLine()) {
         lines_.next();
-        session_.onEvent(parseBtLine(lines_.current()), now);
+        const BtEvent event = parseBtLine(lines_.current());
+        if (event.kind == BtEventKind::Banner) {
+            parts_.status.reportFirmware(
+                std::string_view(event.text).substr(0, kBtVersionTextMax));
+        }
+        session_.onEvent(event, now);
     }
 }
 
