@@ -1,15 +1,15 @@
-// uses-cert: stamp-file GOLD F81F-DC64-742D-8CF6
+// uses-cert: stamp-file GOLD E6C5-A4D0-1320-9B3A
 /// @file
 /// Test double of one GPIO pin. It records the calls the driver made, in
 /// order, and returns the levels and the single forced error that the test
 /// set.
 #pragma once
 
-#include <cstdint>
 #include <optional>
 #include <string>
 #include <vector>
 
+#include "core/pin_level.hpp"
 #include "platform/gpio_pin.hpp"
 #include "platform/platform_error.hpp"
 
@@ -21,15 +21,15 @@ constexpr char kCallReadLevel[] = "readLevel";
 constexpr char kCallReleaseToHighZ[] = "releaseToHighZ";
 
 /// GPIO pin fake: a pin that is either floating or driven to a level.
-// uses-cert: stamp GOLD 5067-3F4D-239A-FD92
+// uses-cert: stamp GOLD CAF9-B576-2EB8-66AE
 class FakeGpioPin final : public platform::IGpioPin {
 public:
     /// Direction the pin is in.
     enum class PinState { HighZ, Output };
 
     /// Sets the level an input pin reads from now on.
-    // uses-cert: stamp GOLD 417F-E4A4-F5E4-B473
-    void setInputLevel(std::uint8_t level) noexcept { inputLevel_ = level; }
+    // uses-cert: stamp GOLD 2463-6266-6AAA-0556
+    void setInputLevel(core::PinLevel level) noexcept { inputLevel_ = level; }
 
     /// Makes the next call fail with the given error, leaving the pin as it
     /// is. Only that one call is affected.
@@ -44,8 +44,8 @@ public:
     [[nodiscard]] PinState state() const noexcept { return state_; }
 
     /// Level the pin drives, as the last setOutput left it.
-    // uses-cert: stamp GOLD AB9F-FFD2-30FF-0B78
-    [[nodiscard]] std::uint8_t outputLevel() const noexcept
+    // uses-cert: stamp GOLD E023-2039-FFA1-3D93
+    [[nodiscard]] core::PinLevel outputLevel() const noexcept
     {
         return outputLevel_;
     }
@@ -58,9 +58,9 @@ public:
     }
 
     /// Records the call and drives the level, unless a failure is forced.
-    // uses-cert: stamp GOLD 54A5-CCC6-F7F3-4759
+    // uses-cert: stamp GOLD BB11-5DDE-B60B-4993
     [[nodiscard]] platform::PlatformStatus setOutput(
-        std::uint8_t level) override
+        core::PinLevel level) override
     {
         calls_.emplace_back(kCallSetOutput);
         if (const auto error = takeForcedError()) {
@@ -73,8 +73,8 @@ public:
 
     /// Records the call and reads the pin: the drive level when it is an
     /// output, the configured level otherwise.
-    // uses-cert: stamp GOLD DD66-E1B3-EC55-560F
-    [[nodiscard]] platform::PlatformResult<std::uint8_t> readLevel()
+    // uses-cert: stamp GOLD 1027-7376-B4CE-758D
+    [[nodiscard]] platform::PlatformResult<core::PinLevel> readLevel()
         const override
     {
         calls_.emplace_back(kCallReadLevel);
@@ -108,8 +108,8 @@ private:
     }
 
     PinState state_ = PinState::HighZ;
-    std::uint8_t outputLevel_ = 0;
-    std::uint8_t inputLevel_ = 0;
+    core::PinLevel outputLevel_ = core::PinLevel::Low;
+    core::PinLevel inputLevel_ = core::PinLevel::Low;
     mutable std::optional<platform::PlatformError> forced_;
     mutable std::vector<std::string> calls_;
 };

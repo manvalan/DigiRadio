@@ -13,7 +13,7 @@ namespace bt1058 {
 
 /// Looks at the gate and nothing else: it cannot switch the supply and
 /// touches no pin.
-// uses-cert: stamp GOLD DA32-904F-95D9-CA09
+// uses-cert: stamp GOLD 8A68-106C-844B-9C7E
 class GateAnalogView final : public IBtAnalogView {
 public:
     /// Looks at the gate, which must outlive it.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5DEB-F673-CA05-CEA5
+// uses-cert: stamp-file GOLD 0B6A-0966-BDC1-8A5F
 /// @file
 /// The reset line of the chip with its boot mode line.
 
@@ -8,15 +8,15 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 7AAD-C2FB-05BC-F976
+// uses-cert: stamp GOLD 0CF3-4850-B960-5863
 SmodeResetPin::SmodeResetPin(platform::IGpioPin& rstb,
                              platform::IGpioPin& smode) noexcept
     : rstb_(rstb), smode_(smode)
 {
 }
 
-// uses-cert: stamp GOLD 8F53-9F1E-305C-29A4
-platform::PlatformStatus SmodeResetPin::setOutput(std::uint8_t level)
+// uses-cert: stamp GOLD 6E36-0BC0-5590-863B
+platform::PlatformStatus SmodeResetPin::setOutput(core::PinLevel level)
 {
     if (level != kRstbReleased) {
         return rstb_.setOutput(level);
@@ -25,13 +25,13 @@ platform::PlatformStatus SmodeResetPin::setOutput(std::uint8_t level)
         [&] { return rstb_.setOutput(level); });
 }
 
-// uses-cert: stamp GOLD 4A89-C437-D589-07ED
-platform::PlatformResult<std::uint8_t> SmodeResetPin::readLevel() const
+// uses-cert: stamp GOLD 2B4B-A7DB-B828-CD06
+platform::PlatformResult<core::PinLevel> SmodeResetPin::readLevel() const
 {
     return rstb_.readLevel();
 }
 
-// uses-cert: stamp GOLD 4837-CCED-A32A-8FF9
+// uses-cert: stamp GOLD 70B1-F2E3-020B-1196
 platform::PlatformStatus SmodeResetPin::releaseToHighZ()
 {
     return rstb_.releaseToHighZ();

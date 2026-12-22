@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 280C-95E7-BDE8-1CD3
+// uses-cert: stamp-file GOLD 67E1-7CCD-6E26-BF09
 /// @file
 /// Host tests of the expected list of checks and of a reading.
 
@@ -22,15 +22,17 @@ constexpr std::array kSheetChecks = {
     PeripheralCheck::FlashU3, PeripheralCheck::FlashU7,
     PeripheralCheck::Eui64,   PeripheralCheck::Dsp,
     PeripheralCheck::Radio,   PeripheralCheck::Bt,
-    PeripheralCheck::Si4684Store};
+    PeripheralCheck::Si4684Store, PeripheralCheck::AnalogGate,
+    PeripheralCheck::Battery};
 
 /// Names as written by hand, in the same order.
 constexpr auto kSheetNames = std::to_array<std::string_view>({
     "charger", "gauge", "flash_u3", "flash_u7",    "eui64",
-    "dsp",     "radio", "bt",       "si4684_store"});
+    "dsp",     "radio", "bt",       "si4684_store", "analog_gate",
+    "battery"});
 
 /// True when the value is one of the enumerators. GCC writes a value that
-/// has no enumerator as a cast, "(diag::PeripheralCheck)9".
+/// has no enumerator as a cast, "(diag::PeripheralCheck)11".
 template <PeripheralCheck Check>
 // uses-cert: stamp GOLD 947F-A168-BE73-844C
 consteval bool isEnumerator()

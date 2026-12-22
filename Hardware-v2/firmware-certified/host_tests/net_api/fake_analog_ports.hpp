@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 57CA-27A2-C990-7F67
+// uses-cert: stamp-file GOLD A616-AB83-3F42-965E
 /// @file
 /// Fakes of the dispatcher's analog ports and of the clock.
 #pragma once
@@ -42,7 +42,7 @@ struct AnalogCalls {
 };
 
 /// A control that answers success, or the failure when one is set.
-// uses-cert: stamp GOLD 078B-5324-48F4-FCC6
+// uses-cert: stamp GOLD 2E17-EF59-5B3A-12E5
 class FakeAnalogSwitch final : public power::IAnalogControl {
 public:
     /// Failure every command answers, when set.
@@ -51,13 +51,14 @@ public:
     AnalogCalls calls;
 
     /// Notes a power-on.
-    // uses-cert: stamp GOLD 87A8-CEEE-F376-2A02
+    // uses-cert: stamp GOLD 5E9B-3D65-F96A-8A9F
     [[nodiscard]] platform::PlatformStatus turnOn(
         const platform::ExplicitCommand& command,
-        std::uint32_t nowMs) override
+        core::Instant<core::ms> now) override
     {
         ++calls.ons;
-        calls.onAtMs = nowMs;
+        calls.onAtMs =
+            static_cast<std::uint32_t>(now.fromOrigin().value());
         calls.source = command.source();
         return answer();
     }
@@ -73,9 +74,9 @@ public:
     }
 
     /// Not used by the endpoints.
-    // uses-cert: stamp GOLD D17D-E3A2-2931-1916
+    // uses-cert: stamp GOLD 920D-2EEA-ABC2-FE4C
     [[nodiscard]] power::AnalogStatus state(
-        std::uint32_t /*nowMs*/) const override
+        core::Instant<core::ms> /*now*/) const override
     {
         return {power::AnalogState::Off, power::Refusal::None,
                 power::PowerOrigin::None, power::AutoPreference::Off};

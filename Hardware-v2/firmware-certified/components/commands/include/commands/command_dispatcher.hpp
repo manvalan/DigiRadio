@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4113-AA53-D03B-1C98
+// uses-cert: stamp-file GOLD E769-3E82-FEED-0FA6
 /// @file
 /// Turns a person's command or stored preference into command tokens.
 #pragma once
@@ -6,6 +6,7 @@
 #include <cstdint>
 #include <optional>
 
+#include "core/point.hpp"
 #include "commands/command_rules.hpp"
 #include "platform/explicit_command.hpp"
 #include "platform/platform_error.hpp"
@@ -17,7 +18,7 @@
 namespace commands {
 
 /// Why the composition asks to apply the stored preference.
-enum class PresetReason {
+enum class PresetReason : std::uint8_t {
     /// The boot finished and the delay elapsed.
     Boot,
     /// An alarm fired.
@@ -28,7 +29,7 @@ enum class PresetReason {
 /// and BLE front ends ask for a person's commands; the composition and the
 /// alarms ask for the stored preference, which the policy must allow. It
 /// keeps no state.
-// uses-cert: stamp GOLD 5E02-5A87-7E49-DF8D
+// uses-cert: stamp GOLD 6FBC-B301-9FA3-D2E6
 class CommandDispatcher {
 public:
     /// The token of a command that arrived on the channel, or nothing when
@@ -41,7 +42,7 @@ public:
     /// touches the control. Otherwise the answer of the control is returned.
     [[nodiscard]] platform::PlatformStatus handleAnalog(
         CommandId id, Channel channel, power::IAnalogControl& control,
-        std::uint32_t nowMs) const;
+        core::Instant<core::ms> now) const;
 
     /// Runs AnalogAutoOn or AnalogAutoOff on the preference. Any other
     /// command is BadArgument, and one the channel does not allow is Denied;
@@ -61,7 +62,7 @@ public:
     /// after the reason, and nothing unless the policy allows it now.
     [[nodiscard]] std::optional<platform::ExplicitCommand> presetToken(
         const power::IAnalogAutoPolicy& policy, PresetReason reason,
-        std::uint32_t nowMs) const;
+        core::Instant<core::ms> now) const;
 };
 
 }  // namespace commands

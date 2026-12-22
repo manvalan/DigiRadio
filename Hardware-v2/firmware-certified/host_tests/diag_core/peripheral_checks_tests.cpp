@@ -1,12 +1,14 @@
-// uses-cert: stamp-file GOLD EC71-EA34-8BA4-4909
+// uses-cert: stamp-file GOLD B438-07B5-CF0E-3F22
 /// @file
 /// Host tests of the peripheral checks as the API reports them.
 
 #include <cstddef>
 #include <string>
+#include <vector>
 
 #include <gtest/gtest.h>
 
+#include "diag_api/boot_checks.hpp"
 #include "diag_api/peripheral_checks.hpp"
 #include "diag_fakes.hpp"
 
@@ -55,20 +57,24 @@ TEST(PeripheralChecks, MapsOutcomeAndDetail)
     EXPECT_EQ(views.at(2).outcome, CheckOutcome::NotRun);
 }
 
-// uses-cert: stamp GOLD F299-08D2-28F3-9374
+// uses-cert: stamp GOLD 8763-0464-39C5-260E
 TEST(PeripheralChecks, UnregisteredChecksAreSkippedNeverOk)
 {
-    const diag::DiagRegistry registry;
+    const diag_test::FakeClock clock;
+    const diag::DiagRegistry registry{clock,
+                                        diag_test::allExpected()};
     for (const auto& view : diag::peripheralChecks(registry)) {
         EXPECT_EQ(view.outcome, CheckOutcome::NotRun);
         EXPECT_EQ(view.detail, "not_registered");
     }
 }
 
-// uses-cert: stamp GOLD 6EFA-0A42-03A3-25A3
+// uses-cert: stamp GOLD 7DEE-AE2D-8B43-35BE
 TEST(PeripheralChecks, UnterminatedDetailStopsAtTheBufferEnd)
 {
-    diag::DiagRegistry registry;
+    const diag_test::FakeClock clock;
+    diag::DiagRegistry registry{clock,
+                                        diag_test::allExpected()};
     const UnterminatedCheck check;
     ASSERT_TRUE(registry.add(diag::PeripheralCheck::Charger, check));
     EXPECT_EQ(diag::peripheralChecks(registry).front().detail,
@@ -87,4 +93,30 @@ TEST(PeripheralChecks, ARefusedRegistrationAddsTheRegistryError)
     EXPECT_EQ(views.back().name, "registry");
     EXPECT_EQ(views.back().outcome, CheckOutcome::MeasuredFailed);
     EXPECT_EQ(views.back().detail, "registry_error");
+}
+
+// uses-cert: stamp GOLD F239-BA90-5B9E-E253
+TEST(BootChecks, ReportsTheSixChapterOneChecksAndNotPeripherals)
+{
+    const auto views = diag::bootChecks(boot::SelfTestReport{});
+    const std::vector<std::string> names = {
+        "nvs",         "wifi",       "http_loopback", "task_heartbeat",
+        "guard_write", "safe_slot"};
+    ASSERT_EQ(views.size(), names.size());
+    for (std::size_t at = 0; at < views.size(); ++at) {
+        EXPECT_EQ(views[at].name, names[at]);
+        EXPECT_EQ(views[at].outcome, CheckOutcome::NotRun);
+    }
+}
+
+// uses-cert: stamp GOLD 640A-97E3-314B-428D
+TEST(BootChecks, MapsPassedAndFailed)
+{
+    boot::SelfTestReport report;
+    report.record(boot::CheckId::Nvs, boot::CheckResult::Passed);
+    report.record(boot::CheckId::Wifi, boot::CheckResult::Failed);
+    const auto views = diag::bootChecks(report);
+    EXPECT_EQ(views.at(0).outcome, CheckOutcome::MeasuredOk);
+    EXPECT_EQ(views.at(1).outcome, CheckOutcome::MeasuredFailed);
+    EXPECT_EQ(views.at(2).outcome, CheckOutcome::NotRun);
 }

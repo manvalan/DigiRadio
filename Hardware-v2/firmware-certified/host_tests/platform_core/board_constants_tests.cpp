@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3558-558A-36FC-65A1
+// uses-cert: stamp-file GOLD 99DB-3732-E9F8-CDA7
 /// @file
 /// Host tests of the board pin and probe constants.
 
@@ -10,6 +10,7 @@
 #include <gtest/gtest.h>
 
 #include "platform/board_constants.hpp"
+#include "platform/probe_constants.hpp"
 
 namespace {
 
@@ -42,10 +43,10 @@ TEST(BoardConstants, ProbeListIsStrictlyAscending)
     }
 }
 
-// uses-cert: stamp GOLD 6488-9FC7-4B8B-5CCA
+// uses-cert: stamp GOLD 51AB-5E86-BB4F-AC4A
 TEST(BoardConstants, ProbeListSkipsEnableAnalogAndBootButton)
 {
-    for (const std::uint8_t pin : platform::kProbeAllowedPins) {
+    for (const core::GpioNumber pin : platform::kProbeAllowedPins) {
         EXPECT_NE(pin, platform::kPinEnableAnalog);
         EXPECT_NE(pin, platform::kPinBootButton);
     }
@@ -62,27 +63,28 @@ TEST(BoardConstants, NoTwoBoardPinsShareANumber)
     }
 }
 
-// uses-cert: stamp GOLD 71BF-C437-B4CB-F322
+// uses-cert: stamp GOLD 2B68-AC96-9755-AD44
 TEST(BoardConstants, ProbeWindowIsNotEmpty)
 {
-    EXPECT_LT(platform::kProbeMinSeconds, platform::kProbeMaxSeconds);
+    EXPECT_LT(platform::ProbeDurationRange::kMin,
+              platform::ProbeDurationRange::kMax);
 }
 
-// uses-cert: stamp GOLD 8F27-387F-521F-5C18
+// uses-cert: stamp GOLD 5988-56BD-AB67-A77A
 TEST(BoardConstants, AnalogDomainListsTheFourBluetoothPins)
 {
     const auto& pins = platform::kAnalogDomainPins;
-    for (const std::uint8_t pin :
+    for (const core::GpioNumber pin :
          {platform::kPinBtUartRx, platform::kPinBtUartTx,
           platform::kPinBtSysCtrl, platform::kPinBtReset}) {
         EXPECT_NE(std::ranges::find(pins, pin), pins.end());
     }
 }
 
-// uses-cert: stamp GOLD D99B-0D20-28C9-FA53
+// uses-cert: stamp GOLD B2A9-E088-4D82-A7A2
 TEST(BoardConstants, AnalogDomainSkipsEnableAnalogAndBootButton)
 {
-    for (const std::uint8_t pin : platform::kAnalogDomainPins) {
+    for (const core::GpioNumber pin : platform::kAnalogDomainPins) {
         EXPECT_NE(pin, platform::kPinEnableAnalog);
         EXPECT_NE(pin, platform::kPinBootButton);
     }

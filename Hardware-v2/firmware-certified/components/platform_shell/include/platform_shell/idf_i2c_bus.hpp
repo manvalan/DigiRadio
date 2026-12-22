@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 859A-A455-53C7-E732
+// uses-cert: stamp-file GOLD 61CC-2D1E-84BB-321C
 /// @file
 /// ESP-IDF implementation of the board I2C bus.
 #pragma once
@@ -7,6 +7,9 @@
 #include <cstdint>
 #include <span>
 
+#include "core/gpio_number.hpp"
+#include "core/quantity.hpp"
+#include "core/unit_ranges.hpp"
 #include "driver/i2c_master.h"
 #include "platform/board_constants.hpp"
 #include "platform/i2c_bus.hpp"
@@ -15,18 +18,18 @@
 namespace platform_shell {
 
 /// The two lines of the I2C bus; by default those of the board.
-// uses-cert: stamp GOLD 3673-BA43-B175-2C26
+// uses-cert: stamp GOLD 4BEF-EBC6-340A-D285
 struct I2cBusPins {
     /// GPIO of the data line.
-    std::uint8_t sda = platform::kPinI2cSda;
+    core::GpioNumber sda = platform::kPinI2cSda;
     /// GPIO of the clock line.
-    std::uint8_t scl = platform::kPinI2cScl;
+    core::GpioNumber scl = platform::kPinI2cScl;
 };
 
 /// The I2C bus on controller 0, driven by the ESP-IDF master driver.
 /// Each transfer adds its device to the bus and removes it afterwards.
 /// Compiled for the target only.
-// uses-cert: stamp GOLD 3DBA-394E-8D17-BC04
+// uses-cert: stamp GOLD 263F-F2D2-CAC2-0F01
 class IdfI2cBus final : public platform::II2cBus {
 public:
     /// Creates the bus on the pins, without internal pull-ups because the
@@ -43,28 +46,28 @@ public:
 
     /// Asks whether a device acknowledges the address.
     [[nodiscard]] platform::PlatformStatus probe(
-        std::uint8_t address, platform::I2cTiming timing) override;
+        core::I2cAddress address, platform::I2cTimeout timeout) override;
 
     /// Sends the bytes to the device.
     [[nodiscard]] platform::PlatformStatus write(
-        std::uint8_t address, std::span<const std::uint8_t> data,
-        platform::I2cTiming timing) override;
+        core::I2cAddress address, std::span<const std::uint8_t> data,
+        platform::I2cTimeout timeout) override;
 
     /// Fills the buffer from the device. The buffer is in internal RAM
     /// and not empty.
-    [[nodiscard]] platform::PlatformResult<std::size_t> read(
-        std::uint8_t address, std::span<std::uint8_t> buffer,
-        platform::I2cTiming timing) override;
+    [[nodiscard]] platform::PlatformResult<core::Size<core::bytes>> read(
+        core::I2cAddress address, std::span<std::uint8_t> buffer,
+        platform::I2cTimeout timeout) override;
 
     /// Sends the request, then fills the reply, with a repeated start.
-    [[nodiscard]] platform::PlatformResult<std::size_t> writeRead(
+    [[nodiscard]] platform::PlatformResult<core::Size<core::bytes>> writeRead(
         const platform::I2cExchange& exchange) override;
 
 private:
     /// Outcome of a transfer that ended with the code. A refused transfer
     /// probes the address once, to tell a NACK from a bus timeout.
     [[nodiscard]] platform::PlatformStatus transferStatus(
-        esp_err_t code, std::uint8_t address, platform::I2cTiming timing);
+        esp_err_t code, core::I2cAddress address, platform::I2cTimeout timeout);
 
     i2c_master_bus_handle_t bus_;
 };

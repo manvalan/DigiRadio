@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0A2F-3297-0AD4-1935
+// uses-cert: stamp-file GOLD 792A-751F-D46C-5E3A
 /// @file
 /// Fakes of what the confirmation waits for and of the guard, shared by the
 /// host tests of the confirm cycle and of the start order.
@@ -17,14 +17,14 @@
 namespace fakes {
 
 /// Analog view that the test switches on and off.
-// uses-cert: stamp GOLD 595A-81BF-67CC-462C
+// uses-cert: stamp GOLD C970-DE6D-5E4F-8E69
 class FakeAnalogView : public boot::IAnalogView {
 public:
     /// Switches the domain on, counting the power-on.
-    // uses-cert: stamp GOLD C2E0-E91B-ABE4-24C6
+    // uses-cert: stamp GOLD 55A9-A50E-3590-8166
     void powerOn() noexcept
     {
-        cycles_ += on_ ? 0 : 1;
+        epoch_ = on_ ? epoch_ : epoch_.next();
         on_ = true;
     }
 
@@ -36,16 +36,16 @@ public:
     // uses-cert: stamp GOLD 2957-186A-1A4A-8C90
     [[nodiscard]] bool analogOn() const override { return on_; }
 
-    /// Power-ons so far.
-    // uses-cert: stamp GOLD 7117-B5E2-C16D-9AB0
-    [[nodiscard]] std::uint32_t powerCycles() const override
+    /// Epoch of the latest power-on.
+    // uses-cert: stamp GOLD D644-1805-5ABA-7625
+    [[nodiscard]] core::PowerEpoch powerEpoch() const override
     {
-        return cycles_;
+        return epoch_;
     }
 
 private:
     bool on_ = false;
-    std::uint32_t cycles_ = 0;
+    core::PowerEpoch epoch_{core::PowerEpoch::first()};
 };
 
 /// Consent kept in memory, which can refuse to store it.

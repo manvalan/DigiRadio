@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2920-588B-340A-9B85
+// uses-cert: stamp-file GOLD BF53-E259-F0D0-444E
 /// @file
 /// Factories of the I2S link configuration.
 #include "aio/i2s_link_config.hpp"
@@ -30,10 +30,10 @@ bool hasDuplicate(const I2sGpioNumbers& pins) noexcept
 }
 
 /// True when the pin is wired to the analog domain.
-// uses-cert: stamp GOLD 8E25-0395-AE1C-CC00
+// uses-cert: stamp GOLD 0DC5-9DDC-2158-1392
 bool isAnalogLine(core::GpioNumber pin) noexcept
 {
-    return platform::isAnalogDomainPin(pin.value());
+    return platform::isAnalogDomainPin(pin);
 }
 
 /// True when every line is wired to the analog domain.
@@ -45,14 +45,14 @@ bool allInAnalogDomain(const I2sGpioNumbers& pins) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 8059-CEC4-67BA-4CE1
+// uses-cert: stamp GOLD 6DD4-CC8B-E1BF-D7D3
 I2sLinkConfig I2sLinkConfig::forBoard() noexcept
 {
     const I2sGpioNumbers board{
-        core::GpioNumber::fixed(platform::kPinI2sBclk),
-        core::GpioNumber::fixed(platform::kPinI2sWs),
-        core::GpioNumber::fixed(platform::kPinI2sDout),
-        core::GpioNumber::fixed(platform::kPinI2sDin)};
+        platform::kPinI2sBclk,
+        platform::kPinI2sWs,
+        platform::kPinI2sDout,
+        platform::kPinI2sDin};
     return I2sLinkConfig{board, kI2sSampleRate};
 }
 

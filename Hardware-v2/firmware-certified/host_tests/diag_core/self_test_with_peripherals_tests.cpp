@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A121-63E9-E13F-EB3C
+// uses-cert: stamp-file GOLD FA8C-260D-D082-1D5B
 /// @file
 /// Host tests of the peripherals added to the boot self-test, judged by the
 /// real confirm policy.
@@ -7,15 +7,24 @@
 
 #include "boot/boot_confirm_policy.hpp"
 #include "boot/boot_constants.hpp"
+#include "instant_at.hpp"
 #include "diag/self_test_with_peripherals.hpp"
 #include "diag_fakes.hpp"
+#include "diag_test_constants.hpp"
 #include "self_test_fixtures.hpp"
-#include "test_constants.hpp"
-#include "../instant_at.hpp"
 
 namespace {
 
 using diag::Outcome;
+
+/// Everything the owner and the analog domain can give: the full hour and the
+/// consent.
+constexpr boot::ConfirmEvidence kFullEvidence{boot::kConfirmAnalogWindow,
+                                              boot::ConfirmConsent::Granted};
+
+/// The confirm window as an uptime.
+constexpr auto kWindowMs =
+    core::convertTo<core::ms>(boot::kConfirmAnalogWindow);
 
 /// The chapter 1 self-test: its six checks pass, the peripherals are unset.
 // uses-cert: stamp GOLD D0E3-14F9-0D83-7631
@@ -46,30 +55,29 @@ private:
 };
 
 /// What the product policy decides on a healthy, mature board.
-// uses-cert: stamp GOLD 5AB5-2B7E-0BBD-73FB
+// uses-cert: stamp GOLD 6C9D-AC5D-6975-CBFE
 boot::ConfirmDecision decisionFor(const diag::DiagRegistry& registry)
 {
     FakeSelfTest inner;
     const diag::SelfTestWithPeripherals source{inner, registry};
     const boot::BootConfirmPolicy policy{boot::kConfirmAnalogWindow};
     const boot::HealthSnapshot mature{
-        .uptime = test_time::at(boot_test::kOneHourMs),
+        .uptime = test_time::at(kWindowMs),
         .wifiConnected = true,
         .httpResponding = true,
         .taskStuck = false,
         .historyWrite = boot::HistoryHealth::Ok};
-    const boot::ConfirmEvidence consented{boot::kConfirmAnalogWindow,
-                                          boot::ConfirmConsent::Granted,
-                                          boot::StableWrite::Recorded};
-    return policy.evaluate(mature, source.report(), consented);
+    return policy.evaluate(mature, source.report(), kFullEvidence);
 }
 
 }  // namespace
 
-// uses-cert: stamp GOLD B345-58CA-43B7-2E25
+// uses-cert: stamp GOLD 1B2C-1317-8AD7-6143
 TEST(SelfTestWithPeripherals, EmptyRegistryIsNeverConfirmed)
 {
-    const diag::DiagRegistry registry;
+    const diag_test::FakeClock clock;
+    const diag::DiagRegistry registry{clock,
+                                        diag_test::allExpected()};
     EXPECT_EQ(decisionFor(registry), boot::ConfirmDecision::Wait);
 }
 
@@ -80,7 +88,7 @@ TEST(SelfTestWithPeripherals, OneMissingCheckIsNotConfirmed)
     EXPECT_EQ(decisionFor(filled.registry), boot::ConfirmDecision::Wait);
 }
 
-/// Pending the Architect: a failed peripheral waits and does not reject.
+/// A failed peripheral waits and does not reject.
 // uses-cert: stamp GOLD FA2B-7272-76AB-0400
 TEST(SelfTestWithPeripherals, AFailedPeripheralHoldsTheConfirm)
 {
@@ -96,15 +104,27 @@ TEST(SelfTestWithPeripherals, AllPassedIsConfirmed)
     EXPECT_EQ(decisionFor(filled.registry), boot::ConfirmDecision::Confirm);
 }
 
-// uses-cert: stamp GOLD CDD3-3D7E-5524-2615
+// uses-cert: stamp GOLD C2CF-77DC-A521-2F28
 TEST(SelfTestWithPeripherals, OutcomesMapToConfirmResults)
 {
-    EXPECT_EQ(diag::confirmResultOf(Outcome::Passed),
+    constexpr auto kAll = diag::Registrations::AllAccepted;
+    EXPECT_EQ(diag::confirmResultOf(Outcome::Passed, kAll),
               boot::CheckResult::Passed);
-    EXPECT_EQ(diag::confirmResultOf(Outcome::NotRun),
+    EXPECT_EQ(diag::confirmResultOf(Outcome::NotRun, kAll),
               boot::CheckResult::NotRun);
-    EXPECT_EQ(diag::confirmResultOf(Outcome::Failed),
+    EXPECT_EQ(diag::confirmResultOf(Outcome::Failed, kAll),
               boot::CheckResult::NotRun);
+}
+
+// uses-cert: stamp GOLD 03AF-5363-BB13-7522
+TEST(SelfTestWithPeripherals, ARefusedRegistrationIsToldAsFailed)
+{
+    for (const auto outcome :
+         {Outcome::Passed, Outcome::NotRun, Outcome::Failed}) {
+        EXPECT_EQ(diag::confirmResultOf(outcome,
+                                        diag::Registrations::Refused),
+                  boot::CheckResult::Failed);
+    }
 }
 
 // uses-cert: stamp GOLD B5A0-19A4-8BED-C106
@@ -121,21 +141,64 @@ TEST(SelfTestWithPeripherals, KeepsTheInnerChecksAndLeavesTheSource)
     EXPECT_EQ(inner.rechecks, 0);
 }
 
-// uses-cert: stamp GOLD 78E6-DBAF-28C9-23A5
+// uses-cert: stamp GOLD BA4D-7E0E-172D-C11A
 TEST(SelfTestWithPeripherals, RecheckGoesToTheInnerSource)
 {
     FakeSelfTest inner;
-    const diag::DiagRegistry registry;
+    const diag_test::FakeClock clock;
+    const diag::DiagRegistry registry{clock,
+                                        diag_test::allExpected()};
     diag::SelfTestWithPeripherals source{inner, registry};
     source.recheck();
     EXPECT_EQ(inner.rechecks, 1);
 }
 
-// uses-cert: stamp GOLD 9084-4639-EAD3-BF5D
-TEST(SelfTestWithPeripherals, ARefusedRegistrationIsNotConfirmed)
+// uses-cert: stamp GOLD C1DB-8B84-68AD-E421
+TEST(SelfTestWithPeripherals, ARefusedRegistrationRejectsTheImage)
 {
     diag_test::FilledRegistry filled;
     const diag_test::FakeCheck other;
     ASSERT_FALSE(filled.registry.add(diag::PeripheralCheck::Dsp, other));
+    EXPECT_EQ(decisionFor(filled.registry), boot::ConfirmDecision::Reject);
+}
+
+// uses-cert: stamp GOLD D1DF-C23F-6E5A-700C
+TEST(SelfTestWithPeripherals, AStalePassIsNotConfirmed)
+{
+    diag_test::FilledRegistry filled;
+    filled.clock.uptime = static_cast<std::uint32_t>(
+        kWindowMs.value());
+    EXPECT_EQ(decisionFor(filled.registry), boot::ConfirmDecision::Wait);
+}
+
+/// NotRun has no deadline: the policy keeps waiting, it does not reject. The
+/// limit is the next reset, which goes back to the previous image.
+// uses-cert: stamp GOLD 68F1-C776-B7B4-CB23
+TEST(SelfTestWithPeripherals, NotRunStillWaitsAfterThreeWindows)
+{
+    const diag_test::FilledRegistry filled{0};
+    FakeSelfTest inner;
+    const diag::SelfTestWithPeripherals source{inner, filled.registry};
+    const boot::BootConfirmPolicy policy{boot::kConfirmAnalogWindow};
+    const boot::HealthSnapshot old{
+        .uptime = test_time::at(core::Delay<core::ms>{
+            diag_test::kWindowsWaited * kWindowMs.value()}),
+        .wifiConnected = true,
+        .httpResponding = true,
+        .taskStuck = false,
+        .historyWrite = boot::HistoryHealth::Ok};
+    EXPECT_EQ(policy.evaluate(old, source.report(), kFullEvidence),
+              boot::ConfirmDecision::Wait);
+}
+
+/// U7 is behind the Si4684: until the radio service has read it, the image
+/// is not confirmed.
+// uses-cert: stamp GOLD 5E04-D427-F2C0-F598
+TEST(SelfTestWithPeripherals, AnUnreadU7HoldsTheConfirm)
+{
+    diag_test::FilledRegistry filled;
+    constexpr auto kU7 =
+        static_cast<std::size_t>(diag::PeripheralCheck::FlashU7);
+    filled.checks[kU7].outcome = Outcome::NotRun;
     EXPECT_EQ(decisionFor(filled.registry), boot::ConfirmDecision::Wait);
 }

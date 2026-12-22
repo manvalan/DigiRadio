@@ -1,13 +1,16 @@
-// uses-cert: stamp-file GOLD B04F-B64D-45A2-2FA4
+// uses-cert: stamp-file GOLD 40CC-3624-C420-E084
 /// @file
 /// Host tests of the registry of the peripheral checks.
 
+#include <array>
 #include <cstddef>
+#include <cstdint>
 
 #include <gtest/gtest.h>
 
 #include "diag/diag_registry.hpp"
 #include "diag_fakes.hpp"
+#include "diag_test_constants.hpp"
 
 namespace {
 
@@ -16,17 +19,21 @@ using diag::PeripheralCheck;
 
 }  // namespace
 
-// uses-cert: stamp GOLD B047-44DC-71E2-80F3
+// uses-cert: stamp GOLD 3A17-50F3-DD94-0C48
 TEST(DiagRegistry, EmptyRegistryHasNotRun)
 {
-    const diag::DiagRegistry registry;
+    const diag_test::FakeClock clock;
+    const diag::DiagRegistry registry{clock,
+                                        diag_test::allExpected()};
     EXPECT_EQ(registry.summary(), Outcome::NotRun);
 }
 
-// uses-cert: stamp GOLD 0231-52E4-F83B-856A
+// uses-cert: stamp GOLD 7CD2-703F-5CD9-41F3
 TEST(DiagRegistry, UnregisteredCheckReadsAsNotRegistered)
 {
-    const diag::DiagRegistry registry;
+    const diag_test::FakeClock clock;
+    const diag::DiagRegistry registry{clock,
+                                        diag_test::allExpected()};
     const auto reading = registry.reading(PeripheralCheck::Gauge);
     EXPECT_EQ(reading.outcome, Outcome::NotRun);
     EXPECT_STREQ(reading.detail.data(), "not_registered");
@@ -90,10 +97,12 @@ TEST(DiagRegistry, DuplicateIsRefusedAndTheFirstIsKept)
               Outcome::Passed);
 }
 
-// uses-cert: stamp GOLD 7F9D-919D-1AA5-58B6
+// uses-cert: stamp GOLD 56B1-910E-4534-3814
 TEST(DiagRegistry, IdOutsideTheListIsRefused)
 {
-    diag::DiagRegistry registry;
+    const diag_test::FakeClock clock;
+    diag::DiagRegistry registry{clock,
+                                        diag_test::allExpected()};
     const diag_test::FakeCheck check;
     const auto outside =
         static_cast<PeripheralCheck>(diag::kPeripheralCheckCount);
@@ -116,4 +125,82 @@ TEST(DiagRegistry, DuplicateMakesTheSummaryFailedWithAllChecksPassing)
     ASSERT_FALSE(filled.registry.add(PeripheralCheck::Charger, other));
     EXPECT_EQ(filled.registry.registrations(), diag::Registrations::Refused);
     EXPECT_EQ(filled.registry.summary(), Outcome::Failed);
+}
+
+// uses-cert: stamp GOLD B014-D604-64D8-3715
+TEST(DiagRegistryAge, APassCountsUpToItsMaximumAgeAndNotBeyond)
+{
+    for (std::size_t at = 0; at < diag::kPeripheralCheckCount; ++at) {
+        if (diag_test::kSheetAgesMs[at] == diag_test::kNeverExpiresMs) {
+            continue;
+        }
+        diag_test::FilledRegistry filled;
+        const auto check = diag::kExpectedChecks[at];
+        filled.clock.uptime = diag_test::kSheetAgesMs[at];
+        EXPECT_EQ(filled.registry.reading(check).outcome, Outcome::Passed);
+        filled.clock.uptime = diag_test::kSheetAgesMs[at] + 1;
+        const auto stale = filled.registry.reading(check);
+        EXPECT_EQ(stale.outcome, Outcome::NotRun);
+        EXPECT_STREQ(stale.detail.data(), "stale");
+    }
+}
+
+// uses-cert: stamp GOLD DEBE-3775-3CFA-6E10
+TEST(DiagRegistryAge, APassWithoutAnInstantIsNotAPass)
+{
+    diag_test::FilledRegistry filled;
+    filled.checks.front().takenAtMs.reset();
+    const auto reading = filled.registry.reading(PeripheralCheck::Charger);
+    EXPECT_EQ(reading.outcome, Outcome::NotRun);
+    EXPECT_STREQ(reading.detail.data(), "no_time");
+    EXPECT_EQ(filled.registry.summary(), Outcome::NotRun);
+}
+
+// uses-cert: stamp GOLD A78E-864D-DD06-9BE2
+TEST(DiagRegistryAge, AnOldFailureStaysFailed)
+{
+    diag_test::FilledRegistry filled;
+    filled.checks.front().outcome = Outcome::Failed;
+    filled.clock.uptime = diag_test::kSheetAgesMs.front() + 1;
+    EXPECT_EQ(filled.registry.reading(PeripheralCheck::Charger).outcome,
+              Outcome::Failed);
+}
+
+// uses-cert: stamp GOLD 9370-D214-9FE3-6C1B
+TEST(DiagRegistryAge, AgeIsTheTimeSinceTheReadingAcrossTheClockWrap)
+{
+    diag_test::FilledRegistry filled;
+    filled.checks.front().takenAtMs = UINT32_MAX;
+    filled.clock.uptime = diag_test::kAfterWrapMs;
+    EXPECT_EQ(filled.registry.ageMs(PeripheralCheck::Charger), 
+              diag_test::kAcrossWrapAgeMs);
+    filled.checks.front().takenAtMs.reset();
+    EXPECT_FALSE(filled.registry.ageMs(PeripheralCheck::Charger));
+    const diag_test::FakeClock clock;
+    const diag::DiagRegistry empty{clock, diag_test::allExpected()};
+    EXPECT_FALSE(empty.ageMs(PeripheralCheck::Charger));
+}
+
+/// The clock is past 2^32 ms; the reading instants wrap, so the age must.
+// uses-cert: stamp GOLD D23D-243E-6418-7619
+TEST(DiagRegistryAge, AClockBeyondThirtyTwoBitsKeepsAFreshPassFresh)
+{
+    diag_test::FilledRegistry filled;
+    filled.checks.front().takenAtMs = 1;
+    filled.clock.uptime =
+        std::uint64_t{UINT32_MAX} + 1 + diag_test::kAfterWrapMs;
+    EXPECT_EQ(filled.registry.ageMs(PeripheralCheck::Charger),
+              diag_test::kAfterWrapMs - 1);
+    EXPECT_EQ(filled.registry.reading(PeripheralCheck::Charger).outcome,
+              Outcome::Passed);
+}
+
+/// bootSafe() is done once, so its pass does not expire.
+// uses-cert: stamp GOLD CBA5-A64F-ABCB-2D30
+TEST(DiagRegistryAge, TheAnalogGatePassNeverExpires)
+{
+    diag_test::FilledRegistry filled;
+    filled.clock.uptime = UINT32_MAX;
+    EXPECT_EQ(filled.registry.reading(PeripheralCheck::AnalogGate).outcome,
+              Outcome::Passed);
 }

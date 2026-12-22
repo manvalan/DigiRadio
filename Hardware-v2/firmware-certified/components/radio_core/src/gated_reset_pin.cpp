@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3309-16EE-E547-EE9D
+// uses-cert: stamp-file GOLD 569B-C39D-D7FA-688B
 /// @file
 /// The gated reset line.
 
@@ -8,15 +8,15 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD DE91-BAEF-6D69-7E1E
+// uses-cert: stamp GOLD 6DD1-BA0A-4665-E466
 GatedResetPin::GatedResetPin(platform::IGpioPin& pin,
                              const AnalogWindow& window) noexcept
     : pin_(pin), window_(window)
 {
 }
 
-// uses-cert: stamp GOLD 033E-1699-9DDC-D69E
-platform::PlatformStatus GatedResetPin::setOutput(std::uint8_t level)
+// uses-cert: stamp GOLD 54BE-CE85-87DE-1026
+platform::PlatformStatus GatedResetPin::setOutput(core::PinLevel level)
 {
     const bool asserting = level == kRstbAsserted;
     if (asserting && !window_.isOn()) {
@@ -28,13 +28,13 @@ platform::PlatformStatus GatedResetPin::setOutput(std::uint8_t level)
     return pin_.setOutput(level);
 }
 
-// uses-cert: stamp GOLD 2205-0242-45FE-9AC0
-platform::PlatformResult<std::uint8_t> GatedResetPin::readLevel() const
+// uses-cert: stamp GOLD 75BD-8224-066F-227B
+platform::PlatformResult<core::PinLevel> GatedResetPin::readLevel() const
 {
     return pin_.readLevel();
 }
 
-// uses-cert: stamp GOLD 96EE-2D9D-4E2B-5D9E
+// uses-cert: stamp GOLD 09FA-534A-4214-3AA3
 platform::PlatformStatus GatedResetPin::releaseToHighZ()
 {
     return pin_.releaseToHighZ();
