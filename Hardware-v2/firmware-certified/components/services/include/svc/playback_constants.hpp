@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D5D9-F0D5-F7AF-124F
+// uses-cert: stamp-file GOLD 0BC3-A7BA-619E-AF88
 /// @file
 /// Values of the playback memory: stored format, write delay and volume
 /// limits.
@@ -14,18 +14,24 @@
 
 namespace svc {
 
-/// Version written as the first byte of the stored playback state. Version 1
-/// kept the position of the station in the list and is not read.
-constexpr std::uint8_t kPlaybackFormatVersion = 2;
+/// Version written as the first byte of the stored playback state: the volume
+/// is in tenths of a decibel. Version 1 kept the position of the station in
+/// the list and is not read.
+constexpr std::uint8_t kPlaybackFormatVersion = 3;
+
+/// The version before it, with the volume in whole decibels in one byte. It
+/// is read and never written.
+constexpr std::uint8_t kPlaybackSecondFormatVersion = 2;
 
 /// Offsets of the fields of the stored state. The last station is a stored
-/// tuning target; volume and source are one byte each.
+/// tuning target; the volume is two bytes (see stored_volume.hpp) and the
+/// source one.
 constexpr std::size_t kPlaybackVersionOffset = 0;
 constexpr std::size_t kPlaybackHasStationOffset = 1;
 constexpr std::size_t kPlaybackTargetOffset = 2;
 constexpr std::size_t kPlaybackVolumeOffset =
     kPlaybackTargetOffset + kTuneTargetBytes;
-constexpr std::size_t kPlaybackSourceOffset = kPlaybackVolumeOffset + 1;
+constexpr std::size_t kPlaybackSourceOffset = kPlaybackVolumeOffset + 2;
 
 /// Offset of the CRC-32 (little endian) of all the bytes before it.
 constexpr std::size_t kPlaybackChecksumOffset = kPlaybackSourceOffset + 1;
@@ -36,6 +42,9 @@ constexpr std::size_t kPlaybackChecksumBytes = 4;
 /// Bytes of the whole stored state.
 constexpr std::size_t kPlaybackStoredBytes =
     kPlaybackChecksumOffset + kPlaybackChecksumBytes;
+
+/// Bytes of the whole state of the second version: one volume byte less.
+constexpr std::size_t kPlaybackSecondStoredBytes = kPlaybackStoredBytes - 1;
 
 /// Quiet time after the last change before the state is written; it spares
 /// the flash.
