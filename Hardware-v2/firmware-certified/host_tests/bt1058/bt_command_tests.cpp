@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3773-F292-C4D6-4C71
+// uses-cert: stamp-file GOLD 2CB8-1251-4D3E-F353
 /// @file
 /// Tests of bt-status and bt-pair: the answers, the cells, the service that
 /// takes the request, and that no text of a client reaches the module.
@@ -29,6 +29,8 @@ using commands::CommandId;
 
 constexpr char kPairOn[] = "AT+PAIR=1\r\n";
 constexpr char kRequested[] = "{\"pairing\":\"requested\"}";
+constexpr char kAnalogOffRefusal[] =
+    "{\"error\":\"bt_not_ready\",\"status\":\"analog_off\"}";
 constexpr char kHostileBody[] = "AT+A2DPDISC\r\nAT+NAME=x,0\r\n";
 
 /// Every command the board may send without arguments.
@@ -58,12 +60,25 @@ bool isBoardLine(const std::string& line)
     });
 }
 
+/// Every state of the module in which bt-pair is refused.
+constexpr auto kNotReady = std::to_array<boot::BtStatus>({
+    boot::BtStatus::NotStarted,
+    boot::BtStatus::AnalogOff,
+    boot::BtStatus::Resetting,
+    boot::BtStatus::WaitingModule,
+    boot::BtStatus::Configuring,
+    boot::BtStatus::NoAnswer,
+    boot::BtStatus::SettingsNotPersisted,
+    boot::BtStatus::SettingsRefused,
+    boot::BtStatus::Stopped,
+});
+
 /// The service with the two endpoints over its cells.
-// uses-cert: stamp GOLD 3E2D-749E-6791-0980
+// uses-cert: stamp GOLD 7B26-549E-897B-C3F7
 class CommandFixture : public ServiceFixture {
 protected:
     bt1058::BtStatusEndpoint status_{{board_.cell, board_.link}};
-    bt1058::BtPairEndpoint pair_{board_.pairRequest};
+    bt1058::BtPairEndpoint pair_{{board_.pairRequest, board_.cell}};
     ModuleModel model_;
 
     // uses-cert: stamp GOLD FF7B-7401-64D3-61DA
@@ -169,16 +184,56 @@ TEST_F(CommandFixture, TheWindowClosesByItselfAndIsPublishedClosed)
     EXPECT_EQ(board_.link.pairing(), BtPairingState::Closed);
 }
 
-// uses-cert: stamp GOLD 114C-13FD-4A63-8C39
+// uses-cert: stamp GOLD 2005-150D-95A7-8963
 TEST_F(CommandFixture, AnUnpoweredModuleDropsTheRequest)
 {
     board_.analog.state = bt1058::AnalogState::Off;
-    askPairing();
+    board_.pairRequest.requestOpen();
     step();
     EXPECT_EQ(board_.link.pairing(), BtPairingState::Closed);
     board_.analog.state = bt1058::AnalogState::On;
     ready();
     EXPECT_EQ(count(kPairOn), 0);
+}
+
+// uses-cert: stamp GOLD 9FEB-B00A-6FB5-98DB
+TEST_F(CommandFixture, PairWithTheAnalogSupplyOffIsAConflict)
+{
+    board_.analog.state = bt1058::AnalogState::Off;
+    step();
+    const auto refused = askPairing();
+    EXPECT_EQ(refused.status, HttpStatus::Conflict);
+    EXPECT_EQ(refused.body, kAnalogOffRefusal);
+}
+
+/// The service is ready: a request left in the cell would be written.
+// uses-cert: stamp GOLD E180-6C67-8D96-5670
+TEST_F(CommandFixture, PairNotReadyNamesTheStateAndLeavesNoRequest)
+{
+    ready();
+    for (const boot::BtStatus state : kNotReady) {
+        board_.cell.set(state);
+        const auto refused = askPairing();
+        const std::string body =
+            "{\"error\":\"bt_not_ready\",\"status\":\"" +
+            std::string(boot::btStatusName(state)) + "\"}";
+        EXPECT_EQ(refused.status, HttpStatus::Conflict) << body;
+        EXPECT_EQ(refused.body, body);
+        converse(model_, bt1058_test::kSettleSteps);
+        EXPECT_EQ(count(kPairOn), 0) << body;
+    }
+}
+
+// uses-cert: stamp GOLD 572D-B5E5-5A72-B06A
+TEST_F(CommandFixture, OverBlePairNotReadyGivesTheSameRefusal)
+{
+    ble_maint::BleCommandRouter router{ble_maint::BleEndpoints{
+        status_, status_, status_, {&status_, &pair_}}};
+    board_.analog.state = bt1058::AnalogState::Off;
+    step();
+    const auto refused = router.run(CommandId::BtPair, kHostileBody);
+    EXPECT_EQ(refused.status, HttpStatus::Conflict);
+    EXPECT_EQ(refused.body, kAnalogOffRefusal);
 }
 
 // uses-cert: stamp GOLD C1CD-9DF2-6847-FA18

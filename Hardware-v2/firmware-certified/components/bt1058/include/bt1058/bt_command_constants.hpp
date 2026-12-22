@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 482D-08EF-93E6-31EF
+// uses-cert: stamp-file GOLD 8CB2-86C6-A599-6E50
 /// @file
 /// Member names and values of the JSON of the Bluetooth commands.
 #pragma once
@@ -22,6 +22,9 @@ constexpr char kJsonPairingField[] = "pairing";
 
 /// Pairing value of a request that was taken.
 constexpr char kJsonPairingRequested[] = "requested";
+
+/// Error code of a bt-pair refused because the module is not Ready.
+constexpr char kErrorBtNotReady[] = "bt_not_ready";
 
 /// Names of the A2DP states, in the order of A2dpState.
 constexpr auto kA2dpNames = std::to_array<std::string_view>(

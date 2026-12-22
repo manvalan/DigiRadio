@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9328-1ED2-A813-7F54
+// uses-cert: stamp-file GOLD FD50-8418-5851-DB5B
 /// @file
 /// Endpoints of bt-status and bt-pair.
 
@@ -42,6 +42,16 @@ std::string statusJson(const bt1058::BtStatusSources& sources)
     return json.str();
 }
 
+/// The 409 of a command that the module cannot take in this state.
+// uses-cert: stamp GOLD B91C-C8B0-F3E4-5FF2
+boot::HttpResponse notReadyResponse(boot::BtStatus status)
+{
+    boot::JsonObjectBuilder json;
+    json.addText(boot::kJsonErrorField, bt1058::kErrorBtNotReady);
+    json.addText(boot::kJsonStatusField, boot::btStatusName(status));
+    return boot::HttpResponse{boot::HttpStatus::Conflict, json.str()};
+}
+
 }  // namespace
 
 namespace bt1058 {
@@ -61,19 +71,23 @@ boot::HttpResponse BtStatusEndpoint::handle(const boot::HttpRequest& request)
     return boot::HttpResponse{boot::HttpStatus::Ok, statusJson(sources_)};
 }
 
-// uses-cert: stamp GOLD 3006-0E3F-6058-EB50
-BtPairEndpoint::BtPairEndpoint(BtPairRequestCell& request) noexcept
-    : request_(request)
+// uses-cert: stamp GOLD 30E3-5CB6-C9B1-07DC
+BtPairEndpoint::BtPairEndpoint(const BtRequestPorts& ports) noexcept
+    : ports_(ports)
 {
 }
 
-// uses-cert: stamp GOLD 3DDC-CEEF-CEBE-BB89
+// uses-cert: stamp GOLD 712E-C222-369C-89E3
 boot::HttpResponse BtPairEndpoint::handle(const boot::HttpRequest& request)
 {
     if (request.method != boot::HttpMethod::Post) {
         return boot::notServedResponse();
     }
-    request_.requestOpen();
+    const boot::BtStatus status = ports_.status.get();
+    if (status != boot::BtStatus::Ready) {
+        return notReadyResponse(status);
+    }
+    ports_.request.requestOpen();
     boot::JsonObjectBuilder json;
     json.addText(kJsonPairingField, kJsonPairingRequested);
     return boot::HttpResponse{boot::HttpStatus::Accepted, json.str()};
