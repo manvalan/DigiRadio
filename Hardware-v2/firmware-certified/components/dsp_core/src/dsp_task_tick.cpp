@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0192-CE6B-6450-70DE
+// uses-cert: stamp-file GOLD 0C63-0457-8003-5A4A
 /// @file
 /// One period of the DSP task.
 
@@ -154,10 +154,11 @@ void DspTaskTick::refuseAll(DspState state)
 }
 
 /// The cells of a foreign program are unknown: nothing is read or written.
-// uses-cert: stamp GOLD 25DF-2DCB-142E-0C7D
+// uses-cert: stamp GOLD 6F62-2611-7F23-2626
 void DspTaskTick::refuseForeign()
 {
     audio_ = std::unexpected(DspError::ForeignProgram);
+    enhancements_ = std::unexpected(audio_.error());
     publish();
     ports_.mailbox.abandonInFlight(DspError::ForeignProgram);
 }

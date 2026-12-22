@@ -28,7 +28,7 @@
       "gold": 1604
     },
     "function": {
-      "gold": 6587
+      "gold": 6588
     }
   },
   "failures": {},
@@ -53318,7 +53318,7 @@
             55,
             83
           ],
-          "sha256": "53e3560f7f342289bcfad4485140c0a62f5e2401b85ff9498cf7a26d4004abde",
+          "sha256": "79a0d49d40b36c4eca730db5673b6f0b2208ab9711c72ea5a5df2f6aba4dc088",
           "metrics": {
             "field_count": 3,
             "method_count": 7,
@@ -53332,7 +53332,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "74BE-4140-4AFD-EADD",
+          "stamp": "50E3-1739-67B5-C8A3",
           "children": [
             {
               "kind": "function",
@@ -63806,11 +63806,11 @@
       "language": "cpp",
       "lines": [
         2,
-        174
+        176
       ],
-      "sha256": "56fe610cb8ae659491e21b9f732cab9a5e87bfeb35caee175901c51c98d7f640",
+      "sha256": "06ddeb3d22518429489e5f310a652043cf7d42a2b81a5b6c64b09fd39b0f0110",
       "metrics": {
-        "length_lines": 159,
+        "length_lines": 160,
         "max_line_width": 79,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -63821,7 +63821,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "0192-CE6B-6450-70DE",
+      "stamp": "0C63-0457-8003-5A4A",
       "children": [
         {
           "kind": "class",
@@ -64137,17 +64137,17 @@
           "language": "cpp",
           "lines": [
             95,
-            172
+            174
           ],
-          "sha256": "a84f60fc2b62a882ede9d16b8e434662e1e7bf3340d6fc91cb601bb0b6e3d77f",
+          "sha256": "11fbf5a5b08df72dcd2629c2d4bf8c897495e9f4965a5e4da3fe8d29f0d5e5da",
           "metrics": {
-            "length_lines": 74
+            "length_lines": 75
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "773F-D8D4-A644-BE57",
+          "stamp": "448B-6519-4F3F-12A8",
           "children": [
             {
               "kind": "function",
@@ -64295,14 +64295,14 @@
               "path": "components/dsp_core/src/dsp_task_tick.cpp",
               "language": "cpp",
               "lines": [
-                157,
-                162
+                158,
+                164
               ],
-              "sha256": "f9b288d231be947f1d0c11ff74f2c4034f58daffc7a723824ca36cd4ad8d7b4e",
+              "sha256": "a0897f7faeaee61e99fda64874c2aad415f142e9d106b3562ed5998c3ada05b9",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 0,
-                "length_lines": 6,
+                "length_lines": 7,
                 "max_line_width": 61,
                 "generic_name": false,
                 "swallowed_errors": 0,
@@ -64310,7 +64310,7 @@
                 "max_nesting": 0,
                 "return_count": 0,
                 "boolean_parameters": 0,
-                "activated_objects": 2,
+                "activated_objects": 3,
                 "global_statements": 0,
                 "mixes_command_and_query": false,
                 "has_docstring": true,
@@ -64321,7 +64321,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "25DF-2DCB-142E-0C7D",
+              "stamp": "6F62-2611-7F23-2626",
               "children": []
             },
             {
@@ -64330,8 +64330,8 @@
               "path": "components/dsp_core/src/dsp_task_tick.cpp",
               "language": "cpp",
               "lines": [
-                165,
-                172
+                167,
+                174
               ],
               "sha256": "dd25d390092379a676469c3f8c2784ce2b77491828840b7cf0905960782dca76",
               "metrics": {
@@ -213402,11 +213402,11 @@
       "language": "cpp",
       "lines": [
         2,
-        294
+        307
       ],
-      "sha256": "9b3d168a5e3041a49ffa1bab8729ea3fc683a397e9a18289f0e1c666c0ab026d",
+      "sha256": "311ebeca1d2358c658034b27be2c422d2b1d582936454fa3dae3a996435cdd21",
       "metrics": {
-        "length_lines": 275,
+        "length_lines": 288,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -213417,7 +213417,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "667F-553F-DAAB-9790",
+      "stamp": "5A73-DCCD-A5B9-9A57",
       "children": [
         {
           "kind": "function",
@@ -214016,12 +214016,47 @@
         },
         {
           "kind": "function",
+          "name": "TEST(DspTaskTick,ForgetsTheEnhancementsOfAForeignProgram)",
+          "path": "host_tests/dsp_core/dsp_task_tick_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            282,
+            292
+          ],
+          "sha256": "c572848b6303c53819ea5876fd284681323f861da0d6c0dcb345d591d4646c3f",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CEF6-3831-6EED-5EAE",
+          "children": []
+        },
+        {
+          "kind": "function",
           "name": "TEST(DspTaskTick,ServesAgainAfterTheFirmwareReload)",
           "path": "host_tests/dsp_core/dsp_task_tick_tests.cpp",
           "language": "cpp",
           "lines": [
-            283,
-            293
+            296,
+            306
           ],
           "sha256": "f36d44ec7006cfb5b7adc8cf9e4d5ee7f15b7aaaf69b35ee3b2e3795d865352d",
           "metrics": {
@@ -313736,5 +313771,5 @@
       ]
     }
   ],
-  "certificate_id": "C60E-0B04-5901-361D"
+  "certificate_id": "0DA2-FCC5-B082-6D0C"
 }
