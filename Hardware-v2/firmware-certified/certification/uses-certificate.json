@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 2302
+      "gold": 2306
     },
     "class": {
-      "gold": 2399
+      "gold": 2403
     },
     "function": {
-      "gold": 9397
+      "gold": 9401
     }
   },
   "failures": {},
@@ -93435,6 +93435,58 @@
     },
     {
       "kind": "module",
+      "name": "components/dsp_shell/include/dsp_shell/idf_busy_wait_api.hpp",
+      "path": "components/dsp_shell/include/dsp_shell/idf_busy_wait_api.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        16
+      ],
+      "sha256": "ef7646f4a4e6fdbb5bd08ac2ec3a9272275b7e19e8e113a531714c496e1f2aaf",
+      "metrics": {
+        "length_lines": 16,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "673F-5F3D-DE0A-2E73",
+      "children": [
+        {
+          "kind": "class",
+          "name": "dsp_shell::IdfBusyWaitApi",
+          "path": "components/dsp_shell/include/dsp_shell/idf_busy_wait_api.hpp",
+          "language": "cpp",
+          "lines": [
+            10,
+            14
+          ],
+          "sha256": "1e47cf8897c09d0bfe6dd279e574ea3b70463289b03f7fa485cb11850a4193b5",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 1,
+            "length_lines": 5,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E784-DD65-27BE-349D",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/dsp_shell/include/dsp_shell/idf_dsp_delay.hpp",
       "path": "components/dsp_shell/include/dsp_shell/idf_dsp_delay.hpp",
       "language": "cpp",
@@ -93527,8 +93579,8 @@
       "path": "components/dsp_shell/include/dsp_shell/idle_dsp_job.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        16
+        2,
+        19
       ],
       "sha256": "6de95f9678a2c24542c904762b72659c4c0294de7093cdda2dc554b1fd7508a4",
       "metrics": {
@@ -93551,8 +93603,8 @@
           "path": "components/dsp_shell/include/dsp_shell/idle_dsp_job.hpp",
           "language": "cpp",
           "lines": [
-            10,
-            14
+            12,
+            17
           ],
           "sha256": "d834fd8e8f133011a2aad71b434ef8f5f315bdeb71c661e939917463f9f3c9ff",
           "metrics": {
@@ -93576,8 +93628,8 @@
               "path": "components/dsp_shell/include/dsp_shell/idle_dsp_job.hpp",
               "language": "cpp",
               "lines": [
-                13,
-                13
+                16,
+                16
               ],
               "sha256": "b4b7a4f631d2b7fd1a0f8a58cd55d1321f22b44d39647620dfa3c223f542ed4f",
               "metrics": {
@@ -93603,6 +93655,94 @@
               "level": "gold",
               "certified": true,
               "stamp": "F569-E83C-8A8D-2BEE",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/dsp_shell/include/dsp_shell/pinned_task_api.hpp",
+      "path": "components/dsp_shell/include/dsp_shell/pinned_task_api.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        27
+      ],
+      "sha256": "2aaa577bb74bf7202f8c7f9b792c6784275da59ecbf3633623f283a2dcd2e2cc",
+      "metrics": {
+        "length_lines": 27,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "5319-B899-553C-FF68",
+      "children": [
+        {
+          "kind": "class",
+          "name": "dsp_shell::PinnedTaskApi",
+          "path": "components/dsp_shell/include/dsp_shell/pinned_task_api.hpp",
+          "language": "cpp",
+          "lines": [
+            11,
+            25
+          ],
+          "sha256": "c7007b56b732bd1fb12157dfa02f01f7b8e6aecba35c0d9a88ec36b1014939ec",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 3,
+            "length_lines": 15,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 3
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4DA1-25B0-18E9-BAD7",
+          "children": [
+            {
+              "kind": "function",
+              "name": "dsp_shell::PinnedTaskApi::PinnedTaskApi",
+              "path": "components/dsp_shell/include/dsp_shell/pinned_task_api.hpp",
+              "language": "cpp",
+              "lines": [
+                14,
+                14
+              ],
+              "sha256": "a456ed420b63270d8f0b211e08ccac11dafaff6d9b3edfaaf7f75a96306594f4",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 1,
+                "max_line_width": 69,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2130-82CF-659A-922B",
               "children": []
             }
           ]
@@ -93836,6 +93976,88 @@
     },
     {
       "kind": "module",
+      "name": "components/dsp_shell/src/idf_busy_wait_api.cpp",
+      "path": "components/dsp_shell/src/idf_busy_wait_api.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        17
+      ],
+      "sha256": "4e5cafc01d251efd61c829761ca87cb3c87682dae1496070ed0fcf5a8595c9af",
+      "metrics": {
+        "length_lines": 17,
+        "max_line_width": 63,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "E1E2-99E2-E809-DE35",
+      "children": [
+        {
+          "kind": "class",
+          "name": "dsp_shell::IdfBusyWaitApi",
+          "path": "components/dsp_shell/src/idf_busy_wait_api.cpp",
+          "language": "cpp",
+          "lines": [
+            12,
+            15
+          ],
+          "sha256": "ce7ef4f0141f86167bdc8a549d91e14ed0bb0fb90ff076a2b4254e589545ca53",
+          "metrics": {
+            "length_lines": 4
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "656D-0366-98C2-07F3",
+          "children": [
+            {
+              "kind": "function",
+              "name": "dsp_shell::IdfBusyWaitApi::spin",
+              "path": "components/dsp_shell/src/idf_busy_wait_api.cpp",
+              "language": "cpp",
+              "lines": [
+                12,
+                15
+              ],
+              "sha256": "826db74a01c4e130793ff2102589d0f0d902ea27233355f4e5e68ccb3665d4bd",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 63,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "63FA-CD97-2FA2-F596",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/dsp_shell/src/idf_dsp_delay.cpp",
       "path": "components/dsp_shell/src/idf_dsp_delay.cpp",
       "language": "cpp",
@@ -93945,6 +94167,123 @@
               "level": "gold",
               "certified": true,
               "stamp": "A51C-44AB-6883-7682",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/dsp_shell/src/pinned_task_api.cpp",
+      "path": "components/dsp_shell/src/pinned_task_api.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        25
+      ],
+      "sha256": "91e3493e4246fa34166511f035ecb999dbd0c768d5fea0218ff90512319a35fb",
+      "metrics": {
+        "length_lines": 25,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "7B7A-FA09-FA4D-3D53",
+      "children": [
+        {
+          "kind": "class",
+          "name": "dsp_shell::PinnedTaskApi",
+          "path": "components/dsp_shell/src/pinned_task_api.cpp",
+          "language": "cpp",
+          "lines": [
+            12,
+            23
+          ],
+          "sha256": "7db8c1698a1f18218597423e3fc3430ed3617eb93c22ca2b6cdb11550113ea14",
+          "metrics": {
+            "length_lines": 12
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "836C-1EC8-9CB1-7479",
+          "children": [
+            {
+              "kind": "function",
+              "name": "dsp_shell::PinnedTaskApi::createTask",
+              "path": "components/dsp_shell/src/pinned_task_api.cpp",
+              "language": "cpp",
+              "lines": [
+                12,
+                18
+              ],
+              "sha256": "330cefd9bf9c513f777845e67e9e7bcf588e7594c6710ce643539adecc2d75ab",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 7,
+                "max_line_width": 76,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "62FE-CFC1-A575-6871",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "dsp_shell::PinnedTaskApi::suspendCurrent",
+              "path": "components/dsp_shell/src/pinned_task_api.cpp",
+              "language": "cpp",
+              "lines": [
+                20,
+                23
+              ],
+              "sha256": "a0cf23d19f4187056a20b19c8f3c7c32975d554a6de16c0d61965fea625881fb",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 36,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "9045-0F8F-1F2E-B572",
               "children": []
             }
           ]
@@ -326682,8 +327021,8 @@
       "path": "host_tests/dsp_shell/idle_dsp_job_tests.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        21
+        2,
+        23
       ],
       "sha256": "bfccc65173bb267409d317b1166ad702bc1716001e44ed1949261262f93c2d25",
       "metrics": {
@@ -326706,8 +327045,8 @@
           "path": "host_tests/dsp_shell/idle_dsp_job_tests.cpp",
           "language": "cpp",
           "lines": [
-            10,
-            21
+            12,
+            23
           ],
           "sha256": "15d2afc6c6721fd5273aa03b443a09cbc045dee2cba6e5c2f398b33e82568fc7",
           "metrics": {
@@ -451416,5 +451755,5 @@
       ]
     }
   ],
-  "certificate_id": "3F0B-AD36-4E02-7704"
+  "certificate_id": "35C2-DB22-1B48-A4EB"
 }
