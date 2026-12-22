@@ -95,6 +95,7 @@ add_library(boot_core
   ../components/boot_core/src/reconnect_policy.cpp
   ../components/boot_core/src/roam_policy.cpp
   ../components/boot_core/src/roaming_service.cpp
+  ../components/boot_core/src/wifi_status.cpp
   ../components/boot_core/src/periodic_compose.cpp
   ../components/boot_core/src/ota_activity_sink.cpp
   ../components/boot_core/src/ble_status.cpp
@@ -182,6 +183,10 @@ target_link_libraries(fallback_credential_source_tests PRIVATE boot_core
   GTest::gtest_main)
 add_test(NAME fallback_credential_source_tests
   COMMAND fallback_credential_source_tests)
+
+add_executable(wifi_status_tests boot_core/wifi_status_tests.cpp)
+target_link_libraries(wifi_status_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME wifi_status_tests COMMAND wifi_status_tests)
 
 add_executable(reconnect_policy_tests boot_core/reconnect_policy_tests.cpp)
 target_link_libraries(reconnect_policy_tests PRIVATE boot_core GTest::gtest_main)

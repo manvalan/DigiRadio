@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D012-012B-3900-3AD4
+// uses-cert: stamp-file GOLD 35FC-7696-F3D4-E9F2
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -24,14 +24,14 @@ boot_shell::PeriodicParts wifiParts(Link& link, Roaming& roaming,
                                      link.delay, run};
 }
 
-/// Live sources of the health: clock, station, server, heartbeats and the
-/// link and the roaming service.
-// uses-cert: stamp GOLD D60C-3129-04D6-2D83
+/// Live sources of the health: clock, station, server, heartbeats, the link
+/// and the published Wi-Fi status.
+// uses-cert: stamp GOLD 1C50-B3FF-D03C-6445
 boot_shell::LiveSources liveSources(const SupervisionParts& parts)
 {
     return boot_shell::LiveSources{
         parts.link.clock, parts.link.station, parts.web.server,
-        parts.link.monitor, parts.roaming.radio, parts.roaming.service,
+        parts.link.monitor, parts.roaming.radio, parts.roaming.status,
         parts.maintenance.bleStatus};
 }
 
@@ -119,12 +119,12 @@ Link::Link(RadioSeams& radio, TimeSeams& time)
 
 /// The roaming reads the station through the seam; it never moves while an
 /// update is being received.
-// uses-cert: stamp GOLD 6458-9017-8781-91BD
+// uses-cert: stamp GOLD 316E-1DC1-04C2-BEC3
 Roaming::Roaming(RadioSeams& radio, boot_shell::WifiStation& station,
                  boot::IOtaSink& sink)
     : update(sink),
       radio(radio.roaming),
-      service(this->radio, update),
+      service(this->radio, update, status),
       poll(service, boot::kRoamPoll),
       loop(station, poll)
 {

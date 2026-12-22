@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C8D7-2539-271A-0366
+// uses-cert: stamp-file GOLD 3F99-5FCD-FE64-3A76
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -164,7 +164,7 @@ struct Link {
 
 /// Roaming between the nodes of the network: the update state that it reads,
 /// the service and what the Wi-Fi task runs.
-// uses-cert: stamp GOLD 8ECD-8D23-B331-C0E7
+// uses-cert: stamp GOLD A83D-1597-1301-DB8E
 struct Roaming {
     /// Builds the roaming over the radio seams, the station and the sink of
     /// the firmware image.
@@ -175,6 +175,8 @@ struct Roaming {
     boot::OtaActivitySink update;
     /// Roaming interface of the core over the seam.
     boot_shell::EspWifiRoaming radio;
+    /// Wi-Fi status: written by the Wi-Fi task, read by the health card.
+    boot::WifiStatusCell status;
     /// Looks at the signal and moves to a better node.
     boot::RoamingService service;
     /// The service, at most once in every roaming poll period.
