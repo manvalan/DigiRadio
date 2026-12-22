@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 09F1-A71C-2BA9-F20C
+// uses-cert: stamp-file GOLD 0751-7BF8-4FAB-5D25
 /// @file
 /// Contract tests of GET /api/tuner/status.
 
@@ -53,12 +53,13 @@ TEST(TunerStatusCodec, WritesTheLegacyDabBody)
               R"("playing_component_id":7},"fm":null})");
 }
 
-// uses-cert: stamp GOLD 24FC-1F72-18EA-D3D9
+// uses-cert: stamp GOLD D413-D13D-139D-821F
 TEST(TunerStatusCodec, WritesEveryFmMemberInTheLegacyOrder)
 {
     api::TunerStatusView status = fmStatus();
     status.fm->signal.freqOff = core::Deviation<core::ppm>(api_test::kFreqOff);
-    status.fm->rds = {"RAI \"1\"", "text", {"song", "band"},
+    status.fm->rds = {"RAI \"1\"", "text",
+                      {api::UiText{"song"}, api::UiText{"band"}},
                       api_test::kProgramId, {api_test::kFmKhz}};
     const std::string body = api::serializeTunerStatus(status);
     EXPECT_NE(body.find(R"("freqoff_ppm":-4,"stereo":true,)"
@@ -69,14 +70,14 @@ TEST(TunerStatusCodec, WritesEveryFmMemberInTheLegacyOrder)
         << body;
 }
 
-// uses-cert: stamp GOLD BB29-72D8-6C7C-B687
+// uses-cert: stamp GOLD FE9B-3889-FC47-336E
 TEST(TunerStatusCodec, WritesEveryDabMemberInTheLegacyOrder)
 {
     api::TunerStatusView status = dabStatus();
     status.dab->signal = {api_test::kDabIndex, api_test::kFicQuality,
                           api_test::kSnr, api_test::kRssi};
-    status.dab->programme.dynamicLabel = "now";
-    status.dab->programme.dlPlus.artist = "band";
+    status.dab->programme.dynamicLabel = api::UiText{"now"};
+    status.dab->programme.dlPlus.artist = api::UiText{"band"};
     status.dab->programme.slideId = api_test::kSlideId;
     const std::string body = api::serializeTunerStatus(status);
     EXPECT_NE(body.find(R"("fic_quality":90,"cnr_db":25,"rssi_dbuv":-20,)"),

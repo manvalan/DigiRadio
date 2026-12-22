@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3317-802D-01B1-DD5F
+// uses-cert: stamp-file GOLD D8EA-44D9-9635-008B
 /// @file
 /// The JSON of the tuner status, member by member in the legacy order.
 
@@ -13,7 +13,7 @@ namespace api {
 namespace {
 
 /// Adds the tags as a nested object when there is at least one.
-// uses-cert: stamp GOLD 3D68-CB52-D88A-3D63
+// uses-cert: stamp GOLD 25A5-A9C4-ECB3-32F5
 void addTags(JsonBuilder &object, std::string_view name,
              const ItemTagsView &tags)
 {
@@ -21,8 +21,8 @@ void addTags(JsonBuilder &object, std::string_view name,
         return;
     }
     JsonBuilder nested;
-    addFilled(nested, keys::kTitle, tags.title);
-    addFilled(nested, keys::kArtist, tags.artist);
+    addFilled(nested, keys::kTitle, tags.title.view());
+    addFilled(nested, keys::kArtist, tags.artist.view());
     object.addObject(name, nested);
 }
 
@@ -77,12 +77,12 @@ void addDabSignal(JsonBuilder &dab, const DabSignalView &signal)
 }
 
 /// Adds the programme on air.
-// uses-cert: stamp GOLD E86D-CD7F-EA0C-AD3A
+// uses-cert: stamp GOLD 4265-8081-7F2B-3C55
 void addDabProgramme(JsonBuilder &dab, const DabProgrammeView &programme)
 {
     addKnown(dab, keys::kPlayingServiceId, programme.serviceId);
     addKnown(dab, keys::kPlayingComponentId, programme.componentId);
-    addFilled(dab, keys::kDynamicLabel, programme.dynamicLabel);
+    addFilled(dab, keys::kDynamicLabel, programme.dynamicLabel.view());
     addTags(dab, keys::kDlPlus, programme.dlPlus);
     addKnown(dab, keys::kSlideId, programme.slideId);
 }
