@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BACE-975D-A04B-477C
+// uses-cert: stamp-file GOLD E769-3E82-FEED-0FA6
 /// @file
 /// Turns a person's command or stored preference into command tokens.
 #pragma once
@@ -13,6 +13,7 @@
 #include "power/i_analog_auto_policy.hpp"
 #include "power/i_analog_control.hpp"
 #include "power/i_analog_preference.hpp"
+#include "power/i_battery_fitment.hpp"
 
 namespace commands {
 
@@ -28,7 +29,7 @@ enum class PresetReason : std::uint8_t {
 /// and BLE front ends ask for a person's commands; the composition and the
 /// alarms ask for the stored preference, which the policy must allow. It
 /// keeps no state.
-// uses-cert: stamp GOLD E735-0DAC-7463-E878
+// uses-cert: stamp GOLD 6FBC-B301-9FA3-D2E6
 class CommandDispatcher {
 public:
     /// The token of a command that arrived on the channel, or nothing when
@@ -49,6 +50,13 @@ public:
     [[nodiscard]] platform::PlatformStatus handleAnalogAuto(
         CommandId id, Channel channel,
         power::IAnalogPreference& preference) const;
+
+    /// Runs BatteryFittedSet on the fitment. Any other command is
+    /// BadArgument, and one the channel does not allow is Denied; neither
+    /// touches the fitment. Otherwise its answer is returned.
+    [[nodiscard]] platform::PlatformStatus handleBatteryFitted(
+        CommandId id, Channel channel, power::IBatteryFitment& fitment,
+        power::BatteryFitted fitted) const;
 
     /// The token that applies the stored preference: from UserPreset or Alarm
     /// after the reason, and nothing unless the policy allows it now.

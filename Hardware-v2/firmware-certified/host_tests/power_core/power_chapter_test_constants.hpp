@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5589-C48E-3B4A-3BCA
+// uses-cert: stamp-file GOLD 638C-9621-D78C-0668
 /// @file
 /// Values of the alert, monitor, OTA guard and boot tests. Every number of
 /// those tests has a name here.
@@ -27,5 +27,7 @@ constexpr std::uint32_t kBeforeWrapMs =
 
 /// Time a second task is given to slip inside a gate command.
 constexpr std::chrono::milliseconds kSlipWindow{50};
+/// Longest wait for a step that must happen; only a safety net.
+constexpr std::chrono::seconds kSafetyTimeout{10};
 
 }  // namespace power_test
