@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6D73-DD2E-9332-1D40
+// uses-cert: stamp-file GOLD 0A68-2494-27F9-263E
 /// @file
 /// The whole radio over the seams of the board.
 #pragma once
@@ -13,7 +13,9 @@
 #include "boot/run_condition.hpp"
 #include "boot_shell/esp_clock_api.hpp"
 #include "boot_shell/esp_task_api.hpp"
+#include "radio/fm_time_source.hpp"
 #include "radio/radio_health_source.hpp"
+#include "radio/rds_source.hpp"
 #include "radio/radio_service.hpp"
 #include "radio_shell/radio_parts_board.hpp"
 #include "radio_shell/radio_task.hpp"
@@ -25,7 +27,7 @@ namespace radio_shell {
 /// crystal records once (the NVS must be initialised, and no other task may
 /// be using the bus of the EEPROM); no line and no bus of the chip is
 /// touched until a command finds the analog side on.
-// uses-cert: stamp GOLD 8869-6942-4D26-BB89
+// uses-cert: stamp GOLD 2726-0F35-50BA-58E0
 class RadioStack final {
 public:
     /// The seams must outlive the stack.
@@ -37,6 +39,12 @@ public:
 
     /// The published health, readable from any task.
     [[nodiscard]] const radio::IRadioHealthSource& health() const noexcept;
+
+    /// The published RDS, readable from any task: the health card.
+    [[nodiscard]] const radio::IRdsSource& programme() const noexcept;
+
+    /// The time of the FM station, for the clock of the device.
+    [[nodiscard]] const radio::IFmTimeSource& fmTime() const noexcept;
 
     /// The tuner port of the HTTP layer.
     [[nodiscard]] api::ITunerControl& tuner() noexcept;

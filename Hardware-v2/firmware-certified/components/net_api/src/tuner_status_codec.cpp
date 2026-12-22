@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D8EA-44D9-9635-008B
+// uses-cert: stamp-file GOLD CC1A-F964-CE37-63E7
 /// @file
 /// The JSON of the tuner status, member by member in the legacy order.
 
@@ -42,28 +42,44 @@ void addFmSignal(JsonBuilder &fm, const FmSignalView &signal)
 }
 
 /// Adds the list of alternate frequencies when there is one.
-// uses-cert: stamp GOLD C91F-BE5C-A9D7-DA04
-void addAlternates(JsonBuilder &fm, const std::vector<std::uint32_t> &khz)
+// uses-cert: stamp GOLD 6E8E-69B5-92A6-EA0A
+void addAlternates(JsonBuilder &fm, const radio::AfList &alternates)
 {
-    if (khz.empty()) {
+    if (alternates.size() == 0) {
         return;
     }
     JsonArrayBuilder list;
-    for (const std::uint32_t frequency : khz) {
-        list.addSigned(frequency);
+    for (std::size_t i = 0; i < alternates.size(); ++i) {
+        list.addSigned(alternates.at(i).value());
     }
     fm.addArray(keys::kAfKhz, list);
 }
 
+/// Adds the programme type and the clock time of the station.
+// uses-cert: stamp GOLD B67A-8B34-35F6-93F0
+void addFmTypeAndClock(JsonBuilder &fm, const FmRdsView &rds)
+{
+    addKnown(fm, keys::kPty,
+             rds.programmeType.transform(
+                 [](radio::ProgrammeType type) { return type.value(); }));
+    addKnown(fm, keys::kCtUtc,
+             rds.clockUtc.transform([](radio::UtcTime utc) {
+                 return utc.fromOrigin().value();
+             }));
+}
+
 /// Adds what the RDS says.
-// uses-cert: stamp GOLD 8B05-0DD2-77BC-387A
+// uses-cert: stamp GOLD 78A0-049C-9B0C-24A4
 void addFmRds(JsonBuilder &fm, const FmRdsView &rds)
 {
     addFilled(fm, keys::kStationName, rds.stationName);
     addFilled(fm, keys::kRadiotext, rds.radiotext);
     addTags(fm, keys::kRtPlus, rds.rtPlus);
-    addKnown(fm, keys::kPi, rds.programId);
-    addAlternates(fm, rds.alternateKhz);
+    addKnown(fm, keys::kPi,
+             rds.programId.transform(
+                 [](radio::RdsProgramId id) { return id.value(); }));
+    addAlternates(fm, rds.alternates);
+    addFmTypeAndClock(fm, rds);
 }
 
 /// Adds the measures of the DAB signal.

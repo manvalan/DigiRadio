@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3772-4318-F3C0-71B7
+// uses-cert: stamp-file GOLD 84BF-0745-18C0-F1D3
 /// @file
 /// The periodic jobs of the radio task.
 
@@ -10,46 +10,49 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 7B97-4AD0-F2DD-9E69
+// uses-cert: stamp GOLD 70AA-51A8-7253-2E58
 RadioActivities::RadioActivities(const ActivityJobs& jobs,
                                  const core::IMonotonicClock& clock) noexcept
-    : jobs_(jobs), clock_(clock)
+    : periodic_{{{jobs.data, kDataPollPeriod},
+                 {jobs.rds, kRdsPollPeriod}}},
+      clock_(clock)
 {
 }
 
-// uses-cert: stamp GOLD 86AE-93F5-81D8-FDF1
+// uses-cert: stamp GOLD A834-171D-E4A4-20F6
 void RadioActivities::afterCommand(RadioService& service)
 {
-    readData(service);
+    run(service, periodic_.front().work);
 }
 
-// uses-cert: stamp GOLD C827-AA49-85A8-9306
+// uses-cert: stamp GOLD E445-8E4F-4A67-F25B
 void RadioActivities::runDue(RadioService& service)
 {
     const core::Instant<core::ms> now = clock_.now();
-    if (now < schedule_.nextData) {
+    PeriodicJob& due =
+        *std::ranges::min_element(periodic_, {}, &PeriodicJob::next);
+    if (now < due.next) {
         return;
     }
-    readData(service);
+    run(service, due.work);
     // Keeps the pace, but never owes the periods a long read took.
-    schedule_.nextData =
-        std::max(schedule_.nextData + kDataPollPeriod,
-                 clock_.now() + core::Delay<core::ms>{1});
+    due.next = std::max(due.next + due.period,
+                        clock_.now() + core::Delay<core::ms>{1});
 }
 
-// uses-cert: stamp GOLD 5A23-BC04-597B-8167
+// uses-cert: stamp GOLD B79A-75FF-340E-FE59
 core::Instant<core::ms> RadioActivities::nextDue() const
 {
-    return schedule_.nextData;
+    return std::ranges::min_element(periodic_, {}, &PeriodicJob::next)->next;
 }
 
-// uses-cert: stamp GOLD 2469-5BD0-C65D-F6CA
-void RadioActivities::readData(RadioService& service)
+// uses-cert: stamp GOLD A44A-B622-D50A-C150
+void RadioActivities::run(RadioService& service, IFollowingWork& work)
 {
     // Another failure says nothing here: the health carries the chip.
-    const RadioStatus outcome = service.poll(jobs_.data);
+    const RadioStatus outcome = service.poll(work);
     if (!outcome && outcome.error() == RadioError::AnalogOff) {
-        jobs_.data.follow(Listening{});
+        work.follow(Listening{});
     }
 }
 

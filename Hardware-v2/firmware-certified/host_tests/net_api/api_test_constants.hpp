@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C04C-96A7-6122-23DC
+// uses-cert: stamp-file GOLD E764-4C58-5157-2000
 /// @file
 /// Values used only by the net_api host tests.
 #pragma once
@@ -93,5 +93,9 @@ constexpr std::string_view kAppPlay =
     R"({"service_id":42,"component_id":7})";
 constexpr std::string_view kAppSeekUp = R"({"direction":"up"})";
 constexpr std::string_view kAppSeekDown = R"({"direction":"down"})";
+
+/// PTY and clock time of the RDS test.
+constexpr std::uint8_t kProgrammeType = 10;
+constexpr std::int64_t kClockSeconds = 1797917400;
 
 }  // namespace api_test

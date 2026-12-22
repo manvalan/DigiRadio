@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D5A1-0CE6-C70B-3550
+// uses-cert: stamp-file GOLD EFB7-081F-7E62-9714
 /// @file
 /// Host tests of the loop of the radio task, without FreeRTOS.
 
@@ -8,9 +8,11 @@
 #include <gtest/gtest.h>
 
 #include "mailbox_test_constants.hpp"
+#include "radio/rds_job.hpp"
 #include "radio_shell/radio_task.hpp"
 #include "radio_shell/task_period_constants.hpp"
 #include "service_rig.hpp"
+#include "service_test_constants.hpp"
 
 namespace {
 
@@ -92,15 +94,16 @@ private:
 };
 
 /// The task over a service on the bench.
-// uses-cert: stamp GOLD 5F43-AEB5-CEF7-45A3
+// uses-cert: stamp GOLD BDAD-9844-0FF5-7809
 struct Rig {
     radio_test::ServiceRig radio;
     BenchSignals signals{radio.bench.time};
     radio_shell::RadioMailbox mailbox{signals, radio.bench.time};
     radio::ServiceListBox lists;
     FakeActivities activities{radio.bench.time};
-    radio_shell::RadioTask task{
-        {radio.service, mailbox, lists, radio.bench.time, activities}};
+    radio::RdsBox programmes;
+    radio_shell::RadioTask task{{radio.service, mailbox, lists,
+                                 radio.bench.time, activities, programmes}};
 
     /// Submits, with the task stepping while the caller waits: twice at
     /// most, as the first turn may be a refresh.
@@ -238,3 +241,18 @@ TEST(RadioTask, TheActivitiesFollowEveryCommand)
 }
 
 }  // namespace
+
+/// The RDS a job read is published again after a command.
+// uses-cert: stamp GOLD EF8A-5C01-40F3-F44E
+TEST(RadioTask, PublishesTheRds)
+{
+    Rig rig;
+    radio::RdsBox polled;
+    radio::RdsJob job{polled};
+    rig.radio.chip.replies().hearRds(radio_test::kRdsNamedPi);
+    ASSERT_TRUE(rig.call(command::Boot{radio::Band::Fm}));
+    ASSERT_TRUE(rig.radio.service.poll(job));
+    ASSERT_TRUE(rig.radio.service.poll(job));
+    ASSERT_TRUE(rig.call(command::StopService{}));
+    EXPECT_TRUE(rig.programmes.snapshot().station.programId.has_value());
+}

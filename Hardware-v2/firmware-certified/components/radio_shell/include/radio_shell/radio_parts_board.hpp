@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 095C-6BDE-CD84-1200
+// uses-cert: stamp-file GOLD 4D29-C21E-BD4A-9F1B
 /// @file
 /// The groups a RadioStack is made of.
 #pragma once
@@ -24,6 +24,8 @@
 #include "radio/radio_activities.hpp"
 #include "radio/radio_parts.hpp"
 #include "radio/radio_service.hpp"
+#include "radio/rds_box.hpp"
+#include "radio/rds_job.hpp"
 #include "radio/service_data_job.hpp"
 #include "radio/service_list_box.hpp"
 #include "radio/si_transport.hpp"
@@ -153,7 +155,7 @@ struct RadioChip {
 };
 
 /// The data of the programme on air and the jobs of the task.
-// uses-cert: stamp GOLD D62B-7765-53CA-5BC8
+// uses-cert: stamp GOLD 6FC5-80CE-9F7C-4993
 struct RadioProgramme {
     /// Over the clock of the pauses.
     explicit RadioProgramme(const core::IMonotonicClock& clock);
@@ -166,12 +168,16 @@ struct RadioProgramme {
     radio::ProgrammeData data;
     /// Read of the data queue.
     radio::ServiceDataJob job;
+    /// Published RDS.
+    radio::RdsBox rdsBox;
+    /// Read of the RDS FIFO.
+    radio::RdsJob rdsJob;
     /// Jobs of the task besides the commands.
     radio::RadioActivities activities;
 };
 
 /// What the other tasks reach the radio through, and its own loop.
-// uses-cert: stamp GOLD AF33-6190-8024-2517
+// uses-cert: stamp GOLD E403-08AF-7DBF-4C22
 struct RadioFront {
     /// Over the service.
     RadioFront(radio::RadioService& service, RadioPace& pace,

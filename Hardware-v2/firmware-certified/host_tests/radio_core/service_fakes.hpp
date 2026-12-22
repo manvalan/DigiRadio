@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CCA6-1AED-2FF1-BC37
+// uses-cert: stamp-file GOLD E694-723E-5829-C2E6
 /// @file
 /// Test doubles of the radio service: a chip that boots either band and
 /// answers the tuners, the analog side and the watchdog.
@@ -25,7 +25,7 @@
 namespace radio_test {
 
 /// What the chip adds to a reply for the tuners.
-// uses-cert: stamp GOLD 4081-7C9D-ECBE-32F5
+// uses-cert: stamp GOLD 78F4-4F75-F036-B278
 class ChipReplies {
 public:
     /// From now on the list says it is longer than one read can carry.
@@ -49,10 +49,10 @@ public:
     }
 
     /// Every read of the data queue answers these bytes from now on.
-    // uses-cert: stamp GOLD FA64-9335-0B88-3351
+    // uses-cert: stamp GOLD F2A6-4ACD-43FA-65F5
     void queueData(std::vector<std::uint8_t> reply)
     {
-        data_ = std::move(reply);
+        canned_[kSeenData] = std::move(reply);
     }
 
     /// Notes which channel was tuned.
@@ -66,13 +66,23 @@ public:
         }
     }
 
+    /// From now on FM_RDS_STATUS answers this.
+    // uses-cert: stamp GOLD 9E26-2F0A-1ED2-DFE6
+    void hearRds(std::span<const std::uint8_t> reply)
+    {
+        canned_[kSeenFmRds].assign(reply.begin(), reply.end());
+    }
+
     /// Adds to a reply what a tuner expects after this command.
-    // uses-cert: stamp GOLD 122F-B492-5AAD-7890
+    // uses-cert: stamp GOLD 780C-D765-7884-58F2
     void dress(std::uint8_t last, std::span<std::uint8_t> in)
     {
         in[1] |= stc_;
         if (last == kSeenFmRsq) {
             tellSignal(in);
+        }
+        if (const auto found = canned_.find(last); found != canned_.end()) {
+            copy(found->second, in);
         }
         if (last == kSeenDigrad) {
             copy(kDigradReply, in);
@@ -82,9 +92,6 @@ public:
         }
         if (last == kSeenServiceList) {
             describeList(in);
-        }
-        if (last == kSeenData) {
-            copy(data_, in);
         }
     }
 
@@ -140,7 +147,7 @@ private:
     bool listNews_ = false;
     std::map<std::uint16_t, std::int8_t> stations_;
     std::optional<std::int8_t> steps_;
-    std::vector<std::uint8_t> data_;
+    std::map<std::uint8_t, std::vector<std::uint8_t>> canned_;
 };
 
 /// The boot chip, made to run the application that was loaded and to answer

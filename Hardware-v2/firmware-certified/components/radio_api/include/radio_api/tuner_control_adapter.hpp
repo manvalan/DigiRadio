@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2D8D-ACC0-49E2-8E0F
+// uses-cert: stamp-file GOLD C911-31C6-D703-3754
 /// @file
 /// The radio behind the tuner port of the HTTP layer.
 #pragma once
@@ -8,6 +8,7 @@
 #include "api/tuner_control.hpp"
 #include "radio/programme_metadata.hpp"
 #include "radio/radio_health_source.hpp"
+#include "radio/rds_source.hpp"
 #include "radio/service_list_box.hpp"
 #include "core/monotonic_clock.hpp"
 #include "radio_api/radio_command_queue.hpp"
@@ -15,7 +16,7 @@
 namespace radio_api {
 
 /// What the adapter is given. All must outlive it.
-// uses-cert: stamp GOLD B800-8056-5C88-A5B0
+// uses-cert: stamp GOLD 3D6D-4A2C-C2A7-5954
 struct TunerAdapterPorts {
     /// The way to the radio task.
     IRadioCommandQueue& queue;
@@ -27,13 +28,15 @@ struct TunerAdapterPorts {
     const core::IMonotonicClock& clock;
     /// The published programme on air.
     const radio::IProgrammeMetadataSource& programme;
+    /// The published RDS.
+    const radio::IRdsSource& rds;
 };
 
 /// Implements api::ITunerControl over the radio task. status() and
 /// services() read what is published and ask nothing of the radio. tune()
 /// and play() answer synchronously, each within one budget
 /// (reply_budget_constants.hpp). It never powers the analog side.
-// uses-cert: stamp GOLD 9C5D-3951-E733-434A
+// uses-cert: stamp GOLD F85A-6B01-02B7-A6BC
 class TunerControlAdapter final : public api::ITunerControl {
 public:
     /// The collaborators must outlive the adapter.
@@ -64,7 +67,7 @@ public:
     services() const override;
 
 private:
-    /// The state of a health with the programme on air.
+    /// The status of a health, with the published DAB programme or RDS.
     [[nodiscard]] api::TunerStatusView viewOf(
         const radio::RadioHealth& health) const;
 

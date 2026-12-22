@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0751-7BF8-4FAB-5D25
+// uses-cert: stamp-file GOLD 4E1F-61EB-BCDA-0D6E
 /// @file
 /// Contract tests of GET /api/tuner/status.
 
@@ -53,19 +53,36 @@ TEST(TunerStatusCodec, WritesTheLegacyDabBody)
               R"("playing_component_id":7},"fm":null})");
 }
 
-// uses-cert: stamp GOLD D413-D13D-139D-821F
+// uses-cert: stamp GOLD ED0C-A3F5-1B8F-67D6
 TEST(TunerStatusCodec, WritesEveryFmMemberInTheLegacyOrder)
 {
     api::TunerStatusView status = fmStatus();
     status.fm->signal.freqOff = core::Deviation<core::ppm>(api_test::kFreqOff);
     status.fm->rds = {"RAI \"1\"", "text",
                       {api::UiText{"song"}, api::UiText{"band"}},
-                      api_test::kProgramId, {api_test::kFmKhz}};
+                      *radio::RdsProgramId::make(api_test::kProgramId)};
+    status.fm->rds.alternates.add(
+        core::Frequency<core::kHz>{api_test::kFmKhz});
     const std::string body = api::serializeTunerStatus(status);
     EXPECT_NE(body.find(R"("freqoff_ppm":-4,"stereo":true,)"
                         R"("station_name":"RAI \"1\"","radiotext":"text",)"
                         R"("rt_plus":{"title":"song","artist":"band"},)"
                         R"("pi":21,"af_khz":[101500]})"),
+              std::string::npos)
+        << body;
+}
+
+/// PTY and clock time are the fields added after the legacy ones.
+// uses-cert: stamp GOLD CA2E-D59F-06B3-027B
+TEST(TunerStatusCodec, AddsProgrammeTypeAndClock)
+{
+    api::TunerStatusView status = fmStatus();
+    status.fm->rds.programmeType =
+        *radio::ProgrammeType::make(api_test::kProgrammeType);
+    status.fm->rds.clockUtc =
+        radio::UtcTime{core::Delay<core::s>{api_test::kClockSeconds}};
+    const std::string body = api::serializeTunerStatus(status);
+    EXPECT_NE(body.find(R"("stereo":true,"pty":10,"ct_utc":1797917400})"),
               std::string::npos)
         << body;
 }

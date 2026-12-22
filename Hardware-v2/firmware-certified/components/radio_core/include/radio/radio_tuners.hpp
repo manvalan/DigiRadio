@@ -1,14 +1,16 @@
-// uses-cert: stamp-file GOLD 2942-73BF-D50F-117D
+// uses-cert: stamp-file GOLD 88EF-CD2F-C783-8D0E
 /// @file
 /// The two tuners of the service, forgotten whenever the chip restarts.
 #pragma once
 
 #include <optional>
 
+#include "core/monotonic_clock.hpp"
 #include "radio/boot_status.hpp"
 #include "radio/dab_tuner.hpp"
-#include "radio/fm_tuner.hpp"
+#include "radio/fm_receiver.hpp"
 #include "radio/listening.hpp"
+#include "radio/radio_publications.hpp"
 #include "radio/radio_health.hpp"
 #include "radio/si_transport.hpp"
 #include "radio/stc_waiter.hpp"
@@ -16,20 +18,21 @@
 
 namespace radio {
 
-/// Owner of the FM and DAB tuners. About 4 KB: keep it static.
-// uses-cert: stamp GOLD 194F-163B-8906-7421
+/// Owner of the FM receiver and the DAB tuner. About 5 KB: keep it static.
+// uses-cert: stamp GOLD 602C-31DF-A790-5ACB
 class RadioTuners {
 public:
     /// The references must outlive the tuners.
     RadioTuners(SiTransport& transport,
                 const IBootStatus& boot,
-                StcWaiter& stc) noexcept;
+                StcWaiter& stc,
+                const core::IMonotonicClock& clock) noexcept;
 
     /// Drops every measure and list: the chip has lost them.
     void forget() noexcept;
 
     /// The FM side.
-    [[nodiscard]] FmTuner& fm() noexcept;
+    [[nodiscard]] FmReceiver& fm() noexcept;
 
     /// The DAB side.
     [[nodiscard]] DabTuner& dab() noexcept;
@@ -50,8 +53,9 @@ public:
     /// Stops what was started; Ok when nothing plays.
     [[nodiscard]] RadioStatus stopService();
 
-    /// The services loaded since the last tune. Copies about 2 KB.
-    [[nodiscard]] std::optional<ServiceList> services() const noexcept;
+    /// The services loaded since the last tune and, while FM runs, the
+    /// RDS of the station. Copies about 3 KB.
+    [[nodiscard]] RadioPublications publications() const noexcept;
 
     /// What is tuned and plays now.
     [[nodiscard]] Listening listening() const noexcept;
@@ -63,7 +67,8 @@ private:
     SiTransport& transport_;
     const IBootStatus& boot_;
     StcWaiter& stc_;
-    std::optional<FmTuner> fm_;
+    const core::IMonotonicClock& clock_;
+    std::optional<FmReceiver> fm_;
     std::optional<DabTuner> dab_;
     std::optional<DabServiceRef> playing_;
 };

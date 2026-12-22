@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FFDC-D781-4D5C-C9E7
+// uses-cert: stamp-file GOLD 1D4C-4030-C640-F422
 /// @file
 /// The loop of the radio task.
 #pragma once
@@ -9,6 +9,7 @@
 #include "radio/radio_activities.hpp"
 #include "radio/radio_command.hpp"
 #include "radio/radio_service.hpp"
+#include "radio/rds_box.hpp"
 #include "radio/service_list_box.hpp"
 #include "core/monotonic_clock.hpp"
 #include "radio_shell/radio_mailbox.hpp"
@@ -16,7 +17,7 @@
 namespace radio_shell {
 
 /// What the task works with. All must outlive it.
-// uses-cert: stamp GOLD 2DE5-B216-A5FA-87B5
+// uses-cert: stamp GOLD CAF8-5CE8-627E-1813
 struct RadioTaskParts {
     /// The radio; only this task calls it after this.
     radio::RadioService& service;
@@ -28,15 +29,17 @@ struct RadioTaskParts {
     const core::IMonotonicClock& clock;
     /// The periodic jobs besides the refresh.
     radio::IRadioActivities& activities;
+    /// Where the RDS is published after a command.
+    radio::RdsBox& programmes;
 };
 
 /// Carries out one command at a time, a Refresh every kRefreshPeriod and
 /// the jobs of the activities, also under a stream of commands. After each
-/// command it publishes the DAB services and lets the activities follow,
-/// before the caller of a command has its reply. The composition
-/// registers the heartbeat and starts run() on a task of its own, with at
-/// least 8 KB of stack.
-// uses-cert: stamp GOLD 33C1-F45A-1A40-5AB9
+/// command it publishes the DAB services and the RDS and lets the
+/// activities follow, before the caller of a command has its reply. The
+/// composition registers the heartbeat and starts run() on a task of its
+/// own, with at least 8 KB of stack.
+// uses-cert: stamp GOLD E2C2-6621-200D-9740
 class RadioTask {
 public:
     /// The first step refreshes.
@@ -62,7 +65,7 @@ private:
     /// Refreshes and plans the next refresh.
     void refresh();
 
-    /// Hands the command to the radio, then publishes the services.
+    /// Hands the command to the radio, then publishes what it read.
     [[nodiscard]] radio::CommandStatus execute(
         const radio::RadioCommand& command);
 

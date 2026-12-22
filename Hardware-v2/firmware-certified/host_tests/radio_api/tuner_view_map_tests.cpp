@@ -1,8 +1,10 @@
-// uses-cert: stamp-file GOLD 1F05-C72F-AFE6-69DD
+// uses-cert: stamp-file GOLD 6DAD-827B-9F25-F2EF
 /// @file
 /// Host tests of the views of the radio values.
 
 #include <gtest/gtest.h>
+
+#include <array>
 
 #include "../radio_core/fm_test_values.hpp"
 #include "radio_api/tuner_view_map.hpp"
@@ -118,6 +120,23 @@ TEST(TunerViewMap, listsTheFirstComponentOfEachService)
     EXPECT_EQ(views[0].serviceId, radio_api_test::kServiceId);
     EXPECT_EQ(views[0].componentId, radio_api_test::kComponentId);
     EXPECT_EQ(views[0].label, radio_api_test::kLabel);
+}
+
+/// Name and text go out as their UTF-8; nothing heard, nothing sent.
+// uses-cert: stamp GOLD 6F19-0AFA-874D-156F
+TEST(TunerViewMap, mapsTheRdsTexts)
+{
+    const std::array<std::byte, 2> bytes{std::byte{'h'}, std::byte{'i'}};
+    radio::RdsSnapshot snapshot{};
+    EXPECT_TRUE(radio_api::rdsViewOf(snapshot).stationName.empty());
+    snapshot.name = radio::PsName::fromEbuLatin(bytes);
+    snapshot.text = radio::RadioText::fromEbuLatin(bytes);
+    snapshot.item.title = snapshot.text;
+    const api::FmRdsView view = radio_api::rdsViewOf(snapshot);
+    EXPECT_EQ(view.stationName, "hi");
+    EXPECT_EQ(view.radiotext, "hi");
+    EXPECT_EQ(view.rtPlus.title, api::UiText{"hi"});
+    EXPECT_EQ(view.rtPlus.artist, api::UiText{""});
 }
 
 }  // namespace

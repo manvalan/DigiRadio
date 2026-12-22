@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B0C6-FDAC-96B3-4928
+// uses-cert: stamp-file GOLD 0A33-84C2-CAF1-550D
 /// @file
 /// The tuner as the HTTP layer sees it. The owners of the domain map their
 /// state into these values when the application is composed.
@@ -11,6 +11,9 @@
 
 #include "api/ui_text.hpp"
 #include "core/quantity.hpp"
+#include "radio/af_list.hpp"
+#include "radio/fm_time.hpp"
+#include "radio/rds_values.hpp"
 
 namespace api {
 
@@ -42,7 +45,7 @@ struct FmSignalView {
 };
 
 /// What the RDS of the FM station says. Empty values are not sent.
-// uses-cert: stamp GOLD 2D48-0965-2953-1D44
+// uses-cert: stamp GOLD A546-E87C-A9BF-E8D0
 struct FmRdsView {
     /// Programme service name.
     std::string stationName;
@@ -51,9 +54,13 @@ struct FmRdsView {
     /// Title and artist from the RT+ tags.
     ItemTagsView rtPlus;
     /// Programme identification code.
-    std::optional<std::uint16_t> programId;
-    /// Alternate frequencies in kHz.
-    std::vector<std::uint32_t> alternateKhz;
+    std::optional<radio::RdsProgramId> programId;
+    /// Alternate frequencies.
+    radio::AfList alternates{};
+    /// Programme type (PTY).
+    std::optional<radio::ProgrammeType> programmeType{};
+    /// The last clock time the station sent, in UTC: up to a minute old.
+    std::optional<radio::UtcTime> clockUtc{};
 };
 
 /// The FM part of the status.

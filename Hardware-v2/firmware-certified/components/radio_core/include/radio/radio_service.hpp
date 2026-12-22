@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2305-D36A-A3AE-54E3
+// uses-cert: stamp-file GOLD E495-A154-583A-1C6F
 /// @file
 /// The radio: one owner of the chip that takes commands and publishes its
 /// health.
@@ -20,6 +20,7 @@
 #include "radio/radio_health.hpp"
 #include "radio/radio_health_source.hpp"
 #include "radio/radio_parts.hpp"
+#include "radio/radio_publications.hpp"
 
 namespace radio {
 
@@ -38,7 +39,7 @@ struct CommandStatus {
 /// handle() on one task only; health() and brief() may be called from any
 /// task. About 7 KB with the tuners: keep it static. It never powers the
 /// analog side.
-// uses-cert: stamp GOLD 2095-9A93-B75D-FC9F
+// uses-cert: stamp GOLD AA92-5502-FCD7-8CE4
 class RadioService final
     : public IRadioHealthSource, public IRadioBriefState {
 public:
@@ -63,9 +64,9 @@ public:
     /// dropped. The outcome of the job is not the last error of the health.
     [[nodiscard]] RadioStatus poll(IChipWork& work);
 
-    /// The DAB services read since the last tune, a copy of about 2 KB.
-    /// Only for the task that calls handle().
-    [[nodiscard]] std::optional<ServiceList> services() const noexcept;
+    /// The services and the RDS, copies of about 3 KB. Only for the task
+    /// that calls handle().
+    [[nodiscard]] RadioPublications publications() const noexcept;
 
     /// The health as last published.
     [[nodiscard]] RadioHealth health() const override;

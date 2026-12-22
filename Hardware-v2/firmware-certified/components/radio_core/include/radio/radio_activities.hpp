@@ -1,7 +1,10 @@
-// uses-cert: stamp-file GOLD 37B0-7AEF-B0CF-8D81
+// uses-cert: stamp-file GOLD AFF4-E313-9887-2F49
 /// @file
 /// What the radio task does besides the commands.
 #pragma once
+
+#include <array>
+#include <cstddef>
 
 #include "core/monotonic_clock.hpp"
 #include "radio/following_work.hpp"
@@ -26,21 +29,29 @@ public:
 };
 
 /// The periodic jobs. All must outlive the activities.
-// uses-cert: stamp GOLD 8B48-6BB5-4503-7D6C
+// uses-cert: stamp GOLD C108-A062-885D-C208
 struct ActivityJobs {
     /// Reads the data of the programme on air.
     IFollowingWork& data;
+    /// Reads the RDS of the FM station.
+    IFollowingWork& rds;
 };
 
-/// When each job runs again.
-// uses-cert: stamp GOLD 29BC-2A20-618F-F870
-struct ActivitySchedule {
-    core::Instant<core::ms> nextData{core::Delay<core::ms>{0}};
+/// One periodic job and when it runs again.
+// uses-cert: stamp GOLD 7432-27A7-4C10-1EED
+struct PeriodicJob {
+    IFollowingWork& work;
+    core::Delay<core::ms> period;
+    core::Instant<core::ms> next{core::Delay<core::ms>{0}};
 };
 
-/// Decides which periodic job runs. The data job runs every
-/// kDataPollPeriod and after each command.
-// uses-cert: stamp GOLD 4753-549E-0FD2-E8D9
+/// How many periodic jobs there are.
+constexpr std::size_t kPeriodicJobs = 2;
+
+/// Decides which periodic job runs: the one that has waited the longest.
+/// The data job runs every kDataPollPeriod and after each command, the RDS
+/// job every kRdsPollPeriod.
+// uses-cert: stamp GOLD 2A5A-14A2-F612-83A6
 class RadioActivities final : public IRadioActivities {
 public:
     /// The jobs and the clock must outlive the activities.
@@ -52,12 +63,11 @@ public:
     [[nodiscard]] core::Instant<core::ms> nextDue() const override;
 
 private:
-    /// Reads the data; with the analog side off, nothing plays.
-    void readData(RadioService& service);
+    /// Runs one job; with the analog side off, nothing plays.
+    static void run(RadioService& service, IFollowingWork& work);
 
-    ActivityJobs jobs_;
+    std::array<PeriodicJob, kPeriodicJobs> periodic_;
     const core::IMonotonicClock& clock_;
-    ActivitySchedule schedule_{};
 };
 
 }  // namespace radio

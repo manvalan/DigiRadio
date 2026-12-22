@@ -12,7 +12,7 @@ namespace radio {
 
 /// Tuners and band switch, shared by whoever carries out commands on the
 /// radio task. About 4 KB with the tuners: keep it static.
-// uses-cert: stamp GOLD 4E4F-8B35-9551-E514
+// uses-cert: stamp GOLD DF0C-82F6-7FF8-8C19
 struct RadioHardware {
     /// The collaborators and the box must outlive the hardware.
     RadioHardware(const RadioParts& parts, HealthBox& box) noexcept;

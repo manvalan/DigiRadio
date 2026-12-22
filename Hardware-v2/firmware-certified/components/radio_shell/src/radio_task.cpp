@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F124-7E2A-A5ED-077B
+// uses-cert: stamp-file GOLD 47C4-E578-AD74-4D3A
 /// @file
 /// The loop of the radio task.
 
@@ -10,12 +10,12 @@
 
 namespace radio_shell {
 
-// uses-cert: stamp GOLD 125D-A0D8-764C-6337
+// uses-cert: stamp GOLD EAD2-ED47-3676-AE7E
 RadioTask::RadioTask(const RadioTaskParts& parts) noexcept : parts_(parts)
 {
 }
 
-// uses-cert: stamp GOLD E0A9-F385-BD67-DD59
+// uses-cert: stamp GOLD F90F-0372-1D31-8BCA
 void RadioTask::step()
 {
     core::Delay<core::ms> wait = dueIn();
@@ -26,14 +26,14 @@ void RadioTask::step()
     serve(wait);
 }
 
-// uses-cert: stamp GOLD D528-A9EC-29C3-4284
+// uses-cert: stamp GOLD 05D6-EE7C-46FD-CD2E
 core::Delay<core::ms> RadioTask::dueIn() const
 {
     return std::min(nextRefresh_, parts_.activities.nextDue()) -
            parts_.clock.now();
 }
 
-// uses-cert: stamp GOLD 5D4E-11B8-E864-B75C
+// uses-cert: stamp GOLD BD60-EECA-CF6B-721C
 void RadioTask::runPeriodic()
 {
     if (parts_.clock.now() >= nextRefresh_) {
@@ -43,7 +43,7 @@ void RadioTask::runPeriodic()
     parts_.activities.runDue(parts_.service);
 }
 
-// uses-cert: stamp GOLD 3846-3E00-A340-1911
+// uses-cert: stamp GOLD 6202-5199-6651-88D6
 void RadioTask::serve(core::Delay<core::ms> most)
 {
     if (const auto taken = parts_.mailbox.take(most)) {
@@ -51,7 +51,7 @@ void RadioTask::serve(core::Delay<core::ms> most)
     }
 }
 
-// uses-cert: stamp GOLD CFE8-F327-CBA4-D820
+// uses-cert: stamp GOLD BCC3-BAC9-D395-E83B
 void RadioTask::run(const boot::IRunCondition& condition)
 {
     while (condition.keepRunning()) {
@@ -59,7 +59,7 @@ void RadioTask::run(const boot::IRunCondition& condition)
     }
 }
 
-// uses-cert: stamp GOLD 4910-B1E7-19CD-60BC
+// uses-cert: stamp GOLD E11B-C8CF-7CBB-8319
 void RadioTask::refresh()
 {
     // The health carries the outcome: there is no caller to answer.
@@ -70,11 +70,13 @@ void RadioTask::refresh()
                                 core::Delay<core::ms>{1});
 }
 
-// uses-cert: stamp GOLD CE82-9BB9-01DE-E5BC
+// uses-cert: stamp GOLD 7CE1-342D-707A-CC07
 radio::CommandStatus RadioTask::execute(const radio::RadioCommand& command)
 {
     const radio::CommandStatus status = parts_.service.handle(command);
-    parts_.lists.publish(parts_.service.services());
+    const radio::RadioPublications read = parts_.service.publications();
+    parts_.lists.publish(read.services);
+    parts_.programmes.publish(read.programme, read.reception);
     parts_.activities.afterCommand(parts_.service);
     return status;
 }
