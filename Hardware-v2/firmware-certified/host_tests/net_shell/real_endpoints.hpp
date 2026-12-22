@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EB2A-23B3-A927-1E05
+// uses-cert: stamp-file GOLD 6F1A-2586-E313-4C17
 /// @file
 /// Every real endpoint of net_api over its fake port, as the ApiServer tests
 /// compose them.
@@ -14,6 +14,7 @@
 #include "api/dsp_bridge_endpoint.hpp"
 #include "api/dsp_features_endpoint.hpp"
 #include "api/dsp_param_endpoint.hpp"
+#include "api/esp_i2s_endpoints.hpp"
 #include "api/enhancement_endpoints.hpp"
 #include "api/meter_endpoints.hpp"
 #include "api/follow_endpoints.hpp"
@@ -39,6 +40,7 @@
 #include "fake_dsp_features.hpp"
 #include "fake_sigma_bridge.hpp"
 #include "fake_dsp_params.hpp"
+#include "fake_esp_i2s_setting.hpp"
 #include "fake_enhancement_control.hpp"
 #include "fake_esp_http_api.hpp"
 #include "fake_follow_ports.hpp"
@@ -284,7 +286,7 @@ struct CalibrationSide {
 };
 
 /// The real enhancement endpoints over their fake port.
-// uses-cert: stamp GOLD 20F7-EC13-AF39-0AE8
+// uses-cert: stamp GOLD E7D6-9891-9CCE-77BD
 struct SoundSide {
     // uses-cert: stamp GOLD FE26-60F0-D648-D9B4
     explicit SoundSide(Ports& ports)
@@ -302,12 +304,11 @@ struct SoundSide {
     api::AudioResetEndpoint reset;
     api::AudioProfileEndpoint profile;
 
-    /// The references the server takes.
-    // uses-cert: stamp GOLD A7F6-9F45-494C-FD3E
-    net_shell::AudioApiEndpoints all(net_shell::DspApiEndpoints dsp,
-                                    net_shell::PresetApiEndpoints presets)
+    /// The enhancement endpoints.
+    // uses-cert: stamp GOLD A641-2ACC-28AC-CEC3
+    net_shell::EnhancementApiEndpoints effects()
     {
-        return {profile, {stereo, bass, beep, reset}, dsp, presets};
+        return {stereo, bass, beep, reset};
     }
 };
 
@@ -325,6 +326,28 @@ struct BridgeSide {
     api_test::FakeSigmaBridge service;
     api::DspBridgeEndpoint on;
     api::DspBridgeEndpoint off;
+};
+
+/// The board option endpoints over their fake.
+// uses-cert: stamp GOLD C3F4-97A8-2D5B-243C
+struct EspI2sSide {
+    // uses-cert: stamp GOLD 0E7A-5053-7CEA-B6AF
+    explicit EspI2sSide(const api::ICommandGate& gate)
+        : query(option, gate),
+          on({dispatcher, option, gate}, dsp::Esp32I2s::On),
+          off({dispatcher, option, gate}, dsp::Esp32I2s::Off)
+    {
+    }
+
+    commands::CommandDispatcher dispatcher;
+    api_test::FakeEspI2sSetting option;
+    api::EspI2sQueryEndpoint query;
+    api::EspI2sSwitchEndpoint on;
+    api::EspI2sSwitchEndpoint off;
+
+    /// The references the server takes.
+    // uses-cert: stamp GOLD 71E6-0D8A-F733-04D2
+    net_shell::EspI2sApiEndpoints all() { return {query, on, off}; }
 };
 
 /// The real DSP endpoints over their fake ports.
@@ -380,11 +403,12 @@ struct PresetSide {
 };
 
 /// The sides of the sound and of the DSP.
-// uses-cert: stamp GOLD 4C0C-BC48-2CDC-2359
+// uses-cert: stamp GOLD 29F2-884C-3767-06C9
 struct SoundSides {
-    // uses-cert: stamp GOLD 3471-B9ED-A50F-1C9E
+    // uses-cert: stamp GOLD F701-498E-358D-80EE
     explicit SoundSides(Ports& ports)
-        : sound(ports), dsp(ports), presets(ports), bridge(ports.gate)
+        : sound(ports), dsp(ports), presets(ports), bridge(ports.gate),
+          espI2s(ports.gate)
     {
     }
 
@@ -392,6 +416,15 @@ struct SoundSides {
     DspSide dsp;
     PresetSide presets;
     BridgeSide bridge;
+    EspI2sSide espI2s;
+
+    /// The references the server takes.
+    // uses-cert: stamp GOLD 82E4-4F14-E922-BB65
+    net_shell::AudioApiEndpoints all()
+    {
+        return {sound.profile, sound.effects(), dsp.all(bridge),
+                presets.all(), espI2s.all()};
+    }
 };
 
 /// The sides of the extended routes.
@@ -429,7 +462,7 @@ struct LongSide {
 };
 
 /// Every real endpoint over its fake port.
-// uses-cert: stamp GOLD AD9A-65F6-FDCE-89C7
+// uses-cert: stamp GOLD 7E12-A72C-010B-5447
 struct RealEndpoints {
     Ports ports;
     TunerSide tuner{ports};
@@ -450,7 +483,7 @@ struct RealEndpoints {
     }
 
     /// The references the server takes.
-    // uses-cert: stamp GOLD EE03-1448-71EF-F730
+    // uses-cert: stamp GOLD 5B0B-E58D-7C80-7992
     net_shell::ApiEndpoints all()
     {
         return {{tuner.status, tuner.services, tuner.tune, tuner.play,
@@ -458,8 +491,7 @@ struct RealEndpoints {
                   extended.meters.spectrum,
                   {extended.meters.slides, ports.gate},
                   extended.calibration.antenna}},
-                audio.sound.all(audio.dsp.all(audio.bridge),
-                                audio.presets.all()),
+                audio.all(),
                 {stations.list, stations.remove, stations.reorder,
                  stations.reset, stations.tune},
                 diag,

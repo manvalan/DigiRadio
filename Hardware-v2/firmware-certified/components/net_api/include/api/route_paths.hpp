@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 93A1-429E-9A15-8ABC
+// uses-cert: stamp-file GOLD 66DF-E505-2152-2A97
 /// @file
 /// Paths of the application API and the sizes of its route tables.
 #pragma once
@@ -160,6 +160,15 @@ constexpr char kBridgeOnPath[] = "/api/dsp/bridge/on";
 /// The SigmaStudio+ bridge, closed.
 constexpr char kBridgeOffPath[] = "/api/dsp/bridge/off";
 
+/// The ESP32 I2S option of the board, shown.
+constexpr char kEspI2sPath[] = "/api/board/esp-i2s";
+
+/// The ESP32 I2S option, stored as on.
+constexpr char kEspI2sOnPath[] = "/api/board/esp-i2s/on";
+
+/// The ESP32 I2S option, stored as off.
+constexpr char kEspI2sOffPath[] = "/api/board/esp-i2s/off";
+
 /// Rows of the tuner routes answered on the server task.
 constexpr std::size_t kTunerRouteCount = 4;
 
@@ -185,7 +194,7 @@ constexpr std::size_t kTimerRouteCount = 6;
 constexpr std::size_t kRadioRouteCount = 6;
 
 /// Rows of the audio and DSP routes.
-constexpr std::size_t kDspRouteCount = 17;
+constexpr std::size_t kDspRouteCount = 20;
 
 /// Rows of the routes that send a binary body in blocks.
 constexpr std::size_t kSlideRouteCount = 1;

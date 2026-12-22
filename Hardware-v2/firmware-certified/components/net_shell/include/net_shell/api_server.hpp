@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E6FB-495C-59C5-019E
+// uses-cert: stamp-file GOLD 7C3A-3EFE-1F65-18F1
 /// @file
 /// Registers the application API on the HTTP server of the boot path.
 ///
@@ -172,8 +172,19 @@ struct PresetApiEndpoints {
     boot::IEndpoint& defaults;
 };
 
+/// Endpoints of the ESP32 I2S option of the board.
+// uses-cert: stamp GOLD 7410-1648-F048-F011
+struct EspI2sApiEndpoints {
+    /// GET the option.
+    boot::IEndpoint& query;
+    /// POST that stores on.
+    boot::IEndpoint& on;
+    /// POST that stores off.
+    boot::IEndpoint& off;
+};
+
 /// The endpoints of the sound and of the DSP.
-// uses-cert: stamp GOLD 403C-E103-6D8D-0BE9
+// uses-cert: stamp GOLD 49D0-3254-3E64-980C
 struct AudioApiEndpoints {
     /// GET and PUT of the audio profile.
     boot::IEndpoint& profile;
@@ -183,6 +194,8 @@ struct AudioApiEndpoints {
     DspApiEndpoints dsp;
     /// The sound presets.
     PresetApiEndpoints presets;
+    /// The board option.
+    EspI2sApiEndpoints espI2s;
 };
 
 /// The endpoints of the application API, grouped by topic.

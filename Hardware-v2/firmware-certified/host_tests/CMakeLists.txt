@@ -1324,7 +1324,9 @@ add_library(net_api
   ../components/net_api/src/preset_parse.cpp
   ../components/net_api/src/preset_serialize.cpp
   ../components/net_api/src/preset_endpoints.cpp
-  ../components/net_api/src/dsp_bridge_endpoint.cpp)
+  ../components/net_api/src/dsp_bridge_endpoint.cpp
+  ../components/net_api/src/esp_i2s_codec.cpp
+  ../components/net_api/src/esp_i2s_endpoints.cpp)
 target_include_directories(net_api PUBLIC ../components/net_api/include)
 target_link_libraries(net_api PUBLIC commands core boot_core svc_stations svc_clock
   power_core dsp_core)
@@ -1584,6 +1586,12 @@ add_executable(dsp_bridge_endpoint_tests
 target_link_libraries(dsp_bridge_endpoint_tests PRIVATE net_api
   GTest::gtest_main)
 add_test(NAME dsp_bridge_endpoint_tests COMMAND dsp_bridge_endpoint_tests)
+
+add_executable(esp_i2s_endpoint_tests
+  net_api/esp_i2s_endpoint_tests.cpp)
+target_link_libraries(esp_i2s_endpoint_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME esp_i2s_endpoint_tests COMMAND esp_i2s_endpoint_tests)
 
 add_executable(sleep_endpoint_tests net_api/sleep_endpoint_tests.cpp)
 target_link_libraries(sleep_endpoint_tests PRIVATE net_api GTest::gtest_main)

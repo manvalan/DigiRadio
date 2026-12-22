@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3904-9D14-CE41-FA80
+// uses-cert: stamp-file GOLD BF65-84EA-922E-D500
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -163,6 +163,12 @@ constexpr std::string_view kEsp32 = "esp32";
 constexpr std::string_view kOutBt = "out_bt";
 constexpr std::string_view kOutLine = "out_line";
 constexpr std::string_view kBands = "bands";
+/// Members of the board option bodies.
+constexpr std::string_view kApplied = "applied";
+constexpr std::string_view kOrigin = "origin";
+constexpr std::string_view kStored = "stored";
+constexpr std::string_view kRestart = "restart";
+
 /// Member of the bridge body.
 constexpr std::string_view kPeer = "peer";
 
@@ -369,5 +375,8 @@ constexpr std::string_view kEmptySlot = "empty_slot";
 /// Reasons of a bridge that cannot open.
 constexpr std::string_view kNoMemory = "no_memory";
 constexpr std::string_view kAlreadyOpen = "already_open";
+
+/// Status of a board option that was stored.
+constexpr std::string_view kStored = "stored";
 
 }  // namespace api::tokens
