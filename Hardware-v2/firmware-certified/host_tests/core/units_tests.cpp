@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 876A-0D3E-FA02-A99D
+// uses-cert: stamp-file GOLD DE34-7C5D-DA0D-4A7C
 /// @file
 /// Host tests of the units and of the quantities.
 
@@ -61,6 +61,27 @@ static_assert(!ExactlyConvertible<dB, dBm>);
 static_assert(!Truncatable<dBm, dB>);
 static_assert(!ExactlyConvertible<Hz, ms>);
 static_assert(ExactlyConvertible<ms, s>);
+static_assert(ValidLevel<dBFS> && ValidLevel<ddBFS>);
+static_assert(ExactlyConvertible<ddBFS, dBFS>);
+static_assert(!ExactlyConvertible<dBFS, ddBFS>);
+static_assert(!ExactlyConvertible<ddB, ddBFS>);
+static_assert(!EqualComparable<Level<dBFS>, Level<dB>>);
+static_assert(!Addable<Level<ddBFS>, Level<ddB>>);
+static_assert(!Addable<Level<ddBFS>, Level<dBm>>);
+static_assert(!Truncatable<ddB, ddBFS> && !Truncatable<dBFS, dB>);
+static_assert(ExactlyConvertible<ddegC, degC>);
+static_assert(!ExactlyConvertible<degC, ddegC>);
+static_assert(!Addable<Temperature<ddegC>, Temperature<ddegC>>);
+static_assert(Subtractable<Temperature<ddegC>, Temperature<ddegC>>);
+static_assert(!EqualComparable<Temperature<degC>, Level<dB>>);
+static_assert(!std::is_constructible_v<Temperature<ddegC>, float>);
+static_assert(!std::is_convertible_v<Level<ddBFS>, Level<ddB>>);
+static_assert(!Subtractable<Level<dBFS>, Level<dBFS>>);
+static_assert(!Subtractable<Level<ddBFS>, Level<ddBFS>>);
+static_assert(Subtractable<Level<ddB>, Level<ddB>>);
+static_assert(std::is_same_v<decltype(gainBetween(Level<ddBFS>{0},
+                                                  Level<ddBFS>{0})),
+                             Level<ddB>>);
 static_assert(!ExactlyConvertible<s, ms>);
 static_assert(!std::is_convertible_v<std::int64_t, Delay<ms>>);
 static_assert(!std::is_convertible_v<Delay<ms>, std::int64_t>);
@@ -94,7 +115,7 @@ TEST(Quantity, ComparesCounts)
     EXPECT_NE(shorter, longer);
 }
 
-// uses-cert: stamp GOLD 7C3E-9754-5432-0F05
+// uses-cert: stamp GOLD A43F-0025-73BB-B76E
 TEST(Quantity, ConvertsExactlyToAFinerUnit)
 {
     constexpr auto inMs = convertTo<ms>(Delay<s>{kSeconds});
@@ -102,6 +123,24 @@ TEST(Quantity, ConvertsExactlyToAFinerUnit)
     EXPECT_EQ(convertTo<Hz>(Frequency<kHz>{kStationKhz}).value(),
               kStationHz);
     EXPECT_EQ(convertTo<ddB>(Level<dB>{kGainDb}).value(), kGainDdb);
+    EXPECT_EQ(convertTo<ddBFS>(Level<dBFS>{kGainDb}).value(), kGainDdb);
+}
+
+// uses-cert: stamp GOLD 2290-D282-18D4-7C4A
+TEST(Quantity, TemperaturesConvertAndDiffer)
+{
+    const auto chip = convertTo<ddegC>(Temperature<degC>{kChipDegC});
+    EXPECT_EQ(chip, Temperature<ddegC>{kChipDdegC});
+    EXPECT_EQ(chip - chip, Temperature<ddegC>{0});
+}
+
+// uses-cert: stamp GOLD E9DC-A1D6-AC01-2E4A
+TEST(Quantity, DigitalLevelsDifferByAGain)
+{
+    const Level<dBFS> fullScale{0};
+    EXPECT_EQ(gainBetween(fullScale, Level<dBFS>{kGainDb}), Level<dB>{kGainDb});
+    const Level<ddBFS> quiet{kGainDdb};
+    EXPECT_EQ(gainBetween(quiet, Level<ddBFS>{0}), Level<ddB>{-kGainDdb});
 }
 
 // uses-cert: stamp GOLD 5665-BC2E-BAF3-9F02
