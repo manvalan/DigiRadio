@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 73CF-9BC0-062C-E15E
+// uses-cert: stamp-file GOLD 09D3-149E-2F80-967E
 /// @file
 /// What the module offers on top of the link: the pairing window and the
 /// A2DP state. No input or output.
@@ -16,7 +16,7 @@
 namespace bt1058 {
 
 /// The pairing window with the refusals of its commands, and the A2DP state.
-// uses-cert: stamp GOLD 2C30-859A-6ECD-CFD8
+// uses-cert: stamp GOLD 5A07-B608-57DC-6626
 class BtLinkFeatures {
 public:
     /// Takes in one event of the module, for the A2DP state.
@@ -38,17 +38,17 @@ public:
     /// The module has no power or is in reset: drops the window.
     void dropPairing() noexcept;
 
+    /// Closes the window once, so that the module starts not visible.
+    void closePairingAtStart() noexcept;
+
     /// Records that the pending pairing line was written.
     void markPairingSent() noexcept;
 
     /// The module was switched off or restarted: forgets the A2DP state.
     void forgetModule() noexcept;
 
-    /// PairOn or PairOff still to be sent; empty when there is nothing.
-    [[nodiscard]] std::optional<BtAtCommand> pendingPairing() const noexcept;
-
-    /// Whether the module is to be visible for pairing.
-    [[nodiscard]] bool isPairingOpen() const noexcept;
+    /// The pairing window, to be read.
+    [[nodiscard]] const BtPairingWindow& pairing() const noexcept;
 
     /// The last A2DP state the module told.
     [[nodiscard]] A2dpState a2dp() const noexcept;

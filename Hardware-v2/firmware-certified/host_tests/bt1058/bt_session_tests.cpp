@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FE35-5383-B0E1-4679
+// uses-cert: stamp-file GOLD 789A-17A0-F5EF-0EC8
 /// @file
 /// Tests of the conversation with a powered BT1058.
 #include <gtest/gtest.h>
@@ -149,7 +149,7 @@ TEST_F(SessionFixture, OnlyOneCommandIsInFlight)
     EXPECT_EQ(write(), "AT+AUXCFG\r\n");
 }
 
-// uses-cert: stamp GOLD 457A-8EF4-B172-4CB2
+// uses-cert: stamp GOLD F04D-9153-AC32-4324
 TEST_F(SessionFixture, PairingFollowsTheSettingsAndRefusalsAreCounted)
 {
     ModuleModel model;
@@ -158,13 +158,16 @@ TEST_F(SessionFixture, PairingFollowsTheSettingsAndRefusalsAreCounted)
     EXPECT_EQ(write(), "AT+PAIR=1\r\n");
     say("ERROR");
     EXPECT_EQ(session_.features().pairingRefusals(), 1);
+    session_.openPairing(nowMs_);
+    EXPECT_EQ(write(), "AT+PAIR=1\r\n");
+    say("OK");
     session_.closePairing();
     EXPECT_EQ(write(), "AT+PAIR=0\r\n");
     say("OK");
     EXPECT_EQ(session_.features().pairingRefusals(), 1);
 }
 
-// uses-cert: stamp GOLD 45B0-B999-E4A3-96C8
+// uses-cert: stamp GOLD EC04-E8CB-9E93-F117
 TEST_F(SessionFixture, ThePairingWindowClosesByItself)
 {
     ModuleModel model;
@@ -172,7 +175,7 @@ TEST_F(SessionFixture, ThePairingWindowClosesByItself)
     session_.openPairing(nowMs_);
     converse(model, bt1058_test::kManySteps);
     EXPECT_EQ(count("AT+PAIR=1\r\n"), 1);
-    EXPECT_EQ(count("AT+PAIR=0\r\n"), 1);
+    EXPECT_EQ(count("AT+PAIR=0\r\n"), 2);
 }
 
 // uses-cert: stamp GOLD 0F91-03EA-AAB7-E10C
@@ -320,7 +323,7 @@ TEST_F(SessionFixture, ALostSupplyOrAResetForgetsThePairing)
     }
 }
 
-// uses-cert: stamp GOLD A77D-5E5D-8D73-5E84
+// uses-cert: stamp GOLD 3C50-540D-E779-6862
 TEST_F(SessionFixture, AWrittenPairOnIsNotFollowedByPairOffAfterAPowerCut)
 {
     ModuleModel model;
@@ -331,7 +334,7 @@ TEST_F(SessionFixture, AWrittenPairOnIsNotFollowedByPairOffAfterAPowerCut)
     tickAt(nowMs_, BtPhase::Off);
     converse(model, bt1058_test::kManySteps);
     EXPECT_EQ(count("AT+PAIR=1\r\n"), 1);
-    EXPECT_EQ(count("AT+PAIR=0\r\n"), 0);
+    EXPECT_EQ(count("AT+PAIR=0\r\n"), 2);
 }
 
 // uses-cert: stamp GOLD D94E-46D5-110A-C953

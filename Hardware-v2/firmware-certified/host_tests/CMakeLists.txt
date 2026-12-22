@@ -1461,3 +1461,8 @@ add_executable(bt_a2dp_poll_tests bt1058/bt_a2dp_poll_tests.cpp)
 target_include_directories(bt_a2dp_poll_tests PRIVATE bt1058)
 target_link_libraries(bt_a2dp_poll_tests PRIVATE bt1058 GTest::gtest_main)
 add_test(NAME bt_a2dp_poll_tests COMMAND bt_a2dp_poll_tests)
+
+add_executable(bt_pair_flow_tests bt1058/bt_pair_flow_tests.cpp)
+target_include_directories(bt_pair_flow_tests PRIVATE bt1058)
+target_link_libraries(bt_pair_flow_tests PRIVATE bt1058 GTest::gtest_main)
+add_test(NAME bt_pair_flow_tests COMMAND bt_pair_flow_tests)

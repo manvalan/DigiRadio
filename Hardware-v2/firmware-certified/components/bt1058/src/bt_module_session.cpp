@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1391-6209-9EB4-248A
+// uses-cert: stamp-file GOLD E6B1-3FF3-BA83-979E
 /// @file
 /// Conversation with a powered BT1058.
 
@@ -32,6 +32,19 @@ void takePingAnswer(BtAnswerOutcome outcome, BtSettingsSupervisor& settings,
         }
     } else if (outcome == BtAnswerOutcome::TimedOut && !restarting) {
         link.pingMissed();
+    }
+}
+
+/// The end of a command of the settings: once they are done, the pairing
+/// window is closed once.
+// uses-cert: stamp GOLD A3B2-F4F6-8FC8-C564
+void takeSettingsAnswer(const BtCommandAnswer& answer, std::uint32_t nowMs,
+                        BtSettingsSupervisor& settings,
+                        BtLinkFeatures& features)
+{
+    settings.onAnswer(answer.outcome, nowMs);
+    if (settings.action() == ReconcileAction::Done) {
+        features.closePairingAtStart();
     }
 }
 
@@ -98,7 +111,7 @@ constexpr auto kPhaseStatus = std::to_array<boot::BtStatus>(
 
 }  // namespace
 
-// uses-cert: stamp GOLD 9D69-A87C-71EF-F5F8
+// uses-cert: stamp GOLD B6F7-86B1-FC1C-9C8E
 void BtModuleSession::onEvent(const BtEvent& event, std::uint32_t nowMs)
 {
     channel_.onEvent(event);
@@ -112,7 +125,7 @@ void BtModuleSession::onEvent(const BtEvent& event, std::uint32_t nowMs)
     }
 }
 
-// uses-cert: stamp GOLD 7E5E-A2BA-3959-631B
+// uses-cert: stamp GOLD 11AB-F4C8-8ED0-1E8D
 void BtModuleSession::tick(std::uint32_t nowMs, BtPhase phase)
 {
     if (phase != phase_) {
@@ -133,7 +146,7 @@ void BtModuleSession::tick(std::uint32_t nowMs, BtPhase phase)
     }
 }
 
-// uses-cert: stamp GOLD C60A-01D6-EF2A-06C8
+// uses-cert: stamp GOLD 5191-52E1-7AA1-134E
 std::optional<BtOutgoing> BtModuleSession::nextLine(std::uint32_t nowMs) const
 {
     const bool idle = channel_.isIdle();
@@ -147,11 +160,11 @@ std::optional<BtOutgoing> BtModuleSession::nextLine(std::uint32_t nowMs) const
     if (settings_.action() == ReconcileAction::Send) {
         return BtOutgoing{settings_.lineToSend(), BtCommandOwner::Settings};
     }
-    return otherLine(features_.pendingPairing(), settings_.action(),
+    return otherLine(features_.pairing().pending(), settings_.action(),
                      probeLine(link_, settings_.action(), nowMs));
 }
 
-// uses-cert: stamp GOLD 54AA-37D5-8861-3A5A
+// uses-cert: stamp GOLD ECB8-FD48-C2AF-A7BB
 void BtModuleSession::markWritten(BtCommandOwner owner, std::uint32_t nowMs)
 {
     channel_.submit(owner, nowMs);
@@ -176,31 +189,34 @@ void BtModuleSession::markWritten(BtCommandOwner owner, std::uint32_t nowMs)
     }
 }
 
-// uses-cert: stamp GOLD 27E7-92BC-0E47-7A3D
+// uses-cert: stamp GOLD 736A-5332-0BCA-04CF
 ModuleSignal BtModuleSession::moduleSignal() const noexcept
 {
+    if (features_.pairing().health() == PairingHealth::Stuck) {
+        return ModuleSignal::Lost;
+    }
     return link_.signal();
 }
 
-// uses-cert: stamp GOLD 58B3-C098-DCC6-DC0B
+// uses-cert: stamp GOLD F343-73C8-B861-7560
 void BtModuleSession::consumeSignal() noexcept { link_.consumeHeard(); }
 
-// uses-cert: stamp GOLD 798E-B765-2584-E5BD
+// uses-cert: stamp GOLD 6E81-2FF4-36B7-09FA
 void BtModuleSession::openPairing(std::uint32_t nowMs) noexcept
 {
     features_.openPairing(nowMs);
 }
 
-// uses-cert: stamp GOLD E26E-8519-D9FD-3AA4
+// uses-cert: stamp GOLD C852-5CF0-3928-151D
 void BtModuleSession::closePairing() noexcept { features_.closePairing(); }
 
-// uses-cert: stamp GOLD 7469-C7C2-762F-5ECF
+// uses-cert: stamp GOLD 9E7B-74C8-F20E-DFBF
 const BtLinkFeatures& BtModuleSession::features() const noexcept
 {
     return features_;
 }
 
-// uses-cert: stamp GOLD 9F05-0413-7B45-40D0
+// uses-cert: stamp GOLD 6C13-FE5A-E8DA-814F
 boot::BtStatus BtModuleSession::status(BtPhase phase) const noexcept
 {
     if (phase == BtPhase::Ready) {
@@ -212,7 +228,7 @@ boot::BtStatus BtModuleSession::status(BtPhase phase) const noexcept
     return kPhaseStatus[static_cast<std::size_t>(std::to_underlying(phase))];
 }
 
-// uses-cert: stamp GOLD E19D-6BBD-43CD-FDD9
+// uses-cert: stamp GOLD EAD4-3FB7-DD27-CFC6
 void BtModuleSession::routeAnswer(std::uint32_t nowMs)
 {
     const auto answer = channel_.answer();
@@ -222,7 +238,7 @@ void BtModuleSession::routeAnswer(std::uint32_t nowMs)
     channel_.consumeAnswer();
     switch (answer->owner) {
         case BtCommandOwner::Settings:
-            settings_.onAnswer(answer->outcome, nowMs);
+            takeSettingsAnswer(*answer, nowMs, settings_, features_);
             break;
         case BtCommandOwner::Ping:
         case BtCommandOwner::Poll:
@@ -235,7 +251,7 @@ void BtModuleSession::routeAnswer(std::uint32_t nowMs)
     }
 }
 
-// uses-cert: stamp GOLD 850B-1922-AF66-92AA
+// uses-cert: stamp GOLD E891-F261-7354-4AA3
 void BtModuleSession::enterPhase(std::uint32_t nowMs, BtPhase phase)
 {
     phase_ = phase;

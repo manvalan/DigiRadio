@@ -42,7 +42,7 @@ struct Bt1058ServiceParts {
 /// Driven once per period by its task. With the analog supply off it moves no
 /// byte on the UART and leaves its lines and both pins released. It moves
 /// bytes only while the lines are connected.
-// uses-cert: stamp GOLD A8CA-1E9A-C593-33A5
+// uses-cert: stamp GOLD 929F-68A8-92A2-744D
 class Bt1058Service final : public boot::IPeriodic {
 public:
     /// Works with the given parts.

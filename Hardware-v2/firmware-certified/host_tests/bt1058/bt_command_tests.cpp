@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9FE8-7275-362A-25CB
+// uses-cert: stamp-file GOLD 3773-F292-C4D6-4C71
 /// @file
 /// Tests of bt-status and bt-pair: the answers, the cells, the service that
 /// takes the request, and that no text of a client reaches the module.
@@ -22,7 +22,7 @@ using boot::HttpMethod;
 using boot::HttpStatus;
 using bt1058::A2dpState;
 using bt1058::BtAtCommand;
-using bt1058::BtPairing;
+using bt1058::BtPairingState;
 using bt1058_test::ModuleModel;
 using bt1058_test::ServiceFixture;
 using commands::CommandId;
@@ -91,23 +91,23 @@ TEST_F(CommandFixture, StatusBeforeTheServiceRuns)
                            "\"pairing\":false}");
 }
 
-// uses-cert: stamp GOLD C612-93AD-B945-80A2
+// uses-cert: stamp GOLD B6F5-A22D-DB48-9483
 TEST_F(CommandFixture, StatusShowsTheModuleTheA2dpStateAndTheWindow)
 {
     board_.cell.set(boot::BtStatus::Ready);
-    board_.link.set(A2dpState::Streaming, BtPairing::Open);
+    board_.link.set(A2dpState::Streaming, BtPairingState::Open);
     EXPECT_EQ(statusBody(), "{\"bt\":\"ready\",\"a2dp\":\"streaming\","
                             "\"pairing\":true}");
 }
 
-// uses-cert: stamp GOLD 6DCC-8004-85DC-0A98
+// uses-cert: stamp GOLD D505-4BDB-7AC4-CDC4
 TEST_F(CommandFixture, EveryA2dpStateHasItsName)
 {
     constexpr auto kNames = std::to_array<std::string_view>(
         {"unknown", "unsupported", "standby", "connecting", "connected",
          "streaming", "paused"});
     for (std::size_t index = 0; index < kNames.size(); ++index) {
-        board_.link.set(static_cast<A2dpState>(index), BtPairing::Closed);
+        board_.link.set(static_cast<A2dpState>(index), BtPairingState::Closed);
         const std::string member =
             "\"a2dp\":\"" + std::string(kNames[index]) + "\"";
         EXPECT_NE(statusBody().find(member), std::string::npos) << member;
@@ -143,18 +143,18 @@ TEST_F(CommandFixture, PairIsAcceptedOnPostOnly)
     EXPECT_EQ(taken.body, kRequested);
 }
 
-// uses-cert: stamp GOLD 3501-0303-810F-C82B
+// uses-cert: stamp GOLD A132-9E0E-EAD2-95C4
 TEST_F(CommandFixture, TheServiceTakesTheRequestOnceAndWritesPairOn)
 {
     ready();
     askPairing();
     converse(model_, bt1058_test::kSettleSteps);
     EXPECT_EQ(count(kPairOn), 1);
-    EXPECT_EQ(board_.link.pairing(), BtPairing::Open);
+    EXPECT_EQ(board_.link.pairing(), BtPairingState::Open);
     EXPECT_NE(statusBody().find("\"pairing\":true"), std::string::npos);
 }
 
-// uses-cert: stamp GOLD D6AE-51A8-3BDD-FD2A
+// uses-cert: stamp GOLD 871A-DEF4-59F3-A82C
 TEST_F(CommandFixture, TheWindowClosesByItselfAndIsPublishedClosed)
 {
     ready();
@@ -162,22 +162,26 @@ TEST_F(CommandFixture, TheWindowClosesByItselfAndIsPublishedClosed)
     converse(model_, 1);
     nowMs_ += bt1058::kBtPairWindowMs;
     step();
-    EXPECT_EQ(board_.link.pairing(), BtPairing::Closed);
+    EXPECT_EQ(board_.link.pairing(), BtPairingState::Closing);
+    EXPECT_NE(statusBody().find("\"pairing\":true"), std::string::npos);
+    answer(model_, board_.log.written.back());
+    step();
+    EXPECT_EQ(board_.link.pairing(), BtPairingState::Closed);
 }
 
-// uses-cert: stamp GOLD DB01-DE8E-7320-1B2A
+// uses-cert: stamp GOLD 114C-13FD-4A63-8C39
 TEST_F(CommandFixture, AnUnpoweredModuleDropsTheRequest)
 {
     board_.analog.state = bt1058::AnalogState::Off;
     askPairing();
     step();
-    EXPECT_EQ(board_.link.pairing(), BtPairing::Closed);
+    EXPECT_EQ(board_.link.pairing(), BtPairingState::Closed);
     board_.analog.state = bt1058::AnalogState::On;
     ready();
     EXPECT_EQ(count(kPairOn), 0);
 }
 
-// uses-cert: stamp GOLD 5044-FCC9-C7F2-F37C
+// uses-cert: stamp GOLD C1CD-9DF2-6847-FA18
 TEST_F(CommandFixture, TheServicePublishesTheA2dpStateAndForgetsItOnShutDown)
 {
     ready();
@@ -185,10 +189,10 @@ TEST_F(CommandFixture, TheServicePublishesTheA2dpStateAndForgetsItOnShutDown)
     askPairing();
     step();
     EXPECT_EQ(board_.link.a2dp(), A2dpState::Streaming);
-    EXPECT_EQ(board_.link.pairing(), BtPairing::Open);
+    EXPECT_EQ(board_.link.pairing(), BtPairingState::Opening);
     service_.shutDown();
     EXPECT_EQ(board_.link.a2dp(), A2dpState::Unknown);
-    EXPECT_EQ(board_.link.pairing(), BtPairing::Closed);
+    EXPECT_EQ(board_.link.pairing(), BtPairingState::Closed);
 }
 
 // uses-cert: stamp GOLD BA61-80DC-1E90-48B2

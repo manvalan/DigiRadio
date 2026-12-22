@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 647C-9B6A-A5CD-2D33
+// uses-cert: stamp-file GOLD 4CED-90DF-F9A7-B81C
 /// @file
 /// Fixture of the tests of the conversation with a powered BT1058.
 #pragma once
@@ -25,6 +25,8 @@ constexpr std::string_view kModeGet = "AT+MODCFG\r\n";
 constexpr std::string_view kPing = "AT\r\n";
 constexpr std::string_view kReboot = "AT+REBOOT\r\n";
 constexpr std::string_view kPoll = "AT+A2DPSTAT\r\n";
+constexpr std::string_view kPairOn = "AT+PAIR=1\r\n";
+constexpr std::string_view kPairOff = "AT+PAIR=0\r\n";
 
 /// Fixture: a session ticked by hand, and every line it wrote.
 // uses-cert: stamp GOLD 32A6-67D4-7FC5-C3AB

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8730-8417-CD17-C97D
+// uses-cert: stamp-file GOLD 9328-1ED2-A813-7F54
 /// @file
 /// Endpoints of bt-status and bt-pair.
 
@@ -26,14 +26,17 @@ std::string_view a2dpName(bt1058::A2dpState state) noexcept
 }
 
 /// The state of the Bluetooth as one JSON object.
-// uses-cert: stamp GOLD 08AF-8350-896D-4EEF
+// uses-cert: stamp GOLD 5669-6161-ACE8-36FB
 std::string statusJson(const bt1058::BtStatusSources& sources)
 {
     boot::JsonObjectBuilder json;
     json.addText(bt1058::kJsonBtStateField,
                  boot::btStatusName(sources.status.get()));
     json.addText(bt1058::kJsonA2dpField, a2dpName(sources.link.a2dp()));
-    const bool open = sources.link.pairing() == bt1058::BtPairing::Open;
+    // Visible: confirmed open, or not yet confirmed closed.
+    const auto window = sources.link.pairing();
+    const bool open = window == bt1058::BtPairingState::Open ||
+                      window == bt1058::BtPairingState::Closing;
     json.addLiteral(bt1058::kJsonPairingField,
                     open ? boot::kJsonTrue : boot::kJsonFalse);
     return json.str();

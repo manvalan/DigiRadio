@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8252-6D36-9190-2093
+// uses-cert: stamp-file GOLD A4BA-D6C6-5AE9-B81A
 /// @file
 /// The conversation with a powered BT1058, with no input or output.
 #pragma once
@@ -30,8 +30,9 @@ struct BtOutgoing {
 /// it is given (32-bit milliseconds, with wrap). The caller reads the lines,
 /// writes the ones of nextLine() and tells the phase of the power sequence.
 /// One command is in flight at a time: any in phase Ready, only the ping in
-/// phase WaitingModule. Off, ResetLow and NoAnswer drop the pairing window.
-// uses-cert: stamp GOLD C26E-85A6-D4A7-0051
+/// phase WaitingModule. When the settings are done the pairing window is
+/// closed once. Off, ResetLow and NoAnswer drop the pairing window.
+// uses-cert: stamp GOLD 5D37-95D8-BD02-B26E
 class BtModuleSession {
 public:
     /// Takes in one line of the module.
@@ -50,7 +51,8 @@ public:
     /// Records that the line of nextLine() was written.
     void markWritten(BtCommandOwner owner, std::uint32_t nowMs);
 
-    /// What the power sequencer is to be told.
+    /// What the power sequencer is to be told: Lost also when the pairing
+    /// window cannot be closed.
     [[nodiscard]] ModuleSignal moduleSignal() const noexcept;
 
     /// The signal was passed on: forgets that the module was heard.

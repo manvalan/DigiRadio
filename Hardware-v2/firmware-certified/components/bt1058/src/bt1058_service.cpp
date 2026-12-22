@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 11B4-F0A4-2961-83AC
+// uses-cert: stamp-file GOLD F696-71FA-86D5-8D82
 /// @file
 /// Periodic service of the BT1058.
 
@@ -54,14 +54,14 @@ void Bt1058Service::tick(std::uint32_t nowMs)
     publish();
 }
 
-// uses-cert: stamp GOLD E7D4-B677-7D6E-3BB2
+// uses-cert: stamp GOLD A7A1-9549-D45F-413F
 void Bt1058Service::shutDown()
 {
     serial_.follow(AnalogState::Off);
     parts_.pins.set(BtPin::Reset, BtPinMode::Float);
     parts_.pins.set(BtPin::SysCtrl, BtPinMode::Float);
     parts_.status.set(boot::BtStatus::Stopped);
-    parts_.link.set(A2dpState::Unknown, BtPairing::Closed);
+    parts_.link.set(A2dpState::Unknown, BtPairingState::Closed);
     run_ = Run::Stopped;
 }
 
@@ -83,14 +83,12 @@ void Bt1058Service::listen(AnalogState analog, std::uint32_t nowMs)
     }
 }
 
-// uses-cert: stamp GOLD F384-CADB-7392-6FE0
+// uses-cert: stamp GOLD 8F32-0644-521A-94CD
 void Bt1058Service::publish()
 {
     parts_.status.set(session_.status(sequencer_.phase()));
     const BtLinkFeatures& features = session_.features();
-    parts_.link.set(features.a2dp(), features.isPairingOpen()
-                                         ? BtPairing::Open
-                                         : BtPairing::Closed);
+    parts_.link.set(features.a2dp(), features.pairing().state());
 }
 
 // uses-cert: stamp GOLD AEFA-992E-31A5-FFBB

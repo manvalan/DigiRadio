@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E1C6-6CA3-8447-585F
+// uses-cert: stamp-file GOLD 01DA-C8D8-D32E-89FF
 /// @file
 /// What passes between the tasks that serve the commands and the task of the
 /// BT1058: single atomic values, so that neither side waits for the other.
@@ -11,14 +11,6 @@
 #include "bt1058/bt_module_session.hpp"
 
 namespace bt1058 {
-
-/// Whether the module is to be visible for pairing.
-enum class BtPairing : std::uint8_t {
-    /// Not visible.
-    Closed,
-    /// The pairing window is open.
-    Open,
-};
 
 /// A request to open the pairing window, left by a command for the task of
 /// the module. Requests not yet taken count as one.
@@ -41,24 +33,24 @@ private:
 
 /// The A2DP state and the pairing window, written by the task of the module
 /// and read by the commands.
-// uses-cert: stamp GOLD 549B-73A3-AB13-AF27
+// uses-cert: stamp GOLD 7A87-F122-3CC5-482F
 class BtLinkStateCell {
 public:
     /// Starts at Unknown and Closed.
     BtLinkStateCell() noexcept = default;
 
     /// Publishes both values.
-    void set(A2dpState a2dp, BtPairing pairing) noexcept;
+    void set(A2dpState a2dp, BtPairingState pairing) noexcept;
 
     /// The A2DP state last published.
     [[nodiscard]] A2dpState a2dp() const noexcept;
 
     /// The pairing window last published.
-    [[nodiscard]] BtPairing pairing() const noexcept;
+    [[nodiscard]] BtPairingState pairing() const noexcept;
 
 private:
     std::atomic<A2dpState> a2dp_{A2dpState::Unknown};
-    std::atomic<BtPairing> pairing_{BtPairing::Closed};
+    std::atomic<BtPairingState> pairing_{BtPairingState::Closed};
 };
 
 }  // namespace bt1058

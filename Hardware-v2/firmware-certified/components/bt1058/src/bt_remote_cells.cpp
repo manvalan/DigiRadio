@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7CCC-F37A-1DFA-A6B1
+// uses-cert: stamp-file GOLD 0843-16C9-75CD-C237
 /// @file
 /// Cells shared between the commands and the task of the BT1058.
 
@@ -21,21 +21,21 @@ void BtPairRequestCell::passTo(BtModuleSession& session,
     }
 }
 
-// uses-cert: stamp GOLD 7487-F9D4-BF77-86C2
-void BtLinkStateCell::set(A2dpState a2dp, BtPairing pairing) noexcept
+// uses-cert: stamp GOLD 0F88-9C91-E770-9E64
+void BtLinkStateCell::set(A2dpState a2dp, BtPairingState pairing) noexcept
 {
     a2dp_.store(a2dp, std::memory_order_relaxed);
     pairing_.store(pairing, std::memory_order_relaxed);
 }
 
-// uses-cert: stamp GOLD CAA3-E5BB-D21F-7099
+// uses-cert: stamp GOLD 2AF2-1743-801A-A715
 A2dpState BtLinkStateCell::a2dp() const noexcept
 {
     return a2dp_.load(std::memory_order_relaxed);
 }
 
-// uses-cert: stamp GOLD A653-B288-0B7D-8EAF
-BtPairing BtLinkStateCell::pairing() const noexcept
+// uses-cert: stamp GOLD AB3E-303A-DEFD-89D7
+BtPairingState BtLinkStateCell::pairing() const noexcept
 {
     return pairing_.load(std::memory_order_relaxed);
 }
