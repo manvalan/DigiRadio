@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BD44-1D0E-C174-4989
+// uses-cert: stamp-file GOLD 3B70-C54D-E03A-1131
 /// @file
 /// Tests of the OTA sink. The sink must never write the safe slot or the
 /// running slot, and it must check the target with describe() before it
@@ -10,6 +10,7 @@
 
 #include <gtest/gtest.h>
 
+#include "boot/byte_size.hpp"
 #include "boot/boot_constants.hpp"
 #include "boot/partition_constants.hpp"
 #include "boot/slot_info.hpp"
@@ -37,17 +38,18 @@ std::vector<std::uint8_t> payloadBlock()
 }
 
 /// Test fixture: a sink that checks its target with the real slot table.
-// uses-cert: stamp GOLD 6E4E-42DF-8BCD-94FC
+// uses-cert: stamp GOLD 7C03-CC72-9E63-75A8
 class SinkTest : public OtaFixture {
 public:
     /// Sink over the real slot table, which reads the fake flash.
     boot_shell::IdfOtaSink sink_{ota_, table_};
 
     /// Starts an image in the other slot and reports the result.
-    // uses-cert: stamp GOLD 174D-8368-6529-9CCD
+    // uses-cert: stamp GOLD 1980-ABBE-9DDF-1630
     [[nodiscard]] std::expected<void, SinkError> beginOther()
     {
-        return sink_.begin(kOtherSlotIndex, boot_shell_test::kTestImageBytes);
+        return sink_.begin(boot_shell_test::kOtherSlot,
+                           boot_shell_test::kTestImageBytes);
     }
 
     /// Installs a production image in the running slot and a copy of the
@@ -95,18 +97,18 @@ TEST_F(SinkTest, SafeSlotIsRefusedAndNothingIsWritten)
     EXPECT_EQ(flash_.bytesOf(slotRef(kOtherSlotIndex)), before);
 }
 
-// uses-cert: stamp GOLD 584E-7F26-71DF-D0E5
+// uses-cert: stamp GOLD 84A3-5E49-878B-570A
 TEST_F(SinkTest, RunningSlotIsRefusedAndNothingIsWritten)
 {
     installBoard(boot_shell_test::productionImage());
-    const auto refused = sink_.begin(kRunningSlotIndex,
+    const auto refused = sink_.begin(boot_shell_test::kRunningSlot,
                                      boot_shell_test::kTestImageBytes);
     EXPECT_FALSE(refused.has_value());
     EXPECT_EQ(ota_.state.calls.begins, 0);
     EXPECT_EQ(flash_.writtenTo(slotRef(kRunningSlotIndex)), 0U);
 }
 
-// uses-cert: stamp GOLD C1EE-A3C3-107E-CD4D
+// uses-cert: stamp GOLD 1BE1-8E6A-135E-B57C
 TEST_F(SinkTest, DescribeDecidesEvenWhenTheFlashLooksProduction)
 {
     installBoard(boot_shell_test::productionImage());
@@ -114,13 +116,13 @@ TEST_F(SinkTest, DescribeDecidesEvenWhenTheFlashLooksProduction)
     scripted.setContent(kOtherSlotIndex, SlotContent::Safe);
     boot_shell::IdfOtaSink guarded{ota_, scripted};
 
-    EXPECT_FALSE(guarded.begin(kOtherSlotIndex,
+    EXPECT_FALSE(guarded.begin(boot_shell_test::kOtherSlot,
                                boot_shell_test::kTestImageBytes)
                      .has_value());
     EXPECT_EQ(ota_.state.calls.begins, 0);
 }
 
-// uses-cert: stamp GOLD 0004-944A-8AAD-BFBE
+// uses-cert: stamp GOLD B02B-D7C9-644D-34BE
 TEST_F(SinkTest, UnreadableSlotIsRefused)
 {
     installBoard(boot_shell_test::productionImage());
@@ -128,29 +130,31 @@ TEST_F(SinkTest, UnreadableSlotIsRefused)
     scripted.makeUnreadable(kOtherSlotIndex);
     boot_shell::IdfOtaSink guarded{ota_, scripted};
 
-    EXPECT_FALSE(guarded.begin(kOtherSlotIndex,
+    EXPECT_FALSE(guarded.begin(boot_shell_test::kOtherSlot,
                                boot_shell_test::kTestImageBytes)
                      .has_value());
     EXPECT_EQ(ota_.state.calls.begins, 0);
 }
 
-// uses-cert: stamp GOLD 9D6E-C0F3-FD1D-F401
+// uses-cert: stamp GOLD CC1A-EE4E-BB2B-6251
 TEST_F(SinkTest, IndexOutOfRangeIsRefused)
 {
     installBoard(boot_shell_test::productionImage());
-    EXPECT_FALSE(sink_.begin(boot_shell_test::kOutOfRangeSlot,
+    EXPECT_FALSE(sink_.begin(boot_shell_test::kMissingSlot,
                              boot_shell_test::kTestImageBytes)
                      .has_value());
     EXPECT_EQ(ota_.state.calls.begins, 0);
 }
 
-// uses-cert: stamp GOLD 80DC-6FF7-E107-50EE
+// uses-cert: stamp GOLD 728B-2DAA-D67E-70C6
 TEST_F(SinkTest, EmptyAndOversizeImagesAreRefused)
 {
     installBoard(boot_shell_test::productionImage());
-    EXPECT_FALSE(sink_.begin(kOtherSlotIndex, 0).has_value());
-    EXPECT_FALSE(sink_.begin(kOtherSlotIndex,
-                             boot::kOtaSlotCapacityBytes + 1)
+    EXPECT_FALSE(sink_.begin(boot_shell_test::kOtherSlot,
+                             boot::byteSize(0)).has_value());
+    EXPECT_FALSE(sink_.begin(boot_shell_test::kOtherSlot,
+                             boot::kOtaSlotCapacityBytes +
+                                 boot::byteSize(1))
                      .has_value());
     EXPECT_EQ(ota_.state.calls.begins, 0);
 }

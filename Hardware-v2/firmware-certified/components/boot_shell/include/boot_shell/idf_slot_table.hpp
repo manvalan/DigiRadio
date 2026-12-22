@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8E75-B1DF-C161-9DDB
+// uses-cert: stamp-file GOLD 35D0-3CEE-0446-8FDA
 /// @file
 /// Description of the OTA slots, read from the flash through the OTA seam.
 #pragma once
@@ -19,7 +19,7 @@ namespace boot_shell {
 
 /// Reads each OTA slot in blocks, looks for the safe marker and reports what
 /// the slot holds. Only reads: it never writes or erases a slot.
-// uses-cert: stamp GOLD 6BD4-ED3A-96B0-D4AD
+// uses-cert: stamp GOLD 9E5E-64E2-A1EE-E160
 class IdfSlotTable final : public boot::ISlotTable {
 public:
     /// Describes the slots through the given OTA seam, which must outlive
@@ -28,10 +28,10 @@ public:
 
     /// Reads the slot with the given index and describes what it holds.
     [[nodiscard]] std::expected<boot::SlotInfo, boot::SlotError> describe(
-        std::uint8_t index) override;
+        boot::SlotNumber number) override;
 
     /// Index of the slot the running firmware was started from.
-    [[nodiscard]] std::uint8_t runningIndex() const override;
+    [[nodiscard]] boot::SlotNumber runningIndex() const override;
 
 private:
     [[nodiscard]] std::expected<boot::SlotContent, boot::SlotError> classify(

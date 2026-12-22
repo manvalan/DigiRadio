@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 449D-1F83-EC97-F770
+// uses-cert: stamp-file GOLD 1411-66F4-68C4-3ACC
 /// @file
 /// Host tests of the safe-slot helpers shared by the boot endpoints.
 
@@ -44,14 +44,16 @@ TEST_F(SafeSlotTest, NoSafeImageFindsNothing)
 }
 
 /// An idle safe image is found by its index.
-// uses-cert: stamp GOLD 3EEE-0F81-5AE8-437C
+// uses-cert: stamp GOLD 75D4-0480-1DEE-A421
 TEST_F(SafeSlotTest, IdleSafeImageIsFound)
 {
     slots_.setRunning(kFirstSlot);
     slots_.setContent(kSecondSlot, boot::SlotContent::Safe);
     const auto found = boot::findRestorableSafeSlot(slots_);
     ASSERT_TRUE(found.has_value());
-    EXPECT_EQ(*found, std::optional<std::uint8_t>(kSecondSlot));
+    EXPECT_EQ(*found, std::optional<core::SlotIndex>(
+                          core::SlotIndex::fixed(
+                              boot::SlotNumber{kSecondSlot})));
 }
 
 /// The safe image that is running is not a slot to boot into.
@@ -76,10 +78,12 @@ TEST_F(SafeSlotTest, UnreadableSlotIsReported)
 }
 
 /// Booting into a slot selects it, then restarts the board.
-// uses-cert: stamp GOLD 7BEE-3199-452C-A769
+// uses-cert: stamp GOLD D161-FBC9-A089-BC20
 TEST_F(SafeSlotTest, BootIntoSlotSelectsThenRestarts)
 {
-    const auto booted = boot::bootIntoSlot(control_, kSecondSlot);
+    const auto booted = boot::bootIntoSlot(
+        control_,
+        core::SlotIndex::fixed(boot::SlotNumber{kSecondSlot}));
     EXPECT_TRUE(booted.has_value());
     EXPECT_EQ(log_.calls().size(), 2U);
     EXPECT_EQ(log_.calls()[0], "control.selectSlot.1");
@@ -87,11 +91,13 @@ TEST_F(SafeSlotTest, BootIntoSlotSelectsThenRestarts)
 }
 
 /// A slot that cannot be selected is not booted: no restart follows.
-// uses-cert: stamp GOLD F329-9125-1436-FF41
+// uses-cert: stamp GOLD A81C-77A5-74D6-3798
 TEST_F(SafeSlotTest, FailedSelectionDoesNotRestart)
 {
     control_.failSelect();
-    const auto booted = boot::bootIntoSlot(control_, kSecondSlot);
+    const auto booted = boot::bootIntoSlot(
+        control_,
+        core::SlotIndex::fixed(boot::SlotNumber{kSecondSlot}));
     ASSERT_FALSE(booted.has_value());
     EXPECT_EQ(booted.error(), boot::BootError::ActivationFailed);
     EXPECT_EQ(log_.countOf("control.restart"), 0U);

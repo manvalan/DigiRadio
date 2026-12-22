@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4B43-97C7-9925-FDFB
+// uses-cert: stamp-file GOLD CA31-A886-137B-43A8
 /// @file
 /// Fields of the health card, in the order the endpoint sends them.
 
@@ -85,12 +85,12 @@ std::string_view nameOf(const std::array<std::string_view, Count>& names,
 }
 
 /// Writes the identity of the firmware and of the running slot.
-// uses-cert: stamp GOLD 4F72-6715-13FE-8A2C
+// uses-cert: stamp GOLD C5B9-3D52-A35B-B25E
 void addIdentity(JsonObjectBuilder& json, const HealthReport& report,
                  const BuildInfo& build)
 {
     json.addText(kJsonFirmwareField, build.firmware);
-    json.addNumber(kJsonSlotField, report.slot.index);
+    json.addNumber(kJsonSlotField, report.slot.index.value());
     json.addText(kJsonSlotContentField,
                  nameOf(kContentNames, report.slot.content));
 }

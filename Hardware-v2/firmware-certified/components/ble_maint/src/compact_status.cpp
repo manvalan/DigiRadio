@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 69AA-3197-C24B-46B8
+// uses-cert: stamp-file GOLD 56C2-412E-B777-9B7E
 /// @file
 /// Members of the compact status, and the length of the longest one.
 
@@ -175,7 +175,7 @@ std::string shortFirmware(std::string_view firmware)
 }
 
 /// Writes what runs: firmware, uptime, slot, confirmation and last reset.
-// uses-cert: stamp GOLD 2F5D-CCEB-DED1-065F
+// uses-cert: stamp GOLD D2FC-C16E-694E-B0C8
 void addIdentity(boot::JsonObjectBuilder& json,
                  const boot::HealthReport& report, std::string_view firmware)
 {
@@ -183,7 +183,7 @@ void addIdentity(boot::JsonObjectBuilder& json,
     const auto up = core::truncateTo<core::s>(
         report.snapshot.uptime.fromOrigin());
     json.addNumber(kBleStatusUptimeKey, up.value());
-    json.addNumber(kBleStatusSlotKey, report.slot.index);
+    json.addNumber(kBleStatusSlotKey, report.slot.index.value());
     json.addLiteral(kBleStatusConfirmedKey,
                     report.confirmed ? boot::kJsonTrue : boot::kJsonFalse);
     json.addText(kBleStatusResetKey, nameOf(kResetNames, report.reset));

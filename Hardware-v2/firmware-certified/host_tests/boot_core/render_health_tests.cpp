@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FAD2-1628-8436-333F
+// uses-cert: stamp-file GOLD 81D2-E26A-A6B6-DFF4
 /// @file
 /// Host tests of the JSON rendering of the health report.
 
@@ -96,7 +96,7 @@ std::string object(const std::vector<std::string>& members)
 }
 
 /// Health of a board that is working and has nothing to report.
-// uses-cert: stamp GOLD 8F0E-376B-9182-AD93
+// uses-cert: stamp GOLD 2D5D-B53F-3000-BAA8
 boot::HealthReport healthyReport()
 {
     boot::HealthReport report{};
@@ -104,7 +104,7 @@ boot::HealthReport healthyReport()
                                            false, boot::HistoryHealth::Ok};
     report.reset = boot::ResetKind::PowerOn;
     report.abnormalCount = 0;
-    report.slot.index = kProductionSlot;
+    report.slot.index = boot::SlotNumber{kProductionSlot};
     report.slot.content = boot::SlotContent::Production;
     report.slot.safeAvailable = true;
     report.confirmed = false;
@@ -222,11 +222,11 @@ TEST(HealthRender, ReportsFailedHistoryWrite)
 }
 
 /// The safe image running from the second slot is named as such.
-// uses-cert: stamp GOLD C6A1-72AC-E417-19E2
+// uses-cert: stamp GOLD 7B16-229A-47C0-7B5D
 TEST(HealthRender, ReportsRunningSafeSlot)
 {
     boot::HealthReport report = healthyReport();
-    report.slot.index = kSafeSlot;
+    report.slot.index = boot::SlotNumber{kSafeSlot};
     report.slot.content = boot::SlotContent::Safe;
     const std::string json = boot::renderHealth(report, sampleBuild());
     EXPECT_NE(json.find(member(boot::kJsonSlotField,

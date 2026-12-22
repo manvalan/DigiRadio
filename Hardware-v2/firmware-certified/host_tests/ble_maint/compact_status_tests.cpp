@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9994-67AD-89B7-8E20
+// uses-cert: stamp-file GOLD 4E13-AD61-2C9A-36E1
 /// @file
 /// Host tests of the compact BLE status: its members, its bound and the
 /// endpoint the BLE status command reaches.
@@ -24,7 +24,7 @@ using ble_maint::SubsystemStates;
 using ble_maint_test::isFlatJsonObject;
 
 /// A connected board with a confirmed image.
-// uses-cert: stamp GOLD 6BB7-5545-F377-4C56
+// uses-cert: stamp GOLD 0CA0-9D55-7308-49F4
 boot::HealthReport exampleReport()
 {
     boot::HealthReport report{};
@@ -32,7 +32,7 @@ boot::HealthReport exampleReport()
         test_time::at(ble_maint_test::kExampleUptime);
     report.snapshot.wifiConnected = true;
     report.reset = boot::ResetKind::Panic;
-    report.slot.index = 1;
+    report.slot.index = boot::SlotNumber{1};
     report.confirmed = true;
     report.radio.link =
         boot::LinkInfo{ble_maint_test::kExampleRssiDbm, {}, 1};
@@ -41,7 +41,7 @@ boot::HealthReport exampleReport()
 }
 
 /// Every member at its longest value.
-// uses-cert: stamp GOLD CF03-A3C4-9362-E6CD
+// uses-cert: stamp GOLD 9A10-FA69-938A-E694
 boot::HealthReport worstReport()
 {
     boot::HealthReport report = exampleReport();
@@ -49,7 +49,7 @@ boot::HealthReport worstReport()
         test_time::at(ble_maint_test::kLongestUptime);
     report.snapshot.wifiConnected = false;
     report.reset = boot::ResetKind::DeepSleep;
-    report.slot.index = ble_maint_test::kLargestSlot;
+    report.slot.index = boot::SlotNumber{ble_maint_test::kLargestSlot};
     report.confirmed = false;
     report.radio.link->rssi = ble_maint_test::kWorstRssiDbm;
     report.radio.ble = boot::BleStatus::TransportFailed;
