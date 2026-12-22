@@ -791,6 +791,10 @@ target_include_directories(ota_power_guard_tests PRIVATE platform_core)
 target_link_libraries(ota_power_guard_tests PRIVATE power_core GTest::gtest_main)
 add_test(NAME ota_power_guard_tests COMMAND ota_power_guard_tests)
 
+add_executable(fault_set_tests power_core/fault_set_tests.cpp)
+target_link_libraries(fault_set_tests PRIVATE power_core GTest::gtest_main)
+add_test(NAME fault_set_tests COMMAND fault_set_tests)
+
 add_executable(power_boot_tests power_core/power_boot_tests.cpp)
 target_include_directories(power_boot_tests PRIVATE platform_core)
 target_link_libraries(power_boot_tests PRIVATE power_core GTest::gtest_main)

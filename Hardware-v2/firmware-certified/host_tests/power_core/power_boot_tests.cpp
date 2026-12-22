@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FC70-7D88-32C6-3AC5
+// uses-cert: stamp-file GOLD C6DD-8534-4BA4-AC38
 /// @file
 /// Host tests of the start-up order of the power chapter.
 
@@ -158,7 +158,7 @@ TEST(PowerBoot, NeverEnablesTheAnalogDomain)
     EXPECT_FALSE(rig.domain.rails.analogEnabled());
 }
 
-// uses-cert: stamp GOLD 3630-DFF3-B90D-A428
+// uses-cert: stamp GOLD A4DE-F206-9EFF-4E17
 TEST(PowerBoot, ReturnsTheStartupReport)
 {
     BootRig rig;
@@ -166,7 +166,7 @@ TEST(PowerBoot, ReturnsTheStartupReport)
         power::kRegFault, power_test::kWatchdogFaultByte);
     const auto report = rig.boot.run();
     ASSERT_TRUE(report.has_value());
-    EXPECT_TRUE(report->watchdogFaultSeen);
+    EXPECT_EQ(report->watchdog, power::WatchdogHistory::Expired);
 }
 
 // uses-cert: stamp GOLD 7EFC-3E00-8DB4-329C

@@ -54,7 +54,7 @@ struct PowerStatus {
 /// Keeps the last PowerStatus. The chips are read at most once per
 /// kPowerPollMs; the alert line is sampled on every poll, because its
 /// debounce needs samples much closer than that.
-// uses-cert: stamp GOLD 110B-EBAE-AD63-A81A
+// uses-cert: stamp GOLD 6E7B-1321-72CB-850E
 class PowerMonitor {
 public:
     /// Watches the three parts without reading them yet.

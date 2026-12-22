@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2C10-BF23-2D9A-5027
+// uses-cert: stamp-file GOLD E791-F5D1-C91E-A113
 /// @file
 /// Host tests of the periodic power status.
 
@@ -61,6 +61,13 @@ struct MonitorRig {
     power::PowerMonitor monitor{charger, gauge, alert};
 };
 
+/// The byte of one answer of REG0C.
+// uses-cert: stamp GOLD 1C90-6B8B-4D9A-8150
+std::uint8_t byteOf(power::FaultSet faults)
+{
+    return faults.raw().value();
+}
+
 }  // namespace
 
 // uses-cert: stamp GOLD 7E13-2E53-1090-A545
@@ -86,7 +93,7 @@ TEST(PowerMonitor, ReportsAHealthyBoard)
     EXPECT_EQ(rig.monitor.last().alert, AlertState::Idle);
 }
 
-// uses-cert: stamp GOLD 434C-79AF-9F89-7251
+// uses-cert: stamp GOLD CB18-A46D-F471-0096
 TEST(PowerMonitor, ReportsAChargerFault)
 {
     MonitorRig rig;
@@ -94,7 +101,7 @@ TEST(PowerMonitor, ReportsAChargerFault)
     rig.bus.setByte(power::kRegFault, power_test::kBatteryFaultByte);
     ASSERT_TRUE(rig.monitor.poll(kStartMs).has_value());
     EXPECT_EQ(rig.monitor.last().charger, ChargerHealth::Fault);
-    EXPECT_EQ(rig.monitor.last().chargerFaults.current,
+    EXPECT_EQ(byteOf(rig.monitor.last().chargerFaults.present),
               power_test::kBatteryFaultByte);
 }
 
@@ -168,16 +175,16 @@ TEST(PowerMonitor, DebouncesTheAlertOnEveryPoll)
     EXPECT_EQ(rig.monitor.last().alert, AlertState::Active);
 }
 
-// uses-cert: stamp GOLD 22B8-17A3-306C-24C1
+// uses-cert: stamp GOLD 8875-A435-AAF6-56BE
 TEST(PowerMonitor, ReportsALatchedOnlyFaultWithoutCallingItAFault)
 {
     MonitorRig rig;
     rig.bus.inject({.latchedFault = power_test::kBatteryFaultByte});
     ASSERT_TRUE(rig.monitor.poll(kStartMs).has_value());
     EXPECT_EQ(rig.monitor.last().charger, ChargerHealth::Ok);
-    EXPECT_EQ(rig.monitor.last().chargerFaults.latched,
+    EXPECT_EQ(byteOf(rig.monitor.last().chargerFaults.latched),
               power_test::kBatteryFaultByte);
-    EXPECT_EQ(rig.monitor.last().chargerFaults.current, 0);
+    EXPECT_EQ(byteOf(rig.monitor.last().chargerFaults.present), 0);
 }
 
 // uses-cert: stamp GOLD A6EB-E0C1-A435-0C09
@@ -192,7 +199,7 @@ TEST(PowerMonitor, ReadsTheFaultRegisterTwiceOnEveryRealPoll)
     EXPECT_EQ(faultReads, 2 + 2);
 }
 
-// uses-cert: stamp GOLD 9283-A15C-9A23-09A4
+// uses-cert: stamp GOLD 4CBE-C01F-B3A1-F9B0
 TEST(PowerMonitor, ForgetsTheFaultBytesOfAChargerThatCannotBeRead)
 {
     MonitorRig rig;
@@ -200,5 +207,5 @@ TEST(PowerMonitor, ForgetsTheFaultBytesOfAChargerThatCannotBeRead)
     ASSERT_TRUE(rig.monitor.poll(kStartMs).has_value());
     rig.bus.inject({.refusedRead = power::kRegFault});
     EXPECT_FALSE(rig.monitor.poll(kStartMs + kExpectedPollMs));
-    EXPECT_EQ(rig.monitor.last().chargerFaults.current, 0);
+    EXPECT_EQ(byteOf(rig.monitor.last().chargerFaults.present), 0);
 }

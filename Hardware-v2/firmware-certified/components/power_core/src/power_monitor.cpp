@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 19BE-52A2-8F34-1CE0
+// uses-cert: stamp-file GOLD 9B08-980D-7307-1329
 /// @file
 /// Collection of the power status.
 #include "power/power_monitor.hpp"
@@ -39,7 +39,7 @@ platform::PlatformStatus PowerMonitor::readChips()
     return charger.has_value() ? gauge : charger;
 }
 
-// uses-cert: stamp GOLD 16A2-EC98-16F8-B416
+// uses-cert: stamp GOLD D373-2F89-AD17-A026
 platform::PlatformStatus PowerMonitor::readCharger()
 {
     const auto report = charger_.status();
@@ -49,8 +49,9 @@ platform::PlatformStatus PowerMonitor::readCharger()
         return std::unexpected(report.error());
     }
     status_.chargerFaults = report->faults;
-    status_.charger = report->faults.current == 0 ? ChargerHealth::Ok
-                                                  : ChargerHealth::Fault;
+    status_.charger = report->faults.present.raw().value() == 0
+        ? ChargerHealth::Ok
+        : ChargerHealth::Fault;
     return {};
 }
 

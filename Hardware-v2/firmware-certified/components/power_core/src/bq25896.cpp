@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3207-24F3-398C-2F0D
+// uses-cert: stamp-file GOLD 96A0-42C0-B028-F2F8
 /// @file
 /// Safe charge configuration of the BQ25896.
 #include "power/bq25896.hpp"
@@ -30,7 +30,7 @@ platform::PlatformResult<StartupReport> Bq25896::configureSafeCharge(
     return readStartupReport();
 }
 
-// uses-cert: stamp GOLD 4DFB-39B9-5B0C-C490
+// uses-cert: stamp GOLD 6D27-089A-5A2A-B124
 platform::PlatformResult<ChargerStatus> Bq25896::status()
 {
     const auto state = readRegister(kRegStatus);
@@ -41,10 +41,10 @@ platform::PlatformResult<ChargerStatus> Bq25896::status()
     if (!faults.has_value()) {
         return std::unexpected(faults.error());
     }
-    return decodeStatus(state->value(), *faults);
+    return decodeStatus(*state, *faults);
 }
 
-// uses-cert: stamp GOLD E445-C35D-6757-AEFD
+// uses-cert: stamp GOLD 1A6B-66C2-D1B3-59BA
 platform::PlatformResult<FaultReading> Bq25896::readFaults()
 {
     const auto latched = readRegister(kRegFault);
@@ -55,7 +55,7 @@ platform::PlatformResult<FaultReading> Bq25896::readFaults()
     if (!current.has_value()) {
         return std::unexpected(current.error());
     }
-    return FaultReading{latched->value(), current->value()};
+    return FaultReading{FaultSet{*latched}, FaultSet{*current}};
 }
 
 // uses-cert: stamp GOLD 4EAF-5321-AD18-9676
@@ -135,16 +135,18 @@ platform::PlatformStatus Bq25896::writeRegister(
     return bus_.write(platform::kAddrBq25896, data, kTimeout);
 }
 
-// uses-cert: stamp GOLD 8825-7CA1-A1F8-1DF2
+// uses-cert: stamp GOLD 0648-A51A-0AD1-DD64
 platform::PlatformResult<StartupReport> Bq25896::readStartupReport()
 {
     const auto faults = readRegister(kRegFault);
     if (!faults.has_value()) {
         return std::unexpected(faults.error());
     }
-    const bool expired =
-        (faults->value() & kWatchdogFaultBit.value()) != 0;
-    return StartupReport{expired, faults->value()};
+    const FaultSet latched{*faults};
+    const WatchdogHistory watchdog = latched.watchdog() == FaultState::Raised
+        ? WatchdogHistory::Expired
+        : WatchdogHistory::NotExpired;
+    return StartupReport{watchdog, latched};
 }
 
 }  // namespace power

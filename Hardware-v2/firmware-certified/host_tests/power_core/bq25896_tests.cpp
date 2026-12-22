@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7FF6-E058-131E-A678
+// uses-cert: stamp-file GOLD 8D93-4EF8-95A3-3858
 /// @file
 /// Host tests of the safe charge configuration of the BQ25896.
 
@@ -141,24 +141,24 @@ TEST(Bq25896, UnreadableFaultRegisterIsNotOk)
                   power_test::kSafeWriteCount);
 }
 
-// uses-cert: stamp GOLD 6F57-BFA4-93F5-F6EC
+// uses-cert: stamp GOLD D2E4-1942-236B-798A
 TEST(Bq25896, ReportsAWatchdogFaultWithoutFailing)
 {
     RecordingI2cBus bus;
     bus.setByte(power::kRegFault, power_test::kWatchdogFaultByte);
     const auto report = configure(bus);
     ASSERT_TRUE(report.has_value());
-    EXPECT_TRUE(report->watchdogFaultSeen);
-    EXPECT_EQ(report->faultRegister, power_test::kWatchdogFaultByte);
+    EXPECT_EQ(report->watchdog, power::WatchdogHistory::Expired);
+    EXPECT_EQ(report->latched.raw().value(), power_test::kWatchdogFaultByte);
 }
 
-// uses-cert: stamp GOLD D974-A5C7-7BAB-B362
+// uses-cert: stamp GOLD 740F-D942-7857-ADDC
 TEST(Bq25896, ReportsOtherFaultsWithoutAWatchdogFault)
 {
     RecordingI2cBus bus;
     bus.setByte(power::kRegFault, power_test::kBatteryFaultByte);
     const auto report = configure(bus);
     ASSERT_TRUE(report.has_value());
-    EXPECT_FALSE(report->watchdogFaultSeen);
-    EXPECT_EQ(report->faultRegister, power_test::kBatteryFaultByte);
+    EXPECT_EQ(report->watchdog, power::WatchdogHistory::NotExpired);
+    EXPECT_EQ(report->latched.raw().value(), power_test::kBatteryFaultByte);
 }

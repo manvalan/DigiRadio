@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7111-9E79-246D-7C27
+// uses-cert: stamp-file GOLD 8D17-15C2-5642-1104
 /// @file
 /// Decoding of the status and fault registers of the BQ25896.
 #include "power/charger_status.hpp"
@@ -7,14 +7,15 @@
 
 namespace power {
 
-// uses-cert: stamp GOLD D956-1FBD-13C2-BBE8
+// uses-cert: stamp GOLD 1865-E425-9D5E-569D
 ChargerStatus decodeStatus(
-    std::uint8_t reg0b, const FaultReading& faults) noexcept
+    ChargerByte reg0b, const FaultReading& faults) noexcept
 {
     const auto phase = static_cast<ChargePhase>(
-        (reg0b & kChargeStatusMask.value()) >> kChargeStatusShift);
-    const bool powerGood = (reg0b & kPowerGoodBit.value()) != 0;
-    return {phase, powerGood, faults};
+        (reg0b.value() & kChargeStatusMask.value()) >>
+        kChargeStatusShift);
+    const bool good = (reg0b.value() & kPowerGoodBit.value()) != 0;
+    return {phase, good ? InputPower::Good : InputPower::NotGood, faults};
 }
 
 }  // namespace power

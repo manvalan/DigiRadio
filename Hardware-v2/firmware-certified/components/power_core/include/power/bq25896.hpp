@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 468D-B91B-4380-438D
+// uses-cert: stamp-file GOLD 1169-DDC2-45C5-534F
 /// @file
 /// Driver of the BQ25896 charger: safe charge configuration and status.
 #pragma once
@@ -13,19 +13,27 @@
 
 namespace power {
 
+/// Whether the watchdog had expired before the configuration.
+enum class WatchdogHistory : std::uint8_t {
+    /// It had not.
+    NotExpired,
+    /// It had, so the registers were back at their defaults.
+    Expired,
+};
+
 /// What the charger reported after it was configured.
-// uses-cert: stamp GOLD A25A-1A42-C695-05EC
+// uses-cert: stamp GOLD DD84-0E6D-3842-D8CD
 struct StartupReport {
-    /// True when the watchdog had expired before the configuration.
-    bool watchdogFaultSeen;
-    /// Byte of REG0C as read once; it holds the latched, earlier faults.
-    std::uint8_t faultRegister;
+    /// Whether the watchdog had expired before the configuration.
+    WatchdogHistory watchdog;
+    /// REG0C as read once; it holds the latched, earlier faults.
+    FaultSet latched;
 };
 
 /// The BQ25896 on the board bus. A bus failure keeps its own error; a
 /// register that does not read back as written fails with Driver, because
 /// the chip did not do what the driver asked.
-// uses-cert: stamp GOLD C6B8-E61D-4A31-903D
+// uses-cert: stamp GOLD D3EA-3FAB-5418-EE42
 class Bq25896 {
 public:
     /// Uses the bus without talking to the charger yet.

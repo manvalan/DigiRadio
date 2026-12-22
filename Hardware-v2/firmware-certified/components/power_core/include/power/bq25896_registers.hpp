@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E84E-BDE7-4D72-93AD
+// uses-cert: stamp-file GOLD AFA1-121A-4381-5872
 /// @file
 /// Register addresses, fields and safe values of the BQ25896 charger, from
 /// TI datasheet SLUSC76. This file holds values only, so that every number
@@ -96,6 +96,8 @@ constexpr ChargerRegister kRegFault{0x0C};
 constexpr ChargerByte kWatchdogFaultBit{0x80};
 /// BOOST_FAULT bit of REG0C (p.45).
 constexpr ChargerByte kBoostFaultBit{0x40};
+/// Position of CHRG_FAULT[1:0] in REG0C, bits 5..4 (p.45).
+constexpr std::uint8_t kChargeFaultShift = 4;
 /// CHRG_FAULT[1:0] bits of REG0C (p.45).
 constexpr ChargerByte kChargeFaultMask{0x30};
 /// BAT_FAULT bit of REG0C (p.45).
