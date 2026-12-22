@@ -87,13 +87,18 @@ constexpr std::size_t kDspPlace = 5;
 constexpr std::size_t kBtPlace = 6;
 constexpr std::size_t kOutputPlace = 7;
 constexpr std::size_t kServicesPlace = 8;
+constexpr std::size_t kFsPlace = 9;
+
+/// Heartbeat silence of the approved plan of the services.
+constexpr core::Delay<core::ms> kPlannedSilence{10000};
 
 /// Places the Architect gave to the supervised tasks, in the order of the
 /// names of boot::TaskId.
 constexpr auto kExpectedTaskPlaces =
     std::to_array<std::size_t>({kConfirmPlace, kWifiPlace, kBlePlace,
                                 kRadioPlace, kDspPlace, kBtPlace,
-                                kOutputPlace, kServicesPlace});
+                                kOutputPlace, kServicesPlace,
+                                kFsPlace});
 
 /// A press that starts too late to complete inside the recovery window.
 constexpr core::Delay<core::ms> kLatePress{2500};

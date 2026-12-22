@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EBD4-57E3-377D-4E89
+// uses-cert: stamp-file GOLD 5E85-25B3-E6C4-9ABD
 /// @file
 /// Host tests of the heartbeat monitor that watches the boot tasks.
 
@@ -151,14 +151,15 @@ TEST_F(HeartbeatMonitorTest, TenTasksRegisterAndTheEleventhIsRefused)
 }
 
 /// Every named place is inside the table, and all of them register together.
-// uses-cert: stamp GOLD 82E6-A91F-39A0-D90B
+// uses-cert: stamp GOLD 9DCB-3A1A-42E8-F403
 TEST_F(HeartbeatMonitorTest, EveryNamedTaskHasAPlaceInTheTable)
 {
     using boot::TaskId;
     constexpr auto kTasks = std::to_array<TaskId>(
         {TaskId::Confirm, TaskId::Wifi, TaskId::Ble,
          TaskId::Radio, TaskId::Dsp, TaskId::Bt,
-         TaskId::Output, TaskId::Services});
+         TaskId::Output, TaskId::Services,
+         TaskId::Fs});
     static_assert(kTasks.size() == boot_test::kExpectedTaskPlaces.size());
     for (const TaskId task : kTasks) {
         EXPECT_LT(static_cast<std::size_t>(task), boot::kMaxSupervisedTasks);
@@ -167,13 +168,14 @@ TEST_F(HeartbeatMonitorTest, EveryNamedTaskHasAPlaceInTheTable)
 }
 
 /// Each name keeps the place decided for it.
-// uses-cert: stamp GOLD 1244-38FD-6243-9155
+// uses-cert: stamp GOLD C229-2A31-A8F8-6D76
 TEST_F(HeartbeatMonitorTest, NamedTasksHaveTheDecidedPlaces)
 {
     using boot::TaskId;
     constexpr auto kTasks = std::to_array<TaskId>(
         {TaskId::Confirm, TaskId::Wifi, TaskId::Ble, TaskId::Radio,
-         TaskId::Dsp, TaskId::Bt, TaskId::Output, TaskId::Services});
+         TaskId::Dsp, TaskId::Bt, TaskId::Output, TaskId::Services,
+         TaskId::Fs});
     for (std::size_t index = 0; index < kTasks.size(); ++index) {
         EXPECT_EQ(static_cast<std::size_t>(kTasks[index]),
                   boot_test::kExpectedTaskPlaces.at(index));

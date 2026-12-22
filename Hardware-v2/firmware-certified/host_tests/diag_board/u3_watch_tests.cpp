@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD EE78-0E59-CEBA-62DD
+// uses-cert: stamp-file GOLD BD27-0694-26D2-5631
 /// @file
 /// Host tests of the verdict of U3 after the boot, over the real filesystem
 /// service on a fake volume.
 
 #include <array>
 #include <cstdint>
+#include <memory>
 
 #include <gtest/gtest.h>
 
@@ -17,11 +18,14 @@
 #include "diag_board_test_constants.hpp"
 #include "expect_reading.hpp"
 #include "fake_file_io.hpp"
+#include "fake_fs_job_queue.hpp"
 #include "fake_fs_volume.hpp"
 #include "fake_ota_state.hpp"
 #include "file_store_test_constants.hpp"
 #include "storage/external_flash_identity.hpp"
 #include "storage/fs_service.hpp"
+#include "storage/fs_task_constants.hpp"
+#include "storage/fs_worker.hpp"
 #include "storage_shell/storage_shell_constants.hpp"
 #include "svc_shell/services_shell_constants.hpp"
 
@@ -73,15 +77,16 @@ public:
 };
 
 /// What the filesystem service works on.
-// uses-cert: stamp GOLD B501-FA53-528C-E227
+// uses-cert: stamp GOLD 4B74-015D-6603-E560
 struct FakeStorage {
     storage_test::FakeFsVolume volume;
     storage_test::FakeFileIo io;
     storage_test::FakeOtaState ota;
+    storage_test::FakeFsJobQueue jobs;
 };
 
 /// The watch over a service whose volume is a fake.
-// uses-cert: stamp GOLD 3B72-096B-F5E6-1423
+// uses-cert: stamp GOLD 6C5F-AAB4-3BD9-9333
 struct Rig {
     // uses-cert: stamp GOLD 786D-534E-997F-C2F5
     Rig()
@@ -99,6 +104,36 @@ struct Rig {
         static_cast<void>(service.step());
     }
 
+    /// Boots a blank part: the first step hands its format over.
+    // uses-cert: stamp GOLD E6E0-D20F-AC06-17BD
+    void bootBlank(const storage::U3Look& look)
+    {
+        makeBlank();
+        boot(look);
+    }
+
+    /// Makes the mount forget its volume and records the probe again over
+    /// a blank one. No path of the service leads from a mounted volume to a
+    /// format: this reaches it, to hold the latch in that state too.
+    // uses-cert: stamp GOLD 1274-84FA-2AE2-7A55
+    void bootAgainBlank(const storage::U3Look& look)
+    {
+        std::destroy_at(&mount);
+        std::construct_at(&mount, fakes.volume);
+        makeBlank();
+        service.start(look.probe);
+        static_cast<void>(service.step());
+    }
+
+    /// The volume does not mount and holds nothing.
+    // uses-cert: stamp GOLD 24B3-869C-8075-16DD
+    void makeBlank()
+    {
+        fakes.volume.mountResult =
+            std::unexpected{platform::PlatformError::Driver};
+        fakes.volume.look.result = storage::FsContent::Blank;
+    }
+
     /// Writes a file while the volume fails.
     // uses-cert: stamp GOLD 2A12-DB32-C89C-7A2F
     void failAWrite()
@@ -110,12 +145,21 @@ struct Rig {
         fakes.io.writeResult = {};
     }
 
+    /// One round of the fs task.
+    // uses-cert: stamp GOLD 16EB-08D2-4A0E-12AB
+    void work()
+    {
+        storage::FsWorker{fakes.jobs, service}.tick(
+            core::Instant<core::ms>{core::Delay<core::ms>{0}});
+    }
+
     FakeStorage fakes;
     storage::FsMount mount{fakes.volume};
     storage::FileStore files{fakes.io, fakes.volume};
     storage::FsService service{{.mount = mount, .files = files,
                                 .volume = fakes.volume,
-                                .io = fakes.io, .ota = fakes.ota}};
+                                .io = fakes.io, .ota = fakes.ota,
+                                .jobs = fakes.jobs}};
     diag::FlashU3Check flash;
     FakeIdentity identity;
     diag::U3Watch watch{flash, service, identity};
@@ -199,7 +243,7 @@ TEST(U3Watch, FailsAMountedVolumeThatDoesNotTellItsRoom)
     expectReading(rig.flash, Outcome::Failed, "volume_io");
 }
 
-// uses-cert: stamp GOLD 4C86-9591-E4FC-6DD4
+// uses-cert: stamp GOLD 19ED-57B6-5992-DD0F
 TEST(U3Watch, PassesAgainOnceACommandedFormatMounts)
 {
     Rig rig;
@@ -213,6 +257,7 @@ TEST(U3Watch, PassesAgainOnceACommandedFormatMounts)
             platform_test::CommandKeyForTests::make(),
             platform::CommandSource::Ble)));
     EXPECT_TRUE(rig.service.step());
+    rig.work();
     rig.watch.tick(at(diag_test::kAtRefresh));
     expectPassAt(rig, diag_test::kAtRefreshMs);
 }
@@ -346,7 +391,7 @@ TEST(U3Watch, LetsThePassGoStaleWhenBusyLastsTooLong)
     expectPassAt(rig, diag_test::kFirstReadMs);
 }
 
-// uses-cert: stamp GOLD 2CD0-35A9-D09C-D67C
+// uses-cert: stamp GOLD E379-7127-9F98-FD77
 TEST(U3Watch, DoesNotReadWhileAFormatRuns)
 {
     Rig rig;
@@ -363,8 +408,54 @@ TEST(U3Watch, DoesNotReadWhileAFormatRuns)
             platform_test::CommandKeyForTests::make(),
             platform::CommandSource::Ble)));
     EXPECT_TRUE(rig.service.step());
+    rig.work();
     EXPECT_EQ(rig.identity.count.reads, 0);
-    EXPECT_EQ(rig.flash.read().takenAtMs, diag_test::kBeforeRefreshMs);
+    expectReading(rig.flash, Outcome::NotRun, "formatting");
+}
+
+/// The boot pass must not stand, nor be renewed, while the blank part is
+/// formatted; the first good read after the format passes again.
+// uses-cert: stamp GOLD 9ECE-63B3-3530-FC36
+TEST(U3Watch, SaysFormattingUntilTheFirstReadAfterTheFormat)
+{
+    Rig rig;
+    rig.bootBlank(goodLook());
+    rig.watch.tick(at(diag_test::kBeforeRefresh));
+    expectReading(rig.flash, Outcome::NotRun, "formatting");
+    rig.watch.tick(at(diag_test::kAtThird));
+    expectReading(rig.flash, Outcome::NotRun, "formatting");
+    EXPECT_EQ(rig.identity.count.reads, 0);
+    rig.fakes.volume.mountResult = {};
+    rig.work();
+    rig.watch.tick(at(diag_test::kAtFourth));
+    expectPassAt(rig, diag_test::kAtFourthMs);
+    EXPECT_EQ(rig.identity.count.reads, 1);
+}
+
+// uses-cert: stamp GOLD 6337-6F5E-A892-F933
+TEST(U3Watch, KeepsTheBootFailureWhileFormatting)
+{
+    Rig rig;
+    auto look = goodLook();
+    look.outcome = std::unexpected{platform::PlatformError::BadArgument};
+    rig.bootBlank(look);
+    ASSERT_EQ(rig.service.snapshot().state, storage::FsState::Formatting);
+    rig.watch.tick(at(diag_test::kAtRefresh));
+    expectReading(rig.flash, Outcome::Failed, "unidentified");
+}
+
+/// Another ID is seen only on a mounted volume; see bootAgainBlank().
+// uses-cert: stamp GOLD 542F-5B42-EEC7-CD30
+TEST(U3Watch, KeepsAChangedIdentityWhileFormatting)
+{
+    Rig rig;
+    rig.boot(goodLook());
+    rig.identity.answer = diag_test::kW25q128jvId;
+    rig.watch.tick(at(diag_test::kAtRefresh));
+    rig.bootAgainBlank(goodLook());
+    ASSERT_EQ(rig.service.snapshot().state, storage::FsState::Formatting);
+    rig.watch.tick(at(diag_test::kAtThird));
+    expectReading(rig.flash, Outcome::Failed, "identity_changed");
 }
 
 // uses-cert: stamp GOLD 0EE2-A2B9-6944-2687
@@ -397,10 +488,18 @@ static_assert(diag::kIdentityRefresh.value() +
               diag::kIdentityMaxAgeMs);
 
 /// A read of the ID that waits for a sector erase, plus one period of the
-/// services loop, stays inside the silence the heartbeat monitor allows the
-/// Services task: 600 + 100 ms against 5000 ms.
+/// services loop, stays inside half of the silence the heartbeat monitor
+/// allows the Services task.
 static_assert(storage_shell::kSectorEraseWorstMs +
                   svc_shell::kServicesPeriod.value() <
-              boot::kHeartbeatTimeout.value());
+              boot::kHeartbeatTimeout.value() / 2);
+
+/// The same for the fs task: one formatting block at its worst, the pause
+/// after it, the wait on the queue and the pause between two rounds.
+static_assert(storage_shell::kBlockEraseWorstMs +
+                  storage_shell::kFormatYieldMs +
+                  storage::kFsQueueWait.value() +
+                  storage::kFsRoundPause.value() <
+              boot::kHeartbeatTimeout.value() / 2);
 
 }  // namespace

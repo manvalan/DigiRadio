@@ -2040,6 +2040,16 @@ target_sources(storage_core PRIVATE
   ../components/storage_core/src/format_slot.cpp
   ../components/storage_core/src/fs_service.cpp)
 
+target_sources(storage_core PRIVATE
+  ../components/storage_core/src/fs_worker.cpp)
+
+add_executable(fs_worker_tests storage_core/fs_worker_tests.cpp)
+target_include_directories(fs_worker_tests PRIVATE platform_core)
+find_package(Threads REQUIRED)
+target_link_libraries(fs_worker_tests PRIVATE storage_core
+  GTest::gtest_main Threads::Threads)
+add_test(NAME fs_worker_tests COMMAND fs_worker_tests)
+
 add_executable(fs_service_tests storage_core/fs_service_tests.cpp)
 target_include_directories(fs_service_tests PRIVATE platform_core)
 find_package(Threads REQUIRED)
@@ -3527,3 +3537,19 @@ add_executable(not_composed_tests composition/not_composed_tests.cpp)
 target_link_libraries(not_composed_tests PRIVATE composition
   GTest::gtest_main)
 add_test(NAME not_composed_tests COMMAND not_composed_tests)
+# The fs task in the heartbeat monitor, over the volume on fakes.
+add_library(storage_fs_task
+  ../components/storage_shell/src/fs_task_plan.cpp
+  ../components/storage_shell/src/monitor_heartbeat.cpp)
+target_include_directories(storage_fs_task PUBLIC
+  ../components/storage_shell/include)
+target_link_libraries(storage_fs_task PUBLIC storage_core boot_core
+  boot_shell_logic)
+
+add_executable(monitor_heartbeat_tests
+  storage_shell/monitor_heartbeat_tests.cpp)
+target_include_directories(monitor_heartbeat_tests PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(monitor_heartbeat_tests PRIVATE storage_fs_task
+  storage_volume GTest::gtest_main)
+add_test(NAME monitor_heartbeat_tests COMMAND monitor_heartbeat_tests)
