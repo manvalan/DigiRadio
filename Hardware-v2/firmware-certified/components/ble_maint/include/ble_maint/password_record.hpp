@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1494-7706-44DD-ECBF
+// uses-cert: stamp-file GOLD 40F8-2414-AB15-D0B9
 /// @file
 /// Record of the maintenance password: the SRP salt and verifier, stored as
 /// one record.
@@ -21,11 +21,14 @@ enum class RecordError {
     /// The size does not fit the format, or the declared verifier length
     /// does not match the bytes that are there.
     BadLength,
-    /// The version byte is not one this firmware reads.
+    /// The version byte is older than any this firmware reads.
     BadVersion,
     /// The CRC-32 does not match the bytes, or the stored iterations are out
     /// of range: the record is corrupt.
     BadChecksum,
+    /// The version byte is higher than any this firmware knows: a newer
+    /// firmware wrote the record. It is not corrupt.
+    NewerVersion,
 };
 
 /// Salted hash of the maintenance password, used only to check the current
@@ -44,11 +47,11 @@ struct PasswordHash {
 /// verifier for the Bluetooth link, and the salted hash that checks the
 /// current password. It is valid by construction: the salt has its exact size
 /// and the verifier is never empty nor larger than kSrpVerifierMaxBytes.
-// uses-cert: stamp GOLD 21E9-C5D8-8A22-0E3A
+// uses-cert: stamp GOLD CA61-0D82-FB4C-5EE4
 class PasswordRecord {
 public:
     /// Reads a stored record of version 3 or 2, refusing it when its layout,
-    /// CRC or iterations are wrong.
+    /// CRC or iterations are wrong, or when its version is newer.
     static std::expected<PasswordRecord, RecordError> parse(
         std::span<const std::uint8_t> blob);
 

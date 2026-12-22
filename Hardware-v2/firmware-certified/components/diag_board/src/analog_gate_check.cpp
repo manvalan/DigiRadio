@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FD59-6CC6-C69A-351D
+// uses-cert: stamp-file GOLD 2F09-6843-BDC0-BD9C
 /// @file
 /// Verdict of bootSafe().
 
@@ -9,6 +9,11 @@
 #include "diag_board/diag_board_constants.hpp"
 
 namespace diag {
+
+static_assert(kBootSafeDetails.size() ==
+                  static_cast<std::size_t>(platform::PlatformError::Denied) +
+                      1,
+              "kBootSafeDetails needs one word for every PlatformError");
 
 // uses-cert: stamp GOLD 1996-F294-93D1-EA7A
 void AnalogGateCheck::onBootSafe(const platform::PlatformStatus& outcome,

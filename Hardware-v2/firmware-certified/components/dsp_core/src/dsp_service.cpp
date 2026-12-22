@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7AC2-ADB4-A4A5-2A69
+// uses-cert: stamp-file GOLD 1E6B-7739-3994-C528
 /// @file
 /// The composition step of the ADAU1452.
 
@@ -12,13 +12,33 @@
 
 namespace dsp {
 
+namespace {
+
+/// Loads the program as this board needs it, checks the serial port and then
+/// completes the program.
+// uses-cert: stamp GOLD 0B24-DFEA-1009-6BE2
+std::expected<void, DspError> download(
+    const DspServicePorts& ports, const ProgramHooks& hooks,
+    Esp32I2s option)
+{
+    const ImagePatch patch{i2sOverrideFor(option), kStartSilent};
+    return ports.loader.load(ports.image, patch)
+        .and_then([&ports, &hooks, option] {
+            hooks.origin.firmwareLoaded();
+            return verifyI2sApplied(ports.registers, option);
+        })
+        .and_then([&hooks] { return hooks.setup.apply(); });
+}
+
+}  // namespace
+
 // uses-cert: stamp GOLD 850A-1C64-FB5C-92C8
 std::string_view stateToken(DspState state) noexcept
 {
     return kStateTokens[static_cast<std::size_t>(state)];
 }
 
-// uses-cert: stamp GOLD 0EC1-1453-F020-5348
+// uses-cert: stamp GOLD 94CF-7EE0-209E-4D80
 void DspService::step(BootInstant now)
 {
     ++heartbeat_;
@@ -26,17 +46,36 @@ void DspService::step(BootInstant now)
         goOff();
         return;
     }
-    if (state() == DspState::AnalogOff) {
+    if (state() == DspState::AnalogOff || state() == DspState::Booting) {
         bringUp();
     } else if (state() == DspState::Running) {
         supervise(now);
     }
 }
 
+// uses-cert: stamp GOLD B0BB-E1DF-D127-7A8D
+std::expected<void, DspError> DspService::beginMaintenance()
+{
+    if (state() == DspState::AnalogOff) {
+        return std::unexpected(DspError::NotPowered);
+    }
+    watch_.forget();
+    state_ = DspState::Maintenance;
+    return {};
+}
+
+// uses-cert: stamp GOLD 3AAD-124F-9E17-9D65
+void DspService::endMaintenance()
+{
+    if (state() == DspState::Maintenance) {
+        state_ = DspState::Booting;
+    }
+}
+
 /// Nothing may drive 3.3 V into the unpowered chip: the pins float. The SPI
 /// lines are the shared bus and the analog gate of the board (chapter 2), so
 /// they are left alone here.
-// uses-cert: stamp GOLD D749-7368-D6EF-E328
+// uses-cert: stamp GOLD 0403-7354-B4D4-9396
 void DspService::goOff()
 {
     state_ = DspState::AnalogOff;
@@ -47,7 +86,7 @@ void DspService::goOff()
 }
 
 /// Checks the image, puts the chip in SPI mode and downloads the program.
-// uses-cert: stamp GOLD 8A80-1135-E926-0D6B
+// uses-cert: stamp GOLD 2628-E119-C912-A774
 void DspService::bringUp()
 {
     // From here on the pins may be driven again.
@@ -63,24 +102,14 @@ void DspService::bringUp()
                          ports_.image, kStartSilent.cells);
                  })
                  .and_then([this] { return ports_.boot.enterSpiMode(); })
-                 .and_then([this, option] { return download(option); }));
-}
-
-/// Loads the program as this board needs it and checks the serial port.
-// uses-cert: stamp GOLD EFEA-3EF6-1C97-EF2C
-std::expected<void, DspError> DspService::download(Esp32I2s option)
-{
-    state_ = DspState::Loading;
-    const ImagePatch patch{i2sOverrideFor(option), kStartSilent};
-    return ports_.loader.load(ports_.image, patch)
-        .and_then([this, option] {
-            origin_.firmwareLoaded();
-            return verifyI2sApplied(ports_.registers, option);
-        });
+                 .and_then([this, option] {
+                     state_ = DspState::Loading;
+                     return download(ports_, hooks_, option);
+                 }));
 }
 
 /// A core lost while running is a failure like one at the start.
-// uses-cert: stamp GOLD E204-AC79-74FA-BB07
+// uses-cert: stamp GOLD 6BC7-D109-3A79-96CA
 void DspService::supervise(BootInstant now)
 {
     watch_.observe(now);
@@ -92,7 +121,7 @@ void DspService::supervise(BootInstant now)
 /// Publishes the result of an attempt; the cause goes out before Failed. A
 /// supply lost meanwhile is no failure of the chip, whatever the attempt
 /// says: the service is off and lets go of the pins at once.
-// uses-cert: stamp GOLD C14C-D156-E5A9-342C
+// uses-cert: stamp GOLD 405E-32C4-B9C7-EB62
 void DspService::conclude(const std::expected<void, DspError>& outcome)
 {
     if (!ports_.power.analogOn()) {

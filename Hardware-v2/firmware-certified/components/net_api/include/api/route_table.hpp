@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DE27-C6CB-5100-8327
+// uses-cert: stamp-file GOLD 08B9-39AE-4DE4-8E58
 /// @file
 /// The routes of the application API: path, method and the command each one
 /// needs. The static checks keep a GET from ever changing state.
@@ -60,6 +60,9 @@ constexpr std::array<ApiRoute, kApiRouteCount> kApiRouteTable{{
      commands::CommandId::AnalogAutoOn},
     {kAnalogAutoOffPath, boot::HttpMethod::Post,
      commands::CommandId::AnalogAutoOff},
+    {kDspEepromPath, boot::HttpMethod::Get, commands::CommandId::AudioRead},
+    {kDspEepromReadPath, boot::HttpMethod::Post,
+     commands::CommandId::DspEepromRead},
 }};
 
 /// True when every GET row has a command that changes nothing. A command

@@ -40,7 +40,7 @@ struct SelfTestInputs {
 /// again at each recheck; the live checks run at each recheck too. A check
 /// that cannot pass yet is NotRun, which waits; a check that finds a fault is
 /// Failed, which rejects and stays Failed.
-// uses-cert: stamp GOLD BF35-E6F6-0388-28D3
+// uses-cert: stamp GOLD A5D1-BC99-7512-486C
 class SelfTestRunner final : public boot::ISelfTestSource {
 public:
     /// Runs the checks against the given inputs.

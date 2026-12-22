@@ -1,31 +1,30 @@
-// uses-cert: stamp-file GOLD 0AE4-A82D-EEC2-9156
+// uses-cert: stamp-file GOLD 65AA-30E0-9B42-7EB8
 /// @file
 /// Commands on the parametric EQ of the running program.
 #pragma once
 
 #include <expected>
 
-#include "dsp/cell_map_v5_constants.hpp"
-#include "dsp/core_probe_port.hpp"
 #include "dsp/dsp_error.hpp"
 #include "dsp/eq_settings.hpp"
-#include "dsp/safeload_writer.hpp"
+#include "dsp/verified_stage_writer.hpp"
 
 namespace dsp {
 
-/// Writes one EQ stage at a time. The five coefficients go in one safeload,
-/// so they change in the same frame and no half-written filter ever runs.
-/// With the core stopped a command gives CoreNotRunning and writes nothing.
-// uses-cert: stamp GOLD E726-9565-8A40-861B
+/// Writes one EQ stage at a time. With the core stopped a command gives
+/// CoreNotRunning and writes nothing.
+// uses-cert: stamp GOLD E6BC-57E5-4A76-AF13
 class EqWriter {
 public:
-    /// Uses the writer and the core probe, which must outlive this object.
-    // uses-cert: stamp GOLD 9FC3-A340-7D84-CC6F
-    EqWriter(SafeloadWriter& writer, const ICoreProbe& probe) noexcept
-        : writer_(writer), probe_(probe) {}
+    /// Uses the stage writer, which must outlive this object.
+    // uses-cert: stamp GOLD 94E0-A0F2-8D66-AD8D
+    explicit EqWriter(VerifiedStageWriter& stages) noexcept
+        : stages_(stages) {}
 
-    /// Makes the stage a peaking filter. The locked stage, or coefficients
-    /// that do not fit in 8.24, are DspError::BadArgument.
+    /// Makes the stage a peaking filter; at 0 dB it puts back the shipped
+    /// filter instead. The locked stage, or coefficients that do not fit in
+    /// 8.24, are DspError::BadArgument; an unstable filter is
+    /// DspError::Unstable.
     std::expected<void, DspError> setBand(
         EqStage stage, const EqBandSetting& setting);
 
@@ -33,10 +32,7 @@ public:
     std::expected<void, DspError> restoreBand(EqStage stage);
 
 private:
-    std::expected<void, DspError> load(EqStage stage, const EqWords& words);
-
-    SafeloadWriter& writer_;
-    const ICoreProbe& probe_;
+    VerifiedStageWriter& stages_;
 };
 
 }  // namespace dsp

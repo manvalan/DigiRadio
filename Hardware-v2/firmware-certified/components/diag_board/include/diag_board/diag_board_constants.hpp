@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7D01-A054-573E-BAF3
+// uses-cert: stamp-file GOLD 6375-8467-16C0-D37A
 /// @file
 /// Words of the checks of the board. This file holds values only.
 #pragma once
@@ -12,7 +12,8 @@ inline constexpr std::array kBootSafeDetails = {
     "bootsafe_timeout",         "bootsafe_nack",
     "bootsafe_busy",            "bootsafe_bad_argument",
     "bootsafe_not_powered",     "bootsafe_driver",
-    "bootsafe_ota_in_progress", "bootsafe_wrong_device"};
+    "bootsafe_ota_in_progress", "bootsafe_wrong_device",
+    "bootsafe_write_protected", "bootsafe_denied"};
 
 /// Detail of a charger that did not acknowledge.
 inline constexpr char kNackDetail[] = "nack";

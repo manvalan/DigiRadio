@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5F6B-5758-C6A0-A117
+// uses-cert: stamp-file GOLD CD52-9864-FD0E-5ADA
 /// @file
 /// Host tests of the peripherals added to the boot self-test, judged by the
 /// real confirm policy.
@@ -16,6 +16,15 @@
 namespace {
 
 using diag::Outcome;
+
+/// Everything the owner and the analog domain can give: the full hour and the
+/// consent.
+constexpr boot::ConfirmEvidence kFullEvidence{boot::kConfirmAnalogWindow,
+                                              boot::ConfirmConsent::Granted};
+
+/// The confirm window as an uptime.
+constexpr auto kWindowMs =
+    core::convertTo<core::ms>(boot::kConfirmAnalogWindow);
 
 /// The chapter 1 self-test: its six checks pass, the peripherals are unset.
 // uses-cert: stamp GOLD D0E3-14F9-0D83-7631
@@ -46,19 +55,19 @@ private:
 };
 
 /// What the product policy decides on a healthy, mature board.
-// uses-cert: stamp GOLD FC8B-0B68-8F7E-AE46
+// uses-cert: stamp GOLD 6C9D-AC5D-6975-CBFE
 boot::ConfirmDecision decisionFor(const diag::DiagRegistry& registry)
 {
     FakeSelfTest inner;
     const diag::SelfTestWithPeripherals source{inner, registry};
-    const boot::BootConfirmPolicy policy{boot::kStabilityWindow};
+    const boot::BootConfirmPolicy policy{boot::kConfirmAnalogWindow};
     const boot::HealthSnapshot mature{
-        .uptime = test_time::at(boot::kStabilityWindow),
+        .uptime = test_time::at(kWindowMs),
         .wifiConnected = true,
         .httpResponding = true,
         .taskStuck = false,
         .historyWrite = boot::HistoryHealth::Ok};
-    return policy.evaluate(mature, source.report());
+    return policy.evaluate(mature, source.report(), kFullEvidence);
 }
 
 }  // namespace
@@ -153,32 +162,32 @@ TEST(SelfTestWithPeripherals, ARefusedRegistrationRejectsTheImage)
     EXPECT_EQ(decisionFor(filled.registry), boot::ConfirmDecision::Reject);
 }
 
-// uses-cert: stamp GOLD 311E-495A-FBBA-4384
+// uses-cert: stamp GOLD D1DF-C23F-6E5A-700C
 TEST(SelfTestWithPeripherals, AStalePassIsNotConfirmed)
 {
     diag_test::FilledRegistry filled;
     filled.clock.uptime = static_cast<std::uint32_t>(
-        boot::kStabilityWindow.value());
+        kWindowMs.value());
     EXPECT_EQ(decisionFor(filled.registry), boot::ConfirmDecision::Wait);
 }
 
 /// NotRun has no deadline: the policy keeps waiting, it does not reject. The
 /// limit is the next reset, which goes back to the previous image.
-// uses-cert: stamp GOLD 4A53-98A4-8264-5579
+// uses-cert: stamp GOLD 68F1-C776-B7B4-CB23
 TEST(SelfTestWithPeripherals, NotRunStillWaitsAfterThreeWindows)
 {
     const diag_test::FilledRegistry filled{0};
     FakeSelfTest inner;
     const diag::SelfTestWithPeripherals source{inner, filled.registry};
-    const boot::BootConfirmPolicy policy{boot::kStabilityWindow};
+    const boot::BootConfirmPolicy policy{boot::kConfirmAnalogWindow};
     const boot::HealthSnapshot old{
         .uptime = test_time::at(core::Delay<core::ms>{
-            diag_test::kWindowsWaited * boot::kStabilityWindow.value()}),
+            diag_test::kWindowsWaited * kWindowMs.value()}),
         .wifiConnected = true,
         .httpResponding = true,
         .taskStuck = false,
         .historyWrite = boot::HistoryHealth::Ok};
-    EXPECT_EQ(policy.evaluate(old, source.report()),
+    EXPECT_EQ(policy.evaluate(old, source.report(), kFullEvidence),
               boot::ConfirmDecision::Wait);
 }
 

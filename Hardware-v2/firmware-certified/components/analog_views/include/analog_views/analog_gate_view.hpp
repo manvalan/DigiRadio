@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD 9039-058C-3A68-83A8
+// uses-cert: stamp-file GOLD CB0D-824B-8BCC-E973
 /// @file
 /// The analog gate as the other chapters see it.
 #pragma once
 
+#include "boot/analog_view.hpp"
 #include "core/monotonic_clock.hpp"
 #include "core/power_epoch.hpp"
 #include "dsp/analog_power.hpp"
@@ -11,13 +12,14 @@
 
 namespace analog_views {
 
-/// Answers the analog ports of the services and of the DSP from the gate, so
-/// that there is one rule: on means that the pins may be used now. Off while
-/// the domain settles and from the moment a shutdown withdraws the pins. It
-/// switches nothing.
-// uses-cert: stamp GOLD 55B1-7BCE-7C60-F977
+/// Answers the analog ports of the services, of the DSP and of the boot
+/// confirmation from the gate, so that there is one rule: on means that the
+/// pins may be used now. Off while the domain settles and from the moment a
+/// shutdown withdraws the pins. It switches nothing.
+// uses-cert: stamp GOLD 2D53-0D80-82C5-DE3D
 class AnalogGateView final : public svc::IAnalogStatus,
-                             public dsp::IAnalogPower {
+                             public dsp::IAnalogPower,
+                             public boot::IAnalogView {
 public:
     /// Both must outlive the view.
     // uses-cert: stamp GOLD 117E-84A5-A0BE-BD1E
@@ -30,7 +32,8 @@ public:
     /// True when the analog pins may be used now.
     [[nodiscard]] bool analogOn() const override;
 
-    /// Which power-on of the gate is the current one.
+    /// Which power-on of the gate is the current one, for the services and the
+    /// boot confirmation.
     [[nodiscard]] core::PowerEpoch powerEpoch() const override;
 
 private:
