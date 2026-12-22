@@ -104,7 +104,7 @@ DspCore::DspCore(const DspCoreParts& parts) noexcept
 }
 
 /// The port reads and writes only through the mailbox and the snapshot.
-// uses-cert: stamp GOLD 5BBF-B3B1-BD3A-D3FD
+// uses-cert: stamp GOLD 6E53-B015-67CC-0FAC
 DspExchange::DspExchange() noexcept
     : sound(mailbox, snapshot), control(mailbox, snapshot, sound)
 {

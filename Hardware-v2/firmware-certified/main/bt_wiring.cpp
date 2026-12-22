@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3D83-A2AB-449A-F635
+// uses-cert: stamp-file GOLD F8A0-E0D6-487C-CFEF
 /// @file
 /// The Bluetooth output of the board.
 #include "bt_wiring.hpp"
@@ -65,14 +65,15 @@ boot_shell::PeriodicPlan btPlan()
 
 }  // namespace
 
-// uses-cert: stamp GOLD 1799-0B0B-77DD-D428
+// uses-cert: stamp GOLD F155-CFFB-35C8-8707
 void startBluetooth(Board& board)
 {
     BtSide& bt = board.services.audio.bt;
-    bt.lines = installedLines();
-    if (!bt.lines) {
+    auto lines = installedLines();
+    if (!lines) {
         return;
     }
+    bt.lines.emplace(std::move(*lines));
     Bluetooth& module = board.base.bluetooth;
     bt.service.emplace(bt1058::Bt1058ServiceParts{
         bt.uart, *bt.lines, bt.pins, bt.analog, module.status,
