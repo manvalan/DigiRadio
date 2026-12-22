@@ -10,7 +10,7 @@
 namespace firmware {
 
 /// The writer reads and writes the secret through the same object.
-// uses-cert: stamp GOLD 5468-FCB4-B9E0-0378
+// uses-cert: stamp GOLD 4D8F-DF80-774C-B0B6
 BoardPasswordStores::BoardPasswordStores(boot_shell::IEspNvsApi& nvs)
     : recordBlobs(nvs, boot_shell::kBleMaintNamespace),
       records(recordBlobs),

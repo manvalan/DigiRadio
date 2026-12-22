@@ -391,7 +391,7 @@ struct SupervisionParts {
 
 /// Decisions of the boot: the health source, the application, the stop
 /// condition of the loops, the confirm task and the Wi-Fi sampling task.
-// uses-cert: stamp GOLD 92A0-AB52-3946-BD0F
+// uses-cert: stamp GOLD AB30-3C4C-98E3-4861
 struct Supervision {
     /// Builds the decisions over the parts they are given and over what the
     /// confirmation waits for.

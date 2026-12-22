@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9FC3-C51F-9F1B-8DB0
+// uses-cert: stamp-file GOLD 64FF-7FD3-966A-81E9
 /// @file
 /// Host tests of the start order: record the boot first, read the recovery
 /// button, apply the guard, connect, serve, and confirm only after the window.
@@ -261,7 +261,8 @@ TEST_F(NoCredentialsBootTest, MissingCredentialsArePublished)
     EXPECT_EQ(network_.presence.get(), boot::CredentialPresence::Missing);
 }
 
-/// The lack of a network never sends the board to safe, even with no BLE.
+/// With a way in, the lack of a network never sends the board to safe,
+/// whatever the BLE stack does.
 // uses-cert: stamp GOLD 650A-9151-4606-83B9
 TEST_F(NoCredentialsBootTest, NoCredentialsNeverLeaveForSafe)
 {
@@ -274,7 +275,7 @@ TEST_F(NoCredentialsBootTest, NoCredentialsNeverLeaveForSafe)
     EXPECT_EQ(log_.countOf("control.restart"), 0U);
 }
 
-/// Credentials of a network that is not there keep the board in this image.
+/// With a way in, a network that is not there keeps the board in this image.
 // uses-cert: stamp GOLD 25BE-AF59-D30E-35DA
 TEST_F(ApplicationTest, AnUnreachableNetworkNeverLeavesForSafe)
 {
@@ -348,4 +349,87 @@ TEST_F(GuardStabilityTest, TheCountIsClearedAtTheStableUptime)
     static_cast<void>(app.confirmTick(at(boot_test::kStableMs)));
     EXPECT_EQ(guarding_.history.abnormalCount().value(), 0U);
     EXPECT_EQ(log_.countOf("control.confirm"), 0U);
+}
+
+/// A board nobody could reach: off the network and holding no way in.
+// uses-cert: stamp GOLD 0A22-DDB8-685C-9FE5
+class NoAccessPathTest : public ApplicationTest {
+protected:
+    // uses-cert: stamp GOLD E7A9-967A-19E9-A746
+    NoAccessPathTest() { network_.waysIn.held = boot::WaysIn::None; }
+
+    /// Boots, then ticks just before the delay and at the delay.
+    // uses-cert: stamp GOLD 5947-EF44-FCCA-2CBD
+    void runPastTheDelay()
+    {
+        static_cast<void>(app_.startOrder());
+        static_cast<void>(app_.confirmTick(
+            at(boot::kNoAccessPathSafeDelay - core::Delay<core::ms>{1})));
+        restartsBeforeTheDelay_ = log_.countOf("control.restart");
+        static_cast<void>(app_.confirmTick(at(boot::kNoAccessPathSafeDelay)));
+    }
+
+    std::size_t restartsBeforeTheDelay_ = 0;
+    boot::Application app_{services()};
+};
+
+/// Without credentials and without a way in, the board leaves for safe at the
+/// delay, and only once.
+// uses-cert: stamp GOLD 602A-6F18-DDA7-A9D0
+TEST_F(NoAccessPathTest, NoWayInLeavesForSafeOnceAtTheDelay)
+{
+    network_.credentials.setMissing();
+
+    runPastTheDelay();
+    static_cast<void>(app_.confirmTick(at(boot_test::kOneHourMs)));
+
+    EXPECT_EQ(restartsBeforeTheDelay_, 0U);
+    EXPECT_EQ(log_.countOf("control.selectSlot.1"), 1U);
+    EXPECT_EQ(log_.countOf("control.restart"), 1U);
+}
+
+/// Stored credentials of a network that is not there do not save a board
+/// that nobody could give another network to.
+// uses-cert: stamp GOLD FCE4-6F76-B68D-9681
+TEST_F(NoAccessPathTest, AnUnreachableNetworkAndNoWayInLeaveForSafe)
+{
+    runPastTheDelay();
+
+    EXPECT_EQ(log_.countOf("control.restart"), 1U);
+}
+
+/// On the network the board can be reached: it stays.
+// uses-cert: stamp GOLD 8006-3C3A-FC94-B438
+TEST_F(NoAccessPathTest, ABoardOnTheNetworkStays)
+{
+    network_.wifi.joinNetwork();
+
+    runPastTheDelay();
+
+    EXPECT_EQ(log_.countOf("control.restart"), 0U);
+}
+
+/// With a way in the board stays, whatever the network does.
+// uses-cert: stamp GOLD 6B09-4766-3623-C7A5
+TEST_F(NoAccessPathTest, AWayInKeepsTheBoard)
+{
+    network_.waysIn.held = boot::WaysIn::Some;
+    network_.credentials.setMissing();
+
+    runPastTheDelay();
+    static_cast<void>(app_.confirmTick(at(boot_test::kOneHourMs)));
+
+    EXPECT_EQ(log_.countOf("control.restart"), 0U);
+}
+
+/// With the safe image running there is nowhere to go.
+// uses-cert: stamp GOLD 294A-3723-8C1E-E4F2
+TEST_F(NoAccessPathTest, NoSafeImageDoesNothing)
+{
+    recovery_.slots.setRunning(kSecondSlot);
+
+    runPastTheDelay();
+
+    EXPECT_EQ(log_.countOf("control.selectSlot.1"), 0U);
+    EXPECT_EQ(log_.countOf("control.restart"), 0U);
 }

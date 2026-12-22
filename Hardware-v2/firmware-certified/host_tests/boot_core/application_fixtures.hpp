@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D2C8-37A3-86DE-3C79
+// uses-cert: stamp-file GOLD D091-B008-A236-2148
 /// @file
 /// Fakes of one whole board and the fixture that wires the application over
 /// them, shared by the host tests of the start order.
@@ -70,13 +70,13 @@ public:
 };
 
 /// Fakes of the network start: the credentials, the station and the server.
-// uses-cert: stamp GOLD 00AC-E013-C1D8-293F
+// uses-cert: stamp GOLD 54C7-ECF3-5E71-4450
 class NetworkFakes {
 public:
     /// Binds the fakes to the shared log.
-    // uses-cert: stamp GOLD CE3F-46E4-7053-4860
+    // uses-cert: stamp GOLD ACBF-935A-0A5B-D03A
     explicit NetworkFakes(fakes::CallLog& log)
-        : stack(log), credentials(log), wifi(log), http(log)
+        : stack(log), credentials(log), wifi(log), http(log), waysIn(log)
     {
     }
 
@@ -94,10 +94,11 @@ public:
     fakes::FakeHttpListener http;
     boot::CredentialPresenceCell presence;
     boot::NetworkStackStatusCell stackStatus;
+    fakes::FakeWaysIn waysIn;
 };
 
 /// Every fake of one board, with the application built over them.
-// uses-cert: stamp GOLD 1DF9-296E-A9F9-3470
+// uses-cert: stamp GOLD C4CD-6A6D-EC34-19A0
 class ApplicationTest : public ::testing::Test {
 protected:
     /// Board whose recovery button reads the given level.
@@ -120,12 +121,12 @@ protected:
     }
 
     /// Services that wire the fakes of this board.
-    // uses-cert: stamp GOLD 0246-1F36-FFCF-6218
+    // uses-cert: stamp GOLD 5308-52FF-E420-3023
     boot::Services services()
     {
         return boot::Services{guarding_.guard, recovery_.services(),
                               network_.services(), health_, selfTest_,
-                              conditions_.conditions()};
+                              conditions_.conditions(), network_.waysIn};
     }
 
     fakes::CallLog log_;

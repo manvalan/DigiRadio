@@ -146,7 +146,8 @@ add_library(boot_core
   ../components/boot_core/src/safe_return_status.cpp
   ../components/boot_core/src/recovery_section.cpp
   ../components/boot_core/src/app_identity.cpp
-  ../components/boot_core/src/board_ap_secret.cpp)
+  ../components/boot_core/src/board_ap_secret.cpp
+  ../components/boot_core/src/no_access_path_policy.cpp)
 target_include_directories(boot_core PUBLIC ../components/boot_core/include)
 target_link_libraries(boot_core PUBLIC core)
 
@@ -157,6 +158,13 @@ add_test(NAME safe_image_scanner_tests COMMAND safe_image_scanner_tests)
 add_executable(boot_constants_tests boot_core/boot_constants_tests.cpp)
 target_link_libraries(boot_constants_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME boot_constants_tests COMMAND boot_constants_tests)
+
+add_executable(no_access_path_policy_tests
+  boot_core/no_access_path_policy_tests.cpp)
+target_link_libraries(no_access_path_policy_tests PRIVATE boot_core
+  GTest::gtest_main)
+add_test(NAME no_access_path_policy_tests
+  COMMAND no_access_path_policy_tests)
 
 add_executable(board_ap_secret_tests
   boot_core/board_ap_secret_tests.cpp)
@@ -519,7 +527,8 @@ add_library(ble_maint
   ../components/ble_maint/src/compact_status_endpoint.cpp
   ../components/ble_maint/src/record_health_section.cpp
   ../components/ble_maint/src/device_name.cpp
-  ../components/ble_maint/src/board_password_writer.cpp)
+  ../components/ble_maint/src/board_password_writer.cpp
+  ../components/ble_maint/src/stored_ways_in.cpp)
 target_include_directories(ble_maint PUBLIC ../components/ble_maint/include)
 target_link_libraries(ble_maint PUBLIC commands boot_core core)
 
@@ -566,6 +575,13 @@ target_include_directories(board_password_tests PRIVATE ble_maint)
 target_link_libraries(board_password_tests PRIVATE ble_maint
   GTest::gtest_main)
 add_test(NAME board_password_tests COMMAND board_password_tests)
+
+add_executable(stored_ways_in_tests
+  ble_maint/stored_ways_in_tests.cpp)
+target_include_directories(stored_ways_in_tests PRIVATE ble_maint)
+target_link_libraries(stored_ways_in_tests PRIVATE ble_maint
+  GTest::gtest_main)
+add_test(NAME stored_ways_in_tests COMMAND stored_ways_in_tests)
 
 add_executable(physical_presence_tests
   ble_maint/physical_presence_tests.cpp)

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 23DB-918A-095F-9504
+// uses-cert: stamp-file GOLD FE01-6365-C44C-CFCE
 /// @file
 /// Constants used only by the host tests of the boot core.
 #pragma once
@@ -129,5 +129,8 @@ constexpr std::uint32_t kManyBleFailures = 100;
 /// Shortest and longest passphrase of the access point of the board.
 constexpr std::size_t kExpectedApSecretMinBytes = 12;
 constexpr std::size_t kExpectedApSecretMaxBytes = 63;
+
+/// Delay the Architect set before a board with no way in leaves for safe.
+constexpr core::Delay<core::ms> kExpectedNoAccessDelay{120000};
 
 }  // namespace boot_test

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DD05-CD6C-5C75-31BB
+// uses-cert: stamp-file GOLD B99E-B99B-A9E0-0A73
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -105,6 +105,25 @@ boot::HealthSections healthSections(const Foundations& base,
         boot::HealthSections{});
 }
 
+/// Every collaborator of the boot path.
+// uses-cert: stamp GOLD BE82-B776-F628-AACD
+boot::Services bootServices(const SupervisionParts& parts,
+                            boot::IHealthSource& health,
+                            Confirmation& confirmation)
+{
+    return boot::Services{
+        parts.persistence.guard,
+        boot::RecoveryServices{parts.persistence.button, parts.link.delay,
+                               parts.persistence.table,
+                               parts.persistence.control,
+                               parts.maintenance.start.safeReturn},
+        networkServices(parts),
+        health,
+        parts.diagnostics.checks,
+        conditionsOf(confirmation),
+        parts.maintenance.stores.password.waysIn};
+}
+
 }  // namespace
 
 /// The state is built from the seams it reads and writes through.
@@ -176,20 +195,12 @@ Diagnostics::Diagnostics(StorageSeams& storage, Persistence& persistence,
 
 /// The health source is bound to the bridge of the web side, so that the
 /// health route answers from the same source the confirm policy reads.
-// uses-cert: stamp GOLD 57C0-2E36-D03F-44D5
+// uses-cert: stamp GOLD F446-D9C4-9274-BA15
 Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation)
     : image(parts.storage.ota),
       health(liveSources(parts),
              recordSources(parts, image)),
-      app(boot::Services{
-          parts.persistence.guard,
-          boot::RecoveryServices{parts.persistence.button, parts.link.delay,
-                                 parts.persistence.table,
-                                 parts.persistence.control,
-                                 parts.maintenance.start.safeReturn},
-          networkServices(parts),
-          health, parts.diagnostics.checks,
-          conditionsOf(confirmation)}),
+      app(bootServices(parts, health, confirmation)),
       run(),
       confirm(parts.link.tasks,
               boot_shell::ConfirmTaskParts{

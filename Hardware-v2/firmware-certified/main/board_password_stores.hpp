@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD BB67-0C14-1207-11C2
+// uses-cert: stamp-file GOLD 70BE-75B8-FBBA-5559
 /// @file
 /// The stores of the password of the board, built in their order.
 #pragma once
 
 #include "ble_maint/board_password_writer.hpp"
+#include "ble_maint/stored_ways_in.hpp"
 #include "ble_shell/nvs_password_store.hpp"
 #include "boot_shell/esp_nvs_api.hpp"
 #include "boot_shell/nvs_blob_store.hpp"
@@ -12,8 +13,8 @@
 namespace firmware {
 
 /// The password of the board: the record of the maintenance link, the access
-/// point secret and the writer of both.
-// uses-cert: stamp GOLD 9737-D1DC-9C90-68E2
+/// point secret, the writer of both and what they give as ways in.
+// uses-cert: stamp GOLD 75B5-1A5A-3E00-EDD1
 struct BoardPasswordStores {
     /// Builds the stores over the NVS seam, which must outlive them.
     explicit BoardPasswordStores(boot_shell::IEspNvsApi& nvs);
@@ -28,6 +29,8 @@ struct BoardPasswordStores {
     boot_shell::NvsBoardApSecret apSecret;
     /// Writes the record and the secret, both or neither.
     ble_maint::BoardPasswordWriter writer;
+    /// Whether the two records give any way into the board.
+    ble_maint::StoredWaysIn waysIn{records, apSecret};
 };
 
 }  // namespace firmware
