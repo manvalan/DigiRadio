@@ -2,6 +2,7 @@
 # They speak to it only through dsp_core's mailbox and snapshot.
 idf_component_register(SRCS
     "src/audio_control_adapter.cpp"
+    "src/bridge_health_section.cpp"
     "src/command_call.cpp"
     "src/factory_sound.cpp"
     "src/mute_adapter.cpp"
