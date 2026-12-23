@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7ADB-96BF-3224-F41A
+// uses-cert: stamp-file GOLD D1E1-C829-7F53-A05B
 /// @file
 /// Words of the readings the start steps record. Values only.
 #pragma once
@@ -25,9 +25,5 @@ inline constexpr std::array<std::string_view, kPlatformErrorCount>
                      "bad_argument",   "not_powered",  "driver",
                      "ota_in_progress", "wrong_device", "write_protected",
                      "denied"};
-
-/// Body of a route whose part of the firmware this image does not compose
-/// yet: the route exists, the answer says so.
-inline constexpr char kNotComposedBody[] = R"({"error":"not_composed"})";
 
 }  // namespace composition
