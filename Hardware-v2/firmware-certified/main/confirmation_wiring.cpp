@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D252-AC59-BFBB-2794
+// uses-cert: stamp-file GOLD 9211-1F51-4D92-01BD
 /// @file
 /// Construction of the confirmation of the running image.
 #include "wiring.hpp"
@@ -22,13 +22,19 @@ SiteReading::SiteReading(const core::IMonotonicClock& clock,
 
 /// The consent is in RAM and starts Withheld at every boot; the route and
 /// the release site give it, the health member reads it.
-// uses-cert: stamp GOLD D5CB-2EB6-24ED-6A80
+// uses-cert: stamp GOLD C087-CFDB-D2EE-3350
 Confirmation::Confirmation(StorageSeams& storage,
                            const core::IMonotonicClock& clock,
-                           const platform::AnalogGate& analogGate)
+                           platform::AnalogGate& analogGate)
     : analog(analogGate, clock),
       gate{.image = boot_shell::IdfBootStateQuery{storage.ota},
-           .site = SiteReading{clock, gate.digest}},
+           .site = SiteReading{clock, gate.digest},
+           .fallback =
+               {.quiet = composition::LateRestartQuiet{analogGate},
+                .note = boot_shell::NvsRejectRestartNote{storage.nvs,
+                                                         storage.app},
+                .restart = boot::RejectRestart{boot::RejectRestartParts{
+                    gate.image, gate.fallback.quiet, gate.fallback.note}}}},
       siteHook(boot::SiteConsentParts{gate.site.job, consent,
                                       gate.progress, gate.digest}),
       section(boot::ConfirmReadings{gate.window, consent, gate.stability,

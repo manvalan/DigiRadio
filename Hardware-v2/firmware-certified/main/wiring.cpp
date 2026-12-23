@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C9B8-A880-4893-E1DB
+// uses-cert: stamp-file GOLD AE39-B37F-01F8-929D
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -91,7 +91,7 @@ boot_shell::PeriodicPlan blePlan()
 }
 
 /// What the confirm cycle reads of the confirmation of the image.
-// uses-cert: stamp GOLD 28B4-86F8-C3E4-C3AA
+// uses-cert: stamp GOLD A47D-063C-2BE1-EEFC
 boot::ConfirmConditions conditionsOf(Confirmation& confirmation)
 {
     return boot::ConfirmConditions{confirmation.analog,
@@ -99,7 +99,8 @@ boot::ConfirmConditions conditionsOf(Confirmation& confirmation)
                                    confirmation.consent,
                                    confirmation.gate.progress,
                                    confirmation.gate.stability,
-                                   confirmation.siteHook};
+                                   confirmation.siteHook,
+                                   confirmation.gate.fallback.restart};
 }
 
 /// Members the components add to the health card. The list cannot be
@@ -447,11 +448,15 @@ void runPlatformSteps(Board& board)
 /// continue.
 /// U3 is looked at before the services task, which watches it.
 /// The alert line is made an input first: R11 pulls it up.
-// uses-cert: stamp GOLD 2D39-2B08-7B93-AFA4
+/// The restart after a failed rejection gets the mute, before the confirm
+/// task starts.
+// uses-cert: stamp GOLD 8170-7442-FA64-0C82
 void startServices(Board& board)
 {
     static_cast<void>(board.base.platform.charge.alertPin.releaseToHighZ());
     Services& services = board.services;
+    board.base.confirmation.gate.fallback.quiet.attach(
+        services.audio.dsp.exchange.sources.mute);
     services.power.side.start(composition::StartFacts{
         .charge = power::ChargeSafety::fromBoot(
             board.diagnostics.platformSteps.startup()),
