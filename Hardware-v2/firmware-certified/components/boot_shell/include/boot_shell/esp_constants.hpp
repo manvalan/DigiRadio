@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 04BE-D708-2E9E-0BE8
+// uses-cert: stamp-file GOLD 25B8-698C-CDF3-A6FA
 /// @file
 /// Values of the ESP-IDF interface the boot shell depends on: result codes,
 /// partition subtypes and the reset-cause table size.
@@ -55,6 +55,22 @@ constexpr std::int32_t kEspOtaImgPendingVerify = 1;
 
 /// Image state code of an image that has been confirmed (ESP_OTA_IMG_VALID).
 constexpr std::int32_t kEspOtaImgValid = 2;
+
+/// Image state code of an image not booted yet (ESP_OTA_IMG_NEW).
+constexpr std::int32_t kEspOtaImgNew = 0;
+
+/// Image state code of an image that failed its trial
+/// (ESP_OTA_IMG_INVALID).
+constexpr std::int32_t kEspOtaImgInvalid = 3;
+
+/// Image state code of an image whose trial was never completed
+/// (ESP_OTA_IMG_ABORTED).
+constexpr std::int32_t kEspOtaImgAborted = 4;
+
+/// Image state code of an image with no trial state (ESP_OTA_IMG_UNDEFINED,
+/// all bits set in the OTA data).
+constexpr std::int32_t kEspOtaImgUndefined =
+    static_cast<std::int32_t>(0xFFFFFFFFU);
 
 /// Result code of a generic failure (ESP_FAIL).
 constexpr std::int32_t kEspFail = -1;

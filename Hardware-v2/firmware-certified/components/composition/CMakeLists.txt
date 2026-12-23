@@ -6,6 +6,7 @@ idf_component_register(SRCS "src/app_identity_cache.cpp" "src/bt_check.cpp" "src
     "src/safe_network_status_adapter.cpp"
     "src/site_read_job.cpp" "src/site_read_periodic.cpp"
     "src/site_read_schedule.cpp"
+    "src/original_image_job.cpp" "src/original_image_periodic.cpp"
     "src/radio_ports.cpp"
     "src/no_stored_profile.cpp"
     "src/not_composed_endpoint.cpp" "src/peripheral_diagnostics.cpp"
