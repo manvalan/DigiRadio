@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1DB3-D585-C9CE-0ECF
+// uses-cert: stamp-file GOLD 3F5F-7F1C-E32B-87C2
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -45,6 +45,7 @@
 #include "boot/roaming_service.hpp"
 #include "board_parts.hpp"
 #include "bt_speaker_side.hpp"
+#include "start_status.hpp"
 #include "composition/bt_check.hpp"
 #include "boot/stability_record.hpp"
 #include "boot_shell/board_health_source.hpp"
@@ -246,30 +247,6 @@ struct MaintenanceCrypto {
     ble_maint::PasswordRecordFactory factory;
     /// Compares the current password with the stored one.
     ble_maint::HashPasswordCheck check;
-};
-
-/// The state of the copy of the network and its member of the card.
-// uses-cert: stamp GOLD 9B7B-4B15-9EC5-1A48
-struct SafeCopyReport {
-    /// Written by the Wi-Fi task.
-    boot::MirrorStatusCell cell;
-    /// Reads the cell.
-    boot::SafeCopySection section{cell};
-};
-
-/// What the start and the Wi-Fi task publish for the health card.
-// uses-cert: stamp GOLD 0FCA-60D3-F40E-B219
-struct StartStatus {
-    /// Whether the start found Wi-Fi credentials.
-    boot::CredentialPresenceCell wifiPresence;
-    /// Whether the network stack started.
-    boot::NetworkStackStatusCell stackStatus;
-    /// Whether a return to the safe image failed.
-    boot::SafeReturnStatusCell safeReturn;
-    /// State of the setup access point, also read by the pages.
-    setup_ap::ApStateCell apState;
-    /// Whether the safe image holds the network in use.
-    SafeCopyReport safeCopy;
 };
 
 // uses-cert: stamp GOLD 6B8E-9B68-D2AB-9CE1

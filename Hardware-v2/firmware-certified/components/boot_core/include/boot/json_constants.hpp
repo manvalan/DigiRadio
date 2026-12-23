@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5919-57B4-233B-4A86
+// uses-cert: stamp-file GOLD 53B5-0A63-0B3C-E28E
 /// @file
 /// Syntax tokens, member names and value names of the JSON the device sends.
 #pragma once
@@ -337,6 +337,18 @@ constexpr char kJsonConfirmStableWriteField[] = "confirm_stable_write";
 
 /// Member with the answer of the release site about the running image.
 constexpr char kJsonConfirmSiteField[] = "confirm_site";
+
+/// Member with what is wrong with the confirmation of the running image.
+constexpr char kJsonConfirmFaultField[] = "confirm_fault";
+
+/// Nothing is wrong.
+constexpr char kJsonConfirmFaultNone[] = "none";
+
+/// A Required check was not registered, or its registration was refused.
+constexpr char kJsonConfirmFaultMissing[] = "missing_required";
+
+/// The rejection failed: nothing more is tried until the next boot.
+constexpr char kJsonConfirmFaultReject[] = "reject_failed";
 
 /// The site has not been asked in this boot.
 constexpr char kJsonSiteNotAsked[] = "not_asked";

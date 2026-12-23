@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9B61-C8DB-B8CF-38A4
+// uses-cert: stamp-file GOLD 9989-5C1A-CE5E-17CF
 /// @file
 /// How far the confirmation of the running image has gone, shared by the
 /// confirm cycle and the consent route.
@@ -7,6 +7,7 @@
 #include <atomic>
 #include <cstdint>
 #include <mutex>
+#include <string_view>
 #include <vector>
 
 #include "boot/boot_state_query.hpp"
@@ -20,12 +21,18 @@ enum class ConfirmReadiness : std::uint8_t { NotReady, Ready };
 /// What the consent route may do at this moment.
 enum class ConfirmStage : std::uint8_t { NotReady, Ready, Confirmed };
 
+/// What is wrong with the confirmation, as the health card tells it.
+/// MissingRequired: a Required check was not registered, or its registration
+/// was refused. RejectFailed: the rejection of the image was tried and failed,
+/// so the cycle neither confirms nor rejects any more in this boot.
+enum class ConfirmFault : std::uint8_t { None, MissingRequired, RejectFailed };
+
 /// The cycle publishes the readiness it judged and the checks it read; the
 /// consent route and the site hook read the stage, the version route the
 /// pending checks. Whoever changes the consent or confirms holds the
 /// progress, so that the consent cannot change between the reading of it and
 /// the confirmation of the image.
-// uses-cert: stamp GOLD E6AD-3CE3-1440-B22C
+// uses-cert: stamp GOLD 1276-705A-C6F4-7ECD
 class ConfirmProgress {
 public:
     /// Reads the image state through the query, which must outlive it.
@@ -38,7 +45,16 @@ public:
     void publish(ConfirmReadiness readiness) noexcept;
 
     /// Takes the checks read now; a check never published has not passed.
+    /// A Failed Peripherals check means a Required check is missing: a
+    /// broken peripheral is told as NotRun.
     void publishChecks(const SelfTestReport& report) noexcept;
+
+    /// Takes the failure of the rejection; it holds for the whole boot.
+    void publishRejectFailure() noexcept;
+
+    /// None until a fault is published; a failed rejection wins over a
+    /// missing check.
+    [[nodiscard]] ConfirmFault fault() const noexcept;
 
     /// Checks that had not passed when last published, in CheckId order.
     [[nodiscard]] std::vector<CheckId> pendingChecks() const;
@@ -52,6 +68,11 @@ private:
     std::atomic<ConfirmReadiness> readiness_ = ConfirmReadiness::NotReady;
     /// One bit for each CheckId that had passed.
     std::atomic<std::uint32_t> passed_ = 0;
+    std::atomic<bool> rejectFailed_ = false;
+    std::atomic<bool> requiredMissing_ = false;
 };
+
+/// Name of the fault in JSON.
+[[nodiscard]] std::string_view confirmFaultName(ConfirmFault fault) noexcept;
 
 }  // namespace boot

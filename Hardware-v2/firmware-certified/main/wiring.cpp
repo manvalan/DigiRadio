@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A585-80F8-6675-E309
+// uses-cert: stamp-file GOLD 63E0-B141-AF8E-0EAC
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -91,7 +91,7 @@ boot_shell::PeriodicPlan blePlan()
 }
 
 /// What the confirm cycle reads of the confirmation of the image.
-// uses-cert: stamp GOLD 28B4-86F8-C3E4-C3AA
+// uses-cert: stamp GOLD A47D-063C-2BE1-EEFC
 boot::ConfirmConditions conditionsOf(Confirmation& confirmation)
 {
     return boot::ConfirmConditions{confirmation.analog,
@@ -99,7 +99,8 @@ boot::ConfirmConditions conditionsOf(Confirmation& confirmation)
                                    confirmation.consent,
                                    confirmation.gate.progress,
                                    confirmation.gate.stability,
-                                   confirmation.siteHook};
+                                   confirmation.siteHook,
+                                   confirmation.gate.fallback.restart};
 }
 
 /// Members the components add to the health card. The list cannot be
@@ -121,7 +122,7 @@ boot::HealthSections healthSections(const Foundations& base,
 }
 
 /// Every collaborator of the boot path.
-// uses-cert: stamp GOLD 6F44-3793-1398-EEF3
+// uses-cert: stamp GOLD D71F-82FC-2471-8EA1
 boot::Services bootServices(const SupervisionParts& parts,
                             boot::IHealthSource& health,
                             Confirmation& confirmation)
@@ -131,7 +132,10 @@ boot::Services bootServices(const SupervisionParts& parts,
         boot::RecoveryServices{parts.persistence.button, parts.link.delay,
                                parts.persistence.table,
                                parts.persistence.control,
-                               parts.maintenance.start.safeReturn},
+                               parts.maintenance.start.safeReturn,
+                               {parts.persistence.history,
+                                parts.persistence.history,
+                                parts.maintenance.start.brownouts}},
         networkServices(parts),
         health,
         parts.diagnostics.peripherals,
@@ -182,10 +186,11 @@ Roaming::Roaming(RadioSeams& radio, boot_shell::WifiStation& station,
 
 /// The identity is read from the app descriptor in flash, so the route
 /// never reads it on a request.
-// uses-cert: stamp GOLD 0AB8-BDB2-BAA0-669D
+// uses-cert: stamp GOLD 297B-8C69-6E1E-34FC
 HealthMembers::HealthMembers(const Foundations& base)
     : identity(composition::readRunningImage()),
-      recovery(base.maintenance.start.safeReturn),
+      recovery(base.maintenance.start.safeReturn,
+               base.maintenance.start.brownouts),
       apSection(base.maintenance.start.apState)
 {
 }
@@ -450,11 +455,15 @@ void runPlatformSteps(Board& board)
 /// continue.
 /// U3 is looked at before the services task, which watches it.
 /// The alert line is made an input first: R11 pulls it up.
-// uses-cert: stamp GOLD 2D39-2B08-7B93-AFA4
+/// The restart after a failed rejection gets the mute, before the confirm
+/// task starts.
+// uses-cert: stamp GOLD 8170-7442-FA64-0C82
 void startServices(Board& board)
 {
     static_cast<void>(board.base.platform.charge.alertPin.releaseToHighZ());
     Services& services = board.services;
+    board.base.confirmation.gate.fallback.quiet.attach(
+        services.audio.dsp.exchange.sources.mute);
     services.power.side.start(composition::StartFacts{
         .charge = power::ChargeSafety::fromBoot(
             board.diagnostics.platformSteps.startup()),

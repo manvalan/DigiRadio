@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 97AE-6598-BADE-E817
+// uses-cert: stamp-file GOLD 1C35-64C8-2302-176E
 /// @file
 /// Volume that moves in small steps on the ADAU1452.
 #pragma once
@@ -16,7 +16,7 @@ namespace dsp {
 
 /// Owner of the master volume and of the loudness level. No channel ever
 /// changes by more than kVolumeStepDb in one write.
-// uses-cert: stamp GOLD A2A4-C3F0-A700-9F9F
+// uses-cert: stamp GOLD 647C-CE3A-904F-5D6A
 class VolumeRamp {
 public:
     /// Uses the writer and delay, which must outlive this object.
@@ -25,15 +25,17 @@ public:
         : writer_(writer), delay_(delay) {}
 
     /// Steps to the target from the levels the chip holds, loading both
-    /// channels and the loudness level. It starts at the lower channel and
-    /// first brings the other one there. NaN and targets above kMaxVolumeDb
-    /// are a bad argument; targets below kMinVolumeDb end in silence.
+    /// channels and, with the loudness On, the loudness level too. It starts
+    /// at the lower channel and first brings the other one there. NaN and
+    /// targets above kMaxVolumeDb are a bad argument; targets below
+    /// kMinVolumeDb end in silence.
     std::expected<void, DspError> rampTo(
         const ChannelLevels& from, double targetDb);
 
-    /// Off holds the loudness level at 0 dB from now on; On makes it follow
-    /// the volume, starting at the lower of the levels held. The mode is
-    /// kept even if the write fails.
+    /// Off writes the word the program ships to the loudness level, and the
+    /// ramps leave it alone from now on; On makes it follow the volume,
+    /// starting at the lower of the levels held. The mode is kept even if
+    /// the write fails.
     std::expected<void, DspError> setLoudness(
         LoudnessMode mode, const ChannelLevels& held);
 
