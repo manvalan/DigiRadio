@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 775F-C1E1-4AA6-66E0
+// uses-cert: stamp-file GOLD 619D-A40B-1C4F-3ECA
 /// @file
 /// Tests of the types of a sound profile.
 #include <gtest/gtest.h>
@@ -135,7 +135,7 @@ TEST(SoundProfileValue, ABandWithoutGainIsTheFactoryStage)
     EXPECT_EQ(changed, core::SoundProfile::factory());
 }
 
-// uses-cert: stamp GOLD CAB0-2B4C-0258-035C
+// uses-cert: stamp GOLD 3B72-A406-8BCE-EC8D
 TEST(SoundProfileValue, EachWitherChangesOnlyItsField)
 {
     const auto factory = core::SoundProfile::factory();
@@ -146,13 +146,13 @@ TEST(SoundProfileValue, EachWitherChangesOnlyItsField)
                                           cutBand());
     const auto all = banded.value()
                          .withLevel(trim)
-                         .withLoudness(core::LoudnessMode::Off)
+                         .withLoudness(core::LoudnessMode::On)
                          .withBass(off);
 
     EXPECT_EQ(all.stage(stageNumber(kFreeStageNumber)),
               core::EqStage{cutBand()});
     EXPECT_EQ(all.level(), trim);
-    EXPECT_EQ(all.loudness(), core::LoudnessMode::Off);
+    EXPECT_EQ(all.loudness(), core::LoudnessMode::On);
     EXPECT_EQ(all.bass(), off);
     EXPECT_NE(all, factory);
 }

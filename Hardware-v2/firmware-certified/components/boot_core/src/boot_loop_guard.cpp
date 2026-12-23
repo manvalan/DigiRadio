@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0113-B1D0-7984-D857
+// uses-cert: stamp-file GOLD EEBE-F3B8-C444-804D
 /// @file
 /// Decision of the boot loop guard on each boot and clearing on stability.
 
@@ -8,14 +8,16 @@ namespace boot {
 
 namespace {
 
-/// Power-on, software, RESET-button and deep-sleep resets are normal. Any
-/// other cause, including one the history does not name, is treated as a
+/// Power-on, software, RESET-button and deep-sleep resets are normal. A
+/// brownout is a power event, not a fault of the image, and is normal too.
+/// Any other cause, including one the history does not name, is treated as a
 /// fault, so that a boot loop caused by it still reaches the safe image.
-// uses-cert: stamp GOLD E396-403F-5A68-5396
+// uses-cert: stamp GOLD 0F7B-AFC3-5B5D-6D95
 bool isAbnormal(ResetKind kind) noexcept
 {
     return kind != ResetKind::PowerOn && kind != ResetKind::Software &&
-           kind != ResetKind::External && kind != ResetKind::DeepSleep;
+           kind != ResetKind::External && kind != ResetKind::DeepSleep &&
+           kind != ResetKind::Brownout;
 }
 
 }  // namespace

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F56B-8DB1-A1EB-3464
+// uses-cert: stamp-file GOLD 05C6-4A71-A6E3-2B25
 /// @file
 /// Groups of fakes and real boot-shell classes that the host tests of the
 /// board wire together. Each group keeps its members in dependency order.
@@ -6,6 +6,7 @@
 
 #include <cstdint>
 
+#include "../boot_core/brownout_fakes.hpp"
 #include "../boot_core/fakes.hpp"
 #include "../boot_core/fakes_io.hpp"
 #include "boot/application.hpp"
@@ -60,7 +61,7 @@ public:
 };
 
 /// Reset history and guard, with the call log every fake writes to.
-// uses-cert: stamp GOLD 03A8-6984-B76E-3559
+// uses-cert: stamp GOLD 5BD4-1ADC-06C6-4B23
 class RecordRig {
 public:
     /// Builds the guard over the history, which writes to the shared log.
@@ -72,6 +73,10 @@ public:
     fakes::FakeResetHistory history;
     /// Real guard over the fake history.
     boot::BootLoopGuard guard;
+    /// Fake persistent brownout counter.
+    fakes::FakeBrownoutLog brownoutLog;
+    /// Count of this boot.
+    boot::BrownoutTally brownouts;
 };
 
 /// Board runtime: the storage, the link, the clock and the heartbeats.
@@ -128,7 +133,7 @@ struct NetworkRig {
 
 /// Application over the rigs: the services of the boot path, with fake
 /// button, delay, credentials, station and listener on the shared log.
-// uses-cert: stamp GOLD 1817-E19B-5D21-AC70
+// uses-cert: stamp GOLD 286B-0B46-C50B-26B9
 class AppRig {
 public:
     /// Builds the application over the wiring it is given.
