@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C05A-1CD2-6C59-AA75
+// uses-cert: stamp-file GOLD EBCB-A053-1766-A349
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -39,6 +39,7 @@
 #include "radio_shell/nvs_antenna_store.hpp"
 #include "radio_shell/nvs_xtal_store.hpp"
 #include "radio_shell/radio_stack.hpp"
+#include "setup_ap/setup_ap_section.hpp"
 #include "composition/board_diag_source.hpp"
 #include "composition/not_composed_endpoint.hpp"
 #include "composition/peripheral_diagnostics.hpp"
@@ -55,8 +56,10 @@
 #include "diag_board/charger_check.hpp"
 #include "diag_board/charger_observers.hpp"
 #include "diag_board/gauge_check.hpp"
+#include "diag_radio/radio_checks.hpp"
 #include "audio_wiring.hpp"
 #include "bt_speaker_side.hpp"
+#include "u3_wiring.hpp"
 #include "station_routes.hpp"
 #include "system_routes.hpp"
 #include "platform_side.hpp"
@@ -70,11 +73,12 @@ struct Link;
 struct StorageSeams;
 
 /// Members of the health route that the web side owns: the identity the
-/// app reads, the recovery section and the password record section.
-// uses-cert: stamp GOLD D837-71D6-D41B-05CC
+/// app reads, the recovery, password record, radio, access point and
+/// services sections.
+// uses-cert: stamp GOLD 80D0-2657-831C-55CF
 struct HealthMembers {
-    /// Reads the running image and binds the recovery section to the
-    /// safe-return state of the start.
+    /// Reads the running image and binds the recovery and access point
+    /// sections to what the start publishes.
     explicit HealthMembers(const Foundations& base);
 
     /// Identity the app reads in the card: image now, EEPROM identifier
@@ -88,6 +92,8 @@ struct HealthMembers {
     radio_health::RadioHealthBridge radio;
     /// "radio" section of the health route, over the bridge.
     radio_health::RadioHealthSection radioSection{radio};
+    /// "setup_ap" section: state and fault of the access point.
+    setup_ap::SetupApSection apSection;
     /// "services" section of the health route, bound once the start loaded
     /// the services.
     ServicesHealthBridge services;
@@ -218,7 +224,7 @@ struct RadioSeamParts {
 /// The radio: its seams, the answers the board gives it, the tuner and scan
 /// ports the routes are built over, and the stack, built by the start once
 /// the NVS and the EEPROM bus are ready.
-// uses-cert: stamp GOLD 185E-90F5-8D7D-CC06
+// uses-cert: stamp GOLD CB76-EE01-8EE3-50DB
 struct RadioSide {
     /// Builds the seams and the ports; the stack is not built.
     RadioSide(const ServicesParts& parts, const boot::IAnalogView& analog);
@@ -233,6 +239,9 @@ struct RadioSide {
     composition::LateTunerControl tuner;
     /// The scan port of the routes; Unavailable until the stack exists.
     composition::LateRadioScan scan;
+    /// The checks of the radio and of its images; not built until the start
+    /// binds the health of the stack.
+    diag::RadioChecks diagnosis;
     /// The radio, from the start on.
     std::optional<radio_shell::RadioStack> stack;
 };
@@ -428,11 +437,11 @@ struct MdnsSide {
     boot::ThrottledPeriodic paced;
 };
 
-/// The services task, the power side and the announcement it ticks, and the
+/// The services task, the power side and the loop it ticks, and the
 /// application API.
-// uses-cert: stamp GOLD 6CB0-0CE7-6226-D9C0
+// uses-cert: stamp GOLD 5D22-1BD9-4691-3C5A
 struct Services {
-    /// Builds the power side, the announcement, the task, the radio side
+    /// Builds the power side, the loop, the task, the radio side
     /// and the API over the views of the start; starts nothing.
     Services(const ServicesParts& parts, const ServicesViews& views);
 
@@ -443,9 +452,9 @@ struct Services {
     /// SPI2, the DSP and the services of the radio; before the loop, whose
     /// work ends in them.
     AudioSide audio;
-    /// The power side, then the announcement and the services, at every
-    /// period.
-    boot::PeriodicPair work;
+    /// U3 and the steps of the loop, whose list points at the members
+    /// above.
+    ServicesLoop loop;
     /// The services loop, its own supervised task.
     boot_shell::PeriodicTask task;
     /// The radio and its tuner port.

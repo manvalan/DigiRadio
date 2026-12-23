@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8D03-B4BA-8E49-59FE
+// uses-cert: stamp-file GOLD A40B-510E-2EEC-1E76
 /// @file
 /// The list of networks, given to the scan route.
 #pragma once
@@ -12,15 +12,15 @@
 namespace setup_ap {
 
 /// Scans and ranks; refuses while a firmware update is being received.
-// uses-cert: stamp GOLD B304-B6E0-C9BD-8317
+// uses-cert: stamp GOLD 96BD-77D4-8DD4-B18A
 class WifiScanAdapter : public api::IWifiScan {
 public:
     /// The driver and the state of the update must outlive the adapter.
     WifiScanAdapter(IScanDriver& driver,
                     const boot::IOtaState& update) noexcept;
 
-    /// The ranked networks. The driver bounds its own duration, well
-    /// inside the deadline of the route.
+    /// The ranked networks, within the deadline of the route and never
+    /// past kScanTimeLimit.
     [[nodiscard]] std::expected<api::WifiScanReport, api::PortFailure> scan(
         core::Delay<core::ms> deadline) override;
 

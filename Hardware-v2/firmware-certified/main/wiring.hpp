@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0302-477D-8247-DD54
+// uses-cert: stamp-file GOLD D007-5E97-B45D-C3C8
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -82,6 +82,8 @@
 #include "boot_shell/safe_wifi_credentials.hpp"
 #include "boot_shell/wifi_station.hpp"
 #include "platform_side.hpp"
+#include "setup_ap/ap_state_cell.hpp"
+#include "setup_ap_wiring.hpp"
 #include "core/monotonic_clock.hpp"
 #include "confirmation_wiring.hpp"
 
@@ -242,8 +244,8 @@ struct MaintenanceCrypto {
     ble_maint::HashPasswordCheck check;
 };
 
-/// What the start publishes for the health card.
-// uses-cert: stamp GOLD 99C5-FB36-3B64-C401
+/// What the start and the Wi-Fi task publish for the health card.
+// uses-cert: stamp GOLD DCF5-17FE-A7A3-1677
 struct StartStatus {
     /// Whether the start found Wi-Fi credentials.
     boot::CredentialPresenceCell wifiPresence;
@@ -251,6 +253,8 @@ struct StartStatus {
     boot::NetworkStackStatusCell stackStatus;
     /// Whether a return to the safe image failed.
     boot::SafeReturnStatusCell safeReturn;
+    /// State of the setup access point, also read by the pages.
+    setup_ap::ApStateCell apState;
 };
 
 // uses-cert: stamp GOLD 6B8E-9B68-D2AB-9CE1
@@ -378,7 +382,7 @@ struct SupervisionParts {
 
 /// Decisions of the boot: the health source, the application, the stop
 /// condition of the loops, the confirm task and the Wi-Fi sampling task.
-// uses-cert: stamp GOLD AB30-3C4C-98E3-4861
+// uses-cert: stamp GOLD 3BC3-8E3D-35EE-549F
 struct Supervision {
     /// Builds the decisions over the parts they are given and over what the
     /// confirmation waits for.
@@ -394,8 +398,8 @@ struct Supervision {
     boot_shell::PermanentRun run;
     /// Confirm loop, started as a task of the system.
     boot_shell::ConfirmTask confirm;
-    /// The join with saved credentials, then the station and the roaming.
-    boot::PeriodicPair wifiWork;
+    /// Join, station, roaming and setup access point.
+    WifiWork wifiWork;
     /// Wi-Fi sampling loop, its own supervised task: it joins again a lost
     /// link, whatever the confirm task is doing.
     boot_shell::PeriodicTask wifiTask;
@@ -475,7 +479,7 @@ struct BleSide {
 
 /// The whole board, built in dependency order. It lives in the frame of the
 /// entry point, which parks instead of returning.
-// uses-cert: stamp GOLD BA45-CDBB-AF54-474A
+// uses-cert: stamp GOLD B6AA-D4A0-CCFD-DB9B
 struct Board {
     /// Builds every group over the seams it holds.
     Board();
