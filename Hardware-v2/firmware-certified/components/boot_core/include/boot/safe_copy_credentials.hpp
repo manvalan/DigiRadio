@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 02C7-3B99-7732-2E78
+// uses-cert: stamp-file GOLD D2A8-0DDA-0861-59B2
 /// @file
 /// Credentials the safe image can read whole, the only ones that are copied.
 #pragma once
@@ -14,10 +14,11 @@ namespace boot {
 /// A network within the limits of the safe image: a name of one to
 /// kSafeImageSsidMaxBytes bytes, and no password or one of the WPA2 lengths
 /// up to kSafeImagePassMaxBytes, neither with a NUL byte.
-// uses-cert: stamp GOLD 5FD1-36C3-0B02-4F18
+// uses-cert: stamp GOLD CBF6-AC45-BA67-C41C
 class SafeCopyCredentials {
 public:
-    /// The network, or TooLong when the safe image could not take it. Pure.
+    /// The network, or why the safe image could not take it: SsidTooLong,
+    /// else KeyIsHex64, else Unfit. Pure.
     [[nodiscard]] static std::expected<SafeCopyCredentials, MirrorOutcome>
     make(std::string_view ssid, std::string_view password);
 

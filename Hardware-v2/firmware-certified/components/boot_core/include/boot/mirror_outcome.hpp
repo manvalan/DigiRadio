@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5E32-04AC-0AF8-D2E1
+// uses-cert: stamp-file GOLD D438-3F89-BD85-25B5
 /// @file
 /// What became of the copy of the network into the safe Wi-Fi namespace.
 #pragma once
@@ -12,7 +12,9 @@ enum class MirrorOutcome : std::uint8_t {
     NotSettled,     ///< no link held long enough yet
     Copied,         ///< written and read back
     SameAlready,    ///< the safe namespace held it already
-    TooLong,        ///< the safe image could not read it whole
+    SsidTooLong,    ///< the name is longer than the safe image reads
+    KeyIsHex64,     ///< the key is 64 digits, which it would cut
+    Unfit,          ///< it could not read it whole for another reason
     OtaInProgress,  ///< an update is being received, nothing is written
     StoreFailed     ///< a write or the read back failed
 };
