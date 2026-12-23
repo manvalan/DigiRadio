@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6CD1-2EE2-8F2F-9A8A
+// uses-cert: stamp-file GOLD EFF2-0867-64A2-A1F3
 /// @file
 /// Composition of the application API: its routes, the stand-ins of the
 /// parts not composed yet and the worker of the long routes.
@@ -53,15 +53,16 @@ net_shell::BluetoothApiEndpoints bluetoothRoutesOf(BtApiRoutes& bt)
                      .autoReconnect = bt.commands.autoReconnect}};
 }
 
-/// The audio profile over the DSP and the Bluetooth output; the other sound
-/// routes are not composed in this image.
-// uses-cert: stamp GOLD 6EFE-3462-6C46-41AB
+/// The audio profile and the two effect levels over the DSP, and the
+/// Bluetooth output; the other sound routes are not composed in this image.
+// uses-cert: stamp GOLD 6C57-3449-86A7-6AD0
 net_shell::AudioApiEndpoints audioRoutesOf(ApiSide& api)
 {
     boot::IEndpoint& none = api.notComposed.plain;
     return net_shell::AudioApiEndpoints{
         .profile = api.play.profile,
-        .enhancement = {none, none, none, none},
+        .enhancement = {api.play.enhance.stereo, api.play.enhance.bass,
+                        none, none},
         .dsp = dspRoutesOf(none),
         .presets = {none, none, none, none, none},
         .espI2s = {none, none, none},

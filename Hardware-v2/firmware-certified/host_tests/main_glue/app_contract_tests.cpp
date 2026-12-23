@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BB18-E315-2E69-6990
+// uses-cert: stamp-file GOLD 6955-BB90-4ECC-412F
 /// @file
 /// What igiRadio does to change the volume, on the composition of main/.
 /// Also run under ThreadSanitizer.
@@ -7,9 +7,6 @@
 
 #include <string>
 
-#include "api/json_keys.hpp"
-#include "api/status_answers.hpp"
-#include "composition/not_composed_endpoint.hpp"
 #include "main_glue/app_contract_rig.hpp"
 
 namespace {
@@ -118,20 +115,100 @@ TEST(AppContract, ALoudVolumeClimbsBackToTheResumeCeilingOnTheDsp)
     EXPECT_EQ(savedDb(radio), app_test::kMiddleDb);
 }
 
-/// The levels cannot be changed by this image and the answer says so: the
-/// app posts them only to a radio that declares "enhance". main/ gives both
-/// routes this endpoint.
-// uses-cert: stamp GOLD BF75-A694-F787-0399
-TEST(AppContract, BothEnhanceRoutesAnswerNotComposed)
+/// The levels GET shows.
+// uses-cert: stamp GOLD B2D8-0AFC-2FE6-BA20
+std::string shownLevels(const std::string& body)
 {
-    composition::NotComposedEndpoint route;
-    for (const char* path :
-         {api::kStereoEnhancePath, api::kBassEnhancePath}) {
-        const auto answer = route.handle(
-            {boot::HttpMethod::Post, path, app_test::kLevelBody});
-        EXPECT_EQ(answer.status, boot::HttpStatus::ServiceUnavailable);
-        EXPECT_EQ(answer.body,
-                  api::errorAnswer(api::tokens::kNotComposed));
+    const auto from = body.find(R"("enhancements":)");
+    return body.substr(from, body.find('}', from) - from);
+}
+
+/// The volume and then both levels, as the app sends them; each answer has
+/// the status it reads.
+// uses-cert: stamp GOLD CB2D-5B35-F2B6-7DB1
+void sendVolumeAndLevels(AppRadio& radio, const char* db)
+{
+    for (const auto& answer :
+         {slideTo(radio, db), radio.postStereo(app_test::kStereoBody),
+          radio.postBass(app_test::kBassBody)}) {
+        EXPECT_EQ(answer.status, boot::HttpStatus::Ok) << answer.body;
+        EXPECT_NE(answer.body.find(R"("status":)"), std::string::npos);
+    }
+}
+
+// uses-cert: stamp GOLD 5797-E4AD-B6E0-4BBD
+TEST(AppContract, TheLevelsPostedAfterTheVolumeReachTheDspAndAreShown)
+{
+    Board board;
+    AppRadio radio(board);
+    radio.run(glue_test::kManyRounds);
+    sendVolumeAndLevels(radio, app_test::kSliderLow);
+    EXPECT_NE(shownLevels(radio.get().body).find(app_test::kShownLevels),
+              std::string::npos);
+    EXPECT_NEAR(shownDb(radio), app_test::kLowDb,
+                glue_test::kShownTolerance);
+    radio.run(app_test::kRoundsToWrite);
+    EXPECT_EQ(savedDb(radio), app_test::kLowDb);
+}
+
+/// The next PUT of the app has the enhancements at zero, which keeps them.
+// uses-cert: stamp GOLD AD9B-D011-915D-D1D3
+TEST(AppContract, TheNextPutOfTheAppKeepsTheLevelsPosted)
+{
+    Board board;
+    AppRadio radio(board);
+    radio.run(glue_test::kManyRounds);
+    sendVolumeAndLevels(radio, app_test::kSliderLow);
+    EXPECT_EQ(slideTo(radio, app_test::kSliderTop).status,
+              boot::HttpStatus::Ok);
+    EXPECT_NE(shownLevels(radio.get().body).find(app_test::kShownLevels),
+              std::string::npos);
+}
+
+// uses-cert: stamp GOLD 221F-E8CA-05C4-C9BC
+TEST(AppContract, ALevelOutOfRangeIsRefusedAndTheChipKeepsItsOwn)
+{
+    Board board;
+    AppRadio radio(board);
+    radio.run(glue_test::kManyRounds);
+    const auto before = shownLevels(radio.get().body);
+    for (const auto& answer :
+         {radio.postStereo(app_test::kLevelOverBody),
+          radio.postBass(app_test::kLevelOverBody)}) {
+        EXPECT_EQ(answer.status, boot::HttpStatus::BadRequest)
+            << answer.body;
+    }
+    EXPECT_EQ(shownLevels(radio.get().body), before);
+}
+
+/// The audio routes over a DSP without its supply.
+// uses-cert: stamp GOLD 1DFB-E19A-9A4B-6FEF
+struct UnpoweredRoutes {
+    // uses-cert: stamp GOLD B693-5924-35A5-BC30
+    UnpoweredRoutes() { snapshot.publish({dsp::DspState::AnalogOff}); }
+
+    dsp::AudioMailbox mailbox;
+    dsp::AudioSnapshot snapshot;
+    dsp_ports::DspSound sound{mailbox, snapshot};
+    dsp_ports::AudioControlAdapter audio{mailbox, snapshot, sound};
+    dsp_ports::EnhancementAdapter enhancement{mailbox, snapshot};
+    app_test::AppRoutes routes{audio, enhancement};
+};
+
+/// Without the supply both routes answer what the audio profile answers.
+// uses-cert: stamp GOLD CD99-6331-89E7-05D5
+TEST(AppContract, WithoutTheDspTheLevelsAreRefusedAsTheProfileIs)
+{
+    UnpoweredRoutes off;
+    const auto profile = off.routes.profile.handle(
+        {boot::HttpMethod::Get, api::kAudioProfilePath, {}});
+    EXPECT_NE(profile.status, boot::HttpStatus::Ok);
+    for (auto* route :
+         {&off.routes.enhance.stereo, &off.routes.enhance.bass}) {
+        const auto answer = route->handle({boot::HttpMethod::Post,
+            api::kBassEnhancePath, app_test::kBassBody});
+        EXPECT_EQ(answer.status, profile.status);
+        EXPECT_EQ(answer.body, profile.body);
     }
 }
 

@@ -3983,6 +3983,7 @@ endforeach()
 # The volume flow of the app over the composition of main/.
 add_executable(app_contract_tests
   main_glue/app_contract_tests.cpp
+  ../main/enhancement_routes.cpp
   ../main/services_wiring.cpp
   ../main/listener_wiring.cpp
   ../components/services_shell/src/locked_station_store.cpp

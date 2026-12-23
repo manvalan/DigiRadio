@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8C37-9D9A-9222-6DB0
+// uses-cert: stamp-file GOLD A3F1-BF6D-AA97-DDDD
 /// @file
 /// The audio side of the board: SPI2 shared by the tuner and the DSP, and
 /// the DSP with its own task.
@@ -105,10 +105,10 @@ DspCore::DspCore(const DspCoreParts& parts) noexcept
 }
 
 /// The port reads and writes only through the mailbox and the snapshot.
-// uses-cert: stamp GOLD FCDB-0091-0E65-F21B
+// uses-cert: stamp GOLD 80E7-75BF-2911-4831
 DspExchange::DspExchange() noexcept
     : sound(mailbox, snapshot),
-      web{{mailbox, snapshot, sound}},
+      web{{mailbox, snapshot, sound}, {mailbox, snapshot}},
       volume(mailbox),
       mute(mailbox),
       route(mailbox)

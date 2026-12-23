@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D117-2804-82E2-F8DE
+// uses-cert: stamp-file GOLD 9851-BB20-AEEC-9348
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -59,6 +59,7 @@
 #include "audio_wiring.hpp"
 #include "bt_speaker_side.hpp"
 #include "u3_wiring.hpp"
+#include "enhancement_routes.hpp"
 #include "station_routes.hpp"
 #include "system_routes.hpp"
 #include "platform_side.hpp"
@@ -260,12 +261,14 @@ struct TunerRoutes {
 };
 
 /// The ports the playing routes reach: the tuner and the DSP.
-// uses-cert: stamp GOLD EB64-82E7-6432-C0E4
+// uses-cert: stamp GOLD 6B45-6152-70DD-0BB0
 struct PlayPorts {
     /// The tuner; Unavailable until the radio exists.
     api::ITunerControl& tuner;
     /// The audio processing, through the mailbox of the DSP task.
     api::IAudioControl& audio;
+    /// The enhancement levels, through the same mailbox.
+    api::IEnhancementControl& enhancement;
     /// The scans; Unavailable until the radio exists.
     api::IRadioScan& scan;
     /// The saved stations, kept by the services.
@@ -287,9 +290,9 @@ struct RadioLongRoutes {
     api::StationScanEndpoint stationScan;
 };
 
-/// What plays: the tuner routes, the long radio routes, the audio profile
-/// and the Bluetooth output.
-// uses-cert: stamp GOLD 0002-C6A6-AC75-5CD2
+/// What plays: the tuner routes, the long radio routes, the audio routes and
+/// the Bluetooth output.
+// uses-cert: stamp GOLD 431A-9778-CAF3-EEE1
 struct PlayRoutes {
     /// Builds the routes over the ports and the command gate.
     PlayRoutes(const PlayPorts& ports, const api::ICommandGate& gate) noexcept;
@@ -300,6 +303,8 @@ struct PlayRoutes {
     RadioLongRoutes radio;
     /// GET and PUT /api/audio/profile: sound, source and volume.
     api::AudioProfileEndpoint profile;
+    /// POST /api/audio/stereo-enhance and bass-enhance.
+    EnhanceRoutes enhance;
     /// The saved-station routes.
     StationRoutes stations;
     /// The Bluetooth routes.

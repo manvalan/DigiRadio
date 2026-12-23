@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 434F-566A-7006-B886
+// uses-cert: stamp-file GOLD A606-9732-B3FD-7170
 /// @file
 /// Values the app sends, from the contract of igiRadio
 /// (rotte-app-minimo.md, section 5).
@@ -30,8 +30,13 @@ constexpr double kResumeTopDb = -10.0;
 /// Rounds of the services loop that pass the whole climb.
 constexpr int kRoundsToClimb = 60;
 
-/// The body of the two enhancement routes.
-constexpr char kLevelBody[] = R"({"level":50})";
+/// The bodies of the two enhancement routes, and one above their range.
+constexpr char kStereoBody[] = R"({"level":40})";
+constexpr char kBassBody[] = R"({"level":70})";
+constexpr char kLevelOverBody[] = R"({"level":101})";
+
+/// What GET shows once both are set.
+constexpr char kShownLevels[] = R"("stereo_level":40,"bass_level":70)";
 
 /// Rounds of the services loop that pass the write delay of the state.
 constexpr int kRoundsToWrite = 40;

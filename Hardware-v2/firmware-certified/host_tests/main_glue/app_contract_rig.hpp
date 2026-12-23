@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2990-FBC4-A828-A303
+// uses-cert: stamp-file GOLD B7AA-4135-2B11-3E3A
 /// @file
 /// The volume flow of the app over what main/ composes: the audio profile
 /// route, the recording port, the DSP ports and the DSP task on a fake chip.
@@ -13,10 +13,12 @@
 #include "api/route_paths.hpp"
 #include "dsp_ports/audio_control_adapter.hpp"
 #include "dsp_ports/dsp_sound.hpp"
+#include "dsp_ports/enhancement_adapter.hpp"
 #include "dsp_ports/mute_adapter.hpp"
 #include "dsp_ports/source_route_adapter.hpp"
 #include "dsp_ports/volume_adapter.hpp"
 #include "dsp_ports/task_thread.hpp"
+#include "enhancement_routes.hpp"
 #include "main_glue/app_contract_constants.hpp"
 #include "main_glue/main_glue_rig.hpp"
 #include "task_bench.hpp"
@@ -85,7 +87,7 @@ struct DspPorts {
 };
 
 /// The DSP side of main/: the task on a fake chip and its ports.
-// uses-cert: stamp GOLD B797-FB53-9004-5C10
+// uses-cert: stamp GOLD A8DE-7903-434F-E964
 struct Chip {
     /// Ticks once and then keeps ticking in its own thread.
     // uses-cert: stamp GOLD 9B95-828E-9EFC-8CAC
@@ -101,6 +103,7 @@ struct Chip {
     dsp_ports::AudioControlAdapter audio{bench.mailbox, bench.snapshot,
                                          sound};
     DspPorts ports{bench.mailbox};
+    dsp_ports::EnhancementAdapter enhancement{bench.mailbox, bench.snapshot};
     SupplyOn supply;
     std::jthread thread;
 };
@@ -114,15 +117,32 @@ inline firmware::ServicesSideParts partsOf(glue_test::Board& board,
             chip.ports.volume, board.tuner, board.delay};
 }
 
+/// The audio routes of main/ the app calls.
+// uses-cert: stamp GOLD FB8C-A3DA-0688-1579
+struct AppRoutes {
+    /// Builds them over the ports, as main/ does.
+    // uses-cert: stamp GOLD EE4C-6773-06E9-3552
+    AppRoutes(api::IAudioControl& audio,
+              api::IEnhancementControl& enhancement) noexcept
+        : profile(audio, gate), enhance(enhancement, gate)
+    {
+    }
+
+    api::HttpCommandGate gate;
+    api::AudioProfileEndpoint profile;
+    firmware::EnhanceRoutes enhance;
+};
+
 /// The radio as the app reaches it; the NVS of the board outlives it.
-// uses-cert: stamp GOLD 8C50-FC73-E133-4448
+// uses-cert: stamp GOLD 4436-7104-45AA-359B
 struct AppRadio {
     /// Composes and loads, as at a start.
-    // uses-cert: stamp GOLD 080A-33E6-A44A-6E56
+    // uses-cert: stamp GOLD 698E-4AC9-FAF9-8A1B
     explicit AppRadio(glue_test::Board& board)
         : clock(board.clock),
           side(partsOf(board, chip, mute)),
-          ports({board.tuner, chip.audio, side, board.clock})
+          ports({board.tuner, chip.audio, side, board.clock}),
+          routes(ports.audio, chip.enhancement)
     {
         static_cast<void>(firmware::loadServices(side));
     }
@@ -138,19 +158,35 @@ struct AppRadio {
     }
 
     /// GET /api/audio/profile.
-    // uses-cert: stamp GOLD 185A-AA65-1753-34BA
+    // uses-cert: stamp GOLD 92C9-5E1B-0203-F1D9
     boot::HttpResponse get()
     {
-        return profile.handle(
+        return routes.profile.handle(
             {boot::HttpMethod::Get, api::kAudioProfilePath, {}});
     }
 
     /// PUT /api/audio/profile.
-    // uses-cert: stamp GOLD 03D0-17A1-D015-3709
+    // uses-cert: stamp GOLD 10A0-70EA-A4F0-B2FF
     boot::HttpResponse put(const std::string& body)
     {
-        return profile.handle(
+        return routes.profile.handle(
             {boot::HttpMethod::Put, api::kAudioProfilePath, body});
+    }
+
+    /// POST /api/audio/stereo-enhance.
+    // uses-cert: stamp GOLD B131-6F7C-D6E4-8E09
+    boot::HttpResponse postStereo(const std::string& body)
+    {
+        return routes.enhance.stereo.handle(
+            {boot::HttpMethod::Post, api::kStereoEnhancePath, body});
+    }
+
+    /// POST /api/audio/bass-enhance.
+    // uses-cert: stamp GOLD 6D52-46F3-CD17-E4AA
+    boot::HttpResponse postBass(const std::string& body)
+    {
+        return routes.enhance.bass.handle(
+            {boot::HttpMethod::Post, api::kBassEnhancePath, body});
     }
 
     glue_test::FakeUptime& clock;
@@ -158,8 +194,7 @@ struct AppRadio {
     CountedMute mute{chip.ports.mute};
     firmware::ServicesSide side;
     firmware::ListenerPorts ports;
-    api::HttpCommandGate gate;
-    api::AudioProfileEndpoint profile{ports.audio, gate};
+    AppRoutes routes;
 };
 
 /// The body with the object of that member replaced.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8BF7-38D3-679A-0277
+// uses-cert: stamp-file GOLD E677-F1B6-5D58-5008
 /// @file
 /// The audio side of the board: the single owner of SPI2, shared by the
 /// tuner and the DSP, and the DSP with its own supervised task.
@@ -34,6 +34,7 @@
 #include "dsp_ports/audio_control_adapter.hpp"
 #include "dsp_ports/dsp_diag_check.hpp"
 #include "dsp_ports/dsp_sound.hpp"
+#include "dsp_ports/enhancement_adapter.hpp"
 #include "dsp_ports/mute_adapter.hpp"
 #include "dsp_ports/source_route_adapter.hpp"
 #include "dsp_ports/volume_adapter.hpp"
@@ -173,17 +174,19 @@ struct DspCore {
 };
 
 /// The ports of the HTTP layer over the DSP task.
-// uses-cert: stamp GOLD DC84-AB18-A1FB-104C
+// uses-cert: stamp GOLD 1E05-ED75-CB9D-3E55
 struct DspWebPorts {
     /// Sound, source and volume.
     dsp_ports::AudioControlAdapter control;
+    /// Levels of the stereo and bass effects.
+    dsp_ports::EnhancementAdapter enhancement;
 };
 
 /// What the other tasks exchange with the DSP task: commands in, status
 /// out, and the port of the HTTP layer over them. Built with the board, so
 /// that the routes exist before the task; without the task a command waits
 /// for its reply time and answers Timeout.
-// uses-cert: stamp GOLD 843B-451F-2C90-A871
+// uses-cert: stamp GOLD 1CEB-E834-FCF0-D2BD
 struct DspExchange {
     /// Builds the ports over the mailbox and the snapshot.
     DspExchange() noexcept;
