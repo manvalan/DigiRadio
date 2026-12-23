@@ -1,8 +1,10 @@
-// uses-cert: stamp-file GOLD 91A8-C442-507C-9396
+// uses-cert: stamp-file GOLD ED35-D900-518B-9305
 /// @file
 /// Rules that decide whether a register read proves anything.
 
 #include "dsp/healthy_read.hpp"
+
+#include <utility>
 
 #include "dsp/dsp_constants.hpp"
 
@@ -39,10 +41,10 @@ RegisterRead healthyRead(const RegisterRead& raw)
     return raw;
 }
 
-// uses-cert: stamp GOLD 9850-E9A2-6CBF-84E1
-bool isRunningState(std::uint16_t word)
+// uses-cert: stamp GOLD B60E-DB75-74C0-292E
+bool isRunningState(CoreStatusWord word)
 {
-    const std::uint16_t state = word & kCoreStateMask;
+    const std::uint16_t state = std::to_underlying(word) & kCoreStateMask;
     return state == kCoreStateRunning || state == kCoreStateSleeping
         || state == kCoreStateStalled;
 }
@@ -56,14 +58,14 @@ std::expected<void, DspError> verifyPllLocked(const RegisterRead& raw)
     return expectValue(raw, kPllLockedFlag, DspError::Unhealthy);
 }
 
-// uses-cert: stamp GOLD DC74-512E-EBF6-221D
+// uses-cert: stamp GOLD 7F30-F894-F0BA-1C18
 std::expected<void, DspError> verifyCoreRunning(const RegisterRead& raw)
 {
     const RegisterRead read = healthyRead(raw);
     if (!read) {
         return std::unexpected(read.error());
     }
-    if (!isRunningState(*read)) {
+    if (!isRunningState(CoreStatusWord{*read})) {
         return std::unexpected(DspError::CoreNotRunning);
     }
     return {};

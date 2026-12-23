@@ -21,7 +21,7 @@ namespace dsp_ports {
 /// the chip is lent. That reading carries the instant of the status, which
 /// the DSP task publishes at every period: the registry finds the pass of a
 /// stalled task stale. Any task may ask: the bus is never used.
-// uses-cert: stamp GOLD F737-1BD1-9043-7083
+// uses-cert: stamp GOLD F7C1-21A1-35C0-BF28
 class DspDiagCheck final : public diag::IDiagCheck {
 public:
     /// Both must outlive the object.

@@ -1,6 +1,6 @@
-// uses-cert: stamp-file GOLD CF8F-C477-C94F-D8C4
+// uses-cert: stamp-file GOLD 2EA0-562F-C0AC-B816
 /// @file
-/// A reading of the DSP whose detail ends with the words of the chip.
+/// The detail of a reading of the DSP, with the words of the chip.
 
 #include "dsp_ports/dsp_words_reading.hpp"
 
@@ -9,6 +9,7 @@
 #include <optional>
 #include <utility>
 
+#include "dsp/dsp_error.hpp"
 #include "dsp_ports/dsp_diag_constants.hpp"
 
 namespace dsp_ports {
@@ -32,20 +33,30 @@ WordText textOf(const std::optional<Word>& word)
     return text;
 }
 
+/// True for a failure that the words of the chip help to explain.
+// uses-cert: stamp GOLD 8CA7-76E0-539D-23E5
+bool toldByWords(const DspVerdict& verdict)
+{
+    return verdict.cause == dsp::DspError::CoreNotRunning
+        || verdict.cause == dsp::DspError::PllNoLock;
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD BC70-E0B4-FC25-7647
-diag::Reading makeWordsReading(const DspVerdict& verdict,
-    const dsp::ChipWords& words, std::uint32_t takenAtMs)
+// uses-cert: stamp GOLD D247-2ABA-9AD3-EF78
+DspDetail detailOf(const DspVerdict& verdict, const dsp::ChipWords& words)
 {
-    if (!words.status && !words.pll) {
-        return diag::makeReading(verdict.outcome, verdict.detail, takenAtMs);
+    DspDetail text{};
+    const int length = static_cast<int>(verdict.detail.size());
+    if (!toldByWords(verdict) || (!words.status && !words.pll)) {
+        std::snprintf(text.data(), text.size(), "%.*s", length,
+            verdict.detail.data());
+        return text;
     }
-    std::array<char, diag::kDetailSize> text{};
-    std::snprintf(text.data(), text.size(), kDspWordsFormat,
-        static_cast<int>(verdict.detail.size()), verdict.detail.data(),
-        textOf(words.status).data(), textOf(words.pll).data());
-    return diag::makeReading(verdict.outcome, text.data(), takenAtMs);
+    std::snprintf(text.data(), text.size(), kDspWordsFormat, length,
+        verdict.detail.data(), textOf(words.status).data(),
+        textOf(words.pll).data());
+    return text;
 }
 
 }  // namespace dsp_ports
