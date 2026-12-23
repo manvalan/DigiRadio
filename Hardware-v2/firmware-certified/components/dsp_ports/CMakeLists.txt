@@ -3,6 +3,7 @@
 idf_component_register(SRCS
     "src/audio_control_adapter.cpp"
     "src/bridge_health_section.cpp"
+    "src/cell_port_adapter.cpp"
     "src/command_call.cpp"
     "src/dsp_diag_check.cpp"
     "src/dsp_sound.cpp"

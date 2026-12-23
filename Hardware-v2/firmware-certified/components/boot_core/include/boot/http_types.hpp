@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BE93-6C3C-6376-307D
+// uses-cert: stamp-file GOLD 162E-D9DA-569D-263B
 /// @file
 /// Value types of the HTTP requests and answers the boot path handles.
 #pragma once
@@ -32,7 +32,7 @@ enum class HttpStatus : std::uint16_t {
 
 /// A request as an endpoint sees it. The body is text; a firmware image is
 /// streamed through IBodyReader instead.
-// uses-cert: stamp GOLD E623-A86E-23C8-FD93
+// uses-cert: stamp GOLD 97AB-2481-3A7B-C3E1
 struct HttpRequest {
     /// Method the client used.
     HttpMethod method;
@@ -40,6 +40,8 @@ struct HttpRequest {
     std::string path;
     /// Text body of the request; empty for a GET.
     std::string body;
+    /// Text after the question mark, as sent; empty without one.
+    std::string query{};
 };
 
 /// An answer of an endpoint: a status and a text body.

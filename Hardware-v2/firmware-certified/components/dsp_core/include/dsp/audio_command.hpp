@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 37AA-8719-5C57-B99B
+// uses-cert: stamp-file GOLD AC4E-8CD5-8C28-A800
 /// @file
 /// The commands other tasks may give to the DSP task.
 #pragma once
@@ -6,6 +6,7 @@
 #include <variant>
 
 #include "dsp/audio_controls.hpp"
+#include "dsp/cell_command.hpp"
 #include "dsp/path_command.hpp"
 #include "dsp/sound_command.hpp"
 #include "dsp/sound_settings.hpp"
@@ -59,6 +60,7 @@ struct ApplySourceSound {
 /// One command for the DSP task.
 using AudioCommand = std::variant<SetVolumeDb, Mute, Unmute, SetSourceIndex,
                                   SoundCommand, PathCommand,
-                                  ChangeFeature, ApplySourceSound>;
+                                  ChangeFeature, ApplySourceSound,
+                                  CellCommand>;
 
 }  // namespace dsp

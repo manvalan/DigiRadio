@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0FBD-A54A-A42C-065D
+// uses-cert: stamp-file GOLD 5A53-CFA4-39C3-9AF3
 /// @file
 /// Paths of the application API and the sizes of its route tables.
 #pragma once
@@ -151,6 +151,9 @@ constexpr char kDspParamsPath[] = "/api/dsp/params";
 /// One DSP cell, written.
 constexpr char kDspParamPath[] = "/api/dsp/param";
 
+/// Diagnosis: GET one cell of the DSP, POST one.
+constexpr char kDspCellPath[] = "/api/dsp/cell";
+
 /// DSP features, shown and changed.
 constexpr char kDspFeaturesPath[] = "/api/dsp/features";
 
@@ -271,7 +274,7 @@ constexpr std::size_t kTimerRouteCount =
 constexpr std::size_t kRadioRouteCount = 6;
 
 /// Rows of the audio and DSP routes.
-constexpr std::size_t kDspRouteCount = 20;
+constexpr std::size_t kDspRouteCount = 22;
 
 /// Rows of the routes of the DSP EEPROM.
 constexpr std::size_t kDspEepromRouteCount = 2;

@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 1CF5-BDB4-A1CA-E4A9
+// uses-cert: stamp-file GOLD E6FC-F95A-958D-1227
 /// @file
 /// Every real endpoint of net_api over its fake port, as the ApiServer tests
 /// compose them.
 #pragma once
 
+#include "cell_side.hpp"
 #include "api/alarms_endpoints.hpp"
 #include "api/analog_endpoints.hpp"
 #include "api/audio_endpoint.hpp"
@@ -68,11 +69,9 @@
 #include "fake_pages.hpp"
 #include "net_shell/api_server.hpp"
 #include "roaming_fakes.hpp"
-
 namespace net_shell_test {
 
 using boot_shell_test::FakeEndpoint;
-
 /// The two ports only the station recall uses.
 // uses-cert: stamp GOLD 3015-E2FB-31D5-E9BF
 struct RecallPorts {
@@ -433,12 +432,12 @@ struct PresetSide {
 };
 
 /// The sides of the sound and of the DSP.
-// uses-cert: stamp GOLD 8CDB-4A0B-114E-BDB2
+// uses-cert: stamp GOLD 1B57-3364-C449-CB86
 struct SoundSides {
-    // uses-cert: stamp GOLD 84F0-AD59-8EAC-11A5
+    // uses-cert: stamp GOLD B324-6E27-4743-4957
     explicit SoundSides(Ports& ports)
         : sound(ports), dsp(ports), presets(ports), bridge(ports.gate),
-          espI2s(ports.gate), bluetooth(ports.gate)
+          espI2s(ports.gate), bluetooth(ports.gate), cells(ports.gate)
     {
     }
 
@@ -448,13 +447,15 @@ struct SoundSides {
     BridgeSide bridge;
     EspI2sSide espI2s;
     BluetoothSide bluetooth;
+    net_shell_test::CellSide cells;
 
     /// The references the server takes.
-    // uses-cert: stamp GOLD E6A1-5B6F-ACDB-28C8
+    // uses-cert: stamp GOLD 71A0-6405-21DD-794B
     net_shell::AudioApiEndpoints all()
     {
         return {sound.profile, sound.effects(), dsp.all(bridge),
-                presets.all(), espI2s.all(), bluetooth.all()};
+                presets.all(), espI2s.all(), bluetooth.all(),
+                cells.endpoint};
     }
 };
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1479-E499-1B3A-229E
+// uses-cert: stamp-file GOLD 11D9-A206-0676-7671
 /// @file
 /// The audio side of the board: the single owner of SPI2, shared by the
 /// tuner and the DSP, and the DSP with its own supervised task.
@@ -12,6 +12,8 @@
 #include "dsp/adau_registers.hpp"
 #include "dsp/audio_controls.hpp"
 #include "dsp/audio_mailbox.hpp"
+#include "dsp/cell_access.hpp"
+#include "dsp_ports/cell_port_adapter.hpp"
 #include "dsp/audio_snapshot.hpp"
 #include "dsp/compressor_setup.hpp"
 #include "dsp/core_probe.hpp"
@@ -160,8 +162,17 @@ struct DspCoreParts {
     const dsp::MeterDemand& demand;
 };
 
+/// What reads the running program, and the single cells of the diagnosis.
+// uses-cert: stamp GOLD 338E-9D9E-9EAD-395A
+struct DspProbes {
+    /// Reads the meters while they are asked for.
+    dsp::MeterSweeper meters;
+    /// Single cells.
+    dsp::CellAccess cells;
+};
+
 /// The service of the chip and the commands on its program.
-// uses-cert: stamp GOLD 2B4B-FF46-228F-6205
+// uses-cert: stamp GOLD C1FD-258D-B045-2134
 struct DspCore {
     /// Builds the service; touches nothing until the first tick.
     explicit DspCore(const DspCoreParts& parts) noexcept;
@@ -178,8 +189,8 @@ struct DspCore {
     dsp::SoundControls sound;
     /// Paths and outputs.
     dsp::PathControls paths;
-    /// Reads the meters while they are asked for.
-    dsp::MeterSweeper meters;
+    /// What only looks at the program, but for the diagnosis.
+    DspProbes probes;
 };
 
 /// The ports of the services over the mailbox of the DSP task.
@@ -213,7 +224,7 @@ struct DspMeterSide {
 /// out, and the port of the HTTP layer over them. Built with the board, so
 /// that the routes exist before the task; without the task a command waits
 /// for its reply time and answers Timeout.
-// uses-cert: stamp GOLD AF6B-FB93-403C-93C8
+// uses-cert: stamp GOLD F43C-C1AD-B21A-0078
 struct DspExchange {
     /// Builds the ports over the mailbox and the snapshot; the clock must
     /// outlive them.
@@ -231,6 +242,8 @@ struct DspExchange {
     DspSourcePorts sources;
     /// The meters.
     DspMeterSide meters;
+    /// Single cells of the diagnosis.
+    dsp_ports::CellPortAdapter cells;
 };
 
 /// The parts the task of the DSP stands on.
@@ -253,7 +266,7 @@ struct DspTaskParts {
 };
 
 /// The supervised task that owns the work on the chip.
-// uses-cert: stamp GOLD 132A-C9AB-A8E7-D4B5
+// uses-cert: stamp GOLD 70F8-1D1B-23E2-ABA2
 struct DspTask {
     /// Builds the tick and the task; starts nothing.
     explicit DspTask(const DspTaskParts& parts);

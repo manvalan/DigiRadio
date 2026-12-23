@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 90CD-3793-F099-A13F
+// uses-cert: stamp-file GOLD 677D-771B-261B-786F
 /// @file
 /// One period of the DSP task.
 
@@ -14,7 +14,7 @@ namespace dsp {
 namespace {
 
 /// Carries out each kind of command on the controls.
-// uses-cert: stamp GOLD 2379-5C51-5421-E0DA
+// uses-cert: stamp GOLD 8D4A-EC82-40C8-8DDB
 struct CommandRunner {
     /// The controls of the running program.
     AudioControls& controls;
@@ -78,6 +78,13 @@ struct CommandRunner {
     {
         // Diagnosis image: the sound of the source is never written.
         return {};
+    }
+
+    /// Reads or writes one cell.
+    // uses-cert: stamp GOLD EE43-0C93-A373-1218
+    std::expected<void, DspError> operator()(const CellCommand& wanted) const
+    {
+        return sounds.cells.run(wanted);
     }
 };
 

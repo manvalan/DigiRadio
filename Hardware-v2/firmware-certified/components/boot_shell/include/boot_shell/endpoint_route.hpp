@@ -22,7 +22,7 @@ namespace boot_shell {
 /// Serves one path and method with an endpoint of the boot core, and keeps
 /// track of whether a request has been answered. A body longer than
 /// the limit of the route is refused, and so is one that can not be read.
-// uses-cert: stamp GOLD E933-B053-8B36-AC85
+// uses-cert: stamp GOLD ECB6-BD03-12F4-1C24
 class EndpointRoute final : public IEspHttpHandler {
 public:
     /// Serves the endpoint on the path and method, which must outlive the

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D2BE-061C-20C5-D1B7
+// uses-cert: stamp-file GOLD 5DEA-BBCD-F0CD-AD9B
 /// @file
 /// Composition of the radio: its seams, tuner and long routes, and start.
 #include "radio_wiring.hpp"
@@ -53,7 +53,7 @@ RadioLongRoutes::RadioLongRoutes(const PlayPorts& ports,
 }
 
 /// The routes reach the radio and the DSP only through their ports.
-// uses-cert: stamp GOLD C462-0851-8F37-5089
+// uses-cert: stamp GOLD 4E6C-0694-11F7-1A62
 PlayRoutes::PlayRoutes(const PlayPorts& ports,
                        const api::ICommandGate& gate) noexcept
     : tuner(ports.tuner, gate),
@@ -61,7 +61,8 @@ PlayRoutes::PlayRoutes(const PlayPorts& ports,
       profile(ports.audio, gate),
       stations(ports.stations, gate),
       bluetooth(ports.bluetooth, gate),
-      meters(ports.meters, gate)
+      meters(ports.meters, gate),
+      cell(ports.cells, gate)
 {
 }
 

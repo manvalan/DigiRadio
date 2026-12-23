@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 011C-B5B5-C78C-E8D4
+// uses-cert: stamp-file GOLD CF2D-071D-4CC2-3A8A
 /// @file
 /// One endpoint route per table row, registered in table order.
 
@@ -80,7 +80,7 @@ std::array<boot::IEndpoint*, api::kRadioRouteCount> radioRows(
 }
 
 /// The endpoints of the sound and DSP rows.
-// uses-cert: stamp GOLD 21C4-A7A3-97C4-9F99
+// uses-cert: stamp GOLD 9010-C725-1515-583E
 std::array<boot::IEndpoint*, api::kDspRouteCount> soundRows(
     const AudioApiEndpoints& audio)
 {
@@ -93,7 +93,8 @@ std::array<boot::IEndpoint*, api::kDspRouteCount> soundRows(
             &dsp.features, &dsp.features, &presets.list, &presets.apply,
             &presets.save, &presets.erase,  &presets.defaults,
             &dsp.bridgeOn, &dsp.bridgeOff,
-            &option.query, &option.on,      &option.off};
+            &option.query, &option.on,      &option.off,
+            &audio.cell, &audio.cell};
 }
 
 /// The endpoints of the DSP EEPROM rows: one reports, one reads.

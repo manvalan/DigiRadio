@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BFB1-A977-5766-CD6B
+// uses-cert: stamp-file GOLD DF2A-A53D-76F7-4763
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -185,6 +185,8 @@ constexpr std::string_view kLast = "last";
 /// Members of the DSP parameters.
 constexpr std::string_view kValue = "value";
 constexpr std::string_view kAddress = "address";
+/// Word of a cell.
+constexpr std::string_view kWord = "word";
 constexpr std::string_view kParams = "params";
 /// Member of an enhancement level.
 constexpr std::string_view kLevel = "level";

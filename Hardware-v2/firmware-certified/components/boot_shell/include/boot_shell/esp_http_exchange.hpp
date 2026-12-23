@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 320D-0747-F514-33DC
+// uses-cert: stamp-file GOLD EA09-C272-EF8B-6898
 /// @file
 /// One HTTP request and its answer, as the ESP-IDF server hands it over.
 #pragma once
@@ -6,6 +6,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <span>
+#include <string>
 #include <string_view>
 
 #include "boot/http_types.hpp"
@@ -15,7 +16,7 @@
 namespace boot_shell {
 
 /// The request being served. Reading the body consumes it block by block.
-// uses-cert: stamp GOLD EC63-F89C-9100-B341
+// uses-cert: stamp GOLD 20EC-E0D8-3BAC-4698
 class IEspHttpExchange {
 public:
     /// Lets the concrete exchange release its resources.
@@ -31,6 +32,11 @@ public:
 
     /// Bytes read by the last readBody(); zero means the body has ended.
     [[nodiscard]] virtual std::size_t bytesRead() const = 0;
+
+    /// The query of the address, without the question mark; empty when
+    /// there is none.
+    // uses-cert: stamp GOLD A84E-B611-DD58-F5BD
+    [[nodiscard]] virtual std::string queryText() const { return {}; }
 
     /// Sends the answer: a status and a text body.
     [[nodiscard]] virtual EspResult<void> reply(boot::HttpStatus status,

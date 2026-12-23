@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0544-D27D-6E2F-562E
+// uses-cert: stamp-file GOLD 81A3-4446-FB04-588F
 /// @file
 /// The DSP task on fake hardware, shared by the host tests of its tick and
 /// of the adapters that command it.
@@ -29,16 +29,18 @@ public:
 };
 
 /// The service with the meters: their demand and their sweeper.
-// uses-cert: stamp GOLD 3495-4649-FD55-75B5
+// uses-cert: stamp GOLD F004-3DB4-7384-4AD8
 struct MeterBench : dsp::test::Bench {
     /// Whether anyone asks for the meters.
     dsp::MeterDemand demand;
     /// The sweeper of the meters.
     dsp::MeterSweeper sweeper{{parts.bus, board.delay, board.clock, demand}};
+    /// Single cells.
+    dsp::CellAccess cells{{parts.bus, board.delay, parts.probe}};
 };
 
 /// The service with its controls, mailbox, snapshot and tick.
-// uses-cert: stamp GOLD A63D-0E72-F21A-F24A
+// uses-cert: stamp GOLD D380-5CA5-5FCA-31A5
 struct TaskBench : MeterBench {
     /// A chip holding the start volume, with the source not muted.
     // uses-cert: stamp GOLD AA09-17BF-6087-F67A
@@ -85,7 +87,8 @@ struct TaskBench : MeterBench {
     NoJob job;
     /// The tick under test.
     dsp::DspTaskTick task{{service, controls, mailbox, snapshot, board.clock,
-                           {effects, paths, sound.features}, {origin, job}},
+                           {effects, paths, sound.features, cells},
+                           {origin, job}},
                           sweeper};
 };
 

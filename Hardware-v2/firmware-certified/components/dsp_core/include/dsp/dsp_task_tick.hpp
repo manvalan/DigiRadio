@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 63A3-F430-E15C-2B8E
+// uses-cert: stamp-file GOLD B531-143E-B213-1932
 /// @file
 /// One period of the DSP task: the service step, the mailbox and the
 /// published status.
@@ -9,6 +9,7 @@
 #include "dsp/audio_controls.hpp"
 #include "dsp/audio_mailbox.hpp"
 #include "dsp/audio_snapshot.hpp"
+#include "dsp/cell_access.hpp"
 #include "dsp/dsp_clock.hpp"
 #include "dsp/dsp_error.hpp"
 #include "dsp/dsp_service.hpp"
@@ -23,7 +24,7 @@ namespace dsp {
 
 /// What acts on the sound of the running program. All of them must outlive
 /// the tick.
-// uses-cert: stamp GOLD EEB1-FED1-8E04-8F5B
+// uses-cert: stamp GOLD 4755-CF37-B067-D43A
 struct SoundPorts {
     /// Enhancement and dynamics commands.
     SoundControls& sound;
@@ -31,6 +32,8 @@ struct SoundPorts {
     PathControls& paths;
     /// The wanted equalizer, over the same service.
     FeatureApplier& features;
+    /// Single cells, for the diagnosis.
+    CellAccess& cells;
 };
 
 /// Those that put another program on the chip. Both must outlive the tick.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6267-2E8C-C31F-A20A
+// uses-cert: stamp-file GOLD A54F-CF85-D3FE-83D7
 /// @file
 /// The routes of the application API: path, method and the command each one
 /// needs. The static checks keep a GET from ever changing state.
@@ -197,6 +197,8 @@ constexpr std::array<ApiRoute, kDspRouteCount> kDspRoutes{{
      commands::CommandId::BoardOptionWrite},
     {kEspI2sOffPath, boot::HttpMethod::Post,
      commands::CommandId::BoardOptionWrite},
+    {kDspCellPath, boot::HttpMethod::Get, commands::CommandId::DspRead},
+    {kDspCellPath, boot::HttpMethod::Post, commands::CommandId::DspWrite},
 }};
 
 /// The routes of the self boot EEPROM of the DSP.

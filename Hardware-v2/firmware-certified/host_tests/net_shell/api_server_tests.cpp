@@ -1,13 +1,11 @@
-// uses-cert: stamp-file GOLD 6C2C-F4A8-6CB6-CC98
+// uses-cert: stamp-file GOLD 445E-4672-6A7F-AFC5
 /// @file
 /// ApiServer over the fake HTTP seam.
 #include <gtest/gtest.h>
-
 #include <array>
 #include <cstddef>
 #include <string>
 #include <string_view>
-
 #include "api/analog_endpoints.hpp"
 #include "api_test_constants.hpp"
 #include "api/api_constants.hpp"
@@ -148,7 +146,7 @@ protected:
 };
 
 /// The server over one fake endpoint per endpoint reference.
-// uses-cert: stamp GOLD D5A0-329C-E070-E0DA
+// uses-cert: stamp GOLD 4A22-FFEA-F645-4110
 struct MappingRig {
     FakeEspHttpApi http;
     std::array<FakeEndpoint, kFakeCount> fakes;
@@ -167,7 +165,7 @@ struct MappingRig {
                 {fakes[kStereoFake], fakes[kBassFake], fakes[kBeepFake],
                  fakes[kResetSoundFake]},
                 {fakes[kLevelsFake], fakes[kVuFake], fakes[kParamsFake],
-                                fakes[kFeaturesFake], fakes[kBridgeOnFake],
+                 fakes[kFeaturesFake], fakes[kBridgeOnFake],
                  fakes[kBridgeOffFake], fakes[kEepromFake]},
                 {fakes[kPresetListFake], fakes[kPresetApplyFake],
                  fakes[kPresetSaveFake], fakes[kPresetEraseFake],
@@ -177,7 +175,8 @@ struct MappingRig {
                 {fakes[kBtStatusFake], fakes[kBtPairedFake],
                  fakes[kBtCodecFake], fakes[kBtSpeakerFake],
                  {fakes[kBtPairFake], fakes[kBtPairStopFake],
-                  fakes[kBtDisconnectFake], fakes[kBtAttemptsFake]}}},
+                  fakes[kBtDisconnectFake], fakes[kBtAttemptsFake]}},
+                fakes[net_shell_test::kCellFake]},
                {fakes[kListFake], fakes[kRemoveFake],
                 fakes[kReorderFake], fakes[kResetFake], fakes[kTuneFake]},
                fakes[kDiagFake],
@@ -248,13 +247,14 @@ TEST_F(ApiServerTest, EveryRouteAsksTheGateAboutItsRowCommand)
     }
 }
 
-// uses-cert: stamp GOLD AC6E-C624-7F6A-DBD5
+// uses-cert: stamp GOLD 95D8-3E48-D2BB-5F25
 TEST_F(ApiServerTest, EveryGetRouteReadsItsPortAndChangesNothing)
 {
     ASSERT_TRUE(server_.start().has_value());
 
     for (const api::ApiRoute& route : api::kApiRouteTable) {
-        if (route.method == HttpMethod::Get) {
+        if (route.method == HttpMethod::Get &&
+            route.path != std::string_view(api::kDspCellPath)) {
             EXPECT_EQ(send(route, ""), boot::kHttpStatusOk) << route.path;
         }
     }

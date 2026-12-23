@@ -24,6 +24,7 @@ idf_component_register(SRCS
     "src/audio_mailbox.cpp"
     "src/audio_settings.cpp"
     "src/audio_snapshot.cpp"
+    "src/cell_access.cpp"
     "src/cell_override.cpp"
     "src/cell_read.cpp"
     "src/muted_maintenance.cpp"

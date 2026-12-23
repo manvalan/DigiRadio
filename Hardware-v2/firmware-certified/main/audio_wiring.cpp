@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AB5A-55D1-41CD-CF79
+// uses-cert: stamp-file GOLD 9B9E-8505-4157-EAFB
 /// @file
 /// The audio side of the board: SPI2 shared by the tuner and the DSP, and
 /// the DSP with its own task.
@@ -85,7 +85,7 @@ DspSoundParts::DspSoundParts(DspChip& chip,
 }
 
 /// The image of the program part must hold a value.
-// uses-cert: stamp GOLD 3BFE-6028-12F6-339F
+// uses-cert: stamp GOLD 589A-1366-43DF-D536
 DspCore::DspCore(const DspCoreParts& parts) noexcept
     : service(dsp::DspServicePorts{parts.power, parts.program.boot,
                                    parts.program.loader,
@@ -101,8 +101,10 @@ DspCore::DspCore(const DspCoreParts& parts) noexcept
       paths(dsp::AudioPorts{parts.chip.bus, parts.chip.delay,
                             parts.sound.probe},
             controls),
-      meters(dsp::MeterSweeperPorts{parts.chip.bus, parts.chip.delay,
-                                    parts.clock, parts.demand})
+      probes{dsp::MeterSweeper{{parts.chip.bus, parts.chip.delay,
+                                parts.clock, parts.demand}},
+             dsp::CellAccess{{parts.chip.bus, parts.chip.delay,
+                              parts.sound.probe}}}
 {
 }
 
@@ -122,25 +124,27 @@ DspSourcePorts::DspSourcePorts(dsp::AudioMailbox& mailbox) noexcept
 }
 
 /// The port reads and writes only through the mailbox and the snapshot.
-// uses-cert: stamp GOLD 4F8B-1DC2-8FFA-A237
+// uses-cert: stamp GOLD 94A6-8665-04E1-DA88
 DspExchange::DspExchange(const dsp::IDspClock& clock) noexcept
     : sound(mailbox, snapshot),
       control(mailbox, snapshot, sound),
       sources(mailbox),
-      meters(snapshot, clock)
+      meters(snapshot, clock),
+      cells(mailbox)
 {
 }
 
 /// The task is pinned to the core of the DSP and fed to the heartbeat.
-// uses-cert: stamp GOLD EFDB-297E-EB85-8777
+// uses-cert: stamp GOLD B350-A851-56E3-33A8
 DspTask::DspTask(const DspTaskParts& parts)
     : tick(dsp::DspTaskPorts{
           parts.core.service, parts.core.controls, parts.exchange.mailbox,
           parts.exchange.snapshot,
           parts.clock,
-          {parts.core.sound, parts.core.paths, parts.sound.features},
+          {parts.core.sound, parts.core.paths, parts.sound.features,
+           parts.core.probes.cells},
           {parts.core.origin, job}},
-          parts.core.meters),
+          parts.core.probes.meters),
       periodic(tick),
       tasks(dsp_shell::kDspTaskCore),
       task(tasks,

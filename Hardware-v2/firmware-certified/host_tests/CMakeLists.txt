@@ -816,6 +816,7 @@ add_library(dsp_core
   ../components/dsp_core/src/audio_snapshot.cpp
   ../components/dsp_core/src/cell_override.cpp
   ../components/dsp_core/src/cell_read.cpp
+  ../components/dsp_core/src/cell_access.cpp
   ../components/dsp_core/src/muted_maintenance.cpp
   ../components/dsp_core/src/u14_gate.cpp
   ../components/dsp_core/src/u14_writer_session.cpp
@@ -1619,6 +1620,8 @@ target_include_directories(bt_line_tests PRIVATE bt1058)
 
 add_library(net_api
   ../components/net_api/src/json_builder.cpp
+  ../components/net_api/src/cell_codec.cpp
+  ../components/net_api/src/cell_endpoint.cpp
   ../components/net_api/src/json_format.cpp
   ../components/net_api/src/json_reader.cpp
   ../components/net_api/src/json_scan.cpp
@@ -2028,6 +2031,10 @@ add_test(NAME enhancement_endpoint_tests COMMAND enhancement_endpoint_tests)
 add_executable(meter_endpoint_tests net_api/meter_endpoint_tests.cpp)
 target_link_libraries(meter_endpoint_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME meter_endpoint_tests COMMAND meter_endpoint_tests)
+
+add_executable(cell_endpoint_tests net_api/cell_endpoint_tests.cpp)
+target_link_libraries(cell_endpoint_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME cell_endpoint_tests COMMAND cell_endpoint_tests)
 
 add_executable(dsp_param_endpoint_tests
   net_api/dsp_param_endpoint_tests.cpp)
@@ -2694,6 +2701,7 @@ add_library(dsp_ports
   ../components/dsp_ports/src/audio_control_adapter.cpp
   ../components/dsp_ports/src/bridge_health_section.cpp
   ../components/dsp_ports/src/command_call.cpp
+  ../components/dsp_ports/src/cell_port_adapter.cpp
   ../components/dsp_ports/src/dsp_diag_check.cpp
   ../components/dsp_ports/src/dsp_sound.cpp
   ../components/dsp_ports/src/dsp_words_reading.cpp
@@ -2716,6 +2724,7 @@ target_link_libraries(dsp_ports PUBLIC core dsp_core svc_source
 add_executable(dsp_ports_tests
   dsp_ports/audio_control_adapter_tests.cpp
   dsp_ports/bridge_health_section_tests.cpp
+  dsp_ports/cell_port_adapter_tests.cpp
   dsp_ports/command_call_tests.cpp
   dsp_ports/dsp_diag_check_tests.cpp
   dsp_ports/dsp_sound_tests.cpp
