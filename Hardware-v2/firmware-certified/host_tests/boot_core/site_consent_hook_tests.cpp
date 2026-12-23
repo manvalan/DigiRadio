@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD FA66-2D4A-406B-AD5B
+// uses-cert: stamp-file GOLD D160-4DC6-9E85-6CAC
 /// @file
 /// Host tests of the consent from the release site: one question per boot,
 /// only on trial, after the hour, the checks and the network.
 
 #include <cstddef>
+#include <future>
 #include <optional>
 #include <thread>
 
@@ -75,6 +76,52 @@ public:
     {
         return at(core::Delay<core::ms>{0});
     }
+};
+
+/// What another thread found of the progress while the site was asked.
+enum class SeenProgress { NotAsked, Free, Held };
+
+/// Approval that, while it is asked, lets another thread take the progress,
+/// as the consent route does.
+// uses-cert: stamp GOLD 2134-1697-D894-3F2A
+class ProgressProbingApproval final : public boot::IImageApproval {
+public:
+    /// Probes this progress.
+    // uses-cert: stamp GOLD ED02-7291-4FCE-7A68
+    explicit ProgressProbingApproval(boot::ConfirmProgress& progress)
+        : progress_(progress)
+    {
+    }
+
+    /// Withheld, after the probe of the progress.
+    // uses-cert: stamp GOLD BC24-18FD-AB44-BC15
+    [[nodiscard]] boot::ApprovalVerdict approvalOf(
+        const core::Sha256Digest&) const override
+    {
+        probe();
+        return boot::ApprovalVerdict::Withheld;
+    }
+
+    /// What the probe found.
+    // uses-cert: stamp GOLD 6514-BFAB-7547-4213
+    [[nodiscard]] SeenProgress seen() const noexcept { return seen_; }
+
+private:
+    /// Keeps the thread: it ends only once the progress is released.
+    // uses-cert: stamp GOLD 5938-4207-CFA8-9D43
+    void probe() const
+    {
+        taker_ = std::async(std::launch::async, [this] {
+            const auto held = progress_.hold();
+        });
+        const auto state = taker_.wait_for(boot_test::kProgressProbeWait);
+        seen_ = state == std::future_status::ready ? SeenProgress::Free
+                                                   : SeenProgress::Held;
+    }
+
+    boot::ConfirmProgress& progress_;
+    mutable std::future<void> taker_;
+    mutable SeenProgress seen_ = SeenProgress::NotAsked;
 };
 
 /// Fixture: the real cycle over a healthy board on trial, with the analog
@@ -282,6 +329,25 @@ TEST_F(SiteConsentTest, TheConsentWaitsForTheHeldProgress)
     held.unlock();
     task.join();
     EXPECT_EQ(board_.consent.consent(), boot::ConfirmConsent::Granted);
+}
+
+/// A slow site must not hold the consent route: the read of the site is made
+/// with the progress released.
+// uses-cert: stamp GOLD CCDC-3BF5-D136-FCDA
+TEST_F(SiteConsentTest, TheSiteIsAskedWithTheProgressReleased)
+{
+    const ProgressProbingApproval approval{board_.progress};
+    boot::SiteConsentHook hook{boot::SiteConsentParts{
+        approval, board_.consent, board_.progress, board_.site.image}};
+    boot::ConfirmCycle cycle{
+        boot::ConfirmSources{
+            health_, selfTest_, control_,
+            boot::ConfirmConditions{board_.analog, board_.window,
+                                    board_.consent, board_.progress,
+                                    board_.stability, hook}},
+        boot::kConfirmAnalogWindow};
+    static_cast<void>(cycle.step(at(boot_test::kOneHourMs)));
+    EXPECT_EQ(approval.seen(), SeenProgress::Free);
 }
 
 // uses-cert: stamp GOLD 9508-4A38-269E-32C1
