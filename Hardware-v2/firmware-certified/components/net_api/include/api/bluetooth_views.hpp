@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BD89-64DA-8A5E-758E
+// uses-cert: stamp-file GOLD 903F-9308-ABC4-F2F0
 /// @file
 /// The values of the Bluetooth ports, as the app sees the module.
 #pragma once
@@ -59,6 +59,13 @@ struct CodecMaskRange {
 
 /// The codecs admitted.
 using A2dpCodecMask = core::Bounded<std::uint8_t, CodecMaskRange>;
+
+/// What the module is doing for the app.
+enum class BtJobView : std::uint8_t { None, Scan, Connect };
+
+/// Whether the module confirmed, by reading its list back, that the pairing
+/// is gone.
+enum class BtUnpairing : std::uint8_t { NotConfirmed, Confirmed };
 
 /// Whether to open or close the pairing window.
 enum class PairingRequest : std::uint8_t { Start, Stop };
@@ -132,7 +139,7 @@ struct BtDeviceIndexTag {
 using BtDeviceIndex = core::Id<BtDeviceIndexTag>;
 
 /// The module as last seen; no value of it needs a command to be read.
-// uses-cert: stamp GOLD C86F-31EA-2061-48BD
+// uses-cert: stamp GOLD 9B75-AB69-E371-CBE8
 struct BtStatusView {
     /// Where the module is; only Ready counts as booted.
     boot::BtStatus module = boot::BtStatus::NotStarted;
@@ -144,6 +151,8 @@ struct BtStatusView {
     std::optional<bt1058::BtDeviceName> deviceName;
     /// Attempts of the automatic reconnection.
     ReconnectAttempts autoReconnect = ReconnectAttempts::fixed(0);
+    /// The long operation under way.
+    BtJobView job = BtJobView::None;
 };
 
 /// A device of a list of the module.

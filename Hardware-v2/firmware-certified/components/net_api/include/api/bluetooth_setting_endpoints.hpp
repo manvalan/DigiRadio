@@ -38,7 +38,7 @@ private:
 };
 
 /// GET, POST and DELETE of the saved speaker; it works with the module off.
-// uses-cert: stamp GOLD 82EA-386C-4D83-4358
+// uses-cert: stamp GOLD 4B87-417B-AEEF-9119
 class SavedSpeakerEndpoint final : public boot::IEndpoint {
 public:
     /// Serves the route over the store, which must outlive the endpoint.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FA9D-F163-9F26-CCD8
+// uses-cert: stamp-file GOLD 3EF6-A914-E0F8-68C1
 /// @file
 /// POST /api/bluetooth/pair, pair/stop, disconnect, auto-reconnect and
 /// a2dp-codec, and POST and DELETE /api/bluetooth/speaker.
@@ -237,7 +237,7 @@ TEST(SavedSpeakerWrite, ABadBodySavesNothing)
     EXPECT_EQ(rig.fakes.store.writes, 0U);
 }
 
-// uses-cert: stamp GOLD 614F-DBAF-03F6-6C8D
+// uses-cert: stamp GOLD 8AFC-169A-1D5F-0B05
 TEST(SavedSpeakerWrite, DeleteClearsIt)
 {
     Rig rig;
@@ -246,8 +246,21 @@ TEST(SavedSpeakerWrite, DeleteClearsIt)
     const auto response =
         rig.speaker.handle(requestOf(HttpMethod::Delete));
 
-    EXPECT_EQ(response.body, R"({"status":"cleared"})");
+    EXPECT_EQ(response.body, R"({"status":"ok","unpaired":true})");
     EXPECT_FALSE(rig.fakes.store.speaker.has_value());
+}
+
+// uses-cert: stamp GOLD FEFA-8AA4-D297-8960
+TEST(SavedSpeakerWrite, DeleteSaysWhenThePairingIsNotConfirmedGone)
+{
+    Rig rig;
+    rig.fakes.store.speaker = api_test::boseSpeaker();
+    rig.fakes.store.unpairing = api::BtUnpairing::NotConfirmed;
+
+    const auto response =
+        rig.speaker.handle(requestOf(HttpMethod::Delete));
+
+    EXPECT_EQ(response.body, R"({"status":"ok","unpaired":false})");
 }
 
 // uses-cert: stamp GOLD 0BDC-9B95-A310-7BD5
