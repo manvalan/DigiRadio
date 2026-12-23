@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9FD5-B8F6-16BC-13F0
+// uses-cert: stamp-file GOLD E4C5-BA74-105A-434B
 /// @file
 /// The playback state in RAM, written to storage only after a quiet time.
 #pragma once
@@ -18,13 +18,14 @@
 namespace svc {
 
 /// Remembers what is playing without wearing the flash.
-// uses-cert: stamp GOLD F1A5-3123-3EED-EABB
+// uses-cert: stamp GOLD 455B-5236-4269-6959
 class PlaybackMemory final : public IListenerChoice, public IPlaybackView {
 public:
     /// Starts from the default state. The store must outlive the memory.
     explicit PlaybackMemory(IKeyValueStore& store);
 
-    /// Takes the stored state at the start-up volume. A key that holds
+    /// Takes the stored state as it is: who sets the volume applies the
+    /// start-up ceiling. A key that holds
     /// nothing gives the defaults; so does a state that cannot be taken,
     /// with the reason. Never writes.
     [[nodiscard]] std::expected<void, PlaybackLoadError> load();

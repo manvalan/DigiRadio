@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F21A-54AD-48FD-3706
+// uses-cert: stamp-file GOLD EC98-029F-A9B0-25C8
 /// @file
 /// The services loop of the board and the filesystem it serves: U3 on SPI3,
 /// the volume on it, the fs task and what health and diag read of them.
@@ -10,15 +10,11 @@
 
 #include "api/diag_source.hpp"
 #include "boot/health_section.hpp"
-#include "boot/network_stack_status.hpp"
 #include "boot/periodic_compose.hpp"
 #include "boot/run_condition.hpp"
 #include "boot_shell/periodic_task.hpp"
-#include "composition/mdns_periodic.hpp"
-#include "composition/sta_mac.hpp"
 #include "diag_board/flash_u3_check.hpp"
 #include "diag_board/u3_watch.hpp"
-#include "net_shell/idf_mdns_api.hpp"
 #include "platform_shell/idf_spi_host_api.hpp"
 #include "storage/file_store.hpp"
 #include "storage/fs_mount.hpp"
@@ -42,24 +38,6 @@ namespace firmware {
 
 struct FsSide;
 struct Link;
-struct ServicesViews;
-
-/// The announcement of the board on the local network, tried again at a slow
-/// pace until it succeeds.
-// uses-cert: stamp GOLD B656-BDB8-5E81-5C64
-struct MdnsSide {
-    /// Builds the announcement over the status of the network stack.
-    explicit MdnsSide(const boot::NetworkStackStatusCell& stack) noexcept;
-
-    /// The mDNS responder.
-    net_shell::IdfMdnsApi api;
-    /// The station address the name is made of.
-    composition::IdfStaMac mac;
-    /// Announces once the stack runs.
-    composition::MdnsPeriodic announcement;
-    /// Spaces the attempts of the announcement.
-    boot::ThrottledPeriodic paced;
-};
 
 /// SPI3 and the one look at U3 of the boot.
 // uses-cert: stamp GOLD E5EB-143E-7F82-BB6E
@@ -233,16 +211,15 @@ private:
     const FsSide& side_;
 };
 
-/// What the services task ticks: the power side, then the announcement,
-/// then the filesystem.
-// uses-cert: stamp GOLD 17DC-BA68-EFCA-253F
+/// What the services task ticks, and the filesystem that is one of its
+/// steps.
+// uses-cert: stamp GOLD BA74-4E5D-3E01-F54D
 struct ServicesLoop {
-    /// Builds the loop over the views of the start; starts nothing.
-    ServicesLoop(Link& link, core::IPeriodic& power,
-                 const ServicesViews& views) noexcept;
+    /// Builds the loop; starts nothing. The power side and the audio loop
+    /// must outlive it.
+    ServicesLoop(Link& link, const boot::IOtaState& update,
+                 core::IPeriodic& power, core::IPeriodic& audio) noexcept;
 
-    /// The announcement on the local network.
-    MdnsSide mdns;
     /// The filesystem on U3.
     FsSide fs;
     /// The steps of the loop, all ticked in order at every period. The list

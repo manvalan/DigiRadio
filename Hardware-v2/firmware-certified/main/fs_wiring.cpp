@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9620-BECE-D460-CA2B
+// uses-cert: stamp-file GOLD BB4E-41B9-DE23-83D8
 /// @file
 /// Composition of the filesystem (filesystem.md 4) and of the services loop.
 #include "fs_wiring.hpp"
@@ -163,15 +163,14 @@ FsDiagEntry::diagnostics() const
 }
 
 /// The filesystem comes last: a mount never delays the power side.
-// uses-cert: stamp GOLD BA0C-072C-FB58-1099
-ServicesLoop::ServicesLoop(Link& link, core::IPeriodic& power,
-                           const ServicesViews& views) noexcept
-    : mdns(views.stack),
-      fs(link, views.update),
+// uses-cert: stamp GOLD A669-C7EE-D273-CDEA
+ServicesLoop::ServicesLoop(Link& link, const boot::IOtaState& update,
+                           core::IPeriodic& power,
+                           core::IPeriodic& audio) noexcept
+    : fs(link, update),
       // The steps in the order they run: a new step is one more entry here.
-      work(stepList({&power, &mdns.paced, &fs}))
+      work(stepList({&power, &audio, &fs}))
 {
 }
-
 
 }  // namespace firmware
