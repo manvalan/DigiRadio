@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ECBF-18C5-2BD7-BE58
+// uses-cert: stamp-file GOLD 94BD-E543-A4C5-956B
 /// @file
 /// A fake BT1058 that behaves as the one of board 3 with speakers, and a
 /// radio with its service over it. Addresses are invented.
@@ -18,7 +18,7 @@ enum class Speaker { Takes, Silent };
 
 /// The lines of the module, as measured on V2.1.0 and V2.1.2: the settings
 /// come from the model of the firmware tests.
-// uses-cert: stamp GOLD FF65-BD7A-5C71-D077
+// uses-cert: stamp GOLD 3914-FB6B-2840-B720
 class SpeakerModule {
 public:
     /// The module with this firmware.
@@ -45,6 +45,10 @@ public:
             settings_.take(line, replies);
         }
     }
+
+    /// The module plays to a speaker already (+A2DPSTAT=5).
+    // uses-cert: stamp GOLD 5953-C6BD-1FB0-6D19
+    void playsAlready() { state_ = "5"; }
 
     /// The power was cut: no connection is left.
     // uses-cert: stamp GOLD BE2B-B3E3-AEB8-077D

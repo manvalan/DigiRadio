@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E5F6-40A8-FB57-678A
+// uses-cert: stamp-file GOLD 2ED7-34B6-87E3-F69A
 /// @file
 /// The radio goes back to its speaker by itself, over the service and a fake
 /// module.
@@ -89,6 +89,16 @@ TEST_F(BtReconnectTest, AUserWhoDisconnectedIsLeftAlone)
     radio_.jobs().submit(bt1058::BtDisconnectOrder{},
                          bt1058::BtJobOrigin::User, receipt);
     run(bt1058_test::kManySteps);
+    EXPECT_EQ(radio_.written(kConnect), 0);
+}
+
+// uses-cert: stamp GOLD 4D25-58C9-CB60-9AA9
+TEST_F(BtReconnectTest, AModuleThatSaysFiveIsStreamingAndLeftAlone)
+{
+    save();
+    radio_.module.playsAlready();
+    run(bt1058_test::kManySteps);
+    EXPECT_EQ(radio_.board().link.a2dp(), bt1058::A2dpState::Streaming);
     EXPECT_EQ(radio_.written(kConnect), 0);
 }
 

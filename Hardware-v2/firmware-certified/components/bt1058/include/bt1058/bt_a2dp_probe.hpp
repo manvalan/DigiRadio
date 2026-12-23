@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 807C-C641-DA22-BA99
+// uses-cert: stamp-file GOLD E800-C490-4210-CB83
 /// @file
 /// The A2DP state as an order follows it: what the module told and when to
 /// ask again.
@@ -14,7 +14,7 @@ namespace bt1058 {
 
 /// Follows the state from the last restart() and times the step of the order
 /// that uses it.
-// uses-cert: stamp GOLD 7D55-F1B1-B3A8-3B03
+// uses-cert: stamp GOLD 48AF-54D5-604C-3133
 class BtA2dpProbe {
 public:
     /// Forgets the state told before: only what comes next counts.
@@ -47,7 +47,7 @@ public:
     /// The audio is where it ends up (state 5), or kBtStreamWaitMs passed.
     [[nodiscard]] bool isSettled(core::Instant<core::ms> now) const noexcept;
 
-    /// Connected, streaming or paused.
+    /// Connected or streaming.
     [[nodiscard]] bool isLinked() const noexcept;
 
     /// The module said it was connecting and is back in standby.
@@ -58,6 +58,7 @@ private:
     core::Instant<core::ms> since_{core::Delay<core::ms>{0}};
     std::optional<core::Instant<core::ms>> asked_;
     bool tried_ = false;
+    bool settled_ = false;
 };
 
 }  // namespace bt1058

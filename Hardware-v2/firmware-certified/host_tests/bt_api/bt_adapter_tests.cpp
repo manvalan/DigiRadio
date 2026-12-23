@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D950-68F7-FA5F-CB41
+// uses-cert: stamp-file GOLD A292-F208-EB10-FB65
 /// @file
 /// The adapters of the API over the service and a fake module, on the
 /// firmware V2.1.0 and V2.1.2.
@@ -108,11 +108,11 @@ TEST_P(BtAdapterTest, ReconnectUsesTheSavedSpeaker)
     EXPECT_EQ((*speakers_.saved.saved())->name.text(), "Bose");
 }
 
-// uses-cert: stamp GOLD 9BE6-0592-6FB7-A47A
+// uses-cert: stamp GOLD 6EC4-04BC-B301-CA62
 TEST_P(BtAdapterTest, DisconnectDropsAndTheStateFollows)
 {
     ASSERT_TRUE(connect(SpeakerMemory::Keep).has_value());
-    EXPECT_EQ(adapters_.state.status()->a2dp, bt1058::A2dpState::Paused);
+    EXPECT_EQ(adapters_.state.status()->a2dp, bt1058::A2dpState::Streaming);
     EXPECT_TRUE(adapters_.control.disconnect().has_value());
     radio_.run(bt1058_test::kSettleSteps);
     EXPECT_EQ(adapters_.state.status()->a2dp, bt1058::A2dpState::Standby);
