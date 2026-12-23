@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7888-96A9-E4EA-2171
+// uses-cert: stamp-file GOLD 2752-5929-E188-93F4
 /// @file
 /// Words of the checks of the board. This file holds values only.
 #pragma once
@@ -17,7 +17,8 @@ inline constexpr std::array kBootSafeDetails = {
     "bootsafe_busy",            "bootsafe_bad_argument",
     "bootsafe_not_powered",     "bootsafe_driver",
     "bootsafe_ota_in_progress", "bootsafe_wrong_device",
-    "bootsafe_write_protected", "bootsafe_denied"};
+    "bootsafe_write_protected", "bootsafe_charger_not_identified",
+    "bootsafe_denied"};
 
 /// Detail of a failed safe charge configuration, indexed by
 /// platform::PlatformError.
@@ -26,7 +27,8 @@ inline constexpr std::array kSafeConfigDetails = {
     "safe_config_busy",            "safe_config_bad_argument",
     "safe_config_not_powered",     "safe_config_driver",
     "safe_config_ota_in_progress", "safe_config_wrong_device",
-    "safe_config_write_protected", "safe_config_denied"};
+    "safe_config_write_protected", "safe_config_charger_not_identified",
+    "safe_config_denied"};
 
 /// Detail of a chip whose bus was not opened.
 inline constexpr char kBusUnavailableDetail[] = "bus_unavailable";

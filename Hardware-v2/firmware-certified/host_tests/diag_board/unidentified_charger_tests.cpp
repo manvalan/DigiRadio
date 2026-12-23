@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0DDB-AF79-D62E-EC3F
+// uses-cert: stamp-file GOLD D49C-2BBB-B0F2-EAC9
 /// @file
 /// Host tests of a charger that REG14 does not identify: nothing is written
 /// to it, its check fails with the exact reason, the charge is not kept and
@@ -86,14 +86,14 @@ void expectOnlyChargeOffWrites(const Rig& rig)
 }
 
 /// Expects a refused "battery fitted: yes" and an accepted "no".
-// uses-cert: stamp GOLD 4361-4838-ED10-4BDC
+// uses-cert: stamp GOLD A85D-3658-4AD1-4951
 void expectNoBatteryDeclarable(Rig& rig)
 {
     rig.stored.value = BatteryFitted::No;
     const auto refused =
         rig.fitment.set(power_test::command(), BatteryFitted::Yes);
     ASSERT_FALSE(refused.has_value());
-    EXPECT_EQ(refused.error(), PlatformError::WrongDevice);
+    EXPECT_EQ(refused.error(), PlatformError::ChargerNotIdentified);
     EXPECT_EQ(rig.stored.writes, 0);
     EXPECT_EQ(rig.fitment.fitted(), BatteryFitted::No);
     EXPECT_TRUE(
@@ -156,8 +156,8 @@ TEST(UnidentifiedCharger, AClosedBusIsStillBusUnavailable)
     expectUntouched(rig, "bus_unavailable");
 }
 
-// uses-cert: stamp GOLD 64D2-97CB-B07A-3ABA
-TEST(UnidentifiedCharger, ALaterReadOfREG14KeepsTheCheckFailed)
+// uses-cert: stamp GOLD 9E64-CF6D-F7D4-2A3A
+TEST(UnidentifiedCharger, ALaterReadOfREG14KeepsTheStartsVerdict)
 {
     Rig rig;
     rig.bus.inject({.refusedRead = kPartRegister,
@@ -171,5 +171,28 @@ TEST(UnidentifiedCharger, ALaterReadOfREG14KeepsTheCheckFailed)
     diag_test::expectReading(rig.check, diag::Outcome::Failed,
                              "not_identified_read_charge_on");
     expectKeeperStopped(rig, report);
+    EXPECT_EQ(rig.charger.identity(), power::ChargerIdentity::Confirmed);
+    expectNoBatteryDeclarable(rig);
     expectOnlyChargeOffWrites(rig);
+}
+
+// uses-cert: stamp GOLD 5FE1-7E64-DF75-A37E
+TEST(UnidentifiedCharger, ALaterConfigurationKeepsTheRefusal)
+{
+    Rig rig;
+    rig.bus.inject({.refusedRead = kPartRegister,
+                    .readError = PlatformError::Timeout});
+    ASSERT_FALSE(rig.start().has_value());
+    rig.bus.inject({});
+    ASSERT_TRUE(rig.start().has_value());
+    expectNoBatteryDeclarable(rig);
+}
+
+// uses-cert: stamp GOLD 6197-7E77-2E31-3957
+TEST(UnidentifiedCharger, ABatteryIsNotDeclarableBeforeTheStart)
+{
+    Rig rig;
+    ASSERT_TRUE(rig.charger.status().has_value());
+    EXPECT_EQ(rig.charger.identity(), power::ChargerIdentity::Confirmed);
+    expectNoBatteryDeclarable(rig);
 }

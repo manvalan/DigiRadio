@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ADE4-814B-EAD3-E946
+// uses-cert: stamp-file GOLD 6DFA-CF93-04B2-9CE1
 /// @file
 /// The declared battery, accepted only for an identified charger.
 #pragma once
@@ -11,9 +11,12 @@
 namespace power {
 
 /// Guards a fitment store: "a battery is fitted" is refused with
-/// WrongDevice while REG14 has not named a BQ25896. "No battery" and the
-/// reading of the declaration pass through.
-// uses-cert: stamp GOLD AB80-8926-C55A-CBA6
+/// ChargerNotIdentified unless the start of the charger identified a
+/// BQ25896. The verdict of the start holds until restart, like the failed
+/// charger check: a later read of REG14 does not accept the battery. It is
+/// also refused before the start. "No battery" and the reading of the
+/// declaration pass through.
+// uses-cert: stamp GOLD DEF3-A092-53A7-7E75
 class IdentifiedBatteryFitment final : public IBatteryFitment {
 public:
     /// Both must outlive this object.
@@ -27,8 +30,8 @@ public:
     /// The declaration of the store.
     [[nodiscard]] BatteryFitted fitted() const override;
 
-    /// Passes the declaration to the store, unless it is Yes and the
-    /// charger is not identified; then nothing is stored.
+    /// Passes the declaration to the store, unless it is Yes and the start
+    /// did not identify the charger; then nothing is stored.
     [[nodiscard]] platform::PlatformStatus set(
         const platform::ExplicitCommand& command,
         BatteryFitted fitted) override;

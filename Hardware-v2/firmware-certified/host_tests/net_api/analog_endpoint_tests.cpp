@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2F9F-AE1E-58C3-95D4
+// uses-cert: stamp-file GOLD A729-5C9A-BD6D-00C8
 /// @file
 /// POST /api/analog/on, off, auto/on and auto/off.
 
@@ -45,6 +45,8 @@ constexpr auto kErrorRows = std::to_array<ErrorRow>({
     {PlatformError::BadArgument, HttpStatus::InternalError, kPinBody},
     {PlatformError::Driver, HttpStatus::InternalError, kPinBody},
     {PlatformError::WrongDevice, HttpStatus::InternalError, kPinBody},
+    {PlatformError::ChargerNotIdentified, HttpStatus::InternalError,
+     kPinBody},
 });
 
 /// The fakes behind the four endpoints.
