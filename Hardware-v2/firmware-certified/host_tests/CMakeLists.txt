@@ -3662,7 +3662,19 @@ endforeach()
 # The one look at U3 of a boot, and its hand-over to esp_flash.
 target_sources(storage_core PRIVATE
   ../components/storage_core/src/u3_boot_look.cpp
-  ../components/storage_core/src/u3_recovery.cpp)
+  ../components/storage_core/src/u3_recovery.cpp
+  ../components/storage_core/src/u3_reader.cpp)
+
+add_executable(u3_reader_tests storage_core/u3_reader_tests.cpp)
+target_link_libraries(u3_reader_tests PRIVATE storage_core GTest::gtest_main)
+add_test(NAME u3_reader_tests COMMAND u3_reader_tests)
+
+add_executable(u3_composition_tests storage_core/u3_composition_tests.cpp)
+target_compile_definitions(u3_composition_tests PRIVATE
+  DIGIRADIO_COMPONENTS_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../components"
+  DIGIRADIO_MAIN_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../main")
+target_link_libraries(u3_composition_tests PRIVATE GTest::gtest_main)
+add_test(NAME u3_composition_tests COMMAND u3_composition_tests)
 
 add_executable(u3_recovery_tests storage_core/u3_recovery_tests.cpp)
 target_link_libraries(u3_recovery_tests PRIVATE storage_core
@@ -3699,6 +3711,14 @@ target_include_directories(u3_watch_bare_tests PRIVATE diag_core storage_core
 target_link_libraries(u3_watch_bare_tests PRIVATE diag_board
   GTest::gtest_main)
 add_test(NAME u3_watch_bare_tests COMMAND u3_watch_bare_tests)
+
+add_executable(u3_watch_reader_tests
+  diag_board/u3_watch_reader_tests.cpp)
+target_include_directories(u3_watch_reader_tests PRIVATE diag_core
+  storage_core platform_core)
+target_link_libraries(u3_watch_reader_tests PRIVATE diag_board storage_core
+  GTest::gtest_main)
+add_test(NAME u3_watch_reader_tests COMMAND u3_watch_reader_tests)
 
 add_executable(late_u3_activity_tests
   storage_core/late_u3_activity_tests.cpp)

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D187-C2D2-42DB-DD4A
+// uses-cert: stamp-file GOLD 1376-8197-CA58-39F8
 /// @file
 /// Composition of the radio: its seams, tuner and long routes, and start.
 #include "radio_wiring.hpp"
@@ -42,11 +42,13 @@ TunerRoutes::TunerRoutes(api::ITunerControl& tuner,
 {
 }
 
-/// Both long routes go through the command gate of the HTTP channel.
-// uses-cert: stamp GOLD 45DB-69B5-ADD6-8A63
+/// The long radio routes go through the command gate of the HTTP channel.
+// uses-cert: stamp GOLD 1428-6369-AD9A-AA4F
 RadioLongRoutes::RadioLongRoutes(const PlayPorts& ports,
                                  const api::ICommandGate& gate) noexcept
-    : seek(ports.tuner, gate), stationScan(ports.scan, gate)
+    : seek(ports.tuner, gate),
+      stationScan(ports.scan, gate),
+      bandScan(ports.scan, gate)
 {
 }
 
