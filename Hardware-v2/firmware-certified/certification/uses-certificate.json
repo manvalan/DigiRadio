@@ -28,7 +28,7 @@
       "gold": 3260
     },
     "function": {
-      "gold": 12108
+      "gold": 12109
     }
   },
   "failures": {},
@@ -57929,7 +57929,7 @@
         2,
         29
       ],
-      "sha256": "c46d54bd6307668bc34722462d773e0edcc932936791b294d4cc35f3875c5946",
+      "sha256": "2cd06be3ba3e4a12f048fe43d928fed153edd342bbdbda7a30d546371555b5ca",
       "metrics": {
         "length_lines": 28,
         "max_line_width": 76,
@@ -57942,7 +57942,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "50E1-5FB3-A812-B2AB",
+      "stamp": "0D86-1DA4-DCAF-CF6D",
       "children": []
     },
     {
@@ -360164,11 +360164,11 @@
       "language": "cpp",
       "lines": [
         2,
-        21
+        38
       ],
-      "sha256": "64bad2f5a25247ddcdf119a2e3e8c7c326bf87ccfa4cf22275b26012810b742f",
+      "sha256": "04d77ab7cc3249fedceb48780325ba1f4aad9ca8d44db85b322d17b8f7e9d4f0",
       "metrics": {
-        "length_lines": 19,
+        "length_lines": 35,
         "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -360179,22 +360179,22 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "6DA4-E021-D25E-6E97",
+      "stamp": "2DAC-6215-64B1-9201",
       "children": [
         {
           "kind": "function",
-          "name": "TEST",
+          "name": "TEST(ComposedRoutes,ListOnlyTheGroupsTheImageComposes)",
           "path": "host_tests/composition/composed_routes_tests.cpp",
           "language": "cpp",
           "lines": [
-            13,
+            14,
             21
           ],
-          "sha256": "75240a29ad8572ede02811d828c153ae43da58405850d82c1d73a005b3cf1914",
+          "sha256": "f90b6b8546e660cc2f391dac21152b0b0f142c4b1beaabe52b27a12d01a3ffaf",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 2,
-            "length_lines": 9,
+            "length_lines": 8,
             "max_line_width": 76,
             "generic_name": false,
             "swallowed_errors": 0,
@@ -360213,7 +360213,42 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "C665-CEDD-8713-F93C",
+          "stamp": "775F-7979-34E0-9D9B",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(ComposedRoutes,LeaveOutTheGroupsNotWhollyComposed)",
+          "path": "host_tests/composition/composed_routes_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            27,
+            38
+          ],
+          "sha256": "97c637249582f8091d75900a6b49f2d4d449bdfee303f5a3ebb460fb6ab11d26",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "54A8-C5F0-BE6B-4961",
           "children": []
         }
       ]
@@ -582900,5 +582935,5 @@
       ]
     }
   ],
-  "certificate_id": "29AA-16B2-29B9-7C1A"
+  "certificate_id": "871C-84AF-737B-99B8"
 }
