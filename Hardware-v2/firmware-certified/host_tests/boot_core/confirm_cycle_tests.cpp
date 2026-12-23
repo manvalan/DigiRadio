@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F8FE-33E0-75EE-7025
+// uses-cert: stamp-file GOLD 5B2E-95CC-71C1-BDAC
 /// @file
 /// Host tests of the confirm cycle: it confirms only after one hour with the
 /// analog domain on, every check passed and the consent given; it rejects at
@@ -226,9 +226,10 @@ TEST_F(ConfirmCycleTest, FailedConfirmIsReportedAndRetried)
     EXPECT_EQ(log_.countOf("control.confirm"), 2U);
 }
 
-/// A failed rejection is reported and retried on the next step.
-// uses-cert: stamp GOLD EC20-8EB6-31E6-D0B4
-TEST_F(ConfirmCycleTest, FailedRejectIsReportedAndRetried)
+/// On a confirmed image the rollback is not possible: the rejection fails, is
+/// reported once and is never tried again in this boot.
+// uses-cert: stamp GOLD 133D-A529-22B4-F0F1
+TEST_F(ConfirmCycleTest, AFailedRejectIsTriedOnlyOnceInTheBoot)
 {
     boot::SelfTestReport report = fixtures::passedReport();
     report.record(boot::CheckId::Nvs, boot::CheckResult::Failed);
@@ -236,8 +237,41 @@ TEST_F(ConfirmCycleTest, FailedRejectIsReportedAndRetried)
     setHealthy(boot_test::kOneHourMs);
     control_.failReject();
     EXPECT_FALSE(cycle().step(at(boot_test::kOneHourMs)).has_value());
-    stepAt(boot_test::kOneHourMs + core::Delay<core::ms>{1});
-    EXPECT_EQ(log_.countOf("control.reject"), 2U);
+    for (auto now = boot_test::kOneHourMs + boot::kConfirmPoll;
+         now <= boot_test::kOneHourMs + boot::kRecheckPeriod;
+         now = now + boot::kConfirmPoll) {
+        EXPECT_TRUE(cycle().step(at(now)).has_value());
+    }
+    EXPECT_EQ(log_.countOf("control.reject"), 1U);
+    EXPECT_EQ(conditions_.progress.rejectOutcome(),
+              boot::RejectOutcome::Failed);
+}
+
+/// After a failed rejection the image is not confirmed either, also when the
+/// fault goes away and every condition is met.
+// uses-cert: stamp GOLD 5F5A-EF13-5B56-4E40
+TEST_F(ConfirmCycleTest, AfterAFailedRejectNothingIsConfirmed)
+{
+    selfTest_.setReport(fixtures::passedReport());
+    setTaskStuck(boot_test::kOneHourMs);
+    control_.failReject();
+    stepAt(boot_test::kOneHourMs);
+    setHealthy(boot_test::kOneHourMs + boot::kConfirmPoll);
+    stepAt(boot_test::kOneHourMs + boot::kConfirmPoll);
+    EXPECT_EQ(log_.countOf("control.confirm"), 0U);
+}
+
+/// On a trial image the rejection succeeds at the first attempt, and no
+/// failure is published.
+// uses-cert: stamp GOLD A128-4426-CB1D-2D10
+TEST_F(ConfirmCycleTest, ARejectThatSucceedsPublishesNoFailure)
+{
+    selfTest_.setReport(fixtures::passedReport());
+    setTaskStuck(boot_test::kOneHourMs);
+    EXPECT_TRUE(cycle().step(at(boot_test::kOneHourMs)).has_value());
+    EXPECT_EQ(log_.countOf("control.reject"), 1U);
+    EXPECT_EQ(conditions_.progress.rejectOutcome(),
+              boot::RejectOutcome::NotFailed);
 }
 
 /// The checks are read again once per recheck period, not at every confirm

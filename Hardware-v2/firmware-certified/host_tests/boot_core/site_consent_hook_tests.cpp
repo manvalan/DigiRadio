@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FA66-2D4A-406B-AD5B
+// uses-cert: stamp-file GOLD 6F27-9E7F-51EC-DA6D
 /// @file
 /// Host tests of the consent from the release site: one question per boot,
 /// only on trial, after the hour, the checks and the network.
@@ -237,7 +237,7 @@ TEST_F(SiteConsentTest, TheSiteIsAskedAboutTheAppendedNotTheElfDigest)
     EXPECT_NE(two.runningImageDigest(), fakes::runningImage());
 }
 
-// uses-cert: stamp GOLD E7AA-95F7-D728-9918
+// uses-cert: stamp GOLD 1FE9-239D-13BD-C63B
 TEST_F(SiteConsentTest, ADigestThatCannotBeReadGivesNoConsent)
 {
     board_.site.image.failRead();
@@ -249,7 +249,8 @@ TEST_F(SiteConsentTest, ADigestThatCannotBeReadGivesNoConsent)
     const StartClock clock;
     const boot::ConfirmSection section{
         boot::ConfirmReadings{board_.window, board_.consent,
-                              board_.stability, board_.site.hook},
+                              board_.stability, board_.site.hook,
+                              board_.progress},
         clock};
     EXPECT_NE(section.renderValue().value().text().find(
                   "\"confirm_site\":\"withheld\""),

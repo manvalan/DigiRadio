@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A88C-3CA3-8A4E-F751
+// uses-cert: stamp-file GOLD 0AFD-99F9-1499-46D2
 /// @file
 /// Cycle that asks the confirm policy about the running image and acts on it.
 #pragma once
@@ -55,9 +55,9 @@ struct ConfirmSources {
 };
 
 /// Decides once per period whether the running image is confirmed or
-/// rejected. Once it has confirmed or rejected, it does nothing more: a fault
-/// after confirmation is left to the watchdog and to the boot guard.
-// uses-cert: stamp GOLD A5BA-29ED-E297-73E4
+/// rejected. Once it has confirmed, or tried to reject, it does nothing more:
+/// a fault after confirmation is left to the watchdog and to the boot guard.
+// uses-cert: stamp GOLD 8151-EC68-FF5F-047C
 class ConfirmCycle {
 public:
     /// Binds the cycle to its sources and to the analog-on window.
@@ -66,8 +66,8 @@ public:
 
     /// Counts the hour (analog on, peripherals passed), re-runs the self-test
     /// checks, runs one decision at the given instant, then lets the release
-    /// site be asked. A failed command is returned and retried on the next
-    /// step.
+    /// site be asked. A failed command is returned; a failed confirmation is
+    /// retried on the next step, a failed rejection never in this boot.
     [[nodiscard]] std::expected<void, BootError> step(
         core::Instant<core::ms> now);
 
