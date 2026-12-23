@@ -8,7 +8,7 @@
 
 namespace boot_shell {
 
-// uses-cert: stamp GOLD A441-CE61-9BE2-DD41
+// uses-cert: stamp GOLD 6C0E-96F9-B6B9-227F
 std::optional<TurnNumber> ScanTurn::tryTake()
 {
     if (!free_.try_acquire()) {
@@ -18,7 +18,7 @@ std::optional<TurnNumber> ScanTurn::tryTake()
     return number();
 }
 
-// uses-cert: stamp GOLD 7EDD-AD28-1BDE-B890
+// uses-cert: stamp GOLD F2D6-2041-ACDC-4651
 void ScanTurn::open()
 {
     const std::lock_guard lock(mutex_);
@@ -27,20 +27,20 @@ void ScanTurn::open()
     dropped_ = false;
 }
 
-// uses-cert: stamp GOLD 868C-06F7-C067-0D9F
+// uses-cert: stamp GOLD CB35-E614-BDDB-D3D9
 TurnNumber ScanTurn::number() const
 {
     const std::lock_guard lock(mutex_);
     return current_;
 }
 
-// uses-cert: stamp GOLD 47D3-29C8-DC83-F3CA
+// uses-cert: stamp GOLD 2F6D-B791-977B-2982
 void ScanTurn::release()
 {
     free_.release();
 }
 
-// uses-cert: stamp GOLD 867F-24A7-16CE-57EC
+// uses-cert: stamp GOLD 5C9E-5472-E179-C74C
 void ScanTurn::announceEnd(ScanProgress end)
 {
     const std::lock_guard lock(mutex_);
@@ -52,14 +52,14 @@ void ScanTurn::announceEnd(ScanProgress end)
     end_ = end;
 }
 
-// uses-cert: stamp GOLD 1D50-B8D1-BE80-99A5
+// uses-cert: stamp GOLD 84E5-1A0D-E781-BD63
 ScanProgress ScanTurn::progress(TurnNumber turn) const
 {
     const std::lock_guard lock(mutex_);
     return turn == current_ ? end_ : ScanProgress::Running;
 }
 
-// uses-cert: stamp GOLD BD7F-0417-75C6-E57C
+// uses-cert: stamp GOLD FA89-E25D-244E-A823
 void ScanTurn::oweEnd()
 {
     const std::lock_guard lock(mutex_);

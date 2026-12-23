@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EFA0-464E-E6FD-D66B
+// uses-cert: stamp-file GOLD 9E07-DF6F-C356-012C
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -154,9 +154,9 @@ Persistence::Persistence(StorageSeams& storage, RadioSeams& radio)
 
 /// The link is built over the radio and time seams; the confirm loop starts
 /// its task through the same task seam.
-// uses-cert: stamp GOLD 17C8-AEC3-7793-D50A
+// uses-cert: stamp GOLD 3A54-406B-6D25-E823
 Link::Link(RadioSeams& radio, TimeSeams& time)
-    : station(radio.wifi),
+    : station(radio.wifi, radio.scan.turn),
       network(radio.netif),
       probe(radio.http),
       clock(time.clock),

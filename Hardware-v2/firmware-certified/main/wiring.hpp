@@ -162,7 +162,7 @@ struct Persistence {
 
 /// Link and loopback pieces: station, loopback probe, heartbeats, adapters
 /// of the clock and of the delay, and the task seam of the confirm loop.
-// uses-cert: stamp GOLD D016-A4B1-2DA3-9BFC
+// uses-cert: stamp GOLD DC56-F74D-187B-7959
 struct Link {
     /// Builds the link over the radio and time seams.
     Link(RadioSeams& radio, TimeSeams& time);

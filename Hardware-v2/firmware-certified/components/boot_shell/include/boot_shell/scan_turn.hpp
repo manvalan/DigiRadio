@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 575B-5DE8-CF39-52C3
+// uses-cert: stamp-file GOLD E381-C8FD-CBCE-E599
 /// @file
 /// The turn of the radio: one user at a time, each scan told apart from the
 /// ones before it. Shared by the roaming and by the scan of the page.
@@ -28,10 +28,13 @@ enum class ScanProgress : std::uint8_t {
 /// turn that started it. The driver announces one end for each scan, in the
 /// order of the scans, so an end still owed by an earlier turn is taken
 /// first. Safe to use from the event task and from the callers.
-// uses-cert: stamp GOLD 5FF3-9400-45F3-D009
+// uses-cert: stamp GOLD 7B1C-F2C7-D45A-A512
 class ScanTurn {
 public:
     /// The number of a new turn, empty while another holds the radio.
+    /// Taking the turn and returning its number is a deliberate exception to
+    /// command-query separation, like an atomic test-and-set ("take and tell
+    /// me"): reviewed and accepted by the owner of this code.
     [[nodiscard]] std::optional<TurnNumber> tryTake();
 
     /// Gives the radio back.
