@@ -318,6 +318,9 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/wifi_station.cpp
   ../components/boot_shell/src/wifi_config_field.cpp
   ../components/boot_shell/src/esp_wifi_roaming.cpp
+  ../components/boot_shell/src/roam_scanner.cpp
+  ../components/boot_shell/src/scan_watch.cpp
+  ../components/boot_shell/src/scan_turn.cpp
   ../components/boot_shell/src/endpoint_route.cpp
   ../components/boot_shell/src/upload_route.cpp
   ../components/boot_shell/src/exchange_body_reader.cpp
@@ -2623,6 +2626,7 @@ add_library(dsp_ports
   ../components/dsp_ports/src/audio_control_adapter.cpp
   ../components/dsp_ports/src/bridge_health_section.cpp
   ../components/dsp_ports/src/command_call.cpp
+  ../components/dsp_ports/src/dsp_diag_check.cpp
   ../components/dsp_ports/src/dsp_sound.cpp
   ../components/dsp_ports/src/factory_sound.cpp
   ../components/dsp_ports/src/mute_adapter.cpp
@@ -2637,12 +2641,13 @@ add_library(dsp_ports
   ../components/dsp_ports/src/volume_adapter.cpp)
 target_include_directories(dsp_ports PUBLIC ../components/dsp_ports/include)
 target_link_libraries(dsp_ports PUBLIC core dsp_core svc_source
-  svc_profiles net_api)
+  svc_profiles net_api diag_core)
 
 add_executable(dsp_ports_tests
   dsp_ports/audio_control_adapter_tests.cpp
   dsp_ports/bridge_health_section_tests.cpp
   dsp_ports/command_call_tests.cpp
+  dsp_ports/dsp_diag_check_tests.cpp
   dsp_ports/dsp_sound_tests.cpp
   dsp_ports/end_to_end_tests.cpp
   dsp_ports/factory_sound_tests.cpp
@@ -3612,6 +3617,20 @@ target_include_directories(u3_watch_tests PRIVATE diag_core storage_core
 target_link_libraries(u3_watch_tests PRIVATE diag_board GTest::gtest_main)
 add_test(NAME u3_watch_tests COMMAND u3_watch_tests)
 
+add_executable(u3_watch_bare_tests diag_board/u3_watch_bare_tests.cpp)
+target_include_directories(u3_watch_bare_tests PRIVATE diag_core storage_core
+  platform_core)
+target_link_libraries(u3_watch_bare_tests PRIVATE diag_board
+  GTest::gtest_main)
+add_test(NAME u3_watch_bare_tests COMMAND u3_watch_bare_tests)
+
+add_executable(late_u3_activity_tests
+  storage_core/late_u3_activity_tests.cpp)
+target_include_directories(late_u3_activity_tests PRIVATE
+  ../components/storage_core/include ../components/platform_core/include)
+target_link_libraries(late_u3_activity_tests PRIVATE core GTest::gtest_main)
+add_test(NAME late_u3_activity_tests COMMAND late_u3_activity_tests)
+
 add_executable(msc_group_tests radio_core/msc_group_tests.cpp)
 target_link_libraries(msc_group_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME msc_group_tests COMMAND msc_group_tests)
@@ -3695,7 +3714,8 @@ add_library(setup_ap_policy
   ../components/setup_ap/src/ap_state_cell.cpp
   ../components/setup_ap/src/board_ap_config.cpp
   ../components/setup_ap/src/access_point_controller.cpp
-  ../components/setup_ap/src/setup_ap_section.cpp)
+  ../components/setup_ap/src/setup_ap_section.cpp
+  ../components/setup_ap/src/dormant_periodic.cpp)
 target_include_directories(setup_ap_policy PUBLIC
   ../components/setup_ap/include)
 target_link_libraries(setup_ap_policy PUBLIC core boot_core)
@@ -3737,10 +3757,14 @@ add_test(NAME ap_health_tests COMMAND ap_health_tests)
 # Setup access point, the shell (AP-N6). The IDF seam is compiled for the
 # target only.
 add_library(setup_ap_shell_logic
+  ../components/setup_ap_shell/src/radio_scanner.cpp
   ../components/setup_ap_shell/src/soft_access_point.cpp)
 target_include_directories(setup_ap_shell_logic PUBLIC
   ../components/setup_ap_shell/include ../components/boot_shell/include)
-target_link_libraries(setup_ap_shell_logic PUBLIC setup_ap_policy)
+target_include_directories(setup_ap_shell_logic PUBLIC
+  ../components/net_api/include)
+target_link_libraries(setup_ap_shell_logic PUBLIC setup_ap_policy
+  boot_shell_logic)
 
 add_executable(soft_access_point_tests
   setup_ap_shell/soft_access_point_tests.cpp)
@@ -3792,6 +3816,12 @@ target_link_libraries(wifi_setup_adapter_tests PRIVATE setup_ap_web
   GTest::gtest_main)
 add_test(NAME wifi_setup_adapter_tests COMMAND wifi_setup_adapter_tests)
 
+# The non-blocking scan of the radio, over a fake of its seam.
+add_executable(radio_scanner_tests setup_ap_shell/radio_scanner_tests.cpp)
+target_link_libraries(radio_scanner_tests PRIVATE setup_ap_shell_logic
+  setup_ap_web GTest::gtest_main)
+add_test(NAME radio_scanner_tests COMMAND radio_scanner_tests)
+
 # The state of the access point for the pages (net_shell port).
 add_executable(page_ap_state_tests
   setup_ap_shell/page_ap_state_tests.cpp)
@@ -3800,6 +3830,14 @@ target_include_directories(page_ap_state_tests PRIVATE
 target_link_libraries(page_ap_state_tests PRIVATE setup_ap_shell_logic
   GTest::gtest_main)
 add_test(NAME page_ap_state_tests COMMAND page_ap_state_tests)
+
+# The access point on the Wi-Fi task (AP-N12).
+add_executable(dormant_periodic_tests setup_ap/dormant_periodic_tests.cpp)
+target_include_directories(dormant_periodic_tests PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR} ../components/net_shell/include)
+target_link_libraries(dormant_periodic_tests PRIVATE setup_ap_shell_logic
+  GTest::gtest_main)
+add_test(NAME dormant_periodic_tests COMMAND dormant_periodic_tests)
 # The fs task in the heartbeat monitor, over the volume on fakes.
 add_library(storage_fs_task
   ../components/storage_shell/src/fs_task_plan.cpp
@@ -3858,3 +3896,33 @@ add_test(NAME app_contract_tests COMMAND app_contract_tests)
 add_executable(ramp_unit_tests services/ramp_unit_tests.cpp)
 target_link_libraries(ramp_unit_tests PRIVATE svc_playback GTest::gtest_main)
 add_test(NAME ramp_unit_tests COMMAND ramp_unit_tests)
+
+# The scan of the roaming and the one of the page take turns.
+add_executable(roam_scanner_tests boot_shell/roam_scanner_tests.cpp)
+target_include_directories(roam_scanner_tests PRIVATE boot_core
+  setup_ap_shell)
+target_link_libraries(roam_scanner_tests PRIVATE setup_ap_shell_logic
+  setup_ap_web GTest::gtest_main)
+add_test(NAME roam_scanner_tests COMMAND roam_scanner_tests)
+
+add_executable(scan_turn_tests boot_shell/scan_turn_tests.cpp)
+target_link_libraries(scan_turn_tests PRIVATE boot_shell_logic
+  GTest::gtest_main)
+add_test(NAME scan_turn_tests COMMAND scan_turn_tests)
+
+# ---- diag_radio: the checks of the radio and of its image store ----
+add_library(diag_radio
+  ../components/diag_radio/src/late_radio_health.cpp
+  ../components/diag_radio/src/radio_check.cpp
+  ../components/diag_radio/src/si4684_store_check.cpp
+  ../components/diag_radio/src/radio_checks.cpp)
+target_include_directories(diag_radio PUBLIC
+  ../components/diag_radio/include)
+target_link_libraries(diag_radio PUBLIC diag_core diag_board radio_core
+  radio_health)
+
+add_executable(radio_checks_tests diag_radio/radio_checks_tests.cpp)
+target_include_directories(radio_checks_tests PRIVATE diag_core)
+target_link_libraries(radio_checks_tests PRIVATE diag_radio
+  GTest::gtest_main)
+add_test(NAME radio_checks_tests COMMAND radio_checks_tests)

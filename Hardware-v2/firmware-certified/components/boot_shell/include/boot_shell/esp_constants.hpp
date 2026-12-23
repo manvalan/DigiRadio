@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DD7D-336B-E1D7-C1DE
+// uses-cert: stamp-file GOLD 04BE-D708-2E9E-0BE8
 /// @file
 /// Values of the ESP-IDF interface the boot shell depends on: result codes,
 /// partition subtypes and the reset-cause table size.
@@ -18,6 +18,13 @@ constexpr std::int32_t kEspErrNoMem = 0x101;
 /// Result code of a call made in the wrong state (ESP_ERR_INVALID_STATE):
 /// for the network start it means "already started".
 constexpr std::int32_t kEspErrInvalidState = 0x103;
+
+/// Result code of an operation that waited its whole time (ESP_ERR_TIMEOUT).
+constexpr std::int32_t kEspErrTimeout = 0x107;
+
+/// Result code of a Wi-Fi call the radio cannot take now, as a scan while it
+/// is joining or already scanning (ESP_ERR_WIFI_STATE).
+constexpr std::int32_t kEspErrWifiState = 0x3006;
 
 /// Result code of a lookup that finds nothing (ESP_ERR_NOT_FOUND).
 constexpr std::int32_t kEspErrNotFound = 0x105;

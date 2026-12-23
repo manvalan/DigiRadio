@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 039D-246D-A14A-F36E
+// uses-cert: stamp-file GOLD 293A-D731-B891-5D4D
 /// @file
 /// Host tests of the roaming interface over the ESP-IDF seam.
 
@@ -21,13 +21,14 @@ boot::ApCandidate sampleNode()
 }  // namespace
 
 /// The link of the seam is passed on as it is.
-// uses-cert: stamp GOLD 728B-2006-4805-7126
+// uses-cert: stamp GOLD F73C-CFF6-C613-4544
 TEST(EspWifiRoaming, PassesTheLinkOn)
 {
     boot_shell_test::FakeEspRoamingApi api;
     api.state.link = boot::LinkInfo{roam_test::kWeak, roam_test::kCurrent,
                                     roam_test::kChannel};
-    const boot_shell::EspWifiRoaming roaming(api);
+    boot_shell::ScanTurn turn;
+    const boot_shell::EspWifiRoaming roaming(api, turn);
     const auto link = roaming.linkInfo();
     ASSERT_TRUE(link.has_value());
     EXPECT_EQ(link->bssid, roam_test::kCurrent);
@@ -35,21 +36,23 @@ TEST(EspWifiRoaming, PassesTheLinkOn)
 }
 
 /// Not connected: no link.
-// uses-cert: stamp GOLD FD66-26B6-5A9C-6A9D
+// uses-cert: stamp GOLD E389-658D-BAD6-6698
 TEST(EspWifiRoaming, NoLinkWhenNotConnected)
 {
     boot_shell_test::FakeEspRoamingApi api;
-    const boot_shell::EspWifiRoaming roaming(api);
+    boot_shell::ScanTurn turn;
+    const boot_shell::EspWifiRoaming roaming(api, turn);
     EXPECT_FALSE(roaming.linkInfo().has_value());
 }
 
 /// The nodes of the scan are passed on.
-// uses-cert: stamp GOLD 79F0-EDCA-6AF0-F7A9
+// uses-cert: stamp GOLD 0B46-9840-07E0-E802
 TEST(EspWifiRoaming, PassesTheScanOn)
 {
     boot_shell_test::FakeEspRoamingApi api;
     api.state.nodes = {sampleNode()};
-    boot_shell::EspWifiRoaming roaming(api);
+    boot_shell::ScanTurn turn;
+    boot_shell::EspWifiRoaming roaming(api, turn);
     const auto nodes = roaming.scan();
     ASSERT_TRUE(nodes.has_value());
     ASSERT_EQ(nodes->size(), 1U);
@@ -57,57 +60,88 @@ TEST(EspWifiRoaming, PassesTheScanOn)
 }
 
 /// A failed scan is the error of the core, not the code of ESP-IDF.
-// uses-cert: stamp GOLD 4EAE-A5D3-EDA5-B261
+// uses-cert: stamp GOLD 6643-F48C-9F70-04E5
 TEST(EspWifiRoaming, AFailedScanIsScanFailed)
 {
     boot_shell_test::FakeEspRoamingApi api;
     api.state.scanCode = boot_shell::kEspFail;
-    boot_shell::EspWifiRoaming roaming(api);
+    boot_shell::ScanTurn turn;
+    boot_shell::EspWifiRoaming roaming(api, turn);
     const auto nodes = roaming.scan();
     ASSERT_FALSE(nodes.has_value());
     EXPECT_EQ(nodes.error(), boot::BootError::ScanFailed);
 }
 
+/// A radio taken by another scan is busy, not failed.
+// uses-cert: stamp GOLD AE97-4EE6-0ABF-1FE2
+TEST(EspWifiRoaming, ATakenRadioIsScanBusy)
+{
+    boot_shell_test::FakeEspRoamingApi api;
+    api.state.scanCode = boot_shell::kEspErrWifiState;
+    boot_shell::ScanTurn turn;
+    boot_shell::EspWifiRoaming roaming(api, turn);
+    EXPECT_EQ(roaming.scan().error(), boot::BootError::ScanBusy);
+}
+
+/// While a scan holds the radio the station is not moved.
+// uses-cert: stamp GOLD 64D2-17A9-E3BF-D91A
+TEST(EspWifiRoaming, ATakenRadioIsNotMoved)
+{
+    boot_shell_test::FakeEspRoamingApi api;
+    boot_shell::ScanTurn turn;
+    boot_shell::EspWifiRoaming roaming(api, turn);
+    ASSERT_TRUE(turn.tryTake().has_value());
+    EXPECT_EQ(roaming.connectTo(roam_test::kFirst).error(),
+              boot::BootError::ScanBusy);
+    EXPECT_TRUE(api.state.joined.empty());
+    turn.release();
+    EXPECT_TRUE(roaming.connectTo(roam_test::kFirst).has_value());
+}
+
 /// A move reaches the seam with the address given.
-// uses-cert: stamp GOLD 80EE-6B47-3B1B-2AD2
+// uses-cert: stamp GOLD 0344-823A-93EF-1C94
 TEST(EspWifiRoaming, AMoveReachesTheSeam)
 {
     boot_shell_test::FakeEspRoamingApi api;
-    boot_shell::EspWifiRoaming roaming(api);
+    boot_shell::ScanTurn turn;
+    boot_shell::EspWifiRoaming roaming(api, turn);
     ASSERT_TRUE(roaming.connectTo(roam_test::kFirst).has_value());
     ASSERT_EQ(api.state.joined.size(), 1U);
     EXPECT_EQ(api.state.joined.front(), roam_test::kFirst);
 }
 
 /// A refused move is RoamFailed.
-// uses-cert: stamp GOLD 8AE2-4CE6-0CBB-2DF7
+// uses-cert: stamp GOLD D87C-49A4-5E80-B8BE
 TEST(EspWifiRoaming, ARefusedMoveIsRoamFailed)
 {
     boot_shell_test::FakeEspRoamingApi api;
     api.state.joinCode = boot_shell::kEspFail;
-    boot_shell::EspWifiRoaming roaming(api);
+    boot_shell::ScanTurn turn;
+    boot_shell::EspWifiRoaming roaming(api, turn);
     const auto moved = roaming.connectTo(roam_test::kFirst);
     ASSERT_FALSE(moved.has_value());
     EXPECT_EQ(moved.error(), boot::BootError::RoamFailed);
 }
 
 /// The release of the pin reaches the seam.
-// uses-cert: stamp GOLD 89E0-55BD-FFD3-1F1E
+// uses-cert: stamp GOLD 4DC1-9C44-D07C-A8FD
 TEST(EspWifiRoaming, TheReleaseReachesTheSeam)
 {
     boot_shell_test::FakeEspRoamingApi api;
-    boot_shell::EspWifiRoaming roaming(api);
+    boot_shell::ScanTurn turn;
+    boot_shell::EspWifiRoaming roaming(api, turn);
     ASSERT_TRUE(roaming.releaseNode().has_value());
     EXPECT_EQ(api.state.releases, 1);
 }
 
 /// A release that fails is RoamFailed.
-// uses-cert: stamp GOLD C361-089E-64E1-6B50
+// uses-cert: stamp GOLD F6AB-1A2B-5D2C-01E6
 TEST(EspWifiRoaming, AFailedReleaseIsRoamFailed)
 {
     boot_shell_test::FakeEspRoamingApi api;
     api.state.releaseCode = boot_shell::kEspFail;
-    boot_shell::EspWifiRoaming roaming(api);
+    boot_shell::ScanTurn turn;
+    boot_shell::EspWifiRoaming roaming(api, turn);
     const auto freed = roaming.releaseNode();
     ASSERT_FALSE(freed.has_value());
     EXPECT_EQ(freed.error(), boot::BootError::RoamFailed);

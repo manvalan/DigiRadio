@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B7B3-3299-D478-B06B
+// uses-cert: stamp-file GOLD 0007-EA84-4088-D32D
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -80,6 +80,8 @@
 #include "boot_shell/safe_wifi_credentials.hpp"
 #include "boot_shell/wifi_station.hpp"
 #include "platform_side.hpp"
+#include "setup_ap/ap_state_cell.hpp"
+#include "setup_ap_wiring.hpp"
 #include "core/monotonic_clock.hpp"
 #include "confirmation_wiring.hpp"
 
@@ -108,7 +110,7 @@ struct StorageSeams {
 };
 
 /// ESP-IDF seams of the radio and of the pins: GPIO, Wi-Fi, HTTP server.
-// uses-cert: stamp GOLD 0904-9FF9-7BF3-A3D9
+// uses-cert: stamp GOLD 3316-1D9D-28E6-AD7C
 struct RadioSeams {
     /// BOOT pin.
     boot_shell::IdfGpioApi gpio;
@@ -116,8 +118,10 @@ struct RadioSeams {
     boot_shell::IdfWifiApi wifi;
     /// HTTP server.
     boot_shell::IdfHttpApi http;
+    /// The radio scan, taken in turn by the roaming and by the page.
+    boot_shell::SharedScan scan;
     /// Link, scan and move of the station.
-    boot_shell::IdfRoamingApi roaming;
+    boot_shell::IdfRoamingApi roaming{scan};
     /// TCP/IP stack and event loop.
     boot_shell::IdfNetifApi netif;
 };
@@ -158,7 +162,7 @@ struct Persistence {
 
 /// Link and loopback pieces: station, loopback probe, heartbeats, adapters
 /// of the clock and of the delay, and the task seam of the confirm loop.
-// uses-cert: stamp GOLD D016-A4B1-2DA3-9BFC
+// uses-cert: stamp GOLD DC56-F74D-187B-7959
 struct Link {
     /// Builds the link over the radio and time seams.
     Link(RadioSeams& radio, TimeSeams& time);
@@ -181,7 +185,7 @@ struct Link {
 
 /// Roaming between the nodes of the network: the update state that it reads,
 /// the service and what the Wi-Fi task runs.
-// uses-cert: stamp GOLD A83D-1597-1301-DB8E
+// uses-cert: stamp GOLD CF57-7BD1-DCEF-C08F
 struct Roaming {
     /// Builds the roaming over the radio seams, the station and the sink of
     /// the firmware image.
@@ -240,8 +244,8 @@ struct MaintenanceCrypto {
     ble_maint::HashPasswordCheck check;
 };
 
-/// What the start publishes for the health card.
-// uses-cert: stamp GOLD 99C5-FB36-3B64-C401
+/// What the start and the Wi-Fi task publish for the health card.
+// uses-cert: stamp GOLD DCF5-17FE-A7A3-1677
 struct StartStatus {
     /// Whether the start found Wi-Fi credentials.
     boot::CredentialPresenceCell wifiPresence;
@@ -249,6 +253,8 @@ struct StartStatus {
     boot::NetworkStackStatusCell stackStatus;
     /// Whether a return to the safe image failed.
     boot::SafeReturnStatusCell safeReturn;
+    /// State of the setup access point, also read by the pages.
+    setup_ap::ApStateCell apState;
 };
 
 // uses-cert: stamp GOLD 6B8E-9B68-D2AB-9CE1
@@ -352,7 +358,7 @@ struct SupervisionParts {
 
 /// Decisions of the boot: the health source, the application, the stop
 /// condition of the loops, the confirm task and the Wi-Fi sampling task.
-// uses-cert: stamp GOLD AB30-3C4C-98E3-4861
+// uses-cert: stamp GOLD 3BC3-8E3D-35EE-549F
 struct Supervision {
     /// Builds the decisions over the parts they are given and over what the
     /// confirmation waits for.
@@ -368,8 +374,8 @@ struct Supervision {
     boot_shell::PermanentRun run;
     /// Confirm loop, started as a task of the system.
     boot_shell::ConfirmTask confirm;
-    /// The join with saved credentials, then the station and the roaming.
-    boot::PeriodicPair wifiWork;
+    /// Join, station, roaming and setup access point.
+    WifiWork wifiWork;
     /// Wi-Fi sampling loop, its own supervised task: it joins again a lost
     /// link, whatever the confirm task is doing.
     boot_shell::PeriodicTask wifiTask;
@@ -449,7 +455,7 @@ struct BleSide {
 
 /// The whole board, built in dependency order. It lives in the frame of the
 /// entry point, which parks instead of returning.
-// uses-cert: stamp GOLD 8398-6087-6A6A-04D9
+// uses-cert: stamp GOLD 83DE-1B7E-C97E-8ABF
 struct Board {
     /// Builds every group over the seams it holds.
     Board();

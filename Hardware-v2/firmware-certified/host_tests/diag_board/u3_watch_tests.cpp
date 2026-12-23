@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BD27-0694-26D2-5631
+// uses-cert: stamp-file GOLD 465E-CDD8-4B7C-EF0F
 /// @file
 /// Host tests of the verdict of U3 after the boot, over the real filesystem
 /// service on a fake volume.
@@ -28,53 +28,16 @@
 #include "storage/fs_worker.hpp"
 #include "storage_shell/storage_shell_constants.hpp"
 #include "svc_shell/services_shell_constants.hpp"
+#include "u3_watch_fakes.hpp"
 
 namespace {
 
 using diag::Outcome;
 using diag_test::expectReading;
-using storage::U3Probe;
-
-/// An instant of the clock.
-// uses-cert: stamp GOLD 57B4-2891-247D-A900
-core::Instant<core::ms> at(core::Delay<core::ms> sinceBoot)
-{
-    return core::Instant<core::ms>{sinceBoot};
-}
-
-/// What the boot found on a good part.
-// uses-cert: stamp GOLD EC22-E2FE-B34C-6FB9
-storage::U3Look goodLook()
-{
-    return {.outcome = {},
-            .identity = {.part = storage::FlashPart::Gd25q128,
-                         .readId = diag_test::kGd25q128Id},
-            .probe = U3Probe::read(diag_test::kGd25q128Id)};
-}
-
-/// What the boot found when no ID came.
-// uses-cert: stamp GOLD 61EE-810C-3095-0E79
-storage::U3Look badLook()
-{
-    return {.outcome = std::unexpected{platform::PlatformError::Driver},
-            .identity = {},
-            .probe = U3Probe::failed()};
-}
-
-/// The chip as its owner answers it.
-// uses-cert: stamp GOLD D532-E1D8-0FBE-7412
-class FakeIdentity final : public storage::IExternalFlashIdentity {
-public:
-    // uses-cert: stamp GOLD 9EEA-DC76-F0B7-E355
-    [[nodiscard]] platform::PlatformResult<storage::JedecId> readId() override
-    {
-        count.noteRead();
-        return answer;
-    }
-
-    platform::PlatformResult<storage::JedecId> answer{diag_test::kGd25q128Id};
-    diag_test::ReadCount count;
-};
+using u3_watch_test::at;
+using u3_watch_test::badLook;
+using u3_watch_test::FakeIdentity;
+using u3_watch_test::goodLook;
 
 /// What the filesystem service works on.
 // uses-cert: stamp GOLD 4B74-015D-6603-E560
@@ -478,6 +441,22 @@ TEST(U3Watch, DoesNotReadAfterAFailedBootLook)
     rig.watch.tick(at(diag_test::kAtRefresh));
     EXPECT_EQ(rig.identity.count.reads, 0);
     expectReading(rig.flash, Outcome::Failed, "spi_error");
+}
+
+// uses-cert: stamp GOLD ED88-C414-A309-18D3
+TEST(U3Watch, FollowsAVolumeGivenAfterTheBoot)
+{
+    Rig owner;
+    owner.fakes.volume.mountResult =
+        std::unexpected{platform::PlatformError::Driver};
+    owner.boot(goodLook());
+    diag::FlashU3Check flash;
+    diag::U3Watch watch{flash, owner.identity};
+    watch.booted(goodLook(), at(diag_test::kFirstReadAt));
+    watch.watchVolume(owner.service);
+    watch.tick(at(diag_test::kAtRefresh));
+    EXPECT_EQ(owner.identity.count.reads, 0);
+    expectReading(flash, Outcome::Failed, "volume_unavailable");
 }
 
 /// One formatting block at its worst, with the period before the next look,

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C3E2-0B3C-12BC-751E
+// uses-cert: stamp-file GOLD 3E12-61D0-11B3-52BC
 /// @file
 /// Values of the adapter tests, kept here so that the test sources hold no
 /// number.
@@ -124,5 +124,8 @@ constexpr std::size_t kConcurrentReapplies = 20;
 constexpr std::chrono::milliseconds kReplyWait{200};
 constexpr std::chrono::milliseconds kReplyDelay{60};
 constexpr std::chrono::milliseconds kReplySlack{300};
+
+/// Readings taken, and periods run, by two tasks at once.
+constexpr int kConcurrentReads = 500;
 
 }  // namespace dsp_ports::test

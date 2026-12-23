@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4200-C9D7-9B47-CEE3
+// uses-cert: stamp-file GOLD FE83-5649-2E82-09B6
 /// @file
 /// The audio side of the board: SPI2 shared by the tuner and the DSP, and
 /// the DSP with its own task.
@@ -135,14 +135,15 @@ DspTask::DspTask(const DspTaskParts& parts)
 }
 
 /// The DSP asks the analog supply from the view of the gate.
-// uses-cert: stamp GOLD 4662-6F3B-D624-FBAB
+// uses-cert: stamp GOLD 5FAD-FA93-DD8A-098F
 DspSide::DspSide(platform::ISpiDevice& device, PlatformSide& side,
                  const analog_views::AnalogGateView& analog,
                  const core::IMonotonicClock& uptime)
     : clock(uptime),
       chip(device, side, analog),
       program(chip, analog),
-      sound(chip, program.registers)
+      sound(chip, program.registers),
+      health(exchange.snapshot, analog)
 {
 }
 
@@ -164,39 +165,32 @@ AudioSide::AudioSide(const ServicesParts& parts,
 {
 }
 
-namespace {
-
-/// Fails the DSP check with the reason, so that /api/diag tells it and the
-/// image is never confirmed.
-// uses-cert: stamp GOLD 2D64-1B2C-0651-3E77
-void reportBadProgram(Board& board)
+// uses-cert: stamp GOLD 0091-3D11-39D2-C86F
+void registerDspCheck(Board& board)
 {
-    Diagnostics& diagnostics = board.diagnostics;
-    diagnostics.dspProgram.publish(diag::makeReading(
-        diag::Outcome::Failed, kDspBadProgramDetail,
-        board.base.platform.memory.clock.nowMs()));
-    static_cast<void>(diagnostics.peripherals.add(diag::PeripheralCheck::Dsp,
-                                                  diagnostics.dspProgram));
+    static_cast<void>(board.diagnostics.peripherals.add(
+        diag::PeripheralCheck::Dsp, board.services.audio.dsp.health));
 }
 
-}  // namespace
-
-// uses-cert: stamp GOLD 9FF9-1F17-9F5C-041E
+// uses-cert: stamp GOLD EA3E-7BF8-8404-AB09
 void startDsp(Board& board)
 {
     Services& services = board.services;
     DspSide& dsp = services.audio.dsp;
     if (!dsp.program.image) {
-        reportBadProgram(board);
+        dsp.health.reportBadProgram(dsp.clock.now());
         return;
     }
     const analog_views::AnalogGateView& analog =
         board.base.confirmation.analog;
-    dsp.core.emplace(DspCoreParts{dsp.chip, dsp.program, dsp.sound, analog});
-    dsp.task.emplace(DspTaskParts{*dsp.core, dsp.sound, dsp.exchange,
-                                  dsp.clock, board.base.link,
-                                  board.supervision.run});
-    static_cast<void>(dsp.task->task.start());
+    DspStarted& started = dsp.started;
+    started.core.emplace(
+        DspCoreParts{dsp.chip, dsp.program, dsp.sound, analog});
+    started.task.emplace(DspTaskParts{*started.core, dsp.sound, dsp.exchange,
+                                      dsp.clock, board.base.link,
+                                      board.supervision.run, analog});
+    dsp.health.watch();
+    static_cast<void>(started.task->task.start());
 }
 
 // uses-cert: stamp GOLD 902D-E660-22B8-0F21

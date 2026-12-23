@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C6B4-7169-9A91-EDF1
+// uses-cert: stamp-file GOLD 25BF-CB32-28BE-C401
 /// @file
 /// Stations to JSON and requests of the station endpoints from JSON.
 
@@ -35,6 +35,18 @@ std::expected<Value, ApiError> asRequest(
 {
     return std::move(made).transform_error(
         [](svc::StationError) { return ApiError::OutOfRange; });
+}
+
+/// The name a text spells: InvalidName when it is empty.
+// uses-cert: stamp GOLD 7833-66B4-F7BD-29CA
+std::expected<svc::StationName, ApiError> nameOf(std::string_view text)
+{
+    return svc::StationName::make(text).transform_error(
+        [](svc::StationError error) {
+            return error == svc::StationError::EmptyName
+                       ? ApiError::InvalidName
+                       : ApiError::OutOfRange;
+        });
 }
 
 /// Writes where a DAB station is.
@@ -100,14 +112,14 @@ std::expected<std::optional<svc::PresetSlot>, ApiError> slotOf(
 }
 
 /// The name and the preset key of the body.
-// uses-cert: stamp GOLD 9D39-3B63-D2B6-98B9
+// uses-cert: stamp GOLD 9C7B-92C8-27D1-8B05
 std::expected<StationLabel, ApiError> labelOf(const JsonObject &body)
 {
     const auto text = body.text(keys::kName);
     if (!text) {
         return std::unexpected(text.error());
     }
-    const auto name = asRequest(svc::StationName::make(*text));
+    const auto name = nameOf(*text);
     if (!name) {
         return std::unexpected(name.error());
     }
@@ -160,12 +172,15 @@ std::expected<svc::Station, ApiError> dabStation(const JsonObject &body,
 }
 
 /// The station of the band the body names.
-// uses-cert: stamp GOLD 3FB3-99F0-258D-B548
+// uses-cert: stamp GOLD A4C8-BDD0-4E0F-2DC2
 std::expected<svc::Station, ApiError> stationOf(const JsonObject &body)
 {
-    const auto band = body.text(keys::kBand);
     const auto label = labelOf(body);
-    if (!band || !label) {
+    if (!label) {
+        return std::unexpected(label.error());
+    }
+    const auto band = body.text(keys::kBand);
+    if (!band) {
         return std::unexpected(ApiError::MissingField);
     }
     if (*band == tokens::kBandFm) {
