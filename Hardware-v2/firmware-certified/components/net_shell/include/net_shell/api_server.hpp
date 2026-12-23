@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 454E-FC71-CD56-B412
+// uses-cert: stamp-file GOLD 16E9-F59A-A164-28D3
 /// @file
 /// Registers the application API on the HTTP server of the boot path.
 ///
@@ -99,13 +99,15 @@ struct StationApiEndpoints {
     boot::IEndpoint& tune;
 };
 
-/// The endpoints of the battery declaration, both POST.
-// uses-cert: stamp GOLD 28FF-244E-A76B-EA34
+/// The endpoints of the battery: its declaration and its reading.
+// uses-cert: stamp GOLD E29A-6E0E-4918-0688
 struct BatteryApiEndpoints {
     /// POST that a battery is fitted.
     boot::IEndpoint& yes;
     /// POST that no battery is fitted.
     boot::IEndpoint& no;
+    /// GET the reading of the gauge and of the charger.
+    boot::IEndpoint& reading;
 };
 
 /// The sources of the gzip pages; they outlive the server.
@@ -120,7 +122,7 @@ struct PageContents {
 };
 
 /// The endpoints of Wi-Fi and system, all on the server task.
-// uses-cert: stamp GOLD 4297-AAC1-D679-7E6F
+// uses-cert: stamp GOLD 7776-C23C-0333-CDF9
 struct SystemApiEndpoints {
     /// POST the Wi-Fi credentials.
     boot::IEndpoint& wifiProvision;
@@ -130,7 +132,7 @@ struct SystemApiEndpoints {
     boot::IEndpoint& safe;
     /// GET and POST the standby.
     boot::IEndpoint& power;
-    /// The battery declaration.
+    /// The battery declaration and reading.
     BatteryApiEndpoints battery;
     /// GET the running version.
     boot::IEndpoint& version;

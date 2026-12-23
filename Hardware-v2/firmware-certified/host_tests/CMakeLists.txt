@@ -1619,6 +1619,8 @@ add_library(net_api
   ../components/net_api/src/power_endpoint.cpp
   ../components/net_api/src/platform_answers.cpp
   ../components/net_api/src/battery_endpoint.cpp
+  ../components/net_api/src/battery_reading_codec.cpp
+  ../components/net_api/src/battery_reading_endpoint.cpp
   ../components/net_api/src/timer_codec.cpp
   ../components/net_api/src/sleep_endpoint.cpp
   ../components/net_api/src/local_minute.cpp
@@ -1968,6 +1970,12 @@ target_include_directories(battery_endpoint_tests PRIVATE power_core)
 target_link_libraries(battery_endpoint_tests PRIVATE net_api
   GTest::gtest_main)
 add_test(NAME battery_endpoint_tests COMMAND battery_endpoint_tests)
+
+add_executable(battery_reading_tests net_api/battery_reading_tests.cpp)
+target_include_directories(battery_reading_tests PRIVATE power_core)
+target_link_libraries(battery_reading_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME battery_reading_tests COMMAND battery_reading_tests)
 
 add_executable(enhancement_endpoint_tests
   net_api/enhancement_endpoint_tests.cpp)

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D117-2804-82E2-F8DE
+// uses-cert: stamp-file GOLD 4586-626D-6B74-1B17
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -57,6 +57,7 @@
 #include "diag_board/gauge_check.hpp"
 #include "diag_radio/radio_checks.hpp"
 #include "audio_wiring.hpp"
+#include "battery_routes.hpp"
 #include "bt_speaker_side.hpp"
 #include "u3_wiring.hpp"
 #include "station_routes.hpp"
@@ -151,7 +152,7 @@ struct Diagnostics {
 
 /// The power stores and the power side: the declared battery, the stored
 /// preference, the dispatcher of the preset token and the side itself.
-// uses-cert: stamp GOLD 1ECB-55B3-5C5C-C038
+// uses-cert: stamp GOLD E65C-8E11-5B4D-F928
 struct PowerStores {
     /// Builds the stores over the NVS seam and the side over the platform.
     PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs);
@@ -164,6 +165,8 @@ struct PowerStores {
     commands::CommandDispatcher dispatcher;
     /// Charge keeper, power monitor and analog control.
     composition::PowerSide side;
+    /// The last status of the monitor, for the battery reading.
+    power::PowerStatusCell status;
 };
 
 /// What the services task is built over.
@@ -363,16 +366,19 @@ struct DiagRoute {
 };
 
 /// The routes about the board itself: its diagnostics and its system.
-// uses-cert: stamp GOLD D40B-E3F4-29C3-76C6
+// uses-cert: stamp GOLD B9FC-8AEC-EB96-9412
 struct BoardRoutes {
-    /// Builds both over the start and the command gate.
+    /// Builds all three over the start, the command gate and the power
+    /// stores.
     BoardRoutes(const ServicesParts& parts, const SystemSources& start,
-                const api::ICommandGate& gate);
+                const api::ICommandGate& gate, const PowerStores& power);
 
     /// GET /api/diag.
     DiagRoute diag;
     /// Version, Wi-Fi, safe image and pages.
     SystemRoutes system;
+    /// GET /api/system/battery.
+    BatteryRoute battery;
 };
 
 /// The application API of this image: diagnostics, analog, tuner, seek,
