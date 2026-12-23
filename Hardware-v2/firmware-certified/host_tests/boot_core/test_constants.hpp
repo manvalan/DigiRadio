@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E46F-244B-DE38-B275
+// uses-cert: stamp-file GOLD 80E2-46F7-F919-460F
 /// @file
 /// Constants used only by the host tests of the boot core.
 #pragma once
@@ -118,7 +118,37 @@ constexpr core::Delay<core::ms> kReleaseAfterWindow{5500};
 constexpr core::Delay<core::ms> kReleaseSeen{5520};
 
 /// Longest the sampling of the button may last: window plus hold.
-constexpr core::Delay<core::ms> kExpectedSamplingLimit{8000};
+constexpr core::Delay<core::ms> kExpectedSamplingLimit{15000};
+
+/// Window in which a press of BOOT must start.
+constexpr core::Delay<core::ms> kExpectedWindow{5000};
+
+/// Time BOOT must stay pressed to pick the safe image (Michele, 23/12).
+constexpr core::Delay<core::ms> kExpectedHold{10000};
+
+/// A hold just short of the expected one.
+constexpr core::Delay<core::ms> kShortHold{9900};
+
+/// Release of a press that has been held for almost the whole hold.
+constexpr core::Delay<core::ms> kEarlyReleaseHold{9000};
+
+/// A press begun after the window has closed.
+constexpr core::Delay<core::ms> kPressAfterWindow{7000};
+
+/// Press begun early in the window, let go and begun again.
+constexpr core::Delay<core::ms> kFirstPress{500};
+
+/// Release of that first press.
+constexpr core::Delay<core::ms> kFirstRelease{4000};
+
+/// Second press, still inside the window.
+constexpr core::Delay<core::ms> kSecondPress{4500};
+
+/// Hold that is short alone and long enough only if added to the first press.
+constexpr core::Delay<core::ms> kPartialHold{8000};
+
+/// Wait after which a hold begun by the second press is complete.
+constexpr core::Delay<core::ms> kSecondPressCompleted{14500};
 
 /// Confirmations raced against the consent route, one fresh cycle each.
 constexpr std::size_t kRaceRounds = 20;
