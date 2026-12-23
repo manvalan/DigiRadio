@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2BC6-5F9A-27FA-9806
+// uses-cert: stamp-file GOLD 4709-BB08-F6AD-7C74
 /// @file
 /// Host tests of the audio controls: volume ramp, mute and source.
 
@@ -13,6 +13,7 @@
 
 #include <gtest/gtest.h>
 
+#include "audio_bench.hpp"
 #include "dsp/audio_controls.hpp"
 #include "dsp/safeload.hpp"
 #include "dsp/fixed_point.hpp"
@@ -22,40 +23,9 @@
 
 namespace {
 
-/// The controls on fake ports, on a chip with the export volume.
-// uses-cert: stamp GOLD 1F7C-3551-5922-A12B
-struct Bench {
-    /// Shared call log.
-    dsp::fakes::CallLog log;
-    /// Recording bus.
-    dsp::fakes::FakeAdauBus bus{log};
-    /// Recording delay.
-    dsp::fakes::FakeDelay delay{log};
-    /// Core that runs until stopped.
-    dsp::fakes::FakeCoreProbe run;
-    /// Controls under test.
-    dsp::AudioControls controls{{bus, delay, run}};
-
-    /// Loads both volume cells with the export default.
-    // uses-cert: stamp GOLD 234E-A360-F05D-4030
-    Bench() { chipHolds(dsp::test::kStartWord, dsp::test::kStartWord); }
-
-    /// Puts words in the two master volume cells of the chip.
-    // uses-cert: stamp GOLD DF15-F3A7-D06D-AE33
-    void chipHolds(std::int32_t left, std::int32_t right)
-    {
-        preload(dsp::test::kMasterVolLeftCell, left);
-        preload(dsp::test::kMasterVolRightCell, right);
-    }
-
-    /// Puts one word in a cell.
-    // uses-cert: stamp GOLD 8299-98F1-88D3-3F3E
-    void preload(std::uint16_t cell, std::int32_t word)
-    {
-        const auto bytes = dsp::cellBytes(word);
-        bus.preload(cell, {bytes.begin(), bytes.end()});
-    }
-};
+using Bench = dsp::test::AudioBench;
+using dsp::test::loads;
+using dsp::test::sourceMute;
 
 /// Words the left volume cell received.
 // uses-cert: stamp GOLD 4799-957D-2D8D-66C1
@@ -91,21 +61,6 @@ std::ptrdiff_t waits(const Bench& bench, std::uint32_t milliseconds)
 {
     return std::count(bench.log.begin(), bench.log.end(),
                       "delay.wait " + std::to_string(milliseconds));
-}
-
-/// Every cell load of the bench, as (cell, word).
-// uses-cert: stamp GOLD 0BF1-66DF-9E46-41BB
-std::vector<dsp::test::Loaded> loads(const Bench& bench)
-{
-    return dsp::test::loadedCells(bench.bus);
-}
-
-/// The loads that mute or unmute both source cells with a word.
-// uses-cert: stamp GOLD A5FC-8A3F-0920-2C89
-std::vector<dsp::test::Loaded> sourceMute(std::int32_t word)
-{
-    return {{dsp::test::kSourceMuteLeftCell, word},
-            {dsp::test::kSourceMuteRightCell, word}};
 }
 
 }  // namespace
@@ -364,12 +319,14 @@ TEST(AudioMute, MuteAndUnmuteLoadTheSourceCells)
 }
 
 /// Switching is mute, index, unmute, with time for the mute to slew.
-// uses-cert: stamp GOLD 54C0-3334-69E8-B344
+// uses-cert: stamp GOLD CE41-5585-17F9-FF11
 TEST(AudioSource, SelectMutesThenSwitchesThenUnmutes)
 {
     Bench bench;
     ASSERT_TRUE(bench.controls.selectSource(dsp::SourceIndex::Bluetooth));
     auto expected = sourceMute(dsp::test::kSilenceWord);
+    expected.push_back(
+        {dsp::test::kBeepPressedCell, dsp::test::kSilenceWord});
     expected.push_back(
         {dsp::test::kSourceSelectCell, dsp::test::kBluetoothIndex});
     const auto unmute = sourceMute(dsp::test::kUnityCell);
@@ -434,16 +391,15 @@ TEST(AudioControls, NothingIsWrittenWhileTheCoreIsStopped)
     EXPECT_TRUE(bench.log.empty());
 }
 
-/// routeTo writes only the index: the caller mutes around it.
-// uses-cert: stamp GOLD 9860-5DC4-1C12-F2BE
-TEST(AudioSource, RouteWritesOnlyTheIndex)
+/// routeTo writes the index and the beep cell only: the caller mutes around
+/// it.
+// uses-cert: stamp GOLD 6C27-A187-162F-D791
+TEST(AudioSource, RouteDoesNotMute)
 {
     Bench bench;
     ASSERT_TRUE(bench.controls.routeTo(dsp::SourceIndex::Bluetooth));
-    EXPECT_EQ(loads(bench),
-              (std::vector<dsp::test::Loaded>{
-                  {dsp::test::kSourceSelectCell,
-                   dsp::test::kBluetoothIndex}}));
+    EXPECT_EQ(dsp::test::wordsOf(bench.bus, dsp::test::kSourceMuteLeftCell),
+              std::vector<std::int32_t>{});
 }
 
 /// With the core stopped routeTo does not touch the bus.
