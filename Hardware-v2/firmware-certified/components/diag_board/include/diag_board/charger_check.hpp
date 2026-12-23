@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 977E-4323-B01F-5379
+// uses-cert: stamp-file GOLD 49D8-356D-5C94-1C34
 /// @file
 /// Check of the BQ25896 charger.
 #pragma once
@@ -21,10 +21,15 @@ enum class SafeConfig : std::uint8_t { NotTried, Applied, Failed };
 /// configuration stays for the whole start. Without a declared battery the
 /// faults of the battery and of its thermistor do not fail it.
 ///
+/// A charger that REG14 did not identify was never written, so it may
+/// still be charging: the detail says so. A later read of REG14 that names
+/// a BQ25896 does not clear it: the check stays Failed with that detail
+/// until the next start, even if the charge has been turned off since.
+///
 /// An error NotPowered means the I2C bus was not opened. onSafeConfig()
 /// runs in the start, before the task that calls onStatus() exists; read()
 /// may run in any task. It writes to no chip.
-// uses-cert: stamp GOLD F580-2A22-4AFA-A99F
+// uses-cert: stamp GOLD 965F-8400-4303-7030
 class ChargerCheck final : public IDiagCheck,
                            public power::IChargerObserver {
 public:
@@ -35,10 +40,11 @@ public:
     {
     }
 
-    /// Records the outcome of the safe charge configuration.
+    /// Records the outcome of the safe charge configuration and whether
+    /// the charger was identified by its end.
     void onSafeConfig(
         const platform::PlatformResult<power::StartupReport>& report,
-        core::Instant<core::ms> at);
+        power::ChargerIdentity identity, core::Instant<core::ms> at);
 
     /// Records one real reading of the charger.
     void onStatus(
