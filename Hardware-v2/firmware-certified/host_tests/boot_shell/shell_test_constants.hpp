@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 60B8-B697-75A7-2575
+// uses-cert: stamp-file GOLD 8FD6-CE6E-F530-72BD
 /// @file
 /// Constants used only by the boot-shell host tests: byte patterns, image
 /// offsets and the ESP-IDF error codes the fakes return.
@@ -170,9 +170,6 @@ constexpr std::uint64_t kSubMillisecondMicros = 999;
 
 /// Delay the adapter tests ask for, in milliseconds.
 constexpr core::Delay<core::ms> kSampleDelay{20};
-
-/// Stack approved for the confirm task, which makes no TLS handshake.
-constexpr std::uint32_t kConfirmStackBytes = 4096;
 
 /// Stack size the task tests ask for, in words.
 constexpr std::uint32_t kSampleStackWords = 2048;
