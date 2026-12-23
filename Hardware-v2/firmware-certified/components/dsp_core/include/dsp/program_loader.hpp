@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 708F-BE54-3AAF-68E8
+// uses-cert: stamp-file GOLD F492-962B-9B56-7F61
 /// @file
 /// Download of the DSP program image into a chip already in SPI mode.
 #pragma once
@@ -8,6 +8,7 @@
 #include <span>
 
 #include "dsp/adau_bus.hpp"
+#include "dsp/adau_registers.hpp"
 #include "dsp/chip_words.hpp"
 #include "dsp/dsp_delay.hpp"
 #include "dsp/dsp_error.hpp"
@@ -19,7 +20,7 @@ namespace dsp {
 /// Writes the records of an image to the chip and nothing else: no EEPROM,
 /// no self boot. Memory is read back block by block; registers are not,
 /// because some clear themselves or are write-only.
-// uses-cert: stamp GOLD ECBF-6CB9-A936-A8DB
+// uses-cert: stamp GOLD 8AE7-ADE6-4C8E-9651
 class ProgramLoader {
 public:
     /// Uses the bus and the delay, which must outlive this object.
@@ -28,7 +29,8 @@ public:
         : bus_(bus), delay_(delay) {}
 
     /// Downloads the image, then succeeds only if the PLL reads locked and
-    /// the core reads running. The first failure ends the download.
+    /// the core reads running within kCoreStatusWindowMs. The first failure
+    /// ends the download.
     std::expected<void, DspError> load(
         const ProgramImage& image, const ImagePatch& patch);
 
@@ -48,6 +50,7 @@ private:
     std::expected<void, DspError> verifyBlock(
         std::uint16_t address, std::span<const std::uint8_t> block);
     std::expected<void, DspError> verifyStarted();
+    RegisterRead awaitCore(const AdauRegisters& registers);
 
     IAdauBus& bus_;
     IDspDelay& delay_;

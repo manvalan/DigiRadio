@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A1B7-D274-167D-D878
+// uses-cert: stamp-file GOLD 76F9-94D4-C78B-8D22
 /// @file
 /// The DSP service on fake hardware, shared by the host tests of the
 /// service and of its task tick.
@@ -73,7 +73,7 @@ private:
 };
 
 /// The fake hardware.
-// uses-cert: stamp GOLD F741-2E6C-6358-228F
+// uses-cert: stamp GOLD 8877-88F6-4601-584A
 struct Board {
     /// Calls on the fakes.
     dsp::fakes::CallLog log;
@@ -84,7 +84,7 @@ struct Board {
     /// Analog supply.
     dsp::fakes::FakeAnalogPower power;
     /// Slave port of the chip.
-    dsp::fakes::FakeAdauBus bus{log};
+    dsp::fakes::ScriptedCoreBus bus{log};
     /// Registers over the bus.
     dsp::AdauRegisters registers{bus};
     /// Time since boot.
