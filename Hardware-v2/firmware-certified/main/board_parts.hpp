@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 72B9-99C8-57CA-74C7
+// uses-cert: stamp-file GOLD 2C9D-815F-B490-CE0C
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -429,7 +429,7 @@ struct ApiSide {
 
 /// What the services read of the start: the network stack, the analog gate
 /// and the Bluetooth speaker.
-// uses-cert: stamp GOLD 9954-1896-68A6-D238
+// uses-cert: stamp GOLD 1766-5746-66E6-2134
 struct ServicesViews {
     /// Whether the network stack started.
     const boot::NetworkStackStatusCell& stack;
@@ -443,6 +443,8 @@ struct ServicesViews {
     BtPorts bluetooth;
     /// Where the power monitor publishes.
     power::PowerStatusCell& power;
+    /// The slot table, scanned for the original image.
+    boot::ISlotTable& slotTable;
 };
 
 /// The announcement of the board on the local network, tried again at a slow
@@ -465,7 +467,7 @@ struct MdnsSide {
 /// The slow works of the services loop that are not of the services: the
 /// announcement and the read of the release site, with the long worker that
 /// runs it and the long routes.
-// uses-cert: stamp GOLD 2214-662A-E3BD-63D1
+// uses-cert: stamp GOLD 9DCB-51CA-AD5A-D6A7
 struct UpkeepSide {
     /// Builds them; starts nothing.
     UpkeepSide(const ServicesParts& parts, const ServicesViews& views);
@@ -476,6 +478,8 @@ struct UpkeepSide {
     LongSide longWork;
     /// Submits the read while the image is on trial and the network is up.
     composition::SiteReadPeriodic siteRead;
+    /// The search of the original image, ticked after the read.
+    OriginalSearch original;
     /// The announcement, then the read.
     boot::PeriodicPair work;
 };

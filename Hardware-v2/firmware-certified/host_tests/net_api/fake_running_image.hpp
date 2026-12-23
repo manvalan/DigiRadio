@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD AFA1-C416-F80C-AD89
+// uses-cert: stamp-file GOLD 5762-BEFF-EB11-9E17
 /// @file
 /// The running image and the station address the version tests answer with.
 #pragma once
 
+#include <array>
 #include <optional>
 
 #include "api/running_image.hpp"
@@ -11,6 +12,9 @@
 #include "api/site_approval_status.hpp"
 #include "api/station_address.hpp"
 #include "api/trial_progress.hpp"
+#include "api/version_endpoint.hpp"
+#include "boot/original_image.hpp"
+#include "boot/slot_states.hpp"
 #include "api_test_constants.hpp"
 #include "fake_diag_source.hpp"
 #include "release_test_constants.hpp"
@@ -146,6 +150,66 @@ public:
     {
         reads.note();
         return answer;
+    }
+};
+
+/// Two confirmed slots, booting the first; each answer can be changed.
+// uses-cert: stamp GOLD FEBF-0F5D-96D8-7DE2
+class FakeSlotStates final : public boot::ISlotStates {
+public:
+    /// State of each slot; empty when its read fails.
+    std::array<std::optional<boot::SlotState>, boot::kOtaSlotCount> states{
+        boot::SlotState::Valid, boot::SlotState::Valid};
+    /// The boot slot; empty when it cannot be read.
+    std::optional<core::SlotIndex> boot =
+        core::SlotIndex::fixed(core::Id<core::SlotTag>{0});
+
+    /// The scripted state.
+    // uses-cert: stamp GOLD 066C-D33E-B3B7-E995
+    [[nodiscard]] std::optional<boot::SlotState> stateOf(
+        core::SlotIndex slot) const override
+    {
+        return states.at(slot.value().value());
+    }
+
+    /// The scripted boot slot.
+    // uses-cert: stamp GOLD 20CA-7B71-1F0F-ECE3
+    [[nodiscard]] std::optional<core::SlotIndex> bootSlot() const override
+    {
+        return boot;
+    }
+};
+
+/// What is known of the original image: nothing until the test says.
+// uses-cert: stamp GOLD FB10-593D-7770-2EBD
+class FakeOriginalImage final : public boot::IOriginalImage {
+public:
+    /// What the port answers.
+    boot::OriginalImage answer{};
+
+    /// The scripted knowledge.
+    // uses-cert: stamp GOLD DBEF-2EBB-E0DF-905B
+    [[nodiscard]] boot::OriginalImage known() const override
+    {
+        return answer;
+    }
+};
+
+/// The fakes of what is read about the images of the flash.
+// uses-cert: stamp GOLD 0B73-0B5E-C7E2-333B
+struct FlashFakes {
+    /// The running image.
+    FakeRunningImage image;
+    /// What the OTA data says.
+    FakeSlotStates states;
+    /// What is known of the original.
+    FakeOriginalImage original;
+
+    /// The three as the version route takes them.
+    // uses-cert: stamp GOLD DA6F-F0BB-0A16-E1F1
+    [[nodiscard]] api::ImagePorts ports()
+    {
+        return {image, states, original};
     }
 };
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5E74-C07F-F72A-F92C
+// uses-cert: stamp-file GOLD 6AB8-F9A3-93E0-511E
 /// @file
 /// GET /api/system/version over fake ports.
 #include <gtest/gtest.h>
@@ -22,7 +22,14 @@ constexpr std::string_view kFeatureList =
     R"("features":["tuner","stations","audio","diag","analog","wifi",)"
     R"("system","timer","clock","radio_tools","dsp","bluetooth","speaker",)"
     R"("page",)"
-    R"("update","battery"]})";
+    R"("update","battery"],)";
+
+/// The slot members while both are confirmed and the original not yet found.
+constexpr std::string_view kUnsearchedSlots =
+    R"("boot_slot":"ota_0","slots":[)"
+    R"({"name":"ota_0","state":"valid","original":false},)"
+    R"({"name":"ota_1","state":"valid","original":false}],)"
+    R"("safe_sha256":null})";
 
 /// The members of the trial while the image is confirmed.
 const std::string kNoTrial =
@@ -43,25 +50,27 @@ constexpr std::string_view kNotTried =
 /// The features of a composition with every route group.
 const api::ComposedFeatures kEveryGroup{api::kRouteGroups};
 
-/// The ports an update waits for.
-// uses-cert: stamp GOLD F456-0645-7487-73F1
+/// The ports an update waits for, and the trial.
+// uses-cert: stamp GOLD 0087-6533-2018-BD94
 struct UpdateFakes {
     /// The release site.
     api_test::FakeSiteApprovalStatus site;
     /// The copy of the home network.
     api_test::FakeSafeNetworkStatus safeNetwork;
+    /// The trial.
+    api_test::FakeTrialProgress trial;
 };
 
-// uses-cert: stamp GOLD CCFD-FB5A-B9BC-53BA
+// uses-cert: stamp GOLD F09B-FA18-58D9-8B0F
 struct Rig {
-    api_test::FakeRunningImage image;
+    api_test::FlashFakes flash;
     api_test::FakeStationAddress station;
     api_test::FakeCommandGate gate;
     api_test::FakeSafeApName safeAp;
-    api_test::FakeTrialProgress trial;
     UpdateFakes update;
     api::VersionEndpoint endpoint{
-        {image, station, gate, safeAp, trial,
+        {flash.ports(), station, gate, safeAp,
+         update.trial,
          {update.site, update.safeNetwork}, kEveryGroup}};
 
     // uses-cert: stamp GOLD CB1E-A972-0BB4-9DAD
@@ -71,7 +80,7 @@ struct Rig {
     }
 };
 
-// uses-cert: stamp GOLD 7D77-38A2-C36A-97CC
+// uses-cert: stamp GOLD 430B-09AA-FCFF-3DB1
 std::string bodyWith(const std::string& middle,
                      const std::string& progress = kNoTrial,
                      std::string_view site = "not_checked")
@@ -80,7 +89,8 @@ std::string bodyWith(const std::string& middle,
            R"("version":"1.2.0","sha256":")" +
            std::string(api_test::kDigestHex) + "\"," + kElf + middle + kSafeAp +
            progress + R"("site_approval":")" + std::string(site) + "\"," +
-           std::string(kNotTried) + std::string(kFeatureList);
+           std::string(kNotTried) + std::string(kFeatureList) +
+           std::string(kUnsearchedSlots);
 }
 
 }  // namespace
@@ -99,12 +109,12 @@ TEST(VersionEndpoint, AnswersTheContractBody)
     EXPECT_EQ(rig.gate.asked, commands::CommandId::Status);
 }
 
-// uses-cert: stamp GOLD C409-40E6-756C-B998
+// uses-cert: stamp GOLD 296A-DD28-795E-7BCA
 TEST(VersionEndpoint, SaysTheSlotAndTheTrial)
 {
     Rig rig;
-    rig.image.answer->slot = api::BootSlot::Ota1;
-    rig.image.answer->trial = api::TrialState::Trial;
+    rig.flash.image.answer->slot = api::BootSlot::Ota1;
+    rig.flash.image.answer->trial = api::TrialState::Trial;
 
     const auto response = rig.get();
 
@@ -127,23 +137,23 @@ TEST(VersionEndpoint, AnUnknownAddressIsNull)
               bodyWith(R"("slot":"ota_0","trial":false,"ip":null,)"));
 }
 
-// uses-cert: stamp GOLD 71C5-622D-BEA0-3447
+// uses-cert: stamp GOLD C832-B0A4-E7B1-96D1
 TEST(VersionEndpoint, AConfirmedImageDoesNotAskTheTrial)
 {
     Rig rig;
-    rig.trial.answer = std::unexpected(PortFailure::Unavailable);
+    rig.update.trial.answer = std::unexpected(PortFailure::Unavailable);
 
     EXPECT_EQ(rig.get().status, boot::HttpStatus::Ok);
-    EXPECT_EQ(rig.trial.reads.count, 0U);
+    EXPECT_EQ(rig.update.trial.reads.count, 0U);
 }
 
-// uses-cert: stamp GOLD 22B5-83BC-AAD7-43DB
+// uses-cert: stamp GOLD A222-9694-281A-3FDD
 TEST(VersionEndpoint, AFailedTrialOrAccessPointAnswersItsFailure)
 {
     for (const PortFailure failure : api_test::kAllFailures) {
         Rig trial;
-        trial.image.answer->trial = api::TrialState::Trial;
-        trial.trial.answer = std::unexpected(failure);
+        trial.flash.image.answer->trial = api::TrialState::Trial;
+        trial.update.trial.answer = std::unexpected(failure);
         Rig safeAp;
         safeAp.safeAp.answer = std::unexpected(failure);
 
@@ -152,12 +162,12 @@ TEST(VersionEndpoint, AFailedTrialOrAccessPointAnswersItsFailure)
     }
 }
 
-// uses-cert: stamp GOLD 9831-1564-5DDB-E397
+// uses-cert: stamp GOLD 75DD-4D3C-3185-5499
 TEST(VersionEndpoint, AFailedPortAnswersItsFailure)
 {
     for (const PortFailure failure : api_test::kAllFailures) {
         Rig image;
-        image.image.answer = std::unexpected(failure);
+        image.flash.image.answer = std::unexpected(failure);
         Rig station;
         station.station.answer = std::unexpected(failure);
 
@@ -166,18 +176,18 @@ TEST(VersionEndpoint, AFailedPortAnswersItsFailure)
     }
 }
 
-// uses-cert: stamp GOLD 8ED2-0398-8FC7-C48F
+// uses-cert: stamp GOLD 8095-0BAA-F491-EB4D
 TEST(VersionEndpoint, ADeniedCommandReachesNoPort)
 {
     Rig rig;
     rig.gate.answer = commands::Verdict::Denied;
 
     api_test::expectForbidden(rig.get());
-    EXPECT_EQ(rig.image.reads.count, 0U);
+    EXPECT_EQ(rig.flash.image.reads.count, 0U);
     EXPECT_EQ(rig.station.reads.count, 0U);
 }
 
-// uses-cert: stamp GOLD 566D-8CB2-0D79-8E13
+// uses-cert: stamp GOLD FCAA-3E52-4659-F320
 TEST(VersionEndpoint, OnlyGetIsServed)
 {
     Rig rig;
@@ -186,7 +196,7 @@ TEST(VersionEndpoint, OnlyGetIsServed)
          {HttpMethod::Post, HttpMethod::Put, HttpMethod::Delete}) {
         api_test::expectNotServed(rig.endpoint, method);
     }
-    EXPECT_EQ(rig.image.reads.count, 0U);
+    EXPECT_EQ(rig.flash.image.reads.count, 0U);
 }
 
 // uses-cert: stamp GOLD D406-1B77-2969-BCF8
@@ -211,16 +221,16 @@ TEST(VersionEndpoint, SaysWhatTheSiteAnswered)
     }
 }
 
-// uses-cert: stamp GOLD A0E7-8832-F1EA-4F7E
+// uses-cert: stamp GOLD 599F-6078-EBB9-AFCF
 TEST(VersionEndpoint, ListsOnlyTheGroupsTheCompositionRegistered)
 {
     Rig rig;
     api::ComposedFeatures composed;
     const api::UpdateStatusPorts update{rig.update.site,
                                         rig.update.safeNetwork};
-    api::VersionEndpoint endpoint{{rig.image, rig.station, rig.gate,
-                                   rig.safeAp, rig.trial, update,
-                                   composed}};
+    api::VersionEndpoint endpoint{
+        {rig.flash.ports(), rig.station,
+         rig.gate, rig.safeAp, rig.update.trial, update, composed}};
     const std::array<api::RouteGroup, 1> page{
         {{api::Feature::Page, api::kRootPageRoutes}}};
     composed.add(page);
@@ -228,7 +238,7 @@ TEST(VersionEndpoint, ListsOnlyTheGroupsTheCompositionRegistered)
     const auto response =
         endpoint.handle(api_test::requestOf(HttpMethod::Get));
 
-    EXPECT_NE(response.body.find(R"("features":["page"]})"),
+    EXPECT_NE(response.body.find(R"("features":["page"],)"),
               std::string::npos);
     EXPECT_EQ(response.body.find(R"("bluetooth")"), std::string::npos);
 }
@@ -272,4 +282,60 @@ TEST(VersionEndpoint, TheStandInNeverSaysCopied)
     const api::NoSafeNetworkCopy standIn;
 
     EXPECT_EQ(standIn.state(), api::SafeNetworkState::NotTried);
+}
+
+// uses-cert: stamp GOLD B2F2-B3B3-3B8B-4BF0
+TEST(VersionEndpoint, SaysWhichSlotHoldsTheOriginalAndItsDigest)
+{
+    Rig rig;
+    rig.flash.original.answer.origins[1] = boot::SlotOrigin::Original;
+    rig.flash.original.answer.digest =
+        api::ImageDigest::fromHex(api_test::kOtherDigestHex)->digest();
+
+    const std::string expected =
+        std::string{R"("boot_slot":"ota_0","slots":[)"} +
+        R"({"name":"ota_0","state":"valid","original":false},)" +
+        R"({"name":"ota_1","state":"valid","original":true}],)" +
+        R"("safe_sha256":")" + std::string{api_test::kOtherDigestHex} +
+        R"("})";
+
+    EXPECT_NE(rig.get().body.find(expected), std::string::npos);
+}
+
+// uses-cert: stamp GOLD FF33-B2E0-C3DC-BA7C
+TEST(VersionEndpoint, NamesEveryStateAndAFailedReadIsNull)
+{
+    using boot::SlotState;
+    const std::pair<std::optional<SlotState>, std::string_view> rows[] = {
+        {SlotState::New, R"("new")"},
+        {SlotState::Pending, R"("pending")"},
+        {SlotState::Valid, R"("valid")"},
+        {SlotState::Invalid, R"("invalid")"},
+        {SlotState::Aborted, R"("aborted")"},
+        {SlotState::Undefined, R"("undefined")"},
+        {std::nullopt, "null"}};
+
+    for (const auto& [state, word] : rows) {
+        Rig rig;
+        rig.flash.states.states[1] = state;
+        const std::string member = R"({"name":"ota_1","state":)" +
+                                   std::string{word} + R"(,"original")";
+
+        EXPECT_NE(rig.get().body.find(member), std::string::npos) << member;
+    }
+}
+
+// uses-cert: stamp GOLD D218-58FF-742C-7560
+TEST(VersionEndpoint, NamesTheBootSlotOrNull)
+{
+    Rig rig;
+    rig.flash.states.boot =
+        core::SlotIndex::fixed(core::Id<core::SlotTag>{1});
+    EXPECT_NE(rig.get().body.find(R"("boot_slot":"ota_1",)"),
+              std::string::npos);
+
+    rig.flash.states.boot.reset();
+
+    EXPECT_NE(rig.get().body.find(R"("boot_slot":null,)"),
+              std::string::npos);
 }

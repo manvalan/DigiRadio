@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B0F7-5554-C43E-15B9
+// uses-cert: stamp-file GOLD E543-E7DA-0760-BD56
 /// @file
 /// Composition of the system routes of the API: the version, the Wi-Fi
 /// provisioning and scan, the legacy path of the safe image and the pages.
@@ -25,6 +25,7 @@
 #include "setup_ap_shell/idf_scan_api.hpp"
 #include "setup_ap_shell/page_ap_state.hpp"
 #include "setup_ap_shell/radio_scanner.hpp"
+#include "slot_wiring.hpp"
 
 namespace firmware {
 
@@ -72,7 +73,7 @@ struct VersionSources {
 };
 
 /// GET /api/system/version and what it reads.
-// uses-cert: stamp GOLD C8D2-469A-D49C-9162
+// uses-cert: stamp GOLD 265D-0AC8-1FE2-0717
 struct VersionRoute {
     /// Builds the sources and the route over the gate.
     VersionRoute(const ServicesParts& parts, const SystemSources& start,
@@ -80,6 +81,8 @@ struct VersionRoute {
 
     /// What the route reads.
     VersionSources sources;
+    /// What it says about the OTA slots.
+    SlotReadings slots;
     /// The route.
     api::VersionEndpoint endpoint;
 };
