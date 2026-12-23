@@ -314,6 +314,7 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/idf_boot_button.cpp
   ../components/boot_shell/src/nvs_read_only_session.cpp
   ../components/boot_shell/src/safe_wifi_credentials.cpp
+  ../components/boot_shell/src/nvs_safe_network_mirror.cpp
   ../components/boot_shell/src/passphrase_failure.cpp
   ../components/boot_shell/src/nvs_blob_store.cpp
   ../components/boot_shell/src/nvs_wifi_prod_store.cpp
@@ -4047,3 +4048,14 @@ target_link_libraries(joined_network_record_tests PRIVATE boot_core
   GTest::gtest_main)
 add_test(NAME joined_network_record_tests
   COMMAND joined_network_record_tests)
+
+add_executable(nvs_safe_network_mirror_tests
+  boot_shell/nvs_safe_network_mirror_tests.cpp)
+target_link_libraries(nvs_safe_network_mirror_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME nvs_safe_network_mirror_tests
+  COMMAND nvs_safe_network_mirror_tests)
+# Only one file may write the safe Wi-Fi namespace.
+add_test(NAME safe_wifi_single_writer COMMAND ${CMAKE_COMMAND}
+  -DROOT=${CMAKE_CURRENT_SOURCE_DIR}/..
+  -P ${CMAKE_CURRENT_SOURCE_DIR}/check_safe_wifi_writer.cmake)
