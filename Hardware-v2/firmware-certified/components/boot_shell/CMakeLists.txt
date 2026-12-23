@@ -12,10 +12,13 @@ idf_component_register(
         "src/idf_nvs_api.cpp"
         "src/idf_reset_api.cpp"
         "src/idf_app_api.cpp"
+        "src/idf_image_digest.cpp"
         "src/idf_gpio_api.cpp"
         "src/idf_restart_api.cpp"
         "src/deferred_restart.cpp"
         "src/idf_wifi_api.cpp"
+        "src/station_mode.cpp"
+        "src/nvs_board_ap_secret.cpp"
         "src/wifi_config_field.cpp"
         "src/network_stack.cpp"
         "src/idf_netif_api.cpp"
@@ -24,6 +27,7 @@ idf_component_register(
         "src/idf_deferring_api.cpp"
         "src/nvs_read_only_session.cpp"
         "src/safe_wifi_credentials.cpp"
+        "src/passphrase_failure.cpp"
         "src/nvs_blob_store.cpp"
         "src/nvs_wifi_prod_store.cpp"
         "src/wifi_station.cpp"
@@ -51,8 +55,16 @@ idf_component_register(
         "src/idf_clock_api.cpp"
         "src/idf_delay_api.cpp"
         "src/idf_task_api.cpp"
+        "src/idf_running_image.cpp"
+        "src/idf_site_api.cpp"
+        "src/idf_site_fetch.cpp"
+        "src/idf_mac_api.cpp"
+        "src/idf_safe_ap_name.cpp"
+        "src/idf_release_api.cpp"
+        "src/wifi_station_address.cpp"
     INCLUDE_DIRS "include"
-    REQUIRES core boot_core esp_partition app_update nvs_flash esp_driver_gpio
-             esp_app_format esp_system
+    REQUIRES core boot_core net_api esp_partition app_update nvs_flash
+             esp_driver_gpio
+             esp_app_format esp_system esp_hw_support
              freertos esp_wifi esp_netif esp_event esp_http_server
-             esp_http_client esp_timer)
+             esp_http_client esp-tls mbedtls esp_timer)

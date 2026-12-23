@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8F43-B76B-BB07-7D23
+// uses-cert: stamp-file GOLD 1C80-A6AC-E8E1-30BD
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -57,6 +57,8 @@
 #include "diag_board/gauge_check.hpp"
 #include "audio_wiring.hpp"
 #include "fs_wiring.hpp"
+#include "station_routes.hpp"
+#include "system_routes.hpp"
 #include "platform_side.hpp"
 #include "power_shell/nvs_analog_preference.hpp"
 #include "power_shell/nvs_battery_fitment.hpp"
@@ -255,7 +257,7 @@ struct TunerRoutes {
 };
 
 /// The ports the playing routes reach: the tuner and the DSP.
-// uses-cert: stamp GOLD C2B5-DC69-9030-3102
+// uses-cert: stamp GOLD DE93-E654-B4A5-9BA3
 struct PlayPorts {
     /// The tuner; Unavailable until the radio exists.
     api::ITunerControl& tuner;
@@ -263,6 +265,8 @@ struct PlayPorts {
     api::IAudioControl& audio;
     /// The scans; Unavailable until the radio exists.
     api::IRadioScan& scan;
+    /// The saved stations, kept by the services.
+    StationPorts stations;
 };
 
 /// The long routes of the radio that are composed: seek and station search.
@@ -280,7 +284,7 @@ struct RadioLongRoutes {
 
 /// What plays: the tuner routes, the long radio routes and the audio
 /// profile.
-// uses-cert: stamp GOLD B8D5-BAFE-80F7-CBF1
+// uses-cert: stamp GOLD 46ED-8DFD-257D-FE15
 struct PlayRoutes {
     /// Builds the routes over the ports and the command gate.
     PlayRoutes(const PlayPorts& ports, const api::ICommandGate& gate) noexcept;
@@ -291,6 +295,8 @@ struct PlayRoutes {
     RadioLongRoutes radio;
     /// GET and PUT /api/audio/profile: sound, source and volume.
     api::AudioProfileEndpoint profile;
+    /// The saved-station routes.
+    StationRoutes stations;
 };
 
 /// The four analog routes: power on and off, automatic power-on on and off.
@@ -337,6 +343,15 @@ struct LongSide {
     boot_shell::IdfDeferringApi deferring;
 };
 
+/// What the board routes of the API read of the services.
+// uses-cert: stamp GOLD C0B5-AE48-73FC-564D
+struct ApiSources {
+    /// What the system routes take of the start.
+    const SystemSources& system;
+    /// The filesystem, one entry of the diagnostics.
+    const FsSide& fs;
+};
+
 /// GET /api/diag and what it reads.
 // uses-cert: stamp GOLD BD02-0A63-95C5-E75A
 struct DiagRoute {
@@ -353,23 +368,36 @@ struct DiagRoute {
     api::DiagEndpoint endpoint;
 };
 
-/// The application API of this image: diagnostics, analog, tuner, seek and
-/// station search. The other routes, long ones included, answer 503
-/// not_composed until the stage that composes them; GET / serves the board
-/// page.
-// uses-cert: stamp GOLD 1EC8-5172-F3A7-B054
+/// The routes about the board itself: its diagnostics and its system.
+// uses-cert: stamp GOLD C790-FDA6-C480-A6FB
+struct BoardRoutes {
+    /// Builds both over what they read and the command gate.
+    BoardRoutes(const ServicesParts& parts, const ApiSources& sources,
+                const api::ICommandGate& gate);
+
+    /// GET /api/diag.
+    DiagRoute diag;
+    /// Version, Wi-Fi, safe image and pages.
+    SystemRoutes system;
+};
+
+/// The application API of this image: diagnostics, analog, tuner, seek,
+/// station search and system. The other routes, long ones included, answer
+/// 503 not_composed until the stage that composes them; GET / serves the
+/// board or the setup page.
+// uses-cert: stamp GOLD 0635-CAFD-D5F8-290C
 struct ApiSide {
     /// Builds the routes over the power side, the diagnostics, the ports
-    /// of what plays and the filesystem.
+    /// of what plays and what the board routes read.
     ApiSide(const ServicesParts& parts, PowerStores& power,
-            const PlayPorts& ports, const FsSide& fs);
+            const PlayPorts& ports, const ApiSources& sources);
 
     /// The answers of the routes not composed yet.
     NotComposed notComposed;
     /// The command registry on the HTTP channel.
     api::HttpCommandGate gate;
-    /// GET /api/diag.
-    DiagRoute diag;
+    /// Diagnostics and system routes.
+    BoardRoutes board;
     /// The analog routes.
     AnalogRoutes analog;
     /// The tuner routes and the audio profile.
@@ -380,16 +408,16 @@ struct ApiSide {
     net_shell::ApiServer server;
 };
 
-/// What the services read of the start: the network stack, the analog gate
-/// and the firmware update.
-// uses-cert: stamp GOLD 2B81-8493-E31B-F91B
+/// What the services read of the start: the network stack and the analog
+/// gate.
+// uses-cert: stamp GOLD E89E-CE06-3628-55B5
 struct ServicesViews {
     /// Whether the network stack started.
     const boot::NetworkStackStatusCell& stack;
     /// The view of the analog gate.
     const analog_views::AnalogGateView& analog;
-    /// Whether an update is being received.
-    const boot::IOtaState& update;
+    /// What the system routes of the API take.
+    SystemSources system;
 };
 
 /// The announcement of the board on the local network, tried again at a slow
@@ -411,7 +439,7 @@ struct MdnsSide {
 
 /// The services task, the power side and the loop it ticks, and the
 /// application API.
-// uses-cert: stamp GOLD B921-33B8-3B18-A50D
+// uses-cert: stamp GOLD BAD4-3BBA-6C83-8936
 struct Services {
     /// Builds the power side, the loop, the task, the radio side
     /// and the API over the views of the start; starts nothing.
@@ -424,8 +452,8 @@ struct Services {
     /// SPI2, the DSP and the services of the radio; before the loop, whose
     /// work ends in them.
     AudioSide audio;
-    /// The filesystem and the steps of the loop, whose list points at the
-    /// members above.
+    /// U3, the filesystem and the steps of the loop, whose list points at
+    /// the members above.
     ServicesLoop loop;
     /// The services loop, its own supervised task.
     boot_shell::PeriodicTask task;

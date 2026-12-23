@@ -1,7 +1,7 @@
-// uses-cert: stamp-file GOLD EC98-029F-A9B0-25C8
+// uses-cert: stamp-file GOLD DD06-4461-F768-741D
 /// @file
-/// The services loop of the board and the filesystem it serves: U3 on SPI3,
-/// the volume on it, the fs task and what health and diag read of them.
+/// The services loop of the board and the filesystem it serves: the volume
+/// on U3, the fs task and what health and diag read of them.
 #pragma once
 
 #include <atomic>
@@ -13,60 +13,29 @@
 #include "boot/periodic_compose.hpp"
 #include "boot/run_condition.hpp"
 #include "boot_shell/periodic_task.hpp"
-#include "diag_board/flash_u3_check.hpp"
-#include "diag_board/u3_watch.hpp"
-#include "platform_shell/idf_spi_host_api.hpp"
 #include "storage/file_store.hpp"
 #include "storage/fs_mount.hpp"
 #include "storage/fs_service.hpp"
 #include "storage/fs_worker.hpp"
-#include "storage/u3_boot_look.hpp"
 #include "storage_health/boot_ota_state.hpp"
-#include "storage_shell/esp_flash_identity.hpp"
-#include "storage_shell/external_flash_attach.hpp"
 #include "storage_shell/freertos_fs_queue.hpp"
-#include "storage_shell/idf_clock.hpp"
-#include "storage_shell/idf_esp_flash_api.hpp"
 #include "storage_shell/idf_littlefs_api.hpp"
-#include "storage_shell/idf_u3_pads.hpp"
-#include "storage_shell/idf_yield.hpp"
 #include "storage_shell/littlefs_volume.hpp"
 #include "storage_shell/monitor_heartbeat.hpp"
 #include "storage_shell/posix_file_io.hpp"
+#include "u3_wiring.hpp"
 
 namespace firmware {
 
 struct FsSide;
 struct Link;
 
-/// SPI3 and the one look at U3 of the boot.
-// uses-cert: stamp GOLD E5EB-143E-7F82-BB6E
-struct FsBus {
-    /// Names the host and the pads; touches nothing.
-    FsBus() noexcept;
-
-    /// The driver of SPI3.
-    platform_shell::IdfSpiHostApi spi;
-    /// The pads of U3.
-    storage_shell::IdfU3Pads pads;
-    /// Gives the processor away during the waits on U3.
-    storage_shell::IdfYield yield;
-    /// Measures those waits.
-    storage_shell::IdfClock clock;
-    /// The look, which leaves no raw device on the bus.
-    storage::U3BootLook look;
-};
-
-/// What makes U3 a partition, mounts it and reaches its files.
-// uses-cert: stamp GOLD 9D32-991B-A8E5-4218
+/// The library of the filesystem and the files it reaches.
+// uses-cert: stamp GOLD 7C58-E7D0-8CB0-105B
 struct FsFlash {
     /// Puts the files under the directory of the slides.
     FsFlash();
 
-    /// The device of U3 as esp_flash drives it.
-    storage_shell::IdfEspFlashApi api;
-    /// Hands U3 over to esp_flash.
-    storage_shell::ExternalFlashAttach attach{api};
     /// The filesystem library.
     storage_shell::IdfLittleFsApi calls;
     /// The files of the mounted volume.
@@ -88,7 +57,7 @@ struct FsSignals {
 };
 
 /// The volume on U3 and the one owner of it.
-// uses-cert: stamp GOLD 6575-5024-3303-1F36
+// uses-cert: stamp GOLD 5A85-212F-71D2-0497
 struct FsCore {
     /// Only an ID that the probe read from an idle U3 is attached.
     FsCore(FsSide& side, const storage::U3Probe& probe) noexcept;
@@ -101,18 +70,6 @@ struct FsCore {
     storage::FileStore files;
     /// Serialises mount, format and files.
     storage::FsService service;
-};
-
-/// Keeps the verdict of U3 true after the boot.
-// uses-cert: stamp GOLD 35A6-E0F5-B520-3217
-struct FsWatch {
-    /// Reads the ID through esp_flash, not while the volume erases.
-    FsWatch(FsSide& side, const FsCore& core) noexcept;
-
-    /// The ID of U3, read again.
-    storage_shell::EspFlashIdentity identity;
-    /// Feeds the check of U3.
-    diag::U3Watch watch;
 };
 
 /// The persistent fs task, which runs the formats.
@@ -129,46 +86,45 @@ struct FsRunner {
 };
 
 /// What exists once U3 has been looked at.
-// uses-cert: stamp GOLD 613E-13D8-316A-2CA5
+// uses-cert: stamp GOLD 7171-A2FE-A44F-D380
 struct FsStack {
-    /// Builds the volume, the watch and the task over the side.
+    /// Builds the volume and the task over the side.
     FsStack(FsSide& side, const storage::U3Probe& probe, Link& link,
             const boot::IRunCondition& run) noexcept;
 
     /// The volume and its service.
     FsCore core;
-    /// The watch of U3.
-    FsWatch watch;
     /// The fs task.
     FsRunner runner;
 };
 
 /// The filesystem of the board. Its tick is the short step of the services
 /// loop.
-// uses-cert: stamp GOLD E085-A406-2296-B241
+// uses-cert: stamp GOLD AE61-2462-ED04-C3C6
 struct FsSide final : public core::IPeriodic {
-    /// Builds what exists before the look at U3; touches nothing.
-    FsSide(Link& link, const boot::IOtaState& update) noexcept;
+    /// Builds what exists before the look at U3; touches nothing. U3 must
+    /// outlive the filesystem.
+    FsSide(Link& link, const boot::IOtaState& update, U3Side& u3) noexcept;
 
-    /// Looks at U3, builds the stack over what it found and starts the fs
-    /// task. Call it once, from the boot task, before the services task.
+    /// Builds the stack over what the look of U3 found, gives the volume to
+    /// U3 and its service to the watch, and starts the fs task. Call it
+    /// once, from the boot task, after U3Side::start() and before the
+    /// services task.
     void start(Link& link, const boot::IRunCondition& run);
 
-    /// Mounts or hands over a format, then watches U3.
+    /// Mounts or hands over a format.
     void tick(core::Instant<core::ms> now) override;
 
     /// The published state, Starting before start(). Any task may ask.
     [[nodiscard]] storage::FsSnapshot snapshot() const;
 
-    /// SPI3 and the look.
-    FsBus bus;
-    /// What reaches U3 after the look.
+    /// SPI3, the attach and the check of U3.
+    U3Side& u3;
+    /// The library and the files.
     FsFlash flash;
     /// Queue, heartbeat and update state.
     FsSignals signals;
-    /// The flash_u3 check.
-    diag::FlashU3Check check;
-    /// The volume, the watch and the task, from the start on.
+    /// The volume and the task, from the start on.
     std::optional<FsStack> stack;
     /// The service, for the other tasks, once the stack is whole.
     std::atomic<const storage::FsService*> published{nullptr};
@@ -211,15 +167,17 @@ private:
     const FsSide& side_;
 };
 
-/// What the services task ticks, and the filesystem that is one of its
-/// steps.
-// uses-cert: stamp GOLD BA74-4E5D-3E01-F54D
+/// What the services task ticks, with U3 and the filesystem, which are two
+/// of its steps.
+// uses-cert: stamp GOLD 9910-4CA8-5CCA-3D2F
 struct ServicesLoop {
     /// Builds the loop; starts nothing. The power side and the audio loop
     /// must outlive it.
     ServicesLoop(Link& link, const boot::IOtaState& update,
                  core::IPeriodic& power, core::IPeriodic& audio) noexcept;
 
+    /// U3 on SPI3.
+    U3Side u3;
     /// The filesystem on U3.
     FsSide fs;
     /// The steps of the loop, all ticked in order at every period. The list

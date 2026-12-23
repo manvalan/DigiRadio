@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FF1A-F42C-7922-599B
+// uses-cert: stamp-file GOLD 0106-2195-5F79-D9A2
 /// @file
 /// Host tests of the start order around the recovery: how long the button is
 /// followed after the window.
@@ -82,11 +82,11 @@ private:
 };
 
 /// A board whose BOOT button plays one press over the recovery window.
-// uses-cert: stamp GOLD 84B9-ED64-1AB3-5C5C
+// uses-cert: stamp GOLD EC25-9CBE-5D94-14F7
 class TimedPressTest : public ApplicationTest {
 protected:
     /// Runs the start order with the button following the press.
-    // uses-cert: stamp GOLD C37C-6212-03B3-6278
+    // uses-cert: stamp GOLD 4E2D-CF6A-DD82-DC8E
     [[nodiscard]] std::expected<boot::StartOutcome, boot::BootError> startWith(
         Press press)
     {
@@ -94,7 +94,7 @@ protected:
         boot::Services wired = services();
         boot::Application app(boot::Services{
             wired.guard, recoveryWith(button), wired.network, wired.health,
-            wired.selfTest, wired.conditions});
+            wired.selfTest, wired.conditions, wired.waysIn});
         return app.startOrder();
     }
 

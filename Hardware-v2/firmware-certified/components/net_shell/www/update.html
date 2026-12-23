@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aggiorna la radio</title>
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; margin: 0 auto;
+    max-width: 32rem; padding: 1rem; line-height: 1.45;
+    background: #f3f2ef; color: #1c1c1e; }
+  h1 { font-size: 1.5rem; }
+  button { display: block; width: 100%; margin: 0.75rem 0; padding: 0.9rem;
+    font: inherit; font-weight: 600; border: 0; border-radius: 0.6rem;
+    background: #a84f00; color: #fff; }
+  button:disabled { opacity: 0.5; }
+  [hidden] { display: none !important; }
+  progress { width: 100%; }
+  .box { border: 2px solid #a84f00; border-radius: 0.6rem; padding: 0.75rem;
+    background: #fff; white-space: pre-line; }
+  #notes { white-space: pre-line; }
+  #digest { overflow-wrap: anywhere; font-size: 0.8rem; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #0b0c10; color: #f1f2f4; }
+    .box { background: #16181d; }
+  }
+</style>
+</head>
+<body>
+<h1>Aggiorna la radio</h1>
+<p id="running"></p>
+<p id="offer"></p>
+<p id="notes"></p>
+<p id="status" role="status" aria-live="polite">Un momento…</p>
+<progress id="progress" max="1" value="0" hidden></progress>
+<p id="warning" class="box" hidden></p>
+<button id="accept" type="button" hidden>Sì, cominciamo</button>
+<button id="download" type="button" hidden>Scarica</button>
+<button id="save" type="button" hidden>Salva il file</button>
+<button id="install" type="button" hidden>Aggiorna</button>
+<button id="resume" type="button" hidden>Continua</button>
+<p id="digest" hidden></p>
+<p id="rescue" class="box" hidden></p>
+<noscript><p>Per aggiornare la radio serve JavaScript.</p></noscript>
+<script>
+// Every address, limit, time and offset of the update page: no code here.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  DR.config = Object.freeze({
+    // The only site the page reads from. Tests replace it.
+    siteBase: "https://digiradio.michelebigi.it",
+    firmwarePath: "/firmware/v2/",
+    manifestName: "manifest.json",
+    board: "digiradio-v2",
+    project: "digiradio_certified",
+    // The safe image's access point: safe_mode.cpp logs the address and
+    // sets the password.
+    safeApAddress: "192.168.4.1",
+    safeApPassword: "digiradio",
+    // What the network is called when the radio did not say its name.
+    safeApPrefix: "DigiRadio-SAFE",
+  });
+
+  DR.limits = Object.freeze({
+    manifestBytes: 4096,
+    imageBytes: 4 * 1024 * 1024,
+    replyBytes: 64 * 1024,
+    approvedEntries: 16,
+    versionTextLength: 31,
+    digestHexDigits: 64,
+  });
+
+  DR.times = Object.freeze({
+    requestTimeoutMs: 4000,
+    siteTimeoutMs: 15000,
+    stallTimeoutMs: 30000,
+    deliveryTimeoutMs: 180000,
+    pollMs: 2000,
+    // How long the page looks for the radio back on the home network.
+    returnWaitMs: 180000,
+    secondsPerMinute: 60,
+  });
+
+  DR.http = Object.freeze({
+    ok: 200,
+    conflict: 409,
+  });
+
+  // ESP-IDF v6.1, components/esp_app_format/include/esp_app_desc.h and
+  // components/bootloader_support/include/esp_app_format.h:
+  //   esp_image_header_t          24 bytes; magic 0xE9 at 0,
+  //                               segment_count at 1, hash_appended at 23
+  //   esp_image_segment_header_t   8 bytes, data_len at 4; the data follows
+  //   after the last segment, padding and one checksum byte up to a
+  //   multiple of 16, then the 32 bytes of the appended digest
+  //   esp_app_desc_t at 32 (256 bytes):
+  //     +0   magic_word 0xABCD5432, little endian  -> file offset 32
+  //     +16  version[32]                           -> file offset 48
+  //     +48  project_name[32]                      -> file offset 80
+  DR.imageLayout = Object.freeze({
+    imageMagic: 0xe9,
+    segmentCountAt: 1,
+    maxSegments: 16,
+    headerBytes: 24,
+    segmentHeaderBytes: 8,
+    segmentLengthAt: 4,
+    checksumAlign: 16,
+    hashAppendedAt: 23,
+    hashAppendedYes: 1,
+    descriptorAt: 32,
+    descriptorBytes: 256,
+    descriptorMagic: 0xabcd5432,
+    versionAt: 48,
+    projectAt: 80,
+    textBytes: 32,
+    digestBytes: 32,
+  });
+}
+// The numbers of SHA-256 (FIPS 180-4): no code here.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  DR.shaNumbers = Object.freeze({
+    blockBytes: 64,
+    lengthBytes: 8,
+    rounds: 64,
+    inputWords: 16,
+    wordBytes: 4,
+    wordBits: 32,
+    byteBits: 8,
+    wordHexDigits: 8,
+    padMarker: 0x80,
+    wordRange: 0x100000000,
+  });
+
+  // Rotations and shifts of the four mixing functions (4.1.2).
+  DR.shaMix = Object.freeze({
+    small0: { first: 7, second: 18, shift: 3 },
+    small1: { first: 17, second: 19, shift: 10 },
+    big0: { first: 2, second: 13, third: 22 },
+    big1: { first: 6, second: 11, third: 25 },
+  });
+
+  // How far back the message schedule looks (6.2.2).
+  DR.shaLookback = Object.freeze({ far: 16, early: 15, middle: 7, near: 2 });
+
+  DR.shaInitial = Object.freeze([
+    0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
+    0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19]);
+
+  DR.shaRounds = Object.freeze([
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1,
+    0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3,
+    0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786,
+    0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147,
+    0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13,
+    0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b,
+    0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a,
+    0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208,
+    0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2]);
+}
+// The page's error type and the small text helpers.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  // A message for the person, in Italian.
+  DR.UpdateError = class extends Error {};
+
+  const hexRadix = "0123456789abcdef".length;
+
+  // Every value of `values` as `digits` lowercase hex digits, joined.
+  DR.toHex = (values, digits) => Array.from(values,
+    (value) => value.toString(hexRadix).padStart(digits, "0")).join("");
+
+  // The value, or null when the bytes are not UTF-8 JSON.
+  DR.parseJson = (bytes) => {
+    try {
+      return JSON.parse(new TextDecoder("utf-8", { fatal: true })
+        .decode(bytes));
+    } catch (error) {
+      return null;
+    }
+  };
+}
+// SHA-256 (FIPS 180-4) in plain JavaScript: crypto.subtle does not exist on
+// an http page.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+  const sizes = DR.shaNumbers;
+
+  const rotate = (x, n) => (x >>> n) | (x << (sizes.wordBits - n));
+
+  const small = (x, mix) =>
+    rotate(x, mix.first) ^ rotate(x, mix.second) ^ (x >>> mix.shift);
+
+  const big = (x, mix) =>
+    rotate(x, mix.first) ^ rotate(x, mix.second) ^ rotate(x, mix.third);
+
+  // The big-endian word that starts at `at`.
+  const wordAt = (data, at) => new DataView(data.buffer,
+    data.byteOffset + at, sizes.wordBytes).getInt32(0);
+
+  function schedule(w, data, offset) {
+    const back = DR.shaLookback;
+    for (let i = 0; i < sizes.inputWords; i += 1) {
+      w[i] = wordAt(data, offset + i * sizes.wordBytes);
+    }
+    for (let i = sizes.inputWords; i < sizes.rounds; i += 1) {
+      const s0 = small(w[i - back.early], DR.shaMix.small0);
+      const s1 = small(w[i - back.near], DR.shaMix.small1);
+      w[i] = (w[i - back.far] + s0 + w[i - back.middle] + s1) | 0;
+    }
+  }
+
+  // One round: the eight working variables, with `keyed` = K[i] + W[i].
+  function round([a, b, c, d, e, f, g, h], keyed) {
+    const choose = (e & f) ^ (~e & g);
+    const t1 = (h + big(e, DR.shaMix.big1) + choose + keyed) | 0;
+    const majority = (a & b) ^ (a & c) ^ (b & c);
+    const t2 = (big(a, DR.shaMix.big0) + majority) | 0;
+    return [(t1 + t2) | 0, a, b, c, (d + t1) | 0, e, f, g];
+  }
+
+  function compress(state, w) {
+    let working = Array.from(state);
+    for (let i = 0; i < sizes.rounds; i += 1) {
+      working = round(working, (DR.shaRounds[i] + w[i]) | 0);
+    }
+    working.forEach((word, i) => {
+      state[i] += word;
+    });
+  }
+
+  // The padding that closes a message of `length` bytes, `held` of them
+  // still waiting for a whole block.
+  function padding(length, held) {
+    const spare = sizes.blockBytes - sizes.lengthBytes;
+    const blocks = held < spare ? 1 : 2;
+    const tail = new Uint8Array(blocks * sizes.blockBytes - held);
+    tail[0] = sizes.padMarker;
+    const bits = length * sizes.byteBits;
+    const view = new DataView(tail.buffer);
+    const at = tail.length - sizes.lengthBytes;
+    view.setUint32(at, Math.floor(bits / sizes.wordRange));
+    view.setUint32(at + sizes.wordBytes, bits >>> 0);
+    return tail;
+  }
+
+  class Sha256 {
+    constructor() {
+      this.state = new Int32Array(DR.shaInitial);
+      this.words = new Int32Array(sizes.rounds);
+      this.pending = new Uint8Array(sizes.blockBytes);
+      this.held = 0;
+      this.length = 0;
+    }
+
+    block(data, offset) {
+      schedule(this.words, data, offset);
+      compress(this.state, this.words);
+    }
+
+    // Takes any Uint8Array, of any length.
+    update(data) {
+      this.length += data.length;
+      let offset = this.held > 0 ? this.fill(data) : 0;
+      for (; offset + sizes.blockBytes <= data.length;
+        offset += sizes.blockBytes) {
+        this.block(data, offset);
+      }
+      if (offset < data.length) {
+        this.pending.set(data.subarray(offset), 0);
+        this.held = data.length - offset;
+      }
+    }
+
+    fill(data) {
+      const taken = Math.min(sizes.blockBytes - this.held, data.length);
+      this.pending.set(data.subarray(0, taken), this.held);
+      this.held += taken;
+      if (this.held === sizes.blockBytes) {
+        this.block(this.pending, 0);
+        this.held = 0;
+      }
+      return taken;
+    }
+
+    // Closes the hash: call it once.
+    hex() {
+      this.update(padding(this.length, this.held));
+      return DR.toHex(new Uint32Array(this.state.buffer),
+        sizes.wordHexDigits);
+    }
+  }
+
+  DR.Sha256 = Sha256;
+  DR.sha256Hex = (data) => {
+    const hash = new Sha256();
+    hash.update(data);
+    return hash.hex();
+  };
+}
+// Versions are esp_app_desc texts: three numbers, an optional leading "v"
+// and an optional "-suffix". Only the three numbers order them.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  const shape = /^v?(\d+)\.(\d+)\.(\d+)(-[0-9A-Za-z.+_-]+)?$/;
+
+  // The three numbers, or null when the text is not a version.
+  DR.parseVersion = (text) => {
+    if (typeof text !== "string" ||
+        text.length > DR.limits.versionTextLength) {
+      return null;
+    }
+    const match = shape.exec(text);
+    // Group 0 is the whole text, the last group the suffix.
+    return match && match.slice(1, -1).map(Number);
+  };
+
+  // 1 newer, -1 older, 0 equal, null when either is not a version.
+  DR.compareVersions = (left, right) => {
+    const a = DR.parseVersion(left);
+    const b = DR.parseVersion(right);
+    if (!a || !b) {
+      return null;
+    }
+    const at = a.findIndex((part, index) => part !== b[index]);
+    return at < 0 ? 0 : Math.sign(a[at] - b[at]);
+  };
+}
+// The release manifest, with the rules of the radio's own parser: fixed
+// host, https only, under /firmware/v2/, at most 4096 bytes.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  const hexDigits = /^[0-9a-fA-F]*$/;
+  // Plain path segments that do not start with a dot: no "..", no "%".
+  const segment = "[A-Za-z0-9_-][A-Za-z0-9._-]*";
+  const filePath = new RegExp(`^(${segment}/)*${segment}$`);
+
+  const isDigest = (value) => typeof value === "string" &&
+    value.length === DR.limits.digestHexDigits && hexDigits.test(value);
+
+  function isFirmwareUrl(value) {
+    const prefix = DR.config.siteBase + DR.config.firmwarePath;
+    return typeof value === "string" && value.startsWith(prefix) &&
+      filePath.test(value.slice(prefix.length));
+  }
+
+  const rules = {
+    schema: (value) => value === 1,
+    board: (value) => value === DR.config.board,
+    project: (value) => value === DR.config.project,
+    version: (value) => DR.parseVersion(value) !== null,
+    size: (value) => Number.isInteger(value) && value > 0 &&
+      value <= DR.limits.imageBytes,
+    sha256: isDigest,
+    url: isFirmwareUrl,
+    notes: (value) => typeof value === "string",
+    approved: (value) => Array.isArray(value) &&
+      value.length <= DR.limits.approvedEntries && value.every(isDigest),
+  };
+
+  const invalid = () => new DR.UpdateError(
+    "Le informazioni sull'aggiornamento sul sito non sono valide.");
+
+  DR.parseManifest = (bytes) => {
+    const manifest = bytes.length <= DR.limits.manifestBytes &&
+      DR.parseJson(bytes);
+    if (!manifest || !Object.entries(rules)
+      .every(([name, holds]) => holds(manifest[name]))) {
+      throw invalid();
+    }
+    return { ...manifest, sha256: manifest.sha256.toLowerCase(),
+      approved: manifest.approved.map((digest) => digest.toLowerCase()) };
+  };
+}
+// The structure of an ESP-IDF application image, as the page and the release
+// tool read it from a .bin. The offsets are DR.imageLayout.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  const printable = /^[\x20-\x7e]+$/;
+
+  // A NUL-terminated printable ASCII text, or null.
+  function readText(image, at) {
+    const field = image.subarray(at, at + DR.imageLayout.textBytes);
+    const end = field.indexOf(0);
+    const text = end < 0 ? null : String.fromCharCode(...field.slice(0, end));
+    return text && printable.test(text) ? text : null;
+  }
+
+  const fail = (message) => {
+    throw new DR.UpdateError(message);
+  };
+
+  const viewOf = (image) =>
+    new DataView(image.buffer, image.byteOffset, image.byteLength);
+
+  // Where the segment that starts at `at` ends: Infinity when its header is
+  // not in the file.
+  function segmentEnd(view, at) {
+    const data = at + DR.imageLayout.segmentHeaderBytes;
+    return data > view.byteLength ? Infinity :
+      data + view.getUint32(at + DR.imageLayout.segmentLengthAt, true);
+  }
+
+  // Where the last segment ends, Infinity when they do not fit in the file.
+  function segmentsEnd(image) {
+    const count = image[DR.imageLayout.segmentCountAt];
+    if (count === 0 || count > DR.imageLayout.maxSegments) {
+      return Infinity;
+    }
+    const view = viewOf(image);
+    let at = DR.imageLayout.headerBytes;
+    for (let i = 0; i < count; i += 1) {
+      at = segmentEnd(view, at);
+    }
+    return at;
+  }
+
+  // Where the appended digest starts, as `esptool image_info` finds it. The
+  // file must end right after it: anything more, a signature for one, is
+  // refused rather than read as the digest.
+  function digestStart(image) {
+    const end = segmentsEnd(image);
+    const align = DR.imageLayout.checksumAlign;
+    const at = end + align - end % align;
+    const whole = at + DR.imageLayout.digestBytes;
+    if (!(whole <= image.length)) {
+      fail("La struttura del file scaricato non è quella di un firmware.");
+    }
+    if (whole !== image.length) {
+      fail("Dopo l'impronta dell'immagine ci sono altri dati.");
+    }
+    return at;
+  }
+
+  // The digest ESP-IDF appends to the image, checked against the bytes
+  // before it: the one that esp_partition_get_sha256 reports for a running
+  // app, and the one an approval names.
+  function appendedDigest(image) {
+    const layout = DR.imageLayout;
+    if (image[layout.hashAppendedAt] !== layout.hashAppendedYes) {
+      fail("Il file scaricato non ha l'impronta dell'immagine.");
+    }
+    const at = digestStart(image);
+    const stored = DR.toHex(image.subarray(at), 2);
+    if (DR.sha256Hex(image.subarray(0, at)) !== stored) {
+      fail("L'impronta dell'immagine non corrisponde al suo contenuto.");
+    }
+    return stored;
+  }
+
+  function isApp(image) {
+    const layout = DR.imageLayout;
+    if (image.length < layout.descriptorAt + layout.descriptorBytes) {
+      return false;
+    }
+    const view = new DataView(image.buffer, image.byteOffset);
+    return image[0] === layout.imageMagic &&
+      view.getUint32(layout.descriptorAt, true) === layout.descriptorMagic;
+  }
+
+  DR.image = Object.freeze({
+    isApp,
+    appendedDigest,
+    project: (image) => readText(image, DR.imageLayout.projectAt),
+    version: (image) => readText(image, DR.imageLayout.versionAt),
+  });
+}
+// What the page checks in a downloaded image before the radio gets it.
+// The structure of the image is read by DR.image.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  const fail = (message) => {
+    throw new DR.UpdateError(message);
+  };
+
+  function checkShape(image, manifest) {
+    if (image.length !== manifest.size ||
+        image.length > DR.limits.imageBytes) {
+      fail("Il file scaricato ha una dimensione sbagliata.");
+    }
+    if (!DR.image.isApp(image)) {
+      fail("Il file scaricato non è un firmware.");
+    }
+  }
+
+  function checkIdentity(image, manifest) {
+    if (DR.image.project(image) !== DR.config.project) {
+      fail("Il file scaricato non è per questa radio.");
+    }
+    if (DR.image.version(image) !== manifest.version) {
+      fail("La versione del file non è quella annunciata dal sito.");
+    }
+  }
+
+  function checkFile(image, manifest) {
+    if (DR.sha256Hex(image) !== manifest.sha256) {
+      fail("Il file scaricato è rovinato (impronta diversa).");
+    }
+  }
+
+  // The appended digest of an image that may be installed: not the one that
+  // runs, and one the manifest approves.
+  function checkDigest(image, manifest, running) {
+    const digest = DR.image.appendedDigest(image);
+    if (String(running.sha256).toLowerCase() === digest) {
+      fail("Questa versione è già installata nella radio.");
+    }
+    if (!manifest.approved.includes(digest)) {
+      fail("Non installo: questa versione non è approvata.");
+    }
+    return digest;
+  }
+
+  // Throws an UpdateError on the first check that fails, else gives the
+  // image's appended digest.
+  DR.checkImage = (image, manifest, running) => {
+    checkShape(image, manifest);
+    checkIdentity(image, manifest);
+    checkFile(image, manifest);
+    return checkDigest(image, manifest, running);
+  };
+}
+// Requests that always end: a silence longer than the timeout aborts them.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  async function chunks(response, onChunk) {
+    const reader = response.body.getReader();
+    for (let part = await reader.read(); !part.done;
+      part = await reader.read()) {
+      onChunk(part.value);
+    }
+  }
+
+  function join(parts, length) {
+    const bytes = new Uint8Array(length);
+    parts.reduce((at, part) => {
+      bytes.set(part, at);
+      return at + part.length;
+    }, 0);
+    return bytes;
+  }
+
+  // At most `limit` bytes of the body; `seen` hears every chunk.
+  async function readBody(response, limit, seen) {
+    const parts = [];
+    let length = 0;
+    await chunks(response, (part) => {
+      length += part.length;
+      if (length > limit) {
+        throw new DR.UpdateError("La risposta del sito è troppo grande.");
+      }
+      parts.push(part);
+      seen(length);
+    });
+    return join(parts, length);
+  }
+
+  // An abort signal that fires after timeoutMs without a call of alive().
+  function watchdog(timeoutMs) {
+    const abort = new AbortController();
+    let timer;
+    const alive = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => abort.abort(), timeoutMs);
+    };
+    const stop = () => {
+      clearTimeout(timer);
+      abort.abort();
+    };
+    alive();
+    return { signal: abort.signal, alive, stop };
+  }
+
+  // True when the request got an answer, even one the page cannot read
+  // (mode no-cors).
+  DR.reach = async (fetchImpl, request) => {
+    const guard = watchdog(request.timeoutMs);
+    try {
+      await fetchImpl(request.url,
+        { ...request.options, signal: guard.signal });
+      return true;
+    } catch (error) {
+      return false;
+    } finally {
+      guard.stop();
+    }
+  };
+
+  // Resolves to { status, bytes }. `request` holds url, options, limit,
+  // timeoutMs and, optionally, onProgress(bytesSoFar).
+  DR.exchange = async (fetchImpl, request) => {
+    const guard = watchdog(request.timeoutMs);
+    try {
+      const response = await fetchImpl(request.url,
+        { ...request.options, signal: guard.signal });
+      const bytes = await readBody(response, request.limit, (length) => {
+        guard.alive();
+        (request.onProgress || (() => {}))(length);
+      });
+      return { status: response.status, bytes };
+    } finally {
+      guard.stop();
+    }
+  };
+}
+// The production image, as the page sees it on the home network.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  class Radio {
+    constructor(fetchImpl) {
+      this.fetch = fetchImpl;
+    }
+
+    send(url, options) {
+      return DR.exchange(this.fetch, {
+        url, timeoutMs: DR.times.requestTimeoutMs,
+        limit: DR.limits.replyBytes,
+        options: { cache: "no-store", ...options },
+      });
+    }
+
+    // What /api/system/version says, or null when no production image of
+    // this radio answers. `origin` is "" for the page's own one.
+    async version(origin = "") {
+      try {
+        const reply = await this.send(`${origin}/api/system/version`, {});
+        const info = reply.status === DR.http.ok &&
+          DR.parseJson(reply.bytes);
+        return info && info.board === DR.config.board ? info : null;
+      } catch (error) {
+        return null;
+      }
+    }
+
+    // "ok", "refused" (409), "error" or "lost" (no answer).
+    async enterSafe() {
+      try {
+        const { status } = await this.send("/api/recovery/safe", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: "{}",
+        });
+        if (status === DR.http.ok) {
+          return "ok";
+        }
+        return status === DR.http.conflict ? "refused" : "error";
+      } catch (error) {
+        return "lost";
+      }
+    }
+  }
+
+  DR.Radio = Radio;
+}
+// The safe image on its own access point. It sends no CORS headers, so
+// every request is a "simple" no-cors one and its answer is opaque.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  const simple = (options) => ({
+    mode: "no-cors",
+    cache: "no-store",
+    headers: { "Content-Type": "text/plain" },
+    ...options,
+  });
+
+  class SafeAccessPoint {
+    constructor(fetchImpl) {
+      this.fetch = fetchImpl;
+    }
+
+    reach(path, options, timeoutMs) {
+      return DR.reach(this.fetch, { timeoutMs, options: simple(options),
+        url: `http://${DR.config.safeApAddress}${path}` });
+    }
+
+    // True when the phone is on the radio's network.
+    answers() {
+      return this.reach("/", {}, DR.times.requestTimeoutMs);
+    }
+
+    // False when the request broke off. True says only that the safe
+    // image answered: not whether it stored the image.
+    send(image) {
+      return this.reach("/api/system/ota",
+        { method: "POST", body: image.slice().buffer },
+        DR.times.deliveryTimeoutMs);
+    }
+  }
+
+  DR.SafeAccessPoint = SafeAccessPoint;
+}
+// The project's site: the manifest and the image, over https with CORS.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  const unreachable = "Non riesco a scaricare dal sito. Controlla che il " +
+    "telefono sia collegato a Internet e riprova.";
+
+  class Site {
+    constructor(fetchImpl) {
+      this.fetch = fetchImpl;
+    }
+
+    // `request` holds url, limit, timeoutMs and, optionally, onProgress.
+    async bytes(request) {
+      const options = { mode: "cors", redirect: "error",
+        credentials: "omit", cache: "no-store" };
+      try {
+        const reply = await DR.exchange(this.fetch,
+          { ...request, options });
+        if (reply.status === DR.http.ok) {
+          return reply.bytes;
+        }
+      } catch (error) {
+        if (error instanceof DR.UpdateError) {
+          throw error;
+        }
+      }
+      throw new DR.UpdateError(unreachable);
+    }
+
+    async manifest() {
+      const url = DR.config.siteBase + DR.config.firmwarePath +
+        DR.config.manifestName;
+      return DR.parseManifest(await this.bytes({ url,
+        limit: DR.limits.manifestBytes,
+        timeoutMs: DR.times.siteTimeoutMs }));
+    }
+
+    // The announced file; onProgress(done, total).
+    image(manifest, onProgress) {
+      return this.bytes({ url: manifest.url, limit: manifest.size,
+        timeoutMs: DR.times.stallTimeoutMs,
+        onProgress: (done) => onProgress(done, manifest.size) });
+    }
+  }
+
+  DR.Site = Site;
+}
+// What the page says to the person about a delivery, and the results that
+// carry it.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  const network = (name) => `la rete Wi-Fi ${name} (password ` +
+    `${DR.config.safeApPassword})`;
+
+  const joinAp = (message) => ({ status: "joinAp", message });
+
+  const fallback = (message) => ({ status: "fallback",
+    message: `${message} Segui le istruzioni di emergenza qui sotto. Se ` +
+      "il telefono non era ancora sulla rete di casa, ricollegalo e " +
+      "ricarica questa pagina." });
+
+  const failed = (message, retry) =>
+    ({ status: "failed", message, retry });
+
+  // The countdown of the trial hour and the checks still waited for.
+  function trialText(info) {
+    const minute = DR.times.secondsPerMinute;
+    const { trial_audio_s: done, trial_required_s: required } = info;
+    const parts = ["Ora è in prova: ascoltala senza staccare la spina."];
+    if (Number.isInteger(done) && Number.isInteger(required)) {
+      const left = Math.ceil(Math.max(required - done, 0) / minute);
+      parts.push(`Mancano ${left} minuti di ascolto ` +
+        `(${Math.floor(done / minute)} su ${required / minute}).`);
+    }
+    const pending = info.checks_pending || [];
+    if (pending.length > 0) {
+      parts.push(`Controlli in attesa: ${pending.join(", ")}.`);
+    }
+    return parts.join(" ");
+  }
+
+  DR.messages = Object.freeze({
+    network,
+    trialText,
+    silentRadio: "La radio non risponde. Controlla che sia accesa e che " +
+      "il telefono sia sulla stessa rete Wi-Fi.",
+    join: (name) => joinAp(`Collega il telefono al${network(name)}, ` +
+      "poi torna qui e premi Continua."),
+    joinUnsure: (name) => joinAp("Non so se la radio si è preparata. " +
+      `Collega il telefono al${network(name)}, poi torna qui e premi ` +
+      "Continua. Se la rete non compare, ricollegati alla rete di casa e " +
+      "ricarica la pagina."),
+    notFound: (name) => joinAp("Non trovo la radio. Controlla che il " +
+      `telefono sia collegato al${network(name)}, poi premi Continua.`),
+    refused: () => failed("La radio non può aggiornarsi adesso. Non è " +
+      "cambiato nulla. Spegnila, riaccendila e riapri questa pagina.",
+      false),
+    error: () => failed("La radio ha risposto con un errore. Riprova.",
+      true),
+    sent: "Fatto. Ricollega il telefono alla rete di casa.",
+    interrupted: "L'invio si è interrotto: controllo se la radio l'ha " +
+      "ricevuto. Ricollega il telefono alla rete di casa.",
+    updated: (info) => ({ status: "updated",
+      message: `Aggiornata alla versione ${info.version}.` +
+        (info.trial ? ` ${trialText(info)}` : "") }),
+    oldVersion: (info) => fallback("La radio è ripartita con la versione " +
+      `${info.version}: l'aggiornamento non è riuscito.`),
+    gone: () => fallback("La radio non è tornata sulla rete di casa."),
+  });
+}
+// The way of an image into the radio: to the safe image, through its
+// access point into the other slot, then back to the home network.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  // A release holds version, image, network (the safe access point's
+  // name) and origin (of the radio on the home network).
+  class Delivery {
+    constructor(fetchImpl, { sleep, now }) {
+      this.radio = new DR.Radio(fetchImpl);
+      this.safeAp = new DR.SafeAccessPoint(fetchImpl);
+      this.clock = { sleep, now };
+    }
+
+    // Sends the radio to the safe image.
+    async leave(release) {
+      const answer = await this.radio.enterSafe();
+      if (answer === "refused") {
+        return DR.messages.refused();
+      }
+      if (answer === "error") {
+        return DR.messages.error();
+      }
+      return answer === "ok" ? DR.messages.join(release.network) :
+        DR.messages.joinUnsure(release.network);
+    }
+
+    // One POST of the image for each call, never more.
+    async carry(release, onStep) {
+      if (!await this.safeAp.answers()) {
+        return DR.messages.notFound(release.network);
+      }
+      onStep("Invio l'aggiornamento alla radio…");
+      const answered = await this.safeAp.send(release.image);
+      onStep(answered ? DR.messages.sent : DR.messages.interrupted);
+      return this.comeBack(release);
+    }
+
+    // Looks for the radio on the home network until time is up.
+    async comeBack(release) {
+      const deadline = this.clock.now() + DR.times.returnWaitMs;
+      do {
+        await this.clock.sleep(DR.times.pollMs);
+        const info = await this.radio.version(release.origin);
+        if (info) {
+          return info.version === release.version ?
+            DR.messages.updated(info) : DR.messages.oldVersion(info);
+        }
+      } while (this.clock.now() < deadline);
+      return DR.messages.gone();
+    }
+  }
+
+  DR.Delivery = Delivery;
+}
+// The steps of an update, without the screen. Every dependency is given to
+// the constructor: fetch, sleep(ms) and now().
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  const ipv4 = /^\d{1,3}(\.\d{1,3}){3}$/;
+
+  const isAddress = (host) => ipv4.test(host) || host.startsWith("[");
+
+  // Why the announced version is not installed, or null when it is newer.
+  function reasonToStop(manifest, running) {
+    const order = DR.compareVersions(manifest.version, running.version);
+    if (order === null) {
+      return "Versione non riconosciuta: non aggiorno.";
+    }
+    if (order === 0) {
+      return `La radio è già aggiornata (versione ${running.version}).`;
+    }
+    return order < 0 ? "La versione sul sito è più vecchia di quella " +
+      "installata: non la installo." : null;
+  }
+
+  // The radio's origin on the home network, "" when it has no address.
+  function homeOrigin(running, port) {
+    const address = String(running.ip);
+    const suffix = port ? `:${port}` : "";
+    return isAddress(address) ? `http://${address}${suffix}` : "";
+  }
+
+  // What to say when there is nothing to install.
+  function stopMessage(reason, manifest, running) {
+    const onTrial = running.trial && manifest.version === running.version;
+    return onTrial ? `${reason} ${DR.messages.trialText(running)}` : reason;
+  }
+
+  class UpdateFlow {
+    constructor({ fetch: fetchImpl, sleep, now }) {
+      this.site = new DR.Site(fetchImpl);
+      this.delivery = new DR.Delivery(fetchImpl, { sleep, now });
+      this.port = "";
+      this.offer = null;
+      this.accepted = false;
+      this.image = null;
+      this.imageDigest = null;
+      this.release = null;
+    }
+
+    // { status: "redirect", url }, { status: "stop", message, ... } or
+    // { status: "available", running, manifest }.
+    async start({ hostname, port }) {
+      const running = await this.delivery.radio.version();
+      if (!running) {
+        throw new DR.UpdateError(DR.messages.silentRadio);
+      }
+      this.port = port;
+      const origin = homeOrigin(running, port);
+      if (!isAddress(hostname) && origin) {
+        return { status: "redirect", url: `${origin}/update` };
+      }
+      return this.consider(running, await this.site.manifest());
+    }
+
+    consider(running, manifest) {
+      const reason = reasonToStop(manifest, running);
+      this.offer = reason ? null : { running, manifest };
+      return reason ? { status: "stop", running, manifest,
+        message: stopMessage(reason, manifest, running) } :
+        { status: "available", running, manifest };
+    }
+
+    // The person's yes to the trial hour and the change of network.
+    accept() {
+      this.accepted = true;
+    }
+
+    // Keeps the image only when every check passes.
+    async download(onProgress = () => {}) {
+      if (!this.offer || !this.accepted) {
+        throw new DR.UpdateError("Non c'è nulla da scaricare.");
+      }
+      const { manifest, running } = this.offer;
+      const bytes = await this.site.image(manifest, onProgress);
+      this.imageDigest = DR.checkImage(bytes, manifest, running);
+      this.image = bytes;
+      return bytes;
+    }
+
+    // Sends the radio to the safe image: see Delivery.leave.
+    async install() {
+      if (!this.image) {
+        throw new DR.UpdateError("Prima scarica l'aggiornamento.");
+      }
+      const { manifest, running } = this.offer;
+      this.release = {
+        version: manifest.version,
+        image: this.image,
+        network: running.safe_ap || DR.config.safeApPrefix,
+        origin: homeOrigin(running, this.port),
+      };
+      return this.delivery.leave(this.release);
+    }
+
+    // The person's "Continua", on the radio's network.
+    async resume(onStep = () => {}) {
+      if (!this.release) {
+        throw new DR.UpdateError("Prima scarica l'aggiornamento.");
+      }
+      return this.delivery.carry(this.release, onStep);
+    }
+  }
+
+  DR.UpdateFlow = UpdateFlow;
+}
+// The elements of the page. Every text from the site or the radio goes in
+// as textContent.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  const consentText = "Dopo l'aggiornamento serve un'ora di ascolto " +
+    "senza staccare la spina; comincia quando puoi.\nDurante " +
+    "l'aggiornamento il telefono dovrà collegarsi per un minuto alla rete " +
+    "Wi-Fi della radio.";
+
+  const keepOpenText = "Non chiudere questa pagina e tieni lo schermo " +
+    "acceso fino alla fine. Non togliere la corrente alla radio.\n" +
+    "Su iPhone: Impostazioni, Schermo e luminosità, Blocco automatico, Mai.";
+
+  const rescueText = (network) =>
+    "Se la pagina si chiude o la radio non si riprende:\n" +
+    `1. Collega il telefono al${DR.messages.network(network)}.\n` +
+    `2. Apri nel browser http://${DR.config.safeApAddress}/\n` +
+    "3. Sotto «Firmware OTA» scegli il file salvato e premi «Upload».";
+
+  const buttons = ["accept", "download", "install", "resume"];
+
+  // Which buttons and boxes each result of a delivery leaves on screen.
+  const shownAfter = {
+    joinAp: ["resume", "warning", "rescue"],
+    fallback: ["resume", "rescue"],
+    failed: ["install", "rescue"],
+    refused: ["rescue"],
+    updated: [],
+  };
+
+  class View {
+    constructor(document) {
+      this.document = document;
+    }
+
+    at(id) {
+      return this.document.getElementById(id);
+    }
+
+    say(message) {
+      this.at("status").textContent = message;
+    }
+
+    show(id, visible = true) {
+      this.at(id).hidden = !visible;
+    }
+
+    lock(locked) {
+      buttons.forEach((id) => {
+        this.at(id).disabled = locked;
+      });
+    }
+
+    offer(result) {
+      this.at("running").textContent =
+        `Versione nella radio: ${result.running.version}`;
+      this.at("offer").textContent =
+        `Versione sul sito: ${result.manifest.version}`;
+      this.at("notes").textContent = result.manifest.notes;
+      const available = result.status === "available";
+      this.say(available ? "C'è una versione nuova." : result.message);
+      this.at("warning").textContent = consentText;
+      this.show("warning", available);
+      this.show("accept", available);
+    }
+
+    accepted() {
+      this.show("warning", false);
+      this.show("accept", false);
+      this.show("download");
+    }
+
+    downloaded(network, digest) {
+      this.at("digest").textContent = `impronta dell'immagine: ${digest}`;
+      this.show("digest");
+      this.show("download", false);
+      this.show("save");
+      this.show("install");
+      this.at("rescue").textContent = rescueText(network);
+      this.show("rescue");
+      this.say("File controllato. Premi «Salva il file» per tenerne una " +
+        "copia, poi «Aggiorna».");
+    }
+
+    working() {
+      this.at("warning").textContent = keepOpenText;
+      this.show("warning");
+      this.show("install", false);
+      this.show("resume", false);
+    }
+
+    result(result) {
+      this.say(result.message);
+      const refused = result.status === "failed" && !result.retry;
+      const shown = shownAfter[refused ? "refused" : result.status];
+      ["install", "resume", "warning", "rescue"].forEach(
+        (id) => this.show(id, shown.includes(id)));
+    }
+  }
+
+  DR.View = View;
+}
+// The screen: what each button does. `win` is the browser's window.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  const browserDeps = (win) => ({
+    fetch: (url, options) => win.fetch(url, options),
+    sleep: (ms) => new Promise((done) => win.setTimeout(done, ms)),
+    now: () => win.Date.now(),
+  });
+
+  // Only secure pages have wakeLock: on the radio it is usually missing.
+  async function keepAwake(win) {
+    try {
+      return await win.navigator.wakeLock.request("screen");
+    } catch (error) {
+      return null;
+    }
+  }
+
+  class Page {
+    constructor(win) {
+      this.win = win;
+      this.view = new DR.View(win.document);
+      this.flow = new DR.UpdateFlow(browserDeps(win));
+      this.busy = false;
+      // True from "Aggiorna" until the radio is back.
+      this.away = false;
+    }
+
+    // One action at a time; an UpdateError becomes the status line.
+    async oneAtATime(action) {
+      if (this.busy) {
+        return;
+      }
+      this.busy = true;
+      this.view.lock(true);
+      try {
+        await action.call(this);
+      } catch (error) {
+        this.view.say(error instanceof DR.UpdateError ? error.message :
+          "Qualcosa è andato storto. Ricarica la pagina.");
+      } finally {
+        this.busy = false;
+        this.view.lock(false);
+        this.view.show("progress", false);
+      }
+    }
+
+    async open() {
+      this.view.say("Controllo se c'è una versione nuova…");
+      const result = await this.flow.start(this.win.location);
+      if (result.status === "redirect") {
+        this.win.location.replace(result.url);
+        return;
+      }
+      this.view.offer(result);
+    }
+
+    accept() {
+      this.flow.accept();
+      this.view.accepted();
+    }
+
+    async download() {
+      this.view.say("Scarico l'aggiornamento…");
+      this.view.show("progress");
+      await this.flow.download((done, total) => {
+        this.view.at("progress").value = done / total;
+      });
+      this.view.downloaded(this.flow.offer.running.safe_ap ||
+        DR.config.safeApPrefix, this.flow.imageDigest);
+    }
+
+    save() {
+      const link = this.win.document.createElement("a");
+      const blob = new this.win.Blob([this.flow.image],
+        { type: "application/octet-stream" });
+      link.href = this.win.URL.createObjectURL(blob);
+      link.download = this.flow.offer.manifest.url.split("/").pop();
+      link.click();
+    }
+
+    // Runs a step of the delivery with the screen kept on.
+    async deliver(step) {
+      this.away = true;
+      this.view.working();
+      const lock = await keepAwake(this.win);
+      try {
+        const result = await step();
+        this.away = result.status !== "updated";
+        this.view.result(result);
+      } finally {
+        if (lock) {
+          lock.release();
+        }
+      }
+    }
+
+    install() {
+      return this.deliver(() => this.flow.install());
+    }
+
+    resume() {
+      return this.deliver(
+        () => this.flow.resume((text) => this.view.say(text)));
+    }
+
+    // Asks before leaving while the radio may be waiting for the file.
+    guard(event) {
+      if (this.away) {
+        event.preventDefault();
+      }
+    }
+
+    wire() {
+      const on = (id, action) => this.view.at(id)
+        .addEventListener("click", action);
+      on("accept", () => this.accept());
+      on("save", () => this.save());
+      ["download", "install", "resume"].forEach((name) =>
+        on(name, () => this.oneAtATime(this[name])));
+      this.win.addEventListener("beforeunload",
+        (event) => this.guard(event));
+      return this.oneAtATime(this.open);
+    }
+  }
+
+  DR.Page = Page;
+  if (globalThis.document) {
+    new Page(globalThis).wire();
+  }
+}
+</script>
+</body>
+</html>

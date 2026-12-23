@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BB4E-41B9-DE23-83D8
+// uses-cert: stamp-file GOLD 446F-3DF9-3FC3-D386
 /// @file
 /// Composition of the filesystem (filesystem.md 4) and of the services loop.
 #include "fs_wiring.hpp"
@@ -30,15 +30,8 @@ boot::PeriodicList stepList(core::IPeriodic* const (&steps)[N])
 
 }  // namespace
 
-/// The host of U3 is SPI3; the look releases its pads before opening it.
-// uses-cert: stamp GOLD 2BA5-BC7D-AB6B-F906
-FsBus::FsBus() noexcept
-    : spi(platform::SpiHostId::ExtFlash), look({spi, pads, yield, clock})
-{
-}
-
 /// The files live in the directory of the slides.
-// uses-cert: stamp GOLD B706-E8B8-585D-69B9
+// uses-cert: stamp GOLD 033E-C4EA-108E-A983
 FsFlash::FsFlash() : io(storage_shell::kSlidesPath) {}
 
 /// The update state is the one the Wi-Fi roaming reads.
@@ -49,9 +42,9 @@ FsSignals::FsSignals(Link& link, const boot::IOtaState& update) noexcept
 }
 
 /// The volume beats and yields between the erased blocks of a format.
-// uses-cert: stamp GOLD 029A-886C-7BA7-AD16
+// uses-cert: stamp GOLD 9166-CDA9-880B-6274
 FsCore::FsCore(FsSide& side, const storage::U3Probe& probe) noexcept
-    : volume({side.flash.attach, side.flash.calls, side.bus.yield,
+    : volume({side.u3.flash.attach, side.flash.calls, side.u3.bus.yield,
               side.signals.ota, side.signals.heart},
              probe),
       mount(volume),
@@ -62,14 +55,6 @@ FsCore::FsCore(FsSide& side, const storage::U3Probe& probe) noexcept
                .io = side.flash.io,
                .ota = side.signals.ota,
                .jobs = side.signals.queue})
-{
-}
-
-/// The watch publishes on the check of the side.
-// uses-cert: stamp GOLD 785D-C05A-46E8-AF42
-FsWatch::FsWatch(FsSide& side, const FsCore& core) noexcept
-    : identity(side.flash.api, core.volume),
-      watch(side.check, core.service, identity)
 {
 }
 
@@ -86,30 +71,32 @@ FsRunner::FsRunner(FsSignals& signals, FsCore& core, Link& link,
 }
 
 /// Built in the order the parts depend on each other.
-// uses-cert: stamp GOLD 9BBF-678C-ABF4-D8D3
+// uses-cert: stamp GOLD D373-B8CE-D9AA-D458
 FsStack::FsStack(FsSide& side, const storage::U3Probe& probe, Link& link,
                  const boot::IRunCondition& run) noexcept
     : core(side, probe),
-      watch(side, core),
       runner(side.signals, core, link, run)
 {
 }
 
 /// Nothing here talks to U3.
-// uses-cert: stamp GOLD 0FD1-BC4A-CAE9-F07F
-FsSide::FsSide(Link& link, const boot::IOtaState& update) noexcept
-    : signals(link, update)
+// uses-cert: stamp GOLD D8A2-600C-5264-60E5
+FsSide::FsSide(Link& link, const boot::IOtaState& update,
+               U3Side& u3) noexcept
+    : u3(u3), signals(link, update)
 {
 }
 
-/// The service is published only after the probe is recorded. A task that
+/// The look was taken by U3Side::start(): this one touches nothing. The
+/// service is published only after the probe is recorded. A task that
 /// cannot start is not retried: its heartbeat stays registered and silent.
-// uses-cert: stamp GOLD 6E9E-2306-CF07-4B2E
+// uses-cert: stamp GOLD 28C5-D02C-7469-D1B7
 void FsSide::start(Link& link, const boot::IRunCondition& run)
 {
-    const storage::U3Look& found = bus.look.look();
+    const storage::U3Look& found = u3.bus.look.look();
     stack.emplace(*this, found.probe, link, run);
-    stack->watch.watch.booted(found, link.clock.now());
+    u3.flash.activity.bind(stack->core.volume);
+    u3.watch.watchVolume(stack->core.service);
     stack->core.service.start(found.probe);
     published.store(&stack->core.service);
     static_cast<void>(stack->runner.task.start());
@@ -117,17 +104,15 @@ void FsSide::start(Link& link, const boot::IRunCondition& run)
 
 /// A step that fails is tried again at a later one, as FsService decides;
 /// what failed is in the published state.
-// uses-cert: stamp GOLD FACD-1C0B-4507-1B00
-void FsSide::tick(core::Instant<core::ms> now)
+// uses-cert: stamp GOLD D4F6-BCC9-4E3F-FEFB
+void FsSide::tick(core::Instant<core::ms> /*now*/)
 {
-    if (!stack) {
-        return;
+    if (stack) {
+        static_cast<void>(stack->core.service.step());
     }
-    static_cast<void>(stack->core.service.step());
-    stack->watch.watch.tick(now);
 }
 
-// uses-cert: stamp GOLD FD86-C4E4-6EC8-326B
+// uses-cert: stamp GOLD 3523-320D-1670-E21E
 storage::FsSnapshot FsSide::snapshot() const
 {
     const storage::FsService* service = published.load();
@@ -162,14 +147,15 @@ FsDiagEntry::diagnostics() const
     return report;
 }
 
-/// The filesystem comes last: a mount never delays the power side.
-// uses-cert: stamp GOLD A669-C7EE-D273-CDEA
+/// U3 and the filesystem come last: a read of U3 or a mount never delays
+/// the power side.
+// uses-cert: stamp GOLD D1DE-1140-4148-E47B
 ServicesLoop::ServicesLoop(Link& link, const boot::IOtaState& update,
                            core::IPeriodic& power,
                            core::IPeriodic& audio) noexcept
-    : fs(link, update),
+    : fs(link, update, u3),
       // The steps in the order they run: a new step is one more entry here.
-      work(stepList({&power, &audio, &fs}))
+      work(stepList({&power, &audio, &u3, &fs}))
 {
 }
 

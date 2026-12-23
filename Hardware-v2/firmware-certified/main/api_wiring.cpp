@@ -1,10 +1,8 @@
-// uses-cert: stamp-file GOLD 98D3-CA97-0DE4-5B01
+// uses-cert: stamp-file GOLD 58FA-D317-507C-27DF
 /// @file
 /// Composition of the application API: its routes, the stand-ins of the
 /// parts not composed yet and the worker of the long routes.
 #include "wiring.hpp"
-
-#include "net_shell/idf_board_page.hpp"
 
 namespace firmware {
 namespace {
@@ -70,47 +68,54 @@ net_shell::AudioApiEndpoints audioRoutesOf(ApiSide& api)
         .bluetooth = bluetoothRoutesOf(none)};
 }
 
-/// The Wi-Fi and system routes, not composed in this image, and the board
-/// page served at GET /.
-// uses-cert: stamp GOLD 8D51-A8D2-668C-BF51
-net_shell::SystemApiEndpoints systemRoutesOf(boot::IEndpoint& none)
+/// The version, the Wi-Fi routes, the safe image and the pages; standby and
+/// battery are not composed in this image.
+// uses-cert: stamp GOLD 7DBA-12B6-04A4-9C42
+net_shell::SystemApiEndpoints systemRoutesOf(ApiSide& api)
 {
-    return net_shell::SystemApiEndpoints{.wifiProvision = none,
-                                         .wifiReset = none,
-                                         .safe = none,
-                                         .power = none,
-                                         .batteryYes = none,
-                                         .batteryNo = none,
-                                         .page = net_shell::boardPage()};
+    boot::IEndpoint& none = api.notComposed.plain;
+    SystemRoutes& system = api.board.system;
+    PageRoutes& pages = system.pages;
+    return net_shell::SystemApiEndpoints{
+        .wifiProvision = system.wifi.provision,
+        .wifiReset = system.wifi.reset,
+        .safe = system.safe,
+        .power = none,
+        .battery = {none, none},
+        .version = system.version.endpoint,
+        .pages = {pages.root, pages.update, pages.setup}};
 }
 
-/// The routes of the application API: diagnostics, analog, tuner and audio
-/// profile are composed; the long ones are in longPartsOf().
-// uses-cert: stamp GOLD 7BAE-9547-E59C-2730
+/// The routes of the application API: diagnostics, analog, tuner, audio
+/// profile, saved stations and system are composed; the long ones are in
+/// longPartsOf().
+// uses-cert: stamp GOLD 7E92-4215-4757-BDD0
 net_shell::ApiEndpoints routesOf(ApiSide& api)
 {
     boot::IEndpoint& none = api.notComposed.plain;
     return net_shell::ApiEndpoints{
         .tuner = tunerRoutesOf(api),
         .audio = audioRoutesOf(api),
-        .stations = {none, none, none, none, none},
-        .diag = api.diag.endpoint,
+        .stations = {api.play.stations.list, api.play.stations.remove,
+                     api.play.stations.reorder, api.play.stations.reset,
+                     none},
+        .diag = api.board.diag.endpoint,
         .analog = {api.analog.on, api.analog.off, api.analog.autoOn,
                    api.analog.autoOff},
-        .system = systemRoutesOf(none),
+        .system = systemRoutesOf(api),
         .timer = {none, none, none, none}};
 }
 
-/// The long routes: the seek and the station search are composed, the
-/// others are refused as not composed in this image.
-// uses-cert: stamp GOLD 6DEE-F8F1-9132-962B
+/// The long routes: the Wi-Fi scan, the seek and the station search are
+/// composed, the others are refused as not composed in this image.
+// uses-cert: stamp GOLD 00AC-316C-F737-1C8B
 net_shell::LongApiParts longPartsOf(ApiSide& api)
 {
     api::ILongEndpoint& none = api.notComposed.longRoute;
     return net_shell::LongApiParts{
         .worker = api.longWork.worker,
         .deferring = api.longWork.deferring,
-        .wifiScan = none,
+        .wifiScan = api.board.system.wifi.scan,
         .radio = {api.play.radio.seek, api.play.radio.stationScan, none,
                   none, none},
         .bluetooth = {none, none, none, none, none}};
@@ -150,12 +155,21 @@ DiagRoute::DiagRoute(const ServicesParts& parts,
 {
 }
 
+/// The diagnostics and the system routes share the command gate.
+// uses-cert: stamp GOLD 52D0-5E4A-5D40-095E
+BoardRoutes::BoardRoutes(const ServicesParts& parts,
+                         const ApiSources& sources,
+                         const api::ICommandGate& gate)
+    : diag(parts, gate, sources.fs), system(parts, sources.system, gate)
+{
+}
+
 /// The routes read the diagnostics and the analog side; the server takes
 /// every route, the long ones through the worker.
-// uses-cert: stamp GOLD 1F10-AA10-BC7F-8AFF
+// uses-cert: stamp GOLD C4AE-2D00-D42B-F1E8
 ApiSide::ApiSide(const ServicesParts& parts, PowerStores& power,
-                 const PlayPorts& ports, const FsSide& fs)
-    : diag(parts, gate, fs),
+                 const PlayPorts& ports, const ApiSources& sources)
+    : board(parts, sources, gate),
       analog(api::AnalogPowerPorts{power.dispatcher, power.side.control(),
                                    parts.link.clock, gate},
              api::AnalogAutoPorts{power.dispatcher, power.preference, gate}),

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A8BF-649C-01B7-66F1
+// uses-cert: stamp-file GOLD E158-1A2B-DA56-E773
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -234,9 +234,38 @@ constexpr std::string_view kTimes = "times";
 constexpr std::string_view kSeconds = "seconds";
 constexpr std::string_view kSave = "save";
 
+/// Members of the release manifest and of the version answer.
+constexpr std::string_view kSchema = "schema";
+constexpr std::string_view kBoard = "board";
+constexpr std::string_view kProject = "project";
+constexpr std::string_view kSha256 = "sha256";
+constexpr std::string_view kElfSha256 = "elf_sha256";
+constexpr std::string_view kSize = "size";
+constexpr std::string_view kUrl = "url";
+constexpr std::string_view kNotes = "notes";
+constexpr std::string_view kApproved = "approved";
+constexpr std::string_view kTrial = "trial";
+constexpr std::string_view kIp = "ip";
+constexpr std::string_view kSafeAp = "safe_ap";
+constexpr std::string_view kTrialAudioS = "trial_audio_s";
+constexpr std::string_view kTrialRequiredS = "trial_required_s";
+constexpr std::string_view kChecksPending = "checks_pending";
+constexpr std::string_view kSiteApproval = "site_approval";
+constexpr std::string_view kFeatures = "features";
+
 }  // namespace api::keys
 
 namespace api::tokens {
+
+/// The application slots, as the version answer names them.
+constexpr std::string_view kOta0 = "ota_0";
+/// What the release site last answered.
+constexpr std::string_view kNotChecked = "not_checked";
+constexpr std::string_view kApproved = "approved";
+constexpr std::string_view kNotListed = "not_listed";
+constexpr std::string_view kUnreachable = "unreachable";
+constexpr std::string_view kInvalid = "invalid";
+constexpr std::string_view kOta1 = "ota_1";
 
 /// Value of "status" in an answer that reports a failure.
 constexpr std::string_view kError = "error";
