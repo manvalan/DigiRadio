@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7C8C-2704-6AE0-F5F9
+// uses-cert: stamp-file GOLD ECBF-18C5-2BD7-BE58
 /// @file
 /// A fake BT1058 that behaves as the one of board 3 with speakers, and a
 /// radio with its service over it. Addresses are invented.
@@ -18,7 +18,7 @@ enum class Speaker { Takes, Silent };
 
 /// The lines of the module, as measured on V2.1.0 and V2.1.2: the settings
 /// come from the model of the firmware tests.
-// uses-cert: stamp GOLD 70E2-0718-0838-A488
+// uses-cert: stamp GOLD FF65-BD7A-5C71-D077
 class SpeakerModule {
 public:
     /// The module with this firmware.
@@ -45,6 +45,10 @@ public:
             settings_.take(line, replies);
         }
     }
+
+    /// The power was cut: no connection is left.
+    // uses-cert: stamp GOLD BE2B-B3E3-AEB8-077D
+    void powerCut() { state_ = "1"; }
 
     /// Whether a speaker answers the connection.
     Speaker speaker = Speaker::Takes;
@@ -131,7 +135,7 @@ private:
 };
 
 /// The radio: the service over the fake UART and the module.
-// uses-cert: stamp GOLD CE42-9F28-6921-0896
+// uses-cert: stamp GOLD A64D-A3C8-85AB-CB5E
 class Radio : public bt1058_test::ServiceFixture {
 public:
     /// Powers up and brings the module to Ready.
@@ -143,21 +147,37 @@ public:
         run(bt1058_test::kSettleSteps);
     }
 
-    /// One tick of the task of the module, with the module answering.
-    // uses-cert: stamp GOLD 174E-52AC-171C-500B
-    void turn()
+    /// One period of the task with this body, the module answering.
+    // uses-cert: stamp GOLD 8E11-E08F-0C4C-7819
+    void turn(core::IPeriodic& body)
     {
         const std::size_t before = board_.log.written.size();
-        step();
+        nowMs_ += bt1058_test::kStepMs;
+        body.tick(bt1058_test::at(nowMs_));
         nowPublished.store(nowMs_);
         if (board_.log.written.size() > before) {
             bt1058_test::Replies replies;
             module.take(board_.log.written.back(), replies);
             for (const std::string& reply : replies) {
-                board_.log.incoming += reply + "\r\n";
+                say(reply);
             }
         }
     }
+
+    /// One period with the service alone.
+    // uses-cert: stamp GOLD BCFB-D3FD-6BD4-3BED
+    void turn() { turn(service_); }
+
+    /// Puts a line of the module on the UART.
+    // uses-cert: stamp GOLD 599C-C4F0-0A0A-47FD
+    void say(std::string_view line)
+    {
+        board_.log.incoming += std::string(line) + "\r\n";
+    }
+
+    /// The service of the module.
+    // uses-cert: stamp GOLD 73DB-9446-02BD-D056
+    bt1058::Bt1058Service& service() { return service_; }
 
     /// That many ticks.
     // uses-cert: stamp GOLD 3D2D-07C1-02F7-FD08
@@ -168,6 +188,7 @@ public:
         }
     }
 
+    /// Not a test by itself.
     // uses-cert: stamp GOLD 97B9-9F3F-B54F-0E26
     void TestBody() override {}
 
@@ -175,18 +196,13 @@ public:
     // uses-cert: stamp GOLD BCCA-E645-B294-A247
     auto written(std::string_view line) const { return count(line); }
 
-    /// The supply, to switch it off.
-    // uses-cert: stamp GOLD 6FE8-C904-EE3E-58BF
-    bt1058_test::FakeAnalog& analog() { return board_.analog; }
+    /// The fakes: supply, status, cells.
+    // uses-cert: stamp GOLD AB7D-6B73-6554-5CBF
+    auto& board() { return board_; }
 
+    /// Where the orders are left.
     // uses-cert: stamp GOLD 55A3-025A-37D5-3F9E
     bt1058::BtJobBoard& jobs() { return jobs_; }
-    // uses-cert: stamp GOLD CD8B-7EE5-D8C0-742C
-    boot::BtStatusCell& cell() { return board_.cell; }
-    // uses-cert: stamp GOLD EF93-FDBB-D69A-ACCD
-    bt1058::BtLinkStateCell& link() { return board_.link; }
-    // uses-cert: stamp GOLD FE4A-7623-88F1-7AC1
-    bt1058::BtPairRequestCell& pairRequest() { return board_.pairRequest; }
 
     SpeakerModule module;
     /// The time of the last tick, readable from another task.

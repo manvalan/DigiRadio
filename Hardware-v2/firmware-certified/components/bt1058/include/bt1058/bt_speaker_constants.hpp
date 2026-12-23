@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD EFF0-8389-1F6D-E4BE
+// uses-cert: stamp-file GOLD C7EF-BD28-8B6C-8037
 /// @file
 /// Values of the search of the speakers of the BT1058: the lines, as
 /// measured on the modules V2.1.0 and V2.1.2, and the limits.
 #pragma once
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 
@@ -87,5 +88,13 @@ constexpr std::uint32_t kBtAudioKicks = 5;
 
 /// Lines of an order left without answer, one after the other, that end it.
 constexpr std::uint32_t kBtJobSilences = 3;
+
+/// Waits of the connections the radio makes by itself: after Ready, then
+/// after each failure; no more after the last.
+inline constexpr auto kBtAutoWaitsMs =
+    std::to_array<std::uint32_t>({5000, 30000, 120000});
+
+/// Time each of them is given, in ms.
+constexpr std::uint32_t kBtAutoBudgetMs = 40000;
 
 }  // namespace bt1058

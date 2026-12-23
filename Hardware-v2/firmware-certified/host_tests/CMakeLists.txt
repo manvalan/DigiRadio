@@ -3470,3 +3470,10 @@ target_include_directories(bt_adapter_api_tests PRIVATE bt1058 bt_api)
 target_link_libraries(bt_adapter_api_tests PRIVATE bt_api boot_shell_fakes
   GTest::gtest_main Threads::Threads)
 add_test(NAME bt_adapter_api_tests COMMAND bt_adapter_api_tests)
+target_sources(bt1058 PRIVATE ../components/bt1058/src/bt_auto_reconnect.cpp)
+target_sources(bt_api PRIVATE ../components/bt_api/src/bt_task_body.cpp)
+add_executable(bt_reconnect_tests bt_api/bt_reconnect_tests.cpp)
+target_include_directories(bt_reconnect_tests PRIVATE bt1058 bt_api)
+target_link_libraries(bt_reconnect_tests PRIVATE bt_api boot_shell_fakes
+  GTest::gtest_main Threads::Threads)
+add_test(NAME bt_reconnect_tests COMMAND bt_reconnect_tests)

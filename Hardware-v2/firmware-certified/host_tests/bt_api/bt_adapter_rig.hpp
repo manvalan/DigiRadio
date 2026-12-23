@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 72C6-456C-BA22-020C
+// uses-cert: stamp-file GOLD 264E-F77E-CEBA-9E0D
 /// @file
 /// The adapters over a radio with a fake module.
 #pragma once
@@ -65,14 +65,14 @@ private:
 };
 
 /// Every adapter of the radio, wired as main will.
-// uses-cert: stamp GOLD 7526-1933-3333-0482
+// uses-cert: stamp GOLD DA56-D044-D176-B805
 struct Adapters {
-    // uses-cert: stamp GOLD C6B6-0296-BA41-1683
+    // uses-cert: stamp GOLD 7487-5FED-AB80-90DE
     explicit Adapters(Radio& radio, Waits waits = Waits::Turn)
         : clock(radio), delay(radio, waits),
           client(radio.jobs(), clock, delay),
-          state(radio.cell(), radio.link(), radio.jobs()),
-          control({radio.pairRequest(), radio.jobs()}, radio.cell())
+          state(radio.board().cell, radio.board().link, radio.jobs()),
+          control({radio.board().pairRequest, radio.jobs()}, radio.board().cell)
     {
     }
 

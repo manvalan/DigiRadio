@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E95D-E9B0-1B54-FC7E
+// uses-cert: stamp-file GOLD D950-68F7-FA5F-CB41
 /// @file
 /// The adapters of the API over the service and a fake module, on the
 /// firmware V2.1.0 and V2.1.2.
@@ -130,10 +130,10 @@ TEST_P(BtAdapterTest, ForgettingRemovesThePairingAndSaysIt)
     EXPECT_EQ(radio_.written("AT+PLIST=0\r\n"), 0);
 }
 
-// uses-cert: stamp GOLD E564-006A-7367-FE9A
+// uses-cert: stamp GOLD 2745-5471-611B-9CD4
 TEST_P(BtAdapterTest, WithTheSupplyOffNothingIsSentAndItIsSaid)
 {
-    radio_.analog().state = bt1058::AnalogState::Off;
+    radio_.board().analog.state = bt1058::AnalogState::Off;
     radio_.run(1);
     const auto lines = radio_.written("AT+A2DPDISC\r\n");
     const auto failed = connect(SpeakerMemory::Keep);

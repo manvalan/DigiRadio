@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3538-DFC8-6BA2-4329
+// uses-cert: stamp-file GOLD 13BE-F87A-81DC-F150
 /// @file
 /// Values the BT1058 tests use.
 #pragma once
@@ -61,5 +61,14 @@ constexpr std::uint32_t kConnectBudgetMs = 80000;
 
 /// Orders of the test across two tasks.
 constexpr std::uint32_t kRounds = 200;
+
+/// Ticks that end before the first try of a connection by itself (3 s).
+constexpr std::uint32_t kBeforeFirstTry = 30;
+
+/// Ticks far past the three tries (600 s).
+constexpr std::uint32_t kAllTriesSteps = 6000;
+
+/// Tries of a connection by itself.
+constexpr std::uint32_t kAutoTries = 3;
 
 }  // namespace bt1058_test

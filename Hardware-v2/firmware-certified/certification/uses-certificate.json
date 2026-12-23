@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 2744
+      "gold": 2749
     },
     "class": {
-      "gold": 3044
+      "gold": 3049
     },
     "function": {
-      "gold": 11143
+      "gold": 11161
     }
   },
   "failures": {},
@@ -44825,6 +44825,58 @@
     },
     {
       "kind": "module",
+      "name": "components/bt1058/include/bt1058/bt_auto_reconnect.hpp",
+      "path": "components/bt1058/include/bt1058/bt_auto_reconnect.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        48
+      ],
+      "sha256": "908bd7406f80a61c63c2c428b837d3a466eecdd7b515d7d03322c8fd24e3ad47",
+      "metrics": {
+        "length_lines": 46,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "85A1-0092-2E3E-38ED",
+      "children": [
+        {
+          "kind": "class",
+          "name": "bt1058::BtAutoReconnect",
+          "path": "components/bt1058/include/bt1058/bt_auto_reconnect.hpp",
+          "language": "cpp",
+          "lines": [
+            22,
+            46
+          ],
+          "sha256": "7ce8490869e57a44f466fbbb19a537cd43e497f3ae05154b575b2c489d542587",
+          "metrics": {
+            "field_count": 7,
+            "method_count": 6,
+            "length_lines": 25,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 18
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4214-A8B6-F7BF-99D9",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/bt1058/include/bt1058/bt_backoff.hpp",
       "path": "components/bt1058/include/bt1058/bt_backoff.hpp",
       "language": "cpp",
@@ -46860,11 +46912,11 @@
       "language": "cpp",
       "lines": [
         2,
-        91
+        100
       ],
-      "sha256": "6c48404898e5120dd6bf6617cd3629d35ab6e391ca72713e161dbbd4831a05e0",
+      "sha256": "0e6aef443c9e74e03c9ecef8d56b259f5ecf6503eb39aad1509510861678c7f2",
       "metrics": {
-        "length_lines": 90,
+        "length_lines": 99,
         "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -46875,7 +46927,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "EFF0-8389-1F6D-E4BE",
+      "stamp": "C7EF-BD28-8B6C-8037",
       "children": []
     },
     {
@@ -48682,6 +48734,310 @@
               "level": "gold",
               "certified": true,
               "stamp": "E880-EDE6-ED3C-BBDD",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/bt1058/src/bt_auto_reconnect.cpp",
+      "path": "components/bt1058/src/bt_auto_reconnect.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        106
+      ],
+      "sha256": "1ee00d0e60e98f4ca01c8e666f54f423aaea0f359be6dfd31ffb5adf72fa5962",
+      "metrics": {
+        "length_lines": 98,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "94A9-FE33-6988-BBAB",
+      "children": [
+        {
+          "kind": "function",
+          "name": "bt1058::isHeld",
+          "path": "components/bt1058/src/bt_auto_reconnect.cpp",
+          "language": "cpp",
+          "lines": [
+            16,
+            22
+          ],
+          "sha256": "af9a1e73679d7c991a65b078c6a0b976e85ebd0ab00ae5de943c6b293067ffdd",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BC27-CFC2-7E1B-A445",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "bt1058::BtAutoReconnect",
+          "path": "components/bt1058/src/bt_auto_reconnect.cpp",
+          "language": "cpp",
+          "lines": [
+            27,
+            104
+          ],
+          "sha256": "ee0d458663682c15c4d555d6af15b8f077655efecb03211cb7a0fa28596936b0",
+          "metrics": {
+            "length_lines": 73
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0ED3-70D2-FB2C-FB08",
+          "children": [
+            {
+              "kind": "function",
+              "name": "bt1058::BtAutoReconnect::BtAutoReconnect",
+              "path": "components/bt1058/src/bt_auto_reconnect.cpp",
+              "language": "cpp",
+              "lines": [
+                27,
+                33
+              ],
+              "sha256": "7e4ae60675d4046292bbb3ba026261cc89ca63ac0e98e86b0f44762d8917c6b7",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 4,
+                "length_lines": 7,
+                "max_line_width": 70,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [
+                {
+                  "rule_id": "CC-001",
+                  "severity": "info",
+                  "title": "Preferably at most 3 arguments",
+                  "metric": "parameter_count",
+                  "value": 4,
+                  "threshold": 3,
+                  "operator": "<=",
+                  "line": 27,
+                  "suppressed": false
+                }
+              ],
+              "score": 98,
+              "level": "gold",
+              "certified": true,
+              "stamp": "8B6D-7F78-C064-3D67",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "bt1058::BtAutoReconnect::tick",
+              "path": "components/bt1058/src/bt_auto_reconnect.cpp",
+              "language": "cpp",
+              "lines": [
+                36,
+                47
+              ],
+              "sha256": "7ca9c4b485371d5850a3455dbf74869cd2d22f05bc29d197e469b243ff6ce67a",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 1,
+                "length_lines": 12,
+                "max_line_width": 56,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "917A-886C-8775-8271",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "bt1058::BtAutoReconnect::rearm",
+              "path": "components/bt1058/src/bt_auto_reconnect.cpp",
+              "language": "cpp",
+              "lines": [
+                50,
+                56
+              ],
+              "sha256": "71d1e1feb8f922891d6ced12256dfdd53067716ac9be86c6888c408e4c02d39e",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 7,
+                "max_line_width": 29,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "3D18-5DA1-CA34-608D",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "bt1058::BtAutoReconnect::conclude",
+              "path": "components/bt1058/src/bt_auto_reconnect.cpp",
+              "language": "cpp",
+              "lines": [
+                59,
+                74
+              ],
+              "sha256": "8ef1809f6e398cf9239077e8fa45af01b7cc623ec8f1fcdfb594e7598783e1b7",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 1,
+                "length_lines": 16,
+                "max_line_width": 59,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 6,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "15E7-EE7D-8B84-B301",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "bt1058::BtAutoReconnect::tryIfDue",
+              "path": "components/bt1058/src/bt_auto_reconnect.cpp",
+              "language": "cpp",
+              "lines": [
+                77,
+                87
+              ],
+              "sha256": "5b7c052adb115d68080bbf6993326da4f5c7be0d15e548e6744cf235b90c07d8",
+              "metrics": {
+                "cyclomatic_complexity": 5,
+                "parameter_count": 1,
+                "length_lines": 11,
+                "max_line_width": 67,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "3A47-4E26-3BB6-D949",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "bt1058::BtAutoReconnect::submit",
+              "path": "components/bt1058/src/bt_auto_reconnect.cpp",
+              "language": "cpp",
+              "lines": [
+                90,
+                104
+              ],
+              "sha256": "b1d9473a5a9fb2a4243fdb6b30858bad8e073a16a52f15426f571bb0b338add6",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 0,
+                "length_lines": 15,
+                "max_line_width": 73,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 6,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "E943-EDC7-DF8E-324A",
               "children": []
             }
           ]
@@ -59353,12 +59709,64 @@
     },
     {
       "kind": "module",
+      "name": "components/bt_api/include/bt_api/bt_task_body.hpp",
+      "path": "components/bt_api/include/bt_api/bt_task_body.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        26
+      ],
+      "sha256": "a9c5a994e263dfe1a950e60580d0a701a99104df827946429fd80af7f6917bec",
+      "metrics": {
+        "length_lines": 24,
+        "max_line_width": 68,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "1AEA-7572-AD97-AC82",
+      "children": [
+        {
+          "kind": "class",
+          "name": "bt_api::BtTaskBody",
+          "path": "components/bt_api/include/bt_api/bt_task_body.hpp",
+          "language": "cpp",
+          "lines": [
+            12,
+            24
+          ],
+          "sha256": "b4185cb5397907b8b3281cfa7a39fad60670b93354c0cc21a3d40f12af37cec6",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 2,
+            "length_lines": 13,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 2
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "44CD-0C7A-51F5-B124",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/bt_api/src/bt_control_adapter.cpp",
       "path": "components/bt_api/src/bt_control_adapter.cpp",
       "language": "cpp",
       "lines": [
         2,
-        75
+        78
       ],
       "sha256": "a041e91df77992feb0d78a90e17dee03f7b9745387eff32bd57b782d5834d627",
       "metrics": {
@@ -59382,7 +59790,7 @@
           "language": "cpp",
           "lines": [
             10,
-            73
+            76
           ],
           "sha256": "5c8bc30d0c619ec6154fd7c14a98751b26ecc29ac9b6fec2c102c12e43ffec65",
           "metrics": {
@@ -59470,8 +59878,8 @@
               "path": "components/bt_api/src/bt_control_adapter.cpp",
               "language": "cpp",
               "lines": [
-                23,
-                31
+                24,
+                32
               ],
               "sha256": "f2852747c5bdcaea7cb1cabb568d7f10e59dcb45bcdc0413dc94764249c8994e",
               "metrics": {
@@ -59505,8 +59913,8 @@
               "path": "components/bt_api/src/bt_control_adapter.cpp",
               "language": "cpp",
               "lines": [
-                33,
-                47
+                35,
+                49
               ],
               "sha256": "0135a1351acbe3bc14c01b6bf7185a899f480eda7044c2fe0e5dfc415cfcacfb",
               "metrics": {
@@ -59540,8 +59948,8 @@
               "path": "components/bt_api/src/bt_control_adapter.cpp",
               "language": "cpp",
               "lines": [
-                50,
-                54
+                52,
+                56
               ],
               "sha256": "238aad323869c1a8bb1c22e7d49362add40dc33ed3ab98cc8ef9b65b3358b3ad",
               "metrics": {
@@ -59575,8 +59983,8 @@
               "path": "components/bt_api/src/bt_control_adapter.cpp",
               "language": "cpp",
               "lines": [
-                57,
-                61
+                59,
+                63
               ],
               "sha256": "e8f4a2d228c8e1d00c019bea035ece68115f3b1c14ac4bda97f36b0adf2bdff5",
               "metrics": {
@@ -59610,8 +60018,8 @@
               "path": "components/bt_api/src/bt_control_adapter.cpp",
               "language": "cpp",
               "lines": [
-                63,
-                73
+                66,
+                76
               ],
               "sha256": "48c8653374cf8b148cd99507aee27ba192c522cba66547f0fc3dacc64555713a",
               "metrics": {
@@ -59650,7 +60058,7 @@
       "language": "cpp",
       "lines": [
         2,
-        81
+        86
       ],
       "sha256": "e402cb3bcfd44254390350ea43f4c984393f983667d7746deabade9fb656934d",
       "metrics": {
@@ -59673,8 +60081,8 @@
           "path": "components/bt_api/src/bt_discovery_adapter.cpp",
           "language": "cpp",
           "lines": [
-            18,
-            28
+            19,
+            29
           ],
           "sha256": "5c5ecb849dca044edfed48130b9a01007eaf7560527a77fca80e5f3764aa1ee6",
           "metrics": {
@@ -59708,8 +60116,8 @@
           "path": "components/bt_api/src/bt_discovery_adapter.cpp",
           "language": "cpp",
           "lines": [
-            33,
-            79
+            34,
+            84
           ],
           "sha256": "946fa512e19ba6852689f7f635e35bed122705b0a311c0a25033392145266737",
           "metrics": {
@@ -59727,8 +60135,8 @@
               "path": "components/bt_api/src/bt_discovery_adapter.cpp",
               "language": "cpp",
               "lines": [
-                33,
-                37
+                34,
+                38
               ],
               "sha256": "9f2fab6a8be323bcc290acf5c42cbdda01808955040ff55aae586b7d3ee2028a",
               "metrics": {
@@ -59762,8 +60170,8 @@
               "path": "components/bt_api/src/bt_discovery_adapter.cpp",
               "language": "cpp",
               "lines": [
-                40,
-                47
+                42,
+                49
               ],
               "sha256": "5b22ebde8d84ee9d30cc6e1b84f369fbcd42f8fb2390edeeb4e0e2ed4f96bae2",
               "metrics": {
@@ -59797,8 +60205,8 @@
               "path": "components/bt_api/src/bt_discovery_adapter.cpp",
               "language": "cpp",
               "lines": [
-                49,
-                57
+                52,
+                60
               ],
               "sha256": "dacd9f6ad9663ed5ed89aab20555275c663c677e05c5f8a570efc40874d36f3b",
               "metrics": {
@@ -59832,8 +60240,8 @@
               "path": "components/bt_api/src/bt_discovery_adapter.cpp",
               "language": "cpp",
               "lines": [
-                59,
-                70
+                63,
+                74
               ],
               "sha256": "d63bbf74c62f3e82a603f995c99882b102dd01aed02447475b0b00f42611d342",
               "metrics": {
@@ -59867,8 +60275,8 @@
               "path": "components/bt_api/src/bt_discovery_adapter.cpp",
               "language": "cpp",
               "lines": [
-                72,
-                79
+                77,
+                84
               ],
               "sha256": "4c4e263a994ec9705a4bd07f181c413089d8f1d93e844df7f0a916c02e4177bd",
               "metrics": {
@@ -60155,7 +60563,7 @@
       "language": "cpp",
       "lines": [
         2,
-        61
+        65
       ],
       "sha256": "38bb6fa08a5c3a2b7b782721410759a88c2d9b18bb474c926086222a51877ab0",
       "metrics": {
@@ -60178,8 +60586,8 @@
           "path": "components/bt_api/src/bt_speaker_adapter.cpp",
           "language": "cpp",
           "lines": [
-            14,
-            17
+            15,
+            18
           ],
           "sha256": "91fe6a2da49c7544e8b4b714d985d4772728abfa0cc5383e932969dc45febdfc",
           "metrics": {
@@ -60213,8 +60621,8 @@
           "path": "components/bt_api/src/bt_speaker_adapter.cpp",
           "language": "cpp",
           "lines": [
-            22,
-            59
+            23,
+            63
           ],
           "sha256": "b639479121d5207171a2cb83a9ba60ea93c77bb031d5342365c34cd1178ff28e",
           "metrics": {
@@ -60232,8 +60640,8 @@
               "path": "components/bt_api/src/bt_speaker_adapter.cpp",
               "language": "cpp",
               "lines": [
-                22,
-                26
+                23,
+                27
               ],
               "sha256": "1b8ed32032327f482d9069aae3581cacb54289b98788459e153887887cab6007",
               "metrics": {
@@ -60267,8 +60675,8 @@
               "path": "components/bt_api/src/bt_speaker_adapter.cpp",
               "language": "cpp",
               "lines": [
-                29,
-                38
+                31,
+                40
               ],
               "sha256": "98160fa2cd77c4f0ebeb1f8dda2bdb989f540e9d368ff7632d220b032b21c27b",
               "metrics": {
@@ -60302,8 +60710,8 @@
               "path": "components/bt_api/src/bt_speaker_adapter.cpp",
               "language": "cpp",
               "lines": [
-                40,
-                46
+                43,
+                49
               ],
               "sha256": "820a2ce6d11b1adc10f523204b9b45124273fbaddb2d72abc7651873227c0079",
               "metrics": {
@@ -60337,8 +60745,8 @@
               "path": "components/bt_api/src/bt_speaker_adapter.cpp",
               "language": "cpp",
               "lines": [
-                48,
-                59
+                52,
+                63
               ],
               "sha256": "517de848c22f29da2f2568d49c8383edeefdf8cd70d866fb8b9092e48bfe13a3",
               "metrics": {
@@ -60669,7 +61077,7 @@
       "language": "cpp",
       "lines": [
         2,
-        60
+        62
       ],
       "sha256": "45b5c6b798d1477ad57a1d8ecdbf109827e09be38b54d886dcd9b4bc30f1994e",
       "metrics": {
@@ -60692,8 +61100,8 @@
           "path": "components/bt_api/src/bt_state_adapter.cpp",
           "language": "cpp",
           "lines": [
-            11,
-            20
+            12,
+            21
           ],
           "sha256": "47a3fba06a004e58a5d61aba6021380a3267a4aa9c9233f741d83393a9d0d8c1",
           "metrics": {
@@ -60727,8 +61135,8 @@
           "path": "components/bt_api/src/bt_state_adapter.cpp",
           "language": "cpp",
           "lines": [
-            25,
-            58
+            26,
+            60
           ],
           "sha256": "73ef86e4d94ed48f92b56e1b26f5c33e023947154e991220648049167e09837d",
           "metrics": {
@@ -60746,8 +61154,8 @@
               "path": "components/bt_api/src/bt_state_adapter.cpp",
               "language": "cpp",
               "lines": [
-                25,
-                30
+                26,
+                31
               ],
               "sha256": "305df833dc3c11d48b9bf2f7d80f44e95feba0e8f757e4c1ca1abbfa27584569",
               "metrics": {
@@ -60781,8 +61189,8 @@
               "path": "components/bt_api/src/bt_state_adapter.cpp",
               "language": "cpp",
               "lines": [
-                32,
-                45
+                34,
+                47
               ],
               "sha256": "0ba9b3413cab77b8cc5f01f74e153e3d9c1d55e26cd9cb96d32c3659869de36f",
               "metrics": {
@@ -60816,8 +61224,8 @@
               "path": "components/bt_api/src/bt_state_adapter.cpp",
               "language": "cpp",
               "lines": [
-                49,
-                52
+                51,
+                54
               ],
               "sha256": "b46a5d6de98bf9ba94bb45f767cf75716435d35df253be48033d1a347569f607",
               "metrics": {
@@ -60851,8 +61259,8 @@
               "path": "components/bt_api/src/bt_state_adapter.cpp",
               "language": "cpp",
               "lines": [
-                55,
-                58
+                57,
+                60
               ],
               "sha256": "8eeebc9e53ae321bf57bd06efd08ff2a0217473e7faaa1dc0c407b8e154ddd84",
               "metrics": {
@@ -60878,6 +61286,123 @@
               "level": "gold",
               "certified": true,
               "stamp": "9909-5F94-D789-35E4",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/bt_api/src/bt_task_body.cpp",
+      "path": "components/bt_api/src/bt_task_body.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        23
+      ],
+      "sha256": "6aa2c6373059a9892492b584e7a86478aa04dd1f09d92e95f581c5d62abff268",
+      "metrics": {
+        "length_lines": 20,
+        "max_line_width": 59,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "0759-BE03-0D8D-30FF",
+      "children": [
+        {
+          "kind": "class",
+          "name": "bt_api::BtTaskBody",
+          "path": "components/bt_api/src/bt_task_body.cpp",
+          "language": "cpp",
+          "lines": [
+            10,
+            21
+          ],
+          "sha256": "c0201a815600bb9f0f71d4a3c745c77b69f86763be6f4fa822c3911521dd7bf7",
+          "metrics": {
+            "length_lines": 11
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "73EC-21EC-2C47-4DA9",
+          "children": [
+            {
+              "kind": "function",
+              "name": "bt_api::BtTaskBody::BtTaskBody",
+              "path": "components/bt_api/src/bt_task_body.cpp",
+              "language": "cpp",
+              "lines": [
+                10,
+                14
+              ],
+              "sha256": "6621b55ed7b604d34a7eed5ccc9d688bba4a5d303b4f2c4900be33cf18ed882f",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 5,
+                "max_line_width": 59,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "E7C2-E4C8-8A44-A033",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "bt_api::BtTaskBody::tick",
+              "path": "components/bt_api/src/bt_task_body.cpp",
+              "language": "cpp",
+              "lines": [
+                17,
+                21
+              ],
+              "sha256": "3c29707c4aa87943d4af38ec737ba004831cf7349c21b8920182a9a6d130faef",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 50,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "AD79-C330-5CDA-0C1A",
               "children": []
             }
           ]
@@ -337810,11 +338335,11 @@
       "language": "cpp",
       "lines": [
         2,
-        65
+        74
       ],
-      "sha256": "c5a8b60c2ebb258aacbe0f216489967aeb85264dc7e4193b8b8bcaa561a7c3a0",
+      "sha256": "2061ebfbaef33783b516e7698c6c69eb36ea69b34c8018e8bd54c04300c6c7ac",
       "metrics": {
-        "length_lines": 64,
+        "length_lines": 73,
         "max_line_width": 72,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -337825,7 +338350,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "3538-DFC8-6BA2-4329",
+      "stamp": "13BE-F87A-81DC-F150",
       "children": []
     },
     {
@@ -338003,10 +338528,10 @@
         2,
         111
       ],
-      "sha256": "93840bd19e5c87cccfe4f7f6a6532659be3ec07b07cb0979c489a74448b71f9e",
+      "sha256": "318adae074653ca0f0a1b020cdeaad1dc5aa7a4c4d5a3fa97dda3b3aee778520",
       "metrics": {
         "length_lines": 99,
-        "max_line_width": 75,
+        "max_line_width": 80,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -338016,7 +338541,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "72C6-456C-BA22-020C",
+      "stamp": "264E-F77E-CEBA-9E0D",
       "children": [
         {
           "kind": "class",
@@ -338293,7 +338818,7 @@
             69,
             84
           ],
-          "sha256": "2aa0c3a23724792315567ecf4a4afe554cfa95e758b8533de8794c5d45f056a4",
+          "sha256": "ed2625843996b1d0a19cecd6e6d036dc42e86b7cf618c818e98865eaf39b9566",
           "metrics": {
             "field_count": 5,
             "method_count": 1,
@@ -338319,7 +338844,7 @@
           "score": 98,
           "level": "gold",
           "certified": true,
-          "stamp": "7526-1933-3333-0482",
+          "stamp": "DA56-D044-D176-B805",
           "children": [
             {
               "kind": "function",
@@ -338330,12 +338855,12 @@
                 71,
                 77
               ],
-              "sha256": "43139fba8f72bacc52494ef72aec1e50e5a136eff96acdb3c5a34222e8ebc186",
+              "sha256": "5fe6b94337aea5bf2d70074d287499b3edfede98e91e0fdc5d15dc35ecf5d088",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 2,
                 "length_lines": 7,
-                "max_line_width": 68,
+                "max_line_width": 80,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
@@ -338365,7 +338890,7 @@
               "score": 98,
               "level": "gold",
               "certified": true,
-              "stamp": "C6B6-0296-BA41-1683",
+              "stamp": "7487-5FED-AB80-90DE",
               "children": []
             }
           ]
@@ -338502,7 +339027,7 @@
         2,
         194
       ],
-      "sha256": "d32779cb8a34b5699a18a0358606ca632853a76a5e04a218063efdb42fea9a0f",
+      "sha256": "d617b34882b7e27ff2479b324b1efcc673a888d363b0cad617cd91227dadee2e",
       "metrics": {
         "length_lines": 180,
         "max_line_width": 78,
@@ -338515,7 +339040,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "E95D-E9B0-1B54-FC7E",
+      "stamp": "D950-68F7-FA5F-CB41",
       "children": [
         {
           "kind": "function",
@@ -338833,7 +339358,7 @@
             134,
             147
           ],
-          "sha256": "84ec37c65499285a58150ebeae7409dcf277de8b36625bca37c4e2e5f200ba2a",
+          "sha256": "a4bd877b81d43c94366176f1294f0ae984fde6457b7f864aa41ced0c59774a72",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 2,
@@ -338856,7 +339381,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "E564-006A-7367-FE9A",
+          "stamp": "2745-5471-611B-9CD4",
           "children": []
         },
         {
@@ -338968,16 +339493,349 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/bt_api/bt_reconnect_tests.cpp",
+      "path": "host_tests/bt_api/bt_reconnect_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        106
+      ],
+      "sha256": "dd707c221f2ef79f2baa39fc5a2028749e36787a826d83d954eeb43a0da6c8c1",
+      "metrics": {
+        "length_lines": 96,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "E5F6-40A8-FB57-678A",
+      "children": [
+        {
+          "kind": "class",
+          "name": "BtReconnectTest",
+          "path": "host_tests/bt_api/bt_reconnect_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            19,
+            55
+          ],
+          "sha256": "62cf0fed1c6edd238302a5a53633ae2851e69b12ef1aeb9c1c8c8cd08fe445b6",
+          "metrics": {
+            "field_count": 5,
+            "method_count": 3,
+            "length_lines": 34,
+            "has_docstring": false,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 4
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B31C-DAF1-6586-6C0F",
+          "children": [
+            {
+              "kind": "function",
+              "name": "BtReconnectTest::save",
+              "path": "host_tests/bt_api/bt_reconnect_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                29,
+                34
+              ],
+              "sha256": "f37f6f47282f45245fac5ad7f33a25f764467e7b47c294df64d6c997da073607",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 6,
+                "max_line_width": 73,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "529D-3305-03F0-D5D8",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "BtReconnectTest::run",
+              "path": "host_tests/bt_api/bt_reconnect_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                37,
+                42
+              ],
+              "sha256": "ff8502c050c509ed012cbe0fc8922e945b1d286c17c961c9c09329d1ceed8065",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 6,
+                "max_line_width": 60,
+                "generic_name": true,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "F6A5-BEC1-B215-B517",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "BtReconnectTest::cutPower",
+              "path": "host_tests/bt_api/bt_reconnect_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                45,
+                54
+              ],
+              "sha256": "41b3950a945cd18d14d03ea4b4bb11179ec7430ad64ef145e00f74832480fa51",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 10,
+                "max_line_width": 63,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "0419-55C6-A23C-1E29",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(BtReconnectTest,ConnectsTheSavedSpeakerOnceAfterReady)",
+          "path": "host_tests/bt_api/bt_reconnect_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            58,
+            65
+          ],
+          "sha256": "13fc9c9e8f626da27fb119758dc75e1ae409debe98564c4db193f0e44a2ec737",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5D70-BE04-3CD1-1131",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(BtReconnectTest,WithoutASavedSpeakerNothingIsSent)",
+          "path": "host_tests/bt_api/bt_reconnect_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            68,
+            72
+          ],
+          "sha256": "46317e8dd9efa32b08d4bcac050140a9e4e2f54b27f6400adf969277e5e81cc5",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 58,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2A78-70FC-DE54-BF47",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(BtReconnectTest,ASpeakerThatStaysMuteGetsThreeTries)",
+          "path": "host_tests/bt_api/bt_reconnect_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            75,
+            81
+          ],
+          "sha256": "40e5b31fe97678552c8317b87ce925c698ea5b4def933a235a4610c38a6e338e",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9487-5D9A-FE5A-8E19",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(BtReconnectTest,AUserWhoDisconnectedIsLeftAlone)",
+          "path": "host_tests/bt_api/bt_reconnect_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            84,
+            93
+          ],
+          "sha256": "8ee2ecdb17f004fd6bc5f534b67f445ea60deb70aecd34f8463155547eb69e24",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8E3C-6286-05FA-CF3B",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(BtReconnectTest,APowerCutArmsItAgain)",
+          "path": "host_tests/bt_api/bt_reconnect_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            96,
+            104
+          ],
+          "sha256": "0e3b1cbf0c6b6bfb7c4ce4a1690ea6b76028822ec5d16b17719b1f788c652686",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 45,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DC58-2F1C-F01A-87FA",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/bt_api/bt_speaker_module.hpp",
       "path": "host_tests/bt_api/bt_speaker_module.hpp",
       "language": "cpp",
       "lines": [
         2,
-        196
+        211
       ],
-      "sha256": "617ead3c98cfbd3a1953b1ebdcad8c65ec4ff89858c4d514d45e6b72c0b47f73",
+      "sha256": "67f31a8e800c11a4f3b44bf9b8a7694c14bcef76148f060701ccdc21099f51b8",
       "metrics": {
-        "length_lines": 176,
+        "length_lines": 191,
         "max_line_width": 75,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -338988,7 +339846,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "7C8C-2704-6AE0-F5F9",
+      "stamp": "ECBF-18C5-2BD7-BE58",
       "children": [
         {
           "kind": "class",
@@ -338997,23 +339855,23 @@
           "language": "cpp",
           "lines": [
             22,
-            131
+            134
           ],
-          "sha256": "9bab681154df91b634bdc1d324c64216cdd631370e93626c12278d2696811853",
+          "sha256": "6d05381ee148bf95b699844dfc8b678f96839233688fca2f86be4a23bf089325",
           "metrics": {
             "field_count": 4,
-            "method_count": 7,
-            "length_lines": 103,
+            "method_count": 8,
+            "length_lines": 106,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
-            "weighted_complexity": 21
+            "weighted_complexity": 22
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "70E2-0718-0838-A488",
+          "stamp": "FF65-BD7A-5C71-D077",
           "children": [
             {
               "kind": "function",
@@ -339087,12 +339945,47 @@
             },
             {
               "kind": "function",
+              "name": "bt_api_test::SpeakerModule::powerCut",
+              "path": "host_tests/bt_api/bt_speaker_module.hpp",
+              "language": "cpp",
+              "lines": [
+                50,
+                50
+              ],
+              "sha256": "e915e8b78609e351702a6f51786b13d5e6485b51ee006190b756ecd325dae503",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 37,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "BE2B-B3E3-AEB8-077D",
+              "children": []
+            },
+            {
+              "kind": "function",
               "name": "bt_api_test::SpeakerModule::search",
               "path": "host_tests/bt_api/bt_speaker_module.hpp",
               "language": "cpp",
               "lines": [
-                57,
-                66
+                60,
+                69
               ],
               "sha256": "9eb1235f64596457d6eb2b3b4e26f37f127e823f6dd1a516d5106c5dd2402abe",
               "metrics": {
@@ -339126,8 +340019,8 @@
               "path": "host_tests/bt_api/bt_speaker_module.hpp",
               "language": "cpp",
               "lines": [
-                69,
-                84
+                72,
+                87
               ],
               "sha256": "b7aec3ef855fe60c8ff0db879e564ded3cb0706a586820bac6ab78f1f00a5088",
               "metrics": {
@@ -339161,8 +340054,8 @@
               "path": "host_tests/bt_api/bt_speaker_module.hpp",
               "language": "cpp",
               "lines": [
-                87,
-                95
+                90,
+                98
               ],
               "sha256": "65e3e1cceabb344819cb160ceb640ed5ab4afcfa9cb3c9dbff3f77c97db86971",
               "metrics": {
@@ -339196,8 +340089,8 @@
               "path": "host_tests/bt_api/bt_speaker_module.hpp",
               "language": "cpp",
               "lines": [
-                98,
-                112
+                101,
+                115
               ],
               "sha256": "a851fe3a81a9bb5363aedea99f55dc1caef50410d0f08881427075d392850d8a",
               "metrics": {
@@ -339231,8 +340124,8 @@
               "path": "host_tests/bt_api/bt_speaker_module.hpp",
               "language": "cpp",
               "lines": [
-                116,
-                127
+                119,
+                130
               ],
               "sha256": "e460774a82483018f5350377621f59dde6c5b0ed43cbf7ef097f072df888da4e",
               "metrics": {
@@ -339268,17 +340161,17 @@
           "path": "host_tests/bt_api/bt_speaker_module.hpp",
           "language": "cpp",
           "lines": [
-            135,
-            194
+            138,
+            209
           ],
-          "sha256": "397b923ef135c16ba47ea0e745b76d4a7e3ec1d07b7463d9145ec63701c3122d",
+          "sha256": "b26738a93db9feaab342c3d0eb516670defa7f8f2ae03e3fcc97f24a758c0cdf",
           "metrics": {
             "field_count": 2,
             "method_count": 10,
-            "length_lines": 50,
+            "length_lines": 62,
             "has_docstring": true,
             "is_public": true,
-            "undocumented_public_members": 6,
+            "undocumented_public_members": 1,
             "weighted_complexity": 13
           },
           "violations": [
@@ -339287,17 +340180,17 @@
               "severity": "info",
               "title": "Public members of a class are documented",
               "metric": "undocumented_public_members",
-              "value": 6,
+              "value": 1,
               "threshold": 0,
               "operator": "==",
-              "line": 135,
+              "line": 138,
               "suppressed": false
             }
           ],
           "score": 98,
           "level": "gold",
           "certified": true,
-          "stamp": "CE42-9F28-6921-0896",
+          "stamp": "A64D-A3C8-85AB-CB5E",
           "children": [
             {
               "kind": "function",
@@ -339305,8 +340198,8 @@
               "path": "host_tests/bt_api/bt_speaker_module.hpp",
               "language": "cpp",
               "lines": [
-                139,
-                144
+                142,
+                147
               ],
               "sha256": "3a0997ad682db10c35f54369973338e0266f1923bc68b42bbf31bc1a49b2fa32",
               "metrics": {
@@ -339336,18 +340229,18 @@
             },
             {
               "kind": "function",
-              "name": "bt_api_test::Radio::turn",
+              "name": "bt_api_test::Radio::turn(core::IPeriodic&)",
               "path": "host_tests/bt_api/bt_speaker_module.hpp",
               "language": "cpp",
               "lines": [
-                148,
-                160
+                151,
+                164
               ],
-              "sha256": "bb33421bf15918e1c32f25e04d98f7031438dbd3da70d34552a4802d5f9e5eb7",
+              "sha256": "ccfbe96629120a8a4d3b8202a0c2d347621adf19dac16ec29923fc2f83a83b02",
               "metrics": {
                 "cyclomatic_complexity": 3,
-                "parameter_count": 0,
-                "length_lines": 13,
+                "parameter_count": 1,
+                "length_lines": 14,
                 "max_line_width": 61,
                 "generic_name": false,
                 "swallowed_errors": 0,
@@ -339355,7 +340248,7 @@
                 "max_nesting": 2,
                 "return_count": 0,
                 "boolean_parameters": 0,
-                "activated_objects": 5,
+                "activated_objects": 6,
                 "global_statements": 0,
                 "mixes_command_and_query": false,
                 "has_docstring": true,
@@ -339366,7 +340259,112 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "174E-52AC-171C-500B",
+              "stamp": "8E11-E08F-0C4C-7819",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "bt_api_test::Radio::turn()",
+              "path": "host_tests/bt_api/bt_speaker_module.hpp",
+              "language": "cpp",
+              "lines": [
+                168,
+                168
+              ],
+              "sha256": "bc968d760a85439a100d353d311ebf21279986b7e814dd3c35e1b24986d911ef",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 35,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "BCFB-D3FD-6BD4-3BED",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "bt_api_test::Radio::say",
+              "path": "host_tests/bt_api/bt_speaker_module.hpp",
+              "language": "cpp",
+              "lines": [
+                172,
+                175
+              ],
+              "sha256": "54e275df107a5ff263bbc7a9ffbc7d1cb24a3968a5623bfbf9ede28a081dd52e",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 58,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "599C-C4F0-0A0A-47FD",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "bt_api_test::Radio::service",
+              "path": "host_tests/bt_api/bt_speaker_module.hpp",
+              "language": "cpp",
+              "lines": [
+                179,
+                179
+              ],
+              "sha256": "06b58eab2f958c16ceaaa7f6cdadf9c1b456f2b319563ff19a3722e88aec9bea",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 57,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "73DB-9446-02BD-D056",
               "children": []
             },
             {
@@ -339375,8 +340373,8 @@
               "path": "host_tests/bt_api/bt_speaker_module.hpp",
               "language": "cpp",
               "lines": [
-                164,
-                169
+                183,
+                188
               ],
               "sha256": "70bfa72940a55a89253b685e4fe88f5eab437215a2b8a8ffa8b28685cd5539f2",
               "metrics": {
@@ -339406,7 +340404,7 @@
                   "value": true,
                   "threshold": false,
                   "operator": "==",
-                  "line": 164,
+                  "line": 183,
                   "suppressed": false
                 }
               ],
@@ -339422,8 +340420,8 @@
               "path": "host_tests/bt_api/bt_speaker_module.hpp",
               "language": "cpp",
               "lines": [
-                172,
-                172
+                192,
+                192
               ],
               "sha256": "759e9eca63f6a078c851d15e30bb96e48b5ed37db65bf4a4cc5bbe7df7a04076",
               "metrics": {
@@ -339440,24 +340438,12 @@
                 "activated_objects": 0,
                 "global_statements": 0,
                 "mixes_command_and_query": false,
-                "has_docstring": false,
+                "has_docstring": true,
                 "is_public": true,
                 "duplicate_count": 0
               },
-              "violations": [
-                {
-                  "rule_id": "CC-003",
-                  "severity": "info",
-                  "title": "Public functions have a docstring",
-                  "metric": "has_docstring",
-                  "value": false,
-                  "threshold": true,
-                  "operator": "==",
-                  "line": 172,
-                  "suppressed": false
-                }
-              ],
-              "score": 98,
+              "violations": [],
+              "score": 100,
               "level": "gold",
               "certified": true,
               "stamp": "97B9-9F3F-B54F-0E26",
@@ -339469,8 +340455,8 @@
               "path": "host_tests/bt_api/bt_speaker_module.hpp",
               "language": "cpp",
               "lines": [
-                176,
-                176
+                196,
+                196
               ],
               "sha256": "af84f12e8131ecb56114d5266da2bfa3c07de72f8f14adfc2e345e9516065bcb",
               "metrics": {
@@ -339500,19 +340486,19 @@
             },
             {
               "kind": "function",
-              "name": "bt_api_test::Radio::analog",
+              "name": "bt_api_test::Radio::board",
               "path": "host_tests/bt_api/bt_speaker_module.hpp",
               "language": "cpp",
               "lines": [
-                180,
-                180
+                200,
+                200
               ],
-              "sha256": "ef38a4daf6e7dba3040ea5d90a510cafd3e699de6f2f29974398db4b44bda9a6",
+              "sha256": "bd91b29285c5c554ccc040e9db8129c89deabffd188643294ed466746cc67cf8",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 0,
                 "length_lines": 1,
-                "max_line_width": 63,
+                "max_line_width": 36,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
@@ -339530,7 +340516,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "6FE8-C904-EE3E-58BF",
+              "stamp": "AB7D-6B73-6554-5CBF",
               "children": []
             },
             {
@@ -339539,8 +340525,8 @@
               "path": "host_tests/bt_api/bt_speaker_module.hpp",
               "language": "cpp",
               "lines": [
-                183,
-                183
+                204,
+                204
               ],
               "sha256": "ae2f1aa72c03a62b3fc494dc2df8531ae9947672a7d7ba577eeb5de495b89059",
               "metrics": {
@@ -339557,168 +340543,15 @@
                 "activated_objects": 0,
                 "global_statements": 0,
                 "mixes_command_and_query": false,
-                "has_docstring": false,
+                "has_docstring": true,
                 "is_public": true,
                 "duplicate_count": 0
               },
-              "violations": [
-                {
-                  "rule_id": "CC-003",
-                  "severity": "info",
-                  "title": "Public functions have a docstring",
-                  "metric": "has_docstring",
-                  "value": false,
-                  "threshold": true,
-                  "operator": "==",
-                  "line": 183,
-                  "suppressed": false
-                }
-              ],
-              "score": 98,
+              "violations": [],
+              "score": 100,
               "level": "gold",
               "certified": true,
               "stamp": "55A3-025A-37D5-3F9E",
-              "children": []
-            },
-            {
-              "kind": "function",
-              "name": "bt_api_test::Radio::cell",
-              "path": "host_tests/bt_api/bt_speaker_module.hpp",
-              "language": "cpp",
-              "lines": [
-                185,
-                185
-              ],
-              "sha256": "5cab250bd796c53ed59ba8d378d1d7b2af03c8b9d468b40f5a21d4f7c57a3ca4",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 0,
-                "length_lines": 1,
-                "max_line_width": 54,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 1,
-                "boolean_parameters": 0,
-                "activated_objects": 0,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": false,
-                "is_public": true,
-                "duplicate_count": 0
-              },
-              "violations": [
-                {
-                  "rule_id": "CC-003",
-                  "severity": "info",
-                  "title": "Public functions have a docstring",
-                  "metric": "has_docstring",
-                  "value": false,
-                  "threshold": true,
-                  "operator": "==",
-                  "line": 185,
-                  "suppressed": false
-                }
-              ],
-              "score": 98,
-              "level": "gold",
-              "certified": true,
-              "stamp": "CD8B-7EE5-D8C0-742C",
-              "children": []
-            },
-            {
-              "kind": "function",
-              "name": "bt_api_test::Radio::link",
-              "path": "host_tests/bt_api/bt_speaker_module.hpp",
-              "language": "cpp",
-              "lines": [
-                187,
-                187
-              ],
-              "sha256": "463be6c45215d60e8b1db8ca970b4c25220eed571e0a36d141dde378abb80097",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 0,
-                "length_lines": 1,
-                "max_line_width": 59,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 1,
-                "boolean_parameters": 0,
-                "activated_objects": 0,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": false,
-                "is_public": true,
-                "duplicate_count": 0
-              },
-              "violations": [
-                {
-                  "rule_id": "CC-003",
-                  "severity": "info",
-                  "title": "Public functions have a docstring",
-                  "metric": "has_docstring",
-                  "value": false,
-                  "threshold": true,
-                  "operator": "==",
-                  "line": 187,
-                  "suppressed": false
-                }
-              ],
-              "score": 98,
-              "level": "gold",
-              "certified": true,
-              "stamp": "EF93-FDBB-D69A-ACCD",
-              "children": []
-            },
-            {
-              "kind": "function",
-              "name": "bt_api_test::Radio::pairRequest",
-              "path": "host_tests/bt_api/bt_speaker_module.hpp",
-              "language": "cpp",
-              "lines": [
-                189,
-                189
-              ],
-              "sha256": "72131949685b6dfb1c12bc6b914e164244d670c352c800b75667f8bc5529ac5b",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 0,
-                "length_lines": 1,
-                "max_line_width": 75,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 1,
-                "boolean_parameters": 0,
-                "activated_objects": 0,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": false,
-                "is_public": true,
-                "duplicate_count": 0
-              },
-              "violations": [
-                {
-                  "rule_id": "CC-003",
-                  "severity": "info",
-                  "title": "Public functions have a docstring",
-                  "metric": "has_docstring",
-                  "value": false,
-                  "threshold": true,
-                  "operator": "==",
-                  "line": 189,
-                  "suppressed": false
-                }
-              ],
-              "score": 98,
-              "level": "gold",
-              "certified": true,
-              "stamp": "FE4A-7623-88F1-7AC1",
               "children": []
             }
           ]
@@ -541152,5 +541985,5 @@
       ]
     }
   ],
-  "certificate_id": "A203-7707-744D-5435"
+  "certificate_id": "A39A-C74A-6025-C9A6"
 }
