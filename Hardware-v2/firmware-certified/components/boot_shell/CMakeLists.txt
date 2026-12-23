@@ -27,6 +27,8 @@ idf_component_register(
         "src/idf_deferring_api.cpp"
         "src/nvs_read_only_session.cpp"
         "src/safe_wifi_credentials.cpp"
+        "src/nvs_safe_network_mirror.cpp"
+        "src/idf_nvs_text_writer.cpp"
         "src/passphrase_failure.cpp"
         "src/nvs_blob_store.cpp"
         "src/nvs_bt_profile_memo.cpp"

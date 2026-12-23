@@ -23,4 +23,9 @@ idf_component_register(SRCS "src/safe_image_scanner.cpp" "src/slot_info.cpp" "sr
         "src/saved_credentials_join.cpp"
         "src/board_ap_secret.cpp"
         "src/no_access_path_policy.cpp"
+        "src/safe_copy_credentials.cpp"
+        "src/joined_network_record.cpp"
+        "src/mirror_status_cell.cpp"
+        "src/safe_network_mirror_job.cpp"
+        "src/safe_copy_section.cpp"
         INCLUDE_DIRS "include" REQUIRES core)

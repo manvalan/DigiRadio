@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 724C-1FD1-9ECA-9C22
+// uses-cert: stamp-file GOLD E48D-D463-FDBF-9E80
 /// @file
 /// Host tests of the relations between the boot constants.
 
@@ -12,8 +12,9 @@
 #include "boot/partition_constants.hpp"
 #include "boot/safe_marker_constants.hpp"
 
-static_assert(boot::kRecoveryHold < boot::kRecoveryWindow,
-              "the hold must fit inside the recovery window");
+static_assert(boot::kRecoverySamplingLimit
+                  == boot::kRecoveryWindow + boot::kRecoveryHold,
+              "the sampling must end at the window plus the hold");
 static_assert(boot::kButtonPoll < boot::kRecoveryHold,
               "the button must be sampled more than once during the hold");
 static_assert(boot::kScanChunkBytes > boot::kSafeMarkerLength,
@@ -28,10 +29,11 @@ static_assert(boot::kHeartbeatTimeout == boot_test::kPlannedSilence);
 static_assert(boot::kHeartbeatTimeout > boot::kConfirmPoll,
               "a heartbeat must be allowed to miss one confirm poll");
 
-// uses-cert: stamp GOLD 9322-6B56-E6E5-317C
-TEST(BootConstants, RecoveryHoldFitsInsideItsWindow)
+// uses-cert: stamp GOLD 4A63-2D2C-2924-C963
+TEST(BootConstants, RecoveryHoldIsTenSeconds)
 {
-    EXPECT_LT(boot::kRecoveryHold, boot::kRecoveryWindow);
+    EXPECT_EQ(boot::kRecoveryHold, boot_test::kExpectedHold);
+    EXPECT_EQ(boot::kRecoveryWindow, boot_test::kExpectedWindow);
 }
 
 // uses-cert: stamp GOLD 3E53-2662-02EF-03DD
