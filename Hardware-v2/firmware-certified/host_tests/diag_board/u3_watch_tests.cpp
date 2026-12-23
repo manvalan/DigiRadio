@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 465E-CDD8-4B7C-EF0F
+// uses-cert: stamp-file GOLD 118C-D1AB-A775-BCC3
 /// @file
 /// Host tests of the verdict of U3 after the boot, over the real filesystem
 /// service on a fake volume.
@@ -150,6 +150,19 @@ TEST(U3Watch, GivesTheBootIdentityToTheCheck)
     Rig rig;
     rig.watch.booted(goodLook(), at(diag_test::kFirstReadAt));
     expectPassAt(rig, diag_test::kFirstReadMs);
+}
+
+// uses-cert: stamp GOLD 28DA-D9F1-8093-60FC
+TEST(U3Watch, GivesTheDoSampleOfTheLookToTheCheck)
+{
+    Rig rig;
+    storage::U3Look look = goodLook();
+    look.outcome = std::unexpected{platform::PlatformError::Nack};
+    look.identity = {.part = std::nullopt, .readId = diag_test::kHighId};
+    look.idle =
+        storage::DoSample{core::PinLevel::High, core::PinLevel::High};
+    rig.watch.booted(look, at(diag_test::kFirstReadAt));
+    expectReading(rig.flash, Outcome::Failed, "absent ff ff ff do=1/1");
 }
 
 // uses-cert: stamp GOLD 65B3-03B6-173D-3020
