@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BFF2-DFA3-6B2E-D6DB
+// uses-cert: stamp-file GOLD AB52-E2D2-2997-5CBE
 /// @file
 /// Host tests of the confirm cycle: it confirms only after one hour with the
 /// analog domain on, every check passed and the consent given; it rejects at
@@ -496,4 +496,23 @@ TEST_F(ThreeConditionsTest, AWithdrawnConsentConfirmsNothing)
     runBetween(boot_test::kOneHourMs,
                boot_test::kOneHourMs * boot_test::kManyHours);
     EXPECT_EQ(confirmations(), 0U);
+}
+
+/// The step that reaches Ready asks the site, after its own decision: the yes
+/// is the consent the next step confirms with.
+// uses-cert: stamp GOLD 88DA-EE2E-DCEA-6ED3
+TEST_F(ThreeConditionsTest, TheSiteAnswerCountsFromTheNextStep)
+{
+    conditions_.analog.powerOn();
+    conditions_.site.approval.approve();
+    runBetween(core::Delay<core::ms>{0}, boot_test::kJustUnderOneHourMs);
+    EXPECT_EQ(conditions_.site.approval.reads(), 0U);
+    runBetween(boot_test::kOneHourMs, boot_test::kOneHourMs);
+    EXPECT_EQ(conditions_.site.approval.reads(), 1U);
+    EXPECT_EQ(confirmations(), 0U);
+    EXPECT_EQ(conditions_.consent.consent(), boot::ConfirmConsent::Granted);
+    EXPECT_EQ(conditions_.consent.source(), boot::ConsentSource::Site);
+    const auto next = boot_test::kOneHourMs + boot::kConfirmPoll;
+    runBetween(next, next);
+    EXPECT_EQ(confirmations(), 1U);
 }

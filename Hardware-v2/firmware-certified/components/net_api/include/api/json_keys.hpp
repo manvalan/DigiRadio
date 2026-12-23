@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 07B2-200D-D959-68C7
+// uses-cert: stamp-file GOLD BFB1-A977-5766-CD6B
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -234,6 +234,10 @@ constexpr std::string_view kTimes = "times";
 constexpr std::string_view kSeconds = "seconds";
 constexpr std::string_view kSave = "save";
 
+/// What the Bluetooth module is doing.
+constexpr std::string_view kJob = "job";
+/// Whether the pairing was removed from the module.
+constexpr std::string_view kUnpaired = "unpaired";
 /// Members of the release manifest and of the version answer.
 constexpr std::string_view kSchema = "schema";
 constexpr std::string_view kBoard = "board";
@@ -251,6 +255,8 @@ constexpr std::string_view kTrialAudioS = "trial_audio_s";
 constexpr std::string_view kTrialRequiredS = "trial_required_s";
 constexpr std::string_view kChecksPending = "checks_pending";
 constexpr std::string_view kSiteApproval = "site_approval";
+constexpr std::string_view kSafeNetwork = "safe_network";
+constexpr std::string_view kSafeNetworkReason = "safe_network_reason";
 constexpr std::string_view kFeatures = "features";
 
 }  // namespace api::keys
@@ -266,6 +272,12 @@ constexpr std::string_view kNotListed = "not_listed";
 constexpr std::string_view kUnreachable = "unreachable";
 constexpr std::string_view kInvalid = "invalid";
 constexpr std::string_view kOta1 = "ota_1";
+/// Whether the safe image has the home network, and why not.
+constexpr std::string_view kCopied = "copied";
+constexpr std::string_view kNotCopied = "not_copied";
+constexpr std::string_view kNotTried = "not_tried";
+constexpr std::string_view kSsidTooLong = "ssid_too_long";
+constexpr std::string_view kKeyIsHex64 = "key_is_hex64";
 
 /// Value of "status" in an answer that reports a failure.
 constexpr std::string_view kError = "error";
@@ -315,6 +327,7 @@ constexpr std::string_view kHardwareFailed = "hardware_failed";
 constexpr std::string_view kTunerError = "tuner_error";
 /// Reasons of the other failures.
 constexpr std::string_view kStoreFailed = "store_failed";
+constexpr std::string_view kValueNotCopyable = "value_not_copyable";
 constexpr std::string_view kBusy = "busy";
 constexpr std::string_view kAudioFailed = "audio_failed";
 constexpr std::string_view kNotFound = "not_found";
@@ -451,13 +464,16 @@ constexpr std::string_view kAtError = "at_error";
 /// Values of "status" of the Bluetooth commands.
 constexpr std::string_view kPairingOpen = "pairing";
 constexpr std::string_view kIdle = "idle";
-constexpr std::string_view kDisconnected = "disconnected";
 constexpr std::string_view kCleared = "cleared";
 constexpr std::string_view kEnabledModule = "enabled";
 constexpr std::string_view kDisabledModule = "disabled";
-constexpr std::string_view kConnectedSpeaker = "connected";
 
 /// Reason of a speaker address that cannot be read.
 constexpr std::string_view kInvalidMac = "invalid_mac";
+
+/// Values of "job" of the Bluetooth status.
+constexpr std::string_view kJobNone = "none";
+constexpr std::string_view kJobScan = "scan";
+constexpr std::string_view kJobConnect = "connect";
 
 }  // namespace api::tokens

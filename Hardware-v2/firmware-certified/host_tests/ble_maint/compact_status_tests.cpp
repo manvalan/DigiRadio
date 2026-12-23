@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F0BD-E628-B226-813E
+// uses-cert: stamp-file GOLD 645A-4A33-AC36-F4B3
 /// @file
 /// Host tests of the compact BLE status: its members, its bound and the
 /// endpoint the BLE status command reaches.
@@ -117,11 +117,13 @@ constexpr auto kBtLetters =
         {boot::BtStatus::AnalogOff, "-"},
         {boot::BtStatus::Resetting, "N"},
         {boot::BtStatus::WaitingModule, "N"},
+        {boot::BtStatus::WaitingDsp, "N"},
         {boot::BtStatus::Configuring, "N"},
         {boot::BtStatus::Ready, "P"},
         {boot::BtStatus::NoAnswer, "F"},
         {boot::BtStatus::SettingsNotPersisted, "F"},
         {boot::BtStatus::SettingsRefused, "F"},
+        {boot::BtStatus::RoleUnsupported, "F"},
         {boot::BtStatus::Stopped, "-"},
     });
 

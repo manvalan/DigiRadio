@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3BD4-DF3B-FF41-1776
+// uses-cert: stamp-file GOLD 321E-7F1F-A025-0EB4
 /// @file
 /// Words of the diag check of the DSP. This file holds values only.
 #pragma once
@@ -18,6 +18,15 @@ inline constexpr char kDspStartingDetail[] = "starting";
 inline constexpr char kDspBadProgramDetail[] = "bad_program";
 /// The chip is lent to another program on purpose.
 inline constexpr char kDspMaintenanceDetail[] = "maintenance";
+
+/// A detail that tells the words of the chip: the reason and each word.
+inline constexpr char kDspWordsFormat[] = "%.*s status=%s pll=%s";
+/// One word of the chip, as four hexadecimal digits.
+inline constexpr char kDspWordFormat[] = "0x%04X";
+/// Told in place of a word that was not read.
+inline constexpr char kDspUnreadWord[] = "----";
+/// Bytes of one word told, the terminating NUL included.
+inline constexpr std::size_t kDspWordTextSize = sizeof("0x0000");
 
 /// Reason of a failed DSP check, indexed by dsp::DspError.
 inline constexpr std::array kDspErrorDetails{

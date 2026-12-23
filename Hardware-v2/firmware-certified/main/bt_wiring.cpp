@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F8A0-E0D6-487C-CFEF
+// uses-cert: stamp-file GOLD CDAC-8FC1-1788-2D90
 /// @file
 /// The Bluetooth output of the board.
 #include "bt_wiring.hpp"
@@ -6,14 +6,22 @@
 #include <cstdint>
 #include <utility>
 
+#include "boot_shell/nvs_namespaces.hpp"
+#include "audio_wiring.hpp"
 #include "bt_constants.hpp"
 #include "wiring.hpp"
 
 namespace firmware {
 
+// uses-cert: stamp GOLD C92E-FA07-B798-1BDA
+BtProfileStore::BtProfileStore(boot_shell::IEspNvsApi& nvs)
+    : blobs{nvs, boot_shell::kBluetoothNamespace}
+{
+}
+
 /// RESET and SYS_CTRL are the objects of the analog bank, the ones the gate
 /// floats.
-// uses-cert: stamp GOLD 1C15-112F-BE09-94EB
+// uses-cert: stamp GOLD B482-958E-2501-4950
 BtSide::BtSide(PlatformSide& side, const core::IMonotonicClock& uptime)
     : uart(platform::UartPortId::Bluetooth),
       analog(side.gate),
@@ -54,6 +62,30 @@ std::optional<platform_shell::IdfUartLines> installedLines()
     return std::move(*installed);
 }
 
+/// The run state of the DSP; none when its program did not parse, and then
+/// the settings of the module wait for good.
+// uses-cert: stamp GOLD 1D7B-8413-9D55-9490
+const dsp::IDspRunState* dspRunState(const Board& board)
+{
+    const auto& running = board.services.audio.dsp.started.running;
+    return running ? &*running : nullptr;
+}
+
+/// Builds the service over the board, with the view of the DSP clock it
+/// looks at; the lines and the memo must be there.
+// uses-cert: stamp GOLD 379A-6079-FB62-35A8
+void buildService(Board& board)
+{
+    BtSide& bt = board.services.audio.bt;
+    Bluetooth& module = board.base.bluetooth;
+    bt.work.dspClock.emplace(dspRunState(board));
+    bt.service.emplace(bt1058::Bt1058ServiceParts{
+        bt.uart, *bt.lines, bt.pins,
+        bt1058::BtBoardViews{bt.analog, *bt.work.dspClock}, module.status,
+        bt1058::BtMailboxes{module.pairRequest, module.jobs},
+        bt1058::BtServiceRecords{module.link, &bt.profile->memo}});
+}
+
 /// The plan of the Bluetooth task.
 // uses-cert: stamp GOLD FC9D-A0DB-9D00-CFD8
 boot_shell::PeriodicPlan btPlan()
@@ -65,7 +97,7 @@ boot_shell::PeriodicPlan btPlan()
 
 }  // namespace
 
-// uses-cert: stamp GOLD F155-CFFB-35C8-8707
+// uses-cert: stamp GOLD D4E3-5740-208D-4445
 void startBluetooth(Board& board)
 {
     BtSide& bt = board.services.audio.bt;
@@ -74,17 +106,16 @@ void startBluetooth(Board& board)
         return;
     }
     bt.lines.emplace(std::move(*lines));
-    Bluetooth& module = board.base.bluetooth;
-    bt.service.emplace(bt1058::Bt1058ServiceParts{
-        bt.uart, *bt.lines, bt.pins, bt.analog, module.status,
-        module.pairRequest, module.link});
+    bt.profile.emplace(board.seams.storage.nvs);
+    buildService(board);
+    bt.work.body.emplace(*bt.service, board.base.bluetooth.speaker.reconnect);
     Link& link = board.base.link;
-    bt.task.emplace(link.tasks,
-                    boot_shell::PeriodicParts{*bt.service, link.monitor,
-                                              link.clock, link.delay,
-                                              board.supervision.run},
-                    btPlan());
-    static_cast<void>(bt.task->start());
+    bt.work.task.emplace(
+        link.tasks,
+        boot_shell::PeriodicParts{*bt.work.body, link.monitor, link.clock,
+                                  link.delay, board.supervision.run},
+        btPlan());
+    static_cast<void>(bt.work.task->start());
 }
 
 }  // namespace firmware

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BBF4-78BC-7E5F-B017
+// uses-cert: stamp-file GOLD 3C01-B28C-3036-B77E
 /// @file
 /// Host tests of the programme data and of its periodic read.
 
@@ -97,6 +97,15 @@ TEST(ProgrammeData, AWrongLabelKeepsTheOldOne)
     EXPECT_EQ(rig.shown(), "Hello");
     EXPECT_EQ(rig.box.metadata().counters.discarded, 1U);
     EXPECT_EQ(rig.box.metadata().counters.lost, 1U);
+}
+
+// uses-cert: stamp GOLD 9F3D-AF6D-35B7-736C
+TEST(ProgrammeData, PublishesTheServiceOnAirAndItsEnd)
+{
+    DataRig rig;
+    EXPECT_EQ(rig.box.metadata().onAir, kOnAir);
+    rig.data.follow(radio::Listening{});
+    EXPECT_FALSE(rig.box.metadata().onAir.has_value());
 }
 
 // uses-cert: stamp GOLD F212-FCF7-04A3-D337

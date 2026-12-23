@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8596-EA97-470D-2589
+// uses-cert: stamp-file GOLD C8A9-69F8-2D87-09CC
 /// @file
 /// A2DP state of the BT1058.
 
@@ -55,12 +55,15 @@ bool A2dpTracker::canStartAudio() const noexcept
     return state_ == A2dpState::Connected || state_ == A2dpState::Paused;
 }
 
-// uses-cert: stamp GOLD CC39-2167-1E3D-6D48
+// uses-cert: stamp GOLD D512-27CF-CA5D-3309
 void A2dpTracker::takeState(std::uint32_t number) noexcept
 {
+    // il manuale dice 5 = paused; osservato 5 = streaming su V2.1.2
+    // (scheda 3, 22/12/2026)
     constexpr auto kStates = std::to_array<A2dpState>(
         {A2dpState::Unsupported, A2dpState::Standby, A2dpState::Connecting,
-         A2dpState::Connected, A2dpState::Streaming, A2dpState::Paused});
+         A2dpState::Connected, A2dpState::Streaming,
+         A2dpState::Streaming});
     if (number < kStates.size()) {
         state_ = kStates[number];
     }

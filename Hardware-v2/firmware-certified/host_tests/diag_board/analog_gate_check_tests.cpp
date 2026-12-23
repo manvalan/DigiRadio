@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F1BE-2EF2-CD76-77A2
+// uses-cert: stamp-file GOLD 89B8-5438-C442-F577
 /// @file
 /// Host tests of the check of the analog gate, judged by the real policy.
 
@@ -58,13 +58,16 @@ TEST(AnalogGateCheck, FailsWithTheReasonOfBootSafe)
 }
 
 /// Errors added after the first table have their own words too.
-// uses-cert: stamp GOLD 03BB-D5A5-BD27-EDFB
+// uses-cert: stamp GOLD 85D3-D958-C4E0-FA68
 TEST(AnalogGateCheck, NamesTheLaterErrorsOfBootSafe)
 {
     diag::AnalogGateCheck check;
     check.onBootSafe(std::unexpected(PlatformError::WriteProtected), 1);
     EXPECT_EQ(std::string_view{check.read().detail.data()},
               "bootsafe_write_protected");
+    check.onBootSafe(std::unexpected(PlatformError::ChargerNotIdentified), 2);
+    EXPECT_EQ(std::string_view{check.read().detail.data()},
+              "bootsafe_charger_not_identified");
     check.onBootSafe(std::unexpected(PlatformError::Denied), 2);
     EXPECT_EQ(std::string_view{check.read().detail.data()},
               "bootsafe_denied");

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2290-DB26-4C9F-CD70
+// uses-cert: stamp-file GOLD D47E-9350-20BF-3A64
 /// @file
 /// The AT lines the board sends to the BT1058, one function and no state.
 #pragma once
@@ -30,6 +30,8 @@ enum class BtAtCommand {
     A2dpAudioOn,
     A2dpAudioOff,
     Reboot,
+    ProfileGet,
+    ProfileSetSource,
 };
 
 /// Whether the module adds the end of its address to the name.

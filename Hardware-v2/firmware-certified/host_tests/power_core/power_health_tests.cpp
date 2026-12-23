@@ -1,0 +1,129 @@
+// uses-cert: stamp-file GOLD 6139-31EC-6BFD-682F
+/// @file
+/// Host tests of the "power" health member.
+
+#include <string>
+
+#include <gtest/gtest.h>
+
+#include "fake_battery_fitment.hpp"
+#include "fake_gpio_pin.hpp"
+#include "fake_i2c_bus.hpp"
+#include "power/charge_keeper.hpp"
+#include "power/power_health.hpp"
+#include "power/power_monitor.hpp"
+#include "power_chapter_test_constants.hpp"
+#include "recording_i2c_bus.hpp"
+#include "power_core_test_constants.hpp"
+
+namespace {
+
+using power::ChargeHoldReason;
+using power::ChargeState;
+
+/// The text of the member, empty when there is none.
+// uses-cert: stamp GOLD 7B1F-F24E-7004-78F2
+std::string textOf(const power::PowerHealth& health)
+{
+    const auto value = health.renderValue();
+    return value ? std::string{value->text()} : std::string{};
+}
+
+/// A status with a declared battery and a charger that answered.
+// uses-cert: stamp GOLD 2623-75D2-4AFC-36C6
+power::PowerStatus readStatus(power::FaultSet present,
+                              power::VbusPresence vbus)
+{
+    power::PowerStatus status;
+    status.battery = power::BatteryFitted::Yes;
+    status.reading = power::ChargerReading{
+        {power::ChargePhase::NotCharging, power::InputPower::NotGood,
+         {{}, present}},
+        vbus};
+    return status;
+}
+
+/// The fake buses and alert line a monitor watches.
+// uses-cert: stamp GOLD 4C4B-F93A-01BD-40B6
+struct FakeBoard {
+    power_test::RecordingI2cBus bus;
+    platform_test::FakeI2cBus gaugeBus;
+    platform_test::FakeGpioPin pin;
+};
+
+/// A started charger with a declared battery, watched by a monitor.
+// uses-cert: stamp GOLD FEAA-5577-3D93-4307
+struct MonitorRig : FakeBoard {
+    // uses-cert: stamp GOLD 972C-4DFB-7BF4-37D3
+    MonitorRig()
+    {
+        (void)charger.configureSafeCharge(
+            *power::ChargeLimit::make(power::kMaxCharge));
+        fitment.value = power::BatteryFitted::Yes;
+    }
+
+    power::Bq25896 charger{bus};
+    power::Max17048 gauge{gaugeBus};
+    power::PowerAlert alert{pin};
+    power_test::FakeBatteryFitment fitment;
+    power::ChargeKeeper keeper{
+        {charger, fitment,
+         power::ChargeSafety::fromBoot(power::StartupReport{})}};
+    power::PowerMonitor monitor{charger, gauge, alert, keeper};
+};
+
+}  // namespace
+
+// uses-cert: stamp GOLD 528B-5B9C-6E7A-A28E
+TEST(PowerMonitorReport, PublishesTheStatusWithTheDecisionOfTheRound)
+{
+    MonitorRig rig;
+    power::PowerStatusCell cell;
+    rig.monitor.observe({.status = &cell});
+    ASSERT_TRUE(rig.monitor.poll(power_test::kStartMs).has_value());
+    const auto report = cell.report();
+    ASSERT_TRUE(report.has_value());
+    EXPECT_EQ(report->charge.state, ChargeState::On);
+    EXPECT_EQ(report->charge.reason, ChargeHoldReason::None);
+    EXPECT_EQ(report->status.battery, power::BatteryFitted::Yes);
+}
+
+// uses-cert: stamp GOLD EB7D-B61A-2AA5-2831
+TEST(PowerHealth, IsNullBeforeTheFirstRound)
+{
+    const power::PowerHealth health;
+    EXPECT_EQ(health.name().text(), "power");
+    EXPECT_FALSE(health.renderValue().has_value());
+}
+
+// uses-cert: stamp GOLD E1BC-3B1C-720A-8C46
+TEST(PowerHealth, WritesNullForWhatWasNotRead)
+{
+    power::PowerHealth health;
+    health.cell().onRound({}, {});
+    EXPECT_EQ(textOf(health), power_test::kUnreadPowerText);
+}
+
+// uses-cert: stamp GOLD 42E0-583E-308B-B55C
+TEST(PowerHealth, WritesTheChargeTheFaultsAndTheLevel)
+{
+    power::PowerHealth health;
+    auto status = readStatus(power::FaultSet{power::kBatteryFaultBit},
+                             power::VbusPresence::Absent);
+    status.gauge = power::GaugePresence::Present;
+    status.level = power_test::kShownLevel;
+    health.cell().onRound(status, {.state = ChargeState::Off,
+                                   .reason = ChargeHoldReason::Fault});
+    EXPECT_EQ(textOf(health), power_test::kFaultedPowerText);
+}
+
+// uses-cert: stamp GOLD 40B1-BF19-0E3C-D239
+TEST(PowerHealth, NamesAnUnidentifiedCharger)
+{
+    power::PowerHealth health;
+    auto status = readStatus({}, power::VbusPresence::Present);
+    status.gauge = power::GaugePresence::Absent;
+    health.cell().onRound(
+        status, {.reason = ChargeHoldReason::NotIdentified});
+    EXPECT_EQ(textOf(health), power_test::kUnidentifiedPowerText);
+}

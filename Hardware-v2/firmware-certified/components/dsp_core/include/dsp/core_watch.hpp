@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FBDF-980E-1023-F629
+// uses-cert: stamp-file GOLD 146D-3AC1-1717-8F7B
 /// @file
 /// Supervision of a core that was proven running: when it is read again and
 /// when it counts as lost.
@@ -8,6 +8,7 @@
 #include <optional>
 
 #include "dsp/boot_instant.hpp"
+#include "dsp/chip_words.hpp"
 #include "dsp/core_probe_port.hpp"
 
 namespace dsp {
@@ -25,18 +26,20 @@ enum class CoreSeen : std::uint8_t {
 };
 
 /// The knowledge of the core at one moment.
-// uses-cert: stamp GOLD 7999-7E07-C13E-9973
+// uses-cert: stamp GOLD A8AC-EF20-58AD-C169
 struct CoreView {
     /// How much to trust the core.
     CoreSeen seen = CoreSeen::Unknown;
     /// The word read, only while Running.
     std::optional<CoreStatusWord> value{};
+    /// What the chip last answered, for diagnosis only.
+    ChipWords words{};
 };
 
 /// Reads the core every kCoreCheckPeriod and, after a bad read, at each
 /// next look until it is good again or the core is lost. It uses the probe,
 /// so it belongs to the task that owns the bus.
-// uses-cert: stamp GOLD 2120-6959-61EB-8467
+// uses-cert: stamp GOLD 7CBC-84FA-0629-2668
 class CoreWatch {
 public:
     /// Uses the probe, which must outlive this object.
@@ -59,6 +62,7 @@ public:
 
 private:
     void readAt(BootInstant now);
+    [[nodiscard]] CoreView judged() const;
     [[nodiscard]] bool lost() const;
 
     const ICoreProbe& probe_;

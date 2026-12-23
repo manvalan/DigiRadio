@@ -35,7 +35,7 @@ struct ConfirmTaskParts {
 
 /// Runs the confirm loop as a task of the system. The loop ends only when its
 /// stop condition does; a task that ends parks itself rather than returning.
-// uses-cert: stamp GOLD A525-048E-856E-7A9A
+// uses-cert: stamp GOLD 554B-8738-AB98-D2FE
 class ConfirmTask final {
 public:
     /// Starts the task through the given seam, with the given collaborators.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0007-EA84-4088-D32D
+// uses-cert: stamp-file GOLD 1DB3-D585-C9CE-0ECF
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -23,12 +23,14 @@
 #include "ble_shell/idf_random_source.hpp"
 #include "ble_shell/idf_srp_math.hpp"
 #include "board_password_stores.hpp"
+#include "power/power_health.hpp"
 #include "boot/application.hpp"
 #include "boot/ble_status.hpp"
 #include "boot/announcing_credential_sink.hpp"
 #include "boot/credential_presence.hpp"
 #include "boot/credential_revision_cell.hpp"
 #include "boot/saved_credentials_join.hpp"
+#include "boot/safe_copy_section.hpp"
 #include "boot/fallback_credential_source.hpp"
 #include "boot/boot_loop_guard.hpp"
 #include "boot/bt_health_section.hpp"
@@ -42,6 +44,8 @@
 #include "boot/recovery_endpoint.hpp"
 #include "boot/roaming_service.hpp"
 #include "board_parts.hpp"
+#include "bt_speaker_side.hpp"
+#include "composition/bt_check.hpp"
 #include "boot/stability_record.hpp"
 #include "boot_shell/board_health_source.hpp"
 #include "boot_shell/clock_adapter.hpp"
@@ -244,8 +248,17 @@ struct MaintenanceCrypto {
     ble_maint::HashPasswordCheck check;
 };
 
+/// The state of the copy of the network and its member of the card.
+// uses-cert: stamp GOLD 9B7B-4B15-9EC5-1A48
+struct SafeCopyReport {
+    /// Written by the Wi-Fi task.
+    boot::MirrorStatusCell cell;
+    /// Reads the cell.
+    boot::SafeCopySection section{cell};
+};
+
 /// What the start and the Wi-Fi task publish for the health card.
-// uses-cert: stamp GOLD DCF5-17FE-A7A3-1677
+// uses-cert: stamp GOLD 0FCA-60D3-F40E-B219
 struct StartStatus {
     /// Whether the start found Wi-Fi credentials.
     boot::CredentialPresenceCell wifiPresence;
@@ -255,6 +268,8 @@ struct StartStatus {
     boot::SafeReturnStatusCell safeReturn;
     /// State of the setup access point, also read by the pages.
     setup_ap::ApStateCell apState;
+    /// Whether the safe image holds the network in use.
+    SafeCopyReport safeCopy;
 };
 
 // uses-cert: stamp GOLD 6B8E-9B68-D2AB-9CE1
@@ -293,12 +308,34 @@ struct Maintenance {
     boot::SavedCredentialsJoin rejoin;
 };
 
+/// What reads the published state of the module by itself: its two routes of
+/// the boot server and its diag check.
+// uses-cert: stamp GOLD 9394-85E0-6E04-C9D1
+struct BtModuleViews {
+    /// Builds them over the cells.
+    BtModuleViews(const boot::BtStatusCell& status,
+                  const bt1058::BtLinkStateCell& link,
+                  bt1058::BtPairRequestCell& pairRequest,
+                  const core::IMonotonicClock& clock) noexcept;
+
+    /// GET /api/bt/status.
+    bt1058::BtStatusEndpoint statusEndpoint;
+    /// POST /api/bt/pair.
+    bt1058::BtPairEndpoint pairEndpoint;
+    /// The "bt" check of the diagnostics.
+    composition::BtCheck check;
+};
+
 /// The Bluetooth module as the rest of the board sees it: where it is, the
-/// member of the health card that shows it, and its two routes.
-// uses-cert: stamp GOLD 98BF-A177-0886-4458
+/// member of the health card that shows it, the orders to its task and the
+/// speaker side.
+// uses-cert: stamp GOLD 5176-8B1C-A14E-29EC
 struct Bluetooth {
-    /// Builds the routes over the cells.
-    Bluetooth() noexcept;
+    /// Builds the views and the speaker side over the cells; reads and
+    /// writes nothing.
+    Bluetooth(boot_shell::IEspNvsApi& nvs,
+              const core::IMonotonicClock& clock,
+              boot::IDelay& delay) noexcept;
 
     /// Where the module is, written by its service.
     boot::BtStatusCell status;
@@ -308,15 +345,17 @@ struct Bluetooth {
     bt1058::BtPairRequestCell pairRequest;
     /// The A2DP state and the pairing window, written by the service.
     bt1058::BtLinkStateCell link;
-    /// GET /api/bt/status.
-    bt1058::BtStatusEndpoint statusEndpoint;
-    /// POST /api/bt/pair.
-    bt1058::BtPairEndpoint pairEndpoint;
+    /// The orders to the task of the module.
+    bt1058::BtJobBoard jobs;
+    /// The routes of the boot server and the diag check.
+    BtModuleViews views;
+    /// The saved speaker, the ports of the API and the reconnection.
+    BtSpeakerSide speaker;
 };
 
 /// HTTP side: the bridge the health route reads through, the three endpoints
 /// and the server that serves them.
-// uses-cert: stamp GOLD 94BC-8DD0-0A8B-16F6
+// uses-cert: stamp GOLD C065-B380-D56B-8D79
 struct Web {
     /// Builds the endpoints and the server over the radio seams and the
     /// foundations: persistence, the roaming whose update state wraps the
@@ -327,6 +366,8 @@ struct Web {
     boot_shell::HealthBridge bridge;
     /// Members of the health route the web side holds.
     HealthMembers members;
+    /// "power" section of the health route and the cell it reads.
+    power::PowerHealth power;
     /// Health route, read-only, with the members the app requires.
     boot::HealthEndpoint healthEndpoint;
     /// Recovery route.
@@ -358,7 +399,7 @@ struct SupervisionParts {
 
 /// Decisions of the boot: the health source, the application, the stop
 /// condition of the loops, the confirm task and the Wi-Fi sampling task.
-// uses-cert: stamp GOLD 3BC3-8E3D-35EE-549F
+// uses-cert: stamp GOLD 1AB0-1C6F-935C-618C
 struct Supervision {
     /// Builds the decisions over the parts they are given and over what the
     /// confirmation waits for.
@@ -376,13 +417,11 @@ struct Supervision {
     boot_shell::ConfirmTask confirm;
     /// Join, station, roaming and setup access point.
     WifiWork wifiWork;
-    /// Wi-Fi sampling loop, its own supervised task: it joins again a lost
-    /// link, whatever the confirm task is doing.
+    /// Supervised Wi-Fi sampling loop: it joins a lost link again.
     boot_shell::PeriodicTask wifiTask;
 };
 
-/// The three groups of ESP-IDF seams, built first and kept for the whole
-/// boot.
+/// The ESP-IDF seams, built first and kept for the whole boot.
 // uses-cert: stamp GOLD 83DD-6EBA-8316-69DD
 struct Seams {
     /// Storage seams.
@@ -395,7 +434,7 @@ struct Seams {
 
 /// The groups every other group stands on: persistence, link, roaming,
 /// maintenance, Bluetooth, platform and confirmation.
-// uses-cert: stamp GOLD 685A-385C-C5A1-0D25
+// uses-cert: stamp GOLD 5080-1C13-08AA-B29A
 struct Foundations {
     /// Builds the groups every other group stands on, over the seams.
     explicit Foundations(Seams& seams);
@@ -453,9 +492,8 @@ struct BleSide {
     boot_shell::PeriodicTask task;
 };
 
-/// The whole board, built in dependency order. It lives in the frame of the
-/// entry point, which parks instead of returning.
-// uses-cert: stamp GOLD 83DE-1B7E-C97E-8ABF
+/// The whole board; it lives in the frame of the parking entry point.
+// uses-cert: stamp GOLD 5089-3D59-AB69-EB48
 struct Board {
     /// Builds every group over the seams it holds.
     Board();

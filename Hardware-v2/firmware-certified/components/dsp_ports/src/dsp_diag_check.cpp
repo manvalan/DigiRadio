@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7414-606F-9A7A-0497
+// uses-cert: stamp-file GOLD 55EB-D26A-9E6B-ECEB
 /// @file
 /// The diag check of the DSP, answered from the published status.
 
@@ -9,31 +9,23 @@
 #include <string_view>
 
 #include "dsp_ports/dsp_diag_constants.hpp"
+#include "dsp_ports/dsp_words_reading.hpp"
 
 namespace dsp_ports {
 
 namespace {
 
-/// What one status says, before it is stamped with its instant.
-// uses-cert: stamp GOLD 4310-B834-6D6A-6FA7
-struct Verdict {
-    /// What happened.
-    diag::Outcome outcome;
-    /// Words about it.
-    std::string_view detail;
-};
-
 /// A failure with the words of its cause.
-// uses-cert: stamp GOLD 43D0-61AC-D8F2-A99E
-Verdict failed(dsp::DspError cause)
+// uses-cert: stamp GOLD 290B-359D-DC99-F906
+DspVerdict failed(dsp::DspError cause)
 {
     return {diag::Outcome::Failed,
-            kDspErrorDetails.at(static_cast<std::size_t>(cause))};
+            kDspErrorDetails.at(static_cast<std::size_t>(cause)), cause};
 }
 
 /// Running: the core must be seen running the firmware's program.
-// uses-cert: stamp GOLD 73BE-DCEB-6C30-B51C
-Verdict ofRunning(const dsp::DspSnapshot& status)
+// uses-cert: stamp GOLD 59C1-24B7-7DA0-FE9E
+DspVerdict ofRunning(const dsp::DspSnapshot& status)
 {
     if (status.core.seen == dsp::CoreSeen::Unknown) {
         return {diag::Outcome::NotRun, kDspStartingDetail};
@@ -49,8 +41,8 @@ Verdict ofRunning(const dsp::DspSnapshot& status)
 }
 
 /// The verdict of a status taken with the supply on.
-// uses-cert: stamp GOLD 6B01-9CF2-87A3-8452
-Verdict verdictOf(const dsp::DspSnapshot& status)
+// uses-cert: stamp GOLD 820F-E2E9-1D1D-718E
+DspVerdict verdictOf(const dsp::DspSnapshot& status)
 {
     switch (status.state) {
     case dsp::DspState::Running:
@@ -99,17 +91,18 @@ void DspDiagCheck::reportBadProgram(dsp::BootInstant at)
 }
 
 /// The supply is asked here too: it may have gone since the last status.
-// uses-cert: stamp GOLD 0447-7BBE-D51B-E8C0
+// uses-cert: stamp GOLD AE74-B9C8-8E2D-2F36
 diag::Reading DspDiagCheck::read() const
 {
     if (!watching_) {
         return start_.read();
     }
     const dsp::DspSnapshot status = snapshot_.latest();
-    const Verdict verdict = power_.analogOn()
+    const DspVerdict verdict = power_.analogOn()
         ? verdictOf(status)
-        : Verdict{diag::Outcome::NotRun, kDspAnalogOffDetail};
-    return diag::makeReading(verdict.outcome, verdict.detail,
+        : DspVerdict{diag::Outcome::NotRun, kDspAnalogOffDetail};
+    const DspDetail detail = detailOf(verdict, status.core.words);
+    return diag::makeReading(verdict.outcome, detail.data(),
                              millisecondsOf(status.takenAt));
 }
 

@@ -1,6 +1,6 @@
-// uses-cert: stamp-file GOLD A064-8CDC-87D9-A3A6
+// uses-cert: stamp-file GOLD 41A7-491F-D5CF-A66F
 /// @file
-/// Asking U3 who it is after the hand-over to esp_flash, through its owner.
+/// Asking U3 who it is again after the boot, through whoever reads it.
 #pragma once
 
 #include <cstdint>
@@ -10,7 +10,7 @@
 
 namespace storage {
 
-/// The identifier of U3, read again through the driver that owns it.
+/// The identifier of U3, read again.
 // uses-cert: stamp GOLD E505-0BCB-952F-3381
 class IExternalFlashIdentity {
 public:

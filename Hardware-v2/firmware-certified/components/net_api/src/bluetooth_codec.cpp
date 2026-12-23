@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6336-53D5-8C49-0F51
+// uses-cert: stamp-file GOLD 2FEA-58DD-B842-8327
 /// @file
 /// JSON of the Bluetooth routes.
 #include "api/bluetooth_codec.hpp"
@@ -25,6 +25,13 @@ constexpr auto kCodecWords = std::to_array<std::string_view>(
     {tokens::kA2dpUnknown, tokens::kSbc, tokens::kAptx, tokens::kAptxHd,
      tokens::kAptxLl, tokens::kAptxAdaptive});
 
+/// Words of the long operations, in the order of BtJobView.
+constexpr auto kJobWords = std::to_array<std::string_view>(
+    {tokens::kJobNone, tokens::kJobScan, tokens::kJobConnect});
+
+static_assert(kJobWords.size() ==
+                  std::to_underlying(BtJobView::Connect) + 1,
+              "every long operation needs its word");
 static_assert(kA2dpWords.size() ==
                   std::to_underlying(bt1058::A2dpState::Paused) + 1,
               "every A2DP state needs its word");
@@ -65,7 +72,7 @@ JsonBuilder deviceOf(const BtDeviceView& device)
 
 }  // namespace
 
-// uses-cert: stamp GOLD C338-2529-FA70-54E9
+// uses-cert: stamp GOLD B395-C8D2-32FE-A53C
 std::string serializeBtStatus(const BtStatusView& view)
 {
     JsonBuilder body;
@@ -74,6 +81,7 @@ std::string serializeBtStatus(const BtStatusView& view)
     body.addText(keys::kA2dp, kA2dpWords[std::to_underlying(view.a2dp)]);
     body.addText(keys::kDeviceName, nameOf(view.deviceName));
     body.addUnsigned(keys::kAutoReconnect, view.autoReconnect.value());
+    body.addText(keys::kJob, kJobWords[std::to_underlying(view.job)]);
     return body.str();
 }
 
@@ -112,6 +120,15 @@ std::string serializeBtSpeaker(const std::optional<BtSpeaker>& speaker)
         body.addText(keys::kMac, macText(speaker->mac));
         body.addText(keys::kName, speaker->name.text());
     }
+    return body.str();
+}
+
+// uses-cert: stamp GOLD 5496-0741-2480-7C52
+std::string serializeBtForgotten(BtUnpairing unpairing)
+{
+    JsonBuilder body;
+    body.addText(keys::kStatus, tokens::kOk);
+    body.addBool(keys::kUnpaired, {unpairing == BtUnpairing::Confirmed});
     return body.str();
 }
 

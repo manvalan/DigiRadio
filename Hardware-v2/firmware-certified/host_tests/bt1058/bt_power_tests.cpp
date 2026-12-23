@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C2A8-C781-2A7D-7996
+// uses-cert: stamp-file GOLD 8DAD-C0FD-7866-FD35
 /// @file
 /// Tests of the power-up sequence of the BT1058 on fake pins.
 #include <gtest/gtest.h>
@@ -298,3 +298,45 @@ TEST_F(PowerFixture, ALostModuleIsResetAgainAfterThePause)
 
     EXPECT_EQ(sequencer_.phase(), BtPhase::ResetLow);
 }
+
+/// A mute module is tried again after growing pauses, up to a ceiling.
+// uses-cert: stamp GOLD CE80-7D73-6233-AD70
+TEST_F(PowerFixture, TheWaitsOfAMuteModuleGrowUpToACeiling)
+{
+    reachWaiting();
+    std::int64_t failed = bt1058_test::kStartMs + bt1058::kBtResetLowMs +
+                          bt1058::kBtBannerTimeoutMs + 1;
+    tickOn(failed);
+    auto pauses = std::vector<std::uint32_t>(
+        bt1058::kBtRetryPausesMs.begin(), bt1058::kBtRetryPausesMs.end());
+    pauses.push_back(pauses.back());
+    for (const std::uint32_t pause : pauses) {
+        tickOn(failed + pause - 1);
+        ASSERT_EQ(sequencer_.phase(), BtPhase::NoAnswer) << pause;
+        tickOn(failed + pause);
+        ASSERT_EQ(sequencer_.phase(), BtPhase::ResetLow) << pause;
+        const auto high = failed + pause + bt1058::kBtRecoveryResetLowMs;
+        tickOn(high);
+        failed = high + bt1058::kBtBannerTimeoutMs + 1;
+        tickOn(failed);
+    }
+}
+
+/// A module heard again starts from the first pause.
+// uses-cert: stamp GOLD 697F-278E-A74E-B77F
+TEST_F(PowerFixture, AModuleHeardAgainStartsTheWaitsOver)
+{
+    reachWaiting();
+    std::int64_t now = bt1058_test::kStartMs + bt1058::kBtResetLowMs +
+                       bt1058::kBtBannerTimeoutMs + 1;
+    tickOn(now);
+    now += bt1058::kBtRetryPauseMs;
+    tickOn(now);
+    now += bt1058::kBtRecoveryResetLowMs;
+    tickOn(now);
+    tickOn(now, ModuleSignal::Heard);
+    tickOn(now, ModuleSignal::Lost);
+    tickOn(now + bt1058::kBtRetryPauseMs);
+    EXPECT_EQ(sequencer_.phase(), BtPhase::ResetLow);
+}
+

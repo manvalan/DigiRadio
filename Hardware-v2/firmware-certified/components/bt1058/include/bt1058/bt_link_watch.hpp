@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 469E-639D-16E7-1569
+// uses-cert: stamp-file GOLD AC11-6499-60E9-CCAC
 /// @file
 /// Signs of life of the BT1058: what was heard, and the pings.
 #pragma once
@@ -12,7 +12,7 @@ namespace bt1058 {
 
 /// Says whether the module was heard or is lost, and when the next ping is
 /// due, on the instant it is given.
-// uses-cert: stamp GOLD F383-2E24-9D46-5927
+// uses-cert: stamp GOLD 42F1-DF1D-B7F4-43F9
 class BtLinkWatch {
 public:
     /// Records that the module said something that shows it is alive.
@@ -44,6 +44,10 @@ public:
 
     /// Whether the wait before the next query has passed.
     [[nodiscard]] bool isQueryDue(core::Instant<core::ms> now) const noexcept;
+
+    /// Whether a probe of a streaming link must still wait: less than the
+    /// streaming period since the last one, and no miss left to confirm.
+    [[nodiscard]] bool isHeldBack(core::Instant<core::ms> now) const noexcept;
 
     /// Heard, else Lost after kBtPingMissesForLost misses, else Silent.
     [[nodiscard]] ModuleSignal signal() const noexcept;

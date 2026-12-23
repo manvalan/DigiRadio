@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9090-6728-1FED-6622
+// uses-cert: stamp-file GOLD 1508-69A7-A3A6-31A6
 /// @file
 /// The views of the radio values.
 
@@ -88,7 +88,7 @@ api::TunerStatusView statusViewOf(const radio::RadioHealth& health)
     return view;
 }
 
-// uses-cert: stamp GOLD 44DE-9703-49B5-E19C
+// uses-cert: stamp GOLD E710-1FDA-D575-D46A
 void addProgramme(api::TunerStatusView& view,
                   const radio::ProgrammeMetadata& metadata)
 {
@@ -96,6 +96,10 @@ void addProgramme(api::TunerStatusView& view,
         return;
     }
     api::DabProgrammeView& programme = view.dab->programme;
+    if (metadata.onAir) {
+        programme.serviceId = metadata.onAir->serviceId.value();
+        programme.componentId = metadata.onAir->componentId.value();
+    }
     programme.dynamicLabel = api::UiText{metadata.label.text.text()};
     programme.dlPlus = {api::UiText{metadata.label.item.title.text()},
                         api::UiText{metadata.label.item.artist.text()}};

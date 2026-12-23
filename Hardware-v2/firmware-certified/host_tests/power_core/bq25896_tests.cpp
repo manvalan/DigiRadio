@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6931-C900-87C4-05B4
+// uses-cert: stamp-file GOLD 427E-1D61-B325-A101
 /// @file
 /// Host tests of the safe charge configuration of the BQ25896.
 
@@ -87,6 +87,34 @@ void expectFailure(
     EXPECT_EQ(report.error(), error);
     EXPECT_EQ(bus.writes().size(), writes + 1);
     EXPECT_TRUE(endsAskingChargeOff(bus));
+}
+
+/// REG14, spelled by the tests on their own.
+constexpr power::ChargerRegister kPartRegister{
+    power_test::kExpectedPartRegister};
+
+/// Times REG14 was read.
+// uses-cert: stamp GOLD 4C72-5137-C252-63C0
+std::ptrdiff_t identityReads(const RecordingI2cBus& bus)
+{
+    return std::ranges::count(bus.reads(), kPartRegister);
+}
+
+/// Tries every operation that can write, on a chip with this REG14 byte.
+// uses-cert: stamp GOLD 71DB-5568-A0FC-00E7
+void expectNeverWritten(std::uint8_t part)
+{
+    RecordingI2cBus bus;
+    bus.setByte(kPartRegister, part);
+    power::Bq25896 charger{bus};
+    const auto limit = power::ChargeLimit::make(power::kMaxCharge);
+    const auto report = charger.configureSafeCharge(*limit);
+    ASSERT_FALSE(report.has_value());
+    EXPECT_EQ(report.error(), PlatformError::WrongDevice);
+    EXPECT_FALSE(charger.setCharge(power::ChargeEnable::Disabled));
+    EXPECT_FALSE(charger.setCharge(power::ChargeEnable::Enabled));
+    EXPECT_TRUE(bus.writes().empty());
+    EXPECT_EQ(identityReads(bus), 1);
 }
 
 }  // namespace
@@ -319,4 +347,64 @@ TEST(Bq25896, FailedChargeOffDoesNotHideTheFirstError)
     expectFailure({.refusedWrite = power::kRegPowerOnConfig,
                    .stuckWrite = power::kRegChargeCurrent},
                   PlatformError::Driver, 1);
+}
+
+// uses-cert: stamp GOLD E5A4-C28C-48F2-A5F6
+TEST(Bq25896Identity, ForeignPartNumberIsNeverWritten)
+{
+    expectNeverWritten(power_test::kLowPartByte);
+    expectNeverWritten(power_test::kMiddlePartByte);
+    expectNeverWritten(power_test::kHighPartByte);
+}
+
+// uses-cert: stamp GOLD 9809-835C-099F-5AF2
+TEST(Bq25896Identity, BitsOutsideThePartNumberDoNotMatter)
+{
+    RecordingI2cBus bus;
+    bus.setByte(kPartRegister, power_test::kOtherBitsPartByte);
+    ASSERT_TRUE(configure(bus).has_value());
+    EXPECT_EQ(bus.writes().size(), power_test::kSafeWriteCount);
+}
+
+// uses-cert: stamp GOLD 6D1A-E6C4-D97F-D952
+TEST(Bq25896Identity, UnreadableIdentityIsNeverWrittenAndReadAgain)
+{
+    RecordingI2cBus bus;
+    bus.inject({.refusedRead = kPartRegister,
+                .readError = PlatformError::Timeout});
+    power::Bq25896 charger{bus};
+    const auto limit = power::ChargeLimit::make(power::kMaxCharge);
+    const auto refused = charger.configureSafeCharge(*limit);
+    ASSERT_FALSE(refused.has_value());
+    EXPECT_EQ(refused.error(), PlatformError::Timeout);
+    EXPECT_TRUE(bus.writes().empty());
+    bus.inject({});
+    EXPECT_TRUE(charger.configureSafeCharge(*limit).has_value());
+    EXPECT_EQ(bus.writes().size(), power_test::kSafeWriteCount);
+}
+
+// uses-cert: stamp GOLD 3FA6-39F0-36AA-BB8B
+TEST(Bq25896Identity, ReadOnceAndREG14NeverWritten)
+{
+    RecordingI2cBus bus;
+    power::Bq25896 charger{bus};
+    const auto limit = power::ChargeLimit::make(power::kMaxCharge);
+    ASSERT_TRUE(charger.configureSafeCharge(*limit).has_value());
+    ASSERT_TRUE(charger.setCharge(power::ChargeEnable::Enabled));
+    ASSERT_TRUE(charger.status().has_value());
+    EXPECT_EQ(identityReads(bus), 1);
+    EXPECT_TRUE(std::ranges::none_of(bus.writes(), [](const auto& write) {
+        return write.reg == kPartRegister;
+    }));
+}
+
+// uses-cert: stamp GOLD 54B9-6F9C-51AB-6896
+TEST(Bq25896Identity, StatusOfAForeignChipIsWrongDevice)
+{
+    RecordingI2cBus bus;
+    bus.setByte(kPartRegister, power_test::kLowPartByte);
+    power::Bq25896 charger{bus};
+    const auto status = charger.status();
+    ASSERT_FALSE(status.has_value());
+    EXPECT_EQ(status.error(), PlatformError::WrongDevice);
 }

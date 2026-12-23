@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CD22-7EBB-5B40-0E08
+// uses-cert: stamp-file GOLD C9B8-A880-4893-E1DB
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -104,14 +104,16 @@ boot::ConfirmConditions conditionsOf(Confirmation& confirmation)
 
 /// Members the components add to the health card. The list cannot be
 /// refused: each section has its own name, not one of the card's.
-// uses-cert: stamp GOLD D0CD-39CC-4B5B-97EC
+// uses-cert: stamp GOLD B59A-5E7D-F32F-E8CC
 boot::HealthSections healthSections(const Foundations& base,
-                                    const HealthMembers& members)
+                                    const HealthMembers& members,
+                                    const boot::IHealthSection& power)
 {
     const auto list = std::to_array<const boot::IHealthSection*>(
         {&base.bluetooth.section, &base.confirmation.section,
          &members.recovery, &members.record, &members.radioSection,
-         &members.apSection, &members.services});
+         &members.apSection, &members.services, &power,
+         &base.maintenance.start.safeCopy.section});
     static_assert(std::tuple_size_v<decltype(list)> <=
                   boot::kMaxHealthSections);
     return boot::HealthSections::create(list).value_or(
@@ -189,19 +191,35 @@ HealthMembers::HealthMembers(const Foundations& base)
 }
 
 /// The routes read and write the same cells as the service of the module.
-// uses-cert: stamp GOLD E9ED-8EB5-E01C-65E0
-Bluetooth::Bluetooth() noexcept
-    : statusEndpoint({status, link}), pairEndpoint({pairRequest, status})
+// uses-cert: stamp GOLD F4DB-0475-269D-948A
+BtModuleViews::BtModuleViews(const boot::BtStatusCell& status,
+                             const bt1058::BtLinkStateCell& link,
+                             bt1058::BtPairRequestCell& pairRequest,
+                             const core::IMonotonicClock& clock) noexcept
+    : statusEndpoint({status, link}),
+      pairEndpoint({pairRequest, status}),
+      check(status, clock)
+{
+}
+
+/// The speaker side stands on the same cells, and on the NVS seam.
+// uses-cert: stamp GOLD 3234-D630-757C-113E
+Bluetooth::Bluetooth(boot_shell::IEspNvsApi& nvs,
+                     const core::IMonotonicClock& clock,
+                     boot::IDelay& delay) noexcept
+    : views(status, link, pairRequest, clock),
+      speaker(BtSpeakerParts{nvs, clock, delay, status, link,
+                             {pairRequest, jobs}})
 {
 }
 
 /// The web side reads the health through the bridge, bound later by the
 /// supervision that builds the health source.
-// uses-cert: stamp GOLD 10AA-8B82-B3CA-570A
+// uses-cert: stamp GOLD E27F-9376-9EC2-71CA
 Web::Web(Foundations& base, RadioSeams& radio)
     : members(base),
       healthEndpoint(bridge, boot::BuildInfo{kFirmwareName}, members.identity,
-                     healthSections(base, members)),
+                     healthSections(base, members, power)),
       recoveryEndpoint(base.persistence.table, base.persistence.control),
       upload(base.persistence.table, base.roaming.update,
              base.persistence.control),
@@ -210,8 +228,8 @@ Web::Web(Foundations& base, RadioSeams& radio)
                  healthEndpoint, recoveryEndpoint, upload,
                  base.maintenance.passwordEndpoint,
                  ble_maint::kBlePasswordPath, base.confirmation.endpoint,
-                 {&base.bluetooth.statusEndpoint,
-                  &base.bluetooth.pairEndpoint}})
+                 {&base.bluetooth.views.statusEndpoint,
+                  &base.bluetooth.views.pairEndpoint}})
 {
 }
 
@@ -233,7 +251,7 @@ Diagnostics::Diagnostics(const DiagnosticsParts& parts)
 
 /// The health source is bound to the bridge of the web side, so that the
 /// health route answers from the same source the confirm policy reads.
-// uses-cert: stamp GOLD A4CA-FD78-AF0F-69C9
+// uses-cert: stamp GOLD C399-F935-85B6-3249
 Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation)
     : image(parts.storage.ota),
       health(liveSources(parts),
@@ -244,7 +262,8 @@ Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation)
               boot_shell::ConfirmTaskParts{
                   app, parts.link.monitor, parts.link.clock,
                   parts.link.delay, run}),
-      wifiWork(WifiWorkParts{parts.link, parts.maintenance, parts.roaming}),
+      wifiWork(WifiWorkParts{parts.link, parts.maintenance, parts.roaming,
+                             parts.persistence, parts.storage.nvs}),
       wifiTask(parts.link.tasks, wifiParts(parts.link, wifiWork.all, run),
                wifiPlan())
 {
@@ -253,8 +272,9 @@ Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation)
 
 /// The stores read and write through the NVS seam; the side is built over
 /// the platform drivers and touches nothing until the start.
-// uses-cert: stamp GOLD 0286-9EE6-8570-604B
-PowerStores::PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs)
+// uses-cert: stamp GOLD 7C69-D32A-EF88-1AA2
+PowerStores::PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs,
+                         power::PowerStatusCell& cell)
     : fitment(nvs),
       preference(nvs),
       dispatcher(),
@@ -264,16 +284,17 @@ PowerStores::PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs)
                                    .fitment = fitment,
                                    .gate = platform.gate,
                                    .preference = preference},
-           dispatcher)
+           dispatcher),
+      status(cell)
 {
 }
 
 /// The task beats in the link monitor and ticks the power side.
-// uses-cert: stamp GOLD 9ABA-8947-844E-67A5
+// uses-cert: stamp GOLD 3283-E719-8C0F-1231
 Services::Services(const ServicesParts& parts, const ServicesViews& views)
-    : power(parts.platform, parts.storage.nvs),
-      mdns(views.stack),
-      audio(parts, views.analog, mdns.paced),
+    : power(parts.platform, parts.storage.nvs, views.power),
+      upkeep(parts, views),
+      audio(parts, views.analog, upkeep.work),
       loop(power.side, audio.loop),
       task(parts.link.tasks,
            boot_shell::PeriodicParts{loop.work, parts.link.monitor,
@@ -286,27 +307,22 @@ Services::Services(const ServicesParts& parts, const ServicesViews& views)
       radio(parts, views.analog),
       api(parts, power,
           PlayPorts{audio.ports.tuner, audio.ports.audio, radio.scan,
-                    StationPorts{audio.services.library.stations,
-                                 audio.services.library.stations}},
-          views.system)
+                    audio.dsp.exchange.meters.port,
+                    stationPortsOf(audio, parts.link.clock),
+                    views.bluetooth},
+          ApiStart{views.system, upkeep.longWork})
 {
 }
 
-/// The name is read from the station address once the stack runs.
-// uses-cert: stamp GOLD 9BCB-11F8-D85D-226D
-MdnsSide::MdnsSide(const boot::NetworkStackStatusCell& stack) noexcept
-    : announcement(api, mac, stack),
-      paced(announcement, kMdnsRetryPeriod)
-{
-}
 
 /// The groups every other group stands on, in dependency order.
-// uses-cert: stamp GOLD 612C-CF5E-3F97-85F0
+// uses-cert: stamp GOLD 0A8A-C5E9-4C71-AC70
 Foundations::Foundations(Seams& seams)
     : persistence(seams.storage, seams.radio),
       link(seams.radio, seams.time),
       roaming(seams.radio, link.station, persistence.sink),
       maintenance(seams.storage, persistence, link),
+      bluetooth(seams.storage.nvs, link.clock, link.delay),
       confirmation(seams.storage, link.clock, platform.gate)
 {
 }
@@ -336,8 +352,30 @@ BleSide::BleSide(const BleSideParts& parts)
 {
 }
 
+namespace {
+
+/// What the services read of the groups built before them.
+// uses-cert: stamp GOLD 0B82-9D72-325D-2C57
+ServicesViews servicesViews(Foundations& base, Web& web, Seams& seams)
+{
+    return ServicesViews{base.maintenance.start.stackStatus,
+                         base.confirmation.analog,
+                         SystemSources{base.confirmation,
+                                       base.maintenance.stores.sink,
+                                       base.roaming.update,
+                                       web.recoveryEndpoint,
+                                       base.maintenance.start.apState,
+                                       seams.radio.scan,
+                                       base.maintenance.start.safeCopy.cell},
+                         base.confirmation.gate.site.job,
+                         base.bluetooth.speaker.ports(),
+                         web.power.cell()};
+}
+
+}  // namespace
+
 /// Builds the groups in the order they depend on each other.
-// uses-cert: stamp GOLD 3303-62C5-8C5D-77EE
+// uses-cert: stamp GOLD 60C2-004E-40E9-D6C9
 Board::Board()
     : base(seams),
       web(base, seams.radio),
@@ -349,14 +387,7 @@ Board::Board()
       services(ServicesParts{base.platform, seams.storage, base.link,
                              supervision.run, seams.radio.http, diagnostics,
                              web.members.identity},
-               ServicesViews{base.maintenance.start.stackStatus,
-                             base.confirmation.analog,
-                             SystemSources{base.confirmation,
-                                           base.maintenance.stores.sink,
-                                           base.roaming.update,
-                                           web.recoveryEndpoint,
-                                           base.maintenance.start.apState,
-                                           seams.radio.scan}}),
+               servicesViews(base, web, seams)),
       ble(BleSideParts{base.maintenance, base.bluetooth, web, base.link,
                      supervision})
 {
@@ -386,7 +417,7 @@ void openI2cBus(BusSide& bus)
 /// Opens the bus, loads the declared battery (an unreadable one stays No),
 /// runs the platform steps and registers their checks. A refused
 /// registration makes the peripheral summary fail; the boot goes on.
-// uses-cert: stamp GOLD 70CE-28C5-CF53-2CB7
+// uses-cert: stamp GOLD A5B8-E370-561C-D141
 void runPlatformSteps(Board& board)
 {
     openI2cBus(board.base.platform.bus);
@@ -398,8 +429,12 @@ void runPlatformSteps(Board& board)
     diagnostics.platformSteps.run();
     diagnostics.power.emplace(fitted);
     diagnostics.power->charger.onSafeConfig(
-        diagnostics.platformSteps.startup(), board.base.link.clock.now());
+        diagnostics.platformSteps.startup(),
+        board.base.platform.charge.charger.identity(),
+        board.base.link.clock.now());
     registerPeripheralChecks(diagnostics);
+    static_cast<void>(diagnostics.peripherals.add(
+        diag::PeripheralCheck::Bt, board.base.bluetooth.views.check));
     static_cast<void>(diagnostics.peripherals.add(
         diag::PeripheralCheck::FlashU3, board.services.loop.u3.check));
     registerRadioChecks(board);
@@ -412,7 +447,7 @@ void runPlatformSteps(Board& board)
 /// continue.
 /// U3 is looked at before the services task, which watches it.
 /// The alert line is made an input first: R11 pulls it up.
-// uses-cert: stamp GOLD 6302-6FA7-666E-473F
+// uses-cert: stamp GOLD 2D39-2B08-7B93-AFA4
 void startServices(Board& board)
 {
     static_cast<void>(board.base.platform.charge.alertPin.releaseToHighZ());
@@ -422,10 +457,11 @@ void startServices(Board& board)
             board.diagnostics.platformSteps.startup()),
         .guard = boot::GuardAction::ContinueBoot,
         .observers = {&board.diagnostics.power->observers,
-                      &board.diagnostics.power->gauge}});
+                      &board.diagnostics.power->gauge,
+                      &services.power.status}});
     services.loop.u3.start(board.base.link.clock);
     static_cast<void>(services.task.start());
-    static_cast<void>(services.api.longWork.worker.start());
+    static_cast<void>(services.upkeep.longWork.worker.start());
     static_cast<void>(services.api.server.start());
 }
 

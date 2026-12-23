@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5461-D30A-54EF-787E
+// uses-cert: stamp-file GOLD 3303-AE48-C398-8C35
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -21,8 +21,10 @@
 #include "api/diag_endpoint.hpp"
 #include "api/scan_endpoints.hpp"
 #include "composition/app_identity_cache.hpp"
+#include "meter_routes.hpp"
 #include "diag_board/analog_gate_check.hpp"
 #include "composition/mdns_periodic.hpp"
+#include "composition/site_read_periodic.hpp"
 #include "composition/sta_mac.hpp"
 #include "composition/late_radio_scan.hpp"
 #include "composition/late_tuner_control.hpp"
@@ -57,6 +59,8 @@
 #include "diag_board/gauge_check.hpp"
 #include "diag_radio/radio_checks.hpp"
 #include "audio_wiring.hpp"
+#include "battery_routes.hpp"
+#include "bt_speaker_side.hpp"
 #include "u3_wiring.hpp"
 #include "station_routes.hpp"
 #include "system_routes.hpp"
@@ -150,10 +154,12 @@ struct Diagnostics {
 
 /// The power stores and the power side: the declared battery, the stored
 /// preference, the dispatcher of the preset token and the side itself.
-// uses-cert: stamp GOLD 1ECB-55B3-5C5C-C038
+// uses-cert: stamp GOLD 4236-6DFA-6717-DC41
 struct PowerStores {
-    /// Builds the stores over the NVS seam and the side over the platform.
-    PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs);
+    /// Builds the stores over the NVS seam and the side over the platform;
+    /// the status cell is the one the health section reads.
+    PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs,
+                power::PowerStatusCell& cell);
 
     /// The declared battery, in NVS.
     power_shell::NvsBatteryFitment fitment;
@@ -163,6 +169,8 @@ struct PowerStores {
     commands::CommandDispatcher dispatcher;
     /// Charge keeper, power monitor and analog control.
     composition::PowerSide side;
+    /// The last report of the monitor, for the battery reading and health.
+    power::PowerStatusCell& status;
 };
 
 /// What the services task is built over.
@@ -259,7 +267,7 @@ struct TunerRoutes {
 };
 
 /// The ports the playing routes reach: the tuner and the DSP.
-// uses-cert: stamp GOLD DE93-E654-B4A5-9BA3
+// uses-cert: stamp GOLD 0A92-035A-3822-2DC6
 struct PlayPorts {
     /// The tuner; Unavailable until the radio exists.
     api::ITunerControl& tuner;
@@ -267,12 +275,21 @@ struct PlayPorts {
     api::IAudioControl& audio;
     /// The scans; Unavailable until the radio exists.
     api::IRadioScan& scan;
+    /// The meters of the DSP, from the sweep of its task.
+    const api::ILevelMeters& meters;
     /// The saved stations, kept by the services.
     StationPorts stations;
+    /// The Bluetooth speaker.
+    BtPorts bluetooth;
 };
 
+/// The station ports over the parts of the audio side: its stations, its
+/// tuner and the listener's choice that the resume reads.
+[[nodiscard]] StationPorts stationPortsOf(
+    AudioSide& audio, const core::IMonotonicClock& clock) noexcept;
+
 /// The long routes of the radio that are composed: seek and station search.
-// uses-cert: stamp GOLD B0DD-CB51-3B99-8D6F
+// uses-cert: stamp GOLD 2C2E-5E65-4CF7-C90A
 struct RadioLongRoutes {
     /// Builds the routes over the ports and the command gate.
     RadioLongRoutes(const PlayPorts& ports,
@@ -282,11 +299,13 @@ struct RadioLongRoutes {
     api::TunerSeekEndpoint seek;
     /// POST /api/tuner/scan.
     api::StationScanEndpoint stationScan;
+    /// POST /api/tuner/scan/full.
+    api::BandScanEndpoint bandScan;
 };
 
-/// What plays: the tuner routes, the long radio routes and the audio
-/// profile.
-// uses-cert: stamp GOLD 46ED-8DFD-257D-FE15
+/// What plays: the tuner routes, the long radio routes, the audio profile
+/// and the Bluetooth output.
+// uses-cert: stamp GOLD A5A8-6F01-F6B9-F43A
 struct PlayRoutes {
     /// Builds the routes over the ports and the command gate.
     PlayRoutes(const PlayPorts& ports, const api::ICommandGate& gate) noexcept;
@@ -299,6 +318,10 @@ struct PlayRoutes {
     api::AudioProfileEndpoint profile;
     /// The saved-station routes.
     StationRoutes stations;
+    /// The Bluetooth routes.
+    BtApiRoutes bluetooth;
+    /// The levels and the VU.
+    MeterRoutes meters;
 };
 
 /// The four analog routes: power on and off, automatic power-on on and off.
@@ -358,28 +381,40 @@ struct DiagRoute {
 };
 
 /// The routes about the board itself: its diagnostics and its system.
-// uses-cert: stamp GOLD D40B-E3F4-29C3-76C6
+// uses-cert: stamp GOLD F99A-D5E5-287A-1D35
 struct BoardRoutes {
-    /// Builds both over the start and the command gate.
+    /// Builds all three over the start, the command gate and the power
+    /// stores.
     BoardRoutes(const ServicesParts& parts, const SystemSources& start,
-                const api::ICommandGate& gate);
+                const api::ICommandGate& gate, PowerStores& power);
 
     /// GET /api/diag.
     DiagRoute diag;
     /// Version, Wi-Fi, safe image and pages.
     SystemRoutes system;
+    /// The declared battery and GET /api/system/battery.
+    BatteryRoute battery;
+};
+
+/// What the API takes of the start besides the parts of the services.
+// uses-cert: stamp GOLD 9E61-B74B-879D-AC19
+struct ApiStart {
+    /// What the system routes take.
+    const SystemSources& system;
+    /// The long worker, built before the API.
+    LongSide& longWork;
 };
 
 /// The application API of this image: diagnostics, analog, tuner, seek,
-/// station search and system. The other routes, long ones included, answer
-/// 503 not_composed until the stage that composes them; GET / serves the
-/// board or the setup page.
-// uses-cert: stamp GOLD 0D83-AEA1-07ED-F353
+/// station search, Bluetooth and system. The other routes, long ones
+/// included, answer 503 not_composed until the stage that composes them;
+/// GET / serves the board or the setup page.
+// uses-cert: stamp GOLD 7DD9-C6F2-8A31-6A69
 struct ApiSide {
     /// Builds the routes over the power side, the diagnostics and the
     /// ports of what plays.
     ApiSide(const ServicesParts& parts, PowerStores& power,
-            const PlayPorts& ports, const SystemSources& start);
+            const PlayPorts& ports, const ApiStart& start);
 
     /// The answers of the routes not composed yet.
     NotComposed notComposed;
@@ -392,14 +427,14 @@ struct ApiSide {
     /// The tuner routes and the audio profile.
     PlayRoutes play;
     /// The worker of the long routes.
-    LongSide longWork;
+    LongSide& longWork;
     /// Adds the routes to the server; started after the boot server.
     net_shell::ApiServer server;
 };
 
-/// What the services read of the start: the network stack and the analog
-/// gate.
-// uses-cert: stamp GOLD E89E-CE06-3628-55B5
+/// What the services read of the start: the network stack, the analog gate
+/// and the Bluetooth speaker.
+// uses-cert: stamp GOLD 9954-1896-68A6-D238
 struct ServicesViews {
     /// Whether the network stack started.
     const boot::NetworkStackStatusCell& stack;
@@ -407,6 +442,12 @@ struct ServicesViews {
     const analog_views::AnalogGateView& analog;
     /// What the system routes of the API take.
     SystemSources system;
+    /// The read of the release site, submitted to the long worker.
+    composition::SiteReadJob& siteJob;
+    /// The Bluetooth speaker, built with the board.
+    BtPorts bluetooth;
+    /// Where the power monitor publishes.
+    power::PowerStatusCell& power;
 };
 
 /// The announcement of the board on the local network, tried again at a slow
@@ -426,9 +467,27 @@ struct MdnsSide {
     boot::ThrottledPeriodic paced;
 };
 
+/// The slow works of the services loop that are not of the services: the
+/// announcement and the read of the release site, with the long worker that
+/// runs it and the long routes.
+// uses-cert: stamp GOLD 2214-662A-E3BD-63D1
+struct UpkeepSide {
+    /// Builds them; starts nothing.
+    UpkeepSide(const ServicesParts& parts, const ServicesViews& views);
+
+    /// The announcement on the local network.
+    MdnsSide mdns;
+    /// The worker of the long routes and of the read of the site.
+    LongSide longWork;
+    /// Submits the read while the image is on trial and the network is up.
+    composition::SiteReadPeriodic siteRead;
+    /// The announcement, then the read.
+    boot::PeriodicPair work;
+};
+
 /// The services task, the power side and the loop it ticks, and the
 /// application API.
-// uses-cert: stamp GOLD 5D22-1BD9-4691-3C5A
+// uses-cert: stamp GOLD C54D-466C-055C-9EB7
 struct Services {
     /// Builds the power side, the loop, the task, the radio side
     /// and the API over the views of the start; starts nothing.
@@ -436,8 +495,8 @@ struct Services {
 
     /// The power side.
     PowerStores power;
-    /// The announcement on the local network.
-    MdnsSide mdns;
+    /// The announcement, the long worker and the read of the release site.
+    UpkeepSide upkeep;
     /// SPI2, the DSP and the services of the radio; before the loop, whose
     /// work ends in them.
     AudioSide audio;

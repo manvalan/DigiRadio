@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C358-5E69-9772-FD2D
+// uses-cert: stamp-file GOLD BCC8-1DF2-F826-D6CD
 /// @file
 /// Download of the DSP program image.
 
@@ -8,7 +8,6 @@
 #include <cstddef>
 #include <vector>
 
-#include "dsp/adau_registers.hpp"
 #include "dsp/dsp_constants.hpp"
 #include "dsp/healthy_read.hpp"
 #include "dsp/register_span.hpp"
@@ -66,12 +65,21 @@ Block boardBlock(std::span<const std::uint8_t> rest, std::uint16_t address,
     return block;
 }
 
+/// True when the chip answered and its core is not running yet: a silent or
+/// idle word may still change, a bus error will not be waited out.
+// uses-cert: stamp GOLD 8CB4-E7CB-1D0F-7C65
+bool isCorePending(const RegisterRead& status)
+{
+    return status && !isRunningState(CoreStatusWord{*status});
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD CEF6-A290-81ED-4080
+// uses-cert: stamp GOLD CDA1-4C24-8BE0-8002
 std::expected<void, DspError> ProgramLoader::load(
     const ProgramImage& image, const ImagePatch& patch)
 {
+    startWords_ = {};
     for (const ImageRecord& record : image.records()) {
         const auto done = runStep(record, patch);
         if (!done) {
@@ -83,7 +91,7 @@ std::expected<void, DspError> ProgramLoader::load(
 
 /// A delay record waits a fixed time: the delay count of the export has no
 /// documented unit, so it is not used. The wait covers the PLL lock.
-// uses-cert: stamp GOLD 966B-F854-94DF-B47D
+// uses-cert: stamp GOLD 68F2-50FD-1ABE-7C8F
 std::expected<void, DspError> ProgramLoader::runStep(
     const ImageRecord& record, const ImagePatch& patch)
 {
@@ -91,11 +99,21 @@ std::expected<void, DspError> ProgramLoader::runStep(
         delay_.waitMs(kExportDelayWaitMs);
         return {};
     }
-    return writeRecord(record, patch);
+    return writeRecord(record, patch).transform(
+        [this, &record] { settle(record.address); });
+}
+
+/// Gives the chip its time after a write that starts or stops the core.
+// uses-cert: stamp GOLD 88EB-3C22-BB87-995F
+void ProgramLoader::settle(std::uint16_t address)
+{
+    if (address == kRegHibernate || address == kRegStartCore) {
+        delay_.waitMs(kCoreRegisterSettleMs);
+    }
 }
 
 /// Writes one record in blocks the bus accepts, each at its own address.
-// uses-cert: stamp GOLD 3672-8F9A-5667-1B36
+// uses-cert: stamp GOLD 335E-021C-A0F5-72BC
 std::expected<void, DspError> ProgramLoader::writeRecord(
     const ImageRecord& record, const ImagePatch& patch)
 {
@@ -114,7 +132,7 @@ std::expected<void, DspError> ProgramLoader::writeRecord(
 }
 
 /// Writes one block and, in memory, checks it right away.
-// uses-cert: stamp GOLD DB70-CB06-72D8-6BBC
+// uses-cert: stamp GOLD E9BA-358F-D72B-0C5C
 std::expected<void, DspError> ProgramLoader::writeBlock(
     std::uint16_t address, std::span<const std::uint8_t> block)
 {
@@ -125,7 +143,7 @@ std::expected<void, DspError> ProgramLoader::writeBlock(
 }
 
 /// Passes only when the chip holds exactly the bytes sent.
-// uses-cert: stamp GOLD 86FD-5003-CF8D-635E
+// uses-cert: stamp GOLD AB52-61C0-21A6-D9D6
 std::expected<void, DspError> ProgramLoader::verifyBlock(
     std::uint16_t address, std::span<const std::uint8_t> block)
 {
@@ -141,14 +159,32 @@ std::expected<void, DspError> ProgramLoader::verifyBlock(
 }
 
 /// Passes only when the chip itself reports a locked PLL and a running core.
-// uses-cert: stamp GOLD F0DB-4A2A-C843-5E21
+// uses-cert: stamp GOLD F849-B7BB-E3F0-672E
 std::expected<void, DspError> ProgramLoader::verifyStarted()
 {
     const AdauRegisters registers{bus_};
-    return verifyPllLocked(registers.read16(kRegPllLock))
-        .and_then([&registers] {
-            return verifyCoreRunning(registers.read16(kRegCoreStatus));
-        });
+    const RegisterRead pll = registers.read16(kRegPllLock);
+    startWords_.pll = wordOf<PllLockWord>(pll);
+    return verifyPllLocked(pll).and_then([this, &registers] {
+        const RegisterRead status = awaitCore(registers);
+        startWords_.status = wordOf<CoreStatusWord>(status);
+        return verifyCoreRunning(status);
+    });
+}
+
+/// Reads CORE_STATUS until the core runs, the bus fails or the window has
+/// had its reads; the last read is the answer.
+// uses-cert: stamp GOLD 60CE-562E-9EC3-949F
+RegisterRead ProgramLoader::awaitCore(const AdauRegisters& registers)
+{
+    constexpr auto reads = kCoreStatusWindowMs / kCoreStatusPollMs;
+    RegisterRead status = registers.read16(kRegCoreStatus);
+    for (std::uint32_t done = 1; done < reads && isCorePending(status);
+         ++done) {
+        delay_.waitMs(kCoreStatusPollMs);
+        status = registers.read16(kRegCoreStatus);
+    }
+    return status;
 }
 
 }  // namespace dsp

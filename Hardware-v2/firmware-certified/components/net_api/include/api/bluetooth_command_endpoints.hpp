@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F9CA-5BD4-77C4-C2AC
+// uses-cert: stamp-file GOLD 1330-4948-1603-D2E9
 /// @file
 /// POST /api/bluetooth/pair, pair/stop, disconnect and auto-reconnect.
 #pragma once
@@ -15,8 +15,8 @@ namespace api {
 enum class BtAction : std::uint8_t { Pair, StopPairing, Disconnect };
 
 /// One of pair, pair/stop and disconnect, answering {"status":"pairing"},
-/// "idle" or "disconnected". The body is not read.
-// uses-cert: stamp GOLD FB07-905A-AB66-0E5A
+/// "idle" or "ok" (disconnect). The body is not read.
+// uses-cert: stamp GOLD CEF0-C4EC-8B55-FD98
 class BtActionEndpoint final : public boot::IEndpoint {
 public:
     /// Serves one action over the port, which must outlive the endpoint.

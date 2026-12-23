@@ -70,7 +70,7 @@ private:
 };
 
 /// POST connect: {"mac":…,"name":…,"save":…}.
-// uses-cert: stamp GOLD 9565-CC1A-58FF-B82D
+// uses-cert: stamp GOLD CCDF-892B-7636-108E
 class BluetoothConnectEndpoint final : public ILongEndpoint {
 public:
     /// Serves the route over the port, which must outlive the endpoint.
@@ -98,7 +98,7 @@ private:
 };
 
 /// POST reconnect: connects the saved speaker. The body is not read.
-// uses-cert: stamp GOLD 4605-0878-4D85-466C
+// uses-cert: stamp GOLD FBC2-CAA6-8E7A-513A
 class BluetoothReconnectEndpoint final : public ILongEndpoint {
 public:
     /// Serves the route over the port, which must outlive the endpoint.

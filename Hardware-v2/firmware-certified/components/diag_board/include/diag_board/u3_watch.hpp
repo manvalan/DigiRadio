@@ -36,7 +36,7 @@ namespace diag {
 /// task is at most 700 ms after the one before, under half of the
 /// boot::kHeartbeatTimeout of 10000 ms. A static_assert of the host tests
 /// holds it.
-// uses-cert: stamp GOLD D78B-1A50-2B88-2E34
+// uses-cert: stamp GOLD 69A8-2887-973F-2689
 class U3Watch {
 public:
     /// The check it feeds, the service it asks and the chip it reads; all

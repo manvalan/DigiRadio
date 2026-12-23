@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 629E-A141-1259-3860
+// uses-cert: stamp-file GOLD EA03-9CEF-DD0C-79DB
 /// @file
 /// Values that the SPI NOR flash tests use. This file holds values only.
 #pragma once
@@ -20,6 +20,18 @@ inline constexpr std::array<storage::FlashPart, 1> kU7Parts{
 /// A list that wrongly names the absent part.
 inline constexpr std::array<storage::FlashPart, 2> kSloppyParts{
     storage::FlashPart::Absent, storage::FlashPart::Unknown};
+
+/// A reply to Read Identification: what comes in while the command goes
+/// out, then the three ID bytes.
+inline constexpr std::array<std::uint8_t, 4> kPositionedReply{0x11, 0xC8,
+                                                              0x40, 0x18};
+/// The ID that kPositionedReply holds.
+inline constexpr storage::JedecId kPositionedId{0xC8, 0x40, 0x18};
+
+/// Frames of a wake, a settle of an idle part and an identify.
+inline constexpr std::size_t kLookFrames = 3;
+/// Status reads of the settle that meets an erase of two busy reports.
+inline constexpr std::size_t kSettleReads = 3;
 
 /// Bytes of the fake memory: three sectors.
 inline constexpr std::size_t kFakeBytes = 12288;

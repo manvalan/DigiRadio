@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0F98-C6D9-6073-31BD
+// uses-cert: stamp-file GOLD D287-66EB-8757-746E
 /// @file
 /// Fixture of the tests of the conversation with a powered BT1058.
 #pragma once
@@ -22,6 +22,7 @@ namespace bt1058_test {
 using boot::BtStatus;
 using bt1058::BtPhase;
 
+constexpr std::string_view kVersionGet = "AT+VER\r\n";
 constexpr std::string_view kModeGet = "AT+MODCFG\r\n";
 constexpr std::string_view kPing = "AT\r\n";
 constexpr std::string_view kReboot = "AT+REBOOT\r\n";
@@ -30,7 +31,7 @@ constexpr std::string_view kPairOn = "AT+PAIR=1\r\n";
 constexpr std::string_view kPairOff = "AT+PAIR=0\r\n";
 
 /// Fixture: a session ticked by hand, and every line it wrote.
-// uses-cert: stamp GOLD E53F-C421-3719-C889
+// uses-cert: stamp GOLD 9E5C-7C00-F158-4BD1
 class SessionFixture : public ::testing::Test {
 protected:
     bt1058::BtModuleSession session_;
@@ -43,22 +44,22 @@ protected:
         session_.onEvent(bt1058::parseBtLine(line), at(nowMs_));
     }
 
-    // uses-cert: stamp GOLD B2AF-4838-F084-1ECD
+    // uses-cert: stamp GOLD C67F-3BF6-FFDC-DAAF
     void tickAt(std::uint32_t nowMs, BtPhase phase = BtPhase::Ready)
     {
         nowMs_ = nowMs;
-        session_.tick(at(nowMs_), phase);
+        session_.tick(at(nowMs_), {phase, bt1058::DspClock::Running});
     }
 
     /// Writes the pending line, if any, and returns it.
-    // uses-cert: stamp GOLD 49F4-FA02-AAF9-C142
+    // uses-cert: stamp GOLD 5116-098A-120E-76B3
     std::string write()
     {
         const auto out = session_.nextLine(at(nowMs_));
         if (!out) {
             return {};
         }
-        session_.markWritten(out->owner, at(nowMs_));
+        session_.markWritten(*out, at(nowMs_));
         written_.emplace_back(out->line);
         return written_.back();
     }
@@ -74,6 +75,15 @@ protected:
                 answer(model, line);
             }
         }
+    }
+
+    /// Writes the version question and answers it, as every round starts.
+    // uses-cert: stamp GOLD D9AA-9EF6-129D-D607
+    void identify()
+    {
+        ModuleModel model;
+        ASSERT_EQ(write(), kVersionGet);
+        answer(model, kVersionGet);
     }
 
     // uses-cert: stamp GOLD FAB0-8AA2-6ADF-868F

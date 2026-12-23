@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BE2B-F192-41A6-4F92
+// uses-cert: stamp-file GOLD 58B0-BB8C-E410-7CB2
 /// @file
 /// Periodic service of the BT1058: the UART, the pins and the status around
 /// the power sequencer and the module session.
@@ -8,9 +8,12 @@
 #include <optional>
 
 #include "bt1058/bt_analog_view.hpp"
+#include "bt1058/bt_dsp_clock_view.hpp"
+#include "bt1058/bt_job_board.hpp"
 #include "bt1058/bt_line_assembler.hpp"
 #include "bt1058/bt_module_session.hpp"
 #include "bt1058/bt_pins.hpp"
+#include "bt1058/bt_profile_memo.hpp"
 #include "bt1058/bt_power_sequencer.hpp"
 #include "bt1058/bt_remote_cells.hpp"
 #include "bt1058/bt_serial_hookup.hpp"
@@ -23,8 +26,36 @@
 
 namespace bt1058 {
 
+/// Where the commands leave their requests for the task of the module.
+// uses-cert: stamp GOLD E95B-BA50-C1EA-BBD8
+struct BtMailboxes {
+    /// The request to open the pairing window.
+    BtPairRequestCell& pairRequest;
+    /// The orders: searches, connections and the like.
+    BtJobBoard& jobs;
+};
+
+/// What the service leaves behind for others.
+// uses-cert: stamp GOLD 3A31-827F-AB7B-C513
+struct BtServiceRecords {
+    /// Where the service publishes the A2DP state and the pairing window.
+    BtLinkStateCell& link;
+    /// Keeps the value of PROFILE before it is written. Without it, or when
+    /// it fails, PROFILE is not written.
+    IBtProfileMemo* profileMemo = nullptr;
+};
+
+/// What the service only looks at, outside the module.
+// uses-cert: stamp GOLD 12A1-A341-2F13-7914
+struct BtBoardViews {
+    /// The analog supply.
+    const IBtAnalogView& analog;
+    /// The audio clock the DSP gives the module.
+    const IBtDspClockView& dsp;
+};
+
 /// What the service works with. Every member must outlive the service.
-// uses-cert: stamp GOLD 12A3-FF6B-E3AA-A63C
+// uses-cert: stamp GOLD 3963-0BE9-017B-FB31
 struct Bt1058ServiceParts {
     /// The UART of the module.
     platform::IUart& uart;
@@ -32,14 +63,14 @@ struct Bt1058ServiceParts {
     platform::IUartLines& serial;
     /// The control pins of the module.
     IBtPins& pins;
-    /// The analog supply, only looked at.
-    const IBtAnalogView& analog;
+    /// The analog supply and the audio clock of the DSP.
+    BtBoardViews views;
     /// Where the service publishes its state, for the health card.
     boot::BtStatusCell& status;
-    /// Where a command asks to open the pairing window.
-    BtPairRequestCell& pairRequest;
-    /// Where the service publishes the A2DP state and the pairing window.
-    BtLinkStateCell& link;
+    /// Where the commands leave their requests.
+    BtMailboxes mail;
+    /// The link cell and the memo of PROFILE.
+    BtServiceRecords records;
 };
 
 /// Driven once per period by its task. With the analog supply off it moves no
@@ -47,7 +78,7 @@ struct Bt1058ServiceParts {
 /// bytes only while the lines are connected.
 /// A supply cut and raised between two ticks is taken as an Off and then an
 /// On in the same tick: lines, reset and session start over.
-// uses-cert: stamp GOLD 082F-589B-8C12-B83D
+// uses-cert: stamp GOLD EF8C-D33E-B58D-FE8A
 class Bt1058Service final : public core::IPeriodic {
 public:
     /// Works with the given parts.

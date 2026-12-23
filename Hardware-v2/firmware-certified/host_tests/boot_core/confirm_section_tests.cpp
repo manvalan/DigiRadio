@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DDF1-D02A-D98F-4C6E
+// uses-cert: stamp-file GOLD FBF0-0835-4A41-BFAC
 /// @file
 /// Host tests of the "confirm" member of the health card.
 
@@ -37,15 +37,15 @@ private:
 };
 
 /// Fixture: the section over the parts of a board and a clock.
-// uses-cert: stamp GOLD 5BEA-B78C-680A-04F7
+// uses-cert: stamp GOLD F9B6-445D-C31B-C036
 class ConfirmSectionTest : public ::testing::Test {
 protected:
     /// Runs the hook once at the Ready stage.
-    // uses-cert: stamp GOLD 8DAD-6B8D-7D11-19BC
+    // uses-cert: stamp GOLD 8CF7-FB7B-28ED-A698
     void askTheSite()
     {
         board_.progress.publish(boot::ConfirmReadiness::Ready);
-        board_.site.hook.askOnceWhenReady();
+        board_.site.hook.askUntilApproved();
     }
 
     /// The text of the section.
@@ -75,17 +75,18 @@ TEST_F(ConfirmSectionTest, ItsNameIsAccepted)
     EXPECT_TRUE(boot::HealthSections::create(list).has_value());
 }
 
-// uses-cert: stamp GOLD 3C9D-9B62-1A85-3F53
+// uses-cert: stamp GOLD 9326-211C-82B2-70A3
 TEST_F(ConfirmSectionTest, AtTheStartNothingIsMaturedNorGiven)
 {
     EXPECT_EQ(section_.renderValue().value().text(),
               "{\"confirm_window_s\":0,\"confirm_consent\":\"withheld\","
+              "\"confirm_consent_from\":\"none\","
               "\"confirm_stable_write\":\"pending\","
               "\"confirm_site\":\"not_asked\","
               "\"confirm_fault\":\"none\"}");
 }
 
-// uses-cert: stamp GOLD 66F8-F5F9-9ED7-5CAB
+// uses-cert: stamp GOLD D82D-F8E3-0DF9-9B65
 TEST_F(ConfirmSectionTest, ShowsTheMaturedSecondsAndTheConsent)
 {
     board_.analog.powerOn();
@@ -96,6 +97,7 @@ TEST_F(ConfirmSectionTest, ShowsTheMaturedSecondsAndTheConsent)
     board_.stability.record(boot::StableWrite::Recorded);
     EXPECT_EQ(section_.renderValue().value().text(),
               "{\"confirm_window_s\":3600,\"confirm_consent\":\"granted\","
+              "\"confirm_consent_from\":\"local\","
               "\"confirm_stable_write\":\"recorded\","
               "\"confirm_site\":\"not_asked\","
               "\"confirm_fault\":\"none\"}");
@@ -147,5 +149,25 @@ TEST_F(ConfirmSectionTest, ShowsAMissingRequiredCheck)
               std::string::npos);
     board_.progress.publishRejectFailure();
     EXPECT_NE(shown().find("\"confirm_fault\":\"reject_failed\""),
+              std::string::npos);
+}
+
+// The provenance of the consent, as the card shows it.
+// uses-cert: stamp GOLD FA3A-1A1F-9891-DA11
+TEST_F(ConfirmSectionTest, ShowsAConsentOfTheSite)
+{
+    board_.site.approval.approve();
+    askTheSite();
+    EXPECT_NE(shown().find("\"confirm_consent_from\":\"site\""),
+              std::string::npos);
+}
+
+// uses-cert: stamp GOLD 55B9-8805-71A4-9BEA
+TEST_F(ConfirmSectionTest, ShowsNoSourceOnceTheConsentIsTakenBack)
+{
+    board_.site.approval.approve();
+    askTheSite();
+    static_cast<void>(board_.consent.withdraw());
+    EXPECT_NE(shown().find("\"confirm_consent_from\":\"none\""),
               std::string::npos);
 }

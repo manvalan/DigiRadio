@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7A4F-EFB3-41C1-7A26
+// uses-cert: stamp-file GOLD FD92-6ECF-7A1B-C6EC
 /// @file
 /// Names of the NVS storage the boot shell uses for the abnormal-reset
 /// counter, and the buffer sizes of the safe Wi-Fi values it reads.
@@ -58,7 +58,7 @@ constexpr std::size_t kBootRouteCount = 7;
 /// Routes left to the application API on the same server, one for each row
 /// of its route tables. net_shell checks at compile time that they fit, so
 /// the boot shell does not depend on the application API.
-constexpr std::size_t kApplicationRouteSlots = 85;
+constexpr std::size_t kApplicationRouteSlots = 86;
 
 /// Most URI handlers the HTTP server must hold. The ESP-IDF default of 8 is
 /// too small for the boot routes plus the application ones.

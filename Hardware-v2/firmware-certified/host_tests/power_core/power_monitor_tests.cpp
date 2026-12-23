@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5D72-C3C2-F925-1720
+// uses-cert: stamp-file GOLD 460B-2B64-DF66-BC74
 /// @file
 /// Host tests of the periodic power status.
 
@@ -6,15 +6,10 @@
 
 #include <gtest/gtest.h>
 
-#include "fake_battery_fitment.hpp"
-#include "fake_gpio_pin.hpp"
-#include "fake_i2c_bus.hpp"
-#include "platform/board_constants.hpp"
+#include "monitor_rig.hpp"
 #include "power/bq25896_registers.hpp"
-#include "power/charge_keeper.hpp"
 #include "power/max17048_registers.hpp"
 #include "power/power_constants.hpp"
-#include "power/power_monitor.hpp"
 #include "power/power_observers.hpp"
 #include "power_chapter_test_constants.hpp"
 #include "power_core_test_constants.hpp"
@@ -28,53 +23,7 @@ using power::ChargerHealth;
 using power::GaugePresence;
 using power_test::kExpectedPollMs;
 using power_test::kStartMs;
-
-/// The fake buses and alert line a monitor watches.
-// uses-cert: stamp GOLD BCC3-7F63-E389-D573
-struct FakeBoard {
-    /// Bus of the charger.
-    power_test::RecordingI2cBus bus;
-    /// Bus of the gauge.
-    platform_test::FakeI2cBus gaugeBus;
-    /// The alert line.
-    platform_test::FakeGpioPin pin;
-};
-
-/// A monitor over a fake charger, gauge and alert line.
-// uses-cert: stamp GOLD 7A6A-2326-9786-284B
-struct MonitorRig : FakeBoard {
-    // uses-cert: stamp GOLD DB84-BB0E-957C-491E
-    MonitorRig() { pin.setInputLevel(core::PinLevel::High); }
-
-    /// Puts a MAX17048 on the bus.
-    // uses-cert: stamp GOLD 59D4-C605-8545-83B8
-    void addGauge()
-    {
-        gaugeWord(power::kRegVersion, {power_test::kVersionHighByte,
-                                       power_test::kVersionLowByte});
-        gaugeWord(power::kRegVcell, {power_test::kVcellHighByte,
-                                     power_test::kVcellLowByte});
-        gaugeWord(power::kRegSoc,
-                  {power_test::kSocHighByte, power_test::kSocLowByte});
-    }
-
-    /// Sets one gauge register.
-    // uses-cert: stamp GOLD 6076-7B2F-D846-1401
-    void gaugeWord(power::GaugeRegister reg, std::vector<std::uint8_t> bytes)
-    {
-        gaugeBus.setRegister(
-            platform::kAddrMax17048, reg.value(), std::move(bytes));
-    }
-
-    power::Bq25896 charger{bus};
-    power::Max17048 gauge{gaugeBus};
-    power::PowerAlert alert{pin};
-    power_test::FakeBatteryFitment fitment;
-    power::ChargeKeeper keeper{
-        {charger, fitment,
-         power::ChargeSafety::fromBoot(power::StartupReport{})}};
-    power::PowerMonitor monitor{charger, gauge, alert, keeper};
-};
+using power_test::MonitorRig;
 
 /// The byte of one answer of REG0C.
 // uses-cert: stamp GOLD 1C90-6B8B-4D9A-8150
@@ -164,7 +113,7 @@ TEST(PowerMonitor, ReportsAHealthyBoard)
     EXPECT_EQ(rig.monitor.last().alert, AlertState::Idle);
 }
 
-// uses-cert: stamp GOLD C2A1-E99A-FAD5-6028
+// uses-cert: stamp GOLD E6D8-CA32-784F-B973
 TEST(PowerMonitor, ReportsAChargerFault)
 {
     MonitorRig rig;
@@ -172,7 +121,7 @@ TEST(PowerMonitor, ReportsAChargerFault)
     rig.bus.setByte(power::kRegFault, power_test::kBatteryFaultByte);
     ASSERT_TRUE(rig.monitor.poll(kStartMs).has_value());
     EXPECT_EQ(rig.monitor.last().charger, ChargerHealth::Fault);
-    EXPECT_EQ(byteOf(rig.monitor.last().chargerFaults->present),
+    EXPECT_EQ(byteOf(rig.monitor.last().reading->status.faults.present),
               power_test::kBatteryFaultByte);
 }
 
@@ -246,16 +195,16 @@ TEST(PowerMonitor, DebouncesTheAlertOnEveryPoll)
     EXPECT_EQ(rig.monitor.last().alert, AlertState::Active);
 }
 
-// uses-cert: stamp GOLD EB6E-BF0D-478F-8DF0
+// uses-cert: stamp GOLD 6893-AFC0-6218-6DB7
 TEST(PowerMonitor, ReportsALatchedOnlyFaultWithoutCallingItAFault)
 {
     MonitorRig rig;
     rig.bus.inject({.latchedFault = power_test::kBatteryFaultByte});
     ASSERT_TRUE(rig.monitor.poll(kStartMs).has_value());
     EXPECT_EQ(rig.monitor.last().charger, ChargerHealth::Ok);
-    EXPECT_EQ(byteOf(rig.monitor.last().chargerFaults->latched),
+    EXPECT_EQ(byteOf(rig.monitor.last().reading->status.faults.latched),
               power_test::kBatteryFaultByte);
-    EXPECT_EQ(byteOf(rig.monitor.last().chargerFaults->present), 0);
+    EXPECT_EQ(byteOf(rig.monitor.last().reading->status.faults.present), 0);
 }
 
 // uses-cert: stamp GOLD A6EB-E0C1-A435-0C09
@@ -270,7 +219,7 @@ TEST(PowerMonitor, ReadsTheFaultRegisterTwiceOnEveryRealPoll)
     EXPECT_EQ(faultReads, 2 + 2);
 }
 
-// uses-cert: stamp GOLD F01A-53CB-1D3C-A838
+// uses-cert: stamp GOLD 31BE-9089-E6A2-CFBB
 TEST(PowerMonitor, ForgetsTheFaultBytesOfAChargerThatCannotBeRead)
 {
     MonitorRig rig;
@@ -278,7 +227,7 @@ TEST(PowerMonitor, ForgetsTheFaultBytesOfAChargerThatCannotBeRead)
     ASSERT_TRUE(rig.monitor.poll(kStartMs).has_value());
     rig.bus.inject({.refusedRead = power::kRegFault});
     EXPECT_FALSE(rig.monitor.poll(kStartMs + kExpectedPollMs));
-    EXPECT_FALSE(rig.monitor.last().chargerFaults.has_value());
+    EXPECT_FALSE(rig.monitor.last().reading.has_value());
 }
 
 // uses-cert: stamp GOLD 37C0-2059-D164-B9B3
@@ -361,4 +310,21 @@ TEST(PowerMonitorObservers, AreToldAfterTheChargeHasBeenSet)
     rig.monitor.observe({&witness, nullptr});
     ASSERT_TRUE(rig.monitor.poll(kStartMs).has_value());
     EXPECT_EQ(witness.seen, power_test::kChargingConfigByte);
+}
+
+// uses-cert: stamp GOLD 94BF-B0AC-2EEE-72C3
+TEST(PowerMonitor, ChargesNothingWhileTheChargerCannotBeRead)
+{
+    MonitorRig rig;
+    ASSERT_TRUE(rig.charger.configureSafeCharge(
+        *power::ChargeLimit::make(power::kMaxCharge)));
+    rig.fitment.value = power::BatteryFitted::Yes;
+    ASSERT_TRUE(rig.monitor.poll(kStartMs).has_value());
+    ASSERT_EQ(rig.bus.byteAt(power::kRegPowerOnConfig),
+              power_test::kChargingConfigByte);
+    rig.bus.inject({.refusedRead = power::kRegFault});
+    EXPECT_FALSE(rig.monitor.poll(kStartMs + kExpectedPollMs).has_value());
+    EXPECT_NE(rig.bus.byteAt(power::kRegPowerOnConfig),
+              power_test::kChargingConfigByte);
+    EXPECT_EQ(rig.keeper.decision().reason, power::ChargeHoldReason::Fault);
 }

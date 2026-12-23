@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8A77-2E5D-C950-8B98
+// uses-cert: stamp-file GOLD 69E8-E209-BCF8-CBDC
 /// @file
 /// Where the Bluetooth module (BT1058) is, shared between the service that
 /// drives it and the health card that shows it.
@@ -6,6 +6,8 @@
 
 #include <atomic>
 #include <cstdint>
+#include <mutex>
+#include <string>
 #include <string_view>
 
 namespace boot {
@@ -21,6 +23,8 @@ enum class BtStatus : std::uint8_t {
     Resetting,
     /// Waiting for the banner of the module or for its answer to AT.
     WaitingModule,
+    /// The settings wait for the DSP to give the module its audio clock.
+    WaitingDsp,
     /// The settings of the module are being aligned.
     Configuring,
     /// The module is configured and ready.
@@ -31,16 +35,22 @@ enum class BtStatus : std::uint8_t {
     SettingsNotPersisted,
     /// The module refused the settings.
     SettingsRefused,
+    /// The module refused every command that sets the role "source".
+    RoleUnsupported,
     /// The service was shut down.
     Stopped,
 };
+
+/// Whether the module does not answer or does not take its settings.
+[[nodiscard]] bool isBtFailure(BtStatus status) noexcept;
 
 /// The name of the state, as the device sends it in JSON.
 [[nodiscard]] std::string_view btStatusName(BtStatus status) noexcept;
 
 /// The status of the Bluetooth module, written by its task and read by the
-/// HTTP task. A single atomic value, so that neither side waits for the other.
-// uses-cert: stamp GOLD 5253-093E-E061-5323
+/// HTTP task. The status is a single atomic value, so that neither side waits
+/// for the other; the version text is copied under a short lock.
+// uses-cert: stamp GOLD 2944-306B-7A84-683E
 class BtStatusCell {
 public:
     /// Starts at NotStarted.
@@ -52,8 +62,36 @@ public:
     /// The status last published.
     [[nodiscard]] BtStatus get() const noexcept;
 
+    /// What a health check judges: the status, or the last failure while the
+    /// retries that follow it have not reached Ready or lost the supply.
+    [[nodiscard]] BtStatus verdict() const noexcept;
+
+    /// Keeps the text of the version the module told.
+    void reportFirmware(std::string_view version);
+
+    /// The version last told; empty before the first.
+    [[nodiscard]] std::string firmware() const;
+
+    /// Keeps the value of PROFILE the module last told.
+    void reportProfileRead(std::string_view value);
+
+    /// The value last told; empty before the first.
+    [[nodiscard]] std::string profileRead() const;
+
+    /// Keeps the value of PROFILE from before it was written.
+    void reportProfileBefore(std::string_view value);
+
+    /// That value; empty when PROFILE was never replaced.
+    [[nodiscard]] std::string profileBefore() const;
+
 private:
     std::atomic<BtStatus> status_{BtStatus::NotStarted};
+    /// The failure not yet overcome; NotStarted when there is none.
+    std::atomic<BtStatus> failure_{BtStatus::NotStarted};
+    mutable std::mutex lock_;
+    std::string firmware_;
+    std::string profileRead_;
+    std::string profileBefore_;
 };
 
 }  // namespace boot

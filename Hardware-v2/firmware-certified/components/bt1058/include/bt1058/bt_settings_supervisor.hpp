@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6728-F6DD-61E3-C1F4
+// uses-cert: stamp-file GOLD F8A7-1456-C199-5B0B
 /// @file
 /// The reconciliation of the settings of the BT1058, with its waits.
 #pragma once
@@ -6,17 +6,22 @@
 #include <cstdint>
 #include <string_view>
 
+#include "bt1058/bt_backoff.hpp"
 #include "bt1058/bt_command_channel.hpp"
+#include "bt1058/bt_dsp_clock_view.hpp"
 #include "bt1058/bt_event.hpp"
+#include "bt1058/bt_module_identity.hpp"
 #include "bt1058/bt_settings_reconciler.hpp"
 #include "core/point.hpp"
 
 namespace bt1058 {
 
-/// Gives the reconciler the time it does not have: how long a restart may
-/// take, and the pause before trying again after no answer. A refusal or a
-/// setting that does not persist is final until begin() or newPowerUp().
-// uses-cert: stamp GOLD 5E66-EA46-021D-98E2
+/// Every pass starts by asking the firmware, so that the reconciler uses its
+/// role command. Gives the reconciler the time it does not have: how long a
+/// restart may take, and the growing pauses before trying again after no
+/// answer. A refusal or a setting that does not persist is final until
+/// begin() or newPowerUp().
+// uses-cert: stamp GOLD C0A0-E8C4-D64F-7937
 class BtSettingsSupervisor {
 public:
     /// Starts a pass over the settings; see BtSettingsReconciler::begin().
@@ -36,8 +41,12 @@ public:
     void markSent(core::Instant<core::ms> now) noexcept;
 
     /// Ends a restart that takes too long, and starts again after the pause
-    /// that follows no answer. To be called only while the module is ready.
-    void tick(core::Instant<core::ms> now) noexcept;
+    /// that follows no answer. Keeps the audio clock of the DSP. To be called
+    /// only while the module is ready.
+    void tick(core::Instant<core::ms> now, DspClock clock) noexcept;
+
+    /// Whether the line to write waits for the audio clock of the DSP.
+    [[nodiscard]] bool isHeld() const noexcept;
 
     /// What to do now.
     [[nodiscard]] ReconcileAction action() const noexcept;
@@ -51,9 +60,15 @@ public:
 private:
     void giveUp(core::Instant<core::ms> now) noexcept;
 
+    [[nodiscard]] bool isAsking() const noexcept;
+
+    BtModuleIdentity identity_;
     BtSettingsReconciler reconciler_;
+    BtBackoff backoff_;
     /// When the reboot was written, or when the answer was given up.
     core::Instant<core::ms> since_{core::Delay<core::ms>{0}};
+    /// The clock of the last tick; Absent before the first.
+    DspClock clock_ = DspClock::Absent;
 };
 
 }  // namespace bt1058

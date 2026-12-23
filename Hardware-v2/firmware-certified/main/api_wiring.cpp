@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 88F5-A741-BC67-CD6B
+// uses-cert: stamp-file GOLD 4D86-F08F-CFDB-CE6D
 /// @file
 /// Composition of the application API: its routes, the stand-ins of the
 /// parts not composed yet and the worker of the long routes.
@@ -25,12 +25,14 @@ net_shell::TunerApiEndpoints tunerRoutesOf(ApiSide& api)
                   .antenna = none}};
 }
 
-/// The DSP routes, not composed in this image.
-// uses-cert: stamp GOLD 4674-E4F4-C8EA-E972
-net_shell::DspApiEndpoints dspRoutesOf(boot::IEndpoint& none)
+/// The DSP routes: the reads of the meters; the others are not composed in
+/// this image.
+// uses-cert: stamp GOLD 7E7C-3B49-A342-7BC4
+net_shell::DspApiEndpoints dspRoutesOf(ApiSide& api)
 {
-    return net_shell::DspApiEndpoints{.levels = none,
-                                      .vu = none,
+    boot::IEndpoint& none = api.notComposed.plain;
+    return net_shell::DspApiEndpoints{.levels = api.play.meters.levels,
+                                      .vu = api.play.meters.vu,
                                       .params = none,
                                       .features = none,
                                       .bridgeOn = none,
@@ -38,39 +40,39 @@ net_shell::DspApiEndpoints dspRoutesOf(boot::IEndpoint& none)
                                       .eeprom = none};
 }
 
-/// The Bluetooth routes, not composed in this image.
-// uses-cert: stamp GOLD 1130-6FB6-13D5-BFA0
-net_shell::BluetoothApiEndpoints bluetoothRoutesOf(boot::IEndpoint& none)
+/// The short Bluetooth routes, over the speaker side.
+// uses-cert: stamp GOLD 0BC4-ADD0-7C30-2821
+net_shell::BluetoothApiEndpoints bluetoothRoutesOf(BtApiRoutes& bt)
 {
     return net_shell::BluetoothApiEndpoints{
-        .status = none,
-        .paired = none,
-        .codec = none,
-        .speaker = none,
-        .commands = {.pair = none,
-                     .pairStop = none,
-                     .disconnect = none,
-                     .autoReconnect = none}};
+        .status = bt.queries.status,
+        .paired = bt.queries.paired,
+        .codec = bt.queries.codec,
+        .speaker = bt.queries.speaker,
+        .commands = {.pair = bt.commands.pair,
+                     .pairStop = bt.commands.pairStop,
+                     .disconnect = bt.commands.disconnect,
+                     .autoReconnect = bt.commands.autoReconnect}};
 }
 
-/// The audio profile over the DSP; the other sound routes are not composed
-/// in this image.
-// uses-cert: stamp GOLD FE63-8704-C2C7-0705
+/// The audio profile and the meters over the DSP and the Bluetooth output;
+/// the other sound routes are not composed in this image.
+// uses-cert: stamp GOLD 525B-2D7B-64BE-EF2D
 net_shell::AudioApiEndpoints audioRoutesOf(ApiSide& api)
 {
     boot::IEndpoint& none = api.notComposed.plain;
     return net_shell::AudioApiEndpoints{
         .profile = api.play.profile,
         .enhancement = {none, none, none, none},
-        .dsp = dspRoutesOf(none),
+        .dsp = dspRoutesOf(api),
         .presets = {none, none, none, none, none},
         .espI2s = {none, none, none},
-        .bluetooth = bluetoothRoutesOf(none)};
+        .bluetooth = bluetoothRoutesOf(api.play.bluetooth)};
 }
 
-/// The version, the Wi-Fi routes, the safe image and the pages; standby and
-/// battery are not composed in this image.
-// uses-cert: stamp GOLD 7DBA-12B6-04A4-9C42
+/// The version, the Wi-Fi routes, the safe image, the battery declaration and
+/// reading, and the pages; standby is not composed in this image.
+// uses-cert: stamp GOLD 4409-5DF2-B4FA-A71B
 net_shell::SystemApiEndpoints systemRoutesOf(ApiSide& api)
 {
     boot::IEndpoint& none = api.notComposed.plain;
@@ -81,7 +83,9 @@ net_shell::SystemApiEndpoints systemRoutesOf(ApiSide& api)
         .wifiReset = system.wifi.reset,
         .safe = system.safe,
         .power = none,
-        .battery = {none, none},
+        .battery = {api.board.battery.declaration.yes(),
+                    api.board.battery.declaration.no(),
+                    api.board.battery.endpoint},
         .version = system.version.endpoint,
         .pages = {pages.root, pages.update, pages.setup}};
 }
@@ -89,7 +93,7 @@ net_shell::SystemApiEndpoints systemRoutesOf(ApiSide& api)
 /// The routes of the application API: diagnostics, analog, tuner, audio
 /// profile, saved stations and system are composed; the long ones are in
 /// longPartsOf().
-// uses-cert: stamp GOLD 7E92-4215-4757-BDD0
+// uses-cert: stamp GOLD 4873-0671-8D01-19CF
 net_shell::ApiEndpoints routesOf(ApiSide& api)
 {
     boot::IEndpoint& none = api.notComposed.plain;
@@ -98,7 +102,7 @@ net_shell::ApiEndpoints routesOf(ApiSide& api)
         .audio = audioRoutesOf(api),
         .stations = {api.play.stations.list, api.play.stations.remove,
                      api.play.stations.reorder, api.play.stations.reset,
-                     none},
+                     api.play.stations.recall.tune},
         .diag = api.board.diag.endpoint,
         .analog = {api.analog.on, api.analog.off, api.analog.autoOn,
                    api.analog.autoOff},
@@ -106,19 +110,21 @@ net_shell::ApiEndpoints routesOf(ApiSide& api)
         .timer = {none, none, none, none}};
 }
 
-/// The long routes: the Wi-Fi scan, the seek and the station search are
-/// composed, the others are refused as not composed in this image.
-// uses-cert: stamp GOLD 00AC-316C-F737-1C8B
+/// The long routes: the Wi-Fi scan, the seek, the station search and the
+/// Bluetooth ones are composed, the others are refused as not composed.
+// uses-cert: stamp GOLD 878F-D667-1BD5-9823
 net_shell::LongApiParts longPartsOf(ApiSide& api)
 {
     api::ILongEndpoint& none = api.notComposed.longRoute;
+    BtLongRoutes& bt = api.play.bluetooth.slow;
     return net_shell::LongApiParts{
         .worker = api.longWork.worker,
         .deferring = api.longWork.deferring,
         .wifiScan = api.board.system.wifi.scan,
-        .radio = {api.play.radio.seek, api.play.radio.stationScan, none,
-                  none, none},
-        .bluetooth = {none, none, none, none, none}};
+        .radio = {api.play.radio.seek, api.play.radio.stationScan,
+                  api.play.radio.bandScan, none, none},
+        .bluetooth = {bt.enable, bt.disable, bt.scan, bt.connect,
+                      bt.reconnect}};
 }
 
 }  // namespace
@@ -154,26 +160,30 @@ DiagRoute::DiagRoute(const ServicesParts& parts,
 {
 }
 
-/// The diagnostics and the system routes share the command gate.
-// uses-cert: stamp GOLD 608A-2809-7809-E40B
+/// The diagnostics, system and battery routes share the command gate.
+// uses-cert: stamp GOLD 2CEF-819F-E2B9-C433
 BoardRoutes::BoardRoutes(const ServicesParts& parts,
                          const SystemSources& start,
-                         const api::ICommandGate& gate)
-    : diag(parts, gate), system(parts, start, gate)
+                         const api::ICommandGate& gate, PowerStores& power)
+    : diag(parts, gate), system(parts, start, gate),
+      battery(api::BatteryDeclarationPorts{power.dispatcher, power.fitment,
+                                           parts.platform.charge.charger,
+                                           gate},
+              power.status)
 {
 }
 
 /// The routes read the diagnostics and the analog side; the server takes
 /// every route, the long ones through the worker.
-// uses-cert: stamp GOLD 4EE6-A08F-0453-7587
+// uses-cert: stamp GOLD 20BF-B7FF-58ED-6BAC
 ApiSide::ApiSide(const ServicesParts& parts, PowerStores& power,
-                 const PlayPorts& ports, const SystemSources& start)
-    : board(parts, start, gate),
+                 const PlayPorts& ports, const ApiStart& start)
+    : board(parts, start.system, gate, power),
       analog(api::AnalogPowerPorts{power.dispatcher, power.side.control(),
                                    parts.link.clock, gate},
              api::AnalogAutoPorts{power.dispatcher, power.preference, gate}),
       play(ports, gate),
-      longWork(parts.link.tasks, parts.run),
+      longWork(start.longWork),
       server(parts.http, routesOf(*this), longPartsOf(*this))
 {
 }

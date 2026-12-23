@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D1BC-C2B8-D56E-538A
+// uses-cert: stamp-file GOLD 1B87-44CF-0A3B-3040
 /// @file
 /// Host tests of the one look at U3 of a boot and of the hand-over that
 /// follows it, over fakes of the SPI3 host, of the flash and of esp_flash.
@@ -72,21 +72,33 @@ public:
 };
 
 /// Pads that note whether the bus was up when they were released.
-// uses-cert: stamp GOLD D036-AB17-13FD-043E
+// uses-cert: stamp GOLD 8418-943D-FEFD-20E0
 class FakePads final : public storage::IU3Pads {
 public:
     // uses-cert: stamp GOLD 8160-951D-EEE5-66E7
     explicit FakePads(const U3Host& host) : host_{host} {}
 
-    // uses-cert: stamp GOLD CDB9-6597-472D-7CFA
+    [[nodiscard]] platform::PlatformResult<storage::DoSample>
+    // uses-cert: stamp GOLD 526F-6D53-6595-BE25
+    recover() override
+    {
+        steps.emplace_back("recover");
+        busUp.push_back(host_.wires.up);
+        return idle;
+    }
+
+    // uses-cert: stamp GOLD 994E-9ADB-6680-C8E5
     [[nodiscard]] platform::PlatformStatus release() override
     {
-        busUp.push_back(host_.wires.up);
+        steps.emplace_back("release");
         return result;
     }
 
     std::vector<bool> busUp;
     platform::PlatformStatus result{};
+    platform::PlatformResult<storage::DoSample> idle{
+        storage::DoSample{core::PinLevel::Low, core::PinLevel::High}};
+    Calls steps;
 
 private:
     const U3Host& host_;
@@ -172,6 +184,33 @@ TEST(U3BootLook, ReleasesThePadsBeforeTheBus)
     Rig rig;
     static_cast<void>(rig.boot.look());
     EXPECT_EQ(rig.pads.busUp, std::vector<bool>{false});
+}
+
+// uses-cert: stamp GOLD F04A-7BB2-DEF2-85AE
+TEST(U3BootLook, RecoversThePartBeforeItReleasesThePads)
+{
+    Rig rig;
+    static_cast<void>(rig.boot.look());
+    EXPECT_EQ(rig.pads.steps, (Calls{"recover", "release"}));
+}
+
+// uses-cert: stamp GOLD 5B73-C458-385B-3AC5
+TEST(U3BootLook, KeepsTheDoSampleOfTheRecovery)
+{
+    Rig rig;
+    const storage::U3Look& look = rig.boot.look();
+    ASSERT_TRUE(look.idle);
+    EXPECT_EQ(look.idle->pulledDown, core::PinLevel::Low);
+    EXPECT_EQ(look.idle->pulledUp, core::PinLevel::High);
+}
+
+// uses-cert: stamp GOLD 0FE5-27DF-14C7-46EE
+TEST(U3BootLook, ARecoveryThatFailsLeavesTheBusClosed)
+{
+    Rig rig;
+    rig.pads.idle = std::unexpected{PlatformError::Driver};
+    expectUnread(rig.boot.look(), PlatformError::NotPowered);
+    EXPECT_TRUE(rig.host.wires.calls.empty());
 }
 
 // uses-cert: stamp GOLD 43B1-E84E-B9B3-7374

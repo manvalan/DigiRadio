@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F67F-F760-1470-BD9E
+// uses-cert: stamp-file GOLD 145B-1251-7DB8-9C2C
 /// @file
 /// POST /api/bluetooth/enable, disable, scan, connect and reconnect.
 
@@ -163,7 +163,7 @@ TEST(BluetoothScan, TheDevicesAreListedWithTheirSignal)
               R"("name":"Bose","rssi_dbm":-61}]})");
 }
 
-// uses-cert: stamp GOLD 7905-FDC6-E3CD-C365
+// uses-cert: stamp GOLD E782-A24D-285A-D564
 TEST(BluetoothConnect, TheSpeakerIsAskedWithItsNameAndMemory)
 {
     Rig rig;
@@ -172,7 +172,7 @@ TEST(BluetoothConnect, TheSpeakerIsAskedWithItsNameAndMemory)
         rig.connect,
         R"({"mac":"000c8a78ab62","name":"Bose","save":true})");
 
-    EXPECT_EQ(response.body, R"({"status":"connected"})");
+    EXPECT_EQ(response.body, R"({"status":"ok"})");
     const auto& asked = rig.fakes.discovery.calls.connections.at(0);
     EXPECT_EQ(asked.mac, core::MacAddress(api_test::kSpeakerMac));
     EXPECT_EQ(asked.name.text(), "Bose");
@@ -206,12 +206,12 @@ TEST(BluetoothConnect, ABadBodyConnectsNothing)
     EXPECT_TRUE(rig.fakes.discovery.calls.connections.empty());
 }
 
-// uses-cert: stamp GOLD E1B1-83DE-B462-E22F
+// uses-cert: stamp GOLD 0576-40C6-A1AB-1862
 TEST(BluetoothReconnect, TheSavedSpeakerIsAskedWithinTheDeadline)
 {
     Rig rig;
 
-    EXPECT_EQ(post(rig.reconnect).body, R"({"status":"connected"})");
+    EXPECT_EQ(post(rig.reconnect).body, R"({"status":"ok"})");
 
     EXPECT_EQ(rig.fakes.discovery.calls.reconnections, 1U);
     EXPECT_EQ(rig.fakes.discovery.calls.deadlines.at(0),

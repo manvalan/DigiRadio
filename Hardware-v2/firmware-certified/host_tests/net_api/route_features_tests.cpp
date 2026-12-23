@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5C53-6A04-C72E-8390
+// uses-cert: stamp-file GOLD 8642-EFD0-76DE-AAB6
 /// @file
 /// The features of the route tables.
 #include <gtest/gtest.h>
@@ -6,6 +6,7 @@
 #include <algorithm>
 #include <array>
 #include <string_view>
+#include <utility>
 #include <vector>
 
 #include "api/route_features.hpp"
@@ -24,6 +25,33 @@ Names featuresOf(std::span<const RouteGroup> groups)
     return api::ComposedFeatures{groups}.names();
 }
 
+/// The routes of the contract of the speaker screen.
+constexpr auto kContract =
+    std::to_array<std::pair<boot::HttpMethod, std::string_view>>(
+        {{boot::HttpMethod::Get, "/api/bluetooth/status"},
+         {boot::HttpMethod::Get, "/api/bluetooth/speaker"},
+         {boot::HttpMethod::Post, "/api/bluetooth/scan"},
+         {boot::HttpMethod::Post, "/api/bluetooth/connect"},
+         {boot::HttpMethod::Post, "/api/bluetooth/reconnect"},
+         {boot::HttpMethod::Post, "/api/bluetooth/disconnect"},
+         {boot::HttpMethod::Delete, "/api/bluetooth/speaker"}});
+
+/// The feature of every group that has this route.
+// uses-cert: stamp GOLD C89B-9F52-297E-54BD
+std::vector<Feature> featuresServing(boot::HttpMethod method,
+                                     std::string_view path)
+{
+    std::vector<Feature> features;
+    for (const RouteGroup& group : api::kRouteGroups) {
+        for (const api::ApiRoute& route : group.routes) {
+            if (route.method == method && path == route.path) {
+                features.push_back(group.feature);
+            }
+        }
+    }
+    return features;
+}
+
 }  // namespace
 
 // uses-cert: stamp GOLD BD5E-9EF2-EFAD-0930
@@ -33,30 +61,35 @@ TEST(RouteFeatures, EveryRowOfTheTableBelongsToOneGroup)
                                       api::kApiRouteTable));
 }
 
-// uses-cert: stamp GOLD 757D-CD8C-07FF-FBF0
-TEST(RouteFeatures, AMissingGroupOrAnotherOrderIsFound)
+// uses-cert: stamp GOLD FA0C-C6DB-6E15-CDA3
+TEST(RouteFeatures, AMissingARepeatedOrAForeignRowIsFound)
 {
     constexpr std::span<const RouteGroup> all{api::kRouteGroups};
-    constexpr std::array<RouteGroup, 2> swapped{
-        {{Feature::Audio, api::kAudioRoutes},
-         {Feature::Tuner, api::kTunerRoutes}}};
+    constexpr auto twice = std::to_array<RouteGroup>(
+        {{Feature::Tuner, api::kTunerRoutes},
+         {Feature::Audio, api::kTunerRoutes}});
+    constexpr auto foreign = std::to_array<RouteGroup>(
+        {{Feature::Audio, api::kAudioRoutes}});
     constexpr auto table =
         api::joinRows(api::kTunerRoutes, api::kAudioRoutes);
+    constexpr auto pair = api::joinRows(api::kAudioRoutes);
 
     EXPECT_FALSE(api::groupsCoverTable(all.first(all.size() - 1),
                                        api::kApiRouteTable));
     EXPECT_FALSE(api::groupsCoverTable(all.subspan(1),
                                        api::kApiRouteTable));
-    EXPECT_FALSE(api::groupsCoverTable(swapped, table));
+    EXPECT_FALSE(api::groupsCoverTable(twice, table));
+    EXPECT_TRUE(api::groupsCoverTable(foreign, pair));
+    EXPECT_FALSE(api::groupsCoverTable(foreign, api::kClockRoutes));
 }
 
-// uses-cert: stamp GOLD D01F-BF2E-4366-D2E6
+// uses-cert: stamp GOLD D27B-416A-E277-E63D
 TEST(RouteFeatures, AreListedOnceEachInTheOrderOfTheContract)
 {
     const Names expected{"tuner",  "stations",  "audio",       "diag",
                          "analog", "wifi",      "system",      "timer",
                          "clock",  "radio_tools", "dsp",       "bluetooth",
-                         "page",   "update"};
+                         "speaker", "page", "update", "battery"};
 
     EXPECT_EQ(featuresOf(api::kRouteGroups), expected);
 }
@@ -127,4 +160,24 @@ TEST(ComposedFeatures, AGroupWithoutRowsAddsNothing)
         std::to_array<RouteGroup>({{Feature::Bluetooth, {}}});
 
     EXPECT_EQ(api::ComposedFeatures{empty}.names(), Names{});
+}
+
+// uses-cert: stamp GOLD E138-4E92-2D92-F85F
+TEST(RouteFeatures, TheRoutesOfTheSpeakerContractBelongToSpeakerAlone)
+{
+    EXPECT_EQ(api::kSpeakerRoutes.size(), kContract.size());
+    for (const auto& [method, path] : kContract) {
+        EXPECT_EQ(featuresServing(method, path),
+                  (std::vector{Feature::Speaker}))
+            << path;
+    }
+}
+
+// uses-cert: stamp GOLD 2E2A-B6DB-738E-0E44
+TEST(RouteFeatures, TheSpeakerRoutesAreListedAsSpeaker)
+{
+    constexpr auto served = std::to_array<RouteGroup>(
+        {{Feature::Speaker, api::kSpeakerRoutes}});
+
+    EXPECT_EQ(featuresOf(served), (Names{"speaker"}));
 }

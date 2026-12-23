@@ -1,0 +1,36 @@
+// uses-cert: stamp-file GOLD F576-F434-728D-0D41
+/// @file
+/// The "power" member of the health card.
+#pragma once
+
+#include <optional>
+
+#include "boot/health_section.hpp"
+#include "power/power_status_cell.hpp"
+
+namespace power {
+
+/// Writes the last report of the cell: battery_fitted, charge,
+/// hold_reason, faults (the present byte of REG0C), source ("usb" when
+/// VBUS_GD reads attached, else "none"), soc (the high byte of SOC),
+/// cell_mv and gauge. What was not read is null, and so is the whole member
+/// before the first round. It owns the cell the power monitor publishes
+/// into, which the battery reading of the API shares.
+// uses-cert: stamp GOLD D6B5-EAD7-D043-3558
+class PowerHealth final : public boot::IHealthSection {
+public:
+    /// The name of the member.
+    [[nodiscard]] boot::SectionName name() const override;
+
+    /// The object of the last report.
+    [[nodiscard]] std::optional<boot::SectionValue> renderValue()
+        const override;
+
+    /// Where the monitor publishes and the other tasks read.
+    [[nodiscard]] PowerStatusCell& cell() noexcept;
+
+private:
+    PowerStatusCell cell_;
+};
+
+}  // namespace power

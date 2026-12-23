@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 220B-41BD-E3EA-AB8D
+// uses-cert: stamp-file GOLD 4937-374A-1456-7573
 /// @file
 /// Numbers of the DAB side of the Si4684 (AN649) and the Band III plan.
 /// Nothing else in the DAB code holds a number.
@@ -94,6 +94,9 @@ constexpr std::uint8_t kDigradFicErrorBit = 0x08;
 /// GET_DIGITAL_SERVICE_LIST reply, as indices into the payload (RESP4 on):
 /// SIZE (counting itself), version, number of services, padding.
 constexpr std::size_t kListSizeAt = 0;
+/// Bytes of SIZE itself, which SIZE does not count (AN649 table 14: "not
+/// including List Size"): the list is SIZE plus these bytes.
+constexpr std::size_t kListSizeFieldBytes = 2;
 constexpr std::size_t kListCountAt = 4;
 constexpr std::size_t kListHeaderBytes = 8;
 

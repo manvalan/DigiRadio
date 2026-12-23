@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7846-82EB-019E-0F1B
+// uses-cert: stamp-file GOLD 7EC0-237B-8BE8-58EA
 /// @file
 /// Safe charge configuration of the BQ25896.
 #include "power/bq25896.hpp"
@@ -23,15 +23,67 @@ constexpr FieldWrite kSafeSysMinField = FieldWrite::within(
     kRegPowerOnConfig, kSysMinMask,
     ChargerByte{kSafeSysMinCode << kSysMinShift});
 
+/// What the identity says about the start that has just ended.
+// uses-cert: stamp GOLD C43F-E4E0-55E9-8075
+BootIdentity bootIdentityOf(ChargerIdentity identity) noexcept
+{
+    return identity == ChargerIdentity::Confirmed
+        ? BootIdentity::Identified
+        : BootIdentity::NotIdentified;
+}
+
+/// Reads REG0C twice: the latched faults, then the present ones.
+// uses-cert: stamp GOLD F343-8790-84A8-355C
+platform::PlatformResult<FaultReading> readFaults(Bq25896Io& io)
+{
+    const auto latched = io.read(kRegFault);
+    if (!latched.has_value()) {
+        return std::unexpected(latched.error());
+    }
+    const auto current = io.read(kRegFault);
+    if (!current.has_value()) {
+        return std::unexpected(current.error());
+    }
+    return FaultReading{FaultSet{*latched}, FaultSet{*current}};
+}
+
+/// Reads REG0C once and describes it.
+// uses-cert: stamp GOLD CA7E-706B-F7B9-B457
+platform::PlatformResult<StartupReport> readStartupReport(
+    Bq25896Io& io)
+{
+    const auto faults = io.read(kRegFault);
+    if (!faults.has_value()) {
+        return std::unexpected(faults.error());
+    }
+    const FaultSet latched{*faults};
+    const WatchdogHistory watchdog = latched.watchdog() == FaultState::Raised
+        ? WatchdogHistory::Expired
+        : WatchdogHistory::NotExpired;
+    return StartupReport{watchdog, latched};
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD 744D-9E53-FD58-0217
+// uses-cert: stamp GOLD B0D1-4770-550A-554B
 platform::PlatformResult<StartupReport> Bq25896::configureSafeCharge(
+    const ChargeLimit& limit)
+{
+    const auto report = applySafeCharge(limit);
+    BootIdentity pending = BootIdentity::Pending;
+    // Only the first start is kept: the exchange fails on the later ones.
+    bootIdentity_.compare_exchange_strong(pending,
+                                          bootIdentityOf(io_.identity()));
+    return report;
+}
+
+// uses-cert: stamp GOLD 7E5B-D025-BFBF-648E
+platform::PlatformResult<StartupReport> Bq25896::applySafeCharge(
     const ChargeLimit& limit)
 {
     platform::PlatformStatus applied = applySafeSettings(limit);
     if (applied.has_value()) {
-        const auto report = readStartupReport();
+        const auto report = readStartupReport(io_);
         if (report.has_value()) {
             return report;
         }
@@ -43,9 +95,13 @@ platform::PlatformResult<StartupReport> Bq25896::configureSafeCharge(
     return std::unexpected(applied.error());
 }
 
-// uses-cert: stamp GOLD B81B-47AF-240E-C432
+// uses-cert: stamp GOLD D228-DBFA-F36E-3EA2
 platform::PlatformResult<ChargerStatus> Bq25896::status()
 {
+    const platform::PlatformStatus known = io_.confirmIdentity();
+    if (!known.has_value()) {
+        return std::unexpected(known.error());
+    }
     const auto state = io_.read(kRegStatus);
     if (!state.has_value()) {
         return std::unexpected(state.error());
@@ -53,14 +109,14 @@ platform::PlatformResult<ChargerStatus> Bq25896::status()
     if ((state->value() & kStatusFixedOneBit.value()) == 0) {
         return std::unexpected(platform::PlatformError::Driver);
     }
-    const auto faults = readFaults();
+    const auto faults = readFaults(io_);
     if (!faults.has_value()) {
         return std::unexpected(faults.error());
     }
     return decodeStatus(*state, *faults);
 }
 
-// uses-cert: stamp GOLD 3F32-07E1-D340-100A
+// uses-cert: stamp GOLD 2C61-D483-2FD1-50FA
 platform::PlatformStatus Bq25896::setCharge(ChargeEnable enable)
 {
     const platform::PlatformStatus safe = enable == ChargeEnable::Enabled
@@ -77,21 +133,7 @@ platform::PlatformStatus Bq25896::setCharge(ChargeEnable enable)
     return safe.has_value() ? kept : safe;
 }
 
-// uses-cert: stamp GOLD ED59-5859-5987-A0C3
-platform::PlatformResult<FaultReading> Bq25896::readFaults()
-{
-    const auto latched = io_.read(kRegFault);
-    if (!latched.has_value()) {
-        return std::unexpected(latched.error());
-    }
-    const auto current = io_.read(kRegFault);
-    if (!current.has_value()) {
-        return std::unexpected(current.error());
-    }
-    return FaultReading{FaultSet{*latched}, FaultSet{*current}};
-}
-
-// uses-cert: stamp GOLD 1E7E-6267-13E4-6F15
+// uses-cert: stamp GOLD B390-060A-1DC5-050E
 platform::PlatformStatus Bq25896::applySafeSettings(const ChargeLimit& limit)
 {
     const FieldWrite current = FieldWrite::within(
@@ -115,7 +157,7 @@ platform::PlatformStatus Bq25896::applySafeSettings(const ChargeLimit& limit)
     return status;
 }
 
-// uses-cert: stamp GOLD 6094-209C-50FF-CC9A
+// uses-cert: stamp GOLD D0B8-2D60-2A07-DC6B
 platform::PlatformStatus Bq25896::verifyChargeLimits()
 {
     const auto current = io_.read(kRegChargeCurrent);
@@ -126,20 +168,6 @@ platform::PlatformStatus Bq25896::verifyChargeLimits()
         return std::unexpected(platform::PlatformError::Driver);
     }
     return io_.verify(kWatchdogOff);
-}
-
-// uses-cert: stamp GOLD 1E8D-D80F-5EFE-E934
-platform::PlatformResult<StartupReport> Bq25896::readStartupReport()
-{
-    const auto faults = io_.read(kRegFault);
-    if (!faults.has_value()) {
-        return std::unexpected(faults.error());
-    }
-    const FaultSet latched{*faults};
-    const WatchdogHistory watchdog = latched.watchdog() == FaultState::Raised
-        ? WatchdogHistory::Expired
-        : WatchdogHistory::NotExpired;
-    return StartupReport{watchdog, latched};
 }
 
 }  // namespace power
