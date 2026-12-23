@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F6BC-C56E-ACCA-759F
+// uses-cert: stamp-file GOLD 847C-5830-57B9-EDAB
 /// @file
 /// Tests of the restore at every switch-on of the analog supply.
 
@@ -134,6 +134,52 @@ TEST(PlaybackResume, NoSourceUntilTheVolumeIsAppliedAndRetriesWait)
     EXPECT_EQ(rig.board.script().log,
               (Log{once.front(), once.front()}));
     EXPECT_EQ(rig.resume.stage(), svc::ResumeStage::Source);
+}
+
+// uses-cert: stamp GOLD DDDB-658B-9814-C21B
+TEST(PlaybackResume, ADspNotReadyStillTunesTheStationOnce)
+{
+    Rig rig;
+    choose(rig, svc_test::kQuietVolumeDb);
+    rig.board.script().volumeFailure = svc::VolumeError::NotReady;
+    expectFailure(rig, svc_test::kBoot, svc::ResumeError::Volume);
+    const Log ahead{volumeCall(svc_test::kQuietVolumeDb), tuneCall()};
+    EXPECT_EQ(rig.board.script().log, ahead);
+    expectFailure(rig, kRetry, svc::ResumeError::Volume);
+    EXPECT_EQ(rig.board.script().log,
+              (Log{ahead[0], ahead[1], ahead[0]}));
+    EXPECT_EQ(rig.resume.stage(), svc::ResumeStage::Source);
+}
+
+// uses-cert: stamp GOLD A49E-FDDE-9476-69F1
+TEST(PlaybackResume, ARefusedTuneAheadNeverGivesTheSourceUp)
+{
+    Rig rig;
+    choose(rig, svc_test::kQuietVolumeDb);
+    rig.board.script().volumeFailure = svc::VolumeError::NotReady;
+    rig.board.script().tuneFailure = svc::TuneError::Rejected;
+    auto atMs = svc_test::kBoot;
+    for (int round = 0; round <= svc::kResumeTuneAttempts; ++round) {
+        expectFailure(rig, atMs, svc::ResumeError::Volume);
+        atMs = atMs + svc::kResumeRetry;
+    }
+    EXPECT_EQ(rig.resume.stage(), svc::ResumeStage::Source);
+}
+
+// uses-cert: stamp GOLD 29EF-BB66-E054-C8DB
+TEST(PlaybackResume, ANewSwitchOnTunesAheadAgain)
+{
+    Rig rig;
+    choose(rig, svc_test::kQuietVolumeDb);
+    rig.board.script().volumeFailure = svc::VolumeError::NotReady;
+    expectFailure(rig, svc_test::kBoot, svc::ResumeError::Volume);
+    rig.board.script().analogOn = false;
+    EXPECT_TRUE(rig.resume.step(kRetry));
+    rig.board.script().analogOn = true;
+    rig.board.script().epoch = rig.board.script().epoch.next();
+    expectFailure(rig, kRetry + svc::kResumeRetry, svc::ResumeError::Volume);
+    const auto& log = rig.board.script().log;
+    EXPECT_EQ(std::ranges::count(log, tuneCall()), 2);
 }
 
 // uses-cert: stamp GOLD 2BEE-C649-66D0-C8CE
