@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B7F9-7B60-E033-03A9
+// uses-cert: stamp-file GOLD 1B6C-4439-FA51-2B94
 /// @file
 /// Keeps the wanted level of the stereo and bass effects and writes it on
 /// the running program.
@@ -12,9 +12,11 @@
 
 #include "dsp/adau_bus.hpp"
 #include "dsp/audio_controls.hpp"
+#include "dsp/boot_instant.hpp"
 #include "dsp/dsp_delay.hpp"
 #include "dsp/dsp_error.hpp"
 #include "dsp/enhance_level.hpp"
+#include "dsp/enhancement_retry.hpp"
 #include "dsp/safeload_writer.hpp"
 #include "dsp/silent_section.hpp"
 
@@ -28,7 +30,7 @@ inline constexpr std::array kEnhanceTargets{
     EnhanceTarget::Spread, EnhanceTarget::BassBoost};
 
 /// What is wanted of one effect.
-// uses-cert: stamp GOLD 8047-159E-D11D-91C2
+// uses-cert: stamp GOLD 508D-2B25-43A2-81AD
 struct EnhancementWish {
     /// Nothing while no level was ever chosen.
     std::optional<EnhanceLevel> wanted;
@@ -36,12 +38,16 @@ struct EnhancementWish {
     bool written = false;
     /// Why the last write of it was not done; nothing otherwise.
     std::optional<DspError> failure{};
+    /// The retries left after that failure.
+    RetrySchedule retries{};
 };
 
 /// Owner of the wanted levels. It belongs to the task that owns the bus. An
 /// effect whose cells may not hold the wanted level is stale, and written
-/// again by reapply(). An effect never chosen is never written.
-// uses-cert: stamp GOLD C327-F104-B767-AC40
+/// again by retry() or reapply(). After a failed write retry() tries only as
+/// often as RetrySchedule allows; a download or a command starts over. An
+/// effect never chosen is never written.
+// uses-cert: stamp GOLD 383D-048C-963F-6D77
 class EnhancementApplier {
 public:
     /// All three must outlive this object.
@@ -68,7 +74,11 @@ public:
     /// rest stale. With nothing stale it touches nothing.
     std::expected<void, DspError> reapply();
 
-    /// Whether reapply() has something to write.
+    /// One look of the task: writes each stale effect never tried, and each
+    /// failed one whose retry is due. A failure is kept in staleCause().
+    void retry(BootInstant now);
+
+    /// Whether retry() still has something to write, now or later.
     [[nodiscard]] bool pending() const noexcept;
 
     /// Why an effect may not be on the chip: the failure of the last write

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6555-2EAE-89EB-60F5
+// uses-cert: stamp-file GOLD 14DF-33BE-D974-7322
 /// @file
 /// Host tests of the wanted and written levels of the stereo and bass
 /// effects.
@@ -6,11 +6,13 @@
 #include <gtest/gtest.h>
 
 #include <algorithm>
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
 
 #include "dsp/cell_read.hpp"
 #include "dsp/core_probe.hpp"
+#include "dsp/dsp_service_constants.hpp"
 #include "dsp/enhancement_applier.hpp"
 #include "safeload_log.hpp"
 #include "service_bench.hpp"
@@ -28,7 +30,7 @@ dsp::EnhanceLevel level(int percent)
 }
 
 /// The applier over a chip whose core runs.
-// uses-cert: stamp GOLD 8361-CE5D-67A8-16A2
+// uses-cert: stamp GOLD F281-6649-D496-E615
 struct ApplierBench {
     /// A chip that answers as a running one.
     // uses-cert: stamp GOLD CF53-D13C-0963-7C6A
@@ -51,6 +53,50 @@ struct ApplierBench {
     std::int32_t held(std::uint16_t cell)
     {
         return dsp::readCellWord(board.bus, cell).value();
+    }
+
+    /// One look of the task at this time, with a write that would fail;
+    /// true when a write was tried.
+    // uses-cert: stamp GOLD C138-1C4F-5B85-33B6
+    bool triesAt(std::chrono::milliseconds now)
+    {
+        const auto before = transfers();
+        board.bus.failOnCall(before + 1);
+        applier.retry(dsp::BootInstant{now});
+        return transfers() > before;
+    }
+
+    /// Lets the wait of one retry pass, checking that nothing is tried
+    /// before its end.
+    // uses-cert: stamp GOLD 60F8-EF85-65EE-D75D
+    void expectRetryAfter(
+        std::chrono::milliseconds& now, std::chrono::milliseconds wait)
+    {
+        EXPECT_FALSE(triesAt(now));
+        now += wait;
+        EXPECT_FALSE(triesAt(now - std::chrono::milliseconds{1}));
+        EXPECT_TRUE(triesAt(now));
+    }
+
+    /// Every retry there is, each after its wait.
+    // uses-cert: stamp GOLD BF03-28A2-4B89-ED9E
+    void expectAllRetries(std::chrono::milliseconds& now)
+    {
+        for (const auto wait : dsp::kEnhanceRetryWaits) {
+            expectRetryAfter(now, wait);
+        }
+        now += dsp::kSnapshotStale;
+        EXPECT_FALSE(triesAt(now));
+        EXPECT_FALSE(triesAt(now + dsp::kSnapshotStale));
+    }
+
+    /// A spread whose write fails.
+    // uses-cert: stamp GOLD 31EC-924C-DD4D-3E1F
+    void failSpread()
+    {
+        board.bus.failOnCall(transfers() + 1);
+        EXPECT_FALSE(applier.change(
+            EnhanceTarget::Spread, level(dsp::test::kLevelHalf)));
     }
 
     /// The fake hardware.
@@ -191,4 +237,69 @@ TEST(EnhancementApplier, TheLevelBeforeAFailureIsWrittenAgain)
     const auto before = bench.transfers();
     ASSERT_TRUE(bench.applier.change(EnhanceTarget::Spread, level(0)));
     EXPECT_GT(bench.transfers(), before);
+}
+
+/// A failed write is tried again three times, each after a longer wait, and
+/// then no more; it stays marked.
+// uses-cert: stamp GOLD 9DFA-8A03-FA96-3D94
+TEST(EnhancementApplier, RetriesThreeTimesWithGrowingWaits)
+{
+    ApplierBench bench;
+    bench.failSpread();
+    std::chrono::milliseconds now{};
+    bench.expectAllRetries(now);
+    EXPECT_FALSE(bench.applier.pending());
+    EXPECT_EQ(bench.applier.staleCause(), dsp::DspError::Spi);
+    EXPECT_TRUE(std::ranges::is_sorted(dsp::kEnhanceRetryWaits));
+}
+
+/// A retry that is done ends it and clears the mark.
+// uses-cert: stamp GOLD CCD8-4F15-8FC0-B0DE
+TEST(EnhancementApplier, ARetryThatIsDoneClearsTheMark)
+{
+    ApplierBench bench;
+    bench.failSpread();
+    bench.applier.retry(dsp::BootInstant{});
+    bench.applier.retry(
+        dsp::BootInstant{dsp::kEnhanceRetryWaits.front()});
+    EXPECT_EQ(bench.held(dsp::test::kSpreadCell),
+              dsp::test::kSpreadHalfWord);
+    EXPECT_FALSE(bench.applier.pending());
+    EXPECT_FALSE(bench.applier.staleCause());
+}
+
+/// A level never tried is written at the first look.
+// uses-cert: stamp GOLD B584-BB78-9597-8421
+TEST(EnhancementApplier, AStaleEffectNeverTriedIsWrittenAtOnce)
+{
+    ApplierBench bench;
+    bench.applier.seed(EnhanceTarget::Spread, level(dsp::test::kLevelHalf));
+    bench.applier.retry(dsp::BootInstant{});
+    EXPECT_EQ(bench.held(dsp::test::kSpreadCell),
+              dsp::test::kSpreadHalfWord);
+}
+
+/// After a download the retries start over.
+// uses-cert: stamp GOLD D7C9-250E-C052-3D4F
+TEST(EnhancementApplier, ADownloadGivesTheRetriesBack)
+{
+    ApplierBench bench;
+    bench.failSpread();
+    std::chrono::milliseconds now{};
+    bench.expectAllRetries(now);
+    bench.applier.invalidate();
+    EXPECT_TRUE(bench.triesAt(now));
+    bench.expectAllRetries(now);
+}
+
+/// A new command for the effect does too, even at the same level.
+// uses-cert: stamp GOLD 08A7-9B22-40B6-467C
+TEST(EnhancementApplier, ANewCommandGivesTheRetriesBack)
+{
+    ApplierBench bench;
+    bench.failSpread();
+    std::chrono::milliseconds now{};
+    bench.expectAllRetries(now);
+    bench.failSpread();
+    bench.expectAllRetries(now);
 }

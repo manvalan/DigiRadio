@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 890A-0E27-E940-0E16
+// uses-cert: stamp-file GOLD 5D6A-23C4-2B5C-43AF
 /// @file
 /// One period of the DSP task.
 
@@ -154,14 +154,15 @@ void DspTaskTick::readChip()
         });
 }
 
-/// Writes again what is marked. A failure leaves it marked: the next tick
-/// tries again.
-// uses-cert: stamp GOLD 80C7-F6C9-9330-7DF4
+/// Writes again what is marked. A failure leaves it marked: the equalizer is
+/// tried again at the next tick, the stereo and bass levels after growing
+/// waits, a few times only.
+// uses-cert: stamp GOLD F72F-AD78-587C-14AB
 void DspTaskTick::restoreSound()
 {
     static_cast<void>(ports_.sounds.features.reapply());
     if (ports_.sounds.enhancements.pending()) {
-        static_cast<void>(ports_.sounds.enhancements.reapply());
+        ports_.sounds.enhancements.retry(ports_.clock.now());
         // The status shows the levels the chip holds now.
         readChip();
     }

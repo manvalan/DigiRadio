@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2319-F912-7895-F8E6
+// uses-cert: stamp-file GOLD C846-CA99-76D9-D87A
 /// @file
 /// Host tests of the bass enhancer, bass boost and spread commands.
 
@@ -9,6 +9,7 @@
 
 #include "compressor_probe.hpp"
 #include "dsp/cell_read.hpp"
+#include "dsp/dsp_service_constants.hpp"
 #include "dsp/dsp_task_tick.hpp"
 #include "dsp_test_constants.hpp"
 #include "safeload_log.hpp"
@@ -127,7 +128,7 @@ TEST(EnhancementCommand, BassBoostFailureKeepsTheUsersMute)
 }
 
 /// The status says why a level may not be on the chip, until it is.
-// uses-cert: stamp GOLD 9C1A-3BC6-4955-E8CA
+// uses-cert: stamp GOLD BA1E-ED39-B57B-B9D8
 TEST(EnhancementCommand, SnapshotKeepsTheFailureUntilTheWriteIsDone)
 {
     TaskBench bench;
@@ -138,6 +139,8 @@ TEST(EnhancementCommand, SnapshotKeepsTheFailureUntilTheWriteIsDone)
     ASSERT_FALSE(bench.served(dsp::SetBassBoost{level(0)}));
     EXPECT_EQ(bench.snapshot.latest().enhancements.value().staleCause,
               dsp::DspError::Spi);
+    bench.task.tick();
+    bench.board.clock.advance(dsp::kEnhanceRetryWaits.front());
     bench.task.tick();
     EXPECT_FALSE(bench.snapshot.latest().enhancements.value().staleCause);
 }

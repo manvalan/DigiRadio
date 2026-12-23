@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 3131
+      "gold": 3132
     },
     "class": {
-      "gold": 3510
+      "gold": 3511
     },
     "function": {
-      "gold": 13005
+      "gold": 13020
     }
   },
   "failures": {},
@@ -90784,12 +90784,12 @@
       "language": "cpp",
       "lines": [
         2,
-        50
+        56
       ],
-      "sha256": "c74031af1ae97967be4043eaf4b2ecdb26c63d8853f2b8249f42a136adc1a847",
+      "sha256": "371e7494de0cf334b91eeed3ba49c9d95a9350402fde7d7b86924d6a3f1f405e",
       "metrics": {
-        "length_lines": 49,
-        "max_line_width": 75,
+        "length_lines": 55,
+        "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -90799,7 +90799,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "E47A-452E-D4F8-9930",
+      "stamp": "E55A-F0C2-4F93-68AB",
       "children": []
     },
     {
@@ -90913,7 +90913,7 @@
             68,
             98
           ],
-          "sha256": "e46fa533ef874476f950b3bf73af1dcdf3e19488c78b6a3cbf07141fc4fc1fef",
+          "sha256": "6c3c16e87fe9cd0564d4d7645a22a27de89a52d9ebaace21d34ef1f1d78b5cb6",
           "metrics": {
             "field_count": 3,
             "method_count": 8,
@@ -90927,7 +90927,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "4521-E468-BA15-5A92",
+          "stamp": "5098-5C1A-2207-7CEE",
           "children": [
             {
               "kind": "function",
@@ -91371,12 +91371,12 @@
       "language": "cpp",
       "lines": [
         2,
-        97
+        107
       ],
-      "sha256": "d9d093454c3a78f67a72ae90bb6caf1ea5ee13f8aff32c06c2b1cc6fbb3555ad",
+      "sha256": "b2ba56a0347dd426873d1c6854626c39b5f7d75110a35283cda896989f38c956",
       "metrics": {
-        "length_lines": 92,
-        "max_line_width": 76,
+        "length_lines": 102,
+        "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -91386,7 +91386,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "B7F9-7B60-E033-03A9",
+      "stamp": "1B6C-4439-FA51-2B94",
       "children": [
         {
           "kind": "class",
@@ -91394,14 +91394,14 @@
           "path": "components/dsp_core/include/dsp/enhancement_applier.hpp",
           "language": "cpp",
           "lines": [
-            32,
-            39
+            34,
+            43
           ],
-          "sha256": "d673855f182a8d1ecefffa3c73815731ca3d74294dc945e6a4e6b0e0874656c0",
+          "sha256": "a38d7fa36fea24548199e071769f3707761934789ad59896890129daec39dbee",
           "metrics": {
-            "field_count": 3,
+            "field_count": 4,
             "method_count": 0,
-            "length_lines": 8,
+            "length_lines": 10,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
@@ -91411,7 +91411,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "8047-159E-D11D-91C2",
+          "stamp": "508D-2B25-43A2-81AD",
           "children": []
         },
         {
@@ -91420,24 +91420,24 @@
           "path": "components/dsp_core/include/dsp/enhancement_applier.hpp",
           "language": "cpp",
           "lines": [
-            45,
-            95
+            51,
+            105
           ],
-          "sha256": "5cec7c6929184903234b233cf6d424b1d0878b1ddf0fae9a111a54b89d1a19ea",
+          "sha256": "1af79775cb92c1d0a046a2df14479592cb5d1f99e880aa7ba47dd5b129805f25",
           "metrics": {
             "field_count": 3,
-            "method_count": 11,
-            "length_lines": 49,
+            "method_count": 12,
+            "length_lines": 53,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
-            "weighted_complexity": 21
+            "weighted_complexity": 26
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "C327-F104-B767-AC40",
+          "stamp": "383D-048C-963F-6D77",
           "children": [
             {
               "kind": "function",
@@ -91445,8 +91445,8 @@
               "path": "components/dsp_core/include/dsp/enhancement_applier.hpp",
               "language": "cpp",
               "lines": [
-                49,
-                51
+                55,
+                57
               ],
               "sha256": "e3420ec2f38734d52ff12a1c8a9b2321adbd09b10ccc98fe09564fbeb2871e12",
               "metrics": {
@@ -91480,8 +91480,8 @@
               "path": "components/dsp_core/include/dsp/enhancement_applier.hpp",
               "language": "cpp",
               "lines": [
-                80,
-                84
+                90,
+                94
               ],
               "sha256": "7ee9ffa92dda8e25c678aa7588b35c6924ccc570248ec4854f330fc4a71db877",
               "metrics": {
@@ -91507,6 +91507,199 @@
               "level": "gold",
               "certified": true,
               "stamp": "760D-73BB-8378-4DB1",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/dsp_core/include/dsp/enhancement_retry.hpp",
+      "path": "components/dsp_core/include/dsp/enhancement_retry.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        51
+      ],
+      "sha256": "ea5a8c5ebf79919dd354bdac9c8bd162db6b5f0a303c3986a0668bf2d349e3b9",
+      "metrics": {
+        "length_lines": 51,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "F9DC-1573-5E91-FBD0",
+      "children": [
+        {
+          "kind": "class",
+          "name": "dsp::RetrySchedule",
+          "path": "components/dsp_core/include/dsp/enhancement_retry.hpp",
+          "language": "cpp",
+          "lines": [
+            16,
+            49
+          ],
+          "sha256": "3d33f5823c9c3acb048539c6b0847efe64a4ddea18d5dc3b18d47c0545b7ce73",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 4,
+            "length_lines": 34,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 6
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A0AB-2299-99D0-57C1",
+          "children": [
+            {
+              "kind": "function",
+              "name": "dsp::RetrySchedule::spent",
+              "path": "components/dsp_core/include/dsp/enhancement_retry.hpp",
+              "language": "cpp",
+              "lines": [
+                19,
+                22
+              ],
+              "sha256": "5b628676fe3adea735a536ab2fb8913246b7ecb2a3f0ded5b09e280bd1ad5dc9",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 50,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "E76C-B7CA-A191-D426",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "dsp::RetrySchedule::start",
+              "path": "components/dsp_core/include/dsp/enhancement_retry.hpp",
+              "language": "cpp",
+              "lines": [
+                26,
+                31
+              ],
+              "sha256": "cc2a8c30161479f83b9fa1370e2a24289f46cf6b1822315ecf5c326582302847",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 6,
+                "max_line_width": 56,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2EB3-CCE9-1DC2-797A",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "dsp::RetrySchedule::dueAt",
+              "path": "components/dsp_core/include/dsp/enhancement_retry.hpp",
+              "language": "cpp",
+              "lines": [
+                34,
+                37
+              ],
+              "sha256": "11567e990a4019b83aca4d5833b53a0010adf5547d3927fd74d4269d7bcd7996",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 60,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "AC80-A6DE-957E-2D17",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "dsp::RetrySchedule::take",
+              "path": "components/dsp_core/include/dsp/enhancement_retry.hpp",
+              "language": "cpp",
+              "lines": [
+                40,
+                44
+              ],
+              "sha256": "d88fdcc3b9901e4f63d02d7e17814ab7259f4b4d20ab3838dea621e198590d7b",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 24,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "9AA5-2F3D-5B7E-13CD",
               "children": []
             }
           ]
@@ -103405,11 +103598,11 @@
       "language": "cpp",
       "lines": [
         2,
-        206
+        207
       ],
-      "sha256": "4dd6dcd368baf93661e04169b142e108dc65e33fa8af46243196577a129d2e18",
+      "sha256": "564f021bade3c069fdb9733e65d20ead7c159806c8f773ae3d0d29c58f792660",
       "metrics": {
-        "length_lines": 188,
+        "length_lines": 189,
         "max_line_width": 79,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -103420,7 +103613,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "890A-0E27-E940-0E16",
+      "stamp": "5D6A-23C4-2B5C-43AF",
       "children": [
         {
           "kind": "class",
@@ -103771,17 +103964,17 @@
           "language": "cpp",
           "lines": [
             107,
-            204
+            205
           ],
-          "sha256": "c53643c97582636fe2f0bdf184f1d36c97c82740d1c5994b80139788a89887df",
+          "sha256": "2deeb399c3e236e5736dd6b7e427fd97cc35d6d0856c0421e4e3310ea37c3803",
           "metrics": {
-            "length_lines": 92
+            "length_lines": 93
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "F13B-FB41-0717-B5AB",
+          "stamp": "00A6-44CD-7D03-25A7",
           "children": [
             {
               "kind": "function",
@@ -103894,15 +104087,15 @@
               "path": "components/dsp_core/src/dsp_task_tick.cpp",
               "language": "cpp",
               "lines": [
-                160,
-                168
+                161,
+                169
               ],
-              "sha256": "9370bf657ed97aa65f089c11b1e051dc3d8c5e03aa28363d8001048eedd5b5a3",
+              "sha256": "582bd6f97ed80fd69b72bf837a9e27aa597bde2d9f61ddcaeabe85a6aab8a1b1",
               "metrics": {
                 "cyclomatic_complexity": 2,
                 "parameter_count": 0,
                 "length_lines": 9,
-                "max_line_width": 64,
+                "max_line_width": 61,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
@@ -103920,7 +104113,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "80C7-F6C9-9330-7DF4",
+              "stamp": "F72F-AD78-587C-14AB",
               "children": []
             },
             {
@@ -103929,8 +104122,8 @@
               "path": "components/dsp_core/src/dsp_task_tick.cpp",
               "language": "cpp",
               "lines": [
-                173,
-                184
+                174,
+                185
               ],
               "sha256": "38104e75be604e263dfce9011506f48443a1f2074c72ffdfa0663bcb24d35f03",
               "metrics": {
@@ -103964,8 +104157,8 @@
               "path": "components/dsp_core/src/dsp_task_tick.cpp",
               "language": "cpp",
               "lines": [
-                188,
-                194
+                189,
+                195
               ],
               "sha256": "456117089320f88e9d52806c1da24fa8ed424cf28cecd78cdc48ad8afcceac66",
               "metrics": {
@@ -103999,8 +104192,8 @@
               "path": "components/dsp_core/src/dsp_task_tick.cpp",
               "language": "cpp",
               "lines": [
-                197,
-                204
+                198,
+                205
               ],
               "sha256": "d43f07fb814c0574974dd0b3126bff054afcbd4d8ca21baf4744f676f5f5f13b",
               "metrics": {
@@ -104446,11 +104639,11 @@
       "language": "cpp",
       "lines": [
         2,
-        118
+        144
       ],
-      "sha256": "5619f962fbf7aed5d1a2cdc9d6aaa3aa0cf3e3b8d8b86ad937c5aef50f3c01d7",
+      "sha256": "efef12ccb2dec8b77f2d56fe4d0751557444ec05030c01c6cbb07d2785f67d62",
       "metrics": {
-        "length_lines": 107,
+        "length_lines": 133,
         "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -104461,7 +104654,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "7282-5418-3253-BEA7",
+      "stamp": "FEC7-23DC-48D1-E2A3",
       "children": [
         {
           "kind": "function",
@@ -104499,23 +104692,58 @@
           "children": []
         },
         {
-          "kind": "class",
-          "name": "dsp::EnhancementApplier",
+          "kind": "function",
+          "name": "dsp::isOpen",
           "path": "components/dsp_core/src/enhancement_applier.cpp",
           "language": "cpp",
           "lines": [
-            27,
-            116
+            25,
+            28
           ],
-          "sha256": "203987dec91bd94a2adc858552d6ca42716e669eba62218ef0dcd1977a7e5304",
+          "sha256": "c0081419fe0ad8f146c09763f0146ad428b98f106d7bab70cb302436d5c5c75c",
           "metrics": {
-            "length_lines": 82
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 4,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "5DF4-E9FF-82E3-AF72",
+          "stamp": "5ECD-29BA-74EF-F5EF",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "dsp::EnhancementApplier",
+          "path": "components/dsp_core/src/enhancement_applier.cpp",
+          "language": "cpp",
+          "lines": [
+            33,
+            142
+          ],
+          "sha256": "439db744440ca8df5bfb4edb80e2f9e0fc47433cb066f81903b41f9770b22869",
+          "metrics": {
+            "length_lines": 102
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BA72-4DDA-23B8-88E0",
           "children": [
             {
               "kind": "function",
@@ -104523,10 +104751,10 @@
               "path": "components/dsp_core/src/enhancement_applier.cpp",
               "language": "cpp",
               "lines": [
-                27,
-                38
+                33,
+                44
               ],
-              "sha256": "448bc7ba639f6dbd7a85e1af572c3706d173ad48ccb9cbb5c62e95c1ec482c61",
+              "sha256": "7b083b092a263543fcc6f7fd13cf9e8c14221eef19c11b7ab757189bf51cf69d",
               "metrics": {
                 "cyclomatic_complexity": 3,
                 "parameter_count": 2,
@@ -104549,7 +104777,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "AD64-F25B-FA2E-5AB7",
+              "stamp": "4EE4-7ABF-5C7D-A658",
               "children": []
             },
             {
@@ -104558,10 +104786,10 @@
               "path": "components/dsp_core/src/enhancement_applier.cpp",
               "language": "cpp",
               "lines": [
-                41,
-                45
+                47,
+                51
               ],
-              "sha256": "71cf4765ca1f32f5b98f79116be88c8fab7dd9e90454cb082ee7baafdbbbf115",
+              "sha256": "80872fe629746213bc8f680a1db886ef5c10094bec3738e15be0594bfee8f3fc",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 2,
@@ -104584,7 +104812,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "EC36-2262-F1EC-E008",
+              "stamp": "9CDA-50CF-3483-B1F9",
               "children": []
             },
             {
@@ -104593,14 +104821,14 @@
               "path": "components/dsp_core/src/enhancement_applier.cpp",
               "language": "cpp",
               "lines": [
-                48,
-                54
+                54,
+                61
               ],
-              "sha256": "47665dfbfad8b43f1247d875294f5fc443a1e1b4500b8e1bf9f3291ab977182a",
+              "sha256": "eaaf8ed40005d710ca56c1317307197a19204813b2c19d2718ad55b924a2f2f8",
               "metrics": {
                 "cyclomatic_complexity": 2,
                 "parameter_count": 0,
-                "length_lines": 7,
+                "length_lines": 8,
                 "max_line_width": 46,
                 "generic_name": false,
                 "swallowed_errors": 0,
@@ -104619,7 +104847,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "AC36-5C08-8403-C151",
+              "stamp": "AE90-E1FD-94F4-C1BD",
               "children": []
             },
             {
@@ -104628,10 +104856,10 @@
               "path": "components/dsp_core/src/enhancement_applier.cpp",
               "language": "cpp",
               "lines": [
-                57,
-                69
+                64,
+                76
               ],
-              "sha256": "5b4eec6d97a9982fb013b1f8bd9c932ca3a09e4bb56a8acf4c6e1341ac8ea385",
+              "sha256": "45f92d2734bf41b9b46f3055db06059e90d73a843394a1beab053e508be31f1f",
               "metrics": {
                 "cyclomatic_complexity": 4,
                 "parameter_count": 0,
@@ -104654,7 +104882,42 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "E8EB-6BF8-FD56-9118",
+              "stamp": "CE50-0340-FB10-25AC",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "dsp::EnhancementApplier::retry",
+              "path": "components/dsp_core/src/enhancement_applier.cpp",
+              "language": "cpp",
+              "lines": [
+                78,
+                95
+              ],
+              "sha256": "932fc630f50a4a32aa8f39186130f3d51608876700f68fe723bd216d6661c20c",
+              "metrics": {
+                "cyclomatic_complexity": 5,
+                "parameter_count": 1,
+                "length_lines": 18,
+                "max_line_width": 56,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 3,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "346E-EA85-23B1-7587",
               "children": []
             },
             {
@@ -104663,10 +104926,10 @@
               "path": "components/dsp_core/src/enhancement_applier.cpp",
               "language": "cpp",
               "lines": [
-                72,
-                75
+                98,
+                101
               ],
-              "sha256": "5afc9c044e1d635cba8bcd35f174731ad0db4abf4142807ffc49111b8bb229c5",
+              "sha256": "1fb7e125ddb3d5fd6be7ccab72c4195174c8517066bd5baea75cbf9d5d629003",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 0,
@@ -104689,7 +104952,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "09A3-17B8-46CC-1367",
+              "stamp": "7669-2A92-EEB8-2824",
               "children": []
             },
             {
@@ -104698,10 +104961,10 @@
               "path": "components/dsp_core/src/enhancement_applier.cpp",
               "language": "cpp",
               "lines": [
-                78,
-                83
+                104,
+                109
               ],
-              "sha256": "5e88349d129208cb7cd16bf172cf47f092e130ec43eb24c297c79806cf97e406",
+              "sha256": "872376de75f07dc5f41815a5148885112018915e7bbbd223bc90df2f0970af97",
               "metrics": {
                 "cyclomatic_complexity": 2,
                 "parameter_count": 0,
@@ -104724,7 +104987,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "7675-11EF-6E4D-A305",
+              "stamp": "6C2F-68A5-BC99-FFB4",
               "children": []
             },
             {
@@ -104733,10 +104996,10 @@
               "path": "components/dsp_core/src/enhancement_applier.cpp",
               "language": "cpp",
               "lines": [
-                87,
-                95
+                113,
+                121
               ],
-              "sha256": "f1ca10819150494ef969283843faf4094e4b787f265e772eaf43eee9616c0462",
+              "sha256": "7c35a1054cfead7220d905b4194b31562719946c19241b03bf753465f99a5df2",
               "metrics": {
                 "cyclomatic_complexity": 2,
                 "parameter_count": 1,
@@ -104759,7 +105022,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "82BB-6110-B0E7-B159",
+              "stamp": "249A-FFDC-0D8E-5FB1",
               "children": []
             },
             {
@@ -104768,10 +105031,10 @@
               "path": "components/dsp_core/src/enhancement_applier.cpp",
               "language": "cpp",
               "lines": [
-                99,
-                109
+                125,
+                135
               ],
-              "sha256": "74e248bc74980b4f101136a7fe5e4331a1cfdca335c6fe2fbb2cb29788b23e43",
+              "sha256": "b5475771d4e95e1c10ac0e44c6caa1930b0d9064c6139402e4d6f31e03a67edf",
               "metrics": {
                 "cyclomatic_complexity": 3,
                 "parameter_count": 2,
@@ -104794,7 +105057,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "CEDE-4CE3-1AC5-E7F0",
+              "stamp": "BC6E-6C2D-B167-CDBE",
               "children": []
             },
             {
@@ -104803,10 +105066,10 @@
               "path": "components/dsp_core/src/enhancement_applier.cpp",
               "language": "cpp",
               "lines": [
-                113,
-                116
+                139,
+                142
               ],
-              "sha256": "10c2b16b3be15ae70b8cef6293d9d3a4e02efc460634ebb4a013eb8ea4a86689",
+              "sha256": "492c96c5bce7d2fe43e172892595b2abfce31c8dac948e6b40b44afeaad73d38",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 1,
@@ -104829,7 +105092,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "A665-F14F-B585-A0A1",
+              "stamp": "3FF0-51DE-884B-8B06",
               "children": []
             }
           ]
@@ -412038,11 +412301,11 @@
       "language": "cpp",
       "lines": [
         2,
-        194
+        296
       ],
-      "sha256": "dabf2c874507ba0268a5a5a2f7cfcf97a0d9b688be927e1069105cca5b8e47b3",
+      "sha256": "ca8beff198cb00ec04f8777d526e29056f2ab1dfef57e21b39f1dcfd9ce619c2",
       "metrics": {
-        "length_lines": 179,
+        "length_lines": 281,
         "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -412053,7 +412316,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "6555-2EAE-89EB-60F5",
+      "stamp": "14DF-33BE-D974-7322",
       "children": [
         {
           "kind": "function",
@@ -412061,8 +412324,8 @@
           "path": "host_tests/dsp_core/enhancement_applier_tests.cpp",
           "language": "cpp",
           "lines": [
-            25,
-            28
+            27,
+            30
           ],
           "sha256": "ef04f29829d945cdc853e04339adc1394a4ea7c1640e73a729bb56de85afa7a7",
           "metrics": {
@@ -412096,24 +412359,24 @@
           "path": "host_tests/dsp_core/enhancement_applier_tests.cpp",
           "language": "cpp",
           "lines": [
-            32,
-            64
+            34,
+            106
           ],
-          "sha256": "825a1bafcf74ad2f8beee0ad8ad8adc3128351beb15d00e285b231f387fa526d",
+          "sha256": "f0b50108daa9f04b0f470680245ccdb6441b29409052e150d77654634c84f0a1",
           "metrics": {
             "field_count": 4,
-            "method_count": 3,
-            "length_lines": 30,
+            "method_count": 7,
+            "length_lines": 70,
             "has_docstring": true,
             "is_public": false,
             "undocumented_public_members": 0,
-            "weighted_complexity": 3
+            "weighted_complexity": 8
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "8361-CE5D-67A8-16A2",
+          "stamp": "F281-6649-D496-E615",
           "children": [
             {
               "kind": "function",
@@ -412121,8 +412384,8 @@
               "path": "host_tests/dsp_core/enhancement_applier_tests.cpp",
               "language": "cpp",
               "lines": [
-                35,
-                39
+                37,
+                41
               ],
               "sha256": "827db4bf32a28cb100223caf72ee422da15b6b060ba95db3b8ee0c5623ed6f1f",
               "metrics": {
@@ -412156,8 +412419,8 @@
               "path": "host_tests/dsp_core/enhancement_applier_tests.cpp",
               "language": "cpp",
               "lines": [
-                43,
-                47
+                45,
+                49
               ],
               "sha256": "f8fdc5c3b9e5649b2c79b8804aa9f5d5950b9b539bc65cf93369066f826c03b9",
               "metrics": {
@@ -412191,8 +412454,8 @@
               "path": "host_tests/dsp_core/enhancement_applier_tests.cpp",
               "language": "cpp",
               "lines": [
-                51,
-                54
+                53,
+                56
               ],
               "sha256": "037b9b327cffa96f25038bf0e2a9a4c3eef38d1d36855a142dca549d6c078481",
               "metrics": {
@@ -412219,6 +412482,146 @@
               "certified": true,
               "stamp": "1862-D85D-9754-CD26",
               "children": []
+            },
+            {
+              "kind": "function",
+              "name": "ApplierBench::triesAt",
+              "path": "host_tests/dsp_core/enhancement_applier_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                60,
+                66
+              ],
+              "sha256": "62b7c2e8d059c683ce6b806285fff5865d5c1596564b1f882273d9dd423c83dc",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 7,
+                "max_line_width": 47,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "C138-1C4F-5B85-33B6",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "ApplierBench::expectRetryAfter",
+              "path": "host_tests/dsp_core/enhancement_applier_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                70,
+                77
+              ],
+              "sha256": "754aa93a9674e5cdfad01ebea65205735d953b6d4ee08251d13e6c0f85fca0c0",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 8,
+                "max_line_width": 71,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "60F8-EF85-65EE-D75D",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "ApplierBench::expectAllRetries",
+              "path": "host_tests/dsp_core/enhancement_applier_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                80,
+                88
+              ],
+              "sha256": "16646fe42ebc954f62c324cfda55c7b05bd0da3a93416d86ffcd851c9ead5cd3",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 9,
+                "max_line_width": 57,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "BF03-28A2-4B89-ED9E",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "ApplierBench::failSpread",
+              "path": "host_tests/dsp_core/enhancement_applier_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                91,
+                96
+              ],
+              "sha256": "c9e78155e187148cb3c116e97bf52518ee79c332e70d59f21c1fa926e2dfce6e",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 6,
+                "max_line_width": 66,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "31EC-924C-DD4D-3E1F",
+              "children": []
             }
           ]
         },
@@ -412228,8 +412631,8 @@
           "path": "host_tests/dsp_core/enhancement_applier_tests.cpp",
           "language": "cpp",
           "lines": [
-            70,
-            80
+            112,
+            122
           ],
           "sha256": "992e3b24e87d0129ef01ffd8a07b83ef831c989e54246aeb132e1bb02082570c",
           "metrics": {
@@ -412263,8 +412666,8 @@
           "path": "host_tests/dsp_core/enhancement_applier_tests.cpp",
           "language": "cpp",
           "lines": [
-            84,
-            95
+            126,
+            137
           ],
           "sha256": "4de3ce09885f7dc3c4047601711e871bc4cb1ddb1417b1cc3789f40d189c10a1",
           "metrics": {
@@ -412298,8 +412701,8 @@
           "path": "host_tests/dsp_core/enhancement_applier_tests.cpp",
           "language": "cpp",
           "lines": [
-            99,
-            107
+            141,
+            149
           ],
           "sha256": "22dfe00c5376f25636f7a0e1185a97925f7c4da72364feca6661299aa9dace59",
           "metrics": {
@@ -412333,8 +412736,8 @@
           "path": "host_tests/dsp_core/enhancement_applier_tests.cpp",
           "language": "cpp",
           "lines": [
-            111,
-            117
+            153,
+            159
           ],
           "sha256": "fe13aa8c4d3c4ded67577ac7638741c7a2d5e4751c4e3ea455035e363a2ea583",
           "metrics": {
@@ -412368,8 +412771,8 @@
           "path": "host_tests/dsp_core/enhancement_applier_tests.cpp",
           "language": "cpp",
           "lines": [
-            121,
-            133
+            163,
+            175
           ],
           "sha256": "81fc05edfe3f548b9eb469ff96b165b519959067250ed0023e395b4ff844241e",
           "metrics": {
@@ -412403,8 +412806,8 @@
           "path": "host_tests/dsp_core/enhancement_applier_tests.cpp",
           "language": "cpp",
           "lines": [
-            137,
-            150
+            179,
+            192
           ],
           "sha256": "59dba7da2eea799a9c9b54b93946d30fa0ab3fc8d64994c115741b6cea791bd8",
           "metrics": {
@@ -412438,8 +412841,8 @@
           "path": "host_tests/dsp_core/enhancement_applier_tests.cpp",
           "language": "cpp",
           "lines": [
-            154,
-            164
+            196,
+            206
           ],
           "sha256": "a62a1787dac6e3ca7cafc05f5efaa967ff36261ab6913f1e618e6afe2eb2db82",
           "metrics": {
@@ -412473,8 +412876,8 @@
           "path": "host_tests/dsp_core/enhancement_applier_tests.cpp",
           "language": "cpp",
           "lines": [
-            169,
-            180
+            211,
+            222
           ],
           "sha256": "0dabca7e142298b46345d5986429f16df2c5efacf92744ed9fdbb20fdacb7965",
           "metrics": {
@@ -412508,8 +412911,8 @@
           "path": "host_tests/dsp_core/enhancement_applier_tests.cpp",
           "language": "cpp",
           "lines": [
-            184,
-            194
+            226,
+            236
           ],
           "sha256": "ac1d225963bcb401fc991099b83832c0487e3f365cefb6d4b243c72d9e54ffb9",
           "metrics": {
@@ -412536,6 +412939,181 @@
           "certified": true,
           "stamp": "F806-495F-D648-BF0C",
           "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(EnhancementApplier,RetriesThreeTimesWithGrowingWaits)",
+          "path": "host_tests/dsp_core/enhancement_applier_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            240,
+            249
+          ],
+          "sha256": "8416de9d0f1d3044fea4b8857d02ea5eff5804a7922fd28d89b3320f340c1f31",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9DFA-8A03-FA96-3D94",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(EnhancementApplier,ARetryThatIsDoneClearsTheMark)",
+          "path": "host_tests/dsp_core/enhancement_applier_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            252,
+            263
+          ],
+          "sha256": "25e960633edb68c3101d470bd39cd4e9d2b128528566684bf968613dd5cd05b3",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 59,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CCD8-4F15-8FC0-B0DE",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(EnhancementApplier,AStaleEffectNeverTriedIsWrittenAtOnce)",
+          "path": "host_tests/dsp_core/enhancement_applier_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            266,
+            273
+          ],
+          "sha256": "a42ce08613519026a11f48e625ef6ead70665cda1905d6439aecd83968c7abeb",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B584-BB78-9597-8421",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(EnhancementApplier,ADownloadGivesTheRetriesBack)",
+          "path": "host_tests/dsp_core/enhancement_applier_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            276,
+            285
+          ],
+          "sha256": "3b58e2950ebc194a1473059cd23d4902badc847a493c2f1d0396efa087c3eebb",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 54,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D7C9-250E-C052-3D4F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(EnhancementApplier,ANewCommandGivesTheRetriesBack)",
+          "path": "host_tests/dsp_core/enhancement_applier_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            288,
+            296
+          ],
+          "sha256": "75a266029e9da8572d3d2c5c08f067478db1a0021fb995a4c838e3bffc73f6a1",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 56,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "08A7-9B22-40B6-467C",
+          "children": []
         }
       ]
     },
@@ -412546,11 +413124,11 @@
       "language": "cpp",
       "lines": [
         2,
-        200
+        203
       ],
-      "sha256": "a220b5240e2ae642c13cafccd3f87c2a30feb33062f068ceedbf2841789453bd",
+      "sha256": "248d3d190faaefe08bbb3c876684ef490b9ff0a54710c0ffb8cb67313fa6e712",
       "metrics": {
-        "length_lines": 186,
+        "length_lines": 189,
         "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -412561,7 +413139,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "2319-F912-7895-F8E6",
+      "stamp": "C846-CA99-76D9-D87A",
       "children": [
         {
           "kind": "function",
@@ -412569,8 +413147,8 @@
           "path": "host_tests/dsp_core/enhancement_command_tests.cpp",
           "language": "cpp",
           "lines": [
-            24,
-            27
+            25,
+            28
           ],
           "sha256": "e2a06ef5670dfcbf2a5ca4c21b4cbd3917e964284ba9b95f6b772459b6c6ea06",
           "metrics": {
@@ -412604,8 +413182,8 @@
           "path": "host_tests/dsp_core/enhancement_command_tests.cpp",
           "language": "cpp",
           "lines": [
-            31,
-            34
+            32,
+            35
           ],
           "sha256": "ef04f29829d945cdc853e04339adc1394a4ea7c1640e73a729bb56de85afa7a7",
           "metrics": {
@@ -412639,8 +413217,8 @@
           "path": "host_tests/dsp_core/enhancement_command_tests.cpp",
           "language": "cpp",
           "lines": [
-            40,
-            47
+            41,
+            48
           ],
           "sha256": "3af37ce6ee30f116a842f8e450d2ef7b7d3cffdd3935a0f895cf9dc879119d81",
           "metrics": {
@@ -412674,8 +413252,8 @@
           "path": "host_tests/dsp_core/enhancement_command_tests.cpp",
           "language": "cpp",
           "lines": [
-            51,
-            69
+            52,
+            70
           ],
           "sha256": "3e4b579c9da8a6fcc96774d61c0b2a7e7f1c4ab7cbbd3b6ce461d1c60ea49bb5",
           "metrics": {
@@ -412709,8 +413287,8 @@
           "path": "host_tests/dsp_core/enhancement_command_tests.cpp",
           "language": "cpp",
           "lines": [
-            74,
-            87
+            75,
+            88
           ],
           "sha256": "552cac1c7c29bb45acf92acfb9b4959f8793777a7a1fbacd0b44da83fdc8670c",
           "metrics": {
@@ -412744,8 +413322,8 @@
           "path": "host_tests/dsp_core/enhancement_command_tests.cpp",
           "language": "cpp",
           "lines": [
-            91,
-            97
+            92,
+            98
           ],
           "sha256": "ee12f1c314200605aa11607b42558ae0c4d704be5d35637625fd3747c583c78a",
           "metrics": {
@@ -412779,8 +413357,8 @@
           "path": "host_tests/dsp_core/enhancement_command_tests.cpp",
           "language": "cpp",
           "lines": [
-            101,
-            114
+            102,
+            115
           ],
           "sha256": "7790fe47ba2f481af58f9968c33b9212b5636d94820fdf10f60bdf1def6c05d0",
           "metrics": {
@@ -412814,8 +413392,8 @@
           "path": "host_tests/dsp_core/enhancement_command_tests.cpp",
           "language": "cpp",
           "lines": [
-            118,
-            127
+            119,
+            128
           ],
           "sha256": "6e16e598a55914785373b16c174c55a4e34486e4dc1e25a3e9b79a7940d45dbd",
           "metrics": {
@@ -412849,14 +413427,14 @@
           "path": "host_tests/dsp_core/enhancement_command_tests.cpp",
           "language": "cpp",
           "lines": [
-            131,
-            143
+            132,
+            146
           ],
-          "sha256": "43abdf31ee54720e307eb6167bc633acf20ee18d4cb459925bb5bc47f846090d",
+          "sha256": "8222ad60ff4f9b18bae2eb661dcacb71dd0d30dbcb35f7ec3405ae50c372d916",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 2,
-            "length_lines": 13,
+            "length_lines": 15,
             "max_line_width": 74,
             "generic_name": false,
             "swallowed_errors": 0,
@@ -412875,7 +413453,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "9C1A-3BC6-4955-E8CA",
+          "stamp": "BA1E-ED39-B57B-B9D8",
           "children": []
         },
         {
@@ -412884,8 +413462,8 @@
           "path": "host_tests/dsp_core/enhancement_command_tests.cpp",
           "language": "cpp",
           "lines": [
-            147,
-            156
+            150,
+            159
           ],
           "sha256": "981115ffc0a98e58b14317c24ca7b464950a29df872f7d3e50b021845a202780",
           "metrics": {
@@ -412919,8 +413497,8 @@
           "path": "host_tests/dsp_core/enhancement_command_tests.cpp",
           "language": "cpp",
           "lines": [
-            160,
-            174
+            163,
+            177
           ],
           "sha256": "b8e9fe7c6363f2d780040d9e44fb0fedaccd144aca61902d5c423b6b501564a4",
           "metrics": {
@@ -412954,8 +413532,8 @@
           "path": "host_tests/dsp_core/enhancement_command_tests.cpp",
           "language": "cpp",
           "lines": [
-            178,
-            187
+            181,
+            190
           ],
           "sha256": "6b7a5b796a4738fbde397d1c9025c6941e15e9eaba5fcc9c1e787bd417dbd44c",
           "metrics": {
@@ -412989,8 +413567,8 @@
           "path": "host_tests/dsp_core/enhancement_command_tests.cpp",
           "language": "cpp",
           "lines": [
-            191,
-            200
+            194,
+            203
           ],
           "sha256": "006c0aa63b2b056ac57e0fb8ec92391acb283ca5721a352dac2d15996deeadfc",
           "metrics": {
@@ -413027,11 +413605,11 @@
       "language": "cpp",
       "lines": [
         2,
-        147
+        150
       ],
-      "sha256": "fc0aa781116cb642519d9a57187408d3e0649b30d3cbec6dfb6487db80bc8949",
+      "sha256": "42c20c52b7c90eae47ae3a61b319b5f7c562f2f7f9627cdb8702abf739876403",
       "metrics": {
-        "length_lines": 136,
+        "length_lines": 139,
         "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -413042,7 +413620,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "8594-E821-C96F-7645",
+      "stamp": "6C02-B546-5943-D31B",
       "children": [
         {
           "kind": "function",
@@ -413050,8 +413628,8 @@
           "path": "host_tests/dsp_core/enhancement_startup_tests.cpp",
           "language": "cpp",
           "lines": [
-            25,
-            28
+            26,
+            29
           ],
           "sha256": "ef04f29829d945cdc853e04339adc1394a4ea7c1640e73a729bb56de85afa7a7",
           "metrics": {
@@ -413085,8 +413663,8 @@
           "path": "host_tests/dsp_core/enhancement_startup_tests.cpp",
           "language": "cpp",
           "lines": [
-            32,
-            37
+            33,
+            38
           ],
           "sha256": "050171e76df7833f1b59ae9352f447af74c320fa6ba6cfae4914b5737a1bd022",
           "metrics": {
@@ -413120,8 +413698,8 @@
           "path": "host_tests/dsp_core/enhancement_startup_tests.cpp",
           "language": "cpp",
           "lines": [
-            41,
-            44
+            42,
+            45
           ],
           "sha256": "e2a06ef5670dfcbf2a5ca4c21b4cbd3917e964284ba9b95f6b772459b6c6ea06",
           "metrics": {
@@ -413155,8 +413733,8 @@
           "path": "host_tests/dsp_core/enhancement_startup_tests.cpp",
           "language": "cpp",
           "lines": [
-            50,
-            60
+            51,
+            61
           ],
           "sha256": "c23bc0dfcb42b12ce506b322e7d8c3dc41caa4ed1d85def3090d065ea86b34e9",
           "metrics": {
@@ -413190,8 +413768,8 @@
           "path": "host_tests/dsp_core/enhancement_startup_tests.cpp",
           "language": "cpp",
           "lines": [
-            64,
-            73
+            65,
+            74
           ],
           "sha256": "d3f1a2253c12ee347cee03e34b3d099c976b9f695c4ddf949e77bc5bbb065e6f",
           "metrics": {
@@ -413225,8 +413803,8 @@
           "path": "host_tests/dsp_core/enhancement_startup_tests.cpp",
           "language": "cpp",
           "lines": [
-            77,
-            87
+            78,
+            88
           ],
           "sha256": "d330cd2850eb6ed4a873c962049f47eda55e7eb74e0abf79651548d5e351ecc5",
           "metrics": {
@@ -413260,8 +413838,8 @@
           "path": "host_tests/dsp_core/enhancement_startup_tests.cpp",
           "language": "cpp",
           "lines": [
-            91,
-            98
+            92,
+            99
           ],
           "sha256": "19c63e73e83571826d87559ca80152fe03014714e0107d0fcb581500f4954bd5",
           "metrics": {
@@ -413295,14 +413873,14 @@
           "path": "host_tests/dsp_core/enhancement_startup_tests.cpp",
           "language": "cpp",
           "lines": [
-            103,
-            119
+            104,
+            122
           ],
-          "sha256": "8b7d80156549afe85d414a73741dfe8ce27755f042a8fabef93436b598609af0",
+          "sha256": "d24826db6d0349e050aaed7d09a6acf872f20e9f6cd4870f26a1bccdc6ad91b2",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 2,
-            "length_lines": 17,
+            "length_lines": 19,
             "max_line_width": 76,
             "generic_name": false,
             "swallowed_errors": 0,
@@ -413321,7 +413899,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "A2E3-0EA2-ABF7-2563",
+          "stamp": "59A0-B670-8C3A-CE6E",
           "children": []
         },
         {
@@ -413330,8 +413908,8 @@
           "path": "host_tests/dsp_core/enhancement_startup_tests.cpp",
           "language": "cpp",
           "lines": [
-            123,
-            132
+            126,
+            135
           ],
           "sha256": "3798a7ec1d5d7028ca1274e06cd16698ba532b89072fa8a0a882a0667a31b103",
           "metrics": {
@@ -413365,8 +413943,8 @@
           "path": "host_tests/dsp_core/enhancement_startup_tests.cpp",
           "language": "cpp",
           "lines": [
-            137,
-            147
+            140,
+            150
           ],
           "sha256": "96822855d1c75d45104677e40c580430f2b2fcc675746861edbd9a8cf0989c39",
           "metrics": {
@@ -625667,5 +626245,5 @@
       ]
     }
   ],
-  "certificate_id": "EFAD-7498-21A8-7045"
+  "certificate_id": "78E0-0CD6-8EB4-C97B"
 }

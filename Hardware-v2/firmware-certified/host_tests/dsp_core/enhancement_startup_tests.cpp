@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8594-E821-C96F-7645
+// uses-cert: stamp-file GOLD 6C02-B546-5943-D31B
 /// @file
 /// Host tests of the stereo and bass levels across a program download.
 
@@ -9,6 +9,7 @@
 
 #include "compressor_probe.hpp"
 #include "dsp/cell_read.hpp"
+#include "dsp/dsp_service_constants.hpp"
 #include "dsp/dsp_task_tick.hpp"
 #include "safeload_log.hpp"
 #include "sound_test_constants.hpp"
@@ -99,7 +100,7 @@ TEST(EnhancementStartup, TheEnhancerSwitchIsNeverWritten)
 
 /// A write that fails does not fail the start-up: the task tries again and
 /// the status shows the level.
-// uses-cert: stamp GOLD A2E3-0EA2-ABF7-2563
+// uses-cert: stamp GOLD 59A0-B670-8C3A-CE6E
 TEST(EnhancementStartup, AFailedWriteIsTriedAgainByTheTask)
 {
     TaskBench untouched;
@@ -111,6 +112,8 @@ TEST(EnhancementStartup, AFailedWriteIsTriedAgainByTheTask)
     bench.step();
     ASSERT_EQ(bench.service.state(), dsp::test::State::Running);
     ASSERT_TRUE(wordsOf(bench.board.bus, dsp::test::kSpreadCell).empty());
+    bench.task.tick();
+    bench.board.clock.advance(dsp::kEnhanceRetryWaits.front());
     bench.task.tick();
     EXPECT_EQ(held(bench, dsp::test::kSpreadCell),
               dsp::test::kSpreadHalfWord);

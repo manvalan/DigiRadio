@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E47A-452E-D4F8-9930
+// uses-cert: stamp-file GOLD E55A-F0C2-4F93-68AB
 /// @file
 /// Health texts and times of the DSP service. Values only: no
 /// function lives here.
@@ -46,5 +46,11 @@ constexpr std::uint8_t kCoreCheckStrikes = 3;
 
 /// Age from which a published status no longer proves a running core.
 constexpr std::chrono::milliseconds kSnapshotStale{2000};
+
+/// Waits before the retries of a stereo or bass level that was not written,
+/// one for each retry: after the last one the level is left alone until the
+/// next download or command.
+constexpr std::array kEnhanceRetryWaits{
+    kDspServicePeriod, kDspServicePeriod * 2, kDspServicePeriod * 4};
 
 }  // namespace dsp
