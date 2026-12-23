@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 62E9-4DD0-32E3-4D49
+// uses-cert: stamp-file GOLD B7E1-1843-68DA-5CEE
 /// @file
 /// Tells the update page where the copy of the home network stands.
 #pragma once
@@ -10,15 +10,14 @@ namespace composition {
 
 /// Reads the state published by the copy on the Wi-Fi task and gives it as
 /// the port of the API names it. Neither names the network.
-// uses-cert: stamp GOLD 2ADA-FA23-4DA3-9F22
+// uses-cert: stamp GOLD 7557-683C-6EDD-0EFD
 class SafeNetworkStatusAdapter final : public api::ISafeNetworkStatus {
 public:
     /// Reads the cell, which must outlive the adapter.
     explicit SafeNetworkStatusAdapter(
         const boot::MirrorStatusCell& status) noexcept;
 
-    /// Where the copy stands. MirrorOutcome::Unfit has no value in the port
-    /// yet: it is told, provisionally, as SsidTooLong.
+    /// Where the copy stands. MirrorOutcome::Unfit is ValueNotCopyable.
     [[nodiscard]] api::SafeNetworkState state() const noexcept override;
 
 private:

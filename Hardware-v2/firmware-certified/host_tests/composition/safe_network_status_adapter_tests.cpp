@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 801D-79E2-DF05-AC9C
+// uses-cert: stamp-file GOLD E6A1-533A-0F7E-1B7C
 /// @file
 /// Tests of the state of the copy as the port of the API names it.
 #include <gtest/gtest.h>
@@ -67,14 +67,13 @@ TEST(SafeNetworkStatusAdapter, AKeyOfSixtyFourBytesIsKeyIsHex64)
     EXPECT_EQ(told(MirrorOutcome::KeyIsHex64), SafeNetworkState::KeyIsHex64);
 }
 
-/// A gap of the port, not a wish: it has no value for a network refused for
-/// another reason (NUL byte, password of 1..7 or over 64 bytes). Until it
-/// has one the adapter tells SsidTooLong, which also keeps the update page
-/// from leaving for the safe image.
-// uses-cert: stamp GOLD 527B-83A8-0FE2-8F5D
-TEST(SafeNetworkStatusAdapter, AnotherRefusalIsProvisionallySsidTooLong)
+/// The network refused for a byte the safe image cannot keep, or for a
+/// password of a length it does not take.
+// uses-cert: stamp GOLD C47C-79B7-92F3-0EE2
+TEST(SafeNetworkStatusAdapter, AnotherRefusalIsValueNotCopyable)
 {
-    EXPECT_EQ(told(MirrorOutcome::Unfit), SafeNetworkState::SsidTooLong);
+    EXPECT_EQ(told(MirrorOutcome::Unfit),
+              SafeNetworkState::ValueNotCopyable);
 }
 
 // uses-cert: stamp GOLD B49F-D9D0-05AC-39F6
