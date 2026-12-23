@@ -1,27 +1,9 @@
-// uses-cert: stamp-file GOLD 43A1-E345-0EEF-AF90
+// uses-cert: stamp-file GOLD 4C2A-D628-4E01-96A1
 /// @file
-/// Composition of U3 without a filesystem and of the services loop.
+/// Composition of U3.
 #include "u3_wiring.hpp"
 
-#include <cstddef>
-
-#include "boot/periodic_constants.hpp"
-
 namespace firmware {
-
-namespace {
-
-/// The list of the steps written in place. It cannot be refused: the count
-/// is checked when compiled and each entry is the address of an object.
-template <std::size_t N>
-// uses-cert: stamp GOLD 62D0-8108-9CF1-3A25
-boot::PeriodicList stepList(core::IPeriodic* const (&steps)[N])
-{
-    static_assert(N <= boot::kMaxPeriodicJobs, "too many service steps");
-    return *boot::PeriodicList::make(steps);
-}
-
-}  // namespace
 
 /// The host of U3 is SPI3; the look releases its pads before opening it.
 // uses-cert: stamp GOLD 031C-5AC8-1543-00AF
@@ -47,14 +29,6 @@ void U3Side::start(const core::IMonotonicClock& time)
 void U3Side::tick(core::Instant<core::ms> now)
 {
     watch.tick(now);
-}
-
-/// U3 comes last: its read never delays the power side.
-// uses-cert: stamp GOLD B996-3564-1071-9C92
-ServicesLoop::ServicesLoop(core::IPeriodic& power,
-                           core::IPeriodic& audio) noexcept
-    : work(stepList({&power, &audio, &u3}))
-{
 }
 
 }  // namespace firmware

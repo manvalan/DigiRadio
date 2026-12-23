@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 88F5-A741-BC67-CD6B
+// uses-cert: stamp-file GOLD 58FA-D317-507C-27DF
 /// @file
 /// Composition of the application API: its routes, the stand-ins of the
 /// parts not composed yet and the worker of the long routes.
@@ -144,31 +144,32 @@ LongSide::LongSide(boot_shell::IEspTaskApi& tasks,
 }
 
 /// The diagnostics read the self-test, the peripherals and the identity.
-// uses-cert: stamp GOLD 4519-7318-F529-0DA8
+// uses-cert: stamp GOLD A4FB-159B-D68A-8EFC
 DiagRoute::DiagRoute(const ServicesParts& parts,
-                     const api::ICommandGate& gate)
+                     const api::ICommandGate& gate, const FsSide& fs)
     : source(composition::DiagSources{parts.diagnostics.checks,
                                       parts.diagnostics.peripherals,
                                       parts.identity}),
-      endpoint(source, gate)
+      report(source, fs),
+      endpoint(report, gate)
 {
 }
 
 /// The diagnostics and the system routes share the command gate.
-// uses-cert: stamp GOLD 608A-2809-7809-E40B
+// uses-cert: stamp GOLD 52D0-5E4A-5D40-095E
 BoardRoutes::BoardRoutes(const ServicesParts& parts,
-                         const SystemSources& start,
+                         const ApiSources& sources,
                          const api::ICommandGate& gate)
-    : diag(parts, gate), system(parts, start, gate)
+    : diag(parts, gate, sources.fs), system(parts, sources.system, gate)
 {
 }
 
 /// The routes read the diagnostics and the analog side; the server takes
 /// every route, the long ones through the worker.
-// uses-cert: stamp GOLD 4EE6-A08F-0453-7587
+// uses-cert: stamp GOLD C4AE-2D00-D42B-F1E8
 ApiSide::ApiSide(const ServicesParts& parts, PowerStores& power,
-                 const PlayPorts& ports, const SystemSources& start)
-    : board(parts, start, gate),
+                 const PlayPorts& ports, const ApiSources& sources)
+    : board(parts, sources, gate),
       analog(api::AnalogPowerPorts{power.dispatcher, power.side.control(),
                                    parts.link.clock, gate},
              api::AnalogAutoPorts{power.dispatcher, power.preference, gate}),

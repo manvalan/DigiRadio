@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 976D-A8EC-D75C-866E
+// uses-cert: stamp-file GOLD 1C80-A6AC-E8E1-30BD
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -56,7 +56,7 @@
 #include "diag_board/charger_observers.hpp"
 #include "diag_board/gauge_check.hpp"
 #include "audio_wiring.hpp"
-#include "u3_wiring.hpp"
+#include "fs_wiring.hpp"
 #include "station_routes.hpp"
 #include "system_routes.hpp"
 #include "platform_side.hpp"
@@ -71,7 +71,7 @@ struct StorageSeams;
 
 /// Members of the health route that the web side owns: the identity the
 /// app reads, the recovery section and the password record section.
-// uses-cert: stamp GOLD D837-71D6-D41B-05CC
+// uses-cert: stamp GOLD EB38-3A1B-1B7E-8CF0
 struct HealthMembers {
     /// Reads the running image and binds the recovery section to the
     /// safe-return state of the start.
@@ -88,6 +88,8 @@ struct HealthMembers {
     radio_health::RadioHealthBridge radio;
     /// "radio" section of the health route, over the bridge.
     radio_health::RadioHealthSection radioSection{radio};
+    /// "fs" section of the health route, bound once the services exist.
+    FsHealthCard fs;
     /// "services" section of the health route, bound once the start loaded
     /// the services.
     ServicesHealthBridge services;
@@ -341,23 +343,36 @@ struct LongSide {
     boot_shell::IdfDeferringApi deferring;
 };
 
+/// What the board routes of the API read of the services.
+// uses-cert: stamp GOLD C0B5-AE48-73FC-564D
+struct ApiSources {
+    /// What the system routes take of the start.
+    const SystemSources& system;
+    /// The filesystem, one entry of the diagnostics.
+    const FsSide& fs;
+};
+
 /// GET /api/diag and what it reads.
-// uses-cert: stamp GOLD F885-26F6-E780-EC20
+// uses-cert: stamp GOLD BD02-0A63-95C5-E75A
 struct DiagRoute {
-    /// Builds the source over the diagnostics and the route over the gate.
-    DiagRoute(const ServicesParts& parts, const api::ICommandGate& gate);
+    /// Builds the sources over the diagnostics and the filesystem, and the
+    /// route over the gate.
+    DiagRoute(const ServicesParts& parts, const api::ICommandGate& gate,
+              const FsSide& fs);
 
     /// What GET /api/diag reads.
     composition::BoardDiagSource source;
+    /// The same, followed by the filesystem.
+    FsDiagEntry report;
     /// GET /api/diag.
     api::DiagEndpoint endpoint;
 };
 
 /// The routes about the board itself: its diagnostics and its system.
-// uses-cert: stamp GOLD D40B-E3F4-29C3-76C6
+// uses-cert: stamp GOLD C790-FDA6-C480-A6FB
 struct BoardRoutes {
-    /// Builds both over the start and the command gate.
-    BoardRoutes(const ServicesParts& parts, const SystemSources& start,
+    /// Builds both over what they read and the command gate.
+    BoardRoutes(const ServicesParts& parts, const ApiSources& sources,
                 const api::ICommandGate& gate);
 
     /// GET /api/diag.
@@ -370,12 +385,12 @@ struct BoardRoutes {
 /// station search and system. The other routes, long ones included, answer
 /// 503 not_composed until the stage that composes them; GET / serves the
 /// board or the setup page.
-// uses-cert: stamp GOLD 0D83-AEA1-07ED-F353
+// uses-cert: stamp GOLD 0635-CAFD-D5F8-290C
 struct ApiSide {
-    /// Builds the routes over the power side, the diagnostics and the
-    /// ports of what plays.
+    /// Builds the routes over the power side, the diagnostics, the ports
+    /// of what plays and what the board routes read.
     ApiSide(const ServicesParts& parts, PowerStores& power,
-            const PlayPorts& ports, const SystemSources& start);
+            const PlayPorts& ports, const ApiSources& sources);
 
     /// The answers of the routes not composed yet.
     NotComposed notComposed;
@@ -424,7 +439,7 @@ struct MdnsSide {
 
 /// The services task, the power side and the loop it ticks, and the
 /// application API.
-// uses-cert: stamp GOLD 5D22-1BD9-4691-3C5A
+// uses-cert: stamp GOLD BAD4-3BBA-6C83-8936
 struct Services {
     /// Builds the power side, the loop, the task, the radio side
     /// and the API over the views of the start; starts nothing.
@@ -437,8 +452,8 @@ struct Services {
     /// SPI2, the DSP and the services of the radio; before the loop, whose
     /// work ends in them.
     AudioSide audio;
-    /// U3 and the steps of the loop, whose list points at the members
-    /// above.
+    /// U3, the filesystem and the steps of the loop, whose list points at
+    /// the members above.
     ServicesLoop loop;
     /// The services loop, its own supervised task.
     boot_shell::PeriodicTask task;

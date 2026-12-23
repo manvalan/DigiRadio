@@ -1,10 +1,10 @@
-// uses-cert: stamp-file GOLD 6C10-256C-0605-FD11
+// uses-cert: stamp-file GOLD 8AB3-3EFE-B06B-2E67
 /// @file
-/// U3 on SPI3 without a filesystem: the look of the boot, the hand-over to
-/// esp_flash, the flash_u3 check and its watch in the services loop.
+/// U3 on SPI3: the look of the boot, the hand-over to esp_flash, the
+/// flash_u3 check and its watch in the services loop.
 #pragma once
 
-#include "boot/periodic_compose.hpp"
+#include "core/periodic.hpp"
 #include "core/monotonic_clock.hpp"
 #include "diag_board/flash_u3_check.hpp"
 #include "diag_board/u3_watch.hpp"
@@ -70,20 +70,6 @@ struct U3Side final : public core::IPeriodic {
     diag::FlashU3Check check;
     /// Reads the ID again; a filesystem gives itself with watchVolume().
     diag::U3Watch watch{check, flash.identity};
-};
-
-/// What the services task ticks, and U3 that is one of its steps.
-// uses-cert: stamp GOLD B508-FF0C-66A4-82FF
-struct ServicesLoop {
-    /// Builds the loop; starts nothing. The power side and the audio loop
-    /// must outlive it.
-    ServicesLoop(core::IPeriodic& power, core::IPeriodic& audio) noexcept;
-
-    /// U3 on SPI3.
-    U3Side u3;
-    /// The steps of the loop, all ticked in order at every period. The list
-    /// is written in the constructor: add a step there, as one more entry.
-    boot::PeriodicList work;
 };
 
 }  // namespace firmware
