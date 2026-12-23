@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5D1B-A73B-9106-460F
+// uses-cert: stamp-file GOLD 5C59-ABD4-DFB8-7ACE
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -104,14 +104,14 @@ boot::ConfirmConditions conditionsOf(Confirmation& confirmation)
 
 /// Members the components add to the health card. The list cannot be
 /// refused: each section has its own name, not one of the card's.
-// uses-cert: stamp GOLD D0CD-39CC-4B5B-97EC
+// uses-cert: stamp GOLD ABAE-4E4D-4524-E4A7
 boot::HealthSections healthSections(const Foundations& base,
                                     const HealthMembers& members)
 {
     const auto list = std::to_array<const boot::IHealthSection*>(
         {&base.bluetooth.section, &base.confirmation.section,
-         &members.recovery, &members.record, &members.radioSection,
-         &members.apSection, &members.services});
+         &members.recovery, &members.record, &members.radio.section,
+         &members.fs, &members.apSection, &members.services});
     static_assert(std::tuple_size_v<decltype(list)> <=
                   boot::kMaxHealthSections);
     return boot::HealthSections::create(list).value_or(
@@ -269,12 +269,12 @@ PowerStores::PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs)
 }
 
 /// The task beats in the link monitor and ticks the power side.
-// uses-cert: stamp GOLD 9ABA-8947-844E-67A5
+// uses-cert: stamp GOLD 4EB1-41CD-3FDC-941C
 Services::Services(const ServicesParts& parts, const ServicesViews& views)
     : power(parts.platform, parts.storage.nvs),
       mdns(views.stack),
       audio(parts, views.analog, mdns.paced),
-      loop(power.side, audio.loop),
+      loop(parts.link, views.system.update, power.side, audio.loop),
       task(parts.link.tasks,
            boot_shell::PeriodicParts{loop.work, parts.link.monitor,
                                      parts.link.clock, parts.link.delay,
@@ -288,7 +288,7 @@ Services::Services(const ServicesParts& parts, const ServicesViews& views)
           PlayPorts{audio.ports.tuner, audio.ports.audio, radio.scan,
                     StationPorts{audio.services.library.stations,
                                  audio.services.library.stations}},
-          views.system)
+          ApiSources{views.system, loop.fs})
 {
 }
 
@@ -337,7 +337,7 @@ BleSide::BleSide(const BleSideParts& parts)
 }
 
 /// Builds the groups in the order they depend on each other.
-// uses-cert: stamp GOLD 2FFB-25E8-2713-75C5
+// uses-cert: stamp GOLD 82A7-5183-C858-3BF0
 Board::Board()
     : base(seams),
       web(base, seams.radio),
@@ -359,6 +359,7 @@ Board::Board()
       ble(BleSideParts{base.maintenance, base.bluetooth, web, base.link,
                      supervision})
 {
+    web.members.fs.bind(services.loop.fs);
 }
 
 /// Initialises the NVS storage. It never erases: a storage that cannot start
@@ -408,9 +409,9 @@ void runPlatformSteps(Board& board)
 /// starts the services task that ticks it and adds the API routes to the
 /// boot server, which the start order started. The guard let the boot
 /// continue.
-/// U3 is looked at before the services task, which watches it.
+/// U3 is looked at and the fs task started before the services task.
 /// The alert line is made an input first: R11 pulls it up.
-// uses-cert: stamp GOLD 6302-6FA7-666E-473F
+// uses-cert: stamp GOLD 29EF-EA16-5A3C-8F53
 void startServices(Board& board)
 {
     static_cast<void>(board.base.platform.charge.alertPin.releaseToHighZ());
@@ -422,6 +423,7 @@ void startServices(Board& board)
         .observers = {&board.diagnostics.power->observers,
                       &board.diagnostics.power->gauge}});
     services.loop.u3.start(board.base.link.clock);
+    services.loop.fs.start(board.base.link, board.supervision.run);
     static_cast<void>(services.task.start());
     static_cast<void>(services.api.longWork.worker.start());
     static_cast<void>(services.api.server.start());

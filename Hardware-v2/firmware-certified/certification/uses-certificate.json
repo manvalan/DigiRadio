@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 3023
+      "gold": 3025
     },
     "class": {
-      "gold": 3365
+      "gold": 3383
     },
     "function": {
-      "gold": 12421
+      "gold": 12435
     }
   },
   "failures": {},
@@ -584443,11 +584443,11 @@
       "language": "cpp",
       "lines": [
         2,
-        181
+        182
       ],
-      "sha256": "398c48e125cf3fed5a5795bac4ce8dc851a2411335db5d85ede0e65d51b0d440",
+      "sha256": "f2f03926afeefea674a8e696fea1699a38c653fc7672d94a7e16e8de37e97c77",
       "metrics": {
-        "length_lines": 168,
+        "length_lines": 169,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -584458,7 +584458,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "88F5-A741-BC67-CD6B",
+      "stamp": "58FA-D317-507C-27DF",
       "children": [
         {
           "kind": "function",
@@ -584782,49 +584782,14 @@
           "language": "cpp",
           "lines": [
             148,
-            155
+            156
           ],
-          "sha256": "bd254586fcd743fab4aeb834291c74293941f8ed575692fc9f0285dee5e0be14",
-          "metrics": {
-            "cyclomatic_complexity": 1,
-            "parameter_count": 2,
-            "length_lines": 8,
-            "max_line_width": 68,
-            "generic_name": false,
-            "swallowed_errors": 0,
-            "magic_numbers": 0,
-            "max_nesting": 0,
-            "return_count": 0,
-            "boolean_parameters": 0,
-            "activated_objects": 2,
-            "global_statements": 0,
-            "mixes_command_and_query": false,
-            "has_docstring": true,
-            "is_public": false,
-            "duplicate_count": 0
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "4519-7318-F529-0DA8",
-          "children": []
-        },
-        {
-          "kind": "function",
-          "name": "firmware::BoardRoutes::BoardRoutes",
-          "path": "main/api_wiring.cpp",
-          "language": "cpp",
-          "lines": [
-            159,
-            164
-          ],
-          "sha256": "95ca9775d7103756518f1a5f1ced2e9f18c75e3e145d393f12f617ae3adba29f",
+          "sha256": "c86666b4440e6a428e80e4fad4c68166f702069df18b4d009c22dfddff7a961b",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 3,
-            "length_lines": 6,
-            "max_line_width": 55,
+            "length_lines": 9,
+            "max_line_width": 69,
             "generic_name": false,
             "swallowed_errors": 0,
             "magic_numbers": 0,
@@ -584842,7 +584807,42 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "608A-2809-7809-E40B",
+          "stamp": "A4FB-159B-D68A-8EFC",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "firmware::BoardRoutes::BoardRoutes",
+          "path": "main/api_wiring.cpp",
+          "language": "cpp",
+          "lines": [
+            160,
+            165
+          ],
+          "sha256": "b6be85d0ba40c9def73d6c1846a324ea589e8b07a151cdb2fd347133e0dc48e6",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 3,
+            "length_lines": 6,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "52D0-5E4A-5D40-095E",
           "children": []
         },
         {
@@ -584851,10 +584851,10 @@
           "path": "main/api_wiring.cpp",
           "language": "cpp",
           "lines": [
-            169,
-            179
+            170,
+            180
           ],
-          "sha256": "e7d8b280e32392780d775048bcf2e236336e8cf6909cb4c4c0af14ae02d53671",
+          "sha256": "3fcdce714a664db7e69823b7f386769d67c8261cba4eeb84bf958b66750d1bef",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 4,
@@ -584882,14 +584882,14 @@
               "value": 4,
               "threshold": 3,
               "operator": "<=",
-              "line": 169,
+              "line": 170,
               "suppressed": false
             }
           ],
           "score": 98,
           "level": "gold",
           "certified": true,
-          "stamp": "4EE6-A08F-0453-7587",
+          "stamp": "C4AE-2D00-D42B-F1E8",
           "children": []
         }
       ]
@@ -585956,11 +585956,11 @@
       "language": "cpp",
       "lines": [
         2,
-        459
+        480
       ],
-      "sha256": "7e7f26d3ba880d3bf0cc8ce22b6d0b469ddc7df478dd82bedbf0ff199287ee33",
+      "sha256": "a61c5f36c87eb55daf5a0035ea178c33fd7bf29e7aea93ed695795a392e3f50a",
       "metrics": {
-        "length_lines": 436,
+        "length_lines": 456,
         "max_line_width": 79,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -585971,18 +585971,44 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "0121-CF43-E814-E319",
+      "stamp": "FAF3-78CB-891B-5526",
       "children": [
+        {
+          "kind": "class",
+          "name": "firmware::RadioHealthMember",
+          "path": "main/board_parts.hpp",
+          "language": "cpp",
+          "lines": [
+            75,
+            80
+          ],
+          "sha256": "60c59dda6a1c5adfc7d758e8c55820c32a58cf48aeae92b1adaf1a511b259f69",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C63D-0ED5-77AB-5DC4",
+          "children": []
+        },
         {
           "kind": "class",
           "name": "firmware::HealthMembers",
           "path": "main/board_parts.hpp",
           "language": "cpp",
           "lines": [
-            78,
-            99
+            86,
+            107
           ],
-          "sha256": "9267d3ed253f42e193d1edb77025da19b7ec7c6efefddc90c92ceb07f997656f",
+          "sha256": "0d7ccb9c33c5496c3ba7d2acd0f18c5fa9de9ab98913b889a208b538a3938315",
           "metrics": {
             "field_count": 7,
             "method_count": 1,
@@ -585996,7 +586022,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "80D0-2657-831C-55CF",
+          "stamp": "BBD0-F4BE-A02D-8698",
           "children": []
         },
         {
@@ -586005,8 +586031,8 @@
           "path": "main/board_parts.hpp",
           "language": "cpp",
           "lines": [
-            103,
-            110
+            111,
+            118
           ],
           "sha256": "eaaf83491bbc973794ff1e4730dbedefe7fa5debc85d36df83bd735095227773",
           "metrics": {
@@ -586031,8 +586057,8 @@
           "path": "main/board_parts.hpp",
           "language": "cpp",
           "lines": [
-            115,
-            127
+            123,
+            135
           ],
           "sha256": "dccac274f07e1ebf702a867305236201df959d32f708e888ea694b9cd5b28f0a",
           "metrics": {
@@ -586057,8 +586083,8 @@
           "path": "main/board_parts.hpp",
           "language": "cpp",
           "lines": [
-            131,
-            153
+            139,
+            161
           ],
           "sha256": "3c642272c78dc0c99986865466e8626419a9e0e7765976fee887e7ae2fde9696",
           "metrics": {
@@ -586083,8 +586109,8 @@
           "path": "main/board_parts.hpp",
           "language": "cpp",
           "lines": [
-            158,
-            170
+            166,
+            178
           ],
           "sha256": "5397bc1c20cad4670aca06cf896dc6429474334f4afe40d5f78e7b66692abfca",
           "metrics": {
@@ -586109,8 +586135,8 @@
           "path": "main/board_parts.hpp",
           "language": "cpp",
           "lines": [
-            174,
-            189
+            182,
+            197
           ],
           "sha256": "14904e849502159f5b9813fb69ac2347aff3057debdc10025778333f8250d85c",
           "metrics": {
@@ -586135,8 +586161,8 @@
           "path": "main/board_parts.hpp",
           "language": "cpp",
           "lines": [
-            193,
-            205
+            201,
+            213
           ],
           "sha256": "982e3c0b120a3059c94b24ae9ed4c3bea0a35148e9df3c8c8e7a2fa08808fb55",
           "metrics": {
@@ -586161,8 +586187,8 @@
           "path": "main/board_parts.hpp",
           "language": "cpp",
           "lines": [
-            209,
-            221
+            217,
+            229
           ],
           "sha256": "a07862e939348f23fef599817bd2ec934c2af49fa48eee72cbabdbe9a8a30ddc",
           "metrics": {
@@ -586187,8 +586213,8 @@
           "path": "main/board_parts.hpp",
           "language": "cpp",
           "lines": [
-            227,
-            246
+            235,
+            254
           ],
           "sha256": "243497e51b1af325b8d0869683f54601444404f3b01209f12a0a5219c1d1254c",
           "metrics": {
@@ -586213,8 +586239,8 @@
           "path": "main/board_parts.hpp",
           "language": "cpp",
           "lines": [
-            250,
-            263
+            258,
+            271
           ],
           "sha256": "26016fda4c0d2cae1488b3eeb83d21ad41dc9b1a3d29d49accf13f6226ad2abf",
           "metrics": {
@@ -586239,8 +586265,8 @@
           "path": "main/board_parts.hpp",
           "language": "cpp",
           "lines": [
-            267,
-            276
+            275,
+            284
           ],
           "sha256": "6ff37e8ce8b11351a9f1b79bc685b42ec2fbf67c0e35e2426b7374af950d2c69",
           "metrics": {
@@ -586265,8 +586291,8 @@
           "path": "main/board_parts.hpp",
           "language": "cpp",
           "lines": [
-            280,
-            289
+            288,
+            297
           ],
           "sha256": "467cf5893fdfce8729a3852f9a735bee8f14e0d4320e826e2c0031d01a5ce6fb",
           "metrics": {
@@ -586291,8 +586317,8 @@
           "path": "main/board_parts.hpp",
           "language": "cpp",
           "lines": [
-            294,
-            306
+            302,
+            314
           ],
           "sha256": "af979aa2b50fb8e163cc2ce645397a95bdbbf89e6ba77bd303d9d35190f72a05",
           "metrics": {
@@ -586317,8 +586343,8 @@
           "path": "main/board_parts.hpp",
           "language": "cpp",
           "lines": [
-            310,
-            323
+            318,
+            331
           ],
           "sha256": "a7b34f41b27723242173e58f6e52a661b4400a299664af1ff962b615a88f0531",
           "metrics": {
@@ -586343,8 +586369,8 @@
           "path": "main/board_parts.hpp",
           "language": "cpp",
           "lines": [
-            327,
-            334
+            335,
+            342
           ],
           "sha256": "e0ec1cfaadc47a3da160af01321395fe74076ad53b4bd03cd11304f741def00f",
           "metrics": {
@@ -586369,8 +586395,8 @@
           "path": "main/board_parts.hpp",
           "language": "cpp",
           "lines": [
-            339,
-            350
+            347,
+            358
           ],
           "sha256": "8a3712dcbd72e6713d2e6e5ae3c6398b19cd440f8de5834e6d8dc0b975932d38",
           "metrics": {
@@ -586391,18 +586417,18 @@
         },
         {
           "kind": "class",
-          "name": "firmware::DiagRoute",
+          "name": "firmware::ApiSources",
           "path": "main/board_parts.hpp",
           "language": "cpp",
           "lines": [
-            354,
-            362
+            362,
+            367
           ],
-          "sha256": "b263abde19f7572bc92c7d7cc021072b84e51120faff6ab63ed81fe572668909",
+          "sha256": "db684d0fdbbd4c59fa469524bedd22eb21b707eeec810028b990bf77c86f76a7",
           "metrics": {
             "field_count": 2,
-            "method_count": 1,
-            "length_lines": 9,
+            "method_count": 0,
+            "length_lines": 6,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
@@ -586412,7 +586438,33 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "F885-26F6-E780-EC20",
+          "stamp": "C0B5-AE48-73FC-564D",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "firmware::DiagRoute",
+          "path": "main/board_parts.hpp",
+          "language": "cpp",
+          "lines": [
+            371,
+            383
+          ],
+          "sha256": "4be6ddf2bdf90dba8d5e3be3fb0ca037f49d260db9e174def29648ac623da7a6",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 1,
+            "length_lines": 13,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BD02-0A63-95C5-E75A",
           "children": []
         },
         {
@@ -586421,10 +586473,10 @@
           "path": "main/board_parts.hpp",
           "language": "cpp",
           "lines": [
-            366,
-            375
+            387,
+            396
           ],
-          "sha256": "ce236a09791af6edf0a2366f35a6a8d88c7d007ff4e668539bf30349beee6d56",
+          "sha256": "8b75bd3b97585bc3a05348c4e9544c0c7b67f5436c8729c78513657f03d9299e",
           "metrics": {
             "field_count": 2,
             "method_count": 1,
@@ -586438,7 +586490,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "D40B-E3F4-29C3-76C6",
+          "stamp": "C790-FDA6-C480-A6FB",
           "children": []
         },
         {
@@ -586447,10 +586499,10 @@
           "path": "main/board_parts.hpp",
           "language": "cpp",
           "lines": [
-            382,
-            402
+            403,
+            423
           ],
-          "sha256": "805581a39eedb09c9971dbdbbbf97f811a43cdc1e993894dc90c501676d4d16e",
+          "sha256": "1047da72b8a8a7c2e188e626fad383ff1b5a1e69c47ef54bedb59fccf0510246",
           "metrics": {
             "field_count": 7,
             "method_count": 1,
@@ -586464,7 +586516,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "0D83-AEA1-07ED-F353",
+          "stamp": "0635-CAFD-D5F8-290C",
           "children": []
         },
         {
@@ -586473,8 +586525,8 @@
           "path": "main/board_parts.hpp",
           "language": "cpp",
           "lines": [
-            407,
-            414
+            428,
+            435
           ],
           "sha256": "9aa1c91396f98433c0a3779c1b91a4f2d8a4f6ae4fffabaf30781dc218f93692",
           "metrics": {
@@ -586499,8 +586551,8 @@
           "path": "main/board_parts.hpp",
           "language": "cpp",
           "lines": [
-            419,
-            431
+            440,
+            452
           ],
           "sha256": "a31cf8323c711f52270f849b34623e49624fe5c8db94c33fc84695b355b1570a",
           "metrics": {
@@ -586525,10 +586577,10 @@
           "path": "main/board_parts.hpp",
           "language": "cpp",
           "lines": [
-            436,
-            457
+            457,
+            478
           ],
-          "sha256": "d801c73811657ec1d0114c8e885a9ecc3e378eb566a06ed45c8a34ccf855429b",
+          "sha256": "612b401bd3adf426a628317315c38d7724917f8f88773590b9cb9ac58440d666",
           "metrics": {
             "field_count": 7,
             "method_count": 1,
@@ -586542,7 +586594,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "5D22-1BD9-4691-3C5A",
+          "stamp": "BAD4-3BBA-6C83-8936",
           "children": []
         }
       ]
@@ -587320,6 +587372,1103 @@
       "certified": true,
       "stamp": "29A5-E4BE-5254-A353",
       "children": []
+    },
+    {
+      "kind": "module",
+      "name": "main/fs_wiring.cpp",
+      "path": "main/fs_wiring.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        162
+      ],
+      "sha256": "36318388fd175c582207f1f0226161918e3dd940f5f0f3b83155c8b2aff67a95",
+      "metrics": {
+        "length_lines": 147,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "446F-3DF9-3FC3-D386",
+      "children": [
+        {
+          "kind": "function",
+          "name": "firmware::stepList",
+          "path": "main/fs_wiring.cpp",
+          "language": "cpp",
+          "lines": [
+            25,
+            29
+          ],
+          "sha256": "a1fc27bec4f4365a7def2332d2ad25d5d8a3df3a5adaee79b11fb6bf98cc698b",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 5,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F398-C12A-77EF-CC11",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "firmware::FsFlash",
+          "path": "main/fs_wiring.cpp",
+          "language": "cpp",
+          "lines": [
+            35,
+            35
+          ],
+          "sha256": "2ea674de3a81ba1f49c58bd36272b5c2166b4d1b6ab8033ebb6b62f55ec8a97a",
+          "metrics": {
+            "length_lines": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F7F5-4D38-251A-2091",
+          "children": [
+            {
+              "kind": "function",
+              "name": "firmware::FsFlash::FsFlash",
+              "path": "main/fs_wiring.cpp",
+              "language": "cpp",
+              "lines": [
+                35,
+                35
+              ],
+              "sha256": "7836c32554818af9182fb5ab52a28d512c3ac0717c9bd3605a39abd25958677a",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 54,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "033E-C4EA-108E-A983",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "firmware::FsSignals",
+          "path": "main/fs_wiring.cpp",
+          "language": "cpp",
+          "lines": [
+            39,
+            42
+          ],
+          "sha256": "779034cfe7bf7c235c2d9caefa625d026ad92900c3a30d58fb2824f4cb885ad3",
+          "metrics": {
+            "length_lines": 4
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4446-845B-CF3B-B492",
+          "children": [
+            {
+              "kind": "function",
+              "name": "firmware::FsSignals::FsSignals",
+              "path": "main/fs_wiring.cpp",
+              "language": "cpp",
+              "lines": [
+                39,
+                42
+              ],
+              "sha256": "7df113a1a497a397b2d1f4557c62ba8448fdcb69059285aeb540d271d79503aa",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 4,
+                "max_line_width": 72,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "467E-A748-90E2-AFFA",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "firmware::FsCore",
+          "path": "main/fs_wiring.cpp",
+          "language": "cpp",
+          "lines": [
+            46,
+            59
+          ],
+          "sha256": "8811d2db94935d7c409ae76b8d47512e45a1c03c757d40bb1f1bc767c9f886d7",
+          "metrics": {
+            "length_lines": 14
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1590-F776-AE51-0E2B",
+          "children": [
+            {
+              "kind": "function",
+              "name": "firmware::FsCore::FsCore",
+              "path": "main/fs_wiring.cpp",
+              "language": "cpp",
+              "lines": [
+                46,
+                59
+              ],
+              "sha256": "958bc5abe1adc28d1949953d862e401179f1bcabc8c75900b52a1337b35dad79",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 14,
+                "max_line_width": 72,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "9166-CDA9-880B-6274",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "firmware::FsRunner",
+          "path": "main/fs_wiring.cpp",
+          "language": "cpp",
+          "lines": [
+            63,
+            71
+          ],
+          "sha256": "6befa0c498609390883977acd0d5811ed269994d3acfa6dc919b695374449d1d",
+          "metrics": {
+            "length_lines": 9
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6026-9EFE-81C0-1B10",
+          "children": [
+            {
+              "kind": "function",
+              "name": "firmware::FsRunner::FsRunner",
+              "path": "main/fs_wiring.cpp",
+              "language": "cpp",
+              "lines": [
+                63,
+                71
+              ],
+              "sha256": "d221375a2c731e1ffd199e0395456295844517d0a147a22d54d42fcb8181cd7b",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 4,
+                "length_lines": 9,
+                "max_line_width": 70,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [
+                {
+                  "rule_id": "CC-001",
+                  "severity": "info",
+                  "title": "Preferably at most 3 arguments",
+                  "metric": "parameter_count",
+                  "value": 4,
+                  "threshold": 3,
+                  "operator": "<=",
+                  "line": 63,
+                  "suppressed": false
+                }
+              ],
+              "score": 98,
+              "level": "gold",
+              "certified": true,
+              "stamp": "8FA6-E983-8E9F-791D",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "firmware::FsStack",
+          "path": "main/fs_wiring.cpp",
+          "language": "cpp",
+          "lines": [
+            75,
+            80
+          ],
+          "sha256": "fc9a6f4c0900a7041818a8799b4a221aa67d76b65a747e2682513e9bd0a279c4",
+          "metrics": {
+            "length_lines": 6
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0368-25F2-8E27-BBA4",
+          "children": [
+            {
+              "kind": "function",
+              "name": "firmware::FsStack::FsStack",
+              "path": "main/fs_wiring.cpp",
+              "language": "cpp",
+              "lines": [
+                75,
+                80
+              ],
+              "sha256": "b650b1e0187174d34380663f4d44e1e1f5208f19013c4609d0a4a92ba50ebfd9",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 4,
+                "length_lines": 6,
+                "max_line_width": 73,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [
+                {
+                  "rule_id": "CC-001",
+                  "severity": "info",
+                  "title": "Preferably at most 3 arguments",
+                  "metric": "parameter_count",
+                  "value": 4,
+                  "threshold": 3,
+                  "operator": "<=",
+                  "line": 75,
+                  "suppressed": false
+                }
+              ],
+              "score": 98,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D373-B8CE-D9AA-D458",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "firmware::FsSide",
+          "path": "main/fs_wiring.cpp",
+          "language": "cpp",
+          "lines": [
+            84,
+            120
+          ],
+          "sha256": "a38165c6e2cd89d71bf311a8ee6cbb44cf340aaee5a576f1c320fa24a88091a4",
+          "metrics": {
+            "length_lines": 34
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6382-16EB-ED4B-39C4",
+          "children": [
+            {
+              "kind": "function",
+              "name": "firmware::FsSide::FsSide",
+              "path": "main/fs_wiring.cpp",
+              "language": "cpp",
+              "lines": [
+                84,
+                88
+              ],
+              "sha256": "cdf6a764da17cb37fac7cea1383bb3949eb6b2eda33ccfa1fc0121bf0af626bd",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 3,
+                "length_lines": 5,
+                "max_line_width": 57,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D8A2-600C-5264-60E5",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "firmware::FsSide::start",
+              "path": "main/fs_wiring.cpp",
+              "language": "cpp",
+              "lines": [
+                94,
+                103
+              ],
+              "sha256": "3f1daf9833a3d10175189a84bc0f42522e5af9d40650726632ef4892ef4cca10",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 10,
+                "max_line_width": 62,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 6,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "28C5-D02C-7469-D1B7",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "firmware::FsSide::tick",
+              "path": "main/fs_wiring.cpp",
+              "language": "cpp",
+              "lines": [
+                108,
+                113
+              ],
+              "sha256": "274d80e40fdbb0f93bcd7636375fc07b70f758577b36371ad2b38a15f542bfb5",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 6,
+                "max_line_width": 54,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D4F6-BCC9-4E3F-FEFB",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "firmware::FsSide::snapshot",
+              "path": "main/fs_wiring.cpp",
+              "language": "cpp",
+              "lines": [
+                116,
+                120
+              ],
+              "sha256": "a615e520d10fbf7ff7814ba4e27660f7fa51e854928bdfa47b8941a403299cfb",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 76,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "3523-320D-1670-E21E",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "firmware::FsHealthCard",
+          "path": "main/fs_wiring.cpp",
+          "language": "cpp",
+          "lines": [
+            123,
+            136
+          ],
+          "sha256": "ad4b1edbfeef674817d44f1e840c985101d12ab75866c11a18eacac7dce3834b",
+          "metrics": {
+            "length_lines": 13
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BC4A-6625-6271-2DC0",
+          "children": [
+            {
+              "kind": "function",
+              "name": "firmware::FsHealthCard::name",
+              "path": "main/fs_wiring.cpp",
+              "language": "cpp",
+              "lines": [
+                123,
+                126
+              ],
+              "sha256": "b7cbf9272aa096dc92ec56b883d77c55345c35f6f676c31e84d8e6a4c0186ce6",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 66,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "490C-B003-9F01-0F02",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "firmware::FsHealthCard::renderValue",
+              "path": "main/fs_wiring.cpp",
+              "language": "cpp",
+              "lines": [
+                129,
+                136
+              ],
+              "sha256": "f923956274f6b0ac42d85c1fcd91b08102c0731599cc0ac478b1135d738b7f54",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 8,
+                "max_line_width": 67,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "4716-861D-D00B-ADE3",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "firmware::FsDiagEntry",
+          "path": "main/fs_wiring.cpp",
+          "language": "cpp",
+          "lines": [
+            140,
+            148
+          ],
+          "sha256": "ebf2a290cefefa2947029e5372f57d4992f414aeae2ab1f1c1b766d71ba4ad37",
+          "metrics": {
+            "length_lines": 9
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "632C-1EF1-B294-8317",
+          "children": [
+            {
+              "kind": "function",
+              "name": "firmware::FsDiagEntry::diagnostics",
+              "path": "main/fs_wiring.cpp",
+              "language": "cpp",
+              "lines": [
+                140,
+                148
+              ],
+              "sha256": "f3ac098125fab42ec128876b20ab39bd81f0dddd321cee47e1ab2f843b28f4c5",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 9,
+                "max_line_width": 56,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "58D4-2E33-7398-9FF3",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "firmware::ServicesLoop",
+          "path": "main/fs_wiring.cpp",
+          "language": "cpp",
+          "lines": [
+            153,
+            160
+          ],
+          "sha256": "53671fb273220cf48d4dfab6e75079cc7df0ed5b304086bb4ebb4e7f77cc83b9",
+          "metrics": {
+            "length_lines": 8
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5E7F-08F2-3344-C218",
+          "children": [
+            {
+              "kind": "function",
+              "name": "firmware::ServicesLoop::ServicesLoop",
+              "path": "main/fs_wiring.cpp",
+              "language": "cpp",
+              "lines": [
+                153,
+                160
+              ],
+              "sha256": "071ca3ece76de8bd86cc6569f9781a104b17abf3cd9f15365417f5d61f64ba40",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 4,
+                "length_lines": 8,
+                "max_line_width": 76,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [
+                {
+                  "rule_id": "CC-001",
+                  "severity": "info",
+                  "title": "Preferably at most 3 arguments",
+                  "metric": "parameter_count",
+                  "value": 4,
+                  "threshold": 3,
+                  "operator": "<=",
+                  "line": 153,
+                  "suppressed": false
+                }
+              ],
+              "score": 98,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D1DE-1140-4148-E47B",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "main/fs_wiring.hpp",
+      "path": "main/fs_wiring.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        188
+      ],
+      "sha256": "e6999c520c9bb97bb57914f524b0407dd38ec1c3370465450c0fe50795b5592e",
+      "metrics": {
+        "length_lines": 176,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "DD06-4461-F768-741D",
+      "children": [
+        {
+          "kind": "class",
+          "name": "firmware::FsFlash",
+          "path": "main/fs_wiring.hpp",
+          "language": "cpp",
+          "lines": [
+            35,
+            43
+          ],
+          "sha256": "426bf3db793ce7db9df436f418ea99c37ab14214306a783143f899cb9e0276e9",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 1,
+            "length_lines": 9,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7C58-E7D0-8CB0-105B",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "firmware::FsSignals",
+          "path": "main/fs_wiring.hpp",
+          "language": "cpp",
+          "lines": [
+            47,
+            57
+          ],
+          "sha256": "cb8f899b75974e012ac5d5089dd542d38f5cadaeef7ea4177481df8ffc1c249a",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 1,
+            "length_lines": 11,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D6CA-D4BA-21D9-9F97",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "firmware::FsCore",
+          "path": "main/fs_wiring.hpp",
+          "language": "cpp",
+          "lines": [
+            61,
+            73
+          ],
+          "sha256": "bb2bcdadc9ab7db4eb586bccf7ff17cee40f6322f72a2f0cd6b4204067a56ba8",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 1,
+            "length_lines": 13,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5A85-212F-71D2-0497",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "firmware::FsRunner",
+          "path": "main/fs_wiring.hpp",
+          "language": "cpp",
+          "lines": [
+            77,
+            86
+          ],
+          "sha256": "c162680000d1d6befea600caebb7d17b0231369e6b24d36050903ae059de566f",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 1,
+            "length_lines": 10,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2654-2ADC-B84C-2E16",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "firmware::FsStack",
+          "path": "main/fs_wiring.hpp",
+          "language": "cpp",
+          "lines": [
+            90,
+            99
+          ],
+          "sha256": "438a25367458807c8cdd2bc2338720aa79a8bb2097a4bc87bc7b53e5e84371d4",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 1,
+            "length_lines": 10,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7171-A2FE-A44F-D380",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "firmware::FsSide",
+          "path": "main/fs_wiring.hpp",
+          "language": "cpp",
+          "lines": [
+            104,
+            131
+          ],
+          "sha256": "151d215fe5195aac725f8a1f74da59b54c8f79c7770e397e3470ef9b99c3ff57",
+          "metrics": {
+            "field_count": 5,
+            "method_count": 4,
+            "length_lines": 28,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 6
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "AE61-2462-ED04-C3C6",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "firmware::FsHealthCard",
+          "path": "main/fs_wiring.hpp",
+          "language": "cpp",
+          "lines": [
+            136,
+            149
+          ],
+          "sha256": "4bdd6dfb0403a1429aa905c5f26579151b2fc4a3c1474d04eed7a505b073e714",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 3,
+            "length_lines": 13,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 2,
+            "weighted_complexity": 4
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 2,
+              "threshold": 0,
+              "operator": "==",
+              "line": 136,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "793C-96FD-F082-7E3A",
+          "children": [
+            {
+              "kind": "function",
+              "name": "firmware::FsHealthCard::bind",
+              "path": "main/fs_wiring.hpp",
+              "language": "cpp",
+              "lines": [
+                140,
+                140
+              ],
+              "sha256": "c9216c2e01606c67c4bc8abd102d1ac6cc5084931c04d75c1f93ef9ab97d1cbc",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 1,
+                "max_line_width": 61,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "6B27-2BC6-2B50-94A5",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "firmware::FsDiagEntry",
+          "path": "main/fs_wiring.hpp",
+          "language": "cpp",
+          "lines": [
+            153,
+            168
+          ],
+          "sha256": "e84430d0e2dd4c0d3773157e075063c6679097b86a00c7ebe39a70e4755a7c99",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 2,
+            "length_lines": 15,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 1,
+            "weighted_complexity": 3
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 1,
+              "threshold": 0,
+              "operator": "==",
+              "line": 153,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "45B0-158B-50A9-5D8C",
+          "children": [
+            {
+              "kind": "function",
+              "name": "firmware::FsDiagEntry::FsDiagEntry",
+              "path": "main/fs_wiring.hpp",
+              "language": "cpp",
+              "lines": [
+                157,
+                160
+              ],
+              "sha256": "fefd09e371b5bf1e0c956713eca8fa53a297be10e24fbdb209f6263485d2f4f1",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 4,
+                "max_line_width": 75,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "4173-E59A-A1BE-FBC6",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "firmware::ServicesLoop",
+          "path": "main/fs_wiring.hpp",
+          "language": "cpp",
+          "lines": [
+            173,
+            186
+          ],
+          "sha256": "a69bf8ae8766cb311ad010a46cf8a81732e04269ef1f6f51ee0d9fc7abd28f4d",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 1,
+            "length_lines": 14,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9910-4CA8-5CCA-3D2F",
+          "children": []
+        }
+      ]
     },
     {
       "kind": "module",
@@ -588745,7 +589894,7 @@
         2,
         131
       ],
-      "sha256": "8745bcfdc01b26ffb646ffd0e81b04a1b0e4d3bcaf5e44481cb323cb390c4128",
+      "sha256": "be8f8674eaca22832c79593d676a5c7f0f580eb812e57e2991e54c8c8ae56da0",
       "metrics": {
         "length_lines": 120,
         "max_line_width": 75,
@@ -588758,7 +589907,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "477F-5116-CBDA-9163",
+      "stamp": "2D27-04F0-9E4B-F466",
       "children": [
         {
           "kind": "function",
@@ -589049,7 +590198,7 @@
             107,
             117
           ],
-          "sha256": "5d2bfc536880e6bfe53ba6e6d4ecf3e8cea108aae72777a7abdda6ca86df64a5",
+          "sha256": "81415bbf89b404a448626fb0453f91dafa20f632540404d70e472108ccef0c0e",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 1,
@@ -589072,7 +590221,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "653B-DB81-250D-0509",
+          "stamp": "DE67-1D9C-6289-B150",
           "children": []
         },
         {
@@ -591788,12 +592937,12 @@
       "language": "cpp",
       "lines": [
         2,
-        60
+        34
       ],
-      "sha256": "c229a45e5ab137a1b645dec2f786ea8a5ce50e7b622d94c14db3321d39a7909a",
+      "sha256": "20051ba36cb76886fb747419a3bb092b44671ccbb3ee6ed9b8277770d5d97244",
       "metrics": {
-        "length_lines": 54,
-        "max_line_width": 75,
+        "length_lines": 30,
+        "max_line_width": 73,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -591803,51 +592952,16 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "43A1-E345-0EEF-AF90",
+      "stamp": "4C2A-D628-4E01-96A1",
       "children": [
-        {
-          "kind": "function",
-          "name": "firmware::stepList",
-          "path": "main/u3_wiring.cpp",
-          "language": "cpp",
-          "lines": [
-            18,
-            22
-          ],
-          "sha256": "a1fc27bec4f4365a7def2332d2ad25d5d8a3df3a5adaee79b11fb6bf98cc698b",
-          "metrics": {
-            "cyclomatic_complexity": 1,
-            "parameter_count": 1,
-            "length_lines": 5,
-            "max_line_width": 73,
-            "generic_name": false,
-            "swallowed_errors": 0,
-            "magic_numbers": 0,
-            "max_nesting": 0,
-            "return_count": 1,
-            "boolean_parameters": 0,
-            "activated_objects": 0,
-            "global_statements": 0,
-            "mixes_command_and_query": false,
-            "has_docstring": true,
-            "is_public": false,
-            "duplicate_count": 0
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "62D0-8108-9CF1-3A25",
-          "children": []
-        },
         {
           "kind": "class",
           "name": "firmware::U3Bus",
           "path": "main/u3_wiring.cpp",
           "language": "cpp",
           "lines": [
-            28,
-            31
+            10,
+            13
           ],
           "sha256": "471270ec70933f0828336a1f69d364a1a2f8e614515346c4962a6e0285300369",
           "metrics": {
@@ -591865,8 +592979,8 @@
               "path": "main/u3_wiring.cpp",
               "language": "cpp",
               "lines": [
-                28,
-                31
+                10,
+                13
               ],
               "sha256": "8a389277b5c4ba1a741961adb5be7c2bd748a246d5a1aac68a00c1283a1a6556",
               "metrics": {
@@ -591902,8 +593016,8 @@
           "path": "main/u3_wiring.cpp",
           "language": "cpp",
           "lines": [
-            36,
-            50
+            18,
+            32
           ],
           "sha256": "9a816ce6d6206fd8b3ba1f33f2a5d95e4b581cbfe61c773b9f689f5c62c10fdc",
           "metrics": {
@@ -591921,8 +593035,8 @@
               "path": "main/u3_wiring.cpp",
               "language": "cpp",
               "lines": [
-                36,
-                44
+                18,
+                26
               ],
               "sha256": "107fc1d2c1d3b04abb293baa8001bca215f1d1abf0058a9f57c7d7cdec426b49",
               "metrics": {
@@ -591956,8 +593070,8 @@
               "path": "main/u3_wiring.cpp",
               "language": "cpp",
               "lines": [
-                47,
-                50
+                29,
+                32
               ],
               "sha256": "da29c5f35e520ae28b1b1a7be2728a4509a191bc1f89c419898cd07325626dfa",
               "metrics": {
@@ -591986,62 +593100,6 @@
               "children": []
             }
           ]
-        },
-        {
-          "kind": "class",
-          "name": "firmware::ServicesLoop",
-          "path": "main/u3_wiring.cpp",
-          "language": "cpp",
-          "lines": [
-            54,
-            58
-          ],
-          "sha256": "7299ed47f40f91b483a53e4967dc5851f60d074e696dd820c4cb842b2c755d03",
-          "metrics": {
-            "length_lines": 5
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "D3A0-743C-B2E7-2E80",
-          "children": [
-            {
-              "kind": "function",
-              "name": "firmware::ServicesLoop::ServicesLoop",
-              "path": "main/u3_wiring.cpp",
-              "language": "cpp",
-              "lines": [
-                54,
-                58
-              ],
-              "sha256": "eedc14a5c384911a93ab243408a22167593084a4bef07e8e26a880f4ddeec439",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 2,
-                "length_lines": 5,
-                "max_line_width": 59,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 0,
-                "boolean_parameters": 0,
-                "activated_objects": 2,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": true,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "B996-3564-1071-9C92",
-              "children": []
-            }
-          ]
         }
       ]
     },
@@ -592052,11 +593110,11 @@
       "language": "cpp",
       "lines": [
         2,
-        89
+        75
       ],
-      "sha256": "d417d4d85513eee293d3f307ad9c49bd714e7e396b7bf34d1441ab2092c6e872",
+      "sha256": "2a3a37524bed2282ed9a011d4bc525b4c8b53d61715aac0d4463e2d3ea03eadd",
       "metrics": {
-        "length_lines": 84,
+        "length_lines": 71,
         "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -592067,7 +593125,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "6C10-256C-0605-FD11",
+      "stamp": "8AB3-3EFE-B06B-2E67",
       "children": [
         {
           "kind": "class",
@@ -592146,32 +593204,6 @@
           "certified": true,
           "stamp": "E687-78D4-A5D5-53A2",
           "children": []
-        },
-        {
-          "kind": "class",
-          "name": "firmware::ServicesLoop",
-          "path": "main/u3_wiring.hpp",
-          "language": "cpp",
-          "lines": [
-            77,
-            87
-          ],
-          "sha256": "e883e0db190c38ed5f1dba1b6920c71c5f6b60e4dcf44fda444bf550f252e18c",
-          "metrics": {
-            "field_count": 2,
-            "method_count": 1,
-            "length_lines": 11,
-            "has_docstring": true,
-            "is_public": true,
-            "undocumented_public_members": 0,
-            "weighted_complexity": 1
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "B508-FF0C-66A4-82FF",
-          "children": []
         }
       ]
     },
@@ -592182,11 +593214,11 @@
       "language": "cpp",
       "lines": [
         2,
-        473
+        475
       ],
-      "sha256": "4b8b496c02b70336903d340f6c91b2e49ddb431ce7b9993a6f1c9e8e082a9b0c",
+      "sha256": "ba1d80d7897ee2cff6f347834856718980812cb93fa6f587722fa2e820aff798",
       "metrics": {
-        "length_lines": 443,
+        "length_lines": 445,
         "max_line_width": 79,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -592197,7 +593229,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "5D1B-A73B-9106-460F",
+      "stamp": "5C59-ABD4-DFB8-7ACE",
       "children": [
         {
           "kind": "function",
@@ -592453,12 +593485,12 @@
             108,
             119
           ],
-          "sha256": "18b84a401ae33f24fa441612461828a867181f8cbd23b88a48cce14362e32065",
+          "sha256": "490d6ea6e19cc9ccdf37021aa460bbc2e4629d4f07cde417e0eef704c5ff4721",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 2,
             "length_lines": 12,
-            "max_line_width": 67,
+            "max_line_width": 68,
             "generic_name": false,
             "swallowed_errors": 0,
             "magic_numbers": 0,
@@ -592476,7 +593508,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "D0CD-39CC-4B5B-97EC",
+          "stamp": "ABAE-4E4D-4524-E4A7",
           "children": []
         },
         {
@@ -592964,7 +593996,7 @@
             273,
             293
           ],
-          "sha256": "5d53394822ae433b1308b70eff55679ed890fdc4f319163d05a88608f2f3cf08",
+          "sha256": "da4633bc94076b32d95144c558e2edc259696f5ffb6579c7152942d4a02c0f9b",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 2,
@@ -592987,7 +594019,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "9ABA-8947-844E-67A5",
+          "stamp": "4EB1-41CD-3FDC-941C",
           "children": []
         },
         {
@@ -593144,17 +594176,17 @@
           "language": "cpp",
           "lines": [
             341,
-            362
+            363
           ],
-          "sha256": "56775c448ec61c1608c0e3eb2b1e88dbe5fccff5c13d89e92cd7e98c2ed310df",
+          "sha256": "bbc147f9deaa8ab1655ff978f577ff849551c872d0fbfe8ddc8c4acee5c9baed",
           "metrics": {
-            "length_lines": 22
+            "length_lines": 23
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "63CE-844E-C5F2-297E",
+          "stamp": "CAC3-4D5E-79A5-D49B",
           "children": [
             {
               "kind": "function",
@@ -593163,13 +594195,13 @@
               "language": "cpp",
               "lines": [
                 341,
-                362
+                363
               ],
-              "sha256": "5b498da54234240ef19d9ae31b34d4413fb7665248dc60d0289868a0d4c5b3f2",
+              "sha256": "cbf1ec9dabc1c47cd4a25f684a1f4ec2d5cbc826f1130b119515360f9c5ac733",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 0,
-                "length_lines": 22,
+                "length_lines": 23,
                 "max_line_width": 79,
                 "generic_name": false,
                 "swallowed_errors": 0,
@@ -593177,7 +594209,7 @@
                 "max_nesting": 0,
                 "return_count": 0,
                 "boolean_parameters": 0,
-                "activated_objects": 0,
+                "activated_objects": 2,
                 "global_statements": 0,
                 "mixes_command_and_query": false,
                 "has_docstring": true,
@@ -593188,7 +594220,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "2FFB-25E8-2713-75C5",
+              "stamp": "82A7-5183-C858-3BF0",
               "children": []
             }
           ]
@@ -593199,8 +594231,8 @@
           "path": "main/wiring.cpp",
           "language": "cpp",
           "lines": [
-            367,
-            370
+            368,
+            371
           ],
           "sha256": "f43b290557eee5d3a49e226bbeeb22bdbf7cc36d88077631771403e4a5337cd4",
           "metrics": {
@@ -593234,8 +594266,8 @@
           "path": "main/wiring.cpp",
           "language": "cpp",
           "lines": [
-            377,
-            383
+            378,
+            384
           ],
           "sha256": "2a5c1282b760c88a80e4bb6613db3b7935e9efd51869d93aa505d34b9e93d448",
           "metrics": {
@@ -593269,8 +594301,8 @@
           "path": "main/wiring.cpp",
           "language": "cpp",
           "lines": [
-            389,
-            405
+            390,
+            406
           ],
           "sha256": "5cff2496732915b4165426da3eb8efaaf655a5bcb3e2188bd255a3875e56e43a",
           "metrics": {
@@ -593304,14 +594336,14 @@
           "path": "main/wiring.cpp",
           "language": "cpp",
           "lines": [
-            414,
-            428
+            415,
+            430
           ],
-          "sha256": "fe6d3e119ddea05b97ea26232970efb5d605322e0dbc824160601529779e5653",
+          "sha256": "cd5dd8ee17b92b886f6afb6831c6eb3156ec4f1081d171b5a30603d78be1c154",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 1,
-            "length_lines": 15,
+            "length_lines": 16,
             "max_line_width": 76,
             "generic_name": false,
             "swallowed_errors": 0,
@@ -593330,7 +594362,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "6302-6FA7-666E-473F",
+          "stamp": "29EF-EA16-5A3C-8F53",
           "children": []
         },
         {
@@ -593339,8 +594371,8 @@
           "path": "main/wiring.cpp",
           "language": "cpp",
           "lines": [
-            435,
-            441
+            437,
+            443
           ],
           "sha256": "85c02ab5a9f46631aad1f9a005eb8e4d9cf85722a5dea603a5c4c78807e04d21",
           "metrics": {
@@ -593374,8 +594406,8 @@
           "path": "main/wiring.cpp",
           "language": "cpp",
           "lines": [
-            448,
-            471
+            450,
+            473
           ],
           "sha256": "8850d9c78f524861f4343ea7dd4748194d3e6fe230314517c89aa5f1fd0871d3",
           "metrics": {
@@ -593980,7 +595012,7 @@
             457,
             475
           ],
-          "sha256": "3f6e3d02363f2d9c00f6ee253bfbd87ba667ff8f68bc46706e27cd5eaefd8327",
+          "sha256": "5bbf33c9aeafdb0702bd5ea62d4c1fa81a234a8b4c6ca5043ffbfd2952372fab",
           "metrics": {
             "field_count": 7,
             "method_count": 1,
@@ -593994,7 +595026,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "6A43-7A79-5E18-5ABB",
+          "stamp": "A9C2-6911-CCDB-50DD",
           "children": []
         }
       ]
@@ -598419,5 +599451,5 @@
       ]
     }
   ],
-  "certificate_id": "50CF-BB15-1E35-E153"
+  "certificate_id": "1022-7644-9525-B698"
 }
