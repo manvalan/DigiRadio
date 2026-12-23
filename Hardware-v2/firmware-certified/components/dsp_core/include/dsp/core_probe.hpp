@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5F58-2D90-BB7B-8B0D
+// uses-cert: stamp-file GOLD 1FB4-12E6-E7A9-31B8
 /// @file
 /// Core probe over the core status register.
 #pragma once
@@ -13,7 +13,7 @@ namespace dsp {
 
 /// Asks the chip on every check and keeps nothing: a bus failure or a silent
 /// chip never counts as running.
-// uses-cert: stamp GOLD DC2F-95E3-6779-5CD9
+// uses-cert: stamp GOLD 96A0-A4F6-7A49-29BB
 class CoreProbe final : public ICoreProbe {
 public:
     /// Uses the registers, which must outlive this object.
@@ -21,7 +21,7 @@ public:
     explicit CoreProbe(const AdauRegisters& registers) noexcept
         : registers_(registers) {}
 
-    /// Unhealthy for a silent chip, CoreNotRunning for another value, the
+    /// Unhealthy for a silent chip, CoreNotRunning for an idle state, the
     /// cause of the bus when the read fails.
     [[nodiscard]] std::expected<CoreStatusWord, DspError>
     check() const override;

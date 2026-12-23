@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4DAC-2389-C414-205D
+// uses-cert: stamp-file GOLD 1249-6454-FE2E-1F3A
 /// @file
 /// Host tests of the DSP program download: synthetic images and the real one.
 
@@ -14,6 +14,7 @@
 #include "dsp/audio_constants.hpp"
 #include "dsp/program_loader.hpp"
 #include "dsp/safeload.hpp"
+#include "core_status_test_constants.hpp"
 #include "dsp_test_constants.hpp"
 #include "fakes.hpp"
 
@@ -278,6 +279,18 @@ TEST_F(ProgramLoaderTest, RefusesACoreThatDoesNotRun)
     const Outcome done = load(imageOf({delayOf()}));
     ASSERT_FALSE(done);
     EXPECT_EQ(done.error(), dsp::DspError::CoreNotRunning);
+}
+
+/// The chip sleeps between two samples: the legacy driver takes that, and a
+/// brief stall, as running, so the download succeeds.
+// uses-cert: stamp GOLD 7F2F-BBA9-475A-ED82
+TEST_F(ProgramLoaderTest, AcceptsEveryStateOfARunningCore)
+{
+    for (const std::uint16_t word : dsp::test::kRunningCoreWords) {
+        answer(dsp::test::kCoreStatusAddress, word);
+        const Outcome done = load(imageOf({delayOf()}));
+        EXPECT_TRUE(done) << word;
+    }
 }
 
 /// A failed write stops the download and is returned.

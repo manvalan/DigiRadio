@@ -9,7 +9,7 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD C7C9-1C11-C995-AA7D
+// uses-cert: stamp GOLD 5A50-33F6-CBD6-1862
 std::expected<CoreStatusWord, DspError> CoreProbe::check() const
 {
     const RegisterRead read = registers_.read16(kRegCoreStatus);

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C5D6-F10A-F67A-3B55
+// uses-cert: stamp-file GOLD DAB4-B1E0-A36D-5FCC
 /// @file
 /// Host tests of the 16-bit register access and of the core probe.
 
@@ -10,6 +10,7 @@
 #include "dsp/adau_registers.hpp"
 #include "dsp/dsp_constants.hpp"
 #include "dsp/core_probe.hpp"
+#include "core_status_test_constants.hpp"
 #include "dsp_test_constants.hpp"
 #include "fakes.hpp"
 
@@ -88,7 +89,7 @@ TEST(AdauRegisters, BusFailureIsReturned)
               dsp::DspError::Spi);
 }
 
-/// The running value is the only answer that proves a running core.
+/// The word of a running core comes back as read.
 // uses-cert: stamp GOLD 8852-C624-0A57-1894
 TEST(CoreProbe, GivesTheWordOfARunningCore)
 {
@@ -96,6 +97,16 @@ TEST(CoreProbe, GivesTheWordOfARunningCore)
     bench.serveCoreStatus(dsp::test::kCoreRunning);
     EXPECT_EQ(bench.probe.check(),
               dsp::CoreStatusWord{dsp::test::kCoreRunning});
+}
+
+/// A sleeping core runs, and the probe gives the word the chip gave.
+// uses-cert: stamp GOLD F041-C12F-BD56-86CA
+TEST(CoreProbe, GivesTheWordOfASleepingCore)
+{
+    Bench bench;
+    bench.serveCoreStatus(dsp::test::kSleepingCore);
+    EXPECT_EQ(bench.probe.check(),
+              dsp::CoreStatusWord{dsp::test::kSleepingCore});
 }
 
 /// A silent chip and a stopped core keep their own cause.
