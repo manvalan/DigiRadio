@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6E34-7CC1-0620-3846
+// uses-cert: stamp-file GOLD 0DE2-AF22-9B59-59E9
 /// @file
 /// Values of the tests of the network list.
 #pragma once
@@ -24,5 +24,8 @@ constexpr std::size_t kCrowd = 25;
 constexpr std::size_t kListed = 20;
 /// Deadline given to the adapter.
 constexpr core::Delay<core::ms> kDeadline{10000};
+
+/// A route deadline shorter than the limit of the adapter.
+constexpr core::Delay<core::ms> kShortDeadline{500};
 
 }  // namespace setup_ap_test
