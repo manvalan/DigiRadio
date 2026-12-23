@@ -1044,6 +1044,8 @@ add_library(power_core
   ../components/power_core/src/max17048_register_io.cpp
   ../components/power_core/src/power_alert.cpp
   ../components/power_core/src/power_monitor.cpp
+  ../components/power_core/src/power_snapshot.cpp
+  ../components/power_core/src/power_health.cpp
   ../components/power_core/src/ota_power_guard.cpp
   ../components/power_core/src/power_boot.cpp
   ../components/power_core/src/analog_control.cpp
@@ -1077,6 +1079,12 @@ add_executable(fault_hold_tests power_core/fault_hold_tests.cpp)
 target_include_directories(fault_hold_tests PRIVATE platform_core)
 target_link_libraries(fault_hold_tests PRIVATE power_core GTest::gtest_main)
 add_test(NAME fault_hold_tests COMMAND fault_hold_tests)
+
+add_executable(power_snapshot_tests power_core/power_snapshot_tests.cpp)
+target_include_directories(power_snapshot_tests PRIVATE platform_core)
+target_link_libraries(power_snapshot_tests PRIVATE power_core
+  GTest::gtest_main)
+add_test(NAME power_snapshot_tests COMMAND power_snapshot_tests)
 
 add_executable(charger_status_tests power_core/charger_status_tests.cpp)
 target_include_directories(charger_status_tests PRIVATE platform_core)

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F9C9-6AC7-76C8-0F49
+// uses-cert: stamp-file GOLD A675-EFCE-F0E9-2DCF
 /// @file
 /// The charge keeper, the power monitor and the analog control, built once
 /// the start knows how the charger start-up ended.
@@ -20,11 +20,12 @@
 #include "power/max17048.hpp"
 #include "power/power_alert.hpp"
 #include "power/power_monitor.hpp"
+#include "power/power_snapshot.hpp"
 
 namespace composition {
 
 /// The drivers and stores the power side is built over. All outlive it.
-// uses-cert: stamp GOLD 8C63-40C6-DA05-CE98
+// uses-cert: stamp GOLD 1E5B-D660-AEE1-BACF
 struct PowerParts {
     /// The charger, configured by the start-up.
     power::Bq25896& charger;
@@ -38,6 +39,8 @@ struct PowerParts {
     platform::AnalogGate& gate;
     /// The stored automatic power-on preference.
     const power::IAnalogPreference& preference;
+    /// Where each tick publishes the power state.
+    power::PowerSnapshotCell& snapshot;
 };
 
 /// What the start knows when the power side is built.
@@ -73,7 +76,7 @@ struct PowerRuntime {
 /// the start; start() builds the runtime once the charger start-up ended;
 /// each tick of the services task polls the chips and applies the boot
 /// preset when the policy allows it, once.
-// uses-cert: stamp GOLD E0A4-4D38-B525-4824
+// uses-cert: stamp GOLD 1497-678A-0160-A769
 class PowerSide final : public core::IPeriodic {
 public:
     /// Takes the parts and the dispatcher; touches nothing.
@@ -92,8 +95,13 @@ public:
     /// The analog control the routes use, valid before start().
     [[nodiscard]] power::IAnalogControl& control() noexcept;
 
-    /// Polls the chips, then applies the boot preset if the policy allows
-    /// it. Does nothing before start().
+    /// The power state for the health card and for the GET routes of the
+    /// app: a whole copy per call, from any task. Valid before start().
+    [[nodiscard]] const power::IPowerSnapshotSource& snapshots()
+        const noexcept;
+
+    /// Polls the chips, publishes the power state, then applies the boot
+    /// preset if the policy allows it. Does nothing before start().
     void tick(core::Instant<core::ms> now) override;
 
 private:

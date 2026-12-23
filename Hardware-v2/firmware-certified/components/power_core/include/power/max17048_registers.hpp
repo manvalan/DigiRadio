@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9E7E-D9AD-FD12-8767
+// uses-cert: stamp-file GOLD F742-62BB-AB62-247A
 /// @file
 /// Registers and scales of the MAX17048 fuel gauge, from the Analog Devices
 /// MAX17048/MAX17049 datasheet. This file holds values only, so that every
@@ -49,5 +49,8 @@ constexpr std::uint64_t kNvPerMv = 1000000;
 constexpr GaugeWord kVersionFamilyMask{0xFFF0};
 /// Family bits of a MAX17048: VERSION reads 0x001x (p.10-11).
 constexpr GaugeWord kVersionFamily{0x0010};
+
+/// Steps of the SOC register in one percent (p.10).
+constexpr std::uint16_t kSocStepsPerPercent = 256;
 
 }  // namespace power

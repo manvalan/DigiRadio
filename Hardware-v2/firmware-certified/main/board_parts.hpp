@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D117-2804-82E2-F8DE
+// uses-cert: stamp-file GOLD 8EF9-3A84-4920-7F91
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -151,10 +151,11 @@ struct Diagnostics {
 
 /// The power stores and the power side: the declared battery, the stored
 /// preference, the dispatcher of the preset token and the side itself.
-// uses-cert: stamp GOLD 1ECB-55B3-5C5C-C038
+// uses-cert: stamp GOLD 2E8C-F6A1-B68A-36DF
 struct PowerStores {
     /// Builds the stores over the NVS seam and the side over the platform.
-    PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs);
+    PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs,
+                power::PowerSnapshotCell& snapshot);
 
     /// The declared battery, in NVS.
     power_shell::NvsBatteryFitment fitment;
@@ -404,7 +405,7 @@ struct ApiSide {
 
 /// What the services read of the start: the network stack, the analog gate
 /// and the Bluetooth speaker.
-// uses-cert: stamp GOLD 0B70-6A78-5646-D623
+// uses-cert: stamp GOLD 560D-C723-BE77-85B8
 struct ServicesViews {
     /// Whether the network stack started.
     const boot::NetworkStackStatusCell& stack;
@@ -414,6 +415,8 @@ struct ServicesViews {
     SystemSources system;
     /// The Bluetooth speaker, built with the board.
     BtPorts bluetooth;
+    /// Where the power state is published.
+    power::PowerSnapshotCell& power;
 };
 
 /// The announcement of the board on the local network, tried again at a slow

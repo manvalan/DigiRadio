@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5BEC-FC16-D1B9-5B92
+// uses-cert: stamp-file GOLD 55FB-5653-3B2A-5CE1
 /// @file
 /// Values that the power tests use. The tests name every number here, so
 /// that no literal other than 0, 1 and 2 appears in a test source.
@@ -6,8 +6,10 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <string_view>
 
 #include "core/quantity.hpp"
+#include "power/max17048.hpp"
 
 namespace power_test {
 
@@ -111,5 +113,19 @@ constexpr std::uint8_t kForbiddingFaultBytes[] = {0x80, 0x20, 0x30, 0x08,
 constexpr std::uint8_t kAllowedFaultBytes[] = {0x00, 0x10, 0x40};
 /// One step of the millisecond clock.
 constexpr core::Delay<core::ms> kTick{1};
+
+/// Reads of the snapshot while another task publishes.
+constexpr int kSnapshotRounds = 20000;
+/// The member of a snapshot with nothing read.
+constexpr std::string_view kUnreadPowerText =
+    R"({"battery_fitted":"no","charge":"unknown","hold_reason":"none",)"
+    R"("faults":null,"soc":null,"cell_mv":null,"gauge":"unknown"})";
+/// A cell at 57 % and 3912 mV.
+constexpr power::BatteryLevel kShownLevel{
+    core::Voltage<core::mV>{3912}, power::StateOfCharge{57 * 256}};
+/// The member of a battery fault with that cell.
+constexpr std::string_view kFaultedPowerText =
+    R"({"battery_fitted":"yes","charge":"off","hold_reason":"fault",)"
+    R"("faults":"0x08","soc":57,"cell_mv":3912,"gauge":"present"})";
 
 }  // namespace power_test

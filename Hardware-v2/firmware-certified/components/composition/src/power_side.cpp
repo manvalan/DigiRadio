@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D87F-FF66-8901-43A1
+// uses-cert: stamp-file GOLD A8CC-628E-AF6E-DEBA
 /// @file
 /// The charge keeper, the power monitor and the analog control, built once
 /// the start knows how the charger start-up ended.
@@ -30,21 +30,27 @@ PowerRuntime::PowerRuntime(const PowerParts& parts,
     monitor.observe(facts.observers);
 }
 
-// uses-cert: stamp GOLD DD90-4B0F-B6A5-1FB9
+// uses-cert: stamp GOLD 75AC-28C8-91DD-D17C
 PowerSide::PowerSide(const PowerParts& parts,
                      const commands::CommandDispatcher& dispatcher) noexcept
     : parts_{parts}, dispatcher_{dispatcher}, late_{parts.preference}
 {
 }
 
-// uses-cert: stamp GOLD 31B0-0E24-0737-C838
+// uses-cert: stamp GOLD 6C8B-B56D-E2DE-DF62
 void PowerSide::start(const StartFacts& facts)
 {
     runtime_.emplace(parts_, latch_, facts);
     late_.attach(runtime_->control);
 }
 
-// uses-cert: stamp GOLD DF40-5425-8A0F-C71D
+// uses-cert: stamp GOLD 19E5-1B4C-CF89-17F2
+const power::IPowerSnapshotSource& PowerSide::snapshots() const noexcept
+{
+    return parts_.snapshot;
+}
+
+// uses-cert: stamp GOLD CC14-D396-1F04-9CA7
 platform::PlatformStatus PowerSide::markBootComplete(
     core::Instant<core::ms> now)
 {
@@ -54,13 +60,13 @@ platform::PlatformStatus PowerSide::markBootComplete(
     return runtime_->autoPolicy.markBootComplete(now);
 }
 
-// uses-cert: stamp GOLD 41F3-44FB-EC85-FEDC
+// uses-cert: stamp GOLD F136-5747-848A-9226
 power::IAnalogControl& PowerSide::control() noexcept
 {
     return late_;
 }
 
-// uses-cert: stamp GOLD 70B5-A721-9DC7-1DAE
+// uses-cert: stamp GOLD 5680-C8CF-9660-724C
 void PowerSide::tick(core::Instant<core::ms> now)
 {
     if (!runtime_) {
@@ -68,10 +74,12 @@ void PowerSide::tick(core::Instant<core::ms> now)
     }
     static_cast<void>(runtime_->monitor.poll(
         static_cast<std::uint32_t>(now.fromOrigin().value())));
+    parts_.snapshot.publish({.status = runtime_->monitor.last(),
+                             .charge = runtime_->keeper.decision()});
     applyBootPreset(now);
 }
 
-// uses-cert: stamp GOLD 5920-B04D-5EB6-0020
+// uses-cert: stamp GOLD 463C-5F9E-8D57-1F85
 void PowerSide::applyBootPreset(core::Instant<core::ms> now)
 {
     const auto token = dispatcher_.presetToken(

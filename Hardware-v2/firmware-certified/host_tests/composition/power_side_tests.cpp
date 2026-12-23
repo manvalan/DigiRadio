@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2657-5EB7-5E83-9B09
+// uses-cert: stamp-file GOLD 2FBA-5436-3063-94BF
 /// @file
 /// Host tests of the power side that the start completes: nothing runs
 /// before start(), an unsafe start-up keeps the domain off, a safe one lets
@@ -53,7 +53,7 @@ struct PowerChips {
 };
 
 /// The power side over the fake chips and the fake domain.
-// uses-cert: stamp GOLD AA0E-9B97-F522-6AFC
+// uses-cert: stamp GOLD 083C-130C-6F20-FD0C
 struct SideRig : PowerChips {
     /// True when the enable line of the analog domain is high.
     // uses-cert: stamp GOLD 212B-7883-5117-58AF
@@ -66,13 +66,15 @@ struct SideRig : PowerChips {
     power_test::FakeBatteryFitment fitment;
     power_test::FakeAnalogPreference preference;
     commands::CommandDispatcher dispatcher;
+    power::PowerSnapshotCell snapshot;
     composition::PowerSide side{
         composition::PowerParts{.charger = charger,
                                 .gauge = gauge,
                                 .alert = alert,
                                 .fitment = fitment,
                                 .gate = domain.gate,
-                                .preference = preference},
+                                .preference = preference,
+                                .snapshot = snapshot},
         dispatcher};
 };
 
@@ -172,4 +174,20 @@ TEST(PowerSide, PreferenceOffNeverPowersOn)
     ASSERT_TRUE(rig.side.markBootComplete(kStart).has_value());
     rig.side.tick(kStart + power::kAnalogAutoDelay);
     EXPECT_FALSE(rig.analogOn());
+}
+
+// uses-cert: stamp GOLD 11CA-2362-8A0A-8C64
+TEST(PowerSide, PublishesTheWholePowerStateOnEachTick)
+{
+    SideRig rig;
+    EXPECT_FALSE(rig.side.snapshots().snapshot().has_value());
+    rig.fitment.value = power::BatteryFitted::Yes;
+    rig.side.start(kSafeStart);
+    rig.side.tick(kStart);
+    const auto seen = rig.side.snapshots().snapshot();
+    ASSERT_TRUE(seen.has_value());
+    EXPECT_EQ(seen->status.charger, power::ChargerHealth::Ok);
+    EXPECT_EQ(seen->status.battery, power::BatteryFitted::Yes);
+    EXPECT_EQ(seen->charge.battery, power::BatteryFitted::Yes);
+    EXPECT_EQ(seen->charge.reason, power::ChargeHoldReason::None);
 }
