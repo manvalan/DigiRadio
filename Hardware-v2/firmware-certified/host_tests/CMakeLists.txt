@@ -830,6 +830,7 @@ add_library(dsp_core
   ../components/dsp_core/src/eq_words.cpp
   ../components/dsp_core/src/eq_writer.cpp
   ../components/dsp_core/src/feature_applier.cpp
+  ../components/dsp_core/src/enhancement_applier.cpp
   ../components/dsp_core/src/fixed_point.cpp
   ../components/dsp_core/src/gated_adau_bus.cpp
   ../components/dsp_core/src/gated_dsp_pins.cpp
@@ -894,6 +895,7 @@ add_executable(dsp_core_tests
   dsp_core/i2s_option_tests.cpp
   dsp_core/net_address_tests.cpp
   dsp_core/platform_adapters_tests.cpp
+  dsp_core/enhancement_applier_tests.cpp
   dsp_core/enhancement_command_tests.cpp
   dsp_core/path_command_tests.cpp
   dsp_core/compressor_command_tests.cpp

@@ -46,6 +46,7 @@ idf_component_register(SRCS
     "src/eq_words.cpp"
     "src/eq_writer.cpp"
     "src/feature_applier.cpp"
+    "src/enhancement_applier.cpp"
     "src/fixed_point.cpp"
     "src/gated_adau_bus.cpp"
     "src/gated_dsp_pins.cpp"

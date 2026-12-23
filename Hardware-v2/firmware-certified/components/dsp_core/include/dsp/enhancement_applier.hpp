@@ -1,0 +1,86 @@
+// uses-cert: stamp-file GOLD FC36-306D-982A-EE03
+/// @file
+/// Keeps the wanted level of the stereo and bass effects and writes it on
+/// the running program.
+#pragma once
+
+#include <array>
+#include <cstddef>
+#include <cstdint>
+#include <expected>
+#include <optional>
+
+#include "dsp/adau_bus.hpp"
+#include "dsp/audio_controls.hpp"
+#include "dsp/dsp_delay.hpp"
+#include "dsp/dsp_error.hpp"
+#include "dsp/enhance_level.hpp"
+#include "dsp/safeload_writer.hpp"
+#include "dsp/silent_section.hpp"
+
+namespace dsp {
+
+/// The effects whose level is kept.
+enum class EnhanceTarget : std::uint8_t { Spread, BassBoost };
+
+/// Every effect, in the order they are written again.
+inline constexpr std::array kEnhanceTargets{
+    EnhanceTarget::Spread, EnhanceTarget::BassBoost};
+
+/// What is wanted of one effect.
+// uses-cert: stamp GOLD ADE7-9B74-9E19-75C2
+struct EnhancementWish {
+    /// Nothing while no level was ever chosen.
+    std::optional<EnhanceLevel> wanted;
+    /// Whether the chip surely holds the wanted level.
+    bool written = false;
+};
+
+/// Owner of the wanted levels. It belongs to the task that owns the bus. An
+/// effect whose cells may not hold the wanted level is stale, and written
+/// again by reapply(). An effect never chosen is never written.
+// uses-cert: stamp GOLD 81C8-97F9-3458-37E5
+class EnhancementApplier {
+public:
+    /// All three must outlive this object.
+    // uses-cert: stamp GOLD 01D8-F59C-C722-4A3D
+    EnhancementApplier(IAdauBus& bus, IDspDelay& delay,
+                       AudioControls& controls) noexcept
+        : writer_(bus, delay), silent_(writer_, delay, controls) {}
+
+    /// Writes the level and adopts it. A level already wanted and written
+    /// touches nothing, so the source is not muted for it.
+    std::expected<void, DspError> change(
+        EnhanceTarget target, EnhanceLevel level);
+
+    /// Takes a stored level as wanted, not yet written. It writes nothing.
+    /// Only before the tasks start.
+    void seed(EnhanceTarget target, EnhanceLevel level) noexcept;
+
+    /// For when the chip may have lost its program: every chosen effect
+    /// becomes stale. It writes nothing.
+    void invalidate() noexcept;
+
+    /// Writes the stale effects; the first failure ends it and leaves the
+    /// rest stale. With nothing stale it touches nothing.
+    std::expected<void, DspError> reapply();
+
+    /// The level wanted of an effect, if one was ever chosen.
+    // uses-cert: stamp GOLD 760D-73BB-8378-4DB1
+    [[nodiscard]] std::optional<EnhanceLevel> wanted(
+        EnhanceTarget target) const noexcept
+    {
+        return wishes_[static_cast<std::size_t>(target)].wanted;
+    }
+
+private:
+    std::expected<void, DspError> write(
+        EnhanceTarget target, EnhanceLevel level);
+    EnhancementWish& wishFor(EnhanceTarget target) noexcept;
+
+    SafeloadWriter writer_;
+    SilentSection silent_;
+    std::array<EnhancementWish, kEnhanceTargets.size()> wishes_{};
+};
+
+}  // namespace dsp

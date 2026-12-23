@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 3127
+      "gold": 3130
     },
     "class": {
-      "gold": 3503
+      "gold": 3507
     },
     "function": {
-      "gold": 12962
+      "gold": 12980
     }
   },
   "failures": {},
@@ -91366,6 +91366,155 @@
     },
     {
       "kind": "module",
+      "name": "components/dsp_core/include/dsp/enhancement_applier.hpp",
+      "path": "components/dsp_core/include/dsp/enhancement_applier.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        81
+      ],
+      "sha256": "d6305bb0112dd57f3840fb130558bd220816578aaa2d34c0623854bb7d4561cc",
+      "metrics": {
+        "length_lines": 81,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "FC36-306D-982A-EE03",
+      "children": [
+        {
+          "kind": "class",
+          "name": "dsp::EnhancementWish",
+          "path": "components/dsp_core/include/dsp/enhancement_applier.hpp",
+          "language": "cpp",
+          "lines": [
+            30,
+            35
+          ],
+          "sha256": "7a598ee38b1d46149963db4a10c3c91bce7323b39d1adab4c57f5bed90c92aa7",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "ADE7-9B74-9E19-75C2",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "dsp::EnhancementApplier",
+          "path": "components/dsp_core/include/dsp/enhancement_applier.hpp",
+          "language": "cpp",
+          "lines": [
+            40,
+            79
+          ],
+          "sha256": "cfe6977e5c6031731088db0948f20fd0987f1c4b4687573025f893b0e265d09a",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 8,
+            "length_lines": 40,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 17
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "81C8-97F9-3458-37E5",
+          "children": [
+            {
+              "kind": "function",
+              "name": "dsp::EnhancementApplier::EnhancementApplier",
+              "path": "components/dsp_core/include/dsp/enhancement_applier.hpp",
+              "language": "cpp",
+              "lines": [
+                43,
+                45
+              ],
+              "sha256": "e3420ec2f38734d52ff12a1c8a9b2321adbd09b10ccc98fe09564fbeb2871e12",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 3,
+                "length_lines": 3,
+                "max_line_width": 67,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "01D8-F59C-C722-4A3D",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "dsp::EnhancementApplier::wanted",
+              "path": "components/dsp_core/include/dsp/enhancement_applier.hpp",
+              "language": "cpp",
+              "lines": [
+                65,
+                69
+              ],
+              "sha256": "7ee9ffa92dda8e25c678aa7588b35c6924ccc570248ec4854f330fc4a71db877",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 64,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "760D-73BB-8378-4DB1",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/dsp_core/include/dsp/enhancements_read.hpp",
       "path": "components/dsp_core/include/dsp/enhancements_read.hpp",
       "language": "cpp",
@@ -104249,6 +104398,263 @@
               "level": "gold",
               "certified": true,
               "stamp": "E28B-FA86-E2F0-462B",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/dsp_core/src/enhancement_applier.cpp",
+      "path": "components/dsp_core/src/enhancement_applier.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        72
+      ],
+      "sha256": "c6521ccb200b1bbe2c4e01484f0aabcb28d3e09ff821b8ac5c5d435388a94314",
+      "metrics": {
+        "length_lines": 72,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "9EB8-83F1-D5B3-8679",
+      "children": [
+        {
+          "kind": "class",
+          "name": "dsp::EnhancementApplier",
+          "path": "components/dsp_core/src/enhancement_applier.cpp",
+          "language": "cpp",
+          "lines": [
+            12,
+            70
+          ],
+          "sha256": "4f8d800ffd446dbab0a44459632fc384ee47806de85ceb6247019ff31ddac975",
+          "metrics": {
+            "length_lines": 59
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3708-28B1-6E41-CB47",
+          "children": [
+            {
+              "kind": "function",
+              "name": "dsp::EnhancementApplier::change",
+              "path": "components/dsp_core/src/enhancement_applier.cpp",
+              "language": "cpp",
+              "lines": [
+                12,
+                22
+              ],
+              "sha256": "add7617f69387a0a26f48c1eb3800eb40137ac60b4b7a18d6e287d8809252a90",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 2,
+                "length_lines": 11,
+                "max_line_width": 58,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2AEA-A9AE-CCCD-7E72",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "dsp::EnhancementApplier::seed",
+              "path": "components/dsp_core/src/enhancement_applier.cpp",
+              "language": "cpp",
+              "lines": [
+                24,
+                28
+              ],
+              "sha256": "bd45fc499b406de0040fa86b3d13f89c24c5bfa774d4431813338dd104395494",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 5,
+                "max_line_width": 54,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "88F8-09DF-38F1-6FD2",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "dsp::EnhancementApplier::invalidate",
+              "path": "components/dsp_core/src/enhancement_applier.cpp",
+              "language": "cpp",
+              "lines": [
+                30,
+                35
+              ],
+              "sha256": "c08475ec438a21902c38f435082faf40a84f34991f992029bb94f5637e99e8de",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 6,
+                "max_line_width": 46,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "511C-2385-659A-5A29",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "dsp::EnhancementApplier::reapply",
+              "path": "components/dsp_core/src/enhancement_applier.cpp",
+              "language": "cpp",
+              "lines": [
+                37,
+                51
+              ],
+              "sha256": "cab98de6c836401f45711dae391f75eea83e1b63dd48428f1b50555dc9204fe4",
+              "metrics": {
+                "cyclomatic_complexity": 5,
+                "parameter_count": 0,
+                "length_lines": 15,
+                "max_line_width": 59,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 2,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "4148-7C0E-ED41-4DCE",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "dsp::EnhancementApplier::write",
+              "path": "components/dsp_core/src/enhancement_applier.cpp",
+              "language": "cpp",
+              "lines": [
+                54,
+                64
+              ],
+              "sha256": "20c595d74d32bb7fcb1302b7eef8784eb8617deb3c4bb2873c6a9bf53da18951",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 2,
+                "length_lines": 11,
+                "max_line_width": 56,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "5CC8-FD60-99AB-832C",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "dsp::EnhancementApplier::wishFor",
+              "path": "components/dsp_core/src/enhancement_applier.cpp",
+              "language": "cpp",
+              "lines": [
+                67,
+                70
+              ],
+              "sha256": "295a08dbc74ebe2cf0bda80037f1fe6ae2283ad1b7eac0e8ef2dee17ee703c2c",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 75,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "10CB-0734-76BA-5808",
               "children": []
             }
           ]
@@ -411440,6 +411846,409 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/dsp_core/enhancement_applier_tests.cpp",
+      "path": "host_tests/dsp_core/enhancement_applier_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        138
+      ],
+      "sha256": "ae41ae80574a28c6499dfefd4ff32a2246da049e8b0b2233548a2aaec26264ee",
+      "metrics": {
+        "length_lines": 138,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "5134-CAC9-7044-AF18",
+      "children": [
+        {
+          "kind": "function",
+          "name": "level",
+          "path": "host_tests/dsp_core/enhancement_applier_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            23,
+            26
+          ],
+          "sha256": "ef04f29829d945cdc853e04339adc1394a4ea7c1640e73a729bb56de85afa7a7",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 4,
+            "max_line_width": 52,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "03E6-AA9C-6F27-096A",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "ApplierBench",
+          "path": "host_tests/dsp_core/enhancement_applier_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            29,
+            58
+          ],
+          "sha256": "825a1bafcf74ad2f8beee0ad8ad8adc3128351beb15d00e285b231f387fa526d",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 3,
+            "length_lines": 30,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 3
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8361-CE5D-67A8-16A2",
+          "children": [
+            {
+              "kind": "function",
+              "name": "ApplierBench::ApplierBench",
+              "path": "host_tests/dsp_core/enhancement_applier_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                31,
+                35
+              ],
+              "sha256": "827db4bf32a28cb100223caf72ee422da15b6b060ba95db3b8ee0c5623ed6f1f",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 63,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "CF53-D13C-0963-7C6A",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "ApplierBench::transfers",
+              "path": "host_tests/dsp_core/enhancement_applier_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                38,
+                42
+              ],
+              "sha256": "f8fdc5c3b9e5649b2c79b8804aa9f5d5950b9b539bc65cf93369066f826c03b9",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 72,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "117E-B34C-24E5-6087",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "ApplierBench::held",
+              "path": "host_tests/dsp_core/enhancement_applier_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                45,
+                48
+              ],
+              "sha256": "037b9b327cffa96f25038bf0e2a9a4c3eef38d1d36855a142dca549d6c078481",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 58,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "1862-D85D-9754-CD26",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "TEST(EnhancementApplier,TheSameBassBoostTwiceTouchesNothing)",
+          "path": "host_tests/dsp_core/enhancement_applier_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            63,
+            73
+          ],
+          "sha256": "992e3b24e87d0129ef01ffd8a07b83ef831c989e54246aeb132e1bb02082570c",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CEA4-1FE8-38F6-5164",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(EnhancementApplier,KeepsTheWantedLevelOfEachEffect)",
+          "path": "host_tests/dsp_core/enhancement_applier_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            76,
+            87
+          ],
+          "sha256": "4de3ce09885f7dc3c4047601711e871bc4cb1ddb1417b1cc3789f40d189c10a1",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "7F23-EF32-DC18-C97D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(EnhancementApplier,SeedWritesNothingUntilReapply)",
+          "path": "host_tests/dsp_core/enhancement_applier_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            90,
+            98
+          ],
+          "sha256": "22dfe00c5376f25636f7a0e1185a97925f7c4da72364feca6661299aa9dace59",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3B20-CDE3-A6BE-B5C4",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(EnhancementApplier,NothingChosenNothingWritten)",
+          "path": "host_tests/dsp_core/enhancement_applier_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            101,
+            107
+          ],
+          "sha256": "fe13aa8c4d3c4ded67577ac7638741c7a2d5e4751c4e3ea455035e363a2ea583",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 53,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0984-31E9-ABE8-4C55",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(EnhancementApplier,InvalidateMakesReapplyWriteAgain)",
+          "path": "host_tests/dsp_core/enhancement_applier_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            110,
+            122
+          ],
+          "sha256": "81fc05edfe3f548b9eb469ff96b165b519959067250ed0023e395b4ff844241e",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D8BD-A5C5-93F2-8956",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(EnhancementApplier,ReapplyStopsAtTheFirstFailure)",
+          "path": "host_tests/dsp_core/enhancement_applier_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            125,
+            138
+          ],
+          "sha256": "59dba7da2eea799a9c9b54b93946d30fa0ab3fc8d64994c115741b6cea791bd8",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 14,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C004-C3AC-F8ED-D1F9",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/dsp_core/enhancement_command_tests.cpp",
       "path": "host_tests/dsp_core/enhancement_command_tests.cpp",
       "language": "cpp",
@@ -441396,7 +442205,7 @@
       "language": "cpp",
       "lines": [
         2,
-        212
+        215
       ],
       "sha256": "b89d8f431e32dbfe9a74971fe975a471dd3c39c77a54eada8c23485b132ccdae",
       "metrics": {
@@ -441839,8 +442648,8 @@
           "path": "host_tests/main_glue/app_contract_tests.cpp",
           "language": "cpp",
           "lines": [
-            185,
-            194
+            186,
+            196
           ],
           "sha256": "310da0c9111c21b979507c5694fabece945b8a490f4e0a996a06d000c41e6ad8",
           "metrics": {
@@ -441864,8 +442673,8 @@
               "path": "host_tests/main_glue/app_contract_tests.cpp",
               "language": "cpp",
               "lines": [
-                186,
-                186
+                188,
+                188
               ],
               "sha256": "96356dd11a55158daccf4b5ea8b95749cd314fce839425b9165ca89c67aea57e",
               "metrics": {
@@ -441901,8 +442710,8 @@
           "path": "host_tests/main_glue/app_contract_tests.cpp",
           "language": "cpp",
           "lines": [
-            197,
-            210
+            200,
+            213
           ],
           "sha256": "b8a2511e8357616252b1236b78efe875b6ee4b466355021fed9fc75f0c37c93e",
           "metrics": {
@@ -623871,5 +624680,5 @@
       ]
     }
   ],
-  "certificate_id": "89F7-6C0C-E9B7-3E95"
+  "certificate_id": "36FB-53A7-9CA3-B313"
 }
