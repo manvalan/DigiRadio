@@ -78,7 +78,7 @@ struct Bt1058ServiceParts {
 /// bytes only while the lines are connected.
 /// A supply cut and raised between two ticks is taken as an Off and then an
 /// On in the same tick: lines, reset and session start over.
-// uses-cert: stamp GOLD EF8C-D33E-B58D-FE8A
+// uses-cert: stamp GOLD 4347-F883-4A15-503C
 class Bt1058Service final : public core::IPeriodic {
 public:
     /// Works with the given parts.

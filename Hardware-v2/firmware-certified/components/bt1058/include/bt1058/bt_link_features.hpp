@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F718-A7A9-0D55-506D
+// uses-cert: stamp-file GOLD 2140-F866-BF49-C64D
 /// @file
 /// What the module offers on top of the link: the pairing window and the
 /// A2DP state. No input or output.
@@ -17,7 +17,7 @@
 namespace bt1058 {
 
 /// The pairing window with the refusals of its commands, and the A2DP state.
-// uses-cert: stamp GOLD 6C5F-DABC-C598-BB93
+// uses-cert: stamp GOLD C9C3-2746-C293-370B
 class BtLinkFeatures {
 public:
     /// Takes in one event of the module, for the A2DP state.
@@ -27,8 +27,9 @@ public:
     /// ignored.
     void onAnswer(const BtCommandAnswer& answer) noexcept;
 
-    /// Closes the pairing window when its time has passed.
-    void tick(core::Instant<core::ms> now) noexcept;
+    /// Closes the pairing window when its time has passed, and keeps the
+    /// audio clock of the DSP for the lines that follow.
+    void tick(core::Instant<core::ms> now, DspClock dsp) noexcept;
 
     /// Makes the module visible for pairing, or renews the window.
     void openPairing(core::Instant<core::ms> now) noexcept;
@@ -51,8 +52,8 @@ public:
     /// The pairing window, to be read.
     [[nodiscard]] const BtPairingWindow& pairing() const noexcept;
 
-    /// The last A2DP state the module told.
-    [[nodiscard]] A2dpState a2dp() const noexcept;
+    /// The A2DP state and the stream the module told, to be read.
+    [[nodiscard]] const A2dpTracker& tracker() const noexcept;
 
     /// How many pairing commands the module refused.
     [[nodiscard]] std::uint32_t pairingRefusals() const noexcept;

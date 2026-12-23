@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 56FE-CB01-83A4-5C16
+// uses-cert: stamp-file GOLD 145E-9A33-305B-7A59
 /// @file
 /// A2DP state of the BT1058 and the answer to the request of audio.
 #pragma once
@@ -7,6 +7,7 @@
 
 #include "bt1058/bt_command_channel.hpp"
 #include "bt1058/bt_event.hpp"
+#include "bt1058/bt_stream_record.hpp"
 
 namespace bt1058 {
 
@@ -44,10 +45,10 @@ enum class AudioRequest {
 /// +A2DPSTAT. The reply format of A2DPAUDIO is not known, so a pending
 /// request is answered only by the end of its own command, as the
 /// BtCommandChannel tells it: an OK or ERROR line alone answers nothing.
-// uses-cert: stamp GOLD C1AC-A672-D6AA-BCF1
+// uses-cert: stamp GOLD 78EA-4CBC-2D2D-2014
 class A2dpTracker {
 public:
-    /// Takes in one event of the module.
+    /// Takes in one event of the module: the state and the stream format.
     void onEvent(const BtEvent& event) noexcept;
 
     /// Records that A2dpAudioOn was sent.
@@ -57,8 +58,11 @@ public:
     /// for an answer owned by Audio. Ignored when nothing is pending.
     void onAudioAnswer(BtAnswerOutcome outcome) noexcept;
 
-    /// The module was switched off or restarted: forgets the state and
-    /// the request.
+    /// The audio clock of the DSP, as it is for the next events.
+    void seeDspClock(DspClock clock) noexcept;
+
+    /// The module was switched off or restarted: forgets the state, the
+    /// request and the stream.
     void forgetModule() noexcept;
 
     /// The last state the module told.
@@ -66,6 +70,12 @@ public:
 
     /// What became of the last request of audio.
     [[nodiscard]] AudioRequest audioRequest() const noexcept;
+
+    /// The format the module told by itself.
+    [[nodiscard]] const BtStreamFormat& format() const noexcept;
+
+    /// The format, and whether the module streamed without a clock.
+    [[nodiscard]] const boot::BtStreamReport& stream() const noexcept;
 
     /// Whether the state allows to ask for audio.
     [[nodiscard]] bool canStartAudio() const noexcept;
@@ -75,6 +85,7 @@ private:
 
     A2dpState state_ = A2dpState::Unknown;
     AudioRequest request_ = AudioRequest::None;
+    BtStreamRecord stream_;
 };
 
 }  // namespace bt1058

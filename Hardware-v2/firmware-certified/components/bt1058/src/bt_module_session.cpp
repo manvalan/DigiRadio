@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B2D5-5F53-4931-8924
+// uses-cert: stamp-file GOLD B77F-6AB5-87BF-22A4
 /// @file
 /// Conversation with a powered BT1058.
 
@@ -172,7 +172,7 @@ void BtModuleSession::onEvent(const BtEvent& event, core::Instant<core::ms> now)
     }
 }
 
-// uses-cert: stamp GOLD D4BD-7F09-F3CF-3A0F
+// uses-cert: stamp GOLD 3BEB-95A6-3596-85E1
 void BtModuleSession::tick(core::Instant<core::ms> now, BtConditions at)
 {
     if (at.phase != phase_) {
@@ -180,8 +180,8 @@ void BtModuleSession::tick(core::Instant<core::ms> now, BtConditions at)
     }
     channel_.tick(now);
     routeAnswer(now);
-    extras_.link.tick(now);
-    extras_.job.tick(now, extras_.link.a2dp());
+    extras_.link.tick(now, at.dsp);
+    extras_.job.tick(now, extras_.link.tracker().state());
     if (phase_ == BtPhase::Ready) {
         settings_.tick(now, at.dsp);
     } else if (phase_ != BtPhase::WaitingModule) {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B1FC-0494-50ED-0CED
+// uses-cert: stamp-file GOLD 78F5-9D14-FFA0-1CD5
 /// @file
 /// Values the BT1058 tests use.
 #pragma once
@@ -73,5 +73,13 @@ constexpr std::uint32_t kAutoTries = 3;
 
 /// Ticks before a late DSP gives its clock (20 s).
 constexpr std::uint32_t kDspLateSteps = 200;
+
+}  // namespace bt1058_test
+
+namespace bt1058_test {
+
+/// Rates of the stream the tests tell, in Hz.
+constexpr std::uint32_t kRate48k = 48000;
+constexpr std::uint32_t kRate44k = 44100;
 
 }  // namespace bt1058_test

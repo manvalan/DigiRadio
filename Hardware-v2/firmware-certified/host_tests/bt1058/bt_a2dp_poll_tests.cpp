@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C272-7E45-E538-3BA2
+// uses-cert: stamp-file GOLD 8691-625D-27C9-10EC
 /// @file
 /// Tests of the periodic query of the A2DP state of the BT1058.
 #include <gtest/gtest.h>
@@ -74,16 +74,17 @@ TEST_F(SessionFixture, RefusedSettingsAreNeverFollowedByAQuery)
     EXPECT_EQ(count(kPoll), 0);
 }
 
-// uses-cert: stamp GOLD 1850-8BED-7C00-6222
+// uses-cert: stamp GOLD 7E84-9ABB-EF7D-8DB7
 TEST_F(SessionFixture, TheAnswerToTheQueryTellsTheA2dpState)
 {
     reachPoll();
     say("+A2DPSTAT=4");
     say("OK");
-    EXPECT_EQ(session_.features().a2dp(), bt1058::A2dpState::Streaming);
+    EXPECT_EQ(session_.features().tracker().state(),
+              bt1058::A2dpState::Streaming);
 }
 
-// uses-cert: stamp GOLD 0B4F-0F48-E706-13CA
+// uses-cert: stamp GOLD 7359-6045-F304-8F7C
 TEST_F(SessionFixture, ACodeOutOfRangeLeavesTheA2dpState)
 {
     reachPoll();
@@ -93,7 +94,8 @@ TEST_F(SessionFixture, ACodeOutOfRangeLeavesTheA2dpState)
     ASSERT_EQ(write(), kPoll);
     say("+A2DPSTAT=7");
     say("OK");
-    EXPECT_EQ(session_.features().a2dp(), bt1058::A2dpState::Connected);
+    EXPECT_EQ(session_.features().tracker().state(),
+              bt1058::A2dpState::Connected);
 }
 
 // uses-cert: stamp GOLD 6D56-690B-AF1B-2B95

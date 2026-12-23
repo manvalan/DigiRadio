@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C802-0DF0-45EB-B1E8
+// uses-cert: stamp-file GOLD AD6D-8AEF-5317-D6CD
 /// @file
 /// Values of the FSC-BT1058 AT interface: the lines the board sends and the
 /// limits of the device name. Everything here is a fact of the module or of
@@ -77,6 +77,13 @@ constexpr char kKeyVersion[] = "VER";
 constexpr char kKeyDeviceStatus[] = "DEVSTAT";
 constexpr char kKeyA2dpStatus[] = "A2DPSTAT";
 constexpr char kKeyPair[] = "PAIR";
+/// The lines of the stream the module sends by itself.
+constexpr char kKeyI2sRate[] = "I2SSR";
+constexpr char kKeyA2dpRate[] = "A2DPSR";
+constexpr char kKeyA2dpEncoder[] = "A2DPENC";
+/// Values of +A2DPENC: 1 SBC, 2 AAC, as boot::A2dpCodec numbers them.
+constexpr std::uint32_t kA2dpEncoderFirst = 1;
+constexpr std::uint32_t kA2dpEncoderLast = 2;
 
 /// Highest value of +A2DPSTAT: 0 unsupported, 1 standby, 2 connecting,
 /// 3 connected, 4 streaming, 5 paused in the manual, streaming on V2.1.2.

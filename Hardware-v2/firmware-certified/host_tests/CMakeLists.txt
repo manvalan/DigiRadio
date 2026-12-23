@@ -4239,3 +4239,10 @@ add_executable(bt_dsp_clock_adapter_tests
 target_link_libraries(bt_dsp_clock_adapter_tests PRIVATE bt_api
   GTest::gtest_main)
 add_test(NAME bt_dsp_clock_adapter_tests COMMAND bt_dsp_clock_adapter_tests)
+
+# P3: the stream format the BT1058 tells by itself.
+target_sources(bt1058 PRIVATE ../components/bt1058/src/bt_stream_record.cpp)
+add_executable(bt_stream_tests bt1058/bt_stream_tests.cpp)
+target_include_directories(bt_stream_tests PRIVATE bt1058)
+target_link_libraries(bt_stream_tests PRIVATE bt1058 GTest::gtest_main)
+add_test(NAME bt_stream_tests COMMAND bt_stream_tests)
