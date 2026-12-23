@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E45D-AA9E-DEB1-1354
+// uses-cert: stamp-file GOLD 6FFF-766B-AF0D-F0C2
 /// @file
 /// Stand-ins for the attach, the library and the scheduler, sharing one
 /// log so that the order of erases and yields can be checked.
@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "littlefs_test_constants.hpp"
+#include "storage/heartbeat.hpp"
 #include "storage/write_plan_constants.hpp"
 #include "storage/yield.hpp"
 #include "storage_shell/littlefs_api.hpp"
@@ -143,6 +144,20 @@ public:
     }
 
     std::uint32_t shortest{UINT32_MAX};
+
+private:
+    std::vector<std::string>& log_;
+};
+
+/// Heartbeat that writes each beat in the log of the library.
+// uses-cert: stamp GOLD 7331-C005-2143-E082
+class LoggingHeartbeat final : public storage::IHeartbeat {
+public:
+    // uses-cert: stamp GOLD 6E3F-2378-2FBF-F45C
+    explicit LoggingHeartbeat(std::vector<std::string>& log) : log_{log} {}
+
+    // uses-cert: stamp GOLD 22E5-7BEE-63D7-A24D
+    void beat() override { log_.push_back("beat"); }
 
 private:
     std::vector<std::string>& log_;

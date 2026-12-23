@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A121-119A-EBFD-5A3C
+// uses-cert: stamp-file GOLD 21F2-A40C-420E-B4F9
 /// @file
 /// The volume of the filesystem over esp_littlefs on U3.
 #pragma once
@@ -9,6 +9,7 @@
 #include "storage/external_flash_identity.hpp"
 #include "storage/flash_attach.hpp"
 #include "storage/fs_volume.hpp"
+#include "storage/heartbeat.hpp"
 #include "storage/ota_state.hpp"
 #include "storage/u3_probe.hpp"
 #include "storage/yield.hpp"
@@ -17,7 +18,7 @@
 namespace storage_shell {
 
 /// What the volume works with; all must outlive it.
-// uses-cert: stamp GOLD B364-2E4D-6BF2-0CAF
+// uses-cert: stamp GOLD C6F1-5061-D233-1B83
 struct LittleFsParts {
     /// Makes U3 a partition.
     storage::IFlashAttach& flash;
@@ -27,11 +28,13 @@ struct LittleFsParts {
     storage::IYield& yield;
     /// Whether an update is being received.
     const storage::IOtaState& ota;
+    /// Beats for the task that formats, after each erased block.
+    storage::IHeartbeat& heart;
 };
 
 /// IFsVolume on U3. Calls are serialised by the caller (FsService). It
 /// never formats on its own. activity() may be asked by any task.
-// uses-cert: stamp GOLD 2AA1-6896-FEAF-8041
+// uses-cert: stamp GOLD AD3A-424C-3715-A637
 class LittleFsVolume final : public storage::IFsVolume,
                              public storage::IU3Activity {
 public:
@@ -43,8 +46,8 @@ public:
     [[nodiscard]] platform::PlatformStatus mount(
         storage::FsTarget target) override;
 
-    /// Erases the region of U3 block by block, yielding after each one,
-    /// then writes an empty filesystem. An update stops it with
+    /// Erases the region of U3 block by block, beating and yielding after
+    /// each one, then writes an empty filesystem. An update stops it with
     /// OtaInProgress, also between two blocks.
     [[nodiscard]] platform::PlatformStatus format(
         storage::FsTarget target) override;

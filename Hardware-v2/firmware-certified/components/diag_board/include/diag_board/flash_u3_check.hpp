@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6175-4D39-13B2-6E67
+// uses-cert: stamp-file GOLD 8894-F887-C248-2840
 /// @file
 /// Check of the flash U3.
 #pragma once
@@ -40,7 +40,7 @@ struct ReadErrors {
 /// is a wrong part. An error NotPowered means SPI3 was not opened.
 /// Once a read of the ID after the boot has failed, every detail ends with
 /// how many did.
-// uses-cert: stamp GOLD 19B5-C85A-BFCC-04D4
+// uses-cert: stamp GOLD 7E04-82FA-2425-7D04
 class FlashU3Check final : public IDiagCheck {
 public:
     /// Records the outcome of one identify() and the identity it left.
@@ -53,6 +53,10 @@ public:
 
     /// Records that reading the ID again failed.
     void onRereadFault(RereadFault fault, core::Instant<core::ms> at);
+
+    /// Records that the volume is being formatted: NotRun, so no earlier
+    /// pass stands and the image cannot confirm until a new read.
+    void onFormatting(core::Instant<core::ms> at);
 
     /// The cached verdict.
     [[nodiscard]] Reading read() const override;
