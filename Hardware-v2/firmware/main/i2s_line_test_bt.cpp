@@ -1042,6 +1042,16 @@ constexpr float kPhoneFloorDb = -200.0F;
     return false;
 }
 
+/** What the module sent since the last AT+REBOOT (all of it if none):
+ *  links and states from before a reboot are gone after it. Verifica 1,
+ *  23/12: a +A2DPSTAT=5 from before the reboot into the source role gave
+ *  a false PASS. */
+[[nodiscard]] std::string sinceLastReboot(const std::string& log)
+{
+    const auto at = log.rfind(">> AT+REBOOT");
+    return at == std::string::npos ? log : log.substr(at);
+}
+
 /** The last "+A2DPSTAT=<n>" the module sent (0 if none). */
 [[nodiscard]] int lastA2dpStat(const std::string& log)
 {
@@ -1058,8 +1068,9 @@ constexpr float kPhoneFloorDb = -200.0F;
  *  and the tone never played. */
 [[nodiscard]] bool alreadyLinked(const std::string& log, const std::string& mac)
 {
-    const int st = lastA2dpStat(log);
-    return log.find("+A2DPDEV=" + mac) != std::string::npos && st >= 3 && st <= 5;
+    const std::string now = sinceLastReboot(log);
+    const int st = lastA2dpStat(now);
+    return now.find("+A2DPDEV=" + mac) != std::string::npos && st >= 3 && st <= 5;
 }
 
 /** "+PLIST=" lines of the module's pairing list name mac. A list that
@@ -1072,7 +1083,10 @@ constexpr float kPhoneFloorDb = -200.0F;
         d += "lista abbinamenti del BT1058 non letta: non tolgo nessun abbinamento\n";
         return true;
     }
-    return !plistIndex(list, mac).empty();
+    const bool paired = !plistIndex(list, mac).empty();
+    d += paired ? "la cassa è già nella lista abbinamenti del BT1058: resterà\n"
+                : "la cassa non è nella lista abbinamenti del BT1058\n";
+    return paired;
 }
 
 /** BT1058 (source) to the speaker: scan, connect, start the stream, DSP
@@ -1088,7 +1102,7 @@ constexpr float kPhoneFloorDb = -200.0F;
     }
     if (alreadyLinked(at.log(), mac)) {
         // Use the link the module made by itself: no scan, no AT+A2DPCONN.
-        conn = "+A2DPSTAT=" + std::to_string(lastA2dpStat(at.log()));
+        conn = "+A2DPSTAT=" + std::to_string(lastA2dpStat(sinceLastReboot(at.log())));
         d += "la cassa era già collegata al BT1058 (" + conn
              + "): uso il collegamento esistente, niente ricerca né AT+A2DPCONN\n";
     } else {
@@ -1115,9 +1129,13 @@ constexpr float kPhoneFloorDb = -200.0F;
     // V2.1.2 answers ERROR to AT+A2DPAUDIO=1 and streams anyway (board 3,
     // 22/12): the verdict is +A2DPSTAT=5, not the answer.
     (void)at.command("AT+A2DPAUDIO=1", kAnswerMs);
-    const bool streaming =
-        conn.find("+A2DPSTAT=5") != std::string::npos
-        || at.waitFor({"+A2DPSTAT=5"}, kStartMs).find("+A2DPSTAT=5") != std::string::npos;
+    // Streaming = the module's own last state since the reboot is 5, read
+    // after AT+A2DPAUDIO=1 (waiting for it if not there yet); never a state
+    // copied from earlier.
+    if (lastA2dpStat(sinceLastReboot(at.log())) != 5) {
+        (void)at.waitFor({"+A2DPSTAT=5"}, kStartMs);
+    }
+    const bool streaming = lastA2dpStat(sinceLastReboot(at.log())) == 5;
     if (streaming) {
         d += "streaming verso la cassa (+A2DPSTAT=5): tono 1 kHz per 10 s\n";
         vTaskDelay(pdMS_TO_TICKS(kSpeakerToneMs));
@@ -1159,8 +1177,6 @@ void speakerLine(std::vector<LineVerdict>& out, const std::string& macIn)
     }
     // Read before any change: a pairing that is there now stays at the end.
     const bool pairedBefore = pairedNow(at, mac, d);
-    d += pairedBefore ? "la cassa è già nella lista abbinamenti del BT1058: resterà\n"
-                      : "la cassa non è nella lista abbinamenti del BT1058\n";
     // No NVS copy needed: an interrupted run is put back by
     // restorePending(), which only drops the ESP32's pairing, never this one.
     i2s_journal::step("linea 4 verso la cassa");
