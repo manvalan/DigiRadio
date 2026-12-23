@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7150-FA3C-C265-7BA5
+// uses-cert: stamp-file GOLD 1503-CD05-2484-638F
 /// @file
 /// Host tests of the SPI NOR flash driver.
 
@@ -47,6 +47,21 @@ void identifyU3(Rig& rig)
 {
     ASSERT_TRUE(rig.flash.identify(storage_test::kU3Parts).has_value());
 }
+
+/// Answers another byte while the command goes out, then the ID.
+// uses-cert: stamp GOLD A570-F0AB-1F5C-C5D4
+class PositionedReply final : public platform::ISpiDevice {
+public:
+    /// Fills in with kPositionedReply.
+    // uses-cert: stamp GOLD 4139-8175-7E0A-17E2
+    [[nodiscard]] platform::PlatformResult<core::Size<core::bytes>> transfer(
+        std::span<const std::uint8_t> /*out*/,
+        std::span<std::uint8_t> in) override
+    {
+        std::ranges::copy(storage_test::kPositionedReply, in.begin());
+        return platform::byteCount(in.size());
+    }
+};
 
 /// Expects a failure with the given error.
 template <typename Result>
@@ -131,6 +146,16 @@ TEST(SpiNorFlash, RefusesAnUnknownPart)
     expectError(rig.flash.identify(storage_test::kSloppyParts),
                 PlatformError::BadArgument);
     expectUnusable(rig);
+}
+
+// uses-cert: stamp GOLD BF0F-B561-EA4B-1D8E
+TEST(SpiNorFlash, TakesTheIdFromTheThreeBytesAfterTheCommand)
+{
+    PositionedReply spi;
+    storage_test::FakeTime time;
+    storage::SpiNorFlash flash{{spi, time, time}};
+    ASSERT_TRUE(flash.identify(storage_test::kU3Parts));
+    EXPECT_EQ(flash.identity().readId, storage_test::kPositionedId);
 }
 
 // uses-cert: stamp GOLD 7A0E-4581-044F-E424
