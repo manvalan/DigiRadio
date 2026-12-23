@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8EF9-3A84-4920-7F91
+// uses-cert: stamp-file GOLD 1763-33C0-0A6D-9E3F
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -17,6 +17,7 @@
 #include "boot_shell/self_test_runner.hpp"
 #include "commands/command_dispatcher.hpp"
 #include "api/analog_endpoints.hpp"
+#include "api/battery_endpoint.hpp"
 #include "api/command_gate.hpp"
 #include "api/diag_endpoint.hpp"
 #include "api/scan_endpoints.hpp"
@@ -363,17 +364,32 @@ struct DiagRoute {
     api::DiagEndpoint endpoint;
 };
 
+/// The two battery routes: the person declares a battery fitted or not.
+/// The charger's identity is not verified behind them yet (3.C13).
+// uses-cert: stamp GOLD A895-0C8E-D37B-A3E8
+struct BatteryRoutes {
+    /// Builds the routes over the ports.
+    explicit BatteryRoutes(const api::BatteryPorts& ports) noexcept;
+
+    /// POST /api/battery/fitted/yes.
+    api::BatteryFittedEndpoint yes;
+    /// POST /api/battery/fitted/no.
+    api::BatteryFittedEndpoint no;
+};
+
 /// The routes about the board itself: its diagnostics and its system.
-// uses-cert: stamp GOLD D40B-E3F4-29C3-76C6
+// uses-cert: stamp GOLD F7F5-2540-8DA3-44DF
 struct BoardRoutes {
-    /// Builds both over the start and the command gate.
-    BoardRoutes(const ServicesParts& parts, const SystemSources& start,
-                const api::ICommandGate& gate);
+    /// Builds them over the start, the power stores and the command gate.
+    BoardRoutes(const ServicesParts& parts, PowerStores& power,
+                const SystemSources& start, const api::ICommandGate& gate);
 
     /// GET /api/diag.
     DiagRoute diag;
     /// Version, Wi-Fi, safe image and pages.
     SystemRoutes system;
+    /// The declared battery.
+    BatteryRoutes battery;
 };
 
 /// The application API of this image: diagnostics, analog, tuner, seek,

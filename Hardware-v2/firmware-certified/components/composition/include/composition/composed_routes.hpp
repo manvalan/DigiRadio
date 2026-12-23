@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B9F1-6B04-9C49-0836
+// uses-cert: stamp-file GOLD AE47-0E78-02B4-92C4
 /// @file
 /// The route groups this image composes, for the version route.
 #pragma once
@@ -12,8 +12,8 @@ namespace composition {
 /// Every route table with at least one route composed. A table that answers
 /// 503 not_composed in all its routes is not here; the composition adds it
 /// when it composes it. The system control table is not here although its
-/// safe and version routes are composed: standby and battery are not, and
-/// the app takes a declared group as complete.
+/// battery, safe and version routes are composed: standby is not, and the
+/// app takes a declared group as complete.
 constexpr auto kComposedRouteGroups = std::to_array<api::RouteGroup>({
     {api::Feature::Tuner, api::kTunerRoutes},
     {api::Feature::Audio, api::kAudioRoutes},

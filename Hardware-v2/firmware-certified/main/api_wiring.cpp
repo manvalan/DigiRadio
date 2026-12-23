@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6CD1-2EE2-8F2F-9A8A
+// uses-cert: stamp-file GOLD FAB0-A8B9-A431-1AC7
 /// @file
 /// Composition of the application API: its routes, the stand-ins of the
 /// parts not composed yet and the worker of the long routes.
@@ -68,9 +68,9 @@ net_shell::AudioApiEndpoints audioRoutesOf(ApiSide& api)
         .bluetooth = bluetoothRoutesOf(api.play.bluetooth)};
 }
 
-/// The version, the Wi-Fi routes, the safe image and the pages; standby and
-/// battery are not composed in this image.
-// uses-cert: stamp GOLD 7DBA-12B6-04A4-9C42
+/// The version, the Wi-Fi routes, the safe image, the battery and the pages;
+/// standby is not composed in this image.
+// uses-cert: stamp GOLD E5A7-BA39-A55A-26C6
 net_shell::SystemApiEndpoints systemRoutesOf(ApiSide& api)
 {
     boot::IEndpoint& none = api.notComposed.plain;
@@ -81,7 +81,7 @@ net_shell::SystemApiEndpoints systemRoutesOf(ApiSide& api)
         .wifiReset = system.wifi.reset,
         .safe = system.safe,
         .power = none,
-        .battery = {none, none},
+        .battery = {api.board.battery.yes, api.board.battery.no},
         .version = system.version.endpoint,
         .pages = {pages.root, pages.update, pages.setup}};
 }
@@ -156,21 +156,31 @@ DiagRoute::DiagRoute(const ServicesParts& parts,
 {
 }
 
-/// The diagnostics and the system routes share the command gate.
-// uses-cert: stamp GOLD 608A-2809-7809-E40B
-BoardRoutes::BoardRoutes(const ServicesParts& parts,
+/// Both values go through the same ports.
+// uses-cert: stamp GOLD 0CCB-9D97-6893-3094
+BatteryRoutes::BatteryRoutes(const api::BatteryPorts& ports) noexcept
+    : yes(ports, power::BatteryFitted::Yes),
+      no(ports, power::BatteryFitted::No)
+{
+}
+
+/// The diagnostics, system and battery routes share the command gate.
+// uses-cert: stamp GOLD BF0E-6266-5EDA-473F
+BoardRoutes::BoardRoutes(const ServicesParts& parts, PowerStores& power,
                          const SystemSources& start,
                          const api::ICommandGate& gate)
-    : diag(parts, gate), system(parts, start, gate)
+    : diag(parts, gate),
+      system(parts, start, gate),
+      battery(api::BatteryPorts{power.dispatcher, power.fitment, gate})
 {
 }
 
 /// The routes read the diagnostics and the analog side; the server takes
 /// every route, the long ones through the worker.
-// uses-cert: stamp GOLD 4EE6-A08F-0453-7587
+// uses-cert: stamp GOLD 5619-995C-D15C-2ED2
 ApiSide::ApiSide(const ServicesParts& parts, PowerStores& power,
                  const PlayPorts& ports, const SystemSources& start)
-    : board(parts, start, gate),
+    : board(parts, power, start, gate),
       analog(api::AnalogPowerPorts{power.dispatcher, power.side.control(),
                                    parts.link.clock, gate},
              api::AnalogAutoPorts{power.dispatcher, power.preference, gate}),
