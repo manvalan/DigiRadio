@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 40B5-14CE-D375-1C6C
+// uses-cert: stamp-file GOLD 59F0-CFE5-9647-8335
 /// @file
 /// What igiRadio does to change the volume, on the composition of main/.
 /// Also run under ThreadSanitizer.
@@ -7,6 +7,8 @@
 
 #include <string>
 
+#include "composition/composition_constants.hpp"
+#include "composition/not_composed_endpoint.hpp"
 #include "main_glue/app_contract_rig.hpp"
 
 namespace {
@@ -113,6 +115,22 @@ TEST(AppContract, ALoudVolumeClimbsBackToTheResumeCeilingOnTheDsp)
         R"({"stereo_level":0,"bass_level":0,"voice_clean":false})"));
     EXPECT_EQ(answer.status, boot::HttpStatus::Ok) << answer.body;
     EXPECT_EQ(savedDb(radio), app_test::kMiddleDb);
+}
+
+/// The levels cannot be changed by this image and the answer says so: the
+/// app posts them only to a radio that declares "enhance". main/ gives both
+/// routes this endpoint.
+// uses-cert: stamp GOLD 9F1E-6625-19D2-0D55
+TEST(AppContract, BothEnhanceRoutesAnswerNotComposed)
+{
+    composition::NotComposedEndpoint route;
+    for (const char* path :
+         {api::kStereoEnhancePath, api::kBassEnhancePath}) {
+        const auto answer = route.handle(
+            {boot::HttpMethod::Post, path, app_test::kLevelBody});
+        EXPECT_EQ(answer.status, boot::HttpStatus::ServiceUnavailable);
+        EXPECT_EQ(answer.body, composition::kNotComposedBody);
+    }
 }
 
 }  // namespace
