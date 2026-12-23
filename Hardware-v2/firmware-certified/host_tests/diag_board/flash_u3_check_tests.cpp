@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9566-15CB-B97F-63E5
+// uses-cert: stamp-file GOLD 00A9-D84B-89EA-3703
 /// @file
 /// Host tests of the check of the flash U3.
 
@@ -73,13 +73,39 @@ TEST(FlashU3Check, PassesForBothAcceptedParts)
                   Outcome::Passed, "ok EF4018");
 }
 
-// uses-cert: stamp GOLD D0F6-3E9B-3323-029A
+// uses-cert: stamp GOLD 088F-6CEA-2C32-D808
 TEST(FlashU3Check, FailsWhenNothingAnswers)
 {
     for (const auto id : {diag_test::kHighId, diag_test::kLowId}) {
         expectVerdict(std::unexpected(PlatformError::Nack), refused(id),
-                      Outcome::Failed, "absent");
+                      Outcome::Failed,
+                      id == diag_test::kHighId ? "absent ff ff ff"
+                                               : "absent 00 00 00");
     }
+}
+
+// uses-cert: stamp GOLD C86E-9AA8-FBC3-4CBD
+TEST(FlashU3Check, ShowsTheDoSampleOfAnAbsentFlash)
+{
+    FlashU3Check check;
+    check.noteIdleSample({core::PinLevel::Low, core::PinLevel::High});
+    check.onIdentify(std::unexpected(PlatformError::Nack),
+                     refused(diag_test::kHighId), kAt);
+    expectReading(check, Outcome::Failed, "absent ff ff ff do=0/1");
+    check.noteIdleSample({core::PinLevel::High, core::PinLevel::Low});
+    check.onIdentify(std::unexpected(PlatformError::Nack),
+                     refused(diag_test::kLowId), kAt);
+    expectReading(check, Outcome::Failed, "absent 00 00 00 do=1/0");
+}
+
+// uses-cert: stamp GOLD AA97-4658-14F9-A204
+TEST(FlashU3Check, LeavesTheSampleOutOfAPass)
+{
+    FlashU3Check check;
+    check.noteIdleSample({core::PinLevel::Low, core::PinLevel::High});
+    check.onIdentify(
+        {}, accepted(FlashPart::Gd25q128, diag_test::kGd25q128Id), kAt);
+    expectReading(check, Outcome::Passed, "ok C84018");
 }
 
 // uses-cert: stamp GOLD F8E5-15AC-D664-ECEC

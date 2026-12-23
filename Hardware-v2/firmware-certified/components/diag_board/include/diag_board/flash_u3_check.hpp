@@ -1,14 +1,16 @@
-// uses-cert: stamp-file GOLD 8894-F887-C248-2840
+// uses-cert: stamp-file GOLD 6EE1-5BD5-44E0-D77C
 /// @file
 /// Check of the flash U3.
 #pragma once
 
 #include <cstdint>
+#include <optional>
 
 #include "core/monotonic_clock.hpp"
 #include "diag/reading_cell.hpp"
 #include "platform/platform_error.hpp"
 #include "storage/spi_nor_flash.hpp"
+#include "storage/u3_bit_bang.hpp"
 
 namespace diag {
 
@@ -38,15 +40,26 @@ struct ReadErrors {
 /// Verdict of U3 from one identification. It passes only when the flash was
 /// identified as one of kU3Parts; a part of the board that belongs elsewhere
 /// is a wrong part. An error NotPowered means SPI3 was not opened.
+/// The detail of an absent flash ends with the three bytes read and, when
+/// it was noted, DO with the pull-down and the pull-up: "absent ff ff ff
+/// do=0/1".
 /// Once a read of the ID after the boot has failed, every detail ends with
 /// how many did.
-// uses-cert: stamp GOLD 7E04-82FA-2425-7D04
+// uses-cert: stamp GOLD 9AA7-20B2-570C-3DD1
 class FlashU3Check final : public IDiagCheck {
 public:
     /// Records the outcome of one identify() and the identity it left.
     void onIdentify(const platform::PlatformStatus& outcome,
                     const storage::FlashIdentity& identity,
                     core::Instant<core::ms> at);
+
+    /// Keeps the sample of DO of the boot, for the detail of an absent
+    /// flash. Call it before onIdentify.
+    // uses-cert: stamp GOLD 0566-16FC-DDD4-BE38
+    void noteIdleSample(const storage::DoSample& idle) noexcept
+    {
+        idle_ = idle;
+    }
 
     /// Records that the filesystem on U3 failed.
     void onVolumeFault(VolumeFault fault, core::Instant<core::ms> at);
@@ -68,6 +81,7 @@ private:
     ReadingCell cell_;
     /// Written and read only by the task that publishes.
     ReadErrors errors_;
+    std::optional<storage::DoSample> idle_;
 };
 
 }  // namespace diag

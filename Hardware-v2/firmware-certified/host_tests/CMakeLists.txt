@@ -3603,7 +3603,13 @@ endforeach()
 
 # The one look at U3 of a boot, and its hand-over to esp_flash.
 target_sources(storage_core PRIVATE
-  ../components/storage_core/src/u3_boot_look.cpp)
+  ../components/storage_core/src/u3_boot_look.cpp
+  ../components/storage_core/src/u3_recovery.cpp)
+
+add_executable(u3_recovery_tests storage_core/u3_recovery_tests.cpp)
+target_link_libraries(u3_recovery_tests PRIVATE storage_core
+  GTest::gtest_main)
+add_test(NAME u3_recovery_tests COMMAND u3_recovery_tests)
 
 add_executable(u3_boot_look_tests storage_shell/u3_boot_look_tests.cpp)
 target_include_directories(u3_boot_look_tests PRIVATE platform_core
