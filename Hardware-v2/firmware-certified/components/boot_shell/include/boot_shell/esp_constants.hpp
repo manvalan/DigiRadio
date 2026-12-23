@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0F64-B1BF-FA04-7239
+// uses-cert: stamp-file GOLD DD7D-336B-E1D7-C1DE
 /// @file
 /// Values of the ESP-IDF interface the boot shell depends on: result codes,
 /// partition subtypes and the reset-cause table size.
@@ -51,6 +51,10 @@ constexpr std::int32_t kEspOtaImgValid = 2;
 
 /// Result code of a generic failure (ESP_FAIL).
 constexpr std::int32_t kEspFail = -1;
+
+/// Result code of an HTTP client call that waited its whole time
+/// (ESP_ERR_HTTP_EAGAIN).
+constexpr std::int32_t kEspErrHttpEagain = 0x7007;
 
 /// Result code of a FreeRTOS call that started what it was asked (pdPASS).
 constexpr std::int32_t kFreeRtosPass = 1;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 72E6-D094-8FDB-4AB4
+// uses-cert: stamp-file GOLD 6AC2-D0F5-7B98-2CA6
 /// @file
 /// Every real endpoint of net_api over its fake port, as the ApiServer tests
 /// compose them.
@@ -30,6 +30,7 @@
 #include "api/station_tune_endpoint.hpp"
 #include "api/tuner_command_endpoints.hpp"
 #include "api/tuner_query_endpoints.hpp"
+#include "api/version_endpoint.hpp"
 #include "api/wifi_endpoints.hpp"
 #include "endpoint_test_support.hpp"
 #include "fake_analog_ports.hpp"
@@ -52,6 +53,7 @@
 #include "fake_long_parts.hpp"
 #include "fake_radio_calibration.hpp"
 #include "fake_radio_scan.hpp"
+#include "fake_running_image.hpp"
 #include "fake_sleep_control.hpp"
 #include "fake_slide_store.hpp"
 #include "fake_u14_control.hpp"
@@ -62,6 +64,7 @@
 #include "fake_stored_audio_profile.hpp"
 #include "fake_tuner_control.hpp"
 #include "fake_wifi_ports.hpp"
+#include "fake_pages.hpp"
 #include "net_shell/api_server.hpp"
 #include "roaming_fakes.hpp"
 
@@ -176,12 +179,25 @@ struct WifiSide {
     api::WifiScanEndpoint scan;
 };
 
+/// The fakes the version route reads.
+// uses-cert: stamp GOLD 240A-ABF2-BC23-947A
+struct VersionFakes {
+    api_test::FakeRunningImage image;
+    api_test::FakeStationAddress station;
+    api_test::FakeSafeApName safeAp;
+    api_test::FakeTrialProgress trial;
+    api_test::FakeSiteApprovalStatus site;
+    api::ComposedFeatures features{api::kRouteGroups};
+};
+
 /// The real alias of the recovery over a fake recovery.
-// uses-cert: stamp GOLD F6E7-86E7-C3BD-04BB
+// uses-cert: stamp GOLD 3B0E-9E90-554B-4247
 struct SystemSide {
-    // uses-cert: stamp GOLD BF5C-DFD0-FBDF-2C54
+    // uses-cert: stamp GOLD 7222-D24B-F635-B905
     explicit SystemSide(Ports& ports)
-        : safe(recovery, ports.gate), power(standby, ports.gate)
+        : safe(recovery, ports.gate), power(standby, ports.gate),
+          version({about.image, about.station, ports.gate, about.safeAp,
+                   about.trial, about.site, about.features})
     {
     }
 
@@ -189,6 +205,8 @@ struct SystemSide {
     api::LegacyRecoveryAnswer safe;
     api_test::FakeStandbyControl standby;
     api::PowerEndpoint power;
+    VersionFakes about;
+    api::VersionEndpoint version;
 };
 
 /// The real battery endpoints over a fake declaration.
@@ -470,7 +488,7 @@ struct LongSide {
 };
 
 /// Every real endpoint over its fake port.
-// uses-cert: stamp GOLD F997-E6A9-C24A-5FAB
+// uses-cert: stamp GOLD FB7C-2BD0-0B1F-1B0A
 struct RealEndpoints {
     Ports ports;
     TunerSide tuner{ports};
@@ -490,15 +508,23 @@ struct RealEndpoints {
                 extended.calibration.apply};
     }
 
-    /// The references the server takes.
-    // uses-cert: stamp GOLD 18D7-D117-DF86-816D
-    net_shell::ApiEndpoints all()
+    /// The tuner references the server takes.
+    // uses-cert: stamp GOLD BC02-F036-D266-C2E8
+    net_shell::TunerApiEndpoints tunerEndpoints()
     {
-        return {{tuner.status, tuner.services, tuner.tune, tuner.play,
-                 {extended.meters.af, extended.meters.signal,
-                  extended.meters.spectrum,
-                  {extended.meters.slides, ports.gate},
-                  extended.calibration.antenna}},
+        return {tuner.status, tuner.services, tuner.tune, tuner.play,
+                {extended.meters.af, extended.meters.signal,
+                 extended.meters.spectrum,
+                 {extended.meters.slides, ports.gate},
+                 extended.calibration.antenna}};
+    }
+
+    /// The references the server takes, over the given page sources.
+    // uses-cert: stamp GOLD BA2A-2FAF-EF61-A156
+    net_shell::ApiEndpoints all(
+        const net_shell::PageContents& pages = fakePages())
+    {
+        return {tunerEndpoints(),
                 audio.all(),
                 {stations.list, stations.remove, stations.reorder,
                  stations.reset, stations.tune},
@@ -507,8 +533,9 @@ struct RealEndpoints {
                  analog.autoOff},
                 {extended.wifi.provision, extended.wifi.reset,
                  extended.system.safe, extended.system.power,
-                 extended.battery.yes, extended.battery.no,
-                 std::as_bytes(std::span{kFakePage})},
+                 {extended.battery.yes, extended.battery.no},
+                 extended.system.version,
+                 pages},
                 {extended.timer.sleepTimer, extended.timer.alarms,
                  extended.timer.alarmRefusal, extended.timer.clock.api}};
     }

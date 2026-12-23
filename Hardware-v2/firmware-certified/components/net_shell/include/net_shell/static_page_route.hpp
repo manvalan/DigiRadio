@@ -1,28 +1,30 @@
-// uses-cert: stamp-file GOLD 900F-D790-FAA8-7093
+// uses-cert: stamp-file GOLD 90B3-2333-38A9-29E3
 /// @file
-/// GET /: the page of the board, compressed with gzip when it is built.
+/// A page route: a page compressed with gzip when it is built.
 #pragma once
 
 #include <atomic>
-#include <cstddef>
-#include <span>
 
 #include "boot_shell/esp_http_handler.hpp"
+#include "net_shell/page_source.hpp"
 
 namespace net_shell {
 
-/// Sends a gzip page held in memory, byte for byte, as a chunked answer on
+/// Sends the gzip page of its source, byte for byte, as a chunked answer on
 /// the server task. It reads and changes no state of the board, so it asks
 /// no command gate.
-// uses-cert: stamp GOLD 51AA-7448-41E3-ECDB
+// uses-cert: stamp GOLD 54A8-FA83-D234-8D31
 class StaticPageRoute final : public boot_shell::IEspHttpHandler {
 public:
-    /// Serves the page, whose bytes must outlive the route.
-    // uses-cert: stamp GOLD 0F42-F846-72E3-5E32
-    explicit StaticPageRoute(std::span<const std::byte> page) noexcept
+    /// Serves the page of the source, which must outlive the route.
+    // uses-cert: stamp GOLD 5249-D337-A0EC-0B54
+    explicit StaticPageRoute(const IPageSource& page) noexcept
         : page_(page)
     {
     }
+
+    /// A temporary source would not outlive the route.
+    explicit StaticPageRoute(const IPageSource&&) = delete;
 
     /// Answers one request.
     void onRequest(boot_shell::IEspHttpExchange& exchange) override;
@@ -37,7 +39,7 @@ public:
 private:
     [[nodiscard]] bool sendPage(boot_shell::IEspHttpExchange& exchange) const;
 
-    std::span<const std::byte> page_;
+    const IPageSource& page_;
     /// Written by the server task, read by the health and confirm tasks.
     /// Relaxed: the flag publishes no other data.
     std::atomic<bool> served_ = false;

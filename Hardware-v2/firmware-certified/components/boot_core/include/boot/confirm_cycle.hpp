@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C829-43E3-9045-1BEF
+// uses-cert: stamp-file GOLD E155-DDE9-E9DD-3A3B
 /// @file
 /// Cycle that asks the confirm policy about the running image and acts on it.
 #pragma once
@@ -17,6 +17,7 @@
 #include "boot/health_snapshot.hpp"
 #include "boot/health_source.hpp"
 #include "boot/self_test_source.hpp"
+#include "boot/site_consent_hook.hpp"
 #include "boot/stability_record.hpp"
 #include "core/point.hpp"
 
@@ -24,7 +25,7 @@ namespace boot {
 
 /// The analog evidence, the consent and the stable boot the confirmation
 /// waits for.
-// uses-cert: stamp GOLD D099-6003-73CA-7EF5
+// uses-cert: stamp GOLD F707-F7E7-3291-785E
 struct ConfirmConditions {
     /// Read-only view of the analog domain.
     const IAnalogView& analog;
@@ -36,6 +37,8 @@ struct ConfirmConditions {
     ConfirmProgress& progress;
     /// Write that marks the boot as stable.
     StabilityRecord& stability;
+    /// Consent from the release site, asked after each decision.
+    SiteConsentHook& site;
 };
 
 /// Collaborators of the confirm cycle, passed as one object.
@@ -54,22 +57,24 @@ struct ConfirmSources {
 /// Decides once per period whether the running image is confirmed or
 /// rejected. Once it has confirmed or rejected, it does nothing more: a fault
 /// after confirmation is left to the watchdog and to the boot guard.
-// uses-cert: stamp GOLD 5E08-E335-E60C-3F0C
+// uses-cert: stamp GOLD 7B55-334C-7558-F55C
 class ConfirmCycle {
 public:
     /// Binds the cycle to its sources and to the analog-on window.
     ConfirmCycle(ConfirmSources sources,
                  core::Delay<core::s> analogWindow) noexcept;
 
-    /// Reads the analog view, re-runs the self-test checks, then runs one
-    /// decision at the given instant. A failed command is returned and retried
-    /// on the next step.
+    /// Reads the analog view, re-runs the self-test checks, runs one decision
+    /// at the given instant, then lets the release site be asked. A failed
+    /// command is returned and retried on the next step.
     [[nodiscard]] std::expected<void, BootError> step(
         core::Instant<core::ms> now);
 
 private:
     void observeAnalog(core::Instant<core::ms> now);
     void recheckIfDue(core::Instant<core::ms> now);
+    [[nodiscard]] std::expected<void, BootError> decide(
+        core::Instant<core::ms> now);
     [[nodiscard]] ConfirmDecision judge(core::Instant<core::ms> now);
     [[nodiscard]] std::expected<void, BootError> act(ConfirmDecision decision);
     [[nodiscard]] ConfirmEvidence evidenceAt(core::Instant<core::ms> now) const;

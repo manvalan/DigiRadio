@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FAC4-9574-3B1E-BE7E
+// uses-cert: stamp-file GOLD 3769-9CF9-A1F8-EB1D
 /// @file
 /// The values of a JSON body, seen as views on its text.
 #pragma once
@@ -118,7 +118,7 @@ private:
 };
 
 /// A list of a body. It views the text of the body, like its values.
-// uses-cert: stamp GOLD E5A2-B38C-F332-D864
+// uses-cert: stamp GOLD 7782-C6F6-A644-32ED
 class JsonArray {
 public:
     /// List with the elements that were read.
@@ -134,6 +134,10 @@ public:
 
     /// The whole number at a position. MissingField past the end.
     [[nodiscard]] std::expected<std::int64_t, ApiError> integer(
+        std::size_t index) const;
+
+    /// The decoded text at a position. MissingField past the end.
+    [[nodiscard]] std::expected<std::string, ApiError> text(
         std::size_t index) const;
 
     /// The object at a position. MissingField past the end.

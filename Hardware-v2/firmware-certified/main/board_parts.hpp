@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2EE7-5D54-1B53-C376
+// uses-cert: stamp-file GOLD 9E75-4BEC-324C-E852
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -56,6 +56,8 @@
 #include "diag_board/charger_observers.hpp"
 #include "diag_board/gauge_check.hpp"
 #include "audio_wiring.hpp"
+#include "station_routes.hpp"
+#include "system_routes.hpp"
 #include "platform_side.hpp"
 #include "power_shell/nvs_analog_preference.hpp"
 #include "power_shell/nvs_battery_fitment.hpp"
@@ -252,7 +254,7 @@ struct TunerRoutes {
 };
 
 /// The ports the playing routes reach: the tuner and the DSP.
-// uses-cert: stamp GOLD C2B5-DC69-9030-3102
+// uses-cert: stamp GOLD DE93-E654-B4A5-9BA3
 struct PlayPorts {
     /// The tuner; Unavailable until the radio exists.
     api::ITunerControl& tuner;
@@ -260,6 +262,8 @@ struct PlayPorts {
     api::IAudioControl& audio;
     /// The scans; Unavailable until the radio exists.
     api::IRadioScan& scan;
+    /// The saved stations, kept by the services.
+    StationPorts stations;
 };
 
 /// The long routes of the radio that are composed: seek and station search.
@@ -277,7 +281,7 @@ struct RadioLongRoutes {
 
 /// What plays: the tuner routes, the long radio routes and the audio
 /// profile.
-// uses-cert: stamp GOLD B8D5-BAFE-80F7-CBF1
+// uses-cert: stamp GOLD 46ED-8DFD-257D-FE15
 struct PlayRoutes {
     /// Builds the routes over the ports and the command gate.
     PlayRoutes(const PlayPorts& ports, const api::ICommandGate& gate) noexcept;
@@ -288,6 +292,8 @@ struct PlayRoutes {
     RadioLongRoutes radio;
     /// GET and PUT /api/audio/profile: sound, source and volume.
     api::AudioProfileEndpoint profile;
+    /// The saved-station routes.
+    StationRoutes stations;
 };
 
 /// The four analog routes: power on and off, automatic power-on on and off.
@@ -346,23 +352,36 @@ struct DiagRoute {
     api::DiagEndpoint endpoint;
 };
 
-/// The application API of this image: diagnostics, analog, tuner, seek and
-/// station search. The other routes, long ones included, answer 503
-/// not_composed until the stage that composes them; GET / serves the board
-/// page.
-// uses-cert: stamp GOLD E569-5099-EED0-1AA1
+/// The routes about the board itself: its diagnostics and its system.
+// uses-cert: stamp GOLD D40B-E3F4-29C3-76C6
+struct BoardRoutes {
+    /// Builds both over the start and the command gate.
+    BoardRoutes(const ServicesParts& parts, const SystemSources& start,
+                const api::ICommandGate& gate);
+
+    /// GET /api/diag.
+    DiagRoute diag;
+    /// Version, Wi-Fi, safe image and pages.
+    SystemRoutes system;
+};
+
+/// The application API of this image: diagnostics, analog, tuner, seek,
+/// station search and system. The other routes, long ones included, answer
+/// 503 not_composed until the stage that composes them; GET / serves the
+/// board or the setup page.
+// uses-cert: stamp GOLD 0D83-AEA1-07ED-F353
 struct ApiSide {
     /// Builds the routes over the power side, the diagnostics and the
     /// ports of what plays.
     ApiSide(const ServicesParts& parts, PowerStores& power,
-            const PlayPorts& ports);
+            const PlayPorts& ports, const SystemSources& start);
 
     /// The answers of the routes not composed yet.
     NotComposed notComposed;
     /// The command registry on the HTTP channel.
     api::HttpCommandGate gate;
-    /// GET /api/diag.
-    DiagRoute diag;
+    /// Diagnostics and system routes.
+    BoardRoutes board;
     /// The analog routes.
     AnalogRoutes analog;
     /// The tuner routes and the audio profile.
@@ -375,12 +394,14 @@ struct ApiSide {
 
 /// What the services read of the start: the network stack and the analog
 /// gate.
-// uses-cert: stamp GOLD 65E8-D822-EC03-8A90
+// uses-cert: stamp GOLD E89E-CE06-3628-55B5
 struct ServicesViews {
     /// Whether the network stack started.
     const boot::NetworkStackStatusCell& stack;
     /// The view of the analog gate.
     const analog_views::AnalogGateView& analog;
+    /// What the system routes of the API take.
+    SystemSources system;
 };
 
 /// The announcement of the board on the local network, tried again at a slow
