@@ -24,13 +24,13 @@ spi_host_device_t hostOf(platform::SpiHostId host) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 41B8-85F2-C5B5-F4A6
+// uses-cert: stamp GOLD DD12-937A-6EA1-004A
 IdfSpiHostApi::IdfSpiHostApi(platform::SpiHostId host) noexcept
     : host_{hostOf(host)}
 {
 }
 
-// uses-cert: stamp GOLD D7B4-CC96-F34C-EFBA
+// uses-cert: stamp GOLD AAB5-BF62-1464-2EF8
 platform::PlatformStatus IdfSpiHostApi::initialize(
     const platform::SpiBusSetup& setup)
 {
@@ -45,13 +45,13 @@ platform::PlatformStatus IdfSpiHostApi::initialize(
         spi_bus_initialize(host_, &config, SPI_DMA_CH_AUTO)));
 }
 
-// uses-cert: stamp GOLD BBF1-932B-2358-8CA6
+// uses-cert: stamp GOLD A666-5F98-2B59-EAA1
 platform::PlatformStatus IdfSpiHostApi::release()
 {
     return statusOf(espCodeOf(spi_bus_free(host_)));
 }
 
-// uses-cert: stamp GOLD F9EB-58CC-7E16-6084
+// uses-cert: stamp GOLD 8531-6B9A-242C-7269
 platform::PlatformResult<platform::SpiHandleId> IdfSpiHostApi::addDevice(
     const platform::SpiDeviceConfig& config)
 {
@@ -71,7 +71,7 @@ platform::PlatformResult<platform::SpiHandleId> IdfSpiHostApi::addDevice(
         .transform([id] { return id; });
 }
 
-// uses-cert: stamp GOLD 2FF0-D1F4-025B-7325
+// uses-cert: stamp GOLD 330F-88C6-3708-67C3
 platform::PlatformStatus IdfSpiHostApi::removeDevice(
     platform::SpiHandleId device)
 {
@@ -87,7 +87,7 @@ platform::PlatformStatus IdfSpiHostApi::removeDevice(
     return removed;
 }
 
-// uses-cert: stamp GOLD 4DEE-2F8A-34E7-EF5C
+// uses-cert: stamp GOLD 341F-60EC-92B0-30F2
 platform::PlatformResult<core::Size<core::bytes>> IdfSpiHostApi::transfer(
     platform::SpiHandleId device, const platform::SpiFrame& frame)
 {
@@ -98,7 +98,7 @@ platform::PlatformResult<core::Size<core::bytes>> IdfSpiHostApi::transfer(
     return IdfSpiDevice{handle}.transfer(frame.out, frame.in);
 }
 
-// uses-cert: stamp GOLD 1DE7-ED38-6F20-0B80
+// uses-cert: stamp GOLD 6F01-668D-2387-F57A
 spi_device_handle_t IdfSpiHostApi::handleOf(
     platform::SpiHandleId device) const noexcept
 {
