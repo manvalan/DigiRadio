@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 29E8-D9D7-C171-0067
+// uses-cert: stamp-file GOLD 3CE9-6D82-1947-B92B
 /// @file
 /// Shared status of the Bluetooth module.
 
@@ -19,6 +19,7 @@ constexpr auto kBtNames = std::to_array<std::string_view>({
     kJsonBtAnalogOff,
     kJsonBtResetting,
     kJsonBtWaitingModule,
+    kJsonBtWaitingDsp,
     kJsonBtConfiguring,
     kJsonBtReady,
     kJsonBtNoAnswer,

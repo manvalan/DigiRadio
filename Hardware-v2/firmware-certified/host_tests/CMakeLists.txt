@@ -3077,6 +3077,7 @@ add_executable(bt_a2dp_poll_tests bt1058/bt_a2dp_poll_tests.cpp)
 target_include_directories(bt_a2dp_poll_tests PRIVATE bt1058)
 target_link_libraries(bt_a2dp_poll_tests PRIVATE bt1058 GTest::gtest_main)
 add_test(NAME bt_a2dp_poll_tests COMMAND bt_a2dp_poll_tests)
+target_link_libraries(bt_service_tests PRIVATE composition)
 
 add_executable(bt_pair_flow_tests bt1058/bt_pair_flow_tests.cpp)
 target_include_directories(bt_pair_flow_tests PRIVATE bt1058)
@@ -4225,3 +4226,18 @@ target_link_libraries(safe_network_status_adapter_tests PRIVATE composition
   GTest::gtest_main)
 add_test(NAME safe_network_status_adapter_tests
   COMMAND safe_network_status_adapter_tests)
+
+# ---- BT1058: the settings wait for the audio clock of the DSP ----
+target_sources(bt_api PRIVATE ../components/bt_api/src/bt_dsp_clock_adapter.cpp)
+target_link_libraries(bt_api PUBLIC dsp_core)
+
+add_executable(bt_dsp_wait_tests bt1058/bt_dsp_wait_tests.cpp)
+target_include_directories(bt_dsp_wait_tests PRIVATE bt1058)
+target_link_libraries(bt_dsp_wait_tests PRIVATE bt1058 GTest::gtest_main)
+add_test(NAME bt_dsp_wait_tests COMMAND bt_dsp_wait_tests)
+
+add_executable(bt_dsp_clock_adapter_tests
+  bt_api/bt_dsp_clock_adapter_tests.cpp)
+target_link_libraries(bt_dsp_clock_adapter_tests PRIVATE bt_api
+  GTest::gtest_main)
+add_test(NAME bt_dsp_clock_adapter_tests COMMAND bt_dsp_clock_adapter_tests)

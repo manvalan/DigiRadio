@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 19AE-4EB7-452C-AAD2
+// uses-cert: stamp-file GOLD BC4F-7EDE-A1B2-A703
 /// @file
 /// The Bluetooth output of the board: the BT1058, always an A2DP source,
 /// with its UART, its control pins and its own supervised task.
@@ -13,6 +13,7 @@
 #include "bt1058/bt1058_service.hpp"
 #include "bt1058/bt_gpio_pins.hpp"
 #include "bt1058/gate_analog_view.hpp"
+#include "bt_api/bt_dsp_clock_adapter.hpp"
 #include "bt_api/bt_task_body.hpp"
 #include "platform_shell/idf_uart.hpp"
 #include "platform_shell/idf_uart_lines.hpp"
@@ -37,8 +38,10 @@ struct BtProfileStore {
 };
 
 /// What runs on the task of the module, built at the start.
-// uses-cert: stamp GOLD C18D-F112-ACE6-DA43
+// uses-cert: stamp GOLD FF87-DCA9-C1CD-795F
 struct BtWork {
+    /// The audio clock the service looks at.
+    std::optional<bt_api::BtDspClockAdapter> dspClock;
     /// The service, then the connection by itself.
     std::optional<bt_api::BtTaskBody> body;
     /// Its supervised task.

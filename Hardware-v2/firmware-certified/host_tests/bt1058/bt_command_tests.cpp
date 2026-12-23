@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AA08-0272-97B5-16CA
+// uses-cert: stamp-file GOLD 6E0F-9887-4A55-85DE
 /// @file
 /// Tests of bt-status and bt-pair: the answers, the cells, the service that
 /// takes the request, and that no text of a client reaches the module.
@@ -66,6 +66,7 @@ constexpr auto kNotReady = std::to_array<boot::BtStatus>({
     boot::BtStatus::AnalogOff,
     boot::BtStatus::Resetting,
     boot::BtStatus::WaitingModule,
+    boot::BtStatus::WaitingDsp,
     boot::BtStatus::Configuring,
     boot::BtStatus::NoAnswer,
     boot::BtStatus::SettingsNotPersisted,

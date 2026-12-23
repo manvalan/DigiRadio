@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DAD8-BA95-54C0-2482
+// uses-cert: stamp-file GOLD A871-4D29-F9B3-5C38
 /// @file
 /// Compact status endpoint: renders the compact status on each GET.
 
@@ -22,6 +22,7 @@ constexpr auto kBtStates = std::to_array<SubsystemState>({
     SubsystemState::Absent,  // AnalogOff
     SubsystemState::NotRun,  // Resetting
     SubsystemState::NotRun,  // WaitingModule
+    SubsystemState::NotRun,  // WaitingDsp
     SubsystemState::NotRun,  // Configuring
     SubsystemState::Passed,  // Ready
     SubsystemState::Failed,  // NoAnswer

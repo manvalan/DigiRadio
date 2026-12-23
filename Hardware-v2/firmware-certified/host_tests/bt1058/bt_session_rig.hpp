@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EDF2-89E9-943D-0474
+// uses-cert: stamp-file GOLD D287-66EB-8757-746E
 /// @file
 /// Fixture of the tests of the conversation with a powered BT1058.
 #pragma once
@@ -31,7 +31,7 @@ constexpr std::string_view kPairOn = "AT+PAIR=1\r\n";
 constexpr std::string_view kPairOff = "AT+PAIR=0\r\n";
 
 /// Fixture: a session ticked by hand, and every line it wrote.
-// uses-cert: stamp GOLD C062-A930-BE68-C64D
+// uses-cert: stamp GOLD 9E5C-7C00-F158-4BD1
 class SessionFixture : public ::testing::Test {
 protected:
     bt1058::BtModuleSession session_;
@@ -44,11 +44,11 @@ protected:
         session_.onEvent(bt1058::parseBtLine(line), at(nowMs_));
     }
 
-    // uses-cert: stamp GOLD B2AF-4838-F084-1ECD
+    // uses-cert: stamp GOLD C67F-3BF6-FFDC-DAAF
     void tickAt(std::uint32_t nowMs, BtPhase phase = BtPhase::Ready)
     {
         nowMs_ = nowMs;
-        session_.tick(at(nowMs_), phase);
+        session_.tick(at(nowMs_), {phase, bt1058::DspClock::Running});
     }
 
     /// Writes the pending line, if any, and returns it.

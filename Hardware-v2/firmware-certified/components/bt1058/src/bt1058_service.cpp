@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FAC4-69DA-D441-4A46
+// uses-cert: stamp-file GOLD EB77-CFC1-A73D-AB84
 /// @file
 /// Periodic service of the BT1058.
 
@@ -80,12 +80,12 @@ void Bt1058Service::tick(core::Instant<core::ms> now)
     }
 }
 
-// uses-cert: stamp GOLD 4614-55A3-6007-C084
+// uses-cert: stamp GOLD B330-6962-A800-77CD
 void Bt1058Service::advance(core::Instant<core::ms> now)
 {
     // Read before the state: a supply just raised is not yet On.
-    const core::PowerEpoch epoch = parts_.analog.powerEpoch();
-    const AnalogState analog = parts_.analog.analog(now);
+    const core::PowerEpoch epoch = parts_.views.analog.powerEpoch();
+    const AnalogState analog = parts_.views.analog.analog(now);
     const bool on = analog == AnalogState::On;
     if (on && seenOn_ && *seenOn_ != epoch) {
         // Cut and raised between two ticks: the Off that nobody saw.
@@ -96,7 +96,7 @@ void Bt1058Service::advance(core::Instant<core::ms> now)
     publish();
 }
 
-// uses-cert: stamp GOLD A208-50E4-1A48-806F
+// uses-cert: stamp GOLD 4476-8437-FD20-63D9
 void Bt1058Service::stepWith(AnalogState analog, core::Instant<core::ms> now)
 {
     // Before any byte, and before the pins move.
@@ -107,7 +107,7 @@ void Bt1058Service::stepWith(AnalogState analog, core::Instant<core::ms> now)
     // window just asked for is dropped at once.
     parts_.mail.pairRequest.passTo(session_, now);
     parts_.mail.jobs.exchange(session_.job());
-    session_.tick(now, sequencer_.phase());
+    session_.tick(now, {sequencer_.phase(), parts_.views.dsp.dspClock()});
     writeNextLine(now);
 }
 
