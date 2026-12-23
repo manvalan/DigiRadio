@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6594-C0E6-D1B9-6732
+// uses-cert: stamp-file GOLD 74B9-B244-B1E6-A3E9
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -57,6 +57,7 @@
 #include "diag_board/charger_observers.hpp"
 #include "diag_board/gauge_check.hpp"
 #include "audio_wiring.hpp"
+#include "station_routes.hpp"
 #include "system_routes.hpp"
 #include "platform_side.hpp"
 #include "power_shell/nvs_analog_preference.hpp"
@@ -69,9 +70,9 @@ struct Link;
 struct StorageSeams;
 
 /// Members of the health route that the web side owns: the identity the
-/// app reads, the recovery, password record, radio and access point
-/// sections.
-// uses-cert: stamp GOLD 7399-F457-F6ED-FFCE
+/// app reads, the recovery, password record, radio, access point and
+/// services sections.
+// uses-cert: stamp GOLD 80D0-2657-831C-55CF
 struct HealthMembers {
     /// Reads the running image and binds the recovery and access point
     /// sections to what the start publishes.
@@ -90,6 +91,9 @@ struct HealthMembers {
     radio_health::RadioHealthSection radioSection{radio};
     /// "setup_ap" section: state and fault of the access point.
     setup_ap::SetupApSection apSection;
+    /// "services" section of the health route, bound once the start loaded
+    /// the services.
+    ServicesHealthBridge services;
 };
 
 /// What the self-test and the platform steps are built over.
@@ -254,7 +258,7 @@ struct TunerRoutes {
 };
 
 /// The ports the playing routes reach: the tuner and the DSP.
-// uses-cert: stamp GOLD C2B5-DC69-9030-3102
+// uses-cert: stamp GOLD DE93-E654-B4A5-9BA3
 struct PlayPorts {
     /// The tuner; Unavailable until the radio exists.
     api::ITunerControl& tuner;
@@ -262,6 +266,8 @@ struct PlayPorts {
     api::IAudioControl& audio;
     /// The scans; Unavailable until the radio exists.
     api::IRadioScan& scan;
+    /// The saved stations, kept by the services.
+    StationPorts stations;
 };
 
 /// The long routes of the radio that are composed: seek and station search.
@@ -279,7 +285,7 @@ struct RadioLongRoutes {
 
 /// What plays: the tuner routes, the long radio routes and the audio
 /// profile.
-// uses-cert: stamp GOLD B8D5-BAFE-80F7-CBF1
+// uses-cert: stamp GOLD 46ED-8DFD-257D-FE15
 struct PlayRoutes {
     /// Builds the routes over the ports and the command gate.
     PlayRoutes(const PlayPorts& ports, const api::ICommandGate& gate) noexcept;
@@ -290,6 +296,8 @@ struct PlayRoutes {
     RadioLongRoutes radio;
     /// GET and PUT /api/audio/profile: sound, source and volume.
     api::AudioProfileEndpoint profile;
+    /// The saved-station routes.
+    StationRoutes stations;
 };
 
 /// The four analog routes: power on and off, automatic power-on on and off.
@@ -419,7 +427,7 @@ struct MdnsSide {
 
 /// The services task, the power side and the announcement it ticks, and the
 /// application API.
-// uses-cert: stamp GOLD 4FC1-55BA-0D33-4A88
+// uses-cert: stamp GOLD 6CB0-0CE7-6226-D9C0
 struct Services {
     /// Builds the power side, the announcement, the task, the radio side
     /// and the API over the views of the start; starts nothing.
@@ -429,12 +437,14 @@ struct Services {
     PowerStores power;
     /// The announcement on the local network.
     MdnsSide mdns;
-    /// The power side, then the announcement, at every period.
+    /// SPI2, the DSP and the services of the radio; before the loop, whose
+    /// work ends in them.
+    AudioSide audio;
+    /// The power side, then the announcement and the services, at every
+    /// period.
     boot::PeriodicPair work;
     /// The services loop, its own supervised task.
     boot_shell::PeriodicTask task;
-    /// SPI2, shared by the tuner and the DSP, and the DSP.
-    AudioSide audio;
     /// The radio and its tuner port.
     RadioSide radio;
     /// The application API.

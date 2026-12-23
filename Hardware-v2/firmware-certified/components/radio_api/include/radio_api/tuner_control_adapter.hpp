@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 805B-2CFA-29AE-B7D1
+// uses-cert: stamp-file GOLD ACD6-E436-070D-DD05
 /// @file
 /// The radio behind the tuner port of the HTTP layer.
 #pragma once
@@ -13,6 +13,7 @@
 #include "radio/service_list_box.hpp"
 #include "core/monotonic_clock.hpp"
 #include "radio_api/radio_command_queue.hpp"
+#include "radio_api/reply_budget_constants.hpp"
 #include "radio_api/scan_call.hpp"
 
 namespace radio_api {
@@ -38,14 +39,16 @@ struct TunerAdapterPorts {
 
 /// Implements api::ITunerControl over the radio task. status() and
 /// services() read what is published and ask nothing of the radio. tune()
-/// and play() answer synchronously, each within one budget
-/// (reply_budget_constants.hpp). It never powers the analog side.
-// uses-cert: stamp GOLD 1F5C-6D42-BCF6-C281
+/// and play() answer synchronously, each within its budget of those given.
+/// It never powers the analog side.
+// uses-cert: stamp GOLD DB3E-F183-1387-B7BB
 class TunerControlAdapter final : public api::ITunerControl {
 public:
     /// The ports and the store must outlive the adapter.
-    TunerControlAdapter(const TunerAdapterPorts& ports,
-                        const radio::IAntennaCapStore& antennas) noexcept;
+    TunerControlAdapter(
+        const TunerAdapterPorts& ports,
+        const radio::IAntennaCapStore& antennas,
+        const ReplyBudgets& budgets = kRouteReplyBudgets) noexcept;
 
     /// The state of the tuner as last published; it never fails.
     [[nodiscard]] std::expected<api::TunerStatusView, api::PortFailure>
@@ -91,6 +94,7 @@ private:
 
     TunerAdapterPorts ports_;
     const radio::IAntennaCapStore& antennas_;
+    const ReplyBudgets budgets_;
 };
 
 }  // namespace radio_api

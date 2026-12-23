@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8CE7-5090-E966-AE4B
+// uses-cert: stamp-file GOLD 88F5-A741-BC67-CD6B
 /// @file
 /// Composition of the application API: its routes, the stand-ins of the
 /// parts not composed yet and the worker of the long routes.
@@ -87,15 +87,18 @@ net_shell::SystemApiEndpoints systemRoutesOf(ApiSide& api)
 }
 
 /// The routes of the application API: diagnostics, analog, tuner, audio
-/// profile and system are composed; the long ones are in longPartsOf().
-// uses-cert: stamp GOLD 2F7F-5FD2-5BD8-DCB0
+/// profile, saved stations and system are composed; the long ones are in
+/// longPartsOf().
+// uses-cert: stamp GOLD 7E92-4215-4757-BDD0
 net_shell::ApiEndpoints routesOf(ApiSide& api)
 {
     boot::IEndpoint& none = api.notComposed.plain;
     return net_shell::ApiEndpoints{
         .tuner = tunerRoutesOf(api),
         .audio = audioRoutesOf(api),
-        .stations = {none, none, none, none, none},
+        .stations = {api.play.stations.list, api.play.stations.remove,
+                     api.play.stations.reorder, api.play.stations.reset,
+                     none},
         .diag = api.board.diag.endpoint,
         .analog = {api.analog.on, api.analog.off, api.analog.autoOn,
                    api.analog.autoOff},
