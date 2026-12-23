@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3D20-9443-AB1A-6EE0
+// uses-cert: stamp-file GOLD 61A8-B55A-720B-FDEB
 /// @file
 /// Values of the host tests of the checks of the board.
 #pragma once
@@ -62,7 +62,24 @@ inline constexpr core::Delay<core::ms> kAtRefresh{65000};
 inline constexpr std::uint32_t kAtRefreshMs = 65000;
 /// The last instant before a third read is due.
 inline constexpr core::Delay<core::ms> kBeforeThird{124999};
+/// The same instant as a reading keeps it.
+inline constexpr std::uint32_t kBeforeThirdMs = 124999;
+/// The instant a third read is due, a minute after the second.
+inline constexpr core::Delay<core::ms> kAtThird{125000};
+/// The same instant as a reading keeps it.
+inline constexpr std::uint32_t kAtThirdMs = 125000;
+/// The instant a fourth read is due, a minute after the third.
+inline constexpr core::Delay<core::ms> kAtFourth{185000};
+/// The same instant as a reading keeps it.
+inline constexpr std::uint32_t kAtFourthMs = 185000;
+/// The last instant before the second read, as a reading keeps it.
+inline constexpr std::uint32_t kBeforeRefreshMs = 64999;
 /// Bytes of the fake flash; the probe reads only its ID.
 inline constexpr std::size_t kProbeFlashBytes = 4096;
+
+/// Room of a mounted volume.
+inline constexpr core::Size<core::bytes> kVolumeTotal{65536};
+/// Room taken in it.
+inline constexpr core::Size<core::bytes> kVolumeUsed{4096};
 
 }  // namespace diag_test

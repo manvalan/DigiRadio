@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F3AF-AF07-D8E5-CDFF
+// uses-cert: stamp-file GOLD FA8A-78C4-C7E7-FBF4
 /// @file
 /// Reads the safe Wi-Fi keys and turns them into checked credentials.
 
@@ -14,6 +14,7 @@
 #include "boot_shell/esp_constants.hpp"
 #include "boot_shell/esp_values.hpp"
 #include "boot_shell/nvs_read_only_session.hpp"
+#include "boot_shell/passphrase_failure.hpp"
 #include "boot_shell/shell_constants.hpp"
 
 namespace boot_shell {
@@ -56,19 +57,6 @@ boot::CredError ssidFailure(EspCode code) noexcept
     }
     if (code == kEspErrNvsInvalidLength) {
         return boot::CredError::SsidTooLong;
-    }
-    return boot::CredError::StoreUnavailable;
-}
-
-/// Reason why the passphrase could not be read.
-// uses-cert: stamp GOLD 7334-B3DB-EE1B-A8C4
-boot::CredError passphraseFailure(EspCode code) noexcept
-{
-    if (code == kEspErrNvsNotFound) {
-        return boot::CredError::PassphraseMissing;
-    }
-    if (code == kEspErrNvsInvalidLength) {
-        return boot::CredError::PassphraseTooLong;
     }
     return boot::CredError::StoreUnavailable;
 }

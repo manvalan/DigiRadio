@@ -1,15 +1,24 @@
-// uses-cert: stamp-file GOLD E6B4-D7D3-C596-E814
+// uses-cert: stamp-file GOLD 2321-3005-881E-62C4
 /// @file
 /// Values used only by the net_api host tests.
 #pragma once
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <string_view>
 
+#include "core/ids.hpp"
 #include "core/quantity.hpp"
 
 namespace api_test {
+
+/// Softap MAC of the tests: the name takes its last two bytes.
+constexpr std::array<std::uint8_t, core::MacAddressTag::kLength> kSoftApMac{
+    0x24, 0x6f, 0x28, 0x11, 0x0a, 0x9f};
+
+/// Analog-on time matured on the trial of the tests.
+constexpr core::Delay<core::s> kTrialAudio{300};
 
 /// Levels of nesting that are still accepted, the outer object included.
 constexpr std::size_t kDeepestAccepted = 4;
@@ -109,9 +118,6 @@ constexpr int kRssiDbm = -48;
 
 /// Channel of a network seen by a scan.
 constexpr std::uint8_t kWifiChannel = 6;
-
-/// Time the Wi-Fi changes leave before the restart, of the contract.
-constexpr core::Delay<core::s> kRestartDelay{3};
 
 /// Time a fading sleep still has.
 constexpr core::Delay<core::s> kSecondsLeft{25};

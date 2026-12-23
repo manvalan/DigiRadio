@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 61A4-A3AB-C5F9-666C
+// uses-cert: stamp-file GOLD 5DDD-2E0E-EB4D-3822
 /// @file
 /// Member-by-member construction of objects and lists.
 
@@ -105,31 +105,37 @@ void JsonBuilder::addMember(std::string_view name, std::string_view valueText)
     appendItem(members_, member);
 }
 
-// uses-cert: stamp GOLD 81AF-1CED-1B30-628C
+// uses-cert: stamp GOLD 2922-E78C-2024-9620
 void JsonArrayBuilder::addObject(const JsonBuilder &object)
 {
     appendItem(elements_, object.str());
 }
 
-// uses-cert: stamp GOLD AE8C-05DC-D806-661D
+// uses-cert: stamp GOLD B4A3-EFA8-CFF9-C943
+void JsonArrayBuilder::addText(std::string_view text)
+{
+    appendItem(elements_, quotedText(text));
+}
+
+// uses-cert: stamp GOLD 976A-01B8-6C19-9A74
 void JsonArrayBuilder::addNull()
 {
     appendItem(elements_, kNullLiteral);
 }
 
-// uses-cert: stamp GOLD 0B0C-B581-180C-85B0
+// uses-cert: stamp GOLD 5E22-7C8B-7FFF-EADE
 void JsonArrayBuilder::addSigned(std::int64_t number)
 {
     appendItem(elements_, std::to_string(number));
 }
 
-// uses-cert: stamp GOLD 298E-0756-F52D-C68F
+// uses-cert: stamp GOLD 44AD-DD40-3D92-B163
 void JsonArrayBuilder::addNumber(FormattedNumber number)
 {
     appendItem(elements_, styledText(number));
 }
 
-// uses-cert: stamp GOLD 7606-146B-BFC3-CF23
+// uses-cert: stamp GOLD C573-E4CF-B678-5855
 std::string JsonArrayBuilder::str() const
 {
     return enclosed(kArrayOpen, elements_, kArrayClose);

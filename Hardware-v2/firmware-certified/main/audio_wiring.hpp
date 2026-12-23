@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5916-4150-5596-FF98
+// uses-cert: stamp-file GOLD 7E36-3BE6-954E-D8F6
 /// @file
 /// The audio side of the board: the single owner of SPI2, shared by the
 /// tuner and the DSP, and the DSP with its own supervised task.
@@ -7,6 +7,7 @@
 #include <optional>
 
 #include "analog_views/analog_gate_view.hpp"
+#include "composition/late_tuner_control.hpp"
 #include "dsp/adau_boot.hpp"
 #include "dsp/adau_registers.hpp"
 #include "dsp/audio_controls.hpp"
@@ -32,6 +33,9 @@
 #include "dsp/verified_stage_writer.hpp"
 #include "dsp_ports/audio_control_adapter.hpp"
 #include "dsp_ports/dsp_sound.hpp"
+#include "dsp_ports/mute_adapter.hpp"
+#include "dsp_ports/source_route_adapter.hpp"
+#include "dsp_ports/volume_adapter.hpp"
 #include "dsp_shell/absent_board_options.hpp"
 #include "dsp_shell/dsp_clock_adapter.hpp"
 #include "dsp_shell/dsp_periodic.hpp"
@@ -43,18 +47,21 @@
 #include "platform_shell/idf_spi_host_api.hpp"
 #include "radio_shell/idf_rtos_tick_api.hpp"
 
+#include "boot/periodic_compose.hpp"
 #include "boot_shell/periodic_task.hpp"
 #include "bt_wiring.hpp"
 #include "platform_side.hpp"
+#include "services_wiring.hpp"
 
 namespace firmware {
 
 struct Board;
 struct Link;
+struct ServicesParts;
 
 /// SPI2 and its two chips. The host is set up again at every power-on of the
 /// analog domain, before the first frame.
-// uses-cert: stamp GOLD B156-4DB1-2771-C57F
+// uses-cert: stamp GOLD 4F63-65C9-413A-5BCC
 struct AudioSpi {
     /// Touches no pin; the power epoch comes from the analog gate.
     explicit AudioSpi(const platform::IPowerEpochSource& power) noexcept;
@@ -168,7 +175,7 @@ struct DspCore {
 /// out, and the port of the HTTP layer over them. Built with the board, so
 /// that the routes exist before the task; without the task a command waits
 /// for its reply time and answers Timeout.
-// uses-cert: stamp GOLD C48C-7CFE-F136-069A
+// uses-cert: stamp GOLD 641D-BECC-8AE7-B408
 struct DspExchange {
     /// Builds the port over the mailbox and the snapshot.
     DspExchange() noexcept;
@@ -181,6 +188,12 @@ struct DspExchange {
     dsp_ports::DspSound sound;
     /// The port of the HTTP layer: sound, source and volume.
     dsp_ports::AudioControlAdapter control;
+    /// Volume of the services.
+    dsp_ports::VolumeAdapter volume;
+    /// Source mute of the services.
+    dsp_ports::MuteAdapter mute;
+    /// Source route of the services.
+    dsp_ports::SourceRouteAdapter route;
 };
 
 /// The parts the task of the DSP stands on.
@@ -243,12 +256,15 @@ struct DspSide {
     std::optional<DspTask> task;
 };
 
-/// SPI2 and the DSP.
-// uses-cert: stamp GOLD 857B-EEB8-6000-429D
+/// SPI2, the DSP, the Bluetooth output and the services of the radio, which
+/// stand between the routes and the tuner and DSP ports.
+// uses-cert: stamp GOLD 16B9-35C6-67FA-8327
 struct AudioSide {
-    /// Builds the shared host and the DSP; starts nothing.
-    AudioSide(PlatformSide& side, const analog_views::AnalogGateView& analog,
-              const core::IMonotonicClock& uptime);
+    /// Builds everything over the board; reads, writes and starts nothing.
+    /// The upkeep work runs before the works of the services in the loop.
+    AudioSide(const ServicesParts& parts,
+              const analog_views::AnalogGateView& analog,
+              core::IPeriodic& upkeep);
 
     /// SPI2 and its chips.
     AudioSpi spi;
@@ -256,6 +272,16 @@ struct AudioSide {
     DspSide dsp;
     /// The Bluetooth output.
     BtSide bt;
+    /// The radio as the services and the routes reach it; Unavailable until
+    /// the start attaches it.
+    RadioAccess tuner;
+    /// Saved state, source selector, restore and their works.
+    ServicesSide services;
+    /// The tuner and audio ports the routes are given.
+    ListenerPorts ports;
+    /// The upkeep, then the works of the services: what the loop owes this
+    /// side.
+    boot::PeriodicPair loop;
 };
 
 /// Builds the service and the task of the DSP and starts the task. A program
@@ -263,7 +289,7 @@ struct AudioSide {
 void startDsp(Board& board);
 
 /// Starts the radio and the DSP, the two chips of SPI2, then the Bluetooth
-/// output.
+/// output, and loads the saved state before the services loop starts.
 void startAudio(Board& board);
 
 }  // namespace firmware

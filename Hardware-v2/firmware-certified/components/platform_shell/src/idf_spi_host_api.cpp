@@ -1,6 +1,6 @@
-// uses-cert: stamp-file GOLD 8155-E8DA-1658-3E66
+// uses-cert: stamp-file GOLD 68CD-ED20-02E9-DB84
 /// @file
-/// ESP-IDF calls of the audio SPI host.
+/// ESP-IDF calls of one SPI host.
 
 #include "platform_shell/idf_spi_host_api.hpp"
 
@@ -13,8 +13,24 @@
 #include "platform_shell/idf_spi_device.hpp"
 
 namespace platform_shell {
+namespace {
 
-// uses-cert: stamp GOLD 690C-CB22-9634-5AA2
+/// The driver number of a host of the board.
+// uses-cert: stamp GOLD 6DFC-0E19-1A92-BCD4
+spi_host_device_t hostOf(platform::SpiHostId host) noexcept
+{
+    return host == platform::SpiHostId::ExtFlash ? SPI3_HOST : SPI2_HOST;
+}
+
+}  // namespace
+
+// uses-cert: stamp GOLD DD12-937A-6EA1-004A
+IdfSpiHostApi::IdfSpiHostApi(platform::SpiHostId host) noexcept
+    : host_{hostOf(host)}
+{
+}
+
+// uses-cert: stamp GOLD AAB5-BF62-1464-2EF8
 platform::PlatformStatus IdfSpiHostApi::initialize(
     const platform::SpiBusSetup& setup)
 {
@@ -26,16 +42,16 @@ platform::PlatformStatus IdfSpiHostApi::initialize(
     config.quadhd_io_num = GPIO_NUM_NC;
     config.max_transfer_sz = static_cast<int>(setup.maxTransfer.value());
     return statusOf(espCodeOf(
-        spi_bus_initialize(SPI2_HOST, &config, SPI_DMA_CH_AUTO)));
+        spi_bus_initialize(host_, &config, SPI_DMA_CH_AUTO)));
 }
 
-// uses-cert: stamp GOLD 2C54-358E-54C3-1518
+// uses-cert: stamp GOLD A666-5F98-2B59-EAA1
 platform::PlatformStatus IdfSpiHostApi::release()
 {
-    return statusOf(espCodeOf(spi_bus_free(SPI2_HOST)));
+    return statusOf(espCodeOf(spi_bus_free(host_)));
 }
 
-// uses-cert: stamp GOLD 3497-5CCF-2742-B88A
+// uses-cert: stamp GOLD 8531-6B9A-242C-7269
 platform::PlatformResult<platform::SpiHandleId> IdfSpiHostApi::addDevice(
     const platform::SpiDeviceConfig& config)
 {
@@ -51,11 +67,11 @@ platform::PlatformResult<platform::SpiHandleId> IdfSpiHostApi::addDevice(
     const platform::SpiHandleId id{static_cast<platform::SpiHandleTag::Rep>(
         free - handles_.begin())};
     return statusOf(espCodeOf(
-                        spi_bus_add_device(SPI2_HOST, &device, &*free)))
+                        spi_bus_add_device(host_, &device, &*free)))
         .transform([id] { return id; });
 }
 
-// uses-cert: stamp GOLD 6EE5-5EEC-228F-1A2E
+// uses-cert: stamp GOLD 330F-88C6-3708-67C3
 platform::PlatformStatus IdfSpiHostApi::removeDevice(
     platform::SpiHandleId device)
 {
@@ -71,7 +87,7 @@ platform::PlatformStatus IdfSpiHostApi::removeDevice(
     return removed;
 }
 
-// uses-cert: stamp GOLD B3E2-1F72-D662-C973
+// uses-cert: stamp GOLD 341F-60EC-92B0-30F2
 platform::PlatformResult<core::Size<core::bytes>> IdfSpiHostApi::transfer(
     platform::SpiHandleId device, const platform::SpiFrame& frame)
 {
@@ -82,7 +98,7 @@ platform::PlatformResult<core::Size<core::bytes>> IdfSpiHostApi::transfer(
     return IdfSpiDevice{handle}.transfer(frame.out, frame.in);
 }
 
-// uses-cert: stamp GOLD 0E06-CD1F-B7C3-136C
+// uses-cert: stamp GOLD 6F01-668D-2387-F57A
 spi_device_handle_t IdfSpiHostApi::handleOf(
     platform::SpiHandleId device) const noexcept
 {

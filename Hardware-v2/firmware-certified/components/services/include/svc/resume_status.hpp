@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9CB9-8E93-111A-18CC
+// uses-cert: stamp-file GOLD 168E-6A43-9427-F8F7
 /// @file
 /// Port that tells how far the restore is.
 #pragma once
@@ -13,6 +13,8 @@ enum class ResumeStage : std::uint8_t {
     Source,
     Station,
     Done,
+    /// The last station was given up; volume and source are back.
+    Failed,
 };
 
 /// Read-only view of the restore; an alarm waits for Done before it acts.

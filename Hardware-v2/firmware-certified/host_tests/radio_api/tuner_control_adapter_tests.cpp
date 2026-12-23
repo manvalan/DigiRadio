@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3AE1-D39F-4B5E-B1A3
+// uses-cert: stamp-file GOLD 016C-146E-481A-E931
 /// @file
 /// Host tests of the radio behind the tuner port.
 
@@ -237,6 +237,21 @@ TEST(TunerControlAdapter, answersAServiceThatIsNotListed)
     rig.published.lists.publish(radio_api_test::sampleList());
     rig.queue.answers = {refused(radio::RadioError::UnknownService)};
     EXPECT_EQ(rig.adapter.play(kPlay).error(), PortFailure::NotFound);
+}
+
+/// A caller that must not be held asks for short budgets.
+// uses-cert: stamp GOLD 1658-0C0C-CFD0-91C3
+TEST(TunerControlAdapter, waitsNoLongerThanTheBudgetsItIsGiven)
+{
+    Rig rig;
+    radio_api::TunerControlAdapter background{
+        {rig.queue, rig.health, rig.published.lists, rig.time,
+         rig.published.programme, rig.published.rds, rig.scans},
+        rig.published.antennas, radio_api::kBackgroundReplyBudgets};
+    ASSERT_TRUE(background.tune(dabRequest()).has_value());
+    rig.published.lists.publish(radio_api_test::sampleList());
+    ASSERT_TRUE(background.play(kPlay).has_value());
+    expectDeadlines(rig, 2, radio_api::kBackgroundReplyBudget);
 }
 
 // uses-cert: stamp GOLD 1EE0-3357-592D-AA87

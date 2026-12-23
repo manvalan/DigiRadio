@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EDEE-5798-B6E7-C26A
+// uses-cert: stamp-file GOLD 047D-332E-ADD2-2011
 /// @file
 /// Timing and policy values of the boot path.
 #pragma once
@@ -66,13 +66,17 @@ static_assert(kRecheckPeriod >= kConfirmPoll,
               "the recheck must not run more often than the confirm poll");
 
 /// Silence of a supervised task after which it counts as stuck.
-constexpr core::Delay<core::ms> kHeartbeatTimeout{5000};
+constexpr core::Delay<core::ms> kHeartbeatTimeout{10000};
 
 /// Number of self-test checks the boot path records, one per CheckId.
 constexpr std::size_t kCheckCount = 7;
 
 /// Number of boot tasks the heartbeat monitor can supervise at once.
 constexpr std::size_t kMaxSupervisedTasks = 10;
+
+/// Time off the network after which a board with no way in, neither the BLE
+/// password nor the access point secret, leaves for the safe image.
+constexpr core::Delay<core::ms> kNoAccessPathSafeDelay{120000};
 
 /// Short pause between the reply to a restart request and the reboot.
 constexpr core::Delay<core::ms> kRestartDelay{1000};

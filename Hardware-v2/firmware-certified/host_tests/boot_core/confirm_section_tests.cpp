@@ -1,11 +1,14 @@
-// uses-cert: stamp-file GOLD 1D33-445F-1D35-7CFF
+// uses-cert: stamp-file GOLD FECB-93D2-CE5D-0AAA
 /// @file
 /// Host tests of the "confirm" member of the health card.
+
+#include <string>
 
 #include <gtest/gtest.h>
 
 #include "boot/confirm_section.hpp"
 #include "boot/health_sections.hpp"
+#include "fake_confirmation.hpp"
 #include "fakes_io.hpp"
 #include "test_constants.hpp"
 #include "../instant_at.hpp"
@@ -33,16 +36,31 @@ private:
     core::Delay<core::ms> uptime_{0};
 };
 
-/// Fixture: the section over a window, a consent and a clock.
-// uses-cert: stamp GOLD FCE6-1EA9-D6F3-37F7
+/// Fixture: the section over the parts of a board and a clock.
+// uses-cert: stamp GOLD 779C-519F-BAF1-643A
 class ConfirmSectionTest : public ::testing::Test {
 protected:
-    fakes::FakeAnalogView analog_;
-    boot::AnalogOnWindow window_;
-    fakes::FakeConfirmConsent consent_;
+    /// Runs the hook once at the Ready stage.
+    // uses-cert: stamp GOLD 8DAD-6B8D-7D11-19BC
+    void askTheSite()
+    {
+        board_.progress.publish(boot::ConfirmReadiness::Ready);
+        board_.site.hook.askOnceWhenReady();
+    }
+
+    /// The text of the section.
+    // uses-cert: stamp GOLD D9F6-AA14-E025-3D7D
+    [[nodiscard]] std::string shown() const
+    {
+        return std::string{section_.renderValue().value().text()};
+    }
+
+    fakes::FakeConfirmation board_;
     SetClock clock_;
-    boot::StabilityRecord stability_;
-    boot::ConfirmSection section_{window_, consent_, clock_, stability_};
+    boot::ConfirmSection section_{
+        boot::ConfirmReadings{board_.window, board_.consent,
+                              board_.stability, board_.site.hook},
+        clock_};
 };
 
 }  // namespace
@@ -56,33 +74,53 @@ TEST_F(ConfirmSectionTest, ItsNameIsAccepted)
     EXPECT_TRUE(boot::HealthSections::create(list).has_value());
 }
 
-// uses-cert: stamp GOLD 4D1F-424A-7550-20EC
+// uses-cert: stamp GOLD F3FB-6E2A-5775-4B22
 TEST_F(ConfirmSectionTest, AtTheStartNothingIsMaturedNorGiven)
 {
     EXPECT_EQ(section_.renderValue().value().text(),
               "{\"confirm_window_s\":0,\"confirm_consent\":\"withheld\","
-              "\"confirm_stable_write\":\"pending\"}");
+              "\"confirm_stable_write\":\"pending\","
+              "\"confirm_site\":\"not_asked\"}");
 }
 
-// uses-cert: stamp GOLD D581-DA5F-0406-4BA7
+// uses-cert: stamp GOLD C83D-75E0-6ED0-785B
 TEST_F(ConfirmSectionTest, ShowsTheMaturedSecondsAndTheConsent)
 {
-    analog_.powerOn();
-    window_.observe(boot::sampleOf(analog_), at(core::Delay<core::ms>{0}));
-    static_cast<void>(consent_.grant());
+    board_.analog.powerOn();
+    board_.window.observe(boot::sampleOf(board_.analog),
+                          at(core::Delay<core::ms>{0}));
+    static_cast<void>(board_.consent.grant());
     clock_.set(boot_test::kOneHourMs);
-    stability_.record(boot::StableWrite::Recorded);
+    board_.stability.record(boot::StableWrite::Recorded);
     EXPECT_EQ(section_.renderValue().value().text(),
               "{\"confirm_window_s\":3600,\"confirm_consent\":\"granted\","
-              "\"confirm_stable_write\":\"recorded\"}");
+              "\"confirm_stable_write\":\"recorded\","
+              "\"confirm_site\":\"not_asked\"}");
 }
 
-// uses-cert: stamp GOLD 01CD-1538-0D5C-5A5A
+// uses-cert: stamp GOLD E6B3-3938-682D-17D5
 TEST_F(ConfirmSectionTest, ShowsAStableWriteThatFails)
 {
-    stability_.record(boot::StableWrite::Failed);
+    board_.stability.record(boot::StableWrite::Failed);
     EXPECT_NE(section_.renderValue().value().text().find(
                   "\"confirm_stable_write\":\"failed\""),
               std::string_view::npos);
 }
 
+
+// uses-cert: stamp GOLD 29FE-1CA7-3F70-AD05
+TEST_F(ConfirmSectionTest, ShowsASiteThatApproved)
+{
+    board_.site.approval.approve();
+    askTheSite();
+    EXPECT_NE(shown().find("\"confirm_site\":\"approved\""),
+              std::string::npos);
+}
+
+// uses-cert: stamp GOLD 1B3B-BBD5-83A4-11AC
+TEST_F(ConfirmSectionTest, ShowsASiteThatWithheld)
+{
+    askTheSite();
+    EXPECT_NE(shown().find("\"confirm_site\":\"withheld\""),
+              std::string::npos);
+}
