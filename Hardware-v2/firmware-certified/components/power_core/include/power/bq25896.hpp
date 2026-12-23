@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD 24C8-C956-3356-41FF
+// uses-cert: stamp-file GOLD 7DBE-4172-354E-DB9D
 /// @file
 /// Driver of the BQ25896 charger: safe charge configuration and status.
 #pragma once
 
+#include <atomic>
 #include <cstdint>
 
 #include "platform/i2c_bus.hpp"
@@ -19,6 +20,16 @@ enum class WatchdogHistory : std::uint8_t {
     NotExpired,
     /// It had, so the registers were back at their defaults.
     Expired,
+};
+
+/// Whether the start of the charger identified it.
+enum class BootIdentity : std::uint8_t {
+    /// The charger has not been configured yet.
+    Pending,
+    /// REG14 had named a BQ25896 when the first configuration ended.
+    Identified,
+    /// It had not.
+    NotIdentified,
 };
 
 /// What the charger reported after it was configured.
@@ -40,27 +51,48 @@ enum class ChargeEnable : std::uint8_t {
 
 /// The BQ25896 on the board bus. A bus failure keeps its own error; a
 /// register that does not read back as written fails with Driver, because
-/// the chip did not do what the driver asked.
-// uses-cert: stamp GOLD A1AB-E9BF-CA56-9B3D
+/// the chip did not do what the driver asked. A chip whose REG14 does not
+/// name a BQ25896, or cannot be read, is never written: not even to turn
+/// the charge off.
+// uses-cert: stamp GOLD 6D9F-0389-B734-E7C2
 class Bq25896 {
 public:
     /// Uses the bus without talking to the charger yet.
     // uses-cert: stamp GOLD 0F45-F28B-CF13-B194
     explicit Bq25896(platform::II2cBus& bus) noexcept : io_{bus} {}
 
+    /// Whether REG14 has named a BQ25896. It talks to no chip and may be
+    /// called from any task.
+    // uses-cert: stamp GOLD F9B8-AF7E-1A35-3B4B
+    [[nodiscard]] ChargerIdentity identity() const noexcept
+    {
+        return io_.identity();
+    }
+
+    /// The identity at the end of the first configureSafeCharge(), kept
+    /// until restart: a later read of REG14 does not change it. It talks to
+    /// no chip and may be called from any task.
+    // uses-cert: stamp GOLD 046C-98F1-9FC1-619D
+    [[nodiscard]] BootIdentity bootIdentity() const noexcept
+    {
+        return bootIdentity_.load();
+    }
+
     /// Sets the charge current first, then disables the charge and the
     /// watchdog, checks current and charge again (an expiry in between
     /// restores 2048 mA and charging), sets SYS_MIN to 3.7 V and reads
     /// REG0C. Each write keeps the other bits and is read back. Stops at
     /// the first failure, then writes CHG_CONFIG 0 once more, reads it
-    /// back and returns that first failure.
+    /// back and returns that first failure. No write is sent before REG14
+    /// has confirmed the part.
     [[nodiscard]] platform::PlatformResult<StartupReport> configureSafeCharge(
         const ChargeLimit& limit);
 
     /// Reads REG0B, then REG0C twice, on every call. REG0C answers first
     /// with the faults latched since its previous read, then with the
     /// present ones (p.45). A failed read is its error, never a default
-    /// status; a REG0B without its fixed bit is Driver.
+    /// status; a REG0B without its fixed bit is Driver. Another part at the
+    /// address is WrongDevice.
     [[nodiscard]] platform::PlatformResult<ChargerStatus> status();
 
     /// Writes CHG_CONFIG, only when the register differs, and reads it
@@ -70,6 +102,10 @@ public:
     [[nodiscard]] platform::PlatformStatus setCharge(ChargeEnable enable);
 
 private:
+    /// The configuration of configureSafeCharge().
+    [[nodiscard]] platform::PlatformResult<StartupReport> applySafeCharge(
+        const ChargeLimit& limit);
+
     /// Writes the current, the charge disable, the watchdog and the system
     /// voltage, in order.
     [[nodiscard]] platform::PlatformStatus applySafeSettings(
@@ -85,6 +121,7 @@ private:
     [[nodiscard]] platform::PlatformResult<StartupReport> readStartupReport();
 
     Bq25896Io io_;
+    std::atomic<BootIdentity> bootIdentity_{BootIdentity::Pending};
 };
 
 }  // namespace power

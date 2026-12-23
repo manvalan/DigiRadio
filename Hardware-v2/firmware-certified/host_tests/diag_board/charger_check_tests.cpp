@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9DD5-4843-CA2C-5F08
+// uses-cert: stamp-file GOLD 3186-D69F-88FA-F600
 /// @file
 /// Host tests of the check of the charger.
 
@@ -26,6 +26,9 @@ using power::BatteryFitted;
 /// Uptime of the start.
 constexpr core::Instant<core::ms> kStart{diag_test::kFirstReadAt};
 
+/// A charger whose REG14 named a BQ25896.
+constexpr auto kKnown = power::ChargerIdentity::Confirmed;
+
 /// A status read with the given latched and present faults.
 // uses-cert: stamp GOLD AF3D-38BF-9FFA-DC34
 power::ChargerStatus withFaults(std::uint8_t latched, std::uint8_t present)
@@ -37,10 +40,10 @@ power::ChargerStatus withFaults(std::uint8_t latched, std::uint8_t present)
 }
 
 /// Tells the check that the safe configuration worked.
-// uses-cert: stamp GOLD B037-E651-15DF-F446
+// uses-cert: stamp GOLD 53F8-8BD0-7B06-8752
 void configure(ChargerCheck& check)
 {
-    check.onSafeConfig(power::StartupReport{}, kStart);
+    check.onSafeConfig(power::StartupReport{}, kKnown, kStart);
 }
 
 }  // namespace
@@ -81,7 +84,7 @@ TEST(ChargerCheck, PassesWhenConfiguredAndReadClean)
     EXPECT_EQ(check.read().takenAtMs, diag_test::kLaterReadMs);
 }
 
-// uses-cert: stamp GOLD EF66-CE39-05AD-3F41
+// uses-cert: stamp GOLD 83D5-1FF0-F263-448E
 TEST(ChargerCheck, FailsWithTheErrorOfTheConfiguration)
 {
     const std::pair<PlatformError, std::string_view> cases[] = {
@@ -93,31 +96,35 @@ TEST(ChargerCheck, FailsWithTheErrorOfTheConfiguration)
         {PlatformError::OtaInProgress, "safe_config_ota_in_progress"},
         {PlatformError::WrongDevice, "safe_config_wrong_device"},
         {PlatformError::WriteProtected, "safe_config_write_protected"},
+        {PlatformError::ChargerNotIdentified,
+         "safe_config_charger_not_identified"},
         {PlatformError::Denied, "safe_config_denied"},
         {PlatformError::NotPowered, "bus_unavailable"}};
     for (const auto& [error, word] : cases) {
         ChargerCheck check{BatteryFitted::No};
-        check.onSafeConfig(std::unexpected(error), kStart);
+        check.onSafeConfig(std::unexpected(error), kKnown, kStart);
         expectReading(check, Outcome::Failed, word);
         EXPECT_EQ(check.read().takenAtMs, diag_test::kFirstReadMs);
     }
 }
 
-// uses-cert: stamp GOLD EBE2-BD2F-F449-DFDC
+// uses-cert: stamp GOLD 9130-1F29-6394-C60D
 TEST(ChargerCheck, AFailedConfigurationOutlivesACleanStatus)
 {
     ChargerCheck check{BatteryFitted::No};
-    check.onSafeConfig(std::unexpected(PlatformError::Nack), kStart);
+    check.onSafeConfig(std::unexpected(PlatformError::Nack), kKnown,
+                       kStart);
     check.onStatus(withFaults(0, 0), diag_test::kLaterReadMs);
     expectReading(check, Outcome::Failed, "safe_config_nack");
 }
 
-// uses-cert: stamp GOLD AEE6-6675-FDC5-7A51
+// uses-cert: stamp GOLD 7B18-9A1C-5B99-672B
 TEST(ChargerCheck, FailsWithTheErrorOfTheStatus)
 {
     const std::pair<PlatformError, std::string_view> cases[] = {
         {PlatformError::Nack, "nack"},
         {PlatformError::Timeout, "timeout"},
+        {PlatformError::WrongDevice, "wrong_device"},
         {PlatformError::Driver, "bus_error"},
         {PlatformError::NotPowered, "bus_unavailable"}};
     for (const auto& [error, word] : cases) {

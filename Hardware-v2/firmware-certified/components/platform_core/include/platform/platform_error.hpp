@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6440-2EE6-FA34-EEF6
+// uses-cert: stamp-file GOLD 8014-A33B-C6AE-58B3
 /// @file
 /// Errors that the board drivers report, and the result type they return.
 #pragma once
@@ -28,6 +28,9 @@ enum class PlatformError : std::uint8_t {
     WrongDevice,
     /// The device did not enable writing, so nothing was written.
     WriteProtected,
+    /// The charger was not identified at start-up, so no battery may be
+    /// declared until the next one.
+    ChargerNotIdentified,
     /// The command is refused for the channel or source it comes from.
     /// It must stay the last enumerator: tables are sized on it.
     Denied,

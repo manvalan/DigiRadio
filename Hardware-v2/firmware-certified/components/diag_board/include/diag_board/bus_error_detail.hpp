@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C613-69AF-0D76-200C
+// uses-cert: stamp-file GOLD D0B2-5022-D880-CD97
 /// @file
 /// The words of a failed exchange with a chip.
 #pragma once
@@ -7,7 +7,7 @@
 
 namespace diag {
 
-/// nack, timeout, or bus_error for every other error.
+/// nack, timeout, wrong_device, or bus_error for every other error.
 [[nodiscard]] const char* busErrorDetail(
     platform::PlatformError error) noexcept;
 
