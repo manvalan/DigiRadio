@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C78D-4D9B-C04D-15A3
+// uses-cert: stamp-file GOLD 12A1-DB61-D1A6-1025
 /// @file
 /// Periodic service of the BT1058: the UART, the pins and the status around
 /// the power sequencer and the module session.
@@ -12,6 +12,7 @@
 #include "bt1058/bt_line_assembler.hpp"
 #include "bt1058/bt_module_session.hpp"
 #include "bt1058/bt_pins.hpp"
+#include "bt1058/bt_profile_memo.hpp"
 #include "bt1058/bt_power_sequencer.hpp"
 #include "bt1058/bt_remote_cells.hpp"
 #include "bt1058/bt_serial_hookup.hpp"
@@ -33,8 +34,18 @@ struct BtMailboxes {
     BtJobBoard& jobs;
 };
 
+/// What the service leaves behind for others.
+// uses-cert: stamp GOLD 3A31-827F-AB7B-C513
+struct BtServiceRecords {
+    /// Where the service publishes the A2DP state and the pairing window.
+    BtLinkStateCell& link;
+    /// Keeps the value of PROFILE before it is written. Without it, or when
+    /// it fails, PROFILE is not written.
+    IBtProfileMemo* profileMemo = nullptr;
+};
+
 /// What the service works with. Every member must outlive the service.
-// uses-cert: stamp GOLD CA6D-11B8-AAD6-4802
+// uses-cert: stamp GOLD CB44-5862-B92C-3E54
 struct Bt1058ServiceParts {
     /// The UART of the module.
     platform::IUart& uart;
@@ -48,8 +59,8 @@ struct Bt1058ServiceParts {
     boot::BtStatusCell& status;
     /// Where the commands leave their requests.
     BtMailboxes mail;
-    /// Where the service publishes the A2DP state and the pairing window.
-    BtLinkStateCell& link;
+    /// The link cell and the memo of PROFILE.
+    BtServiceRecords records;
 };
 
 /// Driven once per period by its task. With the analog supply off it moves no
@@ -57,7 +68,7 @@ struct Bt1058ServiceParts {
 /// bytes only while the lines are connected.
 /// A supply cut and raised between two ticks is taken as an Off and then an
 /// On in the same tick: lines, reset and session start over.
-// uses-cert: stamp GOLD C797-73E1-99D1-57D3
+// uses-cert: stamp GOLD 29E1-5675-0AEB-7C0B
 class Bt1058Service final : public core::IPeriodic {
 public:
     /// Works with the given parts.

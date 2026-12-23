@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D536-0529-A1B7-27DA
+// uses-cert: stamp-file GOLD D4CC-192C-3CC7-B22B
 /// @file
 /// Brings the BT1058 to the settings the board needs: asks first, writes
 /// only what differs, reboots at most once for each power-up.
@@ -42,10 +42,17 @@ enum class ReconcileFailure {
     RoleUnsupported,
 };
 
+/// Whether this power-up already had its write of PROFILE, which stays in
+/// the module.
+enum class ProfileWrite { Available, Spent };
+
 /// Pure state machine over the three settings: no input or output and no
 /// time. The caller writes the lines and tells it what came back. The first
 /// setting is the role, with the command of the firmware given to begin().
-// uses-cert: stamp GOLD BC26-F9BF-B907-200C
+/// PROFILE is written only after a read with a value, once for each power-up:
+/// without a value, or with a wrong one after the write, the role is
+/// unsupported.
+// uses-cert: stamp GOLD 1BB8-6B19-F1F7-4870
 class BtSettingsReconciler {
 public:
     /// Starts, or starts again, from the first setting. The reboot already
@@ -96,17 +103,25 @@ private:
         QueryOk queryOk = QueryOk::NotDue;
     };
 
+    /// Writes that stay in the module, so never repeated in a loop.
+    // uses-cert: stamp GOLD 4E63-AE20-6463-5437
+    struct SpentOnce {
+        /// The AT+REBOOT, for a value that does not persist.
+        RestartUse reboot = RestartUse::Available;
+        /// The write of PROFILE.
+        ProfileWrite profile = ProfileWrite::Available;
+    };
+
     void takeReply(const BtEvent& event);
+    void takeValue(const BtSetting& setting, std::string_view value) noexcept;
     void takeRefusal() noexcept;
     void advance() noexcept;
-    void fail(ReconcileFailure reason) noexcept;
 
     Round round_;
     ReconcileAction action_ = ReconcileAction::AwaitRestart;
     ReconcileFailure failure_ = ReconcileFailure::None;
-    /// One AT+REBOOT for each power-up, so that a value that does not
-    /// persist is never written in a loop.
-    RestartUse reboot_ = RestartUse::Available;
+    /// What each power-up does once.
+    SpentOnce spent_;
     BtRoleSetting role_;
 };
 

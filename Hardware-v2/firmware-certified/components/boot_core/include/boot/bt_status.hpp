@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2417-7D7E-C2D3-9DE0
+// uses-cert: stamp-file GOLD 769E-BC60-F924-30FB
 /// @file
 /// Where the Bluetooth module (BT1058) is, shared between the service that
 /// drives it and the health card that shows it.
@@ -48,7 +48,7 @@ enum class BtStatus : std::uint8_t {
 /// The status of the Bluetooth module, written by its task and read by the
 /// HTTP task. The status is a single atomic value, so that neither side waits
 /// for the other; the version text is copied under a short lock.
-// uses-cert: stamp GOLD 059F-D105-880B-6346
+// uses-cert: stamp GOLD 2944-306B-7A84-683E
 class BtStatusCell {
 public:
     /// Starts at NotStarted.
@@ -70,12 +70,26 @@ public:
     /// The version last told; empty before the first.
     [[nodiscard]] std::string firmware() const;
 
+    /// Keeps the value of PROFILE the module last told.
+    void reportProfileRead(std::string_view value);
+
+    /// The value last told; empty before the first.
+    [[nodiscard]] std::string profileRead() const;
+
+    /// Keeps the value of PROFILE from before it was written.
+    void reportProfileBefore(std::string_view value);
+
+    /// That value; empty when PROFILE was never replaced.
+    [[nodiscard]] std::string profileBefore() const;
+
 private:
     std::atomic<BtStatus> status_{BtStatus::NotStarted};
     /// The failure not yet overcome; NotStarted when there is none.
     std::atomic<BtStatus> failure_{BtStatus::NotStarted};
     mutable std::mutex lock_;
     std::string firmware_;
+    std::string profileRead_;
+    std::string profileBefore_;
 };
 
 }  // namespace boot
