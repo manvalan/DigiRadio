@@ -152,7 +152,9 @@ add_library(boot_core
   ../components/boot_core/src/board_ap_secret.cpp
   ../components/boot_core/src/no_access_path_policy.cpp
   ../components/boot_core/src/safe_copy_credentials.cpp
-  ../components/boot_core/src/joined_network_record.cpp)
+  ../components/boot_core/src/joined_network_record.cpp
+  ../components/boot_core/src/mirror_status_cell.cpp
+  ../components/boot_core/src/safe_network_mirror_job.cpp)
 target_include_directories(boot_core PUBLIC ../components/boot_core/include)
 target_link_libraries(boot_core PUBLIC core)
 
@@ -4059,3 +4061,10 @@ add_test(NAME nvs_safe_network_mirror_tests
 add_test(NAME safe_wifi_single_writer COMMAND ${CMAKE_COMMAND}
   -DROOT=${CMAKE_CURRENT_SOURCE_DIR}/..
   -P ${CMAKE_CURRENT_SOURCE_DIR}/check_safe_wifi_writer.cmake)
+
+add_executable(safe_network_mirror_job_tests
+  boot_core/safe_network_mirror_job_tests.cpp)
+target_link_libraries(safe_network_mirror_job_tests PRIVATE boot_core
+  GTest::gtest_main)
+add_test(NAME safe_network_mirror_job_tests
+  COMMAND safe_network_mirror_job_tests)
