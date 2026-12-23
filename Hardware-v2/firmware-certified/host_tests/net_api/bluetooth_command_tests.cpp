@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3EF6-A914-E0F8-68C1
+// uses-cert: stamp-file GOLD 6227-0DDB-7C87-DE88
 /// @file
 /// POST /api/bluetooth/pair, pair/stop, disconnect, auto-reconnect and
 /// a2dp-codec, and POST and DELETE /api/bluetooth/speaker.
@@ -117,14 +117,14 @@ void expectRefused(boot::IEndpoint& endpoint, const Bodies& bodies)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 7FA9-0A21-A6F7-6548
-TEST(BluetoothActions, EachAsksItsCommandAndAnswersAsTheLegacy)
+// uses-cert: stamp GOLD 5543-87D7-0593-1865
+TEST(BluetoothActions, EachAsksItsCommandAndAnswersItsStatus)
 {
     Rig rig;
 
     EXPECT_EQ(post(rig.actions.pair).body, R"({"status":"pairing"})");
     EXPECT_EQ(post(rig.actions.stop).body, R"({"status":"idle"})");
-    EXPECT_EQ(post(rig.actions.drop).body, R"({"status":"disconnected"})");
+    EXPECT_EQ(post(rig.actions.drop).body, R"({"status":"ok"})");
 
     EXPECT_EQ(rig.fakes.control.calls.pairings,
               (std::vector{api::PairingRequest::Start,

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E550-5AB7-6273-47FF
+// uses-cert: stamp-file GOLD 2F27-AE54-0855-66D5
 /// @file
 /// The Bluetooth commands: gate, body, one call of the port, answer.
 #include "api/bluetooth_command_endpoints.hpp"
@@ -27,7 +27,7 @@ boot::HttpResponse BtActionEndpoint::handle(const boot::HttpRequest& request)
     return run();
 }
 
-// uses-cert: stamp GOLD 75D2-B133-B734-10A7
+// uses-cert: stamp GOLD E444-BAA7-4611-44B0
 boot::HttpResponse BtActionEndpoint::run()
 {
     if (action_ == BtAction::Pair) {
@@ -39,7 +39,7 @@ boot::HttpResponse BtActionEndpoint::run()
                                        tokens::kIdle);
     }
     return bluetoothChangeResponse(port_.disconnect(),
-                                   tokens::kDisconnected);
+                                   tokens::kOk);
 }
 
 // uses-cert: stamp GOLD 6750-023B-8600-64ED

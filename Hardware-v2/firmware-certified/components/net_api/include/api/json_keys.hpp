@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2176-C788-960B-B7D2
+// uses-cert: stamp-file GOLD A19D-D452-C150-A9DF
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -421,11 +421,9 @@ constexpr std::string_view kAtError = "at_error";
 /// Values of "status" of the Bluetooth commands.
 constexpr std::string_view kPairingOpen = "pairing";
 constexpr std::string_view kIdle = "idle";
-constexpr std::string_view kDisconnected = "disconnected";
 constexpr std::string_view kCleared = "cleared";
 constexpr std::string_view kEnabledModule = "enabled";
 constexpr std::string_view kDisabledModule = "disabled";
-constexpr std::string_view kConnectedSpeaker = "connected";
 
 /// Reason of a speaker address that cannot be read.
 constexpr std::string_view kInvalidMac = "invalid_mac";
