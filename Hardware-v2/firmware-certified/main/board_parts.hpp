@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3643-5C2A-4C21-954E
+// uses-cert: stamp-file GOLD 72B9-99C8-57CA-74C7
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -153,10 +153,12 @@ struct Diagnostics {
 
 /// The power stores and the power side: the declared battery, the stored
 /// preference, the dispatcher of the preset token and the side itself.
-// uses-cert: stamp GOLD E65C-8E11-5B4D-F928
+// uses-cert: stamp GOLD 4236-6DFA-6717-DC41
 struct PowerStores {
-    /// Builds the stores over the NVS seam and the side over the platform.
-    PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs);
+    /// Builds the stores over the NVS seam and the side over the platform;
+    /// the status cell is the one the health section reads.
+    PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs,
+                power::PowerStatusCell& cell);
 
     /// The declared battery, in NVS.
     power_shell::NvsBatteryFitment fitment;
@@ -166,8 +168,8 @@ struct PowerStores {
     commands::CommandDispatcher dispatcher;
     /// Charge keeper, power monitor and analog control.
     composition::PowerSide side;
-    /// The last status of the monitor, for the battery reading.
-    power::PowerStatusCell status;
+    /// The last report of the monitor, for the battery reading and health.
+    power::PowerStatusCell& status;
 };
 
 /// What the services task is built over.
@@ -374,18 +376,18 @@ struct DiagRoute {
 };
 
 /// The routes about the board itself: its diagnostics and its system.
-// uses-cert: stamp GOLD B9FC-8AEC-EB96-9412
+// uses-cert: stamp GOLD F99A-D5E5-287A-1D35
 struct BoardRoutes {
     /// Builds all three over the start, the command gate and the power
     /// stores.
     BoardRoutes(const ServicesParts& parts, const SystemSources& start,
-                const api::ICommandGate& gate, const PowerStores& power);
+                const api::ICommandGate& gate, PowerStores& power);
 
     /// GET /api/diag.
     DiagRoute diag;
     /// Version, Wi-Fi, safe image and pages.
     SystemRoutes system;
-    /// GET /api/system/battery.
+    /// The declared battery and GET /api/system/battery.
     BatteryRoute battery;
 };
 
@@ -427,7 +429,7 @@ struct ApiSide {
 
 /// What the services read of the start: the network stack, the analog gate
 /// and the Bluetooth speaker.
-// uses-cert: stamp GOLD C7C8-41B3-3FCB-DAEF
+// uses-cert: stamp GOLD 9954-1896-68A6-D238
 struct ServicesViews {
     /// Whether the network stack started.
     const boot::NetworkStackStatusCell& stack;
@@ -439,6 +441,8 @@ struct ServicesViews {
     composition::SiteReadJob& siteJob;
     /// The Bluetooth speaker, built with the board.
     BtPorts bluetooth;
+    /// Where the power monitor publishes.
+    power::PowerStatusCell& power;
 };
 
 /// The announcement of the board on the local network, tried again at a slow

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DF75-0703-AE11-EC67
+// uses-cert: stamp-file GOLD 5BF6-E3D5-7153-492C
 /// @file
 /// Driver of the BQ25896 charger: safe charge configuration and status.
 #pragma once
@@ -56,7 +56,7 @@ enum class ChargeEnable : std::uint8_t {
 /// the chip did not do what the driver asked. A chip whose REG14 does not
 /// name a BQ25896, or cannot be read, is never written: not even to turn
 /// the charge off.
-// uses-cert: stamp GOLD 0F16-177A-8230-C4E1
+// uses-cert: stamp GOLD 0D5F-21A2-B03E-AB65
 class Bq25896 {
 public:
     /// Uses the bus without talking to the charger yet.
@@ -119,12 +119,6 @@ private:
 
     /// Ok when the current is within the limit and the watchdog is off.
     [[nodiscard]] platform::PlatformStatus verifyChargeLimits();
-
-    /// Reads REG0C twice: the latched faults, then the present ones.
-    [[nodiscard]] platform::PlatformResult<FaultReading> readFaults();
-
-    /// Reads REG0C once and describes it.
-    [[nodiscard]] platform::PlatformResult<StartupReport> readStartupReport();
 
     Bq25896Io io_;
     std::atomic<BootIdentity> bootIdentity_{BootIdentity::Pending};

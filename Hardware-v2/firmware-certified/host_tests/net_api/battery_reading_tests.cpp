@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4BC4-2838-362B-CB96
+// uses-cert: stamp-file GOLD 7E4A-F45D-F6E6-1870
 /// @file
 /// GET /api/system/battery: the body, every omission rule and the route.
 #include <gtest/gtest.h>
@@ -188,12 +188,12 @@ struct Rig {
 
 }  // namespace
 
-// uses-cert: stamp GOLD 5E24-6878-E142-9433
+// uses-cert: stamp GOLD 92C1-96F9-89CA-6619
 TEST(BatteryReadingEndpoint, AnswersWithTheStoredDeclarationAndTheCell)
 {
     Rig rig;
     rig.fitment.value = BatteryFitted::Yes;
-    rig.status.onRound(api_test::batteryOnlyStatus());
+    rig.status.onRound(api_test::batteryOnlyStatus(), {});
     const auto answer = rig.ask(HttpMethod::Get);
     EXPECT_EQ(answer.status, boot::HttpStatus::Ok);
     EXPECT_EQ(answer.body,
