@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3522-235F-7528-4FE2
+// uses-cert: stamp-file GOLD 1909-603B-1D3A-B707
 /// @file
 /// Port that tells whether the release site approves an image.
 #pragma once
@@ -13,9 +13,9 @@ namespace boot {
 /// unknown, an error or a site out of reach included, is Withheld.
 enum class ApprovalVerdict : std::uint8_t { Approved, Withheld };
 
-/// The approval of an image, as published with the release. The read may
-/// block on the network: it belongs to the confirm task, never to a handler
-/// of the HTTP server.
+/// The approval of an image, as published with the release. The confirm task
+/// asks at every step, so the source it is given must answer without
+/// waiting: composition gives it what the site read job has already found.
 // uses-cert: stamp GOLD 541E-F311-3765-8F36
 class IImageApproval {
 public:
