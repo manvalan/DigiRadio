@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EE58-389D-2EDD-3FF0
+// uses-cert: stamp-file GOLD 3E92-20C6-2638-FC31
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -287,11 +287,11 @@ PowerStores::PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs)
 }
 
 /// The task beats in the link monitor and ticks the power side.
-// uses-cert: stamp GOLD A990-051A-0550-B140
+// uses-cert: stamp GOLD 20EC-E5FD-E504-66B8
 Services::Services(const ServicesParts& parts, const ServicesViews& views)
     : power(parts.platform, parts.storage.nvs),
-      mdns(views.stack),
-      audio(parts, views.analog, mdns.paced),
+      upkeep(parts, views),
+      audio(parts, views.analog, upkeep.work),
       loop(power.side, audio.loop),
       task(parts.link.tasks,
            boot_shell::PeriodicParts{loop.work, parts.link.monitor,
@@ -306,17 +306,10 @@ Services::Services(const ServicesParts& parts, const ServicesViews& views)
           PlayPorts{audio.ports.tuner, audio.ports.audio, radio.scan,
                     stationPortsOf(audio, parts.link.clock),
                     views.bluetooth},
-          views.system)
+          ApiStart{views.system, upkeep.longWork})
 {
 }
 
-/// The name is read from the station address once the stack runs.
-// uses-cert: stamp GOLD 9BCB-11F8-D85D-226D
-MdnsSide::MdnsSide(const boot::NetworkStackStatusCell& stack) noexcept
-    : announcement(api, mac, stack),
-      paced(announcement, kMdnsRetryPeriod)
-{
-}
 
 /// The groups every other group stands on, in dependency order.
 // uses-cert: stamp GOLD 0A8A-C5E9-4C71-AC70
@@ -355,8 +348,29 @@ BleSide::BleSide(const BleSideParts& parts)
 {
 }
 
+namespace {
+
+/// What the services read of the groups built before them.
+// uses-cert: stamp GOLD 6473-8091-7EB2-D8DD
+ServicesViews servicesViews(Foundations& base, Web& web, Seams& seams)
+{
+    return ServicesViews{base.maintenance.start.stackStatus,
+                         base.confirmation.analog,
+                         SystemSources{base.confirmation,
+                                       base.maintenance.stores.sink,
+                                       base.roaming.update,
+                                       web.recoveryEndpoint,
+                                       base.maintenance.start.apState,
+                                       seams.radio.scan,
+                                       base.maintenance.start.safeCopy.cell},
+                         base.confirmation.gate.site.job,
+                         base.bluetooth.speaker.ports()};
+}
+
+}  // namespace
+
 /// Builds the groups in the order they depend on each other.
-// uses-cert: stamp GOLD 4178-59F2-F991-7C32
+// uses-cert: stamp GOLD 60C2-004E-40E9-D6C9
 Board::Board()
     : base(seams),
       web(base, seams.radio),
@@ -368,15 +382,7 @@ Board::Board()
       services(ServicesParts{base.platform, seams.storage, base.link,
                              supervision.run, seams.radio.http, diagnostics,
                              web.members.identity},
-               ServicesViews{base.maintenance.start.stackStatus,
-                             base.confirmation.analog,
-                             SystemSources{base.confirmation,
-                                           base.maintenance.stores.sink,
-                                           base.roaming.update,
-                                           web.recoveryEndpoint,
-                                           base.maintenance.start.apState,
-                                           seams.radio.scan},
-                             base.bluetooth.speaker.ports()}),
+               servicesViews(base, web, seams)),
       ble(BleSideParts{base.maintenance, base.bluetooth, web, base.link,
                      supervision})
 {
@@ -406,7 +412,7 @@ void openI2cBus(BusSide& bus)
 /// Opens the bus, loads the declared battery (an unreadable one stays No),
 /// runs the platform steps and registers their checks. A refused
 /// registration makes the peripheral summary fail; the boot goes on.
-// uses-cert: stamp GOLD 0075-1E83-C397-749B
+// uses-cert: stamp GOLD A5B8-E370-561C-D141
 void runPlatformSteps(Board& board)
 {
     openI2cBus(board.base.platform.bus);
@@ -418,7 +424,9 @@ void runPlatformSteps(Board& board)
     diagnostics.platformSteps.run();
     diagnostics.power.emplace(fitted);
     diagnostics.power->charger.onSafeConfig(
-        diagnostics.platformSteps.startup(), board.base.link.clock.now());
+        diagnostics.platformSteps.startup(),
+        board.base.platform.charge.charger.identity(),
+        board.base.link.clock.now());
     registerPeripheralChecks(diagnostics);
     static_cast<void>(diagnostics.peripherals.add(
         diag::PeripheralCheck::Bt, board.base.bluetooth.views.check));
@@ -434,7 +442,7 @@ void runPlatformSteps(Board& board)
 /// continue.
 /// U3 is looked at before the services task, which watches it.
 /// The alert line is made an input first: R11 pulls it up.
-// uses-cert: stamp GOLD 6302-6FA7-666E-473F
+// uses-cert: stamp GOLD 2D39-2B08-7B93-AFA4
 void startServices(Board& board)
 {
     static_cast<void>(board.base.platform.charge.alertPin.releaseToHighZ());
@@ -444,10 +452,11 @@ void startServices(Board& board)
             board.diagnostics.platformSteps.startup()),
         .guard = boot::GuardAction::ContinueBoot,
         .observers = {&board.diagnostics.power->observers,
-                      &board.diagnostics.power->gauge}});
+                      &board.diagnostics.power->gauge,
+                      &services.power.status}});
     services.loop.u3.start(board.base.link.clock);
     static_cast<void>(services.task.start());
-    static_cast<void>(services.api.longWork.worker.start());
+    static_cast<void>(services.upkeep.longWork.worker.start());
     static_cast<void>(services.api.server.start());
 }
 

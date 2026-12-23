@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5D70-5F99-F59F-A46E
+// uses-cert: stamp-file GOLD B0F7-5554-C43E-15B9
 /// @file
 /// Composition of the system routes of the API: the version, the Wi-Fi
 /// provisioning and scan, the legacy path of the safe image and the pages.
@@ -10,11 +10,13 @@
 #include "boot_shell/scan_done_listener.hpp"
 #include "api/wifi_endpoints.hpp"
 #include "boot/wifi_credential_sink.hpp"
+#include "boot/mirror_status_cell.hpp"
 #include "boot_shell/idf_mac_api.hpp"
 #include "boot_shell/idf_release_api.hpp"
 #include "boot_shell/idf_running_image.hpp"
 #include "boot_shell/idf_safe_ap_name.hpp"
 #include "boot_shell/wifi_station_address.hpp"
+#include "composition/safe_network_status_adapter.hpp"
 #include "confirmation_wiring.hpp"
 #include "net_shell/idf_board_page.hpp"
 #include "net_shell/switched_page.hpp"
@@ -29,7 +31,7 @@ namespace firmware {
 struct ServicesParts;
 
 /// What the system routes take of the start; all outlive the API.
-// uses-cert: stamp GOLD 1CF3-D0FF-1705-84E9
+// uses-cert: stamp GOLD 872B-93F7-C257-4084
 struct SystemSources {
     /// Digest, trial and site answer of the running image.
     const Confirmation& confirmation;
@@ -43,10 +45,12 @@ struct SystemSources {
     const setup_ap::ApStateCell& apState;
     /// The radio scan, shared with the roaming.
     boot_shell::SharedScan& sharedScan;
+    /// State of the copy of the network, published by the Wi-Fi task.
+    const boot::MirrorStatusCell& safeCopy;
 };
 
 /// What the version route reads of the board.
-// uses-cert: stamp GOLD FB37-74DB-8183-CDC4
+// uses-cert: stamp GOLD A617-6D88-E10C-84F5
 struct VersionSources {
     /// Reads through the seams of the start.
     VersionSources(const ServicesParts& parts, const SystemSources& start);
@@ -61,12 +65,14 @@ struct VersionSources {
     boot_shell::IdfMacApi mac;
     /// Name of the access point of the safe image.
     boot_shell::IdfSafeApName safeAp{mac};
+    /// Whether the safe image holds the home network.
+    composition::SafeNetworkStatusAdapter safeNetwork;
     /// The route groups the image composes.
     api::ComposedFeatures features;
 };
 
 /// GET /api/system/version and what it reads.
-// uses-cert: stamp GOLD 411C-F82E-7BA9-FCC4
+// uses-cert: stamp GOLD C8D2-469A-D49C-9162
 struct VersionRoute {
     /// Builds the sources and the route over the gate.
     VersionRoute(const ServicesParts& parts, const SystemSources& start,

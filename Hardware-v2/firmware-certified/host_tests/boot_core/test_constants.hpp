@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FBDB-26BF-0F67-0E8A
+// uses-cert: stamp-file GOLD 9619-81B7-54DA-0031
 /// @file
 /// Constants used only by the host tests of the boot core.
 #pragma once
@@ -180,6 +180,10 @@ constexpr std::size_t kExpectedApSecretMaxBytes = 63;
 
 /// Delay the Architect set before a board with no way in leaves for safe.
 constexpr core::Delay<core::ms> kExpectedNoAccessDelay{120000};
+
+/// Longest wait for a thread that takes the free progress: it only ends the
+/// wait when the progress is held, so it is far above any load of the host.
+constexpr std::chrono::milliseconds kProgressProbeWait{2000};
 
 /// How long a link must hold before its network is copied.
 constexpr core::Delay<core::ms> kExpectedSettle{30000};

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4F10-5E29-B956-83BF
+// uses-cert: stamp-file GOLD 9C88-883F-63FB-FB50
 /// @file
 /// Tests of the job that copies the proven network: when it writes, and the
 /// many cases in which it writes nothing.
@@ -173,7 +173,7 @@ TEST_F(SafeNetworkMirrorJobFixture, NothingIsWrittenDuringAnUpdate)
     EXPECT_EQ(status_.get(), MirrorOutcome::Copied);
 }
 
-// uses-cert: stamp GOLD 43A9-8EAB-3899-4E52
+// uses-cert: stamp GOLD 0949-CE21-B19F-9539
 TEST_F(SafeNetworkMirrorJobFixture, ANameTheSafeImageWouldCutIsNotWritten)
 {
     joined_.keep(network(std::string(boot_test::kLongestSafeSsid + 1, 'a')));
@@ -181,7 +181,7 @@ TEST_F(SafeNetworkMirrorJobFixture, ANameTheSafeImageWouldCutIsNotWritten)
     settleFrom(kStart);
 
     EXPECT_EQ(safe_.state.writes, 0);
-    EXPECT_EQ(status_.get(), MirrorOutcome::TooLong);
+    EXPECT_EQ(status_.get(), MirrorOutcome::SsidTooLong);
 }
 
 // uses-cert: stamp GOLD C5C3-1741-01B8-B636

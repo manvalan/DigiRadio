@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DC42-5E73-2F64-EB5D
+// uses-cert: stamp-file GOLD 512E-6286-6694-597E
 /// @file
 /// Composition of the application API: its routes, the stand-ins of the
 /// parts not composed yet and the worker of the long routes.
@@ -68,9 +68,9 @@ net_shell::AudioApiEndpoints audioRoutesOf(ApiSide& api)
         .bluetooth = bluetoothRoutesOf(api.play.bluetooth)};
 }
 
-/// The version, the Wi-Fi routes, the safe image and the pages; standby and
-/// battery are not composed in this image.
-// uses-cert: stamp GOLD 7DBA-12B6-04A4-9C42
+/// The version, the Wi-Fi routes, the safe image, the battery reading and
+/// the pages; standby and the battery declaration are not composed.
+// uses-cert: stamp GOLD 3F25-FEA9-E083-5079
 net_shell::SystemApiEndpoints systemRoutesOf(ApiSide& api)
 {
     boot::IEndpoint& none = api.notComposed.plain;
@@ -81,7 +81,7 @@ net_shell::SystemApiEndpoints systemRoutesOf(ApiSide& api)
         .wifiReset = system.wifi.reset,
         .safe = system.safe,
         .power = none,
-        .battery = {none, none},
+        .battery = {none, none, api.board.battery.endpoint},
         .version = system.version.endpoint,
         .pages = {pages.root, pages.update, pages.setup}};
 }
@@ -156,26 +156,28 @@ DiagRoute::DiagRoute(const ServicesParts& parts,
 {
 }
 
-/// The diagnostics and the system routes share the command gate.
-// uses-cert: stamp GOLD 608A-2809-7809-E40B
+/// The diagnostics, system and battery routes share the command gate.
+// uses-cert: stamp GOLD 113E-C4CA-2278-1834
 BoardRoutes::BoardRoutes(const ServicesParts& parts,
                          const SystemSources& start,
-                         const api::ICommandGate& gate)
-    : diag(parts, gate), system(parts, start, gate)
+                         const api::ICommandGate& gate,
+                         const PowerStores& power)
+    : diag(parts, gate), system(parts, start, gate),
+      battery(power.fitment, power.status, gate)
 {
 }
 
 /// The routes read the diagnostics and the analog side; the server takes
 /// every route, the long ones through the worker.
-// uses-cert: stamp GOLD 4EE6-A08F-0453-7587
+// uses-cert: stamp GOLD 20BF-B7FF-58ED-6BAC
 ApiSide::ApiSide(const ServicesParts& parts, PowerStores& power,
-                 const PlayPorts& ports, const SystemSources& start)
-    : board(parts, start, gate),
+                 const PlayPorts& ports, const ApiStart& start)
+    : board(parts, start.system, gate, power),
       analog(api::AnalogPowerPorts{power.dispatcher, power.side.control(),
                                    parts.link.clock, gate},
              api::AnalogAutoPorts{power.dispatcher, power.preference, gate}),
       play(ports, gate),
-      longWork(parts.link.tasks, parts.run),
+      longWork(start.longWork),
       server(parts.http, routesOf(*this), longPartsOf(*this))
 {
 }

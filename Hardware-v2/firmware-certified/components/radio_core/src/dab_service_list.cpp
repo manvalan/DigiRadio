@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F1EB-19E2-45DB-60E2
+// uses-cert: stamp-file GOLD 6ACB-1593-9E53-F5A7
 /// @file
 /// Reading of the DAB service list.
 
@@ -14,14 +14,16 @@ namespace {
 
 using Payload = std::span<const std::uint8_t>;
 
-/// The bytes SIZE counts, when they hold a header and fit the limits.
-// uses-cert: stamp GOLD 4965-EA0B-EFA1-C1EB
+/// The bytes of the list, SIZE and the bytes it counts, when they hold a
+/// header and fit the limits.
+// uses-cert: stamp GOLD F4A9-D439-D78E-361F
 RadioResult<Payload> listBytes(Payload payload) noexcept
 {
     if (payload.size() < kListHeaderBytes) {
         return std::unexpected(RadioError::BadReply);
     }
-    const std::size_t size = readLe16(payload, kListSizeAt);
+    const std::size_t size =
+        readLe16(payload, kListSizeAt) + kListSizeFieldBytes;
     if (size < kListHeaderBytes || size > payload.size() ||
         size > kMaxServiceListBytes) {
         return std::unexpected(RadioError::BadReply);

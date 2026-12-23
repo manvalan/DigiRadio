@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0E50-DF7A-D8F8-FFD9
+// uses-cert: stamp-file GOLD C86C-EB78-ABC6-4F92
 // A fake radio, site and phone behind one fetch, on a fake clock. The
 // phone is on one network at a time: "home" or the safe image's "safeAp".
 "use strict";
@@ -17,7 +17,7 @@ const opaque = () => ({ type: "opaque", status: 0, body: null });
 const unreachable = () => new TypeError("network error");
 
 class FakeWorld {
-  // uses-cert: stamp GOLD 7771-8D1E-A9CA-53A6
+  // uses-cert: stamp GOLD 8C6B-0EAF-C277-1D4E
   constructor({ image = makeImage(), manifest, running = "v1.2.0" } = {}) {
     Object.assign(this, { image, version: running, mode: "production",
       phone: "home", time: 0, pending: [], log: [] });
@@ -32,6 +32,8 @@ class FakeWorld {
       this.reboot("production", this.manifest.version);
       return opaque();
     };
+    this.safeNetwork = { safe_network: "copied",
+      safe_network_reason: null };
     this.trial = { trial: true, trial_audio_s: 300,
       trial_required_s: 3600, checks_pending: ["tuner"] };
     this.fetch = this.fetch.bind(this);
@@ -89,11 +91,12 @@ class FakeWorld {
     return new Response("Nothing matches the given URI", { status: 404 });
   }
 
-  // uses-cert: stamp GOLD B42E-73CA-8028-85C8
+  // uses-cert: stamp GOLD 140C-15E5-3CD8-2D15
   info() {
     return { board: "digiradio-v2", project: "digiradio_certified",
       version: this.version, sha256: sha(new Uint8Array(1)),
-      slot: "ota_0", ip: "192.168.1.20", safe_ap: safeName, ...this.trial };
+      slot: "ota_0", ip: "192.168.1.20", safe_ap: safeName, ...this.trial,
+      ...this.safeNetwork };
   }
 
   // uses-cert: stamp GOLD 4354-CEF6-DCA1-BFE2

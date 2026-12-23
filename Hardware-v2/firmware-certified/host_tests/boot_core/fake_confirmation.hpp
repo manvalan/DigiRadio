@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1C52-5BCC-8FB7-4DF0
+// uses-cert: stamp-file GOLD 4B31-7274-BA50-FD19
 /// @file
 /// Fakes of what the confirmation waits for and of the guard, shared by the
 /// host tests of the confirm cycle and of the start order.
@@ -55,7 +55,7 @@ private:
 };
 
 /// Consent kept in memory, which can refuse to store it.
-// uses-cert: stamp GOLD 79D1-E1B5-E4A9-C5E5
+// uses-cert: stamp GOLD 2E91-4782-8B30-733C
 class FakeConfirmConsent : public boot::IConfirmConsent {
 public:
     /// Makes every later change fail.
@@ -69,16 +69,24 @@ public:
         return consent_;
     }
 
+    /// Who gave the consent in force.
+    // uses-cert: stamp GOLD EDE6-36D3-B0C2-BD59
+    [[nodiscard]] boot::ConsentSource source() const override
+    {
+        return source_;
+    }
+
     /// Changes asked so far, stored or not.
     // uses-cert: stamp GOLD 4685-0200-F79D-1279
     [[nodiscard]] std::size_t writes() const noexcept { return writes_; }
 
     /// Takes the consent back, reporting the failure when set to fail.
-    // uses-cert: stamp GOLD E5F0-448E-31AF-9059
+    // uses-cert: stamp GOLD E708-4901-8164-BE62
     std::expected<void, boot::ConsentError> withdraw() override
     {
         ++writes_;
         consent_ = boot::ConfirmConsent::Withheld;
+        source_ = boot::ConsentSource::None;
         if (failing_) {
             return std::unexpected(boot::ConsentError::StoreFailed);
         }
@@ -86,19 +94,34 @@ public:
     }
 
     /// Gives the consent, unless set to fail.
-    // uses-cert: stamp GOLD 7E67-4132-6A15-1BB3
+    // uses-cert: stamp GOLD 9353-5184-57E9-D41F
     std::expected<void, boot::ConsentError> grant() override
+    {
+        return keep(boot::ConsentSource::Owner);
+    }
+
+    /// Gives the consent of the site, unless set to fail.
+    // uses-cert: stamp GOLD 775F-7DF6-B98B-853F
+    std::expected<void, boot::ConsentError> grantFromSite() override
+    {
+        return keep(boot::ConsentSource::Site);
+    }
+
+private:
+    // uses-cert: stamp GOLD 730D-56C9-24FB-9E9E
+    std::expected<void, boot::ConsentError> keep(boot::ConsentSource source)
     {
         ++writes_;
         if (failing_) {
             return std::unexpected(boot::ConsentError::StoreFailed);
         }
         consent_ = boot::ConfirmConsent::Granted;
+        source_ = source;
         return {};
     }
 
-private:
     boot::ConfirmConsent consent_ = boot::ConfirmConsent::Withheld;
+    boot::ConsentSource source_ = boot::ConsentSource::None;
     bool failing_ = false;
     std::size_t writes_ = 0;
 };
@@ -113,7 +136,7 @@ private:
 }
 
 /// Running image whose appended digest is runningImage(), unless unreadable.
-// uses-cert: stamp GOLD 4CFC-4FFA-78C3-A731
+// uses-cert: stamp GOLD 13F6-E9C0-9C90-BE89
 class FakeRunningImage final : public boot::IRunningImage {
 public:
     /// Makes every later read fail.
@@ -124,11 +147,19 @@ public:
     // uses-cert: stamp GOLD 8889-824A-450B-9080
     void healRead() noexcept { failing_ = false; }
 
+    /// Reads made so far.
+    // uses-cert: stamp GOLD FA7B-AA74-D23B-78DC
+    [[nodiscard]] std::size_t reads() const noexcept
+    {
+        return answered_.size();
+    }
+
     /// The digest, or the failure.
     [[nodiscard]] std::expected<core::Sha256Digest, boot::BootError>
-    // uses-cert: stamp GOLD A04F-F503-3D86-21AC
+    // uses-cert: stamp GOLD 2CF4-D6A5-AFB4-A199
     appendedDigest() const override
     {
+        answered_.push_back(failing_);
         if (failing_) {
             return std::unexpected(boot::BootError::SlotReadFailed);
         }
@@ -137,6 +168,8 @@ public:
 
 private:
     bool failing_ = false;
+    /// One entry per read: whether it failed.
+    mutable std::vector<bool> answered_;
 };
 
 /// Approval source that answers what the test sets, and counts the reads.

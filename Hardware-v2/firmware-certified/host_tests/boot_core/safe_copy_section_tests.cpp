@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 909B-6F10-47DC-C0B5
+// uses-cert: stamp-file GOLD D4AB-74B1-EB5F-177D
 /// @file
 /// Tests of the health member about the copy of the network.
 #include <gtest/gtest.h>
@@ -47,10 +47,14 @@ TEST(SafeCopySection, IsCopiedWhenWrittenOrAlreadyThere)
               R"({"copied":true,"reason":"same_already"})");
 }
 
-// uses-cert: stamp GOLD C410-AB99-ECA7-5DD5
+// uses-cert: stamp GOLD FD23-7A84-7941-2929
 TEST(SafeCopySection, IsNotCopiedForEveryOtherState)
 {
-    EXPECT_EQ(valueFor(boot::MirrorOutcome::TooLong),
+    EXPECT_EQ(valueFor(boot::MirrorOutcome::SsidTooLong),
+              R"({"copied":false,"reason":"too_long"})");
+    EXPECT_EQ(valueFor(boot::MirrorOutcome::KeyIsHex64),
+              R"({"copied":false,"reason":"too_long"})");
+    EXPECT_EQ(valueFor(boot::MirrorOutcome::Unfit),
               R"({"copied":false,"reason":"too_long"})");
     EXPECT_EQ(valueFor(boot::MirrorOutcome::OtaInProgress),
               R"({"copied":false,"reason":"ota_in_progress"})");

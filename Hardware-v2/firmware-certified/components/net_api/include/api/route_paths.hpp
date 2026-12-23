@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D5C9-CFFC-9081-A147
+// uses-cert: stamp-file GOLD 0FBD-A54A-A42C-065D
 /// @file
 /// Paths of the application API and the sizes of its route tables.
 #pragma once
@@ -72,6 +72,9 @@ constexpr char kSystemVersionPath[] = "/api/system/version";
 
 /// Soft standby, read and changed.
 constexpr char kSystemPowerPath[] = "/api/system/power";
+
+/// The battery as the gauge and the charger see it.
+constexpr char kSystemBatteryPath[] = "/api/system/battery";
 
 /// Declares that a battery is fitted.
 constexpr char kBatteryYesPath[] = "/api/battery/fitted/yes";
@@ -247,9 +250,12 @@ constexpr std::size_t kWifiRouteCount = 2;
 /// Rows of the system routes answered on the server task.
 constexpr std::size_t kSystemControlRouteCount = 6;
 
+/// Rows of the battery reading.
+constexpr std::size_t kBatteryRouteCount = 1;
+
 /// Rows of the Wi-Fi and system routes answered on the server task.
 constexpr std::size_t kSystemRouteCount =
-    kWifiRouteCount + kSystemControlRouteCount;
+    kWifiRouteCount + kSystemControlRouteCount + kBatteryRouteCount;
 
 /// Rows of the sleep timer and alarm routes.
 constexpr std::size_t kSleepAlarmRouteCount = 4;
