@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D17D-C660-FFB3-00C6
+// uses-cert: stamp-file GOLD 63AC-E8D3-271F-668C
 /// @file
 /// Keeps the verdict of U3 true after the boot, by reading its ID again.
 /// It is in diag_board because it feeds a check: storage must not depend on
@@ -24,6 +24,10 @@ namespace diag {
 /// so the image cannot confirm in that boot; a read that failed may pass
 /// again, and is counted.
 ///
+/// An image that composes no filesystem has no health to ask: there is no
+/// format and no volume failure, and the ID alone is read again. A
+/// filesystem composed later is given with watchVolume().
+///
 /// Call booted() once, before the task that ticks starts; tick() only from
 /// the services loop. The read of the ID may wait up to
 /// storage_shell::kSectorEraseWorstMs (600 ms) behind a sector erase, so it
@@ -32,16 +36,32 @@ namespace diag {
 /// task is at most 700 ms after the one before, under half of the
 /// boot::kHeartbeatTimeout of 10000 ms. A static_assert of the host tests
 /// holds it.
-// uses-cert: stamp GOLD 5E2B-8D80-DBE0-D827
+// uses-cert: stamp GOLD D78B-1A50-2B88-2E34
 class U3Watch {
 public:
     /// The check it feeds, the service it asks and the chip it reads; all
     /// must outlive it.
-    // uses-cert: stamp GOLD D2D4-6D45-7479-D156
+    // uses-cert: stamp GOLD 6A0B-D12F-0543-E137
     U3Watch(FlashU3Check& flash, const storage::FsService& files,
             storage::IExternalFlashIdentity& identity) noexcept
-        : flash_{flash}, files_{files}, identity_{identity}
+        : flash_{flash}, identity_{identity}, files_{&files}
     {
+    }
+
+    /// The same without a filesystem; both must outlive it.
+    // uses-cert: stamp GOLD F501-2FC8-1A0D-A5AC
+    U3Watch(FlashU3Check& flash,
+            storage::IExternalFlashIdentity& identity) noexcept
+        : flash_{flash}, identity_{identity}
+    {
+    }
+
+    /// Follows the health of this filesystem too, which must outlive the
+    /// watch. Call it before the task that ticks starts.
+    // uses-cert: stamp GOLD 7812-D1C5-8470-4345
+    void watchVolume(const storage::FsService& files) noexcept
+    {
+        files_ = &files;
     }
 
     /// Gives the check the verdict of the boot look.
@@ -64,6 +84,9 @@ private:
         Io
     };
 
+    /// The health of the volume; Sound when there is none to ask.
+    [[nodiscard]] Health volumeHealth() const noexcept;
+
     /// What was published last and when.
     // uses-cert: stamp GOLD A0E8-8ACE-6FAF-44AA
     struct Published {
@@ -82,8 +105,8 @@ private:
     void reread(core::Instant<core::ms> at);
 
     FlashU3Check& flash_;
-    const storage::FsService& files_;
     storage::IExternalFlashIdentity& identity_;
+    const storage::FsService* files_{nullptr};
     std::optional<storage::U3Look> passed_;
     std::optional<Published> last_;
 };

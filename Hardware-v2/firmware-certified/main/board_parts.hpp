@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 74B9-B244-B1E6-A3E9
+// uses-cert: stamp-file GOLD 0121-CF43-E814-E319
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -56,7 +56,9 @@
 #include "diag_board/charger_check.hpp"
 #include "diag_board/charger_observers.hpp"
 #include "diag_board/gauge_check.hpp"
+#include "diag_radio/radio_checks.hpp"
 #include "audio_wiring.hpp"
+#include "u3_wiring.hpp"
 #include "station_routes.hpp"
 #include "system_routes.hpp"
 #include "platform_side.hpp"
@@ -221,7 +223,7 @@ struct RadioSeamParts {
 /// The radio: its seams, the answers the board gives it, the tuner and scan
 /// ports the routes are built over, and the stack, built by the start once
 /// the NVS and the EEPROM bus are ready.
-// uses-cert: stamp GOLD 185E-90F5-8D7D-CC06
+// uses-cert: stamp GOLD CB76-EE01-8EE3-50DB
 struct RadioSide {
     /// Builds the seams and the ports; the stack is not built.
     RadioSide(const ServicesParts& parts, const boot::IAnalogView& analog);
@@ -236,6 +238,9 @@ struct RadioSide {
     composition::LateTunerControl tuner;
     /// The scan port of the routes; Unavailable until the stack exists.
     composition::LateRadioScan scan;
+    /// The checks of the radio and of its images; not built until the start
+    /// binds the health of the stack.
+    diag::RadioChecks diagnosis;
     /// The radio, from the start on.
     std::optional<radio_shell::RadioStack> stack;
 };
@@ -425,11 +430,11 @@ struct MdnsSide {
     boot::ThrottledPeriodic paced;
 };
 
-/// The services task, the power side and the announcement it ticks, and the
+/// The services task, the power side and the loop it ticks, and the
 /// application API.
-// uses-cert: stamp GOLD 6CB0-0CE7-6226-D9C0
+// uses-cert: stamp GOLD 5D22-1BD9-4691-3C5A
 struct Services {
-    /// Builds the power side, the announcement, the task, the radio side
+    /// Builds the power side, the loop, the task, the radio side
     /// and the API over the views of the start; starts nothing.
     Services(const ServicesParts& parts, const ServicesViews& views);
 
@@ -440,9 +445,9 @@ struct Services {
     /// SPI2, the DSP and the services of the radio; before the loop, whose
     /// work ends in them.
     AudioSide audio;
-    /// The power side, then the announcement and the services, at every
-    /// period.
-    boot::PeriodicPair work;
+    /// U3 and the steps of the loop, whose list points at the members
+    /// above.
+    ServicesLoop loop;
     /// The services loop, its own supervised task.
     boot_shell::PeriodicTask task;
     /// The radio and its tuner port.

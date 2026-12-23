@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E7F5-1FA5-7EA0-629A
+// uses-cert: stamp-file GOLD EFA0-464E-E6FD-D66B
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -269,14 +269,14 @@ PowerStores::PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs)
 }
 
 /// The task beats in the link monitor and ticks the power side.
-// uses-cert: stamp GOLD 029B-219B-DAED-77D7
+// uses-cert: stamp GOLD 9ABA-8947-844E-67A5
 Services::Services(const ServicesParts& parts, const ServicesViews& views)
     : power(parts.platform, parts.storage.nvs),
       mdns(views.stack),
       audio(parts, views.analog, mdns.paced),
-      work(power.side, audio.loop),
+      loop(power.side, audio.loop),
       task(parts.link.tasks,
-           boot_shell::PeriodicParts{work, parts.link.monitor,
+           boot_shell::PeriodicParts{loop.work, parts.link.monitor,
                                      parts.link.clock, parts.link.delay,
                                      parts.run},
            boot_shell::PeriodicPlan{kServicesTaskId, kServicesTaskName,
@@ -386,7 +386,7 @@ void openI2cBus(BusSide& bus)
 /// Opens the bus, loads the declared battery (an unreadable one stays No),
 /// runs the platform steps and registers their checks. A refused
 /// registration makes the peripheral summary fail; the boot goes on.
-// uses-cert: stamp GOLD A5C3-9DA0-EC41-85A4
+// uses-cert: stamp GOLD 085F-E232-6FBF-D712
 void runPlatformSteps(Board& board)
 {
     openI2cBus(board.base.platform.bus);
@@ -400,14 +400,18 @@ void runPlatformSteps(Board& board)
     diagnostics.power->charger.onSafeConfig(
         diagnostics.platformSteps.startup(), board.base.link.clock.now());
     registerPeripheralChecks(diagnostics);
+    static_cast<void>(diagnostics.peripherals.add(
+        diag::PeripheralCheck::FlashU3, board.services.loop.u3.check));
+    registerRadioChecks(board);
 }
 
 /// Builds the power side from the outcome of the charger start-up, then
 /// starts the services task that ticks it and adds the API routes to the
 /// boot server, which the start order started. The guard let the boot
 /// continue.
+/// U3 is looked at before the services task, which watches it.
 /// The alert line is made an input first: R11 pulls it up.
-// uses-cert: stamp GOLD 48A5-26CE-D133-7514
+// uses-cert: stamp GOLD 6302-6FA7-666E-473F
 void startServices(Board& board)
 {
     static_cast<void>(board.base.platform.charge.alertPin.releaseToHighZ());
@@ -418,6 +422,7 @@ void startServices(Board& board)
         .guard = boot::GuardAction::ContinueBoot,
         .observers = {&board.diagnostics.power->observers,
                       &board.diagnostics.power->gauge}});
+    services.loop.u3.start(board.base.link.clock);
     static_cast<void>(services.task.start());
     static_cast<void>(services.api.longWork.worker.start());
     static_cast<void>(services.api.server.start());

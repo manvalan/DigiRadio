@@ -1,11 +1,13 @@
-// uses-cert: stamp-file GOLD 3210-2402-9A5B-B264
+// uses-cert: stamp-file GOLD 70BA-BF10-EA5C-CAF6
 /// @file
 /// The stand-ins of the routes whose part a later stage composes.
 #include <gtest/gtest.h>
 
 #include <array>
+#include <string_view>
 
-#include "composition/composition_constants.hpp"
+#include "api/json_keys.hpp"
+#include "api/status_answers.hpp"
 #include "composition/not_composed_endpoint.hpp"
 
 namespace {
@@ -15,7 +17,20 @@ const boot::HttpRequest kPost{boot::HttpMethod::Post, "/api", ""};
 
 }  // namespace
 
-// uses-cert: stamp GOLD 9FDD-784B-ADE2-A925
+// uses-cert: stamp GOLD E689-2404-3AD2-46E1
+TEST(NotComposedEndpoint, AnswersInTheErrorShapeOfTheContract)
+{
+    composition::NotComposedEndpoint plain;
+    composition::NotComposedLongEndpoint longRoute;
+    constexpr std::string_view kBody =
+        R"({"status":"error","reason":"not_composed"})";
+
+    EXPECT_EQ(plain.handle(kPost).body, kBody);
+    EXPECT_EQ(longRoute.refusal(kPost).value_or(boot::HttpResponse{}).body,
+              kBody);
+}
+
+// uses-cert: stamp GOLD E0FC-EDC2-3E81-0174
 TEST(NotComposedLongEndpoint, RefusesEveryRequestWithNotComposed)
 {
     composition::NotComposedLongEndpoint endpoint;
@@ -24,7 +39,8 @@ TEST(NotComposedLongEndpoint, RefusesEveryRequestWithNotComposed)
 
     ASSERT_TRUE(refused.has_value());
     EXPECT_EQ(refused->status, boot::HttpStatus::ServiceUnavailable);
-    EXPECT_EQ(refused->body, composition::kNotComposedBody);
+    EXPECT_EQ(refused->body,
+              api::errorAnswer(api::tokens::kNotComposed));
     EXPECT_EQ(endpoint.complete(kPost).status,
               boot::HttpStatus::ServiceUnavailable);
 }
