@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 3122
+      "gold": 3125
     },
     "class": {
       "gold": 3495
     },
     "function": {
-      "gold": 12937
+      "gold": 12940
     }
   },
   "failures": {},
@@ -75702,6 +75702,58 @@
     },
     {
       "kind": "module",
+      "name": "components/core/include/core/percent.hpp",
+      "path": "components/core/include/core/percent.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        23
+      ],
+      "sha256": "ee3fb0a738ac269a2580197ef4b48427e14bbf4c77a5d874c302a792498760d5",
+      "metrics": {
+        "length_lines": 23,
+        "max_line_width": 68,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "AA76-CFA0-F588-A5AC",
+      "children": [
+        {
+          "kind": "class",
+          "name": "core::WholePercentRange",
+          "path": "components/core/include/core/percent.hpp",
+          "language": "cpp",
+          "lines": [
+            13,
+            18
+          ],
+          "sha256": "21d01053b6f9d058f8edbf18c54509a9d1dee9d09ac4cf83a5f2e71d54cccf0b",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "732D-FCE3-FB12-79DC",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/core/include/core/periodic.hpp",
       "path": "components/core/include/core/periodic.hpp",
       "language": "cpp",
@@ -125482,11 +125534,11 @@
       "language": "cpp",
       "lines": [
         2,
-        47
+        46
       ],
-      "sha256": "e883ebe83f32ad73636021b0eb17c164690b5e8c4ea68ced09fb83f743f93100",
+      "sha256": "e2a0165a69de3020524bac7076e14f9872d05830da6f201a95cdeeda52e94230",
       "metrics": {
-        "length_lines": 45,
+        "length_lines": 44,
         "max_line_width": 75,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -125497,7 +125549,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "3565-3773-4D0C-6CFD",
+      "stamp": "ABF2-C8A2-6FF6-554F",
       "children": [
         {
           "kind": "class",
@@ -125505,8 +125557,8 @@
           "path": "components/net_api/include/api/enhancement_control.hpp",
           "language": "cpp",
           "lines": [
-            29,
-            45
+            28,
+            44
           ],
           "sha256": "9ab6419f58649102e528eb0dfd9ff2e266563f51999394d331b1ca4252383a08",
           "metrics": {
@@ -131081,11 +131133,11 @@
       "language": "cpp",
       "lines": [
         2,
-        41
+        32
       ],
-      "sha256": "9a86aecec30f9a879de59c2d5c3fd01cf61e20b2f4110c77cd9d9d039094554b",
+      "sha256": "5c0e41bcf3e5a70f3de8de6cfedc7b2005f820633894003a1c8a7a73d73b3b38",
       "metrics": {
-        "length_lines": 38,
+        "length_lines": 30,
         "max_line_width": 68,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -131096,42 +131148,16 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "A51C-8FF4-B8DB-B161",
+      "stamp": "79E2-9940-91D1-D9E7",
       "children": [
-        {
-          "kind": "class",
-          "name": "api::EnhanceLevelRange",
-          "path": "components/net_api/include/api/sound_constants.hpp",
-          "language": "cpp",
-          "lines": [
-            13,
-            18
-          ],
-          "sha256": "b98a3ee39feecc34af3a0316c6a8ca2313d3cdf67a1bb57a50675f9bf7368fd0",
-          "metrics": {
-            "field_count": 0,
-            "method_count": 0,
-            "length_lines": 6,
-            "has_docstring": true,
-            "is_public": true,
-            "undocumented_public_members": 0,
-            "weighted_complexity": 0
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "D1CA-9D2A-B77B-ED94",
-          "children": []
-        },
         {
           "kind": "class",
           "name": "api::DspParamRange",
           "path": "components/net_api/include/api/sound_constants.hpp",
           "language": "cpp",
           "lines": [
-            34,
-            39
+            25,
+            30
           ],
           "sha256": "e067f3ca01ac2b1e9a83c4524317b6127383f91cc3eccbf1384c6fa8eaa4db4e",
           "metrics": {
@@ -391578,6 +391604,162 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/core/percent_test_constants.hpp",
+      "path": "host_tests/core/percent_test_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        18
+      ],
+      "sha256": "d3b6803a9a33e7fe436218359f5904122f3796e3ec90bb578cfb97afc57b5402",
+      "metrics": {
+        "length_lines": 18,
+        "max_line_width": 53,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "CBA4-A53A-83B3-32BD",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/core/percent_tests.cpp",
+      "path": "host_tests/core/percent_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        46
+      ],
+      "sha256": "02bcf86787c34e39cd1531dc19cc7a2f5f921618b4dbbc5a219bf5414d665745",
+      "metrics": {
+        "length_lines": 46,
+        "max_line_width": 63,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "5599-42B6-00B5-0975",
+      "children": [
+        {
+          "kind": "function",
+          "name": "TEST(Percent,AcceptsBothEndsOfTheWhole)",
+          "path": "host_tests/core/percent_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            20,
+            28
+          ],
+          "sha256": "720e96b07396150ee0ea352586a10f81cd04d3e8bb1eb24e1db07ddcad89eddf",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 50,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9FB6-7A1D-1591-5D4A",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(Percent,RefusesMoreThanTheWhole)",
+          "path": "host_tests/core/percent_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            30,
+            35
+          ],
+          "sha256": "7a0c61c1fbf94085ae89dbfe410c83440cb8ebe8113e73769d3cb4b1719fe009",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 52,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E9AC-8573-9C31-4E94",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(Percent,BuildsConstantsAndComparesThem)",
+          "path": "host_tests/core/percent_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            37,
+            44
+          ],
+          "sha256": "e4f1b3959789e33610b45eb16a2ee28e001331b825aaeed8ba1785163a46f927",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 55,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "19B5-1166-7D3E-5B26",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/core/point_test_constants.hpp",
       "path": "host_tests/core/point_test_constants.hpp",
       "language": "cpp",
@@ -622652,5 +622834,5 @@
       ]
     }
   ],
-  "certificate_id": "2283-9367-C3A7-2F44"
+  "certificate_id": "2F20-FCF9-6481-E4A3"
 }

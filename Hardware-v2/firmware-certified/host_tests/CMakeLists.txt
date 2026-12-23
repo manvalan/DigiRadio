@@ -52,6 +52,10 @@ add_executable(bounded_tests core/bounded_tests.cpp)
 target_link_libraries(bounded_tests PRIVATE core GTest::gtest_main)
 add_test(NAME bounded_tests COMMAND bounded_tests)
 
+add_executable(percent_tests core/percent_tests.cpp)
+target_link_libraries(percent_tests PRIVATE core GTest::gtest_main)
+add_test(NAME percent_tests COMMAND percent_tests)
+
 add_executable(ids_tests core/ids_tests.cpp)
 target_link_libraries(ids_tests PRIVATE core GTest::gtest_main)
 add_test(NAME ids_tests COMMAND ids_tests)
