@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CE1D-0DD8-6CF2-1749
+// uses-cert: stamp-file GOLD AA16-22B5-890E-58DB
 /// @file
 /// Tests of the note of the restart after a failed rejection: bound to the
 /// running image, in the boot guard's NVS namespace only.
@@ -40,6 +40,13 @@ TEST_F(RejectNoteTest, NothingStoredIsNo)
 {
     EXPECT_EQ(note_.read(), RejectRestartMade::No);
     nvs_.state.faults.open = boot_shell::kEspErrNvsNotFound;
+    EXPECT_EQ(note_.read(), RejectRestartMade::No);
+}
+
+// uses-cert: stamp GOLD A89C-2A05-487D-A171
+TEST_F(RejectNoteTest, ANoteOfAnotherLengthIsNo)
+{
+    nvs_.state.faults.get = boot_shell::kEspErrNvsInvalidLength;
     EXPECT_EQ(note_.read(), RejectRestartMade::No);
 }
 

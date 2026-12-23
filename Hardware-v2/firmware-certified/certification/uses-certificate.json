@@ -28,7 +28,7 @@
       "gold": 3657
     },
     "function": {
-      "gold": 13663
+      "gold": 13664
     }
   },
   "failures": {},
@@ -375178,11 +375178,11 @@
       "language": "cpp",
       "lines": [
         2,
-        98
+        105
       ],
-      "sha256": "e5983ca727bdfc6a9a716998f651428136b9114f54dc10a28225a8e78226b8f7",
+      "sha256": "fe4eacfb32c5b515296132797ad06cd8790e09c1013d4e8215dee3a2d12a80d3",
       "metrics": {
-        "length_lines": 90,
+        "length_lines": 96,
         "max_line_width": 75,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -375193,7 +375193,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "CE1D-0DD8-6CF2-1749",
+      "stamp": "AA16-22B5-890E-58DB",
       "children": [
         {
           "kind": "class",
@@ -375258,12 +375258,47 @@
         },
         {
           "kind": "function",
-          "name": "TEST_F(RejectNoteTest,ARecordIsReadBackAndCommitted)",
+          "name": "TEST_F(RejectNoteTest,ANoteOfAnotherLengthIsNo)",
           "path": "host_tests/boot_shell/nvs_reject_restart_note_tests.cpp",
           "language": "cpp",
           "lines": [
             47,
-            52
+            51
+          ],
+          "sha256": "0364c813b9cec35323fac1267999f4a410505035398501918f9356c25628b06f",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A89C-2A05-487D-A171",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(RejectNoteTest,ARecordIsReadBackAndCommitted)",
+          "path": "host_tests/boot_shell/nvs_reject_restart_note_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            54,
+            59
           ],
           "sha256": "7a4fafc2a3391c0612437fc92f7ccafa65bb124324b7c9f0889a38340546bcf7",
           "metrics": {
@@ -375297,8 +375332,8 @@
           "path": "host_tests/boot_shell/nvs_reject_restart_note_tests.cpp",
           "language": "cpp",
           "lines": [
-            55,
-            61
+            62,
+            68
           ],
           "sha256": "1f1e03b7aeebbb0117781f5328ac90e9080a3db06970edb21199f87ce343bb7c",
           "metrics": {
@@ -375332,8 +375367,8 @@
           "path": "host_tests/boot_shell/nvs_reject_restart_note_tests.cpp",
           "language": "cpp",
           "lines": [
-            64,
-            73
+            71,
+            80
           ],
           "sha256": "af6e895a3cef5f8ca4850d699e189c175db1273b7aff7141285ce1387c00cdb7",
           "metrics": {
@@ -375367,8 +375402,8 @@
           "path": "host_tests/boot_shell/nvs_reject_restart_note_tests.cpp",
           "language": "cpp",
           "lines": [
-            76,
-            83
+            83,
+            90
           ],
           "sha256": "2aee16c85002b441ac61faae89ba38488c69551d515968b7fcdf80079f26b30f",
           "metrics": {
@@ -375402,8 +375437,8 @@
           "path": "host_tests/boot_shell/nvs_reject_restart_note_tests.cpp",
           "language": "cpp",
           "lines": [
-            86,
-            96
+            93,
+            103
           ],
           "sha256": "37c4eddec418d9e066601003680e9b2411ea7d0038e1e71b00561fc3af4f3708",
           "metrics": {
@@ -656050,5 +656085,5 @@
       ]
     }
   ],
-  "certificate_id": "F772-4B4B-BE03-D966"
+  "certificate_id": "565C-2CD1-0C01-0705"
 }
