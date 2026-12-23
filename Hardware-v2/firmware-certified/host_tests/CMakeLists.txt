@@ -806,6 +806,7 @@ add_library(dsp_core
   ../components/dsp_core/src/level_meter.cpp
   ../components/dsp_core/src/meter_id.cpp
   ../components/dsp_core/src/meter_level.cpp
+  ../components/dsp_core/src/meter_sweeper.cpp
   ../components/dsp_core/src/bass_enhancer.cpp
   ../components/dsp_core/src/bass_boost.cpp
   ../components/dsp_core/src/adau_registers.cpp
@@ -897,6 +898,7 @@ add_executable(dsp_core_tests
   dsp_core/level_meter_tests.cpp
   dsp_core/meter_id_tests.cpp
   dsp_core/meter_level_tests.cpp
+  dsp_core/meter_sweeper_tests.cpp
   dsp_core/eeprom_25aa1024_tests.cpp
   dsp_core/eq_design_tests.cpp
   dsp_core/eq_writer_tests.cpp
