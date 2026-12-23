@@ -68,6 +68,7 @@ constexpr std::uint8_t kBqThermStatBit = 0x80U;
 constexpr std::uint8_t kBqAdcControl = 0x02U;
 constexpr std::uint8_t kBqConvStartBit = 0x80U;
 constexpr std::uint8_t kBqConvRateBit = 0x40U;
+constexpr std::uint8_t kBqForceDpdmBit = 0x02U;
 /** Longest wait for a one-shot conversion, and the poll step. */
 constexpr int kBqAdcWaitMs = 1000;
 constexpr int kBqAdcPollMs = 10;
@@ -273,8 +274,10 @@ bool chargerAdcSnapshot(ChargerAdcRegs& regs)
         return false;
     }
     if ((ctrl & kBqConvRateBit) == 0U) {
-        if (!writeRegister(gCharger, kBqAdcControl,
-                           static_cast<std::uint8_t>(ctrl | kBqConvStartBit))) {
+        // FORCE_DPDM (bit 1) written as 0: a 1 read back would start a new
+        // D+/D- detection (Verifica 1, 23/12).
+        const auto next = static_cast<std::uint8_t>((ctrl & ~kBqForceDpdmBit) | kBqConvStartBit);
+        if (!writeRegister(gCharger, kBqAdcControl, next)) {
             return false;
         }
         for (int waited = 0; waited < kBqAdcWaitMs; waited += kBqAdcPollMs) {
