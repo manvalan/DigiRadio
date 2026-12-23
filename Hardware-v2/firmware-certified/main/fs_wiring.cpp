@@ -1,8 +1,11 @@
-// uses-cert: stamp-file GOLD 4B91-CCFA-322E-A94A
+// uses-cert: stamp-file GOLD 9620-BECE-D460-CA2B
 /// @file
 /// Composition of the filesystem (filesystem.md 4) and of the services loop.
 #include "fs_wiring.hpp"
 
+#include <cstddef>
+
+#include "boot/periodic_constants.hpp"
 #include "storage_health/fs_diag_check.hpp"
 #include "storage_health/fs_health_constants.hpp"
 #include "storage_health/fs_health_section.hpp"
@@ -12,6 +15,20 @@
 #include "wiring.hpp"
 
 namespace firmware {
+
+namespace {
+
+/// The list of the steps written in place. It cannot be refused: the count
+/// is checked when compiled and each entry is the address of an object.
+template <std::size_t N>
+// uses-cert: stamp GOLD F398-C12A-77EF-CC11
+boot::PeriodicList stepList(core::IPeriodic* const (&steps)[N])
+{
+    static_assert(N <= boot::kMaxPeriodicJobs, "too many service steps");
+    return *boot::PeriodicList::make(steps);
+}
+
+}  // namespace
 
 /// The host of U3 is SPI3; the look releases its pads before opening it.
 // uses-cert: stamp GOLD 2BA5-BC7D-AB6B-F906
@@ -146,13 +163,13 @@ FsDiagEntry::diagnostics() const
 }
 
 /// The filesystem comes last: a mount never delays the power side.
-// uses-cert: stamp GOLD 3AD2-8024-9EBF-E0F3
+// uses-cert: stamp GOLD BA0C-072C-FB58-1099
 ServicesLoop::ServicesLoop(Link& link, core::IPeriodic& power,
                            const ServicesViews& views) noexcept
     : mdns(views.stack),
       fs(link, views.update),
-      early(power, mdns.paced),
-      work(early, fs)
+      // The steps in the order they run: a new step is one more entry here.
+      work(stepList({&power, &mdns.paced, &fs}))
 {
 }
 

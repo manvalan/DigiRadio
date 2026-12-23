@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E89B-DB2C-8F0D-C41D
+// uses-cert: stamp-file GOLD F21A-54AD-48FD-3706
 /// @file
 /// The services loop of the board and the filesystem it serves: U3 on SPI3,
 /// the volume on it, the fs task and what health and diag read of them.
@@ -235,7 +235,7 @@ private:
 
 /// What the services task ticks: the power side, then the announcement,
 /// then the filesystem.
-// uses-cert: stamp GOLD E533-8719-2727-984E
+// uses-cert: stamp GOLD 17DC-BA68-EFCA-253F
 struct ServicesLoop {
     /// Builds the loop over the views of the start; starts nothing.
     ServicesLoop(Link& link, core::IPeriodic& power,
@@ -245,10 +245,9 @@ struct ServicesLoop {
     MdnsSide mdns;
     /// The filesystem on U3.
     FsSide fs;
-    /// The power side, then the announcement.
-    boot::PeriodicPair early;
-    /// Those two, then the filesystem, at every period.
-    boot::PeriodicPair work;
+    /// The steps of the loop, all ticked in order at every period. The list
+    /// is written in the constructor: add a step there, as one more entry.
+    boot::PeriodicList work;
 };
 
 }  // namespace firmware
