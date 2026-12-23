@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C4F1-B16A-634A-DF26
+// uses-cert: stamp-file GOLD B5AD-3E55-98F2-0FB3
 /// @file
 /// Host tests of the consent in RAM: it lives for one boot. A restart is a
 /// new keeper, as the RAM of the board starts again.
@@ -108,7 +108,7 @@ private:
 
 /// One boot with the two voices on the same consent in RAM: the owner on the
 /// route and the release site through the real hook, at the Ready stage.
-// uses-cert: stamp GOLD 5025-2ADF-590B-B662
+// uses-cert: stamp GOLD 910C-C0B5-D058-B697
 class OwnerAndSite {
 public:
     /// The board has passed what the confirmation asks for.
@@ -138,6 +138,13 @@ public:
     [[nodiscard]] ConfirmConsent consent() const
     {
         return consent_.consent();
+    }
+
+    /// Who gave the consent kept by this boot.
+    // uses-cert: stamp GOLD F70B-86CA-C44C-2EA6
+    [[nodiscard]] boot::ConsentSource source() const
+    {
+        return consent_.source();
     }
 
     /// What the hook reports of the site.
@@ -253,4 +260,26 @@ TEST(RamConfirmConsent, ARestartForgetsTheNoOfTheOwner)
     OwnerAndSite second;
     second.siteApproves();
     EXPECT_EQ(second.consent(), ConfirmConsent::Granted);
+}
+
+// uses-cert: stamp GOLD 0D69-C28E-30FA-6286
+TEST(RamConfirmConsent, TheSourceIsWhoGaveTheConsent)
+{
+    OwnerAndSite boot;
+    EXPECT_EQ(boot.source(), boot::ConsentSource::None);
+    boot.siteApproves();
+    EXPECT_EQ(boot.source(), boot::ConsentSource::Site);
+    ASSERT_EQ(boot.post("granted"), boot::HttpStatus::Ok);
+    EXPECT_EQ(boot.source(), boot::ConsentSource::Owner);
+    ASSERT_EQ(boot.post("withheld"), boot::HttpStatus::Ok);
+    EXPECT_EQ(boot.source(), boot::ConsentSource::None);
+}
+
+// uses-cert: stamp GOLD 0D58-2B15-55A3-367B
+TEST(RamConfirmConsent, AYesOfTheSiteKeepsTheSourceOfTheOwner)
+{
+    OwnerAndSite boot;
+    ASSERT_EQ(boot.post("granted"), boot::HttpStatus::Ok);
+    boot.siteApproves();
+    EXPECT_EQ(boot.source(), boot::ConsentSource::Owner);
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 356B-5AFD-4654-F84E
+// uses-cert: stamp-file GOLD 9903-D334-7F08-0445
 /// @file
 /// The consent to confirm the running image, and the port that keeps it.
 #pragma once
@@ -12,11 +12,14 @@ namespace boot {
 /// Whether the owner consents to confirm the image that is running.
 enum class ConfirmConsent : std::uint8_t { Withheld, Granted };
 
+/// Who gave the consent in force; None while it is Withheld.
+enum class ConsentSource : std::uint8_t { None, Owner, Site };
+
 /// Why the consent could not be changed.
 enum class ConsentError : std::uint8_t { StoreFailed, RefusedByOwner };
 
 /// Consent for the running image, for one boot: every boot starts Withheld.
-// uses-cert: stamp GOLD 6CDD-B8AA-7576-25DB
+// uses-cert: stamp GOLD E710-65E0-3ED1-34AA
 class IConfirmConsent {
 public:
     /// Lets the concrete keeper release its resources.
@@ -24,6 +27,9 @@ public:
 
     /// Consent for the running image; Withheld unless it was given for it.
     [[nodiscard]] virtual ConfirmConsent consent() const = 0;
+
+    /// Who gave the consent that is in force.
+    [[nodiscard]] virtual ConsentSource source() const = 0;
 
     /// Gives the consent of the owner for the running image. It confirms
     /// nothing, and it undoes an earlier no of the owner.
@@ -44,5 +50,9 @@ public:
 
 /// Name of the consent in JSON.
 [[nodiscard]] std::string_view consentName(ConfirmConsent consent) noexcept;
+
+/// Name of the source of the consent in JSON.
+[[nodiscard]] std::string_view consentSourceName(
+    ConsentSource source) noexcept;
 
 }  // namespace boot

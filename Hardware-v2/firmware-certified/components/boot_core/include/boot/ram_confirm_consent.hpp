@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2309-D76A-7691-D25F
+// uses-cert: stamp-file GOLD 1B3E-7098-DF4F-EE40
 /// @file
 /// Consent to confirm, kept in RAM for one boot.
 #pragma once
@@ -16,11 +16,14 @@ namespace boot {
 /// once the hour and the checks are matured, and the confirmation follows at
 /// once, so nothing has to outlive the boot. The no of the owner is kept the
 /// same way, and it wins over the site until the owner says yes.
-// uses-cert: stamp GOLD 0F95-1586-8695-A40A
+// uses-cert: stamp GOLD 90E0-C94B-70DB-9E15
 class RamConfirmConsent final : public IConfirmConsent {
 public:
     /// The consent given in this boot; Withheld until it is given.
     [[nodiscard]] ConfirmConsent consent() const override;
+
+    /// Who gave the consent in force.
+    [[nodiscard]] ConsentSource source() const override;
 
     /// Gives the consent of the owner. It never fails.
     [[nodiscard]] std::expected<void, ConsentError> grant() override;
@@ -33,7 +36,12 @@ public:
 
 private:
     /// What has been said of the running image in this boot.
-    enum class Word : std::uint8_t { Unspoken, Granted, Refused };
+    enum class Word : std::uint8_t {
+        Unspoken,
+        OwnerGranted,
+        SiteGranted,
+        OwnerRefused
+    };
 
     std::atomic<Word> word_ = Word::Unspoken;
 };

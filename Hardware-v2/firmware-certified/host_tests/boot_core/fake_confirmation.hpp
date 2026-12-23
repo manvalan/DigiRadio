@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0340-D9CD-A410-FC24
+// uses-cert: stamp-file GOLD 4B31-7274-BA50-FD19
 /// @file
 /// Fakes of what the confirmation waits for and of the guard, shared by the
 /// host tests of the confirm cycle and of the start order.
@@ -55,7 +55,7 @@ private:
 };
 
 /// Consent kept in memory, which can refuse to store it.
-// uses-cert: stamp GOLD 5B2E-CE5D-4F08-FA4B
+// uses-cert: stamp GOLD 2E91-4782-8B30-733C
 class FakeConfirmConsent : public boot::IConfirmConsent {
 public:
     /// Makes every later change fail.
@@ -69,16 +69,24 @@ public:
         return consent_;
     }
 
+    /// Who gave the consent in force.
+    // uses-cert: stamp GOLD EDE6-36D3-B0C2-BD59
+    [[nodiscard]] boot::ConsentSource source() const override
+    {
+        return source_;
+    }
+
     /// Changes asked so far, stored or not.
     // uses-cert: stamp GOLD 4685-0200-F79D-1279
     [[nodiscard]] std::size_t writes() const noexcept { return writes_; }
 
     /// Takes the consent back, reporting the failure when set to fail.
-    // uses-cert: stamp GOLD E5F0-448E-31AF-9059
+    // uses-cert: stamp GOLD E708-4901-8164-BE62
     std::expected<void, boot::ConsentError> withdraw() override
     {
         ++writes_;
         consent_ = boot::ConfirmConsent::Withheld;
+        source_ = boot::ConsentSource::None;
         if (failing_) {
             return std::unexpected(boot::ConsentError::StoreFailed);
         }
@@ -86,26 +94,34 @@ public:
     }
 
     /// Gives the consent, unless set to fail.
-    // uses-cert: stamp GOLD 7E67-4132-6A15-1BB3
+    // uses-cert: stamp GOLD 9353-5184-57E9-D41F
     std::expected<void, boot::ConsentError> grant() override
+    {
+        return keep(boot::ConsentSource::Owner);
+    }
+
+    /// Gives the consent of the site, unless set to fail.
+    // uses-cert: stamp GOLD 775F-7DF6-B98B-853F
+    std::expected<void, boot::ConsentError> grantFromSite() override
+    {
+        return keep(boot::ConsentSource::Site);
+    }
+
+private:
+    // uses-cert: stamp GOLD 730D-56C9-24FB-9E9E
+    std::expected<void, boot::ConsentError> keep(boot::ConsentSource source)
     {
         ++writes_;
         if (failing_) {
             return std::unexpected(boot::ConsentError::StoreFailed);
         }
         consent_ = boot::ConfirmConsent::Granted;
+        source_ = source;
         return {};
     }
 
-    /// Gives the consent of the site, unless set to fail.
-    // uses-cert: stamp GOLD 5D79-C182-C6F3-AADE
-    std::expected<void, boot::ConsentError> grantFromSite() override
-    {
-        return grant();
-    }
-
-private:
     boot::ConfirmConsent consent_ = boot::ConfirmConsent::Withheld;
+    boot::ConsentSource source_ = boot::ConsentSource::None;
     bool failing_ = false;
     std::size_t writes_ = 0;
 };

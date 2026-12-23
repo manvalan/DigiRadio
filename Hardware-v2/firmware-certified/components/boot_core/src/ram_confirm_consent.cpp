@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 40E0-3D36-4DE2-8331
+// uses-cert: stamp-file GOLD 7F73-02F0-4DB5-4AA0
 /// @file
 /// Consent in RAM: nothing is read from or written to storage.
 
@@ -6,35 +6,46 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD 878A-C9A5-D94C-2BC6
+// uses-cert: stamp GOLD D1DD-2F0E-9C57-23F3
 ConfirmConsent RamConfirmConsent::consent() const
 {
-    return word_ == Word::Granted ? ConfirmConsent::Granted
-                                  : ConfirmConsent::Withheld;
+    return source() == ConsentSource::None ? ConfirmConsent::Withheld
+                                           : ConfirmConsent::Granted;
 }
 
-// uses-cert: stamp GOLD 034F-0E94-C958-4B6F
+// uses-cert: stamp GOLD 8D24-F444-0EA7-A60D
+ConsentSource RamConfirmConsent::source() const
+{
+    const Word word = word_;
+    if (word == Word::OwnerGranted) {
+        return ConsentSource::Owner;
+    }
+    return word == Word::SiteGranted ? ConsentSource::Site
+                                     : ConsentSource::None;
+}
+
+// uses-cert: stamp GOLD 22D7-999F-6C35-E8EC
 std::expected<void, ConsentError> RamConfirmConsent::grant()
 {
-    word_ = Word::Granted;
+    word_ = Word::OwnerGranted;
     return {};
 }
 
-// uses-cert: stamp GOLD B0E6-0A54-4AFF-D468
+// uses-cert: stamp GOLD 9EF8-62D7-0BA6-203D
 std::expected<void, ConsentError> RamConfirmConsent::grantFromSite()
 {
     Word found = Word::Unspoken;
-    word_.compare_exchange_strong(found, Word::Granted);
-    if (found == Word::Refused) {
+    word_.compare_exchange_strong(found, Word::SiteGranted);
+    if (found == Word::OwnerRefused) {
         return std::unexpected(ConsentError::RefusedByOwner);
     }
     return {};
 }
 
-// uses-cert: stamp GOLD 5477-6450-5741-1750
+// uses-cert: stamp GOLD C6A0-5079-683F-83E7
 std::expected<void, ConsentError> RamConfirmConsent::withdraw()
 {
-    word_ = Word::Refused;
+    word_ = Word::OwnerRefused;
     return {};
 }
 
