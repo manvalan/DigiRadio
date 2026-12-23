@@ -77,13 +77,15 @@ HOOK_D, HOOK_TOP, HOOK_FLAT, HOOK_RAMP = 0.6, -3.35, 1.05, 1.0
 WINDOW_W, WINDOW_TOP, WINDOW_BOTTOM = 6.4, -3.2, -5.6
 RELIEF_W = 0.5
 
-# Reset button: printed cantilever with a rod down to the switch.
-# BOOT stays inside: USB flashing does not need it in normal use.
-BUTTONS = [("RESET", 74.65, -103.07)]
+# RESET1 and BOOT1: printed cantilevers with a rod down to each switch.
+# Same TS3425UA part, 7.32 mm apart; 1.1 mm of roof stays between the tabs,
+# so each one flexes on its own.
+# BOOT1 is the ON/OFF key, used every day: it gets a wide cap. RESET gets a
+# small dot, so the two are told apart by touch and by sight.
+BUTTONS = [("RESET", 74.65, -103.07, 2.0), ("ON/OFF", 67.33, -103.07, 4.4)]
 SWITCH_TOP = 4.09
 ROD_D, ROD_GAP = 2.6, 0.25
 TAB_W, TAB_SLOT, TAB_T, TAB_TIP_Y, TAB_ROOT_Y, TAB_THIN_TO_Y = 5.0, 0.6, 1.0, -100.4, -114.0, -112.0
-CAP_D = 3.6
 
 # Status LED D3 light pipe, inside an opaque sleeve
 LED = dict(x=27.78, y=-167.69, top=2.70)
@@ -99,19 +101,29 @@ SIDE_VENT_Z = (5.0, 10.5)
 
 # Inlays
 NAME = "igiRadio"
-# AMS slots
-FIL_UPPER, FIL_LOWER, FIL_ACCENT, FIL_PIPE = 1, 2, 3, 4
+# AMS slots, as in the printed case: translucent white top, black bottom,
+# black lettering on the top and white lettering on the bottom
+FIL_UPPER, FIL_LOWER, FIL_UPPER_ACCENT, FIL_LOWER_ACCENT, FIL_PIPE = 4, 3, 3, 4, 4
 
 # Bed layout, mm
 PLATE_MARGIN_X, PLATE_SPACING, PLATE_Y = 45.0, 15.0, 85.0
 
 FONT = "/System/Library/Fonts/Supplemental/Arial Bold.ttf"
-ROOF_TEXT = [
-    (NAME, 55.0, -130.0, 9.0),
-    ("USB-C", 45.96, -104.0, 3.5),
-    ("OPT", 33.04, -104.0, 3.5),
-    ("ANT", 31.0, -119.39, 3.5),
-    ("RESET", 74.65, -117.0, 3.5),
+if not Path(FONT).exists():  # same metrics as Arial Bold
+    FONT = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
+ROOF_TEXT = [(NAME, 55.0, -130.0, 9.0)]
+# Connector labels on the side walls of the lower shell, under their
+# openings: (text, wall, position along the wall, z of the text centre).
+# Printed upright, so the letters are built layer by layer and stay sharp.
+SIDE_TEXT_SIZE, SIDE_TEXT_Z, SIDE_INLAY = 4.0, -4.6, 0.6
+SIDE_TEXT = [
+    ("OPT", "far", 33.04),
+    ("USB-C", "far", 45.96),
+    # The two buttons are closer than their labels are wide, so the labels
+    # move apart, each towards the outside of its button
+    ("ON/OFF", "far", 62.0),
+    ("RESET", "far", 78.6),
+    ("ANT", "left", SMA["y"]),
 ]
 BOTTOM_TEXT = [(NAME + " v2", 55.0, -130.0, 7.0), ("Li-Po 3.7 V", 55.0, -142.0, 4.5)]
 
@@ -149,6 +161,22 @@ def text_on(plane, entries, depth):
             cq.Workplane(plane)
             .center(x, y if plane.zDir.z > 0 else -y)
             .text(text, size, -depth, fontPath=FONT, halign="center", valign="center")
+        )
+    return union_all(parts)
+
+
+def side_text():
+    """Labels inlaid in the outer face of the far (y+) and left (x-) walls."""
+    parts = []
+    for text, wall, pos in SIDE_TEXT:
+        if wall == "far":
+            plane = cq.Plane(origin=(pos, OY1, SIDE_TEXT_Z), xDir=(-1, 0, 0), normal=(0, 1, 0))
+        else:
+            plane = cq.Plane(origin=(OX0, pos, SIDE_TEXT_Z), xDir=(0, -1, 0), normal=(-1, 0, 0))
+        parts.append(
+            cq.Workplane(plane).text(
+                text, SIDE_TEXT_SIZE, -SIDE_INLAY, fontPath=FONT, halign="center", valign="center"
+            )
         )
     return union_all(parts)
 
@@ -251,7 +279,7 @@ def build_lower():
         body = body.cut(box(x0, x1, y - WINDOW_W / 2, y + WINDOW_W / 2, WINDOW_BOTTOM, WINDOW_TOP))
 
     plane = cq.Plane(origin=(0, 0, Z_BOTTOM), xDir=(1, 0, 0), normal=(0, 0, -1))
-    accent = text_on(plane, BOTTOM_TEXT, INLAY)
+    accent = text_on(plane, BOTTOM_TEXT, INLAY).union(side_text())
     body = body.cut(accent)
     return body, accent
 
@@ -321,14 +349,14 @@ def build_upper():
 
     # Buttons
     accents = []
-    for _, x, y in BUTTONS:
+    for _, x, y, cap_d in BUTTONS:
         hw = TAB_W / 2
         outer = box(x - hw - TAB_SLOT, x + hw + TAB_SLOT, TAB_ROOT_Y, TAB_TIP_Y + TAB_SLOT, Z_ROOF_IN - 1, Z_TOP + 1)
         tab = box(x - hw, x + hw, TAB_ROOT_Y - 1, TAB_TIP_Y, Z_ROOF_IN - 2, Z_TOP + 2)
         body = body.cut(outer.cut(tab))
         body = body.cut(box(x - hw, x + hw, TAB_THIN_TO_Y, TAB_TIP_Y, Z_ROOF_IN - 0.1, Z_TOP - TAB_T))
         body = body.union(cyl_z(x, y, ROD_D, SWITCH_TOP + ROD_GAP, Z_TOP - TAB_T + 0.1))
-        cap = cyl_z(x, y, CAP_D, Z_TOP - INLAY, Z_TOP)
+        cap = cyl_z(x, y, cap_d, Z_TOP - INLAY, Z_TOP)
         accents.append(cap)
 
     # Light pipe
@@ -464,11 +492,11 @@ def main():
         return [place(v) for v in verts], tris
 
     groups = [
-        ("Guscio inferiore", place_lower, [("corpo", FIL_LOWER, lower), ("scritte", FIL_ACCENT, lower_accent)]),
+        ("Guscio inferiore", place_lower, [("corpo", FIL_LOWER, lower), ("scritte", FIL_LOWER_ACCENT, lower_accent)]),
         (
             "Guscio superiore",
             place_upper,
-            [("corpo", FIL_UPPER, upper), ("scritte", FIL_ACCENT, upper_accent), ("guida luce", FIL_PIPE, pipe)],
+            [("corpo", FIL_UPPER, upper), ("scritte", FIL_UPPER_ACCENT, upper_accent), ("guida luce", FIL_PIPE, pipe)],
         ),
     ]
     objects = []
