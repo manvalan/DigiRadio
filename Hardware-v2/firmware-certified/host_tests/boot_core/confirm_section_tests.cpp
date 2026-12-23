@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8986-4366-5C08-7D8D
+// uses-cert: stamp-file GOLD FBF0-0835-4A41-BFAC
 /// @file
 /// Host tests of the "confirm" member of the health card.
 
@@ -37,7 +37,7 @@ private:
 };
 
 /// Fixture: the section over the parts of a board and a clock.
-// uses-cert: stamp GOLD 751D-EA6A-0C0B-7C6B
+// uses-cert: stamp GOLD F9B6-445D-C31B-C036
 class ConfirmSectionTest : public ::testing::Test {
 protected:
     /// Runs the hook once at the Ready stage.
@@ -59,7 +59,8 @@ protected:
     SetClock clock_;
     boot::ConfirmSection section_{
         boot::ConfirmReadings{board_.window, board_.consent,
-                              board_.stability, board_.site.hook},
+                              board_.stability, board_.site.hook,
+                              board_.progress},
         clock_};
 };
 
@@ -74,17 +75,18 @@ TEST_F(ConfirmSectionTest, ItsNameIsAccepted)
     EXPECT_TRUE(boot::HealthSections::create(list).has_value());
 }
 
-// uses-cert: stamp GOLD B444-247E-5975-1792
+// uses-cert: stamp GOLD 9326-211C-82B2-70A3
 TEST_F(ConfirmSectionTest, AtTheStartNothingIsMaturedNorGiven)
 {
     EXPECT_EQ(section_.renderValue().value().text(),
               "{\"confirm_window_s\":0,\"confirm_consent\":\"withheld\","
               "\"confirm_consent_from\":\"none\","
               "\"confirm_stable_write\":\"pending\","
-              "\"confirm_site\":\"not_asked\"}");
+              "\"confirm_site\":\"not_asked\","
+              "\"confirm_fault\":\"none\"}");
 }
 
-// uses-cert: stamp GOLD E2B7-A6E6-3D7A-BCFC
+// uses-cert: stamp GOLD D82D-F8E3-0DF9-9B65
 TEST_F(ConfirmSectionTest, ShowsTheMaturedSecondsAndTheConsent)
 {
     board_.analog.powerOn();
@@ -97,7 +99,8 @@ TEST_F(ConfirmSectionTest, ShowsTheMaturedSecondsAndTheConsent)
               "{\"confirm_window_s\":3600,\"confirm_consent\":\"granted\","
               "\"confirm_consent_from\":\"local\","
               "\"confirm_stable_write\":\"recorded\","
-              "\"confirm_site\":\"not_asked\"}");
+              "\"confirm_site\":\"not_asked\","
+              "\"confirm_fault\":\"none\"}");
 }
 
 // uses-cert: stamp GOLD E6B3-3938-682D-17D5
@@ -124,6 +127,28 @@ TEST_F(ConfirmSectionTest, ShowsASiteThatWithheld)
 {
     askTheSite();
     EXPECT_NE(shown().find("\"confirm_site\":\"withheld\""),
+              std::string::npos);
+}
+
+// uses-cert: stamp GOLD D03F-6D80-E3B7-7E4C
+TEST_F(ConfirmSectionTest, ShowsARejectionThatFailed)
+{
+    board_.progress.publishRejectFailure();
+    EXPECT_NE(shown().find("\"confirm_fault\":\"reject_failed\""),
+              std::string::npos);
+}
+
+/// A missing Required check is told; a failed rejection wins over it.
+// uses-cert: stamp GOLD 37E8-799D-88BE-FA06
+TEST_F(ConfirmSectionTest, ShowsAMissingRequiredCheck)
+{
+    boot::SelfTestReport report{};
+    report.record(boot::CheckId::Peripherals, boot::CheckResult::Failed);
+    board_.progress.publishChecks(report);
+    EXPECT_NE(shown().find("\"confirm_fault\":\"missing_required\""),
+              std::string::npos);
+    board_.progress.publishRejectFailure();
+    EXPECT_NE(shown().find("\"confirm_fault\":\"reject_failed\""),
               std::string::npos);
 }
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B5AD-3E55-98F2-0FB3
+// uses-cert: stamp-file GOLD 5087-0AAB-7405-850C
 /// @file
 /// Host tests of the consent in RAM: it lives for one boot. A restart is a
 /// new keeper, as the RAM of the board starts again.
@@ -35,7 +35,7 @@ boot::HttpStatus postConsent(boot::IConfirmConsent& consent,
 
 /// One boot of the board: its own consent in RAM under the real cycle and
 /// route, with the hour matured and every check passed.
-// uses-cert: stamp GOLD 991F-4155-E384-8B09
+// uses-cert: stamp GOLD C708-4325-9E57-0866
 class Boot {
 public:
     /// Powers the analog domain at the start of the boot.
@@ -102,7 +102,8 @@ private:
             health_, selfTest_, control_,
             boot::ConfirmConditions{board_.analog, board_.window, consent_,
                                     board_.progress, board_.stability,
-                                    board_.site.hook}},
+                                    board_.site.hook,
+                                    board_.rejection.restart}},
         boot::kConfirmAnalogWindow};
 };
 

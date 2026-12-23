@@ -133,6 +133,7 @@ add_library(boot_core
   ../components/boot_core/src/endpoint_response.cpp
   ../components/boot_core/src/safe_slot.cpp
   ../components/boot_core/src/confirm_cycle.cpp
+  ../components/boot_core/src/reject_restart.cpp
   ../components/boot_core/src/analog_on_window.cpp
   ../components/boot_core/src/confirm_consent.cpp
   ../components/boot_core/src/consent_endpoint.cpp
@@ -283,6 +284,19 @@ add_executable(confirm_cycle_tests boot_core/confirm_cycle_tests.cpp)
 target_link_libraries(confirm_cycle_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME confirm_cycle_tests COMMAND confirm_cycle_tests)
 
+add_executable(confirm_valid_image_tests
+  boot_core/confirm_valid_image_tests.cpp)
+target_link_libraries(confirm_valid_image_tests
+  PRIVATE boot_core GTest::gtest_main)
+add_test(NAME confirm_valid_image_tests COMMAND confirm_valid_image_tests)
+
+add_executable(confirm_reject_restart_tests
+  boot_core/confirm_reject_restart_tests.cpp)
+target_link_libraries(confirm_reject_restart_tests
+  PRIVATE boot_core GTest::gtest_main)
+add_test(NAME confirm_reject_restart_tests
+  COMMAND confirm_reject_restart_tests)
+
 add_executable(application_tests boot_core/application_tests.cpp)
 target_link_libraries(application_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME application_tests COMMAND application_tests)
@@ -315,6 +329,7 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/idf_ota_sink.cpp
   ../components/boot_shell/src/idf_boot_control.cpp
   ../components/boot_shell/src/nvs_reset_history.cpp
+  ../components/boot_shell/src/nvs_reject_restart_note.cpp
   ../components/boot_shell/src/idf_boot_button.cpp
   ../components/boot_shell/src/nvs_read_only_session.cpp
   ../components/boot_shell/src/safe_wifi_credentials.cpp
@@ -407,6 +422,13 @@ add_test(NAME nvs_wifi_prod_store_tests COMMAND nvs_wifi_prod_store_tests)
 add_executable(nvs_reset_history_tests boot_shell/nvs_reset_history_tests.cpp)
 target_link_libraries(nvs_reset_history_tests PRIVATE boot_shell_fakes GTest::gtest_main)
 add_test(NAME nvs_reset_history_tests COMMAND nvs_reset_history_tests)
+
+add_executable(nvs_reject_restart_note_tests
+  boot_shell/nvs_reject_restart_note_tests.cpp)
+target_link_libraries(nvs_reject_restart_note_tests
+  PRIVATE boot_shell_fakes GTest::gtest_main)
+add_test(NAME nvs_reject_restart_note_tests
+  COMMAND nvs_reject_restart_note_tests)
 
 add_executable(idf_boot_button_tests boot_shell/idf_boot_button_tests.cpp)
 target_link_libraries(idf_boot_button_tests PRIVATE boot_shell_fakes GTest::gtest_main)
@@ -3354,6 +3376,18 @@ target_include_directories(late_analog_control_tests PRIVATE power_core
 target_link_libraries(late_analog_control_tests PRIVATE composition
   GTest::gtest_main)
 add_test(NAME late_analog_control_tests COMMAND late_analog_control_tests)
+
+target_sources(composition PRIVATE
+  ../components/composition/src/late_restart_quiet.cpp)
+target_include_directories(composition PUBLIC ../components/services/include)
+
+add_executable(late_restart_quiet_tests
+  composition/late_restart_quiet_tests.cpp)
+target_include_directories(late_restart_quiet_tests PRIVATE power_core
+  platform_core)
+target_link_libraries(late_restart_quiet_tests PRIVATE composition
+  GTest::gtest_main)
+add_test(NAME late_restart_quiet_tests COMMAND late_restart_quiet_tests)
 
 target_sources(composition PRIVATE
   ../components/composition/src/power_side.cpp)
