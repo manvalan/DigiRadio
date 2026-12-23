@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0F50-8661-6AE1-83AF
+// uses-cert: stamp-file GOLD 27FF-596F-AF8F-F2EB
 /// @file
 /// Host tests of the decision to confirm, wait or reject the running image.
 
@@ -203,3 +203,29 @@ TEST(BootConfirmPolicy, WaitsUntilTheStableBootIsWritten)
     }
 }
 
+
+/// A held report is never ready, even with every check passed.
+// uses-cert: stamp GOLD DFE5-48F8-AF62-413C
+TEST(BootConfirmPolicy, AHeldReportWaitsEvenWhenEveryCheckPassed)
+{
+    boot::SelfTestReport report = fixtures::passedReport();
+    report.holdConfirm();
+    const boot::HealthSnapshot health = healthyAt(boot_test::kOneHourMs);
+    const auto evidence = evidenceAfter(boot::kConfirmAnalogWindow);
+    EXPECT_FALSE(productPolicy().isReady(health, report, evidence));
+    EXPECT_EQ(productPolicy().evaluate(health, report, evidence),
+              boot::ConfirmDecision::Wait);
+}
+
+/// The hold does not hide a fault of the image.
+// uses-cert: stamp GOLD 19CA-2DB4-3EAB-0C6D
+TEST(BootConfirmPolicy, AHeldReportStillRejectsAFailedCheck)
+{
+    boot::SelfTestReport report =
+        reportWith(boot::CheckId::TaskHeartbeat, boot::CheckResult::Failed);
+    report.holdConfirm();
+    EXPECT_EQ(productPolicy().evaluate(
+                  healthyAt(boot_test::kOneHourMs), report,
+                  evidenceAfter(boot::kConfirmAnalogWindow)),
+              boot::ConfirmDecision::Reject);
+}

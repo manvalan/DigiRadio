@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B782-AD88-ABDF-5275
+// uses-cert: stamp-file GOLD 0EEC-37B9-26E2-5553
 /// @file
 /// Host tests of the record of the boot self-test checks.
 
@@ -69,4 +69,14 @@ TEST(SelfTestReport, CheckCountMatchesTheCheckIds)
 {
     EXPECT_EQ(static_cast<std::size_t>(boot::CheckId::Peripherals) + 1,
               boot::kCheckCount);
+}
+
+// uses-cert: stamp GOLD A48F-CBB4-A710-350B
+TEST(SelfTestReport, TheConfirmHoldIsOffUntilAskedAndStaysOn)
+{
+    boot::SelfTestReport report = fixtures::passedReport();
+    EXPECT_EQ(report.confirmHold(), boot::ConfirmHold::None);
+    report.holdConfirm();
+    report.record(boot::CheckId::Peripherals, boot::CheckResult::Passed);
+    EXPECT_EQ(report.confirmHold(), boot::ConfirmHold::ForBoot);
 }

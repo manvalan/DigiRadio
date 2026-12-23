@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E155-DDE9-E9DD-3A3B
+// uses-cert: stamp-file GOLD 5320-7316-CAB5-2065
 /// @file
 /// Cycle that asks the confirm policy about the running image and acts on it.
 #pragma once
@@ -56,8 +56,9 @@ struct ConfirmSources {
 
 /// Decides once per period whether the running image is confirmed or
 /// rejected. Once it has confirmed or rejected, it does nothing more: a fault
-/// after confirmation is left to the watchdog and to the boot guard.
-// uses-cert: stamp GOLD 7B55-334C-7558-F55C
+/// after confirmation is left to the watchdog and to the boot guard. A hold
+/// seen on one report is kept on every later one, for the rest of the boot.
+// uses-cert: stamp GOLD 038F-C5FB-C631-C562
 class ConfirmCycle {
 public:
     /// Binds the cycle to its sources and to the analog-on window.
@@ -76,6 +77,7 @@ private:
     [[nodiscard]] std::expected<void, BootError> decide(
         core::Instant<core::ms> now);
     [[nodiscard]] ConfirmDecision judge(core::Instant<core::ms> now);
+    void keepHold(SelfTestReport& report) noexcept;
     [[nodiscard]] std::expected<void, BootError> act(ConfirmDecision decision);
     [[nodiscard]] ConfirmEvidence evidenceAt(core::Instant<core::ms> now) const;
     [[nodiscard]] HealthSnapshot snapshotAt(core::Instant<core::ms> now) const;
@@ -85,6 +87,7 @@ private:
     ConfirmSources sources_;
     BootConfirmPolicy policy_;
     bool settled_ = false;
+    ConfirmHold hold_ = ConfirmHold::None;
     /// Instant of the last recheck; empty until the first one.
     std::optional<core::Instant<core::ms>> lastRecheck_;
 };

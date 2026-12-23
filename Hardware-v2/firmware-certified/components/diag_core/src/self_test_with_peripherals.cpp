@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 35F3-99A9-909D-AB0D
+// uses-cert: stamp-file GOLD 7DE4-E64F-F6F0-1A97
 /// @file
 /// Decorator of the boot self-test with the peripheral summary.
 
@@ -27,13 +27,16 @@ SelfTestWithPeripherals::SelfTestWithPeripherals(
 }
 
 /// The inner report is a copy, so recording in it changes no source.
-// uses-cert: stamp GOLD 1991-0564-BCFA-9B87
+// uses-cert: stamp GOLD C66F-649C-4863-0825
 boot::SelfTestReport SelfTestWithPeripherals::report() const
 {
     boot::SelfTestReport report = inner_.report();
+    const Outcome peripherals = registry_.summary();
     report.record(boot::CheckId::Peripherals,
-                  confirmResultOf(registry_.summary(),
-                                  registry_.registrations()));
+                  confirmResultOf(peripherals, registry_.registrations()));
+    if (peripherals == Outcome::Failed) {
+        report.holdConfirm();
+    }
     return report;
 }
 

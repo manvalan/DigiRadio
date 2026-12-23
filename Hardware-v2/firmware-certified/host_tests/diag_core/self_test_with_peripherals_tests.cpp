@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FA6E-9692-74C8-3404
+// uses-cert: stamp-file GOLD 6249-616D-B9C0-4CC4
 /// @file
 /// Host tests of the peripherals added to the boot self-test, judged by the
 /// real confirm policy.
@@ -7,6 +7,9 @@
 
 #include "boot/boot_confirm_policy.hpp"
 #include "boot/boot_constants.hpp"
+#include "boot/confirm_cycle.hpp"
+#include "boot_core/fakes.hpp"
+#include "boot_core/fakes_io.hpp"
 #include "instant_at.hpp"
 #include "diag/self_test_with_peripherals.hpp"
 #include "diag_fakes.hpp"
@@ -70,6 +73,47 @@ boot::ConfirmDecision decisionFor(const diag::DiagRegistry& registry)
         .historyWrite = boot::HistoryHealth::Ok};
     return policy.evaluate(mature, source.report(), kFullEvidence);
 }
+
+/// The fakes of the boot side the confirm cycle drives.
+// uses-cert: stamp GOLD CE3E-713C-DD85-0BDD
+struct BootSide {
+    fakes::CallLog log;
+    fakes::FakeHealthSource health;
+    fakes::FakeBootControl control{log};
+    fakes::FakeConfirmation conditions;
+};
+
+/// The real confirm cycle over the registry, on a board with the analog
+/// domain on since the boot, the consent given and the link up.
+// uses-cert: stamp GOLD CA00-1CD0-1699-4A3A
+struct CycleRig {
+    // uses-cert: stamp GOLD 8B6C-3514-5A05-933A
+    CycleRig()
+    {
+        board.conditions.stability.record(boot::StableWrite::Recorded);
+        board.conditions.arrange(test_time::at(core::Delay<core::ms>{0}));
+        boot::HealthReport report{};
+        report.snapshot = boot::HealthSnapshot{test_time::at(kWindowMs),
+                                               true, true, false,
+                                               boot::HistoryHealth::Ok};
+        board.health.setReport(report);
+    }
+
+    // uses-cert: stamp GOLD D344-14E4-B685-DA82
+    void stepAt(core::Delay<core::ms> now)
+    {
+        static_cast<void>(cycle.step(test_time::at(now)));
+    }
+
+    FakeSelfTest inner;
+    diag_test::FilledRegistry filled;
+    diag::SelfTestWithPeripherals source{inner, filled.registry};
+    BootSide board;
+    boot::ConfirmCycle cycle{
+        boot::ConfirmSources{board.health, source, board.control,
+                             board.conditions.conditions()},
+        boot::kConfirmAnalogWindow};
+};
 
 }  // namespace
 
@@ -223,4 +267,33 @@ TEST(SelfTestWithPeripherals, AnyOtherFailedCheckIsNotConfirmed)
         EXPECT_EQ(decisionFor(filled.registry), boot::ConfirmDecision::Wait)
             << diag::kPeripheralCheckNames[at];
     }
+}
+
+/// Only a failed Required peripheral holds the boot: not one that did not
+/// run, and not the informative U7.
+// uses-cert: stamp GOLD FC08-59B3-14CD-ED1C
+TEST(SelfTestWithPeripherals, OnlyAFailedRequiredCheckHoldsTheBoot)
+{
+    FakeSelfTest inner;
+    diag_test::FilledRegistry filled;
+    const diag::SelfTestWithPeripherals source{inner, filled.registry};
+    filled.checks.front().outcome = Outcome::NotRun;
+    filled.checks[diag_test::kU7At].outcome = Outcome::Failed;
+    EXPECT_EQ(source.report().confirmHold(), boot::ConfirmHold::None);
+    filled.checks.front().outcome = Outcome::Failed;
+    EXPECT_EQ(source.report().confirmHold(), boot::ConfirmHold::ForBoot);
+}
+
+/// End to end with the real cycle: a peripheral failed at the mature window
+/// gives no confirm and no reject, also once it passes again.
+// uses-cert: stamp GOLD 4913-FC9B-883C-42B8
+TEST(SelfTestWithPeripherals, AFailedPeripheralKeepsTheCycleWaitingForGood)
+{
+    CycleRig rig;
+    rig.filled.checks.front().outcome = Outcome::Failed;
+    rig.stepAt(kWindowMs);
+    rig.filled.checks.front().outcome = Outcome::Passed;
+    rig.stepAt(kWindowMs + boot::kConfirmPoll);
+    EXPECT_EQ(rig.board.log.countOf("control.confirm"), 0U);
+    EXPECT_EQ(rig.board.log.countOf("control.reject"), 0U);
 }
