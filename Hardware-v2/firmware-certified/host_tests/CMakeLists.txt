@@ -3612,6 +3612,20 @@ target_include_directories(u3_watch_tests PRIVATE diag_core storage_core
 target_link_libraries(u3_watch_tests PRIVATE diag_board GTest::gtest_main)
 add_test(NAME u3_watch_tests COMMAND u3_watch_tests)
 
+add_executable(u3_watch_bare_tests diag_board/u3_watch_bare_tests.cpp)
+target_include_directories(u3_watch_bare_tests PRIVATE diag_core storage_core
+  platform_core)
+target_link_libraries(u3_watch_bare_tests PRIVATE diag_board
+  GTest::gtest_main)
+add_test(NAME u3_watch_bare_tests COMMAND u3_watch_bare_tests)
+
+add_executable(late_u3_activity_tests
+  storage_core/late_u3_activity_tests.cpp)
+target_include_directories(late_u3_activity_tests PRIVATE
+  ../components/storage_core/include ../components/platform_core/include)
+target_link_libraries(late_u3_activity_tests PRIVATE core GTest::gtest_main)
+add_test(NAME late_u3_activity_tests COMMAND late_u3_activity_tests)
+
 add_executable(msc_group_tests radio_core/msc_group_tests.cpp)
 target_link_libraries(msc_group_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME msc_group_tests COMMAND msc_group_tests)

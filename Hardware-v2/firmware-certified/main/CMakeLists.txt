@@ -12,6 +12,7 @@ idf_component_register(
         "diag_wiring.cpp"
         "bt_wiring.cpp"
         "api_wiring.cpp"
+        "u3_wiring.cpp"
         "system_routes.cpp"
         "station_routes.cpp"
         "board_password_stores.cpp"
