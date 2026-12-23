@@ -4074,3 +4074,9 @@ add_executable(safe_copy_section_tests boot_core/safe_copy_section_tests.cpp)
 target_link_libraries(safe_copy_section_tests PRIVATE boot_core
   GTest::gtest_main)
 add_test(NAME safe_copy_section_tests COMMAND safe_copy_section_tests)
+
+add_executable(wifi_station_joined_tests
+  boot_shell/wifi_station_joined_tests.cpp)
+target_link_libraries(wifi_station_joined_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME wifi_station_joined_tests COMMAND wifi_station_joined_tests)

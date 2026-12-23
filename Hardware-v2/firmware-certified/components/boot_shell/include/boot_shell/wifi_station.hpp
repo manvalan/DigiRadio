@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BC15-6EC0-A5E2-AE73
+// uses-cert: stamp-file GOLD F7E5-D0C9-E4EC-FA92
 /// @file
 /// The Wi-Fi station of the board: joins the home network and retries with
 /// the backoff of ReconnectPolicy, driven by the link events.
@@ -9,6 +9,7 @@
 #include <string>
 
 #include "boot/boot_error.hpp"
+#include "boot/joined_network_record.hpp"
 #include "boot/reconnect_policy.hpp"
 #include "boot/station_radio.hpp"
 #include "boot/wifi.hpp"
@@ -23,7 +24,7 @@ namespace boot_shell {
 /// a lost link is joined again after the backoff delay of ReconnectPolicy.
 /// No event handler of the driver is involved. Every join is asked in a turn
 /// of the radio, so that it does not cut a scan short.
-// uses-cert: stamp GOLD 985D-CA42-029E-18B6
+// uses-cert: stamp GOLD 3A65-BDC2-8737-30F5
 class WifiStation final : public boot::IWifi,
                           public boot::IStationRadio,
                           public core::IPeriodic {
@@ -47,6 +48,10 @@ public:
 
     /// Address of the station, empty when it has none.
     [[nodiscard]] std::string ipAddress() const override;
+
+    /// The network of the last join the driver accepted: empty from a
+    /// connect until its join is accepted, and after a refused one.
+    [[nodiscard]] const boot::JoinedNetworkRecord& joined() const noexcept;
 
     /// Samples the link at the given instant: a link that is up restarts the
     /// backoff; a link that is down is joined again once the backoff delay
@@ -83,10 +88,12 @@ private:
     /// What connect was last given. No lock: only the boot (before the
     /// Wi-Fi task starts) and the Wi-Fi task touch it. A caller from another
     /// task must add one first.
-    // uses-cert: stamp GOLD 70AC-CD22-72A2-23D6
+    // uses-cert: stamp GOLD 8A29-31C1-92D5-664D
     struct Joins {
         /// Credentials whose join waits for the turn of the radio.
         std::optional<boot::WifiCredentials> pending;
+        /// Credentials of the last accepted join.
+        boot::JoinedNetworkRecord accepted;
     };
     Joins joins_;
 };
