@@ -25,7 +25,7 @@
       "gold": 3147
     },
     "class": {
-      "gold": 3519
+      "gold": 3520
     },
     "function": {
       "gold": 13022
@@ -39053,11 +39053,11 @@
       "language": "cpp",
       "lines": [
         2,
-        90
+        93
       ],
-      "sha256": "9b53a134fb859d4147af85957644f06b10d88c41ef49ccfcbb10aa366ab8dd47",
+      "sha256": "2947588c0f9e113b8efecbc23b1b3f9185ed5655148081a09d16ab9b76a44d65",
       "metrics": {
-        "length_lines": 88,
+        "length_lines": 91,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -39068,7 +39068,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "0F51-52F7-7A57-19FB",
+      "stamp": "BC15-6EC0-A5E2-AE73",
       "children": [
         {
           "kind": "class",
@@ -39077,23 +39077,49 @@
           "language": "cpp",
           "lines": [
             27,
-            88
+            91
           ],
-          "sha256": "cc4f9b7a1d20a85542ff5174e0ac20938836c542e413cefc0ea30adf55a289b7",
+          "sha256": "2cb41b61a2646157dd63b9ba91365c7c67421c68effe99b5b9412bf612ca0c76",
           "metrics": {
             "field_count": 7,
-            "method_count": 12,
-            "length_lines": 62,
+            "method_count": 11,
+            "length_lines": 65,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
-            "weighted_complexity": 28
+            "weighted_complexity": 27
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "0342-161B-BEB7-CFB2",
+          "stamp": "985D-CA42-029E-18B6",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "boot_shell::WifiStation::Joins",
+          "path": "components/boot_shell/include/boot_shell/wifi_station.hpp",
+          "language": "cpp",
+          "lines": [
+            86,
+            89
+          ],
+          "sha256": "0cae3e2d2c1fa359d75d9aa1ee00b78bdc2979e0079a206d484c543e0a9e5364",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 0,
+            "length_lines": 4,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "70AC-CD22-72A2-23D6",
           "children": []
         }
       ]
@@ -52231,11 +52257,11 @@
       "language": "cpp",
       "lines": [
         2,
-        186
+        187
       ],
-      "sha256": "186868f654f1606278ca1e879ed4c880087b210281a92a0aac9b10827467223e",
+      "sha256": "0719bdc33e92fb1f55b43429348ffb5a5b264857221efb2cd34b5e7b4c4d0b77",
       "metrics": {
-        "length_lines": 172,
+        "length_lines": 174,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -52246,7 +52272,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "8F40-4AA5-8E36-CC7F",
+      "stamp": "9F28-10E4-69DB-AE32",
       "children": [
         {
           "kind": "function",
@@ -52284,23 +52310,58 @@
           "children": []
         },
         {
-          "kind": "class",
-          "name": "boot_shell::WifiStation",
+          "kind": "function",
+          "name": "boot_shell::isDue",
           "path": "components/boot_shell/src/wifi_station.cpp",
           "language": "cpp",
           "lines": [
-            32,
-            184
+            30,
+            34
           ],
-          "sha256": "7adff95ae1b4150640804e0a4126fae2e31016f63f04a134eab08506ca5f0cd1",
+          "sha256": "1597e8aca816a066ea93a3743afc9bfa071637e2eb96cc052bcd6bb2803a449a",
           "metrics": {
-            "length_lines": 142
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 48,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "F0C2-3A6D-E113-59BA",
+          "stamp": "0B7D-D1E1-A9CE-2639",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "boot_shell::WifiStation",
+          "path": "components/boot_shell/src/wifi_station.cpp",
+          "language": "cpp",
+          "lines": [
+            39,
+            185
+          ],
+          "sha256": "ee401212bec3ff7b771896eb92a2cb1f0b50484d30e04c85d0411598fda51c3e",
+          "metrics": {
+            "length_lines": 137
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5DBD-83E5-9107-554D",
           "children": [
             {
               "kind": "function",
@@ -52308,10 +52369,10 @@
               "path": "components/boot_shell/src/wifi_station.cpp",
               "language": "cpp",
               "lines": [
-                32,
-                35
+                39,
+                42
               ],
-              "sha256": "f95485608aa5835f9e351013a2bc2df79392bdb5c4880545062414e557be8ff4",
+              "sha256": "dc1fec144d9fd73e2f3baa625f4dfdf3608ee73685378d0e26cb6295a74ec2a5",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 2,
@@ -52334,7 +52395,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "86E7-8F83-67A3-5768",
+              "stamp": "60E7-9280-F55E-281E",
               "children": []
             },
             {
@@ -52343,10 +52404,10 @@
               "path": "components/boot_shell/src/wifi_station.cpp",
               "language": "cpp",
               "lines": [
-                38,
-                53
+                45,
+                60
               ],
-              "sha256": "6df44c27c86a64852486c52344b758437ecb0d795a4ba8303cc4e5ebbe279d02",
+              "sha256": "236efe46fe1ac5f01f544082a404b38aaabb02cc82e0a0d6742ee56c8c2eeab1",
               "metrics": {
                 "cyclomatic_complexity": 3,
                 "parameter_count": 1,
@@ -52369,7 +52430,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "2975-1147-84E3-FDC0",
+              "stamp": "28CD-5225-3DC9-59A1",
               "children": []
             },
             {
@@ -52378,10 +52439,10 @@
               "path": "components/boot_shell/src/wifi_station.cpp",
               "language": "cpp",
               "lines": [
-                56,
-                59
+                63,
+                66
               ],
-              "sha256": "6ce53165c314b1863301c9d2ff299c42abda58ecbaef36374f7dc062ce60c552",
+              "sha256": "9e857a4866e1a5ff64537b6b332de8bc7b005f28cedf80edd356078650b90674",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 0,
@@ -52404,7 +52465,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "6144-2FF3-9CA5-2E15",
+              "stamp": "C02C-DAB6-DB25-A190",
               "children": []
             },
             {
@@ -52413,10 +52474,10 @@
               "path": "components/boot_shell/src/wifi_station.cpp",
               "language": "cpp",
               "lines": [
-                62,
-                65
+                69,
+                72
               ],
-              "sha256": "26570e78b03a04bbb71a037ddb059763be41c64a4a9417a5c5b59a93d6aa6d97",
+              "sha256": "433d9796b76d2dd2f4c4c668fab11529bcd28bb750846a827daee60c41bf0b87",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 0,
@@ -52439,7 +52500,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "EB2C-AFCA-63B0-DD0C",
+              "stamp": "3DA8-9FDF-B4F1-E1D5",
               "children": []
             },
             {
@@ -52448,10 +52509,10 @@
               "path": "components/boot_shell/src/wifi_station.cpp",
               "language": "cpp",
               "lines": [
-                68,
-                83
+                75,
+                90
               ],
-              "sha256": "3c306a67f463a3a214a7cbfe91cb7b01039af72e45e73ad602dedbe829f1fd69",
+              "sha256": "12ce377115cf711e13923f93092bce9d3c7feec22d505689fb3f3e86896093cc",
               "metrics": {
                 "cyclomatic_complexity": 4,
                 "parameter_count": 1,
@@ -52474,7 +52535,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "53F9-D5AD-EDA5-4372",
+              "stamp": "C2A5-72A0-0E50-DAAA",
               "children": []
             },
             {
@@ -52483,10 +52544,10 @@
               "path": "components/boot_shell/src/wifi_station.cpp",
               "language": "cpp",
               "lines": [
-                89,
-                110
+                96,
+                117
               ],
-              "sha256": "de9798daeb95c6215901f879a0c2dd5eb68a572a4a4b42ed45d61ea9bbab6274",
+              "sha256": "ce01008da659c620343827ad7ff31c8ad12f88b7fab5e98aef74ae964b0b27e2",
               "metrics": {
                 "cyclomatic_complexity": 7,
                 "parameter_count": 1,
@@ -52509,7 +52570,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "27E3-D785-FC5A-BBB4",
+              "stamp": "4369-A2AB-6E2E-3BDC",
               "children": []
             },
             {
@@ -52518,10 +52579,10 @@
               "path": "components/boot_shell/src/wifi_station.cpp",
               "language": "cpp",
               "lines": [
-                113,
-                125
+                120,
+                132
               ],
-              "sha256": "065b6bcb42bb64750c6523b9467322eabab33328c966a695051df253ba3aa113",
+              "sha256": "0a02c464b9e166d7c9fac3ea1e955afee2fd0adb7bcb653ac93426087da8a775",
               "metrics": {
                 "cyclomatic_complexity": 2,
                 "parameter_count": 0,
@@ -52544,7 +52605,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "DE59-373C-738B-1C61",
+              "stamp": "42DB-2334-D1FF-4383",
               "children": []
             },
             {
@@ -52553,10 +52614,10 @@
               "path": "components/boot_shell/src/wifi_station.cpp",
               "language": "cpp",
               "lines": [
-                128,
-                136
+                135,
+                143
               ],
-              "sha256": "02452c7b25cc6d5c60959c12ee6249c535422c70f9e2d74950808b0f2faa41df",
+              "sha256": "8519a39392bb41c6f88ae64c4e73e44da5d11e65eb6fafa396e8c0b1454b7b5b",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 1,
@@ -52579,7 +52640,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "5E23-FCA3-5B4E-E2E1",
+              "stamp": "FE9F-F122-88E1-8672",
               "children": []
             },
             {
@@ -52588,10 +52649,10 @@
               "path": "components/boot_shell/src/wifi_station.cpp",
               "language": "cpp",
               "lines": [
-                141,
-                150
+                148,
+                157
               ],
-              "sha256": "fbf39bffeadaa96fb2c4c77d3de00ceaa26f6b73cf77bb53734aadbad62418b7",
+              "sha256": "a5fe0069048cfe325c0eeca97a4d31903c8516b5e6dea8214aaf8968d5b3183d",
               "metrics": {
                 "cyclomatic_complexity": 3,
                 "parameter_count": 0,
@@ -52614,7 +52675,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "774C-AF73-A14E-892E",
+              "stamp": "BF6D-9596-6F0F-716A",
               "children": []
             },
             {
@@ -52623,10 +52684,10 @@
               "path": "components/boot_shell/src/wifi_station.cpp",
               "language": "cpp",
               "lines": [
-                154,
-                159
+                161,
+                166
               ],
-              "sha256": "609e879ea4097ba6262bead296cabd9e7cf6e31340df7d1faeaa32cdb4160f9d",
+              "sha256": "8ee62596ced74d7988745ddd3f5babb8b557a8b5b6e50929ba0c17f3cfd07ded",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 1,
@@ -52649,7 +52710,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "233F-F2E0-4BB0-F30A",
+              "stamp": "4002-5CEE-7A42-2EC6",
               "children": []
             },
             {
@@ -52658,10 +52719,10 @@
               "path": "components/boot_shell/src/wifi_station.cpp",
               "language": "cpp",
               "lines": [
-                169,
-                178
+                176,
+                185
               ],
-              "sha256": "19e5641fb149be290dab643225939e8fa4b4f84f2827e292ece182a7c3393561",
+              "sha256": "c0a361ac0ffcd652ffc62864314183fa3bea51d81f501a4777f62ea5fe93abf1",
               "metrics": {
                 "cyclomatic_complexity": 3,
                 "parameter_count": 1,
@@ -52684,42 +52745,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "9364-A271-8295-118D",
-              "children": []
-            },
-            {
-              "kind": "function",
-              "name": "boot_shell::WifiStation::isDue",
-              "path": "components/boot_shell/src/wifi_station.cpp",
-              "language": "cpp",
-              "lines": [
-                181,
-                184
-              ],
-              "sha256": "09c19a880efd62debb3d67f0577f7594b22178e1ae4747528a170c3a6b2fd270",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 1,
-                "length_lines": 4,
-                "max_line_width": 67,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 1,
-                "boolean_parameters": 0,
-                "activated_objects": 2,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": false,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "0B5C-8C79-4D33-92F8",
+              "stamp": "347D-197B-DD6C-8B81",
               "children": []
             }
           ]
@@ -626869,5 +626895,5 @@
       ]
     }
   ],
-  "certificate_id": "E18E-D900-0C68-89F5"
+  "certificate_id": "E3C9-AFE3-32E4-F2E7"
 }
