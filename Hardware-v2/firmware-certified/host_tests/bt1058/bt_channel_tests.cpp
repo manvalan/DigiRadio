@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7A14-60D4-1A14-CC77
+// uses-cert: stamp-file GOLD F1D9-5485-8032-7F22
 /// @file
 /// Tests of the channel of the AT commands of the BT1058.
 #include <gtest/gtest.h>
@@ -188,6 +188,18 @@ TEST(BtCommandChannel, OtherLinesDoNotEndTheCommand)
         EXPECT_FALSE(channel.answer().has_value()) << line;
     }
     EXPECT_EQ(channel.unexpected(), 0);
+}
+
+// uses-cert: stamp GOLD 17F4-496F-2F53-714D
+TEST(BtCommandChannel, ASlowCommandEndsAtItsOwnBudget)
+{
+    BtCommandChannel channel;
+    channel.submit(BtCommandOwner::Settings, at(kStartMs),
+                   core::Delay<core::ms>{bt1058_test::kSlowBudgetMs});
+    channel.tick(at(kStartMs + kBtCommandTimeoutMs));
+    EXPECT_FALSE(channel.isIdle());
+    channel.tick(at(kStartMs + bt1058_test::kSlowBudgetMs));
+    expectAnswer(channel, BtCommandOwner::Settings, BtAnswerOutcome::TimedOut);
 }
 
 }  // namespace

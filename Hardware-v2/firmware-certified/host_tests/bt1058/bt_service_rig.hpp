@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6CA5-822F-EE05-4E55
+// uses-cert: stamp-file GOLD E4D0-9E77-D26D-37AF
 /// @file
 /// Fakes of the seams of the BT1058 service, and the rig that ties them.
 #pragma once
@@ -221,7 +221,7 @@ public:
 };
 
 /// Fixture: the service over the fakes.
-// uses-cert: stamp GOLD DD84-3D1A-AAF0-6321
+// uses-cert: stamp GOLD 644F-B801-5DF4-4511
 class ServiceFixture : public ::testing::Test {
 protected:
     /// The fakes the service works with.
@@ -244,10 +244,11 @@ protected:
     };
 
     Board board_;
+    bt1058::BtJobBoard jobs_;
     FakeMemo memo_;
     bt1058::Bt1058Service service_{
         {board_.port.uart, board_.port.lines, board_.pins, board_.analog,
-         board_.cell, board_.pairRequest, {board_.link, &memo_}}};
+         board_.cell, {board_.pairRequest, jobs_}, {board_.link, &memo_}}};
     std::uint32_t nowMs_ = kStartMs;
 
     // uses-cert: stamp GOLD 633B-4B26-10D9-EAEB

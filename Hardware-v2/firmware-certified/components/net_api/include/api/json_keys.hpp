@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F6DE-EA50-513E-8EDA
+// uses-cert: stamp-file GOLD A19D-D452-C150-A9DF
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -234,6 +234,11 @@ constexpr std::string_view kTimes = "times";
 constexpr std::string_view kSeconds = "seconds";
 constexpr std::string_view kSave = "save";
 
+/// What the Bluetooth module is doing.
+constexpr std::string_view kJob = "job";
+/// Whether the pairing was removed from the module.
+constexpr std::string_view kUnpaired = "unpaired";
+
 }  // namespace api::keys
 
 namespace api::tokens {
@@ -416,13 +421,16 @@ constexpr std::string_view kAtError = "at_error";
 /// Values of "status" of the Bluetooth commands.
 constexpr std::string_view kPairingOpen = "pairing";
 constexpr std::string_view kIdle = "idle";
-constexpr std::string_view kDisconnected = "disconnected";
 constexpr std::string_view kCleared = "cleared";
 constexpr std::string_view kEnabledModule = "enabled";
 constexpr std::string_view kDisabledModule = "disabled";
-constexpr std::string_view kConnectedSpeaker = "connected";
 
 /// Reason of a speaker address that cannot be read.
 constexpr std::string_view kInvalidMac = "invalid_mac";
+
+/// Values of "job" of the Bluetooth status.
+constexpr std::string_view kJobNone = "none";
+constexpr std::string_view kJobScan = "scan";
+constexpr std::string_view kJobConnect = "connect";
 
 }  // namespace api::tokens

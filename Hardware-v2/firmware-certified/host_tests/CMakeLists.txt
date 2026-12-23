@@ -3413,6 +3413,75 @@ add_executable(bt_check_tests composition/bt_check_tests.cpp)
 target_link_libraries(bt_check_tests PRIVATE composition GTest::gtest_main)
 add_test(NAME bt_check_tests COMMAND bt_check_tests)
 
+# BT1058 speakers: search, connection, unpairing (cap. 7.B section 8).
+target_sources(bt1058 PRIVATE ../components/bt1058/src/bt_speaker_lines.cpp)
+add_executable(bt_speaker_line_tests bt1058/bt_speaker_line_tests.cpp)
+target_link_libraries(bt_speaker_line_tests PRIVATE bt1058 GTest::gtest_main)
+add_test(NAME bt_speaker_line_tests COMMAND bt_speaker_line_tests)
+target_sources(bt1058 PRIVATE ../components/bt1058/src/bt_scan_run.cpp)
+add_executable(bt_scan_run_tests bt1058/bt_scan_run_tests.cpp)
+target_include_directories(bt_scan_run_tests PRIVATE bt1058)
+target_link_libraries(bt_scan_run_tests PRIVATE bt1058 GTest::gtest_main)
+add_test(NAME bt_scan_run_tests COMMAND bt_scan_run_tests)
+target_sources(bt1058 PRIVATE ../components/bt1058/src/bt_a2dp_probe.cpp
+  ../components/bt1058/src/bt_connect_run.cpp
+  ../components/bt1058/src/bt_disconnect_run.cpp)
+add_executable(bt_connect_run_tests bt1058/bt_connect_run_tests.cpp)
+target_include_directories(bt_connect_run_tests PRIVATE bt1058)
+target_link_libraries(bt_connect_run_tests PRIVATE bt1058 GTest::gtest_main)
+add_test(NAME bt_connect_run_tests COMMAND bt_connect_run_tests)
+target_sources(bt1058 PRIVATE ../components/bt1058/src/bt_paired_list.cpp
+  ../components/bt1058/src/bt_forget_run.cpp
+  ../components/bt1058/src/bt_job_run.cpp)
+add_executable(bt_forget_run_tests bt1058/bt_forget_run_tests.cpp)
+target_include_directories(bt_forget_run_tests PRIVATE bt1058)
+target_link_libraries(bt_forget_run_tests PRIVATE bt1058 GTest::gtest_main)
+add_test(NAME bt_forget_run_tests COMMAND bt_forget_run_tests)
+target_sources(bt1058 PRIVATE ../components/bt1058/src/bt_audio_kick.cpp
+  ../components/bt1058/src/bt_speaker_job.cpp)
+add_executable(bt_speaker_job_tests bt1058/bt_speaker_job_tests.cpp)
+target_include_directories(bt_speaker_job_tests PRIVATE bt1058)
+target_link_libraries(bt_speaker_job_tests PRIVATE bt1058 GTest::gtest_main)
+add_test(NAME bt_speaker_job_tests COMMAND bt_speaker_job_tests)
+target_sources(bt1058 PRIVATE ../components/bt1058/src/bt_job_board.cpp)
+add_executable(bt_job_board_tests bt1058/bt_job_board_tests.cpp)
+target_include_directories(bt_job_board_tests PRIVATE bt1058)
+target_link_libraries(bt_job_board_tests PRIVATE bt1058 GTest::gtest_main
+  Threads::Threads)
+add_test(NAME bt_job_board_tests COMMAND bt_job_board_tests)
+
+# ---- adapters of the Bluetooth output (cap. 7.B section 8) -------------
+add_library(bt_api ../components/bt_api/src/bt_speaker_nvs_store.cpp
+  ../components/bt_api/src/bt_job_client.cpp
+  ../components/bt_api/src/bt_discovery_adapter.cpp
+  ../components/bt_api/src/bt_state_adapter.cpp
+  ../components/bt_api/src/bt_control_adapter.cpp
+  ../components/bt_api/src/bt_speaker_adapter.cpp
+  ../components/bt_api/src/bt_peer_name.cpp)
+target_include_directories(bt_api PUBLIC ../components/bt_api/include)
+target_link_libraries(bt_api PUBLIC net_api bt1058 boot_shell_logic)
+add_executable(bt_speaker_nvs_store_tests
+  bt_api/bt_speaker_nvs_store_tests.cpp)
+target_link_libraries(bt_speaker_nvs_store_tests PRIVATE bt_api
+  boot_shell_fakes GTest::gtest_main)
+add_test(NAME bt_speaker_nvs_store_tests COMMAND bt_speaker_nvs_store_tests)
+add_executable(bt_adapter_api_tests bt_api/bt_adapter_tests.cpp)
+target_include_directories(bt_adapter_api_tests PRIVATE bt1058 bt_api)
+target_link_libraries(bt_adapter_api_tests PRIVATE bt_api boot_shell_fakes
+  GTest::gtest_main Threads::Threads)
+add_test(NAME bt_adapter_api_tests COMMAND bt_adapter_api_tests)
+target_sources(bt1058 PRIVATE ../components/bt1058/src/bt_auto_reconnect.cpp)
+target_sources(bt_api PRIVATE ../components/bt_api/src/bt_task_body.cpp)
+add_executable(bt_reconnect_tests bt_api/bt_reconnect_tests.cpp)
+target_include_directories(bt_reconnect_tests PRIVATE bt1058 bt_api)
+target_link_libraries(bt_reconnect_tests PRIVATE bt_api boot_shell_fakes
+  GTest::gtest_main Threads::Threads)
+add_test(NAME bt_reconnect_tests COMMAND bt_reconnect_tests)
+target_sources(bt_api PRIVATE ../components/bt_api/src/logging_uart.cpp)
+add_executable(logging_uart_tests bt_api/logging_uart_tests.cpp)
+target_include_directories(logging_uart_tests PRIVATE bt1058)
+target_link_libraries(logging_uart_tests PRIVATE bt_api GTest::gtest_main)
+add_test(NAME logging_uart_tests COMMAND logging_uart_tests)
 # BT1058: PROFILE is read, saved and written once.
 target_sources(boot_shell_logic PRIVATE
   ../components/boot_shell/src/nvs_bt_profile_memo.cpp)

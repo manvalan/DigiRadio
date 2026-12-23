@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 494E-9230-83C5-1D5E
+// uses-cert: stamp-file GOLD FAC4-69DA-D441-4A46
 /// @file
 /// Periodic service of the BT1058.
 
@@ -96,7 +96,7 @@ void Bt1058Service::advance(core::Instant<core::ms> now)
     publish();
 }
 
-// uses-cert: stamp GOLD 6E02-2882-FA00-B307
+// uses-cert: stamp GOLD A208-50E4-1A48-806F
 void Bt1058Service::stepWith(AnalogState analog, core::Instant<core::ms> now)
 {
     // Before any byte, and before the pins move.
@@ -105,7 +105,8 @@ void Bt1058Service::stepWith(AnalogState analog, core::Instant<core::ms> now)
     session_.consumeSignal();
     // Before the tick of the session: in a phase without a module, the
     // window just asked for is dropped at once.
-    parts_.pairRequest.passTo(session_, now);
+    parts_.mail.pairRequest.passTo(session_, now);
+    parts_.mail.jobs.exchange(session_.job());
     session_.tick(now, sequencer_.phase());
     writeNextLine(now);
 }
@@ -173,7 +174,7 @@ void Bt1058Service::takeLines(core::Instant<core::ms> now)
     }
 }
 
-// uses-cert: stamp GOLD 3F8A-985D-94ED-321A
+// uses-cert: stamp GOLD 027E-5E8A-2B37-D29F
 void Bt1058Service::writeNextLine(core::Instant<core::ms> now)
 {
     const auto outgoing = session_.nextLine(now);
@@ -182,10 +183,10 @@ void Bt1058Service::writeNextLine(core::Instant<core::ms> now)
     }
     if (!isSafeToWrite(outgoing->line, parts_)) {
         // Refused here, as the module would refuse it.
-        session_.markWritten(outgoing->owner, now);
+        session_.markWritten(*outgoing, now);
         session_.onEvent(BtEvent{BtEventKind::Error, {}, {}, 0}, now);
     } else if (wroteLine(parts_.uart, outgoing->line)) {
-        session_.markWritten(outgoing->owner, now);
+        session_.markWritten(*outgoing, now);
     }
 }
 

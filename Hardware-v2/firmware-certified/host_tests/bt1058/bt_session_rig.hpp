@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3AA8-AB64-A84A-AFA9
+// uses-cert: stamp-file GOLD EDF2-89E9-943D-0474
 /// @file
 /// Fixture of the tests of the conversation with a powered BT1058.
 #pragma once
@@ -31,7 +31,7 @@ constexpr std::string_view kPairOn = "AT+PAIR=1\r\n";
 constexpr std::string_view kPairOff = "AT+PAIR=0\r\n";
 
 /// Fixture: a session ticked by hand, and every line it wrote.
-// uses-cert: stamp GOLD B6B5-A256-94E3-E376
+// uses-cert: stamp GOLD C062-A930-BE68-C64D
 class SessionFixture : public ::testing::Test {
 protected:
     bt1058::BtModuleSession session_;
@@ -52,14 +52,14 @@ protected:
     }
 
     /// Writes the pending line, if any, and returns it.
-    // uses-cert: stamp GOLD 49F4-FA02-AAF9-C142
+    // uses-cert: stamp GOLD 5116-098A-120E-76B3
     std::string write()
     {
         const auto out = session_.nextLine(at(nowMs_));
         if (!out) {
             return {};
         }
-        session_.markWritten(out->owner, at(nowMs_));
+        session_.markWritten(*out, at(nowMs_));
         written_.emplace_back(out->line);
         return written_.back();
     }

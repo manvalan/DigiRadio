@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 01AB-FE0F-36EF-48FE
+// uses-cert: stamp-file GOLD C802-0DF0-45EB-B1E8
 /// @file
 /// Values of the FSC-BT1058 AT interface: the lines the board sends and the
 /// limits of the device name. Everything here is a fact of the module or of
@@ -57,8 +57,9 @@ constexpr char kAtNameNoSuffix[] = ",0\r\n";
 constexpr char kAtNameMacSuffix[] = ",1\r\n";
 
 /// Longest line of the module that is kept, in bytes. A longer one is
-/// dropped whole and counted, so that a noisy UART never grows a buffer.
-constexpr std::size_t kBtLineMaxBytes = 128;
+/// dropped whole and counted, so that a noisy UART never grows a buffer. A
+/// +SCAN line may carry a name of 248 bytes.
+constexpr std::size_t kBtLineMaxBytes = 320;
 
 /// Lines that wait to be read; one more is dropped and counted.
 constexpr std::size_t kBtPendingLinesMax = 16;
@@ -78,8 +79,11 @@ constexpr char kKeyA2dpStatus[] = "A2DPSTAT";
 constexpr char kKeyPair[] = "PAIR";
 
 /// Highest value of +A2DPSTAT: 0 unsupported, 1 standby, 2 connecting,
-/// 3 connected, 4 streaming, 5 paused.
+/// 3 connected, 4 streaming, 5 paused in the manual, streaming on V2.1.2.
 constexpr unsigned kA2dpStatusMax = 5;
+
+/// The +A2DPSTAT a connection ends with, the audio running.
+constexpr unsigned kA2dpStatusSettled = 5;
 
 /// Characters that end a line, and the ones trimmed around it.
 constexpr char kLineEndChars[] = "\r\n";

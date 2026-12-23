@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A0AC-12DD-8FDC-3B9E
+// uses-cert: stamp-file GOLD AE41-B852-063A-E0CC
 /// @file
 /// PROFILE is read first, saved before it is written and written once: one
 /// test for each branch, on the service and on the NVS adapter.
@@ -158,11 +158,11 @@ TEST(ProfileHealth, ShowsTheValueFromBeforeTheWrite)
               R"({"status":"not_started","profile_before":"171"})");
 }
 
-// uses-cert: stamp GOLD 293D-A192-613E-8819
+// uses-cert: stamp GOLD F7C7-E627-0742-EC4F
 class ProfileMemoTest : public ::testing::Test {
 protected:
     boot_shell_test::FakeEspNvsApi nvs_;
-    boot_shell::NvsBlobStore blobs_{nvs_, boot_shell::kBtNamespace};
+    boot_shell::NvsBlobStore blobs_{nvs_, boot_shell::kBluetoothNamespace};
     boot_shell::NvsBtProfileMemo memo_{blobs_};
 };
 

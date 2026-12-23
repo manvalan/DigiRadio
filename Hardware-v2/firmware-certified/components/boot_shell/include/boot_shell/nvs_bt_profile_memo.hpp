@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6C5A-C011-AA41-4C59
+// uses-cert: stamp-file GOLD 6965-2612-05FB-BEF1
 /// @file
 /// The PROFILE to put back on the BT1058, stored in NVS.
 #pragma once
@@ -14,9 +14,8 @@ namespace boot_shell {
 
 /// NVS key of the value PROFILE had before the firmware wrote it.
 constexpr char kBtProfilePrevKey[] = "profile_prev";
-
-/// The memo over a blob store of the namespace kBtNamespace. The first value
-/// stored is never written over.
+/// The memo over a blob store of the namespace kBluetoothNamespace. The
+/// first value stored is never written over.
 // uses-cert: stamp GOLD 724D-D214-241E-BF3C
 class NvsBtProfileMemo final : public bt1058::IBtProfileMemo {
 public:
