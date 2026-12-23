@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1456-82B7-313E-F66A
+// uses-cert: stamp-file GOLD 9AA2-A567-7723-079D
 /// @file
 /// Test double of the pads of U3 driven by hand: it notes every step.
 #pragma once
@@ -14,8 +14,8 @@
 namespace storage_test {
 
 /// Records each step as one word and its value.
-// uses-cert: stamp GOLD A016-FF4A-63F0-D0D0
-class FakeU3BitBang final : public storage::IU3BitBang {
+// uses-cert: stamp GOLD AE86-4D48-CB92-5611
+class FakeU3BitBang final : public storage::IU3ReadPins {
 public:
     /// Notes the claim and answers claimResult.
     // uses-cert: stamp GOLD B593-D472-BF95-295D
@@ -47,6 +47,23 @@ public:
         events.push_back(text.str());
     }
 
+    /// Notes a byte read and answers the next of replies, 00 when none.
+    // uses-cert: stamp GOLD C300-4033-93D5-69B2
+    [[nodiscard]] std::uint8_t clockIn() override
+    {
+        events.emplace_back("in");
+        if (replies.empty()) {
+            return 0;
+        }
+        const std::uint8_t next = replies.front();
+        replies.erase(replies.begin());
+        return next;
+    }
+
+    /// Notes that the pads are let go.
+    // uses-cert: stamp GOLD C52D-E8DA-1635-9FC6
+    void park() override { events.emplace_back("park"); }
+
     /// Notes the pull and keeps it for readMiso.
     // uses-cert: stamp GOLD 8B6A-C95D-7977-1103
     void pullMiso(storage::MisoPull pull) override
@@ -72,6 +89,8 @@ public:
         events.push_back("wait " + std::to_string(time.value()));
     }
 
+    /// Bytes that U3 answers, first to last.
+    std::vector<std::uint8_t> replies;
     /// Every step so far.
     std::vector<std::string> events;
     /// Answer of claim().

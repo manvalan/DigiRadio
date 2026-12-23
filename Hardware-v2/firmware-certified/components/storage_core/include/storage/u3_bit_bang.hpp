@@ -1,6 +1,6 @@
-// uses-cert: stamp-file GOLD E4A5-821F-C885-9F05
+// uses-cert: stamp-file GOLD 8A2F-A674-66E3-A254
 /// @file
-/// Seam to the pads of U3 driven by hand, before SPI3 owns them.
+/// Seam to the pads of U3 driven by hand.
 #pragma once
 
 #include <cstdint>
@@ -67,6 +67,17 @@ protected:
     IU3BitBang() = default;
     IU3BitBang(const IU3BitBang&) = delete;
     IU3BitBang& operator=(const IU3BitBang&) = delete;
+};
+
+/// The pads of U3 when its answers are read too.
+// uses-cert: stamp GOLD DFFF-AB30-49CB-337C
+class IU3ReadPins : public IU3BitBang {
+public:
+    /// Clocks one byte in from MISO with MOSI low, mode 0.
+    [[nodiscard]] virtual std::uint8_t clockIn() = 0;
+
+    /// Lets the four pads go: none driven and none pulled.
+    virtual void park() = 0;
 };
 
 }  // namespace storage
