@@ -61,6 +61,17 @@ constexpr std::uint8_t kBqTimerControl = 0x07U;
 constexpr std::uint8_t kBqWatchdogMask = 0x30U;
 constexpr std::uint8_t kBqStatus = 0x0BU;
 constexpr std::uint8_t kBqFault = 0x0CU;
+/** REG0E: bit 7 THERM_STAT, 1 = in thermal regulation (BQ25896 ds 8.5). */
+constexpr std::uint8_t kBqThermStatus = 0x0EU;
+constexpr std::uint8_t kBqThermStatBit = 0x80U;
+/** REG02: bit 7 CONV_START (one shot, self-clearing), bit 6 CONV_RATE. */
+constexpr std::uint8_t kBqAdcControl = 0x02U;
+constexpr std::uint8_t kBqConvStartBit = 0x80U;
+constexpr std::uint8_t kBqConvRateBit = 0x40U;
+constexpr std::uint8_t kBqForceDpdmBit = 0x02U;
+/** Longest wait for a one-shot conversion, and the poll step. */
+constexpr int kBqAdcWaitMs = 1000;
+constexpr int kBqAdcPollMs = 10;
 
 i2c_master_dev_handle_t gGauge = nullptr;
 i2c_master_dev_handle_t gCharger = nullptr;
@@ -239,6 +250,45 @@ void limitCharging()
         gCharger = addDevice(board::pins::Bq25896Addr);
     }
     configureCharger();
+}
+
+int chargerThermalRegulation()
+{
+    if (gCharger == nullptr) {
+        gCharger = addDevice(board::pins::Bq25896Addr);
+    }
+    std::uint8_t reg = 0U;
+    if (gCharger == nullptr || !readBytes(gCharger, kBqThermStatus, &reg, 1U)) {
+        return -1;
+    }
+    return (reg & kBqThermStatBit) != 0U ? 1 : 0;
+}
+
+bool chargerAdcSnapshot(ChargerAdcRegs& regs)
+{
+    if (gCharger == nullptr) {
+        gCharger = addDevice(board::pins::Bq25896Addr);
+    }
+    std::uint8_t ctrl = 0U;
+    if (gCharger == nullptr || !readBytes(gCharger, kBqAdcControl, &ctrl, 1U)) {
+        return false;
+    }
+    if ((ctrl & kBqConvRateBit) == 0U) {
+        // FORCE_DPDM (bit 1) written as 0: a 1 read back would start a new
+        // D+/D- detection (Verifica 1, 23/12).
+        const auto next = static_cast<std::uint8_t>((ctrl & ~kBqForceDpdmBit) | kBqConvStartBit);
+        if (!writeRegister(gCharger, kBqAdcControl, next)) {
+            return false;
+        }
+        for (int waited = 0; waited < kBqAdcWaitMs; waited += kBqAdcPollMs) {
+            vTaskDelay(pdMS_TO_TICKS(kBqAdcPollMs));
+            if (!readBytes(gCharger, kBqAdcControl, &ctrl, 1U)
+                || (ctrl & kBqConvStartBit) == 0U) {
+                break;
+            }
+        }
+    }
+    return readBytes(gCharger, kBqStatus, regs.data(), regs.size());
 }
 
 bool start()

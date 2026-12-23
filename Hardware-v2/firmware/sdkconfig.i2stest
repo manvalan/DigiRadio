@@ -1,0 +1,16 @@
+# I2S line-test image (never confirmed, no OTA): every digital audio line.
+# On top of the memory-test image. The BT1058 lines use the ESP32's own
+# Bluetooth Classic (A2DP sink and source), so Bluedroid replaces NimBLE.
+# Build: idf.py --preview -B build-i2stest \
+#   -D SDKCONFIG=build-i2stest/sdkconfig \
+#   -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.memtest;sdkconfig.i2stest" \
+#   set-target esp32s31 build
+CONFIG_DIGIRADIO_I2S_TEST=y
+CONFIG_BT_ENABLED=y
+CONFIG_BT_NIMBLE_ENABLED=n
+CONFIG_BT_BLUEDROID_ENABLED=y
+CONFIG_BTDM_CTRL_MODE_BTDM=y
+CONFIG_BT_CLASSIC_ENABLED=y
+CONFIG_BT_A2DP_ENABLE=y
+CONFIG_BT_A2DP_USE_EXTERNAL_CODEC=n
+CONFIG_BT_ALLOCATION_FROM_SPIRAM_FIRST=y

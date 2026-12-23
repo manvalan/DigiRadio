@@ -543,6 +543,11 @@ adau1452::Adau1452Dsp& board_v2::audioDsp() noexcept
     return hardware::gAdau1452Dsp;
 }
 
+si4684::Si4684Driver& board_v2::si4684() noexcept
+{
+    return hardware::gSi4684;
+}
+
 std::string board_v2::si4684SelfTest(bool syncFlash, std::uint8_t ctunArg)
 {
     using hardware::gSi4684;
@@ -1213,13 +1218,28 @@ bool board_v2::setEspI2sDisabled(bool off)
     return ok;
 }
 
+namespace {
+/** Line-test image: run the ESP32 I2S lines even with the board option on. */
+bool gIgnoreEspI2sOption = false;
+} // namespace
+
+void board_v2::ignoreEspI2sOption(bool ignore)
+{
+    gIgnoreEspI2sOption = ignore;
+}
+
+bool board_v2::espI2sLinkOff()
+{
+    return board_v2::espI2sDisabled() && !gIgnoreEspI2sOption;
+}
+
 void board_v2::applyBoardQuirks()
 {
     // SERIAL_BYTE_5_0 (SDATA_OUT1): 0x9000 master -> 0x2400 slave on the
     // OUT1 clock pins, which are then inputs (datasheet Table 49).
     constexpr std::uint16_t kSerialByte5_0 = 0xF214;
     constexpr std::uint16_t kOut1Slave = 0x2400;
-    if (board_v2::espI2sDisabled()) {
+    if (board_v2::espI2sLinkOff()) {
         ESP_LOGW("board", "ESP32 I2S link off on this board: SDATA_OUT1 runs as a slave");
         hardware::gAdau1452.setRegisterOverride(kSerialByte5_0, kOut1Slave);
     } else {

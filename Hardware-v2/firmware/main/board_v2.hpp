@@ -16,6 +16,7 @@
 
 #include "adau1452/Adau1452Driver.hpp"
 #include "adau1452/Adau1452Dsp.hpp"
+#include "si4684/Si4684Driver.hpp"
 
 #include "driver/i2c_master.h"
 
@@ -101,6 +102,9 @@ void disableAnalog();
  */
 [[nodiscard]] adau1452::Adau1452Dsp& audioDsp() noexcept;
 
+/** The Si4684 driver, for the line-test image. */
+[[nodiscard]] si4684::Si4684Driver& si4684() noexcept;
+
 /**
  * @brief    si4684SelfTest — safe-mode bring-up of the Si4684 alone.
  *
@@ -148,6 +152,13 @@ void disableAnalog();
 
 /** @brief applyBoardQuirks — hand the per-board ADAU1452 overrides to the driver. */
 void applyBoardQuirks();
+
+/** Line-test image: for this boot, run the ESP32 I2S link (OUT1 master)
+ *  even when the "I2S ESP32 spento" option is stored. */
+void ignoreEspI2sOption(bool ignore);
+
+/** The option is stored and not ignored for this boot. */
+[[nodiscard]] bool espI2sLinkOff();
 
 /** Save a boot milestone in NVS "diag"/"bootstep" (read after a rollback). */
 void bootStep(const char* what);

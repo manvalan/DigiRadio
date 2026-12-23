@@ -22,6 +22,12 @@
 
 #include "board_pins.hpp"
 #include "board_v2.hpp"
+#include "chip_temp.hpp"
+#include "crash_record.hpp"
+#include "i2s_journal.hpp"
+#include "power_trace.hpp"
+#include "i2s_line_test.hpp"
+#include "i2s_line_test_bt.hpp"
 #include "power_monitor.hpp"
 
 #include "driver/gpio.h"
@@ -44,6 +50,7 @@
 #include "nvs_flash.h"
 
 #include <array>
+#include <atomic>
 #include <cstdarg>
 #include <cstdint>
 #include <cstdio>
@@ -64,6 +71,11 @@ char gApSsid[33] = {};
 char gStaIp[16] = "-";
 char gLastOta[96] = "-";
 bool gAnalogOn = false;
+/** The audio SPI pins are not reattached after an analog off: the I2S line
+ *  test needs a boot where the analog side was never switched on. */
+bool gAnalogEverOn = false;
+/** The I2S line test owns the analog side and the audio pins while it runs. */
+std::atomic<bool> gI2sRunning{false};
 
 void holdAnalogOff()
 {
@@ -167,7 +179,10 @@ void startWifi()
     (void)esp_read_mac(mac.data(), ESP_MAC_WIFI_SOFTAP);
 #if CONFIG_DIGIRADIO_PIN_TEST
     // Not the safe marker: recovery must never take this image for a safe one.
-#if CONFIG_DIGIRADIO_MEM_TEST
+#if CONFIG_DIGIRADIO_I2S_TEST
+    std::snprintf(gApSsid, sizeof(gApSsid), "DigiRadio-I2S-%02X%02X",
+                  mac[4], mac[5]);
+#elif CONFIG_DIGIRADIO_MEM_TEST
     std::snprintf(gApSsid, sizeof(gApSsid), "DigiRadio-MEM-%02X%02X",
                   mac[4], mac[5]);
 #else
@@ -400,6 +415,9 @@ void pinTask(void* arg)
 
 esp_err_t handlePin(httpd_req_t* req)
 {
+    if (gI2sRunning) {
+        return httpd_resp_sendstr(req, "busy: I2S line test running");
+    }
     char query[32] = {};
     char value[4] = {};
     int pin = -1;
@@ -688,6 +706,9 @@ esp_err_t handleI2cHold(httpd_req_t* req)
  */
 esp_err_t handleAnalog(httpd_req_t* req)
 {
+    if (gI2sRunning) {
+        return httpd_resp_sendstr(req, "busy: I2S line test running");
+    }
     char query[16] = {};
     char value[4] = {};
     if (httpd_req_get_url_query_str(req, query, sizeof(query)) != ESP_OK
@@ -703,6 +724,7 @@ esp_err_t handleAnalog(httpd_req_t* req)
         gpio_set_level(rst, 0);
         gpio_set_direction(rst, GPIO_MODE_OUTPUT);
         gAnalogOn = true;
+        gAnalogEverOn = true;
         ESP_LOGW(kTag, "ANALOG ON by hand: 3V3_AUDIO up, chips held in reset");
     } else {
         board_v2::disableAnalog();
@@ -1229,6 +1251,211 @@ esp_err_t handleMemU7(httpd_req_t* req)
 }
 
 esp_err_t handleMemU7Result(httpd_req_t* req) { return handleText(req, gU7Log); }
+
+#if CONFIG_DIGIRADIO_I2S_TEST
+std::string gI2sLog = "not run";
+std::atomic<bool> gI2sRan{false};
+i2s_line_test::RunOptions gI2sOptions;
+constexpr int kPhoneMinS = 30;
+constexpr int kPhoneMaxS = 600;
+/** AT+PROFILE takes a 16-bit mask (manual example 20651). */
+constexpr int kProfileMax = 65535;
+
+void i2sTask(void* /*arg*/)
+{
+    gI2sLog = "running (about 2 minutes)\n";
+    const auto verdicts = i2s_line_test::run(gI2sOptions);
+    gI2sLog = i2s_line_test::report(verdicts);
+    ESP_LOGI(kTag, "I2S lines:\n%s", gI2sLog.c_str());
+    gI2sRunning = false;
+    gLongBusy = false;
+    vTaskDelete(nullptr);
+}
+
+/**
+ * GET /api/i2s/run[?forza_esp_i2s=1][&scansione=radio,esp,dsp|1] — every
+ * line; GET /api/i2s/run?telefono=180 — only line 5 with a real phone. Every digital audio line, by itself, in one analog
+ * cycle that also ends in 3V3_AUDIO off. Once per boot, and only on a boot
+ * where the analog side was never switched on. Writes nothing to U3, U7,
+ * U14 or the firmware slots. GET /api/i2s/result returns the report.
+ */
+esp_err_t handleI2sRun(httpd_req_t* req)
+{
+    if (gI2sRan) {
+        return httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "once per boot");
+    }
+    if (gAnalogOn || gAnalogEverOn) {
+        return httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST,
+                                   "analog side already used in this boot");
+    }
+    if (gLongBusy || gBtBusy || gPinBusy) {
+        return httpd_resp_sendstr(req, "busy");
+    }
+    char query[128] = {};
+    const esp_err_t got = httpd_req_get_url_query_str(req, query, sizeof(query));
+    if (got == ESP_ERR_HTTPD_RESULT_TRUNC) {
+        // A cut query would silently start another run than the one asked.
+        return httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "query too long");
+    }
+    const bool hasQuery = got == ESP_OK;
+    auto flag = [&](const char* key) {
+        char value[4] = {};
+        return hasQuery && httpd_query_key_value(query, key, value, sizeof(value)) == ESP_OK
+               && value[0] == '1';
+    };
+    // forza_esp_i2s=1: lines 1 and 2 even with the board's "I2S ESP32
+    // spento" option (only where the OUT1 bridge is known to be fixed).
+    // scansione=radio|esp|dsp (one, or several with commas; 1 = all):
+    // the sweeps, one at a time if wanted. Without it, the base run only.
+    char sweep[24] = {};
+    const bool hasSweep = hasQuery
+                          && httpd_query_key_value(query, "scansione", sweep, sizeof(sweep)) == ESP_OK;
+    auto wants = [&](const char* name) {
+        return hasSweep && (std::strcmp(sweep, "1") == 0 || std::strstr(sweep, name) != nullptr);
+    };
+    // telefono=N: line 5 with a real phone for N seconds (30-600), alone.
+    char phone[8] = {};
+    int phoneS = 0;
+    if (hasQuery && httpd_query_key_value(query, "telefono", phone, sizeof(phone)) == ESP_OK) {
+        phoneS = std::clamp(std::atoi(phone), kPhoneMinS, kPhoneMaxS);
+    }
+    // profilo=N: AT+PROFILE value tried first for the BT1058 source role.
+    char prof[8] = {};
+    int profileN = 0;
+    if (hasQuery && httpd_query_key_value(query, "profilo", prof, sizeof(prof)) == ESP_OK) {
+        profileN = std::clamp(std::atoi(prof), 0, kProfileMax);
+    }
+    // cassa=<MAC>: only line 4, to that Bluetooth speaker.
+    // Checked here, before the once-per-boot run is spent: a bad MAC
+    // (also URL-encoded ':' as %3A) gets a 400 and nothing starts.
+    char speaker[40] = {};
+    const esp_err_t sp =
+        hasQuery ? httpd_query_key_value(query, "cassa", speaker, sizeof(speaker))
+                 : ESP_ERR_NOT_FOUND;
+    if (sp != ESP_ERR_NOT_FOUND && (sp != ESP_OK || !i2s_line_test::isSpeakerMac(speaker))) {
+        return httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST,
+                                   "cassa: 12 hex digits, ':' allowed, not %3A");
+    }
+    if (sp != ESP_OK) {
+        speaker[0] = '\0';
+    }
+    // parte=linee: lines 1-3 only; parte=bt: line 1 and the BT1058 only.
+    char partArg[8] = {};
+    auto part = i2s_line_test::RunPart::All;
+    if (hasQuery && httpd_query_key_value(query, "parte", partArg, sizeof(partArg)) == ESP_OK) {
+        if (std::strcmp(partArg, "linee") == 0) {
+            part = i2s_line_test::RunPart::Lines13;
+        } else if (std::strcmp(partArg, "bt") == 0) {
+            part = i2s_line_test::RunPart::Bt;
+        } else {
+            return httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "parte: linee or bt");
+        }
+    }
+    gI2sOptions = {flag("forza_esp_i2s"), wants("radio"), wants("esp"), wants("dsp"), phoneS,
+                   profileN, part, speaker};
+    gI2sRan = true;
+    gI2sRunning = true;
+    gLongBusy = true;
+    gAnalogEverOn = true;
+    (void)xTaskCreate(i2sTask, "i2s_lines", 16384, nullptr, 4, nullptr);
+    return httpd_resp_sendstr(req, "started, read /api/i2s/result in about 2 minutes");
+}
+
+esp_err_t handleI2sResult(httpd_req_t* req)
+{
+    // While running, the BT1058 settings found at the start come first: if
+    // the test stops half way they are what to put back by hand.
+    if (gI2sRunning.load()) {
+        return handleText(req, std::string(i2s_line_test::btSettingsFound()) + "\n" + gI2sLog);
+    }
+    // Before a run: what a reset left of the last one (journal in NVS).
+    return handleText(req, gI2sRan ? gI2sLog : gI2sLog + "\n" + i2s_journal::previousRun());
+}
+
+std::string gScanLog = "not run";
+bool gScanBt1058 = false;
+
+void scanTask(void* /*arg*/)
+{
+    gScanLog = "running (about 15 s, 35 s with the BT1058)\n";
+    gScanLog = i2s_line_test::scanNearby(gScanBt1058);
+    ESP_LOGI(kTag, "BT scan:\n%s", gScanLog.c_str());
+    gLongBusy = false;
+    vTaskDelete(nullptr);
+}
+
+/**
+ * GET /api/bt/scan[?bt1058=1] — Bluetooth devices nearby, no connection,
+ * no pairing: the ESP32's own Classic inquiry (analog side not needed);
+ * with bt1058=1 also the BT1058's AT+SCAN (analog side already on).
+ * GET /api/bt/scan/result returns the list.
+ */
+esp_err_t handleBtScan(httpd_req_t* req)
+{
+    if (gLongBusy || gBtBusy || gI2sRunning) {
+        return httpd_resp_sendstr(req, "busy");
+    }
+    char query[16] = {};
+    char value[4] = {};
+    gScanBt1058 = httpd_req_get_url_query_str(req, query, sizeof(query)) == ESP_OK
+                  && httpd_query_key_value(query, "bt1058", value, sizeof(value)) == ESP_OK
+                  && value[0] == '1';
+    if (gScanBt1058 && !gAnalogOn) {
+        return httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST,
+                                   "bt1058=1 needs the analog side on");
+    }
+    gLongBusy = true;
+    (void)xTaskCreate(scanTask, "bt_scan", 8192, nullptr, 4, nullptr);
+    return httpd_resp_sendstr(req, "started, read /api/bt/scan/result");
+}
+
+esp_err_t handleBtScanResult(httpd_req_t* req) { return handleText(req, gScanLog); }
+
+void btRestoreTask(void* /*arg*/)
+{
+    gScanLog = "restoring the BT1058 (about 30 s)\n";
+    gScanLog = i2s_line_test::restoreBt1058();
+    ESP_LOGI(kTag, "BT1058 restore:\n%s", gScanLog.c_str());
+    gLongBusy = false;
+    vTaskDelete(nullptr);
+}
+
+/**
+ * GET /api/bt/restore — after an interrupted /api/i2s/run: puts the BT1058
+ * name, MODCFG, AUXCFG and I2SCFG back to the values saved in NVS before
+ * the test changed them. Analog side on by hand first. Result in
+ * /api/bt/scan/result. (/api/i2s/run also does this first by itself.)
+ */
+esp_err_t handleBtRestore(httpd_req_t* req)
+{
+    if (gLongBusy || gBtBusy || gI2sRunning) {
+        return httpd_resp_sendstr(req, "busy");
+    }
+    if (!gAnalogOn) {
+        return httpd_resp_send_err(req, HTTPD_400_BAD_REQUEST, "needs the analog side on");
+    }
+    gLongBusy = true;
+    (void)xTaskCreate(btRestoreTask, "bt_restore", 8192, nullptr, 4, nullptr);
+    return httpd_resp_sendstr(req, "started, read /api/bt/scan/result");
+}
+
+/**
+ * GET /api/temp — ESP32-S31 die temperature and the BQ25896 thermal
+ * regulation flag (REG0E bit 7). Read only, any time, also during a test.
+ */
+esp_err_t handleTemp(httpd_req_t* req)
+{
+    const std::string line = chip_temp::snapshot("ora");
+    return httpd_resp_sendstr(req, line.c_str());
+}
+
+/** BQ25896 now: VBUS, VSYS, VBAT, status and faults (one ADC shot). */
+esp_err_t handlePower(httpd_req_t* req)
+{
+    const std::string line = power_trace::now();
+    return httpd_resp_sendstr(req, line.c_str());
+}
+#endif
 #endif
 
 esp_err_t handleSpiCheck(httpd_req_t* req)
@@ -1431,6 +1658,7 @@ bool analogUp()
         return false;
     }
     gAnalogOn = true;
+    gAnalogEverOn = true;
     vTaskDelay(pdMS_TO_TICKS(200));
     return true;
 }
@@ -1832,6 +2060,15 @@ void startServer()
         {.uri = "/api/eep/check", .method = HTTP_GET, .handler = &handleDspTest, .user_ctx = nullptr},
         {.uri = "/api/dsp/result", .method = HTTP_GET, .handler = &handleDspResult, .user_ctx = nullptr},
 #endif
+#if CONFIG_DIGIRADIO_I2S_TEST
+        {.uri = "/api/i2s/run", .method = HTTP_GET, .handler = &handleI2sRun, .user_ctx = nullptr},
+        {.uri = "/api/i2s/result", .method = HTTP_GET, .handler = &handleI2sResult, .user_ctx = nullptr},
+        {.uri = "/api/bt/scan", .method = HTTP_GET, .handler = &handleBtScan, .user_ctx = nullptr},
+        {.uri = "/api/bt/scan/result", .method = HTTP_GET, .handler = &handleBtScanResult, .user_ctx = nullptr},
+        {.uri = "/api/bt/restore", .method = HTTP_GET, .handler = &handleBtRestore, .user_ctx = nullptr},
+        {.uri = "/api/temp", .method = HTTP_GET, .handler = &handleTemp, .user_ctx = nullptr},
+        {.uri = "/api/power", .method = HTTP_GET, .handler = &handlePower, .user_ctx = nullptr},
+#endif
     };
     for (const auto& u : pinExtra) {
         (void)httpd_register_uri_handler(server, &u);
@@ -1889,6 +2126,10 @@ void run()
     gPrevVprintf = esp_log_set_vprintf(&logHook);
     holdAnalogOff();
     initNvs();
+#if CONFIG_DIGIRADIO_I2S_TEST
+    // Before anything can arm it again: what a reset left in RTC memory.
+    crash_record::takeOverAtBoot();
+#endif
     if (board::pins::I2cSda != 51) {
         // Pad 61 left as a plain input, no pull: it must not load the bus.
         gpio_reset_pin(GPIO_NUM_51);
