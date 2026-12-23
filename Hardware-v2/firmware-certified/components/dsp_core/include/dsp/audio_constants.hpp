@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4B1E-EBCE-759B-DC25
+// uses-cert: stamp-file GOLD 755E-5347-89A2-5F8A
 /// @file
 /// Levels, waits and cell pairs of the audio controls. Values only: no
 /// function lives here.
@@ -61,9 +61,8 @@ constexpr StereoCells kMasterVolCells{kCellMasterVolLeft, kCellMasterVolRight};
 constexpr StereoCells kSourceMuteCells{
     kCellSourceMuteLeft, kCellSourceMuteRight};
 
-/// Loudness level written when the loudness is off: the word the program
-/// ships. Lower words lift the bass up to 36 dB below 10 Hz, and on board 3
-/// the master word kept both outputs at full scale (Michele, 23/12: off).
+/// The word written when the loudness is off is the one the program ships.
+/// The owner decided on 23/12 that the loudness starts off.
 constexpr std::int32_t kLoudnessFlat = kShippedLoudnessSteer.value();
 static_assert(static_cast<std::uint16_t>(kCellLoudnessSteer) ==
                   kCellLoudnessLevel,
