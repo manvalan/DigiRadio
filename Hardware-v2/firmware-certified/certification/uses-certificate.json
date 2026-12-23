@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 3122
+      "gold": 3128
     },
     "class": {
-      "gold": 3495
+      "gold": 3500
     },
     "function": {
-      "gold": 12937
+      "gold": 12943
     }
   },
   "failures": {},
@@ -69637,6 +69637,58 @@
     },
     {
       "kind": "module",
+      "name": "components/composition/include/composition/no_stored_profile.hpp",
+      "path": "components/composition/include/composition/no_stored_profile.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        23
+      ],
+      "sha256": "e8461d2fff786024ae5031db6eaa3e17ea5d7fbc10fd450b1890b5b43b951d9a",
+      "metrics": {
+        "length_lines": 21,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "7860-9A5C-F66D-5737",
+      "children": [
+        {
+          "kind": "class",
+          "name": "composition::NoStoredProfile",
+          "path": "components/composition/include/composition/no_stored_profile.hpp",
+          "language": "cpp",
+          "lines": [
+            17,
+            21
+          ],
+          "sha256": "271be73825c287eb879f53391061aa766ca964514cdc50f72c03466de3b24e38",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 1,
+            "length_lines": 5,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E5F8-D08D-01AA-21E5",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/composition/include/composition/not_composed_endpoint.hpp",
       "path": "components/composition/include/composition/not_composed_endpoint.hpp",
       "language": "cpp",
@@ -71779,6 +71831,88 @@
               "level": "gold",
               "certified": true,
               "stamp": "E645-E438-0CA5-D89E",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/composition/src/no_stored_profile.cpp",
+      "path": "components/composition/src/no_stored_profile.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        15
+      ],
+      "sha256": "271ab0a4a3eeda07598df16dfa644c19d5a34cb29b848629579c6252bc0e9082",
+      "metrics": {
+        "length_lines": 13,
+        "max_line_width": 64,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "6A81-DC81-F54C-40E7",
+      "children": [
+        {
+          "kind": "class",
+          "name": "composition::NoStoredProfile",
+          "path": "components/composition/src/no_stored_profile.cpp",
+          "language": "cpp",
+          "lines": [
+            10,
+            13
+          ],
+          "sha256": "15bb47d5891afebc421a0018a35d2b4fcc65165bf0e46f2c57fddec8557d56d2",
+          "metrics": {
+            "length_lines": 4
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6A6D-AC7C-D6BF-64DA",
+          "children": [
+            {
+              "kind": "function",
+              "name": "composition::NoStoredProfile::reapply",
+              "path": "components/composition/src/no_stored_profile.cpp",
+              "language": "cpp",
+              "lines": [
+                10,
+                13
+              ],
+              "sha256": "f042e76ad3a0ba672994fa1c88627a25f10bc87e1e477b14113563a9fea55261",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 64,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D073-3AF1-5958-F0AE",
               "children": []
             }
           ]
@@ -264180,6 +264314,58 @@
     },
     {
       "kind": "module",
+      "name": "components/services_compose/include/compose/monotonic_millis_clock.hpp",
+      "path": "components/services_compose/include/compose/monotonic_millis_clock.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        26
+      ],
+      "sha256": "e64eb403ee02ec07f1f905917d22316ee04fabe3dca3da030bacd70bf4884b89",
+      "metrics": {
+        "length_lines": 24,
+        "max_line_width": 79,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "89DC-1D9D-C4E2-E8F6",
+      "children": [
+        {
+          "kind": "class",
+          "name": "compose::MonotonicMillisClock",
+          "path": "components/services_compose/include/compose/monotonic_millis_clock.hpp",
+          "language": "cpp",
+          "lines": [
+            14,
+            24
+          ],
+          "sha256": "27a42b9c161b66ffc415d468064cc7211ed490f685cef7e8f0e9148b8b705d68",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 2,
+            "length_lines": 11,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 2
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BCF5-2CC7-DEF2-EB5E",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/services_compose/include/compose/playback_health.hpp",
       "path": "components/services_compose/include/compose/playback_health.hpp",
       "language": "cpp",
@@ -265074,6 +265260,123 @@
               "level": "gold",
               "certified": true,
               "stamp": "492E-5A40-35E5-E19E",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/services_compose/src/monotonic_millis_clock.cpp",
+      "path": "components/services_compose/src/monotonic_millis_clock.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        22
+      ],
+      "sha256": "2abc25f3ad1f947fc66e6d6777ef06452217ebe90c5070dda76e5c521ad9548a",
+      "metrics": {
+        "length_lines": 19,
+        "max_line_width": 57,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "E2FC-6163-E9B3-89E5",
+      "children": [
+        {
+          "kind": "class",
+          "name": "compose::MonotonicMillisClock",
+          "path": "components/services_compose/src/monotonic_millis_clock.cpp",
+          "language": "cpp",
+          "lines": [
+            10,
+            20
+          ],
+          "sha256": "9dfd1cdf093853fd228d2f76e582d485041332d84c6a52dd0dbad406d27f82f4",
+          "metrics": {
+            "length_lines": 10
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B39F-859A-A3BD-D2E3",
+          "children": [
+            {
+              "kind": "function",
+              "name": "compose::MonotonicMillisClock::MonotonicMillisClock",
+              "path": "components/services_compose/src/monotonic_millis_clock.cpp",
+              "language": "cpp",
+              "lines": [
+                10,
+                14
+              ],
+              "sha256": "50beb65af5d377e41180709aa5c0143dd5644fa3736da0f3d315b893c7a89c91",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 48,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D770-87CF-BCEF-DED9",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "compose::MonotonicMillisClock::now",
+              "path": "components/services_compose/src/monotonic_millis_clock.cpp",
+              "language": "cpp",
+              "lines": [
+                17,
+                20
+              ],
+              "sha256": "bb77fbfe1b2196f1a476adf0ea3a9e832bb251b2db5314a3dd204d94a06c68ec",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 57,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "E9BB-3528-7EF6-6C70",
               "children": []
             }
           ]
@@ -386613,6 +386916,67 @@
           "level": "gold",
           "certified": true,
           "stamp": "379F-7DCA-6B09-4D80",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/composition/no_stored_profile_tests.cpp",
+      "path": "host_tests/composition/no_stored_profile_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        20
+      ],
+      "sha256": "015a9b1a20df4fb1b42601e3ea1eebe95a34d7b637b2c8d0fe97fe29d1fad9ac",
+      "metrics": {
+        "length_lines": 18,
+        "max_line_width": 60,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "C064-3D8D-4209-7DBE",
+      "children": [
+        {
+          "kind": "function",
+          "name": "TEST",
+          "path": "host_tests/composition/no_stored_profile_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            12,
+            18
+          ],
+          "sha256": "909cf6b7f8a9b069ebc186f2e69d53535336fc052de8f4c9660904dc9677ec8c",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 60,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "446A-8B1B-0DCE-5B5C",
           "children": []
         }
       ]
@@ -579988,6 +580352,129 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/services_compose/monotonic_millis_clock_tests.cpp",
+      "path": "host_tests/services_compose/monotonic_millis_clock_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        36
+      ],
+      "sha256": "8b191afa0d1468e78cf229cbfc7528506d8145bca885c783a9d40dbaf2a579d3",
+      "metrics": {
+        "length_lines": 32,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "B5ED-F133-B09E-3D32",
+      "children": [
+        {
+          "kind": "class",
+          "name": "SetClock",
+          "path": "host_tests/services_compose/monotonic_millis_clock_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            13,
+            22
+          ],
+          "sha256": "b305d5deeee53e9660d9cdae33673915b03018b2787bb33a6212674f4eaa0123",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 1,
+            "length_lines": 9,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0C30-6F4F-B2FF-FF06",
+          "children": [
+            {
+              "kind": "function",
+              "name": "SetClock::now",
+              "path": "host_tests/services_compose/monotonic_millis_clock_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                18,
+                21
+              ],
+              "sha256": "b340960a0add4855714ec7a0da445ee592704dc7cbda66654bcc63c59e49279a",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 62,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "F5CF-B9FC-5F51-6B79",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "TEST",
+          "path": "host_tests/services_compose/monotonic_millis_clock_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            26,
+            34
+          ],
+          "sha256": "b3d92a07f0e20942d39c071724fb0558aae2a2d29bdeb4ffbc4186943ce9f7bc",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C436-2443-8B73-9B8E",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/services_compose/recording_store.hpp",
       "path": "host_tests/services_compose/recording_store.hpp",
       "language": "cpp",
@@ -622652,5 +623139,5 @@
       ]
     }
   ],
-  "certificate_id": "2283-9367-C3A7-2F44"
+  "certificate_id": "3A24-1177-BF52-9AAB"
 }

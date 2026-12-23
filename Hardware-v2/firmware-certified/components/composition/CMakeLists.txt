@@ -4,6 +4,7 @@ idf_component_register(SRCS "src/app_identity_cache.cpp" "src/bt_check.cpp" "src
     "src/late_i2c_bus.cpp" "src/late_tuner_control.cpp"
     "src/late_radio_scan.cpp"
     "src/radio_ports.cpp"
+    "src/no_stored_profile.cpp"
     "src/not_composed_endpoint.cpp" "src/peripheral_diagnostics.cpp"
     "src/platform_steps.cpp" "src/power_side.cpp" "src/step_check.cpp"
     INCLUDE_DIRS "include"
