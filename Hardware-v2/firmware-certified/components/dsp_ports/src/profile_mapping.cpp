@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F92A-08EE-0B67-302E
+// uses-cert: stamp-file GOLD AFF7-6B10-6222-674C
 /// @file
 /// Translation between the audio profile of the HTTP layer and the DSP
 /// values.
@@ -75,6 +75,22 @@ dsp::SourceIndex inputOf(api::AudioSource source)
         break;
     }
     return dsp::SourceIndex::Radio;
+}
+
+// uses-cert: stamp GOLD BAB7-D378-CAED-1779
+std::expected<dsp::AudioSettings, api::PortFailure> runningAudio(
+    const dsp::DspSnapshot& status)
+{
+    if (status.state == dsp::DspState::AnalogOff) {
+        return std::unexpected(api::PortFailure::AnalogOff);
+    }
+    if (status.state != dsp::DspState::Running) {
+        return std::unexpected(api::PortFailure::NotBooted);
+    }
+    if (!status.audio) {
+        return std::unexpected(api::PortFailure::Unavailable);
+    }
+    return *status.audio;
 }
 
 // uses-cert: stamp GOLD A2C9-787E-46C7-2FE9

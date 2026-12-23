@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EAEE-9D3B-9A34-EBC4
+// uses-cert: stamp-file GOLD 5D5B-2B69-CC6E-9742
 /// @file
 /// Translation between the audio profile of the HTTP layer and the DSP
 /// values. Pure functions: no mailbox, no snapshot, no bus.
@@ -9,6 +9,7 @@
 #include "api/audio_views.hpp"
 #include "api/port_failure.hpp"
 #include "dsp/audio_settings.hpp"
+#include "dsp/audio_snapshot.hpp"
 #include "dsp/dsp_error.hpp"
 #include "dsp_ports/sound_section.hpp"
 
@@ -26,6 +27,12 @@ profileOf(const dsp::AudioSettings& settings, const SoundView& sound);
 
 /// Selector input of a source of the app.
 [[nodiscard]] dsp::SourceIndex inputOf(api::AudioSource source);
+
+/// The audio last published, or why the app cannot have it: AnalogOff
+/// without the supply, NotBooted while the chip does not run, Unavailable
+/// when its audio is unknown.
+[[nodiscard]] std::expected<dsp::AudioSettings, api::PortFailure>
+runningAudio(const dsp::DspSnapshot& status);
 
 /// What the HTTP layer is told about a failed command.
 [[nodiscard]] api::PortFailure portFailureOf(dsp::DspError cause);

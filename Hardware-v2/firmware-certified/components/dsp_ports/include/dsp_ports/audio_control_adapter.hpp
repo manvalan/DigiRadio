@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 249D-42F6-412B-AA35
+// uses-cert: stamp-file GOLD EA22-67ED-0AF3-C863
 /// @file
 /// Audio control of the HTTP layer over the DSP task.
 #pragma once
@@ -19,7 +19,7 @@ namespace dsp_ports {
 /// which a profile cannot change yet. It never touches the bus. A change of
 /// source is written with no mute around it and is not told to
 /// svc::SourceSelector.
-// uses-cert: stamp GOLD 8744-466D-4911-2EDA
+// uses-cert: stamp GOLD 5F10-D6D9-3D05-6810
 class AudioControlAdapter final : public api::IAudioControl {
 public:
     /// All three must outlive the adapter.
@@ -43,8 +43,6 @@ public:
         const api::AudioProfileView& profile) override;
 
 private:
-    [[nodiscard]] std::expected<dsp::AudioSettings, api::PortFailure>
-    current() const;
     std::expected<void, api::PortFailure> select(
         dsp::SourceIndex from, dsp::SourceIndex to);
     std::expected<void, api::PortFailure> send(dsp::AudioCommand command);
