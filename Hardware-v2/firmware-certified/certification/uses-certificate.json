@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 3145
+      "gold": 3147
     },
     "class": {
-      "gold": 3517
+      "gold": 3519
     },
     "function": {
-      "gold": 13021
+      "gold": 13022
     }
   },
   "failures": {},
@@ -29922,7 +29922,7 @@
       "language": "cpp",
       "lines": [
         2,
-        62
+        63
       ],
       "sha256": "9ee30dd1dd02dee1d022c82bf7e831b182c42c3c39ded0338b5d73a9477661f1",
       "metrics": {
@@ -29945,8 +29945,8 @@
           "path": "components/boot_core/src/safe_copy_section.cpp",
           "language": "cpp",
           "lines": [
-            31,
-            35
+            32,
+            36
           ],
           "sha256": "17f91ac9c4b9e531e5b593925790dbc6a23b420d6a8a83d26483e023fd96c4e1",
           "metrics": {
@@ -29980,8 +29980,8 @@
           "path": "components/boot_core/src/safe_copy_section.cpp",
           "language": "cpp",
           "lines": [
-            40,
-            60
+            41,
+            61
           ],
           "sha256": "d8f919e93f10faa1c948e937f8d221ef02bb65599b3ba7847b79d59a996217af",
           "metrics": {
@@ -29999,8 +29999,8 @@
               "path": "components/boot_core/src/safe_copy_section.cpp",
               "language": "cpp",
               "lines": [
-                40,
-                43
+                41,
+                44
               ],
               "sha256": "ad8ebd858d367180cefc621b8d0f502c96f34176deb8faa85d5218c99534545b",
               "metrics": {
@@ -30034,8 +30034,8 @@
               "path": "components/boot_core/src/safe_copy_section.cpp",
               "language": "cpp",
               "lines": [
-                46,
-                49
+                47,
+                50
               ],
               "sha256": "5e0b511df5d7e3a63dcfcdf3a6eee8e645ce030c3f2b907e3f433ee4c665190c",
               "metrics": {
@@ -30069,8 +30069,8 @@
               "path": "components/boot_core/src/safe_copy_section.cpp",
               "language": "cpp",
               "lines": [
-                52,
-                60
+                53,
+                61
               ],
               "sha256": "7d63c8099a02a986ea74f2a319482bcf97a9b2e3cae61c6afaf34215f8a113d3",
               "metrics": {
@@ -36705,6 +36705,58 @@
           "level": "gold",
           "certified": true,
           "stamp": "4E08-90FE-16F9-7E34",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/boot_shell/include/boot_shell/idf_nvs_text_writer.hpp",
+      "path": "components/boot_shell/include/boot_shell/idf_nvs_text_writer.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        18
+      ],
+      "sha256": "240d2706c24b321b1b3e8bf819ecbd79a5fb17ccd35c20588ca15913848a6a10",
+      "metrics": {
+        "length_lines": 18,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "6D92-B766-00A3-C75D",
+      "children": [
+        {
+          "kind": "class",
+          "name": "boot_shell::IdfNvsTextWriter",
+          "path": "components/boot_shell/include/boot_shell/idf_nvs_text_writer.hpp",
+          "language": "cpp",
+          "lines": [
+            10,
+            16
+          ],
+          "sha256": "6e7d4bb096d28539abbd1dc56229689b93890aa5802cb6209e7eb2ab002c460d",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 1,
+            "length_lines": 7,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E09B-8E0B-2979-0D03",
           "children": []
         }
       ]
@@ -44411,6 +44463,88 @@
               "level": "gold",
               "certified": true,
               "stamp": "6DF0-8B50-41C9-F718",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/boot_shell/src/idf_nvs_text_writer.cpp",
+      "path": "components/boot_shell/src/idf_nvs_text_writer.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        17
+      ],
+      "sha256": "31795e2f0969f3687db4cb5794c5c7fc892483ef392ef0ad06f3438cf4454b4d",
+      "metrics": {
+        "length_lines": 17,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "CD12-E353-8C19-3EE7",
+      "children": [
+        {
+          "kind": "class",
+          "name": "boot_shell::IdfNvsTextWriter",
+          "path": "components/boot_shell/src/idf_nvs_text_writer.cpp",
+          "language": "cpp",
+          "lines": [
+            11,
+            15
+          ],
+          "sha256": "ff048afca9744c6ce08813a89a70cae2b138ae05c4f2a70ef8c56c72dc981871",
+          "metrics": {
+            "length_lines": 5
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "86B5-3F0E-7318-8F9F",
+          "children": [
+            {
+              "kind": "function",
+              "name": "boot_shell::IdfNvsTextWriter::setString",
+              "path": "components/boot_shell/src/idf_nvs_text_writer.cpp",
+              "language": "cpp",
+              "lines": [
+                11,
+                15
+              ],
+              "sha256": "997fa46c3e0d7803351cd39930edbb5455c6edb41e0cf3371146246d0f1f757b",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 3,
+                "length_lines": 5,
+                "max_line_width": 78,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "E5B7-AC57-B27E-C224",
               "children": []
             }
           ]
@@ -626735,5 +626869,5 @@
       ]
     }
   ],
-  "certificate_id": "CD56-56FE-3F7C-8614"
+  "certificate_id": "E18E-D900-0C68-89F5"
 }
