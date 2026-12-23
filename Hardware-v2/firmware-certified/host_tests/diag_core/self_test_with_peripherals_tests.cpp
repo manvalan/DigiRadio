@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B353-3490-FCA2-82E8
+// uses-cert: stamp-file GOLD 434E-D167-E146-3A11
 /// @file
 /// Host tests of the peripherals added to the boot self-test, judged by the
 /// real confirm policy.
@@ -40,6 +40,15 @@ enum class Trouble { Failed, NotRun, Stale };
 
 constexpr auto kTroubles =
     std::to_array({Trouble::Failed, Trouble::NotRun, Trouble::Stale});
+
+/// The checks of the boot self-test, without the peripherals.
+constexpr auto kBootChecks = std::to_array(
+    {boot::CheckId::Nvs, boot::CheckId::Wifi, boot::CheckId::HttpLoopback,
+     boot::CheckId::TaskHeartbeat, boot::CheckId::GuardWrite,
+     boot::CheckId::SafeSlotPresent});
+
+/// Whether the board is joined to the home network.
+enum class Link { Down, Up };
 
 /// The chapter 1 self-test: its six checks pass, the peripherals are unset.
 // uses-cert: stamp GOLD D0E3-14F9-0D83-7631
@@ -96,18 +105,29 @@ struct BootSide {
 
 /// The real confirm cycle over the registry, on a board with the analog
 /// domain on since the boot, the consent given and the link up.
-// uses-cert: stamp GOLD 982F-30FC-C8A6-BFFE
+// uses-cert: stamp GOLD FC60-63EB-FD3F-141B
 struct CycleRig {
-    // uses-cert: stamp GOLD 8B6C-3514-5A05-933A
+    // uses-cert: stamp GOLD F7F1-08ED-D032-05E4
     CycleRig()
     {
         board.conditions.stability.record(boot::StableWrite::Recorded);
         board.conditions.arrange(test_time::at(core::Delay<core::ms>{0}));
+        setWifi(Link::Up);
+    }
+
+    /// Tells the Wi-Fi to the health source and to the Wi-Fi check.
+    // uses-cert: stamp GOLD 423A-E936-8721-FE33
+    void setWifi(Link link)
+    {
+        const bool joined = link == Link::Up;
         boot::HealthReport report{};
         report.snapshot = boot::HealthSnapshot{test_time::at(kWindowMs),
-                                               true, true, false,
+                                               joined, true, false,
                                                boot::HistoryHealth::Ok};
         board.health.setReport(report);
+        inner.stored.record(boot::CheckId::Wifi,
+                            joined ? boot::CheckResult::Passed
+                                   : boot::CheckResult::NotRun);
     }
 
     // uses-cert: stamp GOLD D344-14E4-B685-DA82
@@ -407,4 +427,60 @@ TEST(SelfTestWithPeripherals, AFailedU7DoesNotDropTheCount)
     rig.stepAt(kHalfMs);
     rig.stepAt(kWindowMs);
     EXPECT_EQ(rig.confirms(), 1U);
+}
+
+/// A Wi-Fi outage in the middle of the hour drops nothing: the first hour
+/// still confirms.
+// uses-cert: stamp GOLD 4F30-5D09-B3A4-96A3
+TEST(SelfTestWithPeripherals, AWifiOutageInTheHourKeepsTheCount)
+{
+    CycleRig rig;
+    rig.stepAt(kStartMs);
+    rig.setWifi(Link::Down);
+    const auto back = kHalfMs + diag_test::kWifiOutage;
+    for (auto now = kHalfMs; now < back; now = now + boot::kConfirmPoll) {
+        rig.stepAt(now);
+    }
+    EXPECT_EQ(core::convertTo<core::ms>(rig.shownAt(back)), back);
+    rig.setWifi(Link::Up);
+    rig.stepAt(back);
+    rig.stepAt(kWindowMs - boot::kConfirmPoll);
+    EXPECT_EQ(rig.confirms(), 0U);
+    rig.stepAt(kWindowMs);
+    EXPECT_EQ(rig.confirms(), 1U);
+}
+
+/// With the Wi-Fi down when the hour ends nothing is confirmed until it is
+/// back, and no new hour is asked.
+// uses-cert: stamp GOLD E172-E59D-46C4-EC09
+TEST(SelfTestWithPeripherals, WithoutWifiAtTheEndOfTheHourItWaitsForIt)
+{
+    CycleRig rig;
+    rig.stepAt(kStartMs);
+    rig.setWifi(Link::Down);
+    rig.stepAt(kWindowMs - diag_test::kWifiOutage);
+    rig.stepAt(kWindowMs);
+    EXPECT_EQ(rig.confirms(), 0U);
+    EXPECT_EQ(rig.rejects(), 0U);
+    rig.setWifi(Link::Up);
+    rig.stepAt(kWindowMs + boot::kConfirmPoll);
+    EXPECT_EQ(rig.confirms(), 1U);
+}
+
+/// A boot check that has not run when the hour ends holds the confirm until
+/// it passes, without a new hour.
+// uses-cert: stamp GOLD EF79-EDF8-2284-EFBA
+TEST(SelfTestWithPeripherals, ABootCheckNotRunHoldsTheConfirmNotTheHour)
+{
+    for (const auto check : kBootChecks) {
+        CycleRig rig;
+        rig.stepAt(kStartMs);
+        rig.inner.stored.record(check, boot::CheckResult::NotRun);
+        rig.stepAt(kWindowMs);
+        EXPECT_EQ(rig.confirms(), 0U);
+        EXPECT_EQ(rig.rejects(), 0U);
+        rig.inner.stored.record(check, boot::CheckResult::Passed);
+        rig.stepAt(kWindowMs + boot::kConfirmPoll);
+        EXPECT_EQ(rig.confirms(), 1U);
+    }
 }
