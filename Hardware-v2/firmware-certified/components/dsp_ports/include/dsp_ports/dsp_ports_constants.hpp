@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7C42-F841-98A9-25BA
+// uses-cert: stamp-file GOLD AE1E-8DA6-33BC-B9EA
 /// @file
 /// Waits and fixed audio settings of the DSP adapters. Values only: no
 /// function lives here.
@@ -69,6 +69,9 @@ constexpr double kShownSilenceDb = api::kGainDbRange.min;
 /// the same sound, and the error of the subtraction that compares them.
 constexpr double kSameSoundTolerance = 0.01;
 constexpr double kSubtractionSlack = 1e-9;
+
+/// Oldest sweep of the meters the app is shown: three sweep periods.
+constexpr std::chrono::milliseconds kMeterMaxAge{3000};
 
 /// Name of the health member of the SigmaStudio+ bridge.
 constexpr std::string_view kBridgeSectionName = "sigma_bridge";
