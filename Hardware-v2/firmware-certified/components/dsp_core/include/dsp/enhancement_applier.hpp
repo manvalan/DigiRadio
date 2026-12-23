@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FC36-306D-982A-EE03
+// uses-cert: stamp-file GOLD 5DE3-C1DF-52C5-4F02
 /// @file
 /// Keeps the wanted level of the stereo and bass effects and writes it on
 /// the running program.
@@ -39,7 +39,7 @@ struct EnhancementWish {
 /// Owner of the wanted levels. It belongs to the task that owns the bus. An
 /// effect whose cells may not hold the wanted level is stale, and written
 /// again by reapply(). An effect never chosen is never written.
-// uses-cert: stamp GOLD 81C8-97F9-3458-37E5
+// uses-cert: stamp GOLD 01FF-C556-CCE0-2DF2
 class EnhancementApplier {
 public:
     /// All three must outlive this object.
@@ -48,8 +48,9 @@ public:
                        AudioControls& controls) noexcept
         : writer_(bus, delay), silent_(writer_, delay, controls) {}
 
-    /// Writes the level and adopts it. A level already wanted and written
-    /// touches nothing, so the source is not muted for it.
+    /// Adopts the level and writes it. A level already wanted and written
+    /// touches nothing, so the source is not muted for it. A failed write
+    /// is returned and the effect stays stale.
     std::expected<void, DspError> change(
         EnhanceTarget target, EnhanceLevel level);
 

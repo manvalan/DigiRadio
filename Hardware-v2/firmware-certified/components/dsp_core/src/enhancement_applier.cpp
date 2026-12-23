@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9EB8-83F1-D5B3-8679
+// uses-cert: stamp-file GOLD 0897-ABB0-342B-C22B
 /// @file
 /// Keeps the wanted level of the stereo and bass effects and writes it on
 /// the running program.
@@ -10,7 +10,7 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD 2AEA-A9AE-CCCD-7E72
+// uses-cert: stamp GOLD A771-1374-D52E-3592
 std::expected<void, DspError> EnhancementApplier::change(
     EnhanceTarget target, EnhanceLevel level)
 {
@@ -18,19 +18,20 @@ std::expected<void, DspError> EnhancementApplier::change(
     if (wish.written && wish.wanted == level) {
         return {};
     }
-    return write(target, level).transform([&wish, level] {
-        wish = {level, true};
-    });
+    // Adopted before the write: a failure may leave the cells half
+    // written, so the effect stays stale.
+    wish = {level, false};
+    return write(target, level).transform([&wish] { wish.written = true; });
 }
 
-// uses-cert: stamp GOLD 88F8-09DF-38F1-6FD2
+// uses-cert: stamp GOLD F9E6-E5F1-1BDB-83BB
 void EnhancementApplier::seed(
     EnhanceTarget target, EnhanceLevel level) noexcept
 {
     wishFor(target) = {level, false};
 }
 
-// uses-cert: stamp GOLD 511C-2385-659A-5A29
+// uses-cert: stamp GOLD CE0A-4E20-EA2D-2C31
 void EnhancementApplier::invalidate() noexcept
 {
     for (EnhancementWish& wish : wishes_) {
@@ -38,7 +39,7 @@ void EnhancementApplier::invalidate() noexcept
     }
 }
 
-// uses-cert: stamp GOLD 4148-7C0E-ED41-4DCE
+// uses-cert: stamp GOLD D08C-E0B6-DAC7-6C9F
 std::expected<void, DspError> EnhancementApplier::reapply()
 {
     for (const EnhanceTarget target : kEnhanceTargets) {
@@ -56,7 +57,7 @@ std::expected<void, DspError> EnhancementApplier::reapply()
 }
 
 /// Writes the cells of one effect.
-// uses-cert: stamp GOLD 5CC8-FD60-99AB-832C
+// uses-cert: stamp GOLD CBEA-F281-89BF-0F52
 std::expected<void, DspError> EnhancementApplier::write(
     EnhanceTarget target, EnhanceLevel level)
 {
@@ -70,7 +71,7 @@ std::expected<void, DspError> EnhancementApplier::write(
 }
 
 /// The wish kept for an effect.
-// uses-cert: stamp GOLD 10CB-0734-76BA-5808
+// uses-cert: stamp GOLD 5F15-852B-C275-D4AD
 EnhancementWish& EnhancementApplier::wishFor(EnhanceTarget target) noexcept
 {
     return wishes_[static_cast<std::size_t>(target)];

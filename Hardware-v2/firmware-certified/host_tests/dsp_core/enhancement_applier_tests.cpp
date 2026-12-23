@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5134-CAC9-7044-AF18
+// uses-cert: stamp-file GOLD 6555-2EAE-89EB-60F5
 /// @file
 /// Host tests of the wanted and written levels of the stereo and bass
 /// effects.
@@ -147,4 +147,48 @@ TEST(EnhancementApplier, ReapplyStopsAtTheFirstFailure)
               dsp::test::kSpreadHalfWord);
     EXPECT_EQ(bench.held(dsp::test::kBassTableLastCell),
               dsp::test::kUnityCell);
+}
+
+/// A failed write is reported and the same command writes again.
+// uses-cert: stamp GOLD 0102-B48F-1E47-C5BC
+TEST(EnhancementApplier, AFailedWriteIsWrittenAgainByTheSameCommand)
+{
+    ApplierBench bench;
+    const auto half = level(dsp::test::kLevelHalf);
+    bench.board.bus.failOnCall(1);
+    EXPECT_EQ(bench.applier.change(EnhanceTarget::Spread, half).error(),
+              dsp::DspError::Spi);
+    ASSERT_TRUE(bench.applier.change(EnhanceTarget::Spread, half));
+    EXPECT_EQ(bench.held(dsp::test::kSpreadCell),
+              dsp::test::kSpreadHalfWord);
+}
+
+/// After a failure the chip may hold neither level: the new one stays
+/// wanted and stale.
+// uses-cert: stamp GOLD 77BA-FE2F-7CF7-523B
+TEST(EnhancementApplier, AFailedWriteStaysStale)
+{
+    ApplierBench bench;
+    const auto half = level(dsp::test::kLevelHalf);
+    ASSERT_TRUE(bench.applier.change(EnhanceTarget::Spread, level(0)));
+    bench.board.bus.failOnCall(bench.transfers() + 1);
+    ASSERT_FALSE(bench.applier.change(EnhanceTarget::Spread, half));
+    EXPECT_EQ(bench.applier.wanted(EnhanceTarget::Spread), half);
+    ASSERT_TRUE(bench.applier.reapply());
+    EXPECT_EQ(bench.held(dsp::test::kSpreadCell),
+              dsp::test::kSpreadHalfWord);
+}
+
+/// Going back to the level before a failure writes it too.
+// uses-cert: stamp GOLD F806-495F-D648-BF0C
+TEST(EnhancementApplier, TheLevelBeforeAFailureIsWrittenAgain)
+{
+    ApplierBench bench;
+    ASSERT_TRUE(bench.applier.change(EnhanceTarget::Spread, level(0)));
+    bench.board.bus.failOnCall(bench.transfers() + 1);
+    ASSERT_FALSE(bench.applier.change(
+        EnhanceTarget::Spread, level(dsp::test::kLevelHalf)));
+    const auto before = bench.transfers();
+    ASSERT_TRUE(bench.applier.change(EnhanceTarget::Spread, level(0)));
+    EXPECT_GT(bench.transfers(), before);
 }
