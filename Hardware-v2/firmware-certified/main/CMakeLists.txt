@@ -16,6 +16,7 @@ idf_component_register(
         "u3_wiring.cpp"
         "system_routes.cpp"
         "station_routes.cpp"
+        "station_ports.cpp"
         "board_password_stores.cpp"
         "setup_ap_wiring.cpp"
     INCLUDE_DIRS "."

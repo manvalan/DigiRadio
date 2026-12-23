@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D117-2804-82E2-F8DE
+// uses-cert: stamp-file GOLD 99AA-388A-8FAC-F728
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -273,6 +273,11 @@ struct PlayPorts {
     /// The Bluetooth speaker.
     BtPorts bluetooth;
 };
+
+/// The station ports over the parts of the audio side: its stations, its
+/// tuner and the listener's choice that the resume reads.
+[[nodiscard]] StationPorts stationPortsOf(
+    AudioSide& audio, const core::IMonotonicClock& clock) noexcept;
 
 /// The long routes of the radio that are composed: seek and station search.
 // uses-cert: stamp GOLD B0DD-CB51-3B99-8D6F
