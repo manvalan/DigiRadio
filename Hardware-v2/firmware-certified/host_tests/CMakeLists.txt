@@ -3614,6 +3614,20 @@ target_include_directories(u3_watch_tests PRIVATE diag_core storage_core
 target_link_libraries(u3_watch_tests PRIVATE diag_board GTest::gtest_main)
 add_test(NAME u3_watch_tests COMMAND u3_watch_tests)
 
+add_executable(u3_watch_bare_tests diag_board/u3_watch_bare_tests.cpp)
+target_include_directories(u3_watch_bare_tests PRIVATE diag_core storage_core
+  platform_core)
+target_link_libraries(u3_watch_bare_tests PRIVATE diag_board
+  GTest::gtest_main)
+add_test(NAME u3_watch_bare_tests COMMAND u3_watch_bare_tests)
+
+add_executable(late_u3_activity_tests
+  storage_core/late_u3_activity_tests.cpp)
+target_include_directories(late_u3_activity_tests PRIVATE
+  ../components/storage_core/include ../components/platform_core/include)
+target_link_libraries(late_u3_activity_tests PRIVATE core GTest::gtest_main)
+add_test(NAME late_u3_activity_tests COMMAND late_u3_activity_tests)
+
 add_executable(msc_group_tests radio_core/msc_group_tests.cpp)
 target_link_libraries(msc_group_tests PRIVATE radio_core GTest::gtest_main)
 add_test(NAME msc_group_tests COMMAND msc_group_tests)
@@ -3878,3 +3892,20 @@ add_test(NAME app_contract_tests COMMAND app_contract_tests)
 add_executable(ramp_unit_tests services/ramp_unit_tests.cpp)
 target_link_libraries(ramp_unit_tests PRIVATE svc_playback GTest::gtest_main)
 add_test(NAME ramp_unit_tests COMMAND ramp_unit_tests)
+
+# ---- diag_radio: the checks of the radio and of its image store ----
+add_library(diag_radio
+  ../components/diag_radio/src/late_radio_health.cpp
+  ../components/diag_radio/src/radio_check.cpp
+  ../components/diag_radio/src/si4684_store_check.cpp
+  ../components/diag_radio/src/radio_checks.cpp)
+target_include_directories(diag_radio PUBLIC
+  ../components/diag_radio/include)
+target_link_libraries(diag_radio PUBLIC diag_core diag_board radio_core
+  radio_health)
+
+add_executable(radio_checks_tests diag_radio/radio_checks_tests.cpp)
+target_include_directories(radio_checks_tests PRIVATE diag_core)
+target_link_libraries(radio_checks_tests PRIVATE diag_radio
+  GTest::gtest_main)
+add_test(NAME radio_checks_tests COMMAND radio_checks_tests)
