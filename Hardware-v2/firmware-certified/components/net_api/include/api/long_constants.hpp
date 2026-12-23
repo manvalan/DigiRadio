@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 15F7-5E3C-9D1E-E957
+// uses-cert: stamp-file GOLD 2943-AE48-CB87-3AA7
 /// @file
 /// Longest time of each long operation of the API. The endpoint gives its
 /// deadline to the port, which answers PortFailure::Timeout past it. The
@@ -26,6 +26,7 @@ constexpr core::Delay<core::ms> kBtPowerDeadline{28000};
 constexpr core::Delay<core::ms> kBtScanMargin{5000};
 
 /// Connection to a Bluetooth speaker: under the 90 s the app waits.
+/// Approved by the Architect on 22/12 at 22:40 UTC.
 constexpr core::Delay<core::ms> kBtConnectDeadline{85000};
 
 /// Seek of the tuner.
