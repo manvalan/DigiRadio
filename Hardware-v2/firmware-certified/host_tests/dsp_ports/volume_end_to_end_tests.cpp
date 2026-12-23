@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 81E7-211A-34AB-87DA
+// uses-cert: stamp-file GOLD 665D-3FC0-6105-53E3
 /// @file
 /// The volume port against the real DSP task tick on a fake chip, each in
 /// its own thread. Also run under ThreadSanitizer.
@@ -80,10 +80,11 @@ void setRepeatedly(svc::IVolume& volume)
 
 /// The radio starts silent; a set raises both channels to the word of the
 /// level and, with the loudness off, leaves the loudness cell alone.
-// uses-cert: stamp GOLD 39D2-C5D2-F9E3-6D26
+// uses-cert: stamp GOLD A323-C9EE-22F8-4C48
 TEST(VolumeEndToEnd, RaisesTheSilentChipToTheLevel)
 {
     dsp::test::TaskBench bench;
+    const auto loudness = wordIn(bench, dsp::kCellLoudnessLevel);
     TickingDsp task{bench};
     const auto silent = bench.controls.settings();
     dsp_ports::VolumeAdapter adapter{bench.mailbox};
@@ -94,8 +95,7 @@ TEST(VolumeEndToEnd, RaisesTheSilentChipToTheLevel)
          {dsp::kCellMasterVolLeft, dsp::kCellMasterVolRight}) {
         EXPECT_EQ(wordIn(bench, cell), dsp_ports::test::kAskedLevelWord);
     }
-    EXPECT_NE(wordIn(bench, dsp::kCellLoudnessLevel),
-              dsp_ports::test::kAskedLevelWord);
+    EXPECT_EQ(wordIn(bench, dsp::kCellLoudnessLevel), loudness);
 }
 
 /// Without the analog supply a set is refused and the chip left alone.
