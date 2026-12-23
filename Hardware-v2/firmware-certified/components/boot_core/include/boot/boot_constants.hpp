@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 88E6-2EC9-2CAE-8943
+// uses-cert: stamp-file GOLD 047D-332E-ADD2-2011
 /// @file
 /// Timing and policy values of the boot path.
 #pragma once
@@ -73,6 +73,10 @@ constexpr std::size_t kCheckCount = 7;
 
 /// Number of boot tasks the heartbeat monitor can supervise at once.
 constexpr std::size_t kMaxSupervisedTasks = 10;
+
+/// Time off the network after which a board with no way in, neither the BLE
+/// password nor the access point secret, leaves for the safe image.
+constexpr core::Delay<core::ms> kNoAccessPathSafeDelay{120000};
 
 /// Short pause between the reply to a restart request and the reboot.
 constexpr core::Delay<core::ms> kRestartDelay{1000};
