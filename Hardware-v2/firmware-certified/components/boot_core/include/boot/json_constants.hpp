@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4F41-4AE3-508C-6577
+// uses-cert: stamp-file GOLD 5919-57B4-233B-4A86
 /// @file
 /// Syntax tokens, member names and value names of the JSON the device sends.
 #pragma once
@@ -292,6 +292,7 @@ constexpr char kJsonI2sRateField[] = "i2s_rate_hz";
 constexpr char kJsonA2dpRateField[] = "a2dp_rate_hz";
 constexpr char kJsonCodecField[] = "codec";
 constexpr char kJsonEarlyStreamField[] = "streaming_before_dsp";
+constexpr char kJsonDiscardedField[] = "discarded_lines";
 /// Names of the codecs, as "codec" writes them.
 constexpr char kJsonCodecSbc[] = "sbc";
 constexpr char kJsonCodecAac[] = "aac";

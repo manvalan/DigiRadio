@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AD6D-8AEF-5317-D6CD
+// uses-cert: stamp-file GOLD 5CDF-9341-801D-731E
 /// @file
 /// Values of the FSC-BT1058 AT interface: the lines the board sends and the
 /// limits of the device name. Everything here is a fact of the module or of
@@ -84,6 +84,9 @@ constexpr char kKeyA2dpEncoder[] = "A2DPENC";
 /// Values of +A2DPENC: 1 SBC, 2 AAC, as boot::A2dpCodec numbers them.
 constexpr std::uint32_t kA2dpEncoderFirst = 1;
 constexpr std::uint32_t kA2dpEncoderLast = 2;
+
+/// Highest count of the lines of the format dropped as not valid.
+constexpr std::uint16_t kBtDiscardedLinesMax = 65535;
 
 /// Highest value of +A2DPSTAT: 0 unsupported, 1 standby, 2 connecting,
 /// 3 connected, 4 streaming, 5 paused in the manual, streaming on V2.1.2.

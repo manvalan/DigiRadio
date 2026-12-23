@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EEA9-63B0-6D49-1E35
+// uses-cert: stamp-file GOLD 577A-36CE-F99F-A7E6
 /// @file
 /// The stream as the BT1058 tells it.
 
@@ -41,26 +41,41 @@ std::optional<A2dpCodec> codecOf(std::string_view text) noexcept
     return static_cast<A2dpCodec>(*number);
 }
 
-/// Takes one +KEY=text line into the format; other keys leave it as it is.
-// uses-cert: stamp GOLD 363D-BA54-04A0-0F34
-void takeValue(const BtEvent& event, BtStreamFormat& format) noexcept
+/// Keeps the value a line told; a value that is not valid is dropped and
+/// counted, and the last valid one stays.
+template <typename Value>
+// uses-cert: stamp GOLD 99AD-DFD2-C0FE-FE2E
+void keepValid(const std::optional<Value>& told, std::optional<Value>& kept,
+               std::uint16_t& discarded) noexcept
 {
+    if (told) {
+        kept = told;
+    } else if (discarded < kBtDiscardedLinesMax) {
+        ++discarded;
+    }
+}
+
+/// Takes one +KEY=text line of the format; other keys change nothing.
+// uses-cert: stamp GOLD 6887-536E-7515-E8F6
+void takeValue(const BtEvent& event, boot::BtStreamReport& report) noexcept
+{
+    BtStreamFormat& format = report.format;
     if (event.key == kKeyI2sRate) {
-        format.i2s = rateOf(event.text);
+        keepValid(rateOf(event.text), format.i2s, report.discarded);
     } else if (event.key == kKeyA2dpRate) {
-        format.a2dp = rateOf(event.text);
+        keepValid(rateOf(event.text), format.a2dp, report.discarded);
     } else if (event.key == kKeyA2dpEncoder) {
-        format.codec = codecOf(event.text);
+        keepValid(codecOf(event.text), format.codec, report.discarded);
     }
 }
 
 }  // namespace
 
-// uses-cert: stamp GOLD 798E-EAFB-5E7D-E661
+// uses-cert: stamp GOLD C839-4EAF-E8C8-C8BF
 void BtStreamRecord::onEvent(const BtEvent& event) noexcept
 {
     if (event.kind == BtEventKind::Value) {
-        takeValue(event, report_.format);
+        takeValue(event, report_);
     } else if (event.kind == BtEventKind::A2dpStatus &&
                event.number == kA2dpStatusSettled &&
                clock_ == DspClock::Absent) {

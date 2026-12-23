@@ -4246,3 +4246,6 @@ add_executable(bt_stream_tests bt1058/bt_stream_tests.cpp)
 target_include_directories(bt_stream_tests PRIVATE bt1058)
 target_link_libraries(bt_stream_tests PRIVATE bt1058 GTest::gtest_main)
 add_test(NAME bt_stream_tests COMMAND bt_stream_tests)
+
+# The rate told by the service, as the diag check judges it.
+target_link_libraries(bt_stream_tests PRIVATE composition)

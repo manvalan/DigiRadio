@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 846E-F482-33D5-6330
+// uses-cert: stamp-file GOLD A835-1372-039F-D9FD
 /// @file
 /// The diag check of the Bluetooth module.
 
@@ -29,13 +29,13 @@ BtCheck::BtCheck(const boot::BtStatusCell& status,
 {
 }
 
-// uses-cert: stamp GOLD 8293-297F-905C-4533
+// uses-cert: stamp GOLD 06D9-CFAE-268F-479C
 diag::Reading BtCheck::read() const
 {
     const boot::BtStatus verdict = status_.verdict();
     const auto takenAt = static_cast<std::uint32_t>(
         clock_.now().fromOrigin().value());
-    if (!boot::isBtFailure(verdict) && hasRateMismatch(status_)) {
+    if (verdict == boot::BtStatus::Ready && hasRateMismatch(status_)) {
         return diag::makeReading(diag::Outcome::Failed, kBtRateMismatchDetail,
                                  takenAt);
     }

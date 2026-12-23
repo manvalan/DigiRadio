@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 78F5-9D14-FFA0-1CD5
+// uses-cert: stamp-file GOLD 2A55-4A3E-8778-A675
 /// @file
 /// Values the BT1058 tests use.
 #pragma once
@@ -81,5 +81,8 @@ namespace bt1058_test {
 /// Rates of the stream the tests tell, in Hz.
 constexpr std::uint32_t kRate48k = 48000;
 constexpr std::uint32_t kRate44k = 44100;
+
+/// One line with a value not valid for each member of the format.
+constexpr std::uint16_t kThreeLines = 3;
 
 }  // namespace bt1058_test

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 71EF-EF11-E542-22D0
+// uses-cert: stamp-file GOLD C27F-2D4D-185F-6435
 /// @file
 /// The format of the audio stream the BT1058 told, as plain values shared
 /// between the module that reads it and the health card that shows it.
@@ -22,8 +22,8 @@ enum class A2dpCodec : std::uint8_t {
     Aac,
 };
 
-/// The last format the module told; empty what it never told, or told with
-/// a value this firmware does not know.
+/// The last valid value of each member the module told; empty what it never
+/// told with a value this firmware knows.
 // uses-cert: stamp GOLD 868C-36E3-B0BC-37A3
 struct BtStreamFormat {
     /// Rate of the I2S input of the module, from +I2SSR.
@@ -43,12 +43,15 @@ enum class BtEarlyStream : std::uint8_t {
 };
 
 /// All that is known of the stream since the module was powered.
-// uses-cert: stamp GOLD 8EFE-B154-97E4-8102
+// uses-cert: stamp GOLD 3145-323C-641F-741E
 struct BtStreamReport {
     /// The format told.
     BtStreamFormat format;
     /// Whether it streamed without the clock of the DSP.
     BtEarlyStream early = BtEarlyStream::Unseen;
+    /// Lines of the format dropped because their value is not valid; it
+    /// stops at its maximum.
+    std::uint16_t discarded = 0;
 };
 
 }  // namespace boot

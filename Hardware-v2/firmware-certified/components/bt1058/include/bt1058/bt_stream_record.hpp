@@ -19,7 +19,7 @@ using BtStreamFormat = boot::BtStreamFormat;
 
 /// Keeps the format of +I2SSR, +A2DPSR and +A2DPENC, and whether +A2DPSTAT=5
 /// arrived while the DSP gave no clock.
-// uses-cert: stamp GOLD A051-4F44-37C9-1562
+// uses-cert: stamp GOLD B83C-4A47-F21A-31FF
 class BtStreamRecord {
 public:
     /// Takes in one event of the module.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 44F1-FC06-E7FC-CD86
+// uses-cert: stamp-file GOLD 6A26-BA4A-45DD-7CAC
 /// @file
 /// Tests of the diag check of the Bluetooth module.
 #include <gtest/gtest.h>
@@ -101,15 +101,30 @@ TEST_F(BtCheckTest, ACutSupplyForgetsTheFailure)
     expect(BtStatus::Resetting, Outcome::NotRun, "resetting");
 }
 
-/// An I2S input that is not at the rate of the DSP fails a ready module.
-// uses-cert: stamp GOLD 7A9F-1A5F-A8FF-47A6
+/// A reconciled module whose I2S input is not at the rate of the DSP fails.
+// uses-cert: stamp GOLD 698D-6488-C0FD-D5C5
 TEST_F(BtCheckTest, AnI2sRateOtherThanTheDspOneFails)
 {
     cell_.set(BtStatus::Ready);
     tellI2sRate(composition_test::kWrongI2sRate);
     expect(BtStatus::Ready, Outcome::Failed, "i2s_rate_mismatch");
-    cell_.set(BtStatus::Configuring);
-    expect(BtStatus::Configuring, Outcome::Failed, "i2s_rate_mismatch");
+}
+
+/// Before the module is reconciled the rate is not judged.
+// uses-cert: stamp GOLD 673A-2AB0-B219-3AC2
+TEST_F(BtCheckTest, TheI2sRateIsNotJudgedBeforeTheReconciliation)
+{
+    tellI2sRate(composition_test::kWrongI2sRate);
+    const auto table = std::to_array<std::pair<BtStatus, const char*>>(
+        {{BtStatus::NotStarted, "not_started"},
+         {BtStatus::Resetting, "resetting"},
+         {BtStatus::WaitingModule, "waiting"},
+         {BtStatus::WaitingDsp, "waiting_dsp"},
+         {BtStatus::Configuring, "configuring"}});
+    for (const auto& [status, reason] : table) {
+        cell_.set(status);
+        expect(status, Outcome::NotRun, reason);
+    }
 }
 
 /// The rate of the DSP passes.

@@ -1,22 +1,28 @@
-// uses-cert: stamp-file GOLD AEED-34EF-A2D8-5016
+// uses-cert: stamp-file GOLD A72E-47A4-D1F0-A2D5
 /// @file
 /// The stream as the BT1058 tells it by itself: format and early streaming.
 
 #include <gtest/gtest.h>
 
+#include <array>
+#include <cstdint>
 #include <string>
 #include <string_view>
+#include <utility>
 #include <vector>
 
 #include "boot/bt_health_section.hpp"
 #include "bt1058/a2dp_tracker.hpp"
+#include "bt1058/bt_constants.hpp"
 #include "bt_service_rig.hpp"
 #include "bt_test_constants.hpp"
+#include "composition/bt_check.hpp"
 
 namespace {
 
 using boot::BtEarlyStream;
 using bt1058::A2dpCodec;
+using bt1058::BtStreamFormat;
 using bt1058::DspClock;
 using bt1058::SampleRate;
 using bt1058_test::kManySteps;
@@ -69,37 +75,81 @@ TEST(BtStreamTest, ReadsTheCodecOneAsSbcAndTwoAsAac)
     EXPECT_EQ(tracker.format().codec, A2dpCodec::Aac);
 }
 
-// uses-cert: stamp GOLD 7530-576F-6053-A9B4
+// uses-cert: stamp GOLD 5259-9BD4-C5A9-C535
 TEST(BtStreamTest, AnUnknownValueIsNeverGuessed)
 {
     bt1058::A2dpTracker tracker;
-    feed(tracker, "+A2DPENC=1");
-    feed(tracker, "+A2DPSR=44100");
-    feed(tracker, "+I2SSR=48000");
     for (const char* line : {"+A2DPENC=0", "+A2DPSR=x", "+I2SSR=0"}) {
         feed(tracker, line);
     }
     EXPECT_FALSE(tracker.format().codec.has_value());
     EXPECT_FALSE(tracker.format().a2dp.has_value());
     EXPECT_FALSE(tracker.format().i2s.has_value());
+    EXPECT_EQ(tracker.stream().discarded, bt1058_test::kThreeLines);
+}
+
+/// A line with a value not valid is dropped: the last valid value stays.
+// uses-cert: stamp GOLD 0A5B-D960-F844-9CC0
+TEST(BtStreamTest, AnInvalidLineKeepsTheLastValidValue)
+{
+    const auto table = std::to_array<std::pair<const char*, const char*>>(
+        {{"+I2SSR=48000", "+I2SSR=4294967295"},
+         {"+A2DPSR=44100", "+A2DPSR=fast"},
+         {"+A2DPENC=2", "+A2DPENC=3"}});
+    for (const auto& [valid, invalid] : table) {
+        bt1058::A2dpTracker tracker;
+        feed(tracker, valid);
+        const BtStreamFormat before = tracker.format();
+        feed(tracker, invalid);
+        EXPECT_EQ(tracker.format().i2s, before.i2s) << invalid;
+        EXPECT_EQ(tracker.format().a2dp, before.a2dp) << invalid;
+        EXPECT_EQ(tracker.format().codec, before.codec) << invalid;
+        EXPECT_EQ(tracker.stream().discarded, 1) << invalid;
+    }
+}
+
+/// Valid lines and lines of other matters are not counted.
+// uses-cert: stamp GOLD EF5B-9B04-CF4C-E4BF
+TEST(BtStreamTest, OnlyInvalidLinesOfTheFormatAreCounted)
+{
+    bt1058::A2dpTracker tracker;
+    for (const char* line : {"+I2SSR=48000", "+A2DPSR=44100", "+A2DPENC=1",
+                             "+A2DPSTAT=4", "+PROFILE=x", "OK", "ERROR"}) {
+        feed(tracker, line);
+    }
+    EXPECT_EQ(tracker.stream().discarded, 0);
+}
+
+/// The count stops at its maximum.
+// uses-cert: stamp GOLD 1F7F-EE4F-75D5-9FE1
+TEST(BtStreamTest, TheCountOfDroppedLinesStopsAtItsMaximum)
+{
+    bt1058::A2dpTracker tracker;
+    for (std::uint32_t line = 0; line <= bt1058::kBtDiscardedLinesMax;
+         ++line) {
+        feed(tracker, "+I2SSR=x");
+    }
+    feed(tracker, "+I2SSR=x");
+    EXPECT_EQ(tracker.stream().discarded, bt1058::kBtDiscardedLinesMax);
 }
 
 /// A rate that fits the parser but not the Rep of SampleRate is unknown.
-// uses-cert: stamp GOLD 6A76-7BB5-7630-CE31
+// uses-cert: stamp GOLD E266-04EE-6BF6-E42C
 TEST(BtStreamTest, ARateAboveTheRepIsUnknown)
 {
     bt1058::A2dpTracker tracker;
-    feed(tracker, "+I2SSR=48000");
     feed(tracker, "+I2SSR=4294967295");
     EXPECT_FALSE(tracker.format().i2s.has_value());
+    EXPECT_EQ(tracker.stream().discarded, 1);
 }
 
-// uses-cert: stamp GOLD 45EC-59C7-EFE0-09AE
+// uses-cert: stamp GOLD 331C-FF84-486B-282B
 TEST(BtStreamTest, ForgetModuleForgetsTheStream)
 {
     bt1058::A2dpTracker tracker;
     for (const char* line :
-         {"+I2SSR=48000", "+A2DPSR=44100", "+A2DPENC=1", "+A2DPSTAT=5"}) {
+         {"+I2SSR=48000", "+A2DPSR=44100", "+A2DPENC=1", "+A2DPSTAT=5",
+          "+A2DPENC=3"}) {
         feed(tracker, line);
     }
     tracker.forgetModule();
@@ -107,6 +157,7 @@ TEST(BtStreamTest, ForgetModuleForgetsTheStream)
     EXPECT_FALSE(tracker.format().a2dp.has_value());
     EXPECT_FALSE(tracker.format().codec.has_value());
     EXPECT_EQ(tracker.stream().early, BtEarlyStream::Unseen);
+    EXPECT_EQ(tracker.stream().discarded, 0);
 }
 
 // uses-cert: stamp GOLD 4F58-8464-EACD-70F2
@@ -220,6 +271,45 @@ TEST_F(BtStreamServiceTest, AStreamWithTheDspRunningIsNotEarly)
     static_cast<void>(writtenWhenTold("+A2DPSTAT=5\r\n+I2SSR=48000\r\n"));
     EXPECT_EQ(board_.cell.stream().format.i2s, SampleRate{kRate48k});
     EXPECT_EQ(board_.cell.stream().early, BtEarlyStream::Unseen);
+}
+
+/// A clock that stands still.
+// uses-cert: stamp GOLD E394-1901-838B-5521
+class StillClock final : public core::IMonotonicClock {
+public:
+    // uses-cert: stamp GOLD F5CB-7C18-B77D-C53B
+    core::Instant<core::ms> now() const override
+    {
+        return core::Instant<core::ms>{core::Delay<core::ms>{1}};
+    }
+};
+
+/// With the DSP never ready the module is never reconciled: the rate it
+/// tells, right or wrong, fails nothing.
+// uses-cert: stamp GOLD 6187-496B-1A57-6330
+TEST_F(BtStreamServiceTest, TheRateFailsNothingWhileTheDspIsNeverReady)
+{
+    dsp_.clock = DspClock::Absent;
+    const StillClock clock;
+    const composition::BtCheck check{board_.cell, clock};
+    static_cast<void>(writtenWhenTold("+A2DPSR=44100\r\n+I2SSR=44100\r\n"));
+    const diag::Reading reading = check.read();
+    EXPECT_EQ(board_.cell.stream().format.i2s, SampleRate{kRate44k});
+    EXPECT_EQ(reading.outcome, diag::Outcome::NotRun);
+    EXPECT_EQ(std::string_view(reading.detail.data()), "waiting_dsp");
+}
+
+/// Once reconciled, a rate still other than the one of the DSP fails.
+// uses-cert: stamp GOLD 4892-B321-88C9-F92C
+TEST_F(BtStreamServiceTest, AReconciledModuleAtAnotherRateFails)
+{
+    const StillClock clock;
+    const composition::BtCheck check{board_.cell, clock};
+    static_cast<void>(writtenWhenTold("+I2SSR=44100\r\n"));
+    const diag::Reading reading = check.read();
+    EXPECT_EQ(status(), boot::BtStatus::Ready);
+    EXPECT_EQ(reading.outcome, diag::Outcome::Failed);
+    EXPECT_EQ(std::string_view(reading.detail.data()), "i2s_rate_mismatch");
 }
 
 }  // namespace

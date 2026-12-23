@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5D7C-A2C4-50B5-6546
+// uses-cert: stamp-file GOLD B943-B2F4-9461-3EDC
 /// @file
 /// Health section of the Bluetooth module.
 
@@ -36,7 +36,7 @@ void addCodec(JsonObjectBuilder& json, const std::optional<A2dpCodec>& codec)
 }
 
 /// Writes what the module told of its audio stream.
-// uses-cert: stamp GOLD C11A-B6DE-28CE-F762
+// uses-cert: stamp GOLD 5118-71F7-FC98-D2C2
 void addStream(JsonObjectBuilder& json, const BtStreamReport& stream)
 {
     addRate(json, kJsonI2sRateField, stream.format.i2s);
@@ -45,23 +45,24 @@ void addStream(JsonObjectBuilder& json, const BtStreamReport& stream)
     json.addLiteral(
         kJsonEarlyStreamField,
         stream.early == BtEarlyStream::Seen ? kJsonTrue : kJsonFalse);
+    json.addNumber(kJsonDiscardedField, stream.discarded);
 }
 
 }  // namespace
 
-// uses-cert: stamp GOLD BDA7-B880-5296-CE82
+// uses-cert: stamp GOLD 7FD6-7156-ABD5-F53D
 BtHealthSection::BtHealthSection(const BtStatusCell& status) noexcept
     : status_(status)
 {
 }
 
-// uses-cert: stamp GOLD 1208-DB18-2F4B-B34F
+// uses-cert: stamp GOLD FC1C-2C04-1EBD-6C50
 SectionName BtHealthSection::name() const
 {
     return SectionName::fixed(kJsonBtField);
 }
 
-// uses-cert: stamp GOLD 2911-A04C-676E-B4E4
+// uses-cert: stamp GOLD 1C61-F583-D794-DD1A
 std::optional<SectionValue> BtHealthSection::renderValue() const
 {
     JsonObjectBuilder json;

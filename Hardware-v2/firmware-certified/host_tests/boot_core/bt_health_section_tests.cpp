@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E6E0-070F-20E8-D1B5
+// uses-cert: stamp-file GOLD 8BC9-160C-CC8E-C6E6
 /// @file
 /// Tests of the health section of the Bluetooth module.
 #include <array>
@@ -46,7 +46,7 @@ std::string answerWith(const boot::IHealthSection& section)
 /// The stream members while the module told nothing.
 constexpr std::string_view kNothingTold =
     R"(,"i2s_rate_hz":null,"a2dp_rate_hz":null,"codec":null,)"
-    R"("streaming_before_dsp":false})";
+    R"("streaming_before_dsp":false,"discarded_lines":0})";
 
 /// The object, with the members of a stream the module never told.
 // uses-cert: stamp GOLD 6BF2-AD86-7C88-2C8B
@@ -132,7 +132,7 @@ TEST(BtHealthSectionTest, WritesTheFirmwareOnceTold)
 
 
 /// The format the module told is written by name and number.
-// uses-cert: stamp GOLD F454-6BFF-A02D-185F
+// uses-cert: stamp GOLD D6AB-5ED3-13CD-C5AB
 TEST(BtHealthSectionTest, WritesTheStreamTold)
 {
     boot::BtStatusCell cell;
@@ -146,11 +146,11 @@ TEST(BtHealthSectionTest, WritesTheStreamTold)
     EXPECT_EQ(boot_test::textOf(section.renderValue()),
               R"({"status":"not_started","i2s_rate_hz":48000,)"
               R"("a2dp_rate_hz":44100,"codec":"sbc",)"
-              R"("streaming_before_dsp":true})");
+              R"("streaming_before_dsp":true,"discarded_lines":0})");
 }
 
 /// AAC is written by its name; a rate never told stays null.
-// uses-cert: stamp GOLD FE90-1B5B-DACE-2E0C
+// uses-cert: stamp GOLD 14F9-2E15-4A90-4455
 TEST(BtHealthSectionTest, WritesAacAndNullForWhatIsNotKnown)
 {
     boot::BtStatusCell cell;
@@ -161,5 +161,20 @@ TEST(BtHealthSectionTest, WritesAacAndNullForWhatIsNotKnown)
     EXPECT_EQ(boot_test::textOf(section.renderValue()),
               R"({"status":"not_started","i2s_rate_hz":null,)"
               R"("a2dp_rate_hz":null,"codec":"aac",)"
-              R"("streaming_before_dsp":false})");
+              R"("streaming_before_dsp":false,"discarded_lines":0})");
+}
+
+/// The lines dropped as not valid are counted on the card.
+// uses-cert: stamp GOLD EB7F-C3AD-A0CC-3F37
+TEST(BtHealthSectionTest, WritesTheCountOfDroppedLines)
+{
+    boot::BtStatusCell cell;
+    const boot::BtHealthSection section{cell};
+
+    cell.reportStream({{}, {}, boot_test::kDiscardedLines});
+
+    EXPECT_EQ(boot_test::textOf(section.renderValue()),
+              R"({"status":"not_started","i2s_rate_hz":null,)"
+              R"("a2dp_rate_hz":null,"codec":null,)"
+              R"("streaming_before_dsp":false,"discarded_lines":7})");
 }
