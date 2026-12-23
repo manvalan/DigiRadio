@@ -77,13 +77,15 @@ HOOK_D, HOOK_TOP, HOOK_FLAT, HOOK_RAMP = 0.6, -3.35, 1.05, 1.0
 WINDOW_W, WINDOW_TOP, WINDOW_BOTTOM = 6.4, -3.2, -5.6
 RELIEF_W = 0.5
 
-# Reset button: printed cantilever with a rod down to the switch.
-# BOOT stays inside: USB flashing does not need it in normal use.
-BUTTONS = [("RESET", 74.65, -103.07)]
+# RESET1 and BOOT1: printed cantilevers with a rod down to each switch.
+# Same TS3425UA part, 7.32 mm apart; 1.1 mm of roof stays between the tabs,
+# so each one flexes on its own.
+# BOOT1 is the ON/OFF key, used every day: it gets a wide cap. RESET gets a
+# small dot, so the two are told apart by touch and by sight.
+BUTTONS = [("RESET", 74.65, -103.07, 2.0), ("ON/OFF", 67.33, -103.07, 4.4)]
 SWITCH_TOP = 4.09
 ROD_D, ROD_GAP = 2.6, 0.25
 TAB_W, TAB_SLOT, TAB_T, TAB_TIP_Y, TAB_ROOT_Y, TAB_THIN_TO_Y = 5.0, 0.6, 1.0, -100.4, -114.0, -112.0
-CAP_D = 3.6
 
 # Status LED D3 light pipe, inside an opaque sleeve
 LED = dict(x=27.78, y=-167.69, top=2.70)
@@ -117,7 +119,10 @@ SIDE_TEXT_SIZE, SIDE_TEXT_Z, SIDE_INLAY = 4.0, -4.6, 0.6
 SIDE_TEXT = [
     ("OPT", "far", 33.04),
     ("USB-C", "far", 45.96),
-    ("RESET", "far", 74.65),
+    # The two buttons are closer than their labels are wide, so the labels
+    # move apart, each towards the outside of its button
+    ("ON/OFF", "far", 62.0),
+    ("RESET", "far", 78.6),
     ("ANT", "left", SMA["y"]),
 ]
 BOTTOM_TEXT = [(NAME + " v2", 55.0, -130.0, 7.0), ("Li-Po 3.7 V", 55.0, -142.0, 4.5)]
@@ -344,14 +349,14 @@ def build_upper():
 
     # Buttons
     accents = []
-    for _, x, y in BUTTONS:
+    for _, x, y, cap_d in BUTTONS:
         hw = TAB_W / 2
         outer = box(x - hw - TAB_SLOT, x + hw + TAB_SLOT, TAB_ROOT_Y, TAB_TIP_Y + TAB_SLOT, Z_ROOF_IN - 1, Z_TOP + 1)
         tab = box(x - hw, x + hw, TAB_ROOT_Y - 1, TAB_TIP_Y, Z_ROOF_IN - 2, Z_TOP + 2)
         body = body.cut(outer.cut(tab))
         body = body.cut(box(x - hw, x + hw, TAB_THIN_TO_Y, TAB_TIP_Y, Z_ROOF_IN - 0.1, Z_TOP - TAB_T))
         body = body.union(cyl_z(x, y, ROD_D, SWITCH_TOP + ROD_GAP, Z_TOP - TAB_T + 0.1))
-        cap = cyl_z(x, y, CAP_D, Z_TOP - INLAY, Z_TOP)
+        cap = cyl_z(x, y, cap_d, Z_TOP - INLAY, Z_TOP)
         accents.append(cap)
 
     # Light pipe

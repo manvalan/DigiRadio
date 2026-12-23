@@ -18,10 +18,10 @@ Open the 3MF in Bambu Studio and load four filaments:
 
 | Slot | Part | Suggested |
 |---|---|---|
-| 3 | Lower shell, lettering on the top, line, reset cap | Black |
+| 3 | Lower shell, lettering on the top, line, button caps | Black |
 | 4 | Upper shell, lettering on the lower shell, LED light pipe | Translucent white |
 
-The top carries only the name. The OPT, USB-C, RESET and ANT labels are inlaid 0.6 mm in the side walls of the lower shell, under their openings, so they print upright and stay sharp.
+The top carries only the name. The OPT, USB-C, ON/OFF, RESET and ANT labels are inlaid 0.6 mm in the side walls of the lower shell, under their openings, so they print upright and stay sharp.
 
 Use PETG if you can, because the snap arms flex by about 1.2 % when they close. Print with 0.2 mm layers on the textured PEI plate, no supports. Avoid carbon-filled or metallic filament, which would detune the Wi-Fi and Bluetooth antennas.
 
@@ -33,7 +33,7 @@ Use PETG if you can, because the snap arms flex by about 1.2 % when they close. 
 4. Lower the board onto the ledges, with the SMA in its square seat.
 5. Press the upper shell on until all six arms click. To open it, lift each arm with a small flat screwdriver.
 
-BOOT is not reachable from outside, and needs the case open.
+Two printed keys sit over the switches: ON/OFF (BOOT1, wide cap) and RESET (RESET1, small dot).
 
 ## Rebuilding
 
