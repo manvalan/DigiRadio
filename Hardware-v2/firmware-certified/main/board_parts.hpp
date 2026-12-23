@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3643-5C2A-4C21-954E
+// uses-cert: stamp-file GOLD 4FCE-E723-1A07-7B3A
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -19,6 +19,7 @@
 #include "api/analog_endpoints.hpp"
 #include "api/command_gate.hpp"
 #include "api/diag_endpoint.hpp"
+#include "api/meter_endpoints.hpp"
 #include "api/scan_endpoints.hpp"
 #include "composition/app_identity_cache.hpp"
 #include "diag_board/analog_gate_check.hpp"
@@ -264,7 +265,7 @@ struct TunerRoutes {
 };
 
 /// The ports the playing routes reach: the tuner and the DSP.
-// uses-cert: stamp GOLD EB64-82E7-6432-C0E4
+// uses-cert: stamp GOLD 0A92-035A-3822-2DC6
 struct PlayPorts {
     /// The tuner; Unavailable until the radio exists.
     api::ITunerControl& tuner;
@@ -272,6 +273,8 @@ struct PlayPorts {
     api::IAudioControl& audio;
     /// The scans; Unavailable until the radio exists.
     api::IRadioScan& scan;
+    /// The meters of the DSP, from the sweep of its task.
+    const api::ILevelMeters& meters;
     /// The saved stations, kept by the services.
     StationPorts stations;
     /// The Bluetooth speaker.
@@ -298,9 +301,22 @@ struct RadioLongRoutes {
     api::BandScanEndpoint bandScan;
 };
 
+/// The reads of the meters.
+// uses-cert: stamp GOLD 3426-229B-E926-D73A
+struct MeterRoutes {
+    /// Builds the routes over the port and the command gate.
+    MeterRoutes(const api::ILevelMeters& port,
+                const api::ICommandGate& gate) noexcept;
+
+    /// GET /api/audio/levels.
+    api::LevelsEndpoint levels;
+    /// GET /api/dsp/vu.
+    api::VuEndpoint vu;
+};
+
 /// What plays: the tuner routes, the long radio routes, the audio profile
 /// and the Bluetooth output.
-// uses-cert: stamp GOLD 0002-C6A6-AC75-5CD2
+// uses-cert: stamp GOLD A5A8-6F01-F6B9-F43A
 struct PlayRoutes {
     /// Builds the routes over the ports and the command gate.
     PlayRoutes(const PlayPorts& ports, const api::ICommandGate& gate) noexcept;
@@ -315,6 +331,8 @@ struct PlayRoutes {
     StationRoutes stations;
     /// The Bluetooth routes.
     BtApiRoutes bluetooth;
+    /// The levels and the VU.
+    MeterRoutes meters;
 };
 
 /// The four analog routes: power on and off, automatic power-on on and off.

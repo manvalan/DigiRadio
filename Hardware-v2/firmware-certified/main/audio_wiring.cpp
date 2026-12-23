@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0CA1-F6DD-DE82-B93B
+// uses-cert: stamp-file GOLD D4A8-92B6-B180-BD61
 /// @file
 /// The audio side of the board: SPI2 shared by the tuner and the DSP, and
 /// the DSP with its own task.
@@ -85,7 +85,7 @@ DspSoundParts::DspSoundParts(DspChip& chip,
 }
 
 /// The image of the program part must hold a value.
-// uses-cert: stamp GOLD FE2F-408A-A7DA-911C
+// uses-cert: stamp GOLD 3BFE-6028-12F6-339F
 DspCore::DspCore(const DspCoreParts& parts) noexcept
     : service(dsp::DspServicePorts{parts.power, parts.program.boot,
                                    parts.program.loader,
@@ -100,7 +100,17 @@ DspCore::DspCore(const DspCoreParts& parts) noexcept
             controls),
       paths(dsp::AudioPorts{parts.chip.bus, parts.chip.delay,
                             parts.sound.probe},
-            controls)
+            controls),
+      meters(dsp::MeterSweeperPorts{parts.chip.bus, parts.chip.delay,
+                                    parts.clock, parts.demand})
+{
+}
+
+/// The port notes the demand it shares with the sweeper.
+// uses-cert: stamp GOLD 2D7E-73F4-B149-6435
+DspMeterSide::DspMeterSide(const dsp::AudioSnapshot& snapshot,
+                           const dsp::IDspClock& clock) noexcept
+    : port(snapshot, demand, clock)
 {
 }
 
@@ -112,23 +122,25 @@ DspSourcePorts::DspSourcePorts(dsp::AudioMailbox& mailbox) noexcept
 }
 
 /// The port reads and writes only through the mailbox and the snapshot.
-// uses-cert: stamp GOLD 6806-7A81-15AF-B1C5
-DspExchange::DspExchange() noexcept
+// uses-cert: stamp GOLD 4F8B-1DC2-8FFA-A237
+DspExchange::DspExchange(const dsp::IDspClock& clock) noexcept
     : sound(mailbox, snapshot),
       control(mailbox, snapshot, sound),
-      sources(mailbox)
+      sources(mailbox),
+      meters(snapshot, clock)
 {
 }
 
 /// The task is pinned to the core of the DSP and fed to the heartbeat.
-// uses-cert: stamp GOLD 3075-F39C-2056-8023
+// uses-cert: stamp GOLD EFDB-297E-EB85-8777
 DspTask::DspTask(const DspTaskParts& parts)
     : tick(dsp::DspTaskPorts{
           parts.core.service, parts.core.controls, parts.exchange.mailbox,
           parts.exchange.snapshot,
           parts.clock,
           {parts.core.sound, parts.core.paths, parts.sound.features},
-          {parts.core.origin, job}}),
+          {parts.core.origin, job}},
+          parts.core.meters),
       periodic(tick),
       tasks(dsp_shell::kDspTaskCore),
       task(tasks,
@@ -140,7 +152,7 @@ DspTask::DspTask(const DspTaskParts& parts)
 }
 
 /// The DSP asks the analog supply from the view of the gate.
-// uses-cert: stamp GOLD 5FAD-FA93-DD8A-098F
+// uses-cert: stamp GOLD 6D06-673A-8A8C-0617
 DspSide::DspSide(platform::ISpiDevice& device, PlatformSide& side,
                  const analog_views::AnalogGateView& analog,
                  const core::IMonotonicClock& uptime)
@@ -148,6 +160,7 @@ DspSide::DspSide(platform::ISpiDevice& device, PlatformSide& side,
       chip(device, side, analog),
       program(chip, analog),
       sound(chip, program.registers),
+      exchange(clock),
       health(exchange.snapshot, analog)
 {
 }
@@ -177,7 +190,7 @@ void registerDspCheck(Board& board)
         diag::PeripheralCheck::Dsp, board.services.audio.dsp.health));
 }
 
-// uses-cert: stamp GOLD EA3E-7BF8-8404-AB09
+// uses-cert: stamp GOLD 7621-C8B6-1128-735D
 void startDsp(Board& board)
 {
     Services& services = board.services;
@@ -190,7 +203,8 @@ void startDsp(Board& board)
         board.base.confirmation.analog;
     DspStarted& started = dsp.started;
     started.core.emplace(
-        DspCoreParts{dsp.chip, dsp.program, dsp.sound, analog});
+        DspCoreParts{dsp.chip, dsp.program, dsp.sound, analog, dsp.clock,
+                     dsp.exchange.meters.demand});
     started.task.emplace(DspTaskParts{*started.core, dsp.sound, dsp.exchange,
                                       dsp.clock, board.base.link,
                                       board.supervision.run, analog});
