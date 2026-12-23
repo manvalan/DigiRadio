@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CD22-7EBB-5B40-0E08
+// uses-cert: stamp-file GOLD BA90-4C93-4088-A906
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -355,7 +355,7 @@ BleSide::BleSide(const BleSideParts& parts)
 }
 
 /// Builds the groups in the order they depend on each other.
-// uses-cert: stamp GOLD 3303-62C5-8C5D-77EE
+// uses-cert: stamp GOLD 4178-59F2-F991-7C32
 Board::Board()
     : base(seams),
       web(base, seams.radio),
@@ -405,7 +405,7 @@ void openI2cBus(BusSide& bus)
 /// Opens the bus, loads the declared battery (an unreadable one stays No),
 /// runs the platform steps and registers their checks. A refused
 /// registration makes the peripheral summary fail; the boot goes on.
-// uses-cert: stamp GOLD 70CE-28C5-CF53-2CB7
+// uses-cert: stamp GOLD 0075-1E83-C397-749B
 void runPlatformSteps(Board& board)
 {
     openI2cBus(board.base.platform.bus);

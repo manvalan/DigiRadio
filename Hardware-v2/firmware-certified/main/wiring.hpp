@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0007-EA84-4088-D32D
+// uses-cert: stamp-file GOLD F4A4-DE75-84D5-126B
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -481,7 +481,7 @@ struct BleSide {
 
 /// The whole board, built in dependency order. It lives in the frame of the
 /// entry point, which parks instead of returning.
-// uses-cert: stamp GOLD 83DE-1B7E-C97E-8ABF
+// uses-cert: stamp GOLD C7EB-DF2F-C5CA-5B4F
 struct Board {
     /// Builds every group over the seams it holds.
     Board();
