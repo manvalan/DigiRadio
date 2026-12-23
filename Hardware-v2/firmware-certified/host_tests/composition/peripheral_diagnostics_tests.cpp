@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1152-8414-F08C-E472
+// uses-cert: stamp-file GOLD DE4F-F5BA-3667-0C7B
 /// @file
 /// Host tests of the peripheral diagnostics that the start builds, and of
 /// the diag source and the not-composed route over them.
@@ -57,6 +57,28 @@ void registerAll(PeripheralRig& rig, diag_test::FakeCheck& check)
     }
 }
 
+/// Registers every check but the one of the filesystem.
+// uses-cert: stamp GOLD F3FA-6D3A-E8C9-9D3E
+void registerAllButFs(PeripheralRig& rig, diag_test::FakeCheck& check)
+{
+    for (const auto id : diag::kExpectedChecks) {
+        if (id != diag::PeripheralCheck::Filesystem) {
+            ASSERT_TRUE(rig.peripherals.add(id, check).has_value());
+        }
+    }
+}
+
+/// The summary of a start that registered all but the filesystem.
+// uses-cert: stamp GOLD 95FF-49A0-F816-1E2F
+boot::CheckResult summaryWithoutFsCheck(diag::FilesystemPart part)
+{
+    PeripheralRig rig;
+    rig.peripherals.start(power::BatteryFitted::Yes, part);
+    diag_test::FakeCheck check;
+    registerAllButFs(rig, check);
+    return rig.summary();
+}
+
 /// A board identity without identifier yet.
 // uses-cert: stamp GOLD 1C8E-A527-4622-1EE9
 boot::ImageIdentity anyImage()
@@ -84,20 +106,22 @@ TEST(PeripheralDiagnostics, AddIsRefusedBeforeStart)
             .has_value());
 }
 
-// uses-cert: stamp GOLD 6BCA-83E1-4DAD-F97C
+// uses-cert: stamp GOLD 2A0F-2EFC-D130-2C20
 TEST(PeripheralDiagnostics, EmptyRegistryAfterStartIsNotPassed)
 {
     PeripheralRig rig;
-    rig.peripherals.start(power::BatteryFitted::No);
+    rig.peripherals.start(power::BatteryFitted::No,
+                          diag::FilesystemPart::Composed);
     EXPECT_NE(rig.peripherals.registry(), nullptr);
     EXPECT_NE(rig.summary(), boot::CheckResult::Passed);
 }
 
-// uses-cert: stamp GOLD 58CA-5D8A-59E2-F4E8
+// uses-cert: stamp GOLD C84D-C846-2A7A-2965
 TEST(PeripheralDiagnostics, AllChecksWithoutBatteryPass)
 {
     PeripheralRig rig;
-    rig.peripherals.start(power::BatteryFitted::No);
+    rig.peripherals.start(power::BatteryFitted::No,
+                          diag::FilesystemPart::Composed);
     diag_test::FakeCheck check;
     registerAll(rig, check);
     EXPECT_EQ(rig.summary(), boot::CheckResult::Passed);
@@ -109,6 +133,15 @@ TEST(PeripheralDiagnostics, RecheckReachesTheSelfTest)
     PeripheralRig rig;
     rig.peripherals.recheck();
     EXPECT_EQ(rig.selfTest.rechecks, 1);
+}
+
+// uses-cert: stamp GOLD D6B1-949F-98AF-71BE
+TEST(PeripheralDiagnostics, OnlyAnImageWithTheFilesystemWaitsForIt)
+{
+    EXPECT_EQ(summaryWithoutFsCheck(diag::FilesystemPart::NotComposed),
+              boot::CheckResult::Passed);
+    EXPECT_EQ(summaryWithoutFsCheck(diag::FilesystemPart::Composed),
+              boot::CheckResult::NotRun);
 }
 
 // uses-cert: stamp GOLD 1EB7-04D3-535D-9DB2
@@ -125,7 +158,7 @@ TEST(BoardDiagSource, ReportsTheBootChecksBeforeStart)
     EXPECT_FALSE(report->checks.empty());
 }
 
-// uses-cert: stamp GOLD 2FE0-A3ED-F0C1-CD37
+// uses-cert: stamp GOLD D0D8-6B23-BE69-A219
 TEST(BoardDiagSource, AddsThePeripheralChecksAfterStart)
 {
     PeripheralRig rig;
@@ -133,7 +166,8 @@ TEST(BoardDiagSource, AddsThePeripheralChecksAfterStart)
     const composition::BoardDiagSource source{composition::DiagSources{
         rig.selfTest, rig.peripherals, identity}};
     const auto before = source.diagnostics()->checks.size();
-    rig.peripherals.start(power::BatteryFitted::Yes);
+    rig.peripherals.start(power::BatteryFitted::Yes,
+                          diag::FilesystemPart::Composed);
     const auto after = source.diagnostics()->checks;
     EXPECT_GT(after.size(), before);
     EXPECT_TRUE(std::ranges::none_of(after, [](const api::DiagCheck& c) {

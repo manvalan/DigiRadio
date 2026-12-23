@@ -2244,10 +2244,12 @@ add_library(storage_health
   ../components/storage_health/src/fs_task_gauges.cpp)
 target_include_directories(storage_health PUBLIC
   ../components/storage_health/include)
-target_link_libraries(storage_health PUBLIC storage_core boot_core net_api)
+target_link_libraries(storage_health PUBLIC storage_core boot_core net_api
+  diag_core)
 
 add_executable(fs_health_tests storage_health/fs_health_tests.cpp)
-target_include_directories(fs_health_tests PRIVATE storage_core platform_core)
+target_include_directories(fs_health_tests PRIVATE storage_core platform_core
+  diag_core)
 target_link_libraries(fs_health_tests PRIVATE storage_health
   GTest::gtest_main)
 add_test(NAME fs_health_tests COMMAND fs_health_tests)

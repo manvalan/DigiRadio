@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 112A-AA41-BF1A-03F8
+// uses-cert: stamp-file GOLD 54AA-5AF3-1E62-1612
 /// @file
 /// Host tests of the checks expected at one start.
 
@@ -28,10 +28,11 @@ bool needsBattery(PeripheralCheck check)
 }
 
 /// The checks of this start that hold the confirm back, in list order.
-// uses-cert: stamp GOLD CDDC-BD17-DBF9-6F7A
+// uses-cert: stamp GOLD FB4F-BB5D-0186-D998
 std::vector<PeripheralCheck> blockingChecks(BatteryFitted fitted)
 {
-    const auto expected = diag::expectedChecks(fitted);
+    const auto expected =
+        diag::expectedChecks(fitted, diag::FilesystemPart::Composed);
     std::vector<PeripheralCheck> blocking;
     std::ranges::copy_if(diag::kExpectedChecks,
                          std::back_inserter(blocking), [&](auto check) {
@@ -42,20 +43,21 @@ std::vector<PeripheralCheck> blockingChecks(BatteryFitted fitted)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 2FE9-2335-5A82-F93F
+// uses-cert: stamp GOLD 8647-37A1-6749-D437
 TEST(ExpectedChecks, WithABatteryEveryCheckIsExpected)
 {
-    const auto expected = diag::expectedChecks(BatteryFitted::Yes);
+    const auto expected = diag_test::allExpected();
     EXPECT_EQ(expected.count(), diag::kPeripheralCheckCount);
     for (const auto check : diag::kExpectedChecks) {
         EXPECT_TRUE(expected.contains(check));
     }
 }
 
-// uses-cert: stamp GOLD BFD2-D3FA-0CD9-D027
+// uses-cert: stamp GOLD B17F-2EE2-1B83-1808
 TEST(ExpectedChecks, WithoutABatteryOnlyTheBatteryChecksLeave)
 {
-    const auto expected = diag::expectedChecks(BatteryFitted::No);
+    const auto expected = diag::expectedChecks(
+        BatteryFitted::No, diag::FilesystemPart::Composed);
     for (const auto check : diag::kExpectedChecks) {
         EXPECT_EQ(expected.contains(check), !needsBattery(check));
     }
@@ -109,18 +111,19 @@ TEST(ExpectedRegistry, EveryExpectedCheckStillBlocks)
 
 /// The required checks, written out: a check cannot stop blocking, nor U7
 /// start to, without this list changing.
-// uses-cert: stamp GOLD 7175-63F8-1407-C12E
+// uses-cert: stamp GOLD 9AAB-23D1-951B-8BFF
 TEST(ExpectedChecks, TheRequiredChecksAreExactlyThese)
 {
     using enum PeripheralCheck;
     EXPECT_EQ(blockingChecks(BatteryFitted::Yes),
               (std::vector<PeripheralCheck>{
                   Charger, Gauge, FlashU3, Eui64, Dsp, Radio, Bt,
-                  Si4684Store, AnalogGate, Battery}));
+                  Si4684Store, AnalogGate, Battery,
+                  Filesystem}));
     EXPECT_EQ(blockingChecks(BatteryFitted::No),
               (std::vector<PeripheralCheck>{Charger, FlashU3, Eui64, Dsp,
                                             Radio, Bt, Si4684Store,
-                                            AnalogGate}));
+                                            AnalogGate, Filesystem}));
 }
 
 /// U7 stays expected, so it is still read and reported.
@@ -135,4 +138,19 @@ TEST(ExpectedChecks, OnlyFlashU7IsInformative)
                       : diag::CheckRole::Required);
     }
     EXPECT_TRUE(expected.contains(PeripheralCheck::FlashU7));
+}
+
+/// An image without the filesystem waits for no check of it and lists none.
+// uses-cert: stamp GOLD B3B8-CD62-99F7-54A5
+TEST(ExpectedChecks, WithoutTheFilesystemOnlyItsCheckLeaves)
+{
+    for (const auto battery : {BatteryFitted::No, BatteryFitted::Yes}) {
+        const auto with = diag::expectedChecks(
+            battery, diag::FilesystemPart::Composed);
+        const auto without = diag::expectedChecks(
+            battery, diag::FilesystemPart::NotComposed);
+        EXPECT_TRUE(with.blocksConfirm(PeripheralCheck::Filesystem));
+        EXPECT_FALSE(without.contains(PeripheralCheck::Filesystem));
+        EXPECT_EQ(without.count() + 1, with.count());
+    }
 }

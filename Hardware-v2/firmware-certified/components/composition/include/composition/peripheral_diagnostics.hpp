@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8114-725A-59B3-9DD0
+// uses-cert: stamp-file GOLD 5431-62D3-61B0-CC7C
 /// @file
 /// The peripheral registry and the self-test the confirm policy reads, made
 /// once the start knows which battery is declared.
@@ -34,7 +34,7 @@ struct StartedPeripherals {
 /// Which checks are expected depends on the declared battery, which is in
 /// NVS: start() builds the registry once the start has read it. Before
 /// start() the peripheral summary is NotRun, so nothing confirms.
-// uses-cert: stamp GOLD B97D-CD17-B17C-2FD5
+// uses-cert: stamp GOLD E8D7-0B94-9A18-9ADB
 class PeripheralDiagnostics final : public boot::ISelfTestSource {
 public:
     /// Takes the boot self-test and the clock; both outlive this object.
@@ -45,9 +45,9 @@ public:
     {
     }
 
-    /// Builds the registry for the checks the declared battery needs. Called
-    /// once, before any task reads the report.
-    void start(power::BatteryFitted fitted);
+    /// Builds the registry for the checks the declared battery and the parts
+    /// of the image need. Called once, before any task reads the report.
+    void start(power::BatteryFitted fitted, diag::FilesystemPart filesystem);
 
     /// Registers a peripheral check. Driver before start().
     [[nodiscard]] platform::PlatformStatus add(diag::PeripheralCheck check,

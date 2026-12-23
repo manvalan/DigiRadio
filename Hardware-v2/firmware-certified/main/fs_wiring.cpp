@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9EF0-FB1A-24AE-8FAA
+// uses-cert: stamp-file GOLD A0B2-F02B-846C-8328
 /// @file
 /// Composition of the filesystem (filesystem.md 4) and of the services loop.
 #include "fs_wiring.hpp"
@@ -6,7 +6,6 @@
 #include <cstddef>
 
 #include "boot/periodic_constants.hpp"
-#include "storage_health/fs_diag_check.hpp"
 #include "storage_health/fs_health_constants.hpp"
 #include "storage_health/fs_health_section.hpp"
 #include "storage_shell/fs_task_plan.hpp"
@@ -90,17 +89,20 @@ FsStack::FsStack(FsSide& side, const storage::U3Probe& probe, Link& link,
 }
 
 /// Nothing here talks to U3.
-// uses-cert: stamp GOLD CD20-B55A-66F2-DDA2
+// uses-cert: stamp GOLD D7F7-BDCB-3A6A-1C06
 FsSide::FsSide(Link& link, const boot::IOtaState& update,
                U3Side& u3) noexcept
-    : u3(u3), signals(link, update), gauges(link.monitor, u3.bus.clock)
+    : u3(u3),
+      signals(link, update),
+      gauges(link.monitor, u3.bus.clock),
+      check(*this, link.clock)
 {
 }
 
 /// The look was taken by U3Side::start(): this one touches nothing. The
 /// service is published only after the probe is recorded. A task that
 /// cannot start is not retried: its heartbeat stays registered and silent.
-// uses-cert: stamp GOLD 34E5-EC36-3C93-9D42
+// uses-cert: stamp GOLD D495-33F2-1D95-B290
 void FsSide::start(Link& link, const boot::IRunCondition& run)
 {
     const storage::U3Look& found = u3.bus.look.look();
@@ -114,7 +116,7 @@ void FsSide::start(Link& link, const boot::IRunCondition& run)
 
 /// A step that fails is tried again at a later one, as FsService decides;
 /// what failed is in the published state.
-// uses-cert: stamp GOLD 6A87-FDC4-5D61-A69A
+// uses-cert: stamp GOLD 9BD7-F693-E4E4-1EED
 void FsSide::tick(core::Instant<core::ms> /*now*/)
 {
     if (stack) {
@@ -124,7 +126,7 @@ void FsSide::tick(core::Instant<core::ms> /*now*/)
     gauges.services.sample(gauges.stack);
 }
 
-// uses-cert: stamp GOLD 3907-0800-EF56-081D
+// uses-cert: stamp GOLD F434-F204-B5D8-D98D
 storage::FsSnapshot FsSide::snapshot() const
 {
     const storage::FsService* service = published.load();
@@ -146,18 +148,6 @@ std::optional<boot::SectionValue> FsHealthCard::renderValue() const
     return boot::sectionValueOrNone(
         storage_health::renderFsMember(side_->snapshot(),
                                        side_->gauges.tasks.read()));
-}
-
-std::expected<api::DiagReport, api::PortFailure>
-// uses-cert: stamp GOLD 58D4-2E33-7398-9FF3
-FsDiagEntry::diagnostics() const
-{
-    auto report = board_.diagnostics();
-    if (report) {
-        report->checks.push_back(
-            storage_health::fsDiagOf(side_.snapshot()));
-    }
-    return report;
 }
 
 /// U3 and the filesystem come last: a read of U3 or a mount never delays

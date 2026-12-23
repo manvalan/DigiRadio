@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F721-F504-A402-4777
+// uses-cert: stamp-file GOLD 5AF8-2512-A2EE-50E3
 /// @file
 /// The fixed list of the peripheral checks, their names and the sizes of a
 /// reading. This file holds values only. The Wi-Fi is not listed: it is a
@@ -28,7 +28,8 @@ enum class PeripheralCheck {
     Bt,
     Si4684Store,
     AnalogGate,
-    Battery
+    Battery,
+    Filesystem
 };
 
 /// What a check weighs on the confirm of an image. A Required one must
@@ -36,7 +37,7 @@ enum class PeripheralCheck {
 enum class CheckRole { Required, Informative };
 
 /// Number of expected checks. Changing the list must change this value too.
-inline constexpr std::size_t kPeripheralCheckCount = 11;
+inline constexpr std::size_t kPeripheralCheckCount = 12;
 
 /// Every check there is, in the order it is reported; expectedChecks() says
 /// which of them are expected at one start.
@@ -46,7 +47,7 @@ inline constexpr std::array kExpectedChecks = {
     PeripheralCheck::Eui64,   PeripheralCheck::Dsp,
     PeripheralCheck::Radio,   PeripheralCheck::Bt,
     PeripheralCheck::Si4684Store, PeripheralCheck::AnalogGate,
-    PeripheralCheck::Battery};
+    PeripheralCheck::Battery,    PeripheralCheck::Filesystem};
 
 static_assert(kExpectedChecks.size() == kPeripheralCheckCount,
               "a check was added or removed: review the list");
@@ -60,7 +61,7 @@ inline constexpr std::array<CheckRole, kPeripheralCheckCount>
         CheckRole::Required, CheckRole::Required,
         CheckRole::Required, CheckRole::Required,
         CheckRole::Required, CheckRole::Required,
-        CheckRole::Required};
+        CheckRole::Required, CheckRole::Required};
 
 /// Name of the charger check.
 inline constexpr char kChargerName[] = "charger";
@@ -85,12 +86,16 @@ inline constexpr char kSi4684StoreName[] = "si4684_store";
 inline constexpr char kAnalogGateName[] = "analog_gate";
 /// Name of the check of the battery faults of the charger.
 inline constexpr char kBatteryName[] = "battery";
+/// Name of the check of the volume of the filesystem, which only an image
+/// that composes it expects.
+inline constexpr char kFilesystemName[] = "filesystem";
 /// Names of the checks, indexed by PeripheralCheck.
 inline constexpr std::array<const char*, kPeripheralCheckCount>
     kPeripheralCheckNames = {kChargerName, kGaugeName, kFlashU3Name,
                              kFlashU7Name, kEui64Name, kDspName,
                              kRadioName,   kBtName,    kSi4684StoreName,
-                             kAnalogGateName, kBatteryName};
+                             kAnalogGateName, kBatteryName,
+                             kFilesystemName};
 
 /// Name of the NVS check of the boot self-test.
 inline constexpr char kNvsName[] = "nvs";
@@ -131,7 +136,7 @@ inline constexpr std::array<std::optional<std::uint32_t>,
         kPowerMaxAgeMs,    kPowerMaxAgeMs,    kIdentityMaxAgeMs,
         kIdentityMaxAgeMs, kIdentityMaxAgeMs, kLiveMaxAgeMs,
         kLiveMaxAgeMs,     kLiveMaxAgeMs,     kIdentityMaxAgeMs,
-        std::nullopt,      kPowerMaxAgeMs};
+        std::nullopt,      kPowerMaxAgeMs,    std::nullopt};
 
 /// Detail of the cached reading of a check before its first outcome.
 inline constexpr char kNotReadDetail[] = "not_read";

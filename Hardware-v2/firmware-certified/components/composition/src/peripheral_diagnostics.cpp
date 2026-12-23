@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 70F4-37AA-6324-87EA
+// uses-cert: stamp-file GOLD 1288-1805-F139-0BE4
 /// @file
 /// The peripheral registry and the self-test the confirm policy reads, made
 /// once the start knows which battery is declared.
@@ -17,13 +17,15 @@ StartedPeripherals::StartedPeripherals(
 {
 }
 
-// uses-cert: stamp GOLD A109-002E-EFC5-6137
-void PeripheralDiagnostics::start(power::BatteryFitted fitted)
+// uses-cert: stamp GOLD 83EE-42A6-285F-8926
+void PeripheralDiagnostics::start(power::BatteryFitted fitted,
+                                  diag::FilesystemPart filesystem)
 {
-    started_.emplace(inner_, clock_, diag::expectedChecks(fitted));
+    started_.emplace(inner_, clock_,
+                     diag::expectedChecks(fitted, filesystem));
 }
 
-// uses-cert: stamp GOLD 72BC-484D-8D7D-6562
+// uses-cert: stamp GOLD 87A5-4DEA-CB20-62F4
 platform::PlatformStatus PeripheralDiagnostics::add(
     diag::PeripheralCheck check, const diag::IDiagCheck& source)
 {
@@ -33,13 +35,13 @@ platform::PlatformStatus PeripheralDiagnostics::add(
     return started_->registry.add(check, source);
 }
 
-// uses-cert: stamp GOLD BD62-52DC-FAA2-E5C0
+// uses-cert: stamp GOLD 4873-80D3-8948-576B
 const diag::DiagRegistry* PeripheralDiagnostics::registry() const noexcept
 {
     return started_ ? &started_->registry : nullptr;
 }
 
-// uses-cert: stamp GOLD 9255-516F-0C47-6CD9
+// uses-cert: stamp GOLD 36E4-65AF-9469-5923
 boot::SelfTestReport PeripheralDiagnostics::report() const
 {
     if (started_) {
@@ -50,7 +52,7 @@ boot::SelfTestReport PeripheralDiagnostics::report() const
     return report;
 }
 
-// uses-cert: stamp GOLD C455-54E6-4BAF-9540
+// uses-cert: stamp GOLD C3D6-E469-B393-41F6
 void PeripheralDiagnostics::recheck()
 {
     inner_.recheck();

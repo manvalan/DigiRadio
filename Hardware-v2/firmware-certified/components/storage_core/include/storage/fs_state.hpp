@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A95C-EA62-5EEF-69C7
+// uses-cert: stamp-file GOLD 245B-6907-EC73-D100
 /// @file
 /// What the filesystem service publishes and answers.
 #pragma once
@@ -59,6 +59,17 @@ enum class FsRequestError : std::uint8_t {
     AlreadyRunning,
     /// A firmware update is being received.
     OtaInProgress,
+};
+
+/// Whoever can say the published state.
+// uses-cert: stamp GOLD C8CF-7DCB-A2CE-DAC4
+class IFsStateSource {
+public:
+    /// Implementations are released through this interface.
+    virtual ~IFsStateSource() = default;
+
+    /// The latest state. It does not block on a mount or a format.
+    [[nodiscard]] virtual FsSnapshot snapshot() const = 0;
 };
 
 }  // namespace storage

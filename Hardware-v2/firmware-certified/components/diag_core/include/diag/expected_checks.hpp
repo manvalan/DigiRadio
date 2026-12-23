@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2A63-F65E-315D-3A48
+// uses-cert: stamp-file GOLD 5BA3-5163-4590-8965
 /// @file
 /// Which checks an image needs at this start.
 #pragma once
@@ -11,9 +11,12 @@
 
 namespace diag {
 
+/// Whether the image composes the filesystem.
+enum class FilesystemPart { NotComposed, Composed };
+
 /// The set of checks expected at this start. Only expectedChecks() builds
 /// one, so it is the only place that can leave a check out.
-// uses-cert: stamp GOLD EF6F-B5D5-C9E5-384D
+// uses-cert: stamp GOLD 729B-6961-13DE-48D2
 class ExpectedChecks {
 public:
     /// True when the check is expected; false for an id outside the list.
@@ -38,16 +41,18 @@ private:
     {
     }
 
-    friend ExpectedChecks expectedChecks(power::BatteryFitted fitted) noexcept;
+    friend ExpectedChecks expectedChecks(power::BatteryFitted fitted,
+                                         FilesystemPart filesystem) noexcept;
 
     std::bitset<kPeripheralCheckCount> set_;
 };
 
-/// Every check with a battery declared. Without one, the checks of the
-/// battery parts are not expected; nothing else can leave the list. The
+/// Every check with a battery declared and the filesystem composed. Without
+/// a battery, the checks of the battery parts are not expected; without the
+/// filesystem, its check is not; nothing else can leave the list. The
 /// composition calls it once at the start, so a new declaration counts from
 /// the next start.
 [[nodiscard]] ExpectedChecks expectedChecks(
-    power::BatteryFitted fitted) noexcept;
+    power::BatteryFitted fitted, FilesystemPart filesystem) noexcept;
 
 }  // namespace diag

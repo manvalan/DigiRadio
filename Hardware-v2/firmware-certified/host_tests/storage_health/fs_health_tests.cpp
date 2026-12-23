@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 262D-9AFF-ED81-DCA7
+// uses-cert: stamp-file GOLD 6506-E777-38B0-14F5
 /// @file
 /// Host tests of what the filesystem shows in health and diag, and of the
 /// adapters to the update state and to the HTTP port.
@@ -16,6 +16,7 @@
 #include "fake_ota_state.hpp"
 #include "file_store_test_constants.hpp"
 #include "boot/health_section_constants.hpp"
+#include "diag_fakes.hpp"
 #include "storage/fs_worker.hpp"
 #include "storage_health/boot_ota_state.hpp"
 #include "storage_health/fs_control.hpp"
@@ -27,7 +28,7 @@
 
 namespace {
 
-using api::CheckOutcome;
+using diag::Outcome;
 using storage::FsReason;
 using storage::FsSnapshot;
 using storage::FsState;
@@ -57,7 +58,7 @@ struct Fakes {
 };
 
 /// The service over fakes.
-// uses-cert: stamp GOLD 4FAF-FD6C-E8C6-A8F8
+// uses-cert: stamp GOLD EAA4-65A2-50B7-A9F8
 struct Rig : Fakes {
     // uses-cert: stamp GOLD 190D-2D44-FFC9-1579
     Rig()
@@ -88,7 +89,8 @@ struct Rig : Fakes {
                                 .volume = volume, .io = io, .ota = ota,
                                 .jobs = jobs,
                                 .timing = timing.recorder}};
-    storage_health::FsDiagCheck check{service};
+    diag_test::FakeClock time;
+    storage_health::FsDiagCheck check{service, time};
 };
 
 // uses-cert: stamp GOLD EA61-7899-21CB-8194
@@ -136,38 +138,48 @@ TEST(FsHealth, NamesEveryReasonAndStateWithinTheLimit)
     }
 }
 
-// uses-cert: stamp GOLD 0EC8-6E12-6794-87ED
+// uses-cert: stamp GOLD 50A6-3F4D-DC89-B470
 TEST(FsDiagCheckTest, IsNotRunUntilAStepLooked)
 {
     const Rig rig;
-    const api::DiagCheck got = rig.check.read();
-    EXPECT_EQ(got.name, "filesystem");
-    EXPECT_EQ(got.outcome, CheckOutcome::NotRun);
+    const diag::Reading got = rig.check.read();
+    EXPECT_EQ(got.outcome, Outcome::NotRun);
+    EXPECT_STREQ(got.detail.data(), "not_run");
 }
 
-// uses-cert: stamp GOLD FDC3-BA3E-489D-ACC7
-TEST(FsDiagCheckTest, PassesOnlyWhenMounted)
+// uses-cert: stamp GOLD D4C4-56EA-7BA8-ED22
+TEST(FsDiagCheckTest, PassesOnlyWhenMountedAndCarriesTheInstant)
 {
     Rig rig;
     rig.boot(storage_test::kGd25q128Answer);
-    EXPECT_EQ(rig.check.read().outcome, CheckOutcome::MeasuredOk);
+    rig.time.uptime = storage_test::kShownMount.value();
+    EXPECT_EQ(rig.check.read().outcome, Outcome::Passed);
+    EXPECT_EQ(rig.check.read().takenAtMs,
+              storage_test::kShownMount.value());
     Rig stranger;
     stranger.boot(storage_test::kStrangerAnswer);
-    EXPECT_EQ(stranger.check.read().outcome, CheckOutcome::MeasuredFailed);
-    EXPECT_EQ(stranger.check.read().detail, "unknown_part");
+    EXPECT_EQ(stranger.check.read().outcome, Outcome::Failed);
+    EXPECT_STREQ(stranger.check.read().detail.data(), "unknown_part");
 }
 
-// uses-cert: stamp GOLD 97D9-8607-A778-A2AC
-TEST(FsDiagCheckTest, IsNotRunWhileFormatting)
+/// Every state and reason, as the check answers them.
+// uses-cert: stamp GOLD 8CC5-1AEB-520F-C618
+TEST(FsDiagCheckTest, MapsEveryStateOfTheSnapshot)
 {
+    const core::Instant<core::ms> now{core::Delay<core::ms>{0}};
     FsSnapshot snapshot;
-    snapshot.state = FsState::Formatting;
     snapshot.diag.reason = FsReason::MountFailed;
-    EXPECT_EQ(storage_health::fsDiagOf(snapshot).outcome,
-              CheckOutcome::NotRun);
+    snapshot.state = FsState::Formatting;
+    const auto formatting = storage_health::fsReadingOf(snapshot, now);
+    EXPECT_EQ(formatting.outcome, Outcome::NotRun);
+    EXPECT_STREQ(formatting.detail.data(), "formatting");
+    snapshot.state = FsState::Unavailable;
+    const auto missing = storage_health::fsReadingOf(snapshot, now);
+    EXPECT_EQ(missing.outcome, Outcome::Failed);
+    EXPECT_STREQ(missing.detail.data(), "mount_failed");
 }
 
-// uses-cert: stamp GOLD C664-D432-4E53-49DE
+// uses-cert: stamp GOLD 0A1D-0218-1D33-6D4C
 TEST(FsDiagCheckTest, IsNotRunWhileABlankPartIsFormatted)
 {
     Rig rig;
@@ -175,11 +187,11 @@ TEST(FsDiagCheckTest, IsNotRunWhileABlankPartIsFormatted)
     rig.volume.mountResult =
         std::unexpected{platform::PlatformError::Driver};
     rig.volume.duringFormat = [&rig] {
-        EXPECT_EQ(rig.check.read().outcome, CheckOutcome::NotRun);
+        EXPECT_EQ(rig.check.read().outcome, Outcome::NotRun);
         rig.volume.mountResult = {};
     };
     rig.boot(storage_test::kGd25q128Answer);
-    EXPECT_EQ(rig.check.read().outcome, CheckOutcome::MeasuredOk);
+    EXPECT_EQ(rig.check.read().outcome, Outcome::Passed);
 }
 
 /// An update state that the test sets.

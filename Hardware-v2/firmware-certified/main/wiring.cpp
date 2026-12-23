@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5C59-ABD4-DFB8-7ACE
+// uses-cert: stamp-file GOLD 82A5-22D4-4A09-3854
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -269,7 +269,7 @@ PowerStores::PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs)
 }
 
 /// The task beats in the link monitor and ticks the power side.
-// uses-cert: stamp GOLD 4EB1-41CD-3FDC-941C
+// uses-cert: stamp GOLD 5072-452D-FB71-E5DF
 Services::Services(const ServicesParts& parts, const ServicesViews& views)
     : power(parts.platform, parts.storage.nvs),
       mdns(views.stack),
@@ -288,7 +288,7 @@ Services::Services(const ServicesParts& parts, const ServicesViews& views)
           PlayPorts{audio.ports.tuner, audio.ports.audio, radio.scan,
                     StationPorts{audio.services.library.stations,
                                  audio.services.library.stations}},
-          ApiSources{views.system, loop.fs})
+          views.system)
 {
 }
 
@@ -386,7 +386,7 @@ void openI2cBus(BusSide& bus)
 /// Opens the bus, loads the declared battery (an unreadable one stays No),
 /// runs the platform steps and registers their checks. A refused
 /// registration makes the peripheral summary fail; the boot goes on.
-// uses-cert: stamp GOLD 085F-E232-6FBF-D712
+// uses-cert: stamp GOLD 7E7F-039F-F0B0-65CA
 void runPlatformSteps(Board& board)
 {
     openI2cBus(board.base.platform.bus);
@@ -394,7 +394,7 @@ void runPlatformSteps(Board& board)
     power_shell::NvsBatteryFitment& fitment = board.services.power.fitment;
     static_cast<void>(fitment.load());
     const power::BatteryFitted fitted = fitment.fitted();
-    diagnostics.peripherals.start(fitted);
+    diagnostics.peripherals.start(fitted, kFilesystemPart);
     diagnostics.platformSteps.run();
     diagnostics.power.emplace(fitted);
     diagnostics.power->charger.onSafeConfig(
@@ -402,6 +402,8 @@ void runPlatformSteps(Board& board)
     registerPeripheralChecks(diagnostics);
     static_cast<void>(diagnostics.peripherals.add(
         diag::PeripheralCheck::FlashU3, board.services.loop.u3.check));
+    static_cast<void>(diagnostics.peripherals.add(
+        diag::PeripheralCheck::Filesystem, board.services.loop.fs.check));
     registerRadioChecks(board);
 }
 

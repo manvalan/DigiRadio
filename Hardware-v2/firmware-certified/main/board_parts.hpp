@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FAF3-78CB-891B-5526
+// uses-cert: stamp-file GOLD BFD3-80FC-6F86-B594
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -358,36 +358,23 @@ struct LongSide {
     boot_shell::IdfDeferringApi deferring;
 };
 
-/// What the board routes of the API read of the services.
-// uses-cert: stamp GOLD C0B5-AE48-73FC-564D
-struct ApiSources {
-    /// What the system routes take of the start.
-    const SystemSources& system;
-    /// The filesystem, one entry of the diagnostics.
-    const FsSide& fs;
-};
-
 /// GET /api/diag and what it reads.
-// uses-cert: stamp GOLD BD02-0A63-95C5-E75A
+// uses-cert: stamp GOLD 39D3-A367-E7E0-84C4
 struct DiagRoute {
-    /// Builds the sources over the diagnostics and the filesystem, and the
-    /// route over the gate.
-    DiagRoute(const ServicesParts& parts, const api::ICommandGate& gate,
-              const FsSide& fs);
+    /// Builds the source over the diagnostics, and the route over the gate.
+    DiagRoute(const ServicesParts& parts, const api::ICommandGate& gate);
 
     /// What GET /api/diag reads.
     composition::BoardDiagSource source;
-    /// The same, followed by the filesystem.
-    FsDiagEntry report;
     /// GET /api/diag.
     api::DiagEndpoint endpoint;
 };
 
 /// The routes about the board itself: its diagnostics and its system.
-// uses-cert: stamp GOLD C790-FDA6-C480-A6FB
+// uses-cert: stamp GOLD 85F3-C5B5-EC27-3CE1
 struct BoardRoutes {
     /// Builds both over what they read and the command gate.
-    BoardRoutes(const ServicesParts& parts, const ApiSources& sources,
+    BoardRoutes(const ServicesParts& parts, const SystemSources& sources,
                 const api::ICommandGate& gate);
 
     /// GET /api/diag.
@@ -400,12 +387,12 @@ struct BoardRoutes {
 /// station search and system. The other routes, long ones included, answer
 /// 503 not_composed until the stage that composes them; GET / serves the
 /// board or the setup page.
-// uses-cert: stamp GOLD 0635-CAFD-D5F8-290C
+// uses-cert: stamp GOLD 6319-A614-6640-3188
 struct ApiSide {
     /// Builds the routes over the power side, the diagnostics, the ports
-    /// of what plays and what the board routes read.
+    /// of what plays and what the system routes read.
     ApiSide(const ServicesParts& parts, PowerStores& power,
-            const PlayPorts& ports, const ApiSources& sources);
+            const PlayPorts& ports, const SystemSources& system);
 
     /// The answers of the routes not composed yet.
     NotComposed notComposed;

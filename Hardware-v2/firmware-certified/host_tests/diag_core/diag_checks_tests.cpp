@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 67E1-7CCD-6E26-BF09
+// uses-cert: stamp-file GOLD 10D4-F95D-357B-92A2
 /// @file
 /// Host tests of the expected list of checks and of a reading.
 
@@ -23,13 +23,13 @@ constexpr std::array kSheetChecks = {
     PeripheralCheck::Eui64,   PeripheralCheck::Dsp,
     PeripheralCheck::Radio,   PeripheralCheck::Bt,
     PeripheralCheck::Si4684Store, PeripheralCheck::AnalogGate,
-    PeripheralCheck::Battery};
+    PeripheralCheck::Battery, PeripheralCheck::Filesystem};
 
 /// Names as written by hand, in the same order.
 constexpr auto kSheetNames = std::to_array<std::string_view>({
     "charger", "gauge", "flash_u3", "flash_u7",    "eui64",
     "dsp",     "radio", "bt",       "si4684_store", "analog_gate",
-    "battery"});
+    "battery", "filesystem"});
 
 /// True when the value is one of the enumerators. GCC writes a value that
 /// has no enumerator as a cast, "(diag::PeripheralCheck)11".

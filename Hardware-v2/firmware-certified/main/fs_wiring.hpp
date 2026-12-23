@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7742-6930-495D-1E5C
+// uses-cert: stamp-file GOLD 965D-A11B-DF13-40BC
 /// @file
 /// The services loop of the board and the filesystem it serves: the volume
 /// on U3, the fs task and what health and diag read of them.
@@ -8,11 +8,11 @@
 #include <expected>
 #include <optional>
 
-#include "api/diag_source.hpp"
 #include "boot/health_section.hpp"
 #include "boot/periodic_compose.hpp"
 #include "boot/run_condition.hpp"
 #include "boot_shell/periodic_task.hpp"
+#include "diag/expected_checks.hpp"
 #include "storage/file_store.hpp"
 #include "storage/fs_mount.hpp"
 #include "storage/fs_service.hpp"
@@ -20,6 +20,7 @@
 #include "storage/stack_gauge.hpp"
 #include "storage/fs_worker.hpp"
 #include "storage_health/boot_ota_state.hpp"
+#include "storage_health/fs_diag_check.hpp"
 #include "storage_health/fs_task_gauges.hpp"
 #include "storage_shell/freertos_fs_queue.hpp"
 #include "storage_shell/idf_littlefs_api.hpp"
@@ -33,6 +34,11 @@ namespace firmware {
 
 struct FsSide;
 struct Link;
+
+/// This image composes the filesystem, so its check is expected. It stands
+/// here, with the composition it speaks of.
+inline constexpr diag::FilesystemPart kFilesystemPart =
+    diag::FilesystemPart::Composed;
 
 /// The library of the filesystem and the files it reaches.
 // uses-cert: stamp GOLD 7C58-E7D0-8CB0-105B
@@ -125,8 +131,9 @@ struct FsStack {
 
 /// The filesystem of the board. Its tick is the short step of the services
 /// loop.
-// uses-cert: stamp GOLD C679-6DD4-F597-EE3B
-struct FsSide final : public core::IPeriodic {
+// uses-cert: stamp GOLD 7D45-DDB8-937C-F6C3
+struct FsSide final : public core::IPeriodic,
+                      public storage::IFsStateSource {
     /// Builds what exists before the look at U3; touches nothing. U3 must
     /// outlive the filesystem.
     FsSide(Link& link, const boot::IOtaState& update, U3Side& u3) noexcept;
@@ -141,7 +148,7 @@ struct FsSide final : public core::IPeriodic {
     void tick(core::Instant<core::ms> now) override;
 
     /// The published state, Starting before start(). Any task may ask.
-    [[nodiscard]] storage::FsSnapshot snapshot() const;
+    [[nodiscard]] storage::FsSnapshot snapshot() const override;
 
     /// SPI3, the attach and the check of U3.
     U3Side& u3;
@@ -155,6 +162,8 @@ struct FsSide final : public core::IPeriodic {
     std::optional<FsStack> stack;
     /// The service, for the other tasks, once the stack is whole.
     std::atomic<const storage::FsService*> published{nullptr};
+    /// The "filesystem" check of the diagnostics, over this side.
+    storage_health::FsDiagCheck check;
 };
 
 /// The "fs" member of the health card. The web side holds it, so it is bound
@@ -173,25 +182,6 @@ public:
 
 private:
     const FsSide* side_{nullptr};
-};
-
-/// The diagnostics of the board followed by the "filesystem" entry.
-// uses-cert: stamp GOLD 45B0-158B-50A9-5D8C
-class FsDiagEntry final : public api::IDiagSource {
-public:
-    /// Both must outlive this object.
-    // uses-cert: stamp GOLD 4173-E59A-A1BE-FBC6
-    FsDiagEntry(const api::IDiagSource& board, const FsSide& side) noexcept
-        : board_{board}, side_{side}
-    {
-    }
-
-    [[nodiscard]] std::expected<api::DiagReport, api::PortFailure>
-    diagnostics() const override;
-
-private:
-    const api::IDiagSource& board_;
-    const FsSide& side_;
 };
 
 /// What the services task ticks, with U3 and the filesystem, which are two

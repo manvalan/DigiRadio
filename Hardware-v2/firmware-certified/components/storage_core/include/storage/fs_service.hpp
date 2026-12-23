@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5E0F-AE4D-FA3D-E297
+// uses-cert: stamp-file GOLD A0E4-D93F-0FF9-7199
 /// @file
 /// The one owner of the filesystem: it mounts on the step of the services,
 /// formats on the fs task, and serves files and state to every task.
@@ -25,8 +25,8 @@
 namespace storage {
 
 /// Serialises mount, format and files.
-// uses-cert: stamp GOLD B8E6-420E-0778-7025
-class FsService final : public IFileStore {
+// uses-cert: stamp GOLD CE2C-C98D-1567-7A09
+class FsService final : public IFileStore, public IFsStateSource {
 public:
     /// What the service works with. All must outlive it.
     // uses-cert: stamp GOLD E427-53B2-89BA-9BCD
@@ -72,7 +72,7 @@ public:
 
     /// The latest state, with the measures as they are now. It does not
     /// block on a mount or a format.
-    [[nodiscard]] FsSnapshot snapshot() const;
+    [[nodiscard]] FsSnapshot snapshot() const override;
 
     [[nodiscard]] std::expected<ReplaceOutcome, FsFileError> replace(
         const FileName& name, std::span<const std::uint8_t> data) override;

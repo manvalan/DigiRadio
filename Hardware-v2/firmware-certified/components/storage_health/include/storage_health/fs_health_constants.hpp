@@ -1,6 +1,6 @@
-// uses-cert: stamp-file GOLD 543C-8D3B-B68D-9D8D
+// uses-cert: stamp-file GOLD 36EE-E876-79BF-F8E4
 /// @file
-/// Words of the "fs" health member and of the filesystem check. This file
+/// Words of the "fs" health member, which the filesystem check reuses. This
 /// holds values only.
 #pragma once
 
@@ -11,7 +11,6 @@
 namespace storage_health {
 
 inline constexpr std::string_view kSectionName = "fs";
-inline constexpr std::string_view kCheckName = "filesystem";
 
 /// In the order of storage::FsTarget.
 inline constexpr std::array<std::string_view, 2> kTargetNames{"external",
