@@ -4247,3 +4247,14 @@ add_executable(brownout_tally_tests boot_core/brownout_tally_tests.cpp)
 target_include_directories(brownout_tally_tests PRIVATE boot_core)
 target_link_libraries(brownout_tally_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME brownout_tally_tests COMMAND brownout_tally_tests)
+
+# ---- chip states of the health card, from the diagnostics ----------------
+target_sources(composition PRIVATE
+  ../components/composition/src/chip_identity_source.cpp)
+add_executable(chip_identity_source_tests
+  composition/chip_identity_source_tests.cpp)
+target_include_directories(chip_identity_source_tests PRIVATE diag_core
+  boot_core)
+target_link_libraries(chip_identity_source_tests PRIVATE composition net_api
+  GTest::gtest_main)
+add_test(NAME chip_identity_source_tests COMMAND chip_identity_source_tests)
