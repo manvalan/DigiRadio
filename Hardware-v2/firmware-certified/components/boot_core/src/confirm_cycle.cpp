@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4971-E070-5C13-94A1
+// uses-cert: stamp-file GOLD 8576-BC43-766B-9414
 /// @file
 /// Confirm cycle: builds the snapshot, asks the policy, applies the answer.
 
@@ -29,9 +29,9 @@ void ConfirmCycle::recheckIfDue(core::Instant<core::ms> now)
     lastRecheck_ = now;
 }
 
-/// The site is asked after the decision, with the progress released: a slow
-/// answer does not hold the route, and the consent it gives is used by the
-/// next step.
+/// The site is asked after the decision: its answer counts from the next
+/// step. The hook takes the progress itself, so it is asked once decide()
+/// has released it.
 // uses-cert: stamp GOLD D50E-C080-6835-0D9E
 std::expected<void, BootError> ConfirmCycle::step(core::Instant<core::ms> now)
 {
