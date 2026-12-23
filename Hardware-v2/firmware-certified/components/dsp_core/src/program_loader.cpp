@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 769E-7F8C-0192-4B61
+// uses-cert: stamp-file GOLD BCC8-1DF2-F826-D6CD
 /// @file
 /// Download of the DSP program image.
 
@@ -67,10 +67,10 @@ Block boardBlock(std::span<const std::uint8_t> rest, std::uint16_t address,
 
 /// True when the chip answered and its core is not running yet: a silent or
 /// idle word may still change, a bus error will not be waited out.
-// uses-cert: stamp GOLD 5388-141A-202C-0A21
+// uses-cert: stamp GOLD 8CB4-E7CB-1D0F-7C65
 bool isCorePending(const RegisterRead& status)
 {
-    return status && !isRunningState(*status);
+    return status && !isRunningState(CoreStatusWord{*status});
 }
 
 }  // namespace

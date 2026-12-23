@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C4DD-A4C1-9E76-8EF1
+// uses-cert: stamp-file GOLD FB50-A361-D1F0-A874
 /// @file
 /// Timing and policy values of the boot path.
 #pragma once
@@ -72,6 +72,18 @@ static_assert(kRecheckPeriod >= kConfirmPoll,
 
 /// Silence of a supervised task after which it counts as stuck.
 constexpr core::Delay<core::ms> kHeartbeatTimeout{10000};
+
+/// Longest time the question to the release site may take, the hash of the
+/// running image included. It runs in the confirm task between two beats,
+/// with the confirm poll and the rest of the step: hence the margin under the
+/// heartbeat timeout. Direttore E (U6) must static_assert that the sum of
+/// their timeouts (DNS + TLS + read of the manifest) plus the hash is
+/// <= kSiteConsentMaxDuration. The hash (esp_partition_get_sha256 on about
+/// 1.5 MB) is still to be measured on the board.
+constexpr core::Delay<core::ms> kSiteConsentMaxDuration{7000};
+
+static_assert(kSiteConsentMaxDuration < kHeartbeatTimeout,
+              "the question to the site must not stop the heartbeat");
 
 /// Number of self-test checks the boot path records, one per CheckId.
 constexpr std::size_t kCheckCount = 7;

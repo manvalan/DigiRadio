@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9053-902B-7134-4D5C
+// uses-cert: stamp-file GOLD 9314-0A8C-A344-D8B8
 // The way of an image into the radio: to the safe image, through its
 // access point into the other slot, then back to the home network.
 "use strict";
@@ -15,9 +15,28 @@
       this.clock = { sleep, now };
     }
 
-    // Sends the radio to the safe image.
-    // uses-cert: stamp GOLD FF7C-93B4-0397-E90E
+    // Why the radio must not leave for the safe image now, or null. It is
+    // asked again here: the copy is made while the page is open.
+    // uses-cert: stamp GOLD 9D69-C7E3-8A64-635E
+    async unready() {
+      const info = await this.radio.version();
+      if (!info) {
+        return DR.messages.unheard();
+      }
+      return info.safe_network === "copied" ? null :
+        DR.messages.notCopied(info.safe_network_reason);
+    }
+
+    // Sends the radio to the safe image, if it can join the home network
+    // from there.
+    // uses-cert: stamp GOLD 683E-66A5-E1A4-EBEE
     async leave(release) {
+      return await this.unready() || this.depart(release);
+    }
+
+    // The one request that moves the radio.
+    // uses-cert: stamp GOLD C01C-F8D9-1058-AFAC
+    async depart(release) {
       const answer = await this.radio.enterSafe();
       if (answer === "refused") {
         return DR.messages.refused();

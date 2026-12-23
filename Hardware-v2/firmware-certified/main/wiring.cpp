@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8372-7836-92C8-D133
+// uses-cert: stamp-file GOLD 2236-BB8A-AFC1-88EF
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -287,11 +287,11 @@ PowerStores::PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs)
 }
 
 /// The task beats in the link monitor and ticks the power side.
-// uses-cert: stamp GOLD 0CFF-1006-837A-2073
+// uses-cert: stamp GOLD 20EC-E5FD-E504-66B8
 Services::Services(const ServicesParts& parts, const ServicesViews& views)
     : power(parts.platform, parts.storage.nvs),
-      mdns(views.stack),
-      audio(parts, views.analog, mdns.paced),
+      upkeep(parts, views),
+      audio(parts, views.analog, upkeep.work),
       loop(power.side, audio.loop),
       task(parts.link.tasks,
            boot_shell::PeriodicParts{loop.work, parts.link.monitor,
@@ -304,20 +304,12 @@ Services::Services(const ServicesParts& parts, const ServicesViews& views)
       radio(parts, views.analog),
       api(parts, power,
           PlayPorts{audio.ports.tuner, audio.ports.audio, radio.scan,
-                    StationPorts{audio.services.library.stations,
-                                 audio.services.library.stations},
+                    stationPortsOf(audio, parts.link.clock),
                     views.bluetooth},
-          views.system)
+          ApiStart{views.system, upkeep.longWork})
 {
 }
 
-/// The name is read from the station address once the stack runs.
-// uses-cert: stamp GOLD 9BCB-11F8-D85D-226D
-MdnsSide::MdnsSide(const boot::NetworkStackStatusCell& stack) noexcept
-    : announcement(api, mac, stack),
-      paced(announcement, kMdnsRetryPeriod)
-{
-}
 
 /// The groups every other group stands on, in dependency order.
 // uses-cert: stamp GOLD 0A8A-C5E9-4C71-AC70
@@ -356,8 +348,28 @@ BleSide::BleSide(const BleSideParts& parts)
 {
 }
 
+namespace {
+
+/// What the services read of the groups built before them.
+// uses-cert: stamp GOLD 12C7-3BBE-4B23-2CA8
+ServicesViews servicesViews(Foundations& base, Web& web, Seams& seams)
+{
+    return ServicesViews{base.maintenance.start.stackStatus,
+                         base.confirmation.analog,
+                         SystemSources{base.confirmation,
+                                       base.maintenance.stores.sink,
+                                       base.roaming.update,
+                                       web.recoveryEndpoint,
+                                       base.maintenance.start.apState,
+                                       seams.radio.scan},
+                         base.confirmation.gate.site.job,
+                         base.bluetooth.speaker.ports()};
+}
+
+}  // namespace
+
 /// Builds the groups in the order they depend on each other.
-// uses-cert: stamp GOLD 4178-59F2-F991-7C32
+// uses-cert: stamp GOLD 60C2-004E-40E9-D6C9
 Board::Board()
     : base(seams),
       web(base, seams.radio),
@@ -369,15 +381,7 @@ Board::Board()
       services(ServicesParts{base.platform, seams.storage, base.link,
                              supervision.run, seams.radio.http, diagnostics,
                              web.members.identity},
-               ServicesViews{base.maintenance.start.stackStatus,
-                             base.confirmation.analog,
-                             SystemSources{base.confirmation,
-                                           base.maintenance.stores.sink,
-                                           base.roaming.update,
-                                           web.recoveryEndpoint,
-                                           base.maintenance.start.apState,
-                                           seams.radio.scan},
-                             base.bluetooth.speaker.ports()}),
+               servicesViews(base, web, seams)),
       ble(BleSideParts{base.maintenance, base.bluetooth, web, base.link,
                      supervision})
 {
@@ -435,7 +439,7 @@ void runPlatformSteps(Board& board)
 /// continue.
 /// U3 is looked at before the services task, which watches it.
 /// The alert line is made an input first: R11 pulls it up.
-// uses-cert: stamp GOLD 6302-6FA7-666E-473F
+// uses-cert: stamp GOLD F454-C3C2-E7B9-92C6
 void startServices(Board& board)
 {
     static_cast<void>(board.base.platform.charge.alertPin.releaseToHighZ());
@@ -448,7 +452,7 @@ void startServices(Board& board)
                       &board.diagnostics.power->gauge}});
     services.loop.u3.start(board.base.link.clock);
     static_cast<void>(services.task.start());
-    static_cast<void>(services.api.longWork.worker.start());
+    static_cast<void>(services.upkeep.longWork.worker.start());
     static_cast<void>(services.api.server.start());
 }
 
