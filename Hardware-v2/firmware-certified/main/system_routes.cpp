@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 64A5-1D7D-EA56-D366
+// uses-cert: stamp-file GOLD F3EE-E07F-989B-4CD5
 /// @file
 /// Construction of the system routes of the API.
 #include "wiring.hpp"
@@ -8,13 +8,14 @@
 namespace firmware {
 
 /// The image is read through the OTA seam, which also gives its state.
-// uses-cert: stamp GOLD D6A6-BCBC-FA6A-F213
+// uses-cert: stamp GOLD 2400-CB50-9E6C-1469
 VersionSources::VersionSources(const ServicesParts& parts,
                                const SystemSources& start)
     : image(boot_shell::RunningImageSources{
           release, start.confirmation.gate.digest, parts.storage.ota,
           parts.storage.ota}),
       station(parts.link.station),
+      safeNetwork(start.safeCopy),
       features(composition::kComposedRouteGroups)
 {
 }
