@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E820-A3E0-8BBB-E6FB
+// uses-cert: stamp-file GOLD 075A-7358-F220-278B
 /// @file
 /// Memory, selector and restore wired as main/ wires them, over fake ports.
 #pragma once
@@ -31,7 +31,7 @@ struct RememberedRig {
 };
 
 /// The restore over the real selector; the analog supply starts off.
-// uses-cert: stamp GOLD 31F1-576A-F1CC-E893
+// uses-cert: stamp GOLD DBF1-19CD-B26B-E957
 struct ListeningRig : RememberedRig {
     /// Switches the supply off before anything reads it.
     // uses-cert: stamp GOLD 24B6-2044-C0C6-8B90
@@ -47,8 +47,9 @@ struct ListeningRig : RememberedRig {
     /// The selection as the restore asks for it.
     compose::SelectorResume source{selector, memory};
     /// The real restore.
+    svc::ResumeRamp ramp{board.volume_};
     svc::PlaybackResume resume{
-        {memory, board.volume_, source, tuner, cycle}};
+        {memory, board.volume_, source, tuner, cycle, ramp}};
 };
 
 }  // namespace compose_test

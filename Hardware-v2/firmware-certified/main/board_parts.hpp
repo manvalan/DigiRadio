@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E29E-7999-82E6-DD0C
+// uses-cert: stamp-file GOLD 7B55-F27A-B8F6-8A5F
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -69,7 +69,7 @@ struct StorageSeams;
 
 /// Members of the health route that the web side owns: the identity the
 /// app reads, the recovery section and the password record section.
-// uses-cert: stamp GOLD 7F06-9F7F-F3BA-28A2
+// uses-cert: stamp GOLD D837-71D6-D41B-05CC
 struct HealthMembers {
     /// Reads the running image and binds the recovery section to the
     /// safe-return state of the start.
@@ -86,6 +86,9 @@ struct HealthMembers {
     radio_health::RadioHealthBridge radio;
     /// "radio" section of the health route, over the bridge.
     radio_health::RadioHealthSection radioSection{radio};
+    /// "services" section of the health route, bound once the start loaded
+    /// the services.
+    ServicesHealthBridge services;
 };
 
 /// What the self-test and the platform steps are built over.
@@ -415,7 +418,7 @@ struct MdnsSide {
 
 /// The services task, the power side and the announcement it ticks, and the
 /// application API.
-// uses-cert: stamp GOLD 4FC1-55BA-0D33-4A88
+// uses-cert: stamp GOLD 6CB0-0CE7-6226-D9C0
 struct Services {
     /// Builds the power side, the announcement, the task, the radio side
     /// and the API over the views of the start; starts nothing.
@@ -425,12 +428,14 @@ struct Services {
     PowerStores power;
     /// The announcement on the local network.
     MdnsSide mdns;
-    /// The power side, then the announcement, at every period.
+    /// SPI2, the DSP and the services of the radio; before the loop, whose
+    /// work ends in them.
+    AudioSide audio;
+    /// The power side, then the announcement and the services, at every
+    /// period.
     boot::PeriodicPair work;
     /// The services loop, its own supervised task.
     boot_shell::PeriodicTask task;
-    /// SPI2, shared by the tuner and the DSP, and the DSP.
-    AudioSide audio;
     /// The radio and its tuner port.
     RadioSide radio;
     /// The application API.

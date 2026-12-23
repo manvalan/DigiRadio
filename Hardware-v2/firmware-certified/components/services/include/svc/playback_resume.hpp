@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3772-C74E-0F9F-85B9
+// uses-cert: stamp-file GOLD 0FDF-5F1A-0F95-3B11
 /// @file
 /// Brings volume, source and station back at every switch-on of the analog
 /// supply.
@@ -12,6 +12,7 @@
 #include "core/power_epoch.hpp"
 #include "svc/analog_cycle.hpp"
 #include "svc/playback_view.hpp"
+#include "svc/resume_ramp.hpp"
 #include "svc/resume_status.hpp"
 #include "svc/source_resume.hpp"
 #include "svc/tune_target_port.hpp"
@@ -24,24 +25,28 @@ enum class ResumeError : std::uint8_t { Volume, Source, Tune };
 
 /// Everything the restore reads and drives. It can neither switch the
 /// analog supply nor record a choice.
-// uses-cert: stamp GOLD B603-A4E6-1071-10F1
+// uses-cert: stamp GOLD C6E0-0DEA-D3C4-9945
 struct ResumePorts {
     const IPlaybackView& view;
     IVolume& volume;
     ISourceResume& source;
     ITuneTarget& tuner;
     const IAnalogCycle& analog;
+    IResumeRamp& ramp;
 };
 
-/// Applies the start-up volume, then lets the source unmute, then tunes.
-// uses-cert: stamp GOLD B404-036B-901B-4C7F
+/// Applies the start-up volume, then lets the source unmute, starts the
+/// climb back to the saved volume and tunes.
+// uses-cert: stamp GOLD 26E7-87F8-F22A-E597
 class PlaybackResume final : public IResumeStatus {
 public:
     /// The ports must outlive this.
     explicit PlaybackResume(ResumePorts ports);
 
     /// Does what is still to do; call it from the services loop. A failed
-    /// step is reported and tried again after kResumeRetry.
+    /// step is reported and tried again after kResumeRetry. A tuner that is
+    /// not ready is waited for without limit; a station refused or
+    /// unanswered kResumeTuneAttempts times is given up (Failed).
     [[nodiscard]] std::expected<void, ResumeError>
     step(core::Instant<core::ms> now);
 
@@ -68,10 +73,14 @@ private:
     /// Tunes the last station, if there is one.
     [[nodiscard]] std::expected<void, ResumeError> restoreStation();
 
+    /// Counts a tune the radio answered badly, and gives up at the limit.
+    void countRefusal(TuneError error) noexcept;
+
     ResumePorts ports_;
     std::optional<core::PowerEpoch> epoch_;
     ResumeStage stage_{ResumeStage::WaitingAnalog};
     std::optional<core::Instant<core::ms>> failedAt_;
+    std::uint8_t refusals_{0};
 };
 
 }  // namespace svc
