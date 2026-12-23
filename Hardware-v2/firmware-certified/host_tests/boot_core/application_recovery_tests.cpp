@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0106-2195-5F79-D9A2
+// uses-cert: stamp-file GOLD 8CB5-5968-92CD-D3C3
 /// @file
 /// Host tests of the start order around the recovery: how long the button is
 /// followed after the window.
@@ -17,12 +17,12 @@ namespace {
 enum class Contact { Steady, Chattering };
 
 /// The one press of a scripted button, in time since the start of the window.
-// uses-cert: stamp GOLD 3DBE-CD50-056F-ADD0
+// uses-cert: stamp GOLD A454-74B2-134A-1E1D
 struct Press {
     /// Start of the press.
-    core::Delay<core::ms> from;
+    core::Delay<core::ms> from{0};
     /// First instant after the press.
-    core::Delay<core::ms> until;
+    core::Delay<core::ms> until{0};
     /// Whether the contact bounces at every sample.
     Contact contact = Contact::Steady;
 };
@@ -34,6 +34,21 @@ Press heldFrom(core::Delay<core::ms> from)
     return Press{from, from + boot::kRecoveryHold + boot::kButtonPoll};
 }
 
+/// A press from the given instant, sampled for the last time after the given
+/// hold.
+// uses-cert: stamp GOLD 103E-99DC-DD3B-EA0E
+Press pressedFor(core::Delay<core::ms> from, core::Delay<core::ms> hold)
+{
+    return Press{from, from + hold + boot::kButtonPoll};
+}
+
+/// Whether the press covers the given instant.
+// uses-cert: stamp GOLD D185-BC12-BBC5-56A4
+bool covers(const Press& press, core::Delay<core::ms> now)
+{
+    return now >= press.from && now < press.until;
+}
+
 /// Time the start has spent between samples of the button.
 // uses-cert: stamp GOLD 1CA9-563B-F1D3-16F0
 core::Delay<core::ms> waited(const fakes::CallLog& log)
@@ -42,55 +57,59 @@ core::Delay<core::ms> waited(const fakes::CallLog& log)
            static_cast<std::uint32_t>(log.countOf("delay.wait"));
 }
 
-/// BOOT button that follows a press, on the time the start has waited.
-// uses-cert: stamp GOLD DEF1-07A4-A89A-FA8F
+/// BOOT button that follows up to two presses, on the time the start waited.
+// uses-cert: stamp GOLD E2F2-49DB-C543-067B
 class ScriptedButton : public boot::IButton {
 public:
-    /// Binds the button to the log and to the press it plays.
-    // uses-cert: stamp GOLD 135C-F0F3-AEA4-0AAF
-    ScriptedButton(fakes::CallLog& log, Press press) noexcept
-        : log_(log), press_(press)
+    /// Binds the button to the log and to the presses it plays.
+    // uses-cert: stamp GOLD 4637-2BF5-C6FB-A19E
+    ScriptedButton(fakes::CallLog& log, Press press, Press again) noexcept
+        : log_(log), press_(press), again_(again)
     {
     }
 
     /// Level of the button at this read; every read is logged.
-    // uses-cert: stamp GOLD C1C1-AF7E-F866-3ABA
+    // uses-cert: stamp GOLD A749-BF76-9F35-CB87
     [[nodiscard]] boot::ButtonLevel read() const override
     {
         const core::Delay<core::ms> now = waited(log_);
         log_.record("button.read");
-        if (now < press_.from || now >= press_.until) {
-            return boot::ButtonLevel::Released;
+        if (covers(press_, now)) {
+            return levelInPress(press_, now);
         }
-        return levelInPress(now);
+        if (covers(again_, now)) {
+            return levelInPress(again_, now);
+        }
+        return boot::ButtonLevel::Released;
     }
 
 private:
-    // uses-cert: stamp GOLD F645-24E7-EEB2-A306
-    [[nodiscard]] boot::ButtonLevel levelInPress(
-        core::Delay<core::ms> now) const
+    // uses-cert: stamp GOLD 68F1-BF46-F110-6530
+    [[nodiscard]] static boot::ButtonLevel levelInPress(
+        const Press& press, core::Delay<core::ms> now)
     {
         const std::uint32_t poll =
-            (now - press_.from).value() / boot::kButtonPoll.value();
+            (now - press.from).value() / boot::kButtonPoll.value();
         const bool open =
-            press_.contact == Contact::Chattering && poll % 2 == 1;
+            press.contact == Contact::Chattering && poll % 2 == 1;
         return open ? boot::ButtonLevel::Released : boot::ButtonLevel::Pressed;
     }
 
     fakes::CallLog& log_;
     Press press_;
+    Press again_;
 };
 
-/// A board whose BOOT button plays one press over the recovery window.
-// uses-cert: stamp GOLD EC25-9CBE-5D94-14F7
+/// A board whose BOOT button plays its presses over the recovery window.
+// uses-cert: stamp GOLD 605F-EF8C-E634-64C3
 class TimedPressTest : public ApplicationTest {
 protected:
-    /// Runs the start order with the button following the press.
-    // uses-cert: stamp GOLD 4E2D-CF6A-DD82-DC8E
+    /// Runs the start order with the button following the presses.
+    // uses-cert: stamp GOLD E49B-3747-5345-2C33
     [[nodiscard]] std::expected<boot::StartOutcome, boot::BootError> startWith(
-        Press press)
+        Press press, Press again = Press{})
     {
-        ScriptedButton button(log_, press);
+        ScriptedButton button(log_, press, again);
         boot::Services wired = services();
         boot::Application app(boot::Services{
             wired.guard, recoveryWith(button), wired.network, wired.health,
@@ -163,6 +182,112 @@ TEST_F(TimedPressTest, ChatteringContactEndsWithinTheLimit)
     ASSERT_TRUE(outcome.has_value());
     EXPECT_EQ(*outcome, boot::StartOutcome::SafeRequested);
     EXPECT_LE(waited(log_), boot_test::kExpectedSamplingLimit);
+}
+
+/// With no press the start leaves the window when it closes.
+// uses-cert: stamp GOLD CE91-789B-384F-A24D
+TEST_F(TimedPressTest, NoPressLeavesAtTheWindow)
+{
+    const auto outcome = startWith(Press{});
+    ASSERT_TRUE(outcome.has_value());
+    EXPECT_EQ(*outcome, boot::StartOutcome::Continued);
+    EXPECT_EQ(waited(log_), boot_test::kExpectedWindow);
+}
+
+/// Ten seconds held from a press begun in the window go to safe.
+// uses-cert: stamp GOLD ABD4-8F84-FA2F-C2F1
+TEST_F(TimedPressTest, TenSecondsHeldGoesToSafe)
+{
+    const auto outcome = startWith(
+        pressedFor(boot_test::kLatePress, boot_test::kExpectedHold));
+    ASSERT_TRUE(outcome.has_value());
+    EXPECT_EQ(*outcome, boot::StartOutcome::SafeRequested);
+    EXPECT_EQ(log_.countOf("control.selectSlot.1"), 1U);
+    EXPECT_EQ(waited(log_),
+              boot_test::kLatePress + boot_test::kExpectedHold);
+}
+
+/// A press let go just before ten seconds does nothing.
+// uses-cert: stamp GOLD 2777-FA21-DC74-2D64
+TEST_F(TimedPressTest, NinePointNineSecondsHeldDoesNothing)
+{
+    const auto outcome = startWith(
+        Press{boot_test::kLatePress,
+              boot_test::kLatePress + boot_test::kShortHold});
+    ASSERT_TRUE(outcome.has_value());
+    EXPECT_EQ(*outcome, boot::StartOutcome::Continued);
+    EXPECT_EQ(log_.countOf("control.selectSlot.1"), 0U);
+}
+
+/// A press let go at nine seconds of hold does nothing.
+// uses-cert: stamp GOLD 075D-D875-7B7D-42A7
+TEST_F(TimedPressTest, ReleasedAtNineSecondsDoesNothing)
+{
+    const auto outcome = startWith(
+        Press{boot_test::kLatePress,
+              boot_test::kLatePress + boot_test::kEarlyReleaseHold});
+    ASSERT_TRUE(outcome.has_value());
+    EXPECT_EQ(*outcome, boot::StartOutcome::Continued);
+    EXPECT_EQ(log_.countOf("control.selectSlot.1"), 0U);
+}
+
+/// A press begun after the window, however long, does nothing.
+// uses-cert: stamp GOLD 6F12-98B9-126A-96A8
+TEST_F(TimedPressTest, PressAfterTheWindowDoesNothing)
+{
+    const auto outcome = startWith(
+        pressedFor(boot_test::kPressAfterWindow, boot_test::kExpectedHold));
+    ASSERT_TRUE(outcome.has_value());
+    EXPECT_EQ(*outcome, boot::StartOutcome::Continued);
+    EXPECT_EQ(waited(log_), boot_test::kExpectedWindow);
+}
+
+/// A new press inside the window starts its hold from zero.
+// uses-cert: stamp GOLD C7B2-E133-961E-5FD1
+TEST_F(TimedPressTest, NewPressInTheWindowStartsFromZero)
+{
+    const auto outcome = startWith(
+        Press{boot_test::kFirstPress, boot_test::kFirstRelease},
+        pressedFor(boot_test::kSecondPress, boot_test::kExpectedHold));
+    ASSERT_TRUE(outcome.has_value());
+    EXPECT_EQ(*outcome, boot::StartOutcome::SafeRequested);
+    EXPECT_EQ(waited(log_), boot_test::kSecondPressCompleted);
+}
+
+/// The time of a press that was let go is not added to the next one.
+// uses-cert: stamp GOLD A53E-1D2E-54D0-B6F9
+TEST_F(TimedPressTest, TwoShortPressesDoNotAddUp)
+{
+    const auto outcome = startWith(
+        Press{boot_test::kFirstPress, boot_test::kFirstRelease},
+        pressedFor(boot_test::kSecondPress, boot_test::kPartialHold));
+    ASSERT_TRUE(outcome.has_value());
+    EXPECT_EQ(*outcome, boot::StartOutcome::Continued);
+    EXPECT_EQ(log_.countOf("control.selectSlot.1"), 0U);
+}
+
+/// A new press begun after the window does not count.
+// uses-cert: stamp GOLD 6458-9DCE-D208-E90D
+TEST_F(TimedPressTest, NewPressAfterTheWindowDoesNotCount)
+{
+    const auto outcome = startWith(
+        Press{boot_test::kFirstPress, boot_test::kFirstRelease},
+        pressedFor(boot_test::kPressAfterWindow, boot_test::kExpectedHold));
+    ASSERT_TRUE(outcome.has_value());
+    EXPECT_EQ(*outcome, boot::StartOutcome::Continued);
+    EXPECT_EQ(log_.countOf("control.selectSlot.1"), 0U);
+}
+
+/// Held from the start of the window, the hold alone decides. On the board
+/// this gesture may not reach the firmware: host logic only.
+// uses-cert: stamp GOLD 8725-359F-2347-234B
+TEST_F(TimedPressTest, HeldFromTheStartGoesToSafe)
+{
+    const auto outcome = startWith(
+        pressedFor(core::Delay<core::ms>{0}, boot_test::kExpectedHold));
+    ASSERT_TRUE(outcome.has_value());
+    EXPECT_EQ(*outcome, boot::StartOutcome::SafeRequested);
+    EXPECT_EQ(waited(log_), boot_test::kExpectedHold);
 }
 
 /// The hard limit of the sampling is the window plus the hold.

@@ -11,7 +11,7 @@ namespace storage {
 
 /// Wakes U3, reads its ID and, for a part of kU3Parts, waits until it is
 /// idle. After a probe nothing else of this driver may talk to U3.
-// uses-cert: stamp GOLD 384D-C480-6D6C-68B3
+// uses-cert: stamp GOLD F3BF-8955-5A1C-EB55
 class U3Prober {
 public:
     /// Uses the driver and the bring-up, which must outlive this object.

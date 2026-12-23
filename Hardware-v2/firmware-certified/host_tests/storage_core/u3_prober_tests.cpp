@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F76D-A48B-0F05-9528
+// uses-cert: stamp-file GOLD A115-18EE-2169-11A8
 /// @file
 /// Host tests of the bring-up and of the single probe of U3.
 
@@ -61,27 +61,28 @@ void expectProbe(Rig& rig, ProbeStatus status)
     EXPECT_EQ(rig.prober.probe().status(), status);
 }
 
-// uses-cert: stamp GOLD 6280-4538-28CE-84FD
+// uses-cert: stamp GOLD 4FBD-C92E-31AB-37A1
 TEST(U3Prober, WakesThePartBeforeItReadsTheId)
 {
     Rig rig{storage_test::kGd25q128Answer};
     const auto probe = rig.prober.probe();
-    ASSERT_GE(rig.spi.frames().size(), 2U);
+    ASSERT_GE(rig.spi.frames().size(), storage_test::kLookFrames);
     EXPECT_EQ(rig.spi.frames()[0],
               (Frame{storage::kOpReleasePowerDown}));
-    EXPECT_EQ(rig.spi.frames()[1].front(), storage::kOpReadJedecId);
+    EXPECT_EQ(rig.spi.frames()[1].front(), storage::kOpReadStatus);
+    EXPECT_EQ(rig.spi.frames()[2].front(), storage::kOpReadJedecId);
     EXPECT_GE(rig.time.nowMs(), storage::kReleaseWaitMs);
     EXPECT_EQ(probe.status(), ProbeStatus::Read);
     EXPECT_EQ(probe.id(),
               storage::parseJedecId(storage_test::kGd25q128Answer));
 }
 
-// uses-cert: stamp GOLD 2BED-511E-5E2E-E5DF
+// uses-cert: stamp GOLD 2132-006B-A966-C32A
 TEST(U3Prober, ReportsAForeignIdAsReadAndSendsNothingMore)
 {
     Rig rig{storage_test::kStrangerAnswer};
     expectProbe(rig, ProbeStatus::Read);
-    EXPECT_EQ(rig.spi.frames().size(), 2U);
+    EXPECT_EQ(rig.spi.frames().size(), storage_test::kLookFrames);
 }
 
 // uses-cert: stamp GOLD 92E2-D72D-A318-F58D
@@ -115,6 +116,22 @@ TEST(U3Prober, WaitsForAWriteThatIsStillRunning)
     leaveErasing(rig, 2);
     expectProbe(rig, ProbeStatus::Read);
     EXPECT_GT(rig.time.yields(), 1U);
+}
+
+// uses-cert: stamp GOLD CB5A-7E35-AFD2-9902
+TEST(U3Prober, ReadsNoIdBeforeAWriteThatWasRunningHasEnded)
+{
+    Rig rig{storage_test::kGd25q128Answer};
+    leaveErasing(rig, 2);
+    const std::size_t before = rig.spi.frames().size();
+    expectProbe(rig, ProbeStatus::Read);
+    const auto& frames = rig.spi.frames();
+    ASSERT_GT(frames.size(), before + storage_test::kSettleReads);
+    for (std::size_t i = 0; i < storage_test::kSettleReads; ++i) {
+        EXPECT_EQ(frames[before + 1 + i].front(), storage::kOpReadStatus);
+    }
+    EXPECT_EQ(frames[before + 1 + storage_test::kSettleReads].front(),
+              storage::kOpReadJedecId);
 }
 
 // uses-cert: stamp GOLD CFF6-5C24-3A40-D574

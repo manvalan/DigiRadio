@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1048-EB34-8D4F-E70B
+// uses-cert: stamp-file GOLD D983-8276-89C5-168B
 /// @file
 /// Read the ID again, or publish the failure of the volume.
 #include "diag_board/u3_watch.hpp"
@@ -7,9 +7,12 @@
 
 namespace diag {
 
-// uses-cert: stamp GOLD 0294-9927-EAD7-5F7D
+// uses-cert: stamp GOLD AF08-9F83-8818-16C8
 void U3Watch::booted(const storage::U3Look& look, core::Instant<core::ms> at)
 {
+    if (look.idle) {
+        flash_.noteIdleSample(*look.idle);
+    }
     flash_.onIdentify(look.outcome, look.identity, at);
     if (flash_.read().outcome == Outcome::Passed) {
         passed_.emplace(look);

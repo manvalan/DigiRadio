@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A19E-2F89-8A39-D401
+// uses-cert: stamp-file GOLD FB50-A361-D1F0-A874
 /// @file
 /// Timing and policy values of the boot path.
 #pragma once
@@ -15,14 +15,19 @@ namespace boot {
 /// safe image.
 constexpr core::Delay<core::ms> kRecoveryWindow{5000};
 
-/// Time BOOT must stay pressed to pick the safe image. The press must start
-/// inside the recovery window; the hold may end after it.
-constexpr core::Delay<core::ms> kRecoveryHold{3000};
+/// Time BOOT must stay pressed, without a break, to pick the safe image: ten
+/// seconds, because BOOT is also the on/off key of the radio (Michele,
+/// 23/12). The press must start inside the recovery window; the hold may end
+/// after it.
+constexpr core::Delay<core::ms> kRecoveryHold{10000};
 
 /// Hard end of the sampling of the button: the latest a press that started
 /// inside the window can complete its hold.
 constexpr core::Delay<core::ms> kRecoverySamplingLimit =
     kRecoveryWindow + kRecoveryHold;
+
+static_assert(kRecoverySamplingLimit - kRecoveryWindow >= kRecoveryHold,
+              "a press begun as the window closes must be able to complete");
 
 /// Sampling period of the BOOT button during the recovery window.
 constexpr core::Delay<core::ms> kButtonPoll{20};

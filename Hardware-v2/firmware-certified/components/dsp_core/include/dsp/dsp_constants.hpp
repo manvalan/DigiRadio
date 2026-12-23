@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1AD8-0929-6A1A-AC40
+// uses-cert: stamp-file GOLD 968A-67D4-E468-B90D
 /// @file
 /// Register addresses, memory zones and limits of the ADAU1452 (data sheet
 /// Rev. D). Values only: no function lives here.
@@ -29,7 +29,7 @@ constexpr std::uint16_t kRegHibernate = 0xF400;
 /// Start-core register.
 constexpr std::uint16_t kRegStartCore = 0xF402;
 
-/// Core status register. It reads kCoreRunningValue while the core runs.
+/// Core status register. Its low bits tell the state of the core.
 constexpr std::uint16_t kRegCoreStatus = 0xF405;
 
 /// Panic flag; non-zero means the core stopped on an error.
@@ -89,8 +89,28 @@ constexpr std::uint16_t kSilentHighValue = 0xFFFF;
 /// Value of a parameter cell read from a floating MISO line: all bits set.
 constexpr std::int32_t kFloatingCellWord = -1;
 
-/// Core status value while the core runs.
+/// Core status word of a core seen in the running state.
 constexpr std::uint16_t kCoreRunningValue = 0x0001;
+
+// The states of a running core, as the legacy driver reads them on the same
+// board: firmware/components/adau1452/src/Adau1452Driver.cpp, lines 154-159
+// (coreIsRunning).
+
+/// Bits of CORE_STATUS that hold the state of the core.
+constexpr std::uint16_t kCoreStateMask = 0x0007;
+
+/// State of a core that is running.
+constexpr std::uint16_t kCoreStateRunning = 1;
+
+/// State of a core sleeping between two samples.
+constexpr std::uint16_t kCoreStateSleeping = 3;
+
+/// State of a core stalled briefly.
+constexpr std::uint16_t kCoreStateStalled = 4;
+
+/// Wait after a write to HIBERNATE or START_CORE, before the chip is used
+/// again: same legacy file, lines 405-411.
+constexpr std::uint32_t kCoreRegisterSettleMs = 1;
 
 /// Chip address on the SPI slave port: ADDR0 and ADDR1 low (Table 36).
 constexpr std::uint8_t kChipAddress = 0;
