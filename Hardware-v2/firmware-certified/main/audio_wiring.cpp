@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FE83-5649-2E82-09B6
+// uses-cert: stamp-file GOLD 0CA1-F6DD-DE82-B93B
 /// @file
 /// The audio side of the board: SPI2 shared by the tuner and the DSP, and
 /// the DSP with its own task.
@@ -104,14 +104,19 @@ DspCore::DspCore(const DspCoreParts& parts) noexcept
 {
 }
 
+/// Each port only queues its command.
+// uses-cert: stamp GOLD 8C95-0E36-889D-5CDB
+DspSourcePorts::DspSourcePorts(dsp::AudioMailbox& mailbox) noexcept
+    : volume(mailbox), mute(mailbox), route(mailbox)
+{
+}
+
 /// The port reads and writes only through the mailbox and the snapshot.
-// uses-cert: stamp GOLD FC0F-0E4F-B999-780F
+// uses-cert: stamp GOLD 6806-7A81-15AF-B1C5
 DspExchange::DspExchange() noexcept
     : sound(mailbox, snapshot),
       control(mailbox, snapshot, sound),
-      volume(mailbox),
-      mute(mailbox),
-      route(mailbox)
+      sources(mailbox)
 {
 }
 
@@ -150,16 +155,16 @@ DspSide::DspSide(platform::ISpiDevice& device, PlatformSide& side,
 /// The DSP device is the one of the shared host; the Bluetooth has its own
 /// UART. The services sit on the ports of the DSP and on the tuner port that
 /// startAudio attaches to the radio.
-// uses-cert: stamp GOLD 3EE2-5C67-28A1-B6FB
+// uses-cert: stamp GOLD 706C-E990-4FC3-A4D3
 AudioSide::AudioSide(const ServicesParts& parts,
                      const analog_views::AnalogGateView& analog,
                      core::IPeriodic& upkeep)
     : spi(analog),
       dsp(spi.dsp, parts.platform, analog, parts.link.clock),
       bt(parts.platform, parts.link.clock),
-      services({parts.storage.nvs, analog, dsp.exchange.route,
-                dsp.exchange.mute, dsp.exchange.volume, tuner.restore,
-                parts.link.delay}),
+      services({parts.storage.nvs, analog, dsp.exchange.sources.route,
+                dsp.exchange.sources.mute, dsp.exchange.sources.volume,
+                tuner.restore, parts.link.delay}),
       ports({tuner.routes, dsp.exchange.control, services, parts.link.clock}),
       loop(upkeep, services.jobs.list)
 {

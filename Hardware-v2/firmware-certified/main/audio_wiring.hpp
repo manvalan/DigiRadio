@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E069-88F5-2195-A1B5
+// uses-cert: stamp-file GOLD 3709-9593-B69C-08E7
 /// @file
 /// The audio side of the board: the single owner of SPI2, shared by the
 /// tuner and the DSP, and the DSP with its own supervised task.
@@ -172,11 +172,25 @@ struct DspCore {
     dsp::PathControls paths;
 };
 
+/// The ports of the services over the mailbox of the DSP task.
+// uses-cert: stamp GOLD 72B7-635C-A17D-ADAF
+struct DspSourcePorts {
+    /// Builds the ports; the mailbox must outlive them.
+    explicit DspSourcePorts(dsp::AudioMailbox& mailbox) noexcept;
+
+    /// Volume of the services.
+    dsp_ports::VolumeAdapter volume;
+    /// Source mute of the services.
+    dsp_ports::MuteAdapter mute;
+    /// Source route of the services.
+    dsp_ports::SourceRouteAdapter route;
+};
+
 /// What the other tasks exchange with the DSP task: commands in, status
 /// out, and the port of the HTTP layer over them. Built with the board, so
 /// that the routes exist before the task; without the task a command waits
 /// for its reply time and answers Timeout.
-// uses-cert: stamp GOLD 641D-BECC-8AE7-B408
+// uses-cert: stamp GOLD BBF5-F722-9193-BE9C
 struct DspExchange {
     /// Builds the port over the mailbox and the snapshot.
     DspExchange() noexcept;
@@ -189,12 +203,8 @@ struct DspExchange {
     dsp_ports::DspSound sound;
     /// The port of the HTTP layer: sound, source and volume.
     dsp_ports::AudioControlAdapter control;
-    /// Volume of the services.
-    dsp_ports::VolumeAdapter volume;
-    /// Source mute of the services.
-    dsp_ports::MuteAdapter mute;
-    /// Source route of the services.
-    dsp_ports::SourceRouteAdapter route;
+    /// Volume, mute and route of the services.
+    DspSourcePorts sources;
 };
 
 /// The parts the task of the DSP stands on.
@@ -271,7 +281,7 @@ struct DspSide {
 
 /// SPI2, the DSP, the Bluetooth output and the services of the radio, which
 /// stand between the routes and the tuner and DSP ports.
-// uses-cert: stamp GOLD 16B9-35C6-67FA-8327
+// uses-cert: stamp GOLD EF41-05A2-D9AC-E2CF
 struct AudioSide {
     /// Builds everything over the board; reads, writes and starts nothing.
     /// The upkeep work runs before the works of the services in the loop.
