@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F7E3-C716-FB45-AB9A
+// uses-cert: stamp-file GOLD BAC2-EDB3-727D-1AC5
 /// @file
 /// Rules that decide whether a register read proves anything.
 #pragma once
@@ -6,6 +6,7 @@
 #include <cstdint>
 #include <expected>
 
+#include "dsp/core_probe_port.hpp"
 #include "dsp/dsp_error.hpp"
 
 namespace dsp {
@@ -25,7 +26,7 @@ using RegisterRead = std::expected<std::uint16_t, DspError>;
 
 /// True when the state bits of a CORE_STATUS word are those of a running
 /// core: see kCoreStateMask.
-[[nodiscard]] bool isRunningState(std::uint16_t word);
+[[nodiscard]] bool isRunningState(CoreStatusWord word);
 
 /// Passes only when the core status was really read and its state is
 /// running, sleeping or stalled; bits above the state are not looked at.

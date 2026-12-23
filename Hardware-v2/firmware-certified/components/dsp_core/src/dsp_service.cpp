@@ -1,11 +1,10 @@
-// uses-cert: stamp-file GOLD C7DC-4650-C5CD-21B9
+// uses-cert: stamp-file GOLD A03A-4F59-9F57-A7D5
 /// @file
 /// The composition step of the ADAU1452.
 
 #include "dsp/dsp_service.hpp"
 
 #include <cstddef>
-#include <utility>
 
 #include "dsp/audio_constants.hpp"
 #include "dsp/dsp_service_constants.hpp"
@@ -42,15 +41,13 @@ std::string_view stateToken(DspState state) noexcept
 
 /// A start that did not find the core running read the last word of it; else
 /// the probe did, at the setup or in the supervision.
-// uses-cert: stamp GOLD EE40-8217-6C7D-892A
+// uses-cert: stamp GOLD AF8F-4B65-E7C0-E7E2
 CoreView DspService::core() const
 {
     CoreView view = watch_.view();
     const ChipWords start = ports_.loader.startWords();
     view.words.pll = start.pll;
-    const bool startedRunning = start.status
-        && isRunningState(std::to_underlying(*start.status));
-    if (!startedRunning) {
+    if (!start.status || !isRunningState(*start.status)) {
         view.words.status = start.status;
     }
     return view;

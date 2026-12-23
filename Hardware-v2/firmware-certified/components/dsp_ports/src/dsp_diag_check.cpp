@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6650-157B-D4B7-3317
+// uses-cert: stamp-file GOLD 55EB-D26A-9E6B-ECEB
 /// @file
 /// The diag check of the DSP, answered from the published status.
 
@@ -59,14 +59,6 @@ DspVerdict verdictOf(const dsp::DspSnapshot& status)
     return {diag::Outcome::NotRun, kDspStartingDetail};
 }
 
-/// True for a failure that the words of the chip help to explain.
-// uses-cert: stamp GOLD 2482-86BA-D25D-BABA
-bool toldByWords(const DspVerdict& verdict)
-{
-    return verdict.cause == dsp::DspError::CoreNotRunning
-        || verdict.cause == dsp::DspError::PllNoLock;
-}
-
 /// An instant in the milliseconds of a reading.
 // uses-cert: stamp GOLD E47F-8219-7B69-6B8F
 std::uint32_t millisecondsOf(dsp::BootInstant at)
@@ -99,7 +91,7 @@ void DspDiagCheck::reportBadProgram(dsp::BootInstant at)
 }
 
 /// The supply is asked here too: it may have gone since the last status.
-// uses-cert: stamp GOLD 5A52-CCCE-6A23-1C52
+// uses-cert: stamp GOLD AE74-B9C8-8E2D-2F36
 diag::Reading DspDiagCheck::read() const
 {
     if (!watching_) {
@@ -109,11 +101,9 @@ diag::Reading DspDiagCheck::read() const
     const DspVerdict verdict = power_.analogOn()
         ? verdictOf(status)
         : DspVerdict{diag::Outcome::NotRun, kDspAnalogOffDetail};
-    const auto takenAt = millisecondsOf(status.takenAt);
-    if (toldByWords(verdict)) {
-        return makeWordsReading(verdict, status.core.words, takenAt);
-    }
-    return diag::makeReading(verdict.outcome, verdict.detail, takenAt);
+    const DspDetail detail = detailOf(verdict, status.core.words);
+    return diag::makeReading(verdict.outcome, detail.data(),
+                             millisecondsOf(status.takenAt));
 }
 
 }  // namespace dsp_ports
