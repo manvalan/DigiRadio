@@ -1,10 +1,13 @@
-// uses-cert: stamp-file GOLD A292-F208-EB10-FB65
+// uses-cert: stamp-file GOLD 90B2-C971-4603-B758
 /// @file
 /// The adapters of the API over the service and a fake module, on the
 /// firmware V2.1.0 and V2.1.2.
 #include <gtest/gtest.h>
 
 #include <atomic>
+#include <expected>
+#include <functional>
+#include <latch>
 #include <thread>
 
 #include "api/long_constants.hpp"
@@ -21,27 +24,41 @@ using bt_api_test::requestFor;
 using bt_api_test::Speakers;
 
 constexpr char kBose[] = "000C8A000001";
+constexpr char kConnectLine[] = "AT+A2DPCONN=000C8A000001\r\n";
 
-/// Connects from a second task, as the long worker does, and reads the state
-/// all the while.
-// uses-cert: stamp GOLD 871B-BF2A-BE74-D56F
-bool showsConnectingWhileItConnects(Adapters& slow)
-{
-    Speakers own{slow};
+/// The meeting points of a connection held half way.
+// uses-cert: stamp GOLD 99DF-DBE6-1CA3-5F70
+struct HeldConnection {
+    /// The module was asked to connect.
+    std::latch asked{1};
+    /// The state was read: the module may go on.
+    std::latch read{1};
+    /// The task that connects has its answer.
     std::atomic<bool> done{false};
-    std::thread worker([&own, &done] {
-        std::ignore = own.discovery.connect(
-            requestFor(kBose, SpeakerMemory::Keep), api::kBtConnectDeadline);
-        done.store(true);
-    });
-    bool seen = false;
-    while (!done.load()) {
-        const auto view = slow.state.status();
-        seen = seen || (view && view->job == api::BtJobView::Connect &&
-                        view->a2dp == bt1058::A2dpState::Connecting);
+};
+
+/// The task of the module: ticks until it is asked to connect, answers
+/// nothing until the state was read, then ticks until the order ends.
+// uses-cert: stamp GOLD C04D-850D-2C4B-61E8
+void holdsTheConnection(Radio& radio, HeldConnection& held)
+{
+    while (!held.done.load() && radio.written(kConnectLine) == 0) {
+        radio.turn();
     }
-    worker.join();
-    return seen;
+    held.asked.count_down();
+    held.read.wait();
+    while (radio.jobs().activity() == bt1058::BtJobActivity::Connect) {
+        radio.turn();
+    }
+}
+
+/// Whether the state says that a connection is in progress.
+// uses-cert: stamp GOLD 4DCD-0D86-6F87-14F5
+bool saysConnecting(const bt_api::BtStateAdapter& state)
+{
+    const auto view = state.status();
+    return view && view->job == api::BtJobView::Connect &&
+           view->a2dp == bt1058::A2dpState::Connecting;
 }
 
 // uses-cert: stamp GOLD 5111-B20C-3405-B73A
@@ -60,11 +77,11 @@ protected:
     }
 };
 
-// uses-cert: stamp GOLD CBB4-6948-8E6A-02DE
+// uses-cert: stamp GOLD 5FA2-2DC2-4048-18BE
 TEST_P(BtAdapterTest, AnAddressNeverSeenConnectsWithoutASearch)
 {
     EXPECT_TRUE(connect(SpeakerMemory::Keep).has_value());
-    EXPECT_EQ(radio_.written("AT+A2DPCONN=000C8A000001\r\n"), 1);
+    EXPECT_EQ(radio_.written(kConnectLine), 1);
     EXPECT_EQ(radio_.written("AT+SCAN=1\r\n"), 0);
     EXPECT_TRUE(speakers_.store.address().has_value());
     EXPECT_LE(adapters_.delay.longest, bt_api::kClientStep);
@@ -171,20 +188,26 @@ TEST_P(BtAdapterTest, TheDeadlineOfThePortEndsTheWait)
     EXPECT_EQ(radio_.jobs().activity(), bt1058::BtJobActivity::None);
 }
 
-// uses-cert: stamp GOLD 7845-C552-FB8B-67F7
+// uses-cert: stamp GOLD FE96-DB78-0952-2113
 TEST_P(BtAdapterTest, DuringASlowConnectionTheStatusAnswersFromAnotherTask)
 {
-    radio_.module.speaker = bt_api_test::Speaker::Silent;
     Adapters slow{radio_, bt_api_test::Waits::Yield};
-    std::atomic<bool> running{true};
-    std::thread module([this, &running] {
-        while (running.load()) {
-            radio_.turn();
-        }
+    Speakers own{slow};
+    HeldConnection held;
+    std::expected<void, PortFailure> connected;
+    std::thread worker([&own, &held, &connected] {
+        connected = own.discovery.connect(
+            requestFor(kBose, SpeakerMemory::Keep), api::kBtConnectDeadline);
+        held.done.store(true);
     });
-    EXPECT_TRUE(showsConnectingWhileItConnects(slow));
-    running.store(false);
+    std::thread module(holdsTheConnection, std::ref(radio_), std::ref(held));
+    held.asked.wait();
+    EXPECT_TRUE(saysConnecting(slow.state));
+    EXPECT_FALSE(held.done.load());
+    held.read.count_down();
+    worker.join();
     module.join();
+    EXPECT_TRUE(connected.has_value());
 }
 
 INSTANTIATE_TEST_SUITE_P(Firmwares, BtAdapterTest,
