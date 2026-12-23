@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0A7F-5592-F857-D4F4
+// uses-cert: stamp-file GOLD 15C9-51AB-C6F0-6555
 /// @file
 /// Host tests of the consent from the release site: asked at every step until
 /// the yes, only on trial, after the hour, the checks and the network.
@@ -231,13 +231,13 @@ TEST_F(SiteConsentTest, ALateYesIsReadAndGivesTheConsentOnce)
     EXPECT_EQ(board_.site.hook.answer(), boot::SiteAnswer::Approved);
 }
 
-// uses-cert: stamp GOLD 9899-8F6F-C0EC-F12B
+// uses-cert: stamp GOLD 4327-1D1D-C391-76FB
 TEST_F(SiteConsentTest, AfterTheYesTheSiteIsNotAskedAgain)
 {
     board_.site.approval.approve();
     board_.progress.publish(boot::ConfirmReadiness::Ready);
-    board_.site.hook.askOnceWhenReady();
-    board_.site.hook.askOnceWhenReady();
+    board_.site.hook.askUntilApproved();
+    board_.site.hook.askUntilApproved();
     EXPECT_EQ(board_.site.approval.reads(), 1U);
     EXPECT_EQ(board_.consent.writes(), 1U);
 }
@@ -297,23 +297,23 @@ TEST_F(SiteConsentTest, AConsentThatCannotBeKeptReadsWithheld)
     EXPECT_EQ(board_.site.approval.reads(), 1U);
 }
 
-// uses-cert: stamp GOLD 04DC-D84D-F14A-7C24
+// uses-cert: stamp GOLD EEEE-B763-1F63-8279
 TEST_F(SiteConsentTest, ANewBootAsksAgain)
 {
     step();
     fakes::FakeSite nextBoot{board_.consent, board_.progress};
-    nextBoot.hook.askOnceWhenReady();
+    nextBoot.hook.askUntilApproved();
     EXPECT_EQ(nextBoot.approval.reads(), 1U);
 }
 
-// uses-cert: stamp GOLD EB2E-68B1-E3BE-6507
+// uses-cert: stamp GOLD 57EA-0A31-E03B-9C54
 TEST_F(SiteConsentTest, TheSiteIsAskedAboutTheAppendedNotTheElfDigest)
 {
     const TwoDigestBoard two;
     boot::SiteConsentHook hook{boot::SiteConsentParts{
         board_.site.approval, board_.consent, board_.progress, two}};
     board_.progress.publish(boot::ConfirmReadiness::Ready);
-    hook.askOnceWhenReady();
+    hook.askUntilApproved();
     EXPECT_TRUE(board_.site.approval.askedTheRunningImage());
     EXPECT_NE(two.runningImageDigest(), fakes::runningImage());
 }
@@ -351,13 +351,13 @@ TEST_F(SiteConsentTest, AFailedDigestReadIsNotTriedAgainInThisBoot)
 
 /// The consent route and the cycle change the consent while they hold the
 /// progress: so does the hook.
-// uses-cert: stamp GOLD F9EA-C2AD-731E-293F
+// uses-cert: stamp GOLD 93F4-D025-160F-DEB0
 TEST_F(SiteConsentTest, TheConsentWaitsForTheHeldProgress)
 {
     board_.site.approval.approve();
     board_.progress.publish(boot::ConfirmReadiness::Ready);
     auto held = board_.progress.hold();
-    std::jthread task{[this] { board_.site.hook.askOnceWhenReady(); }};
+    std::jthread task{[this] { board_.site.hook.askUntilApproved(); }};
     std::this_thread::sleep_for(boot_test::kRaceWindow);
     EXPECT_EQ(board_.consent.consent(), boot::ConfirmConsent::Withheld);
     held.unlock();

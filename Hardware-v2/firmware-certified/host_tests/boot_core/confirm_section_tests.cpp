@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FECB-93D2-CE5D-0AAA
+// uses-cert: stamp-file GOLD 5EF0-51D9-011B-0259
 /// @file
 /// Host tests of the "confirm" member of the health card.
 
@@ -37,15 +37,15 @@ private:
 };
 
 /// Fixture: the section over the parts of a board and a clock.
-// uses-cert: stamp GOLD 779C-519F-BAF1-643A
+// uses-cert: stamp GOLD 751D-EA6A-0C0B-7C6B
 class ConfirmSectionTest : public ::testing::Test {
 protected:
     /// Runs the hook once at the Ready stage.
-    // uses-cert: stamp GOLD 8DAD-6B8D-7D11-19BC
+    // uses-cert: stamp GOLD 8CF7-FB7B-28ED-A698
     void askTheSite()
     {
         board_.progress.publish(boot::ConfirmReadiness::Ready);
-        board_.site.hook.askOnceWhenReady();
+        board_.site.hook.askUntilApproved();
     }
 
     /// The text of the section.

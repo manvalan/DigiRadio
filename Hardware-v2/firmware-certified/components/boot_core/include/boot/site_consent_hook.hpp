@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F18D-106A-2C91-8D39
+// uses-cert: stamp-file GOLD 082E-C008-BA25-F28E
 /// @file
 /// The consent that comes from the release site.
 #pragma once
@@ -39,14 +39,14 @@ struct SiteConsentParts {
 /// digest, a hash of the whole image, is read once; one that cannot be read
 /// is Withheld for the rest of the boot. It confirms nothing. The confirm
 /// task runs it.
-// uses-cert: stamp GOLD 0C09-8AD7-C586-2CF3
+// uses-cert: stamp GOLD FBA6-4C66-06C3-CB11
 class SiteConsentHook {
 public:
     /// Binds the hook to its collaborators.
     explicit SiteConsentHook(SiteConsentParts parts) noexcept;
 
-    /// Asks the site when no yes has been read yet and the stage is Ready.
-    void askOnceWhenReady();
+    /// Asks the site when the stage is Ready and no yes has been read yet.
+    void askUntilApproved();
 
     /// What the site has answered; NotAsked until it is asked.
     [[nodiscard]] SiteAnswer answer() const noexcept;
