@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5230-CF05-938F-C3DE
+// uses-cert: stamp-file GOLD 8CE8-11B2-AB4D-1499
 /// @file
 /// The question to the site until its yes, and the consent the yes gives.
 
@@ -8,7 +8,7 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD AB39-E35D-9A30-BFE1
+// uses-cert: stamp GOLD 5F7B-F4F3-AF38-ED58
 SiteConsentHook::SiteConsentHook(SiteConsentParts parts) noexcept
     : parts_(parts)
 {
@@ -16,23 +16,29 @@ SiteConsentHook::SiteConsentHook(SiteConsentParts parts) noexcept
 
 /// Ready already means an image on trial and a board that is connected: a
 /// Valid image reads Confirmed, and the cycle publishes no Ready for a board
-/// that is not connected. A digest that failed is not read again.
-// uses-cert: stamp GOLD 63D1-97FE-FF9A-A0E7
+/// that is not connected. A digest that failed stays Withheld.
+// uses-cert: stamp GOLD 68B2-8DCB-83D0-B974
 void SiteConsentHook::askOnceWhenReady()
 {
     if (settled_ || parts_.progress.stage() != ConfirmStage::Ready) {
         return;
     }
-    const auto digest = parts_.image.appendedDigest();
-    if (!digest) {
-        settled_ = true;
-        answer_ = SiteAnswer::Withheld;
-        return;
-    }
-    keep(parts_.approval.approvalOf(*digest));
+    readDigestOnce();
+    const auto& digest = *digest_;
+    keep(digest ? parts_.approval.approvalOf(*digest)
+                : ApprovalVerdict::Withheld);
 }
 
-// uses-cert: stamp GOLD 34F6-52B4-84B3-9E85
+/// The failure is kept like a digest: there is no second read.
+// uses-cert: stamp GOLD B546-9DBF-1045-7B66
+void SiteConsentHook::readDigestOnce()
+{
+    if (!digest_) {
+        digest_ = parts_.image.appendedDigest();
+    }
+}
+
+// uses-cert: stamp GOLD C415-D599-120E-BAAD
 SiteAnswer SiteConsentHook::answer() const noexcept
 {
     return answer_;
@@ -40,7 +46,7 @@ SiteAnswer SiteConsentHook::answer() const noexcept
 
 /// The first yes ends the questions, so that it can give the consent only
 /// once, whatever happens to the consent afterwards.
-// uses-cert: stamp GOLD A2AD-ED8B-9BDF-39EC
+// uses-cert: stamp GOLD EB65-0194-EFC7-0C7A
 void SiteConsentHook::keep(ApprovalVerdict verdict)
 {
     if (verdict != ApprovalVerdict::Approved) {
@@ -53,7 +59,7 @@ void SiteConsentHook::keep(ApprovalVerdict verdict)
 
 /// The consent changes while the progress is held, as for the POST; the read
 /// of the image and of the site are made before, so they never hold the route.
-// uses-cert: stamp GOLD E317-E776-DA57-97C0
+// uses-cert: stamp GOLD AD76-F6BB-691C-D3A1
 void SiteConsentHook::give()
 {
     const auto held = parts_.progress.hold();

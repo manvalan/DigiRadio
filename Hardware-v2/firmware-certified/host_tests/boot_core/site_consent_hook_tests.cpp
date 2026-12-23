@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 848B-C427-E30F-7AD4
+// uses-cert: stamp-file GOLD 0A7F-5592-F857-D4F4
 /// @file
 /// Host tests of the consent from the release site: asked at every step until
 /// the yes, only on trial, after the hour, the checks and the network.
@@ -207,6 +207,14 @@ TEST_F(SiteConsentTest, AReadyBoardAsksAtEveryStepWhileThereIsNoYes)
     stepOften();
     EXPECT_EQ(board_.site.approval.reads(), boot_test::kRaceRounds);
     EXPECT_TRUE(board_.site.approval.askedTheRunningImage());
+}
+
+// uses-cert: stamp GOLD 656A-2ABB-5F83-D955
+TEST_F(SiteConsentTest, TheDigestIsReadOnceForAllTheQuestions)
+{
+    stepOften();
+    EXPECT_EQ(board_.site.image.reads(), 1U);
+    EXPECT_EQ(board_.site.approval.reads(), boot_test::kRaceRounds);
 }
 
 // uses-cert: stamp GOLD F03E-EFF5-5B4A-F94A

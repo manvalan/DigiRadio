@@ -1,10 +1,12 @@
-// uses-cert: stamp-file GOLD 25A9-9181-8D32-001D
+// uses-cert: stamp-file GOLD F18D-106A-2C91-8D39
 /// @file
 /// The consent that comes from the release site.
 #pragma once
 
 #include <atomic>
 #include <cstdint>
+#include <expected>
+#include <optional>
 #include <string_view>
 
 #include "boot/confirm_consent.hpp"
@@ -33,10 +35,11 @@ struct SiteConsentParts {
 /// Asks whether the site approves the running image until the answer is yes,
 /// and gives the consent then, once: a consent taken back after that stays
 /// taken back. It asks only at the Ready stage: the image is still on trial,
-/// the hour is matured, the checks are passed and the network is up. A digest
-/// that cannot be read is Withheld, with no second try in this boot. It
-/// confirms nothing. The confirm task runs it.
-// uses-cert: stamp GOLD D99D-263C-3802-5A50
+/// the hour is matured, the checks are passed and the network is up. The
+/// digest, a hash of the whole image, is read once; one that cannot be read
+/// is Withheld for the rest of the boot. It confirms nothing. The confirm
+/// task runs it.
+// uses-cert: stamp GOLD 0C09-8AD7-C586-2CF3
 class SiteConsentHook {
 public:
     /// Binds the hook to its collaborators.
@@ -49,11 +52,14 @@ public:
     [[nodiscard]] SiteAnswer answer() const noexcept;
 
 private:
+    void readDigestOnce();
     void keep(ApprovalVerdict verdict);
     void give();
 
     SiteConsentParts parts_;
     std::atomic<SiteAnswer> answer_ = SiteAnswer::NotAsked;
+    /// What the one read of the digest gave; empty before it.
+    std::optional<std::expected<core::Sha256Digest, BootError>> digest_;
     /// Set once there is nothing left to ask in this boot.
     bool settled_ = false;
 };

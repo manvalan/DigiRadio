@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1C52-5BCC-8FB7-4DF0
+// uses-cert: stamp-file GOLD 1D2F-E746-2E7D-C1F8
 /// @file
 /// Fakes of what the confirmation waits for and of the guard, shared by the
 /// host tests of the confirm cycle and of the start order.
@@ -113,7 +113,7 @@ private:
 }
 
 /// Running image whose appended digest is runningImage(), unless unreadable.
-// uses-cert: stamp GOLD 4CFC-4FFA-78C3-A731
+// uses-cert: stamp GOLD 13F6-E9C0-9C90-BE89
 class FakeRunningImage final : public boot::IRunningImage {
 public:
     /// Makes every later read fail.
@@ -124,11 +124,19 @@ public:
     // uses-cert: stamp GOLD 8889-824A-450B-9080
     void healRead() noexcept { failing_ = false; }
 
+    /// Reads made so far.
+    // uses-cert: stamp GOLD FA7B-AA74-D23B-78DC
+    [[nodiscard]] std::size_t reads() const noexcept
+    {
+        return answered_.size();
+    }
+
     /// The digest, or the failure.
     [[nodiscard]] std::expected<core::Sha256Digest, boot::BootError>
-    // uses-cert: stamp GOLD A04F-F503-3D86-21AC
+    // uses-cert: stamp GOLD 2CF4-D6A5-AFB4-A199
     appendedDigest() const override
     {
+        answered_.push_back(failing_);
         if (failing_) {
             return std::unexpected(boot::BootError::SlotReadFailed);
         }
@@ -137,6 +145,8 @@ public:
 
 private:
     bool failing_ = false;
+    /// One entry per read: whether it failed.
+    mutable std::vector<bool> answered_;
 };
 
 /// Approval source that answers what the test sets, and counts the reads.
