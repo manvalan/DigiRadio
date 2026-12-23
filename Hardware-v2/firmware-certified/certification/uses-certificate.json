@@ -25,10 +25,10 @@
       "gold": 3148
     },
     "class": {
-      "gold": 3521
+      "gold": 3524
     },
     "function": {
-      "gold": 13028
+      "gold": 13029
     }
   },
   "failures": {},
@@ -619456,11 +619456,11 @@
       "language": "cpp",
       "lines": [
         2,
-        47
+        59
       ],
-      "sha256": "343e9defdd3b075077c34854230ed3f56d94bd0b91f24d3006fa1f529210517f",
+      "sha256": "9758eeb5e73075878ef71dd6c9d43bb8e4c63c6029a0ce0c30a2df2fa183f17f",
       "metrics": {
-        "length_lines": 43,
+        "length_lines": 54,
         "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -619471,7 +619471,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "F1CA-4201-1268-F5F6",
+      "stamp": "CD7B-7177-C26F-DB93",
       "children": [
         {
           "kind": "function",
@@ -619566,22 +619566,78 @@
         },
         {
           "kind": "class",
-          "name": "firmware::WifiWork",
+          "name": "firmware::SafeCopySide",
           "path": "main/setup_ap_wiring.cpp",
           "language": "cpp",
           "lines": [
-            42,
-            45
+            41,
+            48
           ],
-          "sha256": "85acc375d2680c8a954498a21c5ee7d0b84afee6c08bbbd09fd8c75a48cdc7bf",
+          "sha256": "d577cbcbdf64e5fc558204d4456f634ed6e15e5fc6a4253c683d8f217c5d497b",
           "metrics": {
-            "length_lines": 4
+            "length_lines": 8
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "FB75-6A79-D66F-C01D",
+          "stamp": "E8F1-FAC8-6BE2-455E",
+          "children": [
+            {
+              "kind": "function",
+              "name": "firmware::SafeCopySide::SafeCopySide",
+              "path": "main/setup_ap_wiring.cpp",
+              "language": "cpp",
+              "lines": [
+                41,
+                48
+              ],
+              "sha256": "c3c6cab0e98b028a23b4fa52b8b6c37beb525c89974ed4441683f6a53b45cfb6",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 8,
+                "max_line_width": 70,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "26A4-4997-34DB-9E97",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "firmware::WifiWork",
+          "path": "main/setup_ap_wiring.cpp",
+          "language": "cpp",
+          "lines": [
+            52,
+            57
+          ],
+          "sha256": "02e0e54ea87b1d83fe880ecfeb1021582eb686c14c19e6d6a31438e10158a12e",
+          "metrics": {
+            "length_lines": 6
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F03D-E5E3-04E8-6FA1",
           "children": [
             {
               "kind": "function",
@@ -619589,15 +619645,15 @@
               "path": "main/setup_ap_wiring.cpp",
               "language": "cpp",
               "lines": [
-                42,
-                45
+                52,
+                57
               ],
-              "sha256": "a174481dc58c0a239086cb0c250f9870db31fd69bc18641890a4436054cafa4f",
+              "sha256": "d5db52a84c779b47afad56b44ad01773a166431c2b4e39937debc4fae25e0dcc",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 1,
-                "length_lines": 4,
-                "max_line_width": 73,
+                "length_lines": 6,
+                "max_line_width": 60,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
@@ -619615,7 +619671,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "9E68-515A-7803-7285",
+              "stamp": "2013-5AFA-344A-5A1C",
               "children": []
             }
           ]
@@ -619629,11 +619685,11 @@
       "language": "cpp",
       "lines": [
         2,
-        65
+        91
       ],
-      "sha256": "a3d0b22f7c310c95691866c261c469f659632ad2986417c46f7d8adb1856a7d0",
+      "sha256": "013574367a4f5218467b402334fe93c134beff72e9b11d303a82a52caf261848",
       "metrics": {
-        "length_lines": 61,
+        "length_lines": 86,
         "max_line_width": 75,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -619644,7 +619700,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "C2D9-8E36-1AEC-8FA8",
+      "stamp": "AC03-BD00-1C9C-AF84",
       "children": [
         {
           "kind": "class",
@@ -619652,14 +619708,14 @@
           "path": "main/setup_ap_wiring.hpp",
           "language": "cpp",
           "lines": [
-            22,
-            29
+            26,
+            37
           ],
-          "sha256": "b8d14a6b3963068b734fc53f9602a19dcc3fcf24ecc669f608ff9c73164725fd",
+          "sha256": "6c11a02a968c8e64f13c198cdd9098a7338f434c016f1c8f1121c27fa1db391d",
           "metrics": {
-            "field_count": 3,
+            "field_count": 5,
             "method_count": 0,
-            "length_lines": 8,
+            "length_lines": 12,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
@@ -619669,7 +619725,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "0F31-D91A-F46B-AA2E",
+          "stamp": "69DB-1A4A-3B1F-9176",
           "children": []
         },
         {
@@ -619678,8 +619734,8 @@
           "path": "main/setup_ap_wiring.hpp",
           "language": "cpp",
           "lines": [
-            34,
-            48
+            42,
+            56
           ],
           "sha256": "c02088dffe4a374e5ffd7aa1810020d3398cfa85e81811db11e96f6f62edfc97",
           "metrics": {
@@ -619700,14 +619756,14 @@
         },
         {
           "kind": "class",
-          "name": "firmware::WifiWork",
+          "name": "firmware::SafeCopySide",
           "path": "main/setup_ap_wiring.hpp",
           "language": "cpp",
           "lines": [
-            53,
-            63
+            60,
+            70
           ],
-          "sha256": "0f54a55e32fd97c9d3a2493daba50c6193843f72953bb559f73436fec1bfc516",
+          "sha256": "c3ffc6a10abe0e5fa68a50d225529dfaaee19b23a709a361269d53dc6cf5275d",
           "metrics": {
             "field_count": 3,
             "method_count": 1,
@@ -619721,7 +619777,33 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "73FD-03D3-7102-7D9A",
+          "stamp": "DC9E-6885-753B-2A18",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "firmware::WifiWork",
+          "path": "main/setup_ap_wiring.hpp",
+          "language": "cpp",
+          "lines": [
+            75,
+            89
+          ],
+          "sha256": "16b8c07f82c6749fa3f55dd0197edee57ac9ad84f93662ed64ffefa1c4dff249",
+          "metrics": {
+            "field_count": 5,
+            "method_count": 1,
+            "length_lines": 15,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 1
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4EA3-95E8-8469-CAAF",
           "children": []
         }
       ]
@@ -620827,11 +620909,11 @@
       "language": "cpp",
       "lines": [
         2,
-        496
+        498
       ],
-      "sha256": "07b187632f170cbab3ea9b3bc8f7ca16dad9adf064d28494a00d1f14bbd05028",
+      "sha256": "2ff25860710fa8a66d62f896dd2b4ca1781b131d8800a579b4337dcbc90f1aa0",
       "metrics": {
-        "length_lines": 465,
+        "length_lines": 467,
         "max_line_width": 79,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -620842,7 +620924,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "BA90-4C93-4088-A906",
+      "stamp": "8372-7836-92C8-D133",
       "children": [
         {
           "kind": "function",
@@ -621096,13 +621178,13 @@
           "language": "cpp",
           "lines": [
             108,
-            119
+            120
           ],
-          "sha256": "18b84a401ae33f24fa441612461828a867181f8cbd23b88a48cce14362e32065",
+          "sha256": "8a7c0fc61f8ff3242779d5e7cc9e9e16a484e7e24c6fd2159b2bcff7321adf8c",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 2,
-            "length_lines": 12,
+            "length_lines": 13,
             "max_line_width": 67,
             "generic_name": false,
             "swallowed_errors": 0,
@@ -621121,7 +621203,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "D0CD-39CC-4B5B-97EC",
+          "stamp": "07D2-6B6E-AF12-0313",
           "children": []
         },
         {
@@ -621130,8 +621212,8 @@
           "path": "main/wiring.cpp",
           "language": "cpp",
           "lines": [
-            123,
-            138
+            124,
+            139
           ],
           "sha256": "73df0ef7dd3bb07b7d4841450eab052d6f856318a6dd13eaeeb19db2c23a07db",
           "metrics": {
@@ -621165,8 +621247,8 @@
           "path": "main/wiring.cpp",
           "language": "cpp",
           "lines": [
-            144,
-            153
+            145,
+            154
           ],
           "sha256": "332023077881b2180ea98e1a1ebf61430126d928f398e33bbd574d21286b67fd",
           "metrics": {
@@ -621184,8 +621266,8 @@
               "path": "main/wiring.cpp",
               "language": "cpp",
               "lines": [
-                144,
-                153
+                145,
+                154
               ],
               "sha256": "d25ca6977af13994dd46e61472117b46137c5fa71b80cf86fa9334ab1c5e6751",
               "metrics": {
@@ -621221,8 +621303,8 @@
           "path": "main/wiring.cpp",
           "language": "cpp",
           "lines": [
-            158,
-            166
+            159,
+            167
           ],
           "sha256": "484c951dfa53d8c958551d08ab5e03856feb577f934d0f37c5e536e0f52d5ed5",
           "metrics": {
@@ -621240,8 +621322,8 @@
               "path": "main/wiring.cpp",
               "language": "cpp",
               "lines": [
-                158,
-                166
+                159,
+                167
               ],
               "sha256": "00b9dbbc44c383f73b9edd289d1e899c0f0750871906bd6a8866915938b7b17e",
               "metrics": {
@@ -621277,8 +621359,8 @@
           "path": "main/wiring.cpp",
           "language": "cpp",
           "lines": [
-            171,
-            179
+            172,
+            180
           ],
           "sha256": "b011b6904c198e31733d024afb06dabd273f393794fd2f6a16a3aa44f1121d68",
           "metrics": {
@@ -621296,8 +621378,8 @@
               "path": "main/wiring.cpp",
               "language": "cpp",
               "lines": [
-                171,
-                179
+                172,
+                180
               ],
               "sha256": "227d6afa898f81aaf2a0e6c3523c117ce2e4e62f4b0ddfcbc678feeea05adfa9",
               "metrics": {
@@ -621333,8 +621415,8 @@
           "path": "main/wiring.cpp",
           "language": "cpp",
           "lines": [
-            184,
-            189
+            185,
+            190
           ],
           "sha256": "171961c0e4b76f97ad538645f04bba85bde6672d09c8ecbe071ec9c731d077a4",
           "metrics": {
@@ -621368,8 +621450,8 @@
           "path": "main/wiring.cpp",
           "language": "cpp",
           "lines": [
-            193,
-            201
+            194,
+            202
           ],
           "sha256": "72fd5a5e0f269f750a8cf54bac1992a441775804cea154da24c779b5eab8943f",
           "metrics": {
@@ -621387,8 +621469,8 @@
               "path": "main/wiring.cpp",
               "language": "cpp",
               "lines": [
-                193,
-                201
+                194,
+                202
               ],
               "sha256": "8c2abf04862b336a0715c04e0be8e3bcd422e9e6cde0f3a6c7f3cc24bd30e378",
               "metrics": {
@@ -621418,7 +621500,7 @@
                   "value": 4,
                   "threshold": 3,
                   "operator": "<=",
-                  "line": 193,
+                  "line": 194,
                   "suppressed": false
                 }
               ],
@@ -621436,8 +621518,8 @@
           "path": "main/wiring.cpp",
           "language": "cpp",
           "lines": [
-            205,
-            212
+            206,
+            213
           ],
           "sha256": "eab59d45dce39f3bc866a5ef53d34e4d8fffed114ddd19696fadda65b2b26dfb",
           "metrics": {
@@ -621455,8 +621537,8 @@
               "path": "main/wiring.cpp",
               "language": "cpp",
               "lines": [
-                205,
-                212
+                206,
+                213
               ],
               "sha256": "b68c1f23fce603d7b1a9e04a460b1d41ab1c2084c0642eed28331c668d30f8c2",
               "metrics": {
@@ -621492,8 +621574,8 @@
           "path": "main/wiring.cpp",
           "language": "cpp",
           "lines": [
-            217,
-            232
+            218,
+            233
           ],
           "sha256": "498e1b7b88976e6235edad27daf1d78845b7c5d110858c0f9e3623cfb83642a0",
           "metrics": {
@@ -621511,8 +621593,8 @@
               "path": "main/wiring.cpp",
               "language": "cpp",
               "lines": [
-                217,
-                232
+                218,
+                233
               ],
               "sha256": "9460f200912f1c743a8e3430a574591c7e977a19f3d9123ecf81fa63a6112c78",
               "metrics": {
@@ -621548,8 +621630,8 @@
           "path": "main/wiring.cpp",
           "language": "cpp",
           "lines": [
-            237,
-            248
+            238,
+            249
           ],
           "sha256": "c84f181f64a8949f4a94b691df7d7d9224fb844a37725391b6c2b66fd5ec949a",
           "metrics": {
@@ -621583,18 +621665,18 @@
           "path": "main/wiring.cpp",
           "language": "cpp",
           "lines": [
-            253,
-            268
+            254,
+            270
           ],
-          "sha256": "98deb0afdec0864e73077f20247253c37b234f2e6f736509d7cd65b7827c0a88",
+          "sha256": "d4b22d96afd04b4df73e2ed983135010e575ea417a0d67cf8566ddd2d80ffe91",
           "metrics": {
-            "length_lines": 16
+            "length_lines": 17
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "61DE-6A35-F060-3824",
+          "stamp": "6AEC-2E89-2391-A643",
           "children": [
             {
               "kind": "function",
@@ -621602,14 +621684,14 @@
               "path": "main/wiring.cpp",
               "language": "cpp",
               "lines": [
-                253,
-                268
+                254,
+                270
               ],
-              "sha256": "f76c77504b7a9015639244242bda376be5a8497231cf87e9b53b8bf068c45a5f",
+              "sha256": "8d054c38282a77b81b3a4164932991cb2bd0cd1334946e4ba68757f4f398f529",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 2,
-                "length_lines": 16,
+                "length_lines": 17,
                 "max_line_width": 76,
                 "generic_name": false,
                 "swallowed_errors": 0,
@@ -621628,7 +621710,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "A4CA-FD78-AF0F-69C9",
+              "stamp": "6CAC-CA11-4949-8870",
               "children": []
             }
           ]
@@ -621639,8 +621721,8 @@
           "path": "main/wiring.cpp",
           "language": "cpp",
           "lines": [
-            273,
-            285
+            275,
+            287
           ],
           "sha256": "4f64dc00638bd868ccf52db03ae266174cfe18c2a74f2474615fd99e09a1b920",
           "metrics": {
@@ -621674,8 +621756,8 @@
           "path": "main/wiring.cpp",
           "language": "cpp",
           "lines": [
-            289,
-            310
+            291,
+            312
           ],
           "sha256": "ad5ecc1919e9165386d2c1da193f7cf53786df924437f684f96f5daad468dc77",
           "metrics": {
@@ -621709,8 +621791,8 @@
           "path": "main/wiring.cpp",
           "language": "cpp",
           "lines": [
-            314,
-            318
+            316,
+            320
           ],
           "sha256": "b8aee893ae963a848847b52e5977fef65a1e2c56a1c1253958f7ebcefa3afa1d",
           "metrics": {
@@ -621744,8 +621826,8 @@
           "path": "main/wiring.cpp",
           "language": "cpp",
           "lines": [
-            322,
-            330
+            324,
+            332
           ],
           "sha256": "6ebe53830b8c65e16d2f924daedb72b91ca8917cf00b6e716cc693675e627606",
           "metrics": {
@@ -621763,8 +621845,8 @@
               "path": "main/wiring.cpp",
               "language": "cpp",
               "lines": [
-                322,
-                330
+                324,
+                332
               ],
               "sha256": "6cce913161191260919da1fb4c898c556d69ef1cb21c7492e6360fd3769c8ff0",
               "metrics": {
@@ -621800,8 +621882,8 @@
           "path": "main/wiring.cpp",
           "language": "cpp",
           "lines": [
-            336,
-            355
+            338,
+            357
           ],
           "sha256": "8b1c05d88cd108a24ffcb2ff935bb0758e8eb8b011f8f17e8e825e12bb338e5a",
           "metrics": {
@@ -621819,8 +621901,8 @@
               "path": "main/wiring.cpp",
               "language": "cpp",
               "lines": [
-                336,
-                355
+                338,
+                357
               ],
               "sha256": "179f7f3d16f3b7f43465db20f28292ff32b638d335ab0bb0ba4402b264af9900",
               "metrics": {
@@ -621856,8 +621938,8 @@
           "path": "main/wiring.cpp",
           "language": "cpp",
           "lines": [
-            359,
-            382
+            361,
+            384
           ],
           "sha256": "98d8ec49c60f1598cba391dd3dea39ae0c460f56372cbc6180e46e121ce61430",
           "metrics": {
@@ -621875,8 +621957,8 @@
               "path": "main/wiring.cpp",
               "language": "cpp",
               "lines": [
-                359,
-                382
+                361,
+                384
               ],
               "sha256": "c6fbf2f6da190bae8ff2c16a5c5c7af4ead6247e7ecaa32c16d3ceb954f85e1e",
               "metrics": {
@@ -621912,8 +621994,8 @@
           "path": "main/wiring.cpp",
           "language": "cpp",
           "lines": [
-            387,
-            390
+            389,
+            392
           ],
           "sha256": "f43b290557eee5d3a49e226bbeeb22bdbf7cc36d88077631771403e4a5337cd4",
           "metrics": {
@@ -621947,8 +622029,8 @@
           "path": "main/wiring.cpp",
           "language": "cpp",
           "lines": [
-            397,
-            403
+            399,
+            405
           ],
           "sha256": "2a5c1282b760c88a80e4bb6613db3b7935e9efd51869d93aa505d34b9e93d448",
           "metrics": {
@@ -621982,8 +622064,8 @@
           "path": "main/wiring.cpp",
           "language": "cpp",
           "lines": [
-            409,
-            428
+            411,
+            430
           ],
           "sha256": "bcab6ddd9c7d9aef8b5e0e9cc1df261e1bea30ea7bc0cb6c2d8c41c02912a2e1",
           "metrics": {
@@ -622017,8 +622099,8 @@
           "path": "main/wiring.cpp",
           "language": "cpp",
           "lines": [
-            437,
-            451
+            439,
+            453
           ],
           "sha256": "fe6d3e119ddea05b97ea26232970efb5d605322e0dbc824160601529779e5653",
           "metrics": {
@@ -622052,8 +622134,8 @@
           "path": "main/wiring.cpp",
           "language": "cpp",
           "lines": [
-            458,
-            464
+            460,
+            466
           ],
           "sha256": "85c02ab5a9f46631aad1f9a005eb8e4d9cf85722a5dea603a5c4c78807e04d21",
           "metrics": {
@@ -622087,8 +622169,8 @@
           "path": "main/wiring.cpp",
           "language": "cpp",
           "lines": [
-            471,
-            494
+            473,
+            496
           ],
           "sha256": "8850d9c78f524861f4343ea7dd4748194d3e6fe230314517c89aa5f1fd0871d3",
           "metrics": {
@@ -622125,11 +622207,11 @@
       "language": "cpp",
       "lines": [
         2,
-        511
+        523
       ],
-      "sha256": "147a46c54207f1af1538d63923cbbb960dbeac2cf7d25a2a38494fa20778443e",
+      "sha256": "468a50dc57c32c5b13edfd88e100edc32576964c2563db7f1b51825445ee3f75",
       "metrics": {
-        "length_lines": 489,
+        "length_lines": 500,
         "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -622140,7 +622222,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "F4A4-DE75-84D5-126B",
+      "stamp": "0B6E-B4F3-1CD1-123A",
       "children": [
         {
           "kind": "class",
@@ -622148,8 +622230,8 @@
           "path": "main/wiring.hpp",
           "language": "cpp",
           "lines": [
-            97,
-            112
+            98,
+            113
           ],
           "sha256": "9dfb0ba705e18ea63e98d74e9c70832c94a17abf724754a0035244e8404de599",
           "metrics": {
@@ -622174,8 +622256,8 @@
           "path": "main/wiring.hpp",
           "language": "cpp",
           "lines": [
-            116,
-            129
+            117,
+            130
           ],
           "sha256": "929361fbda7b52a02b4e02fc194ff2fee565ccf70ab8497be58d564eb7e5115c",
           "metrics": {
@@ -622200,8 +622282,8 @@
           "path": "main/wiring.hpp",
           "language": "cpp",
           "lines": [
-            133,
-            140
+            134,
+            141
           ],
           "sha256": "b3686b93c9d60b0214c4c7813b53d340345ec306ae9950954794502914df5f90",
           "metrics": {
@@ -622226,8 +622308,8 @@
           "path": "main/wiring.hpp",
           "language": "cpp",
           "lines": [
-            145,
-            163
+            146,
+            164
           ],
           "sha256": "8b56b3925e278a7a02beeee9060351daae4c2fbb062addf773079240f6568187",
           "metrics": {
@@ -622252,8 +622334,8 @@
           "path": "main/wiring.hpp",
           "language": "cpp",
           "lines": [
-            168,
-            186
+            169,
+            187
           ],
           "sha256": "e6459783b9600a350727fef4d33f8328b7ffee3cb8ae862a72cbee470031f50c",
           "metrics": {
@@ -622278,8 +622360,8 @@
           "path": "main/wiring.hpp",
           "language": "cpp",
           "lines": [
-            191,
-            209
+            192,
+            210
           ],
           "sha256": "841504507c05b917159fd5827e3706bb7b28f72dd1769b41cb7d8c65b6b4459b",
           "metrics": {
@@ -622304,8 +622386,8 @@
           "path": "main/wiring.hpp",
           "language": "cpp",
           "lines": [
-            212,
-            230
+            213,
+            231
           ],
           "sha256": "f9d7ab4f310991013a5ba3f4bd166f03bfd1165820eef30df5beae9d7f7e6311",
           "metrics": {
@@ -622326,7 +622408,7 @@
               "value": false,
               "threshold": true,
               "operator": "==",
-              "line": 212,
+              "line": 213,
               "suppressed": false
             }
           ],
@@ -622342,8 +622424,8 @@
           "path": "main/wiring.hpp",
           "language": "cpp",
           "lines": [
-            233,
-            247
+            234,
+            248
           ],
           "sha256": "650ca6caaec0be1feef3890953c00c0bbd48f4783a095248e02000b5fccf42a1",
           "metrics": {
@@ -622364,7 +622446,7 @@
               "value": false,
               "threshold": true,
               "operator": "==",
-              "line": 233,
+              "line": 234,
               "suppressed": false
             }
           ],
@@ -622376,18 +622458,18 @@
         },
         {
           "kind": "class",
-          "name": "firmware::StartStatus",
+          "name": "firmware::SafeCopyReport",
           "path": "main/wiring.hpp",
           "language": "cpp",
           "lines": [
-            251,
-            260
+            252,
+            257
           ],
-          "sha256": "0106a4a43eb705a0572b29a0556be363c2c986d2ae8e6b043aa7d56dd932bfab",
+          "sha256": "a9c9f507e62aceebca5479caf360645f41cac76cb82b330f5087844b94141f51",
           "metrics": {
-            "field_count": 4,
+            "field_count": 2,
             "method_count": 0,
-            "length_lines": 10,
+            "length_lines": 6,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
@@ -622397,7 +622479,33 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "DCF5-17FE-A7A3-1677",
+          "stamp": "9B7B-4B15-9EC5-1A48",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "firmware::StartStatus",
+          "path": "main/wiring.hpp",
+          "language": "cpp",
+          "lines": [
+            261,
+            272
+          ],
+          "sha256": "4dc2ac6f185de764e00fd0599f24fd8e67eed444c18bd0ef9dd48e5581d6379a",
+          "metrics": {
+            "field_count": 5,
+            "method_count": 0,
+            "length_lines": 12,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0FCA-60D3-F40E-B219",
           "children": []
         },
         {
@@ -622406,8 +622514,8 @@
           "path": "main/wiring.hpp",
           "language": "cpp",
           "lines": [
-            263,
-            274
+            275,
+            286
           ],
           "sha256": "e5df0ad38f6d7054ad5cf34327a59de6c54397beeae3786c76d0979eaa0255b5",
           "metrics": {
@@ -622428,7 +622536,7 @@
               "value": false,
               "threshold": true,
               "operator": "==",
-              "line": 263,
+              "line": 275,
               "suppressed": false
             }
           ],
@@ -622444,8 +622552,8 @@
           "path": "main/wiring.hpp",
           "language": "cpp",
           "lines": [
-            277,
-            296
+            289,
+            308
           ],
           "sha256": "4c8d65960795069dbf529915c6c7e13ac31b19cd86ad12c0a89ba21e075c2e7d",
           "metrics": {
@@ -622466,7 +622574,7 @@
               "value": false,
               "threshold": true,
               "operator": "==",
-              "line": 277,
+              "line": 289,
               "suppressed": false
             }
           ],
@@ -622482,8 +622590,8 @@
           "path": "main/wiring.hpp",
           "language": "cpp",
           "lines": [
-            301,
-            314
+            313,
+            326
           ],
           "sha256": "3615d7562a778403a2b45bf1c877e726bf84eafe435a429bbb7f89cc8c925242",
           "metrics": {
@@ -622508,8 +622616,8 @@
           "path": "main/wiring.hpp",
           "language": "cpp",
           "lines": [
-            320,
-            341
+            332,
+            353
           ],
           "sha256": "b2bab5f60bac07098bb42ed4e400db782dfa9d51fa6a9d121b52210ce414f6be",
           "metrics": {
@@ -622534,8 +622642,8 @@
           "path": "main/wiring.hpp",
           "language": "cpp",
           "lines": [
-            346,
-            364
+            358,
+            376
           ],
           "sha256": "a640ba7aee127ce4855c035b1e857c1b7802b7435cfd34bc9a7f37729af29961",
           "metrics": {
@@ -622560,8 +622668,8 @@
           "path": "main/wiring.hpp",
           "language": "cpp",
           "lines": [
-            368,
-            383
+            380,
+            395
           ],
           "sha256": "66e1740c37faeceaac402385f972f5fa384faf50817cdae831a8a3ad7c0e4fed",
           "metrics": {
@@ -622586,10 +622694,10 @@
           "path": "main/wiring.hpp",
           "language": "cpp",
           "lines": [
-            388,
-            408
+            400,
+            420
           ],
-          "sha256": "d1e0bb41a526274d97c135d0a64917c6bd1e6483fa4579ee0e02fc9f3670bc8f",
+          "sha256": "dec29140343ece9952b8724a767b7a10bacddaf97adfe7be62f4fac340d7696e",
           "metrics": {
             "field_count": 7,
             "method_count": 1,
@@ -622603,7 +622711,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "3BC3-8E3D-35EE-549F",
+          "stamp": "15B0-2B58-2F4A-77D4",
           "children": []
         },
         {
@@ -622612,8 +622720,8 @@
           "path": "main/wiring.hpp",
           "language": "cpp",
           "lines": [
-            413,
-            420
+            425,
+            432
           ],
           "sha256": "d5022b7fcded2978e001309263867ef89fdd6833fdec98c5d5beb76e69b43053",
           "metrics": {
@@ -622638,8 +622746,8 @@
           "path": "main/wiring.hpp",
           "language": "cpp",
           "lines": [
-            425,
-            443
+            437,
+            455
           ],
           "sha256": "5f6320561d1cfaf603b6f90ca1b15d02e25c75d199ead9dc3b2b7a067e45c4c1",
           "metrics": {
@@ -622664,8 +622772,8 @@
           "path": "main/wiring.hpp",
           "language": "cpp",
           "lines": [
-            447,
-            458
+            459,
+            470
           ],
           "sha256": "704537b4290c08c64f3eb7baa2dde7ac538d95f86ad661a3e075400688451ef4",
           "metrics": {
@@ -622690,8 +622798,8 @@
           "path": "main/wiring.hpp",
           "language": "cpp",
           "lines": [
-            462,
-            480
+            474,
+            492
           ],
           "sha256": "3c06c3407a52100d81248d40c83c85334cd42beeca64eef39dd43b14f7bb17e6",
           "metrics": {
@@ -622716,8 +622824,8 @@
           "path": "main/wiring.hpp",
           "language": "cpp",
           "lines": [
-            485,
-            503
+            497,
+            515
           ],
           "sha256": "5079c067c17eb4fc84e4f4c74fcbf723093cc1042cdd8a961e2343f8cced1eb7",
           "metrics": {
@@ -627158,5 +627266,5 @@
       ]
     }
   ],
-  "certificate_id": "A77A-D0A6-D0D3-9B89"
+  "certificate_id": "A3CF-73C8-12AC-CE3E"
 }
