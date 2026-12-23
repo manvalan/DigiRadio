@@ -150,7 +150,8 @@ add_library(boot_core
   ../components/boot_core/src/recovery_section.cpp
   ../components/boot_core/src/app_identity.cpp
   ../components/boot_core/src/board_ap_secret.cpp
-  ../components/boot_core/src/no_access_path_policy.cpp)
+  ../components/boot_core/src/no_access_path_policy.cpp
+  ../components/boot_core/src/safe_copy_credentials.cpp)
 target_include_directories(boot_core PUBLIC ../components/boot_core/include)
 target_link_libraries(boot_core PUBLIC core)
 
@@ -4031,3 +4032,10 @@ target_include_directories(radio_checks_tests PRIVATE diag_core)
 target_link_libraries(radio_checks_tests PRIVATE diag_radio
   GTest::gtest_main)
 add_test(NAME radio_checks_tests COMMAND radio_checks_tests)
+
+add_executable(safe_copy_credentials_tests
+  boot_core/safe_copy_credentials_tests.cpp)
+target_link_libraries(safe_copy_credentials_tests PRIVATE boot_core
+  GTest::gtest_main)
+add_test(NAME safe_copy_credentials_tests
+  COMMAND safe_copy_credentials_tests)
