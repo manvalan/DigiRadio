@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 484F-712E-8AE6-F88E
+// uses-cert: stamp-file GOLD 5D1B-A73B-9106-460F
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -385,7 +385,7 @@ void openI2cBus(BusSide& bus)
 /// Opens the bus, loads the declared battery (an unreadable one stays No),
 /// runs the platform steps and registers their checks. A refused
 /// registration makes the peripheral summary fail; the boot goes on.
-// uses-cert: stamp GOLD 85D7-73C2-98A2-2E47
+// uses-cert: stamp GOLD 085F-E232-6FBF-D712
 void runPlatformSteps(Board& board)
 {
     openI2cBus(board.base.platform.bus);
