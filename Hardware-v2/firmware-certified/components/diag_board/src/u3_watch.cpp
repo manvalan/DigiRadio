@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9656-AB1C-706E-F878
+// uses-cert: stamp-file GOLD 1048-EB34-8D4F-E70B
 /// @file
 /// Read the ID again, or publish the failure of the volume.
 #include "diag_board/u3_watch.hpp"
@@ -7,7 +7,7 @@
 
 namespace diag {
 
-// uses-cert: stamp GOLD 055B-55EF-2BCB-113E
+// uses-cert: stamp GOLD 0294-9927-EAD7-5F7D
 void U3Watch::booted(const storage::U3Look& look, core::Instant<core::ms> at)
 {
     flash_.onIdentify(look.outcome, look.identity, at);
@@ -17,13 +17,13 @@ void U3Watch::booted(const storage::U3Look& look, core::Instant<core::ms> at)
     }
 }
 
-// uses-cert: stamp GOLD E271-21BA-6A87-D8BE
+// uses-cert: stamp GOLD 9CFF-8D63-6867-4B28
 void U3Watch::tick(core::Instant<core::ms> now)
 {
     if (!passed_) {
         return;
     }
-    const Health health = healthOf(files_.snapshot());
+    const Health health = volumeHealth();
     if (health == Health::Unknown) {
         return;
     }
@@ -33,7 +33,13 @@ void U3Watch::tick(core::Instant<core::ms> now)
     publish({health, now});
 }
 
-// uses-cert: stamp GOLD 44E9-8298-7423-C6A4
+// uses-cert: stamp GOLD 85FA-4833-DBCD-A43F
+U3Watch::Health U3Watch::volumeHealth() const noexcept
+{
+    return files_ != nullptr ? healthOf(files_->snapshot()) : Health::Sound;
+}
+
+// uses-cert: stamp GOLD 992F-B7DC-3A58-BE53
 U3Watch::Health U3Watch::healthOf(
     const storage::FsSnapshot& snapshot) noexcept
 {
@@ -52,7 +58,7 @@ U3Watch::Health U3Watch::healthOf(
     return snapshot.usage ? Health::Sound : Health::Io;
 }
 
-// uses-cert: stamp GOLD 589D-ED57-E092-7B6F
+// uses-cert: stamp GOLD C3E3-8C41-2317-204F
 void U3Watch::publish(const Published& next)
 {
     if (next.health == Health::Sound) {
@@ -69,7 +75,7 @@ void U3Watch::publish(const Published& next)
                          next.at);
 }
 
-// uses-cert: stamp GOLD D660-A264-B678-7C09
+// uses-cert: stamp GOLD 2871-C422-5C78-1193
 void U3Watch::reread(core::Instant<core::ms> at)
 {
     const auto id = identity_.readId();

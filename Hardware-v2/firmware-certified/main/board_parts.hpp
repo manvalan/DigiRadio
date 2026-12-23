@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9E75-4BEC-324C-E852
+// uses-cert: stamp-file GOLD 976D-A8EC-D75C-866E
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -56,6 +56,7 @@
 #include "diag_board/charger_observers.hpp"
 #include "diag_board/gauge_check.hpp"
 #include "audio_wiring.hpp"
+#include "u3_wiring.hpp"
 #include "station_routes.hpp"
 #include "system_routes.hpp"
 #include "platform_side.hpp"
@@ -421,11 +422,11 @@ struct MdnsSide {
     boot::ThrottledPeriodic paced;
 };
 
-/// The services task, the power side and the announcement it ticks, and the
+/// The services task, the power side and the loop it ticks, and the
 /// application API.
-// uses-cert: stamp GOLD 6CB0-0CE7-6226-D9C0
+// uses-cert: stamp GOLD 5D22-1BD9-4691-3C5A
 struct Services {
-    /// Builds the power side, the announcement, the task, the radio side
+    /// Builds the power side, the loop, the task, the radio side
     /// and the API over the views of the start; starts nothing.
     Services(const ServicesParts& parts, const ServicesViews& views);
 
@@ -436,9 +437,9 @@ struct Services {
     /// SPI2, the DSP and the services of the radio; before the loop, whose
     /// work ends in them.
     AudioSide audio;
-    /// The power side, then the announcement and the services, at every
-    /// period.
-    boot::PeriodicPair work;
+    /// U3 and the steps of the loop, whose list points at the members
+    /// above.
+    ServicesLoop loop;
     /// The services loop, its own supervised task.
     boot_shell::PeriodicTask task;
     /// The radio and its tuner port.
