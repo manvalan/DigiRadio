@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6404-71FB-94CE-761E
+// uses-cert: stamp-file GOLD EFF0-8389-1F6D-E4BE
 /// @file
 /// Values of the search of the speakers of the BT1058: the lines, as
 /// measured on the modules V2.1.0 and V2.1.2, and the limits.
@@ -79,5 +79,13 @@ constexpr char kKeyPairedList[] = "PLIST";
 /// The positions of a pairing that may be removed one by one.
 constexpr int kBtPairedIndexMin = 1;
 constexpr int kBtPairedIndexMax = 8;
+
+/// While connected without audio, how often it is asked again and how many
+/// times for each connection.
+constexpr std::uint32_t kBtAudioKickPeriodMs = 3000;
+constexpr std::uint32_t kBtAudioKicks = 5;
+
+/// Lines of an order left without answer, one after the other, that end it.
+constexpr std::uint32_t kBtJobSilences = 3;
 
 }  // namespace bt1058

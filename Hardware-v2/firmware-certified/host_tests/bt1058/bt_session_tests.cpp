@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B63D-5DCE-CF64-98C7
+// uses-cert: stamp-file GOLD BA78-28F8-DA40-C5C8
 /// @file
 /// Tests of the conversation with a powered BT1058.
 #include <gtest/gtest.h>
@@ -11,6 +11,7 @@
 #include "bt1058/bt_constants.hpp"
 #include "bt1058/bt_module_session.hpp"
 #include "bt1058/bt_session_constants.hpp"
+#include "bt1058/bt_pairing_constants.hpp"
 #include "bt_session_rig.hpp"
 
 namespace {
@@ -159,7 +160,7 @@ TEST_F(SessionFixture, OnlyOneCommandIsInFlight)
     EXPECT_EQ(write(), "AT+AUXCFG\r\n");
 }
 
-// uses-cert: stamp GOLD 4B15-A7DB-5251-1FDB
+// uses-cert: stamp GOLD 9C12-3543-B6A2-2B8A
 TEST_F(SessionFixture, PairingFollowsTheSettingsAndRefusalsAreCounted)
 {
     ModuleModel model;
@@ -171,7 +172,7 @@ TEST_F(SessionFixture, PairingFollowsTheSettingsAndRefusalsAreCounted)
     session_.openPairing(at(nowMs_));
     EXPECT_EQ(write(), "AT+PAIR=1\r\n");
     say("OK");
-    session_.closePairing();
+    tickAt(nowMs_ + bt1058::kBtPairWindowMs);
     EXPECT_EQ(write(), "AT+PAIR=0\r\n");
     say("OK");
     EXPECT_EQ(session_.features().pairingRefusals(), 1);

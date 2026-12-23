@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD EE20-8C84-8122-02FA
+// uses-cert: stamp-file GOLD 20D1-B00F-B913-57E7
 /// @file
 /// The one AT command of the BT1058 that is waiting for its answer.
 #pragma once
 
 #include <cstdint>
 #include <optional>
+#include <string_view>
 
 #include "bt1058/bt_channel_constants.hpp"
 #include "bt1058/bt_event.hpp"
@@ -24,6 +25,19 @@ enum class BtCommandOwner {
     Audio,
     /// The periodic query of the A2DP state.
     Poll,
+    /// The order being carried out: a search or a connection.
+    Job,
+};
+
+/// A line to be written on the UART, and who its answer belongs to.
+// uses-cert: stamp GOLD EC7E-D422-F380-7AE4
+struct BtOutgoing {
+    /// The line, with its line end.
+    std::string_view line;
+    /// Who writes it.
+    BtCommandOwner owner;
+    /// How long its answer may take.
+    core::Delay<core::ms> budget{kBtCommandTimeoutMs};
 };
 
 /// How a command ended.

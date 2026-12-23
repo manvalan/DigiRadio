@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A669-B4CB-CEA1-FC16
+// uses-cert: stamp-file GOLD 7E9D-29C2-AA85-45C7
 /// @file
 /// Tests of the pairing window through the session and the service of the
 /// BT1058: the closing of the start, the retries and the reset.
@@ -34,7 +34,7 @@ TEST_F(SessionFixture, PairOffIsSentOnceAsSoonAsTheSettingsAreDone)
     EXPECT_EQ(count(kPairOff), 1);
 }
 
-// uses-cert: stamp GOLD 3CD3-875B-ECC9-0778
+// uses-cert: stamp GOLD 00B9-753B-A65E-92A0
 TEST_F(SessionFixture, ThreeUnansweredPairOffsLoseTheModule)
 {
     settle();
@@ -42,7 +42,7 @@ TEST_F(SessionFixture, ThreeUnansweredPairOffsLoseTheModule)
     ASSERT_EQ(write(), kPairOn);
     say("OK");
     session_.consumeSignal();
-    session_.closePairing();
+    tickAt(nowMs_ + bt1058::kBtPairWindowMs);
     for (std::uint32_t miss = 0; miss < bt1058::kBtPairAttempts; ++miss) {
         EXPECT_EQ(session_.moduleSignal(), ModuleSignal::Silent);
         ASSERT_EQ(write(), kPairOff);

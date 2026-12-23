@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 777A-B5B1-3B3A-31EB
+// uses-cert: stamp-file GOLD BE09-68BB-12DB-817E
 /// @file
 /// Periodic service of the BT1058.
 
@@ -141,13 +141,13 @@ void Bt1058Service::takeLines(core::Instant<core::ms> now)
     }
 }
 
-// uses-cert: stamp GOLD 16D2-D336-72C0-87CC
+// uses-cert: stamp GOLD CB09-803B-90DD-0FD4
 void Bt1058Service::writeNextLine(core::Instant<core::ms> now)
 {
     const auto outgoing = session_.nextLine(now);
     if (serial_.isConnected() && outgoing &&
         wroteLine(parts_.uart, outgoing->line)) {
-        session_.markWritten(outgoing->owner, now);
+        session_.markWritten(*outgoing, now);
     }
 }
 
