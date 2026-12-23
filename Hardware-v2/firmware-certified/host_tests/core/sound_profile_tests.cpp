@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F368-B037-CD0C-A739
+// uses-cert: stamp-file GOLD 775F-C1E1-4AA6-66E0
 /// @file
 /// Tests of the types of a sound profile.
 #include <gtest/gtest.h>
@@ -88,7 +88,7 @@ TEST(EqRanges, ThereAreTenStages)
     EXPECT_FALSE(core::EqStageIndex::make(kNoStageNumber).has_value());
 }
 
-// uses-cert: stamp GOLD 9E2C-ACCE-0D22-4742
+// uses-cert: stamp GOLD 7A48-6E44-ED17-A8DC
 TEST(SoundProfileValue, TheFactoryProfileLeavesTheProgramAsItIs)
 {
     const auto factory = core::SoundProfile::factory();
@@ -98,7 +98,7 @@ TEST(SoundProfileValue, TheFactoryProfileLeavesTheProgramAsItIs)
             factory.stage(stageNumber(n))));
     }
     EXPECT_EQ(factory.level().value(), kNoGain);
-    EXPECT_EQ(factory.loudness(), core::LoudnessMode::On);
+    EXPECT_EQ(factory.loudness(), core::LoudnessMode::Off);
     EXPECT_EQ(factory.bass().mode, core::BassEnhancerMode::On);
     EXPECT_EQ(factory.bass().intensity.value(), kFullBass);
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 17CC-82DD-05AA-C75B
+// uses-cert: stamp-file GOLD 0A1D-16D2-FBCD-F1A3
 /// @file
 /// Expected values of the ADAU1452 host tests, kept here so that the test
 /// sources hold no number.
@@ -252,9 +252,9 @@ constexpr std::uint32_t kSettleWaitMs = 1;
 constexpr std::uint32_t kStepWaitMs = 20;
 constexpr std::uint32_t kMuteWaitMs = 20;
 
-/// Bus writes of a one-word safeload, and safeloads of one volume step.
+/// Bus writes of a one-word safeload; safeloads of a step, loudness off.
 constexpr std::size_t kWritesPerSafeload = 3;
-constexpr std::size_t kSafeloadsPerStep = 3;
+constexpr std::size_t kSafeloadsPerStep = 2;
 /// Steps from -6 dB to -30 dB.
 constexpr std::size_t kStepsToMid = 8;
 
@@ -267,8 +267,8 @@ constexpr std::int32_t kEsp32Index = 3;
 /// Cell that opens the beep (BeepPressed in the export); 1.0 sounds it.
 constexpr std::uint16_t kBeepPressedCell = 43;
 
-/// Bus call inside the second volume step: the right channel's trigger.
-constexpr std::size_t kSecondStepRightTrigger = 15;
+/// Bus call of the right channel's trigger in step two, loudness off.
+constexpr std::size_t kSecondStepRightTrigger = 12;
 
 /// Bits of one byte on the wire.
 constexpr unsigned kByteWidth = 8;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 928E-08B9-9869-4979
+// uses-cert: stamp-file GOLD 98AE-8B66-9204-A04A
 /// @file
 /// Host tests of the translation of a sound profile into the DSP command.
 
@@ -83,7 +83,7 @@ TEST(SourceSoundMapping, TrimsTheInputOfTheSource)
 }
 
 /// The factory profile asks for the program alone.
-// uses-cert: stamp GOLD E6CF-0C2E-F861-A1A9
+// uses-cert: stamp GOLD B177-DD98-1238-AEBC
 TEST(SourceSoundMapping, TheFactoryProfileIsTheProgram)
 {
     const auto command =
@@ -95,7 +95,7 @@ TEST(SourceSoundMapping, TheFactoryProfileIsTheProgram)
         EXPECT_FALSE(stage);
     }
     EXPECT_EQ(command.trim.gain.decibels(), 0);
-    EXPECT_EQ(command.loudness.mode, dsp::LoudnessMode::On);
+    EXPECT_EQ(command.loudness.mode, dsp::LoudnessMode::Off);
     EXPECT_EQ(command.bass.mode, dsp::BassEnhancerMode::On);
 }
 

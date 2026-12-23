@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 876D-3835-A645-AC45
+// uses-cert: stamp-file GOLD 316A-830F-1115-772A
 /// @file
 /// Invariants of a sound profile.
 
@@ -42,12 +42,12 @@ std::expected<SoundProfile, ProfileError> SoundProfile::make(
     return SoundProfile(checked);
 }
 
-// uses-cert: stamp GOLD 568B-E0B4-B4F6-BA42
+// uses-cert: stamp GOLD 207C-4916-0F52-AB94
 SoundProfile SoundProfile::factory()
 {
     return SoundProfile({{},
                          TrimGain::fixed(kFactoryTrim),
-                         LoudnessMode::On,
+                         LoudnessMode::Off,
                          {BassEnhancerMode::On,
                           BassIntensity::fixed(kFactoryBassIntensity)}});
 }

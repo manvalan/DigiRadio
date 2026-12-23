@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4709-BB08-F6AD-7C74
+// uses-cert: stamp-file GOLD F3B7-5F73-EE94-FDB1
 /// @file
 /// Host tests of the audio controls: volume ramp, mute and source.
 
@@ -79,19 +79,34 @@ TEST(AudioVolume, RampDownIsMonotonicAndEndsOnTarget)
     EXPECT_EQ(bench.controls.volumeDb(), dsp::test::kMidDb);
 }
 
-/// Each step loads left, right and loudness with the same word.
-// uses-cert: stamp GOLD B0E3-E603-87E3-EE8F
-TEST(AudioVolume, StepLoadsBothChannelsAndLoudness)
+/// The loudness starts off: each step loads left and right with the same
+/// word and leaves the loudness cell as the program ships it.
+// uses-cert: stamp GOLD EE90-87D1-A41B-AF0E
+TEST(AudioVolume, StepLoadsBothChannelsAndLeavesTheLoudness)
 {
     Bench bench;
     ASSERT_TRUE(bench.controls.setVolume(dsp::test::kMidDb));
     const auto words = leftVolume(bench);
     EXPECT_EQ(words, dsp::test::wordsOf(
                          bench.bus, dsp::test::kMasterVolRightCell));
-    EXPECT_EQ(words,
-              dsp::test::wordsOf(bench.bus, dsp::test::kLoudnessCell));
+    EXPECT_TRUE(
+        dsp::test::wordsOf(bench.bus, dsp::test::kLoudnessCell).empty());
     EXPECT_EQ(loads(bench).size(),
               words.size() * dsp::test::kSafeloadsPerStep);
+}
+
+/// With the loudness on, each step loads the loudness with its word too.
+// uses-cert: stamp GOLD 8341-008E-6FEA-13A6
+TEST(AudioVolume, LoudnessOnFollowsEachStep)
+{
+    Bench bench;
+    ASSERT_TRUE(bench.controls.setLoudness(dsp::LoudnessMode::On));
+    ASSERT_TRUE(bench.controls.setVolume(dsp::test::kMidDb));
+    const auto words = leftVolume(bench);
+    auto loudness = dsp::test::wordsOf(bench.bus, dsp::test::kLoudnessCell);
+    ASSERT_EQ(loudness.size(), words.size() + 1);
+    loudness.erase(loudness.begin());
+    EXPECT_EQ(words, loudness);
 }
 
 /// The wait is between steps, not after the last one.
@@ -134,10 +149,11 @@ TEST(AudioVolume, AboveTheTopAndNanAreRefused)
 }
 
 /// Below -80 dB the cells end at linear zero.
-// uses-cert: stamp GOLD 4B78-2A6E-359B-54B6
+// uses-cert: stamp GOLD DE66-FFC4-70E0-6A85
 TEST(AudioVolume, BelowTheFloorIsSilence)
 {
     Bench bench;
+    ASSERT_TRUE(bench.controls.setLoudness(dsp::LoudnessMode::On));
     ASSERT_TRUE(bench.controls.setVolume(dsp::test::kBelowFloorDb));
     EXPECT_EQ(leftVolume(bench).back(), dsp::test::kSilenceWord);
     EXPECT_EQ(dsp::test::wordsOf(bench.bus, dsp::test::kLoudnessCell).back(),

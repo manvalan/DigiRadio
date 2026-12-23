@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 560E-160B-FAAA-46EC
+// uses-cert: stamp-file GOLD 4B1E-EBCE-759B-DC25
 /// @file
 /// Levels, waits and cell pairs of the audio controls. Values only: no
 /// function lives here.
@@ -6,6 +6,7 @@
 
 #include <cstdint>
 
+#include "dsp/cell_map_dynamics_constants.hpp"
 #include "dsp/cell_map_v5_constants.hpp"
 #include "dsp/cell_override.hpp"
 #include "dsp/dsp_constants.hpp"
@@ -60,8 +61,13 @@ constexpr StereoCells kMasterVolCells{kCellMasterVolLeft, kCellMasterVolRight};
 constexpr StereoCells kSourceMuteCells{
     kCellSourceMuteLeft, kCellSourceMuteRight};
 
-/// Loudness level that leaves the sound as it is, at any volume: 0 dB.
-constexpr std::int32_t kLoudnessFlat = kMuteOpen;
+/// Loudness level written when the loudness is off: the word the program
+/// ships. Lower words lift the bass up to 36 dB below 10 Hz, and on board 3
+/// the master word kept both outputs at full scale (Michele, 23/12: off).
+constexpr std::int32_t kLoudnessFlat = kShippedLoudnessSteer.value();
+static_assert(static_cast<std::uint16_t>(kCellLoudnessSteer) ==
+                  kCellLoudnessLevel,
+              "the loudness cell of the two maps must be the same");
 
 /// Bluetooth output mute cells.
 constexpr StereoCells kOutputMuteCells{

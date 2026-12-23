@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4A98-649F-0242-5B5A
+// uses-cert: stamp-file GOLD 97AE-6598-BADE-E817
 /// @file
 /// Volume that moves in small steps on the ADAU1452.
 #pragma once
@@ -16,7 +16,7 @@ namespace dsp {
 
 /// Owner of the master volume and of the loudness level. No channel ever
 /// changes by more than kVolumeStepDb in one write.
-// uses-cert: stamp GOLD 24BF-0B2D-6489-B8FE
+// uses-cert: stamp GOLD A2A4-C3F0-A700-9F9F
 class VolumeRamp {
 public:
     /// Uses the writer and delay, which must outlive this object.
@@ -49,7 +49,7 @@ private:
     SafeloadWriter& writer_;
     IDspDelay& delay_;
     double currentDb_ = kStartVolumeDb;
-    LoudnessMode loudness_ = LoudnessMode::On;
+    LoudnessMode loudness_ = LoudnessMode::Off;
 };
 
 }  // namespace dsp

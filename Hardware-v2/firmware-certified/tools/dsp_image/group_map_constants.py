@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 041A-A28C-EA3B-6F19
+# uses-cert: stamp-file GOLD D64D-62A9-137E-A763
 """Cells of the DSP program beyond volume, mute and equalizer, one C++
 header per group. Values only, no function."""
 
@@ -34,6 +34,8 @@ DYNAMICS = (
      ("BASSENHANCER_BYPASS_ON",), 1),
     (WORD, "BassEnhancerIntensity", "Bass enhancer intensity.",
      ("BASSENHANCER_INTENSITY",), 1),
+    (WORD, "LoudnessSteer", "Linear volume that steers the loudness.",
+     ("LOUDNESSLEVEL_DCVALUE",), 1),
 )
 
 BASS_BOOST = tuple(
