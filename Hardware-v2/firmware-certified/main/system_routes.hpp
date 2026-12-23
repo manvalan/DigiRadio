@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0334-8485-E7F1-1177
+// uses-cert: stamp-file GOLD 5636-CA39-5EB8-FD6B
 /// @file
 /// Composition of the system routes of the API: the version, the Wi-Fi
 /// provisioning and scan, the legacy path of the safe image and the pages.
@@ -19,8 +19,9 @@
 #include "net_shell/switched_page.hpp"
 #include "setup_ap/wifi_scan_adapter.hpp"
 #include "setup_ap/wifi_setup_adapter.hpp"
-#include "setup_ap_shell/idf_scan_driver.hpp"
+#include "setup_ap_shell/idf_scan_api.hpp"
 #include "setup_ap_shell/page_ap_state.hpp"
+#include "setup_ap_shell/radio_scanner.hpp"
 
 namespace firmware {
 
@@ -75,7 +76,7 @@ struct VersionRoute {
 };
 
 /// The Wi-Fi routes: provisioning, reset and the long scan.
-// uses-cert: stamp GOLD 7A9A-0A5B-CDC0-F20F
+// uses-cert: stamp GOLD C6A8-AE5E-FD82-D3E0
 struct WifiRoutes {
     /// Builds the routes over the production sink and the update state.
     WifiRoutes(const SystemSources& start, const api::ICommandGate& gate);
@@ -86,8 +87,10 @@ struct WifiRoutes {
     api::WifiProvisionEndpoint provision;
     /// POST /api/wifi/reset.
     api::WifiResetEndpoint reset;
-    /// The scan of the radio.
-    setup_ap_shell::IdfScanDriver driver;
+    /// The radio as the scan sees it.
+    setup_ap_shell::IdfScanApi radio;
+    /// The scan, one at a time and bounded in time.
+    setup_ap_shell::RadioScanner scanner{radio};
     /// The ranked list of networks.
     setup_ap::WifiScanAdapter networks;
     /// POST /api/wifi/scan, completed by the long worker.

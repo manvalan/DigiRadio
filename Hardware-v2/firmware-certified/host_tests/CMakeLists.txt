@@ -3738,9 +3738,12 @@ add_test(NAME ap_health_tests COMMAND ap_health_tests)
 # Setup access point, the shell (AP-N6). The IDF seam is compiled for the
 # target only.
 add_library(setup_ap_shell_logic
+  ../components/setup_ap_shell/src/radio_scanner.cpp
   ../components/setup_ap_shell/src/soft_access_point.cpp)
 target_include_directories(setup_ap_shell_logic PUBLIC
   ../components/setup_ap_shell/include ../components/boot_shell/include)
+target_include_directories(setup_ap_shell_logic PUBLIC
+  ../components/net_api/include)
 target_link_libraries(setup_ap_shell_logic PUBLIC setup_ap_policy)
 
 add_executable(soft_access_point_tests
@@ -3792,6 +3795,12 @@ add_executable(wifi_setup_adapter_tests setup_ap/wifi_setup_tests.cpp)
 target_link_libraries(wifi_setup_adapter_tests PRIVATE setup_ap_web
   GTest::gtest_main)
 add_test(NAME wifi_setup_adapter_tests COMMAND wifi_setup_adapter_tests)
+
+# The non-blocking scan of the radio, over a fake of its seam.
+add_executable(radio_scanner_tests setup_ap_shell/radio_scanner_tests.cpp)
+target_link_libraries(radio_scanner_tests PRIVATE setup_ap_shell_logic
+  setup_ap_web GTest::gtest_main)
+add_test(NAME radio_scanner_tests COMMAND radio_scanner_tests)
 
 # The state of the access point for the pages (net_shell port).
 add_executable(page_ap_state_tests
