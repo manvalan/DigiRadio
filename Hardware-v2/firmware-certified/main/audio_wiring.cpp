@@ -105,9 +105,13 @@ DspCore::DspCore(const DspCoreParts& parts) noexcept
 }
 
 /// The port reads and writes only through the mailbox and the snapshot.
-// uses-cert: stamp GOLD 6E53-B015-67CC-0FAC
+// uses-cert: stamp GOLD FC0F-0E4F-B999-780F
 DspExchange::DspExchange() noexcept
-    : sound(mailbox, snapshot), control(mailbox, snapshot, sound)
+    : sound(mailbox, snapshot),
+      control(mailbox, snapshot, sound),
+      volume(mailbox),
+      mute(mailbox),
+      route(mailbox)
 {
 }
 
@@ -143,12 +147,20 @@ DspSide::DspSide(platform::ISpiDevice& device, PlatformSide& side,
 }
 
 /// The DSP device is the one of the shared host; the Bluetooth has its own
-/// UART.
-// uses-cert: stamp GOLD 89A9-D349-FB07-66B2
-AudioSide::AudioSide(PlatformSide& side,
+/// UART. The services sit on the ports of the DSP and on the tuner port that
+/// startAudio attaches to the radio.
+// uses-cert: stamp GOLD 3EE2-5C67-28A1-B6FB
+AudioSide::AudioSide(const ServicesParts& parts,
                      const analog_views::AnalogGateView& analog,
-                     const core::IMonotonicClock& uptime)
-    : spi(analog), dsp(spi.dsp, side, analog, uptime), bt(side, uptime)
+                     core::IPeriodic& upkeep)
+    : spi(analog),
+      dsp(spi.dsp, parts.platform, analog, parts.link.clock),
+      bt(parts.platform, parts.link.clock),
+      services({parts.storage.nvs, analog, dsp.exchange.route,
+                dsp.exchange.mute, dsp.exchange.volume, tuner.restore,
+                parts.link.delay}),
+      ports({tuner.routes, dsp.exchange.control, services, parts.link.clock}),
+      loop(upkeep, services.jobs.list)
 {
 }
 
@@ -187,12 +199,22 @@ void startDsp(Board& board)
     static_cast<void>(dsp.task->task.start());
 }
 
-// uses-cert: stamp GOLD 205D-06FC-8CC0-1639
+// uses-cert: stamp GOLD 902D-E660-22B8-0F21
 void startAudio(Board& board)
 {
     startRadio(board);
+    AudioSide& audio = board.services.audio;
+    RadioSide& radio = board.services.radio;
+    audio.tuner.routes.attach(radio.tuner);
+    audio.tuner.restore.attach(
+        radio.stack->tuner(radio_shell::TunerCaller::Background));
     startDsp(board);
     startBluetooth(board);
+    // A failed load leaves the defaults; the health part says which one.
+    static_cast<void>(loadServices(audio.services));
+    if (const auto& group = audio.services.sections.group) {
+        board.web.members.services.bind(*group);
+    }
 }
 
 }  // namespace firmware

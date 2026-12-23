@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 93DF-D71C-6607-5358
+// uses-cert: stamp-file GOLD 05D8-4FFE-A36E-06D1
 /// @file
 /// Tests of the delayed saving of the playback state.
 
@@ -219,26 +219,28 @@ TEST(PlaybackMemory, UnusableBytesAreReported)
                   svc::PlaybackLoad::UnknownVersion);
 }
 
-// uses-cert: stamp GOLD E9C1-2646-D2DD-C9B6
-TEST(PlaybackMemory, LoadLimitsALoudVolumeAndDoesNotWrite)
+/// The start-up ceiling is applied where the volume is set, so that what
+/// the listener chose is still there to climb back to.
+// uses-cert: stamp GOLD 096E-3DC8-E49E-D421
+TEST(PlaybackMemory, LoadKeepsALoudVolumeAndDoesNotWrite)
 {
     FakeKeyValueStore store;
     keep(store, svc::PlaybackCodec::encode(stateAt(svc_test::kLoudVolumeDb)));
     svc::PlaybackMemory memory(store);
     EXPECT_TRUE(memory.load().has_value());
-    EXPECT_TRUE(memory.current() == stateAt(svc::kStartupVolumeMax));
+    EXPECT_TRUE(memory.current() == stateAt(svc_test::kLoudVolumeDb));
     tickExpectingWrites(memory, store, kDueMs, 0);
 }
 
-// uses-cert: stamp GOLD BDEF-3F18-70F0-7AFA
-TEST(PlaybackMemory, ASavedLoudestVolumeRestartsAtTheStartupLimit)
+// uses-cert: stamp GOLD 41F8-EF07-D17E-A5AF
+TEST(PlaybackMemory, ASavedLoudestVolumeIsStillTheChosenOne)
 {
     FakeKeyValueStore store;
     keep(store,
          svc::PlaybackCodec::encode(stateAt(svc_test::kLoudestVolume)));
     svc::PlaybackMemory memory(store);
     EXPECT_TRUE(memory.load().has_value());
-    EXPECT_EQ(memory.current().volume(), svc::kStartupVolumeMax);
+    EXPECT_EQ(memory.current().volume(), svc_test::kLoudestVolume);
 }
 
 // uses-cert: stamp GOLD 7B34-886A-FF27-CFE8

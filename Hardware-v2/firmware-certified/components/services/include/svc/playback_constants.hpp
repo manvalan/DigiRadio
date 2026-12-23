@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 166B-D6BC-6CC8-9C2D
+// uses-cert: stamp-file GOLD 2FA7-69CC-D255-07CA
 /// @file
 /// Values of the playback memory: stored format, write delay and volume
 /// limits.
@@ -10,6 +10,7 @@
 #include "core/quantity.hpp"
 #include "core/unit_ranges.hpp"
 
+#include "svc/resume_ceiling.hpp"
 #include "svc/tune_target_constants.hpp"
 
 namespace svc {
@@ -53,6 +54,11 @@ constexpr core::Delay<core::ms> kPlaybackWriteDelay{10000};
 /// Wait before a failed step of the restore is tried again.
 constexpr core::Delay<core::ms> kResumeRetry{500};
 
+/// Refused or unanswered tunes of the last station after which the restore
+/// gives it up until the next power-on. With kResumeRetry between them a DAB
+/// ensemble has at least five seconds to list its services.
+constexpr std::uint8_t kResumeTuneAttempts = 10;
+
 /// Ceiling of the volume at start-up, as core knows it.
 constexpr auto kStartupVolumeCeiling =
     core::StartupVolume::fixed(core::Level<core::ddB>{-300});
@@ -60,6 +66,17 @@ constexpr auto kStartupVolumeCeiling =
 /// The start-up ceiling as a volume.
 constexpr auto kStartupVolumeMax =
     core::VolumeLevel::fixed(kStartupVolumeCeiling.value());
+
+/// Ceiling of the volume the resume climbs back to; to be confirmed by ear.
+constexpr auto kResumeCeiling =
+    ResumeCeiling::fixed(core::Level<core::ddB>{-100});
+
+/// The resume ceiling as a volume.
+constexpr auto kResumeVolumeMax =
+    core::VolumeLevel::fixed(kResumeCeiling.value());
+
+/// Rise of the climb at each round of the services loop.
+constexpr core::Level<core::ddB> kResumeRampStep{10};
 
 /// Volume of a radio with no stored state.
 constexpr auto kDefaultVolume = kStartupVolumeMax;

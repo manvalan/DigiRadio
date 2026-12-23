@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD 79C1-9223-DC94-58AF
+// uses-cert: stamp-file GOLD 5D97-5F98-24EF-AAF5
 /// @file
 /// The whole radio over the seams of the board.
 #pragma once
 
+#include <cstdint>
 #include <expected>
 
 #include "api/af_follow.hpp"
@@ -24,12 +25,15 @@
 
 namespace radio_shell {
 
+/// Who calls the tuner port, which sets how long a call waits.
+enum class TunerCaller : std::uint8_t { Route, Background };
+
 /// The radio from the chip lines to the tuner port. It is large (service,
 /// mailbox): keep it static. Building it reads the image store and the
 /// crystal records once (the NVS must be initialised, and no other task may
 /// be using the bus of the EEPROM); no line and no bus of the chip is
 /// touched until a command finds the analog side on.
-// uses-cert: stamp GOLD 36B1-49F3-69B4-B354
+// uses-cert: stamp GOLD 21EB-2BCC-60B7-4A10
 class RadioStack final {
 public:
     /// The seams must outlive the stack. The composition owns the shelf of
@@ -51,8 +55,11 @@ public:
     /// The time of the FM station, for the clock of the device.
     [[nodiscard]] const radio::IFmTimeSource& fmTime() const noexcept;
 
-    /// The tuner port of the HTTP layer.
-    [[nodiscard]] api::ITunerControl& tuner() noexcept;
+    /// The tuner port of the caller: the HTTP layer waits for the outcome
+    /// of a call; a task with other work gets Timeout after
+    /// radio_api::kBackgroundReplyBudget, and the command ends by itself.
+    [[nodiscard]] api::ITunerControl& tuner(
+        TunerCaller caller = TunerCaller::Route) noexcept;
 
     /// The calibration port of the HTTP layer.
     [[nodiscard]] api::IRadioCalibration& calibration() noexcept;
