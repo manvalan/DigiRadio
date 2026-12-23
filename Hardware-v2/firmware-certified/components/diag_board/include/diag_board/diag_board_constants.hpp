@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E49F-E863-440B-827E
+// uses-cert: stamp-file GOLD 8357-58C9-87BA-B506
 /// @file
 /// Words of the checks of the board. This file holds values only.
 #pragma once
@@ -82,6 +82,10 @@ inline constexpr char kUnknownPartWords[] = "unknown_part ";
 inline constexpr char kWrongPartWords[] = "wrong_part ";
 /// Detail of a flash that does not answer.
 inline constexpr char kFlashAbsentDetail[] = "absent";
+/// Words before the levels of DO in the detail of an absent flash.
+inline constexpr char kDoSampleWords[] = " do=";
+/// Digits of the bytes of an absent flash.
+inline constexpr char kLowerHexDigits[] = "0123456789abcdef";
 /// Detail of an exchange that gave no ID.
 inline constexpr char kSpiErrorDetail[] = "spi_error";
 /// Detail of a good ID that the driver did not take.

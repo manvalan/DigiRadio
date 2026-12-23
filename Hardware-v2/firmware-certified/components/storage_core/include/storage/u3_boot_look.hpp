@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0584-87FC-70C6-D88E
+// uses-cert: stamp-file GOLD 56D7-01A4-F06B-931E
 /// @file
 /// The one look at U3 of a boot: open SPI3, read the part with a raw device
 /// and take that device off the bus, so that esp_flash may own it.
@@ -17,7 +17,7 @@
 namespace storage {
 
 /// What the look found.
-// uses-cert: stamp GOLD ECFC-2536-1569-0240
+// uses-cert: stamp GOLD 60C2-7C1E-AC1A-3C7A
 struct U3Look {
     /// OK only for an accepted part that was read and is idle. NotPowered
     /// when SPI3 did not open.
@@ -27,12 +27,15 @@ struct U3Look {
     /// For the filesystem. It is ReadFailed, so that nothing is attached,
     /// whenever the raw device may still be on the bus.
     U3Probe probe;
+    /// DO with CS high before SPI3 opened; nothing when the look stopped
+    /// before the part was read.
+    std::optional<DoSample> idle{};
 };
 
 /// Looks at U3 once per boot. No raw driver of U3 survives the look. SPI3
 /// stays initialised for esp_flash. Call it from the boot task only, before
 /// anything attaches U3.
-// uses-cert: stamp GOLD 9CB7-57DE-062D-69A9
+// uses-cert: stamp GOLD 3B13-1566-B144-3C75
 class U3BootLook {
 public:
     /// What the look works with. All must outlive it.
@@ -60,8 +63,8 @@ private:
     /// Opens the bus, reads through a raw device and removes it.
     [[nodiscard]] U3Look lookOnce();
 
-    /// Releases the pads, then initialises SPI3.
-    [[nodiscard]] platform::PlatformStatus open();
+    /// Recovers the part, releases the pads, then initialises SPI3.
+    [[nodiscard]] platform::PlatformResult<DoSample> open();
 
     /// Reads the part through the added device.
     [[nodiscard]] U3Look readThrough(platform::SpiHandleId id);

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8764-7007-E852-DCC4
+// uses-cert: stamp-file GOLD EE58-389D-2EDD-3FF0
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -104,14 +104,15 @@ boot::ConfirmConditions conditionsOf(Confirmation& confirmation)
 
 /// Members the components add to the health card. The list cannot be
 /// refused: each section has its own name, not one of the card's.
-// uses-cert: stamp GOLD D0CD-39CC-4B5B-97EC
+// uses-cert: stamp GOLD 07D2-6B6E-AF12-0313
 boot::HealthSections healthSections(const Foundations& base,
                                     const HealthMembers& members)
 {
     const auto list = std::to_array<const boot::IHealthSection*>(
         {&base.bluetooth.section, &base.confirmation.section,
          &members.recovery, &members.record, &members.radioSection,
-         &members.apSection, &members.services});
+         &members.apSection, &members.services,
+         &base.maintenance.start.safeCopy.section});
     static_assert(std::tuple_size_v<decltype(list)> <=
                   boot::kMaxHealthSections);
     return boot::HealthSections::create(list).value_or(
@@ -249,7 +250,7 @@ Diagnostics::Diagnostics(const DiagnosticsParts& parts)
 
 /// The health source is bound to the bridge of the web side, so that the
 /// health route answers from the same source the confirm policy reads.
-// uses-cert: stamp GOLD A4CA-FD78-AF0F-69C9
+// uses-cert: stamp GOLD 6CAC-CA11-4949-8870
 Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation)
     : image(parts.storage.ota),
       health(liveSources(parts),
@@ -260,7 +261,8 @@ Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation)
               boot_shell::ConfirmTaskParts{
                   app, parts.link.monitor, parts.link.clock,
                   parts.link.delay, run}),
-      wifiWork(WifiWorkParts{parts.link, parts.maintenance, parts.roaming}),
+      wifiWork(WifiWorkParts{parts.link, parts.maintenance, parts.roaming,
+                             parts.persistence, parts.storage.nvs}),
       wifiTask(parts.link.tasks, wifiParts(parts.link, wifiWork.all, run),
                wifiPlan())
 {
