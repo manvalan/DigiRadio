@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AE39-B37F-01F8-929D
+// uses-cert: stamp-file GOLD BC02-A102-D7A9-13E7
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -216,10 +216,11 @@ Bluetooth::Bluetooth(boot_shell::IEspNvsApi& nvs,
 
 /// The web side reads the health through the bridge, bound later by the
 /// supervision that builds the health source.
-// uses-cert: stamp GOLD E27F-9376-9EC2-71CA
+// uses-cert: stamp GOLD 66F8-2A1E-973F-51F0
 Web::Web(Foundations& base, RadioSeams& radio)
     : members(base),
-      healthEndpoint(bridge, boot::BuildInfo{kFirmwareName}, members.identity,
+      healthEndpoint(bridge, boot::BuildInfo{kFirmwareName},
+                     members.identity.source,
                      healthSections(base, members, power)),
       recoveryEndpoint(base.persistence.table, base.persistence.control),
       upload(base.persistence.table, base.roaming.update,
@@ -252,7 +253,7 @@ Diagnostics::Diagnostics(const DiagnosticsParts& parts)
 
 /// The health source is bound to the bridge of the web side, so that the
 /// health route answers from the same source the confirm policy reads.
-// uses-cert: stamp GOLD C399-F935-85B6-3249
+// uses-cert: stamp GOLD F459-FAA3-0A16-3FE9
 Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation)
     : image(parts.storage.ota),
       health(liveSources(parts),
@@ -269,6 +270,7 @@ Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation)
                wifiPlan())
 {
     parts.web.bridge.bind(health);
+    parts.web.members.identity.source.bind(parts.diagnostics.peripherals);
 }
 
 /// The stores read and write through the NVS seam; the side is built over
@@ -376,18 +378,19 @@ ServicesViews servicesViews(Foundations& base, Web& web, Seams& seams)
 }  // namespace
 
 /// Builds the groups in the order they depend on each other.
-// uses-cert: stamp GOLD 60C2-004E-40E9-D6C9
+// uses-cert: stamp GOLD 137A-2042-704C-FFB1
 Board::Board()
     : base(seams),
       web(base, seams.radio),
-      diagnostics(DiagnosticsParts{seams.storage, base, web.members.identity}),
+      diagnostics(DiagnosticsParts{seams.storage, base,
+                                   web.members.identity.cache}),
       supervision(SupervisionParts{seams.storage, base.persistence, base.link,
                                    web, diagnostics, base.roaming,
                                    base.maintenance},
                   base.confirmation),
       services(ServicesParts{base.platform, seams.storage, base.link,
                              supervision.run, seams.radio.http, diagnostics,
-                             web.members.identity},
+                             web.members.identity.cache},
                servicesViews(base, web, seams)),
       ble(BleSideParts{base.maintenance, base.bluetooth, web, base.link,
                      supervision})
