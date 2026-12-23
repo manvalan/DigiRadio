@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AE41-B852-063A-E0CC
+// uses-cert: stamp-file GOLD E5AA-BAC5-7E5E-72BF
 /// @file
 /// PROFILE is read first, saved before it is written and written once: one
 /// test for each branch, on the service and on the NVS adapter.
@@ -146,7 +146,7 @@ TEST_F(ProfileFixture, WithoutASavedValueNothingIsWritten)
 }
 
 /// The health card carries the value to put back.
-// uses-cert: stamp GOLD CCF2-9162-2455-4E8A
+// uses-cert: stamp GOLD 3BFE-4464-CC0C-4071
 TEST(ProfileHealth, ShowsTheValueFromBeforeTheWrite)
 {
     boot::BtStatusCell cell;
@@ -155,7 +155,9 @@ TEST(ProfileHealth, ShowsTheValueFromBeforeTheWrite)
     const auto value = section.renderValue();
     ASSERT_TRUE(value.has_value());
     EXPECT_EQ(value->text(),
-              R"({"status":"not_started","profile_before":"171"})");
+              R"({"status":"not_started","profile_before":"171",)"
+              R"("i2s_rate_hz":null,"a2dp_rate_hz":null,"codec":null,)"
+              R"("streaming_before_dsp":false})");
 }
 
 // uses-cert: stamp GOLD F7C7-E627-0742-EC4F

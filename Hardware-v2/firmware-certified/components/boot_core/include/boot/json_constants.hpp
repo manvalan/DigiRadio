@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 05A9-1EA0-9575-93E9
+// uses-cert: stamp-file GOLD 4F41-4AE3-508C-6577
 /// @file
 /// Syntax tokens, member names and value names of the JSON the device sends.
 #pragma once
@@ -287,6 +287,14 @@ constexpr char kJsonBtField[] = "bt";
 
 /// Member of "bt" with the PROFILE the module had before it was written.
 constexpr char kJsonProfileBeforeField[] = "profile_before";
+/// Members of "bt" about the stream the module told.
+constexpr char kJsonI2sRateField[] = "i2s_rate_hz";
+constexpr char kJsonA2dpRateField[] = "a2dp_rate_hz";
+constexpr char kJsonCodecField[] = "codec";
+constexpr char kJsonEarlyStreamField[] = "streaming_before_dsp";
+/// Names of the codecs, as "codec" writes them.
+constexpr char kJsonCodecSbc[] = "sbc";
+constexpr char kJsonCodecAac[] = "aac";
 
 /// Names of the states of the Bluetooth module, in the order of BtStatus.
 constexpr char kJsonBtNotStarted[] = "not_started";

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1853-CA52-036C-DD30
+// uses-cert: stamp-file GOLD E6E0-070F-20E8-D1B5
 /// @file
 /// Tests of the health section of the Bluetooth module.
 #include <array>
@@ -14,6 +14,7 @@
 #include "boot/health_render.hpp"
 #include "boot/health_sections.hpp"
 #include "../section_text.hpp"
+#include "bt_stream_test_constants.hpp"
 
 namespace {
 
@@ -40,6 +41,19 @@ std::string answerWith(const boot::IHealthSection& section)
                               boot::BuildInfo{"digiradio-v2"},
                               boot::AppIdentity{},
                               sections.value_or(boot::HealthSections{}));
+}
+
+/// The stream members while the module told nothing.
+constexpr std::string_view kNothingTold =
+    R"(,"i2s_rate_hz":null,"a2dp_rate_hz":null,"codec":null,)"
+    R"("streaming_before_dsp":false})";
+
+/// The object, with the members of a stream the module never told.
+// uses-cert: stamp GOLD 6BF2-AD86-7C88-2C8B
+std::string withNothingTold(std::string_view value)
+{
+    return std::string(value.substr(0, value.size() - 1)) +
+           std::string(kNothingTold);
 }
 
 }  // namespace
@@ -71,7 +85,7 @@ constexpr auto kSections =
         {boot::BtStatus::Stopped, R"({"status":"stopped"})"}});
 
 /// Each state is written as an object with its name.
-// uses-cert: stamp GOLD 317F-43EC-E185-BD91
+// uses-cert: stamp GOLD 488A-FF1D-2EFF-0CF1
 TEST(BtHealthSectionTest, WritesEachStatusByName)
 {
     boot::BtStatusCell cell;
@@ -79,12 +93,13 @@ TEST(BtHealthSectionTest, WritesEachStatusByName)
 
     for (const auto& [status, value] : kSections) {
         cell.set(status);
-        EXPECT_EQ(boot_test::textOf(section.renderValue()), value);
+        EXPECT_EQ(boot_test::textOf(section.renderValue()),
+                  withNothingTold(value));
     }
 }
 
 /// The whole answer is valid JSON and has "bt" exactly once.
-// uses-cert: stamp GOLD 3C98-CA18-2BF1-04A0
+// uses-cert: stamp GOLD A87C-072D-B9C3-BD40
 TEST(BtHealthSectionTest, AnswerHasBtOnce)
 {
     boot::BtStatusCell cell;
@@ -94,12 +109,14 @@ TEST(BtHealthSectionTest, AnswerHasBtOnce)
     const std::string json = answerWith(section);
 
     EXPECT_EQ(occurrences(json, R"("bt":)"), 1U) << json;
-    EXPECT_EQ(occurrences(json, R"("bt":{"status":"ready"})"), 1U) << json;
+    const std::string member =
+        R"("bt":)" + withNothingTold(R"({"status":"ready"})");
+    EXPECT_EQ(occurrences(json, member), 1U) << json;
     EXPECT_TRUE(api::JsonReader::parse(json).has_value()) << json;
 }
 
 /// The version the module told is written beside the status.
-// uses-cert: stamp GOLD 8451-6A67-2EA9-4A68
+// uses-cert: stamp GOLD 68BD-12BD-C026-29AC
 TEST(BtHealthSectionTest, WritesTheFirmwareOnceTold)
 {
     boot::BtStatusCell cell;
@@ -109,6 +126,40 @@ TEST(BtHealthSectionTest, WritesTheFirmwareOnceTold)
     cell.set(boot::BtStatus::Ready);
 
     EXPECT_EQ(boot_test::textOf(section.renderValue()),
-              R"({"status":"ready","fw":"FSC-BT1058,V2.1.2,1"})");
+              withNothingTold(
+                  R"({"status":"ready","fw":"FSC-BT1058,V2.1.2,1"})"));
 }
 
+
+/// The format the module told is written by name and number.
+// uses-cert: stamp GOLD F454-6BFF-A02D-185F
+TEST(BtHealthSectionTest, WritesTheStreamTold)
+{
+    boot::BtStatusCell cell;
+    const boot::BtHealthSection section{cell};
+    const boot::SampleRate rate{boot_test::kI2sRate};
+    const boot::SampleRate link{boot_test::kA2dpRate};
+
+    cell.reportStream({{rate, link, boot::A2dpCodec::Sbc},
+                       boot::BtEarlyStream::Seen});
+
+    EXPECT_EQ(boot_test::textOf(section.renderValue()),
+              R"({"status":"not_started","i2s_rate_hz":48000,)"
+              R"("a2dp_rate_hz":44100,"codec":"sbc",)"
+              R"("streaming_before_dsp":true})");
+}
+
+/// AAC is written by its name; a rate never told stays null.
+// uses-cert: stamp GOLD FE90-1B5B-DACE-2E0C
+TEST(BtHealthSectionTest, WritesAacAndNullForWhatIsNotKnown)
+{
+    boot::BtStatusCell cell;
+    const boot::BtHealthSection section{cell};
+
+    cell.reportStream({{{}, {}, boot::A2dpCodec::Aac}, {}});
+
+    EXPECT_EQ(boot_test::textOf(section.renderValue()),
+              R"({"status":"not_started","i2s_rate_hz":null,)"
+              R"("a2dp_rate_hz":null,"codec":"aac",)"
+              R"("streaming_before_dsp":false})");
+}

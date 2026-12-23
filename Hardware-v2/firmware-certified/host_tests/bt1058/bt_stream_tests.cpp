@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E8C3-7564-E8BA-5417
+// uses-cert: stamp-file GOLD 7E42-6E0E-8614-C57B
 /// @file
 /// The stream as the BT1058 tells it by itself: format and early streaming.
 
@@ -140,7 +140,7 @@ protected:
     }
 };
 
-// uses-cert: stamp GOLD 0EC8-6EF2-3FB5-3690
+// uses-cert: stamp GOLD EE46-4B8B-F9A3-F7BC
 TEST_F(BtStreamServiceTest, TheFormatToldAddsNoAtLine)
 {
     const std::vector<std::string> told = writtenWhenTold(kToldFormat);
@@ -151,6 +151,42 @@ TEST_F(BtStreamServiceTest, TheFormatToldAddsNoAtLine)
     const std::vector<std::string> silent = writtenWhenTold("");
     EXPECT_FALSE(told.empty());
     EXPECT_EQ(told, silent);
+}
+
+// uses-cert: stamp GOLD 2239-11E9-8303-2484
+TEST_F(BtStreamServiceTest, TheStreamToldIsPublished)
+{
+    static_cast<void>(writtenWhenTold(kToldFormat));
+    const boot::BtStreamReport stream = board_.cell.stream();
+    EXPECT_EQ(stream.format.i2s, SampleRate{kRate48k});
+    EXPECT_EQ(stream.format.a2dp, SampleRate{kRate44k});
+    EXPECT_EQ(stream.format.codec, A2dpCodec::Sbc);
+    EXPECT_EQ(stream.early, BtEarlyStream::Unseen);
+}
+
+// uses-cert: stamp GOLD 94BD-CB73-B158-DDCF
+TEST_F(BtStreamServiceTest, AStreamBeforeTheDspIsPublished)
+{
+    dsp_.clock = DspClock::Absent;
+    static_cast<void>(writtenWhenTold("+A2DPSTAT=5\r\n"));
+    EXPECT_EQ(board_.cell.stream().early, BtEarlyStream::Seen);
+}
+
+// uses-cert: stamp GOLD CD2F-B0A4-90C6-34C0
+TEST_F(BtStreamServiceTest, ACutSupplyPublishesNothingKnown)
+{
+    static_cast<void>(writtenWhenTold(kToldFormat));
+    board_.analog.state = bt1058::AnalogState::Off;
+    step();
+    EXPECT_FALSE(board_.cell.stream().format.i2s.has_value());
+}
+
+// uses-cert: stamp GOLD A8A0-D74E-5037-C638
+TEST_F(BtStreamServiceTest, AStoppedServicePublishesNothingKnown)
+{
+    static_cast<void>(writtenWhenTold(kToldFormat));
+    service_.shutDown();
+    EXPECT_FALSE(board_.cell.stream().format.i2s.has_value());
 }
 
 }  // namespace

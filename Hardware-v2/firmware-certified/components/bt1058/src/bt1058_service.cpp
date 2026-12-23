@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 07EA-4C4D-0524-71A0
+// uses-cert: stamp-file GOLD 1972-3D20-4370-41E6
 /// @file
 /// Periodic service of the BT1058.
 
@@ -111,7 +111,7 @@ void Bt1058Service::stepWith(AnalogState analog, core::Instant<core::ms> now)
     writeNextLine(now);
 }
 
-// uses-cert: stamp GOLD 68E5-A699-3B73-BC00
+// uses-cert: stamp GOLD 8A34-E6B0-40E0-AD11
 void Bt1058Service::shutDown()
 {
     serial_.follow(AnalogState::Off);
@@ -119,6 +119,7 @@ void Bt1058Service::shutDown()
     parts_.pins.set(BtPin::SysCtrl, BtPinMode::Float);
     parts_.status.set(boot::BtStatus::Stopped);
     parts_.records.link.set(A2dpState::Unknown, BtPairingState::Closed);
+    parts_.status.reportStream({});
     run_ = Run::Stopped;
 }
 
@@ -140,13 +141,14 @@ void Bt1058Service::listen(AnalogState analog, core::Instant<core::ms> now)
     }
 }
 
-// uses-cert: stamp GOLD F6A6-12FC-DE6D-D412
+// uses-cert: stamp GOLD A490-E176-F690-0847
 void Bt1058Service::publish()
 {
     parts_.status.set(session_.status(sequencer_.phase()));
     const BtLinkFeatures& features = session_.features();
     parts_.records.link.set(features.tracker().state(),
                             features.pairing().state());
+    parts_.status.reportStream(features.tracker().stream());
 }
 
 // uses-cert: stamp GOLD E472-FD8B-88A3-C3E2
