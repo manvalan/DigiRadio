@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 578E-9777-A580-7CCB
+// uses-cert: stamp-file GOLD 638A-E831-5579-868B
 /// @file
 /// Composition of the confirmation of the running image: its gate, the
 /// analog evidence, the site consent and the trial progress.
@@ -44,7 +44,7 @@ struct ConsentGate {
 /// What the confirmation of the image waits for, and how it is shown and
 /// given: the analog-on window, the consent, its route, the site, the health
 /// member and the trial progress of the version route.
-// uses-cert: stamp GOLD 45AE-B55D-BE80-1DC7
+// uses-cert: stamp GOLD 49FC-49C2-CC70-0EDD
 struct Confirmation {
     /// Builds the confirmation over the storage seams, the board clock and
     /// the analog gate.
@@ -57,7 +57,7 @@ struct Confirmation {
     analog_views::AnalogGateView analog;
     /// Image state and progress of the confirmation.
     ConsentGate gate;
-    /// Consent from the release site, asked once per boot.
+    /// Consent from the release site, asked until its yes.
     boot::SiteConsentHook siteHook;
     /// The "confirm" member of the health card.
     boot::ConfirmSection section;

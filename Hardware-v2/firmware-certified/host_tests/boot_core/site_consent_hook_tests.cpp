@@ -1,7 +1,7 @@
-// uses-cert: stamp-file GOLD D160-4DC6-9E85-6CAC
+// uses-cert: stamp-file GOLD 848B-C427-E30F-7AD4
 /// @file
-/// Host tests of the consent from the release site: one question per boot,
-/// only on trial, after the hour, the checks and the network.
+/// Host tests of the consent from the release site: asked at every step until
+/// the yes, only on trial, after the hour, the checks and the network.
 
 #include <cstddef>
 #include <future>
@@ -201,12 +201,37 @@ TEST_F(SiteConsentTest, BeforeTheHourTheSiteIsNotAsked)
     EXPECT_EQ(board_.site.approval.reads(), 0U);
 }
 
-// uses-cert: stamp GOLD 819E-4B4E-AC34-9CBC
-TEST_F(SiteConsentTest, AReadyBoardAsksOnceAboutTheRunningImage)
+// uses-cert: stamp GOLD 9DCB-59F5-B958-FAFC
+TEST_F(SiteConsentTest, AReadyBoardAsksAtEveryStepWhileThereIsNoYes)
 {
     stepOften();
-    EXPECT_EQ(board_.site.approval.reads(), 1U);
+    EXPECT_EQ(board_.site.approval.reads(), boot_test::kRaceRounds);
     EXPECT_TRUE(board_.site.approval.askedTheRunningImage());
+}
+
+// uses-cert: stamp GOLD F03E-EFF5-5B4A-F94A
+TEST_F(SiteConsentTest, ALateYesIsReadAndGivesTheConsentOnce)
+{
+    step();
+    step();
+    EXPECT_EQ(board_.site.approval.reads(), 2U);
+    EXPECT_EQ(board_.consent.writes(), 0U);
+    EXPECT_EQ(board_.site.hook.answer(), boot::SiteAnswer::Withheld);
+    board_.site.approval.approve();
+    step();
+    EXPECT_EQ(board_.consent.writes(), 1U);
+    EXPECT_EQ(board_.site.hook.answer(), boot::SiteAnswer::Approved);
+}
+
+// uses-cert: stamp GOLD 9899-8F6F-C0EC-F12B
+TEST_F(SiteConsentTest, AfterTheYesTheSiteIsNotAskedAgain)
+{
+    board_.site.approval.approve();
+    board_.progress.publish(boot::ConfirmReadiness::Ready);
+    board_.site.hook.askOnceWhenReady();
+    board_.site.hook.askOnceWhenReady();
+    EXPECT_EQ(board_.site.approval.reads(), 1U);
+    EXPECT_EQ(board_.consent.writes(), 1U);
 }
 
 // uses-cert: stamp GOLD 7E71-7671-3C46-F751
@@ -239,7 +264,7 @@ TEST_F(SiteConsentTest, AWithheldAnswerGivesNoConsent)
     EXPECT_EQ(board_.site.hook.answer(), boot::SiteAnswer::Withheld);
 }
 
-// uses-cert: stamp GOLD 9BA8-95A8-9D8B-0671
+// uses-cert: stamp GOLD 07D6-03F9-3B0C-FBBC
 TEST_F(SiteConsentTest, TheOwnerCanTakeTheApprovedConsentBack)
 {
     board_.site.approval.approve();
@@ -249,6 +274,7 @@ TEST_F(SiteConsentTest, TheOwnerCanTakeTheApprovedConsentBack)
         boot::HttpMethod::Post, boot::kConfirmConsentPath, "withheld"});
     EXPECT_EQ(answered.status, boot::HttpStatus::Ok);
     stepOften();
+    EXPECT_EQ(board_.consent.consent(), boot::ConfirmConsent::Withheld);
     EXPECT_EQ(confirmations(), 0U);
     EXPECT_EQ(board_.site.approval.reads(), 1U);
 }
