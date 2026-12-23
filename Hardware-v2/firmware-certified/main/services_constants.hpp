@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1E23-6DD1-ABAC-751C
+// uses-cert: stamp-file GOLD 0ADF-F4BE-07E5-C740
 /// @file
 /// Identity, size and period of the services task. Values only.
 #pragma once
@@ -29,9 +29,6 @@ constexpr std::uint32_t kServicesTaskPriority = 4;
 /// Wait between two attempts of the announcement on the local network: the
 /// first comes at once, the others while the network is not up yet.
 constexpr core::Delay<core::ms> kMdnsRetryPeriod{5000};
-
-/// Detail of the DSP check when the embedded program does not parse.
-constexpr char kDspBadProgramDetail[] = "bad_program";
 
 /// Longest one call of the restore may hold the services task: the wait of
 /// a call of the radio, which is also the reply time of the DSP ports.
