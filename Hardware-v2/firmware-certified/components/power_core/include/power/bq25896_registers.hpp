@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E8DD-8061-1484-3080
+// uses-cert: stamp-file GOLD 0F38-30D3-73C8-6A9B
 /// @file
 /// Register addresses, fields and safe values of the BQ25896 charger, from
 /// TI datasheet SLUSC76. This file holds values only, so that every number
@@ -26,6 +26,16 @@ using ChargerRegister = core::RegisterAddress<Bq25896Chip>;
 
 /// Content, field content or mask of a BQ25896 register.
 using ChargerByte = core::RegisterValue<Bq25896Chip>;
+
+// REG02, p.35: ADC control.
+
+/// Address of REG02 (p.35).
+constexpr ChargerRegister kRegAdcControl{0x02};
+/// CONV_START bit of REG02: written 1 it starts one conversion, and it
+/// stays 1 during the conversion and the input source detection (p.35).
+constexpr ChargerByte kConvStartBit{0x80};
+/// CONV_RATE bit of REG02: set, the ADC converts every second (p.35).
+constexpr ChargerByte kConvRateBit{0x40};
 
 // REG03, p.36: power-on configuration.
 
@@ -111,5 +121,41 @@ constexpr ChargerByte kChargeFaultMask{0x30};
 constexpr ChargerByte kBatteryFaultBit{0x08};
 /// NTC_FAULT[2:0] bits of REG0C (p.45).
 constexpr ChargerByte kNtcFaultMask{0x07};
+
+/// NTC_FAULT code of a normal temperature (p.45).
+constexpr std::uint8_t kNtcNormalCode = 0;
+/// NTC_FAULT code of TS warm, buck mode only (p.45).
+constexpr std::uint8_t kNtcWarmCode = 2;
+/// NTC_FAULT code of TS cool, buck mode only (p.45).
+constexpr std::uint8_t kNtcCoolCode = 3;
+/// NTC_FAULT code of TS cold, buck and boost mode (p.45).
+constexpr std::uint8_t kNtcColdCode = 5;
+/// NTC_FAULT code of TS hot, buck and boost mode (p.45).
+constexpr std::uint8_t kNtcHotCode = 6;
+
+// REG0E-REG12, p.46-48: results of the ADC.
+
+/// Address of REG0E, BATV[6:0] below THERM_STAT (p.46).
+constexpr ChargerRegister kRegBatteryAdc{0x0E};
+/// Address of REG0F, SYSV[6:0] (p.47).
+constexpr ChargerRegister kRegSystemAdc{0x0F};
+/// Address of REG11, VBUSV[6:0] below VBUS_GD (p.48).
+constexpr ChargerRegister kRegInputAdc{0x11};
+/// Address of REG12, ICHGR[6:0] (p.48).
+constexpr ChargerRegister kRegCurrentAdc{0x12};
+/// Bits of the value of an ADC result; it starts at bit 0 (p.46-48).
+constexpr ChargerByte kAdcCodeMask{0x7F};
+/// VBUS_GD bit of REG11: VBUS is attached (p.48).
+constexpr ChargerByte kVbusGoodBit{0x80};
+/// BATV and SYSV of code 0 (p.46, p.47).
+constexpr core::Voltage<core::mV> kAdcVoltageBase{2304};
+/// BATV and SYSV of one code step (p.46, p.47).
+constexpr core::Voltage<core::mV> kAdcVoltageStep{20};
+/// VBUSV of code 0 (p.48).
+constexpr core::Voltage<core::mV> kAdcInputBase{2600};
+/// VBUSV of one code step (p.48).
+constexpr core::Voltage<core::mV> kAdcInputStep{100};
+/// ICHGR of one code step; code 0 is 0 mA (p.48).
+constexpr core::Current<core::mA> kAdcCurrentStep{50};
 
 }  // namespace power

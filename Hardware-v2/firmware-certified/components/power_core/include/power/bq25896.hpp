@@ -1,14 +1,18 @@
-// uses-cert: stamp-file GOLD 24C8-C956-3356-41FF
+// uses-cert: stamp-file GOLD 33DD-E505-484E-D1E7
 /// @file
 /// Driver of the BQ25896 charger: safe charge configuration and status.
 #pragma once
 
+#include <array>
+#include <cstddef>
 #include <cstdint>
+#include <optional>
 
 #include "platform/i2c_bus.hpp"
 #include "platform/platform_error.hpp"
 #include "power/bq25896_io.hpp"
 #include "power/charge_limit.hpp"
+#include "power/charger_measurements.hpp"
 #include "power/charger_status.hpp"
 
 namespace power {
@@ -41,7 +45,7 @@ enum class ChargeEnable : std::uint8_t {
 /// The BQ25896 on the board bus. A bus failure keeps its own error; a
 /// register that does not read back as written fails with Driver, because
 /// the chip did not do what the driver asked.
-// uses-cert: stamp GOLD A1AB-E9BF-CA56-9B3D
+// uses-cert: stamp GOLD 3BE5-3312-A861-89E4
 class Bq25896 {
 public:
     /// Uses the bus without talking to the charger yet.
@@ -69,7 +73,24 @@ public:
     /// returns why it could not enable it.
     [[nodiscard]] platform::PlatformStatus setCharge(ChargeEnable enable);
 
+    /// Starts one ADC conversion: CONV_START 1 and CONV_RATE 0 in REG02,
+    /// the other bits kept, both read back (p.35). It does not wait. With
+    /// the battery only, the ADC works above SYS_MIN (p.25).
+    [[nodiscard]] platform::PlatformStatus startConversion();
+
+    /// The results of the conversion asked before; nothing while
+    /// CONV_START still reads 1. The caller asks only after a start that
+    /// succeeded: otherwise the registers hold no measurement of its own.
+    [[nodiscard]] platform::PlatformResult<
+        std::optional<ChargerMeasurements>> measurements();
+
+    /// VBUS_GD of REG11, read now (p.48).
+    [[nodiscard]] platform::PlatformResult<VbusPresence> vbus();
+
 private:
+    /// Reads REG0E, REG0F, REG11 and REG12, in this order.
+    [[nodiscard]] platform::PlatformResult<AdcBytes> readAdc();
+
     /// Writes the current, the charge disable, the watchdog and the system
     /// voltage, in order.
     [[nodiscard]] platform::PlatformStatus applySafeSettings(

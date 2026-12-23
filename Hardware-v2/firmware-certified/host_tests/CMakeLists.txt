@@ -1039,10 +1039,12 @@ add_library(power_core
   ../components/power_core/src/bq25896_io.cpp
   ../components/power_core/src/charge_keeper.cpp
   ../components/power_core/src/charger_status.cpp
+  ../components/power_core/src/charger_measurements.cpp
   ../components/power_core/src/max17048.cpp
   ../components/power_core/src/max17048_register_io.cpp
   ../components/power_core/src/power_alert.cpp
   ../components/power_core/src/power_monitor.cpp
+  ../components/power_core/src/power_status_cell.cpp
   ../components/power_core/src/ota_power_guard.cpp
   ../components/power_core/src/power_boot.cpp
   ../components/power_core/src/analog_control.cpp
@@ -1065,6 +1067,11 @@ add_executable(bq25896_tests power_core/bq25896_tests.cpp)
 target_include_directories(bq25896_tests PRIVATE platform_core)
 target_link_libraries(bq25896_tests PRIVATE power_core GTest::gtest_main)
 add_test(NAME bq25896_tests COMMAND bq25896_tests)
+
+add_executable(bq25896_measure_tests power_core/bq25896_measure_tests.cpp)
+target_include_directories(bq25896_measure_tests PRIVATE platform_core)
+target_link_libraries(bq25896_measure_tests PRIVATE power_core GTest::gtest_main)
+add_test(NAME bq25896_measure_tests COMMAND bq25896_measure_tests)
 
 add_executable(charge_keeper_tests power_core/charge_keeper_tests.cpp)
 target_include_directories(charge_keeper_tests PRIVATE platform_core)
@@ -1092,6 +1099,11 @@ add_executable(power_monitor_tests power_core/power_monitor_tests.cpp)
 target_include_directories(power_monitor_tests PRIVATE platform_core)
 target_link_libraries(power_monitor_tests PRIVATE power_core GTest::gtest_main)
 add_test(NAME power_monitor_tests COMMAND power_monitor_tests)
+
+add_executable(power_status_cell_tests power_core/power_status_cell_tests.cpp)
+target_link_libraries(power_status_cell_tests PRIVATE power_core
+  GTest::gtest_main)
+add_test(NAME power_status_cell_tests COMMAND power_status_cell_tests)
 
 add_executable(ota_power_guard_tests power_core/ota_power_guard_tests.cpp)
 target_include_directories(ota_power_guard_tests PRIVATE platform_core)
