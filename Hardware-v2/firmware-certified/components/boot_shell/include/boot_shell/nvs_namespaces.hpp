@@ -1,9 +1,11 @@
-// uses-cert: stamp-file GOLD CA14-DEFD-69DB-D6B6
+// uses-cert: stamp-file GOLD 10EA-08C3-75B9-639E
 /// @file
 /// The NVS namespaces the production may write. The namespace of the safe
 /// firmware is never in this list: the production only reads it.
 #pragma once
 
+#include <algorithm>
+#include <array>
 #include <string_view>
 
 #include "boot/partition_constants.hpp"
@@ -26,14 +28,21 @@ constexpr char kServicesNamespace[] = "dr_svc";
 /// NVS namespace of the calibration of the radio board.
 constexpr char kRadioNamespace[] = "dr_radio";
 
+/// NVS namespace of the Bluetooth output (the saved speaker).
+constexpr char kBluetoothNamespace[] = "dr_bt";
+
+/// The namespaces the production writes and erases keys of.
+constexpr auto kProductionNamespaces = std::to_array<std::string_view>(
+    {kBootGuardNamespace, kWifiProdNamespace, kBleMaintNamespace,
+     kServicesNamespace, kPlatformNamespace, kRadioNamespace,
+     kBluetoothNamespace, kBoardApNamespace});
+
 /// True for the namespaces the production writes and erases keys of.
-// uses-cert: stamp GOLD 6663-ED5A-C50B-5DBF
+// uses-cert: stamp GOLD 28A5-5691-AD51-6109
 constexpr bool isProductionNamespace(std::string_view name) noexcept
 {
-    return name == kBootGuardNamespace || name == kWifiProdNamespace ||
-           name == kBleMaintNamespace || name == kServicesNamespace ||
-           name == kPlatformNamespace || name == kRadioNamespace ||
-           name == kBoardApNamespace;
+    return std::ranges::find(kProductionNamespaces, name) !=
+           kProductionNamespaces.end();
 }
 
 static_assert(!isProductionNamespace(boot::kSafeWifiNamespace),
@@ -41,6 +50,9 @@ static_assert(!isProductionNamespace(boot::kSafeWifiNamespace),
 static_assert(std::string_view(kRadioNamespace) !=
                   std::string_view(boot::kSafeWifiNamespace),
               "the radio must not share the safe Wi-Fi namespace");
+static_assert(std::string_view(kBluetoothNamespace) !=
+                  std::string_view(boot::kSafeWifiNamespace),
+              "the Bluetooth must not share the safe Wi-Fi namespace");
 static_assert(std::string_view(kServicesNamespace) !=
                   std::string_view(boot::kSafeWifiNamespace),
               "the services must not share the safe Wi-Fi namespace");

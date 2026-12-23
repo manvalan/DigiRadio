@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 1559-4190-CCE7-D584
+// uses-cert: stamp-file GOLD F179-D3D3-1DCF-0BAB
 /// @file
 /// Power-up sequence of the BT1058: pins, waits and the sign of life.
 #pragma once
 
 #include <cstdint>
 
+#include "bt1058/bt_backoff.hpp"
 #include "bt1058/bt_pins.hpp"
 #include "core/point.hpp"
 
@@ -44,7 +45,7 @@ struct BtSignals {
 /// Drives the module through reset and power-up, on the instant it is
 /// given. With the analog supply off it drives nothing: both pins are
 /// released, from the very first step.
-// uses-cert: stamp GOLD 457E-83C3-CDAB-A16D
+// uses-cert: stamp GOLD 0ADF-358E-2054-19E7
 class BtPowerSequencer {
 public:
     /// Works on the pins, which must outlive it.
@@ -78,7 +79,7 @@ private:
     BtPhase phase_ = BtPhase::Off;
     PinsReleased released_ = PinsReleased::No;
     core::Instant<core::ms> phaseStart_{core::Delay<core::ms>{0}};
-    bool afterFailure_ = false;
+    BtBackoff backoff_;
 };
 
 }  // namespace bt1058

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0F98-C6D9-6073-31BD
+// uses-cert: stamp-file GOLD EDF2-89E9-943D-0474
 /// @file
 /// Fixture of the tests of the conversation with a powered BT1058.
 #pragma once
@@ -22,6 +22,7 @@ namespace bt1058_test {
 using boot::BtStatus;
 using bt1058::BtPhase;
 
+constexpr std::string_view kVersionGet = "AT+VER\r\n";
 constexpr std::string_view kModeGet = "AT+MODCFG\r\n";
 constexpr std::string_view kPing = "AT\r\n";
 constexpr std::string_view kReboot = "AT+REBOOT\r\n";
@@ -30,7 +31,7 @@ constexpr std::string_view kPairOn = "AT+PAIR=1\r\n";
 constexpr std::string_view kPairOff = "AT+PAIR=0\r\n";
 
 /// Fixture: a session ticked by hand, and every line it wrote.
-// uses-cert: stamp GOLD E53F-C421-3719-C889
+// uses-cert: stamp GOLD C062-A930-BE68-C64D
 class SessionFixture : public ::testing::Test {
 protected:
     bt1058::BtModuleSession session_;
@@ -51,14 +52,14 @@ protected:
     }
 
     /// Writes the pending line, if any, and returns it.
-    // uses-cert: stamp GOLD 49F4-FA02-AAF9-C142
+    // uses-cert: stamp GOLD 5116-098A-120E-76B3
     std::string write()
     {
         const auto out = session_.nextLine(at(nowMs_));
         if (!out) {
             return {};
         }
-        session_.markWritten(out->owner, at(nowMs_));
+        session_.markWritten(*out, at(nowMs_));
         written_.emplace_back(out->line);
         return written_.back();
     }
@@ -74,6 +75,15 @@ protected:
                 answer(model, line);
             }
         }
+    }
+
+    /// Writes the version question and answers it, as every round starts.
+    // uses-cert: stamp GOLD D9AA-9EF6-129D-D607
+    void identify()
+    {
+        ModuleModel model;
+        ASSERT_EQ(write(), kVersionGet);
+        answer(model, kVersionGet);
     }
 
     // uses-cert: stamp GOLD FAB0-8AA2-6ADF-868F
