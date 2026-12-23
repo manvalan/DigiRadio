@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F289-1490-855F-8FBC
+// uses-cert: stamp-file GOLD F79E-A284-8114-7CEF
 /// @file
 /// The endpoints of the saved stations over a fake store.
 
@@ -24,6 +24,10 @@ using svc::StationListError;
 
 constexpr std::string_view kStationBody =
     R"({"name":"X","band":"fm","fm_frequency_khz":101500})";
+constexpr std::string_view kEmptyNameBody =
+    R"({"name":"","band":"fm","fm_frequency_khz":101500})";
+constexpr std::string_view kNamelessBody =
+    R"({"band":"fm","fm_frequency_khz":101500})";
 constexpr std::string_view kIndexBody = R"({"index":2})";
 constexpr std::string_view kMoveBody = R"({"from":1,"to":0})";
 /// Positions no list of 20 stations can have.
@@ -210,6 +214,27 @@ TEST_F(StationEndpointTest, BadBodiesNeverReachTheStore)
             EXPECT_EQ(response.body, errorBody("missing_field"));
         }
     }
+    EXPECT_EQ(store.calls.mutations, 0U);
+}
+
+// uses-cert: stamp GOLD C3E1-2D1C-8ED8-3FB6
+TEST_F(StationEndpointTest, AnEmptyNameIsInvalidName)
+{
+    const auto response = post(stations, kEmptyNameBody);
+
+    EXPECT_EQ(response.status, HttpStatus::BadRequest);
+    EXPECT_EQ(response.body, errorBody("invalid_name"));
+    EXPECT_EQ(store.calls.mutations, 0U);
+}
+
+/// As in the legacy firmware, a name that is not there is a missing field.
+// uses-cert: stamp GOLD 4248-AD12-E300-0FA3
+TEST_F(StationEndpointTest, AMissingNameIsAMissingField)
+{
+    const auto response = post(stations, kNamelessBody);
+
+    EXPECT_EQ(response.status, HttpStatus::BadRequest);
+    EXPECT_EQ(response.body, errorBody("missing_field"));
     EXPECT_EQ(store.calls.mutations, 0U);
 }
 

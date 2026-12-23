@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 71B9-6C83-7F16-AFE0
+// uses-cert: stamp-file GOLD 3AEE-21D5-275B-D441
 /// @file
 /// The answer of a route whose part this image does not compose yet.
 #pragma once
@@ -14,10 +14,11 @@
 
 namespace composition {
 
-/// Answers every request with 503 and {"error":"not_composed"}: the route
-/// table is whole, but the part behind this route comes in a later stage.
-/// It reads nothing and changes nothing.
-// uses-cert: stamp GOLD AEAE-F23F-5EE4-48FE
+/// Answers every request with 503 and
+/// {"status":"error","reason":"not_composed"}: the route table is whole, but
+/// the part behind this route comes in a later stage. It reads nothing and
+/// changes nothing.
+// uses-cert: stamp GOLD 223E-8CD4-8EC1-AB33
 class NotComposedEndpoint final : public boot::IEndpoint {
 public:
     /// 503 not_composed, whatever the request.
