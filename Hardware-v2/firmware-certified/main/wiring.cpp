@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D31D-2688-07D9-67AE
+// uses-cert: stamp-file GOLD 3E92-20C6-2638-FC31
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -412,7 +412,7 @@ void openI2cBus(BusSide& bus)
 /// Opens the bus, loads the declared battery (an unreadable one stays No),
 /// runs the platform steps and registers their checks. A refused
 /// registration makes the peripheral summary fail; the boot goes on.
-// uses-cert: stamp GOLD 0075-1E83-C397-749B
+// uses-cert: stamp GOLD A5B8-E370-561C-D141
 void runPlatformSteps(Board& board)
 {
     openI2cBus(board.base.platform.bus);
@@ -424,7 +424,9 @@ void runPlatformSteps(Board& board)
     diagnostics.platformSteps.run();
     diagnostics.power.emplace(fitted);
     diagnostics.power->charger.onSafeConfig(
-        diagnostics.platformSteps.startup(), board.base.link.clock.now());
+        diagnostics.platformSteps.startup(),
+        board.base.platform.charge.charger.identity(),
+        board.base.link.clock.now());
     registerPeripheralChecks(diagnostics);
     static_cast<void>(diagnostics.peripherals.add(
         diag::PeripheralCheck::Bt, board.base.bluetooth.views.check));
@@ -440,7 +442,7 @@ void runPlatformSteps(Board& board)
 /// continue.
 /// U3 is looked at before the services task, which watches it.
 /// The alert line is made an input first: R11 pulls it up.
-// uses-cert: stamp GOLD F454-C3C2-E7B9-92C6
+// uses-cert: stamp GOLD 2D39-2B08-7B93-AFA4
 void startServices(Board& board)
 {
     static_cast<void>(board.base.platform.charge.alertPin.releaseToHighZ());
@@ -450,7 +452,8 @@ void startServices(Board& board)
             board.diagnostics.platformSteps.startup()),
         .guard = boot::GuardAction::ContinueBoot,
         .observers = {&board.diagnostics.power->observers,
-                      &board.diagnostics.power->gauge}});
+                      &board.diagnostics.power->gauge,
+                      &services.power.status}});
     services.loop.u3.start(board.base.link.clock);
     static_cast<void>(services.task.start());
     static_cast<void>(services.upkeep.longWork.worker.start());

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 329F-3974-9C1E-4774
+// uses-cert: stamp-file GOLD 2ADB-4B90-3B7B-60F6
 /// @file
 /// Values that the DAB host tests expect, written from the legacy driver
 /// and the Band III plan, not from the code under test.
@@ -87,31 +87,32 @@ constexpr core::Level<core::dB> kCnr{25};
 constexpr std::uint16_t kFibErrors = 0x0102;
 constexpr radio::DabChannelIndex kTunedIndex{37};
 
-/// Service list payloads from RESP4: SIZE (of the whole payload), version,
+/// Service list payloads from RESP4: SIZE (of the payload after SIZE
+/// itself, AN649 table 14), version,
 /// number of services, three padding bytes, then the services.
 constexpr std::array<std::uint8_t, 8> kEmptyList = {
-    0x08, 0x00, 0x01, 0x00, 0, 0, 0, 0};
+    0x06, 0x00, 0x01, 0x00, 0, 0, 0, 0};
 
 /// Fewer bytes than the header.
-constexpr std::array<std::uint8_t, 4> kCutHeader = {0x08, 0x00, 0x01, 0x00};
+constexpr std::array<std::uint8_t, 4> kCutHeader = {0x06, 0x00, 0x01, 0x00};
 
-/// SIZE says 9 bytes, 8 are there.
+/// SIZE says 9 bytes with its own two, 8 are there.
 constexpr std::array<std::uint8_t, 8> kSizeAboveBytes = {
-    0x09, 0x00, 0x01, 0x00, 0, 0, 0, 0};
+    0x07, 0x00, 0x01, 0x00, 0, 0, 0, 0};
 
 /// SIZE smaller than the header itself.
 constexpr std::array<std::uint8_t, 8> kSizeBelowHeader = {
-    0x07, 0x00, 0x01, 0x00, 0, 0, 0, 0};
+    0x05, 0x00, 0x01, 0x00, 0, 0, 0, 0};
 
 /// One byte more than the longest list: 8 + 32 * (24 + 15 * 4) = 2696.
 constexpr std::size_t kTooLongListBytes = 2697;
 constexpr std::array<std::uint8_t, 8> kTooLongListHeader = {
-    0x89, 0x0A, 0x01, 0x00, 0, 0, 0, 0};
+    0x87, 0x0A, 0x01, 0x00, 0, 0, 0, 0};
 
 /// Two services: "Radio Uno" with two components (the high bits of the
 /// count byte set), then one with a full label and no component.
 constexpr std::array<std::uint8_t, 64> kTwoServices = {
-    0x40, 0x00, 0x01, 0x00, 0x02, 0x00, 0x00, 0x00,
+    0x3E, 0x00, 0x01, 0x00, 0x02, 0x00, 0x00, 0x00,
     0x34, 0x12, 0x20, 0xD2, 0x01, 0x32, 0x00, 0x00,
     0x52, 0x61, 0x64, 0x69, 0x6F, 0x20, 0x55, 0x6E,
     0x6F, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
@@ -122,7 +123,7 @@ constexpr std::array<std::uint8_t, 64> kTwoServices = {
 
 /// Count says two services, only one is there.
 constexpr std::array<std::uint8_t, 40> kCutRecord = {
-    0x28, 0x00, 0x01, 0x00, 0x02, 0x00, 0x00, 0x00,
+    0x26, 0x00, 0x01, 0x00, 0x02, 0x00, 0x00, 0x00,
     0x34, 0x12, 0x20, 0xD2, 0x01, 0x32, 0x00, 0x00,
     0x52, 0x61, 0x64, 0x69, 0x6F, 0x20, 0x55, 0x6E,
     0x6F, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
@@ -130,7 +131,7 @@ constexpr std::array<std::uint8_t, 40> kCutRecord = {
 
 /// The record announces two components, only one is there.
 constexpr std::array<std::uint8_t, 36> kCutComponents = {
-    0x24, 0x00, 0x01, 0x00, 0x01, 0x00, 0x00, 0x00,
+    0x22, 0x00, 0x01, 0x00, 0x01, 0x00, 0x00, 0x00,
     0x34, 0x12, 0x20, 0xD2, 0x01, 0x32, 0x00, 0x00,
     0x52, 0x61, 0x64, 0x69, 0x6F, 0x20, 0x55, 0x6E,
     0x6F, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
@@ -148,9 +149,9 @@ constexpr std::array<radio::DabComponentId, 2> kFirstComponents = {
 /// Header of a list of `count` services without components, and the sizes
 /// that go with 32 and 33 of them (8 + count * 24).
 constexpr std::array<std::uint8_t, 8> kMostServicesHeader = {
-    0x08, 0x03, 0x01, 0x00, 32, 0, 0, 0};
+    0x06, 0x03, 0x01, 0x00, 32, 0, 0, 0};
 constexpr std::array<std::uint8_t, 8> kTooManyServicesHeader = {
-    0x20, 0x03, 0x01, 0x00, 33, 0, 0, 0};
+    0x1E, 0x03, 0x01, 0x00, 33, 0, 0, 0};
 constexpr std::size_t kMostServices = 32;
 constexpr std::size_t kMostServicesBytes = 776;
 constexpr std::size_t kTooManyServicesBytes = 800;

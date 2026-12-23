@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5B3D-67FF-A078-AF17
+// uses-cert: stamp-file GOLD 1CF5-BDB4-A1CA-E4A9
 /// @file
 /// Every real endpoint of net_api over its fake port, as the ApiServer tests
 /// compose them.
@@ -8,6 +8,7 @@
 #include "api/analog_endpoints.hpp"
 #include "api/audio_endpoint.hpp"
 #include "api/battery_endpoint.hpp"
+#include "api/battery_reading_endpoint.hpp"
 #include "api/calibration_endpoints.hpp"
 #include "api/clock_endpoint.hpp"
 #include "api/diag_endpoint.hpp"
@@ -212,11 +213,12 @@ struct SystemSide {
 };
 
 /// The real battery endpoints over a fake declaration.
-// uses-cert: stamp GOLD 2048-58A7-7680-1053
+// uses-cert: stamp GOLD E4F9-ABC1-2BC8-3E58
 struct BatterySide {
-    // uses-cert: stamp GOLD A587-DCBD-0AC2-F896
-    explicit BatterySide(Ports& ports) : ports_{dispatcher, fitment,
-                                                ports.gate}
+    // uses-cert: stamp GOLD C4F1-E930-077C-EB1C
+    explicit BatterySide(Ports& ports)
+        : ports_{dispatcher, fitment, ports.gate},
+          reading{{fitment, status, ports.gate}}
     {
     }
 
@@ -225,6 +227,8 @@ struct BatterySide {
     api::BatteryPorts ports_;
     api::BatteryFittedEndpoint yes{ports_, power::BatteryFitted::Yes};
     api::BatteryFittedEndpoint no{ports_, power::BatteryFitted::No};
+    power::PowerStatusCell status;
+    api::BatteryReadingEndpoint reading;
 };
 
 /// The real clock endpoint over its fake view and sink.
@@ -490,7 +494,7 @@ struct LongSide {
 };
 
 /// Every real endpoint over its fake port.
-// uses-cert: stamp GOLD FB7C-2BD0-0B1F-1B0A
+// uses-cert: stamp GOLD 369A-B60E-D791-10EC
 struct RealEndpoints {
     Ports ports;
     TunerSide tuner{ports};
@@ -522,7 +526,7 @@ struct RealEndpoints {
     }
 
     /// The references the server takes, over the given page sources.
-    // uses-cert: stamp GOLD BA2A-2FAF-EF61-A156
+    // uses-cert: stamp GOLD C0F3-A55A-9F74-CE87
     net_shell::ApiEndpoints all(
         const net_shell::PageContents& pages = fakePages())
     {
@@ -535,7 +539,8 @@ struct RealEndpoints {
                  analog.autoOff},
                 {extended.wifi.provision, extended.wifi.reset,
                  extended.system.safe, extended.system.power,
-                 {extended.battery.yes, extended.battery.no},
+                 {extended.battery.yes, extended.battery.no,
+                  extended.battery.reading},
                  extended.system.version,
                  pages},
                 {extended.timer.sleepTimer, extended.timer.alarms,

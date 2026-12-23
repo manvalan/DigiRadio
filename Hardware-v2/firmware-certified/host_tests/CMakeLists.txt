@@ -1042,13 +1042,17 @@ add_test(NAME probe_http_tests COMMAND probe_http_tests)
 add_library(power_core
   ../components/power_core/src/charge_limit.cpp
   ../components/power_core/src/bq25896.cpp
+  ../components/power_core/src/bq25896_adc.cpp
   ../components/power_core/src/bq25896_io.cpp
   ../components/power_core/src/charge_keeper.cpp
+  ../components/power_core/src/identified_battery_fitment.cpp
   ../components/power_core/src/charger_status.cpp
+  ../components/power_core/src/charger_measurements.cpp
   ../components/power_core/src/max17048.cpp
   ../components/power_core/src/max17048_register_io.cpp
   ../components/power_core/src/power_alert.cpp
   ../components/power_core/src/power_monitor.cpp
+  ../components/power_core/src/power_status_cell.cpp
   ../components/power_core/src/ota_power_guard.cpp
   ../components/power_core/src/power_boot.cpp
   ../components/power_core/src/analog_control.cpp
@@ -1072,6 +1076,11 @@ target_include_directories(bq25896_tests PRIVATE platform_core)
 target_link_libraries(bq25896_tests PRIVATE power_core GTest::gtest_main)
 add_test(NAME bq25896_tests COMMAND bq25896_tests)
 
+add_executable(bq25896_measure_tests power_core/bq25896_measure_tests.cpp)
+target_include_directories(bq25896_measure_tests PRIVATE platform_core)
+target_link_libraries(bq25896_measure_tests PRIVATE power_core GTest::gtest_main)
+add_test(NAME bq25896_measure_tests COMMAND bq25896_measure_tests)
+
 add_executable(charge_keeper_tests power_core/charge_keeper_tests.cpp)
 target_include_directories(charge_keeper_tests PRIVATE platform_core)
 target_link_libraries(charge_keeper_tests PRIVATE power_core
@@ -1094,10 +1103,16 @@ target_include_directories(power_alert_tests PRIVATE platform_core)
 target_link_libraries(power_alert_tests PRIVATE power_core GTest::gtest_main)
 add_test(NAME power_alert_tests COMMAND power_alert_tests)
 
-add_executable(power_monitor_tests power_core/power_monitor_tests.cpp)
+add_executable(power_monitor_tests power_core/power_monitor_tests.cpp
+  power_core/power_monitor_reading_tests.cpp)
 target_include_directories(power_monitor_tests PRIVATE platform_core)
 target_link_libraries(power_monitor_tests PRIVATE power_core GTest::gtest_main)
 add_test(NAME power_monitor_tests COMMAND power_monitor_tests)
+
+add_executable(power_status_cell_tests power_core/power_status_cell_tests.cpp)
+target_link_libraries(power_status_cell_tests PRIVATE power_core
+  GTest::gtest_main)
+add_test(NAME power_status_cell_tests COMMAND power_status_cell_tests)
 
 add_executable(ota_power_guard_tests power_core/ota_power_guard_tests.cpp)
 target_include_directories(ota_power_guard_tests PRIVATE platform_core)
@@ -1613,6 +1628,8 @@ add_library(net_api
   ../components/net_api/src/power_endpoint.cpp
   ../components/net_api/src/platform_answers.cpp
   ../components/net_api/src/battery_endpoint.cpp
+  ../components/net_api/src/battery_reading_codec.cpp
+  ../components/net_api/src/battery_reading_endpoint.cpp
   ../components/net_api/src/timer_codec.cpp
   ../components/net_api/src/sleep_endpoint.cpp
   ../components/net_api/src/local_minute.cpp
@@ -1962,6 +1979,12 @@ target_include_directories(battery_endpoint_tests PRIVATE power_core)
 target_link_libraries(battery_endpoint_tests PRIVATE net_api
   GTest::gtest_main)
 add_test(NAME battery_endpoint_tests COMMAND battery_endpoint_tests)
+
+add_executable(battery_reading_tests net_api/battery_reading_tests.cpp)
+target_include_directories(battery_reading_tests PRIVATE power_core)
+target_link_libraries(battery_reading_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME battery_reading_tests COMMAND battery_reading_tests)
 
 add_executable(enhancement_endpoint_tests
   net_api/enhancement_endpoint_tests.cpp)
@@ -3195,6 +3218,14 @@ target_include_directories(charger_check_tests PRIVATE diag_core)
 target_link_libraries(charger_check_tests PRIVATE diag_board
   GTest::gtest_main)
 add_test(NAME charger_check_tests COMMAND charger_check_tests)
+
+add_executable(unidentified_charger_tests
+  diag_board/unidentified_charger_tests.cpp)
+target_include_directories(unidentified_charger_tests PRIVATE diag_core
+  platform_core power_core)
+target_link_libraries(unidentified_charger_tests PRIVATE diag_board
+  GTest::gtest_main)
+add_test(NAME unidentified_charger_tests COMMAND unidentified_charger_tests)
 
 add_executable(gauge_check_tests diag_board/gauge_check_tests.cpp)
 target_include_directories(gauge_check_tests PRIVATE diag_core)
