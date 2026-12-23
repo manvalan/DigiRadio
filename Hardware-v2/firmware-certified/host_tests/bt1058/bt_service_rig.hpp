@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E4D0-9E77-D26D-37AF
+// uses-cert: stamp-file GOLD C4C3-0244-13B7-D20C
 /// @file
 /// Fakes of the seams of the BT1058 service, and the rig that ties them.
 #pragma once
@@ -192,6 +192,18 @@ public:
     core::PowerEpoch epoch = core::PowerEpoch::first();
 };
 
+/// DSP clock the test switches.
+// uses-cert: stamp GOLD ABA3-8E43-8347-7F8C
+class FakeDspClock final : public bt1058::IBtDspClockView {
+public:
+    /// Reports the clock the test set.
+    // uses-cert: stamp GOLD F6CB-EC90-AE50-97E6
+    bt1058::DspClock dspClock() const override { return clock; }
+
+    /// Clock it reports.
+    bt1058::DspClock clock = bt1058::DspClock::Running;
+};
+
 /// Memo of PROFILE that keeps the first value, unless it fails.
 // uses-cert: stamp GOLD AADC-C238-EDBA-8DB4
 class FakeMemo final : public bt1058::IBtProfileMemo {
@@ -221,7 +233,7 @@ public:
 };
 
 /// Fixture: the service over the fakes.
-// uses-cert: stamp GOLD 644F-B801-5DF4-4511
+// uses-cert: stamp GOLD 6D97-29B0-548B-06B6
 class ServiceFixture : public ::testing::Test {
 protected:
     /// The fakes the service works with.
@@ -246,9 +258,11 @@ protected:
     Board board_;
     bt1058::BtJobBoard jobs_;
     FakeMemo memo_;
+    FakeDspClock dsp_;
     bt1058::Bt1058Service service_{
-        {board_.port.uart, board_.port.lines, board_.pins, board_.analog,
-         board_.cell, {board_.pairRequest, jobs_}, {board_.link, &memo_}}};
+        {board_.port.uart, board_.port.lines, board_.pins,
+         {board_.analog, dsp_}, board_.cell, {board_.pairRequest, jobs_},
+         {board_.link, &memo_}}};
     std::uint32_t nowMs_ = kStartMs;
 
     // uses-cert: stamp GOLD 633B-4B26-10D9-EAEB

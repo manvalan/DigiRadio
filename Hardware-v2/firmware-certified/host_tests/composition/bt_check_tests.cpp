@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0C6D-1228-4A02-72A2
+// uses-cert: stamp-file GOLD 2590-1FE0-2D59-8023
 /// @file
 /// Tests of the diag check of the Bluetooth module.
 #include <gtest/gtest.h>
@@ -43,13 +43,14 @@ protected:
 };
 
 /// Each status published on a fresh cell has its outcome and reason.
-// uses-cert: stamp GOLD 40F3-BACF-3D64-E496
+// uses-cert: stamp GOLD DFE3-298F-D578-F772
 TEST_F(BtCheckTest, EachStatusHasItsOutcome)
 {
     const auto table =
         std::to_array<std::pair<BtStatus, std::pair<Outcome, const char*>>>(
             {{BtStatus::NotStarted, {Outcome::NotRun, "not_started"}},
              {BtStatus::Resetting, {Outcome::NotRun, "resetting"}},
+             {BtStatus::WaitingDsp, {Outcome::NotRun, "waiting_dsp"}},
              {BtStatus::Configuring, {Outcome::NotRun, "configuring"}},
              {BtStatus::Ready, {Outcome::Passed, "ok"}},
              {BtStatus::NoAnswer, {Outcome::Failed, "no_answer"}},

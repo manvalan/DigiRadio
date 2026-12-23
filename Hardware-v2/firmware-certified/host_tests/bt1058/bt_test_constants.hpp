@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 13BE-F87A-81DC-F150
+// uses-cert: stamp-file GOLD B1FC-0494-50ED-0CED
 /// @file
 /// Values the BT1058 tests use.
 #pragma once
@@ -70,5 +70,8 @@ constexpr std::uint32_t kAllTriesSteps = 6000;
 
 /// Tries of a connection by itself.
 constexpr std::uint32_t kAutoTries = 3;
+
+/// Ticks before a late DSP gives its clock (20 s).
+constexpr std::uint32_t kDspLateSteps = 200;
 
 }  // namespace bt1058_test

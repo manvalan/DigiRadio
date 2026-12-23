@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BEE7-CD9C-B704-478C
+// uses-cert: stamp-file GOLD 1853-CA52-036C-DD30
 /// @file
 /// Tests of the health section of the Bluetooth module.
 #include <array>
@@ -53,28 +53,31 @@ TEST(BtHealthSectionTest, IsNamedBt)
     EXPECT_EQ(boot::BtHealthSection{cell}.name().text(), "bt");
 }
 
+/// The "bt" member of every status.
+constexpr auto kSections =
+    std::to_array<std::pair<boot::BtStatus, const char*>>({
+        {boot::BtStatus::NotStarted, R"({"status":"not_started"})"},
+        {boot::BtStatus::AnalogOff, R"({"status":"analog_off"})"},
+        {boot::BtStatus::Resetting, R"({"status":"resetting"})"},
+        {boot::BtStatus::WaitingModule, R"({"status":"waiting"})"},
+        {boot::BtStatus::WaitingDsp, R"({"status":"waiting_dsp"})"},
+        {boot::BtStatus::Configuring, R"({"status":"configuring"})"},
+        {boot::BtStatus::Ready, R"({"status":"ready"})"},
+        {boot::BtStatus::NoAnswer, R"({"status":"no_answer"})"},
+        {boot::BtStatus::SettingsNotPersisted,
+         R"({"status":"settings_not_persisted"})"},
+        {boot::BtStatus::SettingsRefused, R"({"status":"settings_refused"})"},
+        {boot::BtStatus::RoleUnsupported, R"({"status":"role_unsupported"})"},
+        {boot::BtStatus::Stopped, R"({"status":"stopped"})"}});
+
 /// Each state is written as an object with its name.
-// uses-cert: stamp GOLD 3AA4-EA45-4408-5300
+// uses-cert: stamp GOLD 317F-43EC-E185-BD91
 TEST(BtHealthSectionTest, WritesEachStatusByName)
 {
-    using boot::BtStatus;
-    const auto expected = std::to_array<std::pair<BtStatus, const char*>>({
-        {BtStatus::NotStarted, R"({"status":"not_started"})"},
-        {BtStatus::AnalogOff, R"({"status":"analog_off"})"},
-        {BtStatus::Resetting, R"({"status":"resetting"})"},
-        {BtStatus::WaitingModule, R"({"status":"waiting"})"},
-        {BtStatus::Configuring, R"({"status":"configuring"})"},
-        {BtStatus::Ready, R"({"status":"ready"})"},
-        {BtStatus::NoAnswer, R"({"status":"no_answer"})"},
-        {BtStatus::SettingsNotPersisted,
-         R"({"status":"settings_not_persisted"})"},
-        {BtStatus::SettingsRefused, R"({"status":"settings_refused"})"},
-        {BtStatus::RoleUnsupported, R"({"status":"role_unsupported"})"},
-        {BtStatus::Stopped, R"({"status":"stopped"})"}});
     boot::BtStatusCell cell;
     const boot::BtHealthSection section{cell};
 
-    for (const auto& [status, value] : expected) {
+    for (const auto& [status, value] : kSections) {
         cell.set(status);
         EXPECT_EQ(boot_test::textOf(section.renderValue()), value);
     }

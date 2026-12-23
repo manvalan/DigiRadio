@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E069-88F5-2195-A1B5
+// uses-cert: stamp-file GOLD FFB6-860E-C050-3F18
 /// @file
 /// The audio side of the board: the single owner of SPI2, shared by the
 /// tuner and the DSP, and the DSP with its own supervised task.
@@ -27,6 +27,7 @@
 #include "dsp/program_loader.hpp"
 #include "dsp/program_origin.hpp"
 #include "dsp/safeload_writer.hpp"
+#include "dsp/snapshot_run_state.hpp"
 #include "dsp/sound_controls.hpp"
 #include "dsp/sound_restoring_setup.hpp"
 #include "dsp/spi_adau_bus.hpp"
@@ -235,12 +236,14 @@ struct DspTask {
 };
 
 /// What exists only once the program parsed.
-// uses-cert: stamp GOLD 0718-379B-33ED-25D4
+// uses-cert: stamp GOLD F129-8A4A-28A2-415E
 struct DspStarted {
     /// The service, from the start on.
     std::optional<DspCore> core;
     /// The task, from the start on.
     std::optional<DspTask> task;
+    /// Whether the downloaded program runs, for the other tasks.
+    std::optional<dsp::SnapshotRunState> running;
 };
 
 /// The DSP: chip, program and sound built with the board; service and task
