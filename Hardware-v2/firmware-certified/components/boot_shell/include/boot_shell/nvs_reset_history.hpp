@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 505A-FA08-025F-F0A1
+// uses-cert: stamp-file GOLD 9901-C624-3E1D-0F92
 /// @file
 /// Reset cause and abnormal-reset counter kept across resets, from the chip
 /// reset code and the NVS namespace of the boot guard.
@@ -7,6 +7,7 @@
 #include <cstdint>
 #include <expected>
 
+#include "boot/brownout_tally.hpp"
 #include "boot/reset_history.hpp"
 #include "boot_shell/esp_app_api.hpp"
 #include "boot_shell/esp_nvs_api.hpp"
@@ -19,9 +20,11 @@ namespace boot_shell {
 /// in the boot guard's NVS namespace, with the digest of the image the
 /// counter belongs to. A counter of another image, or one stored without a
 /// digest, reads as zero. The safe Wi-Fi namespace is never opened and
-/// nothing is ever erased.
-// uses-cert: stamp GOLD 8E0D-6224-33A9-0B66
-class NvsResetHistory final : public boot::IResetHistory {
+/// nothing is ever erased. The brownout counter is kept in the same
+/// namespace and is bound to no image.
+// uses-cert: stamp GOLD 1C59-4C4B-A170-1832
+class NvsResetHistory final : public boot::IResetHistory,
+                              public boot::IBrownoutLog {
 public:
     /// Reads through the reset, NVS and app seams, which must outlive the
     /// history.
@@ -39,6 +42,15 @@ public:
 
     /// Stores the abnormal-reset counter as the running image's.
     [[nodiscard]] std::expected<void, boot::HistoryError> storeAbnormalCount(
+        std::uint8_t count) noexcept override;
+
+    /// Brownouts stored on this board. A namespace or key that is missing
+    /// reads as zero; any other failure is a read failure.
+    [[nodiscard]] std::expected<std::uint8_t, boot::HistoryError>
+    brownoutCount() const noexcept override;
+
+    /// Stores the brownout counter.
+    [[nodiscard]] std::expected<void, boot::HistoryError> storeBrownoutCount(
         std::uint8_t count) noexcept override;
 
 private:

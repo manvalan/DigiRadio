@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A585-80F8-6675-E309
+// uses-cert: stamp-file GOLD A64E-6ED5-BCE8-230A
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -121,7 +121,7 @@ boot::HealthSections healthSections(const Foundations& base,
 }
 
 /// Every collaborator of the boot path.
-// uses-cert: stamp GOLD 6F44-3793-1398-EEF3
+// uses-cert: stamp GOLD D71F-82FC-2471-8EA1
 boot::Services bootServices(const SupervisionParts& parts,
                             boot::IHealthSource& health,
                             Confirmation& confirmation)
@@ -131,7 +131,10 @@ boot::Services bootServices(const SupervisionParts& parts,
         boot::RecoveryServices{parts.persistence.button, parts.link.delay,
                                parts.persistence.table,
                                parts.persistence.control,
-                               parts.maintenance.start.safeReturn},
+                               parts.maintenance.start.safeReturn,
+                               {parts.persistence.history,
+                                parts.persistence.history,
+                                parts.maintenance.start.brownouts}},
         networkServices(parts),
         health,
         parts.diagnostics.peripherals,
@@ -182,10 +185,11 @@ Roaming::Roaming(RadioSeams& radio, boot_shell::WifiStation& station,
 
 /// The identity is read from the app descriptor in flash, so the route
 /// never reads it on a request.
-// uses-cert: stamp GOLD 0AB8-BDB2-BAA0-669D
+// uses-cert: stamp GOLD 297B-8C69-6E1E-34FC
 HealthMembers::HealthMembers(const Foundations& base)
     : identity(composition::readRunningImage()),
-      recovery(base.maintenance.start.safeReturn),
+      recovery(base.maintenance.start.safeReturn,
+               base.maintenance.start.brownouts),
       apSection(base.maintenance.start.apState)
 {
 }
