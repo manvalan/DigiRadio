@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B998-A3F6-FC56-0D5F
+// uses-cert: stamp-file GOLD 5280-D38A-84C2-81AB
 /// @file
 /// The HTTP answers the application endpoints share.
 #pragma once
@@ -36,7 +36,7 @@ enum class BodyRule {
     /// Seek and audio: unreadable text is invalid_json; a member that is
     /// absent, of another type or out of range is missing_field.
     ByMember,
-    /// Stations: every refusal is missing_field.
+    /// Stations: every refusal is missing_field, InvalidName apart.
     AlwaysMissingField
 };
 
@@ -56,7 +56,8 @@ struct Route {
     const boot::HttpRequest &request, const Route &route,
     const ICommandGate &gate);
 
-/// The reason token of a refused body.
+/// The reason token of a refused body. InvalidName is invalid_name under
+/// every rule.
 [[nodiscard]] std::string_view requestErrorToken(BodyRule rule,
                                                  ApiError error);
 

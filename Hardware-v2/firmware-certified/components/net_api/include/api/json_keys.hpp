@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E158-1A2B-DA56-E773
+// uses-cert: stamp-file GOLD B452-220D-01F3-0969
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -302,6 +302,7 @@ constexpr std::string_view kCheckSkip = "skip";
 /// Reasons of a refused request.
 constexpr std::string_view kInvalidJson = "invalid_json";
 constexpr std::string_view kMissingField = "missing_field";
+constexpr std::string_view kInvalidName = "invalid_name";
 /// Reasons of a tuner failure.
 constexpr std::string_view kNotBooted = "not_booted";
 constexpr std::string_view kWrongBand = "wrong_band";
