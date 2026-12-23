@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C358-5E69-9772-FD2D
+// uses-cert: stamp-file GOLD CC4D-55FE-08D1-4E99
 /// @file
 /// Download of the DSP program image.
 
@@ -68,7 +68,7 @@ Block boardBlock(std::span<const std::uint8_t> rest, std::uint16_t address,
 
 }  // namespace
 
-// uses-cert: stamp GOLD CEF6-A290-81ED-4080
+// uses-cert: stamp GOLD 9E49-5B82-7266-8DED
 std::expected<void, DspError> ProgramLoader::load(
     const ProgramImage& image, const ImagePatch& patch)
 {
@@ -83,7 +83,7 @@ std::expected<void, DspError> ProgramLoader::load(
 
 /// A delay record waits a fixed time: the delay count of the export has no
 /// documented unit, so it is not used. The wait covers the PLL lock.
-// uses-cert: stamp GOLD 966B-F854-94DF-B47D
+// uses-cert: stamp GOLD D7EF-EE09-3F2F-76C0
 std::expected<void, DspError> ProgramLoader::runStep(
     const ImageRecord& record, const ImagePatch& patch)
 {
@@ -91,11 +91,21 @@ std::expected<void, DspError> ProgramLoader::runStep(
         delay_.waitMs(kExportDelayWaitMs);
         return {};
     }
-    return writeRecord(record, patch);
+    return writeRecord(record, patch).transform(
+        [this, &record] { settle(record.address); });
+}
+
+/// Gives the chip its time after a write that starts or stops the core.
+// uses-cert: stamp GOLD 58AC-33FB-106A-6FC3
+void ProgramLoader::settle(std::uint16_t address)
+{
+    if (address == kRegHibernate || address == kRegStartCore) {
+        delay_.waitMs(kCoreRegisterSettleMs);
+    }
 }
 
 /// Writes one record in blocks the bus accepts, each at its own address.
-// uses-cert: stamp GOLD 3672-8F9A-5667-1B36
+// uses-cert: stamp GOLD 7D16-D165-344E-9E89
 std::expected<void, DspError> ProgramLoader::writeRecord(
     const ImageRecord& record, const ImagePatch& patch)
 {
@@ -114,7 +124,7 @@ std::expected<void, DspError> ProgramLoader::writeRecord(
 }
 
 /// Writes one block and, in memory, checks it right away.
-// uses-cert: stamp GOLD DB70-CB06-72D8-6BBC
+// uses-cert: stamp GOLD 3BDF-A576-F2B3-5962
 std::expected<void, DspError> ProgramLoader::writeBlock(
     std::uint16_t address, std::span<const std::uint8_t> block)
 {
@@ -125,7 +135,7 @@ std::expected<void, DspError> ProgramLoader::writeBlock(
 }
 
 /// Passes only when the chip holds exactly the bytes sent.
-// uses-cert: stamp GOLD 86FD-5003-CF8D-635E
+// uses-cert: stamp GOLD 79B6-5B37-1EA1-F1B7
 std::expected<void, DspError> ProgramLoader::verifyBlock(
     std::uint16_t address, std::span<const std::uint8_t> block)
 {
@@ -141,7 +151,7 @@ std::expected<void, DspError> ProgramLoader::verifyBlock(
 }
 
 /// Passes only when the chip itself reports a locked PLL and a running core.
-// uses-cert: stamp GOLD F0DB-4A2A-C843-5E21
+// uses-cert: stamp GOLD 88D0-3340-62B5-A9F4
 std::expected<void, DspError> ProgramLoader::verifyStarted()
 {
     const AdauRegisters registers{bus_};

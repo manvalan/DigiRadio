@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1249-6454-FE2E-1F3A
+// uses-cert: stamp-file GOLD 9643-458B-7553-634E
 /// @file
 /// Host tests of the DSP program download: synthetic images and the real one.
 
@@ -291,6 +291,23 @@ TEST_F(ProgramLoaderTest, AcceptsEveryStateOfARunningCore)
         const Outcome done = load(imageOf({delayOf()}));
         EXPECT_TRUE(done) << word;
     }
+}
+
+/// The chip gets 1 ms after each write that starts or stops its core, as
+/// the legacy driver gives it: the status is read only after that.
+// uses-cert: stamp GOLD 9A25-78A5-2EF1-C933
+TEST_F(ProgramLoaderTest, WaitsAfterEachCoreRegister)
+{
+    ASSERT_TRUE(load(imageOf(
+        {writeOf(dsp::test::kHibernateAddress, dsp::test::kRegisterWord),
+         writeOf(dsp::test::kStartCoreAddress, dsp::test::kRegisterWord),
+         writeOf(dsp::test::kHibernateAddress, dsp::test::kRegisterWord)})));
+    const std::string wait =
+        "delay.wait " + std::to_string(dsp::test::kCoreSettleMs);
+    const dsp::fakes::CallLog expected{
+        "bus.write", wait, "bus.write", wait, "bus.write", wait,
+        "bus.read",  "bus.read"};
+    EXPECT_EQ(log_, expected);
 }
 
 /// A failed write stops the download and is returned.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7B8E-44E5-5C17-F480
+// uses-cert: stamp-file GOLD 968A-67D4-E468-B90D
 /// @file
 /// Register addresses, memory zones and limits of the ADAU1452 (data sheet
 /// Rev. D). Values only: no function lives here.
@@ -107,6 +107,10 @@ constexpr std::uint16_t kCoreStateSleeping = 3;
 
 /// State of a core stalled briefly.
 constexpr std::uint16_t kCoreStateStalled = 4;
+
+/// Wait after a write to HIBERNATE or START_CORE, before the chip is used
+/// again: same legacy file, lines 405-411.
+constexpr std::uint32_t kCoreRegisterSettleMs = 1;
 
 /// Chip address on the SPI slave port: ADDR0 and ADDR1 low (Table 36).
 constexpr std::uint8_t kChipAddress = 0;

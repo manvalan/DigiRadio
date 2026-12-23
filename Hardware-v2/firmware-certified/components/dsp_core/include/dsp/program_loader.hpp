@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C55C-4117-A31E-B3DB
+// uses-cert: stamp-file GOLD D300-DFCF-CF2E-05B5
 /// @file
 /// Download of the DSP program image into a chip already in SPI mode.
 #pragma once
@@ -18,7 +18,7 @@ namespace dsp {
 /// Writes the records of an image to the chip and nothing else: no EEPROM,
 /// no self boot. Memory is read back block by block; registers are not,
 /// because some clear themselves or are write-only.
-// uses-cert: stamp GOLD A27A-0EA7-3358-DB8C
+// uses-cert: stamp GOLD 2677-B6CD-A410-B244
 class ProgramLoader {
 public:
     /// Uses the bus and the delay, which must outlive this object.
@@ -34,6 +34,7 @@ public:
 private:
     std::expected<void, DspError> runStep(const ImageRecord& record,
         const ImagePatch& patch);
+    void settle(std::uint16_t address);
     std::expected<void, DspError> writeRecord(const ImageRecord& record,
         const ImagePatch& patch);
     std::expected<void, DspError> writeBlock(
