@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F9C9-6AC7-76C8-0F49
+// uses-cert: stamp-file GOLD 3A6A-3560-E40F-626D
 /// @file
 /// The charge keeper, the power monitor and the analog control, built once
 /// the start knows how the charger start-up ended.
@@ -8,6 +8,7 @@
 
 #include "boot/boot_loop_guard.hpp"
 #include "commands/command_dispatcher.hpp"
+#include "composition/battery_cutoff.hpp"
 #include "composition/late_analog_control.hpp"
 #include "core/periodic.hpp"
 #include "platform/analog_gate.hpp"
@@ -41,23 +42,35 @@ struct PowerParts {
 };
 
 /// What the start knows when the power side is built.
-// uses-cert: stamp GOLD 350A-1D04-040D-1FA1
+// uses-cert: stamp GOLD EF6F-AE03-2A43-4895
 struct StartFacts {
     /// How the charger start-up ended.
     power::ChargeSafety charge;
     /// Verdict of the boot-loop guard.
     boot::GuardAction guard;
+    /// What a critical battery mutes, and the update it waits for.
+    CutoffPorts cutoff;
     /// Who is told every reading of the charger and of the gauge: the
     /// checks of the diagnostics. Nobody by default.
     power::PowerObservers observers{};
 };
 
+/// What the power side remembers for the control it builds.
+// uses-cert: stamp GOLD 28B4-127E-F8D0-062E
+struct PowerLatches {
+    /// Whether the boot preset is over.
+    power::BootPresetLatch preset;
+    /// Whether the battery holds the analog domain off.
+    power::BatteryLatch battery;
+};
+
 /// The parts that need the outcome of the start-up.
-// uses-cert: stamp GOLD AF48-5317-A07C-81D6
+// uses-cert: stamp GOLD B0A9-005F-0B7D-277B
 struct PowerRuntime {
     /// Builds the keeper, the monitor and the control over the parts.
-    PowerRuntime(const PowerParts& parts, power::BootPresetLatch& latch,
-                 const StartFacts& facts) noexcept;
+    PowerRuntime(const PowerParts& parts, PowerLatches& latches,
+                 const StartFacts& facts,
+                 const commands::CommandDispatcher& dispatcher) noexcept;
 
     /// Charges a declared battery only, and only after a safe start-up.
     power::ChargeKeeper keeper;
@@ -67,13 +80,15 @@ struct PowerRuntime {
     power::AnalogControl control;
     /// When the stored preference may power the domain on by itself.
     power::AnalogAutoPolicy autoPolicy;
+    /// Shuts the domain down while the battery is critical.
+    BatteryCutoff cutoff;
 };
 
 /// The power side of the board: the routes are built over control() before
 /// the start; start() builds the runtime once the charger start-up ended;
-/// each tick of the services task polls the chips and applies the boot
-/// preset when the policy allows it, once.
-// uses-cert: stamp GOLD E0A4-4D38-B525-4824
+/// each tick of the services task polls the chips, acts on a critical
+/// battery and applies the boot preset when the policy allows it, once.
+// uses-cert: stamp GOLD B07C-C431-B826-86F7
 class PowerSide final : public core::IPeriodic {
 public:
     /// Takes the parts and the dispatcher; touches nothing.
@@ -92,8 +107,8 @@ public:
     /// The analog control the routes use, valid before start().
     [[nodiscard]] power::IAnalogControl& control() noexcept;
 
-    /// Polls the chips, then applies the boot preset if the policy allows
-    /// it. Does nothing before start().
+    /// Polls the chips, acts on the battery, then applies the boot preset
+    /// if the policy allows it. Does nothing before start().
     void tick(core::Instant<core::ms> now) override;
 
 private:
@@ -102,7 +117,7 @@ private:
 
     PowerParts parts_;
     const commands::CommandDispatcher& dispatcher_;
-    power::BootPresetLatch latch_;
+    PowerLatches latches_;
     LateAnalogControl late_;
     std::optional<PowerRuntime> runtime_;
 };

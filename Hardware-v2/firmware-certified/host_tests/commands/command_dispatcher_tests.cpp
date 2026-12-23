@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B0C4-47FE-2C1E-098B
+// uses-cert: stamp-file GOLD B40A-4657-E8A2-333F
 /// @file
 /// Host tests of the command dispatcher.
 
@@ -147,15 +147,16 @@ TEST(CommandDispatcher, AnotherCommandIsABadArgumentWithNoCall)
     EXPECT_EQ(control.ons + control.offs + control.reads, 0);
 }
 
-// uses-cert: stamp GOLD 619C-A086-4C86-8A77
+// uses-cert: stamp GOLD E788-9889-95A5-1A2A
 TEST(CommandDispatcher, OnlyAnalogOnPowersTheRealDomain)
 {
     platform_test::FakePowerDomain domain;
     const power_test::FakeAnalogPreference preference;
     power::BootPresetLatch preset;
+    const power::BatteryLatch battery;
     power::AnalogControl control{
         domain.gate, power::ChargeSafety::fromBoot(power::StartupReport{}),
-        {preference, preset}};
+        {preference, preset, battery}};
     const CommandDispatcher dispatcher;
 
     ASSERT_TRUE(dispatcher.handleAnalog(
@@ -268,4 +269,17 @@ TEST(CommandDispatcher, DspAndBoardCommandsGetAPersonTokenOverHttpOnly)
         EXPECT_EQ(command->source(), platform::CommandSource::Http);
         EXPECT_FALSE(dispatcher.token(id, Channel::Ble).has_value());
     }
+}
+
+// Not a person's command, so the pending boot preset is not cancelled.
+// uses-cert: stamp GOLD 4D1F-48CE-50EE-8104
+TEST(CommandDispatcher, CutsTheAnalogForTheBatteryOnly)
+{
+    const CommandDispatcher dispatcher;
+    FakeAnalogControl control;
+    EXPECT_TRUE(dispatcher.cutAnalogForBattery(control).has_value());
+    EXPECT_EQ(control.offs, 1);
+    EXPECT_EQ(control.ons, 0);
+    EXPECT_EQ(control.source, platform::CommandSource::BatteryGuard);
+    EXPECT_FALSE(platform::isPersonCommand(control.source));
 }

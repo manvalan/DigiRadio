@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2657-5EB7-5E83-9B09
+// uses-cert: stamp-file GOLD 39E7-7BA9-D4C3-BEB3
 /// @file
 /// Host tests of the power side that the start completes: nothing runs
 /// before start(), an unsafe start-up keeps the domain off, a safe one lets
@@ -10,6 +10,7 @@
 
 #include "commands/command_dispatcher.hpp"
 #include "composition/power_side.hpp"
+#include "cutoff_fakes.hpp"
 #include "fake_analog_preference.hpp"
 #include "fake_battery_fitment.hpp"
 #include "fake_gpio_pin.hpp"
@@ -29,17 +30,26 @@ const platform::PlatformResult<power::StartupReport> kBootFailed{
     std::unexpected(platform::PlatformError::Nack)};
 
 /// What the start knows after a charger start-up that worked.
-const composition::StartFacts kSafeStart{
-    .charge = power::ChargeSafety::fromBoot(power::StartupReport{}),
-    .guard = boot::GuardAction::ContinueBoot};
+// uses-cert: stamp GOLD 3D24-B56A-589D-402B
+composition::StartFacts safeStart(composition_test::FakeCutoff& cutoff)
+{
+    return {.charge =
+                power::ChargeSafety::fromBoot(power::StartupReport{}),
+            .guard = boot::GuardAction::ContinueBoot,
+            .cutoff = cutoff.ports()};
+}
 
 /// What the start knows after a charger start-up that failed.
-const composition::StartFacts kUnsafeStart{
-    .charge = power::ChargeSafety::fromBoot(kBootFailed),
-    .guard = boot::GuardAction::ContinueBoot};
+// uses-cert: stamp GOLD 36CE-BFCE-45E3-C946
+composition::StartFacts unsafeStart(composition_test::FakeCutoff& cutoff)
+{
+    return {.charge = power::ChargeSafety::fromBoot(kBootFailed),
+            .guard = boot::GuardAction::ContinueBoot,
+            .cutoff = cutoff.ports()};
+}
 
 /// The chips and stores of the power side.
-// uses-cert: stamp GOLD C2E3-5297-CD6E-4D36
+// uses-cert: stamp GOLD C528-789B-340D-0D68
 struct PowerChips {
     // uses-cert: stamp GOLD FB89-69E7-C21C-6B88
     PowerChips() { alertPin.setInputLevel(core::PinLevel::High); }
@@ -50,6 +60,8 @@ struct PowerChips {
     power::Bq25896 charger{chargerBus};
     power::Max17048 gauge{gaugeBus};
     power::PowerAlert alert{alertPin};
+    /// What the battery cut-off acts on; no test here lowers the cell.
+    composition_test::FakeCutoff cutoff;
 };
 
 /// The power side over the fake chips and the fake domain.
@@ -90,11 +102,11 @@ TEST(PowerSide, NothingRunsBeforeStart)
     EXPECT_FALSE(rig.analogOn());
 }
 
-// uses-cert: stamp GOLD 4F9A-39A0-DF33-7736
+// uses-cert: stamp GOLD F1BC-CE25-4FCD-B0D3
 TEST(PowerSide, UnsafeStartKeepsTheDomainOff)
 {
     SideRig rig;
-    rig.side.start(kUnsafeStart);
+    rig.side.start(unsafeStart(rig.cutoff));
     const auto status =
         rig.side.control().turnOn(power_test::command(), kStart);
     ASSERT_FALSE(status.has_value());
@@ -102,21 +114,21 @@ TEST(PowerSide, UnsafeStartKeepsTheDomainOff)
     EXPECT_FALSE(rig.analogOn());
 }
 
-// uses-cert: stamp GOLD 58F4-1D63-D42C-D067
+// uses-cert: stamp GOLD 288A-A81F-B5EB-5028
 TEST(PowerSide, SafeStartLetsACommandPowerOn)
 {
     SideRig rig;
-    rig.side.start(kSafeStart);
+    rig.side.start(safeStart(rig.cutoff));
     EXPECT_TRUE(
         rig.side.control().turnOn(power_test::command(), kStart).has_value());
     EXPECT_TRUE(rig.analogOn());
 }
 
-// uses-cert: stamp GOLD B65C-D214-4DFB-05D1
+// uses-cert: stamp GOLD 35FE-F33F-D401-2763
 TEST(PowerSide, TickReadsTheChargerAfterStart)
 {
     SideRig rig;
-    rig.side.start(kSafeStart);
+    rig.side.start(safeStart(rig.cutoff));
     rig.side.tick(kStart);
     EXPECT_FALSE(rig.chargerBus.reads().empty());
 }
@@ -137,12 +149,12 @@ public:
     }
 };
 
-// uses-cert: stamp GOLD 151C-C636-E029-A47D
+// uses-cert: stamp GOLD 6F85-65BC-F460-BC57
 TEST(PowerSide, TheObserversOfTheStartAreToldTheChargerReadings)
 {
     SideRig rig;
     ChargerReadings readings;
-    composition::StartFacts facts = kSafeStart;
+    composition::StartFacts facts = safeStart(rig.cutoff);
     facts.observers.charger = &readings;
 
     rig.side.start(facts);
@@ -151,12 +163,12 @@ TEST(PowerSide, TheObserversOfTheStartAreToldTheChargerReadings)
     EXPECT_EQ(readings.count, 1);
 }
 
-// uses-cert: stamp GOLD CAB8-7041-ED7F-BA43
+// uses-cert: stamp GOLD 44EF-31A4-3D4B-3889
 TEST(PowerSide, StoredPreferencePowersOnAfterTheBootDelay)
 {
     SideRig rig;
     rig.preference.value = power::AutoPreference::On;
-    rig.side.start(kSafeStart);
+    rig.side.start(safeStart(rig.cutoff));
     ASSERT_TRUE(rig.side.markBootComplete(kStart).has_value());
     rig.side.tick(kStart);
     EXPECT_FALSE(rig.analogOn());
@@ -164,11 +176,11 @@ TEST(PowerSide, StoredPreferencePowersOnAfterTheBootDelay)
     EXPECT_TRUE(rig.analogOn());
 }
 
-// uses-cert: stamp GOLD 68CF-84B4-55F8-2F26
+// uses-cert: stamp GOLD 8CA3-C86F-EC32-117C
 TEST(PowerSide, PreferenceOffNeverPowersOn)
 {
     SideRig rig;
-    rig.side.start(kSafeStart);
+    rig.side.start(safeStart(rig.cutoff));
     ASSERT_TRUE(rig.side.markBootComplete(kStart).has_value());
     rig.side.tick(kStart + power::kAnalogAutoDelay);
     EXPECT_FALSE(rig.analogOn());

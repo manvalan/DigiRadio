@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5BAE-7C15-6D2C-2522
+// uses-cert: stamp-file GOLD 3675-82A7-26D5-658D
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -446,7 +446,7 @@ void runPlatformSteps(Board& board)
 /// continue.
 /// U3 is looked at before the services task, which watches it.
 /// The alert line is made an input first: R11 pulls it up.
-// uses-cert: stamp GOLD 2D39-2B08-7B93-AFA4
+// uses-cert: stamp GOLD 2C1C-2CE7-2140-ADB7
 void startServices(Board& board)
 {
     static_cast<void>(board.base.platform.charge.alertPin.releaseToHighZ());
@@ -455,9 +455,11 @@ void startServices(Board& board)
         .charge = power::ChargeSafety::fromBoot(
             board.diagnostics.platformSteps.startup()),
         .guard = boot::GuardAction::ContinueBoot,
+        .cutoff = {services.audio.services.listening.standby,
+                   board.base.roaming.update},
         .observers = {&board.diagnostics.power->observers,
                       &board.diagnostics.power->gauge,
-                      &services.power.status}});
+                      &services.power.status, &services.power.status}});
     services.loop.u3.start(board.base.link.clock);
     static_cast<void>(services.task.start());
     static_cast<void>(services.upkeep.longWork.worker.start());

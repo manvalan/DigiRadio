@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8A9E-722D-4F42-EEA6
+// uses-cert: stamp-file GOLD C1CE-2E04-0A76-6EB2
 /// @file
 /// Host test of the lock of the analog control: a boot preset already past
 /// its check never powers the domain after a person switched it off.
@@ -93,15 +93,16 @@ pthread_key_t makeSlot() noexcept
 const pthread_key_t kDoorstepSlot = makeSlot();
 
 /// A control over the fake power domain, after a good start-up.
-// uses-cert: stamp GOLD 65AE-2C28-3FFB-788A
+// uses-cert: stamp GOLD 6B4E-F8C0-14AD-5714
 struct LockRig {
     platform_test::FakePowerDomain domain;
     power_test::FakeAnalogPreference preference;
     power::BootPresetLatch preset;
+    power::BatteryLatch battery;
     power::AnalogControl control{
         domain.gate,
         power::ChargeSafety::fromBoot(power::StartupReport{}),
-        {preference, preset}};
+        {preference, preset, battery}};
 };
 
 /// The token of the preference applied after the boot.

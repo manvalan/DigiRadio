@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6139-31EC-6BFD-682F
+// uses-cert: stamp-file GOLD 73D2-42B7-DECB-6417
 /// @file
 /// Host tests of the "power" health member.
 
@@ -126,4 +126,18 @@ TEST(PowerHealth, NamesAnUnidentifiedCharger)
     health.cell().onRound(
         status, {.reason = ChargeHoldReason::NotIdentified});
     EXPECT_EQ(textOf(health), power_test::kUnidentifiedPowerText);
+}
+
+// The state of the battery arrives after the round; the copy keeps it.
+// uses-cert: stamp GOLD 1DF7-8631-18E0-70D2
+TEST(PowerHealth, ShowsACriticalBatteryThatHoldsTheAnalog)
+{
+    power::PowerHealth health;
+    health.cell().onBattery(power::BatteryState::Critical);
+    health.cell().onRound({}, {});
+    EXPECT_NE(textOf(health).find(power_test::kHeldBatteryText),
+              std::string::npos);
+    health.cell().onBattery(power::BatteryState::Low);
+    EXPECT_NE(textOf(health).find(power_test::kLowBatteryText),
+              std::string::npos);
 }

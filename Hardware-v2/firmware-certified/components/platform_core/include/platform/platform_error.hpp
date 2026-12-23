@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8014-A33B-C6AE-58B3
+// uses-cert: stamp-file GOLD 4252-D9FB-2541-8925
 /// @file
 /// Errors that the board drivers report, and the result type they return.
 #pragma once
@@ -31,6 +31,9 @@ enum class PlatformError : std::uint8_t {
     /// The charger was not identified at start-up, so no battery may be
     /// declared until the next one.
     ChargerNotIdentified,
+    /// The battery is critical and there is no input, so the analog domain
+    /// stays off.
+    BatteryCritical,
     /// The command is refused for the channel or source it comes from.
     /// It must stay the last enumerator: tables are sized on it.
     Denied,

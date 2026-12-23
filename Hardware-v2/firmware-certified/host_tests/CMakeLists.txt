@@ -1059,7 +1059,8 @@ add_library(power_core
   ../components/power_core/src/ota_power_guard.cpp
   ../components/power_core/src/power_boot.cpp
   ../components/power_core/src/analog_control.cpp
-  ../components/power_core/src/analog_auto_policy.cpp)
+  ../components/power_core/src/analog_auto_policy.cpp
+  ../components/power_core/src/low_battery_tracker.cpp)
 target_include_directories(power_core PUBLIC
   ../components/power_core/include)
 target_link_libraries(power_core PUBLIC platform_core boot_core)
@@ -3342,8 +3343,9 @@ target_link_libraries(late_analog_control_tests PRIVATE composition
 add_test(NAME late_analog_control_tests COMMAND late_analog_control_tests)
 
 target_sources(composition PRIVATE
-  ../components/composition/src/power_side.cpp)
-target_link_libraries(composition PUBLIC commands)
+  ../components/composition/src/power_side.cpp
+  ../components/composition/src/battery_cutoff.cpp)
+target_link_libraries(composition PUBLIC commands svc_source)
 
 add_executable(power_side_tests composition/power_side_tests.cpp)
 target_include_directories(power_side_tests PRIVATE power_core
@@ -4192,3 +4194,18 @@ target_link_libraries(safe_network_status_adapter_tests PRIVATE composition
   GTest::gtest_main)
 add_test(NAME safe_network_status_adapter_tests
   COMMAND safe_network_status_adapter_tests)
+
+# ---- Low battery (gestione-alimentazione.md, Parte 3a) ----
+add_executable(low_battery_tracker_tests
+  power_core/low_battery_tracker_tests.cpp)
+target_include_directories(low_battery_tracker_tests PRIVATE platform_core)
+target_link_libraries(low_battery_tracker_tests PRIVATE power_core
+  GTest::gtest_main)
+add_test(NAME low_battery_tracker_tests COMMAND low_battery_tracker_tests)
+
+add_executable(battery_cutoff_tests composition/battery_cutoff_tests.cpp)
+target_include_directories(battery_cutoff_tests PRIVATE power_core
+  platform_core)
+target_link_libraries(battery_cutoff_tests PRIVATE composition
+  GTest::gtest_main)
+add_test(NAME battery_cutoff_tests COMMAND battery_cutoff_tests)

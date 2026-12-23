@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B498-CA39-E57E-9852
+// uses-cert: stamp-file GOLD 4D92-790A-3DE5-44CA
 /// @file
 /// Ports told about every real reading of the charger and of the gauge.
 #pragma once
@@ -6,6 +6,7 @@
 #include <cstdint>
 
 #include "platform/platform_error.hpp"
+#include "power/battery_state.hpp"
 #include "power/charge_decision.hpp"
 #include "power/charger_status.hpp"
 #include "power/max17048.hpp"
@@ -52,8 +53,19 @@ public:
         const PowerStatus& status, const ChargeDecision& charge) = 0;
 };
 
+/// Is told the state of the low battery at each tick of the power side.
+// uses-cert: stamp GOLD 24BF-27BF-63C9-BF15
+class IBatteryObserver {
+public:
+    /// Lets the concrete observer release its resources.
+    virtual ~IBatteryObserver() = default;
+
+    /// The state as the latest round left it.
+    virtual void onBattery(BatteryState state) = 0;
+};
+
 /// Who is told; a null member is nobody. All must outlive the monitor.
-// uses-cert: stamp GOLD 1378-1923-1943-164C
+// uses-cert: stamp GOLD D1A1-2E28-DD12-0483
 struct PowerObservers {
     /// Told the charger readings.
     IChargerObserver* charger = nullptr;
@@ -61,6 +73,8 @@ struct PowerObservers {
     IGaugeObserver* gauge = nullptr;
     /// Told the status of each round.
     IPowerStatusObserver* status = nullptr;
+    /// Told the state of the battery, by the power side.
+    IBatteryObserver* battery = nullptr;
 };
 
 }  // namespace power
