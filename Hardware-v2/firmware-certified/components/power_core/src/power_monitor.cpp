@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 342D-C6D9-C9F5-91DA
+// uses-cert: stamp-file GOLD 9092-A14C-385E-52F6
 /// @file
 /// Collection of the power status.
 #include "power/power_monitor.hpp"
@@ -103,23 +103,23 @@ void PowerMonitor::publish()
     }
 }
 
-// uses-cert: stamp GOLD 5FBD-E62F-D003-129D
+// uses-cert: stamp GOLD 816C-641E-54F1-1471
 std::optional<ChargerMeasurements> PowerMonitor::convert()
 {
     std::optional<ChargerMeasurements> taken;
     if (round_.conversion == Conversion::Started) {
-        taken = charger_.measurements().value_or(std::nullopt);
+        taken = charger_.adc().measurements().value_or(std::nullopt);
     }
-    round_.conversion = charger_.startConversion().has_value()
+    round_.conversion = charger_.adc().startConversion().has_value()
         ? Conversion::Started
         : Conversion::None;
     return taken;
 }
 
-// uses-cert: stamp GOLD AFFD-9DE5-F3CA-B95B
+// uses-cert: stamp GOLD 9EB6-DF65-45E1-FBED
 std::optional<VbusPresence> PowerMonitor::readVbus()
 {
-    const auto vbus = charger_.vbus();
+    const auto vbus = charger_.adc().vbus();
     if (!vbus.has_value()) {
         return std::nullopt;
     }

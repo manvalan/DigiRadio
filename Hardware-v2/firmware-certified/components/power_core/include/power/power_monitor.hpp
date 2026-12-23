@@ -19,7 +19,7 @@ namespace power {
 /// Keeps the last PowerStatus. The chips are read at most once per
 /// kPowerPoll; the alert line is sampled on every poll, because its
 /// debounce needs samples much closer than that.
-// uses-cert: stamp GOLD C71D-7ACC-AB1B-FCBF
+// uses-cert: stamp GOLD 24DA-FB7F-15A3-1132
 class PowerMonitor {
 public:
     /// Watches the three parts and drives the charge without reading them

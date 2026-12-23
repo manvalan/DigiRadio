@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E6D5-F26D-5D9F-0E16
+// uses-cert: stamp-file GOLD AA2E-F9F4-4E42-3F6D
 /// @file
 /// Values of the tests of the ADC of the BQ25896 and of its readings.
 /// Every number of those tests has a name here.
@@ -14,8 +14,9 @@ constexpr std::uint8_t kAdcControlResetByte = 0x11;
 constexpr std::uint8_t kAdcControlStartedByte = 0x91;
 /// REG02 with a continuous conversion left on and every other bit set.
 constexpr std::uint8_t kAdcControlContinuousByte = 0x7F;
-/// The same after a single conversion was asked: CONV_RATE cleared.
-constexpr std::uint8_t kAdcControlSingleByte = 0xBF;
+/// The same after a single conversion was asked: CONV_RATE cleared, and
+/// FORCE_DPDM too, so that no new detection of the input is forced.
+constexpr std::uint8_t kAdcControlSingleByte = 0xBD;
 
 /// The lowest code of an ADC field.
 constexpr std::uint8_t kCodeZero = 0x00;

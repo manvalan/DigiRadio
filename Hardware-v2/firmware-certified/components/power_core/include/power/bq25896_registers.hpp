@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0F38-30D3-73C8-6A9B
+// uses-cert: stamp-file GOLD CA1A-D0B4-221B-EA34
 /// @file
 /// Register addresses, fields and safe values of the BQ25896 charger, from
 /// TI datasheet SLUSC76. This file holds values only, so that every number
@@ -36,6 +36,9 @@ constexpr ChargerRegister kRegAdcControl{0x02};
 constexpr ChargerByte kConvStartBit{0x80};
 /// CONV_RATE bit of REG02: set, the ADC converts every second (p.35).
 constexpr ChargerByte kConvRateBit{0x40};
+/// FORCE_DPDM bit of REG02: written 1 it forces a new detection of the
+/// input source, and it clears itself once that is done (p.35).
+constexpr ChargerByte kForceDpdmBit{0x02};
 
 // REG03, p.36: power-on configuration.
 
@@ -157,5 +160,18 @@ constexpr core::Voltage<core::mV> kAdcInputBase{2600};
 constexpr core::Voltage<core::mV> kAdcInputStep{100};
 /// ICHGR of one code step; code 0 is 0 mA (p.48).
 constexpr core::Current<core::mA> kAdcCurrentStep{50};
+// REG14, p.49: part information. Only ever read: bit 7 is REG_RST, which
+// resets every register, the charge current and the charge enable too.
+/// Address of REG14 (p.49).
+constexpr ChargerRegister kRegPartInfo{0x14};
+/// Position of PN[2:0] in REG14, bits 5..3 (p.49).
+constexpr std::uint8_t kPartNumberShift = 3;
+/// Bits of PN[2:0] in REG14 (p.49).
+constexpr ChargerByte kPartNumberMask{0x38};
+/// PN[2:0] of REG14: the part that answers at the charger's address.
+enum class PartNumber : std::uint8_t {
+    /// 000, the BQ25896. Every other code is another part.
+    Bq25896 = 0,
+};
 
 }  // namespace power

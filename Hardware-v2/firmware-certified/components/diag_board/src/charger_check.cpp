@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DC93-10C5-78A9-9E98
+// uses-cert: stamp-file GOLD 58F0-A37B-AEF1-B232
 /// @file
 /// Verdict of the charger.
 
@@ -28,6 +28,28 @@ const char* configDetailOf(platform::PlatformError error) noexcept
     return error == platform::PlatformError::NotPowered
         ? kBusUnavailableDetail
         : kSafeConfigDetails[static_cast<std::size_t>(error)];
+}
+
+/// The words of a charger that was not identified, so never written.
+// uses-cert: stamp GOLD F8A9-E058-2EC7-0B6A
+const char* unidentifiedDetailOf(power::ChargerIdentity identity) noexcept
+{
+    return identity == power::ChargerIdentity::Unread
+        ? kUnreadChargerDetail
+        : kOtherChargerDetail;
+}
+
+/// The words of a failed start of the charger. A closed bus stays
+/// bus_unavailable: REG14 could not even be asked for.
+// uses-cert: stamp GOLD 6974-7895-4B0C-3EE3
+const char* startDetailOf(
+    platform::PlatformError error,
+    power::ChargerIdentity identity) noexcept
+{
+    const bool asked = error != platform::PlatformError::NotPowered;
+    return asked && identity != power::ChargerIdentity::Confirmed
+        ? unidentifiedDetailOf(identity)
+        : configDetailOf(error);
 }
 
 /// The present faults that count with this declaration, as a byte.
@@ -69,10 +91,10 @@ Reading verdictOf(
 
 }  // namespace
 
-// uses-cert: stamp GOLD 9874-08E4-3735-136D
+// uses-cert: stamp GOLD E56E-F8EB-563E-DD20
 void ChargerCheck::onSafeConfig(
     const platform::PlatformResult<power::StartupReport>& report,
-    core::Instant<core::ms> at)
+    power::ChargerIdentity identity, core::Instant<core::ms> at)
 {
     if (report.has_value()) {
         safeConfig_ = SafeConfig::Applied;
@@ -80,11 +102,12 @@ void ChargerCheck::onSafeConfig(
     }
     safeConfig_ = SafeConfig::Failed;
     cell_.publish(makeReading(Outcome::Failed,
-                              configDetailOf(report.error()), stampOf(at)));
+                              startDetailOf(report.error(), identity),
+                              stampOf(at)));
 }
 
 /// A clean reading is a pass only over an applied configuration.
-// uses-cert: stamp GOLD CB7C-9F81-468C-08B7
+// uses-cert: stamp GOLD 8FFF-E4ED-792B-747C
 void ChargerCheck::onStatus(
     const platform::PlatformResult<power::ChargerStatus>& status,
     std::uint32_t nowMs)
@@ -100,7 +123,7 @@ void ChargerCheck::onStatus(
                       : verdict);
 }
 
-// uses-cert: stamp GOLD 6755-CB35-D09C-B09F
+// uses-cert: stamp GOLD D76B-DB29-092E-5622
 Reading ChargerCheck::read() const
 {
     return cell_.read();

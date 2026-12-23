@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3170-0990-E6BA-C99F
+// uses-cert: stamp-file GOLD 1F4D-57B2-6276-F65B
 /// @file
 /// Values that the power tests use. The tests name every number here, so
 /// that no literal other than 0, 1 and 2 appears in a test source.
@@ -51,6 +51,18 @@ constexpr std::uint8_t kExpectedChargeEnableBit = 0x10;
 constexpr std::uint8_t kWatchdogFaultByte = 0x80;
 /// REG0C byte of a battery fault without watchdog expiry.
 constexpr std::uint8_t kBatteryFaultByte = 0x08;
+/// Address of REG14, the part information, bit 7 of which resets the chip.
+constexpr std::uint8_t kExpectedPartRegister = 0x14;
+/// REG14 byte after reset: PN 000 (bq25896), DEV_REV 10.
+constexpr std::uint8_t kResetPartByte = 0x02;
+/// REG14 byte of a BQ25896 with every bit outside PN[2:0] set.
+constexpr std::uint8_t kOtherBitsPartByte = 0xC7;
+/// REG14 byte with the lowest bit of PN[2:0] (bit 3) set.
+constexpr std::uint8_t kLowPartByte = 0x0A;
+/// REG14 byte with the middle bit of PN[2:0] (bit 4) set.
+constexpr std::uint8_t kMiddlePartByte = 0x12;
+/// REG14 byte with the highest bit of PN[2:0] (bit 5) set.
+constexpr std::uint8_t kHighPartByte = 0x22;
 /// Writes of a complete safe configuration.
 constexpr std::size_t kSafeWriteCount = 4;
 /// Writes up to the charge disable, the second one.

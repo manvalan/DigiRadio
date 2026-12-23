@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9CFF-0FA2-F538-C65B
+// uses-cert: stamp-file GOLD B499-9489-68DC-7C88
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -405,7 +405,7 @@ void openI2cBus(BusSide& bus)
 /// Opens the bus, loads the declared battery (an unreadable one stays No),
 /// runs the platform steps and registers their checks. A refused
 /// registration makes the peripheral summary fail; the boot goes on.
-// uses-cert: stamp GOLD 0075-1E83-C397-749B
+// uses-cert: stamp GOLD A5B8-E370-561C-D141
 void runPlatformSteps(Board& board)
 {
     openI2cBus(board.base.platform.bus);
@@ -417,7 +417,9 @@ void runPlatformSteps(Board& board)
     diagnostics.platformSteps.run();
     diagnostics.power.emplace(fitted);
     diagnostics.power->charger.onSafeConfig(
-        diagnostics.platformSteps.startup(), board.base.link.clock.now());
+        diagnostics.platformSteps.startup(),
+        board.base.platform.charge.charger.identity(),
+        board.base.link.clock.now());
     registerPeripheralChecks(diagnostics);
     static_cast<void>(diagnostics.peripherals.add(
         diag::PeripheralCheck::Bt, board.base.bluetooth.views.check));

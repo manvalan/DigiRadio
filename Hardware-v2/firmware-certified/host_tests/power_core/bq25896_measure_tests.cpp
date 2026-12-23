@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 04CA-CCD4-F11A-5E90
+// uses-cert: stamp-file GOLD C300-87B5-EE54-A217
 /// @file
 /// Host tests of the single ADC conversion of the BQ25896.
 
 #include <gtest/gtest.h>
 
 #include "measurement_test_constants.hpp"
+#include "power_core_test_constants.hpp"
 #include "power/bq25896.hpp"
 #include "power/bq25896_registers.hpp"
 #include "recording_i2c_bus.hpp"
@@ -14,7 +15,7 @@ namespace {
 using platform::PlatformError;
 using power::VbusPresence;
 
-// uses-cert: stamp GOLD CE66-19F7-EB85-4C32
+// uses-cert: stamp GOLD EA06-26CE-EDCF-31AD
 struct AdcRig {
     // uses-cert: stamp GOLD 9ABC-1EF1-6FFC-D98D
     void codes(std::uint8_t code)
@@ -25,10 +26,10 @@ struct AdcRig {
         bus.setByte(power::kRegCurrentAdc, code);
     }
 
-    // uses-cert: stamp GOLD 7AA6-8EA9-6F43-2613
+    // uses-cert: stamp GOLD 0270-530F-F30E-4EF0
     power::ChargerMeasurements measured()
     {
-        return charger.measurements().value().value();
+        return charger.adc().measurements().value().value();
     }
 
     power_test::RecordingI2cBus bus;
@@ -37,33 +38,44 @@ struct AdcRig {
 
 }  // namespace
 
-// uses-cert: stamp GOLD 7152-0815-8E2E-51DC
+// uses-cert: stamp GOLD 65A3-9A20-61B3-7897
 TEST(Bq25896Conversion, SetsConvStartAndKeepsTheOtherBits)
 {
     AdcRig rig;
-    ASSERT_TRUE(rig.charger.startConversion());
+    ASSERT_TRUE(rig.charger.adc().startConversion());
     EXPECT_EQ(rig.bus.byteAt(power::kRegAdcControl),
               power_test::kAdcControlStartedByte);
     ASSERT_EQ(rig.bus.writes().size(), 1U);
 }
 
-// uses-cert: stamp GOLD 6DF2-5C00-7D08-1DC4
+// uses-cert: stamp GOLD 3EA2-8808-7B3F-1AB2
 TEST(Bq25896Conversion, ClearsConvRate)
 {
     AdcRig rig;
     rig.bus.setByte(power::kRegAdcControl,
                     power_test::kAdcControlContinuousByte);
-    ASSERT_TRUE(rig.charger.startConversion());
+    ASSERT_TRUE(rig.charger.adc().startConversion());
     EXPECT_EQ(rig.bus.byteAt(power::kRegAdcControl),
               power_test::kAdcControlSingleByte);
 }
 
-// uses-cert: stamp GOLD 60DA-4E5C-31F1-3C9C
+// uses-cert: stamp GOLD 6921-5645-9F5C-58B6
+TEST(Bq25896Conversion, AForeignChipGetsNoWrite)
+{
+    AdcRig rig;
+    rig.bus.setByte(power::kRegPartInfo, power_test::kLowPartByte);
+    const auto started = rig.charger.adc().startConversion();
+    ASSERT_FALSE(started);
+    EXPECT_EQ(started.error(), PlatformError::WrongDevice);
+    EXPECT_TRUE(rig.bus.writes().empty());
+}
+
+// uses-cert: stamp GOLD 4F7D-9C2E-172A-42A7
 TEST(Bq25896Conversion, ReportsAStartThatDoesNotStick)
 {
     AdcRig rig;
     rig.bus.inject({.stuckWrite = power::kRegAdcControl});
-    const auto started = rig.charger.startConversion();
+    const auto started = rig.charger.adc().startConversion();
     ASSERT_FALSE(started);
     EXPECT_EQ(started.error(), PlatformError::Driver);
 }
@@ -104,18 +116,18 @@ TEST(Bq25896Conversion, ScalesTheHighestCodeWithoutBitSeven)
     EXPECT_EQ(values.charge.value(), power_test::kCurrentAtMaxMa);
 }
 
-// uses-cert: stamp GOLD 7CF0-3D67-E247-6E80
+// uses-cert: stamp GOLD 88D8-F8F4-7F91-94BE
 TEST(Bq25896Conversion, GivesNothingWhileTheConversionRuns)
 {
     AdcRig rig;
     rig.codes(power_test::kCodeMax);
-    ASSERT_TRUE(rig.charger.startConversion());
-    const auto values = rig.charger.measurements();
+    ASSERT_TRUE(rig.charger.adc().startConversion());
+    const auto values = rig.charger.adc().measurements();
     ASSERT_TRUE(values);
     EXPECT_FALSE(values->has_value());
 }
 
-// uses-cert: stamp GOLD 69D9-6F47-34F3-BADF
+// uses-cert: stamp GOLD 6E32-9D79-4CBE-D48F
 TEST(Bq25896Conversion, ReportsABusErrorOfAnyMeasurement)
 {
     for (const auto reg :
@@ -125,20 +137,20 @@ TEST(Bq25896Conversion, ReportsABusErrorOfAnyMeasurement)
         AdcRig rig;
         rig.codes(power_test::kCodeOne);
         rig.bus.inject({.refusedRead = reg});
-        const auto values = rig.charger.measurements();
+        const auto values = rig.charger.adc().measurements();
         ASSERT_FALSE(values);
         EXPECT_EQ(values.error(), PlatformError::Nack);
     }
 }
 
-// uses-cert: stamp GOLD BBC1-1F56-3680-CB73
+// uses-cert: stamp GOLD 4D0A-EA56-D9D6-0278
 TEST(Bq25896Conversion, TellsVbusFromVbusGd)
 {
     AdcRig rig;
     rig.bus.setByte(power::kRegInputAdc, power_test::kCodeMax);
-    EXPECT_EQ(rig.charger.vbus().value(), VbusPresence::Absent);
+    EXPECT_EQ(rig.charger.adc().vbus().value(), VbusPresence::Absent);
     rig.bus.setByte(power::kRegInputAdc, power_test::kUsbInputByte);
-    EXPECT_EQ(rig.charger.vbus().value(), VbusPresence::Present);
+    EXPECT_EQ(rig.charger.adc().vbus().value(), VbusPresence::Present);
     rig.bus.inject({.refusedRead = power::kRegInputAdc});
-    EXPECT_FALSE(rig.charger.vbus());
+    EXPECT_FALSE(rig.charger.adc().vbus());
 }
