@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 434E-D167-E146-3A11
+// uses-cert: stamp-file GOLD FD9B-CBFE-64FC-DC93
 /// @file
 /// Host tests of the peripherals added to the boot self-test, judged by the
 /// real confirm policy.
@@ -7,10 +7,7 @@
 
 #include "boot/boot_confirm_policy.hpp"
 #include "boot/boot_constants.hpp"
-#include "boot/confirm_cycle.hpp"
-#include "boot/trial_snapshot.hpp"
-#include "boot_core/fakes.hpp"
-#include "boot_core/fakes_io.hpp"
+#include "confirm_cycle_rig.hpp"
 #include "instant_at.hpp"
 #include "diag/self_test_with_peripherals.hpp"
 #include "diag_fakes.hpp"
@@ -20,23 +17,19 @@
 namespace {
 
 using diag::Outcome;
+using diag_test::CycleRig;
+using diag_test::FakeSelfTest;
+using diag_test::kHalfMs;
+using diag_test::kStartMs;
+using diag_test::kWindowMs;
+using diag_test::Link;
+using diag_test::Trouble;
 
 /// Everything the owner and the analog domain can give: the full hour, the
 /// consent and the recorded stable boot.
 constexpr boot::ConfirmEvidence kFullEvidence{boot::kConfirmAnalogWindow,
                                               boot::ConfirmConsent::Granted,
                                               boot::StableWrite::Recorded};
-
-/// The confirm window as an uptime.
-constexpr auto kWindowMs =
-    core::convertTo<core::ms>(boot::kConfirmAnalogWindow);
-
-/// The first instant of a cycle and one in the middle of the hour.
-constexpr core::Delay<core::ms> kStartMs{0};
-constexpr core::Delay<core::ms> kHalfMs{kWindowMs.value() / 2};
-
-/// The ways a Required peripheral check can be other than passed and fresh.
-enum class Trouble { Failed, NotRun, Stale };
 
 constexpr auto kTroubles =
     std::to_array({Trouble::Failed, Trouble::NotRun, Trouble::Stale});
@@ -46,37 +39,6 @@ constexpr auto kBootChecks = std::to_array(
     {boot::CheckId::Nvs, boot::CheckId::Wifi, boot::CheckId::HttpLoopback,
      boot::CheckId::TaskHeartbeat, boot::CheckId::GuardWrite,
      boot::CheckId::SafeSlotPresent});
-
-/// Whether the board is joined to the home network.
-enum class Link { Down, Up };
-
-/// The chapter 1 self-test: its six checks pass, the peripherals are unset.
-// uses-cert: stamp GOLD D0E3-14F9-0D83-7631
-class FakeSelfTest final : public boot::ISelfTestSource {
-public:
-    /// Report the next read returns.
-    boot::SelfTestReport stored = sixPassed();
-    /// Number of rechecks so far.
-    int rechecks = 0;
-
-    // uses-cert: stamp GOLD 81EF-56A6-6A30-225F
-    [[nodiscard]] boot::SelfTestReport report() const override
-    {
-        return stored;
-    }
-
-    // uses-cert: stamp GOLD 398D-DD69-DBC3-549B
-    void recheck() override { ++rechecks; }
-
-private:
-    // uses-cert: stamp GOLD AF14-B184-B869-8A6F
-    static boot::SelfTestReport sixPassed()
-    {
-        boot::SelfTestReport report = fixtures::passedReport();
-        report.record(boot::CheckId::Peripherals, boot::CheckResult::NotRun);
-        return report;
-    }
-};
 
 /// What the product policy decides on a healthy, mature board.
 // uses-cert: stamp GOLD 6C9D-AC5D-6975-CBFE
@@ -93,104 +55,6 @@ boot::ConfirmDecision decisionFor(const diag::DiagRegistry& registry)
         .historyWrite = boot::HistoryHealth::Ok};
     return policy.evaluate(mature, source.report(), kFullEvidence);
 }
-
-/// The fakes of the boot side the confirm cycle drives.
-// uses-cert: stamp GOLD CE3E-713C-DD85-0BDD
-struct BootSide {
-    fakes::CallLog log;
-    fakes::FakeHealthSource health;
-    fakes::FakeBootControl control{log};
-    fakes::FakeConfirmation conditions;
-};
-
-/// The real confirm cycle over the registry, on a board with the analog
-/// domain on since the boot, the consent given and the link up.
-// uses-cert: stamp GOLD FC60-63EB-FD3F-141B
-struct CycleRig {
-    // uses-cert: stamp GOLD F7F1-08ED-D032-05E4
-    CycleRig()
-    {
-        board.conditions.stability.record(boot::StableWrite::Recorded);
-        board.conditions.arrange(test_time::at(core::Delay<core::ms>{0}));
-        setWifi(Link::Up);
-    }
-
-    /// Tells the Wi-Fi to the health source and to the Wi-Fi check.
-    // uses-cert: stamp GOLD 423A-E936-8721-FE33
-    void setWifi(Link link)
-    {
-        const bool joined = link == Link::Up;
-        boot::HealthReport report{};
-        report.snapshot = boot::HealthSnapshot{test_time::at(kWindowMs),
-                                               joined, true, false,
-                                               boot::HistoryHealth::Ok};
-        board.health.setReport(report);
-        inner.stored.record(boot::CheckId::Wifi,
-                            joined ? boot::CheckResult::Passed
-                                   : boot::CheckResult::NotRun);
-    }
-
-    // uses-cert: stamp GOLD D344-14E4-B685-DA82
-    void stepAt(core::Delay<core::ms> now)
-    {
-        static_cast<void>(cycle.step(test_time::at(now)));
-    }
-
-    /// Makes the first check other than passed and fresh.
-    // uses-cert: stamp GOLD D909-2C1F-54EA-7F17
-    void spoil(Trouble trouble)
-    {
-        auto& check = filled.checks.front();
-        if (trouble == Trouble::Failed) {
-            check.outcome = Outcome::Failed;
-        } else if (trouble == Trouble::NotRun) {
-            check.outcome = Outcome::NotRun;
-        } else {
-            filled.clock.uptime =
-                static_cast<std::uint64_t>(kHalfMs.value());
-        }
-    }
-
-    /// Every check passed and fresh again.
-    // uses-cert: stamp GOLD BBD9-6A45-8391-7657
-    void mend()
-    {
-        filled.checks.front().outcome = Outcome::Passed;
-        filled.clock.uptime = 0;
-    }
-
-    /// The hour the trial of the image shows at the instant.
-    // uses-cert: stamp GOLD 3B31-4C9E-857B-8103
-    [[nodiscard]] core::Delay<core::s> shownAt(
-        core::Delay<core::ms> now) const
-    {
-        return boot::trialSnapshot(board.conditions.window,
-                                   board.conditions.progress,
-                                   test_time::at(now))
-            .audio;
-    }
-
-    // uses-cert: stamp GOLD 6700-D461-9620-6D4C
-    [[nodiscard]] std::size_t confirms() const
-    {
-        return board.log.countOf("control.confirm");
-    }
-
-    // uses-cert: stamp GOLD 9B62-6338-407F-D5A8
-    [[nodiscard]] std::size_t rejects() const
-    {
-        return board.log.countOf("control.reject");
-    }
-
-    FakeSelfTest inner;
-    diag_test::FilledRegistry filled;
-    diag::SelfTestWithPeripherals source{inner, filled.registry};
-    BootSide board;
-    boot::ConfirmCycle cycle{
-        boot::ConfirmSources{board.health, source, board.control,
-                             board.conditions.conditions()},
-        boot::kConfirmAnalogWindow};
-};
 
 }  // namespace
 
