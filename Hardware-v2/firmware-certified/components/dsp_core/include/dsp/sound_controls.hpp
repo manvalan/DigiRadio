@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 372A-7A11-43EE-5285
+// uses-cert: stamp-file GOLD F316-0A9A-E6FC-A189
 /// @file
 /// Carries out the sound commands on the running program.
 #pragma once
@@ -6,6 +6,7 @@
 #include <expected>
 
 #include "dsp/audio_controls.hpp"
+#include "dsp/enhancement_applier.hpp"
 #include "dsp/enhancements_read.hpp"
 #include "dsp/safeload_writer.hpp"
 #include "dsp/silent_section.hpp"
@@ -15,15 +16,18 @@ namespace dsp {
 
 /// Owner of the enhancements and dynamics. With the core stopped a command
 /// gives CoreNotRunning and writes nothing.
-// uses-cert: stamp GOLD 3B99-D8D1-C29B-2548
+// uses-cert: stamp GOLD 62BF-A32B-642E-BAC7
 class SoundControls {
 public:
-    /// The ports and the audio controls must outlive this object.
-    // uses-cert: stamp GOLD 1327-62C4-71FC-C308
-    SoundControls(AudioPorts ports, AudioControls& controls) noexcept
+    /// The ports, the audio controls and the applier must outlive this
+    /// object.
+    // uses-cert: stamp GOLD 6F64-472E-C2F7-FF2B
+    SoundControls(AudioPorts ports, AudioControls& controls,
+                  EnhancementApplier& enhancements) noexcept
         : probe_(ports.probe),
           bus_(ports.bus),
           controls_(controls),
+          enhancements_(enhancements),
           writer_(ports.bus, ports.delay),
           silent_(writer_, ports.delay, controls) {}
 
@@ -45,6 +49,7 @@ private:
     const ICoreProbe& probe_;
     IAdauBus& bus_;
     AudioControls& controls_;
+    EnhancementApplier& enhancements_;
     SafeloadWriter writer_;
     SilentSection silent_;
 };

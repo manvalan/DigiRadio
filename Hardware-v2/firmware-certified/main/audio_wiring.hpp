@@ -169,7 +169,7 @@ struct DspCoreParts {
 };
 
 /// The service of the chip and the commands on its program.
-// uses-cert: stamp GOLD 4379-BF11-7FC7-72A7
+// uses-cert: stamp GOLD CAF3-AF8F-93F4-3798
 struct DspCore {
     /// Builds the service; touches nothing until the first tick.
     explicit DspCore(const DspCoreParts& parts) noexcept;

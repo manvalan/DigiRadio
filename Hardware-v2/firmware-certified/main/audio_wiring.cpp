@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DC79-5FC3-1B7D-1384
+// uses-cert: stamp-file GOLD 871C-24E6-F86C-1256
 /// @file
 /// The audio side of the board: SPI2 shared by the tuner and the DSP, and
 /// the DSP with its own task.
@@ -94,7 +94,7 @@ DspSoundParts::DspSoundParts(DspChip& chip,
 }
 
 /// The image of the program part must hold a value.
-// uses-cert: stamp GOLD 9FCC-A199-F93A-54DC
+// uses-cert: stamp GOLD C3FF-6880-AB4B-7E93
 DspCore::DspCore(const DspCoreParts& parts) noexcept
     : service(dsp::DspServicePorts{parts.power, parts.program.boot,
                                    parts.program.loader,
@@ -104,7 +104,7 @@ DspCore::DspCore(const DspCoreParts& parts) noexcept
               parts.sound.probe, dsp::ProgramHooks{origin, parts.sound.setup}),
       sound(dsp::AudioPorts{parts.chip.bus, parts.chip.delay,
                             parts.sound.probe},
-            parts.sound.controls),
+            parts.sound.controls, parts.sound.enhancements),
       paths(dsp::AudioPorts{parts.chip.bus, parts.chip.delay,
                             parts.sound.probe},
             parts.sound.controls)

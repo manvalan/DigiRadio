@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 30ED-D28D-74ED-070D
+// uses-cert: stamp-file GOLD 8594-E821-C96F-7645
 /// @file
 /// Host tests of the stereo and bass levels across a program download.
 
@@ -116,4 +116,32 @@ TEST(EnhancementStartup, AFailedWriteIsTriedAgainByTheTask)
               dsp::test::kSpreadHalfWord);
     EXPECT_EQ(bench.snapshot.latest().enhancements.value().stereo.percent(),
               dsp::test::kLevelHalf);
+}
+
+/// A level set by command is wanted from then on.
+// uses-cert: stamp GOLD 5C02-2820-FA11-B48A
+TEST(EnhancementStartup, ACommandedLevelSurvivesADownload)
+{
+    TaskBench bench;
+    ASSERT_TRUE(
+        bench.served(dsp::SetSpread{level(dsp::test::kLevelHalf)}));
+    ASSERT_TRUE(bench.service.beginMaintenance());
+    bench.service.endMaintenance();
+    bench.step();
+    EXPECT_EQ(wordsOf(bench.board.bus, dsp::test::kSpreadCell).size(), 2U);
+}
+
+/// The app sends its bass level after every volume change: the second time
+/// nothing is muted.
+// uses-cert: stamp GOLD 8AAC-CD63-AD8C-B10A
+TEST(EnhancementStartup, TheSameBassCommandTwiceMutesOnce)
+{
+    TaskBench bench;
+    ASSERT_TRUE(bench.served(dsp::SetBassBoost{level(0)}));
+    const auto mutes =
+        wordsOf(bench.board.bus, dsp::test::kSourceMuteLeftCell).size();
+    ASSERT_TRUE(bench.served(dsp::SetBassBoost{level(0)}));
+    EXPECT_EQ(
+        wordsOf(bench.board.bus, dsp::test::kSourceMuteLeftCell).size(),
+        mutes);
 }
