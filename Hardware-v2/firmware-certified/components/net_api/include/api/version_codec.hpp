@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3602-60FA-4029-5BAF
+// uses-cert: stamp-file GOLD DFB3-08A2-F9A6-B3F7
 /// @file
 /// JSON of GET /api/system/version.
 #pragma once
@@ -42,7 +42,7 @@ struct VersionAnswer {
 /// trial_audio_s once confirmed. site_approval is "not_checked", "approved",
 /// "not_listed", "unreachable" or "invalid". safe_network is "copied" or
 /// "not_copied"; safe_network_reason is null when copied, else "not_tried",
-/// "ssid_too_long", "key_is_hex64" or "store_failed".
+/// "ssid_too_long", "key_is_hex64", "store_failed" or "value_not_copyable".
 [[nodiscard]] std::string serializeVersion(
     const VersionAnswer& answer,
     std::span<const std::string_view> features);

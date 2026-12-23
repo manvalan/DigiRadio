@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 81BF-1AE1-9102-A606
+// uses-cert: stamp-file GOLD FDB0-B0BA-FC12-4FE6
 /// @file
 /// Writes the version answer.
 
@@ -28,7 +28,7 @@ constexpr auto kSiteWords = std::to_array<std::string_view>(
 /// not copied; the first one is never a reason.
 constexpr auto kSafeNetworkWords = std::to_array<std::string_view>(
     {tokens::kCopied, tokens::kNotTried, tokens::kSsidTooLong,
-     tokens::kKeyIsHex64, tokens::kStoreFailed});
+     tokens::kKeyIsHex64, tokens::kStoreFailed, tokens::kValueNotCopyable});
 
 /// The dotted text of an address.
 // uses-cert: stamp GOLD 4AE7-C99E-340F-3D5B
