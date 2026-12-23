@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BA1D-13EF-10E3-D5AB
+// uses-cert: stamp-file GOLD BEB1-9D6E-13F1-B566
 /// @file
 /// ESP-IDF calls of the scan.
 
@@ -97,13 +97,12 @@ setup_ap::ScanRecords collectScan()
 
 }  // namespace
 
-// uses-cert: stamp GOLD 57CB-FC0F-755A-33F4
+// uses-cert: stamp GOLD 9841-829E-D416-78C5
 std::expected<void, setup_ap::ScanError> IdfScanApi::start()
 {
-    if (const esp_err_t code = listenOnce(); code != ESP_OK) {
+    if (const esp_err_t code = listener_.arm(); code != ESP_OK) {
         return std::unexpected(errorOf(code));
     }
-    progress_ = ScanProgress::Running;
     const wifi_scan_config_t everything{};
     if (const esp_err_t code = esp_wifi_scan_start(&everything, false);
         code != ESP_OK) {
@@ -112,44 +111,26 @@ std::expected<void, setup_ap::ScanError> IdfScanApi::start()
     return {};
 }
 
-// uses-cert: stamp GOLD 6670-AE39-A0B8-B579
-ScanProgress IdfScanApi::progress() const { return progress_; }
+// uses-cert: stamp GOLD 65B0-FF5F-83F7-6231
+ScanProgress IdfScanApi::progress() const
+{
+    return listener_.progress();
+}
 
-// uses-cert: stamp GOLD 7AEC-0284-8034-C5C0
+// uses-cert: stamp GOLD D1B5-88AE-62AA-8F56
 void IdfScanApi::pause(core::Delay<core::ms> step)
 {
     vTaskDelay(pdMS_TO_TICKS(step.value()));
 }
 
-// uses-cert: stamp GOLD 0E24-3C7D-68CB-1703
+// uses-cert: stamp GOLD D13A-0C13-81F9-43D0
 void IdfScanApi::stop()
 {
     static_cast<void>(esp_wifi_scan_stop());
     static_cast<void>(esp_wifi_clear_ap_list());
 }
 
-// uses-cert: stamp GOLD 00C6-D8EA-7123-53B0
+// uses-cert: stamp GOLD 80CE-9903-7580-A22A
 setup_ap::ScanRecords IdfScanApi::records() { return collectScan(); }
-
-/// Runs on the event loop task; the status is zero for a whole scan.
-// uses-cert: stamp GOLD 0E25-628B-303F-656B
-void IdfScanApi::onScanDone(void* self, esp_event_base_t /*base*/,
-                            std::int32_t /*event*/, void* data)
-{
-    const auto* done = static_cast<const wifi_event_sta_scan_done_t*>(data);
-    static_cast<IdfScanApi*>(self)->progress_ =
-        done->status == 0 ? ScanProgress::Done : ScanProgress::Failed;
-}
-
-// uses-cert: stamp GOLD EC87-DA82-8FC0-0AE9
-esp_err_t IdfScanApi::listenOnce()
-{
-    if (listener_ != nullptr) {
-        return ESP_OK;
-    }
-    return esp_event_handler_instance_register(
-        WIFI_EVENT, WIFI_EVENT_SCAN_DONE, &IdfScanApi::onScanDone, this,
-        &listener_);
-}
 
 }  // namespace setup_ap_shell

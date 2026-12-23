@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 039D-246D-A14A-F36E
+// uses-cert: stamp-file GOLD BA4A-0E00-B276-FC2D
 /// @file
 /// Host tests of the roaming interface over the ESP-IDF seam.
 
@@ -66,6 +66,16 @@ TEST(EspWifiRoaming, AFailedScanIsScanFailed)
     const auto nodes = roaming.scan();
     ASSERT_FALSE(nodes.has_value());
     EXPECT_EQ(nodes.error(), boot::BootError::ScanFailed);
+}
+
+/// A radio taken by another scan is busy, not failed.
+// uses-cert: stamp GOLD 452A-F889-97D8-BAF8
+TEST(EspWifiRoaming, ATakenRadioIsScanBusy)
+{
+    boot_shell_test::FakeEspRoamingApi api;
+    api.state.scanCode = boot_shell::kEspErrWifiState;
+    boot_shell::EspWifiRoaming roaming(api);
+    EXPECT_EQ(roaming.scan().error(), boot::BootError::ScanBusy);
 }
 
 /// A move reaches the seam with the address given.

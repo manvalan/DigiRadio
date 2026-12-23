@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E6DC-F85A-D5AA-698E
+// uses-cert: stamp-file GOLD 5A7E-4C1C-71A6-2DB6
 /// @file
 /// The scan never waits past its time, and one runs at a time.
 
@@ -14,11 +14,12 @@ using setup_ap::ScanError;
 using setup_ap_shell::ScanProgress;
 
 /// The scanner over the fake radio.
-// uses-cert: stamp GOLD EB93-EFA9-01EE-F21B
+// uses-cert: stamp GOLD 70F0-7DBE-0E04-91F3
 class RadioScannerTest : public ::testing::Test {
 protected:
     FakeScanApi api_;
-    setup_ap_shell::RadioScanner scanner_{api_};
+    std::binary_semaphore turn_{1};
+    setup_ap_shell::RadioScanner scanner_{api_, turn_};
 };
 
 // uses-cert: stamp GOLD 509C-9865-E962-12C4
@@ -56,13 +57,13 @@ TEST_F(RadioScannerTest, doesNotWaitForAScanThatDidNotStart)
     EXPECT_EQ(api_.pauses(), 0U);
 }
 
-// uses-cert: stamp GOLD F77B-FE32-C287-CC6C
+// uses-cert: stamp GOLD E641-A07E-D026-84A7
 TEST_F(RadioScannerTest, isBusyWhileAnotherHoldsTheTurn)
 {
-    scanner_.scanTurn().acquire();
+    turn_.acquire();
     EXPECT_EQ(scanner_.scanAll(kScanLimit).error(), ScanError::Busy);
     EXPECT_EQ(api_.starts(), 0U);
-    scanner_.scanTurn().release();
+    turn_.release();
 }
 
 // uses-cert: stamp GOLD 111D-727D-4DAE-6608

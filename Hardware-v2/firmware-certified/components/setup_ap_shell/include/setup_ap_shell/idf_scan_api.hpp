@@ -1,12 +1,9 @@
-// uses-cert: stamp-file GOLD 66E9-A93D-B2F8-24AF
+// uses-cert: stamp-file GOLD 4684-BB0C-538F-B5BF
 /// @file
 /// The scan of the radio through ESP-IDF. Target only.
 #pragma once
 
-#include <atomic>
-#include <cstdint>
-
-#include "esp_event.h"
+#include "boot_shell/scan_done_listener.hpp"
 #include "setup_ap_shell/esp_scan_api.hpp"
 
 namespace setup_ap_shell {
@@ -14,7 +11,7 @@ namespace setup_ap_shell {
 /// A scan of every channel whose end arrives as WIFI_EVENT_SCAN_DONE. It
 /// changes no mode: it works with the station alone and beside the access
 /// point. It must outlive the event loop, since the handler stays.
-// uses-cert: stamp GOLD DC6E-8922-42BA-5DA1
+// uses-cert: stamp GOLD EE2D-0EFC-490E-2ED0
 class IdfScanApi final : public IEspScanApi {
 public:
     /// Listens for the end of scans, the first time, and starts one.
@@ -33,12 +30,7 @@ public:
     [[nodiscard]] setup_ap::ScanRecords records() override;
 
 private:
-    static void onScanDone(void* self, esp_event_base_t base,
-                           std::int32_t event, void* data);
-    [[nodiscard]] esp_err_t listenOnce();
-
-    std::atomic<ScanProgress> progress_{ScanProgress::Running};
-    esp_event_handler_instance_t listener_{nullptr};
+    boot_shell::ScanDoneListener listener_;
 };
 
 }  // namespace setup_ap_shell

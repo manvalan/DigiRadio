@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8D32-7586-82EE-E3B1
+// uses-cert: stamp-file GOLD 13BD-E619-85BE-4577
 /// @file
 /// Periodic look at the Wi-Fi signal that moves the station to a better node.
 #pragma once
@@ -18,7 +18,7 @@ namespace boot {
 /// Reads the link, scans only when the signal is weak, and reconnects to the
 /// node the policy chooses. Reconnection after a lost link stays with the
 /// reconnection policy: this service does nothing while not connected.
-// uses-cert: stamp GOLD 91F4-7381-2BC3-DBAE
+// uses-cert: stamp GOLD BB8F-3641-8FAC-9BAA
 class RoamingService final : public core::IPeriodic {
 public:
     /// Uses the station, the update state and the status cell, all kept by
@@ -35,12 +35,17 @@ private:
     void observeLink(core::Instant<core::ms> now);
 
     /// Keeps the nodes of the last scan fresh: a strong signal forgets them,
-    /// a weak one scans again once the scan interval has passed, and never
-    /// while an update runs.
+    /// a weak one scans again when a scan is owed.
     void refreshNodes(const LinkInfo& link, core::Instant<core::ms> now);
 
+    /// A weak signal, no update running and no scan in the interval. Still
+    /// true after a refresh, it means that the radio was busy: the round is
+    /// skipped.
+    [[nodiscard]] bool scanOwed(const LinkInfo& link,
+                                core::Instant<core::ms> now) const;
+
     /// Scans, keeps the nodes and the time; a failed scan is counted and
-    /// leaves no node.
+    /// leaves no node. A busy radio is no failure: nothing changes.
     void rescan(core::Instant<core::ms> now);
 
     /// Drops the nodes, so that the next weak reading scans at once.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3A79-1235-4408-60B4
+// uses-cert: stamp-file GOLD 0B88-7D8B-1A7B-0C8F
 /// @file
 /// Periodic look at the Wi-Fi signal that moves the station to a better node.
 
@@ -10,7 +10,7 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD 3E10-BBDC-5539-2160
+// uses-cert: stamp GOLD EC7B-6D85-1423-AA77
 RoamingService::RoamingService(IWifiRoaming& wifi,
                                const IOtaState& ota,
                                WifiStatusCell& status) noexcept
@@ -18,14 +18,14 @@ RoamingService::RoamingService(IWifiRoaming& wifi,
 {
 }
 
-// uses-cert: stamp GOLD 810F-83E9-D4C6-66F8
+// uses-cert: stamp GOLD D94A-BF72-9296-A8A4
 void RoamingService::tick(core::Instant<core::ms> now)
 {
     observeLink(now);
     status_.publishRoaming(stats_);
 }
 
-// uses-cert: stamp GOLD 6D4D-14E9-467B-9844
+// uses-cert: stamp GOLD F43C-75F2-A1EA-F008
 void RoamingService::observeLink(core::Instant<core::ms> now)
 {
     const std::optional<LinkInfo> link = wifi_.linkInfo();
@@ -33,13 +33,16 @@ void RoamingService::observeLink(core::Instant<core::ms> now)
         return;
     }
     refreshNodes(*link, now);
+    if (scanOwed(*link, now)) {
+        return;
+    }
     policy_.observe(RoamInput{*link, nodes_, now, ota_.inProgress()});
     if (const auto target = policy_.decision()) {
         moveTo(*target);
     }
 }
 
-// uses-cert: stamp GOLD 0EAF-681F-DD0C-7D18
+// uses-cert: stamp GOLD 5416-5027-2F37-4B58
 void RoamingService::refreshNodes(const LinkInfo& link,
                                   core::Instant<core::ms> now)
 {
@@ -47,17 +50,27 @@ void RoamingService::refreshNodes(const LinkInfo& link,
         forgetNodes();
         return;
     }
-    const bool due = !lastScan_ || now - *lastScan_ >= kRoamScanInterval;
-    if (due && !ota_.inProgress()) {
+    if (scanOwed(link, now)) {
         rescan(now);
     }
 }
 
-// uses-cert: stamp GOLD 1879-55A4-F08E-C900
+// uses-cert: stamp GOLD C054-57FE-0B6D-9765
+bool RoamingService::scanOwed(const LinkInfo& link,
+                              core::Instant<core::ms> now) const
+{
+    const bool due = !lastScan_ || now - *lastScan_ >= kRoamScanInterval;
+    return link.rssi < kRoamThresholdDbm && due && !ota_.inProgress();
+}
+
+// uses-cert: stamp GOLD EE0E-E2EB-D7E7-0BD9
 void RoamingService::rescan(core::Instant<core::ms> now)
 {
-    lastScan_ = now;
     auto found = wifi_.scan();
+    if (!found && found.error() == BootError::ScanBusy) {
+        return;
+    }
+    lastScan_ = now;
     if (!found) {
         stats_.lastError = found.error();
         nodes_.clear();
@@ -66,14 +79,14 @@ void RoamingService::rescan(core::Instant<core::ms> now)
     nodes_ = *std::move(found);
 }
 
-// uses-cert: stamp GOLD 3B51-77EE-AD37-455E
+// uses-cert: stamp GOLD 8547-15B7-E03B-8993
 void RoamingService::forgetNodes() noexcept
 {
     nodes_.clear();
     lastScan_.reset();
 }
 
-// uses-cert: stamp GOLD 3431-70A1-CC42-C940
+// uses-cert: stamp GOLD 9CEB-5CE0-807C-5A69
 void RoamingService::moveTo(const Bssid& bssid)
 {
     const auto moved = wifi_.connectTo(bssid);

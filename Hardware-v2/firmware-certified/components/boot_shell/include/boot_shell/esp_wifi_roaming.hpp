@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 92EE-4909-8F70-509F
+// uses-cert: stamp-file GOLD ECDC-6F83-963E-B019
 /// @file
 /// The roaming interface of the core over the ESP-IDF seam.
 #pragma once
@@ -15,7 +15,7 @@
 namespace boot_shell {
 
 /// Forwards to the seam and turns its codes into the errors of the core.
-// uses-cert: stamp GOLD 6E6C-8426-0E40-2D88
+// uses-cert: stamp GOLD 92B0-6EC2-7108-C94B
 class EspWifiRoaming final : public boot::IWifiRoaming {
 public:
     /// Uses the seam, which the caller keeps alive.
@@ -24,7 +24,8 @@ public:
     /// The node the station is joined to, empty when not connected.
     [[nodiscard]] std::optional<boot::LinkInfo> linkInfo() const override;
 
-    /// Nodes of the joined network; a failure is BootError::ScanFailed.
+    /// Nodes of the joined network; a failure is BootError::ScanFailed, a
+    /// radio taken by another scan is BootError::ScanBusy.
     [[nodiscard]] std::expected<std::vector<boot::ApCandidate>,
                                 boot::BootError>
     scan() override;

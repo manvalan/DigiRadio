@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 484F-712E-8AE6-F88E
+// uses-cert: stamp-file GOLD 4170-19A0-0A60-67E1
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -337,7 +337,7 @@ BleSide::BleSide(const BleSideParts& parts)
 }
 
 /// Builds the groups in the order they depend on each other.
-// uses-cert: stamp GOLD 2FFB-25E8-2713-75C5
+// uses-cert: stamp GOLD B634-AB97-7C51-BCA1
 Board::Board()
     : base(seams),
       web(base, seams.radio),
@@ -355,7 +355,8 @@ Board::Board()
                                            base.maintenance.stores.sink,
                                            base.roaming.update,
                                            web.recoveryEndpoint,
-                                           base.maintenance.start.apState}}),
+                                           base.maintenance.start.apState,
+                                           seams.radio.scanTurn}}),
       ble(BleSideParts{base.maintenance, base.bluetooth, web, base.link,
                      supervision})
 {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AF05-25A5-9D04-2FBE
+// uses-cert: stamp-file GOLD 1DE2-6D46-DD98-2783
 /// @file
 /// Names of the NVS storage the boot shell uses for the abnormal-reset
 /// counter, and the buffer sizes of the safe Wi-Fi values it reads.
@@ -10,6 +10,9 @@
 #include "boot/wifi_constants.hpp"
 
 namespace boot_shell {
+
+/// Wait between two looks at a running Wi-Fi scan.
+constexpr core::Delay<core::ms> kScanPollStep{50};
 
 /// NVS namespace of the abnormal-reset counter. It is the boot guard's own
 /// namespace and never the namespace of the safe Wi-Fi credentials.

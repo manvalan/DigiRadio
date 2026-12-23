@@ -1,8 +1,10 @@
-// uses-cert: stamp-file GOLD 5636-CA39-5EB8-FD6B
+// uses-cert: stamp-file GOLD 9A4F-9C39-4C88-5894
 /// @file
 /// Composition of the system routes of the API: the version, the Wi-Fi
 /// provisioning and scan, the legacy path of the safe image and the pages.
 #pragma once
+
+#include <semaphore>
 
 #include "api/command_gate.hpp"
 #include "api/legacy_recovery_answer.hpp"
@@ -28,7 +30,7 @@ namespace firmware {
 struct ServicesParts;
 
 /// What the system routes take of the start; all outlive the API.
-// uses-cert: stamp GOLD 2287-FD12-92F1-3707
+// uses-cert: stamp GOLD B2AC-6E75-713E-CFFE
 struct SystemSources {
     /// Digest, trial and site answer of the running image.
     const Confirmation& confirmation;
@@ -40,6 +42,8 @@ struct SystemSources {
     boot::IEndpoint& recovery;
     /// State of the setup access point, published by the Wi-Fi task.
     const setup_ap::ApStateCell& apState;
+    /// Turn of the radio scan, shared with the roaming.
+    std::binary_semaphore& scanTurn;
 };
 
 /// What the version route reads of the board.
@@ -76,7 +80,7 @@ struct VersionRoute {
 };
 
 /// The Wi-Fi routes: provisioning, reset and the long scan.
-// uses-cert: stamp GOLD C6A8-AE5E-FD82-D3E0
+// uses-cert: stamp GOLD C7A9-7554-0504-ADE1
 struct WifiRoutes {
     /// Builds the routes over the production sink and the update state.
     WifiRoutes(const SystemSources& start, const api::ICommandGate& gate);
@@ -90,7 +94,7 @@ struct WifiRoutes {
     /// The radio as the scan sees it.
     setup_ap_shell::IdfScanApi radio;
     /// The scan, one at a time and bounded in time.
-    setup_ap_shell::RadioScanner scanner{radio};
+    setup_ap_shell::RadioScanner scanner;
     /// The ranked list of networks.
     setup_ap::WifiScanAdapter networks;
     /// POST /api/wifi/scan, completed by the long worker.

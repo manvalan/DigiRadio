@@ -1,9 +1,11 @@
-// uses-cert: stamp-file GOLD 4AFB-9C3F-100C-7BE9
+// uses-cert: stamp-file GOLD 7D4A-9838-98B1-DDB9
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
 /// before it, so every reference outlives the object that holds it.
 #pragma once
+
+#include <semaphore>
 
 #include "analog_views/analog_gate_view.hpp"
 #include "ble_maint/ble_command_router.hpp"
@@ -110,7 +112,7 @@ struct StorageSeams {
 };
 
 /// ESP-IDF seams of the radio and of the pins: GPIO, Wi-Fi, HTTP server.
-// uses-cert: stamp GOLD 0904-9FF9-7BF3-A3D9
+// uses-cert: stamp GOLD BCE6-CC6B-F1A0-F170
 struct RadioSeams {
     /// BOOT pin.
     boot_shell::IdfGpioApi gpio;
@@ -118,8 +120,10 @@ struct RadioSeams {
     boot_shell::IdfWifiApi wifi;
     /// HTTP server.
     boot_shell::IdfHttpApi http;
+    /// Turn of the radio scan: held by the roaming or by the page.
+    std::binary_semaphore scanTurn{1};
     /// Link, scan and move of the station.
-    boot_shell::IdfRoamingApi roaming;
+    boot_shell::IdfRoamingApi roaming{scanTurn};
     /// TCP/IP stack and event loop.
     boot_shell::IdfNetifApi netif;
 };
@@ -453,7 +457,7 @@ struct BleSide {
 
 /// The whole board, built in dependency order. It lives in the frame of the
 /// entry point, which parks instead of returning.
-// uses-cert: stamp GOLD 6A43-7A79-5E18-5ABB
+// uses-cert: stamp GOLD E379-C46E-ED36-902E
 struct Board {
     /// Builds every group over the seams it holds.
     Board();

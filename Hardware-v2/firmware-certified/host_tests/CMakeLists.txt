@@ -318,6 +318,8 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/wifi_station.cpp
   ../components/boot_shell/src/wifi_config_field.cpp
   ../components/boot_shell/src/esp_wifi_roaming.cpp
+  ../components/boot_shell/src/roam_scanner.cpp
+  ../components/boot_shell/src/scan_watch.cpp
   ../components/boot_shell/src/endpoint_route.cpp
   ../components/boot_shell/src/upload_route.cpp
   ../components/boot_shell/src/exchange_body_reader.cpp
@@ -3744,7 +3746,8 @@ target_include_directories(setup_ap_shell_logic PUBLIC
   ../components/setup_ap_shell/include ../components/boot_shell/include)
 target_include_directories(setup_ap_shell_logic PUBLIC
   ../components/net_api/include)
-target_link_libraries(setup_ap_shell_logic PUBLIC setup_ap_policy)
+target_link_libraries(setup_ap_shell_logic PUBLIC setup_ap_policy
+  boot_shell_logic)
 
 add_executable(soft_access_point_tests
   setup_ap_shell/soft_access_point_tests.cpp)
@@ -3876,3 +3879,11 @@ add_test(NAME app_contract_tests COMMAND app_contract_tests)
 add_executable(ramp_unit_tests services/ramp_unit_tests.cpp)
 target_link_libraries(ramp_unit_tests PRIVATE svc_playback GTest::gtest_main)
 add_test(NAME ramp_unit_tests COMMAND ramp_unit_tests)
+
+# The scan of the roaming and the one of the page take turns.
+add_executable(roam_scanner_tests boot_shell/roam_scanner_tests.cpp)
+target_include_directories(roam_scanner_tests PRIVATE boot_core
+  setup_ap_shell)
+target_link_libraries(roam_scanner_tests PRIVATE setup_ap_shell_logic
+  setup_ap_web GTest::gtest_main)
+add_test(NAME roam_scanner_tests COMMAND roam_scanner_tests)
