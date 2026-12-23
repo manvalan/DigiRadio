@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7E36-3BE6-954E-D8F6
+// uses-cert: stamp-file GOLD 4D6F-CC91-D4B0-56D2
 /// @file
 /// The audio side of the board: the single owner of SPI2, shared by the
 /// tuner and the DSP, and the DSP with its own supervised task.
@@ -32,6 +32,7 @@
 #include "dsp/spi_adau_bus.hpp"
 #include "dsp/verified_stage_writer.hpp"
 #include "dsp_ports/audio_control_adapter.hpp"
+#include "dsp_ports/dsp_diag_check.hpp"
 #include "dsp_ports/dsp_sound.hpp"
 #include "dsp_ports/mute_adapter.hpp"
 #include "dsp_ports/source_route_adapter.hpp"
@@ -197,7 +198,7 @@ struct DspExchange {
 };
 
 /// The parts the task of the DSP stands on.
-// uses-cert: stamp GOLD F693-A37B-7F36-923B
+// uses-cert: stamp GOLD 44D8-A16C-7A00-9687
 struct DspTaskParts {
     /// The service and its commands.
     DspCore& core;
@@ -211,10 +212,12 @@ struct DspTaskParts {
     Link& link;
     /// Run condition of the loops.
     const boot::IRunCondition& run;
+    /// The analog supply, only asked.
+    const dsp::IAnalogPower& power;
 };
 
 /// The supervised task that owns the work on the chip.
-// uses-cert: stamp GOLD 1870-2CE4-DE0A-4D63
+// uses-cert: stamp GOLD BE28-C189-1880-0429
 struct DspTask {
     /// Builds the tick and the task; starts nothing.
     explicit DspTask(const DspTaskParts& parts);
@@ -229,6 +232,8 @@ struct DspTask {
     dsp_shell::PinnedTaskApi tasks;
     /// The task.
     boot_shell::PeriodicTask task;
+    /// The diag check over the status the task publishes.
+    dsp_ports::DspDiagCheck health;
 };
 
 /// The DSP: chip, program and sound built with the board; service and task
@@ -284,8 +289,9 @@ struct AudioSide {
     boot::PeriodicPair loop;
 };
 
-/// Builds the service and the task of the DSP and starts the task. A program
-/// that did not parse leaves the DSP off; the start goes on.
+/// Builds the service and the task of the DSP, registers its diag check and
+/// starts the task. A program that did not parse leaves the DSP off and its
+/// check Failed; the start goes on.
 void startDsp(Board& board);
 
 /// Starts the radio and the DSP, the two chips of SPI2, then the Bluetooth

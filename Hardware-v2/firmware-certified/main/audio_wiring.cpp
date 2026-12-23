@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4200-C9D7-9B47-CEE3
+// uses-cert: stamp-file GOLD 27EC-0A09-D1E2-EC3B
 /// @file
 /// The audio side of the board: SPI2 shared by the tuner and the DSP, and
 /// the DSP with its own task.
@@ -116,7 +116,7 @@ DspExchange::DspExchange() noexcept
 }
 
 /// The task is pinned to the core of the DSP and fed to the heartbeat.
-// uses-cert: stamp GOLD 3075-F39C-2056-8023
+// uses-cert: stamp GOLD 28CF-4D1F-FC53-2F97
 DspTask::DspTask(const DspTaskParts& parts)
     : tick(dsp::DspTaskPorts{
           parts.core.service, parts.core.controls, parts.exchange.mailbox,
@@ -130,7 +130,8 @@ DspTask::DspTask(const DspTaskParts& parts)
            boot_shell::PeriodicParts{periodic, parts.link.monitor,
                                      parts.link.clock, parts.link.delay,
                                      parts.run},
-           dsp_shell::dspTaskPlan())
+           dsp_shell::dspTaskPlan()),
+      health(parts.exchange.snapshot, parts.power)
 {
 }
 
@@ -166,22 +167,29 @@ AudioSide::AudioSide(const ServicesParts& parts,
 
 namespace {
 
+/// Registers the check of the DSP; a refusal fails the peripheral summary.
+// uses-cert: stamp GOLD EC88-FF2B-BBDE-D035
+void registerDsp(Board& board, const diag::IDiagCheck& check)
+{
+    static_cast<void>(board.diagnostics.peripherals.add(
+        diag::PeripheralCheck::Dsp, check));
+}
+
 /// Fails the DSP check with the reason, so that /api/diag tells it and the
 /// image is never confirmed.
-// uses-cert: stamp GOLD 2D64-1B2C-0651-3E77
+// uses-cert: stamp GOLD 1519-531E-2F7C-1300
 void reportBadProgram(Board& board)
 {
     Diagnostics& diagnostics = board.diagnostics;
     diagnostics.dspProgram.publish(diag::makeReading(
         diag::Outcome::Failed, kDspBadProgramDetail,
         board.base.platform.memory.clock.nowMs()));
-    static_cast<void>(diagnostics.peripherals.add(diag::PeripheralCheck::Dsp,
-                                                  diagnostics.dspProgram));
+    registerDsp(board, diagnostics.dspProgram);
 }
 
 }  // namespace
 
-// uses-cert: stamp GOLD 9FF9-1F17-9F5C-041E
+// uses-cert: stamp GOLD 2EA5-AE1D-BC11-D219
 void startDsp(Board& board)
 {
     Services& services = board.services;
@@ -195,7 +203,8 @@ void startDsp(Board& board)
     dsp.core.emplace(DspCoreParts{dsp.chip, dsp.program, dsp.sound, analog});
     dsp.task.emplace(DspTaskParts{*dsp.core, dsp.sound, dsp.exchange,
                                   dsp.clock, board.base.link,
-                                  board.supervision.run});
+                                  board.supervision.run, analog});
+    registerDsp(board, dsp.task->health);
     static_cast<void>(dsp.task->task.start());
 }
 
