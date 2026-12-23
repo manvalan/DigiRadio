@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6249-616D-B9C0-4CC4
+// uses-cert: stamp-file GOLD 07C7-9BF8-4898-9402
 /// @file
 /// Host tests of the peripherals added to the boot self-test, judged by the
 /// real confirm policy.
@@ -85,10 +85,12 @@ struct BootSide {
 
 /// The real confirm cycle over the registry, on a board with the analog
 /// domain on since the boot, the consent given and the link up.
-// uses-cert: stamp GOLD CA00-1CD0-1699-4A3A
+// uses-cert: stamp GOLD 6385-E5F6-F83C-2AA8
 struct CycleRig {
-    // uses-cert: stamp GOLD 8B6C-3514-5A05-933A
-    CycleRig()
+    // uses-cert: stamp GOLD 50EE-5234-B76C-626F
+    explicit CycleRig(
+        std::size_t skipped = diag::kPeripheralCheckCount)
+        : filled{skipped}
     {
         board.conditions.stability.record(boot::StableWrite::Recorded);
         board.conditions.arrange(test_time::at(core::Delay<core::ms>{0}));
@@ -117,20 +119,20 @@ struct CycleRig {
 
 }  // namespace
 
-// uses-cert: stamp GOLD 1B2C-1317-8AD7-6143
+// uses-cert: stamp GOLD 8740-388F-EABC-4060
 TEST(SelfTestWithPeripherals, EmptyRegistryIsNeverConfirmed)
 {
     const diag_test::FakeClock clock;
     const diag::DiagRegistry registry{clock,
                                         diag_test::allExpected()};
-    EXPECT_EQ(decisionFor(registry), boot::ConfirmDecision::Wait);
+    EXPECT_EQ(decisionFor(registry), boot::ConfirmDecision::Reject);
 }
 
-// uses-cert: stamp GOLD 6861-B20D-8A87-08F2
+// uses-cert: stamp GOLD 980A-FED1-E314-6A37
 TEST(SelfTestWithPeripherals, OneMissingCheckIsNotConfirmed)
 {
     const diag_test::FilledRegistry filled{0};
-    EXPECT_EQ(decisionFor(filled.registry), boot::ConfirmDecision::Wait);
+    EXPECT_EQ(decisionFor(filled.registry), boot::ConfirmDecision::Reject);
 }
 
 /// A failed peripheral waits and does not reject.
@@ -149,25 +151,27 @@ TEST(SelfTestWithPeripherals, AllPassedIsConfirmed)
     EXPECT_EQ(decisionFor(filled.registry), boot::ConfirmDecision::Confirm);
 }
 
-// uses-cert: stamp GOLD C2CF-77DC-A521-2F28
+// uses-cert: stamp GOLD E1EA-44F0-46D7-EEA9
 TEST(SelfTestWithPeripherals, OutcomesMapToConfirmResults)
 {
     constexpr auto kAll = diag::Registrations::AllAccepted;
-    EXPECT_EQ(diag::confirmResultOf(Outcome::Passed, kAll),
+    constexpr auto kFull = diag::Coverage::Complete;
+    EXPECT_EQ(diag::confirmResultOf(Outcome::Passed, kAll, kFull),
               boot::CheckResult::Passed);
-    EXPECT_EQ(diag::confirmResultOf(Outcome::NotRun, kAll),
+    EXPECT_EQ(diag::confirmResultOf(Outcome::NotRun, kAll, kFull),
               boot::CheckResult::NotRun);
-    EXPECT_EQ(diag::confirmResultOf(Outcome::Failed, kAll),
+    EXPECT_EQ(diag::confirmResultOf(Outcome::Failed, kAll, kFull),
               boot::CheckResult::NotRun);
 }
 
-// uses-cert: stamp GOLD 03AF-5363-BB13-7522
+// uses-cert: stamp GOLD 2EB0-340C-5BCA-0020
 TEST(SelfTestWithPeripherals, ARefusedRegistrationIsToldAsFailed)
 {
     for (const auto outcome :
          {Outcome::Passed, Outcome::NotRun, Outcome::Failed}) {
         EXPECT_EQ(diag::confirmResultOf(outcome,
-                                        diag::Registrations::Refused),
+                                        diag::Registrations::Refused,
+                                        diag::Coverage::Complete),
                   boot::CheckResult::Failed);
     }
 }
@@ -218,10 +222,11 @@ TEST(SelfTestWithPeripherals, AStalePassIsNotConfirmed)
 
 /// NotRun has no deadline: the policy keeps waiting, it does not reject. The
 /// limit is the next reset, which goes back to the previous image.
-// uses-cert: stamp GOLD 68F1-C776-B7B4-CB23
+// uses-cert: stamp GOLD 2CC7-6125-4565-CADB
 TEST(SelfTestWithPeripherals, NotRunStillWaitsAfterThreeWindows)
 {
-    const diag_test::FilledRegistry filled{0};
+    diag_test::FilledRegistry filled;
+    filled.checks.front().outcome = Outcome::NotRun;
     FakeSelfTest inner;
     const diag::SelfTestWithPeripherals source{inner, filled.registry};
     const boot::BootConfirmPolicy policy{boot::kConfirmAnalogWindow};
@@ -296,4 +301,57 @@ TEST(SelfTestWithPeripherals, AFailedPeripheralKeepsTheCycleWaitingForGood)
     rig.stepAt(kWindowMs + boot::kConfirmPoll);
     EXPECT_EQ(rig.board.log.countOf("control.confirm"), 0U);
     EXPECT_EQ(rig.board.log.countOf("control.reject"), 0U);
+}
+
+// uses-cert: stamp GOLD 3B65-C857-4A0C-8D5F
+TEST(SelfTestWithPeripherals, AMissingCheckIsToldAsFailed)
+{
+    for (const auto outcome :
+         {Outcome::Passed, Outcome::NotRun, Outcome::Failed}) {
+        EXPECT_EQ(diag::confirmResultOf(outcome,
+                                        diag::Registrations::AllAccepted,
+                                        diag::Coverage::Missing),
+                  boot::CheckResult::Failed);
+    }
+}
+
+/// Every expected Required check left unregistered rejects the image.
+// uses-cert: stamp GOLD DA3B-A6E9-78DE-B8F6
+TEST(SelfTestWithPeripherals, AnyUnregisteredRequiredCheckRejects)
+{
+    for (std::size_t at = 0; at < diag::kPeripheralCheckCount; ++at) {
+        if (at == diag_test::kU7At) {
+            continue;
+        }
+        const diag_test::FilledRegistry filled{at};
+        EXPECT_EQ(decisionFor(filled.registry), boot::ConfirmDecision::Reject)
+            << diag::kPeripheralCheckNames[at];
+    }
+}
+
+// uses-cert: stamp GOLD DCAD-3629-181C-311D
+TEST(SelfTestWithPeripherals, AnUnregisteredU7DoesNotReject)
+{
+    const diag_test::FilledRegistry filled{diag_test::kU7At};
+    EXPECT_EQ(decisionFor(filled.registry), boot::ConfirmDecision::Confirm);
+}
+
+/// Without a battery its two checks are not expected, registered or not.
+// uses-cert: stamp GOLD 9169-8221-0EE3-D073
+TEST(SelfTestWithPeripherals, AnUnexpectedCheckIsNotMissing)
+{
+    const diag_test::FilledRegistry filled{
+        static_cast<std::size_t>(diag::PeripheralCheck::Gauge),
+        power::BatteryFitted::No};
+    EXPECT_EQ(filled.registry.coverage(), diag::Coverage::Complete);
+}
+
+/// End to end: the real cycle rejects an image that left a check out.
+// uses-cert: stamp GOLD AAB0-1588-4FA7-D8B1
+TEST(SelfTestWithPeripherals, TheCycleRejectsAnUnregisteredCheck)
+{
+    CycleRig rig{0};
+    rig.stepAt(kWindowMs);
+    EXPECT_EQ(rig.board.log.countOf("control.reject"), 1U);
+    EXPECT_EQ(rig.board.log.countOf("control.confirm"), 0U);
 }

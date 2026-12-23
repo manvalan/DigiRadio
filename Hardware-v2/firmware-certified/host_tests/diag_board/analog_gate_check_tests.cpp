@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1EE1-B150-EDCF-85E7
+// uses-cert: stamp-file GOLD F1BE-2EF2-CD76-77A2
 /// @file
 /// Host tests of the check of the analog gate, judged by the real policy.
 
@@ -71,7 +71,7 @@ TEST(AnalogGateCheck, NamesTheLaterErrorsOfBootSafe)
 }
 
 /// A failed bootSafe() holds the confirm back.
-// uses-cert: stamp GOLD 1C44-AE5F-DC8F-A84A
+// uses-cert: stamp GOLD 31A8-6595-DD93-BE1E
 TEST(AnalogGateCheck, AFailedBootSafeIsNotConfirmed)
 {
     diag_test::FilledRegistry filled{kAnalogGateAt};
@@ -80,6 +80,7 @@ TEST(AnalogGateCheck, AFailedBootSafeIsNotConfirmed)
     ASSERT_TRUE(filled.registry.add(diag::PeripheralCheck::AnalogGate, check));
     EXPECT_EQ(filled.registry.summary(), Outcome::Failed);
     EXPECT_EQ(diag::confirmResultOf(filled.registry.summary(),
-                                    filled.registry.registrations()),
+                                    filled.registry.registrations(),
+                                    filled.registry.coverage()),
               boot::CheckResult::NotRun);
 }
