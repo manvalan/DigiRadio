@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3E9E-59E8-8844-F566
+// uses-cert: stamp-file GOLD F7E3-C716-FB45-AB9A
 /// @file
 /// Rules that decide whether a register read proves anything.
 #pragma once
@@ -23,7 +23,12 @@ using RegisterRead = std::expected<std::uint16_t, DspError>;
 [[nodiscard]] std::expected<void, DspError> verifyPllLocked(
     const RegisterRead& raw);
 
-/// Passes only when the core status was really read and says "running".
+/// True when the state bits of a CORE_STATUS word are those of a running
+/// core: see kCoreStateMask.
+[[nodiscard]] bool isRunningState(std::uint16_t word);
+
+/// Passes only when the core status was really read and its state is
+/// running, sleeping or stalled; bits above the state are not looked at.
 [[nodiscard]] std::expected<void, DspError> verifyCoreRunning(
     const RegisterRead& raw);
 
