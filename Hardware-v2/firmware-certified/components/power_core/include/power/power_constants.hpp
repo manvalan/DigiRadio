@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 017A-9270-A078-61A7
+// uses-cert: stamp-file GOLD EDFA-1AE0-B1CC-AFAA
 /// @file
 /// Times of the power chapter. This file holds values only, so that every
 /// number has one name.
@@ -19,5 +19,9 @@ constexpr core::Delay<core::ms> kPowerPoll{1000};
 /// Time between the end of the boot and the first automatic
 /// power-on of the analog domain.
 constexpr core::Delay<core::ms> kAnalogAutoDelay{10000};
+
+/// Time the charge stays off after a fault has cleared
+/// (gestione-alimentazione.md, section 3, level 3).
+constexpr core::Delay<core::ms> kFaultCooling{60000};
 
 }  // namespace power

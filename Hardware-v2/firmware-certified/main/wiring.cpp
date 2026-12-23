@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3E92-20C6-2638-FC31
+// uses-cert: stamp-file GOLD 5BAE-7C15-6D2C-2522
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -104,14 +104,15 @@ boot::ConfirmConditions conditionsOf(Confirmation& confirmation)
 
 /// Members the components add to the health card. The list cannot be
 /// refused: each section has its own name, not one of the card's.
-// uses-cert: stamp GOLD 07D2-6B6E-AF12-0313
+// uses-cert: stamp GOLD B59A-5E7D-F32F-E8CC
 boot::HealthSections healthSections(const Foundations& base,
-                                    const HealthMembers& members)
+                                    const HealthMembers& members,
+                                    const boot::IHealthSection& power)
 {
     const auto list = std::to_array<const boot::IHealthSection*>(
         {&base.bluetooth.section, &base.confirmation.section,
          &members.recovery, &members.record, &members.radioSection,
-         &members.apSection, &members.services,
+         &members.apSection, &members.services, &power,
          &base.maintenance.start.safeCopy.section});
     static_assert(std::tuple_size_v<decltype(list)> <=
                   boot::kMaxHealthSections);
@@ -214,11 +215,11 @@ Bluetooth::Bluetooth(boot_shell::IEspNvsApi& nvs,
 
 /// The web side reads the health through the bridge, bound later by the
 /// supervision that builds the health source.
-// uses-cert: stamp GOLD 0007-6BC0-927D-F3FD
+// uses-cert: stamp GOLD E27F-9376-9EC2-71CA
 Web::Web(Foundations& base, RadioSeams& radio)
     : members(base),
       healthEndpoint(bridge, boot::BuildInfo{kFirmwareName}, members.identity,
-                     healthSections(base, members)),
+                     healthSections(base, members, power)),
       recoveryEndpoint(base.persistence.table, base.persistence.control),
       upload(base.persistence.table, base.roaming.update,
              base.persistence.control),
@@ -250,7 +251,7 @@ Diagnostics::Diagnostics(const DiagnosticsParts& parts)
 
 /// The health source is bound to the bridge of the web side, so that the
 /// health route answers from the same source the confirm policy reads.
-// uses-cert: stamp GOLD 6CAC-CA11-4949-8870
+// uses-cert: stamp GOLD C399-F935-85B6-3249
 Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation)
     : image(parts.storage.ota),
       health(liveSources(parts),
@@ -271,8 +272,9 @@ Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation)
 
 /// The stores read and write through the NVS seam; the side is built over
 /// the platform drivers and touches nothing until the start.
-// uses-cert: stamp GOLD 0286-9EE6-8570-604B
-PowerStores::PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs)
+// uses-cert: stamp GOLD 7C69-D32A-EF88-1AA2
+PowerStores::PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs,
+                         power::PowerStatusCell& cell)
     : fitment(nvs),
       preference(nvs),
       dispatcher(),
@@ -282,14 +284,15 @@ PowerStores::PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs)
                                    .fitment = fitment,
                                    .gate = platform.gate,
                                    .preference = preference},
-           dispatcher)
+           dispatcher),
+      status(cell)
 {
 }
 
 /// The task beats in the link monitor and ticks the power side.
-// uses-cert: stamp GOLD 20EC-E5FD-E504-66B8
+// uses-cert: stamp GOLD C3C7-B98F-8C3D-BDFA
 Services::Services(const ServicesParts& parts, const ServicesViews& views)
-    : power(parts.platform, parts.storage.nvs),
+    : power(parts.platform, parts.storage.nvs, views.power),
       upkeep(parts, views),
       audio(parts, views.analog, upkeep.work),
       loop(power.side, audio.loop),
@@ -351,7 +354,7 @@ BleSide::BleSide(const BleSideParts& parts)
 namespace {
 
 /// What the services read of the groups built before them.
-// uses-cert: stamp GOLD 6473-8091-7EB2-D8DD
+// uses-cert: stamp GOLD 0B82-9D72-325D-2C57
 ServicesViews servicesViews(Foundations& base, Web& web, Seams& seams)
 {
     return ServicesViews{base.maintenance.start.stackStatus,
@@ -364,7 +367,8 @@ ServicesViews servicesViews(Foundations& base, Web& web, Seams& seams)
                                        seams.radio.scan,
                                        base.maintenance.start.safeCopy.cell},
                          base.confirmation.gate.site.job,
-                         base.bluetooth.speaker.ports()};
+                         base.bluetooth.speaker.ports(),
+                         web.power.cell()};
 }
 
 }  // namespace
