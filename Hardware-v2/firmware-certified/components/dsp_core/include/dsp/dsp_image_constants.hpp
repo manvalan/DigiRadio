@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E488-6818-D94D-ACB9
+// uses-cert: stamp-file GOLD 5B1F-C4E8-0C27-4463
 /// @file
 /// Binary image of the DSP program, made by tools/dsp_image/make_dsp_image.py
 /// from the SigmaStudio+ export. Values only: no function lives here.
@@ -75,6 +75,6 @@ constexpr std::array<ImageZone, 4> kImageZones = {{
 
 /// SHA-256 of components/dsp_core/data/dsp_program_v5.bin.
 constexpr std::string_view kImageV5Sha256 =
-    "6de65431fdd69c0a37866ab777f6202eebbad935ed48047e2af70e51cab53ce2";
+    "e87fd3a4bbca619f75f010657bc0f3efd97cf6d3c5d8dc7e0c7e7b09a9938926";
 
 }  // namespace dsp

@@ -964,6 +964,19 @@ target_compile_definitions(dsp_core_tests PRIVATE
 
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 set(DSP_IMAGE_TOOLS ${CMAKE_CURRENT_SOURCE_DIR}/../tools/dsp_image)
+# The self boot image of U14 still holds program v5: its test compares it with
+# the image made from the export of v5, not with the downloaded program.
+set(DSP_SELFBOOT_PROGRAM ${CMAKE_CURRENT_BINARY_DIR}/selfboot_program_v5.bin)
+add_custom_command(OUTPUT ${DSP_SELFBOOT_PROGRAM}
+  COMMAND ${Python3_EXECUTABLE} -I ${DSP_IMAGE_TOOLS}/make_dsp_image.py
+          --export ${CMAKE_CURRENT_SOURCE_DIR}/../../dsp/export
+          --stem DigiRadio_ADAU1452_v5_ADAU145xSchematic_0
+          --output ${DSP_SELFBOOT_PROGRAM}
+  VERBATIM)
+add_custom_target(dsp_selfboot_program DEPENDS ${DSP_SELFBOOT_PROGRAM})
+add_dependencies(dsp_core_tests dsp_selfboot_program)
+target_compile_definitions(dsp_core_tests PRIVATE
+  SELFBOOT_PROGRAM_PATH="${DSP_SELFBOOT_PROGRAM}")
 add_test(NAME dsp_image_converter_tests
   COMMAND ${Python3_EXECUTABLE} -I ${DSP_IMAGE_TOOLS}/test_make_dsp_image.py)
 add_test(NAME dsp_image_generate
