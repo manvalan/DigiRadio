@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 10EA-6C0F-3B36-125F
+// uses-cert: stamp-file GOLD 1814-5768-2972-E04A
 /// @file
 /// Construction of the test rigs: each one wires its members in order.
 
@@ -32,14 +32,14 @@ RecordRig::RecordRig()
 /// Nothing set: the link is down and the clock reads zero.
 RuntimeRig::RuntimeRig() = default;
 
-// uses-cert: stamp GOLD 5FE8-0E31-9E52-2E3D
+// uses-cert: stamp GOLD EF92-3A31-978C-F0A1
 NetworkRig::NetworkRig(fakes::CallLog& log)
-    : stack(log), credentials(log), wifi(log), listener(log)
+    : stack(log), credentials(log), wifi(log), listener(log), waysIn(log)
 {
 }
 
 /// The application over the fakes, the guard and the real server control.
-// uses-cert: stamp GOLD E892-BF84-0627-D98C
+// uses-cert: stamp GOLD 6485-2098-85FC-0162
 AppRig::AppRig(AppWiring wiring)
     : button(wiring.records.log, boot::ButtonLevel::Released),
       recoveryDelay(wiring.records.log),
@@ -53,7 +53,7 @@ AppRig::AppRig(AppWiring wiring)
                                 network.presence, network.stackStatus},
           health,
           wiring.selfTest,
-          conditions.conditions()})
+          conditions.conditions(), network.waysIn})
 {
     conditions.analog.powerOn();
     static_cast<void>(conditions.consent.grant());

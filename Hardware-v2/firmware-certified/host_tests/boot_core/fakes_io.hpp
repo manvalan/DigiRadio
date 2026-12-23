@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E9CE-A0F4-9E50-8590
+// uses-cert: stamp-file GOLD 4D3D-E9FC-3A1A-1CE4
 /// @file
 /// In-memory fakes of the sinks, readers, controls and sources of the boot
 /// path, shared by the host tests.
@@ -12,6 +12,7 @@
 #include <string>
 #include <vector>
 
+#include "boot/no_access_path_policy.hpp"
 #include "boot/analog_view.hpp"
 #include "boot/byte_size.hpp"
 #include "boot/confirm_cycle.hpp"
@@ -330,7 +331,7 @@ private:
 };
 
 /// Wi-Fi station that records each connect request.
-// uses-cert: stamp GOLD 34D5-E98B-33A8-BB21
+// uses-cert: stamp GOLD 9BD0-AB5A-0AC6-905D
 class FakeWifi : public boot::IWifi {
 public:
     /// Binds the station to the shared call log.
@@ -347,13 +348,49 @@ public:
         return {};
     }
 
-    /// Never connected: the fake does not model the link.
-    // uses-cert: stamp GOLD 40C4-B2D7-9DCE-0A35
-    [[nodiscard]] bool isConnected() const override { return false; }
+    /// Gives the station an address.
+    // uses-cert: stamp GOLD D864-EDEB-CA67-AC85
+    void joinNetwork() noexcept { link_ = boot::NetworkReach::Online; }
+
+    /// Takes the address away.
+    // uses-cert: stamp GOLD 49A1-1B1D-FE17-6135
+    void loseNetwork() noexcept { link_ = boot::NetworkReach::Offline; }
+
+    /// Connected only after joinNetwork().
+    // uses-cert: stamp GOLD 7F36-38B2-2D1C-B8C4
+    [[nodiscard]] bool isConnected() const override
+    {
+        return link_ == boot::NetworkReach::Online;
+    }
 
     /// No address: the fake does not model the link.
     // uses-cert: stamp GOLD 316E-17A6-3BFC-1EC1
     [[nodiscard]] std::string ipAddress() const override { return {}; }
+
+private:
+    CallLog& log_;
+    boot::NetworkReach link_ = boot::NetworkReach::Offline;
+};
+
+/// Stored ways into the board: what the test says, and how often it was
+/// asked.
+// uses-cert: stamp GOLD CFAE-3431-6B24-9662
+class FakeWaysIn : public boot::IStoredWaysIn {
+public:
+    /// What look() answers.
+    boot::WaysIn held = boot::WaysIn::Some;
+
+    /// Records the question.
+    // uses-cert: stamp GOLD 6558-943E-CD22-CC4D
+    explicit FakeWaysIn(CallLog& log) noexcept : log_(log) {}
+
+    /// The held answer.
+    // uses-cert: stamp GOLD 62D4-5108-9F1D-A6CE
+    [[nodiscard]] boot::WaysIn look() const override
+    {
+        log_.record("waysIn.look");
+        return held;
+    }
 
 private:
     CallLog& log_;
