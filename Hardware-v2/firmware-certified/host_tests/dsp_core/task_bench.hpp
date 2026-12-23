@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EC98-975D-20CA-2402
+// uses-cert: stamp-file GOLD 0544-D27D-6E2F-562E
 /// @file
 /// The DSP task on fake hardware, shared by the host tests of its tick and
 /// of the adapters that command it.
@@ -9,6 +9,8 @@
 #include <expected>
 
 #include "dsp/dsp_task_tick.hpp"
+#include "dsp/meter_demand.hpp"
+#include "dsp/meter_sweeper.hpp"
 #include "dsp/safeload.hpp"
 #include "dsp/sound_controls.hpp"
 #include "dsp/path_controls.hpp"
@@ -26,9 +28,18 @@ public:
     void step(dsp::BootInstant /*now*/) override {}
 };
 
+/// The service with the meters: their demand and their sweeper.
+// uses-cert: stamp GOLD 3495-4649-FD55-75B5
+struct MeterBench : dsp::test::Bench {
+    /// Whether anyone asks for the meters.
+    dsp::MeterDemand demand;
+    /// The sweeper of the meters.
+    dsp::MeterSweeper sweeper{{parts.bus, board.delay, board.clock, demand}};
+};
+
 /// The service with its controls, mailbox, snapshot and tick.
-// uses-cert: stamp GOLD A7FE-9BC5-BD63-3F48
-struct TaskBench : dsp::test::Bench {
+// uses-cert: stamp GOLD A63D-0E72-F21A-F24A
+struct TaskBench : MeterBench {
     /// A chip holding the start volume, with the source not muted.
     // uses-cert: stamp GOLD AA09-17BF-6087-F67A
     TaskBench()
@@ -74,7 +85,8 @@ struct TaskBench : dsp::test::Bench {
     NoJob job;
     /// The tick under test.
     dsp::DspTaskTick task{{service, controls, mailbox, snapshot, board.clock,
-                           {effects, paths, sound.features}, {origin, job}}};
+                           {effects, paths, sound.features}, {origin, job}},
+                          sweeper};
 };
 
 }  // namespace dsp::test

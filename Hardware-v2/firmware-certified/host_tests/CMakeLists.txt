@@ -803,6 +803,10 @@ add_library(dsp_core
   ../components/dsp_core/src/silent_section.cpp
   ../components/dsp_core/src/enhancements_read.cpp
   ../components/dsp_core/src/enhance_level.cpp
+  ../components/dsp_core/src/level_meter.cpp
+  ../components/dsp_core/src/meter_id.cpp
+  ../components/dsp_core/src/meter_level.cpp
+  ../components/dsp_core/src/meter_sweeper.cpp
   ../components/dsp_core/src/bass_enhancer.cpp
   ../components/dsp_core/src/bass_boost.cpp
   ../components/dsp_core/src/adau_registers.cpp
@@ -886,11 +890,16 @@ add_executable(dsp_core_tests
   dsp_core/dsp_constants_tests.cpp
   dsp_core/dsp_service_tests.cpp
   dsp_core/dsp_maintenance_tests.cpp
+  dsp_core/dsp_task_tick_meter_tests.cpp
   dsp_core/dsp_task_tick_sound_tests.cpp
   dsp_core/dsp_task_tick_tests.cpp
   dsp_core/u14_read_tests.cpp
   dsp_core/u14_service_tests.cpp
   dsp_core/cell_spi_link_tests.cpp
+  dsp_core/level_meter_tests.cpp
+  dsp_core/meter_id_tests.cpp
+  dsp_core/meter_level_tests.cpp
+  dsp_core/meter_sweeper_tests.cpp
   dsp_core/eeprom_25aa1024_tests.cpp
   dsp_core/eq_design_tests.cpp
   dsp_core/eq_writer_tests.cpp
@@ -2688,6 +2697,7 @@ add_library(dsp_ports
   ../components/dsp_ports/src/dsp_sound.cpp
   ../components/dsp_ports/src/dsp_words_reading.cpp
   ../components/dsp_ports/src/factory_sound.cpp
+  ../components/dsp_ports/src/level_meters_adapter.cpp
   ../components/dsp_ports/src/mute_adapter.cpp
   ../components/dsp_ports/src/ota_update_activity.cpp
   ../components/dsp_ports/src/profile_mapping.cpp
@@ -2709,6 +2719,7 @@ add_executable(dsp_ports_tests
   dsp_ports/dsp_diag_check_tests.cpp
   dsp_ports/dsp_sound_tests.cpp
   dsp_ports/end_to_end_tests.cpp
+  dsp_ports/level_meters_adapter_tests.cpp
   dsp_ports/factory_sound_tests.cpp
   dsp_ports/profile_mapping_tests.cpp
   dsp_ports/mute_adapter_tests.cpp
@@ -4075,6 +4086,7 @@ endforeach()
 # The volume flow of the app over the composition of main/.
 add_executable(app_contract_tests
   main_glue/app_contract_tests.cpp
+  main_glue/app_meter_contract_tests.cpp
   ../main/services_wiring.cpp
   ../main/listener_wiring.cpp
   ../components/services_shell/src/locked_station_store.cpp
