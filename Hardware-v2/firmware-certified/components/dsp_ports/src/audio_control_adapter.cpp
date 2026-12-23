@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E7B6-EA7B-4717-EC6F
+// uses-cert: stamp-file GOLD DC08-1425-B67D-C88A
 /// @file
 /// Audio control of the HTTP layer over the DSP task.
 
@@ -12,6 +12,23 @@
 #include "dsp_ports/profile_mapping.hpp"
 
 namespace dsp_ports {
+
+namespace {
+
+/// Whether a profile leaves the levels as they are: it repeats them, or has
+/// both at zero, as igiRadio sends every profile; it sets the levels through
+/// their own routes.
+// uses-cert: stamp GOLD D320-0C53-DFF8-FE18
+bool keepsLevels(const api::EnhancementsView& asked,
+                 const api::EnhancementsView& shown)
+{
+    const bool none = asked.stereoLevel == 0 && asked.bassLevel == 0;
+    const bool same = asked.stereoLevel == shown.stereoLevel
+        && asked.bassLevel == shown.bassLevel;
+    return none || same;
+}
+
+}  // namespace
 
 static_assert(kSoundCommandTimeout + kCommandTimeout + kCommandTimeout
                   < std::chrono::milliseconds{api::kPortReplyTimeoutMs},
@@ -83,9 +100,9 @@ std::expected<SoundView, api::PortFailure> AudioControlAdapter::soundNow()
     });
 }
 
-/// Levels other than those shown are Rejected; the bands are the sound
-/// section's to accept.
-// uses-cert: stamp GOLD F684-D4B7-F0CF-14AE
+/// Levels other than those shown or zero are Rejected and the chip's stay;
+/// the bands are the sound section's to accept.
+// uses-cert: stamp GOLD 3863-3020-00CE-D20C
 std::expected<void, api::PortFailure> AudioControlAdapter::applySound(
     const api::AudioProfileView& profile)
 {
@@ -93,8 +110,7 @@ std::expected<void, api::PortFailure> AudioControlAdapter::applySound(
     if (!shown) {
         return std::unexpected(shown.error());
     }
-    if (shown->enhancements.stereoLevel != profile.enhancements.stereoLevel
-        || shown->enhancements.bassLevel != profile.enhancements.bassLevel) {
+    if (!keepsLevels(profile.enhancements, shown->enhancements)) {
         return std::unexpected(api::PortFailure::Rejected);
     }
     return sound_.current().and_then(

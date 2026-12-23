@@ -1,0 +1,131 @@
+// uses-cert: stamp-file GOLD 477F-5116-CBDA-9163
+/// @file
+/// Composition of the radio: its seams, tuner and long routes, and start.
+#include "radio_wiring.hpp"
+
+namespace firmware {
+
+/// The records read and write the production NVS and the EEPROM U1.
+// uses-cert: stamp GOLD 6FB2-45AE-5BDD-2883
+RadioStores::RadioStores(boot_shell::IEspNvsApi& nvs,
+                         storage::Eeprom24& eeprom)
+    : crystal(nvs), legacy(eeprom), following(nvs), antennas(nvs)
+{
+}
+
+/// The IDF seams need nothing; the records need the NVS and the EEPROM.
+// uses-cert: stamp GOLD 9FEF-E2B7-0E43-E656
+RadioSeamParts::RadioSeamParts(boot_shell::IEspNvsApi& nvs,
+                               storage::Eeprom24& eeprom)
+    : stores(nvs, eeprom)
+{
+}
+
+/// The radio reads the analog gate through the same view as the confirm.
+// uses-cert: stamp GOLD D9CC-F50B-CD2C-CCA4
+RadioSide::RadioSide(const ServicesParts& parts,
+                     const boot::IAnalogView& analog)
+    : seams(parts.storage.nvs, parts.platform.memory.eeprom),
+      analog(analog),
+      diagnosis(parts.link.clock)
+{
+}
+
+/// Every tuner route goes through the command gate of the HTTP channel.
+// uses-cert: stamp GOLD 8D8D-ADF9-76DC-DA17
+TunerRoutes::TunerRoutes(api::ITunerControl& tuner,
+                         const api::ICommandGate& gate) noexcept
+    : status(tuner, gate),
+      services(tuner, gate),
+      tune(tuner, gate),
+      play(tuner, gate)
+{
+}
+
+/// Both long routes go through the command gate of the HTTP channel.
+// uses-cert: stamp GOLD 45DB-69B5-ADD6-8A63
+RadioLongRoutes::RadioLongRoutes(const PlayPorts& ports,
+                                 const api::ICommandGate& gate) noexcept
+    : seek(ports.tuner, gate), stationScan(ports.scan, gate)
+{
+}
+
+/// The routes reach the radio and the DSP only through their ports.
+// uses-cert: stamp GOLD 4E38-A74C-7F3F-485E
+PlayRoutes::PlayRoutes(const PlayPorts& ports,
+                       const api::ICommandGate& gate) noexcept
+    : tuner(ports.tuner, gate),
+      radio(ports, gate),
+      profile(ports.audio, gate),
+      stations(ports.stations, gate)
+{
+}
+
+namespace {
+
+/// The lines, the SPI, the flash and the records of the radio. RSTB, SMODE
+/// and INTB are the objects of the analog bank, the ones the gate floats.
+// uses-cert: stamp GOLD AE47-B5B2-B2DC-E802
+radio_shell::RadioBoardSeams radioBoardOf(Services& services,
+                                          PlatformSide& side)
+{
+    RadioSide& radio = services.radio;
+    auto& pins = side.analog;
+    RadioSeamParts& seams = radio.seams;
+    RadioStores& stores = seams.stores;
+    return radio_shell::RadioBoardSeams{
+        .analog = radio.analog,
+        .rstb = pins.at<platform::kPinSi4684Rstb.value()>(),
+        .smode = pins.at<platform::kPinSi4684Smode.value()>(),
+        .intb = pins.at<platform::kPinSi4684Intb.value()>(),
+        .spi = services.audio.spi.tuner,
+        .flash = seams.flash,
+        .records = {{stores.crystal, stores.legacy},
+                    stores.following,
+                    stores.antennas}};
+}
+
+/// Time, tasks and heartbeat of the radio: the ones of the board.
+// uses-cert: stamp GOLD B836-A3AD-2565-746B
+radio_shell::RadioSystemSeams radioSystemOf(Board& board)
+{
+    RadioSide& radio = board.services.radio;
+    Link& link = board.base.link;
+    return radio_shell::RadioSystemSeams{
+        .timer = board.seams.time.clock,
+        .uptime = link.clock,
+        .ticks = radio.seams.ticks,
+        .signals = radio.seams.signals,
+        .monitor = link.monitor,
+        .tasking = {link.tasks, board.supervision.run},
+        .use = radio.use};
+}
+
+}  // namespace
+
+// uses-cert: stamp GOLD 653B-DB81-250D-0509
+void startRadio(Board& board)
+{
+    RadioSide& radio = board.services.radio;
+    radio.stack.emplace(radioBoardOf(board.services, board.base.platform),
+                        radioSystemOf(board));
+    static_cast<void>(radio.stack->start());
+    radio.tuner.attach(radio.stack->tuner());
+    radio.scan.attach(radio.stack->sweeps());
+    board.web.members.radio.bind(radio.stack->health());
+    radio.diagnosis.health.bind(radio.stack->health());
+}
+
+// uses-cert: stamp GOLD C1F0-3E00-B50F-A499
+void registerRadioChecks(Board& board)
+{
+    composition::PeripheralDiagnostics& registry =
+        board.diagnostics.peripherals;
+    const diag::RadioChecks& checks = board.services.radio.diagnosis;
+    static_cast<void>(
+        registry.add(diag::PeripheralCheck::Radio, checks.radio));
+    static_cast<void>(
+        registry.add(diag::PeripheralCheck::Si4684Store, checks.store));
+}
+
+}  // namespace firmware

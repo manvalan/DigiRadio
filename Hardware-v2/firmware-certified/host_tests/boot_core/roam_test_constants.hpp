@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 321A-A439-2C12-C73A
+// uses-cert: stamp-file GOLD A9A0-1F2B-AA0F-4E6A
 /// @file
 /// Constants used only by the host tests of the roaming policy.
 #pragma once
@@ -68,5 +68,20 @@ constexpr boot::Bssid kSampleBssid{0xA0, 0x0B, 0xC0, 0xD0, 0x1E, 0xFF};
 
 /// Milliseconds a 32-bit uptime can count before it wraps (2^32).
 constexpr std::int64_t kThirtyTwoBitRange = 4294967296;
+
+/// Time given to a scan of the roaming.
+constexpr core::Delay<core::ms> kScanLimit{200};
+
+/// Waits after which the radio of the fake has finished.
+constexpr int kScanPauses = 3;
+
+/// Waits that fill the time given to a scan.
+constexpr int kPausesOfTheLimit = 4;
+
+/// Waits that fill the time given to the end of a stopped scan.
+constexpr int kPausesOfTheDrain = 20;
+
+/// Waits after the stop before the fake announces the end.
+constexpr int kClosingPauses = 2;
 
 }  // namespace roam_test

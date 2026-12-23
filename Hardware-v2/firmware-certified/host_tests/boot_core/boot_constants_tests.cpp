@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5ADE-430F-E5B8-1615
+// uses-cert: stamp-file GOLD 724C-1FD1-9ECA-9C22
 /// @file
 /// Host tests of the relations between the boot constants.
 
@@ -22,6 +22,9 @@ static_assert(boot::kScanLimitBytes > boot::kScanChunkBytes,
               "the scan limit must span several blocks");
 static_assert(boot::kConfirmPoll < boot::kSafeSlotGrace,
               "the confirm task must look more than once per window");
+/// The silence allowed by the approved plan of the services.
+static_assert(boot::kHeartbeatTimeout == boot_test::kPlannedSilence);
+
 static_assert(boot::kHeartbeatTimeout > boot::kConfirmPoll,
               "a heartbeat must be allowed to miss one confirm poll");
 

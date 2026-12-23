@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A29E-6B2A-BD5B-5921
+// uses-cert: stamp-file GOLD BA91-2158-F32E-B247
 /// @file
 /// The groups a RadioStack is made of.
 
@@ -8,14 +8,29 @@
 #include "radio_shell/radio_task_constants.hpp"
 
 namespace radio_shell {
+namespace {
 
-// uses-cert: stamp GOLD 6EA0-63E5-91D6-2A9B
+/// What both tuner ports are over. The members of the front before its
+/// ports must be built.
+// uses-cert: stamp GOLD F4FA-C9ED-E00D-049A
+radio_api::TunerAdapterPorts adapterPortsOf(RadioFront& front,
+                                            radio::RadioService& service,
+                                            RadioPace& pace)
+{
+    return {front.mailbox,           service,
+            front.lists,             pace.clock,
+            front.programme.dab.box, front.programme.fm.box,
+            front.scan.call};
+}
+
+}  // namespace
+
+// uses-cert: stamp GOLD D35D-C84F-C613-CAFE
 RadioLines::RadioLines(const RadioBoardSeams& board)
     : window(board.analog),
       modeReset(board.rstb, board.smode),
       rstb(modeReset, window),
-      reopening(board.spi, board.analog),
-      spi(reopening, window)
+      spi(board.spi, window)
 {
 }
 
@@ -90,7 +105,7 @@ RadioScanFront::RadioScanFront(RadioMailbox& mailbox, RadioPace& pace,
 {
 }
 
-// uses-cert: stamp GOLD 32C4-5B28-77C0-05C4
+// uses-cert: stamp GOLD E80D-47BB-17B3-D2CA
 RadioFront::RadioFront(radio::RadioService& service, RadioPace& pace,
                        const FrontSeams& seams)
     : mailbox(seams.system.signals, pace.clock),
@@ -98,15 +113,18 @@ RadioFront::RadioFront(radio::RadioService& service, RadioPace& pace,
       programme(seams.slides, pace.clock, following.controller),
       scan(mailbox, pace, seams.board.analog),
       ports{radio_api::TunerControlAdapter{
-                {mailbox, service, lists, pace.clock, programme.dab.box,
-                 programme.fm.box, scan.call},
+                adapterPortsOf(*this, service, pace),
                 seams.board.records.antennas},
             radio_api::CalibrationControlAdapter{
                 mailbox, pace.clock, seams.board.analog,
                 seams.board.records.antennas},
             radio_api::AfFollowAdapter{following.box, seams.board.analog},
             {radio_api::SignalMeterAdapter{service, seams.board.analog},
-             radio_api::SlideStoreAdapter{programme.slides.shelf}}},
+             radio_api::SlideStoreAdapter{programme.slides.shelf}},
+            radio_api::TunerControlAdapter{
+                adapterPortsOf(*this, service, pace),
+                seams.board.records.antennas,
+                radio_api::kBackgroundReplyBudgets}},
       task({service, mailbox, lists, pace.clock, programme.activities,
             programme.fm.box})
 {

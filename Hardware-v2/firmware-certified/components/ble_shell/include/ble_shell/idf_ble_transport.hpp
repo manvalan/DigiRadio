@@ -32,7 +32,7 @@ struct EndpointBinding {
 /// starting the stack and off by stopping it, which also ends any session;
 /// protocomm does not let the interval be chosen (it is 160 ms), so the
 /// interval of the policy is not applied.
-// uses-cert: stamp GOLD DC13-4D87-8CD4-0A5F
+// uses-cert: stamp GOLD 4115-F337-83B8-73E2
 class IdfBleTransport final : public ble_maint::IBleTransport {
 public:
     /// Runs commands through the router and reports sessions to the gate;

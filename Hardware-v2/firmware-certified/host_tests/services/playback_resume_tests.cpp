@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 84D5-6283-8BA8-C743
+// uses-cert: stamp-file GOLD F6BC-C56E-ACCA-759F
 /// @file
 /// Tests of the restore at every switch-on of the analog supply.
 
 #include <gtest/gtest.h>
 
+#include <algorithm>
 #include <cstdint>
 #include <string>
 #include <vector>
@@ -23,12 +24,13 @@ using Log = std::vector<std::string>;
 constexpr auto kRetry = svc_test::kBoot + svc::kResumeRetry;
 
 /// A memory, a board and the restore over them.
-// uses-cert: stamp GOLD B0F5-26C1-A5E9-EE04
+// uses-cert: stamp GOLD C77A-23FD-C029-8AD6
 struct Rig {
     station_test::FakeKeyValueStore store;
     svc::PlaybackMemory memory{store};
     svc_test::FakeResumeBoard board;
-    svc::PlaybackResume resume{{memory, board, board, board, board}};
+    svc::ResumeRamp ramp{board};
+    svc::PlaybackResume resume{{memory, board, board, board, board, ramp}};
 };
 
 /// The listener chose this volume on FM, with a station.
@@ -214,6 +216,61 @@ TEST(PlaybackResume, AChoiceMadeWhileWaitingWins)
     choose(rig, svc_test::kOtherVolumeDb);
     EXPECT_TRUE(rig.resume.step(kRetry));
     EXPECT_EQ(rig.board.script().log, restoreAt(svc_test::kOtherVolumeDb));
+}
+
+/// Steps the restore at every retry instant, well past the last try.
+// uses-cert: stamp GOLD B1D2-3440-C9BC-E3C6
+int tunesAfterManyRounds(Rig& rig)
+{
+    auto now = svc_test::kBoot;
+    for (int round = 0; round < svc_test::kManyRounds; ++round) {
+        static_cast<void>(rig.resume.step(now));
+        now = now + svc::kResumeRetry;
+    }
+    const Log& log = rig.board.script().log;
+    return static_cast<int>(std::ranges::count(log, tuneCall()));
+}
+
+// uses-cert: stamp GOLD DDB0-147D-4748-0D45
+TEST(PlaybackResume, ARefusedStationIsGivenUp)
+{
+    Rig rig;
+    choose(rig, svc_test::kQuietVolumeDb);
+    rig.board.script().tuneFailure = svc::TuneError::Rejected;
+    EXPECT_EQ(tunesAfterManyRounds(rig), svc::kResumeTuneAttempts);
+    EXPECT_EQ(rig.resume.stage(), svc::ResumeStage::Failed);
+}
+
+// uses-cert: stamp GOLD 0B8B-9346-A111-83D6
+TEST(PlaybackResume, ATunerThatNeverAnswersIsGivenUp)
+{
+    Rig rig;
+    choose(rig, svc_test::kQuietVolumeDb);
+    rig.board.script().tuneFailure = svc::TuneError::Timeout;
+    EXPECT_EQ(tunesAfterManyRounds(rig), svc::kResumeTuneAttempts);
+    EXPECT_EQ(rig.resume.stage(), svc::ResumeStage::Failed);
+}
+
+// uses-cert: stamp GOLD AFEA-E97F-F873-EDFB
+TEST(PlaybackResume, ATunerNotReadyYetIsWaitedFor)
+{
+    Rig rig;
+    choose(rig, svc_test::kQuietVolumeDb);
+    rig.board.script().tuneFailure = svc::TuneError::NotReady;
+    EXPECT_EQ(tunesAfterManyRounds(rig), svc_test::kManyRounds);
+    EXPECT_EQ(rig.resume.stage(), svc::ResumeStage::Station);
+}
+
+// uses-cert: stamp GOLD 2B8A-E31E-210A-3249
+TEST(PlaybackResume, ANewSwitchOnTriesAGivenUpStationAgain)
+{
+    Rig rig;
+    choose(rig, svc_test::kQuietVolumeDb);
+    rig.board.script().tuneFailure = svc::TuneError::Rejected;
+    EXPECT_EQ(tunesAfterManyRounds(rig), svc::kResumeTuneAttempts);
+    rig.board.script().epoch = rig.board.script().epoch.next();
+    rig.board.script().log.clear();
+    EXPECT_EQ(tunesAfterManyRounds(rig), svc::kResumeTuneAttempts);
 }
 
 }  // namespace

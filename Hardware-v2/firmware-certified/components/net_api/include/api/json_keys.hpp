@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F6DE-EA50-513E-8EDA
+// uses-cert: stamp-file GOLD 07B2-200D-D959-68C7
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -234,9 +234,38 @@ constexpr std::string_view kTimes = "times";
 constexpr std::string_view kSeconds = "seconds";
 constexpr std::string_view kSave = "save";
 
+/// Members of the release manifest and of the version answer.
+constexpr std::string_view kSchema = "schema";
+constexpr std::string_view kBoard = "board";
+constexpr std::string_view kProject = "project";
+constexpr std::string_view kSha256 = "sha256";
+constexpr std::string_view kElfSha256 = "elf_sha256";
+constexpr std::string_view kSize = "size";
+constexpr std::string_view kUrl = "url";
+constexpr std::string_view kNotes = "notes";
+constexpr std::string_view kApproved = "approved";
+constexpr std::string_view kTrial = "trial";
+constexpr std::string_view kIp = "ip";
+constexpr std::string_view kSafeAp = "safe_ap";
+constexpr std::string_view kTrialAudioS = "trial_audio_s";
+constexpr std::string_view kTrialRequiredS = "trial_required_s";
+constexpr std::string_view kChecksPending = "checks_pending";
+constexpr std::string_view kSiteApproval = "site_approval";
+constexpr std::string_view kFeatures = "features";
+
 }  // namespace api::keys
 
 namespace api::tokens {
+
+/// The application slots, as the version answer names them.
+constexpr std::string_view kOta0 = "ota_0";
+/// What the release site last answered.
+constexpr std::string_view kNotChecked = "not_checked";
+constexpr std::string_view kApproved = "approved";
+constexpr std::string_view kNotListed = "not_listed";
+constexpr std::string_view kUnreachable = "unreachable";
+constexpr std::string_view kInvalid = "invalid";
+constexpr std::string_view kOta1 = "ota_1";
 
 /// Value of "status" in an answer that reports a failure.
 constexpr std::string_view kError = "error";
@@ -250,6 +279,9 @@ constexpr std::string_view kReset = "reset";
 /// Values of "status" of the analog domain routes.
 constexpr std::string_view kOn = "on";
 constexpr std::string_view kOff = "off";
+
+/// A request that a later step serves.
+constexpr std::string_view kAccepted = "accepted";
 
 /// Values of "band".
 constexpr std::string_view kBandFm = "fm";
@@ -270,6 +302,9 @@ constexpr std::string_view kCheckSkip = "skip";
 /// Reasons of a refused request.
 constexpr std::string_view kInvalidJson = "invalid_json";
 constexpr std::string_view kMissingField = "missing_field";
+constexpr std::string_view kInvalidName = "invalid_name";
+/// Reason of a route whose part this image does not compose yet.
+constexpr std::string_view kNotComposed = "not_composed";
 /// Reasons of a tuner failure.
 constexpr std::string_view kNotBooted = "not_booted";
 constexpr std::string_view kWrongBand = "wrong_band";

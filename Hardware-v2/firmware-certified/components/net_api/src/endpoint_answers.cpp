@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 89CA-C8B9-9C5A-6F73
+// uses-cert: stamp-file GOLD F0C1-F0C8-C2CC-C44E
 /// @file
 /// The HTTP answers the application endpoints share.
 
@@ -91,9 +91,12 @@ std::optional<boot::HttpResponse> refusalOf(const boot::HttpRequest &request,
     return std::nullopt;
 }
 
-// uses-cert: stamp GOLD B00E-3983-E13F-51C0
+// uses-cert: stamp GOLD E470-A0C3-9DC6-F83B
 std::string_view requestErrorToken(BodyRule rule, ApiError error)
 {
+    if (error == ApiError::InvalidName) {
+        return tokens::kInvalidName;
+    }
     if (rule == BodyRule::AlwaysMissingField) {
         return tokens::kMissingField;
     }

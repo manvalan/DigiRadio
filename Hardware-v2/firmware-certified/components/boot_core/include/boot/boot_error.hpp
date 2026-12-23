@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 06F7-7DAD-C898-826D
+// uses-cert: stamp-file GOLD 4E4C-EC49-06CE-A3AC
 /// @file
 /// Reasons why a command of the boot path fails.
 #pragma once
@@ -18,6 +18,8 @@ enum class BootError {
     ListenFailed,
     TaskStartFailed,
     ScanFailed,
+    /// The radio is taken by another scan: nothing was looked at.
+    ScanBusy,
     RoamFailed,
     NetworkStackFailed
 };

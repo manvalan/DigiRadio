@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E385-EA8A-0ED8-1E95
+// uses-cert: stamp-file GOLD C0EC-2F91-3024-01FD
 /// @file
 /// Port to the digest of the image that runs.
 #pragma once
@@ -11,7 +11,7 @@
 namespace boot {
 
 /// The running image, as its bytes in flash identify it. A read changes
-/// nothing; it may hash the whole image, so it belongs to the confirm task.
+/// nothing; it may hash the whole image, so no time-critical task makes it.
 // uses-cert: stamp GOLD 76E7-EA53-FC99-AB10
 class IRunningImage {
 public:

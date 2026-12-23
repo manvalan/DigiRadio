@@ -1,0 +1,51 @@
+// uses-cert: stamp-file GOLD FB6E-E444-1E2D-B13B
+/// @file
+/// Construction of the platform groups, without any I/O but the bus open.
+
+#include "platform_side.hpp"
+
+namespace firmware {
+
+/// The open is the only I/O, and it runs in the start step.
+// uses-cert: stamp GOLD AB0A-71E7-42BC-601E
+OpenedI2cBus::OpenedI2cBus(const platform_shell::I2cBusPins& pins)
+    : result(platform_shell::IdfI2cBus::open(pins))
+{
+}
+
+/// The boot asks for the highest safe limit; the charge stays off until
+/// the charge keeper decides. The gauge shares the bus of the charger.
+// uses-cert: stamp GOLD 1145-7EC6-4AFC-999E
+ChargeSide::ChargeSide(platform::AnalogGate& gate, platform::II2cBus& bus)
+    : charger(bus),
+      boot(power::PowerBootParts{
+          gate, charger,
+          *power::ChargeLimit::make(power::kMaxCharge)}),
+      alertPin(platform::kPinPowerAlert),
+      gauge(bus),
+      alert(alertPin)
+{
+}
+
+/// The EEPROM waits with the ESP-IDF clock and gives the processor away.
+// uses-cert: stamp GOLD 488F-F900-AA21-32F9
+MemorySide::MemorySide(platform::II2cBus& bus)
+    : clock(), yield(), eeprom(storage::Eeprom24::Parts{bus, clock, yield})
+{
+}
+
+/// The gate is built over the switch and the pins; the drivers over the
+/// late bus, so nothing here touches a pin or the bus.
+// uses-cert: stamp GOLD 35AC-E97C-BCCA-772C
+PlatformSide::PlatformSide()
+    : enable(platform::kPinEnableAnalog),
+      rails(enable),
+      analog(),
+      gate(rails, analog.pins()),
+      bus(),
+      charge(gate, bus.late),
+      memory(bus.late)
+{
+}
+
+}  // namespace firmware

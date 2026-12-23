@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 414E-E141-8994-D239
+// uses-cert: stamp-file GOLD 0869-162F-9015-CC42
 /// @file
 /// Why a request of the app cannot be served.
 #pragma once
@@ -11,7 +11,9 @@ enum class ApiError {
     MissingField,
     WrongType,
     OutOfRange,
-    TooLarge
+    TooLarge,
+    /// A name that is there but empty.
+    InvalidName
 };
 
 }  // namespace api

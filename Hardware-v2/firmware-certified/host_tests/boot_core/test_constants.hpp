@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5E64-7EF3-C684-9F2C
+// uses-cert: stamp-file GOLD E46F-244B-DE38-B275
 /// @file
 /// Constants used only by the host tests of the boot core.
 #pragma once
@@ -37,6 +37,9 @@ constexpr std::size_t kRepeatedHealthReads = 1000;
 /// Uptime of the sample board in the health and confirmation tests.
 constexpr core::Delay<core::ms> kSampleUptime{700000};
 
+/// Uptime of a board that has run for hours (two hours) without a fault.
+constexpr core::Delay<core::ms> kHoursOfUptime{7200000};
+
 /// Length of the safe image on the sample board.
 constexpr std::size_t kSafeSlotSample = 1;
 
@@ -46,13 +49,15 @@ constexpr std::uint32_t kConcurrentRounds = 20000;
 /// Confirm periods the cycle runs before the window, in the recheck test.
 constexpr std::size_t kRecheckedPeriods = 3;
 
-/// Delay the Architect set before a board with no way in leaves for safe.
-constexpr core::Delay<core::ms> kExpectedNoCredentialsDelay{120000};
-
 /// Seconds of the confirm window, one second short of it, and the instant at
 /// which the analog domain goes off in the restart test.
 constexpr core::Delay<core::s> kOneHour{3600};
 constexpr core::Delay<core::ms> kOneHourMs{3600000};
+/// Half of the confirm window, in seconds and as an instant, and an instant
+/// well past the window.
+constexpr core::Delay<core::s> kHalfHour{1800};
+constexpr core::Delay<core::ms> kHalfHourMs{1800000};
+constexpr core::Delay<core::ms> kTwoHoursMs{7200000};
 constexpr core::Delay<core::ms> kJustUnderOneHourMs{3599000};
 constexpr core::Delay<core::ms> kAnalogDropMs{3000000};
 constexpr core::Delay<core::ms> kAnalogBackMs{3001000};
@@ -75,9 +80,6 @@ constexpr core::Delay<core::ms> kTenMinutesMs{600000};
 /// Hours a board without consent or with a failed check is left running.
 constexpr std::int64_t kManyHours = 5;
 
-/// Failures in a row after which a failed BLE stack counts as down.
-constexpr std::uint32_t kExpectedBleDownAfterFailures = 3;
-
 /// Tasks the Architect wants the heartbeat table to hold.
 constexpr std::size_t kExpectedSupervisedTasks = 10;
 
@@ -90,13 +92,18 @@ constexpr std::size_t kDspPlace = 5;
 constexpr std::size_t kBtPlace = 6;
 constexpr std::size_t kOutputPlace = 7;
 constexpr std::size_t kServicesPlace = 8;
+constexpr std::size_t kFsPlace = 9;
+
+/// Heartbeat silence of the approved plan of the services.
+constexpr core::Delay<core::ms> kPlannedSilence{10000};
 
 /// Places the Architect gave to the supervised tasks, in the order of the
 /// names of boot::TaskId.
 constexpr auto kExpectedTaskPlaces =
     std::to_array<std::size_t>({kConfirmPlace, kWifiPlace, kBlePlace,
                                 kRadioPlace, kDspPlace, kBtPlace,
-                                kOutputPlace, kServicesPlace});
+                                kOutputPlace, kServicesPlace,
+                                kFsPlace});
 
 /// A press that starts too late to complete inside the recovery window.
 constexpr core::Delay<core::ms> kLatePress{2500};
@@ -128,5 +135,20 @@ constexpr std::uint8_t kRunningImageByte = 0xA5;
 
 /// Byte that fills the ELF digest of that image, a different one.
 constexpr std::uint8_t kElfImageByte = 0x3C;
+/// One step of a long run without network.
+constexpr core::Delay<core::ms> kOneMinute{60000};
+
+/// How long a board without network is watched.
+constexpr core::Delay<core::ms> kQuarterOfAnHour{900000};
+
+/// A BLE stack that has failed far too often to count as retried.
+constexpr std::uint32_t kManyBleFailures = 100;
+
+/// Shortest and longest passphrase of the access point of the board.
+constexpr std::size_t kExpectedApSecretMinBytes = 12;
+constexpr std::size_t kExpectedApSecretMaxBytes = 63;
+
+/// Delay the Architect set before a board with no way in leaves for safe.
+constexpr core::Delay<core::ms> kExpectedNoAccessDelay{120000};
 
 }  // namespace boot_test

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7B6B-A967-E2BF-386D
+// uses-cert: stamp-file GOLD 9763-BD3B-6E05-7B8B
 /// @file
 /// Tests of WifiStation on the fake Wi-Fi seam: start, join, and the
 /// reconnection sampled at each tick with the delays of ReconnectPolicy.
@@ -16,6 +16,7 @@
 #include "boot/reconnect_policy.hpp"
 #include "boot/wifi_constants.hpp"
 #include "boot/wifi_credentials.hpp"
+#include "boot_shell/scan_turn.hpp"
 #include "boot_shell/wifi_station.hpp"
 #include "fake_esp_wifi_api.hpp"
 #include "shell_test_constants.hpp"
@@ -50,7 +51,7 @@ std::size_t countCalls(const std::vector<std::string>& calls,
 }
 
 /// Fixture: a station on the fake seam, with a connect that succeeds.
-// uses-cert: stamp GOLD A425-F75D-7344-A543
+// uses-cert: stamp GOLD FB18-AF5E-F9B6-4BA7
 class WifiStationFixture : public ::testing::Test {
 protected:
     /// Connects with the valid credentials and expects success.
@@ -72,7 +73,8 @@ protected:
     }
 
     FakeEspWifiApi api_;
-    boot_shell::WifiStation station_{api_};
+    boot_shell::ScanTurn turn_;
+    boot_shell::WifiStation station_{api_, turn_};
 };
 
 }  // namespace
@@ -98,6 +100,31 @@ TEST_F(WifiStationFixture, ConnectPassesCredentialsAndTransmitPower)
     EXPECT_EQ(api_.state.configuredPassword,
               boot_shell_test::kTestPassphrase);
     EXPECT_EQ(api_.state.txQuarterDbm, boot::kWifiTxPowerQuarterDbm);
+}
+
+// uses-cert: stamp GOLD E3AC-6C47-56C4-A458
+TEST_F(WifiStationFixture, TheRadioPortStartsWithoutJoining)
+{
+    boot::IStationRadio& radio = station_;
+
+    ASSERT_TRUE(radio.ensureStarted().has_value());
+
+    const std::vector<std::string> expected{
+        "start",
+        "power:" + std::to_string(boot::kWifiTxPowerQuarterDbm)};
+    EXPECT_EQ(api_.state.calls, expected);
+}
+
+/// The join that follows finds the radio started: no second start.
+// uses-cert: stamp GOLD 9DE4-2711-6C4D-EBC3
+TEST_F(WifiStationFixture, AJoinAfterTheRadioPortDoesNotStartAgain)
+{
+    boot::IStationRadio& radio = station_;
+    ASSERT_TRUE(radio.ensureStarted().has_value());
+
+    connectValid();
+
+    EXPECT_EQ(countCalls(api_.state.calls, "start"), 1U);
 }
 
 // uses-cert: stamp GOLD 0052-E07F-D770-90F2
@@ -307,4 +334,60 @@ TEST_F(WifiStationFixture, ALinkLostAfterTheFirstJoinIsRetriedWithoutGrace)
     station_.tick(at(Delay{2} + boot::kReconnectBaseDelay));
 
     EXPECT_EQ(countCalls(api_.state.calls, "join"), 2U);
+}
+
+/// A scan holds the radio: no join is asked, and the first tick that finds
+/// the radio free joins, with no further wait.
+// uses-cert: stamp GOLD 7FA1-DC48-7CF4-1F62
+TEST_F(WifiStationFixture, ARetryWaitsForTheTurnOfTheRadio)
+{
+    connectValid();
+    const Delay due = armRetries() + boot::kReconnectBaseDelay;
+    ASSERT_TRUE(turn_.tryTake().has_value());
+
+    station_.tick(at(due));
+    EXPECT_EQ(countCalls(api_.state.calls, "join"), 1U);
+
+    turn_.release();
+    station_.tick(at(due + Delay{1}));
+    EXPECT_EQ(countCalls(api_.state.calls, "join"), 2U);
+}
+
+/// A tick put off by a scan is not a failed attempt: the wait that follows
+/// the join is the second of the backoff.
+// uses-cert: stamp GOLD 14E5-6905-3344-7840
+TEST_F(WifiStationFixture, APutOffRetryDoesNotGrowTheBackoff)
+{
+    connectValid();
+    const Delay due = armRetries() + boot::kReconnectBaseDelay;
+    ASSERT_TRUE(turn_.tryTake().has_value());
+    station_.tick(at(due));
+    station_.tick(at(due + Delay{1}));
+    turn_.release();
+    const Delay joined = due + Delay{2};
+    station_.tick(at(joined));
+    const Delay wait =
+        boot::kReconnectBaseDelay * boot::kReconnectGrowthFactor;
+
+    station_.tick(at(joined + wait - Delay{1}));
+    EXPECT_EQ(countCalls(api_.state.calls, "join"), 2U);
+
+    station_.tick(at(joined + wait));
+    EXPECT_EQ(countCalls(api_.state.calls, "join"),
+              boot_shell_test::kJoinsAfterTwoRetries);
+}
+
+/// With the radio free the retry joins and gives the turn back at once,
+/// also when the driver refuses the join.
+// uses-cert: stamp GOLD C62C-0270-2B01-C400
+TEST_F(WifiStationFixture, ARetryGivesTheTurnBackAfterTheJoin)
+{
+    connectValid();
+    const Delay due = armRetries() + boot::kReconnectBaseDelay;
+    api_.state.faults.join = boot_shell_test::kEspErrInvalidState;
+
+    station_.tick(at(due));
+
+    EXPECT_EQ(countCalls(api_.state.calls, "join"), 2U);
+    EXPECT_TRUE(turn_.tryTake().has_value());
 }

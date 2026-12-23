@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D14C-2B7F-DE10-F4C6
+// uses-cert: stamp-file GOLD F3AB-4681-5864-096D
 /// @file
 /// The stages of the restore and their retries.
 
@@ -12,14 +12,15 @@
 
 namespace svc {
 
-// uses-cert: stamp GOLD 9A8C-8991-E47A-A51D
+// uses-cert: stamp GOLD 99C7-266A-4060-5621
 PlaybackResume::PlaybackResume(ResumePorts ports) : ports_(ports) {}
 
 std::expected<void, ResumeError>
-// uses-cert: stamp GOLD 0417-0678-14F4-70B3
+// uses-cert: stamp GOLD 771E-E441-59C2-0D0D
 PlaybackResume::step(core::Instant<core::ms> now) {
     if (!ports_.analog.analogOn()) {
         epoch_.reset();
+        ports_.ramp.arm();
         stage_ = ResumeStage::WaitingAnalog;
         return {};
     }
@@ -35,10 +36,10 @@ PlaybackResume::step(core::Instant<core::ms> now) {
     return advanced;
 }
 
-// uses-cert: stamp GOLD D05F-C95B-6F9C-82E7
+// uses-cert: stamp GOLD BAF5-248E-96F3-642B
 ResumeStage PlaybackResume::stage() const { return stage_; }
 
-// uses-cert: stamp GOLD 4009-D8F5-93BD-9073
+// uses-cert: stamp GOLD 3126-9341-944F-7485
 void PlaybackResume::followPowerCycle()
 {
     const core::PowerEpoch epoch = ports_.analog.powerEpoch();
@@ -46,18 +47,20 @@ void PlaybackResume::followPowerCycle()
         return;
     }
     epoch_ = epoch;
+    ports_.ramp.arm();
     stage_ = ResumeStage::Source;
     failedAt_.reset();
+    refusals_ = 0;
 }
 
-// uses-cert: stamp GOLD 316D-F018-3C9C-7C76
+// uses-cert: stamp GOLD 8F6B-B213-5256-825A
 bool PlaybackResume::due(core::Instant<core::ms> now) const
 {
-    return stage_ != ResumeStage::Done &&
+    return stage_ != ResumeStage::Done && stage_ != ResumeStage::Failed &&
            (!failedAt_ || now - *failedAt_ >= kResumeRetry);
 }
 
-// uses-cert: stamp GOLD 98E3-ED94-9C94-D496
+// uses-cert: stamp GOLD 23E4-5329-0E4B-DB18
 std::expected<void, ResumeError> PlaybackResume::advance()
 {
     if (stage_ == ResumeStage::Source) {
@@ -66,6 +69,7 @@ std::expected<void, ResumeError> PlaybackResume::advance()
             return restored;
         }
         stage_ = ResumeStage::Station;
+        ports_.ramp.start(ports_.view.current().volume());
     }
     const auto tuned = restoreStation();
     if (tuned) {
@@ -74,7 +78,7 @@ std::expected<void, ResumeError> PlaybackResume::advance()
     return tuned;
 }
 
-// uses-cert: stamp GOLD 35F8-EE0C-5944-257B
+// uses-cert: stamp GOLD 8FBC-8D65-F6FE-3491
 std::expected<void, ResumeError> PlaybackResume::restoreSource()
 {
     const PlaybackState chosen = ports_.view.current();
@@ -87,7 +91,7 @@ std::expected<void, ResumeError> PlaybackResume::restoreSource()
     return {};
 }
 
-// uses-cert: stamp GOLD DA72-8BBF-1B2C-2BFB
+// uses-cert: stamp GOLD 02C3-2EB4-02A9-35E3
 std::expected<void, SourceResumeError> PlaybackResume::selectSource(
     AudioSource chosen)
 {
@@ -98,14 +102,31 @@ std::expected<void, SourceResumeError> PlaybackResume::selectSource(
     return ports_.source.select(ports_.source.lastRadio());
 }
 
-// uses-cert: stamp GOLD 4C3D-E098-EA4C-F744
+// uses-cert: stamp GOLD 23CD-10A3-E9A9-33A5
 std::expected<void, ResumeError> PlaybackResume::restoreStation()
 {
     const auto station = ports_.view.current().lastStation();
-    if (station && !ports_.tuner.tune(*station)) {
+    if (!station) {
+        return {};
+    }
+    const auto tuned = ports_.tuner.tune(*station);
+    if (!tuned) {
+        countRefusal(tuned.error());
         return std::unexpected(ResumeError::Tune);
     }
     return {};
+}
+
+// uses-cert: stamp GOLD 348B-409A-9EC1-066F
+void PlaybackResume::countRefusal(TuneError error) noexcept
+{
+    if (error == TuneError::NotReady || error == TuneError::AnalogOff) {
+        return;
+    }
+    ++refusals_;
+    if (refusals_ >= kResumeTuneAttempts) {
+        stage_ = ResumeStage::Failed;
+    }
 }
 
 }  // namespace svc

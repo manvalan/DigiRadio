@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FC06-7869-DDD0-2EDA
+// uses-cert: stamp-file GOLD B0AA-4998-77D7-393E
 /// @file
 /// JEDEC identity bytes and sizes of the flash parts of the boards, the
 /// table of the known parts, and the bytes that a blank read holds. This
@@ -28,11 +28,11 @@ constexpr std::uint8_t kCapacity128Mbit = 0x18;
 constexpr std::uint8_t kCapacity16Mbit = 0x15;
 
 /// Size of GD25Q128, 16 MiB.
-constexpr std::uint32_t kGd25q128Bytes = 16777216;
+constexpr core::Size<core::bytes> kGd25q128Bytes{16777216};
 /// Size of W25Q16JW, 2 MiB.
-constexpr std::uint32_t kW25q16jwBytes = 2097152;
+constexpr core::Size<core::bytes> kW25q16jwBytes{2097152};
 /// Size of W25Q128JV, 16 MiB.
-constexpr std::uint32_t kW25q128jvBytes = 16777216;
+constexpr core::Size<core::bytes> kW25q128jvBytes{16777216};
 
 /// The parts that the boards carry; any other ID is unknown.
 constexpr auto kFlashIds = std::to_array<FlashIdEntry>({

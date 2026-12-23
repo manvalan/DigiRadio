@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D31C-040A-4491-78E1
+// uses-cert: stamp-file GOLD 9B53-D4A4-5092-ED95
 /// @file
 /// Identity, stack and priority of the confirm task.
 #pragma once
@@ -6,7 +6,9 @@
 #include <cstdint>
 
 #include "boot/boot_constants.hpp"
+#include "boot/wifi_roam_constants.hpp"
 #include "boot/heartbeat_monitor.hpp"
+#include "boot_shell/shell_constants.hpp"
 #include "core/quantity.hpp"
 
 namespace boot_shell {
@@ -31,7 +33,7 @@ constexpr boot::TaskId kConfirmTaskId =
 constexpr char kWifiTaskName[] = "wifi_task";
 
 /// Stack of the Wi-Fi sampling task, in words of the target.
-constexpr std::uint32_t kWifiTaskStackWords = 3072;
+constexpr std::uint32_t kWifiTaskStackWords = 4096;
 
 /// Scheduling priority of the Wi-Fi sampling task: the same as the confirm
 /// task, above the idle work, below the Wi-Fi and HTTP tasks of the system.
@@ -74,6 +76,11 @@ constexpr std::uint32_t kRestartTaskPriority = 5;
 
 static_assert(kBleSamplePeriod < boot::kHeartbeatTimeout,
               "the BLE task must beat well inside the heartbeat timeout");
+
+static_assert(kWifiSamplePeriod + boot::kRoamScanTimeLimit +
+                      kScanDrainLimit <
+                  boot::kHeartbeatTimeout,
+              "a roaming scan given up must not stop the heartbeat");
 
 static_assert(kWifiSamplePeriod < boot::kHeartbeatTimeout,
               "the Wi-Fi task must beat well inside the heartbeat timeout");

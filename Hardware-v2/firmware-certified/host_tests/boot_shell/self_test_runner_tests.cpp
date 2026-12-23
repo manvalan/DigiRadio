@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0003-E782-F76C-AB45
+// uses-cert: stamp-file GOLD 7026-0DCB-9B51-78A6
 /// @file
 /// Host tests of the self-test runner: each of the six checks records the
 /// outcome the board really shows, and a check that did not run stays NotRun.
@@ -402,4 +402,20 @@ TEST_F(SelfTestRunnerFixture, AFoundSafeImageIsKeptWithoutRereadingTheFlash)
     ota_.state.partitionFaults.describe = boot_shell_test::kEspErrFlashFailed;
     runner_.recheck();
     EXPECT_EQ(resultOf(CheckId::SafeSlotPresent), CheckResult::Passed);
+}
+
+/// No run of the cap 1 checks records Peripherals: only the peripheral
+/// registry does, so the cap 1 runner alone never passes as a whole.
+// uses-cert: stamp GOLD 77DB-6081-D323-04DD
+TEST_F(SelfTestRunnerFixture, PeripheralsIsNeverRecordedByTheRunner)
+{
+    installSafeSlot();
+    recordBootWithWrite();
+    runtime_.station.linkUp();
+    startServer();
+    runner_.runBootChecks();
+    runner_.runLiveChecks();
+    runner_.recheck();
+    EXPECT_EQ(resultOf(CheckId::Peripherals), CheckResult::NotRun);
+    EXPECT_FALSE(runner_.report().allPassed());
 }
