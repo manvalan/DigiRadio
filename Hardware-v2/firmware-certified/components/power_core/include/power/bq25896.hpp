@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 24C8-C956-3356-41FF
+// uses-cert: stamp-file GOLD BC1C-ED2D-B397-6DDF
 /// @file
 /// Driver of the BQ25896 charger: safe charge configuration and status.
 #pragma once
@@ -40,8 +40,10 @@ enum class ChargeEnable : std::uint8_t {
 
 /// The BQ25896 on the board bus. A bus failure keeps its own error; a
 /// register that does not read back as written fails with Driver, because
-/// the chip did not do what the driver asked.
-// uses-cert: stamp GOLD A1AB-E9BF-CA56-9B3D
+/// the chip did not do what the driver asked. A chip whose REG14 does not
+/// name a BQ25896, or cannot be read, is never written: not even to turn
+/// the charge off.
+// uses-cert: stamp GOLD 79C7-3666-C6F9-058F
 class Bq25896 {
 public:
     /// Uses the bus without talking to the charger yet.
@@ -53,14 +55,16 @@ public:
     /// restores 2048 mA and charging), sets SYS_MIN to 3.7 V and reads
     /// REG0C. Each write keeps the other bits and is read back. Stops at
     /// the first failure, then writes CHG_CONFIG 0 once more, reads it
-    /// back and returns that first failure.
+    /// back and returns that first failure. No write is sent before REG14
+    /// has confirmed the part.
     [[nodiscard]] platform::PlatformResult<StartupReport> configureSafeCharge(
         const ChargeLimit& limit);
 
     /// Reads REG0B, then REG0C twice, on every call. REG0C answers first
     /// with the faults latched since its previous read, then with the
     /// present ones (p.45). A failed read is its error, never a default
-    /// status; a REG0B without its fixed bit is Driver.
+    /// status; a REG0B without its fixed bit is Driver. Another part at the
+    /// address is WrongDevice.
     [[nodiscard]] platform::PlatformResult<ChargerStatus> status();
 
     /// Writes CHG_CONFIG, only when the register differs, and reads it

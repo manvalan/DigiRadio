@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9DD5-4843-CA2C-5F08
+// uses-cert: stamp-file GOLD 8D46-B03E-072C-97A5
 /// @file
 /// Host tests of the check of the charger.
 
@@ -112,12 +112,13 @@ TEST(ChargerCheck, AFailedConfigurationOutlivesACleanStatus)
     expectReading(check, Outcome::Failed, "safe_config_nack");
 }
 
-// uses-cert: stamp GOLD AEE6-6675-FDC5-7A51
+// uses-cert: stamp GOLD 7B18-9A1C-5B99-672B
 TEST(ChargerCheck, FailsWithTheErrorOfTheStatus)
 {
     const std::pair<PlatformError, std::string_view> cases[] = {
         {PlatformError::Nack, "nack"},
         {PlatformError::Timeout, "timeout"},
+        {PlatformError::WrongDevice, "wrong_device"},
         {PlatformError::Driver, "bus_error"},
         {PlatformError::NotPowered, "bus_unavailable"}};
     for (const auto& [error, word] : cases) {

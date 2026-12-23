@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E49F-E863-440B-827E
+// uses-cert: stamp-file GOLD B0DC-033A-999A-30C8
 /// @file
 /// Words of the checks of the board. This file holds values only.
 #pragma once
@@ -44,6 +44,8 @@ inline constexpr unsigned kLowHexDigitMask = 0x0F;
 inline constexpr char kNackDetail[] = "nack";
 /// Detail of a charger that did not answer in time.
 inline constexpr char kTimeoutDetail[] = "timeout";
+/// Detail of another part answering at the charger's address.
+inline constexpr char kWrongDeviceDetail[] = "wrong_device";
 /// Detail of any other failed reading of the charger.
 inline constexpr char kBusErrorDetail[] = "bus_error";
 /// Detail of a present BAT_FAULT.
