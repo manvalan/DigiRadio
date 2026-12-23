@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E8EC-14F2-DD74-94C1
+// uses-cert: stamp-file GOLD 89CA-C8B9-9C5A-6F73
 /// @file
 /// The HTTP answers the application endpoints share.
 
@@ -43,11 +43,17 @@ constexpr auto kFailureRows = std::to_array<FailureRow>({
      tokens::kNotFound},
     {HttpStatus::InternalError, HttpStatus::InternalError,
      HttpStatus::InternalError, tokens::kStoreFailed},
-    {HttpStatus::Conflict, HttpStatus::Conflict, HttpStatus::InternalError,
+    {HttpStatus::Conflict, HttpStatus::Conflict, HttpStatus::Conflict,
      tokens::kBusy},
+    {HttpStatus::ServiceUnavailable, HttpStatus::ServiceUnavailable,
+     HttpStatus::ServiceUnavailable, tokens::kNotAvailable},
     {HttpStatus::Conflict, HttpStatus::Conflict, HttpStatus::InternalError,
      tokens::kTuneFailed},
 });
+
+static_assert(kFailureRows.size() ==
+                  static_cast<std::size_t>(PortFailure::TuneFailed) + 1,
+              "every port failure needs its row");
 
 /// The status of one row for the family of the port.
 // uses-cert: stamp GOLD 0500-545C-4981-CE4F
@@ -106,11 +112,15 @@ boot::HttpResponse requestErrorResponse(BodyRule rule, ApiError error)
                          requestErrorToken(rule, error));
 }
 
-// uses-cert: stamp GOLD 04BE-0465-BAEC-55F3
+// uses-cert: stamp GOLD C197-FFF9-8151-14AA
 boot::HttpResponse portFailureResponse(PortDomain domain, PortFailure failure)
 {
     const FailureRow &row = kFailureRows[static_cast<std::size_t>(failure)];
-    return errorResponse(statusOf(row, domain), row.reason);
+    const HttpStatus status = statusOf(row, domain);
+    if (domain == PortDomain::Alarms || domain == PortDomain::Spectrum) {
+        return boot::HttpResponse{status, legacyErrorAnswer(row.reason)};
+    }
+    return errorResponse(status, row.reason);
 }
 
 // uses-cert: stamp GOLD B5D2-AE43-CDF0-1822

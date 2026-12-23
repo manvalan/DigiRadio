@@ -1,46 +1,33 @@
-// uses-cert: stamp-file GOLD 70C6-DF43-236B-9520
+// uses-cert: stamp-file GOLD FED3-9ED1-D75F-A615
 /// @file
-/// Ports through which the HTTP layer reaches the scans.
+/// Port to the scans of the tuner, given by the owner of the radio.
 #pragma once
 
 #include <expected>
 
 #include "api/port_failure.hpp"
 #include "api/scan_views.hpp"
+#include "core/quantity.hpp"
 
 namespace api {
 
-/// The scans that answer when they end, each within the limit of its
-/// route. Busy while another one runs.
-// uses-cert: stamp GOLD 0BBB-D0AD-CC4E-34CE
+/// Searches the air. Both calls block, run on the long worker, and never
+/// switch the analog supply on: with the supply off they answer AnalogOff.
+/// Neither writes the saved stations.
+// uses-cert: stamp GOLD BBA1-0791-8253-8FF7
 class IRadioScan {
 public:
     /// Lets the concrete port release its resources.
     virtual ~IRadioScan() = default;
 
-    /// Searches a station; the radio stays on the one found.
-    [[nodiscard]] virtual std::expected<SearchView, PortFailure>
-    scanStation(const StationSearch& search) = 0;
+    /// Looks for one station; Timeout past `within`.
+    [[nodiscard]] virtual std::expected<ScanOutcome, PortFailure> scanStation(
+        const ScanRequest& request, core::Delay<core::ms> within) = 0;
 
-    /// Lists the stations of a band, then gives back what played.
-    [[nodiscard]] virtual std::expected<BandListView, PortFailure> scanBand(
-        TunerBand band) = 0;
-};
-
-/// The spectrum: started, then read while it runs.
-// uses-cert: stamp GOLD 5D08-4D81-45A2-2AEC
-class ISpectrum {
-public:
-    /// Lets the concrete port release its resources.
-    virtual ~ISpectrum() = default;
-
-    /// The last published spectrum; it asks nothing of the radio.
-    [[nodiscard]] virtual std::expected<SpectrumView, PortFailure>
-    snapshot() const = 0;
-
-    /// Starts a sweep of the band. Busy while a scan runs.
-    [[nodiscard]] virtual std::expected<void, PortFailure> start(
-        TunerBand band) = 0;
+    /// Lists the stations of the band. At `within` it stops and answers what
+    /// it found, marked Incomplete.
+    [[nodiscard]] virtual std::expected<BandScanView, PortFailure> scanBand(
+        TunerBand band, core::Delay<core::ms> within) = 0;
 };
 
 }  // namespace api

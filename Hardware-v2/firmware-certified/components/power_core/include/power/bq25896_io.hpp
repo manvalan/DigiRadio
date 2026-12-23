@@ -1,7 +1,9 @@
-// uses-cert: stamp-file GOLD 502D-8FCE-290E-0CA2
+// uses-cert: stamp-file GOLD F7E4-5E0F-8833-8131
 /// @file
 /// Access to the registers of the BQ25896, with read back.
 #pragma once
+
+#include <optional>
 
 #include "platform/i2c_bus.hpp"
 #include "platform/platform_error.hpp"
@@ -12,7 +14,8 @@ namespace power {
 
 /// Moves register bytes to and from the charger. A bus failure keeps its
 /// own error; a field that does not read back as written fails with Driver.
-// uses-cert: stamp GOLD C8B2-D45A-AB8C-18C5
+/// Nothing is written until REG14 has named a BQ25896.
+// uses-cert: stamp GOLD B2E4-8CED-2EA8-3D81
 class Bq25896Io {
 public:
     /// Uses the bus without talking to the charger yet.
@@ -23,7 +26,12 @@ public:
     [[nodiscard]] platform::PlatformResult<ChargerByte> read(
         ChargerRegister reg);
 
-    /// Sends one byte to the register.
+    /// Ok when REG14 names a BQ25896, WrongDevice when it names another
+    /// part. REG14 is read until one read succeeds; its answer is kept. A
+    /// failed read is its own error and is tried again on the next call.
+    [[nodiscard]] platform::PlatformStatus confirmIdentity();
+
+    /// Sends one byte to the register, only to a confirmed BQ25896.
     [[nodiscard]] platform::PlatformStatus write(
         ChargerRegister reg, ChargerByte value);
 
@@ -35,6 +43,7 @@ public:
 
 private:
     platform::II2cBus& bus_;
+    std::optional<PartNumber> part_{};
 };
 
 }  // namespace power

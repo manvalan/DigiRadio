@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 793A-6A62-C4EA-84CE
+// uses-cert: stamp-file GOLD CDF1-A193-2365-0FCB
 /// @file
 /// Port and paths of the HTTP endpoints used by the boot path.
 #pragma once
@@ -6,6 +6,7 @@
 #include <cstdint>
 
 #include "core/id_ranges.hpp"
+#include "core/quantity.hpp"
 
 namespace boot {
 
@@ -36,10 +37,14 @@ constexpr char kBtPairPath[] = "/api/bt/pair";
 /// Size in bytes of the blocks in which a firmware image is streamed.
 constexpr std::size_t kOtaChunkBytes = 4096;
 
+/// Seconds an accepted upload tells the client to wait, as the legacy
+/// firmware. The restart itself follows kRestartDelay.
+constexpr core::Delay<core::s> kOtaReportedRebootDelay{3};
+
 /// HTTP status code of a successful answer.
 constexpr std::uint16_t kHttpStatusOk = 200;
 
-/// HTTP status code of a request taken, to be acted on later.
+/// HTTP status code of a request taken in and not finished yet.
 constexpr std::uint16_t kHttpStatusAccepted = 202;
 
 /// HTTP status code of a request that is malformed or misses its length.
@@ -65,5 +70,12 @@ constexpr std::uint16_t kHttpStatusInternalError = 500;
 
 /// HTTP status code of a part of the device that cannot serve now.
 constexpr std::uint16_t kHttpStatusServiceUnavailable = 503;
+
+/// HTTP status code of a request that is well formed and cannot be done
+/// with what it asks.
+constexpr std::uint16_t kHttpStatusUnprocessableContent = 422;
+
+/// HTTP status code of a part of the device that answered with a failure.
+constexpr std::uint16_t kHttpStatusBadGateway = 502;
 
 }  // namespace boot

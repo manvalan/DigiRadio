@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7CCC-A381-C2E3-4333
+// uses-cert: stamp-file GOLD F275-501A-75F1-0845
 /// @file
 /// Host tests of the status and fault registers of the BQ25896.
 
@@ -149,7 +149,7 @@ TEST(Bq25896Status, AbsentChargerIsNeverADefaultStatus)
     EXPECT_EQ(status.error(), PlatformError::Nack);
 }
 
-// uses-cert: stamp GOLD 0671-76F2-2203-5431
+// uses-cert: stamp GOLD 8305-C4C3-6F65-13E2
 TEST(Bq25896Status, ReadsTheLatchedThenTheCurrentFaults)
 {
     RecordingI2cBus bus;
@@ -161,7 +161,8 @@ TEST(Bq25896Status, ReadsTheLatchedThenTheCurrentFaults)
     EXPECT_EQ(byteOf(status->faults.present), 0);
     EXPECT_EQ(bus.reads(),
               (std::vector<power::ChargerRegister>{
-                  power::kRegStatus, power::kRegFault, power::kRegFault}));
+                  power::kRegPartInfo, power::kRegStatus, power::kRegFault,
+                  power::kRegFault}));
 }
 
 /// REG0B bit 1 always reads 1 (p.44): a byte without it is not a BQ25896.

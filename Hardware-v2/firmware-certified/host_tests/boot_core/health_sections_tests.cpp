@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3F6A-505F-BCCA-AC36
+// uses-cert: stamp-file GOLD C7BE-3371-4A0F-8AF2
 /// @file
 /// Host tests of the sections the chapters add to the health card.
 
@@ -22,6 +22,7 @@
 #include "boot/health_sections.hpp"
 #include "boot/json_constants.hpp"
 #include "boot/json_writer.hpp"
+#include "core/json.hpp"
 #include "fake_health_section.hpp"
 #include "fakes.hpp"
 #include "fakes_io.hpp"
@@ -165,14 +166,14 @@ boot::AppIdentity longestIdentity()
     return identity;
 }
 
-/// As many sections as allowed, with the longest names, which need
-/// escaping, and the longest value.
-// uses-cert: stamp GOLD 1D91-DB38-C15A-A376
+/// As many sections as allowed, with the longest names a section can
+/// take and the longest value.
+// uses-cert: stamp GOLD DC9D-1D0D-300B-82E1
 std::vector<FakeSection> longestSections()
 {
     std::vector<FakeSection> sections;
     for (std::size_t index = 0; index < boot::kMaxHealthSections; ++index) {
-        std::string name = quotes(boot::kMaxHealthSectionNameBytes - 1);
+        std::string name(boot::kMaxHealthSectionNameBytes - 1, 'n');
         name += static_cast<char>('a' + index);
         sections.emplace_back(name, longestValue());
     }
@@ -198,6 +199,17 @@ bool isJsonValue(const std::string& value)
 {
     const std::string object = "{\"v\":" + value + "}";
     return api::JsonReader::parse(object).has_value();
+}
+
+/// Whether the card is one JSON value for the core recogniser.
+// uses-cert: stamp GOLD F47F-5681-3B6A-BB86
+bool isWholeCard(const std::string& card)
+{
+    constexpr core::json::Limits kLimits{
+        core::Size<core::bytes>{boot::kMaxHealthBodyBytes},
+        core::json::NestingDepth::fixed(boot_test::kCardDepthLimit),
+        core::json::MemberCount::fixed(boot_test::kCardMemberLimit)};
+    return core::json::recognize(card, kLimits).has_value();
 }
 
 /// The longest card with the app members and no section.
@@ -293,6 +305,23 @@ TEST(HealthSectionsTest, FailedOrEmptyValueIsNull)
 {
     expectMember(std::nullopt, boot::kJsonNull);
     expectMember(std::string{}, boot::kJsonNull);
+}
+
+/// Whatever text a section writes that is not JSON, its member is null and
+/// the whole card stays one value.
+// uses-cert: stamp GOLD F847-D533-2383-10FD
+TEST(HealthSectionsTest, ValueThatIsNotJsonIsNull)
+{
+    const std::string expected =
+        openCard() +
+        appended(boot_test::kFirstSection, boot::kJsonNull) + "}";
+    for (const char* value : boot_test::kNotJsonValues) {
+        const FakeSection section{boot_test::kFirstSection, value};
+        const std::array<const boot::IHealthSection*, 1> list{&section};
+        const std::string card = cardWith(list);
+        EXPECT_EQ(card, expected) << value;
+        EXPECT_TRUE(isWholeCard(card)) << card;
+    }
 }
 
 /// The longest allowed value is written; one byte more is null.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 98F5-46A9-F7F6-FD65
+// uses-cert: stamp-file GOLD 9047-9443-37EA-2CB2
 /// @file
 /// Sizes of the shell of the services.
 #pragma once
@@ -28,6 +28,11 @@ static_assert(
         return key.size() <= kMaxNvsKeyChars;
     }),
     "every key must fit NVS");
+
+/// Period of the single services cycle (stations, playback, selector,
+/// clock, sleep timer, profiles). The composition's task uses this one
+/// constant; slower jobs are throttled from it (composizione-servizi.md).
+inline constexpr core::Delay<core::ms> kServicesPeriod{100};
 
 /// Time between two attempts to load a station list not loaded yet.
 inline constexpr core::Delay<core::ms> kStationsReloadPeriod{5000};

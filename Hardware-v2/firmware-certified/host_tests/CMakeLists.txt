@@ -318,6 +318,8 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/endpoint_route.cpp
   ../components/boot_shell/src/upload_route.cpp
   ../components/boot_shell/src/exchange_body_reader.cpp
+  ../components/boot_shell/src/text_body.cpp
+  ../components/boot_shell/src/deferred_exchange.cpp
   ../components/boot_shell/src/http_server.cpp
   ../components/boot_shell/src/health_probe.cpp
   ../components/boot_shell/src/http_answer.cpp
@@ -438,6 +440,11 @@ add_executable(http_method_map_tests boot_shell/http_method_map_tests.cpp)
 target_link_libraries(http_method_map_tests PRIVATE boot_shell_fakes
   GTest::gtest_main)
 add_test(NAME http_method_map_tests COMMAND http_method_map_tests)
+
+add_executable(chunked_reply_tests boot_shell/chunked_reply_tests.cpp)
+target_link_libraries(chunked_reply_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME chunked_reply_tests COMMAND chunked_reply_tests)
 
 add_executable(exchange_body_reader_tests
   boot_shell/exchange_body_reader_tests.cpp)
@@ -852,6 +859,7 @@ target_include_directories(dsp_core PUBLIC ../components/dsp_core/include)
 target_link_libraries(dsp_core PUBLIC core platform_core boot_core)
 
 add_executable(dsp_core_tests
+  dsp_core/adau_spi_device_tests.cpp
   dsp_core/adau_boot_tests.cpp
   dsp_core/adau_registers_tests.cpp
   dsp_core/audio_controls_tests.cpp
@@ -1111,6 +1119,8 @@ add_library(storage_shell_host
   ../components/storage_shell/src/delay_ticks.cpp)
 target_include_directories(storage_shell_host PUBLIC
   ../components/storage_shell/include)
+target_include_directories(storage_shell_host PUBLIC
+  ../components/core/include)
 
 add_executable(delay_ticks_tests storage_shell/delay_ticks_tests.cpp)
 target_link_libraries(delay_ticks_tests PRIVATE storage_shell_host
@@ -1131,6 +1141,15 @@ target_link_libraries(bt_at_line_tests PRIVATE bt1058 GTest::gtest_main)
 add_test(NAME bt_at_line_tests COMMAND bt_at_line_tests)
 
 add_library(radio_core
+  ../components/radio_core/src/msc_group.cpp
+  ../components/radio_core/src/mot_header.cpp
+  ../components/radio_core/src/slot_book.cpp
+  ../components/radio_core/src/slide_shelf.cpp
+  ../components/radio_core/src/mot_object.cpp
+  ../components/radio_core/src/slide_signature.cpp
+  ../components/radio_core/src/slide_assembler.cpp
+  ../components/radio_core/src/slide_presenter.cpp
+  ../components/radio_core/src/slide_collector.cpp
   ../components/radio_core/src/metadata_box.cpp
   ../components/radio_core/src/programme_data.cpp
   ../components/radio_core/src/service_data_job.cpp
@@ -1519,12 +1538,13 @@ add_library(radio_shell_logic
   ../components/radio_shell/src/radio_task.cpp
   ../components/radio_shell/src/radio_delay.cpp
   ../components/radio_shell/src/store_flash_reader.cpp
-  ../components/radio_shell/src/epoch_spi_device.cpp
   ../components/radio_shell/src/radio_parts_board.cpp
   ../components/radio_shell/src/radio_stack.cpp
   ../components/radio_shell/src/nvs_af_settings_store.cpp
+  ../components/radio_shell/src/nvs_antenna_store.cpp
   ../components/radio_shell/src/nvs_xtal_store.cpp
-  ../components/radio_shell/src/eeprom_xtal_record.cpp)
+  ../components/radio_shell/src/eeprom_xtal_record.cpp
+  ../components/radio_shell/src/slide_memory_psram.cpp)
 target_include_directories(radio_shell_logic PUBLIC
   ../components/radio_shell/include)
 target_link_libraries(radio_shell_logic PUBLIC radio_core radio_api
@@ -1574,11 +1594,57 @@ add_library(net_api
   ../components/net_api/src/station_tune_endpoint.cpp
   ../components/net_api/src/station_recaller.cpp
   ../components/net_api/src/analog_endpoints.cpp
-  ../components/net_api/src/af_codec.cpp
-  ../components/net_api/src/af_endpoint.cpp)
+  ../components/net_api/src/wifi_codec.cpp
+  ../components/net_api/src/wifi_endpoints.cpp
+  ../components/net_api/src/legacy_recovery_answer.cpp
+  ../components/net_api/src/system_codec.cpp
+  ../components/net_api/src/power_endpoint.cpp
+  ../components/net_api/src/platform_answers.cpp
+  ../components/net_api/src/battery_endpoint.cpp
+  ../components/net_api/src/timer_codec.cpp
+  ../components/net_api/src/sleep_endpoint.cpp
+  ../components/net_api/src/local_minute.cpp
+  ../components/net_api/src/alarms_endpoints.cpp
+  ../components/net_api/src/clock_codec.cpp
+  ../components/net_api/src/clock_endpoint.cpp
+  ../components/net_api/src/scan_views.cpp
+  ../components/net_api/src/scan_codec.cpp
+  ../components/net_api/src/scan_endpoints.cpp
+  ../components/net_api/src/follow_codec.cpp
+  ../components/net_api/src/follow_endpoints.cpp
+  ../components/net_api/src/spectrum_codec.cpp
+  ../components/net_api/src/spectrum_endpoint.cpp
+  ../components/net_api/src/calibration_codec.cpp
+  ../components/net_api/src/calibration_endpoints.cpp
+  ../components/net_api/src/calibration_failure.cpp
+  ../components/net_api/src/enhancement_codec.cpp
+  ../components/net_api/src/enhancement_endpoints.cpp
+  ../components/net_api/src/dsp_answers.cpp
+  ../components/net_api/src/meter_codec.cpp
+  ../components/net_api/src/meter_endpoints.cpp
+  ../components/net_api/src/dsp_param_codec.cpp
+  ../components/net_api/src/dsp_param_endpoint.cpp
+  ../components/net_api/src/dsp_features_parse.cpp
+  ../components/net_api/src/dsp_features_serialize.cpp
+  ../components/net_api/src/dsp_features_endpoint.cpp
+  ../components/net_api/src/preset_types.cpp
+  ../components/net_api/src/preset_parse.cpp
+  ../components/net_api/src/preset_serialize.cpp
+  ../components/net_api/src/preset_endpoints.cpp
+  ../components/net_api/src/dsp_bridge_endpoint.cpp
+  ../components/net_api/src/esp_i2s_codec.cpp
+  ../components/net_api/src/esp_i2s_endpoints.cpp
+  ../components/net_api/src/bluetooth_views.cpp
+  ../components/net_api/src/bluetooth_answers.cpp
+  ../components/net_api/src/bluetooth_codec.cpp
+  ../components/net_api/src/bluetooth_query_endpoints.cpp
+  ../components/net_api/src/bluetooth_parse.cpp
+  ../components/net_api/src/bluetooth_command_endpoints.cpp
+  ../components/net_api/src/bluetooth_setting_endpoints.cpp
+  ../components/net_api/src/bluetooth_long_endpoints.cpp)
 target_include_directories(net_api PUBLIC ../components/net_api/include)
-target_link_libraries(net_api PUBLIC commands core boot_core svc_stations
-  power_core radio_core)
+target_link_libraries(net_api PUBLIC commands core boot_core svc_stations svc_clock
+  power_core dsp_core bt1058)
 
 add_executable(json_reader_parse_tests net_api/json_reader_parse_tests.cpp)
 target_link_libraries(json_reader_parse_tests PRIVATE net_api GTest::gtest_main)
@@ -1782,22 +1848,138 @@ add_executable(analog_endpoint_tests net_api/analog_endpoint_tests.cpp)
 target_link_libraries(analog_endpoint_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME analog_endpoint_tests COMMAND analog_endpoint_tests)
 
+add_executable(bluetooth_query_tests net_api/bluetooth_query_tests.cpp)
+target_link_libraries(bluetooth_query_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME bluetooth_query_tests COMMAND bluetooth_query_tests)
+
+add_executable(bluetooth_command_tests
+  net_api/bluetooth_command_tests.cpp)
+target_link_libraries(bluetooth_command_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME bluetooth_command_tests COMMAND bluetooth_command_tests)
+
+add_executable(bluetooth_long_tests net_api/bluetooth_long_tests.cpp)
+target_link_libraries(bluetooth_long_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME bluetooth_long_tests COMMAND bluetooth_long_tests)
+
+add_executable(wifi_endpoint_tests net_api/wifi_endpoint_tests.cpp)
+target_link_libraries(wifi_endpoint_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME wifi_endpoint_tests COMMAND wifi_endpoint_tests)
+
+add_executable(legacy_recovery_answer_tests
+  net_api/legacy_recovery_answer_tests.cpp)
+target_link_libraries(legacy_recovery_answer_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME legacy_recovery_answer_tests
+  COMMAND legacy_recovery_answer_tests)
+
+add_executable(power_endpoint_tests net_api/power_endpoint_tests.cpp)
+target_link_libraries(power_endpoint_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME power_endpoint_tests COMMAND power_endpoint_tests)
+
+add_executable(battery_endpoint_tests net_api/battery_endpoint_tests.cpp)
+target_include_directories(battery_endpoint_tests PRIVATE power_core)
+target_link_libraries(battery_endpoint_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME battery_endpoint_tests COMMAND battery_endpoint_tests)
+
+add_executable(enhancement_endpoint_tests
+  net_api/enhancement_endpoint_tests.cpp)
+target_link_libraries(enhancement_endpoint_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME enhancement_endpoint_tests COMMAND enhancement_endpoint_tests)
+
+add_executable(meter_endpoint_tests net_api/meter_endpoint_tests.cpp)
+target_link_libraries(meter_endpoint_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME meter_endpoint_tests COMMAND meter_endpoint_tests)
+
+add_executable(dsp_param_endpoint_tests
+  net_api/dsp_param_endpoint_tests.cpp)
+target_link_libraries(dsp_param_endpoint_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME dsp_param_endpoint_tests COMMAND dsp_param_endpoint_tests)
+
+add_executable(dsp_features_endpoint_tests
+  net_api/dsp_features_endpoint_tests.cpp)
+target_link_libraries(dsp_features_endpoint_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME dsp_features_endpoint_tests
+  COMMAND dsp_features_endpoint_tests)
+
+add_executable(preset_endpoint_tests net_api/preset_endpoint_tests.cpp)
+target_link_libraries(preset_endpoint_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME preset_endpoint_tests COMMAND preset_endpoint_tests)
+
+add_executable(dsp_bridge_endpoint_tests
+  net_api/dsp_bridge_endpoint_tests.cpp)
+target_link_libraries(dsp_bridge_endpoint_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME dsp_bridge_endpoint_tests COMMAND dsp_bridge_endpoint_tests)
+
+add_executable(esp_i2s_endpoint_tests
+  net_api/esp_i2s_endpoint_tests.cpp)
+target_link_libraries(esp_i2s_endpoint_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME esp_i2s_endpoint_tests COMMAND esp_i2s_endpoint_tests)
+
+add_executable(sleep_endpoint_tests net_api/sleep_endpoint_tests.cpp)
+target_link_libraries(sleep_endpoint_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME sleep_endpoint_tests COMMAND sleep_endpoint_tests)
+
+add_executable(alarms_endpoint_tests net_api/alarms_endpoint_tests.cpp)
+target_link_libraries(alarms_endpoint_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME alarms_endpoint_tests COMMAND alarms_endpoint_tests)
+
+add_executable(clock_endpoint_tests net_api/clock_endpoint_tests.cpp)
+target_link_libraries(clock_endpoint_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME clock_endpoint_tests COMMAND clock_endpoint_tests)
+
 add_executable(route_table_tests net_api/route_table_tests.cpp)
 target_link_libraries(route_table_tests PRIVATE net_api GTest::gtest_main)
 add_test(NAME route_table_tests COMMAND route_table_tests)
 
+add_executable(route_inventory_tests net_api/route_inventory_tests.cpp)
+target_link_libraries(route_inventory_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME route_inventory_tests COMMAND route_inventory_tests)
+
 add_library(net_shell_logic
   ../components/net_shell/src/api_server.cpp
+  ../components/net_shell/src/long_route.cpp
+  ../components/net_shell/src/slide_route.cpp
+  ../components/net_shell/src/static_page_route.cpp
+  ../components/net_shell/src/long_worker_task.cpp
   ../components/net_shell/src/mdns_announcer.cpp)
 target_include_directories(net_shell_logic PUBLIC
   ../components/net_shell/include)
 target_link_libraries(net_shell_logic PUBLIC net_api boot_shell_logic)
 
 add_executable(api_server_tests net_shell/api_server_tests.cpp)
-target_include_directories(api_server_tests PRIVATE net_api boot_shell)
+target_include_directories(api_server_tests PRIVATE net_api boot_shell
+  power_core boot_core)
 target_link_libraries(api_server_tests PRIVATE net_shell_logic
   boot_shell_fakes GTest::gtest_main)
 add_test(NAME api_server_tests COMMAND api_server_tests)
+
+add_executable(bluetooth_server_tests net_shell/bluetooth_server_tests.cpp)
+target_include_directories(bluetooth_server_tests PRIVATE net_api boot_shell
+  power_core boot_core)
+target_link_libraries(bluetooth_server_tests PRIVATE net_shell_logic
+  boot_shell_fakes GTest::gtest_main)
+add_test(NAME bluetooth_server_tests COMMAND bluetooth_server_tests)
+
+add_executable(page_server_tests net_shell/page_server_tests.cpp)
+target_include_directories(page_server_tests PRIVATE net_api boot_shell
+  power_core boot_core)
+target_link_libraries(page_server_tests PRIVATE net_shell_logic
+  boot_shell_fakes GTest::gtest_main)
+add_test(NAME page_server_tests COMMAND page_server_tests)
+
+add_executable(long_route_tests net_shell/long_route_tests.cpp)
+target_include_directories(long_route_tests PRIVATE boot_shell)
+target_link_libraries(long_route_tests PRIVATE net_shell_logic
+  boot_shell_fakes GTest::gtest_main Threads::Threads)
+add_test(NAME long_route_tests COMMAND long_route_tests)
 
 add_executable(mdns_announcer_tests net_shell/mdns_announcer_tests.cpp)
 target_link_libraries(mdns_announcer_tests PRIVATE net_shell_logic
@@ -1827,7 +2009,7 @@ add_library(storage_core
   ../components/storage_core/src/fs_mount.cpp)
 target_include_directories(storage_core PUBLIC
   ../components/storage_core/include)
-target_link_libraries(storage_core PUBLIC platform_core)
+target_link_libraries(storage_core PUBLIC platform_core core)
 
 add_executable(jedec_id_tests storage_core/jedec_id_tests.cpp)
 target_link_libraries(jedec_id_tests PRIVATE storage_core GTest::gtest_main)
@@ -1850,6 +2032,14 @@ target_include_directories(fs_mount_tests PRIVATE platform_core)
 target_link_libraries(fs_mount_tests PRIVATE storage_core GTest::gtest_main)
 add_test(NAME fs_mount_tests COMMAND fs_mount_tests)
 
+# Sample that says whether U3 is blank.
+target_sources(storage_core PRIVATE
+  ../components/storage_core/src/fs_blank.cpp)
+
+add_executable(fs_blank_tests storage_core/fs_blank_tests.cpp)
+target_link_libraries(fs_blank_tests PRIVATE storage_core GTest::gtest_main)
+add_test(NAME fs_blank_tests COMMAND fs_blank_tests)
+
 # Image verification (chapter 4).
 target_sources(storage_core PRIVATE
   ../components/storage_core/src/crc32.cpp
@@ -1871,6 +2061,118 @@ add_executable(spi_nor_flash_tests storage_core/spi_nor_flash_tests.cpp)
 target_link_libraries(spi_nor_flash_tests PRIVATE storage_core
   GTest::gtest_main)
 add_test(NAME spi_nor_flash_tests COMMAND spi_nor_flash_tests)
+
+# Bring-up and probe of U3 (filesystem).
+target_sources(storage_core PRIVATE
+  ../components/storage_core/src/flash_bring_up.cpp
+  ../components/storage_core/src/u3_prober.cpp)
+
+add_executable(u3_prober_tests storage_core/u3_prober_tests.cpp)
+target_link_libraries(u3_prober_tests PRIVATE storage_core GTest::gtest_main)
+add_test(NAME u3_prober_tests COMMAND u3_prober_tests)
+
+# Whole-file store of the filesystem.
+target_sources(storage_core PRIVATE
+  ../components/storage_core/src/file_name.cpp
+  ../components/storage_core/src/file_store.cpp)
+
+add_executable(file_store_tests storage_core/file_store_tests.cpp)
+target_link_libraries(file_store_tests PRIVATE storage_core GTest::gtest_main)
+add_test(NAME file_store_tests COMMAND file_store_tests)
+
+# Filesystem service: one task mounts and formats, any task uses files.
+target_sources(storage_core PRIVATE
+  ../components/storage_core/src/format_slot.cpp
+  ../components/storage_core/src/fs_service.cpp)
+
+target_sources(storage_core PRIVATE
+  ../components/storage_core/src/fs_worker.cpp)
+
+add_executable(fs_worker_tests storage_core/fs_worker_tests.cpp)
+target_include_directories(fs_worker_tests PRIVATE platform_core)
+find_package(Threads REQUIRED)
+target_link_libraries(fs_worker_tests PRIVATE storage_core
+  GTest::gtest_main Threads::Threads)
+add_test(NAME fs_worker_tests COMMAND fs_worker_tests)
+
+add_executable(fs_service_tests storage_core/fs_service_tests.cpp)
+target_include_directories(fs_service_tests PRIVATE platform_core)
+find_package(Threads REQUIRED)
+target_link_libraries(fs_service_tests PRIVATE storage_core
+  GTest::gtest_main Threads::Threads)
+add_test(NAME fs_service_tests COMMAND fs_service_tests)
+
+# File adapter of the filesystem, on a temporary directory.
+add_library(storage_posix_io
+  ../components/storage_shell/src/posix_file_io.cpp)
+target_include_directories(storage_posix_io PUBLIC
+  ../components/storage_shell/include)
+target_link_libraries(storage_posix_io PUBLIC storage_core)
+
+add_executable(posix_file_io_tests storage_shell/posix_file_io_tests.cpp)
+target_link_libraries(posix_file_io_tests PRIVATE storage_posix_io
+  GTest::gtest_main)
+add_test(NAME posix_file_io_tests COMMAND posix_file_io_tests)
+
+# Hand-over of U3 to esp_flash, over a fake of its calls.
+add_library(storage_attach
+  ../components/storage_shell/src/external_flash_attach.cpp
+  ../components/storage_shell/src/esp_flash_identity.cpp)
+target_include_directories(storage_attach PUBLIC
+  ../components/storage_shell/include)
+target_link_libraries(storage_attach PUBLIC storage_core)
+
+add_executable(external_flash_attach_tests
+  storage_shell/external_flash_attach_tests.cpp)
+target_link_libraries(external_flash_attach_tests PRIVATE storage_attach
+  GTest::gtest_main)
+add_test(NAME external_flash_attach_tests
+  COMMAND external_flash_attach_tests)
+
+# The volume over esp_littlefs, over fakes of the attach and the library.
+add_library(storage_volume
+  ../components/storage_shell/src/littlefs_volume.cpp)
+target_include_directories(storage_volume PUBLIC
+  ../components/storage_shell/include)
+target_link_libraries(storage_volume PUBLIC storage_core)
+
+add_executable(littlefs_volume_tests
+  storage_shell/littlefs_volume_tests.cpp)
+target_include_directories(littlefs_volume_tests PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(littlefs_volume_tests PRIVATE storage_volume
+  GTest::gtest_main)
+add_test(NAME littlefs_volume_tests COMMAND littlefs_volume_tests)
+
+add_executable(no_format_on_mount_tests
+  storage_core/no_format_on_mount_tests.cpp)
+target_compile_definitions(no_format_on_mount_tests PRIVATE
+  DIGIRADIO_COMPONENTS_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../components")
+target_link_libraries(no_format_on_mount_tests PRIVATE GTest::gtest_main)
+add_test(NAME no_format_on_mount_tests COMMAND no_format_on_mount_tests)
+
+# Commanded format of the filesystem over HTTP.
+target_sources(net_api PRIVATE ../components/net_api/src/fs_format_endpoint.cpp)
+
+add_executable(fs_format_endpoint_tests net_api/fs_format_endpoint_tests.cpp)
+target_link_libraries(fs_format_endpoint_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME fs_format_endpoint_tests COMMAND fs_format_endpoint_tests)
+
+# Filesystem in health, diag and the HTTP and update ports.
+add_library(storage_health
+  ../components/storage_health/src/fs_health_section.cpp
+  ../components/storage_health/src/fs_diag_check.cpp
+  ../components/storage_health/src/fs_control.cpp)
+target_include_directories(storage_health PUBLIC
+  ../components/storage_health/include)
+target_link_libraries(storage_health PUBLIC storage_core boot_core net_api)
+
+add_executable(fs_health_tests storage_health/fs_health_tests.cpp)
+target_include_directories(fs_health_tests PRIVATE storage_core platform_core)
+target_link_libraries(fs_health_tests PRIVATE storage_health
+  GTest::gtest_main)
+add_test(NAME fs_health_tests COMMAND fs_health_tests)
 
 # Services NVS adapter (10.8).
 add_library(svc_shell_lib
@@ -2047,7 +2349,9 @@ add_library(radio_api
   ../components/radio_api/src/calibration_map.cpp
   ../components/radio_api/src/calibration_control_adapter.cpp
   ../components/radio_api/src/crystal_proposal_memory.cpp
-  ../components/radio_api/src/af_follow_adapter.cpp)
+  ../components/radio_api/src/af_follow_adapter.cpp
+  ../components/radio_api/src/signal_meter_adapter.cpp
+  ../components/radio_api/src/slide_store_adapter.cpp)
 target_include_directories(radio_api PUBLIC
   ../components/radio_api/include)
 target_link_libraries(radio_api PUBLIC radio_core net_api)
@@ -2488,7 +2792,7 @@ target_link_libraries(radio_health_bridge_tests PRIVATE radio_health
   GTest::gtest_main)
 add_test(NAME radio_health_bridge_tests COMMAND radio_health_bridge_tests)
 
-foreach(radio_piece epoch_spi_device radio_stack)
+foreach(radio_piece radio_stack)
   add_executable(${radio_piece}_tests radio_shell/${radio_piece}_tests.cpp)
   target_include_directories(${radio_piece}_tests PRIVATE radio_core
     platform_core boot_shell)
@@ -2514,6 +2818,13 @@ target_link_libraries(nvs_af_settings_store_tests
   PRIVATE radio_shell_logic boot_shell_fakes GTest::gtest_main)
 add_test(NAME nvs_af_settings_store_tests
   COMMAND nvs_af_settings_store_tests)
+add_executable(nvs_antenna_store_tests
+  radio_shell/nvs_antenna_store_tests.cpp)
+target_include_directories(nvs_antenna_store_tests PRIVATE radio_core
+  boot_shell platform_core)
+target_link_libraries(nvs_antenna_store_tests
+  PRIVATE radio_shell_logic boot_shell_fakes GTest::gtest_main)
+add_test(NAME nvs_antenna_store_tests COMMAND nvs_antenna_store_tests)
 add_executable(crystal_adapters_tests
   radio_shell/crystal_adapters_tests.cpp)
 target_include_directories(crystal_adapters_tests PRIVATE radio_core
@@ -2549,6 +2860,19 @@ target_link_libraries(calibration_control_adapter_tests
   PRIVATE radio_api GTest::gtest_main)
 add_test(NAME calibration_control_adapter_tests
   COMMAND calibration_control_adapter_tests)
+add_executable(signal_meter_adapter_tests
+  radio_api/signal_meter_adapter_tests.cpp)
+target_include_directories(signal_meter_adapter_tests PRIVATE radio_core)
+target_link_libraries(signal_meter_adapter_tests
+  PRIVATE radio_api GTest::gtest_main)
+add_test(NAME signal_meter_adapter_tests
+  COMMAND signal_meter_adapter_tests)
+add_executable(slide_store_adapter_tests
+  radio_api/slide_store_adapter_tests.cpp)
+target_link_libraries(slide_store_adapter_tests
+  PRIVATE radio_api GTest::gtest_main)
+add_test(NAME slide_store_adapter_tests
+  COMMAND slide_store_adapter_tests)
 add_executable(calibration_confirmation_tests
   radio_api/calibration_confirmation_tests.cpp)
 target_include_directories(calibration_confirmation_tests PRIVATE radio_core)
@@ -2752,10 +3076,48 @@ add_test(NAME profile_shell_tests COMMAND profile_shell_tests)
 add_library(diag_board
   ../components/diag_board/src/analog_gate_check.cpp
   ../components/diag_board/src/battery_check.cpp
-  ../components/diag_board/src/charger_observers.cpp)
+  ../components/diag_board/src/charger_observers.cpp
+  ../components/diag_board/src/bus_error_detail.cpp
+  ../components/diag_board/src/hex_reading.cpp
+  ../components/diag_board/src/charger_check.cpp
+  ../components/diag_board/src/gauge_check.cpp
+  ../components/diag_board/src/flash_u3_check.cpp
+  ../components/diag_board/src/eui64_check.cpp
+  ../components/diag_board/src/identity_probe.cpp)
 target_include_directories(diag_board PUBLIC
   ../components/diag_board/include)
-target_link_libraries(diag_board PUBLIC diag_core power_core)
+target_link_libraries(diag_board PUBLIC diag_core power_core storage_core)
+
+add_executable(charger_check_tests diag_board/charger_check_tests.cpp)
+target_include_directories(charger_check_tests PRIVATE diag_core)
+target_link_libraries(charger_check_tests PRIVATE diag_board
+  GTest::gtest_main)
+add_test(NAME charger_check_tests COMMAND charger_check_tests)
+
+add_executable(gauge_check_tests diag_board/gauge_check_tests.cpp)
+target_include_directories(gauge_check_tests PRIVATE diag_core)
+target_link_libraries(gauge_check_tests PRIVATE diag_board GTest::gtest_main)
+add_test(NAME gauge_check_tests COMMAND gauge_check_tests)
+
+add_executable(flash_u3_check_tests diag_board/flash_u3_check_tests.cpp)
+target_include_directories(flash_u3_check_tests PRIVATE diag_core)
+target_link_libraries(flash_u3_check_tests PRIVATE diag_board
+  GTest::gtest_main)
+add_test(NAME flash_u3_check_tests COMMAND flash_u3_check_tests)
+
+add_executable(eui64_check_tests diag_board/eui64_check_tests.cpp)
+target_include_directories(eui64_check_tests PRIVATE diag_core storage_core
+  platform_core)
+target_link_libraries(eui64_check_tests PRIVATE diag_board
+  GTest::gtest_main)
+add_test(NAME eui64_check_tests COMMAND eui64_check_tests)
+
+add_executable(identity_probe_tests diag_board/identity_probe_tests.cpp)
+target_include_directories(identity_probe_tests PRIVATE diag_core
+  storage_core platform_core)
+target_link_libraries(identity_probe_tests PRIVATE diag_board
+  GTest::gtest_main)
+add_test(NAME identity_probe_tests COMMAND identity_probe_tests)
 
 add_executable(reading_cell_tests diag_core/reading_cell_tests.cpp)
 target_link_libraries(reading_cell_tests PRIVATE diag_core GTest::gtest_main)
@@ -2932,16 +3294,61 @@ add_executable(json_writer_tests boot_core/json_writer_tests.cpp)
 target_link_libraries(json_writer_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME json_writer_tests COMMAND json_writer_tests)
 
+add_executable(scan_codec_tests net_api/scan_codec_tests.cpp)
+target_link_libraries(scan_codec_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME scan_codec_tests COMMAND scan_codec_tests)
+
+add_executable(scan_endpoint_tests net_api/scan_endpoint_tests.cpp)
+target_link_libraries(scan_endpoint_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME scan_endpoint_tests COMMAND scan_endpoint_tests)
+
+add_executable(follow_codec_tests net_api/follow_codec_tests.cpp)
+target_link_libraries(follow_codec_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME follow_codec_tests COMMAND follow_codec_tests)
+
+add_executable(follow_endpoint_tests net_api/follow_endpoint_tests.cpp)
+target_link_libraries(follow_endpoint_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME follow_endpoint_tests COMMAND follow_endpoint_tests)
+
+add_executable(spectrum_tests net_api/spectrum_tests.cpp)
+target_link_libraries(spectrum_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME spectrum_tests COMMAND spectrum_tests)
+
+add_executable(slide_route_tests net_shell/slide_route_tests.cpp)
+target_include_directories(slide_route_tests PRIVATE net_api boot_shell)
+target_link_libraries(slide_route_tests PRIVATE net_shell_logic
+  boot_shell_fakes GTest::gtest_main)
+add_test(NAME slide_route_tests COMMAND slide_route_tests)
+
+add_executable(static_page_route_tests
+  net_shell/static_page_route_tests.cpp)
+target_link_libraries(static_page_route_tests PRIVATE net_shell_logic
+  boot_shell_fakes GTest::gtest_main)
+add_test(NAME static_page_route_tests COMMAND static_page_route_tests)
+
+add_executable(antenna_calibration_tests
+  net_api/antenna_calibration_tests.cpp)
+target_link_libraries(antenna_calibration_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME antenna_calibration_tests COMMAND antenna_calibration_tests)
+
+add_executable(crystal_endpoint_measure_tests net_api/crystal_measure_tests.cpp)
+target_link_libraries(crystal_endpoint_measure_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME crystal_endpoint_measure_tests
+  COMMAND crystal_endpoint_measure_tests)
+
+add_executable(crystal_endpoint_apply_tests net_api/crystal_apply_tests.cpp)
+target_include_directories(crystal_endpoint_apply_tests PRIVATE boot_core)
+target_link_libraries(crystal_endpoint_apply_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME crystal_endpoint_apply_tests
+  COMMAND crystal_endpoint_apply_tests)
+
 add_executable(follow_controller_tests
   radio_core/follow_controller_tests.cpp)
 target_include_directories(follow_controller_tests PRIVATE radio_core)
 target_link_libraries(follow_controller_tests
   PRIVATE radio_core GTest::gtest_main)
 add_test(NAME follow_controller_tests COMMAND follow_controller_tests)
-
-add_executable(af_endpoint_tests net_api/af_endpoint_tests.cpp)
-target_link_libraries(af_endpoint_tests PRIVATE net_api GTest::gtest_main)
-add_test(NAME af_endpoint_tests COMMAND af_endpoint_tests)
 
 add_executable(af_follow_adapter_tests radio_api/af_follow_adapter_tests.cpp)
 target_link_libraries(af_follow_adapter_tests
@@ -2981,3 +3388,113 @@ target_link_libraries(saved_credentials_join_tests PRIVATE boot_core
   GTest::gtest_main)
 add_test(NAME saved_credentials_join_tests
   COMMAND saved_credentials_join_tests)
+# ---- dsp_shell: the DSP task on the board (5.11n) ----
+add_library(dsp_shell_logic
+  ../components/dsp_shell/src/dsp_task_plan.cpp
+  ../components/dsp_shell/src/dsp_periodic.cpp
+  ../components/dsp_shell/src/dsp_clock_adapter.cpp
+  ../components/dsp_shell/src/idf_dsp_delay.cpp)
+target_include_directories(dsp_shell_logic PUBLIC
+  ../components/dsp_shell/include)
+target_link_libraries(dsp_shell_logic PUBLIC dsp_core boot_shell_logic
+  radio_shell_logic)
+
+add_executable(dsp_shell_tests
+  dsp_shell/absent_board_options_tests.cpp
+  dsp_shell/idle_dsp_job_tests.cpp
+  dsp_shell/dsp_task_plan_tests.cpp
+  dsp_shell/dsp_periodic_tests.cpp
+  dsp_shell/dsp_clock_adapter_tests.cpp
+  dsp_shell/idf_dsp_delay_tests.cpp)
+target_include_directories(dsp_shell_tests PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR})
+target_compile_definitions(dsp_shell_tests PRIVATE
+  DSP_PROGRAM_V5_PATH="${DSP_PROGRAM_V5}")
+target_link_libraries(dsp_shell_tests PRIVATE dsp_shell_logic platform_core
+  boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME dsp_shell_tests COMMAND dsp_shell_tests)
+# ---- platform_core: the single owner of the audio SPI host (C2) ----
+target_sources(platform_core PRIVATE
+  ../components/platform_core/src/spi_session.cpp
+  ../components/platform_core/src/shared_spi_bus.cpp)
+foreach(spi_test shared_spi_bus shared_spi_bus_race)
+  add_executable(${spi_test}_tests platform_core/${spi_test}_tests.cpp)
+  target_link_libraries(${spi_test}_tests PRIVATE platform_core
+    GTest::gtest_main Threads::Threads)
+  add_test(NAME ${spi_test}_tests COMMAND ${spi_test}_tests)
+endforeach()
+
+# The one look at U3 of a boot, and its hand-over to esp_flash.
+target_sources(storage_core PRIVATE
+  ../components/storage_core/src/u3_boot_look.cpp)
+
+add_executable(u3_boot_look_tests storage_shell/u3_boot_look_tests.cpp)
+target_include_directories(u3_boot_look_tests PRIVATE platform_core
+  storage_core)
+target_link_libraries(u3_boot_look_tests PRIVATE storage_attach
+  GTest::gtest_main)
+add_test(NAME u3_boot_look_tests COMMAND u3_boot_look_tests)
+
+add_executable(u3_single_owner_tests storage_core/u3_single_owner_tests.cpp)
+target_compile_definitions(u3_single_owner_tests PRIVATE
+  DIGIRADIO_COMPONENTS_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../components")
+target_link_libraries(u3_single_owner_tests PRIVATE GTest::gtest_main)
+add_test(NAME u3_single_owner_tests COMMAND u3_single_owner_tests)
+
+# Verdict of U3 after the boot.
+target_sources(diag_board PRIVATE
+  ../components/diag_board/src/u3_watch.cpp)
+
+add_executable(u3_watch_tests diag_board/u3_watch_tests.cpp)
+target_include_directories(u3_watch_tests PRIVATE diag_core storage_core
+  platform_core ../components/storage_shell/include
+  ../components/services_shell/include ../components/boot_core/include)
+target_link_libraries(u3_watch_tests PRIVATE diag_board GTest::gtest_main)
+add_test(NAME u3_watch_tests COMMAND u3_watch_tests)
+
+add_executable(msc_group_tests radio_core/msc_group_tests.cpp)
+target_link_libraries(msc_group_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME msc_group_tests COMMAND msc_group_tests)
+
+add_executable(mot_header_tests radio_core/mot_header_tests.cpp)
+target_link_libraries(mot_header_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME mot_header_tests COMMAND mot_header_tests)
+
+add_executable(slide_shelf_tests radio_core/slide_shelf_tests.cpp)
+target_link_libraries(slide_shelf_tests PRIVATE radio_core GTest::gtest_main
+  Threads::Threads)
+add_test(NAME slide_shelf_tests COMMAND slide_shelf_tests)
+
+add_executable(slide_memory_tests radio_shell/slide_memory_tests.cpp)
+target_link_libraries(slide_memory_tests PRIVATE radio_shell_logic
+  GTest::gtest_main)
+add_test(NAME slide_memory_tests COMMAND slide_memory_tests)
+
+add_executable(slide_assembler_tests radio_core/slide_assembler_tests.cpp)
+target_link_libraries(slide_assembler_tests PRIVATE radio_core
+  GTest::gtest_main)
+add_test(NAME slide_assembler_tests COMMAND slide_assembler_tests)
+
+add_executable(slide_collector_tests radio_core/slide_collector_tests.cpp
+  radio_core/slide_presenter_tests.cpp)
+target_link_libraries(slide_collector_tests PRIVATE radio_core
+  GTest::gtest_main)
+add_test(NAME slide_collector_tests COMMAND slide_collector_tests)
+
+# The fs task in the heartbeat monitor, over the volume on fakes.
+add_library(storage_fs_task
+  ../components/storage_shell/src/fs_task_plan.cpp
+  ../components/storage_shell/src/monitor_heartbeat.cpp)
+target_include_directories(storage_fs_task PUBLIC
+  ../components/storage_shell/include)
+target_link_libraries(storage_fs_task PUBLIC storage_core boot_core
+  boot_shell_logic)
+
+add_executable(monitor_heartbeat_tests
+  storage_shell/monitor_heartbeat_tests.cpp)
+target_include_directories(monitor_heartbeat_tests PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(monitor_heartbeat_tests PRIVATE storage_fs_task
+  storage_volume GTest::gtest_main)
+add_test(NAME monitor_heartbeat_tests COMMAND monitor_heartbeat_tests)

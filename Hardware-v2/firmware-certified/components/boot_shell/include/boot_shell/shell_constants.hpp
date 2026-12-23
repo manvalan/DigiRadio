@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4D0C-56E1-6822-43A3
+// uses-cert: stamp-file GOLD 2684-4901-33A0-5E2A
 /// @file
 /// Names of the NVS storage the boot shell uses for the abnormal-reset
 /// counter, and the buffer sizes of the safe Wi-Fi values it reads.
@@ -48,10 +48,10 @@ constexpr std::size_t kBoardApPassBufferBytes =
 /// consent to confirm and the two Bluetooth commands.
 constexpr std::size_t kBootRouteCount = 7;
 
-/// Routes left to the application API on the same server, 22: nine of the
-/// tuner and audio, six of the stations, one of the diagnostics, four of the
-/// analog domain and two of the DSP EEPROM.
-constexpr std::size_t kApplicationRouteSlots = 22;
+/// Routes left to the application API on the same server, one for each row
+/// of its route tables. net_shell checks at compile time that they fit, so
+/// the boot shell does not depend on the application API.
+constexpr std::size_t kApplicationRouteSlots = 82;
 
 /// Most URI handlers the HTTP server must hold. The ESP-IDF default of 8 is
 /// too small for the boot routes plus the application ones.
@@ -60,7 +60,7 @@ constexpr std::size_t kMaxUriHandlers =
 
 /// Longest request body a route that reads one accepts by default,
 /// in bytes. Longer bodies are refused before any byte is kept.
-constexpr std::size_t kMaxRequestBodyBytes = 512;
+constexpr core::Size<core::bytes> kMaxRequestBodyBytes{512};
 
 /// Bytes read at a time from a request body into the route's block.
 constexpr std::size_t kRequestBodyBlockBytes = 128;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7927-045F-8A7E-1F20
+// uses-cert: stamp-file GOLD 39DC-F3FB-D999-4314
 /// @file
 /// Command registry: which command may arrive over which channel.
 #pragma once
@@ -69,12 +69,40 @@ enum class CommandId : std::uint8_t {
     BridgeOpenProgram,
     /// Closes the DSP bridge.
     BridgeClose,
+    /// Reports the network and the networks seen. Read-only.
+    NetworkRead,
+    /// Forgets the stored Wi-Fi credentials.
+    WifiForget,
+    /// Reports the state of the system, such as standby. Read-only.
+    SystemRead,
+    /// Puts the device in standby or wakes it.
+    PowerControl,
+    /// Reports the timers. Read-only.
+    TimerRead,
+    /// Changes the timers.
+    TimerWrite,
+    /// Measures and stores the radio calibration.
+    RadioCalibrate,
+    /// Reports the DSP levels and parameters. Read-only.
+    DspRead,
+    /// Changes DSP parameters and functions.
+    DspWrite,
+    /// Reports the Bluetooth module and its devices. Read-only.
+    BluetoothRead,
+    /// Drives the Bluetooth module and its saved settings.
+    BluetoothControl,
+    /// Reports the clock of the device. Read-only.
+    ClockRead,
+    /// Gives the clock the time of the app.
+    ClockWrite,
     /// Gives the consent to confirm the running image; confirms nothing.
     GrantConfirmConsent,
     /// Reports the state of the Bluetooth module. Read-only.
     BtStatus,
     /// Opens the Bluetooth pairing window.
     BtPair,
+    /// Formats the missing filesystem of U3; every file of it is lost.
+    FsFormat,
 };
 
 /// The channels a command can arrive over.
@@ -207,9 +235,23 @@ constexpr std::array<CommandRule, kCommandCount> kCommandTable{{
     {CommandId::BridgeOpen, kHttpOnly, SideEffect::DspDebug},
     {CommandId::BridgeOpenProgram, kHttpOnly, SideEffect::DspDebug},
     {CommandId::BridgeClose, kHttpOnly, SideEffect::DspDebug},
+    {CommandId::NetworkRead, kHttpOnly, SideEffect::ReadOnly},
+    {CommandId::WifiForget, kHttpOnly, SideEffect::ConfigWrite},
+    {CommandId::SystemRead, kHttpOnly, SideEffect::ReadOnly},
+    {CommandId::PowerControl, kHttpOnly, SideEffect::AnalogPower},
+    {CommandId::TimerRead, kHttpOnly, SideEffect::ReadOnly},
+    {CommandId::TimerWrite, kHttpOnly, SideEffect::ConfigWrite},
+    {CommandId::RadioCalibrate, kHttpOnly, SideEffect::ConfigWrite},
+    {CommandId::DspRead, kHttpOnly, SideEffect::ReadOnly},
+    {CommandId::DspWrite, kHttpOnly, SideEffect::AudioControl},
+    {CommandId::BluetoothRead, kHttpOnly, SideEffect::ReadOnly},
+    {CommandId::BluetoothControl, kHttpOnly, SideEffect::ConfigWrite},
+    {CommandId::ClockRead, kHttpOnly, SideEffect::ReadOnly},
+    {CommandId::ClockWrite, kHttpOnly, SideEffect::ConfigWrite},
     {CommandId::GrantConfirmConsent, kHttpOnly, SideEffect::ConfigWrite},
     {CommandId::BtStatus, kBothChannels, SideEffect::ReadOnly},
     {CommandId::BtPair, kBothChannels, SideEffect::RadioVisibility},
+    {CommandId::FsFormat, kHttpOnly, SideEffect::Erase},
 }};
 
 /// The table row of a command, or nothing when the id is not in the table.
@@ -296,6 +338,8 @@ static_assert(allows(CommandId::AudioRead, Channel::Ble) == Verdict::Denied,
               "AudioRead must not be admitted over BLE");
 static_assert(allows(CommandId::AudioWrite, Channel::Ble) == Verdict::Denied,
               "AudioWrite must not be admitted over BLE");
+static_assert(allows(CommandId::FsFormat, Channel::Ble) == Verdict::Denied,
+              "FsFormat must not be admitted over BLE");
 static_assert(allows(CommandId::AnalogOn, Channel::Ble) == Verdict::Denied,
               "AnalogOn must not be admitted over BLE");
 static_assert(allows(CommandId::AnalogOff, Channel::Ble) == Verdict::Allowed,
