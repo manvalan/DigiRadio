@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3D2F-C149-027E-1F96
+// uses-cert: stamp-file GOLD 9457-03D4-1F30-A1FC
 /// @file
 /// The speakers of the BT1058: addresses, what a search finds, the orders
 /// given to the module and how they end.
@@ -65,6 +65,15 @@ struct BtForgetOrder {
 /// An order for the module.
 using BtOrder = std::variant<BtScanOrder, BtConnectOrder,
                              BtDisconnectOrder, BtForgetOrder>;
+
+/// The speaker the radio keeps to go back to.
+// uses-cert: stamp GOLD D8D3-C39A-D7BC-9401
+struct BtSavedSpeaker {
+    /// Its address.
+    BtMac mac;
+    /// Its name, possibly empty.
+    std::string name;
+};
 
 /// Why an order was not carried out.
 enum class BtJobFailure {
