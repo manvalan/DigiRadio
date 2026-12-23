@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7CEE-BBFA-6038-6DAB
+// uses-cert: stamp-file GOLD A5DF-9F2B-538C-2D26
 /// @file
 /// Tests of WifiStation on the fake Wi-Fi seam: start, join, and the
 /// reconnection sampled at each tick with the delays of ReconnectPolicy.
@@ -456,6 +456,26 @@ TEST_F(WifiStationFixture, APutOffJoinStaysDueUntilTheDriverTakesIt)
 
     EXPECT_EQ(countCalls(api_.state.calls, "join"), 2U);
     EXPECT_TRUE(turn_.tryTake().has_value());
+}
+
+/// A save put off by a scan is dropped by a newer save made with the radio
+/// free: the newer network is joined and the older one never comes back.
+// uses-cert: stamp GOLD 6867-0519-9DDC-05F2
+TEST_F(WifiStationFixture, ANewerConnectDropsTheJoinPutOff)
+{
+    ASSERT_TRUE(turn_.tryTake().has_value());
+    connectValid();
+    turn_.release();
+    auto newer = boot::WifiCredentials::create(
+        boot_shell_test::kNewerTestSsid, boot_shell_test::kTestPassphrase);
+    ASSERT_TRUE(newer.has_value());
+
+    ASSERT_TRUE(station_.connect(*newer).has_value());
+    station_.tick(at(Delay{0}));
+    station_.tick(at(Delay{1}));
+
+    EXPECT_EQ(countCalls(api_.state.calls, "join"), 1U);
+    EXPECT_EQ(api_.state.configuredSsid, boot_shell_test::kNewerTestSsid);
 }
 
 /// A save from the page while a scan runs is taken, not failed: the station

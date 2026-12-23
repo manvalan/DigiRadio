@@ -28,7 +28,7 @@
       "gold": 3386
     },
     "function": {
-      "gold": 12511
+      "gold": 12512
     }
   },
   "failures": {},
@@ -352919,11 +352919,11 @@
       "language": "cpp",
       "lines": [
         2,
-        232
+        235
       ],
-      "sha256": "d7ade7fa8f3fdd453857ffea82b84928e7a147e314f3b9977f39bc96d4b88cc2",
+      "sha256": "9c3e307ba23e8eb3926d4d7c3d351450ee9e0ab661616047baadb62cbc02d405",
       "metrics": {
-        "length_lines": 231,
+        "length_lines": 234,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -352934,7 +352934,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "043F-1CC2-14C9-8B30",
+      "stamp": "8FD6-CE6E-F530-72BD",
       "children": []
     },
     {
@@ -353900,11 +353900,11 @@
       "language": "cpp",
       "lines": [
         2,
-        482
+        502
       ],
-      "sha256": "e5abe2a7fbfb664c5aa82a37042038d9a3eac36e27a2dfbbf9950eeadf5d44b7",
+      "sha256": "08b51f4268acd55daaba1ab38d71311257a65c1b4429b5910d001191e0c63251",
       "metrics": {
-        "length_lines": 447,
+        "length_lines": 466,
         "max_line_width": 80,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -353915,7 +353915,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "7CEE-BBFA-6038-6DAB",
+      "stamp": "A5DF-9F2B-538C-2D26",
       "children": [
         {
           "kind": "function",
@@ -355058,12 +355058,47 @@
         },
         {
           "kind": "function",
-          "name": "TEST_F(WifiStationFixture,ASavedJoinWaitsForTheTurnOfTheRadio)",
+          "name": "TEST_F(WifiStationFixture,ANewerConnectDropsTheJoinPutOff)",
           "path": "host_tests/boot_shell/wifi_station_tests.cpp",
           "language": "cpp",
           "lines": [
             464,
-            482
+            479
+          ],
+          "sha256": "cff4ffce9c5ea3f8a3a3ed97e76e1d219050e68a3e69e85e469e5c9d7bdcd2e3",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 16,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6867-0519-9DDC-05F2",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(WifiStationFixture,ASavedJoinWaitsForTheTurnOfTheRadio)",
+          "path": "host_tests/boot_shell/wifi_station_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            484,
+            502
           ],
           "sha256": "1f53b6bc45ae08f8aa8bfd0a8ced7899cbe41f61a03be77f404f380cf7a349f1",
           "metrics": {
@@ -602585,5 +602620,5 @@
       ]
     }
   ],
-  "certificate_id": "3CD7-7B65-0A10-293B"
+  "certificate_id": "CDA6-53D4-AAA4-25EA"
 }
