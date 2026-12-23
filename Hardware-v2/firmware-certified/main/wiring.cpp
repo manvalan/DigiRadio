@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9E07-DF6F-C356-012C
+// uses-cert: stamp-file GOLD CD22-7EBB-5B40-0E08
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
