@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B0DC-033A-999A-30C8
+// uses-cert: stamp-file GOLD F8EC-6590-A9EB-1F35
 /// @file
 /// Words of the checks of the board. This file holds values only.
 #pragma once
@@ -17,7 +17,8 @@ inline constexpr std::array kBootSafeDetails = {
     "bootsafe_busy",            "bootsafe_bad_argument",
     "bootsafe_not_powered",     "bootsafe_driver",
     "bootsafe_ota_in_progress", "bootsafe_wrong_device",
-    "bootsafe_write_protected", "bootsafe_denied"};
+    "bootsafe_write_protected", "bootsafe_charger_not_identified",
+    "bootsafe_denied"};
 
 /// Detail of a failed safe charge configuration, indexed by
 /// platform::PlatformError.
@@ -26,10 +27,19 @@ inline constexpr std::array kSafeConfigDetails = {
     "safe_config_busy",            "safe_config_bad_argument",
     "safe_config_not_powered",     "safe_config_driver",
     "safe_config_ota_in_progress", "safe_config_wrong_device",
-    "safe_config_write_protected", "safe_config_denied"};
+    "safe_config_write_protected", "safe_config_charger_not_identified",
+    "safe_config_denied"};
 
 /// Detail of a chip whose bus was not opened.
 inline constexpr char kBusUnavailableDetail[] = "bus_unavailable";
+/// Detail of a charger whose part number could not be read: it was not
+/// written, so the charge was not turned off.
+inline constexpr char kUnreadChargerDetail[] =
+    "not_identified_read_charge_on";
+/// Detail of a part that is not a BQ25896: it was not written, so the
+/// charge was not turned off.
+inline constexpr char kOtherChargerDetail[] =
+    "not_identified_part_charge_on";
 /// Words before the byte of a present fault of the charger.
 inline constexpr char kChargerFaultWords[] = "fault_0x";
 

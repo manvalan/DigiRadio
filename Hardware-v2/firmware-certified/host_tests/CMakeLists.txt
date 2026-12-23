@@ -1032,6 +1032,7 @@ add_library(power_core
   ../components/power_core/src/bq25896.cpp
   ../components/power_core/src/bq25896_io.cpp
   ../components/power_core/src/charge_keeper.cpp
+  ../components/power_core/src/identified_battery_fitment.cpp
   ../components/power_core/src/charger_status.cpp
   ../components/power_core/src/max17048.cpp
   ../components/power_core/src/max17048_register_io.cpp
@@ -3093,6 +3094,14 @@ target_include_directories(charger_check_tests PRIVATE diag_core)
 target_link_libraries(charger_check_tests PRIVATE diag_board
   GTest::gtest_main)
 add_test(NAME charger_check_tests COMMAND charger_check_tests)
+
+add_executable(unidentified_charger_tests
+  diag_board/unidentified_charger_tests.cpp)
+target_include_directories(unidentified_charger_tests PRIVATE diag_core
+  platform_core power_core)
+target_link_libraries(unidentified_charger_tests PRIVATE diag_board
+  GTest::gtest_main)
+add_test(NAME unidentified_charger_tests COMMAND unidentified_charger_tests)
 
 add_executable(gauge_check_tests diag_board/gauge_check_tests.cpp)
 target_include_directories(gauge_check_tests PRIVATE diag_core)

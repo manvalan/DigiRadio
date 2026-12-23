@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD BC1C-ED2D-B397-6DDF
+// uses-cert: stamp-file GOLD 7DBE-4172-354E-DB9D
 /// @file
 /// Driver of the BQ25896 charger: safe charge configuration and status.
 #pragma once
 
+#include <atomic>
 #include <cstdint>
 
 #include "platform/i2c_bus.hpp"
@@ -19,6 +20,16 @@ enum class WatchdogHistory : std::uint8_t {
     NotExpired,
     /// It had, so the registers were back at their defaults.
     Expired,
+};
+
+/// Whether the start of the charger identified it.
+enum class BootIdentity : std::uint8_t {
+    /// The charger has not been configured yet.
+    Pending,
+    /// REG14 had named a BQ25896 when the first configuration ended.
+    Identified,
+    /// It had not.
+    NotIdentified,
 };
 
 /// What the charger reported after it was configured.
@@ -43,12 +54,29 @@ enum class ChargeEnable : std::uint8_t {
 /// the chip did not do what the driver asked. A chip whose REG14 does not
 /// name a BQ25896, or cannot be read, is never written: not even to turn
 /// the charge off.
-// uses-cert: stamp GOLD 79C7-3666-C6F9-058F
+// uses-cert: stamp GOLD 6D9F-0389-B734-E7C2
 class Bq25896 {
 public:
     /// Uses the bus without talking to the charger yet.
     // uses-cert: stamp GOLD 0F45-F28B-CF13-B194
     explicit Bq25896(platform::II2cBus& bus) noexcept : io_{bus} {}
+
+    /// Whether REG14 has named a BQ25896. It talks to no chip and may be
+    /// called from any task.
+    // uses-cert: stamp GOLD F9B8-AF7E-1A35-3B4B
+    [[nodiscard]] ChargerIdentity identity() const noexcept
+    {
+        return io_.identity();
+    }
+
+    /// The identity at the end of the first configureSafeCharge(), kept
+    /// until restart: a later read of REG14 does not change it. It talks to
+    /// no chip and may be called from any task.
+    // uses-cert: stamp GOLD 046C-98F1-9FC1-619D
+    [[nodiscard]] BootIdentity bootIdentity() const noexcept
+    {
+        return bootIdentity_.load();
+    }
 
     /// Sets the charge current first, then disables the charge and the
     /// watchdog, checks current and charge again (an expiry in between
@@ -74,6 +102,10 @@ public:
     [[nodiscard]] platform::PlatformStatus setCharge(ChargeEnable enable);
 
 private:
+    /// The configuration of configureSafeCharge().
+    [[nodiscard]] platform::PlatformResult<StartupReport> applySafeCharge(
+        const ChargeLimit& limit);
+
     /// Writes the current, the charge disable, the watchdog and the system
     /// voltage, in order.
     [[nodiscard]] platform::PlatformStatus applySafeSettings(
@@ -89,6 +121,7 @@ private:
     [[nodiscard]] platform::PlatformResult<StartupReport> readStartupReport();
 
     Bq25896Io io_;
+    std::atomic<BootIdentity> bootIdentity_{BootIdentity::Pending};
 };
 
 }  // namespace power
