@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E8DD-8061-1484-3080
+// uses-cert: stamp-file GOLD A1A4-1B79-3FF7-22B6
 /// @file
 /// Register addresses, fields and safe values of the BQ25896 charger, from
 /// TI datasheet SLUSC76. This file holds values only, so that every number
@@ -94,6 +94,19 @@ constexpr ChargerByte kChargeStatusMask{0x18};
 constexpr ChargerByte kStatusFixedOneBit{0x02};
 /// PG_STAT bit of REG0B: the input source is good (p.44).
 constexpr ChargerByte kPowerGoodBit{0x04};
+
+/// Position of VBUS_STAT[2:0] in REG0B, bits 7..5 (p.44).
+constexpr std::uint8_t kVbusStatusShift = 5;
+/// Bits of VBUS_STAT[2:0] in REG0B (p.44).
+constexpr ChargerByte kVbusStatusMask{0xE0};
+/// VBUS_STAT code without an input source (p.44).
+constexpr std::uint8_t kVbusNoInputCode = 0;
+/// VBUS_STAT code of a USB host, SDP (p.44).
+constexpr std::uint8_t kVbusUsbHostCode = 1;
+/// VBUS_STAT code of an adapter (p.44).
+constexpr std::uint8_t kVbusAdapterCode = 2;
+/// VBUS_STAT code of the boost towards VBUS (p.44).
+constexpr std::uint8_t kVbusOtgCode = 7;
 
 // REG0C, p.45: faults. The first read returns the latched, earlier state.
 

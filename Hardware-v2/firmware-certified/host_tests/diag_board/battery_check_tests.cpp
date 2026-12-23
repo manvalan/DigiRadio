@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0FBF-03BF-9505-295E
+// uses-cert: stamp-file GOLD 1DA8-8264-DAE6-0237
 /// @file
 /// Host tests of the check of the battery faults of the charger.
 
@@ -18,13 +18,14 @@ using diag::Outcome;
 using platform::PlatformError;
 
 /// A status read with the given latched and present faults.
-// uses-cert: stamp GOLD 5A24-B28E-F0FC-EA8A
+// uses-cert: stamp GOLD 58E9-7EE5-C67B-F5AA
 power::ChargerStatus withFaults(std::uint8_t latched, std::uint8_t current)
 {
     return {power::ChargePhase::NotCharging,
             power::InputPower::NotGood,
             {power::FaultSet{power::ChargerByte{latched}},
-             power::FaultSet{power::ChargerByte{current}}}};
+             power::FaultSet{power::ChargerByte{current}}},
+            power::InputSource::Unknown};
 }
 
 /// Expects the reading of the check.

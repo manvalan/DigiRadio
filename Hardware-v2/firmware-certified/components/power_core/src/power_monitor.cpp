@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1E57-8FE4-BD9E-B523
+// uses-cert: stamp-file GOLD 0E00-8961-8CE3-227E
 /// @file
 /// Collection of the power status.
 #include "power/power_monitor.hpp"
@@ -79,7 +79,7 @@ platform::PlatformStatus PowerMonitor::chargeRound(std::uint32_t nowMs)
     return charge.has_value() ? read : charge;
 }
 
-// uses-cert: stamp GOLD 8105-26B0-5348-ECA4
+// uses-cert: stamp GOLD 2951-E44A-D4A4-29FC
 platform::PlatformStatus PowerMonitor::storeCharger(
     const platform::PlatformResult<ChargerStatus>& report,
     std::uint32_t nowMs)
@@ -90,9 +90,11 @@ platform::PlatformStatus PowerMonitor::storeCharger(
     if (!report.has_value()) {
         status_.charger = ChargerHealth::Unknown;
         status_.chargerFaults.reset();
+        status_.source = InputSource::Unknown;
         return std::unexpected(report.error());
     }
     status_.chargerFaults = report->faults;
+    status_.source = report->source;
     status_.charger = report->faults.present.raw().value() == 0
         ? ChargerHealth::Ok
         : ChargerHealth::Fault;

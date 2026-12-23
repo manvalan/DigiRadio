@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 30B4-D7C4-A65A-257D
+// uses-cert: stamp-file GOLD E2BB-00C3-B948-AEBA
 /// @file
 /// The JSON of the power snapshot.
 #include "power/power_health.hpp"
@@ -32,6 +32,10 @@ constexpr auto kHoldWords = std::to_array<std::string_view>(
 /// Words of GaugePresence, in its order.
 constexpr auto kGaugeWords =
     std::to_array<std::string_view>({"unknown", "present", "absent"});
+
+/// Words of InputSource, in its order.
+constexpr auto kSourceWords = std::to_array<std::string_view>(
+    {"none", "usb_host", "adapter", "otg", "unknown"});
 
 /// The word of a value, from the table in the order of its type.
 template <typename Value, std::size_t Size>
@@ -95,7 +99,7 @@ boot::SectionName PowerHealth::name() const
     return boot::SectionName::fixed(kPowerSectionName);
 }
 
-// uses-cert: stamp GOLD 3745-7251-A8D2-97C9
+// uses-cert: stamp GOLD 278B-E442-1318-DADF
 std::optional<boot::SectionValue> PowerHealth::renderValue() const
 {
     const auto latest = cell_.snapshot();
@@ -105,6 +109,7 @@ std::optional<boot::SectionValue> PowerHealth::renderValue() const
     boot::JsonObjectBuilder json;
     addCharge(json, latest->charge);
     addFaults(json, latest->status);
+    json.addText("source", wordOf(kSourceWords, latest->status.source));
     addLevel(json, latest->status.level);
     json.addText("gauge", wordOf(kGaugeWords, latest->status.gauge));
     return boot::sectionValueOrNone(json.str());

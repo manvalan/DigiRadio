@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A86C-7BA4-DBE7-10CB
+// uses-cert: stamp-file GOLD 8D27-CC73-229A-C097
 /// @file
 /// Host tests of the periodic power status.
 
@@ -378,4 +378,16 @@ TEST(PowerMonitor, ChargesNothingWhileTheChargerCannotBeRead)
     EXPECT_NE(rig.bus.byteAt(power::kRegPowerOnConfig),
               power_test::kChargingConfigByte);
     EXPECT_EQ(rig.keeper.decision().reason, power::ChargeHoldReason::Fault);
+}
+
+// uses-cert: stamp GOLD 7948-89EC-4AB0-1B60
+TEST(PowerMonitor, KeepsTheInputSourceOnlyWhileTheChargerIsRead)
+{
+    MonitorRig rig;
+    rig.bus.setByte(power::kRegStatus, power_test::kUsbHostStatusByte);
+    ASSERT_TRUE(rig.monitor.poll(kStartMs).has_value());
+    EXPECT_EQ(rig.monitor.last().source, power::InputSource::UsbHost);
+    rig.bus.inject({.refusedRead = power::kRegStatus});
+    EXPECT_FALSE(rig.monitor.poll(kStartMs + kExpectedPollMs).has_value());
+    EXPECT_EQ(rig.monitor.last().source, power::InputSource::Unknown);
 }

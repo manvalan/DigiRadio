@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7CCC-A381-C2E3-4333
+// uses-cert: stamp-file GOLD C8F6-1AB1-1C5F-8727
 /// @file
 /// Host tests of the status and fault registers of the BQ25896.
 
@@ -174,4 +174,31 @@ TEST(Bq25896Status, AStatusByteWithoutItsFixedBitIsNeverAStatus)
     const auto status = charger.status();
     ASSERT_FALSE(status.has_value());
     EXPECT_EQ(status.error(), PlatformError::Driver);
+}
+
+// uses-cert: stamp GOLD 3334-E433-EE5E-902C
+TEST(InputSource, IsDecodedFromTheRecordedCodesOfVbusStat)
+{
+    using power::InputSource;
+    const auto of = [](std::uint8_t byte) {
+        return power::inputSourceOf(power::ChargerByte{byte});
+    };
+    EXPECT_EQ(of(power_test::kNoInputStatusByte), InputSource::None);
+    EXPECT_EQ(of(power_test::kUsbHostStatusByte), InputSource::UsbHost);
+    EXPECT_EQ(of(power_test::kAdapterStatusByte), InputSource::Adapter);
+    EXPECT_EQ(of(power_test::kOtgStatusByte), InputSource::Otg);
+    for (const std::uint8_t byte : power_test::kUnrecordedStatusBytes) {
+        EXPECT_EQ(of(byte), InputSource::Unknown) << int{byte};
+    }
+}
+
+// uses-cert: stamp GOLD B175-9048-1529-B844
+TEST(InputSource, IsPartOfTheStatusOfTheCharger)
+{
+    RecordingI2cBus bus;
+    bus.setByte(power::kRegStatus, power_test::kAdapterStatusByte);
+    power::Bq25896 charger{bus};
+    const auto status = charger.status();
+    ASSERT_TRUE(status.has_value());
+    EXPECT_EQ(status->source, power::InputSource::Adapter);
 }

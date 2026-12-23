@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7DF7-606D-1F36-ECEC
+// uses-cert: stamp-file GOLD 6E3E-01D4-CD7B-E3BB
 /// @file
 /// Periodic status of the charger, the gauge and the alert line.
 #pragma once
@@ -28,7 +28,7 @@ enum class ChargerHealth : std::uint8_t {
 
 /// State of the power parts at the last poll. Before the first one,
 /// everything is Unknown.
-// uses-cert: stamp GOLD 8B6C-3D82-9826-ACDA
+// uses-cert: stamp GOLD 9C64-7825-23B2-04B6
 struct PowerStatus {
     /// Health of the charger.
     ChargerHealth charger{ChargerHealth::Unknown};
@@ -43,12 +43,14 @@ struct PowerStatus {
     std::optional<FaultReading> chargerFaults{};
     /// Declared battery, as the charger follows it.
     BatteryFitted battery{BatteryFitted::No};
+    /// Input source the charger declares; Unknown when it was not read.
+    InputSource source{InputSource::Unknown};
 };
 
 /// Keeps the last PowerStatus. The chips are read at most once per
 /// kPowerPoll; the alert line is sampled on every poll, because its
 /// debounce needs samples much closer than that.
-// uses-cert: stamp GOLD 810D-A4B4-AFC1-9C1E
+// uses-cert: stamp GOLD E09F-AD70-629A-DE51
 class PowerMonitor {
 public:
     /// Watches the three parts and drives the charge without reading them

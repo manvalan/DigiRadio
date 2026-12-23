@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A1C5-241D-BD83-8FAA
+// uses-cert: stamp-file GOLD EDB0-3A52-2C63-045F
 /// @file
 /// Host tests of the snapshot cell and of the "power" health member.
 
@@ -89,7 +89,7 @@ TEST(PowerHealth, WritesNullForWhatWasNotRead)
     EXPECT_EQ(textOf(health), power_test::kUnreadPowerText);
 }
 
-// uses-cert: stamp GOLD 50B9-F219-0BC6-90DC
+// uses-cert: stamp GOLD FDBE-EB5D-9BA4-A816
 TEST(PowerHealth, WritesTheChargeTheFaultsAndTheLevel)
 {
     power::PowerHealth health;
@@ -100,6 +100,7 @@ TEST(PowerHealth, WritesTheChargeTheFaultsAndTheLevel)
         {}, power::FaultSet{power::kBatteryFaultBit}};
     snapshot.status.gauge = power::GaugePresence::Present;
     snapshot.status.level = power_test::kShownLevel;
+    snapshot.status.source = power::InputSource::Adapter;
     health.cell().publish(snapshot);
     EXPECT_EQ(textOf(health), power_test::kFaultedPowerText);
 }

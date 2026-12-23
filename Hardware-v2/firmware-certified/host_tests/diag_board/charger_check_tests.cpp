@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9DD5-4843-CA2C-5F08
+// uses-cert: stamp-file GOLD 658E-CA6B-0C95-29DD
 /// @file
 /// Host tests of the check of the charger.
 
@@ -27,13 +27,14 @@ using power::BatteryFitted;
 constexpr core::Instant<core::ms> kStart{diag_test::kFirstReadAt};
 
 /// A status read with the given latched and present faults.
-// uses-cert: stamp GOLD AF3D-38BF-9FFA-DC34
+// uses-cert: stamp GOLD 0D0C-A3ED-C9ED-0285
 power::ChargerStatus withFaults(std::uint8_t latched, std::uint8_t present)
 {
     return {power::ChargePhase::NotCharging,
             power::InputPower::NotGood,
             {power::FaultSet{power::ChargerByte{latched}},
-             power::FaultSet{power::ChargerByte{present}}}};
+             power::FaultSet{power::ChargerByte{present}}},
+            power::InputSource::Unknown};
 }
 
 /// Tells the check that the safe configuration worked.

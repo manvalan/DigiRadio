@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8449-3F10-07E5-77F0
+// uses-cert: stamp-file GOLD E08A-1C90-2455-83D2
 /// @file
 /// Charge phase, input and faults as the BQ25896 reports them.
 #pragma once
@@ -30,6 +30,23 @@ enum class InputPower : std::uint8_t {
     Good,
 };
 
+/// The source VBUS_STAT of REG0B declares.
+enum class InputSource : std::uint8_t {
+    /// No input: the board runs from the battery.
+    None,
+    /// A USB host.
+    UsbHost,
+    /// An adapter.
+    Adapter,
+    /// The charger feeds VBUS itself.
+    Otg,
+    /// A code not recorded for this board, or no reading.
+    Unknown,
+};
+
+/// The source of the VBUS_STAT bits of the byte of REG0B.
+[[nodiscard]] InputSource inputSourceOf(ChargerByte reg0b) noexcept;
+
 /// The two answers of REG0C to two reads in a row (p.45).
 // uses-cert: stamp GOLD C4AE-965A-3C2E-E6DA
 struct FaultReading {
@@ -40,7 +57,7 @@ struct FaultReading {
 };
 
 /// State of the charger at one reading.
-// uses-cert: stamp GOLD 0B99-331B-7802-5F3F
+// uses-cert: stamp GOLD B89F-78E2-AFA0-13C1
 struct ChargerStatus {
     /// Charge phase.
     ChargePhase phase;
@@ -48,6 +65,8 @@ struct ChargerStatus {
     InputPower input;
     /// The two answers of REG0C.
     FaultReading faults;
+    /// The declared input source.
+    InputSource source;
 };
 
 /// Meaning of the byte of REG0B, with the bytes read from REG0C.

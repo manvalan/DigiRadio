@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 55FB-5653-3B2A-5CE1
+// uses-cert: stamp-file GOLD 2D11-1C5D-E4C6-517E
 /// @file
 /// Values that the power tests use. The tests name every number here, so
 /// that no literal other than 0, 1 and 2 appears in a test source.
@@ -111,6 +111,14 @@ constexpr std::uint8_t kForbiddingFaultBytes[] = {0x80, 0x20, 0x30, 0x08,
                                                   0x01, 0x02, 0x04};
 /// REG0C bytes that allow the charge: none, input fault and boost fault.
 constexpr std::uint8_t kAllowedFaultBytes[] = {0x00, 0x10, 0x40};
+/// REG0B bytes of each recorded VBUS_STAT code, fixed bit set: none, USB
+/// host, adapter, OTG.
+constexpr std::uint8_t kNoInputStatusByte = 0x02;
+constexpr std::uint8_t kUsbHostStatusByte = 0x22;
+constexpr std::uint8_t kAdapterStatusByte = 0x42;
+constexpr std::uint8_t kOtgStatusByte = 0xE2;
+/// REG0B bytes with the VBUS_STAT codes not recorded: 3 to 6.
+constexpr std::uint8_t kUnrecordedStatusBytes[] = {0x62, 0x82, 0xA2, 0xC2};
 /// One step of the millisecond clock.
 constexpr core::Delay<core::ms> kTick{1};
 
@@ -119,13 +127,15 @@ constexpr int kSnapshotRounds = 20000;
 /// The member of a snapshot with nothing read.
 constexpr std::string_view kUnreadPowerText =
     R"({"battery_fitted":"no","charge":"unknown","hold_reason":"none",)"
-    R"("faults":null,"soc":null,"cell_mv":null,"gauge":"unknown"})";
+    R"("faults":null,"source":"unknown","soc":null,"cell_mv":null,)"
+    R"("gauge":"unknown"})";
 /// A cell at 57 % and 3912 mV.
 constexpr power::BatteryLevel kShownLevel{
     core::Voltage<core::mV>{3912}, power::StateOfCharge{57 * 256}};
 /// The member of a battery fault with that cell.
 constexpr std::string_view kFaultedPowerText =
     R"({"battery_fitted":"yes","charge":"off","hold_reason":"fault",)"
-    R"("faults":"0x08","soc":57,"cell_mv":3912,"gauge":"present"})";
+    R"("faults":"0x08","source":"adapter","soc":57,"cell_mv":3912,)"
+    R"("gauge":"present"})";
 
 }  // namespace power_test
