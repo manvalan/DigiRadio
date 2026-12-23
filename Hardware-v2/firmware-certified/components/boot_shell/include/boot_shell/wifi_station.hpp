@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E07B-0455-5300-6BF2
+// uses-cert: stamp-file GOLD 0F51-52F7-7A57-19FB
 /// @file
 /// The Wi-Fi station of the board: joins the home network and retries with
 /// the backoff of ReconnectPolicy, driven by the link events.
@@ -23,7 +23,7 @@ namespace boot_shell {
 /// a lost link is joined again after the backoff delay of ReconnectPolicy.
 /// No event handler of the driver is involved. Every join is asked in a turn
 /// of the radio, so that it does not cut a scan short.
-// uses-cert: stamp GOLD 6C51-E95C-4FDB-C82C
+// uses-cert: stamp GOLD 0342-161B-BEB7-CFB2
 class WifiStation final : public boot::IWifi,
                           public boot::IStationRadio,
                           public core::IPeriodic {
@@ -81,7 +81,9 @@ private:
     bool started_ = false;
     Phase phase_ = Phase::NotJoined;
     core::Instant<core::ms> nextJoin_{core::Delay<core::ms>{0}};
-    /// Credentials whose join waits for the turn of the radio.
+    /// Credentials whose join waits for the turn of the radio. No lock:
+    /// only the boot (before the Wi-Fi task starts) and the Wi-Fi task
+    /// touch it. A caller from another task must add one first.
     std::optional<boot::WifiCredentials> pending_;
 };
 
