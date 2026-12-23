@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5E9B-5401-AEB4-DC86
+// uses-cert: stamp-file GOLD 141C-2AB1-C972-D9B8
 /// @file
 /// Collection of the power status.
 #include "power/power_monitor.hpp"
@@ -29,10 +29,10 @@ core::Instant<core::ms> instantOf(std::uint32_t nowMs) noexcept
 }
 
 /// VBUS_GD, or nothing when it cannot be read.
-// uses-cert: stamp GOLD 5992-8B7B-6AEB-3C5F
+// uses-cert: stamp GOLD 3F25-7F63-C025-A879
 std::optional<VbusPresence> vbusOf(Bq25896& charger)
 {
-    const auto vbus = charger.vbus();
+    const auto vbus = charger.adc().vbus();
     if (!vbus.has_value()) {
         return std::nullopt;
     }
@@ -144,14 +144,14 @@ void PowerMonitor::publish()
     }
 }
 
-// uses-cert: stamp GOLD 97B5-5AC0-D5A7-FDD5
+// uses-cert: stamp GOLD 5772-AB53-4EB1-2844
 std::optional<ChargerMeasurements> PowerMonitor::convert()
 {
     std::optional<ChargerMeasurements> taken;
     if (round_.conversion == Conversion::Started) {
-        taken = charger_.measurements().value_or(std::nullopt);
+        taken = charger_.adc().measurements().value_or(std::nullopt);
     }
-    round_.conversion = charger_.startConversion().has_value()
+    round_.conversion = charger_.adc().startConversion().has_value()
         ? Conversion::Started
         : Conversion::None;
     return taken;

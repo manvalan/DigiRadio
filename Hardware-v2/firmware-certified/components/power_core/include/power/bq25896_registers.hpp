@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0FA3-4097-E35D-21EF
+// uses-cert: stamp-file GOLD C652-4D0C-B633-E8AC
 /// @file
 /// Register addresses, fields and safe values of the BQ25896 charger, from
 /// TI datasheet SLUSC76. This file holds values only, so that every number
@@ -36,6 +36,9 @@ constexpr ChargerRegister kRegAdcControl{0x02};
 constexpr ChargerByte kConvStartBit{0x80};
 /// CONV_RATE bit of REG02: set, the ADC converts every second (p.35).
 constexpr ChargerByte kConvRateBit{0x40};
+/// FORCE_DPDM bit of REG02: written 1 it forces a new detection of the
+/// input source, and it clears itself once that is done (p.35).
+constexpr ChargerByte kForceDpdmBit{0x02};
 
 // REG03, p.36: power-on configuration.
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0480-AE6F-074E-48F7
+// uses-cert: stamp-file GOLD 8576-BC43-766B-9414
 /// @file
 /// Confirm cycle: builds the snapshot, asks the policy, applies the answer.
 
@@ -29,10 +29,10 @@ void ConfirmCycle::recheckIfDue(core::Instant<core::ms> now)
     lastRecheck_ = now;
 }
 
-/// The site is asked after the decision, with the progress released: a slow
-/// answer does not hold the route, and the consent it gives is used by the
-/// next step.
-// uses-cert: stamp GOLD B797-2D00-3BB5-D11C
+/// The site is asked after the decision: its answer counts from the next
+/// step. The hook takes the progress itself, so it is asked once decide()
+/// has released it.
+// uses-cert: stamp GOLD D50E-C080-6835-0D9E
 std::expected<void, BootError> ConfirmCycle::step(core::Instant<core::ms> now)
 {
     if (settled_) {
@@ -42,7 +42,7 @@ std::expected<void, BootError> ConfirmCycle::step(core::Instant<core::ms> now)
     }
     recheckIfDue(now);
     const auto decided = decide(now);
-    sources_.conditions.site.askOnceWhenReady();
+    sources_.conditions.site.askUntilApproved();
     return decided;
 }
 

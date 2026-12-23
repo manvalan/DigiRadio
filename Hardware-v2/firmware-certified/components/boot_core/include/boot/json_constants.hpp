@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B6AC-32BF-B0D2-2BB1
+// uses-cert: stamp-file GOLD 707F-27AB-F62F-5662
 /// @file
 /// Syntax tokens, member names and value names of the JSON the device sends.
 #pragma once
@@ -310,6 +310,18 @@ constexpr char kJsonConfirmWindowField[] = "confirm_window_s";
 /// Member with the consent to confirm the running image.
 constexpr char kJsonConfirmConsentField[] = "confirm_consent";
 
+/// Member with who gave the consent in force.
+constexpr char kJsonConfirmConsentFromField[] = "confirm_consent_from";
+
+/// Nobody: the consent is withheld.
+constexpr char kJsonConsentFromNone[] = "none";
+
+/// The owner, on the consent route.
+constexpr char kJsonConsentFromLocal[] = "local";
+
+/// The yes of the release site.
+constexpr char kJsonConsentFromSite[] = "site";
+
 /// Member with the write that marks the boot as stable.
 constexpr char kJsonConfirmStableWriteField[] = "confirm_stable_write";
 
@@ -383,5 +395,18 @@ constexpr char kJsonUnicodePrefix[] = "\\u00";
 /// First character a JSON string may hold as it is; those below are
 /// control characters.
 constexpr unsigned char kJsonFirstPlain = 0x20;
+
+/// Member of the health card about the copy of the network, and its fields.
+constexpr char kJsonSafeCopyField[] = "safe_copy";
+constexpr char kJsonCopiedField[] = "copied";
+constexpr char kJsonReasonField[] = "reason";
+
+/// The states of the copy, as the health card names them.
+constexpr char kJsonCopyNotSettled[] = "not_settled";
+constexpr char kJsonCopyCopied[] = "copied";
+constexpr char kJsonCopySameAlready[] = "same_already";
+constexpr char kJsonCopyTooLong[] = "too_long";
+constexpr char kJsonCopyOtaInProgress[] = "ota_in_progress";
+constexpr char kJsonCopyStoreFailed[] = "store_failed";
 
 }  // namespace boot

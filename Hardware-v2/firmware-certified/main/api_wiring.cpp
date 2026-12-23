@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AC24-04B2-1067-4151
+// uses-cert: stamp-file GOLD C316-6DE8-BA43-428B
 /// @file
 /// Composition of the application API: its routes, the stand-ins of the
 /// parts not composed yet and the worker of the long routes.
@@ -91,7 +91,7 @@ net_shell::SystemApiEndpoints systemRoutesOf(ApiSide& api)
 /// The routes of the application API: diagnostics, analog, tuner, audio
 /// profile, saved stations and system are composed; the long ones are in
 /// longPartsOf().
-// uses-cert: stamp GOLD 7E92-4215-4757-BDD0
+// uses-cert: stamp GOLD 4873-0671-8D01-19CF
 net_shell::ApiEndpoints routesOf(ApiSide& api)
 {
     boot::IEndpoint& none = api.notComposed.plain;
@@ -100,7 +100,7 @@ net_shell::ApiEndpoints routesOf(ApiSide& api)
         .audio = audioRoutesOf(api),
         .stations = {api.play.stations.list, api.play.stations.remove,
                      api.play.stations.reorder, api.play.stations.reset,
-                     none},
+                     api.play.stations.recall.tune},
         .diag = api.board.diag.endpoint,
         .analog = {api.analog.on, api.analog.off, api.analog.autoOn,
                    api.analog.autoOff},
@@ -173,15 +173,15 @@ BoardRoutes::BoardRoutes(const ServicesParts& parts,
 
 /// The routes read the diagnostics and the analog side; the server takes
 /// every route, the long ones through the worker.
-// uses-cert: stamp GOLD D90F-542B-91AF-3DD0
+// uses-cert: stamp GOLD 20BF-B7FF-58ED-6BAC
 ApiSide::ApiSide(const ServicesParts& parts, PowerStores& power,
-                 const PlayPorts& ports, const SystemSources& start)
-    : board(parts, start, gate, power),
+                 const PlayPorts& ports, const ApiStart& start)
+    : board(parts, start.system, gate, power),
       analog(api::AnalogPowerPorts{power.dispatcher, power.side.control(),
                                    parts.link.clock, gate},
              api::AnalogAutoPorts{power.dispatcher, power.preference, gate}),
       play(ports, gate),
-      longWork(parts.link.tasks, parts.run),
+      longWork(start.longWork),
       server(parts.http, routesOf(*this), longPartsOf(*this))
 {
 }

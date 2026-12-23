@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 13CA-9E8A-94C5-54C7
+// uses-cert: stamp-file GOLD BF58-AE86-EE11-0C8B
 /// @file
 /// The confirm loop: one period at a time, with the stop condition asked
 /// before each one.
@@ -68,11 +68,11 @@ void ConfirmTask::tick()
 }
 
 /// The task runs the entry with this object as its context.
-// uses-cert: stamp GOLD 69A1-88F1-84B1-BFBD
+// uses-cert: stamp GOLD 8807-E6C3-15A7-C437
 TaskSpec ConfirmTask::spec() noexcept
 {
     return TaskSpec{&ConfirmTask::entry, this, kConfirmTaskName,
-                    kConfirmTaskStackWords, kConfirmTaskPriority};
+                    kConfirmTaskStackBytes, kConfirmTaskPriority};
 }
 
 }  // namespace boot_shell

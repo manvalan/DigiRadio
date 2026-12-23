@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FF62-E8F7-9223-F46B
+// uses-cert: stamp-file GOLD 7EC0-237B-8BE8-58EA
 /// @file
 /// Safe charge configuration of the BQ25896.
 #include "power/bq25896.hpp"
@@ -18,13 +18,6 @@ constexpr FieldWrite kWatchdogOff = FieldWrite::within(
     kRegTimerControl, kWatchdogMask,
     ChargerByte{kWatchdogDisabledCode << kWatchdogShift});
 
-/// One single conversion asked, the continuous one off.
-constexpr FieldWrite kSingleConversion = FieldWrite::within(
-    kRegAdcControl,
-    ChargerByte{static_cast<std::uint8_t>(
-        kConvStartBit.value() | kConvRateBit.value())},
-    kConvStartBit);
-
 /// The lowest system voltage of the board.
 constexpr FieldWrite kSafeSysMinField = FieldWrite::within(
     kRegPowerOnConfig, kSysMinMask,
@@ -37,26 +30,6 @@ BootIdentity bootIdentityOf(ChargerIdentity identity) noexcept
     return identity == ChargerIdentity::Confirmed
         ? BootIdentity::Identified
         : BootIdentity::NotIdentified;
-}
-
-/// Reads REG0E, REG0F, REG11 and REG12, in this order.
-// uses-cert: stamp GOLD EC67-2324-843F-D1EB
-platform::PlatformResult<AdcBytes> readAdc(Bq25896Io& io)
-{
-    constexpr std::array registers{
-        kRegBatteryAdc, kRegSystemAdc, kRegInputAdc, kRegCurrentAdc};
-    AdcBytes bytes{ChargerByte{0}, ChargerByte{0}, ChargerByte{0},
-                   ChargerByte{0}};
-    auto next = bytes.begin();
-    for (const ChargerRegister reg : registers) {
-        const auto read = io.read(reg);
-        if (!read.has_value()) {
-            return std::unexpected(read.error());
-        }
-        *next = *read;
-        ++next;
-    }
-    return bytes;
 }
 
 /// Reads REG0C twice: the latched faults, then the present ones.
@@ -92,7 +65,7 @@ platform::PlatformResult<StartupReport> readStartupReport(
 
 }  // namespace
 
-// uses-cert: stamp GOLD 2CA5-FF62-0200-00DD
+// uses-cert: stamp GOLD B0D1-4770-550A-554B
 platform::PlatformResult<StartupReport> Bq25896::configureSafeCharge(
     const ChargeLimit& limit)
 {
@@ -104,7 +77,7 @@ platform::PlatformResult<StartupReport> Bq25896::configureSafeCharge(
     return report;
 }
 
-// uses-cert: stamp GOLD E08F-41CF-4F40-F928
+// uses-cert: stamp GOLD 7E5B-D025-BFBF-648E
 platform::PlatformResult<StartupReport> Bq25896::applySafeCharge(
     const ChargeLimit& limit)
 {
@@ -122,7 +95,7 @@ platform::PlatformResult<StartupReport> Bq25896::applySafeCharge(
     return std::unexpected(applied.error());
 }
 
-// uses-cert: stamp GOLD AB9B-EE55-B7E1-7590
+// uses-cert: stamp GOLD D228-DBFA-F36E-3EA2
 platform::PlatformResult<ChargerStatus> Bq25896::status()
 {
     const platform::PlatformStatus known = io_.confirmIdentity();
@@ -143,7 +116,7 @@ platform::PlatformResult<ChargerStatus> Bq25896::status()
     return decodeStatus(*state, *faults);
 }
 
-// uses-cert: stamp GOLD A656-B997-F5A2-02B3
+// uses-cert: stamp GOLD 2C61-D483-2FD1-50FA
 platform::PlatformStatus Bq25896::setCharge(ChargeEnable enable)
 {
     const platform::PlatformStatus safe = enable == ChargeEnable::Enabled
@@ -160,7 +133,7 @@ platform::PlatformStatus Bq25896::setCharge(ChargeEnable enable)
     return safe.has_value() ? kept : safe;
 }
 
-// uses-cert: stamp GOLD 74C9-364E-9FAB-7041
+// uses-cert: stamp GOLD B390-060A-1DC5-050E
 platform::PlatformStatus Bq25896::applySafeSettings(const ChargeLimit& limit)
 {
     const FieldWrite current = FieldWrite::within(
@@ -184,7 +157,7 @@ platform::PlatformStatus Bq25896::applySafeSettings(const ChargeLimit& limit)
     return status;
 }
 
-// uses-cert: stamp GOLD 944E-9B87-24A7-5DAD
+// uses-cert: stamp GOLD D0B8-2D60-2A07-DC6B
 platform::PlatformStatus Bq25896::verifyChargeLimits()
 {
     const auto current = io_.read(kRegChargeCurrent);
@@ -195,42 +168,6 @@ platform::PlatformStatus Bq25896::verifyChargeLimits()
         return std::unexpected(platform::PlatformError::Driver);
     }
     return io_.verify(kWatchdogOff);
-}
-
-// uses-cert: stamp GOLD 2095-69FB-FCB6-9A8D
-platform::PlatformStatus Bq25896::startConversion()
-{
-    return io_.update(kSingleConversion);
-}
-
-platform::PlatformResult<std::optional<ChargerMeasurements>>
-// uses-cert: stamp GOLD 1851-CD2E-4E11-7C2E
-Bq25896::measurements()
-{
-    const auto control = io_.read(kRegAdcControl);
-    if (!control.has_value()) {
-        return std::unexpected(control.error());
-    }
-    if ((control->value() & kConvStartBit.value()) != 0) {
-        return std::nullopt;
-    }
-    const auto bytes = readAdc(io_);
-    if (!bytes.has_value()) {
-        return std::unexpected(bytes.error());
-    }
-    return decodeMeasurements(*bytes);
-}
-
-// uses-cert: stamp GOLD 9201-E73B-2DC6-4689
-platform::PlatformResult<VbusPresence> Bq25896::vbus()
-{
-    const auto input = io_.read(kRegInputAdc);
-    if (!input.has_value()) {
-        return std::unexpected(input.error());
-    }
-    return (input->value() & kVbusGoodBit.value()) != 0
-        ? VbusPresence::Present
-        : VbusPresence::Absent;
 }
 
 }  // namespace power

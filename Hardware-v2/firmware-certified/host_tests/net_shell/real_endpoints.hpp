@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0A50-9C56-C690-AC50
+// uses-cert: stamp-file GOLD 1CF5-BDB4-A1CA-E4A9
 /// @file
 /// Every real endpoint of net_api over its fake port, as the ApiServer tests
 /// compose them.
@@ -181,24 +181,26 @@ struct WifiSide {
 };
 
 /// The fakes the version route reads.
-// uses-cert: stamp GOLD 240A-ABF2-BC23-947A
+// uses-cert: stamp GOLD AADE-4758-D15B-D257
 struct VersionFakes {
     api_test::FakeRunningImage image;
     api_test::FakeStationAddress station;
     api_test::FakeSafeApName safeAp;
     api_test::FakeTrialProgress trial;
     api_test::FakeSiteApprovalStatus site;
+    api_test::FakeSafeNetworkStatus safeNetwork;
     api::ComposedFeatures features{api::kRouteGroups};
 };
 
 /// The real alias of the recovery over a fake recovery.
-// uses-cert: stamp GOLD 3B0E-9E90-554B-4247
+// uses-cert: stamp GOLD 2873-F259-EAA9-BB85
 struct SystemSide {
-    // uses-cert: stamp GOLD 7222-D24B-F635-B905
+    // uses-cert: stamp GOLD 836E-2938-135F-AF7C
     explicit SystemSide(Ports& ports)
         : safe(recovery, ports.gate), power(standby, ports.gate),
           version({about.image, about.station, ports.gate, about.safeAp,
-                   about.trial, about.site, about.features})
+                   about.trial, {about.site, about.safeNetwork},
+                   about.features})
     {
     }
 

@@ -1,19 +1,17 @@
-// uses-cert: stamp-file GOLD CD91-A104-BABE-7F50
+// uses-cert: stamp-file GOLD 5BF6-E3D5-7153-492C
 /// @file
 /// Driver of the BQ25896 charger: safe charge configuration and status.
 #pragma once
 
-#include <array>
 #include <atomic>
-#include <cstddef>
 #include <cstdint>
 #include <optional>
 
 #include "platform/i2c_bus.hpp"
 #include "platform/platform_error.hpp"
+#include "power/bq25896_adc.hpp"
 #include "power/bq25896_io.hpp"
 #include "power/charge_limit.hpp"
-#include "power/charger_measurements.hpp"
 #include "power/charger_status.hpp"
 
 namespace power {
@@ -58,7 +56,7 @@ enum class ChargeEnable : std::uint8_t {
 /// the chip did not do what the driver asked. A chip whose REG14 does not
 /// name a BQ25896, or cannot be read, is never written: not even to turn
 /// the charge off.
-// uses-cert: stamp GOLD 53E5-1840-35C2-3135
+// uses-cert: stamp GOLD 0D5F-21A2-B03E-AB65
 class Bq25896 {
 public:
     /// Uses the bus without talking to the charger yet.
@@ -105,19 +103,9 @@ public:
     /// returns why it could not enable it.
     [[nodiscard]] platform::PlatformStatus setCharge(ChargeEnable enable);
 
-    /// Starts one ADC conversion: CONV_START 1 and CONV_RATE 0 in REG02,
-    /// the other bits kept, both read back (p.35). It does not wait. With
-    /// the battery only, the ADC works above SYS_MIN (p.25).
-    [[nodiscard]] platform::PlatformStatus startConversion();
-
-    /// The results of the conversion asked before; nothing while
-    /// CONV_START still reads 1. The caller asks only after a start that
-    /// succeeded: otherwise the registers hold no measurement of its own.
-    [[nodiscard]] platform::PlatformResult<
-        std::optional<ChargerMeasurements>> measurements();
-
-    /// VBUS_GD of REG11, read now (p.48).
-    [[nodiscard]] platform::PlatformResult<VbusPresence> vbus();
+    /// The ADC of this charger, over the same identified register access.
+    // uses-cert: stamp GOLD F9AB-D7DF-E5FE-9EB4
+    [[nodiscard]] Bq25896Adc adc() noexcept { return Bq25896Adc{io_}; }
 
 private:
     /// The configuration of configureSafeCharge().

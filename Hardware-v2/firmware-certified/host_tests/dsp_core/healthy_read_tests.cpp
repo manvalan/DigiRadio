@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FA2E-FF3F-0F78-E9B6
+// uses-cert: stamp-file GOLD AD16-BBFB-0B36-8941
 /// @file
 /// Host tests of the rules that decide whether a register read proves
 /// anything: a silent chip never passes.
@@ -8,6 +8,7 @@
 #include <gtest/gtest.h>
 
 #include "dsp/healthy_read.hpp"
+#include "core_status_test_constants.hpp"
 #include "dsp_test_constants.hpp"
 
 namespace {
@@ -88,14 +89,32 @@ TEST(PllCheck, CausesAreTold)
               dsp::DspError::Spi);
 }
 
-/// Only the running value passes the core check; a bus error never does.
-// uses-cert: stamp GOLD B4FF-7539-09D2-C8E0
-TEST(CoreCheck, OnlyTheRunningValuePasses)
+/// Running, sleeping and stalled pass, whatever the bits above the state.
+// uses-cert: stamp GOLD 89A7-3283-FC15-CC9C
+TEST(CoreCheck, EveryRunningStatePasses)
 {
-    EXPECT_TRUE(
-        dsp::verifyCoreRunning(Raw{dsp::test::kCoreRunning}).has_value());
-    EXPECT_EQ(dsp::verifyCoreRunning(Raw{dsp::test::kOtherHealthy}).error(),
-              dsp::DspError::CoreNotRunning);
+    for (const std::uint16_t word : dsp::test::kRunningCoreWords) {
+        EXPECT_TRUE(dsp::verifyCoreRunning(Raw{word}).has_value()) << word;
+    }
+}
+
+/// Any other state is a core that does not run.
+// uses-cert: stamp GOLD C3D3-6B81-97CB-0652
+TEST(CoreCheck, OtherStatesDoNotPass)
+{
+    for (const std::uint16_t word : dsp::test::kIdleCoreWords) {
+        const auto result = dsp::verifyCoreRunning(Raw{word});
+        ASSERT_FALSE(result.has_value()) << word;
+        EXPECT_EQ(result.error(), dsp::DspError::CoreNotRunning) << word;
+    }
+}
+
+/// A silent chip is unhealthy and a bus error keeps its cause.
+// uses-cert: stamp GOLD D0E0-AC16-8D42-E27F
+TEST(CoreCheck, SilentAndUnreadNeverPass)
+{
+    EXPECT_EQ(dsp::verifyCoreRunning(Raw{dsp::test::kSilentHigh}).error(),
+              dsp::DspError::Unhealthy);
     EXPECT_EQ(dsp::verifyCoreRunning(Raw{dsp::test::kSilentLow}).error(),
               dsp::DspError::Unhealthy);
     EXPECT_EQ(dsp::verifyCoreRunning(busFailure()).error(),

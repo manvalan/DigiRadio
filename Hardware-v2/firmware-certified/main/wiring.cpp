@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8853-98D7-A839-287F
+// uses-cert: stamp-file GOLD 5BAE-7C15-6D2C-2522
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -104,7 +104,7 @@ boot::ConfirmConditions conditionsOf(Confirmation& confirmation)
 
 /// Members the components add to the health card. The list cannot be
 /// refused: each section has its own name, not one of the card's.
-// uses-cert: stamp GOLD 8334-2EE8-A094-6254
+// uses-cert: stamp GOLD B59A-5E7D-F32F-E8CC
 boot::HealthSections healthSections(const Foundations& base,
                                     const HealthMembers& members,
                                     const boot::IHealthSection& power)
@@ -112,7 +112,8 @@ boot::HealthSections healthSections(const Foundations& base,
     const auto list = std::to_array<const boot::IHealthSection*>(
         {&base.bluetooth.section, &base.confirmation.section,
          &members.recovery, &members.record, &members.radioSection,
-         &members.apSection, &members.services, &power});
+         &members.apSection, &members.services, &power,
+         &base.maintenance.start.safeCopy.section});
     static_assert(std::tuple_size_v<decltype(list)> <=
                   boot::kMaxHealthSections);
     return boot::HealthSections::create(list).value_or(
@@ -250,7 +251,7 @@ Diagnostics::Diagnostics(const DiagnosticsParts& parts)
 
 /// The health source is bound to the bridge of the web side, so that the
 /// health route answers from the same source the confirm policy reads.
-// uses-cert: stamp GOLD A4CA-FD78-AF0F-69C9
+// uses-cert: stamp GOLD C399-F935-85B6-3249
 Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation)
     : image(parts.storage.ota),
       health(liveSources(parts),
@@ -261,7 +262,8 @@ Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation)
               boot_shell::ConfirmTaskParts{
                   app, parts.link.monitor, parts.link.clock,
                   parts.link.delay, run}),
-      wifiWork(WifiWorkParts{parts.link, parts.maintenance, parts.roaming}),
+      wifiWork(WifiWorkParts{parts.link, parts.maintenance, parts.roaming,
+                             parts.persistence, parts.storage.nvs}),
       wifiTask(parts.link.tasks, wifiParts(parts.link, wifiWork.all, run),
                wifiPlan())
 {
@@ -288,11 +290,11 @@ PowerStores::PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs,
 }
 
 /// The task beats in the link monitor and ticks the power side.
-// uses-cert: stamp GOLD 5202-07EE-833D-67AF
+// uses-cert: stamp GOLD C3C7-B98F-8C3D-BDFA
 Services::Services(const ServicesParts& parts, const ServicesViews& views)
     : power(parts.platform, parts.storage.nvs, views.power),
-      mdns(views.stack),
-      audio(parts, views.analog, mdns.paced),
+      upkeep(parts, views),
+      audio(parts, views.analog, upkeep.work),
       loop(power.side, audio.loop),
       task(parts.link.tasks,
            boot_shell::PeriodicParts{loop.work, parts.link.monitor,
@@ -305,20 +307,12 @@ Services::Services(const ServicesParts& parts, const ServicesViews& views)
       radio(parts, views.analog),
       api(parts, power,
           PlayPorts{audio.ports.tuner, audio.ports.audio, radio.scan,
-                    StationPorts{audio.services.library.stations,
-                                 audio.services.library.stations},
+                    stationPortsOf(audio, parts.link.clock),
                     views.bluetooth},
-          views.system)
+          ApiStart{views.system, upkeep.longWork})
 {
 }
 
-/// The name is read from the station address once the stack runs.
-// uses-cert: stamp GOLD 9BCB-11F8-D85D-226D
-MdnsSide::MdnsSide(const boot::NetworkStackStatusCell& stack) noexcept
-    : announcement(api, mac, stack),
-      paced(announcement, kMdnsRetryPeriod)
-{
-}
 
 /// The groups every other group stands on, in dependency order.
 // uses-cert: stamp GOLD 0A8A-C5E9-4C71-AC70
@@ -359,24 +353,28 @@ BleSide::BleSide(const BleSideParts& parts)
 
 namespace {
 
-/// What the services read of the start, with where the power is published.
-// uses-cert: stamp GOLD EB20-D7DC-C89D-9D47
-ServicesViews viewsOf(Foundations& base, Web& web, RadioSeams& radio)
+/// What the services read of the groups built before them.
+// uses-cert: stamp GOLD 0B82-9D72-325D-2C57
+ServicesViews servicesViews(Foundations& base, Web& web, Seams& seams)
 {
-    return ServicesViews{
-        base.maintenance.start.stackStatus,
-        base.confirmation.analog,
-        SystemSources{base.confirmation, base.maintenance.stores.sink,
-                      base.roaming.update, web.recoveryEndpoint,
-                      base.maintenance.start.apState, radio.scan},
-        base.bluetooth.speaker.ports(),
-        web.power.cell()};
+    return ServicesViews{base.maintenance.start.stackStatus,
+                         base.confirmation.analog,
+                         SystemSources{base.confirmation,
+                                       base.maintenance.stores.sink,
+                                       base.roaming.update,
+                                       web.recoveryEndpoint,
+                                       base.maintenance.start.apState,
+                                       seams.radio.scan,
+                                       base.maintenance.start.safeCopy.cell},
+                         base.confirmation.gate.site.job,
+                         base.bluetooth.speaker.ports(),
+                         web.power.cell()};
 }
 
 }  // namespace
 
 /// Builds the groups in the order they depend on each other.
-// uses-cert: stamp GOLD 4AD7-25D2-3AD1-8433
+// uses-cert: stamp GOLD 60C2-004E-40E9-D6C9
 Board::Board()
     : base(seams),
       web(base, seams.radio),
@@ -388,7 +386,7 @@ Board::Board()
       services(ServicesParts{base.platform, seams.storage, base.link,
                              supervision.run, seams.radio.http, diagnostics,
                              web.members.identity},
-               viewsOf(base, web, seams.radio)),
+               servicesViews(base, web, seams)),
       ble(BleSideParts{base.maintenance, base.bluetooth, web, base.link,
                      supervision})
 {
@@ -448,7 +446,7 @@ void runPlatformSteps(Board& board)
 /// continue.
 /// U3 is looked at before the services task, which watches it.
 /// The alert line is made an input first: R11 pulls it up.
-// uses-cert: stamp GOLD B62E-BE82-A88C-3955
+// uses-cert: stamp GOLD 2D39-2B08-7B93-AFA4
 void startServices(Board& board)
 {
     static_cast<void>(board.base.platform.charge.alertPin.releaseToHighZ());
@@ -462,7 +460,7 @@ void startServices(Board& board)
                       &services.power.status}});
     services.loop.u3.start(board.base.link.clock);
     static_cast<void>(services.task.start());
-    static_cast<void>(services.api.longWork.worker.start());
+    static_cast<void>(services.upkeep.longWork.worker.start());
     static_cast<void>(services.api.server.start());
 }
 

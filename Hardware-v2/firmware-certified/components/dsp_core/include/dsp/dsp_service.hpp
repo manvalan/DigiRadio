@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C871-5DC4-BD87-0990
+// uses-cert: stamp-file GOLD 52DD-4FCF-A746-7FB3
 /// @file
 /// The composition step of the ADAU1452: brings the chip up once when the
 /// analog supply is on. It never switches that supply, never writes an
@@ -73,7 +73,7 @@ struct ProgramHooks {
 /// One attempt for each time the analog supply comes on, then watch over
 /// the running core. step() and core() belong to the task that owns the SPI
 /// bus; state(), lastError() and heartbeat() may be asked from any task.
-// uses-cert: stamp GOLD DC6A-0631-633F-14E9
+// uses-cert: stamp GOLD B43A-89F1-50D0-EA67
 class DspService final {
 public:
     /// Starts in AnalogOff and touches nothing. The ports, the probe and the
@@ -105,9 +105,8 @@ public:
     /// as after a power-on. Nothing changes unless the chip was lent.
     void endMaintenance();
 
-    /// What is known of the core.
-    // uses-cert: stamp GOLD 9349-119D-1BF3-CD7E
-    [[nodiscard]] CoreView core() const { return watch_.view(); }
+    /// What is known of the core, with the words the chip last gave.
+    [[nodiscard]] CoreView core() const;
 
     /// Where the service stands.
     // uses-cert: stamp GOLD E1DB-3BC3-685E-5CC5
