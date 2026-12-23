@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3F9E-A0EA-DD10-A896
+// uses-cert: stamp-file GOLD C79F-D3DF-5A09-76A0
 /// @file
 /// A release site that answers with what the test chose.
 #pragma once
@@ -14,20 +14,23 @@
 namespace api_test {
 
 /// What was last asked of the site.
-// uses-cert: stamp GOLD 6718-DE24-73D2-FC16
+// uses-cert: stamp GOLD BE6D-5872-C94C-095F
 struct SiteAsked {
     /// Keeps one question.
-    // uses-cert: stamp GOLD 1CE5-BBD5-FAB3-B4F0
+    // uses-cert: stamp GOLD 4A37-5CE3-EEE0-A08C
     void note(const api::SiteUrl& asked, std::size_t room)
     {
         url = asked.text();
         capacity = room;
+        ++times;
     }
 
     /// The URL asked.
     std::string url;
     /// The size of the buffer given.
     std::size_t capacity = 0;
+    /// Questions so far.
+    int times = 0;
 };
 
 /// Serves one body, or one failure, and keeps what was asked.

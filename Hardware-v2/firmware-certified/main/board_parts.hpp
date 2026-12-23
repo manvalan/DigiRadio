@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D117-2804-82E2-F8DE
+// uses-cert: stamp-file GOLD CA7C-19CA-3832-56FC
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -23,6 +23,7 @@
 #include "composition/app_identity_cache.hpp"
 #include "diag_board/analog_gate_check.hpp"
 #include "composition/mdns_periodic.hpp"
+#include "composition/site_read_periodic.hpp"
 #include "composition/sta_mac.hpp"
 #include "composition/late_radio_scan.hpp"
 #include "composition/late_tuner_control.hpp"
@@ -375,16 +376,25 @@ struct BoardRoutes {
     SystemRoutes system;
 };
 
+/// What the API takes of the start besides the parts of the services.
+// uses-cert: stamp GOLD 9E61-B74B-879D-AC19
+struct ApiStart {
+    /// What the system routes take.
+    const SystemSources& system;
+    /// The long worker, built before the API.
+    LongSide& longWork;
+};
+
 /// The application API of this image: diagnostics, analog, tuner, seek,
 /// station search, Bluetooth and system. The other routes, long ones
 /// included, answer 503 not_composed until the stage that composes them;
 /// GET / serves the board or the setup page.
-// uses-cert: stamp GOLD 0D83-AEA1-07ED-F353
+// uses-cert: stamp GOLD 7DD9-C6F2-8A31-6A69
 struct ApiSide {
     /// Builds the routes over the power side, the diagnostics and the
     /// ports of what plays.
     ApiSide(const ServicesParts& parts, PowerStores& power,
-            const PlayPorts& ports, const SystemSources& start);
+            const PlayPorts& ports, const ApiStart& start);
 
     /// The answers of the routes not composed yet.
     NotComposed notComposed;
@@ -397,14 +407,14 @@ struct ApiSide {
     /// The tuner routes and the audio profile.
     PlayRoutes play;
     /// The worker of the long routes.
-    LongSide longWork;
+    LongSide& longWork;
     /// Adds the routes to the server; started after the boot server.
     net_shell::ApiServer server;
 };
 
 /// What the services read of the start: the network stack, the analog gate
 /// and the Bluetooth speaker.
-// uses-cert: stamp GOLD 0B70-6A78-5646-D623
+// uses-cert: stamp GOLD C7C8-41B3-3FCB-DAEF
 struct ServicesViews {
     /// Whether the network stack started.
     const boot::NetworkStackStatusCell& stack;
@@ -412,6 +422,8 @@ struct ServicesViews {
     const analog_views::AnalogGateView& analog;
     /// What the system routes of the API take.
     SystemSources system;
+    /// The read of the release site, submitted to the long worker.
+    composition::SiteReadJob& siteJob;
     /// The Bluetooth speaker, built with the board.
     BtPorts bluetooth;
 };
@@ -433,9 +445,27 @@ struct MdnsSide {
     boot::ThrottledPeriodic paced;
 };
 
+/// The slow works of the services loop that are not of the services: the
+/// announcement and the read of the release site, with the long worker that
+/// runs it and the long routes.
+// uses-cert: stamp GOLD 2214-662A-E3BD-63D1
+struct UpkeepSide {
+    /// Builds them; starts nothing.
+    UpkeepSide(const ServicesParts& parts, const ServicesViews& views);
+
+    /// The announcement on the local network.
+    MdnsSide mdns;
+    /// The worker of the long routes and of the read of the site.
+    LongSide longWork;
+    /// Submits the read while the image is on trial and the network is up.
+    composition::SiteReadPeriodic siteRead;
+    /// The announcement, then the read.
+    boot::PeriodicPair work;
+};
+
 /// The services task, the power side and the loop it ticks, and the
 /// application API.
-// uses-cert: stamp GOLD 5D22-1BD9-4691-3C5A
+// uses-cert: stamp GOLD C54D-466C-055C-9EB7
 struct Services {
     /// Builds the power side, the loop, the task, the radio side
     /// and the API over the views of the start; starts nothing.
@@ -443,8 +473,8 @@ struct Services {
 
     /// The power side.
     PowerStores power;
-    /// The announcement on the local network.
-    MdnsSide mdns;
+    /// The announcement, the long worker and the read of the release site.
+    UpkeepSide upkeep;
     /// SPI2, the DSP and the services of the radio; before the loop, whose
     /// work ends in them.
     AudioSide audio;

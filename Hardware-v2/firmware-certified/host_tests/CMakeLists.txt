@@ -2061,6 +2061,12 @@ target_link_libraries(long_route_tests PRIVATE net_shell_logic
   boot_shell_fakes GTest::gtest_main Threads::Threads)
 add_test(NAME long_route_tests COMMAND long_route_tests)
 
+add_executable(long_worker_job_tests net_shell/long_worker_job_tests.cpp)
+target_include_directories(long_worker_job_tests PRIVATE boot_shell)
+target_link_libraries(long_worker_job_tests PRIVATE net_shell_logic
+  boot_shell_fakes GTest::gtest_main Threads::Threads)
+add_test(NAME long_worker_job_tests COMMAND long_worker_job_tests)
+
 add_executable(mdns_announcer_tests net_shell/mdns_announcer_tests.cpp)
 target_link_libraries(mdns_announcer_tests PRIVATE net_shell_logic
   GTest::gtest_main)
@@ -4086,3 +4092,27 @@ add_executable(wifi_station_joined_tests
 target_link_libraries(wifi_station_joined_tests PRIVATE boot_shell_fakes
   GTest::gtest_main)
 add_test(NAME wifi_station_joined_tests COMMAND wifi_station_joined_tests)
+
+# ---- the read of the release site, on the long worker ----
+target_sources(composition PRIVATE
+  ../components/composition/src/site_read_job.cpp
+  ../components/composition/src/site_read_schedule.cpp
+  ../components/composition/src/site_read_periodic.cpp)
+target_link_libraries(composition PUBLIC net_api net_shell_logic)
+
+add_executable(site_read_tests composition/site_read_tests.cpp)
+target_include_directories(site_read_tests PRIVATE net_api)
+target_link_libraries(site_read_tests PRIVATE composition GTest::gtest_main
+  Threads::Threads)
+add_test(NAME site_read_tests COMMAND site_read_tests)
+
+# ---- the state of the safe network, as the update page reads it ----
+target_sources(composition PRIVATE
+  ../components/composition/src/safe_network_status_adapter.cpp)
+
+add_executable(safe_network_status_adapter_tests
+  composition/safe_network_status_adapter_tests.cpp)
+target_link_libraries(safe_network_status_adapter_tests PRIVATE composition
+  GTest::gtest_main)
+add_test(NAME safe_network_status_adapter_tests
+  COMMAND safe_network_status_adapter_tests)

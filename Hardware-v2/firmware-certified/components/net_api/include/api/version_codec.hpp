@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C459-E9A1-F9A0-CABB
+// uses-cert: stamp-file GOLD DFB3-08A2-F9A6-B3F7
 /// @file
 /// JSON of GET /api/system/version.
 #pragma once
@@ -10,6 +10,7 @@
 
 #include "api/running_image.hpp"
 #include "api/safe_ap_name.hpp"
+#include "api/safe_network_status.hpp"
 #include "api/site_approval_status.hpp"
 #include "api/trial_progress.hpp"
 #include "core/ids.hpp"
@@ -17,7 +18,7 @@
 namespace api {
 
 /// What the version answer says.
-// uses-cert: stamp GOLD 338B-98D7-01B3-D5D9
+// uses-cert: stamp GOLD AD3C-FA65-13B2-01F3
 struct VersionAnswer {
     /// The running image.
     RunningImageView image;
@@ -29,15 +30,19 @@ struct VersionAnswer {
     std::optional<TrialProgressView> trial;
     /// What the release site last answered.
     SiteApprovalOutcome siteApproval;
+    /// Whether the safe image has the home network.
+    SafeNetworkState safeNetwork;
 };
 
 /// {"board","project","version","sha256","elf_sha256","slot","trial","ip",
 /// "safe_ap","trial_audio_s","trial_required_s","checks_pending",
-/// "site_approval","features"}; sha256 is the digest appended to the running
-/// image, elf_sha256 information only; ip is null while the station has no
-/// address, trial_audio_s
-/// once confirmed. site_approval is "not_checked", "approved", "not_listed",
-/// "unreachable" or "invalid".
+/// "site_approval","safe_network","safe_network_reason","features"}.
+/// sha256 is the digest appended to the running image, elf_sha256
+/// information only; ip is null while the station has no address,
+/// trial_audio_s once confirmed. site_approval is "not_checked", "approved",
+/// "not_listed", "unreachable" or "invalid". safe_network is "copied" or
+/// "not_copied"; safe_network_reason is null when copied, else "not_tried",
+/// "ssid_too_long", "key_is_hex64", "store_failed" or "value_not_copyable".
 [[nodiscard]] std::string serializeVersion(
     const VersionAnswer& answer,
     std::span<const std::string_view> features);
