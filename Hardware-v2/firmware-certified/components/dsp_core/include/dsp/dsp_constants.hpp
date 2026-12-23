@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 968A-67D4-E468-B90D
+// uses-cert: stamp-file GOLD 9932-43C0-1B64-FACF
 /// @file
 /// Register addresses, memory zones and limits of the ADAU1452 (data sheet
 /// Rev. D). Values only: no function lives here.
@@ -107,6 +107,13 @@ constexpr std::uint16_t kCoreStateSleeping = 3;
 
 /// State of a core stalled briefly.
 constexpr std::uint16_t kCoreStateStalled = 4;
+
+/// Longest time the start waits for the core to be seen running: the board
+/// reference waits for it, as the core can start after the download ends.
+constexpr std::uint32_t kCoreStatusWindowMs = 100;
+
+/// Time between two reads of CORE_STATUS within that window.
+constexpr std::uint32_t kCoreStatusPollMs = 1;
 
 /// Wait after a write to HIBERNATE or START_CORE, before the chip is used
 /// again: same legacy file, lines 405-411.

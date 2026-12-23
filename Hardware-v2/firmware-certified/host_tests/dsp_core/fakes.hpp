@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 14CA-AB9A-35DE-D2C5
+// uses-cert: stamp-file GOLD 625C-5A5E-52D4-EB9C
 /// @file
 /// In-memory fakes of the ADAU1452 ports. Pins, delay and bus write into one
 /// shared log, so a test can check the order across all of them.
@@ -10,6 +10,7 @@
 #include <chrono>
 #include <cstddef>
 #include <cstdint>
+#include <deque>
 #include <expected>
 #include <map>
 #include <optional>
@@ -159,6 +160,39 @@ private:
     std::optional<std::uint16_t> corrupted_;
     std::size_t calls_ = 0;
     std::size_t failAt_ = 0;
+};
+
+/// Bus whose core takes time to start: each read of CORE_STATUS takes the
+/// next word of the script, and the last word then stays.
+// uses-cert: stamp GOLD B784-8D51-139A-1A5D
+class ScriptedCoreBus : public FakeAdauBus {
+public:
+    using FakeAdauBus::FakeAdauBus;
+
+    /// Answers the next reads of CORE_STATUS with these words, in turn.
+    // uses-cert: stamp GOLD 6B83-F0BE-595D-2995
+    void serveCoreInTurn(std::span<const std::uint16_t> words)
+    {
+        script_.assign(words.begin(), words.end());
+    }
+
+    /// Reads, after taking the next word of the script for CORE_STATUS.
+    // uses-cert: stamp GOLD 88C5-780B-A20C-CBC7
+    std::expected<void, DspError> read(
+        std::uint16_t address, std::span<std::uint8_t> out) override
+    {
+        if (address == kRegCoreStatus && !script_.empty()) {
+            const std::uint16_t word = script_.front();
+            serve(address,
+                  {static_cast<std::uint8_t>(word >> kByteBits),
+                   static_cast<std::uint8_t>(word & kByteMask)});
+            script_.pop_front();
+        }
+        return FakeAdauBus::read(address, out);
+    }
+
+private:
+    std::deque<std::uint16_t> script_;
 };
 
 /// Reset and SELFBOOT pins that record the call order.

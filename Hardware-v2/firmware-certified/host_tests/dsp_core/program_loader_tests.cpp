@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7883-4191-B2A7-EEEA
+// uses-cert: stamp-file GOLD ED10-66AB-4167-0052
 /// @file
 /// Host tests of the DSP program download: synthetic images and the real one.
 
@@ -103,7 +103,7 @@ Buffer committedImage()
 }
 
 /// A loader on fakes whose chip reports a locked PLL and a running core.
-// uses-cert: stamp GOLD 7CA9-9E06-777F-B36E
+// uses-cert: stamp GOLD F60F-9F6A-06ED-05BF
 class ProgramLoaderTest : public ::testing::Test {
 protected:
     // uses-cert: stamp GOLD 8880-39F9-AF7E-0E26
@@ -143,9 +143,25 @@ protected:
     }
 
     dsp::fakes::CallLog log_;
-    dsp::fakes::FakeAdauBus bus_{log_};
+    dsp::fakes::ScriptedCoreBus bus_{log_};
     dsp::fakes::FakeDelay delay_{log_};
 };
+
+/// Reads of the bus noted in the log.
+// uses-cert: stamp GOLD 9022-B786-DFCA-8851
+std::size_t readsIn(const dsp::fakes::CallLog& log)
+{
+    return static_cast<std::size_t>(std::ranges::count(log, "bus.read"));
+}
+
+/// Waits of the status poll noted in the log.
+// uses-cert: stamp GOLD 9269-A4E1-7EDE-049D
+std::size_t pollWaitsIn(const dsp::fakes::CallLog& log)
+{
+    const std::string wait =
+        "delay.wait " + std::to_string(dsp::test::kCorePollMs);
+    return static_cast<std::size_t>(std::ranges::count(log, wait));
+}
 
 /// The board value of SERIAL_BYTE_5_0.
 constexpr dsp::RegisterOverride kBoardOverride{
@@ -454,4 +470,63 @@ TEST_F(ProgramLoaderTest, RefusesAnImageThatMissesACell)
         dsp::checkImageSetsCells(*image, dsp::kStartSilent.cells);
     ASSERT_FALSE(missing);
     EXPECT_EQ(missing.error(), dsp::DspError::BadImage);
+}
+
+/// A core not started yet at the first read is read again each 1 ms.
+// uses-cert: stamp GOLD 0961-23FE-B590-299A
+TEST_F(ProgramLoaderTest, WaitsForACoreThatStartsLate)
+{
+    bus_.serveCoreInTurn(dsp::test::kLateCoreWords);
+    EXPECT_TRUE(load(imageOf({delayOf()})));
+    EXPECT_EQ(pollWaitsIn(log_), dsp::test::kLateCoreWaits);
+}
+
+/// A core silent for the whole window is Unhealthy; the PLL read is the one
+/// read that is not of the status.
+// uses-cert: stamp GOLD 52DA-CDE8-1DDD-5E97
+TEST_F(ProgramLoaderTest, GivesUpOnASilentCoreAfterTheWindow)
+{
+    answer(dsp::test::kCoreStatusAddress, dsp::test::kSilentLow);
+    const Outcome done = load(imageOf({delayOf()}));
+    ASSERT_FALSE(done);
+    EXPECT_EQ(done.error(), dsp::DspError::Unhealthy);
+    EXPECT_EQ(readsIn(log_) - 1, dsp::test::kCoreWindowReads);
+}
+
+/// A core idle for the whole window is not running, and its word is kept.
+// uses-cert: stamp GOLD 3957-994B-C658-3E7D
+TEST_F(ProgramLoaderTest, GivesUpOnAnIdleCoreAfterTheWindow)
+{
+    answer(dsp::test::kCoreStatusAddress, dsp::test::kStoppedCore);
+    const Buffer bytes = imageOf({delayOf()});
+    const auto image = dsp::ProgramImage::parse(bytes);
+    ASSERT_TRUE(image);
+    dsp::ProgramLoader loader{bus_, delay_};
+    const Outcome done = loader.load(*image, {});
+    ASSERT_FALSE(done);
+    EXPECT_EQ(done.error(), dsp::DspError::CoreNotRunning);
+    EXPECT_EQ(loader.startWords().status,
+              dsp::CoreStatusWord{dsp::test::kStoppedCore});
+    EXPECT_EQ(readsIn(log_) - 1, dsp::test::kCoreWindowReads);
+}
+
+/// A core already running is not waited for.
+// uses-cert: stamp GOLD A119-D7E3-88AC-14A2
+TEST_F(ProgramLoaderTest, DoesNotWaitForARunningCore)
+{
+    answer(dsp::test::kCoreStatusAddress, dsp::test::kSleepingCore);
+    EXPECT_TRUE(load(imageOf({delayOf()})));
+    EXPECT_EQ(pollWaitsIn(log_), 0);
+}
+
+/// A bus error during the poll ends it at once, with its own cause.
+// uses-cert: stamp GOLD A3F0-AF59-3D3E-6DE0
+TEST_F(ProgramLoaderTest, PollEndsAtABusError)
+{
+    answer(dsp::test::kCoreStatusAddress, dsp::test::kSilentLow);
+    bus_.failOnCall(dsp::test::kThirdCall);
+    const Outcome done = load(imageOf({delayOf()}));
+    ASSERT_FALSE(done);
+    EXPECT_EQ(done.error(), dsp::DspError::Spi);
+    EXPECT_EQ(readsIn(log_), dsp::test::kThirdCall);
 }
