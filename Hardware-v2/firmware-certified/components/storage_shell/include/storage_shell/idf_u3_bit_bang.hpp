@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4C8C-7F51-455C-3A28
+// uses-cert: stamp-file GOLD 81EA-51B7-64E3-8C75
 /// @file
 /// The pads of U3 driven by hand. Compiled for the target only.
 #pragma once
@@ -8,8 +8,8 @@
 namespace storage_shell {
 
 /// GPIO52-55 through the GPIO driver, timed with the ROM wait.
-// uses-cert: stamp GOLD B18E-F176-214E-231A
-class IdfU3BitBang final : public storage::IU3BitBang {
+// uses-cert: stamp GOLD 6392-076E-CD18-A099
+class IdfU3BitBang final : public storage::IU3ReadPins {
 public:
     /// Takes the four pads.
     [[nodiscard]] platform::PlatformStatus claim() override;
@@ -21,6 +21,10 @@ public:
     void releaseMiso() override;
     /// Shifts a byte out on GPIO53 and GPIO54.
     void clockOut(std::uint8_t byte) override;
+    /// Shifts a byte in from GPIO55.
+    [[nodiscard]] std::uint8_t clockIn() override;
+    /// Releases the four pads.
+    void park() override;
     /// Sets the pull of GPIO55.
     void pullMiso(storage::MisoPull pull) override;
     /// Reads GPIO55.

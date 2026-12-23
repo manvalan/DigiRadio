@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 61A8-B55A-720B-FDEB
+// uses-cert: stamp-file GOLD 6945-3DC2-3D46-363F
 /// @file
 /// Values of the host tests of the checks of the board.
 #pragma once
@@ -60,6 +60,8 @@ inline constexpr core::Delay<core::ms> kBeforeRefresh{64999};
 inline constexpr core::Delay<core::ms> kAtRefresh{65000};
 /// The same instant as a reading keeps it.
 inline constexpr std::uint32_t kAtRefreshMs = 65000;
+/// One period after the read at kAtRefresh.
+inline constexpr core::Delay<core::ms> kAtSecondRefresh{125000};
 /// The last instant before a third read is due.
 inline constexpr core::Delay<core::ms> kBeforeThird{124999};
 /// The same instant as a reading keeps it.
