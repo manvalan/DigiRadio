@@ -28,7 +28,7 @@
       "gold": 3639
     },
     "function": {
-      "gold": 13600
+      "gold": 13601
     }
   },
   "failures": {},
@@ -325503,11 +325503,11 @@
       "language": "cpp",
       "lines": [
         2,
-        268
+        283
       ],
-      "sha256": "5ccf6fa3b70568340c7a86e7f89a393a0a38c7b698e745030836d9feff10f04c",
+      "sha256": "8d1b7a5081236f26857a9470fd429f09007dcff0b3b6488c6bc74b08e19a9444",
       "metrics": {
-        "length_lines": 242,
+        "length_lines": 259,
         "max_line_width": 79,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -325518,7 +325518,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "E306-549B-476F-75C2",
+      "stamp": "FFAA-53BE-244F-BD52",
       "children": [
         {
           "kind": "function",
@@ -325526,8 +325526,8 @@
           "path": "host_tests/boot_core/boot_loop_guard_tests.cpp",
           "language": "cpp",
           "lines": [
-            24,
-            31
+            25,
+            32
           ],
           "sha256": "7fae4eb3312962ba97c0586d890e870bdf6f0172456d9fbe80876d7d1884ca65",
           "metrics": {
@@ -325561,8 +325561,8 @@
           "path": "host_tests/boot_core/boot_loop_guard_tests.cpp",
           "language": "cpp",
           "lines": [
-            35,
-            41
+            36,
+            42
           ],
           "sha256": "bfec1a0c891ba8a1cd4986007a6803b7a716d1565a7e74c06bbf57e576c016e0",
           "metrics": {
@@ -325596,8 +325596,8 @@
           "path": "host_tests/boot_core/boot_loop_guard_tests.cpp",
           "language": "cpp",
           "lines": [
-            45,
-            49
+            46,
+            50
           ],
           "sha256": "4577d45cfc1ba19595f6bc5f49997a2224e816607ee0ad7342f01ffc8dc669fe",
           "metrics": {
@@ -325631,8 +325631,8 @@
           "path": "host_tests/boot_core/boot_loop_guard_tests.cpp",
           "language": "cpp",
           "lines": [
-            55,
-            59
+            56,
+            60
           ],
           "sha256": "66fec4e70bb894eff77c95506a8c4ca480ff1fe8c94d57189189c8e6af17508c",
           "metrics": {
@@ -325657,8 +325657,8 @@
           "path": "host_tests/boot_core/boot_loop_guard_tests.cpp",
           "language": "cpp",
           "lines": [
-            62,
-            66
+            63,
+            67
           ],
           "sha256": "0ad7f4db76e22be945186f6064e6fad01a891d51ba8533a46e291e9d1a7d5073",
           "metrics": {
@@ -325692,8 +325692,8 @@
           "path": "host_tests/boot_core/boot_loop_guard_tests.cpp",
           "language": "cpp",
           "lines": [
-            69,
-            75
+            70,
+            76
           ],
           "sha256": "0ca89ba8b0a81fbe8484a1bc5a038a0a7b931161270714d787de23d096898659",
           "metrics": {
@@ -325727,8 +325727,8 @@
           "path": "host_tests/boot_core/boot_loop_guard_tests.cpp",
           "language": "cpp",
           "lines": [
-            78,
-            83
+            79,
+            84
           ],
           "sha256": "ba9e9445d4736e4be7ce56bed80bca5536386a2c719515fd8bb8f3ce7dfc0fcc",
           "metrics": {
@@ -325762,8 +325762,8 @@
           "path": "host_tests/boot_core/boot_loop_guard_tests.cpp",
           "language": "cpp",
           "lines": [
-            88,
-            93
+            89,
+            94
           ],
           "sha256": "597d26af1f9e99fff1aa76d80426d7bd4ebc94e92c37a48f1e3d5b6207339fe9",
           "metrics": {
@@ -325793,14 +325793,14 @@
         },
         {
           "kind": "function",
-          "name": "TEST_F(BootLoopGuardTest,BrownoutCountsAsAbnormal)",
+          "name": "TEST_F(BootLoopGuardTest,WatchdogBootAtTheLimitGoesToSafe)",
           "path": "host_tests/boot_core/boot_loop_guard_tests.cpp",
           "language": "cpp",
           "lines": [
             96,
             101
           ],
-          "sha256": "6ed9bc1a569fa46af5a01bb5130e3966444766b1db1f786ebddaac16676329b8",
+          "sha256": "e4559a1aa98cd9a0305460b6fa0d1d01eb29e879333bc5e8353c0dc811ead66b",
           "metrics": {
             "cyclomatic_complexity": 1,
             "parameter_count": 2,
@@ -325823,7 +325823,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "813C-C46C-B5A5-2B0C",
+          "stamp": "B89A-9FC4-0686-0D17",
           "children": []
         },
         {
@@ -326178,26 +326178,26 @@
         },
         {
           "kind": "function",
-          "name": "TEST_F(BootLoopGuardTest,ThreeBrownoutsGoToSafe)",
+          "name": "TEST_F(BootLoopGuardTest,BrownoutsInARowStayInWork)",
           "path": "host_tests/boot_core/boot_loop_guard_tests.cpp",
           "language": "cpp",
           "lines": [
-            214,
-            221
+            213,
+            222
           ],
-          "sha256": "70e08fa61ddc357837f8bd58ab25e634670c7d93a3860c656034a694940e1e9f",
+          "sha256": "a8fd8d8053203138ba8a94bd01bc7293dd365121c4bddca46f5906ffa63782dd",
           "metrics": {
-            "cyclomatic_complexity": 1,
+            "cyclomatic_complexity": 2,
             "parameter_count": 2,
-            "length_lines": 8,
-            "max_line_width": 61,
+            "length_lines": 10,
+            "max_line_width": 70,
             "generic_name": false,
             "swallowed_errors": 0,
             "magic_numbers": 0,
-            "max_nesting": 0,
+            "max_nesting": 1,
             "return_count": 0,
             "boolean_parameters": 0,
-            "activated_objects": 1,
+            "activated_objects": 2,
             "global_statements": 0,
             "mixes_command_and_query": false,
             "has_docstring": true,
@@ -326208,7 +326208,42 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "16B1-0041-9751-BA51",
+          "stamp": "AF56-4F86-B90F-8816",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(BootLoopGuardTest,OnlyPanicsCountInAMixedSequence)",
+          "path": "host_tests/boot_core/boot_loop_guard_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            225,
+            236
+          ],
+          "sha256": "62dc2bcf198a150ef11840ccd362b0c535bbc71bb04f835d9ba22e750185d56e",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2527-18C8-B02E-B94F",
           "children": []
         },
         {
@@ -326217,8 +326252,8 @@
           "path": "host_tests/boot_core/boot_loop_guard_tests.cpp",
           "language": "cpp",
           "lines": [
-            226,
-            234
+            241,
+            249
           ],
           "sha256": "bfb088c9647e5eab4bb643babee86a4fe9cfa968344fbd8b5d70b71bc31ed692",
           "metrics": {
@@ -326252,8 +326287,8 @@
           "path": "host_tests/boot_core/boot_loop_guard_tests.cpp",
           "language": "cpp",
           "lines": [
-            238,
-            242
+            253,
+            257
           ],
           "sha256": "c5b4d2c95bcfc2f7eaeb619a54bb24b2a0338b2f393c70e037a6fc054a656871",
           "metrics": {
@@ -326287,8 +326322,8 @@
           "path": "host_tests/boot_core/boot_loop_guard_tests.cpp",
           "language": "cpp",
           "lines": [
-            246,
-            249
+            261,
+            264
           ],
           "sha256": "1678e33fe9c0625901920e4a1388bd592f27c982a0d5a9773cc221bb537e8db0",
           "metrics": {
@@ -326322,8 +326357,8 @@
           "path": "host_tests/boot_core/boot_loop_guard_tests.cpp",
           "language": "cpp",
           "lines": [
-            253,
-            258
+            268,
+            273
           ],
           "sha256": "a4b92e08a1eeeda55acc93beab23a4d3e601ea76183d27eebfb0dea03d64804c",
           "metrics": {
@@ -326357,8 +326392,8 @@
           "path": "host_tests/boot_core/boot_loop_guard_tests.cpp",
           "language": "cpp",
           "lines": [
-            264,
-            268
+            279,
+            283
           ],
           "sha256": "0c51ed1c9a7d766d30fb46d619a74a53ea2b118e3dedc6c01b0949c1cac167d4",
           "metrics": {
@@ -653126,5 +653161,5 @@
       ]
     }
   ],
-  "certificate_id": "1239-634E-54E9-0D32"
+  "certificate_id": "8853-29FD-719D-5D84"
 }
