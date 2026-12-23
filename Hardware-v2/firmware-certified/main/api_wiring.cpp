@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E7E3-346D-FF37-0B3A
+// uses-cert: stamp-file GOLD 4D86-F08F-CFDB-CE6D
 /// @file
 /// Composition of the application API: its routes, the stand-ins of the
 /// parts not composed yet and the worker of the long routes.
@@ -25,12 +25,14 @@ net_shell::TunerApiEndpoints tunerRoutesOf(ApiSide& api)
                   .antenna = none}};
 }
 
-/// The DSP routes, not composed in this image.
-// uses-cert: stamp GOLD 4674-E4F4-C8EA-E972
-net_shell::DspApiEndpoints dspRoutesOf(boot::IEndpoint& none)
+/// The DSP routes: the reads of the meters; the others are not composed in
+/// this image.
+// uses-cert: stamp GOLD 7E7C-3B49-A342-7BC4
+net_shell::DspApiEndpoints dspRoutesOf(ApiSide& api)
 {
-    return net_shell::DspApiEndpoints{.levels = none,
-                                      .vu = none,
+    boot::IEndpoint& none = api.notComposed.plain;
+    return net_shell::DspApiEndpoints{.levels = api.play.meters.levels,
+                                      .vu = api.play.meters.vu,
                                       .params = none,
                                       .features = none,
                                       .bridgeOn = none,
@@ -53,16 +55,16 @@ net_shell::BluetoothApiEndpoints bluetoothRoutesOf(BtApiRoutes& bt)
                      .autoReconnect = bt.commands.autoReconnect}};
 }
 
-/// The audio profile over the DSP and the Bluetooth output; the other sound
-/// routes are not composed in this image.
-// uses-cert: stamp GOLD 6EFE-3462-6C46-41AB
+/// The audio profile and the meters over the DSP and the Bluetooth output;
+/// the other sound routes are not composed in this image.
+// uses-cert: stamp GOLD 525B-2D7B-64BE-EF2D
 net_shell::AudioApiEndpoints audioRoutesOf(ApiSide& api)
 {
     boot::IEndpoint& none = api.notComposed.plain;
     return net_shell::AudioApiEndpoints{
         .profile = api.play.profile,
         .enhancement = {none, none, none, none},
-        .dsp = dspRoutesOf(none),
+        .dsp = dspRoutesOf(api),
         .presets = {none, none, none, none, none},
         .espI2s = {none, none, none},
         .bluetooth = bluetoothRoutesOf(api.play.bluetooth)};

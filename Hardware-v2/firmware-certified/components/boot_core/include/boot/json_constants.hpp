@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 707F-27AB-F62F-5662
+// uses-cert: stamp-file GOLD 05A9-1EA0-9575-93E9
 /// @file
 /// Syntax tokens, member names and value names of the JSON the device sends.
 #pragma once
@@ -293,6 +293,7 @@ constexpr char kJsonBtNotStarted[] = "not_started";
 constexpr char kJsonBtAnalogOff[] = "analog_off";
 constexpr char kJsonBtResetting[] = "resetting";
 constexpr char kJsonBtWaitingModule[] = "waiting";
+constexpr char kJsonBtWaitingDsp[] = "waiting_dsp";
 constexpr char kJsonBtConfiguring[] = "configuring";
 constexpr char kJsonBtReady[] = "ready";
 constexpr char kJsonBtNoAnswer[] = "no_answer";

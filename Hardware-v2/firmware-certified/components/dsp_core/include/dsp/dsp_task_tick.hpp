@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4CEE-6EF7-DF19-ADCB
+// uses-cert: stamp-file GOLD 63A3-F430-E15C-2B8E
 /// @file
 /// One period of the DSP task: the service step, the mailbox and the
 /// published status.
@@ -13,6 +13,7 @@
 #include "dsp/dsp_error.hpp"
 #include "dsp/dsp_service.hpp"
 #include "dsp/feature_applier.hpp"
+#include "dsp/meter_sweeper.hpp"
 #include "dsp/path_controls.hpp"
 #include "dsp/sound_controls.hpp"
 #include "dsp/program_origin.hpp"
@@ -61,12 +62,14 @@ struct DspTaskPorts {
 };
 
 /// Runs in the task that owns the SPI bus, every kDspServicePeriod.
-// uses-cert: stamp GOLD 925B-E621-E629-7132
+// uses-cert: stamp GOLD 3D35-9B27-8BB9-B532
 class DspTaskTick {
 public:
-    /// Touches nothing until the first tick.
-    // uses-cert: stamp GOLD 76B2-5C19-8135-9931
-    explicit DspTaskTick(DspTaskPorts ports) noexcept : ports_(ports) {}
+    /// Touches nothing until the first tick. The sweeper must outlive the
+    /// tick.
+    // uses-cert: stamp GOLD ED76-CE1C-7536-55F1
+    DspTaskTick(DspTaskPorts ports, MeterSweeper& meters) noexcept
+        : ports_(ports), meters_(meters) {}
 
     /// Steps the service and then the job. While the chip is lent, and until
     /// the program is back, it refuses every command with Busy. In Running
@@ -76,10 +79,12 @@ public:
     /// AnalogOff, Unhealthy else. A foreign program refuses them too, with
     /// ForeignProgram: no cell is read or written. The status is published
     /// before any command is answered, so a waiter reads what its command
-    /// left.
+    /// left. The meters are swept, when due, only in Running and not within
+    /// kMeterQuietAfterCommand of a command or of a start.
     void tick();
 
 private:
+    void serveRunning();
     void serveOne();
     void refuseAll(DspState state);
     void readChip();
@@ -87,6 +92,7 @@ private:
     void publish();
 
     DspTaskPorts ports_;
+    MeterSweeper& meters_;
     std::expected<AudioSettings, DspError> audio_ =
         std::unexpected(DspError::NotPowered);
     std::expected<EnhancementLevels, DspError> enhancements_ =

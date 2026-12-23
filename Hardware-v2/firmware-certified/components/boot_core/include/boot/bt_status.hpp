@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 769E-BC60-F924-30FB
+// uses-cert: stamp-file GOLD 69E8-E209-BCF8-CBDC
 /// @file
 /// Where the Bluetooth module (BT1058) is, shared between the service that
 /// drives it and the health card that shows it.
@@ -23,6 +23,8 @@ enum class BtStatus : std::uint8_t {
     Resetting,
     /// Waiting for the banner of the module or for its answer to AT.
     WaitingModule,
+    /// The settings wait for the DSP to give the module its audio clock.
+    WaitingDsp,
     /// The settings of the module are being aligned.
     Configuring,
     /// The module is configured and ready.
