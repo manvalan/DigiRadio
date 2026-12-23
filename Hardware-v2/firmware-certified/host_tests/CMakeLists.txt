@@ -154,7 +154,8 @@ add_library(boot_core
   ../components/boot_core/src/safe_copy_credentials.cpp
   ../components/boot_core/src/joined_network_record.cpp
   ../components/boot_core/src/mirror_status_cell.cpp
-  ../components/boot_core/src/safe_network_mirror_job.cpp)
+  ../components/boot_core/src/safe_network_mirror_job.cpp
+  ../components/boot_core/src/safe_copy_section.cpp)
 target_include_directories(boot_core PUBLIC ../components/boot_core/include)
 target_link_libraries(boot_core PUBLIC core)
 
@@ -4068,3 +4069,8 @@ target_link_libraries(safe_network_mirror_job_tests PRIVATE boot_core
   GTest::gtest_main)
 add_test(NAME safe_network_mirror_job_tests
   COMMAND safe_network_mirror_job_tests)
+
+add_executable(safe_copy_section_tests boot_core/safe_copy_section_tests.cpp)
+target_link_libraries(safe_copy_section_tests PRIVATE boot_core
+  GTest::gtest_main)
+add_test(NAME safe_copy_section_tests COMMAND safe_copy_section_tests)
