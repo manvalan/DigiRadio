@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CC29-BCB5-10E0-6FAE
+// uses-cert: stamp-file GOLD 6E92-7E7C-259A-631E
 /// @file
 /// Verdict on the radio tuner.
 
@@ -11,8 +11,9 @@
 namespace diag {
 namespace {
 
-/// The verdict of a powered chip: the last failure wins over the boot.
-// uses-cert: stamp GOLD 662C-0C79-D31E-3C43
+/// The verdict of a powered chip: the last failure wins over the boot; a
+/// chip never asked for a band has not been tried, which is not a fault.
+// uses-cert: stamp GOLD CFC0-7F86-FC22-B31F
 Reading poweredVerdict(const radio::RadioHealth& health)
 {
     if (health.lastError) {
@@ -20,6 +21,9 @@ Reading poweredVerdict(const radio::RadioHealth& health)
                            radio::radioErrorName(*health.lastError));
     }
     const radio::RadioBoot& chip = health.chip;
+    if (chip.run != radio::ChipRun::Booted && !chip.band) {
+        return makeReading(Outcome::NotRun, kNotRequestedDetail);
+    }
     if (chip.run != radio::ChipRun::Booted || !chip.band) {
         return makeReading(Outcome::Failed, kChipNotBootedDetail);
     }

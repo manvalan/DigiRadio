@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D0F3-FC2C-0352-426F
+// uses-cert: stamp-file GOLD F3EE-E07F-989B-4CD5
 /// @file
 /// Construction of the system routes of the API.
 #include "wiring.hpp"
@@ -8,26 +8,28 @@
 namespace firmware {
 
 /// The image is read through the OTA seam, which also gives its state.
-// uses-cert: stamp GOLD 27F5-1757-03AD-EE18
+// uses-cert: stamp GOLD 2400-CB50-9E6C-1469
 VersionSources::VersionSources(const ServicesParts& parts,
                                const SystemSources& start)
     : image(boot_shell::RunningImageSources{
           release, start.confirmation.gate.digest, parts.storage.ota,
           parts.storage.ota}),
       station(parts.link.station),
+      safeNetwork(start.safeCopy),
       features(composition::kComposedRouteGroups)
 {
 }
 
 /// The trial and the site answer are those of the confirmation.
-// uses-cert: stamp GOLD E3F8-1EAE-D822-C1A8
+// uses-cert: stamp GOLD 7D7B-23F5-EDA5-17AD
 VersionRoute::VersionRoute(const ServicesParts& parts,
                            const SystemSources& start,
                            const api::ICommandGate& gate)
     : sources(parts, start),
       endpoint(api::VersionPorts{sources.image, sources.station, gate,
                                  sources.safeAp, start.confirmation.trial,
-                                 start.confirmation.gate.site.approval,
+                                 {start.confirmation.gate.site.job,
+                                  sources.safeNetwork},
                                  sources.features})
 {
 }

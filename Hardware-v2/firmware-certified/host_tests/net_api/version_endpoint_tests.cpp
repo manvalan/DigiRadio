@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B638-35FD-D136-6671
+// uses-cert: stamp-file GOLD 5E74-C07F-F72A-F92C
 /// @file
 /// GET /api/system/version over fake ports.
 #include <gtest/gtest.h>
@@ -20,8 +20,9 @@ using boot::HttpMethod;
 /// The features of every route table, as the answer lists them.
 constexpr std::string_view kFeatureList =
     R"("features":["tuner","stations","audio","diag","analog","wifi",)"
-    R"("system","timer","clock","radio_tools","dsp","bluetooth","page",)"
-    R"("update"]})";
+    R"("system","timer","clock","radio_tools","dsp","bluetooth","speaker",)"
+    R"("page",)"
+    R"("update","battery"]})";
 
 /// The members of the trial while the image is confirmed.
 const std::string kNoTrial =
@@ -35,19 +36,33 @@ const std::string kElf =
 /// The member that names the safe access point.
 const std::string kSafeAp = R"("safe_ap":"DigiRadio-SAFE-0A9F",)";
 
+/// The members of the copy of the home network while nothing was tried.
+constexpr std::string_view kNotTried =
+    R"("safe_network":"not_copied","safe_network_reason":"not_tried",)";
+
 /// The features of a composition with every route group.
 const api::ComposedFeatures kEveryGroup{api::kRouteGroups};
 
-// uses-cert: stamp GOLD 0A3A-781C-069A-425C
+/// The ports an update waits for.
+// uses-cert: stamp GOLD F456-0645-7487-73F1
+struct UpdateFakes {
+    /// The release site.
+    api_test::FakeSiteApprovalStatus site;
+    /// The copy of the home network.
+    api_test::FakeSafeNetworkStatus safeNetwork;
+};
+
+// uses-cert: stamp GOLD CCFD-FB5A-B9BC-53BA
 struct Rig {
     api_test::FakeRunningImage image;
     api_test::FakeStationAddress station;
     api_test::FakeCommandGate gate;
     api_test::FakeSafeApName safeAp;
     api_test::FakeTrialProgress trial;
-    api_test::FakeSiteApprovalStatus site;
+    UpdateFakes update;
     api::VersionEndpoint endpoint{
-        {image, station, gate, safeAp, trial, site, kEveryGroup}};
+        {image, station, gate, safeAp, trial,
+         {update.site, update.safeNetwork}, kEveryGroup}};
 
     // uses-cert: stamp GOLD CB1E-A972-0BB4-9DAD
     boot::HttpResponse get()
@@ -56,7 +71,7 @@ struct Rig {
     }
 };
 
-// uses-cert: stamp GOLD E6FB-ECCA-FDAF-3A6D
+// uses-cert: stamp GOLD 7D77-38A2-C36A-97CC
 std::string bodyWith(const std::string& middle,
                      const std::string& progress = kNoTrial,
                      std::string_view site = "not_checked")
@@ -65,7 +80,7 @@ std::string bodyWith(const std::string& middle,
            R"("version":"1.2.0","sha256":")" +
            std::string(api_test::kDigestHex) + "\"," + kElf + middle + kSafeAp +
            progress + R"("site_approval":")" + std::string(site) + "\"," +
-           std::string(kFeatureList);
+           std::string(kNotTried) + std::string(kFeatureList);
 }
 
 }  // namespace
@@ -174,7 +189,7 @@ TEST(VersionEndpoint, OnlyGetIsServed)
     EXPECT_EQ(rig.image.reads.count, 0U);
 }
 
-// uses-cert: stamp GOLD 4112-A70A-01E8-CDA6
+// uses-cert: stamp GOLD D406-1B77-2969-BCF8
 TEST(VersionEndpoint, SaysWhatTheSiteAnswered)
 {
     using api::SiteApprovalOutcome;
@@ -187,7 +202,7 @@ TEST(VersionEndpoint, SaysWhatTheSiteAnswered)
 
     for (const auto& [outcome, word] : rows) {
         Rig rig;
-        rig.site.answer = outcome;
+        rig.update.site.answer = outcome;
 
         EXPECT_EQ(rig.get().body,
                   bodyWith(R"("slot":"ota_0","trial":false,)"
@@ -196,13 +211,15 @@ TEST(VersionEndpoint, SaysWhatTheSiteAnswered)
     }
 }
 
-// uses-cert: stamp GOLD 89C1-D843-04AF-344B
+// uses-cert: stamp GOLD A0E7-8832-F1EA-4F7E
 TEST(VersionEndpoint, ListsOnlyTheGroupsTheCompositionRegistered)
 {
     Rig rig;
     api::ComposedFeatures composed;
+    const api::UpdateStatusPorts update{rig.update.site,
+                                        rig.update.safeNetwork};
     api::VersionEndpoint endpoint{{rig.image, rig.station, rig.gate,
-                                   rig.safeAp, rig.trial, rig.site,
+                                   rig.safeAp, rig.trial, update,
                                    composed}};
     const std::array<api::RouteGroup, 1> page{
         {{api::Feature::Page, api::kRootPageRoutes}}};
@@ -214,4 +231,45 @@ TEST(VersionEndpoint, ListsOnlyTheGroupsTheCompositionRegistered)
     EXPECT_NE(response.body.find(R"("features":["page"]})"),
               std::string::npos);
     EXPECT_EQ(response.body.find(R"("bluetooth")"), std::string::npos);
+}
+
+// uses-cert: stamp GOLD 46AF-D9DE-A201-E7A8
+TEST(VersionEndpoint, SaysWhetherTheHomeNetworkIsInTheSafeImage)
+{
+    Rig rig;
+    rig.update.safeNetwork.answer = api::SafeNetworkState::Copied;
+
+    EXPECT_NE(rig.get().body.find(
+                  R"("safe_network":"copied","safe_network_reason":null,)"),
+              std::string::npos);
+}
+
+// uses-cert: stamp GOLD FB8D-EA5E-D898-CDE7
+TEST(VersionEndpoint, SaysWhyTheHomeNetworkIsNotInTheSafeImage)
+{
+    using api::SafeNetworkState;
+    const std::pair<SafeNetworkState, std::string_view> rows[] = {
+        {SafeNetworkState::NotTried, "not_tried"},
+        {SafeNetworkState::SsidTooLong, "ssid_too_long"},
+        {SafeNetworkState::KeyIsHex64, "key_is_hex64"},
+        {SafeNetworkState::StoreFailed, "store_failed"},
+        {SafeNetworkState::ValueNotCopyable, "value_not_copyable"}};
+
+    for (const auto& [state, reason] : rows) {
+        Rig rig;
+        rig.update.safeNetwork.answer = state;
+        const std::string members =
+            std::string{R"("safe_network":"not_copied",)"} +
+            R"("safe_network_reason":")" + std::string{reason} + R"(",)";
+
+        EXPECT_NE(rig.get().body.find(members), std::string::npos) << members;
+    }
+}
+
+// uses-cert: stamp GOLD AF8E-A226-E678-7F6A
+TEST(VersionEndpoint, TheStandInNeverSaysCopied)
+{
+    const api::NoSafeNetworkCopy standIn;
+
+    EXPECT_EQ(standIn.state(), api::SafeNetworkState::NotTried);
 }

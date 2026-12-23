@@ -19,7 +19,7 @@ namespace radio {
 /// Gives each block of the service on air to its consumer and publishes the
 /// result: the label here, the slideshow to its intake. Only for the radio
 /// task.
-// uses-cert: stamp GOLD 2036-AF00-7D83-DD66
+// uses-cert: stamp GOLD 8D54-B729-33DD-3E6E
 class ProgrammeData final : public IServiceDataSink {
 public:
     /// The box and the intake must outlive the data.

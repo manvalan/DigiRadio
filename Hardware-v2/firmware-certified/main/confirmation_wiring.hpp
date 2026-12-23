@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F07A-078A-4DF1-A85A
+// uses-cert: stamp-file GOLD 0E49-3A3B-5434-00CE
 /// @file
 /// Composition of the confirmation of the running image: its gate, the
 /// analog evidence, the site consent and the trial progress.
@@ -10,10 +10,13 @@
 #include "boot/confirm_section.hpp"
 #include "boot/consent_endpoint.hpp"
 #include "boot/ram_confirm_consent.hpp"
+#include "boot/reject_restart.hpp"
 #include "boot/site_consent_hook.hpp"
 #include "boot/stability_record.hpp"
 #include "boot_shell/idf_boot_state_query.hpp"
 #include "boot_shell/idf_image_digest.hpp"
+#include "boot_shell/nvs_reject_restart_note.hpp"
+#include "composition/late_restart_quiet.hpp"
 #include "core/monotonic_clock.hpp"
 #include "diag_api/board_trial_progress.hpp"
 #include "site_reading.hpp"
@@ -22,10 +25,22 @@ namespace firmware {
 
 struct StorageSeams;
 
+/// The one restart of a trial image whose rejection failed: its mute and
+/// analog off, its note in NVS and the decision over them.
+// uses-cert: stamp GOLD 077B-3233-A987-0919
+struct RejectFallback {
+    /// Mute, attached once the services exist, and the analog gate.
+    composition::LateRestartQuiet quiet;
+    /// Note of the restart in the boot guard's namespace.
+    boot_shell::NvsRejectRestartNote note;
+    /// The decision, taken by the confirm task.
+    boot::RejectRestart restart;
+};
+
 /// State of the running image, the progress of its confirmation and the
 /// stable boot write, which the confirm task shares with the consent route
 /// and the health card.
-// uses-cert: stamp GOLD B471-753D-9CD7-10BC
+// uses-cert: stamp GOLD A294-D42B-382B-7422
 struct ConsentGate {
     /// Read-only state of the running image.
     boot_shell::IdfBootStateQuery image;
@@ -35,21 +50,23 @@ struct ConsentGate {
     boot::StabilityRecord stability{};
     /// Continuous analog-on time of this boot.
     boot::AnalogOnWindow window{};
-    /// Approval of the release site, read by the confirm task.
-    SiteReading site;
     /// Digest appended to the running image, what the site is asked about.
     boot_shell::IdfImageDigest digest{};
+    /// Approval of the release site, its cell read by the confirm task.
+    SiteReading site;
+    /// Restart after a failed rejection.
+    RejectFallback fallback;
 };
 
 /// What the confirmation of the image waits for, and how it is shown and
 /// given: the analog-on window, the consent, its route, the site, the health
 /// member and the trial progress of the version route.
-// uses-cert: stamp GOLD 34D5-E8D9-80A8-ED81
+// uses-cert: stamp GOLD 3CF6-4F1B-FE67-20F1
 struct Confirmation {
     /// Builds the confirmation over the storage seams, the board clock and
     /// the analog gate.
     Confirmation(StorageSeams& storage, const core::IMonotonicClock& clock,
-                 const platform::AnalogGate& analogGate);
+                 platform::AnalogGate& analogGate);
 
     /// Consent of this boot, kept in RAM only.
     boot::RamConfirmConsent consent;
@@ -57,7 +74,7 @@ struct Confirmation {
     analog_views::AnalogGateView analog;
     /// Image state and progress of the confirmation.
     ConsentGate gate;
-    /// Consent from the release site, asked once per boot.
+    /// Consent from the release site, asked until its yes.
     boot::SiteConsentHook siteHook;
     /// The "confirm" member of the health card.
     boot::ConfirmSection section;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A88C-3CA3-8A4E-F751
+// uses-cert: stamp-file GOLD EBAC-5065-4453-A594
 /// @file
 /// Cycle that asks the confirm policy about the running image and acts on it.
 #pragma once
@@ -16,6 +16,7 @@
 #include "boot/boot_error.hpp"
 #include "boot/health_snapshot.hpp"
 #include "boot/health_source.hpp"
+#include "boot/reject_restart.hpp"
 #include "boot/self_test_source.hpp"
 #include "boot/site_consent_hook.hpp"
 #include "boot/stability_record.hpp"
@@ -25,7 +26,7 @@ namespace boot {
 
 /// The analog evidence, the consent and the stable boot the confirmation
 /// waits for.
-// uses-cert: stamp GOLD F707-F7E7-3291-785E
+// uses-cert: stamp GOLD FD2D-D18F-D738-D2B8
 struct ConfirmConditions {
     /// Read-only view of the analog domain.
     const IAnalogView& analog;
@@ -39,6 +40,8 @@ struct ConfirmConditions {
     StabilityRecord& stability;
     /// Consent from the release site, asked after each decision.
     SiteConsentHook& site;
+    /// The one restart of a trial image whose rejection failed.
+    RejectRestart& rejectRestart;
 };
 
 /// Collaborators of the confirm cycle, passed as one object.
@@ -55,9 +58,11 @@ struct ConfirmSources {
 };
 
 /// Decides once per period whether the running image is confirmed or
-/// rejected. Once it has confirmed or rejected, it does nothing more: a fault
-/// after confirmation is left to the watchdog and to the boot guard.
-// uses-cert: stamp GOLD A5BA-29ED-E297-73E4
+/// rejected. An image already confirmed is neither: its checks and its fault
+/// are only published. Once it has confirmed, or tried to reject, it does
+/// nothing more: a fault after confirmation is left to the watchdog and to
+/// the boot guard.
+// uses-cert: stamp GOLD 1BCC-804F-7E79-9925
 class ConfirmCycle {
 public:
     /// Binds the cycle to its sources and to the analog-on window.
@@ -66,8 +71,9 @@ public:
 
     /// Counts the hour (analog on, peripherals passed), re-runs the self-test
     /// checks, runs one decision at the given instant, then lets the release
-    /// site be asked. A failed command is returned and retried on the next
-    /// step.
+    /// site be asked. A failed command is returned; a failed confirmation is
+    /// retried on the next step, a failed rejection never in this boot: it
+    /// asks for the one ordered restart of a trial image instead.
     [[nodiscard]] std::expected<void, BootError> step(
         core::Instant<core::ms> now);
 

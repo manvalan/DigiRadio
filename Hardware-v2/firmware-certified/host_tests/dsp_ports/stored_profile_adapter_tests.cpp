@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EA22-954C-4A0B-C0E4
+// uses-cert: stamp-file GOLD 7809-2AF9-83AA-6C4D
 /// @file
 /// Host tests of the reapplication of the saved profile, against the real
 /// selector and the real DSP task on a fake chip. Also run under
@@ -50,7 +50,7 @@ struct SavedBook {
 };
 
 /// The adapter over the real selector, ports and task.
-// uses-cert: stamp GOLD C73A-32F3-1343-AC52
+// uses-cert: stamp GOLD 32B2-77BC-7DE3-4265
 struct Rig : dsp::test::TaskBench {
     /// Reapplies while the task runs.
     // uses-cert: stamp GOLD 66F1-01BA-7A2B-6760
@@ -63,13 +63,14 @@ struct Rig : dsp::test::TaskBench {
     /// Takes the supply away and gives it back: the program is downloaded
     /// again. The fake keeps single cells across a download, so those the
     /// test reads are put back to what the program holds.
-    // uses-cert: stamp GOLD 541E-E68F-D581-7AB2
+    // uses-cert: stamp GOLD 02C2-24C3-232A-4E76
     void reload()
     {
         board.power.switchOff();
         task.tick();
         preload(values::kTrimEsp32LeftCell, dsp::test::kUnityCell);
         preload(dsp::kCellSourceSelectIndex, 0);
+        preload(dsp::test::kBeepPressedCell, dsp::test::kSilenceWord);
         board.power.switchOn();
         task.tick();
     }
@@ -154,6 +155,22 @@ TEST(StoredProfile, RestoresSoundAndSourceButNotVolume)
     EXPECT_EQ(rig.held(dsp::kCellMasterVolLeft), values::kVolumeMarkLeft);
     EXPECT_EQ(rig.held(dsp::kCellMasterVolRight), values::kVolumeMarkRight);
     EXPECT_TRUE(rig.others.log_.empty());
+}
+
+/// A download ships the beep shut: with the beep chosen it is opened again.
+// uses-cert: stamp GOLD ADB9-D4BC-C851-7B6C
+TEST(StoredProfile, OpensTheBeepAgainAfterANewDownload)
+{
+    Rig rig;
+    rig.task.tick();
+    ASSERT_TRUE(rig.selector.select(svc::AudioSource::Beep));
+    ASSERT_TRUE(rig.reapply());
+    rig.reload();
+    ASSERT_EQ(rig.held(dsp::test::kBeepPressedCell), dsp::test::kSilenceWord);
+    ASSERT_TRUE(rig.reapply());
+    EXPECT_EQ(rig.held(dsp::kCellSourceSelectIndex),
+              std::to_underlying(dsp::SourceIndex::Beep));
+    EXPECT_EQ(rig.held(dsp::test::kBeepPressedCell), dsp::test::kUnityCell);
 }
 
 /// Without the supply nothing reaches the bus.

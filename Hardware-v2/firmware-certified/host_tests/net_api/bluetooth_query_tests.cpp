@@ -1,8 +1,10 @@
-// uses-cert: stamp-file GOLD 3DB5-A1D1-A329-10BC
+// uses-cert: stamp-file GOLD B728-4057-7FC9-1B8F
 /// @file
 /// GET /api/bluetooth/status, paired, a2dp-codec and speaker.
 
 #include <gtest/gtest.h>
+
+#include "api/bluetooth_codec.hpp"
 
 #include <string>
 
@@ -82,7 +84,7 @@ constexpr auto kCodecWords = std::to_array<CodecWord>({
 
 }  // namespace
 
-// uses-cert: stamp GOLD EFAD-D5F5-44A8-7B6A
+// uses-cert: stamp GOLD AA16-5CF8-CA95-4062
 TEST(BluetoothStatus, AReadyModuleIsBootedAsTheLegacyWroteIt)
 {
     Rig rig;
@@ -94,10 +96,10 @@ TEST(BluetoothStatus, AReadyModuleIsBootedAsTheLegacyWroteIt)
 
     EXPECT_EQ(get(rig.status),
               R"({"booted":true,"pairing":true,"a2dp":"streaming",)"
-              R"("device_name":"DigiRadio","auto_reconnect":3})");
+              R"("device_name":"DigiRadio","auto_reconnect":3,"job":"none"})");
 }
 
-// uses-cert: stamp GOLD 60D3-BF80-6D7B-47E7
+// uses-cert: stamp GOLD 2327-043D-0C37-570F
 TEST(BluetoothStatus, AModuleWithoutPowerIsNotBootedAndHasNoName)
 {
     Rig rig;
@@ -105,7 +107,7 @@ TEST(BluetoothStatus, AModuleWithoutPowerIsNotBootedAndHasNoName)
 
     EXPECT_EQ(get(rig.status),
               R"({"booted":false,"pairing":false,"a2dp":"unknown",)"
-              R"("device_name":"","auto_reconnect":0})");
+              R"("device_name":"","auto_reconnect":0,"job":"none"})");
 }
 
 // uses-cert: stamp GOLD A1C4-B8E1-3E70-EB21
@@ -157,6 +159,18 @@ TEST(A2dpCodecQuery, EveryCodecHasItsLegacyWord)
         EXPECT_EQ(get(rig.codec),
                   std::string(R"({"codec":")") + entry.word + R"("})");
     }
+}
+
+// uses-cert: stamp GOLD 031F-9B89-CB47-A568
+TEST(BluetoothStatusJob, TellsTheLongOperationUnderWay)
+{
+    api::BtStatusView view;
+    view.job = api::BtJobView::Connect;
+    EXPECT_NE(api::serializeBtStatus(view).find(R"("job":"connect")"),
+              std::string::npos);
+    view.job = api::BtJobView::Scan;
+    EXPECT_NE(api::serializeBtStatus(view).find(R"("job":"scan")"),
+              std::string::npos);
 }
 
 // uses-cert: stamp GOLD 7891-341A-4915-AC09

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7688-B58E-3799-28D3
+// uses-cert: stamp-file GOLD EB77-CFC1-A73D-AB84
 /// @file
 /// Periodic service of the BT1058.
 
@@ -13,6 +13,8 @@
 
 #include "bt1058/bt_event.hpp"
 #include "bt1058/bt_session_constants.hpp"
+#include "bt1058/bt_settings_constants.hpp"
+#include "bt1058/bt_version_constants.hpp"
 
 namespace bt1058 {
 
@@ -26,6 +28,40 @@ bool wroteLine(platform::IUart& uart, std::string_view line)
     const auto* bytes = reinterpret_cast<const std::uint8_t*>(line.data());
     const auto written = uart.write(std::span(bytes, line.size()));
     return written.has_value() && written->value() == line.size();
+}
+
+/// Publishes what a line tells of the module: its version, and with it the
+/// PROFILE saved earlier, or the PROFILE it holds now.
+// uses-cert: stamp GOLD 0309-86F5-C9D6-C635
+void publishTold(const BtEvent& event, const Bt1058ServiceParts& parts)
+{
+    const std::string_view text = event.text;
+    if (event.kind == BtEventKind::Banner) {
+        parts.status.reportFirmware(text.substr(0, kBtVersionTextMax));
+        if (parts.records.profileMemo != nullptr) {
+            parts.status.reportProfileBefore(
+                parts.records.profileMemo->kept());
+        }
+    } else if (event.kind == BtEventKind::Value &&
+               event.key == kKeyProfileSetting) {
+        parts.status.reportProfileRead(text.substr(0, kBtProfileValueMax));
+    }
+}
+
+/// Whether the line may go out: the write of PROFILE only once the value it
+/// replaces is saved.
+// uses-cert: stamp GOLD 7142-7E2C-9312-03C8
+bool isSafeToWrite(std::string_view line, const Bt1058ServiceParts& parts)
+{
+    if (line != kAtProfileSetSource) {
+        return true;
+    }
+    IBtProfileMemo* const memo = parts.records.profileMemo;
+    if (memo == nullptr || !memo->keep(parts.status.profileRead())) {
+        return false;
+    }
+    parts.status.reportProfileBefore(memo->kept());
+    return true;
 }
 
 }  // namespace
@@ -44,12 +80,12 @@ void Bt1058Service::tick(core::Instant<core::ms> now)
     }
 }
 
-// uses-cert: stamp GOLD 4614-55A3-6007-C084
+// uses-cert: stamp GOLD B330-6962-A800-77CD
 void Bt1058Service::advance(core::Instant<core::ms> now)
 {
     // Read before the state: a supply just raised is not yet On.
-    const core::PowerEpoch epoch = parts_.analog.powerEpoch();
-    const AnalogState analog = parts_.analog.analog(now);
+    const core::PowerEpoch epoch = parts_.views.analog.powerEpoch();
+    const AnalogState analog = parts_.views.analog.analog(now);
     const bool on = analog == AnalogState::On;
     if (on && seenOn_ && *seenOn_ != epoch) {
         // Cut and raised between two ticks: the Off that nobody saw.
@@ -60,7 +96,7 @@ void Bt1058Service::advance(core::Instant<core::ms> now)
     publish();
 }
 
-// uses-cert: stamp GOLD 6E02-2882-FA00-B307
+// uses-cert: stamp GOLD 4476-8437-FD20-63D9
 void Bt1058Service::stepWith(AnalogState analog, core::Instant<core::ms> now)
 {
     // Before any byte, and before the pins move.
@@ -69,19 +105,20 @@ void Bt1058Service::stepWith(AnalogState analog, core::Instant<core::ms> now)
     session_.consumeSignal();
     // Before the tick of the session: in a phase without a module, the
     // window just asked for is dropped at once.
-    parts_.pairRequest.passTo(session_, now);
-    session_.tick(now, sequencer_.phase());
+    parts_.mail.pairRequest.passTo(session_, now);
+    parts_.mail.jobs.exchange(session_.job());
+    session_.tick(now, {sequencer_.phase(), parts_.views.dsp.dspClock()});
     writeNextLine(now);
 }
 
-// uses-cert: stamp GOLD E278-1C96-26FE-E1C6
+// uses-cert: stamp GOLD 68E5-A699-3B73-BC00
 void Bt1058Service::shutDown()
 {
     serial_.follow(AnalogState::Off);
     parts_.pins.set(BtPin::Reset, BtPinMode::Float);
     parts_.pins.set(BtPin::SysCtrl, BtPinMode::Float);
     parts_.status.set(boot::BtStatus::Stopped);
-    parts_.link.set(A2dpState::Unknown, BtPairingState::Closed);
+    parts_.records.link.set(A2dpState::Unknown, BtPairingState::Closed);
     run_ = Run::Stopped;
 }
 
@@ -103,12 +140,12 @@ void Bt1058Service::listen(AnalogState analog, core::Instant<core::ms> now)
     }
 }
 
-// uses-cert: stamp GOLD E9B7-5B1F-E6BA-0E73
+// uses-cert: stamp GOLD 92E3-6A46-A654-C581
 void Bt1058Service::publish()
 {
     parts_.status.set(session_.status(sequencer_.phase()));
     const BtLinkFeatures& features = session_.features();
-    parts_.link.set(features.a2dp(), features.pairing().state());
+    parts_.records.link.set(features.a2dp(), features.pairing().state());
 }
 
 // uses-cert: stamp GOLD E472-FD8B-88A3-C3E2
@@ -126,22 +163,30 @@ void Bt1058Service::readModule(core::Instant<core::ms> now)
     }
 }
 
-// uses-cert: stamp GOLD 4D3A-9727-B0BA-8A79
+// uses-cert: stamp GOLD 99B6-FA8A-9A80-A592
 void Bt1058Service::takeLines(core::Instant<core::ms> now)
 {
     while (lines_.hasLine()) {
         lines_.next();
-        session_.onEvent(parseBtLine(lines_.current()), now);
+        const BtEvent event = parseBtLine(lines_.current());
+        publishTold(event, parts_);
+        session_.onEvent(event, now);
     }
 }
 
-// uses-cert: stamp GOLD 16D2-D336-72C0-87CC
+// uses-cert: stamp GOLD 027E-5E8A-2B37-D29F
 void Bt1058Service::writeNextLine(core::Instant<core::ms> now)
 {
     const auto outgoing = session_.nextLine(now);
-    if (serial_.isConnected() && outgoing &&
-        wroteLine(parts_.uart, outgoing->line)) {
-        session_.markWritten(outgoing->owner, now);
+    if (!serial_.isConnected() || !outgoing) {
+        return;
+    }
+    if (!isSafeToWrite(outgoing->line, parts_)) {
+        // Refused here, as the module would refuse it.
+        session_.markWritten(*outgoing, now);
+        session_.onEvent(BtEvent{BtEventKind::Error, {}, {}, 0}, now);
+    } else if (wroteLine(parts_.uart, outgoing->line)) {
+        session_.markWritten(*outgoing, now);
     }
 }
 

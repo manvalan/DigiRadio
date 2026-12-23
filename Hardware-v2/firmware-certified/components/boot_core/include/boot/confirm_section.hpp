@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DF0A-7AE2-48F9-0197
+// uses-cert: stamp-file GOLD AEDB-CB34-5CBA-D9F1
 /// @file
 /// The member of the health card about the confirmation of the image.
 #pragma once
@@ -7,6 +7,7 @@
 
 #include "boot/analog_on_window.hpp"
 #include "boot/confirm_consent.hpp"
+#include "boot/confirm_progress.hpp"
 #include "boot/health_section.hpp"
 #include "boot/site_consent_hook.hpp"
 #include "boot/stability_record.hpp"
@@ -15,7 +16,7 @@
 namespace boot {
 
 /// What the section reads, which must outlive it.
-// uses-cert: stamp GOLD 91B7-F403-9944-492A
+// uses-cert: stamp GOLD A4E0-468C-796E-228B
 struct ConfirmReadings {
     /// Window that counts the analog-on time.
     const AnalogOnWindow& window;
@@ -25,12 +26,14 @@ struct ConfirmReadings {
     const StabilityRecord& stability;
     /// Answer of the release site.
     const SiteConsentHook& site;
+    /// Fault of the confirmation, published by the cycle.
+    const ConfirmProgress& progress;
 };
 
-/// Writes "confirm": the matured analog-on seconds, the consent, the
-/// stable boot write and the answer of the site. It reads cached values
-/// only and changes nothing.
-// uses-cert: stamp GOLD 3770-F21A-5C78-8324
+/// Writes "confirm": the matured analog-on seconds, the consent and who
+/// gave it, the stable boot write, the answer of the site and the fault,
+/// if any. It reads cached values only and changes nothing.
+// uses-cert: stamp GOLD 5976-C561-C788-AFDE
 class ConfirmSection final : public IHealthSection {
 public:
     /// Reads the parts and the clock, which must outlive the section.
@@ -41,7 +44,8 @@ public:
     [[nodiscard]] SectionName name() const override;
 
     /// The object with "confirm_window_s", "confirm_consent",
-    /// "confirm_stable_write" and "confirm_site".
+    /// "confirm_consent_from", "confirm_stable_write", "confirm_site" and
+    /// "confirm_fault".
     [[nodiscard]] std::optional<SectionValue> renderValue() const override;
 
 private:

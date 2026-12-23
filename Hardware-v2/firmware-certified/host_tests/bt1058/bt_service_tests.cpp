@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D7B8-0F80-0C60-8B6A
+// uses-cert: stamp-file GOLD F5CE-0BFE-544C-3982
 /// @file
 /// Tests of the periodic service of the BT1058 on fake UART, pins and supply.
 #include <gtest/gtest.h>
@@ -8,6 +8,7 @@
 #include "bt1058/bt_constants.hpp"
 #include "bt1058/bt_session_constants.hpp"
 #include "bt_service_rig.hpp"
+#include "composition/bt_check.hpp"
 
 namespace {
 
@@ -24,10 +25,22 @@ using bt1058_test::ModuleModel;
 using bt1058_test::ServiceFixture;
 using bt1058_test::Writes;
 
+constexpr char kVersionGet[] = "AT+VER\r\n";
 constexpr char kModeGet[] = "AT+MODCFG\r\n";
 constexpr char kPing[] = "AT\r\n";
 constexpr char kReboot[] = "AT+REBOOT\r\n";
 constexpr char kPoll[] = "AT+A2DPSTAT\r\n";
+
+/// A clock that stands still.
+// uses-cert: stamp GOLD 0BAB-6B60-AA5A-906F
+class StoppedClock final : public core::IMonotonicClock {
+public:
+    // uses-cert: stamp GOLD 4D9C-AEAA-DC6D-4221
+    core::Instant<core::ms> now() const override
+    {
+        return core::Instant<core::ms>{core::Delay<core::ms>{1}};
+    }
+};
 
 // uses-cert: stamp GOLD 8B42-42AC-5FFA-93D9
 TEST_F(ServiceFixture, AnalogOffMovesNoByteAndDrivesNoPin)
@@ -44,7 +57,7 @@ TEST_F(ServiceFixture, AnalogOffMovesNoByteAndDrivesNoPin)
     EXPECT_EQ(status(), BtStatus::AnalogOff);
 }
 
-// uses-cert: stamp GOLD 2095-DB3B-F327-5B8E
+// uses-cert: stamp GOLD 06D5-AA4B-10A4-C79B
 TEST_F(ServiceFixture, ResetsWaitsThenAsksTheModeOnTheBanner)
 {
     step();
@@ -58,7 +71,7 @@ TEST_F(ServiceFixture, ResetsWaitsThenAsksTheModeOnTheBanner)
     step();
     EXPECT_EQ(status(), BtStatus::Configuring);
     ASSERT_EQ(board_.log.written.size(), 1);
-    EXPECT_EQ(board_.log.written.front(), kModeGet);
+    EXPECT_EQ(board_.log.written.front(), kVersionGet);
 }
 
 // uses-cert: stamp GOLD 6044-0577-8FAB-D44F
@@ -88,11 +101,16 @@ TEST_F(ServiceFixture, SettingsThatDoNotPersistAreReported)
     EXPECT_EQ(count(kReboot), 1);
 }
 
-// uses-cert: stamp GOLD E414-0975-C1F9-27DE
+// uses-cert: stamp GOLD 2386-C328-7D48-8668
 TEST_F(ServiceFixture, ARefusalIsReported)
 {
     reachWaiting();
     board_.log.incoming = "+VER=1\r\n";
+    step();
+    board_.log.incoming = "+VER=1\r\nOK\r\n";
+    step();
+    board_.log.incoming = "+MODCFG=1\r\nOK\r\n";
+    step();
     step();
     board_.log.incoming = "ERROR\r\n";
     step();
@@ -109,7 +127,7 @@ TEST_F(ServiceFixture, ASilentModuleIsNoAnswer)
     EXPECT_TRUE(board_.log.written.empty());
 }
 
-// uses-cert: stamp GOLD CA11-3C9C-F6A3-6AEF
+// uses-cert: stamp GOLD 1472-4537-9E86-5847
 TEST_F(ServiceFixture, WithoutABannerAnOkToThePingMakesItReady)
 {
     reachWaiting();
@@ -124,9 +142,9 @@ TEST_F(ServiceFixture, WithoutABannerAnOkToThePingMakesItReady)
     board_.log.incoming = "OK\r\n";
     step();
     EXPECT_EQ(status(), BtStatus::Configuring);
-    EXPECT_EQ(board_.log.written.back(), kModeGet);
+    EXPECT_EQ(board_.log.written.back(), kVersionGet);
     ModuleModel model;
-    answer(model, kModeGet);
+    answer(model, kVersionGet);
     converse(model, bt1058_test::kSettleSteps);
     EXPECT_EQ(status(), BtStatus::Ready);
 }
@@ -163,7 +181,7 @@ TEST_F(ServiceFixture, LostPingsResetTheModuleAgain)
     EXPECT_EQ(board_.pins.reset, BtPinMode::Low);
 }
 
-// uses-cert: stamp GOLD C107-B53D-51E7-993E
+// uses-cert: stamp GOLD 96B4-F649-CDE0-5F5E
 TEST_F(ServiceFixture, AFailedWriteIsRepeatedAtTheNextTick)
 {
     reachWaiting();
@@ -174,7 +192,7 @@ TEST_F(ServiceFixture, AFailedWriteIsRepeatedAtTheNextTick)
     board_.log.writes = Writes::Succeed;
     step();
     ASSERT_EQ(board_.log.written.size(), 1);
-    EXPECT_EQ(board_.log.written.front(), kModeGet);
+    EXPECT_EQ(board_.log.written.front(), kVersionGet);
 }
 
 // uses-cert: stamp GOLD F564-C3E9-781D-BED2
@@ -432,3 +450,35 @@ TEST_F(ServiceFixture, ACycleSeenAsOffRestartsOnlyOnce)
 }
 
 }  // namespace
+
+/// The version the module told is published for the health card.
+// uses-cert: stamp GOLD AD76-C7DB-6746-3856
+TEST_F(ServiceFixture, TheVersionIsPublished)
+{
+    ModuleModel model(bt1058_test::rightSettings(), Memory::Keeps,
+                      bt1058_test::v212());
+    startWith(model, bt1058_test::kSettleSteps);
+    EXPECT_EQ(board_.cell.firmware(), "FSC-BT1058,V2.1.2,20260923");
+}
+
+/// Ten minutes of audio: few queries, no ping, and the diag check of the
+/// module never leaves Passed.
+// uses-cert: stamp GOLD 6499-0169-5399-C8A8
+TEST_F(ServiceFixture, TheBtCheckStaysPassedForTenMinutesOfStreaming)
+{
+    ModuleModel model;
+    startWith(model, bt1058_test::kSettleSteps);
+    board_.log.incoming = "+A2DPSTAT=4\r\n";
+    step();
+    const StoppedClock clock;
+    const composition::BtCheck check{board_.cell, clock};
+    board_.log.written.clear();
+    for (std::uint32_t done = 0; done < bt1058_test::kTenMinutesSteps;
+         ++done) {
+        converse(model, 1);
+        ASSERT_EQ(check.read().outcome, diag::Outcome::Passed) << done;
+    }
+    EXPECT_EQ(count(kPing), 0);
+    EXPECT_LE(count(kPoll), bt1058_test::kTenMinutesQueries);
+    EXPECT_GE(count(kPoll), bt1058_test::kTenMinutesQueries - 1);
+}

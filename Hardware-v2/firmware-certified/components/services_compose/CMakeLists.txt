@@ -18,5 +18,8 @@ list(APPEND srcs "src/playback_write_job.cpp" "src/resume_job.cpp"
 list(APPEND srcs "src/stations_health.cpp" "src/playback_health.cpp"
      "src/source_health.cpp")
 
+# The clock of the board as the services ask it (chapter 9).
+list(APPEND srcs "src/monotonic_millis_clock.cpp")
+
 idf_component_register(SRCS ${srcs} INCLUDE_DIRS "include"
                        REQUIRES services services_shell core boot_core)

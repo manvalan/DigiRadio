@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A594-08C9-F601-26F5
+// uses-cert: stamp-file GOLD 86E8-854E-D040-19C2
 /// @file
 /// Values that the tuner host tests use, from AN649 and the legacy driver.
 #pragma once
@@ -43,11 +43,11 @@ constexpr std::array<std::uint8_t, 5> kReplyHead = {0, 0x80, 0, 0, 0};
 /// Bytes asked for to see SIZE: the head and two bytes.
 constexpr std::size_t kSizeReadBytes = 7;
 
-/// SIZE 2044 (one more than a 2048-byte read can carry) and SIZE 7 (less
-/// than the list header).
+/// SIZE 2042 (with its own two bytes, one more than a 2048-byte read can
+/// carry) and SIZE 5 (with its own two, less than the list header).
 constexpr std::array<std::uint8_t, 7> kHugeListHead = {
-    0, 0x80, 0, 0, 0, 0xFC, 0x07};
+    0, 0x80, 0, 0, 0, 0xFA, 0x07};
 constexpr std::array<std::uint8_t, 7> kTinyListHead = {
-    0, 0x80, 0, 0, 0, 0x07, 0x00};
+    0, 0x80, 0, 0, 0, 0x05, 0x00};
 
 }  // namespace radio_test

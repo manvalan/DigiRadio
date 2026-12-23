@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1EE1-B150-EDCF-85E7
+// uses-cert: stamp-file GOLD 89B8-5438-C442-F577
 /// @file
 /// Host tests of the check of the analog gate, judged by the real policy.
 
@@ -58,20 +58,23 @@ TEST(AnalogGateCheck, FailsWithTheReasonOfBootSafe)
 }
 
 /// Errors added after the first table have their own words too.
-// uses-cert: stamp GOLD 03BB-D5A5-BD27-EDFB
+// uses-cert: stamp GOLD 85D3-D958-C4E0-FA68
 TEST(AnalogGateCheck, NamesTheLaterErrorsOfBootSafe)
 {
     diag::AnalogGateCheck check;
     check.onBootSafe(std::unexpected(PlatformError::WriteProtected), 1);
     EXPECT_EQ(std::string_view{check.read().detail.data()},
               "bootsafe_write_protected");
+    check.onBootSafe(std::unexpected(PlatformError::ChargerNotIdentified), 2);
+    EXPECT_EQ(std::string_view{check.read().detail.data()},
+              "bootsafe_charger_not_identified");
     check.onBootSafe(std::unexpected(PlatformError::Denied), 2);
     EXPECT_EQ(std::string_view{check.read().detail.data()},
               "bootsafe_denied");
 }
 
 /// A failed bootSafe() holds the confirm back.
-// uses-cert: stamp GOLD 1C44-AE5F-DC8F-A84A
+// uses-cert: stamp GOLD 31A8-6595-DD93-BE1E
 TEST(AnalogGateCheck, AFailedBootSafeIsNotConfirmed)
 {
     diag_test::FilledRegistry filled{kAnalogGateAt};
@@ -80,6 +83,7 @@ TEST(AnalogGateCheck, AFailedBootSafeIsNotConfirmed)
     ASSERT_TRUE(filled.registry.add(diag::PeripheralCheck::AnalogGate, check));
     EXPECT_EQ(filled.registry.summary(), Outcome::Failed);
     EXPECT_EQ(diag::confirmResultOf(filled.registry.summary(),
-                                    filled.registry.registrations()),
+                                    filled.registry.registrations(),
+                                    filled.registry.coverage()),
               boot::CheckResult::NotRun);
 }

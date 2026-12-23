@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A3B5-F7CC-9CCF-D1C8
+// uses-cert: stamp-file GOLD A71C-85B9-0C71-57FD
 /// @file
 /// Copy of the DSP status for tasks that may not use the bus.
 #pragma once
@@ -13,6 +13,7 @@
 #include "dsp/dsp_error.hpp"
 #include "dsp/dsp_service.hpp"
 #include "dsp/enhancements_read.hpp"
+#include "dsp/meter_sweep.hpp"
 #include "dsp/sound_settings.hpp"
 
 namespace dsp {
@@ -39,11 +40,17 @@ struct DspSnapshot {
 };
 
 /// Last published status. The DSP task publishes; any task reads.
-// uses-cert: stamp GOLD 7F73-FEB8-5AB1-854C
+// uses-cert: stamp GOLD C2A8-666E-0891-7896
 class AudioSnapshot {
 public:
     /// Replaces the status.
     void publish(const DspSnapshot& status);
+
+    /// Replaces the sweep of the meters; none when the program has none.
+    void publishMeters(const std::optional<MeterSweep>& sweep);
+
+    /// The sweep published last, if any; see its age.
+    [[nodiscard]] std::optional<MeterSweep> meters() const;
 
     /// A copy of the status published last.
     [[nodiscard]] DspSnapshot latest() const;
@@ -51,6 +58,7 @@ public:
 private:
     mutable std::mutex mutex_;
     DspSnapshot status_{};
+    std::optional<MeterSweep> meters_{};
 };
 
 }  // namespace dsp

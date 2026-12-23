@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0FBF-03BF-9505-295E
+// uses-cert: stamp-file GOLD 1FE9-83C4-2A68-AE54
 /// @file
 /// Host tests of the check of the battery faults of the charger.
 
@@ -73,12 +73,13 @@ TEST(BatteryCheck, FailsOnAPresentNtcFault)
     expectReading(check, Outcome::Failed, "ntc_fault");
 }
 
-// uses-cert: stamp GOLD 34FE-DF88-70BD-929D
+// uses-cert: stamp GOLD D5E8-7FAA-D219-29E1
 TEST(BatteryCheck, FailsWithTheErrorOfTheBus)
 {
     const std::pair<PlatformError, std::string_view> cases[] = {
         {PlatformError::Nack, "nack"},
         {PlatformError::Timeout, "timeout"},
+        {PlatformError::WrongDevice, "wrong_device"},
         {PlatformError::Driver, "bus_error"}};
     for (const auto& [error, word] : cases) {
         diag::BatteryCheck check;

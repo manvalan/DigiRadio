@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FAD3-7AE6-F760-A680
+// uses-cert: stamp-file GOLD 61CD-C0B1-FDDF-4405
 /// @file
 /// Open, add, probe, remove.
 #include "storage/u3_boot_look.hpp"
@@ -60,7 +60,7 @@ U3Look probed(const SpiNorFlash::Parts& wiring)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 8D5E-6C43-6479-DD5D
+// uses-cert: stamp GOLD 3D2D-242D-1845-FF0A
 const U3Look& U3BootLook::look()
 {
     if (!found_) {
@@ -69,31 +69,41 @@ const U3Look& U3BootLook::look()
     return *found_;
 }
 
-// uses-cert: stamp GOLD 8CD5-B588-75FF-31C6
+// uses-cert: stamp GOLD A3C9-DB72-B354-8781
 U3Look U3BootLook::lookOnce()
 {
-    if (!open()) {
+    const auto idle = open();
+    if (!idle) {
         return unread(platform::PlatformError::NotPowered);
     }
     const auto added = parts_.spi.addDevice(kU3RawDevice);
     if (!added) {
         return unread(added.error());
     }
-    const U3Look found = readThrough(*added);
+    U3Look found = readThrough(*added);
     if (const auto removed = parts_.spi.removeDevice(*added); !removed) {
         return unread(removed.error());
     }
+    found.idle = *idle;
     return found;
 }
 
-// uses-cert: stamp GOLD 535D-7C9C-C22B-9795
-platform::PlatformStatus U3BootLook::open()
+// uses-cert: stamp GOLD 6C17-F8EA-D659-19F7
+platform::PlatformResult<DoSample> U3BootLook::open()
 {
-    return parts_.pads.release().and_then(
+    const auto idle = parts_.pads.recover();
+    if (!idle) {
+        return idle;
+    }
+    const auto opened = parts_.pads.release().and_then(
         [this] { return parts_.spi.initialize(kU3BusSetup); });
+    if (!opened) {
+        return std::unexpected{opened.error()};
+    }
+    return idle;
 }
 
-// uses-cert: stamp GOLD 2F06-0271-82F1-DE09
+// uses-cert: stamp GOLD E699-6BF0-3BCD-A2BD
 U3Look U3BootLook::readThrough(platform::SpiHandleId id)
 {
     RawU3Device device{parts_.spi, id};

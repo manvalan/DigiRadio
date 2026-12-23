@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9A8F-AA59-E2CA-6A51
+// uses-cert: stamp-file GOLD 1853-CA52-036C-DD30
 /// @file
 /// Tests of the health section of the Bluetooth module.
 #include <array>
@@ -53,27 +53,31 @@ TEST(BtHealthSectionTest, IsNamedBt)
     EXPECT_EQ(boot::BtHealthSection{cell}.name().text(), "bt");
 }
 
+/// The "bt" member of every status.
+constexpr auto kSections =
+    std::to_array<std::pair<boot::BtStatus, const char*>>({
+        {boot::BtStatus::NotStarted, R"({"status":"not_started"})"},
+        {boot::BtStatus::AnalogOff, R"({"status":"analog_off"})"},
+        {boot::BtStatus::Resetting, R"({"status":"resetting"})"},
+        {boot::BtStatus::WaitingModule, R"({"status":"waiting"})"},
+        {boot::BtStatus::WaitingDsp, R"({"status":"waiting_dsp"})"},
+        {boot::BtStatus::Configuring, R"({"status":"configuring"})"},
+        {boot::BtStatus::Ready, R"({"status":"ready"})"},
+        {boot::BtStatus::NoAnswer, R"({"status":"no_answer"})"},
+        {boot::BtStatus::SettingsNotPersisted,
+         R"({"status":"settings_not_persisted"})"},
+        {boot::BtStatus::SettingsRefused, R"({"status":"settings_refused"})"},
+        {boot::BtStatus::RoleUnsupported, R"({"status":"role_unsupported"})"},
+        {boot::BtStatus::Stopped, R"({"status":"stopped"})"}});
+
 /// Each state is written as an object with its name.
-// uses-cert: stamp GOLD EA5C-D4F1-0E74-1AC7
+// uses-cert: stamp GOLD 317F-43EC-E185-BD91
 TEST(BtHealthSectionTest, WritesEachStatusByName)
 {
-    using boot::BtStatus;
-    const auto expected = std::to_array<std::pair<BtStatus, const char*>>({
-        {BtStatus::NotStarted, R"({"status":"not_started"})"},
-        {BtStatus::AnalogOff, R"({"status":"analog_off"})"},
-        {BtStatus::Resetting, R"({"status":"resetting"})"},
-        {BtStatus::WaitingModule, R"({"status":"waiting"})"},
-        {BtStatus::Configuring, R"({"status":"configuring"})"},
-        {BtStatus::Ready, R"({"status":"ready"})"},
-        {BtStatus::NoAnswer, R"({"status":"no_answer"})"},
-        {BtStatus::SettingsNotPersisted,
-         R"({"status":"settings_not_persisted"})"},
-        {BtStatus::SettingsRefused, R"({"status":"settings_refused"})"},
-        {BtStatus::Stopped, R"({"status":"stopped"})"}});
     boot::BtStatusCell cell;
     const boot::BtHealthSection section{cell};
 
-    for (const auto& [status, value] : expected) {
+    for (const auto& [status, value] : kSections) {
         cell.set(status);
         EXPECT_EQ(boot_test::textOf(section.renderValue()), value);
     }
@@ -93,3 +97,18 @@ TEST(BtHealthSectionTest, AnswerHasBtOnce)
     EXPECT_EQ(occurrences(json, R"("bt":{"status":"ready"})"), 1U) << json;
     EXPECT_TRUE(api::JsonReader::parse(json).has_value()) << json;
 }
+
+/// The version the module told is written beside the status.
+// uses-cert: stamp GOLD 8451-6A67-2EA9-4A68
+TEST(BtHealthSectionTest, WritesTheFirmwareOnceTold)
+{
+    boot::BtStatusCell cell;
+    const boot::BtHealthSection section{cell};
+
+    cell.reportFirmware("FSC-BT1058,V2.1.2,1");
+    cell.set(boot::BtStatus::Ready);
+
+    EXPECT_EQ(boot_test::textOf(section.renderValue()),
+              R"({"status":"ready","fw":"FSC-BT1058,V2.1.2,1"})");
+}
+

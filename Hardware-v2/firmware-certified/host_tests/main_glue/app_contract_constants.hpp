@@ -1,8 +1,10 @@
-// uses-cert: stamp-file GOLD 434F-566A-7006-B886
+// uses-cert: stamp-file GOLD EE5F-1CF5-F695-C6A9
 /// @file
 /// Values the app sends, from the contract of igiRadio
 /// (rotte-app-minimo.md, section 5).
 #pragma once
+
+#include <cstdint>
 
 #include "core/quantity.hpp"
 
@@ -35,5 +37,8 @@ constexpr char kLevelBody[] = R"({"level":50})";
 
 /// Rounds of the services loop that pass the write delay of the state.
 constexpr int kRoundsToWrite = 40;
+
+/// Half scale of a meter cell in 8.24: -6.0 dBFS.
+constexpr std::int32_t kHalfScaleWord = 1 << 23;
 
 }  // namespace app_test

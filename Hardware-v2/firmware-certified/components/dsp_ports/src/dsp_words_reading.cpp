@@ -1,0 +1,62 @@
+// uses-cert: stamp-file GOLD 2EA0-562F-C0AC-B816
+/// @file
+/// The detail of a reading of the DSP, with the words of the chip.
+
+#include "dsp_ports/dsp_words_reading.hpp"
+
+#include <array>
+#include <cstdio>
+#include <optional>
+#include <utility>
+
+#include "dsp/dsp_error.hpp"
+#include "dsp_ports/dsp_diag_constants.hpp"
+
+namespace dsp_ports {
+
+namespace {
+
+using WordText = std::array<char, kDspWordTextSize>;
+
+/// One word as it is told.
+template <class Word>
+// uses-cert: stamp GOLD 7931-4C92-9A15-A343
+WordText textOf(const std::optional<Word>& word)
+{
+    WordText text{};
+    if (word) {
+        std::snprintf(text.data(), text.size(), kDspWordFormat,
+            static_cast<unsigned>(std::to_underlying(*word)));
+    } else {
+        std::snprintf(text.data(), text.size(), "%s", kDspUnreadWord);
+    }
+    return text;
+}
+
+/// True for a failure that the words of the chip help to explain.
+// uses-cert: stamp GOLD 8CA7-76E0-539D-23E5
+bool toldByWords(const DspVerdict& verdict)
+{
+    return verdict.cause == dsp::DspError::CoreNotRunning
+        || verdict.cause == dsp::DspError::PllNoLock;
+}
+
+}  // namespace
+
+// uses-cert: stamp GOLD D247-2ABA-9AD3-EF78
+DspDetail detailOf(const DspVerdict& verdict, const dsp::ChipWords& words)
+{
+    DspDetail text{};
+    const int length = static_cast<int>(verdict.detail.size());
+    if (!toldByWords(verdict) || (!words.status && !words.pll)) {
+        std::snprintf(text.data(), text.size(), "%.*s", length,
+            verdict.detail.data());
+        return text;
+    }
+    std::snprintf(text.data(), text.size(), kDspWordsFormat, length,
+        verdict.detail.data(), textOf(words.status).data(),
+        textOf(words.pll).data());
+    return text;
+}
+
+}  // namespace dsp_ports

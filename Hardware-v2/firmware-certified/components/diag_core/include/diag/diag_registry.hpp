@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 78A9-3A6E-BE4E-6C23
+// uses-cert: stamp-file GOLD E566-A5D9-D3B1-9D30
 /// @file
 /// Registry of the peripheral checks, one for each expected peripheral.
 #pragma once
@@ -18,13 +18,17 @@ namespace diag {
 /// Whether the registry took every check it was given.
 enum class Registrations { AllAccepted, Refused };
 
+/// Whether every expected Required check has been registered.
+enum class Coverage { Complete, Missing };
+
 /// Holds the check of each peripheral and judges the expected ones. Every
 /// check is added during the start, before any other task reads the
 /// registry. An expected peripheral that nothing registered reads as NotRun,
-/// so it is never counted as good. A refused registration is remembered and
-/// makes the summary Failed; the boot goes on. add() runs before the tasks
-/// start, so the plain fields need no lock.
-// uses-cert: stamp GOLD 1031-94E7-576C-5ADB
+/// so it is never counted as good, and coverage() tells it as Missing. A
+/// refused registration is remembered and makes the summary Failed; the boot
+/// goes on. add() runs before the tasks start, so the plain fields need no
+/// lock.
+// uses-cert: stamp GOLD 42E9-E643-C619-36DD
 class DiagRegistry {
 public:
     /// Judges the age of the readings on this clock, which must outlive the
@@ -64,6 +68,10 @@ public:
 
     /// Refused once any add() was refused, and from then on.
     [[nodiscard]] Registrations registrations() const noexcept;
+
+    /// Missing while an expected Required check has no registration. An
+    /// Informative or not expected check does not count.
+    [[nodiscard]] Coverage coverage() const noexcept;
 
 private:
     /// What the pass of a registered check is worth now.

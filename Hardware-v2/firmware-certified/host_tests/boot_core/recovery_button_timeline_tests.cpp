@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A40A-EFA9-38EE-C4E8
+// uses-cert: stamp-file GOLD 0CF7-C14F-73E2-AF5D
 /// @file
 /// Host tests of the timeline that reads the BOOT button in the recovery
 /// window.
@@ -9,6 +9,7 @@
 
 #include "boot/boot_constants.hpp"
 #include "boot/recovery_button_timeline.hpp"
+#include "test_constants.hpp"
 
 namespace {
 
@@ -139,14 +140,30 @@ TEST_F(RecoveryButtonTimelineTest, CompletedDecisionStaysGoToSafe)
     EXPECT_EQ(timeline_.action(), boot::ButtonAction::GoToSafe);
 }
 
-// uses-cert: stamp GOLD B6B4-0D66-FD2B-F2B1
+// uses-cert: stamp GOLD ED64-24BA-E48E-253E
 TEST_F(RecoveryButtonTimelineTest, ResetRestartsTheTimeline)
 {
     pressAt(core::Delay<core::ms>{0});
     pressAt(boot::kRecoveryHold);
     timeline_.reset();
     EXPECT_EQ(timeline_.action(), boot::ButtonAction::Waiting);
-    pressAt(boot::kRecoveryHold);
-    pressAt(boot::kRecoveryHold * 2);
+    pressAt(boot::kButtonPoll);
+    pressAt(boot::kButtonPoll + boot::kRecoveryHold);
+    EXPECT_EQ(timeline_.action(), boot::ButtonAction::GoToSafe);
+}
+
+// uses-cert: stamp GOLD F2DE-8937-FA9E-BFDC
+TEST_F(RecoveryButtonTimelineTest, HoldOfNinePointNineSecondsIsStillWaiting)
+{
+    pressAt(core::Delay<core::ms>{0});
+    pressAt(boot_test::kShortHold);
+    EXPECT_EQ(timeline_.action(), boot::ButtonAction::Waiting);
+}
+
+// uses-cert: stamp GOLD 3351-BB5D-0EBF-4549
+TEST_F(RecoveryButtonTimelineTest, HoldOfTenSecondsCompletesToSafe)
+{
+    pressAt(core::Delay<core::ms>{0});
+    pressAt(boot_test::kExpectedHold);
     EXPECT_EQ(timeline_.action(), boot::ButtonAction::GoToSafe);
 }

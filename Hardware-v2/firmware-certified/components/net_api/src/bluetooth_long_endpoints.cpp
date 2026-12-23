@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 89B4-B84D-C67B-5F13
+// uses-cert: stamp-file GOLD D30B-6FEC-4D57-3F96
 /// @file
 /// The long Bluetooth routes: gate, body, one call of the port, answer.
 #include "api/bluetooth_long_endpoints.hpp"
@@ -110,7 +110,7 @@ std::optional<boot::HttpResponse> BluetoothConnectEndpoint::refusal(
     return refusalIn(speakerOf(request));
 }
 
-// uses-cert: stamp GOLD 4D26-F1F1-86DA-95F6
+// uses-cert: stamp GOLD A8A7-84A5-431E-A4BF
 boot::HttpResponse BluetoothConnectEndpoint::complete(
     const boot::HttpRequest& request)
 {
@@ -120,7 +120,7 @@ boot::HttpResponse BluetoothConnectEndpoint::complete(
     }
     return bluetoothChangeResponse(
         port_.connect(*speaker, kBtConnectDeadline),
-        tokens::kConnectedSpeaker);
+        tokens::kOk);
 }
 
 // uses-cert: stamp GOLD 29C1-06C1-3834-F91F
@@ -130,12 +130,12 @@ std::optional<boot::HttpResponse> BluetoothReconnectEndpoint::refusal(
     return refusalOf(request, kLongRoute, gate_);
 }
 
-// uses-cert: stamp GOLD 5FCC-4D8F-8757-D131
+// uses-cert: stamp GOLD 4678-496A-FCBB-E23B
 boot::HttpResponse BluetoothReconnectEndpoint::complete(
     const boot::HttpRequest& /*request*/)
 {
     return bluetoothChangeResponse(port_.reconnect(kBtConnectDeadline),
-                                   tokens::kConnectedSpeaker);
+                                   tokens::kOk);
 }
 
 }  // namespace api

@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD 0936-C4B4-4942-3712
+// uses-cert: stamp-file GOLD DDC1-77DC-4229-059B
 /// @file
 /// Test double that records the register writes and injects the faults of a
 /// charger: a refused write, a write that does not stick, a refused read and
-/// a watchdog that expires.
+/// a watchdog that expires. It can also drop bits of REG02 at once, as a
+/// conversion that ends before the read back does with CONV_START.
 #pragma once
 
 #include <cstddef>
@@ -13,6 +14,7 @@
 #include <vector>
 
 #include "fake_i2c_bus.hpp"
+#include "measurement_test_constants.hpp"
 #include "platform/board_constants.hpp"
 #include "platform/byte_count.hpp"
 #include "platform/i2c_bus.hpp"
@@ -53,17 +55,20 @@ struct BusFaults {
 };
 
 /// Charger on a fake bus, holding its reset registers.
-// uses-cert: stamp GOLD 6688-6B47-DA42-90F8
+// uses-cert: stamp GOLD 7331-F472-0FCE-F8AB
 class RecordingI2cBus final : public platform::II2cBus {
 public:
     /// Adds a charger with its reset values.
-    // uses-cert: stamp GOLD 2B13-FF55-362F-B91D
+    // uses-cert: stamp GOLD 230A-C0E9-AE32-1270
     RecordingI2cBus()
     {
         setByte(power::kRegChargeCurrent, kResetChargeByte);
         setByte(power::kRegTimerControl, kResetTimerByte);
         setByte(power::kRegPowerOnConfig, kResetConfigByte);
         setByte(power::kRegStatus, kStatusIdleByte);
+        setByte(power::kRegAdcControl, kAdcControlResetByte);
+        setByte(power::ChargerRegister{kExpectedPartRegister},
+                kResetPartByte);
     }
 
     /// Sets the byte that a charger register holds.
@@ -115,6 +120,9 @@ public:
     /// The write with this ordinal, counted from 1, is refused with Nack;
     /// 0 refuses none.
     std::size_t refusedWriteNumber{0};
+
+    /// Bits of REG02 that the chip clears right after a write of it.
+    std::uint8_t clearedAdcControlBits{0};
 
     /// Passes the probe to the fake.
     // uses-cert: stamp GOLD D6B7-6F37-4FAE-8130
@@ -184,8 +192,8 @@ private:
     };
 
     /// Stores the byte, then resets the charge current or sets CHG_CONFIG
-    /// when a fault asks for it.
-    // uses-cert: stamp GOLD 0993-3A4A-AC7D-5386
+    /// when a fault asks for it, and drops the bits of REG02 to clear.
+    // uses-cert: stamp GOLD 4EBB-D6E0-F6D2-A412
     [[nodiscard]] platform::PlatformStatus store(const Frame& frame)
     {
         const auto status =
@@ -199,6 +207,12 @@ private:
             setByte(power::kRegPowerOnConfig,
                     byteAt(power::kRegPowerOnConfig)
                         | kExpectedChargeEnableBit);
+        }
+        if (power::ChargerRegister{frame.data.front()} ==
+            power::kRegAdcControl) {
+            setByte(power::kRegAdcControl,
+                    byteAt(power::kRegAdcControl)
+                        & ~clearedAdcControlBits);
         }
         return status;
     }

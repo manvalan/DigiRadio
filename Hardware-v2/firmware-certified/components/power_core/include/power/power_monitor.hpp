@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2DE9-274A-CF9B-8266
+// uses-cert: stamp-file GOLD E06D-F4FF-EB12-E788
 /// @file
 /// Periodic status of the charger, the gauge and the alert line.
 #pragma once
@@ -12,43 +12,14 @@
 #include "power/max17048.hpp"
 #include "power/power_alert.hpp"
 #include "power/power_observers.hpp"
+#include "power/power_status.hpp"
 
 namespace power {
-
-/// What is known of the charger.
-enum class ChargerHealth : std::uint8_t {
-    /// Its status was read and holds no present fault; a fault that was
-    /// only latched does not count.
-    Ok,
-    /// Its status was read and holds a present fault.
-    Fault,
-    /// It was not read.
-    Unknown,
-};
-
-/// State of the power parts at the last poll. Before the first one,
-/// everything is Unknown.
-// uses-cert: stamp GOLD 8B6C-3D82-9826-ACDA
-struct PowerStatus {
-    /// Health of the charger.
-    ChargerHealth charger{ChargerHealth::Unknown};
-    /// What is known of the gauge.
-    GaugePresence gauge{GaugePresence::Unknown};
-    /// Battery level; only a Present gauge gives one.
-    std::optional<BatteryLevel> level{};
-    /// State of PWR_ALERT.
-    AlertState alert{AlertState::Unknown};
-    /// Latched and present faults of the charger; none while it is
-    /// Unknown.
-    std::optional<FaultReading> chargerFaults{};
-    /// Declared battery, as the charger follows it.
-    BatteryFitted battery{BatteryFitted::No};
-};
 
 /// Keeps the last PowerStatus. The chips are read at most once per
 /// kPowerPoll; the alert line is sampled on every poll, because its
 /// debounce needs samples much closer than that.
-// uses-cert: stamp GOLD 9414-0540-2E92-B258
+// uses-cert: stamp GOLD 1194-D035-2333-108D
 class PowerMonitor {
 public:
     /// Watches the three parts and drives the charge without reading them
@@ -64,8 +35,9 @@ public:
     /// the kept status. Call it before the task that polls starts.
     void observe(const PowerObservers& observers) noexcept;
 
-    /// Samples the alert and, when a period has passed, sets the charge
-    /// as declared and reads the charger and the gauge. Returns the outcome
+    /// Samples the alert and, when a period has passed, reads the charger,
+    /// sets the charge as its faults and the declaration allow, and reads
+    /// the gauge. Returns the outcome
     /// of that latest round: the charge error before the charger error,
     /// then the gauge error. A gauge that is Absent is not an error.
     [[nodiscard]] platform::PlatformStatus poll(std::uint32_t nowMs);
@@ -74,27 +46,55 @@ public:
     [[nodiscard]] const PowerStatus& last() const noexcept;
 
 private:
+    /// Whether a conversion was started by the round before.
+    enum class Conversion : std::uint8_t {
+        /// None was: the result registers are not read.
+        None,
+        /// One was: its results are read next.
+        Started,
+    };
+
     /// When the chips were read last and what that gave.
-    // uses-cert: stamp GOLD 7428-6A45-F977-7662
+    // uses-cert: stamp GOLD 8420-2601-562D-A9F0
     struct Round {
         /// Clock reading; empty before the first one.
         std::optional<std::uint32_t> atMs;
         /// Outcome of that reading.
         platform::PlatformStatus outcome;
+        /// The ADC conversion it left running.
+        Conversion conversion{Conversion::None};
     };
 
     /// True before the first reading and once a period has passed.
     [[nodiscard]] bool due(std::uint32_t nowMs) const noexcept;
 
-    /// Sets the charge, then reads the charger and the gauge, whatever the
-    /// steps before did.
+    /// Reads the charger, sets the charge, then reads the gauge, whatever
+    /// the steps before did.
     [[nodiscard]] platform::PlatformStatus readChips(std::uint32_t nowMs);
 
-    /// Stores the health of the charger.
-    [[nodiscard]] platform::PlatformStatus readCharger(std::uint32_t nowMs);
+    /// Reads the charger, then sets the charge as the reading allows and
+    /// stores it. The charge error comes before the read error.
+    [[nodiscard]] platform::PlatformStatus chargeRound(std::uint32_t nowMs);
+
+    /// Stores the health and the reading of the charger.
+    [[nodiscard]] platform::PlatformStatus storeCharger(
+        const platform::PlatformResult<ChargerStatus>& report,
+        std::uint32_t nowMs);
 
     /// Stores the health and the level of the gauge.
     [[nodiscard]] platform::PlatformStatus readGauge(std::uint32_t nowMs);
+
+    /// Leaves out what is old, then tells the status observer the round.
+    void publish();
+
+    /// The results of the conversion of the round before, then starts the
+    /// next one without waiting. A failure leaves them out; it is not the
+    /// outcome of the poll.
+    [[nodiscard]] std::optional<ChargerMeasurements> convert();
+
+    /// Without a good input and with the cell at SYS_MIN or below, the ADC
+    /// does not run (p.25): the registers are old, so they are left out.
+    void dropUnpowered() noexcept;
 
     Bq25896& charger_;
     Max17048& gauge_;

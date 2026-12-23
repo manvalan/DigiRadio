@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4563-9FF5-6F54-41FB
+// uses-cert: stamp-file GOLD B498-CA39-E57E-9852
 /// @file
 /// Ports told about every real reading of the charger and of the gauge.
 #pragma once
@@ -6,8 +6,10 @@
 #include <cstdint>
 
 #include "platform/platform_error.hpp"
+#include "power/charge_decision.hpp"
 #include "power/charger_status.hpp"
 #include "power/max17048.hpp"
+#include "power/power_status.hpp"
 
 namespace power {
 
@@ -37,13 +39,28 @@ public:
         std::uint32_t nowMs) = 0;
 };
 
-/// Who is told; a null member is nobody. Both must outlive the monitor.
-// uses-cert: stamp GOLD 64E0-628D-7F21-6FDB
+/// Is told the whole status after each round of real readings.
+// uses-cert: stamp GOLD 0FF9-D287-D913-96DC
+class IPowerStatusObserver {
+public:
+    /// Lets the concrete observer release its resources.
+    virtual ~IPowerStatusObserver() = default;
+
+    /// The status as the round left it, and what the keeper decided about
+    /// the charge in it.
+    virtual void onRound(
+        const PowerStatus& status, const ChargeDecision& charge) = 0;
+};
+
+/// Who is told; a null member is nobody. All must outlive the monitor.
+// uses-cert: stamp GOLD 1378-1923-1943-164C
 struct PowerObservers {
     /// Told the charger readings.
     IChargerObserver* charger = nullptr;
     /// Told the gauge readings.
     IGaugeObserver* gauge = nullptr;
+    /// Told the status of each round.
+    IPowerStatusObserver* status = nullptr;
 };
 
 }  // namespace power

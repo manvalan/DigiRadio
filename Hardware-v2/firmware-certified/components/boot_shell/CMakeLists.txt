@@ -6,6 +6,7 @@ idf_component_register(
         "src/idf_ota_sink.cpp"
         "src/idf_boot_control.cpp"
         "src/nvs_reset_history.cpp"
+        "src/nvs_reject_restart_note.cpp"
         "src/idf_boot_button.cpp"
         "src/idf_ota_api.cpp"
         "src/idf_boot_state_query.cpp"
@@ -27,8 +28,11 @@ idf_component_register(
         "src/idf_deferring_api.cpp"
         "src/nvs_read_only_session.cpp"
         "src/safe_wifi_credentials.cpp"
+        "src/nvs_safe_network_mirror.cpp"
+        "src/idf_nvs_text_writer.cpp"
         "src/passphrase_failure.cpp"
         "src/nvs_blob_store.cpp"
+        "src/nvs_bt_profile_memo.cpp"
         "src/nvs_wifi_prod_store.cpp"
         "src/wifi_station.cpp"
         "src/esp_wifi_roaming.cpp"
@@ -68,7 +72,7 @@ idf_component_register(
         "src/idf_release_api.cpp"
         "src/wifi_station_address.cpp"
     INCLUDE_DIRS "include"
-    REQUIRES core boot_core net_api esp_partition app_update nvs_flash
+    REQUIRES core boot_core bt1058 net_api esp_partition app_update nvs_flash
              esp_driver_gpio
              esp_app_format esp_system esp_hw_support
              freertos esp_wifi esp_netif esp_event esp_http_server

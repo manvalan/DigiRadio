@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1E6B-7739-3994-C528
+// uses-cert: stamp-file GOLD A03A-4F59-9F57-A7D5
 /// @file
 /// The composition step of the ADAU1452.
 
@@ -8,6 +8,7 @@
 
 #include "dsp/audio_constants.hpp"
 #include "dsp/dsp_service_constants.hpp"
+#include "dsp/healthy_read.hpp"
 #include "dsp/i2s_option.hpp"
 
 namespace dsp {
@@ -38,7 +39,21 @@ std::string_view stateToken(DspState state) noexcept
     return kStateTokens[static_cast<std::size_t>(state)];
 }
 
-// uses-cert: stamp GOLD 94CF-7EE0-209E-4D80
+/// A start that did not find the core running read the last word of it; else
+/// the probe did, at the setup or in the supervision.
+// uses-cert: stamp GOLD AF8F-4B65-E7C0-E7E2
+CoreView DspService::core() const
+{
+    CoreView view = watch_.view();
+    const ChipWords start = ports_.loader.startWords();
+    view.words.pll = start.pll;
+    if (!start.status || !isRunningState(*start.status)) {
+        view.words.status = start.status;
+    }
+    return view;
+}
+
+// uses-cert: stamp GOLD D495-E297-6EED-A6D3
 void DspService::step(BootInstant now)
 {
     ++heartbeat_;
@@ -53,7 +68,7 @@ void DspService::step(BootInstant now)
     }
 }
 
-// uses-cert: stamp GOLD B0BB-E1DF-D127-7A8D
+// uses-cert: stamp GOLD A932-5623-823C-B52F
 std::expected<void, DspError> DspService::beginMaintenance()
 {
     if (state() == DspState::AnalogOff) {
@@ -64,7 +79,7 @@ std::expected<void, DspError> DspService::beginMaintenance()
     return {};
 }
 
-// uses-cert: stamp GOLD 3AAD-124F-9E17-9D65
+// uses-cert: stamp GOLD 66EF-6F3A-7920-F330
 void DspService::endMaintenance()
 {
     if (state() == DspState::Maintenance) {
@@ -75,7 +90,7 @@ void DspService::endMaintenance()
 /// Nothing may drive 3.3 V into the unpowered chip: the pins float. The SPI
 /// lines are the shared bus and the analog gate of the board (chapter 2), so
 /// they are left alone here.
-// uses-cert: stamp GOLD 0403-7354-B4D4-9396
+// uses-cert: stamp GOLD 28AC-FA5B-0D3D-7A6F
 void DspService::goOff()
 {
     state_ = DspState::AnalogOff;
@@ -86,7 +101,7 @@ void DspService::goOff()
 }
 
 /// Checks the image, puts the chip in SPI mode and downloads the program.
-// uses-cert: stamp GOLD 2628-E119-C912-A774
+// uses-cert: stamp GOLD DE8B-8A21-4CA3-F09C
 void DspService::bringUp()
 {
     // From here on the pins may be driven again.
@@ -109,7 +124,7 @@ void DspService::bringUp()
 }
 
 /// A core lost while running is a failure like one at the start.
-// uses-cert: stamp GOLD 6BC7-D109-3A79-96CA
+// uses-cert: stamp GOLD E9F4-B59E-13EB-E1E7
 void DspService::supervise(BootInstant now)
 {
     watch_.observe(now);
@@ -121,7 +136,7 @@ void DspService::supervise(BootInstant now)
 /// Publishes the result of an attempt; the cause goes out before Failed. A
 /// supply lost meanwhile is no failure of the chip, whatever the attempt
 /// says: the service is off and lets go of the pins at once.
-// uses-cert: stamp GOLD 405E-32C4-B9C7-EB62
+// uses-cert: stamp GOLD 6963-2491-797E-51CD
 void DspService::conclude(const std::expected<void, DspError>& outcome)
 {
     if (!ports_.power.analogOn()) {

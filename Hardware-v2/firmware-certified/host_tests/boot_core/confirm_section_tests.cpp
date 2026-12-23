@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FECB-93D2-CE5D-0AAA
+// uses-cert: stamp-file GOLD FBF0-0835-4A41-BFAC
 /// @file
 /// Host tests of the "confirm" member of the health card.
 
@@ -37,15 +37,15 @@ private:
 };
 
 /// Fixture: the section over the parts of a board and a clock.
-// uses-cert: stamp GOLD 779C-519F-BAF1-643A
+// uses-cert: stamp GOLD F9B6-445D-C31B-C036
 class ConfirmSectionTest : public ::testing::Test {
 protected:
     /// Runs the hook once at the Ready stage.
-    // uses-cert: stamp GOLD 8DAD-6B8D-7D11-19BC
+    // uses-cert: stamp GOLD 8CF7-FB7B-28ED-A698
     void askTheSite()
     {
         board_.progress.publish(boot::ConfirmReadiness::Ready);
-        board_.site.hook.askOnceWhenReady();
+        board_.site.hook.askUntilApproved();
     }
 
     /// The text of the section.
@@ -59,7 +59,8 @@ protected:
     SetClock clock_;
     boot::ConfirmSection section_{
         boot::ConfirmReadings{board_.window, board_.consent,
-                              board_.stability, board_.site.hook},
+                              board_.stability, board_.site.hook,
+                              board_.progress},
         clock_};
 };
 
@@ -74,16 +75,18 @@ TEST_F(ConfirmSectionTest, ItsNameIsAccepted)
     EXPECT_TRUE(boot::HealthSections::create(list).has_value());
 }
 
-// uses-cert: stamp GOLD F3FB-6E2A-5775-4B22
+// uses-cert: stamp GOLD 9326-211C-82B2-70A3
 TEST_F(ConfirmSectionTest, AtTheStartNothingIsMaturedNorGiven)
 {
     EXPECT_EQ(section_.renderValue().value().text(),
               "{\"confirm_window_s\":0,\"confirm_consent\":\"withheld\","
+              "\"confirm_consent_from\":\"none\","
               "\"confirm_stable_write\":\"pending\","
-              "\"confirm_site\":\"not_asked\"}");
+              "\"confirm_site\":\"not_asked\","
+              "\"confirm_fault\":\"none\"}");
 }
 
-// uses-cert: stamp GOLD C83D-75E0-6ED0-785B
+// uses-cert: stamp GOLD D82D-F8E3-0DF9-9B65
 TEST_F(ConfirmSectionTest, ShowsTheMaturedSecondsAndTheConsent)
 {
     board_.analog.powerOn();
@@ -94,8 +97,10 @@ TEST_F(ConfirmSectionTest, ShowsTheMaturedSecondsAndTheConsent)
     board_.stability.record(boot::StableWrite::Recorded);
     EXPECT_EQ(section_.renderValue().value().text(),
               "{\"confirm_window_s\":3600,\"confirm_consent\":\"granted\","
+              "\"confirm_consent_from\":\"local\","
               "\"confirm_stable_write\":\"recorded\","
-              "\"confirm_site\":\"not_asked\"}");
+              "\"confirm_site\":\"not_asked\","
+              "\"confirm_fault\":\"none\"}");
 }
 
 // uses-cert: stamp GOLD E6B3-3938-682D-17D5
@@ -122,5 +127,47 @@ TEST_F(ConfirmSectionTest, ShowsASiteThatWithheld)
 {
     askTheSite();
     EXPECT_NE(shown().find("\"confirm_site\":\"withheld\""),
+              std::string::npos);
+}
+
+// uses-cert: stamp GOLD D03F-6D80-E3B7-7E4C
+TEST_F(ConfirmSectionTest, ShowsARejectionThatFailed)
+{
+    board_.progress.publishRejectFailure();
+    EXPECT_NE(shown().find("\"confirm_fault\":\"reject_failed\""),
+              std::string::npos);
+}
+
+/// A missing Required check is told; a failed rejection wins over it.
+// uses-cert: stamp GOLD 37E8-799D-88BE-FA06
+TEST_F(ConfirmSectionTest, ShowsAMissingRequiredCheck)
+{
+    boot::SelfTestReport report{};
+    report.record(boot::CheckId::Peripherals, boot::CheckResult::Failed);
+    board_.progress.publishChecks(report);
+    EXPECT_NE(shown().find("\"confirm_fault\":\"missing_required\""),
+              std::string::npos);
+    board_.progress.publishRejectFailure();
+    EXPECT_NE(shown().find("\"confirm_fault\":\"reject_failed\""),
+              std::string::npos);
+}
+
+// The provenance of the consent, as the card shows it.
+// uses-cert: stamp GOLD FA3A-1A1F-9891-DA11
+TEST_F(ConfirmSectionTest, ShowsAConsentOfTheSite)
+{
+    board_.site.approval.approve();
+    askTheSite();
+    EXPECT_NE(shown().find("\"confirm_consent_from\":\"site\""),
+              std::string::npos);
+}
+
+// uses-cert: stamp GOLD 55B9-8805-71A4-9BEA
+TEST_F(ConfirmSectionTest, ShowsNoSourceOnceTheConsentIsTakenBack)
+{
+    board_.site.approval.approve();
+    askTheSite();
+    static_cast<void>(board_.consent.withdraw());
+    EXPECT_NE(shown().find("\"confirm_consent_from\":\"none\""),
               std::string::npos);
 }

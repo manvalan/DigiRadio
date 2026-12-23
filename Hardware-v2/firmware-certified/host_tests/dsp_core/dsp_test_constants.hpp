@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F69C-3ED0-9E76-B41A
+// uses-cert: stamp-file GOLD 17CC-82DD-05AA-C75B
 /// @file
 /// Expected values of the ADAU1452 host tests, kept here so that the test
 /// sources hold no number.
@@ -263,6 +263,9 @@ constexpr std::int32_t kRadioIndex = 0;
 constexpr std::int32_t kBluetoothIndex = 1;
 constexpr std::int32_t kBeepIndex = 2;
 constexpr std::int32_t kEsp32Index = 3;
+
+/// Cell that opens the beep (BeepPressed in the export); 1.0 sounds it.
+constexpr std::uint16_t kBeepPressedCell = 43;
 
 /// Bus call inside the second volume step: the right channel's trigger.
 constexpr std::size_t kSecondStepRightTrigger = 15;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 254A-204C-8D4D-F15F
+// uses-cert: stamp-file GOLD 2EE3-F110-F698-F0BE
 /// @file
 /// Words of a failed exchange.
 
@@ -8,11 +8,14 @@
 
 namespace diag {
 
-// uses-cert: stamp GOLD 55B3-FEEC-86BE-3F9A
+// uses-cert: stamp GOLD D54A-2C5B-7C92-F351
 const char* busErrorDetail(platform::PlatformError error) noexcept
 {
     if (error == platform::PlatformError::Nack) {
         return kNackDetail;
+    }
+    if (error == platform::PlatformError::WrongDevice) {
+        return kWrongDeviceDetail;
     }
     return error == platform::PlatformError::Timeout ? kTimeoutDetail
                                                      : kBusErrorDetail;
