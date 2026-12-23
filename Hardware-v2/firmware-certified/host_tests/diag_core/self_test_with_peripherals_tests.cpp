@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3BC2-3E06-C799-5CCB
+// uses-cert: stamp-file GOLD 9FF4-FC9C-D6B5-ECDA
 /// @file
 /// Host tests of the peripherals added to the boot self-test, judged by the
 /// real confirm policy.
@@ -7,10 +7,7 @@
 
 #include "boot/boot_confirm_policy.hpp"
 #include "boot/boot_constants.hpp"
-#include "boot/confirm_cycle.hpp"
-#include "boot/trial_snapshot.hpp"
-#include "boot_core/fakes.hpp"
-#include "boot_core/fakes_io.hpp"
+#include "confirm_cycle_rig.hpp"
 #include "instant_at.hpp"
 #include "diag/self_test_with_peripherals.hpp"
 #include "diag_fakes.hpp"
@@ -20,6 +17,13 @@
 namespace {
 
 using diag::Outcome;
+using diag_test::CycleRig;
+using diag_test::FakeSelfTest;
+using diag_test::kHalfMs;
+using diag_test::kStartMs;
+using diag_test::kWindowMs;
+using diag_test::Link;
+using diag_test::Trouble;
 
 /// Everything the owner and the analog domain can give: the full hour, the
 /// consent and the recorded stable boot.
@@ -27,47 +31,14 @@ constexpr boot::ConfirmEvidence kFullEvidence{boot::kConfirmAnalogWindow,
                                               boot::ConfirmConsent::Granted,
                                               boot::StableWrite::Recorded};
 
-/// The confirm window as an uptime.
-constexpr auto kWindowMs =
-    core::convertTo<core::ms>(boot::kConfirmAnalogWindow);
-
-/// The first instant of a cycle and one in the middle of the hour.
-constexpr core::Delay<core::ms> kStartMs{0};
-constexpr core::Delay<core::ms> kHalfMs{kWindowMs.value() / 2};
-
-/// The ways a Required peripheral check can be other than passed and fresh.
-enum class Trouble { Failed, NotRun, Stale };
-
 constexpr auto kTroubles =
     std::to_array({Trouble::Failed, Trouble::NotRun, Trouble::Stale});
 
-/// The chapter 1 self-test: its six checks pass, the peripherals are unset.
-// uses-cert: stamp GOLD D0E3-14F9-0D83-7631
-class FakeSelfTest final : public boot::ISelfTestSource {
-public:
-    /// Report the next read returns.
-    boot::SelfTestReport stored = sixPassed();
-    /// Number of rechecks so far.
-    int rechecks = 0;
-
-    // uses-cert: stamp GOLD 81EF-56A6-6A30-225F
-    [[nodiscard]] boot::SelfTestReport report() const override
-    {
-        return stored;
-    }
-
-    // uses-cert: stamp GOLD 398D-DD69-DBC3-549B
-    void recheck() override { ++rechecks; }
-
-private:
-    // uses-cert: stamp GOLD AF14-B184-B869-8A6F
-    static boot::SelfTestReport sixPassed()
-    {
-        boot::SelfTestReport report = fixtures::passedReport();
-        report.record(boot::CheckId::Peripherals, boot::CheckResult::NotRun);
-        return report;
-    }
-};
+/// The checks of the boot self-test, without the peripherals.
+constexpr auto kBootChecks = std::to_array(
+    {boot::CheckId::Nvs, boot::CheckId::Wifi, boot::CheckId::HttpLoopback,
+     boot::CheckId::TaskHeartbeat, boot::CheckId::GuardWrite,
+     boot::CheckId::SafeSlotPresent});
 
 /// What the product policy decides on a healthy, mature board.
 // uses-cert: stamp GOLD 6C9D-AC5D-6975-CBFE
@@ -84,95 +55,6 @@ boot::ConfirmDecision decisionFor(const diag::DiagRegistry& registry)
         .historyWrite = boot::HistoryHealth::Ok};
     return policy.evaluate(mature, source.report(), kFullEvidence);
 }
-
-/// The fakes of the boot side the confirm cycle drives.
-// uses-cert: stamp GOLD CE3E-713C-DD85-0BDD
-struct BootSide {
-    fakes::CallLog log;
-    fakes::FakeHealthSource health;
-    fakes::FakeBootControl control{log};
-    fakes::FakeConfirmation conditions;
-};
-
-/// The real confirm cycle over the registry, on a board with the analog
-/// domain on since the boot, the consent given and the link up.
-// uses-cert: stamp GOLD 29A6-488D-175C-FFB2
-struct CycleRig {
-    // uses-cert: stamp GOLD 50EE-5234-B76C-626F
-    explicit CycleRig(
-        std::size_t skipped = diag::kPeripheralCheckCount)
-        : filled{skipped}
-    {
-        board.conditions.stability.record(boot::StableWrite::Recorded);
-        board.conditions.arrange(test_time::at(core::Delay<core::ms>{0}));
-        boot::HealthReport report{};
-        report.snapshot = boot::HealthSnapshot{test_time::at(kWindowMs),
-                                               true, true, false,
-                                               boot::HistoryHealth::Ok};
-        board.health.setReport(report);
-    }
-
-    // uses-cert: stamp GOLD D344-14E4-B685-DA82
-    void stepAt(core::Delay<core::ms> now)
-    {
-        static_cast<void>(cycle.step(test_time::at(now)));
-    }
-
-    /// Makes the first check other than passed and fresh.
-    // uses-cert: stamp GOLD D909-2C1F-54EA-7F17
-    void spoil(Trouble trouble)
-    {
-        auto& check = filled.checks.front();
-        if (trouble == Trouble::Failed) {
-            check.outcome = Outcome::Failed;
-        } else if (trouble == Trouble::NotRun) {
-            check.outcome = Outcome::NotRun;
-        } else {
-            filled.clock.uptime =
-                static_cast<std::uint64_t>(kHalfMs.value());
-        }
-    }
-
-    /// Every check passed and fresh again.
-    // uses-cert: stamp GOLD BBD9-6A45-8391-7657
-    void mend()
-    {
-        filled.checks.front().outcome = Outcome::Passed;
-        filled.clock.uptime = 0;
-    }
-
-    /// The hour the trial of the image shows at the instant.
-    // uses-cert: stamp GOLD 3B31-4C9E-857B-8103
-    [[nodiscard]] core::Delay<core::s> shownAt(
-        core::Delay<core::ms> now) const
-    {
-        return boot::trialSnapshot(board.conditions.window,
-                                   board.conditions.progress,
-                                   test_time::at(now))
-            .audio;
-    }
-
-    // uses-cert: stamp GOLD 6700-D461-9620-6D4C
-    [[nodiscard]] std::size_t confirms() const
-    {
-        return board.log.countOf("control.confirm");
-    }
-
-    // uses-cert: stamp GOLD 9B62-6338-407F-D5A8
-    [[nodiscard]] std::size_t rejects() const
-    {
-        return board.log.countOf("control.reject");
-    }
-
-    FakeSelfTest inner;
-    diag_test::FilledRegistry filled;
-    diag::SelfTestWithPeripherals source{inner, filled.registry};
-    BootSide board;
-    boot::ConfirmCycle cycle{
-        boot::ConfirmSources{board.health, source, board.control,
-                             board.conditions.conditions()},
-        boot::kConfirmAnalogWindow};
-};
 
 }  // namespace
 
@@ -465,4 +347,60 @@ TEST(SelfTestWithPeripherals, TheCycleRejectsAnUnregisteredCheck)
     rig.stepAt(kWindowMs);
     EXPECT_EQ(rig.board.log.countOf("control.reject"), 1U);
     EXPECT_EQ(rig.board.log.countOf("control.confirm"), 0U);
+}
+
+/// A Wi-Fi outage in the middle of the hour drops nothing: the first hour
+/// still confirms.
+// uses-cert: stamp GOLD 4F30-5D09-B3A4-96A3
+TEST(SelfTestWithPeripherals, AWifiOutageInTheHourKeepsTheCount)
+{
+    CycleRig rig;
+    rig.stepAt(kStartMs);
+    rig.setWifi(Link::Down);
+    const auto back = kHalfMs + diag_test::kWifiOutage;
+    for (auto now = kHalfMs; now < back; now = now + boot::kConfirmPoll) {
+        rig.stepAt(now);
+    }
+    EXPECT_EQ(core::convertTo<core::ms>(rig.shownAt(back)), back);
+    rig.setWifi(Link::Up);
+    rig.stepAt(back);
+    rig.stepAt(kWindowMs - boot::kConfirmPoll);
+    EXPECT_EQ(rig.confirms(), 0U);
+    rig.stepAt(kWindowMs);
+    EXPECT_EQ(rig.confirms(), 1U);
+}
+
+/// With the Wi-Fi down when the hour ends nothing is confirmed until it is
+/// back, and no new hour is asked.
+// uses-cert: stamp GOLD E172-E59D-46C4-EC09
+TEST(SelfTestWithPeripherals, WithoutWifiAtTheEndOfTheHourItWaitsForIt)
+{
+    CycleRig rig;
+    rig.stepAt(kStartMs);
+    rig.setWifi(Link::Down);
+    rig.stepAt(kWindowMs - diag_test::kWifiOutage);
+    rig.stepAt(kWindowMs);
+    EXPECT_EQ(rig.confirms(), 0U);
+    EXPECT_EQ(rig.rejects(), 0U);
+    rig.setWifi(Link::Up);
+    rig.stepAt(kWindowMs + boot::kConfirmPoll);
+    EXPECT_EQ(rig.confirms(), 1U);
+}
+
+/// A boot check that has not run when the hour ends holds the confirm until
+/// it passes, without a new hour.
+// uses-cert: stamp GOLD EF79-EDF8-2284-EFBA
+TEST(SelfTestWithPeripherals, ABootCheckNotRunHoldsTheConfirmNotTheHour)
+{
+    for (const auto check : kBootChecks) {
+        CycleRig rig;
+        rig.stepAt(kStartMs);
+        rig.inner.stored.record(check, boot::CheckResult::NotRun);
+        rig.stepAt(kWindowMs);
+        EXPECT_EQ(rig.confirms(), 0U);
+        EXPECT_EQ(rig.rejects(), 0U);
+        rig.inner.stored.record(check, boot::CheckResult::Passed);
+        rig.stepAt(kWindowMs + boot::kConfirmPoll);
+        EXPECT_EQ(rig.confirms(), 1U);
+    }
 }

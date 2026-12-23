@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 2995
+      "gold": 2996
     },
     "class": {
       "gold": 3333
     },
     "function": {
-      "gold": 12346
+      "gold": 12350
     }
   },
   "failures": {},
@@ -374819,6 +374819,605 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/diag_core/confirm_cycle_rig.hpp",
+      "path": "host_tests/diag_core/confirm_cycle_rig.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        166
+      ],
+      "sha256": "ee6451739429c4ddf1bb9cfef611ba59098be52bc5c00231bfb9872f1dfe0a2e",
+      "metrics": {
+        "length_lines": 151,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "1631-7D07-85F0-D3C2",
+      "children": [
+        {
+          "kind": "class",
+          "name": "diag_test::FakeSelfTest",
+          "path": "host_tests/diag_core/confirm_cycle_rig.hpp",
+          "language": "cpp",
+          "lines": [
+            40,
+            64
+          ],
+          "sha256": "85a1bf784464bcc282f9d47f465dafd524b1e76e3570fac79530215e9882a54d",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 3,
+            "length_lines": 22,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 2,
+            "weighted_complexity": 3
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 2,
+              "threshold": 0,
+              "operator": "==",
+              "line": 40,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2629-7A4B-EE53-1258",
+          "children": [
+            {
+              "kind": "function",
+              "name": "diag_test::FakeSelfTest::report",
+              "path": "host_tests/diag_core/confirm_cycle_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                48,
+                51
+              ],
+              "sha256": "56f230889ced9ce4b017d1db738b397a6131d51b77edde140e401419291e64e0",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 62,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [
+                {
+                  "rule_id": "CC-003",
+                  "severity": "info",
+                  "title": "Public functions have a docstring",
+                  "metric": "has_docstring",
+                  "value": false,
+                  "threshold": true,
+                  "operator": "==",
+                  "line": 48,
+                  "suppressed": false
+                }
+              ],
+              "score": 98,
+              "level": "gold",
+              "certified": true,
+              "stamp": "71F1-6EBE-2D43-2F0C",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "diag_test::FakeSelfTest::recheck",
+              "path": "host_tests/diag_core/confirm_cycle_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                54,
+                54
+              ],
+              "sha256": "f3ca912627ac625b7e7d6382f9a6c6fb536024369648b3bbe070a9bf952d666c",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 43,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [
+                {
+                  "rule_id": "CC-003",
+                  "severity": "info",
+                  "title": "Public functions have a docstring",
+                  "metric": "has_docstring",
+                  "value": false,
+                  "threshold": true,
+                  "operator": "==",
+                  "line": 54,
+                  "suppressed": false
+                }
+              ],
+              "score": 98,
+              "level": "gold",
+              "certified": true,
+              "stamp": "6F23-ED82-B3ED-C6A5",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "diag_test::FakeSelfTest::sixPassed",
+              "path": "host_tests/diag_core/confirm_cycle_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                58,
+                63
+              ],
+              "sha256": "6968b560538ecfd163fbea82cc2434a44af6198e9edab509397b13652f951bf4",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 6,
+                "max_line_width": 77,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "BB77-53F2-32ED-7F6D",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "diag_test::BootSide",
+          "path": "host_tests/diag_core/confirm_cycle_rig.hpp",
+          "language": "cpp",
+          "lines": [
+            68,
+            73
+          ],
+          "sha256": "044526919fb621da3e0f93a9448564e1c4d510240d6940d711ed5a182f234f79",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 4,
+            "weighted_complexity": 0
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 4,
+              "threshold": 0,
+              "operator": "==",
+              "line": 68,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "FE13-9847-8A0B-25AD",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "diag_test::CycleRig",
+          "path": "host_tests/diag_core/confirm_cycle_rig.hpp",
+          "language": "cpp",
+          "lines": [
+            78,
+            164
+          ],
+          "sha256": "e4232779ae0181be18343109ef0d2841224612c68660c02620256a7fa9758aad",
+          "metrics": {
+            "field_count": 5,
+            "method_count": 8,
+            "length_lines": 79,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 9,
+            "weighted_complexity": 11
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 9,
+              "threshold": 0,
+              "operator": "==",
+              "line": 78,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F18B-5D94-B445-FFF3",
+          "children": [
+            {
+              "kind": "function",
+              "name": "diag_test::CycleRig::CycleRig",
+              "path": "host_tests/diag_core/confirm_cycle_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                80,
+                87
+              ],
+              "sha256": "111777425588d54fbddee9b521fa67d42f7ab19c9798a7954e25cc473bcc979a",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 8,
+                "max_line_width": 74,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [
+                {
+                  "rule_id": "CC-003",
+                  "severity": "info",
+                  "title": "Public functions have a docstring",
+                  "metric": "has_docstring",
+                  "value": false,
+                  "threshold": true,
+                  "operator": "==",
+                  "line": 80,
+                  "suppressed": false
+                }
+              ],
+              "score": 98,
+              "level": "gold",
+              "certified": true,
+              "stamp": "B2F7-934F-FDB5-0C1D",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "diag_test::CycleRig::setWifi",
+              "path": "host_tests/diag_core/confirm_cycle_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                91,
+                102
+              ],
+              "sha256": "7c11b79870c395a5e56edd34554b19881f9437ca1dc84a5748a17e31fd799e40",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 12,
+                "max_line_width": 72,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "9BB3-5A14-5E57-5484",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "diag_test::CycleRig::stepAt",
+              "path": "host_tests/diag_core/confirm_cycle_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                105,
+                108
+              ],
+              "sha256": "709075ec2773956c5d47969b76660ceaf8a5c9c22ae5f3cf3871220f7ed2b619",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 58,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [
+                {
+                  "rule_id": "CC-003",
+                  "severity": "info",
+                  "title": "Public functions have a docstring",
+                  "metric": "has_docstring",
+                  "value": false,
+                  "threshold": true,
+                  "operator": "==",
+                  "line": 105,
+                  "suppressed": false
+                }
+              ],
+              "score": 98,
+              "level": "gold",
+              "certified": true,
+              "stamp": "6F39-4D87-5BF4-63CC",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "diag_test::CycleRig::spoil",
+              "path": "host_tests/diag_core/confirm_cycle_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                112,
+                123
+              ],
+              "sha256": "43b84a42e3d2ade36192425a749144060a4e3fea3e64d5516bc52d4e9e9323e8",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 12,
+                "max_line_width": 60,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "FDC8-0B4A-CF27-5F79",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "diag_test::CycleRig::mend",
+              "path": "host_tests/diag_core/confirm_cycle_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                127,
+                131
+              ],
+              "sha256": "6c83201e176d9718d259a2361e7847a4022c132ef2793eeaa4e4e6d69df320eb",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 56,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "54C1-499C-4EF6-F1E4",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "diag_test::CycleRig::shownAt",
+              "path": "host_tests/diag_core/confirm_cycle_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                135,
+                142
+              ],
+              "sha256": "0999103a7754fa62c342055ae30918634687015580ea8c61d0ef803ad9264d94",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 8,
+                "max_line_width": 61,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "1D7D-4FF9-4D85-8C6C",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "diag_test::CycleRig::confirms",
+              "path": "host_tests/diag_core/confirm_cycle_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                145,
+                148
+              ],
+              "sha256": "2a3e156ead5894f616d31ce4ba054948e8e08c46e68e4a446632dc0c50fab447",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 52,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [
+                {
+                  "rule_id": "CC-003",
+                  "severity": "info",
+                  "title": "Public functions have a docstring",
+                  "metric": "has_docstring",
+                  "value": false,
+                  "threshold": true,
+                  "operator": "==",
+                  "line": 145,
+                  "suppressed": false
+                }
+              ],
+              "score": 98,
+              "level": "gold",
+              "certified": true,
+              "stamp": "AC74-810E-7BCF-5FBE",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "diag_test::CycleRig::rejects",
+              "path": "host_tests/diag_core/confirm_cycle_rig.hpp",
+              "language": "cpp",
+              "lines": [
+                151,
+                154
+              ],
+              "sha256": "f3e715ab66fecf2cfb7146c54d473436cff1b0b30dd511b652b978f37984f9b0",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 51,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [
+                {
+                  "rule_id": "CC-003",
+                  "severity": "info",
+                  "title": "Public functions have a docstring",
+                  "metric": "has_docstring",
+                  "value": false,
+                  "threshold": true,
+                  "operator": "==",
+                  "line": 151,
+                  "suppressed": false
+                }
+              ],
+              "score": 98,
+              "level": "gold",
+              "certified": true,
+              "stamp": "F6FF-3A92-DA1C-3C19",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/diag_core/diag_checks_tests.cpp",
       "path": "host_tests/diag_core/diag_checks_tests.cpp",
       "language": "cpp",
@@ -375955,11 +376554,11 @@
       "language": "cpp",
       "lines": [
         2,
-        47
+        52
       ],
-      "sha256": "98aaa43a6d91ee0a0f4d75d8f96ed7feaf2b8b477251a2436fc91fa9dede74a2",
+      "sha256": "e8c85a01d551420a7eafc05ac8d99aa116e6b6642c2ac431a01a78309940cda2",
       "metrics": {
-        "length_lines": 46,
+        "length_lines": 51,
         "max_line_width": 75,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -375970,7 +376569,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "FD2B-55F5-A5D2-FA8E",
+      "stamp": "5ECC-A7F7-4C4E-DB54",
       "children": []
     },
     {
@@ -376890,11 +377489,11 @@
       "language": "cpp",
       "lines": [
         2,
-        468
+        406
       ],
-      "sha256": "a17a997ee8c48ac57c6a348268f6ccb66e997064828b5382786e94f947f52085",
+      "sha256": "1d1089645e412a56aaa568ff272b47a01dbb2ee8250f0577d4855fdb2b44248c",
       "metrics": {
-        "length_lines": 429,
+        "length_lines": 377,
         "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -376905,148 +377504,16 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "3BC2-3E06-C799-5CCB",
+      "stamp": "9FF4-FC9C-D6B5-ECDA",
       "children": [
-        {
-          "kind": "class",
-          "name": "FakeSelfTest",
-          "path": "host_tests/diag_core/self_test_with_peripherals_tests.cpp",
-          "language": "cpp",
-          "lines": [
-            46,
-            70
-          ],
-          "sha256": "85a1bf784464bcc282f9d47f465dafd524b1e76e3570fac79530215e9882a54d",
-          "metrics": {
-            "field_count": 2,
-            "method_count": 3,
-            "length_lines": 22,
-            "has_docstring": true,
-            "is_public": false,
-            "undocumented_public_members": 0,
-            "weighted_complexity": 3
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "D0E3-14F9-0D83-7631",
-          "children": [
-            {
-              "kind": "function",
-              "name": "FakeSelfTest::report",
-              "path": "host_tests/diag_core/self_test_with_peripherals_tests.cpp",
-              "language": "cpp",
-              "lines": [
-                54,
-                57
-              ],
-              "sha256": "56f230889ced9ce4b017d1db738b397a6131d51b77edde140e401419291e64e0",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 0,
-                "length_lines": 4,
-                "max_line_width": 62,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 1,
-                "boolean_parameters": 0,
-                "activated_objects": 1,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": false,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "81EF-56A6-6A30-225F",
-              "children": []
-            },
-            {
-              "kind": "function",
-              "name": "FakeSelfTest::recheck",
-              "path": "host_tests/diag_core/self_test_with_peripherals_tests.cpp",
-              "language": "cpp",
-              "lines": [
-                60,
-                60
-              ],
-              "sha256": "f3ca912627ac625b7e7d6382f9a6c6fb536024369648b3bbe070a9bf952d666c",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 0,
-                "length_lines": 1,
-                "max_line_width": 43,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 0,
-                "boolean_parameters": 0,
-                "activated_objects": 1,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": false,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "398D-DD69-DBC3-549B",
-              "children": []
-            },
-            {
-              "kind": "function",
-              "name": "FakeSelfTest::sixPassed",
-              "path": "host_tests/diag_core/self_test_with_peripherals_tests.cpp",
-              "language": "cpp",
-              "lines": [
-                64,
-                69
-              ],
-              "sha256": "6968b560538ecfd163fbea82cc2434a44af6198e9edab509397b13652f951bf4",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 0,
-                "length_lines": 6,
-                "max_line_width": 77,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 1,
-                "boolean_parameters": 0,
-                "activated_objects": 1,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": false,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "AF14-B184-B869-8A6F",
-              "children": []
-            }
-          ]
-        },
         {
           "kind": "function",
           "name": "decisionFor",
           "path": "host_tests/diag_core/self_test_with_peripherals_tests.cpp",
           "language": "cpp",
           "lines": [
-            74,
-            86
+            45,
+            57
           ],
           "sha256": "11bf035a7e4e89595e6bea694b28b0bcaa0afdb8fa315e9e48529b80efc08661",
           "metrics": {
@@ -377075,311 +377542,13 @@
           "children": []
         },
         {
-          "kind": "class",
-          "name": "BootSide",
-          "path": "host_tests/diag_core/self_test_with_peripherals_tests.cpp",
-          "language": "cpp",
-          "lines": [
-            90,
-            95
-          ],
-          "sha256": "044526919fb621da3e0f93a9448564e1c4d510240d6940d711ed5a182f234f79",
-          "metrics": {
-            "field_count": 4,
-            "method_count": 0,
-            "length_lines": 6,
-            "has_docstring": true,
-            "is_public": false,
-            "undocumented_public_members": 0,
-            "weighted_complexity": 0
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "CE3E-713C-DD85-0BDD",
-          "children": []
-        },
-        {
-          "kind": "class",
-          "name": "CycleRig",
-          "path": "host_tests/diag_core/self_test_with_peripherals_tests.cpp",
-          "language": "cpp",
-          "lines": [
-            100,
-            175
-          ],
-          "sha256": "40aa2852c8b818536601efb95ad14760c3d2cea55333a9a946f66fd93d807ed6",
-          "metrics": {
-            "field_count": 5,
-            "method_count": 7,
-            "length_lines": 69,
-            "has_docstring": true,
-            "is_public": false,
-            "undocumented_public_members": 0,
-            "weighted_complexity": 9
-          },
-          "violations": [],
-          "score": 100,
-          "level": "gold",
-          "certified": true,
-          "stamp": "29A6-488D-175C-FFB2",
-          "children": [
-            {
-              "kind": "function",
-              "name": "CycleRig::CycleRig",
-              "path": "host_tests/diag_core/self_test_with_peripherals_tests.cpp",
-              "language": "cpp",
-              "lines": [
-                102,
-                113
-              ],
-              "sha256": "0b97e4b062f7811f92affb2a849a3362f3214ed67e0d9efe1870b67e418e7412",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 1,
-                "length_lines": 12,
-                "max_line_width": 74,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 0,
-                "boolean_parameters": 0,
-                "activated_objects": 3,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": false,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "50EE-5234-B76C-626F",
-              "children": []
-            },
-            {
-              "kind": "function",
-              "name": "CycleRig::stepAt",
-              "path": "host_tests/diag_core/self_test_with_peripherals_tests.cpp",
-              "language": "cpp",
-              "lines": [
-                116,
-                119
-              ],
-              "sha256": "709075ec2773956c5d47969b76660ceaf8a5c9c22ae5f3cf3871220f7ed2b619",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 1,
-                "length_lines": 4,
-                "max_line_width": 58,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 0,
-                "boolean_parameters": 0,
-                "activated_objects": 2,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": false,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "D344-14E4-B685-DA82",
-              "children": []
-            },
-            {
-              "kind": "function",
-              "name": "CycleRig::spoil",
-              "path": "host_tests/diag_core/self_test_with_peripherals_tests.cpp",
-              "language": "cpp",
-              "lines": [
-                123,
-                134
-              ],
-              "sha256": "43b84a42e3d2ade36192425a749144060a4e3fea3e64d5516bc52d4e9e9323e8",
-              "metrics": {
-                "cyclomatic_complexity": 3,
-                "parameter_count": 1,
-                "length_lines": 12,
-                "max_line_width": 60,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 1,
-                "return_count": 0,
-                "boolean_parameters": 0,
-                "activated_objects": 3,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": true,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "D909-2C1F-54EA-7F17",
-              "children": []
-            },
-            {
-              "kind": "function",
-              "name": "CycleRig::mend",
-              "path": "host_tests/diag_core/self_test_with_peripherals_tests.cpp",
-              "language": "cpp",
-              "lines": [
-                138,
-                142
-              ],
-              "sha256": "6c83201e176d9718d259a2361e7847a4022c132ef2793eeaa4e4e6d69df320eb",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 0,
-                "length_lines": 5,
-                "max_line_width": 56,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 0,
-                "boolean_parameters": 0,
-                "activated_objects": 1,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": true,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "BBD9-6A45-8391-7657",
-              "children": []
-            },
-            {
-              "kind": "function",
-              "name": "CycleRig::shownAt",
-              "path": "host_tests/diag_core/self_test_with_peripherals_tests.cpp",
-              "language": "cpp",
-              "lines": [
-                146,
-                153
-              ],
-              "sha256": "0999103a7754fa62c342055ae30918634687015580ea8c61d0ef803ad9264d94",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 1,
-                "length_lines": 8,
-                "max_line_width": 61,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 1,
-                "boolean_parameters": 0,
-                "activated_objects": 2,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": true,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "3B31-4C9E-857B-8103",
-              "children": []
-            },
-            {
-              "kind": "function",
-              "name": "CycleRig::confirms",
-              "path": "host_tests/diag_core/self_test_with_peripherals_tests.cpp",
-              "language": "cpp",
-              "lines": [
-                156,
-                159
-              ],
-              "sha256": "2a3e156ead5894f616d31ce4ba054948e8e08c46e68e4a446632dc0c50fab447",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 0,
-                "length_lines": 4,
-                "max_line_width": 52,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 1,
-                "boolean_parameters": 0,
-                "activated_objects": 1,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": false,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "6700-D461-9620-6D4C",
-              "children": []
-            },
-            {
-              "kind": "function",
-              "name": "CycleRig::rejects",
-              "path": "host_tests/diag_core/self_test_with_peripherals_tests.cpp",
-              "language": "cpp",
-              "lines": [
-                162,
-                165
-              ],
-              "sha256": "f3e715ab66fecf2cfb7146c54d473436cff1b0b30dd511b652b978f37984f9b0",
-              "metrics": {
-                "cyclomatic_complexity": 1,
-                "parameter_count": 0,
-                "length_lines": 4,
-                "max_line_width": 51,
-                "generic_name": false,
-                "swallowed_errors": 0,
-                "magic_numbers": 0,
-                "max_nesting": 0,
-                "return_count": 1,
-                "boolean_parameters": 0,
-                "activated_objects": 1,
-                "global_statements": 0,
-                "mixes_command_and_query": false,
-                "has_docstring": false,
-                "is_public": false,
-                "duplicate_count": 0
-              },
-              "violations": [],
-              "score": 100,
-              "level": "gold",
-              "certified": true,
-              "stamp": "9B62-6338-407F-D5A8",
-              "children": []
-            }
-          ]
-        },
-        {
           "kind": "function",
           "name": "TEST(SelfTestWithPeripherals,EmptyRegistryIsNeverConfirmed)",
           "path": "host_tests/diag_core/self_test_with_peripherals_tests.cpp",
           "language": "cpp",
           "lines": [
-            180,
-            186
+            62,
+            68
           ],
           "sha256": "7455a4b0a29165379e18a8b312fb118382e675a59046d2c9c253e1c546196a55",
           "metrics": {
@@ -377413,8 +377582,8 @@
           "path": "host_tests/diag_core/self_test_with_peripherals_tests.cpp",
           "language": "cpp",
           "lines": [
-            189,
-            193
+            71,
+            75
           ],
           "sha256": "2160f599930e8534ae518bfe15eb6234d8b0c4e219e16dc583a90ee80f41e748",
           "metrics": {
@@ -377448,8 +377617,8 @@
           "path": "host_tests/diag_core/self_test_with_peripherals_tests.cpp",
           "language": "cpp",
           "lines": [
-            197,
-            202
+            79,
+            84
           ],
           "sha256": "045b37a6414b7477decafcd2e7d19f63ca49e84e2b0160dffe819e3ff95daef4",
           "metrics": {
@@ -377483,8 +377652,8 @@
           "path": "host_tests/diag_core/self_test_with_peripherals_tests.cpp",
           "language": "cpp",
           "lines": [
-            205,
-            209
+            87,
+            91
           ],
           "sha256": "cbb1effe55f52973a5a761e61a71798f6d6f22a8ef87241a52133d2b7c0cd631",
           "metrics": {
@@ -377518,8 +377687,8 @@
           "path": "host_tests/diag_core/self_test_with_peripherals_tests.cpp",
           "language": "cpp",
           "lines": [
-            212,
-            222
+            94,
+            104
           ],
           "sha256": "53f8c327108f7c0b15c16f7a318acdd8b1f2e0456ac158db3f070ede55bb4a2d",
           "metrics": {
@@ -377553,8 +377722,8 @@
           "path": "host_tests/diag_core/self_test_with_peripherals_tests.cpp",
           "language": "cpp",
           "lines": [
-            225,
-            234
+            107,
+            116
           ],
           "sha256": "5629b4c169e52950ad1eecae1aafba1852ca00e5294652ee95285f5f8246f4af",
           "metrics": {
@@ -377588,8 +377757,8 @@
           "path": "host_tests/diag_core/self_test_with_peripherals_tests.cpp",
           "language": "cpp",
           "lines": [
-            237,
-            248
+            119,
+            130
           ],
           "sha256": "a59f8ef93f537ceaf9277289e7395ff964363410904f8b4abe054a234993ddca",
           "metrics": {
@@ -377623,8 +377792,8 @@
           "path": "host_tests/diag_core/self_test_with_peripherals_tests.cpp",
           "language": "cpp",
           "lines": [
-            251,
-            260
+            133,
+            142
           ],
           "sha256": "32b3444226eed118936bbf796d5fed0dd0527e87dffbb93b9b278ba4db01fd59",
           "metrics": {
@@ -377658,8 +377827,8 @@
           "path": "host_tests/diag_core/self_test_with_peripherals_tests.cpp",
           "language": "cpp",
           "lines": [
-            263,
-            269
+            145,
+            151
           ],
           "sha256": "ddc6ff0e327487f61e396562c44c823ceb0ce5a3027f65fbb5abb3fc9d7111b1",
           "metrics": {
@@ -377693,8 +377862,8 @@
           "path": "host_tests/diag_core/self_test_with_peripherals_tests.cpp",
           "language": "cpp",
           "lines": [
-            272,
-            278
+            154,
+            160
           ],
           "sha256": "9225b2365a25914735c9427528394368c52c38a58d10deeaad6347fc4ac1bfd6",
           "metrics": {
@@ -377728,8 +377897,8 @@
           "path": "host_tests/diag_core/self_test_with_peripherals_tests.cpp",
           "language": "cpp",
           "lines": [
-            283,
-            299
+            165,
+            181
           ],
           "sha256": "1b2a1e9db2bff82b95a679fc9c05f3e6a98fc5e4d02d634fb2b17ed1c66f0dc2",
           "metrics": {
@@ -377763,8 +377932,8 @@
           "path": "host_tests/diag_core/self_test_with_peripherals_tests.cpp",
           "language": "cpp",
           "lines": [
-            303,
-            308
+            185,
+            190
           ],
           "sha256": "2b6b2bbed61b803d84adb4b6d2e3f07f181add57748be03c9281210f7d5a024e",
           "metrics": {
@@ -377798,8 +377967,8 @@
           "path": "host_tests/diag_core/self_test_with_peripherals_tests.cpp",
           "language": "cpp",
           "lines": [
-            312,
-            317
+            194,
+            199
           ],
           "sha256": "44199213c7b9ead5762467122c2d5d2fbc671b13639e71ec61cee2af15db42e3",
           "metrics": {
@@ -377833,8 +378002,8 @@
           "path": "host_tests/diag_core/self_test_with_peripherals_tests.cpp",
           "language": "cpp",
           "lines": [
-            321,
-            332
+            203,
+            214
           ],
           "sha256": "f11f7b829cea9e7128b2f3d0987760ea803994aa6fbc64b0abe7dfe7cddfe2d1",
           "metrics": {
@@ -377868,8 +378037,8 @@
           "path": "host_tests/diag_core/self_test_with_peripherals_tests.cpp",
           "language": "cpp",
           "lines": [
-            337,
-            351
+            219,
+            233
           ],
           "sha256": "20469cc363a0b2c5e9aa8744b4e3e1ca5ead1afa4fc79d271ce6674c4b36bf77",
           "metrics": {
@@ -377903,8 +378072,8 @@
           "path": "host_tests/diag_core/self_test_with_peripherals_tests.cpp",
           "language": "cpp",
           "lines": [
-            355,
-            370
+            237,
+            252
           ],
           "sha256": "766077b177661b138e1c01cd2ae87843f436675a8b5723e5a2a3c20fbb75d505",
           "metrics": {
@@ -377938,8 +378107,8 @@
           "path": "host_tests/diag_core/self_test_with_peripherals_tests.cpp",
           "language": "cpp",
           "lines": [
-            375,
-            390
+            257,
+            272
           ],
           "sha256": "04ab008b12e627b480b3e744324c09f2fe9426d02c173759dc2471e29429a9b6",
           "metrics": {
@@ -377973,8 +378142,8 @@
           "path": "host_tests/diag_core/self_test_with_peripherals_tests.cpp",
           "language": "cpp",
           "lines": [
-            394,
-            403
+            276,
+            285
           ],
           "sha256": "d932c26e658832417580ef6c8b19e8852b766bd841726b9729eb5adb34e12c32",
           "metrics": {
@@ -378008,8 +378177,8 @@
           "path": "host_tests/diag_core/self_test_with_peripherals_tests.cpp",
           "language": "cpp",
           "lines": [
-            407,
-            415
+            289,
+            297
           ],
           "sha256": "6407eb2581e611500dd88a1f6369626eab3805186e5997cbb4ed02f64254cb1e",
           "metrics": {
@@ -378043,8 +378212,8 @@
           "path": "host_tests/diag_core/self_test_with_peripherals_tests.cpp",
           "language": "cpp",
           "lines": [
-            418,
-            427
+            300,
+            309
           ],
           "sha256": "5dbbe49aa018473a307602992716d926d5745f5edafe2f2a48b61ac73113b626",
           "metrics": {
@@ -378078,8 +378247,8 @@
           "path": "host_tests/diag_core/self_test_with_peripherals_tests.cpp",
           "language": "cpp",
           "lines": [
-            431,
-            441
+            313,
+            323
           ],
           "sha256": "83f0924abaffbaf43fd794113b5403bd531032a3ef5c0eec24b309bfb80cdf4c",
           "metrics": {
@@ -378113,8 +378282,8 @@
           "path": "host_tests/diag_core/self_test_with_peripherals_tests.cpp",
           "language": "cpp",
           "lines": [
-            444,
-            448
+            326,
+            330
           ],
           "sha256": "a0aa21fcb117dd2ae54e41693d480300004b8886f46507064cfe20077edf88aa",
           "metrics": {
@@ -378148,8 +378317,8 @@
           "path": "host_tests/diag_core/self_test_with_peripherals_tests.cpp",
           "language": "cpp",
           "lines": [
-            452,
-            458
+            334,
+            340
           ],
           "sha256": "1d51ce521e168723ef369693d59b1abea45eb10ad4643676d90a6c7e99f12784",
           "metrics": {
@@ -378183,8 +378352,8 @@
           "path": "host_tests/diag_core/self_test_with_peripherals_tests.cpp",
           "language": "cpp",
           "lines": [
-            462,
-            468
+            344,
+            350
           ],
           "sha256": "6886b22731674be1a42cef4ff1ce64366b97ea47ec9eda1fb2941b09d076b9f3",
           "metrics": {
@@ -378210,6 +378379,111 @@
           "level": "gold",
           "certified": true,
           "stamp": "AAB0-1588-4FA7-D8B1",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SelfTestWithPeripherals,AWifiOutageInTheHourKeepsTheCount)",
+          "path": "host_tests/diag_core/self_test_with_peripherals_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            355,
+            371
+          ],
+          "sha256": "c2bfe71361ab5e50ce8d532080472b671e8346239d1a2688228fdcc8218becca",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 17,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4F30-5D09-B3A4-96A3",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SelfTestWithPeripherals,WithoutWifiAtTheEndOfTheHourItWaitsForIt)",
+          "path": "host_tests/diag_core/self_test_with_peripherals_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            376,
+            388
+          ],
+          "sha256": "4716bcd2890fa4b71387401f42b4cd269f78edfa67bf545f02fa637dd20e9a43",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E172-E59D-46C4-EC09",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(SelfTestWithPeripherals,ABootCheckNotRunHoldsTheConfirmNotTheHour)",
+          "path": "host_tests/diag_core/self_test_with_peripherals_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            393,
+            406
+          ],
+          "sha256": "c13fc86fc19f7ea604252fd91f2e25cad2e092e9faa847cb4a1cc2d2d182ace6",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 14,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "EF79-EDF8-2284-EFBA",
           "children": []
         }
       ]
@@ -594220,5 +594494,5 @@
       ]
     }
   ],
-  "certificate_id": "ABBD-686E-52FA-300B"
+  "certificate_id": "E13D-7987-7AB7-BD56"
 }
