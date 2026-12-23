@@ -3477,3 +3477,8 @@ target_include_directories(bt_reconnect_tests PRIVATE bt1058 bt_api)
 target_link_libraries(bt_reconnect_tests PRIVATE bt_api boot_shell_fakes
   GTest::gtest_main Threads::Threads)
 add_test(NAME bt_reconnect_tests COMMAND bt_reconnect_tests)
+target_sources(bt_api PRIVATE ../components/bt_api/src/logging_uart.cpp)
+add_executable(logging_uart_tests bt_api/logging_uart_tests.cpp)
+target_include_directories(logging_uart_tests PRIVATE bt1058)
+target_link_libraries(logging_uart_tests PRIVATE bt_api GTest::gtest_main)
+add_test(NAME logging_uart_tests COMMAND logging_uart_tests)
