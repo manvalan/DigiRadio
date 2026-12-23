@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 70D8-98E3-0680-F869
+// uses-cert: stamp-file GOLD 5687-3B8B-8E58-C823
 // What the page says to the person about a delivery, and the results that
 // carry it.
 "use strict";
@@ -47,13 +47,13 @@
   // that no retry changes.
   const neverCopied = ["ssid_too_long", "key_is_hex64"];
 
-  // uses-cert: stamp GOLD 4174-5086-0AB8-EA31
+  // uses-cert: stamp GOLD 0ACE-680E-CE27-A108
   const notCopied = (reason) => neverCopied.includes(reason) ?
     failed("Rete non copiabile nella sicura: nome o password troppo " +
       "lunghi. L'aggiornamento non può partire.", false) :
     failed("La rete di casa non è ancora salvata nell'immagine sicura: " +
-      "l'aggiornamento non può partire. Riprova tra qualche minuto, " +
-      "oppure usa la rete DigiRadio-SAFE.", true);
+      "l'aggiornamento non può partire. Lascia la radio accesa e " +
+      "riprova tra qualche minuto.", true);
 
   DR.messages = Object.freeze({
     network,

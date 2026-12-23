@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AD42-8274-4BD7-09E1
+// uses-cert: stamp-file GOLD 48B8-83B6-7F79-9FA4
 // The way through the safe image's access point.
 "use strict";
 const test = require("node:test");
@@ -189,8 +189,8 @@ test("the radio does not come back: fallback after 180 s", async () => {
 });
 
 const notSaved = "La rete di casa non è ancora salvata nell'immagine " +
-  "sicura: l'aggiornamento non può partire. Riprova tra qualche minuto, " +
-  "oppure usa la rete DigiRadio-SAFE.";
+  "sicura: l'aggiornamento non può partire. Lascia la radio accesa e " +
+  "riprova tra qualche minuto.";
 const tooLong = "Rete non copiabile nella sicura: nome o password troppo " +
   "lunghi. L'aggiornamento non può partire.";
 
