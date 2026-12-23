@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1CC4-B654-959F-8C8A
+// uses-cert: stamp-file GOLD 9B5B-B6C9-57E4-E4F3
 /// @file
 /// Host tests of the self boot image and of the U14 words.
 
@@ -26,6 +26,13 @@ Buffer damagedAt(std::size_t at)
     return bytes;
 }
 
+/// The download image of the program the self boot image holds: v5.
+// uses-cert: stamp GOLD 056F-00C0-0DCB-5DD9
+Buffer selfBootProgram()
+{
+    return dsp::test::fileBytes(SELFBOOT_PROGRAM_PATH);
+}
+
 }  // namespace
 
 /// The committed image parses and is the file of the recorded digest.
@@ -48,11 +55,11 @@ TEST(SelfBootImage, TheWriterProgramIsAValidImage)
     EXPECT_EQ(dsp::kWriterImageSha256, EEPROM_WRITER_SHA256);
 }
 
-/// The self boot image carries the very program the firmware downloads.
-// uses-cert: stamp GOLD 5957-5A12-CACD-C636
-TEST(SelfBootImage, HoldsTheProgramOfTheDownloadImage)
+/// The self boot image carries the program of the v5 export.
+// uses-cert: stamp GOLD 3F27-FB3F-E7C1-7A63
+TEST(SelfBootImage, HoldsTheProgramOfTheV5Export)
 {
-    const Buffer download = dsp::test::committedImage();
+    const Buffer download = selfBootProgram();
     const auto program = dsp::ProgramImage::parse(download);
     ASSERT_TRUE(program);
     const Buffer boot = dsp::test::committedSelfBoot();

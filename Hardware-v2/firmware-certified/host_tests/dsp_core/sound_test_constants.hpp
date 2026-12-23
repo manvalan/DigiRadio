@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3625-1774-4D35-369E
+// uses-cert: stamp-file GOLD 8F25-62CD-F76C-50D5
 /// @file
 /// Expected cells and words of the sound and path commands, repeated as
 /// literals on purpose.
@@ -65,7 +65,7 @@ constexpr std::uint16_t kTrimBtLeftCell = 1345;
 constexpr std::uint16_t kTrimBtRightCell = 1344;
 constexpr std::uint16_t kDuckLeftCell = 1139;
 constexpr std::uint16_t kDuckRightCell = 1131;
-constexpr std::uint16_t kTestSelectCell = 1351;
+constexpr std::uint16_t kTestSelectCell = 1352;
 constexpr std::uint16_t kToneGainCell = 32;
 constexpr std::uint16_t kNoiseSwitchCell = 1211;
 constexpr std::uint16_t kDelayLeftCell = 1183;

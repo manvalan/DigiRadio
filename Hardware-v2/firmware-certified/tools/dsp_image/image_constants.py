@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 0FD2-F6E8-8AB5-725E
+# uses-cert: stamp-file GOLD C004-5E06-9E34-AA4E
 """Values of the DSP program image converter. Values only, no function."""
 
 MAGIC = b"ADSP"
@@ -16,13 +16,13 @@ HEX_BASE = 16
 DELAY_ADDRESS = 0
 DELAY_BYTES = 2
 
-EXPORT_STEM = "DigiRadio_ADAU1452_v5_ADAU145xSchematic_0"
+EXPORT_STEM = "DigiRadio_ADAU1452_v5_1_ADAU145xSchematic_0"
 HEADER_SUFFIX = ".h"
 TX_SUFFIX = "_TxBuffer.dat"
 NUM_BYTES_SUFFIX = "_NumBytes.dat"
 
 # Relative to the folder that holds the converter.
-DEFAULT_EXPORT = "../../../dsp/export"
+DEFAULT_EXPORT = "../../../dsp/v5_1/export"
 DEFAULT_OUTPUT = "../../components/dsp_core/data/dsp_program_v5.bin"
 
 # Calls of default_download in the export header, by record kind.

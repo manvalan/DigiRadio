@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD D64D-62A9-137E-A763
+# uses-cert: stamp-file GOLD E0B3-F9C8-B2D7-8F3A
 """Cells of the DSP program beyond volume, mute and equalizer, one C++
 header per group. Values only, no function."""
 
@@ -63,6 +63,9 @@ PATHS = tuple(
 ) + (
     (WHOLE, "TestSelect", "0 programme, 1 tone, 2 pink noise.",
      ("TEST_SELECT_INDEX",), 1),
+    (WHOLE, "ChainSelect",
+     "0 bypass of bass enhancer, spread and bass boost, 1 full chain.",
+     ("CHAIN_SELECT_INDEX",), 1),
     (WORD, "TestToneGain", "Gain of the test tone.",
      ("TESTTONE_GAIN_CHANNEL0",), 1),
     (WORD, "TestNoiseSwitch", "1.0 runs the noise generator.",
