@@ -66,7 +66,7 @@ struct VersionSources {
 };
 
 /// GET /api/system/version and what it reads.
-// uses-cert: stamp GOLD 411C-F82E-7BA9-FCC4
+// uses-cert: stamp GOLD 5F90-7051-3826-0345
 struct VersionRoute {
     /// Builds the sources and the route over the gate.
     VersionRoute(const ServicesParts& parts, const SystemSources& start,

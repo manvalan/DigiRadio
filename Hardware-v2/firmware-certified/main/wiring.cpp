@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CD22-7EBB-5B40-0E08
+// uses-cert: stamp-file GOLD 9D04-703A-7082-9CAE
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -269,11 +269,11 @@ PowerStores::PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs)
 }
 
 /// The task beats in the link monitor and ticks the power side.
-// uses-cert: stamp GOLD 9ABA-8947-844E-67A5
+// uses-cert: stamp GOLD 8C94-F7BC-2A6C-72E6
 Services::Services(const ServicesParts& parts, const ServicesViews& views)
     : power(parts.platform, parts.storage.nvs),
-      mdns(views.stack),
-      audio(parts, views.analog, mdns.paced),
+      upkeep(parts, views),
+      audio(parts, views.analog, upkeep.work),
       loop(power.side, audio.loop),
       task(parts.link.tasks,
            boot_shell::PeriodicParts{loop.work, parts.link.monitor,
@@ -288,7 +288,19 @@ Services::Services(const ServicesParts& parts, const ServicesViews& views)
           PlayPorts{audio.ports.tuner, audio.ports.audio, radio.scan,
                     StationPorts{audio.services.library.stations,
                                  audio.services.library.stations}},
-          views.system)
+          ApiStart{views.system, upkeep.longWork})
+{
+}
+
+/// The read of the site goes to the worker of the long routes, from the same
+/// loop as the announcement.
+// uses-cert: stamp GOLD 773D-BA68-683B-6A7C
+UpkeepSide::UpkeepSide(const ServicesParts& parts, const ServicesViews& views)
+    : mdns(views.stack),
+      longWork(parts.link.tasks, parts.run),
+      siteRead({views.system.confirmation.gate.image, parts.link.station,
+                longWork.worker, views.siteJob}),
+      work(mdns.paced, siteRead)
 {
 }
 
@@ -337,7 +349,7 @@ BleSide::BleSide(const BleSideParts& parts)
 }
 
 /// Builds the groups in the order they depend on each other.
-// uses-cert: stamp GOLD 3303-62C5-8C5D-77EE
+// uses-cert: stamp GOLD 845E-DD01-3943-E711
 Board::Board()
     : base(seams),
       web(base, seams.radio),
@@ -356,7 +368,8 @@ Board::Board()
                                            base.roaming.update,
                                            web.recoveryEndpoint,
                                            base.maintenance.start.apState,
-                                           seams.radio.scan}}),
+                                           seams.radio.scan},
+                             base.confirmation.gate.site.job}),
       ble(BleSideParts{base.maintenance, base.bluetooth, web, base.link,
                      supervision})
 {
@@ -412,7 +425,7 @@ void runPlatformSteps(Board& board)
 /// continue.
 /// U3 is looked at before the services task, which watches it.
 /// The alert line is made an input first: R11 pulls it up.
-// uses-cert: stamp GOLD 6302-6FA7-666E-473F
+// uses-cert: stamp GOLD F454-C3C2-E7B9-92C6
 void startServices(Board& board)
 {
     static_cast<void>(board.base.platform.charge.alertPin.releaseToHighZ());
@@ -425,7 +438,7 @@ void startServices(Board& board)
                       &board.diagnostics.power->gauge}});
     services.loop.u3.start(board.base.link.clock);
     static_cast<void>(services.task.start());
-    static_cast<void>(services.api.longWork.worker.start());
+    static_cast<void>(services.upkeep.longWork.worker.start());
     static_cast<void>(services.api.server.start());
 }
 
