@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2BC6-5F9A-27FA-9806
+// uses-cert: stamp-file GOLD 38A0-45ED-1DC9-5CFF
 /// @file
 /// Host tests of the audio controls: volume ramp, mute and source.
 
@@ -14,11 +14,13 @@
 #include <gtest/gtest.h>
 
 #include "dsp/audio_controls.hpp"
+#include "dsp/cell_read.hpp"
 #include "dsp/safeload.hpp"
 #include "dsp/fixed_point.hpp"
 #include "dsp_test_constants.hpp"
 #include "fakes.hpp"
 #include "safeload_log.hpp"
+#include "sound_test_constants.hpp"
 
 namespace {
 
@@ -62,6 +64,23 @@ struct Bench {
 std::vector<std::int32_t> leftVolume(const Bench& bench)
 {
     return dsp::test::wordsOf(bench.bus, dsp::test::kMasterVolLeftCell);
+}
+
+/// The words of the two source mute cells.
+// uses-cert: stamp GOLD F663-5FFD-5348-DF21
+std::vector<std::int32_t> sourceCells(Bench& bench)
+{
+    return {dsp::readCellWord(bench.bus, dsp::test::kSourceMuteLeftCell)
+                .value(),
+        dsp::readCellWord(bench.bus, dsp::test::kSourceMuteRightCell)
+            .value()};
+}
+
+/// Both source mute cells letting the signal through.
+// uses-cert: stamp GOLD A7FD-6F1A-77E6-C3B0
+std::vector<std::int32_t> openCells()
+{
+    return {dsp::test::kUnityCell, dsp::test::kUnityCell};
 }
 
 /// Checks that no word differs from the one before by more than a step.
@@ -408,14 +427,43 @@ TEST(AudioSource, SelectKeepsAUserMute)
     }
 }
 
-/// A bus error while switching leaves the source muted.
-// uses-cert: stamp GOLD 4E74-042C-C8EF-1CE6
-TEST(AudioSource, BusErrorLeavesTheSourceMuted)
+/// A selector that cannot be written leaves no mute behind.
+// uses-cert: stamp GOLD 85FF-325E-2A67-7A95
+TEST(AudioSource, ASelectorThatFailsGivesTheSourceBack)
+{
+    Bench bench;
+    bench.bus.failOnCall(dsp::test::kSelectorCountCall);
+    const auto done =
+        bench.controls.selectSource(dsp::SourceIndex::Esp32);
+    ASSERT_FALSE(done);
+    EXPECT_EQ(done.error(), dsp::DspError::Spi);
+    EXPECT_EQ(sourceCells(bench), openCells());
+    EXPECT_EQ(bench.controls.muteWish(), dsp::MuteState::Passing);
+}
+
+/// Nor does a mute that was only half put on.
+// uses-cert: stamp GOLD 0D65-4C1F-75D5-6D48
+TEST(AudioSource, AMuteThatFailsIsTakenBack)
 {
     Bench bench;
     bench.bus.failOnCall(dsp::test::kThirdCall);
     EXPECT_FALSE(bench.controls.selectSource(dsp::SourceIndex::Esp32));
-    EXPECT_EQ(bench.bus.writes().size(), dsp::test::kThirdCall);
+    EXPECT_EQ(sourceCells(bench), openCells());
+}
+
+/// The mute of the user outlives a failed change.
+// uses-cert: stamp GOLD A08B-A5B9-4459-E395
+TEST(AudioSource, AFailedSelectKeepsAUserMute)
+{
+    Bench bench;
+    ASSERT_TRUE(bench.controls.mute());
+    bench.bus.failOnCall(
+        dsp::test::kWritesOfStereo + dsp::test::kSelectorCountCall);
+    EXPECT_FALSE(bench.controls.selectSource(dsp::SourceIndex::Esp32));
+    EXPECT_EQ(sourceCells(bench),
+        (std::vector<std::int32_t>{
+            dsp::test::kSilenceWord, dsp::test::kSilenceWord}));
+    EXPECT_EQ(bench.controls.muteWish(), dsp::MuteState::Muted);
 }
 
 /// With the core stopped no command touches the bus.

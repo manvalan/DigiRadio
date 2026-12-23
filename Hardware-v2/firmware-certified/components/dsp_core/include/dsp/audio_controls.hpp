@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D414-29B0-DC86-0F40
+// uses-cert: stamp-file GOLD 742A-2FCD-E46A-8E85
 /// @file
 /// Volume, mute and source commands of the DSP program.
 #pragma once
@@ -31,7 +31,7 @@ struct AudioPorts {
 /// Commands on the running program. Every command first asks whether the
 /// core runs; if not, it gives CoreNotRunning and writes nothing. Only
 /// setVolume can make the output louder than the user left it.
-// uses-cert: stamp GOLD 4F04-826D-BB4E-E7FB
+// uses-cert: stamp GOLD B40C-25F1-8D17-7AA0
 class AudioControls {
 public:
     /// Assumes a freshly downloaded program is not muted; the volume is
@@ -62,8 +62,9 @@ public:
     /// Lets the source through again.
     std::expected<void, DspError> unmute();
 
-    /// Mutes, switches the selector and unmutes, without a click. A mute
-    /// asked with mute() is kept. After a bus error the source stays muted.
+    /// Mutes, switches the selector and unmutes, without a click. The mute it
+    /// puts on is taken off also after a bus error; one asked with mute() is
+    /// kept.
     std::expected<void, DspError> selectSource(SourceIndex source);
 
     /// Writes the selector index and nothing else: the caller mutes around

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 21FE-5C9C-CEA4-1020
+// uses-cert: stamp-file GOLD E7EE-5B7E-B509-0BC8
 /// @file
 /// Expected cells and words of the sound and path commands, repeated as
 /// literals on purpose.
@@ -57,6 +57,13 @@ constexpr std::size_t kWritesBeforeTable = 40;
 /// The transfer after the first tick that writes the TOSLINK delay: it
 /// follows the look at the core and the six writes of the mute.
 constexpr std::size_t kCallsBeforeDelayWrite = 8;
+
+/// Transfers of one safeload of a pair of cells.
+constexpr std::size_t kWritesOfStereo = 6;
+
+/// The transfer that triggers the safeload of the source selector: the
+/// third after the mute.
+constexpr std::size_t kSelectorCountCall = 9;
 
 /// Matrix cells: LL, LR, RL, RR.
 constexpr std::array<std::uint16_t, 4> kMatrixCells{1126, 1127, 1128, 1129};

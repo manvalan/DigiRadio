@@ -6,7 +6,7 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD D5DA-9C00-7300-674C
+// uses-cert: stamp GOLD 6844-E9DB-4CD3-0907
 std::expected<void, DspError> MutedMaintenance::beginMaintenance()
 {
     if (service_.state() == DspState::Running) {
@@ -16,7 +16,7 @@ std::expected<void, DspError> MutedMaintenance::beginMaintenance()
     return service_.beginMaintenance();
 }
 
-// uses-cert: stamp GOLD 09BB-3E51-216E-17B2
+// uses-cert: stamp GOLD 5F85-3E08-E6E1-302E
 void MutedMaintenance::endMaintenance()
 {
     service_.endMaintenance();

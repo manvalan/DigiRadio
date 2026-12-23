@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9CA1-57CD-5C7B-0AAA
+// uses-cert: stamp-file GOLD 319F-25AE-09C9-CB26
 /// @file
 /// Host tests of the read-only check of U14 in the DSP task.
 
@@ -48,7 +48,46 @@ struct Running : U14Bench {
     }
 };
 
+/// The word the last block that covers this cell gave it.
+// uses-cert: stamp GOLD B3DB-A60A-01F4-D56A
+std::int32_t blockWord(
+    const dsp::fakes::FakeAdauBus& bus, std::uint16_t cell)
+{
+    std::int32_t held = 0;
+    for (const dsp::fakes::BusWrite& write : bus.writes()) {
+        const std::size_t at =
+            static_cast<std::size_t>(cell - write.address)
+            * dsp::kMemoryWordBytes;
+        if (write.address <= cell && at < write.data.size()) {
+            const auto from = write.data.begin()
+                + static_cast<std::ptrdiff_t>(at);
+            held = dsp::test::busWord(
+                {cell, {from, from + dsp::kMemoryWordBytes}});
+        }
+    }
+    return held;
+}
+
 }  // namespace
+
+/// The silence before the loan is lifted by the download that follows.
+/// Nothing is written when the chip is given back: its program is not ours.
+// uses-cert: stamp GOLD 3FDD-199B-11DC-D556
+TEST(U14Service, TheDownloadAfterTheLoanLiftsItsSilence)
+{
+    Running bench;
+    ASSERT_TRUE(bench.lending.maintenance.beginMaintenance());
+    const auto lent = bench.dsp.board.bus.writes().size();
+    bench.lending.maintenance.endMaintenance();
+    EXPECT_EQ(bench.dsp.board.bus.writes().size(), lent);
+    bench.dsp.step();
+    ASSERT_EQ(bench.dsp.service.state(), State::Running);
+    for (const std::uint16_t cell : {dsp::test::kSourceMuteLeftCell,
+                                     dsp::test::kSourceMuteRightCell}) {
+        EXPECT_EQ(blockWord(bench.dsp.board.bus, cell),
+            dsp::test::kUnityCell);
+    }
+}
 
 /// Nothing is read and nothing is known until a command arrives.
 // uses-cert: stamp GOLD BADC-711A-F817-3B24
