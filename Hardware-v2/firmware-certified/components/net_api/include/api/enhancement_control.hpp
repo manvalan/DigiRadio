@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3565-3773-4D0C-6CFD
+// uses-cert: stamp-file GOLD ABF2-C8A2-6FF6-554F
 /// @file
 /// Port to the sound enhancements, the test tone and the factory sound,
 /// given by the owner of the DSP.
@@ -8,8 +8,7 @@
 #include <expected>
 
 #include "api/port_failure.hpp"
-#include "api/sound_constants.hpp"
-#include "core/bounded.hpp"
+#include "core/percent.hpp"
 
 namespace api {
 
@@ -20,7 +19,7 @@ enum class EnhanceKind : std::uint8_t { Stereo, Bass };
 enum class BeepState : std::uint8_t { On, Off };
 
 /// Strength of an effect.
-using EnhanceLevel = core::Bounded<std::uint8_t, EnhanceLevelRange>;
+using EnhanceLevel = core::Percent;
 
 /// Changes the sound. Every call answers within kPortReplyTimeoutMs and
 /// never powers the analog section: with it off the answer is AnalogOff. A
