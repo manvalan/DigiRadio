@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6B8B-D2A1-A1A5-524D
+// uses-cert: stamp-file GOLD 622E-6EB3-6B83-7CB7
 /// @file
 /// GET /api/system/version over fake ports.
 #include <gtest/gtest.h>
@@ -233,27 +233,34 @@ TEST(VersionEndpoint, ListsOnlyTheGroupsTheCompositionRegistered)
     EXPECT_EQ(response.body.find(R"("bluetooth")"), std::string::npos);
 }
 
-// uses-cert: stamp GOLD C201-E698-BD38-DE8D
+// uses-cert: stamp GOLD 46AF-D9DE-A201-E7A8
 TEST(VersionEndpoint, SaysWhetherTheHomeNetworkIsInTheSafeImage)
+{
+    Rig rig;
+    rig.update.safeNetwork.answer = api::SafeNetworkState::Copied;
+
+    EXPECT_NE(rig.get().body.find(
+                  R"("safe_network":"copied","safe_network_reason":null,)"),
+              std::string::npos);
+}
+
+// uses-cert: stamp GOLD FB8D-EA5E-D898-CDE7
+TEST(VersionEndpoint, SaysWhyTheHomeNetworkIsNotInTheSafeImage)
 {
     using api::SafeNetworkState;
     const std::pair<SafeNetworkState, std::string_view> rows[] = {
-        {SafeNetworkState::Copied,
-         R"("safe_network":"copied","safe_network_reason":null,)"},
-        {SafeNetworkState::NotTried, kNotTried},
-        {SafeNetworkState::SsidTooLong,
-         R"("safe_network":"not_copied",)"
-         R"("safe_network_reason":"ssid_too_long",)"},
-        {SafeNetworkState::KeyIsHex64,
-         R"("safe_network":"not_copied",)"
-         R"("safe_network_reason":"key_is_hex64",)"},
-        {SafeNetworkState::StoreFailed,
-         R"("safe_network":"not_copied",)"
-         R"("safe_network_reason":"store_failed",)"}};
+        {SafeNetworkState::NotTried, "not_tried"},
+        {SafeNetworkState::SsidTooLong, "ssid_too_long"},
+        {SafeNetworkState::KeyIsHex64, "key_is_hex64"},
+        {SafeNetworkState::StoreFailed, "store_failed"},
+        {SafeNetworkState::ValueNotCopyable, "value_not_copyable"}};
 
-    for (const auto& [state, members] : rows) {
+    for (const auto& [state, reason] : rows) {
         Rig rig;
         rig.update.safeNetwork.answer = state;
+        const std::string members =
+            std::string{R"("safe_network":"not_copied",)"} +
+            R"("safe_network_reason":")" + std::string{reason} + R"(",)";
 
         EXPECT_NE(rig.get().body.find(members), std::string::npos) << members;
     }

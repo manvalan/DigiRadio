@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5687-3B8B-8E58-C823
+// uses-cert: stamp-file GOLD 5F28-8453-7C21-D8CC
 // What the page says to the person about a delivery, and the results that
 // carry it.
 "use strict";
@@ -45,12 +45,13 @@
 
   // The home network could not be copied for the safe image for a reason
   // that no retry changes.
-  const neverCopied = ["ssid_too_long", "key_is_hex64"];
+  const neverCopied = ["ssid_too_long", "key_is_hex64", "value_not_copyable"];
 
-  // uses-cert: stamp GOLD 0ACE-680E-CE27-A108
+  // uses-cert: stamp GOLD 1BF1-9130-CB13-801D
   const notCopied = (reason) => neverCopied.includes(reason) ?
     failed("Rete non copiabile nella sicura: nome o password troppo " +
-      "lunghi. L'aggiornamento non può partire.", false) :
+      "lunghi o con caratteri non ammessi. L'aggiornamento non può " +
+      "partire.", false) :
     failed("La rete di casa non è ancora salvata nell'immagine sicura: " +
       "l'aggiornamento non può partire. Lascia la radio accesa e " +
       "riprova tra qualche minuto.", true);

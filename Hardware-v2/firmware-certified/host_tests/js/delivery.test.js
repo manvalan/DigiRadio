@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 48B8-83B6-7F79-9FA4
+// uses-cert: stamp-file GOLD 22A0-D1B8-456D-878F
 // The way through the safe image's access point.
 "use strict";
 const test = require("node:test");
@@ -192,7 +192,7 @@ const notSaved = "La rete di casa non è ancora salvata nell'immagine " +
   "sicura: l'aggiornamento non può partire. Lascia la radio accesa e " +
   "riprova tra qualche minuto.";
 const tooLong = "Rete non copiabile nella sicura: nome o password troppo " +
-  "lunghi. L'aggiornamento non può partire.";
+  "lunghi o con caratteri non ammessi. L'aggiornamento non può partire.";
 
 // The answer to install() when the radio says this of its safe image.
 // uses-cert: stamp GOLD AEF6-9C17-4658-89D1
@@ -216,9 +216,10 @@ test("a network not copied yet: the page stops, no POST", async () => {
   }
 });
 
-// uses-cert: stamp GOLD 2943-9F31-1A9B-DC89
+// uses-cert: stamp GOLD 3837-118F-1736-C79F
 test("a network that can never be copied is said, no POST", async () => {
-  for (const reason of ["ssid_too_long", "key_is_hex64"]) {
+  for (const reason of
+    ["ssid_too_long", "key_is_hex64", "value_not_copyable"]) {
     const { world, result } = await installWith(
       { safe_network: "not_copied", safe_network_reason: reason });
     assert.strictEqual(result.retry, false);
