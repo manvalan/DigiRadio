@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E600-F00D-00EB-FFB7
+// uses-cert: stamp-file GOLD E06D-F4FF-EB12-E788
 /// @file
 /// Periodic status of the charger, the gauge and the alert line.
 #pragma once
@@ -19,7 +19,7 @@ namespace power {
 /// Keeps the last PowerStatus. The chips are read at most once per
 /// kPowerPoll; the alert line is sampled on every poll, because its
 /// debounce needs samples much closer than that.
-// uses-cert: stamp GOLD 24DA-FB7F-15A3-1132
+// uses-cert: stamp GOLD 1194-D035-2333-108D
 class PowerMonitor {
 public:
     /// Watches the three parts and drives the charge without reading them
@@ -35,8 +35,9 @@ public:
     /// the kept status. Call it before the task that polls starts.
     void observe(const PowerObservers& observers) noexcept;
 
-    /// Samples the alert and, when a period has passed, sets the charge
-    /// as declared and reads the charger and the gauge. Returns the outcome
+    /// Samples the alert and, when a period has passed, reads the charger,
+    /// sets the charge as its faults and the declaration allow, and reads
+    /// the gauge. Returns the outcome
     /// of that latest round: the charge error before the charger error,
     /// then the gauge error. A gauge that is Absent is not an error.
     [[nodiscard]] platform::PlatformStatus poll(std::uint32_t nowMs);
@@ -67,12 +68,18 @@ private:
     /// True before the first reading and once a period has passed.
     [[nodiscard]] bool due(std::uint32_t nowMs) const noexcept;
 
-    /// Sets the charge, then reads the charger and the gauge, whatever the
-    /// steps before did.
+    /// Reads the charger, sets the charge, then reads the gauge, whatever
+    /// the steps before did.
     [[nodiscard]] platform::PlatformStatus readChips(std::uint32_t nowMs);
 
+    /// Reads the charger, then sets the charge as the reading allows and
+    /// stores it. The charge error comes before the read error.
+    [[nodiscard]] platform::PlatformStatus chargeRound(std::uint32_t nowMs);
+
     /// Stores the health and the reading of the charger.
-    [[nodiscard]] platform::PlatformStatus readCharger(std::uint32_t nowMs);
+    [[nodiscard]] platform::PlatformStatus storeCharger(
+        const platform::PlatformResult<ChargerStatus>& report,
+        std::uint32_t nowMs);
 
     /// Stores the health and the level of the gauge.
     [[nodiscard]] platform::PlatformStatus readGauge(std::uint32_t nowMs);
@@ -84,9 +91,6 @@ private:
     /// next one without waiting. A failure leaves them out; it is not the
     /// outcome of the poll.
     [[nodiscard]] std::optional<ChargerMeasurements> convert();
-
-    /// VBUS_GD, or nothing when it cannot be read.
-    [[nodiscard]] std::optional<VbusPresence> readVbus();
 
     /// Without a good input and with the cell at SYS_MIN or below, the ADC
     /// does not run (p.25): the registers are old, so they are left out.

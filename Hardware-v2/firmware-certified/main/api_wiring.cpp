@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F075-A25E-368B-99B3
+// uses-cert: stamp-file GOLD 4D86-F08F-CFDB-CE6D
 /// @file
 /// Composition of the application API: its routes, the stand-ins of the
 /// parts not composed yet and the worker of the long routes.
@@ -70,9 +70,9 @@ net_shell::AudioApiEndpoints audioRoutesOf(ApiSide& api)
         .bluetooth = bluetoothRoutesOf(api.play.bluetooth)};
 }
 
-/// The version, the Wi-Fi routes, the safe image, the battery reading and
-/// the pages; standby and the battery declaration are not composed.
-// uses-cert: stamp GOLD 3F25-FEA9-E083-5079
+/// The version, the Wi-Fi routes, the safe image, the battery declaration and
+/// reading, and the pages; standby is not composed in this image.
+// uses-cert: stamp GOLD 4409-5DF2-B4FA-A71B
 net_shell::SystemApiEndpoints systemRoutesOf(ApiSide& api)
 {
     boot::IEndpoint& none = api.notComposed.plain;
@@ -83,7 +83,9 @@ net_shell::SystemApiEndpoints systemRoutesOf(ApiSide& api)
         .wifiReset = system.wifi.reset,
         .safe = system.safe,
         .power = none,
-        .battery = {none, none, api.board.battery.endpoint},
+        .battery = {api.board.battery.declaration.yes(),
+                    api.board.battery.declaration.no(),
+                    api.board.battery.endpoint},
         .version = system.version.endpoint,
         .pages = {pages.root, pages.update, pages.setup}};
 }
@@ -159,13 +161,15 @@ DiagRoute::DiagRoute(const ServicesParts& parts,
 }
 
 /// The diagnostics, system and battery routes share the command gate.
-// uses-cert: stamp GOLD 113E-C4CA-2278-1834
+// uses-cert: stamp GOLD 2CEF-819F-E2B9-C433
 BoardRoutes::BoardRoutes(const ServicesParts& parts,
                          const SystemSources& start,
-                         const api::ICommandGate& gate,
-                         const PowerStores& power)
+                         const api::ICommandGate& gate, PowerStores& power)
     : diag(parts, gate), system(parts, start, gate),
-      battery(power.fitment, power.status, gate)
+      battery(api::BatteryDeclarationPorts{power.dispatcher, power.fitment,
+                                           parts.platform.charge.charger,
+                                           gate},
+              power.status)
 {
 }
 

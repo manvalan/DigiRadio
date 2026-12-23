@@ -1,11 +1,15 @@
-// uses-cert: stamp-file GOLD 1F4D-57B2-6276-F65B
+// uses-cert: stamp-file GOLD 0BBA-C611-0459-F3F6
 /// @file
 /// Values that the power tests use. The tests name every number here, so
 /// that no literal other than 0, 1 and 2 appears in a test source.
 #pragma once
 
+#include "power/max17048.hpp"
+#include <string_view>
 #include <cstddef>
 #include <cstdint>
+
+#include "core/quantity.hpp"
 
 namespace power_test {
 
@@ -112,5 +116,33 @@ constexpr std::uint8_t kVersionHighByte = 0x00;
 constexpr std::uint8_t kVersionLowByte = 0x12;
 /// VERSION low byte of another family (0x002x).
 constexpr std::uint8_t kOtherVersionLowByte = 0x22;
+
+/// REG0C bytes with a fault that forbids the charge: watchdog, thermal,
+/// safety timer, battery and each NTC bit.
+constexpr std::uint8_t kForbiddingFaultBytes[] = {0x80, 0x20, 0x30, 0x08,
+                                                  0x01, 0x02, 0x04};
+/// REG0C bytes that allow the charge: none, input fault and boost fault.
+constexpr std::uint8_t kAllowedFaultBytes[] = {0x00, 0x10, 0x40};
+/// One step of the millisecond clock.
+constexpr core::Delay<core::ms> kTick{1};
+
+/// The member of a round with nothing read.
+constexpr std::string_view kUnreadPowerText =
+    R"({"battery_fitted":"no","charge":"unknown","hold_reason":"none",)"
+    R"("faults":null,"source":null,"soc":null,"cell_mv":null,)"
+    R"("gauge":"unknown"})";
+/// A cell at 57 % and 3912 mV.
+constexpr power::BatteryLevel kShownLevel{
+    core::Voltage<core::mV>{3912}, power::StateOfCharge{57 * 256}};
+/// The member of a battery fault with that cell, on the battery alone.
+constexpr std::string_view kFaultedPowerText =
+    R"({"battery_fitted":"yes","charge":"off","hold_reason":"fault",)"
+    R"("faults":"0x08","source":"none","soc":57,"cell_mv":3912,)"
+    R"("gauge":"present"})";
+/// The member of an unidentified charger with USB attached.
+constexpr std::string_view kUnidentifiedPowerText =
+    R"({"battery_fitted":"yes","charge":"unknown",)"
+    R"("hold_reason":"not_identified","faults":"0x00","source":"usb",)"
+    R"("soc":null,"cell_mv":null,"gauge":"absent"})";
 
 }  // namespace power_test

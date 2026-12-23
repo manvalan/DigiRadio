@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7104-52B3-41AC-7E0B
+// uses-cert: stamp-file GOLD DE92-6950-5649-7AA9
 /// @file
 /// The data of the programme on air.
 
@@ -78,10 +78,10 @@ void ProgrammeData::takeLabel(std::span<const std::byte> payload)
     }
 }
 
-// uses-cert: stamp GOLD 6273-F9A3-9C7E-5D54
+// uses-cert: stamp GOLD 9355-D69F-75B3-2D67
 void ProgrammeData::publish()
 {
-    box_.publish({label_.view(), counters_});
+    box_.publish({label_.view(), counters_, onAir_});
 }
 
 }  // namespace radio

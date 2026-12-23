@@ -1,22 +1,25 @@
-// uses-cert: stamp-file GOLD BC05-7C55-54A7-904D
+// uses-cert: stamp-file GOLD 2C53-B5D7-CD91-B06D
 /// @file
-/// Composition of the battery reading of the API.
+/// Composition of the battery routes of the API.
 #pragma once
 
+#include "api/battery_declaration.hpp"
 #include "api/battery_reading_endpoint.hpp"
 
 namespace firmware {
 
-/// GET /api/system/battery over the stored declaration and the status the
-/// power monitor publishes.
-// uses-cert: stamp GOLD DCF8-07C1-EF02-BC64
+/// The declaration routes, which reach the store only through the charger's
+/// identity, and GET /api/system/battery over the same store and the status
+/// the power monitor publishes.
+// uses-cert: stamp GOLD DD10-4F5F-5805-BD29
 struct BatteryRoute {
-    /// Builds the route; all three outlive it.
-    BatteryRoute(const power::IBatteryFitment& fitment,
-                 const power::PowerStatusCell& status,
-                 const api::ICommandGate& gate) noexcept;
+    /// Builds the three routes; everything outlives them.
+    BatteryRoute(const api::BatteryDeclarationPorts& ports,
+                 const power::PowerStatusCell& status) noexcept;
 
-    /// The route.
+    /// POST /api/battery/fitted/yes and no.
+    api::BatteryDeclaration declaration;
+    /// GET /api/system/battery.
     api::BatteryReadingEndpoint endpoint;
 };
 

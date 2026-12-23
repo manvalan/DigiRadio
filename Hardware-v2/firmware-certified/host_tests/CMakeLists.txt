@@ -1058,11 +1058,13 @@ add_library(power_core
   ../components/power_core/src/identified_battery_fitment.cpp
   ../components/power_core/src/charger_status.cpp
   ../components/power_core/src/charger_measurements.cpp
+  ../components/power_core/src/fault_hold.cpp
   ../components/power_core/src/max17048.cpp
   ../components/power_core/src/max17048_register_io.cpp
   ../components/power_core/src/power_alert.cpp
   ../components/power_core/src/power_monitor.cpp
   ../components/power_core/src/power_status_cell.cpp
+  ../components/power_core/src/power_health.cpp
   ../components/power_core/src/ota_power_guard.cpp
   ../components/power_core/src/power_boot.cpp
   ../components/power_core/src/analog_control.cpp
@@ -1097,6 +1099,11 @@ target_link_libraries(charge_keeper_tests PRIVATE power_core
   GTest::gtest_main)
 add_test(NAME charge_keeper_tests COMMAND charge_keeper_tests)
 
+add_executable(fault_hold_tests power_core/fault_hold_tests.cpp)
+target_include_directories(fault_hold_tests PRIVATE platform_core)
+target_link_libraries(fault_hold_tests PRIVATE power_core GTest::gtest_main)
+add_test(NAME fault_hold_tests COMMAND fault_hold_tests)
+
 add_executable(charger_status_tests power_core/charger_status_tests.cpp)
 target_include_directories(charger_status_tests PRIVATE platform_core)
 target_link_libraries(charger_status_tests PRIVATE power_core
@@ -1123,6 +1130,12 @@ add_executable(power_status_cell_tests power_core/power_status_cell_tests.cpp)
 target_link_libraries(power_status_cell_tests PRIVATE power_core
   GTest::gtest_main)
 add_test(NAME power_status_cell_tests COMMAND power_status_cell_tests)
+
+add_executable(power_health_tests power_core/power_health_tests.cpp)
+target_include_directories(power_health_tests PRIVATE platform_core)
+target_link_libraries(power_health_tests PRIVATE power_core
+  GTest::gtest_main)
+add_test(NAME power_health_tests COMMAND power_health_tests)
 
 add_executable(ota_power_guard_tests power_core/ota_power_guard_tests.cpp)
 target_include_directories(ota_power_guard_tests PRIVATE platform_core)
@@ -1638,6 +1651,7 @@ add_library(net_api
   ../components/net_api/src/power_endpoint.cpp
   ../components/net_api/src/platform_answers.cpp
   ../components/net_api/src/battery_endpoint.cpp
+  ../components/net_api/src/battery_declaration.cpp
   ../components/net_api/src/battery_reading_codec.cpp
   ../components/net_api/src/battery_reading_endpoint.cpp
   ../components/net_api/src/timer_codec.cpp
@@ -1989,6 +2003,14 @@ target_include_directories(battery_endpoint_tests PRIVATE power_core)
 target_link_libraries(battery_endpoint_tests PRIVATE net_api
   GTest::gtest_main)
 add_test(NAME battery_endpoint_tests COMMAND battery_endpoint_tests)
+
+add_executable(battery_declaration_tests
+  net_api/battery_declaration_tests.cpp)
+target_include_directories(battery_declaration_tests PRIVATE power_core
+  platform_core)
+target_link_libraries(battery_declaration_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME battery_declaration_tests COMMAND battery_declaration_tests)
 
 add_executable(battery_reading_tests net_api/battery_reading_tests.cpp)
 target_include_directories(battery_reading_tests PRIVATE power_core)
