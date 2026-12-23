@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9763-BD3B-6E05-7B8B
+// uses-cert: stamp-file GOLD 7CEE-BBFA-6038-6DAB
 /// @file
 /// Tests of WifiStation on the fake Wi-Fi seam: start, join, and the
 /// reconnection sampled at each tick with the delays of ReconnectPolicy.
@@ -14,6 +14,7 @@
 
 #include "boot/boot_error.hpp"
 #include "boot/reconnect_policy.hpp"
+#include "boot/saved_credentials_join.hpp"
 #include "boot/wifi_constants.hpp"
 #include "boot/wifi_credentials.hpp"
 #include "boot_shell/scan_turn.hpp"
@@ -49,6 +50,19 @@ std::size_t countCalls(const std::vector<std::string>& calls,
     return static_cast<std::size_t>(
         std::count(calls.begin(), calls.end(), call));
 }
+
+/// Source that always holds the valid test credentials.
+// uses-cert: stamp GOLD FB13-2088-E23B-499D
+class ValidSource final : public boot::IWifiCredentialSource {
+public:
+    /// The valid test credentials.
+    // uses-cert: stamp GOLD A396-F7D5-7A1E-7AC1
+    [[nodiscard]] std::expected<boot::WifiCredentials, boot::CredError> read()
+        const override
+    {
+        return validCredentials();
+    }
+};
 
 /// Fixture: a station on the fake seam, with a connect that succeeds.
 // uses-cert: stamp GOLD FB18-AF5E-F9B6-4BA7
@@ -390,4 +404,79 @@ TEST_F(WifiStationFixture, ARetryGivesTheTurnBackAfterTheJoin)
 
     EXPECT_EQ(countCalls(api_.state.calls, "join"), 2U);
     EXPECT_TRUE(turn_.tryTake().has_value());
+}
+
+/// A scan holds the radio at the first join: nothing is refused and nothing
+/// is sent, and the first tick that finds the radio free joins.
+// uses-cert: stamp GOLD 109E-FE71-9F2F-764D
+TEST_F(WifiStationFixture, AConnectWaitsForTheTurnOfTheRadio)
+{
+    ASSERT_TRUE(turn_.tryTake().has_value());
+
+    connectValid();
+    station_.tick(at(Delay{0}));
+    EXPECT_EQ(countCalls(api_.state.calls, "join"), 0U);
+
+    turn_.release();
+    station_.tick(at(Delay{1}));
+    station_.tick(at(Delay{2}));
+    EXPECT_EQ(countCalls(api_.state.calls, "join"), 1U);
+    EXPECT_EQ(api_.state.configuredSsid, boot_shell_test::kTestSsid);
+    EXPECT_TRUE(turn_.tryTake().has_value());
+}
+
+/// With the radio free the first join is asked at once and the turn is given
+/// back, also when the driver refuses it; the refusal is not asked again.
+// uses-cert: stamp GOLD 279D-E821-382E-0FAC
+TEST_F(WifiStationFixture, AConnectGivesTheTurnBackAfterTheJoin)
+{
+    api_.state.faults.join = boot_shell_test::kEspErrInvalidState;
+
+    EXPECT_FALSE(station_.connect(validCredentials()).has_value());
+    station_.tick(at(Delay{0}));
+
+    EXPECT_EQ(countCalls(api_.state.calls, "join"), 1U);
+    EXPECT_TRUE(turn_.tryTake().has_value());
+}
+
+/// A join put off and then refused by the driver stays due, and the radio is
+/// given back each time.
+// uses-cert: stamp GOLD 21AC-F9E3-CFB8-3B13
+TEST_F(WifiStationFixture, APutOffJoinStaysDueUntilTheDriverTakesIt)
+{
+    ASSERT_TRUE(turn_.tryTake().has_value());
+    connectValid();
+    turn_.release();
+    api_.state.faults.join = boot_shell_test::kEspErrInvalidState;
+    station_.tick(at(Delay{0}));
+    api_.state.faults.join = boot_shell::kEspOk;
+
+    station_.tick(at(Delay{1}));
+    station_.tick(at(Delay{2}));
+
+    EXPECT_EQ(countCalls(api_.state.calls, "join"), 2U);
+    EXPECT_TRUE(turn_.tryTake().has_value());
+}
+
+/// A save from the page while a scan runs is taken, not failed: the station
+/// joins on its first tick with the radio free.
+// uses-cert: stamp GOLD 6E6D-DDAE-22CE-C608
+TEST_F(WifiStationFixture, ASavedJoinWaitsForTheTurnOfTheRadio)
+{
+    boot::CredentialRevisionCell revisions;
+    const ValidSource source;
+    boot::CredentialPresenceCell presence;
+    boot::SavedCredentialsJoin rejoin{revisions, source, station_, presence};
+    revisions.advance();
+    ASSERT_TRUE(turn_.tryTake().has_value());
+
+    rejoin.tick(at(Delay{0}));
+    station_.tick(at(Delay{0}));
+    EXPECT_EQ(countCalls(api_.state.calls, "join"), 0U);
+    EXPECT_EQ(presence.get(), boot::CredentialPresence::Present);
+
+    turn_.release();
+    rejoin.tick(at(Delay{1}));
+    station_.tick(at(Delay{1}));
+    EXPECT_EQ(countCalls(api_.state.calls, "join"), 1U);
 }

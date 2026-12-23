@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E382-47C3-DE96-1C2F
+// uses-cert: stamp-file GOLD 8F40-4AA5-8E36-CC7F
 /// @file
 /// Wi-Fi station: start once, configure, join; the link is sampled by tick.
 
@@ -28,36 +28,49 @@ boot::BootError connectFailed(EspCode code) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 9CAB-EB4C-5739-4F43
+// uses-cert: stamp GOLD EEFD-3102-F240-705A
 WifiStation::WifiStation(IEspWifiApi& api, ScanTurn& turn) noexcept
     : api_(api), turn_(turn)
 {
 }
 
-// uses-cert: stamp GOLD 488A-3B36-9975-B50E
+// uses-cert: stamp GOLD CD84-7CDC-4690-17B5
 std::expected<void, boot::BootError> WifiStation::connect(
     const boot::WifiCredentials& credentials)
 {
-    return ensureStarted()
-        .and_then([&] { return applyCredentials(credentials); })
-        .and_then([this] { return joinNetwork(); });
+    pending_.reset();
+    const auto started = ensureStarted();
+    if (!started) {
+        return started;
+    }
+    if (!turn_.tryTake()) {
+        pending_ = credentials;
+        return {};
+    }
+    const auto joined = joinWith(credentials);
+    turn_.release();
+    return joined;
 }
 
-// uses-cert: stamp GOLD 58D2-4F0E-8BA0-3FAD
+// uses-cert: stamp GOLD CFD6-7414-DAA7-11A8
 bool WifiStation::isConnected() const
 {
     return !api_.ipAddress().empty();
 }
 
-// uses-cert: stamp GOLD 0A8A-9B40-37BD-3411
+// uses-cert: stamp GOLD 270D-0B25-3253-BF39
 std::string WifiStation::ipAddress() const
 {
     return api_.ipAddress();
 }
 
-// uses-cert: stamp GOLD 4C43-8C95-1B9D-5D23
+// uses-cert: stamp GOLD E989-B8DC-0B27-0C4F
 void WifiStation::tick(core::Instant<core::ms> now)
 {
+    if (pending_) {
+        joinPendingIfFree();
+        return;
+    }
     if (phase_ == Phase::NotJoined) {
         return;
     }
@@ -72,7 +85,7 @@ void WifiStation::tick(core::Instant<core::ms> now)
 /// A link that is not up moves the station along: the first sample starts
 /// the grace, the end of the grace or a lost link arms the first retry, an
 /// armed retry joins again once it is due.
-// uses-cert: stamp GOLD B8B6-CD25-0BB7-7488
+// uses-cert: stamp GOLD 4FCA-825F-BFA6-E1DF
 void WifiStation::advance(core::Instant<core::ms> now)
 {
     switch (phase_) {
@@ -96,7 +109,7 @@ void WifiStation::advance(core::Instant<core::ms> now)
     }
 }
 
-// uses-cert: stamp GOLD 257D-F28B-65BA-D676
+// uses-cert: stamp GOLD 4269-CA0C-8675-C487
 std::expected<void, boot::BootError> WifiStation::ensureStarted()
 {
     if (started_) {
@@ -111,25 +124,33 @@ std::expected<void, boot::BootError> WifiStation::ensureStarted()
         .transform([this] { started_ = true; });
 }
 
-// uses-cert: stamp GOLD 75F8-7FB7-FE31-7EDF
-std::expected<void, boot::BootError> WifiStation::applyCredentials(
+// uses-cert: stamp GOLD 7F90-E498-879A-856A
+std::expected<void, boot::BootError> WifiStation::joinWith(
     const boot::WifiCredentials& credentials)
 {
     return api_
         .configure(credentials.ssid(), credentials.password().reveal())
-        .transform_error(connectFailed);
+        .and_then([this] { return api_.join(); })
+        .transform_error(connectFailed)
+        .transform([this] { phase_ = Phase::JustJoined; });
 }
 
-// uses-cert: stamp GOLD 83C5-7B75-70ED-8BF0
-std::expected<void, boot::BootError> WifiStation::joinNetwork()
+/// The join stays due until the driver takes it. A put off or refused join
+/// is no failed attempt: the backoff does not move.
+// uses-cert: stamp GOLD DBC5-3AF7-8CE4-7660
+void WifiStation::joinPendingIfFree()
 {
-    return api_.join().transform_error(connectFailed).transform([this] {
-        phase_ = Phase::JustJoined;
-    });
+    if (!turn_.tryTake()) {
+        return;
+    }
+    if (joinWith(*pending_)) {
+        pending_.reset();
+    }
+    turn_.release();
 }
 
 /// The first wait of a lost link counts from the sample that saw it lost.
-// uses-cert: stamp GOLD 084A-625D-1B91-204F
+// uses-cert: stamp GOLD 3B05-AA14-B7C4-3FA3
 void WifiStation::armRetry(core::Instant<core::ms> now)
 {
     nextJoin_ = now + policy_.nextDelay();
@@ -140,8 +161,11 @@ void WifiStation::armRetry(core::Instant<core::ms> now)
 /// A refused join is not an error here: the next wait comes, then the next
 /// join, and the confirm policy never confirms an image without a link.
 /// A radio held by another leaves the retry due, for the next tick. The turn
-/// covers the call only: the driver joins after it has returned.
-// uses-cert: stamp GOLD C45B-78B0-AEC7-CD78
+/// covers the call only and is given back as soon as esp_wifi_connect
+/// returns, not when the link is up: holding it until then would leave the
+/// setup page without a scan for many seconds, and with wrong credentials
+/// for ever.
+// uses-cert: stamp GOLD 7E6C-B62B-46B7-44F5
 void WifiStation::retryIfDue(core::Instant<core::ms> now)
 {
     if (!isDue(now) || !turn_.tryTake()) {
@@ -153,7 +177,7 @@ void WifiStation::retryIfDue(core::Instant<core::ms> now)
     policy_.recordFailure();
 }
 
-// uses-cert: stamp GOLD FD61-DC2D-051D-452B
+// uses-cert: stamp GOLD 26EE-93C6-1F78-FC34
 bool WifiStation::isDue(core::Instant<core::ms> now) const noexcept
 {
     return now >= nextJoin_;
