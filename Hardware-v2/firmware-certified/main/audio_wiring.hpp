@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7E36-3BE6-954E-D8F6
+// uses-cert: stamp-file GOLD E069-88F5-2195-A1B5
 /// @file
 /// The audio side of the board: the single owner of SPI2, shared by the
 /// tuner and the DSP, and the DSP with its own supervised task.
@@ -32,6 +32,7 @@
 #include "dsp/spi_adau_bus.hpp"
 #include "dsp/verified_stage_writer.hpp"
 #include "dsp_ports/audio_control_adapter.hpp"
+#include "dsp_ports/dsp_diag_check.hpp"
 #include "dsp_ports/dsp_sound.hpp"
 #include "dsp_ports/mute_adapter.hpp"
 #include "dsp_ports/source_route_adapter.hpp"
@@ -197,7 +198,7 @@ struct DspExchange {
 };
 
 /// The parts the task of the DSP stands on.
-// uses-cert: stamp GOLD F693-A37B-7F36-923B
+// uses-cert: stamp GOLD 44D8-A16C-7A00-9687
 struct DspTaskParts {
     /// The service and its commands.
     DspCore& core;
@@ -211,6 +212,8 @@ struct DspTaskParts {
     Link& link;
     /// Run condition of the loops.
     const boot::IRunCondition& run;
+    /// The analog supply, only asked.
+    const dsp::IAnalogPower& power;
 };
 
 /// The supervised task that owns the work on the chip.
@@ -231,9 +234,18 @@ struct DspTask {
     boot_shell::PeriodicTask task;
 };
 
+/// What exists only once the program parsed.
+// uses-cert: stamp GOLD 0718-379B-33ED-25D4
+struct DspStarted {
+    /// The service, from the start on.
+    std::optional<DspCore> core;
+    /// The task, from the start on.
+    std::optional<DspTask> task;
+};
+
 /// The DSP: chip, program and sound built with the board; service and task
 /// only once the program parsed.
-// uses-cert: stamp GOLD 0769-CFF9-F0B9-C918
+// uses-cert: stamp GOLD 5E7D-45EF-F03B-703B
 struct DspSide {
     /// Builds the chip, the program and the sound writers.
     DspSide(platform::ISpiDevice& device, PlatformSide& side,
@@ -250,10 +262,11 @@ struct DspSide {
     DspSoundParts sound;
     /// What the other tasks exchange with the DSP task.
     DspExchange exchange;
-    /// The service, from the start on.
-    std::optional<DspCore> core;
-    /// The task, from the start on.
-    std::optional<DspTask> task;
+    /// The service and the task, from the start on.
+    DspStarted started;
+    /// The diag check: built with the board, so that it is registered
+    /// before any task reads the registry.
+    dsp_ports::DspDiagCheck health;
 };
 
 /// SPI2, the DSP, the Bluetooth output and the services of the radio, which
@@ -284,8 +297,13 @@ struct AudioSide {
     boot::PeriodicPair loop;
 };
 
-/// Builds the service and the task of the DSP and starts the task. A program
-/// that did not parse leaves the DSP off; the start goes on.
+/// Registers the diag check of the DSP; call it before any task reads the
+/// registry. A refusal fails the peripheral summary.
+void registerDspCheck(Board& board);
+
+/// Builds the service and the task of the DSP, hands the diag check over to
+/// the task and starts it. A program that did not parse leaves the DSP off
+/// and its check Failed; the start goes on.
 void startDsp(Board& board);
 
 /// Starts the radio and the DSP, the two chips of SPI2, then the Bluetooth
