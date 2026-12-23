@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FE83-5649-2E82-09B6
+// uses-cert: stamp-file GOLD 8C37-9D9A-9222-6DB0
 /// @file
 /// The audio side of the board: SPI2 shared by the tuner and the DSP, and
 /// the DSP with its own task.
@@ -105,10 +105,10 @@ DspCore::DspCore(const DspCoreParts& parts) noexcept
 }
 
 /// The port reads and writes only through the mailbox and the snapshot.
-// uses-cert: stamp GOLD FC0F-0E4F-B999-780F
+// uses-cert: stamp GOLD FCDB-0091-0E65-F21B
 DspExchange::DspExchange() noexcept
     : sound(mailbox, snapshot),
-      control(mailbox, snapshot, sound),
+      web{{mailbox, snapshot, sound}},
       volume(mailbox),
       mute(mailbox),
       route(mailbox)
@@ -150,7 +150,7 @@ DspSide::DspSide(platform::ISpiDevice& device, PlatformSide& side,
 /// The DSP device is the one of the shared host; the Bluetooth has its own
 /// UART. The services sit on the ports of the DSP and on the tuner port that
 /// startAudio attaches to the radio.
-// uses-cert: stamp GOLD 3EE2-5C67-28A1-B6FB
+// uses-cert: stamp GOLD 1EE6-44FC-0F5C-8DAA
 AudioSide::AudioSide(const ServicesParts& parts,
                      const analog_views::AnalogGateView& analog,
                      core::IPeriodic& upkeep)
@@ -160,7 +160,8 @@ AudioSide::AudioSide(const ServicesParts& parts,
       services({parts.storage.nvs, analog, dsp.exchange.route,
                 dsp.exchange.mute, dsp.exchange.volume, tuner.restore,
                 parts.link.delay}),
-      ports({tuner.routes, dsp.exchange.control, services, parts.link.clock}),
+      ports({tuner.routes, dsp.exchange.web.control, services,
+             parts.link.clock}),
       loop(upkeep, services.jobs.list)
 {
 }

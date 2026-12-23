@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E069-88F5-2195-A1B5
+// uses-cert: stamp-file GOLD 8BF7-38D3-679A-0277
 /// @file
 /// The audio side of the board: the single owner of SPI2, shared by the
 /// tuner and the DSP, and the DSP with its own supervised task.
@@ -172,13 +172,20 @@ struct DspCore {
     dsp::PathControls paths;
 };
 
+/// The ports of the HTTP layer over the DSP task.
+// uses-cert: stamp GOLD DC84-AB18-A1FB-104C
+struct DspWebPorts {
+    /// Sound, source and volume.
+    dsp_ports::AudioControlAdapter control;
+};
+
 /// What the other tasks exchange with the DSP task: commands in, status
 /// out, and the port of the HTTP layer over them. Built with the board, so
 /// that the routes exist before the task; without the task a command waits
 /// for its reply time and answers Timeout.
-// uses-cert: stamp GOLD 641D-BECC-8AE7-B408
+// uses-cert: stamp GOLD 843B-451F-2C90-A871
 struct DspExchange {
-    /// Builds the port over the mailbox and the snapshot.
+    /// Builds the ports over the mailbox and the snapshot.
     DspExchange() noexcept;
 
     /// Commands of the other tasks.
@@ -187,8 +194,8 @@ struct DspExchange {
     dsp::AudioSnapshot snapshot;
     /// The sound section, over the same mailbox.
     dsp_ports::DspSound sound;
-    /// The port of the HTTP layer: sound, source and volume.
-    dsp_ports::AudioControlAdapter control;
+    /// The ports of the HTTP layer.
+    DspWebPorts web;
     /// Volume of the services.
     dsp_ports::VolumeAdapter volume;
     /// Source mute of the services.
@@ -271,7 +278,7 @@ struct DspSide {
 
 /// SPI2, the DSP, the Bluetooth output and the services of the radio, which
 /// stand between the routes and the tuner and DSP ports.
-// uses-cert: stamp GOLD 16B9-35C6-67FA-8327
+// uses-cert: stamp GOLD FC6A-6275-6306-B0B5
 struct AudioSide {
     /// Builds everything over the board; reads, writes and starts nothing.
     /// The upkeep work runs before the works of the services in the loop.
