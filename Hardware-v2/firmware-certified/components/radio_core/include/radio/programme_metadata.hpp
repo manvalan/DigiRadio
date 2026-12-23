@@ -1,10 +1,12 @@
-// uses-cert: stamp-file GOLD 5741-8C5D-56ED-795C
+// uses-cert: stamp-file GOLD E5D5-97C1-917C-9A36
 /// @file
 /// What is published of the programme on air.
 #pragma once
 
 #include <cstdint>
+#include <optional>
 
+#include "radio/dab_command.hpp"
 #include "radio/dynamic_label_state.hpp"
 
 namespace radio {
@@ -24,10 +26,12 @@ struct DataCounters {
 };
 
 /// The published copy.
-// uses-cert: stamp GOLD 1EB6-6AC2-C614-0AA7
+// uses-cert: stamp GOLD AF18-7DF5-139E-DD9F
 struct ProgrammeMetadata {
     DynamicLabelView label{};
     DataCounters counters{};
+    /// The service on air; empty when none plays.
+    std::optional<DabServiceRef> onAir{};
 };
 
 /// Port that any task reads the programme from.

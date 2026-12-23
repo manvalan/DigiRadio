@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3617-D1C1-7231-121E
+// uses-cert: stamp-file GOLD 51DC-415C-75DF-97A2
 /// @file
 /// The values of the radio as the HTTP layer shows them.
 #pragma once
@@ -19,8 +19,8 @@ namespace radio_api {
 [[nodiscard]] api::TunerStatusView statusViewOf(
     const radio::RadioHealth& health);
 
-/// Writes the dynamic label and the DL Plus tags into the DAB part of the
-/// view; nothing when the view has no DAB part.
+/// Writes the service on air, the dynamic label and the DL Plus tags into
+/// the DAB part of the view; nothing when the view has no DAB part.
 void addProgramme(api::TunerStatusView& view,
                   const radio::ProgrammeMetadata& metadata);
 

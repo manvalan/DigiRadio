@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E783-4D27-913E-86EB
+// uses-cert: stamp-file GOLD D1BD-A1FA-B5CF-E1DD
 /// @file
 /// Host tests of the views of the radio values.
 
@@ -93,6 +93,31 @@ TEST(TunerViewMap, showsTheDabMeasure)
     EXPECT_EQ(view.dab->signal.cnrDb, radio_api_test::kCnr);
     EXPECT_EQ(view.dab->signal.rssiDbuv, radio_api_test::kRssi);
     EXPECT_FALSE(view.dab->programme.serviceId.has_value());
+}
+
+// uses-cert: stamp GOLD EBF8-3E59-7EA9-4A32
+TEST(TunerViewMap, showsTheServiceOnAir)
+{
+    api::TunerStatusView view = statusViewOf(dabHealth());
+    radio::ProgrammeMetadata metadata;
+    metadata.onAir = radio::DabServiceRef{
+        radio::DabServiceId{radio_api_test::kServiceId},
+        radio::DabComponentId{radio_api_test::kComponentId}};
+    radio_api::addProgramme(view, metadata);
+    ASSERT_TRUE(view.dab.has_value());
+    EXPECT_EQ(view.dab->programme.serviceId, radio_api_test::kServiceId);
+    EXPECT_EQ(view.dab->programme.componentId,
+              radio_api_test::kComponentId);
+}
+
+// uses-cert: stamp GOLD F2B4-70D4-6960-EE75
+TEST(TunerViewMap, showsNoServiceWhenNonePlays)
+{
+    api::TunerStatusView view = statusViewOf(dabHealth());
+    radio_api::addProgramme(view, radio::ProgrammeMetadata{});
+    ASSERT_TRUE(view.dab.has_value());
+    EXPECT_FALSE(view.dab->programme.serviceId.has_value());
+    EXPECT_FALSE(view.dab->programme.componentId.has_value());
 }
 
 // uses-cert: stamp GOLD AE8A-2E8B-D45B-BBEF
