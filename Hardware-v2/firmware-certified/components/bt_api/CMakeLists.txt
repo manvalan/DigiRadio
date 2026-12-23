@@ -1,1 +1,1 @@
-idf_component_register(SRCS "src/bt_speaker_nvs_store.cpp" INCLUDE_DIRS "include" REQUIRES net_api bt1058 boot_shell boot_core core)
+idf_component_register(SRCS "src/bt_speaker_nvs_store.cpp" "src/bt_job_client.cpp" "src/bt_discovery_adapter.cpp" "src/bt_state_adapter.cpp" "src/bt_control_adapter.cpp" "src/bt_speaker_adapter.cpp" "src/bt_peer_name.cpp" "src/bt_peer_name.cpp" INCLUDE_DIRS "include" REQUIRES net_api bt1058 boot_shell boot_core core)

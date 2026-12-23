@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AB5E-1099-B628-19C3
+// uses-cert: stamp-file GOLD 5565-F605-D743-8E86
 /// @file
 /// Values of the adapters of the Bluetooth output.
 #pragma once
@@ -7,6 +7,7 @@
 #include <cstdint>
 
 #include "core/ids.hpp"
+#include "core/quantity.hpp"
 
 namespace bt_api {
 
@@ -26,5 +27,22 @@ constexpr std::size_t kSpeakerHeaderBytes =
 /// Longest blob.
 constexpr std::size_t kSpeakerBlobMax =
     kSpeakerHeaderBytes + kSpeakerNameMax;
+
+/// Step of the waits of an adapter: never longer.
+constexpr core::Delay<core::ms> kClientStep{100};
+
+/// Longest listening asked to the module.
+constexpr core::Delay<core::s> kInquiryMax{45};
+
+/// Longest wait for a search, whatever the deadline of the port.
+constexpr core::Delay<core::ms> kScanWaitMax{65000};
+
+/// Longest wait for a connection, to answer under the 90 s of the app, and
+/// the time the order itself is given.
+constexpr core::Delay<core::ms> kConnectWaitMax{85000};
+constexpr core::Delay<core::ms> kConnectBudget{80000};
+
+/// Longest wait for the removal of a pairing: it holds the server task.
+constexpr core::Delay<core::ms> kForgetWait{7000};
 
 }  // namespace bt_api

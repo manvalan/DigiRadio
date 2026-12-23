@@ -3451,7 +3451,13 @@ target_link_libraries(bt_job_board_tests PRIVATE bt1058 GTest::gtest_main
 add_test(NAME bt_job_board_tests COMMAND bt_job_board_tests)
 
 # ---- adapters of the Bluetooth output (cap. 7.B section 8) -------------
-add_library(bt_api ../components/bt_api/src/bt_speaker_nvs_store.cpp)
+add_library(bt_api ../components/bt_api/src/bt_speaker_nvs_store.cpp
+  ../components/bt_api/src/bt_job_client.cpp
+  ../components/bt_api/src/bt_discovery_adapter.cpp
+  ../components/bt_api/src/bt_state_adapter.cpp
+  ../components/bt_api/src/bt_control_adapter.cpp
+  ../components/bt_api/src/bt_speaker_adapter.cpp
+  ../components/bt_api/src/bt_peer_name.cpp)
 target_include_directories(bt_api PUBLIC ../components/bt_api/include)
 target_link_libraries(bt_api PUBLIC net_api bt1058 boot_shell_logic)
 add_executable(bt_speaker_nvs_store_tests
@@ -3459,3 +3465,8 @@ add_executable(bt_speaker_nvs_store_tests
 target_link_libraries(bt_speaker_nvs_store_tests PRIVATE bt_api
   boot_shell_fakes GTest::gtest_main)
 add_test(NAME bt_speaker_nvs_store_tests COMMAND bt_speaker_nvs_store_tests)
+add_executable(bt_adapter_api_tests bt_api/bt_adapter_tests.cpp)
+target_include_directories(bt_adapter_api_tests PRIVATE bt1058 bt_api)
+target_link_libraries(bt_adapter_api_tests PRIVATE bt_api boot_shell_fakes
+  GTest::gtest_main Threads::Threads)
+add_test(NAME bt_adapter_api_tests COMMAND bt_adapter_api_tests)
