@@ -4099,3 +4099,14 @@ target_include_directories(site_read_tests PRIVATE net_api)
 target_link_libraries(site_read_tests PRIVATE composition GTest::gtest_main
   Threads::Threads)
 add_test(NAME site_read_tests COMMAND site_read_tests)
+
+# ---- the state of the safe network, as the update page reads it ----
+target_sources(composition PRIVATE
+  ../components/composition/src/safe_network_status_adapter.cpp)
+
+add_executable(safe_network_status_adapter_tests
+  composition/safe_network_status_adapter_tests.cpp)
+target_link_libraries(safe_network_status_adapter_tests PRIVATE composition
+  GTest::gtest_main)
+add_test(NAME safe_network_status_adapter_tests
+  COMMAND safe_network_status_adapter_tests)
