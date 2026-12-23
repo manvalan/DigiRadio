@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3303-AE48-C398-8C35
+// uses-cert: stamp-file GOLD B32C-6A3C-DEB1-15C2
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -20,7 +20,7 @@
 #include "api/command_gate.hpp"
 #include "api/diag_endpoint.hpp"
 #include "api/scan_endpoints.hpp"
-#include "composition/app_identity_cache.hpp"
+#include "composition/chip_identity_source.hpp"
 #include "meter_routes.hpp"
 #include "diag_board/analog_gate_check.hpp"
 #include "composition/mdns_periodic.hpp"
@@ -77,15 +77,16 @@ struct StorageSeams;
 /// Members of the health route that the web side owns: the identity the
 /// app reads, the recovery, password record, radio, access point and
 /// services sections.
-// uses-cert: stamp GOLD 80D0-2657-831C-55CF
+// uses-cert: stamp GOLD EAC1-37D8-262E-0DDD
 struct HealthMembers {
     /// Reads the running image and binds the recovery and access point
     /// sections to what the start publishes.
     explicit HealthMembers(const Foundations& base);
 
     /// Identity the app reads in the card: image now, EEPROM identifier
-    /// recorded by the start step that reads the EEPROM.
-    composition::AppIdentityCache identity;
+    /// recorded by the start step that reads the EEPROM, chips from the
+    /// checks of the diagnostics.
+    composition::HealthIdentity identity;
     /// "recovery" section of the health route, which holds it.
     boot::RecoverySection recovery;
     /// Health member of the password record, written by the BLE service.

@@ -355,7 +355,7 @@ struct Bluetooth {
 
 /// HTTP side: the bridge the health route reads through, the three endpoints
 /// and the server that serves them.
-// uses-cert: stamp GOLD C065-B380-D56B-8D79
+// uses-cert: stamp GOLD E01C-A1E9-5FDB-BE47
 struct Web {
     /// Builds the endpoints and the server over the radio seams and the
     /// foundations: persistence, the roaming whose update state wraps the
@@ -399,7 +399,7 @@ struct SupervisionParts {
 
 /// Decisions of the boot: the health source, the application, the stop
 /// condition of the loops, the confirm task and the Wi-Fi sampling task.
-// uses-cert: stamp GOLD 1AB0-1C6F-935C-618C
+// uses-cert: stamp GOLD 664D-526F-D186-B5A1
 struct Supervision {
     /// Builds the decisions over the parts they are given and over what the
     /// confirmation waits for.
@@ -493,7 +493,7 @@ struct BleSide {
 };
 
 /// The whole board; it lives in the frame of the parking entry point.
-// uses-cert: stamp GOLD 5089-3D59-AB69-EB48
+// uses-cert: stamp GOLD 729A-A954-82F0-1AA0
 struct Board {
     /// Builds every group over the seams it holds.
     Board();
