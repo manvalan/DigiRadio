@@ -70,6 +70,9 @@ idf_component_register(
         "src/idf_safe_ap_name.cpp"
         "src/idf_release_api.cpp"
         "src/wifi_station_address.cpp"
+        "src/slot_state_codes.cpp"
+        "src/esp_slot_states.cpp"
+        "src/idf_ota_state_api.cpp"
     INCLUDE_DIRS "include"
     REQUIRES core boot_core bt1058 net_api esp_partition app_update nvs_flash
              esp_driver_gpio

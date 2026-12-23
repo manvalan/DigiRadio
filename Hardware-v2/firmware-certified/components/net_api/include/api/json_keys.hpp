@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BFB1-A977-5766-CD6B
+// uses-cert: stamp-file GOLD 9711-501D-F05E-D0B5
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -258,6 +258,11 @@ constexpr std::string_view kSiteApproval = "site_approval";
 constexpr std::string_view kSafeNetwork = "safe_network";
 constexpr std::string_view kSafeNetworkReason = "safe_network_reason";
 constexpr std::string_view kFeatures = "features";
+/// Members of the OTA slots in the version answer; with kName and kState.
+constexpr std::string_view kBootSlot = "boot_slot";
+constexpr std::string_view kSlots = "slots";
+constexpr std::string_view kOriginal = "original";
+constexpr std::string_view kSafeSha256 = "safe_sha256";
 
 }  // namespace api::keys
 
@@ -278,6 +283,14 @@ constexpr std::string_view kNotCopied = "not_copied";
 constexpr std::string_view kNotTried = "not_tried";
 constexpr std::string_view kSsidTooLong = "ssid_too_long";
 constexpr std::string_view kKeyIsHex64 = "key_is_hex64";
+
+/// Values of "state" of an OTA slot.
+constexpr std::string_view kStateNew = "new";
+constexpr std::string_view kStatePending = "pending";
+constexpr std::string_view kStateValid = "valid";
+constexpr std::string_view kStateInvalid = "invalid";
+constexpr std::string_view kStateAborted = "aborted";
+constexpr std::string_view kStateUndefined = "undefined";
 
 /// Value of "status" in an answer that reports a failure.
 constexpr std::string_view kError = "error";

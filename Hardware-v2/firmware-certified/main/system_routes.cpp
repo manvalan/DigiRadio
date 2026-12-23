@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F3EE-E07F-989B-4CD5
+// uses-cert: stamp-file GOLD 0F92-52A0-264E-C4DD
 /// @file
 /// Construction of the system routes of the API.
 #include "wiring.hpp"
@@ -21,12 +21,14 @@ VersionSources::VersionSources(const ServicesParts& parts,
 }
 
 /// The trial and the site answer are those of the confirmation.
-// uses-cert: stamp GOLD 7D7B-23F5-EDA5-17AD
+// uses-cert: stamp GOLD D7AB-3A14-9449-4D10
 VersionRoute::VersionRoute(const ServicesParts& parts,
                            const SystemSources& start,
                            const api::ICommandGate& gate)
     : sources(parts, start),
-      endpoint(api::VersionPorts{sources.image, sources.station, gate,
+      endpoint(api::VersionPorts{{sources.image, slots.states,
+                                  slots.original},
+                                 sources.station, gate,
                                  sources.safeAp, start.confirmation.trial,
                                  {start.confirmation.gate.site.job,
                                   sources.safeNetwork},

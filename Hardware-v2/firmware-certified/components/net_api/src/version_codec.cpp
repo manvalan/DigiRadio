@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FDB0-B0BA-FC12-4FE6
+// uses-cert: stamp-file GOLD 2918-8014-1FB2-FE96
 /// @file
 /// Writes the version answer.
 
@@ -29,6 +29,11 @@ constexpr auto kSiteWords = std::to_array<std::string_view>(
 constexpr auto kSafeNetworkWords = std::to_array<std::string_view>(
     {tokens::kCopied, tokens::kNotTried, tokens::kSsidTooLong,
      tokens::kKeyIsHex64, tokens::kStoreFailed, tokens::kValueNotCopyable});
+
+/// Words of SlotState, indexed by its value.
+constexpr auto kStateWords = std::to_array<std::string_view>(
+    {tokens::kStateNew, tokens::kStatePending, tokens::kStateValid,
+     tokens::kStateInvalid, tokens::kStateAborted, tokens::kStateUndefined});
 
 /// The dotted text of an address.
 // uses-cert: stamp GOLD 4AE7-C99E-340F-3D5B
@@ -101,9 +106,48 @@ void addSafeNetwork(JsonBuilder& body, SafeNetworkState state)
                  kSafeNetworkWords[std::to_underlying(state)]);
 }
 
+/// One element of "slots".
+// uses-cert: stamp GOLD DF2E-A334-3270-A7D9
+JsonBuilder slotObject(std::string_view name, const SlotReading& slot)
+{
+    JsonBuilder object;
+    object.addText(keys::kName, name);
+    if (slot.state) {
+        object.addText(keys::kState,
+                       kStateWords[std::to_underlying(*slot.state)]);
+    } else {
+        object.addNull(keys::kState);
+    }
+    object.addBool(keys::kOriginal,
+                   {slot.origin == boot::SlotOrigin::Original});
+    return object;
+}
+
+/// The boot slot and the slots, with the digest of the original image.
+// uses-cert: stamp GOLD 58FE-076D-7C2E-7557
+void addSlots(JsonBuilder& body, const SlotsView& view)
+{
+    if (view.boot) {
+        body.addText(keys::kBootSlot, kSlotWords[view.boot->value().value()]);
+    } else {
+        body.addNull(keys::kBootSlot);
+    }
+    JsonArrayBuilder list;
+    for (std::size_t index = 0; index < view.slots.size(); ++index) {
+        list.addObject(slotObject(kSlotWords[index], view.slots[index]));
+    }
+    body.addArray(keys::kSlots, list);
+    if (view.originalDigest) {
+        body.addText(keys::kSafeSha256,
+                     ImageDigest{*view.originalDigest}.hex());
+    } else {
+        body.addNull(keys::kSafeSha256);
+    }
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD 83DD-D356-421E-4A19
+// uses-cert: stamp GOLD 20D8-2913-5123-8DEB
 std::string serializeVersion(const VersionAnswer& answer,
                              std::span<const std::string_view> features)
 {
@@ -120,6 +164,7 @@ std::string serializeVersion(const VersionAnswer& answer,
         list.addText(feature);
     }
     body.addArray(keys::kFeatures, list);
+    addSlots(body, answer.slots);
     return body.str();
 }
 

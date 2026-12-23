@@ -4226,6 +4226,32 @@ target_link_libraries(safe_network_status_adapter_tests PRIVATE composition
 add_test(NAME safe_network_status_adapter_tests
   COMMAND safe_network_status_adapter_tests)
 
+# ---- the states of the OTA slots, read only ----
+target_sources(boot_shell_logic PRIVATE
+  ../components/boot_shell/src/slot_state_codes.cpp
+  ../components/boot_shell/src/esp_slot_states.cpp)
+
+add_executable(slot_states_tests boot_shell/slot_states_tests.cpp)
+target_link_libraries(slot_states_tests PRIVATE boot_shell_logic
+  GTest::gtest_main)
+add_test(NAME slot_states_tests COMMAND slot_states_tests)
+
+# The seam of the slot states reads only.
+add_test(NAME slot_reads_only COMMAND ${CMAKE_COMMAND}
+  -DROOT=${CMAKE_CURRENT_SOURCE_DIR}/..
+  -P ${CMAKE_CURRENT_SOURCE_DIR}/check_slot_reads_only.cmake)
+
+# ---- the original image, found once on the long worker ----
+target_sources(composition PRIVATE
+  ../components/composition/src/original_image_job.cpp
+  ../components/composition/src/original_image_periodic.cpp)
+
+add_executable(original_image_tests composition/original_image_tests.cpp)
+target_include_directories(original_image_tests PRIVATE net_api)
+target_link_libraries(original_image_tests PRIVATE composition
+  GTest::gtest_main Threads::Threads)
+add_test(NAME original_image_tests COMMAND original_image_tests)
+
 # ---- BT1058: the settings wait for the audio clock of the DSP ----
 target_sources(bt_api PRIVATE ../components/bt_api/src/bt_dsp_clock_adapter.cpp)
 target_link_libraries(bt_api PUBLIC dsp_core)

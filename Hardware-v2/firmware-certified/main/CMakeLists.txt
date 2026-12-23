@@ -16,6 +16,7 @@ idf_component_register(
         "battery_routes.cpp"
         "u3_wiring.cpp"
         "system_routes.cpp"
+        "slot_wiring.cpp"
         "station_routes.cpp"
         "station_ports.cpp"
         "upkeep_wiring.cpp"
