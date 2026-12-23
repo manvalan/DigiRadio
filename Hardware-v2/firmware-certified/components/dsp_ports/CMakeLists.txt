@@ -4,6 +4,7 @@ idf_component_register(SRCS
     "src/audio_control_adapter.cpp"
     "src/bridge_health_section.cpp"
     "src/command_call.cpp"
+    "src/dsp_diag_check.cpp"
     "src/dsp_sound.cpp"
     "src/factory_sound.cpp"
     "src/mute_adapter.cpp"
@@ -17,4 +18,4 @@ idf_component_register(SRCS
     "src/u14_control_adapter.cpp"
     "src/volume_adapter.cpp"
     INCLUDE_DIRS "include"
-    REQUIRES core dsp_core services net_api boot_core)
+    REQUIRES core dsp_core services net_api boot_core diag_core)
