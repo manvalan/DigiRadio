@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 67F7-67E1-7700-560F
+// uses-cert: stamp-file GOLD F6F3-E38C-6861-B44D
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -22,8 +22,6 @@
 #include "api/scan_endpoints.hpp"
 #include "composition/app_identity_cache.hpp"
 #include "diag_board/analog_gate_check.hpp"
-#include "composition/mdns_periodic.hpp"
-#include "composition/sta_mac.hpp"
 #include "composition/late_radio_scan.hpp"
 #include "composition/late_tuner_control.hpp"
 #include "composition/radio_ports.hpp"
@@ -48,7 +46,6 @@
 #include "net_shell/idf_work_signal.hpp"
 #include "net_shell/long_worker_task.hpp"
 #include "boot_shell/idf_deferring_api.hpp"
-#include "net_shell/idf_mdns_api.hpp"
 #include "api/audio_endpoint.hpp"
 #include "diag/reading_cell.hpp"
 #include "diag_board/battery_check.hpp"
@@ -56,6 +53,7 @@
 #include "diag_board/charger_observers.hpp"
 #include "diag_board/gauge_check.hpp"
 #include "audio_wiring.hpp"
+#include "fs_wiring.hpp"
 #include "platform_side.hpp"
 #include "power_shell/nvs_analog_preference.hpp"
 #include "power_shell/nvs_battery_fitment.hpp"
@@ -68,7 +66,7 @@ struct StorageSeams;
 
 /// Members of the health route that the web side owns: the identity the
 /// app reads, the recovery section and the password record section.
-// uses-cert: stamp GOLD 7F06-9F7F-F3BA-28A2
+// uses-cert: stamp GOLD 3AB7-C0C3-B3B3-7225
 struct HealthMembers {
     /// Reads the running image and binds the recovery section to the
     /// safe-return state of the start.
@@ -85,6 +83,8 @@ struct HealthMembers {
     radio_health::RadioHealthBridge radio;
     /// "radio" section of the health route, over the bridge.
     radio_health::RadioHealthSection radioSection{radio};
+    /// "fs" section of the health route, bound once the services exist.
+    FsHealthCard fs;
 };
 
 /// What the self-test and the platform steps are built over.
@@ -332,13 +332,17 @@ struct LongSide {
 };
 
 /// GET /api/diag and what it reads.
-// uses-cert: stamp GOLD F885-26F6-E780-EC20
+// uses-cert: stamp GOLD BD02-0A63-95C5-E75A
 struct DiagRoute {
-    /// Builds the source over the diagnostics and the route over the gate.
-    DiagRoute(const ServicesParts& parts, const api::ICommandGate& gate);
+    /// Builds the sources over the diagnostics and the filesystem, and the
+    /// route over the gate.
+    DiagRoute(const ServicesParts& parts, const api::ICommandGate& gate,
+              const FsSide& fs);
 
     /// What GET /api/diag reads.
     composition::BoardDiagSource source;
+    /// The same, followed by the filesystem.
+    FsDiagEntry report;
     /// GET /api/diag.
     api::DiagEndpoint endpoint;
 };
@@ -347,12 +351,12 @@ struct DiagRoute {
 /// station search. The other routes, long ones included, answer 503
 /// not_composed until the stage that composes them; GET / serves the board
 /// page.
-// uses-cert: stamp GOLD E569-5099-EED0-1AA1
+// uses-cert: stamp GOLD 1EC8-5172-F3A7-B054
 struct ApiSide {
-    /// Builds the routes over the power side, the diagnostics and the
-    /// ports of what plays.
+    /// Builds the routes over the power side, the diagnostics, the ports
+    /// of what plays and the filesystem.
     ApiSide(const ServicesParts& parts, PowerStores& power,
-            const PlayPorts& ports);
+            const PlayPorts& ports, const FsSide& fs);
 
     /// The answers of the routes not composed yet.
     NotComposed notComposed;
@@ -370,47 +374,30 @@ struct ApiSide {
     net_shell::ApiServer server;
 };
 
-/// What the services read of the start: the network stack and the analog
-/// gate.
-// uses-cert: stamp GOLD 65E8-D822-EC03-8A90
+/// What the services read of the start: the network stack, the analog gate
+/// and the firmware update.
+// uses-cert: stamp GOLD 2B81-8493-E31B-F91B
 struct ServicesViews {
     /// Whether the network stack started.
     const boot::NetworkStackStatusCell& stack;
     /// The view of the analog gate.
     const analog_views::AnalogGateView& analog;
+    /// Whether an update is being received.
+    const boot::IOtaState& update;
 };
 
-/// The announcement of the board on the local network, tried again at a slow
-/// pace until it succeeds.
-// uses-cert: stamp GOLD CC15-18EE-0B26-7BC3
-struct MdnsSide {
-    /// Builds the announcement over the status of the network stack.
-    explicit MdnsSide(const boot::NetworkStackStatusCell& stack) noexcept;
-
-    /// The mDNS responder.
-    net_shell::IdfMdnsApi api;
-    /// The station address the name is made of.
-    composition::IdfStaMac mac;
-    /// Announces once the stack runs.
-    composition::MdnsPeriodic announcement;
-    /// Spaces the attempts of the announcement.
-    boot::ThrottledPeriodic paced;
-};
-
-/// The services task, the power side and the announcement it ticks, and the
+/// The services task, the power side and the loop it ticks, and the
 /// application API.
-// uses-cert: stamp GOLD 4FC1-55BA-0D33-4A88
+// uses-cert: stamp GOLD 7862-A0BB-65E8-AB2B
 struct Services {
-    /// Builds the power side, the announcement, the task, the radio side
+    /// Builds the power side, the loop, the task, the radio side
     /// and the API over the views of the start; starts nothing.
     Services(const ServicesParts& parts, const ServicesViews& views);
 
     /// The power side.
     PowerStores power;
-    /// The announcement on the local network.
-    MdnsSide mdns;
-    /// The power side, then the announcement, at every period.
-    boot::PeriodicPair work;
+    /// The announcement and the filesystem, ticked after the power side.
+    ServicesLoop loop;
     /// The services loop, its own supervised task.
     boot_shell::PeriodicTask task;
     /// SPI2, shared by the tuner and the DSP, and the DSP.

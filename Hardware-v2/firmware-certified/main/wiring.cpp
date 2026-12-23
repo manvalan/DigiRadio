@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 45A7-E25F-EB3C-75C4
+// uses-cert: stamp-file GOLD 268B-19F7-27A4-3575
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -102,13 +102,14 @@ boot::ConfirmConditions conditionsOf(Confirmation& confirmation)
 
 /// Members the components add to the health card. The list cannot be
 /// refused: each section has its own name, not one of the card's.
-// uses-cert: stamp GOLD 8F8E-0266-8567-6EF0
+// uses-cert: stamp GOLD AF7D-47E4-B903-E917
 boot::HealthSections healthSections(const Foundations& base,
                                     const HealthMembers& members)
 {
     const auto list = std::to_array<const boot::IHealthSection*>(
         {&base.bluetooth.section, &base.confirmation.section,
-         &members.recovery, &members.record, &members.radioSection});
+         &members.recovery, &members.record, &members.radioSection,
+         &members.fs});
     return boot::HealthSections::create(list).value_or(
         boot::HealthSections{});
 }
@@ -252,13 +253,12 @@ PowerStores::PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs)
 }
 
 /// The task beats in the link monitor and ticks the power side.
-// uses-cert: stamp GOLD 8608-DC7B-8C8E-55C5
+// uses-cert: stamp GOLD 37A2-A3FD-E235-7F5E
 Services::Services(const ServicesParts& parts, const ServicesViews& views)
     : power(parts.platform, parts.storage.nvs),
-      mdns(views.stack),
-      work(power.side, mdns.paced),
+      loop(parts.link, power.side, views),
       task(parts.link.tasks,
-           boot_shell::PeriodicParts{work, parts.link.monitor,
+           boot_shell::PeriodicParts{loop.work, parts.link.monitor,
                                      parts.link.clock, parts.link.delay,
                                      parts.run},
            boot_shell::PeriodicPlan{kServicesTaskId, kServicesTaskName,
@@ -269,7 +269,8 @@ Services::Services(const ServicesParts& parts, const ServicesViews& views)
       radio(parts, views.analog),
       api(parts, power,
           PlayPorts{radio.tuner, audio.dsp.exchange.control,
-                    radio.scan})
+                    radio.scan},
+          loop.fs)
 {
 }
 
@@ -372,7 +373,7 @@ BleSide::BleSide(const BleSideParts& parts)
 }
 
 /// Builds the groups in the order they depend on each other.
-// uses-cert: stamp GOLD 4974-B24E-7334-B137
+// uses-cert: stamp GOLD 27DF-11CC-A600-EDB2
 Board::Board()
     : base(seams),
       web(base, seams.radio),
@@ -385,10 +386,12 @@ Board::Board()
                              supervision.run, seams.radio.http, diagnostics,
                              web.members.identity},
                ServicesViews{base.maintenance.start.stackStatus,
-                             base.confirmation.analog}),
+                             base.confirmation.analog,
+                             base.roaming.update}),
       ble(BleSideParts{base.maintenance, base.bluetooth, web, base.link,
                      supervision})
 {
+    web.members.fs.bind(services.loop.fs);
 }
 
 /// Initialises the NVS storage. It never erases: a storage that cannot start
@@ -415,7 +418,7 @@ void openI2cBus(BusSide& bus)
 /// Opens the bus, loads the declared battery (an unreadable one stays No),
 /// runs the platform steps and registers their checks. A refused
 /// registration makes the peripheral summary fail; the boot goes on.
-// uses-cert: stamp GOLD A5C3-9DA0-EC41-85A4
+// uses-cert: stamp GOLD F377-FAD7-F967-0C1D
 void runPlatformSteps(Board& board)
 {
     openI2cBus(board.base.platform.bus);
@@ -429,14 +432,17 @@ void runPlatformSteps(Board& board)
     diagnostics.power->charger.onSafeConfig(
         diagnostics.platformSteps.startup(), board.base.link.clock.now());
     registerPeripheralChecks(diagnostics);
+    static_cast<void>(diagnostics.peripherals.add(
+        diag::PeripheralCheck::FlashU3, board.services.loop.fs.check));
 }
 
 /// Builds the power side from the outcome of the charger start-up, then
 /// starts the services task that ticks it and adds the API routes to the
 /// boot server, which the start order started. The guard let the boot
 /// continue.
+/// U3 is looked at and the fs task started before the services task.
 /// The alert line is made an input first: R11 pulls it up.
-// uses-cert: stamp GOLD 48A5-26CE-D133-7514
+// uses-cert: stamp GOLD 6F33-83C5-0A87-D674
 void startServices(Board& board)
 {
     static_cast<void>(board.base.platform.charge.alertPin.releaseToHighZ());
@@ -447,6 +453,7 @@ void startServices(Board& board)
         .guard = boot::GuardAction::ContinueBoot,
         .observers = {&board.diagnostics.power->observers,
                       &board.diagnostics.power->gauge}});
+    services.loop.fs.start(board.base.link, board.supervision.run);
     static_cast<void>(services.task.start());
     static_cast<void>(services.api.longWork.worker.start());
     static_cast<void>(services.api.server.start());

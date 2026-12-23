@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 95C6-76DA-DF74-2BB6
+// uses-cert: stamp-file GOLD 98D3-CA97-0DE4-5B01
 /// @file
 /// Composition of the application API: its routes, the stand-ins of the
 /// parts not composed yet and the worker of the long routes.
@@ -139,22 +139,23 @@ LongSide::LongSide(boot_shell::IEspTaskApi& tasks,
 }
 
 /// The diagnostics read the self-test, the peripherals and the identity.
-// uses-cert: stamp GOLD 4519-7318-F529-0DA8
+// uses-cert: stamp GOLD A4FB-159B-D68A-8EFC
 DiagRoute::DiagRoute(const ServicesParts& parts,
-                     const api::ICommandGate& gate)
+                     const api::ICommandGate& gate, const FsSide& fs)
     : source(composition::DiagSources{parts.diagnostics.checks,
                                       parts.diagnostics.peripherals,
                                       parts.identity}),
-      endpoint(source, gate)
+      report(source, fs),
+      endpoint(report, gate)
 {
 }
 
 /// The routes read the diagnostics and the analog side; the server takes
 /// every route, the long ones through the worker.
-// uses-cert: stamp GOLD 8F8E-5BEC-848E-AA53
+// uses-cert: stamp GOLD 1F10-AA10-BC7F-8AFF
 ApiSide::ApiSide(const ServicesParts& parts, PowerStores& power,
-                 const PlayPorts& ports)
-    : diag(parts, gate),
+                 const PlayPorts& ports, const FsSide& fs)
+    : diag(parts, gate, fs),
       analog(api::AnalogPowerPorts{power.dispatcher, power.side.control(),
                                    parts.link.clock, gate},
              api::AnalogAutoPorts{power.dispatcher, power.preference, gate}),

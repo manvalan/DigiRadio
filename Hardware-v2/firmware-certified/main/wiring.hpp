@@ -492,7 +492,7 @@ struct BleSide {
 
 /// The whole board, built in dependency order. It lives in the frame of the
 /// entry point, which parks instead of returning.
-// uses-cert: stamp GOLD 80C0-DB48-7BB7-9EF3
+// uses-cert: stamp GOLD BC69-7DEF-6822-BB5E
 struct Board {
     /// Builds every group over the seams it holds.
     Board();
