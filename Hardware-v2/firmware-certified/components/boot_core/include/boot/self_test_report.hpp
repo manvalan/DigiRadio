@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 415E-33B8-F073-9B69
+// uses-cert: stamp-file GOLD 86A0-A195-E2F6-B463
 /// @file
 /// Outcome of the boot self-test checks, kept by check.
 #pragma once
@@ -26,12 +26,8 @@ enum class CheckId {
 /// Outcome of one check. NotRun is the first value and counts as failed.
 enum class CheckResult { NotRun, Passed, Failed };
 
-/// Whether something seen by the self-test keeps the image unconfirmed for
-/// the rest of the boot, without rejecting it.
-enum class ConfirmHold { None, ForBoot };
-
 /// Outcome of every self-test check. Starts with every check NotRun.
-// uses-cert: stamp GOLD C93C-868B-2204-0E95
+// uses-cert: stamp GOLD 5C48-38D8-6306-A4A2
 class SelfTestReport {
 public:
     /// Stores the outcome of a check, replacing an earlier one.
@@ -46,18 +42,10 @@ public:
     /// True only when every check has passed.
     [[nodiscard]] bool allPassed() const noexcept;
 
-    /// Keeps the image unconfirmed for the rest of the boot, whatever the
-    /// checks read later. It is never undone.
-    void holdConfirm() noexcept;
-
-    /// ForBoot once holdConfirm() was called.
-    [[nodiscard]] ConfirmHold confirmHold() const noexcept;
-
 private:
     [[nodiscard]] static std::size_t indexOf(CheckId check) noexcept;
 
     std::array<CheckResult, kCheckCount> results_{};
-    ConfirmHold hold_ = ConfirmHold::None;
 };
 
 }  // namespace boot

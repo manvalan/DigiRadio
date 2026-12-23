@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2C86-5EB6-BDE6-75DB
+// uses-cert: stamp-file GOLD B524-6BB2-1B33-8769
 /// @file
 /// Rules that turn the health and the self-test into a boot decision.
 
@@ -31,14 +31,14 @@ bool isConnected(const HealthSnapshot& health) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 1842-0C28-4AB6-CBF0
+// uses-cert: stamp GOLD D374-2ED9-282D-9139
 BootConfirmPolicy::BootConfirmPolicy(
     core::Delay<core::s> analogWindow) noexcept
     : analogWindow_(std::max(analogWindow, kConfirmAnalogWindow))
 {
 }
 
-// uses-cert: stamp GOLD 284A-A655-FD8F-BE4F
+// uses-cert: stamp GOLD F979-59B9-0003-E7BF
 ConfirmDecision BootConfirmPolicy::evaluate(
     const HealthSnapshot& health, const SelfTestReport& report,
     const ConfirmEvidence& evidence) const noexcept
@@ -53,15 +53,14 @@ ConfirmDecision BootConfirmPolicy::evaluate(
     return ConfirmDecision::Wait;
 }
 
-// uses-cert: stamp GOLD A414-C7CC-0658-67EA
+// uses-cert: stamp GOLD 9545-5E8B-554C-DA0D
 bool BootConfirmPolicy::isReady(const HealthSnapshot& health,
                                 const SelfTestReport& report,
                                 const ConfirmEvidence& evidence) const noexcept
 {
     return !hasFault(health, report) && evidence.analogOn >= analogWindow_
            && evidence.stableWrite == StableWrite::Recorded
-           && isConnected(health) && report.allPassed()
-           && report.confirmHold() == ConfirmHold::None;
+           && isConnected(health) && report.allPassed();
 }
 
 }  // namespace boot
