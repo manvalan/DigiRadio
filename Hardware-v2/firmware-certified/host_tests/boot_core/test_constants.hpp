@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0996-9374-F8A0-321F
+// uses-cert: stamp-file GOLD 7A9C-EC70-C6C1-1852
 /// @file
 /// Constants used only by the host tests of the boot core.
 #pragma once
@@ -169,5 +169,9 @@ constexpr int kDrops = 10;
 
 /// Ticks of a link that stays up.
 constexpr int kManyTicks = 1000;
+
+/// Longest wait for a thread that takes the free progress: it only ends the
+/// wait when the progress is held, so it is far above any load of the host.
+constexpr std::chrono::milliseconds kProgressProbeWait{2000};
 
 }  // namespace boot_test

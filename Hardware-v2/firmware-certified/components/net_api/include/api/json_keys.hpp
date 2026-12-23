@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4F91-905B-1595-20C4
+// uses-cert: stamp-file GOLD FD4B-D124-33A0-8723
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -255,6 +255,8 @@ constexpr std::string_view kTrialAudioS = "trial_audio_s";
 constexpr std::string_view kTrialRequiredS = "trial_required_s";
 constexpr std::string_view kChecksPending = "checks_pending";
 constexpr std::string_view kSiteApproval = "site_approval";
+constexpr std::string_view kSafeNetwork = "safe_network";
+constexpr std::string_view kSafeNetworkReason = "safe_network_reason";
 constexpr std::string_view kFeatures = "features";
 
 }  // namespace api::keys
@@ -270,6 +272,12 @@ constexpr std::string_view kNotListed = "not_listed";
 constexpr std::string_view kUnreachable = "unreachable";
 constexpr std::string_view kInvalid = "invalid";
 constexpr std::string_view kOta1 = "ota_1";
+/// Whether the safe image has the home network, and why not.
+constexpr std::string_view kCopied = "copied";
+constexpr std::string_view kNotCopied = "not_copied";
+constexpr std::string_view kNotTried = "not_tried";
+constexpr std::string_view kSsidTooLong = "ssid_too_long";
+constexpr std::string_view kKeyIsHex64 = "key_is_hex64";
 
 /// Value of "status" in an answer that reports a failure.
 constexpr std::string_view kError = "error";

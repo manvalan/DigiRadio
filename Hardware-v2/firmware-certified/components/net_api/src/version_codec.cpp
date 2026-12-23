@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F56E-9877-C4B9-2D91
+// uses-cert: stamp-file GOLD 81BF-1AE1-9102-A606
 /// @file
 /// Writes the version answer.
 
@@ -23,6 +23,12 @@ constexpr auto kSlotWords =
 constexpr auto kSiteWords = std::to_array<std::string_view>(
     {tokens::kNotChecked, tokens::kApproved, tokens::kNotListed,
      tokens::kUnreachable, tokens::kInvalid});
+
+/// Words of SafeNetworkState, indexed by its value: the reason of a network
+/// not copied; the first one is never a reason.
+constexpr auto kSafeNetworkWords = std::to_array<std::string_view>(
+    {tokens::kCopied, tokens::kNotTried, tokens::kSsidTooLong,
+     tokens::kKeyIsHex64, tokens::kStoreFailed});
 
 /// The dotted text of an address.
 // uses-cert: stamp GOLD 4AE7-C99E-340F-3D5B
@@ -81,9 +87,23 @@ void addTrial(JsonBuilder& body,
     body.addArray(keys::kChecksPending, pending);
 }
 
+/// Whether the safe image has the home network, with the reason when not.
+// uses-cert: stamp GOLD D5D6-113F-25BA-B95D
+void addSafeNetwork(JsonBuilder& body, SafeNetworkState state)
+{
+    if (state == SafeNetworkState::Copied) {
+        body.addText(keys::kSafeNetwork, tokens::kCopied);
+        body.addNull(keys::kSafeNetworkReason);
+        return;
+    }
+    body.addText(keys::kSafeNetwork, tokens::kNotCopied);
+    body.addText(keys::kSafeNetworkReason,
+                 kSafeNetworkWords[std::to_underlying(state)]);
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD 1633-23AD-42CB-D3F5
+// uses-cert: stamp GOLD 83DD-D356-421E-4A19
 std::string serializeVersion(const VersionAnswer& answer,
                              std::span<const std::string_view> features)
 {
@@ -94,6 +114,7 @@ std::string serializeVersion(const VersionAnswer& answer,
     addTrial(body, answer.trial);
     body.addText(keys::kSiteApproval,
                  kSiteWords[std::to_underlying(answer.siteApproval)]);
+    addSafeNetwork(body, answer.safeNetwork);
     JsonArrayBuilder list;
     for (const std::string_view feature : features) {
         list.addText(feature);

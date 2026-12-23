@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6CD1-2EE2-8F2F-9A8A
+// uses-cert: stamp-file GOLD 3477-ED3A-C9AC-8CA9
 /// @file
 /// Composition of the application API: its routes, the stand-ins of the
 /// parts not composed yet and the worker of the long routes.
@@ -167,15 +167,15 @@ BoardRoutes::BoardRoutes(const ServicesParts& parts,
 
 /// The routes read the diagnostics and the analog side; the server takes
 /// every route, the long ones through the worker.
-// uses-cert: stamp GOLD 4EE6-A08F-0453-7587
+// uses-cert: stamp GOLD 34DC-64B1-C417-56E6
 ApiSide::ApiSide(const ServicesParts& parts, PowerStores& power,
-                 const PlayPorts& ports, const SystemSources& start)
-    : board(parts, start, gate),
+                 const PlayPorts& ports, const ApiStart& start)
+    : board(parts, start.system, gate),
       analog(api::AnalogPowerPorts{power.dispatcher, power.side.control(),
                                    parts.link.clock, gate},
              api::AnalogAutoPorts{power.dispatcher, power.preference, gate}),
       play(ports, gate),
-      longWork(parts.link.tasks, parts.run),
+      longWork(start.longWork),
       server(parts.http, routesOf(*this), longPartsOf(*this))
 {
 }

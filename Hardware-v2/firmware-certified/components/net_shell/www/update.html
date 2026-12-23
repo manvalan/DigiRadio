@@ -796,11 +796,26 @@
     return parts.join(" ");
   }
 
+  const silentRadio = "La radio non risponde. Controlla che sia accesa e " +
+    "che il telefono sia sulla stessa rete Wi-Fi.";
+
+  // The home network could not be copied for the safe image for a reason
+  // that no retry changes.
+  const neverCopied = ["ssid_too_long", "key_is_hex64"];
+
+  const notCopied = (reason) => neverCopied.includes(reason) ?
+    failed("Rete non copiabile nella sicura: nome o password troppo " +
+      "lunghi. L'aggiornamento non può partire.", false) :
+    failed("La rete di casa non è ancora salvata nell'immagine sicura: " +
+      "l'aggiornamento non può partire. Lascia la radio accesa e " +
+      "riprova tra qualche minuto.", true);
+
   DR.messages = Object.freeze({
     network,
     trialText,
-    silentRadio: "La radio non risponde. Controlla che sia accesa e che " +
-      "il telefono sia sulla stessa rete Wi-Fi.",
+    silentRadio,
+    notCopied,
+    unheard: () => failed(silentRadio, true),
     join: (name) => joinAp(`Collega il telefono al${network(name)}, ` +
       "poi torna qui e premi Continua."),
     joinUnsure: (name) => joinAp("Non so se la radio si è preparata. " +
@@ -840,8 +855,25 @@
       this.clock = { sleep, now };
     }
 
-    // Sends the radio to the safe image.
+    // Why the radio must not leave for the safe image now, or null. It is
+    // asked again here: the copy is made while the page is open.
+    async unready() {
+      const info = await this.radio.version();
+      if (!info) {
+        return DR.messages.unheard();
+      }
+      return info.safe_network === "copied" ? null :
+        DR.messages.notCopied(info.safe_network_reason);
+    }
+
+    // Sends the radio to the safe image, if it can join the home network
+    // from there.
     async leave(release) {
+      return await this.unready() || this.depart(release);
+    }
+
+    // The one request that moves the radio.
+    async depart(release) {
       const answer = await this.radio.enterSafe();
       if (answer === "refused") {
         return DR.messages.refused();
