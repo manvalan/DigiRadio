@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 54BC-A29E-ED9F-C37D
+// uses-cert: stamp-file GOLD 980E-D875-2AC2-77E5
 /// @file
 /// Signs of life of the BT1058.
 
@@ -11,22 +11,22 @@
 
 namespace bt1058 {
 
-// uses-cert: stamp GOLD B580-E378-C750-7B64
+// uses-cert: stamp GOLD C622-5C2F-641F-8825
 void BtLinkWatch::hear() noexcept { sign_ = Sign::Heard; }
 
-// uses-cert: stamp GOLD CB26-633D-6BC7-6AD0
+// uses-cert: stamp GOLD 19E1-DAFC-5454-882B
 void BtLinkWatch::consumeHeard() noexcept { sign_ = Sign::None; }
 
-// uses-cert: stamp GOLD 6B36-C7CE-6782-552F
+// uses-cert: stamp GOLD 818D-3017-8F8E-391F
 void BtLinkWatch::pingAnswered() noexcept { misses_ = 0; }
 
-// uses-cert: stamp GOLD 76BD-0E95-6D20-BBBB
+// uses-cert: stamp GOLD 6236-66FA-B925-979B
 void BtLinkWatch::pingMissed() noexcept
 {
     misses_ += miss_ == Miss::Counted ? 1 : 0;
 }
 
-// uses-cert: stamp GOLD CC4B-4819-2A87-CE44
+// uses-cert: stamp GOLD 7CDF-D3B6-CAF3-81BB
 void BtLinkWatch::schedulePing(core::Instant<core::ms> now,
                                std::uint32_t waitMs) noexcept
 {
@@ -36,7 +36,7 @@ void BtLinkWatch::schedulePing(core::Instant<core::ms> now,
     waitMs_ = waitMs;
 }
 
-// uses-cert: stamp GOLD 7D4E-CEB4-1671-1DE6
+// uses-cert: stamp GOLD 5DB0-7CAA-FFCB-9BE7
 void BtLinkWatch::pingSent(core::Instant<core::ms> now, BtPhase phase) noexcept
 {
     miss_ = phase == BtPhase::Ready ? Miss::Counted : Miss::Ignored;
@@ -44,26 +44,33 @@ void BtLinkWatch::pingSent(core::Instant<core::ms> now, BtPhase phase) noexcept
     waitMs_ = kBtPingPeriodMs;
 }
 
-// uses-cert: stamp GOLD 9294-1035-DEA9-9E10
+// uses-cert: stamp GOLD C657-9648-715F-14B0
 void BtLinkWatch::deferQuery(core::Instant<core::ms> now) noexcept
 {
     queryAnchor_ = now;
 }
 
-// uses-cert: stamp GOLD E5D3-899C-D4FA-F850
+// uses-cert: stamp GOLD C9AF-5730-39E8-534E
 void BtLinkWatch::querySent(core::Instant<core::ms> now, BtPhase phase) noexcept
 {
     deferQuery(now);
     pingSent(now, phase);
 }
 
-// uses-cert: stamp GOLD 5621-BFBC-1E86-B145
+// uses-cert: stamp GOLD 1C7B-8380-7FEA-050D
 bool BtLinkWatch::isQueryDue(core::Instant<core::ms> now) const noexcept
 {
     return now - queryAnchor_ >= core::Delay<core::ms>{kBtA2dpPollPeriodMs};
 }
 
-// uses-cert: stamp GOLD 6B81-88AA-7822-AA72
+// uses-cert: stamp GOLD C2B8-2481-E0E4-2E21
+bool BtLinkWatch::isHeldBack(core::Instant<core::ms> now) const noexcept
+{
+    const auto period = core::Delay<core::ms>{kBtStreamingProbePeriodMs};
+    return misses_ == 0 && now - anchor_ < period;
+}
+
+// uses-cert: stamp GOLD A6D4-D70B-2977-7EC5
 ModuleSignal BtLinkWatch::signal() const noexcept
 {
     if (sign_ == Sign::Heard) {
@@ -73,7 +80,7 @@ ModuleSignal BtLinkWatch::signal() const noexcept
                                            : ModuleSignal::Silent;
 }
 
-// uses-cert: stamp GOLD FE4D-D518-6D44-EC31
+// uses-cert: stamp GOLD 7208-EE8A-1129-8C3A
 bool BtLinkWatch::isPingDue(core::Instant<core::ms> now) const noexcept
 {
     return now - anchor_ >= core::Delay<core::ms>{waitMs_};

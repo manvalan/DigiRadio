@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F085-2979-B678-2E5E
+// uses-cert: stamp-file GOLD 6700-158E-3624-A27B
 /// @file
 /// Conversation with a powered BT1058.
 
@@ -62,12 +62,18 @@ std::optional<BtOutgoing> pingLine(const BtLinkWatch& link,
 }
 
 /// The query of the A2DP state when it is due and the settings are done,
-/// else the ping when it is due.
-// uses-cert: stamp GOLD 09E8-5D4B-17D0-8767
+/// else the ping when it is due. A streaming module is left alone for the
+/// streaming period, unless a miss is to be confirmed or it is restarting.
+// uses-cert: stamp GOLD 5995-D09B-8A62-FA65
 std::optional<BtOutgoing> probeLine(const BtLinkWatch& link,
                                     ReconcileAction action,
-                                    core::Instant<core::ms> now)
+                                    core::Instant<core::ms> now,
+                                    A2dpState audio)
 {
+    if (audio == A2dpState::Streaming &&
+        action != ReconcileAction::AwaitRestart && link.isHeldBack(now)) {
+        return std::nullopt;
+    }
     if (action == ReconcileAction::Done && link.isQueryDue(now)) {
         return BtOutgoing{atLine(BtAtCommand::A2dpStatus),
                           BtCommandOwner::Poll};
@@ -91,7 +97,7 @@ std::optional<BtOutgoing> otherLine(std::optional<BtAtCommand> pending,
 /// The line of a ready module with no command in flight: the settings
 /// first, then the order alone, then the pairing window, the audio, the
 /// query and the ping.
-// uses-cert: stamp GOLD AE9A-F5D8-A1EF-ACE9
+// uses-cert: stamp GOLD F654-0C08-E194-7DA2
 std::optional<BtOutgoing> readyLine(const BtSettingsSupervisor& settings,
                                     const BtSessionFeatures& extras,
                                     const BtLinkWatch& link,
@@ -105,7 +111,9 @@ std::optional<BtOutgoing> readyLine(const BtSettingsSupervisor& settings,
         return own;
     }
     return otherLine(extras.link.pairing().pending(), settings.action(),
-                     own ? own : probeLine(link, settings.action(), now));
+                     own ? own
+                         : probeLine(link, settings.action(), now,
+                                     extras.link.a2dp()));
 }
 
 /// Records a line of the settings: after AT+REBOOT the ping waits.
