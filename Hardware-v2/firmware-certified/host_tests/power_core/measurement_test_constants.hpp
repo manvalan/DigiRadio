@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AA2E-F9F4-4E42-3F6D
+// uses-cert: stamp-file GOLD BCC9-F3C4-E164-F72C
 /// @file
 /// Values of the tests of the ADC of the BQ25896 and of its readings.
 /// Every number of those tests has a name here.
@@ -17,6 +17,10 @@ constexpr std::uint8_t kAdcControlContinuousByte = 0x7F;
 /// The same after a single conversion was asked: CONV_RATE cleared, and
 /// FORCE_DPDM too, so that no new detection of the input is forced.
 constexpr std::uint8_t kAdcControlSingleByte = 0xBD;
+/// CONV_START of REG02, which the chip clears when a conversion ends.
+constexpr std::uint8_t kAdcControlConvStartMask = 0x80;
+/// AUTO_DPDM_EN of REG02, one of the bits a start must keep.
+constexpr std::uint8_t kAdcControlKeptMask = 0x01;
 
 /// The lowest code of an ADC field.
 constexpr std::uint8_t kCodeZero = 0x00;
@@ -66,5 +70,15 @@ constexpr std::uint8_t kStatusFastChargeByte = 0x56;
 constexpr std::uint8_t kLowVcellHighByte = 0xB4;
 /// Its low byte.
 constexpr std::uint8_t kLowVcellLowByte = 0x00;
+/// Gauge VCELL high byte of a cell at SYS_MIN and just above it.
+constexpr std::uint8_t kSysMinVcellHighByte = 0xB9;
+/// Low byte of a cell at exactly 3.7 V.
+constexpr std::uint8_t kSysMinVcellLowByte = 0x00;
+/// The voltage of those bytes, SYS_MIN.
+constexpr std::int32_t kSysMinCellMv = 3700;
+/// Low byte of the first VCELL value that reads above 3700 mV.
+constexpr std::uint8_t kAboveSysMinVcellLowByte = 0x0D;
+/// The voltage of that value, in whole millivolts.
+constexpr std::int32_t kAboveSysMinCellMv = 3701;
 
 }  // namespace power_test

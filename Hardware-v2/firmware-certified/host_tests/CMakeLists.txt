@@ -1097,7 +1097,8 @@ target_include_directories(power_alert_tests PRIVATE platform_core)
 target_link_libraries(power_alert_tests PRIVATE power_core GTest::gtest_main)
 add_test(NAME power_alert_tests COMMAND power_alert_tests)
 
-add_executable(power_monitor_tests power_core/power_monitor_tests.cpp)
+add_executable(power_monitor_tests power_core/power_monitor_tests.cpp
+  power_core/power_monitor_reading_tests.cpp)
 target_include_directories(power_monitor_tests PRIVATE platform_core)
 target_link_libraries(power_monitor_tests PRIVATE power_core GTest::gtest_main)
 add_test(NAME power_monitor_tests COMMAND power_monitor_tests)

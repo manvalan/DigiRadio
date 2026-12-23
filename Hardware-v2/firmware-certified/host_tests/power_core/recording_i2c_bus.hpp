@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD BE92-F2E1-58B3-67C0
+// uses-cert: stamp-file GOLD DDC1-77DC-4229-059B
 /// @file
 /// Test double that records the register writes and injects the faults of a
 /// charger: a refused write, a write that does not stick, a refused read and
-/// a watchdog that expires.
+/// a watchdog that expires. It can also drop bits of REG02 at once, as a
+/// conversion that ends before the read back does with CONV_START.
 #pragma once
 
 #include <cstddef>
@@ -54,7 +55,7 @@ struct BusFaults {
 };
 
 /// Charger on a fake bus, holding its reset registers.
-// uses-cert: stamp GOLD 2408-E1D5-2990-0E7B
+// uses-cert: stamp GOLD 7331-F472-0FCE-F8AB
 class RecordingI2cBus final : public platform::II2cBus {
 public:
     /// Adds a charger with its reset values.
@@ -119,6 +120,9 @@ public:
     /// The write with this ordinal, counted from 1, is refused with Nack;
     /// 0 refuses none.
     std::size_t refusedWriteNumber{0};
+
+    /// Bits of REG02 that the chip clears right after a write of it.
+    std::uint8_t clearedAdcControlBits{0};
 
     /// Passes the probe to the fake.
     // uses-cert: stamp GOLD D6B7-6F37-4FAE-8130
@@ -188,8 +192,8 @@ private:
     };
 
     /// Stores the byte, then resets the charge current or sets CHG_CONFIG
-    /// when a fault asks for it.
-    // uses-cert: stamp GOLD 0993-3A4A-AC7D-5386
+    /// when a fault asks for it, and drops the bits of REG02 to clear.
+    // uses-cert: stamp GOLD 4EBB-D6E0-F6D2-A412
     [[nodiscard]] platform::PlatformStatus store(const Frame& frame)
     {
         const auto status =
@@ -203,6 +207,12 @@ private:
             setByte(power::kRegPowerOnConfig,
                     byteAt(power::kRegPowerOnConfig)
                         | kExpectedChargeEnableBit);
+        }
+        if (power::ChargerRegister{frame.data.front()} ==
+            power::kRegAdcControl) {
+            setByte(power::kRegAdcControl,
+                    byteAt(power::kRegAdcControl)
+                        & ~clearedAdcControlBits);
         }
         return status;
     }

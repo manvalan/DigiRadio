@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 41F8-656C-94EF-21F7
+// uses-cert: stamp-file GOLD C766-F754-502C-5B31
 /// @file
 /// The ADC of the BQ25896: one conversion at a time, and VBUS_GD.
 #pragma once
@@ -13,7 +13,7 @@ namespace power {
 
 /// The ADC of one charger, over its register access; the write of REG02
 /// goes through the same identity check as every other write.
-// uses-cert: stamp GOLD CA0C-5898-BBC8-469B
+// uses-cert: stamp GOLD 649C-0DAC-C9B1-E6BE
 class Bq25896Adc {
 public:
     /// Uses the access of the charger, which must outlive this.
@@ -21,8 +21,10 @@ public:
     explicit Bq25896Adc(Bq25896Io& io) noexcept : io_{io} {}
 
     /// Starts one ADC conversion: CONV_START 1, CONV_RATE 0 and FORCE_DPDM
-    /// 0 in REG02, the other bits kept, all read back (p.35). It does not
-    /// wait. With the battery only, the ADC works above SYS_MIN (p.25).
+    /// 0 in REG02, the other bits kept (p.35). All but CONV_START are read
+    /// back: it already reads 0 when the conversion has ended, which is a
+    /// success too (p.25). It does not wait. With the battery only, the ADC
+    /// works above SYS_MIN (p.25).
     [[nodiscard]] platform::PlatformStatus startConversion();
 
     /// The results of the conversion asked before; nothing while

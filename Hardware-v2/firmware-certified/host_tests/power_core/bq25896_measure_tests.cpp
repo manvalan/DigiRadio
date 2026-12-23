@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C300-87B5-EE54-A217
+// uses-cert: stamp-file GOLD 56C5-10DD-C74A-6D5A
 /// @file
 /// Host tests of the single ADC conversion of the BQ25896.
 
@@ -70,11 +70,36 @@ TEST(Bq25896Conversion, AForeignChipGetsNoWrite)
     EXPECT_TRUE(rig.bus.writes().empty());
 }
 
-// uses-cert: stamp GOLD 4F7D-9C2E-172A-42A7
+// uses-cert: stamp GOLD 36AF-8D56-2A2C-3FC8
 TEST(Bq25896Conversion, ReportsAStartThatDoesNotStick)
 {
     AdcRig rig;
+    rig.bus.setByte(power::kRegAdcControl,
+                    power_test::kAdcControlContinuousByte);
     rig.bus.inject({.stuckWrite = power::kRegAdcControl});
+    const auto started = rig.charger.adc().startConversion();
+    ASSERT_FALSE(started);
+    EXPECT_EQ(started.error(), PlatformError::Driver);
+}
+
+// uses-cert: stamp GOLD 4D5A-E971-88A3-4F91
+TEST(Bq25896Conversion, AConversionThatEndedBeforeTheReadBackStarted)
+{
+    AdcRig rig;
+    rig.bus.clearedAdcControlBits = power_test::kAdcControlConvStartMask;
+    ASSERT_TRUE(rig.charger.adc().startConversion());
+    EXPECT_EQ(rig.bus.byteAt(power::kRegAdcControl),
+              power_test::kAdcControlResetByte);
+    ASSERT_EQ(rig.bus.writes().size(), 1U);
+    EXPECT_EQ(rig.bus.writes().front().value,
+              power_test::kAdcControlStartedByte);
+}
+
+// uses-cert: stamp GOLD 79C9-F4B0-F60B-6720
+TEST(Bq25896Conversion, ReportsAKeptBitThatIsLost)
+{
+    AdcRig rig;
+    rig.bus.clearedAdcControlBits = power_test::kAdcControlKeptMask;
     const auto started = rig.charger.adc().startConversion();
     ASSERT_FALSE(started);
     EXPECT_EQ(started.error(), PlatformError::Driver);
@@ -114,6 +139,21 @@ TEST(Bq25896Conversion, ScalesTheHighestCodeWithoutBitSeven)
     EXPECT_EQ(values.system.value(), power_test::kVoltageAtMaxMv);
     EXPECT_EQ(values.input.value(), power_test::kInputAtMaxMv);
     EXPECT_EQ(values.charge.value(), power_test::kCurrentAtMaxMa);
+}
+
+// uses-cert: stamp GOLD 27A2-1AA7-73E3-3B14
+TEST(Bq25896Conversion, DecodesEveryResultFromItsOwnRegister)
+{
+    AdcRig rig;
+    rig.bus.setByte(power::kRegBatteryAdc, power_test::kBoardBatteryCode);
+    rig.bus.setByte(power::kRegSystemAdc, power_test::kBoardSystemCode);
+    rig.bus.setByte(power::kRegInputAdc, power_test::kUsbInputByte);
+    rig.bus.setByte(power::kRegCurrentAdc, power_test::kUsbChargeCode);
+    const auto values = rig.measured();
+    EXPECT_EQ(values.battery.value(), power_test::kBoardBatteryMv);
+    EXPECT_EQ(values.system.value(), power_test::kBoardSystemMv);
+    EXPECT_EQ(values.input.value(), power_test::kUsbInputMv);
+    EXPECT_EQ(values.charge.value(), power_test::kUsbChargeMa);
 }
 
 // uses-cert: stamp GOLD 88D8-F8F4-7F91-94BE
