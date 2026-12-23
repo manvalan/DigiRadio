@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7E42-6E0E-8614-C57B
+// uses-cert: stamp-file GOLD AEED-34EF-A2D8-5016
 /// @file
 /// The stream as the BT1058 tells it by itself: format and early streaming.
 
@@ -8,6 +8,7 @@
 #include <string_view>
 #include <vector>
 
+#include "boot/bt_health_section.hpp"
 #include "bt1058/a2dp_tracker.hpp"
 #include "bt_service_rig.hpp"
 #include "bt_test_constants.hpp"
@@ -80,6 +81,16 @@ TEST(BtStreamTest, AnUnknownValueIsNeverGuessed)
     }
     EXPECT_FALSE(tracker.format().codec.has_value());
     EXPECT_FALSE(tracker.format().a2dp.has_value());
+    EXPECT_FALSE(tracker.format().i2s.has_value());
+}
+
+/// A rate that fits the parser but not the Rep of SampleRate is unknown.
+// uses-cert: stamp GOLD 6A76-7BB5-7630-CE31
+TEST(BtStreamTest, ARateAboveTheRepIsUnknown)
+{
+    bt1058::A2dpTracker tracker;
+    feed(tracker, "+I2SSR=48000");
+    feed(tracker, "+I2SSR=4294967295");
     EXPECT_FALSE(tracker.format().i2s.has_value());
 }
 
@@ -187,6 +198,28 @@ TEST_F(BtStreamServiceTest, AStoppedServicePublishesNothingKnown)
     static_cast<void>(writtenWhenTold(kToldFormat));
     service_.shutDown();
     EXPECT_FALSE(board_.cell.stream().format.i2s.has_value());
+}
+
+/// The number after the last known codec is unknown, in health too.
+// uses-cert: stamp GOLD BF84-94F6-77A1-A608
+TEST_F(BtStreamServiceTest, ACodecPastTheLastKnownOneIsNull)
+{
+    static_cast<void>(writtenWhenTold("+I2SSR=48000\r\n+A2DPENC=3\r\n"));
+    EXPECT_EQ(board_.cell.stream().format.i2s, SampleRate{kRate48k});
+    EXPECT_FALSE(board_.cell.stream().format.codec.has_value());
+    const auto value = boot::BtHealthSection{board_.cell}.renderValue();
+    ASSERT_TRUE(value.has_value());
+    EXPECT_NE(value->text().find(R"("codec":null)"), std::string_view::npos);
+}
+
+/// The clock the service sees reaches the stream before the lines do.
+// uses-cert: stamp GOLD E6B2-2376-E6DE-5EFE
+TEST_F(BtStreamServiceTest, AStreamWithTheDspRunningIsNotEarly)
+{
+    dsp_.clock = DspClock::Running;
+    static_cast<void>(writtenWhenTold("+A2DPSTAT=5\r\n+I2SSR=48000\r\n"));
+    EXPECT_EQ(board_.cell.stream().format.i2s, SampleRate{kRate48k});
+    EXPECT_EQ(board_.cell.stream().early, BtEarlyStream::Unseen);
 }
 
 }  // namespace

@@ -28,7 +28,7 @@
       "gold": 3643
     },
     "function": {
-      "gold": 13624
+      "gold": 13627
     }
   },
   "failures": {},
@@ -397046,12 +397046,12 @@
       "language": "cpp",
       "lines": [
         2,
-        192
+        225
       ],
-      "sha256": "530c148dbc03ab1d1098f8f826482e909526907a0283c7c03e6d6e91f129a438",
+      "sha256": "bbbf94be00b907eac8616b7a1a8bb46610a99d85796cbfa016a37c68fdcf2bdc",
       "metrics": {
-        "length_lines": 175,
-        "max_line_width": 76,
+        "length_lines": 205,
+        "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -397061,7 +397061,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "7E42-6E0E-8614-C57B",
+      "stamp": "AEED-34EF-A2D8-5016",
       "children": [
         {
           "kind": "function",
@@ -397069,8 +397069,8 @@
           "path": "host_tests/bt1058/bt_stream_tests.cpp",
           "language": "cpp",
           "lines": [
-            28,
-            31
+            29,
+            32
           ],
           "sha256": "b87cccd0b688b7397dec99e4b82bb7999e1a0e1a71e12fe67f5f6f8a91a25726",
           "metrics": {
@@ -397104,8 +397104,8 @@
           "path": "host_tests/bt1058/bt_stream_tests.cpp",
           "language": "cpp",
           "lines": [
-            34,
-            41
+            35,
+            42
           ],
           "sha256": "80dc141cf08ef00b2ebf6ca161dba75bf477c084092ca96b86d5590b3a6b72ae",
           "metrics": {
@@ -397139,8 +397139,8 @@
           "path": "host_tests/bt1058/bt_stream_tests.cpp",
           "language": "cpp",
           "lines": [
-            44,
-            50
+            45,
+            51
           ],
           "sha256": "244b0fae75799e6f388bdbb845248cf054ce143cba76b12ecd330c963c979f23",
           "metrics": {
@@ -397174,8 +397174,8 @@
           "path": "host_tests/bt1058/bt_stream_tests.cpp",
           "language": "cpp",
           "lines": [
-            53,
-            59
+            54,
+            60
           ],
           "sha256": "8829ec045093db186e1aa35d007cb191ade481250449f563f16533f6f55a5bad",
           "metrics": {
@@ -397209,8 +397209,8 @@
           "path": "host_tests/bt1058/bt_stream_tests.cpp",
           "language": "cpp",
           "lines": [
-            62,
-            69
+            63,
+            70
           ],
           "sha256": "e1546841d4160f4b658bd72e0ef8cc9a009dd9b998438b985b605fcef87ffd17",
           "metrics": {
@@ -397244,8 +397244,8 @@
           "path": "host_tests/bt1058/bt_stream_tests.cpp",
           "language": "cpp",
           "lines": [
-            72,
-            84
+            73,
+            85
           ],
           "sha256": "0e9fb99497fa23fe3dd3e385f13fb2a8cc0ee57fdb2e57911907d6f67057fb62",
           "metrics": {
@@ -397275,12 +397275,47 @@
         },
         {
           "kind": "function",
+          "name": "TEST(BtStreamTest,ARateAboveTheRepIsUnknown)",
+          "path": "host_tests/bt1058/bt_stream_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            89,
+            95
+          ],
+          "sha256": "cdf394dbb206d30f2dc40ae388757ccdc69d71e84fa1df8830857906ba25a07c",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 51,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6A76-7BB5-7630-CE31",
+          "children": []
+        },
+        {
+          "kind": "function",
           "name": "TEST(BtStreamTest,ForgetModuleForgetsTheStream)",
           "path": "host_tests/bt1058/bt_stream_tests.cpp",
           "language": "cpp",
           "lines": [
-            87,
-            99
+            98,
+            110
           ],
           "sha256": "bcaf80ef8d4839354c5384829d1a3e1c4250f415356bba249bb762e70b25d014",
           "metrics": {
@@ -397314,8 +397349,8 @@
           "path": "host_tests/bt1058/bt_stream_tests.cpp",
           "language": "cpp",
           "lines": [
-            102,
-            110
+            113,
+            121
           ],
           "sha256": "3eea5f93ebf1136ddef808f25504667a4398617a75377a3a2b7b2a4bd8e23cac",
           "metrics": {
@@ -397349,8 +397384,8 @@
           "path": "host_tests/bt1058/bt_stream_tests.cpp",
           "language": "cpp",
           "lines": [
-            113,
-            121
+            124,
+            132
           ],
           "sha256": "ef3270b450bf60b20d961baabad373cc91a84d4ffc4b006a22434bee83dada24",
           "metrics": {
@@ -397384,8 +397419,8 @@
           "path": "host_tests/bt1058/bt_stream_tests.cpp",
           "language": "cpp",
           "lines": [
-            129,
-            141
+            140,
+            152
           ],
           "sha256": "fb9df5700b199794809215669cf6d13293962e40d150eb60c8c55eccf3c5751f",
           "metrics": {
@@ -397409,8 +397444,8 @@
               "path": "host_tests/bt1058/bt_stream_tests.cpp",
               "language": "cpp",
               "lines": [
-                133,
-                140
+                144,
+                151
               ],
               "sha256": "2be8e7cf8e9a31619de15415ccda4f8c91fb320ae68fb77553ec4d1444cd2ffb",
               "metrics": {
@@ -397446,8 +397481,8 @@
           "path": "host_tests/bt1058/bt_stream_tests.cpp",
           "language": "cpp",
           "lines": [
-            144,
-            154
+            155,
+            165
           ],
           "sha256": "f642ad2fda3277d2ada430f5b274095ecf2d79d6f91fed7736bc9eac65159656",
           "metrics": {
@@ -397481,8 +397516,8 @@
           "path": "host_tests/bt1058/bt_stream_tests.cpp",
           "language": "cpp",
           "lines": [
-            157,
-            165
+            168,
+            176
           ],
           "sha256": "0d3ddad444b88a672e6002598122a7529f18df3e5f7955767a261c2adcd5bf55",
           "metrics": {
@@ -397516,8 +397551,8 @@
           "path": "host_tests/bt1058/bt_stream_tests.cpp",
           "language": "cpp",
           "lines": [
-            168,
-            173
+            179,
+            184
           ],
           "sha256": "1aa15cba9218e414597514ad74f95759a90c52f8108d95062845dfb965df617f",
           "metrics": {
@@ -397551,8 +397586,8 @@
           "path": "host_tests/bt1058/bt_stream_tests.cpp",
           "language": "cpp",
           "lines": [
-            176,
-            182
+            187,
+            193
           ],
           "sha256": "89206c7c12b259cbe5327092c855856db2549f8a09937809dfc5bf6a97cc0fe5",
           "metrics": {
@@ -397586,8 +397621,8 @@
           "path": "host_tests/bt1058/bt_stream_tests.cpp",
           "language": "cpp",
           "lines": [
-            185,
-            190
+            196,
+            201
           ],
           "sha256": "a7f6ff4df6d5252d9022de5b100751b6be1f50371edef49e8b9e5400c4022b67",
           "metrics": {
@@ -397613,6 +397648,76 @@
           "level": "gold",
           "certified": true,
           "stamp": "A8A0-D74E-5037-C638",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(BtStreamServiceTest,ACodecPastTheLastKnownOneIsNull)",
+          "path": "host_tests/bt1058/bt_stream_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            205,
+            213
+          ],
+          "sha256": "26a9d484001bad1b9742b356a6ea20343ad8d0c11dedd20a0c53287662ae5978",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 77,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BF84-94F6-77A1-A608",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(BtStreamServiceTest,AStreamWithTheDspRunningIsNotEarly)",
+          "path": "host_tests/bt1058/bt_stream_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            217,
+            223
+          ],
+          "sha256": "064bfb53a6e6ebd84385fbe30a7b1e8eccf207775c8079fdbe8b570d79f69bda",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E6B2-2376-E6DE-5EFE",
           "children": []
         }
       ]
@@ -654155,5 +654260,5 @@
       ]
     }
   ],
-  "certificate_id": "C48B-F6C3-860C-CA7F"
+  "certificate_id": "5BFF-A480-5263-AEBF"
 }
