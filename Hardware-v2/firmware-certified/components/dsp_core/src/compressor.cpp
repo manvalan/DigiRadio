@@ -69,7 +69,7 @@ std::expected<void, DspError> writeCurves(
     return done;
 }
 
-// uses-cert: stamp GOLD 2E87-2DF3-0523-0E50
+// uses-cert: stamp GOLD 80E6-B337-5D94-B57B
 std::expected<void, DspError> Compressor::load(CompressorProfile profile)
 {
     return silent_.run([this, profile] {

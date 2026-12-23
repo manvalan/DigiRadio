@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9AB6-D061-6145-5EA2
+// uses-cert: stamp-file GOLD 2319-F912-7895-F8E6
 /// @file
 /// Host tests of the bass enhancer, bass boost and spread commands.
 
@@ -96,9 +96,9 @@ TEST(EnhancementCommand, BassBoostKeepsTheUsersMute)
     EXPECT_EQ(held(bench, dsp::test::kSourceMuteLeftCell), 0);
 }
 
-/// A failed write leaves the source muted and reports the failure.
-// uses-cert: stamp GOLD C148-270A-AB23-70EB
-TEST(EnhancementCommand, BassBoostFailureLeavesTheSourceMuted)
+/// A failed write reports the failure and takes back the mute it put on.
+// uses-cert: stamp GOLD 3027-1248-6047-EB27
+TEST(EnhancementCommand, BassBoostFailureReopensTheSource)
 {
     TaskBench bench;
     bench.task.tick();
@@ -106,8 +106,40 @@ TEST(EnhancementCommand, BassBoostFailureLeavesTheSourceMuted)
         dsp::test::busCalls(bench) + dsp::test::kWritesBeforeTable);
     EXPECT_EQ(bench.served(dsp::SetBassBoost{level(0)}).error(),
               dsp::DspError::Spi);
+    EXPECT_EQ(held(bench, dsp::test::kSourceMuteLeftCell),
+              dsp::test::kUnityCell);
+    EXPECT_EQ(held(bench, dsp::test::kSourceMuteRightCell),
+              dsp::test::kUnityCell);
+    EXPECT_EQ(bench.controls.muteWish(), dsp::MuteState::Passing);
+}
+
+/// The mute of the user outlives a failed write too.
+// uses-cert: stamp GOLD A2AD-4990-1463-0723
+TEST(EnhancementCommand, BassBoostFailureKeepsTheUsersMute)
+{
+    TaskBench bench;
+    ASSERT_TRUE(bench.served(dsp::Mute{}));
+    bench.board.bus.failOnCall(
+        dsp::test::busCalls(bench) + dsp::test::kWritesBeforeTable);
+    ASSERT_FALSE(bench.served(dsp::SetBassBoost{level(0)}));
     EXPECT_EQ(held(bench, dsp::test::kSourceMuteLeftCell), 0);
     EXPECT_EQ(bench.controls.muteWish(), dsp::MuteState::Muted);
+}
+
+/// The status says why a level may not be on the chip, until it is.
+// uses-cert: stamp GOLD 9C1A-3BC6-4955-E8CA
+TEST(EnhancementCommand, SnapshotKeepsTheFailureUntilTheWriteIsDone)
+{
+    TaskBench bench;
+    bench.task.tick();
+    EXPECT_FALSE(bench.snapshot.latest().enhancements.value().staleCause);
+    bench.board.bus.failOnCall(
+        dsp::test::busCalls(bench) + dsp::test::kWritesBeforeTable);
+    ASSERT_FALSE(bench.served(dsp::SetBassBoost{level(0)}));
+    EXPECT_EQ(bench.snapshot.latest().enhancements.value().staleCause,
+              dsp::DspError::Spi);
+    bench.task.tick();
+    EXPECT_FALSE(bench.snapshot.latest().enhancements.value().staleCause);
 }
 
 /// The spread scales both of its cells.

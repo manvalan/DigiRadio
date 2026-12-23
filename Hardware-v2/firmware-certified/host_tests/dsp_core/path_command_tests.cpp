@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E13F-792A-A27D-DA2B
+// uses-cert: stamp-file GOLD 57B9-31D6-FEA1-8BC9
 /// @file
 /// Host tests of the matrix, trim, ducking, test signal and TOSLINK delay
 /// commands.
@@ -10,6 +10,7 @@
 #include <limits>
 #include <vector>
 
+#include "compressor_probe.hpp"
 #include "dsp/cell_read.hpp"
 #include "dsp/dsp_task_tick.hpp"
 #include "dsp_test_constants.hpp"
@@ -165,4 +166,37 @@ TEST(PathCommand, ToslinkDelayIsWrittenInSamplesUnderTheMute)
     EXPECT_EQ(dsp::test::wordsOf(
                   bench.board.bus, dsp::test::kSourceMuteLeftCell),
               closedOpen);
+}
+
+/// A delay that fails to be written leaves no mute behind.
+// uses-cert: stamp GOLD 8A15-EDA9-45C5-B76D
+TEST(PathCommand, ToslinkDelayFailureReopensTheSource)
+{
+    TaskBench bench;
+    bench.task.tick();
+    bench.board.bus.failOnCall(
+        dsp::test::busCalls(bench) + dsp::test::kCallsBeforeDelayWrite);
+    const auto delay =
+        dsp::ToslinkDelay::make(dsp::test::kDelayLongest).value();
+    EXPECT_EQ(bench.served(dsp::SetToslinkDelay{delay}).error(),
+              dsp::DspError::Spi);
+    EXPECT_EQ(held(bench, dsp::test::kSourceMuteLeftCell),
+              dsp::test::kUnityCell);
+    EXPECT_EQ(held(bench, dsp::test::kSourceMuteRightCell),
+              dsp::test::kUnityCell);
+    EXPECT_EQ(bench.controls.muteWish(), dsp::MuteState::Passing);
+}
+
+/// The mute of the user outlives it.
+// uses-cert: stamp GOLD 1049-44B8-EF8C-0545
+TEST(PathCommand, ToslinkDelayFailureKeepsTheUsersMute)
+{
+    TaskBench bench;
+    ASSERT_TRUE(bench.served(dsp::Mute{}));
+    bench.board.bus.failOnCall(
+        dsp::test::busCalls(bench) + dsp::test::kCallsBeforeDelayWrite);
+    const auto delay =
+        dsp::ToslinkDelay::make(dsp::test::kDelayLongest).value();
+    ASSERT_FALSE(bench.served(dsp::SetToslinkDelay{delay}));
+    EXPECT_EQ(held(bench, dsp::test::kSourceMuteLeftCell), 0);
 }

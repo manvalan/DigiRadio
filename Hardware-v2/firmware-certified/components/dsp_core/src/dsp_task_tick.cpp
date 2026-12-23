@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 497B-6833-E737-2537
+// uses-cert: stamp-file GOLD 890A-0E27-E940-0E16
 /// @file
 /// One period of the DSP task.
 
@@ -143,11 +143,15 @@ void DspTaskTick::serveOne()
     ports_.mailbox.complete(next->ticket, outcome);
 }
 
-// uses-cert: stamp GOLD BAFC-5585-41E1-5D6D
+// uses-cert: stamp GOLD E725-8FA5-8CD9-689D
 void DspTaskTick::readChip()
 {
     audio_ = ports_.controls.settings();
-    enhancements_ = ports_.sounds.sound.enhancements();
+    enhancements_ = ports_.sounds.sound.enhancements().transform(
+        [this](EnhancementLevels held) {
+            held.staleCause = ports_.sounds.enhancements.staleCause();
+            return held;
+        });
 }
 
 /// Writes again what is marked. A failure leaves it marked: the next tick

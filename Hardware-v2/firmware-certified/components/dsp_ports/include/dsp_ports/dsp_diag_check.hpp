@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7B22-5946-D775-5005
+// uses-cert: stamp-file GOLD B716-D1DF-231B-34C3
 /// @file
 /// The diag check of the DSP, answered from the published status.
 #pragma once
@@ -18,9 +18,11 @@ namespace dsp_ports {
 /// Failed, "bad_program". Once watching it is Passed only while the
 /// firmware's program runs on a core seen running, Failed with the reason
 /// otherwise, NotRun while the supply is off, the start has no verdict or
-/// the chip is lent. That reading carries the instant of the status, which
-/// the DSP task publishes at every period: the registry finds the pass of a
-/// stalled task stale. Any task may ask: the bus is never used.
+/// the chip is lent. A pass says "enhancement_stale" instead of "ok" while a
+/// chosen stereo or bass level could not be written. That reading carries
+/// the instant of the status, which the DSP task publishes at every period:
+/// the registry finds the pass of a stalled task stale. Any task may ask:
+/// the bus is never used.
 // uses-cert: stamp GOLD 455C-36FD-2A67-B961
 class DspDiagCheck final : public diag::IDiagCheck {
 public:

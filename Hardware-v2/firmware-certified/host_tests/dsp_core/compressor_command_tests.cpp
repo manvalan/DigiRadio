@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1417-FA58-B0DD-3B2D
+// uses-cert: stamp-file GOLD F621-1977-3FC4-FC03
 /// @file
 /// Host tests of the compressor curve command.
 
@@ -33,9 +33,9 @@ TEST(CompressorCommand, LoadsEveryBandOfBothChannels)
     expectTables(bench, dsp::test::kBypassProbe);
 }
 
-/// A failure halfway reports it and leaves the source muted.
-// uses-cert: stamp GOLD 9468-3DE7-FEF6-E2E8
-TEST(CompressorCommand, FailureHalfwayLeavesTheSourceMuted)
+/// A failure halfway reports it and takes back the mute it put on.
+// uses-cert: stamp GOLD 7661-FD6A-9A0D-6044
+TEST(CompressorCommand, FailureHalfwayReopensTheSource)
 {
     TaskBench bench;
     bench.task.tick();
@@ -44,12 +44,26 @@ TEST(CompressorCommand, FailureHalfwayLeavesTheSourceMuted)
     const auto outcome = bench.served(
         dsp::LoadCompressor{dsp::CompressorProfile::Factory});
     EXPECT_EQ(outcome.error(), dsp::DspError::Spi);
-    EXPECT_EQ(held(bench, dsp::test::kSourceMuteLeftCell, 0), 0);
-    EXPECT_EQ(bench.controls.muteWish(), dsp::MuteState::Muted);
+    EXPECT_EQ(held(bench, dsp::test::kSourceMuteLeftCell, 0),
+              dsp::test::kUnityCell);
+    EXPECT_EQ(bench.controls.muteWish(), dsp::MuteState::Passing);
 }
 
-/// A word that does not read back fails the load and keeps the mute.
-// uses-cert: stamp GOLD 8C30-2C87-7C51-5673
+/// The mute of the user outlives a failed load.
+// uses-cert: stamp GOLD 1C0D-7091-D2E7-1248
+TEST(CompressorCommand, FailureKeepsTheUsersMute)
+{
+    TaskBench bench;
+    ASSERT_TRUE(bench.served(dsp::Mute{}));
+    bench.board.bus.failOnCall(
+        dsp::test::busCalls(bench) + dsp::test::kCallsIntoTheCurves);
+    ASSERT_FALSE(bench.served(
+        dsp::LoadCompressor{dsp::CompressorProfile::Factory}));
+    EXPECT_EQ(held(bench, dsp::test::kSourceMuteLeftCell, 0), 0);
+}
+
+/// A word that does not read back fails the load; the source comes back.
+// uses-cert: stamp GOLD 0B12-4719-E9B1-6919
 TEST(CompressorCommand, WordThatDoesNotReadBackFails)
 {
     TaskBench bench;
@@ -58,5 +72,6 @@ TEST(CompressorCommand, WordThatDoesNotReadBackFails)
     const auto outcome = bench.served(
         dsp::LoadCompressor{dsp::CompressorProfile::Factory});
     EXPECT_EQ(outcome.error(), dsp::DspError::Unhealthy);
-    EXPECT_EQ(held(bench, dsp::test::kSourceMuteLeftCell, 0), 0);
+    EXPECT_EQ(held(bench, dsp::test::kSourceMuteLeftCell, 0),
+              dsp::test::kUnityCell);
 }

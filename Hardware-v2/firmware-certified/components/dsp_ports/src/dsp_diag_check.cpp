@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7414-606F-9A7A-0497
+// uses-cert: stamp-file GOLD 2211-0E8D-3E4D-E08D
 /// @file
 /// The diag check of the DSP, answered from the published status.
 
@@ -32,7 +32,7 @@ Verdict failed(dsp::DspError cause)
 }
 
 /// Running: the core must be seen running the firmware's program.
-// uses-cert: stamp GOLD 73BE-DCEB-6C30-B51C
+// uses-cert: stamp GOLD 5910-DF5B-AE9A-6781
 Verdict ofRunning(const dsp::DspSnapshot& status)
 {
     if (status.core.seen == dsp::CoreSeen::Unknown) {
@@ -44,6 +44,9 @@ Verdict ofRunning(const dsp::DspSnapshot& status)
     if (!status.audio
         && status.audio.error() == dsp::DspError::ForeignProgram) {
         return failed(dsp::DspError::ForeignProgram);
+    }
+    if (status.enhancements && status.enhancements->staleCause) {
+        return {diag::Outcome::Passed, kDspStaleEnhancementDetail};
     }
     return {diag::Outcome::Passed, diag::kOkDetail};
 }

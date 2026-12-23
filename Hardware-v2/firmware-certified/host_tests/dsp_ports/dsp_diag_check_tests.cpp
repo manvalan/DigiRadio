@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0CE3-0A1B-8C8F-ED6E
+// uses-cert: stamp-file GOLD 244A-BE00-5AE0-CEA5
 /// @file
 /// Host tests of the diag check of the DSP, over the real task tick and the
 /// real registry.
@@ -131,6 +131,22 @@ TEST(DspDiagCheck, PassesOnceTheProgramRuns)
     CheckBench bench;
     bench.period();
     expectReading(bench.reading(), Outcome::Passed, diag::kOkDetail);
+}
+
+/// A level that could not be written is named, on a DSP that still passes.
+// uses-cert: stamp GOLD F4B3-4C94-598E-0930
+TEST(DspDiagCheck, NamesAStaleEnhancementWhilePassing)
+{
+    CheckBench bench;
+    dsp::DspSnapshot status;
+    status.state = dsp::DspState::Running;
+    status.core.seen = dsp::CoreSeen::Running;
+    status.enhancements = dsp::EnhancementLevels{
+        dsp::EnhanceLevel::make(0).value(),
+        dsp::EnhanceLevel::make(0).value(), dsp::DspError::Spi};
+    bench.snapshot.publish(status);
+    expectReading(bench.reading(), Outcome::Passed,
+                  kDspStaleEnhancementDetail);
 }
 
 // uses-cert: stamp GOLD 83CC-CC54-C693-2C12

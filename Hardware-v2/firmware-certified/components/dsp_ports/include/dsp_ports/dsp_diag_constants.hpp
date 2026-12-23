@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3BD4-DF3B-FF41-1776
+// uses-cert: stamp-file GOLD F3DC-2E21-6FA0-ADEC
 /// @file
 /// Words of the diag check of the DSP. This file holds values only.
 #pragma once
@@ -18,6 +18,9 @@ inline constexpr char kDspStartingDetail[] = "starting";
 inline constexpr char kDspBadProgramDetail[] = "bad_program";
 /// The chip is lent to another program on purpose.
 inline constexpr char kDspMaintenanceDetail[] = "maintenance";
+
+/// The DSP runs, but a chosen stereo or bass level could not be written.
+inline constexpr char kDspStaleEnhancementDetail[] = "enhancement_stale";
 
 /// Reason of a failed DSP check, indexed by dsp::DspError.
 inline constexpr std::array kDspErrorDetails{

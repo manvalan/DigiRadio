@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 2B53-D3A9-EED6-970D
+// uses-cert: stamp-file GOLD 3921-661D-D88B-0228
 /// @file
 /// The enhancement levels the chip holds. It writes nothing.
 #pragma once
 
 #include <expected>
+#include <optional>
 
 #include "dsp/adau_bus.hpp"
 #include "dsp/dsp_error.hpp"
@@ -12,12 +13,15 @@
 namespace dsp {
 
 /// Depth of the stereo spread and of the bass boost.
-// uses-cert: stamp GOLD 8967-622D-EFE3-513D
+// uses-cert: stamp GOLD 0F8A-9607-CE4B-5633
 struct EnhancementLevels {
     /// Stereo spread.
     EnhanceLevel stereo;
     /// Bass boost.
     EnhanceLevel bass;
+    /// Why a chosen level may not be on the chip; nothing while the last
+    /// write of every effect was done. The reader leaves it empty.
+    std::optional<DspError> staleCause{};
 };
 
 /// Reads the spread level and the last point of the left bass curve. A bus

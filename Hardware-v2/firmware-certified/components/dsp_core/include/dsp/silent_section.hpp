@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2399-A773-F277-CB46
+// uses-cert: stamp-file GOLD 4CA4-94C8-4EDE-B711
 /// @file
 /// Writes that must not be heard, made under the source mute.
 #pragma once
@@ -13,10 +13,11 @@
 
 namespace dsp {
 
-/// Runs a write with the source muted. The mute the user asked is kept. When
-/// the write fails the source stays muted, as if the user had asked, until
-/// an unmute command: a half-written setting is never let through.
-// uses-cert: stamp GOLD 0C37-36D8-A902-0D5E
+/// Runs a write with the source muted. The mute it puts on is taken off on
+/// the way out, whether the write was done or not: a setting that could not
+/// be written must not leave the radio silent. A mute the user asked for is
+/// kept. The caller keeps the failure and may write again.
+// uses-cert: stamp GOLD CC56-A862-944A-D891
 class SilentSection {
 public:
     /// All three must outlive this object.
@@ -28,21 +29,18 @@ public:
     /// Mutes, waits for the slew, writes and lets the source through again.
     /// The first failure is returned.
     template <std::invocable Write>
-    // uses-cert: stamp GOLD 85CA-BF38-C62A-B262
+    // uses-cert: stamp GOLD 4A84-7FD1-7B55-BD9C
     [[nodiscard]] std::expected<void, DspError> run(Write write)
     {
         const auto done = close().and_then(write);
-        if (!done) {
-            keepMuted();
-            return done;
-        }
-        return reopen();
+        const auto opened = reopen();
+        // The failure of the write is the one to tell.
+        return done ? opened : done;
     }
 
 private:
     std::expected<void, DspError> close();
     std::expected<void, DspError> reopen();
-    void keepMuted();
 
     SafeloadWriter& writer_;
     IDspDelay& delay_;

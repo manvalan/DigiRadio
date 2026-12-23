@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6262-BD74-EA1E-2681
+// uses-cert: stamp-file GOLD B7F9-7B60-E033-03A9
 /// @file
 /// Keeps the wanted level of the stereo and bass effects and writes it on
 /// the running program.
@@ -28,18 +28,20 @@ inline constexpr std::array kEnhanceTargets{
     EnhanceTarget::Spread, EnhanceTarget::BassBoost};
 
 /// What is wanted of one effect.
-// uses-cert: stamp GOLD ADE7-9B74-9E19-75C2
+// uses-cert: stamp GOLD 8047-159E-D11D-91C2
 struct EnhancementWish {
     /// Nothing while no level was ever chosen.
     std::optional<EnhanceLevel> wanted;
     /// Whether the chip surely holds the wanted level.
     bool written = false;
+    /// Why the last write of it was not done; nothing otherwise.
+    std::optional<DspError> failure{};
 };
 
 /// Owner of the wanted levels. It belongs to the task that owns the bus. An
 /// effect whose cells may not hold the wanted level is stale, and written
 /// again by reapply(). An effect never chosen is never written.
-// uses-cert: stamp GOLD DFE5-CA42-058F-5A5E
+// uses-cert: stamp GOLD C327-F104-B767-AC40
 class EnhancementApplier {
 public:
     /// All three must outlive this object.
@@ -69,6 +71,10 @@ public:
     /// Whether reapply() has something to write.
     [[nodiscard]] bool pending() const noexcept;
 
+    /// Why an effect may not be on the chip: the failure of the last write
+    /// of the first effect that has one; nothing otherwise.
+    [[nodiscard]] std::optional<DspError> staleCause() const noexcept;
+
     /// The level wanted of an effect, if one was ever chosen.
     // uses-cert: stamp GOLD 760D-73BB-8378-4DB1
     [[nodiscard]] std::optional<EnhanceLevel> wanted(
@@ -78,6 +84,7 @@ public:
     }
 
 private:
+    std::expected<void, DspError> attempt(EnhanceTarget target);
     std::expected<void, DspError> write(
         EnhanceTarget target, EnhanceLevel level);
     EnhancementWish& wishFor(EnhanceTarget target) noexcept;
