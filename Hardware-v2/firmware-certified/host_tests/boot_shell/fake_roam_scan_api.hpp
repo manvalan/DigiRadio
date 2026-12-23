@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 87F8-516F-3966-E9EB
+// uses-cert: stamp-file GOLD 7588-C3F1-19C1-D408
 /// @file
 /// A radio for the scan of the roaming, as the test decides.
 #pragma once
@@ -14,7 +14,7 @@
 namespace boot_shell_test {
 
 /// Everything the tests set and read on the fake radio.
-// uses-cert: stamp GOLD 4744-7D0B-60CC-4C34
+// uses-cert: stamp GOLD A425-6CBC-26D0-5553
 struct RoamRadioState {
     /// How the scan ends after kRoamScanPauses waits.
     boot_shell::ScanProgress end = boot_shell::ScanProgress::Done;
@@ -28,12 +28,21 @@ struct RoamRadioState {
     int stops = 0;
     /// Waits of the last scan.
     int pauses = 0;
+    /// Waits after the stop before its end is announced; 0 is never.
+    int closesAfter = 0;
 };
 
 /// Radio seam backed by a RoamRadioState.
-// uses-cert: stamp GOLD AD6A-D99A-4098-A4BE
+// uses-cert: stamp GOLD E479-53AA-6544-EB93
 class FakeRoamScanApi final : public boot_shell::IEspRoamScanApi {
 public:
+    /// Announces its ends to the turn, as the driver's event would.
+    // uses-cert: stamp GOLD C0DD-0BFB-A2A7-8FD1
+    explicit FakeRoamScanApi(boot_shell::ScanTurn& turn) noexcept
+        : turn_(turn)
+    {
+    }
+
     /// The state the test sets and reads.
     RoamRadioState state;
 
@@ -46,26 +55,30 @@ public:
         return boot_shell::statusOf(state.startCode);
     }
 
-    /// Running until enough waits have passed.
-    // uses-cert: stamp GOLD 1CA9-260E-3E65-3E54
-    boot_shell::ScanProgress progress() const override
-    {
-        return state.pauses < roam_test::kScanPauses
-                   ? boot_shell::ScanProgress::Running
-                   : state.end;
-    }
-
-    /// Counts one wait and runs what happens meanwhile.
-    // uses-cert: stamp GOLD CACD-BC41-646D-FAB1
+    /// Counts one wait, announces the ends that are due and runs what
+    /// happens meanwhile.
+    // uses-cert: stamp GOLD BA5F-BB28-9CC0-2820
     void pause(core::Delay<core::ms> /*step*/) override
     {
-        ++state.pauses;
+        announceDue(++state.pauses);
         state.meanwhile();
     }
 
-    /// Counts one give-up.
-    // uses-cert: stamp GOLD 44A9-1C9A-CAB1-E686
-    void stop() override { ++state.stops; }
+    /// Counts one give-up and starts the wait for its end.
+    // uses-cert: stamp GOLD 6785-D6F0-8EF7-3271
+    void stop() override
+    {
+        ++state.stops;
+        closing_ = state.closesAfter;
+    }
+
+    /// Counts one list freed.
+    // uses-cert: stamp GOLD F447-7CAE-3947-BC13
+    void forget() override { ++forgets_; }
+
+    /// Lists freed without being read.
+    // uses-cert: stamp GOLD 8E44-C713-D933-01C1
+    [[nodiscard]] int forgets() const { return forgets_; }
 
     /// One node.
     // uses-cert: stamp GOLD D578-3D76-C956-1A67
@@ -74,6 +87,24 @@ public:
         return std::vector<boot::ApCandidate>{boot::ApCandidate{
             roam_test::kFirst, roam_test::kBest, roam_test::kChannel}};
     }
+
+private:
+    // uses-cert: stamp GOLD 7AB2-15B2-22DB-BACB
+    void announceDue(int waits)
+    {
+        if (waits == roam_test::kScanPauses &&
+            state.end != boot_shell::ScanProgress::Running) {
+            turn_.announceEnd(state.end);
+        }
+        if (closing_ > 0 && --closing_ == 0) {
+            turn_.announceEnd(boot_shell::ScanProgress::Failed);
+        }
+    }
+
+    boot_shell::ScanTurn& turn_;
+    /// Waits left before the end of the stopped scan.
+    int closing_{0};
+    int forgets_{0};
 };
 
 }  // namespace boot_shell_test

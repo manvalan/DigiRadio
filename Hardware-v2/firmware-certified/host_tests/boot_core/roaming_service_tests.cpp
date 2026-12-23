@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6728-96BA-E27B-2641
+// uses-cert: stamp-file GOLD E078-C251-1065-5770
 /// @file
 /// Host tests of the service that reads the signal and moves the station.
 
@@ -139,6 +139,27 @@ TEST(RoamingService, ABusyRadioSkipsTheRound)
     service.tick(at(roam_test::kStart + roam_test::kStep));
     EXPECT_TRUE(log.moves.empty());
     service.tick(at(roam_test::kStart + roam_test::kStep * 2));
+    EXPECT_EQ(log.moves.size(), 1U);
+}
+
+/// A move asked while another holds the radio is skipped: no failure, no
+/// release, and neither the reading nor a pause is counted.
+// uses-cert: stamp GOLD F8E6-92B7-A71E-4EEF
+TEST(RoamingService, AMoveOnABusyRadioSkipsTheRound)
+{
+    roam_test::StationLog log;
+    roam_test::FakeStation station(log, linkAt(roam_test::kWeak));
+    station.seeNodes({bestNode()});
+    station.failMoves(boot::BootError::ScanBusy);
+    const roam_test::FakeOta ota;
+    boot::WifiStatusCell status;
+    boot::RoamingService service(station, ota, status);
+    tickEnough(service);
+    EXPECT_FALSE(status.read().roaming.lastError.has_value());
+    EXPECT_EQ(log.releases, 0);
+    station.freeMoves();
+    service.tick(at(roam_test::kStart + roam_test::kStep
+                        * boot::kRoamWeakReadingsRequired));
     EXPECT_EQ(log.moves.size(), 1U);
 }
 

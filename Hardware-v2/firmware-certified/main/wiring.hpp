@@ -1,11 +1,9 @@
-// uses-cert: stamp-file GOLD 7D4A-9838-98B1-DDB9
+// uses-cert: stamp-file GOLD 0007-EA84-4088-D32D
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
 /// before it, so every reference outlives the object that holds it.
 #pragma once
-
-#include <semaphore>
 
 #include "analog_views/analog_gate_view.hpp"
 #include "ble_maint/ble_command_router.hpp"
@@ -112,7 +110,7 @@ struct StorageSeams {
 };
 
 /// ESP-IDF seams of the radio and of the pins: GPIO, Wi-Fi, HTTP server.
-// uses-cert: stamp GOLD BCE6-CC6B-F1A0-F170
+// uses-cert: stamp GOLD 3316-1D9D-28E6-AD7C
 struct RadioSeams {
     /// BOOT pin.
     boot_shell::IdfGpioApi gpio;
@@ -120,10 +118,10 @@ struct RadioSeams {
     boot_shell::IdfWifiApi wifi;
     /// HTTP server.
     boot_shell::IdfHttpApi http;
-    /// Turn of the radio scan: held by the roaming or by the page.
-    std::binary_semaphore scanTurn{1};
+    /// The radio scan, taken in turn by the roaming and by the page.
+    boot_shell::SharedScan scan;
     /// Link, scan and move of the station.
-    boot_shell::IdfRoamingApi roaming{scanTurn};
+    boot_shell::IdfRoamingApi roaming{scan};
     /// TCP/IP stack and event loop.
     boot_shell::IdfNetifApi netif;
 };
@@ -187,7 +185,7 @@ struct Link {
 
 /// Roaming between the nodes of the network: the update state that it reads,
 /// the service and what the Wi-Fi task runs.
-// uses-cert: stamp GOLD A83D-1597-1301-DB8E
+// uses-cert: stamp GOLD CF57-7BD1-DCEF-C08F
 struct Roaming {
     /// Builds the roaming over the radio seams, the station and the sink of
     /// the firmware image.
@@ -457,7 +455,7 @@ struct BleSide {
 
 /// The whole board, built in dependency order. It lives in the frame of the
 /// entry point, which parks instead of returning.
-// uses-cert: stamp GOLD E379-C46E-ED36-902E
+// uses-cert: stamp GOLD 83DE-1B7E-C97E-8ABF
 struct Board {
     /// Builds every group over the seams it holds.
     Board();

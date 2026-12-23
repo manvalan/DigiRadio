@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 324F-1391-020C-5CE7
+// uses-cert: stamp-file GOLD 6C3B-90A4-73C0-4B1C
 /// @file
 /// Start, bounded wait and give-up of a scan.
 
@@ -10,35 +10,38 @@
 
 namespace setup_ap_shell {
 
-// uses-cert: stamp GOLD 7209-425C-FB14-71CB
+// uses-cert: stamp GOLD 47BC-33E8-CF14-2A1C
 RadioScanner::RadioScanner(IEspScanApi& api,
-                           std::binary_semaphore& turn) noexcept
+                           boot_shell::ScanTurn& turn) noexcept
     : api_(api), turn_(turn)
 {
 }
 
-// uses-cert: stamp GOLD 15D2-AA1F-5E7F-ACF5
+// uses-cert: stamp GOLD D7B2-6DBD-45D3-65B7
 setup_ap::ScanRecords RadioScanner::scanAll(core::Delay<core::ms> limit)
 {
-    if (!turn_.try_acquire()) {
+    const auto number = turn_.tryTake();
+    if (!number) {
         return std::unexpected(setup_ap::ScanError::Busy);
     }
-    auto records = scanInTurn(limit);
+    auto records = scanInTurn(*number, limit);
     turn_.release();
     return records;
 }
 
-// uses-cert: stamp GOLD A268-E3C2-F59F-3969
-setup_ap::ScanRecords RadioScanner::scanInTurn(core::Delay<core::ms> limit)
+// uses-cert: stamp GOLD 8D8D-3649-410D-CAA3
+setup_ap::ScanRecords RadioScanner::scanInTurn(
+    boot_shell::TurnNumber number, core::Delay<core::ms> limit)
 {
     if (const auto started = api_.start(); !started) {
         return std::unexpected(started.error());
     }
-    const ScanProgress end = boot_shell::awaitScan(api_, limit);
-    if (end == ScanProgress::Done) {
+    const boot_shell::ScanProgress end =
+        boot_shell::awaitScan(api_, turn_, number, limit);
+    if (end == boot_shell::ScanProgress::Done) {
         return api_.records();
     }
-    return std::unexpected(end == ScanProgress::Running
+    return std::unexpected(end == boot_shell::ScanProgress::Running
                                ? setup_ap::ScanError::Timeout
                                : setup_ap::ScanError::Radio);
 }

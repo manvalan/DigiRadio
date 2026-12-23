@@ -320,6 +320,7 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/esp_wifi_roaming.cpp
   ../components/boot_shell/src/roam_scanner.cpp
   ../components/boot_shell/src/scan_watch.cpp
+  ../components/boot_shell/src/scan_turn.cpp
   ../components/boot_shell/src/endpoint_route.cpp
   ../components/boot_shell/src/upload_route.cpp
   ../components/boot_shell/src/exchange_body_reader.cpp
@@ -3887,3 +3888,8 @@ target_include_directories(roam_scanner_tests PRIVATE boot_core
 target_link_libraries(roam_scanner_tests PRIVATE setup_ap_shell_logic
   setup_ap_web GTest::gtest_main)
 add_test(NAME roam_scanner_tests COMMAND roam_scanner_tests)
+
+add_executable(scan_turn_tests boot_shell/scan_turn_tests.cpp)
+target_link_libraries(scan_turn_tests PRIVATE boot_shell_logic
+  GTest::gtest_main)
+add_test(NAME scan_turn_tests COMMAND scan_turn_tests)

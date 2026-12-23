@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F15E-03C2-05C4-28DD
+// uses-cert: stamp-file GOLD 269E-DCDF-5544-D0C1
 /// @file
 /// Fakes of the station and of the update state for the roaming tests.
 #pragma once
@@ -24,7 +24,7 @@ struct StationLog {
 };
 
 /// A station with a fixed link and a fixed scan result.
-// uses-cert: stamp GOLD E2E8-D3F6-1B49-0734
+// uses-cert: stamp GOLD 78F2-7D3C-C26D-C2B3
 class FakeStation final : public boot::IWifiRoaming {
 public:
     /// Records its calls in the log.
@@ -56,6 +56,10 @@ public:
     /// Makes moves fail with the given error.
     // uses-cert: stamp GOLD DA85-C442-3B7E-DA56
     void failMoves(boot::BootError error) { moveError_ = error; }
+
+    /// Lets the next moves succeed again.
+    // uses-cert: stamp GOLD 9735-8838-41C0-4F8F
+    void freeMoves() { moveError_.reset(); }
 
     /// The fixed link.
     // uses-cert: stamp GOLD 44C4-1BEC-EF65-5455

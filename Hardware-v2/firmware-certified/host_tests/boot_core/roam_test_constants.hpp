@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B816-8B1B-64FD-105F
+// uses-cert: stamp-file GOLD A9A0-1F2B-AA0F-4E6A
 /// @file
 /// Constants used only by the host tests of the roaming policy.
 #pragma once
@@ -77,5 +77,11 @@ constexpr int kScanPauses = 3;
 
 /// Waits that fill the time given to a scan.
 constexpr int kPausesOfTheLimit = 4;
+
+/// Waits that fill the time given to the end of a stopped scan.
+constexpr int kPausesOfTheDrain = 20;
+
+/// Waits after the stop before the fake announces the end.
+constexpr int kClosingPauses = 2;
 
 }  // namespace roam_test

@@ -1,46 +1,38 @@
-// uses-cert: stamp-file GOLD F8C0-D6E0-B433-D1CD
+// uses-cert: stamp-file GOLD 9512-5EC7-180C-DE6F
 /// @file
-/// A scan that was started and runs on its own: where it stands and how to
-/// give it up. Shared by every user of the radio scan.
+/// The bounded wait for a scan that was started and runs on its own. Shared
+/// by every user of the radio scan.
 #pragma once
 
-#include <cstdint>
-
+#include "boot_shell/scan_turn.hpp"
 #include "core/quantity.hpp"
 
 namespace boot_shell {
 
-/// Where the last scan started stands.
-enum class ScanProgress : std::uint8_t {
-    /// The radio is still listening.
-    Running,
-    /// The records are ready.
-    Done,
-    /// The radio gave the scan up.
-    Failed
-};
-
 /// What a waiting caller needs of a running scan.
-// uses-cert: stamp GOLD 6EAB-C93E-E3B6-FA4E
+// uses-cert: stamp GOLD 520E-333F-6385-3250
 class IScanWatch {
 public:
     /// Lets the concrete seam release its resources.
     virtual ~IScanWatch() = default;
 
-    /// Where the scan stands.
-    [[nodiscard]] virtual ScanProgress progress() const = 0;
-
     /// Lets the radio listen for one step.
     virtual void pause(core::Delay<core::ms> step) = 0;
 
-    /// Gives the scan up and frees what it has found.
+    /// Asks the radio to give the scan up; its end is still announced.
     virtual void stop() = 0;
+
+    /// Frees what a scan that was not read has found.
+    virtual void forget() = 0;
 };
 
-/// Waits in short steps for the end of the scan, never past the limit, and
-/// gives up one that is not done. The answer is where it stood: Running
-/// means that the limit passed.
-[[nodiscard]] ScanProgress awaitScan(IScanWatch& scan,
+/// Waits in short steps for the end of the scan of the turn, never past the
+/// limit. A scan that is not done by then is stopped and its end is waited
+/// for kScanDrainLimit at most, so that the turn is given back with no end
+/// on the way. The answer is where it stood at the limit: Running means that
+/// the limit passed.
+[[nodiscard]] ScanProgress awaitScan(IScanWatch& scan, ScanTurn& turn,
+                                     TurnNumber number,
                                      core::Delay<core::ms> limit);
 
 }  // namespace boot_shell

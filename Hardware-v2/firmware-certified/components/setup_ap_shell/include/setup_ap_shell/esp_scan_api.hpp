@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0944-A4CE-47FB-B59B
+// uses-cert: stamp-file GOLD 235C-546C-6A7A-626A
 /// @file
 /// Seam over the ESP-IDF calls of the non-blocking scan.
 #pragma once
@@ -9,8 +9,6 @@
 #include "setup_ap/scan_driver.hpp"
 
 namespace setup_ap_shell {
-
-using boot_shell::ScanProgress;
 
 /// The scan side of the Wi-Fi driver; the decisions live in the class that
 /// uses it.

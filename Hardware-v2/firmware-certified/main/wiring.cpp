@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4170-19A0-0A60-67E1
+// uses-cert: stamp-file GOLD E7F5-1FA5-7EA0-629A
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -167,11 +167,11 @@ Link::Link(RadioSeams& radio, TimeSeams& time)
 
 /// The roaming reads the station through the seam; it never moves while an
 /// update is being received.
-// uses-cert: stamp GOLD 316E-1DC1-04C2-BEC3
+// uses-cert: stamp GOLD 710B-D253-3F57-2334
 Roaming::Roaming(RadioSeams& radio, boot_shell::WifiStation& station,
                  boot::IOtaSink& sink)
     : update(sink),
-      radio(radio.roaming),
+      radio(radio.roaming, radio.scan.turn),
       service(this->radio, update, status),
       poll(service, boot::kRoamPoll),
       loop(station, poll)
@@ -337,7 +337,7 @@ BleSide::BleSide(const BleSideParts& parts)
 }
 
 /// Builds the groups in the order they depend on each other.
-// uses-cert: stamp GOLD B634-AB97-7C51-BCA1
+// uses-cert: stamp GOLD 3303-62C5-8C5D-77EE
 Board::Board()
     : base(seams),
       web(base, seams.radio),
@@ -356,7 +356,7 @@ Board::Board()
                                            base.roaming.update,
                                            web.recoveryEndpoint,
                                            base.maintenance.start.apState,
-                                           seams.radio.scanTurn}}),
+                                           seams.radio.scan}}),
       ble(BleSideParts{base.maintenance, base.bluetooth, web, base.link,
                      supervision})
 {

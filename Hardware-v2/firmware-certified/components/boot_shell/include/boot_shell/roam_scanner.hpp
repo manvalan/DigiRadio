@@ -1,13 +1,13 @@
-// uses-cert: stamp-file GOLD 1AE9-A86D-2738-E67E
+// uses-cert: stamp-file GOLD AA10-E03B-8875-203D
 /// @file
 /// The scan of the roaming, bounded in time, never beside another one.
 #pragma once
 
-#include <semaphore>
 #include <vector>
 
 #include "boot/roam_types.hpp"
 #include "boot_shell/esp_values.hpp"
+#include "boot_shell/scan_turn.hpp"
 #include "boot_shell/scan_watch.hpp"
 
 namespace boot_shell {
@@ -25,11 +25,11 @@ public:
 };
 
 /// Takes the turn of the radio, scans and gives the scan up at the limit.
-// uses-cert: stamp GOLD 4451-A538-12A8-32BC
+// uses-cert: stamp GOLD 538D-F998-8377-8653
 class RoamScanner {
 public:
     /// The seam and the turn, shared with every other scan, must outlive it.
-    RoamScanner(IEspRoamScanApi& api, std::binary_semaphore& turn) noexcept;
+    RoamScanner(IEspRoamScanApi& api, ScanTurn& turn) noexcept;
 
     /// The nodes heard; kEspErrWifiState while the turn is taken,
     /// kEspErrTimeout past limit.
@@ -38,10 +38,10 @@ public:
 
 private:
     [[nodiscard]] EspResult<std::vector<boot::ApCandidate>> scanInTurn(
-        core::Delay<core::ms> limit);
+        TurnNumber number, core::Delay<core::ms> limit);
 
     IEspRoamScanApi& api_;
-    std::binary_semaphore& turn_;
+    ScanTurn& turn_;
 };
 
 }  // namespace boot_shell

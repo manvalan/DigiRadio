@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8577-A79F-A34A-281C
+// uses-cert: stamp-file GOLD 9F6F-8A2E-2BDD-BD21
 /// @file
 /// A radio that finishes, fails or never ends, as the test decides.
 #pragma once
@@ -12,12 +12,18 @@
 namespace setup_ap_shell_test {
 
 /// Plays the radio and counts what it is asked.
-// uses-cert: stamp GOLD E74E-A442-6E78-F927
+// uses-cert: stamp GOLD D7DB-537F-E638-CC84
 class FakeScanApi final : public setup_ap_shell::IEspScanApi {
 public:
+    /// Announces its ends to the turn, as the driver's event would.
+    // uses-cert: stamp GOLD A68B-D9B1-788C-A090
+    explicit FakeScanApi(boot_shell::ScanTurn& turn) noexcept : turn_(turn)
+    {
+    }
+
     /// The scan ends this way after kPausesOfAScan waits.
-    // uses-cert: stamp GOLD E577-3C36-8C13-C40D
-    void endsAs(setup_ap_shell::ScanProgress end) { end_ = end; }
+    // uses-cert: stamp GOLD 2C23-C7A7-A4C9-66F4
+    void endsAs(boot_shell::ScanProgress end) { end_ = end; }
 
     /// The driver refuses to start.
     // uses-cert: stamp GOLD 6BC3-66C9-7D38-8E9B
@@ -46,22 +52,33 @@ public:
         return refusal_;
     }
 
-    /// Running until enough waits have passed.
-    // uses-cert: stamp GOLD 5B42-FD90-5D74-C73F
-    setup_ap_shell::ScanProgress progress() const override
+    /// Counts one wait; the end arrives after kPausesOfAScan of them, and
+    /// the end of a stopped scan at the first wait after the stop.
+    // uses-cert: stamp GOLD 1F50-AFB7-826A-725B
+    void pause(core::Delay<core::ms> /*step*/) override
     {
-        return pauses_ < kPausesOfAScan
-                   ? setup_ap_shell::ScanProgress::Running
-                   : end_;
+        ++pauses_;
+        if (stopping_) {
+            stopping_ = false;
+            turn_.announceEnd(boot_shell::ScanProgress::Failed);
+        }
+        if (pauses_ == kPausesOfAScan &&
+            end_ != boot_shell::ScanProgress::Running) {
+            turn_.announceEnd(end_);
+        }
     }
 
-    /// Counts one wait.
-    // uses-cert: stamp GOLD A721-3B51-C078-3B63
-    void pause(core::Delay<core::ms> /*step*/) override { ++pauses_; }
-
     /// Counts one give-up.
-    // uses-cert: stamp GOLD 71BF-8690-C9E3-73F1
-    void stop() override { ++stops_; }
+    // uses-cert: stamp GOLD F851-7CF1-8D32-1CD2
+    void stop() override
+    {
+        ++stops_;
+        stopping_ = true;
+    }
+
+    /// Nothing to free.
+    // uses-cert: stamp GOLD CA69-D95B-3DC9-84B7
+    void forget() override {}
 
     /// No node: only the flow is tested.
     // uses-cert: stamp GOLD BAC6-8327-1BCD-C77D
@@ -78,11 +95,13 @@ private:
         pauses_ = 0;
     }
 
-    setup_ap_shell::ScanProgress end_{setup_ap_shell::ScanProgress::Done};
+    boot_shell::ScanTurn& turn_;
+    boot_shell::ScanProgress end_{boot_shell::ScanProgress::Done};
     std::expected<void, setup_ap::ScanError> refusal_{};
     std::size_t starts_{0};
     std::size_t stops_{0};
     std::size_t pauses_{0};
+    bool stopping_{false};
 };
 
 }  // namespace setup_ap_shell_test

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 13BD-E619-85BE-4577
+// uses-cert: stamp-file GOLD 458F-4CD5-2F07-E1AC
 /// @file
 /// Periodic look at the Wi-Fi signal that moves the station to a better node.
 #pragma once
@@ -18,7 +18,7 @@ namespace boot {
 /// Reads the link, scans only when the signal is weak, and reconnects to the
 /// node the policy chooses. Reconnection after a lost link stays with the
 /// reconnection policy: this service does nothing while not connected.
-// uses-cert: stamp GOLD BB8F-3641-8FAC-9BAA
+// uses-cert: stamp GOLD 492F-80C2-DBA2-C3A1
 class RoamingService final : public core::IPeriodic {
 public:
     /// Uses the station, the update state and the status cell, all kept by
@@ -51,9 +51,15 @@ private:
     /// Drops the nodes, so that the next weak reading scans at once.
     void forgetNodes() noexcept;
 
+    /// Shows the reading to the policy and moves when it says so. A move
+    /// skipped because the radio is busy leaves the policy as it was: the
+    /// reading does not count and no pause starts.
+    void decide(const LinkInfo& link, core::Instant<core::ms> now);
+
     /// Asks the station to move and counts the move or its failure; a failed
-    /// move gives the pinned node back.
-    void moveTo(const Bssid& bssid);
+    /// move gives the pinned node back. False when the radio was busy and
+    /// nothing was done.
+    [[nodiscard]] bool moveTo(const Bssid& bssid);
 
     IWifiRoaming& wifi_;
     const IOtaState& ota_;

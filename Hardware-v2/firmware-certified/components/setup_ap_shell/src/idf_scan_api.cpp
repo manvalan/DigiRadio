@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BEB1-9D6E-13F1-B566
+// uses-cert: stamp-file GOLD C0B9-E853-5ADD-7C1F
 /// @file
 /// ESP-IDF calls of the scan.
 
@@ -97,10 +97,16 @@ setup_ap::ScanRecords collectScan()
 
 }  // namespace
 
-// uses-cert: stamp GOLD 9841-829E-D416-78C5
+// uses-cert: stamp GOLD 89A1-1396-E3A5-8B15
+IdfScanApi::IdfScanApi(boot_shell::ScanDoneListener& listener) noexcept
+    : listener_(listener)
+{
+}
+
+// uses-cert: stamp GOLD 19E4-77A1-1634-5334
 std::expected<void, setup_ap::ScanError> IdfScanApi::start()
 {
-    if (const esp_err_t code = listener_.arm(); code != ESP_OK) {
+    if (const esp_err_t code = listener_.listen(); code != ESP_OK) {
         return std::unexpected(errorOf(code));
     }
     const wifi_scan_config_t everything{};
@@ -111,26 +117,25 @@ std::expected<void, setup_ap::ScanError> IdfScanApi::start()
     return {};
 }
 
-// uses-cert: stamp GOLD 65B0-FF5F-83F7-6231
-ScanProgress IdfScanApi::progress() const
-{
-    return listener_.progress();
-}
-
-// uses-cert: stamp GOLD D1B5-88AE-62AA-8F56
+// uses-cert: stamp GOLD 0029-C837-DF80-D6AE
 void IdfScanApi::pause(core::Delay<core::ms> step)
 {
     vTaskDelay(pdMS_TO_TICKS(step.value()));
 }
 
-// uses-cert: stamp GOLD D13A-0C13-81F9-43D0
+// uses-cert: stamp GOLD E933-7F12-7E77-EDC8
 void IdfScanApi::stop()
 {
     static_cast<void>(esp_wifi_scan_stop());
+}
+
+// uses-cert: stamp GOLD 430C-1156-AC79-10F6
+void IdfScanApi::forget()
+{
     static_cast<void>(esp_wifi_clear_ap_list());
 }
 
-// uses-cert: stamp GOLD 80CE-9903-7580-A22A
+// uses-cert: stamp GOLD B1F3-F6BD-7661-68EB
 setup_ap::ScanRecords IdfScanApi::records() { return collectScan(); }
 
 }  // namespace setup_ap_shell

@@ -1,34 +1,44 @@
-// uses-cert: stamp-file GOLD C261-A3DD-79DD-00D4
+// uses-cert: stamp-file GOLD A592-837F-9907-E0DA
 /// @file
-/// The end of a non-blocking scan, as ESP-IDF announces it. Target only.
+/// The end of a non-blocking scan, as ESP-IDF announces it, and the turn of
+/// the radio that it feeds. Target only.
 #pragma once
 
-#include <atomic>
 #include <cstdint>
 
-#include "boot_shell/scan_watch.hpp"
+#include "boot_shell/scan_turn.hpp"
 #include "esp_event.h"
 
 namespace boot_shell {
 
-/// Follows WIFI_EVENT_SCAN_DONE. It must outlive the event loop, since the
-/// handler stays.
-// uses-cert: stamp GOLD 8F7F-A344-E763-A190
+/// Tells the turn of each WIFI_EVENT_SCAN_DONE. One listener serves every
+/// scan, so that each end is counted once. It must outlive the event loop,
+/// since the handler stays.
+// uses-cert: stamp GOLD 942C-EA28-A057-3B6D
 class ScanDoneListener {
 public:
-    /// Listens, the first time, and expects the end of the next scan.
-    [[nodiscard]] esp_err_t arm();
+    /// Feeds the turn, which must outlive the listener.
+    explicit ScanDoneListener(ScanTurn& turn) noexcept;
 
-    /// What the last event said.
-    [[nodiscard]] ScanProgress progress() const;
+    /// Registers the handler, the first time. Called in a turn only.
+    [[nodiscard]] esp_err_t listen();
 
 private:
     static void onScanDone(void* self, esp_event_base_t base,
                            std::int32_t event, void* data);
-    [[nodiscard]] esp_err_t listenOnce();
 
-    std::atomic<ScanProgress> progress_{ScanProgress::Running};
+    ScanTurn& turn_;
     esp_event_handler_instance_t listener_{nullptr};
+};
+
+/// The turn of the radio together with the listener that feeds it: what
+/// every user of the radio scan shares.
+// uses-cert: stamp GOLD E319-E2EB-5955-CF55
+struct SharedScan {
+    /// Whose turn it is.
+    ScanTurn turn;
+    /// Announces the ends to the turn.
+    ScanDoneListener done{turn};
 };
 
 }  // namespace boot_shell

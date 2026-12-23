@@ -1,14 +1,13 @@
-// uses-cert: stamp-file GOLD 9A4F-9C39-4C88-5894
+// uses-cert: stamp-file GOLD 5D70-5F99-F59F-A46E
 /// @file
 /// Composition of the system routes of the API: the version, the Wi-Fi
 /// provisioning and scan, the legacy path of the safe image and the pages.
 #pragma once
 
-#include <semaphore>
-
 #include "api/command_gate.hpp"
 #include "api/legacy_recovery_answer.hpp"
 #include "api/version_endpoint.hpp"
+#include "boot_shell/scan_done_listener.hpp"
 #include "api/wifi_endpoints.hpp"
 #include "boot/wifi_credential_sink.hpp"
 #include "boot_shell/idf_mac_api.hpp"
@@ -30,7 +29,7 @@ namespace firmware {
 struct ServicesParts;
 
 /// What the system routes take of the start; all outlive the API.
-// uses-cert: stamp GOLD B2AC-6E75-713E-CFFE
+// uses-cert: stamp GOLD 1CF3-D0FF-1705-84E9
 struct SystemSources {
     /// Digest, trial and site answer of the running image.
     const Confirmation& confirmation;
@@ -42,8 +41,8 @@ struct SystemSources {
     boot::IEndpoint& recovery;
     /// State of the setup access point, published by the Wi-Fi task.
     const setup_ap::ApStateCell& apState;
-    /// Turn of the radio scan, shared with the roaming.
-    std::binary_semaphore& scanTurn;
+    /// The radio scan, shared with the roaming.
+    boot_shell::SharedScan& sharedScan;
 };
 
 /// What the version route reads of the board.
@@ -80,7 +79,7 @@ struct VersionRoute {
 };
 
 /// The Wi-Fi routes: provisioning, reset and the long scan.
-// uses-cert: stamp GOLD C7A9-7554-0504-ADE1
+// uses-cert: stamp GOLD 42EB-CEA6-D646-BF4C
 struct WifiRoutes {
     /// Builds the routes over the production sink and the update state.
     WifiRoutes(const SystemSources& start, const api::ICommandGate& gate);
