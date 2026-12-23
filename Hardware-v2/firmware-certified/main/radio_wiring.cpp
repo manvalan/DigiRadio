@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0313-02E5-3EA3-E9E2
+// uses-cert: stamp-file GOLD 477F-5116-CBDA-9163
 /// @file
 /// Composition of the radio: its seams, tuner and long routes, and start.
 #include "radio_wiring.hpp"
@@ -22,11 +22,12 @@ RadioSeamParts::RadioSeamParts(boot_shell::IEspNvsApi& nvs,
 }
 
 /// The radio reads the analog gate through the same view as the confirm.
-// uses-cert: stamp GOLD FCA0-AEDF-22A8-8796
+// uses-cert: stamp GOLD D9CC-F50B-CD2C-CCA4
 RadioSide::RadioSide(const ServicesParts& parts,
                      const boot::IAnalogView& analog)
     : seams(parts.storage.nvs, parts.platform.memory.eeprom),
-      analog(analog)
+      analog(analog),
+      diagnosis(parts.link.clock)
 {
 }
 
@@ -102,7 +103,7 @@ radio_shell::RadioSystemSeams radioSystemOf(Board& board)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 13DE-978E-C143-01E6
+// uses-cert: stamp GOLD 653B-DB81-250D-0509
 void startRadio(Board& board)
 {
     RadioSide& radio = board.services.radio;
@@ -112,6 +113,19 @@ void startRadio(Board& board)
     radio.tuner.attach(radio.stack->tuner());
     radio.scan.attach(radio.stack->sweeps());
     board.web.members.radio.bind(radio.stack->health());
+    radio.diagnosis.health.bind(radio.stack->health());
+}
+
+// uses-cert: stamp GOLD C1F0-3E00-B50F-A499
+void registerRadioChecks(Board& board)
+{
+    composition::PeripheralDiagnostics& registry =
+        board.diagnostics.peripherals;
+    const diag::RadioChecks& checks = board.services.radio.diagnosis;
+    static_cast<void>(
+        registry.add(diag::PeripheralCheck::Radio, checks.radio));
+    static_cast<void>(
+        registry.add(diag::PeripheralCheck::Si4684Store, checks.store));
 }
 
 }  // namespace firmware

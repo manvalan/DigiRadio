@@ -401,6 +401,7 @@ void runPlatformSteps(Board& board)
     registerPeripheralChecks(diagnostics);
     static_cast<void>(diagnostics.peripherals.add(
         diag::PeripheralCheck::FlashU3, board.services.loop.u3.check));
+    registerRadioChecks(board);
 }
 
 /// Builds the power side from the outcome of the charger start-up, then
