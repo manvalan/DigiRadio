@@ -824,10 +824,14 @@ void putBack(Bt1058At& at, const char* cmd, const char* key, const std::string& 
     return false;
 }
 
-[[nodiscard]] bool restore(Bt1058At& at, const BtSettings& was, const std::string& peerMac)
+[[nodiscard]] bool restore(Bt1058At& at, const BtSettings& was, const std::string& peerMac,
+                           bool keepPeer = false)
 {
     // "000000000000": the phone test keeps the phone paired on purpose.
-    const bool keep = peerMac == "000000000000";
+    // keepPeer: the peer was in the module's pairing list before the test
+    // (board 3, 23/12: the speaker test dropped the Edifier the user had
+    // paired). A pairing that was there before is never removed.
+    const bool keep = keepPeer || peerMac == "000000000000";
     bool unpaired = keep || unpair(at, peerMac);
     if (!readsBack(at, was)) {
         // Role first (MODCFG or PROFILE): AUXCFG is refused while the
@@ -849,7 +853,9 @@ void putBack(Bt1058At& at, const char* cmd, const char* key, const std::string& 
     }
     // After the reboot nothing is connected: one more try if needed.
     unpaired = unpaired || unpair(at, peerMac);
-    if (!keep) {
+    if (keepPeer) {
+        at.note("abbinamento con " + peerMac + " c'era prima della prova: lasciato\n");
+    } else if (!keep) {
         at.note(unpaired ? "abbinamento con " + peerMac + " tolto dal BT1058 (lista riletta)\n"
                          : "ATTENZIONE: " + peerMac
                                + " resta nella lista abbinamenti del BT1058\n");
@@ -1020,16 +1026,78 @@ constexpr float kPhoneFloorDb = -200.0F;
     return mac.size() == kMacHexLen ? mac : std::string{};
 }
 
+/** True when one of the "+SCAN=" lines of an AT+SCAN answer names mac.
+ *  Other lines do not count: on board 3 (23/12) a "+HFPCONN=<mac>" in the
+ *  same answer made the report say the speaker was seen in the scan. */
+[[nodiscard]] bool scanSees(const std::string& answer, const std::string& mac)
+{
+    std::size_t from = 0;
+    while ((from = answer.find("+SCAN=", from)) != std::string::npos) {
+        const auto end = answer.find('\n', from);
+        if (answer.substr(from, end - from).find(mac) != std::string::npos) {
+            return true;
+        }
+        from = end == std::string::npos ? answer.size() : end;
+    }
+    return false;
+}
+
+/** The last "+A2DPSTAT=<n>" the module sent (0 if none). */
+[[nodiscard]] int lastA2dpStat(const std::string& log)
+{
+    const auto at = log.rfind("+A2DPSTAT=");
+    if (at == std::string::npos) {
+        return 0;
+    }
+    return std::atoi(log.c_str() + at + std::strlen("+A2DPSTAT="));
+}
+
+/** The module is already linked to mac by itself (it reconnects to a
+ *  paired speaker after every reboot): "+A2DPDEV=<mac>" seen and the last
+ *  A2DP state 3, 4 or 5. Board 3, 23/12: AT+A2DPCONN then answered ERROR
+ *  and the tone never played. */
+[[nodiscard]] bool alreadyLinked(const std::string& log, const std::string& mac)
+{
+    const int st = lastA2dpStat(log);
+    return log.find("+A2DPDEV=" + mac) != std::string::npos && st >= 3 && st <= 5;
+}
+
+/** "+PLIST=" lines of the module's pairing list name mac. A list that
+ *  does not end with "+PLIST=E" (no answer, cut) counts as "paired": when
+ *  in doubt, nothing is dropped. */
+[[nodiscard]] bool pairedNow(Bt1058At& at, const std::string& mac, std::string& d)
+{
+    const std::string list = at.collect("AT+PLIST", "+PLIST=E", kAnswerMs * 2);
+    if (list.find("+PLIST=E") == std::string::npos) {
+        d += "lista abbinamenti del BT1058 non letta: non tolgo nessun abbinamento\n";
+        return true;
+    }
+    return !plistIndex(list, mac).empty();
+}
+
 /** BT1058 (source) to the speaker: scan, connect, start the stream, DSP
  *  tone at kSpeakerGainDb for kSpeakerToneMs. PASS on +A2DPSTAT=5. */
-[[nodiscard]] LineResult speakerStream(Bt1058At& at, const std::string& mac, std::string& d)
+[[nodiscard]] LineResult speakerStream(Bt1058At& at, const std::string& mac, bool paired,
+                                       std::string& d)
 {
-    const std::string seen = at.collect("AT+SCAN=1", "+SCAN=E", kBtScanMs);
-    d += seen.find(mac) != std::string::npos ? "la cassa compare nella ricerca del BT1058\n"
-                                             : "la cassa NON compare nella ricerca del BT1058\n";
-    (void)at.command("AT+A2DPCONN=" + mac, kAnswerMs);
-    const std::string conn = at.waitFor({"+A2DPSTAT=3", "+A2DPSTAT=4", "+A2DPSTAT=5"},
-                                        kConnectMs);
+    std::string conn;
+    if (paired && !alreadyLinked(at.log(), mac)) {
+        // A paired speaker reconnects by itself after the reboot into the
+        // source role: let it, rather than scan and AT+A2DPCONN over it.
+        (void)at.waitFor({"+A2DPSTAT=3", "+A2DPSTAT=4", "+A2DPSTAT=5"}, kConnectMs);
+    }
+    if (alreadyLinked(at.log(), mac)) {
+        // Use the link the module made by itself: no scan, no AT+A2DPCONN.
+        conn = "+A2DPSTAT=" + std::to_string(lastA2dpStat(at.log()));
+        d += "la cassa era già collegata al BT1058 (" + conn
+             + "): uso il collegamento esistente, niente ricerca né AT+A2DPCONN\n";
+    } else {
+        const std::string seen = at.collect("AT+SCAN=1", "+SCAN=E", kBtScanMs);
+        d += scanSees(seen, mac) ? "la cassa compare nella ricerca del BT1058\n"
+                                 : "la cassa NON compare nella ricerca del BT1058\n";
+        (void)at.command("AT+A2DPCONN=" + mac, kAnswerMs);
+        conn = at.waitFor({"+A2DPSTAT=3", "+A2DPSTAT=4", "+A2DPSTAT=5"}, kConnectMs);
+    }
     const bool linked = conn.find("+A2DPSTAT=3") != std::string::npos
                         || conn.find("+A2DPSTAT=4") != std::string::npos
                         || conn.find("+A2DPSTAT=5") != std::string::npos;
@@ -1089,18 +1157,25 @@ void speakerLine(std::vector<LineVerdict>& out, const std::string& macIn)
         out.push_back({name, LineResult::Skip, d + at.log()});
         return;
     }
+    // Read before any change: a pairing that is there now stays at the end.
+    const bool pairedBefore = pairedNow(at, mac, d);
+    d += pairedBefore ? "la cassa è già nella lista abbinamenti del BT1058: resterà\n"
+                      : "la cassa non è nella lista abbinamenti del BT1058\n";
+    // No NVS copy needed: an interrupted run is put back by
+    // restorePending(), which only drops the ESP32's pairing, never this one.
     i2s_journal::step("linea 4 verso la cassa");
     const bool byProfile = !has(was.mod);
     const bool source = byProfile ? setSourceByProfile(at, std::atoi(was.prof.c_str()))
                                   : setRole(at, "1");
-    const LineResult res = source ? speakerStream(at, mac, d) : LineResult::Fail;
+    const LineResult res = source ? speakerStream(at, mac, pairedBefore, d) : LineResult::Fail;
     if (!source) {
         d += "il BT1058 non va in modo sorgente\n";
     }
     i2s_journal::step("ripristino BT1058");
-    // restore() drops the speaker's pairing (AT+PLIST=<mac>) and reboots
-    // the module into its starting role, which also ends the link.
-    if (restore(at, was, mac)) {
+    // restore() drops the speaker's pairing (AT+PLIST=<mac>) only when it
+    // was not there before the test, and reboots the module into its
+    // starting role, which also ends the link.
+    if (restore(at, was, mac, pairedBefore)) {
         clearStart();
     }
     out.push_back({name, res, d + "\nregistro AT del BT1058:\n" + at.log()});
