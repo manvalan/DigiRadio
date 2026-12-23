@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 577A-36CE-F99F-A7E6
+// uses-cert: stamp-file GOLD 139C-881B-81E3-75DE
 /// @file
 /// The stream as the BT1058 tells it.
 
@@ -71,7 +71,7 @@ void takeValue(const BtEvent& event, boot::BtStreamReport& report) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD C839-4EAF-E8C8-C8BF
+// uses-cert: stamp GOLD 3422-1B85-76B6-7518
 void BtStreamRecord::onEvent(const BtEvent& event) noexcept
 {
     if (event.kind == BtEventKind::Value) {
@@ -83,13 +83,16 @@ void BtStreamRecord::onEvent(const BtEvent& event) noexcept
     }
 }
 
-// uses-cert: stamp GOLD 082D-FC2F-2C3B-98FA
+// uses-cert: stamp GOLD 2438-8E74-1B02-1DA8
 void BtStreamRecord::seeDspClock(DspClock clock) noexcept { clock_ = clock; }
 
-// uses-cert: stamp GOLD 2BE3-C8F9-FBC1-8B68
+// uses-cert: stamp GOLD 32A2-36E7-7B32-7A3F
 void BtStreamRecord::forgetModule() noexcept { report_ = {}; }
 
-// uses-cert: stamp GOLD E45C-D5D6-8FB6-EDDD
+// uses-cert: stamp GOLD F7DE-44CC-C014-3A22
+void BtStreamRecord::forgetFormat() noexcept { report_.format = {}; }
+
+// uses-cert: stamp GOLD C69D-73F0-7D16-8C7D
 const boot::BtStreamReport& BtStreamRecord::report() const noexcept
 {
     return report_;

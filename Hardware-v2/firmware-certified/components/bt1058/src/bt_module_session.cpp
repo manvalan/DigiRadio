@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7725-35FC-AF22-B915
+// uses-cert: stamp-file GOLD 3A45-FB39-B301-4891
 /// @file
 /// Conversation with a powered BT1058.
 
@@ -117,14 +117,16 @@ std::optional<BtOutgoing> readyLine(const BtSettingsSupervisor& settings,
                                      extras.link.tracker().state()));
 }
 
-/// Records a line of the settings: after AT+REBOOT the ping waits.
-// uses-cert: stamp GOLD 71E3-942C-B077-9E39
+/// Records a line of the settings: after AT+REBOOT the ping waits and the
+/// format the module told before is forgotten.
+// uses-cert: stamp GOLD B21A-85E6-E30C-5E0B
 void markSettingsLine(BtSettingsSupervisor& settings, BtLinkWatch& link,
-                      core::Instant<core::ms> now)
+                      BtLinkFeatures& features, core::Instant<core::ms> now)
 {
     settings.markSent(now);
     if (settings.action() == ReconcileAction::AwaitRestart) {
         link.schedulePing(now, kBtRestartSettleMs);
+        features.forgetFormat();
     }
 }
 
@@ -219,14 +221,14 @@ std::optional<BtOutgoing> BtModuleSession::nextLine(
     return readyLine(settings_, extras_, link_, now);
 }
 
-// uses-cert: stamp GOLD FD81-FFA9-6666-9426
+// uses-cert: stamp GOLD 7F6E-C79F-1CDE-0390
 void BtModuleSession::markWritten(const BtOutgoing& written,
                                   core::Instant<core::ms> now)
 {
     channel_.submit(written.owner, now, written.budget);
     switch (written.owner) {
         case BtCommandOwner::Settings:
-            markSettingsLine(settings_, link_, now);
+            markSettingsLine(settings_, link_, extras_.link, now);
             break;
         case BtCommandOwner::Pairing:
             extras_.link.markPairingSent();

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 156E-53C9-8480-316B
+// uses-cert: stamp-file GOLD 8B86-6619-95D4-AF58
 /// @file
 /// A2DP state of the BT1058.
 
@@ -9,7 +9,7 @@
 
 namespace bt1058 {
 
-// uses-cert: stamp GOLD 1964-50B9-8D16-DB90
+// uses-cert: stamp GOLD 166C-3418-9740-0CDF
 void A2dpTracker::onEvent(const BtEvent& event) noexcept
 {
     stream_.onEvent(event);
@@ -18,7 +18,7 @@ void A2dpTracker::onEvent(const BtEvent& event) noexcept
     }
 }
 
-// uses-cert: stamp GOLD BA88-D0E3-78B8-45D1
+// uses-cert: stamp GOLD F17D-DB6A-5006-769E
 void A2dpTracker::onAudioAnswer(BtAnswerOutcome outcome) noexcept
 {
     if (request_ != AudioRequest::Pending) {
@@ -28,7 +28,7 @@ void A2dpTracker::onAudioAnswer(BtAnswerOutcome outcome) noexcept
                                               : AudioRequest::Refused;
 }
 
-// uses-cert: stamp GOLD 6CD1-DC9F-3753-A7E1
+// uses-cert: stamp GOLD 8797-5CBB-6457-90DD
 void A2dpTracker::forgetModule() noexcept
 {
     state_ = A2dpState::Unknown;
@@ -36,46 +36,49 @@ void A2dpTracker::forgetModule() noexcept
     stream_.forgetModule();
 }
 
-// uses-cert: stamp GOLD 79A3-8ABE-9706-E49B
+// uses-cert: stamp GOLD AAC1-D746-2276-BCF8
+void A2dpTracker::forgetFormat() noexcept { stream_.forgetFormat(); }
+
+// uses-cert: stamp GOLD A287-F837-A3BF-7B75
 void A2dpTracker::requestAudio() noexcept
 {
     request_ = AudioRequest::Pending;
 }
 
-// uses-cert: stamp GOLD 00CF-AF71-8D0D-82F0
+// uses-cert: stamp GOLD DD47-6E62-B308-CD56
 A2dpState A2dpTracker::state() const noexcept { return state_; }
 
-// uses-cert: stamp GOLD 25C7-B93E-2658-6B11
+// uses-cert: stamp GOLD 0A87-F0DF-4E34-29D7
 AudioRequest A2dpTracker::audioRequest() const noexcept
 {
     return request_;
 }
 
-// uses-cert: stamp GOLD A680-BDDD-E5AE-CD8D
+// uses-cert: stamp GOLD F511-BBF5-C02E-E985
 void A2dpTracker::seeDspClock(DspClock clock) noexcept
 {
     stream_.seeDspClock(clock);
 }
 
-// uses-cert: stamp GOLD 4C9B-9E8A-5594-7332
+// uses-cert: stamp GOLD 8F3E-1914-9E47-7335
 const BtStreamFormat& A2dpTracker::format() const noexcept
 {
     return stream_.report().format;
 }
 
-// uses-cert: stamp GOLD 4C23-C544-C860-EFE6
+// uses-cert: stamp GOLD 26E6-BE93-9B60-5DAC
 const boot::BtStreamReport& A2dpTracker::stream() const noexcept
 {
     return stream_.report();
 }
 
-// uses-cert: stamp GOLD C314-1CC6-9191-88AD
+// uses-cert: stamp GOLD FF15-C555-58E0-227F
 bool A2dpTracker::canStartAudio() const noexcept
 {
     return state_ == A2dpState::Connected || state_ == A2dpState::Paused;
 }
 
-// uses-cert: stamp GOLD 6044-5004-F1EE-F283
+// uses-cert: stamp GOLD BA95-1B09-665C-93A7
 void A2dpTracker::takeState(std::uint32_t number) noexcept
 {
     // il manuale dice 5 = paused; osservato 5 = streaming su V2.1.2

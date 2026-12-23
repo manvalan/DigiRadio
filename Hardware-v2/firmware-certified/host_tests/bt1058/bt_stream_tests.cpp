@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A72E-47A4-D1F0-A2D5
+// uses-cert: stamp-file GOLD C950-D048-CE36-76F3
 /// @file
 /// The stream as the BT1058 tells it by itself: format and early streaming.
 
@@ -310,6 +310,68 @@ TEST_F(BtStreamServiceTest, AReconciledModuleAtAnotherRateFails)
     EXPECT_EQ(status(), boot::BtStatus::Ready);
     EXPECT_EQ(reading.outcome, diag::Outcome::Failed);
     EXPECT_EQ(std::string_view(reading.detail.data()), "i2s_rate_mismatch");
+}
+
+/// Fixture: a module with a wrong role, so its settings are written and it
+/// is restarted with AT+REBOOT.
+// uses-cert: stamp GOLD B494-A859-2590-8FB4
+class BtStreamRebootTest : public BtStreamServiceTest {
+protected:
+    /// Runs up to Ready through the restart; `told` comes with the banner.
+    // uses-cert: stamp GOLD 8C76-BCD2-8380-2235
+    void reconcileWhenTold(std::string_view told)
+    {
+        reachWaiting();
+        board_.log.incoming = "+VER=1\r\n";
+        board_.log.incoming += told;
+        converse(model_, kManySteps);
+    }
+
+    bt1058_test::ModuleModel model_{bt1058_test::wrongSettings()};
+};
+
+/// A rate told before AT+REBOOT says nothing of the restarted module.
+// uses-cert: stamp GOLD 60E6-51B2-66D9-C1F1
+TEST_F(BtStreamRebootTest, TheFormatToldBeforeTheRebootIsForgotten)
+{
+    const StillClock clock;
+    const composition::BtCheck check{board_.cell, clock};
+    reconcileWhenTold("+I2SSR=44100\r\n+A2DPSR=44100\r\n+A2DPENC=1\r\n");
+    ASSERT_EQ(count("AT+REBOOT\r\n"), 1);
+    ASSERT_EQ(status(), boot::BtStatus::Ready);
+    const BtStreamFormat format = board_.cell.stream().format;
+    EXPECT_FALSE(format.i2s.has_value());
+    EXPECT_FALSE(format.a2dp.has_value());
+    EXPECT_FALSE(format.codec.has_value());
+    EXPECT_NE(check.read().outcome, diag::Outcome::Failed);
+    const auto value = boot::BtHealthSection{board_.cell}.renderValue();
+    ASSERT_TRUE(value.has_value());
+    EXPECT_NE(value->text().find(R"("i2s_rate_hz":null)"),
+              std::string_view::npos);
+}
+
+/// A rate the restarted module tells is judged as any other.
+// uses-cert: stamp GOLD 3522-8DA5-BBD4-AEEE
+TEST_F(BtStreamRebootTest, AnotherRateToldAfterTheRebootFails)
+{
+    const StillClock clock;
+    const composition::BtCheck check{board_.cell, clock};
+    reconcileWhenTold("+I2SSR=44100\r\n");
+    ASSERT_EQ(status(), boot::BtStatus::Ready);
+    board_.log.incoming += "+I2SSR=44100\r\n";
+    converse(model_, kSettleSteps);
+    const diag::Reading reading = check.read();
+    EXPECT_EQ(reading.outcome, diag::Outcome::Failed);
+    EXPECT_EQ(std::string_view(reading.detail.data()), "i2s_rate_mismatch");
+}
+
+/// The count of the dropped lines goes on across the restart.
+// uses-cert: stamp GOLD EB04-5CC0-39C0-561D
+TEST_F(BtStreamRebootTest, TheRebootKeepsTheCountOfDroppedLines)
+{
+    reconcileWhenTold("+I2SSR=x\r\n");
+    ASSERT_EQ(count("AT+REBOOT\r\n"), 1);
+    EXPECT_EQ(board_.cell.stream().discarded, 1);
 }
 
 }  // namespace

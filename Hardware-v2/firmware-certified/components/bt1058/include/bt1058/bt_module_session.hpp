@@ -47,7 +47,7 @@ struct BtConditions {
 /// then it alone writes: no ping, query or pairing line. When the settings
 /// are done the pairing window is closed once. Off, ResetLow and NoAnswer
 /// drop the pairing window.
-// uses-cert: stamp GOLD C0E8-C48D-E03C-9933
+// uses-cert: stamp GOLD 80D3-262B-C9A6-CD4D
 class BtModuleSession {
 public:
     /// Takes in one line of the module.

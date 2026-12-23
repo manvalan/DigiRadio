@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 145E-9A33-305B-7A59
+// uses-cert: stamp-file GOLD B2A3-4C94-9716-FEE3
 /// @file
 /// A2DP state of the BT1058 and the answer to the request of audio.
 #pragma once
@@ -45,7 +45,7 @@ enum class AudioRequest {
 /// +A2DPSTAT. The reply format of A2DPAUDIO is not known, so a pending
 /// request is answered only by the end of its own command, as the
 /// BtCommandChannel tells it: an OK or ERROR line alone answers nothing.
-// uses-cert: stamp GOLD 78EA-4CBC-2D2D-2014
+// uses-cert: stamp GOLD 6417-652B-BF09-968D
 class A2dpTracker {
 public:
     /// Takes in one event of the module: the state and the stream format.
@@ -64,6 +64,9 @@ public:
     /// The module was switched off or restarted: forgets the state, the
     /// request and the stream.
     void forgetModule() noexcept;
+
+    /// The module restarts: forgets the format of the stream.
+    void forgetFormat() noexcept;
 
     /// The last state the module told.
     [[nodiscard]] A2dpState state() const noexcept;
