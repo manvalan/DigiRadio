@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E29E-7999-82E6-DD0C
+// uses-cert: stamp-file GOLD 6594-C0E6-D1B9-6732
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -39,6 +39,7 @@
 #include "radio_shell/nvs_antenna_store.hpp"
 #include "radio_shell/nvs_xtal_store.hpp"
 #include "radio_shell/radio_stack.hpp"
+#include "setup_ap/setup_ap_section.hpp"
 #include "composition/board_diag_source.hpp"
 #include "composition/not_composed_endpoint.hpp"
 #include "composition/peripheral_diagnostics.hpp"
@@ -68,11 +69,12 @@ struct Link;
 struct StorageSeams;
 
 /// Members of the health route that the web side owns: the identity the
-/// app reads, the recovery section and the password record section.
-// uses-cert: stamp GOLD 7F06-9F7F-F3BA-28A2
+/// app reads, the recovery, password record, radio and access point
+/// sections.
+// uses-cert: stamp GOLD 7399-F457-F6ED-FFCE
 struct HealthMembers {
-    /// Reads the running image and binds the recovery section to the
-    /// safe-return state of the start.
+    /// Reads the running image and binds the recovery and access point
+    /// sections to what the start publishes.
     explicit HealthMembers(const Foundations& base);
 
     /// Identity the app reads in the card: image now, EEPROM identifier
@@ -86,6 +88,8 @@ struct HealthMembers {
     radio_health::RadioHealthBridge radio;
     /// "radio" section of the health route, over the bridge.
     radio_health::RadioHealthSection radioSection{radio};
+    /// "setup_ap" section: state and fault of the access point.
+    setup_ap::SetupApSection apSection;
 };
 
 /// What the self-test and the platform steps are built over.
