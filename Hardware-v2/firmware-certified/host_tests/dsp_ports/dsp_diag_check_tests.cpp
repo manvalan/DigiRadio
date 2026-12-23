@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0CE3-0A1B-8C8F-ED6E
+// uses-cert: stamp-file GOLD 02B9-6888-2AC0-7F12
 /// @file
 /// Host tests of the diag check of the DSP, over the real task tick and the
 /// real registry.
@@ -144,13 +144,25 @@ TEST(DspDiagCheck, DoesNotRunAsSoonAsTheSupplyGoes)
     expectReading(bench.reading(), Outcome::NotRun, kDspAnalogOffDetail);
 }
 
-// uses-cert: stamp GOLD B7E3-3A23-2DC4-D7D6
+// uses-cert: stamp GOLD 7A94-4A02-5513-6C4A
 TEST(DspDiagCheck, FailsWithTheCauseOfAFailedStart)
 {
     CheckBench bench;
     bench.serve(dsp::test::kPllLockAddress, dsp::test::kSilentLow);
     bench.period();
-    expectReading(bench.reading(), Outcome::Failed, "pll_no_lock");
+    expectReading(bench.reading(), Outcome::Failed,
+                  "pll_no_lock status=---- pll=0x0000");
+}
+
+/// The detail tells the words the chip gave, for the next run on a board.
+// uses-cert: stamp GOLD C925-17DA-50B1-5812
+TEST(DspDiagCheck, TellsTheWordsOfAStartWithAnIdleCore)
+{
+    CheckBench bench;
+    bench.serve(dsp::test::kCoreStatusAddress, dsp::test::kStoppedCore);
+    bench.period();
+    expectReading(bench.reading(), Outcome::Failed,
+                  "core_not_running status=0x0002 pll=0x0001");
 }
 
 // uses-cert: stamp GOLD F199-C23F-C0D0-0B9D
@@ -167,7 +179,7 @@ TEST(DspDiagCheck, NamesEveryCauseOfAFailedState)
     }
 }
 
-// uses-cert: stamp GOLD 5C5C-FA71-3457-49E7
+// uses-cert: stamp GOLD 638D-AE07-2A71-943A
 TEST(DspDiagCheck, FailsWhileTheCoreIsNotSeenAndPassesWhenItIsBack)
 {
     CheckBench bench;
@@ -176,13 +188,14 @@ TEST(DspDiagCheck, FailsWhileTheCoreIsNotSeenAndPassesWhenItIsBack)
     bench.period();
     bench.board.clock.advance(dsp::kCoreCheckPeriod);
     bench.task.tick();
-    expectReading(bench.reading(), Outcome::Failed, "core_not_running");
+    expectReading(bench.reading(), Outcome::Failed,
+                  "core_not_running status=0x0000 pll=0x0001");
     bench.serve(dsp::test::kCoreStatusAddress, dsp::test::kCoreRunning);
     bench.period();
     expectReading(bench.reading(), Outcome::Passed, diag::kOkDetail);
 }
 
-// uses-cert: stamp GOLD 6A0E-F09C-2321-FA69
+// uses-cert: stamp GOLD 4A58-C640-90C8-4FC1
 TEST(DspDiagCheck, FailsOnALostCoreUntilANewStartSucceeds)
 {
     CheckBench bench;
@@ -190,7 +203,8 @@ TEST(DspDiagCheck, FailsOnALostCoreUntilANewStartSucceeds)
     bench.serve(dsp::test::kCoreStatusAddress, dsp::test::kSilentLow);
     bench.period();
     bench.watchCore();
-    expectReading(bench.reading(), Outcome::Failed, "core_not_running");
+    expectReading(bench.reading(), Outcome::Failed,
+                  "core_not_running status=0x0000 pll=0x0001");
     bench.serve(dsp::test::kCoreStatusAddress, dsp::test::kCoreRunning);
     bench.board.power.switchOff();
     bench.period();

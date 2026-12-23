@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A21F-DE49-0DC6-8ED8
+// uses-cert: stamp-file GOLD 83BA-3111-5CCB-C68A
 /// @file
 /// Host tests of the DSP service: one cooperative step at a time, with the
 /// real boot, loader and committed program on fake ports.
@@ -19,6 +19,7 @@
 #include "dsp/dsp_service.hpp"
 #include "dsp/dsp_service_constants.hpp"
 #include "dsp/register_span.hpp"
+#include "core_status_test_constants.hpp"
 #include "dsp_test_constants.hpp"
 #include "fakes.hpp"
 #include "service_bench.hpp"
@@ -382,6 +383,38 @@ TEST(DspServiceCore, DoesNotReadBeforeThePeriod)
     EXPECT_EQ(bench.board.log.size(), actions);
     bench.stepAfter(std::chrono::milliseconds{1});
     EXPECT_EQ(bench.board.log.size(), actions + 1);
+}
+
+/// The core of the real board is caught sleeping between two samples: the
+/// start reaches Running and the supervision keeps seeing it run.
+// uses-cert: stamp GOLD 0C21-3742-FD8C-8FD9
+TEST(DspServiceCore, RunsWithASleepingCore)
+{
+    Bench bench;
+    bench.serve(dsp::test::kCoreStatusAddress, dsp::test::kSleepingCore);
+    bench.step();
+    EXPECT_EQ(bench.service.state(), State::Running);
+    EXPECT_FALSE(bench.service.lastError());
+    bench.step();
+    bench.stepAfter(dsp::kCoreCheckPeriod);
+    EXPECT_EQ(bench.service.core().seen, dsp::CoreSeen::Running);
+}
+
+/// The status carries the words of the start, then the one that lost the
+/// core.
+// uses-cert: stamp GOLD AB8B-692F-B61F-6D04
+TEST(DspServiceCore, TellsTheWordsTheChipGave)
+{
+    Bench bench;
+    bench.serve(dsp::test::kCoreStatusAddress, dsp::test::kSleepingCore);
+    bench.step();
+    bench.step();
+    EXPECT_EQ(bench.service.core().words.pll,
+              dsp::PllLockWord{dsp::test::kPllLocked});
+    bench.serve(dsp::test::kCoreStatusAddress, dsp::test::kStoppedCore);
+    bench.stepAfter(dsp::kCoreCheckPeriod);
+    EXPECT_EQ(bench.service.core().words.status,
+              dsp::CoreStatusWord{dsp::test::kStoppedCore});
 }
 
 /// A silent chip, a stopped core and a dead bus are never "running".

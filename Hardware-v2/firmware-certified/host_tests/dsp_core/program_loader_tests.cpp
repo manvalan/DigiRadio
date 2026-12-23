@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4DAC-2389-C414-205D
+// uses-cert: stamp-file GOLD 7883-4191-B2A7-EEEA
 /// @file
 /// Host tests of the DSP program download: synthetic images and the real one.
 
@@ -14,6 +14,7 @@
 #include "dsp/audio_constants.hpp"
 #include "dsp/program_loader.hpp"
 #include "dsp/safeload.hpp"
+#include "core_status_test_constants.hpp"
 #include "dsp_test_constants.hpp"
 #include "fakes.hpp"
 
@@ -278,6 +279,57 @@ TEST_F(ProgramLoaderTest, RefusesACoreThatDoesNotRun)
     const Outcome done = load(imageOf({delayOf()}));
     ASSERT_FALSE(done);
     EXPECT_EQ(done.error(), dsp::DspError::CoreNotRunning);
+}
+
+/// The chip sleeps between two samples: the legacy driver takes that, and a
+/// brief stall, as running, so the download succeeds.
+// uses-cert: stamp GOLD 7F2F-BBA9-475A-ED82
+TEST_F(ProgramLoaderTest, AcceptsEveryStateOfARunningCore)
+{
+    for (const std::uint16_t word : dsp::test::kRunningCoreWords) {
+        answer(dsp::test::kCoreStatusAddress, word);
+        const Outcome done = load(imageOf({delayOf()}));
+        EXPECT_TRUE(done) << word;
+    }
+}
+
+/// The chip gets 1 ms after each write that starts or stops its core, as
+/// the legacy driver gives it: the status is read only after that.
+// uses-cert: stamp GOLD 9A25-78A5-2EF1-C933
+TEST_F(ProgramLoaderTest, WaitsAfterEachCoreRegister)
+{
+    ASSERT_TRUE(load(imageOf(
+        {writeOf(dsp::test::kHibernateAddress, dsp::test::kRegisterWord),
+         writeOf(dsp::test::kStartCoreAddress, dsp::test::kRegisterWord),
+         writeOf(dsp::test::kHibernateAddress, dsp::test::kRegisterWord)})));
+    const std::string wait =
+        "delay.wait " + std::to_string(dsp::test::kCoreSettleMs);
+    const dsp::fakes::CallLog expected{
+        "bus.write", wait, "bus.write", wait, "bus.write", wait,
+        "bus.read",  "bus.read"};
+    EXPECT_EQ(log_, expected);
+}
+
+/// The words that judged the start are kept; a PLL that is not locked ends
+/// the start before the core status is read.
+// uses-cert: stamp GOLD 828B-D7E0-36ED-E761
+TEST_F(ProgramLoaderTest, KeepsTheWordsOfTheStart)
+{
+    const Buffer bytes = imageOf({delayOf()});
+    const auto image = dsp::ProgramImage::parse(bytes);
+    ASSERT_TRUE(image);
+    dsp::ProgramLoader loader{bus_, delay_};
+    answer(dsp::test::kCoreStatusAddress, dsp::test::kStoppedCore);
+    EXPECT_FALSE(loader.load(*image, {}));
+    EXPECT_EQ(loader.startWords().status,
+              dsp::CoreStatusWord{dsp::test::kStoppedCore});
+    EXPECT_EQ(loader.startWords().pll,
+              dsp::PllLockWord{dsp::test::kPllLocked});
+    answer(dsp::test::kPllLockAddress, dsp::test::kSilentLow);
+    EXPECT_FALSE(loader.load(*image, {}));
+    EXPECT_FALSE(loader.startWords().status);
+    EXPECT_EQ(loader.startWords().pll,
+              dsp::PllLockWord{dsp::test::kSilentLow});
 }
 
 /// A failed write stops the download and is returned.

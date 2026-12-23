@@ -2628,6 +2628,7 @@ add_library(dsp_ports
   ../components/dsp_ports/src/command_call.cpp
   ../components/dsp_ports/src/dsp_diag_check.cpp
   ../components/dsp_ports/src/dsp_sound.cpp
+  ../components/dsp_ports/src/dsp_words_reading.cpp
   ../components/dsp_ports/src/factory_sound.cpp
   ../components/dsp_ports/src/mute_adapter.cpp
   ../components/dsp_ports/src/ota_update_activity.cpp

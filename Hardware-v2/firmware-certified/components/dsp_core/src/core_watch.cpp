@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 014C-3C10-9AE5-58F8
+// uses-cert: stamp-file GOLD 5649-7F86-EC1C-0297
 /// @file
 /// Supervision of a core that was proven running.
 
@@ -9,14 +9,14 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD 53A4-B455-3E94-8ADF
+// uses-cert: stamp GOLD F714-F91F-EA6B-CBD6
 void CoreWatch::restart()
 {
     forget();
     word_ = CoreStatusWord{kCoreRunningValue};
 }
 
-// uses-cert: stamp GOLD DF60-86B5-E69D-5189
+// uses-cert: stamp GOLD A815-4434-F75A-9C66
 void CoreWatch::forget()
 {
     due_.reset();
@@ -24,7 +24,7 @@ void CoreWatch::forget()
     word_.reset();
 }
 
-// uses-cert: stamp GOLD 901C-EAB4-05F8-AD2E
+// uses-cert: stamp GOLD 3E69-FD23-BD9D-5571
 void CoreWatch::observe(BootInstant now)
 {
     if (!due_) {
@@ -37,8 +37,17 @@ void CoreWatch::observe(BootInstant now)
     readAt(now);
 }
 
-// uses-cert: stamp GOLD 5DB0-1BD4-919D-A9DF
+// uses-cert: stamp GOLD F705-4478-C455-4B09
 CoreView CoreWatch::view() const
+{
+    CoreView seen = judged();
+    seen.words.status = probe_.lastRead();
+    return seen;
+}
+
+/// What the reads so far say, without the words of the chip.
+// uses-cert: stamp GOLD 1F3F-413A-81F3-F131
+CoreView CoreWatch::judged() const
 {
     if (lost()) {
         return {CoreSeen::Lost, std::nullopt};
@@ -50,7 +59,7 @@ CoreView CoreWatch::view() const
 }
 
 /// A good read starts a new period; a bad one is due again at once.
-// uses-cert: stamp GOLD 46D9-A49B-921C-9884
+// uses-cert: stamp GOLD 8361-5AA9-8C76-2EDF
 void CoreWatch::readAt(BootInstant now)
 {
     const auto read = probe_.check();
@@ -65,7 +74,7 @@ void CoreWatch::readAt(BootInstant now)
     due_ = now;
 }
 
-// uses-cert: stamp GOLD C970-66D8-88D1-F9FE
+// uses-cert: stamp GOLD 2844-F6CC-8AAF-2A5D
 bool CoreWatch::lost() const
 {
     return strikes_ >= kCoreCheckStrikes;
