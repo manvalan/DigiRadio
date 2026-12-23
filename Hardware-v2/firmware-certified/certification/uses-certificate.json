@@ -28,7 +28,7 @@
       "gold": 3387
     },
     "function": {
-      "gold": 12524
+      "gold": 12525
     }
   },
   "failures": {},
@@ -304934,11 +304934,11 @@
       "language": "cpp",
       "lines": [
         2,
-        452
+        467
       ],
-      "sha256": "4171f69b6f92ed015353f76b9c060bf4d1898b7ced592735cd377be572715eae",
+      "sha256": "8bd9cd2ed953358d623d91fc5f1b71ae3bd43d0713f0a5c8304136ae06f89fb9",
       "metrics": {
-        "length_lines": 415,
+        "length_lines": 429,
         "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -304949,7 +304949,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "C3A1-4A21-B6AF-61EC",
+      "stamp": "F8FE-33E0-75EE-7025",
       "children": [
         {
           "kind": "function",
@@ -306162,12 +306162,47 @@
         },
         {
           "kind": "function",
+          "name": "TEST_F(ThreeConditionsTest,AfterTheConfirmationGoingOffDropsTheWindow)",
+          "path": "host_tests/boot_core/confirm_cycle_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            444,
+            454
+          ],
+          "sha256": "ac59bab159d4781838db769e9929f334e2fd7929229f0a83904bc8aa5156feeb",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "12A6-F3BB-9BBC-E878",
+          "children": []
+        },
+        {
+          "kind": "function",
           "name": "TEST_F(ThreeConditionsTest,AWithdrawnConsentConfirmsNothing)",
           "path": "host_tests/boot_core/confirm_cycle_tests.cpp",
           "language": "cpp",
           "lines": [
-            443,
-            452
+            458,
+            467
           ],
           "sha256": "07dc177386854c57f27625243695f298e0973f43ba27f760882af7f6d3e5767a",
           "metrics": {
@@ -603200,5 +603235,5 @@
       ]
     }
   ],
-  "certificate_id": "9596-D38A-7876-2DD0"
+  "certificate_id": "7F46-EA40-4BC8-44C2"
 }
