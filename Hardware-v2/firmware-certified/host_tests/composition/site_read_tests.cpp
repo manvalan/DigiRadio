@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3FDF-DD60-BEC5-8A0B
+// uses-cert: stamp-file GOLD D5CA-C38E-8E60-065D
 /// @file
 /// The read of the release site as a background job: its cell, its schedule
 /// and the periodic work that submits it.
@@ -108,6 +108,38 @@ TEST(SiteReadJob, ADigestThatCanNotBeReadAsksNothing)
 
     EXPECT_EQ(rig.job.outcome(), SiteApprovalOutcome::NotChecked);
     EXPECT_EQ(rig.site.asked.times, 0);
+}
+
+/// The running image does not change during a boot, so the digest of the
+/// first read is the one asked about again: a whole image is hashed once.
+// uses-cert: stamp GOLD 9F35-F1EC-0495-BEEE
+TEST(SiteReadJob, TheDigestOfTheFirstReadIsKept)
+{
+    JobRig rig;
+    rig.site.failure = api::SiteFetchError::Timeout;
+    rig.job.run();
+    rig.site.failure.reset();
+    rig.image.digest = composition_test::otherDigest();
+    listIn(rig, api_test::kDigestHex);
+
+    rig.job.run();
+
+    EXPECT_EQ(rig.job.outcome(), SiteApprovalOutcome::Approved);
+    EXPECT_EQ(rig.job.approvalOf(listedDigest()), ApprovalVerdict::Approved);
+}
+
+// uses-cert: stamp GOLD 2B58-38DB-78A9-6CB2
+TEST(SiteReadJob, ADigestThatCanNotBeReadIsReadAgain)
+{
+    JobRig rig;
+    rig.image.digest = std::unexpected(boot::BootError::SlotReadFailed);
+    rig.job.run();
+    rig.image.digest = listedDigest();
+    listIn(rig, api_test::kDigestHex);
+
+    rig.job.run();
+
+    EXPECT_EQ(rig.job.outcome(), SiteApprovalOutcome::Approved);
 }
 
 // uses-cert: stamp GOLD 97F9-446C-AC20-EC96
