@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0CF2-E710-0950-18DB
+// uses-cert: stamp-file GOLD DC76-8A4A-50F1-1397
 /// @file
 /// Tests of the reset history: the reset kind from the chip code, and the
 /// abnormal-reset counter, bound to the running image, in the boot guard's
@@ -301,6 +301,53 @@ TEST_F(HistoryTest, ImageWriteFailureIsWriteFailed)
     ASSERT_FALSE(stored.has_value());
     EXPECT_EQ(stored.error(), HistoryError::WriteFailed);
     EXPECT_EQ(nvs_.state.counts.closes, 1);
+}
+
+// uses-cert: stamp GOLD EA08-5B41-7FD3-BF41
+TEST_F(HistoryTest, BrownoutCountIsZeroWhenNothingIsStored)
+{
+    EXPECT_EQ(history_.brownoutCount().value(), boot_shell::kNoStoredCount);
+}
+
+/// The counter is of the power supply: an update does not clear it.
+// uses-cert: stamp GOLD D543-7D00-F5C4-5940
+TEST_F(HistoryTest, BrownoutCountSurvivesAnotherImage)
+{
+    EXPECT_TRUE(history_.storeBrownoutCount(boot_shell_test::kStoredCount)
+                    .has_value());
+    app_.setImageDigest(boot_shell_test::kNewImageDigest);
+    EXPECT_EQ(history_.brownoutCount().value(),
+              boot_shell_test::kStoredCount);
+}
+
+// uses-cert: stamp GOLD 6839-BE60-AB48-99F8
+TEST_F(HistoryTest, BrownoutCountStaysInTheBootGuardNamespace)
+{
+    static_cast<void>(history_.storeBrownoutCount(1));
+    ASSERT_FALSE(nvs_.state.openedNamespaces.empty());
+    for (const std::string& name : nvs_.state.openedNamespaces) {
+        EXPECT_EQ(name, boot_shell::kBootGuardNamespace);
+    }
+    EXPECT_TRUE(nvs_.state.openSessions.empty());
+}
+
+// uses-cert: stamp GOLD EC5C-63B7-AA1D-3491
+TEST_F(HistoryTest, BrownoutStoreFailuresAreWriteFailed)
+{
+    nvs_.state.faults.commit = boot_shell_test::kEspErrNvsFailed;
+    EXPECT_FALSE(history_.storeBrownoutCount(1).has_value());
+    nvs_.state.faults.set = boot_shell_test::kEspErrNvsFailed;
+    EXPECT_FALSE(history_.storeBrownoutCount(1).has_value());
+    nvs_.state.faults.open = boot_shell_test::kEspErrNvsFailed;
+    EXPECT_FALSE(history_.storeBrownoutCount(1).has_value());
+}
+
+// uses-cert: stamp GOLD AB73-1BFB-5CA8-85AE
+TEST_F(HistoryTest, FailedBrownoutReadIsReadFailed)
+{
+    static_cast<void>(history_.storeBrownoutCount(1));
+    nvs_.state.faults.get = boot_shell_test::kEspErrNvsFailed;
+    EXPECT_FALSE(history_.brownoutCount().has_value());
 }
 
 }  // namespace

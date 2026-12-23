@@ -148,6 +148,7 @@ add_library(boot_core
   ../components/boot_core/src/network_stack_status.cpp
   ../components/boot_core/src/safe_return_status.cpp
   ../components/boot_core/src/recovery_section.cpp
+  ../components/boot_core/src/brownout_tally.cpp
   ../components/boot_core/src/app_identity.cpp
   ../components/boot_core/src/board_ap_secret.cpp
   ../components/boot_core/src/no_access_path_policy.cpp
@@ -4241,3 +4242,8 @@ add_executable(bt_dsp_clock_adapter_tests
 target_link_libraries(bt_dsp_clock_adapter_tests PRIVATE bt_api
   GTest::gtest_main)
 add_test(NAME bt_dsp_clock_adapter_tests COMMAND bt_dsp_clock_adapter_tests)
+
+add_executable(brownout_tally_tests boot_core/brownout_tally_tests.cpp)
+target_include_directories(brownout_tally_tests PRIVATE boot_core)
+target_link_libraries(brownout_tally_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME brownout_tally_tests COMMAND brownout_tally_tests)
