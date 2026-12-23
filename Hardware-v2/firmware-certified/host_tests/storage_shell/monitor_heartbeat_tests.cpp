@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BEAB-C44B-C208-0C2C
+// uses-cert: stamp-file GOLD 2BE0-F3FC-4345-33C0
 /// @file
 /// Host tests of the fs task in the heartbeat monitor, also through a whole
 /// format of U3 with every block at its worst.
@@ -9,6 +9,7 @@
 #include "external_flash_test_constants.hpp"
 #include "fake_littlefs_api.hpp"
 #include "storage_core/fake_ota_state.hpp"
+#include "storage_core/stepped_clock.hpp"
 #include "storage/fs_task_constants.hpp"
 #include "storage_shell/fs_task_plan.hpp"
 #include "storage_shell/littlefs_volume.hpp"
@@ -31,16 +32,17 @@ public:
 };
 
 /// The fakes under the volume.
-// uses-cert: stamp GOLD 2B9C-2980-D6CE-3131
+// uses-cert: stamp GOLD 55CC-821C-2C71-91E7
 struct Fakes {
     storage_test::FakeAttach attach;
     storage_test::FakeLittleFs library;
     storage_test::LoggingYield yield{library.log};
     storage_test::FakeOtaState ota;
+    storage_test::Timing timing;
 };
 
 /// The volume beating in a monitor where the fs task is registered.
-// uses-cert: stamp GOLD 4152-C528-4098-D7CE
+// uses-cert: stamp GOLD E909-B80F-56A9-BA32
 struct Rig : Fakes {
     // uses-cert: stamp GOLD 3CA7-0BAB-AC0D-DDF7
     Rig()
@@ -53,7 +55,7 @@ struct Rig : Fakes {
     SetClock clock;
     storage_shell::MonitorHeartbeat heart{monitor, clock};
     storage_shell::LittleFsVolume volume{
-        {attach, library, yield, ota, heart},
+        {attach, library, yield, ota, heart, timing.recorder},
         storage::U3Probe::read(storage_test::kProbed)};
 };
 

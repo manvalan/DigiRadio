@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 446F-3DF9-3FC3-D386
+// uses-cert: stamp-file GOLD 9EF0-FB1A-24AE-8FAA
 /// @file
 /// Composition of the filesystem (filesystem.md 4) and of the services loop.
 #include "fs_wiring.hpp"
@@ -41,11 +41,19 @@ FsSignals::FsSignals(Link& link, const boot::IOtaState& update) noexcept
 {
 }
 
+/// The silence of the fs task is read in the monitor where it beats.
+// uses-cert: stamp GOLD D5E6-DFD5-77CF-B8A5
+FsGauges::FsGauges(const boot::HeartbeatMonitor& monitor,
+                   const storage::IClock& clock) noexcept
+    : timing(clock), tasks(monitor, {fsTask, services})
+{
+}
+
 /// The volume beats and yields between the erased blocks of a format.
-// uses-cert: stamp GOLD 9166-CDA9-880B-6274
+// uses-cert: stamp GOLD 894A-6BCB-C129-82AF
 FsCore::FsCore(FsSide& side, const storage::U3Probe& probe) noexcept
     : volume({side.u3.flash.attach, side.flash.calls, side.u3.bus.yield,
-              side.signals.ota, side.signals.heart},
+              side.signals.ota, side.signals.heart, side.gauges.timing},
              probe),
       mount(volume),
       files(side.flash.io, volume),
@@ -54,43 +62,45 @@ FsCore::FsCore(FsSide& side, const storage::U3Probe& probe) noexcept
                .volume = volume,
                .io = side.flash.io,
                .ota = side.signals.ota,
-               .jobs = side.signals.queue})
+               .jobs = side.signals.queue,
+               .timing = side.gauges.timing})
 {
 }
 
 /// The task beats in the monitor of the link, under the Fs identity.
-// uses-cert: stamp GOLD 8FA6-E983-8E9F-791D
-FsRunner::FsRunner(FsSignals& signals, FsCore& core, Link& link,
+// uses-cert: stamp GOLD 3E31-CCC8-B9CC-C64D
+FsRunner::FsRunner(FsSide& side, FsCore& core, Link& link,
                    const boot::IRunCondition& run) noexcept
-    : worker(signals.queue, core.service),
+    : worker(side.signals.queue, core.service),
+      sampled(worker, side.gauges.fsTask, side.gauges.stack),
       task(link.tasks,
-           boot_shell::PeriodicParts{worker, link.monitor, link.clock,
+           boot_shell::PeriodicParts{sampled, link.monitor, link.clock,
                                      link.delay, run},
            storage_shell::fsTaskPlan())
 {
 }
 
 /// Built in the order the parts depend on each other.
-// uses-cert: stamp GOLD D373-B8CE-D9AA-D458
+// uses-cert: stamp GOLD 6C5F-D956-0044-78E6
 FsStack::FsStack(FsSide& side, const storage::U3Probe& probe, Link& link,
                  const boot::IRunCondition& run) noexcept
     : core(side, probe),
-      runner(side.signals, core, link, run)
+      runner(side, core, link, run)
 {
 }
 
 /// Nothing here talks to U3.
-// uses-cert: stamp GOLD D8A2-600C-5264-60E5
+// uses-cert: stamp GOLD CD20-B55A-66F2-DDA2
 FsSide::FsSide(Link& link, const boot::IOtaState& update,
                U3Side& u3) noexcept
-    : u3(u3), signals(link, update)
+    : u3(u3), signals(link, update), gauges(link.monitor, u3.bus.clock)
 {
 }
 
 /// The look was taken by U3Side::start(): this one touches nothing. The
 /// service is published only after the probe is recorded. A task that
 /// cannot start is not retried: its heartbeat stays registered and silent.
-// uses-cert: stamp GOLD 28C5-D02C-7469-D1B7
+// uses-cert: stamp GOLD 34E5-EC36-3C93-9D42
 void FsSide::start(Link& link, const boot::IRunCondition& run)
 {
     const storage::U3Look& found = u3.bus.look.look();
@@ -104,15 +114,17 @@ void FsSide::start(Link& link, const boot::IRunCondition& run)
 
 /// A step that fails is tried again at a later one, as FsService decides;
 /// what failed is in the published state.
-// uses-cert: stamp GOLD D4F6-BCC9-4E3F-FEFB
+// uses-cert: stamp GOLD 6A87-FDC4-5D61-A69A
 void FsSide::tick(core::Instant<core::ms> /*now*/)
 {
     if (stack) {
         static_cast<void>(stack->core.service.step());
     }
+    // The services task mounts: its stack is sampled where it runs.
+    gauges.services.sample(gauges.stack);
 }
 
-// uses-cert: stamp GOLD 3523-320D-1670-E21E
+// uses-cert: stamp GOLD 3907-0800-EF56-081D
 storage::FsSnapshot FsSide::snapshot() const
 {
     const storage::FsService* service = published.load();
@@ -125,14 +137,15 @@ boot::SectionName FsHealthCard::name() const
     return boot::SectionName::fixed(storage_health::kSectionName);
 }
 
-// uses-cert: stamp GOLD 4716-861D-D00B-ADE3
+// uses-cert: stamp GOLD F875-91B7-2278-D843
 std::optional<boot::SectionValue> FsHealthCard::renderValue() const
 {
     if (side_ == nullptr) {
         return std::nullopt;
     }
     return boot::sectionValueOrNone(
-        storage_health::renderFsMember(side_->snapshot()));
+        storage_health::renderFsMember(side_->snapshot(),
+                                       side_->gauges.tasks.read()));
 }
 
 std::expected<api::DiagReport, api::PortFailure>

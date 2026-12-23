@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 606D-68F8-FDEF-9447
+// uses-cert: stamp-file GOLD FE23-499B-8A9F-D73D
 /// @file
 /// Host tests of the filesystem service: what runs on a step, what a
 /// format request gets and how files behave meanwhile, also between tasks.
@@ -8,12 +8,14 @@
 
 #include <gtest/gtest.h>
 
+#include "stepped_clock.hpp"
 #include "command_key_for_tests.hpp"
 #include "fake_file_io.hpp"
 #include "fake_fs_job_queue.hpp"
 #include "fake_fs_volume.hpp"
 #include "fake_ota_state.hpp"
 #include "file_store_test_constants.hpp"
+#include "fs_timing_test_constants.hpp"
 #include "storage/fs_service.hpp"
 #include "storage/fs_worker.hpp"
 #include "storage_test_constants.hpp"
@@ -45,9 +47,19 @@ U3Probe bomProbe()
         storage::parseJedecId(storage_test::kGd25q128Answer));
 }
 
+/// The fakes under the service.
+// uses-cert: stamp GOLD 8291-C326-A0C8-983C
+struct Fakes {
+    storage_test::FakeFsVolume volume;
+    storage_test::FakeFileIo io;
+    storage_test::FakeOtaState ota;
+    storage_test::Timing timing;
+    storage_test::FakeFsJobQueue jobs;
+};
+
 /// The service over fakes.
-// uses-cert: stamp GOLD 65C1-38A6-B0EE-CFAC
-struct Rig {
+// uses-cert: stamp GOLD D9CB-3757-70C4-1A32
+struct Rig : Fakes {
     // uses-cert: stamp GOLD B8B4-8E6D-5E2B-BB5F
     Rig()
     {
@@ -55,15 +67,12 @@ struct Rig {
             storage_test::kVolumeTotal, storage_test::kVolumeUsed).value();
     }
 
-    storage_test::FakeFsVolume volume;
-    storage_test::FakeFileIo io;
-    storage_test::FakeOtaState ota;
     storage::FsMount mount{volume};
     storage::FileStore files{io, volume};
-    storage_test::FakeFsJobQueue jobs;
     storage::FsService service{{.mount = mount, .files = files,
                                 .volume = volume, .io = io, .ota = ota,
-                                .jobs = jobs}};
+                                .jobs = jobs,
+                                .timing = timing.recorder}};
 
     /// One round of the fs task.
     // uses-cert: stamp GOLD 559C-0CC0-BA71-4706
@@ -435,6 +444,26 @@ TEST(FsService, AMissingFileIsNotAFailureOfTheVolume)
     EXPECT_FALSE(rig.service.read(*name, out));
     EXPECT_FALSE(rig.service.remove(*name));
     EXPECT_EQ(rig.service.snapshot().io, storage::VolumeIo::Sound);
+}
+
+// uses-cert: stamp GOLD 504B-1E4C-E598-0D11
+TEST(FsServiceTimings, TheTailEndsOnceTheResultIsPublished)
+{
+    Rig rig;
+    startMissing(rig);
+    EXPECT_FALSE(rig.service.snapshot().timings.tail);
+    ASSERT_TRUE(rig.service.requestFormat(kPerson));
+    rig.volume.duringFormat = [&rig] {
+        rig.timing.recorder.blockErased(rig.timing.recorder.mark());
+        rig.timing.clock.at += storage_test::kMountMs;
+    };
+    rig.io.duringCleanup = [&rig] {
+        rig.timing.clock.at += storage_test::kLeftoversMs;
+    };
+    ASSERT_TRUE(rig.turn());
+    EXPECT_EQ(rig.service.snapshot().timings.tail,
+              core::Delay<core::ms>{storage_test::kMountMs +
+                                    storage_test::kLeftoversMs});
 }
 
 }  // namespace

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 21F2-A40C-420E-B4F9
+// uses-cert: stamp-file GOLD 4751-9AC4-0929-56B7
 /// @file
 /// The volume of the filesystem over esp_littlefs on U3.
 #pragma once
@@ -8,6 +8,7 @@
 
 #include "storage/external_flash_identity.hpp"
 #include "storage/flash_attach.hpp"
+#include "storage/fs_timing_recorder.hpp"
 #include "storage/fs_volume.hpp"
 #include "storage/heartbeat.hpp"
 #include "storage/ota_state.hpp"
@@ -18,7 +19,7 @@
 namespace storage_shell {
 
 /// What the volume works with; all must outlive it.
-// uses-cert: stamp GOLD C6F1-5061-D233-1B83
+// uses-cert: stamp GOLD D121-9315-CF04-BF96
 struct LittleFsParts {
     /// Makes U3 a partition.
     storage::IFlashAttach& flash;
@@ -30,11 +31,13 @@ struct LittleFsParts {
     const storage::IOtaState& ota;
     /// Beats for the task that formats, after each erased block.
     storage::IHeartbeat& heart;
+    /// Takes the durations of mounts, erases and formats.
+    storage::FsTimingRecorder& timing;
 };
 
 /// IFsVolume on U3. Calls are serialised by the caller (FsService). It
 /// never formats on its own. activity() may be asked by any task.
-// uses-cert: stamp GOLD AD3A-424C-3715-A637
+// uses-cert: stamp GOLD 781B-5F6F-298E-9F03
 class LittleFsVolume final : public storage::IFsVolume,
                              public storage::IU3Activity {
 public:

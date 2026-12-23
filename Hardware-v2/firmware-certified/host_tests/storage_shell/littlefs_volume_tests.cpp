@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FE77-D7DB-E183-0375
+// uses-cert: stamp-file GOLD F6A7-D71B-4460-8F6B
 /// @file
 /// Host tests of the volume over fakes of the attach and of the library.
 
@@ -10,6 +10,8 @@
 #include "external_flash_test_constants.hpp"
 #include "fake_littlefs_api.hpp"
 #include "storage_core/fake_ota_state.hpp"
+#include "storage_core/fs_timing_test_constants.hpp"
+#include "storage_core/stepped_clock.hpp"
 #include "storage_shell/littlefs_volume.hpp"
 
 namespace {
@@ -21,18 +23,19 @@ using storage_test::kProbed;
 using Log = std::vector<std::string>;
 
 /// A volume over fakes.
-// uses-cert: stamp GOLD 9944-41C3-2F69-3F46
+// uses-cert: stamp GOLD A32E-1E67-3291-E782
 struct Rig {
     storage_test::FakeAttach attach;
     storage_test::FakeLittleFs library;
     storage_test::LoggingYield yield{library.log};
     storage_test::FakeOtaState ota;
+    storage_test::Timing timing;
     storage_test::LoggingHeartbeat heart{library.log};
     storage_shell::LittleFsVolume volume;
 
-    // uses-cert: stamp GOLD 899C-B946-60F0-389E
+    // uses-cert: stamp GOLD C37A-AC60-916F-AA3A
     explicit Rig(const U3Probe& probe = U3Probe::read(kProbed))
-        : volume{{attach, library, yield, ota, heart}, probe}
+        : volume{{attach, library, yield, ota, heart, timing.recorder}, probe}
     {
     }
 };
@@ -291,6 +294,60 @@ TEST(LittleFsVolume, IsIdleAgainAfterAFailedFormat)
     rig.library.erases.result = std::unexpected{PlatformError::Timeout};
     EXPECT_FALSE(rig.volume.format(FsTarget::ExternalFlash));
     EXPECT_EQ(rig.volume.activity(), storage::U3Activity::Idle);
+}
+
+/// A format whose blocks take the given times, the third one the slowest.
+// uses-cert: stamp GOLD AC0F-E4A0-F91E-0079
+void formatAtSpeed(Rig& rig)
+{
+    rig.library.erases.after = [&rig] {
+        const auto done = rig.library.erases.blocks.size();
+        rig.timing.clock.at += done == storage_test::kSlowBlockAt
+                            ? storage_test::kSlowBlockMs
+                            : storage_test::kShortBlockMs;
+    };
+    rig.library.during.formatting = [&rig] {
+        rig.timing.clock.at += storage_test::kEmptyFsMs;
+    };
+    ASSERT_TRUE(rig.volume.format(FsTarget::ExternalFlash));
+}
+
+// uses-cert: stamp GOLD E332-3471-A6B1-E76B
+TEST(LittleFsVolumeTimings, MeasuresTheWholeFormatAndItsSlowestBlock)
+{
+    Rig rig;
+    formatAtSpeed(rig);
+    const auto blocks = rig.library.erases.blocks.size();
+    const auto erasing =
+        static_cast<std::uint32_t>(blocks - 1) * storage_test::kShortBlockMs +
+        storage_test::kSlowBlockMs;
+    EXPECT_EQ(rig.timing.recorder.read().format,
+              core::Delay<core::ms>{erasing + storage_test::kEmptyFsMs});
+    EXPECT_EQ(rig.timing.recorder.read().blockMax,
+              core::Delay<core::ms>{storage_test::kSlowBlockMs});
+}
+
+// uses-cert: stamp GOLD 798C-C055-4F93-539B
+TEST(LittleFsVolumeTimings, ARefusedFormatMeasuresNothing)
+{
+    Rig rig;
+    rig.ota.running = true;
+    EXPECT_FALSE(rig.volume.format(FsTarget::ExternalFlash));
+    EXPECT_FALSE(rig.timing.recorder.read().format);
+    EXPECT_FALSE(rig.timing.recorder.read().blockMax);
+}
+
+// uses-cert: stamp GOLD 970A-803E-1DD7-3AB1
+TEST(LittleFsVolumeTimings, MeasuresTheMountAlsoWhenItFails)
+{
+    Rig rig;
+    rig.library.during.mounting = [&rig] {
+        rig.timing.clock.at += storage_test::kMountMs;
+    };
+    rig.library.mountResult = std::unexpected{PlatformError::Driver};
+    EXPECT_FALSE(rig.volume.mount(FsTarget::ExternalFlash));
+    EXPECT_EQ(rig.timing.recorder.read().mount,
+              core::Delay<core::ms>{storage_test::kMountMs});
 }
 
 }  // namespace

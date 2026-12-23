@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8FE7-2BD6-C6A4-B225
+// uses-cert: stamp-file GOLD 543C-8D3B-B68D-9D8D
 /// @file
 /// Words of the "fs" health member and of the filesystem check. This file
 /// holds values only.
@@ -30,6 +30,13 @@ inline constexpr std::string_view kReasonField = "reason";
 inline constexpr std::string_view kU3Field = "u3";
 inline constexpr std::string_view kTotalField = "total_bytes";
 inline constexpr std::string_view kUsedField = "used_bytes";
+inline constexpr std::string_view kFormatMsField = "format_ms";
+inline constexpr std::string_view kBlockMaxMsField = "block_max_ms";
+inline constexpr std::string_view kTailMsField = "tail_ms";
+inline constexpr std::string_view kMountMsField = "mount_ms";
+inline constexpr std::string_view kSilenceMsField = "fs_silence_max_ms";
+inline constexpr std::string_view kStackFsField = "stack_min_free_fs";
+inline constexpr std::string_view kStackServicesField = "stack_min_free_svc";
 inline constexpr std::string_view kNull = "null";
 
 /// Digits of a byte written in hexadecimal.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6FFF-766B-AF0D-F0C2
+// uses-cert: stamp-file GOLD E582-5D62-A501-3F7B
 /// @file
 /// Stand-ins for the attach, the library and the scheduler, sharing one
 /// log so that the order of erases and yields can be checked.
@@ -56,8 +56,17 @@ struct Erases {
     platform::PlatformStatus result{};
 };
 
+/// What runs inside the calls of the library, when set.
+// uses-cert: stamp GOLD D092-CD05-998E-5E3E
+struct Hooks {
+    /// Runs inside formatEmpty.
+    std::function<void()> formatting;
+    /// Runs inside mount.
+    std::function<void()> mounting;
+};
+
 /// Library that logs each call and fails the ones it is told to.
-// uses-cert: stamp GOLD 4C41-2CB6-ED0A-37E7
+// uses-cert: stamp GOLD 7B9D-4A8C-7660-61A3
 class FakeLittleFs final : public storage_shell::ILittleFsApi {
 public:
     // uses-cert: stamp GOLD ACCD-B0BD-ACB5-9416
@@ -90,19 +99,25 @@ public:
         return erases.result;
     }
 
-    // uses-cert: stamp GOLD 2C25-EEE2-B717-B6F4
+    // uses-cert: stamp GOLD 77EB-D607-6C01-7EE5
     [[nodiscard]] platform::PlatformStatus formatEmpty(
         const storage::PartitionHandle&) override
     {
         log.push_back("format");
+        if (during.formatting) {
+            during.formatting();
+        }
         return formatResult;
     }
 
-    // uses-cert: stamp GOLD 0527-CDCA-0B23-5025
+    // uses-cert: stamp GOLD 081F-E12B-61C2-D021
     [[nodiscard]] platform::PlatformStatus mount(
         const storage::PartitionHandle&) override
     {
         log.push_back("mount");
+        if (during.mounting) {
+            during.mounting();
+        }
         return mountResult;
     }
 
@@ -124,6 +139,8 @@ public:
     std::vector<std::string> log;
     mutable Reading reading;
     Erases erases;
+    /// Runs inside formatEmpty and mount.
+    Hooks during;
     platform::PlatformResult<core::FlashRegion> region{storage::kU3FsRegion};
     platform::PlatformStatus formatResult{};
     platform::PlatformStatus mountResult{};

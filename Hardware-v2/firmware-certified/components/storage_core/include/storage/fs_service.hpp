@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9A2F-1AFC-8F9C-2D7B
+// uses-cert: stamp-file GOLD 5E0F-AE4D-FA3D-E297
 /// @file
 /// The one owner of the filesystem: it mounts on the step of the services,
 /// formats on the fs task, and serves files and state to every task.
@@ -17,6 +17,7 @@
 #include "storage/fs_job.hpp"
 #include "storage/fs_mount.hpp"
 #include "storage/fs_state.hpp"
+#include "storage/fs_timing_recorder.hpp"
 #include "storage/ota_state.hpp"
 #include "storage/snapshot_box.hpp"
 #include "storage/u3_probe.hpp"
@@ -24,11 +25,11 @@
 namespace storage {
 
 /// Serialises mount, format and files.
-// uses-cert: stamp GOLD D433-3BEF-98C5-91D3
+// uses-cert: stamp GOLD B8E6-420E-0778-7025
 class FsService final : public IFileStore {
 public:
     /// What the service works with. All must outlive it.
-    // uses-cert: stamp GOLD 99C7-826D-7351-EE3C
+    // uses-cert: stamp GOLD E427-53B2-89BA-9BCD
     struct Parts {
         /// Decides, mounts and formats.
         FsMount& mount;
@@ -42,6 +43,8 @@ public:
         const IOtaState& ota;
         /// Carries a format to the fs task.
         IFsJobQueue& jobs;
+        /// The measures of this boot.
+        FsTimingRecorder& timing;
     };
 
     /// Takes the parts without touching them.
@@ -67,9 +70,9 @@ public:
     [[nodiscard]] std::expected<void, FsRequestError> requestFormat(
         const platform::ExplicitCommand& command);
 
-    /// The latest state. It does not block on a mount or a format.
-    // uses-cert: stamp GOLD 2635-5AB8-DAEB-7057
-    [[nodiscard]] FsSnapshot snapshot() const { return box_.read(); }
+    /// The latest state, with the measures as they are now. It does not
+    /// block on a mount or a format.
+    [[nodiscard]] FsSnapshot snapshot() const;
 
     [[nodiscard]] std::expected<ReplaceOutcome, FsFileError> replace(
         const FileName& name, std::span<const std::uint8_t> data) override;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 465E-CDD8-4B7C-EF0F
+// uses-cert: stamp-file GOLD E9BF-9838-8321-2775
 /// @file
 /// Host tests of the verdict of U3 after the boot, over the real filesystem
 /// service on a fake volume.
@@ -9,6 +9,7 @@
 
 #include <gtest/gtest.h>
 
+#include "stepped_clock.hpp"
 #include "boot/boot_constants.hpp"
 #include "command_key_for_tests.hpp"
 #include "diag/diag_registry.hpp"
@@ -40,16 +41,17 @@ using u3_watch_test::FakeIdentity;
 using u3_watch_test::goodLook;
 
 /// What the filesystem service works on.
-// uses-cert: stamp GOLD 4B74-015D-6603-E560
+// uses-cert: stamp GOLD 5C24-735F-4704-8884
 struct FakeStorage {
     storage_test::FakeFsVolume volume;
     storage_test::FakeFileIo io;
     storage_test::FakeOtaState ota;
     storage_test::FakeFsJobQueue jobs;
+    storage_test::Timing timing;
 };
 
 /// The watch over a service whose volume is a fake.
-// uses-cert: stamp GOLD 6C5F-AAB4-3BD9-9333
+// uses-cert: stamp GOLD 6A82-1B4B-6F8D-E68F
 struct Rig {
     // uses-cert: stamp GOLD 786D-534E-997F-C2F5
     Rig()
@@ -122,7 +124,8 @@ struct Rig {
     storage::FsService service{{.mount = mount, .files = files,
                                 .volume = fakes.volume,
                                 .io = fakes.io, .ota = fakes.ota,
-                                .jobs = fakes.jobs}};
+                                .jobs = fakes.jobs,
+                                .timing = fakes.timing.recorder}};
     diag::FlashU3Check flash;
     FakeIdentity identity;
     diag::U3Watch watch{flash, service, identity};

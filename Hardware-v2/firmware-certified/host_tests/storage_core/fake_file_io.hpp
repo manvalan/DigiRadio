@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD 7BEE-0858-5E2B-0D31
+// uses-cert: stamp-file GOLD ABF9-2968-AFBE-70DA
 /// @file
 /// Files of a volume kept in memory, with faults on request.
 #pragma once
 
+#include <functional>
 #include <algorithm>
 #include <cstdint>
 #include <map>
@@ -17,7 +18,7 @@ namespace storage_test {
 using Content = std::vector<std::uint8_t>;
 
 /// In-memory IFileIo that counts its writes.
-// uses-cert: stamp GOLD B94A-6D8A-7D5B-0092
+// uses-cert: stamp GOLD F53A-2E0C-1179-E531
 class FakeFileIo final : public storage::IFileIo {
 public:
     [[nodiscard]] std::expected<std::optional<core::Size<core::bytes>>,
@@ -83,11 +84,14 @@ public:
         return storage::FileCount{files.size()};
     }
 
-    // uses-cert: stamp GOLD 17F4-33CA-E9CD-768A
+    // uses-cert: stamp GOLD 78EF-E872-C396-570F
     [[nodiscard]] std::expected<void, storage::FsFileError> removeLeftovers()
         override
     {
         ++cleanups;
+        if (duringCleanup) {
+            duringCleanup();
+        }
         temps.clear();
         return {};
     }
@@ -96,6 +100,8 @@ public:
     std::map<std::string, Content, std::less<>> temps;
     int writes = 0;
     int cleanups = 0;
+    /// Runs inside removeLeftovers, when set.
+    std::function<void()> duringCleanup;
     std::expected<void, storage::FsFileError> writeResult{};
     std::expected<void, storage::FsFileError> commitResult{};
 };

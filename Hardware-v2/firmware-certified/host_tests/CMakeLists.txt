@@ -2157,7 +2157,13 @@ target_sources(storage_core PRIVATE
   ../components/storage_core/src/fs_service.cpp)
 
 target_sources(storage_core PRIVATE
-  ../components/storage_core/src/fs_worker.cpp)
+  ../components/storage_core/src/fs_worker.cpp
+  ../components/storage_core/src/fs_timing_recorder.cpp
+  ../components/storage_core/src/stack_gauge.cpp)
+
+add_executable(fs_timing_tests storage_core/fs_timing_tests.cpp)
+target_link_libraries(fs_timing_tests PRIVATE storage_core GTest::gtest_main)
+add_test(NAME fs_timing_tests COMMAND fs_timing_tests)
 
 add_executable(fs_worker_tests storage_core/fs_worker_tests.cpp)
 target_include_directories(fs_worker_tests PRIVATE platform_core)
@@ -2234,7 +2240,8 @@ add_test(NAME fs_format_endpoint_tests COMMAND fs_format_endpoint_tests)
 add_library(storage_health
   ../components/storage_health/src/fs_health_section.cpp
   ../components/storage_health/src/fs_diag_check.cpp
-  ../components/storage_health/src/fs_control.cpp)
+  ../components/storage_health/src/fs_control.cpp
+  ../components/storage_health/src/fs_task_gauges.cpp)
 target_include_directories(storage_health PUBLIC
   ../components/storage_health/include)
 target_link_libraries(storage_health PUBLIC storage_core boot_core net_api)

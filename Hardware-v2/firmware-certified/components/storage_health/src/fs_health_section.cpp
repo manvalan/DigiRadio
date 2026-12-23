@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 03BC-38EB-481B-35C8
+// uses-cert: stamp-file GOLD 39E6-5059-1331-2662
 /// @file
 /// Fields of the "fs" object, in the order the card shows them.
 #include "storage_health/fs_health_section.hpp"
@@ -51,10 +51,44 @@ void addRoom(boot::JsonObjectBuilder& json,
                    static_cast<std::uint64_t>(usage->used().value()));
 }
 
+/// Writes a measure in its own unit, or null when it was not taken.
+template <typename Measure>
+// uses-cert: stamp GOLD 6C07-50E1-A078-DEEA
+void addMeasure(boot::JsonObjectBuilder& json, std::string_view name,
+                const std::optional<Measure>& value)
+{
+    if (value) {
+        json.addNumber(name, static_cast<std::uint64_t>(value->value()));
+    } else {
+        json.addLiteral(name, kNull);
+    }
+}
+
+/// Writes the durations.
+// uses-cert: stamp GOLD 6591-ACE8-833C-9FD8
+void addTimings(boot::JsonObjectBuilder& json,
+                const storage::FsTimings& timings)
+{
+    addMeasure(json, kFormatMsField, timings.format);
+    addMeasure(json, kBlockMaxMsField, timings.blockMax);
+    addMeasure(json, kTailMsField, timings.tail);
+    addMeasure(json, kMountMsField, timings.mount);
+}
+
+/// Writes the figures of the tasks.
+// uses-cert: stamp GOLD FECD-FE10-7E95-8820
+void addFigures(boot::JsonObjectBuilder& json, const FsTaskFigures& figures)
+{
+    addMeasure(json, kSilenceMsField, figures.silenceMax);
+    addMeasure(json, kStackFsField, figures.stackFreeFs);
+    addMeasure(json, kStackServicesField, figures.stackFreeServices);
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD 2424-CC08-119A-4110
-std::string renderFsMember(const storage::FsSnapshot& snapshot)
+// uses-cert: stamp GOLD 89C2-8697-2B34-25E7
+std::string renderFsMember(const storage::FsSnapshot& snapshot,
+                           const FsTaskFigures& figures)
 {
     boot::JsonObjectBuilder json;
     json.addText(kTargetField,
@@ -65,6 +99,8 @@ std::string renderFsMember(const storage::FsSnapshot& snapshot)
                  kReasonNames[std::to_underlying(snapshot.diag.reason)]);
     addId(json, snapshot.diag);
     addRoom(json, snapshot.usage);
+    addTimings(json, snapshot.timings);
+    addFigures(json, figures);
     return json.str();
 }
 
@@ -74,10 +110,10 @@ boot::SectionName FsHealthSection::name() const
     return boot::SectionName::fixed(kSectionName);
 }
 
-// uses-cert: stamp GOLD 58AA-6CA9-6B2D-531E
+// uses-cert: stamp GOLD BAB0-D998-2F26-650E
 std::optional<boot::SectionValue> FsHealthSection::renderValue() const
 {
-    return boot::sectionValueOrNone(renderFsMember(source_.snapshot()));
+    return boot::sectionValueOrNone(renderFsMember(source_.snapshot(), {}));
 }
 
 }  // namespace storage_health

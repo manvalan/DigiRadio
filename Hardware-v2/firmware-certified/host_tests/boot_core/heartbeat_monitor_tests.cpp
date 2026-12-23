@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5E85-25B3-E6C4-9ABD
+// uses-cert: stamp-file GOLD 342D-6A73-B980-273A
 /// @file
 /// Host tests of the heartbeat monitor that watches the boot tasks.
 
@@ -254,4 +254,24 @@ TEST_F(HeartbeatMonitorTest, RegistrationAndStuckQueriesAgreeAcrossThreads)
     });
     registrar.join();
     watcher.join();
+}
+
+// uses-cert: stamp GOLD BFF0-772C-2785-A3AD
+TEST_F(HeartbeatMonitorTest, LongestSilenceIsUnknownWithoutABeat)
+{
+    EXPECT_FALSE(monitor_.longestSilence(boot::TaskId::Fs));
+    ASSERT_TRUE(monitor_.registerTask(boot::TaskId::Fs, at(kRegisteredAt)));
+    EXPECT_FALSE(monitor_.longestSilence(boot::TaskId::Fs));
+}
+
+// uses-cert: stamp GOLD 7CB3-059C-0485-B711
+TEST_F(HeartbeatMonitorTest, KeepsTheLongestSilenceNotTheLast)
+{
+    const Delay longGap = boot::kHeartbeatTimeout * 2;
+    const Delay shortGap{1};
+    ASSERT_TRUE(monitor_.registerTask(boot::TaskId::Fs, at(kRegisteredAt)));
+    const auto first = at(kRegisteredAt) + longGap;
+    ASSERT_TRUE(monitor_.beat(boot::TaskId::Fs, first));
+    ASSERT_TRUE(monitor_.beat(boot::TaskId::Fs, first + shortGap));
+    EXPECT_EQ(monitor_.longestSilence(boot::TaskId::Fs), longGap);
 }

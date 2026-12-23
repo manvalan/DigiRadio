@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DD06-4461-F768-741D
+// uses-cert: stamp-file GOLD 7742-6930-495D-1E5C
 /// @file
 /// The services loop of the board and the filesystem it serves: the volume
 /// on U3, the fs task and what health and diag read of them.
@@ -16,10 +16,14 @@
 #include "storage/file_store.hpp"
 #include "storage/fs_mount.hpp"
 #include "storage/fs_service.hpp"
+#include "storage/fs_timing_recorder.hpp"
+#include "storage/stack_gauge.hpp"
 #include "storage/fs_worker.hpp"
 #include "storage_health/boot_ota_state.hpp"
+#include "storage_health/fs_task_gauges.hpp"
 #include "storage_shell/freertos_fs_queue.hpp"
 #include "storage_shell/idf_littlefs_api.hpp"
+#include "storage_shell/idf_stack_gauge.hpp"
 #include "storage_shell/littlefs_volume.hpp"
 #include "storage_shell/monitor_heartbeat.hpp"
 #include "storage_shell/posix_file_io.hpp"
@@ -56,8 +60,27 @@ struct FsSignals {
     storage_health::BootOtaState ota;
 };
 
+/// What is measured of the filesystem and of its two tasks.
+// uses-cert: stamp GOLD 18A0-F673-3F8D-20CC
+struct FsGauges {
+    /// Both must outlive the gauges.
+    FsGauges(const boot::HeartbeatMonitor& monitor,
+             const storage::IClock& clock) noexcept;
+
+    /// Asks FreeRTOS about the calling task.
+    storage_shell::IdfStackGauge stack;
+    /// Sampled by the fs task.
+    storage::StackMark fsTask;
+    /// Sampled by the services task.
+    storage::StackMark services;
+    /// Durations of mounts, erases and formats.
+    storage::FsTimingRecorder timing;
+    /// The figures of the two tasks.
+    storage_health::FsTaskGauges tasks;
+};
+
 /// The volume on U3 and the one owner of it.
-// uses-cert: stamp GOLD 5A85-212F-71D2-0497
+// uses-cert: stamp GOLD 4529-F5B6-2EBF-3D00
 struct FsCore {
     /// Only an ID that the probe read from an idle U3 is attached.
     FsCore(FsSide& side, const storage::U3Probe& probe) noexcept;
@@ -73,20 +96,22 @@ struct FsCore {
 };
 
 /// The persistent fs task, which runs the formats.
-// uses-cert: stamp GOLD 2654-2ADC-B84C-2E16
+// uses-cert: stamp GOLD 3C0A-FEC6-518A-0F75
 struct FsRunner {
     /// Builds the task; starts nothing.
-    FsRunner(FsSignals& signals, FsCore& core, Link& link,
+    FsRunner(FsSide& side, FsCore& core, Link& link,
              const boot::IRunCondition& run) noexcept;
 
     /// One round of the task.
     storage::FsWorker worker;
+    /// The round, followed by the sample of the stack.
+    storage::StackSampledWork sampled;
     /// The supervised task.
     boot_shell::PeriodicTask task;
 };
 
 /// What exists once U3 has been looked at.
-// uses-cert: stamp GOLD 7171-A2FE-A44F-D380
+// uses-cert: stamp GOLD 95F8-E0E6-23FF-7AC6
 struct FsStack {
     /// Builds the volume and the task over the side.
     FsStack(FsSide& side, const storage::U3Probe& probe, Link& link,
@@ -100,7 +125,7 @@ struct FsStack {
 
 /// The filesystem of the board. Its tick is the short step of the services
 /// loop.
-// uses-cert: stamp GOLD AE61-2462-ED04-C3C6
+// uses-cert: stamp GOLD C679-6DD4-F597-EE3B
 struct FsSide final : public core::IPeriodic {
     /// Builds what exists before the look at U3; touches nothing. U3 must
     /// outlive the filesystem.
@@ -124,6 +149,8 @@ struct FsSide final : public core::IPeriodic {
     FsFlash flash;
     /// Queue, heartbeat and update state.
     FsSignals signals;
+    /// Durations, silence and stacks.
+    FsGauges gauges;
     /// The volume and the task, from the start on.
     std::optional<FsStack> stack;
     /// The service, for the other tasks, once the stack is whole.
@@ -132,7 +159,7 @@ struct FsSide final : public core::IPeriodic {
 
 /// The "fs" member of the health card. The web side holds it, so it is bound
 /// to the filesystem once that exists, before any task starts.
-// uses-cert: stamp GOLD 793C-96FD-F082-7E3A
+// uses-cert: stamp GOLD 97F2-81BD-148B-6A41
 class FsHealthCard final : public boot::IHealthSection {
 public:
     /// Reads the given side, which must outlive the card.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 497A-7771-E5A6-B437
+// uses-cert: stamp-file GOLD 1903-02FF-0F13-1D10
 /// @file
 /// Heartbeat monitor that detects a boot task that has stopped running.
 #pragma once
@@ -39,7 +39,7 @@ enum class MonitorError { TableFull, AlreadyRegistered, UnknownTask };
 /// than kHeartbeatTimeout is stuck. The table never allocates memory. One
 /// monitor is shared by the tasks that beat and the task that watches, so
 /// every public call holds the mutex while it reads or writes the table.
-// uses-cert: stamp GOLD 1076-F502-BD82-210E
+// uses-cert: stamp GOLD 155A-6B90-E898-646F
 class HeartbeatMonitor {
 public:
     /// Starts supervising a task; its timeout counts from now.
@@ -50,17 +50,25 @@ public:
     [[nodiscard]] std::expected<void, MonitorError> beat(
         TaskId task, core::Instant<core::ms> now) noexcept;
 
+    /// The longest time a task went between two beats, the first one
+    /// counted from its registration. Empty before its first beat, and for
+    /// a task that is not supervised. A query only.
+    [[nodiscard]] std::optional<core::Delay<core::ms>> longestSilence(
+        TaskId task) const noexcept;
+
     /// True when some supervised task has been silent past the timeout.
     [[nodiscard]] bool anyStuck(core::Instant<core::ms> now) const noexcept;
 
 private:
     /// Last heartbeat of one supervised task.
-    // uses-cert: stamp GOLD F26D-2EF3-C77C-5D28
+    // uses-cert: stamp GOLD 8B5B-EB33-23F7-CD94
     struct Entry {
         /// Task this entry supervises.
         TaskId task;
         /// Instant of the last heartbeat, or of the registration.
         core::Instant<core::ms> lastBeat{core::Delay<core::ms>{0}};
+        /// Longest silence that a beat has ended.
+        std::optional<core::Delay<core::ms>> longest{};
     };
 
     [[nodiscard]] std::optional<std::size_t> findEntry(

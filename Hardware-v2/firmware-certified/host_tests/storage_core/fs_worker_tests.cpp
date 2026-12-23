@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9221-6111-7A66-5860
+// uses-cert: stamp-file GOLD 1DF0-6321-C193-E690
 /// @file
 /// Host tests of the format off the services loop: the step only queues it,
 /// the fs task runs it, and nothing waits for an erase meanwhile.
@@ -8,6 +8,7 @@
 
 #include <gtest/gtest.h>
 
+#include "stepped_clock.hpp"
 #include "command_key_for_tests.hpp"
 #include "fake_file_io.hpp"
 #include "fake_fs_job_queue.hpp"
@@ -34,9 +35,19 @@ const platform::ExplicitCommand kPerson =
 
 constexpr core::Instant<core::ms> kNow{core::Delay<core::ms>{0}};
 
+/// The fakes under the service.
+// uses-cert: stamp GOLD 2638-B1FF-3406-A5B4
+struct Fakes {
+    storage_test::FakeFsVolume volume;
+    storage_test::FakeFileIo io;
+    storage_test::FakeOtaState ota;
+    storage_test::Timing timing;
+    storage_test::FakeFsJobQueue jobs;
+};
+
 /// A service with its worker, over a U3 that does not mount.
-// uses-cert: stamp GOLD 6346-BEBF-BF97-9586
-struct Rig {
+// uses-cert: stamp GOLD 4165-5852-4ED5-AFAB
+struct Rig : Fakes {
     // uses-cert: stamp GOLD 1174-CE08-1966-363A
     Rig()
     {
@@ -63,15 +74,12 @@ struct Rig {
         storage::FsWorker{jobs, service}.tick(kNow);
     }
 
-    storage_test::FakeFsVolume volume;
-    storage_test::FakeFileIo io;
-    storage_test::FakeOtaState ota;
-    storage_test::FakeFsJobQueue jobs;
     storage::FsMount mount{volume};
     storage::FileStore files{io, volume};
     storage::FsService service{{.mount = mount, .files = files,
                                 .volume = volume, .io = io, .ota = ota,
-                                .jobs = jobs}};
+                                .jobs = jobs,
+                                .timing = timing.recorder}};
 };
 
 // uses-cert: stamp GOLD CF1F-2198-6CAF-B9DA
