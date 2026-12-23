@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6A93-28F0-B7FB-9CA7
+// uses-cert: stamp-file GOLD 707F-27AB-F62F-5662
 /// @file
 /// Syntax tokens, member names and value names of the JSON the device sends.
 #pragma once
@@ -309,6 +309,18 @@ constexpr char kJsonConfirmWindowField[] = "confirm_window_s";
 
 /// Member with the consent to confirm the running image.
 constexpr char kJsonConfirmConsentField[] = "confirm_consent";
+
+/// Member with who gave the consent in force.
+constexpr char kJsonConfirmConsentFromField[] = "confirm_consent_from";
+
+/// Nobody: the consent is withheld.
+constexpr char kJsonConsentFromNone[] = "none";
+
+/// The owner, on the consent route.
+constexpr char kJsonConsentFromLocal[] = "local";
+
+/// The yes of the release site.
+constexpr char kJsonConsentFromSite[] = "site";
 
 /// Member with the write that marks the boot as stable.
 constexpr char kJsonConfirmStableWriteField[] = "confirm_stable_write";

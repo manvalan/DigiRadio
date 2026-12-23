@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 2109-77AE-CD6F-418B
+// uses-cert: stamp-file GOLD 35DB-49F8-16F5-0BEA
 /// @file
 /// Limits of the safe image and comparison of two networks.
 
 #include "boot/safe_copy_credentials.hpp"
 
+#include <optional>
 #include <utility>
 
 #include "boot/safe_mirror_constants.hpp"
@@ -39,21 +40,39 @@ bool safePassword(std::string_view password) noexcept
 }
 
 /// Any refusal of the station rules is one the safe image would not take.
-// uses-cert: stamp GOLD D2EB-79BA-4A60-6101
+// uses-cert: stamp GOLD 03D7-D9D5-CA52-36F6
 MirrorOutcome refused(CredError error) noexcept
 {
     static_cast<void>(error);
-    return MirrorOutcome::TooLong;
+    return MirrorOutcome::Unfit;
+}
+
+/// Why the safe image cannot take the network, none when it can. The name
+/// is told before the key.
+// uses-cert: stamp GOLD FB99-CB38-CE13-AEDC
+std::optional<MirrorOutcome> unfitness(std::string_view ssid,
+                                       std::string_view password) noexcept
+{
+    if (ssid.size() > kSafeImageSsidMaxBytes) {
+        return MirrorOutcome::SsidTooLong;
+    }
+    if (password.size() == kWifiPskHexDigits) {
+        return MirrorOutcome::KeyIsHex64;
+    }
+    if (!safeName(ssid) || !safePassword(password)) {
+        return MirrorOutcome::Unfit;
+    }
+    return std::nullopt;
 }
 
 }  // namespace
 
-// uses-cert: stamp GOLD E18C-25B5-D60E-729F
+// uses-cert: stamp GOLD 99BF-040A-F894-E3B4
 std::expected<SafeCopyCredentials, MirrorOutcome> SafeCopyCredentials::make(
     std::string_view ssid, std::string_view password)
 {
-    if (!safeName(ssid) || !safePassword(password)) {
-        return std::unexpected(MirrorOutcome::TooLong);
+    if (const auto why = unfitness(ssid, password)) {
+        return std::unexpected(*why);
     }
     return WifiCredentials::create(ssid, password)
         .transform_error(refused)
@@ -62,13 +81,13 @@ std::expected<SafeCopyCredentials, MirrorOutcome> SafeCopyCredentials::make(
         });
 }
 
-// uses-cert: stamp GOLD AD99-CCDF-03FD-179E
+// uses-cert: stamp GOLD 3981-8BB4-73A0-4B78
 const WifiCredentials& SafeCopyCredentials::network() const noexcept
 {
     return network_;
 }
 
-// uses-cert: stamp GOLD 719E-6A0F-5806-CA0F
+// uses-cert: stamp GOLD 5CFE-D12A-A020-5AD8
 SafeCopyCredentials::SafeCopyCredentials(WifiCredentials network) noexcept
     : network_(std::move(network))
 {

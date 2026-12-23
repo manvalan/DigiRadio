@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1FE7-0095-BD1F-4E03
+// uses-cert: stamp-file GOLD 9193-41F9-29DD-9036
 /// @file
 /// Host tests of the confirm task: it starts one task, beats, checks and asks
 /// the application at each period, and never confirms before the window.
@@ -198,7 +198,7 @@ protected:
 
 /// Starting the task creates one task with the confirm name, the approved
 /// stack and the approved priority.
-// uses-cert: stamp GOLD 88E1-D58C-1672-22FD
+// uses-cert: stamp GOLD 5226-2920-CFF0-9E8F
 TEST_F(ConfirmTaskFixture, StartCreatesTheConfirmTask)
 {
     const auto run = untilPeriods(0);
@@ -207,8 +207,16 @@ TEST_F(ConfirmTaskFixture, StartCreatesTheConfirmTask)
     ASSERT_TRUE(tasks_.started().has_value());
     EXPECT_STREQ(tasks_.started()->name, boot_shell::kConfirmTaskName);
     EXPECT_EQ(tasks_.started()->stackWords,
-              boot_shell::kConfirmTaskStackWords);
+              boot_shell::kConfirmTaskStackBytes);
     EXPECT_EQ(tasks_.started()->priority, boot_shell::kConfirmTaskPriority);
+}
+
+/// The size is not lowered without a measure on the board.
+// uses-cert: stamp GOLD EC97-691C-B4B5-1E2D
+TEST_F(ConfirmTaskFixture, TheStackStaysUntilItIsMeasured)
+{
+    EXPECT_EQ(boot_shell::kConfirmTaskStackBytes,
+              boot_shell_test::kExpectedConfirmStackBytes);
 }
 
 /// A task the system refuses to create is reported, not hidden.
