@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D091-B008-A236-2148
+// uses-cert: stamp-file GOLD DD30-C75A-04F2-8738
 /// @file
 /// Fakes of one whole board and the fixture that wires the application over
 /// them, shared by the host tests of the start order.
@@ -15,6 +15,7 @@
 #include "boot/button.hpp"
 #include "boot/health_report.hpp"
 #include "../instant_at.hpp"
+#include "brownout_fakes.hpp"
 #include "fakes.hpp"
 #include "fakes_io.hpp"
 #include "self_test_fixtures.hpp"
@@ -42,9 +43,31 @@ inline boot::HealthReport healthAt(core::Delay<core::ms> uptime)
     return report;
 }
 
+/// Fakes of the brownout count, on a call log of their own so that they do
+/// not enter the order the start tests read.
+// uses-cert: stamp GOLD BD1F-6341-AF19-F7E6
+class BrownoutFakes {
+public:
+    /// What the start counts a brownout with.
+    // uses-cert: stamp GOLD 2097-1F51-2E7B-E2F5
+    [[nodiscard]] boot::BrownoutSources sources()
+    {
+        return boot::BrownoutSources{resets, log, tally};
+    }
+
+    /// Calls made to the reset history below.
+    fakes::CallLog calls;
+    /// Reset cause the count reads.
+    fakes::FakeResetHistory resets{calls};
+    /// Persistent counter.
+    fakes::FakeBrownoutLog log;
+    /// Count of this boot.
+    boot::BrownoutTally tally;
+};
+
 /// Fakes of the recovery window: the button, the wait, the slots and the
 /// boot control.
-// uses-cert: stamp GOLD 331B-1B6D-9E87-A32D
+// uses-cert: stamp GOLD BEBA-1783-FB55-8B1A
 class RecoveryFakes {
 public:
     /// Binds the fakes to the log, with a button that reads the given level.
@@ -55,11 +78,11 @@ public:
     }
 
     /// Collaborators of the recovery window, as the application takes them.
-    // uses-cert: stamp GOLD 9D12-0C77-CB9D-AE55
+    // uses-cert: stamp GOLD 8C42-3E33-7C61-9364
     [[nodiscard]] boot::RecoveryServices services()
     {
         return boot::RecoveryServices{button, delay, slots, control,
-                                      safeReturn};
+                                      safeReturn, brownouts.sources()};
     }
 
     fakes::FakeButton button;
@@ -67,6 +90,8 @@ public:
     fakes::FakeSlotTable slots;
     fakes::FakeBootControl control;
     boot::SafeReturnStatusCell safeReturn;
+    /// Brownout count of the board.
+    BrownoutFakes brownouts;
 };
 
 /// Fakes of the network start: the credentials, the station and the server.

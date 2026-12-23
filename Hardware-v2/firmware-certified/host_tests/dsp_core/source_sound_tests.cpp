@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4480-B085-53DD-C0F2
+// uses-cert: stamp-file GOLD CFA6-D143-979F-3045
 /// @file
 /// Host tests of the one command that writes the sound of a source.
 
@@ -7,6 +7,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "dsp/audio_constants.hpp"
 #include "dsp/cell_read.hpp"
 #include "dsp_test_constants.hpp"
 #include "eq_test_constants.hpp"
@@ -52,7 +53,7 @@ std::int32_t held(TaskBench& bench, std::uint16_t cell)
 
 /// One command writes both groups of bands, the trim, the loudness and the
 /// enhancer.
-// uses-cert: stamp GOLD FFA0-15CA-FF1B-7FCC
+// uses-cert: stamp GOLD 59BE-0B65-4D08-BEE7
 TEST(SourceSound, WritesTheWholeSoundInOneCommand)
 {
     TaskBench bench;
@@ -65,7 +66,7 @@ TEST(SourceSound, WritesTheWholeSoundInOneCommand)
               dsp::test::kRefWords.front());
     EXPECT_EQ(held(bench, dsp::test::kTrimBtLeftCell),
               dsp::test::kUnityCell);
-    EXPECT_EQ(held(bench, dsp::test::kLoudnessCell), dsp::test::kUnityCell);
+    EXPECT_EQ(held(bench, dsp::test::kLoudnessCell), dsp::kLoudnessFlat);
     EXPECT_EQ(held(bench, dsp::test::kEnhancerSwitchCell), 0);
 }
 

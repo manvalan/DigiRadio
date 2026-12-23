@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 3233-95F9-CC85-C58D
+// uses-cert: stamp-file GOLD E09A-2D9A-6295-98E9
 /// @file
 /// What one line of the BT1058 says, as a value.
 #pragma once
 
 #include <cstdint>
+#include <optional>
 #include <string>
 #include <string_view>
 
@@ -42,6 +43,10 @@ struct BtEvent {
     /// Value of the number, for DeviceStatus, A2dpStatus and Pair.
     std::uint32_t number;
 };
+
+/// The number a text is, or nothing when it is not a whole number.
+[[nodiscard]] std::optional<std::uint32_t> btNumber(
+    std::string_view text) noexcept;
 
 /// Reads one line, without its line end.
 [[nodiscard]] BtEvent parseBtLine(std::string_view line);

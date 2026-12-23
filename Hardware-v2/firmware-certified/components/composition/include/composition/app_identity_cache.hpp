@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F855-604C-279C-5E3B
+// uses-cert: stamp-file GOLD 5BFD-EE33-832E-7266
 /// @file
 /// Identity of the board for the health card, kept in memory.
 #pragma once
@@ -13,7 +13,7 @@ namespace composition {
 /// image is known when the cache is built; the EEPROM identifier is
 /// recorded by the start step that reads the EEPROM, before the HTTP
 /// server starts, so a read never touches a bus and never races a write.
-// uses-cert: stamp GOLD CA13-39BF-F9E5-2AD1
+// uses-cert: stamp GOLD 5B8E-359E-F714-0514
 class AppIdentityCache final : public boot::IAppIdentitySource {
 public:
     /// Starts with the running image and no identifier.
@@ -23,8 +23,8 @@ public:
     /// the card shows the serial number as unknown.
     void recordEui64(const std::optional<boot::Eui64>& eui64) noexcept;
 
-    /// The identity recorded so far; the chips stay not verified until the
-    /// services that verify them are composed.
+    /// The identity recorded so far; the chips are left not verified, as
+    /// ChipIdentitySource reads them from the diagnostics.
     [[nodiscard]] boot::AppIdentity identity() const override;
 
 private:

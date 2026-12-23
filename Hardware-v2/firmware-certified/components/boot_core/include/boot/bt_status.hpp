@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 69E8-E209-BCF8-CBDC
+// uses-cert: stamp-file GOLD D6A2-5162-F6AA-4297
 /// @file
 /// Where the Bluetooth module (BT1058) is, shared between the service that
 /// drives it and the health card that shows it.
@@ -9,6 +9,8 @@
 #include <mutex>
 #include <string>
 #include <string_view>
+
+#include "boot/bt_stream_format.hpp"
 
 namespace boot {
 
@@ -50,7 +52,7 @@ enum class BtStatus : std::uint8_t {
 /// The status of the Bluetooth module, written by its task and read by the
 /// HTTP task. The status is a single atomic value, so that neither side waits
 /// for the other; the version text is copied under a short lock.
-// uses-cert: stamp GOLD 2944-306B-7A84-683E
+// uses-cert: stamp GOLD 6B01-B9EE-4EEB-5E80
 class BtStatusCell {
 public:
     /// Starts at NotStarted.
@@ -84,6 +86,12 @@ public:
     /// That value; empty when PROFILE was never replaced.
     [[nodiscard]] std::string profileBefore() const;
 
+    /// Keeps what the module told of its audio stream.
+    void reportStream(const BtStreamReport& stream);
+
+    /// What was last kept; nothing known before the first.
+    [[nodiscard]] BtStreamReport stream() const;
+
 private:
     std::atomic<BtStatus> status_{BtStatus::NotStarted};
     /// The failure not yet overcome; NotStarted when there is none.
@@ -92,6 +100,7 @@ private:
     std::string firmware_;
     std::string profileRead_;
     std::string profileBefore_;
+    BtStreamReport stream_;
 };
 
 }  // namespace boot

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 058C-2D7F-F884-9FCD
+// uses-cert: stamp-file GOLD 755E-5347-89A2-5F8A
 /// @file
 /// Levels, waits and cell pairs of the audio controls. Values only: no
 /// function lives here.
@@ -6,6 +6,7 @@
 
 #include <cstdint>
 
+#include "dsp/cell_map_dynamics_constants.hpp"
 #include "dsp/cell_map_v5_constants.hpp"
 #include "dsp/cell_override.hpp"
 #include "dsp/dsp_constants.hpp"
@@ -49,6 +50,10 @@ constexpr std::int32_t kMuteClosed = 0;
 /// Word of a mute cell that passes the signal: 1.0 in 8.24.
 constexpr std::int32_t kMuteOpen = std::int32_t{1} << kFixedFractionBits;
 
+/// Words of the beep gate cell: 1.0 in 8.24 sounds the beep, 0 stops it.
+constexpr std::int32_t kBeepOn = std::int32_t{1} << kFixedFractionBits;
+constexpr std::int32_t kBeepOff = 0;
+
 /// Master volume cells.
 constexpr StereoCells kMasterVolCells{kCellMasterVolLeft, kCellMasterVolRight};
 
@@ -56,8 +61,12 @@ constexpr StereoCells kMasterVolCells{kCellMasterVolLeft, kCellMasterVolRight};
 constexpr StereoCells kSourceMuteCells{
     kCellSourceMuteLeft, kCellSourceMuteRight};
 
-/// Loudness level that leaves the sound as it is, at any volume: 0 dB.
-constexpr std::int32_t kLoudnessFlat = kMuteOpen;
+/// The word written when the loudness is off is the one the program ships.
+/// The owner decided on 23/12 that the loudness starts off.
+constexpr std::int32_t kLoudnessFlat = kShippedLoudnessSteer.value();
+static_assert(static_cast<std::uint16_t>(kCellLoudnessSteer) ==
+                  kCellLoudnessLevel,
+              "the loudness cell of the two maps must be the same");
 
 /// Bluetooth output mute cells.
 constexpr StereoCells kOutputMuteCells{

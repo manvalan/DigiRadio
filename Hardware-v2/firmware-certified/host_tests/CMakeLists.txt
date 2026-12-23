@@ -133,6 +133,7 @@ add_library(boot_core
   ../components/boot_core/src/endpoint_response.cpp
   ../components/boot_core/src/safe_slot.cpp
   ../components/boot_core/src/confirm_cycle.cpp
+  ../components/boot_core/src/reject_restart.cpp
   ../components/boot_core/src/analog_on_window.cpp
   ../components/boot_core/src/confirm_consent.cpp
   ../components/boot_core/src/consent_endpoint.cpp
@@ -148,6 +149,7 @@ add_library(boot_core
   ../components/boot_core/src/network_stack_status.cpp
   ../components/boot_core/src/safe_return_status.cpp
   ../components/boot_core/src/recovery_section.cpp
+  ../components/boot_core/src/brownout_tally.cpp
   ../components/boot_core/src/app_identity.cpp
   ../components/boot_core/src/board_ap_secret.cpp
   ../components/boot_core/src/no_access_path_policy.cpp
@@ -282,6 +284,19 @@ add_executable(confirm_cycle_tests boot_core/confirm_cycle_tests.cpp)
 target_link_libraries(confirm_cycle_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME confirm_cycle_tests COMMAND confirm_cycle_tests)
 
+add_executable(confirm_valid_image_tests
+  boot_core/confirm_valid_image_tests.cpp)
+target_link_libraries(confirm_valid_image_tests
+  PRIVATE boot_core GTest::gtest_main)
+add_test(NAME confirm_valid_image_tests COMMAND confirm_valid_image_tests)
+
+add_executable(confirm_reject_restart_tests
+  boot_core/confirm_reject_restart_tests.cpp)
+target_link_libraries(confirm_reject_restart_tests
+  PRIVATE boot_core GTest::gtest_main)
+add_test(NAME confirm_reject_restart_tests
+  COMMAND confirm_reject_restart_tests)
+
 add_executable(application_tests boot_core/application_tests.cpp)
 target_link_libraries(application_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME application_tests COMMAND application_tests)
@@ -314,6 +329,7 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/idf_ota_sink.cpp
   ../components/boot_shell/src/idf_boot_control.cpp
   ../components/boot_shell/src/nvs_reset_history.cpp
+  ../components/boot_shell/src/nvs_reject_restart_note.cpp
   ../components/boot_shell/src/idf_boot_button.cpp
   ../components/boot_shell/src/nvs_read_only_session.cpp
   ../components/boot_shell/src/safe_wifi_credentials.cpp
@@ -406,6 +422,13 @@ add_test(NAME nvs_wifi_prod_store_tests COMMAND nvs_wifi_prod_store_tests)
 add_executable(nvs_reset_history_tests boot_shell/nvs_reset_history_tests.cpp)
 target_link_libraries(nvs_reset_history_tests PRIVATE boot_shell_fakes GTest::gtest_main)
 add_test(NAME nvs_reset_history_tests COMMAND nvs_reset_history_tests)
+
+add_executable(nvs_reject_restart_note_tests
+  boot_shell/nvs_reject_restart_note_tests.cpp)
+target_link_libraries(nvs_reject_restart_note_tests
+  PRIVATE boot_shell_fakes GTest::gtest_main)
+add_test(NAME nvs_reject_restart_note_tests
+  COMMAND nvs_reject_restart_note_tests)
 
 add_executable(idf_boot_button_tests boot_shell/idf_boot_button_tests.cpp)
 target_link_libraries(idf_boot_button_tests PRIVATE boot_shell_fakes GTest::gtest_main)
@@ -880,6 +903,7 @@ add_executable(dsp_core_tests
   dsp_core/adau_registers_tests.cpp
   dsp_core/dsp_service_start_tests.cpp
   dsp_core/audio_controls_tests.cpp
+  dsp_core/audio_beep_tests.cpp
   dsp_core/audio_mailbox_tests.cpp
   dsp_core/bass_enhancer_startup_tests.cpp
   dsp_core/bridge_exchange_tests.cpp
@@ -3076,6 +3100,7 @@ add_executable(bt_a2dp_poll_tests bt1058/bt_a2dp_poll_tests.cpp)
 target_include_directories(bt_a2dp_poll_tests PRIVATE bt1058)
 target_link_libraries(bt_a2dp_poll_tests PRIVATE bt1058 GTest::gtest_main)
 add_test(NAME bt_a2dp_poll_tests COMMAND bt_a2dp_poll_tests)
+target_link_libraries(bt_service_tests PRIVATE composition)
 
 add_executable(bt_pair_flow_tests bt1058/bt_pair_flow_tests.cpp)
 target_include_directories(bt_pair_flow_tests PRIVATE bt1058)
@@ -3351,6 +3376,18 @@ target_include_directories(late_analog_control_tests PRIVATE power_core
 target_link_libraries(late_analog_control_tests PRIVATE composition
   GTest::gtest_main)
 add_test(NAME late_analog_control_tests COMMAND late_analog_control_tests)
+
+target_sources(composition PRIVATE
+  ../components/composition/src/late_restart_quiet.cpp)
+target_include_directories(composition PUBLIC ../components/services/include)
+
+add_executable(late_restart_quiet_tests
+  composition/late_restart_quiet_tests.cpp)
+target_include_directories(late_restart_quiet_tests PRIVATE power_core
+  platform_core)
+target_link_libraries(late_restart_quiet_tests PRIVATE composition
+  GTest::gtest_main)
+add_test(NAME late_restart_quiet_tests COMMAND late_restart_quiet_tests)
 
 target_sources(composition PRIVATE
   ../components/composition/src/power_side.cpp)
@@ -4239,3 +4276,29 @@ add_executable(bt_dsp_clock_adapter_tests
 target_link_libraries(bt_dsp_clock_adapter_tests PRIVATE bt_api
   GTest::gtest_main)
 add_test(NAME bt_dsp_clock_adapter_tests COMMAND bt_dsp_clock_adapter_tests)
+
+# P3: the stream format the BT1058 tells by itself.
+target_sources(bt1058 PRIVATE ../components/bt1058/src/bt_stream_record.cpp)
+add_executable(bt_stream_tests bt1058/bt_stream_tests.cpp)
+target_include_directories(bt_stream_tests PRIVATE bt1058)
+target_link_libraries(bt_stream_tests PRIVATE bt1058 GTest::gtest_main)
+add_test(NAME bt_stream_tests COMMAND bt_stream_tests)
+
+# The rate told by the service, as the diag check judges it.
+target_link_libraries(bt_stream_tests PRIVATE composition)
+
+add_executable(brownout_tally_tests boot_core/brownout_tally_tests.cpp)
+target_include_directories(brownout_tally_tests PRIVATE boot_core)
+target_link_libraries(brownout_tally_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME brownout_tally_tests COMMAND brownout_tally_tests)
+
+# ---- chip states of the health card, from the diagnostics ----------------
+target_sources(composition PRIVATE
+  ../components/composition/src/chip_identity_source.cpp)
+add_executable(chip_identity_source_tests
+  composition/chip_identity_source_tests.cpp)
+target_include_directories(chip_identity_source_tests PRIVATE diag_core
+  boot_core)
+target_link_libraries(chip_identity_source_tests PRIVATE composition net_api
+  GTest::gtest_main)
+add_test(NAME chip_identity_source_tests COMMAND chip_identity_source_tests)

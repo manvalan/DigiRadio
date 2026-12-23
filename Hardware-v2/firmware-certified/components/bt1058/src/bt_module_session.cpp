@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B2D5-5F53-4931-8924
+// uses-cert: stamp-file GOLD 3A45-FB39-B301-4891
 /// @file
 /// Conversation with a powered BT1058.
 
@@ -62,12 +62,18 @@ std::optional<BtOutgoing> pingLine(const BtLinkWatch& link,
 }
 
 /// The query of the A2DP state when it is due and the settings are done,
-/// else the ping when it is due.
-// uses-cert: stamp GOLD 09E8-5D4B-17D0-8767
+/// else the ping when it is due. A streaming module is left alone for the
+/// streaming period, unless a miss is to be confirmed or it is restarting.
+// uses-cert: stamp GOLD 5995-D09B-8A62-FA65
 std::optional<BtOutgoing> probeLine(const BtLinkWatch& link,
                                     ReconcileAction action,
-                                    core::Instant<core::ms> now)
+                                    core::Instant<core::ms> now,
+                                    A2dpState audio)
 {
+    if (audio == A2dpState::Streaming &&
+        action != ReconcileAction::AwaitRestart && link.isHeldBack(now)) {
+        return std::nullopt;
+    }
     if (action == ReconcileAction::Done && link.isQueryDue(now)) {
         return BtOutgoing{atLine(BtAtCommand::A2dpStatus),
                           BtCommandOwner::Poll};
@@ -91,7 +97,7 @@ std::optional<BtOutgoing> otherLine(std::optional<BtAtCommand> pending,
 /// The line of a ready module with no command in flight: the settings
 /// first, unless they wait for the DSP, then the order alone, then the
 /// pairing window, the audio, the query and the ping.
-// uses-cert: stamp GOLD A6BA-9B76-CA03-B24E
+// uses-cert: stamp GOLD 1042-D935-FC40-B538
 std::optional<BtOutgoing> readyLine(const BtSettingsSupervisor& settings,
                                     const BtSessionFeatures& extras,
                                     const BtLinkWatch& link,
@@ -106,17 +112,21 @@ std::optional<BtOutgoing> readyLine(const BtSettingsSupervisor& settings,
         return own;
     }
     return otherLine(extras.link.pairing().pending(), settings.action(),
-                     own ? own : probeLine(link, settings.action(), now));
+                     own ? own
+                         : probeLine(link, settings.action(), now,
+                                     extras.link.tracker().state()));
 }
 
-/// Records a line of the settings: after AT+REBOOT the ping waits.
-// uses-cert: stamp GOLD 71E3-942C-B077-9E39
+/// Records a line of the settings: after AT+REBOOT the ping waits and the
+/// format the module told before is forgotten.
+// uses-cert: stamp GOLD B21A-85E6-E30C-5E0B
 void markSettingsLine(BtSettingsSupervisor& settings, BtLinkWatch& link,
-                      core::Instant<core::ms> now)
+                      BtLinkFeatures& features, core::Instant<core::ms> now)
 {
     settings.markSent(now);
     if (settings.action() == ReconcileAction::AwaitRestart) {
         link.schedulePing(now, kBtRestartSettleMs);
+        features.forgetFormat();
     }
 }
 
@@ -172,7 +182,7 @@ void BtModuleSession::onEvent(const BtEvent& event, core::Instant<core::ms> now)
     }
 }
 
-// uses-cert: stamp GOLD D4BD-7F09-F3CF-3A0F
+// uses-cert: stamp GOLD 3BEB-95A6-3596-85E1
 void BtModuleSession::tick(core::Instant<core::ms> now, BtConditions at)
 {
     if (at.phase != phase_) {
@@ -180,8 +190,8 @@ void BtModuleSession::tick(core::Instant<core::ms> now, BtConditions at)
     }
     channel_.tick(now);
     routeAnswer(now);
-    extras_.link.tick(now);
-    extras_.job.tick(now, extras_.link.a2dp());
+    extras_.link.tick(now, at.dsp);
+    extras_.job.tick(now, extras_.link.tracker().state());
     if (phase_ == BtPhase::Ready) {
         settings_.tick(now, at.dsp);
     } else if (phase_ != BtPhase::WaitingModule) {
@@ -211,14 +221,14 @@ std::optional<BtOutgoing> BtModuleSession::nextLine(
     return readyLine(settings_, extras_, link_, now);
 }
 
-// uses-cert: stamp GOLD FD81-FFA9-6666-9426
+// uses-cert: stamp GOLD 7F6E-C79F-1CDE-0390
 void BtModuleSession::markWritten(const BtOutgoing& written,
                                   core::Instant<core::ms> now)
 {
     channel_.submit(written.owner, now, written.budget);
     switch (written.owner) {
         case BtCommandOwner::Settings:
-            markSettingsLine(settings_, link_, now);
+            markSettingsLine(settings_, link_, extras_.link, now);
             break;
         case BtCommandOwner::Pairing:
             extras_.link.markPairingSent();

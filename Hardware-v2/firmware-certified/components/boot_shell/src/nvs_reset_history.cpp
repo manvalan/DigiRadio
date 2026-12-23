@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 886E-79C5-E2CF-551D
+// uses-cert: stamp-file GOLD 9F26-1959-6AA4-7194
 /// @file
 /// Reset cause and abnormal-reset counter, from the chip reset code and the
 /// boot guard's NVS namespace.
@@ -33,20 +33,20 @@ std::expected<std::uint8_t, boot::HistoryError> countOrFailure(
 
 }  // namespace
 
-// uses-cert: stamp GOLD C82D-BDE9-1EC0-3E80
+// uses-cert: stamp GOLD BC44-F680-B3A8-2452
 NvsResetHistory::NvsResetHistory(IEspResetApi& reset, IEspNvsApi& nvs,
                                  const IEspAppApi& app) noexcept
     : reset_(reset), nvs_(nvs), app_(app)
 {
 }
 
-// uses-cert: stamp GOLD 3112-EF2D-22DA-4811
+// uses-cert: stamp GOLD A707-2CF8-3E29-15F0
 boot::ResetKind NvsResetHistory::lastReset() const noexcept
 {
     return boot::mapResetReason(rawResetFromChip(reset_.resetCauseCode()));
 }
 
-// uses-cert: stamp GOLD C367-3B53-E661-7E46
+// uses-cert: stamp GOLD DB55-1C73-0078-A686
 std::expected<std::uint8_t, boot::HistoryError> NvsResetHistory::abnormalCount()
     const noexcept
 {
@@ -63,7 +63,7 @@ std::expected<std::uint8_t, boot::HistoryError> NvsResetHistory::abnormalCount()
     return *stored;
 }
 
-// uses-cert: stamp GOLD EC08-45F7-27DF-90CA
+// uses-cert: stamp GOLD 9F5F-7FF1-AB5D-5BA0
 std::expected<void, boot::HistoryError> NvsResetHistory::storeAbnormalCount(
     std::uint8_t count) noexcept
 {
@@ -79,7 +79,43 @@ std::expected<void, boot::HistoryError> NvsResetHistory::storeAbnormalCount(
     return {};
 }
 
-// uses-cert: stamp GOLD B52A-AD25-13F3-0A7A
+// uses-cert: stamp GOLD F0FE-946D-BC6A-F05B
+std::expected<std::uint8_t, boot::HistoryError> NvsResetHistory::brownoutCount()
+    const noexcept
+{
+    const auto opened = nvs_.open(kBootGuardNamespace, NvsAccess::ReadOnly);
+    if (!opened) {
+        return countOrFailure(opened.error());
+    }
+    const EspResult<std::uint8_t> stored =
+        nvs_.getU8(*opened, kBrownoutCountKey);
+    nvs_.close(*opened);
+    if (!stored) {
+        return countOrFailure(stored.error());
+    }
+    return *stored;
+}
+
+// uses-cert: stamp GOLD 4DBF-113F-A24E-0F63
+std::expected<void, boot::HistoryError> NvsResetHistory::storeBrownoutCount(
+    std::uint8_t count) noexcept
+{
+    const auto opened = nvs_.open(kBootGuardNamespace, NvsAccess::ReadWrite);
+    if (!opened) {
+        return std::unexpected(boot::HistoryError::WriteFailed);
+    }
+    EspResult<void> written = nvs_.setU8(*opened, kBrownoutCountKey, count);
+    if (written) {
+        written = nvs_.commit(*opened);
+    }
+    nvs_.close(*opened);
+    if (!written) {
+        return std::unexpected(boot::HistoryError::WriteFailed);
+    }
+    return {};
+}
+
+// uses-cert: stamp GOLD 15E3-C90C-7722-15B8
 EspResult<std::uint8_t> NvsResetHistory::readCount(
     NvsSessionId session) const noexcept
 {
@@ -93,7 +129,7 @@ EspResult<std::uint8_t> NvsResetHistory::readCount(
     return nvs_.getU8(session, kAbnormalCountKey);
 }
 
-// uses-cert: stamp GOLD A38B-23C7-CCD2-C0B4
+// uses-cert: stamp GOLD 1355-E98D-926E-DA0B
 EspResult<bool> NvsResetHistory::isOfRunningImage(
     NvsSessionId session) const noexcept
 {
@@ -111,7 +147,7 @@ EspResult<bool> NvsResetHistory::isOfRunningImage(
 }
 
 /// A digest that cannot be read is written again.
-// uses-cert: stamp GOLD A5FC-BF8D-77F1-9B67
+// uses-cert: stamp GOLD F158-72B1-7D72-45C5
 EspResult<void> NvsResetHistory::bindRunningImage(
     NvsSessionId session) noexcept
 {
@@ -124,7 +160,7 @@ EspResult<void> NvsResetHistory::bindRunningImage(
 
 /// The count goes first: a power cut before the digest leaves a counter of
 /// another image, never the new image with the count of the old one.
-// uses-cert: stamp GOLD 347C-51D7-A501-7CF7
+// uses-cert: stamp GOLD 4CDD-56E9-1903-30EE
 EspResult<void> NvsResetHistory::writeCount(NvsSessionId session,
                                            std::uint8_t count) noexcept
 {
