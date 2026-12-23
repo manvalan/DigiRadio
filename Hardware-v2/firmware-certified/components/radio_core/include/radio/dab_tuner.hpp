@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6C8D-E709-C511-7C01
+// uses-cert: stamp-file GOLD C434-38C6-87D2-6FC8
 /// @file
 /// Tunes the DAB band and keeps what the chip says about the ensemble.
 #pragma once
@@ -28,7 +28,7 @@ namespace radio {
 /// never on a task stack. loadServiceList() and serviceList() move a
 /// ServiceList (about 2 KB) over the stack: give the calling task at least
 /// 8 KB.
-// uses-cert: stamp GOLD 6558-2764-0E3A-608C
+// uses-cert: stamp GOLD 4E91-F6B4-9A94-D7AA
 class DabTuner {
 public:
     /// The collaborators must outlive the tuner.
@@ -67,7 +67,9 @@ public:
     [[nodiscard]] RadioStatus loadServiceList();
 
     /// Asks whether the chip has a new service list and reads it when it
-    /// has. Ok, with the list unchanged, when there is nothing new.
+    /// has. Ok, with the list unchanged, when there is nothing new. The
+    /// chip tells of a list once: a read that fails is tried again at the
+    /// next call, until it works or the next tune.
     [[nodiscard]] RadioStatus refreshServiceList();
 
     /// The events read from the chip and not yet taken.
@@ -85,6 +87,7 @@ private:
     std::optional<ServiceList> list_;
     DabEventLog events_;
     std::array<std::uint8_t, kListReplyBytes> reply_{};
+    bool listPending_{false};
 };
 
 }  // namespace radio
