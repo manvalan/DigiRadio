@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3F7C-DA74-C7C5-A806
+// uses-cert: stamp-file GOLD 81EF-BC9A-56C6-91E2
 /// @file
 /// Composition of the ports of the routes: what the listener asks is brought
 /// to the radio and the DSP and recorded.
@@ -57,6 +57,16 @@ core::VolumeLevel savedVolumeOf(double db) noexcept
         static_cast<core::Level<core::ddB>::Rep>(std::lround(held))});
 }
 
+/// Whether a profile asks for another volume than the one shown, to the
+/// tenth of a decibel. The same one sent back, as with a change of the
+/// equalizer, is no volume command: it must not save a step of the ramp.
+// uses-cert: stamp GOLD B528-55AF-2564-C89B
+bool volumeMoved(const api::MasterView& asked,
+                 const api::MasterView& shown) noexcept
+{
+    return savedVolumeOf(asked.leftDb) != savedVolumeOf(shown.leftDb);
+}
+
 /// Whether the source is one of the two radio bands.
 // uses-cert: stamp GOLD CB77-974A-6945-AC38
 bool isRadioBand(svc::AudioSource source) noexcept
@@ -66,11 +76,12 @@ bool isRadioBand(svc::AudioSource source) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 4EE3-7992-CB93-2B5C
+// uses-cert: stamp GOLD 8EAC-C562-7B10-3987
 ListenerDesk::ListenerDesk(svc::ISourceSelect& selection,
                            svc::IListenerChoice& choice,
+                           svc::IResumeRamp& ramp,
                            const core::IMonotonicClock& clock) noexcept
-    : selection_(selection), choice_(choice), clock_(clock)
+    : selection_(selection), choice_(choice), ramp_(ramp), clock_(clock)
 {
 }
 
@@ -84,6 +95,12 @@ void ListenerDesk::stationChosen(const svc::TuneTarget& station,
     if (isRadioBand(selection_.current()) && selection_.select(band)) {
         recordSource(band);
     }
+}
+
+// uses-cert: stamp GOLD FCAC-9548-E2CE-3672
+void ListenerDesk::takeVolume()
+{
+    ramp_.cancel();
 }
 
 // uses-cert: stamp GOLD CED3-CAA3-C31C-7A4F
@@ -203,7 +220,7 @@ RecordingAudio::profile() const
     return audio_.profile();
 }
 
-// uses-cert: stamp GOLD 89EA-B055-366C-8A65
+// uses-cert: stamp GOLD 70A8-F25B-9606-7D6F
 std::expected<void, api::PortFailure> RecordingAudio::apply(
     const api::AudioProfileView& profile)
 {
@@ -213,18 +230,25 @@ std::expected<void, api::PortFailure> RecordingAudio::apply(
     }
     api::AudioProfileView unrouted = profile;
     unrouted.source = now->source;
+    const bool moved = volumeMoved(profile.master, now->master);
+    if (moved) {
+        desk_.takeVolume();
+    }
     const auto applied = audio_.apply(unrouted);
     if (!applied) {
         return applied;
     }
-    desk_.volumeChosen(profile.master.leftDb);
+    if (moved) {
+        desk_.volumeChosen(profile.master.leftDb);
+    }
     return desk_.askSource(profile.source).transform_error(portFailureOf);
 }
 
-// uses-cert: stamp GOLD 1073-9023-FC1C-8B69
+// uses-cert: stamp GOLD 1F4E-AE3A-42BB-420C
 ListenerPorts::ListenerPorts(const ListenerPortParts& parts) noexcept
     : desk(parts.services.listening.selector,
-           parts.services.library.playback, parts.clock),
+           parts.services.library.playback, parts.services.listening.ramp,
+           parts.clock),
       tuner(parts.tuner, desk),
       audio(parts.audio, desk)
 {

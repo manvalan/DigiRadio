@@ -1691,7 +1691,8 @@ add_library(svc_playback
   ../components/services/src/playback_codec.cpp
   ../components/services/src/playback_memory.cpp
   ../components/services/src/last_station_memory.cpp
-  ../components/services/src/playback_resume.cpp)
+  ../components/services/src/playback_resume.cpp
+  ../components/services/src/resume_ramp.cpp)
 target_include_directories(svc_playback PUBLIC ../components/services/include)
 target_link_libraries(svc_playback PUBLIC svc_stations svc_stored_volume
   core)
@@ -3388,7 +3389,8 @@ target_link_libraries(not_composed_tests PRIVATE composition
 add_test(NAME not_composed_tests COMMAND not_composed_tests)
 
 # ---- composition in main/: the radio resumes by itself ----
-foreach(glue_test resume_after_power resume_steps listener_ports)
+foreach(glue_test resume_after_power resume_steps listener_ports
+    resume_ramp)
   add_executable(${glue_test}_tests
     main_glue/${glue_test}_tests.cpp
     ../main/services_wiring.cpp
@@ -3432,3 +3434,7 @@ target_include_directories(kept_enhancements_tests PRIVATE
 target_link_libraries(kept_enhancements_tests PRIVATE net_api
   GTest::gtest_main)
 add_test(NAME kept_enhancements_tests COMMAND kept_enhancements_tests)
+
+add_executable(ramp_unit_tests services/ramp_unit_tests.cpp)
+target_link_libraries(ramp_unit_tests PRIVATE svc_playback GTest::gtest_main)
+add_test(NAME ramp_unit_tests COMMAND ramp_unit_tests)

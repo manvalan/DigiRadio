@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 798B-B6C2-E9C8-E915
+// uses-cert: stamp-file GOLD 78BE-6851-6A20-2B22
 /// @file
 /// The restore never holds the services task: a DAB programme comes back
 /// over several rounds, and a radio that never gets there is given up.
@@ -20,6 +20,7 @@ using glue_test::Log;
 using glue_test::playLine;
 using glue_test::powerAgain;
 using glue_test::Radio;
+using glue_test::withoutRamp;
 
 /// Calls that wait for the radio among the lines from that one on.
 // uses-cert: stamp GOLD 1AB6-C58C-8584-20D2
@@ -35,15 +36,16 @@ int radioCalls(const Log& log, std::size_t from)
 
 /// Runs that many rounds: each waits for the radio once at most, and not
 /// in the round that brings the source back.
-// uses-cert: stamp GOLD BF8C-8F33-99A5-11C4
+// uses-cert: stamp GOLD B481-671B-B56C-393B
 void runWatched(Radio& radio, int rounds)
 {
     for (int round = 0; round < rounds; ++round) {
-        const std::size_t before = radio.board.log.size();
+        const std::size_t before = withoutRamp(radio.board.log).size();
         radio.run(1);
-        const int calls = radioCalls(radio.board.log, before);
+        const Log log = withoutRamp(radio.board.log);
+        const int calls = radioCalls(log, before);
         EXPECT_LE(calls, 1);
-        if (radio.board.log.size() > before + 1) {
+        if (log.size() > before + 1) {
             EXPECT_EQ(calls, 0);
         }
     }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5F22-3572-7BED-0B61
+// uses-cert: stamp-file GOLD 2C2C-5079-5C49-F41C
 /// @file
 /// The radio plugged in again resumes by itself the last station and volume.
 
@@ -18,6 +18,7 @@ using glue_test::Log;
 using glue_test::playLine;
 using glue_test::powerAgain;
 using glue_test::Radio;
+using glue_test::withoutRamp;
 
 /// The last line of the log that is one of those two; empty if none is.
 // uses-cert: stamp GOLD BEF1-98A4-A131-AF99
@@ -33,11 +34,11 @@ std::string lastOf(const Log& log, const std::string& one,
 }
 
 /// The output is open, at the start-up volume.
-// uses-cert: stamp GOLD B3CD-180C-40BC-3E54
+// uses-cert: stamp GOLD E0D9-1800-2E7D-3410
 void expectOpenAtTheCeiling(const Log& log)
 {
     EXPECT_EQ(lastOf(log, "mute", "unmute"), "unmute");
-    EXPECT_EQ(lastOf(log, "volume ", "volume "),
+    EXPECT_EQ(lastOf(withoutRamp(log), "volume ", "volume "),
               "volume " + glue_test::levelText(glue_test::kCeiling));
 }
 
@@ -59,7 +60,7 @@ void tuneFmAfterAFailedResume(Board& board)
     expectOpenAtTheCeiling(board.log);
 }
 
-// uses-cert: stamp GOLD 3808-AE5D-4273-5C3D
+// uses-cert: stamp GOLD F247-3368-EE07-AC75
 TEST(ResumeAfterPower, WaitsForSupplyDspAndTunerThenVolumeRouteStation)
 {
     Board board;
@@ -79,7 +80,7 @@ TEST(ResumeAfterPower, WaitsForSupplyDspAndTunerThenVolumeRouteStation)
     const std::string volume =
         "volume " + glue_test::levelText(glue_test::kCeiling);
     // The selector writes the due volume again before its first route.
-    EXPECT_EQ(board.log,
+    EXPECT_EQ(withoutRamp(board.log),
               (Log{volume, "mute", volume, route, "unmute", ensembleLine(),
                    playLine()}));
     EXPECT_EQ(radio.side.jobs.resumeJob.stage(), svc::ResumeStage::Done);
@@ -136,7 +137,7 @@ TEST(ResumeAfterPower, AnFmChoiceAndAQuietVolumeComeBackAsTheyWere)
 
 /// The composition of Radio takes no Bluetooth port: the BT1058 has its own
 /// task, and no speaker is there for the restore to wait for.
-// uses-cert: stamp GOLD BCDA-AF78-D6A8-9D4B
+// uses-cert: stamp GOLD C8FE-5B38-E530-446D
 TEST(ResumeAfterPower, ASpeakerThatConnectsLaterNeitherDelaysNorFailsTheResume)
 {
     Board board;
@@ -151,11 +152,11 @@ TEST(ResumeAfterPower, ASpeakerThatConnectsLaterNeitherDelaysNorFailsTheResume)
         "volume " + glue_test::levelText(glue_test::kCeiling);
     const Log restored{volume,   "mute",         volume,    route,
                        "unmute", ensembleLine(), playLine()};
-    EXPECT_EQ(board.log, restored);
+    EXPECT_EQ(withoutRamp(board.log), restored);
     EXPECT_EQ(radio.side.jobs.resumeJob.stage(), svc::ResumeStage::Done);
     // However late the speaker comes, nothing is done again.
     radio.run(glue_test::kRoundsToGiveUp);
-    EXPECT_EQ(board.log, restored);
+    EXPECT_EQ(withoutRamp(board.log), restored);
     EXPECT_EQ(radio.side.jobs.resumeJob.stage(), svc::ResumeStage::Done);
 }
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6FCE-A3E7-0EDA-7DE0
+// uses-cert: stamp-file GOLD BA98-1330-6666-713D
 /// @file
 /// The services as main/ composes them, over a fake board: DSP ports, tuner,
 /// NVS, delay and clock. Every command is written down in one log.
@@ -333,6 +333,24 @@ struct Radio {
     firmware::ServicesSide side;
     firmware::ListenerPorts ports;
 };
+
+/// The log without the steps of the resume ramp: the volumes above the
+/// start-up one, which resume_ramp_tests follows.
+// uses-cert: stamp GOLD A2C7-2352-DD31-2B81
+inline Log withoutRamp(const Log& log)
+{
+    const std::string prefix = "volume ";
+    Log kept;
+    for (const std::string& line : log) {
+        const bool step = line.starts_with(prefix) &&
+            std::stoi(line.substr(prefix.size())) >
+                kCeiling.value().value();
+        if (!step) {
+            kept.push_back(line);
+        }
+    }
+    return kept;
+}
 
 /// The play of the DAB station of the tests.
 // uses-cert: stamp GOLD FF53-DFA7-EF15-3249

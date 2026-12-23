@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9387-BD80-F13C-3576
+// uses-cert: stamp-file GOLD F3AB-4681-5864-096D
 /// @file
 /// The stages of the restore and their retries.
 
@@ -16,10 +16,11 @@ namespace svc {
 PlaybackResume::PlaybackResume(ResumePorts ports) : ports_(ports) {}
 
 std::expected<void, ResumeError>
-// uses-cert: stamp GOLD 3030-D5A8-D247-A1F1
+// uses-cert: stamp GOLD 771E-E441-59C2-0D0D
 PlaybackResume::step(core::Instant<core::ms> now) {
     if (!ports_.analog.analogOn()) {
         epoch_.reset();
+        ports_.ramp.arm();
         stage_ = ResumeStage::WaitingAnalog;
         return {};
     }
@@ -38,7 +39,7 @@ PlaybackResume::step(core::Instant<core::ms> now) {
 // uses-cert: stamp GOLD BAF5-248E-96F3-642B
 ResumeStage PlaybackResume::stage() const { return stage_; }
 
-// uses-cert: stamp GOLD 7335-2AAD-0B67-9449
+// uses-cert: stamp GOLD 3126-9341-944F-7485
 void PlaybackResume::followPowerCycle()
 {
     const core::PowerEpoch epoch = ports_.analog.powerEpoch();
@@ -46,6 +47,7 @@ void PlaybackResume::followPowerCycle()
         return;
     }
     epoch_ = epoch;
+    ports_.ramp.arm();
     stage_ = ResumeStage::Source;
     failedAt_.reset();
     refusals_ = 0;
@@ -58,7 +60,7 @@ bool PlaybackResume::due(core::Instant<core::ms> now) const
            (!failedAt_ || now - *failedAt_ >= kResumeRetry);
 }
 
-// uses-cert: stamp GOLD 4D99-9360-6A08-10C0
+// uses-cert: stamp GOLD 23E4-5329-0E4B-DB18
 std::expected<void, ResumeError> PlaybackResume::advance()
 {
     if (stage_ == ResumeStage::Source) {
@@ -67,6 +69,7 @@ std::expected<void, ResumeError> PlaybackResume::advance()
             return restored;
         }
         stage_ = ResumeStage::Station;
+        ports_.ramp.start(ports_.view.current().volume());
     }
     const auto tuned = restoreStation();
     if (tuned) {

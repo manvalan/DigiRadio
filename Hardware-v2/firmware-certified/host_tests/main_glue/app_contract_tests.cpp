@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2302-C285-98D5-CB66
+// uses-cert: stamp-file GOLD 40B5-14CE-D375-1C6C
 /// @file
 /// What igiRadio does to change the volume, on the composition of main/.
 /// Also run under ThreadSanitizer.
@@ -15,6 +15,7 @@ using app_test::appBody;
 using app_test::AppRadio;
 using app_test::savedDb;
 using app_test::shownDb;
+using app_test::withObject;
 using glue_test::Board;
 
 /// Moves the slider: GET, then PUT of what it got.
@@ -93,6 +94,25 @@ TEST(AppContract, TheBottomOfTheSliderIsSavedAsTheQuietestVolume)
     EXPECT_EQ(savedDb(radio), app_test::kQuietestSavedDb);
     EXPECT_NEAR(shownDb(radio), app_test::kQuietestSavedDb,
                 glue_test::kShownTolerance);
+}
+
+/// A loud choice comes back no louder than the resume ceiling, stays the
+/// saved one, and a profile sent back as it came leaves it so.
+// uses-cert: stamp GOLD F092-3728-F1E5-8A4F
+TEST(AppContract, ALoudVolumeClimbsBackToTheResumeCeilingOnTheDsp)
+{
+    Board board;
+    chooseAndSave(board, app_test::kSliderMiddle);
+    AppRadio radio(board);
+    radio.run(app_test::kRoundsToClimb);
+    EXPECT_NEAR(shownDb(radio), app_test::kResumeTopDb,
+                glue_test::kShownTolerance);
+    const auto got = radio.get();
+    const auto answer = radio.put(withObject(
+        got.body, "enhancements",
+        R"({"stereo_level":0,"bass_level":0,"voice_clean":false})"));
+    EXPECT_EQ(answer.status, boot::HttpStatus::Ok) << answer.body;
+    EXPECT_EQ(savedDb(radio), app_test::kMiddleDb);
 }
 
 }  // namespace

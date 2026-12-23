@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1A5E-8D56-83C0-A651
+// uses-cert: stamp-file GOLD 8D1B-26E7-2624-08C4
 /// @file
 /// Composition of the services: the glue adapters and the groups, built in
 /// the order of the approved recipe (composizione-servizi.md, section 10).
@@ -249,7 +249,7 @@ ListeningAdapters::ListeningAdapters(const ServicesSideParts& parts,
 }
 
 /// The selector starts on FM; the resume then asks for the saved source.
-// uses-cert: stamp GOLD 73AD-7526-8158-D085
+// uses-cert: stamp GOLD 816C-E566-E654-9B32
 ListeningSide::ListeningSide(const ServicesSideParts& parts,
                              svc_shell::LockedPlaybackMemory& playback)
     : adapters(parts, playback),
@@ -258,8 +258,9 @@ ListeningSide::ListeningSide(const ServicesSideParts& parts,
                                 adapters.profile},
                svc::AudioSource::Fm),
       resumed(selector, playback),
+      ramp(parts.volume),
       resume(svc::ResumePorts{playback, parts.volume, resumed,
-                              adapters.tuner, adapters.cycle}),
+                              adapters.tuner, adapters.cycle, ramp}),
       standby(selector, adapters.cycle)
 {
 }
@@ -267,11 +268,12 @@ ListeningSide::ListeningSide(const ServicesSideParts& parts,
 namespace {
 
 /// The works in the order of the loop. A list of this size is never refused.
-// uses-cert: stamp GOLD EE21-E86F-854E-AD53
-boot::PeriodicList listOf(core::IPeriodic& reloader, ServiceJobs& jobs)
+// uses-cert: stamp GOLD F301-806A-50C1-AD1B
+boot::PeriodicList listOf(core::IPeriodic& reloader, core::IPeriodic& ramp,
+                          ServiceJobs& jobs)
 {
     const auto works = std::to_array<core::IPeriodic*>(
-        {&reloader, &jobs.write, &jobs.resumeJob, &jobs.sync});
+        {&reloader, &jobs.write, &jobs.resumeJob, &ramp, &jobs.sync});
     static_assert(std::tuple_size_v<decltype(works)> <=
                   boot::kMaxPeriodicJobs);
     return *boot::PeriodicList::make(works);
@@ -279,12 +281,12 @@ boot::PeriodicList listOf(core::IPeriodic& reloader, ServiceJobs& jobs)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 7946-E7B4-1D22-5CA4
+// uses-cert: stamp GOLD 58B0-245B-BF03-527E
 ServiceJobs::ServiceJobs(LibrarySide& library, ListeningSide& listening)
     : write(library.playback),
       resumeJob(listening.resume),
       sync(listening.selector, resumeJob),
-      list(listOf(library.reloader, *this))
+      list(listOf(library.reloader, listening.ramp, *this))
 {
 }
 

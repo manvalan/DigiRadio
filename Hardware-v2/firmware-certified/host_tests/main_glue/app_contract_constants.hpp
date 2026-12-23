@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 65BB-256E-8741-6CD5
+// uses-cert: stamp-file GOLD 434F-566A-7006-B886
 /// @file
 /// Values the app sends, from the contract of igiRadio
 /// (rotte-app-minimo.md, section 5).
@@ -23,6 +23,12 @@ constexpr double kTopDb = 12.0;
 
 /// The quietest level the radio can save.
 constexpr double kQuietestSavedDb = -80.0;
+
+/// Where the resume stops, and where it starts, in dB.
+constexpr double kResumeTopDb = -10.0;
+
+/// Rounds of the services loop that pass the whole climb.
+constexpr int kRoundsToClimb = 60;
 
 /// The body of the two enhancement routes.
 constexpr char kLevelBody[] = R"({"level":50})";

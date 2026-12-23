@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 29D4-0942-5327-2979
+// uses-cert: stamp-file GOLD 0915-B475-9D14-483F
 /// @file
 /// Composition of the services (chapter 10): their stores, the source
 /// selector with its wait after the mute, the resume of the saved playback
@@ -31,6 +31,7 @@
 #include "compose/station_load_watch.hpp"
 #include "compose/stations_health.hpp"
 #include "svc/playback_resume.hpp"
+#include "svc/resume_ramp.hpp"
 #include "svc/source_selector.hpp"
 #include "svc/station_migration.hpp"
 #include "svc/tune_target_port.hpp"
@@ -203,7 +204,7 @@ struct ListeningAdapters {
 };
 
 /// The source selector and the resume of the saved state.
-// uses-cert: stamp GOLD D94C-B32E-83A7-0CB2
+// uses-cert: stamp GOLD 42FB-BEF1-0F8F-8F4F
 struct ListeningSide {
     /// Builds them; no command reaches the DSP nor the radio.
     ListeningSide(const ServicesSideParts& parts,
@@ -215,6 +216,8 @@ struct ListeningSide {
     svc::SourceSelector selector;
     /// The selector as the resume sees it.
     compose::SelectorResume resumed;
+    /// Back to the saved volume after a power-on, a step each round.
+    svc::ResumeRamp ramp;
     /// Volume, source and station again after each analog power-on.
     svc::PlaybackResume resume;
     /// The standby that timer and alarms will share.
@@ -222,8 +225,9 @@ struct ListeningSide {
 };
 
 /// The works of the services loop, in their order: reloader, write, resume,
-/// sync.
-// uses-cert: stamp GOLD 120F-99AF-EF29-93D4
+/// ramp, sync. The ramp comes after the resume, which ends it when the
+/// supply goes off.
+// uses-cert: stamp GOLD AFEE-A730-C46F-F9D9
 struct ServiceJobs {
     /// Builds the works and their list.
     ServiceJobs(LibrarySide& library, ListeningSide& listening);
@@ -274,15 +278,20 @@ struct ServicesSide {
 /// Acts on what the listener asked through a route: brings the source there
 /// through the selector and records the choice, which the loop writes to
 /// NVS once it has been quiet.
-// uses-cert: stamp GOLD D8DC-0D97-4708-5300
+// uses-cert: stamp GOLD 67C4-419D-1592-BEAD
 class ListenerDesk final {
 public:
-    /// All three must outlive the desk.
+    /// All four must outlive the desk.
     ListenerDesk(svc::ISourceSelect& selection, svc::IListenerChoice& choice,
+                 svc::IResumeRamp& ramp,
                  const core::IMonotonicClock& clock) noexcept;
 
     /// Records a station that plays and, with the radio selected, its band.
     void stationChosen(const svc::TuneTarget& station, svc::AudioSource band);
+
+    /// Ends the climb after a power-on: the listener sets the volume. To
+    /// call before the volume is commanded.
+    void takeVolume();
 
     /// Records a volume the DSP took, in dB, held within the saved range.
     void volumeChosen(double db);
@@ -296,6 +305,7 @@ private:
 
     svc::ISourceSelect& selection_;
     svc::IListenerChoice& choice_;
+    svc::IResumeRamp& ramp_;
     const core::IMonotonicClock& clock_;
 };
 
@@ -339,7 +349,8 @@ private:
 
 /// The audio port of the routes: the DSP port takes sound and volume with
 /// its source unchanged, the selector changes the source, and both are
-/// recorded.
+/// recorded. A profile with another master volume than the one shown is a
+/// volume command: it ends the resume ramp and is recorded.
 // uses-cert: stamp GOLD F5F7-6CD4-DE84-9406
 class RecordingAudio final : public api::IAudioControl {
 public:

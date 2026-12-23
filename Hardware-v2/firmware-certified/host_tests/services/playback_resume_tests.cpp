@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3537-50B1-3244-5A59
+// uses-cert: stamp-file GOLD F6BC-C56E-ACCA-759F
 /// @file
 /// Tests of the restore at every switch-on of the analog supply.
 
@@ -24,12 +24,13 @@ using Log = std::vector<std::string>;
 constexpr auto kRetry = svc_test::kBoot + svc::kResumeRetry;
 
 /// A memory, a board and the restore over them.
-// uses-cert: stamp GOLD B0F5-26C1-A5E9-EE04
+// uses-cert: stamp GOLD C77A-23FD-C029-8AD6
 struct Rig {
     station_test::FakeKeyValueStore store;
     svc::PlaybackMemory memory{store};
     svc_test::FakeResumeBoard board;
-    svc::PlaybackResume resume{{memory, board, board, board, board}};
+    svc::ResumeRamp ramp{board};
+    svc::PlaybackResume resume{{memory, board, board, board, board, ramp}};
 };
 
 /// The listener chose this volume on FM, with a station.

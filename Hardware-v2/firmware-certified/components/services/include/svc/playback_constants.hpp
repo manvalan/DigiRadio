@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 891C-96C5-2A3F-116A
+// uses-cert: stamp-file GOLD 2FA7-69CC-D255-07CA
 /// @file
 /// Values of the playback memory: stored format, write delay and volume
 /// limits.
@@ -10,6 +10,7 @@
 #include "core/quantity.hpp"
 #include "core/unit_ranges.hpp"
 
+#include "svc/resume_ceiling.hpp"
 #include "svc/tune_target_constants.hpp"
 
 namespace svc {
@@ -65,6 +66,17 @@ constexpr auto kStartupVolumeCeiling =
 /// The start-up ceiling as a volume.
 constexpr auto kStartupVolumeMax =
     core::VolumeLevel::fixed(kStartupVolumeCeiling.value());
+
+/// Ceiling of the volume the resume climbs back to; to be confirmed by ear.
+constexpr auto kResumeCeiling =
+    ResumeCeiling::fixed(core::Level<core::ddB>{-100});
+
+/// The resume ceiling as a volume.
+constexpr auto kResumeVolumeMax =
+    core::VolumeLevel::fixed(kResumeCeiling.value());
+
+/// Rise of the climb at each round of the services loop.
+constexpr core::Level<core::ddB> kResumeRampStep{10};
 
 /// Volume of a radio with no stored state.
 constexpr auto kDefaultVolume = kStartupVolumeMax;
