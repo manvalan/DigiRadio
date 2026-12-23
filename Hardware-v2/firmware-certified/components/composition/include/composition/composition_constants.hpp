@@ -1,15 +1,23 @@
-// uses-cert: stamp-file GOLD 7144-25C5-773F-9325
+// uses-cert: stamp-file GOLD 5A5E-A61B-7B57-B04B
 /// @file
 /// Words of the readings the start steps record. Values only.
 #pragma once
 
 #include <array>
+#include <cstdint>
 #include <string_view>
 #include <utility>
 
 #include "platform/platform_error.hpp"
 
 namespace composition {
+
+/// Rate the DSP works at: the I2S input of the BT1058 must be at it.
+inline constexpr std::uint32_t kBtI2sRateHz = 48000;
+
+/// Detail of the "bt" check when that input is at another rate.
+inline constexpr std::string_view kBtRateMismatchDetail =
+    "i2s_rate_mismatch";
 
 /// Detail of a step that passed.
 inline constexpr std::string_view kPassedDetail = "ok";
