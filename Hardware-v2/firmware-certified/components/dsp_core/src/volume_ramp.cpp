@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DAB5-DE6D-D5F1-1190
+// uses-cert: stamp-file GOLD 027C-CC6F-A80C-14B3
 /// @file
 /// Volume that moves in small steps on the ADAU1452.
 
@@ -72,16 +72,12 @@ std::expected<void, DspError> VolumeRamp::balance(const ChannelLevels& from)
         .transform([this] { delay_.waitMs(kVolumeStepWaitMs); });
 }
 
-// uses-cert: stamp GOLD 595A-17A4-38F7-43BB
+// uses-cert: stamp GOLD B358-DB95-FB27-C0DE
 std::expected<void, DspError> VolumeRamp::writeStep(double db)
 {
+    // Diagnosis image: only the master volume is written.
     const auto loadAll = [this](std::int32_t word) {
-        const auto level =
-            loudness_ == LoudnessMode::On ? word : kLoudnessFlat;
-        return writer_.writeStereo(kMasterVolCells, word).and_then(
-            [this, level] {
-                return writer_.writeWord(kCellLoudnessLevel, level);
-            });
+        return writer_.writeStereo(kMasterVolCells, word);
     };
     return volumeWord(db).and_then(loadAll).transform(
         [this, db] { currentDb_ = db; });

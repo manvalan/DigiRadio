@@ -1,17 +1,16 @@
-// uses-cert: stamp-file GOLD 2534-25A0-36F5-3D7A
+// uses-cert: stamp-file GOLD A0EE-45FF-11B5-5761
 /// @file
 /// The compressor curve as part of the DSP start-up.
 
 #include "dsp/compressor_setup.hpp"
 
-#include "dsp/compressor.hpp"
-
 namespace dsp {
 
-// uses-cert: stamp GOLD 5853-35CB-F608-21BD
+// uses-cert: stamp GOLD 99E3-D0E8-851C-2562
 std::expected<void, DspError> CompressorSetup::apply()
 {
-    return writeCurves(writer_, bus_, CompressorProfile::Factory);
+    // Diagnosis image: the program keeps the curve of its export.
+    return {};
 }
 
 }  // namespace dsp
