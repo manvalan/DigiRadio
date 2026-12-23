@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BD06-C3F0-315E-69B8
+// uses-cert: stamp-file GOLD 3ABC-09B2-D25A-AA4F
 /// @file
 /// Health section of the copy of the network into the safe namespace.
 
@@ -20,6 +20,8 @@ constexpr auto kCopyNames = std::to_array<std::string_view>({
     kJsonCopyNotSettled,
     kJsonCopyCopied,
     kJsonCopySameAlready,
+    kJsonCopyTooLong,
+    kJsonCopyTooLong,
     kJsonCopyTooLong,
     kJsonCopyOtaInProgress,
     kJsonCopyStoreFailed,

@@ -3,6 +3,7 @@ idf_component_register(SRCS "src/app_identity_cache.cpp" "src/bt_check.cpp" "src
     "src/late_analog_control.cpp" "src/mdns_periodic.cpp"
     "src/late_i2c_bus.cpp" "src/late_tuner_control.cpp"
     "src/late_radio_scan.cpp"
+    "src/safe_network_status_adapter.cpp"
     "src/site_read_job.cpp" "src/site_read_periodic.cpp"
     "src/site_read_schedule.cpp"
     "src/radio_ports.cpp"

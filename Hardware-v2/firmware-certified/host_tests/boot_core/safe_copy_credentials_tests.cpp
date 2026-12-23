@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1240-DE02-9A49-EF9F
+// uses-cert: stamp-file GOLD 8FC2-F188-E340-115D
 /// @file
 /// Tests of the limits of the safe image and of the comparison of networks.
 #include <gtest/gtest.h>
@@ -26,6 +26,13 @@ std::string bytes(std::size_t count)
 bool fits(const std::string& ssid, const std::string& password)
 {
     return SafeCopyCredentials::make(ssid, password).has_value();
+}
+
+/// Why the safe image cannot take the network.
+// uses-cert: stamp GOLD 7D7E-1048-FF9A-9347
+MirrorOutcome refusal(const std::string& ssid, const std::string& password)
+{
+    return SafeCopyCredentials::make(ssid, password).error();
 }
 
 /// Credentials of the station, built from valid texts.
@@ -83,14 +90,42 @@ TEST(SafeCopyCredentials, ANulByteDoesNotFit)
     EXPECT_FALSE(fits("net", pass));
 }
 
-// uses-cert: stamp GOLD F751-4E98-8986-39B4
-TEST(SafeCopyCredentials, AValueOutOfTheLimitsIsReportedTooLong)
+// uses-cert: stamp GOLD CF32-3E46-4869-00A3
+TEST(SafeCopyCredentials, ALongNameIsToldAsSuch)
 {
-    const auto made = SafeCopyCredentials::make(
-        bytes(boot_test::kLongestSafeSsid + 1), kPass);
+    const auto name = bytes(boot_test::kLongestSafeSsid + 1);
 
-    ASSERT_FALSE(made.has_value());
-    EXPECT_EQ(made.error(), MirrorOutcome::TooLong);
+    EXPECT_EQ(refusal(name, kPass), MirrorOutcome::SsidTooLong);
+}
+
+// uses-cert: stamp GOLD C6CE-DCE7-0F09-D4AB
+TEST(SafeCopyCredentials, AKeyOfSixtyFourBytesIsToldAsSuch)
+{
+    const auto key = bytes(boot_test::kLongestSafePass + 1);
+
+    EXPECT_EQ(refusal("net", key), MirrorOutcome::KeyIsHex64);
+}
+
+// uses-cert: stamp GOLD F115-465B-C178-6FCC
+TEST(SafeCopyCredentials, TheNameIsToldBeforeTheKey)
+{
+    const auto name = bytes(boot_test::kLongestSafeSsid + 1);
+    const auto key = bytes(boot_test::kLongestSafePass + 1);
+
+    EXPECT_EQ(refusal(name, key), MirrorOutcome::SsidTooLong);
+}
+
+// uses-cert: stamp GOLD E708-510F-A4E5-0462
+TEST(SafeCopyCredentials, AnyOtherRefusalIsToldAsUnfit)
+{
+    const std::string nul{'a', '\0', 'b'};
+
+    EXPECT_EQ(refusal(nul, kPass), MirrorOutcome::Unfit);
+    EXPECT_EQ(refusal("", kPass), MirrorOutcome::Unfit);
+    EXPECT_EQ(refusal("net", bytes(boot_test::kShortestSafePass - 1)),
+              MirrorOutcome::Unfit);
+    EXPECT_EQ(refusal("net", bytes(boot_test::kLongestSafePass + 2)),
+              MirrorOutcome::Unfit);
 }
 
 // uses-cert: stamp GOLD 239C-E6FB-60EA-8308

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2236-BB8A-AFC1-88EF
+// uses-cert: stamp-file GOLD D31D-2688-07D9-67AE
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -351,7 +351,7 @@ BleSide::BleSide(const BleSideParts& parts)
 namespace {
 
 /// What the services read of the groups built before them.
-// uses-cert: stamp GOLD 12C7-3BBE-4B23-2CA8
+// uses-cert: stamp GOLD 6473-8091-7EB2-D8DD
 ServicesViews servicesViews(Foundations& base, Web& web, Seams& seams)
 {
     return ServicesViews{base.maintenance.start.stackStatus,
@@ -361,7 +361,8 @@ ServicesViews servicesViews(Foundations& base, Web& web, Seams& seams)
                                        base.roaming.update,
                                        web.recoveryEndpoint,
                                        base.maintenance.start.apState,
-                                       seams.radio.scan},
+                                       seams.radio.scan,
+                                       base.maintenance.start.safeCopy.cell},
                          base.confirmation.gate.site.job,
                          base.bluetooth.speaker.ports()};
 }

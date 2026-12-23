@@ -4052,19 +4052,6 @@ target_link_libraries(radio_checks_tests PRIVATE diag_radio
   GTest::gtest_main)
 add_test(NAME radio_checks_tests COMMAND radio_checks_tests)
 
-# ---- the read of the release site, on the long worker ----
-target_sources(composition PRIVATE
-  ../components/composition/src/site_read_job.cpp
-  ../components/composition/src/site_read_schedule.cpp
-  ../components/composition/src/site_read_periodic.cpp)
-target_link_libraries(composition PUBLIC net_api net_shell_logic)
-
-add_executable(site_read_tests composition/site_read_tests.cpp)
-target_include_directories(site_read_tests PRIVATE net_api)
-target_link_libraries(site_read_tests PRIVATE composition GTest::gtest_main
-  Threads::Threads)
-add_test(NAME site_read_tests COMMAND site_read_tests)
-
 add_executable(safe_copy_credentials_tests
   boot_core/safe_copy_credentials_tests.cpp)
 target_link_libraries(safe_copy_credentials_tests PRIVATE boot_core
@@ -4127,3 +4114,27 @@ target_include_directories(station_route_recall_tests PRIVATE
 target_link_libraries(station_route_recall_tests PRIVATE compose_lib
   svc_shell_lib net_api composition GTest::gtest_main)
 add_test(NAME station_route_recall_tests COMMAND station_route_recall_tests)
+
+# ---- the read of the release site, on the long worker ----
+target_sources(composition PRIVATE
+  ../components/composition/src/site_read_job.cpp
+  ../components/composition/src/site_read_schedule.cpp
+  ../components/composition/src/site_read_periodic.cpp)
+target_link_libraries(composition PUBLIC net_api net_shell_logic)
+
+add_executable(site_read_tests composition/site_read_tests.cpp)
+target_include_directories(site_read_tests PRIVATE net_api)
+target_link_libraries(site_read_tests PRIVATE composition GTest::gtest_main
+  Threads::Threads)
+add_test(NAME site_read_tests COMMAND site_read_tests)
+
+# ---- the state of the safe network, as the update page reads it ----
+target_sources(composition PRIVATE
+  ../components/composition/src/safe_network_status_adapter.cpp)
+
+add_executable(safe_network_status_adapter_tests
+  composition/safe_network_status_adapter_tests.cpp)
+target_link_libraries(safe_network_status_adapter_tests PRIVATE composition
+  GTest::gtest_main)
+add_test(NAME safe_network_status_adapter_tests
+  COMMAND safe_network_status_adapter_tests)
