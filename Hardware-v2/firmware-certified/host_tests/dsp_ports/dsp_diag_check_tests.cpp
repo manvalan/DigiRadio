@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0D29-3B4B-D901-23AB
+// uses-cert: stamp-file GOLD 0CE3-0A1B-8C8F-ED6E
 /// @file
 /// Host tests of the diag check of the DSP, over the real task tick and the
 /// real registry.
@@ -111,6 +111,17 @@ TEST(DspDiagCheck, FailsOnABadProgramOnTheRegisteredCheck)
 TEST(DspDiagCheck, DoesNotRunBeforeTheFirstStatus)
 {
     CheckBench bench;
+    expectReading(bench.reading(), Outcome::NotRun, kDspStartingDetail);
+}
+
+// uses-cert: stamp GOLD D3C2-4B81-0278-1287
+TEST(DspDiagCheck, DoesNotRunWhileRunningWithTheCoreNotYetSeen)
+{
+    CheckBench bench;
+    dsp::DspSnapshot status;
+    status.state = dsp::DspState::Running;
+    ASSERT_EQ(status.core.seen, dsp::CoreSeen::Unknown);
+    bench.snapshot.publish(status);
     expectReading(bench.reading(), Outcome::NotRun, kDspStartingDetail);
 }
 
