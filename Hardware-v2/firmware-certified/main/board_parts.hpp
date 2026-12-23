@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 67F7-67E1-7700-560F
+// uses-cert: stamp-file GOLD 2EE7-5D54-1B53-C376
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.

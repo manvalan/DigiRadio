@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 727B-7B4B-D710-5D34
+// uses-cert: stamp-file GOLD 4200-C9D7-9B47-CEE3
 /// @file
 /// The audio side of the board: SPI2 shared by the tuner and the DSP, and
 /// the DSP with its own task.

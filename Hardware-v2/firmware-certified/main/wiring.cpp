@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 45A7-E25F-EB3C-75C4
+// uses-cert: stamp-file GOLD 15D7-2D27-247D-48DE
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -253,7 +253,7 @@ PowerStores::PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs)
 }
 
 /// The task beats in the link monitor and ticks the power side.
-// uses-cert: stamp GOLD 8608-DC7B-8C8E-55C5
+// uses-cert: stamp GOLD A0E0-8E8E-6B22-0EAA
 Services::Services(const ServicesParts& parts, const ServicesViews& views)
     : power(parts.platform, parts.storage.nvs),
       mdns(views.stack),
