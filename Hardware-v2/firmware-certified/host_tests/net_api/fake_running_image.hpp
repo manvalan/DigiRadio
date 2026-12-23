@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 115D-5CE2-DEC5-C844
+// uses-cert: stamp-file GOLD AFA1-C416-F80C-AD89
 /// @file
 /// The running image and the station address the version tests answer with.
 #pragma once
@@ -7,6 +7,7 @@
 
 #include "api/running_image.hpp"
 #include "api/safe_ap_name.hpp"
+#include "api/safe_network_status.hpp"
 #include "api/site_approval_status.hpp"
 #include "api/station_address.hpp"
 #include "api/trial_progress.hpp"
@@ -100,6 +101,21 @@ public:
     /// The scripted outcome.
     // uses-cert: stamp GOLD DFFC-EC6C-7055-5AE9
     [[nodiscard]] api::SiteApprovalOutcome outcome() const noexcept override
+    {
+        return answer;
+    }
+};
+
+/// Answers the state of the copy the test chose.
+// uses-cert: stamp GOLD 7462-866A-4C8D-615F
+class FakeSafeNetworkStatus final : public api::ISafeNetworkStatus {
+public:
+    /// What the port answers.
+    api::SafeNetworkState answer = api::SafeNetworkState::NotTried;
+
+    /// The scripted state.
+    // uses-cert: stamp GOLD 880E-DCA2-1361-4204
+    [[nodiscard]] api::SafeNetworkState state() const noexcept override
     {
         return answer;
     }

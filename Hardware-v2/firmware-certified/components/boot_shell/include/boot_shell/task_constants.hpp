@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3D41-4911-592A-7FC2
+// uses-cert: stamp-file GOLD FD86-2D86-0D92-AC98
 /// @file
 /// Identity, stack and priority of the confirm task.
 #pragma once
@@ -16,8 +16,11 @@ namespace boot_shell {
 /// Name of the confirm task in the logs.
 constexpr char kConfirmTaskName[] = "confirm_task";
 
-/// Stack of the confirm task, in words of the target.
-constexpr std::uint32_t kConfirmTaskStackWords = 4096;
+/// Stack of the confirm task, in bytes: xTaskCreate of ESP-IDF takes bytes,
+/// not words as plain FreeRTOS does. TLS handshake for the site manifest,
+/// Direttore E U6, agreed with B: mbedTLS with the IDF bundle does not fit in
+/// 4 KB.
+constexpr std::uint32_t kConfirmTaskStackBytes = 10240;
 
 /// Scheduling priority of the confirm task: above the idle work, below the
 /// Wi-Fi and HTTP tasks of the system.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5941-CB73-EEE4-D603
+// uses-cert: stamp-file GOLD 021E-4A25-495F-B5C2
 /// @file
 /// The long worker: one slot, filled by submit and emptied by the task.
 
@@ -9,7 +9,7 @@
 
 namespace net_shell {
 
-// uses-cert: stamp GOLD C7DC-7FD3-9ED5-94CF
+// uses-cert: stamp GOLD 9360-BB35-7B58-7A37
 LongWorkerTask::LongWorkerTask(boot_shell::IEspTaskApi& tasks,
                                IWorkSignal& signal,
                                const boot::IRunCondition& run) noexcept
@@ -17,7 +17,7 @@ LongWorkerTask::LongWorkerTask(boot_shell::IEspTaskApi& tasks,
 {
 }
 
-// uses-cert: stamp GOLD 9BC1-FA7D-BA59-0C6D
+// uses-cert: stamp GOLD DA68-6347-F1B8-241B
 std::expected<void, boot::BootError> LongWorkerTask::start()
 {
     const boot_shell::TaskSpec spec{&LongWorkerTask::entry, this,
@@ -29,9 +29,23 @@ std::expected<void, boot::BootError> LongWorkerTask::start()
     return {};
 }
 
-// uses-cert: stamp GOLD 3784-87E9-F4F5-E987
+// uses-cert: stamp GOLD 453E-3C68-7C9B-4A1C
 std::expected<void, api::PortFailure> LongWorkerTask::submit(
     const LongWork& work)
+{
+    return fill(Pending{work});
+}
+
+// uses-cert: stamp GOLD 66B0-00A6-B432-DC2C
+std::expected<void, api::PortFailure> LongWorkerTask::submitJob(
+    IBackgroundJob& job)
+{
+    return fill(Pending{&job});
+}
+
+// uses-cert: stamp GOLD C541-B41F-51CA-7DF2
+std::expected<void, api::PortFailure> LongWorkerTask::fill(
+    const Pending& work)
 {
     if (busy_.exchange(true, std::memory_order_acq_rel)) {
         return std::unexpected(api::PortFailure::Busy);
@@ -41,7 +55,7 @@ std::expected<void, api::PortFailure> LongWorkerTask::submit(
     return {};
 }
 
-// uses-cert: stamp GOLD D43E-B04A-E67A-4E1A
+// uses-cert: stamp GOLD C269-1437-28CD-69DD
 void LongWorkerTask::run()
 {
     while (run_.keepRunning()) {
@@ -50,7 +64,7 @@ void LongWorkerTask::run()
     }
 }
 
-// uses-cert: stamp GOLD 0D02-8DB2-C24C-E417
+// uses-cert: stamp GOLD 6661-81C7-3A96-6380
 void LongWorkerTask::entry(void* context)
 {
     auto* worker = static_cast<LongWorkerTask*>(context);
@@ -58,19 +72,32 @@ void LongWorkerTask::entry(void* context)
     worker->tasks_.suspendCurrent();
 }
 
-/// The slot is freed before the answer is sent, so that a client that has
-/// the answer can at once ask for the next operation.
-// uses-cert: stamp GOLD 0098-D17D-3F01-CEDD
+// uses-cert: stamp GOLD D2ED-A672-2F30-1285
 void LongWorkerTask::completePending()
 {
     if (!pending_) {
         return;
     }
-    const LongWork work = *pending_;
+    const Pending work = *pending_;
     pending_.reset();
+    std::visit([this](const auto& item) { perform(item); }, work);
+}
+
+/// The slot is freed before the answer is sent, so that a client that has
+/// the answer can at once ask for the next operation.
+// uses-cert: stamp GOLD 9B5F-09DF-ECDB-C5FC
+void LongWorkerTask::perform(const LongWork& work)
+{
     const boot::HttpResponse answer = work.endpoint.complete(work.request);
     busy_.store(false, std::memory_order_release);
     boot_shell::replyAndRelease(work.exchange, answer);
+}
+
+// uses-cert: stamp GOLD 90D4-9699-1913-36B5
+void LongWorkerTask::perform(IBackgroundJob* job)
+{
+    job->run();
+    busy_.store(false, std::memory_order_release);
 }
 
 }  // namespace net_shell
