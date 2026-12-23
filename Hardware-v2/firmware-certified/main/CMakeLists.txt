@@ -13,6 +13,7 @@ idf_component_register(
         "bt_wiring.cpp"
         "api_wiring.cpp"
         "system_routes.cpp"
+        "station_routes.cpp"
         "board_password_stores.cpp"
     INCLUDE_DIRS "."
     REQUIRES core boot_core boot_shell ble_maint ble_shell commands diag_core composition platform_core platform_shell diag_board analog_views radio_shell radio_health dsp_core dsp_shell dsp_ports bt1058 net_api net_shell diag_api power_core power_shell storage_core storage_shell services services_shell services_compose
