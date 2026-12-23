@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 15D6-956A-6505-B544
+// uses-cert: stamp-file GOLD B6AC-32BF-B0D2-2BB1
 /// @file
 /// Syntax tokens, member names and value names of the JSON the device sends.
 #pragma once
@@ -285,6 +285,9 @@ constexpr char kJsonBleStopped[] = "stopped";
 /// Name of the member with the state of the Bluetooth module.
 constexpr char kJsonBtField[] = "bt";
 
+/// Member of "bt" with the PROFILE the module had before it was written.
+constexpr char kJsonProfileBeforeField[] = "profile_before";
+
 /// Names of the states of the Bluetooth module, in the order of BtStatus.
 constexpr char kJsonBtNotStarted[] = "not_started";
 constexpr char kJsonBtAnalogOff[] = "analog_off";
@@ -295,6 +298,7 @@ constexpr char kJsonBtReady[] = "ready";
 constexpr char kJsonBtNoAnswer[] = "no_answer";
 constexpr char kJsonBtSettingsNotPersisted[] = "settings_not_persisted";
 constexpr char kJsonBtSettingsRefused[] = "settings_refused";
+constexpr char kJsonBtRoleUnsupported[] = "role_unsupported";
 constexpr char kJsonBtStopped[] = "stopped";
 
 /// Name of the health member about the confirmation of the image.

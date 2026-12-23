@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7F67-3896-82B3-5E8B
+// uses-cert: stamp-file GOLD E7F7-B9B9-BEA9-9E8B
 /// @file
 /// Fakes of the Bluetooth ports.
 #pragma once
@@ -71,7 +71,7 @@ private:
 };
 
 /// The saved speaker.
-// uses-cert: stamp GOLD B622-59CF-1BFB-750A
+// uses-cert: stamp GOLD 498D-6EDD-3C5B-035D
 class FakeSpeakerStore final : public api::IBluetoothSpeakerStore {
 public:
     /// Failure every call answers, when set.
@@ -82,6 +82,8 @@ public:
     mutable std::size_t reads = 0;
     /// Changes asked.
     std::size_t writes = 0;
+    /// What clear() says of the pairing.
+    api::BtUnpairing unpairing = api::BtUnpairing::Confirmed;
 
     /// Keeps the speaker.
     // uses-cert: stamp GOLD 1BBF-1EFD-13C5-3AEF
@@ -92,10 +94,12 @@ public:
     }
 
     /// Forgets the speaker.
-    // uses-cert: stamp GOLD 71A6-9DC9-BF9E-DD88
-    [[nodiscard]] std::expected<void, api::PortFailure> clear() override
+    // uses-cert: stamp GOLD 0965-5C45-8434-F8AF
+    [[nodiscard]] std::expected<api::BtUnpairing, api::PortFailure> clear()
+        override
     {
-        return change(std::nullopt);
+        return change(std::nullopt).transform(
+            [this] { return unpairing; });
     }
 
     /// The saved speaker.

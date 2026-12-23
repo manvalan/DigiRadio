@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B499-F917-A3DE-5E34
+// uses-cert: stamp-file GOLD 3DE6-1C50-B261-E279
 /// @file
 /// The codec and the saved speaker: gate, body, one call of a port, answer.
 #include "api/bluetooth_setting_endpoints.hpp"
@@ -94,14 +94,14 @@ boot::HttpResponse SavedSpeakerEndpoint::keep(
     return bluetoothChangeResponse(store_.save(*speaker), tokens::kSaved);
 }
 
-// uses-cert: stamp GOLD 0951-AE8C-B291-68DA
+// uses-cert: stamp GOLD 5176-1707-81FA-7B15
 boot::HttpResponse SavedSpeakerEndpoint::forget(
     const boot::HttpRequest& request)
 {
     if (const auto refusal = refusalOf(request, kForgetRoute, gate_)) {
         return *refusal;
     }
-    return bluetoothChangeResponse(store_.clear(), tokens::kCleared);
+    return bluetoothViewResponse(store_.clear(), serializeBtForgotten);
 }
 
 }  // namespace api

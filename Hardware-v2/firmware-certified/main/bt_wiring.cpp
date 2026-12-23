@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F8A0-E0D6-487C-CFEF
+// uses-cert: stamp-file GOLD A059-EBE7-7A74-ED51
 /// @file
 /// The Bluetooth output of the board.
 #include "bt_wiring.hpp"
@@ -6,14 +6,21 @@
 #include <cstdint>
 #include <utility>
 
+#include "boot_shell/nvs_namespaces.hpp"
 #include "bt_constants.hpp"
 #include "wiring.hpp"
 
 namespace firmware {
 
+// uses-cert: stamp GOLD C92E-FA07-B798-1BDA
+BtProfileStore::BtProfileStore(boot_shell::IEspNvsApi& nvs)
+    : blobs{nvs, boot_shell::kBluetoothNamespace}
+{
+}
+
 /// RESET and SYS_CTRL are the objects of the analog bank, the ones the gate
 /// floats.
-// uses-cert: stamp GOLD 1C15-112F-BE09-94EB
+// uses-cert: stamp GOLD B482-958E-2501-4950
 BtSide::BtSide(PlatformSide& side, const core::IMonotonicClock& uptime)
     : uart(platform::UartPortId::Bluetooth),
       analog(side.gate),
@@ -65,7 +72,7 @@ boot_shell::PeriodicPlan btPlan()
 
 }  // namespace
 
-// uses-cert: stamp GOLD F155-CFFB-35C8-8707
+// uses-cert: stamp GOLD BC36-C797-608C-7186
 void startBluetooth(Board& board)
 {
     BtSide& bt = board.services.audio.bt;
@@ -75,16 +82,19 @@ void startBluetooth(Board& board)
     }
     bt.lines.emplace(std::move(*lines));
     Bluetooth& module = board.base.bluetooth;
+    bt.profile.emplace(board.seams.storage.nvs);
     bt.service.emplace(bt1058::Bt1058ServiceParts{
         bt.uart, *bt.lines, bt.pins, bt.analog, module.status,
-        module.pairRequest, module.link});
+        bt1058::BtMailboxes{module.pairRequest, module.jobs},
+        bt1058::BtServiceRecords{module.link, &bt.profile->memo}});
+    bt.work.body.emplace(*bt.service, module.speaker.reconnect);
     Link& link = board.base.link;
-    bt.task.emplace(link.tasks,
-                    boot_shell::PeriodicParts{*bt.service, link.monitor,
-                                              link.clock, link.delay,
-                                              board.supervision.run},
-                    btPlan());
-    static_cast<void>(bt.task->start());
+    bt.work.task.emplace(
+        link.tasks,
+        boot_shell::PeriodicParts{*bt.work.body, link.monitor, link.clock,
+                                  link.delay, board.supervision.run},
+        btPlan());
+    static_cast<void>(bt.work.task->start());
 }
 
 }  // namespace firmware

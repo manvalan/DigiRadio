@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 88F5-A741-BC67-CD6B
+// uses-cert: stamp-file GOLD 6CD1-2EE2-8F2F-9A8A
 /// @file
 /// Composition of the application API: its routes, the stand-ins of the
 /// parts not composed yet and the worker of the long routes.
@@ -38,24 +38,24 @@ net_shell::DspApiEndpoints dspRoutesOf(boot::IEndpoint& none)
                                       .eeprom = none};
 }
 
-/// The Bluetooth routes, not composed in this image.
-// uses-cert: stamp GOLD 1130-6FB6-13D5-BFA0
-net_shell::BluetoothApiEndpoints bluetoothRoutesOf(boot::IEndpoint& none)
+/// The short Bluetooth routes, over the speaker side.
+// uses-cert: stamp GOLD 0BC4-ADD0-7C30-2821
+net_shell::BluetoothApiEndpoints bluetoothRoutesOf(BtApiRoutes& bt)
 {
     return net_shell::BluetoothApiEndpoints{
-        .status = none,
-        .paired = none,
-        .codec = none,
-        .speaker = none,
-        .commands = {.pair = none,
-                     .pairStop = none,
-                     .disconnect = none,
-                     .autoReconnect = none}};
+        .status = bt.queries.status,
+        .paired = bt.queries.paired,
+        .codec = bt.queries.codec,
+        .speaker = bt.queries.speaker,
+        .commands = {.pair = bt.commands.pair,
+                     .pairStop = bt.commands.pairStop,
+                     .disconnect = bt.commands.disconnect,
+                     .autoReconnect = bt.commands.autoReconnect}};
 }
 
-/// The audio profile over the DSP; the other sound routes are not composed
-/// in this image.
-// uses-cert: stamp GOLD FE63-8704-C2C7-0705
+/// The audio profile over the DSP and the Bluetooth output; the other sound
+/// routes are not composed in this image.
+// uses-cert: stamp GOLD 6EFE-3462-6C46-41AB
 net_shell::AudioApiEndpoints audioRoutesOf(ApiSide& api)
 {
     boot::IEndpoint& none = api.notComposed.plain;
@@ -65,7 +65,7 @@ net_shell::AudioApiEndpoints audioRoutesOf(ApiSide& api)
         .dsp = dspRoutesOf(none),
         .presets = {none, none, none, none, none},
         .espI2s = {none, none, none},
-        .bluetooth = bluetoothRoutesOf(none)};
+        .bluetooth = bluetoothRoutesOf(api.play.bluetooth)};
 }
 
 /// The version, the Wi-Fi routes, the safe image and the pages; standby and
@@ -106,19 +106,21 @@ net_shell::ApiEndpoints routesOf(ApiSide& api)
         .timer = {none, none, none, none}};
 }
 
-/// The long routes: the Wi-Fi scan, the seek and the station search are
-/// composed, the others are refused as not composed in this image.
-// uses-cert: stamp GOLD 00AC-316C-F737-1C8B
+/// The long routes: the Wi-Fi scan, the seek, the station search and the
+/// Bluetooth ones are composed, the others are refused as not composed.
+// uses-cert: stamp GOLD 23E3-D096-4FA1-2328
 net_shell::LongApiParts longPartsOf(ApiSide& api)
 {
     api::ILongEndpoint& none = api.notComposed.longRoute;
+    BtLongRoutes& bt = api.play.bluetooth.slow;
     return net_shell::LongApiParts{
         .worker = api.longWork.worker,
         .deferring = api.longWork.deferring,
         .wifiScan = api.board.system.wifi.scan,
         .radio = {api.play.radio.seek, api.play.radio.stationScan, none,
                   none, none},
-        .bluetooth = {none, none, none, none, none}};
+        .bluetooth = {bt.enable, bt.disable, bt.scan, bt.connect,
+                      bt.reconnect}};
 }
 
 }  // namespace

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C178-93DB-8635-9D57
+// uses-cert: stamp-file GOLD 13BE-F87A-81DC-F150
 /// @file
 /// Values the BT1058 tests use.
 #pragma once
@@ -38,5 +38,37 @@ constexpr std::uint32_t kManySteps = 2000;
 
 /// Bytes of noise larger than what one tick may read.
 constexpr std::size_t kFloodBytes = 700;
+
+}  // namespace bt1058_test
+
+namespace bt1058_test {
+
+/// Signal of the first speaker of the measured search, in dBm.
+constexpr int kEdifierRssi = -57;
+
+/// Length of a +SCAN line with the longest name of Bluetooth.
+constexpr std::size_t kLongScanLine = 300;
+
+/// A command budget far above the usual one, in ms.
+constexpr std::uint32_t kSlowBudgetMs = 30000;
+
+/// Seconds a test search asks, and when its listening ends, in ms.
+constexpr std::uint32_t kInquiryS = 10;
+constexpr std::uint32_t kInquiryEndMs = 13000;
+
+/// Time a test connection is given, in ms.
+constexpr std::uint32_t kConnectBudgetMs = 80000;
+
+/// Orders of the test across two tasks.
+constexpr std::uint32_t kRounds = 200;
+
+/// Ticks that end before the first try of a connection by itself (3 s).
+constexpr std::uint32_t kBeforeFirstTry = 30;
+
+/// Ticks far past the three tries (600 s).
+constexpr std::uint32_t kAllTriesSteps = 6000;
+
+/// Tries of a connection by itself.
+constexpr std::uint32_t kAutoTries = 3;
 
 }  // namespace bt1058_test
