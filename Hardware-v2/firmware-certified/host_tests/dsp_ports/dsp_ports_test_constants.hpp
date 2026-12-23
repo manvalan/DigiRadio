@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3E12-61D0-11B3-52BC
+// uses-cert: stamp-file GOLD 7BB6-56B8-EBD9-3C90
 /// @file
 /// Values of the adapter tests, kept here so that the test sources hold no
 /// number.
@@ -14,6 +14,9 @@
 #include "core/unit_ranges.hpp"
 
 namespace dsp_ports::test {
+
+/// Digits of the program digest a passed DSP check tells.
+constexpr std::size_t kShownHashDigits = 8;
 
 /// Volumes of a profile: the one asked, another for the second channel and
 /// one above the range of the app.

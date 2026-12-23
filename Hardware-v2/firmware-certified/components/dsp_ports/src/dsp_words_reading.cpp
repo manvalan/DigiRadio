@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2EA0-562F-C0AC-B816
+// uses-cert: stamp-file GOLD A49F-F0C9-75C0-671B
 /// @file
 /// The detail of a reading of the DSP, with the words of the chip.
 
@@ -10,6 +10,7 @@
 #include <utility>
 
 #include "dsp/dsp_error.hpp"
+#include "dsp/dsp_image_constants.hpp"
 #include "dsp_ports/dsp_diag_constants.hpp"
 
 namespace dsp_ports {
@@ -43,11 +44,17 @@ bool toldByWords(const DspVerdict& verdict)
 
 }  // namespace
 
-// uses-cert: stamp GOLD D247-2ABA-9AD3-EF78
+// uses-cert: stamp GOLD 8DAF-F499-A734-AB2D
 DspDetail detailOf(const DspVerdict& verdict, const dsp::ChipWords& words)
 {
     DspDetail text{};
     const int length = static_cast<int>(verdict.detail.size());
+    if (verdict.outcome == diag::Outcome::Passed) {
+        std::snprintf(text.data(), text.size(), kDspProgramFormat, length,
+            verdict.detail.data(), kDspProgramDigits,
+            dsp::kImageV5Sha256.data());
+        return text;
+    }
     if (!toldByWords(verdict) || (!words.status && !words.pll)) {
         std::snprintf(text.data(), text.size(), "%.*s", length,
             verdict.detail.data());

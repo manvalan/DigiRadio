@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 321E-7F1F-A025-0EB4
+// uses-cert: stamp-file GOLD 5786-FAA0-9069-D6CF
 /// @file
 /// Words of the diag check of the DSP. This file holds values only.
 #pragma once
@@ -18,6 +18,11 @@ inline constexpr char kDspStartingDetail[] = "starting";
 inline constexpr char kDspBadProgramDetail[] = "bad_program";
 /// The chip is lent to another program on purpose.
 inline constexpr char kDspMaintenanceDetail[] = "maintenance";
+
+/// The detail of a pass: the word and the program the firmware holds.
+inline constexpr char kDspProgramFormat[] = "%.*s prog=%.*s";
+/// Digits of the program digest told.
+inline constexpr int kDspProgramDigits = 8;
 
 /// A detail that tells the words of the chip: the reason and each word.
 inline constexpr char kDspWordsFormat[] = "%.*s status=%s pll=%s";
