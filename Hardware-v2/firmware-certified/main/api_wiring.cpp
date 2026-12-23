@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 512E-6286-6694-597E
+// uses-cert: stamp-file GOLD 1CEE-218D-C69A-43CB
 /// @file
 /// Composition of the application API: its routes, the stand-ins of the
 /// parts not composed yet and the worker of the long routes.
@@ -108,7 +108,7 @@ net_shell::ApiEndpoints routesOf(ApiSide& api)
 
 /// The long routes: the Wi-Fi scan, the seek, the station search and the
 /// Bluetooth ones are composed, the others are refused as not composed.
-// uses-cert: stamp GOLD 23E3-D096-4FA1-2328
+// uses-cert: stamp GOLD 878F-D667-1BD5-9823
 net_shell::LongApiParts longPartsOf(ApiSide& api)
 {
     api::ILongEndpoint& none = api.notComposed.longRoute;
@@ -117,8 +117,8 @@ net_shell::LongApiParts longPartsOf(ApiSide& api)
         .worker = api.longWork.worker,
         .deferring = api.longWork.deferring,
         .wifiScan = api.board.system.wifi.scan,
-        .radio = {api.play.radio.seek, api.play.radio.stationScan, none,
-                  none, none},
+        .radio = {api.play.radio.seek, api.play.radio.stationScan,
+                  api.play.radio.bandScan, none, none},
         .bluetooth = {bt.enable, bt.disable, bt.scan, bt.connect,
                       bt.reconnect}};
 }
