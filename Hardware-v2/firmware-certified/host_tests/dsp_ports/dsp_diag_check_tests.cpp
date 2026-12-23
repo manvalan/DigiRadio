@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 81F3-8436-5B40-702F
+// uses-cert: stamp-file GOLD 2FE1-0600-E71B-F75B
 /// @file
 /// Host tests of the diag check of the DSP, over the real task tick and the
 /// real registry.
@@ -8,11 +8,13 @@
 #include <cstddef>
 #include <cstdint>
 #include <string_view>
+#include <thread>
 
 #include "../diag_core/diag_fakes.hpp"
 #include "dsp/dsp_service_constants.hpp"
 #include "dsp_ports/dsp_diag_check.hpp"
 #include "dsp_ports/dsp_diag_constants.hpp"
+#include "dsp_ports_test_constants.hpp"
 #include "dsp_test_constants.hpp"
 #include "task_bench.hpp"
 
@@ -196,6 +198,22 @@ TEST(DspDiagCheck, GoesStaleWhenTheTaskStops)
     const std::chrono::milliseconds limit{diag::kLiveMaxAgeMs};
     bench.board.clock.advance(limit + dsp::kDspServicePeriod);
     expectReading(bench.reading(), Outcome::NotRun, diag::kStaleDetail);
+}
+
+// uses-cert: stamp GOLD 61EF-765F-6CDA-38B4
+TEST(DspDiagCheck, IsReadByAnotherTaskWhileTheTaskPublishes)
+{
+    CheckBench bench;
+    bench.period();
+    std::thread reader{[&bench] {
+        for (int look = 0; look < test::kConcurrentReads; ++look) {
+            EXPECT_EQ(bench.check.read().outcome, Outcome::Passed);
+        }
+    }};
+    for (int tick = 0; tick < test::kConcurrentReads; ++tick) {
+        bench.period();
+    }
+    reader.join();
 }
 
 }  // namespace
