@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 3041
+      "gold": 3043
     },
     "class": {
-      "gold": 3386
+      "gold": 3391
     },
     "function": {
-      "gold": 12511
+      "gold": 12529
     }
   },
   "failures": {},
@@ -147675,6 +147675,84 @@
     },
     {
       "kind": "module",
+      "name": "components/net_shell/include/net_shell/background_job.hpp",
+      "path": "components/net_shell/include/net_shell/background_job.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        36
+      ],
+      "sha256": "b872ba0e94d0f583308ddeed7f2b47635dbf092eb7939ecb35301e30d2f32fe7",
+      "metrics": {
+        "length_lines": 33,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "CA39-4023-DFF0-3E8A",
+      "children": [
+        {
+          "kind": "class",
+          "name": "net_shell::IBackgroundJob",
+          "path": "components/net_shell/include/net_shell/background_job.hpp",
+          "language": "cpp",
+          "lines": [
+            14,
+            21
+          ],
+          "sha256": "6a3588b6925f3d7e93c75a9b0ead2d72e68ec2014a8492ece6d32acff1cb3aaa",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 2,
+            "length_lines": 8,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1A89-094C-3464-9C42",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "net_shell::IJobSlot",
+          "path": "components/net_shell/include/net_shell/background_job.hpp",
+          "language": "cpp",
+          "lines": [
+            25,
+            34
+          ],
+          "sha256": "e1d19c0a1cec3ba008371bda4ec218087b16d0db82f3507d1a3c9563309b98b2",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 2,
+            "length_lines": 10,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3E28-CDB6-7829-03BA",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/net_shell/include/net_shell/idf_board_page.hpp",
       "path": "components/net_shell/include/net_shell/idf_board_page.hpp",
       "language": "cpp",
@@ -147861,12 +147939,12 @@
       "language": "cpp",
       "lines": [
         2,
-        20
+        22
       ],
-      "sha256": "b226e6c956d4131ec5f1fbdd0cd20f2a7276b72922f19af25bb1cb21c4dd7987",
+      "sha256": "523d660737f62a8b3d7e7a59e6a98d2fcb3e8e36469fe2337472fe0faec066c5",
       "metrics": {
-        "length_lines": 19,
-        "max_line_width": 72,
+        "length_lines": 21,
+        "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -147876,7 +147954,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "5E71-BAB7-EE03-E103",
+      "stamp": "6A0A-B7BA-66DB-043A",
       "children": []
     },
     {
@@ -147964,11 +148042,11 @@
       "language": "cpp",
       "lines": [
         2,
-        54
+        73
       ],
-      "sha256": "efcff918402d83fcb599800633cb770b37bc4a9c2072188041bae8704110c093",
+      "sha256": "639d7860b88915f9bb14cc2550755da23d85f62d0a628341effc297cf8652fff",
       "metrics": {
-        "length_lines": 52,
+        "length_lines": 71,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -147979,7 +148057,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "9E34-10A1-CC49-0927",
+      "stamp": "6145-44A6-AA6E-40AA",
       "children": [
         {
           "kind": "class",
@@ -147987,24 +148065,24 @@
           "path": "components/net_shell/include/net_shell/long_worker_task.hpp",
           "language": "cpp",
           "lines": [
-            21,
-            52
+            23,
+            71
           ],
-          "sha256": "fd570760b7998f9501376cab69a23cb82623cd30f8bfba556c059078bbd55f3e",
+          "sha256": "bb48eb583a108792e202afee7837e493e5d83da4dee7b3fc660cdc5187d5885d",
           "metrics": {
             "field_count": 5,
-            "method_count": 6,
-            "length_lines": 32,
+            "method_count": 10,
+            "length_lines": 49,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
-            "weighted_complexity": 10
+            "weighted_complexity": 14
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "867D-BB23-D0EA-3446",
+          "stamp": "31CE-B2DA-E9F9-37B8",
           "children": []
         }
       ]
@@ -150068,11 +150146,11 @@
       "language": "cpp",
       "lines": [
         2,
-        76
+        103
       ],
-      "sha256": "6ad9b18c072f744c6536a760bf4ca067f5c4373da34dfb33050438a9d264467a",
+      "sha256": "5d89e261ae9a36ed858ffd6dc918c2cf81d093607d81ca478f798842a58cb92b",
       "metrics": {
-        "length_lines": 69,
+        "length_lines": 92,
         "max_line_width": 75,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -150083,7 +150161,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "5941-CB73-EEE4-D603",
+      "stamp": "021E-4A25-495F-B5C2",
       "children": [
         {
           "kind": "class",
@@ -150092,17 +150170,17 @@
           "language": "cpp",
           "lines": [
             13,
-            74
+            101
           ],
-          "sha256": "d4aea55c11c9272c0125e3cefe504d7427f97e9ff11148e89acf9a8813016cb5",
+          "sha256": "58e7ab380116ea316b21255ea268192de2221a7ade5224e8dbc4cfffc9f483ba",
           "metrics": {
-            "length_lines": 57
+            "length_lines": 80
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "14CF-A55C-7D53-E9E0",
+          "stamp": "BD02-A830-1528-61EE",
           "children": [
             {
               "kind": "function",
@@ -150113,7 +150191,7 @@
                 13,
                 18
               ],
-              "sha256": "4f1865398c718aa3e4ed33a0b20e2ea8ce359f4163ad573659973a32b36f01ec",
+              "sha256": "428ae563d5930a8fbc0af66e1edfb8bef8ef7d3e06d434993f6edcdbc2971015",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 3,
@@ -150136,7 +150214,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "C7DC-7FD3-9ED5-94CF",
+              "stamp": "9360-BB35-7B58-7A37",
               "children": []
             },
             {
@@ -150148,7 +150226,7 @@
                 21,
                 30
               ],
-              "sha256": "237c152ea1152cce2b7280d9fce7652710482b3e564f170aa76cbfeb1fd886be",
+              "sha256": "655d4ffe306c57f53c527d9efe335040ad8cc3bf0a8069bdce208fa581c96a5e",
               "metrics": {
                 "cyclomatic_complexity": 2,
                 "parameter_count": 0,
@@ -150171,7 +150249,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "9BC1-FA7D-BA59-0C6D",
+              "stamp": "DA68-6347-F1B8-241B",
               "children": []
             },
             {
@@ -150181,14 +150259,84 @@
               "language": "cpp",
               "lines": [
                 33,
-                42
+                37
               ],
-              "sha256": "2550908467a46bae98055685457ce2ce574e69b582535fd30850ef3ed557a5f3",
+              "sha256": "b6ee14bac1982b34bd4ea81ba26c6e174f1b0bd32cdc86d930ba5ebc1e24c565",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 61,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "453E-3C68-7C9B-4A1C",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "net_shell::LongWorkerTask::submitJob",
+              "path": "components/net_shell/src/long_worker_task.cpp",
+              "language": "cpp",
+              "lines": [
+                40,
+                44
+              ],
+              "sha256": "8761389495ecc9257496a9948a0c11669df2929bbd0510463e8832bb4d2f0357",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 64,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "66B0-00A6-B432-DC2C",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "net_shell::LongWorkerTask::fill",
+              "path": "components/net_shell/src/long_worker_task.cpp",
+              "language": "cpp",
+              "lines": [
+                47,
+                56
+              ],
+              "sha256": "bf12bc07db23e8a807b55547a1ca569d932f8c6efe40f7df27ea33acb4bad807",
               "metrics": {
                 "cyclomatic_complexity": 2,
                 "parameter_count": 1,
                 "length_lines": 10,
-                "max_line_width": 61,
+                "max_line_width": 59,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
@@ -150206,7 +150354,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "3784-87E9-F4F5-E987",
+              "stamp": "C541-B41F-51CA-7DF2",
               "children": []
             },
             {
@@ -150215,10 +150363,10 @@
               "path": "components/net_shell/src/long_worker_task.cpp",
               "language": "cpp",
               "lines": [
-                45,
-                51
+                59,
+                65
               ],
-              "sha256": "703131a625353799b5a4b2cf3b1e4b735d72c6fcac85355a5050fdd810b86bee",
+              "sha256": "bcc4b61e832e58d9b189ad71eaf0e2cb045e51e05881722505bcdecadf6905b3",
               "metrics": {
                 "cyclomatic_complexity": 2,
                 "parameter_count": 0,
@@ -150241,7 +150389,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "D43E-B04A-E67A-4E1A",
+              "stamp": "C269-1437-28CD-69DD",
               "children": []
             },
             {
@@ -150250,10 +150398,10 @@
               "path": "components/net_shell/src/long_worker_task.cpp",
               "language": "cpp",
               "lines": [
-                54,
-                59
+                68,
+                73
               ],
-              "sha256": "f4fdd6108a11ea4c28e695149153914c4922763351c515723dbbd2f66974d645",
+              "sha256": "28b94dbbba111efbd5a32da6d7c8b39434632a431cd2e45a4c3cbcd4af50f182",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 1,
@@ -150276,7 +150424,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "0D02-8DB2-C24C-E417",
+              "stamp": "6661-81C7-3A96-6380",
               "children": []
             },
             {
@@ -150285,22 +150433,57 @@
               "path": "components/net_shell/src/long_worker_task.cpp",
               "language": "cpp",
               "lines": [
-                64,
-                74
+                76,
+                84
               ],
-              "sha256": "2a6ab70fea6a35339d775103b71e50dffe3960d840e15b3b08cbf6f892681ac4",
+              "sha256": "fdcd9bf5694d983a2a88941616f4bdddd8769f09d442fd31acefc13c673836cd",
               "metrics": {
                 "cyclomatic_complexity": 2,
                 "parameter_count": 0,
-                "length_lines": 11,
-                "max_line_width": 75,
+                "length_lines": 9,
+                "max_line_width": 66,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
                 "max_nesting": 1,
                 "return_count": 1,
                 "boolean_parameters": 0,
-                "activated_objects": 4,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D2ED-A672-2F30-1285",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "net_shell::LongWorkerTask::perform(const LongWork&)",
+              "path": "components/net_shell/src/long_worker_task.cpp",
+              "language": "cpp",
+              "lines": [
+                89,
+                94
+              ],
+              "sha256": "61e3cb74117b9fefce9922823fea17f4d27af218f4b0e01cc8f88d6b688b1f15",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 6,
+                "max_line_width": 75,
+                "generic_name": true,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
                 "global_statements": 0,
                 "mixes_command_and_query": false,
                 "has_docstring": true,
@@ -150311,7 +150494,42 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "0098-D17D-3F01-CEDD",
+              "stamp": "9B5F-09DF-ECDB-C5FC",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "net_shell::LongWorkerTask::perform(IBackgroundJob*)",
+              "path": "components/net_shell/src/long_worker_task.cpp",
+              "language": "cpp",
+              "lines": [
+                97,
+                101
+              ],
+              "sha256": "98ce369e5c99c3bfceff0d8d9bfd615fc2d9e51d9b89ec69fc0d0eb731a5733f",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 50,
+                "generic_name": true,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "90D4-9699-1913-36B5",
               "children": []
             }
           ]
@@ -462072,6 +462290,603 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/net_shell/long_worker_job_tests.cpp",
+      "path": "host_tests/net_shell/long_worker_job_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        191
+      ],
+      "sha256": "453a93ea443393a1458a18e557e9ae6538ebcbc2e5daf2ee19793c6b93ba92c4",
+      "metrics": {
+        "length_lines": 173,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "C052-20C0-624C-032D",
+      "children": [
+        {
+          "kind": "class",
+          "name": "OnePass",
+          "path": "host_tests/net_shell/long_worker_job_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            22,
+            43
+          ],
+          "sha256": "8406e8c6596d2aa4885f6d863027bc1b04b01203f0acca300b576cb60bdd0ecb",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 4,
+            "length_lines": 18,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 4
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9418-4902-C462-C01B",
+          "children": [
+            {
+              "kind": "function",
+              "name": "OnePass::raise",
+              "path": "host_tests/net_shell/long_worker_job_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                27,
+                27
+              ],
+              "sha256": "3195de2c5c85f2bab9b0166a2eaa475321009b5846251da87ba8e64a0a0acb3e",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 28,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 0,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "D20E-7057-0919-8CC9",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "OnePass::wait",
+              "path": "host_tests/net_shell/long_worker_job_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                31,
+                31
+              ],
+              "sha256": "e9766b0b464603af0517946481114bf9f7d90ccb25877d0bbb14548f2d495e8c",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 44,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "BB9F-4159-33CD-18B6",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "OnePass::keepRunning",
+              "path": "host_tests/net_shell/long_worker_job_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                35,
+                35
+              ],
+              "sha256": "2d535203a63024c597b7ead88b5ae12c57c979ea310df9fe350872bccbf6eb58",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 72,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "C937-8D37-86CE-62CB",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "OnePass::rearm",
+              "path": "host_tests/net_shell/long_worker_job_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                39,
+                39
+              ],
+              "sha256": "da7732947e842f4714b69af1a2bb9aa8551726d351671ba54c5cfa7bac359294",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 46,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "488B-23A0-D68D-7D4F",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "CountedJob",
+          "path": "host_tests/net_shell/long_worker_job_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            47,
+            71
+          ],
+          "sha256": "2669b5fc1eb6b53909ccf5e4758ae27dd841e17569f52c67468f24aacad6ab94",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 1,
+            "length_lines": 24,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 2
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D753-52C7-8814-7432",
+          "children": [
+            {
+              "kind": "function",
+              "name": "CountedJob::run",
+              "path": "host_tests/net_shell/long_worker_job_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                63,
+                70
+              ],
+              "sha256": "70cc435828dcf4639b9471ac3c3df4d5b9bc0f8db5c7867bfe8f2756f35aba71",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 8,
+                "max_line_width": 57,
+                "generic_name": true,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "A87C-BC53-56BD-DFC0",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "LongWorkerJob",
+          "path": "host_tests/net_shell/long_worker_job_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            75,
+            109
+          ],
+          "sha256": "b712f21eaf09b447e921b25c5218f883b0a02f66348a6e9b9e066c7b0d6d94f6",
+          "metrics": {
+            "field_count": 7,
+            "method_count": 3,
+            "length_lines": 32,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 3
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5936-B1C2-C510-AB4D",
+          "children": [
+            {
+              "kind": "function",
+              "name": "LongWorkerJob::pass",
+              "path": "host_tests/net_shell/long_worker_job_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                86,
+                90
+              ],
+              "sha256": "1a5f3dc6e18f5a376f86c4a3009c8268e71b304afb4fdec9abd929d576e1ccde",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 21,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "E7B5-C05D-ED72-D1BD",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "LongWorkerJob::routeWork",
+              "path": "host_tests/net_shell/long_worker_job_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                94,
+                97
+              ],
+              "sha256": "b2af34ad842b553e22e503c97047ffd337c08e841214473cf67799c807e91384",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 74,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "6085-E021-ADE5-9291",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "LongWorkerJob::held",
+              "path": "host_tests/net_shell/long_worker_job_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                101,
+                105
+              ],
+              "sha256": "0c4a67f8474079e8eef0b1f2dc44960979a81967449adee574df5935c79f0745",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 78,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "BD1D-527B-87D8-3648",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(LongWorkerJob,AJobRunsOnce)",
+          "path": "host_tests/net_shell/long_worker_job_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            112,
+            120
+          ],
+          "sha256": "8461cedf4b7f09ed5dc7c4a89c635f1f52decfccf825dcd2a1571cdd323884fc",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 39,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2325-D82E-F8AF-DDC4",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(LongWorkerJob,ARouteIsBusyWhileAJobIsPending)",
+          "path": "host_tests/net_shell/long_worker_job_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            123,
+            132
+          ],
+          "sha256": "1089be862fa18c045f3942209a353a6bd0000bb9ea97d783a6395abae7e1d5c4",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 56,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "EF5C-2BA0-90AC-EF3B",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(LongWorkerJob,AJobIsBusyWhileARouteIsPending)",
+          "path": "host_tests/net_shell/long_worker_job_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            135,
+            145
+          ],
+          "sha256": "6943713ce054ffb88344c58366db53cdcf03125642d67b668f3926ea68ac453c",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 53,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "75EB-2CC5-4812-173C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(LongWorkerJob,TheSlotIsHeldWhileTheJobRuns)",
+          "path": "host_tests/net_shell/long_worker_job_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            148,
+            157
+          ],
+          "sha256": "7f00d7060d220a2633c45797146568d1ad5c375bb29a2bb44fb57f93beab7a3f",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 53,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "AC2C-9EB2-F3B2-90EC",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(LongWorkerJob,ARouteStillWorksAfterAJob)",
+          "path": "host_tests/net_shell/long_worker_job_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            160,
+            171
+          ],
+          "sha256": "0582e9284e6bdf2e6fe379a7fe1f75c1ccbcdf151e36a13173007cca2350d147",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 50,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "197A-A312-4548-5610",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(LongWorkerJob,ARunningWorkerTakesAJobFromAnotherThread)",
+          "path": "host_tests/net_shell/long_worker_job_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            174,
+            189
+          ],
+          "sha256": "c29260c5e7dda1259f61231dbbc32cd8c5de84044597086aeb611b78b9942699",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 16,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "535E-21CE-CE50-A0B2",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/net_shell/mdns_announcer_tests.cpp",
       "path": "host_tests/net_shell/mdns_announcer_tests.cpp",
       "language": "cpp",
@@ -602585,5 +603400,5 @@
       ]
     }
   ],
-  "certificate_id": "1DD4-29AA-A50A-87F9"
+  "certificate_id": "3147-E866-7F2B-4A38"
 }

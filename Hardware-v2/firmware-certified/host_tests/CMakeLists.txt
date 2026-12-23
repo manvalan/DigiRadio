@@ -2055,6 +2055,12 @@ target_link_libraries(long_route_tests PRIVATE net_shell_logic
   boot_shell_fakes GTest::gtest_main Threads::Threads)
 add_test(NAME long_route_tests COMMAND long_route_tests)
 
+add_executable(long_worker_job_tests net_shell/long_worker_job_tests.cpp)
+target_include_directories(long_worker_job_tests PRIVATE boot_shell)
+target_link_libraries(long_worker_job_tests PRIVATE net_shell_logic
+  boot_shell_fakes GTest::gtest_main Threads::Threads)
+add_test(NAME long_worker_job_tests COMMAND long_worker_job_tests)
+
 add_executable(mdns_announcer_tests net_shell/mdns_announcer_tests.cpp)
 target_link_libraries(mdns_announcer_tests PRIVATE net_shell_logic
   GTest::gtest_main)
