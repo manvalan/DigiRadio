@@ -25,7 +25,7 @@
       "gold": 3027
     },
     "class": {
-      "gold": 3369
+      "gold": 3370
     },
     "function": {
       "gold": 12444
@@ -585936,11 +585936,11 @@
       "language": "cpp",
       "lines": [
         2,
-        229
+        231
       ],
-      "sha256": "441d312eee8ef6de7661254f45019516bfe0b9ce408a64bbba65fabaef61286b",
+      "sha256": "1d06e2c81ba9fd43f962e1e57ff81ef5f27a591fe4e104184250fcf0d63f4436",
       "metrics": {
-        "length_lines": 214,
+        "length_lines": 216,
         "max_line_width": 79,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -585951,7 +585951,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "27EC-0A09-D1E2-EC3B",
+      "stamp": "8BB2-E45B-B64E-7F6F",
       "children": [
         {
           "kind": "class",
@@ -586389,7 +586389,7 @@
             140,
             148
           ],
-          "sha256": "8a9260bb3bdcf9d3bb5e6f8f76f732d6cf8bd729b66c80d4883ce2c8c402c9c0",
+          "sha256": "1919e3fa6d264bcc980012dda7f3ef0988a7c954b7b5a8d95921485bf0a1c032",
           "metrics": {
             "length_lines": 9
           },
@@ -586397,7 +586397,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "6A33-A9D7-4FE0-0A7D",
+          "stamp": "36C3-E1A0-77B3-3BA6",
           "children": [
             {
               "kind": "function",
@@ -586408,7 +586408,7 @@
                 140,
                 148
               ],
-              "sha256": "5be21bc8d50e94f2e807647338575e989d720b9149590469fd196663500f8c3c",
+              "sha256": "082fa1be69d15e9bd296be1a71ecf49a10a8242f9376b5fce70572e0fef5faac",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 4,
@@ -586443,7 +586443,7 @@
               "score": 98,
               "level": "gold",
               "certified": true,
-              "stamp": "4662-6F3B-D624-FBAB",
+              "stamp": "8BAE-0AD7-C09A-2947",
               "children": []
             }
           ]
@@ -586581,13 +586581,13 @@
           "language": "cpp",
           "lines": [
             193,
-            209
+            211
           ],
-          "sha256": "d2c1c43b77a87d7a26a8af6fd366d7b930337017417492b867e6d7873c15fcd1",
+          "sha256": "cc44bf24b96728de65b1f248e733a02928795c07c883d6fd334c55fcb748a528",
           "metrics": {
             "cyclomatic_complexity": 2,
             "parameter_count": 1,
-            "length_lines": 17,
+            "length_lines": 19,
             "max_line_width": 77,
             "generic_name": false,
             "swallowed_errors": 0,
@@ -586595,7 +586595,7 @@
             "max_nesting": 1,
             "return_count": 1,
             "boolean_parameters": 0,
-            "activated_objects": 4,
+            "activated_objects": 5,
             "global_statements": 0,
             "mixes_command_and_query": false,
             "has_docstring": false,
@@ -586606,7 +586606,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "2EA5-AE1D-BC11-D219",
+          "stamp": "8C01-DC42-F9C7-FA18",
           "children": []
         },
         {
@@ -586615,8 +586615,8 @@
           "path": "main/audio_wiring.cpp",
           "language": "cpp",
           "lines": [
-            212,
-            227
+            214,
+            229
           ],
           "sha256": "37bea387ae762c673bdba424152926ba48371518d2c6d1d68258970aa7d1eefd",
           "metrics": {
@@ -586653,11 +586653,11 @@
       "language": "cpp",
       "lines": [
         2,
-        301
+        307
       ],
-      "sha256": "110153c365a8bc5b7a67868d3d29e0833e7c74c534ff9494a146823b60918b07",
+      "sha256": "f67aa53dc2a429f79ba3ff15301d3ae561dccefeac60bc77a00d93724b709f7f",
       "metrics": {
-        "length_lines": 289,
+        "length_lines": 295,
         "max_line_width": 79,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -586668,7 +586668,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "4D6F-CC91-D4B0-56D2",
+      "stamp": "575C-E174-D2F9-F9C4",
       "children": [
         {
           "kind": "class",
@@ -586906,18 +586906,44 @@
         },
         {
           "kind": "class",
+          "name": "firmware::DspStarted",
+          "path": "main/audio_wiring.hpp",
+          "language": "cpp",
+          "lines": [
+            240,
+            245
+          ],
+          "sha256": "953fdf0bd0058e0c6d386cbb0b2e02dea5aa7cbabaf37a5df5fec84bba1d92e8",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0718-379B-33ED-25D4",
+          "children": []
+        },
+        {
+          "kind": "class",
           "name": "firmware::DspSide",
           "path": "main/audio_wiring.hpp",
           "language": "cpp",
           "lines": [
-            242,
-            262
+            250,
+            268
           ],
-          "sha256": "b1de92aeb05ad67191742ec9188fcd1ecf8e716de8cbe2ca3ac49cfe7fd8d1b8",
+          "sha256": "3ab820e95bed84e98926a552040aaac5dd8635d95dc4d4293e9734678b5ca2ad",
           "metrics": {
-            "field_count": 7,
+            "field_count": 6,
             "method_count": 1,
-            "length_lines": 21,
+            "length_lines": 19,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
@@ -586927,7 +586953,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "0769-CFF9-F0B9-C918",
+          "stamp": "B886-F3DA-3B56-5132",
           "children": []
         },
         {
@@ -586936,8 +586962,8 @@
           "path": "main/audio_wiring.hpp",
           "language": "cpp",
           "lines": [
-            267,
-            290
+            273,
+            296
           ],
           "sha256": "8325f7e696001abe37b8d730ba2ad847f562f4ec2e2a42c79aa40c8a90299868",
           "metrics": {
@@ -599428,5 +599454,5 @@
       ]
     }
   ],
-  "certificate_id": "FD15-4617-0594-4E33"
+  "certificate_id": "484A-0698-7410-7ACF"
 }

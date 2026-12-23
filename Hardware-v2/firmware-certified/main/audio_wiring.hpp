@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4D6F-CC91-D4B0-56D2
+// uses-cert: stamp-file GOLD 575C-E174-D2F9-F9C4
 /// @file
 /// The audio side of the board: the single owner of SPI2, shared by the
 /// tuner and the DSP, and the DSP with its own supervised task.
@@ -236,9 +236,18 @@ struct DspTask {
     dsp_ports::DspDiagCheck health;
 };
 
+/// What exists only once the program parsed.
+// uses-cert: stamp GOLD 0718-379B-33ED-25D4
+struct DspStarted {
+    /// The service, from the start on.
+    std::optional<DspCore> core;
+    /// The task, from the start on.
+    std::optional<DspTask> task;
+};
+
 /// The DSP: chip, program and sound built with the board; service and task
 /// only once the program parsed.
-// uses-cert: stamp GOLD 0769-CFF9-F0B9-C918
+// uses-cert: stamp GOLD B886-F3DA-3B56-5132
 struct DspSide {
     /// Builds the chip, the program and the sound writers.
     DspSide(platform::ISpiDevice& device, PlatformSide& side,
@@ -255,10 +264,8 @@ struct DspSide {
     DspSoundParts sound;
     /// What the other tasks exchange with the DSP task.
     DspExchange exchange;
-    /// The service, from the start on.
-    std::optional<DspCore> core;
-    /// The task, from the start on.
-    std::optional<DspTask> task;
+    /// The service and the task, from the start on.
+    DspStarted started;
 };
 
 /// SPI2, the DSP, the Bluetooth output and the services of the radio, which
