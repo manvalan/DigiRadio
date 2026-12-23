@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2A6F-5EE5-72A2-DD89
+// uses-cert: stamp-file GOLD 70D8-98E3-0680-F869
 // What the page says to the person about a delivery, and the results that
 // carry it.
 "use strict";
@@ -40,11 +40,28 @@
     return parts.join(" ");
   }
 
+  const silentRadio = "La radio non risponde. Controlla che sia accesa e " +
+    "che il telefono sia sulla stessa rete Wi-Fi.";
+
+  // The home network could not be copied for the safe image for a reason
+  // that no retry changes.
+  const neverCopied = ["ssid_too_long", "key_is_hex64"];
+
+  // uses-cert: stamp GOLD 4174-5086-0AB8-EA31
+  const notCopied = (reason) => neverCopied.includes(reason) ?
+    failed("Rete non copiabile nella sicura: nome o password troppo " +
+      "lunghi. L'aggiornamento non può partire.", false) :
+    failed("La rete di casa non è ancora salvata nell'immagine sicura: " +
+      "l'aggiornamento non può partire. Riprova tra qualche minuto, " +
+      "oppure usa la rete DigiRadio-SAFE.", true);
+
   DR.messages = Object.freeze({
     network,
     trialText,
-    silentRadio: "La radio non risponde. Controlla che sia accesa e che " +
-      "il telefono sia sulla stessa rete Wi-Fi.",
+    silentRadio,
+    notCopied,
+    // uses-cert: stamp GOLD FDE2-65B0-6611-652F
+    unheard: () => failed(silentRadio, true),
     // uses-cert: stamp GOLD B352-83CC-E324-3A10
     join: (name) => joinAp(`Collega il telefono al${network(name)}, ` +
       "poi torna qui e premi Continua."),

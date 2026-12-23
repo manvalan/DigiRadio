@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BE95-AD36-D7CB-C3E8
+// uses-cert: stamp-file GOLD AD42-8274-4BD7-09E1
 // The way through the safe image's access point.
 "use strict";
 const test = require("node:test");
@@ -26,7 +26,7 @@ function sentAsContracted(world) {
   assert.deepStrictEqual(new Uint8Array(ota.options.body), world.image);
 }
 
-// uses-cert: stamp GOLD BAF5-72BD-CC71-4863
+// uses-cert: stamp GOLD 1380-E556-A6B2-9508
 test("happy path, in order", async () => {
   const { world, flow } = await ready();
   const result = await update(world, flow);
@@ -35,6 +35,7 @@ test("happy path, in order", async () => {
     "GET /api/system/version @home",
     "GET site:manifest.json @home",
     "GET site:digiradio-v2-v1.3.0.bin @home",
+    "GET /api/system/version @home",
     "POST /api/recovery/safe @home",
     "GET http://192.168.4.1/ @safeAp",
     `POST ${otaUrl} @safeAp`,
@@ -186,3 +187,75 @@ test("the radio does not come back: fallback after 180 s", async () => {
   assert.ok(world.time - start >= 180000);
   assert.strictEqual(world.posts("/api/system/ota").length, 1);
 });
+
+const notSaved = "La rete di casa non è ancora salvata nell'immagine " +
+  "sicura: l'aggiornamento non può partire. Riprova tra qualche minuto, " +
+  "oppure usa la rete DigiRadio-SAFE.";
+const tooLong = "Rete non copiabile nella sicura: nome o password troppo " +
+  "lunghi. L'aggiornamento non può partire.";
+
+// The answer to install() when the radio says this of its safe image.
+// uses-cert: stamp GOLD AEF6-9C17-4658-89D1
+async function installWith(safeNetwork) {
+  const { world, flow } = await ready();
+  world.safeNetwork = safeNetwork;
+  return { world, flow, result: await flow.install() };
+}
+
+// uses-cert: stamp GOLD 2E1C-8222-4293-3C17
+test("a network not copied yet: the page stops, no POST", async () => {
+  for (const reason of ["not_tried", "store_failed", "something_new"]) {
+    const { world, result } = await installWith(
+      { safe_network: "not_copied", safe_network_reason: reason });
+    assert.strictEqual(result.status, "failed");
+    assert.strictEqual(result.retry, true);
+    assert.strictEqual(result.message, notSaved);
+    // uses-cert: stamp GOLD 18E9-1C47-2596-A343
+    assert.strictEqual(world.log.filter((e) => e.method === "POST").length,
+      0);
+  }
+});
+
+// uses-cert: stamp GOLD 2943-9F31-1A9B-DC89
+test("a network that can never be copied is said, no POST", async () => {
+  for (const reason of ["ssid_too_long", "key_is_hex64"]) {
+    const { world, result } = await installWith(
+      { safe_network: "not_copied", safe_network_reason: reason });
+    assert.strictEqual(result.retry, false);
+    assert.strictEqual(result.message, tooLong);
+    // uses-cert: stamp GOLD 2497-BE76-AC43-8C25
+    assert.strictEqual(world.log.filter((e) => e.method === "POST").length,
+      0);
+  }
+});
+
+// uses-cert: stamp GOLD 88E8-5DA4-5DFB-E0F0
+test("a radio that says nothing of the copy is not moved", async () => {
+  const { world, result } = await installWith({});
+  assert.strictEqual(result.message, notSaved);
+  assert.strictEqual(world.posts("/api/recovery/safe").length, 0);
+});
+
+// uses-cert: stamp GOLD DFD6-E564-C356-E571
+test("copied later: the same page then goes on", async () => {
+  const { world, flow } = await installWith(
+    { safe_network: "not_copied", safe_network_reason: "not_tried" });
+  world.safeNetwork = { safe_network: "copied" };
+
+  assert.strictEqual((await flow.install()).status, "joinAp");
+  assert.strictEqual(world.posts("/api/recovery/safe").length, 1);
+});
+
+test("a radio silent at the start of the install is not moved",
+  // uses-cert: stamp GOLD B21F-F81A-D1D0-7534
+  async () => {
+    const { world, flow } = await ready();
+    world.mode = "down";
+
+    const result = await flow.install();
+
+    assert.strictEqual(result.status, "failed");
+    assert.strictEqual(result.retry, true);
+    assert.match(result.message, /La radio non risponde/);
+    assert.strictEqual(world.posts("/api/recovery/safe").length, 0);
+  });
