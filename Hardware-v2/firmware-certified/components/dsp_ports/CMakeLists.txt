@@ -6,6 +6,7 @@ idf_component_register(SRCS
     "src/command_call.cpp"
     "src/dsp_diag_check.cpp"
     "src/dsp_sound.cpp"
+    "src/enhancement_adapter.cpp"
     "src/factory_sound.cpp"
     "src/mute_adapter.cpp"
     "src/ota_update_activity.cpp"
