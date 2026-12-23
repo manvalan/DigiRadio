@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9E75-4BEC-324C-E852
+// uses-cert: stamp-file GOLD EE04-DDD0-2523-FA4B
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -55,6 +55,7 @@
 #include "diag_board/charger_check.hpp"
 #include "diag_board/charger_observers.hpp"
 #include "diag_board/gauge_check.hpp"
+#include "diag_radio/radio_checks.hpp"
 #include "audio_wiring.hpp"
 #include "station_routes.hpp"
 #include "system_routes.hpp"
@@ -217,7 +218,7 @@ struct RadioSeamParts {
 /// The radio: its seams, the answers the board gives it, the tuner and scan
 /// ports the routes are built over, and the stack, built by the start once
 /// the NVS and the EEPROM bus are ready.
-// uses-cert: stamp GOLD 185E-90F5-8D7D-CC06
+// uses-cert: stamp GOLD CB76-EE01-8EE3-50DB
 struct RadioSide {
     /// Builds the seams and the ports; the stack is not built.
     RadioSide(const ServicesParts& parts, const boot::IAnalogView& analog);
@@ -232,6 +233,9 @@ struct RadioSide {
     composition::LateTunerControl tuner;
     /// The scan port of the routes; Unavailable until the stack exists.
     composition::LateRadioScan scan;
+    /// The checks of the radio and of its images; not built until the start
+    /// binds the health of the stack.
+    diag::RadioChecks diagnosis;
     /// The radio, from the start on.
     std::optional<radio_shell::RadioStack> stack;
 };

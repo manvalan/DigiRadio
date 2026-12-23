@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 532D-47B6-B28E-F1EF
+// uses-cert: stamp-file GOLD 0DB0-0507-DE20-69EC
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -381,7 +381,7 @@ void openI2cBus(BusSide& bus)
 /// Opens the bus, loads the declared battery (an unreadable one stays No),
 /// runs the platform steps and registers their checks. A refused
 /// registration makes the peripheral summary fail; the boot goes on.
-// uses-cert: stamp GOLD A5C3-9DA0-EC41-85A4
+// uses-cert: stamp GOLD C67E-1B7B-412C-39CE
 void runPlatformSteps(Board& board)
 {
     openI2cBus(board.base.platform.bus);
@@ -395,6 +395,7 @@ void runPlatformSteps(Board& board)
     diagnostics.power->charger.onSafeConfig(
         diagnostics.platformSteps.startup(), board.base.link.clock.now());
     registerPeripheralChecks(diagnostics);
+    registerRadioChecks(board);
 }
 
 /// Builds the power side from the outcome of the charger start-up, then
