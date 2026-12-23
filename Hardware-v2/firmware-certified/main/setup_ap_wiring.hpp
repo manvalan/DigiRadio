@@ -1,10 +1,13 @@
-// uses-cert: stamp-file GOLD C2D9-8E36-1AEC-8FA8
+// uses-cert: stamp-file GOLD AC03-BD00-1C9C-AF84
 /// @file
 /// Composition of the setup access point and of the work of the Wi-Fi task
 /// that it joins.
 #pragma once
 
 #include "boot/periodic_compose.hpp"
+#include "boot/safe_network_mirror_job.hpp"
+#include "boot_shell/idf_nvs_text_writer.hpp"
+#include "boot_shell/nvs_safe_network_mirror.hpp"
 #include "setup_ap/access_point_controller.hpp"
 #include "setup_ap/board_ap_config.hpp"
 #include "setup_ap/dormant_periodic.hpp"
@@ -15,10 +18,11 @@ namespace firmware {
 
 struct Link;
 struct Maintenance;
+struct Persistence;
 struct Roaming;
 
 /// What the Wi-Fi task is composed over. All of them must outlive it.
-// uses-cert: stamp GOLD 0F31-D91A-F46B-AA2E
+// uses-cert: stamp GOLD 69DB-1A4A-3B1F-9176
 struct WifiWorkParts {
     /// The station, whose radio the access point shares.
     Link& link;
@@ -26,6 +30,10 @@ struct WifiWorkParts {
     Maintenance& maintenance;
     /// Roaming, and whether an update is being received.
     Roaming& roaming;
+    /// The reader of the safe network.
+    Persistence& persistence;
+    /// The NVS the copy of the network is written to.
+    boot_shell::IEspNvsApi& nvs;
 };
 
 /// The setup access point: the driver, the configuration of this board and
@@ -47,19 +55,37 @@ struct SetupApSide {
     setup_ap::DormantPeriodic gate{controller};
 };
 
+/// The copy of the proven network into the safe namespace.
+// uses-cert: stamp GOLD DC9E-6885-753B-2A18
+struct SafeCopySide {
+    /// Builds it over the station, the safe reader and the status cell.
+    explicit SafeCopySide(const WifiWorkParts& parts);
+
+    /// Store of a text of ESP-IDF, given to the mirror alone.
+    boot_shell::IdfNvsTextWriter writer;
+    /// The only writer of the safe namespace.
+    boot_shell::NvsSafeNetworkMirror mirror;
+    /// Copies once the link has held.
+    boot::SafeNetworkMirrorJob job;
+};
+
 /// What the Wi-Fi task runs: the join with saved credentials, then the
-/// station and the roaming, then the access point.
-// uses-cert: stamp GOLD 73FD-03D3-7102-7D9A
+/// station and the roaming, then the copy, then the access point.
+// uses-cert: stamp GOLD 4EA3-95E8-8469-CAAF
 struct WifiWork {
     /// Builds the access point and orders the works.
     explicit WifiWork(const WifiWorkParts& parts);
 
     /// The join with saved credentials, then the station and the roaming.
     boot::PeriodicPair joining;
+    /// The copy of the proven network.
+    SafeCopySide safeCopy;
+    /// The join, the station and the roaming, then the copy.
+    boot::PeriodicPair station{joining, safeCopy.job};
     /// The setup access point.
     SetupApSide setup;
     /// Both, in this order.
-    boot::PeriodicPair all{joining, setup.gate};
+    boot::PeriodicPair all{station, setup.gate};
 };
 
 }  // namespace firmware

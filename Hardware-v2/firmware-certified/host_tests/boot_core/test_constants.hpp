@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E46F-244B-DE38-B275
+// uses-cert: stamp-file GOLD 0996-9374-F8A0-321F
 /// @file
 /// Constants used only by the host tests of the boot core.
 #pragma once
@@ -150,5 +150,24 @@ constexpr std::size_t kExpectedApSecretMaxBytes = 63;
 
 /// Delay the Architect set before a board with no way in leaves for safe.
 constexpr core::Delay<core::ms> kExpectedNoAccessDelay{120000};
+
+/// How long a link must hold before its network is copied.
+constexpr core::Delay<core::ms> kExpectedSettle{30000};
+
+/// Longest network name the safe image takes.
+constexpr std::size_t kLongestSafeSsid = 31;
+
+/// Shortest and longest password the safe image takes.
+constexpr std::size_t kShortestSafePass = 8;
+constexpr std::size_t kLongestSafePass = 63;
+
+/// An instant before the settle time is over.
+constexpr core::Delay<core::ms> kBeforeSettle{20000};
+
+/// Drops and returns of the link after a failed write.
+constexpr int kDrops = 10;
+
+/// Ticks of a link that stays up.
+constexpr int kManyTicks = 1000;
 
 }  // namespace boot_test

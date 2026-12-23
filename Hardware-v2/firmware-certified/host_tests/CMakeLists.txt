@@ -150,7 +150,12 @@ add_library(boot_core
   ../components/boot_core/src/recovery_section.cpp
   ../components/boot_core/src/app_identity.cpp
   ../components/boot_core/src/board_ap_secret.cpp
-  ../components/boot_core/src/no_access_path_policy.cpp)
+  ../components/boot_core/src/no_access_path_policy.cpp
+  ../components/boot_core/src/safe_copy_credentials.cpp
+  ../components/boot_core/src/joined_network_record.cpp
+  ../components/boot_core/src/mirror_status_cell.cpp
+  ../components/boot_core/src/safe_network_mirror_job.cpp
+  ../components/boot_core/src/safe_copy_section.cpp)
 target_include_directories(boot_core PUBLIC ../components/boot_core/include)
 target_link_libraries(boot_core PUBLIC core)
 
@@ -312,6 +317,7 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/idf_boot_button.cpp
   ../components/boot_shell/src/nvs_read_only_session.cpp
   ../components/boot_shell/src/safe_wifi_credentials.cpp
+  ../components/boot_shell/src/nvs_safe_network_mirror.cpp
   ../components/boot_shell/src/passphrase_failure.cpp
   ../components/boot_shell/src/nvs_blob_store.cpp
   ../components/boot_shell/src/nvs_wifi_prod_store.cpp
@@ -4038,3 +4044,46 @@ target_include_directories(radio_checks_tests PRIVATE diag_core)
 target_link_libraries(radio_checks_tests PRIVATE diag_radio
   GTest::gtest_main)
 add_test(NAME radio_checks_tests COMMAND radio_checks_tests)
+
+add_executable(safe_copy_credentials_tests
+  boot_core/safe_copy_credentials_tests.cpp)
+target_link_libraries(safe_copy_credentials_tests PRIVATE boot_core
+  GTest::gtest_main)
+add_test(NAME safe_copy_credentials_tests
+  COMMAND safe_copy_credentials_tests)
+
+add_executable(joined_network_record_tests
+  boot_core/joined_network_record_tests.cpp)
+target_link_libraries(joined_network_record_tests PRIVATE boot_core
+  GTest::gtest_main)
+add_test(NAME joined_network_record_tests
+  COMMAND joined_network_record_tests)
+
+add_executable(nvs_safe_network_mirror_tests
+  boot_shell/nvs_safe_network_mirror_tests.cpp)
+target_link_libraries(nvs_safe_network_mirror_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME nvs_safe_network_mirror_tests
+  COMMAND nvs_safe_network_mirror_tests)
+# Only one file may write the safe Wi-Fi namespace.
+add_test(NAME safe_wifi_single_writer COMMAND ${CMAKE_COMMAND}
+  -DROOT=${CMAKE_CURRENT_SOURCE_DIR}/..
+  -P ${CMAKE_CURRENT_SOURCE_DIR}/check_safe_wifi_writer.cmake)
+
+add_executable(safe_network_mirror_job_tests
+  boot_core/safe_network_mirror_job_tests.cpp)
+target_link_libraries(safe_network_mirror_job_tests PRIVATE boot_core
+  GTest::gtest_main)
+add_test(NAME safe_network_mirror_job_tests
+  COMMAND safe_network_mirror_job_tests)
+
+add_executable(safe_copy_section_tests boot_core/safe_copy_section_tests.cpp)
+target_link_libraries(safe_copy_section_tests PRIVATE boot_core
+  GTest::gtest_main)
+add_test(NAME safe_copy_section_tests COMMAND safe_copy_section_tests)
+
+add_executable(wifi_station_joined_tests
+  boot_shell/wifi_station_joined_tests.cpp)
+target_link_libraries(wifi_station_joined_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME wifi_station_joined_tests COMMAND wifi_station_joined_tests)
