@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EC0B-7203-421C-0A0F
+// uses-cert: stamp-file GOLD 40E0-3D36-4DE2-8331
 /// @file
 /// Consent in RAM: nothing is read from or written to storage.
 
@@ -6,23 +6,35 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD 92D9-BB80-076D-F884
+// uses-cert: stamp GOLD 878A-C9A5-D94C-2BC6
 ConfirmConsent RamConfirmConsent::consent() const
 {
-    return consent_;
+    return word_ == Word::Granted ? ConfirmConsent::Granted
+                                  : ConfirmConsent::Withheld;
 }
 
-// uses-cert: stamp GOLD 2C7D-E272-65C1-E881
+// uses-cert: stamp GOLD 034F-0E94-C958-4B6F
 std::expected<void, ConsentError> RamConfirmConsent::grant()
 {
-    consent_ = ConfirmConsent::Granted;
+    word_ = Word::Granted;
     return {};
 }
 
-// uses-cert: stamp GOLD 4F17-6EA3-C988-E162
+// uses-cert: stamp GOLD B0E6-0A54-4AFF-D468
+std::expected<void, ConsentError> RamConfirmConsent::grantFromSite()
+{
+    Word found = Word::Unspoken;
+    word_.compare_exchange_strong(found, Word::Granted);
+    if (found == Word::Refused) {
+        return std::unexpected(ConsentError::RefusedByOwner);
+    }
+    return {};
+}
+
+// uses-cert: stamp GOLD 5477-6450-5741-1750
 std::expected<void, ConsentError> RamConfirmConsent::withdraw()
 {
-    consent_ = ConfirmConsent::Withheld;
+    word_ = Word::Refused;
     return {};
 }
 

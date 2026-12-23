@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4986-E351-9CD1-007C
+// uses-cert: stamp-file GOLD D513-499E-BFA4-972A
 /// @file
 /// The question to the site until its yes, and the consent the yes gives.
 
@@ -59,11 +59,11 @@ void SiteConsentHook::keep(ApprovalVerdict verdict)
 
 /// The consent changes while the progress is held, as for the POST; the read
 /// of the image and of the site are made before, so they never hold the route.
-// uses-cert: stamp GOLD 66D4-21DC-854B-96C6
+// uses-cert: stamp GOLD F04B-7303-ED4B-DC47
 void SiteConsentHook::give()
 {
     const auto held = parts_.progress.hold();
-    const bool given = parts_.consent.grant().has_value();
+    const bool given = parts_.consent.grantFromSite().has_value();
     answer_ = given ? SiteAnswer::Approved : SiteAnswer::Withheld;
 }
 

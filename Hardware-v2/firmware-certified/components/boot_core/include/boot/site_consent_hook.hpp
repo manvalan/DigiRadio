@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 082E-C008-BA25-F28E
+// uses-cert: stamp-file GOLD 9E06-3DB3-9424-FF8D
 /// @file
 /// The consent that comes from the release site.
 #pragma once
@@ -34,12 +34,12 @@ struct SiteConsentParts {
 
 /// Asks whether the site approves the running image until the answer is yes,
 /// and gives the consent then, once: a consent taken back after that stays
-/// taken back. It asks only at the Ready stage: the image is still on trial,
-/// the hour is matured, the checks are passed and the network is up. The
-/// digest, a hash of the whole image, is read once; one that cannot be read
-/// is Withheld for the rest of the boot. It confirms nothing. The confirm
-/// task runs it.
-// uses-cert: stamp GOLD FBA6-4C66-06C3-CB11
+/// taken back, and one the owner refused before it is not given. It asks
+/// only at the Ready stage: the image is still on trial, the hour is matured,
+/// the checks are passed and the network is up. The digest, a hash of the
+/// whole image, is read once; one that cannot be read is Withheld for the
+/// rest of the boot. It confirms nothing. The confirm task runs it.
+// uses-cert: stamp GOLD CA40-7ECD-86FD-4D26
 class SiteConsentHook {
 public:
     /// Binds the hook to its collaborators.

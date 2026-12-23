@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1D2F-E746-2E7D-C1F8
+// uses-cert: stamp-file GOLD 0340-D9CD-A410-FC24
 /// @file
 /// Fakes of what the confirmation waits for and of the guard, shared by the
 /// host tests of the confirm cycle and of the start order.
@@ -55,7 +55,7 @@ private:
 };
 
 /// Consent kept in memory, which can refuse to store it.
-// uses-cert: stamp GOLD 79D1-E1B5-E4A9-C5E5
+// uses-cert: stamp GOLD 5B2E-CE5D-4F08-FA4B
 class FakeConfirmConsent : public boot::IConfirmConsent {
 public:
     /// Makes every later change fail.
@@ -95,6 +95,13 @@ public:
         }
         consent_ = boot::ConfirmConsent::Granted;
         return {};
+    }
+
+    /// Gives the consent of the site, unless set to fail.
+    // uses-cert: stamp GOLD 5D79-C182-C6F3-AADE
+    std::expected<void, boot::ConsentError> grantFromSite() override
+    {
+        return grant();
     }
 
 private:
