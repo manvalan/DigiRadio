@@ -15,7 +15,7 @@ namespace dsp {
 
 /// Loads the v1 curve into the downloaded program, whose own tables are flat,
 /// and reads it back. It touches no mute and no volume.
-// uses-cert: stamp GOLD 6103-8A7C-B7AC-E7AE
+// uses-cert: stamp GOLD 78EA-14FF-15F3-2A63
 class CompressorSetup final : public IProgramSetup {
 public:
     /// The bus and the delay must outlive this object.
