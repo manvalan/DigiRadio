@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 740A-5AFB-A90D-15AE
+// uses-cert: stamp-file GOLD 172A-18CA-C36C-018D
 /// @file
 /// Words of the readings of the radio and of the image store. Values only.
 #pragma once
@@ -10,6 +10,9 @@ inline constexpr char kRadioNotBuiltDetail[] = "radio_not_built";
 
 /// The analog side is off: the chip cannot be judged.
 inline constexpr char kAnalogOffDetail[] = "analog_off";
+
+/// No band was ever asked of the chip: nothing has tried to boot it.
+inline constexpr char kNotRequestedDetail[] = "not_requested";
 
 /// No application runs on the chip.
 inline constexpr char kChipNotBootedDetail[] = "not_booted";

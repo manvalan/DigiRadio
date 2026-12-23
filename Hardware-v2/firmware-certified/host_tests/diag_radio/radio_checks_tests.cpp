@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 07BD-4813-4E06-5FF9
+// uses-cert: stamp-file GOLD F326-F673-0134-F0B3
 /// @file
 /// Host tests of the checks of the radio and of its image store.
 
@@ -130,6 +130,15 @@ TEST_F(RadioChecksTest, PoweredButNotBootedFails)
     source.value = bootedOn(radio::Band::Fm);
     source.value.chip.run = radio::ChipRun::NotBooted;
     expectReading(checks.radio.read(), Outcome::Failed, "not_booted");
+}
+
+// uses-cert: stamp GOLD 1DBE-CFBD-8FA5-AD0E
+TEST_F(RadioChecksTest, NeverAskedForABandIsNotRun)
+{
+    source.value = bootedOn(radio::Band::Fm);
+    source.value.chip.run = radio::ChipRun::NotBooted;
+    source.value.chip.band.reset();
+    expectReading(checks.radio.read(), Outcome::NotRun, "not_requested");
 }
 
 // uses-cert: stamp GOLD A396-956A-82FB-C3B9

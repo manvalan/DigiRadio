@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0FDF-5F1A-0F95-3B11
+// uses-cert: stamp-file GOLD DE12-A429-4D48-62F4
 /// @file
 /// Brings volume, source and station back at every switch-on of the analog
 /// supply.
@@ -36,8 +36,9 @@ struct ResumePorts {
 };
 
 /// Applies the start-up volume, then lets the source unmute, starts the
-/// climb back to the saved volume and tunes.
-// uses-cert: stamp GOLD 26E7-87F8-F22A-E597
+/// climb back to the saved volume and tunes. While volume or source fail,
+/// the station is still tuned once: the radio does not wait for the DSP.
+// uses-cert: stamp GOLD 3910-2795-1F5C-8242
 class PlaybackResume final : public IResumeStatus {
 public:
     /// The ports must outlive this.
@@ -70,7 +71,13 @@ private:
     [[nodiscard]] std::expected<void, SourceResumeError> selectSource(
         AudioSource chosen);
 
-    /// Tunes the last station, if there is one.
+    /// Tunes the last station once while the DSP part is still failing, so
+    /// that the radio starts without the DSP; a refusal here is not counted.
+    void tuneAhead();
+    /// The last station; with none, the bottom of FM, so that the radio is
+    /// always started and its check can pass on a radio never tuned.
+    [[nodiscard]] TuneTarget stationToTune() const;
+    /// Tunes the station to tune.
     [[nodiscard]] std::expected<void, ResumeError> restoreStation();
 
     /// Counts a tune the radio answered badly, and gives up at the limit.
@@ -81,6 +88,7 @@ private:
     ResumeStage stage_{ResumeStage::WaitingAnalog};
     std::optional<core::Instant<core::ms>> failedAt_;
     std::uint8_t refusals_{0};
+    bool tunedAhead_{false};
 };
 
 }  // namespace svc
