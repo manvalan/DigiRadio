@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 14D3-0534-0724-3942
+// uses-cert: stamp-file GOLD A5B5-AE9E-FEA4-170E
 /// @file
 /// Construction of the system routes of the API.
 #include "wiring.hpp"
@@ -33,25 +33,33 @@ VersionRoute::VersionRoute(const ServicesParts& parts,
 }
 
 /// Both adapters refuse while a firmware update is being received.
-// uses-cert: stamp GOLD 8550-CA36-9813-1AC9
+// uses-cert: stamp GOLD E3A6-AED1-2A89-7311
 WifiRoutes::WifiRoutes(const SystemSources& start,
                        const api::ICommandGate& gate)
     : setup(start.sink, start.update),
       provision(setup, gate),
       reset(setup, gate),
-      networks(driver, start.update),
+      networks(scanner, start.update),
       scan(networks, gate)
 {
 }
 
+/// The other pages are fixed: only the root one needs the state.
+// uses-cert: stamp GOLD 1B5A-8F3E-4688-2E77
+PageRoutes::PageRoutes(const setup_ap::ApStateCell& apState) noexcept
+    : ap(apState)
+{
+}
+
 /// Every route that changes state goes through the command gate.
-// uses-cert: stamp GOLD 31C0-EC2A-1F97-478A
+// uses-cert: stamp GOLD 7BFB-C78F-C88D-9D00
 SystemRoutes::SystemRoutes(const ServicesParts& parts,
                            const SystemSources& start,
                            const api::ICommandGate& gate)
     : version(parts, start, gate),
       wifi(start, gate),
-      safe(start.recovery, gate)
+      safe(start.recovery, gate),
+      pages(start.apState)
 {
 }
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 59F0-CFE5-9647-8335
+// uses-cert: stamp-file GOLD BB18-E315-2E69-6990
 /// @file
 /// What igiRadio does to change the volume, on the composition of main/.
 /// Also run under ThreadSanitizer.
@@ -7,7 +7,8 @@
 
 #include <string>
 
-#include "composition/composition_constants.hpp"
+#include "api/json_keys.hpp"
+#include "api/status_answers.hpp"
 #include "composition/not_composed_endpoint.hpp"
 #include "main_glue/app_contract_rig.hpp"
 
@@ -120,7 +121,7 @@ TEST(AppContract, ALoudVolumeClimbsBackToTheResumeCeilingOnTheDsp)
 /// The levels cannot be changed by this image and the answer says so: the
 /// app posts them only to a radio that declares "enhance". main/ gives both
 /// routes this endpoint.
-// uses-cert: stamp GOLD 9F1E-6625-19D2-0D55
+// uses-cert: stamp GOLD BF75-A694-F787-0399
 TEST(AppContract, BothEnhanceRoutesAnswerNotComposed)
 {
     composition::NotComposedEndpoint route;
@@ -129,7 +130,8 @@ TEST(AppContract, BothEnhanceRoutesAnswerNotComposed)
         const auto answer = route.handle(
             {boot::HttpMethod::Post, path, app_test::kLevelBody});
         EXPECT_EQ(answer.status, boot::HttpStatus::ServiceUnavailable);
-        EXPECT_EQ(answer.body, composition::kNotComposedBody);
+        EXPECT_EQ(answer.body,
+                  api::errorAnswer(api::tokens::kNotComposed));
     }
 }
 

@@ -1,19 +1,20 @@
-// uses-cert: stamp-file GOLD FE30-4F8B-328A-8398
+// uses-cert: stamp-file GOLD E1B3-C016-864A-EA7A
 /// @file
 /// The answer of a route whose part this image does not compose yet.
 
 #include "composition/not_composed_endpoint.hpp"
 
-#include "composition/composition_constants.hpp"
+#include "api/json_keys.hpp"
+#include "api/status_answers.hpp"
 
 namespace composition {
 
-// uses-cert: stamp GOLD 0D42-CCFD-FBF1-DBFD
+// uses-cert: stamp GOLD ADD2-BF5D-CE2E-8363
 boot::HttpResponse NotComposedEndpoint::handle(
     const boot::HttpRequest& /*request*/)
 {
     return boot::HttpResponse{boot::HttpStatus::ServiceUnavailable,
-                              kNotComposedBody};
+                              api::errorAnswer(api::tokens::kNotComposed)};
 }
 
 // uses-cert: stamp GOLD 30F2-D172-0EF1-0DAA

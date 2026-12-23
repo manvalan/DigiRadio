@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7212-984F-124F-64E8
+// uses-cert: stamp-file GOLD 5C59-ABD4-DFB8-7ACE
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -104,14 +104,16 @@ boot::ConfirmConditions conditionsOf(Confirmation& confirmation)
 
 /// Members the components add to the health card. The list cannot be
 /// refused: each section has its own name, not one of the card's.
-// uses-cert: stamp GOLD 1602-58C3-F84E-9FBC
+// uses-cert: stamp GOLD ABAE-4E4D-4524-E4A7
 boot::HealthSections healthSections(const Foundations& base,
                                     const HealthMembers& members)
 {
     const auto list = std::to_array<const boot::IHealthSection*>(
         {&base.bluetooth.section, &base.confirmation.section,
-         &members.recovery, &members.record, &members.radioSection,
-         &members.fs, &members.services});
+         &members.recovery, &members.record, &members.radio.section,
+         &members.fs, &members.apSection, &members.services});
+    static_assert(std::tuple_size_v<decltype(list)> <=
+                  boot::kMaxHealthSections);
     return boot::HealthSections::create(list).value_or(
         boot::HealthSections{});
 }
@@ -178,10 +180,11 @@ Roaming::Roaming(RadioSeams& radio, boot_shell::WifiStation& station,
 
 /// The identity is read from the app descriptor in flash, so the route
 /// never reads it on a request.
-// uses-cert: stamp GOLD B46F-2862-CCA2-03A6
+// uses-cert: stamp GOLD 0AB8-BDB2-BAA0-669D
 HealthMembers::HealthMembers(const Foundations& base)
     : identity(composition::readRunningImage()),
-      recovery(base.maintenance.start.safeReturn)
+      recovery(base.maintenance.start.safeReturn),
+      apSection(base.maintenance.start.apState)
 {
 }
 
@@ -230,7 +233,7 @@ Diagnostics::Diagnostics(const DiagnosticsParts& parts)
 
 /// The health source is bound to the bridge of the web side, so that the
 /// health route answers from the same source the confirm policy reads.
-// uses-cert: stamp GOLD F446-D9C4-9274-BA15
+// uses-cert: stamp GOLD A4CA-FD78-AF0F-69C9
 Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation)
     : image(parts.storage.ota),
       health(liveSources(parts),
@@ -241,8 +244,8 @@ Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation)
               boot_shell::ConfirmTaskParts{
                   app, parts.link.monitor, parts.link.clock,
                   parts.link.delay, run}),
-      wifiWork(parts.maintenance.rejoin, parts.roaming.loop),
-      wifiTask(parts.link.tasks, wifiParts(parts.link, wifiWork, run),
+      wifiWork(WifiWorkParts{parts.link, parts.maintenance, parts.roaming}),
+      wifiTask(parts.link.tasks, wifiParts(parts.link, wifiWork.all, run),
                wifiPlan())
 {
     parts.web.bridge.bind(health);
@@ -334,7 +337,7 @@ BleSide::BleSide(const BleSideParts& parts)
 }
 
 /// Builds the groups in the order they depend on each other.
-// uses-cert: stamp GOLD BED0-5B6B-2ECD-3355
+// uses-cert: stamp GOLD 82A7-5183-C858-3BF0
 Board::Board()
     : base(seams),
       web(base, seams.radio),
@@ -351,7 +354,8 @@ Board::Board()
                              SystemSources{base.confirmation,
                                            base.maintenance.stores.sink,
                                            base.roaming.update,
-                                           web.recoveryEndpoint}}),
+                                           web.recoveryEndpoint,
+                                           base.maintenance.start.apState}}),
       ble(BleSideParts{base.maintenance, base.bluetooth, web, base.link,
                      supervision})
 {
@@ -382,7 +386,7 @@ void openI2cBus(BusSide& bus)
 /// Opens the bus, loads the declared battery (an unreadable one stays No),
 /// runs the platform steps and registers their checks. A refused
 /// registration makes the peripheral summary fail; the boot goes on.
-// uses-cert: stamp GOLD 85D7-73C2-98A2-2E47
+// uses-cert: stamp GOLD 085F-E232-6FBF-D712
 void runPlatformSteps(Board& board)
 {
     openI2cBus(board.base.platform.bus);
@@ -398,6 +402,7 @@ void runPlatformSteps(Board& board)
     registerPeripheralChecks(diagnostics);
     static_cast<void>(diagnostics.peripherals.add(
         diag::PeripheralCheck::FlashU3, board.services.loop.u3.check));
+    registerRadioChecks(board);
 }
 
 /// Builds the power side from the outcome of the charger start-up, then
@@ -426,11 +431,22 @@ void startServices(Board& board)
 
 }  // namespace
 
+/// Starts the Wi-Fi task. In minimal mode the access point stays dormant:
+/// without the API it would have no page to serve.
+// uses-cert: stamp GOLD 558C-B48E-A45A-E97A
+void startWifi(Supervision& supervision, boot::StartOutcome outcome)
+{
+    if (outcome != boot::StartOutcome::MinimalMode) {
+        supervision.wifiWork.setup.gate.wake();
+    }
+    static_cast<void>(supervision.wifiTask.start());
+}
+
 /// Runs the start order, then reads the slots once, runs the boot checks and
 /// starts the Wi-Fi, BLE, services and confirm tasks. They start only when
 /// the boot stays in this image; in minimal mode there are no checks, no
 /// services, so the charge stays off, and no confirm task.
-// uses-cert: stamp GOLD A276-2AC4-F31F-1170
+// uses-cert: stamp GOLD 0A36-689D-F0D0-F906
 void runBoot(Board& board)
 {
     board.diagnostics.analogGate.onBootSafe(
@@ -442,7 +458,7 @@ void runBoot(Board& board)
     if (!outcome || *outcome == boot::StartOutcome::SafeRequested) {
         return;
     }
-    static_cast<void>(board.supervision.wifiTask.start());
+    startWifi(board.supervision, *outcome);
     static_cast<void>(board.ble.task.start());
     static_cast<void>(board.supervision.health.refreshSlotFacts());
     if (*outcome == boot::StartOutcome::MinimalMode) {
