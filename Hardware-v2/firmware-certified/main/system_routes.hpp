@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5D70-5F99-F59F-A46E
+// uses-cert: stamp-file GOLD 32EC-A41D-3154-1845
 /// @file
 /// Composition of the system routes of the API: the version, the Wi-Fi
 /// provisioning and scan, the legacy path of the safe image and the pages.
@@ -6,6 +6,7 @@
 
 #include "api/command_gate.hpp"
 #include "api/legacy_recovery_answer.hpp"
+#include "api/safe_network_status.hpp"
 #include "api/version_endpoint.hpp"
 #include "boot_shell/scan_done_listener.hpp"
 #include "api/wifi_endpoints.hpp"
@@ -46,7 +47,7 @@ struct SystemSources {
 };
 
 /// What the version route reads of the board.
-// uses-cert: stamp GOLD FB37-74DB-8183-CDC4
+// uses-cert: stamp GOLD AE89-F690-74A4-89FD
 struct VersionSources {
     /// Reads through the seams of the start.
     VersionSources(const ServicesParts& parts, const SystemSources& start);
@@ -61,12 +62,15 @@ struct VersionSources {
     boot_shell::IdfMacApi mac;
     /// Name of the access point of the safe image.
     boot_shell::IdfSafeApName safeAp{mac};
+    /// The copy of the home network: a stand-in until the adapter exists,
+    /// so the page of the update never leaves for the safe image.
+    api::NoSafeNetworkCopy safeNetwork;
     /// The route groups the image composes.
     api::ComposedFeatures features;
 };
 
 /// GET /api/system/version and what it reads.
-// uses-cert: stamp GOLD 5F90-7051-3826-0345
+// uses-cert: stamp GOLD C8D2-469A-D49C-9162
 struct VersionRoute {
     /// Builds the sources and the route over the gate.
     VersionRoute(const ServicesParts& parts, const SystemSources& start,
