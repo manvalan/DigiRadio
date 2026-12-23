@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8FD6-CE6E-F530-72BD
+// uses-cert: stamp-file GOLD 7A62-E4BC-1AA8-3502
 /// @file
 /// Constants used only by the boot-shell host tests: byte patterns, image
 /// offsets and the ESP-IDF error codes the fakes return.
@@ -173,6 +173,9 @@ constexpr core::Delay<core::ms> kSampleDelay{20};
 
 /// Stack size the task tests ask for, in words.
 constexpr std::uint32_t kSampleStackWords = 2048;
+
+/// Stack the confirm task keeps until it is measured on the board, in bytes.
+constexpr std::uint32_t kExpectedConfirmStackBytes = 10240;
 
 /// Priority the task tests ask for.
 constexpr std::uint32_t kSamplePriority = 3;
