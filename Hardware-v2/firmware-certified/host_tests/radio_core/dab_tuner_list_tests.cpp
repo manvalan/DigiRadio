@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1ACF-86FF-7147-2E47
+// uses-cert: stamp-file GOLD DC0B-7FCE-4FF0-694F
 /// @file
 /// Host tests of the DAB service list read through the tuner.
 
@@ -6,6 +6,7 @@
 
 #include <gtest/gtest.h>
 
+#include "dab_events_test_constants.hpp"
 #include "dab_test_constants.hpp"
 #include "dab_tuner_rig.hpp"
 
@@ -60,7 +61,7 @@ void expectBadSize(std::span<const std::uint8_t> head)
 
 }  // namespace
 
-/// One command, SIZE first, then exactly SIZE bytes.
+/// One command, SIZE first, then SIZE and the bytes it counts.
 // uses-cert: stamp GOLD 0790-CEFB-2EB2-8693
 TEST(DabTunerList, ReadsSizeThenTheWholeList)
 {
@@ -127,6 +128,62 @@ TEST(DabTunerList, TuneDropsTheList)
     ASSERT_FALSE(
         rig.tuner.tune(*radio::DabChannel::fromIndex(0)).has_value());
     EXPECT_FALSE(rig.tuner.serviceList().has_value());
+}
+
+/// The chip tells of a list once: a read that fails is owed and made at
+/// the next refresh, though the chip tells of nothing new.
+// uses-cert: stamp GOLD A29C-2D4B-4C6D-2F15
+TEST(DabTunerList, AToldListThatFailsIsReadAtTheNextRefresh)
+{
+    DabRig rig;
+    rig.chip.spi.addReply(radio_test::kStcPending);
+    rig.chip.spi.addReply(radio_test::kEventServiceList);
+    rig.chip.spi.addReply(radio_test::kStcPending);
+    rig.chip.spi.addReply(radio_test::kTinyListHead);
+    ASSERT_FALSE(rig.tuner.refreshServiceList().has_value());
+    rig.chip.spi.addReply(radio_test::kStcPending);
+    rig.chip.spi.addReply(radio_test::kEventNone);
+    scriptList(rig.chip.spi);
+    ASSERT_TRUE(rig.tuner.refreshServiceList().has_value());
+    const auto list = rig.tuner.serviceList();
+    ASSERT_TRUE(list.has_value());
+    EXPECT_EQ(list->services().size(), 2);
+}
+
+/// Once read, the list is not read again until the chip tells of another.
+// uses-cert: stamp GOLD 4A15-971D-A58B-9771
+TEST(DabTunerList, AListReadIsNotReadAgainWithoutNews)
+{
+    DabRig rig;
+    rig.chip.spi.addReply(radio_test::kStcPending);
+    rig.chip.spi.addReply(radio_test::kEventServiceList);
+    scriptList(rig.chip.spi);
+    ASSERT_TRUE(rig.tuner.refreshServiceList().has_value());
+    const std::size_t written = rig.chip.writes().size();
+    rig.chip.spi.addReply(radio_test::kStcPending);
+    rig.chip.spi.addReply(radio_test::kEventNone);
+    ASSERT_TRUE(rig.tuner.refreshServiceList().has_value());
+    EXPECT_EQ(rig.chip.writes().size(), written + 1);
+}
+
+/// A new tune forgets a list owed by the ensemble of before.
+// uses-cert: stamp GOLD EAD7-0FAD-C7B4-5070
+TEST(DabTunerList, ATuneForgetsTheOwedList)
+{
+    DabRig rig;
+    rig.chip.spi.addReply(radio_test::kStcPending);
+    rig.chip.spi.addReply(radio_test::kEventServiceList);
+    rig.chip.spi.addReply(radio_test::kStcPending);
+    rig.chip.spi.addReply(radio_test::kTinyListHead);
+    ASSERT_FALSE(rig.tuner.refreshServiceList().has_value());
+    rig.chip.spi.addReply(radio_test::kStcPending, 2);
+    ASSERT_TRUE(
+        rig.tuner.beginTune(*radio::DabChannel::fromIndex(0)).has_value());
+    const std::size_t written = rig.chip.writes().size();
+    rig.chip.spi.addReply(radio_test::kStcPending);
+    rig.chip.spi.addReply(radio_test::kEventNone);
+    ASSERT_TRUE(rig.tuner.refreshServiceList().has_value());
+    EXPECT_EQ(rig.chip.writes().size(), written + 1);
 }
 
 /// A chip that has not booted DAB is not touched.
