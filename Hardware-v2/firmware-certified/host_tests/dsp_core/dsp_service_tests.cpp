@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 633F-DB2D-5CFF-A7A1
+// uses-cert: stamp-file GOLD 83BA-3111-5CCB-C68A
 /// @file
 /// Host tests of the DSP service: one cooperative step at a time, with the
 /// real boot, loader and committed program on fake ports.
@@ -398,6 +398,23 @@ TEST(DspServiceCore, RunsWithASleepingCore)
     bench.step();
     bench.stepAfter(dsp::kCoreCheckPeriod);
     EXPECT_EQ(bench.service.core().seen, dsp::CoreSeen::Running);
+}
+
+/// The status carries the words of the start, then the one that lost the
+/// core.
+// uses-cert: stamp GOLD AB8B-692F-B61F-6D04
+TEST(DspServiceCore, TellsTheWordsTheChipGave)
+{
+    Bench bench;
+    bench.serve(dsp::test::kCoreStatusAddress, dsp::test::kSleepingCore);
+    bench.step();
+    bench.step();
+    EXPECT_EQ(bench.service.core().words.pll,
+              dsp::PllLockWord{dsp::test::kPllLocked});
+    bench.serve(dsp::test::kCoreStatusAddress, dsp::test::kStoppedCore);
+    bench.stepAfter(dsp::kCoreCheckPeriod);
+    EXPECT_EQ(bench.service.core().words.status,
+              dsp::CoreStatusWord{dsp::test::kStoppedCore});
 }
 
 /// A silent chip, a stopped core and a dead bus are never "running".

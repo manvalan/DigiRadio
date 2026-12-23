@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3C20-A320-6C3E-939D
+// uses-cert: stamp-file GOLD 14CA-AB9A-35DE-D2C5
 /// @file
 /// In-memory fakes of the ADAU1452 ports. Pins, delay and bus write into one
 /// shared log, so a test can check the order across all of them.
@@ -287,7 +287,7 @@ private:
 };
 
 /// Core that is running until a test stops it.
-// uses-cert: stamp GOLD 3CDF-2F52-0BAE-2ED9
+// uses-cert: stamp GOLD C857-32AB-D95C-FE49
 class FakeCoreProbe : public ICoreProbe {
 public:
     /// Models a stopped core.
@@ -307,6 +307,13 @@ public:
             return std::unexpected(DspError::CoreNotRunning);
         }
         return CoreStatusWord{};
+    }
+
+    /// It reads no chip: there is no word to tell.
+    // uses-cert: stamp GOLD B353-F525-02A0-8D1C
+    [[nodiscard]] std::optional<CoreStatusWord> lastRead() const override
+    {
+        return std::nullopt;
     }
 
 private:

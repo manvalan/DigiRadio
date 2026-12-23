@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9643-458B-7553-634E
+// uses-cert: stamp-file GOLD 7883-4191-B2A7-EEEA
 /// @file
 /// Host tests of the DSP program download: synthetic images and the real one.
 
@@ -308,6 +308,28 @@ TEST_F(ProgramLoaderTest, WaitsAfterEachCoreRegister)
         "bus.write", wait, "bus.write", wait, "bus.write", wait,
         "bus.read",  "bus.read"};
     EXPECT_EQ(log_, expected);
+}
+
+/// The words that judged the start are kept; a PLL that is not locked ends
+/// the start before the core status is read.
+// uses-cert: stamp GOLD 828B-D7E0-36ED-E761
+TEST_F(ProgramLoaderTest, KeepsTheWordsOfTheStart)
+{
+    const Buffer bytes = imageOf({delayOf()});
+    const auto image = dsp::ProgramImage::parse(bytes);
+    ASSERT_TRUE(image);
+    dsp::ProgramLoader loader{bus_, delay_};
+    answer(dsp::test::kCoreStatusAddress, dsp::test::kStoppedCore);
+    EXPECT_FALSE(loader.load(*image, {}));
+    EXPECT_EQ(loader.startWords().status,
+              dsp::CoreStatusWord{dsp::test::kStoppedCore});
+    EXPECT_EQ(loader.startWords().pll,
+              dsp::PllLockWord{dsp::test::kPllLocked});
+    answer(dsp::test::kPllLockAddress, dsp::test::kSilentLow);
+    EXPECT_FALSE(loader.load(*image, {}));
+    EXPECT_FALSE(loader.startWords().status);
+    EXPECT_EQ(loader.startWords().pll,
+              dsp::PllLockWord{dsp::test::kSilentLow});
 }
 
 /// A failed write stops the download and is returned.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DAB4-B1E0-A36D-5FCC
+// uses-cert: stamp-file GOLD 0018-F9CA-0E03-B519
 /// @file
 /// Host tests of the 16-bit register access and of the core probe.
 
@@ -122,6 +122,22 @@ TEST(CoreProbe, TellsWhyTheCoreDoesNotRun)
     }
     bench.serveCoreStatus(dsp::test::kStoppedCore);
     EXPECT_EQ(bench.probe.check().error(), dsp::DspError::CoreNotRunning);
+}
+
+/// The probe keeps the last word to be told, good or bad, and none for a
+/// read that the bus failed.
+// uses-cert: stamp GOLD 2564-8614-876E-BCC1
+TEST(CoreProbe, TellsTheLastWordRead)
+{
+    Bench bench;
+    EXPECT_FALSE(bench.probe.lastRead());
+    bench.serveCoreStatus(dsp::test::kStoppedCore);
+    EXPECT_FALSE(bench.probe.check());
+    EXPECT_EQ(bench.probe.lastRead(),
+              dsp::CoreStatusWord{dsp::test::kStoppedCore});
+    bench.bus.failOnCall(dsp::test::kSecondCall);
+    EXPECT_FALSE(bench.probe.check());
+    EXPECT_FALSE(bench.probe.lastRead());
 }
 
 /// A core that cannot be read is not running.

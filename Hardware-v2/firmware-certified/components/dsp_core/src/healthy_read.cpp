@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7B7D-877F-0E8A-E01A
+// uses-cert: stamp-file GOLD 91A8-C442-507C-9396
 /// @file
 /// Rules that decide whether a register read proves anything.
 
@@ -25,15 +25,6 @@ std::expected<void, DspError> expectValue(
     return {};
 }
 
-/// True for the states in which the core is running: see kCoreStateMask.
-// uses-cert: stamp GOLD 9850-E9A2-6CBF-84E1
-bool isRunningState(std::uint16_t word)
-{
-    const std::uint16_t state = word & kCoreStateMask;
-    return state == kCoreStateRunning || state == kCoreStateSleeping
-        || state == kCoreStateStalled;
-}
-
 }  // namespace
 
 // uses-cert: stamp GOLD D0CC-A7B9-2147-3F25
@@ -46,6 +37,14 @@ RegisterRead healthyRead(const RegisterRead& raw)
         return std::unexpected(DspError::Unhealthy);
     }
     return raw;
+}
+
+// uses-cert: stamp GOLD 9850-E9A2-6CBF-84E1
+bool isRunningState(std::uint16_t word)
+{
+    const std::uint16_t state = word & kCoreStateMask;
+    return state == kCoreStateRunning || state == kCoreStateSleeping
+        || state == kCoreStateStalled;
 }
 
 // uses-cert: stamp GOLD 7DA5-1712-9F5A-C9F5
