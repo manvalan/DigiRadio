@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 266E-C327-D4D3-023C
+# uses-cert: stamp-file GOLD 7BFB-0DFF-ABA9-016A
 """A synthetic PARAM header and the lines it must give, for the cell map
 tests. Values only, no function."""
 
@@ -11,6 +11,7 @@ PARAM_HEADER = """
 #define MOD_LOUDNESSLEVEL_DCVALUE_ADDR           16
 #define MOD_MUTE_L_MUTE_ADDR                17
 #define MOD_MUTE_R_MUTE_ADDR                18
+#define MOD_BEEP_BEEPPRESSED_ADDR           19
 """
 
 # Ten EQ stages of five consecutive cells each, B2 first, as in the export.
@@ -62,6 +63,7 @@ EXPECTED_LINES = (
     "constexpr std::uint16_t kCellLoudnessLevel = 16;",
     "constexpr std::uint16_t kCellOutputMuteLeft = 17;",
     "constexpr std::uint16_t kCellOutputMuteRight = 18;",
+    "constexpr std::uint16_t kCellBeepPressed = 19;",
 )
 
 # A cell that goes missing, and one whose address leaves the 16-bit range.

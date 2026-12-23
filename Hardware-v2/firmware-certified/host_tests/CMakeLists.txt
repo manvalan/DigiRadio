@@ -880,6 +880,7 @@ add_executable(dsp_core_tests
   dsp_core/adau_registers_tests.cpp
   dsp_core/dsp_service_start_tests.cpp
   dsp_core/audio_controls_tests.cpp
+  dsp_core/audio_beep_tests.cpp
   dsp_core/audio_mailbox_tests.cpp
   dsp_core/bass_enhancer_startup_tests.cpp
   dsp_core/bridge_exchange_tests.cpp

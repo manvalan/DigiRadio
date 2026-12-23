@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 058C-2D7F-F884-9FCD
+// uses-cert: stamp-file GOLD 560E-160B-FAAA-46EC
 /// @file
 /// Levels, waits and cell pairs of the audio controls. Values only: no
 /// function lives here.
@@ -48,6 +48,10 @@ constexpr std::int32_t kMuteClosed = 0;
 
 /// Word of a mute cell that passes the signal: 1.0 in 8.24.
 constexpr std::int32_t kMuteOpen = std::int32_t{1} << kFixedFractionBits;
+
+/// Words of the beep gate cell: 1.0 in 8.24 sounds the beep, 0 stops it.
+constexpr std::int32_t kBeepOn = std::int32_t{1} << kFixedFractionBits;
+constexpr std::int32_t kBeepOff = 0;
 
 /// Master volume cells.
 constexpr StereoCells kMasterVolCells{kCellMasterVolLeft, kCellMasterVolRight};
