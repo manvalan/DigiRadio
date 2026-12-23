@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1A73-09B6-BA44-3FFC
+// uses-cert: stamp-file GOLD 7B77-EBBF-3256-011F
 /// @file
 /// Host tests of what the filesystem shows in health and diag, and of the
 /// adapters to the update state and to the HTTP port.
@@ -10,10 +10,12 @@
 
 #include "command_key_for_tests.hpp"
 #include "fake_file_io.hpp"
+#include "fake_fs_job_queue.hpp"
 #include "fake_fs_volume.hpp"
 #include "fake_ota_state.hpp"
 #include "file_store_test_constants.hpp"
 #include "boot/health_section_constants.hpp"
+#include "storage/fs_worker.hpp"
 #include "storage_health/boot_ota_state.hpp"
 #include "storage_health/fs_control.hpp"
 #include "storage_health/fs_diag_check.hpp"
@@ -28,9 +30,18 @@ using storage::FsSnapshot;
 using storage::FsState;
 using storage::U3Probe;
 
+/// The fakes under the service.
+// uses-cert: stamp GOLD ECA1-E81E-E4AF-FCD0
+struct Fakes {
+    storage_test::FakeFsVolume volume;
+    storage_test::FakeFileIo io;
+    storage_test::FakeOtaState ota;
+    storage_test::FakeFsJobQueue jobs;
+};
+
 /// The service over fakes.
-// uses-cert: stamp GOLD 8374-3970-A7BF-3CE9
-struct Rig {
+// uses-cert: stamp GOLD 2765-AD61-F9A6-2FF6
+struct Rig : Fakes {
     // uses-cert: stamp GOLD 190D-2D44-FFC9-1579
     Rig()
     {
@@ -38,20 +49,27 @@ struct Rig {
             storage_test::kVolumeTotal, storage_test::kVolumeUsed).value();
     }
 
-    // uses-cert: stamp GOLD 27D1-AC06-9677-2409
+    // uses-cert: stamp GOLD D3A1-58C8-E00C-E53A
     void boot(const std::array<std::uint8_t, storage::kJedecIdBytes>& answer)
     {
         service.start(U3Probe::read(storage::parseJedecId(answer)));
         (void)service.step();
+        work();
     }
 
-    storage_test::FakeFsVolume volume;
-    storage_test::FakeFileIo io;
-    storage_test::FakeOtaState ota;
+    /// One round of the fs task.
+    // uses-cert: stamp GOLD E5E3-B205-01AC-0542
+    void work()
+    {
+        storage::FsWorker{jobs, service}.tick(
+            core::Instant<core::ms>{core::Delay<core::ms>{0}});
+    }
+
     storage::FsMount mount{volume};
     storage::FileStore files{io, volume};
     storage::FsService service{{.mount = mount, .files = files,
-                                .volume = volume, .io = io, .ota = ota}};
+                                .volume = volume, .io = io, .ota = ota,
+                                .jobs = jobs}};
     storage_health::FsDiagCheck check{service};
 };
 

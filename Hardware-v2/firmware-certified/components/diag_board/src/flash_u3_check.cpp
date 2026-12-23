@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 47DC-D6BC-0C06-7BFC
+// uses-cert: stamp-file GOLD AB3D-2CAC-FAD4-844C
 /// @file
 /// Verdict of the flash U3.
 
@@ -97,7 +97,7 @@ Reading withoutId(const platform::PlatformStatus& outcome,
 
 }  // namespace
 
-// uses-cert: stamp GOLD E928-8E7E-CBF6-08C4
+// uses-cert: stamp GOLD 5618-D618-2030-0359
 void FlashU3Check::onIdentify(const platform::PlatformStatus& outcome,
                               const storage::FlashIdentity& identity,
                               core::Instant<core::ms> at)
@@ -108,7 +108,7 @@ void FlashU3Check::onIdentify(const platform::PlatformStatus& outcome,
                 : withoutId(outcome, stampOf(at)));
 }
 
-// uses-cert: stamp GOLD 0F1D-D5B0-0EEA-BC61
+// uses-cert: stamp GOLD 3339-8F33-4E82-26FA
 void FlashU3Check::onVolumeFault(VolumeFault fault,
                                  core::Instant<core::ms> at)
 {
@@ -118,7 +118,7 @@ void FlashU3Check::onVolumeFault(VolumeFault fault,
                         stampOf(at)));
 }
 
-// uses-cert: stamp GOLD BCCA-E55E-C976-108C
+// uses-cert: stamp GOLD 5998-7B0F-7BDF-FB38
 void FlashU3Check::onRereadFault(RereadFault fault,
                                  core::Instant<core::ms> at)
 {
@@ -131,13 +131,19 @@ void FlashU3Check::onRereadFault(RereadFault fault,
                         stampOf(at)));
 }
 
-// uses-cert: stamp GOLD CDFD-68CD-483E-D5EF
+// uses-cert: stamp GOLD 5FDC-5927-16EC-52D8
+void FlashU3Check::onFormatting(core::Instant<core::ms> at)
+{
+    publish(makeReading(Outcome::NotRun, kFormattingDetail, stampOf(at)));
+}
+
+// uses-cert: stamp GOLD 0A10-637B-25FE-513C
 Reading FlashU3Check::read() const
 {
     return cell_.read();
 }
 
-// uses-cert: stamp GOLD CD7D-8E34-4EA9-C0D2
+// uses-cert: stamp GOLD AF62-CE93-FACD-F7B8
 void FlashU3Check::publish(const Reading& reading)
 {
     if (errors_.seen == 0) {
