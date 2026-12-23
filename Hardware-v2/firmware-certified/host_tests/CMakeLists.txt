@@ -880,6 +880,7 @@ add_executable(dsp_core_tests
   dsp_core/adau_registers_tests.cpp
   dsp_core/dsp_service_start_tests.cpp
   dsp_core/audio_controls_tests.cpp
+  dsp_core/audio_beep_tests.cpp
   dsp_core/audio_mailbox_tests.cpp
   dsp_core/bass_enhancer_startup_tests.cpp
   dsp_core/bridge_exchange_tests.cpp
@@ -3076,6 +3077,7 @@ add_executable(bt_a2dp_poll_tests bt1058/bt_a2dp_poll_tests.cpp)
 target_include_directories(bt_a2dp_poll_tests PRIVATE bt1058)
 target_link_libraries(bt_a2dp_poll_tests PRIVATE bt1058 GTest::gtest_main)
 add_test(NAME bt_a2dp_poll_tests COMMAND bt_a2dp_poll_tests)
+target_link_libraries(bt_service_tests PRIVATE composition)
 
 add_executable(bt_pair_flow_tests bt1058/bt_pair_flow_tests.cpp)
 target_include_directories(bt_pair_flow_tests PRIVATE bt1058)
@@ -4249,3 +4251,14 @@ add_test(NAME bt_stream_tests COMMAND bt_stream_tests)
 
 # The rate told by the service, as the diag check judges it.
 target_link_libraries(bt_stream_tests PRIVATE composition)
+
+# ---- chip states of the health card, from the diagnostics ----------------
+target_sources(composition PRIVATE
+  ../components/composition/src/chip_identity_source.cpp)
+add_executable(chip_identity_source_tests
+  composition/chip_identity_source_tests.cpp)
+target_include_directories(chip_identity_source_tests PRIVATE diag_core
+  boot_core)
+target_link_libraries(chip_identity_source_tests PRIVATE composition net_api
+  GTest::gtest_main)
+add_test(NAME chip_identity_source_tests COMMAND chip_identity_source_tests)

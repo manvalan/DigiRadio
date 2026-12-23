@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2A55-4A3E-8778-A675
+// uses-cert: stamp-file GOLD 8963-3B3B-342C-E3C0
 /// @file
 /// Values the BT1058 tests use.
 #pragma once
@@ -35,6 +35,15 @@ constexpr std::uint32_t kSettleSteps = 200;
 
 /// Ticks far beyond every wait of the module (200 s).
 constexpr std::uint32_t kManySteps = 2000;
+
+/// Time into a stream at which an unrequested change arrives, in ms.
+constexpr std::uint32_t kMidStreamMs = 5000;
+
+/// Ticks of ten minutes of streaming.
+constexpr std::uint32_t kTenMinutesSteps = 6000;
+
+/// Queries of ten minutes of streaming, one every 30 s.
+constexpr std::uint32_t kTenMinutesQueries = 20;
 
 /// Bytes of noise larger than what one tick may read.
 constexpr std::size_t kFloodBytes = 700;

@@ -8,20 +8,20 @@
 
 namespace composition {
 
-// uses-cert: stamp GOLD D003-136E-3BA3-7B22
+// uses-cert: stamp GOLD 1931-D4ED-5DA6-F79C
 AppIdentityCache::AppIdentityCache(boot::ImageIdentity image) noexcept
     : cached_{.eui64 = std::nullopt, .chips = {}, .image = std::move(image)}
 {
 }
 
-// uses-cert: stamp GOLD B7C2-7494-F2C7-01FA
+// uses-cert: stamp GOLD 021A-6DB6-CEC7-E070
 void AppIdentityCache::recordEui64(
     const std::optional<boot::Eui64>& eui64) noexcept
 {
     cached_.eui64 = eui64;
 }
 
-// uses-cert: stamp GOLD D574-16C5-A5ED-193C
+// uses-cert: stamp GOLD 1BB6-E8A6-451C-4E28
 boot::AppIdentity AppIdentityCache::identity() const
 {
     return cached_;

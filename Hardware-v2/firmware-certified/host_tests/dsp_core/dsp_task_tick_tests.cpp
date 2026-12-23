@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5A73-DCCD-A5B9-9A57
+// uses-cert: stamp-file GOLD 224A-19DC-0D09-1C44
 /// @file
 /// Host tests of one tick of the DSP task: service step, one mailbox command
 /// and the published snapshot.
@@ -123,8 +123,8 @@ TEST(DspTaskTick, CarriesOutCommandsAndPublishes)
     EXPECT_FALSE(bench.snapshot.latest().audio->muted);
 }
 
-/// The source command writes the index cell and nothing else.
-// uses-cert: stamp GOLD 4D64-B5C4-AD00-661F
+/// The source command writes the beep and index cells and nothing else.
+// uses-cert: stamp GOLD 4E53-13C3-0864-2180
 TEST(DspTaskTick, SourceCommandDoesNotMute)
 {
     TaskBench bench;
@@ -134,10 +134,11 @@ TEST(DspTaskTick, SourceCommandDoesNotMute)
     ASSERT_TRUE(bench.mailbox.submit(
         dsp::SetSourceIndex{dsp::SourceIndex::Bluetooth}));
     bench.task.tick();
-    ASSERT_EQ(writes.size(), before + dsp::test::kWritesPerSafeload);
-    EXPECT_EQ(dsp::test::busWord(writes[before]),
+    ASSERT_EQ(writes.size(), before + 2 * dsp::test::kWritesPerSafeload);
+    const auto selector = before + dsp::test::kWritesPerSafeload;
+    EXPECT_EQ(dsp::test::busWord(writes[selector]),
               dsp::test::kBluetoothIndex);
-    EXPECT_EQ(dsp::test::busWord(writes[before + 1]),
+    EXPECT_EQ(dsp::test::busWord(writes[selector + 1]),
               dsp::test::kSourceSelectCell);
     EXPECT_EQ(bench.snapshot.latest().audio->source,
               dsp::SourceIndex::Bluetooth);
