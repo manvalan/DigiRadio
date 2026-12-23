@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F4A4-DE75-84D5-126B
+// uses-cert: stamp-file GOLD 29EC-48D9-93A5-7238
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -23,6 +23,7 @@
 #include "ble_shell/idf_random_source.hpp"
 #include "ble_shell/idf_srp_math.hpp"
 #include "board_password_stores.hpp"
+#include "power/power_health.hpp"
 #include "boot/application.hpp"
 #include "boot/ble_status.hpp"
 #include "boot/announcing_credential_sink.hpp"
@@ -342,7 +343,7 @@ struct Bluetooth {
 
 /// HTTP side: the bridge the health route reads through, the three endpoints
 /// and the server that serves them.
-// uses-cert: stamp GOLD 5AF6-17BC-F61B-EFB6
+// uses-cert: stamp GOLD C065-B380-D56B-8D79
 struct Web {
     /// Builds the endpoints and the server over the radio seams and the
     /// foundations: persistence, the roaming whose update state wraps the
@@ -353,6 +354,8 @@ struct Web {
     boot_shell::HealthBridge bridge;
     /// Members of the health route the web side holds.
     HealthMembers members;
+    /// "power" section of the health route and the cell it reads.
+    power::PowerHealth power;
     /// Health route, read-only, with the members the app requires.
     boot::HealthEndpoint healthEndpoint;
     /// Recovery route.
@@ -481,7 +484,7 @@ struct BleSide {
 
 /// The whole board, built in dependency order. It lives in the frame of the
 /// entry point, which parks instead of returning.
-// uses-cert: stamp GOLD C7EB-DF2F-C5CA-5B4F
+// uses-cert: stamp GOLD C0BD-6839-F007-25E6
 struct Board {
     /// Builds every group over the seams it holds.
     Board();

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C53B-5023-BC65-A327
+// uses-cert: stamp-file GOLD 1FD0-A638-9889-0798
 /// @file
 /// Host tests of the periodic power status.
 
@@ -516,4 +516,21 @@ TEST(PowerMonitorReading, SaysWhyTheGaugeWasNotRead)
     rig.gaugeBus.failNext(PlatformError::Timeout);
     EXPECT_FALSE(rig.monitor.poll(kStartMs + kExpectedPollMs));
     EXPECT_EQ(rig.monitor.last().gaugeFault, power::GaugeFault::BusError);
+}
+
+// uses-cert: stamp GOLD 94BF-B0AC-2EEE-72C3
+TEST(PowerMonitor, ChargesNothingWhileTheChargerCannotBeRead)
+{
+    MonitorRig rig;
+    ASSERT_TRUE(rig.charger.configureSafeCharge(
+        *power::ChargeLimit::make(power::kMaxCharge)));
+    rig.fitment.value = power::BatteryFitted::Yes;
+    ASSERT_TRUE(rig.monitor.poll(kStartMs).has_value());
+    ASSERT_EQ(rig.bus.byteAt(power::kRegPowerOnConfig),
+              power_test::kChargingConfigByte);
+    rig.bus.inject({.refusedRead = power::kRegFault});
+    EXPECT_FALSE(rig.monitor.poll(kStartMs + kExpectedPollMs).has_value());
+    EXPECT_NE(rig.bus.byteAt(power::kRegPowerOnConfig),
+              power_test::kChargingConfigByte);
+    EXPECT_EQ(rig.keeper.decision().reason, power::ChargeHoldReason::Fault);
 }

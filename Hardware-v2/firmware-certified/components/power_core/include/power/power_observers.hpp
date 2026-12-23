@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8D3D-8964-3589-C48A
+// uses-cert: stamp-file GOLD B498-CA39-E57E-9852
 /// @file
 /// Ports told about every real reading of the charger and of the gauge.
 #pragma once
@@ -6,6 +6,7 @@
 #include <cstdint>
 
 #include "platform/platform_error.hpp"
+#include "power/charge_decision.hpp"
 #include "power/charger_status.hpp"
 #include "power/max17048.hpp"
 #include "power/power_status.hpp"
@@ -39,14 +40,16 @@ public:
 };
 
 /// Is told the whole status after each round of real readings.
-// uses-cert: stamp GOLD 4048-232D-691F-B1A5
+// uses-cert: stamp GOLD 0FF9-D287-D913-96DC
 class IPowerStatusObserver {
 public:
     /// Lets the concrete observer release its resources.
     virtual ~IPowerStatusObserver() = default;
 
-    /// The status as the round left it.
-    virtual void onRound(const PowerStatus& status) = 0;
+    /// The status as the round left it, and what the keeper decided about
+    /// the charge in it.
+    virtual void onRound(
+        const PowerStatus& status, const ChargeDecision& charge) = 0;
 };
 
 /// Who is told; a null member is nobody. All must outlive the monitor.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D49C-2BBB-B0F2-EAC9
+// uses-cert: stamp-file GOLD 8015-05D1-432D-D987
 /// @file
 /// Host tests of a charger that REG14 does not identify: nothing is written
 /// to it, its check fails with the exact reason, the charge is not kept and
@@ -61,7 +61,7 @@ std::ptrdiff_t currentReads(const Rig& rig)
 
 /// Expects a keeper that only repeats the error of the start-up: its tick
 /// never reads REG04, the first step towards charging.
-// uses-cert: stamp GOLD C2D3-EA8B-F0EB-3442
+// uses-cert: stamp GOLD AC5D-8C13-EA97-DB09
 void expectKeeperStopped(
     Rig& rig, const platform::PlatformResult<power::StartupReport>& report)
 {
@@ -69,9 +69,12 @@ void expectKeeperStopped(
                                 power::ChargeSafety::fromBoot(report)}};
     rig.stored.value = BatteryFitted::Yes;
     const std::ptrdiff_t before = currentReads(rig);
-    const auto kept = keeper.tick();
+    const auto kept = keeper.tick(power::FaultReading{}, kStart);
     ASSERT_FALSE(kept.has_value());
     EXPECT_EQ(kept.error(), report.error());
+    EXPECT_EQ(keeper.decision().reason,
+              power::ChargeHoldReason::NotIdentified);
+    EXPECT_NE(keeper.decision().state, power::ChargeState::On);
     EXPECT_EQ(currentReads(rig), before);
 }
 
