@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 09B5-F8DF-2399-161F
+// uses-cert: stamp-file GOLD 16D7-2A40-D51B-9F41
 /// @file
 /// Host tests of the continuous analog-on time.
 
@@ -96,4 +96,16 @@ TEST_F(AnalogOnWindowTest, AnInstantBeforeTheStartMaturesNothing)
     analog_.powerOn();
     observeAt(boot_test::kOneHourMs);
     EXPECT_EQ(maturedAt(kStart), core::Delay<core::s>{0});
+}
+
+/// A restart drops the count; the next reading starts it again.
+// uses-cert: stamp GOLD 052E-89B2-F5A3-C3A0
+TEST_F(AnalogOnWindowTest, ARestartDropsTheCount)
+{
+    analog_.powerOn();
+    observeAt(kStart);
+    window_.restart();
+    EXPECT_EQ(maturedAt(boot_test::kOneHourMs).value(), 0);
+    observeAt(boot_test::kOneHourMs);
+    EXPECT_EQ(maturedAt(boot_test::kOneHourMs).value(), 0);
 }

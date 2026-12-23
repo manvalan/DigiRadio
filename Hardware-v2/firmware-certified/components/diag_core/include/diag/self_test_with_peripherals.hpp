@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 27FF-2D40-6084-46EB
+// uses-cert: stamp-file GOLD 158C-4499-5569-FD61
 /// @file
 /// Adds the peripheral checks to the boot self-test, so that the confirm
 /// policy waits for them without being changed.
@@ -19,14 +19,14 @@ namespace diag {
 /// the image is rejected. A failed peripheral is told as NotRun, which holds
 /// the confirm back without rejecting (rolling back) the image: a broken
 /// peripheral is not a broken firmware, and the board stays reachable for
-/// /api/diag. The report of a failed peripheral also holds the confirm for
-/// the rest of the boot, so that a pass seen later does not confirm.
+/// /api/diag. A NotRun from here drops the hour the confirm cycle counts, so
+/// the hour starts again once the peripheral passes.
 [[nodiscard]] boot::CheckResult confirmResultOf(
     Outcome outcome, Registrations registrations) noexcept;
 
 /// The self-test of another source, with CheckId::Peripherals recorded from
 /// the summary of the registry.
-// uses-cert: stamp GOLD 0D6A-51EA-DCA1-95CE
+// uses-cert: stamp GOLD 6553-3E4C-95C4-A4B7
 class SelfTestWithPeripherals final : public boot::ISelfTestSource {
 public:
     /// Both references must outlive this object.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7FE9-EA06-32A4-A33F
+// uses-cert: stamp-file GOLD C3A1-4A21-B6AF-61EC
 /// @file
 /// Host tests of the confirm cycle: it confirms only after one hour with the
 /// analog domain on, every check passed and the consent given; it rejects at
@@ -449,24 +449,4 @@ TEST_F(ThreeConditionsTest, AWithdrawnConsentConfirmsNothing)
     runBetween(boot_test::kOneHourMs,
                boot_test::kOneHourMs * boot_test::kManyHours);
     EXPECT_EQ(confirmations(), 0U);
-}
-
-/// A peripheral that failed once holds the image for the whole boot, also
-/// after it passes again: no confirm, no reject, and no consent taken.
-// uses-cert: stamp GOLD D101-3918-1A5A-28FB
-TEST_F(ThreeConditionsTest, AHoldSeenOnceStaysForTheBoot)
-{
-    boot::SelfTestReport held = fixtures::passedReport();
-    held.record(boot::CheckId::Peripherals, boot::CheckResult::NotRun);
-    held.holdConfirm();
-    selfTest_.setReport(held);
-    conditions_.analog.powerOn();
-    static_cast<void>(cycle_.step(at(core::Delay<core::ms>{0})));
-    selfTest_.setReport(fixtures::passedReport());
-    static_cast<void>(conditions_.consent.grant());
-    runBetween(boot::kConfirmPoll,
-               boot_test::kOneHourMs * boot_test::kManyHours);
-    EXPECT_EQ(confirmations(), 0U);
-    EXPECT_EQ(log_.countOf("control.reject"), 0U);
-    EXPECT_EQ(post(""), boot::HttpStatus::Conflict);
 }

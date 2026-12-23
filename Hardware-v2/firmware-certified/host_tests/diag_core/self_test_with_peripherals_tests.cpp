@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6249-616D-B9C0-4CC4
+// uses-cert: stamp-file GOLD B353-3490-FCA2-82E8
 /// @file
 /// Host tests of the peripherals added to the boot self-test, judged by the
 /// real confirm policy.
@@ -8,6 +8,7 @@
 #include "boot/boot_confirm_policy.hpp"
 #include "boot/boot_constants.hpp"
 #include "boot/confirm_cycle.hpp"
+#include "boot/trial_snapshot.hpp"
 #include "boot_core/fakes.hpp"
 #include "boot_core/fakes_io.hpp"
 #include "instant_at.hpp"
@@ -29,6 +30,16 @@ constexpr boot::ConfirmEvidence kFullEvidence{boot::kConfirmAnalogWindow,
 /// The confirm window as an uptime.
 constexpr auto kWindowMs =
     core::convertTo<core::ms>(boot::kConfirmAnalogWindow);
+
+/// The first instant of a cycle and one in the middle of the hour.
+constexpr core::Delay<core::ms> kStartMs{0};
+constexpr core::Delay<core::ms> kHalfMs{kWindowMs.value() / 2};
+
+/// The ways a Required peripheral check can be other than passed and fresh.
+enum class Trouble { Failed, NotRun, Stale };
+
+constexpr auto kTroubles =
+    std::to_array({Trouble::Failed, Trouble::NotRun, Trouble::Stale});
 
 /// The chapter 1 self-test: its six checks pass, the peripherals are unset.
 // uses-cert: stamp GOLD D0E3-14F9-0D83-7631
@@ -85,7 +96,7 @@ struct BootSide {
 
 /// The real confirm cycle over the registry, on a board with the analog
 /// domain on since the boot, the consent given and the link up.
-// uses-cert: stamp GOLD CA00-1CD0-1699-4A3A
+// uses-cert: stamp GOLD 982F-30FC-C8A6-BFFE
 struct CycleRig {
     // uses-cert: stamp GOLD 8B6C-3514-5A05-933A
     CycleRig()
@@ -103,6 +114,52 @@ struct CycleRig {
     void stepAt(core::Delay<core::ms> now)
     {
         static_cast<void>(cycle.step(test_time::at(now)));
+    }
+
+    /// Makes the first check other than passed and fresh.
+    // uses-cert: stamp GOLD D909-2C1F-54EA-7F17
+    void spoil(Trouble trouble)
+    {
+        auto& check = filled.checks.front();
+        if (trouble == Trouble::Failed) {
+            check.outcome = Outcome::Failed;
+        } else if (trouble == Trouble::NotRun) {
+            check.outcome = Outcome::NotRun;
+        } else {
+            filled.clock.uptime =
+                static_cast<std::uint64_t>(kHalfMs.value());
+        }
+    }
+
+    /// Every check passed and fresh again.
+    // uses-cert: stamp GOLD BBD9-6A45-8391-7657
+    void mend()
+    {
+        filled.checks.front().outcome = Outcome::Passed;
+        filled.clock.uptime = 0;
+    }
+
+    /// The hour the trial of the image shows at the instant.
+    // uses-cert: stamp GOLD 3B31-4C9E-857B-8103
+    [[nodiscard]] core::Delay<core::s> shownAt(
+        core::Delay<core::ms> now) const
+    {
+        return boot::trialSnapshot(board.conditions.window,
+                                   board.conditions.progress,
+                                   test_time::at(now))
+            .audio;
+    }
+
+    // uses-cert: stamp GOLD 6700-D461-9620-6D4C
+    [[nodiscard]] std::size_t confirms() const
+    {
+        return board.log.countOf("control.confirm");
+    }
+
+    // uses-cert: stamp GOLD 9B62-6338-407F-D5A8
+    [[nodiscard]] std::size_t rejects() const
+    {
+        return board.log.countOf("control.reject");
     }
 
     FakeSelfTest inner;
@@ -269,31 +326,85 @@ TEST(SelfTestWithPeripherals, AnyOtherFailedCheckIsNotConfirmed)
     }
 }
 
-/// Only a failed Required peripheral holds the boot: not one that did not
-/// run, and not the informative U7.
-// uses-cert: stamp GOLD FC08-59B3-14CD-ED1C
-TEST(SelfTestWithPeripherals, OnlyAFailedRequiredCheckHoldsTheBoot)
+/// A check that fails, does not run or goes stale in the hour drops the
+/// count: nothing is confirmed when the first hour would have ended.
+// uses-cert: stamp GOLD 0614-2C6A-8F35-E11B
+TEST(SelfTestWithPeripherals, ATroubleInTheHourDropsTheCount)
 {
-    FakeSelfTest inner;
-    diag_test::FilledRegistry filled;
-    const diag::SelfTestWithPeripherals source{inner, filled.registry};
-    filled.checks.front().outcome = Outcome::NotRun;
-    filled.checks[diag_test::kU7At].outcome = Outcome::Failed;
-    EXPECT_EQ(source.report().confirmHold(), boot::ConfirmHold::None);
-    filled.checks.front().outcome = Outcome::Failed;
-    EXPECT_EQ(source.report().confirmHold(), boot::ConfirmHold::ForBoot);
+    for (const auto trouble : kTroubles) {
+        CycleRig rig;
+        rig.stepAt(kStartMs);
+        rig.spoil(trouble);
+        rig.stepAt(kHalfMs);
+        EXPECT_EQ(rig.shownAt(kHalfMs).value(), 0);
+        rig.mend();
+        rig.stepAt(kHalfMs + boot::kConfirmPoll);
+        rig.stepAt(kWindowMs);
+        EXPECT_EQ(rig.confirms(), 0U);
+        EXPECT_EQ(rig.rejects(), 0U);
+    }
 }
 
-/// End to end with the real cycle: a peripheral failed at the mature window
-/// gives no confirm and no reject, also once it passes again.
-// uses-cert: stamp GOLD 4913-FC9B-883C-42B8
-TEST(SelfTestWithPeripherals, AFailedPeripheralKeepsTheCycleWaitingForGood)
+/// After the trouble a whole new hour, counted from the pass, confirms.
+// uses-cert: stamp GOLD 9348-B6B4-1919-724D
+TEST(SelfTestWithPeripherals, AfterATroubleOnlyAWholeNewHourConfirms)
+{
+    for (const auto trouble : kTroubles) {
+        CycleRig rig;
+        rig.stepAt(kStartMs);
+        rig.spoil(trouble);
+        rig.stepAt(kHalfMs);
+        rig.mend();
+        const auto back = kHalfMs + boot::kConfirmPoll;
+        rig.stepAt(back);
+        rig.stepAt(back + kWindowMs - boot::kConfirmPoll);
+        EXPECT_EQ(rig.confirms(), 0U);
+        rig.stepAt(back + kWindowMs);
+        EXPECT_EQ(rig.confirms(), 1U);
+    }
+}
+
+/// A module that answers late at the start blocks nothing: the hour begins
+/// at the first instant with everything passed.
+// uses-cert: stamp GOLD 5F5B-A2C0-312A-4999
+TEST(SelfTestWithPeripherals, ALateModuleIsConfirmedAnHourAfterItPasses)
+{
+    for (const auto trouble : {Trouble::Failed, Trouble::NotRun}) {
+        CycleRig rig;
+        rig.spoil(trouble);
+        rig.stepAt(kStartMs);
+        rig.stepAt(boot::kConfirmPoll);
+        rig.mend();
+        const auto green = boot::kRecheckPeriod;
+        rig.stepAt(green);
+        rig.stepAt(kWindowMs);
+        EXPECT_EQ(rig.confirms(), 0U);
+        rig.stepAt(green + kWindowMs);
+        EXPECT_EQ(rig.confirms(), 1U);
+    }
+}
+
+/// A peripheral that stays failed for hours is waited for: no rejection.
+// uses-cert: stamp GOLD 1701-8BB3-3555-CD79
+TEST(SelfTestWithPeripherals, AFailedPeripheralNeverRejects)
 {
     CycleRig rig;
-    rig.filled.checks.front().outcome = Outcome::Failed;
+    rig.spoil(Trouble::Failed);
+    for (const auto now : {kStartMs, kHalfMs, kWindowMs, kWindowMs * 2}) {
+        rig.stepAt(now);
+    }
+    EXPECT_EQ(rig.confirms(), 0U);
+    EXPECT_EQ(rig.rejects(), 0U);
+}
+
+/// The informative U7 leaves the count alone.
+// uses-cert: stamp GOLD ACAB-B437-772B-CAB5
+TEST(SelfTestWithPeripherals, AFailedU7DoesNotDropTheCount)
+{
+    CycleRig rig;
+    rig.stepAt(kStartMs);
+    rig.filled.checks[diag_test::kU7At].outcome = Outcome::Failed;
+    rig.stepAt(kHalfMs);
     rig.stepAt(kWindowMs);
-    rig.filled.checks.front().outcome = Outcome::Passed;
-    rig.stepAt(kWindowMs + boot::kConfirmPoll);
-    EXPECT_EQ(rig.board.log.countOf("control.confirm"), 0U);
-    EXPECT_EQ(rig.board.log.countOf("control.reject"), 0U);
+    EXPECT_EQ(rig.confirms(), 1U);
 }
