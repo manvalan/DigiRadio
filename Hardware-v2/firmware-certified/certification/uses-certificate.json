@@ -28,7 +28,7 @@
       "gold": 3670
     },
     "function": {
-      "gold": 13647
+      "gold": 13648
     }
   },
   "failures": {},
@@ -405425,11 +405425,11 @@
       "language": "cpp",
       "lines": [
         2,
-        212
+        228
       ],
-      "sha256": "9b7015141a9e7c2ffbb765ebb0ea6919c3aaaa635655fb7b6b34263a7caf83e6",
+      "sha256": "494673b38744267b072cae61d01ed88847fe5f51d34c962760869ea18dff6a3f",
       "metrics": {
-        "length_lines": 198,
+        "length_lines": 213,
         "max_line_width": 75,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -405440,7 +405440,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "FEB7-93CF-8327-9731",
+      "stamp": "76D8-053B-B17C-520C",
       "children": [
         {
           "kind": "class",
@@ -405680,12 +405680,47 @@
         },
         {
           "kind": "function",
-          "name": "TEST(OriginalImageJob,GivesUpAfterAFewRuns)",
+          "name": "TEST(OriginalImageJob,AKnownDigestIsNotReadAgainWhenAnotherSlotFailed)",
           "path": "host_tests/composition/original_image_tests.cpp",
           "language": "cpp",
           "lines": [
             129,
-            141
+            142
+          ],
+          "sha256": "45f1023e6ce37733bae76786c5f38806ababe39dd5599667d21800abd64e7878",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 14,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DF81-9BA6-826E-867F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(OriginalImageJob,GivesUpAfterAFewRuns)",
+          "path": "host_tests/composition/original_image_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            145,
+            157
           ],
           "sha256": "421d3666cf8b799ee4cc5298150fd018aa03fea3ac7803d89126035317187583",
           "metrics": {
@@ -405719,8 +405754,8 @@
           "path": "host_tests/composition/original_image_tests.cpp",
           "language": "cpp",
           "lines": [
-            145,
-            160
+            161,
+            176
           ],
           "sha256": "3c36e4db25089d4f406e82ceb5544a56d4e9a962614be1fce875f85d377b8ff7",
           "metrics": {
@@ -405754,8 +405789,8 @@
           "path": "host_tests/composition/original_image_tests.cpp",
           "language": "cpp",
           "lines": [
-            163,
-            171
+            179,
+            187
           ],
           "sha256": "5034cb4427779d91f70e97bb8fc8daa1e2eb057a9a23cac77c6aa947d6f16cfb",
           "metrics": {
@@ -405789,8 +405824,8 @@
           "path": "host_tests/composition/original_image_tests.cpp",
           "language": "cpp",
           "lines": [
-            174,
-            186
+            190,
+            202
           ],
           "sha256": "56bfd884a7f189b26420f8f040169687ba1051c8a76032c0106986d721959b8f",
           "metrics": {
@@ -405824,8 +405859,8 @@
           "path": "host_tests/composition/original_image_tests.cpp",
           "language": "cpp",
           "lines": [
-            189,
-            199
+            205,
+            215
           ],
           "sha256": "858842eb71f64fd6291871c6db2fc40aa7824dcc55c265e86163fa2743c33aaf",
           "metrics": {
@@ -405859,8 +405894,8 @@
           "path": "host_tests/composition/original_image_tests.cpp",
           "language": "cpp",
           "lines": [
-            202,
-            212
+            218,
+            228
           ],
           "sha256": "ef3d5e8597ef884008e50594c8c77683e779bb8fbdc530d182f4a6f32f31b3ca",
           "metrics": {
@@ -656124,5 +656159,5 @@
       ]
     }
   ],
-  "certificate_id": "7165-6270-887A-2F80"
+  "certificate_id": "652F-8633-29FE-5BB4"
 }

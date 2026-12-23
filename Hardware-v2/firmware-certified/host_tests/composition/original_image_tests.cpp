@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FEB7-93CF-8327-9731
+// uses-cert: stamp-file GOLD 76D8-053B-B17C-520C
 /// @file
 /// Which slot holds the original image and its digest: the job of the long
 /// worker, the periodic work that submits it and the late port.
@@ -123,6 +123,22 @@ TEST(OriginalImageJob, AFailedSlotReadIsReadAgain)
 
     EXPECT_EQ(rig.job.known().digest, digestOfSlot(1));
     EXPECT_EQ(rig.slots.reads[0], 1);
+}
+
+// uses-cert: stamp GOLD DF81-9BA6-826E-867F
+TEST(OriginalImageJob, AKnownDigestIsNotReadAgainWhenAnotherSlotFailed)
+{
+    Rig rig;
+    rig.slots.contents[0] = std::unexpected(SlotError::ReadFailed);
+    rig.job.run();
+    EXPECT_EQ(rig.job.known().digest, digestOfSlot(1));
+    EXPECT_TRUE(rig.job.pending());
+    rig.slots.contents[0] = SlotContent::Production;
+
+    rig.job.run();
+
+    EXPECT_EQ(rig.digest.reads.count, 1U);
+    EXPECT_FALSE(rig.job.pending());
 }
 
 // uses-cert: stamp GOLD 853D-CDB8-78F2-F0A5
