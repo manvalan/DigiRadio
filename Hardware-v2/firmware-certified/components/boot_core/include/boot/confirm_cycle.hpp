@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5320-7316-CAB5-2065
+// uses-cert: stamp-file GOLD A88C-3CA3-8A4E-F751
 /// @file
 /// Cycle that asks the confirm policy about the running image and acts on it.
 #pragma once
@@ -56,18 +56,18 @@ struct ConfirmSources {
 
 /// Decides once per period whether the running image is confirmed or
 /// rejected. Once it has confirmed or rejected, it does nothing more: a fault
-/// after confirmation is left to the watchdog and to the boot guard. A hold
-/// seen on one report is kept on every later one, for the rest of the boot.
-// uses-cert: stamp GOLD 038F-C5FB-C631-C562
+/// after confirmation is left to the watchdog and to the boot guard.
+// uses-cert: stamp GOLD A5BA-29ED-E297-73E4
 class ConfirmCycle {
 public:
     /// Binds the cycle to its sources and to the analog-on window.
     ConfirmCycle(ConfirmSources sources,
                  core::Delay<core::s> analogWindow) noexcept;
 
-    /// Reads the analog view, re-runs the self-test checks, runs one decision
-    /// at the given instant, then lets the release site be asked. A failed
-    /// command is returned and retried on the next step.
+    /// Counts the hour (analog on, peripherals passed), re-runs the self-test
+    /// checks, runs one decision at the given instant, then lets the release
+    /// site be asked. A failed command is returned and retried on the next
+    /// step.
     [[nodiscard]] std::expected<void, BootError> step(
         core::Instant<core::ms> now);
 
@@ -77,7 +77,7 @@ private:
     [[nodiscard]] std::expected<void, BootError> decide(
         core::Instant<core::ms> now);
     [[nodiscard]] ConfirmDecision judge(core::Instant<core::ms> now);
-    void keepHold(SelfTestReport& report) noexcept;
+    void countHour(const SelfTestReport& report, core::Instant<core::ms> now);
     [[nodiscard]] std::expected<void, BootError> act(ConfirmDecision decision);
     [[nodiscard]] ConfirmEvidence evidenceAt(core::Instant<core::ms> now) const;
     [[nodiscard]] HealthSnapshot snapshotAt(core::Instant<core::ms> now) const;
@@ -87,7 +87,6 @@ private:
     ConfirmSources sources_;
     BootConfirmPolicy policy_;
     bool settled_ = false;
-    ConfirmHold hold_ = ConfirmHold::None;
     /// Instant of the last recheck; empty until the first one.
     std::optional<core::Instant<core::ms>> lastRecheck_;
 };

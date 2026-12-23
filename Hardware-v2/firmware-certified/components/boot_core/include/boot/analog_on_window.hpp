@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8668-2E7E-5E72-3463
+// uses-cert: stamp-file GOLD 67B9-0B53-886B-2ECF
 /// @file
 /// Continuous time the analog domain has been on in the current boot.
 #pragma once
@@ -29,15 +29,20 @@ struct AnalogSample {
 [[nodiscard]] AnalogSample sampleOf(const IAnalogView& view);
 
 /// Counts the continuous time with the analog domain on. Any reading that is
-/// off, or that shows a new power-on, starts the count again. It is written
-/// by the confirm task and read by the health route.
-// uses-cert: stamp GOLD 3EEA-6D94-D7A0-CA32
+/// off, or that shows a new power-on, starts the count again, and so does
+/// restart(): the confirm cycle calls it while the peripherals have not
+/// passed. It is written by the confirm task and read by the health route.
+// uses-cert: stamp GOLD EA1A-2541-C581-F1A6
 class AnalogOnWindow {
 public:
+    /// Drops the count: the next reading with the domain on starts it.
+    void restart();
+
     /// Takes the reading made at the instant.
     void observe(AnalogSample sample, core::Instant<core::ms> now);
 
-    /// Whole seconds on without a break up to the instant; zero while off.
+    /// Whole seconds counted without a break up to the instant; zero while
+    /// off or after a restart.
     [[nodiscard]] core::Delay<core::s> matured(
         core::Instant<core::ms> now) const;
 
