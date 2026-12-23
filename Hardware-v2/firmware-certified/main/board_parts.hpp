@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C32B-8E7F-A63C-3D31
+// uses-cert: stamp-file GOLD E29E-7999-82E6-DD0C
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -19,10 +19,12 @@
 #include "api/analog_endpoints.hpp"
 #include "api/command_gate.hpp"
 #include "api/diag_endpoint.hpp"
+#include "api/scan_endpoints.hpp"
 #include "composition/app_identity_cache.hpp"
 #include "diag_board/analog_gate_check.hpp"
 #include "composition/mdns_periodic.hpp"
 #include "composition/sta_mac.hpp"
+#include "composition/late_radio_scan.hpp"
 #include "composition/late_tuner_control.hpp"
 #include "composition/radio_ports.hpp"
 #include "api/tuner_command_endpoints.hpp"
@@ -208,10 +210,10 @@ struct RadioSeamParts {
     RadioStores stores;
 };
 
-/// The radio: its seams, the answers the board gives it, the tuner port the
-/// routes are built over, and the stack, built by the start once the NVS
-/// and the EEPROM bus are ready.
-// uses-cert: stamp GOLD 4DB7-05DF-B684-D906
+/// The radio: its seams, the answers the board gives it, the tuner and scan
+/// ports the routes are built over, and the stack, built by the start once
+/// the NVS and the EEPROM bus are ready.
+// uses-cert: stamp GOLD 185E-90F5-8D7D-CC06
 struct RadioSide {
     /// Builds the seams and the ports; the stack is not built.
     RadioSide(const ServicesParts& parts, const boot::IAnalogView& analog);
@@ -224,6 +226,8 @@ struct RadioSide {
     composition::RadioUseBeforeSelector use;
     /// The tuner port of the routes; Unavailable until the stack exists.
     composition::LateTunerControl tuner;
+    /// The scan port of the routes; Unavailable until the stack exists.
+    composition::LateRadioScan scan;
     /// The radio, from the start on.
     std::optional<radio_shell::RadioStack> stack;
 };
@@ -246,22 +250,40 @@ struct TunerRoutes {
 };
 
 /// The ports the playing routes reach: the tuner and the DSP.
-// uses-cert: stamp GOLD DCBD-056D-8A23-B489
+// uses-cert: stamp GOLD C2B5-DC69-9030-3102
 struct PlayPorts {
     /// The tuner; Unavailable until the radio exists.
     api::ITunerControl& tuner;
     /// The audio processing, through the mailbox of the DSP task.
     api::IAudioControl& audio;
+    /// The scans; Unavailable until the radio exists.
+    api::IRadioScan& scan;
 };
 
-/// What plays: the tuner routes and the audio profile.
-// uses-cert: stamp GOLD 90EC-A582-2D65-750F
+/// The long routes of the radio that are composed: seek and station search.
+// uses-cert: stamp GOLD B0DD-CB51-3B99-8D6F
+struct RadioLongRoutes {
+    /// Builds the routes over the ports and the command gate.
+    RadioLongRoutes(const PlayPorts& ports,
+                    const api::ICommandGate& gate) noexcept;
+
+    /// POST /api/tuner/seek.
+    api::TunerSeekEndpoint seek;
+    /// POST /api/tuner/scan.
+    api::StationScanEndpoint stationScan;
+};
+
+/// What plays: the tuner routes, the long radio routes and the audio
+/// profile.
+// uses-cert: stamp GOLD B8D5-BAFE-80F7-CBF1
 struct PlayRoutes {
     /// Builds the routes over the ports and the command gate.
     PlayRoutes(const PlayPorts& ports, const api::ICommandGate& gate) noexcept;
 
     /// The four tuner routes.
     TunerRoutes tuner;
+    /// The seek and the station search.
+    RadioLongRoutes radio;
     /// GET and PUT /api/audio/profile: sound, source and volume.
     api::AudioProfileEndpoint profile;
 };
@@ -335,13 +357,14 @@ struct BoardRoutes {
     SystemRoutes system;
 };
 
-/// The application API of this image: diagnostics, analog, tuner and system.
-/// The other routes, long ones included, answer 503 not_composed until the
-/// stage that composes them; GET / serves the board or the setup page.
-// uses-cert: stamp GOLD 063D-4939-3BCC-566D
+/// The application API of this image: diagnostics, analog, tuner, seek,
+/// station search and system. The other routes, long ones included, answer
+/// 503 not_composed until the stage that composes them; GET / serves the
+/// board or the setup page.
+// uses-cert: stamp GOLD 0D83-AEA1-07ED-F353
 struct ApiSide {
     /// Builds the routes over the power side, the diagnostics and the
-    /// tuner port.
+    /// ports of what plays.
     ApiSide(const ServicesParts& parts, PowerStores& power,
             const PlayPorts& ports, const SystemSources& start);
 

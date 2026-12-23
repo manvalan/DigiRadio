@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2722-AC19-9AF6-9EBD
+// uses-cert: stamp-file GOLD FE77-D7DB-E183-0375
 /// @file
 /// Host tests of the volume over fakes of the attach and of the library.
 
@@ -21,28 +21,30 @@ using storage_test::kProbed;
 using Log = std::vector<std::string>;
 
 /// A volume over fakes.
-// uses-cert: stamp GOLD 80BE-5F0D-3378-58AF
+// uses-cert: stamp GOLD 9944-41C3-2F69-3F46
 struct Rig {
     storage_test::FakeAttach attach;
     storage_test::FakeLittleFs library;
     storage_test::LoggingYield yield{library.log};
     storage_test::FakeOtaState ota;
+    storage_test::LoggingHeartbeat heart{library.log};
     storage_shell::LittleFsVolume volume;
 
-    // uses-cert: stamp GOLD F5A8-7A00-33FE-E62D
+    // uses-cert: stamp GOLD 899C-B946-60F0-389E
     explicit Rig(const U3Probe& probe = U3Probe::read(kProbed))
-        : volume{{attach, library, yield, ota}, probe}
+        : volume{{attach, library, yield, ota, heart}, probe}
     {
     }
 };
 
 /// The log of a format of the given number of blocks.
-// uses-cert: stamp GOLD A191-7C61-6101-14E7
+// uses-cert: stamp GOLD EAAF-A7EE-4DEB-8AE9
 Log formatLog(std::size_t blocks)
 {
     Log log;
     for (std::size_t block = 0; block < blocks; ++block) {
         log.push_back("erase");
+        log.push_back("beat");
         log.push_back("yield");
     }
     log.push_back("format");
@@ -234,6 +236,17 @@ TEST(LittleFsVolumeFormat, StopsWhenAnUpdateStarts)
     EXPECT_EQ(rig.library.erases.blocks.size(),
               storage_test::kBlocksBeforeUpdate);
     EXPECT_EQ(rig.library.log.back(), "yield");
+}
+
+// uses-cert: stamp GOLD 7666-8C1D-D522-F4CA
+TEST(LittleFsVolumeFormat, BeatsOnceAfterEveryBlockItErases)
+{
+    Rig rig;
+    ASSERT_TRUE(rig.volume.format(FsTarget::ExternalFlash));
+    const auto blocks = rig.library.erases.blocks.size();
+    EXPECT_GT(blocks, 1U);
+    EXPECT_EQ(std::ranges::count(rig.library.log, "beat"),
+              static_cast<std::ptrdiff_t>(blocks));
 }
 
 // uses-cert: stamp GOLD B09E-8F6D-C794-080B

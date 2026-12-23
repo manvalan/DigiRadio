@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A810-AAC9-A6F0-05A2
+// uses-cert: stamp-file GOLD 8CE7-5090-E966-AE4B
 /// @file
 /// Composition of the application API: its routes, the stand-ins of the
 /// parts not composed yet and the worker of the long routes.
@@ -87,7 +87,7 @@ net_shell::SystemApiEndpoints systemRoutesOf(ApiSide& api)
 }
 
 /// The routes of the application API: diagnostics, analog, tuner, audio
-/// profile and system are composed.
+/// profile and system are composed; the long ones are in longPartsOf().
 // uses-cert: stamp GOLD 2F7F-5FD2-5BD8-DCB0
 net_shell::ApiEndpoints routesOf(ApiSide& api)
 {
@@ -103,9 +103,9 @@ net_shell::ApiEndpoints routesOf(ApiSide& api)
         .timer = {none, none, none, none}};
 }
 
-/// The long routes: the Wi-Fi scan is composed, the others are refused as
-/// not composed in this image.
-// uses-cert: stamp GOLD DD8A-618A-28C4-33B7
+/// The long routes: the Wi-Fi scan, the seek and the station search are
+/// composed, the others are refused as not composed in this image.
+// uses-cert: stamp GOLD 00AC-316C-F737-1C8B
 net_shell::LongApiParts longPartsOf(ApiSide& api)
 {
     api::ILongEndpoint& none = api.notComposed.longRoute;
@@ -113,7 +113,8 @@ net_shell::LongApiParts longPartsOf(ApiSide& api)
         .worker = api.longWork.worker,
         .deferring = api.longWork.deferring,
         .wifiScan = api.board.system.wifi.scan,
-        .radio = {none, none, none, none, none},
+        .radio = {api.play.radio.seek, api.play.radio.stationScan, none,
+                  none, none},
         .bluetooth = {none, none, none, none, none}};
 }
 

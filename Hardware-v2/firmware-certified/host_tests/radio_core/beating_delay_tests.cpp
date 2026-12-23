@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BF31-0F5C-952C-D476
+// uses-cert: stamp-file GOLD 74C6-F3EC-94E1-BDE5
 /// @file
 /// Host tests of the beating pause: the longest silence of a cold tune.
 
@@ -19,9 +19,10 @@ namespace {
 
 using radio_test::FakeRadioTime;
 
-/// The watchdog timeout in the unit of the fake clock.
+/// Half of the watchdog timeout, the margin a supervised task keeps, in the
+/// unit of the fake clock.
 constexpr auto kWatchdogMs =
-    static_cast<std::uint64_t>(boot::kHeartbeatTimeout.value());
+    static_cast<std::uint64_t>(boot::kHeartbeatTimeout.value()) / 2;
 
 /// Longest silence a task may keep: the longest block plus one period
 /// must stay under half the watchdog timeout (Architetto 22/12 20:18 UTC).
