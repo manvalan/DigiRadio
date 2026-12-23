@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D117-2804-82E2-F8DE
+// uses-cert: stamp-file GOLD 6518-55E3-D43E-7FB3
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -275,7 +275,7 @@ struct PlayPorts {
 };
 
 /// The long routes of the radio that are composed: seek and station search.
-// uses-cert: stamp GOLD B0DD-CB51-3B99-8D6F
+// uses-cert: stamp GOLD 2C2E-5E65-4CF7-C90A
 struct RadioLongRoutes {
     /// Builds the routes over the ports and the command gate.
     RadioLongRoutes(const PlayPorts& ports,
@@ -285,6 +285,8 @@ struct RadioLongRoutes {
     api::TunerSeekEndpoint seek;
     /// POST /api/tuner/scan.
     api::StationScanEndpoint stationScan;
+    /// POST /api/tuner/scan/full.
+    api::BandScanEndpoint bandScan;
 };
 
 /// What plays: the tuner routes, the long radio routes, the audio profile
