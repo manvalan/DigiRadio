@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 035F-4A6B-CBFE-F33C
+// uses-cert: stamp-file GOLD 62E9-A66D-E3AC-650E
 /// @file
 /// Limits of the roaming between the nodes of a mesh with one network name.
 #pragma once
@@ -34,6 +34,10 @@ constexpr core::Delay<core::ms> kRoamPoll{5000};
 /// Shortest time between two scans. A scan takes the radio
 /// off the channel for about two seconds, so it is not repeated at every look.
 constexpr core::Delay<core::ms> kRoamScanInterval{30000};
+
+/// Longest a scan of the roaming may take before it is given up. A scan of
+/// every channel takes about three seconds.
+constexpr core::Delay<core::ms> kRoamScanTimeLimit{6000};
 
 /// How the station joins: every channel, strongest node, 802.11k/v and MBO.
 constexpr StaJoinSettings kStaJoinSettings{true, true, kWifiMinJoinRssiDbm,

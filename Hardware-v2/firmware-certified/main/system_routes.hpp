@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A7AA-CF4B-94F2-0DB8
+// uses-cert: stamp-file GOLD 5D70-5F99-F59F-A46E
 /// @file
 /// Composition of the system routes of the API: the version, the Wi-Fi
 /// provisioning and scan, the legacy path of the safe image and the pages.
@@ -7,6 +7,7 @@
 #include "api/command_gate.hpp"
 #include "api/legacy_recovery_answer.hpp"
 #include "api/version_endpoint.hpp"
+#include "boot_shell/scan_done_listener.hpp"
 #include "api/wifi_endpoints.hpp"
 #include "boot/wifi_credential_sink.hpp"
 #include "boot_shell/idf_mac_api.hpp"
@@ -19,15 +20,16 @@
 #include "net_shell/switched_page.hpp"
 #include "setup_ap/wifi_scan_adapter.hpp"
 #include "setup_ap/wifi_setup_adapter.hpp"
-#include "setup_ap_shell/idf_scan_driver.hpp"
+#include "setup_ap_shell/idf_scan_api.hpp"
 #include "setup_ap_shell/page_ap_state.hpp"
+#include "setup_ap_shell/radio_scanner.hpp"
 
 namespace firmware {
 
 struct ServicesParts;
 
 /// What the system routes take of the start; all outlive the API.
-// uses-cert: stamp GOLD BF1A-AA25-FAD0-DC69
+// uses-cert: stamp GOLD 1CF3-D0FF-1705-84E9
 struct SystemSources {
     /// Digest, trial and site answer of the running image.
     const Confirmation& confirmation;
@@ -37,6 +39,10 @@ struct SystemSources {
     const boot::IOtaState& update;
     /// The recovery of the boot path.
     boot::IEndpoint& recovery;
+    /// State of the setup access point, published by the Wi-Fi task.
+    const setup_ap::ApStateCell& apState;
+    /// The radio scan, shared with the roaming.
+    boot_shell::SharedScan& sharedScan;
 };
 
 /// What the version route reads of the board.
@@ -73,7 +79,7 @@ struct VersionRoute {
 };
 
 /// The Wi-Fi routes: provisioning, reset and the long scan.
-// uses-cert: stamp GOLD 7A9A-0A5B-CDC0-F20F
+// uses-cert: stamp GOLD 42EB-CEA6-D646-BF4C
 struct WifiRoutes {
     /// Builds the routes over the production sink and the update state.
     WifiRoutes(const SystemSources& start, const api::ICommandGate& gate);
@@ -84,8 +90,10 @@ struct WifiRoutes {
     api::WifiProvisionEndpoint provision;
     /// POST /api/wifi/reset.
     api::WifiResetEndpoint reset;
-    /// The scan of the radio.
-    setup_ap_shell::IdfScanDriver driver;
+    /// The radio as the scan sees it.
+    setup_ap_shell::IdfScanApi radio;
+    /// The scan, one at a time and bounded in time.
+    setup_ap_shell::RadioScanner scanner;
     /// The ranked list of networks.
     setup_ap::WifiScanAdapter networks;
     /// POST /api/wifi/scan, completed by the long worker.
@@ -93,25 +101,25 @@ struct WifiRoutes {
 };
 
 /// The pages of the radio.
-// uses-cert: stamp GOLD 7F9B-BB93-3D13-30BE
+// uses-cert: stamp GOLD 0202-F1EC-3C0B-32FD
 struct PageRoutes {
+    /// The root page follows the state published in the cell.
+    explicit PageRoutes(const setup_ap::ApStateCell& apState) noexcept;
+
     /// The board page.
     net_shell::FixedPage board{net_shell::boardPage()};
     /// GET /update.
     net_shell::FixedPage update{net_shell::updatePage()};
     /// GET /setup.
     net_shell::FixedPage setup{net_shell::setupPage()};
-    /// State of the access point: never published, so Off, until the
-    /// setup access point is composed.
-    setup_ap::ApStateCell apCell;
-    /// The state as the pages see it.
-    setup_ap_shell::PageApState ap{apCell};
+    /// The state of the access point as the pages see it.
+    setup_ap_shell::PageApState ap;
     /// GET /: the setup page while the access point is on.
     net_shell::SwitchedPage root{board, setup, ap};
 };
 
 /// The system routes of the API.
-// uses-cert: stamp GOLD 6880-00CA-36D3-EECA
+// uses-cert: stamp GOLD D8CF-6860-8DD1-8C8F
 struct SystemRoutes {
     /// Builds the routes over what they take of the start.
     SystemRoutes(const ServicesParts& parts, const SystemSources& start,

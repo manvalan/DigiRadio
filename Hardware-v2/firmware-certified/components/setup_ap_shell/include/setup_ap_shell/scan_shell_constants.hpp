@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD FB00-DFFF-956E-16E4
+// uses-cert: stamp-file GOLD 8A22-70C4-E7BF-EF78
 /// @file
 /// Values of the scan through ESP-IDF.
 #pragma once
 
 #include <cstdint>
+
 
 namespace setup_ap_shell {
 

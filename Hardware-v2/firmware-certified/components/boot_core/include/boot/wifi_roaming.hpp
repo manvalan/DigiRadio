@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FCB9-5D28-AD26-AF1D
+// uses-cert: stamp-file GOLD A02F-12D5-3829-B8E2
 /// @file
 /// Interfaces the roaming needs from the Wi-Fi station and from the update.
 #pragma once
@@ -13,7 +13,7 @@
 namespace boot {
 
 /// The Wi-Fi station seen by the roaming: link, scan and move.
-// uses-cert: stamp GOLD 1AB1-7EA3-C164-2301
+// uses-cert: stamp GOLD 2007-38C3-2C78-49E9
 class IWifiRoaming {
 public:
     /// Lets the concrete station release its resources.
@@ -26,7 +26,8 @@ public:
     [[nodiscard]] virtual std::expected<std::vector<ApCandidate>, BootError>
     scan() = 0;
 
-    /// Reconnects to the given node of the same network.
+    /// Reconnects to the given node of the same network. ScanBusy when the
+    /// radio is taken: nothing was done.
     [[nodiscard]] virtual std::expected<void, BootError> connectTo(
         const Bssid& bssid) = 0;
 

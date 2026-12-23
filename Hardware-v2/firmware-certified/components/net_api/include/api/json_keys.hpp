@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E158-1A2B-DA56-E773
+// uses-cert: stamp-file GOLD 07B2-200D-D959-68C7
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -302,6 +302,9 @@ constexpr std::string_view kCheckSkip = "skip";
 /// Reasons of a refused request.
 constexpr std::string_view kInvalidJson = "invalid_json";
 constexpr std::string_view kMissingField = "missing_field";
+constexpr std::string_view kInvalidName = "invalid_name";
+/// Reason of a route whose part this image does not compose yet.
+constexpr std::string_view kNotComposed = "not_composed";
 /// Reasons of a tuner failure.
 constexpr std::string_view kNotBooted = "not_booted";
 constexpr std::string_view kWrongBand = "wrong_band";

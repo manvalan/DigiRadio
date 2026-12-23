@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8814-468A-7088-2DCC
+// uses-cert: stamp-file GOLD D387-B25C-838A-615A
 /// @file
 /// The networks offered by the setup page.
 
@@ -12,6 +12,7 @@
 #include "fake_update_state.hpp"
 #include "scan_test_constants.hpp"
 #include "setup_ap/rank_networks.hpp"
+#include "setup_ap/scan_constants.hpp"
 #include "setup_ap/wifi_scan_adapter.hpp"
 
 namespace setup_ap_test {
@@ -27,7 +28,7 @@ api::WifiNetworkView node(std::string ssid, core::Level<core::dBm> rssi)
 }
 
 /// A driver that answers what the test gave it.
-// uses-cert: stamp GOLD C5A8-9AC2-B06F-2A11
+// uses-cert: stamp GOLD 98CF-95F6-9F85-B6D8
 class FakeScanDriver : public setup_ap::IScanDriver {
 public:
     /// The next answer of the driver.
@@ -37,22 +38,34 @@ public:
         heard_ = std::move(heard);
     }
 
-    // uses-cert: stamp GOLD A3B7-9DB3-6B14-AE76
-    setup_ap::ScanRecords scanAll() override
+    /// The time the last scan was given.
+    // uses-cert: stamp GOLD DBB8-6564-CF71-B2F5
+    [[nodiscard]] core::Delay<core::ms> limit() const
     {
+        return limit_;
+    }
+
+    // uses-cert: stamp GOLD 5596-703B-1D9C-DB52
+    setup_ap::ScanRecords scanAll(core::Delay<core::ms> limit) override
+    {
+        note(limit);
         return heard_;
     }
 
 private:
+    // uses-cert: stamp GOLD AF60-5425-9260-E52A
+    void note(core::Delay<core::ms> limit) { limit_ = limit; }
+
     setup_ap::ScanRecords heard_{};
+    core::Delay<core::ms> limit_{0};
 };
 
 /// A driver that fails the test when it is asked to scan.
-// uses-cert: stamp GOLD CFD3-2A86-7EAA-781E
+// uses-cert: stamp GOLD BB58-8A9A-AADF-EFA8
 class ForbiddenScanDriver : public setup_ap::IScanDriver {
 public:
-    // uses-cert: stamp GOLD 0A92-1E20-7CFD-F8FF
-    setup_ap::ScanRecords scanAll() override
+    // uses-cert: stamp GOLD 7A64-7143-B215-4FF5
+    setup_ap::ScanRecords scanAll(core::Delay<core::ms> /*limit*/) override
     {
         ADD_FAILURE() << "the radio was scanned";
         return {};
@@ -144,6 +157,27 @@ TEST_F(WifiScanAdapterTest, isUnavailableWhenTheDriverFails)
     driver_.answer(std::unexpected(setup_ap::ScanError::Radio));
     EXPECT_EQ(adapter_.scan(kDeadline).error(),
               api::PortFailure::Unavailable);
+}
+
+// uses-cert: stamp GOLD BB1E-AFA3-AF64-2360
+TEST_F(WifiScanAdapterTest, isTimedOutWhenTheScanRunsTooLong)
+{
+    driver_.answer(std::unexpected(setup_ap::ScanError::Timeout));
+    EXPECT_EQ(adapter_.scan(kDeadline).error(), api::PortFailure::Timeout);
+}
+
+// uses-cert: stamp GOLD 3A94-1AF1-EE9B-FCCE
+TEST_F(WifiScanAdapterTest, neverGivesTheRadioMoreThanItsOwnLimit)
+{
+    static_cast<void>(adapter_.scan(kDeadline));
+    EXPECT_EQ(driver_.limit(), setup_ap::kScanTimeLimit);
+}
+
+// uses-cert: stamp GOLD 53E3-4462-206B-EB25
+TEST_F(WifiScanAdapterTest, honoursAShorterDeadlineOfTheRoute)
+{
+    static_cast<void>(adapter_.scan(kShortDeadline));
+    EXPECT_EQ(driver_.limit(), kShortDeadline);
 }
 
 }  // namespace

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 95C6-1FFE-E2B6-652E
+// uses-cert: stamp-file GOLD E078-C251-1065-5770
 /// @file
 /// Host tests of the service that reads the signal and moves the station.
 
@@ -118,6 +118,49 @@ TEST(RoamingService, AFailedScanIsReported)
     EXPECT_TRUE(log.moves.empty());
     ASSERT_TRUE(status.read().roaming.lastError.has_value());
     EXPECT_EQ(*status.read().roaming.lastError, boot::BootError::ScanFailed);
+}
+
+/// A busy radio skips the round: no move, no failure, and the reading does
+/// not count as a weak one.
+// uses-cert: stamp GOLD FF26-D851-F6D7-AF6F
+TEST(RoamingService, ABusyRadioSkipsTheRound)
+{
+    roam_test::StationLog log;
+    roam_test::FakeStation station(log, linkAt(roam_test::kWeak));
+    station.seeNodes({bestNode()});
+    station.failScans(boot::BootError::ScanBusy);
+    const roam_test::FakeOta ota;
+    boot::WifiStatusCell status;
+    boot::RoamingService service(station, ota, status);
+    tickEnough(service);
+    EXPECT_FALSE(status.read().roaming.lastError.has_value());
+    station.freeScans();
+    service.tick(at(roam_test::kStart));
+    service.tick(at(roam_test::kStart + roam_test::kStep));
+    EXPECT_TRUE(log.moves.empty());
+    service.tick(at(roam_test::kStart + roam_test::kStep * 2));
+    EXPECT_EQ(log.moves.size(), 1U);
+}
+
+/// A move asked while another holds the radio is skipped: no failure, no
+/// release, and neither the reading nor a pause is counted.
+// uses-cert: stamp GOLD F8E6-92B7-A71E-4EEF
+TEST(RoamingService, AMoveOnABusyRadioSkipsTheRound)
+{
+    roam_test::StationLog log;
+    roam_test::FakeStation station(log, linkAt(roam_test::kWeak));
+    station.seeNodes({bestNode()});
+    station.failMoves(boot::BootError::ScanBusy);
+    const roam_test::FakeOta ota;
+    boot::WifiStatusCell status;
+    boot::RoamingService service(station, ota, status);
+    tickEnough(service);
+    EXPECT_FALSE(status.read().roaming.lastError.has_value());
+    EXPECT_EQ(log.releases, 0);
+    station.freeMoves();
+    service.tick(at(roam_test::kStart + roam_test::kStep
+                        * boot::kRoamWeakReadingsRequired));
+    EXPECT_EQ(log.moves.size(), 1U);
 }
 
 /// A move that the station refuses is reported and not counted as a move.
