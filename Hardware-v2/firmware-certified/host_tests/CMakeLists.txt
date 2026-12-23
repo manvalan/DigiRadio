@@ -1039,6 +1039,7 @@ add_library(power_core
   ../components/power_core/src/bq25896_io.cpp
   ../components/power_core/src/charge_keeper.cpp
   ../components/power_core/src/charger_status.cpp
+  ../components/power_core/src/fault_hold.cpp
   ../components/power_core/src/max17048.cpp
   ../components/power_core/src/max17048_register_io.cpp
   ../components/power_core/src/power_alert.cpp
@@ -1071,6 +1072,11 @@ target_include_directories(charge_keeper_tests PRIVATE platform_core)
 target_link_libraries(charge_keeper_tests PRIVATE power_core
   GTest::gtest_main)
 add_test(NAME charge_keeper_tests COMMAND charge_keeper_tests)
+
+add_executable(fault_hold_tests power_core/fault_hold_tests.cpp)
+target_include_directories(fault_hold_tests PRIVATE platform_core)
+target_link_libraries(fault_hold_tests PRIVATE power_core GTest::gtest_main)
+add_test(NAME fault_hold_tests COMMAND fault_hold_tests)
 
 add_executable(charger_status_tests power_core/charger_status_tests.cpp)
 target_include_directories(charger_status_tests PRIVATE platform_core)

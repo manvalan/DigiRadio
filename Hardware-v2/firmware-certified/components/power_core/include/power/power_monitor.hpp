@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2DE9-274A-CF9B-8266
+// uses-cert: stamp-file GOLD 7DF7-606D-1F36-ECEC
 /// @file
 /// Periodic status of the charger, the gauge and the alert line.
 #pragma once
@@ -48,7 +48,7 @@ struct PowerStatus {
 /// Keeps the last PowerStatus. The chips are read at most once per
 /// kPowerPoll; the alert line is sampled on every poll, because its
 /// debounce needs samples much closer than that.
-// uses-cert: stamp GOLD 9414-0540-2E92-B258
+// uses-cert: stamp GOLD 810D-A4B4-AFC1-9C1E
 class PowerMonitor {
 public:
     /// Watches the three parts and drives the charge without reading them
@@ -64,8 +64,9 @@ public:
     /// the kept status. Call it before the task that polls starts.
     void observe(const PowerObservers& observers) noexcept;
 
-    /// Samples the alert and, when a period has passed, sets the charge
-    /// as declared and reads the charger and the gauge. Returns the outcome
+    /// Samples the alert and, when a period has passed, reads the charger,
+    /// sets the charge as its faults and the declaration allow, and reads
+    /// the gauge. Returns the outcome
     /// of that latest round: the charge error before the charger error,
     /// then the gauge error. A gauge that is Absent is not an error.
     [[nodiscard]] platform::PlatformStatus poll(std::uint32_t nowMs);
@@ -86,12 +87,18 @@ private:
     /// True before the first reading and once a period has passed.
     [[nodiscard]] bool due(std::uint32_t nowMs) const noexcept;
 
-    /// Sets the charge, then reads the charger and the gauge, whatever the
-    /// steps before did.
+    /// Reads the charger, sets the charge, then reads the gauge, whatever
+    /// the steps before did.
     [[nodiscard]] platform::PlatformStatus readChips(std::uint32_t nowMs);
 
-    /// Stores the health of the charger.
-    [[nodiscard]] platform::PlatformStatus readCharger(std::uint32_t nowMs);
+    /// Reads the charger, then sets the charge as the reading allows and
+    /// stores its health. The charge error comes before the read error.
+    [[nodiscard]] platform::PlatformStatus chargeRound(std::uint32_t nowMs);
+
+    /// Tells the observer and stores the health of the charger.
+    [[nodiscard]] platform::PlatformStatus storeCharger(
+        const platform::PlatformResult<ChargerStatus>& report,
+        std::uint32_t nowMs);
 
     /// Stores the health and the level of the gauge.
     [[nodiscard]] platform::PlatformStatus readGauge(std::uint32_t nowMs);

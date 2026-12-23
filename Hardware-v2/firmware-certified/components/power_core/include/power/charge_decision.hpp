@@ -1,0 +1,48 @@
+// uses-cert: stamp-file GOLD 3128-771B-7226-A8CA
+/// @file
+/// What the charge keeper decided at its last round, and why.
+#pragma once
+
+#include <cstdint>
+
+#include "power/i_battery_fitment.hpp"
+
+namespace power {
+
+/// Why the charge is held off; the first reason that holds, in this order.
+enum class ChargeHoldReason : std::uint8_t {
+    /// Nothing holds it: the charge is wanted.
+    None,
+    /// The start-up of the charger failed.
+    UnsafeSession,
+    /// No battery is declared.
+    NotFitted,
+    /// A fault is present, or the faults could not be read.
+    Fault,
+    /// The fault cleared less than kFaultCooling ago.
+    FaultCooling,
+};
+
+/// What is known of CHG_CONFIG after the round.
+enum class ChargeState : std::uint8_t {
+    /// It was set off, or found off.
+    Off,
+    /// It was set on, or found on.
+    On,
+    /// It could not be set or read back; also before the first round.
+    Unknown,
+};
+
+/// The outcome of one round of the keeper. By default, before the first
+/// round, nothing is known of the charge.
+// uses-cert: stamp GOLD 1BA6-33CA-2798-9AC8
+struct ChargeDecision {
+    /// CHG_CONFIG after the round.
+    ChargeState state{ChargeState::Unknown};
+    /// Why the charge is held off; None when it is wanted.
+    ChargeHoldReason reason{ChargeHoldReason::None};
+    /// The declaration the round acted on.
+    BatteryFitted battery{BatteryFitted::No};
+};
+
+}  // namespace power

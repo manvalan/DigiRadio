@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5D72-C3C2-F925-1720
+// uses-cert: stamp-file GOLD A86C-7BA4-DBE7-10CB
 /// @file
 /// Host tests of the periodic power status.
 
@@ -361,4 +361,21 @@ TEST(PowerMonitorObservers, AreToldAfterTheChargeHasBeenSet)
     rig.monitor.observe({&witness, nullptr});
     ASSERT_TRUE(rig.monitor.poll(kStartMs).has_value());
     EXPECT_EQ(witness.seen, power_test::kChargingConfigByte);
+}
+
+// uses-cert: stamp GOLD 94BF-B0AC-2EEE-72C3
+TEST(PowerMonitor, ChargesNothingWhileTheChargerCannotBeRead)
+{
+    MonitorRig rig;
+    ASSERT_TRUE(rig.charger.configureSafeCharge(
+        *power::ChargeLimit::make(power::kMaxCharge)));
+    rig.fitment.value = power::BatteryFitted::Yes;
+    ASSERT_TRUE(rig.monitor.poll(kStartMs).has_value());
+    ASSERT_EQ(rig.bus.byteAt(power::kRegPowerOnConfig),
+              power_test::kChargingConfigByte);
+    rig.bus.inject({.refusedRead = power::kRegFault});
+    EXPECT_FALSE(rig.monitor.poll(kStartMs + kExpectedPollMs).has_value());
+    EXPECT_NE(rig.bus.byteAt(power::kRegPowerOnConfig),
+              power_test::kChargingConfigByte);
+    EXPECT_EQ(rig.keeper.decision().reason, power::ChargeHoldReason::Fault);
 }

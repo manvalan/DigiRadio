@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3170-0990-E6BA-C99F
+// uses-cert: stamp-file GOLD 5BEC-FC16-D1B9-5B92
 /// @file
 /// Values that the power tests use. The tests name every number here, so
 /// that no literal other than 0, 1 and 2 appears in a test source.
@@ -6,6 +6,8 @@
 
 #include <cstddef>
 #include <cstdint>
+
+#include "core/quantity.hpp"
 
 namespace power_test {
 
@@ -100,5 +102,14 @@ constexpr std::uint8_t kVersionHighByte = 0x00;
 constexpr std::uint8_t kVersionLowByte = 0x12;
 /// VERSION low byte of another family (0x002x).
 constexpr std::uint8_t kOtherVersionLowByte = 0x22;
+
+/// REG0C bytes with a fault that forbids the charge: watchdog, thermal,
+/// safety timer, battery and each NTC bit.
+constexpr std::uint8_t kForbiddingFaultBytes[] = {0x80, 0x20, 0x30, 0x08,
+                                                  0x01, 0x02, 0x04};
+/// REG0C bytes that allow the charge: none, input fault and boost fault.
+constexpr std::uint8_t kAllowedFaultBytes[] = {0x00, 0x10, 0x40};
+/// One step of the millisecond clock.
+constexpr core::Delay<core::ms> kTick{1};
 
 }  // namespace power_test
