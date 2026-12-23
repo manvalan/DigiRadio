@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 575C-E174-D2F9-F9C4
+// uses-cert: stamp-file GOLD E069-88F5-2195-A1B5
 /// @file
 /// The audio side of the board: the single owner of SPI2, shared by the
 /// tuner and the DSP, and the DSP with its own supervised task.
@@ -217,7 +217,7 @@ struct DspTaskParts {
 };
 
 /// The supervised task that owns the work on the chip.
-// uses-cert: stamp GOLD BE28-C189-1880-0429
+// uses-cert: stamp GOLD 1870-2CE4-DE0A-4D63
 struct DspTask {
     /// Builds the tick and the task; starts nothing.
     explicit DspTask(const DspTaskParts& parts);
@@ -232,8 +232,6 @@ struct DspTask {
     dsp_shell::PinnedTaskApi tasks;
     /// The task.
     boot_shell::PeriodicTask task;
-    /// The diag check over the status the task publishes.
-    dsp_ports::DspDiagCheck health;
 };
 
 /// What exists only once the program parsed.
@@ -247,7 +245,7 @@ struct DspStarted {
 
 /// The DSP: chip, program and sound built with the board; service and task
 /// only once the program parsed.
-// uses-cert: stamp GOLD B886-F3DA-3B56-5132
+// uses-cert: stamp GOLD 5E7D-45EF-F03B-703B
 struct DspSide {
     /// Builds the chip, the program and the sound writers.
     DspSide(platform::ISpiDevice& device, PlatformSide& side,
@@ -266,6 +264,9 @@ struct DspSide {
     DspExchange exchange;
     /// The service and the task, from the start on.
     DspStarted started;
+    /// The diag check: built with the board, so that it is registered
+    /// before any task reads the registry.
+    dsp_ports::DspDiagCheck health;
 };
 
 /// SPI2, the DSP, the Bluetooth output and the services of the radio, which
@@ -296,9 +297,13 @@ struct AudioSide {
     boot::PeriodicPair loop;
 };
 
-/// Builds the service and the task of the DSP, registers its diag check and
-/// starts the task. A program that did not parse leaves the DSP off and its
-/// check Failed; the start goes on.
+/// Registers the diag check of the DSP; call it before any task reads the
+/// registry. A refusal fails the peripheral summary.
+void registerDspCheck(Board& board);
+
+/// Builds the service and the task of the DSP, hands the diag check over to
+/// the task and starts it. A program that did not parse leaves the DSP off
+/// and its check Failed; the start goes on.
 void startDsp(Board& board);
 
 /// Starts the radio and the DSP, the two chips of SPI2, then the Bluetooth

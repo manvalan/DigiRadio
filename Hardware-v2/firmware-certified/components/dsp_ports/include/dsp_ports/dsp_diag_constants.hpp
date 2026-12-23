@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 22E1-CE04-B207-471C
+// uses-cert: stamp-file GOLD 3BD4-DF3B-FF41-1776
 /// @file
 /// Words of the diag check of the DSP. This file holds values only.
 #pragma once
@@ -14,6 +14,8 @@ namespace dsp_ports {
 inline constexpr char kDspAnalogOffDetail[] = "analog_off";
 /// The supply is on and the start has not given its verdict yet.
 inline constexpr char kDspStartingDetail[] = "starting";
+/// The embedded program does not parse: the DSP stays off.
+inline constexpr char kDspBadProgramDetail[] = "bad_program";
 /// The chip is lent to another program on purpose.
 inline constexpr char kDspMaintenanceDetail[] = "maintenance";
 

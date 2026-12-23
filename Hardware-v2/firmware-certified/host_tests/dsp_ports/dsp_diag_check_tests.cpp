@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2FE1-0600-E71B-F75B
+// uses-cert: stamp-file GOLD 0D29-3B4B-D901-23AB
 /// @file
 /// Host tests of the diag check of the DSP, over the real task tick and the
 /// real registry.
@@ -23,18 +23,18 @@ namespace {
 
 using diag::Outcome;
 
-/// The DSP task on fake hardware, its check and the registry over it.
-// uses-cert: stamp GOLD CB21-242D-6A62-5F87
-struct CheckBench : dsp::test::TaskBench {
-    // uses-cert: stamp GOLD 9874-E5ED-33AC-0332
-    CheckBench()
+/// The DSP task on fake hardware, its check registered before any start.
+// uses-cert: stamp GOLD 5DBA-4C4B-447A-5563
+struct PendingBench : dsp::test::TaskBench {
+    // uses-cert: stamp GOLD DB6E-2EC6-C011-C018
+    PendingBench()
     {
         EXPECT_TRUE(
             registry.add(diag::PeripheralCheck::Dsp, check).has_value());
     }
 
     /// One period of the task.
-    // uses-cert: stamp GOLD 435B-9744-E75A-CDC2
+    // uses-cert: stamp GOLD 3424-F92B-6198-5F38
     void period()
     {
         board.clock.advance(dsp::kDspServicePeriod);
@@ -42,7 +42,7 @@ struct CheckBench : dsp::test::TaskBench {
     }
 
     /// Ticks until the watch has read the core this many times over.
-    // uses-cert: stamp GOLD C5F3-C038-7D3D-91EB
+    // uses-cert: stamp GOLD ECD7-B915-F8AF-4286
     void watchCore()
     {
         for (int look = 0; look < dsp::kCoreCheckStrikes; ++look) {
@@ -52,7 +52,7 @@ struct CheckBench : dsp::test::TaskBench {
     }
 
     /// What the registry says of the DSP now.
-    // uses-cert: stamp GOLD DDBA-AD91-40C9-68E1
+    // uses-cert: stamp GOLD F57A-8646-EFD7-27CE
     diag::Reading reading()
     {
         uptime.uptime = static_cast<std::uint64_t>(
@@ -65,6 +65,16 @@ struct CheckBench : dsp::test::TaskBench {
     DspDiagCheck check{snapshot, board.power};
 };
 
+/// The same bench once the start of the DSP has handed over to the task.
+// uses-cert: stamp GOLD D7EA-AADA-A23C-5727
+struct CheckBench : PendingBench {
+    // uses-cert: stamp GOLD 4377-16AB-4A0E-B930
+    CheckBench()
+    {
+        check.watch();
+    }
+};
+
 /// Outcome and words of a reading.
 // uses-cert: stamp GOLD C389-48EC-29CA-CACD
 void expectReading(const diag::Reading& reading, Outcome outcome,
@@ -72,6 +82,29 @@ void expectReading(const diag::Reading& reading, Outcome outcome,
 {
     EXPECT_EQ(reading.outcome, outcome);
     EXPECT_EQ(std::string_view{reading.detail.data()}, detail);
+}
+
+// uses-cert: stamp GOLD 8B18-0FD9-9785-8FE7
+TEST(DspDiagCheck, IsNotRunStartingWhenRegisteredBeforeTheStart)
+{
+    PendingBench bench;
+    expectReading(bench.reading(), Outcome::NotRun, kDspStartingDetail);
+    bench.board.power.switchOff();
+    bench.period();
+    expectReading(bench.reading(), Outcome::NotRun, kDspStartingDetail);
+}
+
+// uses-cert: stamp GOLD 0661-69CA-D14E-DC28
+TEST(DspDiagCheck, FailsOnABadProgramOnTheRegisteredCheck)
+{
+    PendingBench bench;
+    bench.board.clock.advance(dsp::kDspServicePeriod);
+    bench.check.reportBadProgram(bench.board.clock.now());
+    expectReading(bench.reading(), Outcome::Failed, kDspBadProgramDetail);
+    EXPECT_EQ(bench.registry.ageMs(diag::PeripheralCheck::Dsp), 0U);
+    const std::chrono::milliseconds limit{diag::kLiveMaxAgeMs};
+    bench.board.clock.advance(limit + dsp::kDspServicePeriod);
+    expectReading(bench.reading(), Outcome::Failed, kDspBadProgramDetail);
 }
 
 // uses-cert: stamp GOLD B32D-A9A2-72F2-9C3B
@@ -198,6 +231,23 @@ TEST(DspDiagCheck, GoesStaleWhenTheTaskStops)
     const std::chrono::milliseconds limit{diag::kLiveMaxAgeMs};
     bench.board.clock.advance(limit + dsp::kDspServicePeriod);
     expectReading(bench.reading(), Outcome::NotRun, diag::kStaleDetail);
+}
+
+// uses-cert: stamp GOLD B283-953A-D908-46AE
+TEST(DspDiagCheck, IsReadByAnotherTaskWhileTheStartHandsOver)
+{
+    PendingBench bench;
+    bench.period();
+    std::thread reader{[&bench] {
+        for (int look = 0; look < test::kConcurrentReads; ++look) {
+            EXPECT_NE(bench.check.read().outcome, Outcome::Failed);
+        }
+    }};
+    bench.check.watch();
+    for (int tick = 0; tick < test::kConcurrentReads; ++tick) {
+        bench.period();
+    }
+    reader.join();
 }
 
 // uses-cert: stamp GOLD 61EF-765F-6CDA-38B4

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8BB2-E45B-B64E-7F6F
+// uses-cert: stamp-file GOLD FE83-5649-2E82-09B6
 /// @file
 /// The audio side of the board: SPI2 shared by the tuner and the DSP, and
 /// the DSP with its own task.
@@ -116,7 +116,7 @@ DspExchange::DspExchange() noexcept
 }
 
 /// The task is pinned to the core of the DSP and fed to the heartbeat.
-// uses-cert: stamp GOLD 28CF-4D1F-FC53-2F97
+// uses-cert: stamp GOLD 3075-F39C-2056-8023
 DspTask::DspTask(const DspTaskParts& parts)
     : tick(dsp::DspTaskPorts{
           parts.core.service, parts.core.controls, parts.exchange.mailbox,
@@ -130,20 +130,20 @@ DspTask::DspTask(const DspTaskParts& parts)
            boot_shell::PeriodicParts{periodic, parts.link.monitor,
                                      parts.link.clock, parts.link.delay,
                                      parts.run},
-           dsp_shell::dspTaskPlan()),
-      health(parts.exchange.snapshot, parts.power)
+           dsp_shell::dspTaskPlan())
 {
 }
 
 /// The DSP asks the analog supply from the view of the gate.
-// uses-cert: stamp GOLD 8BAE-0AD7-C09A-2947
+// uses-cert: stamp GOLD 5FAD-FA93-DD8A-098F
 DspSide::DspSide(platform::ISpiDevice& device, PlatformSide& side,
                  const analog_views::AnalogGateView& analog,
                  const core::IMonotonicClock& uptime)
     : clock(uptime),
       chip(device, side, analog),
       program(chip, analog),
-      sound(chip, program.registers)
+      sound(chip, program.registers),
+      health(exchange.snapshot, analog)
 {
 }
 
@@ -165,37 +165,20 @@ AudioSide::AudioSide(const ServicesParts& parts,
 {
 }
 
-namespace {
-
-/// Registers the check of the DSP; a refusal fails the peripheral summary.
-// uses-cert: stamp GOLD EC88-FF2B-BBDE-D035
-void registerDsp(Board& board, const diag::IDiagCheck& check)
+// uses-cert: stamp GOLD 0091-3D11-39D2-C86F
+void registerDspCheck(Board& board)
 {
     static_cast<void>(board.diagnostics.peripherals.add(
-        diag::PeripheralCheck::Dsp, check));
+        diag::PeripheralCheck::Dsp, board.services.audio.dsp.health));
 }
 
-/// Fails the DSP check with the reason, so that /api/diag tells it and the
-/// image is never confirmed.
-// uses-cert: stamp GOLD 1519-531E-2F7C-1300
-void reportBadProgram(Board& board)
-{
-    Diagnostics& diagnostics = board.diagnostics;
-    diagnostics.dspProgram.publish(diag::makeReading(
-        diag::Outcome::Failed, kDspBadProgramDetail,
-        board.base.platform.memory.clock.nowMs()));
-    registerDsp(board, diagnostics.dspProgram);
-}
-
-}  // namespace
-
-// uses-cert: stamp GOLD 8C01-DC42-F9C7-FA18
+// uses-cert: stamp GOLD EA3E-7BF8-8404-AB09
 void startDsp(Board& board)
 {
     Services& services = board.services;
     DspSide& dsp = services.audio.dsp;
     if (!dsp.program.image) {
-        reportBadProgram(board);
+        dsp.health.reportBadProgram(dsp.clock.now());
         return;
     }
     const analog_views::AnalogGateView& analog =
@@ -206,7 +189,7 @@ void startDsp(Board& board)
     started.task.emplace(DspTaskParts{*started.core, dsp.sound, dsp.exchange,
                                       dsp.clock, board.base.link,
                                       board.supervision.run, analog});
-    registerDsp(board, started.task->health);
+    dsp.health.watch();
     static_cast<void>(started.task->task.start());
 }
 
