@@ -1,0 +1,130 @@
+// uses-cert: stamp-file GOLD A7AA-CF4B-94F2-0DB8
+/// @file
+/// Composition of the system routes of the API: the version, the Wi-Fi
+/// provisioning and scan, the legacy path of the safe image and the pages.
+#pragma once
+
+#include "api/command_gate.hpp"
+#include "api/legacy_recovery_answer.hpp"
+#include "api/version_endpoint.hpp"
+#include "api/wifi_endpoints.hpp"
+#include "boot/wifi_credential_sink.hpp"
+#include "boot_shell/idf_mac_api.hpp"
+#include "boot_shell/idf_release_api.hpp"
+#include "boot_shell/idf_running_image.hpp"
+#include "boot_shell/idf_safe_ap_name.hpp"
+#include "boot_shell/wifi_station_address.hpp"
+#include "confirmation_wiring.hpp"
+#include "net_shell/idf_board_page.hpp"
+#include "net_shell/switched_page.hpp"
+#include "setup_ap/wifi_scan_adapter.hpp"
+#include "setup_ap/wifi_setup_adapter.hpp"
+#include "setup_ap_shell/idf_scan_driver.hpp"
+#include "setup_ap_shell/page_ap_state.hpp"
+
+namespace firmware {
+
+struct ServicesParts;
+
+/// What the system routes take of the start; all outlive the API.
+// uses-cert: stamp GOLD BF1A-AA25-FAD0-DC69
+struct SystemSources {
+    /// Digest, trial and site answer of the running image.
+    const Confirmation& confirmation;
+    /// Where new credentials go: saved, then announced to the Wi-Fi task.
+    boot::IWifiCredentialSink& sink;
+    /// Whether a firmware update is being received.
+    const boot::IOtaState& update;
+    /// The recovery of the boot path.
+    boot::IEndpoint& recovery;
+};
+
+/// What the version route reads of the board.
+// uses-cert: stamp GOLD FB37-74DB-8183-CDC4
+struct VersionSources {
+    /// Reads through the seams of the start.
+    VersionSources(const ServicesParts& parts, const SystemSources& start);
+
+    /// App descriptor of the running image.
+    boot_shell::IdfReleaseApi release;
+    /// The running image.
+    boot_shell::IdfRunningImage image;
+    /// Address of the station.
+    boot_shell::WifiStationAddress station;
+    /// MAC addresses of the chip.
+    boot_shell::IdfMacApi mac;
+    /// Name of the access point of the safe image.
+    boot_shell::IdfSafeApName safeAp{mac};
+    /// The route groups the image composes.
+    api::ComposedFeatures features;
+};
+
+/// GET /api/system/version and what it reads.
+// uses-cert: stamp GOLD 411C-F82E-7BA9-FCC4
+struct VersionRoute {
+    /// Builds the sources and the route over the gate.
+    VersionRoute(const ServicesParts& parts, const SystemSources& start,
+                 const api::ICommandGate& gate);
+
+    /// What the route reads.
+    VersionSources sources;
+    /// The route.
+    api::VersionEndpoint endpoint;
+};
+
+/// The Wi-Fi routes: provisioning, reset and the long scan.
+// uses-cert: stamp GOLD 7A9A-0A5B-CDC0-F20F
+struct WifiRoutes {
+    /// Builds the routes over the production sink and the update state.
+    WifiRoutes(const SystemSources& start, const api::ICommandGate& gate);
+
+    /// Saves the credentials; never erases them.
+    setup_ap::WifiSetupAdapter setup;
+    /// POST /api/wifi.
+    api::WifiProvisionEndpoint provision;
+    /// POST /api/wifi/reset.
+    api::WifiResetEndpoint reset;
+    /// The scan of the radio.
+    setup_ap_shell::IdfScanDriver driver;
+    /// The ranked list of networks.
+    setup_ap::WifiScanAdapter networks;
+    /// POST /api/wifi/scan, completed by the long worker.
+    api::WifiScanEndpoint scan;
+};
+
+/// The pages of the radio.
+// uses-cert: stamp GOLD 7F9B-BB93-3D13-30BE
+struct PageRoutes {
+    /// The board page.
+    net_shell::FixedPage board{net_shell::boardPage()};
+    /// GET /update.
+    net_shell::FixedPage update{net_shell::updatePage()};
+    /// GET /setup.
+    net_shell::FixedPage setup{net_shell::setupPage()};
+    /// State of the access point: never published, so Off, until the
+    /// setup access point is composed.
+    setup_ap::ApStateCell apCell;
+    /// The state as the pages see it.
+    setup_ap_shell::PageApState ap{apCell};
+    /// GET /: the setup page while the access point is on.
+    net_shell::SwitchedPage root{board, setup, ap};
+};
+
+/// The system routes of the API.
+// uses-cert: stamp GOLD 6880-00CA-36D3-EECA
+struct SystemRoutes {
+    /// Builds the routes over what they take of the start.
+    SystemRoutes(const ServicesParts& parts, const SystemSources& start,
+                 const api::ICommandGate& gate);
+
+    /// GET /api/system/version.
+    VersionRoute version;
+    /// The Wi-Fi routes.
+    WifiRoutes wifi;
+    /// POST /api/system/safe, over the recovery of the boot path.
+    api::LegacyRecoveryAnswer safe;
+    /// GET /, /update and /setup.
+    PageRoutes pages;
+};
+
+}  // namespace firmware

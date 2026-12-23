@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5F70-839E-6C82-2580
+// uses-cert: stamp-file GOLD 0C95-25DA-7919-D965
 /// @file
 /// A password endpoint wired to fakes, for the tests of the maintenance link.
 #pragma once
@@ -13,6 +13,7 @@
 #include "ble_maint/password_record_factory.hpp"
 #include "ble_maint/physical_presence.hpp"
 #include "boot/http_types.hpp"
+#include "fake_board_ap_secret.hpp"
 #include "fake_ble_seams.hpp"
 #include "fake_password_store.hpp"
 
@@ -47,8 +48,24 @@ struct TimeRig {
     ble_maint::PhysicalPresence presence{resets};
 };
 
+/// The access point secret, and the writer of it and of the record.
+// uses-cert: stamp GOLD DFEA-519F-048B-19EA
+struct BoardRig {
+    /// Writes through the given record store, which must outlive the rig.
+    // uses-cert: stamp GOLD B86E-9003-6C8C-CD7F
+    explicit BoardRig(ble_maint::IPasswordStore& records)
+        : writer(ble_maint::BoardPasswordParts{records, apSecret, apSecret})
+    {
+    }
+
+    /// Access point secret of the board.
+    FakeBoardApSecret apSecret;
+    /// Writer of the record and of the secret.
+    ble_maint::BoardPasswordWriter writer;
+};
+
 /// The endpoint with the store, the guard and the clock it works with.
-// uses-cert: stamp GOLD 8F1F-7DAA-ED2A-9278
+// uses-cert: stamp GOLD 4434-4621-7E20-6ECA
 struct PasswordRig {
     /// Crypto seams.
     CryptoRig crypto;
@@ -56,13 +73,16 @@ struct PasswordRig {
     StoreLog storeLog;
     /// Store that holds the record.
     FakePasswordStore store{storeLog};
+    /// Access point secret and writer of the two records.
+    BoardRig board{store};
     /// Guard of the current-password check.
     ble_maint::BruteForceGuard guard;
     /// Clock, reset kind and presence.
     TimeRig time;
     /// The endpoint under test.
     ble_maint::BlePasswordEndpoint endpoint{ble_maint::PasswordEndpointParts{
-        store, crypto.factory, crypto.check, guard, time.presence, time.clock}};
+        store, board.writer, crypto.factory, crypto.check,
+        guard, time.presence, time.clock}};
 
     /// Makes the store hold the record of the password, as if it had been set.
     // uses-cert: stamp GOLD 94E0-B133-8158-BD1D

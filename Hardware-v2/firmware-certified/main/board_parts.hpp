@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CB45-A996-D8FB-02B2
+// uses-cert: stamp-file GOLD 9E75-4BEC-324C-E852
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -19,10 +19,12 @@
 #include "api/analog_endpoints.hpp"
 #include "api/command_gate.hpp"
 #include "api/diag_endpoint.hpp"
+#include "api/scan_endpoints.hpp"
 #include "composition/app_identity_cache.hpp"
 #include "diag_board/analog_gate_check.hpp"
 #include "composition/mdns_periodic.hpp"
 #include "composition/sta_mac.hpp"
+#include "composition/late_radio_scan.hpp"
 #include "composition/late_tuner_control.hpp"
 #include "composition/radio_ports.hpp"
 #include "api/tuner_command_endpoints.hpp"
@@ -54,6 +56,8 @@
 #include "diag_board/charger_observers.hpp"
 #include "diag_board/gauge_check.hpp"
 #include "audio_wiring.hpp"
+#include "station_routes.hpp"
+#include "system_routes.hpp"
 #include "platform_side.hpp"
 #include "power_shell/nvs_analog_preference.hpp"
 #include "power_shell/nvs_battery_fitment.hpp"
@@ -66,7 +70,7 @@ struct StorageSeams;
 
 /// Members of the health route that the web side owns: the identity the
 /// app reads, the recovery section and the password record section.
-// uses-cert: stamp GOLD 7F06-9F7F-F3BA-28A2
+// uses-cert: stamp GOLD D837-71D6-D41B-05CC
 struct HealthMembers {
     /// Reads the running image and binds the recovery section to the
     /// safe-return state of the start.
@@ -83,6 +87,9 @@ struct HealthMembers {
     radio_health::RadioHealthBridge radio;
     /// "radio" section of the health route, over the bridge.
     radio_health::RadioHealthSection radioSection{radio};
+    /// "services" section of the health route, bound once the start loaded
+    /// the services.
+    ServicesHealthBridge services;
 };
 
 /// What the self-test and the platform steps are built over.
@@ -207,10 +214,10 @@ struct RadioSeamParts {
     RadioStores stores;
 };
 
-/// The radio: its seams, the answers the board gives it, the tuner port the
-/// routes are built over, and the stack, built by the start once the NVS
-/// and the EEPROM bus are ready.
-// uses-cert: stamp GOLD 4DB7-05DF-B684-D906
+/// The radio: its seams, the answers the board gives it, the tuner and scan
+/// ports the routes are built over, and the stack, built by the start once
+/// the NVS and the EEPROM bus are ready.
+// uses-cert: stamp GOLD 185E-90F5-8D7D-CC06
 struct RadioSide {
     /// Builds the seams and the ports; the stack is not built.
     RadioSide(const ServicesParts& parts, const boot::IAnalogView& analog);
@@ -223,6 +230,8 @@ struct RadioSide {
     composition::RadioUseBeforeSelector use;
     /// The tuner port of the routes; Unavailable until the stack exists.
     composition::LateTunerControl tuner;
+    /// The scan port of the routes; Unavailable until the stack exists.
+    composition::LateRadioScan scan;
     /// The radio, from the start on.
     std::optional<radio_shell::RadioStack> stack;
 };
@@ -245,24 +254,46 @@ struct TunerRoutes {
 };
 
 /// The ports the playing routes reach: the tuner and the DSP.
-// uses-cert: stamp GOLD DCBD-056D-8A23-B489
+// uses-cert: stamp GOLD DE93-E654-B4A5-9BA3
 struct PlayPorts {
     /// The tuner; Unavailable until the radio exists.
     api::ITunerControl& tuner;
     /// The audio processing, through the mailbox of the DSP task.
     api::IAudioControl& audio;
+    /// The scans; Unavailable until the radio exists.
+    api::IRadioScan& scan;
+    /// The saved stations, kept by the services.
+    StationPorts stations;
 };
 
-/// What plays: the tuner routes and the audio profile.
-// uses-cert: stamp GOLD 90EC-A582-2D65-750F
+/// The long routes of the radio that are composed: seek and station search.
+// uses-cert: stamp GOLD B0DD-CB51-3B99-8D6F
+struct RadioLongRoutes {
+    /// Builds the routes over the ports and the command gate.
+    RadioLongRoutes(const PlayPorts& ports,
+                    const api::ICommandGate& gate) noexcept;
+
+    /// POST /api/tuner/seek.
+    api::TunerSeekEndpoint seek;
+    /// POST /api/tuner/scan.
+    api::StationScanEndpoint stationScan;
+};
+
+/// What plays: the tuner routes, the long radio routes and the audio
+/// profile.
+// uses-cert: stamp GOLD 46ED-8DFD-257D-FE15
 struct PlayRoutes {
     /// Builds the routes over the ports and the command gate.
     PlayRoutes(const PlayPorts& ports, const api::ICommandGate& gate) noexcept;
 
     /// The four tuner routes.
     TunerRoutes tuner;
+    /// The seek and the station search.
+    RadioLongRoutes radio;
     /// GET and PUT /api/audio/profile: sound, source and volume.
     api::AudioProfileEndpoint profile;
+    /// The saved-station routes.
+    StationRoutes stations;
 };
 
 /// The four analog routes: power on and off, automatic power-on on and off.
@@ -321,22 +352,36 @@ struct DiagRoute {
     api::DiagEndpoint endpoint;
 };
 
-/// The application API of this image: diagnostics, analog and tuner. The
-/// other routes, long ones included, answer 503 not_composed until the
-/// stage that composes them; GET / serves the board page.
-// uses-cert: stamp GOLD ECA8-581C-0C60-C9C2
+/// The routes about the board itself: its diagnostics and its system.
+// uses-cert: stamp GOLD D40B-E3F4-29C3-76C6
+struct BoardRoutes {
+    /// Builds both over the start and the command gate.
+    BoardRoutes(const ServicesParts& parts, const SystemSources& start,
+                const api::ICommandGate& gate);
+
+    /// GET /api/diag.
+    DiagRoute diag;
+    /// Version, Wi-Fi, safe image and pages.
+    SystemRoutes system;
+};
+
+/// The application API of this image: diagnostics, analog, tuner, seek,
+/// station search and system. The other routes, long ones included, answer
+/// 503 not_composed until the stage that composes them; GET / serves the
+/// board or the setup page.
+// uses-cert: stamp GOLD 0D83-AEA1-07ED-F353
 struct ApiSide {
     /// Builds the routes over the power side, the diagnostics and the
-    /// tuner port.
+    /// ports of what plays.
     ApiSide(const ServicesParts& parts, PowerStores& power,
-            const PlayPorts& ports);
+            const PlayPorts& ports, const SystemSources& start);
 
     /// The answers of the routes not composed yet.
     NotComposed notComposed;
     /// The command registry on the HTTP channel.
     api::HttpCommandGate gate;
-    /// GET /api/diag.
-    DiagRoute diag;
+    /// Diagnostics and system routes.
+    BoardRoutes board;
     /// The analog routes.
     AnalogRoutes analog;
     /// The tuner routes and the audio profile.
@@ -349,12 +394,14 @@ struct ApiSide {
 
 /// What the services read of the start: the network stack and the analog
 /// gate.
-// uses-cert: stamp GOLD 65E8-D822-EC03-8A90
+// uses-cert: stamp GOLD E89E-CE06-3628-55B5
 struct ServicesViews {
     /// Whether the network stack started.
     const boot::NetworkStackStatusCell& stack;
     /// The view of the analog gate.
     const analog_views::AnalogGateView& analog;
+    /// What the system routes of the API take.
+    SystemSources system;
 };
 
 /// The announcement of the board on the local network, tried again at a slow
@@ -376,7 +423,7 @@ struct MdnsSide {
 
 /// The services task, the power side and the announcement it ticks, and the
 /// application API.
-// uses-cert: stamp GOLD 4FC1-55BA-0D33-4A88
+// uses-cert: stamp GOLD 6CB0-0CE7-6226-D9C0
 struct Services {
     /// Builds the power side, the announcement, the task, the radio side
     /// and the API over the views of the start; starts nothing.
@@ -386,12 +433,14 @@ struct Services {
     PowerStores power;
     /// The announcement on the local network.
     MdnsSide mdns;
-    /// The power side, then the announcement, at every period.
+    /// SPI2, the DSP and the services of the radio; before the loop, whose
+    /// work ends in them.
+    AudioSide audio;
+    /// The power side, then the announcement and the services, at every
+    /// period.
     boot::PeriodicPair work;
     /// The services loop, its own supervised task.
     boot_shell::PeriodicTask task;
-    /// SPI2, shared by the tuner and the DSP, and the DSP.
-    AudioSide audio;
     /// The radio and its tuner port.
     RadioSide radio;
     /// The application API.

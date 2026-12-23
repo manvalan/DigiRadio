@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0E83-6E4B-E302-3717
+// uses-cert: stamp-file GOLD A09F-2C71-85A7-FFFC
 /// @file
 /// Words the parts of the "services" health section write. Each table is
 /// indexed by the value of its enum.
@@ -49,7 +49,7 @@ inline constexpr auto kWriteWords =
 
 /// svc::ResumeStage.
 inline constexpr auto kResumeWords = std::to_array<std::string_view>(
-    {"waiting", "source", "station", "done"});
+    {"waiting", "source", "station", "done", "failed"});
 
 /// svc::AudioSource.
 inline constexpr auto kSourceWords = std::to_array<std::string_view>(

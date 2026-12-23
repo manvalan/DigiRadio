@@ -1,9 +1,11 @@
-// uses-cert: stamp-file GOLD 3661-3C7F-528C-4C25
+// uses-cert: stamp-file GOLD 10EA-08C3-75B9-639E
 /// @file
 /// The NVS namespaces the production may write. The namespace of the safe
 /// firmware is never in this list: the production only reads it.
 #pragma once
 
+#include <algorithm>
+#include <array>
 #include <string_view>
 
 #include "boot/partition_constants.hpp"
@@ -29,14 +31,18 @@ constexpr char kRadioNamespace[] = "dr_radio";
 /// NVS namespace of the Bluetooth output (the saved speaker).
 constexpr char kBluetoothNamespace[] = "dr_bt";
 
+/// The namespaces the production writes and erases keys of.
+constexpr auto kProductionNamespaces = std::to_array<std::string_view>(
+    {kBootGuardNamespace, kWifiProdNamespace, kBleMaintNamespace,
+     kServicesNamespace, kPlatformNamespace, kRadioNamespace,
+     kBluetoothNamespace, kBoardApNamespace});
+
 /// True for the namespaces the production writes and erases keys of.
-// uses-cert: stamp GOLD CCF4-B199-ED4D-2EFB
+// uses-cert: stamp GOLD 28A5-5691-AD51-6109
 constexpr bool isProductionNamespace(std::string_view name) noexcept
 {
-    return name == kBootGuardNamespace || name == kWifiProdNamespace ||
-           name == kBleMaintNamespace || name == kServicesNamespace ||
-           name == kPlatformNamespace || name == kRadioNamespace ||
-           name == kBluetoothNamespace;
+    return std::ranges::find(kProductionNamespaces, name) !=
+           kProductionNamespaces.end();
 }
 
 static_assert(!isProductionNamespace(boot::kSafeWifiNamespace),

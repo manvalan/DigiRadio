@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1E84-BF46-876B-12FB
+// uses-cert: stamp-file GOLD F721-F504-A402-4777
 /// @file
 /// The fixed list of the peripheral checks, their names and the sizes of a
 /// reading. This file holds values only. The Wi-Fi is not listed: it is a
@@ -104,6 +104,9 @@ inline constexpr char kTaskHeartbeatName[] = "task_heartbeat";
 inline constexpr char kGuardWriteName[] = "guard_write";
 /// Name of the check of the slot of the safe image.
 inline constexpr char kSafeSlotName[] = "safe_slot";
+
+/// Name of the summary of the peripheral checks, boot::CheckId::Peripherals.
+inline constexpr char kPeripheralsName[] = "peripherals";
 
 /// Names of the boot self-test checks, indexed by boot::CheckId; Peripherals,
 /// the last one, has no entry.

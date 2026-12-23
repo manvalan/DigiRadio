@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AE1B-54F6-025B-301C
+// uses-cert: stamp-file GOLD 497A-7771-E5A6-B437
 /// @file
 /// Heartbeat monitor that detects a boot task that has stopped running.
 #pragma once
@@ -25,9 +25,10 @@ enum class TaskId : std::uint8_t {
     Bt,
     Output,
     Services,
+    Fs,
 };
 
-static_assert(static_cast<std::size_t>(TaskId::Services)
+static_assert(static_cast<std::size_t>(TaskId::Fs)
                   < kMaxSupervisedTasks,
               "every supervised task must have a place in the table");
 

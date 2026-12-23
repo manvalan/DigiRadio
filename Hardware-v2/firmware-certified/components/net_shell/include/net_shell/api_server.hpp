@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E535-E653-5629-5622
+// uses-cert: stamp-file GOLD 454E-FC71-CD56-B412
 /// @file
 /// Registers the application API on the HTTP server of the boot path.
 ///
@@ -99,8 +99,28 @@ struct StationApiEndpoints {
     boot::IEndpoint& tune;
 };
 
+/// The endpoints of the battery declaration, both POST.
+// uses-cert: stamp GOLD 28FF-244E-A76B-EA34
+struct BatteryApiEndpoints {
+    /// POST that a battery is fitted.
+    boot::IEndpoint& yes;
+    /// POST that no battery is fitted.
+    boot::IEndpoint& no;
+};
+
+/// The sources of the gzip pages; they outlive the server.
+// uses-cert: stamp GOLD E1D7-5E6A-5638-353F
+struct PageContents {
+    /// Served by GET /; the composition gives a SwitchedPage here.
+    const IPageSource& board;
+    /// Served by GET /update.
+    const IPageSource& update;
+    /// Served by GET /setup.
+    const IPageSource& setup;
+};
+
 /// The endpoints of Wi-Fi and system, all on the server task.
-// uses-cert: stamp GOLD EFEC-2D1D-5300-2129
+// uses-cert: stamp GOLD 4297-AAC1-D679-7E6F
 struct SystemApiEndpoints {
     /// POST the Wi-Fi credentials.
     boot::IEndpoint& wifiProvision;
@@ -110,12 +130,12 @@ struct SystemApiEndpoints {
     boot::IEndpoint& safe;
     /// GET and POST the standby.
     boot::IEndpoint& power;
-    /// POST that a battery is fitted.
-    boot::IEndpoint& batteryYes;
-    /// POST that no battery is fitted.
-    boot::IEndpoint& batteryNo;
-    /// The gzip page of GET /, such as boardPage(); it outlives the server.
-    std::span<const std::byte> page;
+    /// The battery declaration.
+    BatteryApiEndpoints battery;
+    /// GET the running version.
+    boot::IEndpoint& version;
+    /// The gzip pages.
+    PageContents pages;
 };
 
 /// The endpoints of the timers and the clock.
@@ -299,7 +319,7 @@ struct LongApiParts {
 };
 
 /// Serves every row of api::kApiRouteTable with its endpoint.
-// uses-cert: stamp GOLD 127B-021E-0AC8-F46E
+// uses-cert: stamp GOLD 9B6B-24B5-3986-C551
 class ApiServer {
 public:
     /// Uses the seam, the endpoints and the long parts, which must outlive
@@ -320,7 +340,7 @@ private:
     boot_shell::IEspHttpApi& http_;
     std::array<boot_shell::EndpointRoute, api::kEndpointRouteCount> routes_;
     SlideRoute slide_;
-    StaticPageRoute page_;
+    std::array<StaticPageRoute, api::kPageRouteCount> pages_;
     std::array<LongRoute, api::kLongRouteCount> longRoutes_;
 };
 
