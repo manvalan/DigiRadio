@@ -1,10 +1,12 @@
-// uses-cert: stamp-file GOLD FC85-2B47-CB75-4143
+// uses-cert: stamp-file GOLD EEA9-63B0-6D49-1E35
 /// @file
 /// The stream as the BT1058 tells it.
 
 #include "bt1058/bt_stream_record.hpp"
 
 #include <cstdint>
+#include <limits>
+#include <utility>
 #include <optional>
 #include <string_view>
 
@@ -15,14 +17,16 @@ namespace bt1058 {
 namespace {
 
 /// The rate a line tells; nothing when it is not a rate.
-// uses-cert: stamp GOLD C4E5-BAE0-5D93-C22D
+// uses-cert: stamp GOLD 850E-A375-1509-8C1D
 std::optional<SampleRate> rateOf(std::string_view text) noexcept
 {
     const auto number = btNumber(text);
-    if (!number || *number == 0) {
+    using Rep = SampleRate::Rep;
+    if (!number || *number == 0 ||
+        std::cmp_greater(*number, std::numeric_limits<Rep>::max())) {
         return std::nullopt;
     }
-    return SampleRate{*number};
+    return SampleRate{static_cast<Rep>(*number)};
 }
 
 /// The codec a line tells; nothing when the number is not a known one.
