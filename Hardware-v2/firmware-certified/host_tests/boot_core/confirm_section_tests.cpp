@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 68E4-63C9-B5AD-C40D
+// uses-cert: stamp-file GOLD DDF1-D02A-D98F-4C6E
 /// @file
 /// Host tests of the "confirm" member of the health card.
 
@@ -75,17 +75,17 @@ TEST_F(ConfirmSectionTest, ItsNameIsAccepted)
     EXPECT_TRUE(boot::HealthSections::create(list).has_value());
 }
 
-// uses-cert: stamp GOLD BF91-58CE-B1F3-957A
+// uses-cert: stamp GOLD 3C9D-9B62-1A85-3F53
 TEST_F(ConfirmSectionTest, AtTheStartNothingIsMaturedNorGiven)
 {
     EXPECT_EQ(section_.renderValue().value().text(),
               "{\"confirm_window_s\":0,\"confirm_consent\":\"withheld\","
               "\"confirm_stable_write\":\"pending\","
               "\"confirm_site\":\"not_asked\","
-              "\"confirm_reject\":\"none\"}");
+              "\"confirm_fault\":\"none\"}");
 }
 
-// uses-cert: stamp GOLD 8D81-1170-1792-19B7
+// uses-cert: stamp GOLD 66F8-F5F9-9ED7-5CAB
 TEST_F(ConfirmSectionTest, ShowsTheMaturedSecondsAndTheConsent)
 {
     board_.analog.powerOn();
@@ -98,7 +98,7 @@ TEST_F(ConfirmSectionTest, ShowsTheMaturedSecondsAndTheConsent)
               "{\"confirm_window_s\":3600,\"confirm_consent\":\"granted\","
               "\"confirm_stable_write\":\"recorded\","
               "\"confirm_site\":\"not_asked\","
-              "\"confirm_reject\":\"none\"}");
+              "\"confirm_fault\":\"none\"}");
 }
 
 // uses-cert: stamp GOLD E6B3-3938-682D-17D5
@@ -128,10 +128,24 @@ TEST_F(ConfirmSectionTest, ShowsASiteThatWithheld)
               std::string::npos);
 }
 
-// uses-cert: stamp GOLD 0075-B4C3-69D4-C432
+// uses-cert: stamp GOLD D03F-6D80-E3B7-7E4C
 TEST_F(ConfirmSectionTest, ShowsARejectionThatFailed)
 {
     board_.progress.publishRejectFailure();
-    EXPECT_NE(shown().find("\"confirm_reject\":\"reject_failed\""),
+    EXPECT_NE(shown().find("\"confirm_fault\":\"reject_failed\""),
+              std::string::npos);
+}
+
+/// A missing Required check is told; a failed rejection wins over it.
+// uses-cert: stamp GOLD 37E8-799D-88BE-FA06
+TEST_F(ConfirmSectionTest, ShowsAMissingRequiredCheck)
+{
+    boot::SelfTestReport report{};
+    report.record(boot::CheckId::Peripherals, boot::CheckResult::Failed);
+    board_.progress.publishChecks(report);
+    EXPECT_NE(shown().find("\"confirm_fault\":\"missing_required\""),
+              std::string::npos);
+    board_.progress.publishRejectFailure();
+    EXPECT_NE(shown().find("\"confirm_fault\":\"reject_failed\""),
               std::string::npos);
 }

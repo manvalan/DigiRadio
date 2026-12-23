@@ -277,6 +277,12 @@ add_executable(confirm_cycle_tests boot_core/confirm_cycle_tests.cpp)
 target_link_libraries(confirm_cycle_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME confirm_cycle_tests COMMAND confirm_cycle_tests)
 
+add_executable(confirm_valid_image_tests
+  boot_core/confirm_valid_image_tests.cpp)
+target_link_libraries(confirm_valid_image_tests
+  PRIVATE boot_core GTest::gtest_main)
+add_test(NAME confirm_valid_image_tests COMMAND confirm_valid_image_tests)
+
 add_executable(application_tests boot_core/application_tests.cpp)
 target_link_libraries(application_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME application_tests COMMAND application_tests)

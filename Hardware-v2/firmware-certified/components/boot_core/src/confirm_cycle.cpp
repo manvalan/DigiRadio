@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2DFC-82C1-C7C2-124B
+// uses-cert: stamp-file GOLD 2162-58FB-D4ED-493E
 /// @file
 /// Confirm cycle: builds the snapshot, asks the policy, applies the answer.
 
@@ -72,9 +72,14 @@ ConfirmDecision ConfirmCycle::judge(core::Instant<core::ms> now)
     return policy_.evaluate(health, selfTest, evidence);
 }
 
-// uses-cert: stamp GOLD E59A-A8F2-C798-A847
+/// A confirmed image is left alone: there is nothing to confirm, and a
+/// rejection would not be a rollback. Its faults are only published.
+// uses-cert: stamp GOLD 1AAC-0BD3-F69C-372D
 std::expected<void, BootError> ConfirmCycle::act(ConfirmDecision decision)
 {
+    if (sources_.conditions.progress.stage() == ConfirmStage::Confirmed) {
+        return {};
+    }
     if (decision == ConfirmDecision::Confirm) {
         return confirm();
     }
@@ -134,9 +139,9 @@ std::expected<void, BootError> ConfirmCycle::confirm()
     return {};
 }
 
-/// One attempt for each boot: on a confirmed image the rollback is not
-/// possible, and asking again would fail and log at every step. A rejection
-/// that fails settles the cycle too, and is published for the health card.
+/// One attempt for each boot: when the rollback fails, with no image to go
+/// back to, asking again would fail and log at every step. A rejection that
+/// fails settles the cycle too, and is published for the health card.
 // uses-cert: stamp GOLD DC6F-9262-5E7B-E910
 std::expected<void, BootError> ConfirmCycle::reject()
 {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5B2E-95CC-71C1-BDAC
+// uses-cert: stamp-file GOLD BFF2-DFA3-6B2E-D6DB
 /// @file
 /// Host tests of the confirm cycle: it confirms only after one hour with the
 /// analog domain on, every check passed and the consent given; it rejects at
@@ -226,9 +226,9 @@ TEST_F(ConfirmCycleTest, FailedConfirmIsReportedAndRetried)
     EXPECT_EQ(log_.countOf("control.confirm"), 2U);
 }
 
-/// On a confirmed image the rollback is not possible: the rejection fails, is
+/// A rejection that fails on a trial image, with no image to go back to, is
 /// reported once and is never tried again in this boot.
-// uses-cert: stamp GOLD 133D-A529-22B4-F0F1
+// uses-cert: stamp GOLD 0BC6-1978-E131-3ED5
 TEST_F(ConfirmCycleTest, AFailedRejectIsTriedOnlyOnceInTheBoot)
 {
     boot::SelfTestReport report = fixtures::passedReport();
@@ -243,8 +243,7 @@ TEST_F(ConfirmCycleTest, AFailedRejectIsTriedOnlyOnceInTheBoot)
         EXPECT_TRUE(cycle().step(at(now)).has_value());
     }
     EXPECT_EQ(log_.countOf("control.reject"), 1U);
-    EXPECT_EQ(conditions_.progress.rejectOutcome(),
-              boot::RejectOutcome::Failed);
+    EXPECT_EQ(conditions_.progress.fault(), boot::ConfirmFault::RejectFailed);
 }
 
 /// After a failed rejection the image is not confirmed either, also when the
@@ -263,15 +262,14 @@ TEST_F(ConfirmCycleTest, AfterAFailedRejectNothingIsConfirmed)
 
 /// On a trial image the rejection succeeds at the first attempt, and no
 /// failure is published.
-// uses-cert: stamp GOLD A128-4426-CB1D-2D10
+// uses-cert: stamp GOLD EFCA-B994-1E38-18D2
 TEST_F(ConfirmCycleTest, ARejectThatSucceedsPublishesNoFailure)
 {
     selfTest_.setReport(fixtures::passedReport());
     setTaskStuck(boot_test::kOneHourMs);
     EXPECT_TRUE(cycle().step(at(boot_test::kOneHourMs)).has_value());
     EXPECT_EQ(log_.countOf("control.reject"), 1U);
-    EXPECT_EQ(conditions_.progress.rejectOutcome(),
-              boot::RejectOutcome::NotFailed);
+    EXPECT_EQ(conditions_.progress.fault(), boot::ConfirmFault::None);
 }
 
 /// The checks are read again once per recheck period, not at every confirm

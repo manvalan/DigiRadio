@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9FF4-FC9C-D6B5-ECDA
+// uses-cert: stamp-file GOLD 72D8-8EE1-56F3-4116
 /// @file
 /// Host tests of the peripherals added to the boot self-test, judged by the
 /// real confirm policy.
@@ -347,6 +347,20 @@ TEST(SelfTestWithPeripherals, TheCycleRejectsAnUnregisteredCheck)
     rig.stepAt(kWindowMs);
     EXPECT_EQ(rig.board.log.countOf("control.reject"), 1U);
     EXPECT_EQ(rig.board.log.countOf("control.confirm"), 0U);
+}
+
+/// End to end: on a confirmed image the same hole is only told.
+// uses-cert: stamp GOLD E4BE-D5E6-848F-800A
+TEST(SelfTestWithPeripherals, AConfirmedImageWithAnUnregisteredCheckStays)
+{
+    CycleRig rig{0};
+    rig.board.conditions.image.setState(boot::BootImageState::Valid);
+    rig.stepAt(kStartMs);
+    rig.stepAt(kWindowMs);
+    EXPECT_EQ(rig.rejects(), 0U);
+    EXPECT_EQ(rig.confirms(), 0U);
+    EXPECT_EQ(rig.board.conditions.progress.fault(),
+              boot::ConfirmFault::MissingRequired);
 }
 
 /// A Wi-Fi outage in the middle of the hour drops nothing: the first hour

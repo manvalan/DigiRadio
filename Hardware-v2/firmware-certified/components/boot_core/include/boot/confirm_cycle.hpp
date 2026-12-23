@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0AFD-99F9-1499-46D2
+// uses-cert: stamp-file GOLD 6D5E-A0FC-C1E7-1789
 /// @file
 /// Cycle that asks the confirm policy about the running image and acts on it.
 #pragma once
@@ -55,9 +55,11 @@ struct ConfirmSources {
 };
 
 /// Decides once per period whether the running image is confirmed or
-/// rejected. Once it has confirmed, or tried to reject, it does nothing more:
-/// a fault after confirmation is left to the watchdog and to the boot guard.
-// uses-cert: stamp GOLD 8151-EC68-FF5F-047C
+/// rejected. An image already confirmed is neither: its checks and its fault
+/// are only published. Once it has confirmed, or tried to reject, it does
+/// nothing more: a fault after confirmation is left to the watchdog and to
+/// the boot guard.
+// uses-cert: stamp GOLD 6D51-CBC5-7BD5-469C
 class ConfirmCycle {
 public:
     /// Binds the cycle to its sources and to the analog-on window.
