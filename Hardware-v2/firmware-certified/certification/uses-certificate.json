@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 2721
+      "gold": 2724
     },
     "class": {
-      "gold": 3017
+      "gold": 3022
     },
     "function": {
-      "gold": 11038
+      "gold": 11063
     }
   },
   "failures": {},
@@ -44545,11 +44545,11 @@
       "language": "cpp",
       "lines": [
         2,
-        89
+        99
       ],
-      "sha256": "aa0c378a4aed6a4ae1f03918381cce8f8133d842ecdc7fe4fdb4f4539ddb389a",
+      "sha256": "6187d9205c1cf01b5f667d2ab8135095e0ba32532b2b21e22c05b7e6921a9f11",
       "metrics": {
-        "length_lines": 86,
+        "length_lines": 95,
         "max_line_width": 78,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -44560,18 +44560,44 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "BE2B-F192-41A6-4F92",
+      "stamp": "C78D-4D9B-C04D-15A3",
       "children": [
+        {
+          "kind": "class",
+          "name": "bt1058::BtMailboxes",
+          "path": "components/bt1058/include/bt1058/bt1058_service.hpp",
+          "language": "cpp",
+          "lines": [
+            29,
+            34
+          ],
+          "sha256": "7fc30b6c7d5e785a3b8a3aef4c3c030f507027742a6ddbc66f88cbf9eff356bd",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E95B-BA50-C1EA-BBD8",
+          "children": []
+        },
         {
           "kind": "class",
           "name": "bt1058::Bt1058ServiceParts",
           "path": "components/bt1058/include/bt1058/bt1058_service.hpp",
           "language": "cpp",
           "lines": [
-            28,
-            43
+            38,
+            53
           ],
-          "sha256": "ef917d0e7f69c2a42de41e02a7899a4f0ffb396c472f1295e58ceb3b459a5dd3",
+          "sha256": "52d224e020c6cef6e4733d66a07c0bb24b9b36f82186cf3daf609ed278cc7082",
           "metrics": {
             "field_count": 7,
             "method_count": 0,
@@ -44585,7 +44611,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "12A3-FF6B-E3AA-A63C",
+          "stamp": "CA6D-11B8-AAD6-4802",
           "children": []
         },
         {
@@ -44594,10 +44620,10 @@
           "path": "components/bt1058/include/bt1058/bt1058_service.hpp",
           "language": "cpp",
           "lines": [
-            51,
-            87
+            61,
+            97
           ],
-          "sha256": "be238511ea49f83002a37f58419ae23d7a8e42112906535ed6dabc461a70737b",
+          "sha256": "1e514291b46c48aa1c5a9bfb44861623022e59eb86bd11547a3a8f3bfbf11e18",
           "metrics": {
             "field_count": 7,
             "method_count": 11,
@@ -44611,7 +44637,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "65B6-A1F0-5C6C-F663",
+          "stamp": "C797-73E1-99D1-57D3",
           "children": []
         }
       ]
@@ -45492,6 +45518,134 @@
           "level": "gold",
           "certified": true,
           "stamp": "EBE6-91B5-1E11-C385",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/bt1058/include/bt1058/bt_job_board.hpp",
+      "path": "components/bt1058/include/bt1058/bt_job_board.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        95
+      ],
+      "sha256": "9b01832beccf2c2b18800dd7cad55989934212876600e898fb6caebf5693e8f6",
+      "metrics": {
+        "length_lines": 91,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "A8C2-457B-94FF-A1F5",
+      "children": [
+        {
+          "kind": "class",
+          "name": "bt1058::BtJobBoard",
+          "path": "components/bt1058/include/bt1058/bt_job_board.hpp",
+          "language": "cpp",
+          "lines": [
+            37,
+            93
+          ],
+          "sha256": "2003cc83e4124dd48cb01dc213be00e86b0478e8b1e940fa54eeef1305f56010",
+          "metrics": {
+            "field_count": 7,
+            "method_count": 12,
+            "length_lines": 55,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 36
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D1F5-23A1-541D-A84B",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "bt1058::BtJobBoard::Ticket",
+          "path": "components/bt1058/include/bt1058/bt_job_board.hpp",
+          "language": "cpp",
+          "lines": [
+            66,
+            70
+          ],
+          "sha256": "15d372206b12882c2df9688dbbb4a880d39a4617cebc745e97f4f8cb8e835071",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 0,
+            "length_lines": 5,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 3,
+            "weighted_complexity": 0
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 3,
+              "threshold": 0,
+              "operator": "==",
+              "line": 66,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "621D-3D5B-FE41-0D54",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "bt1058::BtJobBoard::Done",
+          "path": "components/bt1058/include/bt1058/bt_job_board.hpp",
+          "language": "cpp",
+          "lines": [
+            74,
+            77
+          ],
+          "sha256": "e739cd51e81cc0e749b49965ff4d381b099fd3149317db0fe92bb5e91b759aaa",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 4,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 2,
+            "weighted_complexity": 0
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 2,
+              "threshold": 0,
+              "operator": "==",
+              "line": 74,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5ADB-24BE-40DF-0333",
           "children": []
         }
       ]
@@ -47316,11 +47470,11 @@
       "language": "cpp",
       "lines": [
         2,
-        154
+        155
       ],
-      "sha256": "0b92f5b8d70e52e783668226e4f043e2e6344be93c3dbfc02ad4d562535616d3",
+      "sha256": "4465534bd30471ed2f2880810a59e745da6b49f5962bb23cc2cf18015dec6d80",
       "metrics": {
-        "length_lines": 141,
+        "length_lines": 142,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -47331,7 +47485,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "BE09-68BB-12DB-817E",
+      "stamp": "C9E2-82A8-7A7C-BBEC",
       "children": [
         {
           "kind": "function",
@@ -47375,17 +47529,17 @@
           "language": "cpp",
           "lines": [
             35,
-            152
+            153
           ],
-          "sha256": "f54dd20b27a1d1c11e4b89f20e279f71dd4260e708d76f6aee0265a233518fc6",
+          "sha256": "784ec3df097a9803e7f6c53a55e2332eb7b6562e1c3f8b558ad7ea3981184ca4",
           "metrics": {
-            "length_lines": 108
+            "length_lines": 109
           },
           "violations": [],
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "7DA1-11DC-FD16-13CA",
+          "stamp": "2BEE-70AA-E7B6-20A9",
           "children": [
             {
               "kind": "function",
@@ -47499,13 +47653,13 @@
               "language": "cpp",
               "lines": [
                 65,
-                76
+                77
               ],
-              "sha256": "db144db584c5d1bb34139b14c9639a5f175ab58b5e5eb92fd273e1a369371b5a",
+              "sha256": "4cd47e0b67c2bfc5bbe18bd420cc42dd180bc80d6c14eaf3653ebe6bc5b7e403",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 2,
-                "length_lines": 12,
+                "length_lines": 13,
                 "max_line_width": 77,
                 "generic_name": false,
                 "swallowed_errors": 0,
@@ -47524,7 +47678,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "6E02-2882-FA00-B307",
+              "stamp": "A208-50E4-1A48-806F",
               "children": []
             },
             {
@@ -47533,8 +47687,8 @@
               "path": "components/bt1058/src/bt1058_service.cpp",
               "language": "cpp",
               "lines": [
-                79,
-                87
+                80,
+                88
               ],
               "sha256": "d644fef0482782594948562898e1d925e7e301820bea545a02e5649c8f3c0263",
               "metrics": {
@@ -47568,8 +47722,8 @@
               "path": "components/bt1058/src/bt1058_service.cpp",
               "language": "cpp",
               "lines": [
-                90,
-                93
+                91,
+                94
               ],
               "sha256": "5f4e6869594d4a3f8af0c432cf85d27201c5d31814f776a19a39a69408a729cd",
               "metrics": {
@@ -47603,8 +47757,8 @@
               "path": "components/bt1058/src/bt1058_service.cpp",
               "language": "cpp",
               "lines": [
-                96,
-                105
+                97,
+                106
               ],
               "sha256": "cc821682bb18645989891bb23d1f997acaa3edbd745bbd888f9288931eaea21b",
               "metrics": {
@@ -47638,8 +47792,8 @@
               "path": "components/bt1058/src/bt1058_service.cpp",
               "language": "cpp",
               "lines": [
-                108,
-                113
+                109,
+                114
               ],
               "sha256": "ed0431a7b4b3dd771bbee13900a3cd8cf866a19011c0868fcb175d619be98cb0",
               "metrics": {
@@ -47673,8 +47827,8 @@
               "path": "components/bt1058/src/bt1058_service.cpp",
               "language": "cpp",
               "lines": [
-                116,
-                128
+                117,
+                129
               ],
               "sha256": "efb16298a5d73d1e4d8fcf484716007b961969a98b142bc99ef14864577e137b",
               "metrics": {
@@ -47708,8 +47862,8 @@
               "path": "components/bt1058/src/bt1058_service.cpp",
               "language": "cpp",
               "lines": [
-                131,
-                142
+                132,
+                143
               ],
               "sha256": "a6ab3281cf209269dd943bb4bf08f77b45b08fccf9e1dc9c8679436361322caf",
               "metrics": {
@@ -47743,8 +47897,8 @@
               "path": "components/bt1058/src/bt1058_service.cpp",
               "language": "cpp",
               "lines": [
-                145,
-                152
+                146,
+                153
               ],
               "sha256": "429d46b91f5caec5701f4f71216b87605da719f15d625f7a6a22046860e925e0",
               "metrics": {
@@ -48311,7 +48465,7 @@
       "language": "cpp",
       "lines": [
         2,
-        40
+        43
       ],
       "sha256": "12c4f3429fa7855385885d6e0e9ac17474b4e4f073a8f0895b6ff96d41dacd49",
       "metrics": {
@@ -48334,8 +48488,8 @@
           "path": "components/bt1058/src/bt_audio_kick.cpp",
           "language": "cpp",
           "lines": [
-            11,
-            38
+            12,
+            41
           ],
           "sha256": "269dc7b3ba5953a0bfdb502a99eee21ef0da82c05471718696b5cafad68775e9",
           "metrics": {
@@ -48353,8 +48507,8 @@
               "path": "components/bt1058/src/bt_audio_kick.cpp",
               "language": "cpp",
               "lines": [
-                11,
-                22
+                12,
+                23
               ],
               "sha256": "f3820232a622070d5a81b7e5cf3650a0c9aa16a0c0ecc1031276b35fa7525f36",
               "metrics": {
@@ -48388,8 +48542,8 @@
               "path": "components/bt1058/src/bt_audio_kick.cpp",
               "language": "cpp",
               "lines": [
-                24,
-                32
+                26,
+                34
               ],
               "sha256": "73d0b729bfd79c127cd16d56b9005207d532dfdb90ea0b218e4f429256d01397",
               "metrics": {
@@ -48423,8 +48577,8 @@
               "path": "components/bt1058/src/bt_audio_kick.cpp",
               "language": "cpp",
               "lines": [
-                34,
-                38
+                37,
+                41
               ],
               "sha256": "6283b27d6b56ca854d7db7963595716b6747191be7b2ffe7133b1997dd2d171d",
               "metrics": {
@@ -51231,6 +51385,543 @@
               "level": "gold",
               "certified": true,
               "stamp": "FF50-0837-93A9-8558",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/bt1058/src/bt_job_board.cpp",
+      "path": "components/bt1058/src/bt_job_board.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        165
+      ],
+      "sha256": "6176eb3ef2d4b0dfbee2e4f694f9a0192102439dc9e2cfbb4435270faf5483b0",
+      "metrics": {
+        "length_lines": 151,
+        "max_line_width": 72,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "02A6-6646-39BB-3171",
+      "children": [
+        {
+          "kind": "function",
+          "name": "bt1058::activityOf",
+          "path": "components/bt1058/src/bt_job_board.cpp",
+          "language": "cpp",
+          "lines": [
+            16,
+            25
+          ],
+          "sha256": "7c53c9ce4596487d1f9bec7a9bca94c298b8e2a4db5866bd7841386fbcc48a05",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 10,
+            "max_line_width": 56,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 3,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "95D4-5133-2450-F0F8",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "bt1058::stopAfter",
+          "path": "components/bt1058/src/bt_job_board.cpp",
+          "language": "cpp",
+          "lines": [
+            29,
+            38
+          ],
+          "sha256": "546bac7bad8da09d24dd94fbe7ee9cf3540396016d05d099b0a1f993e192a76d",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 3,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9820-F4E5-F633-5116",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "bt1058::BtJobBoard",
+          "path": "components/bt1058/src/bt_job_board.cpp",
+          "language": "cpp",
+          "lines": [
+            43,
+            163
+          ],
+          "sha256": "2ecec8dbc28833108dc8be92d71c34e7021447a748c904de6685925f758ed8e4",
+          "metrics": {
+            "length_lines": 111
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E849-3EA6-AAFA-1F00",
+          "children": [
+            {
+              "kind": "function",
+              "name": "bt1058::BtJobBoard::submit",
+              "path": "components/bt1058/src/bt_job_board.cpp",
+              "language": "cpp",
+              "lines": [
+                43,
+                53
+              ],
+              "sha256": "6f79db76fc5a8e873ee7b53ebad1333cb39dac56bc01cb0e04eb6c94d8ba2927",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 3,
+                "length_lines": 11,
+                "max_line_width": 65,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "4C2E-23D6-4AE1-2F8A",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "bt1058::BtJobBoard::collect",
+              "path": "components/bt1058/src/bt_job_board.cpp",
+              "language": "cpp",
+              "lines": [
+                56,
+                65
+              ],
+              "sha256": "160c0d235a8ae3b38fba3c4549cec6c68afeb8819c3848fe000411db8235bb34",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 1,
+                "length_lines": 10,
+                "max_line_width": 64,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 2,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "C259-812A-AC72-15FF",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "bt1058::BtJobBoard::cancel",
+              "path": "components/bt1058/src/bt_job_board.cpp",
+              "language": "cpp",
+              "lines": [
+                68,
+                77
+              ],
+              "sha256": "438ac13221e8d2bd3e3adb819c116e13c015fb74a9c74d091737b0c499c38161",
+              "metrics": {
+                "cyclomatic_complexity": 5,
+                "parameter_count": 1,
+                "length_lines": 10,
+                "max_line_width": 66,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "C32E-6771-CFB3-6D46",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "bt1058::BtJobBoard::exchange",
+              "path": "components/bt1058/src/bt_job_board.cpp",
+              "language": "cpp",
+              "lines": [
+                80,
+                90
+              ],
+              "sha256": "ca0960f6482e845d75d10c477ed8235cec1613c1a5ed03cb71450e28df892953",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 11,
+                "max_line_width": 46,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "B7B0-2F77-0DEC-90AB",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "bt1058::BtJobBoard::userStop",
+              "path": "components/bt1058/src/bt_job_board.cpp",
+              "language": "cpp",
+              "lines": [
+                93,
+                97
+              ],
+              "sha256": "277ab30aa9a06224225ce1d8788dc7901673d8d10e7bc4dbb099eed29c3f1590",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 39,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "E492-468B-0ACE-1732",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "bt1058::BtJobBoard::rearm",
+              "path": "components/bt1058/src/bt_job_board.cpp",
+              "language": "cpp",
+              "lines": [
+                100,
+                104
+              ],
+              "sha256": "9bd321b4871e9d20df4d7049deca05cfab2a27d54c2162ae8541386ec7d5aa56",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 39,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "A3BD-B505-A0E2-7248",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "bt1058::BtJobBoard::activity",
+              "path": "components/bt1058/src/bt_job_board.cpp",
+              "language": "cpp",
+              "lines": [
+                107,
+                112
+              ],
+              "sha256": "395328ccf698be751d146de9037ae3183207753c009b06dae366d488fd5ed090",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 0,
+                "length_lines": 6,
+                "max_line_width": 68,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "1698-230B-5F98-8C58",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "bt1058::BtJobBoard::queue",
+              "path": "components/bt1058/src/bt_job_board.cpp",
+              "language": "cpp",
+              "lines": [
+                115,
+                127
+              ],
+              "sha256": "b4eb2d0d374d8f3a5a2edfa1b31b71f3075495d45d5617cb3b96259d135d41ff",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 2,
+                "length_lines": 13,
+                "max_line_width": 66,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 7,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "8B3A-0983-C1BB-2BF1",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "bt1058::BtJobBoard::refuses",
+              "path": "components/bt1058/src/bt_job_board.cpp",
+              "language": "cpp",
+              "lines": [
+                129,
+                136
+              ],
+              "sha256": "862b16000d58393b9bb837c040e9ebdc6aef786acfeafb570363fb7379dc08c0",
+              "metrics": {
+                "cyclomatic_complexity": 6,
+                "parameter_count": 1,
+                "length_lines": 8,
+                "max_line_width": 65,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "C25C-C9FD-58F5-982B",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "bt1058::BtJobBoard::settle",
+              "path": "components/bt1058/src/bt_job_board.cpp",
+              "language": "cpp",
+              "lines": [
+                139,
+                143
+              ],
+              "sha256": "d31fd33763f441ea18908cc427bfb160bb54506e58155735b1a498a99ad6840b",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 5,
+                "max_line_width": 72,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "09E0-D161-C71D-EDDB",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "bt1058::BtJobBoard::harvest",
+              "path": "components/bt1058/src/bt_job_board.cpp",
+              "language": "cpp",
+              "lines": [
+                146,
+                153
+              ],
+              "sha256": "b7096af93c9de855374ef4f1f6a82cdf7b4c5de0be8af31d5ebd07ad19028db1",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 8,
+                "max_line_width": 43,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "C714-208C-BBAE-52EF",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "bt1058::BtJobBoard::startPending",
+              "path": "components/bt1058/src/bt_job_board.cpp",
+              "language": "cpp",
+              "lines": [
+                156,
+                163
+              ],
+              "sha256": "bf497250a17a536eedb66809a0d04fd32a8b9dfdb2e80f2ec53a375218945516",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 8,
+                "max_line_width": 48,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "74FF-96FA-7AB9-C073",
               "children": []
             }
           ]
@@ -57030,7 +57721,7 @@
       "language": "cpp",
       "lines": [
         2,
-        154
+        173
       ],
       "sha256": "ee833d0373917ea4b94464f15021abb9c0effab853a41c022dbeed4245db4358",
       "metrics": {
@@ -57053,8 +57744,8 @@
           "path": "components/bt1058/src/bt_speaker_job.cpp",
           "language": "cpp",
           "lines": [
-            20,
-            40
+            21,
+            45
           ],
           "sha256": "852258f0227d9bd637f1538e04476ceb784749f4abff1720c69c7028268f8452",
           "metrics": {
@@ -57078,8 +57769,8 @@
               "path": "components/bt1058/src/bt_speaker_job.cpp",
               "language": "cpp",
               "lines": [
-                21,
-                24
+                23,
+                26
               ],
               "sha256": "ed1988bf79db17008e69e7972453c18c4bc3082c5114ee367c0da23ec82a64b2",
               "metrics": {
@@ -57113,8 +57804,8 @@
               "path": "components/bt1058/src/bt_speaker_job.cpp",
               "language": "cpp",
               "lines": [
-                26,
-                29
+                29,
+                32
               ],
               "sha256": "2d8d43a58f75ae6c06aa0f7478a397485fb0aaac15a6546b0120b3d8df18c5f1",
               "metrics": {
@@ -57148,8 +57839,8 @@
               "path": "components/bt1058/src/bt_speaker_job.cpp",
               "language": "cpp",
               "lines": [
-                31,
-                34
+                35,
+                38
               ],
               "sha256": "3e6a16c7fb91851307873d2dbe1a051e67b7fe06e78f3142bb427f7b690050c5",
               "metrics": {
@@ -57183,8 +57874,8 @@
               "path": "components/bt1058/src/bt_speaker_job.cpp",
               "language": "cpp",
               "lines": [
-                36,
-                39
+                41,
+                44
               ],
               "sha256": "de24ab78117f54a3dd34f36ab336525056af0ffb6938106d20f8c94787fc438a",
               "metrics": {
@@ -57220,8 +57911,8 @@
           "path": "components/bt1058/src/bt_speaker_job.cpp",
           "language": "cpp",
           "lines": [
-            42,
-            45
+            48,
+            51
           ],
           "sha256": "4675046b60cfb55753b863cb0a5c6f87be6bee1375b501ee31877870eacec0d2",
           "metrics": {
@@ -57255,8 +57946,8 @@
           "path": "components/bt1058/src/bt_speaker_job.cpp",
           "language": "cpp",
           "lines": [
-            48,
-            56
+            55,
+            63
           ],
           "sha256": "766ca5d3e703c88a4a5a339db14a7509cfee88a1b1ad64f0c38acfb8e5fe7b8b",
           "metrics": {
@@ -57290,8 +57981,8 @@
           "path": "components/bt1058/src/bt_speaker_job.cpp",
           "language": "cpp",
           "lines": [
-            60,
-            152
+            68,
+            171
           ],
           "sha256": "0926d611a1ed4089181fd1d3b0712de623bf733230b3c2aef60faba4aac92879",
           "metrics": {
@@ -57309,8 +58000,8 @@
               "path": "components/bt1058/src/bt_speaker_job.cpp",
               "language": "cpp",
               "lines": [
-                60,
-                65
+                68,
+                73
               ],
               "sha256": "2cc64f2fb44feb5f51ac2c520c98dd253591d0f10a88ec4e8506ef08899413ec",
               "metrics": {
@@ -57344,8 +58035,8 @@
               "path": "components/bt1058/src/bt_speaker_job.cpp",
               "language": "cpp",
               "lines": [
-                67,
-                76
+                76,
+                85
               ],
               "sha256": "97313bed5a7ab7d1af7c5be037d5813254f39e04e9591d7ebcde778c2ad6be5b",
               "metrics": {
@@ -57379,8 +58070,8 @@
               "path": "components/bt1058/src/bt_speaker_job.cpp",
               "language": "cpp",
               "lines": [
-                78,
-                86
+                88,
+                96
               ],
               "sha256": "9f01d3226f56a82a734ed849f35062759ab207f07c722cb340b3628e66ae8144",
               "metrics": {
@@ -57414,8 +58105,8 @@
               "path": "components/bt1058/src/bt_speaker_job.cpp",
               "language": "cpp",
               "lines": [
-                88,
-                99
+                99,
+                110
               ],
               "sha256": "c7b7d30fe2e83931a21400192aef66c2183b07856e7459228c4f4dae6e0e16ea",
               "metrics": {
@@ -57449,8 +58140,8 @@
               "path": "components/bt1058/src/bt_speaker_job.cpp",
               "language": "cpp",
               "lines": [
-                101,
-                112
+                113,
+                124
               ],
               "sha256": "f0ecabc1bca5681f52324840e817521d1c54e5428ea2b88e523909b0d1863b0e",
               "metrics": {
@@ -57484,8 +58175,8 @@
               "path": "components/bt1058/src/bt_speaker_job.cpp",
               "language": "cpp",
               "lines": [
-                114,
-                121
+                127,
+                134
               ],
               "sha256": "3cbdaa3f09b33a8d827ef7e807cbfdf5396cb1b166f231281a08b730fcfd16c9",
               "metrics": {
@@ -57519,8 +58210,8 @@
               "path": "components/bt1058/src/bt_speaker_job.cpp",
               "language": "cpp",
               "lines": [
-                123,
-                130
+                137,
+                144
               ],
               "sha256": "e4927b4099a0d5fefcd95e380555b2176a025d2c578cfa2bf9ba4f46bfe80472",
               "metrics": {
@@ -57554,8 +58245,8 @@
               "path": "components/bt1058/src/bt_speaker_job.cpp",
               "language": "cpp",
               "lines": [
-                132,
-                138
+                147,
+                153
               ],
               "sha256": "ee5a945edd142f2fed35854104a1e78306d52fb7a548629895c7d0f85a2cfe72",
               "metrics": {
@@ -57589,8 +58280,8 @@
               "path": "components/bt1058/src/bt_speaker_job.cpp",
               "language": "cpp",
               "lines": [
-                140,
-                140
+                156,
+                156
               ],
               "sha256": "847b87778995e701df96e37091960629c7695f49cefa75b88724161661d248d9",
               "metrics": {
@@ -57624,8 +58315,8 @@
               "path": "components/bt1058/src/bt_speaker_job.cpp",
               "language": "cpp",
               "lines": [
-                142,
-                145
+                159,
+                162
               ],
               "sha256": "1c70513026b96d8d166d712b97bf61c9139989dca437d4c3081d0cc141e6ecaf",
               "metrics": {
@@ -57659,8 +58350,8 @@
               "path": "components/bt1058/src/bt_speaker_job.cpp",
               "language": "cpp",
               "lines": [
-                147,
-                147
+                165,
+                165
               ],
               "sha256": "9866d6e65b5ae0d89018f7e4788e958c5d84e756f7ae618ff6ee6a610dfca0e9",
               "metrics": {
@@ -57694,8 +58385,8 @@
               "path": "components/bt1058/src/bt_speaker_job.cpp",
               "language": "cpp",
               "lines": [
-                149,
-                152
+                168,
+                171
               ],
               "sha256": "72a989dfabf66a70e8e1cf16013f78c995fd7761861b9d392d5cc0bc83dd299c",
               "metrics": {
@@ -325441,6 +326132,417 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/bt1058/bt_job_board_tests.cpp",
+      "path": "host_tests/bt1058/bt_job_board_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        175
+      ],
+      "sha256": "0142b60a7c59d704ced0419a810858bde79fb465429abe13c8343b83a5deadde",
+      "metrics": {
+        "length_lines": 164,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "F7F8-11ED-9D95-A59C",
+      "children": [
+        {
+          "kind": "function",
+          "name": "connection",
+          "path": "host_tests/bt1058/bt_job_board_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            24,
+            29
+          ],
+          "sha256": "44f822640da5e635065c4558b4a0301c15108f087bd0723eac760fe7731cd941",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 6,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "08C3-598E-1056-603E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "give",
+          "path": "host_tests/bt1058/bt_job_board_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            32,
+            38
+          ],
+          "sha256": "efaf69f1fbb08b777b81e35e27aa00f93525146c8a11c8f49045617b12271fea",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 3,
+            "length_lines": 7,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0CBB-F852-6A0C-F727",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "failureOf",
+          "path": "host_tests/bt1058/bt_job_board_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            40,
+            48
+          ],
+          "sha256": "4e5a0b8c4c8e502c5a8968aa4938feadef4e78341200eb72205de05d1205d6a5",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "92F9-1055-2242-238B",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BtJobBoard,OneOrderOfTheUserAtATime)",
+          "path": "host_tests/bt1058/bt_job_board_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            51,
+            62
+          ],
+          "sha256": "18ab2eb04d703bac6315d577696de4a9f763cb9c275d8ebcccbb95768c584ab2",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4FA8-F23D-86F3-A900",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BtJobBoard,TheEndIsCollectedAndTheBoardIsFreeAgain)",
+          "path": "host_tests/bt1058/bt_job_board_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            65,
+            77
+          ],
+          "sha256": "dbb881179f0875e2c8cad1f6056d21d5e78958cbbcc1e92401556bbff4579e9c",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "032C-70EC-B16E-B6D7",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BtJobBoard,TheUserTakesBackWhatTheRadioDoesByItself)",
+          "path": "host_tests/bt1058/bt_job_board_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            80,
+            93
+          ],
+          "sha256": "2be4eb18ef237ce2996503af53984e5d5594a0176e8c2a857847a000c64ed36f",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 14,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "EA00-E806-ED59-FBFB",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BtJobBoard,AWaitingOrderOfTheRadioIsReplaced)",
+          "path": "host_tests/bt1058/bt_job_board_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            96,
+            103
+          ],
+          "sha256": "0146063cc6a991c041c2ea14dd829ec984b1d6c426050c6aa1e25bcafc2f7187",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D7B7-1506-EC1D-D63C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BtJobBoard,ACancelledOrderEnds)",
+          "path": "host_tests/bt1058/bt_job_board_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            106,
+            116
+          ],
+          "sha256": "54135ab3596924068d2a2d9c5556c59ec2300d736884c2f20a73a1ef04c8e2d4",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5706-B5FF-DF64-E2CC",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BtJobBoard,ACancelBeforeTheStartNeverStartsIt)",
+          "path": "host_tests/bt1058/bt_job_board_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            119,
+            129
+          ],
+          "sha256": "e5ce0c319a9890af031a8ab98f61020ca2e0630d1f1742c703437beac08257df",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "881A-E04C-C37A-A49D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BtJobBoard,TellsTheActivityAndTheWishToStayDisconnected)",
+          "path": "host_tests/bt1058/bt_job_board_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            132,
+            148
+          ],
+          "sha256": "4e4f1451c38d873abe201bed5ef53182fd0efea43d1ee60b40a518fb83bb85eb",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 17,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CB9A-95A4-FD4B-DF80",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(BtJobBoard,TwoTasksMeetWithoutARace)",
+          "path": "host_tests/bt1058/bt_job_board_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            151,
+            173
+          ],
+          "sha256": "0857f16c426757b925656c429532d02ba3ca9d090608ff61442560eb513ce5cc",
+          "metrics": {
+            "cyclomatic_complexity": 5,
+            "parameter_count": 2,
+            "length_lines": 23,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 2,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9A7E-2407-5214-F33B",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/bt1058/bt_line_tests.cpp",
       "path": "host_tests/bt1058/bt_line_tests.cpp",
       "language": "cpp",
@@ -329761,11 +330863,11 @@
       "language": "cpp",
       "lines": [
         2,
-        281
+        282
       ],
-      "sha256": "487eaaeec6c55e0065085d2ec2e70701cedd824b16bdd1840229aeff879d6538",
+      "sha256": "2c5cc06417646ea7b663f5a6ea6e40c221a39a9dc97efb0931a9ea95eb20f7f5",
       "metrics": {
-        "length_lines": 253,
+        "length_lines": 254,
         "max_line_width": 76,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -329776,7 +330878,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "6986-84AD-6316-2181",
+      "stamp": "9E2A-34E1-8111-5307",
       "children": [
         {
           "kind": "class",
@@ -330357,13 +331459,13 @@
           "language": "cpp",
           "lines": [
             197,
-            279
+            280
           ],
-          "sha256": "5a53f700db615b9b72550e3959c473d6e536b99d7092c441f6f4e345b5811501",
+          "sha256": "37f5767b7b4c63cdd0b17541c888dda44ec169f183b5884999ba7a15649eb203",
           "metrics": {
-            "field_count": 3,
+            "field_count": 4,
             "method_count": 7,
-            "length_lines": 75,
+            "length_lines": 76,
             "has_docstring": true,
             "is_public": true,
             "undocumented_public_members": 0,
@@ -330373,7 +331475,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "3A4F-1DED-A319-365B",
+          "stamp": "6696-BBDD-1C02-0B28",
           "children": [
             {
               "kind": "function",
@@ -330381,8 +331483,8 @@
               "path": "host_tests/bt1058/bt_service_rig.hpp",
               "language": "cpp",
               "lines": [
-                225,
-                225
+                226,
+                226
               ],
               "sha256": "fcff2c31356a2e289a9be47e69f803439b14b0a4a1bdd58df0fb934c5212d35a",
               "metrics": {
@@ -330416,8 +331518,8 @@
               "path": "host_tests/bt1058/bt_service_rig.hpp",
               "language": "cpp",
               "lines": [
-                228,
-                232
+                229,
+                233
               ],
               "sha256": "24e1d3e338e1ecb2416e567d7cab9804362fcbc2a8b15f56b09dc61b5d21f272",
               "metrics": {
@@ -330451,8 +331553,8 @@
               "path": "host_tests/bt1058/bt_service_rig.hpp",
               "language": "cpp",
               "lines": [
-                236,
-                240
+                237,
+                241
               ],
               "sha256": "18d994eb57c2825140de81841abc11bb1dd2aa3c9224db05067787912415fd7e",
               "metrics": {
@@ -330486,8 +331588,8 @@
               "path": "host_tests/bt1058/bt_service_rig.hpp",
               "language": "cpp",
               "lines": [
-                244,
-                253
+                245,
+                254
               ],
               "sha256": "4b0fe32f6987d9fbcbf7db780316fb3e6b7fa1ab19f56a1eaac028dc7fa05ad5",
               "metrics": {
@@ -330521,8 +331623,8 @@
               "path": "host_tests/bt1058/bt_service_rig.hpp",
               "language": "cpp",
               "lines": [
-                256,
-                263
+                257,
+                264
               ],
               "sha256": "af3191c0e93cdd730cc7962e11e50688ecd43c4d8b6498bf5823e66207b92ba6",
               "metrics": {
@@ -330556,8 +331658,8 @@
               "path": "host_tests/bt1058/bt_service_rig.hpp",
               "language": "cpp",
               "lines": [
-                267,
-                272
+                268,
+                273
               ],
               "sha256": "3ffead10773b11b626ff5a8dee5ae801eedfc02681f690e940f0da36fbcb2284",
               "metrics": {
@@ -330591,8 +331693,8 @@
               "path": "host_tests/bt1058/bt_service_rig.hpp",
               "language": "cpp",
               "lines": [
-                275,
-                278
+                276,
+                279
               ],
               "sha256": "6cb9d8c3b899e7a1636fc6493256073f4e141d8d89657b6bbb63fc8843b48588",
               "metrics": {
@@ -334700,11 +335802,11 @@
       "language": "cpp",
       "lines": [
         2,
-        62
+        65
       ],
-      "sha256": "568a2c038bc7d93a446ef5ee7a01e9f8897defd495c2102ad373009322ae7cdb",
+      "sha256": "c5a8b60c2ebb258aacbe0f216489967aeb85264dc7e4193b8b8bcaa561a7c3a0",
       "metrics": {
-        "length_lines": 61,
+        "length_lines": 64,
         "max_line_width": 72,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -334715,7 +335817,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "3BA9-7DA5-F1A9-46CA",
+      "stamp": "3538-DFC8-6BA2-4329",
       "children": []
     },
     {
@@ -535979,5 +537081,5 @@
       ]
     }
   ],
-  "certificate_id": "22F4-350F-D816-0B1C"
+  "certificate_id": "316D-5537-B9E4-ADC5"
 }

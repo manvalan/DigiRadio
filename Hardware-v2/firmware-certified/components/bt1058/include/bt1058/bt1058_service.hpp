@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BE2B-F192-41A6-4F92
+// uses-cert: stamp-file GOLD C78D-4D9B-C04D-15A3
 /// @file
 /// Periodic service of the BT1058: the UART, the pins and the status around
 /// the power sequencer and the module session.
@@ -8,6 +8,7 @@
 #include <optional>
 
 #include "bt1058/bt_analog_view.hpp"
+#include "bt1058/bt_job_board.hpp"
 #include "bt1058/bt_line_assembler.hpp"
 #include "bt1058/bt_module_session.hpp"
 #include "bt1058/bt_pins.hpp"
@@ -23,8 +24,17 @@
 
 namespace bt1058 {
 
+/// Where the commands leave their requests for the task of the module.
+// uses-cert: stamp GOLD E95B-BA50-C1EA-BBD8
+struct BtMailboxes {
+    /// The request to open the pairing window.
+    BtPairRequestCell& pairRequest;
+    /// The orders: searches, connections and the like.
+    BtJobBoard& jobs;
+};
+
 /// What the service works with. Every member must outlive the service.
-// uses-cert: stamp GOLD 12A3-FF6B-E3AA-A63C
+// uses-cert: stamp GOLD CA6D-11B8-AAD6-4802
 struct Bt1058ServiceParts {
     /// The UART of the module.
     platform::IUart& uart;
@@ -36,8 +46,8 @@ struct Bt1058ServiceParts {
     const IBtAnalogView& analog;
     /// Where the service publishes its state, for the health card.
     boot::BtStatusCell& status;
-    /// Where a command asks to open the pairing window.
-    BtPairRequestCell& pairRequest;
+    /// Where the commands leave their requests.
+    BtMailboxes mail;
     /// Where the service publishes the A2DP state and the pairing window.
     BtLinkStateCell& link;
 };
@@ -47,7 +57,7 @@ struct Bt1058ServiceParts {
 /// bytes only while the lines are connected.
 /// A supply cut and raised between two ticks is taken as an Off and then an
 /// On in the same tick: lines, reset and session start over.
-// uses-cert: stamp GOLD 65B6-A1F0-5C6C-F663
+// uses-cert: stamp GOLD C797-73E1-99D1-57D3
 class Bt1058Service final : public core::IPeriodic {
 public:
     /// Works with the given parts.

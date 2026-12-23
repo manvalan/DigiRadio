@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BE09-68BB-12DB-817E
+// uses-cert: stamp-file GOLD C9E2-82A8-7A7C-BBEC
 /// @file
 /// Periodic service of the BT1058.
 
@@ -61,7 +61,7 @@ void Bt1058Service::advance(core::Instant<core::ms> now)
     publish();
 }
 
-// uses-cert: stamp GOLD 6E02-2882-FA00-B307
+// uses-cert: stamp GOLD A208-50E4-1A48-806F
 void Bt1058Service::stepWith(AnalogState analog, core::Instant<core::ms> now)
 {
     // Before any byte, and before the pins move.
@@ -70,7 +70,8 @@ void Bt1058Service::stepWith(AnalogState analog, core::Instant<core::ms> now)
     session_.consumeSignal();
     // Before the tick of the session: in a phase without a module, the
     // window just asked for is dropped at once.
-    parts_.pairRequest.passTo(session_, now);
+    parts_.mail.pairRequest.passTo(session_, now);
+    parts_.mail.jobs.exchange(session_.job());
     session_.tick(now, sequencer_.phase());
     writeNextLine(now);
 }
