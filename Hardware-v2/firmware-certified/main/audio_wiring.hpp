@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E677-F1B6-5D58-5008
+// uses-cert: stamp-file GOLD 9782-DA8D-D721-C877
 /// @file
 /// The audio side of the board: the single owner of SPI2, shared by the
 /// tuner and the DSP, and the DSP with its own supervised task.
@@ -17,6 +17,7 @@
 #include "dsp/core_probe.hpp"
 #include "dsp/dsp_service.hpp"
 #include "dsp/dsp_task_tick.hpp"
+#include "dsp/enhancement_applier.hpp"
 #include "dsp/eq_writer.hpp"
 #include "dsp/feature_applier.hpp"
 #include "dsp/gated_adau_bus.hpp"
@@ -118,25 +119,39 @@ struct DspProgram {
     std::optional<dsp::ProgramImage> image;
 };
 
-/// What writes the sound of the running program.
-// uses-cert: stamp GOLD 45D3-8C5B-D3EF-ABBE
-struct DspSoundParts {
+/// The equalizer of the running program and what it writes through.
+// uses-cert: stamp GOLD 9C39-90E8-C706-BBEC
+struct DspEqWriters {
     /// Builds the writers over the slave port of the chip.
-    DspSoundParts(DspChip& chip, const dsp::AdauRegisters& registers) noexcept;
+    DspEqWriters(DspChip& chip, const dsp::ICoreProbe& probe) noexcept;
 
-    /// Whether the core runs.
-    dsp::CoreProbe probe;
     /// Safeload of the parameters.
     dsp::SafeloadWriter safeload;
     /// Stages written and read back.
     dsp::VerifiedStageWriter stages;
     /// The equalizer.
     dsp::EqWriter eq;
+};
+
+/// What writes the sound of the running program.
+// uses-cert: stamp GOLD 3755-7C43-FC1D-D112
+struct DspSoundParts {
+    /// Builds the writers over the slave port of the chip.
+    DspSoundParts(DspChip& chip, const dsp::AdauRegisters& registers) noexcept;
+
+    /// Whether the core runs.
+    dsp::CoreProbe probe;
+    /// The equalizer and its writers.
+    DspEqWriters writers;
+    /// Commands on the running program.
+    dsp::AudioControls controls;
     /// The wanted features over the equalizer.
     dsp::FeatureApplier features;
+    /// The wanted stereo and bass levels.
+    dsp::EnhancementApplier enhancements;
     /// The compressor set after each download.
     dsp::CompressorSetup compressor;
-    /// Compressor, then the features, after each download.
+    /// Compressor, then the features and levels, after each download.
     dsp::SoundRestoringSetup setup;
 };
 
@@ -154,7 +169,7 @@ struct DspCoreParts {
 };
 
 /// The service of the chip and the commands on its program.
-// uses-cert: stamp GOLD 99C1-73E7-07E7-40B5
+// uses-cert: stamp GOLD 4379-BF11-7FC7-72A7
 struct DspCore {
     /// Builds the service; touches nothing until the first tick.
     explicit DspCore(const DspCoreParts& parts) noexcept;
@@ -165,8 +180,6 @@ struct DspCore {
     dsp_shell::AbsentBoardOptions options;
     /// One start for each power-on, then watch over the core.
     dsp::DspService service;
-    /// Commands on the running program.
-    dsp::AudioControls controls;
     /// Enhancement and dynamics.
     dsp::SoundControls sound;
     /// Paths and outputs.
@@ -227,7 +240,7 @@ struct DspTaskParts {
 };
 
 /// The supervised task that owns the work on the chip.
-// uses-cert: stamp GOLD 1870-2CE4-DE0A-4D63
+// uses-cert: stamp GOLD 931E-F3F5-BA53-BE03
 struct DspTask {
     /// Builds the tick and the task; starts nothing.
     explicit DspTask(const DspTaskParts& parts);

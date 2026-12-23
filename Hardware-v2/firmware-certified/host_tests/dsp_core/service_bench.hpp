@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A1B7-D274-167D-D878
+// uses-cert: stamp-file GOLD 661B-4C79-0A36-9296
 /// @file
 /// The DSP service on fake hardware, shared by the host tests of the
 /// service and of its task tick.
@@ -14,6 +14,7 @@
 #include "dsp/compressor_setup.hpp"
 #include "dsp/core_probe.hpp"
 #include "dsp/dsp_service.hpp"
+#include "dsp/enhancement_applier.hpp"
 #include "dsp/feature_applier.hpp"
 #include "dsp/gated_adau_bus.hpp"
 #include "dsp/gated_dsp_pins.hpp"
@@ -110,17 +111,14 @@ struct Parts {
     dsp::CoreProbe probe{registers};
 };
 
-/// The equalizer of the running program, the owner of the wanted sound and
-/// the setup of a downloaded program.
-// uses-cert: stamp GOLD 7067-8E14-2CE5-7F38
-struct SoundBench {
+/// The equalizer of the running program, over its safeload and stages.
+// uses-cert: stamp GOLD 5BA0-0C76-887C-1016
+struct EqWriting {
     /// Over the bus and delay of the task.
-    // uses-cert: stamp GOLD 6C60-D2A4-6DBD-F04A
-    SoundBench(dsp::IAdauBus& bus, dsp::IDspDelay& delay,
-               const dsp::ICoreProbe& probe)
-        : safeload(bus, delay),
-          stages(safeload, bus, probe),
-          compressor(bus, delay) {}
+    // uses-cert: stamp GOLD 7AEA-5ED3-6CF0-F10F
+    EqWriting(dsp::IAdauBus& bus, dsp::IDspDelay& delay,
+              const dsp::ICoreProbe& probe)
+        : safeload(bus, delay), stages(safeload, bus, probe) {}
 
     /// Safeload over the bus.
     dsp::SafeloadWriter safeload;
@@ -128,12 +126,30 @@ struct SoundBench {
     dsp::VerifiedStageWriter stages;
     /// EQ of the program.
     dsp::EqWriter eq{stages};
+};
+
+/// The owners of the wanted sound and the setup of a downloaded program.
+// uses-cert: stamp GOLD 1104-EBAD-62AB-8AF3
+struct SoundBench : EqWriting {
+    /// Over the bus and delay of the task.
+    // uses-cert: stamp GOLD 5399-7843-5F1C-4C05
+    SoundBench(dsp::IAdauBus& bus, dsp::IDspDelay& delay,
+               const dsp::ICoreProbe& probe)
+        : EqWriting(bus, delay, probe),
+          compressor(bus, delay),
+          controls({bus, delay, probe}),
+          enhancements(bus, delay, controls) {}
+
     /// The wanted sound.
     dsp::FeatureApplier features{eq};
     /// The curve of a downloaded program.
     dsp::CompressorSetup compressor;
+    /// Controls of the running program.
+    dsp::AudioControls controls;
+    /// The wanted stereo and bass levels.
+    dsp::EnhancementApplier enhancements;
     /// What completes the downloaded program.
-    dsp::SoundRestoringSetup startup{compressor, features};
+    dsp::SoundRestoringSetup startup{compressor, features, enhancements};
 };
 
 /// The origin of the program on the chip, which outlives the service.

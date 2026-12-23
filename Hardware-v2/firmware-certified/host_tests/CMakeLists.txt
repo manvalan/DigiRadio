@@ -897,6 +897,7 @@ add_executable(dsp_core_tests
   dsp_core/platform_adapters_tests.cpp
   dsp_core/enhancement_applier_tests.cpp
   dsp_core/enhancement_command_tests.cpp
+  dsp_core/enhancement_startup_tests.cpp
   dsp_core/path_command_tests.cpp
   dsp_core/compressor_command_tests.cpp
   dsp_core/compressor_startup_tests.cpp

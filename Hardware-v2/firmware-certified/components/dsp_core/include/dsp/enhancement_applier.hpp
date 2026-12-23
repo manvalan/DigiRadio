@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5DE3-C1DF-52C5-4F02
+// uses-cert: stamp-file GOLD 6262-BD74-EA1E-2681
 /// @file
 /// Keeps the wanted level of the stereo and bass effects and writes it on
 /// the running program.
@@ -39,7 +39,7 @@ struct EnhancementWish {
 /// Owner of the wanted levels. It belongs to the task that owns the bus. An
 /// effect whose cells may not hold the wanted level is stale, and written
 /// again by reapply(). An effect never chosen is never written.
-// uses-cert: stamp GOLD 01FF-C556-CCE0-2DF2
+// uses-cert: stamp GOLD DFE5-CA42-058F-5A5E
 class EnhancementApplier {
 public:
     /// All three must outlive this object.
@@ -65,6 +65,9 @@ public:
     /// Writes the stale effects; the first failure ends it and leaves the
     /// rest stale. With nothing stale it touches nothing.
     std::expected<void, DspError> reapply();
+
+    /// Whether reapply() has something to write.
+    [[nodiscard]] bool pending() const noexcept;
 
     /// The level wanted of an effect, if one was ever chosen.
     // uses-cert: stamp GOLD 760D-73BB-8378-4DB1

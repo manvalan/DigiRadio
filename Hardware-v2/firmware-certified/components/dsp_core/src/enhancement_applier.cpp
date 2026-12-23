@@ -1,16 +1,29 @@
-// uses-cert: stamp-file GOLD 0897-ABB0-342B-C22B
+// uses-cert: stamp-file GOLD 1958-EA35-E512-E383
 /// @file
 /// Keeps the wanted level of the stereo and bass effects and writes it on
 /// the running program.
 
 #include "dsp/enhancement_applier.hpp"
 
+#include <algorithm>
+
 #include "dsp/bass_boost.hpp"
 #include "dsp/stereo_image.hpp"
 
 namespace dsp {
 
-// uses-cert: stamp GOLD A771-1374-D52E-3592
+namespace {
+
+/// A chosen level the chip may not hold.
+// uses-cert: stamp GOLD 0BB9-A4BB-3AF7-03F2
+bool isStale(const EnhancementWish& wish) noexcept
+{
+    return wish.wanted && !wish.written;
+}
+
+}  // namespace
+
+// uses-cert: stamp GOLD 4FA1-60D6-0823-9278
 std::expected<void, DspError> EnhancementApplier::change(
     EnhanceTarget target, EnhanceLevel level)
 {
@@ -24,14 +37,14 @@ std::expected<void, DspError> EnhancementApplier::change(
     return write(target, level).transform([&wish] { wish.written = true; });
 }
 
-// uses-cert: stamp GOLD F9E6-E5F1-1BDB-83BB
+// uses-cert: stamp GOLD EC56-C5EC-93AB-5AA0
 void EnhancementApplier::seed(
     EnhanceTarget target, EnhanceLevel level) noexcept
 {
     wishFor(target) = {level, false};
 }
 
-// uses-cert: stamp GOLD CE0A-4E20-EA2D-2C31
+// uses-cert: stamp GOLD 2EB2-CE2B-272A-9741
 void EnhancementApplier::invalidate() noexcept
 {
     for (EnhancementWish& wish : wishes_) {
@@ -39,12 +52,12 @@ void EnhancementApplier::invalidate() noexcept
     }
 }
 
-// uses-cert: stamp GOLD D08C-E0B6-DAC7-6C9F
+// uses-cert: stamp GOLD F26B-11D3-82F4-42C1
 std::expected<void, DspError> EnhancementApplier::reapply()
 {
     for (const EnhanceTarget target : kEnhanceTargets) {
         EnhancementWish& wish = wishFor(target);
-        if (wish.written || !wish.wanted) {
+        if (!isStale(wish)) {
             continue;
         }
         const auto done = write(target, *wish.wanted);
@@ -56,8 +69,14 @@ std::expected<void, DspError> EnhancementApplier::reapply()
     return {};
 }
 
+// uses-cert: stamp GOLD 6FDD-8F9D-8F8D-806B
+bool EnhancementApplier::pending() const noexcept
+{
+    return std::ranges::any_of(wishes_, isStale);
+}
+
 /// Writes the cells of one effect.
-// uses-cert: stamp GOLD CBEA-F281-89BF-0F52
+// uses-cert: stamp GOLD F994-83E1-C271-D179
 std::expected<void, DspError> EnhancementApplier::write(
     EnhanceTarget target, EnhanceLevel level)
 {
@@ -71,7 +90,7 @@ std::expected<void, DspError> EnhancementApplier::write(
 }
 
 /// The wish kept for an effect.
-// uses-cert: stamp GOLD 5F15-852B-C275-D4AD
+// uses-cert: stamp GOLD A3E3-A448-C3A1-EA3D
 EnhancementWish& EnhancementApplier::wishFor(EnhanceTarget target) noexcept
 {
     return wishes_[static_cast<std::size_t>(target)];

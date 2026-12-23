@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A3F1-BF6D-AA97-DDDD
+// uses-cert: stamp-file GOLD DC79-5FC3-1B7D-1384
 /// @file
 /// The audio side of the board: SPI2 shared by the tuner and the DSP, and
 /// the DSP with its own task.
@@ -70,22 +70,31 @@ DspProgram::DspProgram(DspChip& chip, const dsp::IAnalogPower& power)
 {
 }
 
+// uses-cert: stamp GOLD 24F2-0B8E-7632-9FE4
+DspEqWriters::DspEqWriters(DspChip& chip,
+                           const dsp::ICoreProbe& probe) noexcept
+    : safeload(chip.bus, chip.delay),
+      stages(safeload, chip.bus, probe),
+      eq(stages)
+{
+}
+
 /// Every writer goes through the gated slave port.
-// uses-cert: stamp GOLD 5F62-3A9C-9E68-EB1C
+// uses-cert: stamp GOLD B5B5-C51A-90E8-5190
 DspSoundParts::DspSoundParts(DspChip& chip,
                              const dsp::AdauRegisters& registers) noexcept
     : probe(registers),
-      safeload(chip.bus, chip.delay),
-      stages(safeload, chip.bus, probe),
-      eq(stages),
-      features(eq),
+      writers(chip, probe),
+      controls(dsp::AudioPorts{chip.bus, chip.delay, probe}),
+      features(writers.eq),
+      enhancements(chip.bus, chip.delay, controls),
       compressor(chip.bus, chip.delay),
-      setup(compressor, features)
+      setup(compressor, features, enhancements)
 {
 }
 
 /// The image of the program part must hold a value.
-// uses-cert: stamp GOLD FE2F-408A-A7DA-911C
+// uses-cert: stamp GOLD 9FCC-A199-F93A-54DC
 DspCore::DspCore(const DspCoreParts& parts) noexcept
     : service(dsp::DspServicePorts{parts.power, parts.program.boot,
                                    parts.program.loader,
@@ -93,14 +102,12 @@ DspCore::DspCore(const DspCoreParts& parts) noexcept
                                    parts.program.registers,
                                    parts.chip.pins},
               parts.sound.probe, dsp::ProgramHooks{origin, parts.sound.setup}),
-      controls(dsp::AudioPorts{parts.chip.bus, parts.chip.delay,
-                               parts.sound.probe}),
       sound(dsp::AudioPorts{parts.chip.bus, parts.chip.delay,
                             parts.sound.probe},
-            controls),
+            parts.sound.controls),
       paths(dsp::AudioPorts{parts.chip.bus, parts.chip.delay,
                             parts.sound.probe},
-            controls)
+            parts.sound.controls)
 {
 }
 
@@ -116,13 +123,14 @@ DspExchange::DspExchange() noexcept
 }
 
 /// The task is pinned to the core of the DSP and fed to the heartbeat.
-// uses-cert: stamp GOLD 3075-F39C-2056-8023
+// uses-cert: stamp GOLD 7AE6-DB87-EB5A-F7A4
 DspTask::DspTask(const DspTaskParts& parts)
     : tick(dsp::DspTaskPorts{
-          parts.core.service, parts.core.controls, parts.exchange.mailbox,
+          parts.core.service, parts.sound.controls, parts.exchange.mailbox,
           parts.exchange.snapshot,
           parts.clock,
-          {parts.core.sound, parts.core.paths, parts.sound.features},
+          {parts.core.sound, parts.core.paths, parts.sound.features,
+           parts.sound.enhancements},
           {parts.core.origin, job}}),
       periodic(tick),
       tasks(dsp_shell::kDspTaskCore),

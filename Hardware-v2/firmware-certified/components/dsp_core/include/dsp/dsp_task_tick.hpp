@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4CEE-6EF7-DF19-ADCB
+// uses-cert: stamp-file GOLD 21F2-5FF9-8C7F-BC0E
 /// @file
 /// One period of the DSP task: the service step, the mailbox and the
 /// published status.
@@ -12,6 +12,7 @@
 #include "dsp/dsp_clock.hpp"
 #include "dsp/dsp_error.hpp"
 #include "dsp/dsp_service.hpp"
+#include "dsp/enhancement_applier.hpp"
 #include "dsp/feature_applier.hpp"
 #include "dsp/path_controls.hpp"
 #include "dsp/sound_controls.hpp"
@@ -22,7 +23,7 @@ namespace dsp {
 
 /// What acts on the sound of the running program. All of them must outlive
 /// the tick.
-// uses-cert: stamp GOLD EEB1-FED1-8E04-8F5B
+// uses-cert: stamp GOLD 8D24-667D-86D3-5AA4
 struct SoundPorts {
     /// Enhancement and dynamics commands.
     SoundControls& sound;
@@ -30,6 +31,8 @@ struct SoundPorts {
     PathControls& paths;
     /// The wanted equalizer, over the same service.
     FeatureApplier& features;
+    /// The wanted stereo and bass levels, over the same service.
+    EnhancementApplier& enhancements;
 };
 
 /// Those that put another program on the chip. Both must outlive the tick.
@@ -61,7 +64,7 @@ struct DspTaskPorts {
 };
 
 /// Runs in the task that owns the SPI bus, every kDspServicePeriod.
-// uses-cert: stamp GOLD 925B-E621-E629-7132
+// uses-cert: stamp GOLD 8624-3D4E-AC1B-B42F
 class DspTaskTick {
 public:
     /// Touches nothing until the first tick.
@@ -83,6 +86,7 @@ private:
     void serveOne();
     void refuseAll(DspState state);
     void readChip();
+    void restoreSound();
     void refuseForeign();
     void publish();
 

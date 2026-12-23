@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EC98-975D-20CA-2402
+// uses-cert: stamp-file GOLD D679-6815-E3F0-6054
 /// @file
 /// The DSP task on fake hardware, shared by the host tests of its tick and
 /// of the adapters that command it.
@@ -27,7 +27,7 @@ public:
 };
 
 /// The service with its controls, mailbox, snapshot and tick.
-// uses-cert: stamp GOLD A7FE-9BC5-BD63-3F48
+// uses-cert: stamp GOLD E89A-236C-CBEE-B47B
 struct TaskBench : dsp::test::Bench {
     /// A chip holding the start volume, with the source not muted.
     // uses-cert: stamp GOLD AA09-17BF-6087-F67A
@@ -60,7 +60,7 @@ struct TaskBench : dsp::test::Bench {
     }
 
     /// Controls of the running program.
-    dsp::AudioControls controls{{parts.bus, board.delay, parts.probe}};
+    dsp::AudioControls& controls{sound.controls};
     /// Commands of the other tasks.
     dsp::AudioMailbox mailbox;
     /// Published status.
@@ -74,7 +74,9 @@ struct TaskBench : dsp::test::Bench {
     NoJob job;
     /// The tick under test.
     dsp::DspTaskTick task{{service, controls, mailbox, snapshot, board.clock,
-                           {effects, paths, sound.features}, {origin, job}}};
+                           {effects, paths, sound.features,
+                            sound.enhancements},
+                           {origin, job}}};
 };
 
 }  // namespace dsp::test
