@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8186-6A19-36F8-DF39
+// uses-cert: stamp-file GOLD 3505-E68D-9E15-AB69
 /// @file
 /// The route groups this image composes, for the version route.
 #pragma once
@@ -26,6 +26,7 @@ constexpr auto kComposedRouteGroups = std::to_array<api::RouteGroup>({
     {api::Feature::Wifi, api::kSetupPageRoutes},
     {api::Feature::Wifi, api::kWifiLongRoutes},
     {api::Feature::Speaker, api::kSpeakerRoutes},
+    {api::Feature::Battery, api::kBatteryRoutes},
 });
 
 }  // namespace composition

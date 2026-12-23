@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 93BF-DF79-AA1C-F694
+// uses-cert: stamp-file GOLD D0B3-46B6-389B-7D92
 /// @file
 /// Host tests of the check a start step records.
 
@@ -64,4 +64,12 @@ TEST(StepCheck, EveryErrorHasAName)
     const diag::Reading wrong = composition::readingOf(
         std::unexpected(platform::PlatformError::WrongDevice));
     EXPECT_EQ(detailOf(wrong), "wrong_device");
+}
+
+// uses-cert: stamp GOLD AD22-1C25-AD40-42A8
+TEST(StepCheck, AnUnidentifiedChargerHasItsName)
+{
+    const diag::Reading reading = composition::readingOf(
+        std::unexpected(platform::PlatformError::ChargerNotIdentified));
+    EXPECT_EQ(detailOf(reading), "charger_not_identified");
 }

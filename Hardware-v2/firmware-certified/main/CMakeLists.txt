@@ -13,6 +13,7 @@ idf_component_register(
         "bt_wiring.cpp"
         "bt_speaker_side.cpp"
         "api_wiring.cpp"
+        "battery_routes.cpp"
         "u3_wiring.cpp"
         "system_routes.cpp"
         "station_routes.cpp"

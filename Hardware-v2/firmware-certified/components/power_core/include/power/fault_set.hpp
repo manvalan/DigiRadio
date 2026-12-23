@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 1820-3817-1C6B-7254
+// uses-cert: stamp-file GOLD DB6D-9710-CB02-5762
 /// @file
 /// The faults of one answer of REG0C of the BQ25896, by name (p.45).
 #pragma once
 
 #include <cstdint>
+#include <optional>
 
 #include "power/bq25896_registers.hpp"
 
@@ -29,8 +30,22 @@ enum class ChargeFault : std::uint8_t {
     SafetyTimer,
 };
 
+/// TS zone as NTC_FAULT of REG0C names it (p.45).
+enum class ThermistorZone : std::uint8_t {
+    /// No temperature fault.
+    Normal,
+    /// TS warm.
+    Warm,
+    /// TS cool.
+    Cool,
+    /// TS cold.
+    Cold,
+    /// TS hot.
+    Hot,
+};
+
 /// One answer of REG0C. By default it holds no fault.
-// uses-cert: stamp GOLD 5D03-B965-C232-E0D6
+// uses-cert: stamp GOLD 4657-2D0B-A687-0C6A
 class FaultSet {
 public:
     /// No fault.
@@ -74,6 +89,27 @@ public:
     [[nodiscard]] constexpr FaultState thermistor() const noexcept
     {
         return stateOf(kNtcFaultMask);
+    }
+
+    /// The TS zone; nothing for a code the datasheet does not define.
+    // uses-cert: stamp GOLD F3D3-8EF6-D746-9281
+    [[nodiscard]] constexpr std::optional<ThermistorZone> zone()
+        const noexcept
+    {
+        switch (raw_.value() & kNtcFaultMask.value()) {
+        case kNtcNormalCode:
+            return ThermistorZone::Normal;
+        case kNtcWarmCode:
+            return ThermistorZone::Warm;
+        case kNtcCoolCode:
+            return ThermistorZone::Cool;
+        case kNtcColdCode:
+            return ThermistorZone::Cold;
+        case kNtcHotCode:
+            return ThermistorZone::Hot;
+        default:
+            return std::nullopt;
+        }
     }
 
     /// The byte as the chip answered it.
