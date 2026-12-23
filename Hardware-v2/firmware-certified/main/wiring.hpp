@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0007-EA84-4088-D32D
+// uses-cert: stamp-file GOLD F4A4-DE75-84D5-126B
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -42,6 +42,8 @@
 #include "boot/recovery_endpoint.hpp"
 #include "boot/roaming_service.hpp"
 #include "board_parts.hpp"
+#include "bt_speaker_side.hpp"
+#include "composition/bt_check.hpp"
 #include "boot/stability_record.hpp"
 #include "boot_shell/board_health_source.hpp"
 #include "boot_shell/clock_adapter.hpp"
@@ -293,12 +295,34 @@ struct Maintenance {
     boot::SavedCredentialsJoin rejoin;
 };
 
+/// What reads the published state of the module by itself: its two routes of
+/// the boot server and its diag check.
+// uses-cert: stamp GOLD 9394-85E0-6E04-C9D1
+struct BtModuleViews {
+    /// Builds them over the cells.
+    BtModuleViews(const boot::BtStatusCell& status,
+                  const bt1058::BtLinkStateCell& link,
+                  bt1058::BtPairRequestCell& pairRequest,
+                  const core::IMonotonicClock& clock) noexcept;
+
+    /// GET /api/bt/status.
+    bt1058::BtStatusEndpoint statusEndpoint;
+    /// POST /api/bt/pair.
+    bt1058::BtPairEndpoint pairEndpoint;
+    /// The "bt" check of the diagnostics.
+    composition::BtCheck check;
+};
+
 /// The Bluetooth module as the rest of the board sees it: where it is, the
-/// member of the health card that shows it, and its two routes.
-// uses-cert: stamp GOLD 98BF-A177-0886-4458
+/// member of the health card that shows it, the orders to its task and the
+/// speaker side.
+// uses-cert: stamp GOLD 5176-8B1C-A14E-29EC
 struct Bluetooth {
-    /// Builds the routes over the cells.
-    Bluetooth() noexcept;
+    /// Builds the views and the speaker side over the cells; reads and
+    /// writes nothing.
+    Bluetooth(boot_shell::IEspNvsApi& nvs,
+              const core::IMonotonicClock& clock,
+              boot::IDelay& delay) noexcept;
 
     /// Where the module is, written by its service.
     boot::BtStatusCell status;
@@ -308,15 +332,17 @@ struct Bluetooth {
     bt1058::BtPairRequestCell pairRequest;
     /// The A2DP state and the pairing window, written by the service.
     bt1058::BtLinkStateCell link;
-    /// GET /api/bt/status.
-    bt1058::BtStatusEndpoint statusEndpoint;
-    /// POST /api/bt/pair.
-    bt1058::BtPairEndpoint pairEndpoint;
+    /// The orders to the task of the module.
+    bt1058::BtJobBoard jobs;
+    /// The routes of the boot server and the diag check.
+    BtModuleViews views;
+    /// The saved speaker, the ports of the API and the reconnection.
+    BtSpeakerSide speaker;
 };
 
 /// HTTP side: the bridge the health route reads through, the three endpoints
 /// and the server that serves them.
-// uses-cert: stamp GOLD 94BC-8DD0-0A8B-16F6
+// uses-cert: stamp GOLD 5AF6-17BC-F61B-EFB6
 struct Web {
     /// Builds the endpoints and the server over the radio seams and the
     /// foundations: persistence, the roaming whose update state wraps the
@@ -395,7 +421,7 @@ struct Seams {
 
 /// The groups every other group stands on: persistence, link, roaming,
 /// maintenance, Bluetooth, platform and confirmation.
-// uses-cert: stamp GOLD 685A-385C-C5A1-0D25
+// uses-cert: stamp GOLD 5080-1C13-08AA-B29A
 struct Foundations {
     /// Builds the groups every other group stands on, over the seams.
     explicit Foundations(Seams& seams);
@@ -455,7 +481,7 @@ struct BleSide {
 
 /// The whole board, built in dependency order. It lives in the frame of the
 /// entry point, which parks instead of returning.
-// uses-cert: stamp GOLD E322-817E-B87E-BBFC
+// uses-cert: stamp GOLD 5089-3D59-AB69-EB48
 struct Board {
     /// Builds every group over the seams it holds.
     Board();

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3206-428D-6CAF-F120
+// uses-cert: stamp-file GOLD 6B8B-D2A1-A1A5-524D
 /// @file
 /// GET /api/system/version over fake ports.
 #include <gtest/gtest.h>
@@ -20,7 +20,8 @@ using boot::HttpMethod;
 /// The features of every route table, as the answer lists them.
 constexpr std::string_view kFeatureList =
     R"("features":["tuner","stations","audio","diag","analog","wifi",)"
-    R"("system","timer","clock","radio_tools","dsp","bluetooth","page",)"
+    R"("system","timer","clock","radio_tools","dsp","bluetooth","speaker",)"
+    R"("page",)"
     R"("update"]})";
 
 /// The members of the trial while the image is confirmed.

@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 0C69-5666-C6A8-2384
+// uses-cert: stamp-file GOLD 0F51-52F7-7A57-19FB
 /// @file
 /// The Wi-Fi station of the board: joins the home network and retries with
 /// the backoff of ReconnectPolicy, driven by the link events.
 #pragma once
 
 #include <expected>
+#include <optional>
 #include <string>
 
 #include "boot/boot_error.hpp"
@@ -20,9 +21,9 @@ namespace boot_shell {
 
 /// Connects the station through the Wi-Fi seam. The link is sampled by tick:
 /// a lost link is joined again after the backoff delay of ReconnectPolicy.
-/// No event handler of the driver is involved. A join after a lost link is
-/// asked in a turn of the radio, so that it does not cut a scan short.
-// uses-cert: stamp GOLD 271E-8CB0-73B3-6C20
+/// No event handler of the driver is involved. Every join is asked in a turn
+/// of the radio, so that it does not cut a scan short.
+// uses-cert: stamp GOLD 0342-161B-BEB7-CFB2
 class WifiStation final : public boot::IWifi,
                           public boot::IStationRadio,
                           public core::IPeriodic {
@@ -32,6 +33,8 @@ public:
     WifiStation(IEspWifiApi& api, ScanTurn& turn) noexcept;
 
     /// Starts the station once, then joins the network with the credentials.
+    /// While a scan holds the radio this is no failure: the credentials are
+    /// kept, success is returned and tick joins once the radio is free.
     [[nodiscard]] std::expected<void, boot::BootError> connect(
         const boot::WifiCredentials& credentials) override;
 
@@ -50,7 +53,8 @@ public:
     /// has passed and the radio is free; while a scan holds it the join is
     /// left for a later tick, and no attempt is counted. The first sample
     /// after connect starts a grace in which a
-    /// missing address is not counted. Does nothing before connect.
+    /// missing address is not counted. A join that connect had to put off
+    /// comes before all this. Does nothing before connect.
     void tick(core::Instant<core::ms> now) override;
 
 private:
@@ -63,9 +67,9 @@ private:
         Waiting      ///< a retry is armed for nextJoin_
     };
 
-    [[nodiscard]] std::expected<void, boot::BootError> applyCredentials(
+    [[nodiscard]] std::expected<void, boot::BootError> joinWith(
         const boot::WifiCredentials& credentials);
-    [[nodiscard]] std::expected<void, boot::BootError> joinNetwork();
+    void joinPendingIfFree();
     void advance(core::Instant<core::ms> now);
     void armRetry(core::Instant<core::ms> now);
     void retryIfDue(core::Instant<core::ms> now);
@@ -77,6 +81,10 @@ private:
     bool started_ = false;
     Phase phase_ = Phase::NotJoined;
     core::Instant<core::ms> nextJoin_{core::Delay<core::ms>{0}};
+    /// Credentials whose join waits for the turn of the radio. No lock:
+    /// only the boot (before the Wi-Fi task starts) and the Wi-Fi task
+    /// touch it. A caller from another task must add one first.
+    std::optional<boot::WifiCredentials> pending_;
 };
 
 }  // namespace boot_shell

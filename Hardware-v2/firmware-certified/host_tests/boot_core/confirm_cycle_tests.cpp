@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C3A1-4A21-B6AF-61EC
+// uses-cert: stamp-file GOLD F8FE-33E0-75EE-7025
 /// @file
 /// Host tests of the confirm cycle: it confirms only after one hour with the
 /// analog domain on, every check passed and the consent given; it rejects at
@@ -436,6 +436,21 @@ TEST_F(ThreeConditionsTest, AfterTheConfirmationAWithdrawalHasNoEffect)
     conditions_.image.setState(boot::BootImageState::Valid);
     EXPECT_EQ(post("withheld"), boot::HttpStatus::Conflict);
     EXPECT_EQ(conditions_.consent.consent(), boot::ConfirmConsent::Granted);
+}
+
+/// A settled cycle still reads the analog domain: the window shown by the
+/// health card does not keep growing after the domain goes off.
+// uses-cert: stamp GOLD 12A6-F3BB-9BBC-E878
+TEST_F(ThreeConditionsTest, AfterTheConfirmationGoingOffDropsTheWindow)
+{
+    conditions_.analog.powerOn();
+    static_cast<void>(conditions_.consent.grant());
+    runBetween(core::Delay<core::ms>{0}, boot_test::kOneHourMs);
+    ASSERT_EQ(confirmations(), 1U);
+    conditions_.analog.powerOff();
+    runBetween(boot_test::kOneHourMs, boot_test::kOneHourMs);
+    EXPECT_EQ(conditions_.window.matured(at(boot_test::kOneHourMs)),
+              core::Delay<core::s>{0});
 }
 
 /// Withdrawn before the next step, the consent confirms nothing.

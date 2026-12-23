@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FD2B-55F5-A5D2-FA8E
+// uses-cert: stamp-file GOLD 5ECC-A7F7-4C4E-DB54
 /// @file
 /// Values of the host tests of the peripheral checks, written by hand from
 /// the sheet.
@@ -7,6 +7,8 @@
 #include <array>
 #include <cstddef>
 #include <cstdint>
+
+#include "core/quantity.hpp"
 
 #include "diag/diag_checks.hpp"
 
@@ -43,5 +45,8 @@ inline constexpr std::uint8_t kNtcFaultOnly = 0x02;
 
 /// A fault byte of REG0C with every fault but those of the battery.
 inline constexpr std::uint8_t kChargerFaultsOnly = 0xF0;
+
+/// How long the Wi-Fi stays away in the middle of the trial hour.
+inline constexpr core::Delay<core::ms> kWifiOutage{30000};
 
 }  // namespace diag_test

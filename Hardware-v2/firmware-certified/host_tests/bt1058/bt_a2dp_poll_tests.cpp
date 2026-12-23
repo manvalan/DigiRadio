@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4A14-2F4D-B69E-DEDF
+// uses-cert: stamp-file GOLD C272-7E45-E538-3BA2
 /// @file
 /// Tests of the periodic query of the A2DP state of the BT1058.
 #include <gtest/gtest.h>
@@ -59,10 +59,14 @@ TEST_F(SessionFixture, A2dpIsNotAskedBeforeTheSettingsAreDone)
     EXPECT_EQ(write(), kPoll);
 }
 
-// uses-cert: stamp GOLD 9D31-C976-A0D2-174A
+// uses-cert: stamp GOLD C7C9-1BAE-F58A-A356
 TEST_F(SessionFixture, RefusedSettingsAreNeverFollowedByAQuery)
 {
     tickAt(kStartMs);
+    identify();
+    write();
+    say("+MODCFG=1");
+    say("OK");
     write();
     say("ERROR");
     ModuleModel model;

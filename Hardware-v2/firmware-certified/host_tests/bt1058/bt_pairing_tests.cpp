@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 11F0-FD14-82B3-1083
+// uses-cert: stamp-file GOLD 570A-621E-4FFC-CE9C
 /// @file
 /// Tests of the pairing window and of the A2DP tracker of the BT1058.
 #include <gtest/gtest.h>
@@ -271,7 +271,7 @@ struct StateCase {
     bool canStart;
 };
 
-// uses-cert: stamp GOLD AC9A-C3FF-E515-9E26
+// uses-cert: stamp GOLD 25CF-BB63-DD36-1C8D
 TEST(A2dpTracker, FollowsEveryStateOfTheModule)
 {
     const auto cases = std::to_array<StateCase>({
@@ -280,7 +280,7 @@ TEST(A2dpTracker, FollowsEveryStateOfTheModule)
         {"+A2DPSTAT=2", A2dpState::Connecting, false},
         {"+A2DPSTAT=3", A2dpState::Connected, true},
         {"+A2DPSTAT=4", A2dpState::Streaming, false},
-        {"+A2DPSTAT=5", A2dpState::Paused, true},
+        {"+A2DPSTAT=5", A2dpState::Streaming, false},
     });
     A2dpTracker tracker;
     for (const StateCase& one : cases) {

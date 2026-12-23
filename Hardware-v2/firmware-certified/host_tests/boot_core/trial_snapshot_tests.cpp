@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 70A1-CF4D-2ACA-B482
+// uses-cert: stamp-file GOLD 6F61-96CD-4355-8CB0
 /// @file
 /// Host tests of the trial snapshot: the matured analog-on time and the
 /// pending checks, as the confirm cycle publishes them.
@@ -76,18 +76,20 @@ TEST_F(TrialSnapshotTest, AtTheStartNothingIsMaturedAndEveryCheckPends)
 }
 
 /// Half way through the hour the seconds are those matured.
-// uses-cert: stamp GOLD 7C27-303F-B32F-9778
+// uses-cert: stamp GOLD 5A24-7AC1-A693-F3F8
 TEST_F(TrialSnapshotTest, HalfWayTheMaturedSecondsAreTold)
 {
+    selfTest_.setReport(fixtures::passedReport());
     board_.analog.powerOn();
     stepAt(kStart);
     EXPECT_EQ(snapshotAt(boot_test::kHalfHourMs).audio, boot_test::kHalfHour);
 }
 
 /// The count never goes past the time the trial needs.
-// uses-cert: stamp GOLD 69EF-6A04-FB83-973E
+// uses-cert: stamp GOLD 3A78-7D39-42C5-42D2
 TEST_F(TrialSnapshotTest, TheSecondsStopAtTheConfirmWindow)
 {
+    selfTest_.setReport(fixtures::passedReport());
     board_.analog.powerOn();
     stepAt(kStart);
     EXPECT_EQ(snapshotAt(boot_test::kTwoHoursMs).audio,
@@ -95,9 +97,10 @@ TEST_F(TrialSnapshotTest, TheSecondsStopAtTheConfirmWindow)
 }
 
 /// With the analog domain off nothing is matured.
-// uses-cert: stamp GOLD 58A2-5C11-AE88-B73C
+// uses-cert: stamp GOLD 5927-6CC4-581C-C1B3
 TEST_F(TrialSnapshotTest, WithTheAnalogDomainOffNothingIsMatured)
 {
+    selfTest_.setReport(fixtures::passedReport());
     board_.analog.powerOn();
     stepAt(kStart);
     board_.analog.powerOff();

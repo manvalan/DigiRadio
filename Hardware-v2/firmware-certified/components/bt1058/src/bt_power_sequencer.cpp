@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4378-FED3-0CE1-D53F
+// uses-cert: stamp-file GOLD 01D5-D543-BD2B-615E
 /// @file
 /// Power-up sequence of the BT1058.
 
@@ -10,10 +10,10 @@
 
 namespace bt1058 {
 
-// uses-cert: stamp GOLD 46F3-5406-40C0-6F7A
+// uses-cert: stamp GOLD 99AF-5199-E096-F3F9
 BtPowerSequencer::BtPowerSequencer(IBtPins& pins) noexcept : pins_(pins) {}
 
-// uses-cert: stamp GOLD 7456-54FA-58AB-6C0D
+// uses-cert: stamp GOLD F27C-F158-5984-4F27
 void BtPowerSequencer::tick(core::Instant<core::ms> now, const BtSignals& seen)
 {
     if (seen.analog == AnalogState::Off) {
@@ -39,10 +39,10 @@ void BtPowerSequencer::tick(core::Instant<core::ms> now, const BtSignals& seen)
     }
 }
 
-// uses-cert: stamp GOLD A798-FAF1-449A-3BAF
+// uses-cert: stamp GOLD 53EA-B370-4268-618E
 BtPhase BtPowerSequencer::phase() const noexcept { return phase_; }
 
-// uses-cert: stamp GOLD 30D4-EE0F-C4A1-376D
+// uses-cert: stamp GOLD 78E2-A653-E7A1-D825
 core::Delay<core::ms> BtPowerSequencer::sinceHighMs(
     core::Instant<core::ms> now) const noexcept
 {
@@ -51,7 +51,7 @@ core::Delay<core::ms> BtPowerSequencer::sinceHighMs(
     return high ? now - phaseStart_ : core::Delay<core::ms>{0};
 }
 
-// uses-cert: stamp GOLD D19A-03A6-B691-88AB
+// uses-cert: stamp GOLD 42B8-0FD3-C0B9-BDB5
 void BtPowerSequencer::powerDown()
 {
     if (phase_ == BtPhase::Off && released_ == PinsReleased::Yes) {
@@ -61,10 +61,10 @@ void BtPowerSequencer::powerDown()
     pins_.set(BtPin::SysCtrl, BtPinMode::Float);
     released_ = PinsReleased::Yes;
     phase_ = BtPhase::Off;
-    afterFailure_ = false;
+    backoff_.reset();
 }
 
-// uses-cert: stamp GOLD EA06-145D-6E60-CBBC
+// uses-cert: stamp GOLD E785-4DD0-18D5-D1A3
 void BtPowerSequencer::startReset(core::Instant<core::ms> now)
 {
     pins_.set(BtPin::Reset, BtPinMode::Low);
@@ -74,7 +74,7 @@ void BtPowerSequencer::startReset(core::Instant<core::ms> now)
     phaseStart_ = now;
 }
 
-// uses-cert: stamp GOLD B883-39CA-3CA9-4620
+// uses-cert: stamp GOLD E864-E2F1-9C41-7F3F
 void BtPowerSequencer::finishReset(core::Instant<core::ms> now)
 {
     if (now - phaseStart_ < resetLowMs()) {
@@ -86,19 +86,19 @@ void BtPowerSequencer::finishReset(core::Instant<core::ms> now)
     phaseStart_ = now;
 }
 
-// uses-cert: stamp GOLD 5500-3F52-FEEC-05D7
+// uses-cert: stamp GOLD 452C-4A09-60F6-0A70
 void BtPowerSequencer::waitForModule(core::Instant<core::ms> now,
                                      ModuleSignal module)
 {
     if (module == ModuleSignal::Heard) {
         phase_ = BtPhase::Ready;
-        afterFailure_ = false;
+        backoff_.reset();
     } else if (now - phaseStart_ > core::Delay<core::ms>{kBtBannerTimeoutMs}) {
         giveUp(now);
     }
 }
 
-// uses-cert: stamp GOLD DF8B-134F-A8F3-5A37
+// uses-cert: stamp GOLD 952E-9D91-7E0B-19DF
 void BtPowerSequencer::watchReady(core::Instant<core::ms> now,
                                   ModuleSignal module)
 {
@@ -107,27 +107,27 @@ void BtPowerSequencer::watchReady(core::Instant<core::ms> now,
     }
 }
 
-// uses-cert: stamp GOLD 5713-B4C6-4772-E80D
+// uses-cert: stamp GOLD C6FC-80D9-EA76-54CB
 void BtPowerSequencer::giveUp(core::Instant<core::ms> now)
 {
     phase_ = BtPhase::NoAnswer;
     phaseStart_ = now;
-    afterFailure_ = true;
+    backoff_.grow();
 }
 
-// uses-cert: stamp GOLD 9D2F-B716-4C95-9672
+// uses-cert: stamp GOLD 7346-AE96-BDA1-B711
 void BtPowerSequencer::waitToRetry(core::Instant<core::ms> now)
 {
-    if (now - phaseStart_ >= core::Delay<core::ms>{kBtRetryPauseMs}) {
+    if (now - phaseStart_ >= backoff_.pause()) {
         startReset(now);
     }
 }
 
-// uses-cert: stamp GOLD B0AD-67FF-609A-3BD8
+// uses-cert: stamp GOLD FC68-9978-94A5-6DE4
 core::Delay<core::ms> BtPowerSequencer::resetLowMs() const noexcept
 {
     return core::Delay<core::ms>{
-        afterFailure_ ? kBtRecoveryResetLowMs : kBtResetLowMs};
+        backoff_.hasFailed() ? kBtRecoveryResetLowMs : kBtResetLowMs};
 }
 
 }  // namespace bt1058

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 03A2-7B02-D47C-54C3
+// uses-cert: stamp-file GOLD CA7C-19CA-3832-56FC
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -58,6 +58,7 @@
 #include "diag_board/gauge_check.hpp"
 #include "diag_radio/radio_checks.hpp"
 #include "audio_wiring.hpp"
+#include "bt_speaker_side.hpp"
 #include "u3_wiring.hpp"
 #include "station_routes.hpp"
 #include "system_routes.hpp"
@@ -260,7 +261,7 @@ struct TunerRoutes {
 };
 
 /// The ports the playing routes reach: the tuner and the DSP.
-// uses-cert: stamp GOLD DE93-E654-B4A5-9BA3
+// uses-cert: stamp GOLD EB64-82E7-6432-C0E4
 struct PlayPorts {
     /// The tuner; Unavailable until the radio exists.
     api::ITunerControl& tuner;
@@ -270,6 +271,8 @@ struct PlayPorts {
     api::IRadioScan& scan;
     /// The saved stations, kept by the services.
     StationPorts stations;
+    /// The Bluetooth speaker.
+    BtPorts bluetooth;
 };
 
 /// The long routes of the radio that are composed: seek and station search.
@@ -285,9 +288,9 @@ struct RadioLongRoutes {
     api::StationScanEndpoint stationScan;
 };
 
-/// What plays: the tuner routes, the long radio routes and the audio
-/// profile.
-// uses-cert: stamp GOLD 46ED-8DFD-257D-FE15
+/// What plays: the tuner routes, the long radio routes, the audio profile
+/// and the Bluetooth output.
+// uses-cert: stamp GOLD 0002-C6A6-AC75-5CD2
 struct PlayRoutes {
     /// Builds the routes over the ports and the command gate.
     PlayRoutes(const PlayPorts& ports, const api::ICommandGate& gate) noexcept;
@@ -300,6 +303,8 @@ struct PlayRoutes {
     api::AudioProfileEndpoint profile;
     /// The saved-station routes.
     StationRoutes stations;
+    /// The Bluetooth routes.
+    BtApiRoutes bluetooth;
 };
 
 /// The four analog routes: power on and off, automatic power-on on and off.
@@ -381,9 +386,9 @@ struct ApiStart {
 };
 
 /// The application API of this image: diagnostics, analog, tuner, seek,
-/// station search and system. The other routes, long ones included, answer
-/// 503 not_composed until the stage that composes them; GET / serves the
-/// board or the setup page.
+/// station search, Bluetooth and system. The other routes, long ones
+/// included, answer 503 not_composed until the stage that composes them;
+/// GET / serves the board or the setup page.
 // uses-cert: stamp GOLD 7DD9-C6F2-8A31-6A69
 struct ApiSide {
     /// Builds the routes over the power side, the diagnostics and the
@@ -407,9 +412,9 @@ struct ApiSide {
     net_shell::ApiServer server;
 };
 
-/// What the services read of the start: the network stack and the analog
-/// gate.
-// uses-cert: stamp GOLD 9DB0-6FF0-2255-2C26
+/// What the services read of the start: the network stack, the analog gate
+/// and the Bluetooth speaker.
+// uses-cert: stamp GOLD C7C8-41B3-3FCB-DAEF
 struct ServicesViews {
     /// Whether the network stack started.
     const boot::NetworkStackStatusCell& stack;
@@ -419,6 +424,8 @@ struct ServicesViews {
     SystemSources system;
     /// The read of the release site, submitted to the long worker.
     composition::SiteReadJob& siteJob;
+    /// The Bluetooth speaker, built with the board.
+    BtPorts bluetooth;
 };
 
 /// The announcement of the board on the local network, tried again at a slow

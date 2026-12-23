@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 737A-7F77-5781-8195
+// uses-cert: stamp-file GOLD 158C-4499-5569-FD61
 /// @file
 /// Adds the peripheral checks to the boot self-test, so that the confirm
 /// policy waits for them without being changed.
@@ -19,7 +19,8 @@ namespace diag {
 /// the image is rejected. A failed peripheral is told as NotRun, which holds
 /// the confirm back without rejecting (rolling back) the image: a broken
 /// peripheral is not a broken firmware, and the board stays reachable for
-/// /api/diag.
+/// /api/diag. A NotRun from here drops the hour the confirm cycle counts, so
+/// the hour starts again once the peripheral passes.
 [[nodiscard]] boot::CheckResult confirmResultOf(
     Outcome outcome, Registrations registrations) noexcept;
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FA6E-9692-74C8-3404
+// uses-cert: stamp-file GOLD FD9B-CBFE-64FC-DC93
 /// @file
 /// Host tests of the peripherals added to the boot self-test, judged by the
 /// real confirm policy.
@@ -7,6 +7,7 @@
 
 #include "boot/boot_confirm_policy.hpp"
 #include "boot/boot_constants.hpp"
+#include "confirm_cycle_rig.hpp"
 #include "instant_at.hpp"
 #include "diag/self_test_with_peripherals.hpp"
 #include "diag_fakes.hpp"
@@ -16,6 +17,13 @@
 namespace {
 
 using diag::Outcome;
+using diag_test::CycleRig;
+using diag_test::FakeSelfTest;
+using diag_test::kHalfMs;
+using diag_test::kStartMs;
+using diag_test::kWindowMs;
+using diag_test::Link;
+using diag_test::Trouble;
 
 /// Everything the owner and the analog domain can give: the full hour, the
 /// consent and the recorded stable boot.
@@ -23,37 +31,14 @@ constexpr boot::ConfirmEvidence kFullEvidence{boot::kConfirmAnalogWindow,
                                               boot::ConfirmConsent::Granted,
                                               boot::StableWrite::Recorded};
 
-/// The confirm window as an uptime.
-constexpr auto kWindowMs =
-    core::convertTo<core::ms>(boot::kConfirmAnalogWindow);
+constexpr auto kTroubles =
+    std::to_array({Trouble::Failed, Trouble::NotRun, Trouble::Stale});
 
-/// The chapter 1 self-test: its six checks pass, the peripherals are unset.
-// uses-cert: stamp GOLD D0E3-14F9-0D83-7631
-class FakeSelfTest final : public boot::ISelfTestSource {
-public:
-    /// Report the next read returns.
-    boot::SelfTestReport stored = sixPassed();
-    /// Number of rechecks so far.
-    int rechecks = 0;
-
-    // uses-cert: stamp GOLD 81EF-56A6-6A30-225F
-    [[nodiscard]] boot::SelfTestReport report() const override
-    {
-        return stored;
-    }
-
-    // uses-cert: stamp GOLD 398D-DD69-DBC3-549B
-    void recheck() override { ++rechecks; }
-
-private:
-    // uses-cert: stamp GOLD AF14-B184-B869-8A6F
-    static boot::SelfTestReport sixPassed()
-    {
-        boot::SelfTestReport report = fixtures::passedReport();
-        report.record(boot::CheckId::Peripherals, boot::CheckResult::NotRun);
-        return report;
-    }
-};
+/// The checks of the boot self-test, without the peripherals.
+constexpr auto kBootChecks = std::to_array(
+    {boot::CheckId::Nvs, boot::CheckId::Wifi, boot::CheckId::HttpLoopback,
+     boot::CheckId::TaskHeartbeat, boot::CheckId::GuardWrite,
+     boot::CheckId::SafeSlotPresent});
 
 /// What the product policy decides on a healthy, mature board.
 // uses-cert: stamp GOLD 6C9D-AC5D-6975-CBFE
@@ -222,5 +207,144 @@ TEST(SelfTestWithPeripherals, AnyOtherFailedCheckIsNotConfirmed)
         filled.checks[at].outcome = Outcome::Failed;
         EXPECT_EQ(decisionFor(filled.registry), boot::ConfirmDecision::Wait)
             << diag::kPeripheralCheckNames[at];
+    }
+}
+
+/// A check that fails, does not run or goes stale in the hour drops the
+/// count: nothing is confirmed when the first hour would have ended.
+// uses-cert: stamp GOLD 0614-2C6A-8F35-E11B
+TEST(SelfTestWithPeripherals, ATroubleInTheHourDropsTheCount)
+{
+    for (const auto trouble : kTroubles) {
+        CycleRig rig;
+        rig.stepAt(kStartMs);
+        rig.spoil(trouble);
+        rig.stepAt(kHalfMs);
+        EXPECT_EQ(rig.shownAt(kHalfMs).value(), 0);
+        rig.mend();
+        rig.stepAt(kHalfMs + boot::kConfirmPoll);
+        rig.stepAt(kWindowMs);
+        EXPECT_EQ(rig.confirms(), 0U);
+        EXPECT_EQ(rig.rejects(), 0U);
+    }
+}
+
+/// After the trouble a whole new hour, counted from the pass, confirms.
+// uses-cert: stamp GOLD 9348-B6B4-1919-724D
+TEST(SelfTestWithPeripherals, AfterATroubleOnlyAWholeNewHourConfirms)
+{
+    for (const auto trouble : kTroubles) {
+        CycleRig rig;
+        rig.stepAt(kStartMs);
+        rig.spoil(trouble);
+        rig.stepAt(kHalfMs);
+        rig.mend();
+        const auto back = kHalfMs + boot::kConfirmPoll;
+        rig.stepAt(back);
+        rig.stepAt(back + kWindowMs - boot::kConfirmPoll);
+        EXPECT_EQ(rig.confirms(), 0U);
+        rig.stepAt(back + kWindowMs);
+        EXPECT_EQ(rig.confirms(), 1U);
+    }
+}
+
+/// A module that answers late at the start blocks nothing: the hour begins
+/// at the first instant with everything passed.
+// uses-cert: stamp GOLD 5F5B-A2C0-312A-4999
+TEST(SelfTestWithPeripherals, ALateModuleIsConfirmedAnHourAfterItPasses)
+{
+    for (const auto trouble : {Trouble::Failed, Trouble::NotRun}) {
+        CycleRig rig;
+        rig.spoil(trouble);
+        rig.stepAt(kStartMs);
+        rig.stepAt(boot::kConfirmPoll);
+        rig.mend();
+        const auto green = boot::kRecheckPeriod;
+        rig.stepAt(green);
+        rig.stepAt(kWindowMs);
+        EXPECT_EQ(rig.confirms(), 0U);
+        rig.stepAt(green + kWindowMs);
+        EXPECT_EQ(rig.confirms(), 1U);
+    }
+}
+
+/// A peripheral that stays failed for hours is waited for: no rejection.
+// uses-cert: stamp GOLD 1701-8BB3-3555-CD79
+TEST(SelfTestWithPeripherals, AFailedPeripheralNeverRejects)
+{
+    CycleRig rig;
+    rig.spoil(Trouble::Failed);
+    for (const auto now : {kStartMs, kHalfMs, kWindowMs, kWindowMs * 2}) {
+        rig.stepAt(now);
+    }
+    EXPECT_EQ(rig.confirms(), 0U);
+    EXPECT_EQ(rig.rejects(), 0U);
+}
+
+/// The informative U7 leaves the count alone.
+// uses-cert: stamp GOLD ACAB-B437-772B-CAB5
+TEST(SelfTestWithPeripherals, AFailedU7DoesNotDropTheCount)
+{
+    CycleRig rig;
+    rig.stepAt(kStartMs);
+    rig.filled.checks[diag_test::kU7At].outcome = Outcome::Failed;
+    rig.stepAt(kHalfMs);
+    rig.stepAt(kWindowMs);
+    EXPECT_EQ(rig.confirms(), 1U);
+}
+
+/// A Wi-Fi outage in the middle of the hour drops nothing: the first hour
+/// still confirms.
+// uses-cert: stamp GOLD 4F30-5D09-B3A4-96A3
+TEST(SelfTestWithPeripherals, AWifiOutageInTheHourKeepsTheCount)
+{
+    CycleRig rig;
+    rig.stepAt(kStartMs);
+    rig.setWifi(Link::Down);
+    const auto back = kHalfMs + diag_test::kWifiOutage;
+    for (auto now = kHalfMs; now < back; now = now + boot::kConfirmPoll) {
+        rig.stepAt(now);
+    }
+    EXPECT_EQ(core::convertTo<core::ms>(rig.shownAt(back)), back);
+    rig.setWifi(Link::Up);
+    rig.stepAt(back);
+    rig.stepAt(kWindowMs - boot::kConfirmPoll);
+    EXPECT_EQ(rig.confirms(), 0U);
+    rig.stepAt(kWindowMs);
+    EXPECT_EQ(rig.confirms(), 1U);
+}
+
+/// With the Wi-Fi down when the hour ends nothing is confirmed until it is
+/// back, and no new hour is asked.
+// uses-cert: stamp GOLD E172-E59D-46C4-EC09
+TEST(SelfTestWithPeripherals, WithoutWifiAtTheEndOfTheHourItWaitsForIt)
+{
+    CycleRig rig;
+    rig.stepAt(kStartMs);
+    rig.setWifi(Link::Down);
+    rig.stepAt(kWindowMs - diag_test::kWifiOutage);
+    rig.stepAt(kWindowMs);
+    EXPECT_EQ(rig.confirms(), 0U);
+    EXPECT_EQ(rig.rejects(), 0U);
+    rig.setWifi(Link::Up);
+    rig.stepAt(kWindowMs + boot::kConfirmPoll);
+    EXPECT_EQ(rig.confirms(), 1U);
+}
+
+/// A boot check that has not run when the hour ends holds the confirm until
+/// it passes, without a new hour.
+// uses-cert: stamp GOLD EF79-EDF8-2284-EFBA
+TEST(SelfTestWithPeripherals, ABootCheckNotRunHoldsTheConfirmNotTheHour)
+{
+    for (const auto check : kBootChecks) {
+        CycleRig rig;
+        rig.stepAt(kStartMs);
+        rig.inner.stored.record(check, boot::CheckResult::NotRun);
+        rig.stepAt(kWindowMs);
+        EXPECT_EQ(rig.confirms(), 0U);
+        EXPECT_EQ(rig.rejects(), 0U);
+        rig.inner.stored.record(check, boot::CheckResult::Passed);
+        rig.stepAt(kWindowMs + boot::kConfirmPoll);
+        EXPECT_EQ(rig.confirms(), 1U);
     }
 }

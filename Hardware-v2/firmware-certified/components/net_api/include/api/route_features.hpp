@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 070E-C08B-AF5A-85DA
+// uses-cert: stamp-file GOLD 82DD-0256-91BE-9BE3
 /// @file
 /// The feature each route table stands for, and the features the composition
 /// registered, so that a client learns what the radio serves.
 #pragma once
 
+#include <algorithm>
 #include <array>
 #include <bitset>
 #include <cstddef>
@@ -31,6 +32,7 @@ enum class Feature : std::uint8_t {
     RadioTools,
     Dsp,
     Bluetooth,
+    Speaker,
     Page,
     Update
 };
@@ -38,7 +40,70 @@ enum class Feature : std::uint8_t {
 /// The name of each feature, indexed by its value.
 constexpr auto kFeatureNames = std::to_array<std::string_view>(
     {"tuner", "stations", "audio", "diag", "analog", "wifi", "system",
-     "timer", "clock", "radio_tools", "dsp", "bluetooth", "page", "update"});
+     "timer", "clock", "radio_tools", "dsp", "bluetooth", "speaker",
+     "page", "update"});
+
+/// Same path and method.
+// uses-cert: stamp GOLD 2E9D-453C-370B-FD7D
+[[nodiscard]] constexpr bool sameRow(const ApiRoute& left,
+                                     const ApiRoute& right)
+{
+    return left.method == right.method &&
+           std::string_view(left.path) == right.path;
+}
+
+/// The rows the speaker screen of the app calls, as its contract lists
+/// them; the command of each is the one of its Bluetooth table.
+constexpr auto kSpeakerContract = std::to_array<ApiRoute>({
+    {kBtStatusPath, boot::HttpMethod::Get, {}},
+    {kBtSpeakerPath, boot::HttpMethod::Get, {}},
+    {kBtScanPath, boot::HttpMethod::Post, {}},
+    {kBtConnectPath, boot::HttpMethod::Post, {}},
+    {kBtReconnectPath, boot::HttpMethod::Post, {}},
+    {kBtDisconnectPath, boot::HttpMethod::Post, {}},
+    {kBtSpeakerPath, boot::HttpMethod::Delete, {}},
+});
+
+/// True for a row of the contract of the speaker screen.
+// uses-cert: stamp GOLD 7316-80B3-C46A-B411
+[[nodiscard]] constexpr bool inSpeakerContract(const ApiRoute& route)
+{
+    return std::ranges::any_of(kSpeakerContract, [&route](const auto& row) {
+        return sameRow(row, route);
+    });
+}
+
+/// Every Bluetooth row, the short and the long ones.
+constexpr auto kAllBluetoothRoutes =
+    joinRows(kBluetoothRoutes, kBluetoothLongRoutes);
+
+/// The Bluetooth rows of the speaker screen.
+// uses-cert: stamp GOLD 7C69-4F44-198D-C334
+[[nodiscard]] constexpr auto speakerRows()
+{
+    std::array<ApiRoute, kSpeakerContract.size()> rows{};
+    std::ranges::copy_if(kAllBluetoothRoutes, rows.begin(),
+                         inSpeakerContract);
+    return rows;
+}
+
+/// The Bluetooth rows the speaker screen does not call.
+// uses-cert: stamp GOLD 9138-CB32-273B-D37A
+[[nodiscard]] constexpr auto otherBluetoothRows()
+{
+    std::array<ApiRoute,
+               kAllBluetoothRoutes.size() - kSpeakerContract.size()>
+        rows{};
+    std::ranges::remove_copy_if(kAllBluetoothRoutes, rows.begin(),
+                                inSpeakerContract);
+    return rows;
+}
+
+/// The routes of the speaker screen: the feature "speaker".
+constexpr auto kSpeakerRoutes = speakerRows();
+
+/// The routes of the feature "bluetooth".
+constexpr auto kOtherBluetoothRoutes = otherBluetoothRows();
 
 /// One route table and its feature.
 // uses-cert: stamp GOLD 636E-8F53-2B08-6C4F
@@ -49,7 +114,7 @@ struct RouteGroup {
     std::span<const ApiRoute> routes;
 };
 
-/// Every route table, in the order kApiRouteTable joins them.
+/// Every route table; the two of Bluetooth are split by feature.
 constexpr auto kRouteGroups = std::to_array<RouteGroup>({
     {Feature::Tuner, kTunerRoutes},
     {Feature::Audio, kAudioRoutes},
@@ -63,45 +128,49 @@ constexpr auto kRouteGroups = std::to_array<RouteGroup>({
     {Feature::RadioTools, kRadioRoutes},
     {Feature::Dsp, kDspRoutes},
     {Feature::Dsp, kDspEepromRoutes},
-    {Feature::Bluetooth, kBluetoothRoutes},
+    {Feature::Speaker, kSpeakerRoutes},
+    {Feature::Bluetooth, kOtherBluetoothRoutes},
     {Feature::RadioTools, kSlideRoutes},
     {Feature::Page, kRootPageRoutes},
     {Feature::Update, kUpdatePageRoutes},
     {Feature::Wifi, kSetupPageRoutes},
     {Feature::Wifi, kWifiLongRoutes},
     {Feature::Tuner, kTunerLongRoutes},
-    {Feature::Bluetooth, kBluetoothLongRoutes},
 });
 
-/// Same path and method.
-// uses-cert: stamp GOLD 2E9D-453C-370B-FD7D
-[[nodiscard]] constexpr bool sameRow(const ApiRoute& left,
-                                     const ApiRoute& right)
+/// How many rows of the groups are this one.
+// uses-cert: stamp GOLD 8418-2FE1-977D-1F22
+[[nodiscard]] constexpr std::size_t timesGrouped(
+    std::span<const RouteGroup> groups, const ApiRoute& route)
 {
-    return left.method == right.method &&
-           std::string_view(left.path) == right.path;
+    std::size_t times = 0;
+    for (const RouteGroup& group : groups) {
+        times += static_cast<std::size_t>(std::ranges::count_if(
+            group.routes, [&route](const ApiRoute& other) {
+                return sameRow(route, other);
+            }));
+    }
+    return times;
 }
 
-/// True when the tables of the groups, one after the other, are the table:
-/// each of its tables then has exactly one feature.
-// uses-cert: stamp GOLD B954-6946-4329-F301
+/// True when the groups hold the rows of the table and no other, each row
+/// once: each route then has exactly one feature.
+// uses-cert: stamp GOLD 35CB-15ED-6DD6-73CD
 [[nodiscard]] constexpr bool groupsCoverTable(
     std::span<const RouteGroup> groups, std::span<const ApiRoute> table)
 {
-    std::size_t next = 0;
+    std::size_t rows = 0;
     for (const RouteGroup& group : groups) {
-        for (const ApiRoute& route : group.routes) {
-            if (next == table.size() || !sameRow(route, table[next])) {
-                return false;
-            }
-            ++next;
-        }
+        rows += group.routes.size();
     }
-    return next == table.size();
+    return rows == table.size() &&
+           std::ranges::all_of(table, [groups](const ApiRoute& route) {
+               return timesGrouped(groups, route) == 1;
+           });
 }
 
 static_assert(groupsCoverTable(kRouteGroups, kApiRouteTable),
-              "every route table has exactly one feature");
+              "every route has exactly one feature");
 
 /// The features of the groups the composition registered. A group is added
 /// when its routes are, before the server answers; a table that exists but

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EA4A-D9DC-361F-D133
+// uses-cert: stamp-file GOLD A1F8-1A43-509D-F647
 /// @file
 /// JSON of the Bluetooth routes, as the legacy firmware wrote it.
 #pragma once
@@ -15,7 +15,7 @@
 
 namespace api {
 
-/// {"booted","pairing","a2dp","device_name","auto_reconnect"}.
+/// {"booted","pairing","a2dp","device_name","auto_reconnect","job"}.
 [[nodiscard]] std::string serializeBtStatus(const BtStatusView& view);
 
 /// {"devices":[{"index","mac","name"}]}.
@@ -29,6 +29,9 @@ namespace api {
 /// {"configured":false}, or {"configured":true,"mac","name"}.
 [[nodiscard]] std::string serializeBtSpeaker(
     const std::optional<BtSpeaker>& speaker);
+
+/// {"status":"ok","unpaired":bool} of a forgotten speaker.
+[[nodiscard]] std::string serializeBtForgotten(BtUnpairing unpairing);
 
 /// {"codec":word}.
 [[nodiscard]] std::string serializeA2dpCodec(A2dpCodec codec);
