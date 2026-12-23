@@ -151,7 +151,8 @@ add_library(boot_core
   ../components/boot_core/src/app_identity.cpp
   ../components/boot_core/src/board_ap_secret.cpp
   ../components/boot_core/src/no_access_path_policy.cpp
-  ../components/boot_core/src/safe_copy_credentials.cpp)
+  ../components/boot_core/src/safe_copy_credentials.cpp
+  ../components/boot_core/src/joined_network_record.cpp)
 target_include_directories(boot_core PUBLIC ../components/boot_core/include)
 target_link_libraries(boot_core PUBLIC core)
 
@@ -4039,3 +4040,10 @@ target_link_libraries(safe_copy_credentials_tests PRIVATE boot_core
   GTest::gtest_main)
 add_test(NAME safe_copy_credentials_tests
   COMMAND safe_copy_credentials_tests)
+
+add_executable(joined_network_record_tests
+  boot_core/joined_network_record_tests.cpp)
+target_link_libraries(joined_network_record_tests PRIVATE boot_core
+  GTest::gtest_main)
+add_test(NAME joined_network_record_tests
+  COMMAND joined_network_record_tests)

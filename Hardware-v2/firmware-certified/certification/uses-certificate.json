@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 3127
+      "gold": 3130
     },
     "class": {
-      "gold": 3497
+      "gold": 3499
     },
     "function": {
-      "gold": 12956
+      "gold": 12965
     }
   },
   "failures": {},
@@ -15497,6 +15497,58 @@
     },
     {
       "kind": "module",
+      "name": "components/boot_core/include/boot/joined_network_record.hpp",
+      "path": "components/boot_core/include/boot/joined_network_record.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        41
+      ],
+      "sha256": "9e4a4719772e4ebc8127a4a997437ce51f5a2bfde50f684381045cf0cd4bc514",
+      "metrics": {
+        "length_lines": 39,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "C245-6C46-A6EA-E12E",
+      "children": [
+        {
+          "kind": "class",
+          "name": "boot::JoinedNetworkRecord",
+          "path": "components/boot_core/include/boot/joined_network_record.hpp",
+          "language": "cpp",
+          "lines": [
+            21,
+            39
+          ],
+          "sha256": "f0d6b7b4418e3f15b7bc8ba0fed9eac8440891d45257981a43bd2b145b89805e",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 4,
+            "length_lines": 19,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 4
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2ADC-67B0-6AAC-50EF",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/boot_core/include/boot/json_constants.hpp",
       "path": "components/boot_core/include/boot/json_constants.hpp",
       "language": "cpp",
@@ -25007,6 +25059,193 @@
     },
     {
       "kind": "module",
+      "name": "components/boot_core/src/joined_network_record.cpp",
+      "path": "components/boot_core/src/joined_network_record.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        32
+      ],
+      "sha256": "18d57d14282812324cdca2e1bd60f334b2c1ad29352035365f1032901125c92b",
+      "metrics": {
+        "length_lines": 30,
+        "max_line_width": 72,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "9F91-790B-1646-8E42",
+      "children": [
+        {
+          "kind": "class",
+          "name": "boot::JoinedNetworkRecord",
+          "path": "components/boot_core/src/joined_network_record.cpp",
+          "language": "cpp",
+          "lines": [
+            9,
+            30
+          ],
+          "sha256": "80223994a210a4b50e80de65a3a518ebc63cf2632536533df7e379e54cb1dc6d",
+          "metrics": {
+            "length_lines": 21
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "EA9A-77FA-E83E-B949",
+          "children": [
+            {
+              "kind": "function",
+              "name": "boot::JoinedNetworkRecord::keep",
+              "path": "components/boot_core/src/joined_network_record.cpp",
+              "language": "cpp",
+              "lines": [
+                9,
+                13
+              ],
+              "sha256": "0164fd064d68e37777aad9f3d4b3e6889d038fd69d851aeb3a2d467f03e35c17",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 66,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "A0C9-18C1-B12B-0E87",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "boot::JoinedNetworkRecord::forget",
+              "path": "components/boot_core/src/joined_network_record.cpp",
+              "language": "cpp",
+              "lines": [
+                15,
+                18
+              ],
+              "sha256": "9e106bb6993c7a7ebedf8132c27740749f6f4c9118511b6aaa3efd6bad625669",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 43,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "B818-5D4C-AB1F-F8F7",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "boot::JoinedNetworkRecord::credentials",
+              "path": "components/boot_core/src/joined_network_record.cpp",
+              "language": "cpp",
+              "lines": [
+                20,
+                24
+              ],
+              "sha256": "2fa0a2e1d3a04c54abac3246a7ed1ffb6953d81d3faba6e28c5f1b6b2f2546d1",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 72,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "CE86-E091-5BC0-0785",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "boot::JoinedNetworkRecord::generation",
+              "path": "components/boot_core/src/joined_network_record.cpp",
+              "language": "cpp",
+              "lines": [
+                27,
+                30
+              ],
+              "sha256": "7f0c62a9f9a04456d9d1e3428a9373cf304684b1cd501826ca8fda900ac5a8b6",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 4,
+                "max_line_width": 63,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2260-0377-D1D8-F3DD",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/boot_core/src/json_writer.cpp",
       "path": "components/boot_core/src/json_writer.cpp",
       "language": "cpp",
@@ -29005,7 +29244,7 @@
       "language": "cpp",
       "lines": [
         2,
-        77
+        85
       ],
       "sha256": "139421f226a396a40b006c32cc21bb57fba65edb25663dfeefb08a9c90fd070b",
       "metrics": {
@@ -29028,8 +29267,8 @@
           "path": "components/boot_core/src/safe_copy_credentials.cpp",
           "language": "cpp",
           "lines": [
-            16,
-            19
+            17,
+            20
           ],
           "sha256": "35728619b969bdaba5216aaa4ce6f2af12458138e9608dcee13f9ba7ab77c495",
           "metrics": {
@@ -29063,8 +29302,8 @@
           "path": "components/boot_core/src/safe_copy_credentials.cpp",
           "language": "cpp",
           "lines": [
-            22,
-            26
+            24,
+            28
           ],
           "sha256": "d91dce0c71452cba5fa802ab15461417ad46fc25463d1096bd348c04b647384d",
           "metrics": {
@@ -29098,8 +29337,8 @@
           "path": "components/boot_core/src/safe_copy_credentials.cpp",
           "language": "cpp",
           "lines": [
-            29,
-            36
+            32,
+            39
           ],
           "sha256": "36444ea4a9f3eb1b0bb090772957f7cededb10e521f8b939a064377691efe2ef",
           "metrics": {
@@ -29133,8 +29372,8 @@
           "path": "components/boot_core/src/safe_copy_credentials.cpp",
           "language": "cpp",
           "lines": [
-            39,
-            43
+            43,
+            47
           ],
           "sha256": "84c7588d8700f6fd3011075bd2ba1b63d1d8e615b06614faecbab5f2b0a6fcb0",
           "metrics": {
@@ -29168,8 +29407,8 @@
           "path": "components/boot_core/src/safe_copy_credentials.cpp",
           "language": "cpp",
           "lines": [
-            47,
-            68
+            52,
+            75
           ],
           "sha256": "7125b60e5bd12dd987a9519eef41d4a6e674fd8b67d82a66d5901eb0c0faf463",
           "metrics": {
@@ -29187,8 +29426,8 @@
               "path": "components/boot_core/src/safe_copy_credentials.cpp",
               "language": "cpp",
               "lines": [
-                47,
-                58
+                52,
+                63
               ],
               "sha256": "41fde73377d3267c9cf8ce9e9fb796ff8f93e91140e58944e7b1135c15b250d5",
               "metrics": {
@@ -29222,8 +29461,8 @@
               "path": "components/boot_core/src/safe_copy_credentials.cpp",
               "language": "cpp",
               "lines": [
-                60,
-                63
+                66,
+                69
               ],
               "sha256": "6e3e01ddf2cbb871ab50173644155b4e1c87422308ff76ceca73d5969731d436",
               "metrics": {
@@ -29257,8 +29496,8 @@
               "path": "components/boot_core/src/safe_copy_credentials.cpp",
               "language": "cpp",
               "lines": [
-                65,
-                68
+                72,
+                75
               ],
               "sha256": "c0ddd64b87d93213e744b467cfac9cdc8f62aa3d0525dc79c6709109e52aa1b4",
               "metrics": {
@@ -29294,8 +29533,8 @@
           "path": "components/boot_core/src/safe_copy_credentials.cpp",
           "language": "cpp",
           "lines": [
-            70,
-            75
+            78,
+            83
           ],
           "sha256": "5db972442f65155b139c9ef8c0bde1d374bcd2cc2d4be01c6714f63a54af0b50",
           "metrics": {
@@ -327223,6 +327462,207 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/boot_core/joined_network_record_tests.cpp",
+      "path": "host_tests/boot_core/joined_network_record_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        60
+      ],
+      "sha256": "29c921dfea8c9ec714060f22708ca044966fd2cb2e5f4f5c20b1a3192d4420ac",
+      "metrics": {
+        "length_lines": 54,
+        "max_line_width": 54,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "3778-3485-BF32-9199",
+      "children": [
+        {
+          "kind": "function",
+          "name": "named",
+          "path": "host_tests/boot_core/joined_network_record_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            12,
+            15
+          ],
+          "sha256": "115b03f9dba55cd3509b4c269bb30c5ef137f175301c56ba150d0647cedb9429",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 4,
+            "max_line_width": 52,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9B8E-AFF8-B7AE-836F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(JoinedNetworkRecord,StartsEmpty)",
+          "path": "host_tests/boot_core/joined_network_record_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            20,
+            25
+          ],
+          "sha256": "7c3804389f7ea432a253b366d611251f0886a06986983d9ae05d081d43e0c1e0",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 51,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B8CA-17C7-11CC-5246",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(JoinedNetworkRecord,KeepsTheLastNetwork)",
+          "path": "host_tests/boot_core/joined_network_record_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            28,
+            37
+          ],
+          "sha256": "210d5bee8ef31760067cced4d719df96b22ffc0e6e18eee1a1bf3b2de11e8ac7",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 54,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DEAC-0D62-CFDD-1FC2",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(JoinedNetworkRecord,EveryKeepIsANewGeneration)",
+          "path": "host_tests/boot_core/joined_network_record_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            40,
+            49
+          ],
+          "sha256": "c45b1743e458d9a359d1ca2dfe92dbdaa767428f4b8019a50ebcdf63bdf8b865",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 52,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "2E7B-5893-8D70-8039",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(JoinedNetworkRecord,ForgetsTheNetwork)",
+          "path": "host_tests/boot_core/joined_network_record_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            52,
+            60
+          ],
+          "sha256": "4023860cd2358d188e1282b80ba2e7f7317a46ba17a105e2ae8da3006761cede",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 51,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1D4E-8712-5214-440F",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/boot_core/json_writer_test_constants.hpp",
       "path": "host_tests/boot_core/json_writer_test_constants.hpp",
       "language": "cpp",
@@ -623492,5 +623932,5 @@
       ]
     }
   ],
-  "certificate_id": "A9A1-5A29-CBD5-835D"
+  "certificate_id": "D9FF-F721-0B49-F8AA"
 }
