@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0C4D-597E-582E-3701
+// uses-cert: stamp-file GOLD 187F-4158-7590-75D9
 /// @file
 /// The endpoints of the analog domain: power it and store the preference.
 /// Every change goes through the command layer, which alone creates tokens.
@@ -48,7 +48,7 @@ struct AnalogAutoPorts {
 /// POST /api/analog/on or off. The body is not read. Success answers
 /// {"status":"on"} or "off"; a failure of the command answers 403
 /// forbidden (Denied), 409 ota_in_progress, 409 charge_not_safe
-/// (NotPowered) or 500 pin_error (any other).
+/// (NotPowered), 409 battery_critical or 500 pin_error (any other).
 // uses-cert: stamp GOLD 2E29-7C8D-83E6-5061
 class AnalogPowerEndpoint final : public boot::IEndpoint {
 public:

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0517-F6A3-4CEF-529B
+// uses-cert: stamp-file GOLD 4464-B513-5C43-5EBC
 /// @file
 /// Explicit command control of the analog domain.
 #pragma once
@@ -10,6 +10,7 @@
 #include "platform/analog_gate.hpp"
 #include "platform/explicit_command.hpp"
 #include "platform/platform_error.hpp"
+#include "power/battery_state.hpp"
 #include "power/boot_preset.hpp"
 #include "power/charge_safety.hpp"
 #include "power/i_analog_control.hpp"
@@ -17,20 +18,22 @@
 
 namespace power {
 
-/// What the control knows about the stored preference. Both outlive it.
-// uses-cert: stamp GOLD 37C0-94AE-9FF9-0478
+/// What the control reads before a power-on. All of it outlives it.
+// uses-cert: stamp GOLD 5F23-5CC8-D2B4-85DD
 struct PresetSources {
     /// The stored automatic power-on preference.
     const IAnalogPreference& preference;
     /// Whether the boot preset is over.
     BootPresetLatch& latch;
+    /// Whether a critical battery holds the domain off.
+    const BatteryLatch& battery;
 };
 
 /// Switches the analog domain with a command token, through the gate only.
 /// Nothing is stored here: after a reboot the domain is off until a token
 /// powers it. Any task may command it: a command and its check of the boot
 /// preset run as one.
-// uses-cert: stamp GOLD DF69-4930-B714-D153
+// uses-cert: stamp GOLD 3CC3-386B-A2A2-2B76
 class AnalogControl final : public IAnalogControl {
 public:
     /// Takes the gate, which outlives the control, the outcome of the
@@ -43,8 +46,9 @@ public:
     {
     }
 
-    /// NotPowered when the charging is not safe and Denied for the boot
-    /// preset once it is over, both without asking the gate; otherwise the
+    /// NotPowered when the charging is not safe, BatteryCritical while the
+    /// battery holds the domain off and Denied for the boot preset once it
+    /// is over, all without asking the gate; otherwise the
     /// answer of the gate. A boot preset that succeeds is over. A refusal
     /// is remembered and an accepted command forgets it. When the command
     /// takes the domain from off to on, its source becomes the origin.

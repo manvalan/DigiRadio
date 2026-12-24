@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8D45-69EC-B2DB-30DF
+// uses-cert: stamp-file GOLD 5D8E-FE26-ED51-A059
 /// @file
 /// Host tests of the status shared between the services and HTTP tasks.
 
@@ -85,6 +85,26 @@ TEST(PowerStatusCell, NeverMixesTwoRoundsAcrossTasks)
         if (seen.has_value()) {
             EXPECT_FALSE(isMixed(*seen));
         }
+    }
+    writer.join();
+}
+
+// uses-cert: stamp GOLD BCE4-B460-1673-92AD
+TEST(PowerStatusCell, CopiesTheBatteryStateWithTheRoundAcrossTasks)
+{
+    power::PowerStatusCell cell;
+    cell.onBattery(power::BatteryState::Low);
+    cell.onRound(statusOf(ChargerHealth::Ok, BatteryFitted::Yes), {});
+    std::thread writer{[&cell] {
+        for (int round = 0; round < power_test::kConcurrentRounds; ++round) {
+            cell.onBattery(power::BatteryState::Critical);
+            cell.onBattery(power::BatteryState::Low);
+        }
+    }};
+    for (int read = 0; read < power_test::kConcurrentRounds; ++read) {
+        const auto seen = cell.report().value();
+        EXPECT_NE(seen.battery, power::BatteryState::Unknown);
+        EXPECT_EQ(seen.status.charger, ChargerHealth::Ok);
     }
     writer.join();
 }
