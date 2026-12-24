@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CC07-0CA8-032E-0CDE
+// uses-cert: stamp-file GOLD BF79-721E-2B2D-741A
 /// @file
 /// What the filesystem service publishes and answers.
 #pragma once
@@ -56,6 +56,9 @@ enum class FsRequestError : std::uint8_t {
     AlreadyRunning,
     /// A firmware update is being received.
     OtaInProgress,
+    /// The battery is too low: a cut format leaves a part neither blank nor
+    /// mountable.
+    BatteryLow,
 };
 
 }  // namespace storage

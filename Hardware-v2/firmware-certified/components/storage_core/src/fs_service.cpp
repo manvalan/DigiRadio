@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7529-D86A-261F-3670
+// uses-cert: stamp-file GOLD 0BA1-5566-1BB1-94EA
 /// @file
 /// Steps, requests and file calls of the filesystem service.
 #include "storage/fs_service.hpp"
@@ -53,17 +53,31 @@ platform::PlatformStatus formatted(FsMount& mount, FormatSlot& slot,
     return done;
 }
 
+/// Why the update or the power refuse a person's format, if they do. An
+/// image on trial does not: a person may format then.
+// uses-cert: stamp GOLD 5D44-C656-1F5C-2C4E
+std::optional<FsRequestError> guardRefusal(const FsGuards& guards)
+{
+    if (guards.ota.activity() == OtaActivity::Running) {
+        return FsRequestError::OtaInProgress;
+    }
+    if (guards.window.now() == FormatHold::LowPower) {
+        return FsRequestError::BatteryLow;
+    }
+    return std::nullopt;
+}
+
 /// Why a request cannot be kept, if it cannot.
-// uses-cert: stamp GOLD A525-39DA-B844-2CE6
+// uses-cert: stamp GOLD 6800-D18C-4827-695D
 std::optional<FsRequestError> refusal(
-    const platform::ExplicitCommand& command, const IOtaState& ota,
+    const platform::ExplicitCommand& command, const FsGuards& guards,
     const FsSnapshot& now)
 {
     if (!platform::isPersonCommand(command.source())) {
         return FsRequestError::NotAPerson;
     }
-    if (ota.activity() == OtaActivity::Running) {
-        return FsRequestError::OtaInProgress;
+    if (const auto why = guardRefusal(guards)) {
+        return why;
     }
     if (now.state == FsState::Formatting) {
         return FsRequestError::AlreadyRunning;
@@ -147,12 +161,12 @@ platform::PlatformStatus FsService::runFormat(FsJob job)
     return cleared(parts_.io, parts_.access.box(), done);
 }
 
-// uses-cert: stamp GOLD 504D-5A0F-1F4B-599C
+// uses-cert: stamp GOLD 063E-12BF-C01D-91FE
 std::expected<void, FsRequestError> FsService::requestFormat(
     const platform::ExplicitCommand& command)
 {
     const FsSnapshot now = parts_.access.box().read();
-    if (const auto why = refusal(command, parts_.guards.ota, now)) {
+    if (const auto why = refusal(command, parts_.guards, now)) {
         return std::unexpected{*why};
     }
     return slot_.put(command);

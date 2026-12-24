@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A3FA-93C3-547B-111B
+// uses-cert: stamp-file GOLD 0266-A6F8-631E-0305
 /// @file
 /// POST /api/fs/format over a fake port.
 
@@ -83,6 +83,15 @@ TEST_F(FsFormatEndpointTest, ARefusalOfThePortIsAConflictOrUnavailable)
     EXPECT_EQ(post(kConfirmed).status, HttpStatus::Conflict);
     port.answer = std::unexpected{api::PortFailure::Unavailable};
     EXPECT_EQ(post(kConfirmed).status, HttpStatus::ServiceUnavailable);
+}
+
+// uses-cert: stamp GOLD 0EAD-E2AC-736C-9019
+TEST_F(FsFormatEndpointTest, ALowBatteryIsAConflictWithItsName)
+{
+    port.answer = std::unexpected{api::PortFailure::BatteryLow};
+    const auto response = post(kConfirmed);
+    EXPECT_EQ(response.status, HttpStatus::Conflict);
+    EXPECT_EQ(response.body, R"({"status":"error","reason":"battery_low"})");
 }
 
 // uses-cert: stamp GOLD 76EB-E8AD-C682-7ADB

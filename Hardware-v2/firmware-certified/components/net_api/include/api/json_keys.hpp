@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2802-B86C-F9CD-718F
+// uses-cert: stamp-file GOLD 490F-E037-5725-5554
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -352,6 +352,8 @@ constexpr std::string_view kOtaInProgress = "ota_in_progress";
 constexpr std::string_view kChargeNotSafe = "charge_not_safe";
 constexpr std::string_view kPinError = "pin_error";
 constexpr std::string_view kBatteryCritical = "battery_critical";
+/// Reason of a format refused on a battery too low for it.
+constexpr std::string_view kBatteryLow = "battery_low";
 
 /// Reasons of the Wi-Fi routes.
 constexpr std::string_view kInvalidSsid = "invalid_ssid";
