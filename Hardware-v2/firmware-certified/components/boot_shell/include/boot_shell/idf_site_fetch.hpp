@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F939-CB58-3F4C-479B
+// uses-cert: stamp-file GOLD EE70-43A5-0B69-D2D1
 /// @file
 /// The release site read over the HTTPS client seam.
 #pragma once
@@ -15,7 +15,7 @@
 namespace boot_shell {
 
 /// What the site is read through; the references outlive the adapter.
-// uses-cert: stamp GOLD C3C0-60F3-CF68-3295
+// uses-cert: stamp GOLD 5F8A-48BB-F977-7475
 struct SiteFetchParts {
     /// The HTTPS client.
     IEspSiteApi& api;
@@ -28,11 +28,11 @@ struct SiteFetchParts {
 
 /// Reads status 200 bodies of the site within kSiteFetchDeadline. One task
 /// at a time: the client has one request open.
-// uses-cert: stamp GOLD 864D-81E1-95C0-BBBA
+// uses-cert: stamp GOLD 201F-8EF6-F7DB-65EE
 class IdfSiteFetch final : public api::ISiteFetch {
 public:
     /// Reads through the given parts.
-    // uses-cert: stamp GOLD 1360-430B-CE5F-53EA
+    // uses-cert: stamp GOLD 3DE1-A8DD-8753-E7BA
     explicit IdfSiteFetch(const SiteFetchParts& parts) noexcept
         : parts_(parts)
     {

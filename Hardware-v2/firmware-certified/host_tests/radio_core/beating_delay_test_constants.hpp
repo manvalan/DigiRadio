@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2186-5690-38AC-3972
+// uses-cert: stamp-file GOLD D1AD-4F4E-7E62-672C
 /// @file
 /// Values of the heartbeat tests of the radio. Every value is synthetic.
 #pragma once

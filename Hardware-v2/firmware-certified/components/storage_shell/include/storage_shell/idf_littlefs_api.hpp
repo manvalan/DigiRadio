@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2000-6D9F-C288-47EB
+// uses-cert: stamp-file GOLD 1403-F780-DFEB-18CD
 /// @file
 /// ILittleFsApi over esp_littlefs and esp_flash. Compiled for the target
 /// only; formatEmpty is in littlefs_volume.cpp.
@@ -9,7 +9,7 @@
 namespace storage_shell {
 
 /// The calls as ESP-IDF and esp_littlefs offer them.
-// uses-cert: stamp GOLD 7C8E-490C-A059-8982
+// uses-cert: stamp GOLD 83CA-ACB4-102A-0468
 class IdfLittleFsApi final : public ILittleFsApi {
 public:
     [[nodiscard]] platform::PlatformResult<core::FlashRegion> extent(

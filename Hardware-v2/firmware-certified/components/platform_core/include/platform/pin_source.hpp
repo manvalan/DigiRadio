@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1F89-8F06-7793-A6C1
+// uses-cert: stamp-file GOLD F927-B070-88DF-2C64
 /// @file
 /// Interface that hands out the GPIO pins of the board by number.
 #pragma once
@@ -9,7 +9,7 @@
 namespace platform {
 
 /// The pins of the board, looked up by GPIO number.
-// uses-cert: stamp GOLD BBF3-EA25-B284-DCFB
+// uses-cert: stamp GOLD 71A5-0149-22DC-2FCA
 class IPinSource {
 public:
     /// Lets the concrete source release its resources.

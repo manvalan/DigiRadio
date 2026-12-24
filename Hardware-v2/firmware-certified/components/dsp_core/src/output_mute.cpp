@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7DC3-F382-BE97-470E
+// uses-cert: stamp-file GOLD 6FB5-FC62-CC03-8106
 /// @file
 /// Mute of the Bluetooth output.
 
@@ -8,7 +8,7 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD 6F2E-E73D-7ACE-E765
+// uses-cert: stamp GOLD 2986-107E-61D5-0E55
 std::expected<void, DspError> OutputMute::set(MuteState state)
 {
     const auto word = state == MuteState::Muted ? kMuteClosed : kMuteOpen;

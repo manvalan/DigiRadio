@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 191E-1625-70A2-3786
+// uses-cert: stamp-file GOLD C315-777A-F395-53F7
 /// @file
 /// Sample values of the sound and DSP contract tests.
 #pragma once

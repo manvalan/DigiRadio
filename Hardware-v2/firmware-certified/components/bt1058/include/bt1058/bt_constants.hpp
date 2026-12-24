@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4821-664F-1608-82A4
+// uses-cert: stamp-file GOLD D94E-DEB9-D88C-2D00
 /// @file
 /// Values of the FSC-BT1058 AT interface: the lines the board sends and the
 /// limits of the device name. Everything here is a fact of the module or of

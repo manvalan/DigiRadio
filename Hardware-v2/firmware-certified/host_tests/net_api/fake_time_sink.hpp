@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6B8D-587A-2702-4CA2
+// uses-cert: stamp-file GOLD E075-6774-4E4D-28C9
 /// @file
 /// A fake of the port that takes a sample of time.
 #pragma once
@@ -12,7 +12,7 @@
 namespace api_test {
 
 /// Records the samples offered and answers with the chosen refusal.
-// uses-cert: stamp GOLD E454-2BC9-A679-3FCD
+// uses-cert: stamp GOLD F9EC-C27E-2FAD-F9F7
 class FakeTimeSink final : public svc::ITimeSink {
 public:
     /// The samples offered, in order.
@@ -21,7 +21,7 @@ public:
     std::optional<svc::SyncRefusal> refusal;
 
     /// Records the sample and answers.
-    // uses-cert: stamp GOLD E7DC-0454-9E63-EE49
+    // uses-cert: stamp GOLD 8E99-EA26-CBB7-C6D1
     [[nodiscard]] std::expected<void, svc::SyncRefusal> offer(
         const svc::TimeSample& sample) override
     {

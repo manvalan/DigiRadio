@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AF21-3AD1-EC37-D93C
+// uses-cert: stamp-file GOLD F52E-F1F8-4009-53A5
 /// @file
 /// What GET /api/diag reports in this image: the identifier, the boot
 /// checks and the peripheral checks.
@@ -15,7 +15,7 @@
 namespace composition {
 
 std::expected<api::DiagReport, api::PortFailure>
-// uses-cert: stamp GOLD 5BD0-4A19-93F5-0710
+// uses-cert: stamp GOLD 9291-C2C6-8ADD-AF46
 BoardDiagSource::diagnostics() const
 {
     std::vector<api::DiagCheck> checks =

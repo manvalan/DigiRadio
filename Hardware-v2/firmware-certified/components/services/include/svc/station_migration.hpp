@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B382-479F-F7CE-A72A
+// uses-cert: stamp-file GOLD F558-A39E-8A9A-59C2
 /// @file
 /// Imports the legacy station list once, then loads the list.
 #pragma once
@@ -20,7 +20,7 @@ namespace svc {
 /// saved list, so an emptied or reset list is never imported again. While a
 /// read or a write fails the list is not loaded, so no change can be saved
 /// and hide the legacy stations.
-// uses-cert: stamp GOLD D6ED-D9E4-E22C-F206
+// uses-cert: stamp GOLD 5CC9-39EF-F964-221D
 class StationMigration final : public IStationLoad, public IMigrationStatus {
 public:
     /// The store of this firmware, the legacy reader and the list to load,

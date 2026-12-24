@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D653-7541-B6C1-0B01
+// uses-cert: stamp-file GOLD 880F-F02A-A602-BBA7
 /// @file
 /// GET and POST /api/clock over the view and the sink of the time.
 
@@ -24,7 +24,7 @@ using svc::SyncRefusal;
 using svc::TimeSource;
 
 /// The endpoint over its fakes.
-// uses-cert: stamp GOLD 8ABF-049A-7F8B-25E2
+// uses-cert: stamp GOLD 0C35-7AF1-D652-63B0
 struct Rig {
     api_test::FakeClockView clock;
     api_test::FakeTimeSink sink;
@@ -32,13 +32,13 @@ struct Rig {
     api_test::FakeCommandGate gate;
     api::ClockEndpoint endpoint{clock, sink, uptime, gate};
 
-    // uses-cert: stamp GOLD 578F-BE6F-6AD7-F2BC
+    // uses-cert: stamp GOLD 33E4-0517-21C8-E5A4
     boot::HttpResponse get()
     {
         return endpoint.handle(requestOf(HttpMethod::Get));
     }
 
-    // uses-cert: stamp GOLD C7E7-D2D2-C804-80D6
+    // uses-cert: stamp GOLD 4331-4706-93DA-2B4E
     boot::HttpResponse post(const char* body)
     {
         return endpoint.handle(requestOf(HttpMethod::Post, body));
@@ -46,7 +46,7 @@ struct Rig {
 };
 
 /// A state and source and the words the GET gives them.
-// uses-cert: stamp GOLD 5BC3-1114-A993-74E3
+// uses-cert: stamp GOLD E61C-921D-2E7E-D91F
 struct Words {
     ClockState state;
     TimeSource source;
@@ -65,7 +65,7 @@ constexpr auto kWords = std::to_array<Words>({
 });
 
 /// A refusal of the sink and the answer it gets.
-// uses-cert: stamp GOLD 3288-1F26-821F-CAE7
+// uses-cert: stamp GOLD 01B0-E972-0D38-BE3A
 struct Refused {
     SyncRefusal refusal;
     const char* body;
@@ -89,7 +89,7 @@ constexpr auto kBadTimes = std::to_array<const char*>({
 
 }  // namespace
 
-// uses-cert: stamp GOLD BE82-52E3-E9A0-21C3
+// uses-cert: stamp GOLD 322E-D328-F175-8A03
 TEST(ClockEndpoint, ASyncedClockGivesUtcAndTheRomeWeekHour)
 {
     Rig rig;
@@ -107,7 +107,7 @@ TEST(ClockEndpoint, ASyncedClockGivesUtcAndTheRomeWeekHour)
     EXPECT_EQ(rig.gate.asked, commands::CommandId::ClockRead);
 }
 
-// uses-cert: stamp GOLD E88E-07AF-9947-30F9
+// uses-cert: stamp GOLD 44C1-9432-B734-592D
 TEST(ClockEndpoint, AnUnknownTimeIsNullInEveryMember)
 {
     Rig rig;
@@ -118,7 +118,7 @@ TEST(ClockEndpoint, AnUnknownTimeIsNullInEveryMember)
     EXPECT_TRUE(rig.sink.offered.empty());
 }
 
-// uses-cert: stamp GOLD 0490-253B-AE67-75A6
+// uses-cert: stamp GOLD A585-D9EA-7392-237F
 TEST(ClockEndpoint, EveryStateAndSourceHasItsWord)
 {
     Rig rig;
@@ -129,7 +129,7 @@ TEST(ClockEndpoint, EveryStateAndSourceHasItsWord)
     }
 }
 
-// uses-cert: stamp GOLD 101A-3473-ADF7-ACE8
+// uses-cert: stamp GOLD 14A2-DC80-5E6A-B72B
 TEST(ClockEndpoint, APostOffersTheTimeOfTheAppTakenNow)
 {
     Rig rig;
@@ -146,7 +146,7 @@ TEST(ClockEndpoint, APostOffersTheTimeOfTheAppTakenNow)
     EXPECT_EQ(rig.gate.asked, commands::CommandId::ClockWrite);
 }
 
-// uses-cert: stamp GOLD 2DD8-693E-A64A-6262
+// uses-cert: stamp GOLD CDBA-E87B-E086-EF52
 TEST(ClockEndpoint, ARefusedSampleIsAConflict)
 {
     Rig rig;
@@ -160,7 +160,7 @@ TEST(ClockEndpoint, ARefusedSampleIsAConflict)
     }
 }
 
-// uses-cert: stamp GOLD B265-A773-7D56-64AE
+// uses-cert: stamp GOLD C3EE-54B1-69D1-8C84
 TEST(ClockEndpoint, ABadBodyOffersNothing)
 {
     Rig rig;
@@ -176,7 +176,7 @@ TEST(ClockEndpoint, ABadBodyOffersNothing)
     EXPECT_TRUE(rig.sink.offered.empty());
 }
 
-// uses-cert: stamp GOLD 1810-292C-D9D2-52AA
+// uses-cert: stamp GOLD 8EFE-80E2-30A3-39BA
 TEST(ClockEndpoint, ARefusedCommandAndOtherMethodsAreTurnedAway)
 {
     Rig rig;

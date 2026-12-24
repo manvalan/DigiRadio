@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4EC3-978B-B53E-613B
+// uses-cert: stamp-file GOLD F68D-B0E3-48DE-48C8
 /// @file
 /// What a driver needs from the scheduler to wait without blocking it.
 #pragma once
@@ -8,7 +8,7 @@
 namespace storage {
 
 /// Gives the processor away during a long wait.
-// uses-cert: stamp GOLD B4E1-9438-B579-1DB0
+// uses-cert: stamp GOLD D2B4-CF88-A141-7036
 class IYield {
 public:
     /// Lets the concrete object release its resources.
@@ -27,7 +27,7 @@ protected:
 };
 
 /// Monotonic millisecond clock. It may wrap around.
-// uses-cert: stamp GOLD 6C13-9667-C3B2-5BD4
+// uses-cert: stamp GOLD 7D6E-A9A6-3B62-4DFB
 class IClock {
 public:
     /// Lets the concrete object release its resources.

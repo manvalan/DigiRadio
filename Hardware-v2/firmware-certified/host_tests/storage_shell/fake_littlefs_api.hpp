@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6FFF-766B-AF0D-F0C2
+// uses-cert: stamp-file GOLD 190F-6D75-4D54-14F4
 /// @file
 /// Stand-ins for the attach, the library and the scheduler, sharing one
 /// log so that the order of erases and yields can be checked.
@@ -18,10 +18,10 @@
 namespace storage_test {
 
 /// Attach that answers one handle, or a failure.
-// uses-cert: stamp GOLD 95D4-FEDB-C949-0D01
+// uses-cert: stamp GOLD DDCC-F0A2-57D3-FF65
 class FakeAttach final : public storage::IFlashAttach {
 public:
-    // uses-cert: stamp GOLD DFC7-B824-2069-BD5E
+    // uses-cert: stamp GOLD F0A0-1B6D-D8E0-BA4D
     [[nodiscard]] platform::PlatformResult<storage::PartitionHandle> attach(
         const storage::JedecId& probed) override
     {
@@ -35,7 +35,7 @@ public:
 };
 
 /// What the reads saw and answer.
-// uses-cert: stamp GOLD 1F63-7981-1992-0E7C
+// uses-cert: stamp GOLD 7E70-593C-5906-BF54
 struct Reading {
     /// Addresses read, in order.
     std::vector<core::FlashOffset> offsets;
@@ -46,7 +46,7 @@ struct Reading {
 };
 
 /// What the erases saw and answer.
-// uses-cert: stamp GOLD 6ED7-A2D4-58BF-5854
+// uses-cert: stamp GOLD 828C-602D-923B-7842
 struct Erases {
     /// Blocks erased, in order.
     std::vector<core::FlashRegion> blocks;
@@ -57,17 +57,17 @@ struct Erases {
 };
 
 /// Library that logs each call and fails the ones it is told to.
-// uses-cert: stamp GOLD 4C41-2CB6-ED0A-37E7
+// uses-cert: stamp GOLD C616-779B-5D7E-7B9A
 class FakeLittleFs final : public storage_shell::ILittleFsApi {
 public:
-    // uses-cert: stamp GOLD ACCD-B0BD-ACB5-9416
+    // uses-cert: stamp GOLD 84F2-F9C4-632E-18AC
     [[nodiscard]] platform::PlatformResult<core::FlashRegion> extent(
         const storage::PartitionHandle&) const override
     {
         return region;
     }
 
-    // uses-cert: stamp GOLD A3A6-91A3-BF67-5150
+    // uses-cert: stamp GOLD E3D1-FB56-221A-FDFB
     [[nodiscard]] platform::PlatformStatus read(
         const storage::PartitionHandle&, core::FlashOffset at,
         std::span<std::uint8_t> out) const override
@@ -77,7 +77,7 @@ public:
         return reading.result;
     }
 
-    // uses-cert: stamp GOLD 302E-BA6C-A9B8-F7FD
+    // uses-cert: stamp GOLD 5E7A-9688-2DCC-3B7F
     [[nodiscard]] platform::PlatformStatus erase(
         const storage::PartitionHandle&,
         const core::FlashRegion& block) override
@@ -90,7 +90,7 @@ public:
         return erases.result;
     }
 
-    // uses-cert: stamp GOLD 2C25-EEE2-B717-B6F4
+    // uses-cert: stamp GOLD 8BF1-D6A5-7838-E655
     [[nodiscard]] platform::PlatformStatus formatEmpty(
         const storage::PartitionHandle&) override
     {
@@ -98,7 +98,7 @@ public:
         return formatResult;
     }
 
-    // uses-cert: stamp GOLD 0527-CDCA-0B23-5025
+    // uses-cert: stamp GOLD C9AE-AB1B-B6B4-6D72
     [[nodiscard]] platform::PlatformStatus mount(
         const storage::PartitionHandle&) override
     {
@@ -106,7 +106,7 @@ public:
         return mountResult;
     }
 
-    // uses-cert: stamp GOLD 49D7-B3E8-BFE5-06B8
+    // uses-cert: stamp GOLD 0749-B084-FD1C-EAA1
     [[nodiscard]] platform::PlatformStatus unmount(
         const storage::PartitionHandle&) override
     {
@@ -114,7 +114,7 @@ public:
         return {};
     }
 
-    // uses-cert: stamp GOLD 5788-6E56-238A-DEBC
+    // uses-cert: stamp GOLD 1410-08D2-4B06-BA28
     [[nodiscard]] platform::PlatformResult<storage::FsUsage> usage(
         const storage::PartitionHandle&) const override
     {
@@ -130,13 +130,13 @@ public:
 };
 
 /// Scheduler that writes each yield in the log of the library.
-// uses-cert: stamp GOLD 905C-AB4C-B3EA-8312
+// uses-cert: stamp GOLD 9CB6-65F9-5E62-DF0C
 class LoggingYield final : public storage::IYield {
 public:
-    // uses-cert: stamp GOLD 0FF2-CA8F-262A-8DDE
+    // uses-cert: stamp GOLD BA10-C34C-1449-EA94
     explicit LoggingYield(std::vector<std::string>& log) : log_{log} {}
 
-    // uses-cert: stamp GOLD 2C4C-6A0F-A9E3-A42E
+    // uses-cert: stamp GOLD BD30-A2F7-84CE-C6EC
     void yieldFor(std::uint32_t ms) override
     {
         shortest = ms < shortest ? ms : shortest;
@@ -150,13 +150,13 @@ private:
 };
 
 /// Heartbeat that writes each beat in the log of the library.
-// uses-cert: stamp GOLD 7331-C005-2143-E082
+// uses-cert: stamp GOLD B7B5-9277-170C-B685
 class LoggingHeartbeat final : public storage::IHeartbeat {
 public:
-    // uses-cert: stamp GOLD 6E3F-2378-2FBF-F45C
+    // uses-cert: stamp GOLD 25B0-FB42-0D07-6244
     explicit LoggingHeartbeat(std::vector<std::string>& log) : log_{log} {}
 
-    // uses-cert: stamp GOLD 22E5-7BEE-63D7-A24D
+    // uses-cert: stamp GOLD B90B-527B-B599-A5C9
     void beat() override { log_.push_back("beat"); }
 
 private:

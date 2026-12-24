@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E59F-D51D-CC82-1360
+// uses-cert: stamp-file GOLD FC88-0DC4-3B95-4EEA
 /// @file
 /// Words of the readings the start steps record. Values only.
 #pragma once

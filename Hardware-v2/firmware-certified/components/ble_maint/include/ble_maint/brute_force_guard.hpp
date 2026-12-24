@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 09CE-2F02-3482-667E
+// uses-cert: stamp-file GOLD 5EAD-C40E-1EF4-E7D4
 /// @file
 /// Brute-force guard of the maintenance BLE: each failed session makes the
 /// next attempt wait longer, so that guessing the password becomes slow.
@@ -15,7 +15,7 @@ namespace ble_maint {
 /// count lives in RAM: a reboot clears it, a risk accepted and documented.
 /// The password endpoint (HTTP task) and the maintenance service (BLE task)
 /// use the same guard, so every call holds the mutex.
-// uses-cert: stamp GOLD 275B-03BA-906E-7C88
+// uses-cert: stamp GOLD 4417-533E-BC06-2782
 class BruteForceGuard {
 public:
     /// Records a failed session that started now.

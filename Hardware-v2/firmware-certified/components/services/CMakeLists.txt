@@ -52,4 +52,4 @@ list(APPEND srcs "src/profiled_source.cpp"
      "src/profile_editing.cpp")
 
 idf_component_register(SRCS ${srcs} INCLUDE_DIRS "include"
-                       REQUIRES core radio_core boot_core)
+                       REQUIRES core radio_core)

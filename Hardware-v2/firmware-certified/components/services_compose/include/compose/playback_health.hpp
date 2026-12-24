@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BE99-6188-57F1-E8A4
+// uses-cert: stamp-file GOLD 457B-B4D6-68CF-3687
 /// @file
 /// Part "playback" of the "services" health section.
 #pragma once
@@ -12,7 +12,7 @@
 namespace compose {
 
 /// Last load, last write and stage of the restore.
-// uses-cert: stamp GOLD B4E7-59F8-DA2A-8635
+// uses-cert: stamp GOLD 6EC8-473B-B379-0A26
 class PlaybackHealth final : public boot::IHealthSection {
 public:
     /// Both must outlive the part and answer from any task: the locked

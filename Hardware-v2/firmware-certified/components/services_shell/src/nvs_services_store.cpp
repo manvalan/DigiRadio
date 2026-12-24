@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CD07-942B-A6AA-673F
+// uses-cert: stamp-file GOLD 5938-6CCA-6D1A-6915
 /// @file
 /// The services store: blob-store failures turned into port errors.
 
@@ -17,7 +17,7 @@ static_assert(svc::kStationBlobMaxBytes <=
 
 namespace svc_shell {
 
-// uses-cert: stamp GOLD 298D-229C-A52C-1F3F
+// uses-cert: stamp GOLD 2FE3-A3BA-2154-F11A
 svc::StoreError readErrorOf(boot_shell::BlobError error) noexcept
 {
     return error == boot_shell::BlobError::TooLarge
@@ -25,20 +25,20 @@ svc::StoreError readErrorOf(boot_shell::BlobError error) noexcept
                : svc::StoreError::ReadFailed;
 }
 
-// uses-cert: stamp GOLD 468F-094B-3A37-4688
+// uses-cert: stamp GOLD C4D3-FB70-D63E-FA89
 const char* nvsKeyOf(svc::StoreKey key) noexcept
 {
     return kServicesNvsKeys[static_cast<std::size_t>(key)];
 }
 
-// uses-cert: stamp GOLD 4F82-6204-06D7-4A25
+// uses-cert: stamp GOLD 3C3A-6CD2-9F8F-4DDD
 NvsServicesStore::NvsServicesStore(boot_shell::IEspNvsApi& nvs) noexcept
     : blobs_(nvs, boot_shell::kServicesNamespace)
 {
 }
 
 std::expected<std::optional<std::vector<std::uint8_t>>, svc::StoreError>
-// uses-cert: stamp GOLD D897-BA35-CA7A-9F45
+// uses-cert: stamp GOLD 01A8-6E75-B552-6AD3
 NvsServicesStore::read(svc::StoreKey key) const
 {
     std::vector<std::uint8_t> buffer(
@@ -54,7 +54,7 @@ NvsServicesStore::read(svc::StoreKey key) const
     return buffer;
 }
 
-// uses-cert: stamp GOLD 4DA3-5AE6-DCAD-D099
+// uses-cert: stamp GOLD CEFF-2781-CCBC-FEE4
 std::expected<void, svc::StoreError> NvsServicesStore::write(
     svc::StoreKey key, std::span<const std::uint8_t> bytes)
 {

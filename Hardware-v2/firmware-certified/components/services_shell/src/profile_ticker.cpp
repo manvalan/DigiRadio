@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B359-F627-0D80-C732
+// uses-cert: stamp-file GOLD F4A4-33DE-BEE4-D2BB
 /// @file
 /// Periodic work of the sound profiles.
 
@@ -18,10 +18,10 @@ static_assert(svc::kProfileBlobBytes <=
 
 namespace svc_shell {
 
-// uses-cert: stamp GOLD CDD0-1A49-D683-93BB
+// uses-cert: stamp GOLD A861-B2D9-AF18-8BD5
 ProfileTicker::ProfileTicker(svc::ProfileBook& book) noexcept : book_(book) {}
 
-// uses-cert: stamp GOLD 2BCD-D61B-A65D-BEB5
+// uses-cert: stamp GOLD FCEA-CCD4-7E2D-CDB1
 void ProfileTicker::tick(core::Instant<core::ms> now) { book_.tick(now); }
 
 }  // namespace svc_shell

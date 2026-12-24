@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1021-EFC7-9306-4248
+// uses-cert: stamp-file GOLD 6DAD-45A0-0061-EF41
 /// @file
 /// Opens and closes the access point as the network comes and goes.
 #pragma once
@@ -15,7 +15,7 @@
 namespace setup_ap {
 
 /// What the controller watches. All of them must outlive it.
-// uses-cert: stamp GOLD DCAB-1481-8D86-4A7B
+// uses-cert: stamp GOLD F7A1-2EC2-8B3A-7ECA
 struct NetworkSources {
     /// The station.
     const boot::IWifi& station;
@@ -26,7 +26,7 @@ struct NetworkSources {
 };
 
 /// What the controller is built from. References must outlive it.
-// uses-cert: stamp GOLD 3EE9-C524-A4A1-CCD1
+// uses-cert: stamp GOLD 35B9-74D5-81CE-9652
 struct ControllerParts {
     /// What it watches.
     NetworkSources sources;
@@ -42,7 +42,7 @@ struct ControllerParts {
 
 /// Periodic work of the Wi-Fi task, the only one that changes the mode of
 /// the radio: it observes, asks the policy and does what it says.
-// uses-cert: stamp GOLD E648-893E-8225-0C4A
+// uses-cert: stamp GOLD 66F8-2441-482A-0310
 class AccessPointController final : public core::IPeriodic {
 public:
     /// Takes the parts it works with.

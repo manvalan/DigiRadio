@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5C2F-FCEC-BB05-21E1
+// uses-cert: stamp-file GOLD 176E-70FB-E62C-D66E
 /// @file
 /// Stations of the station tests of net_api.
 #pragma once
@@ -12,7 +12,7 @@ namespace api_test {
 using svc_test::channelOf;
 
 /// An FM station, with a preset key.
-// uses-cert: stamp GOLD 53DF-B75B-432D-2046
+// uses-cert: stamp GOLD E006-14AD-0D50-AF03
 inline svc::Station jazzStation()
 {
     return *svc::Station::fm(core::Frequency<core::kHz>{kJazzKhz},
@@ -21,7 +21,7 @@ inline svc::Station jazzStation()
 }
 
 /// A DAB station with its service.
-// uses-cert: stamp GOLD B856-6DC5-0505-2173
+// uses-cert: stamp GOLD 6AA2-C6AD-99A2-1537
 inline svc::Station bbcStation()
 {
     return *svc::Station::dab(

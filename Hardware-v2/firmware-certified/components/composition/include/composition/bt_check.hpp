@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2DA8-F99F-3B91-022D
+// uses-cert: stamp-file GOLD 339A-9EA2-AB69-CAD1
 /// @file
 /// The diag check of the Bluetooth module.
 #pragma once
@@ -16,7 +16,7 @@ namespace composition {
 /// reconciled with the DSP, an I2S rate it told that is not the one of the
 /// DSP is Failed with "i2s_rate_mismatch"; before that the rate is not
 /// judged.
-// uses-cert: stamp GOLD 068E-56A5-25FC-382E
+// uses-cert: stamp GOLD 7958-EFEB-D929-9CA7
 class BtCheck final : public diag::IDiagCheck {
 public:
     /// Reads the cell and the clock, which must outlive the check.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CB11-17BD-4D52-1F6E
+// uses-cert: stamp-file GOLD 570A-79B1-F8FE-0F2F
 /// @file
 /// Route of a boot endpoint: the request, with its text body when it has one,
 /// is answered by the endpoint's handle().
@@ -22,7 +22,7 @@ namespace boot_shell {
 /// Serves one path and method with an endpoint of the boot core, and keeps
 /// track of whether a request has been answered. A body longer than
 /// the limit of the route is refused, and so is one that can not be read.
-// uses-cert: stamp GOLD E933-B053-8B36-AC85
+// uses-cert: stamp GOLD 0C00-4F9A-0C03-5FA1
 class EndpointRoute final : public IEspHttpHandler {
 public:
     /// Serves the endpoint on the path and method, which must outlive the

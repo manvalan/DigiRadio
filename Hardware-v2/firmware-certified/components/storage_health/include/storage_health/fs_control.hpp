@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2C3A-FB08-0E36-0AF9
+// uses-cert: stamp-file GOLD 505D-6495-9714-9793
 /// @file
 /// The HTTP format port over the filesystem service.
 #pragma once
@@ -9,11 +9,11 @@
 namespace storage_health {
 
 /// api::IFsControl over FsService.
-// uses-cert: stamp GOLD 7C77-1C66-D12C-42F3
+// uses-cert: stamp GOLD 3A59-870C-D9AB-1AD6
 class FsControl final : public api::IFsControl {
 public:
     /// Asks the service, which must outlive this object.
-    // uses-cert: stamp GOLD 818A-DB73-7EE0-4ECA
+    // uses-cert: stamp GOLD 7B14-CDA8-7D74-6CB0
     explicit FsControl(storage::FsService& service) noexcept
         : service_{service}
     {

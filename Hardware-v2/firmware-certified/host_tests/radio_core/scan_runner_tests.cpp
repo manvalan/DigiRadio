@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8891-F4CA-137B-0DF5
+// uses-cert: stamp-file GOLD 0A74-0554-E1C6-14F3
 /// @file
 /// Host tests of the runner of the long operations.
 
@@ -16,14 +16,14 @@ using radio::ScanState;
 using radio::ScanStep;
 
 /// A runner over a fake job.
-// uses-cert: stamp GOLD 131E-6894-E536-2514
+// uses-cert: stamp GOLD AD55-6DCF-6C24-6C7D
 struct Rig {
     radio_test::ScanRig chip;
     radio_test::FakeJobs jobs;
     radio::ScanRunner runner{chip.context, jobs};
 };
 
-// uses-cert: stamp GOLD E597-A86E-64A9-8E19
+// uses-cert: stamp GOLD 3172-3EE6-DD41-8880
 TEST(ScanRunner, runsOneOperationAtATime)
 {
     Rig rig;
@@ -34,7 +34,7 @@ TEST(ScanRunner, runsOneOperationAtATime)
     EXPECT_EQ(rig.chip.report().state, ScanState::Running);
 }
 
-// uses-cert: stamp GOLD 5331-6C6F-D6FB-7B3E
+// uses-cert: stamp GOLD B3A8-1C5E-8E10-1D16
 TEST(ScanRunner, publishesTheEndOfTheJob)
 {
     Rig rig;
@@ -51,7 +51,7 @@ TEST(ScanRunner, publishesTheEndOfTheJob)
               radio::ScanCompleteness::Incomplete);
 }
 
-// uses-cert: stamp GOLD 6E4D-B980-249F-83D1
+// uses-cert: stamp GOLD 61F1-648D-8C59-F245
 TEST(ScanRunner, cancelAbortsAndFails)
 {
     Rig rig;
@@ -63,7 +63,7 @@ TEST(ScanRunner, cancelAbortsAndFails)
     EXPECT_EQ(rig.chip.report().state, ScanState::Failed);
 }
 
-// uses-cert: stamp GOLD 638A-293C-5A85-DFFC
+// uses-cert: stamp GOLD B205-1C5F-5AA9-3B71
 TEST(ScanRunner, dropAsksNothingOfTheJob)
 {
     Rig rig;
@@ -75,7 +75,7 @@ TEST(ScanRunner, dropAsksNothingOfTheJob)
     EXPECT_EQ(rig.runner.activity(), ScanActivity::Idle);
 }
 
-// uses-cert: stamp GOLD FF1E-65DE-1454-CCDE
+// uses-cert: stamp GOLD F04C-6611-55F7-5159
 TEST(ScanRunner, doesNothingWhenIdle)
 {
     Rig rig;
@@ -88,7 +88,7 @@ TEST(ScanRunner, doesNothingWhenIdle)
     EXPECT_EQ(rig.chip.report().state, ScanState::Idle);
 }
 
-// uses-cert: stamp GOLD 7D54-0C43-29B1-36C3
+// uses-cert: stamp GOLD F92D-0153-598C-D3C9
 TEST(ScanCommands, drivesTheRunner)
 {
     Rig rig;

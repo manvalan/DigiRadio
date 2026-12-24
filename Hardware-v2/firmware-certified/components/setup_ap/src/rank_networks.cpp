@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B378-3256-AD8A-0587
+// uses-cert: stamp-file GOLD F204-7D38-E985-607C
 /// @file
 /// Order, duplicates and limit of the networks offered.
 
@@ -15,7 +15,7 @@ namespace setup_ap {
 namespace {
 
 /// Whether the list already has this name.
-// uses-cert: stamp GOLD F399-4545-7905-8E07
+// uses-cert: stamp GOLD 9E59-5E4E-296E-6891
 bool listed(const std::vector<api::WifiNetworkView>& list,
             const std::string& ssid)
 {
@@ -24,7 +24,7 @@ bool listed(const std::vector<api::WifiNetworkView>& list,
 }
 
 /// Whether a node adds a network a person can pick.
-// uses-cert: stamp GOLD 6A94-2F69-87F5-F0D5
+// uses-cert: stamp GOLD C3B5-3D02-0A46-6FD0
 bool offers(const std::vector<api::WifiNetworkView>& list,
             const api::WifiNetworkView& node)
 {
@@ -33,7 +33,7 @@ bool offers(const std::vector<api::WifiNetworkView>& list,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 35CB-5770-8EB7-2B4E
+// uses-cert: stamp GOLD B64D-11EC-699E-FED1
 std::vector<api::WifiNetworkView> rankNetworks(
     std::vector<api::WifiNetworkView> heard)
 {

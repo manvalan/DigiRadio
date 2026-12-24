@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CEF9-95EB-F8DA-B16D
+// uses-cert: stamp-file GOLD A69C-5676-1BF3-7931
 /// @file
 /// The reading back of the pairings of the module, looking for one address.
 #pragma once
@@ -13,7 +13,7 @@ namespace bt1058 {
 
 /// Reads the +PLIST lines up to +PLIST=E. It is tolerant: any line that
 /// holds the address counts as the pairing still there.
-// uses-cert: stamp GOLD 74FB-418E-6376-11C3
+// uses-cert: stamp GOLD 8C9D-9791-43E1-15A3
 class BtPairedList {
 public:
     /// Looks for the address.

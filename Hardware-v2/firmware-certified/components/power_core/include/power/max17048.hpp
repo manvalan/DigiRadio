@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8346-9835-4FB8-3F13
+// uses-cert: stamp-file GOLD 5CB8-8FC6-3814-8D62
 /// @file
 /// Driver of the MAX17048 fuel gauge and its diagnostic.
 #pragma once
@@ -15,7 +15,7 @@
 namespace power {
 
 /// Family of the raw states of charge of the gauge.
-// uses-cert: stamp GOLD E16A-BC58-0939-76B4
+// uses-cert: stamp GOLD F416-333B-4AA7-C9D6
 struct StateOfChargeTag {
     /// Width of the SOC register.
     using Rep = std::uint16_t;
@@ -25,7 +25,7 @@ struct StateOfChargeTag {
 using StateOfCharge = core::Id<StateOfChargeTag>;
 
 /// Family of the raw rates of charge of the gauge.
-// uses-cert: stamp GOLD 214A-D5DE-FF53-1970
+// uses-cert: stamp GOLD D801-120A-D1B6-1FE5
 struct ChargeRateTag {
     /// Width of the CRATE register, signed.
     using Rep = std::int16_t;
@@ -46,18 +46,18 @@ enum class GaugeSetup : std::uint8_t {
 };
 
 /// The alert flags of STATUS and the ALRT bit of CONFIG, as read.
-// uses-cert: stamp GOLD 1F94-F89A-158A-C96F
+// uses-cert: stamp GOLD 73CB-AB35-A390-DABC
 class GaugeFlags {
 public:
     /// The flags of these two words.
-    // uses-cert: stamp GOLD C1A8-1C9B-A22E-7D89
+    // uses-cert: stamp GOLD AA07-8C74-EEA6-8E8F
     constexpr GaugeFlags(GaugeWord status, GaugeWord config) noexcept
         : status_{status}, config_{config}
     {
     }
 
     /// Whether a flag or ALRT is set: the line PWR_ALERT is held low.
-    // uses-cert: stamp GOLD 010E-FE18-5CE4-FEBD
+    // uses-cert: stamp GOLD 0FFB-626C-82C4-E386
     [[nodiscard]] constexpr bool pending() const noexcept
     {
         return has(status_, kStatusAlertMask) ||
@@ -65,28 +65,28 @@ public:
     }
 
     /// Whether RI says the chip was reset and needs its configuration.
-    // uses-cert: stamp GOLD 9812-EED7-5209-C6E4
+    // uses-cert: stamp GOLD D396-6CC5-4A09-ED57
     [[nodiscard]] constexpr bool resetIndicated() const noexcept
     {
         return has(status_, kStatusResetBit);
     }
 
     /// Whether this one flag of STATUS is set.
-    // uses-cert: stamp GOLD 5A44-1931-FF55-A59D
+    // uses-cert: stamp GOLD FFCB-26EA-A4C7-3645
     [[nodiscard]] constexpr bool raised(GaugeWord flag) const noexcept
     {
         return has(status_, flag);
     }
 
     /// STATUS as read.
-    // uses-cert: stamp GOLD A321-13E9-C1A4-8A4E
+    // uses-cert: stamp GOLD 27A9-2273-C14B-0574
     [[nodiscard]] constexpr GaugeWord status() const noexcept
     {
         return status_;
     }
 
     /// CONFIG as read.
-    // uses-cert: stamp GOLD 3974-1E29-B5DC-3D21
+    // uses-cert: stamp GOLD 425F-DC91-B8D3-97D3
     [[nodiscard]] constexpr GaugeWord config() const noexcept
     {
         return config_;
@@ -94,7 +94,7 @@ public:
 
 private:
     /// Whether a bit of the mask is set in the word.
-    // uses-cert: stamp GOLD 0F48-A7A0-A165-BB7F
+    // uses-cert: stamp GOLD 3404-1D78-DDEE-8CCE
     [[nodiscard]] static constexpr bool has(
         GaugeWord word, GaugeWord mask) noexcept
     {
@@ -106,7 +106,7 @@ private:
 };
 
 /// What the keeper of the gauge did and read in one round.
-// uses-cert: stamp GOLD DE2A-B17C-3DCA-3D64
+// uses-cert: stamp GOLD F820-C7D4-5A90-6873
 struct GaugeService {
     /// The configuration.
     GaugeSetup setup{GaugeSetup::Unknown};
@@ -117,7 +117,7 @@ struct GaugeService {
 };
 
 /// Cell voltage and charge as the gauge estimates them.
-// uses-cert: stamp GOLD 9A09-F36D-6CC2-E238
+// uses-cert: stamp GOLD C49B-85D0-35FB-44B2
 struct BatteryLevel {
     /// Cell voltage, truncated from steps of 78.125 uV.
     core::Voltage<core::mV> voltage;
@@ -138,7 +138,7 @@ enum class GaugePresence : std::uint8_t {
 };
 
 /// One reading of the gauge.
-// uses-cert: stamp GOLD 5D32-7123-B78E-6B68
+// uses-cert: stamp GOLD 279B-8F91-3174-D5B5
 struct GaugeReading {
     /// Whether there is a gauge: Present or Absent.
     GaugePresence presence;
@@ -159,11 +159,11 @@ enum class GaugeFault : std::uint8_t {
 };
 
 /// The MAX17048 on the board bus.
-// uses-cert: stamp GOLD 0D43-9D8D-DF45-104B
+// uses-cert: stamp GOLD CB1B-3F0A-3278-D55A
 class Max17048 {
 public:
     /// Uses the bus without talking to the gauge yet.
-    // uses-cert: stamp GOLD B8B5-D113-E6B5-3796
+    // uses-cert: stamp GOLD 593A-9E56-D9EA-AAB7
     explicit Max17048(platform::II2cBus& bus) noexcept : io_{bus} {}
 
     /// Probes the address, then reads VERSION, VCELL and SOC. A NACK of

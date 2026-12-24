@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0FAF-DED4-481F-B162
+// uses-cert: stamp-file GOLD 47B0-AE83-355A-3CF0
 /// @file
 /// Bodies of the DSP features routes.
 #pragma once

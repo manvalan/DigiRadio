@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 56D7-01A4-F06B-931E
+// uses-cert: stamp-file GOLD 8755-20DD-E741-35E5
 /// @file
 /// The one look at U3 of a boot: open SPI3, read the part with a raw device
 /// and take that device off the bus, so that esp_flash may own it.
@@ -17,7 +17,7 @@
 namespace storage {
 
 /// What the look found.
-// uses-cert: stamp GOLD 60C2-7C1E-AC1A-3C7A
+// uses-cert: stamp GOLD 315E-DFB1-92FA-B3D0
 struct U3Look {
     /// OK only for an accepted part that was read and is idle. NotPowered
     /// when SPI3 did not open.
@@ -35,11 +35,11 @@ struct U3Look {
 /// Looks at U3 once per boot. No raw driver of U3 survives the look. SPI3
 /// stays initialised for esp_flash. Call it from the boot task only, before
 /// anything attaches U3.
-// uses-cert: stamp GOLD 3B13-1566-B144-3C75
+// uses-cert: stamp GOLD 12D1-F008-D18D-3F34
 class U3BootLook {
 public:
     /// What the look works with. All must outlive it.
-    // uses-cert: stamp GOLD ABB9-972E-4F48-480C
+    // uses-cert: stamp GOLD B83D-FFF2-E6D8-5E2C
     struct Parts {
         /// The driver of SPI3.
         platform::ISpiHostApi& spi;
@@ -52,7 +52,7 @@ public:
     };
 
     /// Takes the parts without touching them.
-    // uses-cert: stamp GOLD B7CB-6621-977E-948A
+    // uses-cert: stamp GOLD C53E-4813-4214-0A88
     explicit U3BootLook(const Parts& parts) noexcept : parts_{parts} {}
 
     /// Looks at the first call; a later one answers the same and touches

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4DB2-121A-09AC-BCD1
+// uses-cert: stamp-file GOLD 8096-0819-CBF1-483E
 /// @file
 /// Named states of the SigmaStudio+ bridge.
 #pragma once
@@ -58,7 +58,7 @@ enum class AnalogSupply : std::uint8_t { Off, On };
 enum class UpdateState : std::uint8_t { Idle, Running };
 
 /// What a person asks for when opening.
-// uses-cert: stamp GOLD C403-3B39-C4A1-1AFE
+// uses-cert: stamp GOLD 2855-D406-CFA0-556D
 struct BridgeOpenRequest {
     /// The only client served.
     Ipv4Address peer;
@@ -67,7 +67,7 @@ struct BridgeOpenRequest {
 };
 
 /// What decides whether an open bridge may stay open.
-// uses-cert: stamp GOLD 3744-4314-204D-2F37
+// uses-cert: stamp GOLD 882A-E013-2E83-1558
 struct BridgeConditions {
     /// The analog supply.
     AnalogSupply supply;
@@ -76,7 +76,7 @@ struct BridgeConditions {
 };
 
 /// The bridge as health and the app see it.
-// uses-cert: stamp GOLD 8AC1-D907-7364-61C8
+// uses-cert: stamp GOLD 1C66-5A4D-D158-E3A1
 struct BridgeStatusView {
     /// Where it stands.
     BridgeState state = BridgeState::Closed;

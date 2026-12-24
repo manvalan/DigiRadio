@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4CBF-1189-D7FC-DEE6
+// uses-cert: stamp-file GOLD 44B7-DA35-5BB4-0966
 /// @file
 /// The calibration routes of the tuner.
 #pragma once
@@ -12,11 +12,11 @@
 namespace api {
 
 /// POST /api/tuner/calibrate-antenna.
-// uses-cert: stamp GOLD 31BC-1D1C-E2CF-DC99
+// uses-cert: stamp GOLD A120-8056-49CD-0964
 class AntennaCalibrationEndpoint final : public boot::IEndpoint {
 public:
     /// Serves the route over the port, which must outlive the endpoint.
-    // uses-cert: stamp GOLD 2365-B31D-A553-3814
+    // uses-cert: stamp GOLD C3F8-0EBB-1254-3F6C
     AntennaCalibrationEndpoint(IRadioCalibration& port,
                                const ICommandGate& gate) noexcept
         : port_(port), gate_(gate)
@@ -33,11 +33,11 @@ private:
 };
 
 /// POST /api/tuner/xtal-measure, completed by the long worker.
-// uses-cert: stamp GOLD AE4D-D5FD-1525-AA32
+// uses-cert: stamp GOLD 74A5-48FA-32C9-9E15
 class CrystalMeasureEndpoint final : public ILongEndpoint {
 public:
     /// Serves the route over the port, which must outlive the endpoint.
-    // uses-cert: stamp GOLD 42A6-DCDF-B22B-37CA
+    // uses-cert: stamp GOLD B85B-174B-FB76-5A61
     CrystalMeasureEndpoint(IRadioCalibration& port,
                            const ICommandGate& gate) noexcept
         : port_(port), gate_(gate)
@@ -62,11 +62,11 @@ private:
 
 /// POST /api/tuner/xtal-calibrate, completed by the long worker. It is
 /// refused with "busy" while a firmware update is being received.
-// uses-cert: stamp GOLD 8C20-DC95-FC17-5A5C
+// uses-cert: stamp GOLD 7D7C-E483-1A00-D203
 class CrystalCalibrationEndpoint final : public ILongEndpoint {
 public:
     /// Serves the route over the port; all three must outlive the endpoint.
-    // uses-cert: stamp GOLD DDFB-DA8F-B752-89B3
+    // uses-cert: stamp GOLD F914-15AC-F490-F297
     CrystalCalibrationEndpoint(IRadioCalibration& port,
                                const ICommandGate& gate,
                                const boot::IOtaState& update) noexcept

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0B6F-C598-97F9-B5D4
+// uses-cert: stamp-file GOLD 10E5-9B09-2D1D-F15B
 /// @file
 /// Release of the node a station was pinned to, through ESP-IDF.
 
@@ -13,7 +13,7 @@
 namespace boot_shell {
 
 // Reads the settings, clears the pin and writes them back.
-// uses-cert: stamp GOLD A2A1-58D1-BB7B-99E5
+// uses-cert: stamp GOLD 90BD-404B-EDC6-E927
 EspResult<void> clearPinnedNode()
 {
     wifi_config_t config{};

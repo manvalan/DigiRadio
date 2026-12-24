@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E13F-792A-A27D-DA2B
+// uses-cert: stamp-file GOLD EF51-7919-31CC-DBFD
 /// @file
 /// Host tests of the matrix, trim, ducking, test signal and TOSLINK delay
 /// commands.
@@ -22,14 +22,14 @@ namespace {
 using dsp::test::TaskBench;
 
 /// The word the chip holds in a cell.
-// uses-cert: stamp GOLD FCCE-F7E5-1622-5127
+// uses-cert: stamp GOLD E033-775B-4938-14B7
 std::int32_t held(TaskBench& bench, std::uint16_t cell)
 {
     return dsp::readCellWord(bench.parts.bus, cell).value();
 }
 
 /// The four matrix words the chip holds.
-// uses-cert: stamp GOLD 1927-7148-33FA-95A5
+// uses-cert: stamp GOLD 7853-DF07-42CD-73E2
 std::vector<std::int32_t> matrix(TaskBench& bench)
 {
     std::vector<std::int32_t> words;
@@ -40,7 +40,7 @@ std::vector<std::int32_t> matrix(TaskBench& bench)
 }
 
 /// A matrix command from plain numbers.
-// uses-cert: stamp GOLD A353-9D5D-D95F-8B28
+// uses-cert: stamp GOLD 95CA-16FE-647C-DC9E
 dsp::SetMatrix asking(double balance, double width, dsp::MonoMode mono)
 {
     return {{dsp::Balance::make(balance).value(),
@@ -50,7 +50,7 @@ dsp::SetMatrix asking(double balance, double width, dsp::MonoMode mono)
 }  // namespace
 
 /// Values outside their ranges, and NaN, do not exist.
-// uses-cert: stamp GOLD BB58-38E0-2CAF-4117
+// uses-cert: stamp GOLD 1A2B-7D45-9E62-F788
 TEST(PathValues, RefuseWhatIsOutOfRange)
 {
     const double nan = std::numeric_limits<double>::quiet_NaN();
@@ -69,7 +69,7 @@ TEST(PathValues, RefuseWhatIsOutOfRange)
 }
 
 /// Mono puts half of each input on each output, in one safeload.
-// uses-cert: stamp GOLD 3D05-DB5E-EC12-0818
+// uses-cert: stamp GOLD 0534-28F2-4728-91E3
 TEST(PathCommand, MonoIsHalfEverywhereInOneSafeload)
 {
     TaskBench bench;
@@ -84,7 +84,7 @@ TEST(PathCommand, MonoIsHalfEverywhereInOneSafeload)
 }
 
 /// Full balance to one side silences the other output.
-// uses-cert: stamp GOLD 4749-2036-611A-F9A3
+// uses-cert: stamp GOLD FD5B-8859-AC81-05A6
 TEST(PathCommand, BalanceSilencesTheOtherSide)
 {
     TaskBench bench;
@@ -97,7 +97,7 @@ TEST(PathCommand, BalanceSilencesTheOtherSide)
 }
 
 /// A trim writes both cells of its input only.
-// uses-cert: stamp GOLD E5B0-A657-C935-E693
+// uses-cert: stamp GOLD 08C6-4DAB-AA04-A4D7
 TEST(PathCommand, TrimWritesItsInput)
 {
     TaskBench bench;
@@ -112,7 +112,7 @@ TEST(PathCommand, TrimWritesItsInput)
 }
 
 /// Ducking lowers the programme; off puts it back to unity.
-// uses-cert: stamp GOLD 802A-B47B-F341-3F39
+// uses-cert: stamp GOLD 65F7-0058-CDC9-68DF
 TEST(PathCommand, DuckingLowersAndRestores)
 {
     TaskBench bench;
@@ -128,7 +128,7 @@ TEST(PathCommand, DuckingLowersAndRestores)
 }
 
 /// Each test signal runs its own source and selects it.
-// uses-cert: stamp GOLD 90B7-640A-E51A-A5A7
+// uses-cert: stamp GOLD D5F0-9281-CE54-4D6F
 TEST(PathCommand, TestSignalRunsOneSource)
 {
     TaskBench bench;
@@ -150,7 +150,7 @@ TEST(PathCommand, TestSignalRunsOneSource)
 }
 
 /// The delay is in samples, the same on both channels, under the mute.
-// uses-cert: stamp GOLD EB37-8E15-C521-15DF
+// uses-cert: stamp GOLD 5CF6-46E1-516D-D483
 TEST(PathCommand, ToslinkDelayIsWrittenInSamplesUnderTheMute)
 {
     TaskBench bench;

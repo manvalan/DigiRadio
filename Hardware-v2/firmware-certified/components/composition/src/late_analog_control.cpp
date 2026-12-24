@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B2FB-F3E6-21FF-8C31
+// uses-cert: stamp-file GOLD 415B-87A1-E8AA-C3C3
 /// @file
 /// The analog control the routes are built over before the start makes the
 /// real one.
@@ -9,13 +9,13 @@
 
 namespace composition {
 
-// uses-cert: stamp GOLD DED7-5B52-1CC4-18E6
+// uses-cert: stamp GOLD AFEA-0B20-EB3B-A2B3
 void LateAnalogControl::attach(power::IAnalogControl& control) noexcept
 {
     control_ = &control;
 }
 
-// uses-cert: stamp GOLD A6A3-0BCA-5DFB-E286
+// uses-cert: stamp GOLD 8790-B445-C09C-C8ED
 platform::PlatformStatus LateAnalogControl::turnOn(
     const platform::ExplicitCommand& command, core::Instant<core::ms> now)
 {
@@ -25,7 +25,7 @@ platform::PlatformStatus LateAnalogControl::turnOn(
     return control_->turnOn(command, now);
 }
 
-// uses-cert: stamp GOLD 8FB7-493A-C19E-C17C
+// uses-cert: stamp GOLD F510-075E-DE16-024B
 platform::PlatformStatus LateAnalogControl::turnOff(
     const platform::ExplicitCommand& command)
 {
@@ -35,7 +35,7 @@ platform::PlatformStatus LateAnalogControl::turnOff(
     return control_->turnOff(command);
 }
 
-// uses-cert: stamp GOLD 3355-00CA-BE1F-1E6A
+// uses-cert: stamp GOLD E201-2985-1C68-B094
 power::AnalogStatus LateAnalogControl::state(
     core::Instant<core::ms> now) const
 {

@@ -1,11 +1,11 @@
-// uses-cert: stamp-file GOLD C73E-60A3-D77C-A87C
+// uses-cert: stamp-file GOLD BEDA-DD00-8CD8-9E5A
 #include "radio_api/slide_store_adapter.hpp"
 
 namespace radio_api {
 
 namespace {
 
-// uses-cert: stamp GOLD 3F93-FB78-9F62-166B
+// uses-cert: stamp GOLD ECF2-4C17-109A-50F0
 api::ImageType imageTypeOf(radio::ImageType image) noexcept
 {
     return image == radio::ImageType::Png ? api::ImageType::Png
@@ -14,13 +14,13 @@ api::ImageType imageTypeOf(radio::ImageType image) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 157B-3485-C916-FFBE
+// uses-cert: stamp GOLD B6C8-4341-6D68-7AF5
 SlideStoreAdapter::SlideStoreAdapter(const radio::SlideShelf& shelf) noexcept
     : shelf_(shelf)
 {
 }
 
-// uses-cert: stamp GOLD 48E5-75BA-66FE-F092
+// uses-cert: stamp GOLD ACF9-B305-BD0B-8E39
 std::expected<api::SlideInfo, api::PortFailure> SlideStoreAdapter::current()
     const
 {
@@ -33,7 +33,7 @@ std::expected<api::SlideInfo, api::PortFailure> SlideStoreAdapter::current()
 }
 
 std::expected<core::Size<core::bytes>, api::PortFailure>
-// uses-cert: stamp GOLD 4AB7-82F4-0575-354B
+// uses-cert: stamp GOLD 4BE9-C9F9-3CE7-4EC4
 SlideStoreAdapter::read(api::SlideId slide, core::Size<core::bytes> offset,
                         std::span<std::byte> out) const
 {

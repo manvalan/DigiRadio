@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 14DF-09F9-99FA-35C9
+// uses-cert: stamp-file GOLD D9A4-CD8E-7AC6-8063
 /// @file
 /// Host tests of the OTA session, run against a fake sink.
 
@@ -41,7 +41,7 @@ enum class SinkCall { Begin, Write, Finish, Abort };
 
 /// One recorded call and the bytes it carried (declared size for begin,
 /// block size for write, 0 otherwise).
-// uses-cert: stamp GOLD 408D-1CC3-FD6C-6045
+// uses-cert: stamp GOLD 2369-9434-D732-505B
 struct SinkEvent {
     SinkCall call;
     std::size_t bytes;
@@ -49,11 +49,11 @@ struct SinkEvent {
 };
 
 /// Sink that records every call and fails the one asked for.
-// uses-cert: stamp GOLD 828F-3797-D922-9BCE
+// uses-cert: stamp GOLD 4B41-934A-37FC-6707
 class FakeSink final : public boot::IOtaSink {
 public:
     /// Records the call; fails it when asked to.
-    // uses-cert: stamp GOLD 25D1-420F-7FCC-7E8E
+    // uses-cert: stamp GOLD AB6F-178B-70DC-FCAA
     std::expected<void, SinkError> begin(boot::SlotNumber slot,
                                          core::Size<core::bytes> size) override
     {
@@ -67,7 +67,7 @@ public:
     }
 
     /// Records the block; fails the write whose ordinal was requested.
-    // uses-cert: stamp GOLD 0D72-1D46-821F-8122
+    // uses-cert: stamp GOLD 438D-8D1F-7069-6781
     std::expected<void, SinkError> write(
         std::span<const std::uint8_t> block) override
     {
@@ -79,7 +79,7 @@ public:
     }
 
     /// Records the call; fails it when asked to.
-    // uses-cert: stamp GOLD 1EAB-DE44-6565-F0A3
+    // uses-cert: stamp GOLD A714-D228-84DF-8858
     std::expected<void, SinkError> finish() override
     {
         record(SinkCall::Finish, 0);
@@ -90,55 +90,55 @@ public:
     }
 
     /// Records the call.
-    // uses-cert: stamp GOLD 5284-D2D0-7D8F-91B4
+    // uses-cert: stamp GOLD 6CDB-AE45-BE52-CDD9
     void abort() noexcept override
     {
         record(SinkCall::Abort, 0);
     }
 
     /// Makes the next begin() fail.
-    // uses-cert: stamp GOLD 9E86-3485-3893-B0EB
+    // uses-cert: stamp GOLD 79F2-46A7-CD78-5FA7
     void failBegin() noexcept
     {
         failBegin_ = true;
     }
 
     /// Makes the next finish() fail.
-    // uses-cert: stamp GOLD E749-20AC-683E-A440
+    // uses-cert: stamp GOLD A42D-04B3-516C-43F7
     void failFinish() noexcept
     {
         failFinish_ = true;
     }
 
     /// Makes the write with this ordinal (1 for the first) fail.
-    // uses-cert: stamp GOLD 47D7-8C8D-A800-4FEC
+    // uses-cert: stamp GOLD A752-B165-E2DB-E603
     void failWriteNumber(std::size_t ordinal) noexcept
     {
         failWriteNumber_ = ordinal;
     }
 
     /// Every call received, in order.
-    // uses-cert: stamp GOLD 3806-0EDE-927E-16E8
+    // uses-cert: stamp GOLD 0E4C-AA9D-5A10-5855
     [[nodiscard]] const std::vector<SinkEvent>& events() const noexcept
     {
         return events_;
     }
 
     /// Slot passed to the last begin().
-    // uses-cert: stamp GOLD 3F1B-5459-00F0-3172
+    // uses-cert: stamp GOLD 9F97-9352-FF21-121F
     [[nodiscard]] boot::SlotNumber beginSlot() const noexcept
     {
         return beginSlot_;
     }
 
 private:
-    // uses-cert: stamp GOLD EAD9-2E33-C2EB-F9BC
+    // uses-cert: stamp GOLD 87CA-B305-2051-9DB6
     void record(SinkCall call, std::size_t bytes)
     {
         events_.push_back({call, bytes});
     }
 
-    // uses-cert: stamp GOLD 01C2-374F-77C2-17F6
+    // uses-cert: stamp GOLD 589A-CA47-CB83-15D0
     [[nodiscard]] std::size_t writeCount() const noexcept
     {
         std::size_t count = 0;
@@ -158,18 +158,18 @@ private:
 };
 
 /// Fixture: a session on a fake sink with a real slot capacity.
-// uses-cert: stamp GOLD CEDE-3FD4-9F49-8918
+// uses-cert: stamp GOLD 971C-2FE8-FC54-8F73
 class OtaSessionTest : public ::testing::Test {
 protected:
     /// Pushes a block of the given size filled with zeros.
-    // uses-cert: stamp GOLD 545D-D786-DC8D-1004
+    // uses-cert: stamp GOLD 8891-BAB5-40BC-786A
     Result pushBytes(std::size_t size)
     {
         return session.push(Block(size, 0));
     }
 
     /// Starts the usual transfer into the target slot.
-    // uses-cert: stamp GOLD CED9-E6F7-1259-B7AB
+    // uses-cert: stamp GOLD BF78-D651-26F3-1DA2
     Result startUsualTransfer()
     {
         return session.start(kTargetSlot, boot::byteSize(kDeclaredBytes));
@@ -180,7 +180,7 @@ protected:
 };
 
 /// Fails the test unless the result was refused with the given reason.
-// uses-cert: stamp GOLD 8233-199E-7400-4BFC
+// uses-cert: stamp GOLD 4B60-E867-169E-453E
 void expectRefused(const Result& result, OtaSessionError reason)
 {
     ASSERT_FALSE(result.has_value());
@@ -189,7 +189,7 @@ void expectRefused(const Result& result, OtaSessionError reason)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 3486-16B0-30ED-6777
+// uses-cert: stamp GOLD 7101-9892-5AE8-3640
 TEST_F(OtaSessionTest, StartPassesSlotAndDeclaredSizeToTheSink)
 {
     EXPECT_TRUE(startUsualTransfer().has_value());
@@ -199,7 +199,7 @@ TEST_F(OtaSessionTest, StartPassesSlotAndDeclaredSizeToTheSink)
     EXPECT_EQ(session.state(), OtaState::Receiving);
 }
 
-// uses-cert: stamp GOLD 776A-87FA-7A3A-E16F
+// uses-cert: stamp GOLD BCA8-64BF-DB54-C025
 TEST_F(OtaSessionTest, PushBeforeStartIsWrongStateAndNeverWrites)
 {
     expectRefused(pushBytes(kFirstBlockBytes), OtaSessionError::WrongState);
@@ -207,14 +207,14 @@ TEST_F(OtaSessionTest, PushBeforeStartIsWrongStateAndNeverWrites)
     EXPECT_EQ(session.state(), OtaState::Idle);
 }
 
-// uses-cert: stamp GOLD B432-88B9-C0B0-E493
+// uses-cert: stamp GOLD D4E3-0607-A581-ACF8
 TEST_F(OtaSessionTest, FinishBeforeStartIsWrongState)
 {
     expectRefused(session.finish(), OtaSessionError::WrongState);
     EXPECT_TRUE(sink.events().empty());
 }
 
-// uses-cert: stamp GOLD 88BA-B7CE-2F27-E205
+// uses-cert: stamp GOLD 7BC0-2B35-52F4-719A
 TEST_F(OtaSessionTest, SecondStartIsWrongStateAndLeavesTheSinkAlone)
 {
     ASSERT_TRUE(startUsualTransfer().has_value());
@@ -222,7 +222,7 @@ TEST_F(OtaSessionTest, SecondStartIsWrongStateAndLeavesTheSinkAlone)
     EXPECT_EQ(sink.events().size(), 1U);
 }
 
-// uses-cert: stamp GOLD 9257-274E-F990-4C4E
+// uses-cert: stamp GOLD E060-5CC6-E6ED-7A19
 TEST_F(OtaSessionTest, ZeroDeclaredSizeIsRefusedWithoutTouchingTheSink)
 {
     expectRefused(session.start(kTargetSlot, boot::byteSize(0)),
@@ -231,14 +231,14 @@ TEST_F(OtaSessionTest, ZeroDeclaredSizeIsRefusedWithoutTouchingTheSink)
     EXPECT_EQ(session.state(), OtaState::Idle);
 }
 
-// uses-cert: stamp GOLD 31A4-DFBB-3CBF-A017
+// uses-cert: stamp GOLD B951-45F4-17F0-1C3D
 TEST_F(OtaSessionTest, SizeEqualToTheCapacityIsAccepted)
 {
     EXPECT_TRUE(
         session.start(kTargetSlot, boot::kOtaSlotCapacityBytes).has_value());
 }
 
-// uses-cert: stamp GOLD 0EC8-5A36-A0A3-8DAF
+// uses-cert: stamp GOLD 0747-937F-BAA1-F622
 TEST_F(OtaSessionTest, SizeAboveTheCapacityIsRefusedWithoutTouchingTheSink)
 {
     expectRefused(
@@ -249,7 +249,7 @@ TEST_F(OtaSessionTest, SizeAboveTheCapacityIsRefusedWithoutTouchingTheSink)
     EXPECT_EQ(session.state(), OtaState::Idle);
 }
 
-// uses-cert: stamp GOLD 8448-0872-E4C4-55F9
+// uses-cert: stamp GOLD 9F5D-9A58-F54B-E52B
 TEST_F(OtaSessionTest, FullTransferReachesFinishedInOrder)
 {
     ASSERT_TRUE(startUsualTransfer().has_value());
@@ -266,7 +266,7 @@ TEST_F(OtaSessionTest, FullTransferReachesFinishedInOrder)
                   {SinkCall::Finish, 0}}));
 }
 
-// uses-cert: stamp GOLD D992-F053-97A7-CB82
+// uses-cert: stamp GOLD 3369-664C-BB56-2152
 TEST_F(OtaSessionTest, SecondFinishIsWrongStateAndDoesNotFinishTwice)
 {
     ASSERT_TRUE(startUsualTransfer().has_value());
@@ -279,7 +279,7 @@ TEST_F(OtaSessionTest, SecondFinishIsWrongStateAndDoesNotFinishTwice)
     EXPECT_EQ(sink.events().back().call, SinkCall::Finish);
 }
 
-// uses-cert: stamp GOLD 7F79-A7D1-F2D5-8E67
+// uses-cert: stamp GOLD B97B-E4D9-8245-B721
 TEST_F(OtaSessionTest, BlockBeyondTheDeclaredSizeAbortsWithoutWriting)
 {
     ASSERT_TRUE(
@@ -293,7 +293,7 @@ TEST_F(OtaSessionTest, BlockBeyondTheDeclaredSizeAbortsWithoutWriting)
     EXPECT_EQ(session.state(), OtaState::Aborted);
 }
 
-// uses-cert: stamp GOLD 5423-5916-4106-3CFC
+// uses-cert: stamp GOLD 691E-8C82-F4FD-A3DE
 TEST_F(OtaSessionTest, FinishWithMissingBytesIsSizeMismatchAndAborts)
 {
     ASSERT_TRUE(startUsualTransfer().has_value());
@@ -303,7 +303,7 @@ TEST_F(OtaSessionTest, FinishWithMissingBytesIsSizeMismatchAndAborts)
     EXPECT_EQ(session.state(), OtaState::Aborted);
 }
 
-// uses-cert: stamp GOLD 6671-6817-A1F8-D6F9
+// uses-cert: stamp GOLD 8B43-D219-25B9-74E3
 TEST_F(OtaSessionTest, CancelInTheMiddleAbortsTheSink)
 {
     ASSERT_TRUE(startUsualTransfer().has_value());
@@ -313,7 +313,7 @@ TEST_F(OtaSessionTest, CancelInTheMiddleAbortsTheSink)
     EXPECT_EQ(session.state(), OtaState::Aborted);
 }
 
-// uses-cert: stamp GOLD 35D6-B45C-1FD3-A162
+// uses-cert: stamp GOLD 382E-6178-256D-39C3
 TEST_F(OtaSessionTest, PushAfterCancelIsWrongStateAndNeverWrites)
 {
     ASSERT_TRUE(startUsualTransfer().has_value());
@@ -323,7 +323,7 @@ TEST_F(OtaSessionTest, PushAfterCancelIsWrongStateAndNeverWrites)
     EXPECT_EQ(sink.events().size(), eventsAtCancel);
 }
 
-// uses-cert: stamp GOLD 634E-C62A-065E-06EF
+// uses-cert: stamp GOLD 6E38-5A40-303F-FF30
 TEST_F(OtaSessionTest, CancelWhenIdleDoesNothing)
 {
     session.cancel();
@@ -331,7 +331,7 @@ TEST_F(OtaSessionTest, CancelWhenIdleDoesNothing)
     EXPECT_EQ(session.state(), OtaState::Idle);
 }
 
-// uses-cert: stamp GOLD 3BCE-8430-4CED-ACC0
+// uses-cert: stamp GOLD 3C13-6A72-EC1A-D3A4
 TEST_F(OtaSessionTest, CancelAfterFinishDoesNotAbort)
 {
     ASSERT_TRUE(startUsualTransfer().has_value());
@@ -343,7 +343,7 @@ TEST_F(OtaSessionTest, CancelAfterFinishDoesNotAbort)
     EXPECT_EQ(sink.events().back().call, SinkCall::Finish);
 }
 
-// uses-cert: stamp GOLD D147-65BE-A143-364D
+// uses-cert: stamp GOLD 5E80-4789-358C-D6B7
 TEST_F(OtaSessionTest, SinkWriteFailureMidTransferAbortsAndStopsWriting)
 {
     sink.failWriteNumber(2);
@@ -357,7 +357,7 @@ TEST_F(OtaSessionTest, SinkWriteFailureMidTransferAbortsAndStopsWriting)
     EXPECT_EQ(sink.events().size(), eventsAtAbort);
 }
 
-// uses-cert: stamp GOLD 1022-5B65-5B97-B874
+// uses-cert: stamp GOLD 3DA8-A70E-75F5-0107
 TEST_F(OtaSessionTest, SinkBeginFailureAbortsTheSession)
 {
     sink.failBegin();
@@ -368,7 +368,7 @@ TEST_F(OtaSessionTest, SinkBeginFailureAbortsTheSession)
     EXPECT_EQ(session.state(), OtaState::Aborted);
 }
 
-// uses-cert: stamp GOLD 69E7-B02F-3CF9-296A
+// uses-cert: stamp GOLD 527A-6812-6173-9AB9
 TEST_F(OtaSessionTest, SinkFinishFailureAbortsTheSession)
 {
     sink.failFinish();

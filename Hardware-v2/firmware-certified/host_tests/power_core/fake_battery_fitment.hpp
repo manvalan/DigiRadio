@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 40D8-80EA-9421-E67A
+// uses-cert: stamp-file GOLD 1851-934A-ECA1-1F08
 /// @file
 /// Test double of the battery-fitted preference.
 #pragma once
@@ -12,18 +12,18 @@
 namespace power_test {
 
 /// Holds the declaration in memory and records who set it.
-// uses-cert: stamp GOLD 289F-8469-82ED-5F37
+// uses-cert: stamp GOLD AC9A-5CE3-2DBB-5B00
 class FakeBatteryFitment final : public power::IBatteryFitment {
 public:
     /// The current declaration.
-    // uses-cert: stamp GOLD 9740-7E85-178E-BE81
+    // uses-cert: stamp GOLD 6A92-D96A-4F7E-BEF8
     [[nodiscard]] power::BatteryFitted fitted() const override
     {
         return value;
     }
 
     /// Records the call and stores the declaration.
-    // uses-cert: stamp GOLD 0200-4CAB-E0F5-6F96
+    // uses-cert: stamp GOLD AD33-DB31-5234-4F25
     [[nodiscard]] platform::PlatformStatus set(
         const platform::ExplicitCommand& command,
         power::BatteryFitted fittedNow) override

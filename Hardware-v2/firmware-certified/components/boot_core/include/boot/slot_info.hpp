@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0084-A5B2-B800-A166
+// uses-cert: stamp-file GOLD 1674-A64E-60D6-70E2
 /// @file
 /// Description of one OTA slot as the boot path sees it.
 #pragma once
@@ -27,7 +27,7 @@ enum class SlotError { IndexOutOfRange, ReadFailed };
 ///
 /// A description can only be obtained through create(), so every object
 /// holds a slot index that exists on the flash.
-// uses-cert: stamp GOLD 0957-CF2C-18F2-EEF2
+// uses-cert: stamp GOLD BA66-D477-F5F7-68E1
 class SlotInfo {
 public:
     /// Builds the description, or reports an index that is not an OTA slot.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9117-F5F1-6E48-4CCE
+// uses-cert: stamp-file GOLD 9F16-ACDC-66EB-00CE
 /// @file
 /// PI and PTY.
 
@@ -8,7 +8,7 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 6711-EA73-9E3A-0B5B
+// uses-cert: stamp GOLD 437F-2F01-D10F-4980
 void RdsIdentity::apply(const RdsGroup& group) noexcept
 {
     const auto id =
@@ -24,19 +24,19 @@ void RdsIdentity::apply(const RdsGroup& group) noexcept
     pty_.offer(*ProgrammeType::make(static_cast<std::uint8_t>(code)));
 }
 
-// uses-cert: stamp GOLD E2B9-589B-36A4-E0BD
+// uses-cert: stamp GOLD 47BF-01E3-E5B1-A107
 std::optional<RdsProgramId> RdsIdentity::programId() const noexcept
 {
     return pi_.confirmed();
 }
 
-// uses-cert: stamp GOLD E4AA-B8A9-EA17-EFE4
+// uses-cert: stamp GOLD 6D26-04CF-A6CA-2B72
 std::optional<ProgrammeType> RdsIdentity::programmeType() const noexcept
 {
     return pty_.confirmed();
 }
 
-// uses-cert: stamp GOLD 9F90-B5BF-474C-E5B0
+// uses-cert: stamp GOLD A28A-008A-20CD-CDEB
 void RdsIdentity::reset() noexcept
 {
     pi_.reset();

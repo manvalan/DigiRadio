@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 71B1-61F0-7E55-A719
+// uses-cert: stamp-file GOLD 8DB8-D50F-A604-DC37
 /// @file
 /// The two calibration commands. Both are explicit: the radio never
 /// calibrates by itself.
@@ -25,7 +25,7 @@ namespace command {
 
 /// Measure the error on one or two FM stations and propose values. It
 /// stores nothing.
-// uses-cert: stamp GOLD FAE8-AF4E-A53D-7531
+// uses-cert: stamp GOLD 0404-84CA-B23D-0839
 struct MeasureCrystal {
     /// The station.
     FmFrequency first;
@@ -37,7 +37,7 @@ struct MeasureCrystal {
 
 /// Boot with these values and store them. An empty member keeps the value
 /// in use.
-// uses-cert: stamp GOLD 91A7-1FFE-3AB1-46F8
+// uses-cert: stamp GOLD E0EA-A9B1-2EA8-445C
 struct ApplyCrystal {
     /// Bias current.
     std::optional<CrystalBias> bias;

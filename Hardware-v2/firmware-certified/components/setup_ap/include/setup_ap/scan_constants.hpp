@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7DD1-2794-D617-BDF7
+// uses-cert: stamp-file GOLD 4D62-78C2-502D-EC2A
 /// @file
 /// Values of the list of networks offered by the setup page.
 #pragma once

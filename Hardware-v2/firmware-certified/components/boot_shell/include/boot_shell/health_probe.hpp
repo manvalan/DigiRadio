@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FE94-6B09-D01C-E98A
+// uses-cert: stamp-file GOLD 68F2-CB25-2D1F-7F57
 /// @file
 /// Loopback probe of the HTTP server, which feeds the HttpLoopback self-test.
 #pragma once
@@ -10,7 +10,7 @@ namespace boot_shell {
 
 /// Sends one GET to the health route of the board and reports whether it
 /// answered. The GET only reads: the health route changes no state.
-// uses-cert: stamp GOLD 8E63-1D0B-D369-04BB
+// uses-cert: stamp GOLD 3880-1EAE-0DAD-A6BD
 class HealthProbe final {
 public:
     /// Probes through the HTTP seam, which must outlive the probe.

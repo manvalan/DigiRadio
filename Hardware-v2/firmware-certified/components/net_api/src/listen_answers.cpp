@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AF3B-296A-3586-1DE3
+// uses-cert: stamp-file GOLD 1BD3-A65C-FDEE-6D19
 /// @file
 /// The start of a listening command: on, coming on or refused.
 
@@ -15,7 +15,7 @@ namespace {
 
 /// Whether the channel may switch the analog side on, as POST
 /// /api/analog/on asks.
-// uses-cert: stamp GOLD F17B-F443-0616-E474
+// uses-cert: stamp GOLD 1A56-1E62-0C38-4D8E
 bool mayStart(const ICommandGate& gate)
 {
     return gate.verdict(commands::CommandId::AnalogOn) ==
@@ -24,7 +24,7 @@ bool mayStart(const ICommandGate& gate)
 
 /// A refused switch-on. Denied means the channel may not switch on: the
 /// answer stays the one of a tuner with the analog side off.
-// uses-cert: stamp GOLD E7C6-B266-7721-253F
+// uses-cert: stamp GOLD 8783-C308-430A-FCBB
 boot::HttpResponse refusedStart(platform::PlatformError error)
 {
     if (error == platform::PlatformError::Denied) {
@@ -35,7 +35,7 @@ boot::HttpResponse refusedStart(platform::PlatformError error)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 67DF-6F3C-B55D-7DAD
+// uses-cert: stamp GOLD 2412-3DB8-5EC0-746D
 std::optional<boot::HttpResponse> listenStop(
     const ListenPorts& ports, const std::optional<svc::TuneTarget>& target)
 {
@@ -54,7 +54,7 @@ std::optional<boot::HttpResponse> listenStop(
     return std::nullopt;
 }
 
-// uses-cert: stamp GOLD F769-7AAD-4BC0-8B99
+// uses-cert: stamp GOLD A512-57E1-5CFD-5E3D
 void listenedOver(const ListenPorts& ports)
 {
     if (mayStart(ports.gate)) {

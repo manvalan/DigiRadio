@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 264E-F77E-CEBA-9E0D
+// uses-cert: stamp-file GOLD E85B-75CD-3750-802D
 /// @file
 /// The adapters over a radio with a fake module.
 #pragma once
@@ -19,13 +19,13 @@
 namespace bt_api_test {
 
 /// The time of the radio.
-// uses-cert: stamp GOLD 0431-459D-D2E6-EABF
+// uses-cert: stamp GOLD FDEF-60AF-8532-0CCE
 class RadioClock final : public core::IMonotonicClock {
 public:
-    // uses-cert: stamp GOLD B8A4-9171-9027-174C
+    // uses-cert: stamp GOLD 8F91-255D-3A4D-F205
     explicit RadioClock(const Radio& radio) : radio_(radio) {}
 
-    // uses-cert: stamp GOLD 6F60-082D-5412-B2EC
+    // uses-cert: stamp GOLD 595B-4CB3-3830-72B5
     core::Instant<core::ms> now() const override
     {
         return bt1058_test::at(radio_.nowPublished.load());
@@ -39,13 +39,13 @@ private:
 enum class Waits { Turn, Yield };
 
 /// A wait that moves the radio, or leaves it to its own thread.
-// uses-cert: stamp GOLD 4BCF-4D18-1EB6-7A49
+// uses-cert: stamp GOLD 9C45-D031-F378-E0B9
 class RadioDelay final : public boot::IDelay {
 public:
-    // uses-cert: stamp GOLD 116E-2EA9-304C-1E47
+    // uses-cert: stamp GOLD 51F1-73E7-1A74-76CF
     RadioDelay(Radio& radio, Waits waits) : radio_(radio), waits_(waits) {}
 
-    // uses-cert: stamp GOLD 5686-E655-6F70-AE0F
+    // uses-cert: stamp GOLD C44C-C3E8-2EEE-9266
     void wait(core::Delay<core::ms> duration) override
     {
         longest = std::max(longest, duration);
@@ -65,9 +65,9 @@ private:
 };
 
 /// Every adapter of the radio, wired as main will.
-// uses-cert: stamp GOLD DA56-D044-D176-B805
+// uses-cert: stamp GOLD CC12-9E97-2EE5-705D
 struct Adapters {
-    // uses-cert: stamp GOLD 7487-5FED-AB80-90DE
+    // uses-cert: stamp GOLD 52DF-1C8C-7EED-1206
     explicit Adapters(Radio& radio, Waits waits = Waits::Turn)
         : clock(radio), delay(radio, waits),
           client(radio.jobs(), clock, delay),
@@ -84,9 +84,9 @@ struct Adapters {
 };
 
 /// The saved speaker and the discovery over the adapters.
-// uses-cert: stamp GOLD E243-B992-3915-D469
+// uses-cert: stamp GOLD 5D54-46AA-781A-8511
 struct Speakers {
-    // uses-cert: stamp GOLD A405-714B-0B39-4879
+    // uses-cert: stamp GOLD 643B-715D-2D09-9520
     explicit Speakers(Adapters& adapters)
         : store(nvs, boot_shell::kBluetoothNamespace),
           saved(store, adapters.client), discovery(adapters.client, saved)
@@ -100,7 +100,7 @@ struct Speakers {
 };
 
 /// A request to connect the speaker of this address.
-// uses-cert: stamp GOLD AB7A-7DDC-80F8-1F3A
+// uses-cert: stamp GOLD 108E-27F5-A8B5-E28C
 inline api::BtConnectRequest requestFor(const char* mac,
                                         api::SpeakerMemory memory)
 {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8329-9A0F-4F5F-3361
+// uses-cert: stamp-file GOLD F9EA-0CEC-CFD4-3F68
 /// @file
 /// Host tests of the bytes of the Si4684 commands.
 
@@ -20,7 +20,7 @@ namespace {
 
 /// True when the command holds exactly the expected bytes.
 template <std::size_t N>
-// uses-cert: stamp GOLD 3579-A00B-AF54-7A3A
+// uses-cert: stamp GOLD DAF8-4870-5A7B-FD33
 bool holds(const radio::SiCommand& command,
            const std::array<std::uint8_t, N>& expected)
 {
@@ -31,7 +31,7 @@ bool holds(const radio::SiCommand& command,
 }  // namespace
 
 /// POWER_UP carries the crystal data in the order the chip reads it.
-// uses-cert: stamp GOLD E7B5-E8BF-3AF0-97A2
+// uses-cert: stamp GOLD A6A5-646D-A3D0-6392
 TEST(SiCommand, PowerUpHasTheDatasheetBytes)
 {
     const auto command = radio::powerUp(radio_test::kCommandParams);
@@ -39,7 +39,7 @@ TEST(SiCommand, PowerUpHasTheDatasheetBytes)
 }
 
 /// The commands with no argument are the opcode and a zero byte.
-// uses-cert: stamp GOLD 5AF9-3F5B-9503-4D6F
+// uses-cert: stamp GOLD 76D4-243D-7C1D-F9FE
 TEST(SiCommand, CommandsWithoutArgumentsAreTwoBytes)
 {
     EXPECT_TRUE(holds(radio::loadInit(), radio_test::kLoadInitBytes));
@@ -49,7 +49,7 @@ TEST(SiCommand, CommandsWithoutArgumentsAreTwoBytes)
 }
 
 /// SET_PROPERTY sends the id and the value low byte first.
-// uses-cert: stamp GOLD 9145-877A-C044-3BDD
+// uses-cert: stamp GOLD 1AF2-C638-468E-CCC8
 TEST(SiCommand, SetPropertySendsLittleEndianFields)
 {
     const auto command = radio::setProperty(radio::FrontEndProperties::slope(
@@ -58,7 +58,7 @@ TEST(SiCommand, SetPropertySendsLittleEndianFields)
 }
 
 /// The longest command fills the buffer exactly: append() drops nothing.
-// uses-cert: stamp GOLD 2945-A2C1-84A9-6F59
+// uses-cert: stamp GOLD BDA3-BE1C-0C7B-6E80
 TEST(SiCommand, PowerUpFillsTheCommandExactly)
 {
     const auto command = radio::powerUp(radio_test::kCommandParams);
@@ -68,7 +68,7 @@ TEST(SiCommand, PowerUpFillsTheCommandExactly)
 }
 
 /// A host load header is the opcode and three zero bytes.
-// uses-cert: stamp GOLD F676-F3EB-DF37-4887
+// uses-cert: stamp GOLD C9A2-90C1-C18A-B937
 TEST(SiCommand, HostLoadHeaderForTheLargestPayload)
 {
     const auto header = radio::hostLoadHeader(
@@ -78,7 +78,7 @@ TEST(SiCommand, HostLoadHeaderForTheLargestPayload)
 }
 
 /// A payload above the limit of the chip, or an empty one, is refused.
-// uses-cert: stamp GOLD E8F3-034C-77DF-ECF3
+// uses-cert: stamp GOLD 796A-CFE0-D1CC-0F86
 TEST(SiCommand, HostLoadRefusesBadPayloadSizes)
 {
     const auto big = radio::hostLoadHeader(

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5F44-3192-0BC2-1EFC
+// uses-cert: stamp-file GOLD 3093-988A-51BA-7872
 /// @file
 /// The radio behind the scan ports of the HTTP layer.
 #pragma once
@@ -12,7 +12,7 @@ namespace radio_api {
 
 /// Implements the scan ports over the radio task. It never powers the
 /// analog side.
-// uses-cert: stamp GOLD C411-5ED9-4A7D-EFA3
+// uses-cert: stamp GOLD 0C7A-21F3-A5A8-7961
 class RadioScanAdapter final : public api::IRadioScan,
                                public api::ISpectrum {
 public:

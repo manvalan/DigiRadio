@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 56CE-E7A4-CBBF-4DC1
+// uses-cert: stamp-file GOLD 0895-2201-89C7-B368
 /// @file
 /// A fake of the enhancement controls of the sound.
 #pragma once
@@ -14,7 +14,7 @@
 namespace api_test {
 
 /// Keeps every change and fails with the failure the test chose.
-// uses-cert: stamp GOLD 2231-3238-9A59-2C33
+// uses-cert: stamp GOLD 2D6D-CA7A-4D67-2829
 class FakeEnhancementControl final : public api::IEnhancementControl {
 public:
     /// Failure every change answers, when set.
@@ -27,7 +27,7 @@ public:
     int resets = 0;
 
     /// Notes a level.
-    // uses-cert: stamp GOLD 5BF5-F938-2D71-082F
+    // uses-cert: stamp GOLD 136A-4C0A-3D19-1EC0
     [[nodiscard]] std::expected<void, api::PortFailure> setLevel(
         api::EnhanceKind kind, api::EnhanceLevel level) override
     {
@@ -36,7 +36,7 @@ public:
     }
 
     /// Notes a beep.
-    // uses-cert: stamp GOLD F211-AE6F-AD50-F669
+    // uses-cert: stamp GOLD EEA8-399A-4072-E14D
     [[nodiscard]] std::expected<void, api::PortFailure> setBeep(
         api::BeepState state) override
     {
@@ -45,7 +45,7 @@ public:
     }
 
     /// Notes a reset.
-    // uses-cert: stamp GOLD D707-470F-C794-FBB1
+    // uses-cert: stamp GOLD DF32-BD70-37B0-1E58
     [[nodiscard]] std::expected<void, api::PortFailure> resetProfile()
         override
     {

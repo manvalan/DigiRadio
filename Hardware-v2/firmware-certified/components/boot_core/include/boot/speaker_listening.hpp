@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 11F7-114F-3F2C-39BD
+// uses-cert: stamp-file GOLD C862-A936-EE7E-4E15
 /// @file
 /// What the Bluetooth speaker is doing, as the module lets it be known.
 #pragma once
@@ -25,7 +25,7 @@ enum class SpeakerListening : std::uint8_t {
 };
 
 /// One state and when it began.
-// uses-cert: stamp GOLD 353A-EAF5-2FF1-E90F
+// uses-cert: stamp GOLD 3EAE-D26B-A4E7-E2D1
 struct SpeakerReading {
     /// The state.
     SpeakerListening state;
@@ -34,7 +34,7 @@ struct SpeakerReading {
 };
 
 /// Read access to the state of the speaker, safe from any task.
-// uses-cert: stamp GOLD E8B2-F90A-1DE5-D678
+// uses-cert: stamp GOLD 07A0-0F82-64E7-535B
 class ISpeakerReading {
 public:
     virtual ~ISpeakerReading() = default;

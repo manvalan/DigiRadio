@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D438-3F89-BD85-25B5
+// uses-cert: stamp-file GOLD C796-F153-9C2A-4AD5
 /// @file
 /// What became of the copy of the network into the safe Wi-Fi namespace.
 #pragma once

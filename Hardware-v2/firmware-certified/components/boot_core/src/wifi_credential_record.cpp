@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4D82-FF92-07DE-F7E2
+// uses-cert: stamp-file GOLD 7B82-C2CD-19EE-3989
 /// @file
 /// Wi-Fi credentials record: encode whole, decode checked.
 
@@ -13,14 +13,14 @@ namespace boot {
 namespace {
 
 /// Appends the bytes of the text.
-// uses-cert: stamp GOLD DDBD-40F3-46A8-5941
+// uses-cert: stamp GOLD E36E-A2BE-CAE9-C1A5
 void append(std::vector<std::uint8_t>& record, std::string_view text)
 {
     record.insert(record.end(), text.begin(), text.end());
 }
 
 /// Text of the given length at the offset of the record.
-// uses-cert: stamp GOLD 7002-D286-4AD1-5EF7
+// uses-cert: stamp GOLD DD6A-B94F-D31E-D14F
 std::string_view textAt(std::span<const std::uint8_t> record,
                         std::size_t offset, std::size_t length)
 {
@@ -30,7 +30,7 @@ std::string_view textAt(std::span<const std::uint8_t> record,
 
 /// True when the record has the header, the version of this firmware, and
 /// exactly the bytes the two lengths announce.
-// uses-cert: stamp GOLD 54F9-27DE-B3E6-BDA0
+// uses-cert: stamp GOLD 8E27-7B61-17E1-6678
 bool isWellFormed(std::span<const std::uint8_t> record)
 {
     if (record.size() < kWifiRecordHeaderBytes ||
@@ -45,7 +45,7 @@ bool isWellFormed(std::span<const std::uint8_t> record)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 86D1-DFD6-171E-7C3B
+// uses-cert: stamp GOLD 5764-485A-1D4C-3120
 std::vector<std::uint8_t> encodeWifiCredentials(
     const WifiCredentials& credentials)
 {
@@ -61,7 +61,7 @@ std::vector<std::uint8_t> encodeWifiCredentials(
     return record;
 }
 
-// uses-cert: stamp GOLD 7348-7C10-7473-C12C
+// uses-cert: stamp GOLD 6E19-93D8-8E2D-4491
 std::expected<WifiCredentials, CredError> decodeWifiCredentials(
     std::span<const std::uint8_t> record)
 {

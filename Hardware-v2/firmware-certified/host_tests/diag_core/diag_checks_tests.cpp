@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 67E1-7CCD-6E26-BF09
+// uses-cert: stamp-file GOLD C3FC-0DBE-1F09-949B
 /// @file
 /// Host tests of the expected list of checks and of a reading.
 
@@ -34,7 +34,7 @@ constexpr auto kSheetNames = std::to_array<std::string_view>({
 /// True when the value is one of the enumerators. GCC writes a value that
 /// has no enumerator as a cast, "(diag::PeripheralCheck)11".
 template <PeripheralCheck Check>
-// uses-cert: stamp GOLD 947F-A168-BE73-844C
+// uses-cert: stamp GOLD 76A4-78B8-C038-4E7D
 consteval bool isEnumerator()
 {
     const std::string_view name = __PRETTY_FUNCTION__;
@@ -49,13 +49,13 @@ static_assert(!isEnumerator<static_cast<PeripheralCheck>(
 
 }  // namespace
 
-// uses-cert: stamp GOLD 0856-D727-C8AC-FBC0
+// uses-cert: stamp GOLD 56E7-C6B5-A95D-8D9F
 TEST(DiagChecks, ExpectedListIsTheOneOfTheSheet)
 {
     EXPECT_EQ(diag::kExpectedChecks, kSheetChecks);
 }
 
-// uses-cert: stamp GOLD D727-A954-6781-53FF
+// uses-cert: stamp GOLD C545-416F-A557-18DB
 TEST(DiagChecks, EveryCheckHasItsFixedName)
 {
     ASSERT_EQ(diag::kPeripheralCheckNames.size(), kSheetNames.size());
@@ -64,7 +64,7 @@ TEST(DiagChecks, EveryCheckHasItsFixedName)
     }
 }
 
-// uses-cert: stamp GOLD B6DF-0A8A-9ED8-25A0
+// uses-cert: stamp GOLD 6763-9CD8-A24F-1DB9
 TEST(DiagReading, DefaultIsNotRunWithoutDetail)
 {
     const diag::Reading reading;
@@ -72,7 +72,7 @@ TEST(DiagReading, DefaultIsNotRunWithoutDetail)
     EXPECT_STREQ(reading.detail.data(), "");
 }
 
-// uses-cert: stamp GOLD D425-B193-07F8-2125
+// uses-cert: stamp GOLD 3F34-A9AC-2076-9040
 TEST(DiagReading, DetailThatFitsIsKeptWhole)
 {
     const std::string text(diag::kDetailSize - 1, 'a');
@@ -81,7 +81,7 @@ TEST(DiagReading, DetailThatFitsIsKeptWhole)
     EXPECT_EQ(std::string{reading.detail.data()}, text);
 }
 
-// uses-cert: stamp GOLD 3337-CE8A-5945-8B30
+// uses-cert: stamp GOLD 529C-AEC9-116F-7F6B
 TEST(DiagReading, LongDetailIsCutAndStaysTerminated)
 {
     const std::string text(diag::kDetailSize + 1, 'b');

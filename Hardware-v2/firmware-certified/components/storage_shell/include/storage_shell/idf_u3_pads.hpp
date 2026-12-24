@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 67A8-CBE1-EEEE-65DA
+// uses-cert: stamp-file GOLD 7875-E4F3-B475-B6E9
 /// @file
 /// ESP-IDF implementation of the pads of U3. Compiled for the target only.
 #pragma once
@@ -8,7 +8,7 @@
 namespace storage_shell {
 
 /// GPIO52-55, which come out of reset as JTAG lines.
-// uses-cert: stamp GOLD 009C-67D8-60EA-C6CF
+// uses-cert: stamp GOLD 919A-E818-E83A-ECE8
 class IdfU3Pads final : public storage::IU3Pads {
 public:
     /// recoverU3 over an IdfU3BitBang.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9A46-FD84-4F7E-9E87
+// uses-cert: stamp-file GOLD C5A1-F141-67CE-E5C7
 /// @file
 /// What the BT1058 tells by itself of its audio stream. Nothing is asked to
 /// the module for it.
@@ -20,7 +20,7 @@ using BtStreamFormat = boot::BtStreamFormat;
 /// Keeps the format of +I2SSR, +A2DPSR and +A2DPENC, and whether +A2DPSTAT=5
 /// arrived while the DSP gave no clock. Counts the lines it cannot take, a
 /// +PLAYSTAT the board does not read among them.
-// uses-cert: stamp GOLD 4A09-8A09-92B5-2890
+// uses-cert: stamp GOLD C2D7-2CCB-6169-38D7
 class BtStreamRecord {
 public:
     /// Takes in one event of the module.

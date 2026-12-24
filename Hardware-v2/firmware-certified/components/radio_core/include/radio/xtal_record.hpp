@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AC84-8644-869E-08C7
+// uses-cert: stamp-file GOLD 150E-03E1-FE2C-7910
 /// @file
 /// The two records that can hold the crystal calibration: the NVS one of
 /// this firmware and the legacy v2 one of the EEPROM U1.
@@ -28,7 +28,7 @@ enum class RecordState : std::uint8_t {
 };
 
 /// The outcome of reading a record: values only when it is Valid.
-// uses-cert: stamp GOLD F35E-E41F-D92E-DA41
+// uses-cert: stamp GOLD 4D27-1319-4F56-7F80
 class RecordRead {
 public:
     /// A valid record with these values.

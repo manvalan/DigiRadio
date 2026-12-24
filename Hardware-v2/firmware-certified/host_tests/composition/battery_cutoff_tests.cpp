@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8C7E-53DE-46DB-8A51
+// uses-cert: stamp-file GOLD C35D-44EC-1C20-B5C7
 /// @file
 /// Host tests of the low battery on the power side: a falling gauge, mute
 /// before the analog off, the cases without action, the refused power-on.
@@ -23,6 +23,8 @@
 #include "power_chapter_test_constants.hpp"
 #include "power_core_test_constants.hpp"
 #include "recording_i2c_bus.hpp"
+#include "sleep_fakes.hpp"
+#include "svc/sleep_runner.hpp"
 
 namespace {
 
@@ -32,9 +34,9 @@ using power_test::GaugeWord;
 using power_test::kOneSecond;
 
 /// The chips the side reads.
-// uses-cert: stamp GOLD 7FAD-B79F-60F8-3FA4
+// uses-cert: stamp GOLD 3438-B295-D082-B6DF
 struct Chips {
-    // uses-cert: stamp GOLD 2F51-18AD-D2B0-85C9
+    // uses-cert: stamp GOLD F6DA-139B-5E52-23E2
     Chips() { alertPin.setInputLevel(core::PinLevel::High); }
 
     power_test::RecordingI2cBus chargerBus;
@@ -46,25 +48,28 @@ struct Chips {
 };
 
 /// The stores and the command layer of the side.
-// uses-cert: stamp GOLD F494-7C80-1701-C37B
+// uses-cert: stamp GOLD 7066-A05A-C91C-4866
 struct Stores {
     power_test::FakeBatteryFitment fitment;
     power_test::FakeAnalogPreference preference;
     power_test::FakeCoreTemperature temperature;
     commands::CommandDispatcher dispatcher;
+    /// The chosen volume, read by a sleep.
+    station_test::FakeKeyValueStore store;
+    svc::PlaybackMemory memory{store};
 };
 
 /// What the low battery acts on and where it publishes.
-// uses-cert: stamp GOLD FB1A-E7B1-58F9-EA4C
+// uses-cert: stamp GOLD 4FB0-A3FD-E756-3A4E
 struct Watched {
     composition_test::FakeCutoff cutoff;
     power::PowerStatusCell cell;
 };
 
 /// The power side on the battery alone, ticked once a second.
-// uses-cert: stamp GOLD 06C7-D45E-D60F-548A
+// uses-cert: stamp GOLD 499E-6EBE-58DA-6420
 struct BatteryRig {
-    // uses-cert: stamp GOLD A48E-0E1B-3717-89BD
+    // uses-cert: stamp GOLD 1377-C9B6-AD1D-D799
     BatteryRig()
     {
         watched.cutoff.standby.enable = &domain.enable;
@@ -73,28 +78,28 @@ struct BatteryRig {
         cellReads(power_test::kVcellHealthy, power_test::kSocHealthy);
     }
 
-    // uses-cert: stamp GOLD F1BC-7085-642D-7E5C
+    // uses-cert: stamp GOLD 3076-CF32-1E84-7175
     void word(power::GaugeRegister reg, const GaugeWord& value)
     {
         chips.gaugeBus.setRegister(platform::kAddrMax17048, reg.value(),
                                    {value.high, value.low});
     }
 
-    // uses-cert: stamp GOLD 5150-A7A9-11F1-82DC
+    // uses-cert: stamp GOLD CB5C-C051-D936-1391
     void cellReads(const GaugeWord& vcell, const GaugeWord& soc)
     {
         word(power::kRegVcell, vcell);
         word(power::kRegSoc, soc);
     }
 
-    // uses-cert: stamp GOLD BD63-0E00-8696-B7A5
+    // uses-cert: stamp GOLD E970-C73A-3A83-7DE8
     void plugUsb()
     {
         chips.chargerBus.setByte(power::kRegInputAdc,
                                  power::kVbusGoodBit.value());
     }
 
-    // uses-cert: stamp GOLD 1721-9580-182C-9D6F
+    // uses-cert: stamp GOLD F3AB-6911-03DF-2C19
     void start()
     {
         composition::StartFacts facts{
@@ -107,13 +112,13 @@ struct BatteryRig {
         side.start(facts);
     }
 
-    // uses-cert: stamp GOLD A690-6C3F-AED0-E211
+    // uses-cert: stamp GOLD BAF9-EE5E-5C22-0E8B
     platform::PlatformStatus turnOn()
     {
         return side.control().turnOn(power_test::command(), now);
     }
 
-    // uses-cert: stamp GOLD 047E-3CEF-8846-B99C
+    // uses-cert: stamp GOLD 01F6-812E-03B8-77EE
     void run(int seconds)
     {
         for (int second = 0; second < seconds; ++second) {
@@ -122,7 +127,7 @@ struct BatteryRig {
         }
     }
 
-    // uses-cert: stamp GOLD 01B2-FD5A-0855-7828
+    // uses-cert: stamp GOLD C721-9AB6-E3A2-28FE
     void runWithGaugeFailing(PlatformError error)
     {
         for (int second = 0; second < power_test::kSecondsLong; ++second) {
@@ -131,13 +136,13 @@ struct BatteryRig {
         }
     }
 
-    // uses-cert: stamp GOLD 1B9D-9392-E6F7-E9FC
+    // uses-cert: stamp GOLD 0455-3979-5A21-80AA
     [[nodiscard]] bool analogOn() const
     {
         return domain.enable.outputLevel() == core::PinLevel::High;
     }
 
-    // uses-cert: stamp GOLD 2B62-B161-FE04-AE43
+    // uses-cert: stamp GOLD 21AC-D5ED-F1EF-C4C6
     [[nodiscard]] BatteryState state() const
     {
         return watched.cell.report().value().battery;
@@ -162,7 +167,7 @@ struct BatteryRig {
 };
 
 /// Starts the side with the analog on over a healthy cell.
-// uses-cert: stamp GOLD C252-0744-F2AB-939E
+// uses-cert: stamp GOLD 19D2-1FD3-E209-2075
 void powerOn(BatteryRig& rig)
 {
     rig.start();
@@ -171,7 +176,7 @@ void powerOn(BatteryRig& rig)
 }
 
 /// Lets the cell fall to critical and runs well past the debounce.
-// uses-cert: stamp GOLD 3828-2061-7BD2-EE88
+// uses-cert: stamp GOLD 2977-A347-287E-1050
 void fallToCritical(BatteryRig& rig)
 {
     rig.cellReads(power_test::kVcellCritical, power_test::kSocHealthy);
@@ -179,7 +184,7 @@ void fallToCritical(BatteryRig& rig)
 }
 
 /// Expects a domain left on and nothing muted.
-// uses-cert: stamp GOLD F804-2888-39C9-8B61
+// uses-cert: stamp GOLD 81BD-EB9E-6295-CC0B
 void expectUntouched(const BatteryRig& rig)
 {
     EXPECT_TRUE(rig.analogOn());
@@ -188,7 +193,7 @@ void expectUntouched(const BatteryRig& rig)
 
 }  // namespace
 
-// uses-cert: stamp GOLD FD9B-9D2A-99C1-1F51
+// uses-cert: stamp GOLD DFC4-C971-38F1-7D78
 TEST(BatteryCutoff, MutesThenShutsTheAnalogAfterThirtySeconds)
 {
     BatteryRig rig;
@@ -203,7 +208,7 @@ TEST(BatteryCutoff, MutesThenShutsTheAnalogAfterThirtySeconds)
     EXPECT_EQ(rig.state(), BatteryState::Critical);
 }
 
-// uses-cert: stamp GOLD D415-A4A0-E88C-FE32
+// uses-cert: stamp GOLD 33A2-8163-1F28-CF36
 TEST(BatteryCutoff, ActsOnTheChargeAlone)
 {
     BatteryRig rig;
@@ -213,7 +218,7 @@ TEST(BatteryCutoff, ActsOnTheChargeAlone)
     EXPECT_FALSE(rig.analogOn());
 }
 
-// uses-cert: stamp GOLD A5C6-47E4-FC8B-F691
+// uses-cert: stamp GOLD 3CE8-6DAA-4729-8458
 TEST(BatteryCutoff, OnlyWarnsWhenLow)
 {
     BatteryRig rig;
@@ -225,7 +230,7 @@ TEST(BatteryCutoff, OnlyWarnsWhenLow)
     EXPECT_TRUE(rig.turnOn().has_value());
 }
 
-// uses-cert: stamp GOLD 1389-B17B-B894-EE5E
+// uses-cert: stamp GOLD D6E5-15B4-172D-CC2E
 TEST(BatteryCutoff, IgnoresADipOfTwentyNineSeconds)
 {
     BatteryRig rig;
@@ -237,7 +242,7 @@ TEST(BatteryCutoff, IgnoresADipOfTwentyNineSeconds)
     expectUntouched(rig);
 }
 
-// uses-cert: stamp GOLD 0C78-2B2E-70EA-23E7
+// uses-cert: stamp GOLD F59D-1E32-0FFA-4664
 TEST(BatteryCutoff, NeverActsWithUsb)
 {
     BatteryRig rig;
@@ -248,8 +253,31 @@ TEST(BatteryCutoff, NeverActsWithUsb)
     EXPECT_EQ(rig.state(), BatteryState::Normal);
 }
 
+// uses-cert: stamp GOLD 862C-AF45-4244-B213
+TEST(BatteryCutoff, CancelsTheSleepTimer)
+{
+    BatteryRig rig;
+    powerOn(rig);
+    auto& fakes = rig.watched.cutoff;
+    svc_test::FakeSleepBoard board{};
+    svc_test::FakeSleepEnd end{board};
+    svc::SleepOutput output{board, board, board,
+                            rig.stores.memory};
+    svc::SleepRunner sleep{fakes.desk, output, end};
+    ASSERT_TRUE(fakes.desk.request(svc::SleepStart{svc_test::kTwoMinutes}));
+    sleep.tick(rig.now);
+    ASSERT_EQ(fakes.desk.status().phase, svc::SleepPhase::Running);
+    fallToCritical(rig);
+    ASSERT_FALSE(rig.analogOn());
+    sleep.tick(rig.now);
+    EXPECT_EQ(fakes.desk.status().phase, svc::SleepPhase::Idle);
+    sleep.tick(rig.now + svc_test::kTwoMinutesMs);
+
+    EXPECT_EQ(board.state().log, std::vector<svc_test::Command>{});
+}
+
 // A gauge that does not acknowledge its probe is Absent.
-// uses-cert: stamp GOLD FB22-586C-B68C-76AB
+// uses-cert: stamp GOLD F428-771E-BD76-C25B
 TEST(BatteryCutoff, NeverActsWithoutAGauge)
 {
     BatteryRig rig;
@@ -262,7 +290,7 @@ TEST(BatteryCutoff, NeverActsWithoutAGauge)
               power::GaugePresence::Absent);
 }
 
-// uses-cert: stamp GOLD 3473-0427-C0A9-15FB
+// uses-cert: stamp GOLD D4D4-3B63-B13C-A840
 TEST(BatteryCutoff, NeverActsWhileTheInputCannotBeRead)
 {
     BatteryRig rig;
@@ -273,7 +301,7 @@ TEST(BatteryCutoff, NeverActsWhileTheInputCannotBeRead)
     EXPECT_EQ(rig.state(), BatteryState::Unknown);
 }
 
-// uses-cert: stamp GOLD 4BAE-D346-E049-A000
+// uses-cert: stamp GOLD 52B7-5381-C34E-DDC3
 TEST(BatteryCutoff, NeverActsWhileTheGaugeFails)
 {
     BatteryRig rig;
@@ -284,7 +312,7 @@ TEST(BatteryCutoff, NeverActsWhileTheGaugeFails)
     EXPECT_EQ(rig.state(), BatteryState::Unknown);
 }
 
-// uses-cert: stamp GOLD 55A1-A18C-767E-AD83
+// uses-cert: stamp GOLD 1460-5C3E-1F8D-1126
 TEST(BatteryCutoff, WaitsForTheUpdateToEnd)
 {
     BatteryRig rig;
@@ -297,7 +325,7 @@ TEST(BatteryCutoff, WaitsForTheUpdateToEnd)
     EXPECT_FALSE(rig.analogOn());
 }
 
-// uses-cert: stamp GOLD 99E4-7F58-B8DB-2FFD
+// uses-cert: stamp GOLD 4F82-8BC7-8692-25AE
 TEST(BatteryCutoff, RefusesThePowerOnWhileCriticalWithoutUsb)
 {
     BatteryRig rig;
@@ -311,7 +339,7 @@ TEST(BatteryCutoff, RefusesThePowerOnWhileCriticalWithoutUsb)
     EXPECT_FALSE(rig.analogOn());
 }
 
-// uses-cert: stamp GOLD ECED-E2D8-F5FC-C354
+// uses-cert: stamp GOLD 4F5A-9041-626B-FCFB
 TEST(BatteryCutoff, AllowsThePowerOnAgainWithUsb)
 {
     BatteryRig rig;
@@ -324,7 +352,7 @@ TEST(BatteryCutoff, AllowsThePowerOnAgainWithUsb)
     EXPECT_TRUE(rig.analogOn());
 }
 
-// uses-cert: stamp GOLD AC81-56EB-A0D9-C852
+// uses-cert: stamp GOLD 1D57-BC51-90E4-F66B
 TEST(BatteryCutoff, HoldsTheStoredPreferenceUntilUsb)
 {
     BatteryRig rig;
@@ -337,4 +365,54 @@ TEST(BatteryCutoff, HoldsTheStoredPreferenceUntilUsb)
     rig.plugUsb();
     rig.run(power_test::kSecondsShort);
     EXPECT_TRUE(rig.analogOn());
+}
+
+// A round that cannot read does not lift the hold of a critical cell.
+// uses-cert: stamp GOLD B5E6-92EB-976F-7D38
+TEST(BatteryCutoff, KeepsTheHoldOnARoundThatCannotRead)
+{
+    BatteryRig rig;
+    powerOn(rig);
+    fallToCritical(rig);
+    rig.chips.gaugeBus.failNext(PlatformError::Timeout);
+    rig.run(1);
+    ASSERT_EQ(rig.state(), BatteryState::Unknown);
+    EXPECT_EQ(rig.turnOn().error(), PlatformError::BatteryCritical);
+    rig.chips.chargerBus.inject({.refusedRead = power::kRegInputAdc});
+    rig.run(1);
+    EXPECT_EQ(rig.turnOn().error(), PlatformError::BatteryCritical);
+    EXPECT_FALSE(rig.analogOn());
+}
+
+// USB present lifts the hold even while the gauge cannot be read.
+// uses-cert: stamp GOLD 7D01-3E65-F3A8-DFB9
+TEST(BatteryCutoff, UsbLiftsTheHoldWithoutAGaugeReading)
+{
+    BatteryRig rig;
+    powerOn(rig);
+    fallToCritical(rig);
+    rig.plugUsb();
+    rig.chips.gaugeBus.failNext(PlatformError::Timeout);
+    rig.run(1);
+    EXPECT_TRUE(rig.turnOn().has_value());
+}
+
+// The latch keeps its holds until a valid reading.
+// uses-cert: stamp GOLD 2F74-2CD3-9D6C-BC89
+TEST(BatteryLatch, AnUnreadRoundChangesNoHold)
+{
+    power::BatteryLatch latch;
+    latch.note(BatteryState::Unknown);
+    EXPECT_FALSE(latch.holdsUpdate());
+    latch.note(BatteryState::Low);
+    latch.note(BatteryState::Unknown);
+    EXPECT_TRUE(latch.holdsUpdate());
+    EXPECT_FALSE(latch.holdsAnalog());
+    latch.note(BatteryState::Critical);
+    latch.note(BatteryState::Unknown);
+    EXPECT_TRUE(latch.holdsAnalog());
+    latch.note(BatteryState::Low);
+    EXPECT_FALSE(latch.holdsAnalog());
+    latch.note(BatteryState::Normal);
+    EXPECT_FALSE(latch.holdsUpdate());
 }

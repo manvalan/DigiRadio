@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E2E2-14B2-1503-0D41
+// uses-cert: stamp-file GOLD 7F1B-7624-FC79-C609
 /// @file
 /// The way of a tuner to the chip, gated by the band it needs.
 #pragma once
@@ -17,7 +17,7 @@
 namespace radio {
 
 /// Transport, boot query and STC wait of one tuner.
-// uses-cert: stamp GOLD BEB2-65F3-2063-6386
+// uses-cert: stamp GOLD A8E0-7574-DC0C-EF95
 class TunerLink {
 public:
     /// The references must outlive the link; band is the one it needs.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9901-C624-3E1D-0F92
+// uses-cert: stamp-file GOLD 72AE-C002-BCF6-F466
 /// @file
 /// Reset cause and abnormal-reset counter kept across resets, from the chip
 /// reset code and the NVS namespace of the boot guard.
@@ -22,7 +22,7 @@ namespace boot_shell {
 /// digest, reads as zero. The safe Wi-Fi namespace is never opened and
 /// nothing is ever erased. The brownout counter is kept in the same
 /// namespace and is bound to no image.
-// uses-cert: stamp GOLD 1C59-4C4B-A170-1832
+// uses-cert: stamp GOLD 453D-F584-53BF-B274
 class NvsResetHistory final : public boot::IResetHistory,
                               public boot::IBrownoutLog {
 public:

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4FF7-D907-A205-0803
+// uses-cert: stamp-file GOLD 1AE1-3C4F-48B5-3462
 /// @file
 /// Host tests of the images of the store.
 
@@ -12,7 +12,7 @@
 namespace {
 
 /// Whether the image can be loaded, or why not.
-// uses-cert: stamp GOLD CB15-8473-15EE-EA3D
+// uses-cert: stamp GOLD B919-C55B-2BF0-0B75
 radio::RadioStatus check(const radio::IImageSource& image)
 {
     std::array<std::uint8_t, radio_test::kImageSizes[0]> scratch{};
@@ -22,7 +22,7 @@ radio::RadioStatus check(const radio::IImageSource& image)
 }  // namespace
 
 /// Each band gets its own image of the store.
-// uses-cert: stamp GOLD 5176-A1A4-0AFF-80BE
+// uses-cert: stamp GOLD CAA0-6AD8-9B3E-7DDB
 TEST(StoreImages, GivesTheImagesOfTheHeader)
 {
     const radio_test::FakeFlashReader flash;
@@ -40,7 +40,7 @@ TEST(StoreImages, GivesTheImagesOfTheHeader)
 }
 
 /// Erased flash holds no image.
-// uses-cert: stamp GOLD B880-8A41-B41A-2276
+// uses-cert: stamp GOLD DAC8-D346-F6F5-70A5
 TEST(StoreImages, NoHeaderMeansNoImage)
 {
     radio_test::FakeFlashReader flash;

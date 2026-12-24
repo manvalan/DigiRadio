@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 13F8-2A60-4AF4-5B03
+// uses-cert: stamp-file GOLD 2956-9DA9-9209-0DDF
 /// @file
 /// The checks of the route table, on tables that break them.
 #include <gtest/gtest.h>
@@ -16,7 +16,7 @@ using commands::CommandId;
 
 }  // namespace
 
-// uses-cert: stamp GOLD 2426-2550-95AF-F47A
+// uses-cert: stamp GOLD 6A92-B460-9606-5157
 TEST(RouteTable, AGetThatChangesStateIsFound)
 {
     constexpr std::array<ApiRoute, 1> routes{
@@ -25,7 +25,7 @@ TEST(RouteTable, AGetThatChangesStateIsFound)
     EXPECT_FALSE(api::getRoutesReadOnly(routes));
 }
 
-// uses-cert: stamp GOLD 1138-CC6F-4BEC-95EE
+// uses-cert: stamp GOLD 257F-FE83-406D-632F
 TEST(RouteTable, APostThatChangesStateIsAccepted)
 {
     constexpr std::array<ApiRoute, 1> routes{
@@ -34,7 +34,7 @@ TEST(RouteTable, APostThatChangesStateIsAccepted)
     EXPECT_TRUE(api::getRoutesReadOnly(routes));
 }
 
-// uses-cert: stamp GOLD A1D0-208C-3A3E-1860
+// uses-cert: stamp GOLD 6B85-4E34-0ACA-9443
 TEST(RouteTable, AGetWithAnUnknownCommandIsFound)
 {
     const std::array<ApiRoute, 1> routes{
@@ -45,7 +45,7 @@ TEST(RouteTable, AGetWithAnUnknownCommandIsFound)
     EXPECT_FALSE(api::routesAllowedOverHttp(routes));
 }
 
-// uses-cert: stamp GOLD AAE5-2B50-2FFA-4F1C
+// uses-cert: stamp GOLD D95C-7528-FF5E-04BC
 TEST(RouteTable, TheSamePathAndMethodTwiceIsFound)
 {
     constexpr std::array<ApiRoute, 2> routes{
@@ -55,7 +55,7 @@ TEST(RouteTable, TheSamePathAndMethodTwiceIsFound)
     EXPECT_FALSE(api::routesUnique(routes));
 }
 
-// uses-cert: stamp GOLD 8BDD-F24D-B689-E7B2
+// uses-cert: stamp GOLD 9A7D-781E-99BA-0EC7
 TEST(RouteTable, TheSamePathWithTwoMethodsIsAccepted)
 {
     constexpr std::array<ApiRoute, 2> routes{
@@ -65,7 +65,7 @@ TEST(RouteTable, TheSamePathWithTwoMethodsIsAccepted)
     EXPECT_TRUE(api::routesUnique(routes));
 }
 
-// uses-cert: stamp GOLD F9A7-2AAB-F495-1B51
+// uses-cert: stamp GOLD 345C-511C-3C2B-12E9
 TEST(RouteTable, TheAnalogCommandsArePostRoutes)
 {
     constexpr std::array analog{
@@ -81,7 +81,7 @@ TEST(RouteTable, TheAnalogCommandsArePostRoutes)
 }
 
 
-// uses-cert: stamp GOLD 70A9-F87A-4000-F418
+// uses-cert: stamp GOLD F323-065C-102D-7224
 TEST(RouteTable, ADeleteThatChangesStateIsAcceptedAsAWrite)
 {
     constexpr std::array<ApiRoute, 2> routes{
@@ -92,7 +92,7 @@ TEST(RouteTable, ADeleteThatChangesStateIsAcceptedAsAWrite)
     EXPECT_TRUE(api::routesUnique(routes));
 }
 
-// uses-cert: stamp GOLD 9D5B-C8B3-85F4-AF01
+// uses-cert: stamp GOLD 7057-7852-98EA-1D8F
 TEST(RouteTable, ARowThatStatesNoBodyLimitTakesTheDefault)
 {
     constexpr ApiRoute route{"/api/x", HttpMethod::Post,
@@ -101,7 +101,7 @@ TEST(RouteTable, ARowThatStatesNoBodyLimitTakesTheDefault)
     EXPECT_EQ(route.maxBody, api::kDefaultBodyBytes);
 }
 
-// uses-cert: stamp GOLD 890D-E9F5-2145-3E1C
+// uses-cert: stamp GOLD 96DD-E394-87A8-2363
 TEST(RouteTable, TheRowsOfTheAppKeepTheLimitTheyHad)
 {
     constexpr auto app = api::joinRows(
@@ -116,7 +116,7 @@ TEST(RouteTable, TheRowsOfTheAppKeepTheLimitTheyHad)
 namespace {
 
 /// Path and method of one row, to compare tables with.
-// uses-cert: stamp GOLD 5413-0BAA-953F-F776
+// uses-cert: stamp GOLD 95A3-DC0A-A2AE-73DF
 struct Registration {
     /// Path served.
     std::string_view path;
@@ -218,7 +218,7 @@ constexpr std::array<Registration, api::kApiRouteCount> kRegistrationOrder{{
 
 }  // namespace
 
-// uses-cert: stamp GOLD ADB7-B620-DAEF-4E82
+// uses-cert: stamp GOLD 0C8E-442D-B5A9-FCB6
 TEST(RouteTable, TheRowsKeepTheOrderTheyAreRegisteredIn)
 {
     for (std::size_t row = 0; row < api::kApiRouteCount; ++row) {
@@ -228,7 +228,7 @@ TEST(RouteTable, TheRowsKeepTheOrderTheyAreRegisteredIn)
     }
 }
 
-// uses-cert: stamp GOLD 12D0-907B-D7A3-7C96
+// uses-cert: stamp GOLD A60E-4A26-AF25-6AE6
 TEST(RouteTable, TheGroupTablesAddUpToTheWholeTable)
 {
     const std::size_t sum = api::kTunerRoutes.size() +
@@ -249,7 +249,7 @@ TEST(RouteTable, TheGroupTablesAddUpToTheWholeTable)
     EXPECT_EQ(sum, api::kApiRouteTable.size());
 }
 
-// uses-cert: stamp GOLD A7DE-08BF-7238-60A1
+// uses-cert: stamp GOLD ABB3-4061-5C04-4808
 TEST(RouteTable, TheSameRowInTwoGroupsIsFoundWhenTheyAreJoined)
 {
     constexpr std::array<ApiRoute, 1> first{

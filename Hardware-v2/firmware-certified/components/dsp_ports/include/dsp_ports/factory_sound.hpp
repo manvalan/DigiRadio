@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0B72-400C-FD70-D678
+// uses-cert: stamp-file GOLD 956E-C7B8-EE78-FC22
 /// @file
 /// The sound section of a device whose equalizer cannot be written yet.
 #pragma once
@@ -11,7 +11,7 @@ namespace dsp_ports {
 
 /// Shows the sound the program is downloaded with and refuses any other. It
 /// commands nothing.
-// uses-cert: stamp GOLD 67B5-A406-C933-E9C4
+// uses-cert: stamp GOLD 6B0A-53BF-A4AD-B919
 class FactorySound final : public ISoundSection {
 public:
     /// Always the sound of the program.

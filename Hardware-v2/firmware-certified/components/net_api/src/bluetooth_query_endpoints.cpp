@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3585-AFBB-B606-2356
+// uses-cert: stamp-file GOLD B0AF-3D3F-6F0C-F71B
 /// @file
 /// The Bluetooth queries: gate, one cached read, answer.
 #include "api/bluetooth_query_endpoints.hpp"
@@ -17,7 +17,7 @@ constexpr Route kQueryRoute{boot::HttpMethod::Get,
 
 }  // namespace
 
-// uses-cert: stamp GOLD C535-7347-C5D2-CBC4
+// uses-cert: stamp GOLD 548E-C397-F57A-D177
 boot::HttpResponse BluetoothStatusEndpoint::handle(
     const boot::HttpRequest& request)
 {
@@ -27,7 +27,7 @@ boot::HttpResponse BluetoothStatusEndpoint::handle(
     return bluetoothViewResponse(state_.status(), serializeBtStatus);
 }
 
-// uses-cert: stamp GOLD 0C87-5666-B1BA-2926
+// uses-cert: stamp GOLD D8CC-2CAE-3834-EF91
 boot::HttpResponse PairedDevicesEndpoint::handle(
     const boot::HttpRequest& request)
 {

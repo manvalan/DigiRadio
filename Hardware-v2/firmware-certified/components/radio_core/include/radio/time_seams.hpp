@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D277-1E52-B87F-A08A
+// uses-cert: stamp-file GOLD BC3C-1F8D-F0D3-4BA0
 /// @file
 /// Time as the radio code sees it, injected so that the waits run on the
 /// build machine.
@@ -10,7 +10,7 @@
 namespace radio {
 
 /// Pause of the calling task.
-// uses-cert: stamp GOLD 4153-FE8F-F1C5-1F70
+// uses-cert: stamp GOLD F38B-4E33-750E-3E6E
 class IDelay {
 public:
     /// Lets the concrete delay release its resources.

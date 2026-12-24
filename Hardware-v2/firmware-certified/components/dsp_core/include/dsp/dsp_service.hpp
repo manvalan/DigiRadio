@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 52DD-4FCF-A746-7FB3
+// uses-cert: stamp-file GOLD 1D46-44B2-2A56-6F73
 /// @file
 /// The composition step of the ADAU1452: brings the chip up once when the
 /// analog supply is on. It never switches that supply, never writes an
@@ -42,7 +42,7 @@ enum class DspState : std::uint8_t {
 [[nodiscard]] std::string_view stateToken(DspState state) noexcept;
 
 /// What the service uses. All of them must outlive the service.
-// uses-cert: stamp GOLD 5FBE-A669-CDEA-14EF
+// uses-cert: stamp GOLD 0901-F6B6-25AD-8195
 struct DspServicePorts {
     /// Analog supply state, only asked.
     const IAnalogPower& power;
@@ -62,7 +62,7 @@ struct DspServicePorts {
 
 /// What a download reports to and then completes. Both must outlive the
 /// service.
-// uses-cert: stamp GOLD A8FF-26FE-0C5C-5B5B
+// uses-cert: stamp GOLD EF29-F21E-7300-2954
 struct ProgramHooks {
     /// Told that the firmware's program is on the chip.
     IProgramOrigin& origin;
@@ -73,14 +73,14 @@ struct ProgramHooks {
 /// One attempt for each time the analog supply comes on, then watch over
 /// the running core. step() and core() belong to the task that owns the SPI
 /// bus; state(), lastError() and heartbeat() may be asked from any task.
-// uses-cert: stamp GOLD B43A-89F1-50D0-EA67
+// uses-cert: stamp GOLD 25DA-084A-DE26-0BA7
 class DspService final {
 public:
     /// Starts in AnalogOff and touches nothing. The ports, the probe and the
     /// hooks must outlive the service. Each finished download tells the
     /// origin that the firmware's program is on the chip. Running is reached
     /// only after the setup has succeeded on the downloaded program.
-    // uses-cert: stamp GOLD 7399-31D8-5D4C-D76A
+    // uses-cert: stamp GOLD 6926-AE95-51CD-0231
     DspService(DspServicePorts ports, const ICoreProbe& probe,
                ProgramHooks hooks) noexcept
         : ports_(ports), watch_(probe), hooks_(hooks) {}
@@ -109,18 +109,18 @@ public:
     [[nodiscard]] CoreView core() const;
 
     /// Where the service stands.
-    // uses-cert: stamp GOLD E1DB-3BC3-685E-5CC5
+    // uses-cert: stamp GOLD FEE0-88C7-B2BD-205A
     [[nodiscard]] DspState state() const noexcept { return state_.load(); }
 
     /// Cause of the last failed attempt, until the next attempt starts.
-    // uses-cert: stamp GOLD 34A3-ED1E-5F7B-8B13
+    // uses-cert: stamp GOLD B72A-D007-BF0F-9557
     [[nodiscard]] std::optional<DspError> lastError() const noexcept
     {
         return lastError_.load();
     }
 
     /// Ticks so far, for the heartbeat monitor. It may wrap.
-    // uses-cert: stamp GOLD 8E3B-D848-BDC8-16C0
+    // uses-cert: stamp GOLD C592-B5C2-2FD6-CC7A
     [[nodiscard]] std::uint32_t heartbeat() const noexcept
     {
         return heartbeat_.load();

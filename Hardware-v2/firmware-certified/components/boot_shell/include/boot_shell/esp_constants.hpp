@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 04BE-D708-2E9E-0BE8
+// uses-cert: stamp-file GOLD E16B-CEF9-3354-6F58
 /// @file
 /// Values of the ESP-IDF interface the boot shell depends on: result codes,
 /// partition subtypes and the reset-cause table size.

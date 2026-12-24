@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B7AB-89FD-56B1-02FE
+// uses-cert: stamp-file GOLD EE33-616B-931E-963D
 /// @file
 /// The access point opened and closed by the Wi-Fi task.
 
@@ -18,7 +18,7 @@ using Calls = std::vector<std::string>;
 
 constexpr char kStarted[] = "start DigiRadio-CC4D";
 
-// uses-cert: stamp GOLD DB6B-3FCC-8F37-648E
+// uses-cert: stamp GOLD 6ABD-0DDB-FDAC-AD79
 TEST(ApControllerTest, OpensAndPublishesIt)
 {
     ControllerRig rig;
@@ -28,7 +28,7 @@ TEST(ApControllerTest, OpensAndPublishesIt)
     EXPECT_EQ(rig.state.fault(), ApFault::None);
 }
 
-// uses-cert: stamp GOLD 4697-1B25-80CD-9C4F
+// uses-cert: stamp GOLD D313-D993-E6A2-5E15
 TEST(ApControllerTest, NeverStartsWithoutAPassphrase)
 {
     ControllerRig rig;
@@ -39,7 +39,7 @@ TEST(ApControllerTest, NeverStartsWithoutAPassphrase)
     EXPECT_EQ(rig.state.fault(), ApFault::NoSecret);
 }
 
-// uses-cert: stamp GOLD 6B0C-7203-4110-D536
+// uses-cert: stamp GOLD 1135-DCD2-9E90-EF17
 TEST(ApControllerTest, WaitsBeforeTryingAFailedStartAgain)
 {
     ControllerRig rig;
@@ -54,7 +54,7 @@ TEST(ApControllerTest, WaitsBeforeTryingAFailedStartAgain)
     EXPECT_EQ(rig.state.state(), ApState::On);
 }
 
-// uses-cert: stamp GOLD 5EA3-9A44-7368-8E37
+// uses-cert: stamp GOLD 830E-047C-4B99-B254
 TEST(ApControllerTest, ClosesAfterTheLingerOnAConnectedRadio)
 {
     ControllerRig rig;
@@ -66,7 +66,7 @@ TEST(ApControllerTest, ClosesAfterTheLingerOnAConnectedRadio)
     EXPECT_EQ(rig.state.state(), ApState::Off);
 }
 
-// uses-cert: stamp GOLD F667-278A-D025-8BF7
+// uses-cert: stamp GOLD 4FBC-DC03-FC02-289F
 TEST(ApControllerTest, StaysOnAndRetriesWhenTheCloseFails)
 {
     ControllerRig rig;
@@ -82,7 +82,7 @@ TEST(ApControllerTest, StaysOnAndRetriesWhenTheCloseFails)
     EXPECT_EQ(rig.state.state(), ApState::Off);
 }
 
-// uses-cert: stamp GOLD 0168-9437-84CB-CD53
+// uses-cert: stamp GOLD A1BD-1C46-2580-E061
 TEST(ApControllerTest, ClosesWhatAFailedStartLeftOnceConnected)
 {
     ControllerRig rig;
@@ -97,7 +97,7 @@ TEST(ApControllerTest, ClosesWhatAFailedStartLeftOnceConnected)
     EXPECT_EQ(rig.state.fault(), ApFault::None);
 }
 
-// uses-cert: stamp GOLD A1C7-F8EF-7359-E279
+// uses-cert: stamp GOLD D485-CBC1-560D-7715
 TEST(ApControllerTest, TouchesNothingDuringAnUpdate)
 {
     ControllerRig rig;

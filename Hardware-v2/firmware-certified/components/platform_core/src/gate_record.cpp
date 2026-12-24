@@ -1,23 +1,23 @@
-// uses-cert: stamp-file GOLD D761-1B5B-CE55-4E06
+// uses-cert: stamp-file GOLD 8AAF-FF01-2622-670F
 /// @file
 /// Bookkeeping of the analog gate.
 #include "platform/gate_record.hpp"
 
 namespace platform {
 
-// uses-cert: stamp GOLD CDE7-9576-CD78-1EF8
+// uses-cert: stamp GOLD FD49-65D0-E44F-B3C0
 void GateRecord::withdrawPins() noexcept
 {
     grant_ = PinGrant::Withdrawn;
 }
 
-// uses-cert: stamp GOLD A2A2-46E4-3746-0061
+// uses-cert: stamp GOLD 1AB8-8D8B-886C-3AEE
 bool GateRecord::pinsWithdrawn() const noexcept
 {
     return grant_ == PinGrant::Withdrawn;
 }
 
-// uses-cert: stamp GOLD CF24-621D-8E47-1CA2
+// uses-cert: stamp GOLD C327-5544-9E68-1B17
 void GateRecord::notePoweredOn(PowerChange change) noexcept
 {
     cut_ = OtaCut::None;
@@ -28,7 +28,7 @@ void GateRecord::notePoweredOn(PowerChange change) noexcept
     grant_ = PinGrant::Granted;
 }
 
-// uses-cert: stamp GOLD 76F8-4FDE-3621-E10D
+// uses-cert: stamp GOLD D5EF-CB69-E29D-73CE
 void GateRecord::lockForOta(const PowerRails& rails) noexcept
 {
     ota_ = OtaLock::Locked;
@@ -37,25 +37,25 @@ void GateRecord::lockForOta(const PowerRails& rails) noexcept
     }
 }
 
-// uses-cert: stamp GOLD 53CA-8B6E-A244-1B1C
+// uses-cert: stamp GOLD 219D-8DDD-3868-8503
 void GateRecord::unlockAfterOta() noexcept
 {
     ota_ = OtaLock::Open;
 }
 
-// uses-cert: stamp GOLD E51A-40EC-FEC1-C295
+// uses-cert: stamp GOLD 6599-96A9-C891-D6F3
 bool GateRecord::otaLocked() const noexcept
 {
     return ota_ == OtaLock::Locked;
 }
 
-// uses-cert: stamp GOLD 1924-0535-7F80-7210
+// uses-cert: stamp GOLD A473-65C8-B87E-9B32
 bool GateRecord::heldOffByOta() const noexcept
 {
     return ota_ == OtaLock::Locked || cut_ == OtaCut::Cut;
 }
 
-// uses-cert: stamp GOLD 9913-652A-FDD3-263F
+// uses-cert: stamp GOLD 7658-F602-5852-FF04
 core::PowerEpoch GateRecord::powerEpoch() const noexcept
 {
     return powerEpoch_;

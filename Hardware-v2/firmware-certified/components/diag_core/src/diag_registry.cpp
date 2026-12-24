@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9C6D-1CCB-9AFF-EA98
+// uses-cert: stamp-file GOLD E90E-3410-FB0D-27B4
 /// @file
 /// Registration and reading of the peripheral checks.
 
@@ -11,7 +11,7 @@
 namespace diag {
 
 /// A refused registration keeps the checks as they were and is remembered.
-// uses-cert: stamp GOLD 75FB-CF3C-1F56-4F4A
+// uses-cert: stamp GOLD 6359-AEFE-3B37-6219
 platform::PlatformStatus DiagRegistry::add(PeripheralCheck check,
                                            const IDiagCheck& source)
 {
@@ -24,27 +24,27 @@ platform::PlatformStatus DiagRegistry::add(PeripheralCheck check,
     return {};
 }
 
-// uses-cert: stamp GOLD F5EF-ECAE-47E8-9FF1
+// uses-cert: stamp GOLD 4226-DFA0-0CB2-2780
 bool DiagRegistry::expects(PeripheralCheck check) const noexcept
 {
     return expected_.contains(check);
 }
 
-// uses-cert: stamp GOLD 427D-BBE7-3D7A-8DAA
+// uses-cert: stamp GOLD 0A57-116C-BE05-3225
 std::uint32_t DiagRegistry::nowMs() const
 {
     return static_cast<std::uint32_t>(clock_.now().fromOrigin().value());
 }
 
 /// An id outside the list is not expected, so it has no source either.
-// uses-cert: stamp GOLD 0C63-FA31-8921-E198
+// uses-cert: stamp GOLD 9D19-C69A-B6C0-0956
 const IDiagCheck* DiagRegistry::sourceOf(PeripheralCheck check) const noexcept
 {
     const auto index = static_cast<std::size_t>(check);
     return expects(check) ? checks_[index] : nullptr;
 }
 
-// uses-cert: stamp GOLD 55D0-1D67-679E-6A8B
+// uses-cert: stamp GOLD 04D9-6062-7042-B484
 Reading DiagRegistry::reading(PeripheralCheck check) const
 {
     const IDiagCheck* source = sourceOf(check);
@@ -59,7 +59,7 @@ Reading DiagRegistry::reading(PeripheralCheck check) const
 }
 
 /// The clock is read after the check, so a reading is never from the future.
-// uses-cert: stamp GOLD 1791-BBB3-EF9F-F1EC
+// uses-cert: stamp GOLD 501D-DA83-03D0-F4F7
 Reading DiagRegistry::judged(PeripheralCheck check, const Reading& pass) const
 {
     if (!pass.takenAtMs.has_value()) {
@@ -74,7 +74,7 @@ Reading DiagRegistry::judged(PeripheralCheck check, const Reading& pass) const
 }
 
 /// The subtraction is unsigned, so it holds across a wrap of the clock.
-// uses-cert: stamp GOLD F4CC-5F97-CC96-FD3F
+// uses-cert: stamp GOLD 5CB9-4C21-F1BA-F7A0
 std::optional<std::uint32_t> DiagRegistry::ageMs(PeripheralCheck check) const
 {
     const IDiagCheck* source = sourceOf(check);
@@ -90,7 +90,7 @@ std::optional<std::uint32_t> DiagRegistry::ageMs(PeripheralCheck check) const
 
 /// Each check is read once, so one that changes during the walk cannot be
 /// seen twice with two outcomes.
-// uses-cert: stamp GOLD B2BB-F7EB-3A54-2859
+// uses-cert: stamp GOLD 8D8F-176B-602E-264B
 Outcome DiagRegistry::summary() const
 {
     if (registrations_ == Registrations::Refused) {
@@ -112,7 +112,7 @@ Outcome DiagRegistry::summary() const
     return total;
 }
 
-// uses-cert: stamp GOLD E0D5-17CA-C8E4-9CAB
+// uses-cert: stamp GOLD 8C86-8E2C-EB22-2DF5
 Registrations DiagRegistry::registrations() const noexcept
 {
     return registrations_;
@@ -120,7 +120,7 @@ Registrations DiagRegistry::registrations() const noexcept
 
 /// A check nothing registered is a part the image left out, not a broken
 /// part: waiting cannot fix it.
-// uses-cert: stamp GOLD DF12-0883-005A-6639
+// uses-cert: stamp GOLD 07F8-5C62-B8A7-7565
 Coverage DiagRegistry::coverage() const noexcept
 {
     const bool missing =

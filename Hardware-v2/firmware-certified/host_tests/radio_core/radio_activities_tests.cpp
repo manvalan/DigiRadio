@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F2D0-2FCE-8182-BD53
+// uses-cert: stamp-file GOLD 9489-5A1E-281B-3C54
 /// @file
 /// Host tests of the periodic jobs of the radio task.
 
@@ -16,9 +16,9 @@ namespace {
 using radio::kDataPollPeriod;
 
 /// Activities over a booted service.
-// uses-cert: stamp GOLD 3992-5648-757B-6ACC
+// uses-cert: stamp GOLD 8417-7038-ABF9-6E3B
 struct Rig {
-    // uses-cert: stamp GOLD 36B0-9461-3420-48CD
+    // uses-cert: stamp GOLD 2928-63A8-3274-B790
     Rig()
     {
         EXPECT_TRUE(radio.service
@@ -35,7 +35,7 @@ struct Rig {
                                       radio.bench.time};
 
     /// Gives every job that is due its turn.
-    // uses-cert: stamp GOLD 561C-7245-24FB-6AEC
+    // uses-cert: stamp GOLD ED80-A5B7-CBA6-388D
     void runAllDue()
     {
         for (std::size_t job = 0; job < radio::kPeriodicJobs; ++job) {
@@ -44,7 +44,7 @@ struct Rig {
     }
 };
 
-// uses-cert: stamp GOLD 5051-A5C8-2946-DAA0
+// uses-cert: stamp GOLD 401E-0513-4DBB-4140
 TEST(RadioActivities, ReadsOncePerPeriod)
 {
     Rig rig;
@@ -56,7 +56,7 @@ TEST(RadioActivities, ReadsOncePerPeriod)
     EXPECT_EQ(rig.data.runs, 2);
 }
 
-// uses-cert: stamp GOLD 8208-7685-5D9D-985D
+// uses-cert: stamp GOLD B116-FB5E-A680-2134
 TEST(RadioActivities, OwesNoPeriodAfterALongPause)
 {
     Rig rig;
@@ -65,7 +65,7 @@ TEST(RadioActivities, OwesNoPeriodAfterALongPause)
     EXPECT_GT(rig.activities.nextDue(), rig.radio.bench.time.now());
 }
 
-// uses-cert: stamp GOLD A2DA-0734-E2E6-ADFF
+// uses-cert: stamp GOLD 8281-7459-B5CC-1524
 TEST(RadioActivities, ReadsAfterACommand)
 {
     Rig rig;
@@ -74,7 +74,7 @@ TEST(RadioActivities, ReadsAfterACommand)
     EXPECT_TRUE(rig.data.followed.empty());
 }
 
-// uses-cert: stamp GOLD 9E84-9531-29C8-AE48
+// uses-cert: stamp GOLD E8E6-A247-D2DD-6E8E
 TEST(RadioActivities, WithTheAnalogSideOffNothingPlays)
 {
     Rig rig;
@@ -86,7 +86,7 @@ TEST(RadioActivities, WithTheAnalogSideOffNothingPlays)
 }
 
 /// The RDS job has its own period and does not follow the commands.
-// uses-cert: stamp GOLD 86B4-74C0-0F39-04DB
+// uses-cert: stamp GOLD E14D-21E2-8170-E6EB
 TEST(RadioActivities, ReadsTheRdsOncePerItsPeriod)
 {
     Rig rig;
@@ -100,7 +100,7 @@ TEST(RadioActivities, ReadsTheRdsOncePerItsPeriod)
 
 /// An idle follower gets no turn before a command, a busy one does, and
 /// both are told of it.
-// uses-cert: stamp GOLD 3A5E-0DE5-32A0-9119
+// uses-cert: stamp GOLD 65D7-BDE3-F411-B697
 TEST(RadioActivities, OnlyABusyFollowerGetsATurnBeforeACommand)
 {
     Rig rig;
@@ -114,7 +114,7 @@ TEST(RadioActivities, OnlyABusyFollowerGetsATurnBeforeACommand)
 }
 
 /// The follower says how soon it wants its next turn.
-// uses-cert: stamp GOLD 23DF-E759-0D39-B29A
+// uses-cert: stamp GOLD F27F-30BB-C640-95FF
 TEST(RadioActivities, AHurriedFollowerRunsSooner)
 {
     Rig rig;
@@ -125,7 +125,7 @@ TEST(RadioActivities, AHurriedFollowerRunsSooner)
     EXPECT_EQ(rig.follow.runs, 2);
 }
 
-// uses-cert: stamp GOLD 0296-D0B1-BCB5-8387
+// uses-cert: stamp GOLD FB8E-BAC3-F7ED-965C
 TEST(RadioActivities, TicksAtEveryWake)
 {
     Rig rig;

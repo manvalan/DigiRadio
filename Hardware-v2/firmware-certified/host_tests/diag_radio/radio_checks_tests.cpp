@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F326-F673-0134-F0B3
+// uses-cert: stamp-file GOLD D654-9C81-9FE3-D49B
 /// @file
 /// Host tests of the checks of the radio and of its image store.
 
@@ -18,10 +18,10 @@ using radio_checks_test::kLaterMs;
 using radio_checks_test::kNowMs;
 
 /// A health the test writes.
-// uses-cert: stamp GOLD C6FA-4100-0D86-CAD4
+// uses-cert: stamp GOLD A027-6B05-D093-532A
 class FakeHealth final : public radio::IRadioHealthSource {
 public:
-    // uses-cert: stamp GOLD 745C-A688-EE56-C2AD
+    // uses-cert: stamp GOLD 566A-DDFD-47D7-F205
     [[nodiscard]] radio::RadioHealth health() const override
     {
         return value;
@@ -32,7 +32,7 @@ public:
 };
 
 /// A powered chip that runs the application of the band.
-// uses-cert: stamp GOLD E25C-1F4B-F0F4-2C80
+// uses-cert: stamp GOLD E55C-2FAC-5BD3-6FF5
 radio::RadioHealth bootedOn(radio::Band band)
 {
     radio::RadioHealth health;
@@ -43,7 +43,7 @@ radio::RadioHealth bootedOn(radio::Band band)
 }
 
 /// A valid store with every image good.
-// uses-cert: stamp GOLD E917-F21D-FD88-3FC9
+// uses-cert: stamp GOLD 25CD-F8BD-224A-26C9
 radio::StoreReport goodStore()
 {
     radio::StoreReport store;
@@ -55,7 +55,7 @@ radio::StoreReport goodStore()
 }
 
 /// Outcome and detail together.
-// uses-cert: stamp GOLD D17E-A2C5-9FF3-EFE4
+// uses-cert: stamp GOLD E739-8F20-F48B-202E
 void expectReading(const diag::Reading& reading, Outcome outcome,
                    std::string_view detail)
 {
@@ -64,10 +64,10 @@ void expectReading(const diag::Reading& reading, Outcome outcome,
 }
 
 /// The checks over a fake health, bound, and a fake clock.
-// uses-cert: stamp GOLD B019-B70C-E4BE-AE80
+// uses-cert: stamp GOLD 705D-8461-4773-5E05
 class RadioChecksTest : public ::testing::Test {
 protected:
-    // uses-cert: stamp GOLD 514C-CAAB-3F6A-56A2
+    // uses-cert: stamp GOLD 2B3C-B1B9-34B3-3CF8
     void SetUp() override
     {
         clock.uptime = kNowMs;
@@ -79,7 +79,7 @@ protected:
     diag::RadioChecks checks{clock};
 };
 
-// uses-cert: stamp GOLD 6A03-40C9-1E04-51C8
+// uses-cert: stamp GOLD 4DA6-CB9F-BD15-177B
 TEST(RadioChecksUnbound, AnswerNotRunNotBuilt)
 {
     const diag_test::FakeClock clock;
@@ -89,7 +89,7 @@ TEST(RadioChecksUnbound, AnswerNotRunNotBuilt)
     EXPECT_FALSE(checks.radio.read().takenAtMs.has_value());
 }
 
-// uses-cert: stamp GOLD 4CEC-602F-29A0-AAE7
+// uses-cert: stamp GOLD 5F2C-270D-55A2-558A
 TEST_F(RadioChecksTest, AnalogOffIsNotRunEvenWhenBootedOrFailing)
 {
     source.value = bootedOn(radio::Band::Fm);
@@ -99,7 +99,7 @@ TEST_F(RadioChecksTest, AnalogOffIsNotRunEvenWhenBootedOrFailing)
     expectReading(checks.radio.read(), Outcome::NotRun, "analog_off");
 }
 
-// uses-cert: stamp GOLD BB6C-CC93-0E52-0650
+// uses-cert: stamp GOLD DE46-BEAE-41E0-EBA9
 TEST_F(RadioChecksTest, BootedFmPassesStampedAtTheRead)
 {
     source.value = bootedOn(radio::Band::Fm);
@@ -109,14 +109,14 @@ TEST_F(RadioChecksTest, BootedFmPassesStampedAtTheRead)
     EXPECT_EQ(checks.radio.read().takenAtMs, kLaterMs);
 }
 
-// uses-cert: stamp GOLD 0563-797F-C678-52E0
+// uses-cert: stamp GOLD B85A-DD34-F60A-D233
 TEST_F(RadioChecksTest, BootedDabPasses)
 {
     source.value = bootedOn(radio::Band::Dab);
     expectReading(checks.radio.read(), Outcome::Passed, "dab_booted");
 }
 
-// uses-cert: stamp GOLD 9A97-D6AF-6305-35ED
+// uses-cert: stamp GOLD 3CA1-5623-0C9C-5A0F
 TEST_F(RadioChecksTest, ErrorFailsWithItsName)
 {
     source.value = bootedOn(radio::Band::Fm);
@@ -124,7 +124,7 @@ TEST_F(RadioChecksTest, ErrorFailsWithItsName)
     expectReading(checks.radio.read(), Outcome::Failed, "chip_mute");
 }
 
-// uses-cert: stamp GOLD 22A9-8795-D7B1-9DB6
+// uses-cert: stamp GOLD 1DB0-106D-47A2-76B0
 TEST_F(RadioChecksTest, PoweredButNotBootedFails)
 {
     source.value = bootedOn(radio::Band::Fm);
@@ -132,7 +132,7 @@ TEST_F(RadioChecksTest, PoweredButNotBootedFails)
     expectReading(checks.radio.read(), Outcome::Failed, "not_booted");
 }
 
-// uses-cert: stamp GOLD 1DBE-CFBD-8FA5-AD0E
+// uses-cert: stamp GOLD 4197-1B1C-8F61-7359
 TEST_F(RadioChecksTest, NeverAskedForABandIsNotRun)
 {
     source.value = bootedOn(radio::Band::Fm);
@@ -141,7 +141,7 @@ TEST_F(RadioChecksTest, NeverAskedForABandIsNotRun)
     expectReading(checks.radio.read(), Outcome::NotRun, "not_requested");
 }
 
-// uses-cert: stamp GOLD A396-956A-82FB-C3B9
+// uses-cert: stamp GOLD 8936-04F7-1F39-BAB0
 TEST_F(RadioChecksTest, BootedWithoutBandFails)
 {
     source.value = bootedOn(radio::Band::Fm);
@@ -149,20 +149,20 @@ TEST_F(RadioChecksTest, BootedWithoutBandFails)
     expectReading(checks.radio.read(), Outcome::Failed, "not_booted");
 }
 
-// uses-cert: stamp GOLD 5D30-378C-E20D-0C71
+// uses-cert: stamp GOLD DAB9-DC62-E673-4110
 TEST_F(RadioChecksTest, StoreNotInspectedIsNotRun)
 {
     expectReading(checks.store.read(), Outcome::NotRun, "not_inspected");
 }
 
-// uses-cert: stamp GOLD 1803-B9A0-8304-F8D0
+// uses-cert: stamp GOLD 7851-F885-C036-AAFB
 TEST_F(RadioChecksTest, AbsentStoreFails)
 {
     source.value.store = radio::StoreReport{};
     expectReading(checks.store.read(), Outcome::Failed, "absent");
 }
 
-// uses-cert: stamp GOLD 99C2-A3E1-38C0-2F29
+// uses-cert: stamp GOLD 967C-2676-4B15-B69D
 TEST_F(RadioChecksTest, BadCrcStoreFails)
 {
     source.value.store = goodStore();
@@ -170,7 +170,7 @@ TEST_F(RadioChecksTest, BadCrcStoreFails)
     expectReading(checks.store.read(), Outcome::Failed, "crc_bad");
 }
 
-// uses-cert: stamp GOLD ACFC-91B8-706F-DA1A
+// uses-cert: stamp GOLD 943D-116C-39CB-7E61
 TEST_F(RadioChecksTest, ValidStateWithABadImageFails)
 {
     source.value.store = goodStore();
@@ -178,7 +178,7 @@ TEST_F(RadioChecksTest, ValidStateWithABadImageFails)
     expectReading(checks.store.read(), Outcome::Failed, "crc_bad");
 }
 
-// uses-cert: stamp GOLD C6FC-97C6-1C85-F1FD
+// uses-cert: stamp GOLD 11D3-28BE-72CE-3EB9
 TEST_F(RadioChecksTest, ValidStorePassesWithTheAnalogSideOff)
 {
     source.value.store = goodStore();
@@ -186,7 +186,7 @@ TEST_F(RadioChecksTest, ValidStorePassesWithTheAnalogSideOff)
     EXPECT_EQ(checks.store.read().takenAtMs, kNowMs);
 }
 
-// uses-cert: stamp GOLD C2C5-CEC5-4A7C-D24D
+// uses-cert: stamp GOLD 4C35-51DE-DCCA-9905
 TEST_F(RadioChecksTest, ReadOnlyQueriesTheSource)
 {
     source.value = bootedOn(radio::Band::Fm);
@@ -202,7 +202,7 @@ TEST_F(RadioChecksTest, ReadOnlyQueriesTheSource)
 }
 
 /// Publishes a booted chip again and again, as the radio task does.
-// uses-cert: stamp GOLD ED68-8676-5595-90DF
+// uses-cert: stamp GOLD 4E9B-54CC-D017-0E02
 void publishRounds(radio::HealthBox& box)
 {
     for (int i = 0; i < radio_checks_test::kRounds; ++i) {
@@ -210,7 +210,7 @@ void publishRounds(radio::HealthBox& box)
     }
 }
 
-// uses-cert: stamp GOLD 02E2-85A6-3B15-8416
+// uses-cert: stamp GOLD ACC3-58B2-6561-BFDB
 TEST(RadioChecksThreads, ReadWhileTheOwnerBindsAndPublishes)
 {
     radio::HealthBox box{goodStore()};

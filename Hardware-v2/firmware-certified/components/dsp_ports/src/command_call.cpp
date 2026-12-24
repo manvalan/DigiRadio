@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AEDE-0BA0-B834-52D8
+// uses-cert: stamp-file GOLD 7765-30DC-6072-A9B1
 /// @file
 /// One command for the DSP task, from submit to answer.
 
@@ -6,7 +6,7 @@
 
 namespace dsp_ports {
 
-// uses-cert: stamp GOLD CF88-F73D-7F86-9C73
+// uses-cert: stamp GOLD C911-A3A2-16BF-AA22
 std::expected<void, dsp::DspError> carryOut(
     dsp::AudioMailbox& mailbox, dsp::AudioCommand command,
     std::chrono::milliseconds timeout)

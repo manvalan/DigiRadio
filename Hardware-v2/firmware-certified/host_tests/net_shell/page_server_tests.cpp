@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4AFF-99F9-DAF6-239E
+// uses-cert: stamp-file GOLD A0DC-41AE-3C52-AFD2
 /// @file
 /// The page row of the ApiServer over the fake HTTP seam.
 #include <gtest/gtest.h>
@@ -24,7 +24,7 @@ using net_shell_test::LongSide;
 using net_shell_test::RealEndpoints;
 
 /// The server over every real endpoint and its fake port.
-// uses-cert: stamp GOLD 6E6B-2971-BAA9-CDB9
+// uses-cert: stamp GOLD 5590-78EB-3009-A9A7
 class PageServerTest : public ::testing::Test {
 protected:
     FakeEspHttpApi http_;
@@ -38,11 +38,11 @@ protected:
 
 /// The server as the composition builds it: GET / switches on the state of
 /// the access point.
-// uses-cert: stamp GOLD D27D-5A1F-3BB0-8AAD
+// uses-cert: stamp GOLD 072D-74D4-412A-91F7
 class SwitchedServerTest : public ::testing::Test {
 protected:
     /// The body of the page served on the path.
-    // uses-cert: stamp GOLD 9DF5-4497-4845-E965
+    // uses-cert: stamp GOLD 21C0-1A71-06F5-AD59
     std::string bodyOf(const char* path)
     {
         FakeHttpExchange exchange{std::string()};
@@ -67,7 +67,7 @@ protected:
 };
 
 /// The one chunk of a fake page, as the fake exchange records it.
-// uses-cert: stamp GOLD F701-4C42-D84D-CAB7
+// uses-cert: stamp GOLD 1BC0-952C-0C19-868D
 std::string chunkOf(std::string_view page)
 {
     return "chunk:" + std::string(page);
@@ -75,7 +75,7 @@ std::string chunkOf(std::string_view page)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 4F34-7E12-786F-98E5
+// uses-cert: stamp GOLD 9915-A33C-2D1F-C658
 TEST_F(PageServerTest, TheRootPageIsServedAsGzipEvenWhenTheGateDenies)
 {
     ASSERT_TRUE(server_.start().has_value());
@@ -92,7 +92,7 @@ TEST_F(PageServerTest, TheRootPageIsServedAsGzipEvenWhenTheGateDenies)
     EXPECT_TRUE(server_.isServing());
 }
 
-// uses-cert: stamp GOLD 7155-D772-8DD2-0B71
+// uses-cert: stamp GOLD F9D1-F3D0-7DBE-B460
 TEST_F(PageServerTest, TheUpdatePageIsServedAsGzipWithoutTheGate)
 {
     ASSERT_TRUE(server_.start().has_value());
@@ -109,7 +109,7 @@ TEST_F(PageServerTest, TheUpdatePageIsServedAsGzipWithoutTheGate)
     EXPECT_TRUE(server_.isServing());
 }
 
-// uses-cert: stamp GOLD D42A-7717-B7FC-7FB7
+// uses-cert: stamp GOLD 0B38-BE23-A541-1196
 TEST_F(SwitchedServerTest, TheRootFollowsTheAccessPoint)
 {
     ASSERT_TRUE(server_.start().has_value());
@@ -122,7 +122,7 @@ TEST_F(SwitchedServerTest, TheRootFollowsTheAccessPoint)
     EXPECT_EQ(bodyOf(api::kPagePath), chunkOf(net_shell_test::kFakePage));
 }
 
-// uses-cert: stamp GOLD EA80-CBAD-CC22-7095
+// uses-cert: stamp GOLD 0E78-AE6D-2D45-412E
 TEST_F(SwitchedServerTest, TheSetupPathAlwaysServesTheSetupPage)
 {
     ASSERT_TRUE(server_.start().has_value());

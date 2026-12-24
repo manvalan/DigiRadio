@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3E77-B3D0-75B2-4304
+// uses-cert: stamp-file GOLD 274E-2018-21B3-16CC
 /// @file
 /// The pin probe: one held pin, released when its time is up.
 #include "platform/pin_probe.hpp"
@@ -7,7 +7,7 @@
 
 namespace platform {
 
-// uses-cert: stamp GOLD 2D9F-34C6-DFDA-8004
+// uses-cert: stamp GOLD C608-77F3-FE81-5BD9
 PlatformStatus PinProbe::start(
     const ProbeRequest& request, core::Instant<core::ms> now)
 {
@@ -33,7 +33,7 @@ PlatformStatus PinProbe::start(
     return driven;
 }
 
-// uses-cert: stamp GOLD 14CD-14B5-427B-041F
+// uses-cert: stamp GOLD BB3E-5DA9-01BC-9CC5
 PlatformStatus PinProbe::tick(core::Instant<core::ms> now)
 {
     if (!busy() || mayStayHeld(now)) {
@@ -46,21 +46,21 @@ PlatformStatus PinProbe::tick(core::Instant<core::ms> now)
     return released;
 }
 
-// uses-cert: stamp GOLD D839-8753-1674-2320
+// uses-cert: stamp GOLD 58C7-2388-9997-B524
 bool PinProbe::mayDrive(
     core::GpioNumber gpio, core::Instant<core::ms> now) const noexcept
 {
     return !isAnalogDomainPin(gpio) || analog_.mayUseAnalogPins(now);
 }
 
-// uses-cert: stamp GOLD 1BA4-4B02-0403-5CB7
+// uses-cert: stamp GOLD CFDE-0370-AEC3-6F31
 bool PinProbe::mayStayHeld(core::Instant<core::ms> now) const noexcept
 {
     return now - held_->started < held_->hold
         && mayDrive(held_->gpio, now);
 }
 
-// uses-cert: stamp GOLD 704F-7DF9-7AAF-076D
+// uses-cert: stamp GOLD AAF6-5386-D1E7-A3B1
 void PinProbe::floatPin(IGpioPin& pin)
 {
     std::ignore = pin.releaseToHighZ();

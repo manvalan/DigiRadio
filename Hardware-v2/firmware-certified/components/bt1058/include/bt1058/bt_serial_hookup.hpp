@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D74E-626C-8BAC-B8E8
+// uses-cert: stamp-file GOLD 4529-4995-DC97-8184
 /// @file
 /// Keeps the UART lines of the BT1058 in step with the analog supply.
 #pragma once
@@ -12,7 +12,7 @@ namespace bt1058 {
 
 /// Connects the lines when the supply comes on and releases them when it
 /// goes off. A call that fails is counted and made again at the next step.
-// uses-cert: stamp GOLD E158-A307-6FDE-0F0B
+// uses-cert: stamp GOLD 18FB-FD33-BD8F-CA54
 class BtSerialHookup {
 public:
     /// Works on the lines, which start released and must outlive it.

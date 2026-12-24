@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F556-D884-1B39-CDB9
+// uses-cert: stamp-file GOLD 815F-0EBA-F1C9-D196
 /// @file
 /// The dynamic label as it stands.
 
@@ -10,13 +10,13 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD F892-3D9F-5FC0-32FB
+// uses-cert: stamp GOLD 0F28-7B4C-7745-B84C
 void DynamicLabelState::apply(const DlsBlock& block) noexcept
 {
     std::visit([this](const auto& each) { take(each); }, block);
 }
 
-// uses-cert: stamp GOLD 0133-595A-0212-063F
+// uses-cert: stamp GOLD C303-C3BA-BC10-1083
 DynamicLabelView DynamicLabelState::view() const noexcept
 {
     DynamicLabelView view;
@@ -31,14 +31,14 @@ DynamicLabelView DynamicLabelState::view() const noexcept
     return view;
 }
 
-// uses-cert: stamp GOLD 17A9-2D8C-2301-ABFC
+// uses-cert: stamp GOLD ADC0-162E-03EE-6D0D
 void DynamicLabelState::clear() noexcept
 {
     message_.reset();
     tags_.reset();
 }
 
-// uses-cert: stamp GOLD C008-1324-3327-C7B8
+// uses-cert: stamp GOLD EAB1-6CB3-ED8B-AB62
 void DynamicLabelState::take(const DlsMessage& message) noexcept
 {
     if (message_ != message) {
@@ -47,13 +47,13 @@ void DynamicLabelState::take(const DlsMessage& message) noexcept
     message_ = message;
 }
 
-// uses-cert: stamp GOLD 6D79-8BF1-EDDA-3E98
+// uses-cert: stamp GOLD AC65-526C-F756-6D44
 void DynamicLabelState::take(const DlsRemove&) noexcept
 {
     clear();
 }
 
-// uses-cert: stamp GOLD 4E48-22EB-D599-15AD
+// uses-cert: stamp GOLD 961D-95B1-E4A1-5052
 void DynamicLabelState::take(const DlPlusCommand& command) noexcept
 {
     if (message_ && command.link == message_->toggle) {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6DE9-D48B-0E30-9EB1
+// uses-cert: stamp-file GOLD 31FA-D6AC-CEED-4014
 /// @file
 /// The Bluetooth output of the board.
 #include "bt_wiring.hpp"
@@ -13,7 +13,7 @@
 
 namespace firmware {
 
-// uses-cert: stamp GOLD C92E-FA07-B798-1BDA
+// uses-cert: stamp GOLD B4CD-5B83-9259-6FBA
 BtProfileStore::BtProfileStore(boot_shell::IEspNvsApi& nvs)
     : blobs{nvs, boot_shell::kBluetoothNamespace}
 {
@@ -21,7 +21,7 @@ BtProfileStore::BtProfileStore(boot_shell::IEspNvsApi& nvs)
 
 /// RESET and SYS_CTRL are the objects of the analog bank, the ones the gate
 /// floats.
-// uses-cert: stamp GOLD B482-958E-2501-4950
+// uses-cert: stamp GOLD 46E2-3A3D-C7DD-19F1
 BtSide::BtSide(PlatformSide& side, const core::IMonotonicClock& uptime)
     : uart(platform::UartPortId::Bluetooth),
       analog(side.gate),
@@ -34,7 +34,7 @@ BtSide::BtSide(PlatformSide& side, const core::IMonotonicClock& uptime)
 namespace {
 
 /// UART1 on the TX and RX pins of the module, without flow control.
-// uses-cert: stamp GOLD 0530-EF5C-804D-D394
+// uses-cert: stamp GOLD 8702-507F-C545-4B82
 platform::PlatformResult<platform::UartLinkConfig> btLink()
 {
     return platform::UartLinkConfig::make(platform::UartLinkFields{
@@ -48,7 +48,7 @@ platform::PlatformResult<platform::UartLinkConfig> btLink()
 
 /// The driver of UART1, installed with its lines released; empty when the
 /// link or the driver is refused.
-// uses-cert: stamp GOLD 8C30-28A1-1DA4-CE0B
+// uses-cert: stamp GOLD 73CE-2A32-3778-3B63
 std::optional<platform_shell::IdfUartLines> installedLines()
 {
     const auto link = btLink();
@@ -64,7 +64,7 @@ std::optional<platform_shell::IdfUartLines> installedLines()
 
 /// The run state of the DSP; none when its program did not parse, and then
 /// the settings of the module wait for good.
-// uses-cert: stamp GOLD 1D7B-8413-9D55-9490
+// uses-cert: stamp GOLD A80B-A8E9-9704-1FBA
 const dsp::IDspRunState* dspRunState(const Board& board)
 {
     const auto& running = board.services.audio.dsp.started.running;
@@ -73,7 +73,7 @@ const dsp::IDspRunState* dspRunState(const Board& board)
 
 /// Builds the service over the board, with the view of the DSP clock it
 /// looks at; the lines and the memo must be there.
-// uses-cert: stamp GOLD C046-7B6A-18C4-62A3
+// uses-cert: stamp GOLD 1FDA-E27A-EEC1-BE84
 void buildService(Board& board)
 {
     BtSide& bt = board.services.audio.bt;
@@ -89,7 +89,7 @@ void buildService(Board& board)
 }
 
 /// The plan of the Bluetooth task.
-// uses-cert: stamp GOLD FC9D-A0DB-9D00-CFD8
+// uses-cert: stamp GOLD C188-D916-3F84-E3E1
 boot_shell::PeriodicPlan btPlan()
 {
     return boot_shell::PeriodicPlan{kBtTaskId, kBtTaskName,
@@ -99,7 +99,7 @@ boot_shell::PeriodicPlan btPlan()
 
 }  // namespace
 
-// uses-cert: stamp GOLD D4E3-5740-208D-4445
+// uses-cert: stamp GOLD CBF1-D9EF-2674-543D
 void startBluetooth(Board& board)
 {
     BtSide& bt = board.services.audio.bt;

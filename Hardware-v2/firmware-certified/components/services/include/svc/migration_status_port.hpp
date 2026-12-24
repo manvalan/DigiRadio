@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4B83-971B-43AC-B38D
+// uses-cert: stamp-file GOLD 90D2-FF26-B1CE-AD77
 /// @file
 /// What happened to the legacy station list, for the parts that show it.
 #pragma once
@@ -24,7 +24,7 @@ enum class LegacyMigration : std::uint8_t {
 };
 
 /// What to show of the migration.
-// uses-cert: stamp GOLD E239-89FC-21BB-3D43
+// uses-cert: stamp GOLD 481B-B732-E651-0DEE
 struct LegacyImportReport {
     /// What the last load() did.
     LegacyMigration outcome;
@@ -33,7 +33,7 @@ struct LegacyImportReport {
 };
 
 /// Read-only view of the migration.
-// uses-cert: stamp GOLD 229C-F3E9-C743-9CA8
+// uses-cert: stamp GOLD 68B8-0D52-57DC-4736
 class IMigrationStatus {
 public:
     /// Lets the concrete migration release its resources.

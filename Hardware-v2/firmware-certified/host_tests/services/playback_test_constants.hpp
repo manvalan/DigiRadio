@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 66AD-EE3A-B746-830F
+// uses-cert: stamp-file GOLD 6024-9D83-2505-C31E
 /// @file
 /// Values used by the tests of the playback memory.
 #pragma once

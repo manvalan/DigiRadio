@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C968-F2FB-9E33-38B7
+// uses-cert: stamp-file GOLD 6ED8-F877-1ED2-3D66
 /// @file
 /// What the bridge asks of the rest of the firmware before and while it is
 /// open.
@@ -13,7 +13,7 @@
 namespace dsp {
 
 /// Whether a firmware update is being received.
-// uses-cert: stamp GOLD C63A-B04D-DFAC-9168
+// uses-cert: stamp GOLD E023-C66E-1775-17BF
 class IUpdateActivity {
 public:
     /// Lets the concrete adapter release its resources.
@@ -24,7 +24,7 @@ public:
 };
 
 /// Room left in the heap.
-// uses-cert: stamp GOLD 563A-AC90-B672-FD40
+// uses-cert: stamp GOLD A9B4-D6C4-A99A-8341
 class IMemoryBudget {
 public:
     /// Lets the concrete adapter release its resources.
@@ -35,7 +35,7 @@ public:
 };
 
 /// Trust in what U14 holds.
-// uses-cert: stamp GOLD 4435-0987-E09A-61C3
+// uses-cert: stamp GOLD EB68-2423-900A-A33E
 class IU14Trust {
 public:
     /// Lets the concrete adapter release its resources.
@@ -47,7 +47,7 @@ public:
 
 /// The conditions an opening is checked against. All of them must outlive
 /// the controller.
-// uses-cert: stamp GOLD D4D6-B1BF-D5B7-E863
+// uses-cert: stamp GOLD B666-643C-631A-CB2E
 struct BridgeGuards {
     /// Analog supply.
     const IAnalogPower& power;

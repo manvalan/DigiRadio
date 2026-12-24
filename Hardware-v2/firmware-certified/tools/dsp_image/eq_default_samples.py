@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD E2D3-3D71-D444-FB19
+# uses-cert: stamp-file GOLD 5541-4C47-BA00-4BCC
 """A synthetic PARAM header and what it must give, for the equalizer default
 tests. Values only, no function.
 

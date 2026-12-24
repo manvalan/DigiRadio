@@ -1,28 +1,50 @@
-// uses-cert: stamp-file GOLD B9BC-3D44-79EE-A1B8
+// uses-cert: stamp-file GOLD 0A9C-A2DA-81F2-B13A
 /// @file
 /// The port of the speaker.
 
 #include "bt_api/speaker_listening_adapter.hpp"
 
+#include <array>
+#include <utility>
+
 namespace bt_api {
 
-// uses-cert: stamp GOLD BAD0-815C-6805-F159
+namespace {
+
+/// The states of the port in the order of boot::SpeakerListening.
+constexpr std::array kPortStates{
+    svc::SpeakerListening::Unknown, svc::SpeakerListening::NoSpeaker,
+    svc::SpeakerListening::Linked, svc::SpeakerListening::Listening,
+    svc::SpeakerListening::Paused};
+
+static_assert(std::to_underlying(boot::SpeakerListening::Paused) + 1 ==
+                  kPortStates.size(),
+              "one port state for each board state");
+
+}  // namespace
+
+// uses-cert: stamp GOLD F71E-BC43-DD21-5410
 SpeakerListeningAdapter::SpeakerListeningAdapter(
     const boot::ISpeakerReading& published) noexcept
     : published_(published)
 {
 }
 
-// uses-cert: stamp GOLD D448-01F9-E48C-9BAE
+// uses-cert: stamp GOLD A297-0CBB-8EDD-A19A
 svc::SpeakerListening SpeakerListeningAdapter::state() const noexcept
 {
-    return published_.reading().state;
+    return kPortStates[std::to_underlying(published_.reading().state)];
 }
 
-// uses-cert: stamp GOLD E67E-9DB8-1D55-DCA6
-core::Instant<core::ms> SpeakerListeningAdapter::since() const noexcept
+// uses-cert: stamp GOLD 984F-86C4-EC66-7F87
+std::optional<core::Instant<core::ms>> SpeakerListeningAdapter::since()
+    const noexcept
 {
-    return published_.reading().since;
+    const boot::SpeakerReading reading = published_.reading();
+    if (reading.state == boot::SpeakerListening::Unknown) {
+        return std::nullopt;
+    }
+    return reading.since;
 }
 
 }  // namespace bt_api

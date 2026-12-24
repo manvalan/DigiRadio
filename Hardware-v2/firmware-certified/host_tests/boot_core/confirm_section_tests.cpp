@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FBF0-0835-4A41-BFAC
+// uses-cert: stamp-file GOLD 977E-6975-DB7A-3D9E
 /// @file
 /// Host tests of the "confirm" member of the health card.
 
@@ -18,15 +18,15 @@ namespace {
 using test_time::at;
 
 /// Clock that reads what the test sets.
-// uses-cert: stamp GOLD 9592-BB33-DAE2-E1C7
+// uses-cert: stamp GOLD AD07-A938-555F-1DDE
 class SetClock final : public core::IMonotonicClock {
 public:
     /// Sets the instant the clock reads.
-    // uses-cert: stamp GOLD 2B00-FC07-E650-ED41
+    // uses-cert: stamp GOLD 2C7D-2E16-5D78-3B31
     void set(core::Delay<core::ms> uptime) noexcept { uptime_ = uptime; }
 
     /// The instant last set.
-    // uses-cert: stamp GOLD 5EE3-7AFF-1319-0515
+    // uses-cert: stamp GOLD 7458-66A9-1044-A3BA
     [[nodiscard]] core::Instant<core::ms> now() const override
     {
         return at(uptime_);
@@ -37,11 +37,11 @@ private:
 };
 
 /// Fixture: the section over the parts of a board and a clock.
-// uses-cert: stamp GOLD F9B6-445D-C31B-C036
+// uses-cert: stamp GOLD B044-AE02-AE8D-E560
 class ConfirmSectionTest : public ::testing::Test {
 protected:
     /// Runs the hook once at the Ready stage.
-    // uses-cert: stamp GOLD 8CF7-FB7B-28ED-A698
+    // uses-cert: stamp GOLD 1D83-3D45-7B3B-742E
     void askTheSite()
     {
         board_.progress.publish(boot::ConfirmReadiness::Ready);
@@ -49,7 +49,7 @@ protected:
     }
 
     /// The text of the section.
-    // uses-cert: stamp GOLD D9F6-AA14-E025-3D7D
+    // uses-cert: stamp GOLD 39A3-EAD4-F835-32F8
     [[nodiscard]] std::string shown() const
     {
         return std::string{section_.renderValue().value().text()};
@@ -66,7 +66,7 @@ protected:
 
 }  // namespace
 
-// uses-cert: stamp GOLD F3F2-3FC3-B314-EB4C
+// uses-cert: stamp GOLD 0A92-73C2-9519-A88D
 TEST_F(ConfirmSectionTest, ItsNameIsAccepted)
 {
     EXPECT_EQ(section_.name().text(), "confirm");
@@ -75,7 +75,7 @@ TEST_F(ConfirmSectionTest, ItsNameIsAccepted)
     EXPECT_TRUE(boot::HealthSections::create(list).has_value());
 }
 
-// uses-cert: stamp GOLD 9326-211C-82B2-70A3
+// uses-cert: stamp GOLD 5ECF-2DB4-D1D6-2880
 TEST_F(ConfirmSectionTest, AtTheStartNothingIsMaturedNorGiven)
 {
     EXPECT_EQ(section_.renderValue().value().text(),
@@ -86,7 +86,7 @@ TEST_F(ConfirmSectionTest, AtTheStartNothingIsMaturedNorGiven)
               "\"confirm_fault\":\"none\"}");
 }
 
-// uses-cert: stamp GOLD D82D-F8E3-0DF9-9B65
+// uses-cert: stamp GOLD 864C-B754-ED58-9F4A
 TEST_F(ConfirmSectionTest, ShowsTheMaturedSecondsAndTheConsent)
 {
     board_.analog.powerOn();
@@ -103,7 +103,7 @@ TEST_F(ConfirmSectionTest, ShowsTheMaturedSecondsAndTheConsent)
               "\"confirm_fault\":\"none\"}");
 }
 
-// uses-cert: stamp GOLD E6B3-3938-682D-17D5
+// uses-cert: stamp GOLD 9BF2-AD99-781A-CC4A
 TEST_F(ConfirmSectionTest, ShowsAStableWriteThatFails)
 {
     board_.stability.record(boot::StableWrite::Failed);
@@ -113,7 +113,7 @@ TEST_F(ConfirmSectionTest, ShowsAStableWriteThatFails)
 }
 
 
-// uses-cert: stamp GOLD 29FE-1CA7-3F70-AD05
+// uses-cert: stamp GOLD 2098-6B10-6256-F399
 TEST_F(ConfirmSectionTest, ShowsASiteThatApproved)
 {
     board_.site.approval.approve();
@@ -122,7 +122,7 @@ TEST_F(ConfirmSectionTest, ShowsASiteThatApproved)
               std::string::npos);
 }
 
-// uses-cert: stamp GOLD 1B3B-BBD5-83A4-11AC
+// uses-cert: stamp GOLD D605-657B-16D8-A7C2
 TEST_F(ConfirmSectionTest, ShowsASiteThatWithheld)
 {
     askTheSite();
@@ -130,7 +130,7 @@ TEST_F(ConfirmSectionTest, ShowsASiteThatWithheld)
               std::string::npos);
 }
 
-// uses-cert: stamp GOLD D03F-6D80-E3B7-7E4C
+// uses-cert: stamp GOLD 9ACA-2B2F-2567-159F
 TEST_F(ConfirmSectionTest, ShowsARejectionThatFailed)
 {
     board_.progress.publishRejectFailure();
@@ -139,7 +139,7 @@ TEST_F(ConfirmSectionTest, ShowsARejectionThatFailed)
 }
 
 /// A missing Required check is told; a failed rejection wins over it.
-// uses-cert: stamp GOLD 37E8-799D-88BE-FA06
+// uses-cert: stamp GOLD 9ECC-F5E5-1D8A-82CA
 TEST_F(ConfirmSectionTest, ShowsAMissingRequiredCheck)
 {
     boot::SelfTestReport report{};
@@ -153,7 +153,7 @@ TEST_F(ConfirmSectionTest, ShowsAMissingRequiredCheck)
 }
 
 // The provenance of the consent, as the card shows it.
-// uses-cert: stamp GOLD FA3A-1A1F-9891-DA11
+// uses-cert: stamp GOLD 6803-5060-2716-6709
 TEST_F(ConfirmSectionTest, ShowsAConsentOfTheSite)
 {
     board_.site.approval.approve();
@@ -162,7 +162,7 @@ TEST_F(ConfirmSectionTest, ShowsAConsentOfTheSite)
               std::string::npos);
 }
 
-// uses-cert: stamp GOLD 55B9-8805-71A4-9BEA
+// uses-cert: stamp GOLD D3FC-BE2F-5A2F-9F4D
 TEST_F(ConfirmSectionTest, ShowsNoSourceOnceTheConsentIsTakenBack)
 {
     board_.site.approval.approve();

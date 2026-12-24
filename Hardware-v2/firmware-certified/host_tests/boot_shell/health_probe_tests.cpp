@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C1EB-A979-CCCC-6F4A
+// uses-cert: stamp-file GOLD 3399-661B-B68E-99E3
 /// @file
 /// Tests of HealthProbe: the loopback GET that proves HTTP answers, and the
 /// proof that reading health never confirms, rejects or restarts the board.
@@ -28,11 +28,11 @@ using boot_shell_test::FakeEndpoint;
 using boot_shell_test::FakeEspHttpApi;
 
 /// Fixture: a running server over the fake HTTP seam, and the probe on it.
-// uses-cert: stamp GOLD FF99-7235-2E1E-7B85
+// uses-cert: stamp GOLD 7F0F-68F0-DA3B-0EE6
 class HealthProbeFixture : public boot_shell_test::OtaFixture {
 protected:
     /// Starts the server and expects success.
-    // uses-cert: stamp GOLD 72DA-64C8-0BB6-1BBD
+    // uses-cert: stamp GOLD B37F-AF81-EC8C-A213
     void startServer()
     {
         ASSERT_TRUE(server_.start().has_value());
@@ -50,7 +50,7 @@ protected:
             boot_shell_test::kMaintenancePath, routes_.consent}};
 
     /// Runs one loopback probe of the running server.
-    // uses-cert: stamp GOLD C16D-DD48-DD6A-3B19
+    // uses-cert: stamp GOLD 80AB-3647-4742-F130
     [[nodiscard]] CheckResult probeNow() const
     {
         return boot_shell::HealthProbe(http_).probe();
@@ -59,7 +59,7 @@ protected:
 
 }  // namespace
 
-// uses-cert: stamp GOLD 555F-E59E-9B1C-B2C4
+// uses-cert: stamp GOLD FF14-413F-116E-D957
 TEST_F(HealthProbeFixture, PassedWhenTheHealthRouteAnswersOk)
 {
     startServer();
@@ -67,13 +67,13 @@ TEST_F(HealthProbeFixture, PassedWhenTheHealthRouteAnswersOk)
     EXPECT_EQ(probeNow(), CheckResult::Passed);
 }
 
-// uses-cert: stamp GOLD 9405-B9A2-2D9B-5F39
+// uses-cert: stamp GOLD A127-E365-ABCF-6685
 TEST_F(HealthProbeFixture, FailedWhenTheServerIsNotListening)
 {
     EXPECT_EQ(probeNow(), CheckResult::Failed);
 }
 
-// uses-cert: stamp GOLD 8FF5-DC7C-9899-83A5
+// uses-cert: stamp GOLD 7300-ED0D-3098-CFA1
 TEST_F(HealthProbeFixture, FailedWhenTheHealthRouteAnswersAnError)
 {
     startServer();
@@ -82,7 +82,7 @@ TEST_F(HealthProbeFixture, FailedWhenTheHealthRouteAnswersAnError)
     EXPECT_EQ(probeNow(), CheckResult::Failed);
 }
 
-// uses-cert: stamp GOLD 44A3-FEC3-0ED3-6AC3
+// uses-cert: stamp GOLD B031-801E-5A88-1A26
 TEST_F(HealthProbeFixture, RepeatedHealthReadsNeverConfirmOrRestart)
 {
     startServer();

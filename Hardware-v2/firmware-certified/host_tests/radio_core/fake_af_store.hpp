@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F17C-8830-3F26-5012
+// uses-cert: stamp-file GOLD 242C-BF0D-59DB-9204
 /// @file
 /// A store of the settings of following that the test reads and breaks.
 #pragma once
@@ -10,16 +10,16 @@
 
 namespace radio_test {
 
-// uses-cert: stamp GOLD 0659-180D-905E-3173
+// uses-cert: stamp GOLD A9DE-76BD-FF3F-D9B4
 class FakeAfStore final : public radio::IAfSettingsStore {
 public:
-    // uses-cert: stamp GOLD AECC-046B-907E-EB01
+    // uses-cert: stamp GOLD A41E-ECE8-5CA0-14CB
     [[nodiscard]] std::optional<radio::AfSettingsNow> load() const override
     {
         return kept;
     }
 
-    // uses-cert: stamp GOLD 9D1B-D2CE-682E-767D
+    // uses-cert: stamp GOLD 9AEB-34BC-F2B4-58A4
     [[nodiscard]] std::expected<void, radio::AfStoreError> save(
         const radio::AfSettingsNow& settings) override
     {

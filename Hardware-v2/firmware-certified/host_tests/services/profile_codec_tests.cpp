@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C320-A9B9-B350-E6AA
+// uses-cert: stamp-file GOLD 246C-B37B-CBF8-BC68
 /// @file
 /// Tests of the four profiles and of their stored form.
 #include <gtest/gtest.h>
@@ -22,7 +22,7 @@ using svc::ProfiledSource;
 using svc::ProfileSet;
 
 /// Writes the CRC-32 of the bytes before it over the last four.
-// uses-cert: stamp GOLD 1975-8ED3-3793-231E
+// uses-cert: stamp GOLD 77C6-9F3B-F43D-58F4
 std::vector<std::uint8_t> sealed(std::vector<std::uint8_t> bytes)
 {
     bytes.resize(bytes.size() - kCrcBytes);
@@ -31,7 +31,7 @@ std::vector<std::uint8_t> sealed(std::vector<std::uint8_t> bytes)
 }
 
 /// The stored factory profiles with one byte changed and a right CRC.
-// uses-cert: stamp GOLD 45E2-2AAE-7450-D8A3
+// uses-cert: stamp GOLD 282F-2693-9D44-17C1
 std::vector<std::uint8_t> withByte(std::size_t at, std::uint8_t value)
 {
     auto bytes = ProfileCodec::encode(ProfileSet::factory());
@@ -40,13 +40,13 @@ std::vector<std::uint8_t> withByte(std::size_t at, std::uint8_t value)
 }
 
 /// The profiles with the DAB one shaped.
-// uses-cert: stamp GOLD A969-5D9C-883B-8924
+// uses-cert: stamp GOLD AB2D-E91E-07EE-9DE3
 ProfileSet dabShaped()
 {
     return ProfileSet::factory().with(ProfiledSource::Dab, shapedProfile());
 }
 
-// uses-cert: stamp GOLD 680B-1BC3-23FE-46ED
+// uses-cert: stamp GOLD 40D2-EFE2-F095-CCBA
 TEST(ProfiledSources, EverySourceButTheBeepHasAProfile)
 {
     using svc::AudioSource;
@@ -60,7 +60,7 @@ TEST(ProfiledSources, EverySourceButTheBeepHasAProfile)
     EXPECT_FALSE(profiledSource(AudioSource::Beep).has_value());
 }
 
-// uses-cert: stamp GOLD 530A-0290-A8B5-C2F3
+// uses-cert: stamp GOLD 461D-16F6-0B19-1D67
 TEST(ProfileSetValue, ChangingOneSourceLeavesTheOthers)
 {
     const auto set = dabShaped();
@@ -71,7 +71,7 @@ TEST(ProfileSetValue, ChangingOneSourceLeavesTheOthers)
     EXPECT_NE(set, ProfileSet::factory());
 }
 
-// uses-cert: stamp GOLD B845-3048-E99F-3DAE
+// uses-cert: stamp GOLD EFCA-CE5D-02DE-8041
 TEST(ProfileCodecBytes, RoundTripsInItsFixedLength)
 {
     const auto bytes = ProfileCodec::encode(dabShaped());
@@ -82,7 +82,7 @@ TEST(ProfileCodecBytes, RoundTripsInItsFixedLength)
               kStoredProfilesBytes);
 }
 
-// uses-cert: stamp GOLD 9297-3860-8109-D60B
+// uses-cert: stamp GOLD 2963-EE46-4029-F148
 TEST(ProfileCodecBytes, RoundTripsTheLoudnessOn)
 {
     const auto loud = ProfileSet::factory().with(
@@ -92,7 +92,7 @@ TEST(ProfileCodecBytes, RoundTripsTheLoudnessOn)
     EXPECT_EQ(ProfileCodec::decode(ProfileCodec::encode(loud)), loud);
 }
 
-// uses-cert: stamp GOLD 102A-D9B1-46B8-6209
+// uses-cert: stamp GOLD D4B2-427E-06B7-8B0A
 TEST(ProfileCodecBytes, RefusesADamagedOrWronglySizedBlob)
 {
     const auto good = ProfileCodec::encode(ProfileSet::factory());
@@ -110,7 +110,7 @@ TEST(ProfileCodecBytes, RefusesADamagedOrWronglySizedBlob)
     EXPECT_EQ(ProfileCodec::decode({}), corrupt);
 }
 
-// uses-cert: stamp GOLD 7E6E-1B1B-8D81-FA33
+// uses-cert: stamp GOLD 1320-883A-C412-BFCA
 TEST(ProfileCodecBytes, ReportsAnUnknownVersionFirst)
 {
     EXPECT_EQ(ProfileCodec::decode(withByte(kVersionAt, kUnknownVersion)),
@@ -120,7 +120,7 @@ TEST(ProfileCodecBytes, ReportsAnUnknownVersionFirst)
               std::unexpected(ProfileDecodeError::UnknownVersion));
 }
 
-// uses-cert: stamp GOLD 8CAA-B2D3-46AE-2462
+// uses-cert: stamp GOLD B0AC-9D94-1D57-9330
 TEST(ProfileCodecBytes, RefusesValuesNoEncoderWrites)
 {
     const auto corrupt = std::unexpected(ProfileDecodeError::Corrupt);
@@ -143,7 +143,7 @@ TEST(ProfileCodecBytes, RefusesValuesNoEncoderWrites)
         corrupt);
 }
 
-// uses-cert: stamp GOLD 8571-2A35-D41D-4F5D
+// uses-cert: stamp GOLD B591-BE76-3FDA-964E
 TEST(ProfileCodecBytes, RefusesABandOnTheLockedStage)
 {
     auto bytes = ProfileCodec::encode(dabShaped().with(

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C40F-C864-997B-E185
+// uses-cert: stamp-file GOLD B994-F591-98A9-2FA6
 /// @file
 /// Levels of the ADAU1452 start pins.
 
@@ -8,38 +8,38 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD 35DD-F2E0-A3E8-97C0
+// uses-cert: stamp GOLD 0ED5-F606-8357-0192
 GpioDspPins::GpioDspPins(platform::IGpioPin& reset,
                          platform::IGpioPin& selfBoot) noexcept
     : reset_(reset), selfBoot_(selfBoot)
 {
 }
 
-// uses-cert: stamp GOLD C985-4D42-306E-0594
+// uses-cert: stamp GOLD B782-22EF-D57F-26DA
 std::expected<void, DspError> GpioDspPins::holdReset()
 {
     return toDspStatus(reset_.setOutput(core::PinLevel::Low));
 }
 
-// uses-cert: stamp GOLD DEC7-7708-B529-0EFD
+// uses-cert: stamp GOLD DB85-65A6-2DE4-9873
 std::expected<void, DspError> GpioDspPins::releaseReset()
 {
     return toDspStatus(reset_.setOutput(core::PinLevel::High));
 }
 
-// uses-cert: stamp GOLD FBF3-59D2-2729-0666
+// uses-cert: stamp GOLD 6360-A4F4-4F86-C691
 std::expected<void, DspError> GpioDspPins::holdSelfBootLow()
 {
     return toDspStatus(selfBoot_.setOutput(core::PinLevel::Low));
 }
 
-// uses-cert: stamp GOLD 13D9-4A1B-F195-3C0D
+// uses-cert: stamp GOLD 5AAA-7BA1-5350-A282
 std::expected<void, DspError> GpioDspPins::releaseSelfBoot()
 {
     return toDspStatus(selfBoot_.releaseToHighZ());
 }
 
-// uses-cert: stamp GOLD 4250-85BB-BC0B-561A
+// uses-cert: stamp GOLD 67DE-AA06-1E4B-1EFF
 std::expected<void, DspError> GpioDspPins::releaseAll()
 {
     const auto reset = toDspStatus(reset_.releaseToHighZ());

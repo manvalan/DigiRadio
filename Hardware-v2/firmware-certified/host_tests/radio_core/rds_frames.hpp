@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5BFB-C4DA-9E07-F709
+// uses-cert: stamp-file GOLD 18E8-27A3-81AD-908F
 /// @file
 /// RDS groups and FM_RDS_STATUS replies made for the tests.
 #pragma once
@@ -14,7 +14,7 @@
 namespace radio_test {
 
 /// The four blocks of a group and its error byte.
-// uses-cert: stamp GOLD 88B7-1F2E-CC3B-A733
+// uses-cert: stamp GOLD A81A-11FE-BFE7-A60C
 struct RdsFrame {
     /// Blocks A to D.
     std::array<std::uint16_t, kBlocks> blocks{};
@@ -23,7 +23,7 @@ struct RdsFrame {
 };
 
 /// The group bytes as RESP11 to RESP19 carry them.
-// uses-cert: stamp GOLD D0DF-3C01-C4F2-6485
+// uses-cert: stamp GOLD A866-FCC1-C481-8D05
 [[nodiscard]] inline std::array<std::byte, radio::kRdsGroupBytes> rawOf(
     const RdsFrame& frame) noexcept
 {
@@ -39,7 +39,7 @@ struct RdsFrame {
 }
 
 /// The frame as a group.
-// uses-cert: stamp GOLD 167A-934B-CBAC-B95F
+// uses-cert: stamp GOLD 967C-3BC5-369D-A861
 [[nodiscard]] inline radio::RdsGroup groupOf(const RdsFrame& frame) noexcept
 {
     const auto raw = rawOf(frame);
@@ -48,7 +48,7 @@ struct RdsFrame {
 }
 
 /// A whole SPI reply with this many groups left in the FIFO.
-// uses-cert: stamp GOLD 5E62-1F12-8299-A528
+// uses-cert: stamp GOLD 518C-58F7-8A1A-4AC7
 [[nodiscard]] inline std::array<std::uint8_t, kRdsReplyLength> rdsReply(
     const RdsFrame& frame, std::uint8_t used, std::uint8_t flags) noexcept
 {

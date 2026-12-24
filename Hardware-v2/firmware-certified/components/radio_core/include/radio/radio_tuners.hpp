@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 150C-0C7C-4832-E686
+// uses-cert: stamp-file GOLD 7361-0AE7-5861-208C
 /// @file
 /// The two tuners of the service, forgotten whenever the chip restarts.
 #pragma once
@@ -18,7 +18,7 @@
 namespace radio {
 
 /// Owner of the FM receiver and the DAB tuner. About 5 KB: keep it static.
-// uses-cert: stamp GOLD 3021-9451-3283-8AF6
+// uses-cert: stamp GOLD 2DAF-9EEC-117F-4F96
 class RadioTuners {
 public:
     /// The references must outlive the tuners.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 81F7-A941-D9F1-56EC
+// uses-cert: stamp-file GOLD F985-0899-A14F-471B
 /// @file
 /// Tests that the flash map and partitions.csv say the same.
 #include <gtest/gtest.h>
@@ -18,7 +18,7 @@ using core::FlashRegion;
 using Table = std::map<std::string, FlashRegion>;
 
 /// The comma separated fields of a line, without blanks.
-// uses-cert: stamp GOLD 03D8-3F95-6A98-D016
+// uses-cert: stamp GOLD 938D-627D-B7C2-27FB
 std::vector<std::string> fieldsOf(const std::string &line)
 {
     std::istringstream input(line);
@@ -31,14 +31,14 @@ std::vector<std::string> fieldsOf(const std::string &line)
 }
 
 /// The bytes written in a field, in any base.
-// uses-cert: stamp GOLD 0670-7B0F-8AC9-0D1A
+// uses-cert: stamp GOLD E379-BB3E-1582-0E6A
 core::Size<core::bytes> bytesOf(const std::string &field)
 {
     return core::Size<core::bytes>{std::stoll(field, nullptr, 0)};
 }
 
 /// The region a row describes.
-// uses-cert: stamp GOLD 6DE9-5F55-91DE-A9C0
+// uses-cert: stamp GOLD 90C8-399C-904D-51FA
 FlashRegion regionOf(const std::vector<std::string> &row)
 {
     const core::FlashOffset start{bytesOf(row.at(core_test::kOffsetColumn))};
@@ -47,7 +47,7 @@ FlashRegion regionOf(const std::vector<std::string> &row)
 }
 
 /// The data rows of partitions.csv by name.
-// uses-cert: stamp GOLD D666-4663-715C-06F1
+// uses-cert: stamp GOLD B833-C1B2-AA21-F0E4
 Table readPartitions()
 {
     std::ifstream file(PARTITIONS_CSV);
@@ -63,7 +63,7 @@ Table readPartitions()
 }
 
 /// The regions of the map that are rows of the partition table.
-// uses-cert: stamp GOLD C92C-080C-63F2-B94C
+// uses-cert: stamp GOLD D3D8-2343-47B3-640A
 Table mappedPartitions()
 {
     return {{"nvs", core::kNvsRegion},
@@ -75,7 +75,7 @@ Table mappedPartitions()
             {"dsp", core::kDspRegion}};
 }
 
-// uses-cert: stamp GOLD 701A-1A89-781E-F744
+// uses-cert: stamp GOLD CE52-92BE-51A7-2BF4
 TEST(FlashMap, EveryTableRowIsTheRegionOfTheSameName)
 {
     const Table mapped = mappedPartitions();
@@ -85,13 +85,13 @@ TEST(FlashMap, EveryTableRowIsTheRegionOfTheSameName)
     }
 }
 
-// uses-cert: stamp GOLD 322A-5736-F91E-87BC
+// uses-cert: stamp GOLD 55FE-9959-D6A4-8A53
 TEST(FlashMap, EveryMappedPartitionIsInTheTable)
 {
     EXPECT_EQ(readPartitions().size(), mappedPartitions().size());
 }
 
-// uses-cert: stamp GOLD 63AD-88E9-C427-8DDF
+// uses-cert: stamp GOLD 7D0F-517E-5EC9-AA77
 TEST(FlashMap, TheImageStoreTouchesNoNeighbour)
 {
     EXPECT_FALSE(core::kImageStoreRegion.overlaps(core::kDspRegion));

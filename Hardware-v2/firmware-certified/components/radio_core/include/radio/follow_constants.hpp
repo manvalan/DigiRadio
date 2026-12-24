@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C315-0F25-D467-8FAB
+// uses-cert: stamp-file GOLD 5407-9A1E-F846-04A3
 /// @file
 /// Numbers of service following.
 #pragma once
@@ -16,7 +16,7 @@ constexpr std::size_t kWeakObservations = 3;
 
 /// The thresholds of FM following: a weak station, the least an
 /// alternative must have, and how much better it must be.
-// uses-cert: stamp GOLD 18EE-8A7C-6945-F0D8
+// uses-cert: stamp GOLD CF9F-7A39-AC34-F973
 struct FmFollowLimits {
     SignalStrength weak;
     SignalStrength minimum;

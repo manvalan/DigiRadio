@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5A19-4B39-7337-49CA
+// uses-cert: stamp-file GOLD EEBE-4B2A-349B-F5E4
 /// @file
 /// Whether the Bluetooth speaker is listening: the link of +A2DPSTAT with
 /// the play and pause the speaker asked. No input or output.
@@ -28,7 +28,7 @@ enum class PlayIntent : std::uint8_t { None, Play, Pause };
                                                   PlayIntent intent) noexcept;
 
 /// Keeps the last intent of the speaker while its link lasts.
-// uses-cert: stamp GOLD BC01-96B9-9892-56C3
+// uses-cert: stamp GOLD FB7F-1342-E749-111E
 class SpeakerIntent {
 public:
     /// Takes in one line of the module.
@@ -47,7 +47,7 @@ private:
 
 /// The side of the task of the module: hears the speaker and publishes its
 /// state in the cell.
-// uses-cert: stamp GOLD 4E3A-52C4-5FEF-BCB0
+// uses-cert: stamp GOLD B55D-463B-57DC-0A63
 class SpeakerWatch {
 public:
     /// Publishes into the cell, which must outlive the watch.

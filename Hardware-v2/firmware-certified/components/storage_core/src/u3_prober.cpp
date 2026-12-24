@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 58AC-5D8D-E683-755C
+// uses-cert: stamp-file GOLD 9FD4-C8AB-029A-53D1
 /// @file
 /// Wake, identify, settle.
 #include "storage/u3_prober.hpp"
@@ -7,7 +7,7 @@
 
 namespace storage {
 
-// uses-cert: stamp GOLD 326F-029E-6E66-0EB6
+// uses-cert: stamp GOLD 4603-034F-B22E-93BD
 U3Probe U3Prober::probe()
 {
     if (!bringUp_.wake()) {
@@ -26,7 +26,7 @@ U3Probe U3Prober::probe()
     return accepted ? settled(*id) : U3Probe::read(*id);
 }
 
-// uses-cert: stamp GOLD 579B-78F5-6C96-DE46
+// uses-cert: stamp GOLD 0AF7-F43A-4887-B4C4
 U3Probe U3Prober::settled(const JedecId& id)
 {
     const platform::PlatformStatus idle = bringUp_.settle();

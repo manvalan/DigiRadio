@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7E3D-A975-8C6A-B816
+// uses-cert: stamp-file GOLD B2DF-7C74-F39C-5B07
 /// @file
 /// The fake ports count queries apart from commands.
 
@@ -11,7 +11,7 @@
 namespace {
 
 /// Queries of the tuner are not counted as mutations.
-// uses-cert: stamp GOLD 5035-932A-87F9-D554
+// uses-cert: stamp GOLD 1C1F-F887-3E70-CB5F
 TEST(PortFakesTest, TunerQueriesChangeNothing)
 {
     const api_test::FakeTunerControl tuner;
@@ -23,7 +23,7 @@ TEST(PortFakesTest, TunerQueriesChangeNothing)
 }
 
 /// A scripted failure is answered by a command, which is still counted.
-// uses-cert: stamp GOLD 1AF9-8A8B-3096-BFE3
+// uses-cert: stamp GOLD 3B8F-61C4-53E6-53FC
 TEST(PortFakesTest, AudioFailureIsAnsweredAndTheCallCounted)
 {
     api_test::FakeAudioControl audio;
@@ -36,7 +36,7 @@ TEST(PortFakesTest, AudioFailureIsAnsweredAndTheCallCounted)
 }
 
 /// The stored profile port answers the scripted failure and counts the call.
-// uses-cert: stamp GOLD AC69-DC34-A352-FF46
+// uses-cert: stamp GOLD 4DB9-26F7-1085-EAF1
 TEST(PortFakesTest, StoredProfileFailureIsAnsweredAndTheCallCounted)
 {
     api_test::FakeStoredAudioProfile profile;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 76C2-DBFA-17FD-9182
+// uses-cert: stamp-file GOLD 793B-9B52-C7CE-DEF9
 /// @file
 /// The DSP parameter bodies of the app contract.
 #include "api/dsp_param_codec.hpp"
@@ -14,14 +14,14 @@ namespace api {
 namespace {
 
 /// True for a printable ASCII character.
-// uses-cert: stamp GOLD CF3A-75AD-E9DA-4BA3
+// uses-cert: stamp GOLD 3327-01BE-79C0-EFBD
 bool isPlain(char symbol)
 {
     return symbol >= kFirstPrintable && symbol <= kLastPrintable;
 }
 
 /// The value of the member, which must be in range.
-// uses-cert: stamp GOLD C96E-8FF3-3546-D7CD
+// uses-cert: stamp GOLD 2CB5-C3E2-477E-46B9
 std::expected<DspParamValue, ApiError> valueOf(const JsonObject& body)
 {
     return body.decimal(keys::kValue).and_then([](double number) {
@@ -31,7 +31,7 @@ std::expected<DspParamValue, ApiError> valueOf(const JsonObject& body)
 }
 
 /// The write of an object.
-// uses-cert: stamp GOLD 6192-2B60-88F3-A27B
+// uses-cert: stamp GOLD F7BD-7819-8C6E-7ED8
 std::expected<DspParamWrite, ApiError> writeOf(const JsonObject& body)
 {
     auto name = body.text(keys::kName).and_then(
@@ -46,7 +46,7 @@ std::expected<DspParamWrite, ApiError> writeOf(const JsonObject& body)
 
 }  // namespace
 
-// uses-cert: stamp GOLD FBC7-6274-1DD2-D536
+// uses-cert: stamp GOLD A0F7-1F60-0A30-1C72
 std::expected<DspParamName, ApiError> DspParamName::make(
     std::string_view text)
 {
@@ -57,14 +57,14 @@ std::expected<DspParamName, ApiError> DspParamName::make(
     return DspParamName(std::string(text));
 }
 
-// uses-cert: stamp GOLD A778-9C0E-FD08-329F
+// uses-cert: stamp GOLD 40B6-55B4-866E-8C21
 std::expected<DspParamWrite, ApiError> parseDspParamWrite(
     std::string_view body)
 {
     return JsonReader::parse(body).and_then(writeOf);
 }
 
-// uses-cert: stamp GOLD 4D7E-ACA6-7900-0BCB
+// uses-cert: stamp GOLD 221A-834C-2739-D864
 std::string serializeDspParams(const std::vector<DspParamView>& params)
 {
     JsonArrayBuilder list;

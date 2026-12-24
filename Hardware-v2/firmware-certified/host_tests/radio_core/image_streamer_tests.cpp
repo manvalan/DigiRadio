@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F7E6-328A-2FA4-A641
+// uses-cert: stamp-file GOLD D57E-643C-47EA-49B8
 /// @file
 /// Host tests of the host load of one image, piece by piece.
 
@@ -12,7 +12,7 @@
 namespace {
 
 /// A streamer over a fake chip.
-// uses-cert: stamp GOLD 081A-1516-7AB5-5E21
+// uses-cert: stamp GOLD 16F8-C0BC-88BF-9C21
 struct Rig {
     radio_test::Bench bench;
     radio::CtsWaiter waiter{bench.chip, bench.time, bench.time, nullptr};
@@ -25,7 +25,7 @@ struct Rig {
 }  // namespace
 
 /// An image one byte longer than two pieces needs three host loads.
-// uses-cert: stamp GOLD AB98-7E26-7AB2-64DB
+// uses-cert: stamp GOLD 3D3A-DA8B-8569-41CE
 TEST(ImageStreamer, CutsTheImageInPieces)
 {
     Rig rig;
@@ -39,7 +39,7 @@ TEST(ImageStreamer, CutsTheImageInPieces)
 }
 
 /// An image that reads short is a bus error.
-// uses-cert: stamp GOLD 9BCD-ABA7-AF41-50A9
+// uses-cert: stamp GOLD E395-E633-3930-C536
 TEST(ImageStreamer, ShortReadIsBusError)
 {
     Rig rig;
@@ -52,7 +52,7 @@ TEST(ImageStreamer, ShortReadIsBusError)
 }
 
 /// A refused piece stops the load.
-// uses-cert: stamp GOLD 90EB-D3EB-121C-850C
+// uses-cert: stamp GOLD D836-0E86-3319-B65C
 TEST(ImageStreamer, StopsOnARefusedPiece)
 {
     Rig rig;
@@ -65,7 +65,7 @@ TEST(ImageStreamer, StopsOnARefusedPiece)
 }
 
 /// No piece follows once the boot has taken too long.
-// uses-cert: stamp GOLD 901A-161B-4AA1-6BAA
+// uses-cert: stamp GOLD 94FC-9842-000C-8E16
 TEST(ImageStreamer, StopsAfterTheBootLimit)
 {
     Rig rig;

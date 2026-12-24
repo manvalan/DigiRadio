@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CAD3-8B5C-EF1E-B21E
+// uses-cert: stamp-file GOLD 4BAB-DA74-60AE-48B3
 /// @file
 /// A frequency the FM tuner can be set to.
 #pragma once
@@ -12,7 +12,7 @@
 namespace radio {
 
 /// A channel of the FM band. Holding one means the frequency is valid.
-// uses-cert: stamp GOLD C1D3-0106-D63B-ED58
+// uses-cert: stamp GOLD 9525-6AF6-EAB7-58E0
 class FmFrequency {
 public:
     /// Accepts a channel of the band; BadArgument otherwise.

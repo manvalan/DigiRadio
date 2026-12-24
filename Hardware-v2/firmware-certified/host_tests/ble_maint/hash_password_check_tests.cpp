@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 85D5-C3C0-BB49-EA7D
+// uses-cert: stamp-file GOLD E7F2-F852-BBCB-B05B
 /// @file
 /// Host tests of the current-password check: the hash of the given password,
 /// with the salt of the record, must equal the stored hash, compared in
@@ -45,7 +45,7 @@ using ble_maint_test::kHashSaltFill;
 
 /// A record whose hash is the one the fake gives for the stored password
 /// after that many iterations.
-// uses-cert: stamp GOLD BC9B-D796-79A8-6B8F
+// uses-cert: stamp GOLD FF68-2B6F-D8A3-A981
 PasswordRecord recordHashedWith(ble_maint::Pbkdf2Iterations iterations)
 {
     PasswordHash hash{{}, {}, iterations};
@@ -58,7 +58,7 @@ PasswordRecord recordHashedWith(ble_maint::Pbkdf2Iterations iterations)
 }
 
 /// The record of the stored password with the default iterations.
-// uses-cert: stamp GOLD 4014-1115-D0E1-6CFB
+// uses-cert: stamp GOLD 62A9-BF87-EB97-A947
 PasswordRecord recordOfStoredPassword()
 {
     return recordHashedWith(ble_maint::kDefaultPbkdf2Iterations);
@@ -66,7 +66,7 @@ PasswordRecord recordOfStoredPassword()
 
 }  // namespace
 
-// uses-cert: stamp GOLD BBA2-1B2F-FFA9-CD97
+// uses-cert: stamp GOLD F90D-A13D-9A17-908E
 TEST(HashPasswordCheck, TheStoredPasswordMatches)
 {
     HasherLog log;
@@ -78,7 +78,7 @@ TEST(HashPasswordCheck, TheStoredPasswordMatches)
               PasswordMatch::Match);
 }
 
-// uses-cert: stamp GOLD 51B8-3F92-0E46-57C7
+// uses-cert: stamp GOLD 0B27-653C-E092-681A
 TEST(HashPasswordCheck, AnotherPasswordDoesNotMatch)
 {
     HasherLog log;
@@ -90,7 +90,7 @@ TEST(HashPasswordCheck, AnotherPasswordDoesNotMatch)
               PasswordMatch::Mismatch);
 }
 
-// uses-cert: stamp GOLD 614B-8553-6227-82BB
+// uses-cert: stamp GOLD EF4E-FCDE-7DA5-EAD6
 TEST(HashPasswordCheck, TheHashSaltOfTheRecordIsTheOneUsed)
 {
     HasherLog log;
@@ -103,7 +103,7 @@ TEST(HashPasswordCheck, TheHashSaltOfTheRecordIsTheOneUsed)
     EXPECT_EQ(log.lastSalt, recordOfStoredPassword().hash().salt);
 }
 
-// uses-cert: stamp GOLD 0088-EE00-42F2-3750
+// uses-cert: stamp GOLD 29CC-BC0A-AAD0-3102
 TEST(HashPasswordCheck, AHasherThatFailsRefusesTheMatch)
 {
     HasherLog log;
@@ -117,7 +117,7 @@ TEST(HashPasswordCheck, AHasherThatFailsRefusesTheMatch)
     EXPECT_EQ(log.calls, 1U);
 }
 
-// uses-cert: stamp GOLD 32D6-B295-D077-E84E
+// uses-cert: stamp GOLD 9878-1E1E-D2CD-364C
 TEST(HashPasswordCheck, ThePasswordOfALegacyRecordStillMatches)
 {
     HasherLog log;
@@ -132,7 +132,7 @@ TEST(HashPasswordCheck, ThePasswordOfALegacyRecordStillMatches)
     EXPECT_EQ(check.matches(password, *record), PasswordMatch::Match);
 }
 
-// uses-cert: stamp GOLD F1AF-3579-30A8-6E11
+// uses-cert: stamp GOLD 4FB5-CDC5-217E-3E5A
 TEST(HashPasswordCheck, TheHasherGetsTheIterationsOfTheRecord)
 {
     HasherLog log;
@@ -145,14 +145,14 @@ TEST(HashPasswordCheck, TheHasherGetsTheIterationsOfTheRecord)
     EXPECT_EQ(log.lastIterations, record.hash().iterations);
 }
 
-// uses-cert: stamp GOLD 533F-1448-275C-1CC9
+// uses-cert: stamp GOLD 9E72-7D5F-47A0-37FA
 TEST(ConstantTime, EqualBytesAreEqual)
 {
     const Digest first{kHashSaltFill};
     EXPECT_TRUE(ble_maint::constantTimeEqual(first, first));
 }
 
-// uses-cert: stamp GOLD 6FE7-2AC8-2A5E-F1E3
+// uses-cert: stamp GOLD 63CE-6435-9118-B1A7
 TEST(ConstantTime, AnyDifferingByteMakesThemDiffer)
 {
     const Digest base{};
@@ -163,7 +163,7 @@ TEST(ConstantTime, AnyDifferingByteMakesThemDiffer)
     }
 }
 
-// uses-cert: stamp GOLD 6DC0-B638-E044-2CAD
+// uses-cert: stamp GOLD 1956-9F05-7761-AEFA
 TEST(ConstantTime, DifferentLengthsDiffer)
 {
     const Digest base{};

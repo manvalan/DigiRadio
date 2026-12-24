@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0759-80E2-B34B-BA23
+// uses-cert: stamp-file GOLD 6C7F-26D6-6274-0AA8
 /// @file
 /// Values of the tests of the save, plainly fake.
 #pragma once

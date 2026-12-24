@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D434-6EA7-D062-2BF9
+// uses-cert: stamp-file GOLD 5F1D-ACD3-C4F2-6CD8
 /// @file
 /// Numbers used by the pin probe tests. Values only.
 #pragma once

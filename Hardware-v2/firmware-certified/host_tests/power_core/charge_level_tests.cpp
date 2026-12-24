@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 15D6-DD56-A316-2BAD
+// uses-cert: stamp-file GOLD 7C4F-D89A-A8C2-D90A
 /// @file
 /// Host tests of the stop of the charge at 95 % and of the charge shown.
 
@@ -20,7 +20,7 @@ using power::LevelVerdict;
 using power::StateOfCharge;
 
 /// The verdict after the readings, one a second from kStart.
-// uses-cert: stamp GOLD DAAE-5988-34BF-573F
+// uses-cert: stamp GOLD 6A6F-CB94-7166-07C8
 LevelVerdict after(
     std::initializer_list<std::optional<StateOfCharge>> charges)
 {
@@ -33,14 +33,14 @@ LevelVerdict after(
     return rule.verdict();
 }
 
-// uses-cert: stamp GOLD 8050-86E8-EC7D-2105
+// uses-cert: stamp GOLD 1553-88E4-4C02-BF92
 TEST(FullChargeRule, HoldsNothingWithoutAReading)
 {
     EXPECT_EQ(after({}), LevelVerdict::Unknown);
     EXPECT_EQ(after({std::nullopt}), LevelVerdict::Unknown);
 }
 
-// uses-cert: stamp GOLD B321-17DE-7870-55CB
+// uses-cert: stamp GOLD 6045-3414-FE4E-AD5E
 TEST(FullChargeRule, StopsAtTheStopAndResumesBelowTheResume)
 {
     const StateOfCharge stop{power_test::kStopCharge};
@@ -54,7 +54,7 @@ TEST(FullChargeRule, StopsAtTheStopAndResumesBelowTheResume)
     EXPECT_EQ(after({stop, belowResume, belowStop}), LevelVerdict::Room);
 }
 
-// uses-cert: stamp GOLD BE07-3B5F-E109-A4AA
+// uses-cert: stamp GOLD 5E7D-E407-ECDF-C171
 TEST(FullChargeRule, AMissingReadKeepsTheHoldUntilTheGaugeIsGone)
 {
     power::FullChargeRule rule;
@@ -66,7 +66,7 @@ TEST(FullChargeRule, AMissingReadKeepsTheHoldUntilTheGaugeIsGone)
     EXPECT_EQ(rule.verdict(), LevelVerdict::Unknown);
 }
 
-// uses-cert: stamp GOLD 5241-AADA-6FF1-3474
+// uses-cert: stamp GOLD 339B-0088-7B9C-73E2
 TEST(ShownCharge, ScalesTheStopToAHundred)
 {
     EXPECT_EQ(power::shownCharge(StateOfCharge{power_test::kHalfCharge})

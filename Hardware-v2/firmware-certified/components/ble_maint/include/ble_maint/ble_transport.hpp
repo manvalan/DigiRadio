@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4CBC-A95E-A3C3-4DED
+// uses-cert: stamp-file GOLD 7E56-0872-E5DE-80D3
 /// @file
 /// Seam over the BLE stack of the maintenance link.
 #pragma once
@@ -21,7 +21,7 @@ enum class TransportError {
 /// The BLE stack, as the service needs it: secure link set up with the SRP
 /// verifier of the record, advertising on and off. The adapter that talks to
 /// NimBLE and protocomm implements it, for the target only.
-// uses-cert: stamp GOLD 6803-4BCA-4760-F9A8
+// uses-cert: stamp GOLD FE0F-AC92-E379-7A3B
 class IBleTransport {
 public:
     /// Lets the concrete transport release its resources.

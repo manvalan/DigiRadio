@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4C4E-C3C4-1AF8-66DD
+// uses-cert: stamp-file GOLD 7161-D10B-3E13-B986
 /// @file
 /// Translation of the board driver errors into the DSP causes.
 
@@ -6,7 +6,7 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD D675-0F6C-8064-EF16
+// uses-cert: stamp GOLD F3D9-1A08-6BE1-B44D
 DspError toDspError(platform::PlatformError error) noexcept
 {
     if (error == platform::PlatformError::Timeout) {
@@ -20,7 +20,7 @@ DspError toDspError(platform::PlatformError error) noexcept
     return DspError::Spi;
 }
 
-// uses-cert: stamp GOLD 3C19-6F78-3A3B-B9FC
+// uses-cert: stamp GOLD ACEB-20C0-919F-3C68
 std::expected<void, DspError> toDspStatus(
     platform::PlatformStatus status) noexcept
 {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2507-AEF6-6B38-E1BE
+// uses-cert: stamp-file GOLD D25B-B159-A83F-D5C1
 /// @file
 /// The conditions of the automatic power-on of the analog domain.
 #pragma once
@@ -13,11 +13,12 @@
 #include "power/charge_safety.hpp"
 #include "power/i_analog_auto_policy.hpp"
 #include "power/i_analog_preference.hpp"
+#include "power/listening_constants.hpp"
 
 namespace power {
 
 /// What the policy reads. The preference, the gate and the latch outlive it.
-// uses-cert: stamp GOLD DE43-ABFA-1A4A-FDBF
+// uses-cert: stamp GOLD 87DF-102A-9E66-B737
 struct AnalogAutoParts {
     /// The stored automatic power-on preference.
     const IAnalogPreference& preference;
@@ -29,17 +30,19 @@ struct AnalogAutoParts {
     boot::GuardAction guard;
     /// Whether the boot preset is over.
     const BootPresetLatch& preset;
+    /// Whether the radio comes back by itself after a restart.
+    ResumeRule resume{kResumeAfterRestart};
 };
 
 /// Allows the automatic power-on only when the preference is On, the boot
 /// finished at least kAnalogAutoDelay ago, the charging is safe, no OTA
 /// locks the gate and the boot-loop guard is not in alarm. The boot preset
 /// also needs the latch armed; an alarm does not. It switches nothing.
-// uses-cert: stamp GOLD 2B8D-8A17-D772-D97B
+// uses-cert: stamp GOLD A58C-146E-EEA7-C2C2
 class AnalogAutoPolicy final : public IAnalogAutoPolicy {
 public:
     /// Takes what it reads, without touching it.
-    // uses-cert: stamp GOLD 2D77-604A-B197-D4D9
+    // uses-cert: stamp GOLD EFB3-29C3-70A1-7143
     explicit AnalogAutoPolicy(const AnalogAutoParts& parts) noexcept
         : parts_{parts}
     {
@@ -50,8 +53,9 @@ public:
     [[nodiscard]] platform::PlatformStatus markBootComplete(
         core::Instant<core::ms> now) noexcept;
 
-    /// Always false before markBootComplete and once the latch is spent. A
-    /// reading taken before the mark is refused.
+    /// Always false before markBootComplete, once the latch is spent, with
+    /// the domain already powered (the latch is then kept) and under
+    /// ResumeRule::StayOff. A reading taken before the mark is refused.
     [[nodiscard]] bool mayAutoEnable(
         core::Instant<core::ms> now) const override;
 

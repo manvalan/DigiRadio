@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F210-447C-7657-7539
+// uses-cert: stamp-file GOLD 43A5-E61B-1A5E-4101
 /// @file
 /// The follow desk.
 
@@ -15,7 +15,7 @@ namespace radio {
 namespace {
 
 /// The first component of the service in the list.
-// uses-cert: stamp GOLD B02E-F25E-104C-DF2A
+// uses-cert: stamp GOLD F0A9-5CC1-540C-B03C
 std::optional<DabServiceRef> refOf(const ServiceList& list,
                                    DabServiceId service) noexcept
 {
@@ -29,33 +29,33 @@ std::optional<DabServiceRef> refOf(const ServiceList& list,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 6568-68B4-3CFF-F098
+// uses-cert: stamp GOLD 2FEF-4AA2-0550-CB57
 FollowDesk::FollowDesk(RadioDesk& desk, RadioHardware& radio,
                        IDelay& delay) noexcept
     : desk_(desk), radio_(radio), delay_(delay)
 {
 }
 
-// uses-cert: stamp GOLD 0A24-6D05-CDEC-B0CE
+// uses-cert: stamp GOLD A7F6-19ED-5F86-5719
 RadioResult<FmSignal> FollowDesk::probe(const FmFrequency& frequency)
 {
     return desk_.tune(frequency).and_then([&] { return desk_.measure(); });
 }
 
-// uses-cert: stamp GOLD B4C7-4177-858D-ACA2
+// uses-cert: stamp GOLD 3EC3-AFAB-044C-507B
 RadioResult<FmSignal> FollowDesk::measure()
 {
     return desk_.measure();
 }
 
-// uses-cert: stamp GOLD DC5D-E58D-0D86-DA21
+// uses-cert: stamp GOLD 6CB5-7172-24B6-1E71
 RadioStatus FollowDesk::startDab(DabChannel channel)
 {
     return radio_.band.ensureDabPlan().and_then(
         [&] { return radio_.tuners.beginTuneDab(channel); });
 }
 
-// uses-cert: stamp GOLD EF1E-FE95-3856-FBF4
+// uses-cert: stamp GOLD 44F2-8B00-A0FF-8522
 RadioResult<TuneProgress> FollowDesk::pollDab()
 {
     const auto progress = radio_.dabLink.pollStc();
@@ -66,13 +66,13 @@ RadioResult<TuneProgress> FollowDesk::pollDab()
         [] { return TuneProgress::Done; });
 }
 
-// uses-cert: stamp GOLD 8197-991E-1ED9-5042
+// uses-cert: stamp GOLD FBF4-6727-086F-491B
 RadioStatus FollowDesk::loadServices()
 {
     return radio_.tuners.dab().loadServiceList();
 }
 
-// uses-cert: stamp GOLD BC89-7AAB-0FDC-23D3
+// uses-cert: stamp GOLD A7AA-63F9-3F9D-DB47
 RadioStatus FollowDesk::play(DabServiceId service)
 {
     const auto list = radio_.tuners.dab().serviceList();
@@ -86,7 +86,7 @@ RadioStatus FollowDesk::play(DabServiceId service)
     return radio_.tuners.startService(*ref);
 }
 
-// uses-cert: stamp GOLD AAE1-B934-B65E-EA1E
+// uses-cert: stamp GOLD 2439-9190-5EE0-7CAB
 RadioStatus FollowDesk::mute(AudioMute mute)
 {
     const auto band = radio_.tuners.listening().band;
@@ -97,25 +97,25 @@ RadioStatus FollowDesk::mute(AudioMute mute)
     return link.send(setProperty(DigitalAudioProperties::mute(mute)));
 }
 
-// uses-cert: stamp GOLD 283D-BBEC-32E6-19B2
+// uses-cert: stamp GOLD C01E-9022-CD05-8354
 RestoreOutcome FollowDesk::restore(const Listening& before)
 {
     return desk_.restore(before);
 }
 
-// uses-cert: stamp GOLD 95FA-AB45-870B-23CE
+// uses-cert: stamp GOLD 3383-B0C6-A718-A3BF
 Listening FollowDesk::listening() const noexcept
 {
     return radio_.tuners.listening();
 }
 
-// uses-cert: stamp GOLD B8EE-8EC0-70CA-B908
+// uses-cert: stamp GOLD 5288-FDBE-E0CB-ED6C
 void FollowDesk::wait(core::Delay<core::ms> pause)
 {
     delay_.wait(pause);
 }
 
-// uses-cert: stamp GOLD F921-A68F-1CF6-66D7
+// uses-cert: stamp GOLD D349-6425-206D-7E6B
 RadioHardware& FollowDesk::hardware() noexcept
 {
     return radio_;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C72A-0D22-EA64-A9E2
+// uses-cert: stamp-file GOLD 5182-18DB-68EA-4A38
 /// @file
 /// Values that the boot host tests expect. Every image byte is synthetic.
 #pragma once

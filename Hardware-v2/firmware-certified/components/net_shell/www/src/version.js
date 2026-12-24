@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7A44-2358-46E6-A6ED
+// uses-cert: stamp-file GOLD 7BB7-80EE-1CCD-6293
 // Versions are esp_app_desc texts: three numbers, an optional leading "v"
 // and an optional "-suffix". Only the three numbers order them.
 "use strict";
@@ -8,7 +8,7 @@
   const shape = /^v?(\d+)\.(\d+)\.(\d+)(-[0-9A-Za-z.+_-]+)?$/;
 
   // The three numbers, or null when the text is not a version.
-  // uses-cert: stamp GOLD 445A-0FE4-F360-BFA5
+  // uses-cert: stamp GOLD B0E0-9F54-2F71-F89F
   DR.parseVersion = (text) => {
     if (typeof text !== "string" ||
         text.length > DR.limits.versionTextLength) {
@@ -20,14 +20,14 @@
   };
 
   // 1 newer, -1 older, 0 equal, null when either is not a version.
-  // uses-cert: stamp GOLD DC85-6391-22E3-2C63
+  // uses-cert: stamp GOLD 3C26-2516-0998-FC67
   DR.compareVersions = (left, right) => {
     const a = DR.parseVersion(left);
     const b = DR.parseVersion(right);
     if (!a || !b) {
       return null;
     }
-    // uses-cert: stamp GOLD 2D9D-A28B-217F-8BC3
+    // uses-cert: stamp GOLD 56A8-1135-1356-C60E
     const at = a.findIndex((part, index) => part !== b[index]);
     return at < 0 ? 0 : Math.sign(a[at] - b[at]);
   };

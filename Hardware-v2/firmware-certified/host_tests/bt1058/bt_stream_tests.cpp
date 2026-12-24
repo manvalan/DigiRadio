@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 05C9-0F23-4F66-D151
+// uses-cert: stamp-file GOLD 0DB9-5CA7-D6DF-5648
 /// @file
 /// The stream as the BT1058 tells it by itself: format and early streaming.
 
@@ -31,13 +31,13 @@ using bt1058_test::kRate48k;
 using bt1058_test::kSettleSteps;
 
 /// Takes one line of the module into the tracker.
-// uses-cert: stamp GOLD 8B48-F2D8-4644-8054
+// uses-cert: stamp GOLD F799-04E5-3117-D039
 void feed(bt1058::A2dpTracker& tracker, std::string_view line)
 {
     tracker.onEvent(bt1058::parseBtLine(line));
 }
 
-// uses-cert: stamp GOLD 9AF6-E23C-3538-79E4
+// uses-cert: stamp GOLD C383-49B0-8CED-D5DD
 TEST(BtStreamTest, NothingToldIsNothingKnown)
 {
     const bt1058::A2dpTracker tracker;
@@ -47,7 +47,7 @@ TEST(BtStreamTest, NothingToldIsNothingKnown)
     EXPECT_EQ(tracker.stream().early, BtEarlyStream::Unseen);
 }
 
-// uses-cert: stamp GOLD 6AB6-30AB-B09B-16C2
+// uses-cert: stamp GOLD 2B6C-EF1A-4E42-D733
 TEST(BtStreamTest, KeepsTheRateOfTheI2sInput)
 {
     bt1058::A2dpTracker tracker;
@@ -56,7 +56,7 @@ TEST(BtStreamTest, KeepsTheRateOfTheI2sInput)
     EXPECT_FALSE(tracker.format().a2dp.has_value());
 }
 
-// uses-cert: stamp GOLD 9D6B-25A8-289B-3EAE
+// uses-cert: stamp GOLD 8C91-3426-D683-1113
 TEST(BtStreamTest, KeepsTheRateOfTheA2dpLink)
 {
     bt1058::A2dpTracker tracker;
@@ -65,7 +65,7 @@ TEST(BtStreamTest, KeepsTheRateOfTheA2dpLink)
     EXPECT_FALSE(tracker.format().i2s.has_value());
 }
 
-// uses-cert: stamp GOLD 4775-7B4E-34E6-2DC7
+// uses-cert: stamp GOLD F855-2FB6-22C2-A8C7
 TEST(BtStreamTest, ReadsTheCodecOneAsSbcAndTwoAsAac)
 {
     bt1058::A2dpTracker tracker;
@@ -75,7 +75,7 @@ TEST(BtStreamTest, ReadsTheCodecOneAsSbcAndTwoAsAac)
     EXPECT_EQ(tracker.format().codec, A2dpCodec::Aac);
 }
 
-// uses-cert: stamp GOLD 5259-9BD4-C5A9-C535
+// uses-cert: stamp GOLD BF8E-2AC2-A9E6-59DA
 TEST(BtStreamTest, AnUnknownValueIsNeverGuessed)
 {
     bt1058::A2dpTracker tracker;
@@ -89,7 +89,7 @@ TEST(BtStreamTest, AnUnknownValueIsNeverGuessed)
 }
 
 /// A line with a value not valid is dropped: the last valid value stays.
-// uses-cert: stamp GOLD 0A5B-D960-F844-9CC0
+// uses-cert: stamp GOLD 5BC0-93F1-63F8-A50A
 TEST(BtStreamTest, AnInvalidLineKeepsTheLastValidValue)
 {
     const auto table = std::to_array<std::pair<const char*, const char*>>(
@@ -109,7 +109,7 @@ TEST(BtStreamTest, AnInvalidLineKeepsTheLastValidValue)
 }
 
 /// Valid lines and lines of other matters are not counted.
-// uses-cert: stamp GOLD EF5B-9B04-CF4C-E4BF
+// uses-cert: stamp GOLD FA1A-CD83-D5E3-DD65
 TEST(BtStreamTest, OnlyInvalidLinesOfTheFormatAreCounted)
 {
     bt1058::A2dpTracker tracker;
@@ -121,7 +121,7 @@ TEST(BtStreamTest, OnlyInvalidLinesOfTheFormatAreCounted)
 }
 
 /// The count stops at its maximum.
-// uses-cert: stamp GOLD 1F7F-EE4F-75D5-9FE1
+// uses-cert: stamp GOLD E477-ED86-9A54-E8E3
 TEST(BtStreamTest, TheCountOfDroppedLinesStopsAtItsMaximum)
 {
     bt1058::A2dpTracker tracker;
@@ -134,7 +134,7 @@ TEST(BtStreamTest, TheCountOfDroppedLinesStopsAtItsMaximum)
 }
 
 /// A rate that fits the parser but not the Rep of SampleRate is unknown.
-// uses-cert: stamp GOLD E266-04EE-6BF6-E42C
+// uses-cert: stamp GOLD 85EA-C557-FF25-C4BF
 TEST(BtStreamTest, ARateAboveTheRepIsUnknown)
 {
     bt1058::A2dpTracker tracker;
@@ -143,7 +143,7 @@ TEST(BtStreamTest, ARateAboveTheRepIsUnknown)
     EXPECT_EQ(tracker.stream().discarded, 1);
 }
 
-// uses-cert: stamp GOLD 331C-FF84-486B-282B
+// uses-cert: stamp GOLD 5D55-18F7-2B9A-F736
 TEST(BtStreamTest, ForgetModuleForgetsTheStream)
 {
     bt1058::A2dpTracker tracker;
@@ -160,7 +160,7 @@ TEST(BtStreamTest, ForgetModuleForgetsTheStream)
     EXPECT_EQ(tracker.stream().discarded, 0);
 }
 
-// uses-cert: stamp GOLD 4F58-8464-EACD-70F2
+// uses-cert: stamp GOLD 6B9A-86B8-00DA-D108
 TEST(BtStreamTest, StreamingWithoutTheClockOfTheDspIsKept)
 {
     bt1058::A2dpTracker tracker;
@@ -171,7 +171,7 @@ TEST(BtStreamTest, StreamingWithoutTheClockOfTheDspIsKept)
     EXPECT_EQ(tracker.stream().early, BtEarlyStream::Seen);
 }
 
-// uses-cert: stamp GOLD CA70-FA67-85F1-CB0D
+// uses-cert: stamp GOLD DECD-B97A-403B-FDCE
 TEST(BtStreamTest, StreamingWithTheClockOfTheDspIsNotEarly)
 {
     bt1058::A2dpTracker tracker;
@@ -187,11 +187,11 @@ constexpr auto kToldFormat = "+I2SSR=48000\r\n+A2DPSR=44100\r\n"
                              "+A2DPENC=1\r\n";
 
 /// Fixture: the service with a module that may tell its format.
-// uses-cert: stamp GOLD B8CF-C37A-20C0-DF2E
+// uses-cert: stamp GOLD F655-B2AA-A6D6-58E6
 class BtStreamServiceTest : public bt1058_test::ServiceFixture {
 protected:
     /// Every line written over a run in which the module says `told`.
-    // uses-cert: stamp GOLD A88A-2291-0708-C9A7
+    // uses-cert: stamp GOLD E311-7023-2DF3-0FCB
     std::vector<std::string> writtenWhenTold(std::string_view told)
     {
         bt1058_test::ModuleModel model;
@@ -202,7 +202,7 @@ protected:
     }
 };
 
-// uses-cert: stamp GOLD EE46-4B8B-F9A3-F7BC
+// uses-cert: stamp GOLD 1439-5AC9-EC67-CF32
 TEST_F(BtStreamServiceTest, TheFormatToldAddsNoAtLine)
 {
     const std::vector<std::string> told = writtenWhenTold(kToldFormat);
@@ -215,7 +215,7 @@ TEST_F(BtStreamServiceTest, TheFormatToldAddsNoAtLine)
     EXPECT_EQ(told, silent);
 }
 
-// uses-cert: stamp GOLD 2239-11E9-8303-2484
+// uses-cert: stamp GOLD 9E7B-52F9-1414-42E8
 TEST_F(BtStreamServiceTest, TheStreamToldIsPublished)
 {
     static_cast<void>(writtenWhenTold(kToldFormat));
@@ -226,7 +226,7 @@ TEST_F(BtStreamServiceTest, TheStreamToldIsPublished)
     EXPECT_EQ(stream.early, BtEarlyStream::Unseen);
 }
 
-// uses-cert: stamp GOLD 94BD-CB73-B158-DDCF
+// uses-cert: stamp GOLD A269-A4DF-E17D-1613
 TEST_F(BtStreamServiceTest, AStreamBeforeTheDspIsPublished)
 {
     dsp_.clock = DspClock::Absent;
@@ -234,7 +234,7 @@ TEST_F(BtStreamServiceTest, AStreamBeforeTheDspIsPublished)
     EXPECT_EQ(board_.cell.stream().early, BtEarlyStream::Seen);
 }
 
-// uses-cert: stamp GOLD CD2F-B0A4-90C6-34C0
+// uses-cert: stamp GOLD D970-713D-6D9B-EF23
 TEST_F(BtStreamServiceTest, ACutSupplyPublishesNothingKnown)
 {
     static_cast<void>(writtenWhenTold(kToldFormat));
@@ -243,7 +243,7 @@ TEST_F(BtStreamServiceTest, ACutSupplyPublishesNothingKnown)
     EXPECT_FALSE(board_.cell.stream().format.i2s.has_value());
 }
 
-// uses-cert: stamp GOLD A8A0-D74E-5037-C638
+// uses-cert: stamp GOLD F39A-1741-7FCC-4A3B
 TEST_F(BtStreamServiceTest, AStoppedServicePublishesNothingKnown)
 {
     static_cast<void>(writtenWhenTold(kToldFormat));
@@ -252,7 +252,7 @@ TEST_F(BtStreamServiceTest, AStoppedServicePublishesNothingKnown)
 }
 
 /// The number after the last known codec is unknown, in health too.
-// uses-cert: stamp GOLD F531-DEAD-BD1C-86EA
+// uses-cert: stamp GOLD 5DD7-83D8-E84C-7151
 TEST_F(BtStreamServiceTest, ACodecPastTheLastKnownOneIsNull)
 {
     static_cast<void>(writtenWhenTold("+I2SSR=48000\r\n+A2DPENC=3\r\n"));
@@ -265,7 +265,7 @@ TEST_F(BtStreamServiceTest, ACodecPastTheLastKnownOneIsNull)
 }
 
 /// The clock the service sees reaches the stream before the lines do.
-// uses-cert: stamp GOLD E6B2-2376-E6DE-5EFE
+// uses-cert: stamp GOLD B37A-8308-E6E5-2ACF
 TEST_F(BtStreamServiceTest, AStreamWithTheDspRunningIsNotEarly)
 {
     dsp_.clock = DspClock::Running;
@@ -275,10 +275,10 @@ TEST_F(BtStreamServiceTest, AStreamWithTheDspRunningIsNotEarly)
 }
 
 /// A clock that stands still.
-// uses-cert: stamp GOLD E394-1901-838B-5521
+// uses-cert: stamp GOLD A797-36C6-E092-5AAB
 class StillClock final : public core::IMonotonicClock {
 public:
-    // uses-cert: stamp GOLD F5CB-7C18-B77D-C53B
+    // uses-cert: stamp GOLD B5A6-67B2-A9F4-61EA
     core::Instant<core::ms> now() const override
     {
         return core::Instant<core::ms>{core::Delay<core::ms>{1}};
@@ -287,7 +287,7 @@ public:
 
 /// With the DSP never ready the module is never reconciled: the rate it
 /// tells, right or wrong, fails nothing.
-// uses-cert: stamp GOLD 6187-496B-1A57-6330
+// uses-cert: stamp GOLD 34C2-B468-B5F2-25FC
 TEST_F(BtStreamServiceTest, TheRateFailsNothingWhileTheDspIsNeverReady)
 {
     dsp_.clock = DspClock::Absent;
@@ -301,7 +301,7 @@ TEST_F(BtStreamServiceTest, TheRateFailsNothingWhileTheDspIsNeverReady)
 }
 
 /// Once reconciled, a rate still other than the one of the DSP fails.
-// uses-cert: stamp GOLD 4892-B321-88C9-F92C
+// uses-cert: stamp GOLD 0C88-588F-DFBF-B534
 TEST_F(BtStreamServiceTest, AReconciledModuleAtAnotherRateFails)
 {
     const StillClock clock;
@@ -315,11 +315,11 @@ TEST_F(BtStreamServiceTest, AReconciledModuleAtAnotherRateFails)
 
 /// Fixture: a module with a wrong role, so its settings are written and it
 /// is restarted with AT+REBOOT.
-// uses-cert: stamp GOLD B494-A859-2590-8FB4
+// uses-cert: stamp GOLD C44C-C042-CA81-C9BC
 class BtStreamRebootTest : public BtStreamServiceTest {
 protected:
     /// Runs up to Ready through the restart; `told` comes with the banner.
-    // uses-cert: stamp GOLD 8C76-BCD2-8380-2235
+    // uses-cert: stamp GOLD 8AB7-384A-C752-C1C4
     void reconcileWhenTold(std::string_view told)
     {
         reachWaiting();
@@ -332,7 +332,7 @@ protected:
 };
 
 /// A rate told before AT+REBOOT says nothing of the restarted module.
-// uses-cert: stamp GOLD 3D54-8056-F422-0470
+// uses-cert: stamp GOLD 6BB3-ED8D-C9EF-469C
 TEST_F(BtStreamRebootTest, TheFormatToldBeforeTheRebootIsForgotten)
 {
     const StillClock clock;
@@ -353,7 +353,7 @@ TEST_F(BtStreamRebootTest, TheFormatToldBeforeTheRebootIsForgotten)
 }
 
 /// A rate the restarted module tells is judged as any other.
-// uses-cert: stamp GOLD 3522-8DA5-BBD4-AEEE
+// uses-cert: stamp GOLD 8DAD-1350-9A71-BB64
 TEST_F(BtStreamRebootTest, AnotherRateToldAfterTheRebootFails)
 {
     const StillClock clock;
@@ -368,7 +368,7 @@ TEST_F(BtStreamRebootTest, AnotherRateToldAfterTheRebootFails)
 }
 
 /// The count of the dropped lines goes on across the restart.
-// uses-cert: stamp GOLD EB04-5CC0-39C0-561D
+// uses-cert: stamp GOLD FEE7-BF9A-41FB-8268
 TEST_F(BtStreamRebootTest, TheRebootKeepsTheCountOfDroppedLines)
 {
     reconcileWhenTold("+I2SSR=x\r\n");

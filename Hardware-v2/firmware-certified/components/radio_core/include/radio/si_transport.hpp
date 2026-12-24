@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E845-F75A-630D-1002
+// uses-cert: stamp-file GOLD 3056-9928-BC75-A9E1
 /// @file
 /// Commands and replies of the Si4684 over SPI.
 #pragma once
@@ -17,7 +17,7 @@
 namespace radio {
 
 /// Sends commands to the chip and returns once it has taken them.
-// uses-cert: stamp GOLD 2703-305E-8C8D-9367
+// uses-cert: stamp GOLD 8B1A-7999-4179-6A38
 class SiTransport {
 public:
     /// Both must outlive the transport; the waiter polls the same chip.

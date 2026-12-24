@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C7CE-1770-D1B2-D074
+// uses-cert: stamp-file GOLD ECD7-C9D1-34FD-C585
 /// @file
 /// Port that tells whether and how often the analog supply was switched on.
 #pragma once
@@ -8,7 +8,7 @@
 namespace svc {
 
 /// Read-only view of the analog supply. It cannot switch it.
-// uses-cert: stamp GOLD B662-9F4F-DFA1-6926
+// uses-cert: stamp GOLD B5EA-F02B-0538-39F8
 class IAnalogCycle {
 public:
     /// Lets the concrete view release its resources.

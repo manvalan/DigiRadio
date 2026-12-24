@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 99B9-B12C-0225-7B19
+// uses-cert: stamp-file GOLD 29E3-F9B9-1937-623B
 /// @file
 /// The check of the radio tuner.
 #pragma once
@@ -11,7 +11,7 @@ namespace diag {
 
 /// Passes only while the Si4684 runs an application and the last command
 /// got a valid reply. With the analog side off it is NotRun.
-// uses-cert: stamp GOLD 3CF7-E9E8-67AA-8699
+// uses-cert: stamp GOLD 9D03-85B2-9A83-0321
 class RadioCheck final : public IDiagCheck {
 public:
     /// Reads this health and this clock; both outlive the check.

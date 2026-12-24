@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 70AA-B37A-AFAF-E3ED
+// uses-cert: stamp-file GOLD 4A7B-7BEB-99DC-5EF6
 /// @file
 /// When the release site is read.
 #pragma once
@@ -17,7 +17,7 @@ enum class SiteReadTurn { Submit, Wait };
 
 /// One definitive read per boot: the first at once, the others after growing
 /// waits while the site is not reached. Pure: the instant is given.
-// uses-cert: stamp GOLD 51CA-3808-1E96-93A0
+// uses-cert: stamp GOLD 14D0-0807-5280-8F4F
 class SiteReadSchedule {
 public:
     /// Submit when a read is due at this instant, after that outcome.

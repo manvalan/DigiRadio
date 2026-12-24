@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CD5F-D2E2-20F1-75B1
+// uses-cert: stamp-file GOLD 29E1-5042-FF2B-BFB2
 /// @file
 /// Whether the speaker is listening: the lines, the table, the cell and the
 /// service.
@@ -29,20 +29,20 @@ using bt1058_test::kLastHeardMs;
 using bt1058_test::kLaterHeardMs;
 
 /// What the line asks.
-// uses-cert: stamp GOLD 4375-6B0C-61C0-B9E1
+// uses-cert: stamp GOLD B6BD-A07F-7640-8B50
 std::optional<PlayIntent> asked(std::string_view line)
 {
     return bt1058::playIntentOf(bt1058::parseBtLine(line));
 }
 
 /// Gives the line to the intent.
-// uses-cert: stamp GOLD 1FB5-8CA8-F1EE-13CA
+// uses-cert: stamp GOLD 368A-6A07-D8FC-7FD9
 void hear(bt1058::SpeakerIntent& intent, std::string_view line)
 {
     intent.onEvent(bt1058::parseBtLine(line));
 }
 
-// uses-cert: stamp GOLD 2746-7594-9B1C-E776
+// uses-cert: stamp GOLD 6C86-A091-05C2-60ED
 TEST(SpeakerIntentTest, ReadsTheRemoteKeysOfTheSpeaker)
 {
     EXPECT_EQ(asked("+CTPLAY"), PlayIntent::Play);
@@ -53,7 +53,7 @@ TEST(SpeakerIntentTest, ReadsTheRemoteKeysOfTheSpeaker)
     EXPECT_EQ(asked("OK"), std::nullopt);
 }
 
-// uses-cert: stamp GOLD B6D1-35E2-7B17-BD45
+// uses-cert: stamp GOLD A5E9-F1AB-BD1E-8C02
 TEST(SpeakerIntentTest, ReadsPlayStatusAndIgnoresOtherValues)
 {
     EXPECT_EQ(asked("+PLAYSTAT=1"), PlayIntent::Play);
@@ -65,7 +65,7 @@ TEST(SpeakerIntentTest, ReadsPlayStatusAndIgnoresOtherValues)
     }
 }
 
-// uses-cert: stamp GOLD 2F8B-D32C-BAF6-0345
+// uses-cert: stamp GOLD 450E-C41A-AF19-8A8E
 TEST(SpeakerIntentTest, KeepsTheLastIntentHeard)
 {
     bt1058::SpeakerIntent intent;
@@ -78,7 +78,7 @@ TEST(SpeakerIntentTest, KeepsTheLastIntentHeard)
     EXPECT_EQ(intent.intent(), PlayIntent::Play);
 }
 
-// uses-cert: stamp GOLD 39E4-CD67-94EC-1C06
+// uses-cert: stamp GOLD 56A4-FB3D-5BB0-2845
 TEST(SpeakerIntentTest, ForgetsWhenTheLinkDrops)
 {
     for (const A2dpState up : {A2dpState::Connected, A2dpState::Streaming}) {
@@ -94,7 +94,7 @@ TEST(SpeakerIntentTest, ForgetsWhenTheLinkDrops)
     }
 }
 
-// uses-cert: stamp GOLD 8BC3-4878-57E9-D0FC
+// uses-cert: stamp GOLD 07BA-9B2A-4854-5D17
 TEST(SpeakerIntentTest, KeepsItWhileTheLinkLastsOrIsNotYetTold)
 {
     bt1058::SpeakerIntent intent;
@@ -114,7 +114,7 @@ constexpr auto kIntents = std::to_array<PlayIntent>(
     {PlayIntent::None, PlayIntent::Play, PlayIntent::Pause});
 
 /// The same state whatever the intent.
-// uses-cert: stamp GOLD 4EAC-D91E-0164-6539
+// uses-cert: stamp GOLD C14B-F026-70CA-088A
 constexpr ByIntent every(SpeakerListening one) { return {one, one, one}; }
 
 /// The whole table: each A2DP state with each intent.
@@ -129,7 +129,7 @@ constexpr auto kTable = std::to_array<std::pair<A2dpState, ByIntent>>(
       {SpeakerListening::Listening, SpeakerListening::Listening,
        SpeakerListening::Paused}}});
 
-// uses-cert: stamp GOLD 38B8-DE4C-7911-6D4C
+// uses-cert: stamp GOLD 8D88-2A59-5FE9-C04E
 TEST(SpeakerListeningTest, FollowsTheLinkAndTheLastIntent)
 {
     for (const auto& [link, expected] : kTable) {
@@ -141,14 +141,14 @@ TEST(SpeakerListeningTest, FollowsTheLinkAndTheLastIntent)
     }
 }
 
-// uses-cert: stamp GOLD E4F0-2236-EF98-635F
+// uses-cert: stamp GOLD 7E5D-B36A-1210-7185
 TEST(BtListeningCellTest, StartsUnknown)
 {
     const bt1058::BtListeningCell cell;
     EXPECT_EQ(cell.reading().state, SpeakerListening::Unknown);
 }
 
-// uses-cert: stamp GOLD 172F-B2FE-1163-A7B0
+// uses-cert: stamp GOLD BD48-F19F-4037-F3AD
 TEST(BtListeningCellTest, SinceMovesOnlyWithTheState)
 {
     bt1058::BtListeningCell cell;
@@ -160,7 +160,7 @@ TEST(BtListeningCellTest, SinceMovesOnlyWithTheState)
     EXPECT_EQ(cell.reading().since, at(kLastHeardMs));
 }
 
-// uses-cert: stamp GOLD 98B6-3AF3-F79C-5AF3
+// uses-cert: stamp GOLD 6F9E-6800-A4C7-93CF
 TEST(BtListeningCellTest, KeepsAnUptimePastThirtyTwoBits)
 {
     bt1058::BtListeningCell cell;
@@ -169,7 +169,7 @@ TEST(BtListeningCellTest, KeepsAnUptimePastThirtyTwoBits)
     EXPECT_EQ(cell.reading().since, at(bt1058_test::kLongUptimeMs));
 }
 
-// uses-cert: stamp GOLD 6209-58D1-A0CF-DFF4
+// uses-cert: stamp GOLD E590-42C1-6E79-6B30
 TEST(BtListeningCellTest, AReaderAlwaysSeesAStateWithItsOwnInstant)
 {
     bt1058::BtListeningCell cell;
@@ -192,7 +192,7 @@ TEST(BtListeningCellTest, AReaderAlwaysSeesAStateWithItsOwnInstant)
     writer.join();
 }
 
-// uses-cert: stamp GOLD 7D33-7891-F3B0-46A0
+// uses-cert: stamp GOLD 6308-89FA-AB7A-1648
 TEST(SpeakerStreamTest, CountsAPlayStatusOutOfRange)
 {
     bt1058::BtStreamRecord record;
@@ -205,18 +205,18 @@ TEST(SpeakerStreamTest, CountsAPlayStatusOutOfRange)
 }
 
 /// The service with a module that told its link state.
-// uses-cert: stamp GOLD 6BAB-B3F6-0B55-CEDB
+// uses-cert: stamp GOLD 6E04-6DB8-5313-75A4
 class SpeakerServiceTest : public bt1058_test::ServiceFixture {
 protected:
     /// Powers the module and lets the settings end.
-    // uses-cert: stamp GOLD 59EE-63C1-4F72-54F4
+    // uses-cert: stamp GOLD D42A-4D4C-4715-EB23
     void SetUp() override
     {
         startWith(model_, bt1058_test::kSettleSteps);
     }
 
     /// The module says this line, and one tick reads it.
-    // uses-cert: stamp GOLD 9DD6-8042-3871-700A
+    // uses-cert: stamp GOLD 2BF3-EDF6-7200-07B7
     void told(const std::string& line)
     {
         board_.log.incoming += line + "\r\n";
@@ -224,7 +224,7 @@ protected:
     }
 
     /// What is published.
-    // uses-cert: stamp GOLD E382-500D-83D5-AF8A
+    // uses-cert: stamp GOLD 85F3-1930-F399-D9A9
     SpeakerListening heard() const
     {
         return listening_.reading().state;
@@ -233,7 +233,7 @@ protected:
     bt1058_test::ModuleModel model_;
 };
 
-// uses-cert: stamp GOLD 6F67-ED63-D1BF-33FF
+// uses-cert: stamp GOLD 837E-A2A2-7CBB-288E
 TEST_F(SpeakerServiceTest, PublishesWhatTheSpeakerDoes)
 {
     told("+A2DPSTAT=1");
@@ -248,7 +248,7 @@ TEST_F(SpeakerServiceTest, PublishesWhatTheSpeakerDoes)
     EXPECT_EQ(heard(), SpeakerListening::Listening);
 }
 
-// uses-cert: stamp GOLD 5F7E-3DCC-16CA-B8B8
+// uses-cert: stamp GOLD 9ACA-6EBE-781E-2068
 TEST_F(SpeakerServiceTest, ADroppedLinkForgetsThePause)
 {
     told("+A2DPSTAT=4");
@@ -258,7 +258,7 @@ TEST_F(SpeakerServiceTest, ADroppedLinkForgetsThePause)
     EXPECT_EQ(heard(), SpeakerListening::Listening);
 }
 
-// uses-cert: stamp GOLD BFDE-F687-DD18-5E70
+// uses-cert: stamp GOLD 16A9-0EC1-96CF-D587
 TEST_F(SpeakerServiceTest, SinceStaysWhileTheStateStays)
 {
     told("+A2DPSTAT=4");
@@ -271,7 +271,7 @@ TEST_F(SpeakerServiceTest, SinceStaysWhileTheStateStays)
     EXPECT_EQ(listening_.reading().since, at(nowMs_));
 }
 
-// uses-cert: stamp GOLD 08C7-8CFA-BCFE-C793
+// uses-cert: stamp GOLD 6935-585C-A819-15F6
 TEST_F(SpeakerServiceTest, AModuleWithoutSupplyOrStoppedIsUnknown)
 {
     told("+A2DPSTAT=4");

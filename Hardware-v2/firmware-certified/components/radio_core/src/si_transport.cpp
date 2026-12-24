@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 82E1-436E-8096-3192
+// uses-cert: stamp-file GOLD 88CE-763F-13AD-ADDE
 /// @file
 /// Commands and replies of the Si4684 over SPI.
 
@@ -10,21 +10,21 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 45E5-066C-C890-C629
+// uses-cert: stamp GOLD 8F2A-2E93-EE90-66AA
 SiTransport::SiTransport(platform::ISpiDevice& bus,
                          CtsWaiter& waiter) noexcept
     : bus_(bus), waiter_(waiter)
 {
 }
 
-// uses-cert: stamp GOLD 3101-6976-D5BB-A0D5
+// uses-cert: stamp GOLD 1E85-8AC0-25AC-6F4E
 RadioStatus SiTransport::send(const SiCommand& command,
                               core::Delay<core::ms> timeout)
 {
     return writeThenWait(command.bytes(), timeout);
 }
 
-// uses-cert: stamp GOLD F508-F1D8-3498-6F98
+// uses-cert: stamp GOLD D200-72E7-10BA-35BC
 RadioStatus SiTransport::sendBytes(std::span<const std::uint8_t> bytes,
                                    core::Delay<core::ms> timeout)
 {
@@ -34,7 +34,7 @@ RadioStatus SiTransport::sendBytes(std::span<const std::uint8_t> bytes,
     return writeThenWait(bytes, timeout);
 }
 
-// uses-cert: stamp GOLD 1544-33E1-4378-48D2
+// uses-cert: stamp GOLD 4993-3318-6189-C765
 RadioStatus SiTransport::sendHostLoad(
     const SiCommand& header,
     std::span<const std::uint8_t> payload,
@@ -50,7 +50,7 @@ RadioStatus SiTransport::sendHostLoad(
     return writeThenWait({outgoing_.begin(), end}, timeout);
 }
 
-// uses-cert: stamp GOLD AEE8-0E3A-1D4C-2E04
+// uses-cert: stamp GOLD D3AA-57AE-92B0-A933
 RadioStatus SiTransport::writeThenWait(std::span<const std::uint8_t> bytes,
                                        core::Delay<core::ms> timeout)
 {
@@ -60,7 +60,7 @@ RadioStatus SiTransport::writeThenWait(std::span<const std::uint8_t> bytes,
     return waiter_.wait(timeout);
 }
 
-// uses-cert: stamp GOLD EAF0-C2E8-7A3D-8402
+// uses-cert: stamp GOLD 4749-90BA-5BCA-F26A
 RadioResult<SiReply> SiTransport::readReply(std::span<std::uint8_t> buffer)
 {
     if (buffer.size() > outgoing_.size()) {

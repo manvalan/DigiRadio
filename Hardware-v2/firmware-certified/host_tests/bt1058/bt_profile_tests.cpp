@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 95E3-D652-EC49-6587
+// uses-cert: stamp-file GOLD 4200-AA2F-8A11-AA44
 /// @file
 /// PROFILE is read first, saved before it is written and written once: one
 /// test for each branch, on the service and on the NVS adapter.
@@ -30,25 +30,25 @@ constexpr std::string_view kProfileSet = bt1058::kAtProfileSetSource;
 constexpr std::string_view kReboot = "AT+REBOOT\r\n";
 
 /// A module with this firmware and right settings.
-// uses-cert: stamp GOLD 0DFC-E83A-2DD8-53AF
+// uses-cert: stamp GOLD 9128-28EE-8085-E648
 ModuleModel module(Firmware firmware, Memory memory = Memory::Keeps)
 {
     return ModuleModel(bt1058_test::rightSettings(), memory,
                        std::move(firmware));
 }
 
-// uses-cert: stamp GOLD E9E2-1889-966B-0E75
+// uses-cert: stamp GOLD C154-9F8C-2C84-0F3C
 class ProfileFixture : public ServiceFixture {
 protected:
     /// Powers up with this module and lets everything settle.
-    // uses-cert: stamp GOLD 8BE8-B1E2-1E0F-AE96
+    // uses-cert: stamp GOLD 2F59-AB5E-B18F-5ACF
     void run(ModuleModel& model)
     {
         startWith(model, bt1058_test::kManySteps);
     }
 
     /// Cuts the supply and powers up again.
-    // uses-cert: stamp GOLD 344F-A663-83D2-5EAB
+    // uses-cert: stamp GOLD C366-B200-3A19-A3BB
     void powerCycle(ModuleModel& model)
     {
         board_.analog.state = AnalogState::Off;
@@ -59,7 +59,7 @@ protected:
 };
 
 /// Read equal to the expected value: nothing written, nothing saved.
-// uses-cert: stamp GOLD 7983-E12B-E742-DACC
+// uses-cert: stamp GOLD 464F-AEA6-4029-4A95
 TEST_F(ProfileFixture, ASourceIsNeitherWrittenNorSaved)
 {
     Firmware source = bt1058_test::v212();
@@ -73,7 +73,7 @@ TEST_F(ProfileFixture, ASourceIsNeitherWrittenNorSaved)
 }
 
 /// Read different: the old value is saved and shown, then written once.
-// uses-cert: stamp GOLD 3EFC-3600-160D-303C
+// uses-cert: stamp GOLD 0502-51BD-83CC-01CB
 TEST_F(ProfileFixture, ADifferentValueIsSavedAndWrittenOnce)
 {
     auto model = module(bt1058_test::v212());
@@ -85,7 +85,7 @@ TEST_F(ProfileFixture, ADifferentValueIsSavedAndWrittenOnce)
 }
 
 /// Read ERROR, known or unknown version: nothing written.
-// uses-cert: stamp GOLD 9C52-960B-60AA-BE07
+// uses-cert: stamp GOLD 6ECD-A6EF-A6A1-7F4E
 TEST_F(ProfileFixture, ARefusedReadWritesNothing)
 {
     auto model = module(bt1058_test::v900(Roles::Neither));
@@ -98,7 +98,7 @@ TEST_F(ProfileFixture, ARefusedReadWritesNothing)
 
 /// Wrong value read after the write and the reboot: unsupported, and no
 /// other write until the next power-up.
-// uses-cert: stamp GOLD D1E3-D552-689D-509D
+// uses-cert: stamp GOLD D7A9-8FDC-6EA0-10B1
 TEST_F(ProfileFixture, AWrongReadAfterTheWriteStopsUntilPowerUp)
 {
     auto model = module(bt1058_test::v212(), Memory::Forgets);
@@ -110,7 +110,7 @@ TEST_F(ProfileFixture, AWrongReadAfterTheWriteStopsUntilPowerUp)
 }
 
 /// The value saved the first time is not written over.
-// uses-cert: stamp GOLD A742-D6E4-7743-A0AF
+// uses-cert: stamp GOLD B1D7-DDDB-18C8-2989
 TEST_F(ProfileFixture, TheSavedValueIsKeptOnTheSecondPowerUp)
 {
     auto model = module(bt1058_test::v212(), Memory::Forgets);
@@ -125,7 +125,7 @@ TEST_F(ProfileFixture, TheSavedValueIsKeptOnTheSecondPowerUp)
 }
 
 /// A value saved by an earlier boot is shown without any write.
-// uses-cert: stamp GOLD E5F9-DC57-6E72-75DE
+// uses-cert: stamp GOLD BE62-52C3-2B95-1A08
 TEST_F(ProfileFixture, AnEarlierSavedValueIsShown)
 {
     memo_.first = "171";
@@ -135,7 +135,7 @@ TEST_F(ProfileFixture, AnEarlierSavedValueIsShown)
 }
 
 /// The value cannot be saved: PROFILE is not written.
-// uses-cert: stamp GOLD 248E-2F52-C3DA-ED39
+// uses-cert: stamp GOLD F597-E082-7F5B-B8EF
 TEST_F(ProfileFixture, WithoutASavedValueNothingIsWritten)
 {
     memo_.broken = true;
@@ -146,7 +146,7 @@ TEST_F(ProfileFixture, WithoutASavedValueNothingIsWritten)
 }
 
 /// The health card carries the value to put back.
-// uses-cert: stamp GOLD 6872-0E56-A39A-C5F1
+// uses-cert: stamp GOLD FEE8-7DE7-7DEC-93B7
 TEST(ProfileHealth, ShowsTheValueFromBeforeTheWrite)
 {
     boot::BtStatusCell cell;
@@ -162,7 +162,7 @@ TEST(ProfileHealth, ShowsTheValueFromBeforeTheWrite)
               R"("speaker":"unknown","speaker_since_ms":null})");
 }
 
-// uses-cert: stamp GOLD F7C7-E627-0742-EC4F
+// uses-cert: stamp GOLD 2012-2F15-81C0-4976
 class ProfileMemoTest : public ::testing::Test {
 protected:
     boot_shell_test::FakeEspNvsApi nvs_;
@@ -171,7 +171,7 @@ protected:
 };
 
 /// The first value is stored, the second is not.
-// uses-cert: stamp GOLD E326-AD72-22F0-A455
+// uses-cert: stamp GOLD 1C9F-E6C7-6416-AA42
 TEST_F(ProfileMemoTest, KeepsTheFirstValueOnly)
 {
     EXPECT_TRUE(boot_shell::isProductionNamespace("dr_bt"));
@@ -183,7 +183,7 @@ TEST_F(ProfileMemoTest, KeepsTheFirstValueOnly)
 }
 
 /// A store that refuses is reported.
-// uses-cert: stamp GOLD 41D6-2A6C-E7CA-3FD3
+// uses-cert: stamp GOLD F5CC-AB9B-818A-2A7C
 TEST_F(ProfileMemoTest, AStoreThatRefusesIsReported)
 {
     boot_shell::NvsBlobStore foreign{nvs_, "other"};

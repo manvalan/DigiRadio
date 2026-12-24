@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8BB9-8DCE-7FA4-34A8
+// uses-cert: stamp-file GOLD 66AB-C673-69C0-711A
 /// @file
 /// The credentials written on the setup page, given to their sink.
 #pragma once
@@ -13,7 +13,7 @@ namespace setup_ap {
 
 /// Saves through the sink of the production credentials, the one that
 /// announces the save so that the station joins without a restart.
-// uses-cert: stamp GOLD 9E10-E076-2684-9941
+// uses-cert: stamp GOLD CD25-A7A3-6584-063C
 class WifiSetupAdapter : public api::IWifiSetup {
 public:
     /// The sink and the state of the update must outlive the adapter.

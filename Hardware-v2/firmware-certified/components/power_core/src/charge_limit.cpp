@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 693E-3F52-5D61-4516
+// uses-cert: stamp-file GOLD B075-6C50-3C06-E155
 /// @file
 /// Conversion of a charge current into the charger code.
 #include "power/charge_limit.hpp"
@@ -7,7 +7,7 @@
 
 namespace power {
 
-// uses-cert: stamp GOLD 4FE2-8657-D884-4C17
+// uses-cert: stamp GOLD 6DEF-48F2-EA5D-B1D5
 platform::PlatformResult<ChargeLimit> ChargeLimit::make(
     core::Current<core::mA> requested)
 {
@@ -18,13 +18,13 @@ platform::PlatformResult<ChargeLimit> ChargeLimit::make(
         requested.value() / kIchgStep.value())};
 }
 
-// uses-cert: stamp GOLD B584-E1D1-9099-F7B5
+// uses-cert: stamp GOLD 899A-8B8A-7ABF-0CE3
 ChargerByte ChargeLimit::ichgCode() const noexcept
 {
     return ChargerByte{code_};
 }
 
-// uses-cert: stamp GOLD 9FBB-2D4B-CF4C-7740
+// uses-cert: stamp GOLD C1DB-E8F2-2B02-BF02
 core::Current<core::mA> ChargeLimit::current() const noexcept
 {
     return kIchgStep * code_;

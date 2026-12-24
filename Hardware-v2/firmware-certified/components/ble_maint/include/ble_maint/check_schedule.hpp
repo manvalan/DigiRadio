@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FB20-C37D-4FDB-DDEC
+// uses-cert: stamp-file GOLD D9E9-1555-C612-F829
 /// @file
 /// When the maintenance service looks again at the record and the stack.
 #pragma once
@@ -12,7 +12,7 @@ namespace ble_maint {
 /// Times the checks of the service. A closed or running BLE is checked every
 /// kBleRecheck. A stack that failed is tried again after kBleRetryBaseWait,
 /// then twice as long after each further failure, up to kBleRetryMaxWait.
-// uses-cert: stamp GOLD 8643-D722-B247-1B4F
+// uses-cert: stamp GOLD 1C24-BC53-E3B3-CBD4
 class CheckSchedule {
 public:
     /// Whether a check is due now, for a service in the given state.

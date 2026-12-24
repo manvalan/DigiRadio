@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 19BF-6F2F-9DAB-6B3C
+// uses-cert: stamp-file GOLD 744B-7FD2-327D-EB35
 /// @file
 /// A power for updates that the test sets.
 #pragma once
@@ -8,15 +8,15 @@
 namespace fakes {
 
 /// Answers what the test set; Enough until it sets another.
-// uses-cert: stamp GOLD 97D9-F356-4B1B-347E
+// uses-cert: stamp GOLD C97C-E8AD-A700-FE15
 class FakeUpdatePower final : public boot::IUpdatePower {
 public:
     /// Sets what now() answers.
-    // uses-cert: stamp GOLD ED61-0BDF-5E30-5997
+    // uses-cert: stamp GOLD 0311-2CCD-C93D-359E
     void set(boot::UpdatePower power) noexcept { power_ = power; }
 
     /// The power set last.
-    // uses-cert: stamp GOLD 6834-E866-9433-3AB5
+    // uses-cert: stamp GOLD C15B-D98B-A192-7677
     [[nodiscard]] boot::UpdatePower now() const noexcept override
     {
         return power_;

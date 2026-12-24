@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4CB0-331D-9684-C69F
+// uses-cert: stamp-file GOLD 1262-C35A-E5A0-7EBC
 /// @file
 /// Members that are written only when there is something to say.
 #pragma once
@@ -13,7 +13,7 @@ namespace api {
 
 /// Adds the number when it is known.
 template <typename Number>
-// uses-cert: stamp GOLD 3D4B-982C-1FB3-F339
+// uses-cert: stamp GOLD 6A32-A182-51DD-F2D1
 void addKnown(JsonBuilder &object, std::string_view name,
               const std::optional<Number> &number)
 {
@@ -23,7 +23,7 @@ void addKnown(JsonBuilder &object, std::string_view name,
 }
 
 /// Adds the text when it is not empty.
-// uses-cert: stamp GOLD CAFF-D3AF-AB12-9EA3
+// uses-cert: stamp GOLD DE83-754B-DB26-F511
 inline void addFilled(JsonBuilder &object, std::string_view name,
                       std::string_view text)
 {

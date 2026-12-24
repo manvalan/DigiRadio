@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 86A0-A195-E2F6-B463
+// uses-cert: stamp-file GOLD 0338-B560-A0B8-BB45
 /// @file
 /// Outcome of the boot self-test checks, kept by check.
 #pragma once
@@ -27,7 +27,7 @@ enum class CheckId {
 enum class CheckResult { NotRun, Passed, Failed };
 
 /// Outcome of every self-test check. Starts with every check NotRun.
-// uses-cert: stamp GOLD 5C48-38D8-6306-A4A2
+// uses-cert: stamp GOLD A805-1180-2372-8405
 class SelfTestReport {
 public:
     /// Stores the outcome of a check, replacing an earlier one.

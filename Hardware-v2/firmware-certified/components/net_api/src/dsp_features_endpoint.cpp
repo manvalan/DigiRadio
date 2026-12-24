@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 599A-26AD-1D1C-CD29
+// uses-cert: stamp-file GOLD 5F65-23D1-0B28-908C
 /// @file
 /// The features routes: gate, body, the port, the state after.
 #include "api/dsp_features_endpoint.hpp"
@@ -21,7 +21,7 @@ constexpr Route kChangeRoute{boot::HttpMethod::Put,
                              commands::CommandId::DspWrite};
 
 /// 400 with the error body of the legacy firmware.
-// uses-cert: stamp GOLD 9C61-74BC-0B02-96B6
+// uses-cert: stamp GOLD 19BA-8062-3136-1DA8
 boot::HttpResponse badBody(std::string_view token)
 {
     return {boot::HttpStatus::BadRequest, legacyErrorAnswer(token)};
@@ -29,7 +29,7 @@ boot::HttpResponse badBody(std::string_view token)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 16EB-34A8-7646-7A01
+// uses-cert: stamp GOLD 7896-07A7-548B-7814
 boot::HttpResponse DspFeaturesEndpoint::handle(
     const boot::HttpRequest& request)
 {
@@ -42,7 +42,7 @@ boot::HttpResponse DspFeaturesEndpoint::handle(
     return state();
 }
 
-// uses-cert: stamp GOLD BE60-FA0D-1570-CFEC
+// uses-cert: stamp GOLD C019-E4C2-EDBB-0D24
 boot::HttpResponse DspFeaturesEndpoint::write(
     const boot::HttpRequest& request)
 {
@@ -63,7 +63,7 @@ boot::HttpResponse DspFeaturesEndpoint::write(
     return state();
 }
 
-// uses-cert: stamp GOLD 84E4-F0C7-5584-9685
+// uses-cert: stamp GOLD C094-2C06-A04B-C5DC
 boot::HttpResponse DspFeaturesEndpoint::state() const
 {
     const auto view = port_.features();

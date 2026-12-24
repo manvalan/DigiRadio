@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6F8A-F5B3-8783-287C
+// uses-cert: stamp-file GOLD A722-60CB-67CE-8BF3
 /// @file
 /// Tests of the health section of the Bluetooth module.
 #include <array>
@@ -19,7 +19,7 @@
 namespace {
 
 /// How many times the text appears in the other one.
-// uses-cert: stamp GOLD 08C1-C9FE-E652-BE01
+// uses-cert: stamp GOLD 2AF2-503B-872F-64A4
 std::size_t occurrences(std::string_view text, std::string_view part)
 {
     std::size_t count = 0;
@@ -31,7 +31,7 @@ std::size_t occurrences(std::string_view text, std::string_view part)
 }
 
 /// The whole answer, app members included, with the given section.
-// uses-cert: stamp GOLD F631-2C37-6A80-EEA2
+// uses-cert: stamp GOLD 70A3-32E4-34CA-A32B
 std::string answerWith(const boot::IHealthSection& section)
 {
     const std::array<const boot::IHealthSection*, 1> list{&section};
@@ -50,7 +50,7 @@ constexpr std::string_view kNothingTold =
     R"("speaker":"unknown","speaker_since_ms":null})";
 
 /// The object, with the members of a stream the module never told.
-// uses-cert: stamp GOLD 6BF2-AD86-7C88-2C8B
+// uses-cert: stamp GOLD AFA7-0789-217D-9500
 std::string withNothingTold(std::string_view value)
 {
     return std::string(value.substr(0, value.size() - 1)) +
@@ -58,11 +58,11 @@ std::string withNothingTold(std::string_view value)
 }
 
 /// A speaker reading the test sets.
-// uses-cert: stamp GOLD 4FE1-26D2-89E3-9A70
+// uses-cert: stamp GOLD 83F7-0FF7-9C9A-21B9
 class FakeSpeaker final : public boot::ISpeakerReading {
 public:
     /// What the test set.
-    // uses-cert: stamp GOLD 1A58-B390-C990-B45B
+    // uses-cert: stamp GOLD ADF4-E830-D201-021B
     boot::SpeakerReading reading() const noexcept override { return told; }
 
     /// What it reports.
@@ -74,7 +74,7 @@ public:
 }  // namespace
 
 /// The member is called "bt".
-// uses-cert: stamp GOLD 4B93-78A3-2DB4-F3A7
+// uses-cert: stamp GOLD 5727-117D-0E32-7728
 TEST(BtHealthSectionTest, IsNamedBt)
 {
     const boot::BtStatusCell cell;
@@ -103,7 +103,7 @@ constexpr auto kSections =
         {boot::BtStatus::Stopped, R"({"status":"stopped"})"}});
 
 /// Each state is written as an object with its name.
-// uses-cert: stamp GOLD 3DED-5042-A197-5C78
+// uses-cert: stamp GOLD CABE-35FF-1D8F-B2D8
 TEST(BtHealthSectionTest, WritesEachStatusByName)
 {
     boot::BtStatusCell cell;
@@ -118,7 +118,7 @@ TEST(BtHealthSectionTest, WritesEachStatusByName)
 }
 
 /// The whole answer is valid JSON and has "bt" exactly once.
-// uses-cert: stamp GOLD 7B6F-24BB-6F3F-979F
+// uses-cert: stamp GOLD FDB6-01CC-E684-1C36
 TEST(BtHealthSectionTest, AnswerHasBtOnce)
 {
     boot::BtStatusCell cell;
@@ -136,7 +136,7 @@ TEST(BtHealthSectionTest, AnswerHasBtOnce)
 }
 
 /// The version the module told is written beside the status.
-// uses-cert: stamp GOLD 5237-A31D-432F-C85E
+// uses-cert: stamp GOLD 6174-42F7-558C-6836
 TEST(BtHealthSectionTest, WritesTheFirmwareOnceTold)
 {
     boot::BtStatusCell cell;
@@ -153,7 +153,7 @@ TEST(BtHealthSectionTest, WritesTheFirmwareOnceTold)
 
 
 /// The format the module told is written by name and number.
-// uses-cert: stamp GOLD 8186-E680-D595-6AB2
+// uses-cert: stamp GOLD ACDA-6792-CCAF-C31F
 TEST(BtHealthSectionTest, WritesTheStreamTold)
 {
     boot::BtStatusCell cell;
@@ -173,7 +173,7 @@ TEST(BtHealthSectionTest, WritesTheStreamTold)
 }
 
 /// AAC is written by its name; a rate never told stays null.
-// uses-cert: stamp GOLD A19D-ABF8-DE35-07D8
+// uses-cert: stamp GOLD D454-4D8D-E3D9-F041
 TEST(BtHealthSectionTest, WritesAacAndNullForWhatIsNotKnown)
 {
     boot::BtStatusCell cell;
@@ -190,7 +190,7 @@ TEST(BtHealthSectionTest, WritesAacAndNullForWhatIsNotKnown)
 }
 
 /// The lines dropped as not valid are counted on the card.
-// uses-cert: stamp GOLD 4881-3D88-123A-B552
+// uses-cert: stamp GOLD BFB9-AC84-F164-A2EA
 TEST(BtHealthSectionTest, WritesTheCountOfDroppedLines)
 {
     boot::BtStatusCell cell;
@@ -215,7 +215,7 @@ constexpr auto kSpeakerNames =
          {boot::SpeakerListening::Paused, "paused"}});
 
 /// Whether the card ends with this speaker, changed at the test instant.
-// uses-cert: stamp GOLD 2974-B006-3B7E-8BC5
+// uses-cert: stamp GOLD 42F6-B277-EC1B-4A6D
 void expectSpeaker(const boot::IHealthSection& section, const char* name)
 {
     const std::string tail = std::string(R"("speaker":")") + name +
@@ -227,7 +227,7 @@ void expectSpeaker(const boot::IHealthSection& section, const char* name)
 
 /// Each state of the speaker is written by name, with its instant; Unknown
 /// has no instant.
-// uses-cert: stamp GOLD ABF1-B648-592F-43D0
+// uses-cert: stamp GOLD 07E0-173B-FBCB-F10D
 TEST(BtHealthSectionTest, WritesTheSpeakerAndSinceWhen)
 {
     const boot::BtStatusCell cell;

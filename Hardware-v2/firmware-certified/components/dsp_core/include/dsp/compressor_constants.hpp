@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1C70-B4DF-1D2D-82B4
+// uses-cert: stamp-file GOLD 02E8-DC9F-66D2-580F
 /// @file
 /// The tables of the four-band compressor. Values only: no function lives
 /// here.
@@ -14,7 +14,7 @@ namespace dsp {
 using CurveWords = std::array<ParamWord, kCompressorCurveV1.size()>;
 
 /// One table of the chip and what the export ships in it.
-// uses-cert: stamp GOLD 83E8-D5AF-3505-704D
+// uses-cert: stamp GOLD 9ADF-607F-B8B1-81C4
 struct CompressorTable {
     /// First cell.
     CellAddress first;

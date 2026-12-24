@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 681B-B76D-DE39-CB71
+// uses-cert: stamp-file GOLD 7D59-F8E8-C7E6-2E05
 /// @file
 /// Serves one client of the bridge.
 
@@ -11,7 +11,7 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD 008D-E70B-C0DA-2E6E
+// uses-cert: stamp GOLD 3351-C3AE-55B4-CC65
 void SigmaConnectionLoop::serve(ISigmaConnection& connection)
 {
     Stream stream{connection};
@@ -24,7 +24,7 @@ void SigmaConnectionLoop::serve(ISigmaConnection& connection)
 }
 
 /// Takes the next bytes of the client, if any came.
-// uses-cert: stamp GOLD 5483-2EF1-C269-A935
+// uses-cert: stamp GOLD A92F-CEB2-1063-3BD8
 SigmaConnectionLoop::Kept SigmaConnectionLoop::pump(Stream& stream)
 {
     const auto got = stream.connection.receive(stream.chunk, kSigmaPoll);
@@ -39,7 +39,7 @@ SigmaConnectionLoop::Kept SigmaConnectionLoop::pump(Stream& stream)
     return answerAll(stream);
 }
 
-// uses-cert: stamp GOLD 79A8-94AD-C98B-6A7E
+// uses-cert: stamp GOLD 2CA0-2A46-C13D-A413
 SigmaConnectionLoop::Kept SigmaConnectionLoop::answerAll(Stream& stream)
 {
     while (auto request = stream.parser.next()) {
@@ -57,7 +57,7 @@ SigmaConnectionLoop::Kept SigmaConnectionLoop::answerAll(Stream& stream)
 
 /// A reply with bytes is sent; one without tells by its outcome whether the
 /// write reached the chip.
-// uses-cert: stamp GOLD D0EB-4E18-DAC9-64D3
+// uses-cert: stamp GOLD 354A-BA89-5FCC-1049
 SigmaConnectionLoop::Kept SigmaConnectionLoop::answer(
     SigmaRequest request, ISigmaConnection& connection)
 {

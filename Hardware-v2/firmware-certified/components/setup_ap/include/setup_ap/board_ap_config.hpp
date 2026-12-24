@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 46AF-4B44-5341-F29F
+// uses-cert: stamp-file GOLD 8311-F123-F67D-9619
 /// @file
 /// Configuration of the access point of this board.
 #pragma once
@@ -14,7 +14,7 @@ namespace setup_ap {
 /// Name from the board address, passphrase from the board record. Without a
 /// usable passphrase (missing, broken or unreadable) there is no
 /// configuration, so no access point: it is never opened without one.
-// uses-cert: stamp GOLD 3E70-07DB-E392-55C9
+// uses-cert: stamp GOLD 932F-E98B-B066-5470
 class BoardApConfig final : public IApConfigSource {
 public:
     /// Reads the passphrase from the store, which must outlive this object;

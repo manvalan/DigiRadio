@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7948-9DC1-6FE4-8E73
+// uses-cert: stamp-file GOLD 8FEC-1D93-0326-1172
 /// @file
 /// The JSON of the service list and of the seek answer.
 
@@ -14,7 +14,7 @@ namespace api {
 namespace {
 
 /// One programme of the list.
-// uses-cert: stamp GOLD E1EE-8D52-D6FF-98F2
+// uses-cert: stamp GOLD 1FAB-4E54-C8E5-BB62
 JsonBuilder serviceObject(const DabServiceView &service)
 {
     const std::string_view label(service.label);
@@ -27,7 +27,7 @@ JsonBuilder serviceObject(const DabServiceView &service)
 
 }  // namespace
 
-// uses-cert: stamp GOLD A0B9-2C6A-429F-E407
+// uses-cert: stamp GOLD 2C42-0FD0-4A42-EC6B
 std::string serializeServices(std::span<const DabServiceView> services)
 {
     JsonArrayBuilder list;
@@ -39,7 +39,7 @@ std::string serializeServices(std::span<const DabServiceView> services)
     return body.str();
 }
 
-// uses-cert: stamp GOLD B20E-4864-87B8-FB6C
+// uses-cert: stamp GOLD 353F-54B3-2D52-1E33
 std::string serializeSeekResult(core::Frequency<core::kHz> reached)
 {
     JsonBuilder body;

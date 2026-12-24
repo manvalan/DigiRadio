@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 64E5-B1FA-6170-C0AA
+// uses-cert: stamp-file GOLD 7020-CA6A-D3C9-420B
 /// @file
 /// What the tuner is asked to do to recall a saved station.
 #pragma once
@@ -11,7 +11,7 @@
 namespace api {
 
 /// The calls of the tuner that bring a saved station back.
-// uses-cert: stamp GOLD 9759-9E82-87AC-3AB6
+// uses-cert: stamp GOLD EC65-E894-5304-0504
 struct StationRecall {
     /// The tune, always made.
     TuneRequest tune;

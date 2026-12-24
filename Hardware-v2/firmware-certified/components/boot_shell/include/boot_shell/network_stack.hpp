@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1F1D-7F18-8B2D-DF9D
+// uses-cert: stamp-file GOLD 3064-E42C-31F1-BF80
 /// @file
 /// Network stack of the board, started once.
 #pragma once
@@ -13,7 +13,7 @@ namespace boot_shell {
 
 /// Starts the TCP/IP stack and the event loop through the seam. A step that
 /// ESP-IDF reports as already done counts as done.
-// uses-cert: stamp GOLD 06F0-72E8-EA46-4F66
+// uses-cert: stamp GOLD A8FA-CC65-80E0-5E0F
 class NetworkStack final : public boot::INetworkStack {
 public:
     /// Works over the given seam, which must outlive the stack.

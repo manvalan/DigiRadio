@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 35AC-C7C5-D99E-9602
+// uses-cert: stamp-file GOLD 1B93-428A-021E-BCD8
 /// @file
 /// A periodic work that waits to be woken.
 #pragma once
@@ -12,7 +12,7 @@ namespace setup_ap {
 /// Stands in the list of a task and passes no tick until it is woken. The
 /// composition wakes the access point only when the boot is not in minimal
 /// mode, so there is none in it.
-// uses-cert: stamp GOLD DDC1-347A-823A-5FBD
+// uses-cert: stamp GOLD DBC1-3110-899B-F307
 class DormantPeriodic final : public core::IPeriodic {
 public:
     /// Uses the work, which the caller keeps alive; starts dormant.

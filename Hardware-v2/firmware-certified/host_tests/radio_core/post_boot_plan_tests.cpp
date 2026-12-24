@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C6EB-B15F-5099-20E4
+// uses-cert: stamp-file GOLD 7091-4428-F783-7300
 /// @file
 /// Host tests of the exact SET_PROPERTY bytes of each band.
 
@@ -13,7 +13,7 @@ namespace {
 
 /// Applies the band to a ready chip and compares every write.
 template <typename Frames>
-// uses-cert: stamp GOLD 07A6-D6CB-8367-DBB7
+// uses-cert: stamp GOLD E143-F6D0-3BA4-8BDD
 void expectFrames(radio::Band band, const Frames& frames)
 {
     radio_test::ConfiguratorRig rig;
@@ -29,14 +29,14 @@ void expectFrames(radio::Band band, const Frames& frames)
 }  // namespace
 
 /// The 20 FM frames, in the order of the legacy driver.
-// uses-cert: stamp GOLD 6672-4698-4805-7F5E
+// uses-cert: stamp GOLD 5957-78A1-B8C8-5D01
 TEST(PostBootPlan, FmIsTheLegacySequence)
 {
     expectFrames(radio::Band::Fm, radio_test::kFmFrames);
 }
 
 /// The 23 DAB frames, in the order of the legacy driver.
-// uses-cert: stamp GOLD 2297-774C-6C81-1554
+// uses-cert: stamp GOLD BBCA-3BAE-297F-7765
 TEST(PostBootPlan, DabIsTheLegacySequence)
 {
     expectFrames(radio::Band::Dab, radio_test::kDabFrames);

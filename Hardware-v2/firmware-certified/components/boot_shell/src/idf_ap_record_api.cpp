@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D2C0-ADA8-654F-2FF0
+// uses-cert: stamp-file GOLD 60BB-4844-3F22-4841
 /// @file
 /// ESP-IDF forwarder of the access point record seam.
 
@@ -12,7 +12,7 @@
 
 namespace boot_shell {
 
-// uses-cert: stamp GOLD DCBB-1194-5631-A08F
+// uses-cert: stamp GOLD BA39-7F2A-C6F7-951B
 std::optional<ApSsidField> IdfApRecordApi::ssidField() const
 {
     wifi_ap_record_t record{};

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1EBA-F539-C2B7-A639
+// uses-cert: stamp-file GOLD 3ED2-2407-E290-DB8F
 /// @file
 /// Reader of a flat JSON object whose values are all strings.
 #pragma once
@@ -18,7 +18,7 @@ enum class JsonError {
 };
 
 /// One member of a flat object.
-// uses-cert: stamp GOLD BDF7-542D-EB12-43E3
+// uses-cert: stamp GOLD 6BBB-7675-DB7C-8D2D
 struct JsonField {
     /// Name of the member, escapes resolved.
     std::string key;

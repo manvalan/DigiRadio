@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B8C7-5F54-7AED-3740
+// uses-cert: stamp-file GOLD 8066-F0EF-620A-D018
 /// @file
 /// Parameters of CRC-32/IEEE, in its reflected form.
 #pragma once

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1F9D-52AB-4633-043C
+// uses-cert: stamp-file GOLD 79AC-BEC1-ED1A-38D1
 /// @file
 /// GET and POST /api/system/power.
 
@@ -22,7 +22,7 @@ constexpr char kOn[] = R"({"state":"on"})";
 constexpr char kStandby[] = R"({"state":"standby"})";
 
 /// A refused body and its reason.
-// uses-cert: stamp GOLD 4E41-E0F4-3E0E-C0F8
+// uses-cert: stamp GOLD 1319-F3D0-BF72-2EDF
 struct BadBody {
     const char* body;
     const char* reason;
@@ -37,26 +37,26 @@ constexpr auto kBadBodies = std::to_array<BadBody>({
 });
 
 /// The endpoint over its fakes.
-// uses-cert: stamp GOLD 93D1-950F-627D-44DB
+// uses-cert: stamp GOLD 3DE3-30B9-F26C-62DB
 struct Rig {
     api_test::FakeStandbyControl standby;
     api_test::FakeCommandGate gate;
     api::PowerEndpoint endpoint{standby, gate};
 
-    // uses-cert: stamp GOLD D2C0-7E45-CD55-39EA
+    // uses-cert: stamp GOLD F81C-9FCA-AA0D-E1BB
     boot::HttpResponse get()
     {
         return endpoint.handle(requestOf(HttpMethod::Get));
     }
 
-    // uses-cert: stamp GOLD 3510-B2F0-9051-B412
+    // uses-cert: stamp GOLD FDCD-6352-ABB0-AE0B
     boot::HttpResponse post(const std::string& body)
     {
         return endpoint.handle(requestOf(HttpMethod::Post, body));
     }
 };
 
-// uses-cert: stamp GOLD 47E4-525A-3BA0-D2A1
+// uses-cert: stamp GOLD 6C50-C0DD-846F-D818
 std::string errorBody(const char* reason)
 {
     return std::string(R"({"status":"error","reason":")") + reason + R"("})";
@@ -64,7 +64,7 @@ std::string errorBody(const char* reason)
 
 }  // namespace
 
-// uses-cert: stamp GOLD FA4B-6947-D194-1133
+// uses-cert: stamp GOLD BE45-9E18-048D-D1A2
 TEST(Power, AGetAnswersTheStateAndChangesNothing)
 {
     Rig rig;
@@ -78,7 +78,7 @@ TEST(Power, AGetAnswersTheStateAndChangesNothing)
     EXPECT_EQ(rig.gate.asked, commands::CommandId::SystemRead);
 }
 
-// uses-cert: stamp GOLD 5746-11A3-3BDF-A62C
+// uses-cert: stamp GOLD 035C-19C2-5B62-02F4
 TEST(Power, APostChangesTheStateAndAnswersIt)
 {
     Rig rig;
@@ -89,7 +89,7 @@ TEST(Power, APostChangesTheStateAndAnswersIt)
     EXPECT_EQ(rig.gate.asked, commands::CommandId::PowerControl);
 }
 
-// uses-cert: stamp GOLD AE22-2762-7915-9448
+// uses-cert: stamp GOLD 3243-1172-CFF2-BA65
 TEST(Power, ABadBodyNeverReachesThePort)
 {
     Rig rig;
@@ -103,7 +103,7 @@ TEST(Power, ABadBodyNeverReachesThePort)
     EXPECT_TRUE(rig.standby.asked.empty());
 }
 
-// uses-cert: stamp GOLD F2D1-746D-0870-62A7
+// uses-cert: stamp GOLD 43BC-033C-67E8-1760
 TEST(Power, OnWithTheAnalogSectionOffIsRefused)
 {
     Rig rig;
@@ -117,7 +117,7 @@ TEST(Power, OnWithTheAnalogSectionOffIsRefused)
     EXPECT_EQ(rig.standby.current, PowerState::Standby);
 }
 
-// uses-cert: stamp GOLD F192-83F7-80D7-9884
+// uses-cert: stamp GOLD F4B4-AF97-6221-3ECA
 TEST(Power, AChangeTheDeviceRefusesIsDspFailed)
 {
     Rig rig;
@@ -129,7 +129,7 @@ TEST(Power, AChangeTheDeviceRefusesIsDspFailed)
     EXPECT_EQ(response.body, errorBody("dsp_failed"));
 }
 
-// uses-cert: stamp GOLD 3D4C-75E3-C38C-51D3
+// uses-cert: stamp GOLD 6CCF-A5EE-A70A-7F31
 TEST(Power, AStateThatCanNotBeReadIsReported)
 {
     Rig rig;
@@ -139,7 +139,7 @@ TEST(Power, AStateThatCanNotBeReadIsReported)
                             api::PortFailure::Unavailable);
 }
 
-// uses-cert: stamp GOLD 0ECE-1837-88F7-1D15
+// uses-cert: stamp GOLD AB11-E79F-23FD-EC30
 TEST(Power, ARefusedCommandAndAPutReachNoPort)
 {
     Rig rig;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5EF7-ABE9-5118-78A3
+// uses-cert: stamp-file GOLD 4F2F-AC31-4140-58BA
 /// @file
 /// Tests of the mailbox between who asks for a sleep and who runs it.
 #include <gtest/gtest.h>
@@ -14,17 +14,15 @@ using namespace svc_test;
 using svc::SleepCancel;
 using svc::SleepRequest;
 using svc::SleepStart;
-using svc::SleepWake;
 using svc::SleepYield;
 
 const SleepRequest kStart{SleepStart{kTwoMinutes}};
 const SleepRequest kOtherStart{SleepStart{kShortestSleep}};
 const SleepRequest kCancel{SleepCancel{}};
-const SleepRequest kWake{SleepWake{}};
 const SleepRequest kYield{SleepYield{}};
 
 /// What is waiting after the first request and then the second.
-// uses-cert: stamp GOLD 6285-94FE-EF6A-0E34
+// uses-cert: stamp GOLD 514D-78AE-5804-3B70
 std::optional<SleepRequest> waitingAfter(const SleepRequest& first,
                                          const SleepRequest& second)
 {
@@ -35,35 +33,27 @@ std::optional<SleepRequest> waitingAfter(const SleepRequest& first,
     return desk.take();
 }
 
-// uses-cert: stamp GOLD 1E80-8829-873E-7AAD
-TEST(SleepDesk, AWakeReplacesNothing)
-{
-    EXPECT_EQ(waitingAfter(kStart, kWake), kStart);
-    EXPECT_EQ(waitingAfter(kCancel, kWake), kCancel);
-    EXPECT_EQ(waitingAfter(kYield, kWake), kYield);
-}
-
-// uses-cert: stamp GOLD B6A5-9D31-2076-C05B
+// uses-cert: stamp GOLD 2FD7-BF3B-D6C9-DFA8
 TEST(SleepDesk, TheOtherRequestsReplaceWhatIsWaiting)
 {
     EXPECT_EQ(waitingAfter(kStart, kCancel), kCancel);
     EXPECT_EQ(waitingAfter(kCancel, kOtherStart), kOtherStart);
-    EXPECT_EQ(waitingAfter(kWake, kCancel), kCancel);
+    EXPECT_EQ(waitingAfter(kYield, kCancel), kCancel);
     EXPECT_EQ(waitingAfter(kStart, kYield), kYield);
 }
 
-// uses-cert: stamp GOLD 6B6E-E783-590F-9B9B
+// uses-cert: stamp GOLD 106B-2580-1658-EAB5
 TEST(SleepDesk, ATakenRequestIsGone)
 {
     FakeSleepBoard board;
     svc::SleepDesk desk(board);
     EXPECT_FALSE(desk.take());
-    EXPECT_TRUE(desk.request(kWake));
-    EXPECT_EQ(desk.take(), kWake);
+    EXPECT_TRUE(desk.request(kCancel));
+    EXPECT_EQ(desk.take(), kCancel);
     EXPECT_FALSE(desk.take());
 }
 
-// uses-cert: stamp GOLD 2C29-6C9F-A6EE-7B5F
+// uses-cert: stamp GOLD C12C-03E4-69C3-91AC
 TEST(SleepDesk, RefusesOnlyAStartWithTheAnalogSupplyOff)
 {
     FakeSleepBoard board;
@@ -73,11 +63,10 @@ TEST(SleepDesk, RefusesOnlyAStartWithTheAnalogSupplyOff)
               svc::SleepRequestError::AnalogOff);
     EXPECT_FALSE(desk.take());
     EXPECT_TRUE(desk.request(kCancel));
-    EXPECT_TRUE(desk.request(kWake));
     EXPECT_TRUE(desk.request(kYield));
 }
 
-// uses-cert: stamp GOLD 8B80-73E7-413F-F110
+// uses-cert: stamp GOLD 719D-FE60-1A59-3942
 TEST(SleepDesk, AnswersTheLastPublishedStatus)
 {
     FakeSleepBoard board;
@@ -87,7 +76,7 @@ TEST(SleepDesk, AnswersTheLastPublishedStatus)
     EXPECT_EQ(desk.status(), kFadingStatus);
 }
 
-// uses-cert: stamp GOLD 3DE4-EA39-D604-4F5C
+// uses-cert: stamp GOLD 4184-73D8-1984-5970
 TEST(SleepDesk, PassesRequestsAndStatusBetweenTasks)
 {
     FakeSleepBoard board;

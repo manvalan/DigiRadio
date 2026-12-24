@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B5ED-F133-B09E-3D32
+// uses-cert: stamp-file GOLD 4D12-720C-401E-EC29
 /// @file
 /// The clock of the board as the services ask it.
 #include <gtest/gtest.h>
@@ -9,12 +9,12 @@
 namespace {
 
 /// A clock of the board that shows what the test sets.
-// uses-cert: stamp GOLD 0C30-6F4F-B2FF-FF06
+// uses-cert: stamp GOLD 6223-F646-4B61-62A6
 class SetClock final : public core::IMonotonicClock {
 public:
     core::Instant<core::ms> shown{compose_test::kAtBoot};
 
-    // uses-cert: stamp GOLD F5CF-B9FC-5F51-6B79
+    // uses-cert: stamp GOLD 52B6-4517-EF84-60B0
     [[nodiscard]] core::Instant<core::ms> now() const override
     {
         return shown;
@@ -22,7 +22,7 @@ public:
 };
 
 // NOLINTNEXTLINE
-// uses-cert: stamp GOLD C436-2443-8B73-9B8E
+// uses-cert: stamp GOLD 37DB-A88D-6FCF-A88A
 TEST(MonotonicMillisClock, TellsTheTimeOfTheBoardAtEachRead)
 {
     SetClock board;

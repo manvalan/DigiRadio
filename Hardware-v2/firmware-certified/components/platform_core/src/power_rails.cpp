@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1924-E276-EE2B-1A12
+// uses-cert: stamp-file GOLD 82B3-6DE7-E7C5-2D46
 /// @file
 /// Switching of the analog power domain.
 #include "platform/power_rails.hpp"
@@ -7,7 +7,7 @@
 
 namespace platform {
 
-// uses-cert: stamp GOLD 782E-B6D1-F1C1-DF63
+// uses-cert: stamp GOLD 98B4-F06F-3FAD-050D
 PlatformStatus PowerRails::forceOff()
 {
     const PlatformStatus driven = enablePin_.setOutput(core::PinLevel::Low);
@@ -17,7 +17,7 @@ PlatformStatus PowerRails::forceOff()
     return driven;
 }
 
-// uses-cert: stamp GOLD BA15-5DF2-DB64-6541
+// uses-cert: stamp GOLD 8388-CE67-6B14-08EC
 PlatformStatus PowerRails::enableAnalog(
     const ExplicitCommand& /*proof*/, core::Instant<core::ms> now)
 {
@@ -32,13 +32,13 @@ PlatformStatus PowerRails::enableAnalog(
     return driven;
 }
 
-// uses-cert: stamp GOLD ABDC-B514-405E-5689
+// uses-cert: stamp GOLD 926E-9DE7-B65D-F1B9
 bool PowerRails::analogEnabled() const noexcept
 {
     return on_.load(std::memory_order_acquire);
 }
 
-// uses-cert: stamp GOLD A458-3F2A-97FA-6F2C
+// uses-cert: stamp GOLD CB53-D3FD-1528-D810
 bool PowerRails::settled(core::Instant<core::ms> now) const noexcept
 {
     return analogEnabled()

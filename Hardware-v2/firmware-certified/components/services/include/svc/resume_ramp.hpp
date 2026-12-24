@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 80FA-3F6E-F66D-E73D
+// uses-cert: stamp-file GOLD 806D-D4CE-58BC-2501
 /// @file
 /// The volume that climbs back after a power-on, from the start-up ceiling
 /// to the saved volume, one step each round of the services loop.
@@ -14,7 +14,7 @@
 namespace svc {
 
 /// The climb as the restore and the listener drive it.
-// uses-cert: stamp GOLD 7E65-552A-EA84-AF7C
+// uses-cert: stamp GOLD 4D1C-91DB-A5C0-F2A8
 class IResumeRamp {
 public:
     /// Lets the concrete ramp release its resources.
@@ -32,7 +32,7 @@ public:
 
 /// Sets the steps through the volume port, never saving anything. Any task
 /// may cancel it while the services task ticks it.
-// uses-cert: stamp GOLD D720-757A-6F48-F791
+// uses-cert: stamp GOLD 5532-896B-35FF-4ACB
 class ResumeRamp final : public IResumeRamp, public core::IPeriodic {
 public:
     /// The volume port must outlive this.
@@ -55,7 +55,7 @@ public:
 
 private:
     /// Where the climb is and where it ends.
-    // uses-cert: stamp GOLD F059-D5E7-5FE7-7EB5
+    // uses-cert: stamp GOLD 8AF1-2ED2-8DAB-CD72
     struct Climb {
         core::VolumeLevel at;
         core::VolumeLevel to;

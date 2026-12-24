@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AF08-7AFD-5F48-32A7
+// uses-cert: stamp-file GOLD 8D21-5F2A-234A-55BE
 /// @file
 /// The requests held by the mailbox and what has become of each.
 #pragma once
@@ -17,7 +17,7 @@
 namespace radio_shell {
 
 /// Names one request: its slot, and which use of the slot it is.
-// uses-cert: stamp GOLD 8AB3-470A-48EB-DFF7
+// uses-cert: stamp GOLD 3DD1-8BE3-7C22-06CF
 struct CommandTicket {
     /// The slot.
     ReplySlot slot;
@@ -26,7 +26,7 @@ struct CommandTicket {
 };
 
 /// A command the radio task has taken.
-// uses-cert: stamp GOLD AA2B-E9F7-7A5D-99CC
+// uses-cert: stamp GOLD 45FB-786B-0909-B9FA
 struct TakenCommand {
     /// Where its reply goes.
     CommandTicket ticket;
@@ -38,7 +38,7 @@ struct TakenCommand {
 /// Each slot belongs to the caller that posted in it until that caller
 /// collects or abandons it; only an abandoned running request is freed by
 /// the radio task.
-// uses-cert: stamp GOLD 9B67-E939-11D8-9D89
+// uses-cert: stamp GOLD 44CB-4F2B-598A-5443
 class MailboxSlots {
 public:
     /// The ticket the next request would get; empty when every slot is
@@ -79,7 +79,7 @@ private:
     };
 
     /// One request.
-    // uses-cert: stamp GOLD 99B1-7CE9-73AF-D4C8
+    // uses-cert: stamp GOLD 4E4E-B10C-BCDD-B977
     struct Slot {
         SlotState state = SlotState::Free;
         std::uint32_t serial = 0;

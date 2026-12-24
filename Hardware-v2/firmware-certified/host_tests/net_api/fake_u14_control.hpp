@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4647-C30E-5C6C-6E53
+// uses-cert: stamp-file GOLD C860-D5C5-EF67-908D
 /// @file
 /// EEPROM port that answers what a test chose.
 #pragma once
@@ -11,10 +11,10 @@
 namespace api_test {
 
 /// Keeps the channel of every read it was asked for.
-// uses-cert: stamp GOLD 5C79-449E-97E1-1D62
+// uses-cert: stamp GOLD FAB9-864D-90B0-5378
 class FakeU14Control final : public api::IU14Control {
 public:
-    // uses-cert: stamp GOLD 1EA5-6E1F-2FC5-1581
+    // uses-cert: stamp GOLD 9C46-E078-D31D-DBB3
     std::expected<api::U14View, api::PortFailure> status() const override
     {
         if (failure) {
@@ -23,7 +23,7 @@ public:
         return view;
     }
 
-    // uses-cert: stamp GOLD 497C-0854-27D0-4AB3
+    // uses-cert: stamp GOLD 5CDD-E425-BF5A-7295
     std::expected<void, api::PortFailure> read(
         const platform::ExplicitCommand& command) override
     {

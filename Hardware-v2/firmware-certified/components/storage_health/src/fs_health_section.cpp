@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 03BC-38EB-481B-35C8
+// uses-cert: stamp-file GOLD 80F7-72BB-9C3C-0B53
 /// @file
 /// Fields of the "fs" object, in the order the card shows them.
 #include "storage_health/fs_health_section.hpp"
@@ -13,7 +13,7 @@ namespace storage_health {
 namespace {
 
 /// The ID as six hexadecimal digits.
-// uses-cert: stamp GOLD 9B47-8F6D-29FD-3D51
+// uses-cert: stamp GOLD E271-54C5-3C44-63FB
 std::string hexOf(const storage::JedecId& id)
 {
     std::string text;
@@ -25,7 +25,7 @@ std::string hexOf(const storage::JedecId& id)
 }
 
 /// Writes the ID read from U3, or null.
-// uses-cert: stamp GOLD 08FB-7D2D-A3BE-5CEB
+// uses-cert: stamp GOLD 3AD4-D3E2-17DB-F685
 void addId(boot::JsonObjectBuilder& json, const storage::FsDiag& diag)
 {
     if (diag.readId) {
@@ -36,7 +36,7 @@ void addId(boot::JsonObjectBuilder& json, const storage::FsDiag& diag)
 }
 
 /// Writes the room of the volume, or nulls.
-// uses-cert: stamp GOLD 7D08-014B-87F0-7E53
+// uses-cert: stamp GOLD 2ECE-8EF4-C3C6-9A4F
 void addRoom(boot::JsonObjectBuilder& json,
              const std::optional<storage::FsUsage>& usage)
 {
@@ -53,7 +53,7 @@ void addRoom(boot::JsonObjectBuilder& json,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 2424-CC08-119A-4110
+// uses-cert: stamp GOLD 0227-7B17-418E-DEE1
 std::string renderFsMember(const storage::FsSnapshot& snapshot)
 {
     boot::JsonObjectBuilder json;
@@ -68,13 +68,13 @@ std::string renderFsMember(const storage::FsSnapshot& snapshot)
     return json.str();
 }
 
-// uses-cert: stamp GOLD A40F-4D41-C1FA-9F17
+// uses-cert: stamp GOLD FE0D-59CF-09F5-472E
 boot::SectionName FsHealthSection::name() const
 {
     return boot::SectionName::fixed(kSectionName);
 }
 
-// uses-cert: stamp GOLD 58AA-6CA9-6B2D-531E
+// uses-cert: stamp GOLD 4A5C-36D9-7559-994F
 std::optional<boot::SectionValue> FsHealthSection::renderValue() const
 {
     return boot::sectionValueOrNone(renderFsMember(source_.snapshot()));

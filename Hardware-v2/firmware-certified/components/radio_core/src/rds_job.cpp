@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0943-D6D1-76E3-80FA
+// uses-cert: stamp-file GOLD 4734-050E-48E2-9DA9
 /// @file
 /// The periodic read of the RDS.
 
@@ -8,10 +8,10 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 7593-65C8-57D6-A361
+// uses-cert: stamp GOLD 41E0-9445-33B8-DBA1
 RdsJob::RdsJob(RdsBox& box) noexcept : box_(box) {}
 
-// uses-cert: stamp GOLD AA45-877B-B87A-E790
+// uses-cert: stamp GOLD 2386-C93A-261E-9B5A
 RadioStatus RdsJob::run(RadioHardware& radio)
 {
     const Listening now = radio.tuners.listening();
@@ -25,7 +25,7 @@ RadioStatus RdsJob::run(RadioHardware& radio)
     return read;
 }
 
-// uses-cert: stamp GOLD DA7A-D13D-0DE6-E0EB
+// uses-cert: stamp GOLD 965B-9F42-6980-8E6C
 void RdsJob::follow(const Listening& now)
 {
     if (now.band != Band::Fm) {

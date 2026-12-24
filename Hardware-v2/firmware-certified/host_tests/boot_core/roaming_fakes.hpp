@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 269E-DCDF-5544-D0C1
+// uses-cert: stamp-file GOLD ED9E-8483-12B8-333E
 /// @file
 /// Fakes of the station and of the update state for the roaming tests.
 #pragma once
@@ -13,7 +13,7 @@
 namespace roam_test {
 
 /// What the fake station was asked, kept outside the fake.
-// uses-cert: stamp GOLD C836-D5FF-8DD1-105B
+// uses-cert: stamp GOLD 3123-C273-08D6-7082
 struct StationLog {
     /// Scans requested.
     int scans{0};
@@ -24,45 +24,45 @@ struct StationLog {
 };
 
 /// A station with a fixed link and a fixed scan result.
-// uses-cert: stamp GOLD 78F2-7D3C-C26D-C2B3
+// uses-cert: stamp GOLD A6DD-81F9-A8AC-6234
 class FakeStation final : public boot::IWifiRoaming {
 public:
     /// Records its calls in the log.
-    // uses-cert: stamp GOLD 56A8-CF76-24A1-A6D5
+    // uses-cert: stamp GOLD FAFC-ADD9-C197-4227
     FakeStation(StationLog& log, std::optional<boot::LinkInfo> link) noexcept
         : log_(log), link_(link)
     {
     }
 
     /// Nodes that the next scans return.
-    // uses-cert: stamp GOLD 96FE-909E-7D8B-AFD6
+    // uses-cert: stamp GOLD 5D43-5479-C5EC-A891
     void seeNodes(std::vector<boot::ApCandidate> nodes)
     {
         nodes_ = std::move(nodes);
     }
 
     /// Changes the link the station reports.
-    // uses-cert: stamp GOLD EFA8-9C8E-356E-F098
+    // uses-cert: stamp GOLD 9876-1484-2958-6B64
     void moveLinkTo(std::optional<boot::LinkInfo> link) { link_ = link; }
 
     /// Makes scans fail with the given error.
-    // uses-cert: stamp GOLD 29A9-BEAD-8095-EA3F
+    // uses-cert: stamp GOLD 140F-FF1A-141B-FFB8
     void failScans(boot::BootError error) { scanError_ = error; }
 
     /// Lets the next scans succeed again.
-    // uses-cert: stamp GOLD 5369-8E21-2D95-F1C3
+    // uses-cert: stamp GOLD 2FD3-5039-0CEE-0ECC
     void freeScans() { scanError_.reset(); }
 
     /// Makes moves fail with the given error.
-    // uses-cert: stamp GOLD DA85-C442-3B7E-DA56
+    // uses-cert: stamp GOLD 50CB-F06A-B6B4-2752
     void failMoves(boot::BootError error) { moveError_ = error; }
 
     /// Lets the next moves succeed again.
-    // uses-cert: stamp GOLD 9735-8838-41C0-4F8F
+    // uses-cert: stamp GOLD F74F-C9A7-26A0-4E4A
     void freeMoves() { moveError_.reset(); }
 
     /// The fixed link.
-    // uses-cert: stamp GOLD 44C4-1BEC-EF65-5455
+    // uses-cert: stamp GOLD 3F5C-87F1-5E7D-24CE
     [[nodiscard]] std::optional<boot::LinkInfo> linkInfo() const override
     {
         return link_;
@@ -71,7 +71,7 @@ public:
     /// The fixed nodes, or the error.
     [[nodiscard]] std::expected<std::vector<boot::ApCandidate>,
                                 boot::BootError>
-    // uses-cert: stamp GOLD 3710-1792-93D2-BEDB
+    // uses-cert: stamp GOLD D594-46A3-F8C9-D45C
     scan() override
     {
         ++log_.scans;
@@ -82,7 +82,7 @@ public:
     }
 
     /// Records the move, or fails.
-    // uses-cert: stamp GOLD 492E-787A-FDB3-5C55
+    // uses-cert: stamp GOLD 7CBA-7468-960F-F635
     [[nodiscard]] std::expected<void, boot::BootError> connectTo(
         const boot::Bssid& bssid) override
     {
@@ -94,7 +94,7 @@ public:
     }
 
     /// Counts the release of the pinned node.
-    // uses-cert: stamp GOLD 0EA4-E74D-F1A1-7198
+    // uses-cert: stamp GOLD 687C-B16B-A9A0-5C15
     [[nodiscard]] std::expected<void, boot::BootError> releaseNode() override
     {
         ++log_.releases;
@@ -110,15 +110,15 @@ private:
 };
 
 /// An update state that is set by the test.
-// uses-cert: stamp GOLD BEC8-D0DE-2832-F29C
+// uses-cert: stamp GOLD 650D-1D65-74DB-121C
 class FakeOta final : public boot::IOtaState {
 public:
     /// Makes the update look as running.
-    // uses-cert: stamp GOLD BA2D-692E-77FC-5064
+    // uses-cert: stamp GOLD 9478-8D12-F690-7151
     void startUpdate() noexcept { running_ = true; }
 
     /// The value set by the test.
-    // uses-cert: stamp GOLD F36B-24F2-08FC-B181
+    // uses-cert: stamp GOLD D249-6F9E-371C-E2B6
     [[nodiscard]] bool inProgress() const override { return running_; }
 
 private:

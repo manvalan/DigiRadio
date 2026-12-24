@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9DAD-573E-D756-58DC
+// uses-cert: stamp-file GOLD 7131-E0C9-F5F9-8A82
 // Writes manifest.json, next to the .bin, for a release of the firmware:
 //   node tools/release/make_manifest.js <image.bin> <version> <notes> <url>
 // <url> is the folder of the site the .bin is served from, ending with "/".
@@ -11,20 +11,20 @@ const path = require("node:path");
 // The page's modules, in the order the page inlines them.
 const shared = ["config.js", "sha_constants.js", "text.js", "sha256.js",
   "version.js", "manifest.js", "image_layout.js"];
-// uses-cert: stamp GOLD 55FF-5B82-DB04-416B
+// uses-cert: stamp GOLD E2AF-2B80-58CB-D10D
 shared.forEach((name) => require(path.join(__dirname,
   "../../components/net_shell/www/src", name)));
 const DR = globalThis.DR;
 
 const usage = "Uso: make_manifest.js <immagine.bin> <versione> <note> <url>";
 
-// uses-cert: stamp GOLD 8B79-BD3C-DE49-C6C9
+// uses-cert: stamp GOLD 59D5-06DC-145D-7F05
 const fail = (message) => {
   throw new DR.UpdateError(message);
 };
 
 // The appended digest of an image of this project, of the given version.
-// uses-cert: stamp GOLD CCBA-B780-93D9-6CA3
+// uses-cert: stamp GOLD 8514-98BA-2FC7-C692
 function approvalOf(image, version) {
   if (!DR.image.isApp(image)) {
     fail("Il file non è un firmware.");
@@ -39,7 +39,7 @@ function approvalOf(image, version) {
 }
 
 // The text of the manifest, as the radio and the page will read it.
-// uses-cert: stamp GOLD D424-FACE-1E6A-4444
+// uses-cert: stamp GOLD 065D-2FCE-0E97-9FB9
 function manifestText(image, { version, notes, url }) {
   const approved = [approvalOf(image, version)];
   const text = `${JSON.stringify({
@@ -57,7 +57,7 @@ function manifestText(image, { version, notes, url }) {
   return text;
 }
 
-// uses-cert: stamp GOLD A48C-EB7C-E0DD-FC45
+// uses-cert: stamp GOLD 7D37-50D7-3A1A-5159
 function write(args) {
   const [binary, version, notes, folder, ...extra] = args;
   if (folder === undefined || extra.length > 0) {

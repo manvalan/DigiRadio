@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 34D9-89E1-0CF8-8CC4
+// uses-cert: stamp-file GOLD 0162-AA12-1309-FD6B
 /// @file
 /// Seam over the ESP-IDF HTTPS client, one GET at a time.
 #pragma once
@@ -16,7 +16,7 @@ namespace boot_shell {
 /// A GET over HTTPS that verifies the server against the certificate bundle
 /// of ESP-IDF and follows no redirect. Each call that touches the network is
 /// given the longest it may wait.
-// uses-cert: stamp GOLD C363-C6EC-42B6-A74A
+// uses-cert: stamp GOLD 9748-3586-C0C3-766F
 class IEspSiteApi {
 public:
     /// Lets the concrete seam release its resources.

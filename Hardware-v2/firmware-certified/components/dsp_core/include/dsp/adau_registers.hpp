@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7FFD-3596-9874-DB31
+// uses-cert: stamp-file GOLD E045-C154-695A-6844
 /// @file
 /// 16-bit register access on the ADAU1452.
 #pragma once
@@ -13,11 +13,11 @@
 namespace dsp {
 
 /// Register access over the bus, high byte first.
-// uses-cert: stamp GOLD 833E-BEB2-A4AA-0226
+// uses-cert: stamp GOLD 5E0F-5199-AC65-E14F
 class AdauRegisters {
 public:
     /// Uses the bus, which must outlive this object.
-    // uses-cert: stamp GOLD 392B-5E2E-87EE-8463
+    // uses-cert: stamp GOLD ABCD-1CD2-EFCB-CBEC
     explicit AdauRegisters(IAdauBus& bus) noexcept : bus_(bus) {}
 
     /// Writes one register.

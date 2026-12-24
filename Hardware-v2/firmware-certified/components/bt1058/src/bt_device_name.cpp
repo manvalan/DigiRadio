@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BC83-2314-1FFD-D523
+// uses-cert: stamp-file GOLD 3B67-E4C4-8E03-5781
 /// @file
 /// Checks of a BT1058 device name.
 
@@ -15,7 +15,7 @@ namespace bt1058 {
 
 namespace {
 
-// uses-cert: stamp GOLD 7E0B-DD30-32D6-E71D
+// uses-cert: stamp GOLD 9572-F815-D243-BC8A
 bool isAllowed(char character) noexcept
 {
     return character >= kBtFirstPrintable && character <= kBtLastPrintable &&
@@ -24,7 +24,7 @@ bool isAllowed(char character) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD E147-5683-E406-5E28
+// uses-cert: stamp GOLD DC24-C23E-CF9E-BF0E
 std::expected<BtDeviceName, BtNameError> BtDeviceName::create(
     std::string_view text)
 {
@@ -40,10 +40,10 @@ std::expected<BtDeviceName, BtNameError> BtDeviceName::create(
     return BtDeviceName(text);
 }
 
-// uses-cert: stamp GOLD 18E9-63A1-DE70-E7C3
+// uses-cert: stamp GOLD F759-0C20-66DD-5A31
 std::string_view BtDeviceName::text() const noexcept { return text_; }
 
-// uses-cert: stamp GOLD F570-7726-D63C-1994
+// uses-cert: stamp GOLD 9703-43C8-1E4A-775D
 BtDeviceName::BtDeviceName(std::string_view text) : text_(text) {}
 
 }  // namespace bt1058

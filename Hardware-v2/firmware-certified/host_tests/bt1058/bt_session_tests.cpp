@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BA78-28F8-DA40-C5C8
+// uses-cert: stamp-file GOLD 1A58-545E-9DE5-B4F7
 /// @file
 /// Tests of the conversation with a powered BT1058.
 #include <gtest/gtest.h>
@@ -31,7 +31,7 @@ using bt1058_test::kReboot;
 using bt1058_test::ModuleModel;
 using bt1058_test::SessionFixture;
 
-// uses-cert: stamp GOLD 985B-5BE0-09A4-BB19
+// uses-cert: stamp GOLD BE83-590F-B4EB-0C8B
 TEST_F(SessionFixture, StatusFollowsThePhase)
 {
     EXPECT_EQ(session_.status(BtPhase::Off), BtStatus::AnalogOff);
@@ -43,7 +43,7 @@ TEST_F(SessionFixture, StatusFollowsThePhase)
     EXPECT_EQ(status(), BtStatus::Configuring);
 }
 
-// uses-cert: stamp GOLD F639-BCD1-F20F-EBD1
+// uses-cert: stamp GOLD D2CD-4075-2FD5-4E56
 TEST_F(SessionFixture, NothingIsWrittenBeforeTheFirstPingTime)
 {
     session_.openPairing(at(kStartMs));
@@ -54,7 +54,7 @@ TEST_F(SessionFixture, NothingIsWrittenBeforeTheFirstPingTime)
     }
 }
 
-// uses-cert: stamp GOLD 75B2-7B14-0188-BC9C
+// uses-cert: stamp GOLD EEF9-53DD-39BE-D1CA
 TEST_F(SessionFixture, OkOrBannerIsHeardUntilConsumed)
 {
     for (const std::string_view line : {"OK", "+VER=1"}) {
@@ -67,7 +67,7 @@ TEST_F(SessionFixture, OkOrBannerIsHeardUntilConsumed)
     EXPECT_EQ(session_.moduleSignal(), ModuleSignal::Silent);
 }
 
-// uses-cert: stamp GOLD 6B21-AF8C-F748-D05B
+// uses-cert: stamp GOLD F63B-96BA-F80E-F5AB
 TEST_F(SessionFixture, ReadyAsksTheVersionThenTheMode)
 {
     tickAt(kStartMs);
@@ -75,7 +75,7 @@ TEST_F(SessionFixture, ReadyAsksTheVersionThenTheMode)
     EXPECT_EQ(write(), kModeGet);
 }
 
-// uses-cert: stamp GOLD 48A4-DA78-1A57-8733
+// uses-cert: stamp GOLD 290A-1A3C-C61E-DF80
 TEST_F(SessionFixture, RightSettingsAreOnlyRead)
 {
     ModuleModel model;
@@ -85,7 +85,7 @@ TEST_F(SessionFixture, RightSettingsAreOnlyRead)
     EXPECT_EQ(count("AT+MODCFG=1\r\n"), 0);
 }
 
-// uses-cert: stamp GOLD E93D-2757-70B4-A4B2
+// uses-cert: stamp GOLD 9C85-33FD-ECA0-FDC6
 TEST_F(SessionFixture, WrongSettingsAreWrittenWithOneReboot)
 {
     ModuleModel model(bt1058_test::wrongSettings());
@@ -95,7 +95,7 @@ TEST_F(SessionFixture, WrongSettingsAreWrittenWithOneReboot)
     EXPECT_EQ(count(kReboot), 1);
 }
 
-// uses-cert: stamp GOLD CF3E-F483-3352-BB8D
+// uses-cert: stamp GOLD D055-6131-6123-5380
 TEST_F(SessionFixture, SettingsLostByTheRebootNeverRebootAgain)
 {
     ModuleModel model(bt1058_test::wrongSettings(), Memory::Forgets);
@@ -104,7 +104,7 @@ TEST_F(SessionFixture, SettingsLostByTheRebootNeverRebootAgain)
     EXPECT_EQ(count(kReboot), 1);
 }
 
-// uses-cert: stamp GOLD EF26-C3E3-C8C9-7FFB
+// uses-cert: stamp GOLD DA39-8DB8-0A98-205F
 TEST_F(SessionFixture, ARefusalStaysAndIsNotRetried)
 {
     tickAt(kStartMs);
@@ -121,7 +121,7 @@ TEST_F(SessionFixture, ARefusalStaysAndIsNotRetried)
     EXPECT_EQ(count(kModeGet), 1);
 }
 
-// uses-cert: stamp GOLD 5C06-3F34-065C-CA8F
+// uses-cert: stamp GOLD A918-35AA-1B12-BD2D
 TEST_F(SessionFixture, NoAnswerIsRetriedAfterThePause)
 {
     tickAt(kStartMs);
@@ -137,7 +137,7 @@ TEST_F(SessionFixture, NoAnswerIsRetriedAfterThePause)
     EXPECT_EQ(write(), kVersionGet);
 }
 
-// uses-cert: stamp GOLD 0396-E9F9-E29F-4955
+// uses-cert: stamp GOLD F0AF-1F3C-17BA-B223
 TEST_F(SessionFixture, AQueryAnsweredWithoutItsValueIsNoAnswer)
 {
     tickAt(kStartMs);
@@ -147,7 +147,7 @@ TEST_F(SessionFixture, AQueryAnsweredWithoutItsValueIsNoAnswer)
     EXPECT_EQ(status(), BtStatus::NoAnswer);
 }
 
-// uses-cert: stamp GOLD 7944-BBAC-397F-8B6E
+// uses-cert: stamp GOLD D561-1646-0551-1E90
 TEST_F(SessionFixture, OnlyOneCommandIsInFlight)
 {
     tickAt(kStartMs);
@@ -160,7 +160,7 @@ TEST_F(SessionFixture, OnlyOneCommandIsInFlight)
     EXPECT_EQ(write(), "AT+AUXCFG\r\n");
 }
 
-// uses-cert: stamp GOLD 9C12-3543-B6A2-2B8A
+// uses-cert: stamp GOLD 4D40-218A-7595-8368
 TEST_F(SessionFixture, PairingFollowsTheSettingsAndRefusalsAreCounted)
 {
     ModuleModel model;
@@ -178,7 +178,7 @@ TEST_F(SessionFixture, PairingFollowsTheSettingsAndRefusalsAreCounted)
     EXPECT_EQ(session_.features().pairingRefusals(), 1);
 }
 
-// uses-cert: stamp GOLD FB4A-0551-101D-CC3E
+// uses-cert: stamp GOLD EAA6-0513-CBEC-F8D8
 TEST_F(SessionFixture, ThePairingWindowClosesByItself)
 {
     ModuleModel model;
@@ -189,7 +189,7 @@ TEST_F(SessionFixture, ThePairingWindowClosesByItself)
     EXPECT_EQ(count("AT+PAIR=0\r\n"), 2);
 }
 
-// uses-cert: stamp GOLD 0F91-03EA-AAB7-E10C
+// uses-cert: stamp GOLD 38C6-ACA7-07EE-8D83
 TEST_F(SessionFixture, ThreeUnansweredQueriesLoseTheModule)
 {
     ModuleModel model;
@@ -207,7 +207,7 @@ TEST_F(SessionFixture, ThreeUnansweredQueriesLoseTheModule)
     EXPECT_EQ(session_.moduleSignal(), ModuleSignal::Silent);
 }
 
-// uses-cert: stamp GOLD 6C24-CDC1-CA00-C042
+// uses-cert: stamp GOLD 8BDF-037F-23CA-B8D2
 TEST_F(SessionFixture, AnAnsweredPingForgetsTheMissedOnes)
 {
     ModuleModel model;
@@ -225,7 +225,7 @@ TEST_F(SessionFixture, AnAnsweredPingForgetsTheMissedOnes)
     EXPECT_EQ(session_.moduleSignal(), ModuleSignal::Silent);
 }
 
-// uses-cert: stamp GOLD 97B2-8C63-E8F9-5836
+// uses-cert: stamp GOLD B3A6-6842-F094-9FCD
 TEST_F(SessionFixture, ARestartIsAskedAfterItsSettleTime)
 {
     ModuleModel model(bt1058_test::wrongSettings());
@@ -239,7 +239,7 @@ TEST_F(SessionFixture, ARestartIsAskedAfterItsSettleTime)
     EXPECT_EQ(write(), kVersionGet);
 }
 
-// uses-cert: stamp GOLD 783E-2865-3022-5D21
+// uses-cert: stamp GOLD 3D6C-F75F-ADB9-BAF4
 TEST_F(SessionFixture, PingsMissedDuringARestartLoseNothing)
 {
     ModuleModel model(bt1058_test::wrongSettings());
@@ -255,7 +255,7 @@ TEST_F(SessionFixture, PingsMissedDuringARestartLoseNothing)
     EXPECT_EQ(status(), BtStatus::NoAnswer);
 }
 
-// uses-cert: stamp GOLD D8BD-60F6-FD2B-9A3E
+// uses-cert: stamp GOLD C429-C522-168B-74E4
 TEST_F(SessionFixture, OnlyACutSupplyAllowsAnotherReboot)
 {
     ModuleModel model(bt1058_test::wrongSettings(), Memory::Forgets);
@@ -268,7 +268,7 @@ TEST_F(SessionFixture, OnlyACutSupplyAllowsAnotherReboot)
     EXPECT_EQ(count(kReboot), 2);
 }
 
-// uses-cert: stamp GOLD 0CC4-5380-43BB-9655
+// uses-cert: stamp GOLD 291C-7536-8651-6F94
 TEST_F(SessionFixture, WaitingForTheModuleAsksOnlyThePing)
 {
     tickAt(kStartMs, BtPhase::WaitingModule);
@@ -287,7 +287,7 @@ TEST_F(SessionFixture, WaitingForTheModuleAsksOnlyThePing)
     EXPECT_EQ(write(), kPing);
 }
 
-// uses-cert: stamp GOLD 44BD-094A-BEA9-621B
+// uses-cert: stamp GOLD AF77-02DA-B965-0A0E
 TEST_F(SessionFixture, PingsMissedWhileWaitingNeverLoseTheModule)
 {
     tickAt(kStartMs, BtPhase::WaitingModule);
@@ -300,7 +300,7 @@ TEST_F(SessionFixture, PingsMissedWhileWaitingNeverLoseTheModule)
     }
 }
 
-// uses-cert: stamp GOLD 9BFD-2B2B-D8F3-2E93
+// uses-cert: stamp GOLD 4425-B282-12EA-9094
 TEST_F(SessionFixture, APingOfTheWaitThatTimesOutInReadyIsNotAMiss)
 {
     tickAt(kStartMs, BtPhase::WaitingModule);
@@ -322,7 +322,7 @@ TEST_F(SessionFixture, APingOfTheWaitThatTimesOutInReadyIsNotAMiss)
     EXPECT_EQ(session_.moduleSignal(), ModuleSignal::Silent);
 }
 
-// uses-cert: stamp GOLD 69C7-13A3-B2E6-67B1
+// uses-cert: stamp GOLD FE9E-C564-35D1-B0EC
 TEST_F(SessionFixture, ALostSupplyOrAResetForgetsThePairing)
 {
     ModuleModel model;
@@ -336,7 +336,7 @@ TEST_F(SessionFixture, ALostSupplyOrAResetForgetsThePairing)
     }
 }
 
-// uses-cert: stamp GOLD F500-3CB8-7FEB-B304
+// uses-cert: stamp GOLD A490-8FE9-7369-4156
 TEST_F(SessionFixture, AWrittenPairOnIsNotFollowedByPairOffAfterAPowerCut)
 {
     ModuleModel model;
@@ -350,7 +350,7 @@ TEST_F(SessionFixture, AWrittenPairOnIsNotFollowedByPairOffAfterAPowerCut)
     EXPECT_EQ(count("AT+PAIR=0\r\n"), 2);
 }
 
-// uses-cert: stamp GOLD 0263-2E59-022A-18C1
+// uses-cert: stamp GOLD A677-CFBF-9BF2-2F16
 TEST_F(SessionFixture, APairingAskedWhileUnpoweredIsDropped)
 {
     tickAt(kStartMs, BtPhase::Off);
@@ -363,7 +363,7 @@ TEST_F(SessionFixture, APairingAskedWhileUnpoweredIsDropped)
 
 /// Settings queries left without answer are tried again after growing
 /// pauses.
-// uses-cert: stamp GOLD 260B-6572-4766-3BE4
+// uses-cert: stamp GOLD BEB8-7F39-6C79-5FC1
 TEST_F(SessionFixture, SilentSettingsAreRetriedLessAndLessOften)
 {
     tickAt(kStartMs);

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A09F-2C71-85A7-FFFC
+// uses-cert: stamp-file GOLD E454-89C2-82ED-4B03
 /// @file
 /// Words the parts of the "services" health section write. Each table is
 /// indexed by the value of its enum.

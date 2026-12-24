@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 016C-146E-481A-E931
+// uses-cert: stamp-file GOLD 5CC4-7DBD-CA37-C24C
 /// @file
 /// Host tests of the radio behind the tuner port.
 
@@ -33,7 +33,7 @@ namespace command = radio::command;
 constexpr core::Delay<core::ms> kDeadline = api::kSeekDeadline;
 
 /// What the radio publishes and the adapter reads.
-// uses-cert: stamp GOLD 21C9-D147-7FF0-5987
+// uses-cert: stamp GOLD 93FE-E055-D036-EEFA
 struct Published {
     radio::ServiceListBox lists;
     radio::MetadataBox programme;
@@ -41,7 +41,7 @@ struct Published {
     radio_test::FakeAntennaStore antennas;
 };
 
-// uses-cert: stamp GOLD FE52-F3E5-F63C-A533
+// uses-cert: stamp GOLD 39C5-0B96-5A21-BBCF
 struct Rig {
     radio_api_test::FakeRadioCommandQueue queue;
     radio_test::FakeRadioHealthSource health;
@@ -56,21 +56,21 @@ struct Rig {
 };
 
 /// A command the radio refused.
-// uses-cert: stamp GOLD 0019-6CB4-9149-1FDD
+// uses-cert: stamp GOLD 8BB5-7A72-8052-11FB
 Submitted refused(radio::RadioError error)
 {
     return radio::CommandStatus{std::unexpected(error), {}};
 }
 
 /// A tune request of the FM channel.
-// uses-cert: stamp GOLD 8F5F-211E-613E-5D81
+// uses-cert: stamp GOLD 142F-DD3F-F1A7-1212
 api::TuneRequest fmRequest(std::uint32_t khz = radio_api_test::kFmKhz)
 {
     return {.band = api::TunerBand::Fm, .frequencyKhz = khz};
 }
 
 /// A tune request of a DAB index.
-// uses-cert: stamp GOLD D113-436A-2AF2-89E6
+// uses-cert: stamp GOLD 9660-ADD3-2EF2-266D
 api::TuneRequest dabRequest(std::uint8_t index = radio_api_test::kDabIndex)
 {
     return {.band = api::TunerBand::Dab, .freqIndex = index};
@@ -81,7 +81,7 @@ constexpr api::PlayRequest kPlay{radio_api_test::kServiceId,
                                  radio_api_test::kComponentId};
 
 /// Every request had the deadline of this budget, from time zero.
-// uses-cert: stamp GOLD C8FA-CAFC-A3F3-6D03
+// uses-cert: stamp GOLD 3871-7F73-3812-5212
 void expectDeadlines(const Rig& rig, std::size_t requests,
                      core::Delay<core::ms> budget)
 {
@@ -90,7 +90,7 @@ void expectDeadlines(const Rig& rig, std::size_t requests,
                   budget.value())));
 }
 
-// uses-cert: stamp GOLD 8C74-BAB8-246C-A60D
+// uses-cert: stamp GOLD CDF8-251E-4CA2-8848
 TEST(TunerControlAdapter, readsTheStatusWithoutTheQueue)
 {
     Rig rig;
@@ -104,7 +104,7 @@ TEST(TunerControlAdapter, readsTheStatusWithoutTheQueue)
     EXPECT_TRUE(rig.queue.commands.empty());
 }
 
-// uses-cert: stamp GOLD DC72-307A-9C2C-B3F9
+// uses-cert: stamp GOLD 776A-470B-A82B-45FC
 TEST(TunerControlAdapter, tunesFmAndAnswersTheStateAfterIt)
 {
     Rig rig;
@@ -121,7 +121,7 @@ TEST(TunerControlAdapter, tunesFmAndAnswersTheStateAfterIt)
     expectDeadlines(rig, 1, radio_api::kTuneReplyBudget);
 }
 
-// uses-cert: stamp GOLD 4432-A6E0-5F00-DBFE
+// uses-cert: stamp GOLD 641C-AC17-DF4F-221E
 TEST(TunerControlAdapter, tunesDab)
 {
     Rig rig;
@@ -133,7 +133,7 @@ TEST(TunerControlAdapter, tunesDab)
 }
 
 /// The capacitor of the request reaches the command of both bands.
-// uses-cert: stamp GOLD 1A2C-9322-4D76-B779
+// uses-cert: stamp GOLD 1818-84E1-5813-3CE3
 TEST(TunerControlAdapter, carriesTheAntennaCapacitor)
 {
     Rig rig;
@@ -148,7 +148,7 @@ TEST(TunerControlAdapter, carriesTheAntennaCapacitor)
 }
 
 /// Without one in the request the capacitor kept for the band is used.
-// uses-cert: stamp GOLD 4D7B-2833-85A1-DA9F
+// uses-cert: stamp GOLD C241-258C-4F3D-66A8
 TEST(TunerControlAdapter, usesTheKeptCapacitorOfTheBand)
 {
     Rig rig;
@@ -165,7 +165,7 @@ TEST(TunerControlAdapter, usesTheKeptCapacitorOfTheBand)
 }
 
 /// A capacitor past the chip sends nothing.
-// uses-cert: stamp GOLD B231-D97A-DB25-260F
+// uses-cert: stamp GOLD 6BE6-2C26-5398-0219
 TEST(TunerControlAdapter, rejectsACapacitorPastTheChip)
 {
     Rig rig;
@@ -175,7 +175,7 @@ TEST(TunerControlAdapter, rejectsACapacitorPastTheChip)
     EXPECT_TRUE(rig.queue.commands.empty());
 }
 
-// uses-cert: stamp GOLD 902A-45F4-FA9E-806B
+// uses-cert: stamp GOLD 1452-D9B9-5680-96D2
 TEST(TunerControlAdapter, rejectsATuneOutsideThePlan)
 {
     Rig rig;
@@ -187,7 +187,7 @@ TEST(TunerControlAdapter, rejectsATuneOutsideThePlan)
     EXPECT_TRUE(rig.queue.commands.empty());
 }
 
-// uses-cert: stamp GOLD CC56-3506-52E5-28D6
+// uses-cert: stamp GOLD 60BC-5A7E-65AA-3426
 TEST(TunerControlAdapter, answersTheFailureOfATune)
 {
     Rig rig;
@@ -200,7 +200,7 @@ TEST(TunerControlAdapter, answersTheFailureOfATune)
               PortFailure::Unavailable);
 }
 
-// uses-cert: stamp GOLD 36A7-54B8-EC29-5B0D
+// uses-cert: stamp GOLD 3ED0-26B3-8730-8A08
 TEST(TunerControlAdapter, playsFromThePublishedList)
 {
     Rig rig;
@@ -216,7 +216,7 @@ TEST(TunerControlAdapter, playsFromThePublishedList)
     expectDeadlines(rig, 1, radio_api::kPlayReplyBudget);
 }
 
-// uses-cert: stamp GOLD E049-A5D5-1CBC-9499
+// uses-cert: stamp GOLD F3C5-BDD4-27DF-FED4
 TEST(TunerControlAdapter, loadsTheListBeforePlayingWithinOneDeadline)
 {
     Rig rig;
@@ -230,7 +230,7 @@ TEST(TunerControlAdapter, loadsTheListBeforePlayingWithinOneDeadline)
     expectDeadlines(rig, 2, radio_api::kPlayReplyBudget);
 }
 
-// uses-cert: stamp GOLD FAEC-0567-0554-0F71
+// uses-cert: stamp GOLD 3585-7F07-0F5E-3C94
 TEST(TunerControlAdapter, answersAServiceThatIsNotListed)
 {
     Rig rig;
@@ -240,7 +240,7 @@ TEST(TunerControlAdapter, answersAServiceThatIsNotListed)
 }
 
 /// A caller that must not be held asks for short budgets.
-// uses-cert: stamp GOLD 1658-0C0C-CFD0-91C3
+// uses-cert: stamp GOLD 2CBC-AAAC-5782-EF31
 TEST(TunerControlAdapter, waitsNoLongerThanTheBudgetsItIsGiven)
 {
     Rig rig;
@@ -254,7 +254,7 @@ TEST(TunerControlAdapter, waitsNoLongerThanTheBudgetsItIsGiven)
     expectDeadlines(rig, 2, radio_api::kBackgroundReplyBudget);
 }
 
-// uses-cert: stamp GOLD 1EE0-3357-592D-AA87
+// uses-cert: stamp GOLD 41DD-18CA-A9D4-E758
 TEST(TunerControlAdapter, doesNotPlayWhenTheListCannotBeLoaded)
 {
     Rig rig;
@@ -263,7 +263,7 @@ TEST(TunerControlAdapter, doesNotPlayWhenTheListCannotBeLoaded)
     EXPECT_EQ(rig.queue.commands.size(), 1);
 }
 
-// uses-cert: stamp GOLD D44A-8AE7-78B6-EFC2
+// uses-cert: stamp GOLD 8FEC-84FD-A3C4-8D95
 TEST(TunerControlAdapter, listsThePublishedServicesWithoutTheQueue)
 {
     Rig rig;
@@ -276,7 +276,7 @@ TEST(TunerControlAdapter, listsThePublishedServicesWithoutTheQueue)
     EXPECT_TRUE(rig.queue.commands.empty());
 }
 
-// uses-cert: stamp GOLD 1CED-0E69-FB75-0A39
+// uses-cert: stamp GOLD 6E74-3C29-C644-C4E9
 TEST(TunerControlAdapter, listsNothingAndAsksNothingWithoutAList)
 {
     Rig rig;
@@ -286,7 +286,7 @@ TEST(TunerControlAdapter, listsNothingAndAsksNothingWithoutAList)
     EXPECT_TRUE(rig.queue.commands.empty());
 }
 
-// uses-cert: stamp GOLD 90D9-4FEA-C9C7-2A79
+// uses-cert: stamp GOLD F264-9BBE-11FC-6237
 TEST(TunerControlAdapter, seekWaitsNoLongerThanItsDeadline)
 {
     Rig rig;
@@ -300,7 +300,7 @@ TEST(TunerControlAdapter, seekWaitsNoLongerThanItsDeadline)
 }
 
 /// The published label and tags reach the DAB part of the status.
-// uses-cert: stamp GOLD EA68-1189-EDB4-9584
+// uses-cert: stamp GOLD D2CE-7381-2FAB-F7D2
 TEST(TunerControlAdapter, showsTheProgrammeOnAir)
 {
     Rig rig;
@@ -319,7 +319,7 @@ TEST(TunerControlAdapter, showsTheProgrammeOnAir)
 }
 
 /// A snapshot whose station has a PI, a PTY and a clock time.
-// uses-cert: stamp GOLD 0A27-6DC6-0FDF-9938
+// uses-cert: stamp GOLD A0B8-19CC-3EB2-9964
 radio::RdsSnapshot heard()
 {
     radio::RdsSnapshot snapshot{};
@@ -332,7 +332,7 @@ radio::RdsSnapshot heard()
 }
 
 /// The status of FM carries the published RDS and asks nothing.
-// uses-cert: stamp GOLD 0717-E667-5224-D76C
+// uses-cert: stamp GOLD 66C4-93FA-6DA5-9D7E
 TEST(TunerControlAdapter, addsThePublishedRdsOnFm)
 {
     Rig rig;
@@ -349,7 +349,7 @@ TEST(TunerControlAdapter, addsThePublishedRdsOnFm)
 }
 
 /// The seek budget leaves the margin to answer.
-// uses-cert: stamp GOLD B466-3F48-4C58-6EFF
+// uses-cert: stamp GOLD E1B6-135F-45A5-49C3
 TEST(TunerControlAdapter, asksASeekWithAShorterBudget)
 {
     Rig rig;
@@ -366,7 +366,7 @@ TEST(TunerControlAdapter, asksASeekWithAShorterBudget)
 }
 
 /// A seek that ended on a station answers its frequency.
-// uses-cert: stamp GOLD FF1C-2C21-7F17-7E44
+// uses-cert: stamp GOLD 99F4-2329-546E-840E
 TEST(TunerControlAdapter, answersTheStationOfTheSeek)
 {
     Rig rig;

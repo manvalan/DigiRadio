@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C0B9-E853-5ADD-7C1F
+// uses-cert: stamp-file GOLD 22C0-88A4-DEFC-66DB
 /// @file
 /// ESP-IDF calls of the scan.
 
@@ -37,7 +37,7 @@ constexpr auto kSecurities = std::to_array<Security>({
 });
 
 /// The protection of the API for one of ESP-IDF.
-// uses-cert: stamp GOLD 6CD5-B57E-6BC4-F8E9
+// uses-cert: stamp GOLD 615D-1D0F-524F-2D39
 api::WifiSecurity securityOf(wifi_auth_mode_t mode)
 {
     const auto* found =
@@ -47,7 +47,7 @@ api::WifiSecurity securityOf(wifi_auth_mode_t mode)
 }
 
 /// Why ESP-IDF did not scan.
-// uses-cert: stamp GOLD 3583-0313-7881-E563
+// uses-cert: stamp GOLD 5C89-E58C-C2F8-E518
 setup_ap::ScanError errorOf(esp_err_t code)
 {
     return code == ESP_ERR_WIFI_STATE ? setup_ap::ScanError::Busy
@@ -55,7 +55,7 @@ setup_ap::ScanError errorOf(esp_err_t code)
 }
 
 /// The name of a record, up to its terminator.
-// uses-cert: stamp GOLD 2250-891C-2735-B3D4
+// uses-cert: stamp GOLD 2836-05BB-F49D-A710
 std::string nameOf(const wifi_ap_record_t& record)
 {
     const auto* end = std::find(std::begin(record.ssid),
@@ -64,7 +64,7 @@ std::string nameOf(const wifi_ap_record_t& record)
 }
 
 /// Appends a record whose channel the API can express.
-// uses-cert: stamp GOLD D0B1-2A79-B908-1695
+// uses-cert: stamp GOLD 867C-D003-30F5-2F2F
 void append(std::vector<api::WifiNetworkView>& nodes,
             const wifi_ap_record_t& record)
 {
@@ -76,7 +76,7 @@ void append(std::vector<api::WifiNetworkView>& nodes,
 }
 
 /// Reads the records of the scan that has just ended and frees the list.
-// uses-cert: stamp GOLD 1659-ECD3-65E9-E00F
+// uses-cert: stamp GOLD 5499-6BCB-54D0-77AA
 setup_ap::ScanRecords collectScan()
 {
     std::uint16_t count = kScanMaxRecords;
@@ -97,13 +97,13 @@ setup_ap::ScanRecords collectScan()
 
 }  // namespace
 
-// uses-cert: stamp GOLD 89A1-1396-E3A5-8B15
+// uses-cert: stamp GOLD 2DD0-F620-3940-61EC
 IdfScanApi::IdfScanApi(boot_shell::ScanDoneListener& listener) noexcept
     : listener_(listener)
 {
 }
 
-// uses-cert: stamp GOLD 19E4-77A1-1634-5334
+// uses-cert: stamp GOLD D24A-909D-42CE-2CA3
 std::expected<void, setup_ap::ScanError> IdfScanApi::start()
 {
     if (const esp_err_t code = listener_.listen(); code != ESP_OK) {
@@ -117,25 +117,25 @@ std::expected<void, setup_ap::ScanError> IdfScanApi::start()
     return {};
 }
 
-// uses-cert: stamp GOLD 0029-C837-DF80-D6AE
+// uses-cert: stamp GOLD 99BC-A8D7-8F7E-B633
 void IdfScanApi::pause(core::Delay<core::ms> step)
 {
     vTaskDelay(pdMS_TO_TICKS(step.value()));
 }
 
-// uses-cert: stamp GOLD E933-7F12-7E77-EDC8
+// uses-cert: stamp GOLD E9BA-B5EF-1038-9FFB
 void IdfScanApi::stop()
 {
     static_cast<void>(esp_wifi_scan_stop());
 }
 
-// uses-cert: stamp GOLD 430C-1156-AC79-10F6
+// uses-cert: stamp GOLD 0111-9BEB-2AF4-4067
 void IdfScanApi::forget()
 {
     static_cast<void>(esp_wifi_clear_ap_list());
 }
 
-// uses-cert: stamp GOLD B1F3-F6BD-7661-68EB
+// uses-cert: stamp GOLD C5A7-E33D-2EBA-32FA
 setup_ap::ScanRecords IdfScanApi::records() { return collectScan(); }
 
 }  // namespace setup_ap_shell

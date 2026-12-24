@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5F0D-5B39-6D4D-96A5
+// uses-cert: stamp-file GOLD 3873-333D-5253-CB87
 /// @file
 /// Host tests of the published RDS, also across tasks.
 
@@ -13,7 +13,7 @@
 namespace {
 
 /// A snapshot with a name, as the decoder makes it.
-// uses-cert: stamp GOLD 32C6-FB44-C5DC-72D3
+// uses-cert: stamp GOLD 711A-A04B-99B0-ABF9
 radio::RdsSnapshot named(std::string_view name)
 {
     radio::RdsDecoder decoder;
@@ -26,7 +26,7 @@ radio::RdsSnapshot named(std::string_view name)
 }
 
 /// Whether the box holds nothing or the name.
-// uses-cert: stamp GOLD 4A61-23DE-B6F4-DB08
+// uses-cert: stamp GOLD EE5A-02A9-086C-646D
 bool isWhole(const radio::RdsBox& box)
 {
     const auto name = box.snapshot().name;
@@ -36,7 +36,7 @@ bool isWhole(const radio::RdsBox& box)
 }  // namespace
 
 /// Empty until something is published.
-// uses-cert: stamp GOLD 419E-40AD-CF12-2B05
+// uses-cert: stamp GOLD F495-0689-0C75-507F
 TEST(RdsBox, HoldsThePublished)
 {
     radio::RdsBox box;
@@ -47,7 +47,7 @@ TEST(RdsBox, HoldsThePublished)
 }
 
 /// A reader never sees half a picture.
-// uses-cert: stamp GOLD 28EC-715B-CACA-20B1
+// uses-cert: stamp GOLD 91D2-1847-4D52-9A70
 TEST(RdsBox, ReadersSeeWholeSnapshots)
 {
     radio::RdsBox box;
@@ -64,7 +64,7 @@ TEST(RdsBox, ReadersSeeWholeSnapshots)
 }
 
 /// The clock is offered only the trusted time.
-// uses-cert: stamp GOLD DB88-3CC8-8532-C399
+// uses-cert: stamp GOLD 3AF8-C31A-8E4E-D1C8
 TEST(RdsBox, OffersTheTrustedTimeOnly)
 {
     radio::RdsBox box;

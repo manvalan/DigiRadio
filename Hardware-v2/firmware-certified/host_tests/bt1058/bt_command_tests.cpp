@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6E0F-9887-4A55-85DE
+// uses-cert: stamp-file GOLD 8C25-89D5-3941-291D
 /// @file
 /// Tests of bt-status and bt-pair: the answers, the cells, the service that
 /// takes the request, and that no text of a client reaches the module.
@@ -46,13 +46,13 @@ constexpr auto kBoardCommands = std::to_array<BtAtCommand>({
     BtAtCommand::Reboot,
 });
 
-// uses-cert: stamp GOLD 0C1D-1CE8-B655-0EE3
+// uses-cert: stamp GOLD AE24-E52C-60EB-1DD9
 boot::HttpRequest requestOf(HttpMethod method, std::string body = std::string())
 {
     return boot::HttpRequest{method, {}, std::move(body)};
 }
 
-// uses-cert: stamp GOLD A455-A2E5-74A8-50C5
+// uses-cert: stamp GOLD ADA6-7A89-ECD2-2AAF
 bool isBoardLine(const std::string& line)
 {
     return std::ranges::any_of(kBoardCommands, [&line](BtAtCommand command) {
@@ -76,30 +76,30 @@ constexpr auto kNotReady = std::to_array<boot::BtStatus>({
 });
 
 /// The service with the two endpoints over its cells.
-// uses-cert: stamp GOLD 7B26-549E-897B-C3F7
+// uses-cert: stamp GOLD 9B46-08E7-D160-D3CF
 class CommandFixture : public ServiceFixture {
 protected:
     bt1058::BtStatusEndpoint status_{{board_.cell, board_.link}};
     bt1058::BtPairEndpoint pair_{{board_.pairRequest, board_.cell}};
     ModuleModel model_;
 
-    // uses-cert: stamp GOLD FF7B-7401-64D3-61DA
+    // uses-cert: stamp GOLD D1B8-CFA8-620B-E3F6
     std::string statusBody()
     {
         return status_.handle(requestOf(HttpMethod::Get)).body;
     }
 
-    // uses-cert: stamp GOLD 36AF-DBD7-09F9-223E
+    // uses-cert: stamp GOLD 4EF6-E17E-60D7-813B
     void ready() { startWith(model_, bt1058_test::kSettleSteps); }
 
-    // uses-cert: stamp GOLD C85F-7C80-44B4-77DF
+    // uses-cert: stamp GOLD 3A53-AC36-CCDF-DBAA
     auto askPairing(std::string body = std::string())
     {
         return pair_.handle(requestOf(HttpMethod::Post, std::move(body)));
     }
 };
 
-// uses-cert: stamp GOLD BD0B-6A33-0CD5-61F0
+// uses-cert: stamp GOLD F116-8B78-1E58-0E7C
 TEST_F(CommandFixture, StatusBeforeTheServiceRuns)
 {
     const auto answer = status_.handle(requestOf(HttpMethod::Get));
@@ -108,7 +108,7 @@ TEST_F(CommandFixture, StatusBeforeTheServiceRuns)
                            "\"pairing\":false}");
 }
 
-// uses-cert: stamp GOLD B6F5-A22D-DB48-9483
+// uses-cert: stamp GOLD 472D-9558-591C-9B73
 TEST_F(CommandFixture, StatusShowsTheModuleTheA2dpStateAndTheWindow)
 {
     board_.cell.set(boot::BtStatus::Ready);
@@ -117,7 +117,7 @@ TEST_F(CommandFixture, StatusShowsTheModuleTheA2dpStateAndTheWindow)
                             "\"pairing\":true}");
 }
 
-// uses-cert: stamp GOLD D505-4BDB-7AC4-CDC4
+// uses-cert: stamp GOLD 9029-A6CF-19C9-35FC
 TEST_F(CommandFixture, EveryA2dpStateHasItsName)
 {
     constexpr auto kNames = std::to_array<std::string_view>(
@@ -131,7 +131,7 @@ TEST_F(CommandFixture, EveryA2dpStateHasItsName)
     }
 }
 
-// uses-cert: stamp GOLD 3E14-C00E-425A-62B1
+// uses-cert: stamp GOLD D394-40AC-0913-5230
 TEST_F(CommandFixture, StatusIsAQueryAndOnlyAGet)
 {
     const auto answer = status_.handle(requestOf(HttpMethod::Post));
@@ -147,7 +147,7 @@ TEST_F(CommandFixture, StatusIsAQueryAndOnlyAGet)
     }
 }
 
-// uses-cert: stamp GOLD F39D-3955-44C7-7CC4
+// uses-cert: stamp GOLD A53E-4BF7-1AE2-41B8
 TEST_F(CommandFixture, PairIsAcceptedOnPostOnly)
 {
     const auto refused = pair_.handle(requestOf(HttpMethod::Get));
@@ -160,7 +160,7 @@ TEST_F(CommandFixture, PairIsAcceptedOnPostOnly)
     EXPECT_EQ(taken.body, kRequested);
 }
 
-// uses-cert: stamp GOLD A132-9E0E-EAD2-95C4
+// uses-cert: stamp GOLD 5265-E1F3-11A5-F9DB
 TEST_F(CommandFixture, TheServiceTakesTheRequestOnceAndWritesPairOn)
 {
     ready();
@@ -171,7 +171,7 @@ TEST_F(CommandFixture, TheServiceTakesTheRequestOnceAndWritesPairOn)
     EXPECT_NE(statusBody().find("\"pairing\":true"), std::string::npos);
 }
 
-// uses-cert: stamp GOLD 871A-DEF4-59F3-A82C
+// uses-cert: stamp GOLD 8E2D-01B6-CC1D-20DA
 TEST_F(CommandFixture, TheWindowClosesByItselfAndIsPublishedClosed)
 {
     ready();
@@ -186,7 +186,7 @@ TEST_F(CommandFixture, TheWindowClosesByItselfAndIsPublishedClosed)
     EXPECT_EQ(board_.link.pairing(), BtPairingState::Closed);
 }
 
-// uses-cert: stamp GOLD 2005-150D-95A7-8963
+// uses-cert: stamp GOLD E402-6974-6B29-5CE8
 TEST_F(CommandFixture, AnUnpoweredModuleDropsTheRequest)
 {
     board_.analog.state = bt1058::AnalogState::Off;
@@ -198,7 +198,7 @@ TEST_F(CommandFixture, AnUnpoweredModuleDropsTheRequest)
     EXPECT_EQ(count(kPairOn), 0);
 }
 
-// uses-cert: stamp GOLD 9FEB-B00A-6FB5-98DB
+// uses-cert: stamp GOLD F36C-138B-EA09-2784
 TEST_F(CommandFixture, PairWithTheAnalogSupplyOffIsAConflict)
 {
     board_.analog.state = bt1058::AnalogState::Off;
@@ -209,7 +209,7 @@ TEST_F(CommandFixture, PairWithTheAnalogSupplyOffIsAConflict)
 }
 
 /// The service is ready: a request left in the cell would be written.
-// uses-cert: stamp GOLD E180-6C67-8D96-5670
+// uses-cert: stamp GOLD 2413-7A86-CE59-53EB
 TEST_F(CommandFixture, PairNotReadyNamesTheStateAndLeavesNoRequest)
 {
     ready();
@@ -226,7 +226,7 @@ TEST_F(CommandFixture, PairNotReadyNamesTheStateAndLeavesNoRequest)
     }
 }
 
-// uses-cert: stamp GOLD 572D-B5E5-5A72-B06A
+// uses-cert: stamp GOLD 8633-683B-BFDB-3630
 TEST_F(CommandFixture, OverBlePairNotReadyGivesTheSameRefusal)
 {
     ble_maint::BleCommandRouter router{ble_maint::BleEndpoints{
@@ -238,7 +238,7 @@ TEST_F(CommandFixture, OverBlePairNotReadyGivesTheSameRefusal)
     EXPECT_EQ(refused.body, kAnalogOffRefusal);
 }
 
-// uses-cert: stamp GOLD C1CD-9DF2-6847-FA18
+// uses-cert: stamp GOLD 0390-FCFD-0911-CF04
 TEST_F(CommandFixture, TheServicePublishesTheA2dpStateAndForgetsItOnShutDown)
 {
     ready();
@@ -252,7 +252,7 @@ TEST_F(CommandFixture, TheServicePublishesTheA2dpStateAndForgetsItOnShutDown)
     EXPECT_EQ(board_.link.pairing(), BtPairingState::Closed);
 }
 
-// uses-cert: stamp GOLD BA61-80DC-1E90-48B2
+// uses-cert: stamp GOLD 2213-9D6C-572B-6A07
 TEST_F(CommandFixture, TheBodyOfPairNeverReachesTheModule)
 {
     ready();
@@ -264,7 +264,7 @@ TEST_F(CommandFixture, TheBodyOfPairNeverReachesTheModule)
     }
 }
 
-// uses-cert: stamp GOLD 199B-88B4-3F31-AC7B
+// uses-cert: stamp GOLD 60E9-EAC1-D828-68A9
 TEST_F(CommandFixture, OverBleBothCommandsPassTheRouter)
 {
     ble_maint::BleCommandRouter router{ble_maint::BleEndpoints{

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 850C-17C1-1E33-2167
+// uses-cert: stamp-file GOLD 64DB-1B4C-FD0E-463B
 /// @file
 /// Host tests of the image source over the store in flash.
 
@@ -23,7 +23,7 @@ constexpr radio::BlobEntry kPatch{
 }  // namespace
 
 /// The source reports the length and the CRC of the store entry.
-// uses-cert: stamp GOLD 2CC0-2F1F-531C-BCB8
+// uses-cert: stamp GOLD 8C47-5E89-E753-97F2
 TEST(StoreImageSource, ReportsTheEntry)
 {
     const radio_test::FakeFlashReader flash;
@@ -33,7 +33,7 @@ TEST(StoreImageSource, ReportsTheEntry)
 }
 
 /// Offsets count from the start of the image, not of the store.
-// uses-cert: stamp GOLD 8D02-1033-3DC5-191A
+// uses-cert: stamp GOLD 6E5E-94BB-2927-4AE2
 TEST(StoreImageSource, ReadsInsideItsImage)
 {
     const radio_test::FakeFlashReader flash;
@@ -46,7 +46,7 @@ TEST(StoreImageSource, ReadsInsideItsImage)
 }
 
 /// A read never goes past the end of the image.
-// uses-cert: stamp GOLD F18C-1ECC-225D-2B90
+// uses-cert: stamp GOLD 161F-0EB9-7A9D-E962
 TEST(StoreImageSource, StopsAtTheEndOfTheImage)
 {
     const radio_test::FakeFlashReader flash;

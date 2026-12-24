@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A0CB-7030-7C11-624D
+// uses-cert: stamp-file GOLD 89D0-587D-5664-25BB
 /// @file
 /// Host tests of the rule that moves the station to a stronger node.
 
@@ -20,14 +20,14 @@ using boot::ApCandidate;
 using boot::RoamInput;
 
 /// A node seen by a scan.
-// uses-cert: stamp GOLD 9C83-1D10-01F9-AEE2
+// uses-cert: stamp GOLD 0A9C-AB3E-4940-AE4C
 ApCandidate node(const boot::Bssid& bssid, core::Level<core::dBm> rssi)
 {
     return ApCandidate{bssid, rssi, roam_test::kChannel};
 }
 
 /// The reading of the weak link at the given time with the given nodes.
-// uses-cert: stamp GOLD CC48-F699-DEB3-78A5
+// uses-cert: stamp GOLD F00F-7AF1-E468-88F4
 RoamInput weakAt(core::Delay<core::ms> now,
                  const std::vector<ApCandidate>& nodes)
 {
@@ -37,7 +37,7 @@ RoamInput weakAt(core::Delay<core::ms> now,
 }
 
 /// Feeds the policy as many weak readings as are required, five seconds apart.
-// uses-cert: stamp GOLD D7DB-A35B-0BD7-5D09
+// uses-cert: stamp GOLD 0BF2-C3FB-FFB6-C959
 void feedRequired(boot::RoamPolicy& policy, const std::vector<ApCandidate>& n)
 {
     for (std::uint32_t i = 0; i < boot::kRoamWeakReadingsRequired; ++i) {
@@ -48,7 +48,7 @@ void feedRequired(boot::RoamPolicy& policy, const std::vector<ApCandidate>& n)
 }  // namespace
 
 /// A strong signal never asks for a move.
-// uses-cert: stamp GOLD 8FD2-4C7A-CE47-5C98
+// uses-cert: stamp GOLD D20F-A96A-F6DB-2A4B
 TEST(RoamPolicy, AStrongSignalStays)
 {
     boot::RoamPolicy policy;
@@ -63,7 +63,7 @@ TEST(RoamPolicy, AStrongSignalStays)
 }
 
 /// One weak reading less than required is not enough.
-// uses-cert: stamp GOLD 0EDE-173E-85FB-3741
+// uses-cert: stamp GOLD 0BA9-CAFD-0322-D01F
 TEST(RoamPolicy, TooFewWeakReadingsStay)
 {
     boot::RoamPolicy policy;
@@ -75,7 +75,7 @@ TEST(RoamPolicy, TooFewWeakReadingsStay)
 }
 
 /// The required weak readings and a much better node make the move.
-// uses-cert: stamp GOLD A115-A1C5-4042-A10E
+// uses-cert: stamp GOLD F9D6-656E-528D-1ADF
 TEST(RoamPolicy, WeakReadingsAndABetterNodeMove)
 {
     boot::RoamPolicy policy;
@@ -87,7 +87,7 @@ TEST(RoamPolicy, WeakReadingsAndABetterNodeMove)
 }
 
 /// A node one dB short of the hysteresis is not worth the move.
-// uses-cert: stamp GOLD 9F56-0274-784C-B374
+// uses-cert: stamp GOLD 525D-D482-2E0E-EE60
 TEST(RoamPolicy, ANodeShortOfTheHysteresisStays)
 {
     boot::RoamPolicy policy;
@@ -98,7 +98,7 @@ TEST(RoamPolicy, ANodeShortOfTheHysteresisStays)
 }
 
 /// A node exactly at the hysteresis is worth the move.
-// uses-cert: stamp GOLD 5DDE-5B05-9BE4-41AC
+// uses-cert: stamp GOLD BB10-8A5A-D770-06AE
 TEST(RoamPolicy, ANodeAtTheHysteresisMoves)
 {
     boot::RoamPolicy policy;
@@ -109,7 +109,7 @@ TEST(RoamPolicy, ANodeAtTheHysteresisMoves)
 }
 
 /// Of two good nodes the stronger one is chosen.
-// uses-cert: stamp GOLD C3F5-73D0-1EED-35E3
+// uses-cert: stamp GOLD C51A-9DAE-C404-0439
 TEST(RoamPolicy, TheStrongerNodeWins)
 {
     boot::RoamPolicy policy;
@@ -122,7 +122,7 @@ TEST(RoamPolicy, TheStrongerNodeWins)
 }
 
 /// The node the station is already joined to is never a target.
-// uses-cert: stamp GOLD 1C8D-BA57-487C-C4DB
+// uses-cert: stamp GOLD 6832-3C70-BF4C-2139
 TEST(RoamPolicy, TheCurrentNodeIsNeverATarget)
 {
     boot::RoamPolicy policy;
@@ -133,7 +133,7 @@ TEST(RoamPolicy, TheCurrentNodeIsNeverATarget)
 }
 
 /// A strong reading in the middle restarts the count of weak readings.
-// uses-cert: stamp GOLD 4C7E-7C4B-9135-F578
+// uses-cert: stamp GOLD C471-ADAB-8090-3970
 TEST(RoamPolicy, AStrongReadingRestartsTheCount)
 {
     boot::RoamPolicy policy;
@@ -149,7 +149,7 @@ TEST(RoamPolicy, AStrongReadingRestartsTheCount)
 }
 
 /// During an update the policy stays, and the weak readings are not lost.
-// uses-cert: stamp GOLD 7907-CB4A-23E4-FB42
+// uses-cert: stamp GOLD 130D-EB32-B9CA-0C2C
 TEST(RoamPolicy, NoMoveDuringAnUpdateAndTheCountIsKept)
 {
     boot::RoamPolicy policy;
@@ -166,7 +166,7 @@ TEST(RoamPolicy, NoMoveDuringAnUpdateAndTheCountIsKept)
 }
 
 /// After a move the next one waits for the pause, then goes ahead.
-// uses-cert: stamp GOLD 15B6-39A8-242E-372B
+// uses-cert: stamp GOLD E65E-821F-5F86-5541
 TEST(RoamPolicy, TheNextMoveWaitsForThePause)
 {
     boot::RoamPolicy policy;
@@ -186,7 +186,7 @@ TEST(RoamPolicy, TheNextMoveWaitsForThePause)
 }
 
 /// The pause is measured across 2^32 ms, where a 32-bit uptime would wrap.
-// uses-cert: stamp GOLD 7BF5-1FD5-393F-10AC
+// uses-cert: stamp GOLD F8EC-2EDD-D1A2-AF15
 TEST(RoamPolicy, ThePauseHoldsPastThirtyTwoBits)
 {
     boot::RoamPolicy policy;

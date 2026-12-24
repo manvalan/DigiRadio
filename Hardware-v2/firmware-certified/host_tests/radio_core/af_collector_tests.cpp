@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E51E-ABE3-482C-2BF1
+// uses-cert: stamp-file GOLD 9334-414F-B2E4-37D4
 /// @file
 /// Host tests of the alternative frequencies.
 
@@ -10,7 +10,7 @@
 namespace {
 
 /// Gives the collector a 0A group with these codes.
-// uses-cert: stamp GOLD F325-290B-5235-D085
+// uses-cert: stamp GOLD 3E39-F735-0F3D-41A1
 void feed(radio::AfCollector& af, std::uint16_t codes,
           std::uint8_t errors = 0, std::uint16_t blockB = radio_test::kType0A)
 {
@@ -19,7 +19,7 @@ void feed(radio::AfCollector& af, std::uint16_t codes,
 }
 
 /// A frequency in kHz.
-// uses-cert: stamp GOLD 9FDB-C26E-F151-F03E
+// uses-cert: stamp GOLD AE13-341A-C4E2-D9EF
 core::Frequency<core::kHz> khz(std::int32_t value)
 {
     return core::Frequency<core::kHz>{value};
@@ -28,7 +28,7 @@ core::Frequency<core::kHz> khz(std::int32_t value)
 }  // namespace
 
 /// Two codes per group, once each.
-// uses-cert: stamp GOLD 196B-5312-31F3-84A6
+// uses-cert: stamp GOLD CFB4-7618-CED6-15F0
 TEST(AfCollector, KeepsEachFrequencyOnce)
 {
     radio::AfCollector af;
@@ -40,7 +40,7 @@ TEST(AfCollector, KeepsEachFrequencyOnce)
 }
 
 /// 1 and 204 are the ends of the band.
-// uses-cert: stamp GOLD 2A5B-5EE7-23B5-A3F3
+// uses-cert: stamp GOLD 007F-BEA2-FDAA-8E1A
 TEST(AfCollector, BandEnds)
 {
     radio::AfCollector af;
@@ -51,7 +51,7 @@ TEST(AfCollector, BandEnds)
 }
 
 /// Fillers, markers and LF/MF codes are no FM frequency.
-// uses-cert: stamp GOLD 58D8-7948-7286-7C7B
+// uses-cert: stamp GOLD 727C-4502-E27D-39A3
 TEST(AfCollector, IgnoresOtherCodes)
 {
     radio::AfCollector af;
@@ -62,7 +62,7 @@ TEST(AfCollector, IgnoresOtherCodes)
 }
 
 /// Only clean 0A groups: 0B repeats the PI in block C.
-// uses-cert: stamp GOLD 710B-BD85-2855-A8E7
+// uses-cert: stamp GOLD 5129-9CA3-6B0E-2531
 TEST(AfCollector, OnlyCleanVersionA)
 {
     radio::AfCollector af;
@@ -73,7 +73,7 @@ TEST(AfCollector, OnlyCleanVersionA)
 }
 
 /// The list stops at 25; reset() empties it.
-// uses-cert: stamp GOLD 77DC-5AE9-01F1-DB9B
+// uses-cert: stamp GOLD 9F8C-EAAB-0E95-6615
 TEST(AfCollector, HoldsTwentyFive)
 {
     radio::AfCollector af;

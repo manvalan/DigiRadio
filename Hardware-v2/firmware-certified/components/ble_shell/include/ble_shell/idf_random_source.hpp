@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EF56-C088-077C-427C
+// uses-cert: stamp-file GOLD E9C4-4A31-4FD0-C450
 /// @file
 /// ESP-IDF implementation of the random source: esp_fill_random. Compiled for
 /// the target only.
@@ -15,7 +15,7 @@ namespace ble_shell {
 /// Fills the bytes from the hardware generator. The generator is a true one
 /// while the radio is on, which it is whenever a record is made (the request
 /// comes over Wi-Fi).
-// uses-cert: stamp GOLD 1CBB-919E-0F42-B3F1
+// uses-cert: stamp GOLD 867A-8A27-9286-BC2F
 class IdfRandomSource final : public ble_maint::IRandomSource {
 public:
     /// Fills every byte with random data.

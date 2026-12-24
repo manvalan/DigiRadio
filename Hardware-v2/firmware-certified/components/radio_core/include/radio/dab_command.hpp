@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9A8C-8E6B-1D25-402F
+// uses-cert: stamp-file GOLD 71D3-D1DC-FDBC-0E9A
 /// @file
 /// Bytes of the DAB commands of the Si4684, as the legacy driver sends them.
 #pragma once
@@ -33,7 +33,7 @@ namespace radio {
 [[nodiscard]] SiCommand dabGetEnsembleInfo() noexcept;
 
 /// The service and component that START and STOP name.
-// uses-cert: stamp GOLD 2893-E60C-6671-2AAC
+// uses-cert: stamp GOLD 3D7F-1C5B-1D32-2273
 struct DabServiceRef {
     /// DAB service identifier.
     DabServiceId serviceId{0};

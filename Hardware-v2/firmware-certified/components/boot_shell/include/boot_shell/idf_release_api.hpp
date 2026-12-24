@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E45B-D01A-DCAA-2A41
+// uses-cert: stamp-file GOLD 55C7-ACA7-EF56-7C47
 /// @file
 /// ESP-IDF implementation of the release seam. Compiled for the target only.
 #pragma once
@@ -8,7 +8,7 @@
 namespace boot_shell {
 
 /// Forwards to the app descriptor of the running image.
-// uses-cert: stamp GOLD 6553-58FA-4987-DB91
+// uses-cert: stamp GOLD 34DF-4546-A94F-46AF
 class IdfReleaseApi final : public IEspReleaseApi {
 public:
     /// The names in the app descriptor.

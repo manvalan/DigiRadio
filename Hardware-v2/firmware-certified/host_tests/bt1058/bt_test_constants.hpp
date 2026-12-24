@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F920-BDCD-BD51-29E0
+// uses-cert: stamp-file GOLD 70B3-7EF0-0307-849A
 /// @file
 /// Values the BT1058 tests use.
 #pragma once

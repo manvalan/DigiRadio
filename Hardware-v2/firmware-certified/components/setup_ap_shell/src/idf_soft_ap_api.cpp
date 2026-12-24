@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A9E5-B52A-4664-8275
+// uses-cert: stamp-file GOLD 8D74-D3C2-7256-5FD3
 /// @file
 /// ESP-IDF calls of the access point.
 
@@ -23,7 +23,7 @@ namespace setup_ap_shell {
 namespace {
 
 /// Fills the driver settings of a WPA2 access point.
-// uses-cert: stamp GOLD C427-3448-8F8E-BFBB
+// uses-cert: stamp GOLD 6C19-B37C-C114-41E0
 void fillSettings(wifi_ap_config_t& ap, const setup_ap::ApConfig& config)
 {
     const std::string_view name = config.ssid.text();
@@ -37,7 +37,7 @@ void fillSettings(wifi_ap_config_t& ap, const setup_ap::ApConfig& config)
 }
 
 /// Zeroes the copy of the passphrase held in the settings.
-// uses-cert: stamp GOLD E2D4-4197-3817-77F4
+// uses-cert: stamp GOLD A268-1050-4135-0BA6
 void wipePassphrase(wifi_ap_config_t& ap)
 {
     // Volatile writes: the optimizer may not drop them as dead stores.
@@ -47,7 +47,7 @@ void wipePassphrase(wifi_ap_config_t& ap)
 
 }  // namespace
 
-// uses-cert: stamp GOLD AEE4-ADF8-4964-243C
+// uses-cert: stamp GOLD BADC-968D-17BD-D3B2
 boot_shell::EspResult<void> IdfSoftApApi::createInterface()
 {
     if (esp_netif_get_handle_from_ifkey(kAccessPointInterfaceKey) !=
@@ -60,14 +60,14 @@ boot_shell::EspResult<void> IdfSoftApApi::createInterface()
     return {};
 }
 
-// uses-cert: stamp GOLD FEBA-88CD-3D54-E299
+// uses-cert: stamp GOLD 34B5-ECE2-EA7B-C5C7
 boot_shell::EspResult<void> IdfSoftApApi::stopRadio()
 {
     return boot_shell::statusOf(esp_wifi_stop());
 }
 
 /// Storage comes first: otherwise the mode and the settings go to flash.
-// uses-cert: stamp GOLD E94B-6AAC-40FA-53CA
+// uses-cert: stamp GOLD 400B-64F7-302E-8975
 boot_shell::EspResult<void> IdfSoftApApi::enterAccessPointAndStation()
 {
     return boot_shell::statusOf(esp_wifi_set_storage(WIFI_STORAGE_RAM))
@@ -76,7 +76,7 @@ boot_shell::EspResult<void> IdfSoftApApi::enterAccessPointAndStation()
         });
 }
 
-// uses-cert: stamp GOLD 2633-A948-037A-2AB6
+// uses-cert: stamp GOLD C97D-DEAC-32DB-B529
 boot_shell::EspResult<void> IdfSoftApApi::configure(
     const setup_ap::ApConfig& config)
 {
@@ -87,7 +87,7 @@ boot_shell::EspResult<void> IdfSoftApApi::configure(
     return boot_shell::statusOf(code);
 }
 
-// uses-cert: stamp GOLD 38BC-E552-7779-5D93
+// uses-cert: stamp GOLD 127A-3BAC-3A02-8231
 boot_shell::EspResult<void> IdfSoftApApi::startRadio()
 {
     return boot_shell::statusOf(esp_wifi_start()).and_then([] {
@@ -96,7 +96,7 @@ boot_shell::EspResult<void> IdfSoftApApi::startRadio()
     });
 }
 
-// uses-cert: stamp GOLD 6983-B59C-E349-B6CC
+// uses-cert: stamp GOLD 27C3-8384-8DC7-86AA
 boot_shell::EspResult<void> IdfSoftApApi::leaveAccessPoint()
 {
     return boot_shell::statusOf(esp_wifi_set_mode(WIFI_MODE_STA));

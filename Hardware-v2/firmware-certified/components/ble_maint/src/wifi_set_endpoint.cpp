@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4721-CB98-7665-82F6
+// uses-cert: stamp-file GOLD 4E59-56E0-C481-0919
 /// @file
 /// Wi-Fi settings endpoint: parse, store, answer without the values.
 
@@ -17,7 +17,7 @@ namespace ble_maint {
 namespace {
 
 /// The answer to a request that was refused.
-// uses-cert: stamp GOLD 6964-474A-5AFE-A5A2
+// uses-cert: stamp GOLD 2C15-FAAB-8BF0-1FBB
 boot::HttpResponse refusalOf(const WifiSetFailure& refusal)
 {
     const bool rejected = refusal.error == WifiSetError::Rejected;
@@ -26,7 +26,7 @@ boot::HttpResponse refusalOf(const WifiSetFailure& refusal)
 }
 
 /// The answer to a request that was stored.
-// uses-cert: stamp GOLD A0CF-AB04-80FC-6E9D
+// uses-cert: stamp GOLD 39A4-0994-5CAD-4858
 boot::HttpResponse storedResponse()
 {
     boot::JsonObjectBuilder json;
@@ -36,13 +36,13 @@ boot::HttpResponse storedResponse()
 
 }  // namespace
 
-// uses-cert: stamp GOLD 91DF-9A88-2058-4ECB
+// uses-cert: stamp GOLD D163-2B51-A6AE-C9B0
 WifiSetEndpoint::WifiSetEndpoint(boot::IWifiCredentialSink& sink) noexcept
     : sink_(sink)
 {
 }
 
-// uses-cert: stamp GOLD B064-E3CF-D9A8-1E69
+// uses-cert: stamp GOLD D462-3825-B324-5305
 boot::HttpResponse WifiSetEndpoint::handle(const boot::HttpRequest& request)
 {
     if (request.method != boot::HttpMethod::Post) {

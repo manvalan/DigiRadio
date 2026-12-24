@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9512-5EC7-180C-DE6F
+// uses-cert: stamp-file GOLD 5BC8-87F0-DAA1-EAFC
 /// @file
 /// The bounded wait for a scan that was started and runs on its own. Shared
 /// by every user of the radio scan.
@@ -10,7 +10,7 @@
 namespace boot_shell {
 
 /// What a waiting caller needs of a running scan.
-// uses-cert: stamp GOLD 520E-333F-6385-3250
+// uses-cert: stamp GOLD ABF2-90B1-8267-741C
 class IScanWatch {
 public:
     /// Lets the concrete seam release its resources.

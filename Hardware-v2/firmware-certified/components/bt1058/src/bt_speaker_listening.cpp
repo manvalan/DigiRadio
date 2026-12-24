@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 65BE-7C33-D05D-DEF2
+// uses-cert: stamp-file GOLD 9047-BC44-6290-22C1
 /// @file
 /// Whether the Bluetooth speaker is listening.
 
@@ -11,7 +11,7 @@ namespace bt1058 {
 namespace {
 
 /// What +PLAYSTAT=n asks; nothing for a value the board does not read.
-// uses-cert: stamp GOLD F100-DC90-CA67-5DD0
+// uses-cert: stamp GOLD 662A-4550-566B-38EF
 std::optional<PlayIntent> intentOfStatus(std::string_view text) noexcept
 {
     const auto number = btNumber(text);
@@ -25,7 +25,7 @@ std::optional<PlayIntent> intentOfStatus(std::string_view text) noexcept
 }
 
 /// Whether a speaker is connected in this state.
-// uses-cert: stamp GOLD D66E-9C33-2738-2C96
+// uses-cert: stamp GOLD DA30-5DDB-D5D0-58E5
 bool isLinkUp(A2dpState link) noexcept
 {
     return link == A2dpState::Connected || link == A2dpState::Streaming ||
@@ -34,7 +34,7 @@ bool isLinkUp(A2dpState link) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 73DC-288B-8EE9-DE78
+// uses-cert: stamp GOLD 9BC0-9BAD-2217-4161
 std::optional<PlayIntent> playIntentOf(const BtEvent& event) noexcept
 {
     if (event.key == kKeyRemotePlay) {
@@ -49,7 +49,7 @@ std::optional<PlayIntent> playIntentOf(const BtEvent& event) noexcept
     return std::nullopt;
 }
 
-// uses-cert: stamp GOLD 3C85-3443-2798-B0B7
+// uses-cert: stamp GOLD D502-A129-B966-8BD1
 SpeakerListening speakerListeningOf(A2dpState link, PlayIntent intent) noexcept
 {
     if (link == A2dpState::Streaming) {
@@ -63,13 +63,13 @@ SpeakerListening speakerListeningOf(A2dpState link, PlayIntent intent) noexcept
                                       : SpeakerListening::NoSpeaker;
 }
 
-// uses-cert: stamp GOLD 3908-7BDB-3F2F-CEB8
+// uses-cert: stamp GOLD D3AB-B731-E36B-33A7
 void SpeakerIntent::onEvent(const BtEvent& event) noexcept
 {
     intent_ = playIntentOf(event).value_or(intent_);
 }
 
-// uses-cert: stamp GOLD 5FEF-662E-872D-E3E9
+// uses-cert: stamp GOLD 122C-DCD8-9383-1228
 void SpeakerIntent::seeLink(A2dpState link) noexcept
 {
     if (isLinkUp(link_) && !isLinkUp(link)) {
@@ -78,19 +78,19 @@ void SpeakerIntent::seeLink(A2dpState link) noexcept
     link_ = link;
 }
 
-// uses-cert: stamp GOLD 6AB6-9DA0-A68B-D322
+// uses-cert: stamp GOLD 047E-41F3-C16B-8A8B
 PlayIntent SpeakerIntent::intent() const noexcept { return intent_; }
 
-// uses-cert: stamp GOLD 2175-3CE6-7933-EDBF
+// uses-cert: stamp GOLD 4F87-8CBE-B311-F7DA
 SpeakerWatch::SpeakerWatch(BtListeningCell& cell) noexcept : cell_(cell) {}
 
-// uses-cert: stamp GOLD 3E99-3576-6C6B-8DC9
+// uses-cert: stamp GOLD 664F-EFC5-E6B5-FDB7
 void SpeakerWatch::hear(const BtEvent& event) noexcept
 {
     intent_.onEvent(event);
 }
 
-// uses-cert: stamp GOLD A839-C71E-F457-2FEF
+// uses-cert: stamp GOLD C036-B442-F985-593F
 void SpeakerWatch::publish(A2dpState link,
                            core::Instant<core::ms> now) noexcept
 {
@@ -98,7 +98,7 @@ void SpeakerWatch::publish(A2dpState link,
     cell_.publish(speakerListeningOf(link, intent_.intent()), now);
 }
 
-// uses-cert: stamp GOLD 8FF4-7479-9DF2-DCBB
+// uses-cert: stamp GOLD 0A91-F24B-D519-3D2E
 void SpeakerWatch::forget() noexcept
 {
     intent_ = SpeakerIntent{};

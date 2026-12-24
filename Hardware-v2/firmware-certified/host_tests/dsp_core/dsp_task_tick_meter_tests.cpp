@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D6BF-921F-529C-0E4B
+// uses-cert: stamp-file GOLD E65E-6800-1987-7A3B
 /// @file
 /// When the tick of the DSP task sweeps the meters and publishes them.
 
@@ -15,11 +15,11 @@ namespace {
 using dsp::test::TaskBench;
 
 /// A running task that someone asked for the meters.
-// uses-cert: stamp GOLD 265B-C060-B36F-2F74
+// uses-cert: stamp GOLD 40B1-311E-3EAA-D5D3
 class DspTaskTickMeter : public ::testing::Test {
 protected:
     /// The first tick starts the chip; the demand is noted then.
-    // uses-cert: stamp GOLD 4CAF-53B0-5EC8-0A95
+    // uses-cert: stamp GOLD 5053-A8C5-FD77-9149
     DspTaskTickMeter()
     {
         bench_.task.tick();
@@ -27,7 +27,7 @@ protected:
     }
 
     /// Lets the quiet time pass, with the demand renewed, and ticks.
-    // uses-cert: stamp GOLD 34BD-2409-D4BF-14D8
+    // uses-cert: stamp GOLD F969-71A8-98E6-88C0
     void tickAfterQuiet()
     {
         bench_.board.clock.advance(dsp::kMeterQuietAfterCommand);
@@ -36,7 +36,7 @@ protected:
     }
 
     /// The sweep other tasks see.
-    // uses-cert: stamp GOLD F6F6-CE7B-08EB-CA5B
+    // uses-cert: stamp GOLD 3AF4-9A64-5D6F-7343
     bool published() const
     {
         return bench_.snapshot.meters().has_value();
@@ -45,13 +45,13 @@ protected:
     TaskBench bench_;
 };
 
-// uses-cert: stamp GOLD A6A7-497A-98F9-6D32
+// uses-cert: stamp GOLD 8D6E-7F71-711B-CE6D
 TEST_F(DspTaskTickMeter, NoSweepInTheTickThatStartedTheChip)
 {
     EXPECT_FALSE(published());
 }
 
-// uses-cert: stamp GOLD B10B-3CAD-FC8C-7343
+// uses-cert: stamp GOLD 62A7-6FD6-67E4-ED57
 TEST_F(DspTaskTickMeter, PublishesASweepAndWritesNothing)
 {
     const auto writes = bench_.board.bus.writes().size();
@@ -60,7 +60,7 @@ TEST_F(DspTaskTickMeter, PublishesASweepAndWritesNothing)
     EXPECT_EQ(bench_.board.bus.writes().size(), writes);
 }
 
-// uses-cert: stamp GOLD 1A94-6523-29B6-CDE3
+// uses-cert: stamp GOLD 1D43-853D-DE01-6511
 TEST_F(DspTaskTickMeter, WithoutDemandThereIsNoSweep)
 {
     bench_.board.clock.advance(dsp::kMeterDemandWindow);
@@ -68,7 +68,7 @@ TEST_F(DspTaskTickMeter, WithoutDemandThereIsNoSweep)
     EXPECT_FALSE(published());
 }
 
-// uses-cert: stamp GOLD A64C-9DE4-30E9-8737
+// uses-cert: stamp GOLD 7A3A-91C4-80AA-B81C
 TEST_F(DspTaskTickMeter, NoSweepInTheTickWithACommandNorRightAfter)
 {
     bench_.board.clock.advance(dsp::kMeterQuietAfterCommand);
@@ -83,7 +83,7 @@ TEST_F(DspTaskTickMeter, NoSweepInTheTickWithACommandNorRightAfter)
     EXPECT_TRUE(published());
 }
 
-// uses-cert: stamp GOLD A4BC-F111-3485-0EAD
+// uses-cert: stamp GOLD 41C9-9E7E-CFFC-0E18
 TEST_F(DspTaskTickMeter, LosingTheSupplyDropsTheSweep)
 {
     tickAfterQuiet();
@@ -93,7 +93,7 @@ TEST_F(DspTaskTickMeter, LosingTheSupplyDropsTheSweep)
     EXPECT_FALSE(published());
 }
 
-// uses-cert: stamp GOLD A560-262E-9BAB-4954
+// uses-cert: stamp GOLD 9046-1CAA-A594-3340
 TEST_F(DspTaskTickMeter, AForeignProgramIsNeverSwept)
 {
     tickAfterQuiet();

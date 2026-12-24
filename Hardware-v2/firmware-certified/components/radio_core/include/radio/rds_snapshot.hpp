@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 728D-408C-D113-F925
+// uses-cert: stamp-file GOLD 5287-070C-A1A8-CED8
 /// @file
 /// Everything the radio publishes about the FM station.
 #pragma once
@@ -15,7 +15,7 @@
 namespace radio {
 
 /// PI and PTY.
-// uses-cert: stamp GOLD C214-F67B-9A3A-4EF6
+// uses-cert: stamp GOLD A848-F9BB-EF04-185E
 struct RdsStation {
     /// Programme identification.
     std::optional<RdsProgramId> programId{};
@@ -24,7 +24,7 @@ struct RdsStation {
 };
 
 /// The clock times of the station.
-// uses-cert: stamp GOLD 2DBF-C25B-34B9-3A8C
+// uses-cert: stamp GOLD 280C-B821-6D78-9BB0
 struct RdsClock {
     /// The last one heard: for the views.
     std::optional<FmTimeReading> latest{};
@@ -33,7 +33,7 @@ struct RdsClock {
 };
 
 /// One picture of the station; absent values were not received.
-// uses-cert: stamp GOLD 3235-9568-344E-C1AA
+// uses-cert: stamp GOLD 0078-F291-8EAD-03C4
 struct RdsSnapshot {
     /// Who it is.
     RdsStation station{};

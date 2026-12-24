@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2C1A-33E2-DDE9-0D82
+// uses-cert: stamp-file GOLD A662-ED0A-1C3E-9E56
 /// @file
 /// Checks of the name of a time server.
 
@@ -12,14 +12,14 @@ namespace svc_shell {
 
 namespace {
 
-// uses-cert: stamp GOLD AC61-B073-32DA-70E6
+// uses-cert: stamp GOLD 44BF-6955-56AC-9B55
 bool isLetter(char character) noexcept
 {
     return (character >= 'a' && character <= 'z') ||
            (character >= 'A' && character <= 'Z');
 }
 
-// uses-cert: stamp GOLD 6E5E-5E86-6465-3B91
+// uses-cert: stamp GOLD 87FB-6DC6-BCD6-2A14
 bool isOfDnsName(char character) noexcept
 {
     const bool digit = character >= '0' && character <= '9';
@@ -29,7 +29,7 @@ bool isOfDnsName(char character) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 2CC0-656A-2E21-1E3D
+// uses-cert: stamp GOLD 1EB9-F373-2A26-0C55
 std::expected<NtpServerName, NtpServerNameError> NtpServerName::make(
     std::string_view text)
 {
@@ -45,10 +45,10 @@ std::expected<NtpServerName, NtpServerNameError> NtpServerName::make(
     return NtpServerName(text);
 }
 
-// uses-cert: stamp GOLD 7D6A-14F2-8193-7F6F
+// uses-cert: stamp GOLD E39D-1D4F-DC74-5307
 const std::string& NtpServerName::text() const noexcept { return text_; }
 
-// uses-cert: stamp GOLD 2763-40D9-9BC5-B972
+// uses-cert: stamp GOLD ADF5-C82A-E0A7-CA2D
 NtpServerName::NtpServerName(std::string_view text) : text_(text) {}
 
 }  // namespace svc_shell

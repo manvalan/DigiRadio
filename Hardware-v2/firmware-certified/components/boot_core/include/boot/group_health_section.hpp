@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0EAE-892D-87CA-C4CD
+// uses-cert: stamp-file GOLD 7C37-B18B-9E0D-67B7
 /// @file
 /// One health section composed of the parts of several components.
 #pragma once
@@ -28,7 +28,7 @@ enum class GroupHealthError : std::uint8_t {
 /// the part. A part that cannot be written, or is longer than its share, is
 /// null and leaves the others as they are. It does not own the parts nor the
 /// name: they must outlive it.
-// uses-cert: stamp GOLD D3FF-4142-D712-B559
+// uses-cert: stamp GOLD 6361-5E41-5AA8-16F3
 class GroupHealthSection final : public IHealthSection {
 public:
     /// The group of the given parts, or why they are refused. A group of

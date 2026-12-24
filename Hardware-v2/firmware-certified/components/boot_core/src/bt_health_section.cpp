@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F5EB-1123-0081-EBEA
+// uses-cert: stamp-file GOLD DDFB-881C-2CC9-77EB
 /// @file
 /// Health section of the Bluetooth module.
 
@@ -15,7 +15,7 @@ namespace boot {
 namespace {
 
 /// Writes a rate, or null when it is not known.
-// uses-cert: stamp GOLD 93A3-0C5E-8966-83AD
+// uses-cert: stamp GOLD 4C1A-329A-13FB-C9DF
 void addRate(JsonObjectBuilder& json, std::string_view name,
              const std::optional<SampleRate>& rate)
 {
@@ -27,7 +27,7 @@ void addRate(JsonObjectBuilder& json, std::string_view name,
 }
 
 /// Writes the codec by name, or null when it is not known.
-// uses-cert: stamp GOLD B387-D0B5-8684-FD39
+// uses-cert: stamp GOLD 9054-7D4D-393E-16F8
 void addCodec(JsonObjectBuilder& json, const std::optional<A2dpCodec>& codec)
 {
     if (!codec) {
@@ -39,7 +39,7 @@ void addCodec(JsonObjectBuilder& json, const std::optional<A2dpCodec>& codec)
 }
 
 /// Writes what the module told of its audio stream.
-// uses-cert: stamp GOLD 5118-71F7-FC98-D2C2
+// uses-cert: stamp GOLD 54C3-C2CC-3406-6A3B
 void addStream(JsonObjectBuilder& json, const BtStreamReport& stream)
 {
     addRate(json, kJsonI2sRateField, stream.format.i2s);
@@ -59,7 +59,7 @@ static_assert(kSpeakerNames.size() ==
               std::to_underlying(SpeakerListening::Paused) + 1U);
 
 /// Writes the state of the speaker and since when, null while unknown.
-// uses-cert: stamp GOLD 7A68-E480-3FA5-13EA
+// uses-cert: stamp GOLD E105-078C-0949-326D
 void addSpeaker(JsonObjectBuilder& json, const SpeakerReading& speaker)
 {
     json.addText(kJsonSpeakerField,
@@ -75,20 +75,20 @@ void addSpeaker(JsonObjectBuilder& json, const SpeakerReading& speaker)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 9C41-DABF-E6A9-1932
+// uses-cert: stamp GOLD BFDE-BA91-C386-BF46
 BtHealthSection::BtHealthSection(const BtStatusCell& status,
                                  const ISpeakerReading& speaker) noexcept
     : status_(status), speaker_(speaker)
 {
 }
 
-// uses-cert: stamp GOLD F301-C0D7-D5AF-DC58
+// uses-cert: stamp GOLD 9927-595E-D7CB-39EA
 SectionName BtHealthSection::name() const
 {
     return SectionName::fixed(kJsonBtField);
 }
 
-// uses-cert: stamp GOLD 654E-FA1D-E032-2B67
+// uses-cert: stamp GOLD 525B-486D-F8D4-9F9B
 std::optional<SectionValue> BtHealthSection::renderValue() const
 {
     JsonObjectBuilder json;

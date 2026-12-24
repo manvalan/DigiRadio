@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DD30-C75A-04F2-8738
+// uses-cert: stamp-file GOLD FD72-71B7-1962-4C78
 /// @file
 /// Fakes of one whole board and the fixture that wires the application over
 /// them, shared by the host tests of the start order.
@@ -32,7 +32,7 @@ inline constexpr std::size_t kWindowSamples =
     boot::kRecoveryWindow.value() / boot::kButtonPoll.value() + 1;
 
 /// Health of a board that is working, with the given uptime.
-// uses-cert: stamp GOLD 2365-B3CA-CE95-B28F
+// uses-cert: stamp GOLD 4447-1FEB-0119-9D34
 inline boot::HealthReport healthAt(core::Delay<core::ms> uptime)
 {
     boot::HealthReport report{};
@@ -45,11 +45,11 @@ inline boot::HealthReport healthAt(core::Delay<core::ms> uptime)
 
 /// Fakes of the brownout count, on a call log of their own so that they do
 /// not enter the order the start tests read.
-// uses-cert: stamp GOLD BD1F-6341-AF19-F7E6
+// uses-cert: stamp GOLD 85AD-F0C2-A954-0109
 class BrownoutFakes {
 public:
     /// What the start counts a brownout with.
-    // uses-cert: stamp GOLD 2097-1F51-2E7B-E2F5
+    // uses-cert: stamp GOLD 47BA-2F99-5FFA-29B4
     [[nodiscard]] boot::BrownoutSources sources()
     {
         return boot::BrownoutSources{resets, log, tally};
@@ -67,18 +67,18 @@ public:
 
 /// Fakes of the recovery window: the button, the wait, the slots and the
 /// boot control.
-// uses-cert: stamp GOLD BEBA-1783-FB55-8B1A
+// uses-cert: stamp GOLD C4F1-F297-5250-0630
 class RecoveryFakes {
 public:
     /// Binds the fakes to the log, with a button that reads the given level.
-    // uses-cert: stamp GOLD 0C9C-81EE-FD98-5A97
+    // uses-cert: stamp GOLD C2B8-4338-38AD-CAEB
     RecoveryFakes(fakes::CallLog& log, boot::ButtonLevel level)
         : button(log, level), delay(log), slots(log), control(log)
     {
     }
 
     /// Collaborators of the recovery window, as the application takes them.
-    // uses-cert: stamp GOLD 8C42-3E33-7C61-9364
+    // uses-cert: stamp GOLD CF5F-6478-83EF-23EA
     [[nodiscard]] boot::RecoveryServices services()
     {
         return boot::RecoveryServices{button, delay, slots, control,
@@ -95,18 +95,18 @@ public:
 };
 
 /// Fakes of the network start: the credentials, the station and the server.
-// uses-cert: stamp GOLD 54C7-ECF3-5E71-4450
+// uses-cert: stamp GOLD BEAF-987E-4843-2C9B
 class NetworkFakes {
 public:
     /// Binds the fakes to the shared log.
-    // uses-cert: stamp GOLD ACBF-935A-0A5B-D03A
+    // uses-cert: stamp GOLD B973-4ECE-880D-C63F
     explicit NetworkFakes(fakes::CallLog& log)
         : stack(log), credentials(log), wifi(log), http(log), waysIn(log)
     {
     }
 
     /// Collaborators of the network start, as the application takes them.
-    // uses-cert: stamp GOLD B174-343C-FBE9-458A
+    // uses-cert: stamp GOLD 1E42-6609-279F-D426
     [[nodiscard]] boot::NetworkServices services()
     {
         return boot::NetworkServices{stack, credentials, wifi, http, presence,
@@ -123,11 +123,11 @@ public:
 };
 
 /// Every fake of one board, with the application built over them.
-// uses-cert: stamp GOLD C4CD-6A6D-EC34-19A0
+// uses-cert: stamp GOLD C62B-179F-348D-A426
 class ApplicationTest : public ::testing::Test {
 protected:
     /// Board whose recovery button reads the given level.
-    // uses-cert: stamp GOLD 0BFD-2420-EBE0-7DB4
+    // uses-cert: stamp GOLD 4FB7-A0A7-9D2B-27D1
     explicit ApplicationTest(
         boot::ButtonLevel level = boot::ButtonLevel::Released)
         : recovery_(log_, level)
@@ -139,14 +139,14 @@ protected:
     }
 
     /// Application over the board's fakes.
-    // uses-cert: stamp GOLD 8400-7766-168A-CEFF
+    // uses-cert: stamp GOLD D620-1AC6-B761-BACE
     boot::Application application()
     {
         return boot::Application(services());
     }
 
     /// Services that wire the fakes of this board.
-    // uses-cert: stamp GOLD 5308-52FF-E420-3023
+    // uses-cert: stamp GOLD 9CFD-A9EB-7D1A-AFFE
     boot::Services services()
     {
         return boot::Services{guarding_.guard, recovery_.services(),

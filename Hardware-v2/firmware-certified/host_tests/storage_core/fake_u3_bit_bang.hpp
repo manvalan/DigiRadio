@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9AA2-A567-7723-079D
+// uses-cert: stamp-file GOLD 5177-C8E2-1D50-4DFE
 /// @file
 /// Test double of the pads of U3 driven by hand: it notes every step.
 #pragma once
@@ -14,11 +14,11 @@
 namespace storage_test {
 
 /// Records each step as one word and its value.
-// uses-cert: stamp GOLD AE86-4D48-CB92-5611
+// uses-cert: stamp GOLD 41F7-76E7-6B9F-D834
 class FakeU3BitBang final : public storage::IU3ReadPins {
 public:
     /// Notes the claim and answers claimResult.
-    // uses-cert: stamp GOLD B593-D472-BF95-295D
+    // uses-cert: stamp GOLD 2498-03FD-3C42-8560
     [[nodiscard]] platform::PlatformStatus claim() override
     {
         events.emplace_back("claim");
@@ -26,19 +26,19 @@ public:
     }
 
     /// Notes the level of CS.
-    // uses-cert: stamp GOLD 71BF-AB1C-95F6-CABC
+    // uses-cert: stamp GOLD AE47-CA4B-C3A9-7E19
     void setCs(core::PinLevel level) override { note("cs", level); }
 
     /// Notes that DO is driven.
-    // uses-cert: stamp GOLD 7774-A871-1404-3DD7
+    // uses-cert: stamp GOLD E920-CF5A-5912-FDC4
     void driveMiso(core::PinLevel level) override { note("drive", level); }
 
     /// Notes that DO is released.
-    // uses-cert: stamp GOLD CAB5-5AAB-D64B-C6F6
+    // uses-cert: stamp GOLD 9AA8-0869-8CAC-7927
     void releaseMiso() override { events.emplace_back("release"); }
 
     /// Notes the byte in hex.
-    // uses-cert: stamp GOLD EAA5-78CA-0503-16D4
+    // uses-cert: stamp GOLD C344-3CE6-0C0F-F42F
     void clockOut(std::uint8_t byte) override
     {
         std::ostringstream text;
@@ -48,7 +48,7 @@ public:
     }
 
     /// Notes a byte read and answers the next of replies, 00 when none.
-    // uses-cert: stamp GOLD C300-4033-93D5-69B2
+    // uses-cert: stamp GOLD 4C41-4F79-3ADD-80AA
     [[nodiscard]] std::uint8_t clockIn() override
     {
         events.emplace_back("in");
@@ -61,11 +61,11 @@ public:
     }
 
     /// Notes that the pads are let go.
-    // uses-cert: stamp GOLD C52D-E8DA-1635-9FC6
+    // uses-cert: stamp GOLD A5EB-32B8-FC2E-909E
     void park() override { events.emplace_back("park"); }
 
     /// Notes the pull and keeps it for readMiso.
-    // uses-cert: stamp GOLD 8B6A-C95D-7977-1103
+    // uses-cert: stamp GOLD 0ADA-8F85-095C-12EE
     void pullMiso(storage::MisoPull pull) override
     {
         pulled_ = pull;
@@ -75,7 +75,7 @@ public:
     }
 
     /// down or up, by the pull that is set.
-    // uses-cert: stamp GOLD B860-CE4C-F0CB-410F
+    // uses-cert: stamp GOLD 3E8C-4AF9-373B-D27C
     [[nodiscard]] core::PinLevel readMiso() override
     {
         events.emplace_back("read");
@@ -83,7 +83,7 @@ public:
     }
 
     /// Notes the wait.
-    // uses-cert: stamp GOLD D46D-AB82-6233-E232
+    // uses-cert: stamp GOLD 9BE1-8EDA-0E53-8560
     void delay(core::Delay<core::us> time) override
     {
         events.push_back("wait " + std::to_string(time.value()));
@@ -101,7 +101,7 @@ public:
     core::PinLevel up = core::PinLevel::High;
 
 private:
-    // uses-cert: stamp GOLD 9A6D-00B8-2D7E-8CB9
+    // uses-cert: stamp GOLD 9C46-5484-F282-1E1E
     void note(const char* word, core::PinLevel level)
     {
         events.push_back(std::string{word} +

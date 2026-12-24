@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8467-1BAC-DB4B-3D41
+// uses-cert: stamp-file GOLD 560B-6AB8-068B-65B8
 /// @file
 /// Where the crystal record lives in NVS.
 #pragma once

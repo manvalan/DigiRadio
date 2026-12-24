@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 742D-64D5-560E-B28E
+// uses-cert: stamp-file GOLD CF69-527F-E153-2A33
 /// @file
 /// Values of the tests of the calibration port.
 #pragma once

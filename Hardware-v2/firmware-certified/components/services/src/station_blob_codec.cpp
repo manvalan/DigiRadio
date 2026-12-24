@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4AEF-FA0E-51C9-414E
+// uses-cert: stamp-file GOLD 6C70-7103-D9E9-DE1E
 /// @file
 /// Byte layout of the stored station list.
 
@@ -23,7 +23,7 @@ namespace svc {
 namespace {
 
 /// Appends the preset key: flag and number.
-// uses-cert: stamp GOLD 1BB6-2A41-94DC-6057
+// uses-cert: stamp GOLD 88D6-A23D-6CF6-578A
 void appendSlot(std::vector<std::uint8_t>& out,
                 std::optional<PresetSlot> slot)
 {
@@ -33,7 +33,7 @@ void appendSlot(std::vector<std::uint8_t>& out,
 }
 
 /// Appends the length of the name and the name, padded with zeros.
-// uses-cert: stamp GOLD 3386-C768-6FE1-483D
+// uses-cert: stamp GOLD 8597-77FC-63FB-69C7
 void appendName(std::vector<std::uint8_t>& out, std::string_view name)
 {
     out.push_back(static_cast<std::uint8_t>(name.size()));
@@ -42,7 +42,7 @@ void appendName(std::vector<std::uint8_t>& out, std::string_view name)
 }
 
 /// Appends the fixed-length record of the station.
-// uses-cert: stamp GOLD 96E2-DF6A-0E55-D705
+// uses-cert: stamp GOLD 1570-D4BB-AB3B-BEBD
 void appendRecord(std::vector<std::uint8_t>& out, const Station& station)
 {
     TuneTargetCodec::append(out, station.tuneTarget());
@@ -51,7 +51,7 @@ void appendRecord(std::vector<std::uint8_t>& out, const Station& station)
 }
 
 /// Checks that the count is possible and the length is the one it implies.
-// uses-cert: stamp GOLD 132C-C8E0-56BE-3044
+// uses-cert: stamp GOLD 02B5-3B31-01DC-AF6C
 std::expected<void, StationBlobError> checkLength(
     std::span<const std::uint8_t> bytes)
 {
@@ -69,7 +69,7 @@ std::expected<void, StationBlobError> checkLength(
 }
 
 /// Checks the version first, then the length and the CRC-32.
-// uses-cert: stamp GOLD 7056-0A29-1AB3-0853
+// uses-cert: stamp GOLD ACF6-8A83-5177-5A25
 std::expected<void, StationBlobError> checkFrame(
     std::span<const std::uint8_t> bytes)
 {
@@ -90,7 +90,7 @@ std::expected<void, StationBlobError> checkFrame(
 }
 
 /// The preset key of the record, none, or why its number is refused.
-// uses-cert: stamp GOLD F04C-43D4-0A35-C56C
+// uses-cert: stamp GOLD C6A5-BCE9-D29C-2E0E
 std::expected<std::optional<PresetSlot>, StationError> slotAt(
     std::span<const std::uint8_t> record)
 {
@@ -101,7 +101,7 @@ std::expected<std::optional<PresetSlot>, StationError> slotAt(
 }
 
 /// The station of the record with that target.
-// uses-cert: stamp GOLD 1A7A-CD03-3106-0F17
+// uses-cert: stamp GOLD B66C-B730-FB4F-BA8D
 std::expected<Station, StationError> stationFor(
     const TuneTarget& target, const StationName& name,
     std::optional<PresetSlot> slot)
@@ -114,7 +114,7 @@ std::expected<Station, StationError> stationFor(
 }
 
 /// The station of the record, through the checks of the Station factories.
-// uses-cert: stamp GOLD 13BE-7368-A863-EE25
+// uses-cert: stamp GOLD 4BB9-6FFD-7484-DC07
 std::expected<Station, StationError> stationAt(
     std::span<const std::uint8_t> record)
 {
@@ -134,7 +134,7 @@ std::expected<Station, StationError> stationAt(
 
 /// Whether the flags, the band and the name length are values that encode
 /// writes.
-// uses-cert: stamp GOLD 82C3-25D0-50C7-F96E
+// uses-cert: stamp GOLD 7450-4B8A-401D-CECF
 bool hasKnownFields(std::span<const std::uint8_t> record)
 {
     return TuneTargetCodec::hasKnownFields(record) &&
@@ -143,7 +143,7 @@ bool hasKnownFields(std::span<const std::uint8_t> record)
 }
 
 /// All the records of a checked frame, or Corrupt: never part of them.
-// uses-cert: stamp GOLD DD8D-2BC9-D138-2BD3
+// uses-cert: stamp GOLD 8BC0-88D0-E5FB-640D
 std::expected<StationList, StationBlobError> readRecords(
     std::span<const std::uint8_t> bytes)
 {
@@ -166,7 +166,7 @@ std::expected<StationList, StationBlobError> readRecords(
 
 }  // namespace
 
-// uses-cert: stamp GOLD CA8C-329D-36D7-897D
+// uses-cert: stamp GOLD 7396-3ABC-2235-CC30
 std::vector<std::uint8_t> StationBlobCodec::encode(const StationList& list)
 {
     std::vector<std::uint8_t> bytes{
@@ -179,7 +179,7 @@ std::vector<std::uint8_t> StationBlobCodec::encode(const StationList& list)
     return bytes;
 }
 
-// uses-cert: stamp GOLD A21B-A37C-3993-35E7
+// uses-cert: stamp GOLD 04DC-4775-9004-58E4
 std::expected<StationList, StationBlobError> StationBlobCodec::decode(
     std::span<const std::uint8_t> bytes)
 {

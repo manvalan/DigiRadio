@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C4AB-FE84-2A72-2041
+// uses-cert: stamp-file GOLD 6100-0899-8B04-A25C
 /// @file
 /// Values of the tests of the calibration commands.
 #pragma once

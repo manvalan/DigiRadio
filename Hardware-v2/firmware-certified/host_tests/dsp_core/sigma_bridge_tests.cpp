@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4998-5B4C-1655-CA85
+// uses-cert: stamp-file GOLD 1935-7966-77EB-92B7
 /// @file
 /// Tests of the SigmaStudio+ bridge: policy and execution on a fake bus.
 
@@ -18,7 +18,7 @@ namespace dsp::test {
 namespace {
 
 /// A bridge on fakes, driven by whole frames.
-// uses-cert: stamp GOLD BB30-7101-365B-D6D4
+// uses-cert: stamp GOLD 7A95-A982-FC3C-1481
 struct BridgeRig {
     fakes::CallLog log;
     fakes::FakeAdauBus bus{log};
@@ -29,7 +29,7 @@ struct BridgeRig {
     BridgeScope scope = BridgeScope::Program;
 
     /// Parses one frame and executes it.
-    // uses-cert: stamp GOLD 65FD-4141-03FB-3C4D
+    // uses-cert: stamp GOLD E2AA-76AC-67DC-47AB
     std::expected<void, DspError> send(std::span<const std::uint8_t> frame)
     {
         SigmaFrameParser parser;
@@ -38,11 +38,11 @@ struct BridgeRig {
     }
 
     /// The answer of the last request.
-    // uses-cert: stamp GOLD C94F-E919-9808-DBD0
+    // uses-cert: stamp GOLD 644C-DC86-2A1F-CC0C
     Frame answer() const { return frameOf(bridge.response()); }
 
     /// True when the delay after a slow register was taken.
-    // uses-cert: stamp GOLD 2B86-4283-15DF-D4FC
+    // uses-cert: stamp GOLD FB0F-A4BB-CB1F-56EB
     bool waitedForSlowRegister() const
     {
         return std::ranges::count(log, kSigmaSlowWait) == 1;
@@ -50,7 +50,7 @@ struct BridgeRig {
 };
 
 /// Expects the frame to be refused without any bus transfer.
-// uses-cert: stamp GOLD 31E1-FE31-40DF-20DC
+// uses-cert: stamp GOLD 1D2B-F694-6905-39D9
 void expectKeptFromChip(
     BridgeRig& rig, const Frame& frame, DspError cause)
 {
@@ -59,7 +59,7 @@ void expectKeptFromChip(
     EXPECT_EQ(rig.origin.origin(), ProgramOrigin::Firmware);
 }
 
-// uses-cert: stamp GOLD E10C-146D-53EC-C7E0
+// uses-cert: stamp GOLD 7B91-F68C-21F0-19E4
 TEST(SigmaBridgeCore, WritesABlockAsOneTransfer)
 {
     BridgeRig rig;
@@ -71,7 +71,7 @@ TEST(SigmaBridgeCore, WritesABlockAsOneTransfer)
     EXPECT_EQ(rig.origin.origin(), ProgramOrigin::Firmware);
 }
 
-// uses-cert: stamp GOLD 1812-748C-A1D6-5A91
+// uses-cert: stamp GOLD 1A96-54E0-2748-D770
 TEST(SigmaBridgeCore, AnswersAReadInTheLegacyFormat)
 {
     BridgeRig rig;
@@ -80,7 +80,7 @@ TEST(SigmaBridgeCore, AnswersAReadInTheLegacyFormat)
     EXPECT_EQ(rig.answer(), frameOf(kSigmaReadAnswer));
 }
 
-// uses-cert: stamp GOLD 84DD-D68F-93F9-7992
+// uses-cert: stamp GOLD 659E-A35C-10BB-2E58
 TEST(SigmaBridgeCore, AnswersAFailedReadWithAFailure)
 {
     BridgeRig rig;
@@ -89,7 +89,7 @@ TEST(SigmaBridgeCore, AnswersAFailedReadWithAFailure)
     EXPECT_EQ(rig.answer(), frameOf(kSigmaReadRefusal));
 }
 
-// uses-cert: stamp GOLD 8BD2-0B1B-5E40-A1DC
+// uses-cert: stamp GOLD 0BD9-1748-C229-DE27
 TEST(SigmaBridgeCore, SendsASafeloadThroughTheSafeloadRegisters)
 {
     BridgeRig rig;
@@ -100,7 +100,7 @@ TEST(SigmaBridgeCore, SendsASafeloadThroughTheSafeloadRegisters)
     EXPECT_EQ(loadedCells(rig.bus), loaded);
 }
 
-// uses-cert: stamp GOLD C865-3F74-0F62-594B
+// uses-cert: stamp GOLD 2A64-A3D0-E730-11C3
 TEST(SigmaBridgeCore, SafeloadsMoreThanFiveWordsInGroups)
 {
     BridgeRig rig;
@@ -118,7 +118,7 @@ TEST(SigmaBridgeCore, SafeloadsMoreThanFiveWordsInGroups)
     EXPECT_EQ(targets, expected);
 }
 
-// uses-cert: stamp GOLD 944F-3C4C-0AD4-8084
+// uses-cert: stamp GOLD 23BE-C0BF-A8D7-126B
 TEST(SigmaBridgeCore, SplitsALargeWriteIntoBlocks)
 {
     BridgeRig rig;
@@ -133,7 +133,7 @@ TEST(SigmaBridgeCore, SplitsALargeWriteIntoBlocks)
     EXPECT_EQ(sent, kSigmaV5LargestBytes);
 }
 
-// uses-cert: stamp GOLD 0DF8-2531-5EB3-C0D8
+// uses-cert: stamp GOLD D2BC-C8C3-4632-04F9
 TEST(SigmaBridgeCore, StopsAtTheFirstFailedBlock)
 {
     BridgeRig rig;
@@ -144,7 +144,7 @@ TEST(SigmaBridgeCore, StopsAtTheFirstFailedBlock)
     EXPECT_EQ(rig.bus.writes().size(), kSecondTransfer);
 }
 
-// uses-cert: stamp GOLD BAAA-C414-597C-6510
+// uses-cert: stamp GOLD 2B66-5FAB-3212-F9BE
 TEST(SigmaBridgeCore, ReadsALargeRangeInBlocks)
 {
     BridgeRig rig;
@@ -154,7 +154,7 @@ TEST(SigmaBridgeCore, ReadsALargeRangeInBlocks)
         kSigmaHeaderSize + kSigmaBlockAndWord);
 }
 
-// uses-cert: stamp GOLD 754B-9D7D-8028-49F7
+// uses-cert: stamp GOLD 0121-6912-9391-D59B
 TEST(SigmaBridgeCore, GivesNoPartialDataWhenALaterBlockFails)
 {
     BridgeRig rig;
@@ -165,7 +165,7 @@ TEST(SigmaBridgeCore, GivesNoPartialDataWhenALaterBlockFails)
     EXPECT_EQ(std::ranges::count(data, 0), kSigmaBlockAndWord);
 }
 
-// uses-cert: stamp GOLD 5DD2-73FC-9F68-105A
+// uses-cert: stamp GOLD B38B-58C7-D214-72CD
 TEST(SigmaBridgeCore, SafeloadsOnlyDataMemory)
 {
     BridgeRig rig;
@@ -177,7 +177,7 @@ TEST(SigmaBridgeCore, SafeloadsOnlyDataMemory)
         DspError::BadArgument);
 }
 
-// uses-cert: stamp GOLD 8173-095A-D009-9581
+// uses-cert: stamp GOLD FB06-8D3A-7D51-C6B8
 TEST(SigmaBridgeCore, RefusesWritesOutsideTheZones)
 {
     BridgeRig rig;
@@ -192,7 +192,7 @@ TEST(SigmaBridgeCore, RefusesWritesOutsideTheZones)
         rig, writeFrame(kSigmaDataAddress, kSigmaTornWord), refused);
 }
 
-// uses-cert: stamp GOLD 6D2D-4A60-7634-1925
+// uses-cert: stamp GOLD 289C-B2BC-DB50-A655
 TEST(SigmaBridgeCore, RefusesAnotherChipSuchAsTheEeprom)
 {
     BridgeRig rig;
@@ -201,7 +201,7 @@ TEST(SigmaBridgeCore, RefusesAnotherChipSuchAsTheEeprom)
     expectKeptFromChip(rig, frame, DspError::BadArgument);
 }
 
-// uses-cert: stamp GOLD D04F-B69D-36E6-010C
+// uses-cert: stamp GOLD 588D-2BF8-FE82-D9BF
 TEST(SigmaBridgeCore, MarksAProgramMemoryWriteAsForeign)
 {
     BridgeRig rig;
@@ -212,7 +212,7 @@ TEST(SigmaBridgeCore, MarksAProgramMemoryWriteAsForeign)
     EXPECT_EQ(rig.origin.origin(), ProgramOrigin::Foreign);
 }
 
-// uses-cert: stamp GOLD CF0E-4DD6-3A8F-A360
+// uses-cert: stamp GOLD 10E0-CCA4-56CF-F3B7
 TEST(SigmaBridgeCore, MarksASoftResetAsForeignAndWaits)
 {
     BridgeRig rig;
@@ -221,7 +221,7 @@ TEST(SigmaBridgeCore, MarksASoftResetAsForeignAndWaits)
     EXPECT_TRUE(rig.waitedForSlowRegister());
 }
 
-// uses-cert: stamp GOLD AB5E-95A2-1CFA-7185
+// uses-cert: stamp GOLD C058-DF5D-A828-BCF2
 TEST(SigmaBridgeCore, WaitsAfterStartingTheCoreWithoutMarking)
 {
     BridgeRig rig;
@@ -230,7 +230,7 @@ TEST(SigmaBridgeCore, WaitsAfterStartingTheCoreWithoutMarking)
     EXPECT_TRUE(rig.waitedForSlowRegister());
 }
 
-// uses-cert: stamp GOLD 8F0E-F257-C34F-2E13
+// uses-cert: stamp GOLD D3DD-F156-77EE-5DBE
 TEST(SigmaBridgeCore, TouchesNothingWhileNotPowered)
 {
     BridgeRig rig;
@@ -245,7 +245,7 @@ TEST(SigmaBridgeCore, TouchesNothingWhileNotPowered)
     EXPECT_EQ(rig.answer(), frameOf(kSigmaReadRefusal));
 }
 
-// uses-cert: stamp GOLD 2D0E-C5DE-2C61-AF8B
+// uses-cert: stamp GOLD 196F-F09D-D284-F3DC
 TEST(SigmaBridgeCore, ReadsOnlyInsideTheZones)
 {
     BridgeRig rig;
@@ -256,7 +256,7 @@ TEST(SigmaBridgeCore, ReadsOnlyInsideTheZones)
         readFrame(kSigmaHoleAddress, kSigmaOneWord), DspError::BadArgument);
 }
 
-// uses-cert: stamp GOLD C551-700F-A05F-FB15
+// uses-cert: stamp GOLD 559A-51A3-75B2-3FDF
 TEST(SigmaBridgeScope, ParametersWritesDataMemoryAndSafeload)
 {
     BridgeRig rig;
@@ -266,7 +266,7 @@ TEST(SigmaBridgeScope, ParametersWritesDataMemoryAndSafeload)
     EXPECT_TRUE(rig.send(safeloadFrame(kSigmaDataAddress, kSigmaOneWord)));
 }
 
-// uses-cert: stamp GOLD B91B-869C-AD32-6E36
+// uses-cert: stamp GOLD C31A-D677-4E0D-CD34
 TEST(SigmaBridgeScope, ParametersNeverWritesProgramOrRegisters)
 {
     BridgeRig rig;
@@ -278,7 +278,7 @@ TEST(SigmaBridgeScope, ParametersNeverWritesProgramOrRegisters)
     }
 }
 
-// uses-cert: stamp GOLD 6868-6208-83D5-68EC
+// uses-cert: stamp GOLD 6C1D-672E-3DBA-4E11
 TEST(SigmaBridgeScope, ParametersReadsEveryZone)
 {
     BridgeRig rig;
@@ -287,7 +287,7 @@ TEST(SigmaBridgeScope, ParametersReadsEveryZone)
     EXPECT_TRUE(rig.send(readFrame(kSigmaMasterPinFirst, 2)));
 }
 
-// uses-cert: stamp GOLD E43C-3D7E-D5CA-976C
+// uses-cert: stamp GOLD 21AD-4B43-1416-0A27
 TEST(SigmaBridgeScope, NoScopeWritesTheMasterPortPins)
 {
     BridgeRig rig;
@@ -301,7 +301,7 @@ TEST(SigmaBridgeScope, NoScopeWritesTheMasterPortPins)
     EXPECT_TRUE(rig.send(writeFrame(kSigmaAfterMasterPins, 2)));
 }
 
-// uses-cert: stamp GOLD 85A8-78CB-DE49-976A
+// uses-cert: stamp GOLD E1F9-8494-77F2-A1CE
 TEST(ProgramOriginTracker, FollowsForeignAndFirmwareLoads)
 {
     ProgramOriginTracker tracker;

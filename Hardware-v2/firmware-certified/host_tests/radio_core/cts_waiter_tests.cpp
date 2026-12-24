@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 610A-632D-8C1E-7486
+// uses-cert: stamp-file GOLD 003C-A003-D78E-EC06
 /// @file
 /// Host tests of the wait for the clear-to-send flag of the Si4684.
 
@@ -15,7 +15,7 @@
 namespace {
 
 /// A waiter without INTB over a fake chip and a fake clock.
-// uses-cert: stamp GOLD 0D5F-A98C-5DE0-E1C0
+// uses-cert: stamp GOLD 4BC0-4817-38B0-4548
 struct Rig {
     radio_test::FakeRadioTime time;
     radio_test::FakeRadioSpi spi{time};
@@ -23,7 +23,7 @@ struct Rig {
 };
 
 /// The same waiter with the INTB line wired.
-// uses-cert: stamp GOLD 590B-D8F8-7D7D-3433
+// uses-cert: stamp GOLD EE49-C7F7-E73E-1789
 struct IntbRig {
     radio_test::FakeRadioTime time;
     radio_test::FakeRadioSpi spi{time};
@@ -34,7 +34,7 @@ struct IntbRig {
 }  // namespace
 
 /// A chip ready at once costs one read of lead-in and status, all zeros out.
-// uses-cert: stamp GOLD 9ED7-66AC-8846-D290
+// uses-cert: stamp GOLD 1C02-47B1-D41A-7CAA
 TEST(CtsWaiter, ReadyAtFirstPoll)
 {
     Rig rig;
@@ -47,7 +47,7 @@ TEST(CtsWaiter, ReadyAtFirstPoll)
 }
 
 /// A busy chip is polled once per period until it is ready.
-// uses-cert: stamp GOLD 55FA-B623-15E0-5235
+// uses-cert: stamp GOLD EE9B-E639-1221-D54F
 TEST(CtsWaiter, ReadyAfterSomePolls)
 {
     Rig rig;
@@ -60,7 +60,7 @@ TEST(CtsWaiter, ReadyAfterSomePolls)
 }
 
 /// The last poll falls on the limit and none after it.
-// uses-cert: stamp GOLD 594E-A1DD-BB4F-C320
+// uses-cert: stamp GOLD E62D-33B8-BB75-224C
 TEST(CtsWaiter, TimeoutIsExact)
 {
     Rig rig;
@@ -75,7 +75,7 @@ TEST(CtsWaiter, TimeoutIsExact)
 }
 
 /// A wait that overruns the limit is not followed by a poll.
-// uses-cert: stamp GOLD 6E4B-94E2-7984-72EF
+// uses-cert: stamp GOLD B485-36D2-FFE1-5132
 TEST(CtsWaiter, NoPollAfterALateWakeUp)
 {
     Rig rig;
@@ -89,7 +89,7 @@ TEST(CtsWaiter, NoPollAfterALateWakeUp)
 }
 
 /// The default limits are the ones of the task.
-// uses-cert: stamp GOLD 2B17-57CD-AD36-A84D
+// uses-cert: stamp GOLD A161-8259-8722-4A8F
 TEST(CtsWaiter, DefaultLimits)
 {
     EXPECT_EQ(radio::kCtsTimeout.value(), radio_test::kExpectedCtsTimeoutMs);
@@ -97,7 +97,7 @@ TEST(CtsWaiter, DefaultLimits)
 }
 
 /// Three mute reads in a row give ChipMute, long before the timeout.
-// uses-cert: stamp GOLD 909A-CC06-6A63-DAF7
+// uses-cert: stamp GOLD 5A8A-9A7C-9184-5FAB
 TEST(CtsWaiter, MuteChipFailsAfterThreeReads)
 {
     Rig rig;
@@ -109,7 +109,7 @@ TEST(CtsWaiter, MuteChipFailsAfterThreeReads)
 }
 
 /// A real status between mute reads starts the count again.
-// uses-cert: stamp GOLD 80D7-DFA5-9C07-896F
+// uses-cert: stamp GOLD 25DC-A56F-D4A1-7DC7
 TEST(CtsWaiter, InterruptedMuteReadsDoNotAddUp)
 {
     Rig rig;
@@ -121,7 +121,7 @@ TEST(CtsWaiter, InterruptedMuteReadsDoNotAddUp)
 }
 
 /// CTS with ERR_CMD ends the wait with CommandRejected.
-// uses-cert: stamp GOLD 6FCA-4DE5-9C1D-67A4
+// uses-cert: stamp GOLD FFD6-32D1-CC08-B073
 TEST(CtsWaiter, ErrCmdIsRejected)
 {
     Rig rig;
@@ -133,7 +133,7 @@ TEST(CtsWaiter, ErrCmdIsRejected)
 }
 
 /// A failed transfer ends the wait at once.
-// uses-cert: stamp GOLD AB98-C364-27EE-FDFF
+// uses-cert: stamp GOLD FF3A-D759-31C0-7DC6
 TEST(CtsWaiter, BrokenBusIsBusError)
 {
     Rig rig;
@@ -145,7 +145,7 @@ TEST(CtsWaiter, BrokenBusIsBusError)
 }
 
 /// INTB low makes the next poll immediate, every other time.
-// uses-cert: stamp GOLD A445-B86B-4463-BB1E
+// uses-cert: stamp GOLD D449-99D1-3160-964B
 TEST(CtsWaiter, IntbLowShortensTheWait)
 {
     IntbRig rig;
@@ -157,7 +157,7 @@ TEST(CtsWaiter, IntbLowShortensTheWait)
 }
 
 /// INTB high keeps the normal period.
-// uses-cert: stamp GOLD D885-2DAE-3954-481D
+// uses-cert: stamp GOLD 95C4-6414-8103-A3F9
 TEST(CtsWaiter, IntbHighKeepsThePeriod)
 {
     IntbRig rig;
@@ -170,7 +170,7 @@ TEST(CtsWaiter, IntbHighKeepsThePeriod)
 }
 
 /// A line stuck low cannot spin the loop: the limit still ends the wait.
-// uses-cert: stamp GOLD F82F-894A-625E-B326
+// uses-cert: stamp GOLD 7549-52FF-776E-EC7A
 TEST(CtsWaiter, IntbStuckLowStillTimesOut)
 {
     IntbRig rig;
@@ -184,7 +184,7 @@ TEST(CtsWaiter, IntbStuckLowStillTimesOut)
 }
 
 /// INTB is only a hint: when it cannot be read the period applies.
-// uses-cert: stamp GOLD 8AB9-8ED5-84BF-B263
+// uses-cert: stamp GOLD EFA2-B780-63C6-2E1F
 TEST(CtsWaiter, UnreadableIntbKeepsThePeriod)
 {
     IntbRig rig;

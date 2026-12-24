@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 59DE-A30E-B453-BB27
+// uses-cert: stamp-file GOLD 5FB5-23FB-F5EA-8686
 /// @file
 /// Start order of the boot path: wiring of the collaborators, no decisions
 /// of its own beyond the order in which they are asked.
@@ -35,7 +35,7 @@ namespace boot {
 enum class StartOutcome { Continued, SafeRequested, MinimalMode };
 
 /// Collaborators of the recovery window and of the boot decision to safe.
-// uses-cert: stamp GOLD E4AA-ABB8-7FE4-4B80
+// uses-cert: stamp GOLD AE6A-6B2D-C1EA-7FA2
 struct RecoveryServices {
     /// BOOT button sampled during the window.
     IButton& button;
@@ -52,7 +52,7 @@ struct RecoveryServices {
 };
 
 /// Collaborators of the network start.
-// uses-cert: stamp GOLD E25A-A419-288B-EB2A
+// uses-cert: stamp GOLD A010-D26F-EEA1-4C1F
 struct NetworkServices {
     /// TCP/IP stack, started before anything that opens a socket.
     INetworkStack& stack;
@@ -69,7 +69,7 @@ struct NetworkServices {
 };
 
 /// Every collaborator of the boot path, passed as one object.
-// uses-cert: stamp GOLD FEE0-7EAD-EFBE-5D77
+// uses-cert: stamp GOLD C730-9E6B-5DF4-715D
 struct Services {
     /// Guard that counts abnormal resets and decides the safe image.
     BootLoopGuard& guard;
@@ -90,7 +90,7 @@ struct Services {
 /// Runs the start order: record the boot, sample the recovery button, apply
 /// the guard, start the stack, connect, serve. Confirmation runs later, through
 /// confirmTick().
-// uses-cert: stamp GOLD 6FA4-E55E-87EE-DA92
+// uses-cert: stamp GOLD 37A0-0808-688B-085C
 class Application {
 public:
     /// Wires the application to its services.

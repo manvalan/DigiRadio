@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2D9F-B0B1-4F45-AED5
+// uses-cert: stamp-file GOLD 619A-E77E-88E4-17A7
 /// @file
 /// Access to the registers of the BQ25896, with read back.
 #pragma once
@@ -34,11 +34,11 @@ enum class FieldMatch : std::uint8_t {
 /// Moves register bytes to and from the charger. A bus failure keeps its
 /// own error; a field that does not read back as written fails with Driver.
 /// Nothing is written until REG14 has named a BQ25896.
-// uses-cert: stamp GOLD 2ED9-3B8E-B326-9650
+// uses-cert: stamp GOLD 50B7-7F96-F5B8-3CA4
 class Bq25896Io {
 public:
     /// Uses the bus without talking to the charger yet.
-    // uses-cert: stamp GOLD 6F8B-7D5D-4950-E058
+    // uses-cert: stamp GOLD 02CF-2D07-054C-B738
     explicit Bq25896Io(platform::II2cBus& bus) noexcept : bus_{bus} {}
 
     /// Byte of the register.
@@ -52,7 +52,7 @@ public:
 
     /// What the reads of REG14 have said so far. It talks to no chip and
     /// may be called from any task.
-    // uses-cert: stamp GOLD 5499-8B37-1EC6-FBB9
+    // uses-cert: stamp GOLD 6D6D-7979-320E-0B47
     [[nodiscard]] ChargerIdentity identity() const noexcept
     {
         return identity_.load();

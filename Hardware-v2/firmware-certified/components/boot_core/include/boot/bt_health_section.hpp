@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 54D5-6F94-EB5E-0DBF
+// uses-cert: stamp-file GOLD 219B-9F1B-90E9-E57F
 /// @file
 /// The member of the health card about the Bluetooth module.
 #pragma once
@@ -12,7 +12,7 @@
 namespace boot {
 
 /// Writes "bt" as an object with the state last published in the cell.
-// uses-cert: stamp GOLD 9C54-DE98-BB38-804E
+// uses-cert: stamp GOLD 9CEC-AF81-CCBA-723F
 class BtHealthSection final : public IHealthSection {
 public:
     /// Reads both, which must outlive the section.

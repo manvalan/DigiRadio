@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BAD2-9206-F606-0C62
+// uses-cert: stamp-file GOLD 8FC2-DF56-CFED-CC47
 /// @file
 /// Routes of the Bluetooth commands.
 
@@ -8,7 +8,7 @@
 
 namespace boot_shell {
 
-// uses-cert: stamp GOLD 6FF4-61B2-211D-ECF9
+// uses-cert: stamp GOLD 99ED-E23A-8448-084A
 BtRoutes::BtRoutes(const BtHttpEndpoints& endpoints)
     : status_(endpoints.status != nullptr ? *endpoints.status : unserved_,
               boot::HttpMethod::Get, boot::kBtStatusPath),
@@ -17,7 +17,7 @@ BtRoutes::BtRoutes(const BtHttpEndpoints& endpoints)
 {
 }
 
-// uses-cert: stamp GOLD 7321-D28F-69EB-3B14
+// uses-cert: stamp GOLD 0DC5-DCE6-05AE-F2A9
 EspResult<void> BtRoutes::registerOn(IEspHttpApi& http)
 {
     return http
@@ -28,7 +28,7 @@ EspResult<void> BtRoutes::registerOn(IEspHttpApi& http)
         });
 }
 
-// uses-cert: stamp GOLD AB1E-4966-1B22-4C88
+// uses-cert: stamp GOLD DC76-A7B6-9287-A6D2
 bool BtRoutes::served() const noexcept
 {
     return status_.served() || pair_.served();

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3CE5-21AB-6B79-EF9C
+// uses-cert: stamp-file GOLD 6248-FF78-C514-48BF
 /// @file
 /// The power checks and the registration of the peripheral checks.
 #include "diag_wiring.hpp"
@@ -8,13 +8,13 @@
 namespace firmware {
 
 /// The charger and the battery judge the same readings.
-// uses-cert: stamp GOLD CAE8-F8FE-C023-0D6A
+// uses-cert: stamp GOLD DE49-8BC9-6736-4DC8
 PowerChecks::PowerChecks(power::BatteryFitted fitted) noexcept
     : charger(fitted), observers(charger, battery)
 {
 }
 
-// uses-cert: stamp GOLD 4C2F-DAD5-E9C0-E59E
+// uses-cert: stamp GOLD 7404-E407-E170-1E5C
 void registerPeripheralChecks(Diagnostics& diagnostics)
 {
     composition::PeripheralDiagnostics& registry = diagnostics.peripherals;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9D26-C62D-A367-D46E
+// uses-cert: stamp-file GOLD 24AD-8464-B460-EAEF
 /// @file
 /// The level rule of the charge: held at kChargeStopCharge, started again
 /// below kChargeResumeCharge, from the charge the gauge reads.
@@ -26,7 +26,7 @@ enum class LevelVerdict : std::uint8_t {
 /// readings have been missing for kChargeLevelSettle; then the rule holds
 /// nothing (Unknown), as with no gauge. So a read that comes and goes never
 /// beats the charge enable. A clock that went back counts as settled.
-// uses-cert: stamp GOLD F6E9-6334-A4C0-8FAC
+// uses-cert: stamp GOLD 3EB6-6FC7-3EBA-0CA3
 class FullChargeRule {
 public:
     /// Takes the charge of one round at the time.

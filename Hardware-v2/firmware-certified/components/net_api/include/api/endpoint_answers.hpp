@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5280-D38A-84C2-81AB
+// uses-cert: stamp-file GOLD 67DE-91EC-CEE5-427C
 /// @file
 /// The HTTP answers the application endpoints share.
 #pragma once
@@ -41,7 +41,7 @@ enum class BodyRule {
 };
 
 /// The one method a path serves and the command it stands for.
-// uses-cert: stamp GOLD BE96-F59C-41C5-6017
+// uses-cert: stamp GOLD 85BB-7AE7-D134-C8C3
 struct Route {
     /// Method that is served.
     boot::HttpMethod method;

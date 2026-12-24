@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C07A-160D-D77F-E9BB
+// uses-cert: stamp-file GOLD BE1F-43DE-3185-C1CC
 /// @file
 /// The scan requests, validated as the legacy firmware, and their answers.
 
@@ -19,7 +19,7 @@ namespace api {
 namespace {
 
 /// The request with the steps of its band.
-// uses-cert: stamp GOLD 3C5F-D513-B397-38DE
+// uses-cert: stamp GOLD C9E3-56C6-3C12-4D33
 ScanRequest defaultRequest(TunerBand band)
 {
     ScanRequest request{.band = band, .name = {}};
@@ -31,7 +31,7 @@ ScanRequest defaultRequest(TunerBand band)
 }
 
 /// The request of the band the body names.
-// uses-cert: stamp GOLD 1449-5201-6407-89F4
+// uses-cert: stamp GOLD 3802-E4AC-A8B6-1CE8
 std::expected<ScanRequest, ApiError> bandRequest(const JsonObject& body)
 {
     const auto token = body.text(keys::kBand);
@@ -47,7 +47,7 @@ std::expected<ScanRequest, ApiError> bandRequest(const JsonObject& body)
 }
 
 /// The step limit of a whole number; InvalidJson outside 1 to 255.
-// uses-cert: stamp GOLD 7280-E6FF-C29D-1F1E
+// uses-cert: stamp GOLD 8E4F-40B9-27F0-0518
 std::expected<ScanSteps, ApiError> stepsOf(std::int64_t number)
 {
     if (number < kMinScanSteps || number > kMaxScanSteps) {
@@ -59,7 +59,7 @@ std::expected<ScanSteps, ApiError> stepsOf(std::int64_t number)
 }
 
 /// The request with the step limit of the body, when it states one.
-// uses-cert: stamp GOLD A2E4-C1A4-4CD0-142E
+// uses-cert: stamp GOLD 5B19-61E9-79BF-4F50
 std::expected<ScanRequest, ApiError> withSteps(const JsonObject& body,
                                                ScanRequest request)
 {
@@ -79,7 +79,7 @@ std::expected<ScanRequest, ApiError> withSteps(const JsonObject& body,
 }
 
 /// The request with the name of the body, when it states one.
-// uses-cert: stamp GOLD A18F-94E0-03EA-A478
+// uses-cert: stamp GOLD 3DA7-75A1-70AB-AC6A
 std::expected<ScanRequest, ApiError> withName(const JsonObject& body,
                                               ScanRequest request)
 {
@@ -99,7 +99,7 @@ std::expected<ScanRequest, ApiError> withName(const JsonObject& body,
 }
 
 /// The whole request of a search.
-// uses-cert: stamp GOLD F6E7-2230-FFAC-9646
+// uses-cert: stamp GOLD 6E0E-9570-9427-E49D
 std::expected<ScanRequest, ApiError> scanOf(const JsonObject& body)
 {
     return bandRequest(body)
@@ -112,7 +112,7 @@ std::expected<ScanRequest, ApiError> scanOf(const JsonObject& body)
 }
 
 /// The band a band scan asks for, FM when it names none.
-// uses-cert: stamp GOLD 9060-24EF-4B59-25ED
+// uses-cert: stamp GOLD 85A9-267F-4E3F-B9E8
 std::expected<TunerBand, ApiError> bandScanOf(const JsonObject& body)
 {
     const auto token = body.text(keys::kBand);
@@ -127,7 +127,7 @@ std::expected<TunerBand, ApiError> bandScanOf(const JsonObject& body)
 }
 
 /// Adds the DAB service when there is one.
-// uses-cert: stamp GOLD E80F-0745-4839-58EB
+// uses-cert: stamp GOLD 06A4-ACB9-42FF-FDFD
 void addAddress(JsonBuilder& object, const std::optional<DabAddress>& dab)
 {
     if (!dab) {
@@ -139,7 +139,7 @@ void addAddress(JsonBuilder& object, const std::optional<DabAddress>& dab)
 }
 
 /// One FM station of the list.
-// uses-cert: stamp GOLD B78F-6869-9F5D-E014
+// uses-cert: stamp GOLD CC3B-A1D6-32EA-B923
 JsonBuilder fmStation(const FmStationHit& hit)
 {
     JsonBuilder object;
@@ -151,7 +151,7 @@ JsonBuilder fmStation(const FmStationHit& hit)
 }
 
 /// One DAB service of the list.
-// uses-cert: stamp GOLD 4B3F-3693-CA0E-B16D
+// uses-cert: stamp GOLD B1BF-81C3-C85D-EC07
 JsonBuilder dabStation(const DabStationHit& hit)
 {
     JsonBuilder object;
@@ -163,7 +163,7 @@ JsonBuilder dabStation(const DabStationHit& hit)
 }
 
 /// The stations of both lists; only one of them is filled.
-// uses-cert: stamp GOLD A565-45AD-2CE3-8C9A
+// uses-cert: stamp GOLD 585B-C033-DBE3-9076
 JsonArrayBuilder stationsOf(const BandScanView& scan)
 {
     JsonArrayBuilder list;
@@ -178,13 +178,13 @@ JsonArrayBuilder stationsOf(const BandScanView& scan)
 
 }  // namespace
 
-// uses-cert: stamp GOLD F867-F25F-A693-0E00
+// uses-cert: stamp GOLD B439-5AF7-610C-CB05
 std::expected<ScanRequest, ApiError> parseScanRequest(std::string_view body)
 {
     return JsonReader::parse(body).and_then(scanOf);
 }
 
-// uses-cert: stamp GOLD 9B90-3387-77D2-76C5
+// uses-cert: stamp GOLD 2B2F-6D78-C620-09E6
 std::expected<TunerBand, ApiError> parseBandScanRequest(std::string_view body)
 {
     if (body.empty()) {
@@ -197,7 +197,7 @@ std::expected<TunerBand, ApiError> parseBandScanRequest(std::string_view body)
     return bandScanOf(*object);
 }
 
-// uses-cert: stamp GOLD 0232-BB14-CD3E-0E55
+// uses-cert: stamp GOLD 1134-7523-A8CA-EC05
 std::string serializeScanOutcome(const ScanOutcome& outcome)
 {
     JsonBuilder body;
@@ -214,7 +214,7 @@ std::string serializeScanOutcome(const ScanOutcome& outcome)
     return body.str();
 }
 
-// uses-cert: stamp GOLD 1FDC-7EBA-430B-E410
+// uses-cert: stamp GOLD 3759-5B72-2B16-CA17
 std::string serializeBandScan(const BandScanView& scan)
 {
     JsonBuilder body;

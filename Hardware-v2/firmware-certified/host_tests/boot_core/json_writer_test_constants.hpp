@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4FDA-C046-DEE3-4A40
+// uses-cert: stamp-file GOLD B958-BBCC-B953-6CE4
 /// @file
 /// Values used only by the tests of the JSON writer.
 #pragma once

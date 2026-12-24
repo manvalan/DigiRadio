@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C420-1E43-F06D-1880
+// uses-cert: stamp-file GOLD 6619-DE19-571B-C7BA
 /// @file
 /// Reset port that counts the calls and answers what the test scripted.
 #pragma once
@@ -12,7 +12,7 @@
 namespace api_test {
 
 /// A reset that succeeds, or answers the failure that was set.
-// uses-cert: stamp GOLD 33B6-CB28-CCF6-446A
+// uses-cert: stamp GOLD 9F76-6793-98A1-19C2
 class FakeStationReset final : public svc::IStationReset {
 public:
     /// Failure the reset answers, when set.
@@ -21,7 +21,7 @@ public:
     std::size_t resets = 0;
 
     /// Counts the call and answers the scripted outcome.
-    // uses-cert: stamp GOLD AE6F-ACF0-DD48-DE20
+    // uses-cert: stamp GOLD A980-F440-75A5-9279
     [[nodiscard]] std::expected<void, svc::StationListError> resetUnreadable(
         svc::ResetConfirmation /*confirmation*/) override
     {

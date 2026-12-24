@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3CD7-2D49-EFCB-A401
+// uses-cert: stamp-file GOLD AE25-0DC9-47FB-A05C
 /// @file
 /// Boot of the Si4684: reset, patch, application image and its
 /// configuration.
@@ -24,7 +24,7 @@ class RunningApplication;
 
 /// Brings the chip to the running application of one band. Any failure
 /// after the chip was touched leaves it held in reset.
-// uses-cert: stamp GOLD 5348-67D6-8865-A911
+// uses-cert: stamp GOLD 18F4-7FA0-61AC-96BB
 class BootLoader : public IBootStatus {
 public:
     /// The collaborators must outlive the loader. The source is asked for

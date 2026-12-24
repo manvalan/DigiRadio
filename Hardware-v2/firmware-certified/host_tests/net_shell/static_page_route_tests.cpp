@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9A20-2F29-757F-0574
+// uses-cert: stamp-file GOLD D753-997B-2206-D20D
 /// @file
 /// GET /: a small fake page, sent with its type and its encoding.
 
@@ -22,7 +22,7 @@ using namespace std::string_literals;
 constexpr std::size_t kBlock = net_shell::kPageChunkBytes.value();
 
 /// A page of one whole block and a tail, with bytes that are not text.
-// uses-cert: stamp GOLD BE8D-E400-9783-524B
+// uses-cert: stamp GOLD B4BE-E136-CA1F-177A
 std::string fakePage()
 {
     std::string bytes(kBlock, 'a');
@@ -31,14 +31,14 @@ std::string fakePage()
 }
 
 /// The route over the fake page.
-// uses-cert: stamp GOLD 33FF-4EF6-4904-AFB4
+// uses-cert: stamp GOLD B57E-BF69-7682-CEE4
 struct Rig {
     std::string page = fakePage();
     net_shell::FixedPage source{std::as_bytes(std::span{page})};
     net_shell::StaticPageRoute route{source};
     FakeHttpExchange exchange{std::string()};
 
-    // uses-cert: stamp GOLD 5AF7-0C95-7BD6-193C
+    // uses-cert: stamp GOLD BB9D-4040-BBA1-51C1
     const std::vector<std::string>& calls()
     {
         route.onRequest(exchange);
@@ -48,7 +48,7 @@ struct Rig {
 
 }  // namespace
 
-// uses-cert: stamp GOLD 9DC2-04C6-E0E2-27DD
+// uses-cert: stamp GOLD 9D34-6724-49B5-1146
 TEST(StaticPageRoute, ThePageIsSentAsGzipHtmlByteForByte)
 {
     Rig rig;
@@ -62,7 +62,7 @@ TEST(StaticPageRoute, ThePageIsSentAsGzipHtmlByteForByte)
     EXPECT_TRUE(rig.route.served());
 }
 
-// uses-cert: stamp GOLD 9C0E-AC41-1183-57CB
+// uses-cert: stamp GOLD BF48-A2DE-ADBD-62E9
 TEST(StaticPageRoute, ABlockThatCannotBeSentEndsNothing)
 {
     Rig rig;
@@ -75,7 +75,7 @@ TEST(StaticPageRoute, ABlockThatCannotBeSentEndsNothing)
     EXPECT_FALSE(rig.route.served());
 }
 
-// uses-cert: stamp GOLD D03D-EC6C-FE65-666C
+// uses-cert: stamp GOLD 8A96-9CDB-6319-474D
 TEST(StaticPageRoute, ABodyOverTheLimitOfTheRowIsRefused)
 {
     const net_shell::FixedPage source{{}};

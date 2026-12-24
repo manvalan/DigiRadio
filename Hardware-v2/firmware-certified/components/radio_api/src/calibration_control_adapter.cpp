@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4549-E1EC-53A3-8A33
+// uses-cert: stamp-file GOLD 5291-76E6-D2DF-580F
 /// @file
 /// The calibration port over the queue of the radio task.
 
@@ -17,7 +17,7 @@ static_assert(api::kAntcapRange.max == radio::kAntCapMax,
 
 /// Why the radio task did not even start the calibration: a scan holds it,
 /// or it cannot serve.
-// uses-cert: stamp GOLD 12BE-F846-3FD3-29F1
+// uses-cert: stamp GOLD 6A6F-D4A5-C674-F5B0
 api::CalibrationFailure refusalOf(const radio::RadioStatus& outcome) noexcept
 {
     const bool busy = !outcome && outcome.error() == radio::RadioError::Busy;
@@ -27,7 +27,7 @@ api::CalibrationFailure refusalOf(const radio::RadioStatus& outcome) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 4FA0-E319-67F7-49D7
+// uses-cert: stamp GOLD 8137-EB18-FE09-8524
 CalibrationControlAdapter::CalibrationControlAdapter(
     IRadioCommandQueue& queue, const core::IMonotonicClock& clock,
     const radio::IAnalogState& analog,
@@ -37,7 +37,7 @@ CalibrationControlAdapter::CalibrationControlAdapter(
 }
 
 std::expected<void, api::PortFailure>
-// uses-cert: stamp GOLD 4898-425B-C11D-9C44
+// uses-cert: stamp GOLD 18C6-952B-B900-1E90
 CalibrationControlAdapter::saveAntennaCap(
     const api::AntennaCalibration& calibration)
 {
@@ -56,7 +56,7 @@ CalibrationControlAdapter::saveAntennaCap(
 }
 
 std::expected<api::CrystalProposalView, api::CalibrationFailure>
-// uses-cert: stamp GOLD 686B-2399-D819-F5E2
+// uses-cert: stamp GOLD 5EF4-1D88-C745-8FD0
 CalibrationControlAdapter::measureCrystal(
     const api::CrystalMeasureRequest& request, core::Delay<core::ms> within)
 {
@@ -75,7 +75,7 @@ CalibrationControlAdapter::measureCrystal(
 }
 
 std::expected<api::CrystalAppliedView, api::CalibrationFailure>
-// uses-cert: stamp GOLD C4E8-3C5C-765B-5244
+// uses-cert: stamp GOLD 8E9E-0C59-F3BB-576E
 CalibrationControlAdapter::applyCrystal(const api::CrystalChange& change,
                                         core::Delay<core::ms> within)
 {
@@ -93,7 +93,7 @@ CalibrationControlAdapter::applyCrystal(const api::CrystalChange& change,
 }
 
 std::expected<radio::command::ApplyCrystal, api::CalibrationFailure>
-// uses-cert: stamp GOLD 2ECF-18BA-6B05-CF58
+// uses-cert: stamp GOLD BD91-1776-F83E-D17E
 CalibrationControlAdapter::confirmed(
     const radio::command::ApplyCrystal& command) const
 {
@@ -108,7 +108,7 @@ CalibrationControlAdapter::confirmed(
 
 std::expected<radio::CalibrationOutcome::value_type,
               api::CalibrationFailure>
-// uses-cert: stamp GOLD 7809-D449-673B-018A
+// uses-cert: stamp GOLD B03D-AB15-2C46-8BCD
 CalibrationControlAdapter::run(const radio::command::Calibration& request,
                                core::Delay<core::ms> budget)
 {

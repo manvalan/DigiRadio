@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 13F9-D3AD-0347-039E
+// uses-cert: stamp-file GOLD 8D8B-17D1-1031-F25F
 /// @file
 /// Wi-Fi settings request: flat JSON in, boot::WifiCredentials out.
 
@@ -22,14 +22,14 @@ constexpr std::string_view kSsidKey = "ssid";
 constexpr std::string_view kPasswordKey = "password";
 
 /// A refusal that has no credential rule behind it.
-// uses-cert: stamp GOLD 0D60-4ED7-773F-3C1F
+// uses-cert: stamp GOLD E518-56CC-B37A-E2C8
 std::unexpected<WifiSetFailure> refusal(WifiSetError error)
 {
     return std::unexpected(WifiSetFailure{error, std::nullopt});
 }
 
 /// True when every key of the request is one of the two known keys.
-// uses-cert: stamp GOLD E25C-540A-4D54-2ADF
+// uses-cert: stamp GOLD A28F-047B-191F-C7EF
 bool onlyKnownKeys(const std::vector<JsonField>& fields)
 {
     return std::all_of(fields.begin(), fields.end(), [](const JsonField& f) {
@@ -39,7 +39,7 @@ bool onlyKnownKeys(const std::vector<JsonField>& fields)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 88E0-9832-0E2A-CE28
+// uses-cert: stamp GOLD 0F57-37A6-8FAE-9D9E
 std::expected<boot::WifiCredentials, WifiSetFailure> parseWifiSet(
     std::string_view json)
 {

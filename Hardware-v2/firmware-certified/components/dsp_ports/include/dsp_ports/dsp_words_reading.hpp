@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7C26-406A-0F70-0445
+// uses-cert: stamp-file GOLD F627-3C11-3C28-1B6B
 /// @file
 /// The detail of a reading of the DSP, with the words of the chip.
 #pragma once
@@ -14,7 +14,7 @@
 namespace dsp_ports {
 
 /// What one status says, before it is stamped with its instant.
-// uses-cert: stamp GOLD 6954-D802-E3DD-33BB
+// uses-cert: stamp GOLD 851F-8AC9-FA7F-1BF2
 struct DspVerdict {
     /// What happened.
     diag::Outcome outcome;

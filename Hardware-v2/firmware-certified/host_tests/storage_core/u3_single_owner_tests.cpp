@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B401-E50A-2499-1716
+// uses-cert: stamp-file GOLD C0E0-1C4C-EBED-00D9
 /// @file
 /// No source outside the boot look may build a raw driver of U3: after the
 /// hand-over esp_flash is the only owner of its chip select.
@@ -25,7 +25,7 @@ constexpr auto kRawDriverSources = std::to_array<std::string_view>(
      "u3_boot_look.cpp"});
 
 /// Expects no raw driver in the file, unless it is one of the few.
-// uses-cert: stamp GOLD 1F8E-D95B-B731-9E32
+// uses-cert: stamp GOLD 8E0F-ED38-96FB-7770
 void expectNoRawDriver(const std::filesystem::path& path)
 {
     if (std::ranges::contains(kRawDriverSources,
@@ -35,7 +35,7 @@ void expectNoRawDriver(const std::filesystem::path& path)
     EXPECT_EQ(textOf(path).find("SpiNorFlash"), std::string::npos) << path;
 }
 
-// uses-cert: stamp GOLD 3A3C-9087-DD87-E9E8
+// uses-cert: stamp GOLD 7BCF-B18F-A8B6-9B2C
 TEST(U3SingleOwner, OnlyTheBootLookDrivesU3Raw)
 {
     int seen = 0;

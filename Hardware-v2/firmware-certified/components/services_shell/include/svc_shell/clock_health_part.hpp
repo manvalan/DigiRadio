@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 34F4-4752-5FA4-2402
+// uses-cert: stamp-file GOLD A492-8D24-A27C-B132
 /// @file
 /// Member "clock" of the health section of the services.
 #pragma once
@@ -16,7 +16,7 @@ namespace svc_shell {
 
 /// Shows whether the time is known, from whom, since when, and how the SNTP
 /// client is. It reads cached values only.
-// uses-cert: stamp GOLD 37A4-0A89-B92D-29F8
+// uses-cert: stamp GOLD F2E0-C712-F556-A1CD
 class ClockHealthPart final : public boot::IHealthSection {
 public:
     /// The view, the source and the monotonic clock must outlive the part.

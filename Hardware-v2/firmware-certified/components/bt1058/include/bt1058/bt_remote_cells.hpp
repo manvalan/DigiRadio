@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FCD2-4C9D-F39F-0372
+// uses-cert: stamp-file GOLD 8740-4C37-E19E-810D
 /// @file
 /// What passes between the tasks that serve the commands and the task of the
 /// BT1058: single atomic values, so that neither side waits for the other.
@@ -21,7 +21,7 @@ using SpeakerReading = boot::SpeakerReading;
 
 /// A request to open the pairing window, left by a command for the task of
 /// the module. Requests not yet taken count as one.
-// uses-cert: stamp GOLD DA16-D001-1B05-0D25
+// uses-cert: stamp GOLD 1F25-8795-1D26-8CAD
 class BtPairRequestCell {
 public:
     /// Starts with nothing asked.
@@ -40,7 +40,7 @@ private:
 
 /// The A2DP state and the pairing window, written by the task of the module
 /// and read by the commands.
-// uses-cert: stamp GOLD 7A87-F122-3CC5-482F
+// uses-cert: stamp GOLD 86CD-838A-EBD2-06B0
 class BtLinkStateCell {
 public:
     /// Starts at Unknown and Closed.
@@ -63,7 +63,7 @@ private:
 /// The state of the speaker with the instant it began, written by the task of
 /// the module and read by any task: one atomic word, so that the two always
 /// agree.
-// uses-cert: stamp GOLD D1D2-0A65-098B-F637
+// uses-cert: stamp GOLD F648-8E73-913C-F608
 class BtListeningCell final : public boot::ISpeakerReading {
 public:
     /// Starts at Unknown.

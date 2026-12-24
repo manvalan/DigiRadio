@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 20F1-D541-AE1A-5636
+// uses-cert: stamp-file GOLD 5461-93AC-DAC1-2821
 /// @file
 /// Addresses used by the tests of the advertised name.
 #pragma once

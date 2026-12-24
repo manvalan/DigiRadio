@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BCC3-C5B3-9144-F631
+// uses-cert: stamp-file GOLD A3AF-E49E-32BE-9A22
 /// @file
 /// JSON of the timer routes.
 #pragma once
@@ -18,7 +18,9 @@ namespace api {
 [[nodiscard]] std::expected<svc::SleepRequest, ApiError> parseSleepRequest(
     std::string_view body);
 
-/// {"active":…,"seconds_left":N}; active while time is left.
-[[nodiscard]] std::string serializeSleepState(core::Delay<core::s> left);
+/// {"active":…,"seconds_left":N,"minutes":M}; active while time is left.
+/// M is the length chosen, zero with no sleep.
+[[nodiscard]] std::string serializeSleepState(
+    core::Delay<core::s> left, core::Delay<svc::minute> chosen);
 
 }  // namespace api

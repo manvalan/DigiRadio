@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 12F3-46F5-88EF-1ABA
+// uses-cert: stamp-file GOLD 8B59-BD24-D011-0FAB
 /// @file
 /// Limits of the alternate frequency following.
 #pragma once

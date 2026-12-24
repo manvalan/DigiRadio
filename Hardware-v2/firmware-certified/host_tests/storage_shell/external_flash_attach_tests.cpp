@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 51B1-5279-572F-F992
+// uses-cert: stamp-file GOLD 76DE-35E2-BDD6-AC84
 /// @file
 /// Host tests of the hand-over of U3 to esp_flash over a fake of its calls.
 
@@ -22,10 +22,10 @@ using storage_test::kProbed;
 using Hz = core::Frequency<core::Hz>;
 
 /// Records the calls and fails the ones it is told to.
-// uses-cert: stamp GOLD 78C2-3E69-2163-4ABF
+// uses-cert: stamp GOLD 0E97-4835-F356-BC12
 class FakeEspFlash final : public storage_shell::IEspFlashApi {
 public:
-    // uses-cert: stamp GOLD 305A-F618-4DE8-9A29
+    // uses-cert: stamp GOLD 05CA-41AE-8083-6473
     [[nodiscard]] platform::PlatformStatus add(Hz clock) override
     {
         clocks.push_back(clock.value());
@@ -33,7 +33,7 @@ public:
         return addResult;
     }
 
-    // uses-cert: stamp GOLD 116A-0CF4-4604-66E4
+    // uses-cert: stamp GOLD 71AA-22F9-D698-92A1
     [[nodiscard]] platform::PlatformStatus init() override
     {
         calls.append("init ");
@@ -47,7 +47,7 @@ public:
         return {};
     }
 
-    // uses-cert: stamp GOLD 66E3-B584-634E-A0F7
+    // uses-cert: stamp GOLD 280B-6E59-36A4-F9D8
     [[nodiscard]] platform::PlatformResult<JedecId> readId() override
     {
         calls.append("id ");
@@ -55,7 +55,7 @@ public:
     }
 
     [[nodiscard]] platform::PlatformResult<storage::PartitionHandle>
-    // uses-cert: stamp GOLD F9A6-FC56-0493-193B
+    // uses-cert: stamp GOLD DFA8-272D-87F4-A472
     registerPartition(const core::FlashRegion& region,
                       const storage::PartitionLabel& label) override
     {
@@ -64,7 +64,7 @@ public:
         return handle;
     }
 
-    // uses-cert: stamp GOLD 3347-F1FC-FA94-168B
+    // uses-cert: stamp GOLD 3948-36F5-CF53-EC50
     void remove() override { calls.append("remove "); }
 
     std::string calls;
@@ -78,7 +78,7 @@ public:
         storage::PartitionHandle::make(&kProbed).value();
 };
 
-// uses-cert: stamp GOLD BE19-1C77-9177-C0C3
+// uses-cert: stamp GOLD AAF8-42C3-473F-5987
 TEST(ExternalFlashAttach, RegistersTheWholeU3RegionAsStorage)
 {
     FakeEspFlash api;
@@ -90,7 +90,7 @@ TEST(ExternalFlashAttach, RegistersTheWholeU3RegionAsStorage)
     EXPECT_EQ(api.registered.front().second, "storage");
 }
 
-// uses-cert: stamp GOLD 5B9D-9F8F-9B2F-BC1E
+// uses-cert: stamp GOLD EE39-8684-AF27-F3A2
 TEST(ExternalFlashAttach, HandsOverOnce)
 {
     FakeEspFlash api;
@@ -100,7 +100,7 @@ TEST(ExternalFlashAttach, HandsOverOnce)
     EXPECT_EQ(api.calls, "add init id register ");
 }
 
-// uses-cert: stamp GOLD 1A69-1E67-6520-75F4
+// uses-cert: stamp GOLD 606E-D4AF-043C-CC6A
 TEST(ExternalFlashAttach, SlowsTheClockUntilThePartInitialises)
 {
     FakeEspFlash api;
@@ -110,7 +110,7 @@ TEST(ExternalFlashAttach, SlowsTheClockUntilThePartInitialises)
     EXPECT_EQ(api.clocks, storage_test::kClocksTried);
 }
 
-// uses-cert: stamp GOLD 377B-CFFD-0836-A522
+// uses-cert: stamp GOLD 7F34-2625-D6C3-F8FA
 TEST(ExternalFlashAttach, GivesUpWhenNoClockWorks)
 {
     FakeEspFlash api;
@@ -121,7 +121,7 @@ TEST(ExternalFlashAttach, GivesUpWhenNoClockWorks)
               "add init remove add init remove add init remove ");
 }
 
-// uses-cert: stamp GOLD 4D7B-0E34-7ED8-78DE
+// uses-cert: stamp GOLD C331-5C1D-7456-3270
 TEST(ExternalFlashAttach, RegistersNothingForAnotherId)
 {
     FakeEspFlash api;
@@ -131,7 +131,7 @@ TEST(ExternalFlashAttach, RegistersNothingForAnotherId)
     EXPECT_EQ(api.calls, "add init id remove ");
 }
 
-// uses-cert: stamp GOLD 28DD-011E-5D34-6C74
+// uses-cert: stamp GOLD F10B-6815-872E-CC0E
 TEST(ExternalFlashAttach, ReleasesTheDeviceAfterEveryFailure)
 {
     FakeEspFlash api;
@@ -145,7 +145,7 @@ TEST(ExternalFlashAttach, ReleasesTheDeviceAfterEveryFailure)
     EXPECT_EQ(api.calls, "add init id remove ");
 }
 
-// uses-cert: stamp GOLD A9DE-377C-8D93-6F90
+// uses-cert: stamp GOLD 9B48-2DBE-BEA6-7ADE
 TEST(PartitionValues, RefuseWhatCannotBe)
 {
     EXPECT_FALSE(storage::PartitionHandle::make(nullptr));
@@ -154,10 +154,10 @@ TEST(PartitionValues, RefuseWhatCannotBe)
 }
 
 /// A U3 whose activity the test sets.
-// uses-cert: stamp GOLD 5709-7FD5-6863-16AC
+// uses-cert: stamp GOLD 5650-5996-D2F7-4F6E
 class FakeActivity final : public storage::IU3Activity {
 public:
-    // uses-cert: stamp GOLD D255-3ED7-4D05-ABC3
+    // uses-cert: stamp GOLD B31D-19F7-4C71-F75A
     [[nodiscard]] storage::U3Activity activity() const override
     {
         return now;
@@ -166,7 +166,7 @@ public:
     storage::U3Activity now{storage::U3Activity::Idle};
 };
 
-// uses-cert: stamp GOLD D573-A0DC-24D1-48A2
+// uses-cert: stamp GOLD 1145-D8AC-57CD-4104
 TEST(EspFlashIdentity, AsksTheDriverThatOwnsU3)
 {
     FakeEspFlash api;
@@ -177,7 +177,7 @@ TEST(EspFlashIdentity, AsksTheDriverThatOwnsU3)
     EXPECT_EQ(api.calls, "id ");
 }
 
-// uses-cert: stamp GOLD D71B-F6A2-C496-6BAF
+// uses-cert: stamp GOLD 823C-90E9-73E1-0FF7
 TEST(EspFlashIdentity, PassesOnTheFailureOfTheDriver)
 {
     FakeEspFlash api;
@@ -187,7 +187,7 @@ TEST(EspFlashIdentity, PassesOnTheFailureOfTheDriver)
     EXPECT_EQ(identity.readId().error(), PlatformError::Driver);
 }
 
-// uses-cert: stamp GOLD 6FEA-2CBA-DE8A-AB96
+// uses-cert: stamp GOLD DE9B-900E-235F-6FCB
 TEST(EspFlashIdentity, IsBusyWithoutCallingTheDriverWhileU3Erases)
 {
     FakeEspFlash api;

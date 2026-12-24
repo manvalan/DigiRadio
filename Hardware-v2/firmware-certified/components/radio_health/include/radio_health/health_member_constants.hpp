@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7952-A03A-A4BE-062C
+// uses-cert: stamp-file GOLD ECC7-93F4-871F-2FB9
 /// @file
 /// Names of the members and values of the "radio" object.
 #pragma once

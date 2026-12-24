@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0BB1-2FFB-CB2F-6DFA
+// uses-cert: stamp-file GOLD 28BA-730A-41F6-9D27
 /// @file
 /// Wait for the tune-complete flag.
 
@@ -12,7 +12,7 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 8AE4-A62C-311D-DBED
+// uses-cert: stamp GOLD FF42-9106-17D0-EE03
 StcWaiter::StcWaiter(SiTransport& transport,
                      const core::IMonotonicClock& clock,
                      IDelay& delay) noexcept
@@ -20,7 +20,7 @@ StcWaiter::StcWaiter(SiTransport& transport,
 {
 }
 
-// uses-cert: stamp GOLD 220C-14CB-BBDF-5531
+// uses-cert: stamp GOLD 7C4A-DEB8-A9F8-D055
 RadioStatus StcWaiter::wait(core::Delay<core::ms> timeout)
 {
     const core::Instant<core::ms> deadline = clock_.now() + timeout;
@@ -39,7 +39,7 @@ RadioStatus StcWaiter::wait(core::Delay<core::ms> timeout)
     return {};
 }
 
-// uses-cert: stamp GOLD 4BD8-28EC-BB13-6DFA
+// uses-cert: stamp GOLD 73FE-2527-C7AC-A592
 RadioResult<TuneProgress> StcWaiter::poll()
 {
     std::array<std::uint8_t, kStcReplyBytes> buffer{};
@@ -50,7 +50,7 @@ RadioResult<TuneProgress> StcWaiter::poll()
         });
 }
 
-// uses-cert: stamp GOLD DA50-1B15-7BC9-16FC
+// uses-cert: stamp GOLD 1C48-AAB8-195C-7450
 const core::IMonotonicClock& StcWaiter::clock() const noexcept
 {
     return clock_;

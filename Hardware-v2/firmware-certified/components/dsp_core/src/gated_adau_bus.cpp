@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C28D-7958-05ED-B094
+// uses-cert: stamp-file GOLD DFBE-CFD5-9AB0-2922
 /// @file
 /// Chip bus that transfers only with the analog supply on.
 
@@ -6,7 +6,7 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD EC5C-82FC-6535-AECF
+// uses-cert: stamp GOLD 2F4A-8A60-29A2-99AA
 std::expected<void, DspError> GatedAdauBus::write(
     std::uint16_t address, std::span<const std::uint8_t> data)
 {
@@ -16,7 +16,7 @@ std::expected<void, DspError> GatedAdauBus::write(
     return inner_.write(address, data);
 }
 
-// uses-cert: stamp GOLD D3C9-DD52-ECCB-F22F
+// uses-cert: stamp GOLD B3D2-0DD0-E35C-18DE
 std::expected<void, DspError> GatedAdauBus::read(
     std::uint16_t address, std::span<std::uint8_t> out)
 {

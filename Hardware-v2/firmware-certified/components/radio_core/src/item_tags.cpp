@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7D8D-4A16-D5FB-FBD7
+// uses-cert: stamp-file GOLD 592C-D0D1-FBAD-38FA
 /// @file
 /// Title and artist of DL Plus.
 
@@ -13,7 +13,7 @@ namespace radio {
 namespace {
 
 /// The text of one object.
-// uses-cert: stamp GOLD 3CA6-5F72-E5EA-724A
+// uses-cert: stamp GOLD 49B5-3C02-EE7B-D85B
 Utf8Text<kDlsUtf8Bytes> objectOf(std::span<const char32_t> points,
                                  const DlPlusTag& tag) noexcept
 {
@@ -31,7 +31,7 @@ Utf8Text<kDlsUtf8Bytes> objectOf(std::span<const char32_t> points,
 
 }  // namespace
 
-// uses-cert: stamp GOLD F3BE-EC7B-CB44-E3CB
+// uses-cert: stamp GOLD 50E1-8669-FBD1-9826
 ItemTags itemTagsOf(const DlsMessage& message,
                     const DlPlusCommand& command) noexcept
 {

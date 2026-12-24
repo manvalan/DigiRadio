@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5D6E-4815-8A92-AE95
+// uses-cert: stamp-file GOLD F47A-0424-4986-F558
 /// @file
 /// Host tests of the published health of the radio.
 
@@ -12,14 +12,14 @@ namespace {
 constexpr radio::StoreReport kValidStore{.state = radio::StoreState::Valid};
 
 /// A failed outcome with this reason.
-// uses-cert: stamp GOLD EBBC-38A4-8085-E757
+// uses-cert: stamp GOLD A2F6-D748-599F-65EA
 radio::RadioStatus failure(radio::RadioError error)
 {
     return std::unexpected(error);
 }
 
 /// The health after publishing a powered radio.
-// uses-cert: stamp GOLD 6077-8E7C-EB71-7596
+// uses-cert: stamp GOLD F6D2-36EA-F7F9-D994
 radio::RadioHealth published(radio::HealthBox& box)
 {
     box.publish({.analog = radio::AnalogSupply::On});
@@ -29,7 +29,7 @@ radio::RadioHealth published(radio::HealthBox& box)
 }  // namespace
 
 /// Before any command only the store is known.
-// uses-cert: stamp GOLD F0DD-02D8-294F-E000
+// uses-cert: stamp GOLD 8CC9-3454-895C-9868
 TEST(HealthBox, StartsWithTheStoreOnly)
 {
     const radio::HealthBox box{kValidStore};
@@ -40,7 +40,7 @@ TEST(HealthBox, StartsWithTheStoreOnly)
 }
 
 /// A failure stays until a command succeeds.
-// uses-cert: stamp GOLD C7D1-8682-A976-1536
+// uses-cert: stamp GOLD FF39-8358-D2BD-843E
 TEST(HealthBox, KeepsTheLastFailureUntilASuccess)
 {
     radio::HealthBox box{kValidStore};
@@ -51,7 +51,7 @@ TEST(HealthBox, KeepsTheLastFailureUntilASuccess)
 }
 
 /// A refresh reports failures and never clears one.
-// uses-cert: stamp GOLD AD30-2C9B-C6DB-550D
+// uses-cert: stamp GOLD A7CF-69A1-4866-811F
 TEST(HealthBox, NotingASuccessKeepsTheFailure)
 {
     radio::HealthBox box{kValidStore};
@@ -61,7 +61,7 @@ TEST(HealthBox, NotingASuccessKeepsTheFailure)
 }
 
 /// The analog side being off is a state, not a failure.
-// uses-cert: stamp GOLD B05D-844C-5F60-E473
+// uses-cert: stamp GOLD 842C-EAA8-350A-79FE
 TEST(HealthBox, AnalogOffClearsTheFailure)
 {
     radio::HealthBox box{kValidStore};

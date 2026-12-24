@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7CF3-EC1C-11A2-F7B8
+// uses-cert: stamp-file GOLD E76C-C4A2-1BE1-1133
 /// @file
 /// Current-password check by salted hash.
 
@@ -10,14 +10,14 @@
 
 namespace ble_maint {
 
-// uses-cert: stamp GOLD D8D0-AEBA-7AF6-9B15
+// uses-cert: stamp GOLD 1CF5-F436-6E0C-909B
 HashPasswordCheck::HashPasswordCheck(const IPasswordHasher& hasher) noexcept
     : hasher_(hasher)
 {
 }
 
 /// The derived hash is erased as soon as it has been compared.
-// uses-cert: stamp GOLD 0EF9-18BD-F865-6118
+// uses-cert: stamp GOLD 852A-3A34-476C-8714
 PasswordMatch HashPasswordCheck::matches(const MaintenancePassword& password,
                                          const PasswordRecord& record) const
 {

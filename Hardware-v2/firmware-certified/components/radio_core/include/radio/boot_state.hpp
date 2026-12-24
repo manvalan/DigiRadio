@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D9AF-414E-D8C9-B4DF
+// uses-cert: stamp-file GOLD CD7B-D20A-0C0A-F15F
 /// @file
 /// Where the boot of the chip stands.
 #pragma once
@@ -24,7 +24,7 @@ enum class BootPhase : std::uint8_t {
 };
 
 /// Value of the boot state machine.
-// uses-cert: stamp GOLD 2A3F-38B3-2573-4408
+// uses-cert: stamp GOLD A9F6-16A3-4DD5-BFF3
 class BootState {
 public:
     /// Off.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 91AC-4DDB-2018-4E7C
+// uses-cert: stamp-file GOLD 4368-DA33-F074-1321
 /// @file
 /// Check of a text that will be shown to the listener.
 #pragma once

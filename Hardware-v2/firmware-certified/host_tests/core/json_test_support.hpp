@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E178-462C-689B-FF58
+// uses-cert: stamp-file GOLD C92C-11A0-FE19-795E
 /// @file
 /// Running the recogniser with the limits of the tests.
 #pragma once
@@ -20,14 +20,14 @@ inline constexpr core::json::Limits kTestLimits{
     core::json::MemberCount::fixed(kTestMembers)};
 
 /// Checks that the text is accepted.
-// uses-cert: stamp GOLD 4E80-B883-0AA4-F140
+// uses-cert: stamp GOLD 4DA7-093B-1912-4A8D
 inline void expectValid(std::string_view text)
 {
     EXPECT_TRUE(core::json::recognize(text, kTestLimits).has_value()) << text;
 }
 
 /// Checks that the text is refused for the given reason.
-// uses-cert: stamp GOLD 791B-CA30-519B-834E
+// uses-cert: stamp GOLD D4FE-1457-E997-D108
 inline void expectRefused(std::string_view text,
                           core::json::SyntaxError reason)
 {
