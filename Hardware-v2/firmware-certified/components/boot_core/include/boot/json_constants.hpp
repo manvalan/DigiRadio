@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E16E-3F5D-D24D-1FE6
+// uses-cert: stamp-file GOLD CE8B-7A40-FC19-4B29
 /// @file
 /// Syntax tokens, member names and value names of the JSON the device sends.
 #pragma once
@@ -383,6 +383,7 @@ constexpr char kJsonScopeRelease[] = "release";
 constexpr char kJsonWaitingNone[] = "none";
 constexpr char kJsonWaitingListening[] = "listening";
 constexpr char kJsonWaitingChecks[] = "checks";
+constexpr char kJsonWaitingBoot[] = "boot";
 constexpr char kJsonWaitingSite[] = "site";
 
 /// Stable write not tried yet: the stable uptime is not reached.

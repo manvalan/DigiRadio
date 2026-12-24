@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 68E3-E218-77F0-CE14
+// uses-cert: stamp-file GOLD 6E8E-64B7-096A-F09B
 /// @file
 /// Host tests of the trial snapshot: the matured analog-on time and the
 /// pending checks, as the confirm cycle publishes them.
@@ -158,4 +158,20 @@ TEST_F(TrialSnapshotTest, ItIsReadWhileTheChecksArePublished)
     }
     writer.join();
     EXPECT_TRUE(snapshotAt(kStart).pending.empty());
+}
+
+/// A short window matured before the stable uptime waits for the boot, and
+/// only then for the site.
+// uses-cert: stamp GOLD 7A08-036E-E442-DED1
+TEST_F(TrialSnapshotTest, AShortWindowWaitsForTheBootThenForTheSite)
+{
+    selfTest_.setReport(fixtures::passedReport());
+    board_.analog.powerOn();
+    stepAt(kStart);
+    board_.progress.publishChecks(fixtures::passedReport());
+    board_.progress.publishWindow(boot::kReleaseAnalogWindow);
+    EXPECT_EQ(snapshotAt(boot_test::kJustUnderStableMs).waiting,
+              boot::TrialWaiting::Boot);
+    EXPECT_EQ(snapshotAt(boot_test::kStableMs).waiting,
+              boot::TrialWaiting::Site);
 }

@@ -34,7 +34,7 @@ struct ConfirmEvidence {
 /// domain on: one hour for a Trial, kReleaseAnalogWindow for a Release. The
 /// stable boot must be written, every check passed and the consent given. A
 /// fault rejects at once and is never waited out.
-// uses-cert: stamp GOLD 406C-992F-D993-E918
+// uses-cert: stamp GOLD C69B-A5B2-28EC-519D
 class BootConfirmPolicy {
 public:
     /// Sets the analog-on time a boot needs before it may be confirmed. A

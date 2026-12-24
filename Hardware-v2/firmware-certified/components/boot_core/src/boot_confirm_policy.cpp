@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3B4E-8D5E-3782-3F0F
+// uses-cert: stamp-file GOLD EF0B-03A3-6A87-7E0F
 /// @file
 /// Rules that turn the health and the self-test into a boot decision.
 
@@ -27,6 +27,16 @@ bool hasFault(const HealthSnapshot& health,
 bool isConnected(const HealthSnapshot& health) noexcept
 {
     return health.wifiConnected && health.httpResponding;
+}
+
+/// The site may be asked before the boot is recorded as stable: its answer
+/// only tells which window applies, and confirming still needs the record.
+// uses-cert: stamp GOLD 7803-6B0C-5DBF-786E
+bool ripe(const HealthSnapshot& health, const SelfTestReport& report,
+          const ConfirmEvidence& evidence, core::Delay<core::s> window) noexcept
+{
+    return !hasFault(health, report) && evidence.analogOn >= window
+           && isConnected(health) && report.allPassed();
 }
 
 }  // namespace
@@ -61,12 +71,12 @@ bool BootConfirmPolicy::isReady(const HealthSnapshot& health,
     return meets(health, report, evidence, analogWindow_);
 }
 
-// uses-cert: stamp GOLD B2C8-852C-E4A8-4F76
+// uses-cert: stamp GOLD 70B5-6A4D-3C89-851B
 bool BootConfirmPolicy::isReadyToAsk(
     const HealthSnapshot& health, const SelfTestReport& report,
     const ConfirmEvidence& evidence) const noexcept
 {
-    return meets(health, report, evidence, kReleaseAnalogWindow);
+    return ripe(health, report, evidence, kReleaseAnalogWindow);
 }
 
 // uses-cert: stamp GOLD 8F0B-2696-F1D3-41DD
@@ -78,15 +88,14 @@ core::Delay<core::s> BootConfirmPolicy::windowOf(
 }
 
 /// The same conditions for both windows: a NotRun check never passes.
-// uses-cert: stamp GOLD FD82-49A0-F105-44F4
+// uses-cert: stamp GOLD 2AC0-E2D3-2A2D-922A
 bool BootConfirmPolicy::meets(const HealthSnapshot& health,
                               const SelfTestReport& report,
                               const ConfirmEvidence& evidence,
                               core::Delay<core::s> window) const noexcept
 {
-    return !hasFault(health, report) && evidence.analogOn >= window
-           && evidence.stableWrite == StableWrite::Recorded
-           && isConnected(health) && report.allPassed();
+    return ripe(health, report, evidence, window)
+           && evidence.stableWrite == StableWrite::Recorded;
 }
 
 }  // namespace boot

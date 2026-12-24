@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C324-48BE-D55A-A3B5
+// uses-cert: stamp-file GOLD DDF3-1652-5CC7-EAAF
 /// @file
 /// Host tests of the short window for a release Michele already tried:
 /// the scope of a site verdict, the kind of a version and the windows.
@@ -164,4 +164,32 @@ TEST(ReleaseWindow, EachScopeHasItsWindow)
               boot::kReleaseAnalogWindow);
     EXPECT_EQ(policy.windowOf(boot::ConsentScope::Trial),
               boot::kConfirmAnalogWindow);
+}
+
+// The site is asked once the short window is matured, before the boot is
+// recorded as stable: so the page sees the short window, not the hour.
+// uses-cert: stamp GOLD 608A-4E62-6A68-854C
+TEST(ReleaseWindow, TheSiteIsAskedBeforeTheStableRecord)
+{
+    const boot::BootConfirmPolicy policy{boot::kConfirmAnalogWindow};
+    const boot::ConfirmEvidence early{boot::kReleaseAnalogWindow,
+                                      boot::ConfirmConsent::Withheld,
+                                      boot::ConsentScope::Trial,
+                                      boot::StableWrite::Pending};
+    EXPECT_TRUE(
+        policy.isReadyToAsk(healthyBoard(), fixtures::passedReport(), early));
+}
+
+// Without the stable record a release consent still waits.
+// uses-cert: stamp GOLD 2B6F-0A53-B1A1-FBF0
+TEST(ReleaseWindow, AReleaseWaitsForTheStableRecord)
+{
+    const boot::BootConfirmPolicy policy{boot::kConfirmAnalogWindow};
+    const boot::ConfirmEvidence early{boot::kReleaseAnalogWindow,
+                                      boot::ConfirmConsent::Granted,
+                                      boot::ConsentScope::Release,
+                                      boot::StableWrite::Pending};
+    EXPECT_EQ(
+        policy.evaluate(healthyBoard(), fixtures::passedReport(), early),
+        boot::ConfirmDecision::Wait);
 }

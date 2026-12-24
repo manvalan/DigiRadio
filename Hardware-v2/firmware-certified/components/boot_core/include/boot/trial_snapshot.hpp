@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ACA6-8AA8-65A5-F929
+// uses-cert: stamp-file GOLD 32B0-CF5B-B9E9-9A1E
 /// @file
 /// How far the trial of the running image has gone, read from what the
 /// confirm task publishes, so that any task may ask.
@@ -18,9 +18,9 @@ namespace boot {
 
 /// What the trial still waits for, the first missing in this order: None
 /// once confirmed; Listening, analog-on time (the radio never powers the
-/// analog side on to confirm itself); Checks, a check not passed; Site, the
-/// consent.
-enum class TrialWaiting : std::uint8_t { None, Listening, Checks, Site };
+/// analog side on to confirm itself); Checks, a check not passed; Boot, the
+/// uptime that proves the boot holds; Site, the consent.
+enum class TrialWaiting : std::uint8_t { None, Listening, Checks, Boot, Site };
 
 /// The trial at one instant. A confirmed image reads as a matured window
 /// with nothing pending.
