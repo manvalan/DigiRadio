@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8B50-4C95-A88A-335A
+// uses-cert: stamp-file GOLD 7FC8-E4EA-E4CC-633D
 /// @file
 /// ILittleFsApi over esp_littlefs on the block device of U3, with no
 /// esp_flash and no SPI peripheral. Target only.
@@ -12,7 +12,7 @@ namespace storage_shell {
 
 /// The calls of the volume on the one block device of U3. Any other
 /// partition handle is Denied.
-// uses-cert: stamp GOLD D624-32DB-F317-B6C5
+// uses-cert: stamp GOLD E5FA-EBFD-D0B2-5DB7
 class IdfLittleFsBlockdevApi final : public ILittleFsApi {
 public:
     /// Both must outlive the calls.
@@ -36,7 +36,8 @@ public:
         const storage::PartitionHandle& partition,
         const core::FlashRegion& block) override;
 
-    /// esp_littlefs_format_blockdev.
+    /// Writes an empty volume through the library; only LittleFsVolume
+    /// calls it, after its own erase.
     [[nodiscard]] platform::PlatformStatus formatEmpty(
         const storage::PartitionHandle& partition) override;
 

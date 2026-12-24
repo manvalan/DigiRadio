@@ -27,14 +27,14 @@ std::uint64_t deviceAddress(core::FlashOffset at)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 4838-DCA4-F108-76A1
+// uses-cert: stamp GOLD 2AE2-C898-70F5-7BE1
 platform::PlatformResult<core::FlashRegion> IdfLittleFsBlockdevApi::extent(
     const storage::PartitionHandle& partition) const
 {
     return ours(partition).transform([] { return storage::kU3FsRegion; });
 }
 
-// uses-cert: stamp GOLD C827-B254-7BD6-9810
+// uses-cert: stamp GOLD 3AD7-E839-D8E4-B63A
 platform::PlatformStatus IdfLittleFsBlockdevApi::read(
     const storage::PartitionHandle& partition, core::FlashOffset at,
     std::span<std::uint8_t> out) const
@@ -43,7 +43,7 @@ platform::PlatformStatus IdfLittleFsBlockdevApi::read(
         [&] { return ops_.read(deviceAddress(at), out); });
 }
 
-// uses-cert: stamp GOLD FEA7-F47A-87D9-99A9
+// uses-cert: stamp GOLD A021-FB55-C23A-0257
 platform::PlatformStatus IdfLittleFsBlockdevApi::erase(
     const storage::PartitionHandle& partition, const core::FlashRegion& block)
 {
@@ -53,7 +53,7 @@ platform::PlatformStatus IdfLittleFsBlockdevApi::erase(
     });
 }
 
-// uses-cert: stamp GOLD 49AA-25F8-2179-2803
+// uses-cert: stamp GOLD 10A1-3A09-FB78-390A
 platform::PlatformStatus IdfLittleFsBlockdevApi::formatEmpty(
     const storage::PartitionHandle& partition)
 {
@@ -62,7 +62,7 @@ platform::PlatformStatus IdfLittleFsBlockdevApi::formatEmpty(
     });
 }
 
-// uses-cert: stamp GOLD 0F71-CF6F-F161-2CC9
+// uses-cert: stamp GOLD 42F3-89A6-1242-9E95
 platform::PlatformStatus IdfLittleFsBlockdevApi::mount(
     const storage::PartitionHandle& partition)
 {
@@ -75,7 +75,7 @@ platform::PlatformStatus IdfLittleFsBlockdevApi::mount(
     });
 }
 
-// uses-cert: stamp GOLD 70F7-449B-0502-2305
+// uses-cert: stamp GOLD 6296-5A05-D6A9-8EAF
 platform::PlatformStatus IdfLittleFsBlockdevApi::unmount(
     const storage::PartitionHandle& partition)
 {
@@ -85,7 +85,7 @@ platform::PlatformStatus IdfLittleFsBlockdevApi::unmount(
     });
 }
 
-// uses-cert: stamp GOLD 15B4-0050-2243-AD92
+// uses-cert: stamp GOLD F637-569A-461A-B1B5
 platform::PlatformResult<storage::FsUsage> IdfLittleFsBlockdevApi::usage(
     const storage::PartitionHandle& partition) const
 {
@@ -107,7 +107,7 @@ platform::PlatformResult<storage::FsUsage> IdfLittleFsBlockdevApi::usage(
     return *usage;
 }
 
-// uses-cert: stamp GOLD 84DA-E9CF-369C-7FFB
+// uses-cert: stamp GOLD 64B6-6095-158D-4FCA
 platform::PlatformStatus IdfLittleFsBlockdevApi::ours(
     const storage::PartitionHandle& partition) const
 {

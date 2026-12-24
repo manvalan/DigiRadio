@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 86F2-1074-A202-1F6C
+// uses-cert: stamp-file GOLD F287-B45F-AEF0-09AE
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -62,7 +62,7 @@
 #include "audio_wiring.hpp"
 #include "battery_routes.hpp"
 #include "bt_speaker_side.hpp"
-#include "u3_wiring.hpp"
+#include "fs_wiring.hpp"
 #include "station_routes.hpp"
 #include "system_routes.hpp"
 #include "platform_side.hpp"

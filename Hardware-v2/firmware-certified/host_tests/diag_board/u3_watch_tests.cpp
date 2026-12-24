@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 118C-D1AB-A775-BCC3
+// uses-cert: stamp-file GOLD DE23-676E-57A7-1A50
 /// @file
 /// Host tests of the verdict of U3 after the boot, over the real filesystem
 /// service on a fake volume.
@@ -22,6 +22,7 @@
 #include "fake_fs_volume.hpp"
 #include "fake_ota_state.hpp"
 #include "file_store_test_constants.hpp"
+#include "service_layers.hpp"
 #include "storage/external_flash_identity.hpp"
 #include "storage/fs_service.hpp"
 #include "storage/fs_task_constants.hpp"
@@ -49,7 +50,7 @@ struct FakeStorage {
 };
 
 /// The watch over a service whose volume is a fake.
-// uses-cert: stamp GOLD 6C5F-AAB4-3BD9-9333
+// uses-cert: stamp GOLD 7BEE-F16F-233B-DAB9
 struct Rig {
     // uses-cert: stamp GOLD 786D-534E-997F-C2F5
     Rig()
@@ -78,11 +79,11 @@ struct Rig {
     /// Makes the mount forget its volume and records the probe again over
     /// a blank one. No path of the service leads from a mounted volume to a
     /// format: this reaches it, to hold the latch in that state too.
-    // uses-cert: stamp GOLD 1274-84FA-2AE2-7A55
+    // uses-cert: stamp GOLD CBE7-D829-DC72-022C
     void bootAgainBlank(const storage::U3Look& look)
     {
-        std::destroy_at(&mount);
-        std::construct_at(&mount, fakes.volume);
+        std::destroy_at(&layers.mount);
+        std::construct_at(&layers.mount, fakes.volume);
         makeBlank();
         service.start(look.probe);
         static_cast<void>(service.step());
@@ -117,12 +118,11 @@ struct Rig {
     }
 
     FakeStorage fakes;
-    storage::FsMount mount{fakes.volume};
-    storage::FileStore files{fakes.io, fakes.volume};
-    storage::FsService service{{.mount = mount, .files = files,
-                                .volume = fakes.volume,
-                                .io = fakes.io, .ota = fakes.ota,
-                                .jobs = fakes.jobs}};
+    storage_test::ServiceLayers layers{fakes.volume, fakes.io};
+    storage::FsService service{
+        {.mount = layers.mount, .files = layers.files,
+         .volume = fakes.volume, .io = fakes.io, .ota = fakes.ota,
+         .jobs = fakes.jobs, .access = layers.access}};
     diag::FlashU3Check flash;
     FakeIdentity identity;
     diag::U3Watch watch{flash, service, identity};
