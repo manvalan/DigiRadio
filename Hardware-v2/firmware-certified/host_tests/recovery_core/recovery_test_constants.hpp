@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D554-3CFE-45D2-0EDE
+// uses-cert: stamp-file GOLD C3D1-A8AF-C168-73FD
 /// @file
 /// Values of the host tests of recovery_core.
 #pragma once
@@ -47,7 +47,7 @@ constexpr std::array<std::string_view, 4> kRefusedDigests = {
     "0gff0123456789abcdef0123456789abcdef0123456789abcdef0123456789ab"};
 
 /// A length an image may have.
-constexpr core::Size<core::bytes> kImageBytes{0x30000};
+constexpr core::Size<core::bytes> kImageBytes{0x2A123};
 
 /// The whole slot, the largest image.
 constexpr core::Size<core::bytes> kSlotBytes{0x400000};
@@ -67,5 +67,37 @@ constexpr std::uint8_t kOneAttempt = 1;
 
 /// Every try allowed for one digest.
 constexpr std::uint8_t kAllAttempts = 3;
+
+}  // namespace recovery_test
+
+namespace recovery_test {
+
+/// Length of the image the tests build, as a count.
+constexpr std::size_t kImageLength = 0x2A123;
+
+/// Where its marker sits: across an edge of 64 KB.
+constexpr std::size_t kMarkerAt = 0x1FFF5;
+
+/// Where a byte of its body is changed.
+constexpr std::size_t kBodyByte = 0x12345;
+
+/// Where the magic of the app descriptor starts.
+constexpr std::size_t kDescriptorAt = 32;
+
+/// The magic of an image and of its app descriptor, as they are in flash.
+constexpr std::byte kImageMagicByte{0xE9};
+constexpr std::array<std::byte, 4> kDescriptorBytes = {
+    std::byte{0x32}, std::byte{0x54}, std::byte{0xCD}, std::byte{0xAB}};
+
+/// A byte of an erased flash.
+constexpr std::byte kErased{0xFF};
+
+/// A byte of the body of the image.
+constexpr std::byte kBodyFill{0x5C};
+
+/// The hash of the fake SHA-256: FNV-1a on 64 bits.
+constexpr std::uint64_t kFnvBasis = 0xCBF29CE484222325U;
+constexpr std::uint64_t kFnvPrime = 0x100000001B3U;
+constexpr std::size_t kByteBits = 8;
 
 }  // namespace recovery_test

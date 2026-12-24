@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD E096-8D60-D548-8BF2
+// uses-cert: stamp-file GOLD E463-739E-21FD-10B3
 /// @file
 /// Every value of the installer of the recovery image.
 #pragma once
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <string_view>
@@ -55,5 +56,20 @@ struct InstallAttemptsRange {
     static constexpr std::uint8_t kMin = 0;
     static constexpr std::uint8_t kMax = kInstallAttemptsMax;
 };
+
+}  // namespace recovery
+
+namespace recovery {
+
+/// First byte of an ESP-IDF application image (esp_image_header_t).
+constexpr std::byte kImageMagic{0xE9};
+
+/// Where the app descriptor starts: after the image header and the header of
+/// the first segment. A slot without its magic there reads as empty.
+constexpr std::size_t kAppDescriptorOffset = 32;
+
+/// Magic of the app descriptor, 0xABCD5432, as it lies in flash.
+constexpr std::array<std::byte, 4> kAppDescriptorMagic = {
+    std::byte{0x32}, std::byte{0x54}, std::byte{0xCD}, std::byte{0xAB}};
 
 }  // namespace recovery
