@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 65BD-1F67-4043-4827
+// uses-cert: stamp-file GOLD 296D-065D-7183-1393
 /// @file
 /// The conversation with a powered BT1058, with no input or output.
 #pragma once
@@ -8,6 +8,7 @@
 #include <string_view>
 
 #include "bt1058/bt_command_channel.hpp"
+#include "bt1058/bt_dsp_clock_view.hpp"
 #include "bt1058/bt_event.hpp"
 #include "bt1058/bt_link_features.hpp"
 #include "bt1058/bt_link_watch.hpp"
@@ -29,6 +30,15 @@ struct BtSessionFeatures {
     BtSpeakerJob job;
 };
 
+/// What the session stands in at one tick, outside the module itself.
+// uses-cert: stamp GOLD CB10-E4D9-8F0E-45B1
+struct BtConditions {
+    /// Phase of the power sequence.
+    BtPhase phase;
+    /// Audio clock the DSP gives the module.
+    DspClock dsp;
+};
+
 /// Decides what to say to the module and takes in what it says, on the
 /// instant it is given. The caller reads the lines, writes the ones of
 /// nextLine() and tells the phase of the power sequence. One command is in
@@ -37,14 +47,16 @@ struct BtSessionFeatures {
 /// then it alone writes: no ping, query or pairing line. When the settings
 /// are done the pairing window is closed once. Off, ResetLow and NoAnswer
 /// drop the pairing window.
-// uses-cert: stamp GOLD 0C72-0FE5-B904-5434
+// uses-cert: stamp GOLD 80D3-262B-C9A6-CD4D
 class BtModuleSession {
 public:
     /// Takes in one line of the module.
     void onEvent(const BtEvent& event, core::Instant<core::ms> now);
 
-    /// Moves on to the time and to the phase of the power sequence.
-    void tick(core::Instant<core::ms> now, BtPhase phase);
+    /// Moves on to the time, to the phase of the power sequence and to the
+    /// audio clock of the DSP. Without that clock no line of the settings
+    /// goes out, the ping goes on and the status is WaitingDsp.
+    void tick(core::Instant<core::ms> now, BtConditions at);
 
     /// The line to write now, when there is one: settings first, then the
     /// pairing window, then the query of the A2DP state every

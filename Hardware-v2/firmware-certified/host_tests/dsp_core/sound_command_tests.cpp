@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8235-CB99-5D4B-9C4E
+// uses-cert: stamp-file GOLD F11D-B247-81FC-F36B
 /// @file
 /// Host tests of the loudness and output mute commands through the task.
 
@@ -7,6 +7,7 @@
 #include <cstdint>
 #include <vector>
 
+#include "dsp/audio_constants.hpp"
 #include "dsp/dsp_task_tick.hpp"
 #include "dsp_test_constants.hpp"
 #include "safeload_log.hpp"
@@ -20,18 +21,17 @@ using dsp::test::wordsOf;
 
 }  // namespace
 
-/// Off holds the loudness at 0 dB, also while the volume changes.
-// uses-cert: stamp GOLD 1BFA-DD97-5362-B8C3
+/// Off holds the loudness at the word the program ships, and a volume
+/// change does not touch it.
+// uses-cert: stamp GOLD 731C-92DE-C04C-4E00
 TEST(SoundCommand, LoudnessOffStaysFlatAcrossVolumeChanges)
 {
     TaskBench bench;
     ASSERT_TRUE(bench.served(dsp::SetLoudness{dsp::LoudnessMode::Off}));
     ASSERT_TRUE(bench.served(dsp::SetVolumeDb{dsp::test::kMidDb}));
     const auto levels = wordsOf(bench.board.bus, dsp::test::kLoudnessCell);
-    ASSERT_FALSE(levels.empty());
-    for (const std::int32_t word : levels) {
-        EXPECT_EQ(word, dsp::test::kUnityCell);
-    }
+    ASSERT_EQ(levels.size(), 1U);
+    EXPECT_EQ(levels.front(), dsp::kLoudnessFlat);
 }
 
 /// On again, the loudness follows the volume the chip holds.

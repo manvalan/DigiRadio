@@ -60,7 +60,7 @@ enum class ProfileError : std::uint8_t { LockedStage };
 
 /// A valid profile: the locked stage is the one of the program, and a band
 /// without gain is the factory stage.
-// uses-cert: stamp GOLD CD9D-A6F0-5577-5362
+// uses-cert: stamp GOLD 0266-2C07-B8E1-0EFF
 class SoundProfile {
 public:
     /// The profile of those parts, or why they are refused.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FAC4-69DA-D441-4A46
+// uses-cert: stamp-file GOLD 1972-3D20-4370-41E6
 /// @file
 /// Periodic service of the BT1058.
 
@@ -80,12 +80,12 @@ void Bt1058Service::tick(core::Instant<core::ms> now)
     }
 }
 
-// uses-cert: stamp GOLD 4614-55A3-6007-C084
+// uses-cert: stamp GOLD B330-6962-A800-77CD
 void Bt1058Service::advance(core::Instant<core::ms> now)
 {
     // Read before the state: a supply just raised is not yet On.
-    const core::PowerEpoch epoch = parts_.analog.powerEpoch();
-    const AnalogState analog = parts_.analog.analog(now);
+    const core::PowerEpoch epoch = parts_.views.analog.powerEpoch();
+    const AnalogState analog = parts_.views.analog.analog(now);
     const bool on = analog == AnalogState::On;
     if (on && seenOn_ && *seenOn_ != epoch) {
         // Cut and raised between two ticks: the Off that nobody saw.
@@ -96,7 +96,7 @@ void Bt1058Service::advance(core::Instant<core::ms> now)
     publish();
 }
 
-// uses-cert: stamp GOLD A208-50E4-1A48-806F
+// uses-cert: stamp GOLD 4476-8437-FD20-63D9
 void Bt1058Service::stepWith(AnalogState analog, core::Instant<core::ms> now)
 {
     // Before any byte, and before the pins move.
@@ -107,11 +107,11 @@ void Bt1058Service::stepWith(AnalogState analog, core::Instant<core::ms> now)
     // window just asked for is dropped at once.
     parts_.mail.pairRequest.passTo(session_, now);
     parts_.mail.jobs.exchange(session_.job());
-    session_.tick(now, sequencer_.phase());
+    session_.tick(now, {sequencer_.phase(), parts_.views.dsp.dspClock()});
     writeNextLine(now);
 }
 
-// uses-cert: stamp GOLD 68E5-A699-3B73-BC00
+// uses-cert: stamp GOLD 8A34-E6B0-40E0-AD11
 void Bt1058Service::shutDown()
 {
     serial_.follow(AnalogState::Off);
@@ -119,6 +119,7 @@ void Bt1058Service::shutDown()
     parts_.pins.set(BtPin::SysCtrl, BtPinMode::Float);
     parts_.status.set(boot::BtStatus::Stopped);
     parts_.records.link.set(A2dpState::Unknown, BtPairingState::Closed);
+    parts_.status.reportStream({});
     run_ = Run::Stopped;
 }
 
@@ -140,12 +141,14 @@ void Bt1058Service::listen(AnalogState analog, core::Instant<core::ms> now)
     }
 }
 
-// uses-cert: stamp GOLD 92E3-6A46-A654-C581
+// uses-cert: stamp GOLD A490-E176-F690-0847
 void Bt1058Service::publish()
 {
     parts_.status.set(session_.status(sequencer_.phase()));
     const BtLinkFeatures& features = session_.features();
-    parts_.records.link.set(features.a2dp(), features.pairing().state());
+    parts_.records.link.set(features.tracker().state(),
+                            features.pairing().state());
+    parts_.status.reportStream(features.tracker().stream());
 }
 
 // uses-cert: stamp GOLD E472-FD8B-88A3-C3E2

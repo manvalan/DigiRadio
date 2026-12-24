@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1AB5-2D91-2215-CCCD
+// uses-cert: stamp-file GOLD 1631-7D07-85F0-D3C2
 /// @file
 /// The real confirm cycle over a filled registry, for the tests of the
 /// peripherals in the self-test.
@@ -74,10 +74,12 @@ struct BootSide {
 
 /// The real confirm cycle over the registry, on a board with the analog
 /// domain on since the boot, the consent given and the link up.
-// uses-cert: stamp GOLD E008-F3C2-C178-EBB6
+// uses-cert: stamp GOLD F18B-5D94-B445-FFF3
 struct CycleRig {
-    // uses-cert: stamp GOLD 89FD-A57D-8038-7C6A
-    CycleRig()
+    // uses-cert: stamp GOLD B2F7-934F-FDB5-0C1D
+    explicit CycleRig(
+        std::size_t skipped = diag::kPeripheralCheckCount)
+        : filled{skipped}
     {
         board.conditions.stability.record(boot::StableWrite::Recorded);
         board.conditions.arrange(test_time::at(core::Delay<core::ms>{0}));

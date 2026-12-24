@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A9A2-BE85-F3BD-F567
+// uses-cert: stamp-file GOLD 4AE8-27E9-692F-A7B0
 /// @file
 /// Tests of the changes to the profile of the source in use.
 #include <gtest/gtest.h>
@@ -49,12 +49,12 @@ TEST(ProfilePatching, AnEmptyPatchChangesNothing)
               shapedProfile());
 }
 
-// uses-cert: stamp GOLD CB2A-6C65-CFD7-BF2D
+// uses-cert: stamp GOLD 0965-3850-3D37-B8BC
 TEST(ProfilePatching, EachPresentFieldIsTaken)
 {
     ProfilePatch patch = levelPatch();
     patch.stages[kChangedStage] = testBand();
-    patch.loudness = core::LoudnessMode::Off;
+    patch.loudness = core::LoudnessMode::On;
     patch.bass = core::BassEnhancer{core::BassEnhancerMode::Off,
                                     kPlain.bass().intensity};
 
@@ -63,7 +63,7 @@ TEST(ProfilePatching, EachPresentFieldIsTaken)
     ASSERT_TRUE(next.has_value());
     EXPECT_EQ(next->stage(changedStage()), core::EqStage{testBand()});
     EXPECT_EQ(next->level(), *patch.level);
-    EXPECT_EQ(next->loudness(), core::LoudnessMode::Off);
+    EXPECT_EQ(next->loudness(), core::LoudnessMode::On);
     EXPECT_EQ(next->bass(), *patch.bass);
 }
 

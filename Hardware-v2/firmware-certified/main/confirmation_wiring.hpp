@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 638A-E831-5579-868B
+// uses-cert: stamp-file GOLD 0E49-3A3B-5434-00CE
 /// @file
 /// Composition of the confirmation of the running image: its gate, the
 /// analog evidence, the site consent and the trial progress.
@@ -10,10 +10,13 @@
 #include "boot/confirm_section.hpp"
 #include "boot/consent_endpoint.hpp"
 #include "boot/ram_confirm_consent.hpp"
+#include "boot/reject_restart.hpp"
 #include "boot/site_consent_hook.hpp"
 #include "boot/stability_record.hpp"
 #include "boot_shell/idf_boot_state_query.hpp"
 #include "boot_shell/idf_image_digest.hpp"
+#include "boot_shell/nvs_reject_restart_note.hpp"
+#include "composition/late_restart_quiet.hpp"
 #include "core/monotonic_clock.hpp"
 #include "diag_api/board_trial_progress.hpp"
 #include "site_reading.hpp"
@@ -22,10 +25,22 @@ namespace firmware {
 
 struct StorageSeams;
 
+/// The one restart of a trial image whose rejection failed: its mute and
+/// analog off, its note in NVS and the decision over them.
+// uses-cert: stamp GOLD 077B-3233-A987-0919
+struct RejectFallback {
+    /// Mute, attached once the services exist, and the analog gate.
+    composition::LateRestartQuiet quiet;
+    /// Note of the restart in the boot guard's namespace.
+    boot_shell::NvsRejectRestartNote note;
+    /// The decision, taken by the confirm task.
+    boot::RejectRestart restart;
+};
+
 /// State of the running image, the progress of its confirmation and the
 /// stable boot write, which the confirm task shares with the consent route
 /// and the health card.
-// uses-cert: stamp GOLD C293-1981-8FC2-5DDD
+// uses-cert: stamp GOLD A294-D42B-382B-7422
 struct ConsentGate {
     /// Read-only state of the running image.
     boot_shell::IdfBootStateQuery image;
@@ -39,17 +54,19 @@ struct ConsentGate {
     boot_shell::IdfImageDigest digest{};
     /// Approval of the release site, its cell read by the confirm task.
     SiteReading site;
+    /// Restart after a failed rejection.
+    RejectFallback fallback;
 };
 
 /// What the confirmation of the image waits for, and how it is shown and
 /// given: the analog-on window, the consent, its route, the site, the health
 /// member and the trial progress of the version route.
-// uses-cert: stamp GOLD 49FC-49C2-CC70-0EDD
+// uses-cert: stamp GOLD 3CF6-4F1B-FE67-20F1
 struct Confirmation {
     /// Builds the confirmation over the storage seams, the board clock and
     /// the analog gate.
     Confirmation(StorageSeams& storage, const core::IMonotonicClock& clock,
-                 const platform::AnalogGate& analogGate);
+                 platform::AnalogGate& analogGate);
 
     /// Consent of this boot, kept in RAM only.
     boot::RamConfirmConsent consent;

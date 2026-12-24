@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E306-549B-476F-75C2
+// uses-cert: stamp-file GOLD FFAA-53BE-244F-BD52
 /// @file
 /// Host tests of the boot loop guard that counts abnormal resets in a row.
 
@@ -13,6 +13,7 @@
 #include "boot/reset_history.hpp"
 #include "boot/reset_reason.hpp"
 #include "fakes.hpp"
+#include "test_constants.hpp"
 
 namespace {
 
@@ -92,11 +93,11 @@ TEST_F(BootLoopGuardTest, UnknownResetCountsAsAbnormal)
               boot::GuardAction::GoToSafe);
 }
 
-// uses-cert: stamp GOLD 813C-C46C-B5A5-2B0C
-TEST_F(BootLoopGuardTest, BrownoutCountsAsAbnormal)
+// uses-cert: stamp GOLD B89A-9FC4-0686-0D17
+TEST_F(BootLoopGuardTest, WatchdogBootAtTheLimitGoesToSafe)
 {
-    repeatBoots(history_, boot::ResetKind::Brownout, kBootsBelowLimit);
-    EXPECT_EQ(bootAfter(history_, boot::ResetKind::Brownout).action(),
+    repeatBoots(history_, boot::ResetKind::Watchdog, kBootsBelowLimit);
+    EXPECT_EQ(bootAfter(history_, boot::ResetKind::Watchdog).action(),
               boot::GuardAction::GoToSafe);
 }
 
@@ -208,15 +209,32 @@ TEST_F(BootLoopGuardTest, ThreeResetPressesDoNotGoToSafe)
               boot::GuardAction::ContinueBoot);
 }
 
-/// Three brownouts in a row do send the device to the safe image: a brownout
-/// is a fault that can repeat on every boot.
-// uses-cert: stamp GOLD 16B1-0041-9751-BA51
-TEST_F(BootLoopGuardTest, ThreeBrownoutsGoToSafe)
+/// A brownout is a power event, not a fault of the image: three in a row,
+/// and many more, leave the board on the working firmware.
+// uses-cert: stamp GOLD AF56-4F86-B90F-8816
+TEST_F(BootLoopGuardTest, BrownoutsInARowStayInWork)
 {
     const boot::ResetKind brownout =
         boot::mapResetReason(boot::RawResetReason::Brownout);
-    repeatBoots(history_, brownout, kBootsBelowLimit);
-    EXPECT_EQ(bootAfter(history_, brownout).action(),
+    for (std::size_t boot = 0; boot < boot_test::kManyBoots; ++boot) {
+        EXPECT_EQ(bootAfter(history_, brownout).action(),
+                  boot::GuardAction::ContinueBoot);
+    }
+    EXPECT_EQ(history_.abnormalCount().value(), 0);
+}
+
+/// Brownouts between panics neither add to the count nor clear it.
+// uses-cert: stamp GOLD 2527-18C8-B02E-B94F
+TEST_F(BootLoopGuardTest, OnlyPanicsCountInAMixedSequence)
+{
+    repeatBoots(history_, boot::ResetKind::Panic, 1);
+    repeatBoots(history_, boot::ResetKind::Brownout,
+                boot::kMaxAbnormalResets);
+    EXPECT_EQ(bootAfter(history_, boot::ResetKind::Panic).action(),
+              boot::GuardAction::ContinueBoot);
+    repeatBoots(history_, boot::ResetKind::Brownout, 1);
+    EXPECT_EQ(history_.abnormalCount().value(), kBootsBelowLimit);
+    EXPECT_EQ(bootAfter(history_, boot::ResetKind::Panic).action(),
               boot::GuardAction::GoToSafe);
 }
 

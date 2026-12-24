@@ -6,6 +6,7 @@ idf_component_register(
         "src/idf_ota_sink.cpp"
         "src/idf_boot_control.cpp"
         "src/nvs_reset_history.cpp"
+        "src/nvs_reject_restart_note.cpp"
         "src/idf_boot_button.cpp"
         "src/idf_ota_api.cpp"
         "src/idf_boot_state_query.cpp"

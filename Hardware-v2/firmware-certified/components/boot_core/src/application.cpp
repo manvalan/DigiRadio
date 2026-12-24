@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D689-889F-3A87-9A8F
+// uses-cert: stamp-file GOLD 968C-CC55-D548-0CF3
 /// @file
 /// Start order of the boot path, in the order the boot must follow.
 
@@ -49,10 +49,12 @@ Application::Application(Services services) noexcept
 {
 }
 
-// uses-cert: stamp GOLD 2B50-F946-EF57-1748
+// uses-cert: stamp GOLD AB10-4D94-4042-3424
 std::expected<StartOutcome, BootError> Application::startOrder()
 {
     services_.guard.recordBoot();
+    const BrownoutSources& drops = services_.recovery.brownouts;
+    drops.tally.recordBoot(drops.resets, drops.log);
     const bool buttonAsksSafe = runRecoveryWindow();
     const bool guardAsksSafe =
         services_.guard.action() == GuardAction::GoToSafe;

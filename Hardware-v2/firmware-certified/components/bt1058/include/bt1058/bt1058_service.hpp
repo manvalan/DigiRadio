@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 12A1-DB61-D1A6-1025
+// uses-cert: stamp-file GOLD 58B0-BB8C-E410-7CB2
 /// @file
 /// Periodic service of the BT1058: the UART, the pins and the status around
 /// the power sequencer and the module session.
@@ -8,6 +8,7 @@
 #include <optional>
 
 #include "bt1058/bt_analog_view.hpp"
+#include "bt1058/bt_dsp_clock_view.hpp"
 #include "bt1058/bt_job_board.hpp"
 #include "bt1058/bt_line_assembler.hpp"
 #include "bt1058/bt_module_session.hpp"
@@ -44,8 +45,17 @@ struct BtServiceRecords {
     IBtProfileMemo* profileMemo = nullptr;
 };
 
+/// What the service only looks at, outside the module.
+// uses-cert: stamp GOLD 12A1-A341-2F13-7914
+struct BtBoardViews {
+    /// The analog supply.
+    const IBtAnalogView& analog;
+    /// The audio clock the DSP gives the module.
+    const IBtDspClockView& dsp;
+};
+
 /// What the service works with. Every member must outlive the service.
-// uses-cert: stamp GOLD CB44-5862-B92C-3E54
+// uses-cert: stamp GOLD 3963-0BE9-017B-FB31
 struct Bt1058ServiceParts {
     /// The UART of the module.
     platform::IUart& uart;
@@ -53,8 +63,8 @@ struct Bt1058ServiceParts {
     platform::IUartLines& serial;
     /// The control pins of the module.
     IBtPins& pins;
-    /// The analog supply, only looked at.
-    const IBtAnalogView& analog;
+    /// The analog supply and the audio clock of the DSP.
+    BtBoardViews views;
     /// Where the service publishes its state, for the health card.
     boot::BtStatusCell& status;
     /// Where the commands leave their requests.
@@ -68,7 +78,7 @@ struct Bt1058ServiceParts {
 /// bytes only while the lines are connected.
 /// A supply cut and raised between two ticks is taken as an Off and then an
 /// On in the same tick: lines, reset and session start over.
-// uses-cert: stamp GOLD 29E1-5675-0AEB-7C0B
+// uses-cert: stamp GOLD 0FE9-6C11-C65C-0328
 class Bt1058Service final : public core::IPeriodic {
 public:
     /// Works with the given parts.

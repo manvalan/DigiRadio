@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4B31-7274-BA50-FD19
+// uses-cert: stamp-file GOLD 26FB-12A6-8EA2-0803
 /// @file
 /// Fakes of what the confirmation waits for and of the guard, shared by the
 /// host tests of the confirm cycle and of the start order.
@@ -14,6 +14,7 @@
 #include "boot/confirm_cycle.hpp"
 #include "boot/confirm_progress.hpp"
 #include "boot/image_approval.hpp"
+#include "boot/reject_restart.hpp"
 #include "boot/running_image.hpp"
 #include "boot/site_consent_hook.hpp"
 #include "fake_boot_state_query.hpp"
@@ -226,15 +227,130 @@ struct FakeSite {
     boot::SiteConsentHook hook;
 };
 
+/// Mute and analog off, written to the log the test gives.
+// uses-cert: stamp GOLD BEAD-91F1-66ED-34FD
+class FakeRestartQuiet final : public boot::IRestartQuiet {
+public:
+    /// Writes every later call to the log, which must outlive this.
+    // uses-cert: stamp GOLD F769-3A40-DF9A-7152
+    void logTo(CallLog& log) noexcept { log_ = &log; }
+
+    /// Records the mute.
+    // uses-cert: stamp GOLD B0C6-6073-1E87-66AF
+    void mute() override { note("quiet.mute"); }
+
+    /// Records the analog off.
+    // uses-cert: stamp GOLD 58D4-2F19-B59D-8AB1
+    void analogOff() override { note("quiet.analogOff"); }
+
+private:
+    // uses-cert: stamp GOLD 85F0-4E7A-1529-34F9
+    void note(const char* call)
+    {
+        if (log_ != nullptr) {
+            log_->record(call);
+        }
+    }
+
+    CallLog* log_ = nullptr;
+};
+
+/// Note of the restart kept in memory, which outlives a cycle as the board's
+/// storage outlives a boot.
+// uses-cert: stamp GOLD E949-38AA-DA33-14B5
+class FakeRejectNote final : public boot::IRejectRestartNote {
+public:
+    /// Writes every later record to the log, which must outlive this.
+    // uses-cert: stamp GOLD 92F4-4F7E-31F0-D02B
+    void logTo(CallLog& log) noexcept { log_ = &log; }
+
+    /// Makes every later read fail.
+    // uses-cert: stamp GOLD A428-EF14-1F38-7C21
+    void failRead() noexcept { readFails_ = true; }
+
+    /// Makes every later record fail.
+    // uses-cert: stamp GOLD 645E-3301-C27A-5A55
+    void failWrite() noexcept { writeFails_ = true; }
+
+    /// What was recorded.
+    [[nodiscard]] std::expected<boot::RejectRestartMade, boot::HistoryError>
+    // uses-cert: stamp GOLD 1579-6045-CE6B-4367
+    read() const noexcept override
+    {
+        if (readFails_) {
+            return std::unexpected(boot::HistoryError::ReadFailed);
+        }
+        return made_;
+    }
+
+    /// Records the restart, unless set to fail.
+    // uses-cert: stamp GOLD 1EDC-C36B-0BCC-B627
+    [[nodiscard]] std::expected<void, boot::HistoryError> record() noexcept
+        override
+    {
+        if (log_ != nullptr) {
+            log_->record("note.record");
+        }
+        if (writeFails_) {
+            return std::unexpected(boot::HistoryError::WriteFailed);
+        }
+        made_ = boot::RejectRestartMade::Yes;
+        return {};
+    }
+
+private:
+    CallLog* log_ = nullptr;
+    boot::RejectRestartMade made_ = boot::RejectRestartMade::No;
+    bool readFails_ = false;
+    bool writeFails_ = false;
+};
+
+/// The restart after a failed rejection of one board: fakes and the real
+/// decision over them.
+// uses-cert: stamp GOLD 5AE6-7689-58A4-837D
+struct FakeRejectRestart {
+    /// Decides over the state of the given image.
+    // uses-cert: stamp GOLD 56B8-BABD-4F36-0FE9
+    explicit FakeRejectRestart(const boot::IBootStateQuery& image)
+        : restart(boot::RejectRestartParts{image, quiet, note})
+    {
+    }
+
+    /// Writes mute, analog off and note to the log, which must outlive this.
+    // uses-cert: stamp GOLD 51AE-3683-50F2-BA06
+    void logTo(CallLog& log) noexcept
+    {
+        quiet.logTo(log);
+        note.logTo(log);
+    }
+
+    /// Fake mute and analog supply.
+    FakeRestartQuiet quiet;
+    /// Fake persistent note.
+    FakeRejectNote note;
+    /// Real decision over them.
+    boot::RejectRestart restart;
+};
+
+/// The running image of one board and the restart its failed rejection asks.
+// uses-cert: stamp GOLD 7654-0DB6-D119-7DC4
+struct FakeTrialImage {
+    /// State of the running image, as the board reports it.
+    FakeBootStateQuery image;
+    /// Restart after a failed rejection.
+    FakeRejectRestart rejection{image};
+};
+
 /// The analog view, the window and the consent of one board.
-// uses-cert: stamp GOLD 4103-D603-B677-34D3
-struct FakeConfirmation {
+// uses-cert: stamp GOLD 7F27-31DD-C0D6-4A2E
+struct FakeConfirmation : FakeTrialImage {
     /// Conditions as the confirm cycle takes them.
-    // uses-cert: stamp GOLD 17C2-CA51-AEFC-E9ED
+    // uses-cert: stamp GOLD CD03-2502-2387-0FF8
     [[nodiscard]] boot::ConfirmConditions conditions() noexcept
     {
         return boot::ConfirmConditions{analog, window, consent, progress,
-                                       stability, site.hook};
+                                       stability, site.hook,
+                                       rejection.restart};
     }
 
     /// Powers the domain on at the instant and gives the consent.
@@ -252,8 +368,6 @@ struct FakeConfirmation {
     boot::AnalogOnWindow window;
     /// Consent in memory.
     FakeConfirmConsent consent;
-    /// State of the running image, as the board reports it.
-    FakeBootStateQuery image;
     /// Real progress over that state.
     boot::ConfirmProgress progress{image};
     /// Stable boot write, not tried until something records it.

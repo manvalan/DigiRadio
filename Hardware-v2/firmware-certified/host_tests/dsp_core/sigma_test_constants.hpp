@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7A77-76F8-D5FA-663F
+// uses-cert: stamp-file GOLD C187-488C-79E9-CE63
 /// @file
 /// Expected values of the SigmaStudio+ bridge tests.
 #pragma once
@@ -22,9 +22,9 @@ constexpr std::size_t kSigmaBlockAndWord = 4084;
 constexpr std::size_t kSigmaBlockAndRegister = 4082;
 constexpr std::uint16_t kSigmaBlockWords = 1020;
 constexpr std::uint16_t kSigmaBlockRegisters = 2040;
-/// First word of DM1 and the size of the largest block of program v5.
+/// First word of DM1 and the size of the largest block of program v5.1.
 constexpr std::uint16_t kSigmaDm1Address = 0x6000;
-constexpr std::size_t kSigmaV5LargestBytes = 60448;
+constexpr std::size_t kSigmaV5LargestBytes = 60464;
 constexpr std::size_t kSigmaTwelveWords = 48;
 constexpr std::uint16_t kSigmaGroupWords = 5;
 constexpr std::uint16_t kSigmaTwoGroupsWords = 10;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6EB0-4DEA-641E-8CBD
+// uses-cert: stamp-file GOLD ADBC-EF14-44C3-359E
 /// @file
 /// Reading of one line of the BT1058.
 
@@ -28,22 +28,10 @@ std::string_view trimmed(std::string_view text) noexcept
     return text.substr(first, text.find_last_not_of(kTrimChars) - first + 1);
 }
 
-// uses-cert: stamp GOLD 7C19-FE34-B910-8585
-std::optional<std::uint32_t> numberOf(std::string_view text) noexcept
-{
-    std::uint32_t value = 0;
-    const char* end = text.data() + text.size();
-    const auto [stop, error] = std::from_chars(text.data(), end, value);
-    if (text.empty() || error != std::errc() || stop != end) {
-        return std::nullopt;
-    }
-    return value;
-}
-
-// uses-cert: stamp GOLD 525B-DB30-BAC3-EFEA
+// uses-cert: stamp GOLD EDBB-4E87-0ABE-8D25
 BtEvent numbered(BtEventKind kind, std::string_view key, std::string_view text)
 {
-    const auto number = numberOf(text);
+    const auto number = btNumber(text);
     if (!number || (kind == BtEventKind::A2dpStatus &&
                     *number > kA2dpStatusMax)) {
         return kUnknownEvent;
@@ -86,6 +74,18 @@ BtEvent parseValueLine(std::string_view line)
 }
 
 }  // namespace
+
+// uses-cert: stamp GOLD 2EBE-C061-90FB-163F
+std::optional<std::uint32_t> btNumber(std::string_view text) noexcept
+{
+    std::uint32_t value = 0;
+    const char* end = text.data() + text.size();
+    const auto [stop, error] = std::from_chars(text.data(), end, value);
+    if (text.empty() || error != std::errc() || stop != end) {
+        return std::nullopt;
+    }
+    return value;
+}
 
 // uses-cert: stamp GOLD 9BDA-8B47-2174-3928
 BtEvent parseBtLine(std::string_view raw)

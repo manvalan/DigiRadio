@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 71AC-F5E1-978C-C511
+// uses-cert: stamp-file GOLD C320-A9B9-B350-E6AA
 /// @file
 /// Tests of the four profiles and of their stored form.
 #include <gtest/gtest.h>
@@ -80,6 +80,16 @@ TEST(ProfileCodecBytes, RoundTripsInItsFixedLength)
     EXPECT_EQ(ProfileCodec::decode(bytes), dabShaped());
     EXPECT_EQ(ProfileCodec::encode(ProfileSet::factory()).size(),
               kStoredProfilesBytes);
+}
+
+// uses-cert: stamp GOLD 9297-3860-8109-D60B
+TEST(ProfileCodecBytes, RoundTripsTheLoudnessOn)
+{
+    const auto loud = ProfileSet::factory().with(
+        ProfiledSource::Dab, core::SoundProfile::factory().withLoudness(
+                                 core::LoudnessMode::On));
+
+    EXPECT_EQ(ProfileCodec::decode(ProfileCodec::encode(loud)), loud);
 }
 
 // uses-cert: stamp GOLD 102A-D9B1-46B8-6209
