@@ -1646,6 +1646,12 @@ target_link_libraries(radio_service_analog_tests PRIVATE radio_core
   GTest::gtest_main)
 add_test(NAME radio_service_analog_tests COMMAND radio_service_analog_tests)
 
+add_executable(image_fallback_tests radio_core/image_fallback_tests.cpp)
+target_include_directories(image_fallback_tests PRIVATE radio_core)
+target_link_libraries(image_fallback_tests PRIVATE radio_core
+  GTest::gtest_main)
+add_test(NAME image_fallback_tests COMMAND image_fallback_tests)
+
 add_executable(radio_service_fault_tests
   radio_core/radio_service_fault_tests.cpp)
 target_include_directories(radio_service_fault_tests PRIVATE radio_core)

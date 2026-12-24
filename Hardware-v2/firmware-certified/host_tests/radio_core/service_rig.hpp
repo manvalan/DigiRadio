@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CB45-9F8B-2CA9-211E
+// uses-cert: stamp-file GOLD CD68-5C9D-E5EE-E225
 /// @file
 /// A RadioService over the fakes.
 #pragma once
@@ -145,14 +145,13 @@ struct ServiceWires {
 };
 
 /// The images of the rig: the synthetic ones of the boot and the choice
-/// between the copies of the store, internal first.
-// uses-cert: stamp GOLD F594-1861-A245-B4C8
+/// between the copies of the store.
+// uses-cert: stamp GOLD C6A5-0F00-CAFB-5ABE
 struct ServiceImages {
-    /// Chooses over the store as the seams prepared it.
-    // uses-cert: stamp GOLD AB54-7540-15CC-8D1E
-    explicit ServiceImages(const ServiceSeams& seams)
-        : chosen{{seams.flash, seams.u3},
-                 radio::SourcePriority::InternalFirst}
+    /// Chooses over the store as the seams prepared it, in this order.
+    // uses-cert: stamp GOLD 6B2E-ED78-6DB6-7BCE
+    ServiceImages(const ServiceSeams& seams, radio::SourcePriority priority)
+        : chosen{{seams.flash, seams.u3}, priority}
     {
     }
 
@@ -163,12 +162,14 @@ struct ServiceImages {
 };
 
 /// The service and everything around it.
-// uses-cert: stamp GOLD 9F53-7523-8DC0-EC1B
+// uses-cert: stamp GOLD BD11-50DE-6356-481E
 struct ServiceRig {
-    /// A rig with this store.
-    // uses-cert: stamp GOLD 0A94-36E8-4F8F-F5C9
-    explicit ServiceRig(StoreSetup setup = StoreSetup::Good)
-        : seams(setup, bench.time)
+    /// A rig with this store, whose copies are tried in this order.
+    // uses-cert: stamp GOLD B16F-0FE0-580F-5A12
+    explicit ServiceRig(
+        StoreSetup setup = StoreSetup::Good,
+        radio::SourcePriority priority = radio::SourcePriority::InternalFirst)
+        : seams(setup, bench.time), images(seams, priority)
     {
     }
 
@@ -181,7 +182,7 @@ struct ServiceRig {
     /// Lines and transport.
     ServiceWires wires{bench, chip, seams.analog};
     /// Images of the boot and of the store.
-    ServiceImages images{seams};
+    ServiceImages images;
     /// Boot of the chip.
     radio::BootLoader loader{
         {wires.transport, wires.gates.rstb, wires.delay, bench.time,
