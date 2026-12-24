@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 48D6-8550-6A87-95B2
+// uses-cert: stamp-file GOLD 31A3-EB93-6A15-D364
 /// @file
 /// The file of the DSP program kept on U3. Values only: no function lives
 /// here.
@@ -59,5 +59,15 @@ constexpr std::string_view kDigestDigits = "0123456789abcdef";
 
 /// Bits held by one hexadecimal digit.
 constexpr unsigned kDigestDigitBits = 4;
+
+/// Health names of the sources, in the order of ProgramSource.
+constexpr auto kProgramSourceNames = std::to_array<
+    std::string_view>({"u3", "internal"});
+
+/// Health names of the defects, in the order of ProgramFileDefect.
+constexpr auto kProgramFileDefectNames = std::to_array<
+    std::string_view>({"volume_not_ready", "absent", "read_error",
+                       "bad_length", "bad_header", "other_program",
+                       "bad_crc", "bad_image"});
 
 }  // namespace dsp

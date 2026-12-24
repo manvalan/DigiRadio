@@ -875,6 +875,8 @@ add_library(dsp_core
   ../components/dsp_core/src/platform_errors.cpp
   ../components/dsp_core/src/sound_controls.cpp
   ../components/dsp_core/src/sound_restoring_setup.cpp
+  ../components/dsp_core/src/program_choice.cpp
+  ../components/dsp_core/src/program_source.cpp
   ../components/dsp_core/src/program_file.cpp
   ../components/dsp_core/src/program_image.cpp
   ../components/dsp_core/src/program_loader.cpp
@@ -942,6 +944,7 @@ add_executable(dsp_core_tests
   dsp_core/sound_command_tests.cpp
   dsp_core/source_sound_tests.cpp
   dsp_core/startup_order_tests.cpp
+  dsp_core/program_choice_tests.cpp
   dsp_core/program_file_tests.cpp
   dsp_core/program_image_tests.cpp
   dsp_core/program_loader_tests.cpp
