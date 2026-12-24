@@ -22,10 +22,10 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 3352
+      "gold": 3354
     },
     "class": {
-      "gold": 3763
+      "gold": 3765
     },
     "function": {
       "gold": 14173
@@ -296622,6 +296622,58 @@
     },
     {
       "kind": "module",
+      "name": "components/storage_core/include/storage/file_reader.hpp",
+      "path": "components/storage_core/include/storage/file_reader.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        40
+      ],
+      "sha256": "f70f22853732a077927f9d2391fdf40d8292104abe96c269d5788e55e59b0fff",
+      "metrics": {
+        "length_lines": 40,
+        "max_line_width": 79,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "85B4-080D-051B-F6B9",
+      "children": [
+        {
+          "kind": "class",
+          "name": "storage::IFileReader",
+          "path": "components/storage_core/include/storage/file_reader.hpp",
+          "language": "cpp",
+          "lines": [
+            18,
+            38
+          ],
+          "sha256": "728374397e6ff554a848d64744a37685d260211847e2210aa546a8f745d50f7a",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 6,
+            "length_lines": 21,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "15EE-C5DC-7D7E-4889",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/storage_core/include/storage/file_store.hpp",
       "path": "components/storage_core/include/storage/file_store.hpp",
       "language": "cpp",
@@ -296753,11 +296805,11 @@
       "language": "cpp",
       "lines": [
         2,
-        81
+        85
       ],
-      "sha256": "c0f5ca7ea8c6823fe349c923ffcc259b9782d69666c571155639bbe26e9b5360",
+      "sha256": "1c86e4baa87ae057b33f44975a65faa7c538e774181fc6d4bd92829340207e03",
       "metrics": {
-        "length_lines": 74,
+        "length_lines": 78,
         "max_line_width": 77,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -296768,7 +296820,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "0524-6C3E-007D-F059",
+      "stamp": "387E-650E-D8BD-7703",
       "children": [
         {
           "kind": "class",
@@ -296776,8 +296828,8 @@
           "path": "components/storage_core/include/storage/file_types.hpp",
           "language": "cpp",
           "lines": [
-            43,
-            58
+            47,
+            62
           ],
           "sha256": "c79927143b23bf8b511d69309dcefe1825c6cd2b2a57a9d087a0b289f00f761d",
           "metrics": {
@@ -296801,8 +296853,8 @@
               "path": "components/storage_core/include/storage/file_types.hpp",
               "language": "cpp",
               "lines": [
-                51,
-                51
+                55,
+                55
               ],
               "sha256": "af1dbc2783a812dda2cd986aedf5970f4fc9a62d6576919266dd6c41f1f9a4a9",
               "metrics": {
@@ -296836,8 +296888,8 @@
               "path": "components/storage_core/include/storage/file_types.hpp",
               "language": "cpp",
               "lines": [
-                55,
-                55
+                59,
+                59
               ],
               "sha256": "334e3bcfce1e4127b1b704f9bd344629b20ff22f3fc2f754c5a05a254ef03730",
               "metrics": {
@@ -296873,8 +296925,8 @@
           "path": "components/storage_core/include/storage/file_types.hpp",
           "language": "cpp",
           "lines": [
-            62,
-            79
+            66,
+            83
           ],
           "sha256": "514435ff18cc11bcb6212679489d927d748c5facb7093bbaaf9b45f638114e34",
           "metrics": {
@@ -296898,8 +296950,8 @@
               "path": "components/storage_core/include/storage/file_types.hpp",
               "language": "cpp",
               "lines": [
-                66,
-                68
+                70,
+                72
               ],
               "sha256": "cb937b4a5c97b7b962f8361ba11c89ad229ab623e59aa2bfbfbccedb92a07e46",
               "metrics": {
@@ -296933,8 +296985,8 @@
               "path": "components/storage_core/include/storage/file_types.hpp",
               "language": "cpp",
               "lines": [
-                72,
-                75
+                76,
+                79
               ],
               "sha256": "62b1b4d98fb822ad6b4ee6bb0511bb0281fc0934d4e0b218125525ca6a023b4f",
               "metrics": {
@@ -296963,6 +297015,58 @@
               "children": []
             }
           ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/storage_core/include/storage/file_writer.hpp",
+      "path": "components/storage_core/include/storage/file_writer.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        45
+      ],
+      "sha256": "c5896882a45a122b9a0c8aec0be43f45f4722aa90e419d1defff4359756002b7",
+      "metrics": {
+        "length_lines": 45,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "F3A5-044F-9B9B-8524",
+      "children": [
+        {
+          "kind": "class",
+          "name": "storage::IFileWriter",
+          "path": "components/storage_core/include/storage/file_writer.hpp",
+          "language": "cpp",
+          "lines": [
+            17,
+            43
+          ],
+          "sha256": "9671bd587d634e546cb4359d79fa5d668065bfe40cffb86df39efbb02a2123c9",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 8,
+            "length_lines": 27,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6E7A-59A5-7EA4-F021",
+          "children": []
         }
       ]
     },
@@ -678113,5 +678217,5 @@
       ]
     }
   ],
-  "certificate_id": "E81E-EF1E-EB2D-9244"
+  "certificate_id": "920B-E16F-4B48-0F98"
 }
