@@ -3,7 +3,11 @@
 Script che costruisce il progetto SigmaStudio+ 3.4 `DigiRadio_ADAU1452_v6.ssprj`. Piano approvato da Michele il
 24/12/2026: `firmware-certified/elementi/programma-dsp-v6.md` nella cartella del progetto.
 
-**Stato:** script scritto, mai compilato. Nessun programma v6 è stato caricato su un DSP: si carica solo col sì
+**Stato:** compilato il 24/12/2026 sul portatile con SigmaStudio+ 3.4 (`--ip 127.0.0.1`, nessun target in ascolto):
+0 errori, 2 avvisi della libreria RMS4BandCompressor (gli stessi del v5.1), cicli 43%, PM 35%, DM0 8%, DM1 75%
+(15288/20480), 2051 istruzioni. `check_v6_export.py` dice `OK`; nessuna riga `ATTENZIONE`. `--limitatori` non usato.
+`SPDIF_TX_EN` non compare fra i registri scritti all'avvio: resta il valore di reset (spento), il firmware mette TXEN = 1.
+Nessun programma v6 è stato caricato su un DSP: si carica solo col sì
 scritto di Michele, e mai sulla scheda 3.
 
 ## Cosa cambia rispetto al v5.1
