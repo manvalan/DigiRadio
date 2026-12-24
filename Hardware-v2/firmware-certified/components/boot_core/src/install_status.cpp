@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 274C-F619-C0FF-39B7
+// uses-cert: stamp-file GOLD 0F4F-D7E9-FC62-5AA6
 /// @file
 /// The status, copied whole under one lock.
 
@@ -35,7 +35,7 @@ bool isSlotInDoubt(InstallStage stage) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 3364-0AEE-BD40-BE88
+// uses-cert: stamp GOLD E965-8028-6D8F-5A5D
 std::optional<bool> InstallStatus::safeImageStands() const noexcept
 {
     if (isSlotInDoubt(stage)) {
@@ -45,6 +45,12 @@ std::optional<bool> InstallStatus::safeImageStands() const noexcept
         return std::nullopt;
     }
     return slot == CardSlot::Safe;
+}
+
+// uses-cert: stamp GOLD 3530-9257-05C8-BB0B
+bool InstallStatus::isRewritingSlot() const noexcept
+{
+    return isSlotInDoubt(stage) && stage != InstallStage::Retrying;
 }
 
 // uses-cert: stamp GOLD 1FC3-D38B-33CE-D98C

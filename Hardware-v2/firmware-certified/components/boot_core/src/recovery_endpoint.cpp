@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EB09-4879-58C2-367A
+// uses-cert: stamp-file GOLD 869F-1EAC-3466-2E76
 /// @file
 /// Recovery endpoint: boot the idle safe image or refuse with a reason.
 
@@ -17,7 +17,7 @@ RecoveryEndpoint::RecoveryEndpoint(
 {
 }
 
-// uses-cert: stamp GOLD A0E1-CF7D-40B1-60A9
+// uses-cert: stamp GOLD C8B1-CA05-9E3F-195E
 HttpResponse RecoveryEndpoint::handle(const HttpRequest& request)
 {
     if (request.method != HttpMethod::Post) {
@@ -25,6 +25,9 @@ HttpResponse RecoveryEndpoint::handle(const HttpRequest& request)
     }
     if (control_.restartState() != RestartState::Idle) {
         return failureResponse(EndpointFailure::RestartPending);
+    }
+    if (install_.get().isRewritingSlot()) {
+        return failureResponse(EndpointFailure::RecoveryInstalling);
     }
     return bootSafeImage();
 }

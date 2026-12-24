@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E3D2-00EA-006C-7A3F
+// uses-cert: stamp-file GOLD 1E1F-3271-C974-4AE3
 /// @file
 /// Host tests of the recovery endpoint that boots the safe image on request.
 
@@ -21,6 +21,23 @@ constexpr std::uint8_t kFirstSlot = 0;
 
 /// Index of the second OTA slot.
 constexpr std::uint8_t kSecondSlot = 1;
+
+/// Body of an answer that the installer is rewriting the slot.
+constexpr char kInstallingBody[] =
+    "{\"error\":\"recovery_installing\","
+    "\"message\":\"installazione del recupero in corso: riprova dopo\"}";
+
+/// The stages from the first erase until the slot is read back.
+constexpr boot::InstallStage kRewritingStages[] = {
+    boot::InstallStage::Erasing,  boot::InstallStage::Writing,
+    boot::InstallStage::Sealing,  boot::InstallStage::Checking,
+    boot::InstallStage::Recording, boot::InstallStage::Restoring};
+
+/// Every other stage.
+constexpr boot::InstallStage kOtherStages[] = {
+    boot::InstallStage::Idle,     boot::InstallStage::Fetching,
+    boot::InstallStage::Verified, boot::InstallStage::Done,
+    boot::InstallStage::Failed,   boot::InstallStage::Retrying};
 
 /// Body of an answer that the board restarts into the safe image.
 constexpr char kRestartingBody[] = "{\"status\":\"restarting\"}";
@@ -152,4 +169,39 @@ TEST_F(RecoveryEndpointTest, PendingRestartIsConflict)
     EXPECT_EQ(response.status, boot::HttpStatus::Conflict);
     EXPECT_NE(response.body.find("restart_pending"), std::string::npos);
     EXPECT_TRUE(log_.calls().empty());
+}
+
+/// From the first erase the slot is no image to boot, marked or not.
+// uses-cert: stamp GOLD ED4B-732B-B5B4-184D
+TEST_F(RecoveryEndpointTest, ASlotBeingRewrittenIsNotBooted)
+{
+    setUpSafeIdle();
+    for (const boot::InstallStage stage : kRewritingStages) {
+        install_.set({stage, std::nullopt, boot::CardSlot::Unknown});
+
+        const boot::HttpResponse response = post();
+
+        EXPECT_EQ(response.status, boot::HttpStatus::Conflict)
+            << nameOf(stage);
+        EXPECT_EQ(response.body, kInstallingBody) << nameOf(stage);
+    }
+    EXPECT_TRUE(log_.calls().empty());
+}
+
+/// While the slot is intact, or the installer rests, the request restarts.
+// uses-cert: stamp GOLD 6C0F-806A-988E-BD2D
+TEST_F(RecoveryEndpointTest, AnIntactSlotIsBootedWhateverTheInstallerDoes)
+{
+    setUpSafeIdle();
+    for (const boot::InstallStage stage : kOtherStages) {
+        fakes::FakeBootControl control{log_};
+        boot::RecoveryEndpoint endpoint{slots_, control, install_};
+        install_.set({stage, std::nullopt, boot::CardSlot::Unknown});
+
+        const auto response =
+            endpoint.handle(requestWith(boot::HttpMethod::Post));
+
+        EXPECT_EQ(response.body, kRestartingBody) << nameOf(stage);
+    }
+    EXPECT_EQ(log_.countOf("control.restart"), std::size(kOtherStages));
 }
