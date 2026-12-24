@@ -1,10 +1,14 @@
-// uses-cert: stamp-file GOLD 671D-360B-4E9D-BC27
+// uses-cert: stamp-file GOLD 83E0-3641-66B5-8337
 /// @file
 /// Host tests of the temperature rule of the charge.
 
 #include <gtest/gtest.h>
 
 #include "battery_management_test_constants.hpp"
+#include "fake_core_temperature.hpp"
+#include "power/power_constants.hpp"
+#include "power_chapter_test_constants.hpp"
+#include "power_core_test_constants.hpp"
 #include "power/charge_temperature.hpp"
 
 namespace {
@@ -25,13 +29,22 @@ TemperatureVerdict after(
 
 }  // namespace
 
-// uses-cert: stamp GOLD A43F-B012-29D3-7ADF
+// uses-cert: stamp GOLD FD21-9003-1E6E-31FA
 TEST(ChargeTemperatureRule, NoReadingHoldsNothing)
 {
     EXPECT_EQ(power::ChargeTemperatureRule{}.verdict(),
               TemperatureVerdict::Unknown);
+    EXPECT_EQ(after({std::nullopt}), TemperatureVerdict::Unknown);
+}
+
+// uses-cert: stamp GOLD 0FE3-7D0D-D275-EA8F
+TEST(ChargeTemperatureRule, AFailedReadKeepsTheHold)
+{
     EXPECT_EQ(after({power_test::kAboveHotStop, std::nullopt}),
-              TemperatureVerdict::Unknown);
+              TemperatureVerdict::TooHot);
+    EXPECT_EQ(after({power_test::kAboveHotStop, std::nullopt,
+                     power_test::kInHotBand}),
+              TemperatureVerdict::TooHot);
 }
 
 // uses-cert: stamp GOLD ECB1-ECAD-B8E7-9C8F
@@ -62,4 +75,20 @@ TEST(ChargeTemperatureRule, HeatStopsAndResumesOnlyPastTheMargin)
     EXPECT_EQ(after({power_test::kAboveHotStop, power_test::kBelowHotResume}),
               TemperatureVerdict::Allowed);
     EXPECT_EQ(after({power_test::kInHotBand}), TemperatureVerdict::Allowed);
+}
+
+// uses-cert: stamp GOLD FA41-F0AC-65CF-4C4F
+TEST(DieWatch, ReadsTheDieOnceARound)
+{
+    power_test::FakeCoreTemperature sensor;
+    power::DieWatch watch;
+    sensor.set(power_test::kAboveHotStop);
+    watch.poll(sensor, power_test::kStart);
+    EXPECT_EQ(watch.note().verdict, TemperatureVerdict::TooHot);
+    sensor.set(power_test::kBelowHotResume);
+    watch.poll(sensor, power_test::kStart + power_test::kTick);
+    EXPECT_EQ(watch.note().verdict, TemperatureVerdict::TooHot);
+    watch.poll(sensor, power_test::kStart + power::kPowerPoll);
+    EXPECT_EQ(watch.note().verdict, TemperatureVerdict::Allowed);
+    EXPECT_EQ(watch.note().reading, power_test::kBelowHotResume);
 }

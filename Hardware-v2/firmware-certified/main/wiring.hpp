@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A79C-71E7-210E-1660
+// uses-cert: stamp-file GOLD 2386-F91D-309F-C2B5
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -84,6 +84,7 @@
 #include "boot_shell/safe_wifi_credentials.hpp"
 #include "boot_shell/wifi_station.hpp"
 #include "platform_side.hpp"
+#include "maintenance_stores.hpp"
 #include "roaming_side.hpp"
 #include "setup_ap/ap_state_cell.hpp"
 #include "setup_ap_wiring.hpp"
@@ -186,27 +187,6 @@ struct Link {
     boot_shell::DelayAdapter delay;
     /// Task seam the confirm loop starts through.
     boot_shell::IdfTaskApi& tasks;
-};
-
-// uses-cert: stamp GOLD 4285-8D69-604C-1C2C
-struct MaintenanceStores {
-    /// Builds the stores over the NVS seam; the safe credentials are the
-    /// fallback of the production ones.
-    MaintenanceStores(StorageSeams& storage,
-                      const boot::IWifiCredentialSource& safe);
-
-    /// Record and access point secret of the password of the board.
-    BoardPasswordStores password;
-    /// Blobs of the production Wi-Fi namespace.
-    boot_shell::NvsBlobStore wifiBlobs;
-    /// Production Wi-Fi credentials; the safe namespace is never written.
-    boot_shell::NvsWifiProdStore wifi;
-    /// Number of the last save, from the BLE task to the Wi-Fi task.
-    boot::CredentialRevisionCell revisions;
-    /// What wifi-set writes through: saves, then announces.
-    boot::AnnouncingCredentialSink sink{wifi, revisions};
-    /// Credentials the boot uses: the production ones first, then the safe.
-    boot::FallbackCredentialSource credentials;
 };
 
 // uses-cert: stamp GOLD D6C0-F9FE-EF0B-D97C
@@ -333,7 +313,7 @@ struct Bluetooth {
 
 /// HTTP side: the bridge the health route reads through, the three endpoints
 /// and the server that serves them.
-// uses-cert: stamp GOLD 07CF-4709-39D7-6D1D
+// uses-cert: stamp GOLD 0DBE-F0A6-6B9F-3937
 struct Web {
     /// Builds the endpoints and the server over the radio seams and the
     /// foundations: persistence, the roaming whose update state wraps the

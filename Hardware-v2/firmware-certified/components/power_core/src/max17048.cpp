@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3021-D14A-1A83-E780
+// uses-cert: stamp-file GOLD 25BE-4019-16A9-117D
 /// @file
 /// Reading of the MAX17048 fuel gauge and its diagnostic.
 #include "power/max17048.hpp"
@@ -66,7 +66,7 @@ platform::PlatformResult<GaugeReading> Max17048::readLevel()
     return GaugeReading{GaugePresence::Present, level};
 }
 
-// uses-cert: stamp GOLD F69E-536B-AAAA-D636
+// uses-cert: stamp GOLD 7CD1-7CC9-1A85-018B
 platform::PlatformStatus Max17048::configure()
 {
     const auto version = readPresent();
@@ -84,7 +84,8 @@ platform::PlatformStatus Max17048::configure()
         done = updateReset();
     }
     if (done.has_value()) {
-        done = io_.write(kRegGaugeStatus, GaugeWord{0});
+        // Read back: RI must stay clear, or the gauge reset again.
+        done = io_.update(kRegGaugeStatus, GaugeWord{0}, kStatusResetBit);
     }
     return done;
 }

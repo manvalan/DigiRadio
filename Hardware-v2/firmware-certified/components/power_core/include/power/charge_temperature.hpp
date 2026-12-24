@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 927B-56E3-1886-9D1B
+// uses-cert: stamp-file GOLD 6BAF-1C37-C5BF-CDE8
 /// @file
 /// The temperature rule of the charge: the board has no sensor on the cell,
 /// so the die of the ESP32 stands in for it (batteria/02-analisi-piano.md,
@@ -51,10 +51,11 @@ public:
 
 /// The window with its hysteresis: once out, a reading must come back past
 /// the resume limit before the charge is allowed again.
-// uses-cert: stamp GOLD DB92-49BB-C1D6-2FEF
+// uses-cert: stamp GOLD 5C53-F52B-9EF9-715C
 class ChargeTemperatureRule {
 public:
-    /// Takes one reading; verdict() gives what it leaves.
+    /// Takes one reading; verdict() gives what it leaves. A missing reading
+    /// keeps the verdict as it was, Unknown before the first one.
     void observe(const std::optional<DieTemperature>& reading) noexcept;
 
     /// The verdict of the last reading.
@@ -66,6 +67,27 @@ private:
         const noexcept;
 
     TemperatureVerdict last_{TemperatureVerdict::Unknown};
+};
+
+/// Reads the die at most once every kPowerPoll, the period of the power
+/// round, and keeps the last reading with the verdict of the rule.
+// uses-cert: stamp GOLD 7385-22B6-9064-3894
+class DieWatch {
+public:
+    /// Reads the sensor when a period has passed since the last read; a
+    /// clock that went back counts as due.
+    void poll(ICoreTemperature& sensor, core::Instant<core::ms> now);
+
+    /// The last reading and the verdict it left.
+    [[nodiscard]] DieNote note() const noexcept;
+
+private:
+    /// True before the first read and once a period has passed.
+    [[nodiscard]] bool due(core::Instant<core::ms> now) const noexcept;
+
+    ChargeTemperatureRule rule_;
+    std::optional<DieTemperature> reading_{};
+    std::optional<core::Instant<core::ms>> lastRead_{};
 };
 
 }  // namespace power

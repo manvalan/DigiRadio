@@ -23,7 +23,7 @@ struct BatteryReadingPorts {
 };
 
 /// Read-only; serializeBattery() describes the body.
-// uses-cert: stamp GOLD D08D-6BFA-AD50-16E1
+// uses-cert: stamp GOLD 50C6-4C6A-07B6-402B
 class BatteryReadingEndpoint final : public boot::IEndpoint {
 public:
     /// Serves the route over the ports.

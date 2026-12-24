@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AF89-A8C9-361C-96B4
+// uses-cert: stamp-file GOLD 72D8-0635-106B-0B6E
 /// @file
 /// The charge keeper, the power monitor and the analog control, built once
 /// the start knows how the charger start-up ended.
@@ -78,7 +78,7 @@ struct PowerLatches {
 };
 
 /// The parts that need the outcome of the start-up.
-// uses-cert: stamp GOLD 8851-C7AD-4C5F-B1DA
+// uses-cert: stamp GOLD 1A00-924B-11B3-C2F8
 struct PowerRuntime {
     /// Builds the keeper, the monitor and the control over the parts.
     PowerRuntime(const PowerParts& parts, PowerLatches& latches,
@@ -97,8 +97,9 @@ struct PowerRuntime {
     power::AnalogAutoPolicy autoPolicy;
     /// Shuts the domain down while the battery is critical.
     BatteryCutoff cutoff;
-    /// Turns the die readings into the verdict that holds the charge.
-    power::ChargeTemperatureRule temperatureRule;
+    /// Reads the die once a round and keeps the verdict that holds the
+    /// charge.
+    power::DieWatch die;
 };
 
 /// The power side of the board: the routes are built over control() before
@@ -106,7 +107,7 @@ struct PowerRuntime {
 /// each tick of the services task reads the die temperature, polls the
 /// chips, acts on a critical battery and applies the boot preset when the
 /// policy allows it, once.
-// uses-cert: stamp GOLD 07A7-74C8-774A-A170
+// uses-cert: stamp GOLD 7698-16AB-B234-EC5A
 class PowerSide final : public core::IPeriodic {
 public:
     /// Takes the parts and the dispatcher; touches nothing.
@@ -134,8 +135,8 @@ public:
     void tick(core::Instant<core::ms> now) override;
 
 private:
-    /// Reads the die and tells the keeper the verdict, before it runs.
-    void noteTemperature();
+    /// Reads the die once a round and tells the keeper, before it runs.
+    void noteTemperature(core::Instant<core::ms> now);
 
     /// Powers the domain on when the policy gives the boot preset token.
     void applyBootPreset(core::Instant<core::ms> now);

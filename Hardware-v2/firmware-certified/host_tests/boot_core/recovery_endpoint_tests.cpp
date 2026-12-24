@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E2A6-7E45-81F2-B94B
+// uses-cert: stamp-file GOLD 102F-882B-E835-2E39
 /// @file
 /// Host tests of the recovery endpoint that boots the safe image on request.
 
@@ -25,25 +25,6 @@ constexpr std::uint8_t kSecondSlot = 1;
 /// Body of an answer that the board restarts into the safe image.
 constexpr char kRestartingBody[] = "{\"status\":\"restarting\"}";
 
-/// Power for an update that the test sets; Enough until it does.
-// uses-cert: stamp GOLD 081A-0D34-5E7B-ACAA
-class FakeUpdatePower final : public boot::IUpdatePower {
-public:
-    /// Sets what now() answers.
-    // uses-cert: stamp GOLD 8F4A-8B14-24EE-C957
-    void set(boot::UpdatePower power) noexcept { power_ = power; }
-
-    /// The power set last.
-    // uses-cert: stamp GOLD 40B7-EABB-54E0-8783
-    [[nodiscard]] boot::UpdatePower now() const noexcept override
-    {
-        return power_;
-    }
-
-private:
-    boot::UpdatePower power_{boot::UpdatePower::Enough};
-};
-
 /// Request of the given method to the recovery path.
 // uses-cert: stamp GOLD D5D9-C0C8-86F7-EE2C
 boot::HttpRequest requestWith(boot::HttpMethod method)
@@ -54,7 +35,7 @@ boot::HttpRequest requestWith(boot::HttpMethod method)
 }  // namespace
 
 /// Fixture of the recovery endpoint on a board whose slots the test sets up.
-// uses-cert: stamp GOLD 8DD4-74DF-8CFB-1738
+// uses-cert: stamp GOLD 8D51-FD18-AA38-1717
 class RecoveryEndpointTest : public ::testing::Test {
 protected:
     /// Board in which the production image runs and the safe image is idle.
@@ -71,8 +52,7 @@ protected:
     fakes::CallLog log_;
     fakes::FakeSlotTable slots_{log_};
     fakes::FakeBootControl control_{log_};
-    FakeUpdatePower power_;
-    boot::RecoveryEndpoint endpoint_{slots_, control_, power_};
+    boot::RecoveryEndpoint endpoint_{slots_, control_};
 };
 
 /// With an idle safe image, the board boots it and restarts after the answer.
@@ -85,23 +65,6 @@ TEST_F(RecoveryEndpointTest, IdleSafeImageIsBootedAndRestarts)
     EXPECT_EQ(response.body, kRestartingBody);
     EXPECT_EQ(log_.countOf("control.selectSlot.1"), 1U);
     EXPECT_EQ(log_.countOf("control.restart"), 1U);
-}
-
-/// On a low battery the answer is 409 and nothing boots: an update cut
-/// short by a flat cell would leave half an image.
-// uses-cert: stamp GOLD 77FA-BCA2-5620-AC5C
-TEST_F(RecoveryEndpointTest, LowBatteryIsConflictAndNothingBoots)
-{
-    setUpSafeIdle();
-    power_.set(boot::UpdatePower::TooLow);
-    const boot::HttpResponse response = post();
-    EXPECT_EQ(response.status, boot::HttpStatus::Conflict);
-    EXPECT_EQ(response.body,
-              "{\"error\":\"battery_low\","
-              "\"message\":\"batteria scarica: collega l'USB prima di "
-              "aggiornare\"}");
-    EXPECT_EQ(log_.countOf("control.selectSlot.1"), 0U);
-    EXPECT_EQ(log_.countOf("control.restart"), 0U);
 }
 
 /// With no safe image on the flash the answer is 409 and nothing boots.

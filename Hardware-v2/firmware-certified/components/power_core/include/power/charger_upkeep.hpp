@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 095C-4BC0-A16A-DB67
+// uses-cert: stamp-file GOLD 56C2-2E5C-457F-5997
 /// @file
 /// Keeps the safe configuration of the charger for the whole run.
 #pragma once
@@ -21,7 +21,7 @@ namespace power {
 /// After a failed start-up of an identified BQ25896 it tries a new one
 /// every kSafetyRetry, the first kSafetyRetry after its first round. Every new
 /// start-up turns the charge off first. It runs in the power task.
-// uses-cert: stamp GOLD D82E-BEF7-4F6C-3E21
+// uses-cert: stamp GOLD A556-50DC-086B-58B9
 class ChargerUpkeep {
 public:
     /// Takes the charger, the limit of its start-up and how it ended.
@@ -55,6 +55,9 @@ private:
 
     /// A new start-up, counted, whose outcome becomes the safety.
     [[nodiscard]] platform::PlatformStatus reapply();
+
+    /// Turns the charge off, then writes the safe configuration again.
+    [[nodiscard]] platform::PlatformResult<StartupReport> restart();
 
     Bq25896& charger_;
     ChargeLimit limit_;

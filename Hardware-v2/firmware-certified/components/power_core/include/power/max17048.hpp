@@ -159,7 +159,7 @@ enum class GaugeFault : std::uint8_t {
 };
 
 /// The MAX17048 on the board bus.
-// uses-cert: stamp GOLD 92B5-D8F7-3C80-AD75
+// uses-cert: stamp GOLD 0D43-9D8D-DF45-104B
 class Max17048 {
 public:
     /// Uses the bus without talking to the gauge yet.

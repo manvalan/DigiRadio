@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 86C7-B5B2-DDE5-EB6B
+// uses-cert: stamp-file GOLD B3F8-6B66-8625-7470
 /// @file
 /// Host tests of the charge enable that follows the declared battery.
 
@@ -120,7 +120,7 @@ TEST(ChargeKeeper, StopsTheChargeWhenTheDeclarationIsWithdrawn)
     EXPECT_FALSE(rig.charging());
 }
 
-// uses-cert: stamp GOLD 2068-D6A2-DA6A-728A
+// uses-cert: stamp GOLD 19FA-D4BC-20CC-8CB0
 TEST(ChargeKeeper, WritesTheLimitAgainBeforeChargingAResetCharger)
 {
     KeeperRig rig;
@@ -129,7 +129,9 @@ TEST(ChargeKeeper, WritesTheLimitAgainBeforeChargingAResetCharger)
     const std::size_t before = rig.bus.writes().size();
     rig.fitment.value = BatteryFitted::Yes;
     ASSERT_TRUE(rig.keeper.tick(healthy(), kStart).has_value());
-    EXPECT_EQ(rig.bus.writes().at(before).reg, power::kRegChargeCurrent);
+    const power_test::RegisterWrite first = rig.bus.writes().at(before);
+    EXPECT_EQ(first.reg, power::kRegPowerOnConfig);
+    EXPECT_EQ(first.value & power_test::kExpectedChargeEnableBit, 0);
     EXPECT_EQ(rig.bus.byteAt(power::kRegChargeCurrent),
               power_test::kSafeChargeByte);
     EXPECT_EQ(rig.keeper.decision().reapplied.value(), 1U);

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A12C-AE6C-361E-A01B
+// uses-cert: stamp-file GOLD 3483-8DB9-6CA0-9026
 /// @file
 /// Host tests of the MAX17048 setup, alert clearing, rate and of the time
 /// left that the rate gives.
@@ -10,6 +10,7 @@
 #include "battery_management_test_constants.hpp"
 #include "platform/board_constants.hpp"
 #include "power/battery_runtime.hpp"
+#include "power/gauge_constants.hpp"
 #include "power/gauge_keeper.hpp"
 #include "power/max17048.hpp"
 #include "power/max17048_registers.hpp"
@@ -184,6 +185,44 @@ TEST(GaugeKeeper, ReportsASetupThatDoesNotTake)
     EXPECT_EQ(keeper.last().setup, power::GaugeSetup::Failed);
     keeper.forget();
     EXPECT_FALSE(keeper.last().flags.has_value());
+}
+
+// uses-cert: stamp GOLD 6456-610A-8E32-758A
+TEST(GaugeKeeper, RetriesARefusedSetupOnlyAfterTheRest)
+{
+    RecordingI2cBus bus;
+    addResetGauge(bus);
+    bus.inject({.refusedWrite = power::ChargerRegister{
+                    power::kRegVoltageAlert.value()}});
+    power::Max17048 gauge{bus};
+    power::GaugeKeeper keeper{gauge};
+    keeper.service();
+    const std::size_t written = bus.writes().size();
+    keeper.service();
+    EXPECT_EQ(bus.writes().size(), written);
+    for (std::uint32_t round = 0; round < power::kGaugeRestRounds; ++round) {
+        keeper.service();
+    }
+    EXPECT_GT(bus.writes().size(), written);
+}
+
+// uses-cert: stamp GOLD F106-0CA3-3DA0-E8BD
+TEST(GaugeKeeper, ClearsAlertsThatKeepComingOncePerRest)
+{
+    RecordingI2cBus bus;
+    addResetGauge(bus);
+    power::Max17048 gauge{bus};
+    power::GaugeKeeper keeper{gauge};
+    keeper.service();
+    std::size_t clears = 0;
+    for (std::uint32_t round = 0; round <= power::kGaugeRestRounds;
+         ++round) {
+        setWord(bus, power::kRegGaugeStatus, power_test::kAlertsWord);
+        const std::size_t before = bus.writes().size();
+        keeper.service();
+        clears += bus.writes().size() > before ? 1 : 0;
+    }
+    EXPECT_EQ(clears, 1U);
 }
 
 // uses-cert: stamp GOLD 43FC-A5C4-7785-2C63

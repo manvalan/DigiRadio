@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6C11-E63F-211D-CC54
+// uses-cert: stamp-file GOLD E044-7893-2F2B-F3B4
 /// @file
 /// Configuration of the MAX17048 on this board (batteria/02-analisi-
 /// piano.md, 2.c). Values only, so that every number has one name.
@@ -50,5 +50,10 @@ constexpr core::Ratio<core::percent> kFullCharge{100};
 static_assert(kCutCell.value() == ((kBoardVoltageAlertWord.value() >>
                                     kGaugeHighByteShift) *
                                    kVoltageAlertStepMv));
+
+/// Rounds of the power task (one a second) between two configurations of a
+/// gauge that refused one, and between two clears of its alerts: a cell
+/// that stays below the VALRT minimum raises VL again at every round.
+constexpr std::uint32_t kGaugeRestRounds = 60;
 
 }  // namespace power

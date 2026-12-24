@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 014E-8070-91FC-9BCA
+// uses-cert: stamp-file GOLD 4A38-0007-F403-0731
 /// @file
 /// The charge keeper, the power monitor and the analog control, built once
 /// the start knows how the charger start-up ended.
@@ -10,7 +10,7 @@
 
 namespace composition {
 
-// uses-cert: stamp GOLD 6BBA-CD9B-8748-E8D1
+// uses-cert: stamp GOLD 7C97-FAAD-91B3-55D3
 PowerRuntime::PowerRuntime(
     const PowerParts& parts, PowerLatches& latches, const StartFacts& facts,
     const commands::CommandDispatcher& dispatcher) noexcept
@@ -35,21 +35,21 @@ PowerRuntime::PowerRuntime(
     monitor.observe(facts.observers);
 }
 
-// uses-cert: stamp GOLD 0098-B219-6302-B65B
+// uses-cert: stamp GOLD 6505-65E9-64E2-2CEB
 PowerSide::PowerSide(const PowerParts& parts,
                      const commands::CommandDispatcher& dispatcher) noexcept
     : parts_{parts}, dispatcher_{dispatcher}, late_{parts.preference}
 {
 }
 
-// uses-cert: stamp GOLD 764D-E099-EFD2-3EBF
+// uses-cert: stamp GOLD 9EED-09E3-0EC8-7B5F
 void PowerSide::start(const StartFacts& facts)
 {
     runtime_.emplace(parts_, latches_, facts, dispatcher_);
     late_.attach(runtime_->control);
 }
 
-// uses-cert: stamp GOLD B332-D987-7172-D71B
+// uses-cert: stamp GOLD BC04-0913-01C9-59D8
 platform::PlatformStatus PowerSide::markBootComplete(
     core::Instant<core::ms> now)
 {
@@ -59,41 +59,39 @@ platform::PlatformStatus PowerSide::markBootComplete(
     return runtime_->autoPolicy.markBootComplete(now);
 }
 
-// uses-cert: stamp GOLD EBBB-D442-4D84-B62E
+// uses-cert: stamp GOLD 408C-EFCF-F463-6B18
 power::IAnalogControl& PowerSide::control() noexcept
 {
     return late_;
 }
 
-// uses-cert: stamp GOLD 3ED6-60F8-969B-9BC5
+// uses-cert: stamp GOLD 2DCD-D65B-A1AF-CD17
 const power::BatteryLatch& PowerSide::battery() const noexcept
 {
     return latches_.battery;
 }
 
-// uses-cert: stamp GOLD 993C-64A6-79E8-969F
+// uses-cert: stamp GOLD C76A-4907-BBB8-8669
 void PowerSide::tick(core::Instant<core::ms> now)
 {
     if (!runtime_) {
         return;
     }
-    noteTemperature();
+    noteTemperature(now);
     static_cast<void>(runtime_->monitor.poll(
         static_cast<std::uint32_t>(now.fromOrigin().value())));
     runtime_->cutoff.apply(runtime_->monitor.last(), now);
     applyBootPreset(now);
 }
 
-// uses-cert: stamp GOLD D8EA-F081-017D-19E3
-void PowerSide::noteTemperature()
+// uses-cert: stamp GOLD 8798-194B-0461-A258
+void PowerSide::noteTemperature(core::Instant<core::ms> now)
 {
-    const auto reading = parts_.conditions.temperature.read();
-    runtime_->temperatureRule.observe(reading);
-    runtime_->keeper.noteTemperature(
-        {reading, runtime_->temperatureRule.verdict()});
+    runtime_->die.poll(parts_.conditions.temperature, now);
+    runtime_->keeper.noteTemperature(runtime_->die.note());
 }
 
-// uses-cert: stamp GOLD 6F70-0E98-9A94-E50C
+// uses-cert: stamp GOLD CFDD-E8A0-B5DB-52F1
 void PowerSide::applyBootPreset(core::Instant<core::ms> now)
 {
     const auto token = dispatcher_.presetToken(

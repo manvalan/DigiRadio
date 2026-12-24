@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7CD1-1FBA-A5F1-551F
+// uses-cert: stamp-file GOLD 2079-3994-8A65-206A
 /// @file
 /// The battery reading route: gate, copy of the status, answer.
 
@@ -9,7 +9,7 @@
 
 namespace api {
 
-// uses-cert: stamp GOLD 8D25-F4E6-A492-FCC5
+// uses-cert: stamp GOLD AB1C-21EC-5851-B069
 boot::HttpResponse BatteryReadingEndpoint::handle(
     const boot::HttpRequest& request)
 {
@@ -17,10 +17,11 @@ boot::HttpResponse BatteryReadingEndpoint::handle(
     if (const auto refusal = refusalOf(request, route, ports_.gate)) {
         return *refusal;
     }
+    // One copy of the cell, so the status and the decision are one round.
     const auto report = ports_.status.report();
     return okResponse(serializeBattery(
         {.fitted = ports_.fitment.fitted(),
-         .status = ports_.status.latest(),
+         .status = report ? report->status : power::PowerStatus{},
          .charge = report ? std::optional{report->charge} : std::nullopt}));
 }
 
