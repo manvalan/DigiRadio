@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 44B3-6BB6-9E49-8397
+// uses-cert: stamp-file GOLD 997B-5259-5C82-C74C
 /// @file
 /// JSON of the radio calibrations.
 #pragma once

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 83D1-3FC6-A614-F187
+// uses-cert: stamp-file GOLD 13F3-142A-F692-D964
 /// @file
 /// Lending the chip without a pop.
 
@@ -6,7 +6,7 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD D5DA-9C00-7300-674C
+// uses-cert: stamp GOLD 697D-294D-0DA0-F57E
 std::expected<void, DspError> MutedMaintenance::beginMaintenance()
 {
     if (service_.state() == DspState::Running) {
@@ -16,7 +16,7 @@ std::expected<void, DspError> MutedMaintenance::beginMaintenance()
     return service_.beginMaintenance();
 }
 
-// uses-cert: stamp GOLD 09BB-3E51-216E-17B2
+// uses-cert: stamp GOLD 8704-5386-21B1-9731
 void MutedMaintenance::endMaintenance()
 {
     service_.endMaintenance();

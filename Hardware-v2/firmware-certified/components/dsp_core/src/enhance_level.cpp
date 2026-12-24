@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CD97-F9D3-B011-C97A
+// uses-cert: stamp-file GOLD B572-2EC6-9F52-76EB
 /// @file
 /// Ranged levels of the enhancements.
 
@@ -8,7 +8,7 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD 4B4E-5D1D-D2D3-9ABD
+// uses-cert: stamp GOLD 3C23-C018-0E7D-6730
 std::expected<EnhanceLevel, DspError> EnhanceLevel::make(int percent)
 {
     if (percent < 0 || percent > kEnhanceFull) {
@@ -17,7 +17,7 @@ std::expected<EnhanceLevel, DspError> EnhanceLevel::make(int percent)
     return EnhanceLevel{percent};
 }
 
-// uses-cert: stamp GOLD E28B-FA86-E2F0-462B
+// uses-cert: stamp GOLD D4C5-6007-D8D4-B2C4
 std::expected<BassIntensity, DspError> BassIntensity::make(int percent)
 {
     if (percent < 0 || percent > kBassIntensityMax) {

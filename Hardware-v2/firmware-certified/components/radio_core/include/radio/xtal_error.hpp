@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9C5A-6B35-E884-3BAC
+// uses-cert: stamp-file GOLD C79F-BE79-0AD4-C082
 /// @file
 /// Why the crystal cannot be calibrated.
 #pragma once

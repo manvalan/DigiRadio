@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FC78-6DA9-6D64-94DB
+// uses-cert: stamp-file GOLD 3309-477E-5416-0AF6
 /// @file
 /// The short bodies that only say how a request went.
 #pragma once

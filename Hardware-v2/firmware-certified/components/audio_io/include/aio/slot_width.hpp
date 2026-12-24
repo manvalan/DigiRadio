@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4C0A-0AF9-5AA2-7F8A
+// uses-cert: stamp-file GOLD 87D2-EBF8-C11C-EB5F
 /// @file
 /// Width of one slot of the I2S frame.
 #pragma once

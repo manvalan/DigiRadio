@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 280A-422E-27E7-1D0A
+// uses-cert: stamp-file GOLD 4B03-4CCD-2315-A738
 /// @file
 /// The questions the radio asks about the analog section of the board.
 #pragma once
@@ -9,7 +9,7 @@ namespace radio {
 
 /// Whether the analog section is powered. The radio only reads it: powering
 /// the section is the job of the power rails, on an explicit command.
-// uses-cert: stamp GOLD 77D0-28EF-C124-8572
+// uses-cert: stamp GOLD 7B40-4B43-AA3A-C171
 class IAnalogState {
 public:
     /// Lets the concrete state release its resources.

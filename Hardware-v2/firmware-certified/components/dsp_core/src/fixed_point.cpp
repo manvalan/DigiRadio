@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C77D-52C7-F8D5-0589
+// uses-cert: stamp-file GOLD 9104-6896-15DA-EF52
 /// @file
 /// Signed 8.24 fixed point of the ADAU1452 parameter cells.
 
@@ -10,7 +10,7 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD 38D4-9166-3E8D-1DD6
+// uses-cert: stamp GOLD 05BF-9F7F-418D-9F71
 std::expected<std::int32_t, DspError> toFixed824(double linear)
 {
     if (!std::isfinite(linear)) {
@@ -23,13 +23,13 @@ std::expected<std::int32_t, DspError> toFixed824(double linear)
                    static_cast<double>(Word::max())));
 }
 
-// uses-cert: stamp GOLD 96DE-F284-043D-8B31
+// uses-cert: stamp GOLD 639F-855A-547F-EE75
 double fromFixed824(std::int32_t raw)
 {
     return std::ldexp(static_cast<double>(raw), -kFixedFractionBits);
 }
 
-// uses-cert: stamp GOLD FDC8-B1A7-C76D-6EB8
+// uses-cert: stamp GOLD EA13-E893-C2B2-AAC6
 std::expected<std::int32_t, DspError> gainDbToFixed824(double db)
 {
     if (!std::isfinite(db) || db > kMaxGainDb) {

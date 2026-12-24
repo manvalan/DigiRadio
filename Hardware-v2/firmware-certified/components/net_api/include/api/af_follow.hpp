@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A9F1-3826-0EDD-E004
+// uses-cert: stamp-file GOLD 5484-43C2-3D52-42EB
 /// @file
 /// Port to the alternate frequency following, given by the owner of the
 /// radio.
@@ -14,7 +14,7 @@ namespace api {
 /// Reads and changes the following. Every method answers within
 /// kPortReplyTimeoutMs and never powers the analog section: with it off it
 /// answers AnalogOff. What apply() changes is stored and kept over a restart.
-// uses-cert: stamp GOLD 3ABB-5E6B-45D8-E8C0
+// uses-cert: stamp GOLD AB36-0517-BE00-F0DD
 class IAfFollow {
 public:
     /// Lets the concrete port release its resources.

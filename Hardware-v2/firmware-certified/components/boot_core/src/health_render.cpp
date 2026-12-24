@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9D5A-AF6C-45A9-4FAA
+// uses-cert: stamp-file GOLD E6E4-9D92-C82B-9168
 /// @file
 /// Fields of the health card, in the order the endpoint sends them.
 
@@ -76,7 +76,7 @@ static_assert(kWifiStateNames.size() ==
 
 /// Looks up a name in a table indexed by the value of an enum class.
 template <typename Enum, std::size_t Count>
-// uses-cert: stamp GOLD 76A2-9414-69BB-268C
+// uses-cert: stamp GOLD 29DC-23BF-C523-A128
 std::string_view nameOf(const std::array<std::string_view, Count>& names,
                         Enum value) noexcept
 {
@@ -84,7 +84,7 @@ std::string_view nameOf(const std::array<std::string_view, Count>& names,
 }
 
 /// Writes the identity of the firmware and of the running slot.
-// uses-cert: stamp GOLD C5B9-3D52-A35B-B25E
+// uses-cert: stamp GOLD 2213-80B0-BC9A-9FBD
 void addIdentity(JsonObjectBuilder& json, const HealthReport& report,
                  const BuildInfo& build)
 {
@@ -96,7 +96,7 @@ void addIdentity(JsonObjectBuilder& json, const HealthReport& report,
 
 /// The Wi-Fi state of the report. A stack that did not start hides the
 /// missing credentials, which hide the state of the link.
-// uses-cert: stamp GOLD 66D7-CC3B-E7AE-FEAE
+// uses-cert: stamp GOLD 0101-7B98-78ED-D5AB
 WifiState wifiStateOf(const HealthReport& report) noexcept
 {
     if (report.radio.stack == NetworkStackStatus::Failed) {
@@ -110,7 +110,7 @@ WifiState wifiStateOf(const HealthReport& report) noexcept
 }
 
 /// Writes whether the station is connected, then the name of the state.
-// uses-cert: stamp GOLD 0681-E161-CAD0-13FB
+// uses-cert: stamp GOLD CEF4-E37D-4E4C-AD62
 void addWifi(JsonObjectBuilder& json, const HealthReport& report)
 {
     json.addLiteral(kJsonWifiField,
@@ -120,7 +120,7 @@ void addWifi(JsonObjectBuilder& json, const HealthReport& report)
 }
 
 /// Writes the uptime and the state of the Wi-Fi and of the HTTP server.
-// uses-cert: stamp GOLD CA6B-1C5E-CD04-792A
+// uses-cert: stamp GOLD BFCE-9F38-5023-76A6
 void addConnectivity(JsonObjectBuilder& json, const HealthReport& report)
 {
     const HealthSnapshot& snapshot = report.snapshot;
@@ -133,7 +133,7 @@ void addConnectivity(JsonObjectBuilder& json, const HealthReport& report)
 
 /// Writes the failure of the boot history by name, or null when no access
 /// of the history failed in this boot.
-// uses-cert: stamp GOLD 9171-E929-7230-53A6
+// uses-cert: stamp GOLD 4B25-25F1-66AA-DA11
 void addHistoryError(JsonObjectBuilder& json, const HealthReport& report)
 {
     if (!report.historyError.has_value()) {
@@ -146,7 +146,7 @@ void addHistoryError(JsonObjectBuilder& json, const HealthReport& report)
 
 /// Writes the abnormal-reset count, or null when the counter is unreadable:
 /// a made-up count would hide the fault from whoever reads the card.
-// uses-cert: stamp GOLD 97F6-B455-DA3E-E5AC
+// uses-cert: stamp GOLD 1613-C44F-2EB7-4135
 void addAbnormalCount(JsonObjectBuilder& json, const HealthReport& report)
 {
     if (!report.abnormalCount.has_value()) {
@@ -158,7 +158,7 @@ void addAbnormalCount(JsonObjectBuilder& json, const HealthReport& report)
 
 /// Writes what the boot guard knows: confirmation, history, safe image and
 /// the reset that started this boot.
-// uses-cert: stamp GOLD 76B0-A25E-BAC2-E615
+// uses-cert: stamp GOLD DE5D-C032-7DA7-CF7F
 void addRecovery(JsonObjectBuilder& json, const HealthReport& report)
 {
     json.addLiteral(kJsonConfirmedField,
@@ -173,7 +173,7 @@ void addRecovery(JsonObjectBuilder& json, const HealthReport& report)
 }
 
 /// The address as lower-case hexadecimal bytes separated by colons.
-// uses-cert: stamp GOLD CE87-CFE6-5E37-9529
+// uses-cert: stamp GOLD 90CF-D873-BC2D-29DB
 std::string addressText(const Bssid& bssid)
 {
     std::string text;
@@ -189,7 +189,7 @@ std::string addressText(const Bssid& bssid)
 
 /// Writes the signal, address and channel of the joined node, or null for
 /// each when the station is not connected.
-// uses-cert: stamp GOLD 04E3-0036-0D41-9563
+// uses-cert: stamp GOLD A6E4-00F3-42AF-0974
 void addLink(JsonObjectBuilder& json, const HealthReport& report)
 {
     if (!report.radio.link.has_value()) {
@@ -206,7 +206,7 @@ void addLink(JsonObjectBuilder& json, const HealthReport& report)
 
 /// Writes the moves made by the roaming and its last failure by name, or
 /// null when nothing failed.
-// uses-cert: stamp GOLD CF29-C42E-CEB1-E5CB
+// uses-cert: stamp GOLD 9E62-46D1-E1C1-D213
 void addRoaming(JsonObjectBuilder& json, const HealthReport& report)
 {
     const RoamStats& roam = report.radio.roam;
@@ -221,14 +221,14 @@ void addRoaming(JsonObjectBuilder& json, const HealthReport& report)
 }
 
 /// The JSON literal of a chip state: true only for a verified boot.
-// uses-cert: stamp GOLD 8E8E-B7C1-C9D5-14FB
+// uses-cert: stamp GOLD 04C1-7B72-DEB2-07B3
 std::string_view chipLiteral(ChipState state)
 {
     return state == ChipState::Verified ? kJsonTrue : kJsonFalse;
 }
 
 /// The chips object, each real name followed by its legacy alias.
-// uses-cert: stamp GOLD 3995-F05A-04E6-DD5A
+// uses-cert: stamp GOLD 1D9B-53DE-4325-5C7C
 std::string chipsText(const ChipStates& chips)
 {
     JsonObjectBuilder json;
@@ -241,7 +241,7 @@ std::string chipsText(const ChipStates& chips)
 }
 
 /// Writes every member of the health card.
-// uses-cert: stamp GOLD B1E9-1C38-D91A-257B
+// uses-cert: stamp GOLD 5BC8-91AC-B1F8-B481
 void addCard(JsonObjectBuilder& json, const HealthReport& report,
              const BuildInfo& build)
 {
@@ -254,7 +254,7 @@ void addCard(JsonObjectBuilder& json, const HealthReport& report,
 }
 
 /// Writes the members the app requires.
-// uses-cert: stamp GOLD 9CD7-558F-5CD0-3906
+// uses-cert: stamp GOLD 9013-9BDB-5011-1300
 void addAppMembers(JsonObjectBuilder& json, const AppIdentity& identity)
 {
     json.addText(kJsonStatusField, kJsonStatusOk);
@@ -266,7 +266,7 @@ void addAppMembers(JsonObjectBuilder& json, const AppIdentity& identity)
 
 /// Writes the member of one section, as null when its value would take the
 /// body past the limit once the reserved bytes are kept.
-// uses-cert: stamp GOLD B395-0E22-C941-EF26
+// uses-cert: stamp GOLD 075D-D801-28F4-DC79
 void addSection(JsonObjectBuilder& json, const IHealthSection& section,
                 std::size_t reserved)
 {
@@ -282,7 +282,7 @@ void addSection(JsonObjectBuilder& json, const IHealthSection& section,
 }
 
 /// Writes one member for each section, keeping room for the later ones.
-// uses-cert: stamp GOLD 5286-87E5-31EB-BB40
+// uses-cert: stamp GOLD 7AB2-4AD9-0201-5EBB
 void addSections(JsonObjectBuilder& json, const HealthSections& sections)
 {
     std::size_t later = sections.list().size();
@@ -294,20 +294,20 @@ void addSections(JsonObjectBuilder& json, const HealthSections& sections)
 
 }  // namespace
 
-// uses-cert: stamp GOLD BB21-EEC0-CE8B-CEAC
+// uses-cert: stamp GOLD BC50-103E-424A-C18B
 std::string renderHealth(const HealthReport& report, const BuildInfo& build)
 {
     return renderHealth(report, build, HealthSections{});
 }
 
-// uses-cert: stamp GOLD 5425-10C0-4C6E-2E87
+// uses-cert: stamp GOLD 60C1-A258-38AF-70C1
 std::string renderHealth(const HealthReport& report, const BuildInfo& build,
                          const AppIdentity& identity)
 {
     return renderHealth(report, build, identity, HealthSections{});
 }
 
-// uses-cert: stamp GOLD 684E-126E-CDA9-BD3D
+// uses-cert: stamp GOLD 6F1C-00B7-9EEA-4F03
 std::string renderHealth(const HealthReport& report, const BuildInfo& build,
                          const HealthSections& sections)
 {
@@ -317,7 +317,7 @@ std::string renderHealth(const HealthReport& report, const BuildInfo& build,
     return json.str();
 }
 
-// uses-cert: stamp GOLD C3AA-005A-5D69-79C4
+// uses-cert: stamp GOLD FA6A-C81F-B766-D444
 std::string renderHealth(const HealthReport& report, const BuildInfo& build,
                          const AppIdentity& identity,
                          const HealthSections& sections)

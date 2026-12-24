@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B9FC-FA6C-8E55-A81C
+// uses-cert: stamp-file GOLD 4408-D195-13FC-2AF2
 /// @file
 /// Properties the running application of each band is given.
 
@@ -21,7 +21,7 @@ namespace {
 
 /// The properties of first followed by those of second.
 template <std::size_t A, std::size_t B, std::size_t... I>
-// uses-cert: stamp GOLD 7595-A097-E2AE-3D3D
+// uses-cert: stamp GOLD BD48-3701-A2DD-286C
 constexpr std::array<Property, A + B> joined(
     const std::array<Property, A>& first,
     const std::array<Property, B>& second,
@@ -32,7 +32,7 @@ constexpr std::array<Property, A + B> joined(
 
 /// The three parts of the list of a band, in order.
 template <std::size_t A, std::size_t B, std::size_t C>
-// uses-cert: stamp GOLD BAE8-CC50-14DF-67A2
+// uses-cert: stamp GOLD 03AE-A52A-79F2-C913
 constexpr auto assembled(const std::array<Property, A>& head,
                          const std::array<Property, B>& band,
                          const std::array<Property, C>& tail) noexcept
@@ -101,7 +101,7 @@ constexpr auto kDabPlan = assembled(kInterrupts, kDabOnly, kAudio);
 
 }  // namespace
 
-// uses-cert: stamp GOLD 0A39-400F-1ECD-8557
+// uses-cert: stamp GOLD 0688-B9CA-D69C-C9AB
 std::span<const Property> PostBootPlan::forBand(Band band) noexcept
 {
     if (band == Band::Fm) {

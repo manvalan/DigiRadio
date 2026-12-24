@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 760F-7E21-7635-06EA
+// uses-cert: stamp-file GOLD D907-4E23-6900-9883
 /// @file
 /// What one sweep of the meters reads and when. Values only: no function
 /// lives here.

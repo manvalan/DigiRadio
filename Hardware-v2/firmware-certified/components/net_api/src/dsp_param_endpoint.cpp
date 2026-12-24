@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F9C0-15B3-456B-AC32
+// uses-cert: stamp-file GOLD E514-9182-9FFF-192A
 /// @file
 /// The parameter routes: gate, body, one call of the port, answer.
 #include "api/dsp_param_endpoint.hpp"
@@ -21,7 +21,7 @@ constexpr Route kWriteRoute{boot::HttpMethod::Put,
                             commands::CommandId::DspWrite};
 
 /// The answer to a write that failed.
-// uses-cert: stamp GOLD 7577-08D6-6364-9EAC
+// uses-cert: stamp GOLD F686-5A1C-B5D9-A2A7
 boot::HttpResponse writeFailure(PortFailure failure)
 {
     if (failure == PortFailure::NotFound) {
@@ -33,7 +33,7 @@ boot::HttpResponse writeFailure(PortFailure failure)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 3F46-B253-6B1E-7B02
+// uses-cert: stamp GOLD 25A9-004C-22BC-854D
 boot::HttpResponse DspParamEndpoint::handle(const boot::HttpRequest& request)
 {
     if (request.method == boot::HttpMethod::Put) {
@@ -42,7 +42,7 @@ boot::HttpResponse DspParamEndpoint::handle(const boot::HttpRequest& request)
     return read(request);
 }
 
-// uses-cert: stamp GOLD B577-F596-FE44-AEAE
+// uses-cert: stamp GOLD 2C99-FB48-D07C-2FAC
 boot::HttpResponse DspParamEndpoint::read(
     const boot::HttpRequest& request) const
 {
@@ -56,7 +56,7 @@ boot::HttpResponse DspParamEndpoint::read(
     return okResponse(serializeDspParams(*params));
 }
 
-// uses-cert: stamp GOLD 52A4-6201-B38A-3A48
+// uses-cert: stamp GOLD FF8F-EEE3-C8D4-04B5
 boot::HttpResponse DspParamEndpoint::write(const boot::HttpRequest& request)
 {
     if (const auto refusal = refusalOf(request, kWriteRoute, gate_)) {

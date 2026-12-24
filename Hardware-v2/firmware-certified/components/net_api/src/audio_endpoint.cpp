@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7C15-D89E-B2E9-C7C4
+// uses-cert: stamp-file GOLD 2CEC-6406-BB4D-513A
 /// @file
 /// The audio profile: gate, body, one call of the port, answer.
 
@@ -23,7 +23,7 @@ constexpr Route kWriteRoute{boot::HttpMethod::Put,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 657D-BDAB-7592-302A
+// uses-cert: stamp GOLD D283-03E6-C69B-107F
 boot::HttpResponse AudioProfileEndpoint::handle(
     const boot::HttpRequest &request)
 {
@@ -33,7 +33,7 @@ boot::HttpResponse AudioProfileEndpoint::handle(
     return read(request);
 }
 
-// uses-cert: stamp GOLD 9A14-6ED6-72BC-3597
+// uses-cert: stamp GOLD 9C88-0F49-5120-38F5
 boot::HttpResponse AudioProfileEndpoint::read(
     const boot::HttpRequest &request) const
 {
@@ -47,7 +47,7 @@ boot::HttpResponse AudioProfileEndpoint::read(
     return okResponse(serializeAudioProfile(*profile));
 }
 
-// uses-cert: stamp GOLD 71E2-10B6-2CC7-02A2
+// uses-cert: stamp GOLD 9E0B-313C-DAC9-1ADB
 boot::HttpResponse AudioProfileEndpoint::write(
     const boot::HttpRequest &request)
 {

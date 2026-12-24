@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E5B8-ED92-96EE-0560
+// uses-cert: stamp-file GOLD F53F-1C11-5D45-58D8
 /// @file
 /// The measure.
 
@@ -8,7 +8,7 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 607B-D3E6-16C0-E6B4
+// uses-cert: stamp GOLD 035E-319E-D0E2-F25D
 CrystalMeasurement::CrystalMeasurement(RadioDesk& desk,
                                        const CrystalSettings& settings,
                                        IDelay& delay) noexcept
@@ -16,7 +16,7 @@ CrystalMeasurement::CrystalMeasurement(RadioDesk& desk,
 {
 }
 
-// uses-cert: stamp GOLD 6703-39C0-DAF3-BD4F
+// uses-cert: stamp GOLD 5B4D-F1E6-490F-F2D3
 std::expected<CrystalProposal, XtalError> CrystalMeasurement::run(
     const command::MeasureCrystal& request)
 {
@@ -41,7 +41,7 @@ std::expected<CrystalProposal, XtalError> CrystalMeasurement::run(
         });
 }
 
-// uses-cert: stamp GOLD 4F21-AA50-593D-A344
+// uses-cert: stamp GOLD A25B-DA15-C0A4-7C7F
 OffsetResult CrystalMeasurement::measureStations(
     const command::MeasureCrystal& request)
 {

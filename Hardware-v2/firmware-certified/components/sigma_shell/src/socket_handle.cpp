@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7EE5-D0D4-7722-BF42
+// uses-cert: stamp-file GOLD BBEF-D36C-4056-F309
 /// @file
 /// Sole owner of one socket.
 
@@ -12,7 +12,7 @@
 
 namespace sigma_shell {
 
-// uses-cert: stamp GOLD D70A-C4CC-C480-FDF3
+// uses-cert: stamp GOLD 3476-625B-7B00-4024
 SocketHandle::~SocketHandle()
 {
     if (isOpen()) {
@@ -20,13 +20,13 @@ SocketHandle::~SocketHandle()
     }
 }
 
-// uses-cert: stamp GOLD 67CD-DE05-1452-EF7B
+// uses-cert: stamp GOLD EC5B-A87F-D97C-61F7
 SocketHandle::SocketHandle(SocketHandle&& other) noexcept
     : descriptor_(std::exchange(other.descriptor_, -1))
 {
 }
 
-// uses-cert: stamp GOLD 178D-13BC-E70A-4A3B
+// uses-cert: stamp GOLD B549-0FA3-F595-2176
 SocketHandle& SocketHandle::operator=(SocketHandle&& other) noexcept
 {
     SocketHandle taken{std::move(other)};
@@ -34,7 +34,7 @@ SocketHandle& SocketHandle::operator=(SocketHandle&& other) noexcept
     return *this;
 }
 
-// uses-cert: stamp GOLD 9CDD-CD34-EE49-33EF
+// uses-cert: stamp GOLD B1ED-C1F9-32E7-EF84
 Readiness SocketHandle::waitReadable(std::chrono::milliseconds wait) const
 {
     if (!isOpen()) {

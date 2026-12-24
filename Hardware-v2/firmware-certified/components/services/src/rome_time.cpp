@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0470-C407-218E-B8ED
+// uses-cert: stamp-file GOLD EB44-E426-6379-02EA
 /// @file
 /// Time of Rome: summer time between the two change Sundays.
 
@@ -12,14 +12,14 @@ namespace svc {
 namespace {
 
 /// The instant as std::chrono sees it.
-// uses-cert: stamp GOLD 32A4-22CE-4D20-74A5
+// uses-cert: stamp GOLD 05C3-BE21-BAD4-AF60
 std::chrono::sys_seconds sysTime(UtcTime utc)
 {
     return std::chrono::sys_seconds{core::toChrono(utc.fromOrigin())};
 }
 
 /// UTC instant of the change in the last Sunday of a change month.
-// uses-cert: stamp GOLD 992C-3118-8516-6E48
+// uses-cert: stamp GOLD FD27-18C1-F7A5-2B4B
 std::chrono::sys_seconds changeInstant(std::chrono::year year,
                                        std::chrono::month month)
 {
@@ -29,7 +29,7 @@ std::chrono::sys_seconds changeInstant(std::chrono::year year,
 }
 
 /// Weekday, hour and minute of an instant of local time.
-// uses-cert: stamp GOLD 8741-FDB3-ECAA-CB11
+// uses-cert: stamp GOLD 6A51-66C8-5E12-5523
 LocalTime splitLocal(std::chrono::sys_seconds local)
 {
     const auto day = std::chrono::floor<std::chrono::days>(local);
@@ -44,7 +44,7 @@ LocalTime splitLocal(std::chrono::sys_seconds local)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 73C2-0836-F8CC-8B80
+// uses-cert: stamp GOLD 5962-E717-1172-54BC
 bool RomeTime::isSummer(UtcTime utc)
 {
     const std::chrono::sys_seconds instant = sysTime(utc);
@@ -54,7 +54,7 @@ bool RomeTime::isSummer(UtcTime utc)
            instant < changeInstant(date.year(), kDstEndMonth);
 }
 
-// uses-cert: stamp GOLD A625-C3A8-9846-CF36
+// uses-cert: stamp GOLD 1401-4C15-10D9-049E
 LocalTime RomeTime::fromUtc(UtcTime utc)
 {
     const auto offset = isSummer(utc) ? kRomeSummerOffset : kRomeWinterOffset;

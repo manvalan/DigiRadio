@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AA38-030D-FCB9-2381
+// uses-cert: stamp-file GOLD 0754-4C8C-4E00-C48E
 /// @file
 /// The note of the restart after a failed rejection, kept in the boot guard's
 /// NVS namespace and bound to the running image.
@@ -14,7 +14,7 @@ namespace boot_shell {
 
 /// Keeps under its key the digest of the image restarted for a failed
 /// rejection: the key is the reason, the digest tells which image.
-// uses-cert: stamp GOLD 11A3-5549-8039-0B20
+// uses-cert: stamp GOLD 9E6A-458E-BCEC-52A3
 class NvsRejectRestartNote final : public boot::IRejectRestartNote {
 public:
     /// Both seams must outlive the note.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E513-E1A4-3E4E-B5AD
+// uses-cert: stamp-file GOLD 4347-36E9-3FCC-6CDE
 /// @file
 /// The DAB search.
 
@@ -12,7 +12,7 @@ namespace radio {
 namespace {
 
 /// The measure of the tuned ensemble, taken now.
-// uses-cert: stamp GOLD 8FED-CFB5-4898-F9D0
+// uses-cert: stamp GOLD 7612-5430-36EC-9025
 std::optional<DabSignal> measureDab(FollowDesk& desk)
 {
     DabTuner& dab = desk.hardware().tuners.dab();
@@ -24,14 +24,14 @@ std::optional<DabSignal> measureDab(FollowDesk& desk)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 5257-8372-9A7A-42B0
+// uses-cert: stamp GOLD BB30-913D-87A9-2ABB
 DabHunt::DabHunt(const Listening& origin, const FollowCandidates& list,
                  core::Ratio<core::percent> least) noexcept
     : origin_(origin), list_(list), least_(least)
 {
 }
 
-// uses-cert: stamp GOLD 1B06-BE27-0377-5E52
+// uses-cert: stamp GOLD 60F2-4711-9A8F-413E
 RadioResult<HuntState> DabHunt::advance(FollowDesk& desk,
                                         IFmStationIdentity& station)
 {
@@ -49,7 +49,7 @@ RadioResult<HuntState> DabHunt::advance(FollowDesk& desk,
         [this] { return end_.value_or(HuntState::Searching); });
 }
 
-// uses-cert: stamp GOLD 97C9-2378-154D-67C2
+// uses-cert: stamp GOLD BEA5-186B-E62C-3BA4
 RadioStatus DabHunt::start(FollowDesk& desk, IFmStationIdentity& station)
 {
     if (next_ == list_.size()) {
@@ -64,7 +64,7 @@ RadioStatus DabHunt::start(FollowDesk& desk, IFmStationIdentity& station)
     return tuneTo(desk, std::get<DabCandidate>(one));
 }
 
-// uses-cert: stamp GOLD 8D0E-C785-7B7E-CC5A
+// uses-cert: stamp GOLD 01AB-3514-79E0-4604
 RadioStatus DabHunt::tuneTo(FollowDesk& desk, const DabCandidate& candidate)
 {
     stage_ = DabProbeStage::AwaitTune;
@@ -75,7 +75,7 @@ RadioStatus DabHunt::tuneTo(FollowDesk& desk, const DabCandidate& candidate)
     });
 }
 
-// uses-cert: stamp GOLD 8F7E-41BB-378B-2437
+// uses-cert: stamp GOLD 28E3-72A8-1002-F1D4
 RadioStatus DabHunt::tryFm(FollowDesk& desk, IFmStationIdentity& station,
                            const FmCandidate& candidate)
 {
@@ -93,7 +93,7 @@ RadioStatus DabHunt::tryFm(FollowDesk& desk, IFmStationIdentity& station,
     return desk.mute(AudioMute::Unmuted);
 }
 
-// uses-cert: stamp GOLD 8FE0-C4B2-F18D-FDB6
+// uses-cert: stamp GOLD 6DB0-3BF4-1417-28E8
 RadioStatus DabHunt::awaitTune(FollowDesk& desk)
 {
     const auto progress = desk.pollDab();
@@ -116,7 +116,7 @@ RadioStatus DabHunt::awaitTune(FollowDesk& desk)
     return {};
 }
 
-// uses-cert: stamp GOLD 9161-13C2-4A5B-0BB4
+// uses-cert: stamp GOLD 2E2A-0946-4D87-8F6F
 RadioStatus DabHunt::awaitList(FollowDesk& desk)
 {
     if (!desk.loadServices()) {
@@ -134,7 +134,7 @@ RadioStatus DabHunt::awaitList(FollowDesk& desk)
     return {};
 }
 
-// uses-cert: stamp GOLD C869-01EB-8A95-8C20
+// uses-cert: stamp GOLD 3B61-5818-7F2E-5EDF
 RadioStatus DabHunt::verify(FollowDesk& desk)
 {
     const auto signal = measureDab(desk);
@@ -146,14 +146,14 @@ RadioStatus DabHunt::verify(FollowDesk& desk)
     return desk.mute(AudioMute::Unmuted);
 }
 
-// uses-cert: stamp GOLD 5015-8797-8B96-2E3E
+// uses-cert: stamp GOLD 60C4-FE93-4731-9BBB
 void DabHunt::drop() noexcept
 {
     ++next_;
     stage_ = DabProbeStage::Tune;
 }
 
-// uses-cert: stamp GOLD 6237-3A66-DC8A-9152
+// uses-cert: stamp GOLD 6A9F-5442-65F6-18D4
 void DabHunt::abort(FollowDesk& desk)
 {
     // The chip may be out of reach: the service then forgets it.
@@ -161,13 +161,13 @@ void DabHunt::abort(FollowDesk& desk)
     static_cast<void>(desk.mute(AudioMute::Unmuted));
 }
 
-// uses-cert: stamp GOLD D0A7-1124-2D4C-A2EA
+// uses-cert: stamp GOLD 947B-B473-F51E-EBB7
 const Listening& DabHunt::origin() const noexcept
 {
     return origin_;
 }
 
-// uses-cert: stamp GOLD 1BCF-632A-82DA-CDE1
+// uses-cert: stamp GOLD 46A9-32EC-53C8-B66B
 std::optional<FollowCandidate> DabHunt::taken() const noexcept
 {
     if (end_ != HuntState::Switched) {

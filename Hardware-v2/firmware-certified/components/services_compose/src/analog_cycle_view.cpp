@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C96B-DB21-3B8F-DFF9
+// uses-cert: stamp-file GOLD C9B5-1C4C-E5F4-692C
 /// @file
 /// Forwarding of the analog status.
 
@@ -6,16 +6,16 @@
 
 namespace compose {
 
-// uses-cert: stamp GOLD 2AF0-DE21-04D8-B8A7
+// uses-cert: stamp GOLD 67FA-2C33-7856-39FD
 AnalogCycleView::AnalogCycleView(const svc::IAnalogStatus& status) noexcept
     : status_(status)
 {
 }
 
-// uses-cert: stamp GOLD A7DA-DDB8-749B-2A2A
+// uses-cert: stamp GOLD 2BFE-0626-C795-1D52
 bool AnalogCycleView::analogOn() const { return status_.analogOn(); }
 
-// uses-cert: stamp GOLD FB6A-78A6-6BB7-73A7
+// uses-cert: stamp GOLD 509D-1CFB-CE81-93EC
 core::PowerEpoch AnalogCycleView::powerEpoch() const
 {
     return status_.powerEpoch();

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ED35-D900-518B-9305
+// uses-cert: stamp-file GOLD 93ED-6BF3-6373-3C15
 /// @file
 /// Rules that decide whether a register read proves anything.
 
@@ -13,7 +13,7 @@ namespace dsp {
 namespace {
 
 /// Passes when a healthy read equals the wanted value, else tells why not.
-// uses-cert: stamp GOLD A1B4-AE65-BF94-A3F8
+// uses-cert: stamp GOLD 0280-C564-3371-3AA6
 std::expected<void, DspError> expectValue(
     const RegisterRead& raw, std::uint16_t wanted, DspError otherwise)
 {
@@ -29,7 +29,7 @@ std::expected<void, DspError> expectValue(
 
 }  // namespace
 
-// uses-cert: stamp GOLD D0CC-A7B9-2147-3F25
+// uses-cert: stamp GOLD 0B6B-0B06-864B-C0D2
 RegisterRead healthyRead(const RegisterRead& raw)
 {
     if (!raw) {
@@ -41,7 +41,7 @@ RegisterRead healthyRead(const RegisterRead& raw)
     return raw;
 }
 
-// uses-cert: stamp GOLD B60E-DB75-74C0-292E
+// uses-cert: stamp GOLD 6087-2DD3-55A1-B1F1
 bool isRunningState(CoreStatusWord word)
 {
     const std::uint16_t state = std::to_underlying(word) & kCoreStateMask;
@@ -49,7 +49,7 @@ bool isRunningState(CoreStatusWord word)
         || state == kCoreStateStalled;
 }
 
-// uses-cert: stamp GOLD 7DA5-1712-9F5A-C9F5
+// uses-cert: stamp GOLD 9220-D149-C3FF-907F
 std::expected<void, DspError> verifyPllLocked(const RegisterRead& raw)
 {
     if (raw && *raw == kSilentLowValue) {
@@ -58,7 +58,7 @@ std::expected<void, DspError> verifyPllLocked(const RegisterRead& raw)
     return expectValue(raw, kPllLockedFlag, DspError::Unhealthy);
 }
 
-// uses-cert: stamp GOLD 7F30-F894-F0BA-1C18
+// uses-cert: stamp GOLD 1A57-E263-41E5-D53D
 std::expected<void, DspError> verifyCoreRunning(const RegisterRead& raw)
 {
     const RegisterRead read = healthyRead(raw);

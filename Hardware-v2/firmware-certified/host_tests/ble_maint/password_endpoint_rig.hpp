@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0C95-25DA-7919-D965
+// uses-cert: stamp-file GOLD 7491-D352-3FD2-5A20
 /// @file
 /// A password endpoint wired to fakes, for the tests of the maintenance link.
 #pragma once
@@ -20,7 +20,7 @@
 namespace ble_maint_test {
 
 /// The crypto seams, with the factory and the check built over them.
-// uses-cert: stamp GOLD 69D0-20CE-169A-714B
+// uses-cert: stamp GOLD 8022-64BF-2B89-6DC0
 struct CryptoRig {
     /// What the hasher saw.
     HasherLog hasherLog;
@@ -38,7 +38,7 @@ struct CryptoRig {
 
 /// The clock and the reset kind that the test sets, and the presence read
 /// from them.
-// uses-cert: stamp GOLD 69FC-432D-D23A-360C
+// uses-cert: stamp GOLD BC5E-7036-3E27-0AF6
 struct TimeRig {
     /// Clock that the test sets.
     FakeClock clock;
@@ -49,10 +49,10 @@ struct TimeRig {
 };
 
 /// The access point secret, and the writer of it and of the record.
-// uses-cert: stamp GOLD DFEA-519F-048B-19EA
+// uses-cert: stamp GOLD 616B-40C6-2511-C759
 struct BoardRig {
     /// Writes through the given record store, which must outlive the rig.
-    // uses-cert: stamp GOLD B86E-9003-6C8C-CD7F
+    // uses-cert: stamp GOLD 45C6-3B69-20B5-5A37
     explicit BoardRig(ble_maint::IPasswordStore& records)
         : writer(ble_maint::BoardPasswordParts{records, apSecret, apSecret})
     {
@@ -65,7 +65,7 @@ struct BoardRig {
 };
 
 /// The endpoint with the store, the guard and the clock it works with.
-// uses-cert: stamp GOLD 4434-4621-7E20-6ECA
+// uses-cert: stamp GOLD 39D2-7DA8-B747-0610
 struct PasswordRig {
     /// Crypto seams.
     CryptoRig crypto;
@@ -85,7 +85,7 @@ struct PasswordRig {
         guard, time.presence, time.clock}};
 
     /// Makes the store hold the record of the password, as if it had been set.
-    // uses-cert: stamp GOLD 94E0-B133-8158-BD1D
+    // uses-cert: stamp GOLD 4F69-BB89-2367-71E7
     void installPassword(std::string_view text)
     {
         const auto password = ble_maint::MaintenancePassword::create(text);
@@ -93,7 +93,7 @@ struct PasswordRig {
     }
 
     /// Sends a POST with the body to the endpoint.
-    // uses-cert: stamp GOLD 32D2-CE8D-3987-34C7
+    // uses-cert: stamp GOLD 99C8-C7E8-BB6D-4BD0
     boot::HttpResponse post(const std::string& body)
     {
         return endpoint.handle(boot::HttpRequest{

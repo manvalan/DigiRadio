@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1236-AB20-5663-1959
+// uses-cert: stamp-file GOLD BB7E-1654-F6F8-5C98
 /// @file
 /// The application of new values.
 
@@ -9,7 +9,7 @@ namespace radio {
 namespace {
 
 /// The values asked for, the ones in use where the request is empty.
-// uses-cert: stamp GOLD 74B5-A2FC-734E-E3EA
+// uses-cert: stamp GOLD C5AB-0C0A-942E-5397
 PowerUpParams merged(const command::ApplyCrystal& request,
                      const PowerUpParams& current) noexcept
 {
@@ -20,7 +20,7 @@ PowerUpParams merged(const command::ApplyCrystal& request,
 
 }  // namespace
 
-// uses-cert: stamp GOLD E2BA-01CA-69BA-23AE
+// uses-cert: stamp GOLD 44E2-305F-9C0B-4A1B
 CrystalApply::CrystalApply(RadioDesk& desk,
                            CrystalSettings& settings,
                            IXtalStore& store) noexcept
@@ -28,7 +28,7 @@ CrystalApply::CrystalApply(RadioDesk& desk,
 {
 }
 
-// uses-cert: stamp GOLD 0BB0-C3EF-0080-EA6F
+// uses-cert: stamp GOLD A6AF-AFC4-7421-823B
 std::expected<ApplyReport, XtalError> CrystalApply::run(
     const command::ApplyCrystal& request)
 {
@@ -43,7 +43,7 @@ std::expected<ApplyReport, XtalError> CrystalApply::run(
     return ApplyReport{next, persisted, desk_.restore(before)};
 }
 
-// uses-cert: stamp GOLD 90BC-745B-EC4F-F674
+// uses-cert: stamp GOLD 76EF-6D11-63FB-A6C2
 std::expected<void, XtalError> CrystalApply::tryBoot(
     const PowerUpParams& next, const Listening& before)
 {
@@ -61,7 +61,7 @@ std::expected<void, XtalError> CrystalApply::tryBoot(
     return std::unexpected(XtalError::BootFailed);
 }
 
-// uses-cert: stamp GOLD B6B1-618C-F491-51D1
+// uses-cert: stamp GOLD CA8B-5C55-DCAB-FE24
 PersistOutcome CrystalApply::keep(const PowerUpParams& next)
 {
     if (!store_.save(next)) {

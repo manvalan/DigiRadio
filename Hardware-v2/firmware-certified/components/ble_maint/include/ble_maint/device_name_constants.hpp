@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B159-D43D-0EBC-540B
+// uses-cert: stamp-file GOLD 94D4-A9E8-26A1-9CEB
 /// @file
 /// Parts of the name a board advertises under.
 #pragma once

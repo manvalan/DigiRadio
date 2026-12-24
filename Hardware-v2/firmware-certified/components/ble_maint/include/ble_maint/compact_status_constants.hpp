@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A4FE-77A9-85DA-C5BE
+// uses-cert: stamp-file GOLD 6C25-5CE5-B99D-08B5
 /// @file
 /// Limits, member names and letters of the compact BLE status.
 #pragma once

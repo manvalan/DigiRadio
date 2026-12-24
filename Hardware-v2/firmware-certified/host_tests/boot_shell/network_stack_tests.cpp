@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 97F9-B3F9-72DE-C154
+// uses-cert: stamp-file GOLD 8D9D-57E8-C1F1-3E49
 /// @file
 /// Host tests of the network stack start: order, idempotence and failures.
 
@@ -13,11 +13,11 @@
 namespace {
 
 /// Seam that records the calls and answers with the codes it is given.
-// uses-cert: stamp GOLD 29EB-60FA-DA8B-1E48
+// uses-cert: stamp GOLD 5D6E-13EA-4BD1-1AE0
 class FakeNetifApi final : public boot_shell::IEspNetifApi {
 public:
     /// Records the call and answers with the netif code.
-    // uses-cert: stamp GOLD 0D98-8E10-C4DF-2F03
+    // uses-cert: stamp GOLD 4501-1491-8986-F5C2
     boot_shell::EspResult<void> initNetif() override
     {
         calls.emplace_back("netif");
@@ -25,7 +25,7 @@ public:
     }
 
     /// Records the call and answers with the loop code.
-    // uses-cert: stamp GOLD 567D-A585-DFEB-6F8A
+    // uses-cert: stamp GOLD 4873-DD9F-2C86-EC30
     boot_shell::EspResult<void> createEventLoop() override
     {
         calls.emplace_back("loop");
@@ -38,7 +38,7 @@ public:
 
 private:
     /// The result that matches the code.
-    // uses-cert: stamp GOLD D70D-EE99-0353-C39A
+    // uses-cert: stamp GOLD 69AB-13AB-9849-9AC3
     static boot_shell::EspResult<void> answer(boot_shell::EspCode code)
     {
         using Result = boot_shell::EspResult<void>;
@@ -48,7 +48,7 @@ private:
 };
 
 /// The netif comes before the event loop.
-// uses-cert: stamp GOLD 1AA1-9DF1-87B7-3AF4
+// uses-cert: stamp GOLD C80C-C96C-43F8-395C
 TEST(NetworkStack, StartsNetifThenEventLoop)
 {
     FakeNetifApi api;
@@ -58,7 +58,7 @@ TEST(NetworkStack, StartsNetifThenEventLoop)
 }
 
 /// A second start succeeds and asks the chip for nothing.
-// uses-cert: stamp GOLD 6883-4782-5DDC-5F43
+// uses-cert: stamp GOLD 09C6-555C-70A2-C040
 TEST(NetworkStack, SecondStartAsksForNothing)
 {
     FakeNetifApi api;
@@ -69,7 +69,7 @@ TEST(NetworkStack, SecondStartAsksForNothing)
 }
 
 /// Steps already done by someone else count as done.
-// uses-cert: stamp GOLD B8C7-C031-5998-4620
+// uses-cert: stamp GOLD 8AE7-B51C-6ACC-205F
 TEST(NetworkStack, AlreadyStartedIsSuccess)
 {
     FakeNetifApi api;
@@ -81,7 +81,7 @@ TEST(NetworkStack, AlreadyStartedIsSuccess)
 }
 
 /// A netif that fails stops the start and is reported.
-// uses-cert: stamp GOLD 75C6-E753-DFAF-ACA2
+// uses-cert: stamp GOLD B6A0-1117-2041-6FA4
 TEST(NetworkStack, NetifFailureIsReported)
 {
     FakeNetifApi api;
@@ -94,7 +94,7 @@ TEST(NetworkStack, NetifFailureIsReported)
 }
 
 /// An event loop that fails is reported, and the next start tries again.
-// uses-cert: stamp GOLD 8B5E-DFC6-7D1B-B955
+// uses-cert: stamp GOLD D43F-1F1F-AD94-1099
 TEST(NetworkStack, LoopFailureIsReportedAndRetried)
 {
     FakeNetifApi api;

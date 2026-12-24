@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2576-40D0-0284-4E1E
+// uses-cert: stamp-file GOLD C5A3-4423-B3DF-639E
 /// @file
 /// The running image as its ESP-IDF app descriptor describes it.
 #pragma once

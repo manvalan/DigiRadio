@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4D92-790A-3DE5-44CA
+// uses-cert: stamp-file GOLD 27F0-7DCF-E100-AA7E
 /// @file
 /// Ports told about every real reading of the charger and of the gauge.
 #pragma once
@@ -15,7 +15,7 @@
 namespace power {
 
 /// Is told what each real reading of the charger gave.
-// uses-cert: stamp GOLD 10B7-2F1D-DF48-2123
+// uses-cert: stamp GOLD B55F-FB61-2A06-B15F
 class IChargerObserver {
 public:
     /// Lets the concrete observer release its resources.
@@ -28,7 +28,7 @@ public:
 };
 
 /// Is told what each real reading of the gauge gave.
-// uses-cert: stamp GOLD BA9A-5EA1-6301-5A6F
+// uses-cert: stamp GOLD 1F14-E8A0-9CA9-FA19
 class IGaugeObserver {
 public:
     /// Lets the concrete observer release its resources.
@@ -41,7 +41,7 @@ public:
 };
 
 /// Is told the whole status after each round of real readings.
-// uses-cert: stamp GOLD 0FF9-D287-D913-96DC
+// uses-cert: stamp GOLD 899C-4348-E49B-A469
 class IPowerStatusObserver {
 public:
     /// Lets the concrete observer release its resources.
@@ -54,7 +54,7 @@ public:
 };
 
 /// Is told the state of the low battery at each tick of the power side.
-// uses-cert: stamp GOLD 24BF-27BF-63C9-BF15
+// uses-cert: stamp GOLD 5CDA-C262-68C8-5289
 class IBatteryObserver {
 public:
     /// Lets the concrete observer release its resources.
@@ -65,7 +65,7 @@ public:
 };
 
 /// Who is told; a null member is nobody. All must outlive the monitor.
-// uses-cert: stamp GOLD D1A1-2E28-DD12-0483
+// uses-cert: stamp GOLD 8122-9B40-2B04-900D
 struct PowerObservers {
     /// Told the charger readings.
     IChargerObserver* charger = nullptr;

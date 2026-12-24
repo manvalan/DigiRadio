@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C118-1775-BE20-9BC3
+// uses-cert: stamp-file GOLD 4DB1-1343-D525-9E2C
 /// @file
 /// JSON of the clock routes.
 #pragma once
@@ -14,7 +14,7 @@
 namespace api {
 
 /// What GET /api/clock tells: the time is absent until the clock has it.
-// uses-cert: stamp GOLD 5CE8-057D-8488-BF4F
+// uses-cert: stamp GOLD DCFB-9273-1553-51B8
 struct ClockReport {
     /// State, source and age of the clock.
     svc::ClockStatus status;

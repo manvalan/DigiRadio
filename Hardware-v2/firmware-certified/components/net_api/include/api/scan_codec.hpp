@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E797-A1A2-0E86-C7A9
+// uses-cert: stamp-file GOLD C3B1-ACBB-C277-FD06
 /// @file
 /// JSON of the station search and of the band scan.
 #pragma once

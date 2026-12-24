@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BCD6-BF3F-3A5A-A46B
+// uses-cert: stamp-file GOLD D7B9-C61D-FF7D-0509
 /// @file
 /// Host tests of the translation of a sound profile into the DSP command.
 
@@ -19,7 +19,7 @@ namespace values = dsp_ports::test;
 using svc::ProfiledSource;
 
 /// The band of the tests.
-// uses-cert: stamp GOLD B90D-2DBA-7D53-5D62
+// uses-cert: stamp GOLD 419E-8268-56F9-036F
 core::EqBand band()
 {
     return {core::EqFrequency::make(values::kProfileHz).value(),
@@ -28,7 +28,7 @@ core::EqBand band()
 }
 
 /// The factory profile with the band in this stage.
-// uses-cert: stamp GOLD 4F32-29AA-B821-D80D
+// uses-cert: stamp GOLD 22F4-766C-45AC-83B5
 core::SoundProfile withBandAt(std::uint8_t stage)
 {
     return core::SoundProfile::factory()
@@ -37,7 +37,7 @@ core::SoundProfile withBandAt(std::uint8_t stage)
 }
 
 /// The command for a profile of the source.
-// uses-cert: stamp GOLD A6E2-5829-0E6F-7F9C
+// uses-cert: stamp GOLD 2753-5942-B48A-6B73
 dsp::ApplySourceSound commandFor(ProfiledSource source,
                                  const core::SoundProfile& profile)
 {
@@ -45,7 +45,7 @@ dsp::ApplySourceSound commandFor(ProfiledSource source,
 }
 
 /// The wanted band of the tests as the DSP holds it.
-// uses-cert: stamp GOLD CC33-15D4-0785-5A82
+// uses-cert: stamp GOLD BE2E-DE0B-9B77-36DF
 dsp::EqStageSetting wantedBand()
 {
     return dsp::EqBandSetting::make(values::kProfileHzAsked,
@@ -58,7 +58,7 @@ dsp::EqStageSetting wantedBand()
 
 /// A band in the locked stage is refused; the factory stage passes. A
 /// profile cannot even be built with one.
-// uses-cert: stamp GOLD 5C72-CEC4-070B-CF5F
+// uses-cert: stamp GOLD BB37-01E9-7F5B-E04D
 TEST(SourceSoundMapping, RefusesABandInTheLockedStage)
 {
     EXPECT_EQ(dsp_ports::checkLocked(band()).error(),
@@ -69,7 +69,7 @@ TEST(SourceSoundMapping, RefusesABandInTheLockedStage)
 }
 
 /// Each source trims the input it comes in by.
-// uses-cert: stamp GOLD F7F1-3461-D851-265D
+// uses-cert: stamp GOLD 6E66-2DF8-D296-80B3
 TEST(SourceSoundMapping, TrimsTheInputOfTheSource)
 {
     const auto factory = core::SoundProfile::factory();
@@ -83,7 +83,7 @@ TEST(SourceSoundMapping, TrimsTheInputOfTheSource)
 }
 
 /// The factory profile asks for the program alone.
-// uses-cert: stamp GOLD B177-DD98-1238-AEBC
+// uses-cert: stamp GOLD 764F-032F-BA4D-A363
 TEST(SourceSoundMapping, TheFactoryProfileIsTheProgram)
 {
     const auto command =
@@ -100,7 +100,7 @@ TEST(SourceSoundMapping, TheFactoryProfileIsTheProgram)
 }
 
 /// Bands of the profile and free bands go to their own stages.
-// uses-cert: stamp GOLD A84A-4EB9-7389-F3A0
+// uses-cert: stamp GOLD 64B3-DAE2-413F-B91B
 TEST(SourceSoundMapping, PutsEachBandInItsStage)
 {
     const auto profile = commandFor(
@@ -116,7 +116,7 @@ TEST(SourceSoundMapping, PutsEachBandInItsStage)
 }
 
 /// Level, loudness and bass enhancer follow the profile.
-// uses-cert: stamp GOLD 6F14-D82E-C9A2-8855
+// uses-cert: stamp GOLD 6E2D-B605-C7F8-0BCC
 TEST(SourceSoundMapping, CarriesLevelLoudnessAndBass)
 {
     const auto profile =
@@ -134,7 +134,7 @@ TEST(SourceSoundMapping, CarriesLevelLoudnessAndBass)
 }
 
 /// The level is added to the calibration and stays in the trim's range.
-// uses-cert: stamp GOLD 3508-25FD-7E3C-DEC3
+// uses-cert: stamp GOLD 90A8-EB1C-DCA6-2904
 TEST(SourceSoundMapping, AddsTheCalibrationWithinTheRange)
 {
     const auto top = dsp_ports::trimOf(
@@ -148,7 +148,7 @@ TEST(SourceSoundMapping, AddsTheCalibrationWithinTheRange)
 }
 
 /// Every cause of the DSP has its failure of the sink.
-// uses-cert: stamp GOLD F66D-C584-32E0-B702
+// uses-cert: stamp GOLD 95D2-37BC-FBC6-8DD7
 TEST(SourceSoundMapping, MapsEveryCause)
 {
     using dsp::DspError;

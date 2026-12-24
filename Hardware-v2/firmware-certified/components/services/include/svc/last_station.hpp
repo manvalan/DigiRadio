@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8361-70B1-5CED-5692
+// uses-cert: stamp-file GOLD 7A78-037C-0A16-7C9D
 /// @file
 /// Port through which a recalled station becomes the last one.
 #pragma once
@@ -11,7 +11,7 @@
 namespace svc {
 
 /// Remembers the last station the listener recalled.
-// uses-cert: stamp GOLD 6041-6249-4DD8-F7E0
+// uses-cert: stamp GOLD 7723-B1CE-A185-C57E
 class ILastStation {
 public:
     /// Lets the concrete memory release its resources.

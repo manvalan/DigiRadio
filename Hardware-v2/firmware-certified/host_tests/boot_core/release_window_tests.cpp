@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2341-7F92-7363-3E76
+// uses-cert: stamp-file GOLD C324-48BE-D55A-A3B5
 /// @file
 /// Host tests of the short window for a release Michele already tried:
 /// the scope of a site verdict, the kind of a version and the windows.
@@ -23,7 +23,7 @@ using test_time::at;
 constexpr core::Delay<core::s> kOneSecond{1};
 
 /// Snapshot of a board in which every condition is good after an hour.
-// uses-cert: stamp GOLD FA28-273B-7EA9-D93A
+// uses-cert: stamp GOLD D117-7E63-374C-C205
 boot::HealthSnapshot healthyBoard()
 {
     return boot::HealthSnapshot{.uptime = at(boot_test::kOneHourMs),
@@ -34,7 +34,7 @@ boot::HealthSnapshot healthyBoard()
 }
 
 /// Evidence with the given consent, scope and analog-on time.
-// uses-cert: stamp GOLD DF37-B1D0-248C-8038
+// uses-cert: stamp GOLD 3A8D-E67D-B8C5-BAD9
 boot::ConfirmEvidence evidenceOf(boot::ConfirmConsent consent,
                                  boot::ConsentScope scope,
                                  core::Delay<core::s> analogOn)
@@ -44,7 +44,7 @@ boot::ConfirmEvidence evidenceOf(boot::ConfirmConsent consent,
 }
 
 /// What the product policy decides with every check passed.
-// uses-cert: stamp GOLD 2992-8357-0AB1-DBBE
+// uses-cert: stamp GOLD B917-E207-BD78-C607
 boot::ConfirmDecision decide(boot::ConsentScope scope,
                              core::Delay<core::s> analogOn)
 {
@@ -56,7 +56,7 @@ boot::ConfirmDecision decide(boot::ConsentScope scope,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 1A14-9E8E-3111-AFF7
+// uses-cert: stamp GOLD 253E-89AC-D89C-04CB
 TEST(ReleaseScope, EveryVerdictHasItsScope)
 {
     EXPECT_EQ(boot::scopeOf(boot::ApprovalVerdict::Approved),
@@ -66,7 +66,7 @@ TEST(ReleaseScope, EveryVerdictHasItsScope)
     EXPECT_FALSE(boot::scopeOf(boot::ApprovalVerdict::Withheld).has_value());
 }
 
-// uses-cert: stamp GOLD 0785-1974-1443-0A3C
+// uses-cert: stamp GOLD C516-C3AA-3670-346C
 TEST(ReleaseVersion, OnlyAPlainVersionIsARelease)
 {
     EXPECT_TRUE(boot::ReleaseVersion::of("v0.13.6").allowsRelease());
@@ -74,7 +74,7 @@ TEST(ReleaseVersion, OnlyAPlainVersionIsARelease)
               boot::VersionKind::Clean);
 }
 
-// uses-cert: stamp GOLD F42C-B097-9193-8CA2
+// uses-cert: stamp GOLD 18F7-7EC1-A0E0-B2B3
 TEST(ReleaseVersion, EveryOtherTextIsATest)
 {
     for (const auto* text : {"v0.13.6-sim", "v0.13.0-1935-g28731ae2",
@@ -86,7 +86,7 @@ TEST(ReleaseVersion, EveryOtherTextIsATest)
     }
 }
 
-// uses-cert: stamp GOLD 433F-AF7E-2437-67AC
+// uses-cert: stamp GOLD 1FC3-5C24-0E8B-363A
 TEST(ReleaseWindow, AReleaseWaitsOneSecondBeforeItsWindow)
 {
     EXPECT_EQ(decide(boot::ConsentScope::Release,
@@ -94,7 +94,7 @@ TEST(ReleaseWindow, AReleaseWaitsOneSecondBeforeItsWindow)
               boot::ConfirmDecision::Wait);
 }
 
-// uses-cert: stamp GOLD 47CB-B68D-4D6C-F087
+// uses-cert: stamp GOLD B089-6D11-CE06-9C7C
 TEST(ReleaseWindow, AReleaseConfirmsWhenItsWindowEnds)
 {
     EXPECT_EQ(decide(boot::ConsentScope::Release,
@@ -102,7 +102,7 @@ TEST(ReleaseWindow, AReleaseConfirmsWhenItsWindowEnds)
               boot::ConfirmDecision::Confirm);
 }
 
-// uses-cert: stamp GOLD E5D6-0BFF-B821-01D5
+// uses-cert: stamp GOLD F71C-F618-8D60-A2B8
 TEST(ReleaseWindow, ATrialStillWaitsAfterTheShortWindow)
 {
     EXPECT_EQ(decide(boot::ConsentScope::Trial, boot::kReleaseAnalogWindow),
@@ -112,14 +112,14 @@ TEST(ReleaseWindow, ATrialStillWaitsAfterTheShortWindow)
               boot::ConfirmDecision::Wait);
 }
 
-// uses-cert: stamp GOLD F287-6546-08DA-ADC5
+// uses-cert: stamp GOLD FF6A-DAD4-27EF-38BE
 TEST(ReleaseWindow, ATrialConfirmsAfterTheHour)
 {
     EXPECT_EQ(decide(boot::ConsentScope::Trial, boot::kConfirmAnalogWindow),
               boot::ConfirmDecision::Confirm);
 }
 
-// uses-cert: stamp GOLD 5AAF-90C8-D59E-3E0F
+// uses-cert: stamp GOLD 9224-0946-2D63-0683
 TEST(ReleaseWindow, AReleaseWithoutConsentNeverConfirms)
 {
     const boot::BootConfirmPolicy policy{boot::kConfirmAnalogWindow};
@@ -130,7 +130,7 @@ TEST(ReleaseWindow, AReleaseWithoutConsentNeverConfirms)
               boot::ConfirmDecision::Wait);
 }
 
-// uses-cert: stamp GOLD 3D71-C7E3-42B2-6289
+// uses-cert: stamp GOLD D072-F67F-DDE2-082E
 TEST(ReleaseWindow, AFailedCheckRejectsARelease)
 {
     const boot::BootConfirmPolicy policy{boot::kConfirmAnalogWindow};
@@ -143,7 +143,7 @@ TEST(ReleaseWindow, AFailedCheckRejectsARelease)
               boot::ConfirmDecision::Reject);
 }
 
-// uses-cert: stamp GOLD FDCE-2F2D-5351-AE53
+// uses-cert: stamp GOLD 4778-33CF-1B83-332B
 TEST(ReleaseWindow, ANotRunCheckHoldsARelease)
 {
     const boot::BootConfirmPolicy policy{boot::kConfirmAnalogWindow};
@@ -156,7 +156,7 @@ TEST(ReleaseWindow, ANotRunCheckHoldsARelease)
               boot::ConfirmDecision::Wait);
 }
 
-// uses-cert: stamp GOLD 6897-A9C9-3316-9FF0
+// uses-cert: stamp GOLD 6A16-2722-9E4F-C8C8
 TEST(ReleaseWindow, EachScopeHasItsWindow)
 {
     const boot::BootConfirmPolicy policy{boot::kConfirmAnalogWindow};

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 58BA-387C-5766-2664
+// uses-cert: stamp-file GOLD 093A-AF25-EC0E-A9F6
 /// @file
 /// The last scan for the health card.
 
@@ -13,20 +13,20 @@
 
 namespace radio_health {
 
-// uses-cert: stamp GOLD C34F-56A0-D3D0-7491
+// uses-cert: stamp GOLD 9EA0-FDE9-1C0F-6FBE
 ScanHealthSection::ScanHealthSection(
     const radio::IScanSource& source) noexcept
     : source_(source)
 {
 }
 
-// uses-cert: stamp GOLD A25D-DC4D-7B61-B55A
+// uses-cert: stamp GOLD A7AF-9D2E-8FE1-4341
 boot::SectionName ScanHealthSection::name() const
 {
     return boot::SectionName::fixed(kScanSectionName);
 }
 
-// uses-cert: stamp GOLD CE39-E2F2-5BAC-DACE
+// uses-cert: stamp GOLD 59E9-828D-EC9B-216E
 std::optional<boot::SectionValue> ScanHealthSection::renderValue() const
 {
     const radio::ScanReport report = source_.report();

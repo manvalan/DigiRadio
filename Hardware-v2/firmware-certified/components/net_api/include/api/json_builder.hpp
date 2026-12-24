@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1F9A-D9E4-B354-838E
+// uses-cert: stamp-file GOLD B4B6-2CFC-8D24-1FA3
 /// @file
 /// Builds the JSON bodies of the answers, member by member.
 #pragma once
@@ -10,7 +10,7 @@
 namespace api {
 
 /// A flag to write, so that no method takes a bare boolean.
-// uses-cert: stamp GOLD 5D15-6452-C80A-8060
+// uses-cert: stamp GOLD 4F6B-FD27-07B9-0335
 struct JsonBool {
     /// Value of the flag.
     bool value;
@@ -27,7 +27,7 @@ enum class NumberStyle {
 };
 
 /// A number and how to print it.
-// uses-cert: stamp GOLD 497D-3FC6-FCDA-B877
+// uses-cert: stamp GOLD 1024-92FF-1981-089F
 struct FormattedNumber {
     /// The number; infinity and NaN are written as null.
     double value;
@@ -39,7 +39,7 @@ class JsonArrayBuilder;
 
 /// Builds an object whose members are written in the order they are added.
 /// The names are written as given: the caller keeps them different.
-// uses-cert: stamp GOLD A348-BDA3-1C12-92AB
+// uses-cert: stamp GOLD EC8D-BC71-7449-4159
 class JsonBuilder {
 public:
     /// Adds a text, quoted and escaped.
@@ -84,7 +84,7 @@ private:
 };
 
 /// Builds a list whose elements are written in the order they are added.
-// uses-cert: stamp GOLD 3D13-842F-C197-D7A2
+// uses-cert: stamp GOLD E79A-ABB4-6E23-4CA9
 class JsonArrayBuilder {
 public:
     /// Adds an object.

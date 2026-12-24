@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4764-5231-F802-3DD9
+// uses-cert: stamp-file GOLD 12D9-0C3D-7FBD-093C
 /// @file
 /// Words of the checks of the board. This file holds values only.
 #pragma once

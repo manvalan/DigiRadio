@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4593-6DDB-9CC0-DA2B
+// uses-cert: stamp-file GOLD A015-1664-215C-ECB6
 /// @file
 /// GET /api/system/version over fake ports.
 #include <gtest/gtest.h>
@@ -45,7 +45,7 @@ constexpr std::string_view kNotTried =
 const api::ComposedFeatures kEveryGroup{api::kRouteGroups};
 
 /// The ports an update waits for.
-// uses-cert: stamp GOLD F456-0645-7487-73F1
+// uses-cert: stamp GOLD 3814-11F4-11F8-5E5A
 struct UpdateFakes {
     /// The release site.
     api_test::FakeSiteApprovalStatus site;
@@ -53,7 +53,7 @@ struct UpdateFakes {
     api_test::FakeSafeNetworkStatus safeNetwork;
 };
 
-// uses-cert: stamp GOLD CCFD-FB5A-B9BC-53BA
+// uses-cert: stamp GOLD 5B7D-8A05-4AED-E2B9
 struct Rig {
     api_test::FakeRunningImage image;
     api_test::FakeStationAddress station;
@@ -65,14 +65,14 @@ struct Rig {
         {image, station, gate, safeAp, trial,
          {update.site, update.safeNetwork}, kEveryGroup}};
 
-    // uses-cert: stamp GOLD CB1E-A972-0BB4-9DAD
+    // uses-cert: stamp GOLD BF2B-F2E8-F69C-B2EB
     boot::HttpResponse get()
     {
         return endpoint.handle(api_test::requestOf(HttpMethod::Get));
     }
 };
 
-// uses-cert: stamp GOLD 7D77-38A2-C36A-97CC
+// uses-cert: stamp GOLD A19C-FF78-B568-43C3
 std::string bodyWith(const std::string& middle,
                      const std::string& progress = kNoTrial,
                      std::string_view site = "not_checked")
@@ -86,7 +86,7 @@ std::string bodyWith(const std::string& middle,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 6A27-C147-B77C-D46B
+// uses-cert: stamp GOLD CF5C-CD75-EAB0-1135
 TEST(VersionEndpoint, AnswersTheContractBody)
 {
     Rig rig;
@@ -100,7 +100,7 @@ TEST(VersionEndpoint, AnswersTheContractBody)
     EXPECT_EQ(rig.gate.asked, commands::CommandId::Status);
 }
 
-// uses-cert: stamp GOLD 17E6-55A9-2A3A-2E5E
+// uses-cert: stamp GOLD AE70-0F31-0EFF-BA7F
 TEST(VersionEndpoint, SaysTheSlotAndTheTrial)
 {
     Rig rig;
@@ -117,7 +117,7 @@ TEST(VersionEndpoint, SaysTheSlotAndTheTrial)
                        R"("trial_waiting":"listening",)"));
 }
 
-// uses-cert: stamp GOLD F0A9-215A-0307-E6DB
+// uses-cert: stamp GOLD A5EF-4028-EF55-2F8E
 TEST(VersionEndpoint, AnUnknownAddressIsNull)
 {
     Rig rig;
@@ -129,7 +129,7 @@ TEST(VersionEndpoint, AnUnknownAddressIsNull)
               bodyWith(R"("slot":"ota_0","trial":false,"ip":null,)"));
 }
 
-// uses-cert: stamp GOLD 71C5-622D-BEA0-3447
+// uses-cert: stamp GOLD AEB7-068B-9B84-DB2B
 TEST(VersionEndpoint, AConfirmedImageDoesNotAskTheTrial)
 {
     Rig rig;
@@ -139,7 +139,7 @@ TEST(VersionEndpoint, AConfirmedImageDoesNotAskTheTrial)
     EXPECT_EQ(rig.trial.reads.count, 0U);
 }
 
-// uses-cert: stamp GOLD 22B5-83BC-AAD7-43DB
+// uses-cert: stamp GOLD 7BE2-FA71-6F39-E08D
 TEST(VersionEndpoint, AFailedTrialOrAccessPointAnswersItsFailure)
 {
     for (const PortFailure failure : api_test::kAllFailures) {
@@ -154,7 +154,7 @@ TEST(VersionEndpoint, AFailedTrialOrAccessPointAnswersItsFailure)
     }
 }
 
-// uses-cert: stamp GOLD 9831-1564-5DDB-E397
+// uses-cert: stamp GOLD 4B1B-A11F-216D-0DD8
 TEST(VersionEndpoint, AFailedPortAnswersItsFailure)
 {
     for (const PortFailure failure : api_test::kAllFailures) {
@@ -168,7 +168,7 @@ TEST(VersionEndpoint, AFailedPortAnswersItsFailure)
     }
 }
 
-// uses-cert: stamp GOLD 8ED2-0398-8FC7-C48F
+// uses-cert: stamp GOLD 1B88-F8F9-5826-E534
 TEST(VersionEndpoint, ADeniedCommandReachesNoPort)
 {
     Rig rig;
@@ -179,7 +179,7 @@ TEST(VersionEndpoint, ADeniedCommandReachesNoPort)
     EXPECT_EQ(rig.station.reads.count, 0U);
 }
 
-// uses-cert: stamp GOLD 566D-8CB2-0D79-8E13
+// uses-cert: stamp GOLD 1A9D-A14C-8360-447D
 TEST(VersionEndpoint, OnlyGetIsServed)
 {
     Rig rig;
@@ -191,7 +191,7 @@ TEST(VersionEndpoint, OnlyGetIsServed)
     EXPECT_EQ(rig.image.reads.count, 0U);
 }
 
-// uses-cert: stamp GOLD D406-1B77-2969-BCF8
+// uses-cert: stamp GOLD 7C87-5E2D-FF7B-B42A
 TEST(VersionEndpoint, SaysWhatTheSiteAnswered)
 {
     using api::SiteApprovalOutcome;
@@ -213,7 +213,7 @@ TEST(VersionEndpoint, SaysWhatTheSiteAnswered)
     }
 }
 
-// uses-cert: stamp GOLD A0E7-8832-F1EA-4F7E
+// uses-cert: stamp GOLD ABD5-4D36-A3D4-F608
 TEST(VersionEndpoint, ListsOnlyTheGroupsTheCompositionRegistered)
 {
     Rig rig;
@@ -235,7 +235,7 @@ TEST(VersionEndpoint, ListsOnlyTheGroupsTheCompositionRegistered)
     EXPECT_EQ(response.body.find(R"("bluetooth")"), std::string::npos);
 }
 
-// uses-cert: stamp GOLD 46AF-D9DE-A201-E7A8
+// uses-cert: stamp GOLD 593A-2DA2-B667-FEDE
 TEST(VersionEndpoint, SaysWhetherTheHomeNetworkIsInTheSafeImage)
 {
     Rig rig;
@@ -246,7 +246,7 @@ TEST(VersionEndpoint, SaysWhetherTheHomeNetworkIsInTheSafeImage)
               std::string::npos);
 }
 
-// uses-cert: stamp GOLD FB8D-EA5E-D898-CDE7
+// uses-cert: stamp GOLD 3BA5-795E-1CE0-10E6
 TEST(VersionEndpoint, SaysWhyTheHomeNetworkIsNotInTheSafeImage)
 {
     using api::SafeNetworkState;
@@ -268,7 +268,7 @@ TEST(VersionEndpoint, SaysWhyTheHomeNetworkIsNotInTheSafeImage)
     }
 }
 
-// uses-cert: stamp GOLD AF8E-A226-E678-7F6A
+// uses-cert: stamp GOLD F1F6-9C2C-1B06-BEEE
 TEST(VersionEndpoint, TheStandInNeverSaysCopied)
 {
     const api::NoSafeNetworkCopy standIn;

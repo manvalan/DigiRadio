@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AFEC-26ED-7C32-57C2
+// uses-cert: stamp-file GOLD 2F4D-74FA-363B-6033
 /// @file
 /// Port to how far the trial of the running image has gone.
 #pragma once
@@ -14,7 +14,7 @@
 namespace api {
 
 /// Family of the names of the checks a trial waits for.
-// uses-cert: stamp GOLD 22EF-8556-FC4E-2174
+// uses-cert: stamp GOLD 3E5F-3FA3-6C1D-59D3
 struct CheckTag {
     /// Longest name.
     static constexpr std::size_t kMaxChars = kCheckNameMaxChars;
@@ -24,7 +24,7 @@ struct CheckTag {
 using CheckName = PrintableName<CheckTag>;
 
 /// The trial of the running image at one instant.
-// uses-cert: stamp GOLD A0E4-73B7-F5CC-384D
+// uses-cert: stamp GOLD C1B7-5EB1-847F-8BE3
 struct TrialProgressView {
     /// Time matured with the analog domain on in this boot.
     core::Delay<core::s> audio;
@@ -38,7 +38,7 @@ struct TrialProgressView {
 
 /// The confirmation gate, as the version route reads it. A read changes
 /// nothing.
-// uses-cert: stamp GOLD 3BDB-319D-8102-7409
+// uses-cert: stamp GOLD 1D64-5DF6-86A9-432E
 class ITrialProgress {
 public:
     /// Lets the concrete port release its resources.

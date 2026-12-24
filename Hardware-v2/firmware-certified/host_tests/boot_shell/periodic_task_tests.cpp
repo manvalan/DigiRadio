@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F8F2-259E-CF31-CA3C
+// uses-cert: stamp-file GOLD 4A35-FF7C-8D37-2A49
 /// @file
 /// Host tests of the periodic task: it starts one supervised task, and at
 /// each period beats its heartbeat and ticks its work with the uptime.
@@ -26,18 +26,18 @@ using test_time::at;
 using Delay = core::Delay<core::ms>;
 
 /// Work that records the uptime of every tick.
-// uses-cert: stamp GOLD BD47-415E-71FC-AC0F
+// uses-cert: stamp GOLD 1F56-E5B0-7AA4-E445
 class RecordingWork final : public core::IPeriodic {
 public:
     /// Records the uptime.
-    // uses-cert: stamp GOLD E51E-C47A-4BF4-4849
+    // uses-cert: stamp GOLD 51C4-D007-D7E7-45BA
     void tick(core::Instant<core::ms> now) override
     {
         ticks_.push_back(now.fromOrigin());
     }
 
     /// Uptimes of the ticks, in order.
-    // uses-cert: stamp GOLD BBBF-5C9A-4D75-4AC7
+    // uses-cert: stamp GOLD 8EE4-0A6E-8856-F646
     [[nodiscard]] const std::vector<core::Delay<core::ms>>& ticks()
         const noexcept
     {
@@ -49,7 +49,7 @@ private:
 };
 
 /// Identity and period of the task of the tests.
-// uses-cert: stamp GOLD 1944-51AA-D77C-6E5A
+// uses-cert: stamp GOLD AF54-47CA-18D2-5395
 boot_shell::PeriodicPlan testPlan()
 {
     return boot_shell::PeriodicPlan{
@@ -61,11 +61,11 @@ boot_shell::PeriodicPlan testPlan()
 }  // namespace
 
 /// Fixture: a task over fakes, with a stop condition of a few periods.
-// uses-cert: stamp GOLD A88A-01F0-3278-5CFB
+// uses-cert: stamp GOLD 0BDF-BA04-7274-7126
 class PeriodicTaskFixture : public ::testing::Test {
 protected:
     /// Parts of the task over the fakes, with the given stop condition.
-    // uses-cert: stamp GOLD BB62-1DF1-3D62-CAB9
+    // uses-cert: stamp GOLD 899B-E867-EE1A-7C13
     boot_shell::PeriodicParts partsWith(const boot::IRunCondition& run)
     {
         return boot_shell::PeriodicParts{work_, monitor_, timeline_,
@@ -73,7 +73,7 @@ protected:
     }
 
     /// Stop condition that ends after the test periods.
-    // uses-cert: stamp GOLD 0CBE-DC93-B8A5-EEC4
+    // uses-cert: stamp GOLD BED7-61C0-D606-A97E
     boot_shell_test::RunUntil afterTestPeriods() const
     {
         return boot_shell_test::RunUntil(
@@ -90,7 +90,7 @@ protected:
 
 /// Starting the task creates one task with the planned name, stack and
 /// priority.
-// uses-cert: stamp GOLD C096-C616-3C13-F43D
+// uses-cert: stamp GOLD E0A0-9F62-6F3C-CA66
 TEST_F(PeriodicTaskFixture, StartCreatesTheTaskOfThePlan)
 {
     const auto run = afterTestPeriods();
@@ -105,7 +105,7 @@ TEST_F(PeriodicTaskFixture, StartCreatesTheTaskOfThePlan)
 }
 
 /// A task the system refuses to create is reported, not hidden.
-// uses-cert: stamp GOLD D704-B27A-5A77-32BC
+// uses-cert: stamp GOLD B6CB-0DE8-C8DC-80B3
 TEST_F(PeriodicTaskFixture, RefusedTaskCreationIsReported)
 {
     tasks_.failWith(boot_shell::kEspFail);
@@ -120,7 +120,7 @@ TEST_F(PeriodicTaskFixture, RefusedTaskCreationIsReported)
 
 /// The heartbeat is registered at start: a task that never runs is seen as
 /// stuck after the timeout.
-// uses-cert: stamp GOLD D3C8-AEAA-68A1-9B2D
+// uses-cert: stamp GOLD 3D06-C450-BC86-435E
 TEST_F(PeriodicTaskFixture, ATaskThatNeverRunsIsSeenAsStuck)
 {
     const auto run = afterTestPeriods();
@@ -132,7 +132,7 @@ TEST_F(PeriodicTaskFixture, ATaskThatNeverRunsIsSeenAsStuck)
 }
 
 /// Every period ticks the work with the uptime of that period.
-// uses-cert: stamp GOLD 7989-7FDE-8B2C-EBD2
+// uses-cert: stamp GOLD FADC-A699-F62F-C855
 TEST_F(PeriodicTaskFixture, EachPeriodTicksTheWorkWithTheUptime)
 {
     const auto run = afterTestPeriods();
@@ -148,7 +148,7 @@ TEST_F(PeriodicTaskFixture, EachPeriodTicksTheWorkWithTheUptime)
 
 /// Each period beats the heartbeat, so a task that runs past the timeout is
 /// not seen as stuck.
-// uses-cert: stamp GOLD 0713-8DB5-A71A-2508
+// uses-cert: stamp GOLD 8CD2-77E0-8864-C05D
 TEST_F(PeriodicTaskFixture, EachPeriodBeatsTheHeartbeat)
 {
     const boot_shell_test::RunUntil run(
@@ -162,7 +162,7 @@ TEST_F(PeriodicTaskFixture, EachPeriodBeatsTheHeartbeat)
 }
 
 /// When the loop ends, the task parks itself so its stack stays alive.
-// uses-cert: stamp GOLD 43AA-228C-D237-08EE
+// uses-cert: stamp GOLD 4C31-8B09-AE2A-0D82
 TEST_F(PeriodicTaskFixture, WhenTheLoopEndsTheTaskParksItself)
 {
     const boot_shell_test::RunUntil run(timeline_, Delay{0});

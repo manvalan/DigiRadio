@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A8C2-457B-94FF-A1F5
+// uses-cert: stamp-file GOLD E644-CA5F-C708-546A
 /// @file
 /// Where the tasks that ask for an order and the task of the BT1058 meet.
 #pragma once
@@ -33,7 +33,7 @@ enum class BtJobActivity { None, Scan, Connect };
 /// The orders, under a short lock: one of the user at a time, which takes
 /// back one the radio gave by itself. The askers never wait for the module:
 /// they submit, then collect.
-// uses-cert: stamp GOLD D1F5-23A1-541D-A84B
+// uses-cert: stamp GOLD 8446-0BD9-536B-E4C3
 class BtJobBoard {
 public:
     /// Leaves the order for the task of the module, or Busy. A disconnection
@@ -62,7 +62,7 @@ public:
 
 private:
     /// An order not yet ended.
-    // uses-cert: stamp GOLD 621D-3D5B-FE41-0D54
+    // uses-cert: stamp GOLD 6D56-D941-C2DE-2F49
     struct Ticket {
         BtJobId id;
         BtJobOrigin origin;
@@ -70,7 +70,7 @@ private:
     };
 
     /// An order that ended.
-    // uses-cert: stamp GOLD 5ADB-24BE-40DF-0333
+    // uses-cert: stamp GOLD 7FAA-1C88-8A63-7E0F
     struct Done {
         BtJobId id;
         BtJobReport report;

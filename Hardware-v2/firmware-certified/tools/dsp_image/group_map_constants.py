@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD E0B3-F9C8-B2D7-8F3A
+# uses-cert: stamp-file GOLD CA71-C952-34D0-61A9
 """Cells of the DSP program beyond volume, mute and equalizer, one C++
 header per group. Values only, no function."""
 

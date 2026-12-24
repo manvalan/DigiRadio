@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3172-6E7F-E19F-2C05
+// uses-cert: stamp-file GOLD ABD8-94E7-0D57-9730
 /// @file
 /// The long operations of the radio.
 #pragma once
@@ -12,7 +12,7 @@
 namespace radio {
 
 /// Calibration and scans, over one chip.
-// uses-cert: stamp GOLD 3347-EAA5-04E2-C608
+// uses-cert: stamp GOLD D60C-FE75-9CDF-D138
 class RadioOperations {
 public:
     /// Both must outlive the operations.

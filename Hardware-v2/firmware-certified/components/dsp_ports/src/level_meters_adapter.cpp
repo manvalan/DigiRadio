@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CB6E-89C7-063E-4285
+// uses-cert: stamp-file GOLD F9BF-ABCA-154F-56DE
 /// @file
 /// The meters of the HTTP layer over the last sweep.
 
@@ -16,7 +16,7 @@ static_assert(api::kVuBandCount == dsp::kBandCells.size(),
               "the app shows the bands of the program");
 
 /// A level of the DSP in the dBFS of the app.
-// uses-cert: stamp GOLD 3C21-1A96-635D-5FF4
+// uses-cert: stamp GOLD DEDE-F817-264E-FE51
 api::FullScaleLevel fullScaleOf(core::Level<core::ddBFS> level)
 {
     using Tenth = core::ddBFS::Scale;
@@ -24,7 +24,7 @@ api::FullScaleLevel fullScaleOf(core::Level<core::ddBFS> level)
 }
 
 /// The two channels of one meter of the sweep.
-// uses-cert: stamp GOLD 3425-0DCF-08B3-A329
+// uses-cert: stamp GOLD 724B-99E8-DE3E-E9CB
 api::StereoLevel pairOf(const dsp::MeterSweep& sweep, dsp::StereoMeter meter)
 {
     return {fullScaleOf(sweep.level(meter.left)),
@@ -44,7 +44,7 @@ constexpr dsp::StereoMeter kOutLineMeter{
 
 /// The levels of the app. Its one output is the one to Bluetooth, as the
 /// legacy firmware had it.
-// uses-cert: stamp GOLD 22D8-B524-DC43-D31B
+// uses-cert: stamp GOLD 8E98-3D36-DBFC-63D3
 api::AudioLevelsView levelsViewOf(const dsp::MeterSweep& sweep)
 {
     return {pairOf(sweep, kRadioMeter), pairOf(sweep, kBluetoothMeter),
@@ -52,7 +52,7 @@ api::AudioLevelsView levelsViewOf(const dsp::MeterSweep& sweep)
 }
 
 /// Every meter and the bands, from the lowest.
-// uses-cert: stamp GOLD 55DD-28DB-B061-88C1
+// uses-cert: stamp GOLD C208-EB44-64AB-F06B
 api::DspVuView vuViewOf(const dsp::MeterSweep& sweep)
 {
     api::DspVuView view{pairOf(sweep, kRadioMeter),
@@ -67,13 +67,13 @@ api::DspVuView vuViewOf(const dsp::MeterSweep& sweep)
 }  // namespace
 
 std::expected<api::AudioLevelsView, api::PortFailure>
-// uses-cert: stamp GOLD 8B52-886A-78BE-35F2
+// uses-cert: stamp GOLD 7E44-EC68-7927-A11E
 LevelMetersAdapter::levels() const
 {
     return current().transform(levelsViewOf);
 }
 
-// uses-cert: stamp GOLD 1173-F0CB-5E3D-19A7
+// uses-cert: stamp GOLD 6ED9-56F1-7E30-FC10
 std::expected<api::DspVuView, api::PortFailure> LevelMetersAdapter::vu()
     const
 {
@@ -81,7 +81,7 @@ std::expected<api::DspVuView, api::PortFailure> LevelMetersAdapter::vu()
 }
 
 /// Notes the demand, then gives the sweep if it may be shown.
-// uses-cert: stamp GOLD A74F-77B9-63EA-FBCB
+// uses-cert: stamp GOLD 0563-1642-91A2-9199
 std::expected<dsp::MeterSweep, api::PortFailure> LevelMetersAdapter::current()
     const
 {

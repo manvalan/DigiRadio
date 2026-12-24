@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D113-EE7F-BB34-7C7C
+// uses-cert: stamp-file GOLD A1A5-742E-B2E9-D017
 /// @file
 /// Host tests of the DSP service with a core that starts late.
 
@@ -8,7 +8,7 @@
 #include "service_bench.hpp"
 
 /// A core that starts 3 ms after the download is waited for: Running.
-// uses-cert: stamp GOLD 3CD1-CB7F-C34D-4030
+// uses-cert: stamp GOLD 8435-1F67-948F-E7C0
 TEST(DspServiceStart, RunsWithACoreThatStartsLate)
 {
     dsp::test::Bench bench;

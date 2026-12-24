@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2E46-FFDC-0D72-D494
+// uses-cert: stamp-file GOLD FF49-47F9-E2A6-3231
 /// @file
 /// GET and PUT /api/dsp/features.
 #include <gtest/gtest.h>
@@ -19,25 +19,25 @@ using boot::HttpStatus;
 constexpr char kInvalid[] = R"({"error":"invalid_features"})";
 
 /// The endpoint over its fakes.
-// uses-cert: stamp GOLD B4D3-37A7-8934-F11A
+// uses-cert: stamp GOLD A152-07A6-65FA-D30E
 struct Rig {
     api_test::FakeDspFeatures features;
     api_test::FakeCommandGate gate;
     api::DspFeaturesEndpoint endpoint{features, gate};
 
-    // uses-cert: stamp GOLD 89F8-39A9-1BA0-2FB8
+    // uses-cert: stamp GOLD EB3F-10AD-512D-D75F
     boot::HttpResponse get()
     {
         return endpoint.handle(requestOf(HttpMethod::Get));
     }
 
-    // uses-cert: stamp GOLD 24F6-9D68-FC6D-B0C1
+    // uses-cert: stamp GOLD CA35-895F-C67B-9894
     boot::HttpResponse put(const std::string& body)
     {
         return endpoint.handle(requestOf(HttpMethod::Put, body));
     }
 
-    // uses-cert: stamp GOLD 6DD9-E80B-667D-DCC4
+    // uses-cert: stamp GOLD C197-A0D3-EF07-3595
     HttpStatus putOne(const char* key, const char* value)
     {
         return put(std::string("{\"") + key + "\":" + value + "}").status;
@@ -45,7 +45,7 @@ struct Rig {
 };
 
 /// The limits are taken and the values past them are not.
-// uses-cert: stamp GOLD B2CD-7DEE-CF30-691B
+// uses-cert: stamp GOLD 5117-9A91-5168-71FA
 void expectLimits(const api_test::KeyLimits& limits)
 {
     Rig rig;
@@ -63,7 +63,7 @@ void expectLimits(const api_test::KeyLimits& limits)
 
 }  // namespace
 
-// uses-cert: stamp GOLD EBAF-A8E0-7B09-DE60
+// uses-cert: stamp GOLD D8BA-4915-5662-5ABB
 TEST(DspFeaturesApi, TheStateIsSerializedAsTheLegacyDid)
 {
     Rig rig;
@@ -75,7 +75,7 @@ TEST(DspFeaturesApi, TheStateIsSerializedAsTheLegacyDid)
     EXPECT_TRUE(rig.features.changes.empty());
 }
 
-// uses-cert: stamp GOLD D78E-3A48-A097-33FF
+// uses-cert: stamp GOLD 8197-C3E4-A45F-F29D
 TEST(DspFeaturesApi, TheNamedValuesAreWritten)
 {
     Rig rig;
@@ -91,7 +91,7 @@ TEST(DspFeaturesApi, TheNamedValuesAreWritten)
               std::string::npos);
 }
 
-// uses-cert: stamp GOLD 7BED-0143-C7E2-B3A9
+// uses-cert: stamp GOLD F879-0A24-9861-2E60
 TEST(DspFeaturesApi, AChangeCarriesOnlyTheGivenKeys)
 {
     Rig rig;
@@ -110,7 +110,7 @@ TEST(DspFeaturesApi, AChangeCarriesOnlyTheGivenKeys)
     EXPECT_FALSE(change.tone.loudness.has_value());
 }
 
-// uses-cert: stamp GOLD DDA2-8007-28AB-D8FA
+// uses-cert: stamp GOLD 9E22-A8E0-09E1-F9B7
 TEST(DspFeaturesApi, EveryKeyStopsAtItsLimits)
 {
     for (const api_test::KeyLimits& limits : api_test::kLimits) {
@@ -118,7 +118,7 @@ TEST(DspFeaturesApi, EveryKeyStopsAtItsLimits)
     }
 }
 
-// uses-cert: stamp GOLD C7D0-E0BB-56F8-8491
+// uses-cert: stamp GOLD 60E2-5452-36AC-856A
 TEST(DspFeaturesApi, OneWrongMemberAppliesNothing)
 {
     Rig rig;
@@ -130,7 +130,7 @@ TEST(DspFeaturesApi, OneWrongMemberAppliesNothing)
     EXPECT_TRUE(rig.features.changes.empty());
 }
 
-// uses-cert: stamp GOLD A5E1-9342-108A-C551
+// uses-cert: stamp GOLD 757B-4643-9506-2F37
 TEST(DspFeaturesApi, AnEmptyBodyIsNamedSo)
 {
     Rig rig;
@@ -141,7 +141,7 @@ TEST(DspFeaturesApi, AnEmptyBodyIsNamedSo)
     EXPECT_TRUE(rig.features.changes.empty());
 }
 
-// uses-cert: stamp GOLD 405D-50E1-39B0-B80F
+// uses-cert: stamp GOLD C8DD-F629-6C7E-E64C
 TEST(DspFeaturesApi, APortFailureKeepsItsRow)
 {
     Rig rig;
@@ -156,7 +156,7 @@ TEST(DspFeaturesApi, APortFailureKeepsItsRow)
               R"({"status":"error","reason":"dsp_failed"})");
 }
 
-// uses-cert: stamp GOLD DF35-E280-304E-A2E3
+// uses-cert: stamp GOLD 3564-9FF8-8583-5514
 TEST(DspFeaturesApi, ARefusedCommandAndAPostReachNoPort)
 {
     Rig rig;

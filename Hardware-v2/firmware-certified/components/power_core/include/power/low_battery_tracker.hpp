@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A2BD-E0F4-E80C-0043
+// uses-cert: stamp-file GOLD D74E-47D0-BFAD-1348
 /// @file
 /// Debounce and hysteresis of the low battery.
 #pragma once
@@ -14,7 +14,7 @@
 namespace power {
 
 /// One reading of the cell.
-// uses-cert: stamp GOLD FE29-1233-EF17-A7B8
+// uses-cert: stamp GOLD 23B3-BE45-3667-36C0
 struct BatterySample {
     /// State of charge, in whole percent.
     core::Ratio<core::percent> charge;
@@ -25,7 +25,7 @@ struct BatterySample {
 /// Follows the samples of a cell that runs the board alone. A level counts
 /// after its threshold was crossed for kBatteryHold without a break; only a
 /// sample beyond both clearing margins brings it back to Normal.
-// uses-cert: stamp GOLD DB0A-0C75-ED92-C289
+// uses-cert: stamp GOLD 18E7-09F9-3323-4C12
 class LowBatteryTracker {
 public:
     /// Takes one sample.
@@ -58,7 +58,7 @@ private:
 
 /// Applies the tracker to a power status: only a cell read while VBUS_GD
 /// says there is no input counts.
-// uses-cert: stamp GOLD 64A6-E670-C0A0-23C8
+// uses-cert: stamp GOLD 1D21-F153-ACD9-CA6D
 class BatteryWatch {
 public:
     /// The state of this round. Unknown without the level of the gauge or

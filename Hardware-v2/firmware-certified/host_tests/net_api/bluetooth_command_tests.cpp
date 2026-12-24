@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6227-0DDB-7C87-DE88
+// uses-cert: stamp-file GOLD 141D-43B9-A706-BAD5
 /// @file
 /// POST /api/bluetooth/pair, pair/stop, disconnect, auto-reconnect and
 /// a2dp-codec, and POST and DELETE /api/bluetooth/speaker.
@@ -25,7 +25,7 @@ constexpr char kSpeakerBody[] =
 constexpr char kSaved[] = R"({"status":"saved"})";
 
 /// The fakes under the endpoints.
-// uses-cert: stamp GOLD EA5B-D8A0-9570-0A63
+// uses-cert: stamp GOLD DDE6-ED5D-44AF-AB4C
 struct Fakes {
     api_test::FakeBluetoothState state;
     api_test::FakeBluetoothControl control;
@@ -34,9 +34,9 @@ struct Fakes {
 };
 
 /// The three commands without a body.
-// uses-cert: stamp GOLD D391-378C-5E57-2F59
+// uses-cert: stamp GOLD 1646-951D-BA3D-B4C0
 struct Actions {
-    // uses-cert: stamp GOLD D619-33A3-AC85-01F2
+    // uses-cert: stamp GOLD F06B-5827-F4C4-7563
     explicit Actions(Fakes& fakes)
         : pair(fakes.control, fakes.gate, api::BtAction::Pair),
           stop(fakes.control, fakes.gate, api::BtAction::StopPairing),
@@ -50,7 +50,7 @@ struct Actions {
 };
 
 /// The fakes and the endpoints that change the module or the store.
-// uses-cert: stamp GOLD 61BE-EE9C-18E1-AFB4
+// uses-cert: stamp GOLD 768E-0C2A-DC63-A24C
 struct Rig {
     Fakes fakes;
     Actions actions{fakes};
@@ -59,7 +59,7 @@ struct Rig {
     api::SavedSpeakerEndpoint speaker{fakes.store, fakes.gate};
 };
 
-// uses-cert: stamp GOLD 75CB-9D37-56DE-D4A1
+// uses-cert: stamp GOLD 1582-44ED-AFDD-1DCE
 boot::HttpResponse post(boot::IEndpoint& endpoint,
                         const std::string& body = std::string())
 {
@@ -67,7 +67,7 @@ boot::HttpResponse post(boot::IEndpoint& endpoint,
 }
 
 /// A refused body and its reason.
-// uses-cert: stamp GOLD 7B02-BCBA-845A-130B
+// uses-cert: stamp GOLD BD4C-D33F-5178-AAC4
 struct BadBody {
     const char* body;
     const char* reason;
@@ -102,7 +102,7 @@ constexpr auto kBadMasks = std::to_array<BadBody>({
 });
 
 template <typename Bodies>
-// uses-cert: stamp GOLD C1C7-5A28-0974-11D6
+// uses-cert: stamp GOLD 6FCD-9063-5727-EABA
 void expectRefused(boot::IEndpoint& endpoint, const Bodies& bodies)
 {
     for (const BadBody& bad : bodies) {
@@ -117,7 +117,7 @@ void expectRefused(boot::IEndpoint& endpoint, const Bodies& bodies)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 5543-87D7-0593-1865
+// uses-cert: stamp GOLD 7648-0DD5-9279-ADCD
 TEST(BluetoothActions, EachAsksItsCommandAndAnswersItsStatus)
 {
     Rig rig;
@@ -132,7 +132,7 @@ TEST(BluetoothActions, EachAsksItsCommandAndAnswersItsStatus)
     EXPECT_EQ(rig.fakes.control.calls.disconnects, 1U);
 }
 
-// uses-cert: stamp GOLD D56E-4367-C651-A71B
+// uses-cert: stamp GOLD 9940-F82F-D286-6A3D
 TEST(BluetoothActions, AFailureIsTheLegacyOne)
 {
     Rig rig;
@@ -146,7 +146,7 @@ TEST(BluetoothActions, AFailureIsTheLegacyOne)
     EXPECT_EQ(off.status, HttpStatus::ServiceUnavailable);
 }
 
-// uses-cert: stamp GOLD 3E9E-020F-4B17-C7C3
+// uses-cert: stamp GOLD BCF9-098C-698C-084B
 TEST(AutoReconnect, FifteenIsTheMostAndIsSaved)
 {
     Rig rig;
@@ -160,7 +160,7 @@ TEST(AutoReconnect, FifteenIsTheMostAndIsSaved)
     EXPECT_EQ(rig.fakes.control.calls.attempts[1].value(), 0);
 }
 
-// uses-cert: stamp GOLD 483A-0A1A-6677-2967
+// uses-cert: stamp GOLD 6329-315A-C8A2-F128
 TEST(AutoReconnect, ABadBodyReachesNoPort)
 {
     Rig rig;
@@ -170,7 +170,7 @@ TEST(AutoReconnect, ABadBodyReachesNoPort)
     EXPECT_TRUE(rig.fakes.control.calls.attempts.empty());
 }
 
-// uses-cert: stamp GOLD 9C7D-CE1E-47DB-2A8D
+// uses-cert: stamp GOLD FD80-CA6D-6EE5-8A33
 TEST(AutoReconnect, AFailureOfThePortIsAnswered)
 {
     Rig rig;
@@ -180,7 +180,7 @@ TEST(AutoReconnect, AFailureOfThePortIsAnswered)
               R"({"status":"error","reason":"at_timeout"})");
 }
 
-// uses-cert: stamp GOLD 526F-9955-DF97-6531
+// uses-cert: stamp GOLD 6151-C731-2515-A496
 TEST(CodecMask, SixtyThreeIsTheMostAndIsSaved)
 {
     Rig rig;
@@ -191,7 +191,7 @@ TEST(CodecMask, SixtyThreeIsTheMostAndIsSaved)
     EXPECT_EQ(rig.fakes.control.calls.masks[0].value(), api::kMaxCodecMask);
 }
 
-// uses-cert: stamp GOLD D707-DA4F-583D-7535
+// uses-cert: stamp GOLD 75EF-0C77-F9FB-77FE
 TEST(CodecMask, ABadBodyOrAFailureSavesNothingElse)
 {
     Rig rig;
@@ -203,7 +203,7 @@ TEST(CodecMask, ABadBodyOrAFailureSavesNothingElse)
               R"({"status":"error","reason":"at_error"})");
 }
 
-// uses-cert: stamp GOLD 6026-320E-D79C-1C43
+// uses-cert: stamp GOLD 6AAB-3F16-BDAF-3936
 TEST(SavedSpeakerWrite, TheSpeakerIsSavedWithItsName)
 {
     Rig rig;
@@ -216,7 +216,7 @@ TEST(SavedSpeakerWrite, TheSpeakerIsSavedWithItsName)
     EXPECT_EQ(rig.fakes.store.speaker->name.text(), "Bose");
 }
 
-// uses-cert: stamp GOLD 63AA-4275-F782-071D
+// uses-cert: stamp GOLD E1B9-01FF-257E-49FF
 TEST(SavedSpeakerWrite, TheNameMayBeLeftOut)
 {
     Rig rig;
@@ -227,7 +227,7 @@ TEST(SavedSpeakerWrite, TheNameMayBeLeftOut)
     EXPECT_EQ(rig.fakes.store.speaker->name.text(), "");
 }
 
-// uses-cert: stamp GOLD 67C8-E4CC-912E-DA12
+// uses-cert: stamp GOLD 69E3-F716-1DE9-0DEF
 TEST(SavedSpeakerWrite, ABadBodySavesNothing)
 {
     Rig rig;
@@ -237,7 +237,7 @@ TEST(SavedSpeakerWrite, ABadBodySavesNothing)
     EXPECT_EQ(rig.fakes.store.writes, 0U);
 }
 
-// uses-cert: stamp GOLD 8AFC-169A-1D5F-0B05
+// uses-cert: stamp GOLD 7F07-3D72-9248-16AE
 TEST(SavedSpeakerWrite, DeleteClearsIt)
 {
     Rig rig;
@@ -250,7 +250,7 @@ TEST(SavedSpeakerWrite, DeleteClearsIt)
     EXPECT_FALSE(rig.fakes.store.speaker.has_value());
 }
 
-// uses-cert: stamp GOLD FEFA-8AA4-D297-8960
+// uses-cert: stamp GOLD 3536-36C1-8AB4-A41E
 TEST(SavedSpeakerWrite, DeleteSaysWhenThePairingIsNotConfirmedGone)
 {
     Rig rig;
@@ -263,7 +263,7 @@ TEST(SavedSpeakerWrite, DeleteSaysWhenThePairingIsNotConfirmedGone)
     EXPECT_EQ(response.body, R"({"status":"ok","unpaired":false})");
 }
 
-// uses-cert: stamp GOLD 0BDC-9B95-A310-7BD5
+// uses-cert: stamp GOLD 90C1-5D5C-CFE3-8E65
 TEST(SavedSpeakerWrite, AStoreThatFailsIsSaid)
 {
     Rig rig;
@@ -278,7 +278,7 @@ TEST(SavedSpeakerWrite, AStoreThatFailsIsSaid)
     EXPECT_EQ(cleared.body, saved.body);
 }
 
-// uses-cert: stamp GOLD C674-9356-AC03-1A83
+// uses-cert: stamp GOLD CFBC-7CC9-274C-166B
 TEST(BluetoothCommands, ARefusedCommandReachesNoPort)
 {
     Rig rig;
@@ -295,7 +295,7 @@ TEST(BluetoothCommands, ARefusedCommandReachesNoPort)
     EXPECT_EQ(rig.fakes.control.writes + rig.fakes.store.writes, 0U);
 }
 
-// uses-cert: stamp GOLD 54E6-D5F9-4C3A-4517
+// uses-cert: stamp GOLD 5078-197E-B8FE-F585
 TEST(BluetoothCommands, AnotherMethodIsNotServed)
 {
     Rig rig;

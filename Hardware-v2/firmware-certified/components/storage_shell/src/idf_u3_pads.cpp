@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8A8B-3D65-BAAC-C5AE
+// uses-cert: stamp-file GOLD D7C6-E281-A741-F26E
 /// @file
 /// Recovery of U3 and reset of its four pads.
 #include "storage_shell/idf_u3_pads.hpp"
@@ -12,14 +12,14 @@
 
 namespace storage_shell {
 
-// uses-cert: stamp GOLD CC5B-4AB5-295E-331A
+// uses-cert: stamp GOLD E274-1FEF-56D3-E1B6
 platform::PlatformResult<storage::DoSample> IdfU3Pads::recover()
 {
     IdfU3BitBang pins;
     return storage::recoverU3(pins);
 }
 
-// uses-cert: stamp GOLD 7E25-984E-7A84-F53D
+// uses-cert: stamp GOLD 557D-861B-8B5D-9B74
 platform::PlatformStatus IdfU3Pads::release()
 {
     for (const core::GpioNumber pad :

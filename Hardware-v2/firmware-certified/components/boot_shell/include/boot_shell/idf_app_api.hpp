@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CB2D-AB12-E871-16EE
+// uses-cert: stamp-file GOLD FA1B-E3E1-9E79-5FAD
 /// @file
 /// ESP-IDF implementation of the app description seam.
 #pragma once
@@ -8,7 +8,7 @@
 namespace boot_shell {
 
 /// Forwards to the ESP-IDF app descriptor. Compiled for the target only.
-// uses-cert: stamp GOLD DE4E-221C-81DB-74F9
+// uses-cert: stamp GOLD E125-2726-479A-3141
 class IdfAppApi final : public IEspAppApi {
 public:
     /// SHA-256 of the ELF file of the running image.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 91FB-AB4A-1143-DE44
+// uses-cert: stamp-file GOLD F8C6-4AEF-2689-A1F8
 /// @file
 /// The network task of the bridge.
 #pragma once

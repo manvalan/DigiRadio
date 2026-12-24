@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FECA-A69A-19C4-F17B
+// uses-cert: stamp-file GOLD 943E-DFDF-42DF-97C7
 /// @file
 /// Host tests of the sound section of a device that cannot write it.
 
@@ -13,7 +13,7 @@ using api::PortFailure;
 
 /// The answer to the factory sound after the change.
 template <typename Change>
-// uses-cert: stamp GOLD 3717-DCF8-036C-165B
+// uses-cert: stamp GOLD CEF3-F01E-8EC1-F196
 std::expected<void, PortFailure> appliedAfter(Change change)
 {
     dsp_ports::FactorySound factory;
@@ -24,7 +24,7 @@ std::expected<void, PortFailure> appliedAfter(Change change)
 
 /// True when the changed sound is refused.
 template <typename Change>
-// uses-cert: stamp GOLD 9D69-6506-EB05-1768
+// uses-cert: stamp GOLD 256E-7BFD-589C-7B10
 bool refused(Change change)
 {
     const auto applied = appliedAfter(change);
@@ -34,7 +34,7 @@ bool refused(Change change)
 }  // namespace
 
 /// The bands and levels of program v5, not those of the legacy profile.
-// uses-cert: stamp GOLD EAF8-1FDF-55DC-6F4F
+// uses-cert: stamp GOLD 565D-F1E3-FA08-D59E
 TEST(FactorySound, ShowsTheSoundOfTheProgram)
 {
     using namespace dsp_ports::test;
@@ -54,14 +54,14 @@ TEST(FactorySound, ShowsTheSoundOfTheProgram)
 }
 
 /// What it shows it accepts.
-// uses-cert: stamp GOLD 306E-A9F2-00D1-F2AB
+// uses-cert: stamp GOLD 1FC0-5196-379A-8786
 TEST(FactorySound, AcceptsItsOwnSound)
 {
     EXPECT_TRUE(appliedAfter([](auto&) {}));
 }
 
 /// Any change of any band or level is refused.
-// uses-cert: stamp GOLD 0349-1CC3-C565-4D97
+// uses-cert: stamp GOLD ED8A-81E3-F61F-0326
 TEST(FactorySound, RefusesAChangedSound)
 {
     using namespace dsp_ports::test;
@@ -80,7 +80,7 @@ TEST(FactorySound, RefusesAChangedSound)
 }
 
 /// The app never sends locked back, so it is not compared.
-// uses-cert: stamp GOLD BDB0-E803-80D3-AC8C
+// uses-cert: stamp GOLD 0753-7F8F-35D6-294D
 TEST(FactorySound, IgnoresTheLockedMark)
 {
     EXPECT_TRUE(appliedAfter([](auto& s) { s.eq.front().locked = false; }));
@@ -88,7 +88,7 @@ TEST(FactorySound, IgnoresTheLockedMark)
 
 /// A gain or Q off by 0.01, as a rounding of the app gives, is the same
 /// sound; more is a change.
-// uses-cert: stamp GOLD 0783-2BD6-EBCC-5A98
+// uses-cert: stamp GOLD DFF7-E34E-82A1-AC7B
 TEST(FactorySound, ToleratesOneHundredth)
 {
     using namespace dsp_ports::test;

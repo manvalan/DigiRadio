@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 920B-68B2-8CB3-8CE6
+// uses-cert: stamp-file GOLD BD05-9BF3-4C08-426C
 /// @file
 /// Outcome of the filesystem check.
 #include "storage_health/fs_diag_check.hpp"
@@ -12,7 +12,7 @@ namespace storage_health {
 namespace {
 
 /// What the snapshot says about the check.
-// uses-cert: stamp GOLD E069-0261-3DCA-DEB1
+// uses-cert: stamp GOLD E4E7-7E69-7F5A-11BD
 api::CheckOutcome outcomeOf(const storage::FsSnapshot& snapshot) noexcept
 {
     if (snapshot.state == storage::FsState::Starting ||
@@ -26,7 +26,7 @@ api::CheckOutcome outcomeOf(const storage::FsSnapshot& snapshot) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 24FA-96EC-5D4D-8C7C
+// uses-cert: stamp GOLD 62E2-AA44-B7FC-2021
 api::DiagCheck fsDiagOf(const storage::FsSnapshot& snapshot)
 {
     return {std::string{kCheckName}, outcomeOf(snapshot),

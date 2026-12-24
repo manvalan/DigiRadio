@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0C39-B77D-A2B9-12EB
+// uses-cert: stamp-file GOLD 0DDB-E7D9-3367-468E
 /// @file
 /// The feature each route table stands for, and the features the composition
 /// registered, so that a client learns what the radio serves.
@@ -45,7 +45,7 @@ constexpr auto kFeatureNames = std::to_array<std::string_view>(
      "page", "update", "battery"});
 
 /// Same path and method.
-// uses-cert: stamp GOLD 2E9D-453C-370B-FD7D
+// uses-cert: stamp GOLD 31B4-EE96-7FF2-1822
 [[nodiscard]] constexpr bool sameRow(const ApiRoute& left,
                                      const ApiRoute& right)
 {
@@ -66,7 +66,7 @@ constexpr auto kSpeakerContract = std::to_array<ApiRoute>({
 });
 
 /// True for a row of the contract of the speaker screen.
-// uses-cert: stamp GOLD 7316-80B3-C46A-B411
+// uses-cert: stamp GOLD 38E1-C662-04B1-C154
 [[nodiscard]] constexpr bool inSpeakerContract(const ApiRoute& route)
 {
     return std::ranges::any_of(kSpeakerContract, [&route](const auto& row) {
@@ -79,7 +79,7 @@ constexpr auto kAllBluetoothRoutes =
     joinRows(kBluetoothRoutes, kBluetoothLongRoutes);
 
 /// The Bluetooth rows of the speaker screen.
-// uses-cert: stamp GOLD 7C69-4F44-198D-C334
+// uses-cert: stamp GOLD 69BD-D5D8-04CB-5DEE
 [[nodiscard]] constexpr auto speakerRows()
 {
     std::array<ApiRoute, kSpeakerContract.size()> rows{};
@@ -89,7 +89,7 @@ constexpr auto kAllBluetoothRoutes =
 }
 
 /// The Bluetooth rows the speaker screen does not call.
-// uses-cert: stamp GOLD 9138-CB32-273B-D37A
+// uses-cert: stamp GOLD 0499-62C9-A372-E794
 [[nodiscard]] constexpr auto otherBluetoothRows()
 {
     std::array<ApiRoute,
@@ -107,7 +107,7 @@ constexpr auto kSpeakerRoutes = speakerRows();
 constexpr auto kOtherBluetoothRoutes = otherBluetoothRows();
 
 /// One route table and its feature.
-// uses-cert: stamp GOLD 636E-8F53-2B08-6C4F
+// uses-cert: stamp GOLD 3C76-51E3-2B70-8D31
 struct RouteGroup {
     /// The feature of every row of the table.
     Feature feature;
@@ -141,7 +141,7 @@ constexpr auto kRouteGroups = std::to_array<RouteGroup>({
 });
 
 /// How many rows of the groups are this one.
-// uses-cert: stamp GOLD 8418-2FE1-977D-1F22
+// uses-cert: stamp GOLD AA15-96C2-FD16-D739
 [[nodiscard]] constexpr std::size_t timesGrouped(
     std::span<const RouteGroup> groups, const ApiRoute& route)
 {
@@ -157,7 +157,7 @@ constexpr auto kRouteGroups = std::to_array<RouteGroup>({
 
 /// True when the groups hold the rows of the table and no other, each row
 /// once: each route then has exactly one feature.
-// uses-cert: stamp GOLD 35CB-15ED-6DD6-73CD
+// uses-cert: stamp GOLD 17EF-7EF3-6D00-3DBD
 [[nodiscard]] constexpr bool groupsCoverTable(
     std::span<const RouteGroup> groups, std::span<const ApiRoute> table)
 {
@@ -177,14 +177,14 @@ static_assert(groupsCoverTable(kRouteGroups, kApiRouteTable),
 /// The features of the groups the composition registered. A group is added
 /// when its routes are, before the server answers; a table that exists but
 /// was not registered is not a feature of the radio.
-// uses-cert: stamp GOLD 01D3-6BDB-5B62-5AC5
+// uses-cert: stamp GOLD 62BB-65A2-6B23-1732
 class ComposedFeatures {
 public:
     /// Nothing composed yet.
     ComposedFeatures() = default;
 
     /// The features of these groups.
-    // uses-cert: stamp GOLD 81DD-19A5-187B-F21E
+    // uses-cert: stamp GOLD 3B8F-4389-D504-5313
     explicit ComposedFeatures(std::span<const RouteGroup> groups) noexcept
     {
         add(groups);

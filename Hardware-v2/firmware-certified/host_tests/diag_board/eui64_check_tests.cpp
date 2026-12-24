@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 82D1-F8F6-49A4-D006
+// uses-cert: stamp-file GOLD 463E-294F-7C17-8282
 /// @file
 /// Host tests of the check of the factory identifier, fed by the real
 /// EEPROM driver over a fake bus.
@@ -30,7 +30,7 @@ using platform::PlatformError;
 constexpr core::Instant<core::ms> kAt{diag_test::kFirstReadAt};
 
 /// The real driver over a fake EEPROM, and the check it feeds.
-// uses-cert: stamp GOLD DD32-30FA-0603-4E20
+// uses-cert: stamp GOLD E855-1C20-2B15-5D66
 struct Rig {
     /// The fake bus and device; its memory starts all zero.
     storage_test::FakeEepromBus bus;
@@ -42,7 +42,7 @@ struct Rig {
     Eui64Check check;
 
     /// Reads the identifier and tells the check.
-    // uses-cert: stamp GOLD 85C0-6507-A1DB-C25E
+    // uses-cert: stamp GOLD 3B23-DDE6-2F93-9D5D
     void readOnce()
     {
         check.onRead(eeprom.readEui64(), kAt);
@@ -50,7 +50,7 @@ struct Rig {
 };
 
 /// Puts the bytes where the factory puts the identifier.
-// uses-cert: stamp GOLD 1C53-13E2-3794-247D
+// uses-cert: stamp GOLD ED1D-6895-22E5-E87D
 void preload(Rig& rig, std::span<const std::uint8_t> bytes)
 {
     std::ranges::copy(bytes, rig.bus.memory().begin() +
@@ -59,14 +59,14 @@ void preload(Rig& rig, std::span<const std::uint8_t> bytes)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 9C21-E326-E246-5A50
+// uses-cert: stamp GOLD D944-1499-64DA-A3FB
 TEST(Eui64Check, IsNotReadBeforeARead)
 {
     const Eui64Check check;
     expectReading(check, Outcome::NotRun, "not_read");
 }
 
-// uses-cert: stamp GOLD 54FD-26DB-8223-2B0D
+// uses-cert: stamp GOLD A148-1E9E-091C-A85E
 TEST(Eui64Check, PassesForAProgrammedEepromWithTheTimeOfTheRead)
 {
     Rig rig;
@@ -76,7 +76,7 @@ TEST(Eui64Check, PassesForAProgrammedEepromWithTheTimeOfTheRead)
     EXPECT_EQ(rig.check.read().takenAtMs, diag_test::kFirstReadMs);
 }
 
-// uses-cert: stamp GOLD CEFF-ACAE-D580-9A37
+// uses-cert: stamp GOLD 2A7E-EDBE-5A04-F874
 TEST(Eui64Check, FailsWithTheErrorOfTheBus)
 {
     const std::pair<PlatformError, std::string_view> cases[] = {
@@ -92,7 +92,7 @@ TEST(Eui64Check, FailsWithTheErrorOfTheBus)
     }
 }
 
-// uses-cert: stamp GOLD C454-06E3-C08F-AE79
+// uses-cert: stamp GOLD 5FB5-BBA6-374B-FC40
 TEST(Eui64Check, FailsForAShortRead)
 {
     Rig rig;
@@ -105,7 +105,7 @@ TEST(Eui64Check, FailsForAShortRead)
 /// The emulator answers at 0x50 with an EEPROM that holds nothing: the
 /// driver refuses its bytes with BadArgument, which is not a bad argument
 /// of the caller but a blank identifier.
-// uses-cert: stamp GOLD 920C-98DE-8621-51AE
+// uses-cert: stamp GOLD E9D3-963C-1491-A927
 TEST(Eui64Check, ReadsBlankWhereTheDriverAnswersBadArgument)
 {
     for (const auto& blank : {storage_test::kEuiHigh, storage_test::kEuiLow}) {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A7A2-2454-CDD0-9DD6
+// uses-cert: stamp-file GOLD 6047-7F2A-D8FE-C9F6
 /// @file
 /// Layout of the MSC data groups that carry MOT objects (ETSI EN 300 401
 /// 5.3.3) and limits of the slideshow (ETSI TS 101 499).

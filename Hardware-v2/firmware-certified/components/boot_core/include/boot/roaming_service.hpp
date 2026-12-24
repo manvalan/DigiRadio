@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 458F-4CD5-2F07-E1AC
+// uses-cert: stamp-file GOLD F688-F9C4-5792-646F
 /// @file
 /// Periodic look at the Wi-Fi signal that moves the station to a better node.
 #pragma once
@@ -18,7 +18,7 @@ namespace boot {
 /// Reads the link, scans only when the signal is weak, and reconnects to the
 /// node the policy chooses. Reconnection after a lost link stays with the
 /// reconnection policy: this service does nothing while not connected.
-// uses-cert: stamp GOLD 492F-80C2-DBA2-C3A1
+// uses-cert: stamp GOLD 51DE-DEAE-859D-6051
 class RoamingService final : public core::IPeriodic {
 public:
     /// Uses the station, the update state and the status cell, all kept by

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 776D-B264-B827-6A2B
+// uses-cert: stamp-file GOLD 61AE-26C8-A857-970E
 /// @file
 /// Numbers of GET_DIGITAL_SERVICE_DATA (AN649 p.175-178).
 #pragma once

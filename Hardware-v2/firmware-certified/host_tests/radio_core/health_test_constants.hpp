@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D3CF-FAC0-5476-547B
+// uses-cert: stamp-file GOLD C1BB-37E6-4597-6D90
 /// @file
 /// Sample values of the radio health tests.
 #pragma once

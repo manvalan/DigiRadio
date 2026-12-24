@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9457-03D4-1F30-A1FC
+// uses-cert: stamp-file GOLD C16A-1834-12F7-AAC1
 /// @file
 /// The speakers of the BT1058: addresses, what a search finds, the orders
 /// given to the module and how they end.
@@ -22,7 +22,7 @@ using BtMac = core::MacAddress;
 using BtRssi = core::Level<core::dBm>;
 
 /// One speaker a search heard.
-// uses-cert: stamp GOLD A52B-ADB7-C3B8-CEDE
+// uses-cert: stamp GOLD 54B0-C448-F106-EE3C
 struct BtScanEntry {
     /// Its address.
     BtMac mac;
@@ -36,14 +36,14 @@ struct BtScanEntry {
 using BtScanList = std::vector<BtScanEntry>;
 
 /// Search the speakers around.
-// uses-cert: stamp GOLD 6CE3-9BFE-F679-5770
+// uses-cert: stamp GOLD BAED-4DF2-9215-DF2B
 struct BtScanOrder {
     /// How long the module listens.
     core::Delay<core::s> inquiry;
 };
 
 /// Connect a speaker; its address needs not come from a search.
-// uses-cert: stamp GOLD C43E-9F10-9C61-57C6
+// uses-cert: stamp GOLD 5B17-C641-6A5C-75A0
 struct BtConnectOrder {
     /// The speaker.
     BtMac mac;
@@ -52,11 +52,11 @@ struct BtConnectOrder {
 };
 
 /// Drop the connection.
-// uses-cert: stamp GOLD DBA1-D88E-18C8-7AA8
+// uses-cert: stamp GOLD EDB4-D61B-533D-6FF7
 struct BtDisconnectOrder {};
 
 /// Remove the pairing of a speaker from the module.
-// uses-cert: stamp GOLD 8A3A-1B7D-541B-5328
+// uses-cert: stamp GOLD 0780-47D5-9937-C5E6
 struct BtForgetOrder {
     /// The speaker.
     BtMac mac;
@@ -67,7 +67,7 @@ using BtOrder = std::variant<BtScanOrder, BtConnectOrder,
                              BtDisconnectOrder, BtForgetOrder>;
 
 /// The speaker the radio keeps to go back to.
-// uses-cert: stamp GOLD D8D3-C39A-D7BC-9401
+// uses-cert: stamp GOLD 8A58-8AF4-47CC-4A02
 struct BtSavedSpeaker {
     /// Its address.
     BtMac mac;

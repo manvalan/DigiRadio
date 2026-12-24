@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 801D-7BE0-9F1F-1E4D
+// uses-cert: stamp-file GOLD 2DB1-ED3C-0D75-3FDF
 /// @file
 /// Values used by the tests of the local clock.
 #pragma once

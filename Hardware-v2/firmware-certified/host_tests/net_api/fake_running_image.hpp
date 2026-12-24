@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 35E6-4CA2-C363-105A
+// uses-cert: stamp-file GOLD E45D-8C02-9700-294B
 /// @file
 /// The running image and the station address the version tests answer with.
 #pragma once
@@ -19,7 +19,7 @@
 namespace api_test {
 
 /// A production image in ota_0, confirmed.
-// uses-cert: stamp GOLD A912-D31A-C16A-81C4
+// uses-cert: stamp GOLD 2767-FCD4-7675-DBE0
 inline api::RunningImageView productionImage()
 {
     return {api::BoardModel::DigiRadioV2,
@@ -32,7 +32,7 @@ inline api::RunningImageView productionImage()
 }
 
 /// Answers what the test chose.
-// uses-cert: stamp GOLD 51C7-7DD3-BF76-C410
+// uses-cert: stamp GOLD 5F41-A410-50D3-558A
 class FakeRunningImage final : public api::IRunningImage {
 public:
     /// What the port answers.
@@ -43,7 +43,7 @@ public:
 
     /// The scripted image.
     [[nodiscard]] std::expected<api::RunningImageView, api::PortFailure>
-    // uses-cert: stamp GOLD 090E-5686-3974-613B
+    // uses-cert: stamp GOLD C06F-0542-93E4-2968
     current() const override
     {
         reads.note();
@@ -52,7 +52,7 @@ public:
 };
 
 /// Answers what the test chose.
-// uses-cert: stamp GOLD C60A-F214-FCDF-5719
+// uses-cert: stamp GOLD 68B0-34FA-0791-5E2A
 class FakeStationAddress final : public api::IStationAddress {
 public:
     /// What the port answers.
@@ -64,7 +64,7 @@ public:
     /// The scripted address.
     [[nodiscard]] std::expected<std::optional<core::Ipv4Address>,
                                 api::PortFailure>
-    // uses-cert: stamp GOLD 4068-323B-EC2F-FD8D
+    // uses-cert: stamp GOLD CF57-5057-2744-9D95
     address() const override
     {
         reads.note();
@@ -73,7 +73,7 @@ public:
 };
 
 /// The radio's own access point name, from a chosen MAC.
-// uses-cert: stamp GOLD 7F04-A33B-5B3F-E6A8
+// uses-cert: stamp GOLD 1F30-2C8B-25C4-CF04
 class FakeSafeApName final : public api::ISafeAccessPointName {
 public:
     /// What the port answers.
@@ -84,7 +84,7 @@ public:
 
     /// The scripted name.
     [[nodiscard]] std::expected<api::SafeApName, api::PortFailure>
-    // uses-cert: stamp GOLD 057D-424C-1A10-E47E
+    // uses-cert: stamp GOLD 76A0-8F72-70D5-7084
     name() const override
     {
         reads.note();
@@ -93,14 +93,14 @@ public:
 };
 
 /// Answers the outcome the test chose.
-// uses-cert: stamp GOLD 88CD-E1A6-3F8B-3429
+// uses-cert: stamp GOLD 215C-3ED5-416D-9DED
 class FakeSiteApprovalStatus final : public api::ISiteApprovalStatus {
 public:
     /// What the port answers.
     api::SiteApprovalOutcome answer = api::SiteApprovalOutcome::NotChecked;
 
     /// The scripted outcome.
-    // uses-cert: stamp GOLD DFFC-EC6C-7055-5AE9
+    // uses-cert: stamp GOLD 28DC-F139-1A19-B15F
     [[nodiscard]] api::SiteApprovalOutcome outcome() const noexcept override
     {
         return answer;
@@ -108,14 +108,14 @@ public:
 };
 
 /// Answers the state of the copy the test chose.
-// uses-cert: stamp GOLD 7462-866A-4C8D-615F
+// uses-cert: stamp GOLD A5FF-1795-5F98-419F
 class FakeSafeNetworkStatus final : public api::ISafeNetworkStatus {
 public:
     /// What the port answers.
     api::SafeNetworkState answer = api::SafeNetworkState::NotTried;
 
     /// The scripted state.
-    // uses-cert: stamp GOLD 880E-DCA2-1361-4204
+    // uses-cert: stamp GOLD 29C2-F250-E05D-6057
     [[nodiscard]] api::SafeNetworkState state() const noexcept override
     {
         return answer;
@@ -123,7 +123,7 @@ public:
 };
 
 /// A trial five minutes in, with two checks still waited for.
-// uses-cert: stamp GOLD 99CE-6F12-BD54-BD8F
+// uses-cert: stamp GOLD 3B5B-6BFA-D43C-E098
 inline api::TrialProgressView startedTrial()
 {
     return {kTrialAudio,
@@ -133,7 +133,7 @@ inline api::TrialProgressView startedTrial()
 }
 
 /// Answers what the test chose.
-// uses-cert: stamp GOLD 97A4-D9BF-5C18-46F1
+// uses-cert: stamp GOLD F123-6F91-43DF-ACD6
 class FakeTrialProgress final : public api::ITrialProgress {
 public:
     /// What the port answers.
@@ -144,7 +144,7 @@ public:
 
     /// The scripted progress.
     [[nodiscard]] std::expected<api::TrialProgressView, api::PortFailure>
-    // uses-cert: stamp GOLD 4A90-6247-6E18-A70B
+    // uses-cert: stamp GOLD 497E-32E2-47DF-DDCA
     progress() const override
     {
         reads.note();

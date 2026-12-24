@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BA6F-69B8-B67B-31C4
+// uses-cert: stamp-file GOLD 4E96-8CCC-EA65-7A56
 /// @file
 /// Transfer of one firmware image into an OTA slot.
 
@@ -8,7 +8,7 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD DF4C-F9CD-93F6-B528
+// uses-cert: stamp GOLD 6E72-6F1F-B85F-A67D
 OtaSession::OtaSession(IOtaSink& sink,
                        core::Size<core::bytes> slotCapacity) noexcept
     : sink_(sink),
@@ -19,7 +19,7 @@ OtaSession::OtaSession(IOtaSink& sink,
 {
 }
 
-// uses-cert: stamp GOLD 560D-6D40-7AC3-FBDC
+// uses-cert: stamp GOLD 5638-78F7-07D1-02D5
 std::expected<void, OtaSessionError> OtaSession::start(
     SlotNumber slot, core::Size<core::bytes> declaredSize)
 {
@@ -39,7 +39,7 @@ std::expected<void, OtaSessionError> OtaSession::start(
     return {};
 }
 
-// uses-cert: stamp GOLD 3399-30E5-A0CB-3045
+// uses-cert: stamp GOLD 7432-F3D0-48E5-B7DF
 std::expected<void, OtaSessionError> OtaSession::push(
     std::span<const std::uint8_t> block)
 {
@@ -56,7 +56,7 @@ std::expected<void, OtaSessionError> OtaSession::push(
     return {};
 }
 
-// uses-cert: stamp GOLD 1F88-2DEF-5A97-6623
+// uses-cert: stamp GOLD B62F-8E5D-2222-90EB
 std::expected<void, OtaSessionError> OtaSession::finish()
 {
     if (state_ != OtaState::Receiving) {
@@ -72,7 +72,7 @@ std::expected<void, OtaSessionError> OtaSession::finish()
     return {};
 }
 
-// uses-cert: stamp GOLD 05BD-C0C0-5765-B65A
+// uses-cert: stamp GOLD E2C0-B41C-5652-3AFF
 void OtaSession::cancel() noexcept
 {
     if (state_ == OtaState::Receiving) {
@@ -80,19 +80,19 @@ void OtaSession::cancel() noexcept
     }
 }
 
-// uses-cert: stamp GOLD 6F2C-1FDB-9CCE-22D4
+// uses-cert: stamp GOLD 5BDA-EC57-4A64-F199
 OtaState OtaSession::state() const noexcept
 {
     return state_;
 }
 
-// uses-cert: stamp GOLD 28BF-0FCD-B8CA-3C0D
+// uses-cert: stamp GOLD 4C2D-98C6-91BB-6617
 core::Size<core::bytes> OtaSession::received() const noexcept
 {
     return received_;
 }
 
-// uses-cert: stamp GOLD CC97-F82D-429B-F08E
+// uses-cert: stamp GOLD 07F5-C1BA-EB83-A0CA
 std::expected<void, OtaSessionError> OtaSession::checkDeclaredSize(
     core::Size<core::bytes> declaredSize) const noexcept
 {
@@ -105,7 +105,7 @@ std::expected<void, OtaSessionError> OtaSession::checkDeclaredSize(
     return {};
 }
 
-// uses-cert: stamp GOLD 0A3B-C53B-8892-C950
+// uses-cert: stamp GOLD 1957-680F-34DE-A918
 std::expected<void, OtaSessionError> OtaSession::abortWith(
     OtaSessionError reason) noexcept
 {
@@ -113,7 +113,7 @@ std::expected<void, OtaSessionError> OtaSession::abortWith(
     return std::unexpected(reason);
 }
 
-// uses-cert: stamp GOLD 0B4B-BE1F-57EA-3788
+// uses-cert: stamp GOLD DB94-80DA-356D-5B16
 void OtaSession::abortTransfer() noexcept
 {
     sink_.abort();

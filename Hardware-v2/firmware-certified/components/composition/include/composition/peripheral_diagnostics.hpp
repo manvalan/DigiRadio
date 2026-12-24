@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8114-725A-59B3-9DD0
+// uses-cert: stamp-file GOLD 6382-6B90-FB29-7FD4
 /// @file
 /// The peripheral registry and the self-test the confirm policy reads, made
 /// once the start knows which battery is declared.
@@ -17,7 +17,7 @@
 namespace composition {
 
 /// The registry and the self-test with its peripheral summary, once built.
-// uses-cert: stamp GOLD 916C-C231-2681-E7E3
+// uses-cert: stamp GOLD EF38-7DD1-3CC4-F37E
 struct StartedPeripherals {
     /// Builds the registry for the expected checks and the summary over it.
     StartedPeripherals(boot::ISelfTestSource& inner,
@@ -34,11 +34,11 @@ struct StartedPeripherals {
 /// Which checks are expected depends on the declared battery, which is in
 /// NVS: start() builds the registry once the start has read it. Before
 /// start() the peripheral summary is NotRun, so nothing confirms.
-// uses-cert: stamp GOLD B97D-CD17-B17C-2FD5
+// uses-cert: stamp GOLD 3742-3562-8862-11C7
 class PeripheralDiagnostics final : public boot::ISelfTestSource {
 public:
     /// Takes the boot self-test and the clock; both outlive this object.
-    // uses-cert: stamp GOLD EFD6-2F56-C1EA-F62B
+    // uses-cert: stamp GOLD 3CDD-48A8-8F7B-84C4
     PeripheralDiagnostics(boot::ISelfTestSource& inner,
                           const core::IMonotonicClock& clock) noexcept
         : inner_{inner}, clock_{clock}

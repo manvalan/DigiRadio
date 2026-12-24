@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E442-7B0E-1E2D-537A
+// uses-cert: stamp-file GOLD D3DC-E6AC-A600-D18A
 /// @file
 /// Port to the byte values the services keep across resets. The namespace
 /// is chosen by the adapter, never by the caller, and the port has no
@@ -33,7 +33,7 @@ enum class StoreKey : std::uint8_t {
 };
 
 /// Byte values under short keys, in the namespace of the services.
-// uses-cert: stamp GOLD F5C5-AC71-CB27-6A12
+// uses-cert: stamp GOLD 04B5-EC30-B24D-FFDA
 class IKeyValueStore {
 public:
     /// Lets the concrete store release its resources.

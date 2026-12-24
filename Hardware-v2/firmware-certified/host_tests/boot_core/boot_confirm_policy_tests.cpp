@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7D19-A706-360D-513A
+// uses-cert: stamp-file GOLD 5571-61F9-91A3-095F
 /// @file
 /// Host tests of the decision to confirm, wait or reject the running image.
 
@@ -19,7 +19,7 @@ namespace {
 using test_time::at;
 
 /// Snapshot of a board in which every condition is good at the given uptime.
-// uses-cert: stamp GOLD 9687-5B40-1D44-4392
+// uses-cert: stamp GOLD 3E41-9687-1645-4BBF
 boot::HealthSnapshot healthyAt(core::Delay<core::ms> uptime)
 {
     return boot::HealthSnapshot{.uptime = at(uptime),
@@ -30,7 +30,7 @@ boot::HealthSnapshot healthyAt(core::Delay<core::ms> uptime)
 }
 
 /// Evidence with the consent given and the given analog-on time.
-// uses-cert: stamp GOLD E967-0F40-247A-EEE1
+// uses-cert: stamp GOLD EC2A-3C69-8551-EFB9
 boot::ConfirmEvidence evidenceAfter(core::Delay<core::s> analogOn)
 {
     return boot::ConfirmEvidence{analogOn, boot::ConfirmConsent::Granted,
@@ -39,14 +39,14 @@ boot::ConfirmEvidence evidenceAfter(core::Delay<core::s> analogOn)
 }
 
 /// Policy built with the confirm window of the product.
-// uses-cert: stamp GOLD 74D9-F321-B161-D79F
+// uses-cert: stamp GOLD 23BC-A1AC-3D9A-54A9
 boot::BootConfirmPolicy productPolicy()
 {
     return boot::BootConfirmPolicy{boot::kConfirmAnalogWindow};
 }
 
 /// Report with every check passed, except the given one set to result.
-// uses-cert: stamp GOLD A29C-0B1F-3ED8-15D1
+// uses-cert: stamp GOLD D8C6-FB0B-9E86-8497
 boot::SelfTestReport reportWith(boot::CheckId check,
                                 boot::CheckResult result)
 {
@@ -57,7 +57,7 @@ boot::SelfTestReport reportWith(boot::CheckId check,
 
 }  // namespace
 
-// uses-cert: stamp GOLD C63A-1614-60C2-D39F
+// uses-cert: stamp GOLD 96FA-86DA-52F2-4708
 TEST(BootConfirmPolicy, WaitsOneSecondBeforeTheWindowEnds)
 {
     EXPECT_EQ(productPolicy().evaluate(
@@ -67,7 +67,7 @@ TEST(BootConfirmPolicy, WaitsOneSecondBeforeTheWindowEnds)
               boot::ConfirmDecision::Wait);
 }
 
-// uses-cert: stamp GOLD 225B-779B-6052-C849
+// uses-cert: stamp GOLD 70B0-2135-7BCE-742B
 TEST(BootConfirmPolicy, ConfirmsTheInstantTheWindowEnds)
 {
     EXPECT_EQ(productPolicy().evaluate(
@@ -76,7 +76,7 @@ TEST(BootConfirmPolicy, ConfirmsTheInstantTheWindowEnds)
               boot::ConfirmDecision::Confirm);
 }
 
-// uses-cert: stamp GOLD 2D32-74D2-663A-8D3B
+// uses-cert: stamp GOLD 0D00-7E99-E222-A41A
 TEST(BootConfirmPolicy, WaitsWithoutConsentHoweverMature)
 {
     EXPECT_EQ(productPolicy().evaluate(
@@ -89,7 +89,7 @@ TEST(BootConfirmPolicy, WaitsWithoutConsentHoweverMature)
               boot::ConfirmDecision::Wait);
 }
 
-// uses-cert: stamp GOLD BF24-9EAD-E339-F0F0
+// uses-cert: stamp GOLD A3ED-FC77-D4A2-3E6E
 TEST(BootConfirmPolicy, ShorterWindowIsRaisedToTheApprovedMinimum)
 {
     const boot::BootConfirmPolicy policy{boot::kConfirmAnalogWindow -
@@ -101,7 +101,7 @@ TEST(BootConfirmPolicy, ShorterWindowIsRaisedToTheApprovedMinimum)
               boot::ConfirmDecision::Wait);
 }
 
-// uses-cert: stamp GOLD C395-1CBB-44D9-9630
+// uses-cert: stamp GOLD 0F07-9727-C1BD-5A8E
 TEST(BootConfirmPolicy, MissingWifiWaitsEvenWhenMature)
 {
     boot::HealthSnapshot health = healthyAt(boot_test::kOneHourMs);
@@ -111,7 +111,7 @@ TEST(BootConfirmPolicy, MissingWifiWaitsEvenWhenMature)
               boot::ConfirmDecision::Wait);
 }
 
-// uses-cert: stamp GOLD 875D-1F37-6844-EF45
+// uses-cert: stamp GOLD 98DB-B267-D1F1-96DA
 TEST(BootConfirmPolicy, UnansweredHttpWaitsEvenWhenMature)
 {
     boot::HealthSnapshot health = healthyAt(boot_test::kOneHourMs);
@@ -121,7 +121,7 @@ TEST(BootConfirmPolicy, UnansweredHttpWaitsEvenWhenMature)
               boot::ConfirmDecision::Wait);
 }
 
-// uses-cert: stamp GOLD B4F9-DBA5-7B4A-5787
+// uses-cert: stamp GOLD 8723-05F4-3B51-3B07
 TEST(BootConfirmPolicy, StuckTaskRejectsEvenWhenMature)
 {
     boot::HealthSnapshot health = healthyAt(boot_test::kOneHourMs);
@@ -131,7 +131,7 @@ TEST(BootConfirmPolicy, StuckTaskRejectsEvenWhenMature)
               boot::ConfirmDecision::Reject);
 }
 
-// uses-cert: stamp GOLD CBF1-3D16-D50B-976D
+// uses-cert: stamp GOLD 60C6-E8EA-59C0-09FA
 TEST(BootConfirmPolicy, FailedHistoryWriteRejectsEvenWhenMature)
 {
     boot::HealthSnapshot health = healthyAt(boot_test::kOneHourMs);
@@ -141,7 +141,7 @@ TEST(BootConfirmPolicy, FailedHistoryWriteRejectsEvenWhenMature)
               boot::ConfirmDecision::Reject);
 }
 
-// uses-cert: stamp GOLD 0176-F9F8-5CFA-CA2A
+// uses-cert: stamp GOLD DE9D-EC2F-CB19-4741
 TEST(BootConfirmPolicy, EveryFailedCheckRejectsEvenWhenMature)
 {
     for (const auto check : fixtures::kAllChecks) {
@@ -153,7 +153,7 @@ TEST(BootConfirmPolicy, EveryFailedCheckRejectsEvenWhenMature)
     }
 }
 
-// uses-cert: stamp GOLD 5357-17DF-BBAE-1221
+// uses-cert: stamp GOLD EA40-7DFE-D484-15A4
 TEST(BootConfirmPolicy, EveryNotRunCheckWaitsEvenWhenMature)
 {
     for (const auto check : fixtures::kAllChecks) {
@@ -165,7 +165,7 @@ TEST(BootConfirmPolicy, EveryNotRunCheckWaitsEvenWhenMature)
     }
 }
 
-// uses-cert: stamp GOLD D963-AF7A-FCBF-47DB
+// uses-cert: stamp GOLD AA1C-5335-CEE8-F8D6
 TEST(BootConfirmPolicy, NoCheckRecordedWaitsEvenWhenMature)
 {
     EXPECT_EQ(productPolicy().evaluate(healthyAt(boot_test::kOneHourMs),
@@ -174,7 +174,7 @@ TEST(BootConfirmPolicy, NoCheckRecordedWaitsEvenWhenMature)
               boot::ConfirmDecision::Wait);
 }
 
-// uses-cert: stamp GOLD A265-1974-CD4B-1519
+// uses-cert: stamp GOLD B165-156B-BFC0-8344
 TEST(BootConfirmPolicy, AFailedCheckRejectsEvenWhenAnotherIsNotRun)
 {
     boot::SelfTestReport report = reportWith(boot::CheckId::Nvs,
@@ -188,7 +188,7 @@ TEST(BootConfirmPolicy, AFailedCheckRejectsEvenWhenAnotherIsNotRun)
 
 /// Until the stable boot is written the image only waits, and nothing is
 /// ready for the consent.
-// uses-cert: stamp GOLD 7162-5C95-D6EC-8AC1
+// uses-cert: stamp GOLD BA44-EA6F-03F0-B4FE
 TEST(BootConfirmPolicy, WaitsUntilTheStableBootIsWritten)
 {
     for (const auto write :

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 59BD-9116-7236-EBDD
+// uses-cert: stamp-file GOLD F38A-7EA5-510E-75D2
 /// @file
 /// Tests of the states of the sleep at and after the end of its time.
 #include <gtest/gtest.h>
@@ -18,10 +18,10 @@ const svc::SleepRequest kWake{svc::SleepWake{}};
 const svc::SleepRequest kYield{svc::SleepYield{}};
 
 /// A sleep of two minutes that has just ended.
-// uses-cert: stamp GOLD CB5E-C69D-4CFA-5C05
+// uses-cert: stamp GOLD 8707-1902-7A85-A7F7
 struct EndedRig : RunnerRig {
     /// Ends it, with that many standby commands failing.
-    // uses-cert: stamp GOLD 4C83-5D26-38DB-D146
+    // uses-cert: stamp GOLD A2E6-3C79-5ED9-4EA4
     explicit EndedRig(std::size_t enterFailures = 0)
     {
         board.state().enterFailures = enterFailures;
@@ -30,7 +30,7 @@ struct EndedRig : RunnerRig {
     }
 };
 
-// uses-cert: stamp GOLD 40ED-4E3C-53C4-E821
+// uses-cert: stamp GOLD D92F-D756-0F74-CBBA
 TEST(SleepStandby, EntersStandbyThenRestoresTheChosenVolume)
 {
     EndedRig rig;
@@ -38,7 +38,7 @@ TEST(SleepStandby, EntersStandbyThenRestoresTheChosenVolume)
     EXPECT_EQ(rig.taken(), (Commands{kEnter, kRestore}));
 }
 
-// uses-cert: stamp GOLD 3467-75C5-6C99-F4F3
+// uses-cert: stamp GOLD EAC1-B901-6015-0CA0
 TEST(SleepStandby, CancelDoesNotWake)
 {
     EndedRig rig;
@@ -48,7 +48,7 @@ TEST(SleepStandby, CancelDoesNotWake)
     EXPECT_TRUE(rig.taken().empty());
 }
 
-// uses-cert: stamp GOLD 1E28-2267-946F-0DA2
+// uses-cert: stamp GOLD 029E-F403-FB83-989F
 TEST(SleepStandby, WakeRestoresAndLeaves)
 {
     EndedRig rig;
@@ -58,7 +58,7 @@ TEST(SleepStandby, WakeRestoresAndLeaves)
     EXPECT_EQ(rig.taken(), (Commands{kRestore, kLeave}));
 }
 
-// uses-cert: stamp GOLD 09DE-D9B5-D4B0-196A
+// uses-cert: stamp GOLD F462-2E5C-069C-91C1
 TEST(SleepStandby, StartWakesAndCountsAgain)
 {
     EndedRig rig;
@@ -68,7 +68,7 @@ TEST(SleepStandby, StartWakesAndCountsAgain)
     EXPECT_EQ(rig.taken(), (Commands{kRestore, kLeave}));
 }
 
-// uses-cert: stamp GOLD 92AB-2191-DA78-3E01
+// uses-cert: stamp GOLD D0DB-FBC9-AB30-507E
 TEST(SleepStandby, YieldAndAnalogOffEndItWithNoCommand)
 {
     EndedRig yielded;
@@ -84,7 +84,7 @@ TEST(SleepStandby, YieldAndAnalogOffEndItWithNoCommand)
     EXPECT_TRUE(off.taken().empty());
 }
 
-// uses-cert: stamp GOLD 9222-AD70-0726-4B49
+// uses-cert: stamp GOLD 380F-297C-8CCE-D028
 TEST(SleepStandby, GivesNoCommandWhenTheSupplyIsOffAtTheEnd)
 {
     RunnerRig rig;
@@ -96,7 +96,7 @@ TEST(SleepStandby, GivesNoCommandWhenTheSupplyIsOffAtTheEnd)
     EXPECT_TRUE(rig.taken().empty());
 }
 
-// uses-cert: stamp GOLD 1C69-7426-4FDC-06BB
+// uses-cert: stamp GOLD AFE6-F8A0-6B61-CCFD
 TEST(SleepStandby, RetriesUntilStandbyIsEntered)
 {
     EndedRig rig(kThreeFailures);
@@ -109,7 +109,7 @@ TEST(SleepStandby, RetriesUntilStandbyIsEntered)
     EXPECT_EQ(rig.phase(), SleepPhase::Standby);
 }
 
-// uses-cert: stamp GOLD EAA7-0010-4B5D-EA43
+// uses-cert: stamp GOLD 9994-53A3-B609-7345
 TEST(SleepStandby, RequestsInterruptTheRetries)
 {
     EndedRig woken(kThreeFailures);
@@ -126,7 +126,7 @@ TEST(SleepStandby, RequestsInterruptTheRetries)
     EXPECT_EQ(yielded.phase(), SleepPhase::Idle);
 }
 
-// uses-cert: stamp GOLD CAC3-44FB-52F1-7F4D
+// uses-cert: stamp GOLD 6D89-85D1-D647-8F80
 TEST(SleepStandby, KeepsTheDeadlineWhileTheWakeStillRetries)
 {
     EndedRig rig;
@@ -140,7 +140,7 @@ TEST(SleepStandby, KeepsTheDeadlineWhileTheWakeStillRetries)
     EXPECT_EQ(rig.taken(), (Commands{kEnter}));
 }
 
-// uses-cert: stamp GOLD 5B54-4EE5-A9C9-43D9
+// uses-cert: stamp GOLD A80D-8B4B-97D8-D208
 TEST(SleepStandby, FadesTickByTickDownToSilence)
 {
     RunnerRig rig;
@@ -156,7 +156,7 @@ TEST(SleepStandby, FadesTickByTickDownToSilence)
 }
 
 // C12: the faded volume must never become the remembered one.
-// uses-cert: stamp GOLD D186-08CE-5141-A2D3
+// uses-cert: stamp GOLD 3CED-731F-A4D2-E8E9
 TEST(SleepStandby, NeverMakesTheFadedVolumeTheRememberedOne)
 {
     RunnerRig rig;

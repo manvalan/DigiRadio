@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 61E7-8B7D-3B24-535A
+// uses-cert: stamp-file GOLD C7BE-BA1E-D3AF-52F4
 /// @file
 /// Network name of the access point.
 #pragma once
@@ -13,7 +13,7 @@ namespace setup_ap {
 
 /// "DigiRadio-XXXX", XXXX being the last two bytes of the board address in
 /// hexadecimal, as in the BLE maintenance name. Always a valid name.
-// uses-cert: stamp GOLD E8C5-756E-3038-2D2E
+// uses-cert: stamp GOLD 303B-86D8-9E4A-1FE6
 class ApSsid {
 public:
     /// The name of the board with this address.

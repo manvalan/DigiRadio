@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5545-D349-C135-3B8B
+// uses-cert: stamp-file GOLD 4BF7-B416-92AA-EC20
 /// @file
 /// The sequence of a recall over fake ports.
 
@@ -20,7 +20,7 @@ using api::RecallFailure;
 using api::RecallStep;
 
 /// The fake ports and the recaller over them.
-// uses-cert: stamp GOLD 2E86-A87A-46A8-F2BA
+// uses-cert: stamp GOLD 4382-BF65-F9B0-1877
 class StationRecallerTest : public ::testing::Test {
 protected:
     api_test::FakeTunerControl tuner;
@@ -29,7 +29,7 @@ protected:
     api::StationRecaller recaller{tuner, profile, last};
 
     /// The failure a recall of the DAB station ends with.
-    // uses-cert: stamp GOLD E832-4FBC-F162-FC60
+    // uses-cert: stamp GOLD 8901-F588-07D7-967A
     RecallFailure failureOfBbc()
     {
         const auto done = recaller.recall(api_test::bbcStation());
@@ -39,7 +39,7 @@ protected:
     }
 
     /// Neither the profile nor the last station was asked.
-    // uses-cert: stamp GOLD BDCD-248F-FDCF-6836
+    // uses-cert: stamp GOLD 2CF3-6A0D-3F10-873C
     void expectNothingKept() const
     {
         EXPECT_EQ(profile.reapplications, 0U);
@@ -47,7 +47,7 @@ protected:
     }
 };
 
-// uses-cert: stamp GOLD F0B7-BDAD-AFC3-5A3A
+// uses-cert: stamp GOLD EE74-5694-878A-6C4E
 TEST_F(StationRecallerTest, AnFmStationIsOneTune)
 {
     EXPECT_TRUE(recaller.recall(api_test::jazzStation()).has_value());
@@ -57,7 +57,7 @@ TEST_F(StationRecallerTest, AnFmStationIsOneTune)
     EXPECT_EQ(tuner.calls.mutations, 1U);
 }
 
-// uses-cert: stamp GOLD C55A-1F7F-66E5-C6B4
+// uses-cert: stamp GOLD CF13-BFA2-AD0A-33A1
 TEST_F(StationRecallerTest, ADabStationIsTunedThenPlayed)
 {
     EXPECT_TRUE(recaller.recall(api_test::bbcStation()).has_value());
@@ -67,7 +67,7 @@ TEST_F(StationRecallerTest, ADabStationIsTunedThenPlayed)
     EXPECT_EQ(tuner.calls.mutations, 2U);
 }
 
-// uses-cert: stamp GOLD D934-FC33-4314-39AA
+// uses-cert: stamp GOLD 41F3-C673-3B1D-3687
 TEST_F(StationRecallerTest, ADabStationWithoutItsComponentIsOnlyTuned)
 {
     const auto station = *svc::Station::dab(
@@ -80,7 +80,7 @@ TEST_F(StationRecallerTest, ADabStationWithoutItsComponentIsOnlyTuned)
     EXPECT_FALSE(tuner.calls.play.has_value());
 }
 
-// uses-cert: stamp GOLD A967-2F09-8AEE-8FD5
+// uses-cert: stamp GOLD C7FF-D2D8-93CB-A33F
 TEST_F(StationRecallerTest, TuneThenPlayThenProfileThenLastStation)
 {
     std::size_t tunerCallsAtReapply = 0;
@@ -94,7 +94,7 @@ TEST_F(StationRecallerTest, TuneThenPlayThenProfileThenLastStation)
     EXPECT_EQ(reapplicationsAtRemember, 1U);
 }
 
-// uses-cert: stamp GOLD 3CB0-F08C-BC7C-A95A
+// uses-cert: stamp GOLD 36CF-1F03-B40A-51F1
 TEST_F(StationRecallerTest, ASuccessRemembersTheTargetOnce)
 {
     const auto station = api_test::jazzStation();
@@ -105,7 +105,7 @@ TEST_F(StationRecallerTest, ASuccessRemembersTheTargetOnce)
     EXPECT_EQ(last.remembered.front(), station.tuneTarget());
 }
 
-// uses-cert: stamp GOLD E15C-4FF5-0C8A-37AD
+// uses-cert: stamp GOLD C2A0-56AC-CB92-3155
 TEST_F(StationRecallerTest, AFailedTuneStopsThere)
 {
     for (const PortFailure failure : api_test::kAllFailures) {
@@ -117,7 +117,7 @@ TEST_F(StationRecallerTest, AFailedTuneStopsThere)
     expectNothingKept();
 }
 
-// uses-cert: stamp GOLD 3C57-1B9D-2DE0-3D3E
+// uses-cert: stamp GOLD BF1D-0B90-38AD-6208
 TEST_F(StationRecallerTest, AFailedPlayStopsThere)
 {
     for (const PortFailure failure : api_test::kAllFailures) {
@@ -129,7 +129,7 @@ TEST_F(StationRecallerTest, AFailedPlayStopsThere)
     expectNothingKept();
 }
 
-// uses-cert: stamp GOLD F84E-3877-7688-D388
+// uses-cert: stamp GOLD 48E7-5E56-6ABA-FA76
 TEST_F(StationRecallerTest, AFailedProfileRemembersNothing)
 {
     for (const PortFailure failure : api_test::kAllFailures) {
@@ -140,7 +140,7 @@ TEST_F(StationRecallerTest, AFailedProfileRemembersNothing)
     EXPECT_TRUE(last.remembered.empty());
 }
 
-// uses-cert: stamp GOLD 345C-791C-EBB1-F7EB
+// uses-cert: stamp GOLD 55F5-1A83-9D5E-2A0B
 TEST_F(StationRecallerTest, AFailedMemoryIsReported)
 {
     last.failure = svc::PlaybackError::OutOfRange;

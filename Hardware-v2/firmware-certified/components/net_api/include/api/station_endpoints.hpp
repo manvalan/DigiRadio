@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 66BD-A4B5-E53A-5E71
+// uses-cert: stamp-file GOLD 9E0B-B905-3D4E-0880
 /// @file
 /// The endpoints of the saved stations. A change the store refuses is
 /// answered as api/station_answers.hpp says.
@@ -18,11 +18,11 @@
 namespace api {
 
 /// GET /api/stations lists and changes nothing; POST saves one station.
-// uses-cert: stamp GOLD CB37-646E-43A3-9598
+// uses-cert: stamp GOLD E64C-8B18-21AC-059A
 class StationsEndpoint final : public boot::IEndpoint {
 public:
     /// Uses the port and the gate, which must outlive the endpoint.
-    // uses-cert: stamp GOLD 365C-B5FD-C7D9-FBFD
+    // uses-cert: stamp GOLD 6437-B4B0-48C9-8835
     StationsEndpoint(svc::IStationStore &stations,
         const ICommandGate &gate) noexcept
         : stations_(stations), gate_(gate)
@@ -43,11 +43,11 @@ private:
 };
 
 /// POST /api/stations/remove: deletes the station at a position.
-// uses-cert: stamp GOLD 4847-6425-F7B4-F9EB
+// uses-cert: stamp GOLD E2B4-E174-A342-8F43
 class StationRemoveEndpoint final : public boot::IEndpoint {
 public:
     /// Uses the port and the gate, which must outlive the endpoint.
-    // uses-cert: stamp GOLD 3657-F9ED-1320-3E17
+    // uses-cert: stamp GOLD 95C1-AB0B-CA1A-B72D
     StationRemoveEndpoint(svc::IStationStore &stations,
         const ICommandGate &gate) noexcept
         : stations_(stations), gate_(gate)
@@ -64,11 +64,11 @@ private:
 };
 
 /// POST /api/stations/reorder: moves a station to another position.
-// uses-cert: stamp GOLD 04C8-1B7D-BC8D-E301
+// uses-cert: stamp GOLD D387-E211-7F1E-E301
 class StationReorderEndpoint final : public boot::IEndpoint {
 public:
     /// Uses the port and the gate, which must outlive the endpoint.
-    // uses-cert: stamp GOLD 51D4-9AFE-9A41-134A
+    // uses-cert: stamp GOLD 5020-4AA9-CD65-4D8E
     StationReorderEndpoint(svc::IStationStore &stations,
         const ICommandGate &gate) noexcept
         : stations_(stations), gate_(gate)

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E39E-D5F2-A68E-D758
+// uses-cert: stamp-file GOLD C280-668C-CBA9-B20C
 /// @file
 /// The radio checks and the health they read, built together.
 #pragma once
@@ -12,7 +12,7 @@ namespace diag {
 
 /// Exists with the board, before the radio: the start binds the health once
 /// it builds the radio.
-// uses-cert: stamp GOLD B4D3-C609-9E5F-39D8
+// uses-cert: stamp GOLD 6D01-D2B0-624A-2306
 struct RadioChecks {
     /// Builds both checks over the health; the clock outlives them.
     explicit RadioChecks(const core::IMonotonicClock& clock) noexcept;

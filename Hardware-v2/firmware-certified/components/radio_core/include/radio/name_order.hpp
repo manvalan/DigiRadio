@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 203F-F76C-8C4D-FD0C
+// uses-cert: stamp-file GOLD 72E3-A41F-078C-DB56
 /// @file
 /// The order in which the names of the listed stations are read.
 #pragma once
@@ -13,7 +13,7 @@
 namespace radio {
 
 /// Places of the FM list, strongest first.
-// uses-cert: stamp GOLD 1418-3B6A-7AC1-BB09
+// uses-cert: stamp GOLD AC1B-63E2-B435-6482
 class NameOrder {
 public:
     /// Reads the list and orders its places.

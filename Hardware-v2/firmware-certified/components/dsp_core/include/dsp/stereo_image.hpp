@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E0D8-AAEF-8E98-6E69
+// uses-cert: stamp-file GOLD B0B8-9CA7-24EF-4F54
 /// @file
 /// Stereo spread and output matrix of the program.
 #pragma once
@@ -13,11 +13,11 @@
 namespace dsp {
 
 /// Writes the parameters of the stereo image, each group in one safeload.
-// uses-cert: stamp GOLD 0673-CDA0-117D-659E
+// uses-cert: stamp GOLD CC90-C6CB-5E6F-2044
 class StereoImage {
 public:
     /// Uses the writer, which must outlive this object.
-    // uses-cert: stamp GOLD 8978-DBDA-5DAB-3B49
+    // uses-cert: stamp GOLD 8305-7834-454C-A12E
     explicit StereoImage(SafeloadWriter& writer) noexcept : writer_(writer) {}
 
     /// Makes the spread this deep: 0 is none, 100 as compiled.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C742-5DAA-8AB0-1478
+// uses-cert: stamp-file GOLD C215-49D0-1D45-C271
 /// @file
 /// Loading and delayed writing of the profiles.
 
@@ -16,7 +16,7 @@ namespace svc {
 namespace {
 
 /// What a load found, and the profiles to start from.
-// uses-cert: stamp GOLD C7E1-D90B-0E39-E84E
+// uses-cert: stamp GOLD B743-AAF3-154E-8C05
 struct Loaded {
     /// The condition.
     ProfileLoad load;
@@ -25,7 +25,7 @@ struct Loaded {
 };
 
 /// What the stored bytes are.
-// uses-cert: stamp GOLD 7169-8F31-174A-9DCA
+// uses-cert: stamp GOLD B47D-B2E3-AB6A-3BAF
 Loaded takenFrom(std::span<const std::uint8_t> bytes)
 {
     const auto decoded = ProfileCodec::decode(bytes);
@@ -38,7 +38,7 @@ Loaded takenFrom(std::span<const std::uint8_t> bytes)
 }
 
 /// Reads the profiles from the store.
-// uses-cert: stamp GOLD 32E2-4124-C406-F7C2
+// uses-cert: stamp GOLD 501C-BE4C-587B-FDE6
 Loaded readFrom(const IKeyValueStore& store)
 {
     const auto stored = store.read(StoreKey::AudioProfiles);
@@ -56,7 +56,7 @@ Loaded readFrom(const IKeyValueStore& store)
 }
 
 /// The result a load reports for a condition.
-// uses-cert: stamp GOLD DC40-9370-1DDA-4EE7
+// uses-cert: stamp GOLD EA18-33E3-6405-B1E5
 std::expected<void, ProfileLoadError> reportOf(ProfileLoad load)
 {
     switch (load) {
@@ -75,7 +75,7 @@ std::expected<void, ProfileLoadError> reportOf(ProfileLoad load)
 }
 
 /// Whether a change may be written over what is stored.
-// uses-cert: stamp GOLD 751A-1093-695A-6A85
+// uses-cert: stamp GOLD 4DEB-4976-0002-3B10
 bool mayBeWrittenOver(ProfileLoad load)
 {
     return load == ProfileLoad::Loaded || load == ProfileLoad::Empty ||
@@ -84,13 +84,13 @@ bool mayBeWrittenOver(ProfileLoad load)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 1D13-760D-AF9A-4E52
+// uses-cert: stamp GOLD F895-57DD-6237-170B
 ProfileBook::ProfileBook(IKeyValueStore& store)
     : store_(store), set_(ProfileSet::factory())
 {
 }
 
-// uses-cert: stamp GOLD 637A-1175-FF55-9075
+// uses-cert: stamp GOLD AC05-6141-7DB6-35DB
 std::expected<void, ProfileLoadError> ProfileBook::load()
 {
     const Loaded found = readFrom(store_);
@@ -105,14 +105,14 @@ std::expected<void, ProfileLoadError> ProfileBook::load()
     return reportOf(found.load);
 }
 
-// uses-cert: stamp GOLD 8C4E-89E6-8408-31B6
+// uses-cert: stamp GOLD 375F-1911-DA8F-6205
 core::SoundProfile ProfileBook::profileOf(ProfiledSource source) const
 {
     const std::lock_guard lock(mutex_);
     return set_.of(source);
 }
 
-// uses-cert: stamp GOLD 41EC-CAD6-953B-D916
+// uses-cert: stamp GOLD 3359-FE81-6DDB-3132
 std::expected<void, ProfileBookError> ProfileBook::put(
     ProfiledSource source, const core::SoundProfile& profile,
     core::Instant<core::ms> now)
@@ -128,7 +128,7 @@ std::expected<void, ProfileBookError> ProfileBook::put(
     return {};
 }
 
-// uses-cert: stamp GOLD BD80-5C5A-B02A-C650
+// uses-cert: stamp GOLD 929A-77A5-3610-0E24
 void ProfileBook::tick(core::Instant<core::ms> now)
 {
     reloadIfFailed(now);
@@ -144,20 +144,20 @@ void ProfileBook::tick(core::Instant<core::ms> now)
     settle(*snapshot);
 }
 
-// uses-cert: stamp GOLD 2250-ED86-B4BE-AF68
+// uses-cert: stamp GOLD 6D41-600A-D494-4ECC
 ProfileStatus ProfileBook::status() const
 {
     const std::lock_guard lock(mutex_);
     return status_;
 }
 
-// uses-cert: stamp GOLD 9470-9843-F100-B336
+// uses-cert: stamp GOLD B839-5939-C380-2A8B
 bool ProfileBook::writable() const
 {
     return mayBeWrittenOver(status().load);
 }
 
-// uses-cert: stamp GOLD 0D07-91B8-FFAF-0560
+// uses-cert: stamp GOLD B35D-B7BE-81BC-7B88
 void ProfileBook::reloadIfFailed(core::Instant<core::ms> now)
 {
     if (status().load != ProfileLoad::ReadFailed ||
@@ -169,7 +169,7 @@ void ProfileBook::reloadIfFailed(core::Instant<core::ms> now)
     static_cast<void>(load());
 }
 
-// uses-cert: stamp GOLD 0CD9-C764-08F2-8C2C
+// uses-cert: stamp GOLD 3689-649D-328D-4B53
 std::optional<ProfileSet> ProfileBook::dueSnapshot(
     core::Instant<core::ms> now)
 {
@@ -184,7 +184,7 @@ std::optional<ProfileSet> ProfileBook::dueSnapshot(
     return set_;
 }
 
-// uses-cert: stamp GOLD 3DC5-0574-6892-E59C
+// uses-cert: stamp GOLD 82D8-6301-BC75-3642
 void ProfileBook::retryLater(core::Instant<core::ms> now)
 {
     const std::lock_guard lock(mutex_);
@@ -192,7 +192,7 @@ void ProfileBook::retryLater(core::Instant<core::ms> now)
     dirtySince_ = now;
 }
 
-// uses-cert: stamp GOLD 99D2-7791-4C9C-5B91
+// uses-cert: stamp GOLD DDA6-D90F-D057-E2F9
 void ProfileBook::settle(const ProfileSet& written)
 {
     const std::lock_guard lock(mutex_);

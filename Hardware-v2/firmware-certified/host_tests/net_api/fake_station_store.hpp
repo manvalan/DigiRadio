@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 643C-F359-E5B7-A9D5
+// uses-cert: stamp-file GOLD D98E-D825-7DD7-BC13
 /// @file
 /// Station store that records the calls and answers what the test scripted.
 #pragma once
@@ -13,7 +13,7 @@
 namespace api_test {
 
 /// What the store was asked to change: how often, and with what.
-// uses-cert: stamp GOLD 3D60-7573-9D62-216E
+// uses-cert: stamp GOLD 947E-EBFF-7CBF-BE4D
 struct StoreCalls {
     /// Number of calls of the query.
     std::size_t reads = 0;
@@ -26,7 +26,7 @@ struct StoreCalls {
 };
 
 /// A store over a plain vector; with a failure set, every change answers it.
-// uses-cert: stamp GOLD 2925-15EA-966D-1B05
+// uses-cert: stamp GOLD 2FF9-0E38-7ADE-001F
 class FakeStationStore final : public svc::IStationStore {
 public:
     /// Failure every change answers, when set.
@@ -39,14 +39,14 @@ public:
     mutable StoreCalls calls;
 
     /// The scripted state of the saved list.
-    // uses-cert: stamp GOLD 4835-8E04-9935-7078
+    // uses-cert: stamp GOLD 1947-EDF9-9E2A-3B6C
     [[nodiscard]] svc::StationListCondition condition() const override
     {
         return saved;
     }
 
     /// The scripted stations.
-    // uses-cert: stamp GOLD 60FA-1A02-18EA-26E4
+    // uses-cert: stamp GOLD 8A3A-701F-1757-F561
     [[nodiscard]] std::vector<svc::Station> list() const override
     {
         ++calls.reads;
@@ -54,7 +54,7 @@ public:
     }
 
     /// Appends the station.
-    // uses-cert: stamp GOLD A190-C410-FD51-BCDD
+    // uses-cert: stamp GOLD 95AC-75E1-648E-0D41
     [[nodiscard]] std::expected<void, svc::StationListError> add(
         svc::Station station) override
     {
@@ -65,7 +65,7 @@ public:
     }
 
     /// Records the position.
-    // uses-cert: stamp GOLD DD9A-92AA-A6DF-6EC6
+    // uses-cert: stamp GOLD 57CD-D7DB-D908-2D8F
     [[nodiscard]] std::expected<void, svc::StationListError> removeAt(
         svc::PresetIndex index) override
     {
@@ -74,7 +74,7 @@ public:
     }
 
     /// Records the two positions.
-    // uses-cert: stamp GOLD 79F4-F875-CCD0-DE98
+    // uses-cert: stamp GOLD 2F1D-8D02-0141-A016
     [[nodiscard]] std::expected<void, svc::StationListError> reorder(
         svc::PresetIndex from, svc::PresetIndex to) override
     {
@@ -85,7 +85,7 @@ public:
 
 private:
     /// Counts a change and answers the scripted outcome.
-    // uses-cert: stamp GOLD F52C-DDCB-7DC9-3DFB
+    // uses-cert: stamp GOLD 786E-D6C4-A073-70C3
     std::expected<void, svc::StationListError> changed()
     {
         ++calls.mutations;

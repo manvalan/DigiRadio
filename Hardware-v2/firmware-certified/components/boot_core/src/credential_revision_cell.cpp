@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F89D-FC92-2C6C-4066
+// uses-cert: stamp-file GOLD 6985-4ED3-3DD0-2062
 /// @file
 /// The atomic cell of the credential revision.
 
@@ -6,13 +6,13 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD 7CF2-CAE2-F2ED-7357
+// uses-cert: stamp GOLD 1172-2F09-F4A0-6E4E
 void CredentialRevisionCell::advance() noexcept
 {
     ++revision_;
 }
 
-// uses-cert: stamp GOLD 5843-5016-BE3D-83D9
+// uses-cert: stamp GOLD 6E4F-6F24-434E-A38E
 CredentialRevision CredentialRevisionCell::current() const noexcept
 {
     return CredentialRevision{revision_.load()};

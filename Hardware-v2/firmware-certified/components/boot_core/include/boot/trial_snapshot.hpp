@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 798E-C385-203E-AAC9
+// uses-cert: stamp-file GOLD ACA6-8AA8-65A5-F929
 /// @file
 /// How far the trial of the running image has gone, read from what the
 /// confirm task publishes, so that any task may ask.
@@ -24,7 +24,7 @@ enum class TrialWaiting : std::uint8_t { None, Listening, Checks, Site };
 
 /// The trial at one instant. A confirmed image reads as a matured window
 /// with nothing pending.
-// uses-cert: stamp GOLD D0D8-40F8-3446-8AF5
+// uses-cert: stamp GOLD 253D-255A-48AF-DEDD
 struct TrialSnapshot {
     /// Continuous analog-on time of this boot, at most the window.
     core::Delay<core::s> audio;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4629-2E18-BF52-6351
+// uses-cert: stamp-file GOLD 33C9-58BB-2AEB-7BAF
 /// @file
 /// Reading of the header of the image store.
 
@@ -15,7 +15,7 @@ namespace radio {
 namespace {
 
 /// The little-endian word at a position of the header.
-// uses-cert: stamp GOLD ABF6-9272-96B8-0331
+// uses-cert: stamp GOLD D6A1-5A3C-96B1-56E1
 std::uint32_t wordAt(std::span<const std::uint8_t> bytes,
                      std::size_t at) noexcept
 {
@@ -27,7 +27,7 @@ std::uint32_t wordAt(std::span<const std::uint8_t> bytes,
 }
 
 /// The entry of one image.
-// uses-cert: stamp GOLD 49A2-BF10-D6E0-494D
+// uses-cert: stamp GOLD 1C8D-22D7-C7AE-6841
 BlobEntry entryAt(std::span<const std::uint8_t> bytes,
                   std::size_t index) noexcept
 {
@@ -38,7 +38,7 @@ BlobEntry entryAt(std::span<const std::uint8_t> bytes,
 }
 
 /// Whether the CRC written in the header matches its bytes.
-// uses-cert: stamp GOLD C82E-26B0-49D4-1361
+// uses-cert: stamp GOLD 14C9-1DA0-138B-4B98
 bool hasValidCrc(std::span<const std::uint8_t> bytes) noexcept
 {
     return core::crc32(bytes.first(kStoreHeaderCrcAt)) ==
@@ -46,7 +46,7 @@ bool hasValidCrc(std::span<const std::uint8_t> bytes) noexcept
 }
 
 /// Whether the bytes are an undamaged header of this format.
-// uses-cert: stamp GOLD 4B97-19CB-55EE-52C3
+// uses-cert: stamp GOLD 22D0-B73E-B401-4E4A
 bool isStoreHeader(std::span<const std::uint8_t> bytes) noexcept
 {
     return bytes.size() >= kStoreHeaderSize &&
@@ -56,7 +56,7 @@ bool isStoreHeader(std::span<const std::uint8_t> bytes) noexcept
 }
 
 /// Whether an image lies on whole sectors after the header, in the store.
-// uses-cert: stamp GOLD DB04-913D-6EC2-8F3F
+// uses-cert: stamp GOLD 1F95-D45B-0B52-A964
 bool fitsStore(const BlobEntry& entry) noexcept
 {
     const std::int64_t offset = entry.offset.fromOrigin().value();
@@ -68,7 +68,7 @@ bool fitsStore(const BlobEntry& entry) noexcept
 }
 
 /// Whether two images that fit the store share bytes.
-// uses-cert: stamp GOLD 730D-F5BD-8E17-133E
+// uses-cert: stamp GOLD 5B35-290D-38E7-1628
 bool overlap(const BlobEntry& one, const BlobEntry& other) noexcept
 {
     return one.offset < other.offset + other.size &&
@@ -76,7 +76,7 @@ bool overlap(const BlobEntry& one, const BlobEntry& other) noexcept
 }
 
 /// Whether every image fits the store and none shares bytes with another.
-// uses-cert: stamp GOLD 9C40-FE62-A6BB-42E4
+// uses-cert: stamp GOLD 8925-A1BE-4E62-9403
 bool isUsable(std::span<const BlobEntry> entries) noexcept
 {
     for (std::size_t i = 0; i < entries.size(); ++i) {
@@ -93,18 +93,18 @@ bool isUsable(std::span<const BlobEntry> entries) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD FD9B-9557-6F8A-02EE
+// uses-cert: stamp GOLD 065D-4FAB-2381-E805
 StoreHeader::StoreHeader(const Entries& entries) noexcept : entries_(entries)
 {
 }
 
-// uses-cert: stamp GOLD 53B1-24AE-34B5-23E8
+// uses-cert: stamp GOLD B5B9-F61B-7FB2-3DCF
 BlobEntry StoreHeader::entry(BlobId id) const noexcept
 {
     return entries_[static_cast<std::size_t>(id)];
 }
 
-// uses-cert: stamp GOLD 35E0-62B6-993A-D09F
+// uses-cert: stamp GOLD B99D-5FBD-145D-900D
 RadioResult<StoreHeader> parseStoreHeader(
     std::span<const std::uint8_t> bytes) noexcept
 {

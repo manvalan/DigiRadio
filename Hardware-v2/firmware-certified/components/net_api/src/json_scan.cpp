@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D5C9-FD16-BBA0-A8AD
+// uses-cert: stamp-file GOLD D312-AF34-B8BF-1033
 /// @file
 /// Recursive descent over a JSON text, bounded by the depth limit.
 
@@ -24,7 +24,7 @@ using ScanStep = std::expected<void, ApiError>;
 using ScannedValue = std::expected<JsonValue, ApiError>;
 
 /// A literal word and the kind of value it writes.
-// uses-cert: stamp GOLD EE28-79CC-293C-53DC
+// uses-cert: stamp GOLD ABC0-1226-CE8C-E609
 struct JsonLiteral {
     /// The word as written.
     std::string_view word;
@@ -41,14 +41,14 @@ constexpr std::array kLiterals{
 ScannedValue scanValue(JsonCursor &cursor, std::size_t depth);
 
 /// The failure of a text that is not JSON.
-// uses-cert: stamp GOLD 2C3B-7223-B8FA-8D31
+// uses-cert: stamp GOLD F078-BC29-60FA-3C66
 std::unexpected<ApiError> invalid()
 {
     return std::unexpected(ApiError::InvalidJson);
 }
 
 /// Moves past a wanted token.
-// uses-cert: stamp GOLD B607-A950-C425-466D
+// uses-cert: stamp GOLD B926-1869-83FC-C4A9
 ScanStep skipToken(JsonCursor &cursor, char token)
 {
     if (cursor.peek() != token) {
@@ -59,7 +59,7 @@ ScanStep skipToken(JsonCursor &cursor, char token)
 }
 
 /// Moves past at least one digit.
-// uses-cert: stamp GOLD DB97-466A-6605-B15C
+// uses-cert: stamp GOLD F7E8-A463-ECF3-C0C5
 ScanStep skipDigits(JsonCursor &cursor)
 {
     const std::string_view rest = cursor.rest();
@@ -73,7 +73,7 @@ ScanStep skipDigits(JsonCursor &cursor)
 }
 
 /// Moves past the whole part of a number, which has no leading zero.
-// uses-cert: stamp GOLD 9CD3-253A-2972-1399
+// uses-cert: stamp GOLD AE83-F3FA-2303-FA3B
 ScanStep skipWholePart(JsonCursor &cursor)
 {
     if (cursor.peek() == '0') {
@@ -84,7 +84,7 @@ ScanStep skipWholePart(JsonCursor &cursor)
 }
 
 /// Moves past the fraction of a number, when there is one.
-// uses-cert: stamp GOLD 59D0-E221-041F-54A4
+// uses-cert: stamp GOLD D10F-C11C-6EE8-CDCF
 ScanStep skipFraction(JsonCursor &cursor)
 {
     if (cursor.peek() != '.') {
@@ -95,7 +95,7 @@ ScanStep skipFraction(JsonCursor &cursor)
 }
 
 /// Moves past the exponent of a number, when there is one.
-// uses-cert: stamp GOLD C0E1-D174-C373-0A8D
+// uses-cert: stamp GOLD 0412-3416-484C-FDC8
 ScanStep skipExponent(JsonCursor &cursor)
 {
     if (cursor.peek() != 'e' && cursor.peek() != 'E') {
@@ -109,7 +109,7 @@ ScanStep skipExponent(JsonCursor &cursor)
 }
 
 /// Reads a number.
-// uses-cert: stamp GOLD 88AF-B666-6D95-4BED
+// uses-cert: stamp GOLD 1909-836D-F4ED-764A
 ScannedValue scanNumber(JsonCursor &cursor)
 {
     const std::string_view start = cursor.rest();
@@ -125,7 +125,7 @@ ScannedValue scanNumber(JsonCursor &cursor)
 }
 
 /// The length of a string content up to its closing quote, or npos.
-// uses-cert: stamp GOLD 4478-4B40-6EE9-4E0F
+// uses-cert: stamp GOLD F7FB-DF84-C4B4-28B6
 std::size_t contentLength(std::string_view afterQuote)
 {
     std::size_t length = 0;
@@ -136,7 +136,7 @@ std::size_t contentLength(std::string_view afterQuote)
 }
 
 /// Reads a string and returns its content, still escaped.
-// uses-cert: stamp GOLD 1231-4031-AF17-389D
+// uses-cert: stamp GOLD F2F1-9ABA-B496-4575
 std::expected<std::string_view, ApiError> scanQuoted(JsonCursor &cursor)
 {
     if (const auto opened = skipToken(cursor, kQuote); !opened) {
@@ -152,7 +152,7 @@ std::expected<std::string_view, ApiError> scanQuoted(JsonCursor &cursor)
 }
 
 /// Reads a text value, checking that it can be decoded.
-// uses-cert: stamp GOLD 562A-C067-6454-80F5
+// uses-cert: stamp GOLD 9D24-B5C5-9A57-C931
 ScannedValue scanText(JsonCursor &cursor)
 {
     const auto content = scanQuoted(cursor);
@@ -163,7 +163,7 @@ ScannedValue scanText(JsonCursor &cursor)
 }
 
 /// Reads true, false or null.
-// uses-cert: stamp GOLD F7C6-C41B-F532-2EA6
+// uses-cert: stamp GOLD 34B2-80B4-D9EF-64AA
 ScannedValue scanLiteral(JsonCursor &cursor)
 {
     for (const JsonLiteral &literal : kLiterals) {
@@ -177,7 +177,7 @@ ScannedValue scanLiteral(JsonCursor &cursor)
 }
 
 /// Reads a value that holds no other value.
-// uses-cert: stamp GOLD D651-6772-7014-D3C4
+// uses-cert: stamp GOLD 216B-3D60-0861-4074
 ScannedValue scanScalar(JsonCursor &cursor)
 {
     const char first = cursor.peek();
@@ -191,7 +191,7 @@ ScannedValue scanScalar(JsonCursor &cursor)
 }
 
 /// Reads an object or an array and returns its whole text.
-// uses-cert: stamp GOLD DFE1-D154-562A-5A0F
+// uses-cert: stamp GOLD 5B49-C892-E655-D117
 ScannedValue scanContainer(JsonCursor &cursor, std::size_t depth)
 {
     if (depth > kMaxDepth) {
@@ -209,7 +209,7 @@ ScannedValue scanContainer(JsonCursor &cursor, std::size_t depth)
 }
 
 /// Reads any value found inside a container of the given depth.
-// uses-cert: stamp GOLD 66D1-7B57-BFC5-61D3
+// uses-cert: stamp GOLD 62D0-927D-1244-5C6B
 ScannedValue scanValue(JsonCursor &cursor, std::size_t depth)
 {
     const char first = cursor.peek();
@@ -220,7 +220,7 @@ ScannedValue scanValue(JsonCursor &cursor, std::size_t depth)
 }
 
 /// Moves past the comma after an item; the closing token stays.
-// uses-cert: stamp GOLD 8BC5-B9E7-9855-EBC7
+// uses-cert: stamp GOLD 99C2-BCD5-6ED9-A6B3
 ScanStep skipSeparator(JsonCursor &cursor, char close)
 {
     cursor.skipSpaces();
@@ -239,7 +239,7 @@ ScanStep skipSeparator(JsonCursor &cursor, char close)
 
 /// Reads the items of a container, from its opening to its closing token.
 template <typename ReadItem>
-// uses-cert: stamp GOLD 2C0E-DB9F-34D9-D36E
+// uses-cert: stamp GOLD 7F76-0C63-0A6E-BF65
 ScanStep scanItems(JsonCursor &cursor, char close, ReadItem readItem)
 {
     cursor.advance();
@@ -256,7 +256,7 @@ ScanStep scanItems(JsonCursor &cursor, char close, ReadItem readItem)
 }
 
 /// Reads a member name and the colon after it.
-// uses-cert: stamp GOLD 7203-F1F1-F73A-F58C
+// uses-cert: stamp GOLD 68A5-DBA8-1060-7FBD
 std::expected<std::string, ApiError> scanName(JsonCursor &cursor)
 {
     const auto content = scanQuoted(cursor);
@@ -272,7 +272,7 @@ std::expected<std::string, ApiError> scanName(JsonCursor &cursor)
 }
 
 /// Adds a member whose name is new, within the member limit.
-// uses-cert: stamp GOLD C2D9-1569-7D2D-8F3A
+// uses-cert: stamp GOLD 92F1-30D2-53D3-E13E
 ScanStep addMember(std::vector<JsonMember> &members, JsonMember member)
 {
     if (members.size() == kMaxMembers) {
@@ -286,7 +286,7 @@ ScanStep addMember(std::vector<JsonMember> &members, JsonMember member)
 }
 
 /// Reads one member into the list.
-// uses-cert: stamp GOLD C0BE-023A-87DB-B291
+// uses-cert: stamp GOLD 37DE-8EA8-3662-D794
 ScanStep scanMember(JsonCursor &cursor, std::size_t depth,
                     std::vector<JsonMember> &members)
 {
@@ -301,7 +301,7 @@ ScanStep scanMember(JsonCursor &cursor, std::size_t depth,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 9B09-AE28-9435-C796
+// uses-cert: stamp GOLD 5B1F-7A62-A926-556E
 std::expected<std::vector<JsonMember>, ApiError> scanObject(
     JsonCursor &cursor, std::size_t depth)
 {
@@ -311,7 +311,7 @@ std::expected<std::vector<JsonMember>, ApiError> scanObject(
         .transform([&members] { return std::move(members); });
 }
 
-// uses-cert: stamp GOLD 068E-B533-2FCF-D6FD
+// uses-cert: stamp GOLD 8E59-26A3-C500-9BFF
 std::expected<std::vector<JsonValue>, ApiError> scanArray(
     JsonCursor &cursor, std::size_t depth)
 {

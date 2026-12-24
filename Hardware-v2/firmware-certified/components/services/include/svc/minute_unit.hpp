@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 55A7-7360-32EC-23D6
+// uses-cert: stamp-file GOLD ABFC-0245-94BF-29A0
 /// @file
 /// The minute. core has no such unit yet: this one is local to the
 /// services until core offers it.
@@ -13,7 +13,7 @@
 namespace svc {
 
 /// Minutes.
-// uses-cert: stamp GOLD 73E2-798E-157E-F3A0
+// uses-cert: stamp GOLD 250D-C134-A720-EF63
 struct minute {
     /// What the unit measures.
     using Dimension = core::dim::Time;

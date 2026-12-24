@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F189-C20E-5C03-B7E5
+// uses-cert: stamp-file GOLD C24E-B512-F616-6C58
 /// @file
 /// Health member of the access point.
 
@@ -11,19 +11,19 @@
 
 namespace setup_ap {
 
-// uses-cert: stamp GOLD 375A-5619-AF3A-7212
+// uses-cert: stamp GOLD 652E-D852-D9DF-34E9
 SetupApSection::SetupApSection(const ApStateCell& state) noexcept
     : state_(state)
 {
 }
 
-// uses-cert: stamp GOLD FFDC-D710-F206-533C
+// uses-cert: stamp GOLD D3F9-174B-4EE3-0CF4
 boot::SectionName SetupApSection::name() const
 {
     return boot::SectionName::fixed(kApSectionName);
 }
 
-// uses-cert: stamp GOLD 303F-34BB-BAC4-9693
+// uses-cert: stamp GOLD 77B8-931D-D43B-5670
 std::optional<boot::SectionValue> SetupApSection::renderValue() const
 {
     boot::JsonObjectBuilder json;

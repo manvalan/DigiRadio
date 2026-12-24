@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1018-80B2-73DA-3076
+// uses-cert: stamp-file GOLD 1086-FE65-026D-0304
 /// @file
 /// Count of the boots that followed a brownout, kept across resets and shown
 /// by the health card. It decides nothing: a brownout is a power event.
@@ -15,7 +15,7 @@ namespace boot {
 /// Access to the brownout counter kept across resets, next to the counter of
 /// the boot guard. It counts events of the power supply, so it belongs to the
 /// board and not to the running image. A counter never stored reads as zero.
-// uses-cert: stamp GOLD 84A9-3D20-A9BD-DD6D
+// uses-cert: stamp GOLD F989-8E60-BEBC-2872
 class IBrownoutLog {
 public:
     /// Lets the concrete log release its resources.
@@ -35,7 +35,7 @@ public:
 /// before the HTTP server starts. The count stops at the largest value it
 /// holds. A failure of the counter is no failure of the boot: it never
 /// rejects an image nor changes where the board starts.
-// uses-cert: stamp GOLD AC4B-A830-F546-ACB7
+// uses-cert: stamp GOLD 84B9-1B34-3563-DAFA
 class BrownoutTally {
 public:
     /// Reads the counter and, after a brownout, stores one more.
@@ -50,7 +50,7 @@ private:
 };
 
 /// What the start counts a brownout with, passed as one object.
-// uses-cert: stamp GOLD B423-E0D8-A44E-39F0
+// uses-cert: stamp GOLD 7BF7-0D05-A985-F4B2
 struct BrownoutSources {
     /// Cause of the reset that started the boot.
     const IResetHistory& resets;

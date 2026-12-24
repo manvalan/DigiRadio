@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DBAC-9C15-55D8-6DFC
+// uses-cert: stamp-file GOLD F372-2A1B-3214-B63F
 /// @file
 /// Host tests of the method mapping: each method picks its own server value.
 
@@ -19,28 +19,28 @@ constexpr boot_shell::HttpMethodValues<ServerMethod> kValues{
 
 }  // namespace
 
-// uses-cert: stamp GOLD E6EC-7303-41D6-76B1
+// uses-cert: stamp GOLD 395D-A8DB-4D40-AE8F
 TEST(HttpMethodMap, GetPicksTheGetValue)
 {
     EXPECT_EQ(boot_shell::methodValue(boot::HttpMethod::Get, kValues),
               ServerMethod::Get);
 }
 
-// uses-cert: stamp GOLD 0150-38A3-FBCE-219F
+// uses-cert: stamp GOLD BC06-2C53-647E-5D19
 TEST(HttpMethodMap, PostPicksThePostValue)
 {
     EXPECT_EQ(boot_shell::methodValue(boot::HttpMethod::Post, kValues),
               ServerMethod::Post);
 }
 
-// uses-cert: stamp GOLD 4140-54C5-C229-B3C7
+// uses-cert: stamp GOLD BA88-CFE7-6BC0-0186
 TEST(HttpMethodMap, PutPicksThePutValue)
 {
     EXPECT_EQ(boot_shell::methodValue(boot::HttpMethod::Put, kValues),
               ServerMethod::Put);
 }
 
-// uses-cert: stamp GOLD 4C85-C560-B0C6-006F
+// uses-cert: stamp GOLD 8AB0-0782-C4F2-E2FD
 TEST(HttpMethodMap, DeletePicksTheDeleteValue)
 {
     EXPECT_EQ(boot_shell::methodValue(boot::HttpMethod::Delete, kValues),

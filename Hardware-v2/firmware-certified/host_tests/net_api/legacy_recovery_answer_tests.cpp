@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B471-7B49-0C01-A13B
+// uses-cert: stamp-file GOLD EBED-8D07-F74A-00EF
 /// @file
 /// POST /api/system/safe: the recovery answered in the legacy form.
 
@@ -18,7 +18,7 @@ using boot::HttpMethod;
 using boot::HttpStatus;
 
 /// A recovery that answers what the test chose and counts the calls.
-// uses-cert: stamp GOLD BBCD-D9F0-A0D6-72DE
+// uses-cert: stamp GOLD 4593-9868-BB46-7BE2
 class FakeRecovery final : public boot::IEndpoint {
 public:
     /// Answer of every call.
@@ -27,7 +27,7 @@ public:
     std::vector<HttpMethod> calls;
 
     /// The chosen answer.
-    // uses-cert: stamp GOLD 6321-B98D-E6EA-CDC7
+    // uses-cert: stamp GOLD 9D7C-4C6A-4224-385E
     [[nodiscard]] boot::HttpResponse handle(
         const boot::HttpRequest& request) override
     {
@@ -37,7 +37,7 @@ public:
 };
 
 /// The alias over the fake recovery.
-// uses-cert: stamp GOLD C2D3-019C-F225-40E4
+// uses-cert: stamp GOLD 1ECF-F136-F074-FF1D
 struct Rig {
     FakeRecovery recovery;
     api_test::FakeCommandGate gate;
@@ -46,7 +46,7 @@ struct Rig {
 
 }  // namespace
 
-// uses-cert: stamp GOLD 4569-411C-01E4-5E44
+// uses-cert: stamp GOLD 5448-9C41-323B-3D56
 TEST(LegacyRecoveryAnswer, ASuccessSaysTheSafeImageRestarts)
 {
     Rig rig;
@@ -60,7 +60,7 @@ TEST(LegacyRecoveryAnswer, ASuccessSaysTheSafeImageRestarts)
     EXPECT_EQ(rig.gate.asked, commands::CommandId::SafeRestart);
 }
 
-// uses-cert: stamp GOLD 45C2-75B4-364D-953F
+// uses-cert: stamp GOLD 8B32-178D-4503-94AD
 TEST(LegacyRecoveryAnswer, NoSafeImageIsTheLegacyConflict)
 {
     Rig rig;
@@ -74,7 +74,7 @@ TEST(LegacyRecoveryAnswer, NoSafeImageIsTheLegacyConflict)
               R"({"error":"no safe image in the other slot"})");
 }
 
-// uses-cert: stamp GOLD 39E5-8845-44FC-8044
+// uses-cert: stamp GOLD 9FC6-D374-1971-C105
 TEST(LegacyRecoveryAnswer, AnotherFailureKeepsItsAnswer)
 {
     Rig rig;
@@ -87,7 +87,7 @@ TEST(LegacyRecoveryAnswer, AnotherFailureKeepsItsAnswer)
     EXPECT_EQ(response.body, rig.recovery.answer.body);
 }
 
-// uses-cert: stamp GOLD 6E35-8AFA-F493-45A4
+// uses-cert: stamp GOLD D327-2D15-989F-9264
 TEST(LegacyRecoveryAnswer, ARefusedCommandAndAGetNeverRestart)
 {
     Rig rig;

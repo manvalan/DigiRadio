@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FD50-8418-5851-DB5B
+// uses-cert: stamp-file GOLD 2F6C-CB44-60D2-4BE9
 /// @file
 /// Endpoints of bt-status and bt-pair.
 
@@ -18,7 +18,7 @@
 namespace {
 
 /// Name of an A2DP state in the answer.
-// uses-cert: stamp GOLD 5777-2F39-581A-9305
+// uses-cert: stamp GOLD 11FE-6D53-D17C-3401
 std::string_view a2dpName(bt1058::A2dpState state) noexcept
 {
     return bt1058::kA2dpNames[static_cast<std::size_t>(
@@ -26,7 +26,7 @@ std::string_view a2dpName(bt1058::A2dpState state) noexcept
 }
 
 /// The state of the Bluetooth as one JSON object.
-// uses-cert: stamp GOLD 5669-6161-ACE8-36FB
+// uses-cert: stamp GOLD A4CB-45B3-291E-BE8B
 std::string statusJson(const bt1058::BtStatusSources& sources)
 {
     boot::JsonObjectBuilder json;
@@ -43,7 +43,7 @@ std::string statusJson(const bt1058::BtStatusSources& sources)
 }
 
 /// The 409 of a command that the module cannot take in this state.
-// uses-cert: stamp GOLD B91C-C8B0-F3E4-5FF2
+// uses-cert: stamp GOLD 5C77-FCAB-2A40-4FE8
 boot::HttpResponse notReadyResponse(boot::BtStatus status)
 {
     boot::JsonObjectBuilder json;
@@ -56,13 +56,13 @@ boot::HttpResponse notReadyResponse(boot::BtStatus status)
 
 namespace bt1058 {
 
-// uses-cert: stamp GOLD 2595-125D-59F4-BA76
+// uses-cert: stamp GOLD 5A79-0C7F-3D6C-B8CF
 BtStatusEndpoint::BtStatusEndpoint(const BtStatusSources& sources) noexcept
     : sources_(sources)
 {
 }
 
-// uses-cert: stamp GOLD F7A6-4C13-F627-68E3
+// uses-cert: stamp GOLD D030-5010-A551-F893
 boot::HttpResponse BtStatusEndpoint::handle(const boot::HttpRequest& request)
 {
     if (request.method != boot::HttpMethod::Get) {
@@ -71,13 +71,13 @@ boot::HttpResponse BtStatusEndpoint::handle(const boot::HttpRequest& request)
     return boot::HttpResponse{boot::HttpStatus::Ok, statusJson(sources_)};
 }
 
-// uses-cert: stamp GOLD 30E3-5CB6-C9B1-07DC
+// uses-cert: stamp GOLD 1591-723C-9CE5-57C2
 BtPairEndpoint::BtPairEndpoint(const BtRequestPorts& ports) noexcept
     : ports_(ports)
 {
 }
 
-// uses-cert: stamp GOLD 712E-C222-369C-89E3
+// uses-cert: stamp GOLD 3C5A-1748-576A-F2A8
 boot::HttpResponse BtPairEndpoint::handle(const boot::HttpRequest& request)
 {
     if (request.method != boot::HttpMethod::Post) {

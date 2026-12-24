@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1862-79C1-B0F7-82B2
+// uses-cert: stamp-file GOLD 8715-8B39-BD5B-21C8
 /// @file
 /// Read-only source of the self-test checks of the running board.
 #pragma once
@@ -10,7 +10,7 @@ namespace boot {
 /// Reads the outcome of the self-test checks and re-runs them on request.
 /// report() changes nothing; recheck() changes the outcome that report()
 /// returns afterwards.
-// uses-cert: stamp GOLD 346D-C597-DBFC-1699
+// uses-cert: stamp GOLD 4353-48E8-9C32-B3CE
 class ISelfTestSource {
 public:
     /// Lets the concrete source release its resources.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 36D2-C64A-1B41-CBA2
+// uses-cert: stamp-file GOLD 3537-21CB-3515-D5E5
 /// @file
 /// Ports of the volume: what is set on the output and what was chosen.
 #pragma once
@@ -14,7 +14,7 @@ namespace svc {
 enum class VolumeError : std::uint8_t { NotReady, Failed, Timeout };
 
 /// Sets the volume of the output.
-// uses-cert: stamp GOLD B9A3-A4F7-28AC-BAD5
+// uses-cert: stamp GOLD 7DFA-54AB-1B5E-DE26
 class IVolume {
 public:
     /// Lets the concrete volume release its resources.
@@ -26,7 +26,7 @@ public:
 };
 
 /// The volume the listener chose. It cannot change it.
-// uses-cert: stamp GOLD 800D-0A23-7D53-9F4F
+// uses-cert: stamp GOLD E407-4ACE-4ACB-2628
 class IChosenVolume {
 public:
     /// Lets the concrete view release its resources.

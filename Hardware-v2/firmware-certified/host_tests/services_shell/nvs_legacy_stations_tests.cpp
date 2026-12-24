@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6E1B-B825-046E-4A5C
+// uses-cert: stamp-file GOLD B8AE-0C10-91AA-A626
 /// @file
 /// Tests of the read-only NVS reader of the legacy stations, alone and under
 /// the migration.
@@ -27,15 +27,15 @@ using namespace legacy_test;
 using svc::LegacyReadError;
 
 /// The reader over an NVS that records every call.
-// uses-cert: stamp GOLD 62B8-E5BC-382B-85A9
+// uses-cert: stamp GOLD 5ADD-D979-953E-095D
 class NvsLegacyFixture : public ::testing::Test {
 protected:
-    // uses-cert: stamp GOLD D1D9-E442-58EB-83D7
+    // uses-cert: stamp GOLD D421-4794-9810-910C
     void save(const std::string& text) { nvs_.state.texts[kLegacyKey] = text; }
 
     /// Every session was on the legacy namespace, closed, and nothing that
     /// could change the storage was asked for.
-    // uses-cert: stamp GOLD 2193-1C91-D00A-109B
+    // uses-cert: stamp GOLD 4E55-6BA0-0D83-9E56
     void expectOnlyReads()
     {
         for (const auto& name : nvs_.state.openedNamespaces) {
@@ -52,7 +52,7 @@ protected:
 }  // namespace
 
 /// The stored string is returned as it is.
-// uses-cert: stamp GOLD 2DFC-58E9-D11D-FAA8
+// uses-cert: stamp GOLD 1F8D-04A4-D397-974D
 TEST_F(NvsLegacyFixture, ReadsTheStoredText)
 {
     save(kValidList);
@@ -65,7 +65,7 @@ TEST_F(NvsLegacyFixture, ReadsTheStoredText)
 }
 
 /// A namespace that holds only other keys has no list.
-// uses-cert: stamp GOLD B1C7-E38A-6EDB-2F5E
+// uses-cert: stamp GOLD 4C0B-0A54-4E39-BA53
 TEST_F(NvsLegacyFixture, AMissingKeyIsNothing)
 {
     nvs_.state.texts[kOtherLegacyKey] = kOtherValue;
@@ -78,7 +78,7 @@ TEST_F(NvsLegacyFixture, AMissingKeyIsNothing)
 }
 
 /// A radio that never ran the legacy firmware has no namespace at all.
-// uses-cert: stamp GOLD 15C0-C6DF-2231-4901
+// uses-cert: stamp GOLD 4D72-36A6-DA6F-46E8
 TEST_F(NvsLegacyFixture, AMissingNamespaceIsNothing)
 {
     nvs_.state.faults.open = boot_shell::kEspErrNvsNotFound;
@@ -91,7 +91,7 @@ TEST_F(NvsLegacyFixture, AMissingNamespaceIsNothing)
 }
 
 /// The longest text is read; one byte more is too long.
-// uses-cert: stamp GOLD B5D7-E8CB-5F10-AF67
+// uses-cert: stamp GOLD BE6C-5804-EDDC-F236
 TEST_F(NvsLegacyFixture, BoundsTheLength)
 {
     save(std::string(svc::kLegacyStationsMaxBytes, ' '));
@@ -106,7 +106,7 @@ TEST_F(NvsLegacyFixture, BoundsTheLength)
 }
 
 /// A storage that fails is reported as such, at the open and at the read.
-// uses-cert: stamp GOLD 003B-0E9A-70D9-8540
+// uses-cert: stamp GOLD B19A-6768-29AF-C5ED
 TEST_F(NvsLegacyFixture, ReportsAFailedRead)
 {
     save(kValidList);
@@ -119,7 +119,7 @@ TEST_F(NvsLegacyFixture, ReportsAFailedRead)
 }
 
 /// The whole migration never changes the legacy namespace.
-// uses-cert: stamp GOLD D807-BC14-CCA6-C81A
+// uses-cert: stamp GOLD D4A3-D75E-41BE-4472
 TEST_F(NvsLegacyFixture, TheMigrationOnlyReadsTheLegacyNamespace)
 {
     save(kValidList);
@@ -135,7 +135,7 @@ TEST_F(NvsLegacyFixture, TheMigrationOnlyReadsTheLegacyNamespace)
 }
 
 /// A legacy read that fails at boot is imported at a later tick.
-// uses-cert: stamp GOLD 9096-6228-AC63-E065
+// uses-cert: stamp GOLD 09A7-EB6D-B2A6-0256
 TEST_F(NvsLegacyFixture, TheReloaderImportsAfterAFailedRead)
 {
     save(kValidList);

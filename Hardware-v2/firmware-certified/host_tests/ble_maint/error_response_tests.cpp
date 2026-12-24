@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A37E-67C1-3352-88CA
+// uses-cert: stamp-file GOLD C486-9CEE-1A5B-5E3E
 /// @file
 /// Host tests of the error answer shared by the endpoints of the maintenance
 /// link.
@@ -8,7 +8,7 @@
 #include "ble_maint/error_response.hpp"
 
 /// The answer has the status and one JSON member with the code.
-// uses-cert: stamp GOLD 86D3-8457-3228-66F1
+// uses-cert: stamp GOLD 8C13-8D2C-8784-66CF
 TEST(ErrorResponse, HasTheStatusAndTheCode)
 {
     const auto response =

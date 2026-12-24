@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BF8B-5C6A-51E8-4355
+// uses-cert: stamp-file GOLD 9EF2-505B-AC63-1A7A
 /// @file
 /// The ADAU1452 on the shared SPI host, as the legacy firmware drove it.
 /// This file holds values only.

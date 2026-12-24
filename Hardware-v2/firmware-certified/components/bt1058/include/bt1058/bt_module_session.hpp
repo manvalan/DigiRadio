@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 296D-065D-7183-1393
+// uses-cert: stamp-file GOLD 45AB-F096-AE79-6C19
 /// @file
 /// The conversation with a powered BT1058, with no input or output.
 #pragma once
@@ -22,7 +22,7 @@ namespace bt1058 {
 
 /// What the module offers on top of the link: the pairing window with the
 /// A2DP state, and the order being carried out.
-// uses-cert: stamp GOLD EF40-0E2B-9192-55CB
+// uses-cert: stamp GOLD 3E73-7291-93F5-AB7F
 struct BtSessionFeatures {
     /// Pairing window and A2DP state.
     BtLinkFeatures link;
@@ -31,7 +31,7 @@ struct BtSessionFeatures {
 };
 
 /// What the session stands in at one tick, outside the module itself.
-// uses-cert: stamp GOLD CB10-E4D9-8F0E-45B1
+// uses-cert: stamp GOLD B65A-56D0-0B50-CD8D
 struct BtConditions {
     /// Phase of the power sequence.
     BtPhase phase;
@@ -47,7 +47,7 @@ struct BtConditions {
 /// then it alone writes: no ping, query or pairing line. When the settings
 /// are done the pairing window is closed once. Off, ResetLow and NoAnswer
 /// drop the pairing window.
-// uses-cert: stamp GOLD 80D3-262B-C9A6-CD4D
+// uses-cert: stamp GOLD 8044-1D21-04F4-53D4
 class BtModuleSession {
 public:
     /// Takes in one line of the module.

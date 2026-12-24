@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8DAD-C0FD-7866-FD35
+// uses-cert: stamp-file GOLD 67E9-35DA-5B5E-6292
 /// @file
 /// Tests of the power-up sequence of the BT1058 on fake pins.
 #include <gtest/gtest.h>
@@ -28,15 +28,15 @@ using bt1058::ModuleSignal;
 using PinLog = std::vector<std::pair<BtPin, BtPinMode>>;
 
 /// Pins that only write down what they are asked.
-// uses-cert: stamp GOLD B73F-653F-C069-D5E6
+// uses-cert: stamp GOLD CC64-F80D-F32C-4261
 class RecordingPins final : public bt1058::IBtPins {
 public:
     /// Writes into the log the test reads.
-    // uses-cert: stamp GOLD 216B-8274-A4CB-F350
+    // uses-cert: stamp GOLD 768F-C96E-8BC3-E68D
     explicit RecordingPins(PinLog& log) : log_(log) {}
 
     /// Records the change.
-    // uses-cert: stamp GOLD B69F-9A09-55D5-2D88
+    // uses-cert: stamp GOLD 514B-B135-C884-ED88
     void set(BtPin pin, BtPinMode mode) override
     {
         log_.emplace_back(pin, mode);
@@ -47,7 +47,7 @@ private:
 };
 
 /// Fixture: a sequencer over recording pins, ticked at times the test picks.
-// uses-cert: stamp GOLD D892-5C01-F600-3C35
+// uses-cert: stamp GOLD 3BC3-D944-EAAC-91CD
 class PowerFixture : public ::testing::Test {
 protected:
     PinLog log_;
@@ -55,7 +55,7 @@ protected:
     bt1058::BtPowerSequencer sequencer_{pins_};
 
     /// Ticks with the analog supply on and the module silent or heard.
-    // uses-cert: stamp GOLD 5563-0781-46FE-61BD
+    // uses-cert: stamp GOLD 9C32-7245-AF17-2974
     void tickOn(std::int64_t nowMs,
                 ModuleSignal module = ModuleSignal::Silent)
     {
@@ -63,7 +63,7 @@ protected:
     }
 
     /// Ticks with the analog supply off.
-    // uses-cert: stamp GOLD F9C0-1257-FD40-8776
+    // uses-cert: stamp GOLD 0911-C194-CA05-66F9
     void tickOff(std::int64_t nowMs)
     {
         sequencer_.tick(at(nowMs), BtSignals{AnalogState::Off,
@@ -71,7 +71,7 @@ protected:
     }
 
     /// Last mode a pin was put in; Float when it was never touched.
-    // uses-cert: stamp GOLD 70CD-C032-B58C-35CB
+    // uses-cert: stamp GOLD D081-8C50-1371-4136
     BtPinMode lastModeOf(BtPin pin) const
     {
         BtPinMode mode = BtPinMode::Float;
@@ -84,7 +84,7 @@ protected:
     }
 
     /// Powers up and lets the reset end, so that the pins are high.
-    // uses-cert: stamp GOLD C5C5-09C5-F3CD-EBA4
+    // uses-cert: stamp GOLD 1544-0076-1045-C197
     void reachWaiting()
     {
         tickOn(bt1058_test::kStartMs);
@@ -95,7 +95,7 @@ protected:
 }  // namespace
 
 /// With the analog supply off the sequencer drives nothing high or low.
-// uses-cert: stamp GOLD D490-E2C0-CE0E-CC7B
+// uses-cert: stamp GOLD DEA3-C119-38B7-C3D9
 TEST_F(PowerFixture, AnalogOffNeverDrivesAPin)
 {
     tickOff(bt1058_test::kStartMs);
@@ -108,7 +108,7 @@ TEST_F(PowerFixture, AnalogOffNeverDrivesAPin)
 }
 
 /// The reset lasts the approved time: low just before, high at the time.
-// uses-cert: stamp GOLD E4E8-FCF5-DAC1-BBF8
+// uses-cert: stamp GOLD CCD0-D5BC-0878-1D34
 TEST_F(PowerFixture, ResetStaysLowForTheApprovedTime)
 {
     tickOn(bt1058_test::kStartMs);
@@ -126,7 +126,7 @@ TEST_F(PowerFixture, ResetStaysLowForTheApprovedTime)
 }
 
 /// The banner, or an OK, right after the pins went high makes it ready.
-// uses-cert: stamp GOLD FA2C-EC45-E2D0-8954
+// uses-cert: stamp GOLD 00F4-423F-6461-23A9
 TEST_F(PowerFixture, AnyAnswerMakesTheModuleReady)
 {
     reachWaiting();
@@ -138,7 +138,7 @@ TEST_F(PowerFixture, AnyAnswerMakesTheModuleReady)
 }
 
 /// An answer at the very end of the time is still in time.
-// uses-cert: stamp GOLD 27AA-FB3A-80B5-634B
+// uses-cert: stamp GOLD F659-6DCF-63E5-1C80
 TEST_F(PowerFixture, AnAnswerAtTheLimitIsInTime)
 {
     reachWaiting();
@@ -150,7 +150,7 @@ TEST_F(PowerFixture, AnAnswerAtTheLimitIsInTime)
 }
 
 /// No answer for the whole time is NoAnswer, one millisecond later.
-// uses-cert: stamp GOLD 7773-C65D-3437-29B2
+// uses-cert: stamp GOLD B96D-38AC-C5C4-50F4
 TEST_F(PowerFixture, SilenceForTheWholeTimeIsNoAnswer)
 {
     reachWaiting();
@@ -165,7 +165,7 @@ TEST_F(PowerFixture, SilenceForTheWholeTimeIsNoAnswer)
 
 /// After a failure the sequence waits the pause, then resets for the long
 /// recovery time, and not the short one.
-// uses-cert: stamp GOLD 097E-1F37-5CD1-1FF3
+// uses-cert: stamp GOLD 37D3-5431-2026-E334
 TEST_F(PowerFixture, RetryWaitsThenResetsForTheRecoveryTime)
 {
     reachWaiting();
@@ -187,7 +187,7 @@ TEST_F(PowerFixture, RetryWaitsThenResetsForTheRecoveryTime)
 
 /// The analog supply going off at any moment releases both pins at once, and
 /// no pin is ever driven while it is off.
-// uses-cert: stamp GOLD 5B5C-CD2F-04C2-34D4
+// uses-cert: stamp GOLD 7DD0-3BBB-C0CB-689B
 TEST_F(PowerFixture, AnalogGoingOffReleasesThePins)
 {
     reachWaiting();
@@ -205,7 +205,7 @@ TEST_F(PowerFixture, AnalogGoingOffReleasesThePins)
 
 /// Supply back on after being off starts again with the short reset, even if
 /// the last try had failed: the module was unpowered anyway.
-// uses-cert: stamp GOLD F876-5032-7552-9407
+// uses-cert: stamp GOLD BACF-6FC2-AAD5-ECD1
 TEST_F(PowerFixture, PowerCycleStartsWithTheShortReset)
 {
     reachWaiting();
@@ -224,7 +224,7 @@ TEST_F(PowerFixture, PowerCycleStartsWithTheShortReset)
 }
 
 /// The waits are right across the wrap of the 32-bit time.
-// uses-cert: stamp GOLD 975A-2AD7-37FC-2400
+// uses-cert: stamp GOLD 26EC-732C-172B-5402
 TEST_F(PowerFixture, TheWaitsSurviveTheWrapOfTheTime)
 {
     const std::int64_t start =
@@ -240,7 +240,7 @@ TEST_F(PowerFixture, TheWaitsSurviveTheWrapOfTheTime)
 
 /// A ready module stays ready when it goes quiet, and the pins are not
 /// written again.
-// uses-cert: stamp GOLD B7D9-E07B-BDDC-51F1
+// uses-cert: stamp GOLD C2BD-1C3D-02E0-058E
 TEST_F(PowerFixture, ReadyStaysReadyAndWritesNoMorePins)
 {
     reachWaiting();
@@ -255,7 +255,7 @@ TEST_F(PowerFixture, ReadyStaysReadyAndWritesNoMorePins)
 }
 
 /// The time since the pins went high is zero before and after the wait.
-// uses-cert: stamp GOLD 049B-95C1-5928-70C8
+// uses-cert: stamp GOLD CAB7-8967-3058-160B
 TEST_F(PowerFixture, SinceHighIsZeroOutsideTheWait)
 {
     EXPECT_EQ(sequencer_.sinceHighMs(at(bt1058_test::kStartMs)),
@@ -268,7 +268,7 @@ TEST_F(PowerFixture, SinceHighIsZeroOutsideTheWait)
 /// The first step with the analog supply off releases both pins once, so
 /// that their state never depends on what the GPIOs held after the reset of
 /// the processor; later steps write nothing more.
-// uses-cert: stamp GOLD A5FF-72F3-38E4-FBEC
+// uses-cert: stamp GOLD E3BF-0309-CFE1-2647
 TEST_F(PowerFixture, FirstStepWithAnalogOffReleasesBothPinsOnce)
 {
     tickOff(bt1058_test::kStartMs);
@@ -282,7 +282,7 @@ TEST_F(PowerFixture, FirstStepWithAnalogOffReleasesBothPinsOnce)
 
 /// A ready module that stopped answering goes back to NoAnswer, then after
 /// the pause it is reset for the long recovery time.
-// uses-cert: stamp GOLD CDB4-B32C-FF50-AE28
+// uses-cert: stamp GOLD 7678-C051-4C38-03E5
 TEST_F(PowerFixture, ALostModuleIsResetAgainAfterThePause)
 {
     reachWaiting();
@@ -300,7 +300,7 @@ TEST_F(PowerFixture, ALostModuleIsResetAgainAfterThePause)
 }
 
 /// A mute module is tried again after growing pauses, up to a ceiling.
-// uses-cert: stamp GOLD CE80-7D73-6233-AD70
+// uses-cert: stamp GOLD E78B-510D-3D23-3C6C
 TEST_F(PowerFixture, TheWaitsOfAMuteModuleGrowUpToACeiling)
 {
     reachWaiting();
@@ -323,7 +323,7 @@ TEST_F(PowerFixture, TheWaitsOfAMuteModuleGrowUpToACeiling)
 }
 
 /// A module heard again starts from the first pause.
-// uses-cert: stamp GOLD 697F-278E-A74E-B77F
+// uses-cert: stamp GOLD 213C-2173-7523-229C
 TEST_F(PowerFixture, AModuleHeardAgainStartsTheWaitsOver)
 {
     reachWaiting();

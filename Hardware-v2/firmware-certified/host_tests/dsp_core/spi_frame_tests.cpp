@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B926-0426-9902-319C
+// uses-cert: stamp-file GOLD 934C-ED7B-1B86-6D3B
 /// @file
 /// Host tests of the 3-byte header of the ADAU1452 SPI slave port.
 
@@ -10,7 +10,7 @@
 #include "dsp_test_constants.hpp"
 
 /// A write to PLL_CTRL0 starts with chip address 0, write, then 0xF000.
-// uses-cert: stamp GOLD 1901-66A8-7787-5853
+// uses-cert: stamp GOLD DB0C-24F8-AFBA-6C38
 TEST(SpiFrame, WriteToPllControlHasTheDocumentedBytes)
 {
     const auto header = dsp::spiHeader(dsp::SpiOp::Write, dsp::kRegPllCtrl0);
@@ -20,7 +20,7 @@ TEST(SpiFrame, WriteToPllControlHasTheDocumentedBytes)
 }
 
 /// A read sets the R/W bit and leaves the address bytes alone.
-// uses-cert: stamp GOLD 0EC9-8EB2-6118-BD20
+// uses-cert: stamp GOLD A57D-BF92-ACD8-FE7D
 TEST(SpiFrame, ReadSetsOnlyTheReadBit)
 {
     const auto header = dsp::spiHeader(dsp::SpiOp::Read, dsp::kRegPllCtrl0);
@@ -30,7 +30,7 @@ TEST(SpiFrame, ReadSetsOnlyTheReadBit)
 }
 
 /// The address goes out high byte first.
-// uses-cert: stamp GOLD 7B4E-5C5C-C392-8AB0
+// uses-cert: stamp GOLD 36CF-5C29-AF55-747C
 TEST(SpiFrame, AddressIsBigEndian)
 {
     const auto header =
@@ -40,7 +40,7 @@ TEST(SpiFrame, AddressIsBigEndian)
 }
 
 /// Both ends of the address space are carried unchanged.
-// uses-cert: stamp GOLD 39E8-4C58-F8B2-DBE5
+// uses-cert: stamp GOLD 36D7-C206-51C6-5C5E
 TEST(SpiFrame, ExtremeAddressesAreCarriedUnchanged)
 {
     const auto low =
@@ -54,7 +54,7 @@ TEST(SpiFrame, ExtremeAddressesAreCarriedUnchanged)
 }
 
 /// The header length is the one the data sheet gives.
-// uses-cert: stamp GOLD AA4B-6EDC-6F3D-C91D
+// uses-cert: stamp GOLD B41D-8267-4979-3016
 TEST(SpiFrame, HeaderHasTheDocumentedLength)
 {
     const auto header = dsp::spiHeader(dsp::SpiOp::Read, 0);

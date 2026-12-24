@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 309E-F188-9A04-7913
+// uses-cert: stamp-file GOLD D848-B137-A332-A369
 /// @file
 /// The legacy station list in NVS, read only.
 #pragma once
@@ -14,7 +14,7 @@ namespace svc_shell {
 
 /// Reads the one legacy key. It opens the legacy namespace for reading only
 /// and calls nothing that stores, erases or commits.
-// uses-cert: stamp GOLD DFF6-AF1E-C756-2DE7
+// uses-cert: stamp GOLD 543F-6A18-DB82-2097
 class NvsLegacyStations final : public svc::ILegacyStations {
 public:
     /// Works through the NVS seam, which must outlive the reader.

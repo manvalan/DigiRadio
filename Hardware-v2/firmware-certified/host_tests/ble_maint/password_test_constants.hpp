@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 978E-DCBE-400C-22FF
+// uses-cert: stamp-file GOLD CB3C-E5DF-3ADB-E4FA
 /// @file
 /// Limits of the maintenance password approved by the Architect. They are
 /// written here on purpose, apart from the production constants, so that a

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 94E6-6DC0-7700-77C1
+// uses-cert: stamp-file GOLD 8598-7CB8-D245-5CF5
 /// @file
 /// Read-only query of the state of the running image, as the OTA state of
 /// the board reports it.
@@ -14,7 +14,7 @@ enum class BootImageState {
 };
 
 /// Query of the state of the running image. Reading it changes no image.
-// uses-cert: stamp GOLD FF3E-43C6-E1ED-C72D
+// uses-cert: stamp GOLD F996-896B-85A0-5138
 class IBootStateQuery {
 public:
     /// Lets the concrete query release its resources.

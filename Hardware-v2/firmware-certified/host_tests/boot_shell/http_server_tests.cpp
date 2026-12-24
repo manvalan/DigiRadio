@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2B9E-DDE0-23C5-B7FA
+// uses-cert: stamp-file GOLD 5E05-773C-048D-C5F0
 /// @file
 /// Tests of HttpServer on the fake HTTP seam: the routes, the listening
 /// state, and the served-request rule behind isResponding().
@@ -32,11 +32,11 @@ using boot_shell_test::FakeHttpExchange;
 
 /// Fixture: the server over the fake HTTP seam, with the OTA endpoint built
 /// on the real slot table and sink over the fake OTA flash.
-// uses-cert: stamp GOLD F11C-3B6F-59D8-C83B
+// uses-cert: stamp GOLD 233D-D8A2-27A1-8C42
 class HttpServerFixture : public boot_shell_test::OtaFixture {
 protected:
     /// Starts the server and expects success.
-    // uses-cert: stamp GOLD 3372-8090-ED3A-CAD5
+    // uses-cert: stamp GOLD 3AAF-6662-E897-27F7
     void startServer()
     {
         ASSERT_TRUE(server_.start().has_value());
@@ -56,7 +56,7 @@ protected:
 
 }  // namespace
 
-// uses-cert: stamp GOLD 2847-CF25-67DF-A085
+// uses-cert: stamp GOLD F065-54B1-11F8-D3FA
 TEST_F(HttpServerFixture, StartRegistersEveryRoute)
 {
     startServer();
@@ -81,7 +81,7 @@ TEST_F(HttpServerFixture, StartRegistersEveryRoute)
 }
 
 /// The maintenance route answers with the status of its endpoint.
-// uses-cert: stamp GOLD FA4D-14A4-05DD-3EFA
+// uses-cert: stamp GOLD 326D-1270-1AD7-C3C4
 TEST_F(HttpServerFixture, MaintenanceRouteAnswersWithTheEndpointStatus)
 {
     startServer();
@@ -99,7 +99,7 @@ TEST_F(HttpServerFixture, MaintenanceRouteAnswersWithTheEndpointStatus)
 
 /// The request body reaches the maintenance endpoint whole, because the
 /// password travels in it.
-// uses-cert: stamp GOLD 660E-BF9D-7977-A9C0
+// uses-cert: stamp GOLD DE61-E42A-61BD-0680
 TEST_F(HttpServerFixture, MaintenanceRouteDeliversTheRequestBody)
 {
     startServer();
@@ -114,7 +114,7 @@ TEST_F(HttpServerFixture, MaintenanceRouteDeliversTheRequestBody)
 }
 
 /// A body longer than the limit is refused and never reaches the endpoint.
-// uses-cert: stamp GOLD 7B70-392F-8E67-94E7
+// uses-cert: stamp GOLD 1780-D91D-E153-FA5F
 TEST_F(HttpServerFixture, MaintenanceRouteRefusesAnOversizedBody)
 {
     startServer();
@@ -130,7 +130,7 @@ TEST_F(HttpServerFixture, MaintenanceRouteRefusesAnOversizedBody)
 }
 
 /// A body that can not be read is refused and never reaches the endpoint.
-// uses-cert: stamp GOLD C580-F773-AB34-6400
+// uses-cert: stamp GOLD 032C-684F-50A9-88AA
 TEST_F(HttpServerFixture, MaintenanceRouteRefusesAnUnreadableBody)
 {
     startServer();
@@ -145,7 +145,7 @@ TEST_F(HttpServerFixture, MaintenanceRouteRefusesAnUnreadableBody)
     EXPECT_EQ(routes_.maintenance.log->count, 0);
 }
 
-// uses-cert: stamp GOLD 485D-B2B5-92BB-5E4E
+// uses-cert: stamp GOLD A58D-0BC5-B92F-69D6
 TEST_F(HttpServerFixture, FailedListenIsListenFailed)
 {
     http_.state.faults.start = boot_shell_test::kEspErrInvalidState;
@@ -157,7 +157,7 @@ TEST_F(HttpServerFixture, FailedListenIsListenFailed)
     EXPECT_FALSE(server_.isResponding());
 }
 
-// uses-cert: stamp GOLD 886D-6EC9-1949-80CB
+// uses-cert: stamp GOLD F011-E8C0-32A9-D7E9
 TEST_F(HttpServerFixture, FailedRouteRegistrationIsListenFailed)
 {
     http_.state.faults.route = boot_shell_test::kEspErrInvalidArg;
@@ -168,7 +168,7 @@ TEST_F(HttpServerFixture, FailedRouteRegistrationIsListenFailed)
     EXPECT_EQ(result.error(), BootError::ListenFailed);
 }
 
-// uses-cert: stamp GOLD 7906-8611-EB38-A9B9
+// uses-cert: stamp GOLD D038-0A9F-A0E8-4A2B
 TEST_F(HttpServerFixture, NotRespondingBeforeAnyRequestIsServed)
 {
     startServer();
@@ -176,7 +176,7 @@ TEST_F(HttpServerFixture, NotRespondingBeforeAnyRequestIsServed)
     EXPECT_FALSE(server_.isResponding());
 }
 
-// uses-cert: stamp GOLD 63EE-57D0-8E02-0EB6
+// uses-cert: stamp GOLD 3AC1-5D6F-4F8F-D253
 TEST_F(HttpServerFixture, RespondingOnceAServedRequestIsAnswered)
 {
     startServer();
@@ -190,7 +190,7 @@ TEST_F(HttpServerFixture, RespondingOnceAServedRequestIsAnswered)
     EXPECT_TRUE(server_.isResponding());
 }
 
-// uses-cert: stamp GOLD 29D7-C405-1E91-023F
+// uses-cert: stamp GOLD ABC8-84B9-3608-D680
 TEST_F(HttpServerFixture, RecoveryRouteAnswersWithTheEndpointStatus)
 {
     startServer();
@@ -206,7 +206,7 @@ TEST_F(HttpServerFixture, RecoveryRouteAnswersWithTheEndpointStatus)
     EXPECT_EQ(exchange.state.replyBody, routes_.recovery.body);
 }
 
-// uses-cert: stamp GOLD 7625-B44A-4BA3-F2B1
+// uses-cert: stamp GOLD 0D7C-0757-A968-0698
 TEST_F(HttpServerFixture, MethodMismatchReachesNoRoute)
 {
     startServer();
@@ -219,7 +219,7 @@ TEST_F(HttpServerFixture, MethodMismatchReachesNoRoute)
     EXPECT_FALSE(server_.isResponding());
 }
 
-// uses-cert: stamp GOLD 2252-3D31-57B9-D97A
+// uses-cert: stamp GOLD D621-5ACD-4BD0-49D6
 TEST_F(HttpServerFixture, RequestWhoseAnswerFailsIsNotServed)
 {
     startServer();
@@ -232,7 +232,7 @@ TEST_F(HttpServerFixture, RequestWhoseAnswerFailsIsNotServed)
     EXPECT_FALSE(server_.isResponding());
 }
 
-// uses-cert: stamp GOLD 5289-8C3E-5E48-1ECA
+// uses-cert: stamp GOLD E940-AFA6-45B0-00DD
 TEST_F(HttpServerFixture, OtaRouteRefusesAnEmptyBodyWithoutWriting)
 {
     startServer();
@@ -248,7 +248,7 @@ TEST_F(HttpServerFixture, OtaRouteRefusesAnEmptyBodyWithoutWriting)
 }
 
 /// The Bluetooth routes: the state on GET, the pairing on POST.
-// uses-cert: stamp GOLD 1D18-BCAF-C66F-1443
+// uses-cert: stamp GOLD 8AFA-8162-A815-5B4D
 TEST_F(HttpServerFixture, RegistersTheBluetoothRoutes)
 {
     startServer();
@@ -264,7 +264,7 @@ TEST_F(HttpServerFixture, RegistersTheBluetoothRoutes)
 }
 
 /// Without the Bluetooth composed, its routes answer that nothing serves them.
-// uses-cert: stamp GOLD 4C85-DE38-7AFD-58C5
+// uses-cert: stamp GOLD 4F65-E51D-D8AA-D571
 TEST_F(HttpServerFixture, BluetoothRoutesNotComposedAreNotServed)
 {
     startServer();
@@ -278,7 +278,7 @@ TEST_F(HttpServerFixture, BluetoothRoutesNotComposedAreNotServed)
 }
 
 /// Composed, the routes answer with their endpoints and count as served.
-// uses-cert: stamp GOLD 152E-69CA-5003-A289
+// uses-cert: stamp GOLD DA59-53CA-86D1-DA57
 TEST_F(HttpServerFixture, BluetoothRoutesAnswerWithTheirEndpoints)
 {
     boot_shell::HttpServer server{
@@ -300,7 +300,7 @@ TEST_F(HttpServerFixture, BluetoothRoutesAnswerWithTheirEndpoints)
 
 /// The health source asks from another task while the server task starts
 /// listening and answers: ThreadSanitizer must find no race.
-// uses-cert: stamp GOLD F59E-B626-3909-C66A
+// uses-cert: stamp GOLD 04AC-2A57-7AFF-AEBB
 TEST_F(HttpServerFixture, RespondingIsReadWhileARequestIsServed)
 {
     auto reader = boot_shell_test::readUntilTrue(
@@ -318,7 +318,7 @@ TEST_F(HttpServerFixture, RespondingIsReadWhileARequestIsServed)
 }
 
 /// The same for the upload route, which has its own flag.
-// uses-cert: stamp GOLD D3A1-C20D-732B-8930
+// uses-cert: stamp GOLD 8459-58B7-57BD-F00B
 TEST_F(HttpServerFixture, RespondingIsReadWhileAnUploadIsAnswered)
 {
     startServer();

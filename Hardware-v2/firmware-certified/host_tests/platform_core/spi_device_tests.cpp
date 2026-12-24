@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 51AA-7008-A849-ACAA
+// uses-cert: stamp-file GOLD C192-E42F-DB9C-48C9
 /// @file
 /// Host tests of the SPI device interface, run through its fake.
 
@@ -19,7 +19,7 @@ using platform_test::FakeSpiDevice;
 
 }  // namespace
 
-// uses-cert: stamp GOLD 32E5-36F3-3554-D003
+// uses-cert: stamp GOLD 54EB-0D1F-9444-F469
 TEST(SpiDevice, TransferReturnsScriptedReplyBytes)
 {
     FakeSpiDevice device;
@@ -38,7 +38,7 @@ TEST(SpiDevice, TransferReturnsScriptedReplyBytes)
     EXPECT_EQ(in, expected);
 }
 
-// uses-cert: stamp GOLD C308-9CB6-0ECA-C330
+// uses-cert: stamp GOLD 74AF-F7B8-38D4-0E37
 TEST(SpiDevice, ShortReplyReturnsOnlyTheBytesReceived)
 {
     FakeSpiDevice device;
@@ -51,7 +51,7 @@ TEST(SpiDevice, ShortReplyReturnsOnlyTheBytesReceived)
     EXPECT_EQ(in.front(), platform_test::kReplyFirst);
 }
 
-// uses-cert: stamp GOLD 8D84-AE41-FF31-7631
+// uses-cert: stamp GOLD 174E-D139-4907-C9F9
 TEST(SpiDevice, SentBytesAreRecorded)
 {
     FakeSpiDevice device;
@@ -62,7 +62,7 @@ TEST(SpiDevice, SentBytesAreRecorded)
     EXPECT_EQ(device.sent(), out);
 }
 
-// uses-cert: stamp GOLD DB22-AE28-E4A1-BB74
+// uses-cert: stamp GOLD 59BB-A3FD-1B80-7588
 TEST(SpiDevice, ChipSelectIsReleasedAfterForcedError)
 {
     FakeSpiDevice device;

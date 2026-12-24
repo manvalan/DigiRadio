@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0448-6B5A-002D-4908
+// uses-cert: stamp-file GOLD 7772-06E5-9D5B-8DD7
 /// @file
 /// The ensemble.
 
@@ -17,7 +17,7 @@ namespace radio {
 namespace {
 
 /// The label without the padding at its end.
-// uses-cert: stamp GOLD C1FA-6AB4-28FD-90F0
+// uses-cert: stamp GOLD 3B2E-4314-74BD-8578
 StationText labelOf(std::span<const std::uint8_t> payload) noexcept
 {
     std::array<char, kEnsemblePayloadBytes - kEnsembleLabelAt> text{};
@@ -30,7 +30,7 @@ StationText labelOf(std::span<const std::uint8_t> payload) noexcept
 }
 
 /// The identity a reply carries.
-// uses-cert: stamp GOLD 466E-191F-96F9-AC23
+// uses-cert: stamp GOLD DEC8-C1E6-E8F5-BB44
 RadioResult<DabEnsembleInfo> infoOf(const SiReply& reply) noexcept
 {
     const auto payload = reply.payload();
@@ -43,13 +43,13 @@ RadioResult<DabEnsembleInfo> infoOf(const SiReply& reply) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 58ED-FF23-8B2D-4C63
+// uses-cert: stamp GOLD C26C-2B2B-2810-67A0
 DabEnsembleReader::DabEnsembleReader(const TunerLink& link) noexcept
     : link_(link)
 {
 }
 
-// uses-cert: stamp GOLD E79A-3E2B-41EA-0C18
+// uses-cert: stamp GOLD 241F-7721-A5B0-4B6B
 RadioResult<DabEnsembleInfo> DabEnsembleReader::read()
 {
     std::array<std::uint8_t, kEnsembleReplyBytes> buffer{};

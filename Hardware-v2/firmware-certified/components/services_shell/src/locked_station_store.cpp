@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A15F-E2A5-468D-DC0A
+// uses-cert: stamp-file GOLD 6515-E19D-DA6E-3688
 /// @file
 /// Every call of the station store under one lock.
 
@@ -11,34 +11,34 @@
 
 namespace svc_shell {
 
-// uses-cert: stamp GOLD 94C3-485D-7D15-93A4
+// uses-cert: stamp GOLD 9E08-16A3-DACC-9248
 LockedStationStore::LockedStationStore(svc::IKeyValueStore& store)
     : store_(store)
 {
 }
 
-// uses-cert: stamp GOLD 0CBD-5F06-CD83-53D5
+// uses-cert: stamp GOLD D4DC-000A-9398-66E2
 std::expected<void, svc::StationLoadError> LockedStationStore::load()
 {
     const std::scoped_lock lock(mutex_);
     return store_.load();
 }
 
-// uses-cert: stamp GOLD 523B-9848-7333-AA0E
+// uses-cert: stamp GOLD 32ED-FC8C-DC4C-6B71
 svc::StationListCondition LockedStationStore::condition() const
 {
     const std::scoped_lock lock(mutex_);
     return store_.condition();
 }
 
-// uses-cert: stamp GOLD DF12-0929-B90A-A7CF
+// uses-cert: stamp GOLD 0D68-76FF-F0C6-4F2C
 std::vector<svc::Station> LockedStationStore::list() const
 {
     const std::scoped_lock lock(mutex_);
     return store_.list();
 }
 
-// uses-cert: stamp GOLD 5E2F-11EE-8F9E-977C
+// uses-cert: stamp GOLD 4D11-95D6-6157-03B6
 std::expected<void, svc::StationListError> LockedStationStore::add(
     svc::Station station)
 {
@@ -46,7 +46,7 @@ std::expected<void, svc::StationListError> LockedStationStore::add(
     return store_.add(std::move(station));
 }
 
-// uses-cert: stamp GOLD 049B-C893-7DCA-E500
+// uses-cert: stamp GOLD F81F-7A9B-3383-811B
 std::expected<void, svc::StationListError> LockedStationStore::removeAt(
     svc::PresetIndex index)
 {
@@ -54,7 +54,7 @@ std::expected<void, svc::StationListError> LockedStationStore::removeAt(
     return store_.removeAt(index);
 }
 
-// uses-cert: stamp GOLD 1198-1C64-9E9F-F4AF
+// uses-cert: stamp GOLD 14A4-9212-5A6E-3609
 std::expected<void, svc::StationListError> LockedStationStore::reorder(
     svc::PresetIndex from, svc::PresetIndex to)
 {
@@ -63,7 +63,7 @@ std::expected<void, svc::StationListError> LockedStationStore::reorder(
 }
 
 std::expected<void, svc::StationListError>
-// uses-cert: stamp GOLD 001F-B750-4270-9821
+// uses-cert: stamp GOLD 8EDE-9D8D-427F-4013
 LockedStationStore::resetUnreadable(svc::ResetConfirmation confirmation)
 {
     const std::scoped_lock lock(mutex_);

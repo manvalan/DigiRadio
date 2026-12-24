@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 624D-D093-B0B4-413D
+// uses-cert: stamp-file GOLD 4675-38F2-2D48-EDAD
 /// @file
 /// The access point on the Wi-Fi task: dormant until woken, then publishing
 /// in the cell the pages and the health card read.
@@ -18,18 +18,18 @@ using setup_ap::DormantPeriodic;
 using namespace setup_ap_test;
 
 /// Stands for the join and the roaming, which come first on the task.
-// uses-cert: stamp GOLD 9DDB-8C66-2334-ED2E
+// uses-cert: stamp GOLD F0C9-C5A3-BAE7-6636
 class CountingWork final : public core::IPeriodic {
 public:
     /// Ticks received.
     int ticks = 0;
 
     /// Counts the tick.
-    // uses-cert: stamp GOLD 63EF-078E-3375-BB4E
+    // uses-cert: stamp GOLD 22A4-C92F-FFF8-2D9D
     void tick(core::Instant<core::ms>) override { ++ticks; }
 };
 
-// uses-cert: stamp GOLD 9483-979B-4527-E65B
+// uses-cert: stamp GOLD 94F3-7EEF-48E7-DB1C
 TEST(DormantPeriodicTest, LeavesTheAccessPointClosedUntilWoken)
 {
     ControllerRig rig;
@@ -41,7 +41,7 @@ TEST(DormantPeriodicTest, LeavesTheAccessPointClosedUntilWoken)
     EXPECT_TRUE(rig.accessPoint.calls.empty());
 }
 
-// uses-cert: stamp GOLD E33E-1C4D-ABA2-02F7
+// uses-cert: stamp GOLD 92BA-1D4A-F443-0CC9
 TEST(DormantPeriodicTest, OnceWokenOpensAndPagesAndHealthSeeIt)
 {
     ControllerRig rig;

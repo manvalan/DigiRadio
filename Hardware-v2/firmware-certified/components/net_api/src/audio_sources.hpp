@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3F2D-2B4E-AFBF-3549
+// uses-cert: stamp-file GOLD 88C9-8AF7-530F-9F69
 /// @file
 /// The token of each audio source, for writing and for reading.
 #pragma once
@@ -12,7 +12,7 @@
 namespace api {
 
 /// One source and its token.
-// uses-cert: stamp GOLD 14BD-C75B-C3BF-1706
+// uses-cert: stamp GOLD 338E-1760-BE7A-19B0
 struct AudioSourceToken {
     /// The source.
     AudioSource source;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5230-C7A9-ABF4-953B
+// uses-cert: stamp-file GOLD E406-6A3F-63BA-BFC7
 /// @file
 /// JSON of the tuner endpoints, as the legacy firmware writes and reads it.
 #pragma once

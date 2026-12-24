@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A4F2-F46F-711B-15F6
+// uses-cert: stamp-file GOLD 6A62-7A33-53CD-C6D3
 /// @file
 /// The verdict on what was read from U14.
 #pragma once
@@ -12,7 +12,7 @@
 namespace dsp {
 
 /// What a read of U14 gave. It refers to the bytes of the job that read it.
-// uses-cert: stamp GOLD F8CA-6217-3740-0EAB
+// uses-cert: stamp GOLD CBE7-F964-0A1E-81AC
 struct U14Sample {
     /// The signature the chip answered.
     U14Signature signature;

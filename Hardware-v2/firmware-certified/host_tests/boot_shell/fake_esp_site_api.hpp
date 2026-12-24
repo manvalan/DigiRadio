@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C405-D5C5-B577-520F
+// uses-cert: stamp-file GOLD EECF-6733-9434-1EE9
 /// @file
 /// An HTTPS client that plays a chosen answer and lets time pass.
 #pragma once
@@ -16,14 +16,14 @@
 namespace boot_shell_test {
 
 /// What the client is asked and how far it has got.
-// uses-cert: stamp GOLD EA07-A33F-4D7F-F3BB
+// uses-cert: stamp GOLD 3962-65E7-A802-6F84
 struct SiteTraffic {
     /// Keeps the address of one request.
-    // uses-cert: stamp GOLD 1A90-6FA5-E4B7-7D60
+    // uses-cert: stamp GOLD BBFB-19A6-547D-D1D2
     void noteOpen(const std::string& asked) { url = asked; }
 
     /// Counts bytes handed to the caller.
-    // uses-cert: stamp GOLD 65EA-39E6-C0DE-1101
+    // uses-cert: stamp GOLD 17D3-9F4E-9015-2915
     void noteRead(std::size_t count) { served += count; }
 
     /// The address asked.
@@ -35,11 +35,11 @@ struct SiteTraffic {
 };
 
 /// Serves one status and body; each call takes `step` of the timeline.
-// uses-cert: stamp GOLD A1EF-803D-D92A-70C2
+// uses-cert: stamp GOLD 8105-BA9D-65F0-434E
 class FakeEspSiteApi final : public boot_shell::IEspSiteApi {
 public:
     /// Lets time pass on the timeline, which must outlive the fake.
-    // uses-cert: stamp GOLD A451-22C8-3978-4CBC
+    // uses-cert: stamp GOLD 4EFE-40B9-1DDE-DAEB
     explicit FakeEspSiteApi(FakeTimeline& time) : time_(time) {}
 
     /// The status, or the failure of the connection.
@@ -56,7 +56,7 @@ public:
     SiteTraffic traffic;
 
     /// The scripted status.
-    // uses-cert: stamp GOLD 6AC9-A0C1-63CD-AAA5
+    // uses-cert: stamp GOLD 088A-03E7-6F1E-CF3C
     [[nodiscard]] boot_shell::EspResult<std::uint16_t> open(
         const std::string& url, core::Delay<core::ms>) override
     {
@@ -66,7 +66,7 @@ public:
     }
 
     /// The next part of the body.
-    // uses-cert: stamp GOLD A0BE-DA1D-4766-383B
+    // uses-cert: stamp GOLD 5BB2-94EC-BEB4-79EC
     [[nodiscard]] boot_shell::EspResult<std::size_t> read(
         std::span<std::byte> into, core::Delay<core::ms>) override
     {
@@ -82,11 +82,11 @@ public:
     }
 
     /// The scripted completeness.
-    // uses-cert: stamp GOLD FBD6-044A-E4EF-EB55
+    // uses-cert: stamp GOLD 1740-BF20-EE8A-A585
     [[nodiscard]] bool isComplete() const override { return whole; }
 
     /// Counts the close.
-    // uses-cert: stamp GOLD 5224-51DA-16D1-ABED
+    // uses-cert: stamp GOLD 450C-5946-4CF4-0565
     void close() override { ++traffic.closed; }
 
 private:

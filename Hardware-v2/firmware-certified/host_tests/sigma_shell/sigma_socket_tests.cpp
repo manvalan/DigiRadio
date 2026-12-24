@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 380E-B803-412F-D8B0
+// uses-cert: stamp-file GOLD 2AB2-D73B-0D01-A566
 /// @file
 /// Tests of the socket adapters over the loopback interface.
 
@@ -23,9 +23,9 @@ using dsp::test::kLongWait;
 using dsp::test::kShortWait;
 
 /// A listener on a port the stack chose.
-// uses-cert: stamp GOLD D8F2-D5B6-7A42-E1A7
+// uses-cert: stamp GOLD 4E32-EB4F-6FE0-40F8
 struct Listening {
-    // uses-cert: stamp GOLD AD9F-A550-91DB-DF49
+    // uses-cert: stamp GOLD 8760-ED56-56E2-2F58
     Listening()
     {
         EXPECT_TRUE(listener.open(dsp::TcpPort{0}).has_value());
@@ -33,7 +33,7 @@ struct Listening {
     }
 
     /// The client that connected.
-    // uses-cert: stamp GOLD 6D63-A92B-9EF7-5370
+    // uses-cert: stamp GOLD 00A9-FAD5-C395-B290
     dsp::SigmaPeer accepted()
     {
         auto peer = listener.accept(kLongWait);
@@ -44,7 +44,7 @@ struct Listening {
     dsp::TcpPort port{0};
 };
 
-// uses-cert: stamp GOLD 5C46-05A3-0A71-4D40
+// uses-cert: stamp GOLD C374-4B10-FA05-69C0
 TEST(SocketHandle, HoldsNothingByDefaultAndMovesItsSocket)
 {
     SocketHandle first{::socket(AF_INET, SOCK_STREAM, IPPROTO_TCP)};
@@ -55,7 +55,7 @@ TEST(SocketHandle, HoldsNothingByDefaultAndMovesItsSocket)
     EXPECT_EQ(second.waitReadable(kShortWait), Readiness::Broken);
 }
 
-// uses-cert: stamp GOLD 09C3-D813-ECF7-77CF
+// uses-cert: stamp GOLD 8724-9259-A988-A063
 TEST(SigmaListener, RefusesConnectionsOnceClosed)
 {
     Listening rig;
@@ -67,7 +67,7 @@ TEST(SigmaListener, RefusesConnectionsOnceClosed)
               dsp::SocketError::Accept);
 }
 
-// uses-cert: stamp GOLD B39D-0BDA-7083-EA05
+// uses-cert: stamp GOLD 9D5F-539C-710C-632D
 TEST(SigmaListener, GivesNothingWhileNobodyComes)
 {
     Listening rig;
@@ -76,7 +76,7 @@ TEST(SigmaListener, GivesNothingWhileNobodyComes)
     EXPECT_FALSE(peer->has_value());
 }
 
-// uses-cert: stamp GOLD 3E3F-3790-6D81-236C
+// uses-cert: stamp GOLD 792A-AC85-0E40-0FBF
 TEST(SigmaListener, FailsOnAPortAlreadyTaken)
 {
     Listening rig;
@@ -84,7 +84,7 @@ TEST(SigmaListener, FailsOnAPortAlreadyTaken)
     EXPECT_EQ(second.open(rig.port).error(), dsp::SocketError::Listen);
 }
 
-// uses-cert: stamp GOLD 1C0C-1F6B-0047-8B48
+// uses-cert: stamp GOLD 8A83-4988-E6F1-EB39
 TEST(SigmaConnection, CarriesBytesBothWaysAndTellsTheEnd)
 {
     Listening rig;
@@ -107,14 +107,14 @@ TEST(SigmaConnection, CarriesBytesBothWaysAndTellsTheEnd)
 }
 
 /// The whole bridge over a real socket, the chip fake.
-// uses-cert: stamp GOLD F14F-ACA3-78C0-245A
+// uses-cert: stamp GOLD AA63-64A3-273E-3948
 struct LiveRig : dsp::test::DspSideRig {
     dsp::SigmaConnectionLoop loop{exchange, control};
     LwipSigmaListener listener;
     dsp::SigmaServer server{listener, loop, control, dsp::TcpPort{0}};
 };
 
-// uses-cert: stamp GOLD D724-8956-F8EA-5E8D
+// uses-cert: stamp GOLD 6961-8321-DA6D-DBF5
 TEST(SigmaBridgeOverSockets, AnswersAReadOfItsPeer)
 {
     LiveRig rig;

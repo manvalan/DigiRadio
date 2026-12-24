@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BAAB-36F8-BFD1-E00D
+// uses-cert: stamp-file GOLD 233B-A68B-FF8B-03D4
 /// @file
 /// Carries out the sound commands on the running program.
 
@@ -12,52 +12,52 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD E4A9-2063-4060-C202
+// uses-cert: stamp GOLD 2EC7-5DB9-DEA0-2403
 std::expected<void, DspError> SoundControls::run(const SoundCommand& command)
 {
     return runChange(probe_, command,
         [this](const auto& wanted) { return apply(wanted); });
 }
 
-// uses-cert: stamp GOLD 597D-C143-9295-E43B
+// uses-cert: stamp GOLD CC62-8A71-E94F-E19F
 std::expected<void, DspError> SoundControls::apply(const SetLoudness& wanted)
 {
     return controls_.setLoudness(wanted.mode);
 }
 
-// uses-cert: stamp GOLD BA60-7422-9A12-14FA
+// uses-cert: stamp GOLD 384E-30AB-141A-09E9
 std::expected<EnhancementLevels, DspError> SoundControls::enhancements() const
 {
     return requireRunning(probe_).and_then(
         [this] { return readEnhancements(bus_); });
 }
 
-// uses-cert: stamp GOLD 8FBE-DF3E-1EA1-63C4
+// uses-cert: stamp GOLD C757-5963-8A64-63B4
 std::expected<void, DspError> SoundControls::apply(
     const SetBassEnhancer& wanted)
 {
     return BassEnhancer{writer_}.set(wanted);
 }
 
-// uses-cert: stamp GOLD F846-BFE6-C2CA-A5D4
+// uses-cert: stamp GOLD 64A9-BF09-78BB-7EFD
 std::expected<void, DspError> SoundControls::apply(const SetBassBoost& wanted)
 {
     return BassBoost{writer_, silent_}.set(wanted.level);
 }
 
-// uses-cert: stamp GOLD B353-225D-093B-D13A
+// uses-cert: stamp GOLD AA78-C9B0-7284-069D
 std::expected<void, DspError> SoundControls::apply(const SetSpread& wanted)
 {
     return StereoImage{writer_}.setSpread(wanted.level);
 }
 
-// uses-cert: stamp GOLD B8D8-F8FF-8C98-6FFC
+// uses-cert: stamp GOLD 01EC-02E1-1BC5-AEF5
 std::expected<void, DspError> SoundControls::apply(const SetMatrix& wanted)
 {
     return StereoImage{writer_}.setMatrix(wanted.matrix);
 }
 
-// uses-cert: stamp GOLD 6C6E-6C13-2696-A95C
+// uses-cert: stamp GOLD 0CFA-9C83-2DFC-BF06
 std::expected<void, DspError> SoundControls::apply(
     const LoadCompressor& wanted)
 {

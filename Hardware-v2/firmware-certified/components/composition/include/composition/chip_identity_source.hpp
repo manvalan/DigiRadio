@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EF15-6F51-FA85-AE58
+// uses-cert: stamp-file GOLD AB84-904D-C7A3-B68B
 /// @file
 /// Identity of the board with the boot state of each chip, taken from the
 /// checks of the diagnostics.
@@ -15,7 +15,7 @@ namespace composition {
 /// and "bt" for the BT1058. Anything else, a stale pass or a missing check
 /// included, is NotVerified. A read asks the checks for their cached
 /// readings, so it changes nothing and reaches no bus.
-// uses-cert: stamp GOLD CA46-0CD1-CACC-0080
+// uses-cert: stamp GOLD 1C92-216F-163C-8C5F
 class ChipIdentitySource final : public boot::IAppIdentitySource {
 public:
     /// Takes the source of everything but the chips; it outlives this one.
@@ -39,7 +39,7 @@ private:
 
 /// The identity of the board for the health card: the cache the start writes
 /// and the source that adds the chips to it.
-// uses-cert: stamp GOLD 818B-AAD9-0A34-1863
+// uses-cert: stamp GOLD C214-F418-86F3-10FE
 struct HealthIdentity {
     /// Starts with the running image, no identifier and no diagnostics.
     explicit HealthIdentity(boot::ImageIdentity image) noexcept;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5655-A306-434C-354A
+// uses-cert: stamp-file GOLD 647A-3D50-CB71-EC15
 /// @file
 /// Host tests of the password set policy: who may set or change the password.
 
@@ -38,18 +38,18 @@ constexpr std::size_t kOneComparison = 1;
 
 /// A check that counts the comparisons it is asked for, in an outside
 /// counter, and answers one fixed outcome to every comparison.
-// uses-cert: stamp GOLD 437D-9C29-FD3B-A6AA
+// uses-cert: stamp GOLD EFEC-C2BB-4084-D617
 class CountingCheck : public IPasswordCheck {
 public:
     /// Creates a check that counts into asked and answers the given outcome.
-        // uses-cert: stamp GOLD 85BC-3528-BBF0-5D98
+        // uses-cert: stamp GOLD 775E-EEC6-4742-511C
         CountingCheck(std::size_t& asked, PasswordMatch answer)
         : asked_(asked), answer_(answer)
     {
     }
 
     /// Counts the comparison and answers the fixed outcome.
-        // uses-cert: stamp GOLD 67E8-8936-E96F-B16A
+        // uses-cert: stamp GOLD CC85-1AD3-B448-312F
         PasswordMatch matches(const MaintenancePassword&,
                           const PasswordRecord&) const override
     {
@@ -63,7 +63,7 @@ private:
 };
 
 /// A stored record of the maximal verifier length.
-// uses-cert: stamp GOLD 455C-4CB1-F863-22FB
+// uses-cert: stamp GOLD B0D6-87FE-B2B9-CF9B
 PasswordRecord storedRecord()
 {
     const std::array<std::uint8_t, ble_maint::kSrpSaltBytes> salt{};
@@ -75,14 +75,14 @@ PasswordRecord storedRecord()
 }
 
 /// The password the client sends as current.
-// uses-cert: stamp GOLD D87A-F5A2-8BFF-3616
+// uses-cert: stamp GOLD 1E2D-7D58-C60E-D262
 MaintenancePassword currentPassword()
 {
     return MaintenancePassword::create(kCurrentText).value();
 }
 
 /// The policy decision for the request, against the given check.
-// uses-cert: stamp GOLD EDCA-BE4B-7E4D-89FF
+// uses-cert: stamp GOLD 94E1-FF9D-6F91-EC68
 SetDecision decideWith(const IPasswordCheck& check,
                        const SetRequest& request)
 {
@@ -91,7 +91,7 @@ SetDecision decideWith(const IPasswordCheck& check,
 
 }  // namespace
 
-// uses-cert: stamp GOLD A7E2-6C92-259E-281E
+// uses-cert: stamp GOLD 6A1B-603F-924C-0F88
 TEST(PasswordSetPolicy, FirstSetIsAllowedWithoutAnyComparison)
 {
     std::size_t asked = 0;
@@ -101,7 +101,7 @@ TEST(PasswordSetPolicy, FirstSetIsAllowedWithoutAnyComparison)
     EXPECT_EQ(asked, kNoComparison);
 }
 
-// uses-cert: stamp GOLD DE27-4768-6DA5-B1A4
+// uses-cert: stamp GOLD DE69-B016-7D41-F476
 TEST(PasswordSetPolicy, FirstSetIgnoresAnyCurrentPasswordWithoutComparison)
 {
     std::size_t asked = 0;
@@ -112,7 +112,7 @@ TEST(PasswordSetPolicy, FirstSetIgnoresAnyCurrentPasswordWithoutComparison)
     EXPECT_EQ(asked, kNoComparison);
 }
 
-// uses-cert: stamp GOLD 6940-40AD-BAAF-570E
+// uses-cert: stamp GOLD 3390-A611-7F4D-497D
 TEST(PasswordSetPolicy, StoredRecordWithoutCurrentIsAlreadySet)
 {
     std::size_t asked = 0;
@@ -123,7 +123,7 @@ TEST(PasswordSetPolicy, StoredRecordWithoutCurrentIsAlreadySet)
     EXPECT_EQ(asked, kNoComparison);
 }
 
-// uses-cert: stamp GOLD 8A31-7448-9A8A-CA2B
+// uses-cert: stamp GOLD 8CF5-A51F-7895-346D
 TEST(PasswordSetPolicy, MatchingCurrentPasswordIsAllowed)
 {
     std::size_t asked = 0;
@@ -135,7 +135,7 @@ TEST(PasswordSetPolicy, MatchingCurrentPasswordIsAllowed)
     EXPECT_EQ(asked, kOneComparison);
 }
 
-// uses-cert: stamp GOLD 0393-5B67-AD04-0B70
+// uses-cert: stamp GOLD B261-456E-68CC-AF4E
 TEST(PasswordSetPolicy, WrongCurrentPasswordIsRefused)
 {
     std::size_t asked = 0;

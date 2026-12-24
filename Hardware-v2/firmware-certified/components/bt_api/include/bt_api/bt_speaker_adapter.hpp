@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E728-A6AB-D44A-EE86
+// uses-cert: stamp-file GOLD 162B-CFD0-C395-12EF
 /// @file
 /// The saved speaker of the API: NVS, and the pairing in the module.
 #pragma once
@@ -14,7 +14,7 @@ namespace bt_api {
 
 /// Forgetting erases the saved speaker first, which is what succeeds; then
 /// it asks the module to unpair and waits at most kForgetWait.
-// uses-cert: stamp GOLD 8AB0-A0AB-D844-4FAB
+// uses-cert: stamp GOLD C7DE-A38F-A784-574B
 class BtSpeakerAdapter final : public api::IBluetoothSpeakerStore {
 public:
     /// Uses the NVS store and the client, which outlive the adapter.

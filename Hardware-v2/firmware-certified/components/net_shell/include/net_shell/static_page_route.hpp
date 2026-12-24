@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 90B3-2333-38A9-29E3
+// uses-cert: stamp-file GOLD 1789-38A2-65E1-3666
 /// @file
 /// A page route: a page compressed with gzip when it is built.
 #pragma once
@@ -13,11 +13,11 @@ namespace net_shell {
 /// Sends the gzip page of its source, byte for byte, as a chunked answer on
 /// the server task. It reads and changes no state of the board, so it asks
 /// no command gate.
-// uses-cert: stamp GOLD 54A8-FA83-D234-8D31
+// uses-cert: stamp GOLD 0D45-5078-49EB-A931
 class StaticPageRoute final : public boot_shell::IEspHttpHandler {
 public:
     /// Serves the page of the source, which must outlive the route.
-    // uses-cert: stamp GOLD 5249-D337-A0EC-0B54
+    // uses-cert: stamp GOLD A902-71E3-85EF-F653
     explicit StaticPageRoute(const IPageSource& page) noexcept
         : page_(page)
     {
@@ -30,7 +30,7 @@ public:
     void onRequest(boot_shell::IEspHttpExchange& exchange) override;
 
     /// True once at least one request has been answered whole.
-    // uses-cert: stamp GOLD 3B23-3C49-3937-59B3
+    // uses-cert: stamp GOLD C87F-18DD-C45B-3147
     [[nodiscard]] bool served() const noexcept
     {
         return served_.load(std::memory_order_relaxed);

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C2CB-55DE-3C28-974D
+// uses-cert: stamp-file GOLD 6655-6679-4B7D-DACA
 /// @file
 /// A validated request to drive one pin, parsed from its text fields.
 #pragma once
@@ -16,7 +16,7 @@
 namespace platform {
 
 /// The text fields of a probe request, as the caller received them.
-// uses-cert: stamp GOLD AF1D-0F22-97DE-5582
+// uses-cert: stamp GOLD 98F6-1248-6ED9-546E
 struct ProbeFields {
     /// Number of the GPIO to drive.
     std::string_view gpio;
@@ -35,7 +35,7 @@ using ProbeDuration = core::Bounded<core::Delay<core::s>, ProbeDurationRange>;
 
 /// A probe request whose values are all in range. It can only be built by
 /// parse, so holding one means the values were accepted.
-// uses-cert: stamp GOLD 1281-44E8-1181-8F3A
+// uses-cert: stamp GOLD 80D0-397C-9D7D-1E1F
 class ProbeRequest {
 public:
     /// Parses the fields. Any value that is not a plain decimal number in
@@ -44,15 +44,15 @@ public:
         const ProbeFields& fields);
 
     /// GPIO to drive.
-    // uses-cert: stamp GOLD F31D-6642-21C8-51EB
+    // uses-cert: stamp GOLD 452E-7155-2066-0F5A
     [[nodiscard]] core::GpioNumber gpio() const noexcept { return gpio_; }
 
     /// Level to drive.
-    // uses-cert: stamp GOLD 72AD-1E37-36B4-160B
+    // uses-cert: stamp GOLD 145D-3D14-2328-FAFF
     [[nodiscard]] core::PinLevel level() const noexcept { return level_; }
 
     /// Time to hold the level.
-    // uses-cert: stamp GOLD 29B8-B97C-1E90-4A09
+    // uses-cert: stamp GOLD C933-C0D7-A9C9-321C
     [[nodiscard]] ProbeDuration duration() const noexcept
     {
         return duration_;
@@ -60,7 +60,7 @@ public:
 
 private:
     /// Keeps values that parse has already checked.
-    // uses-cert: stamp GOLD 5B11-F9BB-4869-F962
+    // uses-cert: stamp GOLD 18B3-2F5D-C5E8-7DAF
     ProbeRequest(core::GpioNumber gpio, core::PinLevel level,
                  ProbeDuration duration) noexcept
         : gpio_(gpio), level_(level), duration_(duration)

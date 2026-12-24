@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 35CB-A026-A0C9-6EC4
+// uses-cert: stamp-file GOLD F1EF-0494-2458-AB58
 /// @file
 /// The question to the site until its yes, and the consent the yes gives.
 
@@ -8,7 +8,7 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD 1666-1015-E8FE-2025
+// uses-cert: stamp GOLD 691B-25C6-C0BA-6E7A
 SiteConsentHook::SiteConsentHook(SiteConsentParts parts) noexcept
     : parts_(parts)
 {
@@ -17,7 +17,7 @@ SiteConsentHook::SiteConsentHook(SiteConsentParts parts) noexcept
 /// Asking or Ready already means an image on trial and a board that is
 /// connected: a Valid image reads Confirmed, and the cycle publishes neither
 /// for a board that is not connected. A digest that failed stays Withheld.
-// uses-cert: stamp GOLD 476E-ED8B-4B67-CF57
+// uses-cert: stamp GOLD CEA6-73F2-2D82-DC3E
 void SiteConsentHook::askUntilApproved()
 {
     const ConfirmStage stage = parts_.progress.stage();
@@ -32,7 +32,7 @@ void SiteConsentHook::askUntilApproved()
 }
 
 /// The failure is kept like a digest: there is no second read.
-// uses-cert: stamp GOLD 5A81-CE51-B6A0-F3AC
+// uses-cert: stamp GOLD 73D7-0F2D-A3DB-59ED
 void SiteConsentHook::readDigestOnce()
 {
     if (!digest_) {
@@ -40,7 +40,7 @@ void SiteConsentHook::readDigestOnce()
     }
 }
 
-// uses-cert: stamp GOLD AB42-8D38-A3AD-1C88
+// uses-cert: stamp GOLD A589-54F7-9C2B-7688
 SiteAnswer SiteConsentHook::answer() const noexcept
 {
     return answer_;
@@ -48,7 +48,7 @@ SiteAnswer SiteConsentHook::answer() const noexcept
 
 /// The first yes ends the questions, so that it can give the consent only
 /// once, whatever happens to the consent afterwards.
-// uses-cert: stamp GOLD C9B1-A403-3F32-62F0
+// uses-cert: stamp GOLD D373-7927-93E1-9282
 void SiteConsentHook::keep(ApprovalVerdict verdict)
 {
     const auto scope = scopeOf(verdict);
@@ -62,7 +62,7 @@ void SiteConsentHook::keep(ApprovalVerdict verdict)
 
 /// The consent changes while the progress is held, as for the POST; the read
 /// of the image and of the site are made before, so they never hold the route.
-// uses-cert: stamp GOLD A810-24E5-FE42-996F
+// uses-cert: stamp GOLD 1AC3-3C5D-AE98-8F5B
 void SiteConsentHook::give(ConsentScope scope)
 {
     const auto held = parts_.progress.hold();
@@ -75,7 +75,7 @@ void SiteConsentHook::give(ConsentScope scope)
                                              : SiteAnswer::Approved;
 }
 
-// uses-cert: stamp GOLD 7CDC-8488-D5E3-10AB
+// uses-cert: stamp GOLD 68D8-7F83-B457-DED9
 std::optional<ConsentScope> scopeOf(ApprovalVerdict verdict) noexcept
 {
     switch (verdict) {
@@ -88,7 +88,7 @@ std::optional<ConsentScope> scopeOf(ApprovalVerdict verdict) noexcept
     }
 }
 
-// uses-cert: stamp GOLD BD88-4BCC-B843-1BBA
+// uses-cert: stamp GOLD 6021-2F2B-1ABB-78AA
 std::string_view siteAnswerName(SiteAnswer answer) noexcept
 {
     if (answer == SiteAnswer::Approved) {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D02A-6D65-5D43-0421
+// uses-cert: stamp-file GOLD 852A-FB70-6F9B-886E
 /// @file
 /// The meters of the HTTP layer over the last sweep of the DSP task.
 #pragma once
@@ -16,11 +16,11 @@ namespace dsp_ports {
 /// Answers from the published sweep and never touches the bus. Every call,
 /// answered or not, notes the demand that makes the DSP task sweep: the
 /// first call after a pause finds no recent sweep.
-// uses-cert: stamp GOLD 3DA5-2876-1A39-CF61
+// uses-cert: stamp GOLD 405D-5BF2-B6C7-5EF6
 class LevelMetersAdapter final : public api::ILevelMeters {
 public:
     /// All three must outlive the adapter.
-    // uses-cert: stamp GOLD 40EE-832C-870C-812F
+    // uses-cert: stamp GOLD AFBC-85D5-E88D-1506
     LevelMetersAdapter(const dsp::AudioSnapshot& snapshot,
                        dsp::MeterDemand& demand,
                        const dsp::IDspClock& clock) noexcept

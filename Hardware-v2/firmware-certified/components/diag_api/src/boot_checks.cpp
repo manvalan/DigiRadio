@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E1C4-58BA-9AFE-5759
+// uses-cert: stamp-file GOLD 9AFF-9E2E-6D1D-EADD
 /// @file
 /// Translation of the boot self-test report into the views of the API.
 
@@ -13,7 +13,7 @@ namespace diag {
 namespace {
 
 /// The API word for a result of the boot self-test.
-// uses-cert: stamp GOLD 46F4-0CB9-8AA1-FED3
+// uses-cert: stamp GOLD 9F67-43D5-D970-4A58
 api::CheckOutcome apiResultOf(boot::CheckResult result) noexcept
 {
     switch (result) {
@@ -29,7 +29,7 @@ api::CheckOutcome apiResultOf(boot::CheckResult result) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD F50F-321B-1516-E37A
+// uses-cert: stamp GOLD BACE-E8F7-AEDE-FAC8
 std::vector<api::DiagCheck> bootChecks(const boot::SelfTestReport& report)
 {
     std::vector<api::DiagCheck> views;

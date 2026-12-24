@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 275A-FD72-FF71-E78C
+// uses-cert: stamp-file GOLD 12CD-AB8C-A283-1521
 /// @file
 /// The calls of the SPI master driver on one host.
 #pragma once
@@ -11,7 +11,7 @@ namespace platform {
 
 /// One SPI host as its driver offers it. Not safe across tasks: its single
 /// owner is SharedSpiBus.
-// uses-cert: stamp GOLD 058F-3C67-E1FF-932A
+// uses-cert: stamp GOLD 375A-D7F4-FB8D-FF77
 class ISpiHostApi {
 public:
     /// Lets the concrete driver release its resources.

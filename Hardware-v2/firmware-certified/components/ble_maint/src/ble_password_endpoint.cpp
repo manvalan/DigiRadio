@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1A49-ACCE-FFD0-744F
+// uses-cert: stamp-file GOLD 02F8-B2D7-8958-DF3E
 /// @file
 /// Password endpoint: parse, ask the policy, build the record, save it.
 
@@ -31,14 +31,14 @@ static_assert(kRequestAnswers.size() == kRequestErrors,
               "one answer for each error of the request");
 
 /// The stored record, or null when there is none.
-// uses-cert: stamp GOLD 9ECB-80D5-B376-EAB4
+// uses-cert: stamp GOLD A2E6-D171-3788-F151
 const PasswordRecord* recordOf(const std::optional<PasswordRecord>& stored)
 {
     return stored ? &*stored : nullptr;
 }
 
 /// The current password of the request, or null when it gave none.
-// uses-cert: stamp GOLD A2F8-39A5-E873-15BC
+// uses-cert: stamp GOLD CFFE-6CB2-E073-E6E0
 const MaintenancePassword* currentOf(const PasswordRequest& request)
 {
     return request.current ? &*request.current : nullptr;
@@ -46,7 +46,7 @@ const MaintenancePassword* currentOf(const PasswordRequest& request)
 
 /// The refusal of stored bytes this firmware cannot use, when nobody is at
 /// the board to replace them.
-// uses-cert: stamp GOLD A92B-A6A5-0E38-D8CF
+// uses-cert: stamp GOLD B197-853D-6EA9-F7B9
 PasswordAnswer refusalOf(StoreError error)
 {
     return error == StoreError::NewerVersion ? PasswordAnswer::RecordNewer
@@ -55,13 +55,13 @@ PasswordAnswer refusalOf(StoreError error)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 9ECA-063C-F789-5EB5
+// uses-cert: stamp GOLD 3875-E9E3-FFDB-3E99
 BlePasswordEndpoint::BlePasswordEndpoint(const PasswordEndpointParts& parts)
     : parts_(parts), policy_(parts.check)
 {
 }
 
-// uses-cert: stamp GOLD 9AB1-5920-4B46-93B0
+// uses-cert: stamp GOLD 1ECC-B964-54AC-FEE8
 boot::HttpResponse BlePasswordEndpoint::handle(
     const boot::HttpRequest& request)
 {
@@ -76,7 +76,7 @@ boot::HttpResponse BlePasswordEndpoint::handle(
     return change(*parsed);
 }
 
-// uses-cert: stamp GOLD F832-7AE0-98C9-621F
+// uses-cert: stamp GOLD A00D-B236-4C4D-49A5
 boot::HttpResponse BlePasswordEndpoint::change(const PasswordRequest& request)
 {
     const auto loaded = parts_.store.load();
@@ -91,7 +91,7 @@ boot::HttpResponse BlePasswordEndpoint::change(const PasswordRequest& request)
     return decide(request, stored);
 }
 
-// uses-cert: stamp GOLD 2799-F194-1D4A-1AD0
+// uses-cert: stamp GOLD 4C23-FC10-E861-F197
 boot::HttpResponse BlePasswordEndpoint::decide(
     const PasswordRequest& request, const std::optional<PasswordRecord>& stored)
 {
@@ -105,7 +105,7 @@ boot::HttpResponse BlePasswordEndpoint::decide(
     return verdict(request, stored);
 }
 
-// uses-cert: stamp GOLD 973A-72AD-059C-FDBC
+// uses-cert: stamp GOLD 8256-C4D5-6D7A-C72C
 boot::HttpResponse BlePasswordEndpoint::verdict(
     const PasswordRequest& request, const std::optional<PasswordRecord>& stored)
 {
@@ -122,7 +122,7 @@ boot::HttpResponse BlePasswordEndpoint::verdict(
     return answerResponse(PasswordAnswer::WrongCurrent);
 }
 
-// uses-cert: stamp GOLD A4DA-2DAB-4A42-4AFB
+// uses-cert: stamp GOLD B278-9515-F5BE-1240
 boot::HttpResponse BlePasswordEndpoint::storePassword(
     const MaintenancePassword& password)
 {

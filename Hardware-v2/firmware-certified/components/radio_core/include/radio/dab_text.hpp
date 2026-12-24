@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 953B-7D30-2A1C-4F75
+// uses-cert: stamp-file GOLD E694-3045-8F72-87B6
 /// @file
 /// Decoding of the bytes of a DAB text into characters and into UTF-8.
 #pragma once
@@ -16,7 +16,7 @@ namespace radio {
 
 /// The characters of a text, control codes included: what the positions of
 /// DL Plus count.
-// uses-cert: stamp GOLD 1F52-F45E-C0AF-F214
+// uses-cert: stamp GOLD 7F62-8258-818C-737E
 class CodePoints {
 public:
     /// Adds a character; ignored when full.
@@ -41,7 +41,7 @@ private:
 
 /// The characters as text to show, cut between characters at N bytes.
 template <std::size_t N>
-// uses-cert: stamp GOLD 553B-E446-9468-D5C0
+// uses-cert: stamp GOLD 7D27-F4C2-93E7-14AE
 [[nodiscard]] Utf8Text<N> toUtf8(std::span<const char32_t> points) noexcept
 {
     Utf8Text<N> text;
@@ -55,7 +55,7 @@ template <std::size_t N>
 
 /// The bytes of a DAB text as text to show.
 template <std::size_t N>
-// uses-cert: stamp GOLD 0056-241B-9A9B-E067
+// uses-cert: stamp GOLD A5A4-D3C1-256C-7850
 [[nodiscard]] Utf8Text<N> decodeText(std::span<const std::byte> raw,
                                      DabCharset charset) noexcept
 {

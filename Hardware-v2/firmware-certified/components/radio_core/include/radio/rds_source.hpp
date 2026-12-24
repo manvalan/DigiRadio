@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AAFF-C9E6-B55E-1912
+// uses-cert: stamp-file GOLD B4D3-DC51-E39C-28CC
 /// @file
 /// Port to the published RDS.
 #pragma once
@@ -9,7 +9,7 @@
 namespace radio {
 
 /// The RDS as last published; reading it asks nothing of the radio.
-// uses-cert: stamp GOLD 9E2E-B144-DBA4-7813
+// uses-cert: stamp GOLD D993-60D4-40A7-B6E6
 class IRdsSource {
 public:
     /// Lets the concrete source release its resources.

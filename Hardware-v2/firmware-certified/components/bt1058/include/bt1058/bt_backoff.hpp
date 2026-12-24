@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 724A-8495-9134-709C
+// uses-cert: stamp-file GOLD C218-3AD4-E296-2199
 /// @file
 /// The growing pauses between the tries on a module that does not answer.
 #pragma once
@@ -11,7 +11,7 @@ namespace bt1058 {
 
 /// Counts the failures in a row and gives the pause of kBtRetryPausesMs
 /// that goes with them.
-// uses-cert: stamp GOLD D396-D814-BDC7-C674
+// uses-cert: stamp GOLD 1F94-67E7-7C1B-ED1F
 class BtBackoff {
 public:
     /// One more failure in a row.

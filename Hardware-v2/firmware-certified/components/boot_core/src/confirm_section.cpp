@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 589F-ACCE-8091-8CC3
+// uses-cert: stamp-file GOLD BD9F-7A45-C2B0-D512
 /// @file
 /// Health section of the confirmation.
 
@@ -13,7 +13,7 @@ namespace boot {
 namespace {
 
 /// The scope of the consent and what the trial waits for.
-// uses-cert: stamp GOLD B235-1FAA-2D8E-2573
+// uses-cert: stamp GOLD D929-C6B4-4B72-0411
 void addTrialState(JsonObjectBuilder& json, const ConfirmReadings& readings,
                    core::Instant<core::ms> now)
 {
@@ -28,20 +28,20 @@ void addTrialState(JsonObjectBuilder& json, const ConfirmReadings& readings,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 6119-FE6D-2662-9803
+// uses-cert: stamp GOLD 1D6B-7856-A04C-B1B3
 ConfirmSection::ConfirmSection(ConfirmReadings readings,
                                const core::IMonotonicClock& clock) noexcept
     : readings_(readings), clock_(clock)
 {
 }
 
-// uses-cert: stamp GOLD C57E-6632-A652-7C3C
+// uses-cert: stamp GOLD 0932-A287-B200-2351
 SectionName ConfirmSection::name() const
 {
     return SectionName::fixed(kJsonConfirmField);
 }
 
-// uses-cert: stamp GOLD 5E31-2348-766C-2B96
+// uses-cert: stamp GOLD BA2B-DDC6-4E65-1357
 std::optional<SectionValue> ConfirmSection::renderValue() const
 {
     const core::Delay<core::s> matured = readings_.window.matured(clock_.now());

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3AD8-D90A-6191-FCD3
+// uses-cert: stamp-file GOLD C748-200B-E66D-2BF8
 /// @file
 /// A small strict reader of one flat JSON object, to prove that the status is
 /// whole: strings closed and without escapes, plain numbers and literals.
@@ -11,7 +11,7 @@
 namespace ble_maint_test {
 
 /// Drops the token from the start of the text; false when it is not there.
-// uses-cert: stamp GOLD 8FB9-46A8-180F-DED3
+// uses-cert: stamp GOLD 3625-4891-CD7B-C9C2
 inline bool eat(std::string_view& rest, std::string_view token)
 {
     if (!rest.starts_with(token)) {
@@ -22,7 +22,7 @@ inline bool eat(std::string_view& rest, std::string_view token)
 }
 
 /// Drops one quoted string of printable characters.
-// uses-cert: stamp GOLD DBCB-BDFA-7AF2-98CA
+// uses-cert: stamp GOLD 1F6C-AED9-F0CB-8FD6
 inline bool eatString(std::string_view& rest)
 {
     if (!eat(rest, "\"")) {
@@ -40,7 +40,7 @@ inline bool eatString(std::string_view& rest)
 }
 
 /// Drops one number, with an optional minus sign.
-// uses-cert: stamp GOLD D5DF-4600-8F7E-71A9
+// uses-cert: stamp GOLD 76AF-188D-BD8F-9549
 inline bool eatNumber(std::string_view& rest)
 {
     eat(rest, "-");
@@ -53,7 +53,7 @@ inline bool eatNumber(std::string_view& rest)
 }
 
 /// Drops one value: a string, a literal or a number.
-// uses-cert: stamp GOLD ADDE-758D-D033-A927
+// uses-cert: stamp GOLD 4F9B-2C6D-BC13-7A57
 inline bool eatValue(std::string_view& rest)
 {
     if (rest.starts_with('"')) {
@@ -64,14 +64,14 @@ inline bool eatValue(std::string_view& rest)
 }
 
 /// Drops one member: name, colon and value.
-// uses-cert: stamp GOLD F234-5C69-22BC-B8D4
+// uses-cert: stamp GOLD C6B7-5A1D-89E9-96FC
 inline bool eatMember(std::string_view& rest)
 {
     return eatString(rest) && eat(rest, ":") && eatValue(rest);
 }
 
 /// True when the whole text is one flat object with at least one member.
-// uses-cert: stamp GOLD 697C-668B-2DBE-7294
+// uses-cert: stamp GOLD 9483-2BF5-4E35-F677
 inline bool isFlatJsonObject(std::string_view text)
 {
     if (!eat(text, "{") || !eatMember(text)) {

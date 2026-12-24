@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6224-9AB8-36DD-CD01
+// uses-cert: stamp-file GOLD 169C-C69C-9B20-3B8B
 /// @file
 /// Values of the local clock: the fields of a local time and the time of
 /// Rome.

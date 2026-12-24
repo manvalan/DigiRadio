@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B61F-93F7-E462-26F7
+// uses-cert: stamp-file GOLD CD8A-EB56-CE42-9A69
 /// @file
 /// Trial of the running image: the image state first, then the published
 /// window and checks.
@@ -22,7 +22,7 @@ constexpr auto kWaitingWords = std::to_array<std::string_view>(
      kJsonWaitingSite});
 
 /// The first thing missing of a trial on its way.
-// uses-cert: stamp GOLD E32B-FBCF-6836-153F
+// uses-cert: stamp GOLD 7CBA-3EAD-6C34-C3D8
 TrialWaiting waitingOf(const TrialSnapshot& trial) noexcept
 {
     if (trial.audio < trial.required) {
@@ -33,7 +33,7 @@ TrialWaiting waitingOf(const TrialSnapshot& trial) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 1E7C-A22B-20EA-D2A3
+// uses-cert: stamp GOLD 036D-6D2A-1AAC-F575
 TrialSnapshot trialSnapshot(const AnalogOnWindow& window,
                             const ConfirmProgress& progress,
                             core::Instant<core::ms> now)
@@ -48,7 +48,7 @@ TrialSnapshot trialSnapshot(const AnalogOnWindow& window,
     return trial;
 }
 
-// uses-cert: stamp GOLD F6DA-B14C-EC10-FFB1
+// uses-cert: stamp GOLD E6AA-69CC-A726-F87A
 std::string_view trialWaitingName(TrialWaiting waiting) noexcept
 {
     return kWaitingWords[std::to_underlying(waiting)];

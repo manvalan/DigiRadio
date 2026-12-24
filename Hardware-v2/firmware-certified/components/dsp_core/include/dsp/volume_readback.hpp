@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FB9F-33C5-5046-666F
+// uses-cert: stamp-file GOLD 5ED9-EC3A-BEBD-1B70
 /// @file
 /// Query of the master volume the chip holds. It writes nothing.
 #pragma once
@@ -11,7 +11,7 @@
 namespace dsp {
 
 /// Volume of each master channel, in dB.
-// uses-cert: stamp GOLD 0E7A-0C20-C21D-E4A0
+// uses-cert: stamp GOLD 863A-1762-A7B8-52B7
 struct ChannelLevels {
     /// Left channel.
     double leftDb;

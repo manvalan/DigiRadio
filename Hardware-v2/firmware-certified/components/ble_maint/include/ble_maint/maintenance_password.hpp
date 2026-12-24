@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FE0D-BAEC-9076-2CF5
+// uses-cert: stamp-file GOLD A44F-4360-46BD-7B90
 /// @file
 /// Maintenance password received over BLE: parsed once, then guarded.
 #pragma once
@@ -25,7 +25,7 @@ enum class PasswordError {
 /// A maintenance password that is valid by construction. It is move-only,
 /// can be read only through reveal(), and erases its bytes when destroyed,
 /// so that it never leaks through a copy, a stream or a log.
-// uses-cert: stamp GOLD 0B79-9A46-C6A1-15B6
+// uses-cert: stamp GOLD B936-1C24-03D3-2306
 class MaintenancePassword {
 public:
     /// Parses the text; refuses it when its length or alphabet is wrong.

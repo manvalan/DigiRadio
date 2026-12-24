@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3913-46E0-C658-FFCD
+// uses-cert: stamp-file GOLD B611-140C-719E-5906
 /// @file
 /// Writes the two records of the password of the board, both or neither.
 #pragma once
@@ -12,7 +12,7 @@
 namespace ble_maint {
 
 /// Where the two records live. Every member must outlive the writer.
-// uses-cert: stamp GOLD 1D58-83EA-2F7C-CD95
+// uses-cert: stamp GOLD 5F0C-55B3-750D-9A01
 struct BoardPasswordParts {
     /// Record of the maintenance link: the SRP verifier.
     IPasswordStore& records;
@@ -27,7 +27,7 @@ struct BoardPasswordParts {
 /// that a refused request leaves nothing new. A power cut between the two
 /// writes leaves the new secret with the old record: the same request, sent
 /// again, completes it.
-// uses-cert: stamp GOLD 5853-04F9-336E-81CA
+// uses-cert: stamp GOLD F5D5-97F9-6DB4-206B
 class BoardPasswordWriter final {
 public:
     /// Writes through the given parts.

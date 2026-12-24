@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C54F-1DE5-7A8D-0791
+// uses-cert: stamp-file GOLD AAD0-D1CB-7816-3365
 /// @file
 /// The receptions at the edges of the score, and what they earn.
 #pragma once
@@ -10,7 +10,7 @@
 namespace radio_test {
 
 /// A DAB reception and the score it earns.
-// uses-cert: stamp GOLD 6EDD-9BBA-AA09-FCC5
+// uses-cert: stamp GOLD 01A3-7897-21A8-840D
 struct DabScoreCase {
     int fic;
     int cnr;
@@ -31,7 +31,7 @@ constexpr DabScoreCase kDabScoreCases[] = {
 };
 
 /// An FM reception and the score it earns.
-// uses-cert: stamp GOLD 4FED-DA5D-2766-DA3A
+// uses-cert: stamp GOLD 3C3F-8007-1F7E-74F3
 struct FmScoreCase {
     std::int8_t snr;
     std::int8_t rssi;

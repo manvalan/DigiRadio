@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2BD8-F8B7-DEB9-C9EE
+// uses-cert: stamp-file GOLD A087-76AA-4672-C215
 /// @file
 /// Expected values of the bridge session, exchange and server tests.
 #pragma once

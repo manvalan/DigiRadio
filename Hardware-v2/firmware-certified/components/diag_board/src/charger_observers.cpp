@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0137-B43A-BC29-2781
+// uses-cert: stamp-file GOLD 9527-00B6-8452-AFAF
 /// @file
 /// Fan out of a charger reading.
 
@@ -6,7 +6,7 @@
 
 namespace diag {
 
-// uses-cert: stamp GOLD 7FCC-CCD2-536E-E81F
+// uses-cert: stamp GOLD 15B3-A51C-85E4-747C
 void ChargerObservers::onStatus(
     const platform::PlatformResult<power::ChargerStatus>& status,
     std::uint32_t nowMs)

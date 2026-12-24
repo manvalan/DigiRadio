@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0C63-3743-7ADD-79C4
+// uses-cert: stamp-file GOLD 26A4-4570-97F7-13FE
 /// @file
 /// Release of the analog pins.
 #include "platform/analog_pins.hpp"
@@ -7,7 +7,7 @@
 
 namespace platform {
 
-// uses-cert: stamp GOLD 321C-8484-FEB5-A4E1
+// uses-cert: stamp GOLD 9E8E-7343-370E-CB43
 AnalogPins AnalogPins::fromSource(IPinSource& source) noexcept
 {
     AnalogPins pins;
@@ -17,7 +17,7 @@ AnalogPins AnalogPins::fromSource(IPinSource& source) noexcept
     return pins;
 }
 
-// uses-cert: stamp GOLD 2590-F045-DF4E-0858
+// uses-cert: stamp GOLD 7119-9BE8-2360-1143
 PlatformStatus AnalogPins::release()
 {
     PlatformStatus first{};

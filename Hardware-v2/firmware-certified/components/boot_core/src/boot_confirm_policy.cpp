@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7B03-D905-9537-5C4F
+// uses-cert: stamp-file GOLD 3B4E-8D5E-3782-3F0F
 /// @file
 /// Rules that turn the health and the self-test into a boot decision.
 
@@ -13,7 +13,7 @@ namespace boot {
 namespace {
 
 /// A fault that waiting cannot fix: the image must be rejected at once.
-// uses-cert: stamp GOLD 39A8-35A8-A552-0FC3
+// uses-cert: stamp GOLD CB81-742E-89F6-9B3A
 bool hasFault(const HealthSnapshot& health,
               const SelfTestReport& report) noexcept
 {
@@ -23,7 +23,7 @@ bool hasFault(const HealthSnapshot& health,
 }
 
 /// Wi-Fi and HTTP are both up; the history itself is checked elsewhere.
-// uses-cert: stamp GOLD 7A72-3D54-7CE0-54D4
+// uses-cert: stamp GOLD A8D3-BE46-CC97-871E
 bool isConnected(const HealthSnapshot& health) noexcept
 {
     return health.wifiConnected && health.httpResponding;
@@ -31,14 +31,14 @@ bool isConnected(const HealthSnapshot& health) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 5E3A-89EC-3779-D705
+// uses-cert: stamp GOLD FB79-9E78-C370-0223
 BootConfirmPolicy::BootConfirmPolicy(
     core::Delay<core::s> analogWindow) noexcept
     : analogWindow_(std::max(analogWindow, kConfirmAnalogWindow))
 {
 }
 
-// uses-cert: stamp GOLD 9A41-28A3-5476-A230
+// uses-cert: stamp GOLD 3F77-B438-67C8-6EB5
 ConfirmDecision BootConfirmPolicy::evaluate(
     const HealthSnapshot& health, const SelfTestReport& report,
     const ConfirmEvidence& evidence) const noexcept
@@ -53,7 +53,7 @@ ConfirmDecision BootConfirmPolicy::evaluate(
     return ConfirmDecision::Wait;
 }
 
-// uses-cert: stamp GOLD 54EA-FA79-21B9-1D07
+// uses-cert: stamp GOLD 579F-230F-5B5C-DEB5
 bool BootConfirmPolicy::isReady(const HealthSnapshot& health,
                                 const SelfTestReport& report,
                                 const ConfirmEvidence& evidence) const noexcept
@@ -61,7 +61,7 @@ bool BootConfirmPolicy::isReady(const HealthSnapshot& health,
     return meets(health, report, evidence, analogWindow_);
 }
 
-// uses-cert: stamp GOLD 5E34-0480-8EFC-84EE
+// uses-cert: stamp GOLD B2C8-852C-E4A8-4F76
 bool BootConfirmPolicy::isReadyToAsk(
     const HealthSnapshot& health, const SelfTestReport& report,
     const ConfirmEvidence& evidence) const noexcept
@@ -69,7 +69,7 @@ bool BootConfirmPolicy::isReadyToAsk(
     return meets(health, report, evidence, kReleaseAnalogWindow);
 }
 
-// uses-cert: stamp GOLD FE89-0F19-3490-9BE6
+// uses-cert: stamp GOLD 8F0B-2696-F1D3-41DD
 core::Delay<core::s> BootConfirmPolicy::windowOf(
     ConsentScope scope) const noexcept
 {
@@ -78,7 +78,7 @@ core::Delay<core::s> BootConfirmPolicy::windowOf(
 }
 
 /// The same conditions for both windows: a NotRun check never passes.
-// uses-cert: stamp GOLD 9473-DE43-F5E3-DD07
+// uses-cert: stamp GOLD FD82-49A0-F105-44F4
 bool BootConfirmPolicy::meets(const HealthSnapshot& health,
                               const SelfTestReport& report,
                               const ConfirmEvidence& evidence,

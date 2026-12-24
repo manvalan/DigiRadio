@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9284-C5F0-4FA4-4A0F
+// uses-cert: stamp-file GOLD FBA3-FFBA-2986-AD27
 /// @file
 /// Construction of the platform groups, without any I/O but the bus open.
 
@@ -7,7 +7,7 @@
 namespace firmware {
 
 /// The open is the only I/O, and it runs in the start step.
-// uses-cert: stamp GOLD AB0A-71E7-42BC-601E
+// uses-cert: stamp GOLD ECB1-7F43-9603-97C9
 OpenedI2cBus::OpenedI2cBus(const platform_shell::I2cBusPins& pins)
     : result(platform_shell::IdfI2cBus::open(pins))
 {
@@ -15,7 +15,7 @@ OpenedI2cBus::OpenedI2cBus(const platform_shell::I2cBusPins& pins)
 
 /// The boot asks for the highest safe limit; the charge stays off until
 /// the charge keeper decides. The gauge shares the bus of the charger.
-// uses-cert: stamp GOLD 07FE-A7EF-4990-E179
+// uses-cert: stamp GOLD D67E-9440-0365-F4D9
 ChargeSide::ChargeSide(platform::AnalogGate& gate, platform::II2cBus& bus)
     : charger(bus),
       limit(*power::ChargeLimit::make(power::kMaxCharge)),
@@ -28,7 +28,7 @@ ChargeSide::ChargeSide(platform::AnalogGate& gate, platform::II2cBus& bus)
 }
 
 /// The EEPROM waits with the ESP-IDF clock and gives the processor away.
-// uses-cert: stamp GOLD 488F-F900-AA21-32F9
+// uses-cert: stamp GOLD E08E-F2FD-2CD6-4796
 MemorySide::MemorySide(platform::II2cBus& bus)
     : clock(), yield(), eeprom(storage::Eeprom24::Parts{bus, clock, yield})
 {
@@ -36,7 +36,7 @@ MemorySide::MemorySide(platform::II2cBus& bus)
 
 /// The gate is built over the switch and the pins; the drivers over the
 /// late bus, so nothing here touches a pin or the bus.
-// uses-cert: stamp GOLD 35AC-E97C-BCCA-772C
+// uses-cert: stamp GOLD 8044-15B0-E3B1-E3F2
 PlatformSide::PlatformSide()
     : enable(platform::kPinEnableAnalog),
       rails(enable),

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CC9D-EBBE-7580-55BD
+// uses-cert: stamp-file GOLD 08E6-0DA8-8607-1286
 /// @file
 /// Reading of GET_DIGITAL_SERVICE_DATA.
 
@@ -13,7 +13,7 @@ namespace radio {
 namespace {
 
 /// The payload of a reply that holds a whole header.
-// uses-cert: stamp GOLD AE8F-D648-01B2-245C
+// uses-cert: stamp GOLD E694-5141-6DCC-F59D
 RadioResult<std::span<const std::uint8_t>> headerOf(
     const SiReply& reply) noexcept
 {
@@ -24,7 +24,7 @@ RadioResult<std::span<const std::uint8_t>> headerOf(
 }
 
 /// The fields of the header that must be one of a few values.
-// uses-cert: stamp GOLD 9CEC-CF81-E5D1-E7E1
+// uses-cert: stamp GOLD BC94-33F8-8775-8A78
 RadioResult<ServiceDataBlock> kindOf(
     std::span<const std::uint8_t> bytes) noexcept
 {
@@ -42,7 +42,7 @@ RadioResult<ServiceDataBlock> kindOf(
 }
 
 /// Adds who sent the block and which part of its object it is.
-// uses-cert: stamp GOLD 9041-5215-BA0E-8472
+// uses-cert: stamp GOLD AB36-3F75-5C6E-CE68
 ServiceDataBlock addressed(ServiceDataBlock block,
                            std::span<const std::uint8_t> bytes) noexcept
 {
@@ -56,7 +56,7 @@ ServiceDataBlock addressed(ServiceDataBlock block,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 20B9-E632-3627-937A
+// uses-cert: stamp GOLD 44E1-890C-6C85-A473
 SiCommand takeServiceData(ServiceDataAck ack) noexcept
 {
     const std::uint8_t arg1 =
@@ -64,13 +64,13 @@ SiCommand takeServiceData(ServiceDataAck ack) noexcept
     return withArg1(kOpGetDigitalServiceData, arg1);
 }
 
-// uses-cert: stamp GOLD 95EB-7721-EE02-3E49
+// uses-cert: stamp GOLD BB03-6A3C-8A84-FBAE
 SiCommand peekServiceData() noexcept
 {
     return withArg1(kOpGetDigitalServiceData, kDataStatusOnlyArg);
 }
 
-// uses-cert: stamp GOLD 95C1-500F-47F6-A5FB
+// uses-cert: stamp GOLD 069B-41B0-8038-BCB2
 RadioResult<QueueStatus> parseQueueStatus(const SiReply& reply) noexcept
 {
     return headerOf(reply).transform(
@@ -81,7 +81,7 @@ RadioResult<QueueStatus> parseQueueStatus(const SiReply& reply) noexcept
         });
 }
 
-// uses-cert: stamp GOLD 678F-FF6F-803A-441D
+// uses-cert: stamp GOLD 81DB-8D95-FFE2-2ADF
 RadioResult<std::size_t> blockReplyBytes(const SiReply& header) noexcept
 {
     return headerOf(header).transform(
@@ -90,7 +90,7 @@ RadioResult<std::size_t> blockReplyBytes(const SiReply& header) noexcept
         });
 }
 
-// uses-cert: stamp GOLD 0E73-D617-FA25-DCA0
+// uses-cert: stamp GOLD A7D9-F6A3-8B86-B2A7
 RadioResult<std::optional<ServiceDataBlock>> parseServiceBlock(
     const SiReply& reply) noexcept
 {

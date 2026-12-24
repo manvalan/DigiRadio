@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6E19-D30A-B169-771A
+// uses-cert: stamp-file GOLD 2A61-1539-F571-30FE
 /// @file
 /// Tests of the stored form of the alarms.
 #include <gtest/gtest.h>
@@ -23,7 +23,7 @@ using svc::AlarmSchedule;
 using svc::AlarmScheduleCodec;
 
 /// An alarm with no value left at its default.
-// uses-cert: stamp GOLD EE1E-BBF3-B2E6-25D5
+// uses-cert: stamp GOLD 6CBD-A67A-73C0-D746
 svc::Alarm radioAlarm(svc::TuneTarget station)
 {
     svc::AlarmSpec spec;
@@ -37,7 +37,7 @@ svc::Alarm radioAlarm(svc::TuneTarget station)
 }
 
 /// An alarm with no station.
-// uses-cert: stamp GOLD 3D2D-DD5E-B89C-DDE1
+// uses-cert: stamp GOLD FB30-ED2A-83B7-9220
 svc::Alarm offAlarm()
 {
     svc::AlarmSpec spec;
@@ -46,7 +46,7 @@ svc::Alarm offAlarm()
 }
 
 /// A schedule with that many alarms, FM, DAB and off in turn.
-// uses-cert: stamp GOLD 95A9-B5F9-B921-09F2
+// uses-cert: stamp GOLD B60E-4667-2862-412C
 AlarmSchedule scheduleOf(std::size_t count)
 {
     const std::vector<svc::Alarm> kinds{
@@ -60,7 +60,7 @@ AlarmSchedule scheduleOf(std::size_t count)
     return schedule;
 }
 
-// uses-cert: stamp GOLD 55AA-B6ED-0E2D-04D7
+// uses-cert: stamp GOLD BC25-190A-B647-4622
 TEST(AlarmScheduleCodec, WritesVersionCountRecordsAndChecksum)
 {
     const auto bytes = AlarmScheduleCodec::encode(scheduleOf(2));
@@ -73,7 +73,7 @@ TEST(AlarmScheduleCodec, WritesVersionCountRecordsAndChecksum)
 }
 
 /// The bytes with their CRC-32 written again.
-// uses-cert: stamp GOLD 3F7A-F43B-EBB9-6BAE
+// uses-cert: stamp GOLD 9802-CE96-B70C-CD5F
 std::vector<std::uint8_t> resealed(std::vector<std::uint8_t> bytes)
 {
     bytes.resize(bytes.size() - kChecksumBytes);
@@ -82,7 +82,7 @@ std::vector<std::uint8_t> resealed(std::vector<std::uint8_t> bytes)
 }
 
 /// Why the bytes are refused, or nothing when they are read.
-// uses-cert: stamp GOLD DB9F-644E-D413-0E55
+// uses-cert: stamp GOLD B457-D8B9-0E03-041F
 std::optional<svc::AlarmBlobError> refusal(
     const std::vector<std::uint8_t>& bytes)
 {
@@ -91,7 +91,7 @@ std::optional<svc::AlarmBlobError> refusal(
 }
 
 /// The bytes of two alarms with one byte changed and the CRC-32 right.
-// uses-cert: stamp GOLD 9511-D421-CEAA-F7AE
+// uses-cert: stamp GOLD EA1F-4C20-9378-A9F5
 std::vector<std::uint8_t> changed(std::size_t offset, std::uint8_t value)
 {
     auto bytes = AlarmScheduleCodec::encode(scheduleOf(2));
@@ -99,7 +99,7 @@ std::vector<std::uint8_t> changed(std::size_t offset, std::uint8_t value)
     return resealed(bytes);
 }
 
-// uses-cert: stamp GOLD E2E1-9712-CB72-B92E
+// uses-cert: stamp GOLD EABD-9C90-5157-304D
 TEST(AlarmScheduleCodec, ReadsBackNoneOneAndEightAlarms)
 {
     for (const std::size_t count : {std::size_t{0}, std::size_t{1},
@@ -112,7 +112,7 @@ TEST(AlarmScheduleCodec, ReadsBackNoneOneAndEightAlarms)
     }
 }
 
-// uses-cert: stamp GOLD 2E1E-33FF-156D-C7DA
+// uses-cert: stamp GOLD 9254-039B-54CB-24CE
 TEST(AlarmScheduleCodec, ReadsBackEveryValue)
 {
     const auto read = AlarmScheduleCodec::decode(
@@ -130,14 +130,14 @@ TEST(AlarmScheduleCodec, ReadsBackEveryValue)
     EXPECT_EQ(spec.sound.fadeIn.value(), kLongestFadeSeconds);
 }
 
-// uses-cert: stamp GOLD 8CAE-FEE0-6CFD-35D5
+// uses-cert: stamp GOLD 6E86-B79F-1168-64A8
 TEST(AlarmScheduleCodec, RefusesAnotherVersion)
 {
     EXPECT_EQ(refusal(changed(0, kFutureVersion)),
               svc::AlarmBlobError::UnknownVersion);
 }
 
-// uses-cert: stamp GOLD B69B-2253-19CA-2C2F
+// uses-cert: stamp GOLD A064-152A-0ED3-F77B
 TEST(AlarmScheduleCodec, RefusesBytesThatAreNotAWholeBlob)
 {
     auto bytes = AlarmScheduleCodec::encode(scheduleOf(2));
@@ -148,7 +148,7 @@ TEST(AlarmScheduleCodec, RefusesBytesThatAreNotAWholeBlob)
     EXPECT_EQ(refusal({kWrittenVersion}), svc::AlarmBlobError::Corrupt);
 }
 
-// uses-cert: stamp GOLD EFC5-06C8-51B9-C0E3
+// uses-cert: stamp GOLD 79C2-7B40-57AC-D13A
 TEST(AlarmScheduleCodec, RefusesAWrongChecksum)
 {
     auto bytes = AlarmScheduleCodec::encode(scheduleOf(2));
@@ -156,7 +156,7 @@ TEST(AlarmScheduleCodec, RefusesAWrongChecksum)
     EXPECT_EQ(refusal(bytes), svc::AlarmBlobError::Corrupt);
 }
 
-// uses-cert: stamp GOLD EFD3-51C0-4F69-8160
+// uses-cert: stamp GOLD 44D0-5589-C29A-372D
 TEST(AlarmScheduleCodec, RefusesNineAlarms)
 {
     auto bytes = AlarmScheduleCodec::encode(scheduleOf(kCapacity));
@@ -167,7 +167,7 @@ TEST(AlarmScheduleCodec, RefusesNineAlarms)
     EXPECT_EQ(refusal(resealed(bytes)), svc::AlarmBlobError::Corrupt);
 }
 
-// uses-cert: stamp GOLD C46C-940C-14C7-7E42
+// uses-cert: stamp GOLD F8F9-A5D8-56FA-382B
 TEST(AlarmScheduleCodec, RefusesAnUnknownFlag)
 {
     for (const std::size_t offset :
@@ -177,7 +177,7 @@ TEST(AlarmScheduleCodec, RefusesAnUnknownFlag)
     }
 }
 
-// uses-cert: stamp GOLD 782F-1854-3193-DD27
+// uses-cert: stamp GOLD 4055-AE1F-435B-9018
 TEST(AlarmScheduleCodec, RefusesAWholeListForOneWrongRecord)
 {
     for (const std::size_t offset : {kSecondHourAt, kSecondDaysAt}) {
@@ -192,7 +192,7 @@ TEST(AlarmScheduleCodec, RefusesAWholeListForOneWrongRecord)
 }
 
 /// One alarm with that volume.
-// uses-cert: stamp GOLD 0B17-5A6F-F048-1966
+// uses-cert: stamp GOLD D001-8B3A-438E-A72C
 AlarmSchedule scheduleAt(core::Level<core::ddB> volume)
 {
     svc::AlarmSpec spec = radioAlarm(svc::TuneTarget{kFmKhz}).spec();
@@ -203,7 +203,7 @@ AlarmSchedule scheduleAt(core::Level<core::ddB> volume)
 }
 
 /// The volume of the first alarm held by the bytes, or nothing.
-// uses-cert: stamp GOLD BC25-8DFB-7061-C5C5
+// uses-cert: stamp GOLD 5BE6-5657-34B7-44E9
 std::optional<core::Level<core::ddB>> volumeIn(
     const std::vector<std::uint8_t>& bytes)
 {
@@ -214,7 +214,7 @@ std::optional<core::Level<core::ddB>> volumeIn(
     return read->alarms().front().spec().sound.volume.value();
 }
 
-// uses-cert: stamp GOLD CBBF-5FF6-AA4B-A9AE
+// uses-cert: stamp GOLD C45E-AB04-5C67-F62D
 TEST(AlarmScheduleCodec, ReadsBackTenthsAndTheLoudestVolume)
 {
     for (const auto volume : {kTenthsVolume, kLoudestVolume}) {
@@ -223,7 +223,7 @@ TEST(AlarmScheduleCodec, ReadsBackTenthsAndTheLoudestVolume)
     }
 }
 
-// uses-cert: stamp GOLD 9438-EFEE-CD85-8B17
+// uses-cert: stamp GOLD 29C6-50E3-E651-D5CC
 TEST(AlarmScheduleCodec, RefusesAStoredVolumeAboveTheRange)
 {
     auto bytes = AlarmScheduleCodec::encode(scheduleAt(kLoudestVolume));
@@ -232,13 +232,13 @@ TEST(AlarmScheduleCodec, RefusesAStoredVolumeAboveTheRange)
 }
 
 /// The blob of version 1 kept in the constants.
-// uses-cert: stamp GOLD FC5B-D3D5-F9DC-BF4B
+// uses-cert: stamp GOLD A0A1-3B39-56B7-E1B3
 std::vector<std::uint8_t> firstVersion()
 {
     return {kFirstVersionBlob.begin(), kFirstVersionBlob.end()};
 }
 
-// uses-cert: stamp GOLD 8588-A066-DE99-1ECA
+// uses-cert: stamp GOLD CEC2-7A41-D5E8-5B9E
 TEST(AlarmScheduleCodec, ReadsTheFirstVersionAndWritesTheSecond)
 {
     const auto read = AlarmScheduleCodec::decode(firstVersion());
@@ -251,7 +251,7 @@ TEST(AlarmScheduleCodec, ReadsTheFirstVersionAndWritesTheSecond)
     EXPECT_EQ(AlarmScheduleCodec::encode(*read)[0], kWrittenVersion);
 }
 
-// uses-cert: stamp GOLD B32B-9D46-4C4C-DB2F
+// uses-cert: stamp GOLD 22AD-110C-8ED1-13AA
 TEST(AlarmScheduleCodec, RefusesADamagedBlobOfTheFirstVersion)
 {
     auto flipped = firstVersion();

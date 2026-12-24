@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B637-0B44-0EB6-AB2B
+// uses-cert: stamp-file GOLD E24E-052E-4336-F84D
 /// @file
 /// Translation of the trial snapshot into the view of the version route.
 
@@ -15,7 +15,7 @@ namespace {
 
 /// The diag name of a check: the boot checks have their own, and the last
 /// one is the summary of the peripherals.
-// uses-cert: stamp GOLD A52D-E023-351A-FFDC
+// uses-cert: stamp GOLD 5C94-6EFE-D902-32C0
 const char* nameOf(boot::CheckId check) noexcept
 {
     const auto at = static_cast<std::size_t>(check);
@@ -25,7 +25,7 @@ const char* nameOf(boot::CheckId check) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD E609-D040-C4D5-CA24
+// uses-cert: stamp GOLD 674D-13E1-8435-5F66
 BoardTrialProgress::BoardTrialProgress(
     const boot::AnalogOnWindow& window, const boot::ConfirmProgress& progress,
     const core::IMonotonicClock& clock) noexcept
@@ -34,7 +34,7 @@ BoardTrialProgress::BoardTrialProgress(
 }
 
 std::expected<api::TrialProgressView, api::PortFailure>
-// uses-cert: stamp GOLD C749-FB36-012E-1E68
+// uses-cert: stamp GOLD BCB8-6326-B8CB-7F8C
 BoardTrialProgress::progress() const
 {
     const boot::TrialSnapshot trial =

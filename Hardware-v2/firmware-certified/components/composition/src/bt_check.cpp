@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A835-1372-039F-D9FD
+// uses-cert: stamp-file GOLD E9E4-7294-4829-7B60
 /// @file
 /// The diag check of the Bluetooth module.
 
@@ -13,7 +13,7 @@ namespace composition {
 namespace {
 
 /// Whether the module told an I2S rate that is not the one of the DSP.
-// uses-cert: stamp GOLD 7F6E-08FE-2F87-7152
+// uses-cert: stamp GOLD 0242-C095-9BA3-4469
 bool hasRateMismatch(const boot::BtStatusCell& status)
 {
     const auto rate = status.stream().format.i2s;
@@ -22,14 +22,14 @@ bool hasRateMismatch(const boot::BtStatusCell& status)
 
 }  // namespace
 
-// uses-cert: stamp GOLD B37D-63FD-7330-E145
+// uses-cert: stamp GOLD 5FD1-4410-621C-4EC2
 BtCheck::BtCheck(const boot::BtStatusCell& status,
                  const core::IMonotonicClock& clock) noexcept
     : status_(status), clock_(clock)
 {
 }
 
-// uses-cert: stamp GOLD 06D9-CFAE-268F-479C
+// uses-cert: stamp GOLD AC8B-9D28-E269-22E2
 diag::Reading BtCheck::read() const
 {
     const boot::BtStatus verdict = status_.verdict();

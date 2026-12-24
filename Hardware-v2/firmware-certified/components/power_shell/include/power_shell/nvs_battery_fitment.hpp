@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 07DA-43D4-8E21-8D21
+// uses-cert: stamp-file GOLD 3DF1-F1C9-1499-F710
 /// @file
 /// The declared battery, stored in NVS.
 #pragma once
@@ -16,7 +16,7 @@
 namespace power_shell {
 
 /// The declaration a stored byte means: Yes for kStoredBatteryFitted only.
-// uses-cert: stamp GOLD A0B1-5CD0-A70D-A056
+// uses-cert: stamp GOLD 2265-3FAE-E079-5E3C
 [[nodiscard]] constexpr power::BatteryFitted fitmentOf(
     std::uint8_t stored) noexcept
 {
@@ -25,7 +25,7 @@ namespace power_shell {
 }
 
 /// The byte that stores the declaration.
-// uses-cert: stamp GOLD DD4C-CF76-25BD-2725
+// uses-cert: stamp GOLD 11B7-4637-0D16-DE7F
 [[nodiscard]] constexpr std::uint8_t storedValueOf(
     power::BatteryFitted fitted) noexcept
 {
@@ -35,11 +35,11 @@ namespace power_shell {
 
 /// Keeps the declaration in the platform namespace. load() reads it once at
 /// start-up, after NVS; queries answer from memory, so any task may ask.
-// uses-cert: stamp GOLD 6DBC-F730-3471-5C37
+// uses-cert: stamp GOLD 7CE1-33BB-ECF1-A4F0
 class NvsBatteryFitment final : public power::IBatteryFitment {
 public:
     /// Works through the NVS seam, which outlives the store.
-    // uses-cert: stamp GOLD 6822-2E34-9863-D964
+    // uses-cert: stamp GOLD 5FDC-B6E0-05C4-D160
     explicit NvsBatteryFitment(boot_shell::IEspNvsApi& nvs) noexcept
         : nvs_{nvs}
     {

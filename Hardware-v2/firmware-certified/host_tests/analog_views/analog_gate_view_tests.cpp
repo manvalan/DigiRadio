@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7602-2FA7-95EB-0214
+// uses-cert: stamp-file GOLD 709C-8916-39E6-7D3B
 /// @file
 /// Host tests of the analog ports answered from the gate.
 
@@ -17,10 +17,10 @@ using platform_test::kPowerOn;
 using platform_test::kTurnOf32Bits;
 
 /// Clock whose reading the test sets.
-// uses-cert: stamp GOLD D374-7CA2-E8B6-A965
+// uses-cert: stamp GOLD E337-DFAC-A49A-7DB8
 class FakeClock final : public core::IMonotonicClock {
 public:
-    // uses-cert: stamp GOLD 180F-AAC9-67CD-730A
+    // uses-cert: stamp GOLD 31B1-5F37-B6B3-A184
     [[nodiscard]] core::Instant<core::ms> now() const override
     {
         return uptime;
@@ -30,10 +30,10 @@ public:
 };
 
 /// The view over the fake power domain.
-// uses-cert: stamp GOLD C3B0-96F4-138C-4BC2
+// uses-cert: stamp GOLD 3B69-22F4-0E72-7F42
 struct ViewRig {
     /// Powers the domain on as a person's command would, at the clock time.
-    // uses-cert: stamp GOLD B519-5D22-FE7A-9617
+    // uses-cert: stamp GOLD 592A-0DAC-FEBD-4E65
     void powerOn()
     {
         const auto command = platform::CommandAuthority::fromCommand(
@@ -44,14 +44,14 @@ struct ViewRig {
     }
 
     /// What the gate answers at the clock time.
-    // uses-cert: stamp GOLD 3D78-FE51-7096-30EB
+    // uses-cert: stamp GOLD EC6C-8A74-6A4B-CFC6
     [[nodiscard]] bool pinsUsable() const
     {
         return domain.gate.mayUseAnalogPins(clock.now());
     }
 
     /// What the port of the services answers.
-    // uses-cert: stamp GOLD 7893-1246-C172-4C4A
+    // uses-cert: stamp GOLD DE65-2C5D-E17B-4C87
     [[nodiscard]] bool services() const
     {
         const svc::IAnalogStatus& port = view;
@@ -59,7 +59,7 @@ struct ViewRig {
     }
 
     /// What the port of the DSP answers.
-    // uses-cert: stamp GOLD 5F84-A197-DD87-A831
+    // uses-cert: stamp GOLD 4551-99FA-E571-BDDE
     [[nodiscard]] bool processor() const
     {
         const dsp::IAnalogPower& port = view;
@@ -73,7 +73,7 @@ struct ViewRig {
 
 }  // namespace
 
-// uses-cert: stamp GOLD 5337-C445-4587-5812
+// uses-cert: stamp GOLD 3077-337D-01AB-B75D
 TEST(AnalogGateView, IsOffBeforeAnyCommandAndSwitchesNothing)
 {
     const ViewRig rig;
@@ -83,7 +83,7 @@ TEST(AnalogGateView, IsOffBeforeAnyCommandAndSwitchesNothing)
     EXPECT_TRUE(rig.domain.enable.calls().empty());
 }
 
-// uses-cert: stamp GOLD 2F55-2FCC-DFAA-5AF7
+// uses-cert: stamp GOLD ABB7-896D-E88E-F6C1
 TEST(AnalogGateView, IsOnOnlyOnceTheDomainHasSettled)
 {
     ViewRig rig;
@@ -98,7 +98,7 @@ TEST(AnalogGateView, IsOnOnlyOnceTheDomainHasSettled)
 }
 
 // A failed cut leaves the rail on, as it is in the middle of a shutdown.
-// uses-cert: stamp GOLD 92E7-065C-0990-0534
+// uses-cert: stamp GOLD 0762-6072-71AB-D91C
 TEST(AnalogGateView, IsOffAsSoonAsThePinsAreWithdrawn)
 {
     ViewRig rig;
@@ -114,7 +114,7 @@ TEST(AnalogGateView, IsOffAsSoonAsThePinsAreWithdrawn)
 }
 
 /// The boot confirmation reads the same gate.
-// uses-cert: stamp GOLD B32E-ACB1-E704-16AA
+// uses-cert: stamp GOLD 8CDB-9338-BE88-22B2
 TEST(AnalogGateView, AnswersTheBootConfirmationToo)
 {
     ViewRig rig;
@@ -127,7 +127,7 @@ TEST(AnalogGateView, AnswersTheBootConfirmationToo)
 }
 
 /// The owner of the shared SPI host reads the same gate.
-// uses-cert: stamp GOLD D1E8-504E-76EF-AB05
+// uses-cert: stamp GOLD ED9C-C8FE-4306-53DD
 TEST(AnalogGateView, AnswersTheSharedSpiHostToo)
 {
     ViewRig rig;
@@ -140,7 +140,7 @@ TEST(AnalogGateView, AnswersTheSharedSpiHostToo)
     EXPECT_EQ(port.powerEpoch(), core::PowerEpoch::first().next());
 }
 
-// uses-cert: stamp GOLD 2E9B-5223-EDA0-B0AE
+// uses-cert: stamp GOLD C07E-2C96-34FD-99F5
 TEST(AnalogGateView, CountsThePowerOnsOfTheGate)
 {
     ViewRig rig;
@@ -152,7 +152,7 @@ TEST(AnalogGateView, CountsThePowerOnsOfTheGate)
     EXPECT_EQ(port.powerEpoch(), core::PowerEpoch::first().next());
 }
 
-// uses-cert: stamp GOLD D1BA-349A-5D63-E701
+// uses-cert: stamp GOLD 9829-7CD1-7A47-E8D6
 TEST(AnalogGateView, IsSettledAfterFourWeeksWithoutAQuery)
 {
     ViewRig rig;
@@ -165,7 +165,7 @@ TEST(AnalogGateView, IsSettledAfterFourWeeksWithoutAQuery)
     EXPECT_TRUE(rig.processor());
 }
 
-// uses-cert: stamp GOLD 47EF-CDAF-2643-52A2
+// uses-cert: stamp GOLD EB43-5E2B-40EF-175C
 TEST(AnalogGateView, IsSettledPastAWholeTurnOfA32BitCount)
 {
     ViewRig rig;

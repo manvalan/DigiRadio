@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5565-F605-D743-8E86
+// uses-cert: stamp-file GOLD FFD8-D24D-5D20-10E2
 /// @file
 /// Values of the adapters of the Bluetooth output.
 #pragma once

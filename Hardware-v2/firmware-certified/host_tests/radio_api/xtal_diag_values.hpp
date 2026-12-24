@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 784A-7EE6-683E-9291
+// uses-cert: stamp-file GOLD 6DEB-1083-175B-C89D
 /// @file
 /// Values of the tests of the crystal check.
 #pragma once

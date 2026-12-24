@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5A6E-E7E7-99D9-9922
+// uses-cert: stamp-file GOLD 278C-5AB7-4B91-0D1A
 /// @file
 /// BLE transport on protocomm and NimBLE: the secure session, the
 /// command endpoints, and the session events that feed the gate.
@@ -22,7 +22,7 @@ namespace ble_shell {
 namespace {
 
 /// Copies the text into a buffer that protocomm frees, and hands it back.
-// uses-cert: stamp GOLD 7F48-E517-D8CA-ABE6
+// uses-cert: stamp GOLD A361-00C1-B729-2AFF
 esp_err_t reply(const std::string& text, uint8_t** out, ssize_t* outlen)
 {
     auto* buffer = static_cast<uint8_t*>(std::malloc(text.size() + 1));
@@ -36,7 +36,7 @@ esp_err_t reply(const std::string& text, uint8_t** out, ssize_t* outlen)
 }
 
 /// The body of a request: the bytes protocomm gave, as text.
-// uses-cert: stamp GOLD 0AD4-93B0-006C-2164
+// uses-cert: stamp GOLD 05A6-270F-1598-C83B
 std::string_view bodyOf(const uint8_t* in, ssize_t length)
 {
     if (in == nullptr || length <= 0) {
@@ -47,7 +47,7 @@ std::string_view bodyOf(const uint8_t* in, ssize_t length)
 }
 
 /// Runs the command of the endpoint binding on the body.
-// uses-cert: stamp GOLD 840D-D9D2-580F-B876
+// uses-cert: stamp GOLD 1F05-595D-CDC1-A505
 boot::HttpResponse runBound(void* priv, std::string_view body)
 {
     const auto* binding = static_cast<const EndpointBinding*>(priv);
@@ -55,10 +55,9 @@ boot::HttpResponse runBound(void* priv, std::string_view body)
 }
 
 /// Called by protocomm for a command endpoint, after the secure session.
-/// Six parameters: the signature is fixed by protocomm_req_handler_t, and
-/// Michele waived CTF-006 for this one function (card of 21/12, 08:05 UTC).
-// uses-cert: stamp GOLD FF2A-023B-6D15-0BFD
-// uses-cert: ignore[CTF-006] IDF fixes the 6 params of protocomm handlers
+/// Six parameters: the signature is fixed by protocomm_req_handler_t.
+// uses-cert: stamp GOLD 559E-87D3-3BBE-515E
+// uses-cert: external-signature[protocomm_req_handler_t] ESP-IDF 6.1
 esp_err_t runCommand(
     uint32_t, const uint8_t* in, ssize_t inlen, uint8_t** out,
     ssize_t* outlen, void* priv)
@@ -69,7 +68,7 @@ esp_err_t runCommand(
 
 /// Called on the event loop when a secure session ends its setup: a wrong
 /// password counts as a failure, a good one clears the failures.
-// uses-cert: stamp GOLD 2708-FB94-C8AE-A270
+// uses-cert: stamp GOLD 3BA7-E42B-7947-754E
 void onSessionEvent(void* arg, esp_event_base_t base, int32_t id, void* data)
 {
     static_cast<void>(base);
@@ -83,7 +82,7 @@ void onSessionEvent(void* arg, esp_event_base_t base, int32_t id, void* data)
 }
 
 /// The names and characteristics of the endpoints, in the IDF type.
-// uses-cert: stamp GOLD 6049-942C-D439-853C
+// uses-cert: stamp GOLD 15DA-DFF0-EEEE-682F
 std::array<protocomm_ble_name_uuid_t, kBleEndpointCount> endpointNames()
 {
     std::array<protocomm_ble_name_uuid_t, kBleEndpointCount> names{};
@@ -96,7 +95,7 @@ std::array<protocomm_ble_name_uuid_t, kBleEndpointCount> endpointNames()
 
 /// The name of this board, from its Bluetooth address. An address that
 /// cannot be read stays at zero: the board is still found.
-// uses-cert: stamp GOLD 76C3-696D-B88D-9F4A
+// uses-cert: stamp GOLD 7F32-8749-DCEA-C870
 std::string boardDeviceName()
 {
     ble_maint::BoardMac mac{};
@@ -105,7 +104,7 @@ std::string boardDeviceName()
 }
 
 /// The configuration of the BLE side of protocomm.
-// uses-cert: stamp GOLD 48CB-BA12-D121-80F1
+// uses-cert: stamp GOLD 1442-8324-4B0E-E2D0
 protocomm_ble_config_t bleConfig(
     std::array<protocomm_ble_name_uuid_t, kBleEndpointCount>& names)
 {
@@ -121,7 +120,7 @@ protocomm_ble_config_t bleConfig(
 
 }  // namespace
 
-// uses-cert: stamp GOLD 0B44-6FEC-06EC-0C8C
+// uses-cert: stamp GOLD C935-6D93-48E0-ADE9
 IdfBleTransport::IdfBleTransport(ble_maint::BleCommandRouter& router,
                                  ble_maint::SessionGate& gate) noexcept
     : gate_(gate),
@@ -134,7 +133,7 @@ IdfBleTransport::IdfBleTransport(ble_maint::BleCommandRouter& router,
 {
 }
 
-// uses-cert: stamp GOLD EEC5-2E37-9E8E-85C9
+// uses-cert: stamp GOLD DB94-C195-619B-CBC1
 std::expected<void, ble_maint::TransportError> IdfBleTransport::start(
     const ble_maint::PasswordRecord& record)
 {
@@ -150,7 +149,7 @@ std::expected<void, ble_maint::TransportError> IdfBleTransport::start(
     return {};
 }
 
-// uses-cert: stamp GOLD 0AE7-8FD1-3A0A-2026
+// uses-cert: stamp GOLD C3E5-7432-24C9-E771
 std::expected<void, ble_maint::TransportError> IdfBleTransport::advertise(
     ble_maint::AdvertisingMode mode, core::Delay<core::ms> interval)
 {
@@ -168,7 +167,7 @@ std::expected<void, ble_maint::TransportError> IdfBleTransport::advertise(
     return {};
 }
 
-// uses-cert: stamp GOLD 333A-CBF4-572D-4F58
+// uses-cert: stamp GOLD D424-E02D-6DAB-D787
 void IdfBleTransport::stop()
 {
     stopStack();
@@ -176,7 +175,7 @@ void IdfBleTransport::stop()
     verifier_.clear();
 }
 
-// uses-cert: stamp GOLD 84B1-BDEC-2432-6564
+// uses-cert: stamp GOLD DED2-5BD4-E78C-C8D4
 void IdfBleTransport::startStack()
 {
     pc_ = protocomm_new();
@@ -185,7 +184,7 @@ void IdfBleTransport::startStack()
     }
 }
 
-// uses-cert: stamp GOLD B595-20AA-B482-F375
+// uses-cert: stamp GOLD 46DC-DF9D-3650-4955
 bool IdfBleTransport::configureStack()
 {
     const protocomm_security2_params_t params = {
@@ -205,7 +204,7 @@ bool IdfBleTransport::configureStack()
                                       &gate_) == ESP_OK;
 }
 
-// uses-cert: stamp GOLD B34F-6A5C-2711-6946
+// uses-cert: stamp GOLD EDA0-FFF3-20CE-DD1B
 bool IdfBleTransport::addCommandEndpoints()
 {
     for (std::size_t index = 0; index < bindings_.size(); ++index) {
@@ -217,7 +216,7 @@ bool IdfBleTransport::addCommandEndpoints()
     return true;
 }
 
-// uses-cert: stamp GOLD 6342-D4AD-3B78-7A31
+// uses-cert: stamp GOLD E1C9-143B-BF92-A631
 void IdfBleTransport::stopStack()
 {
     if (pc_ == nullptr) {
@@ -231,7 +230,7 @@ void IdfBleTransport::stopStack()
     lastStopClean_ = unregistered == ESP_OK && stopped == ESP_OK;
 }
 
-// uses-cert: stamp GOLD 5854-1FB5-03BA-244F
+// uses-cert: stamp GOLD 2B59-5310-C3EA-791B
 bool IdfBleTransport::stoppedCleanly() const noexcept
 {
     return lastStopClean_;

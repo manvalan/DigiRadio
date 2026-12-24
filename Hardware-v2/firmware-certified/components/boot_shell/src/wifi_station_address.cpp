@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 621F-4583-ED07-56BC
+// uses-cert: stamp-file GOLD 89AD-B393-A601-9CC0
 /// @file
 /// Parses the dotted address of the station.
 
@@ -14,7 +14,7 @@ namespace {
 
 /// Reads the first byte of the text and drops it, with the dot after it
 /// when another byte has to follow.
-// uses-cert: stamp GOLD B717-7EE8-5927-2D99
+// uses-cert: stamp GOLD 7281-A695-FB2E-339D
 std::optional<std::uint8_t> takeByte(std::string_view& rest,
                                      std::size_t following)
 {
@@ -36,7 +36,7 @@ std::optional<std::uint8_t> takeByte(std::string_view& rest,
 }
 
 /// The address written by four decimal bytes between dots.
-// uses-cert: stamp GOLD DC8C-D167-57CD-7C57
+// uses-cert: stamp GOLD 31BB-7B65-B28F-0393
 std::optional<core::Ipv4Address> parsedAddress(std::string_view text)
 {
     std::array<std::uint8_t, core::Ipv4Tag::kLength> raw{};
@@ -53,7 +53,7 @@ std::optional<core::Ipv4Address> parsedAddress(std::string_view text)
 }  // namespace
 
 std::expected<std::optional<core::Ipv4Address>, api::PortFailure>
-// uses-cert: stamp GOLD 7784-5C12-39EA-A954
+// uses-cert: stamp GOLD EA5F-C424-11C4-4024
 WifiStationAddress::address() const
 {
     const std::string text = station_.ipAddress();

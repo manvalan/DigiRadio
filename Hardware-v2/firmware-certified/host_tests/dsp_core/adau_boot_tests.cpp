@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AD61-5D9D-9DDE-8DA8
+// uses-cert: stamp-file GOLD 2CF9-C73A-F117-A608
 /// @file
 /// Host tests of the sequence that puts the ADAU1452 slave port in SPI mode.
 
@@ -15,7 +15,7 @@
 namespace {
 
 /// The boot sequence wired to fakes that share one log.
-// uses-cert: stamp GOLD 0FFA-3A34-B8AA-E67A
+// uses-cert: stamp GOLD 8525-9D43-4520-461C
 struct Bench {
     dsp::fakes::CallLog log;
     dsp::fakes::FakeDspPins pins{log};
@@ -27,14 +27,14 @@ struct Bench {
 };
 
 /// Log entry of a wait of the given length.
-// uses-cert: stamp GOLD 7702-982D-B018-F1A9
+// uses-cert: stamp GOLD 0359-E626-3B38-CBA1
 std::string waitOf(std::uint32_t milliseconds)
 {
     return "delay.wait " + std::to_string(milliseconds);
 }
 
 /// The whole log of a successful sequence.
-// uses-cert: stamp GOLD 098F-D640-BBB4-4D84
+// uses-cert: stamp GOLD CD52-8C36-C63B-FF30
 dsp::fakes::CallLog fullSequence()
 {
     return {"pins.holdSelfBootLow", "pins.holdReset",
@@ -44,7 +44,7 @@ dsp::fakes::CallLog fullSequence()
 }
 
 /// The log of a sequence that stopped after the given number of entries.
-// uses-cert: stamp GOLD 65B1-4008-C30A-7234
+// uses-cert: stamp GOLD E741-94C3-ED97-3373
 dsp::fakes::CallLog sequenceUpTo(const std::string& last)
 {
     dsp::fakes::CallLog expected;
@@ -61,7 +61,7 @@ dsp::fakes::CallLog sequenceUpTo(const std::string& last)
 
 /// Pins, waits and toggle writes happen in the data-sheet order, and so no
 /// write reaches the bus before the reset is released.
-// uses-cert: stamp GOLD 44B3-413A-F6B8-C64A
+// uses-cert: stamp GOLD 2BE3-4C04-1020-785D
 TEST(AdauBoot, RunsTheStepsInOrder)
 {
     Bench bench;
@@ -70,7 +70,7 @@ TEST(AdauBoot, RunsTheStepsInOrder)
 }
 
 /// The three dummy writes put 0x0000 into PLL_CTRL0.
-// uses-cert: stamp GOLD 39BD-5408-9367-5CBA
+// uses-cert: stamp GOLD 2A02-7ACE-EA79-961C
 TEST(AdauBoot, TogglesWithZeroWritesToPllControl)
 {
     Bench bench;
@@ -83,7 +83,7 @@ TEST(AdauBoot, TogglesWithZeroWritesToPllControl)
 }
 
 /// With the analog supply off nothing is touched.
-// uses-cert: stamp GOLD 6677-1BB6-9AEE-899D
+// uses-cert: stamp GOLD 0893-D96A-7D8D-24E3
 TEST(AdauBoot, RefusesWithoutAnalogSupply)
 {
     Bench bench;
@@ -95,7 +95,7 @@ TEST(AdauBoot, RefusesWithoutAnalogSupply)
 }
 
 /// A pin failure at any step stops everything after it.
-// uses-cert: stamp GOLD DF18-6C5E-4260-A445
+// uses-cert: stamp GOLD DAB9-8984-ED8A-76CD
 TEST(AdauBoot, PinFailureStopsTheSequence)
 {
     for (const char* action :
@@ -111,7 +111,7 @@ TEST(AdauBoot, PinFailureStopsTheSequence)
 }
 
 /// A bus failure on any toggle write is returned and ends the writes.
-// uses-cert: stamp GOLD F6A4-4C93-1B2C-8CAC
+// uses-cert: stamp GOLD 50AA-3280-4E63-9038
 TEST(AdauBoot, BusFailureStopsTheToggles)
 {
     for (const std::size_t call :

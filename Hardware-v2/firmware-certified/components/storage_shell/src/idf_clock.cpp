@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D13C-18B3-A087-E98D
+// uses-cert: stamp-file GOLD 6091-359D-DD3F-71A7
 /// @file
 /// Clock forwarder.
 
@@ -9,7 +9,7 @@
 
 namespace storage_shell {
 
-// uses-cert: stamp GOLD B378-C020-69E5-DCF6
+// uses-cert: stamp GOLD 8AED-5E44-7989-F029
 std::uint32_t IdfClock::nowMs() const
 {
     const std::int64_t micros = esp_timer_get_time();

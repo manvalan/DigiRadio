@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8476-AC1D-A1D0-02DB
+// uses-cert: stamp-file GOLD 4E3B-2983-4A0F-2A3E
 /// @file
 /// The start-up loads of the services, each one on its own.
 #pragma once
@@ -11,7 +11,7 @@
 namespace compose {
 
 /// The stores the boot loads; all must outlive it.
-// uses-cert: stamp GOLD 0C84-464B-3170-CF4A
+// uses-cert: stamp GOLD 8B53-CD3D-7DEA-6C5F
 struct BootStores {
     /// The station list, behind its legacy migration.
     svc::IStationLoad& stations;
@@ -23,7 +23,7 @@ struct BootStores {
 enum class LoadOutcome : std::uint8_t { Ready, Failed };
 
 /// How every load of the boot went.
-// uses-cert: stamp GOLD 0649-06EE-66E3-9A12
+// uses-cert: stamp GOLD 08F7-4305-9D32-33AB
 struct BootReport {
     /// The station list, migration included.
     LoadOutcome stations;
@@ -33,7 +33,7 @@ struct BootReport {
 
 /// Loads the stored state in order. A failed load never stops the others:
 /// the radio starts with what it could read.
-// uses-cert: stamp GOLD 67B8-B258-0AC5-9A9C
+// uses-cert: stamp GOLD D752-1AA5-792E-564D
 class ServicesBoot {
 public:
     /// Nothing is read until run.

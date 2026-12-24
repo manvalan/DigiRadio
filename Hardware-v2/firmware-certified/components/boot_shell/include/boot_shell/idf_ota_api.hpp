@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A875-0C57-8F23-38AC
+// uses-cert: stamp-file GOLD 27D6-A44D-CF73-9D73
 /// @file
 /// ESP-IDF implementation of the OTA seam. Each method forwards one call.
 #pragma once
@@ -14,7 +14,7 @@ namespace boot_shell {
 
 /// Forwards every OTA and partition call to ESP-IDF. Compiled for the target
 /// only.
-// uses-cert: stamp GOLD D9EA-F116-13A4-1B74
+// uses-cert: stamp GOLD 35EB-10E2-AC75-E085
 class IdfOtaApi final : public IEspOtaApi, public IEspImageStateApi {
 public:
     /// Partition of the application subtype given, or kNoPartitionRef.

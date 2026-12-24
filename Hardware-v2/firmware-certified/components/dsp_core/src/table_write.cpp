@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 21A2-854B-5C75-259F
+// uses-cert: stamp-file GOLD D09F-F326-0E99-8F6D
 /// @file
 /// Safeload of a parameter longer than one safeload.
 
@@ -12,7 +12,7 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD 8414-9635-590F-2D33
+// uses-cert: stamp GOLD D75C-A280-F3C2-A475
 std::expected<void, DspError> writeTable(SafeloadWriter& writer,
     CellAddress first, std::span<const std::int32_t> words)
 {

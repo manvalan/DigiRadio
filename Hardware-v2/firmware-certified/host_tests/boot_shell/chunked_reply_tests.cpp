@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9FB8-49CB-DDA3-C1D6
+// uses-cert: stamp-file GOLD B368-8760-AB44-4409
 /// @file
 /// Content type, headers and chunked body of an HTTP exchange.
 #include <gtest/gtest.h>
@@ -21,21 +21,21 @@ using boot_shell_test::FakeHttpExchange;
 using Calls = std::vector<std::string>;
 
 /// The bytes of the streamed test body.
-// uses-cert: stamp GOLD 740F-A091-DD13-300E
+// uses-cert: stamp GOLD 7F49-15E8-13B1-BCC2
 std::span<const std::byte> bodyBytes()
 {
     return std::as_bytes(std::span(boot_shell_test::kChunkedBody));
 }
 
 /// Streams the test body in its blocks.
-// uses-cert: stamp GOLD 2780-5210-4BAA-15A8
+// uses-cert: stamp GOLD 82D0-045D-AA8E-DCA2
 boot_shell::EspResult<void> stream(FakeHttpExchange& exchange)
 {
     return boot_shell::sendChunked(exchange, bodyBytes(),
                                    boot_shell_test::kStreamBlockBytes);
 }
 
-// uses-cert: stamp GOLD 0CA3-EF8E-5719-6759
+// uses-cert: stamp GOLD 97AA-E1E7-59C7-3D64
 TEST(ChunkedReply, TypeComesBeforeStatusAndBody)
 {
     FakeHttpExchange exchange{""};
@@ -47,7 +47,7 @@ TEST(ChunkedReply, TypeComesBeforeStatusAndBody)
               (Calls{"type:application/json", "status:200", "body:{}"}));
 }
 
-// uses-cert: stamp GOLD 0C89-99F1-A527-2D85
+// uses-cert: stamp GOLD A967-2211-DAF5-1FA2
 TEST(ChunkedReply, SendsHeadersThenEveryBlockThenTheFinalChunk)
 {
     FakeHttpExchange exchange{""};
@@ -61,7 +61,7 @@ TEST(ChunkedReply, SendsHeadersThenEveryBlockThenTheFinalChunk)
                      "chunk:ab", "chunk:cd", "chunk:e", "end"}));
 }
 
-// uses-cert: stamp GOLD 1D0B-9D6B-9075-1AD1
+// uses-cert: stamp GOLD 3C07-EAB7-E4C1-C15B
 TEST(ChunkedReply, AFailedBlockStopsTheStreamWithoutTheFinalChunk)
 {
     FakeHttpExchange exchange{""};
@@ -74,7 +74,7 @@ TEST(ChunkedReply, AFailedBlockStopsTheStreamWithoutTheFinalChunk)
     EXPECT_EQ(exchange.stream.calls, (Calls{"chunk:ab"}));
 }
 
-// uses-cert: stamp GOLD C6CE-477D-FE92-464B
+// uses-cert: stamp GOLD 9744-23C0-8291-A7DE
 TEST(ChunkedReply, AnEmptyBodyIsOnlyTheFinalChunk)
 {
     FakeHttpExchange exchange{""};
@@ -85,7 +85,7 @@ TEST(ChunkedReply, AnEmptyBodyIsOnlyTheFinalChunk)
     EXPECT_EQ(exchange.stream.calls, (Calls{"end"}));
 }
 
-// uses-cert: stamp GOLD ED84-0928-F07E-6ABD
+// uses-cert: stamp GOLD 2FBB-9A30-A396-6511
 TEST(ChunkedReply, EveryContentTypeHasItsMimeType)
 {
     EXPECT_STREQ(boot_shell::mimeTypeOf(ContentType::Json),

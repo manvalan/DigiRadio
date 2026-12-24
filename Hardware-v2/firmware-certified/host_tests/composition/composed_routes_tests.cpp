@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C9D9-E763-CCDD-713F
+// uses-cert: stamp-file GOLD 307A-3232-6496-A337
 /// @file
 /// The route groups the image composes: what GET /api/system/version lists.
 #include <gtest/gtest.h>
@@ -10,7 +10,7 @@
 #include "composition/composed_routes.hpp"
 
 // NOLINTNEXTLINE
-// uses-cert: stamp GOLD F86F-F0C5-6C63-C5AB
+// uses-cert: stamp GOLD ACE5-F6DB-CEAE-A23B
 TEST(ComposedRoutes, ListOnlyTheGroupsTheImageComposes)
 {
     const api::ComposedFeatures features{composition::kComposedRouteGroups};
@@ -24,7 +24,7 @@ TEST(ComposedRoutes, ListOnlyTheGroupsTheImageComposes)
 /// The app takes a declared group as complete, so a group with a route
 /// still not composed must stay out of the list.
 // NOLINTNEXTLINE
-// uses-cert: stamp GOLD 0806-21E1-07AE-6B14
+// uses-cert: stamp GOLD C239-459F-DBED-B499
 TEST(ComposedRoutes, LeaveOutTheGroupsNotWhollyComposed)
 {
     const api::ComposedFeatures features{composition::kComposedRouteGroups};

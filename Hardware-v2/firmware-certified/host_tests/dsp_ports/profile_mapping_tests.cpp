@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 93E7-DE99-79E4-87A2
+// uses-cert: stamp-file GOLD D51A-9BF7-C03F-0527
 /// @file
 /// Host tests of the translation between app profile and DSP values.
 
@@ -16,14 +16,14 @@ using dsp::DspError;
 using dsp::SourceIndex;
 
 /// Settings of a chip on this input at the asked volume.
-// uses-cert: stamp GOLD 591F-C891-372F-D782
+// uses-cert: stamp GOLD 75B1-2263-B530-6DD0
 dsp::AudioSettings on(SourceIndex input)
 {
     return {dsp_ports::test::kAskedDb, false, input};
 }
 
 /// The profile seen for this input with the sound of the program.
-// uses-cert: stamp GOLD A736-F43A-655C-6F93
+// uses-cert: stamp GOLD E63A-BCBA-9652-13FB
 std::expected<api::AudioProfileView, PortFailure> seenOn(SourceIndex input)
 {
     dsp_ports::FactorySound factory;
@@ -33,7 +33,7 @@ std::expected<api::AudioProfileView, PortFailure> seenOn(SourceIndex input)
 }  // namespace
 
 /// Volume on both channels, source by name, the sound given.
-// uses-cert: stamp GOLD C942-FFF0-936A-B753
+// uses-cert: stamp GOLD 2CEA-1A99-73FD-F1BC
 TEST(ProfileMapping, ShowsTheSettingsOfTheChip)
 {
     dsp_ports::SoundView sound;
@@ -50,7 +50,7 @@ TEST(ProfileMapping, ShowsTheSettingsOfTheChip)
 }
 
 /// The three inputs with a name, both ways; the ESP32 input has none.
-// uses-cert: stamp GOLD 937D-56D9-9671-213F
+// uses-cert: stamp GOLD 85BA-B17A-472B-C93D
 TEST(ProfileMapping, NamesTheInputs)
 {
     EXPECT_EQ(seenOn(SourceIndex::Bluetooth)->source,
@@ -65,7 +65,7 @@ TEST(ProfileMapping, NamesTheInputs)
 }
 
 /// Unequal or too loud channels cannot be applied.
-// uses-cert: stamp GOLD BDA8-9143-C7BA-F675
+// uses-cert: stamp GOLD CBCF-27AF-83BC-0C22
 TEST(ProfileMapping, RefusesVolumesTheChipCannotDo)
 {
     using namespace dsp_ports::test;
@@ -77,7 +77,7 @@ TEST(ProfileMapping, RefusesVolumesTheChipCannotDo)
 }
 
 /// Every cause of a failed command has its answer for the app.
-// uses-cert: stamp GOLD 7C98-2AD5-4898-83BA
+// uses-cert: stamp GOLD B8B8-1515-6428-D3DB
 TEST(ProfileMapping, MapsTheFailures)
 {
     using dsp_ports::portFailureOf;
@@ -91,7 +91,7 @@ TEST(ProfileMapping, MapsTheFailures)
 }
 
 /// A silent chip is shown as -96 dB, which the app draws as zero.
-// uses-cert: stamp GOLD EF16-ADA2-83D7-D36A
+// uses-cert: stamp GOLD FD5C-7153-1FFD-2836
 TEST(ProfileMapping, ShowsSilenceAsTheBottomOfTheRange)
 {
     using namespace dsp_ports::test;

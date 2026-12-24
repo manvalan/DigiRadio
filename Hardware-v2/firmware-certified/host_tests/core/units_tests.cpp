@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6A70-EB0A-368E-6ABF
+// uses-cert: stamp-file GOLD 5995-C5B2-8C72-ECA4
 /// @file
 /// Host tests of the units and of the quantities.
 
@@ -17,15 +17,15 @@ using namespace core;
 using namespace core_test;
 
 template <typename A, typename B>
-// uses-cert: stamp GOLD DEEC-748B-1841-B2AA
+// uses-cert: stamp GOLD 22AE-DFB6-2781-FF0E
 concept Addable = requires(A a, B b) { a + b; };
 
 template <typename A, typename B>
-// uses-cert: stamp GOLD 44D0-69F7-5E7F-1252
+// uses-cert: stamp GOLD C8AA-95E8-162A-2C37
 concept Subtractable = requires(A a, B b) { a - b; };
 
 template <typename A, typename B>
-// uses-cert: stamp GOLD 31F3-235A-CE07-906F
+// uses-cert: stamp GOLD DF89-FF52-65C6-42EE
 concept EqualComparable = requires(A a, B b) { a == b; };
 
 template <typename U>
@@ -36,15 +36,15 @@ concept ValidLevel = requires { typename Level<U>; };
 
 template <typename To, typename From>
 concept ExactlyConvertible =
-    // uses-cert: stamp GOLD D6B0-65BA-0482-3377
+    // uses-cert: stamp GOLD 3F69-0448-EBF2-C6C5
     requires(Quantity<From> q) { convertTo<To>(q); };
 
 template <typename To, typename From>
-// uses-cert: stamp GOLD BA0C-0BED-5F72-F664
+// uses-cert: stamp GOLD 5483-0AA5-E4A0-89E4
 concept Truncatable = requires(Quantity<From> q) { truncateTo<To>(q); };
 
 template <typename U, typename Duration>
-// uses-cert: stamp GOLD C136-1BA6-933C-36BD
+// uses-cert: stamp GOLD 7CE8-7D25-248B-7870
 concept FromChronoValid = requires(Duration d) { fromChrono<U>(d); };
 
 static_assert(Addable<Delay<ms>, Delay<ms>>);
@@ -93,7 +93,7 @@ static_assert(FromChronoValid<ms, std::chrono::seconds>);
 static_assert(!FromChronoValid<s, std::chrono::milliseconds>);
 static_assert(!FromChronoValid<ms, std::chrono::duration<double>>);
 
-// uses-cert: stamp GOLD 7564-8ECB-8AC1-3D25
+// uses-cert: stamp GOLD 47D3-1FF3-A43A-8086
 TEST(Quantity, AddsSubtractsAndScalesTheSameUnit)
 {
     constexpr Delay<ms> shorter{kShortMs};
@@ -103,7 +103,7 @@ TEST(Quantity, AddsSubtractsAndScalesTheSameUnit)
     EXPECT_EQ((shorter * 2).value(), kDoubleShortMs);
 }
 
-// uses-cert: stamp GOLD 0B72-DC0F-EC6D-CB4E
+// uses-cert: stamp GOLD D69E-2D08-9F15-799F
 TEST(Quantity, ComparesCounts)
 {
     constexpr Delay<ms> shorter{kShortMs};
@@ -113,7 +113,7 @@ TEST(Quantity, ComparesCounts)
     EXPECT_NE(shorter, longer);
 }
 
-// uses-cert: stamp GOLD A43F-0025-73BB-B76E
+// uses-cert: stamp GOLD B071-0717-620B-2D63
 TEST(Quantity, ConvertsExactlyToAFinerUnit)
 {
     constexpr auto inMs = convertTo<ms>(Delay<s>{kSeconds});
@@ -124,14 +124,14 @@ TEST(Quantity, ConvertsExactlyToAFinerUnit)
     EXPECT_EQ(convertTo<ddBFS>(Level<dBFS>{kGainDb}).value(), kGainDdb);
 }
 
-// uses-cert: stamp GOLD 25EA-FE7A-E19E-CDAC
+// uses-cert: stamp GOLD 7C00-9235-3FA5-5DC2
 TEST(Quantity, TemperatureIntervalsConvertExactly)
 {
     EXPECT_EQ(convertTo<ddegC>(TemperatureInterval<degC>{kChipDegC}),
               TemperatureInterval<ddegC>{kChipDdegC});
 }
 
-// uses-cert: stamp GOLD E9DC-A1D6-AC01-2E4A
+// uses-cert: stamp GOLD CF52-995C-8037-4CCA
 TEST(Quantity, DigitalLevelsDifferByAGain)
 {
     const Level<dBFS> fullScale{0};
@@ -140,7 +140,7 @@ TEST(Quantity, DigitalLevelsDifferByAGain)
     EXPECT_EQ(gainBetween(quiet, Level<ddBFS>{0}), Level<ddB>{-kGainDdb});
 }
 
-// uses-cert: stamp GOLD 5665-BC2E-BAF3-9F02
+// uses-cert: stamp GOLD B3F9-B7A8-8E45-4B13
 TEST(Quantity, TruncatesTowardZero)
 {
     EXPECT_EQ(truncateTo<s>(Delay<ms>{kUnevenMs}).value(), kUnevenSeconds);
@@ -149,7 +149,7 @@ TEST(Quantity, TruncatesTowardZero)
     EXPECT_EQ(truncateTo<ms>(Delay<s>{kSeconds}).value(), kSecondsInMs);
 }
 
-// uses-cert: stamp GOLD 2C64-D7BA-D1EC-B18C
+// uses-cert: stamp GOLD E6AA-1B2D-8F59-A405
 TEST(Quantity, CrossesToChronoAndBack)
 {
     constexpr auto time = toChrono(Delay<ms>{kLongMs});

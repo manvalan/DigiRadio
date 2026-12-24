@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6F4C-0FFB-4067-53F0
+// uses-cert: stamp-file GOLD D5B3-AA0E-4E77-6A7A
 /// @file
 /// Port that reads what is remembered and cannot change it.
 #pragma once
@@ -9,7 +9,7 @@
 namespace svc {
 
 /// The read-only side of the playback memory.
-// uses-cert: stamp GOLD 3CAC-E9A7-38C0-907E
+// uses-cert: stamp GOLD D4E6-45EE-ACCB-726A
 class IPlaybackView {
 public:
     /// Lets the concrete view release its resources.

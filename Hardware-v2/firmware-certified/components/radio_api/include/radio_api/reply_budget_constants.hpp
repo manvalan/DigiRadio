@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B0B0-67EA-4C34-CA7D
+// uses-cert: stamp-file GOLD DA7A-9710-E326-4778
 /// @file
 /// How long a tuner route may wait for the radio task.
 #pragma once
@@ -21,7 +21,7 @@ constexpr core::Delay<core::ms> kBackgroundReplyBudget{
     api::kPortReplyTimeoutMs};
 
 /// How long the adapter may wait for each call of the tuner port.
-// uses-cert: stamp GOLD 4EA0-E260-E274-727D
+// uses-cert: stamp GOLD 2E53-A747-9D11-A09D
 struct ReplyBudgets {
     /// A tune.
     core::Delay<core::ms> tune;

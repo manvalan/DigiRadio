@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 5EF8-82CC-7969-33BE
+# uses-cert: stamp-file GOLD D2E0-EFDD-5447-4CFB
 """A synthetic export for the group map tests, and the ways it is damaged.
 Values only, no function."""
 

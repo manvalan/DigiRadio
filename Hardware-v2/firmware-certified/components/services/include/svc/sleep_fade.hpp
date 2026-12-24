@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7ABE-38DA-1EBA-422C
+// uses-cert: stamp-file GOLD 12D3-C351-CEE4-D449
 /// @file
 /// Level of the volume during the fade out of a sleep.
 #pragma once

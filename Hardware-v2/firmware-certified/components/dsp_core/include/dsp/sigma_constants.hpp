@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EA55-E6E5-BC74-FF84
+// uses-cert: stamp-file GOLD 0A28-5BB9-313C-518E
 /// @file
 /// Byte layout of the SigmaStudio+ TCP/IP protocol, as the legacy bridge
 /// spoke it (firmware/main/sigma_bridge.cpp at da6594af, cited as "legacy"

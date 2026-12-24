@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CD48-805E-73F2-54A5
+// uses-cert: stamp-file GOLD 2901-C660-E9EF-ED95
 /// @file
 /// Decoding of the status and fault registers of the BQ25896.
 #include "power/charger_status.hpp"
@@ -7,7 +7,7 @@
 
 namespace power {
 
-// uses-cert: stamp GOLD 30DD-7133-14A9-830A
+// uses-cert: stamp GOLD CEB3-D04D-4DEB-6C2B
 ChargerStatus decodeStatus(
     ChargerByte reg0b, const FaultReading& faults) noexcept
 {
@@ -19,7 +19,7 @@ ChargerStatus decodeStatus(
             inputSourceOf(reg0b)};
 }
 
-// uses-cert: stamp GOLD ABE7-7ED8-DDF2-F3E3
+// uses-cert: stamp GOLD 3C5D-29A3-A1B5-E79C
 InputSource inputSourceOf(ChargerByte reg0b) noexcept
 {
     switch ((reg0b.value() & kInputSourceMask.value()) >> kInputSourceShift) {
@@ -36,7 +36,7 @@ InputSource inputSourceOf(ChargerByte reg0b) noexcept
     }
 }
 
-// uses-cert: stamp GOLD 01FA-482C-BBC0-BE0A
+// uses-cert: stamp GOLD 27F1-0418-6FF8-642E
 ChargerRegulation regulationOf(ChargerByte reg0e, ChargerByte reg13) noexcept
 {
     const bool hot = (reg0e.value() & kThermalRegulationBit.value()) != 0;

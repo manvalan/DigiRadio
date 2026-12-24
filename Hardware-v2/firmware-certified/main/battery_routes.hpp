@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2C53-B5D7-CD91-B06D
+// uses-cert: stamp-file GOLD 638F-CFC6-D1D0-1906
 /// @file
 /// Composition of the battery routes of the API.
 #pragma once
@@ -11,7 +11,7 @@ namespace firmware {
 /// The declaration routes, which reach the store only through the charger's
 /// identity, and GET /api/system/battery over the same store and the status
 /// the power monitor publishes.
-// uses-cert: stamp GOLD DD10-4F5F-5805-BD29
+// uses-cert: stamp GOLD ACC2-89D0-1F41-4976
 struct BatteryRoute {
     /// Builds the three routes; everything outlives them.
     BatteryRoute(const api::BatteryDeclarationPorts& ports,

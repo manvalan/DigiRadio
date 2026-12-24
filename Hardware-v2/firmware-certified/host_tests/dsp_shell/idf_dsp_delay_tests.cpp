@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7ACD-BB73-9008-540E
+// uses-cert: stamp-file GOLD C6AF-F2F8-BD9C-9FB4
 /// @file
 /// Host tests of the DSP delay: when it spins, when it sleeps, and that it
 /// never rounds down.
@@ -18,10 +18,10 @@ using namespace dsp_shell_test;
 using Micros = core::Delay<core::us>;
 
 /// Records every spin, in microseconds.
-// uses-cert: stamp GOLD BF7A-BF41-6DDF-D011
+// uses-cert: stamp GOLD 7577-7929-97D0-CB4E
 class FakeBusyWait final : public dsp_shell::IBusyWaitApi {
 public:
-    // uses-cert: stamp GOLD F6F0-8F64-67D4-2F45
+    // uses-cert: stamp GOLD 5408-7DA7-7E91-B1C6
     void spin(Micros time) override { spins.push_back(time.value()); }
 
     /// Every spin asked for, in order.
@@ -29,9 +29,9 @@ public:
 };
 
 /// The delay over a tick of the given period.
-// uses-cert: stamp GOLD F81C-FFBA-DD2C-4D1E
+// uses-cert: stamp GOLD 97F1-5285-D66F-220C
 struct Rig {
-    // uses-cert: stamp GOLD F7A7-3CF6-4861-FF9B
+    // uses-cert: stamp GOLD 1E50-65BA-48D0-BD2F
     explicit Rig(std::uint32_t periodMs) : rtos(periodMs) {}
 
     radio_shell_test::FakeRtosTickApi rtos;
@@ -45,7 +45,7 @@ using Ticks = std::vector<std::uint32_t>;
 }  // namespace
 
 /// One millisecond spins for at least a thousand microseconds.
-// uses-cert: stamp GOLD 56B7-0635-FA08-E3B0
+// uses-cert: stamp GOLD CB9C-7C41-872D-8AF6
 TEST(IdfDspDelay, SpinsForOneMillisecond)
 {
     Rig rig{kFastTickMs};
@@ -55,7 +55,7 @@ TEST(IdfDspDelay, SpinsForOneMillisecond)
 }
 
 /// A wait below the limit spins exactly as long as asked.
-// uses-cert: stamp GOLD 5550-4C5C-0608-145E
+// uses-cert: stamp GOLD C744-508B-CC3E-1316
 TEST(IdfDspDelay, SpinsBelowTheLimit)
 {
     Rig rig{kFastTickMs};
@@ -65,7 +65,7 @@ TEST(IdfDspDelay, SpinsBelowTheLimit)
 }
 
 /// From the limit on the task sleeps, one spare tick included.
-// uses-cert: stamp GOLD 80E8-C87E-29ED-558E
+// uses-cert: stamp GOLD 9F4D-0C84-73F4-1BF1
 TEST(IdfDspDelay, SleepsFromTheLimit)
 {
     Rig rig{kFastTickMs};
@@ -75,7 +75,7 @@ TEST(IdfDspDelay, SleepsFromTheLimit)
 }
 
 /// Eleven milliseconds ask for enough ticks at both rates.
-// uses-cert: stamp GOLD FB8F-D9A1-4258-88E0
+// uses-cert: stamp GOLD E83F-EF30-A8FC-9C59
 TEST(IdfDspDelay, SleepsAtLeastTheWait)
 {
     Rig fast{kFastTickMs};
@@ -87,7 +87,7 @@ TEST(IdfDspDelay, SleepsAtLeastTheWait)
 }
 
 /// A part of a millisecond counts as a whole one.
-// uses-cert: stamp GOLD 4EF0-7B2A-1154-7AC2
+// uses-cert: stamp GOLD 1140-B1AE-D8D9-79C4
 TEST(IdfDspDelay, RoundsAPartOfAMillisecondUp)
 {
     Rig rig{kFastTickMs};

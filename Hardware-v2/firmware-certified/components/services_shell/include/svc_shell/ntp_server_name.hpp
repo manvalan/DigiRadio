@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 60E4-0D86-CB2A-07DB
+// uses-cert: stamp-file GOLD C448-A2AD-20E7-5924
 /// @file
 /// The name of a time server.
 #pragma once
@@ -15,7 +15,7 @@ enum class NtpServerNameError : std::uint8_t { Empty, TooLong, BadCharacter };
 
 /// A DNS host name: letters, digits, hyphens and dots, within the length of
 /// a DNS name.
-// uses-cert: stamp GOLD 6E87-1B8F-A900-AA73
+// uses-cert: stamp GOLD 732D-24EE-FBAF-8734
 class NtpServerName {
 public:
     /// The name, or why the text is not one.

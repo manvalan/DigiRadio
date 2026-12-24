@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 256F-D3C1-FD0A-5FEA
+// uses-cert: stamp-file GOLD DD10-6580-A623-D172
 /// @file
 /// Tests of the health member of the SigmaStudio+ bridge.
 
@@ -11,7 +11,7 @@
 namespace dsp_ports {
 namespace {
 
-// uses-cert: stamp GOLD 0F9A-F9CC-6506-FE73
+// uses-cert: stamp GOLD 8A38-6BBE-5580-B20B
 TEST(BridgeHealthSection, TellsAClosedBridgeWithTheFirmwareProgram)
 {
     dsp::test::ControlRig rig;
@@ -21,7 +21,7 @@ TEST(BridgeHealthSection, TellsAClosedBridgeWithTheFirmwareProgram)
         R"({"bridge":"closed","program":"firmware","closed":"none"})");
 }
 
-// uses-cert: stamp GOLD FFA2-F6D7-62BB-BFDE
+// uses-cert: stamp GOLD 68D7-9C5C-FBBB-73A8
 TEST(BridgeHealthSection, TellsAConnectedBridgeWithAForeignProgram)
 {
     dsp::test::ControlRig rig;

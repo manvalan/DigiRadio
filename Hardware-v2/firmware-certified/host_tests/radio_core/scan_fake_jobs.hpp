@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C193-6441-3612-8F67
+// uses-cert: stamp-file GOLD 374D-B149-F4DA-0267
 /// @file
 /// A job the test scripts, and the factory that hands it out.
 #pragma once
@@ -8,11 +8,11 @@
 namespace radio_test {
 
 /// Says what the test set, and notes what it was asked.
-// uses-cert: stamp GOLD D721-5506-C587-AFD3
+// uses-cert: stamp GOLD C6EB-8A7F-8AC4-345A
 class FakeJob final : public radio::IScanJob {
 public:
     /// The next step the test set.
-    // uses-cert: stamp GOLD 3209-395B-204F-E472
+    // uses-cert: stamp GOLD 19E5-F125-65EB-F7FD
     radio::StepStatus step() override
     {
         ++turns;
@@ -20,11 +20,11 @@ public:
     }
 
     /// Notes the abort.
-    // uses-cert: stamp GOLD 52BB-3994-BBE9-C2AB
+    // uses-cert: stamp GOLD 9202-E70C-B5F7-B7DF
     void abort() noexcept override { ++aborts; }
 
     /// The tally the test set.
-    // uses-cert: stamp GOLD EE6A-0564-CB4A-0155
+    // uses-cert: stamp GOLD F942-94C0-B1B2-F5F2
     [[nodiscard]] radio::ScanTally tally() const noexcept override
     {
         return went;
@@ -41,11 +41,11 @@ public:
 };
 
 /// Hands out its one job.
-// uses-cert: stamp GOLD 6C07-8C0B-7A45-80DB
+// uses-cert: stamp GOLD EB68-A243-25D9-340D
 class FakeJobs final : public radio::IScanJobFactory {
 public:
     /// The job.
-    // uses-cert: stamp GOLD 56DB-8383-0ABC-63AD
+    // uses-cert: stamp GOLD B8E9-1603-CE2F-D016
     [[nodiscard]] radio::IScanJob* make(const radio::ScanRequest&) override
     {
         return &job;

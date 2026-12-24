@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C08D-7AAD-29B6-BA38
+// uses-cert: stamp-file GOLD CAC4-6029-F1BB-65CC
 /// @file
 /// Register transfers of the BQ25896.
 #include "power/bq25896_io.hpp"
@@ -19,7 +19,7 @@ constexpr platform::I2cTimeout kTimeout = platform::kI2cDefaultTimeout;
 
 }  // namespace
 
-// uses-cert: stamp GOLD 3F6A-73F4-E5F1-E675
+// uses-cert: stamp GOLD 10F0-2DB0-7C5F-9AD4
 platform::PlatformResult<ChargerByte> Bq25896Io::read(ChargerRegister reg)
 {
     const std::array<std::uint8_t, 1> request{reg.value()};
@@ -35,7 +35,7 @@ platform::PlatformResult<ChargerByte> Bq25896Io::read(ChargerRegister reg)
     return ChargerByte{reply.front()};
 }
 
-// uses-cert: stamp GOLD 68C6-81E9-EFC5-1651
+// uses-cert: stamp GOLD A9B0-FF26-08B6-AB27
 platform::PlatformStatus Bq25896Io::confirmIdentity()
 {
     if (identity_.load() == ChargerIdentity::Unread) {
@@ -55,7 +55,7 @@ platform::PlatformStatus Bq25896Io::confirmIdentity()
     return {};
 }
 
-// uses-cert: stamp GOLD 5F1F-4CA4-C0FC-3F9E
+// uses-cert: stamp GOLD 3B11-69EE-09A0-7409
 platform::PlatformStatus Bq25896Io::write(
     ChargerRegister reg, ChargerByte value)
 {
@@ -67,7 +67,7 @@ platform::PlatformStatus Bq25896Io::write(
     return bus_.write(platform::kAddrBq25896, data, kTimeout);
 }
 
-// uses-cert: stamp GOLD B36A-1600-B675-30EE
+// uses-cert: stamp GOLD D19F-1244-40C2-BBFC
 platform::PlatformStatus Bq25896Io::update(const FieldWrite& field)
 {
     const auto old = read(field.reg());
@@ -84,7 +84,7 @@ platform::PlatformStatus Bq25896Io::update(const FieldWrite& field)
     return verify(field);
 }
 
-// uses-cert: stamp GOLD 3A09-6FD6-3668-2614
+// uses-cert: stamp GOLD E966-AB90-259D-7BBF
 platform::PlatformStatus Bq25896Io::verify(const FieldWrite& field)
 {
     const auto match = compare(field);
@@ -97,7 +97,7 @@ platform::PlatformStatus Bq25896Io::verify(const FieldWrite& field)
     return {};
 }
 
-// uses-cert: stamp GOLD 61E1-EF0C-885E-FC10
+// uses-cert: stamp GOLD B1B7-E540-39C3-39E5
 platform::PlatformResult<FieldMatch> Bq25896Io::compare(
     const FieldWrite& field)
 {

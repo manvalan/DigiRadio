@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B3E1-411A-0BF6-81A9
+// uses-cert: stamp-file GOLD 2753-85B9-3762-F37F
 /// @file
 /// The profiles in RAM, written to storage only after a quiet time.
 #pragma once
@@ -18,7 +18,7 @@ namespace svc {
 
 /// Keeps the profiles without wearing the flash. Any task may call it; one
 /// task alone ticks it. The store is used outside the lock.
-// uses-cert: stamp GOLD 2081-314B-A3C6-6838
+// uses-cert: stamp GOLD 0382-CD60-89FC-C465
 class ProfileBook {
 public:
     /// Factory profiles, not writable until a load. The store must outlive

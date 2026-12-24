@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4DCB-078B-7C63-FFAB
+// uses-cert: stamp-file GOLD 8A01-C2A5-3EC7-BEA8
 /// @file
 /// The station objects of the legacy text, without reading them.
 #pragma once

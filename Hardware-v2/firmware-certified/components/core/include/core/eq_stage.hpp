@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 924C-CBCB-B8FB-A6CB
+// uses-cert: stamp-file GOLD 2D44-2500-BA70-BCF8
 /// @file
 /// One stage of the equalizer: left as in the program, or a band of its own.
 #pragma once
@@ -23,7 +23,7 @@ using EqFrequency = Bounded<Frequency<Hz>, EqFrequencyRange>;
 using EqGain = Bounded<Level<ddB>, EqGainRange>;
 
 /// Quality factor of a band, kept in hundredths.
-// uses-cert: stamp GOLD F15F-1006-4FC2-31D9
+// uses-cert: stamp GOLD 51B5-A854-EEAB-3633
 class QFactor {
 public:
     /// The factor of that many hundredths, or the side it falls out of.
@@ -36,21 +36,21 @@ public:
         double factor) noexcept;
 
     /// The hundredths held.
-    // uses-cert: stamp GOLD 5D80-27AA-8378-DF29
+    // uses-cert: stamp GOLD C043-E532-031E-1E99
     [[nodiscard]] Ratio<percent> value() const noexcept { return value_; }
 
     /// Same factor.
     [[nodiscard]] bool operator==(const QFactor&) const noexcept = default;
 
 private:
-    // uses-cert: stamp GOLD 2D7E-796D-1895-879E
+    // uses-cert: stamp GOLD 6352-1710-BC92-4632
     explicit QFactor(Ratio<percent> value) noexcept : value_(value) {}
 
     Ratio<percent> value_;
 };
 
 /// A band that replaces what the program has in a stage.
-// uses-cert: stamp GOLD 765A-C3D4-DB34-5AC0
+// uses-cert: stamp GOLD 0EF3-8C7C-FFD9-1F21
 struct EqBand {
     /// Centre of the band.
     EqFrequency frequency;
@@ -64,7 +64,7 @@ struct EqBand {
 };
 
 /// The stage as the program of the DSP has it.
-// uses-cert: stamp GOLD D29E-5274-DB8B-DC7C
+// uses-cert: stamp GOLD F4F0-E0E7-D00E-91AA
 struct FactoryStage {
     /// One factory stage is like another.
     [[nodiscard]] bool operator==(const FactoryStage&) const noexcept =

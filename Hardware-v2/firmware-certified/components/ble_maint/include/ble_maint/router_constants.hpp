@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D8A5-3E27-010A-28DA
+// uses-cert: stamp-file GOLD 022C-523A-2715-9D15
 /// @file
 /// Error codes of the command router of the maintenance BLE.
 #pragma once

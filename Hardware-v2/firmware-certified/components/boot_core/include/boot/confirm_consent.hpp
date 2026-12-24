@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6E41-D7BB-ADE5-ED68
+// uses-cert: stamp-file GOLD D2D7-F790-0161-6EDD
 /// @file
 /// The consent to confirm the running image, and the port that keeps it.
 #pragma once
@@ -25,7 +25,7 @@ enum class ConsentScope : std::uint8_t { Trial, Release };
 enum class ConsentError : std::uint8_t { StoreFailed, RefusedByOwner };
 
 /// Consent for the running image, for one boot: every boot starts Withheld.
-// uses-cert: stamp GOLD 4146-D571-A316-6BAF
+// uses-cert: stamp GOLD F5EF-76BD-5E30-EDB3
 class IConfirmConsent {
 public:
     /// Lets the concrete keeper release its resources.

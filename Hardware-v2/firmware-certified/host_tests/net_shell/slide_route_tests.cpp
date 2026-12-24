@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EC89-AE01-130F-5973
+// uses-cert: stamp-file GOLD EF2B-A7F8-7FFA-DC0F
 /// @file
 /// GET /api/tuner/slide: the bytes of the store, in blocks.
 
@@ -22,7 +22,7 @@ using net_shell_test::kBlock;
 using net_shell_test::kSlideTail;
 
 /// A slide longer than two blocks, whose bytes tell their places apart.
-// uses-cert: stamp GOLD D12A-A3A3-AEA7-DA5B
+// uses-cert: stamp GOLD 3376-515F-7A5C-4EDF
 std::string longSlide()
 {
     std::string bytes(kBlock + kBlock + kSlideTail, 'a');
@@ -32,17 +32,17 @@ std::string longSlide()
 }
 
 /// The store, the gate and the route over them.
-// uses-cert: stamp GOLD 0BAF-9A38-4866-217B
+// uses-cert: stamp GOLD F595-9C1F-60EF-6365
 struct Rig {
     net_shell_test::FakeSlideStore store;
     api_test::FakeCommandGate gate;
     net_shell::SlideRoute route{store, gate};
     FakeHttpExchange exchange{std::string()};
 
-    // uses-cert: stamp GOLD D2BD-4318-BEB3-3173
+    // uses-cert: stamp GOLD FA22-77D6-14BF-387E
     Rig() { store.script.bytes = longSlide(); }
 
-    // uses-cert: stamp GOLD 4E74-2472-EBEA-F3C7
+    // uses-cert: stamp GOLD 1F93-4C32-6EBB-DEB0
     const std::vector<std::string>& calls()
     {
         route.onRequest(exchange);
@@ -51,7 +51,7 @@ struct Rig {
 };
 
 /// The blocks of a text, each as the fake records it.
-// uses-cert: stamp GOLD 8F24-ED29-05D8-3B7C
+// uses-cert: stamp GOLD 0223-ED97-A6A5-F928
 std::vector<std::string> blocksOf(const std::string& type,
                                   const std::string& bytes, std::size_t each)
 {
@@ -64,7 +64,7 @@ std::vector<std::string> blocksOf(const std::string& type,
 }
 
 /// An answer that is not streamed, as the fake records it.
-// uses-cert: stamp GOLD 8D8C-AC20-B2E7-6FA4
+// uses-cert: stamp GOLD BABC-594D-E56F-93B9
 std::vector<std::string> answered(std::uint16_t status,
                                   const std::string& body)
 {
@@ -73,7 +73,7 @@ std::vector<std::string> answered(std::uint16_t status,
 
 }  // namespace
 
-// uses-cert: stamp GOLD D2FB-0093-5CA9-AA78
+// uses-cert: stamp GOLD 0456-3290-4F57-CEAE
 TEST(SlideRoute, AJpegIsSentByteForByteInBlocks)
 {
     Rig rig;
@@ -84,7 +84,7 @@ TEST(SlideRoute, AJpegIsSentByteForByteInBlocks)
     EXPECT_EQ(rig.gate.asked, commands::CommandId::RadioRead);
 }
 
-// uses-cert: stamp GOLD 4832-5DBB-6AD8-BEB1
+// uses-cert: stamp GOLD 1BE2-0B49-11AD-98E3
 TEST(SlideRoute, APngSaysItsType)
 {
     Rig rig;
@@ -96,7 +96,7 @@ TEST(SlideRoute, APngSaysItsType)
     EXPECT_EQ(calls.front(), "type:image/png");
 }
 
-// uses-cert: stamp GOLD C415-2F0E-1925-EC65
+// uses-cert: stamp GOLD C841-BF77-06A4-8EC6
 TEST(SlideRoute, ShortReadsStillSendEveryByte)
 {
     Rig rig;
@@ -106,7 +106,7 @@ TEST(SlideRoute, ShortReadsStillSendEveryByte)
               blocksOf("image/jpeg", rig.store.script.bytes, kSlideTail));
 }
 
-// uses-cert: stamp GOLD 6E9D-7018-EAA6-0911
+// uses-cert: stamp GOLD 0901-E684-1285-2DF8
 TEST(SlideRoute, NoSlideIsNotFound)
 {
     Rig rig;
@@ -117,7 +117,7 @@ TEST(SlideRoute, NoSlideIsNotFound)
     EXPECT_TRUE(rig.route.served());
 }
 
-// uses-cert: stamp GOLD 04A9-CEB1-4033-4524
+// uses-cert: stamp GOLD 8B1D-CA7B-6FB7-3A9F
 TEST(SlideRoute, ASlideGoneBeforeItsFirstBlockIsNotFound)
 {
     Rig rig;
@@ -127,7 +127,7 @@ TEST(SlideRoute, ASlideGoneBeforeItsFirstBlockIsNotFound)
                                     R"({"error":"no_slide"})"));
 }
 
-// uses-cert: stamp GOLD 456E-DD09-3AA9-23C9
+// uses-cert: stamp GOLD 6043-485B-05F5-E87A
 TEST(SlideRoute, ASlideThatGoesHalfWayEndsTheAnswerShort)
 {
     Rig rig;
@@ -138,7 +138,7 @@ TEST(SlideRoute, ASlideThatGoesHalfWayEndsTheAnswerShort)
                        rig.store.script.bytes.substr(0, kBlock), kBlock));
 }
 
-// uses-cert: stamp GOLD E2E8-D435-90F7-CC52
+// uses-cert: stamp GOLD 67DB-B522-C088-4CAF
 TEST(SlideRoute, AFailureOfTheStoreAnswersAsTheTuner)
 {
     Rig rig;
@@ -149,7 +149,7 @@ TEST(SlideRoute, AFailureOfTheStoreAnswersAsTheTuner)
                        R"({"status":"error","reason":"analog_off"})"));
 }
 
-// uses-cert: stamp GOLD 81D4-7EDA-EFD4-090F
+// uses-cert: stamp GOLD C765-1E70-B7A8-2511
 TEST(SlideRoute, ABodyOverTheLimitOfTheRowIsRefused)
 {
     net_shell_test::FakeSlideStore store;
@@ -165,7 +165,7 @@ TEST(SlideRoute, ABodyOverTheLimitOfTheRowIsRefused)
     EXPECT_EQ(exchange.state.replyBody, R"({"error":"body_too_large"})");
 }
 
-// uses-cert: stamp GOLD 9A4F-4726-3FF9-63DF
+// uses-cert: stamp GOLD 57C8-2FE1-0D3C-EB39
 TEST(SlideRoute, ADeniedReadIsForbidden)
 {
     Rig rig;
@@ -176,7 +176,7 @@ TEST(SlideRoute, ADeniedReadIsForbidden)
                        R"({"status":"error","reason":"forbidden"})"));
 }
 
-// uses-cert: stamp GOLD 4C92-5E08-8B52-882D
+// uses-cert: stamp GOLD F42D-D350-939D-B087
 TEST(SlideRoute, ABlockThatCannotBeSentEndsNothing)
 {
     Rig rig;

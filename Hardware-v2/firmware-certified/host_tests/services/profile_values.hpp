@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 006C-5FD0-B033-66B7
+// uses-cert: stamp-file GOLD 3AA3-E9A6-DE88-6161
 /// @file
 /// Profiles the tests of the services share.
 #pragma once
@@ -12,14 +12,14 @@
 namespace svc_test {
 
 /// The stage the tests change.
-// uses-cert: stamp GOLD 7691-FDBD-4E7D-8A3C
+// uses-cert: stamp GOLD A536-95FA-3E87-4285
 inline core::EqStageIndex changedStage()
 {
     return core::EqStageIndex::make(kChangedStage).value();
 }
 
 /// A band that cuts.
-// uses-cert: stamp GOLD EE8D-2C75-3E29-4FC9
+// uses-cert: stamp GOLD FF4D-0980-011E-2220
 inline core::EqBand testBand()
 {
     return {core::EqFrequency::make(kBandHz).value(),
@@ -28,7 +28,7 @@ inline core::EqBand testBand()
 }
 
 /// The factory profile with a band and a lower level.
-// uses-cert: stamp GOLD 2FF5-26E2-06C8-0840
+// uses-cert: stamp GOLD EFD1-A2A6-1424-2CC6
 inline core::SoundProfile shapedProfile()
 {
     return core::SoundProfile::factory()
@@ -42,7 +42,7 @@ inline core::SoundProfile shapedProfile()
 namespace svc_test {
 
 /// The instant at that distance from the start of the board.
-// uses-cert: stamp GOLD C1BC-6D39-4805-A417
+// uses-cert: stamp GOLD D7E5-9953-C413-B4C7
 inline core::Instant<core::ms> at(core::Delay<core::ms> time)
 {
     return core::Instant<core::ms>(time);

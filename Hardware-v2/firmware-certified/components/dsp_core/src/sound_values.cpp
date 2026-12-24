@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 34A1-09F7-B9FF-458A
+// uses-cert: stamp-file GOLD 2612-E1CB-B258-DEA5
 /// @file
 /// Ranged values of the image and path commands.
 
@@ -11,7 +11,7 @@ namespace dsp {
 namespace {
 
 /// True inside the closed range; false for NaN.
-// uses-cert: stamp GOLD 01BB-FD0D-607A-C2C2
+// uses-cert: stamp GOLD 1F5F-7FB7-81D2-EC71
 bool within(double value, const ValueRange& range)
 {
     return value >= range.lowest && value <= range.highest;
@@ -19,7 +19,7 @@ bool within(double value, const ValueRange& range)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 553E-D617-E04F-1819
+// uses-cert: stamp GOLD A84A-6951-8555-BADC
 std::expected<Balance, DspError> Balance::make(double side)
 {
     if (!within(side, kBalanceRange)) {
@@ -28,7 +28,7 @@ std::expected<Balance, DspError> Balance::make(double side)
     return Balance{side};
 }
 
-// uses-cert: stamp GOLD A1FF-E4F0-7CB8-455B
+// uses-cert: stamp GOLD F5AA-DE51-44BE-CF79
 std::expected<StereoWidth, DspError> StereoWidth::make(double factor)
 {
     if (!within(factor, kWidthRange)) {
@@ -37,7 +37,7 @@ std::expected<StereoWidth, DspError> StereoWidth::make(double factor)
     return StereoWidth{factor};
 }
 
-// uses-cert: stamp GOLD BE5A-1B60-099F-51A9
+// uses-cert: stamp GOLD E9FA-F7B8-B23D-E074
 std::expected<TrimGain, DspError> TrimGain::make(double decibels)
 {
     if (!within(decibels, kTrimRangeDb)) {
@@ -46,7 +46,7 @@ std::expected<TrimGain, DspError> TrimGain::make(double decibels)
     return TrimGain{decibels};
 }
 
-// uses-cert: stamp GOLD 924F-1857-915B-159B
+// uses-cert: stamp GOLD DC70-B97B-C6BF-2A45
 std::expected<DuckDepth, DspError> DuckDepth::make(double decibels)
 {
     if (!within(decibels, kDuckRangeDb)) {
@@ -55,7 +55,7 @@ std::expected<DuckDepth, DspError> DuckDepth::make(double decibels)
     return DuckDepth{decibels};
 }
 
-// uses-cert: stamp GOLD 6690-819B-C45F-0B8E
+// uses-cert: stamp GOLD F35C-F96F-7DC3-3D1A
 std::expected<ToslinkDelay, DspError> ToslinkDelay::make(
     std::chrono::milliseconds time)
 {
@@ -65,7 +65,7 @@ std::expected<ToslinkDelay, DspError> ToslinkDelay::make(
     return ToslinkDelay{time};
 }
 
-// uses-cert: stamp GOLD 671E-781F-3731-50FC
+// uses-cert: stamp GOLD 20EB-509A-E886-B2D6
 std::int32_t ToslinkDelay::samples() const noexcept
 {
     return static_cast<std::int32_t>(time_.count()) * kSamplesPerMs;

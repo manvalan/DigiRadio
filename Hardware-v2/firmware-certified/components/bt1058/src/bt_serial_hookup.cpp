@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2A68-3062-7BF2-8D92
+// uses-cert: stamp-file GOLD 9D2D-1E08-087A-EC15
 /// @file
 /// Keeps the UART lines of the BT1058 in step with the analog supply.
 
@@ -8,13 +8,13 @@
 
 namespace bt1058 {
 
-// uses-cert: stamp GOLD 7240-F02A-0A0D-7C59
+// uses-cert: stamp GOLD B49D-3E18-F310-A927
 BtSerialHookup::BtSerialHookup(platform::IUartLines& lines) noexcept
     : lines_(lines)
 {
 }
 
-// uses-cert: stamp GOLD CDCA-9083-F3B5-1B16
+// uses-cert: stamp GOLD EA9B-AAF4-D08A-8E33
 void BtSerialHookup::follow(AnalogState analog)
 {
     if (analog == AnalogState::On) {
@@ -26,19 +26,19 @@ void BtSerialHookup::follow(AnalogState analog)
     }
 }
 
-// uses-cert: stamp GOLD 9871-AC05-1D45-3CFF
+// uses-cert: stamp GOLD 950F-CB7D-AFAB-678C
 bool BtSerialHookup::isConnected() const noexcept
 {
     return state_ == Hookup::Connected;
 }
 
-// uses-cert: stamp GOLD 42AF-1153-11E1-3D8A
+// uses-cert: stamp GOLD 5C19-34AB-C4D5-DC78
 std::uint32_t BtSerialHookup::failures() const noexcept
 {
     return failures_;
 }
 
-// uses-cert: stamp GOLD E6E2-F9D4-F3B9-235B
+// uses-cert: stamp GOLD E115-C45C-7879-FEF9
 void BtSerialHookup::record(const platform::PlatformStatus& outcome,
                             Hookup reached)
 {

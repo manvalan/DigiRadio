@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0332-925F-CA05-7E1C
+// uses-cert: stamp-file GOLD F416-F184-DAF2-38D1
 /// @file
 /// The calculations of the calibration: pure functions.
 #pragma once

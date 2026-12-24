@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D6A2-5162-F6AA-4297
+// uses-cert: stamp-file GOLD 0D2C-A23D-C53A-DB60
 /// @file
 /// Where the Bluetooth module (BT1058) is, shared between the service that
 /// drives it and the health card that shows it.
@@ -52,7 +52,7 @@ enum class BtStatus : std::uint8_t {
 /// The status of the Bluetooth module, written by its task and read by the
 /// HTTP task. The status is a single atomic value, so that neither side waits
 /// for the other; the version text is copied under a short lock.
-// uses-cert: stamp GOLD 6B01-B9EE-4EEB-5E80
+// uses-cert: stamp GOLD 0822-47E5-9108-3BF0
 class BtStatusCell {
 public:
     /// Starts at NotStarted.

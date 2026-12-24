@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4A8F-9A00-419C-2777
+// uses-cert: stamp-file GOLD 117C-BD85-5BB2-6776
 // Writes manifest.json, next to the .bin, for a release of the firmware:
 //   node tools/release/make_manifest.js <image.bin> <version> <notes> <url>
 //        [--released <who said yes, and when>]
@@ -17,7 +17,7 @@ const path = require("node:path");
 // The page's modules, in the order the page inlines them.
 const shared = ["config.js", "sha_constants.js", "text.js", "sha256.js",
   "version.js", "manifest.js", "image_layout.js"];
-// uses-cert: stamp GOLD 55FF-5B82-DB04-416B
+// uses-cert: stamp GOLD E2AF-2B80-58CB-D10D
 shared.forEach((name) => require(path.join(__dirname,
   "../../components/net_shell/www/src", name)));
 const DR = globalThis.DR;
@@ -27,13 +27,13 @@ const usage = "Uso: make_manifest.js <immagine.bin> <versione> <note> <url>" +
 const releasedFlag = "--released";
 const plainVersion = /^v\d+\.\d+\.\d+$/;
 
-// uses-cert: stamp GOLD 8B79-BD3C-DE49-C6C9
+// uses-cert: stamp GOLD 59D5-06DC-145D-7F05
 const fail = (message) => {
   throw new DR.UpdateError(message);
 };
 
 // The appended digest of an image of this project, of the given version.
-// uses-cert: stamp GOLD CCBA-B780-93D9-6CA3
+// uses-cert: stamp GOLD 8514-98BA-2FC7-C692
 function approvalOf(image, version) {
   if (!DR.image.isApp(image)) {
     fail("Il file non è un firmware.");
@@ -48,7 +48,7 @@ function approvalOf(image, version) {
 }
 
 // The released members: none without a reference to Michele's yes.
-// uses-cert: stamp GOLD 8AE8-F501-2664-BB44
+// uses-cert: stamp GOLD 786A-F3DF-BF33-0EFC
 function releaseOf(approved, version, releasedBy) {
   if (releasedBy === undefined) {
     return {};
@@ -63,7 +63,7 @@ function releaseOf(approved, version, releasedBy) {
 }
 
 // The text of the manifest, as the radio and the page will read it.
-// uses-cert: stamp GOLD EEE4-D0E7-5F4D-855E
+// uses-cert: stamp GOLD E126-945D-E621-14EE
 function manifestText(image, { version, notes, url, releasedBy }) {
   const approved = [approvalOf(image, version)];
   const text = `${JSON.stringify({
@@ -83,7 +83,7 @@ function manifestText(image, { version, notes, url, releasedBy }) {
 }
 
 // The reference after --released, or undefined when the flag is absent.
-// uses-cert: stamp GOLD 15EF-DF31-507B-FBA9
+// uses-cert: stamp GOLD C0BA-ED7E-4868-D578
 function releasedByOf(extra) {
   if (extra.length === 0) {
     return undefined;
@@ -94,7 +94,7 @@ function releasedByOf(extra) {
   return extra[1];
 }
 
-// uses-cert: stamp GOLD 773B-215F-40C7-87DC
+// uses-cert: stamp GOLD B132-B8CA-6EBE-0864
 function write(args) {
   const [binary, version, notes, folder, ...extra] = args;
   if (folder === undefined) {

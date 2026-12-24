@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5A60-3C96-F627-C4B1
+// uses-cert: stamp-file GOLD C094-505C-2361-A813
 /// @file
 /// One search of the speakers around.
 #pragma once
@@ -14,7 +14,7 @@ namespace bt1058 {
 /// list ended or the seconds asked and kBtScanTailMs have passed, then stops
 /// it. It keeps one entry for each address, at most kBtScanListMax. With
 /// neither OK nor a line the module did not answer.
-// uses-cert: stamp GOLD A6A1-B104-613E-99EC
+// uses-cert: stamp GOLD CAB8-1DC0-2B63-9C84
 class BtScanRun final : public IBtJobRun {
 public:
     /// Searches as the order asks.

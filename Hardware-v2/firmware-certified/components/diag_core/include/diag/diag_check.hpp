@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1667-0DEC-8E54-A209
+// uses-cert: stamp-file GOLD D808-55F7-7132-7936
 /// @file
 /// Port through which each part of the firmware reports its own check.
 #pragma once
@@ -16,7 +16,7 @@ namespace diag {
 enum class Outcome { NotRun, Passed, Failed };
 
 /// The reading of one check: a plain value that owns its text.
-// uses-cert: stamp GOLD 8D5C-149C-817E-6094
+// uses-cert: stamp GOLD D80D-F9F2-7ABB-BF5F
 struct Reading {
     /// What happened.
     Outcome outcome = Outcome::NotRun;
@@ -38,7 +38,7 @@ struct Reading {
 /// nothing and never reaches a bus or a device in the caller's task. It is
 /// called from the confirm task and from the HTTP server, so it must be
 /// safe to call while the owner of the peripheral updates the cache.
-// uses-cert: stamp GOLD 7609-7E89-B2DC-76BA
+// uses-cert: stamp GOLD 7127-5F80-A7BC-FF98
 class IDiagCheck {
 public:
     /// Lets the concrete check release its resources.

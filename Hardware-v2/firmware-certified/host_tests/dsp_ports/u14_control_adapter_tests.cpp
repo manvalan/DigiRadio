@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 72D3-2AE6-1C26-CDDD
+// uses-cert: stamp-file GOLD 80B6-1E23-47BC-DCE8
 /// @file
 /// Host tests of the EEPROM port over the real U14 service.
 
@@ -13,9 +13,9 @@ using dsp::test::commandFrom;
 using platform::CommandSource;
 
 /// The adapter over a bench whose chip holds the image.
-// uses-cert: stamp GOLD A5DB-F2D6-CF96-6EE7
+// uses-cert: stamp GOLD 7062-84E7-360C-5E0E
 struct Rig {
-    // uses-cert: stamp GOLD D76C-D5BD-96B3-A3DF
+    // uses-cert: stamp GOLD 6FAB-4C61-9574-BE25
     Rig()
     {
         bench.task.tick();
@@ -29,7 +29,7 @@ struct Rig {
 }  // namespace
 
 /// The whole path: command, task, report.
-// uses-cert: stamp GOLD DF87-24AC-94B4-7EAD
+// uses-cert: stamp GOLD 2C96-115B-E1B3-C5F5
 TEST(U14ControlAdapter, ReadsOnACommandAndShowsTheVerdict)
 {
     Rig rig;
@@ -47,7 +47,7 @@ TEST(U14ControlAdapter, ReadsOnACommandAndShowsTheVerdict)
 }
 
 /// Refusals keep their port failure and nothing reaches the chip.
-// uses-cert: stamp GOLD B48A-7280-CBAD-C623
+// uses-cert: stamp GOLD 5076-E506-F1D0-96F4
 TEST(U14ControlAdapter, RefusalsAreFailuresOfThePort)
 {
     Rig rig;
@@ -63,7 +63,7 @@ TEST(U14ControlAdapter, RefusalsAreFailuresOfThePort)
 }
 
 /// A read that did not finish says why.
-// uses-cert: stamp GOLD A093-C86E-A8F0-6490
+// uses-cert: stamp GOLD F9FD-BEAC-04F3-A213
 TEST(U14ControlAdapter, ShowsTheReasonOfAFailure)
 {
     Rig rig;

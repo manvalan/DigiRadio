@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6148-CD0C-4848-243C
+// uses-cert: stamp-file GOLD 56FB-E9B6-DDC8-2B3B
 /// @file
 /// First steps of the power parts at start-up.
 #pragma once
@@ -11,7 +11,7 @@
 namespace power {
 
 /// What the start-up acts on. The gate and the charger outlive it.
-// uses-cert: stamp GOLD DB06-87F7-21DB-2335
+// uses-cert: stamp GOLD EF39-571F-113E-3FDB
 struct PowerBootParts {
     /// Gate of the analog domain.
     platform::AnalogGate& gate;
@@ -23,11 +23,11 @@ struct PowerBootParts {
 
 /// Brings the power parts to their safe state. It takes no command, so it
 /// cannot switch the analog domain on.
-// uses-cert: stamp GOLD 1425-14E3-DD21-A423
+// uses-cert: stamp GOLD A07E-5D5F-6F22-D836
 class PowerBoot {
 public:
     /// Takes the parts without touching them.
-    // uses-cert: stamp GOLD FB41-EA05-CE21-F2E7
+    // uses-cert: stamp GOLD DCC6-F810-E895-7DDF
     explicit PowerBoot(const PowerBootParts& parts) noexcept : parts_{parts}
     {
     }

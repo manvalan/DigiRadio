@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8E4C-2838-F361-B490
+// uses-cert: stamp-file GOLD 7DC7-CB97-8AC9-1B39
 /// @file
 /// The name a board advertises under, told apart by its MAC address.
 #pragma once

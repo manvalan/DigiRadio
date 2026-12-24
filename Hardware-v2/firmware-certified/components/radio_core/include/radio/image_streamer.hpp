@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D0C0-7198-5EDA-4CF3
+// uses-cert: stamp-file GOLD D605-9242-A82E-F45B
 /// @file
 /// Host load of one firmware image.
 #pragma once
@@ -16,7 +16,7 @@ namespace radio {
 /// Sends an image to the chip in pieces of one length, the scratch length
 /// (at most kHostLoadChunkBytes), so that only one piece is in RAM. As in the
 /// legacy firmware the last piece is padded with zeros to that length.
-// uses-cert: stamp GOLD 0CB5-0E76-0858-7053
+// uses-cert: stamp GOLD C888-8D2F-AB5F-26EC
 class ImageStreamer {
 public:
     /// All must outlive the streamer; scratch holds one piece and must not

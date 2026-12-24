@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9772-7E7C-4297-49B7
+// uses-cert: stamp-file GOLD 01AF-C111-321B-5F66
 /// @file
 /// What a calibration command answers.
 #pragma once
@@ -48,7 +48,7 @@ enum class RestoreOutcome : std::uint8_t {
 };
 
 /// The answer of a measure.
-// uses-cert: stamp GOLD EE69-7BCC-7C03-E4D1
+// uses-cert: stamp GOLD 3769-972C-5E97-CC13
 struct CrystalProposal {
     /// The values proposed.
     PowerUpParams proposed;
@@ -63,7 +63,7 @@ struct CrystalProposal {
 };
 
 /// The answer of an application.
-// uses-cert: stamp GOLD E3D4-7D8E-B593-7263
+// uses-cert: stamp GOLD 4F35-B3F8-5A0C-6F89
 struct ApplyReport {
     /// The values now in use.
     PowerUpParams applied;

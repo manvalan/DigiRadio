@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FA8A-78C4-C7E7-FBF4
+// uses-cert: stamp-file GOLD 7F42-AA32-BCE6-82C7
 /// @file
 /// Reads the safe Wi-Fi keys and turns them into checked credentials.
 
@@ -23,7 +23,7 @@ namespace {
 
 /// Holds the stored values while they are read, and wipes them on exit, so
 /// no copy of the passphrase stays in this task's stack.
-// uses-cert: stamp GOLD 5746-B98E-895E-50A9
+// uses-cert: stamp GOLD 94DE-3EB7-8230-F776
 class CredentialBuffers {
 public:
     /// Storage of the network name, terminator included.
@@ -33,7 +33,7 @@ public:
     std::array<char, kSafeWifiPassBufferBytes> pass{};
 
     /// Overwrites both buffers with zeros.
-    // uses-cert: stamp GOLD 35E5-CAF3-C02E-AA98
+    // uses-cert: stamp GOLD 97DB-0663-23F6-BDC3
     ~CredentialBuffers()
     {
         ssid.fill('\0');
@@ -42,14 +42,14 @@ public:
 };
 
 /// Text held in a buffer, without the terminator the NVS read wrote.
-// uses-cert: stamp GOLD 9857-06E3-7925-2192
+// uses-cert: stamp GOLD 6756-1019-90FB-628F
 std::string_view textIn(const char* buffer, std::size_t bytesWritten) noexcept
 {
     return std::string_view(buffer, bytesWritten - 1);
 }
 
 /// Reason why the network name could not be read.
-// uses-cert: stamp GOLD C0A0-E1D4-A389-EF6D
+// uses-cert: stamp GOLD 4884-B875-444A-6EB1
 boot::CredError ssidFailure(EspCode code) noexcept
 {
     if (code == kEspErrNvsNotFound) {
@@ -63,14 +63,14 @@ boot::CredError ssidFailure(EspCode code) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 3FE4-F104-E5CA-3450
+// uses-cert: stamp GOLD DB9B-8D69-3081-92F1
 SafeWifiCredentials::SafeWifiCredentials(IEspNvsApi& nvs) noexcept
     : nvs_(nvs)
 {
 }
 
 std::expected<boot::WifiCredentials, boot::CredError>
-// uses-cert: stamp GOLD 5C22-6FC5-9A68-7203
+// uses-cert: stamp GOLD 59AC-0EC9-4875-BEBB
 SafeWifiCredentials::read() const
 {
     const auto session = nvs_.open(boot::kSafeWifiNamespace,

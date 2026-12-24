@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 53A9-7988-DB52-7B66
+// uses-cert: stamp-file GOLD A163-5D7D-172D-F05E
 /// @file
 /// Tests of the start-up loads of the services.
 #include <gtest/gtest.h>
@@ -18,7 +18,7 @@ using svc::PlaybackState;
 using svc::StationListCondition;
 
 /// The boot over the rig.
-// uses-cert: stamp GOLD 499F-2102-C41E-1780
+// uses-cert: stamp GOLD F5FC-2304-3199-2896
 class ServicesBootFixture : public ::testing::Test {
 protected:
     compose_test::StoreRig rig_;
@@ -28,7 +28,7 @@ protected:
 }  // namespace
 
 /// An empty radio loads everything and writes nothing.
-// uses-cert: stamp GOLD 6C92-C335-CEC3-BF3F
+// uses-cert: stamp GOLD 91DE-70DC-B96C-5656
 TEST_F(ServicesBootFixture, EmptyStoresAreReadyWithoutAnyWrite)
 {
     const compose::BootReport report = boot_.run();
@@ -39,7 +39,7 @@ TEST_F(ServicesBootFixture, EmptyStoresAreReadyWithoutAnyWrite)
 }
 
 /// Stations first (the migration asks before the store), playback after.
-// uses-cert: stamp GOLD D82A-21BD-7621-6437
+// uses-cert: stamp GOLD B96E-8AC0-D526-EEA2
 TEST_F(ServicesBootFixture, LoadsStationsThenPlayback)
 {
     static_cast<void>(boot_.run());
@@ -51,7 +51,7 @@ TEST_F(ServicesBootFixture, LoadsStationsThenPlayback)
 }
 
 /// A list that cannot be read does not stop the playback state.
-// uses-cert: stamp GOLD 4AD4-5453-C2EA-50EE
+// uses-cert: stamp GOLD 75C4-004E-4C9F-FA38
 TEST_F(ServicesBootFixture, FailedStationsDoNotStopPlayback)
 {
     rig_.kv.broken.insert(svc::StoreKey::Stations);
@@ -65,7 +65,7 @@ TEST_F(ServicesBootFixture, FailedStationsDoNotStopPlayback)
 }
 
 /// A damaged playback state leaves the defaults and is not written over.
-// uses-cert: stamp GOLD 74A3-10BB-A612-7875
+// uses-cert: stamp GOLD 8BEB-6324-9A18-6F4F
 TEST_F(ServicesBootFixture, CorruptPlaybackFailsAloneAndKeepsDefaults)
 {
     rig_.kv.values.state().values[svc::StoreKey::Playback] = {1};

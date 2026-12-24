@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 314C-6F36-4FB3-7F15
+// uses-cert: stamp-file GOLD D2A2-3712-EAD8-9D65
 /// @file
 /// Self-test of the board: runs each check on the real board and keeps the
 /// outcome for the confirm policy.
@@ -18,7 +18,7 @@ namespace boot_shell {
 
 /// Everything the self-test checks read, as references that must outlive
 /// the runner.
-// uses-cert: stamp GOLD 11EC-C12A-8A3E-54A5
+// uses-cert: stamp GOLD F3B3-19E9-15AB-7EF1
 struct SelfTestInputs {
     /// Storage the NVS check opens.
     IEspNvsApi& nvs;
@@ -40,7 +40,7 @@ struct SelfTestInputs {
 /// again at each recheck; the live checks run at each recheck too. A check
 /// that cannot pass yet is NotRun, which waits; a check that finds a fault is
 /// Failed, which rejects and stays Failed.
-// uses-cert: stamp GOLD A5D1-BC99-7512-486C
+// uses-cert: stamp GOLD B6CB-58BE-6F94-61C7
 class SelfTestRunner final : public boot::ISelfTestSource {
 public:
     /// Runs the checks against the given inputs.

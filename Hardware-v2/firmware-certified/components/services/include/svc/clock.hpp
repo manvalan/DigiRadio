@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9A53-8F8B-5889-1FA5
+// uses-cert: stamp-file GOLD C984-3561-9DBF-184A
 /// @file
 /// The time of the device, extrapolated from the best sample received.
 #pragma once
@@ -13,7 +13,7 @@ namespace svc {
 
 /// Keeps one sample and adds to it the monotonic time gone by since. Every
 /// method may be called from any task.
-// uses-cert: stamp GOLD 05C2-0FCA-5218-96FA
+// uses-cert: stamp GOLD 6911-D910-46C2-F689
 class Clock final : public ITimeSink, public IClockView {
 public:
     [[nodiscard]] std::expected<void, SyncRefusal> offer(

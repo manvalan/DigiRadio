@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 31A3-2757-35E0-07C6
+// uses-cert: stamp-file GOLD 3F38-8E8C-E5FA-9B02
 /// @file
 /// The plan of the fs task for the periodic task of the system.
 #pragma once

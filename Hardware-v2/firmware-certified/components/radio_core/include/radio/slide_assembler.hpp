@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E885-0A49-C58B-CE34
+// uses-cert: stamp-file GOLD 54D8-A78C-A8B0-BC12
 /// @file
 /// Puts together the body of one picture in a slot of the shelf.
 #pragma once
@@ -16,7 +16,7 @@ namespace radio {
 
 /// One MOT object at a time, written where it will be published from.
 /// Only for the radio task.
-// uses-cert: stamp GOLD 8903-AE3A-A3A2-E15C
+// uses-cert: stamp GOLD E0F8-1B2F-3A6A-0263
 class SlideAssembler {
 public:
     /// The shelf must outlive the assembler.

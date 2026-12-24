@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C477-A686-2222-E5E8
+// uses-cert: stamp-file GOLD 2BB4-A382-255D-0C5D
 /// @file
 /// The translation of a saved target into tuner requests.
 
@@ -18,7 +18,7 @@ using api_test::kBbcService;
 using api_test::kJazzKhz;
 
 /// A DAB target that names no programme completely is only tuned.
-// uses-cert: stamp GOLD 00EC-70D0-50D4-7B84
+// uses-cert: stamp GOLD 8B00-2527-974C-AE16
 void expectOnlyTuned(const svc::DabTarget &target)
 {
     const auto recall = api::recallOf(target);
@@ -29,7 +29,7 @@ void expectOnlyTuned(const svc::DabTarget &target)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 643F-39B6-3D5C-22DC
+// uses-cert: stamp GOLD 500A-B7DD-32D6-7D12
 TEST(StationRecall, AnFmTargetIsTunedByFrequency)
 {
     const auto recall = api::recallOf(
@@ -41,7 +41,7 @@ TEST(StationRecall, AnFmTargetIsTunedByFrequency)
     EXPECT_FALSE(recall.play.has_value());
 }
 
-// uses-cert: stamp GOLD BF92-D397-378A-BA88
+// uses-cert: stamp GOLD 5427-B447-BFD1-2D99
 TEST(StationRecall, ADabTargetWithIdsIsTunedAndPlayed)
 {
     const auto recall = api::recallOf(
@@ -55,7 +55,7 @@ TEST(StationRecall, ADabTargetWithIdsIsTunedAndPlayed)
     EXPECT_EQ(recall.play->componentId, kBbcComponent);
 }
 
-// uses-cert: stamp GOLD 380F-FE8C-0CB2-C2CE
+// uses-cert: stamp GOLD B0CA-9CD2-07D0-77FE
 TEST(StationRecall, ADabTargetWithoutBothIdsIsOnlyTuned)
 {
     expectOnlyTuned({channelOf(kBbcIndex), std::nullopt, std::nullopt});

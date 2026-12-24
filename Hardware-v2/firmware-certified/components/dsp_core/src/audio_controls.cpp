@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3AF5-1CA9-B6AD-F088
+// uses-cert: stamp-file GOLD 8DDC-B84E-8B60-E37B
 /// @file
 /// Volume, mute and source commands of the DSP program.
 
@@ -11,7 +11,7 @@ namespace dsp {
 namespace {
 
 /// Writes the index of the source selector.
-// uses-cert: stamp GOLD 51E1-1490-80E0-C97F
+// uses-cert: stamp GOLD 1B8A-E450-53D6-810F
 std::expected<void, DspError> writeSelector(
     SafeloadWriter& writer, SourceIndex source)
 {
@@ -22,7 +22,7 @@ std::expected<void, DspError> writeSelector(
 /// Routes a source and its beep gate. The beep is opened only after the
 /// selector has moved to it and stopped before it leaves, so no tone is
 /// heard over another source.
-// uses-cert: stamp GOLD E410-244D-84D3-1EE2
+// uses-cert: stamp GOLD 650F-8357-CE27-8105
 std::expected<void, DspError> writeRoute(
     SafeloadWriter& writer, SourceIndex source)
 {
@@ -38,7 +38,7 @@ std::expected<void, DspError> writeRoute(
 
 }  // namespace
 
-// uses-cert: stamp GOLD 1F73-4CEF-D9EB-B582
+// uses-cert: stamp GOLD F361-C3B3-9746-DEFC
 std::expected<void, DspError> AudioControls::setVolume(double db)
 {
     return requireRunning(probe_)
@@ -48,7 +48,7 @@ std::expected<void, DspError> AudioControls::setVolume(double db)
         });
 }
 
-// uses-cert: stamp GOLD 8770-A7C9-3224-7240
+// uses-cert: stamp GOLD 3222-A7DB-DDC0-013E
 std::expected<void, DspError> AudioControls::setLoudness(LoudnessMode mode)
 {
     return requireRunning(probe_)
@@ -58,7 +58,7 @@ std::expected<void, DspError> AudioControls::setLoudness(LoudnessMode mode)
         });
 }
 
-// uses-cert: stamp GOLD E35B-8956-D2CD-2F29
+// uses-cert: stamp GOLD 5759-04E9-CE25-84D9
 std::expected<void, DspError> AudioControls::mute()
 {
     return requireRunning(probe_).and_then([this] {
@@ -68,7 +68,7 @@ std::expected<void, DspError> AudioControls::mute()
     });
 }
 
-// uses-cert: stamp GOLD D7CB-62E3-41B5-E4D4
+// uses-cert: stamp GOLD 3E06-4F92-B9C7-45B7
 std::expected<void, DspError> AudioControls::silence()
 {
     return requireRunning(probe_)
@@ -78,7 +78,7 @@ std::expected<void, DspError> AudioControls::silence()
         .transform([this] { delay_.waitMs(kSourceMuteSlewMs); });
 }
 
-// uses-cert: stamp GOLD 4C72-1C4D-A8B6-D426
+// uses-cert: stamp GOLD 9DAF-E8E2-3364-2895
 std::expected<void, DspError> AudioControls::unmute()
 {
     return requireRunning(probe_)
@@ -88,28 +88,28 @@ std::expected<void, DspError> AudioControls::unmute()
         .transform([this] { muted_ = false; });
 }
 
-// uses-cert: stamp GOLD 8FBC-7778-8C2E-4DCB
+// uses-cert: stamp GOLD AC66-4E37-A349-3E26
 std::expected<void, DspError> AudioControls::selectSource(SourceIndex source)
 {
     return requireRunning(probe_).and_then(
         [this, source] { return switchMuted(source); });
 }
 
-// uses-cert: stamp GOLD CEA5-740D-AF1A-7F98
+// uses-cert: stamp GOLD CC03-52A4-E2D5-798D
 std::expected<void, DspError> AudioControls::routeTo(SourceIndex source)
 {
     return requireRunning(probe_).and_then(
         [this, source] { return writeRoute(writer_, source); });
 }
 
-// uses-cert: stamp GOLD 110F-9050-0E52-E709
+// uses-cert: stamp GOLD C2C4-7876-C57D-0582
 std::expected<AudioSettings, DspError> AudioControls::settings() const
 {
     return requireRunning(probe_).and_then(
         [this] { return readAudioSettings(bus_); });
 }
 
-// uses-cert: stamp GOLD 61FB-EF2B-229D-2DE9
+// uses-cert: stamp GOLD 56EC-1799-F4AA-7B49
 std::expected<void, DspError> AudioControls::switchMuted(SourceIndex source)
 {
     const auto switched =

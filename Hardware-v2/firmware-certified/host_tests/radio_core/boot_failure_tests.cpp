@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3A6E-257C-E7D8-3FAF
+// uses-cert: stamp-file GOLD A69A-03BC-DBB3-5963
 /// @file
 /// Host tests of failed boots and of booting again.
 
@@ -16,7 +16,7 @@ using radio_test::Step;
 constexpr radio_test::Event kHeld = {Step::Rstb, 0};
 
 /// Times the journal shows this command.
-// uses-cert: stamp GOLD 0B7E-575B-C599-C78F
+// uses-cert: stamp GOLD B20F-4D54-D1FC-3900
 std::ptrdiff_t timesSent(const radio_test::Journal& journal,
                          std::uint8_t opcode)
 {
@@ -25,7 +25,7 @@ std::ptrdiff_t timesSent(const radio_test::Journal& journal,
 }
 
 /// Boots FM and expects this error, the chip held and the state Failed.
-// uses-cert: stamp GOLD 0846-AB27-C6C7-6C96
+// uses-cert: stamp GOLD A2EB-2E30-A72F-CA40
 void expectFailure(radio_test::LoaderRig& rig, radio::RadioError error)
 {
     const auto result = rig.loader.boot(radio::Band::Fm);
@@ -39,7 +39,7 @@ void expectFailure(radio_test::LoaderRig& rig, radio::RadioError error)
 }  // namespace
 
 /// A mute chip is never booted.
-// uses-cert: stamp GOLD ED13-7D0F-B95A-BA92
+// uses-cert: stamp GOLD AB4B-9955-036A-F94E
 TEST(BootFailure, MuteChip)
 {
     radio_test::LoaderRig rig;
@@ -49,7 +49,7 @@ TEST(BootFailure, MuteChip)
 }
 
 /// A chip that falls silent at GET_PART_INFO is fatal too.
-// uses-cert: stamp GOLD 3B16-844D-827F-E62A
+// uses-cert: stamp GOLD 2CA1-96B9-DADE-8456
 TEST(BootFailure, ChipFallsMuteAtPartInfo)
 {
     radio_test::LoaderRig rig;
@@ -59,7 +59,7 @@ TEST(BootFailure, ChipFallsMuteAtPartInfo)
 }
 
 /// ERR_CMD on BOOT rejects the boot.
-// uses-cert: stamp GOLD 3914-F0E4-5F2F-031D
+// uses-cert: stamp GOLD 1247-0186-0C1C-5C83
 TEST(BootFailure, RefusedBoot)
 {
     radio_test::LoaderRig rig;
@@ -68,7 +68,7 @@ TEST(BootFailure, RefusedBoot)
 }
 
 /// The bootloader still running means the chip did not boot.
-// uses-cert: stamp GOLD 8527-2D5B-F2F6-45E7
+// uses-cert: stamp GOLD 1499-19A6-B2B7-CC28
 TEST(BootFailure, BootloaderStillRunning)
 {
     radio_test::LoaderRig rig;
@@ -77,7 +77,7 @@ TEST(BootFailure, BootloaderStillRunning)
 }
 
 /// The application of the other band is refused.
-// uses-cert: stamp GOLD 980A-415D-3ABA-3F70
+// uses-cert: stamp GOLD 01F5-A718-5353-8485
 TEST(BootFailure, ApplicationOfTheOtherBand)
 {
     radio_test::LoaderRig rig;
@@ -86,7 +86,7 @@ TEST(BootFailure, ApplicationOfTheOtherBand)
 }
 
 /// A boot that exceeds the total limit times out.
-// uses-cert: stamp GOLD F0EF-7627-6028-94F2
+// uses-cert: stamp GOLD 70A2-1835-EB26-0DCF
 TEST(BootFailure, WholeBootTooLong)
 {
     radio_test::LoaderRig rig;
@@ -96,7 +96,7 @@ TEST(BootFailure, WholeBootTooLong)
 }
 
 /// A reset line that cannot be driven is a GPIO error.
-// uses-cert: stamp GOLD A592-4548-7618-D37C
+// uses-cert: stamp GOLD 461C-0749-52AE-A821
 TEST(BootFailure, BrokenResetLine)
 {
     radio_test::LoaderRig rig;
@@ -105,7 +105,7 @@ TEST(BootFailure, BrokenResetLine)
 }
 
 /// Refusing GET_PART_INFO does not stop the boot.
-// uses-cert: stamp GOLD B8E0-0E8E-87D1-41E0
+// uses-cert: stamp GOLD D2DA-22A5-6CF9-9CE4
 TEST(BootFailure, PartInfoIsNotFatal)
 {
     radio_test::LoaderRig rig;
@@ -115,7 +115,7 @@ TEST(BootFailure, PartInfoIsNotFatal)
 }
 
 /// After a failure, a new boot resets the chip and works.
-// uses-cert: stamp GOLD 04CB-1CF1-F214-3EDE
+// uses-cert: stamp GOLD F6AF-28DF-6602-6346
 TEST(BootFailure, CanRetry)
 {
     radio_test::LoaderRig rig;
@@ -129,7 +129,7 @@ TEST(BootFailure, CanRetry)
 }
 
 /// Booting the running band again does nothing.
-// uses-cert: stamp GOLD E379-7E5F-70A8-2779
+// uses-cert: stamp GOLD 4D6A-39EE-6FE3-F5EC
 TEST(BootAgain, SameBandBootsOnce)
 {
     radio_test::LoaderRig rig;
@@ -140,7 +140,7 @@ TEST(BootAgain, SameBandBootsOnce)
 }
 
 /// The other band needs a full reboot.
-// uses-cert: stamp GOLD 1ED3-2F35-9AC4-00B9
+// uses-cert: stamp GOLD BDB0-80AA-EA85-6CF4
 TEST(BootAgain, OtherBandReboots)
 {
     radio_test::LoaderRig rig;
@@ -153,7 +153,7 @@ TEST(BootAgain, OtherBandReboots)
 }
 
 /// A bad image for the other band leaves the running chip alone.
-// uses-cert: stamp GOLD 0215-51F3-7BBB-9E1A
+// uses-cert: stamp GOLD CA69-FFFF-9236-6435
 TEST(BootAgain, BadImageKeepsTheRunningBand)
 {
     radio_test::LoaderRig rig;
@@ -168,7 +168,7 @@ TEST(BootAgain, BadImageKeepsTheRunningBand)
 }
 
 /// Shutting down holds the chip in reset and forgets the boot.
-// uses-cert: stamp GOLD 5B68-574A-DCBC-D4A7
+// uses-cert: stamp GOLD 7D47-DB9D-2CDD-A364
 TEST(BootLoaderShutdown, HoldsTheChipAndTurnsOff)
 {
     radio_test::LoaderRig rig;
@@ -179,7 +179,7 @@ TEST(BootLoaderShutdown, HoldsTheChipAndTurnsOff)
 }
 
 /// A broken RSTB line is reported; the state is Off all the same.
-// uses-cert: stamp GOLD 2418-E449-5E9E-9EB8
+// uses-cert: stamp GOLD EA74-6DF7-2E8B-CE85
 TEST(BootLoaderShutdown, ReportsABrokenResetLine)
 {
     radio_test::LoaderRig rig;

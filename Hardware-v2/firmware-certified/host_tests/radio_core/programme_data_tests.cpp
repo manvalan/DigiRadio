@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3C01-B28C-3036-B77E
+// uses-cert: stamp-file GOLD 2791-A0A0-0E54-7110
 /// @file
 /// Host tests of the programme data and of its periodic read.
 
@@ -27,7 +27,7 @@ constexpr radio::DabServiceRef kService{kFirstServiceId,
                                         kFirstComponents[0]};
 
 /// A label block of the service on air.
-// uses-cert: stamp GOLD A66D-B412-331E-1F7D
+// uses-cert: stamp GOLD B5A2-5934-F2FD-0A0E
 radio::ServiceDataBlock labelBlock(const DlsPayload& payload)
 {
     radio::ServiceDataBlock block;
@@ -38,9 +38,9 @@ radio::ServiceDataBlock labelBlock(const DlsPayload& payload)
 }
 
 /// Data that follows the service on air.
-// uses-cert: stamp GOLD CCE9-CC29-3752-6795
+// uses-cert: stamp GOLD 6DF5-AD7C-A873-8B71
 struct DataRig {
-    // uses-cert: stamp GOLD 8466-835E-DD2B-798A
+    // uses-cert: stamp GOLD C69B-FC42-20F7-343A
     DataRig()
     {
         radio::Listening now;
@@ -48,7 +48,7 @@ struct DataRig {
         data.follow(now);
     }
 
-    // uses-cert: stamp GOLD 09BD-64F4-5274-F8FC
+    // uses-cert: stamp GOLD 29AE-4434-82C2-2614
     [[nodiscard]] std::string shown() const
     {
         return std::string(box.metadata().label.text.text());
@@ -60,7 +60,7 @@ struct DataRig {
     DlsPayload hello = messageOf("Hello");
 };
 
-// uses-cert: stamp GOLD 5741-8117-5B6C-EC9B
+// uses-cert: stamp GOLD 7212-8F3F-AD1C-4171
 TEST(ProgrammeData, PublishesTheLabelOfTheServiceOnAir)
 {
     DataRig rig;
@@ -69,7 +69,7 @@ TEST(ProgrammeData, PublishesTheLabelOfTheServiceOnAir)
     EXPECT_EQ(rig.box.metadata().counters.read, 1U);
 }
 
-// uses-cert: stamp GOLD 9540-459C-F1EC-758E
+// uses-cert: stamp GOLD 7E2C-347E-B299-CDC3
 TEST(ProgrammeData, DiscardsWhatIsNotAWholeBlockOfTheService)
 {
     DataRig rig;
@@ -86,7 +86,7 @@ TEST(ProgrammeData, DiscardsWhatIsNotAWholeBlockOfTheService)
     EXPECT_EQ(rig.box.metadata().counters.discarded, kRefusedBlocks);
 }
 
-// uses-cert: stamp GOLD 20CF-70C3-C5D2-B55B
+// uses-cert: stamp GOLD 78C7-E968-6F1E-F245
 TEST(ProgrammeData, AWrongLabelKeepsTheOldOne)
 {
     DataRig rig;
@@ -99,7 +99,7 @@ TEST(ProgrammeData, AWrongLabelKeepsTheOldOne)
     EXPECT_EQ(rig.box.metadata().counters.lost, 1U);
 }
 
-// uses-cert: stamp GOLD 9F3D-AF6D-35B7-736C
+// uses-cert: stamp GOLD A74E-C9E4-531A-FA71
 TEST(ProgrammeData, PublishesTheServiceOnAirAndItsEnd)
 {
     DataRig rig;
@@ -108,7 +108,7 @@ TEST(ProgrammeData, PublishesTheServiceOnAirAndItsEnd)
     EXPECT_FALSE(rig.box.metadata().onAir.has_value());
 }
 
-// uses-cert: stamp GOLD F212-FCF7-04A3-D337
+// uses-cert: stamp GOLD F574-CDA7-144E-C9B4
 TEST(ProgrammeData, AnotherServiceOrNoneClearsTheLabel)
 {
     DataRig rig;
@@ -117,7 +117,7 @@ TEST(ProgrammeData, AnotherServiceOrNoneClearsTheLabel)
     EXPECT_EQ(rig.shown(), "");
 }
 
-// uses-cert: stamp GOLD DE20-2AF9-36A5-2AD5
+// uses-cert: stamp GOLD 802C-E1AA-7542-7F4F
 TEST(ProgrammeData, GivesTheMotBlocksToTheSlideshow)
 {
     DataRig rig;
@@ -131,7 +131,7 @@ TEST(ProgrammeData, GivesTheMotBlocksToTheSlideshow)
     EXPECT_EQ(rig.slides.groups.front(), rig.hello);
 }
 
-// uses-cert: stamp GOLD A02E-447C-1E60-1A04
+// uses-cert: stamp GOLD CF13-91CC-E9F0-8C37
 TEST(ProgrammeData, AServiceChangeResetsTheSlideshowOnce)
 {
     DataRig rig;
@@ -141,7 +141,7 @@ TEST(ProgrammeData, AServiceChangeResetsTheSlideshowOnce)
     EXPECT_EQ(rig.slides.resets, before + 1);
 }
 
-// uses-cert: stamp GOLD 0476-3A50-A1C0-CA07
+// uses-cert: stamp GOLD FA4E-D25A-8D68-6461
 TEST(ProgrammeData, IsReadFromAnotherTaskWhileWritten)
 {
     DataRig rig;
@@ -158,15 +158,15 @@ TEST(ProgrammeData, IsReadFromAnotherTaskWhileWritten)
 }
 
 /// The whole read over a service that plays.
-// uses-cert: stamp GOLD 45AF-0DE8-A56B-2E70
+// uses-cert: stamp GOLD 061C-D6F1-25A6-CD09
 struct JobRig {
-    // uses-cert: stamp GOLD 6396-F4B2-749E-5BFE
+    // uses-cert: stamp GOLD B801-4AF5-4005-5CDA
     JobRig()
     {
         play();
     }
 
-    // uses-cert: stamp GOLD 99EC-FD4B-2047-155D
+    // uses-cert: stamp GOLD 2433-F35D-F2E8-4427
     void play()
     {
         const auto channel = *radio::DabChannel::fromIndex(kLastIndex);
@@ -183,7 +183,7 @@ struct JobRig {
 };
 
 /// A label payload as bytes of the chip.
-// uses-cert: stamp GOLD 8236-DA7F-06D4-8C0A
+// uses-cert: stamp GOLD 4C62-BDFB-39A3-7408
 Bytes bytesFor(const DlsPayload& label)
 {
     Bytes payload;
@@ -193,7 +193,7 @@ Bytes bytesFor(const DlsPayload& label)
     return payload;
 }
 
-// uses-cert: stamp GOLD 9FC8-821F-9397-DDD6
+// uses-cert: stamp GOLD 6B13-BD7F-4750-88EA
 TEST(ServiceDataJob, WithNoServiceUsesNoBus)
 {
     JobRig rig;
@@ -202,7 +202,7 @@ TEST(ServiceDataJob, WithNoServiceUsesNoBus)
     EXPECT_EQ(rig.radio.chip.transfers(), transfers);
 }
 
-// uses-cert: stamp GOLD 9A6E-AFE9-F6D5-3EFA
+// uses-cert: stamp GOLD 80F1-53F8-6449-FBE0
 TEST(ServiceDataJob, ReadsTheLabelAndForgetsItWithTheService)
 {
     JobRig rig;

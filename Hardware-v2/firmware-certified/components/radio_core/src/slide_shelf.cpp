@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2838-E635-D180-7385
+// uses-cert: stamp-file GOLD FF2F-2FD6-9E80-A91E
 /// @file
 /// The pictures of the slideshow.
 
@@ -12,7 +12,7 @@ namespace radio {
 namespace {
 
 /// Copies from the offset on, as much as fits; BadArgument past the end.
-// uses-cert: stamp GOLD 54A6-A692-B540-D121
+// uses-cert: stamp GOLD E295-EB7E-4769-5C7B
 RadioResult<core::Size<core::bytes>> copyFrom(
     std::span<const std::byte> bytes, core::Size<core::bytes> offset,
     std::span<std::byte> out) noexcept
@@ -28,14 +28,14 @@ RadioResult<core::Size<core::bytes>> copyFrom(
 
 }  // namespace
 
-// uses-cert: stamp GOLD 9025-8226-C6FC-48EE
+// uses-cert: stamp GOLD 1B31-FA92-ACA5-836F
 SlideLease::SlideLease(SlideShelf& shelf, SlotNumber slot,
                        const SlideInfo& info) noexcept
     : shelf_(&shelf), slot_(slot), info_(info)
 {
 }
 
-// uses-cert: stamp GOLD 4256-A3D9-C559-FB83
+// uses-cert: stamp GOLD 7A7E-1D0C-0724-AE55
 SlideLease::SlideLease(SlideLease&& other) noexcept
     : shelf_(std::exchange(other.shelf_, nullptr)),
       slot_(other.slot_),
@@ -43,7 +43,7 @@ SlideLease::SlideLease(SlideLease&& other) noexcept
 {
 }
 
-// uses-cert: stamp GOLD DC30-9544-2C18-29B3
+// uses-cert: stamp GOLD 2999-8825-E515-312E
 SlideLease::~SlideLease()
 {
     if (shelf_ != nullptr) {
@@ -51,25 +51,25 @@ SlideLease::~SlideLease()
     }
 }
 
-// uses-cert: stamp GOLD 2D5D-5B1D-707C-69EC
+// uses-cert: stamp GOLD 9D69-5E67-1A26-BA27
 std::span<const std::byte> SlideLease::bytes() const noexcept
 {
     return shelf_->memory_.slots[slot_.value()].first(
         static_cast<std::size_t>(info_.size.value()));
 }
 
-// uses-cert: stamp GOLD F9FD-150A-1CD9-7234
+// uses-cert: stamp GOLD 18FB-4AB8-5CDA-BB67
 const SlideInfo& SlideLease::info() const noexcept
 {
     return info_;
 }
 
-// uses-cert: stamp GOLD 0525-2DC1-A4C4-EAD0
+// uses-cert: stamp GOLD 22A5-77F4-6A17-780C
 SlideShelf::SlideShelf(const SlideMemory& memory) noexcept : memory_(memory)
 {
 }
 
-// uses-cert: stamp GOLD BC85-1B03-C7F4-F192
+// uses-cert: stamp GOLD 0C70-FEE6-B4D3-2FD6
 std::optional<DraftSlot> SlideShelf::claimDraft()
 {
     const std::scoped_lock lock(mutex_);
@@ -81,7 +81,7 @@ std::optional<DraftSlot> SlideShelf::claimDraft()
     return DraftSlot{*slot, memory_.slots[slot->value()]};
 }
 
-// uses-cert: stamp GOLD 7695-333B-4EE1-4DBA
+// uses-cert: stamp GOLD BC23-5DAA-28FD-D161
 void SlideShelf::publish(const SlideDraft& draft)
 {
     const std::scoped_lock lock(mutex_);
@@ -89,14 +89,14 @@ void SlideShelf::publish(const SlideDraft& draft)
     info_[draft.slot.value()] = {book_.latest(), draft.image, draft.size};
 }
 
-// uses-cert: stamp GOLD 9ED4-F0F8-D445-BB01
+// uses-cert: stamp GOLD C4C9-0F6D-99FD-89BE
 void SlideShelf::withdraw()
 {
     const std::scoped_lock lock(mutex_);
     book_.hide();
 }
 
-// uses-cert: stamp GOLD 1AB5-FBAE-5FEA-8DA2
+// uses-cert: stamp GOLD B75F-9F62-7BDE-1965
 std::optional<SlideInfo> SlideShelf::current() const
 {
     const std::scoped_lock lock(mutex_);
@@ -107,7 +107,7 @@ std::optional<SlideInfo> SlideShelf::current() const
     return info_[slot->value()];
 }
 
-// uses-cert: stamp GOLD CE6F-3747-EC3E-78CC
+// uses-cert: stamp GOLD 7068-D4F8-0982-FA93
 RadioResult<core::Size<core::bytes>> SlideShelf::read(
     SlideId id, core::Size<core::bytes> offset,
     std::span<std::byte> out) const
@@ -120,7 +120,7 @@ RadioResult<core::Size<core::bytes>> SlideShelf::read(
     return copyFrom(*bytes, offset, out);
 }
 
-// uses-cert: stamp GOLD A2ED-8AD9-98FA-7343
+// uses-cert: stamp GOLD 0CBC-D14D-B816-4423
 std::optional<SlideLease> SlideShelf::lease()
 {
     const std::scoped_lock lock(mutex_);
@@ -132,14 +132,14 @@ std::optional<SlideLease> SlideShelf::lease()
     return SlideLease(*this, *slot, info_[slot->value()]);
 }
 
-// uses-cert: stamp GOLD 08C1-C00A-521A-C959
+// uses-cert: stamp GOLD F0AD-3F79-9738-E755
 void SlideShelf::giveBack(SlotNumber slot)
 {
     const std::scoped_lock lock(mutex_);
     book_.giveBack(slot);
 }
 
-// uses-cert: stamp GOLD 5CE0-F458-55ED-D850
+// uses-cert: stamp GOLD 8A33-D166-5CB7-E6B9
 std::optional<std::span<const std::byte>> SlideShelf::bytesOf(
     SlideId id) const
 {

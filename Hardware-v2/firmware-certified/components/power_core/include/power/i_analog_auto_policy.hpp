@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EE87-8E77-48BC-E1F0
+// uses-cert: stamp-file GOLD 59AA-787D-6EC1-3F52
 /// @file
 /// Port that decides whether the analog domain may power on by itself.
 #pragma once
@@ -8,7 +8,7 @@
 namespace power {
 
 /// Rule of the automatic power-on of the analog domain.
-// uses-cert: stamp GOLD 8581-5ACA-721E-78EC
+// uses-cert: stamp GOLD F595-9B97-0A7B-3FCA
 class IAnalogAutoPolicy {
 public:
     /// Lets the concrete policy release its resources.

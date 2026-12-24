@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6B00-2334-A30D-5F21
+// uses-cert: stamp-file GOLD F424-8DD0-7AB4-683F
 /// @file
 /// Port to the stored automatic power-on preference of the analog domain.
 #pragma once
@@ -11,7 +11,7 @@ namespace power {
 
 /// The person's automatic power-on preference. It is Off unless a person's
 /// command stored On.
-// uses-cert: stamp GOLD F03C-3EDF-77FD-C926
+// uses-cert: stamp GOLD AB08-37E6-76AB-9DDE
 class IAnalogPreference {
 public:
     /// Lets the concrete store release its resources.

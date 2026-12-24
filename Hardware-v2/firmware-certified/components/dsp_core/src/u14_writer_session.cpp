@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3FA4-CE91-144A-FD47
+// uses-cert: stamp-file GOLD 5807-0294-C279-F4EA
 /// @file
 /// Putting the writer program into the DSP.
 
@@ -6,7 +6,7 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD 89B6-9072-4DF8-CD2B
+// uses-cert: stamp GOLD D10D-22C7-765A-77ED
 std::expected<void, DspError> U14WriterSession::open()
 {
     return boot_.enterSpiMode().and_then(

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6F28-D92C-A32E-48B4
+// uses-cert: stamp-file GOLD D5C9-3A45-D598-99C4
 /// @file
 /// Exact text of the "radio" member of the health card.
 
@@ -13,7 +13,7 @@ namespace {
 using radio_health::renderRadioMember;
 
 /// The DAB measure of the sample ensemble.
-// uses-cert: stamp GOLD 73C3-A119-BF0D-797F
+// uses-cert: stamp GOLD D2CD-3106-E0D6-DE63
 radio::DabSignal sampleDab()
 {
     return radio::DabSignal{
@@ -26,7 +26,7 @@ radio::DabSignal sampleDab()
 }
 
 /// A powered radio that booted the firmware of the given band.
-// uses-cert: stamp GOLD 383C-06B0-5F08-5252
+// uses-cert: stamp GOLD B634-9FAC-3ABA-69DF
 radio::RadioHealth bootedRadio(const radio::Band band)
 {
     radio::RadioHealth health{};
@@ -37,7 +37,7 @@ radio::RadioHealth bootedRadio(const radio::Band band)
 }
 
 /// The FM measure of the sample channel.
-// uses-cert: stamp GOLD 3DEA-3E35-79FF-BE9A
+// uses-cert: stamp GOLD BF3A-E9D3-CE80-D87E
 radio::FmSignal sampleFm()
 {
     return radio::FmSignal{.rssi = {radio_test::kSampleFmRssi},
@@ -48,7 +48,7 @@ radio::FmSignal sampleFm()
                                radio_test::kSampleFmKhz)};
 }
 
-// uses-cert: stamp GOLD 52C3-1BBD-B533-BAC0
+// uses-cert: stamp GOLD CAF6-7242-7646-F154
 TEST(RadioMember, saysOnlyThatTheAnalogSideIsOff)
 {
     radio::RadioHealth health{};
@@ -57,7 +57,7 @@ TEST(RadioMember, saysOnlyThatTheAnalogSideIsOff)
     EXPECT_EQ(renderRadioMember(health), R"({"analog":false})");
 }
 
-// uses-cert: stamp GOLD 1E4C-1F55-3956-F6A4
+// uses-cert: stamp GOLD B0CA-07EA-4E89-CFC3
 TEST(RadioMember, tellsTheBandAndTheBootOfAPoweredRadio)
 {
     radio::RadioHealth health{};
@@ -70,7 +70,7 @@ TEST(RadioMember, tellsTheBandAndTheBootOfAPoweredRadio)
               R"({"analog":true,"band":"fm","booted":true,"boot_ms":260})");
 }
 
-// uses-cert: stamp GOLD 1C6E-C261-8D4C-B11A
+// uses-cert: stamp GOLD 4F8F-F20A-F811-D016
 TEST(RadioMember, showsTheFmMeasureWithItsSign)
 {
     radio::RadioHealth health = bootedRadio(radio::Band::Fm);
@@ -80,7 +80,7 @@ TEST(RadioMember, showsTheFmMeasureWithItsSign)
               R"("rssi":-3,"snr":-12,"freq_khz":104500})");
 }
 
-// uses-cert: stamp GOLD 8149-A414-539C-9029
+// uses-cert: stamp GOLD EA00-F36A-2260-3560
 TEST(RadioMember, hidesTheMeasureOfTheOtherBand)
 {
     radio::RadioHealth health = bootedRadio(radio::Band::Dab);
@@ -89,7 +89,7 @@ TEST(RadioMember, hidesTheMeasureOfTheOtherBand)
               R"({"analog":true,"band":"dab","booted":true,"boot_ms":260})");
 }
 
-// uses-cert: stamp GOLD 5ACA-6901-BD31-1EA0
+// uses-cert: stamp GOLD 12AD-3F1B-D8BE-9A45
 TEST(RadioMember, showsTheDabMeasureWithItsChannel)
 {
     radio::RadioHealth health = bootedRadio(radio::Band::Dab);
@@ -100,7 +100,7 @@ TEST(RadioMember, showsTheDabMeasureWithItsChannel)
               R"("fic_err":700,"channel":"12C"})");
 }
 
-// uses-cert: stamp GOLD AA00-B349-8749-B7A8
+// uses-cert: stamp GOLD F7AA-609D-1790-93B8
 TEST(RadioMember, leavesOutAChannelThatIsNotInThePlan)
 {
     radio::RadioHealth health = bootedRadio(radio::Band::Dab);
@@ -112,7 +112,7 @@ TEST(RadioMember, leavesOutAChannelThatIsNotInThePlan)
               R"("fic_err":700})");
 }
 
-// uses-cert: stamp GOLD 16AC-5433-7B0C-9330
+// uses-cert: stamp GOLD 4D90-B1DE-9301-09FA
 TEST(RadioMember, addsTheErrorLastWhenThereIsOne)
 {
     radio::RadioHealth health = bootedRadio(radio::Band::Fm);
@@ -124,7 +124,7 @@ TEST(RadioMember, addsTheErrorLastWhenThereIsOne)
               R"("error":"chip_mute"})");
 }
 
-// uses-cert: stamp GOLD F601-D7ED-2E03-0A11
+// uses-cert: stamp GOLD DBA8-BEE3-CF76-3671
 TEST(RadioMember, addsTheErrorAlsoWithoutAMeasure)
 {
     radio::RadioHealth health{};
@@ -136,7 +136,7 @@ TEST(RadioMember, addsTheErrorAlsoWithoutAMeasure)
 }
 
 /// The store is in the ESP32 flash: it shows with the analog side off.
-// uses-cert: stamp GOLD C846-A584-0878-1397
+// uses-cert: stamp GOLD 66A3-8584-6A9F-E929
 TEST(RadioMember, showsTheStoreAlsoWithTheAnalogSideOff)
 {
     radio::RadioHealth health{};
@@ -146,7 +146,7 @@ TEST(RadioMember, showsTheStoreAlsoWithTheAnalogSideOff)
 }
 
 /// With a powered radio the store closes the object.
-// uses-cert: stamp GOLD EF5B-1805-1015-4DAA
+// uses-cert: stamp GOLD 0480-EEF2-B122-ABC9
 TEST(RadioMember, addsTheStoreLastForAPoweredRadio)
 {
     radio::RadioHealth health{};

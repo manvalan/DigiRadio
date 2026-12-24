@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F0FB-DBB7-DAEE-780B
+// uses-cert: stamp-file GOLD 3F1E-64CB-5480-4AD8
 /// @file
 /// Check of the battery faults that the charger reports.
 #pragma once
@@ -13,7 +13,7 @@ namespace diag {
 /// Verdict of BAT_FAULT and NTC_FAULT of the BQ25896, from the readings of
 /// the power monitor. Only the faults present now count, not the latched
 /// ones. It is expected only with a battery declared.
-// uses-cert: stamp GOLD 0602-F72A-E0DC-D6CF
+// uses-cert: stamp GOLD 31C7-AE9F-9330-F0BD
 class BatteryCheck final : public IDiagCheck,
                            public power::IChargerObserver {
 public:

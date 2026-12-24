@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4743-AB71-689B-FE15
+// uses-cert: stamp-file GOLD 405F-2499-FF6C-ADA5
 /// @file
 /// The meter routes: gate, one read of the cache, answer.
 #include "api/meter_endpoints.hpp"
@@ -17,7 +17,7 @@ constexpr Route kReadRoute{boot::HttpMethod::Get,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 13F0-1256-8FAF-EF99
+// uses-cert: stamp GOLD 0772-A215-3D82-FA3D
 boot::HttpResponse LevelsEndpoint::handle(const boot::HttpRequest& request)
 {
     if (const auto refusal = refusalOf(request, kReadRoute, gate_)) {
@@ -34,7 +34,7 @@ boot::HttpResponse LevelsEndpoint::handle(const boot::HttpRequest& request)
             errorAnswer(tokens::kDspFailed)};
 }
 
-// uses-cert: stamp GOLD E117-C537-EE9D-DE5E
+// uses-cert: stamp GOLD FD41-65EE-5F75-7754
 boot::HttpResponse VuEndpoint::handle(const boot::HttpRequest& request)
 {
     if (const auto refusal = refusalOf(request, kReadRoute, gate_)) {

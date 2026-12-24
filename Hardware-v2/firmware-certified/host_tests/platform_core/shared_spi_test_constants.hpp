@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D730-3E11-63E7-D16F
+// uses-cert: stamp-file GOLD CD11-8C2B-B3ED-56D6
 /// @file
 /// Values of the tests of the shared SPI host. This file holds values only.
 #pragma once

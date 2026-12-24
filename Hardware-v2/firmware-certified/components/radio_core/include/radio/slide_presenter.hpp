@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0E4A-34E8-7C3E-8608
+// uses-cert: stamp-file GOLD A7CA-E25C-81E8-5D92
 /// @file
 /// Shows each picture when its TriggerTime says.
 #pragma once
@@ -18,7 +18,7 @@ namespace radio {
 /// time is known: then it holds it until that time. This departs from ETSI
 /// TS 101 499, which shows no picture without a time or with a past one.
 /// Only for the radio task.
-// uses-cert: stamp GOLD F879-7180-96FB-6CCE
+// uses-cert: stamp GOLD E81D-BFDE-D5D9-5846
 class SlidePresenter final : public ITicker {
 public:
     /// The shelf, the time and the clock must outlive the presenter.

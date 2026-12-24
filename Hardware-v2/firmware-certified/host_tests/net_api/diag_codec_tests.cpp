@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E817-AE2E-3A8B-A007
+// uses-cert: stamp-file GOLD 8184-D2F4-B8B8-7988
 /// @file
 /// The exact body of GET /api/diag.
 
@@ -16,7 +16,7 @@ using api::CheckOutcome;
 using api_test::check;
 
 /// The counts and the verdict of a body, as "ok passed failed skipped".
-// uses-cert: stamp GOLD 5051-9D6F-C5DC-09A4
+// uses-cert: stamp GOLD B419-6224-34AA-8577
 std::string summaryOf(const api::DiagReport &report)
 {
     const std::string body = api::serializeDiag(report);
@@ -25,7 +25,7 @@ std::string summaryOf(const api::DiagReport &report)
 }
 
 /// A report with the given checks only.
-// uses-cert: stamp GOLD 8B20-4C86-FFF6-4293
+// uses-cert: stamp GOLD 93B4-0292-BA5C-2F56
 api::DiagReport reportOf(std::vector<api::DiagCheck> checks)
 {
     api::DiagReport report;
@@ -34,7 +34,7 @@ api::DiagReport reportOf(std::vector<api::DiagCheck> checks)
 }
 
 /// With no check nothing was verified, so the board is not ok.
-// uses-cert: stamp GOLD 3758-C975-4503-C931
+// uses-cert: stamp GOLD 673C-BB50-C895-4F87
 TEST(DiagCodecTest, NoCheckIsNotOk)
 {
     EXPECT_EQ(summaryOf(reportOf({})),
@@ -42,7 +42,7 @@ TEST(DiagCodecTest, NoCheckIsNotOk)
 }
 
 /// Every check measured good gives ok.
-// uses-cert: stamp GOLD 5EDB-3088-DBD0-BCC8
+// uses-cert: stamp GOLD DEE7-2D81-2AB6-1CAD
 TEST(DiagCodecTest, AllMeasuredGoodIsOk)
 {
     const auto report = reportOf({check("a", CheckOutcome::MeasuredOk),
@@ -53,7 +53,7 @@ TEST(DiagCodecTest, AllMeasuredGoodIsOk)
 }
 
 /// A check that did not run is a skip, and the board is not ok.
-// uses-cert: stamp GOLD FE43-4318-BD3C-BD59
+// uses-cert: stamp GOLD 1E2D-A4FD-591C-B8F6
 TEST(DiagCodecTest, ACheckNotRunIsSkippedAndNotOk)
 {
     const auto report = reportOf({check("a", CheckOutcome::MeasuredOk),
@@ -64,7 +64,7 @@ TEST(DiagCodecTest, ACheckNotRunIsSkippedAndNotOk)
 }
 
 /// A failed check makes the board not ok.
-// uses-cert: stamp GOLD C05B-0927-4016-202E
+// uses-cert: stamp GOLD 72CC-E802-A64B-CC65
 TEST(DiagCodecTest, AFailedCheckIsNotOk)
 {
     const auto report = reportOf({check("a", CheckOutcome::MeasuredOk),
@@ -75,7 +75,7 @@ TEST(DiagCodecTest, AFailedCheckIsNotOk)
 }
 
 /// A check nobody filled in is not a pass.
-// uses-cert: stamp GOLD 0086-64E6-E933-528B
+// uses-cert: stamp GOLD 6B91-6846-0906-0B77
 TEST(DiagCodecTest, AnUnfilledCheckIsASkip)
 {
     EXPECT_EQ(summaryOf(reportOf({api::DiagCheck{}})),
@@ -83,7 +83,7 @@ TEST(DiagCodecTest, AnUnfilledCheckIsASkip)
 }
 
 /// The whole body, member by member as the legacy firmware writes it.
-// uses-cert: stamp GOLD 08A0-8A2E-2CEC-B1F1
+// uses-cert: stamp GOLD EE5C-908C-8824-21DE
 TEST(DiagCodecTest, WritesTheLegacyBody)
 {
     api::DiagReport report = reportOf(
@@ -98,7 +98,7 @@ TEST(DiagCodecTest, WritesTheLegacyBody)
 }
 
 /// Figures that were not read are not made up.
-// uses-cert: stamp GOLD FEAC-8BE2-0AC1-7AA4
+// uses-cert: stamp GOLD 8291-C7E7-02F3-0E0E
 TEST(DiagCodecTest, UnreadFiguresAreLeftOut)
 {
     EXPECT_EQ(api::serializeDiag(reportOf({})),
@@ -108,7 +108,7 @@ TEST(DiagCodecTest, UnreadFiguresAreLeftOut)
 }
 
 /// A blank EEPROM gives the unknown serial, as in the health card.
-// uses-cert: stamp GOLD C43E-9004-E493-6DB1
+// uses-cert: stamp GOLD 9862-29E0-6264-3547
 TEST(DiagCodecTest, ShowsABlankEuiAsUnknown)
 {
     api::DiagReport report = reportOf({});
@@ -119,7 +119,7 @@ TEST(DiagCodecTest, ShowsABlankEuiAsUnknown)
 }
 
 /// A detail with quotes and control characters stays valid JSON.
-// uses-cert: stamp GOLD 399E-5760-3133-A1B2
+// uses-cert: stamp GOLD B0EA-0219-047F-6E85
 TEST(DiagCodecTest, EscapesTheDetail)
 {
     const auto body = api::serializeDiag(reportOf(

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6AA5-2B10-9AE7-AD0C
+// uses-cert: stamp-file GOLD 735B-F35D-D1E7-63C8
 /// @file
 /// The values of an FM seek.
 #pragma once
@@ -44,7 +44,7 @@ enum class SeekReach : std::uint8_t {
 };
 
 /// One look at a seek.
-// uses-cert: stamp GOLD 75A3-10CD-5DA2-6300
+// uses-cert: stamp GOLD 3B1A-91DD-B554-AE42
 struct SeekReading {
     /// Where the seek stands.
     SeekPhase phase{SeekPhase::Running};

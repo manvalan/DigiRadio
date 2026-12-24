@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DE45-23FE-E2B5-4C10
+// uses-cert: stamp-file GOLD EC54-9133-5505-A06A
 /// @file
 /// Numbers of the RDS element. Nothing else in it holds a number.
 #pragma once

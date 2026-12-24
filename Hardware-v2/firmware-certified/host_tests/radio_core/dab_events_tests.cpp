@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6AB9-AAEA-5E3B-EA41
+// uses-cert: stamp-file GOLD 5CB0-5EC7-73F4-22D9
 /// @file
 /// Host tests of the DAB events.
 
@@ -13,7 +13,7 @@ namespace {
 using radio_test::DabRig;
 
 /// Every known event of a reply reaches the log, the list not asked for.
-// uses-cert: stamp GOLD B182-2B11-283F-3C6D
+// uses-cert: stamp GOLD D4F1-A45C-6F3A-59DF
 TEST(DabEvents, AllEventsAreKept)
 {
     DabRig rig;
@@ -30,7 +30,7 @@ TEST(DabEvents, AllEventsAreKept)
 }
 
 /// The reader takes them once; unknown bits are not events.
-// uses-cert: stamp GOLD 6D68-7C98-4547-3136
+// uses-cert: stamp GOLD DC49-4E77-00D1-7F7A
 TEST(DabEvents, ClearForgetsAndUnknownBitsAreNothing)
 {
     radio::DabEventLog log;

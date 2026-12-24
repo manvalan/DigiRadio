@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 593E-70D0-653A-9689
+// uses-cert: stamp-file GOLD 6962-2222-BD0D-3E1F
 /// @file
 /// Turns the raw results of ESP-IDF calls into the results of the board
 /// interfaces. No ESP-IDF header is needed, so it is tested on the host.
@@ -14,7 +14,7 @@
 namespace platform_shell {
 
 /// The code of an ESP-IDF call, typed where it enters the firmware.
-// uses-cert: stamp GOLD 3CB5-256A-76D9-D6BF
+// uses-cert: stamp GOLD D4C5-42A2-7F1F-A457
 [[nodiscard]] constexpr EspCode espCodeOf(std::int32_t raw) noexcept
 {
     return static_cast<EspCode>(raw);

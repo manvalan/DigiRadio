@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 31C0-4008-4BD7-276F
+// uses-cert: stamp-file GOLD 97B8-6B89-DD9C-5D26
 /// @file
 /// Turns the writes seen by the fake bus back into safeloaded cells.
 #pragma once
@@ -13,7 +13,7 @@
 namespace dsp::test {
 
 /// One cell loaded by a one-word safeload.
-// uses-cert: stamp GOLD 8DFB-5666-6036-9010
+// uses-cert: stamp GOLD 1D32-C766-BE2E-02CE
 struct Loaded {
     /// Target cell.
     std::uint16_t cell;
@@ -24,7 +24,7 @@ struct Loaded {
 };
 
 /// Value of a big-endian cell written on the bus.
-// uses-cert: stamp GOLD E4CA-28F4-C3C7-B053
+// uses-cert: stamp GOLD 9874-F273-2389-A9AF
 inline std::int32_t busWord(const fakes::BusWrite& write)
 {
     std::uint32_t bits = 0;
@@ -36,7 +36,7 @@ inline std::int32_t busWord(const fakes::BusWrite& write)
 
 /// True for a one-word write to a data slot; the download writes a memory
 /// block that starts where the slots are.
-// uses-cert: stamp GOLD A1F2-2EA7-C86D-0FB7
+// uses-cert: stamp GOLD 9B7E-6949-1483-84D4
 inline bool fillsSlot(const fakes::BusWrite& write)
 {
     return write.data.size() == kOneWordBytes.size()
@@ -46,7 +46,7 @@ inline bool fillsSlot(const fakes::BusWrite& write)
 
 /// Every cell loaded by a safeload of the bus, in order. Other writes are
 /// passed over.
-// uses-cert: stamp GOLD 4B19-6DF0-169D-EDF1
+// uses-cert: stamp GOLD 2FC1-1C80-2954-80A3
 inline std::vector<Loaded> loadedCells(const fakes::FakeAdauBus& bus)
 {
     std::vector<Loaded> cells;
@@ -68,7 +68,7 @@ inline std::vector<Loaded> loadedCells(const fakes::FakeAdauBus& bus)
 }
 
 /// The words a cell received, in order.
-// uses-cert: stamp GOLD DBF1-5AD8-1C77-ABBF
+// uses-cert: stamp GOLD 1F54-2F74-5BAC-5F58
 inline std::vector<std::int32_t> wordsOf(
     const fakes::FakeAdauBus& bus, std::uint16_t cell)
 {

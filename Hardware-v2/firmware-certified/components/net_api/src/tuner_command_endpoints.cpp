@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5D52-1FBA-88C1-AC68
+// uses-cert: stamp-file GOLD E95A-507A-7D15-B780
 /// @file
 /// The tuner commands: gate, body, start of listening, one call of the
 /// port, answer.
@@ -22,7 +22,7 @@ constexpr Route kCommandRoute{boot::HttpMethod::Post,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 7F11-BD6A-A1BC-1E6E
+// uses-cert: stamp GOLD 8B38-6CAB-7886-C706
 boot::HttpResponse TunerTuneEndpoint::handle(
     const boot::HttpRequest &request)
 {
@@ -36,7 +36,7 @@ boot::HttpResponse TunerTuneEndpoint::handle(
     return tuneTo(*tune);
 }
 
-// uses-cert: stamp GOLD C60A-60B4-D495-3965
+// uses-cert: stamp GOLD FC90-398C-A036-555A
 boot::HttpResponse TunerTuneEndpoint::tuneTo(const TuneRequest &tune)
 {
     if (const auto stop = listenStop(listen_, targetOf(tune))) {
@@ -50,7 +50,7 @@ boot::HttpResponse TunerTuneEndpoint::tuneTo(const TuneRequest &tune)
     return okResponse(serializeTunerStatus(*status));
 }
 
-// uses-cert: stamp GOLD 2D5A-46D4-5A5A-E048
+// uses-cert: stamp GOLD 6495-EA8D-9719-73FE
 boot::HttpResponse TunerPlayEndpoint::handle(
     const boot::HttpRequest &request)
 {
@@ -64,7 +64,7 @@ boot::HttpResponse TunerPlayEndpoint::handle(
     return playOn(*play);
 }
 
-// uses-cert: stamp GOLD 3F39-F18E-51C9-1A06
+// uses-cert: stamp GOLD 24C9-C14E-22CC-39EF
 boot::HttpResponse TunerPlayEndpoint::playOn(const PlayRequest &play)
 {
     if (const auto stop = listenStop(listen_, std::nullopt)) {
@@ -79,7 +79,7 @@ boot::HttpResponse TunerPlayEndpoint::playOn(const PlayRequest &play)
 }
 
 std::expected<SeekDirection, boot::HttpResponse>
-// uses-cert: stamp GOLD F935-6EC7-B80C-7465
+// uses-cert: stamp GOLD 8FCB-434B-7B66-9511
 TunerSeekEndpoint::directionOf(const boot::HttpRequest &request) const
 {
     if (const auto refusal = refusalOf(request, kCommandRoute, gate_)) {
@@ -93,7 +93,7 @@ TunerSeekEndpoint::directionOf(const boot::HttpRequest &request) const
     return *direction;
 }
 
-// uses-cert: stamp GOLD A646-FC76-23F8-F50B
+// uses-cert: stamp GOLD AE1A-219E-638F-56E3
 std::optional<boot::HttpResponse> TunerSeekEndpoint::refusal(
     const boot::HttpRequest &request) const
 {
@@ -104,7 +104,7 @@ std::optional<boot::HttpResponse> TunerSeekEndpoint::refusal(
     return std::nullopt;
 }
 
-// uses-cert: stamp GOLD 5053-7D2F-D65D-1786
+// uses-cert: stamp GOLD B302-7A8C-505E-2DCC
 boot::HttpResponse TunerSeekEndpoint::complete(
     const boot::HttpRequest &request)
 {

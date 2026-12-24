@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2EEC-5E43-382D-55E5
+// uses-cert: stamp-file GOLD 584C-FF7B-B28B-FB6A
 /// @file
 /// Host tests of the bus and pins that refuse to drive an unpowered chip.
 
@@ -17,7 +17,7 @@ namespace {
 using dsp::DspError;
 
 /// Both gates over fakes that record every call.
-// uses-cert: stamp GOLD FDD9-B85E-0DD4-0980
+// uses-cert: stamp GOLD 983C-5FC0-80F7-F2CD
 struct Bench {
     dsp::fakes::CallLog log;
     dsp::fakes::FakeAdauBus chip{log};
@@ -31,7 +31,7 @@ struct Bench {
 }  // namespace
 
 /// With the supply on both gates only forward.
-// uses-cert: stamp GOLD ABEE-38D5-763A-153E
+// uses-cert: stamp GOLD 54A8-1370-867F-2321
 TEST(GatedPorts, ForwardWithTheSupplyOn)
 {
     Bench bench;
@@ -47,7 +47,7 @@ TEST(GatedPorts, ForwardWithTheSupplyOn)
 }
 
 /// With the supply off nothing is transferred and no level is driven.
-// uses-cert: stamp GOLD 3FE4-DDA7-1493-7751
+// uses-cert: stamp GOLD D892-2146-AE9C-1A64
 TEST(GatedPorts, RefuseWithTheSupplyOff)
 {
     Bench bench;
@@ -64,7 +64,7 @@ TEST(GatedPorts, RefuseWithTheSupplyOff)
 }
 
 /// Letting go of a line is always possible.
-// uses-cert: stamp GOLD 852B-88D5-BB3D-921F
+// uses-cert: stamp GOLD 6203-713D-046A-C031
 TEST(GatedPorts, AlwaysReleaseThePins)
 {
     Bench bench;

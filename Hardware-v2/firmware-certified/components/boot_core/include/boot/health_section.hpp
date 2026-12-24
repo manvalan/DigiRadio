@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 546E-2104-DF1F-06FC
+// uses-cert: stamp-file GOLD 7953-6561-CD38-9FAF
 /// @file
 /// Port of one member a chapter adds to the health card.
 #pragma once
@@ -14,7 +14,7 @@ namespace boot {
 /// Both calls run in the HTTP handler: they must not block and must not
 /// access a bus, so they answer from cached values, safely against the task
 /// that updates them.
-// uses-cert: stamp GOLD D2CF-FE57-3E80-75DD
+// uses-cert: stamp GOLD DE31-6F18-EF23-BFD0
 class IHealthSection {
 public:
     /// Lets the concrete section release its resources.

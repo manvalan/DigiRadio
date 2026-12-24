@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E25C-BC2E-477E-C4B4
+// uses-cert: stamp-file GOLD 66AA-23E1-D3C6-E3BC
 /// @file
 /// The diagnostics: gate, one run of the source, bounded answer.
 
@@ -15,7 +15,7 @@ namespace {
 constexpr Route kDiagRoute{boot::HttpMethod::Get, commands::CommandId::Diag};
 
 /// True when no list of the report is longer than its limit.
-// uses-cert: stamp GOLD BBA7-A77F-4775-C4D3
+// uses-cert: stamp GOLD 69C9-C843-3249-F233
 bool isBounded(const DiagReport &report)
 {
     const bool tasks =
@@ -25,7 +25,7 @@ bool isBounded(const DiagReport &report)
 
 }  // namespace
 
-// uses-cert: stamp GOLD B81D-0A8E-D5B6-D493
+// uses-cert: stamp GOLD 7AAC-59BA-8931-4C6F
 boot::HttpResponse DiagEndpoint::handle(const boot::HttpRequest &request)
 {
     if (const auto refusal = refusalOf(request, kDiagRoute, gate_)) {

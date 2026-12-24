@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CDCD-395D-FBAF-6118
+// uses-cert: stamp-file GOLD C3E5-367A-8DA8-0A29
 /// @file
 /// Range check of the seconds of the SNTP client.
 
@@ -8,7 +8,7 @@
 
 namespace svc_shell {
 
-// uses-cert: stamp GOLD E501-900E-60B9-A281
+// uses-cert: stamp GOLD 9835-F926-A925-744C
 void deliverSntpSeconds(std::int64_t seconds, ISntpListener& listener)
 {
     const svc::UtcTime utc{core::Delay<core::s>{seconds}};

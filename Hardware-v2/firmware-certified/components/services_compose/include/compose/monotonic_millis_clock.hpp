@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 89DC-1D9D-C4E2-E8F6
+// uses-cert: stamp-file GOLD FA5B-492A-9EC8-3332
 /// @file
 /// The clock of the board, as the services ask it.
 #pragma once
@@ -10,7 +10,7 @@ namespace compose {
 
 /// svc::IMillisClock over the monotonic clock of the board, so that what the
 /// services date and what the board dates are on one time line.
-// uses-cert: stamp GOLD BCF5-2CC7-DEF2-EB5E
+// uses-cert: stamp GOLD 4B83-AF2C-3CDF-0090
 class MonotonicMillisClock final : public svc::IMillisClock {
 public:
     /// The clock of the board must outlive this.

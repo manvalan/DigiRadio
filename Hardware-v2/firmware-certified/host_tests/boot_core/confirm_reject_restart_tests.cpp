@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C6A9-7A51-48F0-12DB
+// uses-cert: stamp-file GOLD 677B-CEC4-C8F3-B215
 /// @file
 /// Host tests of the one restart of a trial image whose rejection failed.
 
@@ -31,11 +31,11 @@ const std::vector<std::string> kOrderedRestart{
 
 /// Fixture: an image on trial with a missing Required check, so that the
 /// first step rejects it.
-// uses-cert: stamp GOLD 944E-08C8-E735-42E4
+// uses-cert: stamp GOLD 3566-1013-3801-7D74
 class RejectRestartTest : public ::testing::Test {
 protected:
     /// Healthy board at the start of its boot, peripherals failed.
-    // uses-cert: stamp GOLD ED65-B1F3-BDA7-946E
+    // uses-cert: stamp GOLD 80D5-6A49-97CC-3CB5
     RejectRestartTest()
     {
         board_.stability.record(boot::StableWrite::Recorded);
@@ -47,7 +47,7 @@ protected:
     }
 
     /// One boot: a new cycle over the same board, stepped twice.
-    // uses-cert: stamp GOLD 0B50-C15D-E330-FF3B
+    // uses-cert: stamp GOLD 1C6C-8951-7C85-20CC
     void boot()
     {
         boot::ConfirmCycle cycle{
@@ -66,7 +66,7 @@ protected:
 };
 
 /// A rejection that fails asks for one restart, quiet and noted first.
-// uses-cert: stamp GOLD B6A8-F635-5C0E-9597
+// uses-cert: stamp GOLD 27BC-800D-0011-2426
 TEST_F(RejectRestartTest, AFailedRejectionRestartsOnceInOrder)
 {
     control_.failReject();
@@ -75,7 +75,7 @@ TEST_F(RejectRestartTest, AFailedRejectionRestartsOnceInOrder)
 }
 
 /// With the restart already noted there is none, and the fault is told.
-// uses-cert: stamp GOLD 173D-E469-CE65-47F4
+// uses-cert: stamp GOLD BF31-860F-9891-B56B
 TEST_F(RejectRestartTest, ANotedRestartIsNotMadeAgain)
 {
     control_.failReject();
@@ -88,7 +88,7 @@ TEST_F(RejectRestartTest, ANotedRestartIsNotMadeAgain)
 }
 
 /// A Valid image is never rejected nor restarted.
-// uses-cert: stamp GOLD 4BF6-068B-ED14-17FE
+// uses-cert: stamp GOLD 86B1-099B-3E0A-DB14
 TEST_F(RejectRestartTest, AValidImageIsNeverRejectedNorRestarted)
 {
     control_.failReject();
@@ -98,7 +98,7 @@ TEST_F(RejectRestartTest, AValidImageIsNeverRejectedNorRestarted)
 }
 
 /// A rejection that succeeds reboots by itself: no restart is asked.
-// uses-cert: stamp GOLD 291C-8453-265D-D92B
+// uses-cert: stamp GOLD CB0E-3AE4-A468-CC58
 TEST_F(RejectRestartTest, ASuccessfulRejectionAsksForNoRestart)
 {
     boot();
@@ -106,7 +106,7 @@ TEST_F(RejectRestartTest, ASuccessfulRejectionAsksForNoRestart)
 }
 
 /// The restart itself refuses every image that is not on trial.
-// uses-cert: stamp GOLD B548-7928-11F1-CD09
+// uses-cert: stamp GOLD 60F6-E905-2098-CF02
 TEST_F(RejectRestartTest, OnlyATrialImageIsRestarted)
 {
     for (const auto state : {boot::BootImageState::Valid,
@@ -118,7 +118,7 @@ TEST_F(RejectRestartTest, OnlyATrialImageIsRestarted)
 }
 
 /// A note that cannot be read could not count the restarts: none is made.
-// uses-cert: stamp GOLD B5E8-1022-4679-9D88
+// uses-cert: stamp GOLD 9EB5-7C4D-1AC2-CF30
 TEST_F(RejectRestartTest, AnUnreadableNoteMeansNoRestart)
 {
     board_.rejection.note.failRead();
@@ -127,7 +127,7 @@ TEST_F(RejectRestartTest, AnUnreadableNoteMeansNoRestart)
 }
 
 /// Nor is one made when the note cannot be written.
-// uses-cert: stamp GOLD 216E-A665-A604-EA5A
+// uses-cert: stamp GOLD 1EB8-7C60-B25A-C964
 TEST_F(RejectRestartTest, AnUnwrittenNoteMeansNoRestart)
 {
     board_.rejection.note.failWrite();

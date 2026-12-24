@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9CB0-A852-7280-16D2
+// uses-cert: stamp-file GOLD 01E1-D8B6-B6E9-56A5
 /// @file
 /// Host tests of the CRC-32 of the image store.
 
@@ -12,7 +12,7 @@
 #include "radio/image_crc32.hpp"
 
 /// The standard check value of CRC-32 (zlib, IEEE).
-// uses-cert: stamp GOLD E40B-B7D3-8E94-1D59
+// uses-cert: stamp GOLD 06B9-DD5B-5BB5-9BA0
 TEST(ImageCrc32, MatchesTheStandardCheckValue)
 {
     radio::Crc32Accumulator crc;
@@ -21,7 +21,7 @@ TEST(ImageCrc32, MatchesTheStandardCheckValue)
 }
 
 /// Feeding the bytes in pieces gives the same value as all at once.
-// uses-cert: stamp GOLD D689-2378-0F45-562F
+// uses-cert: stamp GOLD 5455-55F2-732F-D4CA
 TEST(ImageCrc32, PiecesGiveTheSameValue)
 {
     const std::span bytes(radio_test::kCheckInput);
@@ -33,7 +33,7 @@ TEST(ImageCrc32, PiecesGiveTheSameValue)
 
 /// The one-shot CRC of the core is the same CRC as the accumulator, so
 /// that either can check what the other wrote.
-// uses-cert: stamp GOLD 818E-215D-D3BE-D47A
+// uses-cert: stamp GOLD C886-004F-6EAC-7DA5
 TEST(ImageCrc32, IsTheCrcOfTheCore)
 {
     EXPECT_EQ(core::crc32(radio_test::kCheckInput), radio_test::kCheckCrc);

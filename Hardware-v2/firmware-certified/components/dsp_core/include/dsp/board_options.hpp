@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BB72-A9F2-C62B-540E
+// uses-cert: stamp-file GOLD D654-F07D-7312-206E
 /// @file
 /// Port through which the per-board options are read.
 #pragma once
@@ -18,7 +18,7 @@ enum class Esp32I2s : std::uint8_t { On, Off };
 enum class OptionOrigin : std::uint8_t { Read, Absent, ReadError };
 
 /// The option the firmware acts on, and where it came from.
-// uses-cert: stamp GOLD A44F-B891-DAEF-7248
+// uses-cert: stamp GOLD AD11-8981-8BF6-1A3A
 struct EspI2sSetting {
     /// Value in use.
     Esp32I2s value;
@@ -31,7 +31,7 @@ struct EspI2sSetting {
 using StoredEspI2s = std::expected<std::optional<Esp32I2s>, DspError>;
 
 /// Stored options of one board. Read only: the firmware never writes them.
-// uses-cert: stamp GOLD CD64-99E1-6EB1-5968
+// uses-cert: stamp GOLD 748B-92D5-AC86-FAF0
 class IBoardOptions {
 public:
     /// Lets the concrete store release its resources.

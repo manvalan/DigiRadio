@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7B70-D0F6-F855-33A7
+// uses-cert: stamp-file GOLD EC65-F9EB-2DEC-1F43
 /// @file
 /// Save first, announce after.
 
@@ -6,14 +6,14 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD 5749-4D13-9BDE-33D9
+// uses-cert: stamp GOLD 6513-A504-A91A-932B
 AnnouncingCredentialSink::AnnouncingCredentialSink(
     IWifiCredentialSink& inner, CredentialRevisionCell& revisions) noexcept
     : inner_(inner), revisions_(revisions)
 {
 }
 
-// uses-cert: stamp GOLD 6D2E-9ABA-F8BF-C1DF
+// uses-cert: stamp GOLD D9D8-40E5-73C3-424A
 std::expected<void, CredError> AnnouncingCredentialSink::save(
     const WifiCredentials& credentials)
 {

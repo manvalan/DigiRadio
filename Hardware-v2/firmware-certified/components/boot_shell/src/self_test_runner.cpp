@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5FC9-1C06-8BA1-5428
+// uses-cert: stamp-file GOLD BF91-1FCB-8225-AF74
 /// @file
 /// The six self-test checks, each reading one real condition of the board.
 
@@ -12,14 +12,14 @@ namespace boot_shell {
 
 /// Keeps the inputs the checks read; the report starts with every check
 /// NotRun.
-// uses-cert: stamp GOLD 5D44-F643-9116-9CAD
+// uses-cert: stamp GOLD 4811-97EA-1848-AF45
 SelfTestRunner::SelfTestRunner(SelfTestInputs inputs) noexcept
     : inputs_(inputs)
 {
 }
 
 /// The boot checks describe the board as the start order finds it.
-// uses-cert: stamp GOLD B919-2940-8E4F-964A
+// uses-cert: stamp GOLD 11F1-2470-595B-85E2
 void SelfTestRunner::runBootChecks()
 {
     record(boot::CheckId::Nvs, nvsCheck());
@@ -28,7 +28,7 @@ void SelfTestRunner::runBootChecks()
 }
 
 /// The live checks describe the board as it runs now.
-// uses-cert: stamp GOLD 5A50-93B0-72BD-BD6D
+// uses-cert: stamp GOLD EF8A-5A24-BCC7-62E1
 void SelfTestRunner::runLiveChecks()
 {
     record(boot::CheckId::Wifi, wifiCheck());
@@ -37,7 +37,7 @@ void SelfTestRunner::runLiveChecks()
 }
 
 /// Every check runs again, so the outcome describes the board at this uptime.
-// uses-cert: stamp GOLD C65D-1155-2797-F97D
+// uses-cert: stamp GOLD 22D7-A51A-F40A-70C6
 void SelfTestRunner::recheck()
 {
     runBootChecks();
@@ -45,7 +45,7 @@ void SelfTestRunner::recheck()
 }
 
 /// Outcome of the checks as last recorded.
-// uses-cert: stamp GOLD 89CA-E466-70F9-0450
+// uses-cert: stamp GOLD 70AE-03FD-B190-4C81
 boot::SelfTestReport SelfTestRunner::report() const
 {
     return report_;
@@ -53,7 +53,7 @@ boot::SelfTestReport SelfTestRunner::report() const
 
 /// Opens the guard's namespace read-only, which proves the storage works
 /// without writing a value. Every recheck runs this, so it must not write.
-// uses-cert: stamp GOLD 6AA5-6CDF-5187-2995
+// uses-cert: stamp GOLD A196-4716-8474-3020
 boot::CheckResult SelfTestRunner::nvsCheck()
 {
     const auto session =
@@ -67,7 +67,7 @@ boot::CheckResult SelfTestRunner::nvsCheck()
 
 /// The guard wrote the counter in this boot: proof. A boot that has not
 /// recorded yet has no proof, so the check waits. A failed access is a fault.
-// uses-cert: stamp GOLD 62B0-0D89-8140-1554
+// uses-cert: stamp GOLD E024-4D82-2AF8-C51A
 boot::CheckResult SelfTestRunner::guardWriteCheck() const
 {
     if (inputs_.guard.bootWasRecorded()) {
@@ -83,7 +83,7 @@ boot::CheckResult SelfTestRunner::guardWriteCheck() const
 /// the safe slot the image may still be placed there, so the check waits.
 /// Once the outcome is Passed or Failed the slot table is not read again: a
 /// found image stays found, and a fault stays a fault.
-// uses-cert: stamp GOLD 173F-8FC3-5B77-BF88
+// uses-cert: stamp GOLD A3E7-D740-4321-D6BD
 boot::CheckResult SelfTestRunner::safeSlotCheck() const
 {
     if (safeSlotSettled_) {
@@ -101,7 +101,7 @@ boot::CheckResult SelfTestRunner::safeSlotCheck() const
 }
 
 /// Not yet connected is not a fault: the image waits for the link.
-// uses-cert: stamp GOLD C091-C7AE-E2DD-9C77
+// uses-cert: stamp GOLD 9C65-A7E2-D91F-DA2C
 boot::CheckResult SelfTestRunner::wifiCheck() const
 {
     if (inputs_.wifi.isConnected()) {
@@ -112,7 +112,7 @@ boot::CheckResult SelfTestRunner::wifiCheck() const
 
 /// The loopback probe passes when the server answers. A server that does not
 /// answer yet is NotRun: it may still be starting.
-// uses-cert: stamp GOLD E7A5-EFD5-3113-5F7D
+// uses-cert: stamp GOLD 2FCE-2260-EA78-53B2
 boot::CheckResult SelfTestRunner::httpCheck() const
 {
     if (inputs_.probe.probe() == boot::CheckResult::Passed) {
@@ -122,7 +122,7 @@ boot::CheckResult SelfTestRunner::httpCheck() const
 }
 
 /// A supervised task that has stopped beating is a fault.
-// uses-cert: stamp GOLD A15A-FA42-4E54-BA4B
+// uses-cert: stamp GOLD 315A-F994-DDC9-AE2C
 boot::CheckResult SelfTestRunner::taskCheck() const
 {
     if (inputs_.tasks.anyStuck(inputs_.clock.now())) {
@@ -133,7 +133,7 @@ boot::CheckResult SelfTestRunner::taskCheck() const
 
 /// A fault is never cleared: once a check has failed, NotRun and Passed
 /// are both ignored for it.
-// uses-cert: stamp GOLD B37C-A8E5-F16B-BAA4
+// uses-cert: stamp GOLD BC25-B65D-38FA-2AF2
 void SelfTestRunner::record(boot::CheckId check, boot::CheckResult outcome)
 {
     if (report_.result(check) == boot::CheckResult::Failed) {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8924-0339-3EC2-BB90
+// uses-cert: stamp-file GOLD 2B72-6CFD-E5F8-8D14
 /// @file
 /// The published programme, safe between tasks.
 #pragma once
@@ -10,7 +10,7 @@
 namespace radio {
 
 /// Holds the copy that the radio task publishes and the others read.
-// uses-cert: stamp GOLD 52EC-5724-BD7D-0286
+// uses-cert: stamp GOLD D15C-0981-C7A2-A553
 class MetadataBox final : public IProgrammeMetadataSource {
 public:
     /// Replaces the copy.

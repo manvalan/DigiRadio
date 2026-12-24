@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 62E0-FA76-9038-7492
+// uses-cert: stamp-file GOLD D5E6-9EEA-BA2C-9B59
 /// @file
 /// Values of the router tests.
 #pragma once

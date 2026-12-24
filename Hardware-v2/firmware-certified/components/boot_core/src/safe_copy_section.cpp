@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3ABC-09B2-D25A-AA4F
+// uses-cert: stamp-file GOLD 346F-3695-757A-9700
 /// @file
 /// Health section of the copy of the network into the safe namespace.
 
@@ -30,7 +30,7 @@ static_assert(kCopyNames.size() ==
               std::to_underlying(MirrorOutcome::StoreFailed) + 1U);
 
 /// Whether the safe image holds the network in use.
-// uses-cert: stamp GOLD A516-0B59-05F7-5D84
+// uses-cert: stamp GOLD 1F82-E80F-4367-1739
 bool isHeld(MirrorOutcome outcome) noexcept
 {
     return outcome == MirrorOutcome::Copied ||
@@ -39,19 +39,19 @@ bool isHeld(MirrorOutcome outcome) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 5CE9-36F0-7BDF-F7CB
+// uses-cert: stamp GOLD D887-F426-5E35-8772
 SafeCopySection::SafeCopySection(const MirrorStatusCell& status) noexcept
     : status_(status)
 {
 }
 
-// uses-cert: stamp GOLD 05F2-45DD-BF97-F38E
+// uses-cert: stamp GOLD 3D9E-E499-567F-6C3D
 SectionName SafeCopySection::name() const
 {
     return SectionName::fixed(kJsonSafeCopyField);
 }
 
-// uses-cert: stamp GOLD 87F3-D662-3F05-4EA5
+// uses-cert: stamp GOLD DAD2-EFD3-A886-3D33
 std::optional<SectionValue> SafeCopySection::renderValue() const
 {
     const MirrorOutcome outcome = status_.get();

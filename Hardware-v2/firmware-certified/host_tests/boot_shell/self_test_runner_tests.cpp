@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D6A1-0CD9-1274-2AEE
+// uses-cert: stamp-file GOLD 8CFD-66AF-CF06-35C0
 /// @file
 /// Host tests of the self-test runner: each of the six checks records the
 /// outcome the board really shows, and a check that did not run stays NotRun.
@@ -54,23 +54,23 @@ constexpr boot::ConfirmEvidence kAllGiven{boot::kConfirmAnalogWindow,
 
 /// Fixture: the runner over fake sources, with a real HTTP server, probe,
 /// monitor and slot table, so that every check reads a real condition.
-// uses-cert: stamp GOLD 8093-CBF6-0973-DB9D
+// uses-cert: stamp GOLD C9FD-955F-2DCD-5161
 class SelfTestRunnerFixture : public boot_shell_test::OtaFixture {
 protected:
     /// Outcome the runner recorded for the check.
-    // uses-cert: stamp GOLD 40E1-862C-DD72-A43B
+    // uses-cert: stamp GOLD FC14-5615-DFDE-BA58
     CheckResult resultOf(CheckId check) const
     {
         return runner_.report().result(check);
     }
 
     /// Starts the HTTP server and expects success.
-    // uses-cert: stamp GOLD 7D40-6510-DD9B-CEFF
+    // uses-cert: stamp GOLD 4E36-EBF1-2B9A-807F
     void startServer() { ASSERT_TRUE(rig_.server.start().has_value()); }
 
     /// Runs this boot's guard decision with a counter write that succeeds,
     /// as the start order does before the boot checks.
-    // uses-cert: stamp GOLD C50F-1355-AAA1-DD3D
+    // uses-cert: stamp GOLD DB0E-D360-9CCE-1198
     void recordBootWithWrite()
     {
         records_.history.setLastReset(boot::ResetKind::Panic);
@@ -78,7 +78,7 @@ protected:
     }
 
     /// Installs a safe image on the other slot, as the safe build leaves it.
-    // uses-cert: stamp GOLD 1E39-FF24-36AE-96FA
+    // uses-cert: stamp GOLD BBE4-9E17-9842-45B8
     void installSafeSlot()
     {
         installSlot(boot_shell_test::kOtherSlotIndex,
@@ -88,7 +88,7 @@ protected:
 
     /// Expects that no NVS value was stored or namespace opened for writing,
     /// and that no OTA write or board change reached the flash.
-    // uses-cert: stamp GOLD 2314-2EAA-8051-7B71
+    // uses-cert: stamp GOLD 6F2C-968A-B54D-1AEC
     void expectNothingWritten() const
     {
         EXPECT_EQ(runtime_.nvs.state.counts.writes, 0);
@@ -109,7 +109,7 @@ protected:
 };
 
 /// Before any run, every check reports NotRun, which counts as failed.
-// uses-cert: stamp GOLD 533B-A84D-8137-8BDD
+// uses-cert: stamp GOLD F57B-0805-72F5-79C6
 TEST_F(SelfTestRunnerFixture, EveryCheckIsNotRunBeforeARun)
 {
     for (std::size_t index = 0; index < boot::kCheckCount; ++index) {
@@ -118,7 +118,7 @@ TEST_F(SelfTestRunnerFixture, EveryCheckIsNotRunBeforeARun)
 }
 
 /// On a healthy board the boot checks pass.
-// uses-cert: stamp GOLD 3C2E-7474-D936-80D4
+// uses-cert: stamp GOLD 1AD4-1F10-0AB4-FA05
 TEST_F(SelfTestRunnerFixture, HealthyBoardPassesTheBootChecks)
 {
     installSafeSlot();
@@ -130,7 +130,7 @@ TEST_F(SelfTestRunnerFixture, HealthyBoardPassesTheBootChecks)
 }
 
 /// The boot checks leave the live checks NotRun.
-// uses-cert: stamp GOLD 261C-C352-6504-554A
+// uses-cert: stamp GOLD 8CAC-12A2-8009-580C
 TEST_F(SelfTestRunnerFixture, BootChecksDoNotRunTheLiveChecks)
 {
     installSafeSlot();
@@ -141,7 +141,7 @@ TEST_F(SelfTestRunnerFixture, BootChecksDoNotRunTheLiveChecks)
 }
 
 /// A storage that refuses to open fails the NVS check.
-// uses-cert: stamp GOLD 4C4C-B5B0-8680-035E
+// uses-cert: stamp GOLD 9DDF-BC84-F78A-A2DD
 TEST_F(SelfTestRunnerFixture, NvsOpenFailureFailsTheNvsCheck)
 {
     runtime_.nvs.state.faults.open = boot_shell_test::kEspErrNvsFailed;
@@ -150,7 +150,7 @@ TEST_F(SelfTestRunnerFixture, NvsOpenFailureFailsTheNvsCheck)
 }
 
 /// A failed counter write fails the guard check.
-// uses-cert: stamp GOLD 2759-E5B4-42D7-14EA
+// uses-cert: stamp GOLD 19F1-C479-B122-310F
 TEST_F(SelfTestRunnerFixture, FailedCounterWriteFailsTheGuardCheck)
 {
     records_.history.failWrites();
@@ -161,7 +161,7 @@ TEST_F(SelfTestRunnerFixture, FailedCounterWriteFailsTheGuardCheck)
 }
 
 /// Without a boot record, the guard check has no proof of a write yet.
-// uses-cert: stamp GOLD 1183-5983-AE4A-0E6F
+// uses-cert: stamp GOLD FDB6-1825-6AD7-CF1E
 TEST_F(SelfTestRunnerFixture, GuardWriteIsNotRunWithoutABootRecord)
 {
     installSafeSlot();
@@ -172,7 +172,7 @@ TEST_F(SelfTestRunnerFixture, GuardWriteIsNotRunWithoutABootRecord)
 /// A boot after a normal reset still stores the unchanged counter, so the
 /// guard check passes. Updated by the Architect's decision that every boot
 /// writes the counter; the earlier version expected NotRun here.
-// uses-cert: stamp GOLD 6C8E-B556-A9F8-4028
+// uses-cert: stamp GOLD 02D2-FB4E-E76B-EEA1
 TEST_F(SelfTestRunnerFixture, NormalBootRewritesTheCounterPassesGuardWrite)
 {
     installSafeSlot();
@@ -184,7 +184,7 @@ TEST_F(SelfTestRunnerFixture, NormalBootRewritesTheCounterPassesGuardWrite)
 
 /// Without a safe image, the safe-slot check waits during the stability
 /// window: the image may still be placed there.
-// uses-cert: stamp GOLD 4F21-218A-6CE7-C6A0
+// uses-cert: stamp GOLD 81C7-87DE-2BE0-3B88
 TEST_F(SelfTestRunnerFixture, MissingSafeSlotIsNotRunInsideTheWindow)
 {
     runtime_.clock.setUptime(boot::kSafeSlotGrace - Delay{1});
@@ -193,7 +193,7 @@ TEST_F(SelfTestRunnerFixture, MissingSafeSlotIsNotRunInsideTheWindow)
 }
 
 /// Without a safe image once the window has passed, the check fails.
-// uses-cert: stamp GOLD DD90-AE57-263B-434B
+// uses-cert: stamp GOLD AE1D-43C4-6382-D4E9
 TEST_F(SelfTestRunnerFixture, MissingSafeSlotFailsAfterTheWindow)
 {
     runtime_.clock.setUptime(boot::kSafeSlotGrace);
@@ -202,7 +202,7 @@ TEST_F(SelfTestRunnerFixture, MissingSafeSlotFailsAfterTheWindow)
 }
 
 /// A safe image present passes the check whatever the uptime.
-// uses-cert: stamp GOLD 7255-F30B-3E2A-D0BC
+// uses-cert: stamp GOLD 5476-D212-CF23-3285
 TEST_F(SelfTestRunnerFixture, SafeSlotPassesAfterTheWindowWhenPresent)
 {
     installSafeSlot();
@@ -213,7 +213,7 @@ TEST_F(SelfTestRunnerFixture, SafeSlotPassesAfterTheWindowWhenPresent)
 
 /// A NotRun check keeps a mature, healthy image from being confirmed: only
 /// the other checks are passed here, the safe slot is still NotRun.
-// uses-cert: stamp GOLD 9D8D-B270-8248-8983
+// uses-cert: stamp GOLD 5254-9919-F20E-CAD7
 TEST_F(SelfTestRunnerFixture, NotRunSafeSlotKeepsTheImageUnconfirmed)
 {
     recordBootWithWrite();
@@ -234,7 +234,7 @@ TEST_F(SelfTestRunnerFixture, NotRunSafeSlotKeepsTheImageUnconfirmed)
 }
 
 /// With the link up and the server answering, the live checks pass.
-// uses-cert: stamp GOLD 6409-6303-5ABF-445F
+// uses-cert: stamp GOLD 827B-DBFD-5C3B-B93B
 TEST_F(SelfTestRunnerFixture, LiveChecksPassWithLinkAndServer)
 {
     runtime_.station.linkUp();
@@ -247,7 +247,7 @@ TEST_F(SelfTestRunnerFixture, LiveChecksPassWithLinkAndServer)
 
 /// A link that is not up yet is NotRun, so the image waits instead of being
 /// rejected while the station is still joining.
-// uses-cert: stamp GOLD 9701-786F-AEDC-51D6
+// uses-cert: stamp GOLD 536E-279A-E5F8-168A
 TEST_F(SelfTestRunnerFixture, LinkDownIsNotRunNotFailed)
 {
     startServer();
@@ -256,7 +256,7 @@ TEST_F(SelfTestRunnerFixture, LinkDownIsNotRunNotFailed)
 }
 
 /// A server that does not listen yet leaves the loopback check NotRun.
-// uses-cert: stamp GOLD 7903-1006-C3F6-8BD9
+// uses-cert: stamp GOLD C4B1-4913-FC79-C444
 TEST_F(SelfTestRunnerFixture, ServerNotListeningIsNotRunNotFailed)
 {
     runtime_.station.linkUp();
@@ -265,7 +265,7 @@ TEST_F(SelfTestRunnerFixture, ServerNotListeningIsNotRunNotFailed)
 }
 
 /// A supervised task that has stopped fails the heartbeat check.
-// uses-cert: stamp GOLD C36D-883A-13BC-0F70
+// uses-cert: stamp GOLD 103B-671B-F227-4951
 TEST_F(SelfTestRunnerFixture, StuckTaskFailsTheHeartbeatCheck)
 {
     ASSERT_TRUE(runtime_.monitor.registerTask(boot_shell::kConfirmTaskId,
@@ -277,7 +277,7 @@ TEST_F(SelfTestRunnerFixture, StuckTaskFailsTheHeartbeatCheck)
 }
 
 /// A later run replaces the outcome of an earlier one.
-// uses-cert: stamp GOLD 4048-688F-3144-837A
+// uses-cert: stamp GOLD 1F4D-7DA4-9877-17DA
 TEST_F(SelfTestRunnerFixture, ALaterRunReplacesTheEarlierOutcome)
 {
     runtime_.station.linkUp();
@@ -290,7 +290,7 @@ TEST_F(SelfTestRunnerFixture, ALaterRunReplacesTheEarlierOutcome)
 
 /// The safe-slot check waits inside the window and fails at the window, when
 /// the rechecks run at the uptime of each confirm period.
-// uses-cert: stamp GOLD 6FAF-F060-EBF4-0774
+// uses-cert: stamp GOLD 5D52-0825-A540-AF8A
 TEST_F(SelfTestRunnerFixture, MissingSafeSlotFailsOnTheRecheckAtTheWindow)
 {
     runtime_.clock.setUptime(boot::kSafeSlotGrace - Delay{1});
@@ -302,7 +302,7 @@ TEST_F(SelfTestRunnerFixture, MissingSafeSlotFailsOnTheRecheckAtTheWindow)
 }
 
 /// A safe image placed after a NotRun recheck passes the next recheck.
-// uses-cert: stamp GOLD 6C85-6EBC-814F-088D
+// uses-cert: stamp GOLD DA99-97C6-507F-BD6F
 TEST_F(SelfTestRunnerFixture, SafeSlotPassesOnARecheckOnceInstalled)
 {
     runtime_.clock.setUptime(boot::kSafeSlotGrace - Delay{1});
@@ -314,7 +314,7 @@ TEST_F(SelfTestRunnerFixture, SafeSlotPassesOnARecheckOnceInstalled)
 
 /// A Failed check stays Failed on later rechecks, even when its fault is gone:
 /// a fault is never cleared inside the confirm cycle.
-// uses-cert: stamp GOLD D72B-D148-5F0C-B6E2
+// uses-cert: stamp GOLD F33B-A8C2-ECCD-F5A1
 TEST_F(SelfTestRunnerFixture, FailedSafeSlotStaysFailedOnLaterRechecks)
 {
     runtime_.clock.setUptime(boot::kSafeSlotGrace);
@@ -327,7 +327,7 @@ TEST_F(SelfTestRunnerFixture, FailedSafeSlotStaysFailedOnLaterRechecks)
 }
 
 /// A supervised task that beats again does not clear its Failed check.
-// uses-cert: stamp GOLD 5686-EB5B-05FD-3DF8
+// uses-cert: stamp GOLD 591A-A762-035F-83B6
 TEST_F(SelfTestRunnerFixture, FailedHeartbeatStaysFailedAfterTheTaskBeatsAgain)
 {
     ASSERT_TRUE(runtime_.monitor.registerTask(boot_shell::kConfirmTaskId,
@@ -345,7 +345,7 @@ TEST_F(SelfTestRunnerFixture, FailedHeartbeatStaysFailedAfterTheTaskBeatsAgain)
 
 /// A Failed check keeps the image rejected at any later uptime, however
 /// healthy the rest of the board is: the policy never confirms it.
-// uses-cert: stamp GOLD E56E-5D09-7233-35C8
+// uses-cert: stamp GOLD 1181-ACA3-9A56-B253
 TEST_F(SelfTestRunnerFixture, AFailedCheckNeverLetsTheImageBeConfirmed)
 {
     runtime_.clock.setUptime(boot::kSafeSlotGrace);
@@ -368,7 +368,7 @@ TEST_F(SelfTestRunnerFixture, AFailedCheckNeverLetsTheImageBeConfirmed)
 
 /// The boot checks open the guard's namespace read-only: the storage is
 /// proved without a value being written to it.
-// uses-cert: stamp GOLD 759B-2A2F-DE79-7233
+// uses-cert: stamp GOLD 6910-B633-6DF5-3EA9
 TEST_F(SelfTestRunnerFixture, BootChecksWriteNothingToNvs)
 {
     installSafeSlot();
@@ -378,7 +378,7 @@ TEST_F(SelfTestRunnerFixture, BootChecksWriteNothingToNvs)
 
 /// A recheck only reads: at every uptime, with or without a safe image, no
 /// NVS value is written and no flash partition is written or changed.
-// uses-cert: stamp GOLD 0ACD-9D4D-52A3-1461
+// uses-cert: stamp GOLD 566C-C96C-7C83-DE63
 TEST_F(SelfTestRunnerFixture, RecheckNeverWritesNvsOrFlash)
 {
     recordBootWithWrite();
@@ -395,7 +395,7 @@ TEST_F(SelfTestRunnerFixture, RecheckNeverWritesNvsOrFlash)
 
 /// A safe image found once is kept: a later recheck does not need to read
 /// the flash again, so a flash read failure does not take the check back.
-// uses-cert: stamp GOLD 945A-B91B-4753-C1A2
+// uses-cert: stamp GOLD EDAF-DD4D-16DF-258B
 TEST_F(SelfTestRunnerFixture, AFoundSafeImageIsKeptWithoutRereadingTheFlash)
 {
     installSafeSlot();
@@ -407,7 +407,7 @@ TEST_F(SelfTestRunnerFixture, AFoundSafeImageIsKeptWithoutRereadingTheFlash)
 
 /// No run of the cap 1 checks records Peripherals: only the peripheral
 /// registry does, so the cap 1 runner alone never passes as a whole.
-// uses-cert: stamp GOLD 77DB-6081-D323-04DD
+// uses-cert: stamp GOLD 5BBD-7D28-FADA-E890
 TEST_F(SelfTestRunnerFixture, PeripheralsIsNeverRecordedByTheRunner)
 {
     installSafeSlot();

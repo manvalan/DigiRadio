@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 02BD-A386-5CC2-41D4
+// uses-cert: stamp-file GOLD 2512-7AC2-D074-0F13
 /// @file
 /// The calibration bodies of the app contract.
 
@@ -20,7 +20,7 @@ namespace api {
 namespace {
 
 /// The band of the body, FM when it names none.
-// uses-cert: stamp GOLD 3A3B-3849-522B-F478
+// uses-cert: stamp GOLD 764B-3D57-E51C-6611
 std::expected<TunerBand, ApiError> bandOf(const JsonObject& body)
 {
     const auto token = body.text(keys::kBand);
@@ -41,7 +41,7 @@ std::expected<TunerBand, ApiError> bandOf(const JsonObject& body)
 }
 
 /// The antenna setting of the body.
-// uses-cert: stamp GOLD EA29-3731-29EE-D08B
+// uses-cert: stamp GOLD 1AE5-EB3C-C7BB-0C7B
 std::expected<AntennaCap, ApiError> capOf(const JsonObject& body)
 {
     const auto number = integerWithin(body, keys::kAntcap, kAntcapRange);
@@ -55,7 +55,7 @@ std::expected<AntennaCap, ApiError> capOf(const JsonObject& body)
 }
 
 /// The whole calibration of a body.
-// uses-cert: stamp GOLD E2FD-49F1-7861-BC14
+// uses-cert: stamp GOLD D7ED-F042-403A-50BD
 std::expected<AntennaCalibration, ApiError> calibrationOf(
     const JsonObject& body)
 {
@@ -73,7 +73,7 @@ constexpr std::array kRestoreWords{tokens::kRestoreOk, tokens::kRestoreFailed,
                                    tokens::kRestoreNone};
 
 /// A frequency of a station; OutOfRange outside the FM range.
-// uses-cert: stamp GOLD ACDD-8F43-5E89-BCCE
+// uses-cert: stamp GOLD E1FB-A6D4-D20F-9474
 std::expected<core::Frequency<core::kHz>, ApiError> stationOf(
     const JsonObject& body, std::string_view name)
 {
@@ -85,7 +85,7 @@ std::expected<core::Frequency<core::kHz>, ApiError> stationOf(
 }
 
 /// The request with the second station of the body, when it states one.
-// uses-cert: stamp GOLD 594D-B804-9FBC-52C6
+// uses-cert: stamp GOLD 2115-795A-A54C-7351
 std::expected<CrystalMeasureRequest, ApiError> withSecond(
     const JsonObject& body, CrystalMeasureRequest request)
 {
@@ -99,7 +99,7 @@ std::expected<CrystalMeasureRequest, ApiError> withSecond(
 }
 
 /// The request with the policy of the body, when it states one.
-// uses-cert: stamp GOLD BE17-F716-A6A8-37DF
+// uses-cert: stamp GOLD 88E9-E019-85FE-B186
 std::expected<CrystalMeasureRequest, ApiError> withPolicy(
     const JsonObject& body, CrystalMeasureRequest request)
 {
@@ -114,7 +114,7 @@ std::expected<CrystalMeasureRequest, ApiError> withPolicy(
 }
 
 /// The whole request of a measure.
-// uses-cert: stamp GOLD 946F-3F0C-4CFF-EF86
+// uses-cert: stamp GOLD 9683-C464-814A-FD08
 std::expected<CrystalMeasureRequest, ApiError> measureOf(
     const JsonObject& body)
 {
@@ -129,7 +129,7 @@ std::expected<CrystalMeasureRequest, ApiError> measureOf(
 }
 
 /// Adds the three values of a crystal calibration.
-// uses-cert: stamp GOLD 9261-64D6-A4C1-60C3
+// uses-cert: stamp GOLD 5C37-8353-F350-6A01
 void addChange(JsonBuilder& body, const CrystalChange& change)
 {
     body.addUnsigned(keys::kIbias, change.bias.value().value());
@@ -139,7 +139,7 @@ void addChange(JsonBuilder& body, const CrystalChange& change)
 
 /// The setting of a member; OutOfRange outside what the setting takes.
 template <typename Range>
-// uses-cert: stamp GOLD 2DAE-3E1B-519E-2C14
+// uses-cert: stamp GOLD FFBA-0F18-D77F-3BFB
 auto settingOf(const JsonObject& body, std::string_view name)
 {
     using Value = std::remove_cv_t<decltype(Range::kMin)>;
@@ -155,7 +155,7 @@ auto settingOf(const JsonObject& body, std::string_view name)
 }
 
 /// The three values of a body that must hold them all.
-// uses-cert: stamp GOLD E16E-608A-2CDF-CB18
+// uses-cert: stamp GOLD 377A-6A67-8DB9-B3E4
 std::expected<CrystalChange, ApiError> changeOf(const JsonObject& body)
 {
     const auto frequency =
@@ -171,14 +171,14 @@ std::expected<CrystalChange, ApiError> changeOf(const JsonObject& body)
 
 }  // namespace
 
-// uses-cert: stamp GOLD EBBF-31C9-D19B-4E0A
+// uses-cert: stamp GOLD FB45-6403-DCF1-4246
 std::expected<AntennaCalibration, ApiError> parseAntennaCalibration(
     std::string_view body)
 {
     return JsonReader::parse(body).and_then(calibrationOf);
 }
 
-// uses-cert: stamp GOLD F072-B13A-14EE-58D0
+// uses-cert: stamp GOLD 3A65-883A-8398-592C
 std::string serializeAntennaSaved(const AntennaCalibration& calibration)
 {
     JsonBuilder body;
@@ -188,14 +188,14 @@ std::string serializeAntennaSaved(const AntennaCalibration& calibration)
     return body.str();
 }
 
-// uses-cert: stamp GOLD F0C3-3540-AB8F-BB21
+// uses-cert: stamp GOLD D4B8-0162-5173-2C55
 std::expected<CrystalMeasureRequest, ApiError> parseCrystalMeasure(
     std::string_view body)
 {
     return JsonReader::parse(body).and_then(measureOf);
 }
 
-// uses-cert: stamp GOLD A56B-AEBB-FEB6-8891
+// uses-cert: stamp GOLD 9629-AC26-77AE-2A33
 std::string serializeCrystalProposal(const CrystalProposalView& proposal)
 {
     JsonBuilder body;
@@ -211,14 +211,14 @@ std::string serializeCrystalProposal(const CrystalProposalView& proposal)
     return body.str();
 }
 
-// uses-cert: stamp GOLD 7305-45D8-FEC4-5C58
+// uses-cert: stamp GOLD 5139-29A6-7A94-EACD
 std::expected<CrystalChange, ApiError> parseCrystalChange(
     std::string_view body)
 {
     return JsonReader::parse(body).and_then(changeOf);
 }
 
-// uses-cert: stamp GOLD 5786-A31C-3820-D5A7
+// uses-cert: stamp GOLD FEAB-5C51-A2F8-2BE2
 std::string serializeCrystalApplied(const CrystalAppliedView& applied)
 {
     JsonBuilder body;

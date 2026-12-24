@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1ED1-3B27-69AE-A91B
+// uses-cert: stamp-file GOLD A465-86AF-2C65-DB70
 /// @file
 /// Numbers of the DSP task and of its waits. Values only: no function lives
 /// here.

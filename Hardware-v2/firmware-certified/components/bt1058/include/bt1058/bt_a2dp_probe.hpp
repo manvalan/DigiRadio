@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E800-C490-4210-CB83
+// uses-cert: stamp-file GOLD 1798-169A-6642-181D
 /// @file
 /// The A2DP state as an order follows it: what the module told and when to
 /// ask again.
@@ -14,7 +14,7 @@ namespace bt1058 {
 
 /// Follows the state from the last restart() and times the step of the order
 /// that uses it.
-// uses-cert: stamp GOLD 48AF-54D5-604C-3133
+// uses-cert: stamp GOLD 33ED-F5A3-C596-F68E
 class BtA2dpProbe {
 public:
     /// Forgets the state told before: only what comes next counts.

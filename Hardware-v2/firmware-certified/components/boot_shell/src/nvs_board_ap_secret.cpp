@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8132-B7CF-AEE1-45D6
+// uses-cert: stamp-file GOLD BE40-8650-F6B1-2BA2
 /// @file
 /// Reads, writes and removes the access point passphrase.
 
@@ -17,7 +17,7 @@ namespace boot_shell {
 namespace {
 
 /// What a failed blob call means for the secret of the board.
-// uses-cert: stamp GOLD DD90-977B-B1BF-5507
+// uses-cert: stamp GOLD D4F7-5F79-C97A-92FE
 std::unexpected<boot::ApSecretError> unavailable() noexcept
 {
     return std::unexpected(boot::ApSecretError::StoreUnavailable);
@@ -25,7 +25,7 @@ std::unexpected<boot::ApSecretError> unavailable() noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 78D2-7419-2727-E90E
+// uses-cert: stamp GOLD 10B8-0048-5DAB-7C76
 NvsBoardApSecret::NvsBoardApSecret(NvsBlobStore& blobs) noexcept
     : blobs_(blobs)
 {
@@ -33,7 +33,7 @@ NvsBoardApSecret::NvsBoardApSecret(NvsBlobStore& blobs) noexcept
 
 /// A stored blob too long for the buffer breaks the rules of the passphrase.
 std::expected<boot::BoardApPassphrase, boot::ApSecretError>
-// uses-cert: stamp GOLD 7FBF-CF97-9F3C-8DA8
+// uses-cert: stamp GOLD 2796-1D06-9D05-C19B
 NvsBoardApSecret::read() const
 {
     WipedText<kBoardApPassBufferBytes> buffer;
@@ -50,7 +50,7 @@ NvsBoardApSecret::read() const
     return boot::parseBoardApPassphrase(text);
 }
 
-// uses-cert: stamp GOLD 6A73-04B0-F378-D8E9
+// uses-cert: stamp GOLD 5EAA-96B4-C395-7C03
 std::expected<void, boot::ApSecretError> NvsBoardApSecret::save(
     const boot::BoardApPassphrase& passphrase)
 {
@@ -63,7 +63,7 @@ std::expected<void, boot::ApSecretError> NvsBoardApSecret::save(
     return {};
 }
 
-// uses-cert: stamp GOLD 80FD-9783-A259-8F85
+// uses-cert: stamp GOLD 6042-E715-EC13-5A26
 std::expected<void, boot::ApSecretError> NvsBoardApSecret::erase()
 {
     if (!blobs_.erase(kBoardApPassKey)) {
