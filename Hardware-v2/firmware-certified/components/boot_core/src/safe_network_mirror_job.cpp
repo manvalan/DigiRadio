@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7B44-AA91-8FD9-2CE1
+// uses-cert: stamp-file GOLD E95D-375D-D8F9-9E91
 /// @file
 /// The settle time, the compare, the single write and the read back.
 
@@ -15,11 +15,12 @@ SafeNetworkMirrorJob::SafeNetworkMirrorJob(
 {
 }
 
-// uses-cert: stamp GOLD 3A6F-13E6-5321-A3F6
+// uses-cert: stamp GOLD 883A-5657-91FA-E90E
 void SafeNetworkMirrorJob::tick(core::Instant<core::ms> now)
 {
     const auto& network = parts_.joined.credentials();
-    if (!parts_.station.isConnected() || !network) {
+    if (!parts_.station.isConnected() || !network
+        || !parts_.link.carries(*network)) {
         restart();
         return;
     }

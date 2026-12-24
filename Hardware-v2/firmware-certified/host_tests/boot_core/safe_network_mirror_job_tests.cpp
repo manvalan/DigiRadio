@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9C88-883F-63FB-FB50
+// uses-cert: stamp-file GOLD 3769-2BFF-B1AC-6AA4
 /// @file
 /// Tests of the job that copies the proven network: when it writes, and the
 /// many cases in which it writes nothing.
@@ -28,15 +28,30 @@ boot::WifiCredentials network(const std::string& ssid,
     return *boot::WifiCredentials::create(ssid, password);
 }
 
+/// What the station accepted and what it is associated with.
+// uses-cert: stamp GOLD FF38-28A9-B7E3-10F4
+struct Joining {
+    boot::JoinedNetworkRecord joined;
+    boot_test::LinkedFake linked;
+
+    /// The station accepts the network and associates with it.
+    // uses-cert: stamp GOLD 46C7-7870-A9F3-9170
+    void join(const boot::WifiCredentials& accepted)
+    {
+        joined.keep(accepted);
+        linked.ssid = accepted.ssid();
+    }
+};
+
 /// The job over fakes, with a station that joined "home" and is online.
-// uses-cert: stamp GOLD CC99-D122-CF8E-97DB
+// uses-cert: stamp GOLD 7243-E330-3803-1064
 class SafeNetworkMirrorJobFixture : public ::testing::Test {
 protected:
-    // uses-cert: stamp GOLD 5454-739F-9972-20A9
+    // uses-cert: stamp GOLD 1CC1-7AC7-BFD2-8921
     SafeNetworkMirrorJobFixture()
     {
         link_.joinNetwork();
-        joined_.keep(network("home"));
+        station_.join(network("home"));
     }
 
     /// Ticks the job at this distance from the boot.
@@ -53,12 +68,13 @@ protected:
 
     fakes::CallLog log_;
     fakes::FakeWifi link_{log_};
-    boot::JoinedNetworkRecord joined_;
+    Joining station_;
     boot_test::SafeFake safe_;
     boot_test::UpdateFake update_;
     boot::MirrorStatusCell status_;
     boot::SafeNetworkMirrorJob job_{
-        {link_, joined_, safe_, safe_, update_, status_}};
+        {link_, station_.joined, station_.linked, safe_, safe_, update_,
+         status_}};
 };
 
 }  // namespace
@@ -94,10 +110,10 @@ TEST_F(SafeNetworkMirrorJobFixture, ALinkThatIsDownWritesNothingForHours)
 }
 
 /// A refused connect leaves the record empty, whatever the link does.
-// uses-cert: stamp GOLD 625A-AF91-9369-56B5
+// uses-cert: stamp GOLD 648D-22B7-3BA6-0DD2
 TEST_F(SafeNetworkMirrorJobFixture, ALinkWithNoAcceptedJoinWritesNothing)
 {
-    joined_.forget();
+    station_.joined.forget();
 
     settleFrom(kStart);
 
@@ -121,11 +137,11 @@ TEST_F(SafeNetworkMirrorJobFixture, ADropStartsTheCountAgain)
     EXPECT_EQ(safe_.state.writes, 1);
 }
 
-// uses-cert: stamp GOLD 6C58-63A8-624E-70BE
+// uses-cert: stamp GOLD DE39-CFD9-6220-35DE
 TEST_F(SafeNetworkMirrorJobFixture, ANewJoinStartsTheCountAgain)
 {
     tickAt(kStart);
-    joined_.keep(network("other"));
+    station_.join(network("other"));
 
     tickAt(boot_test::kBeforeSettle);
     tickAt(boot_test::kExpectedSettle);
@@ -173,10 +189,10 @@ TEST_F(SafeNetworkMirrorJobFixture, NothingIsWrittenDuringAnUpdate)
     EXPECT_EQ(status_.get(), MirrorOutcome::Copied);
 }
 
-// uses-cert: stamp GOLD 0949-CE21-B19F-9539
+// uses-cert: stamp GOLD 2C32-99A5-5AB6-4DFE
 TEST_F(SafeNetworkMirrorJobFixture, ANameTheSafeImageWouldCutIsNotWritten)
 {
-    joined_.keep(network(std::string(boot_test::kLongestSafeSsid + 1, 'a')));
+    station_.join(network(std::string(boot_test::kLongestSafeSsid + 1, 'a')));
 
     settleFrom(kStart);
 
@@ -225,4 +241,24 @@ TEST_F(SafeNetworkMirrorJobFixture, ASettledLinkIsReadAndWrittenOnce)
 
     EXPECT_EQ(safe_.state.writes, 1);
     EXPECT_EQ(safe_.state.reads, 2);
+}
+
+/// The record names a network the station is not associated with: it is not
+/// proven, and the count starts when the link carries it.
+// uses-cert: stamp GOLD C9D0-9A47-75DF-9BFA
+TEST_F(SafeNetworkMirrorJobFixture, ALinkThatCarriesAnotherNetworkCopiesNothing)
+{
+    station_.joined.keep(network("other"));
+
+    settleFrom(kStart);
+
+    EXPECT_EQ(safe_.state.writes, 0);
+    EXPECT_EQ(safe_.state.reads, 0);
+    EXPECT_EQ(status_.get(), MirrorOutcome::NotSettled);
+
+    station_.linked.ssid = "other";
+    settleFrom(boot_test::kExpectedSettle + Delay{1});
+
+    ASSERT_TRUE(safe_.state.stored.has_value());
+    EXPECT_EQ(safe_.state.stored->ssid(), "other");
 }
