@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2507-AEF6-6B38-E1BE
+// uses-cert: stamp-file GOLD B36C-2850-C9E9-8D55
 /// @file
 /// The conditions of the automatic power-on of the analog domain.
 #pragma once
@@ -13,11 +13,12 @@
 #include "power/charge_safety.hpp"
 #include "power/i_analog_auto_policy.hpp"
 #include "power/i_analog_preference.hpp"
+#include "power/listening_constants.hpp"
 
 namespace power {
 
 /// What the policy reads. The preference, the gate and the latch outlive it.
-// uses-cert: stamp GOLD DE43-ABFA-1A4A-FDBF
+// uses-cert: stamp GOLD B08C-3642-432E-449B
 struct AnalogAutoParts {
     /// The stored automatic power-on preference.
     const IAnalogPreference& preference;
@@ -29,13 +30,15 @@ struct AnalogAutoParts {
     boot::GuardAction guard;
     /// Whether the boot preset is over.
     const BootPresetLatch& preset;
+    /// Whether the radio comes back by itself after a restart.
+    ResumeRule resume{kResumeAfterRestart};
 };
 
 /// Allows the automatic power-on only when the preference is On, the boot
 /// finished at least kAnalogAutoDelay ago, the charging is safe, no OTA
 /// locks the gate and the boot-loop guard is not in alarm. The boot preset
 /// also needs the latch armed; an alarm does not. It switches nothing.
-// uses-cert: stamp GOLD 2B8D-8A17-D772-D97B
+// uses-cert: stamp GOLD FC50-690F-09D0-4CC9
 class AnalogAutoPolicy final : public IAnalogAutoPolicy {
 public:
     /// Takes what it reads, without touching it.
@@ -50,8 +53,9 @@ public:
     [[nodiscard]] platform::PlatformStatus markBootComplete(
         core::Instant<core::ms> now) noexcept;
 
-    /// Always false before markBootComplete and once the latch is spent. A
-    /// reading taken before the mark is refused.
+    /// Always false before markBootComplete, once the latch is spent, with
+    /// the domain already powered (the latch is then kept) and under
+    /// ResumeRule::StayOff. A reading taken before the mark is refused.
     [[nodiscard]] bool mayAutoEnable(
         core::Instant<core::ms> now) const override;
 

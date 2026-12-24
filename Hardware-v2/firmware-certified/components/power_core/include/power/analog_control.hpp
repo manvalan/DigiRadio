@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4464-B513-5C43-5EBC
+// uses-cert: stamp-file GOLD 68AF-B832-7FA3-57F9
 /// @file
 /// Explicit command control of the analog domain.
 #pragma once
@@ -33,7 +33,7 @@ struct PresetSources {
 /// Nothing is stored here: after a reboot the domain is off until a token
 /// powers it. Any task may command it: a command and its check of the boot
 /// preset run as one.
-// uses-cert: stamp GOLD 3CC3-386B-A2A2-2B76
+// uses-cert: stamp GOLD 8486-6463-365B-3C22
 class AnalogControl final : public IAnalogControl {
 public:
     /// Takes the gate, which outlives the control, the outcome of the
@@ -57,7 +57,8 @@ public:
         core::Instant<core::ms> now) override;
 
     /// Shuts the domain down, whatever the charging or an OTA. From a
-    /// person it also ends the boot preset, even before the boot is over.
+    /// person or the idle switch-off it also ends the boot preset, even
+    /// before the boot is over.
     /// The last refusal is kept.
     [[nodiscard]] platform::PlatformStatus turnOff(
         const platform::ExplicitCommand& command) override;

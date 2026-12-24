@@ -1107,6 +1107,7 @@ add_library(power_core
   ../components/power_core/src/power_boot.cpp
   ../components/power_core/src/analog_control.cpp
   ../components/power_core/src/analog_auto_policy.cpp
+  ../components/power_core/src/idle_off.cpp
   ../components/power_core/src/low_battery_tracker.cpp
   ../components/power_core/src/charger_upkeep.cpp
   ../components/power_core/src/charge_temperature.cpp
@@ -4382,10 +4383,26 @@ add_test(NAME charge_level_tests COMMAND charge_level_tests)
 
 # ---- the switch-on by a listening command (v0.13.5) ----
 target_sources(composition PRIVATE
-  ../components/composition/src/listen_starter.cpp)
+  ../components/composition/src/listen_starter.cpp
+  ../components/composition/src/quiet_sequence.cpp
+  ../components/composition/src/listen_stopper.cpp
+  ../components/composition/src/idle_off_keeper.cpp)
+target_link_libraries(composition PUBLIC compose_lib)
 add_executable(listen_starter_tests composition/listen_starter_tests.cpp)
 target_include_directories(listen_starter_tests PRIVATE power_core
   platform_core services ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(listen_starter_tests PRIVATE composition compose_lib
   GTest::gtest_main)
 add_test(NAME listen_starter_tests COMMAND listen_starter_tests)
+
+# ---- ordered switch-off and idle switch-off (audio completo) ----
+add_executable(idle_listening_tests composition/idle_listening_tests.cpp)
+target_include_directories(idle_listening_tests PRIVATE power_core
+  platform_core services ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(idle_listening_tests PRIVATE composition compose_lib
+  GTest::gtest_main)
+add_test(NAME idle_listening_tests COMMAND idle_listening_tests)
+
+add_executable(idle_off_tests power_core/idle_off_tests.cpp)
+target_link_libraries(idle_off_tests PRIVATE power_core GTest::gtest_main)
+add_test(NAME idle_off_tests COMMAND idle_off_tests)

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1AD6-091D-FDF6-0992
+// uses-cert: stamp-file GOLD 192D-8453-DE2F-A1A7
 /// @file
 /// The switch-on asked by a listening command and the preference it leaves.
 
@@ -6,18 +6,19 @@
 
 namespace composition {
 
-// uses-cert: stamp GOLD D353-9EC9-E49A-7641
+// uses-cert: stamp GOLD 8091-CC2A-CA72-3110
 ListenStarter::ListenStarter(const ListenPorts& ports) noexcept
     : ports_{ports}
 {
 }
 
-// uses-cert: stamp GOLD 16B0-0C0E-47F5-3928
+// uses-cert: stamp GOLD E8F0-CD93-F3DE-4D9D
 std::expected<api::ListenStart, platform::PlatformError> ListenStarter::start(
     const std::optional<svc::TuneTarget>& target, commands::Channel channel,
     core::Instant<core::ms> now)
 {
     const std::lock_guard held{mutex_};
+    ports_.quiet.playAsked();
     const auto found = raise(channel, now);
     if (found == api::ListenStart::Starting) {
         expect(target);
@@ -25,7 +26,7 @@ std::expected<api::ListenStart, platform::PlatformError> ListenStarter::start(
     return found;
 }
 
-// uses-cert: stamp GOLD 4A11-7777-560E-D9C6
+// uses-cert: stamp GOLD 8AB6-F2DA-7828-AEED
 std::expected<api::ListenStart, platform::PlatformError> ListenStarter::raise(
     commands::Channel channel, core::Instant<core::ms> now)
 {
@@ -46,7 +47,7 @@ std::expected<api::ListenStart, platform::PlatformError> ListenStarter::raise(
     return api::ListenStart::Starting;
 }
 
-// uses-cert: stamp GOLD FC87-E303-E8A9-EE52
+// uses-cert: stamp GOLD 3B59-B05E-F5D2-AD9B
 void ListenStarter::listened(commands::Channel channel)
 {
     if (channel != commands::Channel::Http) {
@@ -56,7 +57,7 @@ void ListenStarter::listened(commands::Channel channel)
     preferListening();
 }
 
-// uses-cert: stamp GOLD B88A-76B6-B20D-2A2B
+// uses-cert: stamp GOLD EDA9-3C23-184E-99F5
 void ListenStarter::tick(core::Instant<core::ms> now)
 {
     const std::lock_guard held{mutex_};
@@ -73,7 +74,14 @@ void ListenStarter::tick(core::Instant<core::ms> now)
     }
 }
 
-// uses-cert: stamp GOLD 13E0-71ED-D9F7-7811
+// uses-cert: stamp GOLD 343C-5E99-0A46-9E56
+void ListenStarter::forget()
+{
+    const std::lock_guard held{mutex_};
+    pending_ = false;
+}
+
+// uses-cert: stamp GOLD 9857-9509-3FEC-89A5
 void ListenStarter::expect(const std::optional<svc::TuneTarget>& target)
 {
     if (target) {
@@ -84,7 +92,7 @@ void ListenStarter::expect(const std::optional<svc::TuneTarget>& target)
     pending_ = true;
 }
 
-// uses-cert: stamp GOLD 2D47-A3CC-68D0-E3D9
+// uses-cert: stamp GOLD D667-0232-85B9-FC02
 void ListenStarter::preferListening()
 {
     if (ports_.preference.current() == power::AutoPreference::On) {

@@ -35,7 +35,7 @@ struct U3Side final : public core::IPeriodic {
 };
 
 /// What the services task ticks, and U3 that is one of its steps.
-// uses-cert: stamp GOLD 560F-876B-F7EA-4B02
+// uses-cert: stamp GOLD 2B49-B445-B74F-23C2
 struct ServicesLoop {
     /// Builds the loop; starts nothing. The power side, the audio loop and
     /// the parts of the listening side must outlive it.
