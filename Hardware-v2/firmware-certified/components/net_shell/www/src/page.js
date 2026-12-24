@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3371-653B-075D-02BC
+// uses-cert: stamp-file GOLD 1A0A-933F-D4BB-229B
 // The screen: what each button does. `win` is the browser's window.
 "use strict";
 {
@@ -36,14 +36,15 @@
   }
 
   class Page {
-    // uses-cert: stamp GOLD 7364-E21E-9C97-18E2
+    // uses-cert: stamp GOLD A6CF-C123-93C7-C706
     constructor(win) {
       this.win = win;
       this.view = new DR.View(win.document);
       this.flow = new DR.UpdateFlow({ ...browserDeps(win),
         storage: storageOf(win) });
       this.busy = false;
-      // True from "Aggiorna" until the radio is back.
+      // True while the radio is in the safe image, which does not serve
+      // this page: closing it then leaves the radio there.
       this.away = false;
     }
 
@@ -68,13 +69,14 @@
     }
 
     // The first screen: the offer, the end of an update or its next step.
-    // uses-cert: stamp GOLD 1667-DBE6-1BC7-8489
+    // uses-cert: stamp GOLD 2761-23F3-96E4-0448
     async open() {
       this.view.say("Controllo se c'è una versione nuova…");
       const result = await this.flow.start(this.win.location);
       if (result.status === "redirect") {
         this.win.location.replace(result.url);
       } else if (result.status === "resumable") {
+        this.leave();
         // uses-cert: stamp GOLD B2CA-341D-7930-E63F
         await this.deliver((onStep, onProgress) =>
           this.flow.resumeAfterReload(onStep, onProgress));
@@ -86,11 +88,19 @@
     }
 
     // The one tap.
-    // uses-cert: stamp GOLD DCB9-9B97-8D8D-45D6
+    // uses-cert: stamp GOLD 5ECC-AD3A-4D5C-76FB
     update() {
-      // uses-cert: stamp GOLD 8A06-168E-DEE1-DAF3
+      // uses-cert: stamp GOLD 9E63-1427-1F45-154F
       return this.deliver((onStep, onProgress) =>
-        this.flow.update(onStep, onProgress));
+        // uses-cert: stamp GOLD 6950-B321-676D-A1B1
+        this.flow.update(onStep, onProgress, () => this.leave()));
+    }
+
+    // The radio has left for the safe image.
+    // uses-cert: stamp GOLD E2F3-7456-CBD2-886F
+    leave() {
+      this.away = true;
+      this.view.away();
     }
 
     // uses-cert: stamp GOLD 8989-8D6E-616A-EFCD
@@ -104,14 +114,13 @@
     }
 
     // Runs the delivery with the screen kept on, then shows how it ended.
-    // uses-cert: stamp GOLD 5787-FE07-00BC-FC8C
+    // uses-cert: stamp GOLD 06EE-150D-FC8B-C5DA
     async deliver(step) {
-      this.away = true;
       const lock = await keepAwake(this.win);
       try {
-        // uses-cert: stamp GOLD 326A-FF4E-E93C-7A60
+        // uses-cert: stamp GOLD F53D-43DB-5580-B0FD
         const result = await step((text) => this.view.working(text),
-          // uses-cert: stamp GOLD 3D64-59E2-7103-3B24
+          // uses-cert: stamp GOLD 69D5-3CFA-C4BF-300F
           (done, total) => this.view.progressTo(done / total));
         this.away = !["updated", "failed"].includes(result.status);
         this.view.result(result);
@@ -123,17 +132,19 @@
     }
 
     // "Continua", after the phone joined the radio's own network.
-    // uses-cert: stamp GOLD 700D-BB22-C571-5FBE
+    // uses-cert: stamp GOLD EC1C-E274-066C-C5D0
     resume() {
-      // uses-cert: stamp GOLD B3FF-FAB8-82C1-99B7
+      this.leave();
+      // uses-cert: stamp GOLD DE68-421F-1D27-B76B
       return this.deliver((onStep) => this.flow.resume(onStep));
     }
 
     // Asks before leaving while the radio may be waiting for the file.
-    // uses-cert: stamp GOLD 9B8A-8AD1-1312-3383
+    // uses-cert: stamp GOLD FC0F-5880-30C8-6485
     guard(event) {
       if (this.away) {
         event.preventDefault();
+        event.returnValue = "";
       }
     }
 
@@ -142,14 +153,14 @@
       // uses-cert: stamp GOLD A3A2-AE1C-7057-51A7
       const on = (id, action) => this.view.at(id)
         .addEventListener("click", action);
-      // uses-cert: stamp GOLD 548C-F08B-BA16-EA53
+      // uses-cert: stamp GOLD 005F-9F15-CE25-1744
       on("save", () => this.save());
-      // uses-cert: stamp GOLD 32AD-1286-DDC5-8C8F
+      // uses-cert: stamp GOLD 830F-FAC8-C2AC-CF87
       on("install", () => this.oneAtATime(this.update));
-      // uses-cert: stamp GOLD 2FC5-1EBF-A98B-9541
+      // uses-cert: stamp GOLD B288-AB50-973D-C913
       on("resume", () => this.oneAtATime(this.resume));
       this.win.addEventListener("beforeunload",
-        // uses-cert: stamp GOLD B75A-360A-D603-AEF8
+        // uses-cert: stamp GOLD DB58-FA57-B454-BE23
         (event) => this.guard(event));
       return this.oneAtATime(this.open);
     }

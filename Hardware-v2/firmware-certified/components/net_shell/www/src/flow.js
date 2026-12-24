@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DA4F-C218-4D9E-EACC
+// uses-cert: stamp-file GOLD 402A-B4B8-E4AE-0186
 // The steps of an update, without the screen. Every dependency is given to
 // the constructor: fetch, sleep(ms) and now().
 "use strict";
@@ -135,17 +135,22 @@
 
     // The one tap: download and check, then the radio goes to the safe
     // image and comes back with the new version. onStep(text) says each
-    // phase, onProgress(done, total) the download.
-    // uses-cert: stamp GOLD 7413-8228-C54D-54EF
-    async update(onStep, onProgress) {
+    // phase, onProgress(done, total) the download, onAway() the moment
+    // the radio leaves for the safe image.
+    // uses-cert: stamp GOLD A14B-CD47-0DDA-5DD9
+    // uses-cert: stamp GOLD 7C86-0F8B-05FD-3754
+    async update(onStep, onProgress, onAway = () => {}) {
       this.accept();
       onStep(DR.messages.downloading);
       await this.download(onProgress);
       this.release = this.releaseOf(this.offer);
       const { running } = this.offer;
       return this.delivery.run(this.release, { onStep,
-        // uses-cert: stamp GOLD 2A3E-FF76-8FB3-8340
-        onLeave: () => this.attempt.save(this.release.version, running) });
+        // uses-cert: stamp GOLD BE88-7B9A-2712-E894
+        onLeave: () => {
+          this.attempt.save(this.release.version, running);
+          onAway();
+        } });
     }
 
     // What the delivery needs of the offer and the checked image.
@@ -176,7 +181,7 @@
 
     // The person's "Continua", on the radio's network.
     // uses-cert: stamp GOLD 4169-2489-7C5E-1E66
-    // uses-cert: stamp GOLD 4C16-4C66-2050-E835
+    // uses-cert: stamp GOLD 6161-5D37-A6B9-6822
     async resume(onStep = () => {}) {
       if (!this.release) {
         throw new DR.UpdateError("Prima scarica l'aggiornamento.");
