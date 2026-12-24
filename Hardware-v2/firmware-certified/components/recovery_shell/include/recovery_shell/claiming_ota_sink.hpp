@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EAAD-3AD2-8CA6-9E7B
+// uses-cert: stamp-file GOLD AF09-1398-0934-A93E
 /// @file
 /// The sink of an upload, kept off the slot the installer is writing.
 #pragma once
@@ -13,13 +13,16 @@
 namespace recovery_shell {
 
 /// Passes every call to the real sink and holds the slot from the begin to
-/// the finish or the abort. While the installer holds it, and the slot may
-/// read as empty, a begin is Rejected.
-// uses-cert: stamp GOLD 3E26-B9A9-1ED2-7733
+/// the finish or the abort. While the installer is at work, and the slot may
+/// read as empty, neither ready nor a begin lets an image in.
+// uses-cert: stamp GOLD 4BE6-DA90-DC9D-5526
 class ClaimingOtaSink final : public boot::IOtaSink {
 public:
     /// The sink and the claim outlive this one.
     ClaimingOtaSink(boot::IOtaSink& inner, SlotClaim& claim) noexcept;
+
+    /// RecoveryInstalling while the installer is at work.
+    [[nodiscard]] std::expected<void, boot::SinkError> ready() const override;
 
     /// Takes the slot, then starts the image on the real sink.
     [[nodiscard]] std::expected<void, boot::SinkError> begin(
@@ -36,6 +39,8 @@ public:
     void abort() noexcept override;
 
 private:
+    [[nodiscard]] boot::SinkError refusal() const noexcept;
+
     boot::IOtaSink& inner_;
     SlotClaim& claim_;
 };

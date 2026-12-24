@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 56D7-C659-4513-BEA6
+// uses-cert: stamp-file GOLD DAAD-E29D-D636-DAB3
 /// @file
 /// The installation of the recovery image, as a job of the long worker.
 #pragma once
@@ -37,7 +37,7 @@ struct RecoveryJobParts {
 /// conditions until the installer rests, whatever the outcome.
 /// An entry that ended Done or Failed is left alone until the file changes;
 /// one that is Retrying is visited again.
-// uses-cert: stamp GOLD BB0F-67E4-8DD7-F9A4
+// uses-cert: stamp GOLD 06B9-5ADF-0842-7D19
 class RecoveryJob final : public net_shell::IBackgroundJob {
 public:
     /// Works with the parts.
@@ -58,6 +58,7 @@ private:
     [[nodiscard]] bool settled() const;
     void drive();
     void move();
+    void tell();
     void note(const Move& made);
     void survey();
     void publish();

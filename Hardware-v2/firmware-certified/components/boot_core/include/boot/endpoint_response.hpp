@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4BFC-9C01-881B-B636
+// uses-cert: stamp-file GOLD 7146-110E-02D1-34BD
 /// @file
 /// Answers of the boot endpoints: one error per failure, and the restart.
 #pragma once
@@ -27,7 +27,8 @@ enum class EndpointFailure {
     ConsentNotReady,
     AlreadyConfirmed,
     ConsentBodyUnknown,
-    BatteryLow
+    BatteryLow,
+    RecoveryInstalling
 };
 
 /// Answer with the status, the error code and the text of the failure, as

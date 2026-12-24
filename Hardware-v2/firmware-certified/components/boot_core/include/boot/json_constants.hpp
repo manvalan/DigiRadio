@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 67F9-9ED9-B9F9-8C74
+// uses-cert: stamp-file GOLD E0E3-6D25-A1D7-B3DF
 /// @file
 /// Syntax tokens, member names and value names of the JSON the device sends.
 #pragma once
@@ -254,6 +254,13 @@ constexpr char kErrorBatteryLow[] = "battery_low";
 /// Text of the error code battery_low.
 constexpr char kMessageBatteryLow[] =
     "batteria scarica: collega l'USB prima di aggiornare";
+
+/// Error code: the recovery image is being installed, no update may start.
+constexpr char kErrorRecoveryInstalling[] = "recovery_installing";
+
+/// Text of the error code recovery_installing.
+constexpr char kMessageRecoveryInstalling[] =
+    "installazione del recupero in corso: riprova dopo";
 
 /// Name of the member with the signal of the joined node, in dBm.
 constexpr char kJsonRssiField[] = "rssi";

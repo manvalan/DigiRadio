@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A09F-81B7-6694-3AFB
+// uses-cert: stamp-file GOLD D22A-3C5E-BB9B-5F35
 /// @file
 /// The lock an installation holds while it may touch the flash.
 #pragma once
@@ -14,7 +14,7 @@ namespace recovery_shell {
 /// and the claim of the other slot, so that an upload is refused. Released
 /// on destruction. take() and release() are of the installer task; any task
 /// may ask takenByOthers().
-// uses-cert: stamp GOLD 36A2-79C2-A7CE-CC45
+// uses-cert: stamp GOLD 50BE-8CD5-4DA2-90F9
 class InstallLock {
 public:
     /// The gate and the claim outlive the lock.
@@ -31,6 +31,12 @@ public:
 
     /// Gives back what take() took, and nothing that another holds.
     void release() noexcept;
+
+    /// Says on the claim that the installer is at work.
+    void announce() noexcept;
+
+    /// Says on the claim that the installer rests.
+    void withdraw() noexcept;
 
     /// True when an update other than this installation is running.
     [[nodiscard]] bool takenByOthers() const noexcept;

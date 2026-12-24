@@ -1,9 +1,12 @@
-// uses-cert: stamp-file GOLD 4C9E-D16F-D81A-741F
+// uses-cert: stamp-file GOLD C25C-36F0-5196-A52C
 /// @file
 /// One writer of the other slot at a time, and the lock of the gate.
 
 #include <gtest/gtest.h>
 
+#include "../boot_core/fake_update_power.hpp"
+#include "../boot_core/fakes_io.hpp"
+#include "boot/ota_endpoint.hpp"
 #include "boot_shell/esp_values.hpp"
 #include "gate_rig.hpp"
 #include "person_command.hpp"
@@ -70,6 +73,37 @@ struct Rig {
     }
 };
 
+/// The upload route of the radio over the claim: the production image runs
+/// beside the recovery image, as when the installer is at work.
+// uses-cert: stamp GOLD 0E36-E591-134A-C7EE
+struct UploadRig : Rig {
+    fakes::CallLog log;
+    fakes::FakeSlotTable slots{log};
+    fakes::FakeBootControl control{log};
+    fakes::FakeUpdatePower battery;
+    boot::OtaEndpoint endpoint{slots, sink, control, battery};
+
+    // uses-cert: stamp GOLD 6C9A-1782-B0C6-5251
+    UploadRig() { fakes::arrangeProductionRunningBesideSafe(slots); }
+
+    /// A person sends an image.
+    // uses-cert: stamp GOLD 757B-B117-5833-D84B
+    boot::HttpResponse post()
+    {
+        fakes::FakeBodyReader body(kUploadBodyBytes, kUploadBodyBytes,
+                                   kUploadBodyBytes);
+        return endpoint.upload(body);
+    }
+};
+
+/// True when the answer is the conflict with this code.
+// uses-cert: stamp GOLD 22DD-05E5-8B7F-2500
+bool refusedAs(const boot::HttpResponse& response, std::string_view code)
+{
+    return response.status == boot::HttpStatus::Conflict &&
+           response.body.find(code) != std::string::npos;
+}
+
 }  // namespace
 
 // uses-cert: stamp GOLD 746D-96FC-C6DE-AE96
@@ -113,13 +147,13 @@ TEST(InstallLock, LeavesTheLockOfAnotherAlone)
     EXPECT_TRUE(rig.lock.takenByOthers());
 }
 
-// uses-cert: stamp GOLD 2FAF-3BA2-A0A6-61F1
+// uses-cert: stamp GOLD 5DFB-6682-F74D-C5FF
 TEST(ClaimingOtaSink, AnUploadIsRefusedWhileTheInstallerWrites)
 {
     Rig rig;
     rig.lock.take();
 
-    EXPECT_EQ(rig.upload().error(), boot::SinkError::Rejected);
+    EXPECT_EQ(rig.upload().error(), boot::SinkError::RecoveryInstalling);
     rig.sink.abort();
 
     EXPECT_EQ(rig.inner.begins, 0);
@@ -162,4 +196,49 @@ TEST(ClaimingOtaSink, ARefusedBeginLeavesTheSlotFree)
     EXPECT_FALSE(rig.upload());
 
     EXPECT_EQ(rig.claim.holder(), FlashUser::Nobody);
+}
+
+/// The download holds no slot, yet the installer is at work.
+// uses-cert: stamp GOLD DA45-3BBE-6406-38DE
+TEST(ClaimingOtaSink, AnUploadIsRefusedWhileTheInstallerDownloads)
+{
+    Rig rig;
+
+    rig.lock.announce();
+
+    EXPECT_EQ(rig.sink.ready().error(),
+              boot::SinkError::RecoveryInstalling);
+    EXPECT_EQ(rig.upload().error(), boot::SinkError::RecoveryInstalling);
+    EXPECT_EQ(rig.inner.begins, 0);
+    rig.lock.withdraw();
+    EXPECT_TRUE(rig.sink.ready());
+    EXPECT_TRUE(rig.upload());
+}
+
+/// A slot held by another upload is no installation.
+// uses-cert: stamp GOLD B946-DCA2-3E3E-5A08
+TEST(ClaimingOtaSink, ASecondUploadIsOnlyRejected)
+{
+    Rig rig;
+    ASSERT_TRUE(rig.upload());
+
+    EXPECT_TRUE(rig.sink.ready());
+    EXPECT_EQ(rig.upload().error(), boot::SinkError::Rejected);
+}
+
+/// The route answers by name while the installer works, and as before once
+/// it rests.
+// uses-cert: stamp GOLD 4D00-9972-2592-7B47
+TEST(ClaimingOtaSink, TheUploadRouteNamesTheInstallation)
+{
+    UploadRig rig;
+    rig.lock.announce();
+    EXPECT_TRUE(refusedAs(rig.post(), "recovery_installing"));
+
+    rig.lock.take();
+    EXPECT_TRUE(refusedAs(rig.post(), "recovery_installing"));
+
+    rig.lock.release();
+    rig.lock.withdraw();
+    EXPECT_TRUE(refusedAs(rig.post(), "reboot_into_safe_first"));
 }

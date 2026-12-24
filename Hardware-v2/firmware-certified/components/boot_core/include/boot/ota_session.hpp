@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1085-3C6F-6173-4EFE
+// uses-cert: stamp-file GOLD 0C14-0F9F-6F00-569E
 /// @file
 /// Session that streams one firmware image into an OTA slot.
 #pragma once
@@ -22,7 +22,8 @@ enum class OtaSessionError {
     SizeExceedsSlot,
     OverrunDeclared,
     SinkFailed,
-    SizeMismatch
+    SizeMismatch,
+    RecoveryInstalling
 };
 
 /// Receives one image of a declared size, block by block.
@@ -30,7 +31,7 @@ enum class OtaSessionError {
 /// Any error that ends the transfer aborts the sink and leaves the session
 /// Aborted: no further bytes reach the sink. A session is used once; a new
 /// transfer needs a new session.
-// uses-cert: stamp GOLD 2936-67AE-CC40-CC69
+// uses-cert: stamp GOLD 7155-1A9C-7B3E-8846
 class OtaSession {
 public:
     /// Binds the session to the sink and to the size of the target slot.
@@ -59,6 +60,8 @@ public:
 private:
     [[nodiscard]] std::expected<void, OtaSessionError> checkDeclaredSize(
         core::Size<core::bytes> declaredSize) const noexcept;
+    [[nodiscard]] std::expected<void, OtaSessionError> beginSink(
+        SlotNumber slot, core::Size<core::bytes> size);
     [[nodiscard]] std::expected<void, OtaSessionError> abortWith(
         OtaSessionError reason) noexcept;
     void abortTransfer() noexcept;

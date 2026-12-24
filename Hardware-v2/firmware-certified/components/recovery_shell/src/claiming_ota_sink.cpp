@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2EFD-8A22-CE1E-7D55
+// uses-cert: stamp-file GOLD 780C-0802-A03A-8889
 /// @file
 /// The claim around one upload.
 
@@ -6,19 +6,28 @@
 
 namespace recovery_shell {
 
-// uses-cert: stamp GOLD 5C83-4B54-681F-CECC
+// uses-cert: stamp GOLD FE8B-4A58-8BFB-BCE9
 ClaimingOtaSink::ClaimingOtaSink(boot::IOtaSink& inner,
                                  SlotClaim& claim) noexcept
     : inner_(inner), claim_(claim)
 {
 }
 
-// uses-cert: stamp GOLD 7DD9-ACDF-98DE-017E
+// uses-cert: stamp GOLD AA14-B312-50CC-6D17
+std::expected<void, boot::SinkError> ClaimingOtaSink::ready() const
+{
+    if (claim_.installing()) {
+        return std::unexpected(boot::SinkError::RecoveryInstalling);
+    }
+    return {};
+}
+
+// uses-cert: stamp GOLD 8F4F-ED7E-88BB-B062
 std::expected<void, boot::SinkError> ClaimingOtaSink::begin(
     boot::SlotNumber slot, core::Size<core::bytes> size)
 {
-    if (!claim_.claim(FlashUser::Upload)) {
-        return std::unexpected(boot::SinkError::Rejected);
+    if (claim_.installing() || !claim_.claim(FlashUser::Upload)) {
+        return std::unexpected(refusal());
     }
     auto begun = inner_.begin(slot, size);
     if (!begun) {
@@ -27,14 +36,14 @@ std::expected<void, boot::SinkError> ClaimingOtaSink::begin(
     return begun;
 }
 
-// uses-cert: stamp GOLD 38BB-0987-3CE0-697C
+// uses-cert: stamp GOLD 3B58-3504-EBE0-0F2E
 std::expected<void, boot::SinkError> ClaimingOtaSink::write(
     std::span<const std::uint8_t> block)
 {
     return inner_.write(block);
 }
 
-// uses-cert: stamp GOLD CBA1-3420-1DD4-9969
+// uses-cert: stamp GOLD EFDF-DD95-AD98-6854
 std::expected<void, boot::SinkError> ClaimingOtaSink::finish()
 {
     auto finished = inner_.finish();
@@ -42,11 +51,19 @@ std::expected<void, boot::SinkError> ClaimingOtaSink::finish()
     return finished;
 }
 
-// uses-cert: stamp GOLD 8150-6733-459E-61B1
+// uses-cert: stamp GOLD 48B3-CCE8-378F-95CD
 void ClaimingOtaSink::abort() noexcept
 {
     inner_.abort();
     claim_.release(FlashUser::Upload);
+}
+
+/// Another upload holds the slot, unless the installer is at work.
+// uses-cert: stamp GOLD 5D2B-4806-CFDD-FFF2
+boot::SinkError ClaimingOtaSink::refusal() const noexcept
+{
+    return claim_.installing() ? boot::SinkError::RecoveryInstalling
+                               : boot::SinkError::Rejected;
 }
 
 }  // namespace recovery_shell

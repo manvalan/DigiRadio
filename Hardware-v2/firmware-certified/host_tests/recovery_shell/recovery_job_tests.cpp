@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EA93-A8B4-8AEC-94DB
+// uses-cert: stamp-file GOLD FA26-23F2-0A92-9B41
 /// @file
 /// The visits of the installer over the facts, the gate and the claim of
 /// the board, with the flash and the site of recovery_core in memory.
@@ -33,8 +33,15 @@ public:
     }
 };
 
+/// The stages at which the claim said that the installer was at work.
+// uses-cert: stamp GOLD 74FB-5EAB-74F2-4C5C
+struct WorkWatch {
+    const recovery_shell::SlotClaim& claim;
+    std::set<InstallStage> atWork;
+};
+
 /// At every move a person asks for the analog section.
-// uses-cert: stamp GOLD F88A-5E88-81B8-4145
+// uses-cert: stamp GOLD D8D6-DC87-569C-B7E7
 class AnalogAsker final : public recovery_shell::IInstallObserver {
 public:
     // uses-cert: stamp GOLD CD5D-1AA9-FB39-AE61
@@ -43,11 +50,15 @@ public:
     /// The snapshots seen, and whether the power-on was refused at each.
     std::vector<std::pair<InstallStage, bool>> asked;
     InstallSnapshot last;
+    WorkWatch* watch = nullptr;
 
-    // uses-cert: stamp GOLD 15BE-5910-E739-0EA6
+    // uses-cert: stamp GOLD 5740-0FDD-5712-605B
     void onInstall(const InstallSnapshot& snapshot) override
     {
         last = snapshot;
+        if (watch != nullptr && watch->claim.installing()) {
+            watch->atWork.insert(snapshot.stage);
+        }
         if (gate_.otaLocked()) {
             const auto made = gate_.enableAnalog(
                 power_test::command(),
@@ -314,4 +325,24 @@ TEST(RecoveryJob, EveryChangeOfTheFlashIsMadeUnderTheLock)
 
     EXPECT_GT(rig.flash.changes, 0U);
     EXPECT_EQ(rig.flash.unlocked, 0U);
+}
+
+/// From the start of the download to the rest, the claim says that the
+/// installer is at work, so that uploads are refused by name.
+// uses-cert: stamp GOLD E9B0-C1C3-10CB-4EBE
+TEST(RecoveryJob, TheInstallerIsAtWorkFromTheDownloadToTheEnd)
+{
+    Rig rig;
+    WorkWatch watch{rig.board.claim, {}};
+    rig.observer.watch = &watch;
+
+    rig.job.run();
+
+    const std::set<InstallStage> wanted = {
+        InstallStage::Fetching,  InstallStage::Verified,
+        InstallStage::Erasing,   InstallStage::Writing,
+        InstallStage::Sealing,   InstallStage::Checking,
+        InstallStage::Recording};
+    EXPECT_EQ(watch.atWork, wanted);
+    EXPECT_FALSE(rig.board.claim.installing());
 }

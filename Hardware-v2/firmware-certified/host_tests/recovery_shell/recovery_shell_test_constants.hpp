@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B8BA-2AFB-E742-0CD4
+// uses-cert: stamp-file GOLD 5A58-73A3-FDC1-E810
 /// @file
 /// Values of the host tests of recovery_shell.
 #pragma once
@@ -64,5 +64,8 @@ constexpr std::size_t kVisitsPastTheTries = 5;
 
 /// An instant of the services loop.
 constexpr core::Delay<core::ms> kFirstTick{5000};
+
+/// Length of the image sent to the upload route.
+constexpr std::size_t kUploadBodyBytes = 64;
 
 }  // namespace recovery_shell_test

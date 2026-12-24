@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4207-1F88-CA4B-56AB
+// uses-cert: stamp-file GOLD 4632-A12B-190C-AD52
 /// @file
 /// One visit of the installer.
 
@@ -31,7 +31,7 @@ bool mayWrite(recovery::InstallStage stage) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD F131-4919-C9A1-D7EA
+// uses-cert: stamp GOLD 5869-73C9-50FB-431F
 void RecoveryJob::run()
 {
     if (auto offer = parts_.offer.read()) {
@@ -46,7 +46,7 @@ void RecoveryJob::run()
 
 /// The entry is replaced in place, so the installer of the same file keeps
 /// the wait after a failed download.
-// uses-cert: stamp GOLD 0ED0-64C1-440A-8434
+// uses-cert: stamp GOLD 14F1-E59F-EE94-ECCA
 void RecoveryJob::adopt(recovery::RecoveryEntry offer)
 {
     if (entry_ && entry_->fileDigest() != offer.fileDigest()) {
@@ -58,7 +58,7 @@ void RecoveryJob::adopt(recovery::RecoveryEntry offer)
     }
 }
 
-// uses-cert: stamp GOLD E9C5-6434-656A-5AE8
+// uses-cert: stamp GOLD E59E-6A0D-0FEA-9A11
 bool RecoveryJob::settled() const
 {
     const recovery::InstallStage stage = installer_->stage();
@@ -66,7 +66,7 @@ bool RecoveryJob::settled() const
            stage == recovery::InstallStage::Failed;
 }
 
-// uses-cert: stamp GOLD 702E-6CEA-25CA-E9BF
+// uses-cert: stamp GOLD BE9C-2CC2-6FC9-EDEB
 void RecoveryJob::drive()
 {
     const ReleaseAtEnd released{parts_.lock};
@@ -80,7 +80,7 @@ void RecoveryJob::drive()
 /// The lock is taken before every move that may change the flash: all but
 /// the download, since opening may erase a slot left by a try that did not
 /// end. It is kept only from the last check of the conditions on.
-// uses-cert: stamp GOLD 51C1-0113-7847-0A78
+// uses-cert: stamp GOLD BD67-6ED8-169B-114D
 void RecoveryJob::move()
 {
     const recovery::InstallStage from = installer_->stage();
@@ -88,6 +88,7 @@ void RecoveryJob::move()
         parts_.lock.take();
     }
     const auto made = installer_->tick();
+    tell();
     if (!mayWrite(installer_->stage())) {
         parts_.lock.release();
     }
@@ -98,9 +99,21 @@ void RecoveryJob::move()
     publish();
 }
 
+/// The claim hears whether an installation is under way, so that uploads
+/// are refused from the download on.
+// uses-cert: stamp GOLD F52D-9F50-20BC-D6AE
+void RecoveryJob::tell()
+{
+    if (isBusy(installer_->stage())) {
+        parts_.lock.announce();
+        return;
+    }
+    parts_.lock.withdraw();
+}
+
 /// Keeps why the move stopped. A flash error or a last try may have left
 /// the slot empty, so it is read again.
-// uses-cert: stamp GOLD F49A-B66A-7434-FF19
+// uses-cert: stamp GOLD 7A20-27A0-0909-290D
 void RecoveryJob::note(const Move& made)
 {
     last_.reset();
@@ -115,7 +128,7 @@ void RecoveryJob::note(const Move& made)
 }
 
 /// Reads the slot that does not run, unless it is known.
-// uses-cert: stamp GOLD 4251-0BF5-F72F-6D4D
+// uses-cert: stamp GOLD 29B0-2219-FFC2-7EF5
 void RecoveryJob::survey()
 {
     if (slot_) {
@@ -130,7 +143,7 @@ void RecoveryJob::survey()
     }
 }
 
-// uses-cert: stamp GOLD 8394-54A5-57F9-B3C8
+// uses-cert: stamp GOLD 23FF-BE27-C511-B3F1
 void RecoveryJob::publish()
 {
     parts_.observer.onInstall(

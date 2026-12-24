@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 326C-2984-C581-5A3A
+// uses-cert: stamp-file GOLD E563-BD95-59D0-44E4
 /// @file
 /// Who is writing the other slot: an upload or the installer, never both.
 #pragma once
@@ -12,7 +12,7 @@ namespace recovery_shell {
 enum class FlashUser : std::uint8_t { Nobody, Upload, Installer };
 
 /// Taken by one user at a time, from any task.
-// uses-cert: stamp GOLD B031-765C-18EC-3E2F
+// uses-cert: stamp GOLD ED90-CFB6-BDAD-BC87
 class SlotClaim {
 public:
     /// True when the slot was free and now belongs to the user.
@@ -24,8 +24,19 @@ public:
     /// Who holds the slot.
     [[nodiscard]] FlashUser holder() const noexcept;
 
+    /// The installer starts to work, the download included, which holds no
+    /// slot.
+    void announceInstaller() noexcept;
+
+    /// The installer rests.
+    void withdrawInstaller() noexcept;
+
+    /// True while the installer holds the slot or is announced.
+    [[nodiscard]] bool installing() const noexcept;
+
 private:
     std::atomic<FlashUser> holder_{FlashUser::Nobody};
+    std::atomic<bool> announced_{false};
 };
 
 }  // namespace recovery_shell

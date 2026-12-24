@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9E03-F5F3-AD57-8154
+// uses-cert: stamp-file GOLD 288A-0AF6-7F4E-652E
 /// @file
 /// Gate and claim, taken and given back together.
 
@@ -6,20 +6,20 @@
 
 namespace recovery_shell {
 
-// uses-cert: stamp GOLD 60EC-EB76-DACB-9DA4
+// uses-cert: stamp GOLD 66F6-C646-D5F7-19AC
 InstallLock::InstallLock(platform::AnalogGate& gate,
                          SlotClaim& claim) noexcept
     : gate_(gate), claim_(claim)
 {
 }
 
-// uses-cert: stamp GOLD 57BD-EDBD-B00E-0F28
+// uses-cert: stamp GOLD 2581-35A7-0282-2242
 InstallLock::~InstallLock()
 {
     release();
 }
 
-// uses-cert: stamp GOLD 1995-3890-DE89-3C58
+// uses-cert: stamp GOLD 2F82-8814-A7CC-EC73
 void InstallLock::take() noexcept
 {
     if (held_ || gate_.otaLocked() || !claim_.claim(FlashUser::Installer)) {
@@ -29,7 +29,7 @@ void InstallLock::take() noexcept
     held_ = true;
 }
 
-// uses-cert: stamp GOLD F79C-775C-46D5-1B54
+// uses-cert: stamp GOLD 7AC5-947A-953B-7A60
 void InstallLock::release() noexcept
 {
     if (!held_) {
@@ -40,7 +40,19 @@ void InstallLock::release() noexcept
     held_ = false;
 }
 
-// uses-cert: stamp GOLD D5C7-9FDC-EB49-D7CC
+// uses-cert: stamp GOLD 5D91-C5FE-BE4E-4B55
+void InstallLock::announce() noexcept
+{
+    claim_.announceInstaller();
+}
+
+// uses-cert: stamp GOLD BDC3-9497-867D-BF72
+void InstallLock::withdraw() noexcept
+{
+    claim_.withdrawInstaller();
+}
+
+// uses-cert: stamp GOLD A5FC-4008-6F8D-4810
 bool InstallLock::takenByOthers() const noexcept
 {
     return !held_ && (gate_.otaLocked() ||
