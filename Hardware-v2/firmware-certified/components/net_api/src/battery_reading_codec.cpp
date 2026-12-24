@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 43B4-3B0A-C356-80FE
+// uses-cert: stamp-file GOLD 380E-05B8-3BCA-D25D
 /// @file
 /// Writes the battery reading.
 
@@ -7,6 +7,7 @@
 #include <array>
 #include <utility>
 
+#include "api/battery_management_codec.hpp"
 #include "api/battery_reading_keys.hpp"
 #include "api/json_builder.hpp"
 #include "api/json_keys.hpp"
@@ -56,7 +57,7 @@ std::string_view gaugeWord(const power::PowerStatus& status) noexcept
 }
 
 /// The members the gauge gives.
-// uses-cert: stamp GOLD ECD0-DF94-FFCB-553A
+// uses-cert: stamp GOLD 74B2-B3B9-65BD-5ABD
 void addGauge(JsonBuilder& body, const power::PowerStatus& status)
 {
     body.addBool(keys::kValid, {status.level.has_value()});
@@ -68,6 +69,8 @@ void addGauge(JsonBuilder& body, const power::PowerStatus& status)
     body.addUnsigned(keys::kPercent, raw >> power::kGaugeHighByteShift);
     body.addUnsigned(keys::kPercentX256, raw);
     body.addSigned(keys::kBatteryMv, status.level->voltage.value());
+    addGaugeManagement(body, *status.level,
+                       status.reading ? status.reading->vbus : std::nullopt);
 }
 
 /// The members of a finished conversion.
@@ -118,7 +121,7 @@ JsonArrayBuilder faultNames(const power::FaultSet& faults)
 }
 
 /// The members the charger gives.
-// uses-cert: stamp GOLD 36A3-9592-A35E-2F4C
+// uses-cert: stamp GOLD A0BB-B2CF-699A-63DF
 void addCharger(JsonBuilder& body, const power::ChargerReading& reading)
 {
     if (reading.vbus) {
@@ -135,11 +138,12 @@ void addCharger(JsonBuilder& body, const power::ChargerReading& reading)
         body.addText(keys::kTemp, kZoneWords[std::to_underlying(*zone)]);
     }
     body.addArray(keys::kFaults, faultNames(faults));
+    addChargerManagement(body, reading);
 }
 
 }  // namespace
 
-// uses-cert: stamp GOLD 42F4-A60D-4079-79A4
+// uses-cert: stamp GOLD 12DE-09E1-487F-EC89
 std::string serializeBattery(const BatteryAnswer& answer)
 {
     JsonBuilder body;
@@ -149,6 +153,9 @@ std::string serializeBattery(const BatteryAnswer& answer)
     body.addBool(keys::kChargerValid, {answer.status.reading.has_value()});
     if (answer.status.reading) {
         addCharger(body, *answer.status.reading);
+    }
+    if (answer.charge) {
+        addKeeperDecision(body, *answer.charge);
     }
     return body.str();
 }

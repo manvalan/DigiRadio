@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 53B5-0A63-0B3C-E28E
+// uses-cert: stamp-file GOLD E763-43E7-934B-4270
 /// @file
 /// Syntax tokens, member names and value names of the JSON the device sends.
 #pragma once
@@ -247,6 +247,13 @@ constexpr char kErrorRestartPending[] = "restart_pending";
 
 /// Text of the error code restart_pending.
 constexpr char kMessageRestartPending[] = "riavvio già programmato";
+
+/// Error code: the board runs on a low battery, no update may start.
+constexpr char kErrorBatteryLow[] = "battery_low";
+
+/// Text of the error code battery_low.
+constexpr char kMessageBatteryLow[] =
+    "batteria scarica: collega l'USB prima di aggiornare";
 
 /// Name of the member with the signal of the joined node, in dBm.
 constexpr char kJsonRssiField[] = "rssi";

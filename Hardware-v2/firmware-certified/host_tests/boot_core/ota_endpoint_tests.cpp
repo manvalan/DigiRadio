@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9BD7-CD6A-812F-9E25
+// uses-cert: stamp-file GOLD FE5D-A856-B173-8B9C
 /// @file
 /// Host tests of the OTA endpoint: slot choice, streaming, error answers and
 /// the rule that the safe image is never written.
@@ -16,6 +16,7 @@
 #include "boot/ota_endpoint.hpp"
 #include "boot/partition_constants.hpp"
 #include "boot/slot_info.hpp"
+#include "fake_update_power.hpp"
 #include "fakes.hpp"
 #include "fakes_io.hpp"
 #include "test_constants.hpp"
@@ -56,7 +57,7 @@ struct UploadOutcome {
 
 /// One board the OTA endpoint runs on: the slot table, the sink, the boot
 /// control and the endpoint over them.
-// uses-cert: stamp GOLD A079-83A7-C59D-C50F
+// uses-cert: stamp GOLD A895-8E83-87B9-454D
 class OtaBoard {
 public:
     /// Sets the contents of both slots and the running slot.
@@ -90,7 +91,8 @@ public:
     fakes::FakeSlotTable slots_{log_};
     fakes::FakeOtaSink sink_{log_};
     fakes::FakeBootControl control_{log_};
-    boot::OtaEndpoint endpoint_{slots_, sink_, control_};
+    fakes::FakeUpdatePower power_;
+    boot::OtaEndpoint endpoint_{slots_, sink_, control_, power_};
 };
 
 /// Runs one upload on a board with the given slot contents.
@@ -369,5 +371,18 @@ TEST_F(OtaEndpointTest, UploadDuringAnImmediateRestartIsRefused)
     setUpSafeRunning();
     control_.setRestartState(boot::RestartState::Immediate);
     EXPECT_EQ(uploadSample().status, boot::HttpStatus::Conflict);
+    EXPECT_FALSE(sink_.beganSlot().has_value());
+}
+
+/// On a low battery nothing is written: an update cut short by a flat cell
+/// would leave half an image.
+// uses-cert: stamp GOLD 882A-2448-6B05-D0D5
+TEST_F(OtaEndpointTest, UploadOnALowBatteryIsRefusedWithoutWrite)
+{
+    setUpSafeRunning();
+    power_.set(boot::UpdatePower::TooLow);
+    const boot::HttpResponse response = uploadSample();
+    EXPECT_EQ(response.status, boot::HttpStatus::Conflict);
+    EXPECT_NE(response.body.find("battery_low"), std::string::npos);
     EXPECT_FALSE(sink_.beganSlot().has_value());
 }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 42B1-9C00-6A28-C15C
+// uses-cert: stamp-file GOLD 2B9E-DDE0-23C5-B7FA
 /// @file
 /// Tests of HttpServer on the fake HTTP seam: the routes, the listening
 /// state, and the served-request rule behind isResponding().
@@ -10,6 +10,7 @@
 #include "boot/http_constants.hpp"
 #include "boot/http_types.hpp"
 #include "boot/ota_endpoint.hpp"
+#include "../boot_core/fake_update_power.hpp"
 #include "boot_shell/http_server.hpp"
 #include "boot_shell/shell_constants.hpp"
 #include "boot_shell/idf_ota_sink.hpp"
@@ -31,7 +32,7 @@ using boot_shell_test::FakeHttpExchange;
 
 /// Fixture: the server over the fake HTTP seam, with the OTA endpoint built
 /// on the real slot table and sink over the fake OTA flash.
-// uses-cert: stamp GOLD D185-25A1-5385-9BC0
+// uses-cert: stamp GOLD F11C-3B6F-59D8-C83B
 class HttpServerFixture : public boot_shell_test::OtaFixture {
 protected:
     /// Starts the server and expects success.
@@ -45,7 +46,8 @@ protected:
     boot_shell_test::RouteFakes routes_;
     FakeBootControl control_;
     boot_shell::IdfOtaSink sink_{ota_, table_};
-    boot::OtaEndpoint upload_{table_, sink_, control_};
+    fakes::FakeUpdatePower power_;
+    boot::OtaEndpoint upload_{table_, sink_, control_, power_};
     boot_shell::HttpServer server_{
         http_, boot_shell::ServerEndpoints{
             routes_.health, routes_.recovery, upload_, routes_.maintenance,

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 460B-2B64-DF66-BC74
+// uses-cert: stamp-file GOLD 3366-5897-7825-849D
 /// @file
 /// Host tests of the periodic power status.
 
@@ -207,15 +207,16 @@ TEST(PowerMonitor, ReportsALatchedOnlyFaultWithoutCallingItAFault)
     EXPECT_EQ(byteOf(rig.monitor.last().reading->status.faults.present), 0);
 }
 
-// uses-cert: stamp GOLD A6EB-E0C1-A435-0C09
+// uses-cert: stamp GOLD 0833-8DA6-E8DF-5EC7
 TEST(PowerMonitor, ReadsTheFaultRegisterTwiceOnEveryRealPoll)
 {
     MonitorRig rig;
+    const auto atStart = std::ranges::count(rig.bus.reads(), power::kRegFault);
     ASSERT_TRUE(rig.monitor.poll(kStartMs).has_value());
     ASSERT_TRUE(rig.monitor.poll(kStartMs + 1).has_value());
     ASSERT_TRUE(rig.monitor.poll(kStartMs + kExpectedPollMs).has_value());
     const auto faultReads =
-        std::ranges::count(rig.bus.reads(), power::kRegFault);
+        std::ranges::count(rig.bus.reads(), power::kRegFault) - atStart;
     EXPECT_EQ(faultReads, 2 + 2);
 }
 
@@ -255,10 +256,13 @@ TEST(PowerMonitor, FollowsANewDeclarationWithinAPeriod)
               power_test::kChargingConfigByte);
 }
 
-// uses-cert: stamp GOLD AA83-3F5F-0E15-584E
+// uses-cert: stamp GOLD 982E-DDA6-AF8C-0F86
 TEST(PowerMonitor, ReportsAChargeThatCannotBeSet)
 {
     MonitorRig rig;
+    // The chip lost its configuration and charges; REG03 no longer takes
+    // writes, so neither the new start-up nor the charge off can stick.
+    rig.bus.setByte(power::kRegPowerOnConfig, power_test::kResetConfigByte);
     rig.bus.inject({.stuckWrite = power::kRegPowerOnConfig});
     const auto status = rig.monitor.poll(kStartMs);
     ASSERT_FALSE(status.has_value());

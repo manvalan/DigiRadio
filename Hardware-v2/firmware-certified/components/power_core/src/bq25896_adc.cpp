@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FA7B-7E41-466C-18E8
+// uses-cert: stamp-file GOLD 8067-AC3D-A110-0F8E
 /// @file
 /// One-shot conversions of the ADC of the BQ25896, and VBUS_GD.
 #include "power/bq25896_adc.hpp"
@@ -25,7 +25,7 @@ constexpr ChargerByte kCheckedAfterStart{
 
 }  // namespace
 
-// uses-cert: stamp GOLD 8861-3FFD-8FD0-9954
+// uses-cert: stamp GOLD 01AE-EAC0-9326-0AE6
 platform::PlatformStatus Bq25896Adc::startConversion()
 {
     const auto old = io_.read(kRegAdcControl);
@@ -43,7 +43,7 @@ platform::PlatformStatus Bq25896Adc::startConversion()
 }
 
 platform::PlatformResult<std::optional<ChargerMeasurements>>
-// uses-cert: stamp GOLD 6D9C-E430-6712-CED0
+// uses-cert: stamp GOLD 77CF-9EFD-9866-9A77
 Bq25896Adc::measurements()
 {
     const auto control = io_.read(kRegAdcControl);
@@ -60,7 +60,7 @@ Bq25896Adc::measurements()
     return decodeMeasurements(*bytes);
 }
 
-// uses-cert: stamp GOLD D18A-99AE-301E-2E28
+// uses-cert: stamp GOLD 9F0B-38F0-68DD-44A8
 platform::PlatformResult<VbusPresence> Bq25896Adc::vbus()
 {
     const auto input = io_.read(kRegInputAdc);
@@ -72,7 +72,21 @@ platform::PlatformResult<VbusPresence> Bq25896Adc::vbus()
         : VbusPresence::Absent;
 }
 
-// uses-cert: stamp GOLD 6BEF-9FDF-957C-DB93
+// uses-cert: stamp GOLD 8DC1-84D2-9024-2B09
+platform::PlatformResult<ChargerRegulation> Bq25896Adc::regulation()
+{
+    const auto thermal = io_.read(kRegBatteryAdc);
+    if (!thermal.has_value()) {
+        return std::unexpected(thermal.error());
+    }
+    const auto dpm = io_.read(kRegDpmStatus);
+    if (!dpm.has_value()) {
+        return std::unexpected(dpm.error());
+    }
+    return regulationOf(*thermal, *dpm);
+}
+
+// uses-cert: stamp GOLD 9D46-8E5A-25BC-9336
 platform::PlatformResult<AdcBytes> Bq25896Adc::readAdc()
 {
     constexpr std::array registers{

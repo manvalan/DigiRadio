@@ -1106,7 +1106,12 @@ add_library(power_core
   ../components/power_core/src/power_boot.cpp
   ../components/power_core/src/analog_control.cpp
   ../components/power_core/src/analog_auto_policy.cpp
-  ../components/power_core/src/low_battery_tracker.cpp)
+  ../components/power_core/src/low_battery_tracker.cpp
+  ../components/power_core/src/charger_upkeep.cpp
+  ../components/power_core/src/charge_temperature.cpp
+  ../components/power_core/src/charge_level.cpp
+  ../components/power_core/src/gauge_keeper.cpp
+  ../components/power_core/src/battery_runtime.cpp)
 target_include_directories(power_core PUBLIC
   ../components/power_core/include)
 target_link_libraries(power_core PUBLIC platform_core boot_core)
@@ -1141,6 +1146,12 @@ add_executable(fault_hold_tests power_core/fault_hold_tests.cpp)
 target_include_directories(fault_hold_tests PRIVATE platform_core)
 target_link_libraries(fault_hold_tests PRIVATE power_core GTest::gtest_main)
 add_test(NAME fault_hold_tests COMMAND fault_hold_tests)
+
+add_executable(charge_temperature_tests
+  power_core/charge_temperature_tests.cpp)
+target_link_libraries(charge_temperature_tests PRIVATE power_core
+  GTest::gtest_main)
+add_test(NAME charge_temperature_tests COMMAND charge_temperature_tests)
 
 add_executable(charger_status_tests power_core/charger_status_tests.cpp)
 target_include_directories(charger_status_tests PRIVATE platform_core)
@@ -1691,6 +1702,7 @@ add_library(net_api
   ../components/net_api/src/battery_endpoint.cpp
   ../components/net_api/src/battery_declaration.cpp
   ../components/net_api/src/battery_reading_codec.cpp
+  ../components/net_api/src/battery_management_codec.cpp
   ../components/net_api/src/battery_reading_endpoint.cpp
   ../components/net_api/src/timer_codec.cpp
   ../components/net_api/src/sleep_endpoint.cpp
@@ -4291,6 +4303,25 @@ target_link_libraries(battery_cutoff_tests PRIVATE composition
   GTest::gtest_main)
 add_test(NAME battery_cutoff_tests COMMAND battery_cutoff_tests)
 
+add_executable(gauge_setup_tests power_core/gauge_setup_tests.cpp)
+target_include_directories(gauge_setup_tests PRIVATE platform_core)
+target_link_libraries(gauge_setup_tests PRIVATE power_core GTest::gtest_main)
+add_test(NAME gauge_setup_tests COMMAND gauge_setup_tests)
+
+target_sources(composition PRIVATE
+  ../components/composition/src/battery_update_power.cpp)
+add_executable(battery_update_power_tests
+  composition/battery_update_power_tests.cpp)
+target_link_libraries(battery_update_power_tests PRIVATE composition
+  GTest::gtest_main)
+add_test(NAME battery_update_power_tests COMMAND battery_update_power_tests)
+
+add_executable(battery_management_tests net_api/battery_management_tests.cpp)
+target_include_directories(battery_management_tests PRIVATE power_core)
+target_link_libraries(battery_management_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME battery_management_tests COMMAND battery_management_tests)
+
 # ---- BT1058: the settings wait for the audio clock of the DSP ----
 target_sources(bt_api PRIVATE ../components/bt_api/src/bt_dsp_clock_adapter.cpp)
 target_link_libraries(bt_api PUBLIC dsp_core)
@@ -4331,3 +4362,7 @@ target_include_directories(chip_identity_source_tests PRIVATE diag_core
 target_link_libraries(chip_identity_source_tests PRIVATE composition net_api
   GTest::gtest_main)
 add_test(NAME chip_identity_source_tests COMMAND chip_identity_source_tests)
+
+add_executable(charge_level_tests power_core/charge_level_tests.cpp)
+target_link_libraries(charge_level_tests PRIVATE power_core GTest::gtest_main)
+add_test(NAME charge_level_tests COMMAND charge_level_tests)

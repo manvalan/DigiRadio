@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7DBE-BDDC-2C25-0970
+// uses-cert: stamp-file GOLD C1EB-A979-CCCC-6F4A
 /// @file
 /// Tests of HealthProbe: the loopback GET that proves HTTP answers, and the
 /// proof that reading health never confirms, rejects or restarts the board.
@@ -9,6 +9,7 @@
 #include "boot/http_constants.hpp"
 #include "boot/http_types.hpp"
 #include "boot/ota_endpoint.hpp"
+#include "../boot_core/fake_update_power.hpp"
 #include "boot/self_test_report.hpp"
 #include "boot_shell/health_probe.hpp"
 #include "boot_shell/http_server.hpp"
@@ -27,7 +28,7 @@ using boot_shell_test::FakeEndpoint;
 using boot_shell_test::FakeEspHttpApi;
 
 /// Fixture: a running server over the fake HTTP seam, and the probe on it.
-// uses-cert: stamp GOLD 7434-AD89-B9B2-4B0A
+// uses-cert: stamp GOLD FF99-7235-2E1E-7B85
 class HealthProbeFixture : public boot_shell_test::OtaFixture {
 protected:
     /// Starts the server and expects success.
@@ -41,7 +42,8 @@ protected:
     boot_shell_test::RouteFakes routes_;
     FakeBootControl control_;
     boot_shell::IdfOtaSink sink_{ota_, table_};
-    boot::OtaEndpoint upload_{table_, sink_, control_};
+    fakes::FakeUpdatePower power_;
+    boot::OtaEndpoint upload_{table_, sink_, control_, power_};
     boot_shell::HttpServer server_{
         http_, boot_shell::ServerEndpoints{
             routes_.health, routes_.recovery, upload_, routes_.maintenance,

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5BF6-E3D5-7153-492C
+// uses-cert: stamp-file GOLD D8B9-2050-446F-AE30
 /// @file
 /// Driver of the BQ25896 charger: safe charge configuration and status.
 #pragma once
@@ -43,6 +43,14 @@ struct StartupReport {
     FaultSet latched;
 };
 
+/// What a look at the safe settings found.
+enum class SettingsAudit : std::uint8_t {
+    /// Charge current, watchdog and profile are as the start-up wrote them.
+    Intact,
+    /// At least one of them differs: the chip lost them, as after a reset.
+    Changed,
+};
+
 /// State of CHG_CONFIG.
 enum class ChargeEnable : std::uint8_t {
     /// The charger does not charge.
@@ -56,7 +64,7 @@ enum class ChargeEnable : std::uint8_t {
 /// the chip did not do what the driver asked. A chip whose REG14 does not
 /// name a BQ25896, or cannot be read, is never written: not even to turn
 /// the charge off.
-// uses-cert: stamp GOLD 0D5F-21A2-B03E-AB65
+// uses-cert: stamp GOLD 8CC8-1CF9-AC75-79A8
 class Bq25896 {
 public:
     /// Uses the bus without talking to the charger yet.
@@ -82,8 +90,9 @@ public:
 
     /// Sets the charge current first, then disables the charge and the
     /// watchdog, checks current and charge again (an expiry in between
-    /// restores 2048 mA and charging), sets SYS_MIN to 3.7 V and reads
-    /// REG0C. Each write keeps the other bits and is read back. Stops at
+    /// restores 2048 mA and charging), writes the charge profile (SYS_MIN
+    /// 3.7 V, pre-charge and termination, safety timer, thermal limit) and
+    /// reads REG0C. Each write keeps the other bits and is read back. Stops at
     /// the first failure, then writes CHG_CONFIG 0 once more, reads it
     /// back and returns that first failure. No write is sent before REG14
     /// has confirmed the part.
@@ -96,6 +105,13 @@ public:
     /// status; a REG0B without its fixed bit is Driver. Another part at the
     /// address is WrongDevice.
     [[nodiscard]] platform::PlatformResult<ChargerStatus> status();
+
+    /// Reads the charge current, the watchdog and the charge profile and
+    /// says whether they still hold what configureSafeCharge() writes for
+    /// this limit. It writes nothing; a failed read is its error, another
+    /// part at the address is WrongDevice.
+    [[nodiscard]] platform::PlatformResult<SettingsAudit> auditSafeSettings(
+        const ChargeLimit& limit);
 
     /// Writes CHG_CONFIG, only when the register differs, and reads it
     /// back. It enables the charge only while the current is within the
@@ -112,8 +128,8 @@ private:
     [[nodiscard]] platform::PlatformResult<StartupReport> applySafeCharge(
         const ChargeLimit& limit);
 
-    /// Writes the current, the charge disable, the watchdog and the system
-    /// voltage, in order.
+    /// Writes the current, the charge disable, the watchdog and the charge
+    /// profile, in order.
     [[nodiscard]] platform::PlatformStatus applySafeSettings(
         const ChargeLimit& limit);
 
