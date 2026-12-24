@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4E4C-EC49-06CE-A3AC
+// uses-cert: stamp-file GOLD 7A3B-8780-7616-9E41
 /// @file
 /// Reasons why a command of the boot path fails.
 #pragma once

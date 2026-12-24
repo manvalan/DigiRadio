@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8F6F-FB78-ACA0-2284
+// uses-cert: stamp-file GOLD 76A5-13EE-C561-BAF5
 /// @file
 /// Whether a transfer stays inside the memory and register zones.
 
@@ -10,7 +10,7 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD 677E-52B3-464B-3479
+// uses-cert: stamp GOLD 17E5-1002-0AAF-14CE
 bool insideImageZone(std::uint16_t address, std::size_t size)
 {
     return std::ranges::any_of(kImageZones, [=](const ImageZone& zone) {

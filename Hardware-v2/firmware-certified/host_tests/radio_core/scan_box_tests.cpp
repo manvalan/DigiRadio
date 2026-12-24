@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 216B-323F-84E1-4584
+// uses-cert: stamp-file GOLD A5FF-4E79-063C-D4C4
 /// @file
 /// Host tests of the scan data.
 
@@ -16,14 +16,14 @@ namespace {
 using radio::ScanCompleteness;
 
 /// A box over the fake clock.
-// uses-cert: stamp GOLD 922C-149F-5CF2-E058
+// uses-cert: stamp GOLD 5901-A90E-267A-0756
 struct Rig {
     radio_test::FakeRadioTime time;
     radio::ScanBox box{time};
 };
 
 /// A station on the found frequency.
-// uses-cert: stamp GOLD E1BA-DCD8-4193-902A
+// uses-cert: stamp GOLD 8568-86B1-5A1A-E966
 radio::FoundFm station()
 {
     return {.frequency = *radio::FmFrequency::make(
@@ -31,7 +31,7 @@ radio::FoundFm station()
 }
 
 /// Adds more stations than the box holds.
-// uses-cert: stamp GOLD B485-BCAD-5A80-FB77
+// uses-cert: stamp GOLD 0EFE-2B94-7457-9C23
 void overfill(radio::ScanBox& box)
 {
     for (std::size_t i = 0; i <= radio::kScanFmCapacity; ++i) {
@@ -39,7 +39,7 @@ void overfill(radio::ScanBox& box)
     }
 }
 
-// uses-cert: stamp GOLD 6A67-E05B-31E7-ABB6
+// uses-cert: stamp GOLD 619A-16AE-9159-FC11
 TEST(ScanStationText, refusesLongAndControlTexts)
 {
     EXPECT_FALSE(radio::StationText::make(radio_test::kTooLongName));
@@ -47,7 +47,7 @@ TEST(ScanStationText, refusesLongAndControlTexts)
     EXPECT_EQ(radio::StationText::fitted("Uno").text(), "Uno");
 }
 
-// uses-cert: stamp GOLD 9F8F-A227-88F1-C828
+// uses-cert: stamp GOLD 863F-C034-EC35-B6A0
 TEST(ScanStationText, findsAPartIgnoringCase)
 {
     const auto name = radio::StationText::fitted("Radio Uno");
@@ -57,7 +57,7 @@ TEST(ScanStationText, findsAPartIgnoringCase)
     EXPECT_FALSE(name.contains(radio::StationText::fitted("due")));
 }
 
-// uses-cert: stamp GOLD E55B-1F9A-3FF1-7583
+// uses-cert: stamp GOLD D83B-0CCD-4575-7FC3
 TEST(ScanBoxData, marksADroppedStation)
 {
     Rig rig;
@@ -70,7 +70,7 @@ TEST(ScanBoxData, marksADroppedStation)
     EXPECT_EQ(rig.box.report().completeness, ScanCompleteness::Incomplete);
 }
 
-// uses-cert: stamp GOLD 993D-FC16-5642-B8CE
+// uses-cert: stamp GOLD AB74-18C5-2E69-B9EF
 TEST(ScanBoxData, renamesAndCopiesFromAPlace)
 {
     Rig rig;
@@ -84,7 +84,7 @@ TEST(ScanBoxData, renamesAndCopiesFromAPlace)
     EXPECT_EQ(out.front()->name.text(), "Uno");
 }
 
-// uses-cert: stamp GOLD 83F7-373A-723D-8FC9
+// uses-cert: stamp GOLD 7D92-5848-6B92-4631
 TEST(ScanBoxData, neverLowersProgressAndForgetsOnBegin)
 {
     Rig rig;
@@ -99,7 +99,7 @@ TEST(ScanBoxData, neverLowersProgressAndForgetsOnBegin)
     EXPECT_EQ(rig.box.copyFm(0, out), 0U);
 }
 
-// uses-cert: stamp GOLD 5CA7-09EA-2AB9-FF20
+// uses-cert: stamp GOLD A416-5536-B5C1-91EB
 TEST(ScanBoxData, isReadWhileItIsWritten)
 {
     Rig rig;

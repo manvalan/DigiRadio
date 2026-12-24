@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8BC9-160C-CC8E-C6E6
+// uses-cert: stamp-file GOLD 3AD1-CB41-C11F-437F
 /// @file
 /// Tests of the health section of the Bluetooth module.
 #include <array>
@@ -19,7 +19,7 @@
 namespace {
 
 /// How many times the text appears in the other one.
-// uses-cert: stamp GOLD 08C1-C9FE-E652-BE01
+// uses-cert: stamp GOLD 2AF2-503B-872F-64A4
 std::size_t occurrences(std::string_view text, std::string_view part)
 {
     std::size_t count = 0;
@@ -31,7 +31,7 @@ std::size_t occurrences(std::string_view text, std::string_view part)
 }
 
 /// The whole answer, app members included, with the given section.
-// uses-cert: stamp GOLD F631-2C37-6A80-EEA2
+// uses-cert: stamp GOLD 70A3-32E4-34CA-A32B
 std::string answerWith(const boot::IHealthSection& section)
 {
     const std::array<const boot::IHealthSection*, 1> list{&section};
@@ -49,7 +49,7 @@ constexpr std::string_view kNothingTold =
     R"("streaming_before_dsp":false,"discarded_lines":0})";
 
 /// The object, with the members of a stream the module never told.
-// uses-cert: stamp GOLD 6BF2-AD86-7C88-2C8B
+// uses-cert: stamp GOLD AFA7-0789-217D-9500
 std::string withNothingTold(std::string_view value)
 {
     return std::string(value.substr(0, value.size() - 1)) +
@@ -59,7 +59,7 @@ std::string withNothingTold(std::string_view value)
 }  // namespace
 
 /// The member is called "bt".
-// uses-cert: stamp GOLD 16B1-8342-4B37-7E48
+// uses-cert: stamp GOLD F8F6-372F-5ED5-BF39
 TEST(BtHealthSectionTest, IsNamedBt)
 {
     const boot::BtStatusCell cell;
@@ -85,7 +85,7 @@ constexpr auto kSections =
         {boot::BtStatus::Stopped, R"({"status":"stopped"})"}});
 
 /// Each state is written as an object with its name.
-// uses-cert: stamp GOLD 488A-FF1D-2EFF-0CF1
+// uses-cert: stamp GOLD 9731-5044-5A85-5C74
 TEST(BtHealthSectionTest, WritesEachStatusByName)
 {
     boot::BtStatusCell cell;
@@ -99,7 +99,7 @@ TEST(BtHealthSectionTest, WritesEachStatusByName)
 }
 
 /// The whole answer is valid JSON and has "bt" exactly once.
-// uses-cert: stamp GOLD A87C-072D-B9C3-BD40
+// uses-cert: stamp GOLD F9D5-CEA1-96E1-25E5
 TEST(BtHealthSectionTest, AnswerHasBtOnce)
 {
     boot::BtStatusCell cell;
@@ -116,7 +116,7 @@ TEST(BtHealthSectionTest, AnswerHasBtOnce)
 }
 
 /// The version the module told is written beside the status.
-// uses-cert: stamp GOLD 68BD-12BD-C026-29AC
+// uses-cert: stamp GOLD F4D8-6FC1-6E94-8847
 TEST(BtHealthSectionTest, WritesTheFirmwareOnceTold)
 {
     boot::BtStatusCell cell;
@@ -132,7 +132,7 @@ TEST(BtHealthSectionTest, WritesTheFirmwareOnceTold)
 
 
 /// The format the module told is written by name and number.
-// uses-cert: stamp GOLD D6AB-5ED3-13CD-C5AB
+// uses-cert: stamp GOLD 399C-6332-7764-2E48
 TEST(BtHealthSectionTest, WritesTheStreamTold)
 {
     boot::BtStatusCell cell;
@@ -150,7 +150,7 @@ TEST(BtHealthSectionTest, WritesTheStreamTold)
 }
 
 /// AAC is written by its name; a rate never told stays null.
-// uses-cert: stamp GOLD 14F9-2E15-4A90-4455
+// uses-cert: stamp GOLD 88E1-2C04-F6D1-6013
 TEST(BtHealthSectionTest, WritesAacAndNullForWhatIsNotKnown)
 {
     boot::BtStatusCell cell;
@@ -165,7 +165,7 @@ TEST(BtHealthSectionTest, WritesAacAndNullForWhatIsNotKnown)
 }
 
 /// The lines dropped as not valid are counted on the card.
-// uses-cert: stamp GOLD EB7F-C3AD-A0CC-3F37
+// uses-cert: stamp GOLD 88D1-45BF-0E6C-26DB
 TEST(BtHealthSectionTest, WritesTheCountOfDroppedLines)
 {
     boot::BtStatusCell cell;

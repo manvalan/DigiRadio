@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 231E-DF53-7114-639F
+// uses-cert: stamp-file GOLD AC9D-D695-7367-5167
 /// @file
 /// POST /api/audio/stereo-enhance, bass-enhance, beep and reset.
 #include <gtest/gtest.h>
@@ -25,7 +25,7 @@ constexpr auto kMissingLevel = std::to_array<const char*>(
      R"({"level":1.5})"});
 
 /// The endpoints over their fakes.
-// uses-cert: stamp GOLD AD72-6F29-9196-FB5C
+// uses-cert: stamp GOLD D9A6-7273-54D4-B060
 struct Rig {
     api_test::FakeEnhancementControl port;
     api_test::FakeCommandGate gate;
@@ -36,14 +36,14 @@ struct Rig {
 };
 
 /// Sends a POST with the body.
-// uses-cert: stamp GOLD 78E0-B5FD-D49B-94DB
+// uses-cert: stamp GOLD AFB7-3782-64A6-EB2E
 boot::HttpResponse post(boot::IEndpoint& endpoint, const std::string& body)
 {
     return endpoint.handle(requestOf(HttpMethod::Post, body));
 }
 
 /// The level of a whole number that is in range.
-// uses-cert: stamp GOLD 2AFF-170B-1A1E-B7EE
+// uses-cert: stamp GOLD 6384-55F6-C36F-C64C
 api::EnhanceLevel levelOf(const char* body)
 {
     return *api::EnhanceLevel::make(
@@ -52,7 +52,7 @@ api::EnhanceLevel levelOf(const char* body)
 
 }  // namespace
 
-// uses-cert: stamp GOLD E5C2-FD3F-FC56-812B
+// uses-cert: stamp GOLD FE7D-A665-4D15-62CB
 TEST(EnhanceApi, EachInstanceSetsItsOwnEffectAndAnswersSaved)
 {
     Rig rig;
@@ -67,7 +67,7 @@ TEST(EnhanceApi, EachInstanceSetsItsOwnEffectAndAnswersSaved)
     EXPECT_EQ(rig.gate.asked, commands::CommandId::AudioWrite);
 }
 
-// uses-cert: stamp GOLD 5E16-8E42-EB3A-A5C5
+// uses-cert: stamp GOLD BCBD-1AB2-6940-ECF0
 TEST(EnhanceApi, ABodyWithoutAUsableLevelIsMissingField)
 {
     Rig rig;
@@ -82,7 +82,7 @@ TEST(EnhanceApi, ABodyWithoutAUsableLevelIsMissingField)
     EXPECT_TRUE(rig.port.levels.empty());
 }
 
-// uses-cert: stamp GOLD BA02-2DF7-4CF4-C78C
+// uses-cert: stamp GOLD 8944-2202-8C45-A929
 TEST(BeepApi, TheFlagSwitchesTheToneAndAnswersSaved)
 {
     Rig rig;
@@ -93,7 +93,7 @@ TEST(BeepApi, TheFlagSwitchesTheToneAndAnswersSaved)
     EXPECT_EQ(rig.port.beeps, wanted);
 }
 
-// uses-cert: stamp GOLD A0FC-BA37-6172-C49B
+// uses-cert: stamp GOLD 13AC-738E-04E7-A4E2
 TEST(BeepApi, AFlagThatIsNotBooleanIsMissingField)
 {
     Rig rig;
@@ -105,7 +105,7 @@ TEST(BeepApi, AFlagThatIsNotBooleanIsMissingField)
     EXPECT_TRUE(rig.port.beeps.empty());
 }
 
-// uses-cert: stamp GOLD 2F05-C526-0156-44C0
+// uses-cert: stamp GOLD 2706-A295-8DCA-F327
 TEST(AudioResetApi, TheBodyIsNotReadAndTheFactoryProfileIsAsked)
 {
     Rig rig;
@@ -114,7 +114,7 @@ TEST(AudioResetApi, TheBodyIsNotReadAndTheFactoryProfileIsAsked)
     EXPECT_EQ(rig.gate.asked, commands::CommandId::AudioWrite);
 }
 
-// uses-cert: stamp GOLD EFA4-AF4D-49FD-6017
+// uses-cert: stamp GOLD 17D0-4B8B-7074-58B9
 TEST(EnhanceApi, ARefusedDspIsDspFailedAndOtherFailuresKeepTheirRow)
 {
     Rig rig;
@@ -130,7 +130,7 @@ TEST(EnhanceApi, ARefusedDspIsDspFailedAndOtherFailuresKeepTheirRow)
     }
 }
 
-// uses-cert: stamp GOLD CAC0-511E-F7D1-59D2
+// uses-cert: stamp GOLD F2BD-8834-3429-0541
 TEST(EnhanceApi, ARefusedCommandAndAGetReachNoPort)
 {
     Rig rig;

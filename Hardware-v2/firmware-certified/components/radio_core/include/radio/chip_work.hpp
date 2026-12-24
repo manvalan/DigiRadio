@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C067-2F3E-7B1A-54AE
+// uses-cert: stamp-file GOLD 4665-074F-DCE3-622C
 /// @file
 /// Port of a job that the radio service lends its chip to.
 #pragma once
@@ -10,7 +10,7 @@ namespace radio {
 
 /// One periodic job on the chip. The service calls it only while the chip
 /// may be used.
-// uses-cert: stamp GOLD BAD8-255D-E57F-C006
+// uses-cert: stamp GOLD 38E7-3877-3B97-20AA
 class IChipWork {
 public:
     virtual ~IChipWork() = default;

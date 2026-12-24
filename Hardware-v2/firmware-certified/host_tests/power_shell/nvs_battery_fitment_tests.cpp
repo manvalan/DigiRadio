@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4275-29A7-809E-4521
+// uses-cert: stamp-file GOLD 556D-0433-E057-C954
 /// @file
 /// Host tests of the battery declaration stored in NVS.
 
@@ -28,7 +28,7 @@ using power_shell::NvsBatteryFitment;
 const std::string kStoredKey{"platform/battery_fitted"};
 
 /// A command token from the source.
-// uses-cert: stamp GOLD D944-04DD-0914-012E
+// uses-cert: stamp GOLD 5835-98C3-89EE-19A8
 platform::ExplicitCommand from(CommandSource source)
 {
     return platform::CommandAuthority::fromCommand(
@@ -36,7 +36,7 @@ platform::ExplicitCommand from(CommandSource source)
 }
 
 /// A store over the fake NVS.
-// uses-cert: stamp GOLD 515B-062E-AC43-2DDA
+// uses-cert: stamp GOLD A2EF-82D5-219B-52BA
 struct StoreRig {
     boot_shell_test::FakeEspNvsApi nvs;
     NvsBatteryFitment store{nvs};
@@ -44,7 +44,7 @@ struct StoreRig {
 
 }  // namespace
 
-// uses-cert: stamp GOLD BD03-10CC-9645-EAC7
+// uses-cert: stamp GOLD 00F7-F272-11EE-67A5
 TEST(NvsBatteryFitment, NothingStoredIsNoAndLoadingWritesNothing)
 {
     StoreRig rig;
@@ -56,7 +56,7 @@ TEST(NvsBatteryFitment, NothingStoredIsNoAndLoadingWritesNothing)
     EXPECT_TRUE(rig.nvs.state.openSessions.empty());
 }
 
-// uses-cert: stamp GOLD 1739-8F3F-6F28-9D0A
+// uses-cert: stamp GOLD 54E2-BD3C-F9C4-5ACE
 TEST(NvsBatteryFitment, AMissingNamespaceIsNo)
 {
     StoreRig rig;
@@ -66,7 +66,7 @@ TEST(NvsBatteryFitment, AMissingNamespaceIsNo)
     EXPECT_EQ(rig.store.fitted(), BatteryFitted::No);
 }
 
-// uses-cert: stamp GOLD 720C-9238-708B-605D
+// uses-cert: stamp GOLD B28B-08C9-086A-0F6C
 TEST(NvsBatteryFitment, AnUnreadableStorageIsNoAndReported)
 {
     StoreRig rig;
@@ -80,7 +80,7 @@ TEST(NvsBatteryFitment, AnUnreadableStorageIsNoAndReported)
     EXPECT_TRUE(rig.nvs.state.openSessions.empty());
 }
 
-// uses-cert: stamp GOLD 126C-0639-0C88-EF0F
+// uses-cert: stamp GOLD 794D-26E4-195F-0917
 TEST(NvsBatteryFitment, OnlyTheFittedByteMeansYes)
 {
     EXPECT_EQ(power_shell::fitmentOf(1), BatteryFitted::Yes);
@@ -88,7 +88,7 @@ TEST(NvsBatteryFitment, OnlyTheFittedByteMeansYes)
     EXPECT_EQ(power_shell::fitmentOf(2), BatteryFitted::No);
 }
 
-// uses-cert: stamp GOLD B170-2F90-1C94-8A35
+// uses-cert: stamp GOLD 5788-28CD-E4DD-AF63
 TEST(NvsBatteryFitment, APersonOverHttpStoresItForTheNextStart)
 {
     StoreRig rig;
@@ -106,7 +106,7 @@ TEST(NvsBatteryFitment, APersonOverHttpStoresItForTheNextStart)
     EXPECT_TRUE(rig.nvs.state.openSessions.empty());
 }
 
-// uses-cert: stamp GOLD D13C-1C36-9AE4-90D6
+// uses-cert: stamp GOLD 5499-E4A5-9967-1978
 TEST(NvsBatteryFitment, NoOtherSourceChangesIt)
 {
     StoreRig rig;
@@ -121,7 +121,7 @@ TEST(NvsBatteryFitment, NoOtherSourceChangesIt)
     EXPECT_EQ(rig.store.fitted(), BatteryFitted::No);
 }
 
-// uses-cert: stamp GOLD AE7B-A75B-EEEB-AC45
+// uses-cert: stamp GOLD B800-44D1-5CD4-133B
 TEST(NvsBatteryFitment, AFailedWriteIsReportedAndChangesNothing)
 {
     StoreRig rig;
@@ -136,7 +136,7 @@ TEST(NvsBatteryFitment, AFailedWriteIsReportedAndChangesNothing)
     EXPECT_TRUE(rig.nvs.state.openSessions.empty());
 }
 
-// uses-cert: stamp GOLD 3E0A-88AB-0C76-61EF
+// uses-cert: stamp GOLD 2860-EDD0-BEF1-33C5
 TEST(NvsBatteryFitment, AStoredYesThatCannotBeReadLeavesChargingOff)
 {
     StoreRig rig;

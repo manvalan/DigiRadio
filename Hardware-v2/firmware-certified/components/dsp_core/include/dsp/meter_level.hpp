@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A192-C57D-0DB4-71A8
+// uses-cert: stamp-file GOLD 435F-532F-0956-BA03
 /// @file
 /// The reading of a level meter as a level below full scale.
 #pragma once

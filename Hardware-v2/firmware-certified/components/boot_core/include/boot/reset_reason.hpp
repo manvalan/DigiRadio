@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7660-0E65-F997-AEB4
+// uses-cert: stamp-file GOLD 9C3A-381C-49F7-AFB3
 /// @file
 /// Mapping of the raw reset cause of the chip to the reset kind of the guard.
 #pragma once

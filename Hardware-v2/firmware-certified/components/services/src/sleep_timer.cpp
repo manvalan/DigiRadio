@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1514-3A0F-9A77-D451
+// uses-cert: stamp-file GOLD 536D-B8DF-C134-2C50
 /// @file
 /// The sleep countdown.
 
@@ -7,17 +7,17 @@
 #include <algorithm>
 
 namespace svc {
-// uses-cert: stamp GOLD 8F04-3DDC-A5B7-FB9D
+// uses-cert: stamp GOLD 7DDC-A623-57A3-3E8B
 void SleepTimer::start(SleepMinutes length,
                        core::Instant<core::ms> now) noexcept
 {
     countdown_ = Countdown{now, core::convertTo<core::ms>(length.value())};
 }
 
-// uses-cert: stamp GOLD 2F6D-98F9-E76A-5D3F
+// uses-cert: stamp GOLD 9AD1-E864-628C-341F
 bool SleepTimer::active() const noexcept { return countdown_.has_value(); }
 
-// uses-cert: stamp GOLD 9074-DB9E-36D2-546A
+// uses-cert: stamp GOLD 5FC3-B578-C339-9FF7
 SleepStep SleepTimer::tick(core::Instant<core::ms> now)
 {
     if (!countdown_) {
@@ -31,7 +31,7 @@ SleepStep SleepTimer::tick(core::Instant<core::ms> now)
     return StandbyStep{};
 }
 
-// uses-cert: stamp GOLD EA93-CFF4-B248-013D
+// uses-cert: stamp GOLD 10C6-60F9-1B5A-2B1B
 std::optional<core::Delay<core::ms>> SleepTimer::remaining(
     core::Instant<core::ms> now) const
 {
@@ -41,7 +41,7 @@ std::optional<core::Delay<core::ms>> SleepTimer::remaining(
     return timeLeft(*countdown_, now);
 }
 
-// uses-cert: stamp GOLD 210E-C2A7-F135-1C03
+// uses-cert: stamp GOLD EE21-19A2-F237-50A8
 core::Delay<core::ms> SleepTimer::timeLeft(const Countdown& countdown,
                                            core::Instant<core::ms> now)
 {
@@ -50,7 +50,7 @@ core::Delay<core::ms> SleepTimer::timeLeft(const Countdown& countdown,
     return std::max(countdown.duration - elapsed, nothing);
 }
 
-// uses-cert: stamp GOLD 319F-619D-134A-E193
+// uses-cert: stamp GOLD 269B-A285-7FED-85D6
 SleepStep SleepTimer::stepBeforeEnd(core::Delay<core::ms> remaining)
 {
     if (remaining > kSleepFadeOut) {
@@ -64,7 +64,7 @@ SleepStep SleepTimer::stepBeforeEnd(core::Delay<core::ms> remaining)
     return FadeStep{*FadeProgress::make(core::Ratio<core::percent>{percent})};
 }
 
-// uses-cert: stamp GOLD 223E-39C9-1632-8E63
+// uses-cert: stamp GOLD EDBF-2190-3E55-C6F1
 void SleepTimer::cancel() noexcept { countdown_.reset(); }
 
 }  // namespace svc

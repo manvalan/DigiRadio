@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0494-E094-C224-83B1
+// uses-cert: stamp-file GOLD 5D97-D046-EFBC-DB9A
 /// @file
 /// Host tests of the wait for the tune-complete flag.
 
@@ -12,7 +12,7 @@
 namespace {
 
 /// A waiter over a fake chip and a fake clock.
-// uses-cert: stamp GOLD E1CD-E0B4-E453-B0D6
+// uses-cert: stamp GOLD 28AA-CFE9-DC29-86A0
 struct Rig {
     radio_test::FakeRadioTime time;
     radio_test::FakeRadioSpi spi{time};
@@ -24,7 +24,7 @@ struct Rig {
 }  // namespace
 
 /// The limits are the ones of the card and of the legacy driver.
-// uses-cert: stamp GOLD BDF6-C711-3DD8-E0F0
+// uses-cert: stamp GOLD 0AA2-33CA-511A-8B85
 TEST(StcWaiter, LimitsAreDocumented)
 {
     EXPECT_EQ(radio::kFmStcTimeout.value(), radio_test::kExpectedFmStcMs);
@@ -32,7 +32,7 @@ TEST(StcWaiter, LimitsAreDocumented)
 }
 
 /// It polls until STCINT is set.
-// uses-cert: stamp GOLD 0A34-0CCE-58C5-FD21
+// uses-cert: stamp GOLD 3AD4-D040-3FF4-52CD
 TEST(StcWaiter, ReturnsOnceStcIsSet)
 {
     Rig rig;
@@ -43,7 +43,7 @@ TEST(StcWaiter, ReturnsOnceStcIsSet)
 }
 
 /// No poll starts after the limit.
-// uses-cert: stamp GOLD 9C30-0547-711F-8F22
+// uses-cert: stamp GOLD 6D85-5135-AF8B-EBEB
 TEST(StcWaiter, NeverSetIsTimeout)
 {
     Rig rig;
@@ -57,7 +57,7 @@ TEST(StcWaiter, NeverSetIsTimeout)
 }
 
 /// All ones has the STC bit set but is never a success.
-// uses-cert: stamp GOLD 0180-FB31-A59A-D06F
+// uses-cert: stamp GOLD FF6D-0CA9-B9BD-1FE2
 TEST(StcWaiter, MuteChipIsNotADoneTune)
 {
     Rig rig;
@@ -68,7 +68,7 @@ TEST(StcWaiter, MuteChipIsNotADoneTune)
 }
 
 /// A failed transfer ends the wait.
-// uses-cert: stamp GOLD EDE4-BDCC-55DF-2E58
+// uses-cert: stamp GOLD EBEA-04AF-E35E-847C
 TEST(StcWaiter, BrokenBusIsBusError)
 {
     Rig rig;

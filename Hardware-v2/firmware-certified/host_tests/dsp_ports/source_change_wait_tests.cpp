@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7BB0-C5D3-6D47-9284
+// uses-cert: stamp-file GOLD 21DE-1FC2-F172-FB4B
 /// @file
 /// Worst case of a change of source: host tests of how long each adapter
 /// waits for a DSP task that never answers.
@@ -22,9 +22,9 @@ using dsp_ports::test::timed;
 
 /// A mailbox nobody serves, under a DSP published as running, and the four
 /// adapters of a change of source.
-// uses-cert: stamp GOLD 0DDF-6E62-DCE4-7951
+// uses-cert: stamp GOLD 0356-2AB2-2172-8A62
 struct SilentDsp {
-    // uses-cert: stamp GOLD F013-0517-FE5F-17BD
+    // uses-cert: stamp GOLD FCC2-1C5A-F079-D790
     SilentDsp()
     {
         dsp::DspSnapshot status;
@@ -33,7 +33,7 @@ struct SilentDsp {
     }
 
     /// Whether the profile was written.
-    // uses-cert: stamp GOLD 1317-D428-C726-464C
+    // uses-cert: stamp GOLD 91B4-AE56-DDB8-42EA
     bool writeProfile()
     {
         const auto written = profile.apply(
@@ -52,7 +52,7 @@ struct SilentDsp {
 /// The call fails after its whole wait, not much later, and leaves no
 /// command behind.
 template <typename Call>
-// uses-cert: stamp GOLD B3D2-6428-2AD4-C9EC
+// uses-cert: stamp GOLD 31FF-2D3C-3056-1561
 void expectGivesUp(
     SilentDsp& dsp, std::chrono::milliseconds wait, Call succeeds)
 {
@@ -67,7 +67,7 @@ void expectGivesUp(
 }  // namespace
 
 /// Mute, unmute and route give up after the wait of a switch command.
-// uses-cert: stamp GOLD 16A1-246B-8A85-BA99
+// uses-cert: stamp GOLD 722B-BA1E-C9A3-FA08
 TEST(SourceChangeWait, ASwitchCommandGivesUpAtItsLimit)
 {
     SilentDsp dsp;
@@ -79,7 +79,7 @@ TEST(SourceChangeWait, ASwitchCommandGivesUpAtItsLimit)
 }
 
 /// The profile gives up before the time its port allows.
-// uses-cert: stamp GOLD 4A16-E954-CB09-508B
+// uses-cert: stamp GOLD 5E09-CE9E-BDA1-10C0
 TEST(SourceChangeWait, TheProfileGivesUpInsideItsBound)
 {
     SilentDsp dsp;
@@ -90,7 +90,7 @@ TEST(SourceChangeWait, TheProfileGivesUpInsideItsBound)
 }
 
 /// The volume gives up after its own, longer, wait.
-// uses-cert: stamp GOLD 4025-497E-80E5-1069
+// uses-cert: stamp GOLD 8800-5481-2CCF-31E7
 TEST(SourceChangeWait, TheVolumeGivesUpAtItsLimit)
 {
     SilentDsp dsp;
@@ -101,7 +101,7 @@ TEST(SourceChangeWait, TheVolumeGivesUpAtItsLimit)
 
 /// Every step timing out, one after the other, stays within the time the
 /// services give a change of source.
-// uses-cert: stamp GOLD 367E-9259-C7A8-0C74
+// uses-cert: stamp GOLD 6A2A-8E4E-7F33-55F4
 TEST(SourceChangeWait, TheWholeChangeStaysWithinItsBudget)
 {
     SilentDsp dsp;

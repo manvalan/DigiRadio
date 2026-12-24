@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8E3F-8B21-83BD-3AA8
+// uses-cert: stamp-file GOLD 2907-06EC-C82C-51A2
 /// @file
 /// Flat JSON object reader: one pass over the text, no allocation beyond the
 /// strings it returns.
@@ -15,11 +15,11 @@ namespace ble_maint {
 namespace {
 
 /// Reads the members of one object, one character at a time.
-// uses-cert: stamp GOLD F149-6395-996A-4BDB
+// uses-cert: stamp GOLD A9D4-B302-E3E6-4B5E
 class Reader {
 public:
     /// Reads from the start of the text.
-    // uses-cert: stamp GOLD 5A0A-EE8C-EF1C-85CE
+    // uses-cert: stamp GOLD 7D9E-823F-5446-9368
     explicit Reader(std::string_view text) noexcept : text_(text), pos_(0) {}
 
     /// Reads the whole object and requires nothing after it.
@@ -38,7 +38,7 @@ private:
     std::size_t pos_;
 };
 
-// uses-cert: stamp GOLD 2705-179F-24F2-BAEF
+// uses-cert: stamp GOLD 9165-16D8-48B4-AB86
 void Reader::skipSpaces()
 {
     while (pos_ < text_.size() &&
@@ -48,7 +48,7 @@ void Reader::skipSpaces()
     }
 }
 
-// uses-cert: stamp GOLD 96B7-4C88-C197-009F
+// uses-cert: stamp GOLD 6409-5939-F674-043D
 bool Reader::tryConsume(char expected)
 {
     skipSpaces();
@@ -59,14 +59,14 @@ bool Reader::tryConsume(char expected)
     return false;
 }
 
-// uses-cert: stamp GOLD 060E-9F31-8EC8-73A9
+// uses-cert: stamp GOLD CFDB-4D2B-B345-D4F9
 bool Reader::atEnd()
 {
     skipSpaces();
     return pos_ == text_.size();
 }
 
-// uses-cert: stamp GOLD 8E0B-826D-A15E-AA2C
+// uses-cert: stamp GOLD 1BE9-D2D8-4B52-E493
 std::optional<char> Reader::readEscape()
 {
     if (pos_ >= text_.size()) {
@@ -79,7 +79,7 @@ std::optional<char> Reader::readEscape()
     return std::nullopt;
 }
 
-// uses-cert: stamp GOLD 4AF7-C534-3E0B-F0AB
+// uses-cert: stamp GOLD 99FC-6B47-4E6A-1AB7
 std::optional<std::string> Reader::readString()
 {
     if (!tryConsume('"')) {
@@ -100,7 +100,7 @@ std::optional<std::string> Reader::readString()
     return std::nullopt;
 }
 
-// uses-cert: stamp GOLD 7A91-C73D-1E6D-8729
+// uses-cert: stamp GOLD EA40-864E-CD3B-4094
 std::optional<JsonField> Reader::readField()
 {
     auto key = readString();
@@ -114,7 +114,7 @@ std::optional<JsonField> Reader::readField()
     return JsonField{std::move(*key), std::move(*value)};
 }
 
-// uses-cert: stamp GOLD 2F23-2841-3B92-47ED
+// uses-cert: stamp GOLD 5386-0791-39CE-B919
 std::optional<std::vector<JsonField>> Reader::readFields()
 {
     std::vector<JsonField> fields;
@@ -128,7 +128,7 @@ std::optional<std::vector<JsonField>> Reader::readFields()
     return fields;
 }
 
-// uses-cert: stamp GOLD AE61-F8FA-919A-4E78
+// uses-cert: stamp GOLD D872-B81B-65B9-C50F
 std::expected<std::vector<JsonField>, JsonError> Reader::readObject()
 {
     if (!tryConsume('{')) {
@@ -145,7 +145,7 @@ std::expected<std::vector<JsonField>, JsonError> Reader::readObject()
 }
 
 /// True when two fields of the list share a key.
-// uses-cert: stamp GOLD 33C4-AA5C-B197-F997
+// uses-cert: stamp GOLD 7582-1782-951B-E643
 bool hasDuplicateKey(const std::vector<JsonField>& fields)
 {
     return std::any_of(fields.begin(), fields.end(), [&](const JsonField& a) {
@@ -158,7 +158,7 @@ bool hasDuplicateKey(const std::vector<JsonField>& fields)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 8C9E-C8DD-679C-31A5
+// uses-cert: stamp GOLD D5CE-D23E-E573-B53C
 std::expected<std::vector<JsonField>, JsonError> parseFlatObject(
     std::string_view text)
 {
@@ -169,7 +169,7 @@ std::expected<std::vector<JsonField>, JsonError> parseFlatObject(
     return fields;
 }
 
-// uses-cert: stamp GOLD FD13-8C52-11FA-1629
+// uses-cert: stamp GOLD CD2F-A77B-6860-0EBD
 const std::string* findValue(const std::vector<JsonField>& fields,
                              std::string_view key)
 {

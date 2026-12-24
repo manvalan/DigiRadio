@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6BAF-1C37-C5BF-CDE8
+// uses-cert: stamp-file GOLD A33D-3D38-5CA1-3C62
 /// @file
 /// The temperature rule of the charge: the board has no sensor on the cell,
 /// so the die of the ESP32 stands in for it (batteria/02-analisi-piano.md,
@@ -30,7 +30,7 @@ enum class TemperatureVerdict : std::uint8_t {
 using DieTemperature = core::Temperature<core::degC>;
 
 /// The last reading of the die and what the rule made of it.
-// uses-cert: stamp GOLD 72A5-74E4-2205-D23A
+// uses-cert: stamp GOLD 8787-6C3F-8EDF-2491
 struct DieNote {
     /// The reading; nothing when the sensor gave none.
     std::optional<DieTemperature> reading{};
@@ -39,7 +39,7 @@ struct DieNote {
 };
 
 /// Gives the temperature of the die of the ESP32.
-// uses-cert: stamp GOLD A448-290C-E9E1-6E7D
+// uses-cert: stamp GOLD 1AA9-E0A5-20FC-810B
 class ICoreTemperature {
 public:
     /// Lets the concrete sensor release its resources.
@@ -51,7 +51,7 @@ public:
 
 /// The window with its hysteresis: once out, a reading must come back past
 /// the resume limit before the charge is allowed again.
-// uses-cert: stamp GOLD 5C53-F52B-9EF9-715C
+// uses-cert: stamp GOLD A20F-316A-12B2-5664
 class ChargeTemperatureRule {
 public:
     /// Takes one reading; verdict() gives what it leaves. A missing reading
@@ -71,7 +71,7 @@ private:
 
 /// Reads the die at most once every kPowerPoll, the period of the power
 /// round, and keeps the last reading with the verdict of the rule.
-// uses-cert: stamp GOLD 7385-22B6-9064-3894
+// uses-cert: stamp GOLD 0E89-BBAE-7342-1333
 class DieWatch {
 public:
     /// Reads the sensor when a period has passed since the last read; a

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BAC7-95D9-5A01-4528
+// uses-cert: stamp-file GOLD F52F-7C2C-8CB8-D790
 /// @file
 /// ESP-IDF forwarders of the Wi-Fi station seam. Each method is a short run
 /// of ESP-IDF calls; no event handler is registered.
@@ -32,7 +32,7 @@ constexpr char kStationInterfaceKey[] = "WIFI_STA_DEF";
 
 /// Creates the station netif, once: a second creation aborts in ESP-IDF. The
 /// TCP/IP stack and the event loop are already up (NetworkStack).
-// uses-cert: stamp GOLD FF1C-05FD-BE09-6E98
+// uses-cert: stamp GOLD 2149-9E7C-458E-8A3C
 EspResult<void> createStationInterface()
 {
     if (esp_netif_get_handle_from_ifkey(kStationInterfaceKey) != nullptr) {
@@ -46,7 +46,7 @@ EspResult<void> createStationInterface()
 
 /// Mode the driver holds; nothing before the driver is initialised in this
 /// boot, so a mode saved in flash by an earlier boot is never read.
-// uses-cert: stamp GOLD 398E-F09A-B2E4-45C0
+// uses-cert: stamp GOLD 3C91-6A2F-8B97-4A1B
 std::optional<RadioMode> heldMode()
 {
     wifi_mode_t mode = WIFI_MODE_NULL;
@@ -63,7 +63,7 @@ std::optional<RadioMode> heldMode()
 }
 
 /// Initialises the Wi-Fi driver with the default settings.
-// uses-cert: stamp GOLD F8E3-A52E-DD77-D306
+// uses-cert: stamp GOLD BDBE-C87A-C79F-8C03
 EspResult<void> initDriver()
 {
     const wifi_init_config_t init = WIFI_INIT_CONFIG_DEFAULT();
@@ -72,7 +72,7 @@ EspResult<void> initDriver()
 
 /// Sets the mode the station needs and starts the radio. The start is asked
 /// again on a running driver, because its state cannot be read.
-// uses-cert: stamp GOLD A457-E238-6B4B-74E5
+// uses-cert: stamp GOLD BD4D-05C0-0098-3964
 EspResult<void> startInMode(RadioMode current)
 {
     const bool both =
@@ -85,7 +85,7 @@ EspResult<void> startInMode(RadioMode current)
 }
 
 /// Starts the station, initialising the driver only when nothing else did.
-// uses-cert: stamp GOLD E76A-8841-9490-4995
+// uses-cert: stamp GOLD 3ADB-690F-ED14-B50A
 EspResult<void> startRadio()
 {
     if (const auto held = heldMode()) {
@@ -97,7 +97,7 @@ EspResult<void> startRadio()
 /// Sets how the station looks for a node in a mesh network: every channel,
 /// the strongest node, a floor for the signal, and 802.11k, 802.11v and MBO.
 /// The last three act only when the sdkconfig enables them in the driver.
-// uses-cert: stamp GOLD AA5F-8B1E-0FB9-DA8E
+// uses-cert: stamp GOLD 50A9-889A-0298-E358
 void applyJoinSettings(wifi_sta_config_t& sta)
 {
     const boot::StaJoinSettings& settings = boot::kStaJoinSettings;
@@ -114,19 +114,19 @@ void applyJoinSettings(wifi_sta_config_t& sta)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 18D1-7073-8474-2108
+// uses-cert: stamp GOLD 260C-6541-6FDF-E30A
 EspResult<void> IdfWifiApi::startStation()
 {
     return createStationInterface().and_then([] { return startRadio(); });
 }
 
-// uses-cert: stamp GOLD 9B66-35E2-B5C1-5BA0
+// uses-cert: stamp GOLD 30E4-7661-D597-E6BE
 EspResult<void> IdfWifiApi::setTxPowerQuarterDbm(std::int8_t quarterDbm)
 {
     return statusOf(esp_wifi_set_max_tx_power(quarterDbm));
 }
 
-// uses-cert: stamp GOLD 91B5-012E-1EC7-97A1
+// uses-cert: stamp GOLD FBF1-F128-44F6-64E8
 EspResult<void> IdfWifiApi::configure(std::string_view ssid,
                                       std::string_view password)
 {
@@ -140,7 +140,7 @@ EspResult<void> IdfWifiApi::configure(std::string_view ssid,
     return statusOf(esp_wifi_set_config(WIFI_IF_STA, &config));
 }
 
-// uses-cert: stamp GOLD C01D-19B2-84D8-7127
+// uses-cert: stamp GOLD 8EE6-1E95-99EB-9E2E
 EspResult<void> IdfWifiApi::join()
 {
     if (const auto freed = clearPinnedNode(); !freed) {
@@ -149,7 +149,7 @@ EspResult<void> IdfWifiApi::join()
     return statusOf(esp_wifi_connect());
 }
 
-// uses-cert: stamp GOLD 7EC1-D24E-CC9F-25C8
+// uses-cert: stamp GOLD D204-BB65-45F4-4C12
 std::string IdfWifiApi::ipAddress() const
 {
     esp_netif_t* netif = esp_netif_get_handle_from_ifkey(

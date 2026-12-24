@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7716-3F6B-561C-5F93
+// uses-cert: stamp-file GOLD E960-BE46-6244-3A36
 /// @file
 /// Offsets of the blank sample tests. Values only.
 #pragma once

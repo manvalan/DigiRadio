@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8F32-DD01-A9F6-4812
+// uses-cert: stamp-file GOLD FAF2-DD81-7461-576D
 /// @file
 /// Port through which the HTTP layer brings back the saved audio profile.
 #pragma once
@@ -14,7 +14,7 @@ namespace api {
 /// recall. The call must answer within kPortReplyTimeoutMs, with Timeout
 /// past it. It never switches the analog supply on: with the supply off it
 /// answers AnalogOff.
-// uses-cert: stamp GOLD BE00-30B0-0334-6213
+// uses-cert: stamp GOLD EA09-29E9-7C0F-3E35
 class IStoredAudioProfile {
 public:
     /// Lets the concrete port release its resources.

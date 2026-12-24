@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 73B6-3125-1251-F435
+// uses-cert: stamp-file GOLD 6FC1-0A83-73D9-EC2A
 /// @file
 /// Host tests of the preference stored in NVS.
 
@@ -22,7 +22,7 @@ using power_shell::NvsAnalogPreference;
 const std::string kStoredKey{"platform/analog_auto"};
 
 /// A command token from the source.
-// uses-cert: stamp GOLD B28F-2CD9-1D49-CB3C
+// uses-cert: stamp GOLD 01FE-FF8A-5C2E-12D3
 platform::ExplicitCommand from(CommandSource source)
 {
     return platform::CommandAuthority::fromCommand(
@@ -30,7 +30,7 @@ platform::ExplicitCommand from(CommandSource source)
 }
 
 /// A store over the fake NVS.
-// uses-cert: stamp GOLD D73E-8020-CD7F-9976
+// uses-cert: stamp GOLD 46DD-E035-4CAF-FE8F
 struct StoreRig {
     boot_shell_test::FakeEspNvsApi nvs;
     NvsAnalogPreference store{nvs};
@@ -38,7 +38,7 @@ struct StoreRig {
 
 }  // namespace
 
-// uses-cert: stamp GOLD 3492-D8FC-8029-98AF
+// uses-cert: stamp GOLD B65A-A9DF-4349-B6ED
 TEST(NvsAnalogPreference, NothingStoredIsOffAndReadingWritesNothing)
 {
     const StoreRig rig;
@@ -50,7 +50,7 @@ TEST(NvsAnalogPreference, NothingStoredIsOffAndReadingWritesNothing)
     EXPECT_TRUE(rig.nvs.state.openSessions.empty());
 }
 
-// uses-cert: stamp GOLD 1C75-4EAE-746D-E0E2
+// uses-cert: stamp GOLD 025C-56B3-066C-1E27
 TEST(NvsAnalogPreference, AMissingNamespaceIsOff)
 {
     StoreRig rig;
@@ -59,7 +59,7 @@ TEST(NvsAnalogPreference, AMissingNamespaceIsOff)
     EXPECT_EQ(rig.store.read(), AutoPreference::Off);
 }
 
-// uses-cert: stamp GOLD A999-53B4-A032-7EB8
+// uses-cert: stamp GOLD 0322-A83F-A595-D4D8
 TEST(NvsAnalogPreference, AnUnreadableStorageIsOffAndReported)
 {
     StoreRig rig;
@@ -72,7 +72,7 @@ TEST(NvsAnalogPreference, AnUnreadableStorageIsOffAndReported)
     EXPECT_EQ(rig.store.read().error(), PlatformError::Driver);
 }
 
-// uses-cert: stamp GOLD 6D54-80A9-6B0A-74E2
+// uses-cert: stamp GOLD 8317-25A2-AEFE-9389
 TEST(NvsAnalogPreference, OnlyTheOnByteMeansOn)
 {
     EXPECT_EQ(power_shell::preferenceOf(1), AutoPreference::On);
@@ -80,7 +80,7 @@ TEST(NvsAnalogPreference, OnlyTheOnByteMeansOn)
     EXPECT_EQ(power_shell::preferenceOf(2), AutoPreference::Off);
 }
 
-// uses-cert: stamp GOLD 1FAB-9029-8055-E515
+// uses-cert: stamp GOLD 5F07-0D85-6E6C-A1CC
 TEST(NvsAnalogPreference, APersonOverHttpStoresAndRemovesIt)
 {
     StoreRig rig;
@@ -95,7 +95,7 @@ TEST(NvsAnalogPreference, APersonOverHttpStoresAndRemovesIt)
     EXPECT_TRUE(rig.nvs.state.openSessions.empty());
 }
 
-// uses-cert: stamp GOLD 7AB1-4403-99E8-B1FE
+// uses-cert: stamp GOLD 1966-8E21-0A9A-84BF
 TEST(NvsAnalogPreference, BleRemovesItButNeverSetsIt)
 {
     StoreRig rig;
@@ -107,7 +107,7 @@ TEST(NvsAnalogPreference, BleRemovesItButNeverSetsIt)
     EXPECT_TRUE(rig.store.set(ble, AutoPreference::Off).has_value());
 }
 
-// uses-cert: stamp GOLD 6E78-97EF-8BFB-270B
+// uses-cert: stamp GOLD 6E48-227F-D2E4-CA6D
 TEST(NvsAnalogPreference, APresetOrAlarmTokenChangesNothing)
 {
     StoreRig rig;
@@ -121,7 +121,7 @@ TEST(NvsAnalogPreference, APresetOrAlarmTokenChangesNothing)
     EXPECT_EQ(rig.nvs.state.counts.writes, 0);
 }
 
-// uses-cert: stamp GOLD BDEB-A5AE-5631-FD0E
+// uses-cert: stamp GOLD 718A-32CB-72DB-0449
 TEST(NvsAnalogPreference, EveryWriteFailureIsReportedAndTheSessionClosed)
 {
     StoreRig rig;

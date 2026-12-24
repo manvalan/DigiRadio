@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6FA6-98C1-65AF-B9CF
+// uses-cert: stamp-file GOLD D5E7-CE0C-A8D8-618E
 /// @file
 /// The whole text body of a request, read within a limit.
 #pragma once

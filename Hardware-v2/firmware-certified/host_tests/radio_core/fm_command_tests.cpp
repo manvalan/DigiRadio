@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1904-22E8-7AA5-42BF
+// uses-cert: stamp-file GOLD 4D00-EA7B-CF31-9371
 /// @file
 /// Host tests of the bytes of the FM commands.
 
@@ -15,7 +15,7 @@
 namespace {
 
 /// True when tuning to khz gives exactly the expected bytes.
-// uses-cert: stamp GOLD 2448-A629-472B-0E72
+// uses-cert: stamp GOLD 12D6-B2AD-985D-941F
 bool tunes(
     std::uint32_t khz,
     const std::array<std::uint8_t, radio_test::kTuneLength>& expected)
@@ -29,7 +29,7 @@ bool tunes(
 }  // namespace
 
 /// FM_TUNE_FREQ carries the frequency low byte first, antcap automatic.
-// uses-cert: stamp GOLD 7230-0260-9C18-9D60
+// uses-cert: stamp GOLD B5F3-E151-81A1-EACB
 TEST(FmCommand, TuneHasTheLegacyBytes)
 {
     EXPECT_TRUE(tunes(radio_test::kLowKhz, radio_test::kTuneLowBytes));
@@ -38,7 +38,7 @@ TEST(FmCommand, TuneHasTheLegacyBytes)
 }
 
 /// FM_RSQ_STATUS has one argument, whose bit 0 clears the STC interrupt.
-// uses-cert: stamp GOLD 0168-3C5E-B475-BA21
+// uses-cert: stamp GOLD 0B32-51BF-02D0-B028
 TEST(FmCommand, RsqStatusSendsStcAckOnlyWhenAsked)
 {
     EXPECT_TRUE(std::ranges::equal(
@@ -50,7 +50,7 @@ TEST(FmCommand, RsqStatusSendsStcAckOnlyWhenAsked)
 }
 
 /// A forced capacitor travels in the ANTCAP bytes.
-// uses-cert: stamp GOLD 64CA-2BEF-81A7-1EF9
+// uses-cert: stamp GOLD 8643-E308-9D3E-8102
 TEST(FmCommand, TuneCarriesTheAntennaCapacitor)
 {
     const auto capacitor =
@@ -63,7 +63,7 @@ TEST(FmCommand, TuneCarriesTheAntennaCapacitor)
 }
 
 /// Past 128 the chip has no capacitor.
-// uses-cert: stamp GOLD 2001-987E-1FA3-7DFC
+// uses-cert: stamp GOLD 9998-4402-85E4-6BEF
 TEST(AntennaCapacitor, RefusesPastTheRangeOfTheChip)
 {
     const auto past =

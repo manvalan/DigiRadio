@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FB76-DC2D-F92C-0001
+// uses-cert: stamp-file GOLD 1DCC-328D-95A6-9455
 /// @file
 /// Validation of a UART link.
 
@@ -8,13 +8,13 @@
 
 namespace platform {
 
-// uses-cert: stamp GOLD 5EDE-A6A1-64B3-8680
+// uses-cert: stamp GOLD 0802-7AAB-D063-0DED
 UartLinkConfig::UartLinkConfig(const UartLinkFields& fields) noexcept
     : fields_(fields)
 {
 }
 
-// uses-cert: stamp GOLD A1A2-25DE-ADA9-0D5E
+// uses-cert: stamp GOLD BAF0-EDB3-5D18-A0A9
 PlatformResult<UartLinkConfig> UartLinkConfig::make(
     const UartLinkFields& fields) noexcept
 {
@@ -24,7 +24,7 @@ PlatformResult<UartLinkConfig> UartLinkConfig::make(
     return UartLinkConfig{fields};
 }
 
-// uses-cert: stamp GOLD AF24-2D13-C999-35B5
+// uses-cert: stamp GOLD DB0B-3301-B002-AB53
 const UartLinkFields& UartLinkConfig::fields() const noexcept
 {
     return fields_;

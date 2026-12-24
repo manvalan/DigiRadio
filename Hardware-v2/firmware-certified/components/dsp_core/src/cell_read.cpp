@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CAD2-4FC9-742D-5143
+// uses-cert: stamp-file GOLD B89F-B02C-4DE3-F8B7
 /// @file
 /// Query of one parameter cell of the chip.
 
@@ -10,7 +10,7 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD FD2A-B201-2B3A-8F2E
+// uses-cert: stamp GOLD 41EF-CDB1-9201-B55C
 std::expected<std::int32_t, DspError> readCellWord(
     IAdauBus& bus, std::uint16_t cell)
 {

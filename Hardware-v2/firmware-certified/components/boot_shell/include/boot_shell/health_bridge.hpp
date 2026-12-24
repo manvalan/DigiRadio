@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F4AC-2180-8C8F-E6D6
+// uses-cert: stamp-file GOLD D137-0B0A-78F2-CBE1
 /// @file
 /// Health source that is bound after the objects that need it were built.
 #pragma once
@@ -12,7 +12,7 @@ namespace boot_shell {
 /// the health route through this bridge, while the board health source needs
 /// the server: the bridge breaks that cycle of construction. Until a source is
 /// bound, every read reports a zeroed health, which no decision accepts.
-// uses-cert: stamp GOLD 00A3-4259-AFA3-956A
+// uses-cert: stamp GOLD 7E68-1A9C-59C6-72A1
 class HealthBridge final : public boot::IHealthSource {
 public:
     /// Binds the source the reads are forwarded to; it must outlive the

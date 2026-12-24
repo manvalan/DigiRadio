@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BA66-98BB-FB60-68C6
+// uses-cert: stamp-file GOLD A541-FD53-D7A8-7549
 /// @file
 /// One FM seek on the chip: start it, look at it, stop it.
 #pragma once
@@ -10,7 +10,7 @@
 namespace radio {
 
 /// The seek commands of the chip. Needs the FM application booted.
-// uses-cert: stamp GOLD 1943-E35F-64D1-4B97
+// uses-cert: stamp GOLD 0EE1-5120-66C3-F735
 class FmSeekLink {
 public:
     /// The way to the FM commands.

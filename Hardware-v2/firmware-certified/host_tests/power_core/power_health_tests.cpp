@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FD75-5DF8-591A-B497
+// uses-cert: stamp-file GOLD 3D69-094C-BA03-1207
 /// @file
 /// Host tests of the "power" health member.
 
@@ -23,7 +23,7 @@ using power::ChargeHoldReason;
 using power::ChargeState;
 
 /// The text of the member, empty when there is none.
-// uses-cert: stamp GOLD 7B1F-F24E-7004-78F2
+// uses-cert: stamp GOLD BE2D-FED0-AA2A-B440
 std::string textOf(const power::PowerHealth& health)
 {
     const auto value = health.renderValue();
@@ -31,7 +31,7 @@ std::string textOf(const power::PowerHealth& health)
 }
 
 /// A status with a declared battery and a charger that answered.
-// uses-cert: stamp GOLD 2623-75D2-4AFC-36C6
+// uses-cert: stamp GOLD C811-5831-F6BA-CE32
 power::PowerStatus readStatus(power::FaultSet present,
                               power::VbusPresence vbus)
 {
@@ -45,7 +45,7 @@ power::PowerStatus readStatus(power::FaultSet present,
 }
 
 /// The fake buses and alert line a monitor watches.
-// uses-cert: stamp GOLD 4C4B-F93A-01BD-40B6
+// uses-cert: stamp GOLD 0316-F2D5-D498-613C
 struct FakeBoard {
     power_test::RecordingI2cBus bus;
     platform_test::FakeI2cBus gaugeBus;
@@ -53,9 +53,9 @@ struct FakeBoard {
 };
 
 /// A started charger with a declared battery, watched by a monitor.
-// uses-cert: stamp GOLD 11CF-ECFA-B70D-C272
+// uses-cert: stamp GOLD 46D9-8ADC-1342-D3C3
 struct MonitorRig : FakeBoard {
-    // uses-cert: stamp GOLD 972C-4DFB-7BF4-37D3
+    // uses-cert: stamp GOLD 5F7A-A176-E197-B4D8
     MonitorRig()
     {
         (void)charger.configureSafeCharge(
@@ -77,7 +77,7 @@ struct MonitorRig : FakeBoard {
 
 }  // namespace
 
-// uses-cert: stamp GOLD 528B-5B9C-6E7A-A28E
+// uses-cert: stamp GOLD 65B5-5B9E-8379-8742
 TEST(PowerMonitorReport, PublishesTheStatusWithTheDecisionOfTheRound)
 {
     MonitorRig rig;
@@ -91,7 +91,7 @@ TEST(PowerMonitorReport, PublishesTheStatusWithTheDecisionOfTheRound)
     EXPECT_EQ(report->status.battery, power::BatteryFitted::Yes);
 }
 
-// uses-cert: stamp GOLD EB7D-B61A-2AA5-2831
+// uses-cert: stamp GOLD BDE5-C013-FC47-A1E2
 TEST(PowerHealth, IsNullBeforeTheFirstRound)
 {
     const power::PowerHealth health;
@@ -99,7 +99,7 @@ TEST(PowerHealth, IsNullBeforeTheFirstRound)
     EXPECT_FALSE(health.renderValue().has_value());
 }
 
-// uses-cert: stamp GOLD E1BC-3B1C-720A-8C46
+// uses-cert: stamp GOLD 7379-6E97-6FBD-E838
 TEST(PowerHealth, WritesNullForWhatWasNotRead)
 {
     power::PowerHealth health;
@@ -107,7 +107,7 @@ TEST(PowerHealth, WritesNullForWhatWasNotRead)
     EXPECT_EQ(textOf(health), power_test::kUnreadPowerText);
 }
 
-// uses-cert: stamp GOLD 42E0-583E-308B-B55C
+// uses-cert: stamp GOLD 708D-1288-E3BB-9014
 TEST(PowerHealth, WritesTheChargeTheFaultsAndTheLevel)
 {
     power::PowerHealth health;
@@ -120,7 +120,7 @@ TEST(PowerHealth, WritesTheChargeTheFaultsAndTheLevel)
     EXPECT_EQ(textOf(health), power_test::kFaultedPowerText);
 }
 
-// uses-cert: stamp GOLD 40B1-BF19-0E3C-D239
+// uses-cert: stamp GOLD BFFA-E511-0AA6-5298
 TEST(PowerHealth, NamesAnUnidentifiedCharger)
 {
     power::PowerHealth health;
@@ -132,7 +132,7 @@ TEST(PowerHealth, NamesAnUnidentifiedCharger)
 }
 
 // The state of the battery arrives after the round; the copy keeps it.
-// uses-cert: stamp GOLD 1DF7-8631-18E0-70D2
+// uses-cert: stamp GOLD FD6A-E531-3C56-1175
 TEST(PowerHealth, ShowsACriticalBatteryThatHoldsTheAnalog)
 {
     power::PowerHealth health;
@@ -145,7 +145,7 @@ TEST(PowerHealth, ShowsACriticalBatteryThatHoldsTheAnalog)
               std::string::npos);
 }
 
-// uses-cert: stamp GOLD BE39-8CB8-5EE0-9078
+// uses-cert: stamp GOLD A6EB-5482-E725-5020
 TEST(PowerHealth, ShowsTheLimitReadBackAndTheFullCharge)
 {
     power::PowerHealth health;
@@ -163,7 +163,7 @@ TEST(PowerHealth, ShowsTheLimitReadBackAndTheFullCharge)
 }
 
 // The preference is read at each render, so a change shows at once.
-// uses-cert: stamp GOLD 304E-9FD7-0CF9-850F
+// uses-cert: stamp GOLD 87FA-20FC-E631-1778
 TEST(PowerHealth, ShowsTheBoundAutomaticPowerOn)
 {
     power::PowerHealth health;

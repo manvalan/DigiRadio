@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 35B8-3297-4A3B-3969
+// uses-cert: stamp-file GOLD BD81-B3E8-1345-ECA5
 /// @file
 /// The firmware of the BT1058, read from its answer to AT+VER.
 #pragma once
@@ -17,7 +17,7 @@ enum class KnownFirmware { V2_1_0, V2_1_2 };
 enum class RoleCommand { ModcfgSource, ProfileSource };
 
 /// A version never seen, or no version at all.
-// uses-cert: stamp GOLD 6A5A-5D0F-6171-C7F0
+// uses-cert: stamp GOLD 7A6C-BB96-AC16-FA97
 struct UnknownFirmware {
     /// What the module said, at most kBtVersionTextMax bytes; may be empty.
     std::string text;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6529-7354-0885-C48B
+// uses-cert: stamp-file GOLD F591-B950-1AC3-99DF
 /// @file
 /// The station list, kept in the key-value store.
 #pragma once
@@ -16,7 +16,7 @@ namespace svc {
 
 /// Station list in RAM, backed by the stored blob. Until a load succeeds the
 /// saved bytes are unknown, so no change may write over them.
-// uses-cert: stamp GOLD E835-9E45-BDB6-9634
+// uses-cert: stamp GOLD F1CC-D608-1755-E685
 class StationStore final : public IStationStore,
                            public IStationReset,
                            public IStationLoad {

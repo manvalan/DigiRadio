@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1B6A-CD5A-925E-2EB6
+// uses-cert: stamp-file GOLD B043-015F-5F26-C49B
 /// @file
 /// Values used by the tests of the stations and of the station list.
 #pragma once

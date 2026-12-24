@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 494F-413A-A5CC-5D66
+// uses-cert: stamp-file GOLD 6147-07CA-8B3D-F6C2
 /// @file
 /// The member of the health card about the access point.
 #pragma once
@@ -12,7 +12,7 @@ namespace setup_ap {
 
 /// Writes "setup_ap" as an object with the state and the fault last
 /// published in the cell.
-// uses-cert: stamp GOLD EAB4-F482-47DA-C143
+// uses-cert: stamp GOLD 666E-6ECD-7C09-E539
 class SetupApSection final : public boot::IHealthSection {
 public:
     /// Reads the cell, which must outlive the section.

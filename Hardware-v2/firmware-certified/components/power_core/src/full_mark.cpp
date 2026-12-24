@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4B51-C384-DF22-4BFA
+// uses-cert: stamp-file GOLD 30B6-8FDE-2E57-6C04
 /// @file
 /// Records the full charge at the end of each charge of the charger.
 #include "power/full_mark.hpp"
@@ -8,7 +8,7 @@ namespace power {
 namespace {
 
 /// Whether VBUS_STAT names an input that can charge.
-// uses-cert: stamp GOLD 2D6C-3252-1522-1835
+// uses-cert: stamp GOLD BB04-5930-4EDD-D787
 bool inputPresent(InputSource source) noexcept
 {
     return source != InputSource::None && source != InputSource::Otg;
@@ -16,13 +16,13 @@ bool inputPresent(InputSource source) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD EF36-CA5B-07C3-5B4C
+// uses-cert: stamp GOLD 23D8-6C12-E7EE-1132
 void FullMark::begin()
 {
     full_ = store_.load();
 }
 
-// uses-cert: stamp GOLD 9B9F-28AA-F816-2648
+// uses-cert: stamp GOLD C0AE-7E4E-9486-8158
 void FullMark::observe(const FullMarkInputs& inputs)
 {
     const bool ended = inputs.status.phase == ChargePhase::Done &&
@@ -34,7 +34,7 @@ void FullMark::observe(const FullMarkInputs& inputs)
     }
 }
 
-// uses-cert: stamp GOLD 2DC2-3857-9C38-88FF
+// uses-cert: stamp GOLD C067-6B5A-3CD7-5A4A
 void FullMark::record(StateOfCharge charge)
 {
     const auto full = FullCharge::make(charge);

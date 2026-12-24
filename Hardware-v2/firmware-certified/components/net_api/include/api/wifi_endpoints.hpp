@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 842B-FA6E-A772-218C
+// uses-cert: stamp-file GOLD B276-D22C-B5AA-F396
 /// @file
 /// The Wi-Fi routes: provisioning, reset and scan.
 #pragma once
@@ -16,11 +16,11 @@ namespace api {
 /// POST /api/wifi: stores the credentials and answers
 /// {"status":"saved","reboot_in_sec":0}. The radio does not restart: the
 /// owner of the port joins the new network.
-// uses-cert: stamp GOLD 6AB8-F858-5293-7B0A
+// uses-cert: stamp GOLD C38A-13EC-FA8F-24EB
 class WifiProvisionEndpoint final : public boot::IEndpoint {
 public:
     /// Serves the route over the ports, which must outlive the endpoint.
-    // uses-cert: stamp GOLD F470-881A-589A-8779
+    // uses-cert: stamp GOLD 2CDB-6294-2665-8942
     WifiProvisionEndpoint(IWifiSetup& port, const ICommandGate& gate) noexcept
         : port_(port), gate_(gate)
     {
@@ -41,11 +41,11 @@ private:
 /// POST /api/wifi/reset: forgets the credentials and answers
 /// {"status":"reset","reboot_in_sec":0}, without a restart. The body is not
 /// read.
-// uses-cert: stamp GOLD 1536-0EDE-5E44-D450
+// uses-cert: stamp GOLD C376-4195-A1E3-21CF
 class WifiResetEndpoint final : public boot::IEndpoint {
 public:
     /// Serves the route over the ports, which must outlive the endpoint.
-    // uses-cert: stamp GOLD 60AF-98AA-C46B-0E0F
+    // uses-cert: stamp GOLD C5BB-8393-45D1-DBFC
     WifiResetEndpoint(IWifiSetup& port, const ICommandGate& gate) noexcept
         : port_(port), gate_(gate)
     {
@@ -62,11 +62,11 @@ private:
 
 /// POST /api/wifi/scan, a long route. A failed scan is 500 scan_failed, a
 /// busy one 409 busy.
-// uses-cert: stamp GOLD B981-2B64-7051-688A
+// uses-cert: stamp GOLD 5BFE-71EA-CE6B-1653
 class WifiScanEndpoint final : public ILongEndpoint {
 public:
     /// Serves the route over the port, which must outlive the endpoint.
-    // uses-cert: stamp GOLD AE25-194C-884D-FC2B
+    // uses-cert: stamp GOLD E933-5BBE-2E38-0E6C
     WifiScanEndpoint(IWifiScan& port, const ICommandGate& gate) noexcept
         : port_(port), gate_(gate)
     {

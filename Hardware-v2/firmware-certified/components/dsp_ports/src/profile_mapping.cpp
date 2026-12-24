@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F92A-08EE-0B67-302E
+// uses-cert: stamp-file GOLD 0C6F-0EB0-A883-F4FF
 /// @file
 /// Translation between the audio profile of the HTTP layer and the DSP
 /// values.
@@ -13,7 +13,7 @@ namespace dsp_ports {
 namespace {
 
 /// Name the app gives the selector input, if it has one.
-// uses-cert: stamp GOLD C95D-A622-0FF3-5C96
+// uses-cert: stamp GOLD 8512-4874-F4C0-45BC
 std::expected<api::AudioSource, api::PortFailure> sourceOf(
     dsp::SourceIndex input)
 {
@@ -31,7 +31,7 @@ std::expected<api::AudioSource, api::PortFailure> sourceOf(
 }
 
 /// Volume of the app for the volume of the chip.
-// uses-cert: stamp GOLD D7FB-C732-9CD5-12F2
+// uses-cert: stamp GOLD 0824-5626-B95B-7F40
 double shownVolume(double chipDb)
 {
     return chipDb < dsp::kMinVolumeDb ? kShownSilenceDb : chipDb;
@@ -39,7 +39,7 @@ double shownVolume(double chipDb)
 
 }  // namespace
 
-// uses-cert: stamp GOLD C316-8F57-B7E5-45DE
+// uses-cert: stamp GOLD 2D5F-64DE-09E0-DC71
 std::expected<api::AudioProfileView, api::PortFailure> profileOf(
     const dsp::AudioSettings& settings, const SoundView& sound)
 {
@@ -54,14 +54,14 @@ std::expected<api::AudioProfileView, api::PortFailure> profileOf(
         });
 }
 
-// uses-cert: stamp GOLD 6F76-444F-795D-D071
+// uses-cert: stamp GOLD 50CE-1754-DAC1-D986
 bool canApply(const api::MasterView& master)
 {
     return master.leftDb == master.rightDb
         && master.leftDb <= dsp::kMaxVolumeDb;
 }
 
-// uses-cert: stamp GOLD EFD4-DB04-AD61-7C5D
+// uses-cert: stamp GOLD 3F62-A6D6-3FE4-CC44
 dsp::SourceIndex inputOf(api::AudioSource source)
 {
     switch (source) {
@@ -77,7 +77,7 @@ dsp::SourceIndex inputOf(api::AudioSource source)
     return dsp::SourceIndex::Radio;
 }
 
-// uses-cert: stamp GOLD A2C9-787E-46C7-2FE9
+// uses-cert: stamp GOLD 968A-9064-2D83-6C34
 api::PortFailure portFailureOf(dsp::DspError cause)
 {
     switch (cause) {

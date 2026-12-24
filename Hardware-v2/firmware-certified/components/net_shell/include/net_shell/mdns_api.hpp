@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9B1E-B0E4-96FF-0F84
+// uses-cert: stamp-file GOLD A64C-DC58-99F4-65DF
 /// @file
 /// Seam over the mDNS responder.
 #pragma once
@@ -11,7 +11,7 @@
 namespace net_shell {
 
 /// One service to announce. The pointers need to live during the call only.
-// uses-cert: stamp GOLD 137E-409E-FBA5-78CD
+// uses-cert: stamp GOLD 007D-9BF8-6ED9-05F8
 struct MdnsService {
     /// Name shown to who browses.
     const char* instance;
@@ -24,7 +24,7 @@ struct MdnsService {
 };
 
 /// The mDNS responder of the board.
-// uses-cert: stamp GOLD 9273-AF6B-0910-6529
+// uses-cert: stamp GOLD 58CA-0817-9285-77A2
 class IMdnsApi {
 public:
     /// Lets the concrete seam release its resources.

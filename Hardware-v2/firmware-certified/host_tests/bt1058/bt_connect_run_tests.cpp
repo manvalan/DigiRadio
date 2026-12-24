@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8BA4-CFB9-8BB6-5F1A
+// uses-cert: stamp-file GOLD 763F-524F-820A-5E42
 /// @file
 /// Tests of one connection and of its end. The lines are the ones measured
 /// on board 3 with an EDIFIER speaker, with invented addresses.
@@ -30,7 +30,7 @@ constexpr char kConnect[] = "AT+A2DPCONN=000C8A000001\r\n";
 constexpr char kAudio[] = "AT+A2DPAUDIO=1\r\n";
 
 /// The connection of an address no search ever told.
-// uses-cert: stamp GOLD 940D-3AB9-4E8C-08BB
+// uses-cert: stamp GOLD 9944-C177-5DD6-92A5
 class BtConnectRunTest : public ::testing::Test {
 protected:
     bt1058::BtConnectRun run_{bt1058::BtConnectOrder{
@@ -38,7 +38,7 @@ protected:
         core::Delay<core::ms>{bt1058_test::kConnectBudgetMs}}};
     std::uint32_t nowMs_ = kStartMs;
 
-    // uses-cert: stamp GOLD 5449-2A94-5271-9353
+    // uses-cert: stamp GOLD 1C5C-EAB2-0864-2608
     void hear(std::initializer_list<const char*> lines)
     {
         for (const char* line : lines) {
@@ -47,17 +47,17 @@ protected:
         run_.tick(at(nowMs_));
     }
 
-    // uses-cert: stamp GOLD ECC4-5701-F374-F722
+    // uses-cert: stamp GOLD CAA8-C721-E029-D0C1
     void answer(BtAnswerOutcome outcome)
     {
         run_.onAnswer(outcome);
         run_.tick(at(nowMs_));
     }
 
-    // uses-cert: stamp GOLD 8306-0301-A952-8D30
+    // uses-cert: stamp GOLD FDBA-741E-8566-AE57
     std::string write() { return writeLine(run_, nowMs_); }
 
-    // uses-cert: stamp GOLD 718B-9C7F-FA0B-919F
+    // uses-cert: stamp GOLD EDE3-7A5A-4BB9-1021
     void passTime(std::uint32_t ms)
     {
         nowMs_ += ms;
@@ -65,7 +65,7 @@ protected:
     }
 
     /// Up to the OK of the connection, the module connecting.
-    // uses-cert: stamp GOLD FB11-1DBB-1A16-3760
+    // uses-cert: stamp GOLD 7D93-2E90-D514-EF25
     void reachConnecting()
     {
         ASSERT_EQ(write(), kDrop);
@@ -77,7 +77,7 @@ protected:
         answer(BtAnswerOutcome::Ok);
     }
 
-    // uses-cert: stamp GOLD C547-0EFF-B593-3B31
+    // uses-cert: stamp GOLD 319A-968B-EF8B-06A3
     void reachLinked()
     {
         reachConnecting();
@@ -86,7 +86,7 @@ protected:
     }
 };
 
-// uses-cert: stamp GOLD 3D31-BB7E-D37B-447D
+// uses-cert: stamp GOLD 2FAB-4477-0E90-2CAF
 TEST_F(BtConnectRunTest, TheMeasuredConnectionSucceedsDespiteTheAudioError)
 {
     reachLinked();
@@ -100,7 +100,7 @@ TEST_F(BtConnectRunTest, TheMeasuredConnectionSucceedsDespiteTheAudioError)
     EXPECT_TRUE(run_.report()->has_value());
 }
 
-// uses-cert: stamp GOLD 8740-D663-8B32-7F5C
+// uses-cert: stamp GOLD 8608-6A3E-BF5B-9FDA
 TEST_F(BtConnectRunTest, ConnectedWithoutAudioIsStillConnected)
 {
     reachLinked();
@@ -111,7 +111,7 @@ TEST_F(BtConnectRunTest, ConnectedWithoutAudioIsStillConnected)
     EXPECT_TRUE(run_.report()->has_value());
 }
 
-// uses-cert: stamp GOLD E56B-A932-828E-3E7D
+// uses-cert: stamp GOLD 1C5A-EDCB-1145-E52A
 TEST_F(BtConnectRunTest, ErrorToTheConnectionRefuses)
 {
     ASSERT_EQ(write(), kDrop);
@@ -123,7 +123,7 @@ TEST_F(BtConnectRunTest, ErrorToTheConnectionRefuses)
     EXPECT_EQ(failureOf(run_), BtJobFailure::Refused);
 }
 
-// uses-cert: stamp GOLD 2B1C-0C08-A7F4-5630
+// uses-cert: stamp GOLD A373-5964-7FBF-C619
 TEST_F(BtConnectRunTest, BackInStandbyAfterConnectingRefuses)
 {
     reachConnecting();
@@ -131,7 +131,7 @@ TEST_F(BtConnectRunTest, BackInStandbyAfterConnectingRefuses)
     EXPECT_EQ(failureOf(run_), BtJobFailure::Refused);
 }
 
-// uses-cert: stamp GOLD 5A33-BAC8-B579-35D1
+// uses-cert: stamp GOLD 5238-4D9D-CB04-E6A2
 TEST_F(BtConnectRunTest, AnOldConnectedStateDoesNotCount)
 {
     ASSERT_EQ(write(), kDrop);
@@ -144,7 +144,7 @@ TEST_F(BtConnectRunTest, AnOldConnectedStateDoesNotCount)
     EXPECT_FALSE(run_.report().has_value());
 }
 
-// uses-cert: stamp GOLD 9FBA-280F-A2EE-2456
+// uses-cert: stamp GOLD F196-4313-00ED-AE25
 TEST_F(BtConnectRunTest, TheStateIsAskedOncePerPeriod)
 {
     reachConnecting();
@@ -154,7 +154,7 @@ TEST_F(BtConnectRunTest, TheStateIsAskedOncePerPeriod)
     EXPECT_EQ(write(), kAsk);
 }
 
-// uses-cert: stamp GOLD 13EE-C6DF-2818-856C
+// uses-cert: stamp GOLD 060D-F006-2855-4A50
 TEST_F(BtConnectRunTest, TheBudgetEndsASpeakerThatNeverAnswers)
 {
     reachConnecting();
@@ -162,7 +162,7 @@ TEST_F(BtConnectRunTest, TheBudgetEndsASpeakerThatNeverAnswers)
     EXPECT_EQ(failureOf(run_), BtJobFailure::TimedOut);
 }
 
-// uses-cert: stamp GOLD C828-A52C-EBBC-18E7
+// uses-cert: stamp GOLD 3281-61BE-1787-DA5D
 TEST_F(BtConnectRunTest, StopAborts)
 {
     reachConnecting();
@@ -171,7 +171,7 @@ TEST_F(BtConnectRunTest, StopAborts)
     EXPECT_EQ(write(), "");
 }
 
-// uses-cert: stamp GOLD A374-9625-294A-2E1E
+// uses-cert: stamp GOLD 92BF-568B-3A2D-A2CF
 TEST(BtDisconnectRunTest, DropsOnceAndSucceeds)
 {
     bt1058::BtDisconnectRun run;
@@ -182,7 +182,7 @@ TEST(BtDisconnectRunTest, DropsOnceAndSucceeds)
     EXPECT_TRUE(run.report()->has_value());
 }
 
-// uses-cert: stamp GOLD F1B6-B574-4C72-0DC1
+// uses-cert: stamp GOLD BC3B-E89D-53C8-EFDB
 TEST(BtDisconnectRunTest, AMuteModuleGivesNoAnswer)
 {
     bt1058::BtDisconnectRun run;

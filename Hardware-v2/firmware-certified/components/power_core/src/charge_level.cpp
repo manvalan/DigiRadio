@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6846-77B2-F852-68E5
+// uses-cert: stamp-file GOLD 9169-7369-42CB-BF49
 /// @file
 /// The level rule of the charge and the charge the app shows.
 
@@ -15,7 +15,7 @@ namespace power {
 namespace {
 
 /// A charge in percent, in SOC steps.
-// uses-cert: stamp GOLD 3F66-D87C-D0C4-3C35
+// uses-cert: stamp GOLD 23BE-CFA7-48A5-C447
 std::int64_t stepsOf(core::Ratio<core::percent> charge) noexcept
 {
     return std::int64_t{charge.value()} * kSocStepsPerPercent;
@@ -23,7 +23,7 @@ std::int64_t stepsOf(core::Ratio<core::percent> charge) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD D5EA-DB23-D35E-89AB
+// uses-cert: stamp GOLD A769-82FA-DE51-67E9
 void FullChargeRule::observe(const std::optional<StateOfCharge>& charge,
                              core::Instant<core::ms> now) noexcept
 {
@@ -38,7 +38,7 @@ void FullChargeRule::observe(const std::optional<StateOfCharge>& charge,
     last_ = withoutReading(now);
 }
 
-// uses-cert: stamp GOLD DEF2-61DE-C2D1-B8EF
+// uses-cert: stamp GOLD 349A-808B-148E-0410
 LevelVerdict FullChargeRule::wanted(StateOfCharge charge) const noexcept
 {
     const std::int64_t steps = charge.value();
@@ -48,7 +48,7 @@ LevelVerdict FullChargeRule::wanted(StateOfCharge charge) const noexcept
     return full ? LevelVerdict::Full : LevelVerdict::Room;
 }
 
-// uses-cert: stamp GOLD 1947-5338-E791-510D
+// uses-cert: stamp GOLD EF9A-DF7C-73FE-AF3F
 LevelVerdict FullChargeRule::withoutReading(
     core::Instant<core::ms> now) const noexcept
 {
@@ -57,13 +57,13 @@ LevelVerdict FullChargeRule::withoutReading(
     return settled ? LevelVerdict::Unknown : last_;
 }
 
-// uses-cert: stamp GOLD A00E-F0C7-89CF-F0FA
+// uses-cert: stamp GOLD D295-9A3C-E246-0638
 LevelVerdict FullChargeRule::verdict() const noexcept
 {
     return last_;
 }
 
-// uses-cert: stamp GOLD 5828-7F74-1DDD-8F3F
+// uses-cert: stamp GOLD CEFF-E96A-0D27-24A7
 std::optional<FullCharge> FullCharge::make(StateOfCharge soc) noexcept
 {
     const std::int64_t steps = soc.value();
@@ -74,7 +74,7 @@ std::optional<FullCharge> FullCharge::make(StateOfCharge soc) noexcept
     return FullCharge{soc};
 }
 
-// uses-cert: stamp GOLD 4662-ADF9-9C07-4EC2
+// uses-cert: stamp GOLD 0FDA-6B87-3EB9-CC0F
 core::Ratio<core::percent> shownCharge(
     StateOfCharge charge, const std::optional<FullCharge>& full) noexcept
 {

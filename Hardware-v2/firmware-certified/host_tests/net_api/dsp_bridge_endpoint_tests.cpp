@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3472-0D58-67A1-2AC5
+// uses-cert: stamp-file GOLD 8D4D-1918-311B-9310
 /// @file
 /// POST /api/dsp/bridge/on and off.
 #include <gtest/gtest.h>
@@ -24,7 +24,7 @@ constexpr auto kBadPeers = std::to_array<const char*>(
      R"({"peer":"0.0.0.1"})", R"({"peer":"224.0.0.1"})", R"({"peer":1})"});
 
 /// A refusal of the bridge and what the app reads.
-// uses-cert: stamp GOLD 09C6-8366-0B18-B4FC
+// uses-cert: stamp GOLD BFD4-C738-4C67-B03E
 struct Refused {
     dsp::BridgeError error;
     HttpStatus status;
@@ -45,7 +45,7 @@ constexpr auto kRefusals = std::to_array<Refused>(
      {dsp::BridgeError::Busy, HttpStatus::Conflict, "busy"}});
 
 /// Both endpoints over one fake bridge.
-// uses-cert: stamp GOLD AF7B-C765-552F-5D04
+// uses-cert: stamp GOLD 211A-9823-1717-1FBE
 struct Rig {
     api_test::FakeSigmaBridge bridge;
     api_test::FakeCommandGate gate;
@@ -54,20 +54,20 @@ struct Rig {
     api::DspBridgeEndpoint on{ports, api::BridgeSwitch::On};
     api::DspBridgeEndpoint off{ports, api::BridgeSwitch::Off};
 
-    // uses-cert: stamp GOLD 8A0E-63BA-0B5D-EBF2
+    // uses-cert: stamp GOLD 7171-DC06-3488-DEB9
     boot::HttpResponse open(const char* body)
     {
         return on.handle(requestOf(HttpMethod::Post, body));
     }
 
-    // uses-cert: stamp GOLD 16EC-2CFD-C313-2C68
+    // uses-cert: stamp GOLD 5629-CC57-6BF2-2388
     boot::HttpResponse close()
     {
         return off.handle(requestOf(HttpMethod::Post));
     }
 };
 
-// uses-cert: stamp GOLD 97C2-DA58-C5DE-E6F5
+// uses-cert: stamp GOLD 4FA2-A5C9-D7C6-1156
 void expectRefusal(const Refused& wanted)
 {
     Rig rig;
@@ -82,7 +82,7 @@ void expectRefusal(const Refused& wanted)
 
 }  // namespace
 
-// uses-cert: stamp GOLD E2B0-79E4-9651-5CB0
+// uses-cert: stamp GOLD 34D8-A35F-F262-32F8
 TEST(DspBridgeApi, OnOpensForThePeerAndTheParametersOnly)
 {
     Rig rig;
@@ -98,7 +98,7 @@ TEST(DspBridgeApi, OnOpensForThePeerAndTheParametersOnly)
     EXPECT_EQ(rig.gate.asked, commands::CommandId::BridgeOpen);
 }
 
-// uses-cert: stamp GOLD 2E34-9C5E-EB84-4941
+// uses-cert: stamp GOLD 6540-BB06-9C6D-ADEA
 TEST(DspBridgeApi, OffClosesAndAClosedBridgeIsNoError)
 {
     Rig rig;
@@ -109,7 +109,7 @@ TEST(DspBridgeApi, OffClosesAndAClosedBridgeIsNoError)
     EXPECT_EQ(rig.gate.asked, commands::CommandId::BridgeClose);
 }
 
-// uses-cert: stamp GOLD A174-F0D9-152D-D6F9
+// uses-cert: stamp GOLD C8D0-78A3-8FDB-9FC7
 TEST(DspBridgeApi, ABodyWithoutAHostAddressOpensNothing)
 {
     Rig rig;
@@ -123,7 +123,7 @@ TEST(DspBridgeApi, ABodyWithoutAHostAddressOpensNothing)
     EXPECT_TRUE(rig.bridge.openings.empty());
 }
 
-// uses-cert: stamp GOLD 3C9B-9A2D-7342-AC57
+// uses-cert: stamp GOLD FFFB-5E88-AFF9-21B4
 TEST(DspBridgeApi, EveryRefusalOfTheBridgeHasItsAnswer)
 {
     for (const Refused& wanted : kRefusals) {
@@ -131,7 +131,7 @@ TEST(DspBridgeApi, EveryRefusalOfTheBridgeHasItsAnswer)
     }
 }
 
-// uses-cert: stamp GOLD C8E2-4782-9EE4-53C8
+// uses-cert: stamp GOLD 6689-EA2D-B330-69D4
 TEST(DspBridgeApi, ARefusedCommandAndAGetReachNoBridge)
 {
     Rig rig;

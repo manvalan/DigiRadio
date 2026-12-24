@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D83C-69F4-2DEF-A0DA
+// uses-cert: stamp-file GOLD 1DA1-66AB-90BB-E0F0
 /// @file
 /// Reads and writes of the full charge: every session is closed on every
 /// path.
@@ -18,7 +18,7 @@ namespace power_shell {
 namespace {
 
 /// The stored bytes as a full charge; nothing when they are not one.
-// uses-cert: stamp GOLD 2FCE-2B8A-2A0B-F535
+// uses-cert: stamp GOLD BA7E-67F9-3BC8-9133
 std::optional<power::FullCharge> fullOf(
     std::span<const std::uint8_t> bytes) noexcept
 {
@@ -32,7 +32,7 @@ std::optional<power::FullCharge> fullOf(
 
 }  // namespace
 
-// uses-cert: stamp GOLD 020A-0FA6-B421-897C
+// uses-cert: stamp GOLD DCB5-81C7-4E9C-C622
 std::optional<power::FullCharge> NvsFullCharge::load()
 {
     const auto session = nvs_.open(boot_shell::kPlatformNamespace,
@@ -49,7 +49,7 @@ std::optional<power::FullCharge> NvsFullCharge::load()
     return fullOf(bytes);
 }
 
-// uses-cert: stamp GOLD 60E1-E93F-AF2C-5120
+// uses-cert: stamp GOLD 5A38-D0D6-9137-4CDE
 platform::PlatformStatus NvsFullCharge::save(power::FullCharge full)
 {
     const auto session = nvs_.open(boot_shell::kPlatformNamespace,

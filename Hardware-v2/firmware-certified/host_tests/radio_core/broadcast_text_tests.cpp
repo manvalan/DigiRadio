@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6568-E3D7-9446-7C9C
+// uses-cert: stamp-file GOLD 417F-BD50-90CF-0DD3
 /// @file
 /// Host tests of the broadcast texts.
 
@@ -16,7 +16,7 @@
 namespace {
 
 /// The glyph of one byte; a letter after it keeps a space from the trim.
-// uses-cert: stamp GOLD DD72-5EFD-41F1-7ACE
+// uses-cert: stamp GOLD 63FE-5084-2EF0-8722
 std::string glyphOf(std::size_t value)
 {
     const std::array<std::byte, 2> text{static_cast<std::byte>(value),
@@ -27,7 +27,7 @@ std::string glyphOf(std::size_t value)
 }
 
 /// The PS of some bytes.
-// uses-cert: stamp GOLD B0DC-F02B-F840-AF0E
+// uses-cert: stamp GOLD 2B56-FB8B-968F-15E7
 radio::PsName psOf(std::span<const std::uint8_t> bytes)
 {
     return radio::PsName::fromEbuLatin(std::as_bytes(bytes));
@@ -36,7 +36,7 @@ radio::PsName psOf(std::span<const std::uint8_t> bytes)
 }  // namespace
 
 /// Every byte reads as the glyph of the reference table.
-// uses-cert: stamp GOLD CC53-3396-CDE4-7C56
+// uses-cert: stamp GOLD 7437-42B9-57DE-E924
 TEST(BroadcastText, TheWholeTableMatchesTheReference)
 {
     std::string all;
@@ -51,14 +51,14 @@ TEST(BroadcastText, TheWholeTableMatchesTheReference)
 }
 
 /// An accented letter becomes two bytes; trailing spaces go.
-// uses-cert: stamp GOLD D635-D34E-A542-D7D5
+// uses-cert: stamp GOLD 91FE-A34B-46AA-1E6F
 TEST(BroadcastText, ConvertsAndTrims)
 {
     EXPECT_EQ(psOf(radio_test::kCityBytes).view(), radio_test::kCityText);
 }
 
 /// A PS holds eight characters.
-// uses-cert: stamp GOLD 17D9-9154-D2EA-BCE8
+// uses-cert: stamp GOLD 6109-1524-2C45-3A67
 TEST(BroadcastText, KeepsItsCapacity)
 {
     EXPECT_EQ(psOf(radio_test::kTooLongBytes).view(),
@@ -66,14 +66,14 @@ TEST(BroadcastText, KeepsItsCapacity)
 }
 
 /// Spaces and controls alone leave nothing.
-// uses-cert: stamp GOLD D8BB-32C8-371C-85E0
+// uses-cert: stamp GOLD 5FD9-3247-4A7F-A8BC
 TEST(BroadcastText, BlankIsEmpty)
 {
     EXPECT_TRUE(psOf(radio_test::kBlankBytes).empty());
 }
 
 /// Texts compare by what they say.
-// uses-cert: stamp GOLD 525F-5227-69BB-55BE
+// uses-cert: stamp GOLD 6BDA-5ABB-6736-705D
 TEST(BroadcastText, ComparesByText)
 {
     EXPECT_EQ(psOf(radio_test::kCityBytes), psOf(radio_test::kCityBytes));

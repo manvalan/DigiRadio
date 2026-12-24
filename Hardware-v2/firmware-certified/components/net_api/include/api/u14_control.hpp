@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1FD0-E9B2-FC3D-5463
+// uses-cert: stamp-file GOLD 59EC-CC6E-B9AE-59F3
 /// @file
 /// The self boot EEPROM of the DSP as the HTTP layer sees it.
 #pragma once
@@ -43,7 +43,7 @@ enum class U14Reason : std::uint8_t {
 };
 
 /// What is known of the EEPROM.
-// uses-cert: stamp GOLD 161B-4EDA-F945-DAEA
+// uses-cert: stamp GOLD FFA4-32EA-5FD1-8CB8
 struct U14View {
     /// Verdict of the last complete read.
     U14Verdict state = U14Verdict::NotVerified;
@@ -62,7 +62,7 @@ struct U14View {
 };
 
 /// The EEPROM check. It never writes the EEPROM.
-// uses-cert: stamp GOLD D992-96B0-22E7-49E9
+// uses-cert: stamp GOLD 01B3-7500-8D80-E309
 class IU14Control {
 public:
     /// Lets the concrete control release its resources.

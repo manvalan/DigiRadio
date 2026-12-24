@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5A95-EE53-CBBE-3229
+// uses-cert: stamp-file GOLD 2592-F657-C4FC-3B6B
 /// @file
 /// The meters the app reads, from the sweep the DSP task published.
 
@@ -20,7 +20,7 @@ using namespace dsp_ports::meter_test;
 using api::PortFailure;
 
 /// A sweep whose meters and bands all differ.
-// uses-cert: stamp GOLD 9BCE-02F1-3202-46B5
+// uses-cert: stamp GOLD B076-BD25-C2A5-2BC7
 dsp::MeterSweep steppedSweep()
 {
     dsp::MeterSweep sweep;
@@ -39,14 +39,14 @@ dsp::MeterSweep steppedSweep()
 }
 
 /// The adapter over a snapshot written by the test.
-// uses-cert: stamp GOLD D0C3-6B19-CAD6-45F8
+// uses-cert: stamp GOLD 3126-B167-A16D-BE81
 class LevelMetersAdapterTest : public ::testing::Test {
 protected:
-    // uses-cert: stamp GOLD B041-90D1-0D0A-3486
+    // uses-cert: stamp GOLD C369-8FF5-3744-A2D8
     LevelMetersAdapterTest() { clock_.advance(kTaken); }
 
     /// Publishes a status in this state.
-    // uses-cert: stamp GOLD 6388-4DDE-4CB5-3D06
+    // uses-cert: stamp GOLD 0C1B-934A-593C-C58D
     void publish(dsp::DspState state)
     {
         dsp::DspSnapshot status;
@@ -55,7 +55,7 @@ protected:
     }
 
     /// A running DSP with the stepped sweep.
-    // uses-cert: stamp GOLD 294A-F687-A1B0-7AD6
+    // uses-cert: stamp GOLD C049-F7F7-12C4-0B65
     void publishSweep()
     {
         publish(dsp::DspState::Running);
@@ -68,7 +68,7 @@ protected:
     dsp_ports::LevelMetersAdapter meters_{snapshot_, demand_, clock_};
 };
 
-// uses-cert: stamp GOLD 2F46-9C2D-8081-1268
+// uses-cert: stamp GOLD 432D-F13C-3FD6-435E
 TEST_F(LevelMetersAdapterTest, WithoutTheSupplyBothSayAnalogOff)
 {
     publish(dsp::DspState::AnalogOff);
@@ -76,7 +76,7 @@ TEST_F(LevelMetersAdapterTest, WithoutTheSupplyBothSayAnalogOff)
     EXPECT_EQ(meters_.vu().error(), PortFailure::AnalogOff);
 }
 
-// uses-cert: stamp GOLD BB66-AC1C-498A-A9A8
+// uses-cert: stamp GOLD 3B98-8331-A23B-D507
 TEST_F(LevelMetersAdapterTest, WithoutASweepNothingIsInvented)
 {
     publish(dsp::DspState::Running);
@@ -84,7 +84,7 @@ TEST_F(LevelMetersAdapterTest, WithoutASweepNothingIsInvented)
     EXPECT_EQ(meters_.vu().error(), PortFailure::Unavailable);
 }
 
-// uses-cert: stamp GOLD 8FE7-47EC-C2FD-9714
+// uses-cert: stamp GOLD DB7C-86BB-FF16-75D4
 TEST_F(LevelMetersAdapterTest, AnOldSweepIsNotShown)
 {
     publishSweep();
@@ -95,7 +95,7 @@ TEST_F(LevelMetersAdapterTest, AnOldSweepIsNotShown)
     EXPECT_EQ(meters_.vu().error(), PortFailure::Unavailable);
 }
 
-// uses-cert: stamp GOLD 506D-9588-7E8B-E99F
+// uses-cert: stamp GOLD 441E-683B-7A40-1D26
 TEST_F(LevelMetersAdapterTest, MapsTheMetersIntoTheLevelsInDbfs)
 {
     publishSweep();
@@ -107,7 +107,7 @@ TEST_F(LevelMetersAdapterTest, MapsTheMetersIntoTheLevelsInDbfs)
     EXPECT_EQ(levels->output.left.db, kOutBluetoothLeftDb);
 }
 
-// uses-cert: stamp GOLD BCA9-8526-7300-4E84
+// uses-cert: stamp GOLD A9FA-2D51-6F0D-2171
 TEST_F(LevelMetersAdapterTest, MapsTheMetersAndTheBandsIntoTheVu)
 {
     publishSweep();
@@ -122,7 +122,7 @@ TEST_F(LevelMetersAdapterTest, MapsTheMetersAndTheBandsIntoTheVu)
     EXPECT_EQ(vu->bands.back().db, kLastBandDb);
 }
 
-// uses-cert: stamp GOLD 589D-C3A5-CAA0-7D10
+// uses-cert: stamp GOLD 749F-8911-BFE4-C80D
 TEST_F(LevelMetersAdapterTest, ACallForTheLevelsIsADemand)
 {
     EXPECT_FALSE(demand_.fresh(clock_.now()));
@@ -130,7 +130,7 @@ TEST_F(LevelMetersAdapterTest, ACallForTheLevelsIsADemand)
     EXPECT_TRUE(demand_.fresh(clock_.now()));
 }
 
-// uses-cert: stamp GOLD 755A-51BF-2F0F-14EE
+// uses-cert: stamp GOLD AE46-86C7-F363-15B8
 TEST_F(LevelMetersAdapterTest, ACallForTheVuIsADemand)
 {
     static_cast<void>(meters_.vu());
@@ -139,7 +139,7 @@ TEST_F(LevelMetersAdapterTest, ACallForTheVuIsADemand)
 
 /// The request thread and the DSP task share the demand and the snapshot;
 /// also run under ThreadSanitizer.
-// uses-cert: stamp GOLD 325D-FF77-C54A-C289
+// uses-cert: stamp GOLD FAAD-43F8-8B1F-BF47
 TEST(LevelMetersAdapterThreads, TheTaskSweepsWhatARequestAsksFor)
 {
     dsp::test::TaskBench bench;

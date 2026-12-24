@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E978-AA16-2C71-93C5
+// uses-cert: stamp-file GOLD 3FE0-43BE-5E08-A36B
 /// @file
 /// Bodies of the levels and meters routes.
 #pragma once

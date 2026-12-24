@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1BB7-347B-2C7F-18A8
+// uses-cert: stamp-file GOLD 01CA-0749-2A32-5A8D
 /// @file
 /// Host tests of the programme service name; vectors of the legacy tests.
 
@@ -12,14 +12,14 @@ namespace {
 using radio_test::feedPs;
 
 /// The published name, or "-".
-// uses-cert: stamp GOLD A0AE-CED5-F020-E614
+// uses-cert: stamp GOLD 20E8-2544-BF3A-46A5
 std::string_view shown(const std::optional<radio::PsName>& name)
 {
     return name ? name->view() : std::string_view("-");
 }
 
 /// Feeds a name twice, as the confirmation needs.
-// uses-cert: stamp GOLD E599-92E8-90F2-C753
+// uses-cert: stamp GOLD F67F-97D3-3A88-011E
 void feedTwice(radio::PsAssembler& ps, std::string_view name,
                std::uint8_t errors = 0)
 {
@@ -30,7 +30,7 @@ void feedTwice(radio::PsAssembler& ps, std::string_view name,
 }  // namespace
 
 /// Nothing after one pass, the name after two.
-// uses-cert: stamp GOLD 4A0B-997B-C33F-1BA3
+// uses-cert: stamp GOLD 4C37-633B-CFAE-23BC
 TEST(PsAssembler, PublishesAfterTwoPasses)
 {
     radio::PsAssembler ps;
@@ -41,7 +41,7 @@ TEST(PsAssembler, PublishesAfterTwoPasses)
 }
 
 /// Three segments are not a name.
-// uses-cert: stamp GOLD CD1B-7A1B-3E73-85F7
+// uses-cert: stamp GOLD 5398-490B-4D5D-ED90
 TEST(PsAssembler, NeedsEverySegment)
 {
     radio::PsAssembler ps;
@@ -54,7 +54,7 @@ TEST(PsAssembler, NeedsEverySegment)
 }
 
 /// A scrolling name never mixes; the old one stays meanwhile.
-// uses-cert: stamp GOLD 30DD-EB6F-B234-99E9
+// uses-cert: stamp GOLD D51D-3E6E-E715-0F95
 TEST(PsAssembler, ScrollingNamesDoNotMix)
 {
     radio::PsAssembler ps;
@@ -66,7 +66,7 @@ TEST(PsAssembler, ScrollingNamesDoNotMix)
 }
 
 /// A blank name does not replace a real one.
-// uses-cert: stamp GOLD DACD-9785-FEC1-2BF3
+// uses-cert: stamp GOLD 6A0A-49DD-38A0-BE56
 TEST(PsAssembler, BlankKeepsTheName)
 {
     radio::PsAssembler ps;
@@ -76,7 +76,7 @@ TEST(PsAssembler, BlankKeepsTheName)
 }
 
 /// Badly corrected or lost blocks and control codes carry no text.
-// uses-cert: stamp GOLD 1EDA-237D-6ECC-7844
+// uses-cert: stamp GOLD D720-0A47-25D9-2E6A
 TEST(PsAssembler, IgnoresBadBlocksAndControls)
 {
     radio::PsAssembler ps;
@@ -90,7 +90,7 @@ TEST(PsAssembler, IgnoresBadBlocksAndControls)
 }
 
 /// reset() forgets the name and what was half read.
-// uses-cert: stamp GOLD 7D6E-F117-5AF8-E7B7
+// uses-cert: stamp GOLD 6880-D4CF-1A1F-8716
 TEST(PsAssembler, ResetForgets)
 {
     radio::PsAssembler ps;
@@ -102,7 +102,7 @@ TEST(PsAssembler, ResetForgets)
 }
 
 /// Other groups are not a name.
-// uses-cert: stamp GOLD BF86-F0BB-188D-3224
+// uses-cert: stamp GOLD D83F-3509-DFAF-C8A9
 TEST(PsAssembler, IgnoresOtherGroups)
 {
     radio::PsAssembler ps;

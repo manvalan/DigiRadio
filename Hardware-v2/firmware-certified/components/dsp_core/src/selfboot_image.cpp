@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 33B9-25A3-689B-83F2
+// uses-cert: stamp-file GOLD 2071-F610-B1A5-FB7C
 /// @file
 /// Checks of the self boot image.
 
@@ -16,7 +16,7 @@ namespace {
 using Bytes = std::span<const std::uint8_t>;
 
 /// Where the footer starts: after the header and the block marked last.
-// uses-cert: stamp GOLD CEB8-0486-835B-5E96
+// uses-cert: stamp GOLD A682-21E0-AFF8-D055
 std::expected<std::size_t, U14Error> footerAt(Bytes image)
 {
     std::size_t at = kSelfBootHeaderBytes;
@@ -33,7 +33,7 @@ std::expected<std::size_t, U14Error> footerAt(Bytes image)
 }
 
 /// True when the footer holds the sum of all the words before it.
-// uses-cert: stamp GOLD 69B4-6F13-301E-4A6C
+// uses-cert: stamp GOLD 95A3-3198-2305-3BD9
 bool sumMatches(Bytes image, std::size_t footer)
 {
     std::uint64_t sum = 0;
@@ -48,7 +48,7 @@ bool sumMatches(Bytes image, std::size_t footer)
 
 }  // namespace
 
-// uses-cert: stamp GOLD FBBF-A573-E918-02AF
+// uses-cert: stamp GOLD A303-50B3-C431-F292
 std::expected<SelfBootImage, U14Error> SelfBootImage::parse(Bytes bytes)
 {
     if (bytes.size() != kSelfBootImageBytes

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B623-F95D-300F-B6E1
+// uses-cert: stamp-file GOLD A601-6787-8E9D-2AE3
 /// @file
 /// Host tests of the SPI over the writer cells, against a slave that watches
 /// the levels written to them.
@@ -19,10 +19,10 @@ using dsp::test::Buffer;
 
 /// A mode 0 slave behind the four cells: it samples data on each rising
 /// edge and answers with the bits of the reply after the command.
-// uses-cert: stamp GOLD 1CBF-AFBF-B140-098E
+// uses-cert: stamp GOLD 4989-80A8-D0DE-96A3
 class CellSlave : public dsp::IAdauBus {
 public:
-    // uses-cert: stamp GOLD 2AF6-BDFA-E713-5FCC
+    // uses-cert: stamp GOLD 41BE-AB28-BECD-E670
     std::expected<void, dsp::DspError> write(std::uint16_t address,
         std::span<const std::uint8_t> data) override
     {
@@ -38,7 +38,7 @@ public:
         return {};
     }
 
-    // uses-cert: stamp GOLD FB9D-02E3-8DE8-4F7C
+    // uses-cert: stamp GOLD B28B-594A-CFCE-8D96
     std::expected<void, dsp::DspError> read(
         std::uint16_t /*address*/, std::span<std::uint8_t> out) override
     {
@@ -62,7 +62,7 @@ public:
     std::size_t failAt = 0;
 
 private:
-    // uses-cert: stamp GOLD B291-1F43-FE93-8F8C
+    // uses-cert: stamp GOLD D667-59F3-4189-8640
     void clockIn()
     {
         if (edges % dsp::kByteBits == 0) {
@@ -73,7 +73,7 @@ private:
         ++edges;
     }
 
-    // uses-cert: stamp GOLD 28CF-4DD7-21CE-38F4
+    // uses-cert: stamp GOLD 1F5E-A131-BF27-642F
     std::uint8_t replyBit() const
     {
         const std::size_t bit = edges - 1 - commandBytes * dsp::kByteBits;
@@ -87,7 +87,7 @@ private:
 };
 
 /// The link over the slave.
-// uses-cert: stamp GOLD D307-9BCA-470C-FF36
+// uses-cert: stamp GOLD B0EF-5519-8190-61DF
 struct Wire {
     CellSlave slave;
     dsp::fakes::CallLog log;
@@ -98,7 +98,7 @@ struct Wire {
 }  // namespace
 
 /// Command and reply cross the wire bit by bit, and the select ends high.
-// uses-cert: stamp GOLD 60A4-CDC1-8D6E-A967
+// uses-cert: stamp GOLD 8457-BB13-0DD2-CA67
 TEST(CellSpiLink, ExchangesBytesMostSignificantBitFirst)
 {
     Wire wire;
@@ -115,7 +115,7 @@ TEST(CellSpiLink, ExchangesBytesMostSignificantBitFirst)
 }
 
 /// Every level change is followed by the settle wait of one sample.
-// uses-cert: stamp GOLD 0152-0D33-EAE9-42D8
+// uses-cert: stamp GOLD 9EB8-5EBD-21B8-3721
 TEST(CellSpiLink, WaitsAfterEveryLevelChange)
 {
     Wire wire;
@@ -125,7 +125,7 @@ TEST(CellSpiLink, WaitsAfterEveryLevelChange)
 }
 
 /// A bus error ends the transfer with the slave select raised.
-// uses-cert: stamp GOLD EB89-3E5C-4A3E-1B00
+// uses-cert: stamp GOLD BB24-A035-91DA-D2B0
 TEST(CellSpiLink, ABusErrorStillReleasesTheChip)
 {
     Wire wire;
@@ -137,7 +137,7 @@ TEST(CellSpiLink, ABusErrorStillReleasesTheChip)
 }
 
 /// The cells are those of the export of the writer project.
-// uses-cert: stamp GOLD 1C1A-8281-2ECE-C971
+// uses-cert: stamp GOLD C649-06A6-8AB9-E2D0
 TEST(CellSpiLink, UsesTheCellsOfTheWriterExport)
 {
     const Buffer text = dsp::test::fileBytes(EEPROM_WRITER_PARAM_PATH);

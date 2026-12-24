@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BA64-FDCE-4F19-03D0
+// uses-cert: stamp-file GOLD A88A-9F20-8134-BC45
 /// @file
 /// Host tests of the I2C bus interface, run through its fake.
 
@@ -28,14 +28,14 @@ constexpr I2cTimeout kTimeout = I2cTimeout::fixed(
 
 }  // namespace
 
-// uses-cert: stamp GOLD 05EB-0369-084A-6076
+// uses-cert: stamp GOLD 1A09-6866-EE5C-C099
 TEST(I2cBus, DefaultTimeoutIsFiftyMilliseconds)
 {
     EXPECT_EQ(platform::kI2cDefaultTimeout.value().value(),
               platform_test::kExpectedDefaultTimeoutMs);
 }
 
-// uses-cert: stamp GOLD 7B5E-2033-E836-2FCD
+// uses-cert: stamp GOLD 8B11-20CC-1DA1-5DB2
 TEST(I2cBus, ProbeOfPresentDeviceIsAcknowledged)
 {
     FakeI2cBus bus;
@@ -44,7 +44,7 @@ TEST(I2cBus, ProbeOfPresentDeviceIsAcknowledged)
         bus.probe(platform_test::kPresentAddress, kTimeout).has_value());
 }
 
-// uses-cert: stamp GOLD 0C58-FAB2-84B0-C68E
+// uses-cert: stamp GOLD 5EA0-B97F-1627-098B
 TEST(I2cBus, ProbeOfAbsentDeviceIsNacked)
 {
     FakeI2cBus bus;
@@ -53,7 +53,7 @@ TEST(I2cBus, ProbeOfAbsentDeviceIsNacked)
     EXPECT_EQ(status.error(), PlatformError::Nack);
 }
 
-// uses-cert: stamp GOLD 8955-4F81-A182-DF7B
+// uses-cert: stamp GOLD F994-CD1B-503C-0D64
 TEST(I2cBus, WriteReadReturnsRegistersSetByTheTest)
 {
     FakeI2cBus bus;
@@ -72,7 +72,7 @@ TEST(I2cBus, WriteReadReturnsRegistersSetByTheTest)
     EXPECT_EQ(reply, value);
 }
 
-// uses-cert: stamp GOLD E628-8B2C-81C8-BE3B
+// uses-cert: stamp GOLD 06B2-97E7-4494-109D
 TEST(I2cBus, WrittenValueReadsBackThroughWriteRead)
 {
     FakeI2cBus bus;
@@ -94,7 +94,7 @@ TEST(I2cBus, WrittenValueReadsBackThroughWriteRead)
     EXPECT_EQ(reply, expected);
 }
 
-// uses-cert: stamp GOLD D460-80D4-3A52-4667
+// uses-cert: stamp GOLD 5893-6424-871C-E93C
 TEST(I2cBus, ReadOfAbsentDeviceIsNackedWithoutByteCount)
 {
     FakeI2cBus bus;
@@ -105,7 +105,7 @@ TEST(I2cBus, ReadOfAbsentDeviceIsNackedWithoutByteCount)
     EXPECT_EQ(result.error(), PlatformError::Nack);
 }
 
-// uses-cert: stamp GOLD 4681-4124-975B-C265
+// uses-cert: stamp GOLD EAD4-FB39-78CB-94D3
 TEST(I2cBus, ForcedErrorPropagatesOnlyOnce)
 {
     FakeI2cBus bus;
@@ -120,7 +120,7 @@ TEST(I2cBus, ForcedErrorPropagatesOnlyOnce)
     EXPECT_EQ(bus.errorCount(), 1U);
 }
 
-// uses-cert: stamp GOLD 1135-3242-21C4-20C7
+// uses-cert: stamp GOLD 1B33-8413-3EE7-96BE
 TEST(I2cBus, ReplyBufferSmallerThanRegisterReturnsOnlyBufferSize)
 {
     FakeI2cBus bus;
@@ -141,7 +141,7 @@ TEST(I2cBus, ReplyBufferSmallerThanRegisterReturnsOnlyBufferSize)
     EXPECT_EQ(reply, expected);
 }
 
-// uses-cert: stamp GOLD 5B24-7452-E21A-EF01
+// uses-cert: stamp GOLD D2C7-9D37-97D8-747C
 TEST(I2cBus, CallLogRecordsEachTransferInOrder)
 {
     FakeI2cBus bus;

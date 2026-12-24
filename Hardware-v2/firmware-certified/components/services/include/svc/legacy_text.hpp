@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 70BD-787E-C82F-2DF3
+// uses-cert: stamp-file GOLD F54D-716E-FF7F-0310
 /// @file
 /// Text values of the JSON the legacy firmware stored.
 #pragma once

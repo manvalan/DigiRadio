@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1EEA-67A9-9A06-4521
+// uses-cert: stamp-file GOLD 67CA-FADA-2FC1-F791
 /// @file
 /// Fake OTA seam of the boot-shell tests. It answers from a FakeFlash, and
 /// every failure and every call is recorded in fields the tests set or read.
@@ -18,7 +18,7 @@
 namespace boot_shell_test {
 
 /// Failures the fake returns for the calls that read the partitions.
-// uses-cert: stamp GOLD 28D7-F28D-B0CF-5C19
+// uses-cert: stamp GOLD D3D5-57E8-3D20-2933
 struct PartitionFaults {
     /// Code returned by describePartition.
     boot_shell::EspCode describe = boot_shell::kEspOk;
@@ -31,7 +31,7 @@ struct PartitionFaults {
 };
 
 /// Failures the fake returns for the calls that write or change the board.
-// uses-cert: stamp GOLD 020F-E7E2-34B7-DC32
+// uses-cert: stamp GOLD B1A2-EB77-5FDB-CD1A
 struct WriteFaults {
     /// Code returned by beginSequentialWrite.
     boot_shell::EspCode begin = boot_shell::kEspOk;
@@ -53,7 +53,7 @@ struct WriteFaults {
 };
 
 /// How often each call was made, and which partition boot was set to.
-// uses-cert: stamp GOLD 7213-35D5-FA03-5529
+// uses-cert: stamp GOLD DD54-B1A9-70F1-FE7D
 struct OtaCalls {
     /// Calls to beginSequentialWrite.
     int begins = 0;
@@ -75,7 +75,7 @@ struct OtaCalls {
 };
 
 /// Everything the tests set and read on the fake OTA seam.
-// uses-cert: stamp GOLD 16B9-930E-1DDF-E08A
+// uses-cert: stamp GOLD CF9E-F343-2649-D1D2
 struct OtaState {
     /// Failures of the partition reads.
     PartitionFaults partitionFaults;
@@ -99,7 +99,7 @@ struct OtaState {
 
 /// Image state of the running firmware, read from the OTA state the fake
 /// owns. It is a base of the fake, so that the fake keeps within its size.
-// uses-cert: stamp GOLD 311A-0A3C-4AD9-F820
+// uses-cert: stamp GOLD BA50-CFBD-687D-8208
 class FakeImageState : public boot_shell::IEspImageStateApi {
 public:
     /// Reads the state the owner keeps; the owner outlives the reads.
@@ -115,7 +115,7 @@ private:
 
 /// OTA seam backed by a FakeFlash. Writes go into the flash bytes, so a test
 /// can see every byte that reached a partition.
-// uses-cert: stamp GOLD 4B8F-7030-9E4F-A600
+// uses-cert: stamp GOLD 732F-8366-F4C3-FF54
 class FakeEspOtaApi final : public boot_shell::IEspOtaApi,
                             public FakeImageState {
 public:

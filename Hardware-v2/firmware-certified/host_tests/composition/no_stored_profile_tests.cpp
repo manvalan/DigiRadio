@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C064-3D8D-4209-7DBE
+// uses-cert: stamp-file GOLD 20E2-30F9-FECC-F443
 /// @file
 /// The stand-in of the saved audio profile.
 #include <gtest/gtest.h>
@@ -8,7 +8,7 @@
 namespace {
 
 // NOLINTNEXTLINE
-// uses-cert: stamp GOLD 446A-8B1B-0DCE-5B5C
+// uses-cert: stamp GOLD 6F62-99EA-69B3-DF3C
 TEST(NoStoredProfile, HasNothingToApplyAgainSoARecallGoesOn)
 {
     composition::NoStoredProfile profile;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C12A-05FD-3085-6855
+// uses-cert: stamp-file GOLD 3BC4-DC8F-0F7F-C219
 /// @file
 /// The legacy list read station by station.
 
@@ -19,7 +19,7 @@ namespace svc {
 namespace {
 
 /// Adds the station of the object, or counts it as skipped.
-// uses-cert: stamp GOLD 467C-1FB3-7F71-F86B
+// uses-cert: stamp GOLD 3A15-C7E3-9FD5-D2CB
 void importObject(std::string_view object, LegacyImport& import)
 {
     auto station = readLegacyStation(object);
@@ -33,7 +33,7 @@ void importObject(std::string_view object, LegacyImport& import)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 4D2C-4D0F-7413-5F55
+// uses-cert: stamp GOLD 19A8-462C-3B22-C589
 std::expected<LegacyImport, LegacyDecodeError> LegacyStationsCodec::decode(
     std::string_view json)
 {

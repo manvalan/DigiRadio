@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 215E-9CE4-55FD-1522
+// uses-cert: stamp-file GOLD 67DA-DDFF-7674-C9B7
 /// @file
 /// Timeline that reads the BOOT button in the recovery window and decides
 /// whether the user asked for the safe image.
@@ -21,7 +21,7 @@ enum class ButtonAction { None, Waiting, GoToSafe };
 ///
 /// The elapsed time given to sample() counts from the start of the window,
 /// which is the boot.
-// uses-cert: stamp GOLD 744C-6ADC-B884-07EF
+// uses-cert: stamp GOLD 2843-3DC1-D859-DC0E
 class RecoveryButtonTimeline {
 public:
     /// Sets the window in which a press must start and the time it must be

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0FBB-3CC0-323A-87E4
+// uses-cert: stamp-file GOLD 2C42-333C-31A7-6A2B
 /// @file
 /// Wait for the clear-to-send flag of the Si4684.
 #pragma once
@@ -14,7 +14,7 @@
 namespace radio {
 
 /// Polls the status of the chip until it is ready for the next command.
-// uses-cert: stamp GOLD 13CB-191D-D917-7871
+// uses-cert: stamp GOLD AE1A-05A4-4AEC-7414
 class CtsWaiter {
 public:
     /// The references must outlive the waiter. intb may be null: the line

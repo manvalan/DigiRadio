@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4D3D-E9FC-3A1A-1CE4
+// uses-cert: stamp-file GOLD 2766-E1DC-FDF1-F735
 /// @file
 /// In-memory fakes of the sinks, readers, controls and sources of the boot
 /// path, shared by the host tests.
@@ -39,44 +39,44 @@
 namespace fakes {
 
 /// Firmware image sink that stores nothing and can fail at a chosen step.
-// uses-cert: stamp GOLD F765-9AC3-0E64-0147
+// uses-cert: stamp GOLD 60F4-D520-464C-B658
 class FakeOtaSink : public boot::IOtaSink {
 public:
     /// Steps of a transfer at which the sink can be made to fail.
     enum class FailAt { Never, Begin, Write, Finish };
 
     /// Binds the sink to the shared call log.
-    // uses-cert: stamp GOLD 8939-3001-6199-57BA
+    // uses-cert: stamp GOLD 5508-3321-BB9E-73D0
     explicit FakeOtaSink(CallLog& log) noexcept : log_(log) {}
 
     /// Makes the sink fail at the given step.
-    // uses-cert: stamp GOLD 5AC1-2238-64F3-0FC5
+    // uses-cert: stamp GOLD F466-86AF-CF48-A45E
     void failAt(FailAt step) noexcept { failAt_ = step; }
 
     /// Slot the sink was asked to begin, when it was.
-    // uses-cert: stamp GOLD E8BC-ADC6-AD85-2D00
+    // uses-cert: stamp GOLD 0196-8F11-61FA-65DF
     [[nodiscard]] std::optional<std::uint8_t> beganSlot() const noexcept
     {
         return begunSlot_;
     }
 
     /// Bytes stored so far.
-    // uses-cert: stamp GOLD A134-06D6-367D-8C6C
+    // uses-cert: stamp GOLD 7CA3-A610-6D5F-7DBB
     [[nodiscard]] std::size_t storedBytes() const noexcept
     {
         return stored_;
     }
 
     /// True once finish() has succeeded.
-    // uses-cert: stamp GOLD 17FB-8219-8F63-EEDF
+    // uses-cert: stamp GOLD 80DD-3ABD-BDC5-2FEC
     [[nodiscard]] bool finished() const noexcept { return finished_; }
 
     /// True once abort() has been called.
-    // uses-cert: stamp GOLD 21C3-8AAF-8F84-E8EE
+    // uses-cert: stamp GOLD 6F59-01E7-941F-2DB3
     [[nodiscard]] bool aborted() const noexcept { return aborted_; }
 
     /// Prepares the slot; fails when the sink is set to fail at begin.
-    // uses-cert: stamp GOLD B447-3EE1-4F91-6256
+    // uses-cert: stamp GOLD E2CC-F939-F5A4-3990
     std::expected<void, boot::SinkError> begin(
         boot::SlotNumber slot, core::Size<core::bytes> size) override
     {
@@ -90,7 +90,7 @@ public:
     }
 
     /// Stores one block; fails when the sink is set to fail at write.
-    // uses-cert: stamp GOLD EA3C-247F-D16E-341C
+    // uses-cert: stamp GOLD CF17-2A24-FDD1-90A5
     std::expected<void, boot::SinkError> write(
         std::span<const std::uint8_t> block) override
     {
@@ -103,7 +103,7 @@ public:
     }
 
     /// Completes the image; fails when the sink is set to fail at finish.
-    // uses-cert: stamp GOLD D2BD-E437-F657-3652
+    // uses-cert: stamp GOLD F77F-53D8-1957-A70A
     std::expected<void, boot::SinkError> finish() override
     {
         log_.record("sink.finish");
@@ -115,7 +115,7 @@ public:
     }
 
     /// Gives up the image.
-    // uses-cert: stamp GOLD E450-6501-2A7A-C4C0
+    // uses-cert: stamp GOLD 051A-102B-96B0-FB14
     void abort() noexcept override
     {
         log_.record("sink.abort");
@@ -132,11 +132,11 @@ private:
 };
 
 /// Request body with a declared length, served in fixed-size blocks.
-// uses-cert: stamp GOLD BE94-CF62-4F61-F555
+// uses-cert: stamp GOLD EE71-6E4D-C29B-AB17
 class FakeBodyReader : public boot::IBodyReader {
 public:
     /// Declares a body of the given length, carrying the given bytes.
-    // uses-cert: stamp GOLD 445C-4A24-1E8F-D18E
+    // uses-cert: stamp GOLD 8553-0115-719B-35FC
     FakeBodyReader(std::size_t declared, std::size_t available,
                    std::size_t blockBytes)
         : declared_(declared),
@@ -144,18 +144,18 @@ public:
           blockBytes_(blockBytes) {}
 
     /// Makes every read fail once this many bytes have been served.
-    // uses-cert: stamp GOLD A7FC-3203-0D2B-7850
+    // uses-cert: stamp GOLD 28EC-A115-B125-874F
     void failAfter(std::size_t bytes) noexcept { failAfter_ = bytes; }
 
     /// Declared length of the body in bytes.
-    // uses-cert: stamp GOLD 4656-2D64-BDAB-2EF3
+    // uses-cert: stamp GOLD 5CAF-60C7-6342-F797
     [[nodiscard]] core::Size<core::bytes> contentLength() const override
     {
         return boot::byteSize(declared_);
     }
 
     /// Reads the next block of the body.
-    // uses-cert: stamp GOLD 0C33-AA47-8AC7-78F0
+    // uses-cert: stamp GOLD E53A-23F9-40FC-43CB
     [[nodiscard]] std::expected<void, boot::BootError> readChunk() override
     {
         if (failAfter_ && offset_ >= *failAfter_) {
@@ -171,14 +171,14 @@ public:
     }
 
     /// Block read by the last readChunk().
-    // uses-cert: stamp GOLD 76FD-ED53-7244-71D8
+    // uses-cert: stamp GOLD F11E-6F04-45F1-8E32
     [[nodiscard]] std::span<const std::uint8_t> chunk() const override
     {
         return block_;
     }
 
     /// True once every byte the body carries has been read.
-    // uses-cert: stamp GOLD 65DE-9EA8-399A-2B05
+    // uses-cert: stamp GOLD 86FC-A62D-0427-E6BB
     [[nodiscard]] bool atEnd() const override
     {
         return offset_ >= body_.size();
@@ -194,27 +194,27 @@ private:
 };
 
 /// Boot control that records each command and can refuse some of them.
-// uses-cert: stamp GOLD 3782-0D15-C562-3427
+// uses-cert: stamp GOLD 3D16-46E2-2A8A-4AFA
 class FakeBootControl : public boot::IBootControl {
 public:
     /// Binds the control to the shared call log.
-    // uses-cert: stamp GOLD BCC8-27DC-EF13-9A80
+    // uses-cert: stamp GOLD 15E8-F268-EEA5-0900
     explicit FakeBootControl(CallLog& log) noexcept : log_(log) {}
 
     /// Makes selectSlot() fail.
-    // uses-cert: stamp GOLD 17E8-C670-E13D-F62F
+    // uses-cert: stamp GOLD F5F0-D570-6808-437B
     void failSelect() noexcept { selectFails_ = true; }
 
     /// Makes confirmRunning() fail.
-    // uses-cert: stamp GOLD 115E-CBD1-F356-29A2
+    // uses-cert: stamp GOLD 0F99-FC38-A5CB-9841
     void failConfirm() noexcept { confirmFails_ = true; }
 
     /// Makes rejectRunning() fail.
-    // uses-cert: stamp GOLD 6436-59F8-0F0F-CA78
+    // uses-cert: stamp GOLD 2660-AA91-8F08-99AE
     void failReject() noexcept { rejectFails_ = true; }
 
     /// Makes the slot with the given index the one booted next.
-    // uses-cert: stamp GOLD 3BA0-25F5-1804-EB40
+    // uses-cert: stamp GOLD 41C2-3F7B-4FFD-E7AE
     std::expected<void, boot::BootError> selectSlot(
         boot::SlotNumber number) override
     {
@@ -226,7 +226,7 @@ public:
     }
 
     /// Confirms the running image.
-    // uses-cert: stamp GOLD 3EC0-39E1-5DB6-91F1
+    // uses-cert: stamp GOLD EC4D-E5F9-0A52-041F
     std::expected<void, boot::BootError> confirmRunning() override
     {
         log_.record("control.confirm");
@@ -237,7 +237,7 @@ public:
     }
 
     /// Rejects the running image.
-    // uses-cert: stamp GOLD 2309-31D3-443A-5F8F
+    // uses-cert: stamp GOLD CBD7-B539-5B87-7CAD
     std::expected<void, boot::BootError> rejectRunning() override
     {
         log_.record("control.reject");
@@ -248,7 +248,7 @@ public:
     }
 
     /// Reboots the board.
-    // uses-cert: stamp GOLD 0EAE-70C0-CAAE-8365
+    // uses-cert: stamp GOLD F96D-B1B0-D81B-43E8
     void restart() override
     {
         log_.record("control.restart");
@@ -256,14 +256,14 @@ public:
     }
 
     /// Sets what has been done about a restart.
-    // uses-cert: stamp GOLD 8A97-AD4F-3B2F-803E
+    // uses-cert: stamp GOLD FC08-B41C-E796-EBDA
     void setRestartState(boot::RestartState state) noexcept
     {
         restartState_ = state;
     }
 
     /// Scheduled once restart() has been asked, or what the test set.
-    // uses-cert: stamp GOLD 3A6D-193F-D46E-2519
+    // uses-cert: stamp GOLD 75E8-CDC0-3A7D-CBCC
     [[nodiscard]] boot::RestartState restartState() const noexcept override
     {
         return restartState_;
@@ -278,18 +278,18 @@ private:
 };
 
 /// Health source that returns a fixed report, set by the test.
-// uses-cert: stamp GOLD 95E9-E7A6-4479-A571
+// uses-cert: stamp GOLD 5873-11DE-5335-5AF2
 class FakeHealthSource : public boot::IHealthSource {
 public:
     /// Sets the report the source returns from now on.
-    // uses-cert: stamp GOLD 82F1-5F9E-16E8-8200
+    // uses-cert: stamp GOLD B541-B055-54E2-958D
     void setReport(const boot::HealthReport& report) noexcept
     {
         report_ = report;
     }
 
     /// Current health report.
-    // uses-cert: stamp GOLD 8881-ED72-A3DC-A65D
+    // uses-cert: stamp GOLD 3037-E2E3-A9A9-29AD
     [[nodiscard]] boot::HealthReport report() const override
     {
         return report_;
@@ -300,29 +300,29 @@ private:
 };
 
 /// Self-test source that returns a fixed report, set by the test.
-// uses-cert: stamp GOLD E8BF-4251-EAA2-68BF
+// uses-cert: stamp GOLD 6E12-A43C-070F-6209
 class FakeSelfTestSource : public boot::ISelfTestSource {
 public:
     /// Sets the report the source returns from now on.
-    // uses-cert: stamp GOLD FF97-77AC-3594-0962
+    // uses-cert: stamp GOLD 2379-48DB-0EFF-F7C1
     void setReport(const boot::SelfTestReport& report) noexcept
     {
         report_ = report;
     }
 
     /// Current self-test report.
-    // uses-cert: stamp GOLD EB7A-6C4E-D5AF-E588
+    // uses-cert: stamp GOLD BF68-3DC1-C5BF-8CC2
     [[nodiscard]] boot::SelfTestReport report() const override
     {
         return report_;
     }
 
     /// Counts one recheck asked by the confirm cycle or the confirm task.
-    // uses-cert: stamp GOLD D4AB-6042-6831-186E
+    // uses-cert: stamp GOLD 1D30-2844-1153-731A
     void recheck() noexcept { ++rechecks_; }
 
     /// Number of rechecks asked so far.
-    // uses-cert: stamp GOLD 088C-B5BA-87C6-411C
+    // uses-cert: stamp GOLD D51C-AD47-4D30-6E0A
     [[nodiscard]] std::size_t rechecks() const noexcept { return rechecks_; }
 
 private:
@@ -331,15 +331,15 @@ private:
 };
 
 /// Wi-Fi station that records each connect request.
-// uses-cert: stamp GOLD 9BD0-AB5A-0AC6-905D
+// uses-cert: stamp GOLD 9349-4865-A1FA-CA2E
 class FakeWifi : public boot::IWifi {
 public:
     /// Binds the station to the shared call log.
-    // uses-cert: stamp GOLD 169A-8EC3-C915-B2F3
+    // uses-cert: stamp GOLD D703-CEAA-A176-8A2B
     explicit FakeWifi(CallLog& log) noexcept : log_(log) {}
 
     /// Records the request to join the network.
-    // uses-cert: stamp GOLD F694-5694-966D-A43B
+    // uses-cert: stamp GOLD AF47-2BA2-DF5E-131C
     std::expected<void, boot::BootError> connect(
         const boot::WifiCredentials& credentials) override
     {
@@ -349,22 +349,22 @@ public:
     }
 
     /// Gives the station an address.
-    // uses-cert: stamp GOLD D864-EDEB-CA67-AC85
+    // uses-cert: stamp GOLD FD1B-5B38-D82D-3439
     void joinNetwork() noexcept { link_ = boot::NetworkReach::Online; }
 
     /// Takes the address away.
-    // uses-cert: stamp GOLD 49A1-1B1D-FE17-6135
+    // uses-cert: stamp GOLD DCEB-76CC-9ABC-901E
     void loseNetwork() noexcept { link_ = boot::NetworkReach::Offline; }
 
     /// Connected only after joinNetwork().
-    // uses-cert: stamp GOLD 7F36-38B2-2D1C-B8C4
+    // uses-cert: stamp GOLD 4E9B-24DF-9D62-6042
     [[nodiscard]] bool isConnected() const override
     {
         return link_ == boot::NetworkReach::Online;
     }
 
     /// No address: the fake does not model the link.
-    // uses-cert: stamp GOLD 316E-17A6-3BFC-1EC1
+    // uses-cert: stamp GOLD DAF0-8BE9-6EBD-2649
     [[nodiscard]] std::string ipAddress() const override { return {}; }
 
 private:
@@ -374,18 +374,18 @@ private:
 
 /// Stored ways into the board: what the test says, and how often it was
 /// asked.
-// uses-cert: stamp GOLD CFAE-3431-6B24-9662
+// uses-cert: stamp GOLD D7DD-6B3A-A269-7B1A
 class FakeWaysIn : public boot::IStoredWaysIn {
 public:
     /// What look() answers.
     boot::WaysIn held = boot::WaysIn::Some;
 
     /// Records the question.
-    // uses-cert: stamp GOLD 6558-943E-CD22-CC4D
+    // uses-cert: stamp GOLD AEF5-476E-D574-0631
     explicit FakeWaysIn(CallLog& log) noexcept : log_(log) {}
 
     /// The held answer.
-    // uses-cert: stamp GOLD 62D4-5108-9F1D-A6CE
+    // uses-cert: stamp GOLD B850-0902-5C1F-0331
     [[nodiscard]] boot::WaysIn look() const override
     {
         log_.record("waysIn.look");
@@ -397,19 +397,19 @@ private:
 };
 
 /// Network stack that records each start.
-// uses-cert: stamp GOLD 8630-3921-6397-445D
+// uses-cert: stamp GOLD 5BFD-2666-552F-F0E0
 class FakeNetworkStack : public boot::INetworkStack {
 public:
     /// Binds the stack to the shared call log.
-    // uses-cert: stamp GOLD 61A1-E671-A352-70A5
+    // uses-cert: stamp GOLD 93CA-85E1-640A-B0ED
     explicit FakeNetworkStack(CallLog& log) noexcept : log_(log) {}
 
     /// Makes every later start fail.
-    // uses-cert: stamp GOLD C822-C5E0-AB9D-7250
+    // uses-cert: stamp GOLD C4A1-9B4A-729B-ECAE
     void failStart() noexcept { failing_ = true; }
 
     /// Records the start.
-    // uses-cert: stamp GOLD B679-5332-B8BB-8D5A
+    // uses-cert: stamp GOLD C5DA-A931-6004-D98A
     std::expected<void, boot::BootError> start() override
     {
         log_.record("stack.start");
@@ -425,24 +425,24 @@ private:
 };
 
 /// Source of the safe Wi-Fi credentials that records each read.
-// uses-cert: stamp GOLD E2FB-EFE7-5C43-33BA
+// uses-cert: stamp GOLD 4197-C61F-606E-7032
 class FakeCredentialSource : public boot::IWifiCredentialSource {
 public:
     /// Binds the source to the shared call log.
-    // uses-cert: stamp GOLD 12C3-B34D-7C27-CC51
+    // uses-cert: stamp GOLD FEAC-258C-7650-4A37
     explicit FakeCredentialSource(CallLog& log) noexcept : log_(log) {}
 
     /// Makes the source report that no credentials are stored.
-    // uses-cert: stamp GOLD 80B6-0483-5465-6AB8
+    // uses-cert: stamp GOLD F5E9-03F7-19C0-AC41
     void setMissing() noexcept { failure_ = boot::CredError::SsidEmpty; }
 
     /// Makes every read fail with the given error.
-    // uses-cert: stamp GOLD 8904-69B3-DE9B-13C1
+    // uses-cert: stamp GOLD 4150-CE90-20EA-2B49
     void failWith(boot::CredError error) noexcept { failure_ = error; }
 
     /// Reads the stored credentials, which are logged.
     [[nodiscard]] std::expected<boot::WifiCredentials, boot::CredError>
-    // uses-cert: stamp GOLD 3CCE-0D94-1E41-3698
+    // uses-cert: stamp GOLD 581F-4B5E-6937-581C
     read() const override
     {
         log_.record("credentials.read");
@@ -459,19 +459,19 @@ private:
 };
 
 /// HTTP listener that records when it starts.
-// uses-cert: stamp GOLD C737-C4F9-E3E6-D127
+// uses-cert: stamp GOLD BC87-4CBE-B054-73C7
 class FakeHttpListener : public boot::IHttpListener {
 public:
     /// Binds the listener to the shared call log.
-    // uses-cert: stamp GOLD E64A-555B-8921-A819
+    // uses-cert: stamp GOLD 5E72-2E44-F502-7CF7
     explicit FakeHttpListener(CallLog& log) noexcept : log_(log) {}
 
     /// Makes every later start fail with ListenFailed.
-    // uses-cert: stamp GOLD C178-6DBC-B241-6AAE
+    // uses-cert: stamp GOLD 05C2-AFF5-238B-9040
     void failStart() noexcept { failing_ = true; }
 
     /// Starts listening; the start is logged.
-    // uses-cert: stamp GOLD 0DE0-6062-0B57-563A
+    // uses-cert: stamp GOLD 8E29-F6B4-9BF5-A92A
     std::expected<void, boot::BootError> start() override
     {
         log_.record("http.start");

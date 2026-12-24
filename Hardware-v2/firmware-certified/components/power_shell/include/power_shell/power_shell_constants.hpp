@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B950-DC90-ACC8-C17A
+// uses-cert: stamp-file GOLD D818-7273-5F36-145E
 /// @file
 /// Names and values of what the power chapter stores in NVS. Values only.
 #pragma once

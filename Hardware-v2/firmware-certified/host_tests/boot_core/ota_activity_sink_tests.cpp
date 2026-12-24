@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 411B-BC1B-81A8-F989
+// uses-cert: stamp-file GOLD B99C-283A-36CB-DA4A
 /// @file
 /// Host tests of the sink that tells whether an update is running.
 
@@ -15,7 +15,7 @@
 namespace {
 
 /// What the inner sink was asked.
-// uses-cert: stamp GOLD 7D2D-68F7-27BB-B2B0
+// uses-cert: stamp GOLD 76CC-AD15-8187-4561
 struct InnerLog {
     /// Blocks written.
     int writes{0};
@@ -26,19 +26,19 @@ struct InnerLog {
 };
 
 /// An inner sink that accepts everything, or refuses begin.
-// uses-cert: stamp GOLD AAF8-FAC2-EE13-CBB0
+// uses-cert: stamp GOLD B4C4-BA97-92F1-F54E
 class InnerSink final : public boot::IOtaSink {
 public:
     /// Records the calls in the log, which outlives the sink.
-    // uses-cert: stamp GOLD E915-D136-D8CD-2C65
+    // uses-cert: stamp GOLD A321-E47B-D0ED-A2B8
     explicit InnerSink(InnerLog& log) noexcept : log_(log) {}
 
     /// Makes begin fail.
-    // uses-cert: stamp GOLD B697-111B-7485-A197
+    // uses-cert: stamp GOLD 8202-6A20-1B20-A0D2
     void refuseBegin() noexcept { refuse_ = true; }
 
     /// Accepts, or refuses when told to.
-    // uses-cert: stamp GOLD 80E3-07CE-0A61-AD08
+    // uses-cert: stamp GOLD 8199-67B8-1352-BC4F
     std::expected<void, boot::SinkError> begin(boot::SlotNumber,
                                                core::Size<core::bytes>) override
     {
@@ -49,7 +49,7 @@ public:
     }
 
     /// Counts the write.
-    // uses-cert: stamp GOLD 9925-A422-AA76-17DB
+    // uses-cert: stamp GOLD B733-B864-CA4D-EB7F
     std::expected<void, boot::SinkError> write(
         std::span<const std::uint8_t>) override
     {
@@ -58,7 +58,7 @@ public:
     }
 
     /// Counts the finish.
-    // uses-cert: stamp GOLD B3E4-921E-7B55-75D8
+    // uses-cert: stamp GOLD 8683-59A5-C409-23F6
     std::expected<void, boot::SinkError> finish() override
     {
         ++log_.finishes;
@@ -66,7 +66,7 @@ public:
     }
 
     /// Counts the abort.
-    // uses-cert: stamp GOLD 5B39-433E-C569-83B2
+    // uses-cert: stamp GOLD 64B1-989E-1040-3778
     void abort() noexcept override { ++log_.aborts; }
 
 private:
@@ -81,7 +81,7 @@ constexpr core::Size<core::bytes> kOneByte{1};
 }  // namespace
 
 /// Before any image there is no update.
-// uses-cert: stamp GOLD 3AC6-298B-76E2-985A
+// uses-cert: stamp GOLD 91F5-0B61-D4ED-EE74
 TEST(OtaActivitySink, NothingRunsAtFirst)
 {
     InnerLog log;
@@ -91,7 +91,7 @@ TEST(OtaActivitySink, NothingRunsAtFirst)
 }
 
 /// An accepted begin starts the update and a finish ends it.
-// uses-cert: stamp GOLD 680C-7D3A-B27F-0B63
+// uses-cert: stamp GOLD 5BD7-E776-81FF-2CCD
 TEST(OtaActivitySink, AcceptedBeginRunsUntilFinish)
 {
     InnerLog log;
@@ -105,7 +105,7 @@ TEST(OtaActivitySink, AcceptedBeginRunsUntilFinish)
 }
 
 /// An abort ends the update.
-// uses-cert: stamp GOLD 25C9-3A94-25CE-32C3
+// uses-cert: stamp GOLD C4D4-9B17-A48E-8845
 TEST(OtaActivitySink, AbortEndsTheUpdate)
 {
     InnerLog log;
@@ -118,7 +118,7 @@ TEST(OtaActivitySink, AbortEndsTheUpdate)
 }
 
 /// A refused begin starts nothing and reports the refusal.
-// uses-cert: stamp GOLD D64B-8E98-7AFB-6B7A
+// uses-cert: stamp GOLD D1CF-214F-45BF-7B91
 TEST(OtaActivitySink, RefusedBeginStartsNothing)
 {
     InnerLog log;
@@ -132,7 +132,7 @@ TEST(OtaActivitySink, RefusedBeginStartsNothing)
 }
 
 /// A block goes to the inner sink and the update keeps running.
-// uses-cert: stamp GOLD 0B3C-6FC5-64BC-AE41
+// uses-cert: stamp GOLD 2D39-6867-0433-EACB
 TEST(OtaActivitySink, WritesGoToTheInnerSink)
 {
     InnerLog log;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AD89-8158-5DEE-E969
+// uses-cert: stamp-file GOLD 405E-251B-A4CB-0241
 /// @file
 /// The chosen volume, read from what is remembered.
 #pragma once
@@ -9,7 +9,7 @@
 namespace compose {
 
 /// The one place of the listener's volume is the playback memory.
-// uses-cert: stamp GOLD 9D12-AAC4-1563-2314
+// uses-cert: stamp GOLD 86CA-0B58-1510-913B
 class ChosenVolumeView final : public svc::IChosenVolume {
 public:
     /// The view must outlive this.

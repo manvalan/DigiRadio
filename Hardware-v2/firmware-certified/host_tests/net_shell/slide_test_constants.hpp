@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 886F-B4BB-EF60-8457
+// uses-cert: stamp-file GOLD 3A2B-F148-9ECE-41F5
 /// @file
 /// Numbers of the slide tests.
 #pragma once

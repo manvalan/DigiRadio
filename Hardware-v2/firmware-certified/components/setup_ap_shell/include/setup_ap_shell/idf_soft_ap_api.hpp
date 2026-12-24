@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0A24-89FE-CCA4-433F
+// uses-cert: stamp-file GOLD 9FA5-30E9-5F23-0AF2
 /// @file
 /// ESP-IDF implementation of the access point seam. Compiled for the target
 /// only.
@@ -10,7 +10,7 @@ namespace setup_ap_shell {
 
 /// Drives the ESP-IDF access point. The driver is initialised by the station,
 /// which must have been started before any of these calls but the first.
-// uses-cert: stamp GOLD B377-83A4-7CFE-115A
+// uses-cert: stamp GOLD F515-552E-1469-8EF6
 class IdfSoftApApi final : public IEspSoftApApi {
 public:
     /// Creates the access point interface with its default address, once.

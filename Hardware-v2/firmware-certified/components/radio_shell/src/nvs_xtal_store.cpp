@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B747-8EF1-68DE-03A9
+// uses-cert: stamp-file GOLD B7AB-1A81-AFCD-C751
 /// @file
 /// The crystal record in NVS.
 
@@ -15,7 +15,7 @@ namespace radio_shell {
 namespace {
 
 /// What a failed read says about the record.
-// uses-cert: stamp GOLD E492-287B-1B60-B643
+// uses-cert: stamp GOLD 23D6-C24B-B05E-8D40
 radio::RecordState stateOf(boot_shell::BlobError error) noexcept
 {
     return error == boot_shell::BlobError::TooLarge
@@ -25,13 +25,13 @@ radio::RecordState stateOf(boot_shell::BlobError error) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 0596-ACC5-1F20-B4CF
+// uses-cert: stamp GOLD 43A9-1D49-FDEB-5817
 NvsXtalStore::NvsXtalStore(boot_shell::IEspNvsApi& nvs) noexcept
     : blobs_(nvs, boot_shell::kRadioNamespace)
 {
 }
 
-// uses-cert: stamp GOLD 7DED-BC70-2A9C-0915
+// uses-cert: stamp GOLD B549-D8C7-8F8C-306D
 radio::RecordRead NvsXtalStore::read() const noexcept
 {
     radio::XtalRecordBytes bytes{};
@@ -45,7 +45,7 @@ radio::RecordRead NvsXtalStore::read() const noexcept
     return radio::decodeXtalRecord(std::span(bytes).first(**size));
 }
 
-// uses-cert: stamp GOLD D62D-44DE-AD72-B9AF
+// uses-cert: stamp GOLD 4B2D-FC63-3201-9FAC
 std::expected<void, radio::XtalError> NvsXtalStore::save(
     const radio::PowerUpParams& params) noexcept
 {

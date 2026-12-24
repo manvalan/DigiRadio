@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ED47-3A35-4719-C955
+// uses-cert: stamp-file GOLD 5C9D-1EC1-1021-F4CA
 /// @file
 /// Where the charge stops and starts again, as Michele decided on 24/12: the
 /// cell is kept below full to last longer. The BQ25896 knows only the

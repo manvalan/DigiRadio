@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 102F-882B-E835-2E39
+// uses-cert: stamp-file GOLD 1B6E-79FE-E158-132D
 /// @file
 /// Host tests of the recovery endpoint that boots the safe image on request.
 
@@ -26,7 +26,7 @@ constexpr std::uint8_t kSecondSlot = 1;
 constexpr char kRestartingBody[] = "{\"status\":\"restarting\"}";
 
 /// Request of the given method to the recovery path.
-// uses-cert: stamp GOLD D5D9-C0C8-86F7-EE2C
+// uses-cert: stamp GOLD FBCA-9FF3-9386-3655
 boot::HttpRequest requestWith(boot::HttpMethod method)
 {
     return boot::HttpRequest{method, boot::kRecoveryPath, {}};
@@ -35,15 +35,15 @@ boot::HttpRequest requestWith(boot::HttpMethod method)
 }  // namespace
 
 /// Fixture of the recovery endpoint on a board whose slots the test sets up.
-// uses-cert: stamp GOLD 8D51-FD18-AA38-1717
+// uses-cert: stamp GOLD 4BA8-3418-0BF8-7928
 class RecoveryEndpointTest : public ::testing::Test {
 protected:
     /// Board in which the production image runs and the safe image is idle.
-    // uses-cert: stamp GOLD D541-4F72-2246-B233
+    // uses-cert: stamp GOLD FBD9-29F9-CDEE-0C72
     void setUpSafeIdle() { fakes::arrangeProductionRunningBesideSafe(slots_); }
 
     /// Sends a POST to the recovery path.
-    // uses-cert: stamp GOLD BE7F-5DF5-9943-A54B
+    // uses-cert: stamp GOLD 9695-CF2C-3428-5A7E
     boot::HttpResponse post()
     {
         return endpoint_.handle(requestWith(boot::HttpMethod::Post));
@@ -56,7 +56,7 @@ protected:
 };
 
 /// With an idle safe image, the board boots it and restarts after the answer.
-// uses-cert: stamp GOLD E2D3-0C5B-6A01-67EC
+// uses-cert: stamp GOLD E2BE-F547-9ECC-B505
 TEST_F(RecoveryEndpointTest, IdleSafeImageIsBootedAndRestarts)
 {
     setUpSafeIdle();
@@ -68,7 +68,7 @@ TEST_F(RecoveryEndpointTest, IdleSafeImageIsBootedAndRestarts)
 }
 
 /// With no safe image on the flash the answer is 409 and nothing boots.
-// uses-cert: stamp GOLD BC46-D18C-73A1-320F
+// uses-cert: stamp GOLD D150-2C81-0DFE-11D3
 TEST_F(RecoveryEndpointTest, NoSafeImageIsConflict)
 {
     slots_.setRunning(kFirstSlot);
@@ -84,7 +84,7 @@ TEST_F(RecoveryEndpointTest, NoSafeImageIsConflict)
 }
 
 /// The safe image that already runs is not booted again.
-// uses-cert: stamp GOLD EE7F-9EE6-C94D-170D
+// uses-cert: stamp GOLD 795E-A91D-024C-B3AA
 TEST_F(RecoveryEndpointTest, RunningSafeImageIsNotBootedAgain)
 {
     slots_.setRunning(kSecondSlot);
@@ -95,7 +95,7 @@ TEST_F(RecoveryEndpointTest, RunningSafeImageIsNotBootedAgain)
 }
 
 /// A slot that cannot be read gives 500 and nothing boots.
-// uses-cert: stamp GOLD 5947-98B8-8797-A595
+// uses-cert: stamp GOLD A8A7-28A1-5EC5-F30B
 TEST_F(RecoveryEndpointTest, UnreadableSlotIsInternalError)
 {
     setUpSafeIdle();
@@ -106,7 +106,7 @@ TEST_F(RecoveryEndpointTest, UnreadableSlotIsInternalError)
 }
 
 /// A refused slot selection gives 500 and no restart.
-// uses-cert: stamp GOLD 7A05-0E7B-0834-8697
+// uses-cert: stamp GOLD 0E2C-05D8-B89D-18E9
 TEST_F(RecoveryEndpointTest, FailedSelectionIsInternalErrorWithoutRestart)
 {
     setUpSafeIdle();
@@ -117,7 +117,7 @@ TEST_F(RecoveryEndpointTest, FailedSelectionIsInternalErrorWithoutRestart)
 }
 
 /// Only POST asks for the safe image; any other method is not served.
-// uses-cert: stamp GOLD 152C-2A43-654C-0E7D
+// uses-cert: stamp GOLD 1806-A8C9-5998-DA59
 TEST_F(RecoveryEndpointTest, GetIsNotServed)
 {
     setUpSafeIdle();
@@ -129,7 +129,7 @@ TEST_F(RecoveryEndpointTest, GetIsNotServed)
 }
 
 /// A PUT does not ask for the safe image.
-// uses-cert: stamp GOLD 939D-49B8-1F28-1AC1
+// uses-cert: stamp GOLD C5FB-E737-F43A-9AE6
 TEST_F(RecoveryEndpointTest, PutIsNotServed)
 {
     setUpSafeIdle();
@@ -142,7 +142,7 @@ TEST_F(RecoveryEndpointTest, PutIsNotServed)
 
 /// With a restart pending, the safe image is not selected and no second
 /// restart is asked.
-// uses-cert: stamp GOLD FD09-41E1-D402-DC20
+// uses-cert: stamp GOLD DE7C-6CAF-66F6-DBD5
 TEST_F(RecoveryEndpointTest, PendingRestartIsConflict)
 {
     setUpSafeIdle();

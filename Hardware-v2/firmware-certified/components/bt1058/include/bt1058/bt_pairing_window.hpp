@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0412-9A33-A296-B02A
+// uses-cert: stamp-file GOLD 9FF6-7551-DF8A-E481
 /// @file
 /// Window in which the BT1058 is visible for pairing.
 #pragma once
@@ -36,7 +36,7 @@ enum class PairingHealth : std::uint8_t {
 /// it, then Opening until OK to PairOn, Open until a command closes it or
 /// kBtPairWindowMs have passed, Closing until OK to PairOff. It does no I/O:
 /// it says which line is to be sent, on the instant it is given.
-// uses-cert: stamp GOLD B382-AE1A-BF5B-67FA
+// uses-cert: stamp GOLD 1C66-B120-BE49-5AB6
 class BtPairingWindow {
 public:
     /// Asks for the window, or renews it: it lasts from this time on. An

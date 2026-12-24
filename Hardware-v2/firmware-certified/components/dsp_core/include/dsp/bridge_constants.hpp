@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 642A-4142-F9C7-3C97
+// uses-cert: stamp-file GOLD F9BA-F619-E7CF-CEA9
 /// @file
 /// Times and sizes of the SigmaStudio+ bridge. Values only: no function
 /// lives here.

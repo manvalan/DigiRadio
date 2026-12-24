@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A71C-85B9-0C71-57FD
+// uses-cert: stamp-file GOLD C412-7003-7556-2048
 /// @file
 /// Copy of the DSP status for tasks that may not use the bus.
 #pragma once
@@ -19,7 +19,7 @@
 namespace dsp {
 
 /// The status at one moment.
-// uses-cert: stamp GOLD D73A-F3D2-2052-9E1F
+// uses-cert: stamp GOLD 4789-79F2-0A09-4588
 struct DspSnapshot {
     /// Where the service stands.
     DspState state = DspState::AnalogOff;
@@ -40,7 +40,7 @@ struct DspSnapshot {
 };
 
 /// Last published status. The DSP task publishes; any task reads.
-// uses-cert: stamp GOLD C2A8-666E-0891-7896
+// uses-cert: stamp GOLD BA95-ECDF-6B2D-3DCA
 class AudioSnapshot {
 public:
     /// Replaces the status.

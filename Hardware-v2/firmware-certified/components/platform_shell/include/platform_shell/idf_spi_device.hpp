@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CCFE-6B3A-7A77-9E34
+// uses-cert: stamp-file GOLD 4B16-6FB1-8BE3-A954
 /// @file
 /// ESP-IDF implementation of one SPI device.
 #pragma once
@@ -16,12 +16,12 @@ namespace platform_shell {
 
 /// One device on an SPI bus, driven by the ESP-IDF master driver in full
 /// duplex. Compiled for the target only.
-// uses-cert: stamp GOLD D887-9E85-EF20-1866
+// uses-cert: stamp GOLD 0695-E538-9DF0-837B
 class IdfSpiDevice final : public platform::ISpiDevice {
 public:
     /// Uses a device already added to its bus. The caller keeps the
     /// ownership of the handle.
-    // uses-cert: stamp GOLD 7502-2987-DBCD-482B
+    // uses-cert: stamp GOLD 145A-C1DE-AD83-AF42
     explicit IdfSpiDevice(spi_device_handle_t device) noexcept
         : device_{device}
     {

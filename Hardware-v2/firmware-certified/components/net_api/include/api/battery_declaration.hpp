@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 20CD-A044-FBA0-E8C6
+// uses-cert: stamp-file GOLD 51E1-2B31-AC42-A38F
 /// @file
 /// The two declaration routes behind the identity of the charger
 /// (gestione-alimentazione.md, PA.1).
@@ -11,7 +11,7 @@
 namespace api {
 
 /// What the declaration routes are built over; everything outlives them.
-// uses-cert: stamp GOLD 3B38-ED6E-6B35-8DBD
+// uses-cert: stamp GOLD 14A4-7E72-8FB7-9044
 struct BatteryDeclarationPorts {
     /// The command layer.
     const commands::CommandDispatcher& dispatcher;
@@ -26,7 +26,7 @@ struct BatteryDeclarationPorts {
 /// POST /api/battery/fitted/yes and no. Both write the store only through
 /// an IdentifiedBatteryFitment, so the routes never reach it bare: "yes" is
 /// refused unless the start of the charger identified a BQ25896.
-// uses-cert: stamp GOLD CDAA-B82D-2E55-752A
+// uses-cert: stamp GOLD 1C24-B3F0-F2EC-FD7C
 class BatteryDeclaration {
 public:
     /// Builds the guard and the two routes over it.

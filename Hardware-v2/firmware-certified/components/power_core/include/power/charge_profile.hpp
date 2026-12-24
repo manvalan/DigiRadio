@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8E15-329F-29EF-5F75
+// uses-cert: stamp-file GOLD 20D9-8065-3364-75C1
 /// @file
 /// The fields the board writes into the charger after the charge current
 /// and the watchdog, each read back: the charge voltage limit, the system

@@ -1,23 +1,23 @@
-// uses-cert: stamp-file GOLD A053-FD58-8744-2780
+// uses-cert: stamp-file GOLD 14D3-4E38-37AB-3C97
 // The production image, as the page sees it on the home network.
 "use strict";
 {
   const DR = globalThis.DR || (globalThis.DR = {});
 
   // The version of this radio's production image in a reply, or null.
-  // uses-cert: stamp GOLD 586C-497C-7548-1CAB
+  // uses-cert: stamp GOLD 4F83-675A-E220-4173
   function infoOf(reply) {
     const info = reply.status === DR.http.ok && DR.parseJson(reply.bytes);
     return info && info.board === DR.config.board ? info : null;
   }
 
   class Radio {
-    // uses-cert: stamp GOLD 3EA7-8752-256D-0598
+    // uses-cert: stamp GOLD 374E-6934-0635-E33F
     constructor(fetchImpl) {
       this.fetch = fetchImpl;
     }
 
-    // uses-cert: stamp GOLD 682B-AE0E-A4F7-4430
+    // uses-cert: stamp GOLD 4C70-3155-F05D-3A90
     send(url, options) {
       return DR.exchange(this.fetch, {
         url, timeoutMs: DR.times.requestTimeoutMs,
@@ -28,7 +28,7 @@
 
     // What /api/system/version says, or null when no production image of
     // this radio answers. `origin` is "" for the page's own one.
-    // uses-cert: stamp GOLD 9C67-EBFD-F7B5-868F
+    // uses-cert: stamp GOLD 4FB5-BEAF-905E-FDE2
     async version(origin = "") {
       try {
         const reply = await this.send(`${origin}/api/system/version`, {});
@@ -41,7 +41,7 @@
     // What answers on the page's own address: { kind: "production", info }
     // for this radio, { kind: "safe" } for a 404 on the version (the safe
     // image has no such route), else { kind: "silent" }. It changes nothing.
-    // uses-cert: stamp GOLD 618B-CA05-CA82-B5EB
+    // uses-cert: stamp GOLD BDE7-DAA6-FE81-ACDC
     async probe() {
       try {
         const reply = await this.send("/api/system/version", {});
@@ -57,7 +57,7 @@
 
     // True when the safe image on the page's own address stored the image.
     // Same origin: the answer can be read and no CORS is needed.
-    // uses-cert: stamp GOLD EC6C-DEAB-15F3-4D55
+    // uses-cert: stamp GOLD 1208-21E3-C13C-173E
     async deliver(image) {
       try {
         const reply = await DR.exchange(this.fetch, {
@@ -74,7 +74,7 @@
     }
 
     // "ok", "refused" (409), "error" or "lost" (no answer).
-    // uses-cert: stamp GOLD 9D72-0A0F-CFA0-4C30
+    // uses-cert: stamp GOLD D745-1F1B-C428-192D
     async enterSafe() {
       try {
         const { status } = await this.send("/api/recovery/safe", {

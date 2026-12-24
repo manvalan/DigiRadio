@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1468-A03D-2D6B-1ABD
+// uses-cert: stamp-file GOLD 5211-B3CE-9FD1-1DBA
 /// @file
 /// Which SigmaStudio+ requests may reach the chip. Pure decisions.
 #pragma once
@@ -19,11 +19,11 @@ namespace dsp {
 /// run state of the core, which a download stops. A foreign program that
 /// runs on the DSP can drive the DSP's own master port: no filter on
 /// addresses prevents that.
-// uses-cert: stamp GOLD 8A5C-E026-7B77-38F2
+// uses-cert: stamp GOLD A5DA-1780-1722-C420
 class SigmaPolicy {
 public:
     /// Uses the supply state, which must outlive this object.
-    // uses-cert: stamp GOLD BCC4-96F0-2FB1-4A67
+    // uses-cert: stamp GOLD FC18-630A-4F53-007A
     explicit SigmaPolicy(const IAnalogPower& power) noexcept
         : power_(power) {}
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FE85-0985-6C2C-1CDD
+// uses-cert: stamp-file GOLD 35BC-390D-7545-3844
 /// @file
 /// One entry for a station heard on neighbouring channels.
 #pragma once
@@ -13,7 +13,7 @@ namespace radio {
 /// Holds back the last station until the next one is known not to be the
 /// same: within kSameStationSpan with the same PI, or one without PI, the
 /// stronger by signal to noise ratio stays.
-// uses-cert: stamp GOLD B1A8-41BE-85A6-484A
+// uses-cert: stamp GOLD 609A-7CAB-4F52-AEDA
 class AdjacentMerge {
 public:
     /// Takes a station heard above the ones before.

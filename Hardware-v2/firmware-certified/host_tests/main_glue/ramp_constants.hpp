@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 23BD-01EB-0431-4398
+// uses-cert: stamp-file GOLD 00BB-A11C-86C9-D736
 /// @file
 /// Values of the tests of the resume ramp.
 #pragma once

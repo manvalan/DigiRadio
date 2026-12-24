@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6222-9741-60D9-6372
+// uses-cert: stamp-file GOLD E6B4-0FF3-0EA4-2BEA
 /// @file
 /// Stored audio profile port that counts the calls and answers what the test
 /// scripted.
@@ -14,7 +14,7 @@
 namespace api_test {
 
 /// A reapplication that succeeds, or answers the failure that was set.
-// uses-cert: stamp GOLD E893-1E0C-3739-3305
+// uses-cert: stamp GOLD 6845-CC40-3C9A-582C
 class FakeStoredAudioProfile final : public api::IStoredAudioProfile {
 public:
     /// Failure every call answers, when set.
@@ -25,7 +25,7 @@ public:
     std::function<void()> onCall;
 
     /// Counts the call and answers the scripted outcome.
-    // uses-cert: stamp GOLD ED0A-2464-7396-802F
+    // uses-cert: stamp GOLD 1240-B949-C77B-AD9F
     [[nodiscard]] std::expected<void, api::PortFailure> reapply() override
     {
         if (onCall) {

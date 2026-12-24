@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C2E7-46C3-F5E1-5810
+// uses-cert: stamp-file GOLD 728D-C922-CCB6-176B
 /// @file
 /// The two strings of the safe image, written and committed once.
 
@@ -17,7 +17,7 @@ namespace {
 
 /// Copies the text into a zeroed room that is longer than it, so that the
 /// terminator stays.
-// uses-cert: stamp GOLD 81D6-49B3-F24A-6A85
+// uses-cert: stamp GOLD 214B-85A9-43A5-FDF4
 void place(std::string_view text, std::span<char> room) noexcept
 {
     static_cast<void>(text.copy(room.data(), room.size() - 1));
@@ -25,14 +25,14 @@ void place(std::string_view text, std::span<char> room) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 663B-5C37-B978-9AA5
+// uses-cert: stamp GOLD E3EF-B7EA-CB16-EAD3
 NvsSafeNetworkMirror::NvsSafeNetworkMirror(IEspNvsApi& nvs,
                                            IEspNvsTextWriter& text) noexcept
     : nvs_(nvs), text_(text)
 {
 }
 
-// uses-cert: stamp GOLD B774-2B89-DF64-BA4B
+// uses-cert: stamp GOLD 5F15-4733-682B-8EEE
 std::expected<void, boot::MirrorError> NvsSafeNetworkMirror::store(
     const boot::SafeCopyCredentials& credentials)
 {
@@ -48,7 +48,7 @@ std::expected<void, boot::MirrorError> NvsSafeNetworkMirror::store(
 
 /// The password is written only after the name, and the commit only after
 /// both.
-// uses-cert: stamp GOLD E058-E2FF-9F7A-4ED0
+// uses-cert: stamp GOLD E766-9848-DB7D-1D4B
 std::expected<void, boot::MirrorError> NvsSafeNetworkMirror::writeBoth(
     NvsSessionId session, const boot::WifiCredentials& network)
 {

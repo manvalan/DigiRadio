@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5D9A-E4BF-937A-EC96
+// uses-cert: stamp-file GOLD CA10-27C1-F582-4EAD
 /// @file
 /// The conditions to start and to go on with a U14 operation.
 #pragma once
@@ -13,11 +13,11 @@
 namespace dsp {
 
 /// Asked before the operation and again before each step. It only asks.
-// uses-cert: stamp GOLD 8138-2789-935E-8BE8
+// uses-cert: stamp GOLD E882-C34A-6ED3-96F3
 class U14Gate {
 public:
     /// Uses the sources, which must outlive the gate.
-    // uses-cert: stamp GOLD 2DDD-AF17-260D-4F68
+    // uses-cert: stamp GOLD AD71-2C75-AFD3-6A3B
     U14Gate(const IAnalogPower& analog, const boot::IOtaState& ota,
         const IBridgeActivity& bridge) noexcept
         : analog_(analog), ota_(ota), bridge_(bridge) {}

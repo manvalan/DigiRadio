@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 38AA-BB76-5ED4-49EC
+// uses-cert: stamp-file GOLD A371-89E2-EB62-3EC6
 /// @file
 /// The radio in one letter, for the compact summary of the maintenance BLE.
 #pragma once
@@ -25,7 +25,7 @@ enum class RadioBrief : char {
 
 /// Gives the letter of the radio. A query like IRadioHealthSource: it never
 /// uses the bus and is safe to call from another task than the owner's.
-// uses-cert: stamp GOLD 3121-7B09-1421-8128
+// uses-cert: stamp GOLD 01F0-98ED-8054-9001
 class IRadioBriefState {
 public:
     /// Lets the concrete state release its resources.

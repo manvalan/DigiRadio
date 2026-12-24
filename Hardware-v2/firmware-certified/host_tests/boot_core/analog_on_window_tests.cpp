@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 16D7-2A40-D51B-9F41
+// uses-cert: stamp-file GOLD 028B-19F5-5095-5ECE
 /// @file
 /// Host tests of the continuous analog-on time.
 
@@ -16,18 +16,18 @@ using test_time::at;
 constexpr core::Delay<core::ms> kStart{0};
 
 /// Fixture: a window over a view that is on from the start.
-// uses-cert: stamp GOLD 0A15-D758-1B65-B7D1
+// uses-cert: stamp GOLD 8E5F-2BC9-B145-FAF3
 class AnalogOnWindowTest : public ::testing::Test {
 protected:
     /// Reads the view at the instant.
-    // uses-cert: stamp GOLD F6D4-B4C9-30EF-110B
+    // uses-cert: stamp GOLD 4678-6D03-FB73-8A4D
     void observeAt(core::Delay<core::ms> now)
     {
         window_.observe(boot::sampleOf(analog_), at(now));
     }
 
     /// Seconds matured at the instant.
-    // uses-cert: stamp GOLD 2752-6992-3613-AD5B
+    // uses-cert: stamp GOLD D689-A84E-30DF-BE99
     [[nodiscard]] core::Delay<core::s> maturedAt(
         core::Delay<core::ms> now) const
     {
@@ -40,13 +40,13 @@ protected:
 
 }  // namespace
 
-// uses-cert: stamp GOLD E69E-1870-6748-4569
+// uses-cert: stamp GOLD 6AAB-3F5C-D161-C279
 TEST_F(AnalogOnWindowTest, NothingMaturesBeforeAnyReading)
 {
     EXPECT_EQ(maturedAt(boot_test::kOneHourMs), core::Delay<core::s>{0});
 }
 
-// uses-cert: stamp GOLD 1ADF-1AA7-24E2-BD79
+// uses-cert: stamp GOLD 30EC-B1BE-FC47-A2C1
 TEST_F(AnalogOnWindowTest, TheSampleCarriesTheStateAndThePowerOns)
 {
     analog_.powerOn();
@@ -55,7 +55,7 @@ TEST_F(AnalogOnWindowTest, TheSampleCarriesTheStateAndThePowerOns)
     EXPECT_EQ(sample.powerEpoch, core::PowerEpoch::first().next());
 }
 
-// uses-cert: stamp GOLD 56D1-6AD8-A923-4506
+// uses-cert: stamp GOLD D246-C5A7-F3FE-D425
 TEST_F(AnalogOnWindowTest, WholeSecondsAreCountedWhileOn)
 {
     analog_.powerOn();
@@ -65,7 +65,7 @@ TEST_F(AnalogOnWindowTest, WholeSecondsAreCountedWhileOn)
     EXPECT_EQ(maturedAt(boot_test::kOneHourMs), boot_test::kOneHour);
 }
 
-// uses-cert: stamp GOLD 83EE-6B39-EFF1-72F9
+// uses-cert: stamp GOLD 107E-55A9-A19B-CE37
 TEST_F(AnalogOnWindowTest, AnOffReadingStartsTheCountAgain)
 {
     analog_.powerOn();
@@ -79,7 +79,7 @@ TEST_F(AnalogOnWindowTest, AnOffReadingStartsTheCountAgain)
 }
 
 /// An off and on between two readings is seen by the power epoch.
-// uses-cert: stamp GOLD 3B57-539C-412E-933B
+// uses-cert: stamp GOLD 7456-3884-61BE-3919
 TEST_F(AnalogOnWindowTest, AnUnseenPowerCycleStartsTheCountAgain)
 {
     analog_.powerOn();
@@ -90,7 +90,7 @@ TEST_F(AnalogOnWindowTest, AnUnseenPowerCycleStartsTheCountAgain)
     EXPECT_EQ(maturedAt(boot_test::kOneHourMs), core::Delay<core::s>{0});
 }
 
-// uses-cert: stamp GOLD 6D62-0D6A-078C-C065
+// uses-cert: stamp GOLD AF25-4B84-610E-FA60
 TEST_F(AnalogOnWindowTest, AnInstantBeforeTheStartMaturesNothing)
 {
     analog_.powerOn();
@@ -99,7 +99,7 @@ TEST_F(AnalogOnWindowTest, AnInstantBeforeTheStartMaturesNothing)
 }
 
 /// A restart drops the count; the next reading starts it again.
-// uses-cert: stamp GOLD 052E-89B2-F5A3-C3A0
+// uses-cert: stamp GOLD 41CA-CE69-45E8-E5E3
 TEST_F(AnalogOnWindowTest, ARestartDropsTheCount)
 {
     analog_.powerOn();

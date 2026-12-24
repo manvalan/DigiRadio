@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B185-59B6-3145-615E
+// uses-cert: stamp-file GOLD 4185-802D-0F6E-B883
 /// @file
 /// JSON value of the "recovery" health section.
 
@@ -15,7 +15,7 @@ namespace boot {
 namespace {
 
 /// The text of the state of the return to the safe image.
-// uses-cert: stamp GOLD 98F6-59E4-31B3-B390
+// uses-cert: stamp GOLD 85EE-ADAC-D7D1-D8C4
 const char* safeReturnText(SafeReturnStatus status) noexcept
 {
     switch (status) {
@@ -30,7 +30,7 @@ const char* safeReturnText(SafeReturnStatus status) noexcept
 }
 
 /// Writes the brownouts counted, or null when the count is not known.
-// uses-cert: stamp GOLD 5088-A989-B86E-AE4D
+// uses-cert: stamp GOLD C975-2076-28EF-2FBB
 void addBrownoutCount(JsonObjectBuilder& json, const BrownoutTally& tally)
 {
     const std::optional<std::uint8_t> counted = tally.count();
@@ -43,20 +43,20 @@ void addBrownoutCount(JsonObjectBuilder& json, const BrownoutTally& tally)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 16E7-A91C-8004-39F2
+// uses-cert: stamp GOLD BE02-F5FE-7B8A-8364
 RecoverySection::RecoverySection(const SafeReturnStatusCell& safeReturn,
                                  const BrownoutTally& brownouts)
     : safeReturn_(safeReturn), brownouts_(brownouts)
 {
 }
 
-// uses-cert: stamp GOLD 24D4-336A-A64B-13AE
+// uses-cert: stamp GOLD 58D0-7101-C0A9-BA07
 SectionName RecoverySection::name() const
 {
     return SectionName::fixed(kRecoverySectionName);
 }
 
-// uses-cert: stamp GOLD A85B-3A24-1D50-5009
+// uses-cert: stamp GOLD 7D7A-440D-46B7-E8B5
 std::optional<SectionValue> RecoverySection::renderValue() const
 {
     JsonObjectBuilder json;

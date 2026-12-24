@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD C39D-1A5E-DB4B-0990
+# uses-cert: stamp-file GOLD 5803-1690-5BAC-F4BA
 """Values of the equalizer default generator. Values only, no function."""
 
 PARAM_SUFFIX = "_PARAM.h"

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5C10-1495-CB86-4BDA
+// uses-cert: stamp-file GOLD 53BA-5209-E901-3040
 /// @file
 /// Host tests of the charge voltage limit: REG06 is written, kept, read
 /// back, and never follows CHG_CONFIG on.
@@ -22,35 +22,35 @@ using power::ChargeHoldReason;
 using power_test::kStart;
 
 /// A keeper over a charger as the start-up leaves it, with a battery.
-// uses-cert: stamp GOLD A1AE-7075-E8F0-CB77
+// uses-cert: stamp GOLD A53F-ECC4-5C7D-1EC9
 struct VoltageRig {
-    // uses-cert: stamp GOLD C569-E837-213B-C120
+    // uses-cert: stamp GOLD 5226-836F-0724-34BC
     VoltageRig()
     {
         fitment.value = power::BatteryFitted::Yes;
     }
 
     /// Runs the start-up and returns how it ended.
-    // uses-cert: stamp GOLD B1BF-090C-394F-7263
+    // uses-cert: stamp GOLD 98B3-0A2B-4914-BC3B
     bool start()
     {
         return charger.configureSafeCharge(limit).has_value();
     }
 
     /// One round without faults.
-    // uses-cert: stamp GOLD 577F-D9EC-69A6-5F32
+    // uses-cert: stamp GOLD D084-72B4-E48F-6208
     bool round()
     {
         return keeper.tick(power::FaultReading{}, kStart).has_value();
     }
 
-    // uses-cert: stamp GOLD 3383-DD60-7069-4D5E
+    // uses-cert: stamp GOLD DE4F-99A7-8CA1-D8F2
     [[nodiscard]] std::uint8_t voltageByte()
     {
         return bus.byteAt(power::kRegChargeVoltage);
     }
 
-    // uses-cert: stamp GOLD 9A61-EA78-8CBB-E106
+    // uses-cert: stamp GOLD 421D-617A-0052-D850
     [[nodiscard]] bool charging()
     {
         return (bus.byteAt(power::kRegPowerOnConfig) &
@@ -58,7 +58,7 @@ struct VoltageRig {
     }
 
     /// Puts REG06 and CHG_CONFIG back as a reset of the chip does.
-    // uses-cert: stamp GOLD AD14-75E5-12FC-0794
+    // uses-cert: stamp GOLD 96EC-E4A5-7C4D-D15C
     void resetChip()
     {
         bus.setByte(power::kRegChargeVoltage,
@@ -77,7 +77,7 @@ struct VoltageRig {
 };
 
 /// True when a write turns CHG_CONFIG on.
-// uses-cert: stamp GOLD 6A81-AA31-89AD-A7DC
+// uses-cert: stamp GOLD F933-BF10-E15B-A189
 bool turnsChargeOn(const power_test::RegisterWrite& write)
 {
     return write.reg == power::kRegPowerOnConfig &&
@@ -85,7 +85,7 @@ bool turnsChargeOn(const power_test::RegisterWrite& write)
 }
 
 /// True when the write sets REG03 with the charge off.
-// uses-cert: stamp GOLD 2E98-30D2-9248-413A
+// uses-cert: stamp GOLD 4145-B285-19F0-B98D
 bool turnsChargeOff(const power_test::RegisterWrite& write)
 {
     return write.reg == power::kRegPowerOnConfig && !turnsChargeOn(write);
@@ -93,7 +93,7 @@ bool turnsChargeOff(const power_test::RegisterWrite& write)
 
 /// True when the writes from the given one on keep the order: REG03 with
 /// the charge off, then REG06, and only then the charge on.
-// uses-cert: stamp GOLD 44B5-D92D-2826-A002
+// uses-cert: stamp GOLD 9153-ACE2-FFC9-1CC9
 bool offThenVoltageThenOn(
     const std::vector<power_test::RegisterWrite>& writes, std::size_t from)
 {
@@ -112,7 +112,7 @@ bool offThenVoltageThenOn(
 
 }  // namespace
 
-// uses-cert: stamp GOLD 1818-A553-1BFB-7CD2
+// uses-cert: stamp GOLD 6915-F88C-9953-A24F
 TEST(ChargeVoltage, TheStartWritesTheLimitAndKeepsTheOtherBits)
 {
     VoltageRig rig;
@@ -124,7 +124,7 @@ TEST(ChargeVoltage, TheStartWritesTheLimitAndKeepsTheOtherBits)
     EXPECT_EQ(rig.voltageByte(), power_test::kSafeRechargeVoltageByte);
 }
 
-// uses-cert: stamp GOLD A65D-920B-432D-1B4B
+// uses-cert: stamp GOLD 66FC-A07E-F87A-1171
 TEST(ChargeVoltage, TheChargeGoesOnOnlyAfterTheLimit)
 {
     VoltageRig rig;
@@ -134,7 +134,7 @@ TEST(ChargeVoltage, TheChargeGoesOnOnlyAfterTheLimit)
     EXPECT_TRUE(offThenVoltageThenOn(rig.bus.writes(), 0));
 }
 
-// uses-cert: stamp GOLD 0D86-101A-3D4B-623E
+// uses-cert: stamp GOLD 2453-96AC-EAAB-6B2A
 TEST(ChargeVoltage, AResetChipIsLimitedAgainWithTheChargeOffFirst)
 {
     VoltageRig rig;
@@ -149,7 +149,7 @@ TEST(ChargeVoltage, AResetChipIsLimitedAgainWithTheChargeOffFirst)
     EXPECT_EQ(rig.keeper.decision().reapplied.value(), 1U);
 }
 
-// uses-cert: stamp GOLD 2B8B-F29F-45E0-DB3F
+// uses-cert: stamp GOLD F530-AB86-7F56-B9A8
 TEST(ChargeVoltage, ALimitThatDoesNotStickNeverCharges)
 {
     VoltageRig rig;
@@ -161,7 +161,7 @@ TEST(ChargeVoltage, ALimitThatDoesNotStickNeverCharges)
     EXPECT_TRUE(std::ranges::none_of(rig.bus.writes(), turnsChargeOn));
 }
 
-// uses-cert: stamp GOLD 5D54-42EA-58D0-EF24
+// uses-cert: stamp GOLD 0434-0E9D-9299-421F
 TEST(ChargeVoltage, ALimitLostForGoodFailsTheSessionSafety)
 {
     VoltageRig rig;
@@ -176,7 +176,7 @@ TEST(ChargeVoltage, ALimitLostForGoodFailsTheSessionSafety)
               power_test::kResetLimitMv);
 }
 
-// uses-cert: stamp GOLD 9BCF-E920-2CAE-EE7F
+// uses-cert: stamp GOLD 0C45-0817-6B56-2A65
 TEST(ChargeVoltage, IsWrittenWithoutABatteryAndTheChargeStaysOff)
 {
     VoltageRig rig;
@@ -187,7 +187,7 @@ TEST(ChargeVoltage, IsWrittenWithoutABatteryAndTheChargeStaysOff)
     EXPECT_FALSE(rig.charging());
 }
 
-// uses-cert: stamp GOLD 9509-A28D-A884-6186
+// uses-cert: stamp GOLD 89FE-B768-A333-D4D7
 TEST(ChargeVoltage, TheDecisionCarriesTheLimitReadBack)
 {
     VoltageRig rig;
@@ -201,7 +201,7 @@ TEST(ChargeVoltage, TheDecisionCarriesTheLimitReadBack)
     EXPECT_FALSE(rig.keeper.decision().chargeLimit.has_value());
 }
 
-// uses-cert: stamp GOLD E021-90D6-20C6-A8D8
+// uses-cert: stamp GOLD 46D0-6180-07BC-EA33
 TEST(ChargeVoltage, TheFullCellReserveWorksEvenWithTheFactoryLimit)
 {
     VoltageRig rig;
@@ -213,7 +213,7 @@ TEST(ChargeVoltage, TheFullCellReserveWorksEvenWithTheFactoryLimit)
     EXPECT_EQ(rig.keeper.decision().reason, ChargeHoldReason::Full);
 }
 
-// uses-cert: stamp GOLD 77CA-2E3F-4C7E-2538
+// uses-cert: stamp GOLD 0C1C-7626-86A9-624A
 TEST(ChargeVoltage, AnotherPartIsNotReadAsALimit)
 {
     VoltageRig rig;

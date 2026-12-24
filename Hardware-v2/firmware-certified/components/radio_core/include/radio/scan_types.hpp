@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F6CA-A331-9E8E-B245
+// uses-cert: stamp-file GOLD 9BAA-793A-E0D5-583A
 /// @file
 /// What a seek or a scan is asked and how it stands.
 #pragma once
@@ -73,7 +73,7 @@ enum class ScanCompleteness : std::uint8_t {
 };
 
 /// The accepted counts of entries or channels to examine.
-// uses-cert: stamp GOLD ECAE-AE5F-35FC-624E
+// uses-cert: stamp GOLD 156B-4880-A254-C20E
 struct ScanLimitRange {
     static constexpr std::uint8_t kMin = kScanLimitMin;
     static constexpr std::uint8_t kMax = kScanLimitMax;
@@ -83,7 +83,7 @@ struct ScanLimitRange {
 using ScanStepLimit = core::Bounded<std::uint8_t, ScanLimitRange>;
 
 /// A valid request.
-// uses-cert: stamp GOLD 0F61-1A85-3D66-1E7B
+// uses-cert: stamp GOLD 46E3-ADA1-2269-47A8
 struct ScanRequest {
     /// What to do.
     ScanKind kind{ScanKind::Full};
@@ -100,13 +100,13 @@ struct ScanRequest {
 };
 
 /// The end of the time of a job.
-// uses-cert: stamp GOLD F8DC-8C6B-91C9-791C
+// uses-cert: stamp GOLD F55E-8EAD-B0C8-5B8E
 struct ScanBudget {
     /// The instant it ends.
     core::Instant<core::ms> until{core::Delay<core::ms>{0}};
 
     /// Whether the time is over at this instant.
-    // uses-cert: stamp GOLD 644B-3566-CBBF-8088
+    // uses-cert: stamp GOLD 333D-67B6-F959-A929
     [[nodiscard]] bool isSpent(core::Instant<core::ms> now) const noexcept
     {
         return now >= until;
@@ -114,7 +114,7 @@ struct ScanBudget {
 };
 
 /// How far a job went.
-// uses-cert: stamp GOLD AD1B-D2B4-1FF6-9DB3
+// uses-cert: stamp GOLD 32E0-AB2D-5DBD-7E8F
 struct ScanTally {
     /// Stations or channels examined.
     std::size_t steps{0};
@@ -123,7 +123,7 @@ struct ScanTally {
 };
 
 /// The end of a job.
-// uses-cert: stamp GOLD 43AC-6EFD-99FA-F02A
+// uses-cert: stamp GOLD B4A7-84E5-6C8F-D7C9
 struct ScanOutcome {
     /// Done or Failed.
     ScanState state{ScanState::Done};

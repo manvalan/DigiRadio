@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DB6A-2E87-1C54-CFE5
+// uses-cert: stamp-file GOLD 761A-8A90-89E5-014D
 /// @file
 /// Values used by the tests of the shell of the clock.
 #pragma once

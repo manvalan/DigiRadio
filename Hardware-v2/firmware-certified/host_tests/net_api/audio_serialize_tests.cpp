@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0BB7-AE79-FC22-0F9E
+// uses-cert: stamp-file GOLD E550-6D90-AAAB-4D01
 /// @file
 /// Contract tests of GET /api/audio/profile.
 
@@ -14,7 +14,7 @@
 namespace {
 
 /// The members of one band that the app cannot do without.
-// uses-cert: stamp GOLD 81FD-CD81-B868-BC7C
+// uses-cert: stamp GOLD 8AEA-12B1-2A2D-A1F5
 void expectBandMembers(const api::JsonArray &eq, std::size_t index)
 {
     const auto band = eq.object(index);
@@ -25,14 +25,14 @@ void expectBandMembers(const api::JsonArray &eq, std::size_t index)
     EXPECT_TRUE(band->boolean("locked").has_value());
 }
 
-// uses-cert: stamp GOLD 1B93-1A90-5CEF-E81F
+// uses-cert: stamp GOLD B01E-CB0B-5038-CC77
 TEST(AudioProfileSerializer, WritesTheLegacyFactoryBody)
 {
     EXPECT_EQ(api::serializeAudioProfile(api_test::factoryProfile()),
               api_test::kFactoryBody);
 }
 
-// uses-cert: stamp GOLD 1040-3A83-011C-61B1
+// uses-cert: stamp GOLD AD93-CF5D-86C3-0825
 TEST(AudioProfileSerializer, WritesEverySourceToken)
 {
     api::AudioProfileView profile = api_test::factoryProfile();
@@ -46,7 +46,7 @@ TEST(AudioProfileSerializer, WritesEverySourceToken)
               std::string::npos);
 }
 
-// uses-cert: stamp GOLD 4822-CBBA-49E5-CA8D
+// uses-cert: stamp GOLD E35B-6EEC-FDC9-04F7
 TEST(AudioProfileSerializer, WritesTheEsp32SourceAsRadio)
 {
     api::AudioProfileView profile = api_test::factoryProfile();
@@ -54,7 +54,7 @@ TEST(AudioProfileSerializer, WritesTheEsp32SourceAsRadio)
     EXPECT_EQ(api::serializeAudioProfile(profile), api_test::kFactoryBody);
 }
 
-// uses-cert: stamp GOLD 6F0E-B664-7C90-A1A3
+// uses-cert: stamp GOLD F309-0558-3745-9DF4
 TEST(AudioProfileSerializer, HasEveryMemberTheAppRequires)
 {
     const std::string body =

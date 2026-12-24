@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 8FF6-FF5E-AB9B-5789
+# uses-cert: stamp-file GOLD 6041-4E3A-FDEA-A857
 """A tiny synthetic export and its expected image, for the converter tests.
 Values only, no function."""
 

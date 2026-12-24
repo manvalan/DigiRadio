@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 46B2-3CAB-377D-5CB8
+// uses-cert: stamp-file GOLD 044E-D6A6-BB42-B1A0
 /// @file
 /// The periodic read of the service data.
 
@@ -6,14 +6,14 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 1395-BFCC-3AB9-7478
+// uses-cert: stamp GOLD 2E99-46AB-323A-9542
 ServiceDataJob::ServiceDataJob(ServiceBlockBuffer& buffer,
                                ProgrammeData& data) noexcept
     : reader_(buffer), data_(data)
 {
 }
 
-// uses-cert: stamp GOLD FF17-544A-5E05-83D2
+// uses-cert: stamp GOLD 4842-D068-A22D-BAB1
 RadioStatus ServiceDataJob::run(RadioHardware& radio)
 {
     const Listening now = radio.tuners.listening();
@@ -24,7 +24,7 @@ RadioStatus ServiceDataJob::run(RadioHardware& radio)
     return reader_.drain(radio.dabLink, data_);
 }
 
-// uses-cert: stamp GOLD 2F0C-55EC-3EF1-5212
+// uses-cert: stamp GOLD 7E9C-8024-F254-BA5B
 void ServiceDataJob::follow(const Listening& now)
 {
     data_.follow(now);

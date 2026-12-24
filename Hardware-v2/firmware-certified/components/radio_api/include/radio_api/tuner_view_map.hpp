@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 51DC-415C-75DF-97A2
+// uses-cert: stamp-file GOLD 8D6F-F027-A9A9-4C50
 /// @file
 /// The values of the radio as the HTTP layer shows them.
 #pragma once

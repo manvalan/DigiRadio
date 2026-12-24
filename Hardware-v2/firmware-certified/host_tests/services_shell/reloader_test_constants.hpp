@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 811F-10C6-57EF-A2E9
+// uses-cert: stamp-file GOLD 9425-8EF2-8F16-414B
 /// @file
 /// Instants of the tests of the periodic reload of the station list.
 #pragma once

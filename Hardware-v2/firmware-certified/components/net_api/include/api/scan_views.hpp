@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F1CC-4487-E262-0CB1
+// uses-cert: stamp-file GOLD E44E-D649-0A2C-9C32
 /// @file
 /// The station search and the band scan as the HTTP layer sees them.
 #pragma once
@@ -21,14 +21,14 @@
 namespace api {
 
 /// Family of the step limit of a station search.
-// uses-cert: stamp GOLD 24A6-7012-E277-0D57
+// uses-cert: stamp GOLD F8C1-E738-9573-EA87
 struct ScanStepsTag {
     /// Integer that holds the number.
     using Rep = std::uint8_t;
 };
 
 /// Steps a search may be asked for.
-// uses-cert: stamp GOLD 2449-7AA9-2888-9D73
+// uses-cert: stamp GOLD D461-7ADD-FD6D-E14E
 struct ScanStepsRange {
     /// Fewest.
     static constexpr core::Id<ScanStepsTag> kMin{kMinScanSteps};
@@ -40,7 +40,7 @@ struct ScanStepsRange {
 using ScanSteps = core::Bounded<core::Id<ScanStepsTag>, ScanStepsRange>;
 
 /// The name a station search looks for, in lower case; empty looks for any.
-// uses-cert: stamp GOLD F433-45C6-A5BB-20AB
+// uses-cert: stamp GOLD 4FEF-4CB8-2C77-8630
 class ScanName {
 public:
     /// The filter that looks for any station.
@@ -52,18 +52,18 @@ public:
         std::string text);
 
     /// The text looked for.
-    // uses-cert: stamp GOLD E43A-4E9D-989F-DFEF
+    // uses-cert: stamp GOLD 2C1F-E436-6FAC-9461
     [[nodiscard]] const std::string& value() const noexcept { return text_; }
 
 private:
-    // uses-cert: stamp GOLD E64E-D9DC-BD62-CC74
+    // uses-cert: stamp GOLD 591D-F869-B74D-A49C
     explicit ScanName(std::string text) noexcept : text_(std::move(text)) {}
 
     std::string text_;
 };
 
 /// Body of a station search.
-// uses-cert: stamp GOLD 12AF-46CD-3C6D-EE27
+// uses-cert: stamp GOLD CA13-657C-8477-F067
 struct ScanRequest {
     /// Band to search.
     TunerBand band = TunerBand::Fm;
@@ -75,25 +75,25 @@ struct ScanRequest {
 };
 
 /// Families of the numbers of a scan answer.
-// uses-cert: stamp GOLD 3F95-97F9-46B7-4B09
+// uses-cert: stamp GOLD 879B-E824-22C1-2EE8
 struct ScanStepCountTag {
     /// Integer that holds the number.
     using Rep = std::uint32_t;
 };
 /// Family of the index of a Band III ensemble.
-// uses-cert: stamp GOLD 7066-9241-DF15-8A24
+// uses-cert: stamp GOLD 859D-7E8B-69EA-CA0A
 struct DabChannelNumberTag {
     /// Integer that holds the number.
     using Rep = std::uint8_t;
 };
 /// Family of the identifier of a DAB service.
-// uses-cert: stamp GOLD 42C1-84DD-47B3-3CAC
+// uses-cert: stamp GOLD C42E-8512-3D03-3379
 struct DabServiceNumberTag {
     /// Integer that holds the number.
     using Rep = std::uint32_t;
 };
 /// Family of the identifier of a DAB component.
-// uses-cert: stamp GOLD 0EA9-82FC-253B-10BF
+// uses-cert: stamp GOLD 9B50-4D0D-3B5D-E052
 struct DabComponentNumberTag {
     /// Integer that holds the number.
     using Rep = std::uint32_t;
@@ -109,7 +109,7 @@ using DabServiceNumber = core::Id<DabServiceNumberTag>;
 using DabComponentNumber = core::Id<DabComponentNumberTag>;
 
 /// Where a DAB service is.
-// uses-cert: stamp GOLD FAE6-B6FA-657B-847C
+// uses-cert: stamp GOLD 6438-B47F-8E82-9CD4
 struct DabAddress {
     /// Ensemble of the service.
     DabChannelNumber freqIndex{0};
@@ -123,7 +123,7 @@ struct DabAddress {
 enum class ScanMatch : std::uint8_t { Found, NotFound };
 
 /// How a station search ended.
-// uses-cert: stamp GOLD 63B0-B68C-61BE-6AFB
+// uses-cert: stamp GOLD 2803-189F-C360-729B
 struct ScanOutcome {
     /// Band searched.
     TunerBand band = TunerBand::Fm;
@@ -140,7 +140,7 @@ struct ScanOutcome {
 };
 
 /// One FM station of a band scan.
-// uses-cert: stamp GOLD F537-0DC1-9496-9655
+// uses-cert: stamp GOLD E89E-530E-9A20-9E9B
 struct FmStationHit {
     /// Frequency of the station.
     core::Frequency<core::kHz> frequency{0};
@@ -153,7 +153,7 @@ struct FmStationHit {
 };
 
 /// One DAB service of a band scan.
-// uses-cert: stamp GOLD 44CE-6700-4441-880C
+// uses-cert: stamp GOLD F1BD-21A2-96D4-FB49
 struct DabStationHit {
     /// Centre frequency of the ensemble.
     core::Frequency<core::kHz> frequency{0};
@@ -169,7 +169,7 @@ struct DabStationHit {
 enum class ScanCompleteness : std::uint8_t { Complete, Incomplete };
 
 /// What a band scan found; the port fills the list of the band asked.
-// uses-cert: stamp GOLD 3D13-3760-E0B3-2BF0
+// uses-cert: stamp GOLD 12F6-4A07-74D4-1151
 struct BandScanView {
     /// FM stations.
     std::vector<FmStationHit> fm{};

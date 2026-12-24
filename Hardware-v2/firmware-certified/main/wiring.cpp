@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9504-8336-9DB2-FB53
+// uses-cert: stamp-file GOLD BEF6-1A4E-3573-28C4
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -25,7 +25,7 @@ namespace {
 
 /// Collaborators of the Wi-Fi sampling task: its work is given, and it beats
 /// in the monitor of the link.
-// uses-cert: stamp GOLD B4EB-4A4A-06F7-5A31
+// uses-cert: stamp GOLD A31B-E48A-5D14-BB5E
 boot_shell::PeriodicParts wifiParts(Link& link, core::IPeriodic& work,
                                     const boot::IRunCondition& run)
 {
@@ -35,7 +35,7 @@ boot_shell::PeriodicParts wifiParts(Link& link, core::IPeriodic& work,
 
 /// Live sources of the health: clock, station, server, heartbeats, the link
 /// and the published Wi-Fi status.
-// uses-cert: stamp GOLD 1C50-B3FF-D03C-6445
+// uses-cert: stamp GOLD 29A9-5243-44B4-E383
 boot_shell::LiveSources liveSources(const SupervisionParts& parts)
 {
     return boot_shell::LiveSources{
@@ -46,7 +46,7 @@ boot_shell::LiveSources liveSources(const SupervisionParts& parts)
 
 /// Records of the health: guard, history, slots, image state and what the
 /// start published.
-// uses-cert: stamp GOLD B585-C796-8EF7-FB4A
+// uses-cert: stamp GOLD 936C-435D-A572-09E4
 boot_shell::RecordSources recordSources(
     const SupervisionParts& parts, const boot::IBootStateQuery& image)
 {
@@ -59,7 +59,7 @@ boot_shell::RecordSources recordSources(
 
 /// Collaborators of the network start: the stack, the stored credentials,
 /// the station and the server.
-// uses-cert: stamp GOLD A10D-E5EB-A14D-4507
+// uses-cert: stamp GOLD 3F8E-D74A-7C36-A80C
 boot::NetworkServices networkServices(const SupervisionParts& parts)
 {
     return boot::NetworkServices{
@@ -70,7 +70,7 @@ boot::NetworkServices networkServices(const SupervisionParts& parts)
 }
 
 /// Identity, size and period of the Wi-Fi sampling task.
-// uses-cert: stamp GOLD 418A-4916-5550-B100
+// uses-cert: stamp GOLD FFB3-2F79-E50D-B97C
 boot_shell::PeriodicPlan wifiPlan()
 {
     return boot_shell::PeriodicPlan{
@@ -80,7 +80,7 @@ boot_shell::PeriodicPlan wifiPlan()
 }
 
 /// Identity, size and period of the BLE maintenance task.
-// uses-cert: stamp GOLD 9BFC-4ED9-F65E-C4C3
+// uses-cert: stamp GOLD C367-0EC5-D705-0A1B
 boot_shell::PeriodicPlan blePlan()
 {
     return boot_shell::PeriodicPlan{
@@ -90,7 +90,7 @@ boot_shell::PeriodicPlan blePlan()
 }
 
 /// What the confirm cycle reads of the confirmation of the image.
-// uses-cert: stamp GOLD A47D-063C-2BE1-EEFC
+// uses-cert: stamp GOLD 0856-C49A-AB48-5892
 boot::ConfirmConditions conditionsOf(Confirmation& confirmation)
 {
     return boot::ConfirmConditions{confirmation.analog,
@@ -104,7 +104,7 @@ boot::ConfirmConditions conditionsOf(Confirmation& confirmation)
 
 /// Members the components add to the health card. The list cannot be
 /// refused: each section has its own name, not one of the card's.
-// uses-cert: stamp GOLD B59A-5E7D-F32F-E8CC
+// uses-cert: stamp GOLD 881E-6C0E-D771-B4C7
 boot::HealthSections healthSections(const Foundations& base,
                                     const HealthMembers& members,
                                     const boot::IHealthSection& power)
@@ -121,7 +121,7 @@ boot::HealthSections healthSections(const Foundations& base,
 }
 
 /// Every collaborator of the boot path.
-// uses-cert: stamp GOLD D71F-82FC-2471-8EA1
+// uses-cert: stamp GOLD 1F73-A5E2-66BB-250F
 boot::Services bootServices(const SupervisionParts& parts,
                             boot::IHealthSource& health,
                             Confirmation& confirmation)
@@ -145,7 +145,7 @@ boot::Services bootServices(const SupervisionParts& parts,
 }  // namespace
 
 /// The state is built from the seams it reads and writes through.
-// uses-cert: stamp GOLD 62C5-F631-860A-9BFC
+// uses-cert: stamp GOLD AAA3-B5B1-A6FD-43F7
 Persistence::Persistence(StorageSeams& storage, RadioSeams& radio)
     : table(storage.ota),
       control(storage.ota, storage.restart),
@@ -159,7 +159,7 @@ Persistence::Persistence(StorageSeams& storage, RadioSeams& radio)
 
 /// The link is built over the radio and time seams; the confirm loop starts
 /// its task through the same task seam.
-// uses-cert: stamp GOLD 3A54-406B-6D25-E823
+// uses-cert: stamp GOLD F4DF-2974-FC71-7F4F
 Link::Link(RadioSeams& radio, TimeSeams& time)
     : station(radio.wifi, radio.scan.turn),
       network(radio.netif),
@@ -172,7 +172,7 @@ Link::Link(RadioSeams& radio, TimeSeams& time)
 
 /// The roaming reads the station through the seam; it never moves while an
 /// update is being received.
-// uses-cert: stamp GOLD 1364-1646-2D8D-9F38
+// uses-cert: stamp GOLD 3A69-C844-3CDE-C7AE
 Roaming::Roaming(RadioSeams& radio, boot_shell::WifiStation& station,
                  boot::IOtaSink& sink)
     : update(sink),
@@ -185,7 +185,7 @@ Roaming::Roaming(RadioSeams& radio, boot_shell::WifiStation& station,
 
 /// The identity is read from the app descriptor in flash, so the route
 /// never reads it on a request.
-// uses-cert: stamp GOLD 297B-8C69-6E1E-34FC
+// uses-cert: stamp GOLD 5DEF-C160-F843-0BFD
 HealthMembers::HealthMembers(const Foundations& base)
     : identity(composition::readRunningImage()),
       recovery(base.maintenance.start.safeReturn,
@@ -195,7 +195,7 @@ HealthMembers::HealthMembers(const Foundations& base)
 }
 
 /// The routes read and write the same cells as the service of the module.
-// uses-cert: stamp GOLD F4DB-0475-269D-948A
+// uses-cert: stamp GOLD D602-CB42-D33A-C061
 BtModuleViews::BtModuleViews(const boot::BtStatusCell& status,
                              const bt1058::BtLinkStateCell& link,
                              bt1058::BtPairRequestCell& pairRequest,
@@ -207,7 +207,7 @@ BtModuleViews::BtModuleViews(const boot::BtStatusCell& status,
 }
 
 /// The speaker side stands on the same cells, and on the NVS seam.
-// uses-cert: stamp GOLD 3234-D630-757C-113E
+// uses-cert: stamp GOLD 6BD9-A86D-1C3D-5DD3
 Bluetooth::Bluetooth(boot_shell::IEspNvsApi& nvs,
                      const core::IMonotonicClock& clock,
                      boot::IDelay& delay) noexcept
@@ -219,7 +219,7 @@ Bluetooth::Bluetooth(boot_shell::IEspNvsApi& nvs,
 
 /// The web side reads the health through the bridge, bound later by the
 /// supervision that builds the health source.
-// uses-cert: stamp GOLD AAC1-B5E4-68D4-FD6E
+// uses-cert: stamp GOLD 4F4D-2F51-4DD5-97BF
 Web::Web(Foundations& base, RadioSeams& radio)
     : members(base),
       healthEndpoint(bridge, boot::BuildInfo{kFirmwareName},
@@ -240,7 +240,7 @@ Web::Web(Foundations& base, RadioSeams& radio)
 
 /// The self-test reads the same storage, link and state as the boot does;
 /// the platform steps record into their checks and into the identity.
-// uses-cert: stamp GOLD 93D3-6FFB-B386-C08D
+// uses-cert: stamp GOLD 5A68-D508-67E6-702B
 Diagnostics::Diagnostics(const DiagnosticsParts& parts)
     : checks(boot_shell::SelfTestInputs{
           parts.storage.nvs, parts.base.link.station, parts.base.link.probe,
@@ -256,7 +256,7 @@ Diagnostics::Diagnostics(const DiagnosticsParts& parts)
 
 /// The health source is bound to the bridge of the web side, so that the
 /// health route answers from the same source the confirm policy reads.
-// uses-cert: stamp GOLD F459-FAA3-0A16-3FE9
+// uses-cert: stamp GOLD 440F-8DB5-D658-E859
 Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation)
     : image(parts.storage.ota),
       health(liveSources(parts),
@@ -278,7 +278,7 @@ Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation)
 
 /// The stores read and write through the NVS seam; the side is built over
 /// the platform drivers and touches nothing until the start.
-// uses-cert: stamp GOLD 7689-7F5C-4F67-66DA
+// uses-cert: stamp GOLD A2DD-BBAF-D5C3-5284
 PowerStores::PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs,
                          power::PowerStatusCell& cell)
     : fitment(nvs),
@@ -300,7 +300,7 @@ PowerStores::PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs,
 }
 
 /// The task beats in the link monitor and ticks the power side.
-// uses-cert: stamp GOLD 79FA-B72B-5CB4-244C
+// uses-cert: stamp GOLD 4C51-D21B-7CEB-6AB4
 Services::Services(const ServicesParts& parts, const ServicesViews& views)
     : power(parts.platform, parts.storage.nvs, views.power),
       upkeep(parts, views),
@@ -328,7 +328,7 @@ Services::Services(const ServicesParts& parts, const ServicesViews& views)
 
 
 /// The groups every other group stands on, in dependency order.
-// uses-cert: stamp GOLD 0A8A-C5E9-4C71-AC70
+// uses-cert: stamp GOLD 2934-C988-23C9-DB80
 Foundations::Foundations(Seams& seams)
     : persistence(seams.storage, seams.radio),
       link(seams.radio, seams.time),
@@ -342,7 +342,7 @@ Foundations::Foundations(Seams& seams)
 /// The BLE status reads the health source of the web side; the safe restart is
 /// its recovery endpoint; new credentials are stored for production and
 /// announced to the Wi-Fi task.
-// uses-cert: stamp GOLD 7614-4156-B4A2-3746
+// uses-cert: stamp GOLD 5E3C-FBD3-20D4-BE25
 BleSide::BleSide(const BleSideParts& parts)
     : wifiSet(parts.maintenance.stores.sink),
       status(parts.web.bridge, boot::BuildInfo{kFirmwareName},
@@ -367,7 +367,7 @@ BleSide::BleSide(const BleSideParts& parts)
 namespace {
 
 /// What the services read of the groups built before them.
-// uses-cert: stamp GOLD 0B82-9D72-325D-2C57
+// uses-cert: stamp GOLD FF6C-C4F7-EE12-3F74
 ServicesViews servicesViews(Foundations& base, Web& web, Seams& seams)
 {
     return ServicesViews{base.maintenance.start.stackStatus,
@@ -387,7 +387,7 @@ ServicesViews servicesViews(Foundations& base, Web& web, Seams& seams)
 }  // namespace
 
 /// Builds the groups in dependency order; the health reads the preference.
-// uses-cert: stamp GOLD F817-1EA8-D35F-A64A
+// uses-cert: stamp GOLD 8CC9-9A53-CCB8-5618
 Board::Board()
     : base(seams),
       web(base, seams.radio),
@@ -409,7 +409,7 @@ Board::Board()
 
 /// Initialises the NVS storage. It never erases: a storage that cannot start
 /// is reported by the NVS self-test, and the boot goes on without it.
-// uses-cert: stamp GOLD C053-822F-921E-6699
+// uses-cert: stamp GOLD 41D7-9D22-6139-242E
 void initStorage(StorageSeams& storage)
 {
     static_cast<void>(storage.nvs.initialize());
@@ -419,7 +419,7 @@ namespace {
 
 /// Opens the I2C bus and attaches it under the drivers; a bus that did not
 /// open stays detached, so every driver over it fails with Driver.
-// uses-cert: stamp GOLD D65D-3FA0-1EC7-FC61
+// uses-cert: stamp GOLD 6666-797C-DB44-A804
 void openI2cBus(BusSide& bus)
 {
     bus.opened.emplace(platform_shell::I2cBusPins{});
@@ -431,7 +431,7 @@ void openI2cBus(BusSide& bus)
 /// Opens the bus, loads the declared battery (an unreadable one stays No),
 /// runs the platform steps and registers their checks. A refused
 /// registration makes the peripheral summary fail; the boot goes on.
-// uses-cert: stamp GOLD A5B8-E370-561C-D141
+// uses-cert: stamp GOLD 16E3-1BED-C869-4D1A
 void runPlatformSteps(Board& board)
 {
     openI2cBus(board.base.platform.bus);
@@ -461,7 +461,7 @@ void runPlatformSteps(Board& board)
 /// continue. U3 is looked at before the services task, which watches it.
 /// The alert line is made an input first: R11 pulls it up. The restart after
 /// a failed rejection gets the mute, before the confirm task starts.
-// uses-cert: stamp GOLD 2DA7-6E89-1917-6F8E
+// uses-cert: stamp GOLD B0FD-8E0E-ECB6-DF64
 void startServices(Board& board)
 {
     static_cast<void>(board.base.platform.charge.alertPin.releaseToHighZ());
@@ -489,7 +489,7 @@ void startServices(Board& board)
 
 /// Starts the Wi-Fi task. In minimal mode the access point stays dormant:
 /// without the API it would have no page to serve.
-// uses-cert: stamp GOLD 558C-B48E-A45A-E97A
+// uses-cert: stamp GOLD 5BAA-994A-DC9D-F7E6
 void startWifi(Supervision& supervision, boot::StartOutcome outcome)
 {
     if (outcome != boot::StartOutcome::MinimalMode) {
@@ -502,7 +502,7 @@ void startWifi(Supervision& supervision, boot::StartOutcome outcome)
 /// starts the Wi-Fi, BLE, services and confirm tasks. They start only when
 /// the boot stays in this image; in minimal mode there are no checks, no
 /// services, so the charge stays off, and no confirm task.
-// uses-cert: stamp GOLD 0A36-689D-F0D0-F906
+// uses-cert: stamp GOLD 9946-B0D2-9E1E-47CC
 void runBoot(Board& board)
 {
     board.diagnostics.analogGate.onBootSafe(

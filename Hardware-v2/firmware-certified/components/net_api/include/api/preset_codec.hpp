@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4264-09CF-A285-96AA
+// uses-cert: stamp-file GOLD 6936-534B-01F4-90B5
 /// @file
 /// Bodies of the sound preset routes.
 #pragma once
@@ -13,7 +13,7 @@
 namespace api {
 
 /// What a save asks for.
-// uses-cert: stamp GOLD 4A2C-FBBD-8820-7C79
+// uses-cert: stamp GOLD A1ED-0461-A272-C86E
 struct PresetSave {
     /// Slot to fill.
     UserPresetSlot slot;

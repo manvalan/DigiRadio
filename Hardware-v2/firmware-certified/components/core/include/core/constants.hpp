@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7CE1-4F88-290E-FC4A
+// uses-cert: stamp-file GOLD 624A-E20E-88C3-9895
 /// @file
 /// Named values of the core component.
 #pragma once

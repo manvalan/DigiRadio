@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6375-EF04-2A5F-213C
+// uses-cert: stamp-file GOLD 8158-8EEE-25D2-D677
 /// @file
 /// Host tests of the JSON recogniser: words, numbers, spaces and size.
 
@@ -13,7 +13,7 @@ namespace {
 using core::json::SyntaxError;
 using namespace core_test;
 
-// uses-cert: stamp GOLD C90B-E519-DB8D-15B7
+// uses-cert: stamp GOLD F241-B47D-DB9E-DFE2
 TEST(JsonScalar, AcceptsEveryWordAndSurroundingSpaces)
 {
     expectValid("true");
@@ -22,7 +22,7 @@ TEST(JsonScalar, AcceptsEveryWordAndSurroundingSpaces)
     expectValid(" \t\r\nnull \t\r\n");
 }
 
-// uses-cert: stamp GOLD 1BB8-2620-A232-6D80
+// uses-cert: stamp GOLD CE8F-129C-CBF2-0BC4
 TEST(JsonScalar, AcceptsEveryShapeOfNumber)
 {
     for (const char *text : {"0", "-0", "7", "120", "-12.50", "1e5", "1E+05",
@@ -31,7 +31,7 @@ TEST(JsonScalar, AcceptsEveryShapeOfNumber)
     }
 }
 
-// uses-cert: stamp GOLD 5A2B-2F3A-517C-36D7
+// uses-cert: stamp GOLD C3F6-F623-BEC0-A37E
 TEST(JsonScalar, RefusesMalformedNumbersAndWords)
 {
     for (const char *text : {"01", "-a", "1.e2", "+1", ".5", "tru1", "nul1",
@@ -40,7 +40,7 @@ TEST(JsonScalar, RefusesMalformedNumbersAndWords)
     }
 }
 
-// uses-cert: stamp GOLD 5C1E-C748-E838-5442
+// uses-cert: stamp GOLD 3602-34E1-2276-B7FF
 TEST(JsonScalar, ReportsTextThatEndsTooSoon)
 {
     for (const char *text : {"", "  ", "-", "1.", "1e", "1e+", "t", "fals"}) {
@@ -48,7 +48,7 @@ TEST(JsonScalar, ReportsTextThatEndsTooSoon)
     }
 }
 
-// uses-cert: stamp GOLD 3A79-7D4D-D6D3-6B93
+// uses-cert: stamp GOLD 8F4E-44F1-BBBA-1499
 TEST(JsonScalar, RefusesAnythingAfterTheValue)
 {
     expectRefused("true false", SyntaxError::Unexpected);
@@ -57,7 +57,7 @@ TEST(JsonScalar, RefusesAnythingAfterTheValue)
     expectRefused(std::string_view("1\0", 2), SyntaxError::Unexpected);
 }
 
-// uses-cert: stamp GOLD 2F61-3713-FC9E-C981
+// uses-cert: stamp GOLD 9106-39B2-9ABA-9A09
 TEST(JsonScalar, AcceptsTheSizeLimitAndRefusesOneByteMore)
 {
     std::string text(static_cast<std::size_t>(kRoomyBytes), ' ');

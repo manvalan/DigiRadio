@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A611-1FDC-978B-F81F
+// uses-cert: stamp-file GOLD 3908-971E-3E4F-9459
 /// @file
 /// The calibration views and commands.
 
@@ -24,7 +24,7 @@ static_assert(api::CrystalFrequencySettingRange::kMin ==
 namespace {
 
 /// The FM frequency of a value in kHz; Rejected outside the band.
-// uses-cert: stamp GOLD 178F-C596-4796-FFA5
+// uses-cert: stamp GOLD 524A-3850-E65B-E52B
 std::expected<radio::FmFrequency, api::CalibrationFailure> stationOf(
     core::Frequency<core::kHz> khz)
 {
@@ -36,7 +36,7 @@ std::expected<radio::FmFrequency, api::CalibrationFailure> stationOf(
 }
 
 /// The values in use, as the port writes them: the ranges agree.
-// uses-cert: stamp GOLD 459D-704A-8811-5508
+// uses-cert: stamp GOLD A3EB-2E7E-D7E6-2E43
 api::CrystalChange changeViewOf(const radio::PowerUpParams& values)
 {
     return {api::CrystalFrequencySetting::make(values.crystal.value()).value(),
@@ -49,7 +49,7 @@ api::CrystalChange changeViewOf(const radio::PowerUpParams& values)
 }
 
 /// What happened to the listening.
-// uses-cert: stamp GOLD E5E0-0AB4-73E7-495A
+// uses-cert: stamp GOLD BCE8-321D-4D39-210D
 api::RestoreOutcome restoreViewOf(radio::RestoreOutcome restore) noexcept
 {
     if (restore == radio::RestoreOutcome::Restored) {
@@ -63,7 +63,7 @@ api::RestoreOutcome restoreViewOf(radio::RestoreOutcome restore) noexcept
 }  // namespace
 
 std::expected<radio::command::MeasureCrystal, api::CalibrationFailure>
-// uses-cert: stamp GOLD 5E10-4F30-5F55-1A34
+// uses-cert: stamp GOLD 4F57-FABD-3C52-AA2C
 measureCommandOf(const api::CrystalMeasureRequest& request)
 {
     const auto policy =
@@ -86,7 +86,7 @@ measureCommandOf(const api::CrystalMeasureRequest& request)
 }
 
 std::expected<radio::command::ApplyCrystal, api::CalibrationFailure>
-// uses-cert: stamp GOLD 4C12-C1BE-0275-37DC
+// uses-cert: stamp GOLD 841E-B63C-044B-2754
 applyCommandOf(const api::CrystalChange& change)
 {
     const auto hertz =
@@ -99,14 +99,14 @@ applyCommandOf(const api::CrystalChange& change)
     return radio::command::ApplyCrystal{*bias, *hertz, *trim};
 }
 
-// uses-cert: stamp GOLD 6313-1D80-70AC-1BCE
+// uses-cert: stamp GOLD 3AFA-0CB4-F0D5-C532
 api::CalibrationFailure calibrationFailureOf(
     radio::XtalError error) noexcept
 {
     return kCalibrationFailures[std::to_underlying(error)];
 }
 
-// uses-cert: stamp GOLD A83F-9D6C-A873-4D3C
+// uses-cert: stamp GOLD 6DA1-2749-895C-BA2E
 api::CrystalProposalView proposalViewOf(
     const radio::CrystalProposal& proposal)
 {
@@ -121,7 +121,7 @@ api::CrystalProposalView proposalViewOf(
             .proposed = changeViewOf(proposal.proposed)};
 }
 
-// uses-cert: stamp GOLD 686A-3CC1-FCA4-9840
+// uses-cert: stamp GOLD 000F-CC57-9AA6-13B9
 api::CrystalAppliedView appliedViewOf(const radio::ApplyReport& report)
 {
     return {.applied = changeViewOf(report.applied),

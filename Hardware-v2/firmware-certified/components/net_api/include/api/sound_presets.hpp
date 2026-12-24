@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0EC4-57B6-8E2A-94DA
+// uses-cert: stamp-file GOLD 591F-FC35-56A7-D90A
 /// @file
 /// Port to the sound presets, given by the owners of the bank and the DSP.
 #pragma once
@@ -13,7 +13,7 @@ namespace api {
 /// The preset bank. Every call answers within kPortReplyTimeoutMs and never
 /// powers the analog section: apply answers AnalogOff with the supply off.
 /// NotFound stands for an empty slot.
-// uses-cert: stamp GOLD 20A7-F1DA-8973-1ACB
+// uses-cert: stamp GOLD E194-4E19-B825-65F3
 class ISoundPresets {
 public:
     /// Lets the concrete port release its resources.

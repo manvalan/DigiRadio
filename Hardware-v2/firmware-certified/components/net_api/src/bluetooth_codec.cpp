@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2FEA-58DD-B842-8327
+// uses-cert: stamp-file GOLD E4B8-14DF-C97B-A183
 /// @file
 /// JSON of the Bluetooth routes.
 #include "api/bluetooth_codec.hpp"
@@ -40,7 +40,7 @@ static_assert(kCodecWords.size() ==
               "every codec needs its word");
 
 /// The address as twelve upper case digits.
-// uses-cert: stamp GOLD D86F-BD02-795A-99D8
+// uses-cert: stamp GOLD 830F-6D0D-590E-8FBE
 std::string macText(const core::MacAddress& mac)
 {
     constexpr std::size_t kBase = sizeof(kUpperHexDigits) - 1;
@@ -53,14 +53,14 @@ std::string macText(const core::MacAddress& mac)
 }
 
 /// The name of the module, empty while it is not known.
-// uses-cert: stamp GOLD B94F-B5C9-A10F-E192
+// uses-cert: stamp GOLD 9AF7-6F48-A27E-8A66
 std::string_view nameOf(const std::optional<bt1058::BtDeviceName>& name)
 {
     return name ? name->text() : std::string_view();
 }
 
 /// One device of a list.
-// uses-cert: stamp GOLD 6C97-CB3D-6220-F926
+// uses-cert: stamp GOLD 1F19-8E64-3153-D770
 JsonBuilder deviceOf(const BtDeviceView& device)
 {
     JsonBuilder entry;
@@ -72,7 +72,7 @@ JsonBuilder deviceOf(const BtDeviceView& device)
 
 }  // namespace
 
-// uses-cert: stamp GOLD B395-C8D2-32FE-A53C
+// uses-cert: stamp GOLD C24C-E52A-9793-4743
 std::string serializeBtStatus(const BtStatusView& view)
 {
     JsonBuilder body;
@@ -85,7 +85,7 @@ std::string serializeBtStatus(const BtStatusView& view)
     return body.str();
 }
 
-// uses-cert: stamp GOLD EB16-6D63-64AA-A67B
+// uses-cert: stamp GOLD 0AD3-B0BD-130E-7FCD
 std::string serializeBtDevices(const std::vector<BtDeviceView>& devices)
 {
     JsonArrayBuilder list;
@@ -97,7 +97,7 @@ std::string serializeBtDevices(const std::vector<BtDeviceView>& devices)
     return body.str();
 }
 
-// uses-cert: stamp GOLD BADD-102F-F3AC-C186
+// uses-cert: stamp GOLD AF96-EC0C-9A65-7065
 std::string serializeBtScan(const std::vector<BtScanHit>& hits)
 {
     JsonArrayBuilder list;
@@ -111,7 +111,7 @@ std::string serializeBtScan(const std::vector<BtScanHit>& hits)
     return body.str();
 }
 
-// uses-cert: stamp GOLD B9A6-FD3F-427B-EBCE
+// uses-cert: stamp GOLD E648-176F-0F49-43C2
 std::string serializeBtSpeaker(const std::optional<BtSpeaker>& speaker)
 {
     JsonBuilder body;
@@ -123,7 +123,7 @@ std::string serializeBtSpeaker(const std::optional<BtSpeaker>& speaker)
     return body.str();
 }
 
-// uses-cert: stamp GOLD 5496-0741-2480-7C52
+// uses-cert: stamp GOLD 01E6-525C-DF79-22C4
 std::string serializeBtForgotten(BtUnpairing unpairing)
 {
     JsonBuilder body;
@@ -132,7 +132,7 @@ std::string serializeBtForgotten(BtUnpairing unpairing)
     return body.str();
 }
 
-// uses-cert: stamp GOLD BDD7-666B-4189-0E41
+// uses-cert: stamp GOLD 00EF-1B21-976C-1863
 std::string serializeA2dpCodec(A2dpCodec codec)
 {
     JsonBuilder body;

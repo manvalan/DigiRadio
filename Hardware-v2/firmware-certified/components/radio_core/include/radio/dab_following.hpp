@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D023-9821-C959-3D8E
+// uses-cert: stamp-file GOLD 34FD-8084-CCDF-240D
 /// @file
 /// DAB following and the return to DAB, one turn at a time.
 #pragma once
@@ -18,7 +18,7 @@
 namespace radio {
 
 /// What one turn works with.
-// uses-cert: stamp GOLD 274F-71B2-D9D1-9170
+// uses-cert: stamp GOLD F00C-9480-7E09-1BAD
 struct DabTurn {
     FollowDesk& desk;
     core::Instant<core::ms> now;
@@ -27,7 +27,7 @@ struct DabTurn {
 
 /// Watches the DAB service on air, searches it elsewhere when lost, and
 /// brings the radio back from the FM that took its place.
-// uses-cert: stamp GOLD 3D8A-04E7-20D3-683B
+// uses-cert: stamp GOLD 628C-F95D-7CC7-DEDE
 class DabFollowing {
 public:
     /// Both must outlive the object.

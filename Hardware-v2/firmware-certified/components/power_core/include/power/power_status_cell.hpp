@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0720-EB5D-673A-2066
+// uses-cert: stamp-file GOLD FC2B-0756-8B81-F50F
 /// @file
 /// The last power status, shared between the task that polls the chips and
 /// the tasks that report it.
@@ -13,7 +13,7 @@
 namespace power {
 
 /// The status of one round and the charge decision taken in it.
-// uses-cert: stamp GOLD 8CCA-CA39-E7F0-5A1B
+// uses-cert: stamp GOLD A9BC-E80F-B81C-9BD0
 struct PowerReport {
     /// The chips and the alert line.
     PowerStatus status{};
@@ -28,7 +28,7 @@ struct PowerReport {
 /// Keeps a copy of the report of the last round. onRound(), onBattery() and
 /// onFullCharge() run in the power task; latest() may run in any task. No
 /// reader touches a bus.
-// uses-cert: stamp GOLD 942F-5819-EDBB-1520
+// uses-cert: stamp GOLD 108A-836D-CCEF-4B57
 class PowerStatusCell final : public IPowerStatusObserver,
                               public IBatteryObserver,
                               public IFullChargeObserver {

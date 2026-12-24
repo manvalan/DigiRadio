@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B272-CDB6-A1AA-0D63
+// uses-cert: stamp-file GOLD 0FF8-0521-4374-775E
 /// @file
 /// The application image of a band.
 
@@ -6,7 +6,7 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD E6DF-B179-C78B-69F2
+// uses-cert: stamp GOLD 1F33-1BC7-2F29-5826
 const IImageSource& BootImages::application(Band band) const noexcept
 {
     return band == Band::Fm ? fm : dab;

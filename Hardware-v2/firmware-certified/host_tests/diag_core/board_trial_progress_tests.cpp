@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9326-204C-28A6-1469
+// uses-cert: stamp-file GOLD C88E-124C-B261-06D2
 /// @file
 /// Host tests of the trial progress the version route reads.
 
@@ -17,7 +17,7 @@
 namespace {
 
 /// The names of the pending checks of a view.
-// uses-cert: stamp GOLD 4E59-38F3-7285-C51C
+// uses-cert: stamp GOLD ADE5-8069-613A-C80A
 std::vector<std::string> namesOf(const api::TrialProgressView& view)
 {
     std::vector<std::string> names;
@@ -30,11 +30,11 @@ std::vector<std::string> namesOf(const api::TrialProgressView& view)
 }  // namespace
 
 /// Fixture with the cells the confirm task publishes to.
-// uses-cert: stamp GOLD 2C5C-131F-AC6D-735B
+// uses-cert: stamp GOLD 4BCE-C56D-3E9F-7607
 class BoardTrialProgressTest : public ::testing::Test {
 protected:
     /// What the port answers now.
-    // uses-cert: stamp GOLD 5D41-0177-40C1-DE38
+    // uses-cert: stamp GOLD 754A-B81E-B8C4-AA06
     [[nodiscard]] api::TrialProgressView view() const
     {
         const auto answer = adapter_.progress();
@@ -51,7 +51,7 @@ protected:
 };
 
 /// At the start every check is named as the diag routes name it.
-// uses-cert: stamp GOLD C43F-C2AA-4F6B-6907
+// uses-cert: stamp GOLD 59D3-2500-0D5B-27CB
 TEST_F(BoardTrialProgressTest, AtTheStartEveryCheckIsNamed)
 {
     const std::vector<std::string> expected{
@@ -62,7 +62,7 @@ TEST_F(BoardTrialProgressTest, AtTheStartEveryCheckIsNamed)
 }
 
 /// The seconds are those matured at the instant of the clock.
-// uses-cert: stamp GOLD 3A3A-D82E-A4EF-2BF1
+// uses-cert: stamp GOLD B033-7A57-886D-7026
 TEST_F(BoardTrialProgressTest, TheSecondsAreThoseMaturedNow)
 {
     window_.observe({boot::AnalogState::On, core::PowerEpoch::first()},
@@ -72,7 +72,7 @@ TEST_F(BoardTrialProgressTest, TheSecondsAreThoseMaturedNow)
 }
 
 /// Only the checks not passed are named.
-// uses-cert: stamp GOLD 42CC-B045-097C-39A2
+// uses-cert: stamp GOLD 3349-271A-770D-17B9
 TEST_F(BoardTrialProgressTest, APassedCheckIsNotNamed)
 {
     boot::SelfTestReport report = fixtures::passedReport();
@@ -82,7 +82,7 @@ TEST_F(BoardTrialProgressTest, APassedCheckIsNotNamed)
 }
 
 /// A confirmed image has a whole window and nothing pending.
-// uses-cert: stamp GOLD FA73-55C1-6BD6-BE9A
+// uses-cert: stamp GOLD 39CE-99E6-A4D1-5A14
 TEST_F(BoardTrialProgressTest, AConfirmedImageHasNothingPending)
 {
     image_.setState(boot::BootImageState::Valid);

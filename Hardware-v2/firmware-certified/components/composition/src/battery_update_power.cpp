@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8A71-71A1-FD2F-4166
+// uses-cert: stamp-file GOLD A174-0333-B8D9-FF15
 /// @file
 /// The power an update needs, from the battery latch.
 
@@ -6,13 +6,13 @@
 
 namespace composition {
 
-// uses-cert: stamp GOLD 8547-4E5C-609C-CDDD
+// uses-cert: stamp GOLD 0651-ED85-CDD9-8CB3
 void BatteryUpdatePower::attach(const power::BatteryLatch& latch) noexcept
 {
     latch_ = &latch;
 }
 
-// uses-cert: stamp GOLD FC87-4F20-BB37-6259
+// uses-cert: stamp GOLD AEBC-2F19-1805-91C0
 boot::UpdatePower BatteryUpdatePower::now() const noexcept
 {
     const power::BatteryLatch* latch = latch_;

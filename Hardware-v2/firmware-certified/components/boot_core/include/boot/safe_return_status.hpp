@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5F1F-F7E3-B2BB-A289
+// uses-cert: stamp-file GOLD 8972-8266-78EE-0DE6
 /// @file
 /// Whether a return to the safe image failed, shared between the start that
 /// asks for it and the health card that shows it.
@@ -22,7 +22,7 @@ enum class SafeReturnStatus : std::uint8_t {
 
 /// The status, written by the main and confirm tasks and read by the HTTP
 /// task.
-// uses-cert: stamp GOLD FC1E-EFC6-D484-E07B
+// uses-cert: stamp GOLD 75E0-7B3F-7ACE-CB00
 class SafeReturnStatusCell {
 public:
     /// Starts at NotFailed: nothing has been asked yet.

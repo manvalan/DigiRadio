@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A301-3728-3BF2-26FB
+// uses-cert: stamp-file GOLD 526F-2E76-BBB9-3C4F
 /// @file
 /// Port through which the HTTP layer reaches the tuner.
 #pragma once
@@ -18,7 +18,7 @@ namespace api {
 /// Timeout past it; seek alone takes a deadline of its own. No call switches
 /// the analog supply on: with the supply off a call that needs it answers
 /// AnalogOff. The const calls change nothing.
-// uses-cert: stamp GOLD D3F3-0B60-BDEE-1387
+// uses-cert: stamp GOLD 4572-36C6-F90B-447C
 class ITunerControl {
 public:
     /// Lets the concrete port release its resources.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3D19-9502-3FBD-EB12
+// uses-cert: stamp-file GOLD EA93-B8D4-C969-4275
 /// @file
 /// Volume, mute and source as the chip holds them. It writes nothing.
 #pragma once
@@ -15,7 +15,7 @@ namespace dsp {
 enum class SourceIndex : std::uint8_t { Radio, Bluetooth, Beep, Esp32 };
 
 /// What the listener gets.
-// uses-cert: stamp GOLD A8D3-3924-5499-DCF0
+// uses-cert: stamp GOLD CC14-C8AE-E2A5-BDE5
 struct AudioSettings {
     /// Master volume, the lower of the two channels.
     double volumeDb;

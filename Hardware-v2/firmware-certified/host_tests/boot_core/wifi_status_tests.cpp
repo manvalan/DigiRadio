@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EB51-637A-35BE-80F6
+// uses-cert: stamp-file GOLD FAAC-370E-71F3-B3EC
 /// @file
 /// Host tests of the cell that hands the Wi-Fi status from the Wi-Fi task to
 /// the tasks that report the health.
@@ -21,7 +21,7 @@ namespace {
 using test_time::at;
 
 /// Ticks far enough apart that every one scans, and so writes the failure.
-// uses-cert: stamp GOLD 0C5F-9ECC-195C-E535
+// uses-cert: stamp GOLD 6DE9-7439-6BEE-9F56
 void tickAndScan(boot::RoamingService& service)
 {
     for (std::uint32_t i = 0; i < boot_test::kConcurrentRounds; ++i) {
@@ -30,7 +30,7 @@ void tickAndScan(boot::RoamingService& service)
 }
 
 /// Reads the cell as many times as the writer ticks.
-// uses-cert: stamp GOLD 8420-D20E-7D77-A9C7
+// uses-cert: stamp GOLD 0AD4-9BB4-67F5-B164
 void readRepeatedly(const boot::WifiStatusCell& status)
 {
     for (std::uint32_t i = 0; i < boot_test::kConcurrentRounds; ++i) {
@@ -41,7 +41,7 @@ void readRepeatedly(const boot::WifiStatusCell& status)
 }  // namespace
 
 /// Before the first publication there is no move and no failure.
-// uses-cert: stamp GOLD 8646-C696-6E58-0240
+// uses-cert: stamp GOLD CAB6-8500-D4A9-FD04
 TEST(WifiStatusCell, StartsWithNothingDone)
 {
     const boot::WifiStatusCell cell;
@@ -50,7 +50,7 @@ TEST(WifiStatusCell, StartsWithNothingDone)
 }
 
 /// The cell gives back what was last published.
-// uses-cert: stamp GOLD 0FAE-C3A6-9D17-0DF9
+// uses-cert: stamp GOLD 6554-491C-42C8-7CEE
 TEST(WifiStatusCell, GivesBackTheLastRoamingStatus)
 {
     boot::WifiStatusCell cell;
@@ -62,7 +62,7 @@ TEST(WifiStatusCell, GivesBackTheLastRoamingStatus)
 
 /// One thread ticks the service while another reads the cell, as the Wi-Fi
 /// and HTTP tasks do. Run under ThreadSanitizer it must report nothing.
-// uses-cert: stamp GOLD 830A-C416-B36A-989A
+// uses-cert: stamp GOLD 4EF0-2D73-30D4-A15D
 TEST(WifiStatusCell, IsReadWhileTheServiceRuns)
 {
     roam_test::StationLog log;

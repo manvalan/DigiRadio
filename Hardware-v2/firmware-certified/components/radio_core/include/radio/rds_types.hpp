@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 03D1-E8EE-BFEB-C8AE
+// uses-cert: stamp-file GOLD 798A-4989-ACAA-B6AF
 /// @file
 /// Small types of the RDS element.
 #pragma once
@@ -11,7 +11,7 @@ namespace radio {
 enum class RdsBlockId : std::uint8_t { A, B, C, D };
 
 /// The 16 bits of a block.
-// uses-cert: stamp GOLD 7748-9398-8759-6735
+// uses-cert: stamp GOLD 190B-AFEE-B08B-A15D
 struct RdsWord {
     /// Raw bits.
     std::uint16_t value = 0;
@@ -25,20 +25,20 @@ struct RdsWord {
 enum class BlockQuality : std::uint8_t { Clean, Corrected, Rejected };
 
 /// Group type and version of block B, 0 to 31: type * 2 + version.
-// uses-cert: stamp GOLD 98BE-98DC-CC86-3047
+// uses-cert: stamp GOLD C9A8-A256-0891-4793
 struct RdsGroupCode {
     /// The five bits.
     std::uint8_t value = 0;
 
     /// Group type, 0 to 15.
-    // uses-cert: stamp GOLD 0D45-54EB-F6E2-75B9
+    // uses-cert: stamp GOLD AB1F-A527-9712-F373
     [[nodiscard]] std::uint8_t type() const noexcept
     {
         return static_cast<std::uint8_t>(value / 2);
     }
 
     /// Whether it is a B version, with the PI again in block C.
-    // uses-cert: stamp GOLD 9B3C-6F16-B847-68C2
+    // uses-cert: stamp GOLD C1AD-A032-D155-8346
     [[nodiscard]] bool isVersionB() const noexcept
     {
         return value % 2 != 0;

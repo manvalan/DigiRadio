@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6985-9481-81BB-38EE
+// uses-cert: stamp-file GOLD A364-2200-A5D7-811A
 /// @file
 /// Sources of sound of the radio.
 #pragma once

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 362E-1050-7627-9E46
+// uses-cert: stamp-file GOLD 7988-3B2D-D402-07F5
 /// @file
 /// Host tests of the power side that the start completes: nothing runs
 /// before start(), an unsafe start-up keeps the domain off, a safe one lets
@@ -37,7 +37,7 @@ const platform::PlatformResult<power::StartupReport> kBootFailed{
     std::unexpected(platform::PlatformError::Nack)};
 
 /// What the start knows after a charger start-up that worked.
-// uses-cert: stamp GOLD 3D24-B56A-589D-402B
+// uses-cert: stamp GOLD 2036-91C4-E515-F99F
 composition::StartFacts safeStart(composition_test::FakeCutoff& cutoff)
 {
     return {.charge =
@@ -47,7 +47,7 @@ composition::StartFacts safeStart(composition_test::FakeCutoff& cutoff)
 }
 
 /// What the start knows after a charger start-up that failed.
-// uses-cert: stamp GOLD 36CE-BFCE-45E3-C946
+// uses-cert: stamp GOLD 83C0-50F8-14AB-A5DB
 composition::StartFacts unsafeStart(composition_test::FakeCutoff& cutoff)
 {
     return {.charge = power::ChargeSafety::fromBoot(kBootFailed),
@@ -56,9 +56,9 @@ composition::StartFacts unsafeStart(composition_test::FakeCutoff& cutoff)
 }
 
 /// The chips and stores of the power side.
-// uses-cert: stamp GOLD C528-789B-340D-0D68
+// uses-cert: stamp GOLD EB0B-E22C-5BF0-B24D
 struct PowerChips {
-    // uses-cert: stamp GOLD FB89-69E7-C21C-6B88
+    // uses-cert: stamp GOLD 4D13-2478-44BC-E372
     PowerChips() { alertPin.setInputLevel(core::PinLevel::High); }
 
     power_test::RecordingI2cBus chargerBus;
@@ -72,10 +72,10 @@ struct PowerChips {
 };
 
 /// The power side over the fake chips and the fake domain.
-// uses-cert: stamp GOLD ACB4-E010-0262-7617
+// uses-cert: stamp GOLD E8A8-F6A8-8687-9328
 struct SideRig : PowerChips {
     /// Puts a MAX17048 at 91 % on the bus.
-    // uses-cert: stamp GOLD F737-7EA8-64A1-D94C
+    // uses-cert: stamp GOLD 8DF2-48EE-43F5-5451
     void addGauge()
     {
         gaugeWord(power::kRegVersion, {power_test::kVersionHighByte,
@@ -86,7 +86,7 @@ struct SideRig : PowerChips {
     }
 
     /// Sets one gauge register.
-    // uses-cert: stamp GOLD 180F-2A04-FDC2-FDC3
+    // uses-cert: stamp GOLD 60A0-B0A3-CB61-81C0
     void gaugeWord(power::GaugeRegister reg, std::vector<std::uint8_t> bytes)
     {
         gaugeBus.setRegister(
@@ -94,14 +94,14 @@ struct SideRig : PowerChips {
     }
 
     /// True when the enable line of the analog domain is high.
-    // uses-cert: stamp GOLD 212B-7883-5117-58AF
+    // uses-cert: stamp GOLD 7435-1040-8E66-B4F9
     [[nodiscard]] bool analogOn() const
     {
         return domain.enable.outputLevel() == core::PinLevel::High;
     }
 
     /// True when the charger has its charge enabled.
-    // uses-cert: stamp GOLD 8612-5B89-9B2D-05AE
+    // uses-cert: stamp GOLD 8966-2D92-7B0F-7D5C
     [[nodiscard]] bool charging()
     {
         return (chargerBus.byteAt(power::kRegPowerOnConfig) &
@@ -129,7 +129,7 @@ struct SideRig : PowerChips {
 
 }  // namespace
 
-// uses-cert: stamp GOLD 36D0-A101-8F94-B194
+// uses-cert: stamp GOLD A154-2515-6ED8-DB9F
 TEST(PowerSide, NothingRunsBeforeStart)
 {
     SideRig rig;
@@ -141,7 +141,7 @@ TEST(PowerSide, NothingRunsBeforeStart)
     EXPECT_FALSE(rig.analogOn());
 }
 
-// uses-cert: stamp GOLD F1BC-CE25-4FCD-B0D3
+// uses-cert: stamp GOLD 14BF-6B4F-1DBE-4D02
 TEST(PowerSide, UnsafeStartKeepsTheDomainOff)
 {
     SideRig rig;
@@ -153,7 +153,7 @@ TEST(PowerSide, UnsafeStartKeepsTheDomainOff)
     EXPECT_FALSE(rig.analogOn());
 }
 
-// uses-cert: stamp GOLD 288A-A81F-B5EB-5028
+// uses-cert: stamp GOLD F0F2-5976-198A-0D2F
 TEST(PowerSide, SafeStartLetsACommandPowerOn)
 {
     SideRig rig;
@@ -163,7 +163,7 @@ TEST(PowerSide, SafeStartLetsACommandPowerOn)
     EXPECT_TRUE(rig.analogOn());
 }
 
-// uses-cert: stamp GOLD 82EE-2415-B334-EE2A
+// uses-cert: stamp GOLD 3A82-2C90-C376-1F83
 TEST(PowerSide, AHotDieHoldsTheChargeUntilItCools)
 {
     SideRig rig;
@@ -177,7 +177,7 @@ TEST(PowerSide, AHotDieHoldsTheChargeUntilItCools)
     EXPECT_TRUE(rig.charging());
 }
 
-// uses-cert: stamp GOLD 35FE-F33F-D401-2763
+// uses-cert: stamp GOLD 26DA-154C-9AE2-F885
 TEST(PowerSide, TickReadsTheChargerAfterStart)
 {
     SideRig rig;
@@ -187,13 +187,13 @@ TEST(PowerSide, TickReadsTheChargerAfterStart)
 }
 
 /// Counts the charger readings it is told.
-// uses-cert: stamp GOLD C853-ED70-D232-6252
+// uses-cert: stamp GOLD ED2F-E608-76AB-A6DD
 class ChargerReadings final : public power::IChargerObserver {
 public:
     /// Readings told so far.
     int count = 0;
 
-    // uses-cert: stamp GOLD FB37-0414-E50B-5CE1
+    // uses-cert: stamp GOLD 49A4-58B7-AEF1-DD12
     void onStatus(
         const platform::PlatformResult<power::ChargerStatus>& /*status*/,
         std::uint32_t /*nowMs*/) override
@@ -202,7 +202,7 @@ public:
     }
 };
 
-// uses-cert: stamp GOLD 6F85-65BC-F460-BC57
+// uses-cert: stamp GOLD 692E-3942-8F27-B7F5
 TEST(PowerSide, TheObserversOfTheStartAreToldTheChargerReadings)
 {
     SideRig rig;
@@ -216,7 +216,7 @@ TEST(PowerSide, TheObserversOfTheStartAreToldTheChargerReadings)
     EXPECT_EQ(readings.count, 1);
 }
 
-// uses-cert: stamp GOLD 44EF-31A4-3D4B-3889
+// uses-cert: stamp GOLD 0B2A-ECB8-84F1-35D9
 TEST(PowerSide, StoredPreferencePowersOnAfterTheBootDelay)
 {
     SideRig rig;
@@ -229,7 +229,7 @@ TEST(PowerSide, StoredPreferencePowersOnAfterTheBootDelay)
     EXPECT_TRUE(rig.analogOn());
 }
 
-// uses-cert: stamp GOLD 475A-59E8-27BA-9572
+// uses-cert: stamp GOLD BDFF-AE90-157B-5236
 TEST(PowerSide, TheEndOfAChargeIsStoredAndTold)
 {
     SideRig rig;
@@ -253,7 +253,7 @@ TEST(PowerSide, TheEndOfAChargeIsStoredAndTold)
               power_test::kExpectedLimitMv);
 }
 
-// uses-cert: stamp GOLD A02A-E0DC-A69E-82A6
+// uses-cert: stamp GOLD 65DE-892B-4F09-76A1
 TEST(PowerSide, TheStoredFullChargeIsToldFromTheFirstRound)
 {
     SideRig rig;
@@ -268,7 +268,7 @@ TEST(PowerSide, TheStoredFullChargeIsToldFromTheFirstRound)
     EXPECT_EQ(cell.report()->full, rig.fullCharge.value);
 }
 
-// uses-cert: stamp GOLD 8CA3-C86F-EC32-117C
+// uses-cert: stamp GOLD AF30-EFCE-16F8-6B49
 TEST(PowerSide, PreferenceOffNeverPowersOn)
 {
     SideRig rig;

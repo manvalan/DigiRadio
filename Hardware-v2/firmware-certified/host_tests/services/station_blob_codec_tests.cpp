@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 86A5-1FC5-B7C9-9F1D
+// uses-cert: stamp-file GOLD E035-EF05-5EB3-4692
 /// @file
 /// Tests of the stored form of the station list.
 #include <gtest/gtest.h>
@@ -26,7 +26,7 @@ using svc::StationBlobError;
 using svc::StationList;
 
 /// An FM station with a preset key.
-// uses-cert: stamp GOLD 8ACB-5416-F689-E8BB
+// uses-cert: stamp GOLD B17B-EC0B-8ACB-C30C
 svc::Station fmStation()
 {
     return *svc::Station::fm(kHighestFmKhz, *svc::StationName::make(kName),
@@ -34,7 +34,7 @@ svc::Station fmStation()
 }
 
 /// The stored form of a list with that FM station.
-// uses-cert: stamp GOLD 6A1D-5FFC-DD21-8E1F
+// uses-cert: stamp GOLD 3C5B-0203-6C4C-6517
 std::vector<std::uint8_t> encodedFm()
 {
     StationList list;
@@ -43,7 +43,7 @@ std::vector<std::uint8_t> encodedFm()
 }
 
 /// The bytes with their CRC-32 written again.
-// uses-cert: stamp GOLD A1BA-4168-0C06-F00F
+// uses-cert: stamp GOLD 6E16-3D21-39F7-DC44
 std::vector<std::uint8_t> resealed(std::vector<std::uint8_t> bytes)
 {
     const std::size_t body = bytes.size() - svc::kStationBlobWordBytes;
@@ -56,7 +56,7 @@ std::vector<std::uint8_t> resealed(std::vector<std::uint8_t> bytes)
 }
 
 /// Checks that two stations have the same band, target, name and key.
-// uses-cert: stamp GOLD 3DF1-1BC8-0620-9F65
+// uses-cert: stamp GOLD 7213-A95E-076F-8240
 void expectSame(const svc::Station& left, const svc::Station& right)
 {
     EXPECT_EQ(left.band(), right.band());
@@ -66,7 +66,7 @@ void expectSame(const svc::Station& left, const svc::Station& right)
 }
 
 /// Encodes the list, decodes the bytes and compares station by station.
-// uses-cert: stamp GOLD FDAC-98FC-D9AA-A934
+// uses-cert: stamp GOLD B2C5-55D7-E11E-7697
 void expectRoundTrip(const StationList& list)
 {
     const auto decoded =
@@ -79,14 +79,14 @@ void expectRoundTrip(const StationList& list)
 }
 
 /// A DAB station with that target and no preset key.
-// uses-cert: stamp GOLD AD49-0886-6C9B-90BB
+// uses-cert: stamp GOLD C4E2-340B-6C3A-B639
 svc::Station dabStation(svc::DabTarget target)
 {
     return *svc::Station::dab(target, *svc::StationName::make(kName));
 }
 
 /// The FM blob with one byte of its record replaced, resealed.
-// uses-cert: stamp GOLD DC9B-EA28-ECE8-783F
+// uses-cert: stamp GOLD E052-C399-1559-4D07
 std::vector<std::uint8_t> patched(std::size_t offset, std::uint8_t value)
 {
     auto bytes = encodedFm();
@@ -95,7 +95,7 @@ std::vector<std::uint8_t> patched(std::size_t offset, std::uint8_t value)
 }
 
 /// The bytes are refused as corrupt.
-// uses-cert: stamp GOLD 5CD4-45AF-D098-BB3E
+// uses-cert: stamp GOLD 87FC-97BC-276A-94BE
 void expectCorrupt(const std::vector<std::uint8_t>& bytes)
 {
     const auto decoded = StationBlobCodec::decode(bytes);
@@ -104,7 +104,7 @@ void expectCorrupt(const std::vector<std::uint8_t>& bytes)
 }
 
 /// A different FM station for each number, with the longest name.
-// uses-cert: stamp GOLD C6DB-5460-0D3F-F6D7
+// uses-cert: stamp GOLD 0B19-C8C8-2B92-FD0E
 svc::Station longNamed(std::size_t number)
 {
     const auto offset =
@@ -116,7 +116,7 @@ svc::Station longNamed(std::size_t number)
 }  // namespace
 
 /// An empty list is a version, a count of zero and the CRC-32.
-// uses-cert: stamp GOLD 612E-50D8-0705-AD59
+// uses-cert: stamp GOLD 7902-E1EF-DE08-2B7D
 TEST(StationBlobCodecTest, EncodesAnEmptyListAsHeaderAndChecksum)
 {
     const auto bytes = StationBlobCodec::encode(StationList{});
@@ -126,7 +126,7 @@ TEST(StationBlobCodecTest, EncodesAnEmptyListAsHeaderAndChecksum)
 }
 
 /// An FM record has its fields at fixed places.
-// uses-cert: stamp GOLD 5A57-8C41-587C-65AC
+// uses-cert: stamp GOLD 78DE-AA0A-9A7E-CB3B
 TEST(StationBlobCodecTest, EncodesAnFmStationAsAFixedRecord)
 {
     StationList list;
@@ -142,7 +142,7 @@ TEST(StationBlobCodecTest, EncodesAnFmStationAsAFixedRecord)
 }
 
 /// An empty list comes back empty.
-// uses-cert: stamp GOLD 80AA-379F-42B2-4661
+// uses-cert: stamp GOLD 6298-9FE9-FA78-1EAA
 TEST(StationBlobCodecTest, DecodesAnEmptyList)
 {
     const auto decoded =
@@ -152,7 +152,7 @@ TEST(StationBlobCodecTest, DecodesAnEmptyList)
 }
 
 /// Another version is named as such, whatever follows it.
-// uses-cert: stamp GOLD FC39-9DD8-E353-7C8A
+// uses-cert: stamp GOLD EED1-0160-B6EE-A74C
 TEST(StationBlobCodecTest, RefusesAnotherVersionBeforeAnythingElse)
 {
     const std::vector<std::uint8_t> bytes{kOtherBlobVersion};
@@ -162,7 +162,7 @@ TEST(StationBlobCodecTest, RefusesAnotherVersionBeforeAnythingElse)
 }
 
 /// A changed byte no longer matches the CRC-32.
-// uses-cert: stamp GOLD 0A13-F278-1D5C-E678
+// uses-cert: stamp GOLD 2D41-46B4-7CED-840D
 TEST(StationBlobCodecTest, RefusesAWrongChecksum)
 {
     auto bytes = StationBlobCodec::encode(StationList{});
@@ -172,7 +172,7 @@ TEST(StationBlobCodecTest, RefusesAWrongChecksum)
 }
 
 /// A cut or lengthened blob is refused even with a matching CRC-32.
-// uses-cert: stamp GOLD 1779-BC7F-0026-EDF7
+// uses-cert: stamp GOLD 0F99-9269-77CD-0BD3
 TEST(StationBlobCodecTest, RefusesALengthThatDoesNotMatchTheCount)
 {
     const auto whole = encodedFm();
@@ -190,7 +190,7 @@ TEST(StationBlobCodecTest, RefusesALengthThatDoesNotMatchTheCount)
 }
 
 /// More records than the list holds are refused, even when well formed.
-// uses-cert: stamp GOLD 1923-A401-1945-6A56
+// uses-cert: stamp GOLD 85EA-FD20-373C-ECA7
 TEST(StationBlobCodecTest, RefusesACountAboveCapacity)
 {
     std::vector<std::uint8_t> bytes{svc::kStationBlobVersion, kCountAboveList};
@@ -200,7 +200,7 @@ TEST(StationBlobCodecTest, RefusesACountAboveCapacity)
 }
 
 /// An FM station comes back with its frequency, name and key.
-// uses-cert: stamp GOLD B419-5BA4-55A9-41AA
+// uses-cert: stamp GOLD 5092-886D-48C5-301A
 TEST(StationBlobCodecTest, RoundTripsAnFmStation)
 {
     StationList list;
@@ -209,7 +209,7 @@ TEST(StationBlobCodecTest, RoundTripsAnFmStation)
 }
 
 /// A DAB station comes back with service and component.
-// uses-cert: stamp GOLD 782E-2ADE-F516-AF59
+// uses-cert: stamp GOLD 0ADE-5848-4E64-3FED
 TEST(StationBlobCodecTest, RoundTripsADabStationWithServiceAndComponent)
 {
     StationList list;
@@ -220,7 +220,7 @@ TEST(StationBlobCodecTest, RoundTripsADabStationWithServiceAndComponent)
 }
 
 /// Missing service and component stay missing, together or one at a time.
-// uses-cert: stamp GOLD FB93-F4EE-F250-0743
+// uses-cert: stamp GOLD 0620-84B0-436E-07BB
 TEST(StationBlobCodecTest, RoundTripsDabStationsWithoutServiceOrComponent)
 {
     StationList list;
@@ -235,7 +235,7 @@ TEST(StationBlobCodecTest, RoundTripsDabStationsWithoutServiceOrComponent)
 }
 
 /// Flags, band and name length that encode never writes are refused.
-// uses-cert: stamp GOLD 2380-2B61-4663-A642
+// uses-cert: stamp GOLD 8BBF-107E-8EB9-4A86
 TEST(StationBlobCodecTest, RefusesFieldsThatEncodeNeverWrites)
 {
     for (const std::size_t offset :
@@ -250,7 +250,7 @@ TEST(StationBlobCodecTest, RefusesFieldsThatEncodeNeverWrites)
 
 /// Values outside the limits of a station are refused, also when the DAB
 /// index would be valid once shortened to a byte.
-// uses-cert: stamp GOLD 3147-E23A-5D89-59CE
+// uses-cert: stamp GOLD F105-56F1-72F4-C2C3
 TEST(StationBlobCodecTest, RefusesValuesOutsideTheLimits)
 {
     expectCorrupt(patched(svc::kStationTargetOffset, 1));
@@ -269,7 +269,7 @@ TEST(StationBlobCodecTest, RefusesValuesOutsideTheLimits)
 }
 
 /// A good first record does not save a blob with a bad or repeated second.
-// uses-cert: stamp GOLD 8BD7-DCEF-98E3-F842
+// uses-cert: stamp GOLD EF07-E144-04AF-3BB7
 TEST(StationBlobCodecTest, NeverReturnsPartOfAList)
 {
     auto bytes = encodedFm();
@@ -283,7 +283,7 @@ TEST(StationBlobCodecTest, NeverReturnsPartOfAList)
 }
 
 /// Twenty stations with names of 32 bytes come back in their order.
-// uses-cert: stamp GOLD 5CDC-083C-A7B4-A9D1
+// uses-cert: stamp GOLD A749-2B06-0437-01A8
 TEST(StationBlobCodecTest, RoundTripsAFullListOfLongestNames)
 {
     StationList list;

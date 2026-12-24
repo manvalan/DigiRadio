@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D8A9-BFA9-4D85-8C91
+// uses-cert: stamp-file GOLD C652-BBA3-58DF-5D76
 /// @file
 /// Values that the CRC and image verifier tests use.
 #pragma once

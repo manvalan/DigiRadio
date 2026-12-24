@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DE65-13E8-75EF-6F9F
+// uses-cert: stamp-file GOLD 5A76-E480-824B-D837
 /// @file
 /// Table of contents of the image store, in the legacy BlobStore layout:
 /// magic "DRSI4684", format version, one entry (offset, size, CRC-32) per
@@ -29,7 +29,7 @@ enum class BlobId : std::uint8_t {
 };
 
 /// Where one image lives inside the store.
-// uses-cert: stamp GOLD D9BE-B85F-4F68-16FF
+// uses-cert: stamp GOLD A57B-681D-CFF4-D53D
 struct BlobEntry {
     /// Bytes from the start of the store.
     StoreOffset offset{core::Size<core::bytes>{0}};
@@ -40,7 +40,7 @@ struct BlobEntry {
 };
 
 /// A store header that was read and found valid.
-// uses-cert: stamp GOLD 1B26-7D5F-511B-AD72
+// uses-cert: stamp GOLD A241-A44E-1489-3462
 class StoreHeader {
 public:
     /// Place of one image.

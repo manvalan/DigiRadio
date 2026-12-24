@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DA34-AE88-62F3-7EB5
+// uses-cert: stamp-file GOLD 348E-1703-DBD3-AC3D
 /// @file
 /// Decision to move to a stronger node of the same network.
 
@@ -9,7 +9,7 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD 6014-1BBD-7660-C197
+// uses-cert: stamp GOLD 154E-470E-CAD1-0AA1
 void RoamPolicy::observe(const RoamInput& input)
 {
     countWeak(input.link.rssi);
@@ -25,13 +25,13 @@ void RoamPolicy::observe(const RoamInput& input)
     }
 }
 
-// uses-cert: stamp GOLD 6785-3156-534A-335A
+// uses-cert: stamp GOLD 1BBD-34F5-D904-88ED
 std::optional<Bssid> RoamPolicy::decision() const noexcept
 {
     return decision_;
 }
 
-// uses-cert: stamp GOLD A42E-01F4-DA17-C2E2
+// uses-cert: stamp GOLD 5505-D1DA-588C-56F3
 void RoamPolicy::countWeak(core::Level<core::dBm> rssi) noexcept
 {
     if (rssi >= kRoamThresholdDbm) {
@@ -41,13 +41,13 @@ void RoamPolicy::countWeak(core::Level<core::dBm> rssi) noexcept
     }
 }
 
-// uses-cert: stamp GOLD 6AB8-8878-0CC9-BDDD
+// uses-cert: stamp GOLD 306C-7A02-4F8D-FCF7
 bool RoamPolicy::pauseElapsed(core::Instant<core::ms> now) const noexcept
 {
     return !lastMove_ || now - *lastMove_ >= kRoamMinInterval;
 }
 
-// uses-cert: stamp GOLD F9FC-8300-B1DD-BEEA
+// uses-cert: stamp GOLD B873-BDDB-4860-837E
 std::optional<Bssid> RoamPolicy::bestNode(const RoamInput& input) const
 {
     const core::Level<core::dBm> needed =

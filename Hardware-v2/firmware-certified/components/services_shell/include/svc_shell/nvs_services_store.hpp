@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 88BB-09E6-CBB3-180F
+// uses-cert: stamp-file GOLD E3C7-8A5E-6A21-7606
 /// @file
 /// The key-value port of the services over NVS. It reuses the blob store of
 /// the boot shell, in the namespace of the services only.
@@ -23,7 +23,7 @@ namespace svc_shell {
 [[nodiscard]] const char* nvsKeyOf(svc::StoreKey key) noexcept;
 
 /// Byte values of the services in NVS. The namespace is fixed here.
-// uses-cert: stamp GOLD 871D-DD53-C0ED-78A0
+// uses-cert: stamp GOLD B866-1845-2588-BFE3
 class NvsServicesStore final : public svc::IKeyValueStore {
 public:
     /// Works through the NVS seam, which must outlive the store.

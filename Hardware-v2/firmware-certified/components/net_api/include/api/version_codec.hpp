@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DFB3-08A2-F9A6-B3F7
+// uses-cert: stamp-file GOLD 721C-0B84-AAD2-D418
 /// @file
 /// JSON of GET /api/system/version.
 #pragma once
@@ -18,7 +18,7 @@
 namespace api {
 
 /// What the version answer says.
-// uses-cert: stamp GOLD AD3C-FA65-13B2-01F3
+// uses-cert: stamp GOLD E8C5-CE4A-3D9B-0CF6
 struct VersionAnswer {
     /// The running image.
     RunningImageView image;

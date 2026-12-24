@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8DEA-9C2A-92C2-939C
+// uses-cert: stamp-file GOLD E157-7816-01B0-3BF0
 /// @file
 /// Hand over of audio commands from other tasks to the DSP task.
 
@@ -8,7 +8,7 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD FB7E-46E8-B6E2-78F1
+// uses-cert: stamp GOLD 4EC4-C002-D180-A218
 std::expected<AudioMailbox::Ticket, DspError> AudioMailbox::submit(
     AudioCommand command)
 {
@@ -22,7 +22,7 @@ std::expected<AudioMailbox::Ticket, DspError> AudioMailbox::submit(
     return ticket;
 }
 
-// uses-cert: stamp GOLD 844E-932E-D519-DF58
+// uses-cert: stamp GOLD 11BD-AAA0-7A63-77DC
 std::expected<void, DspError> AudioMailbox::awaitResult(
     Ticket ticket, std::chrono::milliseconds timeout)
 {
@@ -39,7 +39,7 @@ std::expected<void, DspError> AudioMailbox::awaitResult(
     return slot->outcome;
 }
 
-// uses-cert: stamp GOLD 1BFF-1F99-4C73-D74E
+// uses-cert: stamp GOLD 2B9E-76F2-C1AE-5370
 std::optional<AudioMailbox::Pending> AudioMailbox::takeNext()
 {
     const std::lock_guard<std::mutex> lock(mutex_);
@@ -51,7 +51,7 @@ std::optional<AudioMailbox::Pending> AudioMailbox::takeNext()
     return Pending{slot->ticket, slot->command};
 }
 
-// uses-cert: stamp GOLD DA67-B3CC-70AC-6328
+// uses-cert: stamp GOLD 0901-B269-4EDC-F78D
 void AudioMailbox::complete(
     Ticket ticket, std::expected<void, DspError> outcome)
 {
@@ -66,7 +66,7 @@ void AudioMailbox::complete(
     answered_.notify_all();
 }
 
-// uses-cert: stamp GOLD 08FC-A457-C52A-9EF1
+// uses-cert: stamp GOLD 24D1-450E-1041-BBBD
 void AudioMailbox::abandonInFlight(DspError cause)
 {
     {
@@ -82,7 +82,7 @@ void AudioMailbox::abandonInFlight(DspError cause)
 
 /// Gives a command its answer; nobody keeps it if the waiter gave up. The
 /// mutex must be held.
-// uses-cert: stamp GOLD 2786-A056-4D2B-A58B
+// uses-cert: stamp GOLD 7A18-7CD9-0992-DFCA
 void AudioMailbox::settle(Slot& slot, std::expected<void, DspError> outcome)
 {
     slot.outcome = outcome;
@@ -92,7 +92,7 @@ void AudioMailbox::settle(Slot& slot, std::expected<void, DspError> outcome)
 /// Cancels a command still queued, so takeNext never gives it; a taken one
 /// is only marked, for complete() to drop its answer. Says which happened.
 /// The mutex must be held.
-// uses-cert: stamp GOLD 8E18-E71B-54BC-3D87
+// uses-cert: stamp GOLD 8304-6ED3-18B4-3135
 DspError AudioMailbox::giveUp(Slot* slot)
 {
     if (slot == nullptr) {
@@ -109,7 +109,7 @@ DspError AudioMailbox::giveUp(Slot* slot)
 /// The ticket after the highest one given. A slot keeps its ticket until a
 /// later command reuses it, so the highest is never lost. The mutex must be
 /// held.
-// uses-cert: stamp GOLD 6420-618D-61DC-4111
+// uses-cert: stamp GOLD 9B1D-C328-D0FC-D419
 AudioMailbox::Ticket AudioMailbox::following() const
 {
     Ticket highest{};
@@ -120,7 +120,7 @@ AudioMailbox::Ticket AudioMailbox::following() const
 }
 
 /// The slot that holds this ticket, or none. The mutex must be held.
-// uses-cert: stamp GOLD A765-C319-FE40-FC71
+// uses-cert: stamp GOLD 42D7-A3A8-54C7-BD0F
 AudioMailbox::Slot* AudioMailbox::find(Ticket ticket)
 {
     for (Slot& slot : slots_) {
@@ -133,7 +133,7 @@ AudioMailbox::Slot* AudioMailbox::find(Ticket ticket)
 
 /// Among the slots at this stage, the one of the lowest ticket, or none.
 /// The mutex must be held.
-// uses-cert: stamp GOLD AB2D-7387-FCCD-E27C
+// uses-cert: stamp GOLD AB95-F868-0982-FA74
 AudioMailbox::Slot* AudioMailbox::oldest(Stage stage)
 {
     Slot* found = nullptr;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D52E-A3FA-C37C-D47B
+// uses-cert: stamp-file GOLD 5B10-3180-83B0-8DFD
 // The release tool: the manifest it writes from a .bin.
 "use strict";
 const test = require("node:test");
@@ -14,7 +14,7 @@ const tool = path.join(__dirname, "../../tools/release/make_manifest.js");
 const base = "https://digiradio.michelebigi.it/firmware/v2/";
 
 // Runs the tool on the image, in a directory of its own.
-// uses-cert: stamp GOLD B23E-416E-5385-85A6
+// uses-cert: stamp GOLD ED47-96B6-003C-22BE
 function release(image, { version = "v1.3.0", url = base } = {}) {
   const folder = fs.mkdtempSync(path.join(os.tmpdir(), "release-"));
   const bin = path.join(folder, "digiradio-v2-v1.3.0.bin");
@@ -27,14 +27,14 @@ function release(image, { version = "v1.3.0", url = base } = {}) {
   return { status: run.status, errors: run.stderr, text };
 }
 
-// uses-cert: stamp GOLD 99EA-F71C-D636-1503
+// uses-cert: stamp GOLD DF90-BD41-51DB-21A2
 const refused = (run, pattern) => {
   assert.strictEqual(run.status, 1);
   assert.match(run.errors, pattern);
   assert.strictEqual(run.text, null);
 };
 
-// uses-cert: stamp GOLD 495F-7F65-CD57-D6B4
+// uses-cert: stamp GOLD B10C-47A7-F81A-28F0
 test("the manifest of an image", () => {
   const image = makeImage();
   const run = release(image);
@@ -52,7 +52,7 @@ test("the manifest of an image", () => {
   });
 });
 
-// uses-cert: stamp GOLD C02E-4FDB-7AEA-8577
+// uses-cert: stamp GOLD 68FB-8EB6-A316-FAE9
 test("the page takes the manifest and the image", () => {
   const image = makeImage();
   const manifest = DR.parseManifest(
@@ -61,39 +61,39 @@ test("the page takes the manifest and the image", () => {
     { sha256: "0".repeat(64) }), digestOf(image));
 });
 
-// uses-cert: stamp GOLD 41DF-08E7-6420-58F3
+// uses-cert: stamp GOLD 230E-A055-9AD6-8F27
 test("data after the appended digest", () => {
   const image = new Uint8Array(4112);
   image.set(makeImage());
   refused(release(image), /altri dati/);
 });
 
-// uses-cert: stamp GOLD C319-A845-B9B3-7048
+// uses-cert: stamp GOLD B0ED-3699-06FC-55D4
 test("an image without hash_appended", () => {
   const image = makeImage();
   image[23] = 0;
   refused(release(seal(image)), /non ha l'impronta/);
 });
 
-// uses-cert: stamp GOLD 8507-1C77-67F7-18CE
+// uses-cert: stamp GOLD 18FA-0AE2-3FC0-B49E
 test("an image of another project, or no image at all", () => {
   refused(release(makeImage({ project: "digiradio_v2" })), /progetto/);
   refused(release(new Uint8Array(4096)), /non è un firmware/);
 });
 
-// uses-cert: stamp GOLD 9BD6-A602-C9E3-A165
+// uses-cert: stamp GOLD 02E4-8ACA-FE41-1633
 test("a version that is not the one in the image", () => {
   refused(release(makeImage(), { version: "v1.4.0" }), /versione/);
 });
 
-// uses-cert: stamp GOLD F1EC-39EC-CA09-3228
+// uses-cert: stamp GOLD AADB-E2CE-8C82-B5A2
 test("an address the radio would not read", () => {
   refused(release(makeImage(), { url: "https://example.org/v2/" }),
     /non sono valide/);
   refused(release(makeImage(), { url: `${base}sub` }), /finire con/);
 });
 
-// uses-cert: stamp GOLD 0F37-E668-4831-F960
+// uses-cert: stamp GOLD F09F-9379-C47C-87FC
 test("a missing argument", () => {
   const run = spawnSync(process.execPath, [tool], { encoding: "utf8" });
   assert.strictEqual(run.status, 1);

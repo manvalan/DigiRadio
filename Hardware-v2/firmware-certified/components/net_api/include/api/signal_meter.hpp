@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 72FB-0F27-94A2-EBB4
+// uses-cert: stamp-file GOLD D16B-5CA8-3FAD-405D
 /// @file
 /// Port to the signal quality, given by the owner of the radio.
 #pragma once
@@ -11,7 +11,7 @@
 namespace api {
 
 /// The quality of the signal.
-// uses-cert: stamp GOLD 957D-1E36-36DE-7D09
+// uses-cert: stamp GOLD 3EA0-D348-28AC-2755
 class ISignalMeter {
 public:
     /// Lets the concrete port release its resources.

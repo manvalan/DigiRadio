@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4B30-F488-6596-ED20
+// uses-cert: stamp-file GOLD D414-CF44-C569-08C9
 /// @file
 /// Tests of the clock that keeps one sample and extrapolates from it.
 #include <gtest/gtest.h>
@@ -17,13 +17,13 @@ using svc::ClockState;
 using svc::TimeSource;
 
 /// A clock that got a network sample at the instant of the tests.
-// uses-cert: stamp GOLD 5FCD-9609-8BB8-FD41
+// uses-cert: stamp GOLD E215-EA77-F597-687E
 void give(svc::Clock& clock)
 {
     ASSERT_TRUE(clock.offer(sampleOf(TimeSource::Network, kTakenAtMs)));
 }
 
-// uses-cert: stamp GOLD 0999-1B0B-0CF2-64FA
+// uses-cert: stamp GOLD 3936-9172-FF0A-2BBA
 TEST(Clock, GivesNoTimeBeforeTheFirstSample)
 {
     const svc::Clock clock;
@@ -35,7 +35,7 @@ TEST(Clock, GivesNoTimeBeforeTheFirstSample)
     EXPECT_EQ(clock.status(atMs(kTakenAtMs)), empty);
 }
 
-// uses-cert: stamp GOLD 2531-73C5-DBBE-F363
+// uses-cert: stamp GOLD BC94-821A-C1FE-1E07
 TEST(Clock, GivesTheTimeOfRomeFromTheSample)
 {
     svc::Clock clock;
@@ -45,7 +45,7 @@ TEST(Clock, GivesTheTimeOfRomeFromTheSample)
               localAt(kWednesday, kThirteen, 1));
 }
 
-// uses-cert: stamp GOLD 7903-A117-1D8A-BA35
+// uses-cert: stamp GOLD 5F7D-DA7D-5918-56F4
 TEST(Clock, AddsOnlyWholeSecondsElapsed)
 {
     svc::Clock clock;
@@ -58,7 +58,7 @@ TEST(Clock, AddsOnlyWholeSecondsElapsed)
               utcOf(kWednesdayNoonUtc - 1));
 }
 
-// uses-cert: stamp GOLD 8360-304E-1822-86B0
+// uses-cert: stamp GOLD 3443-8365-61AC-CF6E
 TEST(Clock, CountsBeyondTheWrapOfThirtyTwoBits)
 {
     svc::Clock clock;
@@ -67,7 +67,7 @@ TEST(Clock, CountsBeyondTheWrapOfThirtyTwoBits)
               utcOf(kWednesdayNoonUtc + kPastTheWrapSeconds));
 }
 
-// uses-cert: stamp GOLD 1530-9005-8494-E07D
+// uses-cert: stamp GOLD E8AF-3345-B27C-8921
 TEST(Clock, IsSyncedWithTheSourceAndAgeOfTheSample)
 {
     svc::Clock clock;
@@ -77,7 +77,7 @@ TEST(Clock, IsSyncedWithTheSourceAndAgeOfTheSample)
     EXPECT_EQ(clock.status(atMs(kOneSecondLaterMs)), fresh);
 }
 
-// uses-cert: stamp GOLD C7F6-8172-E6AF-F7DE
+// uses-cert: stamp GOLD B25B-CD01-BE24-1149
 TEST(Clock, NeverShowsANegativeAge)
 {
     svc::Clock clock;
@@ -86,7 +86,7 @@ TEST(Clock, NeverShowsANegativeAge)
               core::Delay<core::s>{0});
 }
 
-// uses-cert: stamp GOLD BAB3-53E2-A2CE-C9DC
+// uses-cert: stamp GOLD 8873-F1E4-CBC4-CE0A
 TEST(Clock, KeepsTheBetterSampleAfterARefusal)
 {
     svc::Clock clock;
@@ -99,7 +99,7 @@ TEST(Clock, KeepsTheBetterSampleAfterARefusal)
               TimeSource::Network);
 }
 
-// uses-cert: stamp GOLD 33D7-5CB6-BC1C-7B6A
+// uses-cert: stamp GOLD 9184-7372-12A3-F4CC
 TEST(Clock, HoldsOverAfterSixSilentHours)
 {
     svc::Clock clock;
@@ -114,7 +114,7 @@ TEST(Clock, HoldsOverAfterSixSilentHours)
     EXPECT_TRUE(clock.now(atMs(kExpiryMs)).has_value());
 }
 
-// uses-cert: stamp GOLD 4A57-A1EA-D91E-A204
+// uses-cert: stamp GOLD D5A8-BCB2-AED0-BE87
 TEST(Clock, IsSyncedAgainAfterANewSample)
 {
     svc::Clock clock;
@@ -125,7 +125,7 @@ TEST(Clock, IsSyncedAgainAfterANewSample)
     EXPECT_EQ(clock.status(atMs(kExpiryMs)), fresh);
 }
 
-// uses-cert: stamp GOLD 29EE-0A90-F955-2C90
+// uses-cert: stamp GOLD F7B4-778E-A370-9C4F
 TEST(Clock, IsSharedBetweenAWriterAndAReader)
 {
     svc::Clock clock;

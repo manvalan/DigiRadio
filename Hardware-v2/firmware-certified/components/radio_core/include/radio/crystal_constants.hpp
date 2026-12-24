@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 28BB-BB46-B2CC-1DFE
+// uses-cert: stamp-file GOLD 016D-18AB-2A9F-CED0
 /// @file
 /// Limits and factory values of the crystal of the Si4684. This file holds
 /// values only.

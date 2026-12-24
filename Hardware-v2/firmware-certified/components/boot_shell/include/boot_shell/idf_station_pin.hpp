@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 236A-4C1E-21A0-B821
+// uses-cert: stamp-file GOLD 4396-2C46-8E77-710A
 /// @file
 /// Release of the node a station was pinned to, through ESP-IDF.
 #pragma once

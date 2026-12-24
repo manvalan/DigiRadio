@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7A0F-381D-E369-C53E
+// uses-cert: stamp-file GOLD 050C-B830-EBA2-8735
 /// @file
 /// The end of the connection.
 
@@ -8,7 +8,7 @@
 
 namespace bt1058 {
 
-// uses-cert: stamp GOLD 34DB-5114-8B46-DB07
+// uses-cert: stamp GOLD 8B80-C27D-86C8-DB5B
 std::optional<BtJobLine> BtDisconnectRun::nextLine(
     core::Instant<core::ms>) const
 {
@@ -18,16 +18,16 @@ std::optional<BtJobLine> BtDisconnectRun::nextLine(
     return BtJobLine{kAtDropA2dp};
 }
 
-// uses-cert: stamp GOLD BB0B-F551-4701-5E99
+// uses-cert: stamp GOLD 39CA-3398-C5CC-5BC8
 void BtDisconnectRun::markSent(core::Instant<core::ms>)
 {
     step_ = Step::Await;
 }
 
-// uses-cert: stamp GOLD F159-1190-83B5-501F
+// uses-cert: stamp GOLD 4BEA-59DF-4797-1943
 void BtDisconnectRun::onEvent(const BtEvent&) {}
 
-// uses-cert: stamp GOLD 2306-1EA1-E959-4F4D
+// uses-cert: stamp GOLD E029-A311-3224-CA23
 void BtDisconnectRun::onAnswer(BtAnswerOutcome outcome)
 {
     if (step_ != Step::Await || outcome_) {
@@ -40,16 +40,16 @@ void BtDisconnectRun::onAnswer(BtAnswerOutcome outcome)
     }
 }
 
-// uses-cert: stamp GOLD EED1-38B0-4F8D-D4A9
+// uses-cert: stamp GOLD DB46-DCB2-0632-331E
 void BtDisconnectRun::tick(core::Instant<core::ms>) {}
 
-// uses-cert: stamp GOLD D2DD-E10E-13E6-CA92
+// uses-cert: stamp GOLD E6D9-C9DF-2F93-42BD
 void BtDisconnectRun::stop()
 {
     settleOnce(outcome_, std::unexpected(BtJobFailure::Aborted));
 }
 
-// uses-cert: stamp GOLD 17B7-380C-2FE1-47A8
+// uses-cert: stamp GOLD 249C-FD15-A35A-2001
 std::optional<BtJobReport> BtDisconnectRun::report() const
 {
     return outcome_;

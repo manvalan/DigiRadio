@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0018-F9CA-0E03-B519
+// uses-cert: stamp-file GOLD ECEC-70D5-EF84-6866
 /// @file
 /// Host tests of the 16-bit register access and of the core probe.
 
@@ -17,7 +17,7 @@
 namespace {
 
 /// Register access and core probe over a fake bus.
-// uses-cert: stamp GOLD 5336-C2C7-A509-8F77
+// uses-cert: stamp GOLD F992-A56D-C4B8-3E4A
 struct Bench {
     dsp::fakes::CallLog log;
     dsp::fakes::FakeAdauBus bus{log};
@@ -25,7 +25,7 @@ struct Bench {
     dsp::CoreProbe probe{registers};
 
     /// Makes the core status register read the given value.
-    // uses-cert: stamp GOLD A2B7-962D-8FEE-626A
+    // uses-cert: stamp GOLD F5D9-E22C-BF7A-6DCB
     void serveCoreStatus(std::uint16_t value)
     {
         bus.serve(dsp::kRegCoreStatus,
@@ -37,7 +37,7 @@ struct Bench {
 }  // namespace
 
 /// A register write sends the high byte first.
-// uses-cert: stamp GOLD 611F-3E6D-C905-98DE
+// uses-cert: stamp GOLD 1CCC-106D-7728-7B3E
 TEST(AdauRegisters, WriteIsBigEndian)
 {
     Bench bench;
@@ -54,7 +54,7 @@ TEST(AdauRegisters, WriteIsBigEndian)
 }
 
 /// A register read assembles the high byte first.
-// uses-cert: stamp GOLD 0972-3C29-5D21-44F1
+// uses-cert: stamp GOLD 57BC-53E7-ADAA-A9A1
 TEST(AdauRegisters, ReadIsBigEndian)
 {
     Bench bench;
@@ -67,7 +67,7 @@ TEST(AdauRegisters, ReadIsBigEndian)
 }
 
 /// The raw value is returned: judging it is left to the health checks.
-// uses-cert: stamp GOLD 1F67-B921-0E46-C7B4
+// uses-cert: stamp GOLD 4DB2-42FF-31DA-74DE
 TEST(AdauRegisters, ReadDoesNotFilterSilentValues)
 {
     Bench bench;
@@ -77,7 +77,7 @@ TEST(AdauRegisters, ReadDoesNotFilterSilentValues)
 }
 
 /// Bus failures keep their cause, in both directions.
-// uses-cert: stamp GOLD 3301-B8EE-C70A-5BF5
+// uses-cert: stamp GOLD 6F86-248F-1F10-CA06
 TEST(AdauRegisters, BusFailureIsReturned)
 {
     Bench bench;
@@ -90,7 +90,7 @@ TEST(AdauRegisters, BusFailureIsReturned)
 }
 
 /// The word of a running core comes back as read.
-// uses-cert: stamp GOLD 8852-C624-0A57-1894
+// uses-cert: stamp GOLD 6C6D-8128-0BE3-7428
 TEST(CoreProbe, GivesTheWordOfARunningCore)
 {
     Bench bench;
@@ -100,7 +100,7 @@ TEST(CoreProbe, GivesTheWordOfARunningCore)
 }
 
 /// A sleeping core runs, and the probe gives the word the chip gave.
-// uses-cert: stamp GOLD F041-C12F-BD56-86CA
+// uses-cert: stamp GOLD AE4D-E7EB-5B3E-990A
 TEST(CoreProbe, GivesTheWordOfASleepingCore)
 {
     Bench bench;
@@ -110,7 +110,7 @@ TEST(CoreProbe, GivesTheWordOfASleepingCore)
 }
 
 /// A silent chip and a stopped core keep their own cause.
-// uses-cert: stamp GOLD B9C5-84AF-52A1-91D7
+// uses-cert: stamp GOLD 17FA-0E04-BF3A-A789
 TEST(CoreProbe, TellsWhyTheCoreDoesNotRun)
 {
     Bench bench;
@@ -126,7 +126,7 @@ TEST(CoreProbe, TellsWhyTheCoreDoesNotRun)
 
 /// The probe keeps the last word to be told, good or bad, and none for a
 /// read that the bus failed.
-// uses-cert: stamp GOLD 2564-8614-876E-BCC1
+// uses-cert: stamp GOLD 50E1-5D4F-A578-6DCA
 TEST(CoreProbe, TellsTheLastWordRead)
 {
     Bench bench;
@@ -141,7 +141,7 @@ TEST(CoreProbe, TellsTheLastWordRead)
 }
 
 /// A core that cannot be read is not running.
-// uses-cert: stamp GOLD 5578-BAF4-06F7-8F08
+// uses-cert: stamp GOLD CD9A-595B-A6C9-C6F9
 TEST(CoreProbe, PassesOnABusFailure)
 {
     Bench bench;

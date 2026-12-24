@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BBCC-C3E9-27E3-E461
+// uses-cert: stamp-file GOLD 695E-7004-F43A-51A4
 /// @file
 /// Member names and tokens of GET /api/system/battery.
 #pragma once

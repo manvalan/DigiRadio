@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B185-51A2-139A-8FEA
+// uses-cert: stamp-file GOLD CCA8-1EF8-EFD0-6F14
 /// @file
 /// The whole program v5 sent as SigmaStudio+ messages reaches a fake chip
 /// unchanged.
@@ -19,7 +19,7 @@ namespace dsp::test {
 namespace {
 
 /// The bytes the bus received, joined over the blocks of one message.
-// uses-cert: stamp GOLD 0390-22E1-52A8-76E0
+// uses-cert: stamp GOLD 718F-8135-9C37-BADB
 Buffer joined(const std::vector<fakes::BusWrite>& writes)
 {
     Buffer all;
@@ -30,7 +30,7 @@ Buffer joined(const std::vector<fakes::BusWrite>& writes)
 }
 
 /// A bridge on a fresh fake chip.
-// uses-cert: stamp GOLD 88B7-0E42-CF2F-5A39
+// uses-cert: stamp GOLD 5A73-4F10-510E-6510
 struct Chip {
     fakes::CallLog log;
     fakes::FakeAdauBus bus{log};
@@ -41,7 +41,7 @@ struct Chip {
 };
 
 /// Sends one record of the image as one message and checks what arrives.
-// uses-cert: stamp GOLD 8671-414F-5811-500E
+// uses-cert: stamp GOLD E6D9-4302-5FD7-ED72
 void expectDownloaded(const ImageRecord& record)
 {
     Chip chip;
@@ -55,7 +55,7 @@ void expectDownloaded(const ImageRecord& record)
               Buffer(record.data.begin(), record.data.end()));
 }
 
-// uses-cert: stamp GOLD 35FE-8C44-E6C4-1149
+// uses-cert: stamp GOLD 8D78-AA2F-C270-9E4A
 TEST(SigmaDownload, CarriesEveryRecordOfProgramV5)
 {
     const Buffer bytes = committedImage();

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 71D2-6E73-5185-110C
+// uses-cert: stamp-file GOLD 1A07-FDE2-EFAA-10A0
 /// @file
 /// One period of the DSP task.
 
@@ -6,7 +6,7 @@
 
 namespace dsp_shell {
 
-// uses-cert: stamp GOLD 2AB7-9B6A-E769-97A3
+// uses-cert: stamp GOLD C77B-CA5D-7C53-F85B
 void DspPeriodic::tick(core::Instant<core::ms> /*now*/)
 {
     work_.tick();

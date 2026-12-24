@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4DE0-6DC3-4FB2-C284
+// uses-cert: stamp-file GOLD 4BA0-2B44-E7BB-E886
 /// @file
 /// Tests of the source of the time of the DAB multiplex.
 #include <gtest/gtest.h>
@@ -13,14 +13,14 @@ namespace {
 using namespace svc_shell_test;
 
 /// Answers the reading the test chose.
-// uses-cert: stamp GOLD EB10-6954-C083-F2CF
+// uses-cert: stamp GOLD 82FC-F556-AC3E-C8A1
 class FakeDabTime final : public radio::IDabTimeSource {
 public:
     /// Sets the reading answered from now on.
-    // uses-cert: stamp GOLD 4A70-396D-3F77-C622
+    // uses-cert: stamp GOLD 66C0-196F-9B23-2982
     void set(const radio::DabTimeReading& reading) { reading_ = reading; }
 
-    // uses-cert: stamp GOLD 59AB-C354-A49E-ED61
+    // uses-cert: stamp GOLD ACD3-ABFD-8E12-5B26
     std::optional<radio::DabTimeReading> latestTime() const override
     {
         return reading_;
@@ -30,7 +30,7 @@ private:
     std::optional<radio::DabTimeReading> reading_;
 };
 
-// uses-cert: stamp GOLD 5402-8E81-FDD9-A67D
+// uses-cert: stamp GOLD 6A4B-3707-4786-1A4E
 TEST(DabTimeSource, IsSilentBeforeTheFirstReading)
 {
     const FakeDabTime radio;
@@ -38,7 +38,7 @@ TEST(DabTimeSource, IsSilentBeforeTheFirstReading)
     EXPECT_FALSE(source.latest().has_value());
 }
 
-// uses-cert: stamp GOLD E3D5-AC8A-C8FF-1B8C
+// uses-cert: stamp GOLD 6BDB-8288-CF6A-8495
 TEST(DabTimeSource, TurnsAReadingIntoADabSample)
 {
     FakeDabTime radio;

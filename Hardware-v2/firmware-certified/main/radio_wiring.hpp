@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F2BE-9EBF-5B04-7055
+// uses-cert: stamp-file GOLD 88F5-5178-4289-1ED3
 /// @file
 /// Composition of the radio: its seams, its tuner routes and its start.
 #pragma once

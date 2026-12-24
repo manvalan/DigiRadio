@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6C01-13D6-463A-5808
+// uses-cert: stamp-file GOLD B9E9-3019-75F1-E307
 /// @file
 /// Construction of the stores of the password of the board.
 
@@ -10,7 +10,7 @@
 namespace firmware {
 
 /// The writer reads and writes the secret through the same object.
-// uses-cert: stamp GOLD 4D8F-DF80-774C-B0B6
+// uses-cert: stamp GOLD B7A1-D2B0-3BB6-5286
 BoardPasswordStores::BoardPasswordStores(boot_shell::IEspNvsApi& nvs)
     : recordBlobs(nvs, boot_shell::kBleMaintNamespace),
       records(recordBlobs),

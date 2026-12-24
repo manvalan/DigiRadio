@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CA8A-369B-C547-77F3
+// uses-cert: stamp-file GOLD B36F-F4D7-EE42-4738
 /// @file
 /// GET /api/system/version: which image runs and what the radio serves.
 #pragma once
@@ -15,7 +15,7 @@
 namespace api {
 
 /// What an update of the radio waits for.
-// uses-cert: stamp GOLD CBC8-EA0F-3DA7-0EE1
+// uses-cert: stamp GOLD C6AF-FE7D-6C5A-516B
 struct UpdateStatusPorts {
     /// What the release site last answered.
     const ISiteApprovalStatus& site;
@@ -24,7 +24,7 @@ struct UpdateStatusPorts {
 };
 
 /// What the version route reads; everything outlives the endpoint.
-// uses-cert: stamp GOLD 5462-78E3-A5DB-BA14
+// uses-cert: stamp GOLD 48B1-3F0B-6344-69B8
 struct VersionPorts {
     /// The running image.
     const IRunningImage& image;
@@ -43,11 +43,11 @@ struct VersionPorts {
 };
 
 /// Read-only. The features are those the composition registered.
-// uses-cert: stamp GOLD 17EE-F1B3-F882-8931
+// uses-cert: stamp GOLD 7DF3-BF80-64C9-F941
 class VersionEndpoint final : public boot::IEndpoint {
 public:
     /// Serves the route over the ports.
-    // uses-cert: stamp GOLD 1375-E9FA-0FDE-3CCD
+    // uses-cert: stamp GOLD 0145-BDBE-D0BF-B260
     explicit VersionEndpoint(const VersionPorts& ports) noexcept
         : ports_(ports)
     {

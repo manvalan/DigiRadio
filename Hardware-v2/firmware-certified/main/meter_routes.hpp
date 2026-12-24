@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 369C-1195-1ECE-BEF0
+// uses-cert: stamp-file GOLD DD92-03F6-1CC2-43CA
 /// @file
 /// The routes that read the meters of the DSP.
 #pragma once
@@ -9,7 +9,7 @@
 namespace firmware {
 
 /// The reads of the meters.
-// uses-cert: stamp GOLD 50E9-8E6B-0AAA-309C
+// uses-cert: stamp GOLD F6BA-E772-0D70-661C
 struct MeterRoutes {
     /// Builds the routes over the port and the command gate.
     MeterRoutes(const api::ILevelMeters& port,

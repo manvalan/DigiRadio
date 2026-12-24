@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4C43-98AA-C60B-7CCA
+// uses-cert: stamp-file GOLD 9E63-8E67-1870-A4FD
 /// @file
 /// Construction and queries of the OTA slot description.
 
@@ -7,7 +7,7 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD 4E3F-9AA8-3E1E-A018
+// uses-cert: stamp GOLD 168A-55BE-E254-1E9A
 std::expected<SlotInfo, SlotError> SlotInfo::create(
     SlotNumber number, SlotContent content, RunningState state) noexcept
 {
@@ -18,26 +18,26 @@ std::expected<SlotInfo, SlotError> SlotInfo::create(
     return SlotInfo(*index, content, state);
 }
 
-// uses-cert: stamp GOLD 557A-DE89-2413-B096
+// uses-cert: stamp GOLD 2CC1-6197-AC99-F37E
 SlotInfo::SlotInfo(core::SlotIndex index, SlotContent content,
                    RunningState state) noexcept
     : index_(index), content_(content), state_(state)
 {
 }
 
-// uses-cert: stamp GOLD 2791-E01B-3201-92BE
+// uses-cert: stamp GOLD CAE4-5896-9714-2950
 core::SlotIndex SlotInfo::index() const noexcept
 {
     return index_;
 }
 
-// uses-cert: stamp GOLD 3B62-546A-6C77-2EE6
+// uses-cert: stamp GOLD D173-F244-9CB0-2D6A
 SlotContent SlotInfo::content() const noexcept
 {
     return content_;
 }
 
-// uses-cert: stamp GOLD 67F0-1C25-CC41-B48E
+// uses-cert: stamp GOLD A2DE-A05A-ABA7-8022
 bool SlotInfo::isRunning() const noexcept
 {
     return state_ == RunningState::Running;

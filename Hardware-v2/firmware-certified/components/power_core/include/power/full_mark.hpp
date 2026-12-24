@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C4FD-B397-6BC5-0DBE
+// uses-cert: stamp-file GOLD 1B5C-4D4D-1678-1D01
 /// @file
 /// Records the full charge at the end of each charge of the charger.
 #pragma once
@@ -14,11 +14,11 @@ namespace power {
 /// with an input present, a fresh gauge reading and the charge on: a
 /// termination while the firmware holds the charge off does not count. It
 /// writes the store only when the value changes. It runs in the power task.
-// uses-cert: stamp GOLD 88D5-024D-ABBB-AC33
+// uses-cert: stamp GOLD 734F-0B4B-A047-DA46
 class FullMark {
 public:
     /// Uses the store without reading it yet.
-    // uses-cert: stamp GOLD F6C0-1CED-0AB1-2ED4
+    // uses-cert: stamp GOLD 4DAF-C769-2407-AF70
     explicit FullMark(IFullChargeStore& store) noexcept : store_{store} {}
 
     /// Loads the stored value; call it once, after the storage started.
@@ -28,7 +28,7 @@ public:
     void observe(const FullMarkInputs& inputs);
 
     /// The full charge in force; nothing until a termination was recorded.
-    // uses-cert: stamp GOLD 0160-D290-5769-9277
+    // uses-cert: stamp GOLD A5BF-81BB-1BC4-F734
     [[nodiscard]] std::optional<FullCharge> full() const noexcept
     {
         return full_;

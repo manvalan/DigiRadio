@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1670-2523-0260-5B46
+// uses-cert: stamp-file GOLD 6790-215E-01F0-CDDE
 /// @file
 /// The refusal of a long endpoint out of its parsed request.
 #pragma once
@@ -12,7 +12,7 @@ namespace api {
 
 /// The answer that stopped the parsing; nothing when the request was read.
 template <typename Request>
-// uses-cert: stamp GOLD 8BEA-37D3-9868-8D5D
+// uses-cert: stamp GOLD 2A2A-B9BA-8424-F151
 std::optional<boot::HttpResponse> refusalIn(
     const std::expected<Request, boot::HttpResponse>& parsed)
 {

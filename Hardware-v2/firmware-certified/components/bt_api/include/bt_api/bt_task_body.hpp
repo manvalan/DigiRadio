@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1AEA-7572-AD97-AC82
+// uses-cert: stamp-file GOLD 6659-9A21-3B21-4786
 /// @file
 /// What the Bluetooth task does each period.
 #pragma once
@@ -8,7 +8,7 @@
 namespace bt_api {
 
 /// The service of the module first, then the connections by itself.
-// uses-cert: stamp GOLD 44CD-0C7A-51F5-B124
+// uses-cert: stamp GOLD B3B5-0F72-1C90-3BC3
 class BtTaskBody final : public core::IPeriodic {
 public:
     /// Ticks both, which outlive it.

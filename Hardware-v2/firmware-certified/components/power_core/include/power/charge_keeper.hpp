@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F7B5-3202-5986-B2D1
+// uses-cert: stamp-file GOLD 8951-8869-6A1B-F020
 /// @file
 /// Keeps the charge enable as the declared battery requires.
 #pragma once
@@ -19,7 +19,7 @@
 namespace power {
 
 /// What the keeper acts on. The charger and the fitment outlive it.
-// uses-cert: stamp GOLD BE7B-C362-3E45-8A7B
+// uses-cert: stamp GOLD C85B-DB56-B96F-4FCB
 struct ChargeKeeperParts {
     /// The charger, already configured by the start-up.
     Bq25896& charger;
@@ -34,11 +34,11 @@ struct ChargeKeeperParts {
 /// Charges a declared battery and no other, and none while a fault is
 /// present or cooling. It runs in the power task, the
 /// only writer of the charger.
-// uses-cert: stamp GOLD C965-A087-AA58-1889
+// uses-cert: stamp GOLD 813D-75F5-A794-C005
 class ChargeKeeper {
 public:
     /// Takes the parts without touching them.
-    // uses-cert: stamp GOLD 0D03-3E3F-93B8-F50E
+    // uses-cert: stamp GOLD 6B59-01E2-AFA4-2425
     explicit ChargeKeeper(const ChargeKeeperParts& parts) noexcept
         : parts_{parts}, upkeep_{parts.charger, parts.limit, parts.safety}
     {

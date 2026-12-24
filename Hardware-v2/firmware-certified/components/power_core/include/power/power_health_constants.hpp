@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DDD5-C4AC-F11F-9A26
+// uses-cert: stamp-file GOLD 388C-AE3E-9D21-5F8C
 /// @file
 /// Names and digits of the "power" member of the health card. This file
 /// holds values only, so that every number has one name.

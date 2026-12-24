@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 752D-1618-8ED8-08CD
+// uses-cert: stamp-file GOLD 0CFF-1D91-81EB-E2F7
 /// @file
 /// Host tests of how long one command waits for its answer.
 
@@ -19,7 +19,7 @@ namespace values = dsp_ports::test;
 using Taken = std::optional<dsp::AudioMailbox::Pending>;
 
 /// The first command queued, or none when asked to stop before one comes.
-// uses-cert: stamp GOLD 0B42-0645-5333-B186
+// uses-cert: stamp GOLD 5764-C043-5295-A4AF
 Taken takeQueued(const std::stop_token& stop, dsp::AudioMailbox& mailbox)
 {
     Taken next = mailbox.takeNext();
@@ -33,7 +33,7 @@ Taken takeQueued(const std::stop_token& stop, dsp::AudioMailbox& mailbox)
 }  // namespace
 
 /// An answer that comes late, but inside the wait, is the outcome.
-// uses-cert: stamp GOLD C008-EC8D-E94C-6062
+// uses-cert: stamp GOLD 5D25-B4D0-8DDF-EE23
 TEST(CommandCall, AnAnswerInsideTheWaitSucceeds)
 {
     dsp::AudioMailbox mailbox;
@@ -48,7 +48,7 @@ TEST(CommandCall, AnAnswerInsideTheWaitSucceeds)
 }
 
 /// Never taken: Timeout after the whole wait, and the command is withdrawn.
-// uses-cert: stamp GOLD 64BB-B652-1446-6318
+// uses-cert: stamp GOLD 68F6-F3D6-F627-CE25
 TEST(CommandCall, ACommandNeverTakenTimesOutAndIsWithdrawn)
 {
     dsp::AudioMailbox mailbox;
@@ -64,7 +64,7 @@ TEST(CommandCall, ACommandNeverTakenTimesOutAndIsWithdrawn)
 
 /// Taken but answered after the wait: OutcomeUnknown, since it may still
 /// take effect, and the late answer is dropped.
-// uses-cert: stamp GOLD E634-8EFC-F393-B5EC
+// uses-cert: stamp GOLD 2C90-4040-B695-CC62
 TEST(CommandCall, AnAnswerAfterTheWaitIsNotTheOutcome)
 {
     dsp::AudioMailbox mailbox;

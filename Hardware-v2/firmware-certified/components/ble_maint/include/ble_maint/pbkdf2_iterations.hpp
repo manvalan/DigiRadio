@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B1F7-3179-B319-F4C0
+// uses-cert: stamp-file GOLD 8E13-5F71-C019-7B66
 /// @file
 /// Cost of the salted hash of the maintenance password, kept in its range.
 #pragma once
@@ -12,14 +12,14 @@
 namespace ble_maint {
 
 /// Family of the PBKDF2 iteration counts.
-// uses-cert: stamp GOLD EB3F-507A-6202-E0F5
+// uses-cert: stamp GOLD 1746-5C12-66C5-D595
 struct IterationsTag {
     /// Integer that holds the count; also its width in the record.
     using Rep = std::uint32_t;
 };
 
 /// The iteration counts the board accepts, both ends included.
-// uses-cert: stamp GOLD D3EB-C94D-7BF4-6A90
+// uses-cert: stamp GOLD F2C7-8D90-CCA3-91DA
 struct IterationsRange {
     /// Cheapest accepted derivation.
     static constexpr core::Id<IterationsTag> kMin{kMinPbkdf2Iterations};

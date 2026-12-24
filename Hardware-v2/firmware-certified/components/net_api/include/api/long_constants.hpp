@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2943-AE48-CB87-3AA7
+// uses-cert: stamp-file GOLD EE22-C8E5-8C35-BB04
 /// @file
 /// Longest time of each long operation of the API. The endpoint gives its
 /// deadline to the port, which answers PortFailure::Timeout past it. The

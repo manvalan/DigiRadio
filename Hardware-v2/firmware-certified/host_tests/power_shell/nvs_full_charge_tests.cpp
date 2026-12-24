@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A7D0-2550-EF81-B922
+// uses-cert: stamp-file GOLD 86D9-7136-42B1-4DE8
 /// @file
 /// Host tests of the full charge in NVS.
 
@@ -20,10 +20,10 @@ using power_shell::NvsFullCharge;
 const std::string kStoredKey{"platform/full_soc"};
 
 /// A store over the fake NVS.
-// uses-cert: stamp GOLD F10D-EA56-4B69-8B80
+// uses-cert: stamp GOLD CF69-76F5-198D-0E9A
 struct StoreRig {
     /// The full charge of 91 %.
-    // uses-cert: stamp GOLD 1908-5CBA-E552-90F5
+    // uses-cert: stamp GOLD 373C-8348-5419-9E52
     [[nodiscard]] static power::FullCharge full()
     {
         return *power::FullCharge::make(
@@ -36,7 +36,7 @@ struct StoreRig {
 
 }  // namespace
 
-// uses-cert: stamp GOLD 0A66-858B-02D9-32E0
+// uses-cert: stamp GOLD 446E-A59B-2181-64CC
 TEST(NvsFullCharge, ReadsBackWhatItStoredAfterARestart)
 {
     StoreRig rig;
@@ -48,7 +48,7 @@ TEST(NvsFullCharge, ReadsBackWhatItStoredAfterARestart)
     EXPECT_TRUE(rig.nvs.state.openSessions.empty());
 }
 
-// uses-cert: stamp GOLD EFA3-FA5D-CB86-787D
+// uses-cert: stamp GOLD D0BB-70C3-2865-A342
 TEST(NvsFullCharge, IgnoresAStoredValueItCannotBe)
 {
     StoreRig rig;
@@ -60,7 +60,7 @@ TEST(NvsFullCharge, IgnoresAStoredValueItCannotBe)
     }
 }
 
-// uses-cert: stamp GOLD 657B-9191-56DE-97E0
+// uses-cert: stamp GOLD 6DEF-F69C-41AF-1742
 TEST(NvsFullCharge, AnUnreadableStorageGivesNothing)
 {
     StoreRig rig;
@@ -69,7 +69,7 @@ TEST(NvsFullCharge, AnUnreadableStorageGivesNothing)
     EXPECT_FALSE(rig.store.save(StoreRig::full()).has_value());
 }
 
-// uses-cert: stamp GOLD 07EF-4FE7-ED22-2251
+// uses-cert: stamp GOLD 5124-830D-43FD-DC55
 TEST(NvsFullCharge, AFailedWriteOrCommitIsReported)
 {
     StoreRig rig;

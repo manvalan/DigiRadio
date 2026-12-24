@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 17BA-D19B-243D-9AE5
+// uses-cert: stamp-file GOLD C4FC-3173-5015-C38A
 /// @file
 /// Reads the JSON body of a request.
 #pragma once
@@ -16,7 +16,7 @@
 namespace api {
 
 /// Turns a request body into an object, or says why it cannot.
-// uses-cert: stamp GOLD 1087-A02E-339F-6E8F
+// uses-cert: stamp GOLD 76EB-3192-6AD9-A7FD
 class JsonReader {
 public:
     /// The object of the body. It views the text, which must outlive it.

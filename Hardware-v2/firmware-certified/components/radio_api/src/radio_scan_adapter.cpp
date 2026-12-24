@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 67FC-8FBF-EEDF-FC5A
+// uses-cert: stamp-file GOLD E7E3-ECBF-CF25-704B
 /// @file
 /// The scan ports over the queue of the radio task.
 
@@ -19,14 +19,14 @@ static_assert(api::kMinScanSteps == radio::kScanLimitMin &&
               "the HTTP range and the radio range of the steps must agree");
 
 /// The radio band of a port band.
-// uses-cert: stamp GOLD 13CE-F979-CCCC-84A2
+// uses-cert: stamp GOLD 14D8-6A26-29C5-E421
 radio::Band radioBandOf(api::TunerBand band) noexcept
 {
     return band == api::TunerBand::Dab ? radio::Band::Dab : radio::Band::Fm;
 }
 
 /// Route and budget of a find: the FM one also fits the patience of the app.
-// uses-cert: stamp GOLD B3E3-8D03-1456-0C0E
+// uses-cert: stamp GOLD 99CB-5531-45AC-9EC8
 ScanLimits findLimitsOf(api::TunerBand band,
                         core::Delay<core::ms> within) noexcept
 {
@@ -38,7 +38,7 @@ ScanLimits findLimitsOf(api::TunerBand band,
 }
 
 /// The command of a find.
-// uses-cert: stamp GOLD F3F8-5113-07A0-CD61
+// uses-cert: stamp GOLD D83A-C8FA-8C3D-EAEE
 std::expected<radio::ScanRequest, api::PortFailure> findOf(
     const api::ScanRequest& asked, core::Delay<core::ms> budget)
 {
@@ -55,7 +55,7 @@ std::expected<radio::ScanRequest, api::PortFailure> findOf(
 }
 
 /// A scan that ended well.
-// uses-cert: stamp GOLD 5428-B8D4-EE2B-3BA1
+// uses-cert: stamp GOLD 9C60-73FE-6AEC-6939
 std::expected<radio::ScanReport, api::PortFailure> finished(
     const radio::ScanReport& report)
 {
@@ -66,7 +66,7 @@ std::expected<radio::ScanReport, api::PortFailure> finished(
 }
 
 /// The stations of a band scan that ended.
-// uses-cert: stamp GOLD 4900-F5F1-7CE7-1671
+// uses-cert: stamp GOLD 52FD-B3BB-B2F9-AE40
 api::BandScanView listsOf(const radio::IScanSource& source,
                           const radio::ScanReport& report)
 {
@@ -80,7 +80,7 @@ api::BandScanView listsOf(const radio::IScanSource& source,
 
 }  // namespace
 
-// uses-cert: stamp GOLD EF51-AF56-B18C-817C
+// uses-cert: stamp GOLD 2D9D-29A6-1755-97D5
 RadioScanAdapter::RadioScanAdapter(
     ScanCall& scans, const radio::IAnalogState& analog) noexcept
     : scans_(scans), analog_(analog)
@@ -88,7 +88,7 @@ RadioScanAdapter::RadioScanAdapter(
 }
 
 std::expected<api::ScanOutcome, api::PortFailure>
-// uses-cert: stamp GOLD 7CCB-874B-3087-E9EA
+// uses-cert: stamp GOLD EA40-4FA9-1703-AEC6
 RadioScanAdapter::scanStation(const api::ScanRequest& request,
                               core::Delay<core::ms> within)
 {
@@ -103,7 +103,7 @@ RadioScanAdapter::scanStation(const api::ScanRequest& request,
         });
 }
 
-// uses-cert: stamp GOLD 5424-1E51-491A-6001
+// uses-cert: stamp GOLD A3C0-1B0F-3959-ECB0
 std::expected<api::BandScanView, api::PortFailure> RadioScanAdapter::scanBand(
     api::TunerBand band, core::Delay<core::ms> within)
 {
@@ -117,7 +117,7 @@ std::expected<api::BandScanView, api::PortFailure> RadioScanAdapter::scanBand(
         });
 }
 
-// uses-cert: stamp GOLD 31A0-CA8E-9039-EB3A
+// uses-cert: stamp GOLD C9C6-F9B1-E3E6-E1DC
 std::expected<api::SpectrumView, api::PortFailure> RadioScanAdapter::snapshot()
     const
 {
@@ -127,7 +127,7 @@ std::expected<api::SpectrumView, api::PortFailure> RadioScanAdapter::snapshot()
     return spectrumViewOf(scans_.source());
 }
 
-// uses-cert: stamp GOLD 89D9-6FC6-D4FA-4611
+// uses-cert: stamp GOLD 8982-5365-EF33-E3E8
 std::expected<void, api::PortFailure> RadioScanAdapter::start(
     api::TunerBand band)
 {

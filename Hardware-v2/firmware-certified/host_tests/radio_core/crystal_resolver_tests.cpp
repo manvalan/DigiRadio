@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4AA1-ACE9-36E5-F50E
+// uses-cert: stamp-file GOLD B284-62D9-1AB4-41F5
 /// @file
 /// Tests of the choice between the records and of the values in use.
 
@@ -14,13 +14,13 @@
 namespace {
 
 /// Both records.
-// uses-cert: stamp GOLD 8C9B-6BF7-C394-8C2D
+// uses-cert: stamp GOLD 0C76-D8AC-C23D-761C
 struct Records {
     radio_test::FakeXtalStore nvs;
     radio_test::FakeLegacyXtal eeprom;
 
     /// What the resolver picks from them.
-    // uses-cert: stamp GOLD 4838-73AC-5486-121F
+    // uses-cert: stamp GOLD F37A-1D9B-400F-9149
     [[nodiscard]] radio::ResolvedCrystal pick() const
     {
         return radio::CrystalResolver(nvs, eeprom).resolve();
@@ -28,7 +28,7 @@ struct Records {
 };
 
 /// Writes the two values in turn.
-// uses-cert: stamp GOLD F579-E128-D292-6242
+// uses-cert: stamp GOLD 087D-B176-9DB9-F68A
 void churn(radio::CrystalSettings& settings)
 {
     for (int turn = 0; turn < radio_test::kChurnTurns; ++turn) {
@@ -38,7 +38,7 @@ void churn(radio::CrystalSettings& settings)
 }
 
 /// Reads while the writer works.
-// uses-cert: stamp GOLD CD7E-C2BD-CA03-C119
+// uses-cert: stamp GOLD 4282-BE2D-CFE2-0637
 void watch(const radio::CrystalSettings& settings)
 {
     for (int turn = 0; turn < radio_test::kChurnTurns; ++turn) {
@@ -51,7 +51,7 @@ void watch(const radio::CrystalSettings& settings)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 7BF9-42AF-9CD9-8764
+// uses-cert: stamp GOLD B12B-EDA3-E2B7-C9C2
 TEST(CrystalResolver, TakesTheFactoryValuesWithoutRecords)
 {
     const Records records;
@@ -61,7 +61,7 @@ TEST(CrystalResolver, TakesTheFactoryValuesWithoutRecords)
     EXPECT_EQ(chosen.nvs, radio::RecordState::Absent);
 }
 
-// uses-cert: stamp GOLD 2B6F-45D6-3B27-AE59
+// uses-cert: stamp GOLD 7E00-DCC9-C008-7A60
 TEST(CrystalResolver, PrefersNvsOverTheEeprom)
 {
     Records records;
@@ -73,7 +73,7 @@ TEST(CrystalResolver, PrefersNvsOverTheEeprom)
     EXPECT_EQ(chosen.eeprom, radio::RecordState::Valid);
 }
 
-// uses-cert: stamp GOLD A713-00ED-003F-B7BD
+// uses-cert: stamp GOLD 3279-3D40-3FF9-2BE9
 TEST(CrystalResolver, FallsBackToTheEepromOnACorruptRecord)
 {
     Records records;
@@ -87,7 +87,7 @@ TEST(CrystalResolver, FallsBackToTheEepromOnACorruptRecord)
     EXPECT_EQ(chosen.nvs, radio::RecordState::Corrupt);
 }
 
-// uses-cert: stamp GOLD F9D6-BC3C-C091-680B
+// uses-cert: stamp GOLD B8BC-CD62-1F99-A265
 TEST(CrystalResolver, KeepsTheStatesWhenNeitherIsUsable)
 {
     Records records;
@@ -101,7 +101,7 @@ TEST(CrystalResolver, KeepsTheStatesWhenNeitherIsUsable)
     EXPECT_EQ(chosen.eeprom, radio::RecordState::Corrupt);
 }
 
-// uses-cert: stamp GOLD 7609-E86F-455F-35A3
+// uses-cert: stamp GOLD 90B1-B40D-A03F-C1D1
 TEST(CrystalSettings, TrialKeepsTheOriginAndAdoptStoresIt)
 {
     const Records records;
@@ -113,7 +113,7 @@ TEST(CrystalSettings, TrialKeepsTheOriginAndAdoptStoresIt)
     EXPECT_EQ(settings.current().nvs, radio::RecordState::Valid);
 }
 
-// uses-cert: stamp GOLD 5471-721C-3CD2-B40A
+// uses-cert: stamp GOLD 037C-B605-B765-0044
 TEST(CrystalSettings, RestoreBringsBackWhatWasInUse)
 {
     const Records records;
@@ -124,7 +124,7 @@ TEST(CrystalSettings, RestoreBringsBackWhatWasInUse)
     EXPECT_EQ(settings.powerUp(), radio::kDefaultPowerUp);
 }
 
-// uses-cert: stamp GOLD C5F1-D542-6EE0-7A7B
+// uses-cert: stamp GOLD A0D9-4A54-A515-CA39
 TEST(CrystalSettings, IsReadByTwoTasksWhileOneWrites)
 {
     const Records records;

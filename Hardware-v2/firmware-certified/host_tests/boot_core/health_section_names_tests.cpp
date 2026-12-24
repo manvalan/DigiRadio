@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 440C-0174-CDF3-16A8
+// uses-cert: stamp-file GOLD 0D60-8D58-F305-5B50
 /// @file
 /// Host tests of the names no health section can take.
 
@@ -24,7 +24,7 @@ namespace {
 using boot_test::sectionsBuild;
 
 /// No section can have this name: it is refused as reserved.
-// uses-cert: stamp GOLD F70F-1ACC-0612-95B5
+// uses-cert: stamp GOLD E1DF-5317-7E03-1711
 void expectRefused(std::string_view name)
 {
     const auto checked = boot::SectionName::check(name);
@@ -33,7 +33,7 @@ void expectRefused(std::string_view name)
 }
 
 /// Every member of the card is one of the reserved names.
-// uses-cert: stamp GOLD 71B7-C654-509A-3565
+// uses-cert: stamp GOLD A5FF-5125-1B5B-6662
 void expectAllReserved(const std::string& card)
 {
     const auto names = boot_test::memberNames(card);
@@ -49,7 +49,7 @@ void expectAllReserved(const std::string& card)
 
 /// No section can take a reserved name. The serial field has a capital
 /// letter and is refused earlier, for its characters.
-// uses-cert: stamp GOLD 9924-6B15-66C8-0EA7
+// uses-cert: stamp GOLD 14AB-304F-1B9A-1C1A
 TEST(HealthSectionNamesTest, RefusesEveryReservedName)
 {
     for (const std::string_view name : boot::kReservedHealthNames) {
@@ -60,7 +60,7 @@ TEST(HealthSectionNamesTest, RefusesEveryReservedName)
 }
 
 /// The Wi-Fi state is a member of the card, so no section can take it.
-// uses-cert: stamp GOLD 23C8-95DF-4091-C638
+// uses-cert: stamp GOLD F9AA-F8B8-D075-6B9B
 TEST(HealthSectionNamesTest, RefusesTheWifiState)
 {
     expectRefused(boot::kJsonWifiStateField);
@@ -68,7 +68,7 @@ TEST(HealthSectionNamesTest, RefusesTheWifiState)
 
 /// Only the members of the outermost object are listed, whatever the text
 /// of the values holds.
-// uses-cert: stamp GOLD 4064-697C-6430-A145
+// uses-cert: stamp GOLD 1CA6-550C-54B1-6C44
 TEST(HealthSectionNamesTest, ListsOnlyTheOuterMemberNames)
 {
     EXPECT_EQ(boot_test::memberNames(boot_test::kNestedCard),
@@ -76,7 +76,7 @@ TEST(HealthSectionNamesTest, ListsOnlyTheOuterMemberNames)
 }
 
 /// A member the card writes by itself can never be taken by a section.
-// uses-cert: stamp GOLD 0978-65DB-9D5E-DC05
+// uses-cert: stamp GOLD CB0E-99DA-BB17-CF55
 TEST(HealthSectionNamesTest, ReservesEveryMemberOfTheCard)
 {
     expectAllReserved(
@@ -84,7 +84,7 @@ TEST(HealthSectionNamesTest, ReservesEveryMemberOfTheCard)
 }
 
 /// The same holds for the members the app requires.
-// uses-cert: stamp GOLD 88DE-FACC-C7A2-75CA
+// uses-cert: stamp GOLD 891C-569B-E07B-ABD4
 TEST(HealthSectionNamesTest, ReservesEveryMemberOfTheAppCard)
 {
     expectAllReserved(boot::renderHealth(

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 11E3-19B9-8D43-30B8
+// uses-cert: stamp-file GOLD 9472-D40A-2D86-AF59
 /// @file
 /// The charge keeper, the power monitor and the analog control, built once
 /// the start knows how the charger start-up ended.
@@ -10,7 +10,7 @@
 
 namespace composition {
 
-// uses-cert: stamp GOLD 7C97-FAAD-91B3-55D3
+// uses-cert: stamp GOLD 6673-A5B3-582F-FDA4
 PowerRuntime::PowerRuntime(
     const PowerParts& parts, PowerLatches& latches, const StartFacts& facts,
     const commands::CommandDispatcher& dispatcher) noexcept
@@ -35,7 +35,7 @@ PowerRuntime::PowerRuntime(
     monitor.observe(facts.observers);
 }
 
-// uses-cert: stamp GOLD 70E4-6AB3-16EB-029B
+// uses-cert: stamp GOLD 2A2D-3AE2-7427-679E
 PowerSide::PowerSide(const PowerParts& parts,
                      const commands::CommandDispatcher& dispatcher) noexcept
     : parts_{parts},
@@ -45,7 +45,7 @@ PowerSide::PowerSide(const PowerParts& parts,
 {
 }
 
-// uses-cert: stamp GOLD CF1C-4B39-F15F-17C0
+// uses-cert: stamp GOLD 28DD-A16C-99EA-85BD
 void PowerSide::start(const StartFacts& facts)
 {
     runtime_.emplace(parts_, latches_, facts, dispatcher_);
@@ -54,7 +54,7 @@ void PowerSide::start(const StartFacts& facts)
     full_.listener = facts.observers.full;
 }
 
-// uses-cert: stamp GOLD B75D-114D-AAF0-C61C
+// uses-cert: stamp GOLD 1672-B81D-C60A-C967
 platform::PlatformStatus PowerSide::markBootComplete(
     core::Instant<core::ms> now)
 {
@@ -64,19 +64,19 @@ platform::PlatformStatus PowerSide::markBootComplete(
     return runtime_->autoPolicy.markBootComplete(now);
 }
 
-// uses-cert: stamp GOLD 11C5-346F-D40B-9B16
+// uses-cert: stamp GOLD 402C-BFC0-DEDE-3F56
 power::IAnalogControl& PowerSide::control() noexcept
 {
     return late_;
 }
 
-// uses-cert: stamp GOLD 4B25-2F02-0A03-BA68
+// uses-cert: stamp GOLD 1383-6731-6382-CCEF
 const power::BatteryLatch& PowerSide::battery() const noexcept
 {
     return latches_.battery;
 }
 
-// uses-cert: stamp GOLD C251-04FB-2F68-E7F0
+// uses-cert: stamp GOLD 66CC-2822-A8B9-DC85
 void PowerSide::tick(core::Instant<core::ms> now)
 {
     if (!runtime_) {
@@ -90,7 +90,7 @@ void PowerSide::tick(core::Instant<core::ms> now)
     applyBootPreset(now);
 }
 
-// uses-cert: stamp GOLD EEDA-706E-AEBE-7133
+// uses-cert: stamp GOLD ACEE-48C5-424E-B7E1
 void PowerSide::noteFullCharge()
 {
     const power::PowerStatus& status = runtime_->monitor.last();
@@ -107,14 +107,14 @@ void PowerSide::noteFullCharge()
     }
 }
 
-// uses-cert: stamp GOLD B0AB-503F-5E1E-2A7A
+// uses-cert: stamp GOLD A5F6-43BD-00B2-DFA7
 void PowerSide::noteTemperature(core::Instant<core::ms> now)
 {
     runtime_->die.poll(parts_.conditions.temperature, now);
     runtime_->keeper.noteTemperature(runtime_->die.note());
 }
 
-// uses-cert: stamp GOLD 2E50-A1F4-F77E-E00F
+// uses-cert: stamp GOLD 0E86-A7F7-65C7-5F50
 void PowerSide::applyBootPreset(core::Instant<core::ms> now)
 {
     const auto token = dispatcher_.presetToken(

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B9AC-F5D3-A901-2CB3
+// uses-cert: stamp-file GOLD 0D9A-34C8-F041-A03F
 /// @file
 /// Tests of the saved speaker in NVS.
 #include <gtest/gtest.h>
@@ -16,7 +16,7 @@ namespace {
 
 constexpr char kWhere[] = "dr_bt/speaker";
 
-// uses-cert: stamp GOLD 8868-D1CF-B450-CB08
+// uses-cert: stamp GOLD FB36-26B2-7812-5B60
 class BtSpeakerNvsStoreTest : public ::testing::Test {
 protected:
     boot_shell_test::FakeEspNvsApi nvs_;
@@ -25,13 +25,13 @@ protected:
         *bt1058::parseBtMac("000C8A000001"), "Bose Solo 2"};
 };
 
-// uses-cert: stamp GOLD BB79-43CB-95CB-9B39
+// uses-cert: stamp GOLD 3C66-DF55-9AB4-7BC9
 TEST_F(BtSpeakerNvsStoreTest, TheNamespaceMayBeWritten)
 {
     EXPECT_TRUE(boot_shell::isProductionNamespace("dr_bt"));
 }
 
-// uses-cert: stamp GOLD CF31-76C0-8074-AA44
+// uses-cert: stamp GOLD 97AF-94EB-2F4D-DCD9
 TEST_F(BtSpeakerNvsStoreTest, WhatIsWrittenComesBack)
 {
     ASSERT_TRUE(store_.write(speaker_).has_value());
@@ -42,7 +42,7 @@ TEST_F(BtSpeakerNvsStoreTest, WhatIsWrittenComesBack)
     EXPECT_EQ(store_.address(), speaker_.mac);
 }
 
-// uses-cert: stamp GOLD E0FF-F534-060F-F066
+// uses-cert: stamp GOLD B527-3B43-B544-EFD4
 TEST_F(BtSpeakerNvsStoreTest, ALongNameIsCutAndAnEmptyOneKept)
 {
     speaker_.name.assign(bt_api::kSpeakerNameMax + 1, 'x');
@@ -53,7 +53,7 @@ TEST_F(BtSpeakerNvsStoreTest, ALongNameIsCutAndAnEmptyOneKept)
     EXPECT_TRUE((*store_.saved())->name.empty());
 }
 
-// uses-cert: stamp GOLD 5230-5234-1725-5FAB
+// uses-cert: stamp GOLD A8F0-EF60-AB24-5125
 TEST_F(BtSpeakerNvsStoreTest, ErasingForgetsAndIsNeverAnErrorTwice)
 {
     ASSERT_TRUE(store_.write(speaker_).has_value());
@@ -62,7 +62,7 @@ TEST_F(BtSpeakerNvsStoreTest, ErasingForgetsAndIsNeverAnErrorTwice)
     EXPECT_FALSE(store_.address().has_value());
 }
 
-// uses-cert: stamp GOLD 6848-4D70-17AF-A767
+// uses-cert: stamp GOLD BAA3-8B3F-EAD4-0E7A
 TEST_F(BtSpeakerNvsStoreTest, ABrokenBlobIsNoSpeaker)
 {
     ASSERT_TRUE(store_.write(speaker_).has_value());
@@ -78,7 +78,7 @@ TEST_F(BtSpeakerNvsStoreTest, ABrokenBlobIsNoSpeaker)
     EXPECT_FALSE(store_.saved()->has_value());
 }
 
-// uses-cert: stamp GOLD CCCC-BB60-C7C8-441F
+// uses-cert: stamp GOLD 1C87-8927-058C-5D87
 TEST_F(BtSpeakerNvsStoreTest, AFailedWriteIsSaid)
 {
     nvs_.state.faults.commit = boot_shell::kEspFail;

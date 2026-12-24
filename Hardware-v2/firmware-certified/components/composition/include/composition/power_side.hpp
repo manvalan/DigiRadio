@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 25BA-7E84-F499-491B
+// uses-cert: stamp-file GOLD F15F-9698-2B5A-A988
 /// @file
 /// The charge keeper, the power monitor and the analog control, built once
 /// the start knows how the charger start-up ended.
@@ -29,7 +29,7 @@
 namespace composition {
 
 /// What the charge follows besides the faults. All outlive the power side.
-// uses-cert: stamp GOLD 6B16-FB7D-200A-CDC1
+// uses-cert: stamp GOLD 08B2-74A6-D409-4BAC
 struct ChargeConditions {
     /// The declared battery.
     const power::IBatteryFitment& fitment;
@@ -40,7 +40,7 @@ struct ChargeConditions {
 };
 
 /// The drivers and stores the power side is built over. All outlive it.
-// uses-cert: stamp GOLD 5347-8076-C604-42F4
+// uses-cert: stamp GOLD A754-4195-31F1-A9CB
 struct PowerParts {
     /// The charger, configured by the start-up.
     power::Bq25896& charger;
@@ -59,7 +59,7 @@ struct PowerParts {
 };
 
 /// What the start knows when the power side is built.
-// uses-cert: stamp GOLD EF6F-AE03-2A43-4895
+// uses-cert: stamp GOLD F20D-1668-FC6E-FB73
 struct StartFacts {
     /// How the charger start-up ended.
     power::ChargeSafety charge;
@@ -73,7 +73,7 @@ struct StartFacts {
 };
 
 /// What the power side remembers for the control it builds.
-// uses-cert: stamp GOLD 28B4-127E-F8D0-062E
+// uses-cert: stamp GOLD 9A67-4E2D-BFB8-DB8A
 struct PowerLatches {
     /// Whether the boot preset is over.
     power::BootPresetLatch preset;
@@ -82,7 +82,7 @@ struct PowerLatches {
 };
 
 /// The full mark of the power side and who is told its value.
-// uses-cert: stamp GOLD EBC4-2E45-0ECA-89EB
+// uses-cert: stamp GOLD 8C26-1935-A995-42BE
 struct FullMarkWatch {
     /// Records the charge at each end of a charge.
     power::FullMark mark;
@@ -91,7 +91,7 @@ struct FullMarkWatch {
 };
 
 /// The parts that need the outcome of the start-up.
-// uses-cert: stamp GOLD 1A00-924B-11B3-C2F8
+// uses-cert: stamp GOLD 59F1-E14C-4901-209E
 struct PowerRuntime {
     /// Builds the keeper, the monitor and the control over the parts.
     PowerRuntime(const PowerParts& parts, PowerLatches& latches,
@@ -120,7 +120,7 @@ struct PowerRuntime {
 /// each tick of the services task reads the die temperature, polls the
 /// chips, acts on a critical battery and applies the boot preset when the
 /// policy allows it, once.
-// uses-cert: stamp GOLD C756-C13C-BE80-0887
+// uses-cert: stamp GOLD 1F3D-15B2-A2F5-1206
 class PowerSide final : public core::IPeriodic {
 public:
     /// Takes the parts and the dispatcher; touches nothing.

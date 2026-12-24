@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CC1A-F964-CE37-63E7
+// uses-cert: stamp-file GOLD B94B-79FA-190D-7F61
 /// @file
 /// The JSON of the tuner status, member by member in the legacy order.
 
@@ -13,7 +13,7 @@ namespace api {
 namespace {
 
 /// Adds the tags as a nested object when there is at least one.
-// uses-cert: stamp GOLD 25A5-A9C4-ECB3-32F5
+// uses-cert: stamp GOLD 4483-11C6-24D5-3E4C
 void addTags(JsonBuilder &object, std::string_view name,
              const ItemTagsView &tags)
 {
@@ -27,7 +27,7 @@ void addTags(JsonBuilder &object, std::string_view name,
 }
 
 /// Adds the measures of the FM signal.
-// uses-cert: stamp GOLD 2320-EC0B-3D55-BE10
+// uses-cert: stamp GOLD 3951-EEC9-B2EC-ADD0
 void addFmSignal(JsonBuilder &fm, const FmSignalView &signal)
 {
     fm.addUnsigned(keys::kFrequencyKhz, signal.frequencyKhz);
@@ -42,7 +42,7 @@ void addFmSignal(JsonBuilder &fm, const FmSignalView &signal)
 }
 
 /// Adds the list of alternate frequencies when there is one.
-// uses-cert: stamp GOLD 6E8E-69B5-92A6-EA0A
+// uses-cert: stamp GOLD 8079-60CF-D7D3-301E
 void addAlternates(JsonBuilder &fm, const radio::AfList &alternates)
 {
     if (alternates.size() == 0) {
@@ -56,7 +56,7 @@ void addAlternates(JsonBuilder &fm, const radio::AfList &alternates)
 }
 
 /// Adds the programme type and the clock time of the station.
-// uses-cert: stamp GOLD B67A-8B34-35F6-93F0
+// uses-cert: stamp GOLD 6BA0-33DB-CD92-3B21
 void addFmTypeAndClock(JsonBuilder &fm, const FmRdsView &rds)
 {
     addKnown(fm, keys::kPty,
@@ -69,7 +69,7 @@ void addFmTypeAndClock(JsonBuilder &fm, const FmRdsView &rds)
 }
 
 /// Adds what the RDS says.
-// uses-cert: stamp GOLD 78A0-049C-9B0C-24A4
+// uses-cert: stamp GOLD 3555-A169-CCE4-B5B3
 void addFmRds(JsonBuilder &fm, const FmRdsView &rds)
 {
     addFilled(fm, keys::kStationName, rds.stationName);
@@ -83,7 +83,7 @@ void addFmRds(JsonBuilder &fm, const FmRdsView &rds)
 }
 
 /// Adds the measures of the DAB signal.
-// uses-cert: stamp GOLD 441C-E471-5D82-DC23
+// uses-cert: stamp GOLD 3235-47DE-9C33-E139
 void addDabSignal(JsonBuilder &dab, const DabSignalView &signal)
 {
     dab.addUnsigned(keys::kFreqIndex, signal.freqIndex);
@@ -93,7 +93,7 @@ void addDabSignal(JsonBuilder &dab, const DabSignalView &signal)
 }
 
 /// Adds the programme on air.
-// uses-cert: stamp GOLD 4265-8081-7F2B-3C55
+// uses-cert: stamp GOLD 2C77-3655-A5CD-7E0B
 void addDabProgramme(JsonBuilder &dab, const DabProgrammeView &programme)
 {
     addKnown(dab, keys::kPlayingServiceId, programme.serviceId);
@@ -104,7 +104,7 @@ void addDabProgramme(JsonBuilder &dab, const DabProgrammeView &programme)
 }
 
 /// The FM object of a part that is known.
-// uses-cert: stamp GOLD 9E47-D4B8-D2E7-C74C
+// uses-cert: stamp GOLD 7143-7F45-F598-188B
 JsonBuilder partObject(const FmPartView &part)
 {
     JsonBuilder fm;
@@ -114,7 +114,7 @@ JsonBuilder partObject(const FmPartView &part)
 }
 
 /// The DAB object of a part that is known.
-// uses-cert: stamp GOLD 0AC5-EA17-F902-07D3
+// uses-cert: stamp GOLD DC9C-C168-EF5E-8983
 JsonBuilder partObject(const DabPartView &part)
 {
     JsonBuilder dab;
@@ -125,7 +125,7 @@ JsonBuilder partObject(const DabPartView &part)
 
 /// Adds the object of a part, or null.
 template <typename Part>
-// uses-cert: stamp GOLD D4CA-897E-40D9-A7E4
+// uses-cert: stamp GOLD 8130-3C77-23AD-66CC
 void addPart(JsonBuilder &body, std::string_view name,
              const std::optional<Part> &part)
 {
@@ -137,7 +137,7 @@ void addPart(JsonBuilder &body, std::string_view name,
 }
 
 /// Adds the part of the active band, then null for the other one.
-// uses-cert: stamp GOLD 6EC4-8519-D7FC-6AFA
+// uses-cert: stamp GOLD D73E-F419-FB81-B137
 void addParts(JsonBuilder &body, const TunerStatusView &status)
 {
     if (status.band == TunerBand::Dab) {
@@ -151,7 +151,7 @@ void addParts(JsonBuilder &body, const TunerStatusView &status)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 2227-3956-C57E-4658
+// uses-cert: stamp GOLD BC08-727C-58D7-AC00
 std::string serializeTunerStatus(const TunerStatusView &status)
 {
     const bool dab = status.band == TunerBand::Dab;

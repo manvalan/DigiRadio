@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D7AA-A1FC-1D59-6CE0
+// uses-cert: stamp-file GOLD 8424-456B-13CE-B8A3
 /// @file
 /// Start pins that are driven only with the analog supply on.
 #pragma once
@@ -13,11 +13,11 @@ namespace dsp {
 
 /// Asks the supply before every level it drives, so that no voltage goes
 /// into an unpowered chip. Letting go of a line is always forwarded.
-// uses-cert: stamp GOLD 7701-47A0-5D46-1C04
+// uses-cert: stamp GOLD 0B0E-7A1A-4ED9-0750
 class GatedDspPins final : public IDspPins {
 public:
     /// Both must outlive the object.
-    // uses-cert: stamp GOLD BC6F-1423-9EAC-AC24
+    // uses-cert: stamp GOLD 9534-500A-5124-F33E
     GatedDspPins(IDspPins& inner, const IAnalogPower& power) noexcept
         : inner_(inner), power_(power) {}
 

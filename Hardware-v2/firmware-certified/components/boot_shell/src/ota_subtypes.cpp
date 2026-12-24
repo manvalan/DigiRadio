@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EA81-BF67-DDA2-27A9
+// uses-cert: stamp-file GOLD 082C-9598-4F5D-C29A
 /// @file
 /// Mapping between OTA slot indices and partition subtypes.
 
@@ -8,13 +8,13 @@
 
 namespace boot_shell {
 
-// uses-cert: stamp GOLD BAA4-C4DA-DBA6-D222
+// uses-cert: stamp GOLD 8BA4-1825-AFDD-F50E
 std::uint8_t subtypeOfSlot(std::uint8_t index) noexcept
 {
     return static_cast<std::uint8_t>(kFirstOtaSubtype + index);
 }
 
-// uses-cert: stamp GOLD 909A-1861-C99A-33A8
+// uses-cert: stamp GOLD AA56-0881-07A6-DA42
 std::uint8_t slotOfSubtype(std::uint8_t subtype) noexcept
 {
     return static_cast<std::uint8_t>(subtype - kFirstOtaSubtype);

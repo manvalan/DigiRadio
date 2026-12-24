@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B3A3-CD03-F016-D19A
+// uses-cert: stamp-file GOLD C28D-24DE-A015-1A84
 /// @file
 /// Query of the master volume the chip holds.
 
@@ -16,7 +16,7 @@ namespace dsp {
 namespace {
 
 /// Volume in dB that a cell word stands for.
-// uses-cert: stamp GOLD C546-7B51-BE3E-7262
+// uses-cert: stamp GOLD BDB3-7109-7326-42E8
 std::expected<double, DspError> levelDb(std::int32_t word)
 {
     if (word == kFloatingCellWord) {
@@ -36,7 +36,7 @@ std::expected<double, DspError> levelDb(std::int32_t word)
 }
 
 /// Volume in dB of one cell of the chip.
-// uses-cert: stamp GOLD 4B0B-A2B1-DFC5-EED9
+// uses-cert: stamp GOLD B072-59EE-0A91-519D
 std::expected<double, DspError> readLevel(IAdauBus& bus, std::uint16_t cell)
 {
     return readCellWord(bus, cell).and_then(levelDb);
@@ -44,7 +44,7 @@ std::expected<double, DspError> readLevel(IAdauBus& bus, std::uint16_t cell)
 
 }  // namespace
 
-// uses-cert: stamp GOLD BBA2-F92A-E66B-F346
+// uses-cert: stamp GOLD BC5F-FF4E-E2E7-646A
 std::expected<ChannelLevels, DspError> readMasterVolume(IAdauBus& bus)
 {
     return readLevel(bus, kMasterVolCells.left).and_then([&bus](double left) {

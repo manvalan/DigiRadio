@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 520E-CA08-545D-3DB7
+// uses-cert: stamp-file GOLD BB68-2197-D7A8-C5E3
 /// @file
 /// POST /api/tuner/xtal-measure and the failures of the calibration.
 
@@ -26,7 +26,7 @@ using core::kHz;
 constexpr char kBody[] = R"({"frequency_khz":98400})";
 
 /// A failure of the port and its answer.
-// uses-cert: stamp GOLD E734-1659-1477-9B75
+// uses-cert: stamp GOLD 2ACB-7FF3-EFD0-98EE
 struct Answer {
     CalibrationFailure failure;
     HttpStatus status;
@@ -57,14 +57,14 @@ constexpr auto kAnswers = std::to_array<Answer>({
 });
 
 /// The fake and the endpoint over it.
-// uses-cert: stamp GOLD 2698-2F5D-541C-1060
+// uses-cert: stamp GOLD 93EB-DACE-A028-1A2F
 struct Rig {
     api_test::FakeRadioCalibration calibration;
     api_test::FakeCommandGate gate;
     api::CrystalMeasureEndpoint endpoint{calibration, gate};
     api_test::LongAsEndpoint served{endpoint};
 
-    // uses-cert: stamp GOLD 4907-3119-A569-E814
+    // uses-cert: stamp GOLD ADAC-7710-5356-1793
     boot::HttpResponse post(const std::string& body)
     {
         return served.handle(requestOf(HttpMethod::Post, body));
@@ -73,7 +73,7 @@ struct Rig {
 
 }  // namespace
 
-// uses-cert: stamp GOLD 7D54-EA12-887C-413C
+// uses-cert: stamp GOLD E0CD-5487-7DB9-2985
 TEST(CrystalMeasure, OneStationKeepsTheListeningUnlessTold)
 {
     const auto read = api::parseCrystalMeasure(kBody);
@@ -84,7 +84,7 @@ TEST(CrystalMeasure, OneStationKeepsTheListeningUnlessTold)
     EXPECT_EQ(read->policy, api::ListeningPolicy::Keep);
 }
 
-// uses-cert: stamp GOLD 0B94-4C34-4699-7070
+// uses-cert: stamp GOLD CBF6-186E-D76C-9243
 TEST(CrystalMeasure, ASecondStationAndTheInterruptionAreRead)
 {
     const auto read = api::parseCrystalMeasure(
@@ -96,7 +96,7 @@ TEST(CrystalMeasure, ASecondStationAndTheInterruptionAreRead)
     EXPECT_EQ(read->policy, api::ListeningPolicy::Interrupt);
 }
 
-// uses-cert: stamp GOLD 3AE0-1F76-7D28-5048
+// uses-cert: stamp GOLD D277-6E30-8DB7-93F4
 TEST(CrystalMeasure, ABadBodyNeverReachesThePort)
 {
     Rig rig;
@@ -114,7 +114,7 @@ TEST(CrystalMeasure, ABadBodyNeverReachesThePort)
     EXPECT_TRUE(rig.calibration.measures.requests.empty());
 }
 
-// uses-cert: stamp GOLD 7A04-D503-2864-E898
+// uses-cert: stamp GOLD B31F-6313-7382-8FA5
 TEST(CrystalMeasure, TheProposalIsAnsweredWithinThirtySeconds)
 {
     Rig rig;
@@ -136,7 +136,7 @@ TEST(CrystalMeasure, TheProposalIsAnsweredWithinThirtySeconds)
     EXPECT_TRUE(rig.calibration.saved.empty());
 }
 
-// uses-cert: stamp GOLD 361A-4F39-A7F8-969A
+// uses-cert: stamp GOLD C53F-5B13-A4FA-FB31
 TEST(CrystalMeasure, EveryRestoreOutcomeHasItsWord)
 {
     constexpr std::array words{R"("restore":"ok")", R"("restore":"failed")",
@@ -154,7 +154,7 @@ TEST(CrystalMeasure, EveryRestoreOutcomeHasItsWord)
     }
 }
 
-// uses-cert: stamp GOLD 1D67-3ECB-A33C-E491
+// uses-cert: stamp GOLD 66CA-90AB-7C14-3AE8
 TEST(CrystalMeasure, EveryFailureHasItsStatusAndReason)
 {
     Rig rig;
@@ -170,7 +170,7 @@ TEST(CrystalMeasure, EveryFailureHasItsStatusAndReason)
     }
 }
 
-// uses-cert: stamp GOLD 9A51-E15C-EB08-34BF
+// uses-cert: stamp GOLD BD94-BF67-5C8C-56DB
 TEST(CrystalMeasure, ARefusedCommandOrMethodNeverReachesThePort)
 {
     Rig rig;

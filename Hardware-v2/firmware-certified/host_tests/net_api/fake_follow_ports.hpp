@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1E04-CB0F-8229-038B
+// uses-cert: stamp-file GOLD 750B-9EBE-9E6F-726A
 /// @file
 /// Fakes of the following and signal ports.
 #pragma once
@@ -14,7 +14,7 @@
 namespace api_test {
 
 /// What the following was asked.
-// uses-cert: stamp GOLD BD83-7DBA-F01E-CEB2
+// uses-cert: stamp GOLD 4D51-C131-257B-4151
 struct AfCalls {
     /// Counters read.
     std::size_t reads = 0;
@@ -23,7 +23,7 @@ struct AfCalls {
 };
 
 /// A following that records what it was asked.
-// uses-cert: stamp GOLD 1BA6-359E-CAE5-38F4
+// uses-cert: stamp GOLD AA0E-0730-1132-7DD8
 class FakeAfFollow final : public api::IAfFollow {
 public:
     /// Failure both calls answer, when set.
@@ -34,7 +34,7 @@ public:
     mutable AfCalls calls;
 
     /// The chosen counters.
-    // uses-cert: stamp GOLD 4663-4DF6-514F-EBF8
+    // uses-cert: stamp GOLD BEB9-C104-1E6D-DFCA
     [[nodiscard]] std::expected<api::AfStatsView, api::PortFailure> stats()
         const override
     {
@@ -43,7 +43,7 @@ public:
     }
 
     /// Records the change.
-    // uses-cert: stamp GOLD 5DF0-65B9-5D10-731D
+    // uses-cert: stamp GOLD 3686-8401-ED93-E418
     [[nodiscard]] std::expected<void, api::PortFailure> apply(
         const api::AfSettings& settings) override
     {
@@ -55,12 +55,12 @@ public:
     }
 
 private:
-    // uses-cert: stamp GOLD DCD2-E8F8-6042-81E0
+    // uses-cert: stamp GOLD 5DED-E585-95D3-9851
     void noteRead() const { ++calls.reads; }
 };
 
 /// A meter that answers what the test chose.
-// uses-cert: stamp GOLD 271B-7B00-E6BE-F879
+// uses-cert: stamp GOLD A1EE-190C-182E-0B18
 class FakeSignalMeter final : public api::ISignalMeter {
 public:
     /// Failure the query answers, when set.
@@ -72,7 +72,7 @@ public:
 
     /// The chosen measure.
     [[nodiscard]] std::expected<api::SignalQualityView, api::PortFailure>
-    // uses-cert: stamp GOLD 626A-0C36-B624-7FA1
+    // uses-cert: stamp GOLD 480B-0776-2751-564D
     quality() const override
     {
         noteRead();
@@ -80,7 +80,7 @@ public:
     }
 
 private:
-    // uses-cert: stamp GOLD 444D-3375-E86F-B70F
+    // uses-cert: stamp GOLD 730E-0DEA-85F8-09AE
     void noteRead() const { ++reads; }
 };
 

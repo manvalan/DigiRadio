@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3483-8DB9-6CA0-9026
+// uses-cert: stamp-file GOLD C805-08BB-1E25-0A55
 /// @file
 /// Host tests of the MAX17048 setup, alert clearing, rate and of the time
 /// left that the rate gives.
@@ -23,7 +23,7 @@ using power::GaugeRegister;
 using power_test::RecordingI2cBus;
 
 /// Sets a gauge register to a word, high byte first.
-// uses-cert: stamp GOLD 5FCB-13EC-AE27-C51E
+// uses-cert: stamp GOLD 3E62-8B7B-48FF-A4C7
 void setWord(RecordingI2cBus& bus, GaugeRegister reg, std::uint16_t word)
 {
     bus.setBytes(platform::kAddrMax17048, reg.value(),
@@ -32,7 +32,7 @@ void setWord(RecordingI2cBus& bus, GaugeRegister reg, std::uint16_t word)
 }
 
 /// Word that a gauge register holds now, read past the recording.
-// uses-cert: stamp GOLD 4387-4B17-604A-17C5
+// uses-cert: stamp GOLD 9E78-82BD-DCD1-8FE4
 std::uint16_t wordAt(platform::II2cBus& bus, GaugeRegister reg)
 {
     const std::uint8_t request[] = {reg.value()};
@@ -44,7 +44,7 @@ std::uint16_t wordAt(platform::II2cBus& bus, GaugeRegister reg)
 }
 
 /// Gives the bus a gauge as it starts after a power-on reset.
-// uses-cert: stamp GOLD D52A-C9DC-54EA-B399
+// uses-cert: stamp GOLD 3177-0769-F4BF-8988
 void addResetGauge(RecordingI2cBus& bus)
 {
     bus.setBytes(platform::kAddrMax17048, power::kRegVersion.value(),
@@ -63,7 +63,7 @@ void addResetGauge(RecordingI2cBus& bus)
 }
 
 /// A level at 50 % with the rate, as the keeper reports it.
-// uses-cert: stamp GOLD 9E0D-8F7D-4C1A-F2E1
+// uses-cert: stamp GOLD D404-891E-DC42-F96E
 power::BatteryLevel levelWithRate(std::optional<power::ChargeRate> rate)
 {
     power::BatteryLevel level{power_test::kSomeCellVoltage,
@@ -72,7 +72,7 @@ power::BatteryLevel levelWithRate(std::optional<power::ChargeRate> rate)
     return level;
 }
 
-// uses-cert: stamp GOLD C6F7-97DD-2DC2-3E95
+// uses-cert: stamp GOLD 5B7C-2AA7-D6D7-AAE6
 TEST(GaugeSetup, ConfigureWritesTheBoardWords)
 {
     RecordingI2cBus bus;
@@ -88,7 +88,7 @@ TEST(GaugeSetup, ConfigureWritesTheBoardWords)
     EXPECT_EQ(wordAt(bus, power::kRegGaugeStatus), 0);
 }
 
-// uses-cert: stamp GOLD 8A7F-E063-22DF-743C
+// uses-cert: stamp GOLD 744D-3D04-34E5-8F9B
 TEST(GaugeSetup, AMissingGaugeTakesNoWrites)
 {
     RecordingI2cBus bus;
@@ -97,7 +97,7 @@ TEST(GaugeSetup, AMissingGaugeTakesNoWrites)
     EXPECT_TRUE(bus.writes().empty());
 }
 
-// uses-cert: stamp GOLD F998-56DC-93BE-D94A
+// uses-cert: stamp GOLD D898-871F-82CC-107C
 TEST(GaugeSetup, ClearsTheStatusBeforeTheAlertPin)
 {
     RecordingI2cBus bus;
@@ -118,7 +118,7 @@ TEST(GaugeSetup, ClearsTheStatusBeforeTheAlertPin)
               power_test::kExpectedConfigWord);
 }
 
-// uses-cert: stamp GOLD 6D4F-B733-9EA1-0F4D
+// uses-cert: stamp GOLD 9D44-4231-BA6D-D9D0
 TEST(GaugeSetup, ReadsANegativeRate)
 {
     RecordingI2cBus bus;
@@ -129,7 +129,7 @@ TEST(GaugeSetup, ReadsANegativeRate)
     EXPECT_EQ(rate->value(), power_test::kFallingRateSteps);
 }
 
-// uses-cert: stamp GOLD 6DB8-7B9E-303D-6AD5
+// uses-cert: stamp GOLD 8557-66B6-779D-AD99
 TEST(GaugeKeeper, ConfiguresAGaugeThatWasReset)
 {
     RecordingI2cBus bus;
@@ -143,7 +143,7 @@ TEST(GaugeKeeper, ConfiguresAGaugeThatWasReset)
     ASSERT_TRUE(keeper.last().rate.has_value());
 }
 
-// uses-cert: stamp GOLD D2CD-64C0-762C-49FC
+// uses-cert: stamp GOLD 5872-AA5A-3E70-9756
 TEST(GaugeKeeper, LeavesAConfiguredGaugeAlone)
 {
     RecordingI2cBus bus;
@@ -156,7 +156,7 @@ TEST(GaugeKeeper, LeavesAConfiguredGaugeAlone)
     EXPECT_EQ(bus.writes().size(), written);
 }
 
-// uses-cert: stamp GOLD 15D0-26DF-AE55-E11D
+// uses-cert: stamp GOLD 6908-7124-96E1-4EFE
 TEST(GaugeKeeper, ConfiguresAgainAfterAReset)
 {
     RecordingI2cBus bus;
@@ -172,7 +172,7 @@ TEST(GaugeKeeper, ConfiguresAgainAfterAReset)
     EXPECT_EQ(wordAt(bus, power::kRegGaugeStatus), 0);
 }
 
-// uses-cert: stamp GOLD 0949-7248-1B01-36ED
+// uses-cert: stamp GOLD E171-DA60-7972-6D61
 TEST(GaugeKeeper, ReportsASetupThatDoesNotTake)
 {
     RecordingI2cBus bus;
@@ -187,7 +187,7 @@ TEST(GaugeKeeper, ReportsASetupThatDoesNotTake)
     EXPECT_FALSE(keeper.last().flags.has_value());
 }
 
-// uses-cert: stamp GOLD 6456-610A-8E32-758A
+// uses-cert: stamp GOLD ADDE-94F6-5E55-8EFE
 TEST(GaugeKeeper, RetriesARefusedSetupOnlyAfterTheRest)
 {
     RecordingI2cBus bus;
@@ -206,7 +206,7 @@ TEST(GaugeKeeper, RetriesARefusedSetupOnlyAfterTheRest)
     EXPECT_GT(bus.writes().size(), written);
 }
 
-// uses-cert: stamp GOLD F106-0CA3-3DA0-E8BD
+// uses-cert: stamp GOLD 207A-582A-DA46-6214
 TEST(GaugeKeeper, ClearsAlertsThatKeepComingOncePerRest)
 {
     RecordingI2cBus bus;
@@ -225,7 +225,7 @@ TEST(GaugeKeeper, ClearsAlertsThatKeepComingOncePerRest)
     EXPECT_EQ(clears, 1U);
 }
 
-// uses-cert: stamp GOLD 43FC-A5C4-7785-2C63
+// uses-cert: stamp GOLD 3A3F-0DB0-E0BA-C007
 TEST(BatteryRuntime, TimeToEmptyWhileDischarging)
 {
     const auto left = power::batteryRuntime(
@@ -236,7 +236,7 @@ TEST(BatteryRuntime, TimeToEmptyWhileDischarging)
     EXPECT_EQ(left->left.value(), power_test::kHalfToEmptySeconds);
 }
 
-// uses-cert: stamp GOLD 6B4B-E5A0-E914-2E3A
+// uses-cert: stamp GOLD 240B-14A9-2803-C6CE
 TEST(BatteryRuntime, TimeToFullWhileCharging)
 {
     const auto left = power::batteryRuntime(
@@ -247,7 +247,7 @@ TEST(BatteryRuntime, TimeToFullWhileCharging)
     EXPECT_EQ(left->left.value(), power_test::kHalfToFullSeconds);
 }
 
-// uses-cert: stamp GOLD C30F-FD69-AAA3-F42A
+// uses-cert: stamp GOLD 54AF-1D7B-8E55-9BB3
 TEST(BatteryRuntime, NoEstimateForASmallRate)
 {
     EXPECT_FALSE(power::batteryRuntime(
@@ -255,7 +255,7 @@ TEST(BatteryRuntime, NoEstimateForASmallRate)
         power::VbusPresence::Present).has_value());
 }
 
-// uses-cert: stamp GOLD B6CF-00A7-A963-C889
+// uses-cert: stamp GOLD 2CCE-D4B5-4A3A-183A
 TEST(BatteryRuntime, NoEstimateAgainstTheInputOrWithoutAGauge)
 {
     EXPECT_FALSE(power::batteryRuntime(

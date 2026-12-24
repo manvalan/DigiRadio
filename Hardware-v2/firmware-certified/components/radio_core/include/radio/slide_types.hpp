@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 925A-0D31-26EB-76C7
+// uses-cert: stamp-file GOLD 743A-AC80-7445-44B9
 /// @file
 /// What the shelf of the pictures holds and hands out.
 #pragma once
@@ -17,7 +17,7 @@
 namespace radio {
 
 /// The slots of the shelf.
-// uses-cert: stamp GOLD 9EAD-DFEA-6CAE-BDA0
+// uses-cert: stamp GOLD F94D-C916-44AD-6C8E
 struct SlotRange {
     /// The first slot.
     static constexpr std::size_t kMin = 0;
@@ -29,7 +29,7 @@ struct SlotRange {
 using SlotNumber = core::Bounded<std::size_t, SlotRange>;
 
 /// Tag of the number of a published picture.
-// uses-cert: stamp GOLD 4EEF-6F3A-D08F-A839
+// uses-cert: stamp GOLD 06A4-AD80-C4B7-8AF2
 struct SlideIdTag {
     using Rep = std::uint32_t;
 };
@@ -38,7 +38,7 @@ struct SlideIdTag {
 using SlideId = core::Id<SlideIdTag>;
 
 /// The picture on show.
-// uses-cert: stamp GOLD 4A2E-4F5F-30F3-174A
+// uses-cert: stamp GOLD B42A-F7FD-169F-A3EC
 struct SlideInfo {
     /// Which one.
     SlideId id{0};
@@ -49,14 +49,14 @@ struct SlideInfo {
 };
 
 /// The buffers of the slots, allocated once. Empty ones mean no slideshow.
-// uses-cert: stamp GOLD 35CD-E50A-15BA-718E
+// uses-cert: stamp GOLD BC68-8032-B3D0-2A9C
 struct SlideMemory {
     /// One buffer for each slot.
     std::array<std::span<std::byte>, kSlideSlots> slots{};
 };
 
 /// A slot lent to be filled.
-// uses-cert: stamp GOLD 8053-723A-39D0-4E24
+// uses-cert: stamp GOLD 6313-4DEA-361C-E7E6
 struct DraftSlot {
     /// Which slot.
     SlotNumber slot{SlotNumber::fixed(0)};
@@ -65,7 +65,7 @@ struct DraftSlot {
 };
 
 /// A whole picture that is not published yet.
-// uses-cert: stamp GOLD 1F14-475B-A25D-D771
+// uses-cert: stamp GOLD 845D-F4E5-CFC1-DA05
 struct SlideDraft {
     /// The slot that holds it.
     SlotNumber slot{SlotNumber::fixed(0)};

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 14F2-64FA-3E0D-4215
+// uses-cert: stamp-file GOLD 425B-63A0-7AC5-62A2
 /// @file
 /// The start steps of the platform: safe power, safe charge, identifier.
 #pragma once
@@ -11,7 +11,7 @@
 namespace composition {
 
 /// The checks the platform steps record, one for each diag entry.
-// uses-cert: stamp GOLD 4F77-D6CB-64F5-8842
+// uses-cert: stamp GOLD 458F-A603-9B0F-F09A
 struct PlatformChecks {
     /// The charger: safe charge configured and read back.
     StepCheck charger;
@@ -20,7 +20,7 @@ struct PlatformChecks {
 };
 
 /// What the steps run on; every part outlives the steps.
-// uses-cert: stamp GOLD FD0F-F425-5EA1-9105
+// uses-cert: stamp GOLD 0121-1D9E-276B-36BA
 struct PlatformStepParts {
     /// Safe power of the analog domain, then the safe charge.
     power::PowerBoot& power;
@@ -39,7 +39,7 @@ struct PlatformStepParts {
 /// of the identifier. Each step runs even when an earlier one failed, and
 /// each outcome goes to its check; nothing here confirms the image or
 /// switches the analog domain on, and nothing is written to the EEPROM.
-// uses-cert: stamp GOLD 017D-DF2C-5FFB-86DD
+// uses-cert: stamp GOLD 943C-B61B-3E9E-5BDB
 class PlatformSteps {
 public:
     /// Keeps the parts.

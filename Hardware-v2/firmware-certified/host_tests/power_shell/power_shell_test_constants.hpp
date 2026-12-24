@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4F01-79B5-ACAC-1D62
+// uses-cert: stamp-file GOLD 3235-F112-8ADE-51E3
 /// @file
 /// Values of the power shell tests.
 #pragma once

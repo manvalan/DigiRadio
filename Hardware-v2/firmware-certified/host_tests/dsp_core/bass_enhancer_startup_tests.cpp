@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1527-60FA-B13D-E226
+// uses-cert: stamp-file GOLD B115-3C93-0C88-C969
 /// @file
 /// Host tests that no start-up writes the bass enhancer switch: the value of
 /// the program stays until the bass enhancer command changes it.
@@ -23,7 +23,7 @@ using dsp::test::TaskBench;
 /// Every word written into the switch cell, by block or through the data
 /// slots of a safeload, is the one the program image carries, once for each
 /// download.
-// uses-cert: stamp GOLD A7B2-9609-3540-2885
+// uses-cert: stamp GOLD 33F3-E27E-A3FB-437B
 void expectOnlyTheImageWroteTheSwitch(TaskBench& bench, std::size_t downloads)
 {
     const Buffer shipped{dsp::test::kEnhancerSwitchShippedBytes.begin(),
@@ -41,7 +41,7 @@ void expectOnlyTheImageWroteTheSwitch(TaskBench& bench, std::size_t downloads)
 
 /// The download, its setup and the restore of source and volume leave the
 /// switch to the program, after a power cycle too.
-// uses-cert: stamp GOLD 7455-E051-D090-227B
+// uses-cert: stamp GOLD E856-A389-1BBA-8355
 TEST(BassEnhancerStartup, NoStartUpWritesTheSwitch)
 {
     TaskBench bench;
@@ -58,7 +58,7 @@ TEST(BassEnhancerStartup, NoStartUpWritesTheSwitch)
 }
 
 /// Only the bass enhancer command writes it.
-// uses-cert: stamp GOLD 4AEF-98C5-A80C-B73C
+// uses-cert: stamp GOLD 6F3F-6EC7-4A57-9B70
 TEST(BassEnhancerStartup, TheCommandWritesTheSwitch)
 {
     TaskBench bench;

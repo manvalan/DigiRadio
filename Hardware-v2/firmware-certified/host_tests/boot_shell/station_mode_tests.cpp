@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A2C3-8759-EDF8-8EAD
+// uses-cert: stamp-file GOLD 4AA0-ED96-AD5C-FC5E
 /// @file
 /// Tests of stationModeFor: the station start keeps an access point on.
 #include <gtest/gtest.h>
@@ -12,26 +12,26 @@ using boot_shell::stationModeFor;
 
 }  // namespace
 
-// uses-cert: stamp GOLD 39FC-17B5-C6BF-9C29
+// uses-cert: stamp GOLD 28D3-B57A-BF60-EB67
 TEST(StationMode, WithNoModeTheRadioIsAStation)
 {
     EXPECT_EQ(stationModeFor(RadioMode::None), RadioMode::Station);
 }
 
-// uses-cert: stamp GOLD BE5A-360E-CA7C-A8CB
+// uses-cert: stamp GOLD 4E8A-9313-D30B-89D5
 TEST(StationMode, AStationStaysAStation)
 {
     EXPECT_EQ(stationModeFor(RadioMode::Station), RadioMode::Station);
 }
 
-// uses-cert: stamp GOLD 9D99-9876-67D4-ABF3
+// uses-cert: stamp GOLD 01EF-2061-8D1B-1979
 TEST(StationMode, AnAccessPointGainsTheStation)
 {
     EXPECT_EQ(stationModeFor(RadioMode::AccessPoint),
               RadioMode::AccessPointAndStation);
 }
 
-// uses-cert: stamp GOLD B259-8C56-8C26-E24F
+// uses-cert: stamp GOLD 4B83-B6A9-70F5-5281
 TEST(StationMode, AccessPointAndStationStayBoth)
 {
     EXPECT_EQ(stationModeFor(RadioMode::AccessPointAndStation),

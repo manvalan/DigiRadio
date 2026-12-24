@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FAAB-D24A-9F3A-6D06
+// uses-cert: stamp-file GOLD 6AAE-6A16-F464-FE5B
 /// @file
 /// Tests of the states of the sleep: running, fading and requests.
 #include <gtest/gtest.h>
@@ -17,9 +17,9 @@ const svc::SleepRequest kWake{svc::SleepWake{}};
 const svc::SleepRequest kYield{svc::SleepYield{}};
 
 /// A sleep of two minutes half way through its fade out.
-// uses-cert: stamp GOLD B4E9-4707-17C3-2A46
+// uses-cert: stamp GOLD 6D27-C062-3FF2-6F59
 struct FadingRig : RunnerRig {
-    // uses-cert: stamp GOLD C329-B5FF-ED8B-25AA
+    // uses-cert: stamp GOLD 8AF3-40C6-0895-451E
     FadingRig()
     {
         askAt(kAtOnce, kStart);
@@ -28,7 +28,7 @@ struct FadingRig : RunnerRig {
     }
 };
 
-// uses-cert: stamp GOLD 9445-291A-F390-FE46
+// uses-cert: stamp GOLD 6E3F-1698-3DBC-9440
 TEST(SleepRunner, StartsAndRestartsWithoutCommands)
 {
     RunnerRig rig;
@@ -40,7 +40,7 @@ TEST(SleepRunner, StartsAndRestartsWithoutCommands)
     EXPECT_TRUE(rig.taken().empty());
 }
 
-// uses-cert: stamp GOLD D069-AD05-94E4-A810
+// uses-cert: stamp GOLD A7E6-FD48-8C84-8BD7
 TEST(SleepRunner, IgnoresCancelWakeAndYieldWhenIdle)
 {
     RunnerRig rig;
@@ -51,7 +51,7 @@ TEST(SleepRunner, IgnoresCancelWakeAndYieldWhenIdle)
     EXPECT_TRUE(rig.taken().empty());
 }
 
-// uses-cert: stamp GOLD 7870-EFAB-76C7-8B25
+// uses-cert: stamp GOLD FFEA-624E-CA01-0910
 TEST(SleepRunner, CancelAndYieldStopARunningSleepInSilence)
 {
     RunnerRig rig;
@@ -66,7 +66,7 @@ TEST(SleepRunner, CancelAndYieldStopARunningSleepInSilence)
     EXPECT_TRUE(rig.taken().empty());
 }
 
-// uses-cert: stamp GOLD 8D86-F048-B374-7BCA
+// uses-cert: stamp GOLD 8298-F449-AB50-2880
 TEST(SleepRunner, FadesFromTheVolumeChosenAtEachTick)
 {
     FadingRig rig;
@@ -78,7 +78,7 @@ TEST(SleepRunner, FadesFromTheVolumeChosenAtEachTick)
               (Commands{{Order::Volume, kFadeChoiceAtHalf}}));
 }
 
-// uses-cert: stamp GOLD F0CB-8D49-DD98-9FB5
+// uses-cert: stamp GOLD 455C-D42B-C14E-9DA8
 TEST(SleepRunner, CancelDuringTheFadeRestoresAndWakes)
 {
     FadingRig rig;
@@ -87,7 +87,7 @@ TEST(SleepRunner, CancelDuringTheFadeRestoresAndWakes)
     EXPECT_EQ(rig.taken(), (Commands{kRestore, kLeave}));
 }
 
-// uses-cert: stamp GOLD 10A1-5E44-C8D5-F977
+// uses-cert: stamp GOLD 69EF-F3A7-619D-9D2B
 TEST(SleepRunner, StartDuringTheFadeRestoresAndRunsAgain)
 {
     FadingRig rig;
@@ -96,7 +96,7 @@ TEST(SleepRunner, StartDuringTheFadeRestoresAndRunsAgain)
     EXPECT_EQ(rig.taken(), (Commands{kRestore, kLeave}));
 }
 
-// uses-cert: stamp GOLD B42F-E7C5-DF21-8F41
+// uses-cert: stamp GOLD 82FC-37F0-2E76-A567
 TEST(SleepRunner, YieldDuringTheFadeGivesNoCommand)
 {
     FadingRig rig;
@@ -105,7 +105,7 @@ TEST(SleepRunner, YieldDuringTheFadeGivesNoCommand)
     EXPECT_TRUE(rig.taken().empty());
 }
 
-// uses-cert: stamp GOLD E262-C406-5B78-042B
+// uses-cert: stamp GOLD A198-B4DF-0AE5-250F
 TEST(SleepRunner, WaitsForTheResumeBeforeFadingAgain)
 {
     FadingRig rig;
@@ -119,7 +119,7 @@ TEST(SleepRunner, WaitsForTheResumeBeforeFadingAgain)
     EXPECT_EQ(rig.desk.status().failures, kThreeFailures);
 }
 
-// uses-cert: stamp GOLD 46B6-0D37-A568-17B1
+// uses-cert: stamp GOLD 6AA7-1FD2-8BB8-99D8
 TEST(SleepRunner, IgnoresTheFadeWhileItIsResuming)
 {
     FadingRig rig;
@@ -131,7 +131,7 @@ TEST(SleepRunner, IgnoresTheFadeWhileItIsResuming)
     EXPECT_EQ(rig.taken(), (Commands{kRestore, kLeave}));
 }
 
-// uses-cert: stamp GOLD 50AA-1BA8-68E0-2E18
+// uses-cert: stamp GOLD AC14-EE49-F80A-2D7B
 TEST(SleepRunner, CountsAFailedFadeStepAndTriesAgain)
 {
     FadingRig rig;
@@ -142,7 +142,7 @@ TEST(SleepRunner, CountsAFailedFadeStepAndTriesAgain)
     EXPECT_EQ(rig.taken().size(), 2);
 }
 
-// uses-cert: stamp GOLD 039E-30A9-364D-53BE
+// uses-cert: stamp GOLD BF0D-DA8F-C56B-F550
 TEST(SleepRunner, PublishesTheSecondsLeftRoundedUp)
 {
     RunnerRig rig;

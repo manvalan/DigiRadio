@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 122E-1167-89AE-7E78
+// uses-cert: stamp-file GOLD A820-284C-B41E-3827
 /// @file
 /// The gate of the tuners.
 
@@ -6,7 +6,7 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD CC9F-2F76-636C-CB15
+// uses-cert: stamp GOLD EDEA-94C2-EFFD-354C
 RadioStatus requireBooted(const IBootStatus& boot, Band band) noexcept
 {
     const BootState state = boot.state();

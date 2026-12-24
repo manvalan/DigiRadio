@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 53DD-AC5A-A9D6-A87E
+// uses-cert: stamp-file GOLD 552B-4EAD-6087-40E4
 /// @file
 /// Driver of the 24AA025E64 I2C EEPROM, which also holds the EUI-64.
 #pragma once
@@ -28,11 +28,11 @@ using EepromPageSet = std::bitset<kEepromPages>;
 
 /// The EEPROM at its board address. A write wears the cells, so only the
 /// pages whose content differs are written.
-// uses-cert: stamp GOLD BEAE-ACF3-A7A8-95C5
+// uses-cert: stamp GOLD 7367-38F9-F58C-2BBA
 class Eeprom24 {
 public:
     /// What the driver works with. All must outlive the driver.
-    // uses-cert: stamp GOLD 6FC3-F5CE-401C-ACD2
+    // uses-cert: stamp GOLD 45C8-09F3-D474-484F
     struct Parts {
         /// The bus of the EEPROM.
         platform::II2cBus& bus;
@@ -43,7 +43,7 @@ public:
     };
 
     /// Uses the parts without talking to the device yet.
-    // uses-cert: stamp GOLD 2314-94E9-4EC6-53AD
+    // uses-cert: stamp GOLD 71FC-5100-E8C0-4069
     explicit Eeprom24(const Parts& parts) noexcept
         : bus_{parts.bus}, clock_{parts.clock}, yield_{parts.yield}
     {

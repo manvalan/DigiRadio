@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E91D-B5A5-7F01-D6BD
+// uses-cert: stamp-file GOLD C5EA-DBD4-010A-2B87
 /// @file
 /// Tests of the volume of the wake-up fade-in.
 #include <gtest/gtest.h>
@@ -11,7 +11,7 @@ namespace {
 using namespace alarm_test;
 using svc::rampLevel;
 
-// uses-cert: stamp GOLD E148-AB41-669C-3D7C
+// uses-cert: stamp GOLD 6473-A472-BECA-06DF
 TEST(AlarmRamp, GoesLinearlyFromTheStartToTheTarget)
 {
     EXPECT_EQ(rampLevel(kTargetDb, core::Delay<core::ms>{0}, kRamp),
@@ -22,13 +22,13 @@ TEST(AlarmRamp, GoesLinearlyFromTheStartToTheTarget)
     EXPECT_EQ(rampLevel(kTargetDb, kRampMs, kRamp), kTargetDb);
 }
 
-// uses-cert: stamp GOLD CE6F-C66A-CF6A-E0B3
+// uses-cert: stamp GOLD ED67-37E3-7703-97A0
 TEST(AlarmRamp, StaysAtTheTargetAfterTheEnd)
 {
     EXPECT_EQ(rampLevel(kTargetDb, kLongestMs, kRamp), kTargetDb);
 }
 
-// uses-cert: stamp GOLD 4594-0D90-ADED-3A51
+// uses-cert: stamp GOLD 018A-DD3D-CE92-71D5
 TEST(AlarmRamp, NeverGoesDownNorAboveTheTarget)
 {
     core::VolumeLevel previous = kRampStartDb;
@@ -40,14 +40,14 @@ TEST(AlarmRamp, NeverGoesDownNorAboveTheTarget)
     }
 }
 
-// uses-cert: stamp GOLD FBDF-17FB-AE5E-5B34
+// uses-cert: stamp GOLD 864F-014B-E4CA-E616
 TEST(AlarmRamp, IsAtTheTargetAtOnceWithoutARamp)
 {
     EXPECT_EQ(rampLevel(kTargetDb, core::Delay<core::ms>{0}, kNoRamp),
               kTargetDb);
 }
 
-// uses-cert: stamp GOLD C276-5B81-FC76-5EE6
+// uses-cert: stamp GOLD C65E-7840-5647-0759
 TEST(AlarmRamp, IsAtTheTargetAtOnceWhenItIsBelowTheStart)
 {
     const core::Delay<core::ms> start{0};
@@ -55,14 +55,14 @@ TEST(AlarmRamp, IsAtTheTargetAtOnceWhenItIsBelowTheStart)
     EXPECT_EQ(rampLevel(kRampStartDb, start, kRamp), kRampStartDb);
 }
 
-// uses-cert: stamp GOLD 4A03-4595-8A5E-CEF3
+// uses-cert: stamp GOLD AC69-8EDA-F467-E533
 TEST(AlarmRamp, DoesNotOverflowOnTheLongestRamp)
 {
     EXPECT_EQ(rampLevel(kFullVolume, kLongestRampLastMs, kLongestRamp),
               kOneBelowFull);
 }
 
-// uses-cert: stamp GOLD 6588-A77F-C249-2E3B
+// uses-cert: stamp GOLD 7C18-3162-6534-DF40
 TEST(AlarmRamp, ReachesTheLoudestVolume)
 {
     EXPECT_EQ(rampLevel(kLoudestTarget, kRampMs, kRamp), kLoudestTarget);

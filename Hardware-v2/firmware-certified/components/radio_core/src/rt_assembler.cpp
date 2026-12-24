@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F241-8EBD-41E7-0153
+// uses-cert: stamp-file GOLD 2463-3BF2-6000-E891
 /// @file
 /// The RadioText.
 
@@ -6,7 +6,7 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 74B3-0FB6-3885-0099
+// uses-cert: stamp GOLD 49C1-FAD3-849D-3E99
 RtChange RtAssembler::apply(const RdsGroup& group) noexcept
 {
     if (group.code().type() != kRdsRtType ||
@@ -24,14 +24,14 @@ RtChange RtAssembler::apply(const RdsGroup& group) noexcept
     return change;
 }
 
-// uses-cert: stamp GOLD 0935-6123-5B57-F633
+// uses-cert: stamp GOLD 9D92-D953-5EE7-CB98
 RtChange RtAssembler::changeTo(const RtLayout& layout) const noexcept
 {
     return layout_ && *layout_ != layout ? RtChange::Restarted
                                          : RtChange::None;
 }
 
-// uses-cert: stamp GOLD 36A1-8B51-03B3-2985
+// uses-cert: stamp GOLD 00A3-C8AD-4D2A-7AF3
 void RtAssembler::adopt(const RtLayout& layout) noexcept
 {
     if (layout_ != layout) {
@@ -40,7 +40,7 @@ void RtAssembler::adopt(const RtLayout& layout) noexcept
     }
 }
 
-// uses-cert: stamp GOLD D270-76F2-C265-C02B
+// uses-cert: stamp GOLD 21DE-3B06-D36A-EBAA
 void RtAssembler::publish() noexcept
 {
     if (const auto length = buffer_.wholeLength(layout_->width)) {
@@ -49,19 +49,19 @@ void RtAssembler::publish() noexcept
     }
 }
 
-// uses-cert: stamp GOLD DE71-3D52-97EE-0696
+// uses-cert: stamp GOLD CFEC-3AB0-0644-D4BA
 std::optional<RadioText> RtAssembler::text() const noexcept
 {
     return text_;
 }
 
-// uses-cert: stamp GOLD F332-9DDD-E4E1-CA93
+// uses-cert: stamp GOLD DAAA-9554-E172-523D
 std::span<const std::byte> RtAssembler::raw() const noexcept
 {
     return buffer_.characters().first(length_);
 }
 
-// uses-cert: stamp GOLD 0F62-932B-9A52-54F9
+// uses-cert: stamp GOLD 2537-366A-1022-278F
 void RtAssembler::reset() noexcept
 {
     buffer_.clear();

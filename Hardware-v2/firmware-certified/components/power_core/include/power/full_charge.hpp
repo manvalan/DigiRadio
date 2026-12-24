@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D4A5-22A3-7521-C3DB
+// uses-cert: stamp-file GOLD 6105-718D-D4A3-9989
 /// @file
 /// The charge the gauge reads when the charger ends a charge: what the app
 /// shows as 100 %, and the port that stores it.
@@ -15,7 +15,7 @@ namespace power {
 
 /// A charge at the end of a charge that is plausible as full: within
 /// kFullMarkLowest and kFullMarkHighest.
-// uses-cert: stamp GOLD 0119-984A-658B-9CFE
+// uses-cert: stamp GOLD 6FC4-DD05-554B-229D
 class FullCharge {
 public:
     /// The value, or nothing outside the plausible window.
@@ -23,7 +23,7 @@ public:
         StateOfCharge soc) noexcept;
 
     /// The charge in SOC steps.
-    // uses-cert: stamp GOLD 9DEF-2BAA-D3B2-C481
+    // uses-cert: stamp GOLD 4CAF-2472-A9B3-E22F
     [[nodiscard]] StateOfCharge soc() const noexcept { return soc_; }
 
     /// Same charge.
@@ -31,14 +31,14 @@ public:
 
 private:
     /// Only make() builds one.
-    // uses-cert: stamp GOLD 7859-176F-937B-494B
+    // uses-cert: stamp GOLD E656-D86A-5CAD-74B1
     explicit FullCharge(StateOfCharge soc) noexcept : soc_{soc} {}
 
     StateOfCharge soc_;
 };
 
 /// What one round tells the full mark.
-// uses-cert: stamp GOLD 63AD-0209-2786-37AF
+// uses-cert: stamp GOLD C2DA-98BC-3C5B-70F9
 struct FullMarkInputs {
     /// CHRG_STAT and VBUS_STAT of REG0B.
     ChargerStatus status;
@@ -50,7 +50,7 @@ struct FullMarkInputs {
 };
 
 /// Keeps the full charge across restarts.
-// uses-cert: stamp GOLD 4C4F-DABB-64E0-34FD
+// uses-cert: stamp GOLD 5111-7DDE-DFB6-D999
 class IFullChargeStore {
 public:
     /// Lets the concrete store release its resources.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6825-C97A-AA74-B9BF
+// uses-cert: stamp-file GOLD EA24-186B-A504-E1DD
 /// @file
 /// One period of the clock.
 
@@ -6,14 +6,14 @@
 
 namespace svc_shell {
 
-// uses-cert: stamp GOLD 12CF-8C12-D055-DD05
+// uses-cert: stamp GOLD C1E5-2F43-DB26-02FA
 ClockPeriodic::ClockPeriodic(SntpTimeSource& sntp, svc::TimeSync& sync,
                              const boot::NetworkStackStatusCell& network)
     : sntp_(sntp), sync_(sync), network_(network)
 {
 }
 
-// uses-cert: stamp GOLD 0E98-88BC-9888-6A4E
+// uses-cert: stamp GOLD 1812-4B1E-A7F4-54F0
 void ClockPeriodic::tick(core::Instant<core::ms>)
 {
     if (network_.get() == boot::NetworkStackStatus::Started &&

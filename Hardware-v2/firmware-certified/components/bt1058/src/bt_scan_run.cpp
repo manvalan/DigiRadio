@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3F9C-47BB-58B6-0140
+// uses-cert: stamp-file GOLD 3E09-F026-D0F9-D565
 /// @file
 /// One search of the speakers around.
 
@@ -11,14 +11,14 @@
 
 namespace bt1058 {
 
-// uses-cert: stamp GOLD D31D-35F6-6BC3-8EB0
+// uses-cert: stamp GOLD D7E8-79AD-5E01-F0EC
 BtScanRun::BtScanRun(const BtScanOrder& order) noexcept
     : listen_(core::convertTo<core::ms>(order.inquiry) +
               core::Delay<core::ms>{kBtScanTailMs})
 {
 }
 
-// uses-cert: stamp GOLD 9A3D-0701-EA22-067F
+// uses-cert: stamp GOLD 7F44-10F6-49B2-1B46
 std::optional<BtJobLine> BtScanRun::nextLine(core::Instant<core::ms>) const
 {
     if (step_ == Step::Start) {
@@ -30,7 +30,7 @@ std::optional<BtJobLine> BtScanRun::nextLine(core::Instant<core::ms>) const
     return std::nullopt;
 }
 
-// uses-cert: stamp GOLD FC43-7DB6-8F72-4FB6
+// uses-cert: stamp GOLD 7A31-0AE5-3CEE-CAD0
 void BtScanRun::markSent(core::Instant<core::ms> now)
 {
     if (step_ == Step::Start) {
@@ -41,7 +41,7 @@ void BtScanRun::markSent(core::Instant<core::ms> now)
     }
 }
 
-// uses-cert: stamp GOLD 78A8-2A89-4554-1190
+// uses-cert: stamp GOLD CEF9-D160-D195-797D
 void BtScanRun::onEvent(const BtEvent& event)
 {
     if (!isListening() || event.key != kKeyScan) {
@@ -57,7 +57,7 @@ void BtScanRun::onEvent(const BtEvent& event)
     }
 }
 
-// uses-cert: stamp GOLD D303-5A88-3A56-4ABB
+// uses-cert: stamp GOLD E3D1-6A44-8D47-82D6
 void BtScanRun::onAnswer(BtAnswerOutcome outcome)
 {
     if (step_ == Step::AwaitStop) {
@@ -73,7 +73,7 @@ void BtScanRun::onAnswer(BtAnswerOutcome outcome)
     }
 }
 
-// uses-cert: stamp GOLD 59E8-7070-1286-5184
+// uses-cert: stamp GOLD DD15-57A0-4944-4BFC
 void BtScanRun::tick(core::Instant<core::ms> now)
 {
     if (isListening() && now - since_ >= listen_) {
@@ -81,7 +81,7 @@ void BtScanRun::tick(core::Instant<core::ms> now)
     }
 }
 
-// uses-cert: stamp GOLD 68E0-3374-292D-DD43
+// uses-cert: stamp GOLD F358-8608-9D52-4772
 void BtScanRun::stop()
 {
     failure_ = BtJobFailure::Aborted;
@@ -92,7 +92,7 @@ void BtScanRun::stop()
     }
 }
 
-// uses-cert: stamp GOLD D7CE-667E-18C1-DBE4
+// uses-cert: stamp GOLD 8029-484A-828D-85A5
 std::optional<BtJobReport> BtScanRun::report() const
 {
     if (step_ != Step::Done) {
@@ -104,16 +104,16 @@ std::optional<BtJobReport> BtScanRun::report() const
     return found_;
 }
 
-// uses-cert: stamp GOLD 313D-861A-E98D-F56C
+// uses-cert: stamp GOLD 14FC-CAE6-3A36-21D7
 std::size_t BtScanRun::discarded() const { return discarded_; }
 
-// uses-cert: stamp GOLD 4BCD-61CC-AA85-AC7B
+// uses-cert: stamp GOLD C1AF-1ACC-15FC-9465
 bool BtScanRun::isListening() const noexcept
 {
     return step_ == Step::AwaitStart || step_ == Step::Listen;
 }
 
-// uses-cert: stamp GOLD 3B34-7564-5A46-F278
+// uses-cert: stamp GOLD A8BD-E3DB-BCDE-0BF7
 void BtScanRun::keep(const BtScanEntry& entry)
 {
     const bool known =

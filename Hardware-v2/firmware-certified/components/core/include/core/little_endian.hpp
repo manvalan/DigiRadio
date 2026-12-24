@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 28AE-5C2A-E990-312E
+// uses-cert: stamp-file GOLD 0E44-CA37-6DD0-61D1
 /// @file
 /// 32-bit numbers spelled as four bytes, the lowest byte first.
 #pragma once

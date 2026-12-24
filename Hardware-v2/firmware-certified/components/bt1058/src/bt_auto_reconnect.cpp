@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 94A9-FE33-6988-BBAB
+// uses-cert: stamp-file GOLD B303-D128-380F-0196
 /// @file
 /// The radio goes back to its speaker by itself.
 
@@ -12,7 +12,7 @@ namespace {
 
 /// Whether there is nothing to connect: the user wants no connection, or a
 /// speaker is connected already.
-// uses-cert: stamp GOLD BC27-CFC2-7E1B-A445
+// uses-cert: stamp GOLD 9D1A-3CDC-D9EF-699D
 bool isHeld(const BtJobBoard& board, const BtLinkStateCell& link)
 {
     const A2dpState state = link.a2dp();
@@ -23,7 +23,7 @@ bool isHeld(const BtJobBoard& board, const BtLinkStateCell& link)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 8B6D-7F78-C064-3D67
+// uses-cert: stamp GOLD 739B-A0B6-4642-AE5E
 BtAutoReconnect::BtAutoReconnect(BtJobBoard& board,
                                  const IBtLastSpeaker& store,
                                  const boot::BtStatusCell& status,
@@ -32,7 +32,7 @@ BtAutoReconnect::BtAutoReconnect(BtJobBoard& board,
 {
 }
 
-// uses-cert: stamp GOLD 917A-886C-8775-8271
+// uses-cert: stamp GOLD BD63-F5B6-275B-8114
 void BtAutoReconnect::tick(core::Instant<core::ms> now)
 {
     if (status_.get() == boot::BtStatus::AnalogOff) {
@@ -46,7 +46,7 @@ void BtAutoReconnect::tick(core::Instant<core::ms> now)
     }
 }
 
-// uses-cert: stamp GOLD 3D18-5DA1-CA34-608D
+// uses-cert: stamp GOLD 7CA2-B8D1-FBB8-96C8
 void BtAutoReconnect::rearm()
 {
     job_.reset();
@@ -55,7 +55,7 @@ void BtAutoReconnect::rearm()
     board_.rearm();
 }
 
-// uses-cert: stamp GOLD 15E7-EE7D-8B84-B301
+// uses-cert: stamp GOLD A0B6-08C8-23DB-859C
 void BtAutoReconnect::conclude(core::Instant<core::ms> now)
 {
     const auto end = board_.collect(*job_);
@@ -73,7 +73,7 @@ void BtAutoReconnect::conclude(core::Instant<core::ms> now)
     tryIfDue(now);
 }
 
-// uses-cert: stamp GOLD 3A47-4E26-3BB6-D949
+// uses-cert: stamp GOLD 80CC-6F29-6729-A62A
 void BtAutoReconnect::tryIfDue(core::Instant<core::ms> now)
 {
     if (tries_ >= kBtAutoWaitsMs.size()) {
@@ -86,7 +86,7 @@ void BtAutoReconnect::tryIfDue(core::Instant<core::ms> now)
     }
 }
 
-// uses-cert: stamp GOLD E943-EDC7-DF8E-324A
+// uses-cert: stamp GOLD 7723-F18C-6DF0-87B5
 void BtAutoReconnect::submit()
 {
     const auto address = store_.address();

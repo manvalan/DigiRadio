@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2BC8-0D61-CF32-2D44
+// uses-cert: stamp-file GOLD 9B8C-C7F4-0B63-6CD0
 /// @file
 /// Tests of the profile applied at a change of source.
 #include <gtest/gtest.h>
@@ -20,7 +20,7 @@ using svc::ProfiledSource;
 using svc::SinkError;
 
 /// An applier over a loaded book and a fake sink.
-// uses-cert: stamp GOLD 54FD-28E3-2289-F0AD
+// uses-cert: stamp GOLD 44BC-8643-A009-770F
 class ProfileApplierFixture : public ::testing::Test {
 protected:
     station_test::FakeKeyValueStore store_;
@@ -28,7 +28,7 @@ protected:
     FakeProfileSink sink_;
     svc::ProfileApplier applier_{book_, sink_};
 
-    // uses-cert: stamp GOLD 8559-FB63-4D39-C968
+    // uses-cert: stamp GOLD EF9F-BDB8-D5F4-CF4D
     void SetUp() override
     {
         ASSERT_TRUE(book_.load().has_value());
@@ -37,7 +37,7 @@ protected:
     }
 };
 
-// uses-cert: stamp GOLD C647-3305-E341-2F7C
+// uses-cert: stamp GOLD A912-60B6-B65F-333A
 TEST_F(ProfileApplierFixture, EachSourceGetsItsOwnProfile)
 {
     const auto plain = core::SoundProfile::factory();
@@ -57,7 +57,7 @@ TEST_F(ProfileApplierFixture, EachSourceGetsItsOwnProfile)
     EXPECT_EQ(applier_.lastApply(), ProfileApply::Applied);
 }
 
-// uses-cert: stamp GOLD E59E-B450-5F0C-3540
+// uses-cert: stamp GOLD 9CB4-F9A2-3141-58B5
 TEST_F(ProfileApplierFixture, TheBeepWritesNothing)
 {
     EXPECT_TRUE(applier_.apply(AudioSource::Beep).has_value());
@@ -66,7 +66,7 @@ TEST_F(ProfileApplierFixture, TheBeepWritesNothing)
     EXPECT_EQ(applier_.lastApply(), ProfileApply::None);
 }
 
-// uses-cert: stamp GOLD DBEA-A371-9063-6E2D
+// uses-cert: stamp GOLD 7CC6-8FF3-C692-A813
 TEST_F(ProfileApplierFixture, EveryFailureOfTheSinkIsAFailedProfile)
 {
     for (const auto error :
@@ -79,7 +79,7 @@ TEST_F(ProfileApplierFixture, EveryFailureOfTheSinkIsAFailedProfile)
     }
 }
 
-// uses-cert: stamp GOLD 1169-DA7A-8897-2E82
+// uses-cert: stamp GOLD 0A07-2FF8-A394-8ABB
 TEST_F(ProfileApplierFixture, TheSelectorShapesBetweenRouteAndUnmute)
 {
     FakeBoard board;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F906-311F-F3B6-F442
+// uses-cert: stamp-file GOLD A87C-9979-3C7B-EA67
 /// @file
 /// Charge profile of the board (batteria/02-analisi-piano.md, 2.b). Values
 /// only, so that every number has one name. The charge voltage limit is

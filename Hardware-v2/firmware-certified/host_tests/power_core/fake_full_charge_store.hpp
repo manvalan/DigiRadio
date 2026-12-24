@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2421-9B54-9936-F9C4
+// uses-cert: stamp-file GOLD 738E-15BD-FEF0-78AF
 /// @file
 /// Test double of the store of the full charge.
 #pragma once
@@ -11,18 +11,18 @@
 namespace power_test {
 
 /// Holds the full charge in memory and counts the writes.
-// uses-cert: stamp GOLD C6EC-20F6-572E-74A2
+// uses-cert: stamp GOLD 2E4D-5C7F-4529-9C73
 class FakeFullChargeStore final : public power::IFullChargeStore {
 public:
     /// The stored value.
-    // uses-cert: stamp GOLD C6C5-1990-1E3D-9CE9
+    // uses-cert: stamp GOLD EA37-AAD3-C7A6-C417
     [[nodiscard]] std::optional<power::FullCharge> load() override
     {
         return value;
     }
 
     /// Stores the value, unless a write is set to fail.
-    // uses-cert: stamp GOLD BA50-9167-0CDA-B98E
+    // uses-cert: stamp GOLD B74B-021E-738A-1052
     [[nodiscard]] platform::PlatformStatus save(
         power::FullCharge full) override
     {

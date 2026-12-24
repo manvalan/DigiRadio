@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 829A-B385-FE3A-A343
+// uses-cert: stamp-file GOLD 445F-1519-2E2B-0E31
 /// @file
 /// Maintenance service: record, transport and advertising.
 
@@ -11,7 +11,7 @@ namespace ble_maint {
 namespace {
 
 /// The state that follows a failure to load the record.
-// uses-cert: stamp GOLD 6EE6-E2FA-AA81-333F
+// uses-cert: stamp GOLD 7B1D-274C-AC79-C281
 BleState stateAfterLoadFailure(StoreError error) noexcept
 {
     return error == StoreError::Corrupt ? BleState::RecordCorrupt
@@ -20,20 +20,20 @@ BleState stateAfterLoadFailure(StoreError error) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 6B3B-FB36-C810-F2C2
+// uses-cert: stamp GOLD 3E2B-5033-BB29-2FC7
 BleService::BleService(const BleServiceParts& parts) noexcept : parts_(parts) {}
 
-// uses-cert: stamp GOLD 4FD2-C7F7-2B31-11CC
+// uses-cert: stamp GOLD 7983-9D44-3C5B-47E5
 BleState BleService::state() const noexcept { return state_; }
 
-// uses-cert: stamp GOLD A4F6-A621-4C06-C410
+// uses-cert: stamp GOLD 53F9-455A-C32A-0DCD
 void BleService::setState(BleState state)
 {
     state_ = state;
     parts_.status.set(state);
 }
 
-// uses-cert: stamp GOLD AEE0-E333-EB0D-C71B
+// uses-cert: stamp GOLD C7DA-5384-DE5C-752D
 void BleService::tick(core::Instant<core::ms> now)
 {
     if (state_ == BleState::Stopped) {
@@ -47,7 +47,7 @@ void BleService::tick(core::Instant<core::ms> now)
     }
 }
 
-// uses-cert: stamp GOLD 9DFA-DC06-AD2B-042D
+// uses-cert: stamp GOLD 9F39-3573-CF6A-CB25
 void BleService::shutdown()
 {
     if (state_ == BleState::Running) {
@@ -56,7 +56,7 @@ void BleService::shutdown()
     setState(BleState::Stopped);
 }
 
-// uses-cert: stamp GOLD C86B-1B02-506F-56C6
+// uses-cert: stamp GOLD 1E69-BB9A-4B2B-BFDE
 void BleService::checkRecord(core::Instant<core::ms> now)
 {
     schedule_.checked(now);
@@ -73,7 +73,7 @@ void BleService::checkRecord(core::Instant<core::ms> now)
     }
 }
 
-// uses-cert: stamp GOLD 997E-8395-B890-788C
+// uses-cert: stamp GOLD 3F4A-CC66-0D9E-4FF6
 void BleService::startTransport(const PasswordRecord& record,
                                 core::Instant<core::ms> now)
 {
@@ -86,7 +86,7 @@ void BleService::startTransport(const PasswordRecord& record,
     startedRecord_ = record.serialize();
 }
 
-// uses-cert: stamp GOLD 7335-0430-BE33-C021
+// uses-cert: stamp GOLD 541C-5A4E-1790-0971
 void BleService::followRecord(
     const std::expected<std::optional<PasswordRecord>, StoreError>& loaded,
     core::Instant<core::ms> now)
@@ -110,7 +110,7 @@ void BleService::followRecord(
     }
 }
 
-// uses-cert: stamp GOLD B3A4-1B09-A8EB-2AB7
+// uses-cert: stamp GOLD B8F3-4FC6-C51D-0796
 void BleService::failStack(core::Instant<core::ms> now)
 {
     parts_.status.countStackFailure();
@@ -118,7 +118,7 @@ void BleService::failStack(core::Instant<core::ms> now)
     schedule_.stackFailed(now);
 }
 
-// uses-cert: stamp GOLD 50F9-3C95-D858-D830
+// uses-cert: stamp GOLD A6FF-E9C0-0AE6-7EAF
 void BleService::noteMiss(BleState reason)
 {
     if (++misses_ < kBleMissesBeforeClose) {
@@ -129,7 +129,7 @@ void BleService::noteMiss(BleState reason)
     misses_ = 0;
 }
 
-// uses-cert: stamp GOLD 188F-0AAD-A970-0C2A
+// uses-cert: stamp GOLD 2D19-83F2-6402-3660
 void BleService::refreshAdvertising(core::Instant<core::ms> now)
 {
     const AdvertisingMode mode = wantedMode();
@@ -148,7 +148,7 @@ void BleService::refreshAdvertising(core::Instant<core::ms> now)
                                                    : BleState::Running);
 }
 
-// uses-cert: stamp GOLD F69C-6E7C-5D2D-509B
+// uses-cert: stamp GOLD C688-2C69-4DCD-CA9E
 AdvertisingMode BleService::wantedMode() const
 {
     if (parts_.gate.admit() == SessionVerdict::Wait) {

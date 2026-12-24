@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BD9B-DF11-DDA6-2E88
+// uses-cert: stamp-file GOLD 4361-D613-DFF5-08E7
 /// @file
 /// Host tests of a write of the stable boot that the storage refuses: it is
 /// tried again, it rejects nothing and it only holds the confirmation back.
@@ -15,11 +15,11 @@ using test_time::at;
 
 /// A board on trial, with one abnormal reset counted, whose storage refuses
 /// the writes from the start order on.
-// uses-cert: stamp GOLD EF11-49E7-45D0-EF1E
+// uses-cert: stamp GOLD A3FB-2E6E-10C9-3E2E
 class FailedStableWriteTest : public ApplicationTest {
 protected:
     /// Records the boot, then breaks the writes.
-    // uses-cert: stamp GOLD 6A34-017D-38F7-BFDD
+    // uses-cert: stamp GOLD B751-D435-98D6-84EF
     FailedStableWriteTest()
     {
         guarding_.history.setAbnormalCount(1);
@@ -28,14 +28,14 @@ protected:
     }
 
     /// One confirm tick at the uptime.
-    // uses-cert: stamp GOLD 3146-2010-73D6-59ED
+    // uses-cert: stamp GOLD 7CDB-82A0-1A7B-84B0
     void tickAt(core::Delay<core::ms> uptime)
     {
         static_cast<void>(app_.confirmTick(at(uptime)));
     }
 
     /// The answer of a POST that gives the consent.
-    // uses-cert: stamp GOLD EA4F-0D96-6A16-F5B3
+    // uses-cert: stamp GOLD 56F8-5C05-4BE4-83ED
     boot::HttpResponse post()
     {
         boot::ConsentEndpoint endpoint{conditions_.consent,
@@ -49,7 +49,7 @@ protected:
 
 }  // namespace
 
-// uses-cert: stamp GOLD E6AB-98B0-54F0-4664
+// uses-cert: stamp GOLD 38BE-0A49-9009-4F80
 TEST_F(FailedStableWriteTest, TheImageIsNeitherRejectedNorConfirmed)
 {
     tickAt(boot_test::kOneHourMs);
@@ -61,7 +61,7 @@ TEST_F(FailedStableWriteTest, TheImageIsNeitherRejectedNorConfirmed)
     EXPECT_EQ(guarding_.history.abnormalCount().value(), 1);
 }
 
-// uses-cert: stamp GOLD 65CB-51DB-7DA7-0A83
+// uses-cert: stamp GOLD EA0A-8091-BE88-651B
 TEST_F(FailedStableWriteTest, TheNextTickTriesAgainAndThenConfirms)
 {
     tickAt(boot_test::kOneHourMs);
@@ -72,7 +72,7 @@ TEST_F(FailedStableWriteTest, TheNextTickTriesAgainAndThenConfirms)
     EXPECT_EQ(log_.countOf("control.confirm"), 1U);
 }
 
-// uses-cert: stamp GOLD 4665-4FEB-8AA4-ABB7
+// uses-cert: stamp GOLD 1EE7-66E9-57B9-F13D
 TEST_F(FailedStableWriteTest, TheConsentIsNotReadyUntilTheWriteSucceeds)
 {
     static_cast<void>(conditions_.consent.withdraw());
@@ -87,7 +87,7 @@ TEST_F(FailedStableWriteTest, TheConsentIsNotReadyUntilTheWriteSucceeds)
 }
 
 /// Before the stable uptime nothing is tried.
-// uses-cert: stamp GOLD 69FC-182C-1F64-263C
+// uses-cert: stamp GOLD 5795-39A4-BED8-7152
 TEST_F(FailedStableWriteTest, NothingIsTriedBeforeTheStableUptime)
 {
     tickAt(core::convertTo<core::ms>(boot::kGuardStableUptime)

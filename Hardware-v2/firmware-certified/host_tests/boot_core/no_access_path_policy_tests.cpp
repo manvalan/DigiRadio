@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8CB9-A1A3-10DA-2708
+// uses-cert: stamp-file GOLD 007F-6662-9F71-9A4D
 /// @file
 /// Tests of the rule of the board that nobody could reach.
 #include <cstddef>
@@ -22,21 +22,21 @@ constexpr core::Delay<core::ms> kDelay = boot_test::kExpectedNoAccessDelay;
 constexpr core::Delay<core::ms> kAlmost = kDelay - core::Delay<core::ms>{1};
 
 /// Counts the looks of the policy.
-// uses-cert: stamp GOLD D7EE-E94F-4CE9-F74D
+// uses-cert: stamp GOLD 9E97-6900-D9BD-A444
 struct Looks {
     std::size_t asked = 0;
 };
 
 /// Stored ways that the test sets.
-// uses-cert: stamp GOLD 03AB-FF2F-AB35-181D
+// uses-cert: stamp GOLD 99C7-F803-2FF3-D26E
 class Stored final : public boot::IStoredWaysIn {
 public:
-    // uses-cert: stamp GOLD 4B33-5E9C-EDE9-07E2
+    // uses-cert: stamp GOLD ACCA-6699-AB4D-98DD
     explicit Stored(Looks& looks) : looks_(looks) {}
 
     WaysIn held = WaysIn::None;
 
-    // uses-cert: stamp GOLD ECCE-5239-7BD7-07B6
+    // uses-cert: stamp GOLD 04B1-B606-FC47-5F82
     [[nodiscard]] WaysIn look() const override
     {
         ++looks_.asked;
@@ -48,10 +48,10 @@ private:
 };
 
 /// A policy started at instant zero over a board with no way in.
-// uses-cert: stamp GOLD 38D5-D4DB-8092-1EBB
+// uses-cert: stamp GOLD C498-74CC-C47B-6D17
 class NoAccessPathPolicyTest : public ::testing::Test {
 protected:
-    // uses-cert: stamp GOLD D862-2EED-5BFB-B665
+    // uses-cert: stamp GOLD F69C-41CC-DE9F-C597
     void observe(NetworkReach reach, core::Delay<core::ms> when)
     {
         policy_.observe(reach, stored_, at(when));
@@ -64,13 +64,13 @@ protected:
 
 }  // namespace
 
-// uses-cert: stamp GOLD 4F65-453B-FFEF-7BA3
+// uses-cert: stamp GOLD F272-0F69-5131-A3AF
 TEST_F(NoAccessPathPolicyTest, TheDelayIsTwoMinutes)
 {
     EXPECT_EQ(boot::kNoAccessPathSafeDelay, kDelay);
 }
 
-// uses-cert: stamp GOLD A9BE-3622-75D3-4A9C
+// uses-cert: stamp GOLD F503-E59C-BF50-AFF8
 TEST_F(NoAccessPathPolicyTest, NoWayInGoesToSafeAtTheDelayAndNotBefore)
 {
     observe(NetworkReach::Offline, kAlmost);
@@ -82,7 +82,7 @@ TEST_F(NoAccessPathPolicyTest, NoWayInGoesToSafeAtTheDelayAndNotBefore)
     EXPECT_EQ(policy_.verdict(), NoAccessVerdict::GoToSafe);
 }
 
-// uses-cert: stamp GOLD 8B17-1C06-C3BB-EC67
+// uses-cert: stamp GOLD 7694-1640-15D6-E478
 TEST_F(NoAccessPathPolicyTest, TheDelayCountsFromTheLastTimeOnline)
 {
     observe(NetworkReach::Online, kDelay);
@@ -94,7 +94,7 @@ TEST_F(NoAccessPathPolicyTest, TheDelayCountsFromTheLastTimeOnline)
     EXPECT_EQ(policy_.verdict(), NoAccessVerdict::GoToSafe);
 }
 
-// uses-cert: stamp GOLD F4B1-EB64-0410-049E
+// uses-cert: stamp GOLD 348E-AB9C-7C34-EFA7
 TEST_F(NoAccessPathPolicyTest, AWayInIsAskedForOncePerDelay)
 {
     stored_.held = WaysIn::Some;
@@ -108,7 +108,7 @@ TEST_F(NoAccessPathPolicyTest, AWayInIsAskedForOncePerDelay)
     EXPECT_EQ(looks_.asked, 2U);
 }
 
-// uses-cert: stamp GOLD 023D-76CA-FFD6-38A6
+// uses-cert: stamp GOLD 4072-8805-646F-3BBC
 TEST_F(NoAccessPathPolicyTest, GoToSafeStays)
 {
     observe(NetworkReach::Offline, kDelay);

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2616-C498-58A1-0411
+// uses-cert: stamp-file GOLD E0B1-162D-9087-77F1
 /// @file
 /// Host tests of the switch-on by a listening command: what it asks, what it
 /// refuses, what it records and when the preference is written.
@@ -24,7 +24,7 @@ const svc::TuneTarget kFirst{svc::kFmMin};
 const svc::TuneTarget kSecond{svc::kFmMax};
 
 /// A refused play: its error, and nothing recorded nor stored.
-// uses-cert: stamp GOLD 3BE0-6B4B-7759-D291
+// uses-cert: stamp GOLD F625-6E8B-ED6A-B431
 void expectRefused(ListenRig& rig, PlatformError error)
 {
     ASSERT_TRUE(rig.memory.last.remember(kFirst));
@@ -38,18 +38,18 @@ void expectRefused(ListenRig& rig, PlatformError error)
 }
 
 /// A radio that accepts every change of power.
-// uses-cert: stamp GOLD 96EE-D07F-7715-5AA4
+// uses-cert: stamp GOLD 57C3-547D-E6DF-786A
 class QuietRadioPower final : public power::IRadioPower {
 public:
     /// Succeeds.
-    // uses-cert: stamp GOLD 9134-B9F0-7219-1122
+    // uses-cert: stamp GOLD 6E1A-AFA4-A1A0-E1C4
     [[nodiscard]] platform::PlatformStatus setReducedTx() override
     {
         return {};
     }
 
     /// Succeeds.
-    // uses-cert: stamp GOLD 00E5-4755-8528-3016
+    // uses-cert: stamp GOLD A9CF-7430-85F0-57BE
     [[nodiscard]] platform::PlatformStatus setNormalTx() override
     {
         return {};
@@ -58,7 +58,7 @@ public:
 
 }  // namespace
 
-// uses-cert: stamp GOLD FBF6-1084-C6CD-0ABD
+// uses-cert: stamp GOLD 415B-8585-03A2-A325
 TEST(ListenStarter, AlreadyOnWritesNothing)
 {
     ListenRig rig;
@@ -73,7 +73,7 @@ TEST(ListenStarter, AlreadyOnWritesNothing)
     EXPECT_EQ(rig.preference.writes, 0);
 }
 
-// uses-cert: stamp GOLD 4499-9545-3C58-65EC
+// uses-cert: stamp GOLD 0626-4AFB-A4C1-ABC0
 TEST(ListenStarter, BleDoesNotSwitchOn)
 {
     ListenRig rig;
@@ -86,7 +86,7 @@ TEST(ListenStarter, BleDoesNotSwitchOn)
     EXPECT_FALSE(rig.memory.station().has_value());
 }
 
-// uses-cert: stamp GOLD 6BD3-19B5-F659-308C
+// uses-cert: stamp GOLD 3337-EE29-2171-B59B
 TEST(ListenStarter, AnOtaRefusalRecordsNothing)
 {
     ListenRig rig;
@@ -95,7 +95,7 @@ TEST(ListenStarter, AnOtaRefusalRecordsNothing)
     expectRefused(rig, PlatformError::OtaInProgress);
 }
 
-// uses-cert: stamp GOLD 4863-E1A0-F078-2574
+// uses-cert: stamp GOLD D0ED-DE46-7295-976E
 TEST(ListenStarter, ACriticalBatteryRefusalRecordsNothing)
 {
     ListenRig rig;
@@ -104,7 +104,7 @@ TEST(ListenStarter, ACriticalBatteryRefusalRecordsNothing)
     expectRefused(rig, PlatformError::BatteryCritical);
 }
 
-// uses-cert: stamp GOLD 87CF-77AB-7CDD-D732
+// uses-cert: stamp GOLD 672B-7363-C56A-3D13
 TEST(ListenStarter, AnUnsafeChargeRefusalRecordsNothing)
 {
     ListenRig rig{power::ChargeSafety::fromBoot(
@@ -113,7 +113,7 @@ TEST(ListenStarter, AnUnsafeChargeRefusalRecordsNothing)
     expectRefused(rig, PlatformError::NotPowered);
 }
 
-// uses-cert: stamp GOLD 02CB-A206-179D-4242
+// uses-cert: stamp GOLD 05EC-A8B4-3369-3EF9
 TEST(ListenStarter, AcceptedKeepsTheStationButNotYetThePreference)
 {
     ListenRig rig;
@@ -124,7 +124,7 @@ TEST(ListenStarter, AcceptedKeepsTheStationButNotYetThePreference)
     EXPECT_EQ(rig.preference.writes, 0);
 }
 
-// uses-cert: stamp GOLD 8A5C-4551-4411-1511
+// uses-cert: stamp GOLD FA11-A454-8E26-DDE8
 TEST(ListenStarter, NoTargetKeepsTheLastStation)
 {
     ListenRig rig;
@@ -136,7 +136,7 @@ TEST(ListenStarter, NoTargetKeepsTheLastStation)
     EXPECT_EQ(rig.memory.station(), kFirst);
 }
 
-// uses-cert: stamp GOLD 4FE0-B363-97FF-EE7E
+// uses-cert: stamp GOLD BE47-8E24-21E8-82A5
 TEST(ListenStarter, ASecondPlayWhileStartingOnlyMovesTheStation)
 {
     ListenRig rig;
@@ -147,7 +147,7 @@ TEST(ListenStarter, ASecondPlayWhileStartingOnlyMovesTheStation)
     EXPECT_EQ(rig.memory.station(), kSecond);
 }
 
-// uses-cert: stamp GOLD 0691-2FB5-7BDE-D325
+// uses-cert: stamp GOLD 1015-4394-5FEF-D74D
 TEST(ListenStarter, TheDomainComingUpStoresThePreferenceOnce)
 {
     ListenRig rig;
@@ -159,7 +159,7 @@ TEST(ListenStarter, TheDomainComingUpStoresThePreferenceOnce)
     EXPECT_EQ(rig.preference.writes, 1);
 }
 
-// uses-cert: stamp GOLD D272-9A1D-FF50-8693
+// uses-cert: stamp GOLD 28FC-2308-D370-AAD3
 TEST(ListenStarter, APreferenceAlreadyOnIsNotWritten)
 {
     ListenRig rig;
@@ -170,7 +170,7 @@ TEST(ListenStarter, APreferenceAlreadyOnIsNotWritten)
     EXPECT_EQ(rig.preference.writes, 0);
 }
 
-// uses-cert: stamp GOLD 790A-BD5F-C355-71E7
+// uses-cert: stamp GOLD 3758-BF3D-9425-320E
 TEST(ListenStarter, ADomainThatFailsToComeUpStoresNothing)
 {
     ListenRig rig;
@@ -185,7 +185,7 @@ TEST(ListenStarter, ADomainThatFailsToComeUpStoresNothing)
     EXPECT_EQ(rig.preference.writes, 0);
 }
 
-// uses-cert: stamp GOLD 8F70-DA4A-900E-A7C9
+// uses-cert: stamp GOLD F4E0-7E0E-E2BF-C710
 TEST(ListenStarter, ListenedOverHttpStoresOnOnce)
 {
     ListenRig rig;
@@ -196,7 +196,7 @@ TEST(ListenStarter, ListenedOverHttpStoresOnOnce)
     EXPECT_EQ(rig.preference.writes, 1);
 }
 
-// uses-cert: stamp GOLD 1464-D9DE-FF16-1D40
+// uses-cert: stamp GOLD 0662-38D6-5ABF-3353
 TEST(ListenStarter, ListenedOverBleStoresNothing)
 {
     ListenRig rig;
@@ -205,7 +205,7 @@ TEST(ListenStarter, ListenedOverBleStoresNothing)
     EXPECT_EQ(rig.preference.writes, 0);
 }
 
-// uses-cert: stamp GOLD 7D24-A973-58F3-DA99
+// uses-cert: stamp GOLD BDC0-2F03-3B0D-1762
 TEST(ListenStarter, ABatteryCutLeavesThePreference)
 {
     ListenRig rig;
@@ -217,7 +217,7 @@ TEST(ListenStarter, ABatteryCutLeavesThePreference)
     EXPECT_EQ(rig.preference.writes, 0);
 }
 
-// uses-cert: stamp GOLD F432-8D88-36A5-9422
+// uses-cert: stamp GOLD 1693-7910-F0FD-6D00
 TEST(ListenStarter, AnOtaCutLeavesThePreference)
 {
     ListenRig rig;
@@ -231,7 +231,7 @@ TEST(ListenStarter, AnOtaCutLeavesThePreference)
     EXPECT_EQ(rig.preference.writes, 0);
 }
 
-// uses-cert: stamp GOLD C7E1-720B-75FC-ECC9
+// uses-cert: stamp GOLD C7B9-DAAE-48C8-232C
 TEST(ListenStarter, TheResumeTunesTheStationAskedLast)
 {
     ListenRig rig;

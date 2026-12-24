@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 779D-11AA-207D-55C1
+// uses-cert: stamp-file GOLD 6186-9AAD-E923-ABAD
 /// @file
 /// The factory profile of the legacy firmware, shared by the audio tests.
 #pragma once
@@ -11,7 +11,7 @@
 namespace api_test {
 
 /// The factory profile.
-// uses-cert: stamp GOLD 3813-9DE5-DB6E-95BD
+// uses-cert: stamp GOLD 5D79-1A0A-D530-3645
 inline api::AudioProfileView factoryProfile()
 {
     api::AudioProfileView profile;

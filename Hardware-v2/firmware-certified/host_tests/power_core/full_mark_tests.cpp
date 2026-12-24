@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EB1E-0BF9-2A69-4238
+// uses-cert: stamp-file GOLD A4B0-67B9-FCA8-958D
 /// @file
 /// Host tests of the full mark and of the charge the app shows with it.
 
@@ -18,7 +18,7 @@ using power::InputSource;
 using power::StateOfCharge;
 
 /// One round: the phase with the charge on, an adapter and this SOC.
-// uses-cert: stamp GOLD 9E58-46F9-43F2-D18D
+// uses-cert: stamp GOLD 5569-9C7E-9777-C410
 power::FullMarkInputs roundOf(ChargePhase phase,
                               std::uint16_t soc = power_test::kSoc91)
 {
@@ -29,10 +29,10 @@ power::FullMarkInputs roundOf(ChargePhase phase,
 }
 
 /// A mark over a fake store.
-// uses-cert: stamp GOLD C32E-657E-E7FD-3A56
+// uses-cert: stamp GOLD 3C7A-956B-EB09-E1BA
 struct MarkRig {
     /// Charges, then ends the charge with these inputs.
-    // uses-cert: stamp GOLD F02A-4545-8D74-65AB
+    // uses-cert: stamp GOLD A2DF-E987-554B-65ED
     void terminate(const power::FullMarkInputs& end)
     {
         mark.observe(roundOf(ChargePhase::FastCharge));
@@ -44,14 +44,14 @@ struct MarkRig {
 };
 
 /// What the app shows at this SOC with the full charge of the mark.
-// uses-cert: stamp GOLD 7048-3FF1-1105-C999
+// uses-cert: stamp GOLD 19D0-5D6A-0BE5-0FA8
 std::int32_t shown(const power::FullMark& mark, std::uint16_t soc)
 {
     return power::shownCharge(StateOfCharge{soc}, mark.full()).value();
 }
 
 /// True when a termination with these inputs records nothing.
-// uses-cert: stamp GOLD 4D49-56B6-446E-7F9F
+// uses-cert: stamp GOLD 83B1-ACDD-E742-BD38
 bool recordsNothing(const power::FullMarkInputs& end)
 {
     MarkRig rig;
@@ -61,7 +61,7 @@ bool recordsNothing(const power::FullMarkInputs& end)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 1B85-32ED-42B6-00B4
+// uses-cert: stamp GOLD BC3A-68BF-3A7A-0539
 TEST(FullMark, ATerminationBecomesTheHundredOfTheApp)
 {
     MarkRig rig;
@@ -76,7 +76,7 @@ TEST(FullMark, ATerminationBecomesTheHundredOfTheApp)
               power::kFullCharge.value());
 }
 
-// uses-cert: stamp GOLD FE7D-D203-32BF-EA82
+// uses-cert: stamp GOLD 14BD-EC28-0C0E-19DA
 TEST(FullMark, WithoutATerminationTheStopScaleStays)
 {
     MarkRig rig;
@@ -88,7 +88,7 @@ TEST(FullMark, WithoutATerminationTheStopScaleStays)
               power::kFullCharge.value());
 }
 
-// uses-cert: stamp GOLD 2AA7-2CB5-E25E-B3BD
+// uses-cert: stamp GOLD EAFC-04CC-39C9-09F4
 TEST(FullMark, OnlyAPlausibleChargeIsFull)
 {
     using power::FullCharge;
@@ -100,7 +100,7 @@ TEST(FullMark, OnlyAPlausibleChargeIsFull)
         roundOf(ChargePhase::Done, power_test::kSocBelowFull)));
 }
 
-// uses-cert: stamp GOLD 8DC7-20CD-E2F1-B8BF
+// uses-cert: stamp GOLD A817-002E-ABC1-4B85
 TEST(FullMark, ATerminationWithTheChargeHeldDoesNotCount)
 {
     for (const ChargeState held : {ChargeState::Off, ChargeState::Unknown}) {
@@ -110,7 +110,7 @@ TEST(FullMark, ATerminationWithTheChargeHeldDoesNotCount)
     }
 }
 
-// uses-cert: stamp GOLD 1132-5312-C8CE-88D0
+// uses-cert: stamp GOLD 032F-5BB1-3409-A6F4
 TEST(FullMark, ATerminationWithoutAnInputDoesNotCount)
 {
     for (const InputSource source : {InputSource::None, InputSource::Otg}) {
@@ -120,7 +120,7 @@ TEST(FullMark, ATerminationWithoutAnInputDoesNotCount)
     }
 }
 
-// uses-cert: stamp GOLD 3070-E02C-D64B-B797
+// uses-cert: stamp GOLD 710B-08BA-6B73-5DB3
 TEST(FullMark, ATerminationWithoutAFreshGaugeDoesNotCount)
 {
     auto end = roundOf(ChargePhase::Done);
@@ -128,7 +128,7 @@ TEST(FullMark, ATerminationWithoutAFreshGaugeDoesNotCount)
     EXPECT_TRUE(recordsNothing(end));
 }
 
-// uses-cert: stamp GOLD CB19-6E6F-17E7-24EB
+// uses-cert: stamp GOLD 0314-19E0-DD91-07EF
 TEST(FullMark, ATerminationThatStaysCountsOnce)
 {
     MarkRig rig;
@@ -138,7 +138,7 @@ TEST(FullMark, ATerminationThatStaysCountsOnce)
     EXPECT_EQ(rig.mark.full()->soc().value(), power_test::kSoc91);
 }
 
-// uses-cert: stamp GOLD 32C6-A726-CA2A-0EA7
+// uses-cert: stamp GOLD 16BE-E3CA-38A4-913B
 TEST(FullMark, ATerminationSeenFirstIsNoChange)
 {
     MarkRig rig;
@@ -146,7 +146,7 @@ TEST(FullMark, ATerminationSeenFirstIsNoChange)
     EXPECT_EQ(rig.store.writes, 0);
 }
 
-// uses-cert: stamp GOLD F66D-B9FF-A8BB-38E0
+// uses-cert: stamp GOLD E96E-1C35-BB98-F81B
 TEST(FullMark, TheSameValueIsNotWrittenAgain)
 {
     MarkRig rig;
@@ -155,7 +155,7 @@ TEST(FullMark, TheSameValueIsNotWrittenAgain)
     EXPECT_EQ(rig.store.writes, 1);
 }
 
-// uses-cert: stamp GOLD 6332-8906-01EF-7970
+// uses-cert: stamp GOLD DED3-9C98-E248-B165
 TEST(FullMark, AFailedWriteIsTriedAtTheNextTermination)
 {
     MarkRig rig;
@@ -167,7 +167,7 @@ TEST(FullMark, AFailedWriteIsTriedAtTheNextTermination)
     EXPECT_TRUE(rig.mark.full().has_value());
 }
 
-// uses-cert: stamp GOLD A3C6-1641-0DF4-567C
+// uses-cert: stamp GOLD 7BEA-8138-FE34-54EC
 TEST(FullMark, BeginReadsTheStoredValueAfterARestart)
 {
     MarkRig rig;

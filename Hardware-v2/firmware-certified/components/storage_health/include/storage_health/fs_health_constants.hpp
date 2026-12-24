@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8FE7-2BD6-C6A4-B225
+// uses-cert: stamp-file GOLD BF9E-12D6-EFF9-697E
 /// @file
 /// Words of the "fs" health member and of the filesystem check. This file
 /// holds values only.

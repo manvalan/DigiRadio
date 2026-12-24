@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B236-2733-55B0-025C
+// uses-cert: stamp-file GOLD 46C4-CA9A-40C9-4103
 // SHA-256 (FIPS 180-4) in plain JavaScript: crypto.subtle does not exist on
 // an http page.
 "use strict";
@@ -6,23 +6,23 @@
   const DR = globalThis.DR || (globalThis.DR = {});
   const sizes = DR.shaNumbers;
 
-  // uses-cert: stamp GOLD 72FC-912A-A4F4-116A
+  // uses-cert: stamp GOLD BE82-1F86-6B24-CE6A
   const rotate = (x, n) => (x >>> n) | (x << (sizes.wordBits - n));
 
-  // uses-cert: stamp GOLD EE6D-8A5E-30B4-587B
+  // uses-cert: stamp GOLD FE57-3F41-3755-4437
   const small = (x, mix) =>
     rotate(x, mix.first) ^ rotate(x, mix.second) ^ (x >>> mix.shift);
 
-  // uses-cert: stamp GOLD 6CB6-DE00-1BD1-F3DD
+  // uses-cert: stamp GOLD 4928-EDFD-3E24-974A
   const big = (x, mix) =>
     rotate(x, mix.first) ^ rotate(x, mix.second) ^ rotate(x, mix.third);
 
   // The big-endian word that starts at `at`.
-  // uses-cert: stamp GOLD FB9B-2439-1C4D-D8C4
+  // uses-cert: stamp GOLD B96E-0743-E6A6-07D2
   const wordAt = (data, at) => new DataView(data.buffer,
     data.byteOffset + at, sizes.wordBytes).getInt32(0);
 
-  // uses-cert: stamp GOLD 2BD1-0DEA-D6F9-F544
+  // uses-cert: stamp GOLD 2F07-F5BF-4A23-5FF8
   function schedule(w, data, offset) {
     const back = DR.shaLookback;
     for (let i = 0; i < sizes.inputWords; i += 1) {
@@ -36,7 +36,7 @@
   }
 
   // One round: the eight working variables, with `keyed` = K[i] + W[i].
-  // uses-cert: stamp GOLD 224F-80CD-4342-81EC
+  // uses-cert: stamp GOLD BC50-95BA-20DA-E917
   function round([a, b, c, d, e, f, g, h], keyed) {
     const choose = (e & f) ^ (~e & g);
     const t1 = (h + big(e, DR.shaMix.big1) + choose + keyed) | 0;
@@ -45,13 +45,13 @@
     return [(t1 + t2) | 0, a, b, c, (d + t1) | 0, e, f, g];
   }
 
-  // uses-cert: stamp GOLD A4DD-EB24-E903-E031
+  // uses-cert: stamp GOLD 161B-88A9-B822-3F5E
   function compress(state, w) {
     let working = Array.from(state);
     for (let i = 0; i < sizes.rounds; i += 1) {
       working = round(working, (DR.shaRounds[i] + w[i]) | 0);
     }
-    // uses-cert: stamp GOLD 863D-00C8-646A-18F0
+    // uses-cert: stamp GOLD C0E3-E5F3-7DE0-3F05
     working.forEach((word, i) => {
       state[i] += word;
     });
@@ -59,7 +59,7 @@
 
   // The padding that closes a message of `length` bytes, `held` of them
   // still waiting for a whole block.
-  // uses-cert: stamp GOLD 82DC-2E97-7215-F44D
+  // uses-cert: stamp GOLD 9F24-E25D-9D39-D652
   function padding(length, held) {
     const spare = sizes.blockBytes - sizes.lengthBytes;
     const blocks = held < spare ? 1 : 2;
@@ -74,7 +74,7 @@
   }
 
   class Sha256 {
-    // uses-cert: stamp GOLD 8EDE-4D10-58D5-8728
+    // uses-cert: stamp GOLD 95B1-EDAD-07C0-17BC
     constructor() {
       this.state = new Int32Array(DR.shaInitial);
       this.words = new Int32Array(sizes.rounds);
@@ -83,14 +83,14 @@
       this.length = 0;
     }
 
-    // uses-cert: stamp GOLD 2897-8568-822E-594B
+    // uses-cert: stamp GOLD 5122-D6D2-6D19-53C7
     block(data, offset) {
       schedule(this.words, data, offset);
       compress(this.state, this.words);
     }
 
     // Takes any Uint8Array, of any length.
-    // uses-cert: stamp GOLD 5C98-65A3-90BF-B6BA
+    // uses-cert: stamp GOLD 183E-AF93-3A8D-7207
     update(data) {
       this.length += data.length;
       let offset = this.held > 0 ? this.fill(data) : 0;
@@ -104,7 +104,7 @@
       }
     }
 
-    // uses-cert: stamp GOLD F016-9FE1-2FF4-FC20
+    // uses-cert: stamp GOLD 4B59-2393-D939-8EA0
     fill(data) {
       const taken = Math.min(sizes.blockBytes - this.held, data.length);
       this.pending.set(data.subarray(0, taken), this.held);
@@ -117,7 +117,7 @@
     }
 
     // Closes the hash: call it once.
-    // uses-cert: stamp GOLD 3111-0F61-0DB5-596F
+    // uses-cert: stamp GOLD 230E-2D9D-C0A9-B3CB
     hex() {
       this.update(padding(this.length, this.held));
       return DR.toHex(new Uint32Array(this.state.buffer),
@@ -126,7 +126,7 @@
   }
 
   DR.Sha256 = Sha256;
-  // uses-cert: stamp GOLD 237F-C813-B71D-1ADA
+  // uses-cert: stamp GOLD ADB8-FBC9-B147-EC20
   DR.sha256Hex = (data) => {
     const hash = new Sha256();
     hash.update(data);

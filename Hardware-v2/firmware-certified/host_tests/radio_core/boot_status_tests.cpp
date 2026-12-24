@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 044F-2629-FA47-4D74
+// uses-cert: stamp-file GOLD 7BF5-D213-4850-35FA
 /// @file
 /// Host tests of the boot query and of the gate of the tuners.
 
@@ -9,7 +9,7 @@
 #include "radio/boot_status.hpp"
 
 /// A chip that has not booted a band cannot be used.
-// uses-cert: stamp GOLD EA96-1CE9-8517-5BD3
+// uses-cert: stamp GOLD 608B-B668-D958-15C0
 TEST(BootStatus, OffAndFailedAreNotBooted)
 {
     const radio_test::FakeBootStatus off{radio::BootState{}};
@@ -23,7 +23,7 @@ TEST(BootStatus, OffAndFailedAreNotBooted)
 }
 
 /// The other band is loaded.
-// uses-cert: stamp GOLD EDEE-F3C2-8294-7DE6
+// uses-cert: stamp GOLD 0DB5-1D35-9471-F105
 TEST(BootStatus, OtherBandIsWrongBand)
 {
     const radio_test::FakeBootStatus dab{
@@ -35,7 +35,7 @@ TEST(BootStatus, OtherBandIsWrongBand)
 }
 
 /// The boot loader answers the query.
-// uses-cert: stamp GOLD A047-B66D-48A7-3425
+// uses-cert: stamp GOLD B52E-8FB9-F5CB-0D2C
 TEST(BootStatus, TheLoaderIsABootStatus)
 {
     radio_test::LoaderRig rig;

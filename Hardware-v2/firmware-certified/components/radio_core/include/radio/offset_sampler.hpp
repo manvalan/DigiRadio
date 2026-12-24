@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F847-5116-0844-A760
+// uses-cert: stamp-file GOLD 919C-CED6-9318-35B2
 /// @file
 /// Collects the readings of one station.
 #pragma once
@@ -11,7 +11,7 @@
 namespace radio {
 
 /// Tunes a station, lets it settle and reads it kOffsetSamples times.
-// uses-cert: stamp GOLD 5598-DDDF-85B9-4A44
+// uses-cert: stamp GOLD 0063-DFF2-2833-922E
 class OffsetSampler {
 public:
     /// Both must outlive the sampler.

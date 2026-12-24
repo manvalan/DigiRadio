@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 33F3-5136-5F41-3862
+// uses-cert: stamp-file GOLD DCBD-A82D-39CB-799A
 /// @file
 /// What happened to the stored playback state.
 #pragma once
@@ -21,7 +21,7 @@ enum class PlaybackLoad : std::uint8_t {
 enum class PlaybackWrite : std::uint8_t { None, Written, Failed };
 
 /// The last load and the last write.
-// uses-cert: stamp GOLD B6CF-7449-B329-377E
+// uses-cert: stamp GOLD 73B2-A824-630D-B547
 struct PlaybackStatus {
     PlaybackLoad load{PlaybackLoad::NotLoaded};
     PlaybackWrite write{PlaybackWrite::None};

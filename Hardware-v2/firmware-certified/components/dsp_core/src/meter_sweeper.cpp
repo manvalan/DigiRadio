@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 07D7-8FB3-4F44-17AF
+// uses-cert: stamp-file GOLD D415-9B96-6D85-E063
 /// @file
 /// Periodic measure of all meters.
 
@@ -27,7 +27,7 @@ static_assert(
 
 /// The median of the reads of a band cell, spaced as those of a meter; a
 /// band has no MeterId.
-// uses-cert: stamp GOLD C1C4-BF69-1E45-1393
+// uses-cert: stamp GOLD 9354-B574-3B05-B225
 std::expected<core::Level<core::ddBFS>, DspError> bandLevel(
     const MeterSweeperPorts& ports, CellAddress cell)
 {
@@ -49,7 +49,7 @@ std::expected<core::Level<core::ddBFS>, DspError> bandLevel(
 
 }  // namespace
 
-// uses-cert: stamp GOLD 1557-2186-516C-D93A
+// uses-cert: stamp GOLD 7312-4235-63C9-9410
 void MeterSweeper::step()
 {
     const BootInstant now = ports_.clock.now();
@@ -62,13 +62,13 @@ void MeterSweeper::step()
     }
 }
 
-// uses-cert: stamp GOLD 3206-0024-5B9E-CE96
+// uses-cert: stamp GOLD F5C0-4329-EAD9-4D89
 void MeterSweeper::hold()
 {
     due_ = std::max(due_, ports_.clock.now().after(kMeterQuietAfterCommand));
 }
 
-// uses-cert: stamp GOLD A0BF-B57A-3788-27A9
+// uses-cert: stamp GOLD 1000-47F9-EDC5-14CC
 void MeterSweeper::forget()
 {
     last_.reset();
@@ -76,7 +76,7 @@ void MeterSweeper::forget()
 }
 
 /// A complete sweep, timed.
-// uses-cert: stamp GOLD 3A87-8E5A-B91A-C6B6
+// uses-cert: stamp GOLD 1883-02E6-2228-B11E
 std::expected<MeterSweep, DspError> MeterSweeper::measure() const
 {
     MeterSweep sweep{.at = ports_.clock.now()};
@@ -88,7 +88,7 @@ std::expected<MeterSweep, DspError> MeterSweeper::measure() const
         });
 }
 
-// uses-cert: stamp GOLD 187F-611B-9A5F-DC8A
+// uses-cert: stamp GOLD BF71-412C-5375-DC76
 std::expected<void, DspError> MeterSweeper::readMeters(
     MeterSweep& sweep) const
 {
@@ -104,7 +104,7 @@ std::expected<void, DspError> MeterSweeper::readMeters(
     return {};
 }
 
-// uses-cert: stamp GOLD 78E1-9C90-236E-E070
+// uses-cert: stamp GOLD 7ED9-2A0D-597B-5F35
 std::expected<void, DspError> MeterSweeper::readBands(
     MeterSweep& sweep) const
 {

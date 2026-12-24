@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5C15-C7C0-7EBC-2D8B
+// uses-cert: stamp-file GOLD E19E-EDD3-941A-BA6C
 /// @file
 /// FreeRTOS implementation of the signal seam. Compiled for the target only.
 #pragma once
@@ -14,7 +14,7 @@
 namespace radio_shell {
 
 /// Static binary semaphores, one for the work and one per slot.
-// uses-cert: stamp GOLD 1C70-BCEA-A069-6A4C
+// uses-cert: stamp GOLD B395-C980-9581-B46B
 class IdfRadioSignals final : public IRadioSignals {
 public:
     /// Creates the semaphores, all lowered.
@@ -34,7 +34,7 @@ public:
 
 private:
     /// A semaphore with its own memory.
-    // uses-cert: stamp GOLD 5B94-8953-1016-8DFB
+    // uses-cert: stamp GOLD 0CA3-EFE4-2B7A-8836
     struct Signal {
         StaticSemaphore_t memory;
         SemaphoreHandle_t handle;

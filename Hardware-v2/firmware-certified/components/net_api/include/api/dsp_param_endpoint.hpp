@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BCFF-9BEF-2902-6564
+// uses-cert: stamp-file GOLD 499B-562D-122A-4461
 /// @file
 /// GET /api/dsp/params and PUT /api/dsp/param.
 #pragma once
@@ -11,12 +11,12 @@ namespace api {
 
 /// Lists the named cells and writes one. An unknown name is 404
 /// unknown_param.
-// uses-cert: stamp GOLD 8A6A-24DF-B354-68CA
+// uses-cert: stamp GOLD 1FD6-EF2A-E869-610E
 class DspParamEndpoint final : public boot::IEndpoint {
 public:
     /// Serves both routes over the port, which, with the gate, must outlive
     /// the endpoint.
-    // uses-cert: stamp GOLD DAB9-BD1D-DF8F-970E
+    // uses-cert: stamp GOLD 997D-F30D-1618-8434
     DspParamEndpoint(IDspParamAccess& port,
                      const ICommandGate& gate) noexcept
         : port_(port), gate_(gate)

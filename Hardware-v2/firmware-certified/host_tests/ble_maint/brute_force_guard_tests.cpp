@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 905F-5DA9-6746-6FA4
+// uses-cert: stamp-file GOLD 94C9-71E6-BCAE-59C0
 /// @file
 /// Host tests of the brute-force guard: the wait grows after each failure.
 
@@ -36,7 +36,7 @@ using ble_maint_test::kThirtyDays;
 constexpr Delay kStart{0};
 
 /// Records the given number of failed sessions, all at the same moment.
-// uses-cert: stamp GOLD D0DC-15EC-8E19-E56B
+// uses-cert: stamp GOLD 4DD7-8184-AAC3-042D
 void recordFailures(BruteForceGuard& guard, std::uint32_t count,
                     Delay now)
 {
@@ -47,7 +47,7 @@ void recordFailures(BruteForceGuard& guard, std::uint32_t count,
 
 /// Wait the guard must report after the given number of failures: none before
 /// the threshold, then the base wait doubled at each further failure, capped.
-// uses-cert: stamp GOLD 0BC6-CD42-BACC-108B
+// uses-cert: stamp GOLD DEC7-43CF-0AB5-CED4
 Delay expectedWaitAfter(std::uint32_t failures)
 {
     if (failures < kBleFailuresBeforeWait) {
@@ -62,7 +62,7 @@ Delay expectedWaitAfter(std::uint32_t failures)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 818B-51A3-371A-A857
+// uses-cert: stamp GOLD E175-C628-E133-1F30
 TEST(BruteForceGuard, NoWaitBeforeTheThreshold)
 {
     BruteForceGuard guard;
@@ -70,7 +70,7 @@ TEST(BruteForceGuard, NoWaitBeforeTheThreshold)
     EXPECT_EQ(guard.remainingWait(at(kStart)), Delay{0});
 }
 
-// uses-cert: stamp GOLD 8258-9BB4-E8AA-B14A
+// uses-cert: stamp GOLD 6079-827F-761C-EE5D
 TEST(BruteForceGuard, ThresholdFailureWaitsOneMinute)
 {
     BruteForceGuard guard;
@@ -78,7 +78,7 @@ TEST(BruteForceGuard, ThresholdFailureWaitsOneMinute)
     EXPECT_EQ(guard.remainingWait(at(kStart)), kBleBaseWait);
 }
 
-// uses-cert: stamp GOLD 1774-124D-C1EF-D400
+// uses-cert: stamp GOLD 9342-3ECF-34CC-7BDE
 TEST(BruteForceGuard, FailureAfterTheThresholdDoublesTheWait)
 {
     BruteForceGuard guard;
@@ -86,7 +86,7 @@ TEST(BruteForceGuard, FailureAfterTheThresholdDoublesTheWait)
     EXPECT_EQ(guard.remainingWait(at(kStart)), kBleBaseWait * 2);
 }
 
-// uses-cert: stamp GOLD 1635-D937-41C4-8F36
+// uses-cert: stamp GOLD 0418-3D41-6E3E-778F
 TEST(BruteForceGuard, EachFailureMatchesTheDoublingUntilTheCap)
 {
     BruteForceGuard guard;
@@ -97,7 +97,7 @@ TEST(BruteForceGuard, EachFailureMatchesTheDoublingUntilTheCap)
     }
 }
 
-// uses-cert: stamp GOLD 8EF6-E1F4-314E-C302
+// uses-cert: stamp GOLD EFA2-0918-14BA-EA33
 TEST(BruteForceGuard, WaitStaysAtTheCapAfterManyFailures)
 {
     BruteForceGuard guard;
@@ -105,7 +105,7 @@ TEST(BruteForceGuard, WaitStaysAtTheCapAfterManyFailures)
     EXPECT_EQ(guard.remainingWait(at(kStart)), kBleMaxWait);
 }
 
-// uses-cert: stamp GOLD 906B-B3AA-7D12-8930
+// uses-cert: stamp GOLD 1071-07D4-B9E3-33EA
 TEST(BruteForceGuard, WaitShrinksWithTimeAndReachesZero)
 {
     const Delay halfWay{kBleBaseWait.value() / 2};
@@ -116,7 +116,7 @@ TEST(BruteForceGuard, WaitShrinksWithTimeAndReachesZero)
     EXPECT_EQ(guard.remainingWait(at(kStart + kBleBaseWait)), Delay{0});
 }
 
-// uses-cert: stamp GOLD 12DA-3B86-E0DC-C369
+// uses-cert: stamp GOLD 4389-A102-B764-07A4
 TEST(BruteForceGuard, SuccessClearsTheFailures)
 {
     BruteForceGuard guard;
@@ -127,7 +127,7 @@ TEST(BruteForceGuard, SuccessClearsTheFailures)
     EXPECT_EQ(guard.remainingWait(at(kStart)), Delay{0});
 }
 
-// uses-cert: stamp GOLD EFB1-1F7D-A03B-1E3F
+// uses-cert: stamp GOLD 5E68-027B-34B5-8370
 TEST(BruteForceGuard, FailureAfterTheWaitStartsAWaitFromThatMoment)
 {
     BruteForceGuard guard;
@@ -138,7 +138,7 @@ TEST(BruteForceGuard, FailureAfterTheWaitStartsAWaitFromThatMoment)
 
 /// Five failures at the first failure moment, then silence past the signed
 /// 32-bit range measured from the end of the wait: no wait must be left.
-// uses-cert: stamp GOLD 5956-1C0F-26BC-E192
+// uses-cert: stamp GOLD 823F-D958-4BD2-E6AD
 TEST(BruteForceGuard, WaitIsZeroAfterMoreThanTwoToTheThirtyOneMs)
 {
     BruteForceGuard guard;
@@ -149,7 +149,7 @@ TEST(BruteForceGuard, WaitIsZeroAfterMoreThanTwoToTheThirtyOneMs)
 }
 
 /// Thirty days without any attempt after a block: no wait is left.
-// uses-cert: stamp GOLD 44EF-2D6C-E455-151C
+// uses-cert: stamp GOLD E5E8-E552-2315-F425
 TEST(BruteForceGuard, WaitIsZeroAfterThirtyDaysWithoutAttempts)
 {
     BruteForceGuard guard;
@@ -158,7 +158,7 @@ TEST(BruteForceGuard, WaitIsZeroAfterThirtyDaysWithoutAttempts)
 }
 
 /// A block that starts beyond the signed 32-bit range keeps its wait.
-// uses-cert: stamp GOLD AE97-C1A2-1846-8F1E
+// uses-cert: stamp GOLD C959-81D2-77CF-5F00
 TEST(BruteForceGuard, WaitIsRightBeyondTheSignedRange)
 {
     const Delay start = kSignedRange;
@@ -170,7 +170,7 @@ TEST(BruteForceGuard, WaitIsRightBeyondTheSignedRange)
 }
 
 /// A block that starts beyond the 32-bit range keeps its wait exactly.
-// uses-cert: stamp GOLD C00E-A0D4-ED4E-45C6
+// uses-cert: stamp GOLD B5F1-BA24-9BE2-9C88
 TEST(BruteForceGuard, WaitIsRightBeyondTheCounterWrap)
 {
     const Delay start = kCounterWrap + kFirstFailure;
@@ -182,7 +182,7 @@ TEST(BruteForceGuard, WaitIsRightBeyondTheCounterWrap)
 }
 
 /// A wait that starts below 2^32 ms and ends above it is still the whole wait.
-// uses-cert: stamp GOLD C626-6E61-6ED0-9CC4
+// uses-cert: stamp GOLD 0932-717B-0329-C80F
 TEST(BruteForceGuard, WaitThatCrossesTheCounterWrapIsWhole)
 {
     const Delay start = kCounterWrap - kFirstFailure;
@@ -196,7 +196,7 @@ TEST(BruteForceGuard, WaitThatCrossesTheCounterWrapIsWhole)
 
 /// Two tasks use the guard at once, as the endpoint and the service do: the
 /// failures of both are counted and the wait is the one of all of them.
-// uses-cert: stamp GOLD E9FE-08A1-BA1D-C965
+// uses-cert: stamp GOLD BBDA-863C-C256-32DC
 TEST(BruteForceGuard, TwoThreadsCountEveryFailure)
 {
     BruteForceGuard guard;

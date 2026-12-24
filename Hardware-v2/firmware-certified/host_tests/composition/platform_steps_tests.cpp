@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2E5C-532A-9F29-990E
+// uses-cert: stamp-file GOLD 15D9-FA38-7584-D0CB
 /// @file
 /// Host tests of the platform steps of the start.
 
@@ -21,14 +21,14 @@
 namespace {
 
 /// The image the identity starts with.
-// uses-cert: stamp GOLD 21B6-CEA4-289F-63CA
+// uses-cert: stamp GOLD 8753-31B1-8A73-468D
 boot::ImageIdentity testImage()
 {
     return boot::ImageIdentity{.version = "steps", .elfSha = std::nullopt};
 }
 
 /// The power side: a gate of fakes and a charger whose bus never opened.
-// uses-cert: stamp GOLD 9A35-D9D2-8918-9C77
+// uses-cert: stamp GOLD 8192-5500-F4EA-0E8B
 struct PowerRig {
     platform_test::FakePowerDomain domain;
     composition::LateI2cBus chargerBus;
@@ -40,7 +40,7 @@ struct PowerRig {
 };
 
 /// The memory side: a fake EEPROM and the time it waits with.
-// uses-cert: stamp GOLD 117C-F7F8-F637-F638
+// uses-cert: stamp GOLD 7B6A-D514-D828-C964
 struct MemoryRig {
     storage_test::FakeEepromBus eepromBus;
     storage_test::FakeTime time;
@@ -49,7 +49,7 @@ struct MemoryRig {
 };
 
 /// The steps over the power and memory sides.
-// uses-cert: stamp GOLD 59EA-A05F-8825-869A
+// uses-cert: stamp GOLD 6C72-1F52-9F66-32A2
 struct StepsRig {
     PowerRig side;
     MemoryRig memory;
@@ -62,7 +62,7 @@ struct StepsRig {
 };
 
 /// Puts the test identifier where the EEPROM keeps it.
-// uses-cert: stamp GOLD 3B04-2878-2C15-F004
+// uses-cert: stamp GOLD EA65-0902-8CC9-1E79
 void preloadEui(StepsRig& rig)
 {
     std::ranges::copy(storage_test::kEui,
@@ -72,7 +72,7 @@ void preloadEui(StepsRig& rig)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 1E29-3405-3933-DA70
+// uses-cert: stamp GOLD 2C9C-B41A-8810-EC80
 TEST(PlatformSteps, ChecksReadNotRunBeforeTheSteps)
 {
     const StepsRig rig;
@@ -80,7 +80,7 @@ TEST(PlatformSteps, ChecksReadNotRunBeforeTheSteps)
     EXPECT_EQ(rig.checks.eui64.read().outcome, diag::Outcome::NotRun);
 }
 
-// uses-cert: stamp GOLD E1F8-D447-9356-1F29
+// uses-cert: stamp GOLD F422-986C-88F1-72FD
 TEST(PlatformSteps, AChargerWithoutBusFailsAndTheEepromStillRuns)
 {
     StepsRig rig;
@@ -91,7 +91,7 @@ TEST(PlatformSteps, AChargerWithoutBusFailsAndTheEepromStillRuns)
     EXPECT_TRUE(rig.identity.identity().eui64.has_value());
 }
 
-// uses-cert: stamp GOLD 5822-9448-2D56-C2AC
+// uses-cert: stamp GOLD DB77-69BB-BAC9-2748
 TEST(PlatformSteps, TheAnalogDomainIsOffAfterTheSteps)
 {
     StepsRig rig;
@@ -99,7 +99,7 @@ TEST(PlatformSteps, TheAnalogDomainIsOffAfterTheSteps)
     EXPECT_FALSE(rig.side.domain.rails.analogEnabled());
 }
 
-// uses-cert: stamp GOLD BDF5-8CD9-A996-AA79
+// uses-cert: stamp GOLD 5A11-AA9B-4584-6D9D
 TEST(PlatformSteps, ABlankEepromFailsAndLeavesTheIdentifierEmpty)
 {
     StepsRig rig;
@@ -108,7 +108,7 @@ TEST(PlatformSteps, ABlankEepromFailsAndLeavesTheIdentifierEmpty)
     EXPECT_FALSE(rig.identity.identity().eui64.has_value());
 }
 
-// uses-cert: stamp GOLD C001-070F-4699-597A
+// uses-cert: stamp GOLD 0C6B-9B43-BE32-379D
 TEST(PlatformSteps, KeepsTheOutcomeOfThePowerBoot)
 {
     StepsRig rig;
@@ -117,7 +117,7 @@ TEST(PlatformSteps, KeepsTheOutcomeOfThePowerBoot)
     EXPECT_EQ(rig.steps.startup().error(), platform::PlatformError::Driver);
 }
 
-// uses-cert: stamp GOLD 8370-976E-7926-B2F1
+// uses-cert: stamp GOLD BA00-80CF-A2E1-9E8B
 TEST(PlatformSteps, WritesNothingToTheEeprom)
 {
     StepsRig rig;
@@ -129,7 +129,7 @@ TEST(PlatformSteps, WritesNothingToTheEeprom)
 
 /// The identifier read at the start still counts for the confirm when the
 /// hour of the trial is over: its pass has an instant and no age limit.
-// uses-cert: stamp GOLD 9FC5-89B4-F0B8-AAC9
+// uses-cert: stamp GOLD 0222-B22B-DA26-CAEB
 TEST(PlatformSteps, TheIdentifierStillCountsAfterTheHourOfTheTrial)
 {
     StepsRig rig;

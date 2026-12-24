@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AC05-46D6-941D-A1F7
+// uses-cert: stamp-file GOLD 7059-78ED-99DB-6705
 /// @file
 /// The one way a held request is ended.
 
@@ -6,7 +6,7 @@
 
 namespace boot_shell {
 
-// uses-cert: stamp GOLD A6A4-5CDF-957C-3EFA
+// uses-cert: stamp GOLD 4541-BFF0-5C8D-CDA4
 void replyAndRelease(IDeferredExchange& exchange,
                      const boot::HttpResponse& response)
 {

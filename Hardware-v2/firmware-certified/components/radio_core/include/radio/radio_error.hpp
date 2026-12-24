@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7967-3CF7-3C59-8BDA
+// uses-cert: stamp-file GOLD E764-A6C2-9671-7BFA
 /// @file
 /// Errors of the Si4684 radio code, and the result type it returns.
 #pragma once

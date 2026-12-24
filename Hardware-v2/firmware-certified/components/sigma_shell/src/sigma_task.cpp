@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A8D1-E23E-B473-43EB
+// uses-cert: stamp-file GOLD 6AD4-520C-18D4-F2E9
 /// @file
 /// The network task of the bridge.
 
@@ -11,7 +11,7 @@ namespace sigma_shell {
 namespace {
 
 /// Every turn waits on the bridge or on a socket, so the loop never spins.
-// uses-cert: stamp GOLD 1371-81DF-84E6-7D4E
+// uses-cert: stamp GOLD 4D96-22B5-B434-9265
 void runServer(void* context)
 {
     auto& server = *static_cast<dsp::SigmaServer*>(context);
@@ -22,7 +22,7 @@ void runServer(void* context)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 0764-1A5E-2DD0-9F0C
+// uses-cert: stamp GOLD 34D3-3278-BCC6-B10E
 boot_shell::EspResult<void> startSigmaTask(
     boot_shell::IEspTaskApi& tasks, dsp::SigmaServer& server)
 {

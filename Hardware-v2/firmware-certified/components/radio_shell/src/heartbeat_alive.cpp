@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 16FF-DD9F-B5CD-EE1F
+// uses-cert: stamp-file GOLD B997-4254-D617-C775
 /// @file
 /// The beat of the radio task.
 
@@ -6,7 +6,7 @@
 
 namespace radio_shell {
 
-// uses-cert: stamp GOLD 8E67-2BBC-3C1D-0C7B
+// uses-cert: stamp GOLD 2D12-DB3E-6560-0B00
 HeartbeatAlive::HeartbeatAlive(boot::HeartbeatMonitor& monitor,
                                boot::TaskId task,
                                const core::IMonotonicClock& clock) noexcept
@@ -14,7 +14,7 @@ HeartbeatAlive::HeartbeatAlive(boot::HeartbeatMonitor& monitor,
 {
 }
 
-// uses-cert: stamp GOLD EC9A-2BA8-DF1E-BA52
+// uses-cert: stamp GOLD 6215-B145-6E91-C410
 void HeartbeatAlive::beat()
 {
     static_cast<void>(monitor_.beat(task_, clock_.now()));

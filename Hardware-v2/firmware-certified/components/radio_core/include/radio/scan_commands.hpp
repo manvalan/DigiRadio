@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2F4D-4827-5E79-21FE
+// uses-cert: stamp-file GOLD EFC8-9F10-7154-2AB1
 /// @file
 /// Carries out the scan commands.
 #pragma once
@@ -10,7 +10,7 @@
 namespace radio {
 
 /// Does what a scan command says.
-// uses-cert: stamp GOLD 9226-F479-5505-878D
+// uses-cert: stamp GOLD 187B-2892-D88E-8674
 class ScanCommands {
 public:
     /// The runner must outlive the commands.

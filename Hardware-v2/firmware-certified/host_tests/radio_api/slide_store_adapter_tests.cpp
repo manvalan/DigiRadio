@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0758-E855-2D73-4271
+// uses-cert: stamp-file GOLD 6C33-2BA6-F94F-7998
 /// @file
 /// Host tests of the slide port over the shelf.
 
@@ -19,14 +19,14 @@ using Picture = std::array<std::byte, kPicture>;
 
 constexpr core::Size<core::bytes> kStart{0};
 
-// uses-cert: stamp GOLD 1F46-6A32-6DFE-B1EF
+// uses-cert: stamp GOLD B9A6-8337-105B-0D61
 struct Rig {
     SmallSlots slots;
     radio::SlideShelf shelf{slots.memory()};
     radio_api::SlideStoreAdapter adapter{shelf};
 };
 
-// uses-cert: stamp GOLD 7F5C-8D99-7BF9-2D2E
+// uses-cert: stamp GOLD 0D8D-78C0-D8C9-CB93
 TEST(SlideStoreAdapter, SaysNotFoundWithoutAPicture)
 {
     Rig rig;
@@ -34,7 +34,7 @@ TEST(SlideStoreAdapter, SaysNotFoundWithoutAPicture)
     EXPECT_EQ(rig.adapter.current().error(), api::PortFailure::NotFound);
 }
 
-// uses-cert: stamp GOLD 1B9F-137A-3737-4A53
+// uses-cert: stamp GOLD 6651-EF26-02E3-A0F0
 TEST(SlideStoreAdapter, DescribesAndReadsThePictureOnShow)
 {
     Rig rig;
@@ -53,7 +53,7 @@ TEST(SlideStoreAdapter, DescribesAndReadsThePictureOnShow)
     EXPECT_EQ(rig.adapter.read(slide->id, slide->size, out)->value(), 0);
 }
 
-// uses-cert: stamp GOLD 4AE9-60AF-CE41-9356
+// uses-cert: stamp GOLD 1578-69B1-C8A8-DF72
 TEST(SlideStoreAdapter, SaysNotFoundForAPictureGone)
 {
     Rig rig;

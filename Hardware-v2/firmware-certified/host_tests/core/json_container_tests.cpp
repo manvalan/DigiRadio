@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 15AE-67CF-36C5-EC11
+// uses-cert: stamp-file GOLD 1033-455C-173D-7C51
 /// @file
 /// Host tests of the JSON recogniser: objects, arrays and their limits.
 
@@ -11,7 +11,7 @@ namespace {
 using core::json::SyntaxError;
 using namespace core_test;
 
-// uses-cert: stamp GOLD 96AB-23FC-EAB5-2AFC
+// uses-cert: stamp GOLD 3665-D705-B55E-A46A
 TEST(JsonContainer, AcceptsObjectsAndArraysOfEveryValue)
 {
     for (const char *text :
@@ -22,7 +22,7 @@ TEST(JsonContainer, AcceptsObjectsAndArraysOfEveryValue)
     }
 }
 
-// uses-cert: stamp GOLD BBEF-7F6D-404F-BB65
+// uses-cert: stamp GOLD 9822-E889-5C48-60E1
 TEST(JsonContainer, RefusesMisplacedTokens)
 {
     for (const char *text :
@@ -33,7 +33,7 @@ TEST(JsonContainer, RefusesMisplacedTokens)
     }
 }
 
-// uses-cert: stamp GOLD 4D81-9417-9453-2F19
+// uses-cert: stamp GOLD 4B74-E37E-D14D-7A25
 TEST(JsonContainer, ReportsContainersThatEndTooSoon)
 {
     for (const char *text : {"[", "{", "[1", "[1,", R"({"a")", R"({"a":)",
@@ -42,7 +42,7 @@ TEST(JsonContainer, ReportsContainersThatEndTooSoon)
     }
 }
 
-// uses-cert: stamp GOLD 84A3-F992-F89D-47C4
+// uses-cert: stamp GOLD 9A26-EBA6-8B1E-2837
 TEST(JsonContainer, PassesOnTheFaultOfAnItem)
 {
     expectRefused(R"(["\x"])", SyntaxError::BadEscape);
@@ -50,7 +50,7 @@ TEST(JsonContainer, PassesOnTheFaultOfAnItem)
     expectRefused(R"({"a":tru1})", SyntaxError::Unexpected);
 }
 
-// uses-cert: stamp GOLD 47DD-11F2-8651-484D
+// uses-cert: stamp GOLD 93BB-9FE4-D296-1D85
 TEST(JsonContainer, AcceptsTheDepthLimitAndRefusesOneMore)
 {
     expectValid("[[[1]]]");
@@ -60,7 +60,7 @@ TEST(JsonContainer, AcceptsTheDepthLimitAndRefusesOneMore)
     expectRefused(R"({"a":{"b":{"c":{}}}})", SyntaxError::TooDeep);
 }
 
-// uses-cert: stamp GOLD 0FFB-B3BD-6663-EA15
+// uses-cert: stamp GOLD CE45-EC6C-2075-2212
 TEST(JsonContainer, AcceptsTheMemberLimitAndRefusesOneMore)
 {
     expectValid("[1,2,3]");
@@ -70,7 +70,7 @@ TEST(JsonContainer, AcceptsTheMemberLimitAndRefusesOneMore)
     expectRefused(R"({"a":1,"b":2,"c":3,"d":4})", SyntaxError::TooLarge);
 }
 
-// uses-cert: stamp GOLD 5C91-5AC8-A56D-779D
+// uses-cert: stamp GOLD 167C-7D49-2CDC-F94E
 TEST(JsonContainer, AllowsNoContainerAtDepthZero)
 {
     const core::json::Limits flat{kTestLimits.maxBytes,

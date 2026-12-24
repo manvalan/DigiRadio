@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 59D1-B8D5-5667-9CE6
+// uses-cert: stamp-file GOLD A0F0-91B8-CCF9-BC9A
 /// @file
 /// Port to the address of the station on the home network.
 #pragma once
@@ -12,7 +12,7 @@
 namespace api {
 
 /// The address of the board. A read changes nothing.
-// uses-cert: stamp GOLD 2894-D5AB-F116-A5A1
+// uses-cert: stamp GOLD B6A3-2568-CE00-71DB
 class IStationAddress {
 public:
     /// Lets the concrete port release its resources.

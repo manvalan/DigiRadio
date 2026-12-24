@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1B48-58ED-257C-0EC4
+// uses-cert: stamp-file GOLD AE43-44E2-3DB0-0960
 /// @file
 /// The request that sets or changes the maintenance password.
 #pragma once
@@ -25,7 +25,7 @@ enum class PasswordRequestError {
 };
 
 /// The two passwords of a request, each one valid by construction.
-// uses-cert: stamp GOLD 23D8-5036-A382-62D7
+// uses-cert: stamp GOLD 12A2-DB0F-8B17-ADD2
 struct PasswordRequest {
     /// The password to store.
     MaintenancePassword password;

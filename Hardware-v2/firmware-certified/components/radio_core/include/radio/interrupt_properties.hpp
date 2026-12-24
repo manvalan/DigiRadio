@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8A7C-9758-120D-8381
+// uses-cert: stamp-file GOLD E542-5976-750C-E049
 /// @file
 /// Properties that route the chip events to INTB.
 #pragma once
@@ -10,11 +10,11 @@
 namespace radio {
 
 /// Makes the INT_CTL properties.
-// uses-cert: stamp GOLD 4EF2-054A-D7B2-FF0C
+// uses-cert: stamp GOLD C7EA-3749-28C4-0988
 class InterruptProperties {
 public:
     /// Enables the interrupt of a source.
-    // uses-cert: stamp GOLD 3A84-7199-1FCD-A572
+    // uses-cert: stamp GOLD D5DC-0033-370A-0611
     [[nodiscard]] static constexpr Property enable(
         InterruptSource source) noexcept
     {
@@ -23,7 +23,7 @@ public:
     }
 
     /// Repeats the interrupt of a source until it is acknowledged.
-    // uses-cert: stamp GOLD 1D52-13A8-C3BD-A8F6
+    // uses-cert: stamp GOLD 1B79-D90B-BADA-2470
     [[nodiscard]] static constexpr Property repeat(
         InterruptSource source) noexcept
     {

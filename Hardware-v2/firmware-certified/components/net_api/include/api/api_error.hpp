@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0869-162F-9015-CC42
+// uses-cert: stamp-file GOLD C0C4-E70E-928C-0680
 /// @file
 /// Why a request of the app cannot be served.
 #pragma once

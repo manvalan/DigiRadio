@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5E5E-A4E2-6D79-7BE2
+// uses-cert: stamp-file GOLD AB36-FADE-83DD-A877
 /// @file
 /// Endpoint that records the consent to confirm the running image.
 #pragma once
@@ -15,7 +15,7 @@ namespace boot {
 /// "withheld" takes it back. A confirmed image takes neither. It has no
 /// access to the boot control: it cannot confirm an image. Any other method
 /// changes nothing.
-// uses-cert: stamp GOLD 1C84-CCD1-FC77-76E9
+// uses-cert: stamp GOLD 28CC-E4B6-9308-63E8
 class ConsentEndpoint final : public IEndpoint {
 public:
     /// Binds the endpoint to the consent and to the progress of the

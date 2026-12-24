@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FB1B-633A-A605-31CA
+// uses-cert: stamp-file GOLD 7AB1-9D14-084B-139E
 /// @file
 /// The legacy record in the EEPROM.
 
@@ -12,13 +12,13 @@
 
 namespace radio_shell {
 
-// uses-cert: stamp GOLD 94D4-E8B4-64D6-8F5F
+// uses-cert: stamp GOLD DC19-7A79-5F26-B662
 EepromXtalRecord::EepromXtalRecord(storage::Eeprom24& eeprom) noexcept
     : eeprom_(eeprom)
 {
 }
 
-// uses-cert: stamp GOLD 06B9-54AF-7EBE-67AB
+// uses-cert: stamp GOLD 98C8-0089-315D-BEAC
 radio::RecordRead EepromXtalRecord::read() const noexcept
 {
     std::array<std::uint8_t, radio::kLegacyXtalBytes> bytes{};

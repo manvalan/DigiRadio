@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 725B-E764-F21B-EC49
+// uses-cert: stamp-file GOLD 9DDF-2768-76A2-443E
 /// @file
 /// JSON of the member "clock".
 
@@ -16,7 +16,7 @@ namespace {
 
 /// The word of an enum value in its table.
 template <std::size_t N, typename Enum>
-// uses-cert: stamp GOLD 78B3-F767-54E5-1816
+// uses-cert: stamp GOLD 6317-E973-FB59-D4D2
 std::string_view wordOf(const std::array<std::string_view, N>& words,
                         Enum value)
 {
@@ -24,7 +24,7 @@ std::string_view wordOf(const std::array<std::string_view, N>& words,
 }
 
 /// Source of the time, or null.
-// uses-cert: stamp GOLD 0892-8E2A-9E12-3043
+// uses-cert: stamp GOLD 4D95-AE61-88CE-972D
 void addSource(boot::JsonObjectBuilder& json,
                std::optional<svc::TimeSource> source)
 {
@@ -36,7 +36,7 @@ void addSource(boot::JsonObjectBuilder& json,
 }
 
 /// Age of the time, capped, or null.
-// uses-cert: stamp GOLD 7FD8-AC31-3BF9-E77B
+// uses-cert: stamp GOLD B0BD-F99D-70BA-FE31
 void addAge(boot::JsonObjectBuilder& json,
             std::optional<core::Delay<core::s>> age)
 {
@@ -49,7 +49,7 @@ void addAge(boot::JsonObjectBuilder& json,
 }
 
 /// How the client is and how many invalid times it gave.
-// uses-cert: stamp GOLD 9F17-12EB-D531-7E11
+// uses-cert: stamp GOLD 1941-6BA5-5C1D-89C7
 void addSntp(boot::JsonObjectBuilder& json, const SntpTimeSource& sntp)
 {
     json.addText(kClockSntpField, wordOf(kSntpStateWords, sntp.state()));
@@ -59,7 +59,7 @@ void addSntp(boot::JsonObjectBuilder& json, const SntpTimeSource& sntp)
 
 }  // namespace
 
-// uses-cert: stamp GOLD FA82-FC74-E938-CC20
+// uses-cert: stamp GOLD EA6F-E076-3000-B484
 ClockHealthPart::ClockHealthPart(const svc::IClockView& clock,
                                  const SntpTimeSource& sntp,
                                  const core::IMonotonicClock& time)
@@ -67,13 +67,13 @@ ClockHealthPart::ClockHealthPart(const svc::IClockView& clock,
 {
 }
 
-// uses-cert: stamp GOLD BFF6-45AA-AE1B-AF3D
+// uses-cert: stamp GOLD 9CC6-CD81-3D73-D061
 boot::SectionName ClockHealthPart::name() const
 {
     return boot::SectionName::fixed(kClockPartName);
 }
 
-// uses-cert: stamp GOLD 2BE4-03A5-D7AB-7A67
+// uses-cert: stamp GOLD 1E4F-C58A-8486-2871
 std::optional<boot::SectionValue> ClockHealthPart::renderValue() const
 {
     const svc::ClockStatus status = clock_.status(time_.now());

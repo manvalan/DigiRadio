@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7A2D-AADB-FF3B-C83F
+// uses-cert: stamp-file GOLD CABD-EDBE-B0C7-59AB
 /// @file
 /// The confirm task of the board: once per period it beats its heartbeat,
 /// asks the application to decide on the image.
@@ -19,7 +19,7 @@ namespace boot_shell {
 
 /// Collaborators of the confirm task, passed as one object. All of them must
 /// outlive the task.
-// uses-cert: stamp GOLD B7C1-D7B3-FBE8-57FD
+// uses-cert: stamp GOLD 2E78-9E72-D6C3-5BDD
 struct ConfirmTaskParts {
     /// Application that decides on the running image.
     boot::Application& app;
@@ -35,7 +35,7 @@ struct ConfirmTaskParts {
 
 /// Runs the confirm loop as a task of the system. The loop ends only when its
 /// stop condition does; a task that ends parks itself rather than returning.
-// uses-cert: stamp GOLD 554B-8738-AB98-D2FE
+// uses-cert: stamp GOLD 8184-7D70-3FF9-2AA7
 class ConfirmTask final {
 public:
     /// Starts the task through the given seam, with the given collaborators.

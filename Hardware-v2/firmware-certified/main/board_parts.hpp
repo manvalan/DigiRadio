@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B91F-2072-BF8C-EA46
+// uses-cert: stamp-file GOLD 9D3D-2E23-22FA-1A70
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -79,7 +79,7 @@ struct StorageSeams;
 /// Members of the health route that the web side owns: the identity the
 /// app reads, the recovery, password record, radio, access point and
 /// services sections.
-// uses-cert: stamp GOLD EAC1-37D8-262E-0DDD
+// uses-cert: stamp GOLD 5CA4-47E5-65D5-73D4
 struct HealthMembers {
     /// Reads the running image and binds the recovery and access point
     /// sections to what the start publishes.
@@ -105,7 +105,7 @@ struct HealthMembers {
 };
 
 /// What the self-test and the platform steps are built over.
-// uses-cert: stamp GOLD 9F90-6407-2EE5-0009
+// uses-cert: stamp GOLD D2FF-0B5E-4DC8-DD8A
 struct DiagnosticsParts {
     /// NVS seam, read by the self-test.
     StorageSeams& storage;
@@ -117,7 +117,7 @@ struct DiagnosticsParts {
 
 /// The checks of the charger, the battery and the gauge, fed by the power
 /// monitor. Built once the start has read the declared battery.
-// uses-cert: stamp GOLD 7D8E-821F-A160-5CE1
+// uses-cert: stamp GOLD 1327-A7C6-13AD-07E5
 struct PowerChecks {
     /// Builds the checks for the declaration of this start.
     explicit PowerChecks(power::BatteryFitted fitted) noexcept;
@@ -133,7 +133,7 @@ struct PowerChecks {
 };
 
 /// Self-test of the board and the platform steps of the start.
-// uses-cert: stamp GOLD FA68-341D-0065-2820
+// uses-cert: stamp GOLD A66A-B672-A7B7-099F
 struct Diagnostics {
     /// Builds the self-test, the peripherals and the platform steps.
     explicit Diagnostics(const DiagnosticsParts& parts);
@@ -157,7 +157,7 @@ struct Diagnostics {
 
 /// The power stores and the power side: the declared battery, the stored
 /// preference, the dispatcher of the preset token and the side itself.
-// uses-cert: stamp GOLD 8F52-21B3-75E8-FB87
+// uses-cert: stamp GOLD 057F-8E7F-4957-CB68
 struct PowerStores {
     /// Builds the stores over the NVS seam and the side over the platform;
     /// the status cell is the one the health section reads.
@@ -179,7 +179,7 @@ struct PowerStores {
 };
 
 /// What the services task is built over.
-// uses-cert: stamp GOLD 502D-BD35-EC66-1A2A
+// uses-cert: stamp GOLD 5D71-0AC7-76B5-73C7
 struct ServicesParts {
     /// The platform: charger, gauge, alert line and gate.
     PlatformSide& platform;
@@ -198,7 +198,7 @@ struct ServicesParts {
 };
 
 /// The records the radio keeps across restarts.
-// uses-cert: stamp GOLD 198A-3552-9FDC-8C24
+// uses-cert: stamp GOLD 54D7-16A6-1CA8-5A57
 struct RadioStores {
     /// Builds the records over the NVS seam and the EEPROM U1.
     RadioStores(boot_shell::IEspNvsApi& nvs, storage::Eeprom24& eeprom);
@@ -214,7 +214,7 @@ struct RadioStores {
 };
 
 /// The IDF seams of the radio and the records it keeps.
-// uses-cert: stamp GOLD 791F-2068-63F7-37DB
+// uses-cert: stamp GOLD 6D8B-F894-E21B-DA4C
 struct RadioSeamParts {
     /// Builds the records over the NVS seam and the EEPROM U1.
     RadioSeamParts(boot_shell::IEspNvsApi& nvs, storage::Eeprom24& eeprom);
@@ -232,7 +232,7 @@ struct RadioSeamParts {
 /// The radio: its seams, the answers the board gives it, the tuner and scan
 /// ports the routes are built over, and the stack, built by the start once
 /// the NVS and the EEPROM bus are ready.
-// uses-cert: stamp GOLD CB76-EE01-8EE3-50DB
+// uses-cert: stamp GOLD EF7A-E08E-EAB9-6D01
 struct RadioSide {
     /// Builds the seams and the ports; the stack is not built.
     RadioSide(const ServicesParts& parts, const boot::IAnalogView& analog);
@@ -255,7 +255,7 @@ struct RadioSide {
 };
 
 /// The four tuner routes: state, DAB programmes, tune and play.
-// uses-cert: stamp GOLD 749F-0ABA-30FB-83DF
+// uses-cert: stamp GOLD 122C-D542-B81B-9FB9
 struct TunerRoutes {
     /// Builds the routes over the tuner port, the command gate and the start
     /// of listening.
@@ -273,7 +273,7 @@ struct TunerRoutes {
 };
 
 /// The ports the playing routes reach: the tuner and the DSP.
-// uses-cert: stamp GOLD 40EB-510F-06CA-AD2E
+// uses-cert: stamp GOLD 9CB5-D9A0-8765-345C
 struct PlayPorts {
     /// The tuner; Unavailable until the radio exists.
     api::ITunerControl& tuner;
@@ -297,7 +297,7 @@ struct PlayPorts {
     AudioSide& audio, const core::IMonotonicClock& clock) noexcept;
 
 /// The long routes of the radio that are composed: seek and station search.
-// uses-cert: stamp GOLD 2C2E-5E65-4CF7-C90A
+// uses-cert: stamp GOLD 0A30-ABB1-8B79-6CE9
 struct RadioLongRoutes {
     /// Builds the routes over the ports and the command gate.
     RadioLongRoutes(const PlayPorts& ports,
@@ -313,7 +313,7 @@ struct RadioLongRoutes {
 
 /// What plays: the tuner routes, the long radio routes, the audio profile
 /// and the Bluetooth output.
-// uses-cert: stamp GOLD A5A8-6F01-F6B9-F43A
+// uses-cert: stamp GOLD 2EAB-5E54-6B45-A88A
 struct PlayRoutes {
     /// Builds the routes over the ports and the command gate.
     PlayRoutes(const PlayPorts& ports, const api::ICommandGate& gate) noexcept;
@@ -333,7 +333,7 @@ struct PlayRoutes {
 };
 
 /// The four analog routes: power on and off, automatic power-on on and off.
-// uses-cert: stamp GOLD 55A1-9DCA-2F1D-5249
+// uses-cert: stamp GOLD B602-4ACE-6395-73CF
 struct AnalogRoutes {
     /// Builds the routes over the ports.
     AnalogRoutes(const api::AnalogPowerPorts& power,
@@ -350,7 +350,7 @@ struct AnalogRoutes {
 };
 
 /// The stand-ins of the parts a later stage composes.
-// uses-cert: stamp GOLD C9BD-10E7-19C4-3CB3
+// uses-cert: stamp GOLD 1DE0-A432-8418-30D9
 struct NotComposed {
     /// 503 not_composed for an ordinary route.
     composition::NotComposedEndpoint plain;
@@ -362,7 +362,7 @@ struct NotComposed {
 
 /// The worker that completes the long routes and the way a request waits
 /// for it.
-// uses-cert: stamp GOLD E5B3-172A-D535-CAD3
+// uses-cert: stamp GOLD B28F-D4AD-433D-2E69
 struct LongSide {
     /// Builds the worker over the board tasks; it starts with the API.
     LongSide(boot_shell::IEspTaskApi& tasks,
@@ -377,7 +377,7 @@ struct LongSide {
 };
 
 /// GET /api/diag and what it reads.
-// uses-cert: stamp GOLD F885-26F6-E780-EC20
+// uses-cert: stamp GOLD DF61-49EB-BE39-83FE
 struct DiagRoute {
     /// Builds the source over the diagnostics and the route over the gate.
     DiagRoute(const ServicesParts& parts, const api::ICommandGate& gate);
@@ -389,7 +389,7 @@ struct DiagRoute {
 };
 
 /// The routes about the board itself: its diagnostics and its system.
-// uses-cert: stamp GOLD F99A-D5E5-287A-1D35
+// uses-cert: stamp GOLD BCAC-713F-7017-8F92
 struct BoardRoutes {
     /// Builds all three over the start, the command gate and the power
     /// stores.
@@ -405,7 +405,7 @@ struct BoardRoutes {
 };
 
 /// What the API takes of the start besides the parts of the services.
-// uses-cert: stamp GOLD 9E61-B74B-879D-AC19
+// uses-cert: stamp GOLD 0170-CAAD-952E-E728
 struct ApiStart {
     /// What the system routes take.
     const SystemSources& system;
@@ -417,7 +417,7 @@ struct ApiStart {
 /// station search, Bluetooth and system. The other routes, long ones
 /// included, answer 503 not_composed until the stage that composes them;
 /// GET / serves the board or the setup page.
-// uses-cert: stamp GOLD 7DD9-C6F2-8A31-6A69
+// uses-cert: stamp GOLD CE09-E86A-7851-1E93
 struct ApiSide {
     /// Builds the routes over the power side, the diagnostics and the
     /// ports of what plays.
@@ -442,7 +442,7 @@ struct ApiSide {
 
 /// What the services read of the start: the network stack, the analog gate
 /// and the Bluetooth speaker.
-// uses-cert: stamp GOLD 9954-1896-68A6-D238
+// uses-cert: stamp GOLD F5FB-F309-F824-0910
 struct ServicesViews {
     /// Whether the network stack started.
     const boot::NetworkStackStatusCell& stack;
@@ -460,7 +460,7 @@ struct ServicesViews {
 
 /// The announcement of the board on the local network, tried again at a slow
 /// pace until it succeeds.
-// uses-cert: stamp GOLD CC15-18EE-0B26-7BC3
+// uses-cert: stamp GOLD 74B6-369B-E1C0-34B6
 struct MdnsSide {
     /// Builds the announcement over the status of the network stack.
     explicit MdnsSide(const boot::NetworkStackStatusCell& stack) noexcept;
@@ -478,7 +478,7 @@ struct MdnsSide {
 /// The slow works of the services loop that are not of the services: the
 /// announcement and the read of the release site, with the long worker that
 /// runs it and the long routes.
-// uses-cert: stamp GOLD 2214-662A-E3BD-63D1
+// uses-cert: stamp GOLD EF99-545E-CFBF-2923
 struct UpkeepSide {
     /// Builds them; starts nothing.
     UpkeepSide(const ServicesParts& parts, const ServicesViews& views);
@@ -495,7 +495,7 @@ struct UpkeepSide {
 
 /// The services task, the power side and the loop it ticks, and the
 /// application API.
-// uses-cert: stamp GOLD C54D-466C-055C-9EB7
+// uses-cert: stamp GOLD D97B-B34B-03A1-E80A
 struct Services {
     /// Builds the power side, the loop, the task, the radio side
     /// and the API over the views of the start; starts nothing.

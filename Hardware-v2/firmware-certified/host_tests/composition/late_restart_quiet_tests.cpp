@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D086-C483-0601-4DC1
+// uses-cert: stamp-file GOLD B5CF-6699-8F0E-47DE
 /// @file
 /// Host tests of the mute and analog off before a restart.
 
@@ -14,17 +14,17 @@ namespace {
 constexpr core::Instant<core::ms> kNow{core::Delay<core::ms>{0}};
 
 /// Mute that counts the calls and can refuse them.
-// uses-cert: stamp GOLD CBD1-A7B4-C0E4-624D
+// uses-cert: stamp GOLD 71A8-98C6-945E-4187
 class CountingMute final : public svc::IMute {
 public:
-    // uses-cert: stamp GOLD 919F-32D0-AC82-D6B9
+    // uses-cert: stamp GOLD 0A0B-94FA-92FD-B018
     std::expected<void, svc::SourceError> mute() override
     {
         ++mutes;
         return std::unexpected(svc::SourceError::MuteFailed);
     }
 
-    // uses-cert: stamp GOLD D6A6-B74D-055F-960D
+    // uses-cert: stamp GOLD 2BC8-88E2-CEC3-452E
     std::expected<void, svc::SourceError> unmute() override
     {
         ++unmutes;
@@ -39,7 +39,7 @@ public:
 
 }  // namespace
 
-// uses-cert: stamp GOLD E19D-EBCC-D15F-DCC0
+// uses-cert: stamp GOLD 3D4C-1E1F-5AD0-A9F2
 TEST(LateRestartQuiet, MutesThroughTheAttachedMute)
 {
     platform_test::FakePowerDomain domain;
@@ -51,7 +51,7 @@ TEST(LateRestartQuiet, MutesThroughTheAttachedMute)
     EXPECT_EQ(mute.unmutes, 0);
 }
 
-// uses-cert: stamp GOLD 5382-A998-3B40-61BE
+// uses-cert: stamp GOLD C463-B60E-9CA4-AB54
 TEST(LateRestartQuiet, ShutsTheAnalogDomainDown)
 {
     platform_test::FakePowerDomain domain;

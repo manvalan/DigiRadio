@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CA86-2FC0-7550-F53E
+// uses-cert: stamp-file GOLD AFAD-50E5-8F1D-20C0
 /// @file
 /// PI and PTY, which every group carries.
 #pragma once
@@ -12,7 +12,7 @@
 namespace radio {
 
 /// Who the station is and what kind of programme it sends.
-// uses-cert: stamp GOLD 376F-36D9-9EC3-98FB
+// uses-cert: stamp GOLD 79D7-4007-8B8C-0DA2
 class RdsIdentity {
 public:
     /// Takes the PI of block A and the PTY of block B.

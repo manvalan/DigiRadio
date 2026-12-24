@@ -1,11 +1,11 @@
-// uses-cert: stamp-file GOLD 55F2-83A2-6D37-910C
+// uses-cert: stamp-file GOLD B783-0F82-C919-D5A3
 /// @file
 /// Nothing to format is unavailable; every other refusal is a rejection.
 #include "storage_health/fs_control.hpp"
 
 namespace storage_health {
 
-// uses-cert: stamp GOLD FBB1-5204-C55F-69FC
+// uses-cert: stamp GOLD 6597-475E-DA03-1290
 std::expected<void, api::PortFailure> FsControl::requestFormat(
     const platform::ExplicitCommand& command)
 {

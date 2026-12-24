@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 163C-EAD8-9237-F478
+// uses-cert: stamp-file GOLD 2C3A-7399-1565-B75E
 /// @file
 /// Format and timing values of the ESP32 I2S link. This file holds values
 /// only, so that every number has one name.

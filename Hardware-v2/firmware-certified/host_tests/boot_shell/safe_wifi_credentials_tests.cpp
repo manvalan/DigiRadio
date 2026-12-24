@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2BE1-B772-1B76-D04D
+// uses-cert: stamp-file GOLD 5E36-1F63-0740-785B
 /// @file
 /// Tests of SafeWifiCredentials: read-only access to the safe Wi-Fi keys.
 #include <gtest/gtest.h>
@@ -21,36 +21,36 @@ using boot::CredError;
 using boot_shell_test::FakeEspNvsApi;
 
 /// Name the fake stores a value under: the safe namespace and the key.
-// uses-cert: stamp GOLD 6540-01F7-9A0A-DE95
+// uses-cert: stamp GOLD 5980-E983-051F-ADA9
 std::string safeKey(const char* key)
 {
     return std::string(boot::kSafeWifiNamespace) + "/" + key;
 }
 
 /// Text of the given length made of one repeated character.
-// uses-cert: stamp GOLD ABFB-C092-2B56-5D08
+// uses-cert: stamp GOLD C40F-95F1-936F-956B
 std::string textOfLength(std::size_t length)
 {
     return std::string(length, 'x');
 }
 
 /// Fixture: an NVS fake with the safe Wi-Fi keys stored as the tests need.
-// uses-cert: stamp GOLD 5895-BA47-BB85-4DDC
+// uses-cert: stamp GOLD CFF8-AAA7-6649-13BC
 class SafeWifiFixture : public ::testing::Test {
 protected:
-    // uses-cert: stamp GOLD 7F5D-B89B-CFD4-AF92
+    // uses-cert: stamp GOLD 2D87-6C33-2932-3272
     void storeSsid(std::string value)
     {
         nvs_.state.texts[safeKey(boot::kSafeWifiSsidKey)] = std::move(value);
     }
 
-    // uses-cert: stamp GOLD 9AF3-E5E9-ECF1-24CC
+    // uses-cert: stamp GOLD 00A4-54EE-CDB0-FB55
     void storePassphrase(std::string value)
     {
         nvs_.state.texts[safeKey(boot::kSafeWifiPassKey)] = std::move(value);
     }
 
-    // uses-cert: stamp GOLD 1E62-1F3E-EF5F-196F
+    // uses-cert: stamp GOLD 63B9-4890-4A44-E292
     void storeValidPair()
     {
         storeSsid(boot_shell_test::kTestSsid);
@@ -63,7 +63,7 @@ protected:
 
 }  // namespace
 
-// uses-cert: stamp GOLD 4C4D-91FE-06A3-284C
+// uses-cert: stamp GOLD E194-6636-424F-CCC3
 TEST_F(SafeWifiFixture, ValidValuesBecomeCredentials)
 {
     storeValidPair();
@@ -77,7 +77,7 @@ TEST_F(SafeWifiFixture, ValidValuesBecomeCredentials)
 }
 
 /// A stored hex key of 64 digits is read whole.
-// uses-cert: stamp GOLD 2965-1148-A03E-DDF0
+// uses-cert: stamp GOLD 8505-9960-698A-810C
 TEST_F(SafeWifiFixture, AStoredHexKeyIsReadWhole)
 {
     const std::string key(boot::kWifiPskHexDigits, 'a');
@@ -90,7 +90,7 @@ TEST_F(SafeWifiFixture, AStoredHexKeyIsReadWhole)
     EXPECT_EQ(credentials->password().reveal(), key);
 }
 
-// uses-cert: stamp GOLD 65E9-9F76-DF52-07BC
+// uses-cert: stamp GOLD 65E5-55BF-AF22-F46C
 TEST_F(SafeWifiFixture, EmptyPassphraseIsAnOpenNetwork)
 {
     storeSsid("open-net");
@@ -102,7 +102,7 @@ TEST_F(SafeWifiFixture, EmptyPassphraseIsAnOpenNetwork)
     EXPECT_TRUE(credentials->password().reveal().empty());
 }
 
-// uses-cert: stamp GOLD F190-F76F-12E8-19AC
+// uses-cert: stamp GOLD 1E24-1BE6-C9CB-B838
 TEST_F(SafeWifiFixture, MissingSsidIsRefused)
 {
     storePassphrase(boot_shell_test::kTestPassphrase);
@@ -113,7 +113,7 @@ TEST_F(SafeWifiFixture, MissingSsidIsRefused)
     EXPECT_EQ(credentials.error(), CredError::SsidMissing);
 }
 
-// uses-cert: stamp GOLD B072-39EF-D9D4-40B9
+// uses-cert: stamp GOLD 3B9B-B4A0-8FC5-5754
 TEST_F(SafeWifiFixture, MissingPassphraseIsRefused)
 {
     storeSsid(boot_shell_test::kTestSsid);
@@ -124,7 +124,7 @@ TEST_F(SafeWifiFixture, MissingPassphraseIsRefused)
     EXPECT_EQ(credentials.error(), CredError::PassphraseMissing);
 }
 
-// uses-cert: stamp GOLD 263B-3545-02F5-9256
+// uses-cert: stamp GOLD C835-A108-774D-C27F
 TEST_F(SafeWifiFixture, OverlongSsidIsRefused)
 {
     storeSsid(textOfLength(boot::kWifiSsidMaxBytes + 1));
@@ -136,7 +136,7 @@ TEST_F(SafeWifiFixture, OverlongSsidIsRefused)
     EXPECT_EQ(credentials.error(), CredError::SsidTooLong);
 }
 
-// uses-cert: stamp GOLD 3799-C87C-D501-9415
+// uses-cert: stamp GOLD EF5E-CAFE-BE08-2933
 TEST_F(SafeWifiFixture, OverlongPassphraseIsRefused)
 {
     storeSsid(boot_shell_test::kTestSsid);
@@ -148,7 +148,7 @@ TEST_F(SafeWifiFixture, OverlongPassphraseIsRefused)
     EXPECT_EQ(credentials.error(), CredError::PassphraseTooLong);
 }
 
-// uses-cert: stamp GOLD A704-0FDF-5A01-780E
+// uses-cert: stamp GOLD E369-81CF-0464-5E3D
 TEST_F(SafeWifiFixture, ShortPassphraseIsRefused)
 {
     storeSsid(boot_shell_test::kTestSsid);
@@ -160,7 +160,7 @@ TEST_F(SafeWifiFixture, ShortPassphraseIsRefused)
     EXPECT_EQ(credentials.error(), CredError::PassphraseTooShort);
 }
 
-// uses-cert: stamp GOLD 9A62-B494-B418-90D2
+// uses-cert: stamp GOLD 6F7E-9356-A3A5-1BA7
 TEST_F(SafeWifiFixture, UnopenableNamespaceIsUnavailable)
 {
     storeValidPair();
@@ -172,7 +172,7 @@ TEST_F(SafeWifiFixture, UnopenableNamespaceIsUnavailable)
     EXPECT_EQ(credentials.error(), CredError::StoreUnavailable);
 }
 
-// uses-cert: stamp GOLD B1D7-743A-3CC7-ED26
+// uses-cert: stamp GOLD D1BC-0208-F3E4-A361
 TEST_F(SafeWifiFixture, UnreadableValueIsUnavailable)
 {
     storeValidPair();
@@ -184,7 +184,7 @@ TEST_F(SafeWifiFixture, UnreadableValueIsUnavailable)
     EXPECT_EQ(credentials.error(), CredError::StoreUnavailable);
 }
 
-// uses-cert: stamp GOLD 5A84-E73E-339E-B849
+// uses-cert: stamp GOLD 6E8C-D111-FD4B-DB65
 TEST_F(SafeWifiFixture, ReadOpensOnlyTheSafeNamespaceReadOnlyAndWritesNothing)
 {
     storeValidPair();
@@ -199,7 +199,7 @@ TEST_F(SafeWifiFixture, ReadOpensOnlyTheSafeNamespaceReadOnlyAndWritesNothing)
     EXPECT_TRUE(nvs_.state.openSessions.empty());
 }
 
-// uses-cert: stamp GOLD BB07-64A1-A61B-9ED0
+// uses-cert: stamp GOLD A66E-4F0B-1943-938D
 TEST_F(SafeWifiFixture, SessionIsClosedWhenTheValueIsRefused)
 {
     storeSsid(textOfLength(boot::kWifiSsidMaxBytes + 1));

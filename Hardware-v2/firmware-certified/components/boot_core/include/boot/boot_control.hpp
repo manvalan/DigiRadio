@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B8BC-4A9D-5E3D-7F11
+// uses-cert: stamp-file GOLD 13CD-B0DE-2CB9-3FE5
 /// @file
 /// Interface that chooses which image the board boots and confirms it.
 #pragma once
@@ -14,7 +14,7 @@ namespace boot {
 
 /// Commands that decide the next boot and the fate of the running image.
 /// The safe slot is never erased or written through this interface.
-// uses-cert: stamp GOLD 37EA-6F66-4265-F34E
+// uses-cert: stamp GOLD FE99-48B6-4229-6894
 class IBootControl {
 public:
     /// Lets the concrete control release its resources.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7147-A779-1DCB-6321
+// uses-cert: stamp-file GOLD 1222-37FA-B688-F32F
 /// @file
 /// Driver of the BQ25896 charger: safe charge configuration and status.
 #pragma once
@@ -36,7 +36,7 @@ enum class BootIdentity : std::uint8_t {
 };
 
 /// What the charger reported after it was configured.
-// uses-cert: stamp GOLD DD84-0E6D-3842-D8CD
+// uses-cert: stamp GOLD EAF1-E45B-D423-43FB
 struct StartupReport {
     /// Whether the watchdog had expired before the configuration.
     WatchdogHistory watchdog;
@@ -65,16 +65,16 @@ enum class ChargeEnable : std::uint8_t {
 /// the chip did not do what the driver asked. A chip whose REG14 does not
 /// name a BQ25896, or cannot be read, is never written: not even to turn
 /// the charge off.
-// uses-cert: stamp GOLD DBB3-F1C4-970D-BBE7
+// uses-cert: stamp GOLD 93AA-FBDE-7E92-C119
 class Bq25896 {
 public:
     /// Uses the bus without talking to the charger yet.
-    // uses-cert: stamp GOLD 0F45-F28B-CF13-B194
+    // uses-cert: stamp GOLD 5280-0ACB-F751-9307
     explicit Bq25896(platform::II2cBus& bus) noexcept : io_{bus} {}
 
     /// Whether REG14 has named a BQ25896. It talks to no chip and may be
     /// called from any task.
-    // uses-cert: stamp GOLD F9B8-AF7E-1A35-3B4B
+    // uses-cert: stamp GOLD 4C0D-58BC-EE64-89C4
     [[nodiscard]] ChargerIdentity identity() const noexcept
     {
         return io_.identity();
@@ -83,7 +83,7 @@ public:
     /// The identity at the end of the first configureSafeCharge(), kept
     /// until restart: a later read of REG14 does not change it. It talks to
     /// no chip and may be called from any task.
-    // uses-cert: stamp GOLD 046C-98F1-9FC1-619D
+    // uses-cert: stamp GOLD 3C60-16BF-7A11-9C4F
     [[nodiscard]] BootIdentity bootIdentity() const noexcept
     {
         return bootIdentity_.load();
@@ -126,7 +126,7 @@ public:
     chargeVoltageLimit();
 
     /// The ADC of this charger, over the same identified register access.
-    // uses-cert: stamp GOLD F9AB-D7DF-E5FE-9EB4
+    // uses-cert: stamp GOLD C241-3643-FE93-94FC
     [[nodiscard]] Bq25896Adc adc() noexcept { return Bq25896Adc{io_}; }
 
 private:

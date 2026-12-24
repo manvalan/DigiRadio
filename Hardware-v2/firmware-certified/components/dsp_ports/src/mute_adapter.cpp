@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B07A-376B-60C8-0AB5
+// uses-cert: stamp-file GOLD F2FC-3FB7-E5E2-4386
 /// @file
 /// Mute of the services over the DSP source mute.
 
@@ -9,20 +9,20 @@
 
 namespace dsp_ports {
 
-// uses-cert: stamp GOLD B0DF-8A9A-7709-69F5
+// uses-cert: stamp GOLD 3B71-E4E0-F053-6969
 std::expected<void, svc::SourceError> MuteAdapter::mute()
 {
     return send(dsp::Mute{}, svc::SourceError::MuteFailed);
 }
 
-// uses-cert: stamp GOLD EC28-FCEE-3F3E-B739
+// uses-cert: stamp GOLD 2874-2E08-ED59-3D2C
 std::expected<void, svc::SourceError> MuteAdapter::unmute()
 {
     return send(dsp::Unmute{}, svc::SourceError::UnmuteFailed);
 }
 
 /// Carries out the command; a missing supply is told apart from the rest.
-// uses-cert: stamp GOLD 1107-A2BE-0D64-D649
+// uses-cert: stamp GOLD EDD3-D8E0-94C5-C6C1
 std::expected<void, svc::SourceError> MuteAdapter::send(
     dsp::AudioCommand command, svc::SourceError otherwise)
 {

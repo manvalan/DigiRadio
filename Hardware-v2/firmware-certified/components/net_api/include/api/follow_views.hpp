@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 35AB-420D-46D0-4706
+// uses-cert: stamp-file GOLD F139-6A05-F0D1-6F06
 /// @file
 /// The alternate frequency following and the signal quality as the HTTP
 /// layer sees them.
@@ -19,7 +19,7 @@ namespace api {
 enum class AfFollow : std::uint8_t { Enabled, Disabled };
 
 /// Intervals between two tries to return to DAB.
-// uses-cert: stamp GOLD 9099-322A-660B-B6A4
+// uses-cert: stamp GOLD 7981-A77B-BAF5-83F8
 struct DabReturnRange {
     /// Never tries.
     static constexpr core::Delay<svc::minute> kMin{0};
@@ -32,7 +32,7 @@ using DabReturnInterval =
     core::Bounded<core::Delay<svc::minute>, DabReturnRange>;
 
 /// What a request changes; it holds at least one of the two.
-// uses-cert: stamp GOLD 2B84-B9A3-29F7-5E83
+// uses-cert: stamp GOLD DE8D-37A4-9901-E291
 struct AfSettings {
     /// Following on or off.
     std::optional<AfFollow> follow{};
@@ -41,7 +41,7 @@ struct AfSettings {
 };
 
 /// How often the radio looked for a better frequency and how often it moved.
-// uses-cert: stamp GOLD 0CC0-3180-4FFF-AD2D
+// uses-cert: stamp GOLD 0D97-4DBE-305C-6013
 struct AfCounts {
     /// Searches made.
     std::uint32_t hunts = 0;
@@ -50,7 +50,7 @@ struct AfCounts {
 };
 
 /// The last change of frequency.
-// uses-cert: stamp GOLD CC10-0F37-1B59-5B0A
+// uses-cert: stamp GOLD 8696-AC38-CA05-9E14
 struct AfHop {
     /// Frequency left.
     core::Frequency<core::kHz> from{0};
@@ -62,7 +62,7 @@ struct AfHop {
 enum class FmFallback : std::uint8_t { None, OnFm };
 
 /// The return from the FM fallback to DAB.
-// uses-cert: stamp GOLD CD9F-448B-3507-5389
+// uses-cert: stamp GOLD 9CCA-8265-97FA-5CF1
 struct DabReturnState {
     /// Interval between two tries.
     DabReturnInterval interval =
@@ -74,7 +74,7 @@ struct DabReturnState {
 };
 
 /// The counters of the following.
-// uses-cert: stamp GOLD 61F2-D24D-8277-9864
+// uses-cert: stamp GOLD FC08-0662-3A16-FC7F
 struct AfStatsView {
     /// Following on or off.
     AfFollow follow = AfFollow::Disabled;
@@ -98,7 +98,7 @@ enum class SignalGrade : std::uint8_t { None, Poor, Fair, Good, Excellent };
 enum class FicState : std::uint8_t { Readable, Unreadable };
 
 /// What only DAB measures; each value is absent in FM.
-// uses-cert: stamp GOLD E40C-D450-B80B-7DF8
+// uses-cert: stamp GOLD 6543-4419-E75C-BFF9
 struct DabReception {
     /// Quality of the fast information channel.
     std::optional<core::Ratio<core::percent>> ficQuality{};
@@ -110,7 +110,7 @@ struct DabReception {
 
 /// The quality of the signal last measured. The app requires the level and
 /// the signal to noise ratio: a port gives them whenever it knows them.
-// uses-cert: stamp GOLD 1287-CDF7-B947-6498
+// uses-cert: stamp GOLD 56CC-2BCA-3482-BC59
 struct SignalQualityView {
     /// Band measured.
     TunerBand band = TunerBand::Fm;

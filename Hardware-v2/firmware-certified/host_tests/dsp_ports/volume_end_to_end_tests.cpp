@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 665D-3FC0-6105-53E3
+// uses-cert: stamp-file GOLD 9E11-275F-EFC7-2D7F
 /// @file
 /// The volume port against the real DSP task tick on a fake chip, each in
 /// its own thread. Also run under ThreadSanitizer.
@@ -18,11 +18,11 @@
 namespace {
 
 /// The DSP task in its own thread, over a chip that has been ticked once.
-// uses-cert: stamp GOLD 4A11-4F3D-91FE-BD56
+// uses-cert: stamp GOLD 538F-D636-B5DE-81F1
 class TickingDsp {
 public:
     /// Ticks once, then keeps ticking.
-    // uses-cert: stamp GOLD 2C1C-322A-F55B-05E9
+    // uses-cert: stamp GOLD A76B-EC7B-D9E4-E6BA
     explicit TickingDsp(dsp::test::TaskBench& bench)
     {
         bench.task.tick();
@@ -35,7 +35,7 @@ public:
     }
 
     /// Stops the task; the bench may then be read.
-    // uses-cert: stamp GOLD E383-8A68-E52C-BA35
+    // uses-cert: stamp GOLD 0BD1-D567-49DE-CD14
     void stop()
     {
         thread_.request_stop();
@@ -47,14 +47,14 @@ private:
 };
 
 /// The word a cell of the chip holds.
-// uses-cert: stamp GOLD 21C6-9678-DB8B-CA18
+// uses-cert: stamp GOLD 1F6C-69C4-DB56-096D
 std::int32_t wordIn(dsp::test::TaskBench& bench, std::uint16_t cell)
 {
     return dsp::readCellWord(bench.board.bus, cell).value();
 }
 
 /// What a set answers, and how many actions on the board it caused.
-// uses-cert: stamp GOLD F01F-5467-D88E-2C1C
+// uses-cert: stamp GOLD D845-7417-0AC1-1A63
 std::pair<std::expected<void, svc::VolumeError>, std::size_t> setOn(
     dsp::test::TaskBench& bench)
 {
@@ -67,7 +67,7 @@ std::pair<std::expected<void, svc::VolumeError>, std::size_t> setOn(
 }
 
 /// Sets two levels in turn, many times.
-// uses-cert: stamp GOLD A6F2-2834-64DC-792A
+// uses-cert: stamp GOLD 5CB7-806E-27D4-576E
 void setRepeatedly(svc::IVolume& volume)
 {
     for (std::size_t i = 0; i < dsp_ports::test::kConcurrentSets; ++i) {
@@ -80,7 +80,7 @@ void setRepeatedly(svc::IVolume& volume)
 
 /// The radio starts silent; a set raises both channels to the word of the
 /// level and, with the loudness off, leaves the loudness cell alone.
-// uses-cert: stamp GOLD A323-C9EE-22F8-4C48
+// uses-cert: stamp GOLD 0D87-C233-DC1A-C6B4
 TEST(VolumeEndToEnd, RaisesTheSilentChipToTheLevel)
 {
     dsp::test::TaskBench bench;
@@ -99,7 +99,7 @@ TEST(VolumeEndToEnd, RaisesTheSilentChipToTheLevel)
 }
 
 /// Without the analog supply a set is refused and the chip left alone.
-// uses-cert: stamp GOLD 872E-4143-7D4C-CEFD
+// uses-cert: stamp GOLD 989D-5886-ADD1-26F5
 TEST(VolumeEndToEnd, RefusesWithoutSupply)
 {
     dsp::test::TaskBench bench;
@@ -111,7 +111,7 @@ TEST(VolumeEndToEnd, RefusesWithoutSupply)
 
 /// While the program does not run a set is refused without touching the
 /// bus. The task answers Unhealthy then, so the port says Failed.
-// uses-cert: stamp GOLD F527-CA44-E08D-6927
+// uses-cert: stamp GOLD 53A6-9FB3-0381-94B8
 TEST(VolumeEndToEnd, RefusesWhileNotRunning)
 {
     dsp::test::TaskBench bench;
@@ -123,7 +123,7 @@ TEST(VolumeEndToEnd, RefusesWhileNotRunning)
 }
 
 /// Two tasks, such as HTTP and an alarm, may set the volume at once.
-// uses-cert: stamp GOLD 5C10-CEDB-366D-5F97
+// uses-cert: stamp GOLD 6D91-0592-121F-E344
 TEST(VolumeEndToEnd, ServesTwoTasksAtOnce)
 {
     dsp::test::TaskBench bench;

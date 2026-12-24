@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AF5B-BE17-1E9B-62C0
+// uses-cert: stamp-file GOLD 4D5B-7A0C-64B5-19B3
 /// @file
 /// Host tests of the read instructions of the 25AA1024.
 
@@ -15,7 +15,7 @@ namespace {
 using dsp::test::Buffer;
 
 /// A chip and its driver.
-// uses-cert: stamp GOLD 5B59-6BF4-D22A-40FD
+// uses-cert: stamp GOLD AF42-D884-9987-D1C9
 struct Chip {
     dsp::test::FakeU14Link link;
     dsp::Eeprom25aa1024 eeprom{link};
@@ -24,7 +24,7 @@ struct Chip {
 }  // namespace
 
 /// RDID is 0xAB with three dummy bytes; the status instruction is one byte.
-// uses-cert: stamp GOLD 0DC7-35D7-D2C9-8986
+// uses-cert: stamp GOLD 5BF7-E824-A7EC-86A3
 TEST(Eeprom25aa1024, AsksForSignatureAndStatus)
 {
     Chip chip;
@@ -38,7 +38,7 @@ TEST(Eeprom25aa1024, AsksForSignatureAndStatus)
 }
 
 /// A silent line gives a signature that is not recognised.
-// uses-cert: stamp GOLD EF24-6F7E-DFBE-D510
+// uses-cert: stamp GOLD 27CF-F749-92EB-F0D5
 TEST(Eeprom25aa1024, ASilentChipIsNotRecognised)
 {
     Chip chip;
@@ -54,7 +54,7 @@ TEST(Eeprom25aa1024, ASilentChipIsNotRecognised)
 }
 
 /// A read sends 0x03 and the 24-bit address, high byte first.
-// uses-cert: stamp GOLD 8242-5CF3-DA31-68E7
+// uses-cert: stamp GOLD 2676-0978-25ED-85C3
 TEST(Eeprom25aa1024, ReadsFromAnAddress)
 {
     Chip chip;
@@ -67,7 +67,7 @@ TEST(Eeprom25aa1024, ReadsFromAnAddress)
 }
 
 /// A failed transaction is an error, never a value.
-// uses-cert: stamp GOLD 38F1-5FBB-FA8E-1BDA
+// uses-cert: stamp GOLD B3AA-FAAD-7C11-9F7C
 TEST(Eeprom25aa1024, ABusErrorIsReported)
 {
     Chip chip;

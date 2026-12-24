@@ -1,11 +1,11 @@
-// uses-cert: stamp-file GOLD CE86-6FD2-924D-CE68
+// uses-cert: stamp-file GOLD 553F-9A67-8C22-7F7E
 /// @file
 /// Order of the power start-up.
 #include "power/power_boot.hpp"
 
 namespace power {
 
-// uses-cert: stamp GOLD 567A-925D-67B7-2A9F
+// uses-cert: stamp GOLD C3E2-E63E-F2BB-D7B3
 platform::PlatformResult<StartupReport> PowerBoot::run()
 {
     const platform::PlatformStatus safe = parts_.gate.bootSafe();

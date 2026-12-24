@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 03F6-45E8-F370-2A3D
+// uses-cert: stamp-file GOLD 614B-24BE-A995-3C54
 /// @file
 /// The playback memory behind a mutex, for the tasks that share it.
 #pragma once
@@ -17,7 +17,7 @@
 namespace svc_shell {
 
 /// svc::PlaybackMemory made safe between the HTTP and the services tasks.
-// uses-cert: stamp GOLD 6395-2617-4EBE-70D9
+// uses-cert: stamp GOLD 77DE-A50C-BCE4-E69D
 class LockedPlaybackMemory final : public svc::IListenerChoice,
                                    public svc::IPlaybackView {
 public:

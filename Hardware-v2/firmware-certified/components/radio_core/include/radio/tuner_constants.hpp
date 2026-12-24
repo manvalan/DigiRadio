@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 09E7-5EA7-5BFA-3910
+// uses-cert: stamp-file GOLD 5039-FAAE-317D-5C56
 /// @file
 /// Times and sizes of the FM and DAB tuners. Nothing else in the tuners
 /// holds a number.

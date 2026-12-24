@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5C02-EA96-2D8F-8A27
+// uses-cert: stamp-file GOLD 0CAD-637D-F856-B9E6
 /// @file
 /// What the charge keeper decided at its last round, and why.
 #pragma once
@@ -35,7 +35,7 @@ enum class ChargeHoldReason : std::uint8_t {
 };
 
 /// Family of the counts of new start-ups of the charger.
-// uses-cert: stamp GOLD B010-AA79-EFE2-D811
+// uses-cert: stamp GOLD 5642-15C5-673A-F0B7
 struct ReapplyTag {
     /// Width of the count.
     using Rep = std::uint32_t;
@@ -57,7 +57,7 @@ enum class ChargeState : std::uint8_t {
 
 /// The outcome of one round of the keeper. By default, before the first
 /// round, nothing is known of the charge.
-// uses-cert: stamp GOLD D42B-58FF-E605-34E9
+// uses-cert: stamp GOLD 882D-B4F1-22B7-7D2C
 struct ChargeDecision {
     /// CHG_CONFIG after the round.
     ChargeState state{ChargeState::Unknown};

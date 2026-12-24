@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CBC5-C32B-465E-5B49
+// uses-cert: stamp-file GOLD 6C9D-ED0A-3B6F-EED2
 /// @file
 /// Marker that identifies a safe image and the bounds of its search.
 #pragma once

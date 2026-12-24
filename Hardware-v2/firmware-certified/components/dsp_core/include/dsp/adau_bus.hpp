@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9ED1-4552-7024-5FF2
+// uses-cert: stamp-file GOLD 0BFA-3364-54EC-ABBC
 /// @file
 /// Port to the ADAU1452 SPI slave port.
 #pragma once
@@ -13,7 +13,7 @@ namespace dsp {
 
 /// Transfers on the chip. One call is one transfer: the header of spiHeader()
 /// followed by the data, built by the adapter.
-// uses-cert: stamp GOLD 9A3F-2E49-7809-E4A8
+// uses-cert: stamp GOLD 9AC5-8E00-29F3-B35B
 class IAdauBus {
 public:
     /// Lets the concrete bus release its resources.

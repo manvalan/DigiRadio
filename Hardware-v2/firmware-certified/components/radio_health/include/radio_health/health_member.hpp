@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4FAB-E271-214B-75A0
+// uses-cert: stamp-file GOLD 3336-774C-8079-3AC3
 /// @file
 /// The "radio" member of the health card, written from the radio health.
 #pragma once

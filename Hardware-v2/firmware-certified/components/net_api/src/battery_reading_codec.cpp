@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EC02-6502-900C-9EED
+// uses-cert: stamp-file GOLD 5195-1647-794F-F465
 /// @file
 /// Writes the battery reading.
 
@@ -38,7 +38,7 @@ constexpr auto kChargeFaultWords = std::to_array<std::string_view>(
      tokens::kSafetyTimer});
 
 /// "present", or why the gauge gave nothing.
-// uses-cert: stamp GOLD 1062-CF12-4351-51FE
+// uses-cert: stamp GOLD 50C4-E169-47D8-3BD9
 std::string_view gaugeWord(const power::PowerStatus& status) noexcept
 {
     if (status.gauge == power::GaugePresence::Present) {
@@ -57,7 +57,7 @@ std::string_view gaugeWord(const power::PowerStatus& status) noexcept
 }
 
 /// The members the gauge gives.
-// uses-cert: stamp GOLD BF83-9D58-B0F7-DEB1
+// uses-cert: stamp GOLD C119-8B31-CBCA-5227
 void addGauge(JsonBuilder& body, const power::PowerStatus& status,
               const std::optional<power::FullCharge>& full)
 {
@@ -76,7 +76,7 @@ void addGauge(JsonBuilder& body, const power::PowerStatus& status,
 }
 
 /// The members of a finished conversion.
-// uses-cert: stamp GOLD D7FA-3BF9-4346-3CD2
+// uses-cert: stamp GOLD 1D6D-D150-981B-208A
 void addMeasurements(JsonBuilder& body, const power::ChargerReading& reading)
 {
     if (!reading.measured) {
@@ -92,7 +92,7 @@ void addMeasurements(JsonBuilder& body, const power::ChargerReading& reading)
 }
 
 /// Adds the word of a value that has one.
-// uses-cert: stamp GOLD 2F61-41C9-F101-D1E5
+// uses-cert: stamp GOLD DBEE-2A04-6EBB-A274
 void addWord(JsonArrayBuilder& list, std::string_view word)
 {
     if (!word.empty()) {
@@ -101,7 +101,7 @@ void addWord(JsonArrayBuilder& list, std::string_view word)
 }
 
 /// The names of the faults of one answer of REG0C.
-// uses-cert: stamp GOLD 6521-842D-297C-A263
+// uses-cert: stamp GOLD EB06-3352-7701-A998
 JsonArrayBuilder faultNames(const power::FaultSet& faults)
 {
     using power::FaultState;
@@ -123,7 +123,7 @@ JsonArrayBuilder faultNames(const power::FaultSet& faults)
 }
 
 /// The members the charger gives.
-// uses-cert: stamp GOLD A0BB-B2CF-699A-63DF
+// uses-cert: stamp GOLD 193E-08B9-F41F-C383
 void addCharger(JsonBuilder& body, const power::ChargerReading& reading)
 {
     if (reading.vbus) {
@@ -145,7 +145,7 @@ void addCharger(JsonBuilder& body, const power::ChargerReading& reading)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 9929-CA10-3BB5-4A9E
+// uses-cert: stamp GOLD D212-B765-7E3A-A55F
 std::string serializeBattery(const BatteryAnswer& answer)
 {
     JsonBuilder body;

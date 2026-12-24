@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6EAE-088C-AEDD-C2A0
+// uses-cert: stamp-file GOLD 37B3-326D-BCF2-7952
 /// @file
 /// Volume, mute and source as the chip holds them.
 
@@ -15,7 +15,7 @@ namespace dsp {
 namespace {
 
 /// The source a selector word names.
-// uses-cert: stamp GOLD 5A97-0277-2028-5359
+// uses-cert: stamp GOLD AB56-A748-0FBB-72AB
 std::expected<SourceIndex, DspError> toSource(std::int32_t word)
 {
     if (word < static_cast<std::int32_t>(SourceIndex::Radio)
@@ -26,7 +26,7 @@ std::expected<SourceIndex, DspError> toSource(std::int32_t word)
 }
 
 /// True when both source mute cells hold the closed word.
-// uses-cert: stamp GOLD 3492-1138-E346-90FA
+// uses-cert: stamp GOLD 1C7C-2A49-8974-324B
 std::expected<bool, DspError> readMuted(IAdauBus& bus)
 {
     return readCellWord(bus, kSourceMuteCells.left)
@@ -39,7 +39,7 @@ std::expected<bool, DspError> readMuted(IAdauBus& bus)
 }
 
 /// Adds mute and source to the volume already read.
-// uses-cert: stamp GOLD 3DE4-FC04-FDD7-F151
+// uses-cert: stamp GOLD C21D-121E-D52D-275E
 std::expected<AudioSettings, DspError> readWith(IAdauBus& bus, double db)
 {
     return readMuted(bus).and_then([&bus, db](bool muted) {
@@ -53,7 +53,7 @@ std::expected<AudioSettings, DspError> readWith(IAdauBus& bus, double db)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 3D98-BACB-A42F-B58B
+// uses-cert: stamp GOLD 31B9-37A9-73FA-5759
 std::expected<AudioSettings, DspError> readAudioSettings(IAdauBus& bus)
 {
     return readMasterVolume(bus).and_then(

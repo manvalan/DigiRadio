@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 16E6-2C6E-CDEA-A87E
+// uses-cert: stamp-file GOLD 52A6-ED06-E719-7DD9
 /// @file
 /// Seam to the pads of U3, which come out of reset as JTAG lines.
 #pragma once
@@ -9,7 +9,7 @@
 namespace storage {
 
 /// The four pads wired to U3.
-// uses-cert: stamp GOLD 67ED-4935-F029-D88B
+// uses-cert: stamp GOLD FBC2-4881-511C-AF58
 class IU3Pads {
 public:
     /// Lets the concrete object release its resources.
