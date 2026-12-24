@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A70E-64D2-D3DF-7246
+// uses-cert: stamp-file GOLD E649-65C6-45EB-7DE6
 /// @file
 /// Acts on a critical battery: mute, then the analog off command.
 #pragma once
@@ -55,7 +55,7 @@ struct BatteryListeners {
 /// policy asks for it; the gate is closed during an update and during the
 /// first kTrialShutdownGuard of an image in trial. It never powers anything
 /// on.
-// uses-cert: stamp GOLD FF5E-C96A-C0B4-42CE
+// uses-cert: stamp GOLD 2D5A-BC59-002F-9575
 class BatteryCutoff {
 public:
     /// Takes its parts without touching them.
@@ -70,13 +70,17 @@ private:
     /// Mute, then analog off, unless an update or nothing to shut.
     void shutDown(core::Instant<core::ms> now);
 
-    /// Gives the round to the policy and switches off when it asks.
-    void switchOffIfDue(power::BatteryState state,
+    /// Closes the BATFET on a round with input, gives the round to the
+    /// policy and switches off when it asks.
+    void switchOffIfDue(const power::PowerStatus& status,
+                        power::BatteryState state,
                         core::Instant<core::ms> now);
 
-    /// Whether an update or a young image in trial forbids the shutdown.
+    /// Open only for a critical battery, without an update, on a confirmed
+    /// image or one in trial past kTrialShutdownGuard; the image is asked
+    /// last, and any other answer of it closes the gate.
     [[nodiscard]] power::ShutdownGate gate(
-        core::Instant<core::ms> now) const;
+        power::BatteryState state, core::Instant<core::ms> now) const;
 
     CutoffPorts ports_;
     AnalogOffPath path_;

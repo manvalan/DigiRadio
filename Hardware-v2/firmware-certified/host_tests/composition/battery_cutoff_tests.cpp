@@ -1,7 +1,10 @@
-// uses-cert: stamp-file GOLD 34C5-CC08-173E-D10A
+// uses-cert: stamp-file GOLD 965A-6BC1-07E1-3F37
 /// @file
 /// Host tests of the low battery on the power side: a falling gauge, mute
 /// before the analog off, the cases without action, the refused power-on.
+
+#include <algorithm>
+#include <cstddef>
 
 #include <gtest/gtest.h>
 
@@ -440,4 +443,47 @@ TEST(BatteryShutdown, AShipModeThatFailsSleepsAnHour)
     shut.rig.run(power_test::kSecondsBeforeShutdown + 1);
     ASSERT_EQ(shut.fakes.power.sleeps.size(), 1U);
     EXPECT_EQ(shut.fakes.power.sleeps.front(), power::kShutdownRetrySleep);
+}
+
+// uses-cert: stamp GOLD C038-8D2F-F647-6337
+TEST(BatteryShutdown, TheCauseIsWrittenBeforeTheShipMode)
+{
+    ShutdownRig shut;
+    const auto& writes = shut.rig.chips.chargerBus.writes();
+    std::size_t writesAtRecord = 0;
+    shut.fakes.record.onRecord = [&writes, &writesAtRecord] {
+        writesAtRecord = writes.size();
+    };
+    shut.fall();
+    shut.rig.run(power_test::kSecondsBeforeShutdown + 1);
+    ASSERT_EQ(shut.fakes.power.sleeps.size(), 1U);
+    const auto first = std::ranges::find_if(writes, [](const auto& write) {
+        return write.reg == power::kRegMiscOperation;
+    });
+    ASSERT_NE(first, writes.end());
+    EXPECT_GE(static_cast<std::size_t>(first - writes.begin()),
+              writesAtRecord);
+}
+
+// uses-cert: stamp GOLD F0DC-CC68-1664-D650
+TEST(BatteryShutdown, AnInputClosesAShipModeLeftArmed)
+{
+    ShutdownRig shut;
+    shut.rig.chips.chargerBus.setByte(power::kRegMiscOperation,
+                                      power_test::kMiscDelayedShipByte);
+    shut.rig.plugUsb();
+    powerOn(shut.rig);
+    EXPECT_EQ(shut.rig.chips.chargerBus.byteAt(power::kRegMiscOperation),
+              power_test::kMiscDelayKeptByte);
+    EXPECT_TRUE(shut.fakes.power.sleeps.empty());
+}
+
+// uses-cert: stamp GOLD B364-4545-C048-1C22
+TEST(BatteryShutdown, AnUnknownImageStateNeverSwitchesOff)
+{
+    ShutdownRig shut;
+    shut.fakes.image.state = boot::BootImageState::Other;
+    shut.fall();
+    shut.rig.run(power_test::kSecondsLong + power_test::kSecondsLong);
+    EXPECT_TRUE(shut.fakes.power.sleeps.empty());
 }

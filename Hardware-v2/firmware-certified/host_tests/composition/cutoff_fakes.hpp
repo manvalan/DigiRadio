@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 88D0-2681-38EB-500E
+// uses-cert: stamp-file GOLD 4879-D401-80DA-E70C
 /// @file
 /// Test doubles of what the battery cut-off acts on: the standby and the
 /// state of the update.
 #pragma once
 
 #include <expected>
+#include <functional>
 #include <vector>
 
 #include "boot/wifi_roaming.hpp"
@@ -66,18 +67,23 @@ public:
 };
 
 /// Record of the cause that keeps it in memory, or fails.
-// uses-cert: stamp GOLD 8A18-D514-78E2-F996
+// uses-cert: stamp GOLD 8162-7B79-CE01-0890
 class FakeShutdownRecord final : public power::IShutdownRecord {
 public:
     /// Causes recorded, oldest first.
     std::vector<power::ShutdownCause> causes;
     /// Whether the writes fail.
     bool failing = false;
+    /// Called at each record, before it returns; nothing when empty.
+    std::function<void()> onRecord;
 
-    // uses-cert: stamp GOLD B3FC-9593-24CB-0EDB
+    // uses-cert: stamp GOLD 75A6-3FA9-4CC6-DD3B
     platform::PlatformStatus record(power::ShutdownCause cause) override
     {
         causes.push_back(cause);
+        if (onRecord) {
+            onRecord();
+        }
         if (failing) {
             return std::unexpected(platform::PlatformError::Driver);
         }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2660-3C5B-3143-2712
+// uses-cert: stamp-file GOLD D45A-3A0F-9540-59F1
 /// @file
 /// The end of the board on a critical battery: the cause, the ship mode,
 /// then the sleep of the ESP32.
@@ -37,8 +37,11 @@ enum class ShutdownStep : std::uint8_t {
 /// Runs once: writes the cause (a failed write does not keep the cell
 /// draining), arms the ship mode with its delay, then puts the ESP32 to
 /// sleep for kShipSettleSleep; when the ship mode cannot be written it
-/// sleeps for kShutdownRetrySleep instead.
-// uses-cert: stamp GOLD D959-DA2B-289D-1B6B
+/// sleeps for kShutdownRetrySleep instead. When the charger reads an input,
+/// or cannot read it, right before a write of REG09, nothing more is
+/// written, the cause is cleared and the board keeps running: the next
+/// round decides again.
+// uses-cert: stamp GOLD 9484-0C98-5BEF-CADE
 class OrderlyShutdown {
 public:
     /// Takes the charger and the ports without touching them.
@@ -55,6 +58,11 @@ public:
     /// Where the shutdown stands.
     // uses-cert: stamp GOLD 84C5-350A-6C7C-46B3
     [[nodiscard]] ShutdownStep step() const noexcept { return step_; }
+
+    /// Closes the BATFET again if a ship mode is still armed: called on
+    /// every round with an input, so the cell charges after an adapter
+    /// came in during the delay or the sleep.
+    void reconnect();
 
 private:
     power::Bq25896& charger_;
