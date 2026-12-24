@@ -910,6 +910,7 @@ add_executable(dsp_core_tests
   dsp_core/mixer_state_tests.cpp
   dsp_core/mixer_rules_tests.cpp
   dsp_core/mixer_chip_state_tests.cpp
+  dsp_core/mix_strips_tests.cpp
   dsp_core/trim_glide_tests.cpp
   dsp_core/adau_registers_tests.cpp
   dsp_core/dsp_service_start_tests.cpp
