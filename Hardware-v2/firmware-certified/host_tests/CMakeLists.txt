@@ -4407,6 +4407,7 @@ add_library(recovery_core
   ../components/recovery_core/src/install_journal.cpp
   ../components/recovery_core/src/install_gate.cpp
   ../components/recovery_core/src/recovery_installer.cpp
+  ../components/recovery_core/src/install_timer.cpp
   ../components/recovery_core/src/interrupted_slot.cpp
   ../components/recovery_core/src/slot_preservation.cpp)
 target_include_directories(recovery_core PUBLIC
@@ -4451,6 +4452,12 @@ add_executable(install_restore_tests
 target_link_libraries(install_restore_tests PRIVATE recovery_core
   GTest::gtest_main)
 add_test(NAME install_restore_tests COMMAND install_restore_tests)
+
+add_executable(install_deadline_tests
+  recovery_core/install_deadline_tests.cpp)
+target_link_libraries(install_deadline_tests PRIVATE recovery_core
+  GTest::gtest_main)
+add_test(NAME install_deadline_tests COMMAND install_deadline_tests)
 
 add_executable(install_cut_tests recovery_core/install_cut_tests.cpp)
 target_link_libraries(install_cut_tests PRIVATE recovery_core
@@ -4520,6 +4527,14 @@ target_include_directories(recovery_job_tests PRIVATE platform_core
 target_link_libraries(recovery_job_tests PRIVATE recovery_shell
   GTest::gtest_main)
 add_test(NAME recovery_job_tests COMMAND recovery_job_tests)
+
+add_executable(recovery_worker_tests
+  recovery_shell/recovery_worker_tests.cpp)
+target_include_directories(recovery_worker_tests PRIVATE platform_core
+  power_core boot_shell)
+target_link_libraries(recovery_worker_tests PRIVATE recovery_shell
+  net_shell_logic boot_shell_fakes GTest::gtest_main Threads::Threads)
+add_test(NAME recovery_worker_tests COMMAND recovery_worker_tests)
 
 add_executable(recovery_periodic_tests
   recovery_shell/recovery_periodic_tests.cpp)

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9EDB-A2A4-52EF-FD2D
+// uses-cert: stamp-file GOLD A6B3-A96C-5418-FF5A
 /// @file
 /// The installation as the health card names it.
 
@@ -67,4 +67,16 @@ TEST(HealthInstallReport, TellsEveryContentOfTheSlot)
 
         EXPECT_EQ(cell.get().slot, slot);
     }
+}
+
+// uses-cert: stamp GOLD 2ED4-D003-EAA2-1C29
+TEST(HealthInstallReport, NamesAnInstallationThatTookTooLong)
+{
+    boot::InstallStatusCell cell;
+    recovery_shell::HealthInstallReport report{cell};
+
+    report.onInstall({recovery::InstallStage::Retrying,
+                      recovery::InstallRefusal::Deadline, std::nullopt});
+
+    EXPECT_EQ(cell.get().last, "deadline");
 }

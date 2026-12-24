@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 640A-1DEF-1A17-F360
+// uses-cert: stamp-file GOLD BFC6-744D-BCA4-38B3
 /// @file
 /// Every value of the installer of the recovery image.
 #pragma once
@@ -130,5 +130,13 @@ constexpr core::Delay<core::ms> kFetchRetry{30 * 60 * 1000};
 
 /// The wait after a write that left the slot touched: 30 minutes.
 constexpr core::Delay<core::ms> kTouchedRetry{30 * 60 * 1000};
+
+/// The longest an installation may take, from the last conditions before the
+/// download to the read back; a restore of the old image has as long again.
+/// The long worker is taken all that time. At worst: 3 min of download
+/// (its own limit), about 2 min to erase and 1 min to write 4 MB with a slow
+/// flash, under 1 min to copy the old image and read the slot back twice;
+/// 15 minutes is more than twice that.
+constexpr core::Delay<core::ms> kInstallDeadline{15 * 60 * 1000};
 
 }  // namespace recovery

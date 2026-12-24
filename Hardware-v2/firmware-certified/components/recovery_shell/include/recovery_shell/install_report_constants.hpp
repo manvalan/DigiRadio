@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1C1C-8B35-9B79-CF4F
+// uses-cert: stamp-file GOLD 46C8-400C-8473-BF99
 /// @file
 /// The names of the installation in the health card.
 #pragma once
@@ -15,6 +15,6 @@ constexpr auto kRefusalNames = std::to_array<std::string_view>(
      "no_network", "safe_switch", "already_installed",
      "attempts_exhausted", "target_production", "target_running",
      "retry_later", "download", "digest", "not_app", "no_image_digest",
-     "not_safe", "flash", "record", "backup"});
+     "not_safe", "flash", "record", "backup", "deadline"});
 
 }  // namespace recovery_shell

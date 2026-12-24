@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CEAE-9345-BDC1-1F87
+// uses-cert: stamp-file GOLD 5748-881C-089A-C789
 /// @file
 /// Values of the host tests of recovery_core.
 #pragma once
@@ -77,6 +77,9 @@ constexpr std::uint8_t kOneAttempt = 1;
 
 /// Every try allowed for one digest.
 constexpr std::uint8_t kAllAttempts = 3;
+
+/// Tries of a record with one left.
+constexpr std::uint8_t kTwoAttempts = 2;
 
 }  // namespace recovery_test
 

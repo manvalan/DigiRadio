@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 56C3-9F3F-3713-3BAB
+// uses-cert: stamp-file GOLD D4FF-EBCB-C01F-22A3
 /// @file
 /// Why the recovery image is not installed.
 #pragma once
@@ -59,7 +59,9 @@ enum class InstallRefusal : std::uint8_t {
     /// The record of the installation could not be saved.
     Record,
     /// The old image of the slot could not be kept, so nothing is erased.
-    Backup
+    Backup,
+    /// The installation took longer than it may.
+    Deadline
 };
 
 }  // namespace recovery

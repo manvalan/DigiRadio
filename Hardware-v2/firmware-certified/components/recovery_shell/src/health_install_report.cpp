@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7448-CC96-44BA-DD01
+// uses-cert: stamp-file GOLD A43E-1C05-35BC-3CAA
 /// @file
 /// From the values of the installer to their names.
 
@@ -14,7 +14,7 @@ namespace recovery_shell {
 namespace {
 
 static_assert(kRefusalNames.size() ==
-              std::to_underlying(recovery::InstallRefusal::Backup) + 1);
+              std::to_underlying(recovery::InstallRefusal::Deadline) + 1);
 /// The name at the position of the value.
 template <typename Enum, std::size_t Count>
 // uses-cert: stamp GOLD ED53-C560-525E-9CDF
