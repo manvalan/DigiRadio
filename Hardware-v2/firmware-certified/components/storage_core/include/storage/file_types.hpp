@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0524-6C3E-007D-F059
+// uses-cert: stamp-file GOLD 387E-650E-D8BD-7703
 /// @file
 /// Names, counts and outcomes of the files of the volume.
 #pragma once
@@ -27,6 +27,10 @@ enum class FsFileError : std::uint8_t {
     BufferTooSmall,
     /// The volume failed.
     Io,
+    /// A written file did not read back as it was written; it was dropped.
+    VerifyFailed,
+    /// A firmware update is running, so nothing is written.
+    OtaRunning,
 };
 
 /// What replace did.
