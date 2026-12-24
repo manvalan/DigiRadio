@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0717-6F7D-D7E7-436F
+// uses-cert: stamp-file GOLD 0D70-2AEC-8EF3-C181
 /// @file
 /// Writing a checked image into the slot, one operation at a time.
 #pragma once
@@ -15,11 +15,12 @@
 namespace recovery {
 
 /// Erases the slot block by block, writes the image from its second sector,
-/// writes the first sector last and reads the slot back. Until the first
+/// writes the first sector last and reads the slot back, byte for byte and
+/// as an image. Until the first
 /// sector is written the slot has no app descriptor and reads as empty.
 ///
 /// The entry and the bytes, which passed ImageCheck, outlive the writer.
-// uses-cert: stamp GOLD A53B-DBFF-F421-8628
+// uses-cert: stamp GOLD 9E0E-D223-800D-3F94
 class SlotImageWriter {
 public:
     /// Starts at the first erase.
@@ -36,6 +37,7 @@ private:
     [[nodiscard]] Outcome perform() const;
     [[nodiscard]] ISlotFlash::Result change() const;
     [[nodiscard]] Outcome readBack() const;
+    [[nodiscard]] Outcome readBackImage() const;
     [[nodiscard]] std::span<const std::byte> bodyPiece() const noexcept;
     void advance() noexcept;
     [[nodiscard]] std::size_t headLength() const noexcept;

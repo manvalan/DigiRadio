@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3EAC-C105-1C74-9DCA
+// uses-cert: stamp-file GOLD FE0B-DB5C-E4FC-A6DF
 /// @file
 /// Values of the host tests of recovery_core.
 #pragma once
@@ -154,6 +154,9 @@ constexpr std::size_t kSealingMove = 7;
 /// Offsets of the slot the writer must reach.
 constexpr core::Size<core::bytes> kChunk{0x10000};
 constexpr core::Size<core::bytes> kSector{0x1000};
+
+/// The smallest step between two places.
+constexpr core::Size<core::bytes> kOneByte{1};
 
 /// Length of the whole slot, as a count.
 constexpr std::size_t kSlotLength = 0x400000;

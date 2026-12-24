@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 29E5-3572-D4BA-E705
+// uses-cert: stamp-file GOLD 0623-BB3A-ABA7-B664
 /// @file
 /// Host tests of the writing of the recovery slot.
 
@@ -102,6 +102,45 @@ TEST(SlotImageWriter, ReportsAReadBackThatDiffers)
 
     ASSERT_FALSE(checked.has_value());
     EXPECT_EQ(checked.error(), InstallRefusal::Digest);
+}
+
+// uses-cert: stamp GOLD 7C09-EF0B-DDD9-1134
+TEST(SlotImageWriter, ReportsADifferenceTheImageDigestDoesNotSee)
+{
+    Bench bench;
+    bench.move(kSealingMove);
+    bench.flash.corrupt(bench.entry.size().value() - kOneByte);
+
+    const auto checked = bench.writer.step();
+
+    ASSERT_FALSE(checked.has_value());
+    EXPECT_EQ(checked.error(), InstallRefusal::Digest);
+}
+
+// uses-cert: stamp GOLD 2B0B-17B3-BE39-08D0
+TEST(SlotImageWriter, ReportsAnImageDigestThatIsNotTheDownloadedOne)
+{
+    Bench bench;
+    bench.move(kSealingMove);
+    bench.flash.report(fakeDigest(bench.image));
+
+    const auto checked = bench.writer.step();
+
+    ASSERT_FALSE(checked.has_value());
+    EXPECT_EQ(checked.error(), InstallRefusal::Digest);
+}
+
+// uses-cert: stamp GOLD 7B3D-C8EE-EF37-1929
+TEST(SlotImageWriter, ReportsAnImageDigestThatCannotBeRead)
+{
+    Bench bench;
+    bench.move(kSealingMove);
+    bench.flash.report(std::unexpected(recovery::SlotFlashError::Failed));
+
+    const auto checked = bench.writer.step();
+
+    ASSERT_FALSE(checked.has_value());
+    EXPECT_EQ(checked.error(), InstallRefusal::Flash);
 }
 
 // uses-cert: stamp GOLD CFE2-676C-F551-59F9

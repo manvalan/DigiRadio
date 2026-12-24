@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BBD5-34EA-AA57-9CBA
+// uses-cert: stamp-file GOLD C78A-6373-8BD0-FDA5
 /// @file
 /// Reading the conditions of an installation.
 
@@ -36,11 +36,11 @@ std::expected<void, InstallRefusal> InstallGate::checkTarget(
         .transform([](core::SlotIndex) {});
 }
 
-// uses-cert: stamp GOLD B289-83BD-F041-4190
+// uses-cert: stamp GOLD 620C-8A11-53CB-FF04
 std::optional<core::Sha256Digest> InstallGate::slotDigest(
     const ISlotFlash& flash, ImageSize length)
 {
-    const auto held = flash.digest(length);
+    const auto held = flash.fileDigest(length);
     if (!held) {
         return std::nullopt;
     }

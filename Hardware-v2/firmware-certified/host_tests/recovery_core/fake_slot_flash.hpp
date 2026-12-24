@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0C04-9BEC-F885-7FC7
+// uses-cert: stamp-file GOLD DFC1-D2C7-D8C5-FB8A
 /// @file
 /// A slot in memory that logs what was done to it.
 #pragma once
@@ -20,6 +20,20 @@ namespace recovery_test {
 enum class Move { Erase, Write };
 
 /// One logged operation.
+/// Bytes the digest of the image in memory speaks for.
+// uses-cert: stamp GOLD BD87-627B-9811-5839
+inline std::size_t coveredBytes(const Bytes& memory)
+{
+    std::size_t length = 0;
+    for (std::size_t index = kHighByte + 1; index > 0; --index) {
+        const auto at = kSegmentLengthAt + index - 1;
+        length = (length << kByteBits) +
+                 std::to_integer<std::size_t>(memory[at]);
+    }
+    const std::size_t end = kSegmentDataAt + length;
+    return end + kDigestLength / 2 - (end % (kDigestLength / 2));
+}
+
 // uses-cert: stamp GOLD 4F63-964D-D536-F63F
 struct Operation {
     /// The kind, where and how much.
@@ -35,7 +49,7 @@ struct Operation {
 };
 
 /// The recovery slot, 4 MB of memory.
-// uses-cert: stamp GOLD CD66-AEE8-5800-E501
+// uses-cert: stamp GOLD 08E2-0EEE-4FB6-0442
 class FakeSlotFlash final : public recovery::ISlotFlash {
 public:
     /// A slot that holds these bytes at its start.
@@ -68,9 +82,33 @@ public:
         return outcome();
     }
 
+    /// What esp_partition_get_sha256 would give: the digest of the image
+    /// found from its header, or what a test says instead.
+    // uses-cert: stamp GOLD 661A-773B-FDAA-CCA9
+    std::expected<core::Sha256Digest, recovery::SlotFlashError> imageDigest()
+        const override
+    {
+        if (reported_) {
+            return *reported_;
+        }
+        const std::size_t covered = coveredBytes(memory_);
+        if (covered > memory_.size()) {
+            return std::unexpected(recovery::SlotFlashError::Failed);
+        }
+        return fakeDigest(std::span(memory_).first(covered));
+    }
+
+    /// Makes imageDigest() answer this.
+    // uses-cert: stamp GOLD 0427-78E4-D8E8-4880
+    void report(const std::expected<core::Sha256Digest,
+                                    recovery::SlotFlashError>& answer)
+    {
+        reported_ = answer;
+    }
+
     /// The fake digest of the first bytes.
-    // uses-cert: stamp GOLD 2AAE-0AE5-5D35-5335
-    std::expected<core::Sha256Digest, recovery::SlotFlashError> digest(
+    // uses-cert: stamp GOLD 2241-0167-1FD7-3DA6
+    std::expected<core::Sha256Digest, recovery::SlotFlashError> fileDigest(
         recovery::ImageSize length) const override
     {
         const auto count = static_cast<std::size_t>(length.value().value());
@@ -129,6 +167,8 @@ private:
     Bytes memory_;
     std::vector<Operation> log_;
     bool broken_ = false;
+    std::optional<std::expected<core::Sha256Digest, recovery::SlotFlashError>>
+        reported_;
 };
 
 /// The recovery image a slot held before: a different, older one.
