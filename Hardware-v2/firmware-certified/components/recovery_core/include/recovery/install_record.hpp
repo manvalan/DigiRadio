@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B64C-DB1F-F1ED-D10A
+// uses-cert: stamp-file GOLD A7FD-BCCC-6C46-D723
 /// @file
 /// What is remembered of an installation across restarts.
 #pragma once
@@ -14,7 +14,8 @@ namespace recovery {
 /// The tries spent on one digest.
 using InstallAttempts = core::Bounded<std::uint8_t, InstallAttemptsRange>;
 
-/// Where an installation is.
+/// Where an installation is. In the record of a try that has not ended,
+/// Verified says the slot is untouched and Erasing that it was touched.
 enum class InstallStage : std::uint8_t {
     /// Nothing started.
     Idle,

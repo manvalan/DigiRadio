@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 61CA-EB6C-5DB6-2F98
+// uses-cert: stamp-file GOLD C1C9-37E8-C0F8-E63F
 /// @file
 /// The moves of the installer.
 
@@ -6,6 +6,7 @@
 
 #include "recovery/image_check.hpp"
 #include "recovery/install_gate.hpp"
+#include "recovery/interrupted_slot.hpp"
 #include "recovery/recovery_constants.hpp"
 
 namespace recovery {
@@ -21,6 +22,17 @@ std::expected<void, InstallRefusal> download(const InstallerPorts& ports,
         return std::unexpected(InstallRefusal::Download);
     }
     return ImageCheck::check(entry, ports.source.image(), ports.sha);
+}
+
+/// The record says the slot is touched before the first erase does it.
+// uses-cert: stamp GOLD 3768-40C5-85C4-BCDF
+std::expected<void, InstallRefusal> markedBeforeErase(InstallJournal& journal,
+                                                      InstallStage next)
+{
+    if (next != InstallStage::Erasing) {
+        return {};
+    }
+    return journal.markTouched();
 }
 
 }  // namespace
@@ -67,7 +79,7 @@ void RecoveryInstaller::move()
     }
 }
 
-// uses-cert: stamp GOLD ED3B-667E-DE62-1493
+// uses-cert: stamp GOLD 4E36-C6D5-40E9-6256
 void RecoveryInstaller::open()
 {
     if (retryAt_ && ports_.clock.now() < *retryAt_) {
@@ -76,7 +88,8 @@ void RecoveryInstaller::open()
     }
     const auto passed = InstallGate::pass(ports_, *entry_);
     if (!passed) {
-        halt(passed.error());
+        halt(InterruptedSlot::judge(ports_, *entry_, journal_,
+                                    passed.error()));
         return;
     }
     stage_ = InstallStage::Fetching;
@@ -107,10 +120,12 @@ void RecoveryInstaller::commit()
     stage_ = InstallStage::Erasing;
 }
 
-// uses-cert: stamp GOLD 1939-994C-F859-09CE
+// uses-cert: stamp GOLD 03EC-93B1-1B6C-8302
 void RecoveryInstaller::write()
 {
-    const auto moved = writer_->step();
+    const auto moved = markedBeforeErase(journal_, stage_).and_then([this] {
+        return writer_->step();
+    });
     if (!moved) {
         halt(moved.error());
         return;

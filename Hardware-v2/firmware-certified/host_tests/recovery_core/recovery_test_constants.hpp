@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 230A-5BAD-B98F-73DF
+// uses-cert: stamp-file GOLD FE05-FE37-606E-B21D
 /// @file
 /// Values of the host tests of recovery_core.
 #pragma once
@@ -187,5 +187,20 @@ namespace recovery_test {
 /// The wait after a failed download, and the smallest time before it ends.
 constexpr core::Delay<core::ms> kHalfHour{30 * 60 * 1000};
 constexpr core::Delay<core::ms> kOneMilli{1};
+
+}  // namespace recovery_test
+
+namespace recovery_test {
+
+/// Persistent operations a start never needs more than.
+constexpr std::size_t kCutLimit = 12;
+
+/// Where the earlier tries of a story are cut: after the try is counted, and
+/// in the first erase.
+constexpr std::array<std::size_t, 2> kEarlierCuts = {1, 2};
+
+/// Operations of a first try after which the first sector is written: the
+/// count, the mark, three erases, three writes of body and the first sector.
+constexpr std::size_t kSealedOperations = 9;
 
 }  // namespace recovery_test

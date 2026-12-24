@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0B83-4A7F-DA6A-16A7
+// uses-cert: stamp-file GOLD 02E8-81BD-998C-2C81
 /// @file
 /// The order of the operations on the recovery slot.
 
@@ -18,6 +18,13 @@ constexpr auto kChunkLength =
     static_cast<std::size_t>(kEraseChunkBytes.value());
 
 }  // namespace
+
+// uses-cert: stamp GOLD FBCE-4D1E-95DC-4760
+ISlotFlash::Result eraseFirstSector(ISlotFlash& flash)
+{
+    return flash.erase(SlotOffset{boot::byteSize(0)},
+                       EraseChunk{kSectorBytes});
+}
 
 // uses-cert: stamp GOLD 3224-C92F-5A4C-58C7
 SlotImageWriter::SlotImageWriter(ISlotFlash& flash, const RecoveryEntry& entry,
@@ -128,13 +135,12 @@ std::size_t SlotImageWriter::headLength() const noexcept
                     image_.size());
 }
 
-// uses-cert: stamp GOLD F23C-D5C4-230E-29A7
+// uses-cert: stamp GOLD 4848-C574-4025-1FA7
 void SlotImageWriter::unseal() const
 {
     if (stage_ == InstallStage::Sealing || stage_ == InstallStage::Checking) {
         // The failure being reported stands, whatever this erase answers.
-        static_cast<void>(flash_->erase(SlotOffset{boot::byteSize(0)},
-                                        EraseChunk{kSectorBytes}));
+        static_cast<void>(eraseFirstSector(*flash_));
     }
 }
 

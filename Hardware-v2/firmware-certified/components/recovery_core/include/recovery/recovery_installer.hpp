@@ -25,7 +25,7 @@ namespace recovery {
 /// starts from the conditions and finds where things are. A failed download,
 /// or a wrong image, costs no try but a wait of kFetchRetry, which a restart
 /// forgets.
-// uses-cert: stamp GOLD 7091-7552-A1BA-1F8B
+// uses-cert: stamp GOLD 2501-F169-60E2-2D1F
 class RecoveryInstaller {
 public:
     /// The ports and the entry, which outlive the installer.

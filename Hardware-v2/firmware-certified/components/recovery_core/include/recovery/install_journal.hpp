@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2F15-4DDC-7CD4-0A34
+// uses-cert: stamp-file GOLD ADAC-645A-9BB8-807F
 /// @file
 /// The record of the installation of one digest.
 #pragma once
@@ -14,7 +14,7 @@ namespace recovery {
 
 /// Reads and writes the record as the installer of one digest sees it: the
 /// record of another digest counts no tries.
-// uses-cert: stamp GOLD FE85-C0D1-B489-E5D1
+// uses-cert: stamp GOLD DBE4-7CA5-4781-7A87
 class InstallJournal {
 public:
     /// The journal of this digest, which outlives it.
@@ -27,7 +27,15 @@ public:
     /// True when every try allowed is spent.
     [[nodiscard]] bool exhausted() const;
 
-    /// Counts one more try, before the flash is touched.
+    /// True when the record says an installation that did not end has
+    /// touched the slot, whatever its digest.
+    [[nodiscard]] bool touched() const;
+
+    /// Records that the slot is about to be touched, unless it says so.
+    [[nodiscard]] std::expected<void, InstallRefusal> markTouched();
+
+    /// Counts one more try, before the flash is touched. A slot already
+    /// marked as touched stays so.
     [[nodiscard]] std::expected<void, InstallRefusal> spendOne();
 
     /// Records where the installation ended, unless it says so already.

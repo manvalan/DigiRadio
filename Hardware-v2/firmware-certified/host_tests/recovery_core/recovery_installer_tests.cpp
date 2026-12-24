@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1F44-3DC1-6214-0D95
+// uses-cert: stamp-file GOLD 469A-553C-A216-523F
 /// @file
 /// Host tests of the installer of the recovery image, one move at a time.
 
@@ -207,7 +207,7 @@ TEST(RecoveryInstaller, FailsAfterThreeTriesAndMakesNoFourth)
     EXPECT_EQ(bench.radio.flash.log().size(), written);
 }
 
-// uses-cert: stamp GOLD F51E-79FF-B0A1-69E0
+// uses-cert: stamp GOLD 783D-5E5D-6AAB-3042
 TEST(RecoveryInstaller, CountsTheTriesCutByAPowerLoss)
 {
     Bench bench;
@@ -219,7 +219,9 @@ TEST(RecoveryInstaller, CountsTheTriesCutByAPowerLoss)
 
     EXPECT_EQ(bench.restart(), InstallRefusal::AttemptsExhausted);
 
-    EXPECT_EQ(bench.radio.flash.log().size(), written);
+    const Operation emptied = {Move::Erase, kNoBytes, kSector};
+    EXPECT_EQ(bench.radio.flash.log().size(), written + 1);
+    EXPECT_EQ(bench.radio.flash.log().back(), emptied);
     EXPECT_EQ(bench.recordedStage(), InstallStage::Failed);
 }
 
@@ -240,7 +242,7 @@ TEST(RecoveryInstaller, GivesANewDigestThreeNewTries)
     EXPECT_TRUE(bench.radio.flash.holds(bench.radio.source.published));
 }
 
-// uses-cert: stamp GOLD D545-477C-DD35-2D94
+// uses-cert: stamp GOLD C75C-332D-F134-86B6
 TEST(RecoveryInstaller, NeverSaysDoneForASlotThatReadsBackWrong)
 {
     Bench bench;
@@ -253,7 +255,7 @@ TEST(RecoveryInstaller, NeverSaysDoneForASlotThatReadsBackWrong)
     ASSERT_FALSE(checked.has_value());
     EXPECT_EQ(checked.error(), InstallRefusal::Digest);
     EXPECT_EQ(installer.stage(), InstallStage::Idle);
-    EXPECT_EQ(bench.recordedStage(), InstallStage::Writing);
+    EXPECT_EQ(bench.recordedStage(), InstallStage::Erasing);
     EXPECT_TRUE(bench.radio.source.buffer.empty());
 }
 

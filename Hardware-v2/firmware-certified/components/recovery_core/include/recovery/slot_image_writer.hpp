@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FF0F-188A-27EA-4135
+// uses-cert: stamp-file GOLD 67C4-DCE4-F08C-965C
 /// @file
 /// Writing a checked image into the slot, one operation at a time.
 #pragma once
@@ -14,6 +14,9 @@
 
 namespace recovery {
 
+/// Erases the first sector, so the slot reads as empty.
+[[nodiscard]] ISlotFlash::Result eraseFirstSector(ISlotFlash& flash);
+
 /// Erases the slot block by block, writes the image from its second sector,
 /// writes the first sector last and reads the slot back, byte for byte and
 /// as an image. A first sector that fails to be written, or a slot that
@@ -21,7 +24,7 @@ namespace recovery {
 /// sector is written the slot has no app descriptor and reads as empty.
 ///
 /// The entry and the bytes, which passed ImageCheck, outlive the writer.
-// uses-cert: stamp GOLD BBF0-A478-26A4-F74F
+// uses-cert: stamp GOLD 0874-293C-C350-242F
 class SlotImageWriter {
 public:
     /// Starts at the first erase.

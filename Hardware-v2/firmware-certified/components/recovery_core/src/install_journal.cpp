@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C86A-57C0-D91F-97B9
+// uses-cert: stamp-file GOLD 587D-F817-AFC1-2A14
 /// @file
 /// The tries and the end of an installation.
 
@@ -8,14 +8,14 @@
 
 namespace recovery {
 
-// uses-cert: stamp GOLD F964-F86D-CE9B-D680
+// uses-cert: stamp GOLD 3F5E-2C73-7661-06D5
 InstallJournal::InstallJournal(IInstallRecord& record,
                                const core::Sha256Digest& digest) noexcept
     : record_(&record), digest_(&digest)
 {
 }
 
-// uses-cert: stamp GOLD 7216-0731-1784-4D46
+// uses-cert: stamp GOLD 272E-0364-0369-E939
 InstallAttempts InstallJournal::spent() const
 {
     const auto kept = record_->read();
@@ -25,13 +25,26 @@ InstallAttempts InstallJournal::spent() const
     return InstallAttempts::fixed(0);
 }
 
-// uses-cert: stamp GOLD B1CA-FE22-5BBA-7D49
+// uses-cert: stamp GOLD 66ED-526E-53D1-56B1
 bool InstallJournal::exhausted() const
 {
     return spent().value() >= kInstallAttemptsMax;
 }
 
-// uses-cert: stamp GOLD F669-4BFC-2B37-D8B3
+// uses-cert: stamp GOLD 960A-A56D-B2AA-C884
+bool InstallJournal::touched() const
+{
+    const auto kept = record_->read();
+    return kept && kept->stage == InstallStage::Erasing;
+}
+
+// uses-cert: stamp GOLD 2D96-B109-E296-CB78
+std::expected<void, InstallRefusal> InstallJournal::markTouched()
+{
+    return close(InstallStage::Erasing);
+}
+
+// uses-cert: stamp GOLD 032C-7D49-FC1A-0DA8
 std::expected<void, InstallRefusal> InstallJournal::spendOne()
 {
     const auto next = InstallAttempts::make(
@@ -39,10 +52,11 @@ std::expected<void, InstallRefusal> InstallJournal::spendOne()
     if (!next) {
         return std::unexpected(InstallRefusal::AttemptsExhausted);
     }
-    return save(*next, InstallStage::Writing);
+    return save(*next,
+                touched() ? InstallStage::Erasing : InstallStage::Verified);
 }
 
-// uses-cert: stamp GOLD 4EEC-1ABD-9589-90F8
+// uses-cert: stamp GOLD AEEB-4BAA-DB7B-0F6B
 std::expected<void, InstallRefusal> InstallJournal::close(InstallStage end)
 {
     const auto kept = record_->read();
@@ -52,7 +66,7 @@ std::expected<void, InstallRefusal> InstallJournal::close(InstallStage end)
     return save(spent(), end);
 }
 
-// uses-cert: stamp GOLD 26E1-593B-6BB6-AC07
+// uses-cert: stamp GOLD 94E1-88A7-8D7F-3A9A
 std::expected<void, InstallRefusal> InstallJournal::save(
     InstallAttempts attempts, InstallStage stage)
 {

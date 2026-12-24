@@ -4345,7 +4345,8 @@ add_library(recovery_core
   ../components/recovery_core/src/slot_image_writer.cpp
   ../components/recovery_core/src/install_journal.cpp
   ../components/recovery_core/src/install_gate.cpp
-  ../components/recovery_core/src/recovery_installer.cpp)
+  ../components/recovery_core/src/recovery_installer.cpp
+  ../components/recovery_core/src/interrupted_slot.cpp)
 target_include_directories(recovery_core PUBLIC
   ../components/recovery_core/include)
 target_link_libraries(recovery_core PUBLIC core boot_core)
@@ -4382,3 +4383,8 @@ add_executable(recovery_installer_tests
 target_link_libraries(recovery_installer_tests PRIVATE recovery_core
   GTest::gtest_main)
 add_test(NAME recovery_installer_tests COMMAND recovery_installer_tests)
+
+add_executable(install_cut_tests recovery_core/install_cut_tests.cpp)
+target_link_libraries(install_cut_tests PRIVATE recovery_core
+  GTest::gtest_main)
+add_test(NAME install_cut_tests COMMAND install_cut_tests)
