@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BE74-77AE-C2CE-B2B9
+// uses-cert: stamp-file GOLD 6B84-EB10-93D8-0619
 /// @file
 /// State machine of one opening of the bridge.
 
@@ -8,7 +8,7 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD C2B3-6674-9A4E-D6DD
+// uses-cert: stamp GOLD EB36-8BFA-D6F1-11F6
 std::expected<void, BridgeError> BridgeSession::open(
     const BridgeOpenRequest& request, BootInstant now)
 {
@@ -22,7 +22,7 @@ std::expected<void, BridgeError> BridgeSession::open(
     return {};
 }
 
-// uses-cert: stamp GOLD 679C-3C00-A17C-8EB8
+// uses-cert: stamp GOLD A2E3-66FD-71CB-2CEA
 std::expected<void, BridgeError> BridgeSession::connect(
     const Ipv4Address& peer)
 {
@@ -39,7 +39,7 @@ std::expected<void, BridgeError> BridgeSession::connect(
     return {};
 }
 
-// uses-cert: stamp GOLD 1555-AE2D-4AFC-2520
+// uses-cert: stamp GOLD ABFB-8807-3819-AE1C
 void BridgeSession::disconnect()
 {
     if (state_ == BridgeState::Connected) {
@@ -47,13 +47,13 @@ void BridgeSession::disconnect()
     }
 }
 
-// uses-cert: stamp GOLD 17BB-BC4C-117E-E48C
+// uses-cert: stamp GOLD 1CEC-8F8D-709F-30C1
 void BridgeSession::activity(BootInstant now)
 {
     lastActivity_ = now;
 }
 
-// uses-cert: stamp GOLD 7F5A-46E3-6EEB-34F9
+// uses-cert: stamp GOLD 1C59-F612-9272-B8FA
 void BridgeSession::close(BridgeCloseReason reason)
 {
     if (state_ == BridgeState::Closed) {
@@ -64,7 +64,7 @@ void BridgeSession::close(BridgeCloseReason reason)
     closed_ = reason;
 }
 
-// uses-cert: stamp GOLD 0A33-8DA5-296A-F2E6
+// uses-cert: stamp GOLD 48EE-67BC-ED63-250F
 std::optional<BridgeCloseReason> BridgeSession::expiry(
     const BridgeConditions& conditions, BootInstant now) const
 {
@@ -83,7 +83,7 @@ std::optional<BridgeCloseReason> BridgeSession::expiry(
     return std::nullopt;
 }
 
-// uses-cert: stamp GOLD 447D-0337-4429-4B3F
+// uses-cert: stamp GOLD BA78-48F5-B8DE-E1A1
 BridgeStatusView BridgeSession::view() const
 {
     BridgeStatusView view{state_, std::nullopt, closed_};

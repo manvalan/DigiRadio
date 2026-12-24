@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A9D4-99E7-194E-629F
+// uses-cert: stamp-file GOLD C64F-DFBF-61D1-9318
 /// @file
 /// Checks and decoding of the DSP program image.
 
@@ -18,7 +18,7 @@ using Bytes = std::span<const std::uint8_t>;
 using Records = std::vector<ImageRecord>;
 
 /// Reads the 16-bit number at the start of the bytes.
-// uses-cert: stamp GOLD 90D3-01E6-3679-2FCD
+// uses-cert: stamp GOLD 49EB-84EF-4D1F-C473
 std::uint16_t number16(Bytes bytes)
 {
     return static_cast<std::uint16_t>(
@@ -26,7 +26,7 @@ std::uint16_t number16(Bytes bytes)
 }
 
 /// True when the record may be given to the chip. An unknown kind may not.
-// uses-cert: stamp GOLD 34DB-9F9A-BDA0-2E70
+// uses-cert: stamp GOLD 87CF-DFEB-B7F5-DCAA
 bool isAllowed(const ImageRecord& record)
 {
     if (record.data.empty()) {
@@ -41,7 +41,7 @@ bool isAllowed(const ImageRecord& record)
 }
 
 /// Decodes the record at the start of the bytes, if it is complete.
-// uses-cert: stamp GOLD 5471-C16B-A03A-0E24
+// uses-cert: stamp GOLD F80E-08F6-F64E-9997
 std::expected<ImageRecord, DspError> recordAt(Bytes bytes)
 {
     if (bytes.size() < kRecordHeaderBytes) {
@@ -57,7 +57,7 @@ std::expected<ImageRecord, DspError> recordAt(Bytes bytes)
 }
 
 /// Decodes exactly count allowed records that use up all the bytes.
-// uses-cert: stamp GOLD 4A65-5E23-9460-15A7
+// uses-cert: stamp GOLD 6F0F-884F-E8C8-BE07
 std::expected<Records, DspError> recordsIn(Bytes rest, std::size_t count)
 {
     Records records;
@@ -76,7 +76,7 @@ std::expected<Records, DspError> recordsIn(Bytes rest, std::size_t count)
 }
 
 /// True when the bytes open with a header of the known format.
-// uses-cert: stamp GOLD 293A-6D59-27B2-F28F
+// uses-cert: stamp GOLD BAC2-FC6A-3B2D-E5E8
 bool hasKnownHeader(Bytes bytes)
 {
     return bytes.size() >= kImageHeaderBytes
@@ -86,7 +86,7 @@ bool hasKnownHeader(Bytes bytes)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 3904-6D32-A6C6-41CD
+// uses-cert: stamp GOLD D6D7-5106-9822-A332
 std::expected<ProgramImage, DspError> ProgramImage::parse(Bytes bytes)
 {
     if (!hasKnownHeader(bytes)) {

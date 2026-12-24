@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 926C-498D-5388-488C
+// uses-cert: stamp-file GOLD AA71-A7AE-DA2F-5654
 /// @file
 /// Decision to confirm, wait for or reject the image that is running.
 #pragma once
@@ -18,7 +18,7 @@ enum class ConfirmDecision { Wait, Confirm, Reject };
 
 /// What the owner, the analog domain and the boot say about the
 /// confirmation.
-// uses-cert: stamp GOLD 1C50-9460-2C06-D259
+// uses-cert: stamp GOLD DC16-8D26-3C09-9C5D
 struct ConfirmEvidence {
     /// Continuous time with the analog domain on in this boot.
     core::Delay<core::s> analogOn;
@@ -34,7 +34,7 @@ struct ConfirmEvidence {
 /// domain on: one hour for a Trial, kReleaseAnalogWindow for a Release. The
 /// stable boot must be written, every check passed and the consent given. A
 /// fault rejects at once and is never waited out.
-// uses-cert: stamp GOLD 7171-1579-B2CD-92CB
+// uses-cert: stamp GOLD 406C-992F-D993-E918
 class BootConfirmPolicy {
 public:
     /// Sets the analog-on time a boot needs before it may be confirmed. A

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8432-1F7F-1D9C-F959
+// uses-cert: stamp-file GOLD 5986-60FC-3551-A1E4
 /// @file
 /// Lets the tests compare the value of a health section with a text.
 #pragma once
@@ -11,7 +11,7 @@
 namespace boot_test {
 
 /// The text of the value, or nullopt when there is none.
-// uses-cert: stamp GOLD A2AB-A8FC-75F8-4639
+// uses-cert: stamp GOLD 1310-A215-C471-C62A
 inline std::optional<std::string> textOf(
     const std::optional<boot::SectionValue>& value)
 {

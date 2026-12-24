@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AF3B-C4F4-59C4-0B20
+// uses-cert: stamp-file GOLD B87E-9220-0762-FF6C
 /// @file
 /// Levels and times of the tests of the meter adapter. Values only.
 #pragma once

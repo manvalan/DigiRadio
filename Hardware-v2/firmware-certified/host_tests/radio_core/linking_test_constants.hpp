@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5978-B043-A1D8-3555
+// uses-cert: stamp-file GOLD 0A20-A8F3-BC60-95DE
 /// @file
 /// Replies of the linking commands, written by hand.
 #pragma once

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4B71-E297-6711-8AE9
+// uses-cert: stamp-file GOLD 732A-E7A8-D9E0-F73F
 /// @file
 /// Interface of a source of stored bytes that is read by offset.
 #pragma once
@@ -12,7 +12,7 @@
 namespace storage {
 
 /// A readable region, such as a flash partition.
-// uses-cert: stamp GOLD CD89-5F60-7427-3AC1
+// uses-cert: stamp GOLD B623-F366-25D1-211D
 class IBlockReader {
 public:
     /// Lets the concrete reader release its resources.

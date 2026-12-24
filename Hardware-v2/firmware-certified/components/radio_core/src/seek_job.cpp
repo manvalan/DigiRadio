@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F59D-253D-F629-EF4A
+// uses-cert: stamp-file GOLD 9813-26BE-25D5-180D
 /// @file
 /// The seek.
 
@@ -11,7 +11,7 @@ namespace radio {
 namespace {
 
 /// Tunes the lowest channel when the chip has no tuned one.
-// uses-cert: stamp GOLD D9B2-B600-082F-BE15
+// uses-cert: stamp GOLD 0399-1616-06B8-1D9C
 RadioStatus ensureTuned(FmReceiver& tuner)
 {
     if (tuner.signal()) {
@@ -23,7 +23,7 @@ RadioStatus ensureTuned(FmReceiver& tuner)
 
 }  // namespace
 
-// uses-cert: stamp GOLD B465-268F-511C-D0E8
+// uses-cert: stamp GOLD EAE4-4ACC-4A42-663F
 SeekJob::SeekJob(const ScanContext& context,
                  const ScanRequest& request) noexcept
     : context_(context),
@@ -33,25 +33,25 @@ SeekJob::SeekJob(const ScanContext& context,
 {
 }
 
-// uses-cert: stamp GOLD 799C-6265-A2A4-416B
+// uses-cert: stamp GOLD F752-D44A-03E0-E841
 StepStatus SeekJob::step()
 {
     return phase_ == Phase::Start ? begin() : watch();
 }
 
-// uses-cert: stamp GOLD 8D07-01EF-8869-26D2
+// uses-cert: stamp GOLD 6FA2-8127-DEEE-3B83
 void SeekJob::abort() noexcept
 {
     static_cast<void>(link_.cancel());
 }
 
-// uses-cert: stamp GOLD B28D-FE4B-5342-93A8
+// uses-cert: stamp GOLD 67AF-7707-0862-0B9E
 ScanTally SeekJob::tally() const noexcept
 {
     return tally_;
 }
 
-// uses-cert: stamp GOLD 8C82-A209-7C3A-8C0C
+// uses-cert: stamp GOLD A503-BD3A-1F6B-4E0E
 StepStatus SeekJob::begin()
 {
     const RadioStatus started =
@@ -65,7 +65,7 @@ StepStatus SeekJob::begin()
     return started ? ScanStep::Continue : ScanStep::Failed;
 }
 
-// uses-cert: stamp GOLD 5399-E451-9BAA-AEE3
+// uses-cert: stamp GOLD 4E73-C440-A2D4-6AC0
 StepStatus SeekJob::watch()
 {
     const auto reading = link_.read();
@@ -83,7 +83,7 @@ StepStatus SeekJob::watch()
     return ScanStep::Continue;
 }
 
-// uses-cert: stamp GOLD FA0D-7179-7A55-B54A
+// uses-cert: stamp GOLD 6AA4-2EF6-F61A-A837
 StepStatus SeekJob::publish(const FmSignal& signal)
 {
     const auto station = foundOf(signal);

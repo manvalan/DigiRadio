@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9B45-39AA-2115-6F60
+// uses-cert: stamp-file GOLD F37B-03B2-10CD-0DAA
 /// @file
 /// Interface that reads the body of an HTTP request one block at a time.
 #pragma once
@@ -16,7 +16,7 @@ namespace boot {
 /// Reads a request body block by block, so that a firmware image never has
 /// to fit in memory. readChunk() advances the body and fills the block that
 /// chunk() returns until the next read.
-// uses-cert: stamp GOLD 63D6-8385-880B-51D5
+// uses-cert: stamp GOLD 28CE-E6DF-D214-B227
 class IBodyReader {
 public:
     /// Lets the concrete reader release its resources.

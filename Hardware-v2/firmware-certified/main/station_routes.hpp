@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EF10-EDFB-9DA0-0FC0
+// uses-cert: stamp-file GOLD A940-EC20-A587-781F
 /// @file
 /// The saved-station routes of the API, over the station list the services
 /// keep.
@@ -22,7 +22,7 @@ namespace firmware {
 
 /// What the station routes reach: the list, read and written and reset when
 /// unreadable, and what a recall tunes and remembers.
-// uses-cert: stamp GOLD A3ED-D7EE-9AD7-5201
+// uses-cert: stamp GOLD 8DDD-ADDF-1F75-8110
 struct StationPorts {
     /// The list, safe to use from several tasks.
     svc::IStationStore& list;
@@ -38,7 +38,7 @@ struct StationPorts {
 };
 
 /// POST /api/stations/tune and what a recall stands on.
-// uses-cert: stamp GOLD DDD6-B514-3CB0-6A66
+// uses-cert: stamp GOLD FA80-F3ED-E358-066A
 struct StationRecallSide {
     /// Builds the route over the ports, the command gate and the start of
     /// listening, which must outlive it.
@@ -59,7 +59,7 @@ struct StationRecallSide {
 };
 
 /// GET and POST /api/stations, /remove, /reorder, /reset and /tune.
-// uses-cert: stamp GOLD D291-0F1D-F07A-595C
+// uses-cert: stamp GOLD 78A6-F19B-0D99-C4AC
 struct StationRoutes {
     /// Builds the routes over the list, the command gate and the start of
     /// listening, which must outlive them.

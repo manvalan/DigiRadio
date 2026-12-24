@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 470F-E0EA-F437-5074
+// uses-cert: stamp-file GOLD 093F-356D-5B04-035B
 /// @file
 /// The service port of the SigmaStudio+ bridge, for the command layer.
 #pragma once
@@ -16,7 +16,7 @@ namespace dsp {
 /// password. The command fixes the scope; the body only names the peer,
 /// read with parseIpv4(). Nothing here opens on its own, at boot or from
 /// stored settings.
-// uses-cert: stamp GOLD 73D9-477B-BA86-C6DF
+// uses-cert: stamp GOLD A52A-5598-37F9-A19D
 class ISigmaBridge {
 public:
     /// Lets the concrete service release its resources.

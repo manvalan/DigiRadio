@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F761-B966-F20D-C4DD
+// uses-cert: stamp-file GOLD FC3A-AEB0-59B8-6DC6
 /// @file
 /// Status line that the ESP-IDF server sends for each status code of the
 /// boot path.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B5E8-B1B8-2DC4-26E8
+// uses-cert: stamp-file GOLD 3659-F75A-5F43-2CFB
 /// @file
 /// Measure of one level meter of the running program.
 #pragma once
@@ -14,11 +14,11 @@
 namespace dsp {
 
 /// Reads a meter cell. Only the task that owns the SPI bus may use it.
-// uses-cert: stamp GOLD 0DE1-38CF-A6B9-3754
+// uses-cert: stamp GOLD 3123-B3A9-0004-BFE3
 class LevelMeter {
 public:
     /// Both must outlive this object.
-    // uses-cert: stamp GOLD B6F5-0EAD-D24D-7E8D
+    // uses-cert: stamp GOLD 7C34-BE65-0D01-DE30
     LevelMeter(IAdauBus& bus, IDspDelay& delay) noexcept
         : bus_(bus), delay_(delay) {}
 

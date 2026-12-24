@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0135-D7A1-7551-50C0
+// uses-cert: stamp-file GOLD 28BF-77F7-2637-52F5
 /// @file
 /// One table for the failures of every command of the platform.
 
@@ -19,7 +19,7 @@ using boot::HttpStatus;
 using platform::PlatformError;
 
 /// Status and reason of one failed command.
-// uses-cert: stamp GOLD 8A4F-AA79-5757-ACDD
+// uses-cert: stamp GOLD 3FED-90C0-2322-F2FA
 struct PlatformFailureRow {
     PlatformError error;
     HttpStatus status;
@@ -43,7 +43,7 @@ constexpr PlatformFailureRow kOtherFailure{
 
 }  // namespace
 
-// uses-cert: stamp GOLD B537-7572-1836-A5BC
+// uses-cert: stamp GOLD 8805-5977-FDC6-DB51
 boot::HttpResponse platformFailureResponse(PlatformError error)
 {
     const auto found = std::ranges::find(kPlatformFailureRows, error,

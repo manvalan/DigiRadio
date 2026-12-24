@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C1F2-2853-11C3-A32E
+// uses-cert: stamp-file GOLD 5C34-D010-D733-96B8
 /// @file
 /// The MIME types and the headers the board sends.
 #pragma once

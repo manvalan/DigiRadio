@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7E21-C534-ACFA-51AA
+// uses-cert: stamp-file GOLD A7FA-1CE2-B34C-BC33
 /// @file
 /// The end of the connection.
 #pragma once
@@ -11,7 +11,7 @@ namespace bt1058 {
 
 /// Sends AT+A2DPDISC once: OK and ERROR both leave the module without a
 /// connection asked for.
-// uses-cert: stamp GOLD 2596-2CFB-4A27-9014
+// uses-cert: stamp GOLD 53DA-303E-4F5C-0E49
 class BtDisconnectRun final : public IBtJobRun {
 public:
     /// AT+A2DPDISC until written.

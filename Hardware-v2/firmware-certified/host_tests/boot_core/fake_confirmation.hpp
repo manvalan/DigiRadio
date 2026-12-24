@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B7DA-235F-BF0F-A6BA
+// uses-cert: stamp-file GOLD ED16-7666-320E-EBD6
 /// @file
 /// Fakes of what the confirmation waits for and of the guard, shared by the
 /// host tests of the confirm cycle and of the start order.
@@ -24,11 +24,11 @@
 namespace fakes {
 
 /// Analog view that the test switches on and off.
-// uses-cert: stamp GOLD C970-DE6D-5E4F-8E69
+// uses-cert: stamp GOLD 6779-30B4-BE8B-7F45
 class FakeAnalogView : public boot::IAnalogView {
 public:
     /// Switches the domain on, counting the power-on.
-    // uses-cert: stamp GOLD 55A9-A50E-3590-8166
+    // uses-cert: stamp GOLD 4F57-9366-730D-F34B
     void powerOn() noexcept
     {
         epoch_ = on_ ? epoch_ : epoch_.next();
@@ -36,15 +36,15 @@ public:
     }
 
     /// Switches the domain off.
-    // uses-cert: stamp GOLD 1B4D-1439-733D-DA3A
+    // uses-cert: stamp GOLD F9A1-AA03-04C8-ED61
     void powerOff() noexcept { on_ = false; }
 
     /// The state last set.
-    // uses-cert: stamp GOLD 2957-186A-1A4A-8C90
+    // uses-cert: stamp GOLD D168-89CB-BB6F-FEB8
     [[nodiscard]] bool analogOn() const override { return on_; }
 
     /// Epoch of the latest power-on.
-    // uses-cert: stamp GOLD D644-1805-5ABA-7625
+    // uses-cert: stamp GOLD 4F43-6E27-22A9-51C4
     [[nodiscard]] core::PowerEpoch powerEpoch() const override
     {
         return epoch_;
@@ -56,40 +56,40 @@ private:
 };
 
 /// Consent kept in memory, which can refuse to store it.
-// uses-cert: stamp GOLD 3D74-9F03-3425-34BF
+// uses-cert: stamp GOLD FFE6-CEFE-79A6-1EF5
 class FakeConfirmConsent : public boot::IConfirmConsent {
 public:
     /// Makes every later change fail.
-    // uses-cert: stamp GOLD C0C1-3A6B-C8B2-80D5
+    // uses-cert: stamp GOLD 6847-C1AB-60EE-8876
     void failGrant() noexcept { failing_ = true; }
 
     /// Consent as last given.
-    // uses-cert: stamp GOLD 90FF-D155-5F69-C3C0
+    // uses-cert: stamp GOLD 78C5-554F-E33A-25AB
     [[nodiscard]] boot::ConfirmConsent consent() const override
     {
         return consent_;
     }
 
     /// Who gave the consent in force.
-    // uses-cert: stamp GOLD EDE6-36D3-B0C2-BD59
+    // uses-cert: stamp GOLD 67E0-6090-BC63-B704
     [[nodiscard]] boot::ConsentSource source() const override
     {
         return source_;
     }
 
     /// Scope of the consent in force.
-    // uses-cert: stamp GOLD C712-188C-A2EB-E4AF
+    // uses-cert: stamp GOLD A950-BF39-4D57-4FEF
     [[nodiscard]] boot::ConsentScope scope() const override
     {
         return scope_;
     }
 
     /// Changes asked so far, stored or not.
-    // uses-cert: stamp GOLD 4685-0200-F79D-1279
+    // uses-cert: stamp GOLD CD15-C45C-EC40-579F
     [[nodiscard]] std::size_t writes() const noexcept { return writes_; }
 
     /// Takes the consent back, reporting the failure when set to fail.
-    // uses-cert: stamp GOLD F48A-C6F8-AF7C-F11B
+    // uses-cert: stamp GOLD A0CD-8D0C-70D6-06C0
     std::expected<void, boot::ConsentError> withdraw() override
     {
         ++writes_;
@@ -103,14 +103,14 @@ public:
     }
 
     /// Gives the consent, unless set to fail.
-    // uses-cert: stamp GOLD 8725-CCAF-4068-BFE9
+    // uses-cert: stamp GOLD 64AA-E8FD-C067-54F4
     std::expected<void, boot::ConsentError> grant() override
     {
         return keep(boot::ConsentSource::Owner, boot::ConsentScope::Trial);
     }
 
     /// Gives the consent of the site, unless set to fail.
-    // uses-cert: stamp GOLD 46CF-53A7-AD62-E5D8
+    // uses-cert: stamp GOLD 1F1B-028E-C414-E5D4
     std::expected<void, boot::ConsentError> grantFromSite(
         boot::ConsentScope scope) override
     {
@@ -118,7 +118,7 @@ public:
     }
 
 private:
-    // uses-cert: stamp GOLD D569-A52D-1962-83C9
+    // uses-cert: stamp GOLD 900C-7F6E-9CB1-03F0
     std::expected<void, boot::ConsentError> keep(boot::ConsentSource source,
                                                  boot::ConsentScope scope)
     {
@@ -140,7 +140,7 @@ private:
 };
 
 /// Digest of the image the fake board runs.
-// uses-cert: stamp GOLD A029-E28E-1165-C3AB
+// uses-cert: stamp GOLD 70DF-3444-17B7-9086
 [[nodiscard]] inline core::Sha256Digest runningImage()
 {
     std::array<std::uint8_t, core::Sha256Tag::kLength> raw{};
@@ -149,19 +149,19 @@ private:
 }
 
 /// Running image whose appended digest is runningImage(), unless unreadable.
-// uses-cert: stamp GOLD 13F6-E9C0-9C90-BE89
+// uses-cert: stamp GOLD BD65-5C95-DE7B-C352
 class FakeRunningImage final : public boot::IRunningImage {
 public:
     /// Makes every later read fail.
-    // uses-cert: stamp GOLD 008A-CF30-DC1F-3B6F
+    // uses-cert: stamp GOLD 9133-CDA6-B973-78CD
     void failRead() noexcept { failing_ = true; }
 
     /// Makes every later read succeed again.
-    // uses-cert: stamp GOLD 8889-824A-450B-9080
+    // uses-cert: stamp GOLD D62D-0F81-BC80-2F72
     void healRead() noexcept { failing_ = false; }
 
     /// Reads made so far.
-    // uses-cert: stamp GOLD FA7B-AA74-D23B-78DC
+    // uses-cert: stamp GOLD E817-7F0A-D5EF-654F
     [[nodiscard]] std::size_t reads() const noexcept
     {
         return answered_.size();
@@ -169,7 +169,7 @@ public:
 
     /// The digest, or the failure.
     [[nodiscard]] std::expected<core::Sha256Digest, boot::BootError>
-    // uses-cert: stamp GOLD 2CF4-D6A5-AFB4-A199
+    // uses-cert: stamp GOLD B717-1F6D-73BB-4703
     appendedDigest() const override
     {
         answered_.push_back(failing_);
@@ -186,33 +186,33 @@ private:
 };
 
 /// Approval source that answers what the test sets, and counts the reads.
-// uses-cert: stamp GOLD 5AC3-8B47-AD4D-2F6B
+// uses-cert: stamp GOLD 4069-BAFF-13DC-04EE
 class FakeImageApproval final : public boot::IImageApproval {
 public:
     /// Makes every later read answer Approved.
-    // uses-cert: stamp GOLD B4C5-793A-1967-FCBA
+    // uses-cert: stamp GOLD B59A-2CF2-0CC0-8747
     void approve() noexcept { verdict_ = boot::ApprovalVerdict::Approved; }
 
     /// Makes every later read answer Released: Michele tried it himself.
-    // uses-cert: stamp GOLD ED44-4A59-EDF8-25A2
+    // uses-cert: stamp GOLD 379F-6D78-54E6-068A
     void release() noexcept { verdict_ = boot::ApprovalVerdict::Released; }
 
     /// Reads made so far.
-    // uses-cert: stamp GOLD DFA9-AD58-AF00-42DB
+    // uses-cert: stamp GOLD 723F-FE71-EB12-A4AF
     [[nodiscard]] std::size_t reads() const noexcept
     {
         return asked_.size();
     }
 
     /// Whether the last read asked about the running image.
-    // uses-cert: stamp GOLD AC94-72D6-5C5F-DC04
+    // uses-cert: stamp GOLD 4E87-8877-FED9-7EDD
     [[nodiscard]] bool askedTheRunningImage() const noexcept
     {
         return !asked_.empty() && asked_.back() == runningImage();
     }
 
     /// The verdict last set, noting the read.
-    // uses-cert: stamp GOLD 1665-BE7A-BEF2-EFF2
+    // uses-cert: stamp GOLD 9B81-45DC-0B8D-C9FD
     [[nodiscard]] boot::ApprovalVerdict approvalOf(
         const core::Sha256Digest& image) const override
     {
@@ -226,10 +226,10 @@ private:
 };
 
 /// The site of one board: its fake approval and the real hook over it.
-// uses-cert: stamp GOLD F08A-48BE-D711-7B18
+// uses-cert: stamp GOLD EAA2-51A6-D36E-2D12
 struct FakeSite {
     /// Hook over the consent and the progress of the board.
-    // uses-cert: stamp GOLD 8355-B1B7-184B-2E02
+    // uses-cert: stamp GOLD 6AB2-57AC-8190-4370
     FakeSite(boot::IConfirmConsent& consent, boot::ConfirmProgress& progress)
         : hook(boot::SiteConsentParts{
               approval, consent, progress, image,
@@ -246,23 +246,23 @@ struct FakeSite {
 };
 
 /// Mute and analog off, written to the log the test gives.
-// uses-cert: stamp GOLD BEAD-91F1-66ED-34FD
+// uses-cert: stamp GOLD F5E4-D3E4-4B62-7FF0
 class FakeRestartQuiet final : public boot::IRestartQuiet {
 public:
     /// Writes every later call to the log, which must outlive this.
-    // uses-cert: stamp GOLD F769-3A40-DF9A-7152
+    // uses-cert: stamp GOLD DDF5-16D7-82DF-E4D6
     void logTo(CallLog& log) noexcept { log_ = &log; }
 
     /// Records the mute.
-    // uses-cert: stamp GOLD B0C6-6073-1E87-66AF
+    // uses-cert: stamp GOLD BD8D-90EC-A153-FF3B
     void mute() override { note("quiet.mute"); }
 
     /// Records the analog off.
-    // uses-cert: stamp GOLD 58D4-2F19-B59D-8AB1
+    // uses-cert: stamp GOLD 6174-E470-FE6E-D0D5
     void analogOff() override { note("quiet.analogOff"); }
 
 private:
-    // uses-cert: stamp GOLD 85F0-4E7A-1529-34F9
+    // uses-cert: stamp GOLD 108B-D842-F194-B25F
     void note(const char* call)
     {
         if (log_ != nullptr) {
@@ -275,24 +275,24 @@ private:
 
 /// Note of the restart kept in memory, which outlives a cycle as the board's
 /// storage outlives a boot.
-// uses-cert: stamp GOLD E949-38AA-DA33-14B5
+// uses-cert: stamp GOLD 2D12-D0AA-8EC5-787E
 class FakeRejectNote final : public boot::IRejectRestartNote {
 public:
     /// Writes every later record to the log, which must outlive this.
-    // uses-cert: stamp GOLD 92F4-4F7E-31F0-D02B
+    // uses-cert: stamp GOLD 8359-600B-41DD-A2E3
     void logTo(CallLog& log) noexcept { log_ = &log; }
 
     /// Makes every later read fail.
-    // uses-cert: stamp GOLD A428-EF14-1F38-7C21
+    // uses-cert: stamp GOLD 69F1-AC28-81ED-2E5E
     void failRead() noexcept { readFails_ = true; }
 
     /// Makes every later record fail.
-    // uses-cert: stamp GOLD 645E-3301-C27A-5A55
+    // uses-cert: stamp GOLD 8837-B44C-B7B7-0BF5
     void failWrite() noexcept { writeFails_ = true; }
 
     /// What was recorded.
     [[nodiscard]] std::expected<boot::RejectRestartMade, boot::HistoryError>
-    // uses-cert: stamp GOLD 1579-6045-CE6B-4367
+    // uses-cert: stamp GOLD E7EB-CE7C-9917-7030
     read() const noexcept override
     {
         if (readFails_) {
@@ -302,7 +302,7 @@ public:
     }
 
     /// Records the restart, unless set to fail.
-    // uses-cert: stamp GOLD 1EDC-C36B-0BCC-B627
+    // uses-cert: stamp GOLD 119B-3416-F0A5-DAD1
     [[nodiscard]] std::expected<void, boot::HistoryError> record() noexcept
         override
     {
@@ -325,17 +325,17 @@ private:
 
 /// The restart after a failed rejection of one board: fakes and the real
 /// decision over them.
-// uses-cert: stamp GOLD 5AE6-7689-58A4-837D
+// uses-cert: stamp GOLD FD8C-CDA4-55D0-21D4
 struct FakeRejectRestart {
     /// Decides over the state of the given image.
-    // uses-cert: stamp GOLD 56B8-BABD-4F36-0FE9
+    // uses-cert: stamp GOLD 8C84-4CCC-7F7B-847A
     explicit FakeRejectRestart(const boot::IBootStateQuery& image)
         : restart(boot::RejectRestartParts{image, quiet, note})
     {
     }
 
     /// Writes mute, analog off and note to the log, which must outlive this.
-    // uses-cert: stamp GOLD 51AE-3683-50F2-BA06
+    // uses-cert: stamp GOLD 49BA-0919-85A5-4DF4
     void logTo(CallLog& log) noexcept
     {
         quiet.logTo(log);
@@ -351,7 +351,7 @@ struct FakeRejectRestart {
 };
 
 /// The running image of one board and the restart its failed rejection asks.
-// uses-cert: stamp GOLD 7654-0DB6-D119-7DC4
+// uses-cert: stamp GOLD 91AC-6CC2-42F4-DE68
 struct FakeTrialImage {
     /// State of the running image, as the board reports it.
     FakeBootStateQuery image;
@@ -360,10 +360,10 @@ struct FakeTrialImage {
 };
 
 /// The analog view, the window and the consent of one board.
-// uses-cert: stamp GOLD 7F27-31DD-C0D6-4A2E
+// uses-cert: stamp GOLD 7058-A439-7620-8A7A
 struct FakeConfirmation : FakeTrialImage {
     /// Conditions as the confirm cycle takes them.
-    // uses-cert: stamp GOLD CD03-2502-2387-0FF8
+    // uses-cert: stamp GOLD 0DB9-C533-4BFD-1546
     [[nodiscard]] boot::ConfirmConditions conditions() noexcept
     {
         return boot::ConfirmConditions{analog, window, consent, progress,
@@ -372,7 +372,7 @@ struct FakeConfirmation : FakeTrialImage {
     }
 
     /// Powers the domain on at the instant and gives the consent.
-    // uses-cert: stamp GOLD 8209-B3CB-3C3E-5BB1
+    // uses-cert: stamp GOLD 9105-1E65-AA87-5E95
     void arrange(core::Instant<core::ms> now)
     {
         analog.powerOn();
@@ -395,10 +395,10 @@ struct FakeConfirmation : FakeTrialImage {
 };
 
 /// Reset history in memory and the real guard over it.
-// uses-cert: stamp GOLD 86D4-19DE-6EBA-75A2
+// uses-cert: stamp GOLD AEB6-C445-7EC6-13F2
 struct FakeGuarding {
     /// Guard over a history that writes to the log.
-    // uses-cert: stamp GOLD A21B-8C3F-232F-803A
+    // uses-cert: stamp GOLD 6C4F-127D-8912-C71E
     explicit FakeGuarding(CallLog& log) : history(log) {}
 
     /// Fake reset history.

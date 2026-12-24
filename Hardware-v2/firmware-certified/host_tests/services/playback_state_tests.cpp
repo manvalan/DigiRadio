@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F0FE-C3F6-38B0-8B07
+// uses-cert: stamp-file GOLD 31C4-AB36-52FD-61AC
 /// @file
 /// Tests of the playback state value.
 
@@ -16,7 +16,7 @@ namespace {
 
 using svc_test::channelOf;
 
-// uses-cert: stamp GOLD 4C92-E38C-D88A-D91C
+// uses-cert: stamp GOLD 611D-2358-F6B2-B3B4
 TEST(PlaybackState, CreateKeepsTheFields)
 {
     const auto state = svc::PlaybackState::create(
@@ -29,7 +29,7 @@ TEST(PlaybackState, CreateKeepsTheFields)
     EXPECT_EQ(state->source(), svc::AudioSource::Dab);
 }
 
-// uses-cert: stamp GOLD E81F-3224-67BB-E647
+// uses-cert: stamp GOLD CB21-7261-BA2A-6F78
 TEST(PlaybackState, EveryVolumeOfTheRadioIsKept)
 {
     EXPECT_FALSE(core::VolumeLevel::make(svc_test::kBelowRangeVolume));
@@ -44,7 +44,7 @@ TEST(PlaybackState, EveryVolumeOfTheRadioIsKept)
     }
 }
 
-// uses-cert: stamp GOLD EFC0-0EDF-640D-4541
+// uses-cert: stamp GOLD 2F0E-56F0-F48D-0782
 TEST(PlaybackState, ATargetNoStationCouldHaveIsRefused)
 {
     for (const svc::TuneTarget& target :
@@ -57,7 +57,7 @@ TEST(PlaybackState, ATargetNoStationCouldHaveIsRefused)
     }
 }
 
-// uses-cert: stamp GOLD 99A6-8A93-746B-05D3
+// uses-cert: stamp GOLD BC37-F65D-89F3-6A90
 TEST(PlaybackState, DefaultsAreFmNoStationAndStartupVolume)
 {
     const svc::PlaybackState state = svc::PlaybackState::defaults();
@@ -66,7 +66,7 @@ TEST(PlaybackState, DefaultsAreFmNoStationAndStartupVolume)
     EXPECT_EQ(state.volume(), svc::kDefaultVolume);
 }
 
-// uses-cert: stamp GOLD 998A-0E99-79A3-4F9F
+// uses-cert: stamp GOLD A8D4-ADC2-C211-402B
 TEST(PlaybackState, EqualWhenEveryFieldIsEqual)
 {
     const svc::PlaybackState first = svc::PlaybackState::defaults();

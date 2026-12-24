@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8EFB-34F4-B794-FCB3
+// uses-cert: stamp-file GOLD 10A8-34E7-63D2-D8A9
 /// @file
 /// The audio control against the real DSP task tick on a fake chip, each in
 /// its own thread. Also run under ThreadSanitizer.
@@ -19,7 +19,7 @@
 using dsp_ports::test::runTask;
 
 /// The applied source and volume reach the chip and show in the profile.
-// uses-cert: stamp GOLD 83B9-D57C-D381-7F63
+// uses-cert: stamp GOLD E375-8656-7D1F-6E9C
 TEST(AudioControlEndToEnd, AppliesAProfileThroughTheTask)
 {
     dsp::test::TaskBench bench;
@@ -45,7 +45,7 @@ TEST(AudioControlEndToEnd, AppliesAProfileThroughTheTask)
 }
 
 /// The body of GET, sent back as PUT, goes through the JSON and is accepted.
-// uses-cert: stamp GOLD 73E9-9FD9-ABE3-89E0
+// uses-cert: stamp GOLD A480-E1C7-8359-FE81
 TEST(DspPortsEndToEnd, AcceptsTheBodyItGave)
 {
     dsp::test::TaskBench bench;
@@ -66,7 +66,7 @@ TEST(DspPortsEndToEnd, AcceptsTheBodyItGave)
 }
 
 /// The body of GET of a muted chip, sent back as PUT, is accepted.
-// uses-cert: stamp GOLD 6D58-0850-9FEB-35F1
+// uses-cert: stamp GOLD 9A3A-1F48-8D5A-2D4D
 TEST(DspPortsEndToEnd, AcceptsTheBodyOfASilentChip)
 {
     dsp::test::TaskBench bench;

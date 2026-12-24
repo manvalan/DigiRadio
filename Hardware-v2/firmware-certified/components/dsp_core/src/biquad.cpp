@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0909-2FCE-0DD1-CF4C
+// uses-cert: stamp-file GOLD 537E-8D0F-C50D-68DC
 /// @file
 /// Design of the biquad filters of the parametric EQ.
 
@@ -16,7 +16,7 @@ namespace {
 
 /// Normalises the cookbook's peaking terms by a0; boost is alpha times the
 /// amplitude and cut is alpha over it.
-// uses-cert: stamp GOLD B5AD-D6E0-2690-8B76
+// uses-cert: stamp GOLD C168-AA00-AC0A-5697
 Biquad normalised(double cosine, double boost, double cut)
 {
     const double a0 = 1 + cut;
@@ -28,7 +28,7 @@ Biquad normalised(double cosine, double boost, double cut)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 3871-3AFC-1B57-C52D
+// uses-cert: stamp GOLD 850B-9D78-418F-52BB
 Biquad peaking(
     double sampleRateHz, double centerHz, double q, double gainDb)
 {

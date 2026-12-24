@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D30B-6FEC-4D57-3F96
+// uses-cert: stamp-file GOLD ACAA-C856-33D3-3423
 /// @file
 /// The long Bluetooth routes: gate, body, one call of the port, answer.
 #include "api/bluetooth_long_endpoints.hpp"
@@ -21,7 +21,7 @@ constexpr Route kLongRoute{boot::HttpMethod::Post,
                            commands::CommandId::BluetoothControl};
 
 /// 400 with the reason of a refused connection body.
-// uses-cert: stamp GOLD 09EC-5D9F-0CFB-05D1
+// uses-cert: stamp GOLD 9200-89DF-2FC9-3D7C
 boot::HttpResponse connectRefusal(BtConnectError error)
 {
     const std::string_view reason = error == BtConnectError::InvalidMac
@@ -31,7 +31,7 @@ boot::HttpResponse connectRefusal(BtConnectError error)
 }
 
 /// The deadline of a scan of this duration.
-// uses-cert: stamp GOLD 773B-30C0-4363-F5AE
+// uses-cert: stamp GOLD 8B27-B406-D227-F5A9
 core::Delay<core::ms> scanDeadline(BtScanDuration duration)
 {
     return core::convertTo<core::ms>(duration.value()) + kBtScanMargin;
@@ -39,14 +39,14 @@ core::Delay<core::ms> scanDeadline(BtScanDuration duration)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 672C-24DE-D05E-A5C8
+// uses-cert: stamp GOLD 257D-1A5B-9511-2F3A
 std::optional<boot::HttpResponse> BluetoothPowerEndpoint::refusal(
     const boot::HttpRequest& request) const
 {
     return refusalOf(request, kLongRoute, gate_);
 }
 
-// uses-cert: stamp GOLD BDC7-E90C-C124-D8B6
+// uses-cert: stamp GOLD FA5E-0491-7ED5-B965
 boot::HttpResponse BluetoothPowerEndpoint::complete(
     const boot::HttpRequest& /*request*/)
 {
@@ -57,7 +57,7 @@ boot::HttpResponse BluetoothPowerEndpoint::complete(
 }
 
 std::expected<BtScanDuration, boot::HttpResponse>
-// uses-cert: stamp GOLD 217E-763B-9A7F-D829
+// uses-cert: stamp GOLD E1F3-65D6-29E3-68FF
 BluetoothScanEndpoint::durationOf(const boot::HttpRequest& request) const
 {
     if (const auto refusal = refusalOf(request, kLongRoute, gate_)) {
@@ -70,14 +70,14 @@ BluetoothScanEndpoint::durationOf(const boot::HttpRequest& request) const
     return *duration;
 }
 
-// uses-cert: stamp GOLD DF82-9DB4-15A3-D4A9
+// uses-cert: stamp GOLD 2251-0CC6-8C47-D740
 std::optional<boot::HttpResponse> BluetoothScanEndpoint::refusal(
     const boot::HttpRequest& request) const
 {
     return refusalIn(durationOf(request));
 }
 
-// uses-cert: stamp GOLD 6234-4F94-98D6-ACA6
+// uses-cert: stamp GOLD 176D-118A-01AC-1510
 boot::HttpResponse BluetoothScanEndpoint::complete(
     const boot::HttpRequest& request)
 {
@@ -90,7 +90,7 @@ boot::HttpResponse BluetoothScanEndpoint::complete(
 }
 
 std::expected<BtConnectRequest, boot::HttpResponse>
-// uses-cert: stamp GOLD 0829-305B-FC8B-7CE7
+// uses-cert: stamp GOLD BE0A-DBFE-AA22-54D3
 BluetoothConnectEndpoint::speakerOf(const boot::HttpRequest& request) const
 {
     if (const auto refusal = refusalOf(request, kLongRoute, gate_)) {
@@ -103,14 +103,14 @@ BluetoothConnectEndpoint::speakerOf(const boot::HttpRequest& request) const
     return *speaker;
 }
 
-// uses-cert: stamp GOLD AD3C-6787-241B-4E82
+// uses-cert: stamp GOLD B99D-83B3-F233-E76D
 std::optional<boot::HttpResponse> BluetoothConnectEndpoint::refusal(
     const boot::HttpRequest& request) const
 {
     return refusalIn(speakerOf(request));
 }
 
-// uses-cert: stamp GOLD A8A7-84A5-431E-A4BF
+// uses-cert: stamp GOLD D3B3-D145-9D90-6DAC
 boot::HttpResponse BluetoothConnectEndpoint::complete(
     const boot::HttpRequest& request)
 {
@@ -123,14 +123,14 @@ boot::HttpResponse BluetoothConnectEndpoint::complete(
         tokens::kOk);
 }
 
-// uses-cert: stamp GOLD 29C1-06C1-3834-F91F
+// uses-cert: stamp GOLD 7D83-EDA7-5B49-0932
 std::optional<boot::HttpResponse> BluetoothReconnectEndpoint::refusal(
     const boot::HttpRequest& request) const
 {
     return refusalOf(request, kLongRoute, gate_);
 }
 
-// uses-cert: stamp GOLD 4678-496A-FCBB-E23B
+// uses-cert: stamp GOLD 1AD8-43E6-3C6C-5714
 boot::HttpResponse BluetoothReconnectEndpoint::complete(
     const boot::HttpRequest& /*request*/)
 {

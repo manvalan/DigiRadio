@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 08B7-7E00-648F-55BE
+// uses-cert: stamp-file GOLD 7BAD-7D54-A7C7-84A4
 /// @file
 /// Host tests of RSTB with the boot mode line.
 
@@ -12,7 +12,7 @@ namespace {
 
 using platform_test::FakeGpioPin;
 
-// uses-cert: stamp GOLD 5E3B-FC56-D321-71DE
+// uses-cert: stamp GOLD 184C-2DEF-551C-4B84
 struct Lines {
     FakeGpioPin rstb;
     FakeGpioPin smode;
@@ -22,7 +22,7 @@ struct Lines {
 }  // namespace
 
 /// Releasing the reset finds SMODE already driven for SPI.
-// uses-cert: stamp GOLD 648B-6AF7-1AA2-0BC0
+// uses-cert: stamp GOLD 609F-E059-8AD8-2EE0
 TEST(SmodeResetPin, ReleaseSelectsSpiFirst)
 {
     Lines lines;
@@ -33,7 +33,7 @@ TEST(SmodeResetPin, ReleaseSelectsSpiFirst)
 }
 
 /// Holding the chip in reset drives RSTB alone.
-// uses-cert: stamp GOLD 2AA1-1463-B50D-1C93
+// uses-cert: stamp GOLD 460F-F344-0D31-609C
 TEST(SmodeResetPin, AssertLeavesSmodeAlone)
 {
     Lines lines;
@@ -42,7 +42,7 @@ TEST(SmodeResetPin, AssertLeavesSmodeAlone)
 }
 
 /// Without SMODE the reset is not released.
-// uses-cert: stamp GOLD 2BB2-6262-9706-E098
+// uses-cert: stamp GOLD F891-9C6C-9853-1F8F
 TEST(SmodeResetPin, NoReleaseWithoutSmode)
 {
     Lines lines;
@@ -52,7 +52,7 @@ TEST(SmodeResetPin, NoReleaseWithoutSmode)
 }
 
 /// Reading and releasing go to RSTB.
-// uses-cert: stamp GOLD 2682-FB45-70C1-4DC0
+// uses-cert: stamp GOLD A843-E6E9-1394-2E9F
 TEST(SmodeResetPin, ReadAndReleaseAreRstb)
 {
     Lines lines;

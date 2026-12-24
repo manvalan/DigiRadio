@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8642-EFD0-76DE-AAB6
+// uses-cert: stamp-file GOLD 293D-234F-8AB6-EF7E
 /// @file
 /// The features of the route tables.
 #include <gtest/gtest.h>
@@ -19,7 +19,7 @@ using api::RouteGroup;
 using Names = std::vector<std::string_view>;
 
 /// The names a composition of just these groups would answer.
-// uses-cert: stamp GOLD 1143-ADA8-72A1-5B58
+// uses-cert: stamp GOLD E923-EA97-EBF5-33CF
 Names featuresOf(std::span<const RouteGroup> groups)
 {
     return api::ComposedFeatures{groups}.names();
@@ -37,7 +37,7 @@ constexpr auto kContract =
          {boot::HttpMethod::Delete, "/api/bluetooth/speaker"}});
 
 /// The feature of every group that has this route.
-// uses-cert: stamp GOLD C89B-9F52-297E-54BD
+// uses-cert: stamp GOLD C32A-35FD-9635-3EAE
 std::vector<Feature> featuresServing(boot::HttpMethod method,
                                      std::string_view path)
 {
@@ -54,14 +54,14 @@ std::vector<Feature> featuresServing(boot::HttpMethod method,
 
 }  // namespace
 
-// uses-cert: stamp GOLD BD5E-9EF2-EFAD-0930
+// uses-cert: stamp GOLD 81F0-1314-49A4-76A3
 TEST(RouteFeatures, EveryRowOfTheTableBelongsToOneGroup)
 {
     EXPECT_TRUE(api::groupsCoverTable(api::kRouteGroups,
                                       api::kApiRouteTable));
 }
 
-// uses-cert: stamp GOLD FA0C-C6DB-6E15-CDA3
+// uses-cert: stamp GOLD F961-3A64-F895-2704
 TEST(RouteFeatures, AMissingARepeatedOrAForeignRowIsFound)
 {
     constexpr std::span<const RouteGroup> all{api::kRouteGroups};
@@ -83,7 +83,7 @@ TEST(RouteFeatures, AMissingARepeatedOrAForeignRowIsFound)
     EXPECT_FALSE(api::groupsCoverTable(foreign, api::kClockRoutes));
 }
 
-// uses-cert: stamp GOLD D27B-416A-E277-E63D
+// uses-cert: stamp GOLD 642F-CA10-CD3D-52E8
 TEST(RouteFeatures, AreListedOnceEachInTheOrderOfTheContract)
 {
     const Names expected{"tuner",  "stations",  "audio",       "diag",
@@ -94,7 +94,7 @@ TEST(RouteFeatures, AreListedOnceEachInTheOrderOfTheContract)
     EXPECT_EQ(featuresOf(api::kRouteGroups), expected);
 }
 
-// uses-cert: stamp GOLD AC61-7D6E-7E7F-B418
+// uses-cert: stamp GOLD 3AAD-982B-A3D2-B919
 TEST(RouteFeatures, AGroupThatIsNotServedIsNotListed)
 {
     constexpr auto served = std::to_array<RouteGroup>(
@@ -105,7 +105,7 @@ TEST(RouteFeatures, AGroupThatIsNotServedIsNotListed)
     EXPECT_EQ(featuresOf(served), (Names{"tuner", "dsp"}));
 }
 
-// uses-cert: stamp GOLD 5F3F-0EDC-6678-8F3B
+// uses-cert: stamp GOLD 479E-2479-5E19-129F
 TEST(RouteFeatures, UpdateIsListedOnlyWithItsPage)
 {
     constexpr auto served = std::to_array<RouteGroup>(
@@ -114,7 +114,7 @@ TEST(RouteFeatures, UpdateIsListedOnlyWithItsPage)
     EXPECT_EQ(featuresOf(served), (Names{"page"}));
 }
 
-// uses-cert: stamp GOLD 13B1-A8CB-2858-88CB
+// uses-cert: stamp GOLD 886C-1E71-D39C-D8AA
 TEST(RouteFeatures, TheSetupPageBelongsToWifi)
 {
     constexpr auto served = std::to_array<RouteGroup>(
@@ -131,13 +131,13 @@ TEST(RouteFeatures, TheSetupPageBelongsToWifi)
     EXPECT_EQ(featuresOf(served), (Names{"wifi"}));
 }
 
-// uses-cert: stamp GOLD 1444-5DBB-8D86-DCFA
+// uses-cert: stamp GOLD E241-356A-6D6D-99A8
 TEST(ComposedFeatures, NothingRegisteredListsNothing)
 {
     EXPECT_EQ(api::ComposedFeatures{}.names(), Names{});
 }
 
-// uses-cert: stamp GOLD C9D8-E142-EB9F-D7B9
+// uses-cert: stamp GOLD A617-2B30-B08B-CE9F
 TEST(ComposedFeatures, GrowsWithEachRegistrationInTheOrderOfTheContract)
 {
     constexpr auto dsp = std::to_array<RouteGroup>(
@@ -153,7 +153,7 @@ TEST(ComposedFeatures, GrowsWithEachRegistrationInTheOrderOfTheContract)
     EXPECT_EQ(composed.names(), (Names{"tuner", "dsp"}));
 }
 
-// uses-cert: stamp GOLD E095-A44A-5CE4-E2E0
+// uses-cert: stamp GOLD 184D-ED5E-8B63-C0AA
 TEST(ComposedFeatures, AGroupWithoutRowsAddsNothing)
 {
     constexpr auto empty =
@@ -162,7 +162,7 @@ TEST(ComposedFeatures, AGroupWithoutRowsAddsNothing)
     EXPECT_EQ(api::ComposedFeatures{empty}.names(), Names{});
 }
 
-// uses-cert: stamp GOLD E138-4E92-2D92-F85F
+// uses-cert: stamp GOLD 6C18-EDAE-1547-E68B
 TEST(RouteFeatures, TheRoutesOfTheSpeakerContractBelongToSpeakerAlone)
 {
     EXPECT_EQ(api::kSpeakerRoutes.size(), kContract.size());
@@ -173,7 +173,7 @@ TEST(RouteFeatures, TheRoutesOfTheSpeakerContractBelongToSpeakerAlone)
     }
 }
 
-// uses-cert: stamp GOLD 2E2A-B6DB-738E-0E44
+// uses-cert: stamp GOLD 729A-2A82-C727-B08C
 TEST(RouteFeatures, TheSpeakerRoutesAreListedAsSpeaker)
 {
     constexpr auto served = std::to_array<RouteGroup>(

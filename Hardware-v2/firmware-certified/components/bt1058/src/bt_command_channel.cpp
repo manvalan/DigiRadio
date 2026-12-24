@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BF57-8FF8-C1DD-EA78
+// uses-cert: stamp-file GOLD C770-6B60-2FBE-0C9D
 /// @file
 /// Channel of the AT commands of the BT1058.
 
@@ -11,7 +11,7 @@
 
 namespace bt1058 {
 
-// uses-cert: stamp GOLD 01BD-CEB0-BF8F-5D19
+// uses-cert: stamp GOLD 8E5F-D18C-4B7E-6477
 void BtCommandChannel::submit(BtCommandOwner owner,
                               core::Instant<core::ms> now,
                               core::Delay<core::ms> budget) noexcept
@@ -23,7 +23,7 @@ void BtCommandChannel::submit(BtCommandOwner owner,
     inFlight_ = InFlight{owner, now, budget};
 }
 
-// uses-cert: stamp GOLD 96C0-9414-D3E2-08FA
+// uses-cert: stamp GOLD E280-7DDA-4DF5-4D7A
 void BtCommandChannel::onEvent(const BtEvent& event) noexcept
 {
     if (event.kind != BtEventKind::Ok && event.kind != BtEventKind::Error) {
@@ -37,7 +37,7 @@ void BtCommandChannel::onEvent(const BtEvent& event) noexcept
                                          : BtAnswerOutcome::Error);
 }
 
-// uses-cert: stamp GOLD D57A-F8BA-18A1-E73C
+// uses-cert: stamp GOLD D114-94CC-23CA-AB42
 void BtCommandChannel::tick(core::Instant<core::ms> now) noexcept
 {
     if (!isIdle() && now - inFlight_->sent >= inFlight_->budget) {
@@ -45,41 +45,41 @@ void BtCommandChannel::tick(core::Instant<core::ms> now) noexcept
     }
 }
 
-// uses-cert: stamp GOLD 5BA1-166B-9887-2D2A
+// uses-cert: stamp GOLD 8029-11DD-A0CC-C001
 void BtCommandChannel::consumeAnswer() noexcept { answer_.reset(); }
 
-// uses-cert: stamp GOLD 8C8F-F456-E7B8-717D
+// uses-cert: stamp GOLD E549-5684-98C8-722F
 void BtCommandChannel::reset() noexcept
 {
     inFlight_.reset();
     answer_.reset();
 }
 
-// uses-cert: stamp GOLD 7DF9-2D70-4190-E774
+// uses-cert: stamp GOLD 5B95-4E62-6ECE-524B
 std::optional<BtCommandAnswer> BtCommandChannel::answer() const noexcept
 {
     return answer_;
 }
 
-// uses-cert: stamp GOLD DE3A-8459-15D2-D014
+// uses-cert: stamp GOLD BF25-2A91-C34F-D72B
 bool BtCommandChannel::isIdle() const noexcept
 {
     return !inFlight_.has_value();
 }
 
-// uses-cert: stamp GOLD B1D3-A419-61B7-9980
+// uses-cert: stamp GOLD 7B20-5752-AF7C-92AE
 std::uint32_t BtCommandChannel::rejected() const noexcept
 {
     return rejected_;
 }
 
-// uses-cert: stamp GOLD B350-EBAF-B117-1ABD
+// uses-cert: stamp GOLD 09D9-C1AA-3947-7827
 std::uint32_t BtCommandChannel::unexpected() const noexcept
 {
     return unexpected_;
 }
 
-// uses-cert: stamp GOLD A828-A474-3A21-ACE1
+// uses-cert: stamp GOLD 033A-0CCB-C8C0-A57B
 void BtCommandChannel::finish(BtAnswerOutcome outcome) noexcept
 {
     answer_ = BtCommandAnswer{inFlight_->owner, outcome};

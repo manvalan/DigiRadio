@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 255C-C014-F6C1-79D7
+// uses-cert: stamp-file GOLD DEFD-E113-6E50-5CB2
 /// @file
 /// Which crystal values the radio starts with.
 #pragma once
@@ -22,7 +22,7 @@ enum class CrystalOrigin : std::uint8_t {
 };
 
 /// The values in use and what the two records held.
-// uses-cert: stamp GOLD DC53-0615-481F-5BD6
+// uses-cert: stamp GOLD 2C68-1F88-80B3-6969
 struct ResolvedCrystal {
     /// The values.
     PowerUpParams params;
@@ -36,7 +36,7 @@ struct ResolvedCrystal {
 
 /// Chooses the values: a valid NVS record, else a valid EEPROM record, else
 /// the factory ones. It only reads.
-// uses-cert: stamp GOLD 96F0-6123-F867-7D0E
+// uses-cert: stamp GOLD AE12-BF1F-FC8E-ED5C
 class CrystalResolver {
 public:
     /// Both must outlive the resolver.

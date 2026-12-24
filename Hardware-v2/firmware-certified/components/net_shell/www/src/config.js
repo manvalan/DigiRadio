@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3E81-BDA5-EE24-67AE
+// uses-cert: stamp-file GOLD D175-1DCC-9A28-5D10
 // Every address, limit, time and offset of the update page: no code here.
 "use strict";
 {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 339B-D374-9B63-39EC
+// uses-cert: stamp-file GOLD 3704-5867-0410-E08B
 /// @file
 /// Tests of the update state seen by the bridge.
 
@@ -10,16 +10,16 @@ namespace dsp_ports {
 namespace {
 
 /// An update state a test sets.
-// uses-cert: stamp GOLD 5EA4-D3EA-E953-DC05
+// uses-cert: stamp GOLD D0F4-1066-FDDB-3656
 class FakeOtaState final : public boot::IOtaState {
 public:
-    // uses-cert: stamp GOLD 9D75-E5BB-36C9-FB1D
+    // uses-cert: stamp GOLD D869-2717-5599-EA52
     [[nodiscard]] bool inProgress() const override { return running; }
 
     bool running = false;
 };
 
-// uses-cert: stamp GOLD 5F3E-628A-9DB6-277B
+// uses-cert: stamp GOLD 9E65-9661-AD56-31AD
 TEST(OtaUpdateActivity, FollowsTheUpdateState)
 {
     FakeOtaState ota;

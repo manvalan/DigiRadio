@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DE81-762C-5429-BA49
+// uses-cert: stamp-file GOLD 32CC-0842-CB59-940C
 /// @file
 /// Port that tells what the last read of the release site found.
 #pragma once
@@ -24,7 +24,7 @@ enum class SiteApprovalOutcome : std::uint8_t {
 };
 
 /// The last outcome. A read changes nothing.
-// uses-cert: stamp GOLD E057-2A47-CBFE-CF18
+// uses-cert: stamp GOLD C78B-0324-81E4-D831
 class ISiteApprovalStatus {
 public:
     /// Lets the concrete port release its resources.

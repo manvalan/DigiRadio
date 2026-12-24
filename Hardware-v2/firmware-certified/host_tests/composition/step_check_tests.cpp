@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CAF7-F2D2-4F10-8D9A
+// uses-cert: stamp-file GOLD 9ABD-A8D4-9EA7-F06E
 /// @file
 /// Host tests of the check a start step records.
 
@@ -16,7 +16,7 @@ namespace {
 constexpr core::Instant<core::ms> kStepAt{core::Delay<core::ms>{1}};
 
 /// The detail of a reading as text.
-// uses-cert: stamp GOLD 99F3-51BC-D5C1-C297
+// uses-cert: stamp GOLD 2EEC-C7AF-16C0-0D58
 std::string_view detailOf(const diag::Reading& reading)
 {
     return std::string_view{reading.detail.data()};
@@ -24,14 +24,14 @@ std::string_view detailOf(const diag::Reading& reading)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 3709-A75B-7CD5-76F3
+// uses-cert: stamp GOLD C5B2-37AC-FCF7-8CB1
 TEST(StepCheck, ReadsNotRunBeforeTheStepRecords)
 {
     const composition::StepCheck check;
     EXPECT_EQ(check.read().outcome, diag::Outcome::NotRun);
 }
 
-// uses-cert: stamp GOLD 9189-48FA-76FA-F62D
+// uses-cert: stamp GOLD 89E6-11E1-1F58-2D59
 TEST(StepCheck, KeepsTheLastReading)
 {
     composition::StepCheck check;
@@ -41,7 +41,7 @@ TEST(StepCheck, KeepsTheLastReading)
     EXPECT_EQ(check.read().outcome, diag::Outcome::Passed);
 }
 
-// uses-cert: stamp GOLD D0F7-0C88-6E57-9EDF
+// uses-cert: stamp GOLD F462-EEEE-3C93-B936
 TEST(StepCheck, ASuccessReadsPassedWithOk)
 {
     const diag::Reading reading =
@@ -50,7 +50,7 @@ TEST(StepCheck, ASuccessReadsPassedWithOk)
     EXPECT_EQ(detailOf(reading), "ok");
 }
 
-// uses-cert: stamp GOLD 7C68-03E3-E2B5-4976
+// uses-cert: stamp GOLD D516-2DD1-551A-CFDB
 TEST(StepCheck, AnErrorReadsFailedWithItsName)
 {
     const diag::Reading reading = composition::readingOf(
@@ -59,7 +59,7 @@ TEST(StepCheck, AnErrorReadsFailedWithItsName)
     EXPECT_EQ(detailOf(reading), "denied");
 }
 
-// uses-cert: stamp GOLD 0ADF-860E-81AC-503B
+// uses-cert: stamp GOLD 380E-FB17-BC58-7536
 TEST(StepCheck, EveryErrorHasAName)
 {
     const diag::Reading first = composition::readingOf(
@@ -70,7 +70,7 @@ TEST(StepCheck, EveryErrorHasAName)
     EXPECT_EQ(detailOf(wrong), "wrong_device");
 }
 
-// uses-cert: stamp GOLD 1272-C6AA-9EFE-699D
+// uses-cert: stamp GOLD C09B-DD92-615F-C32B
 TEST(StepCheck, AnUnidentifiedChargerHasItsName)
 {
     const diag::Reading reading = composition::readingOf(
@@ -81,7 +81,7 @@ TEST(StepCheck, AnUnidentifiedChargerHasItsName)
 
 /// Every reading carries the instant of the step, so that the registry can
 /// judge its age; a pass without one would never count for the confirm.
-// uses-cert: stamp GOLD 600D-DF1D-7B1E-E593
+// uses-cert: stamp GOLD 6E88-4BDE-E606-C480
 TEST(StepCheck, AReadingKeepsTheInstantOfTheStep)
 {
     const diag::Reading passed =

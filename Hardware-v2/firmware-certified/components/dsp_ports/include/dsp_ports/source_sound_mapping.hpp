@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F838-F6D4-93FC-B89F
+// uses-cert: stamp-file GOLD 15C8-86D2-0651-8BB0
 /// @file
 /// Translation of a sound profile into the command of the DSP task.
 #pragma once

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CDB2-327A-44D3-FF00
+// uses-cert: stamp-file GOLD FE9D-B6E8-4FA2-0687
 /// @file
 /// Names of the mDNS announcement, as the legacy firmware and the app have
 /// them.

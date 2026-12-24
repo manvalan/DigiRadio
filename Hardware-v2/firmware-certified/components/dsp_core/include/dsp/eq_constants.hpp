@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B85A-AD41-46E3-5BA7
+// uses-cert: stamp-file GOLD 9BC3-66AD-C40D-5D85
 /// @file
 /// Sample rate and limits of the parametric EQ. Values only: no function
 /// lives here.

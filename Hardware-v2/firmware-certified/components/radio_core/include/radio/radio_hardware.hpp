@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D784-B76A-F333-D72E
+// uses-cert: stamp-file GOLD CC2E-A245-B280-2212
 /// @file
 /// The chip as one owner holds it: its tuners and its band.
 #pragma once
@@ -13,7 +13,7 @@ namespace radio {
 
 /// Tuners and band switch, shared by whoever carries out commands on the
 /// radio task. About 4 KB with the tuners: keep it static.
-// uses-cert: stamp GOLD 8111-4540-1664-F351
+// uses-cert: stamp GOLD 131A-83CE-E154-62A1
 struct RadioHardware {
     /// The collaborators and the box must outlive the hardware.
     RadioHardware(const RadioParts& parts, HealthBox& box) noexcept;

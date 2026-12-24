@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 07CD-9959-0B58-4500
+// uses-cert: stamp-file GOLD F8CF-A982-2270-BC89
 /// @file
 /// Translation of store offsets into flash addresses.
 
@@ -9,13 +9,13 @@
 
 namespace radio_shell {
 
-// uses-cert: stamp GOLD 95D8-243F-E0ED-8094
+// uses-cert: stamp GOLD A1BF-32B9-4119-B40B
 StoreFlashReader::StoreFlashReader(const IFlashChipApi& chip) noexcept
     : chip_(chip)
 {
 }
 
-// uses-cert: stamp GOLD C29C-6F5E-C958-A44F
+// uses-cert: stamp GOLD 5CF4-3DB7-8467-9BF4
 radio::RadioResult<std::size_t> StoreFlashReader::read(
     radio::StoreOffset offset, std::span<std::uint8_t> out) const
 {

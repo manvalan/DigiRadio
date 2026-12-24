@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2626-1225-9E2E-4F89
+// uses-cert: stamp-file GOLD A21E-2B3A-A229-5F08
 /// @file
 /// ESP-IDF implementation of the HTTP server seam. Compiled for the target
 /// only.
@@ -13,7 +13,7 @@
 namespace boot_shell {
 
 /// Starts the ESP-IDF HTTP server and registers its routes.
-// uses-cert: stamp GOLD AA5E-6EC7-4BB3-9FD5
+// uses-cert: stamp GOLD A1A7-798D-83F2-3D10
 class IdfHttpApi final : public IEspHttpApi {
 public:
     /// Starts the server on the port.

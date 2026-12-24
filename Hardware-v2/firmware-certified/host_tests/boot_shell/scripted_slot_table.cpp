@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 18C0-07A4-527A-3AFF
+// uses-cert: stamp-file GOLD 8F5C-3F18-2709-B89A
 /// @file
 /// Implementation of the scripted slot table of the sink tests.
 #include "scripted_slot_table.hpp"
@@ -13,27 +13,27 @@
 
 namespace boot_shell_test {
 
-// uses-cert: stamp GOLD 7F2A-8A91-9370-0552
+// uses-cert: stamp GOLD F48B-A4B9-A327-C4D5
 ScriptedSlotTable::ScriptedSlotTable(std::uint8_t running) noexcept
     : contents_{}, readable_{}, running_(running)
 {
     readable_.fill(true);
 }
 
-// uses-cert: stamp GOLD 5536-18B4-77D9-D526
+// uses-cert: stamp GOLD A2D9-2430-60ED-408D
 void ScriptedSlotTable::setContent(std::uint8_t index,
                                    boot::SlotContent content) noexcept
 {
     contents_[index] = content;
 }
 
-// uses-cert: stamp GOLD B6E9-9BAD-6102-E460
+// uses-cert: stamp GOLD D75F-DFB9-E8B3-A61D
 void ScriptedSlotTable::makeUnreadable(std::uint8_t index) noexcept
 {
     readable_[index] = false;
 }
 
-// uses-cert: stamp GOLD 3443-24D8-1910-7165
+// uses-cert: stamp GOLD 5FE7-8492-3B54-760F
 std::expected<boot::SlotInfo, boot::SlotError> ScriptedSlotTable::describe(
     boot::SlotNumber number)
 {
@@ -50,7 +50,7 @@ std::expected<boot::SlotInfo, boot::SlotError> ScriptedSlotTable::describe(
     return boot::SlotInfo::create(number, contents_[index], state);
 }
 
-// uses-cert: stamp GOLD A6E1-71BE-B27C-C910
+// uses-cert: stamp GOLD B337-89E6-080E-DE41
 boot::SlotNumber ScriptedSlotTable::runningIndex() const
 {
     return boot::SlotNumber{running_};

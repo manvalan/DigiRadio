@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6E9B-A454-7F5F-FE83
+// uses-cert: stamp-file GOLD 80E7-FB7C-1D21-9E44
 /// @file
 /// Quantities the property values are made of, as the core types. dBuV
 /// stays local until the core has that unit.
@@ -20,7 +20,7 @@ using KiloHertz = core::Frequency<core::kHz>;
 using Decibel = core::Level<core::dB>;
 
 /// An RF input level in dBuV.
-// uses-cert: stamp GOLD 16FF-19E6-3F61-CEBB
+// uses-cert: stamp GOLD 2E86-2AE7-0915-87D2
 struct DbMicroVolt {
     /// Number of dBuV.
     std::uint8_t count;

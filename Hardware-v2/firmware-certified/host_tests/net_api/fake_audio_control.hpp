@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1DD7-D8AF-2B19-EB6E
+// uses-cert: stamp-file GOLD C2F3-9FD7-1D2E-33B2
 /// @file
 /// Audio port that records the calls and answers what the test scripted.
 #pragma once
@@ -11,7 +11,7 @@
 namespace api_test {
 
 /// What the audio port was asked: how often, and with what.
-// uses-cert: stamp GOLD B44F-1BEC-4B6E-75C7
+// uses-cert: stamp GOLD DBAA-9280-B497-2E21
 struct AudioCalls {
     /// Number of calls of the query.
     std::size_t reads = 0;
@@ -21,11 +21,11 @@ struct AudioCalls {
     std::optional<api::AudioProfileView> applied;
 
     /// Notes one query.
-    // uses-cert: stamp GOLD 4DEC-2C71-80B9-E45D
+    // uses-cert: stamp GOLD 4386-AB8D-C781-F10B
     void noteRead() { ++reads; }
 
     /// Notes an apply command.
-    // uses-cert: stamp GOLD 6351-B3CE-201F-B7A0
+    // uses-cert: stamp GOLD 241B-F5B3-589C-A49E
     void note(const api::AudioProfileView &profile)
     {
         ++mutations;
@@ -35,7 +35,7 @@ struct AudioCalls {
 
 /// An audio port that counts reads and mutations; with a failure set, every
 /// call answers it.
-// uses-cert: stamp GOLD 8DA1-FA07-DDAB-7612
+// uses-cert: stamp GOLD 2E59-B6D2-1B0D-0FC7
 class FakeAudioControl final : public api::IAudioControl {
 public:
     /// Failure every call answers, when set.
@@ -47,7 +47,7 @@ public:
 
     /// The scripted profile.
     [[nodiscard]] std::expected<api::AudioProfileView, api::PortFailure>
-    // uses-cert: stamp GOLD C378-69B1-9228-107F
+    // uses-cert: stamp GOLD 8C3F-C033-6D5A-3FDE
     profile() const override
     {
         calls.noteRead();
@@ -58,7 +58,7 @@ public:
     }
 
     /// Records the profile.
-    // uses-cert: stamp GOLD 9FEB-0A51-F8C4-F49E
+    // uses-cert: stamp GOLD 716D-74D4-FB32-0ACF
     [[nodiscard]] std::expected<void, api::PortFailure> apply(
         const api::AudioProfileView &profile) override
     {

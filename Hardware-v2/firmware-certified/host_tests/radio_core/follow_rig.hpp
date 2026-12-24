@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 358C-8657-A3F9-DC61
+// uses-cert: stamp-file GOLD C1B2-0DC5-FEAF-4D70
 /// @file
 /// The follow desk over a chip with programmable bands.
 #pragma once
@@ -11,9 +11,9 @@
 namespace radio_test {
 
 /// Both bands of the air, the hardware and the desks over them.
-// uses-cert: stamp GOLD CA1F-CF29-7ADD-2AAE
+// uses-cert: stamp GOLD 77CC-331D-EA96-AB17
 struct FollowRig {
-    // uses-cert: stamp GOLD 1175-1BD3-BE0B-6913
+    // uses-cert: stamp GOLD B875-A7E2-F4F4-EE72
     FollowRig()
     {
         base().chip.replies().air().fm = &fm;
@@ -21,7 +21,7 @@ struct FollowRig {
     }
 
     /// The service rig below.
-    // uses-cert: stamp GOLD 34F5-4589-37C6-7688
+    // uses-cert: stamp GOLD 1181-9589-6D90-D6B7
     [[nodiscard]] ServiceRig& base() { return scan.base; }
 
     /// The FM band.

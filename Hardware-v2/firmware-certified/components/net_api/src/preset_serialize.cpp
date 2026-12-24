@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F5AC-E165-1576-DA39
+// uses-cert: stamp-file GOLD CFD1-5887-16A4-1BAE
 /// @file
 /// The preset list of the legacy firmware.
 #include <cstddef>
@@ -11,7 +11,7 @@ namespace api {
 namespace {
 
 /// Adds an id, or null.
-// uses-cert: stamp GOLD BDF8-4A1F-D240-C442
+// uses-cert: stamp GOLD 76E2-ECFE-BC6A-E8ED
 void addId(JsonBuilder& body, std::string_view name,
            std::optional<SoundPresetId> id)
 {
@@ -23,7 +23,7 @@ void addId(JsonBuilder& body, std::string_view name,
 }
 
 /// Adds the members every preset has.
-// uses-cert: stamp GOLD E789-2F26-10C8-34BD
+// uses-cert: stamp GOLD ED2C-59B3-3F5E-F4B0
 void addPreset(JsonBuilder& item, const SoundPreset& preset)
 {
     item.addUnsigned(keys::kId, preset.id.value());
@@ -38,7 +38,7 @@ void addPreset(JsonBuilder& item, const SoundPreset& preset)
 }
 
 /// The factory presets.
-// uses-cert: stamp GOLD 272C-C2EC-68F4-5FDC
+// uses-cert: stamp GOLD 923D-E897-D09F-7A76
 JsonArrayBuilder factoryList(const PresetBankView& bank)
 {
     JsonArrayBuilder list;
@@ -51,7 +51,7 @@ JsonArrayBuilder factoryList(const PresetBankView& bank)
 }
 
 /// The user slots, an empty one as null.
-// uses-cert: stamp GOLD CA53-65B4-9CBC-0026
+// uses-cert: stamp GOLD 1F0A-1D4B-B217-0A40
 JsonArrayBuilder userList(const PresetBankView& bank)
 {
     JsonArrayBuilder list;
@@ -71,7 +71,7 @@ JsonArrayBuilder userList(const PresetBankView& bank)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 2894-7C33-ADED-1004
+// uses-cert: stamp GOLD 637E-3327-515A-4E28
 std::string serializePresetBank(const PresetBankView& bank)
 {
     JsonBuilder defaults;

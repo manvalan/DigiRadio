@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 27CF-7E00-FD02-71E0
+// uses-cert: stamp-file GOLD 8300-D06A-9775-79E3
 /// @file
 /// Plain values that cross the seam between the boot shell and ESP-IDF.
 /// No ESP-IDF type appears here: each value is an integer, so the logic

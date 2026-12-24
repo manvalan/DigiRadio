@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 23F8-D892-0DAB-0CB8
+// uses-cert: stamp-file GOLD 7B1E-8695-7ECD-6696
 /// @file
 /// The search and the connections of the API over the orders of the module.
 #pragma once
@@ -14,7 +14,7 @@ namespace bt_api {
 
 /// Every call blocks its caller, the long worker. A connection takes any
 /// address, seen by a search or not.
-// uses-cert: stamp GOLD 2497-88A6-B994-D3EE
+// uses-cert: stamp GOLD BFA2-6B70-B7B6-B99F
 class BtDiscoveryAdapter final : public api::IBluetoothDiscovery {
 public:
     /// Uses the client and the saved speaker, which outlive the adapter.

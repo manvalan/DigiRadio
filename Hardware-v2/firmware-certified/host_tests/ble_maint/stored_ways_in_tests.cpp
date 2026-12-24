@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BEF0-7148-22F0-15DF
+// uses-cert: stamp-file GOLD 91FF-D6F7-CA34-B898
 /// @file
 /// Host tests of the stored ways into the board: the BLE password record and
 /// the access point secret.
@@ -17,7 +17,7 @@ using boot::WaysIn;
 constexpr char kPassword[] = "fake-first-password";
 
 /// A rig with the ways in read over its two stores, both empty.
-// uses-cert: stamp GOLD BF4A-9485-DD1D-6B02
+// uses-cert: stamp GOLD CA8B-0E4F-41AE-09A2
 class StoredWaysInTest : public ::testing::Test {
 protected:
     ble_maint_test::PasswordRig rig_;
@@ -26,13 +26,13 @@ protected:
 
 }  // namespace
 
-// uses-cert: stamp GOLD 6214-BF14-B87D-BF51
+// uses-cert: stamp GOLD 4563-5866-FA3D-075B
 TEST_F(StoredWaysInTest, AnEmptyBoardHasNoWayIn)
 {
     EXPECT_EQ(ways_.look(), WaysIn::None);
 }
 
-// uses-cert: stamp GOLD 74BC-EA1D-6762-0AE2
+// uses-cert: stamp GOLD EB93-A0F8-4500-A4C6
 TEST_F(StoredWaysInTest, TheBlePasswordAloneIsAWayIn)
 {
     rig_.installPassword(kPassword);
@@ -40,7 +40,7 @@ TEST_F(StoredWaysInTest, TheBlePasswordAloneIsAWayIn)
     EXPECT_EQ(ways_.look(), WaysIn::Some);
 }
 
-// uses-cert: stamp GOLD 1604-2C87-1679-E21A
+// uses-cert: stamp GOLD 4F24-E03D-6151-25AB
 TEST_F(StoredWaysInTest, TheAccessPointSecretAloneIsAWayIn)
 {
     rig_.board.apSecret.held = kPassword;
@@ -50,7 +50,7 @@ TEST_F(StoredWaysInTest, TheAccessPointSecretAloneIsAWayIn)
 
 /// Neither a corrupt or newer record nor a secret that breaks the rules lets
 /// anyone in.
-// uses-cert: stamp GOLD 1744-36A4-C2E0-4A25
+// uses-cert: stamp GOLD A198-8620-599A-0439
 TEST_F(StoredWaysInTest, RecordsThatCannotBeUsedAreNoWayIn)
 {
     rig_.board.apSecret.held = "short";
@@ -63,7 +63,7 @@ TEST_F(StoredWaysInTest, RecordsThatCannotBeUsedAreNoWayIn)
 }
 
 /// A store that cannot be read is not taken as an empty one.
-// uses-cert: stamp GOLD 8984-DFC0-F0B6-78F4
+// uses-cert: stamp GOLD 48AB-141E-5E41-7555
 TEST_F(StoredWaysInTest, AnUnreadableStoreIsNotCalledMissing)
 {
     rig_.store.failLoadWith(ble_maint::StoreError::ReadFailed);

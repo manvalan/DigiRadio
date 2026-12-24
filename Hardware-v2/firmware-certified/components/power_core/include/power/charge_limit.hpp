@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0385-21CB-56CA-387E
+// uses-cert: stamp-file GOLD E6C2-9844-93C5-8043
 /// @file
 /// Charge current that the board may ask of the charger.
 #pragma once
@@ -13,7 +13,7 @@ namespace power {
 
 /// A fast charge current that is never above kMaxCharge. It can only be
 /// built through make, so holding one proves that it is safe.
-// uses-cert: stamp GOLD 0B29-64EE-21F5-56D4
+// uses-cert: stamp GOLD D62B-65EB-1583-C000
 class ChargeLimit {
 public:
     /// Limit for the requested current, rounded down to the charger step.
@@ -29,7 +29,7 @@ public:
 
 private:
     /// Takes a code that make has checked.
-    // uses-cert: stamp GOLD FE15-EBC1-0D39-D7D5
+    // uses-cert: stamp GOLD BF26-294D-A375-EB03
     explicit ChargeLimit(std::uint8_t code) noexcept : code_{code} {}
 
     std::uint8_t code_;

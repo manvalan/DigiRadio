@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 359F-6AF0-BC11-80D1
+// uses-cert: stamp-file GOLD B78C-4B01-D2FD-91A9
 /// @file
 /// Interface of one SPI device on the shared bus.
 #pragma once
@@ -14,7 +14,7 @@ namespace platform {
 
 /// One SPI device. The chip select line is handled inside the concrete
 /// device, so the caller only moves bytes.
-// uses-cert: stamp GOLD D46F-3266-A5A1-978E
+// uses-cert: stamp GOLD DDD9-7F78-917C-B0D5
 class ISpiDevice {
 public:
     /// Lets the concrete device release its resources.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7B08-C9AC-F61D-2DF2
+// uses-cert: stamp-file GOLD BE13-B898-6228-B3A5
 /// @file
 /// Host tests of the radio task in the heartbeat monitor.
 
@@ -14,10 +14,10 @@ namespace {
 constexpr boot::TaskId kRadio{1};
 
 /// Uptime the test sets.
-// uses-cert: stamp GOLD 56B9-E293-CE34-C4CD
+// uses-cert: stamp GOLD FD68-D8EE-2130-F765
 class SetClock final : public core::IMonotonicClock {
 public:
-    // uses-cert: stamp GOLD 1D57-E4DC-CA6B-B97B
+    // uses-cert: stamp GOLD 19BC-7461-F939-BE7F
     [[nodiscard]] core::Instant<core::ms> now() const override
     {
         return at;
@@ -26,7 +26,7 @@ public:
     core::Instant<core::ms> at{core::Delay<core::ms>{0}};
 };
 
-// uses-cert: stamp GOLD 11AF-65D8-6B94-C86A
+// uses-cert: stamp GOLD ED1B-0746-084C-75B3
 TEST(HeartbeatAlive, KeepsTheRegisteredTaskFromBeingStuck)
 {
     boot::HeartbeatMonitor monitor;
@@ -40,7 +40,7 @@ TEST(HeartbeatAlive, KeepsTheRegisteredTaskFromBeingStuck)
     EXPECT_TRUE(monitor.anyStuck(clock.at + core::Delay<core::ms>{1}));
 }
 
-// uses-cert: stamp GOLD 4BA9-928F-CC31-2464
+// uses-cert: stamp GOLD 700F-5FBE-CAE4-2C2D
 TEST(HeartbeatAlive, BeatsOfATaskNotRegisteredChangeNothing)
 {
     boot::HeartbeatMonitor monitor;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5944-046E-81A2-C89C
+// uses-cert: stamp-file GOLD C292-07ED-2653-8DB9
 /// @file
 /// Tests of the member "clock" of the health card.
 #include <gtest/gtest.h>
@@ -17,28 +17,28 @@ using svc::ClockState;
 using svc::TimeSource;
 
 /// A view that answers the status the test chose.
-// uses-cert: stamp GOLD 494F-54B5-8B56-C575
+// uses-cert: stamp GOLD 6E69-F64E-2291-8CAB
 class FixedView final : public svc::IClockView {
 public:
     /// Sets the status answered from now on.
-    // uses-cert: stamp GOLD BD6F-693C-D3D8-C0CA
+    // uses-cert: stamp GOLD E1BD-F44F-637C-F9B6
     void set(const svc::ClockStatus& status) { status_ = status; }
 
-    // uses-cert: stamp GOLD 15BA-3BE9-7B24-0459
+    // uses-cert: stamp GOLD 33DB-F625-73F9-EB5C
     std::expected<svc::LocalTime, svc::ClockError> now(
         core::Instant<core::ms>) const override
     {
         return std::unexpected(svc::ClockError::NotSynced);
     }
 
-    // uses-cert: stamp GOLD 05E9-538D-EC65-F0A6
+    // uses-cert: stamp GOLD 1262-90F4-CDCC-94EE
     std::expected<svc::UtcTime, svc::ClockError> utc(
         core::Instant<core::ms>) const override
     {
         return std::unexpected(svc::ClockError::NotSynced);
     }
 
-    // uses-cert: stamp GOLD 5C0E-97C7-DD04-3189
+    // uses-cert: stamp GOLD 1914-F084-EB8E-FF5C
     svc::ClockStatus status(core::Instant<core::ms>) const override
     {
         return status_;
@@ -49,7 +49,7 @@ private:
 };
 
 /// The part over the doubles.
-// uses-cert: stamp GOLD 24E1-AF98-C976-5FA0
+// uses-cert: stamp GOLD 8E6C-2EA2-11A8-1CDC
 struct Rig {
     FixedView view;
     FakeSntpApi api;
@@ -58,7 +58,7 @@ struct Rig {
     svc_shell::ClockHealthPart part{view, sntp, clock};
 
     /// The value of the member.
-    // uses-cert: stamp GOLD 71E9-AFDC-2DDB-3B82
+    // uses-cert: stamp GOLD 9D04-274C-8694-F1EF
     [[nodiscard]] std::string value() const
     {
         return boot_test::textOf(part.renderValue()).value_or("");
@@ -66,14 +66,14 @@ struct Rig {
 };
 
 /// A synchronized status of that source and age.
-// uses-cert: stamp GOLD D75A-4526-F836-82F0
+// uses-cert: stamp GOLD AA50-6395-196D-4A79
 svc::ClockStatus synced(TimeSource source, std::int64_t age)
 {
     return {ClockState::Synced, source, core::Delay<core::s>{age}};
 }
 
 /// A source and the word the card writes for it.
-// uses-cert: stamp GOLD 67B9-955A-4C02-D356
+// uses-cert: stamp GOLD 1A70-3AEE-40FB-972E
 struct SourceWord {
     TimeSource source;
     const char* word;
@@ -84,14 +84,14 @@ constexpr SourceWord kSourceWords[] = {{TimeSource::Network, "net"},
                                        {TimeSource::App, "app"},
                                        {TimeSource::Retained, "ret"}};
 
-// uses-cert: stamp GOLD 84A7-78C4-4162-A665
+// uses-cert: stamp GOLD FD1A-B17F-7048-E489
 TEST(ClockHealthPart, IsTheMemberClock)
 {
     const Rig rig;
     EXPECT_EQ(rig.part.name().text(), "clock");
 }
 
-// uses-cert: stamp GOLD FFA5-8A30-CB33-065C
+// uses-cert: stamp GOLD 26B2-7A45-6821-2722
 TEST(ClockHealthPart, SaysThereIsNoTime)
 {
     const Rig rig;
@@ -99,7 +99,7 @@ TEST(ClockHealthPart, SaysThereIsNoTime)
               R"({"st":"none","src":null,"age":null,"ntp":"off","bad":0})");
 }
 
-// uses-cert: stamp GOLD 1779-D932-7BC6-B36B
+// uses-cert: stamp GOLD 4404-AC0C-DA3F-07C3
 TEST(ClockHealthPart, ShowsStateSourceAgeAndClient)
 {
     Rig rig;
@@ -109,7 +109,7 @@ TEST(ClockHealthPart, ShowsStateSourceAgeAndClient)
               R"({"st":"sync","src":"net","age":12,"ntp":"on","bad":0})");
 }
 
-// uses-cert: stamp GOLD 8C4C-2379-E153-D2C0
+// uses-cert: stamp GOLD 15EE-E653-6D11-A7FA
 TEST(ClockHealthPart, NamesEverySource)
 {
     Rig rig;
@@ -121,7 +121,7 @@ TEST(ClockHealthPart, NamesEverySource)
     }
 }
 
-// uses-cert: stamp GOLD 7B68-3C45-56CC-E6F4
+// uses-cert: stamp GOLD 2A80-DC70-7CE6-1AE9
 TEST(ClockHealthPart, StaysInItsShareWithEveryValueAtItsLongest)
 {
     Rig rig;

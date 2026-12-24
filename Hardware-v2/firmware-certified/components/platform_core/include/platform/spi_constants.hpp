@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3D38-5137-617F-CDE2
+// uses-cert: stamp-file GOLD 3B7D-4952-ABA9-8079
 /// @file
 /// Wiring of the audio SPI host. This file holds values only, so that every
 /// number has one name.

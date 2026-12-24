@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4152-1834-E93B-6233
+// uses-cert: stamp-file GOLD AE25-584F-AF0A-294D
 /// @file
 /// State of a network link.
 #pragma once

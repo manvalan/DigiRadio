@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DFE7-F1A0-34DC-D337
+// uses-cert: stamp-file GOLD B802-7004-BCF4-D7D4
 /// @file
 /// A volume in the stored formats: tenths of a decibel in a signed 16 bit
 /// number, low byte first. Older formats held whole decibels in one signed

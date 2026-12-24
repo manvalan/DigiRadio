@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7051-5762-8713-120C
+// uses-cert: stamp-file GOLD F7B9-2F8C-A7A5-AF54
 /// @file
 /// The data blocks of a digital service and the command that reads them.
 #pragma once
@@ -32,26 +32,26 @@ enum class ServiceState : std::uint8_t {
 };
 
 /// Tag of the number of a block inside its object.
-// uses-cert: stamp GOLD 1E65-3CE6-72F7-3709
+// uses-cert: stamp GOLD 7CC5-9B39-49DD-B224
 struct BlockNumberTag {
     using Rep = std::uint16_t;
 };
 
 /// Tag of the number of blocks of an object.
-// uses-cert: stamp GOLD E8C4-EE7D-F435-B79A
+// uses-cert: stamp GOLD 1B19-4199-AA35-2C83
 struct BlockTotalTag {
     using Rep = std::uint16_t;
 };
 
 /// SEG_NUM and NUM_SEGS; a total of zero means unknown.
-// uses-cert: stamp GOLD 2A43-F268-C60C-57E6
+// uses-cert: stamp GOLD C2C8-B803-3EDC-C1A3
 struct BlockPart {
     core::Id<BlockNumberTag> number{0};
     core::Id<BlockTotalTag> total{0};
 };
 
 /// One block of data. The payload points into the reply it was read from.
-// uses-cert: stamp GOLD A4E7-A7F3-4162-A979
+// uses-cert: stamp GOLD 6B04-D170-9705-0C37
 struct ServiceDataBlock {
     DataSource source{DataSource::Standard};
     DataServiceType dscty{DataServiceType::Unspecified};
@@ -66,7 +66,7 @@ struct ServiceDataBlock {
 enum class QueueLoss : std::uint8_t { None, Overflow };
 
 /// What the queue of the chip holds.
-// uses-cert: stamp GOLD 7E05-45B0-F3CD-62A8
+// uses-cert: stamp GOLD 6FA1-2639-2005-A6EA
 struct QueueStatus {
     QueueLoss loss{QueueLoss::None};
     /// Blocks waiting to be taken.

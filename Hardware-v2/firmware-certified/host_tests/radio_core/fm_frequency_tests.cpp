@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6299-01D6-FFE5-4692
+// uses-cert: stamp-file GOLD 761B-CECD-16CD-97E1
 /// @file
 /// Host tests of the FM frequency value.
 
@@ -10,7 +10,7 @@
 
 /// The band edges and channels inside, also on the 50 kHz grid used by
 /// Italian stations, are accepted.
-// uses-cert: stamp GOLD F44A-462B-2652-A3A4
+// uses-cert: stamp GOLD 6898-DDC1-8285-4499
 TEST(FmFrequency, AcceptsChannelsOfTheBand)
 {
     for (const auto khz : {radio_test::kLowKhz, radio_test::kMidKhz,
@@ -23,7 +23,7 @@ TEST(FmFrequency, AcceptsChannelsOfTheBand)
 }
 
 /// Outside the band or between channels is a bad argument.
-// uses-cert: stamp GOLD D985-9E26-F9B1-3FAC
+// uses-cert: stamp GOLD A7AD-EFB9-6AC7-C11C
 TEST(FmFrequency, RefusesOutOfBandAndOffGrid)
 {
     for (const auto khz : {radio_test::kBelowBandKhz,
@@ -36,7 +36,7 @@ TEST(FmFrequency, RefusesOutOfBandAndOffGrid)
 }
 
 /// The chip counts in 10 kHz.
-// uses-cert: stamp GOLD AC08-6506-88D4-F89E
+// uses-cert: stamp GOLD 00F3-A19B-4C3D-CF84
 TEST(FmFrequency, GivesChipUnits)
 {
     const auto frequency =
@@ -46,7 +46,7 @@ TEST(FmFrequency, GivesChipUnits)
 }
 
 /// Two channels are equal when their frequencies are.
-// uses-cert: stamp GOLD 1829-31BC-A471-9214
+// uses-cert: stamp GOLD 9437-B82B-3664-1500
 TEST(FmFrequency, ComparesByFrequency)
 {
     EXPECT_EQ(*radio_test::fmAt(radio_test::kMidKhz),

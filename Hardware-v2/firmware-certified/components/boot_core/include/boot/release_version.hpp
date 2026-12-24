@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 007A-94BA-51A5-6A29
+// uses-cert: stamp-file GOLD 96A4-CB48-DA3B-FC61
 /// @file
 /// The version of the running image, as far as a release is concerned.
 #pragma once
@@ -15,7 +15,7 @@ enum class VersionKind : std::uint8_t { Clean, Test };
 
 /// The version of the running image, read once: only a Clean one may be
 /// confirmed as released. A test image always waits the hour.
-// uses-cert: stamp GOLD E573-C986-42F4-38EE
+// uses-cert: stamp GOLD CFC0-1E5B-BD3E-EC45
 class ReleaseVersion {
 public:
     /// The kind of the text of the app descriptor.

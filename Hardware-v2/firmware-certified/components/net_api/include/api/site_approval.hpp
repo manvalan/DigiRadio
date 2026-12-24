@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CAFC-18C4-C922-9493
+// uses-cert: stamp-file GOLD AF9E-BF11-870A-988E
 /// @file
 /// The approval of the running image, as the release manifest publishes it.
 #pragma once
@@ -17,7 +17,7 @@
 namespace api {
 
 /// The release a manifest must be of to approve anything here.
-// uses-cert: stamp GOLD 9DBF-3847-2C6B-8FE7
+// uses-cert: stamp GOLD E515-E68D-163F-7E10
 struct ExpectedRelease {
     /// Board of this firmware.
     BoardModel board;
@@ -34,7 +34,7 @@ struct ExpectedRelease {
 /// "approved" lists its digest, the SHA-256 appended to the image; when
 /// "released" lists it too, the verdict is Released. Everything else is
 /// Withheld.
-// uses-cert: stamp GOLD BD16-40CF-48CA-BF03
+// uses-cert: stamp GOLD 75A2-4471-0787-0298
 class SiteApproval final : public boot::IImageApproval,
                            public ISiteApprovalStatus {
 public:

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F6D4-D4BA-F5B2-55ED
+// uses-cert: stamp-file GOLD 81E6-A56A-75EF-6883
 /// @file
 /// The two places where a calibration may be kept.
 #pragma once
@@ -12,7 +12,7 @@
 namespace radio {
 
 /// The record of this firmware, which can be written.
-// uses-cert: stamp GOLD D14A-9AB5-58AD-A565
+// uses-cert: stamp GOLD 03D9-DB47-5C53-AFEC
 class IXtalStore {
 public:
     /// Lets the concrete store release its resources.
@@ -27,7 +27,7 @@ public:
 };
 
 /// The legacy v2 record of the EEPROM, which is never written.
-// uses-cert: stamp GOLD 0CF0-1323-E6FE-0ED2
+// uses-cert: stamp GOLD 7BB6-A466-1718-E4D0
 class ILegacyXtalRecord {
 public:
     /// Lets the concrete record release its resources.

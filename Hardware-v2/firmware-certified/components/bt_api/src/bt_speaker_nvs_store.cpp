@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B947-7839-8864-8FE7
+// uses-cert: stamp-file GOLD 2548-C7BA-D413-8AD4
 /// @file
 /// The saved speaker in NVS.
 
@@ -21,7 +21,7 @@ namespace {
 constexpr std::size_t kLengthAt = kSpeakerHeaderBytes - 1;
 
 /// The speaker of a blob; nothing when it is not one.
-// uses-cert: stamp GOLD B38D-1E20-F225-CE13
+// uses-cert: stamp GOLD 2CA5-548C-B934-FE13
 std::optional<bt1058::BtSavedSpeaker> decode(
     std::span<const std::uint8_t> blob)
 {
@@ -38,7 +38,7 @@ std::optional<bt1058::BtSavedSpeaker> decode(
 }
 
 /// The blob of a speaker.
-// uses-cert: stamp GOLD 822C-9886-F2F5-2920
+// uses-cert: stamp GOLD BBFA-F151-4E89-3B87
 std::vector<std::uint8_t> encode(const bt1058::BtSavedSpeaker& speaker)
 {
     const auto length = std::min(speaker.name.size(), kSpeakerNameMax);
@@ -53,7 +53,7 @@ std::vector<std::uint8_t> encode(const bt1058::BtSavedSpeaker& speaker)
 
 }  // namespace
 
-// uses-cert: stamp GOLD DD7A-272F-07E0-A584
+// uses-cert: stamp GOLD C81F-E45C-EE46-EA4E
 BtSpeakerNvsStore::BtSpeakerNvsStore(boot_shell::IEspNvsApi& nvs,
                                      const char* nameSpace) noexcept
     : blobs_(nvs, nameSpace)
@@ -61,7 +61,7 @@ BtSpeakerNvsStore::BtSpeakerNvsStore(boot_shell::IEspNvsApi& nvs,
 }
 
 std::expected<std::optional<bt1058::BtSavedSpeaker>, boot_shell::BlobError>
-// uses-cert: stamp GOLD 125B-224D-609B-5BC2
+// uses-cert: stamp GOLD C82B-AA76-1BC4-453F
 BtSpeakerNvsStore::saved() const
 {
     std::array<std::uint8_t, kSpeakerBlobMax> buffer{};
@@ -78,20 +78,20 @@ BtSpeakerNvsStore::saved() const
     return decode(std::span(buffer).first(**size));
 }
 
-// uses-cert: stamp GOLD 8C94-E126-3BA7-BA1D
+// uses-cert: stamp GOLD 5E84-FA9F-416B-D407
 std::expected<void, boot_shell::BlobError> BtSpeakerNvsStore::write(
     const bt1058::BtSavedSpeaker& speaker)
 {
     return blobs_.write(kSpeakerKey, encode(speaker));
 }
 
-// uses-cert: stamp GOLD EC4B-E5CD-9F48-E800
+// uses-cert: stamp GOLD 69C1-855C-9730-D825
 std::expected<void, boot_shell::BlobError> BtSpeakerNvsStore::erase()
 {
     return blobs_.erase(kSpeakerKey);
 }
 
-// uses-cert: stamp GOLD 3D29-0DF9-5B9F-F816
+// uses-cert: stamp GOLD 3ED0-BF36-1824-91AE
 std::optional<bt1058::BtMac> BtSpeakerNvsStore::address() const
 {
     const auto speaker = saved();

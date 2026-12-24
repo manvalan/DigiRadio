@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5B5E-7EDD-EA3F-7BC0
+// uses-cert: stamp-file GOLD 3E32-4026-8A68-1C4F
 /// @file
 /// Periodic read of the identity.
 
@@ -8,7 +8,7 @@
 
 namespace diag {
 
-// uses-cert: stamp GOLD 7FCA-B317-1244-9221
+// uses-cert: stamp GOLD D422-C388-A2CA-F379
 void IdentityProbe::tick(core::Instant<core::ms> now)
 {
     if (readAt_ && now - *readAt_ < kIdentityRefresh) {

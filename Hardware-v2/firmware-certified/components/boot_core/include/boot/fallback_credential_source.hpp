@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6319-AADC-B171-30F3
+// uses-cert: stamp-file GOLD 51A9-46B8-3593-D440
 /// @file
 /// Credential source that tries one source and then another.
 #pragma once
@@ -13,7 +13,7 @@ namespace boot {
 /// Asks the first source; when it has no valid credentials, for whatever
 /// reason, asks the second and gives its answer, errors included. The
 /// production credentials go first and the safe ones are the last resort.
-// uses-cert: stamp GOLD DFCF-4D12-8651-F597
+// uses-cert: stamp GOLD 8457-7257-B733-7721
 class FallbackCredentialSource final : public IWifiCredentialSource {
 public:
     /// Both sources must outlive this one.

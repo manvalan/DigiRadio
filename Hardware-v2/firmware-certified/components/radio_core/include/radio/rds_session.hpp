@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 713B-7716-A5D0-1BE6
+// uses-cert: stamp-file GOLD 2B5D-CB47-7E1C-90A3
 /// @file
 /// The RDS of the tuned station.
 #pragma once
@@ -18,7 +18,7 @@
 namespace radio {
 
 /// Reader, decoder and counters of one FM tuner.
-// uses-cert: stamp GOLD 50D0-991C-997D-B6B3
+// uses-cert: stamp GOLD F066-0A98-6F8C-2091
 class RdsSession {
 public:
     /// The collaborators must outlive the session.

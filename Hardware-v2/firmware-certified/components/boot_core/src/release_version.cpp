@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 725B-5A0D-2D6F-5E08
+// uses-cert: stamp-file GOLD 5D82-C61B-92A7-E17E
 /// @file
 /// The kind of a version: "v" and a FirmwareVersion, or a test image.
 
@@ -15,7 +15,7 @@ constexpr char kReleaseMark = 'v';
 
 }  // namespace
 
-// uses-cert: stamp GOLD A072-637A-D5A1-B1F1
+// uses-cert: stamp GOLD CC4C-A55E-9F34-1D4F
 ReleaseVersion ReleaseVersion::of(std::string_view text) noexcept
 {
     if (!text.starts_with(kReleaseMark)) {
@@ -26,16 +26,16 @@ ReleaseVersion ReleaseVersion::of(std::string_view text) noexcept
     return ReleaseVersion{clean ? VersionKind::Clean : VersionKind::Test};
 }
 
-// uses-cert: stamp GOLD 72EA-7AC0-CD0D-716B
+// uses-cert: stamp GOLD 8CCD-BE8E-7F15-333A
 ReleaseVersion::ReleaseVersion(VersionKind kind) noexcept : kind_(kind) {}
 
-// uses-cert: stamp GOLD 4DDD-DE7E-78FF-7064
+// uses-cert: stamp GOLD A82B-8400-3969-E062
 VersionKind ReleaseVersion::kind() const noexcept
 {
     return kind_;
 }
 
-// uses-cert: stamp GOLD A380-DCE9-D95C-9FE9
+// uses-cert: stamp GOLD EB76-A2CD-4CE6-79C6
 bool ReleaseVersion::allowsRelease() const noexcept
 {
     return kind_ == VersionKind::Clean;

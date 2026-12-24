@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D92E-CDD0-0C7B-4639
+// uses-cert: stamp-file GOLD E16E-3F5D-D24D-1FE6
 /// @file
 /// Syntax tokens, member names and value names of the JSON the device sends.
 #pragma once

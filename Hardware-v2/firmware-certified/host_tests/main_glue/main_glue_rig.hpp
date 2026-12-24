@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BA98-1330-6666-713D
+// uses-cert: stamp-file GOLD 9000-D33F-7713-5FA8
 /// @file
 /// The services as main/ composes them, over a fake board: DSP ports, tuner,
 /// NVS, delay and clock. Every command is written down in one log.
@@ -24,25 +24,25 @@ namespace glue_test {
 using Log = std::vector<std::string>;
 
 /// The level as the log writes it.
-// uses-cert: stamp GOLD 0BA1-15E3-F86C-4AA1
+// uses-cert: stamp GOLD 5343-6478-5895-25C5
 inline std::string levelText(core::VolumeLevel volume)
 {
     return std::to_string(volume.value().value());
 }
 
 /// The source ports of the DSP and the analog supply.
-// uses-cert: stamp GOLD 3864-A965-9BA7-613A
+// uses-cert: stamp GOLD F40B-E27F-7CE8-3FA9
 class FakeDsp final : public svc::ISourceRoute,
                       public svc::IMute,
                       public svc::IVolume,
                       public svc::IAnalogStatus {
 public:
     /// Writes into the log, which must outlive the fake.
-    // uses-cert: stamp GOLD F742-5B69-129C-2A67
+    // uses-cert: stamp GOLD C206-F0E8-DA40-DF18
     explicit FakeDsp(Log& log) : log_(log) {}
 
     /// Logs the source.
-    // uses-cert: stamp GOLD C096-57C4-8387-A8E7
+    // uses-cert: stamp GOLD 3E63-8F98-D9D1-55C4
     std::expected<void, svc::SourceError> route(
         svc::AudioSource source) override
     {
@@ -52,7 +52,7 @@ public:
     }
 
     /// Logs the mute.
-    // uses-cert: stamp GOLD 12C2-56D9-8B4F-B412
+    // uses-cert: stamp GOLD 39CA-137C-437F-91AF
     std::expected<void, svc::SourceError> mute() override
     {
         log_.emplace_back("mute");
@@ -60,7 +60,7 @@ public:
     }
 
     /// Logs the unmute.
-    // uses-cert: stamp GOLD 70E2-2E30-3249-57EC
+    // uses-cert: stamp GOLD 54A8-4073-BBD2-733D
     std::expected<void, svc::SourceError> unmute() override
     {
         log_.emplace_back("unmute");
@@ -68,7 +68,7 @@ public:
     }
 
     /// NotReady for as many calls as the DSP still needs to run.
-    // uses-cert: stamp GOLD 154C-B937-9923-A36D
+    // uses-cert: stamp GOLD F54B-C584-7561-C01B
     std::expected<void, svc::VolumeError> setVolume(
         core::VolumeLevel volume) override
     {
@@ -81,11 +81,11 @@ public:
     }
 
     /// As set by the test.
-    // uses-cert: stamp GOLD 726C-E5B1-F9AA-4F52
+    // uses-cert: stamp GOLD 5E34-603E-37D6-8E74
     bool analogOn() const override { return on; }
 
     /// The first power-on.
-    // uses-cert: stamp GOLD D0A4-C22A-54D1-1DB4
+    // uses-cert: stamp GOLD 1F1C-D2D2-28B4-BEE6
     core::PowerEpoch powerEpoch() const override
     {
         return core::PowerEpoch::first().next();
@@ -101,7 +101,7 @@ private:
 };
 
 /// What the fake tuner answers.
-// uses-cert: stamp GOLD 3A77-3EF8-EB9B-7954
+// uses-cert: stamp GOLD 8AF5-D96E-DCD1-FD16
 struct TunerScript {
     /// Failure of every tune, when set.
     std::optional<api::PortFailure> tuneFailure;
@@ -117,15 +117,15 @@ struct TunerScript {
 };
 
 /// The radio behind the tuner port.
-// uses-cert: stamp GOLD 83B5-0D18-3B07-465A
+// uses-cert: stamp GOLD 2BE8-055E-24E8-C5C8
 class FakeTuner final : public api::ITunerControl {
 public:
     /// Writes into the log, which must outlive the fake.
-    // uses-cert: stamp GOLD 816E-3624-2834-3EAE
+    // uses-cert: stamp GOLD B2E1-4FFE-BDD6-C18E
     explicit FakeTuner(Log& log) : log_(log) {}
 
     /// The scripted state.
-    // uses-cert: stamp GOLD 6EEA-2BBC-E1C9-F8DF
+    // uses-cert: stamp GOLD A81F-2F88-C9A0-F611
     std::expected<api::TunerStatusView, api::PortFailure> status()
         const override
     {
@@ -136,11 +136,11 @@ public:
     }
 
     /// Ends the slow tune last asked: the state moves to it.
-    // uses-cert: stamp GOLD 5D8B-6800-8582-92FC
+    // uses-cert: stamp GOLD 9B6D-6429-5A09-983F
     void land() { settle(asked_); }
 
     /// Logs and, when it works, moves the state to the request.
-    // uses-cert: stamp GOLD 32A3-BDEF-4BE9-BDB1
+    // uses-cert: stamp GOLD D174-E785-546F-882A
     std::expected<api::TunerStatusView, api::PortFailure> tune(
         const api::TuneRequest& request) override
     {
@@ -156,7 +156,7 @@ public:
     }
 
     /// Logs the service.
-    // uses-cert: stamp GOLD 832D-C7CC-C65A-7C34
+    // uses-cert: stamp GOLD D690-A3D7-5A1A-6830
     std::expected<void, api::PortFailure> play(
         const api::PlayRequest& request) override
     {
@@ -168,7 +168,7 @@ public:
     }
 
     /// Always the FM station of the tests.
-    // uses-cert: stamp GOLD 423E-7526-B428-0476
+    // uses-cert: stamp GOLD 0FB6-0AE5-0978-78C6
     std::expected<core::Frequency<core::kHz>, api::PortFailure> seek(
         api::SeekDirection, core::Delay<core::ms>) override
     {
@@ -177,7 +177,7 @@ public:
 
     /// No list.
     std::expected<std::vector<api::DabServiceView>, api::PortFailure>
-    // uses-cert: stamp GOLD 6BBE-293B-66B8-D007
+    // uses-cert: stamp GOLD D427-CF7D-F36B-3BD2
     services() const override
     {
         return std::vector<api::DabServiceView>{};
@@ -188,7 +188,7 @@ public:
 
 private:
     /// Logs the request and keeps it for a landing.
-    // uses-cert: stamp GOLD 842B-D4E3-99BD-E1CA
+    // uses-cert: stamp GOLD F5A0-4A5A-DA8E-537F
     void note(const api::TuneRequest& request)
     {
         log_.push_back(tuneLine(request));
@@ -196,7 +196,7 @@ private:
     }
 
     /// Why a tune that reached the radio fails, if it does.
-    // uses-cert: stamp GOLD 1AD0-D772-6F90-2C2B
+    // uses-cert: stamp GOLD 798D-F765-D742-D15F
     std::optional<api::PortFailure> tuneFailed() const
     {
         if (script.slow) {
@@ -205,7 +205,7 @@ private:
         return script.tuneFailure;
     }
 
-    // uses-cert: stamp GOLD 5E75-B4D0-B5A3-105E
+    // uses-cert: stamp GOLD 22BE-8034-8EB8-AA0D
     static std::string tuneLine(const api::TuneRequest& request)
     {
         if (request.band == api::TunerBand::Fm) {
@@ -214,7 +214,7 @@ private:
         return "tune dab " + std::to_string(request.freqIndex);
     }
 
-    // uses-cert: stamp GOLD 4BF9-0C6D-26B6-883E
+    // uses-cert: stamp GOLD 18E0-C58F-28E4-5495
     void settle(const api::TuneRequest& request)
     {
         script.now.booted = true;
@@ -231,11 +231,11 @@ private:
 };
 
 /// The audio port of the HTTP layer over a DSP that accepts everything.
-// uses-cert: stamp GOLD 9BF1-A526-D03C-0327
+// uses-cert: stamp GOLD 405C-509E-6990-F096
 class FakeAudio final : public api::IAudioControl {
 public:
     /// The profile last applied.
-    // uses-cert: stamp GOLD 8EFF-6127-3AE7-BC63
+    // uses-cert: stamp GOLD B47A-47F8-730B-47C5
     std::expected<api::AudioProfileView, api::PortFailure> profile()
         const override
     {
@@ -243,7 +243,7 @@ public:
     }
 
     /// Keeps it, unless told to refuse.
-    // uses-cert: stamp GOLD CF20-B86C-AE71-2CF1
+    // uses-cert: stamp GOLD D8CE-4DF1-5A3E-5738
     std::expected<void, api::PortFailure> apply(
         const api::AudioProfileView& profile) override
     {
@@ -261,11 +261,11 @@ public:
 };
 
 /// Time moved by the test.
-// uses-cert: stamp GOLD D04C-9E01-3F22-BF5F
+// uses-cert: stamp GOLD 7E39-F233-0F7D-9684
 class FakeUptime final : public core::IMonotonicClock {
 public:
     /// The time set.
-    // uses-cert: stamp GOLD 3973-5417-32E0-47C1
+    // uses-cert: stamp GOLD D11E-E99A-DD58-24E1
     core::Instant<core::ms> now() const override { return time; }
 
     /// Now.
@@ -273,16 +273,16 @@ public:
 };
 
 /// A delay that does not wait.
-// uses-cert: stamp GOLD 5032-2CF5-FFEA-B9EF
+// uses-cert: stamp GOLD 96D0-6446-160C-A9A0
 class NoDelay final : public boot::IDelay {
 public:
     /// Returns at once.
-    // uses-cert: stamp GOLD 6248-0AFE-AAB0-953F
+    // uses-cert: stamp GOLD BAE5-17B7-59EA-667A
     void wait(core::Delay<core::ms>) override {}
 };
 
 /// The fake board, which outlives a restart of the services.
-// uses-cert: stamp GOLD 8F34-63B5-8AE1-94F5
+// uses-cert: stamp GOLD 10A5-4163-0318-2518
 struct Board {
     Log log;
     boot_shell_test::FakeEspNvsApi nvs;
@@ -295,10 +295,10 @@ struct Board {
 
 /// The services and the ports of the routes over the board, loaded as at a
 /// start.
-// uses-cert: stamp GOLD 677E-F33C-F83A-BA29
+// uses-cert: stamp GOLD 29CE-32B9-97A2-522E
 struct Radio {
     /// Composes and loads.
-    // uses-cert: stamp GOLD F258-2E34-D573-A0C7
+    // uses-cert: stamp GOLD 782E-F8B9-0A27-ED08
     explicit Radio(Board& fake)
         : board(fake),
           side({fake.nvs, fake.dsp, fake.dsp, fake.dsp, fake.dsp, fake.tuner,
@@ -309,7 +309,7 @@ struct Radio {
     }
 
     /// Runs the services loop for that many rounds.
-    // uses-cert: stamp GOLD E0E5-B511-4346-14B8
+    // uses-cert: stamp GOLD 650A-CED1-1760-5862
     void run(int rounds)
     {
         for (int round = 0; round < rounds; ++round) {
@@ -319,7 +319,7 @@ struct Radio {
     }
 
     /// Times the line is in the log.
-    // uses-cert: stamp GOLD 350A-5B58-9AFF-893F
+    // uses-cert: stamp GOLD 281B-47EC-28E1-5298
     int count(const std::string& line) const
     {
         int found = 0;
@@ -336,7 +336,7 @@ struct Radio {
 
 /// The log without the steps of the resume ramp: the volumes above the
 /// start-up one, which resume_ramp_tests follows.
-// uses-cert: stamp GOLD A2C7-2352-DD31-2B81
+// uses-cert: stamp GOLD D725-1F06-C485-BEE7
 inline Log withoutRamp(const Log& log)
 {
     const std::string prefix = "volume ";
@@ -353,14 +353,14 @@ inline Log withoutRamp(const Log& log)
 }
 
 /// The play of the DAB station of the tests.
-// uses-cert: stamp GOLD FF53-DFA7-EF15-3249
+// uses-cert: stamp GOLD 1C44-79AE-85DE-B978
 inline std::string playLine()
 {
     return "play " + std::to_string(kService);
 }
 
 /// The tune of its ensemble.
-// uses-cert: stamp GOLD 51C0-9172-F3A0-7010
+// uses-cert: stamp GOLD FEB6-A21B-AF77-2604
 inline std::string ensembleLine()
 {
     return "tune dab " + std::to_string(kEnsemble);
@@ -368,7 +368,7 @@ inline std::string ensembleLine()
 
 /// The listener plays the DAB station at a loud volume, and the state is
 /// written.
-// uses-cert: stamp GOLD 8C41-7F38-2E86-9599
+// uses-cert: stamp GOLD D90F-BFC1-7567-A955
 inline void chooseDab(Board& board)
 {
     board.dsp.on = true;
@@ -386,7 +386,7 @@ inline void chooseDab(Board& board)
 }
 
 /// Unplugged and plugged in: supply off, radio cold, log empty.
-// uses-cert: stamp GOLD 60B3-2C5C-77F6-9560
+// uses-cert: stamp GOLD 4ED9-A81F-0FFE-2C3A
 inline void powerAgain(Board& board)
 {
     board.dsp.on = false;

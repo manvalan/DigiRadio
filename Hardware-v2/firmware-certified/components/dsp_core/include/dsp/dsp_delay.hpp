@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2EAB-8E8E-0B14-B816
+// uses-cert: stamp-file GOLD 7883-B046-BF2B-1A16
 /// @file
 /// Port that waits for real time to pass.
 #pragma once
@@ -10,7 +10,7 @@
 namespace dsp {
 
 /// Waits between the steps of the chip start.
-// uses-cert: stamp GOLD 4F82-8F49-43B2-0352
+// uses-cert: stamp GOLD 5EC5-112D-BCB6-0DFA
 class IDspDelay {
 public:
     /// Lets the concrete delay release its resources.

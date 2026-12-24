@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9E27-3B0A-5FDB-521A
+// uses-cert: stamp-file GOLD 6068-B570-AAE1-1E50
 /// @file
 /// Properties the running application of each band is given.
 #pragma once
@@ -13,7 +13,7 @@ namespace radio {
 /// Ordered list of the properties of a band, as the legacy driver sends
 /// them. The FM seek limits and spacing differ: they are the certified
 /// band and its 50 kHz grid.
-// uses-cert: stamp GOLD 3A25-C8D3-28D9-FB8D
+// uses-cert: stamp GOLD D4E8-4E19-9ABE-FDFA
 class PostBootPlan {
 public:
     /// Properties of the band, in the order they are sent.

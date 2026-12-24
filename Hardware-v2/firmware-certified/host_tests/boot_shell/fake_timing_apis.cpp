@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F52B-3F8C-62BE-26E8
+// uses-cert: stamp-file GOLD F025-6C88-020A-BF33
 /// @file
 /// Behaviour of the task fake of the timing tests.
 
@@ -7,7 +7,7 @@
 namespace boot_shell_test {
 
 /// Records the spec of the task, unless the test set a failure first.
-// uses-cert: stamp GOLD ACB1-1AF5-5D17-CBE3
+// uses-cert: stamp GOLD 639E-3D86-C11A-693E
 boot_shell::EspResult<void> FakeEspTaskApi::createTask(
     const boot_shell::TaskSpec& spec)
 {

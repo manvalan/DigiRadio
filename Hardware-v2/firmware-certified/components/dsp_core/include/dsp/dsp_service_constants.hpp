@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E47A-452E-D4F8-9930
+// uses-cert: stamp-file GOLD EDFC-EF40-9326-8DEB
 /// @file
 /// Health texts and times of the DSP service. Values only: no
 /// function lives here.

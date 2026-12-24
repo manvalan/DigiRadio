@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3DE6-1C50-B261-E279
+// uses-cert: stamp-file GOLD 40FD-FE2B-EF9B-3EA0
 /// @file
 /// The codec and the saved speaker: gate, body, one call of a port, answer.
 #include "api/bluetooth_setting_endpoints.hpp"
@@ -25,7 +25,7 @@ constexpr Route kForgetRoute{boot::HttpMethod::Delete,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 301B-3B51-565E-E6D7
+// uses-cert: stamp GOLD F8AC-CBCF-4FFB-3958
 boot::HttpResponse A2dpCodecEndpoint::handle(
     const boot::HttpRequest& request)
 {
@@ -35,7 +35,7 @@ boot::HttpResponse A2dpCodecEndpoint::handle(
     return show(request);
 }
 
-// uses-cert: stamp GOLD 989A-BA84-96BF-0110
+// uses-cert: stamp GOLD 1327-9DF8-66FA-634F
 boot::HttpResponse A2dpCodecEndpoint::show(const boot::HttpRequest& request)
 {
     if (const auto refusal = refusalOf(request, kShowRoute, gate_)) {
@@ -44,7 +44,7 @@ boot::HttpResponse A2dpCodecEndpoint::show(const boot::HttpRequest& request)
     return bluetoothViewResponse(state_.codec(), serializeA2dpCodec);
 }
 
-// uses-cert: stamp GOLD EDE4-8079-D610-15F7
+// uses-cert: stamp GOLD ED92-5AAF-D442-9E25
 boot::HttpResponse A2dpCodecEndpoint::admit(const boot::HttpRequest& request)
 {
     if (const auto refusal = refusalOf(request, kKeepRoute, gate_)) {
@@ -57,7 +57,7 @@ boot::HttpResponse A2dpCodecEndpoint::admit(const boot::HttpRequest& request)
     return bluetoothChangeResponse(port_.codecs(*mask), tokens::kSaved);
 }
 
-// uses-cert: stamp GOLD 60E5-E681-338E-E498
+// uses-cert: stamp GOLD 4A53-0B52-60F0-DD15
 boot::HttpResponse SavedSpeakerEndpoint::handle(
     const boot::HttpRequest& request)
 {
@@ -70,7 +70,7 @@ boot::HttpResponse SavedSpeakerEndpoint::handle(
     return show(request);
 }
 
-// uses-cert: stamp GOLD 97AC-5288-2E01-6CBF
+// uses-cert: stamp GOLD 252D-8E23-92BA-23BE
 boot::HttpResponse SavedSpeakerEndpoint::show(
     const boot::HttpRequest& request)
 {
@@ -80,7 +80,7 @@ boot::HttpResponse SavedSpeakerEndpoint::show(
     return bluetoothViewResponse(store_.saved(), serializeBtSpeaker);
 }
 
-// uses-cert: stamp GOLD 0C9E-20D7-4D75-21E6
+// uses-cert: stamp GOLD 7F96-73C7-618C-B4A4
 boot::HttpResponse SavedSpeakerEndpoint::keep(
     const boot::HttpRequest& request)
 {
@@ -94,7 +94,7 @@ boot::HttpResponse SavedSpeakerEndpoint::keep(
     return bluetoothChangeResponse(store_.save(*speaker), tokens::kSaved);
 }
 
-// uses-cert: stamp GOLD 5176-1707-81FA-7B15
+// uses-cert: stamp GOLD 72ED-757E-E23D-AD11
 boot::HttpResponse SavedSpeakerEndpoint::forget(
     const boot::HttpRequest& request)
 {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7FB0-9396-E1D2-F651
+// uses-cert: stamp-file GOLD 7ED0-F43A-806D-35B6
 /// @file
 /// Copy of the Wi-Fi texts into the fixed fields of the driver settings.
 #pragma once

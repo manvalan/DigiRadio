@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E1F1-170C-2D80-5E82
+// uses-cert: stamp-file GOLD 1905-5F43-4262-F977
 /// @file
 /// Reads the MAC and names the access point.
 
@@ -6,7 +6,7 @@
 
 namespace boot_shell {
 
-// uses-cert: stamp GOLD F93D-C176-9935-B85B
+// uses-cert: stamp GOLD DEAF-AD41-9326-186E
 std::expected<api::SafeApName, api::PortFailure> IdfSafeApName::name() const
 {
     const auto mac = mac_.softApMac();

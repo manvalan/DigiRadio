@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 815F-090F-DD8F-5A23
+// uses-cert: stamp-file GOLD FD2E-BFBC-D05D-8160
 /// @file
 /// Names of the NVS storage the boot shell uses for the abnormal-reset
 /// counter, and the buffer sizes of the safe Wi-Fi values it reads.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D0E5-CD71-126B-5C39
+// uses-cert: stamp-file GOLD 3963-A449-B744-4040
 /// @file
 /// What the writes of the fake bus put into one parameter cell.
 #pragma once
@@ -15,7 +15,7 @@
 namespace dsp::test {
 
 /// Every word these writes put into a parameter cell, in order.
-// uses-cert: stamp GOLD 2AB1-A3DC-F009-62D2
+// uses-cert: stamp GOLD 125C-28C4-EC5C-1179
 inline std::vector<Buffer> sentToCell(
     std::span<const dsp::fakes::BusWrite> writes, std::uint16_t cell)
 {

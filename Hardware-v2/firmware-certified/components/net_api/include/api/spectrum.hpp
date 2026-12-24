@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1527-AF08-EC95-8B00
+// uses-cert: stamp-file GOLD 4EAA-8591-4BD3-E9A0
 /// @file
 /// Port to the band sweep, given by the owner of the radio.
 #pragma once
@@ -12,7 +12,7 @@ namespace api {
 
 /// Starts and reads the sweep. It goes on by itself after start: neither
 /// method waits for it.
-// uses-cert: stamp GOLD 2405-641A-9ACF-5992
+// uses-cert: stamp GOLD E7F7-9767-14AB-122C
 class ISpectrum {
 public:
     /// Lets the concrete port release its resources.

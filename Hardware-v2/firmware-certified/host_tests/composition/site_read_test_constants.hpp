@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 508E-EAB4-E4D9-167A
+// uses-cert: stamp-file GOLD 8790-2E38-91B8-D788
 /// @file
 /// Instants of the tests of the read of the release site. Values only.
 #pragma once

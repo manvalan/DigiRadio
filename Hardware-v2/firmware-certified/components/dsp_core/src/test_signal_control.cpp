@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 75CF-8E5D-005B-0D28
+// uses-cert: stamp-file GOLD 0981-0248-81EA-4DF9
 /// @file
 /// Speaker test: programme, tone or pink noise.
 
@@ -12,7 +12,7 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD 046F-568C-9709-DD6D
+// uses-cert: stamp GOLD 3F5B-FDAA-666E-DCFA
 std::expected<void, DspError> TestSignalControl::select(TestSignal signal)
 {
     return runSources(signal).and_then([this, signal] {
@@ -22,7 +22,7 @@ std::expected<void, DspError> TestSignalControl::select(TestSignal signal)
 }
 
 /// The tone has its gain only while selected, the noise likewise.
-// uses-cert: stamp GOLD 956D-4C2D-C03F-3D00
+// uses-cert: stamp GOLD 4A27-864E-1805-8E30
 std::expected<void, DspError> TestSignalControl::runSources(
     TestSignal signal)
 {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FF05-F080-0529-29FF
+// uses-cert: stamp-file GOLD 6802-CC9C-A5DA-CBF9
 /// @file
 /// A TCP client on the loopback interface, for the socket tests.
 #pragma once
@@ -17,11 +17,11 @@
 namespace sigma_shell::test {
 
 /// Connects, sends and reads like SigmaStudio+.
-// uses-cert: stamp GOLD 50A0-E0A7-E93D-94A4
+// uses-cert: stamp GOLD AD7F-A0C4-61D8-534F
 class LoopbackClient {
 public:
     /// Tries to connect to the port; see connected().
-    // uses-cert: stamp GOLD 9733-6C3A-55F1-B9F1
+    // uses-cert: stamp GOLD EF52-1A04-581F-7701
     explicit LoopbackClient(dsp::TcpPort port)
         : socket_(::socket(AF_INET, SOCK_STREAM, IPPROTO_TCP))
     {
@@ -35,18 +35,18 @@ public:
     }
 
     /// True when the server took the connection.
-    // uses-cert: stamp GOLD 5FB2-BC8F-9279-D9E9
+    // uses-cert: stamp GOLD A2D5-E65F-B8CC-695A
     [[nodiscard]] bool connected() const { return connected_; }
 
     /// Sends the bytes.
-    // uses-cert: stamp GOLD B9A8-E24D-230A-C5DD
+    // uses-cert: stamp GOLD 09E8-3CBD-B9DE-F3BF
     void send(std::span<const std::uint8_t> bytes)
     {
         ::send(socket_.get(), bytes.data(), bytes.size(), MSG_NOSIGNAL);
     }
 
     /// Waits for exactly this many bytes; fewer when the server ends.
-    // uses-cert: stamp GOLD 947A-F420-BCED-A8D2
+    // uses-cert: stamp GOLD 4DFC-D82A-AE58-C164
     [[nodiscard]] std::vector<std::uint8_t> receive(std::size_t count)
     {
         std::vector<std::uint8_t> bytes(count);
@@ -57,7 +57,7 @@ public:
     }
 
     /// Ends the connection.
-    // uses-cert: stamp GOLD E0A8-D30D-1646-819E
+    // uses-cert: stamp GOLD 5FC5-C7F0-44CA-F79A
     void close() { socket_ = SocketHandle{}; }
 
 private:

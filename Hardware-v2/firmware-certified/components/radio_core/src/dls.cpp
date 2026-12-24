@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FB80-22D0-F2E1-918C
+// uses-cert: stamp-file GOLD 549C-F29C-00CF-3EAB
 /// @file
 /// Reading of the DLS blocks.
 
@@ -10,20 +10,20 @@ namespace radio {
 
 namespace {
 
-// uses-cert: stamp GOLD 5D6D-A17B-B53E-9C22
+// uses-cert: stamp GOLD 50FB-A223-4553-6894
 std::uint8_t byteOf(std::byte value) noexcept
 {
     return std::to_integer<std::uint8_t>(value);
 }
 
 /// The toggle that the bit of the mask says.
-// uses-cert: stamp GOLD 0DE9-9720-A159-3CAD
+// uses-cert: stamp GOLD 367B-D601-B0F9-4127
 DlsToggle toggleOf(std::byte value, std::uint8_t mask) noexcept
 {
     return (byteOf(value) & mask) != 0 ? DlsToggle::One : DlsToggle::Zero;
 }
 
-// uses-cert: stamp GOLD 3872-E1C6-50DA-C39F
+// uses-cert: stamp GOLD 6836-BC6F-7D47-5272
 RadioResult<DlsBlock> messageOf(std::span<const std::byte> payload) noexcept
 {
     const auto body = payload.subspan(kDlsPrefixBytes);
@@ -40,7 +40,7 @@ RadioResult<DlsBlock> messageOf(std::span<const std::byte> payload) noexcept
     return message;
 }
 
-// uses-cert: stamp GOLD 51C4-4047-609E-1FDD
+// uses-cert: stamp GOLD 656D-76EA-E7BA-9F1B
 DlPlusTag tagOf(std::span<const std::byte> bytes) noexcept
 {
     const auto field = [&](std::size_t at) {
@@ -53,7 +53,7 @@ DlPlusTag tagOf(std::span<const std::byte> bytes) noexcept
 }
 
 /// The command of the first byte, without its tags.
-// uses-cert: stamp GOLD ACD9-F26A-13FC-8364
+// uses-cert: stamp GOLD 63D5-F766-EB5E-A97F
 DlPlusCommand headOf(std::byte link, std::uint8_t first) noexcept
 {
     DlPlusCommand command;
@@ -69,7 +69,7 @@ DlPlusCommand headOf(std::byte link, std::uint8_t first) noexcept
 }
 
 /// The DL Plus command after the prefix: its first byte and the tags.
-// uses-cert: stamp GOLD 7711-2639-BEF8-9E19
+// uses-cert: stamp GOLD 8E32-CE47-0554-A748
 RadioResult<DlsBlock> plusOf(std::span<const std::byte> payload) noexcept
 {
     const auto body = payload.subspan(kDlsPrefixBytes);
@@ -88,7 +88,7 @@ RadioResult<DlsBlock> plusOf(std::span<const std::byte> payload) noexcept
     return command;
 }
 
-// uses-cert: stamp GOLD 1E5A-1D32-00A2-332F
+// uses-cert: stamp GOLD FD6F-52AA-82A0-E06B
 RadioResult<DlsBlock> commandOf(std::span<const std::byte> payload) noexcept
 {
     const std::uint8_t code = byteOf(payload[0]) & kDlsCommandMask;
@@ -103,7 +103,7 @@ RadioResult<DlsBlock> commandOf(std::span<const std::byte> payload) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD EDEC-19B3-C001-15A6
+// uses-cert: stamp GOLD 4741-0750-C988-0270
 RadioResult<DlsBlock> parseDlsBlock(
     std::span<const std::byte> payload) noexcept
 {

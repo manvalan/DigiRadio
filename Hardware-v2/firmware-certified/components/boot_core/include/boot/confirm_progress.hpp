@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A236-AD01-2BD6-8972
+// uses-cert: stamp-file GOLD B389-3B80-7895-ABB0
 /// @file
 /// How far the confirmation of the running image has gone, shared by the
 /// confirm cycle and the consent route.
@@ -35,7 +35,7 @@ enum class ConfirmFault : std::uint8_t { None, MissingRequired, RejectFailed };
 /// pending checks. Whoever changes the consent or confirms holds the
 /// progress, so that the consent cannot change between the reading of it and
 /// the confirmation of the image.
-// uses-cert: stamp GOLD 036E-A354-6AF9-95BB
+// uses-cert: stamp GOLD BCC2-1813-9621-AEE0
 class ConfirmProgress {
 public:
     /// Reads the image state through the query, which must outlive it.

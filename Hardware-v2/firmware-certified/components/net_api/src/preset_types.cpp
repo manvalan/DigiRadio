@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AD22-264E-81E8-35AA
+// uses-cert: stamp-file GOLD 7697-C627-611F-2A1D
 /// @file
 /// The checks of the preset ids and names.
 #include <algorithm>
@@ -10,7 +10,7 @@ namespace api {
 namespace {
 
 /// True for a byte a name may hold.
-// uses-cert: stamp GOLD 11A4-F564-5EBD-3DA7
+// uses-cert: stamp GOLD 12CC-7656-60A4-5374
 bool isNameByte(char symbol)
 {
     const auto byte = static_cast<unsigned char>(symbol);
@@ -20,7 +20,7 @@ bool isNameByte(char symbol)
 }
 
 /// True for the number of a factory or of a user preset.
-// uses-cert: stamp GOLD BC43-F49C-32B3-B636
+// uses-cert: stamp GOLD 33E0-D197-1220-C331
 bool isPresetNumber(std::int64_t value)
 {
     const std::int64_t slot = value - kFirstUserPresetId;
@@ -31,7 +31,7 @@ bool isPresetNumber(std::int64_t value)
 
 }  // namespace
 
-// uses-cert: stamp GOLD A573-2E33-E13F-5764
+// uses-cert: stamp GOLD F2A8-529B-ADBF-3915
 std::expected<SoundPresetId, ApiError> SoundPresetId::make(
     std::int64_t value)
 {
@@ -41,7 +41,7 @@ std::expected<SoundPresetId, ApiError> SoundPresetId::make(
     return SoundPresetId(static_cast<std::uint8_t>(value));
 }
 
-// uses-cert: stamp GOLD CB03-BA84-31D5-E93D
+// uses-cert: stamp GOLD 6655-AEA5-59C0-DA3A
 std::expected<PresetName, ApiError> PresetName::make(std::string_view text)
 {
     if (text.empty() || text.size() > kMaxPresetNameBytes ||

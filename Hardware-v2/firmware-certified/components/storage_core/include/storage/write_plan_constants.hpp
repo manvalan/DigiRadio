@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5291-E730-2E38-E4C8
+// uses-cert: stamp-file GOLD A338-F6F0-0398-09D7
 /// @file
 /// Sizes of the NOR flash that the write plan works with.
 #pragma once

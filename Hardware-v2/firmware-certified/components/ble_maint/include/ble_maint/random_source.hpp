@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 05F0-1683-D281-24F7
+// uses-cert: stamp-file GOLD 57C6-0748-8D79-AE58
 /// @file
 /// Seam over the hardware random number generator.
 #pragma once
@@ -17,7 +17,7 @@ enum class RandomError {
 
 /// Source of random bytes for salts. The real one forwards to the hardware
 /// generator; tests use a fake.
-// uses-cert: stamp GOLD EB1F-1AD1-18AC-B72C
+// uses-cert: stamp GOLD CEE9-BB09-9AA3-F371
 class IRandomSource {
 public:
     /// Lets the concrete source release its resources.

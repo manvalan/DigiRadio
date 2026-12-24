@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E6EE-EE1C-1E2F-30F7
+// uses-cert: stamp-file GOLD 3589-78E2-B08C-78FA
 /// @file
 /// The peripheral checks as GET /api/diag reports them.
 ///

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9FA1-726F-C50C-ACCF
+// uses-cert: stamp-file GOLD 9324-3ADC-68DB-6CCE
 /// @file
 /// The scan port the routes are built over before the start builds the
 /// radio.
@@ -13,7 +13,7 @@ namespace composition {
 /// Stands for the scans of the tuner until the start builds the radio, as
 /// LateTunerControl does for the tuner. Before attach() every call answers
 /// Unavailable and touches nothing; after it, every call goes to the scans.
-// uses-cert: stamp GOLD CBDA-9AE5-C8C1-94EA
+// uses-cert: stamp GOLD F9E8-CAA9-ED3F-5041
 class LateRadioScan final : public api::IRadioScan {
 public:
     /// Sends every later call to the scans; they must outlive this port.

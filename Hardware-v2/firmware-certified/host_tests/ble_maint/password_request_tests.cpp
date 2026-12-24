@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7A02-B3E9-C2F1-8A47
+// uses-cert: stamp-file GOLD DEFE-659F-A53A-0642
 /// @file
 /// Host tests of the password request: a small JSON object with the new
 /// password and, when one is set, the current one.
@@ -23,7 +23,7 @@ constexpr char kNewText[] = "fake-new-password-1";
 constexpr char kCurrentText[] = "fake-current-pass-2";
 
 /// The reason a body is refused, or nothing when it is accepted.
-// uses-cert: stamp GOLD 0F19-D558-8B5A-5A22
+// uses-cert: stamp GOLD 8433-599C-304A-074E
 std::optional<PasswordRequestError> refusalOf(const std::string& json)
 {
     const auto parsed = ble_maint::parsePasswordRequest(json);
@@ -36,7 +36,7 @@ std::optional<PasswordRequestError> refusalOf(const std::string& json)
 }  // namespace
 
 /// A body with only the new password has no current one.
-// uses-cert: stamp GOLD D365-E346-9C5A-E85D
+// uses-cert: stamp GOLD EE06-587B-14B3-DCB1
 TEST(PasswordRequest, NewPasswordAlone)
 {
     const auto parsed = ble_maint::parsePasswordRequest(newOnlyBody(kNewText));
@@ -46,7 +46,7 @@ TEST(PasswordRequest, NewPasswordAlone)
 }
 
 /// A body with both passwords carries both.
-// uses-cert: stamp GOLD 3705-7951-084A-406F
+// uses-cert: stamp GOLD F668-1F45-D5C3-7273
 TEST(PasswordRequest, NewAndCurrentPassword)
 {
     const auto parsed =
@@ -57,7 +57,7 @@ TEST(PasswordRequest, NewAndCurrentPassword)
 }
 
 /// A body that is not a flat object, or has another key, is malformed.
-// uses-cert: stamp GOLD 454D-3BA1-308A-DAE1
+// uses-cert: stamp GOLD 8911-B261-9F53-87CB
 TEST(PasswordRequest, MalformedBodies)
 {
     EXPECT_EQ(refusalOf("not json"), PasswordRequestError::Malformed);
@@ -66,7 +66,7 @@ TEST(PasswordRequest, MalformedBodies)
 }
 
 /// Without the new password the request is refused.
-// uses-cert: stamp GOLD 34B5-A9E8-86D6-2F4C
+// uses-cert: stamp GOLD 49AC-DC70-5DA5-5576
 TEST(PasswordRequest, MissingPassword)
 {
     EXPECT_EQ(refusalOf("{\"current\":\"fake-current-pass-2\"}"),
@@ -75,7 +75,7 @@ TEST(PasswordRequest, MissingPassword)
 
 /// A new password that the rules refuse, and a current one that cannot be a
 /// password, give two distinct errors.
-// uses-cert: stamp GOLD 5ACD-D2E4-B910-7DDA
+// uses-cert: stamp GOLD 1E83-93F0-32BA-D41A
 TEST(PasswordRequest, InvalidPasswords)
 {
     EXPECT_EQ(refusalOf(newOnlyBody("short")),

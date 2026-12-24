@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C7C3-AB5C-289A-55A3
+// uses-cert: stamp-file GOLD 66BA-FF85-38E1-1D6D
 /// @file
 /// Host tests of the names of the radio errors.
 
@@ -9,7 +9,7 @@
 
 namespace {
 
-// uses-cert: stamp GOLD A5FA-EE3C-6F85-0A63
+// uses-cert: stamp GOLD BFA2-E619-A817-5BE5
 TEST(RadioErrorName, namesEveryError)
 {
     for (const auto& [error, name] : radio_test::kErrorNames) {

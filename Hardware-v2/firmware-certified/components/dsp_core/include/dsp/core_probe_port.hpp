@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8A8D-6A92-1E36-31EC
+// uses-cert: stamp-file GOLD 42B6-1C00-2AE9-6CF6
 /// @file
 /// Port that reads from the chip whether the DSP core runs.
 #pragma once
@@ -17,7 +17,7 @@ enum class CoreStatusWord : std::uint16_t {};
 
 /// Reads the core status. It uses the SPI bus, so only the task that owns
 /// the bus may ask.
-// uses-cert: stamp GOLD 91C1-CCC1-D4D1-2BEF
+// uses-cert: stamp GOLD 5197-93C3-4C82-2D3B
 class ICoreProbe {
 public:
     /// Lets the concrete probe release its resources.
@@ -34,7 +34,7 @@ public:
 };
 
 /// The guard of every command: CoreNotRunning unless the core runs.
-// uses-cert: stamp GOLD 84F2-B856-3E67-26A4
+// uses-cert: stamp GOLD 5BF2-0798-45BC-699B
 [[nodiscard]] inline std::expected<void, DspError> requireRunning(
     const ICoreProbe& probe)
 {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B461-1938-5442-B220
+// uses-cert: stamp-file GOLD 6AA4-E657-3AD8-D041
 /// @file
 /// Health member of the password record: it tells a record written by a newer
 /// firmware apart from the states of the BLE.
@@ -15,7 +15,7 @@ namespace ble_maint {
 
 /// What the last load of the record found, written by the BLE task and read
 /// by the HTTP task. The member is "newer_record" or null.
-// uses-cert: stamp GOLD F280-FD3D-6203-ED0A
+// uses-cert: stamp GOLD 3741-1FC9-F5C8-3B7D
 class RecordHealthSection final : public boot::IHealthSection {
 public:
     /// Knows of nothing wrong.

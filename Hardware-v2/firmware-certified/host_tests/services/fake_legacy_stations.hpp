@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CF0A-0616-1C4E-76BB
+// uses-cert: stamp-file GOLD 9A40-78E2-2EB0-8B17
 /// @file
 /// Legacy reader in RAM that counts its reads and can be told to fail.
 #pragma once
@@ -13,7 +13,7 @@
 namespace legacy_test {
 
 /// What the fake holds and what happened to it.
-// uses-cert: stamp GOLD DA7C-B7EF-3AFB-56ED
+// uses-cert: stamp GOLD B986-D7D3-49F6-0348
 struct FakeLegacyState {
     /// The stored text, if any.
     std::optional<std::string> text;
@@ -24,15 +24,15 @@ struct FakeLegacyState {
 };
 
 /// Stands for the legacy NVS reader.
-// uses-cert: stamp GOLD F8B9-DF54-9FAB-D363
+// uses-cert: stamp GOLD 79A8-EF1A-D298-B95E
 class FakeLegacyStations final : public svc::ILegacyStations {
 public:
     /// The content and the counter, open to the test.
-    // uses-cert: stamp GOLD 032F-EFAA-12D8-30A3
+    // uses-cert: stamp GOLD 703B-1230-CD25-AF05
     [[nodiscard]] FakeLegacyState& state() const noexcept { return state_; }
 
     /// Counts the call and answers from the state.
-    // uses-cert: stamp GOLD 3634-DB0F-8D86-DEE9
+    // uses-cert: stamp GOLD EC3F-F15A-5309-D698
     std::expected<std::optional<std::string>, svc::LegacyReadError> read()
         const override
     {

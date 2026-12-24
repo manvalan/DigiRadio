@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9FB6-1146-79F1-05B3
+// uses-cert: stamp-file GOLD F83A-44A0-1D2F-A9B0
 /// @file
 /// The board the restore drives: it logs every call and fails on request.
 #pragma once
@@ -18,7 +18,7 @@
 namespace svc_test {
 
 /// The state of the fake board, set and read by the test.
-// uses-cert: stamp GOLD CBA1-B1D8-B31A-E223
+// uses-cert: stamp GOLD 68B6-A208-5778-B8AF
 struct BoardScript {
     bool analogOn{true};
     core::PowerEpoch epoch{core::PowerEpoch::first().next()};
@@ -30,18 +30,18 @@ struct BoardScript {
 };
 
 /// Volume, source, tuner and analog supply in one.
-// uses-cert: stamp GOLD 9D7D-D224-44C1-6CBE
+// uses-cert: stamp GOLD 0403-D0BB-41FD-29EB
 class FakeResumeBoard final : public svc::IVolume,
                               public svc::ISourceResume,
                               public svc::ITuneTarget,
                               public svc::IAnalogCycle {
 public:
     /// The script and the log, open to the test.
-    // uses-cert: stamp GOLD 81A6-F7B3-AC2D-DE0C
+    // uses-cert: stamp GOLD 505D-C0E2-FF8F-38C3
     [[nodiscard]] BoardScript& script() const noexcept { return script_; }
 
     /// Logs the volume.
-    // uses-cert: stamp GOLD 1C2E-9F7B-9D0F-27A1
+    // uses-cert: stamp GOLD A4BE-7F93-8EC2-B27E
     std::expected<void, svc::VolumeError> setVolume(
         core::VolumeLevel volume) override
     {
@@ -54,7 +54,7 @@ public:
     }
 
     /// Logs the call.
-    // uses-cert: stamp GOLD C1CC-B3A5-7B27-E4C3
+    // uses-cert: stamp GOLD 83EB-7190-2D54-9FD0
     std::expected<void, svc::SourceResumeError> sync() override
     {
         script_.log.emplace_back("sync");
@@ -65,7 +65,7 @@ public:
     }
 
     /// Logs the source; the scripted failure hits the first selection only.
-    // uses-cert: stamp GOLD 8B55-AFF1-C7F5-00FE
+    // uses-cert: stamp GOLD 485D-022A-CD62-304E
     std::expected<void, svc::SourceResumeError> select(
         svc::AudioSource source) override
     {
@@ -80,14 +80,14 @@ public:
     }
 
     /// DAB.
-    // uses-cert: stamp GOLD DB9F-288B-8C3D-45A6
+    // uses-cert: stamp GOLD 742F-6BF5-BBD5-1EAC
     [[nodiscard]] svc::AudioSource lastRadio() const override
     {
         return svc::AudioSource::Dab;
     }
 
     /// Logs the FM frequency.
-    // uses-cert: stamp GOLD 7145-F139-93E0-7A7F
+    // uses-cert: stamp GOLD 5366-3844-3760-0731
     std::expected<void, svc::TuneError> tune(
         const svc::TuneTarget& target) override
     {
@@ -101,11 +101,11 @@ public:
     }
 
     /// As scripted.
-    // uses-cert: stamp GOLD A380-1FDB-8EB7-6956
+    // uses-cert: stamp GOLD BDEB-1AE2-1A8C-E6E7
     [[nodiscard]] bool analogOn() const override { return script_.analogOn; }
 
     /// As scripted.
-    // uses-cert: stamp GOLD 9533-5C2C-FAED-E4E8
+    // uses-cert: stamp GOLD A78D-CBE5-C09D-4370
     [[nodiscard]] core::PowerEpoch powerEpoch() const override
     {
         return script_.epoch;

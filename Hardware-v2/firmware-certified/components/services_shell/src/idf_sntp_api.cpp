@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E69A-BACB-7B15-FECD
+// uses-cert: stamp-file GOLD 49C0-7B71-9108-EA6B
 /// @file
 /// Translation of the SNTP seam onto esp_netif_sntp.
 
@@ -30,7 +30,7 @@ std::atomic<ISntpListener*> IdfSntpApi::listener_{nullptr};
 
 namespace {
 
-// uses-cert: stamp GOLD E3DE-5A08-2149-F4C5
+// uses-cert: stamp GOLD 27B6-03AD-53FF-ECE2
 esp_sntp_config_t configOf(const SntpPlan& plan)
 {
     esp_sntp_config_t config = ESP_NETIF_SNTP_DEFAULT_CONFIG_MULTIPLE(
@@ -44,7 +44,7 @@ esp_sntp_config_t configOf(const SntpPlan& plan)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 259D-CEC6-0E33-6A7A
+// uses-cert: stamp GOLD DB96-2DE9-4886-DC01
 std::expected<void, SntpError> IdfSntpApi::start(
     const SntpSettings& settings, ISntpListener& listener)
 {
@@ -62,7 +62,7 @@ std::expected<void, SntpError> IdfSntpApi::start(
     return {};
 }
 
-// uses-cert: stamp GOLD 8A4F-DD71-5924-55B1
+// uses-cert: stamp GOLD 38D7-83F8-D49C-B460
 void IdfSntpApi::onSync(timeval* time)
 {
     if (ISntpListener* listener = listener_.load()) {

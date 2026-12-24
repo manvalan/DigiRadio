@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8E65-D215-CE8E-7CD8
+// uses-cert: stamp-file GOLD 2E72-9134-3096-B4DF
 /// @file
 /// The DSP features answer of the legacy firmware.
 #include <cstddef>
@@ -11,21 +11,21 @@ namespace {
 
 /// A value with two decimals.
 template <typename Value>
-// uses-cert: stamp GOLD 1037-DA20-76F3-C865
+// uses-cert: stamp GOLD A319-5D04-6069-9723
 FormattedNumber printedOf(Value value)
 {
     return {value.value(), NumberStyle::TwoDecimals};
 }
 
 /// A switch as a flag.
-// uses-cert: stamp GOLD 58CA-8985-00C6-1004
+// uses-cert: stamp GOLD 93BE-EE78-837E-FDBE
 JsonBool flagOf(SwitchState state)
 {
     return {state == SwitchState::On};
 }
 
 /// Balance to TOSLINK delay, in the order of the legacy firmware.
-// uses-cert: stamp GOLD BCEB-099B-181C-A535
+// uses-cert: stamp GOLD D5A4-E928-8BA5-A97F
 void addSwitches(JsonBuilder& body, const DspFeatureSettings& settings)
 {
     const auto& [balance, width, mono, delay] = settings.stage;
@@ -43,7 +43,7 @@ void addSwitches(JsonBuilder& body, const DspFeatureSettings& settings)
 }
 
 /// The adaptive switch, its strength and the automatic level.
-// uses-cert: stamp GOLD C82C-176D-CDB1-18E6
+// uses-cert: stamp GOLD F739-BD1A-7364-2B2E
 void addDynamics(JsonBuilder& body, const DynamicsSettings& dynamics)
 {
     body.addBool(feature_keys::kAdaptive, flagOf(dynamics.adaptive));
@@ -54,7 +54,7 @@ void addDynamics(JsonBuilder& body, const DynamicsSettings& dynamics)
 }
 
 /// The trims and the equalizer stages.
-// uses-cert: stamp GOLD F1C0-91EA-083F-45B0
+// uses-cert: stamp GOLD 6A1D-738E-950F-053A
 void addBands(JsonBuilder& body, const DspFeatureSettings& settings)
 {
     for (std::size_t input = 0; input < kTrimInputs; ++input) {
@@ -71,7 +71,7 @@ void addBands(JsonBuilder& body, const DspFeatureSettings& settings)
 }
 
 /// What the adaptive sound does and whose program runs.
-// uses-cert: stamp GOLD C620-4B81-21EA-8411
+// uses-cert: stamp GOLD 0787-A2FA-CA5E-04CA
 void addState(JsonBuilder& body, const DspFeaturesView& view)
 {
     body.addText(feature_keys::kAdaptiveContent,
@@ -88,7 +88,7 @@ void addState(JsonBuilder& body, const DspFeaturesView& view)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 4F53-9CA7-BDD3-685C
+// uses-cert: stamp GOLD 9DCB-2140-D8B1-BE0A
 std::string serializeDspFeatures(const DspFeaturesView& view)
 {
     JsonBuilder body;

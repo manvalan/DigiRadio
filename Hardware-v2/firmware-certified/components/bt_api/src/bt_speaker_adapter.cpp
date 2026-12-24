@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FA1B-15F4-173A-480B
+// uses-cert: stamp-file GOLD 2406-7432-21C1-CC61
 /// @file
 /// The saved speaker of the API.
 
@@ -11,7 +11,7 @@ namespace bt_api {
 
 namespace {
 
-// uses-cert: stamp GOLD C96A-97C9-901C-DBFE
+// uses-cert: stamp GOLD D753-3CB1-AE24-D825
 api::PortFailure storeFailureOf(boot_shell::BlobError) noexcept
 {
     return api::PortFailure::StoreFailed;
@@ -19,7 +19,7 @@ api::PortFailure storeFailureOf(boot_shell::BlobError) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 14EB-5C53-8047-AE66
+// uses-cert: stamp GOLD 5ED5-D751-6324-1D96
 BtSpeakerAdapter::BtSpeakerAdapter(BtSpeakerNvsStore& store,
                                    BtJobClient& client) noexcept
     : store_(store), client_(client)
@@ -27,7 +27,7 @@ BtSpeakerAdapter::BtSpeakerAdapter(BtSpeakerNvsStore& store,
 }
 
 std::expected<std::optional<api::BtSpeaker>, api::PortFailure>
-// uses-cert: stamp GOLD 0A51-1C36-46EF-735D
+// uses-cert: stamp GOLD 0B86-21C9-10F1-7EEB
 BtSpeakerAdapter::saved() const
 {
     const auto kept = store_.saved();
@@ -39,7 +39,7 @@ BtSpeakerAdapter::saved() const
     });
 }
 
-// uses-cert: stamp GOLD 0C52-D1F3-0806-570D
+// uses-cert: stamp GOLD 4E2B-06DB-122D-9415
 std::expected<void, api::PortFailure> BtSpeakerAdapter::save(
     const api::BtSpeaker& speaker)
 {
@@ -48,7 +48,7 @@ std::expected<void, api::PortFailure> BtSpeakerAdapter::save(
         .transform_error(storeFailureOf);
 }
 
-// uses-cert: stamp GOLD BF66-BE18-6EDC-C47C
+// uses-cert: stamp GOLD 4407-D71C-F5FD-9DFA
 std::expected<api::BtUnpairing, api::PortFailure> BtSpeakerAdapter::clear()
 {
     const auto address = store_.address();

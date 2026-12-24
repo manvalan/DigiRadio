@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1507-C4B0-77CE-6ED1
+// uses-cert: stamp-file GOLD 8BF5-6012-E832-08B0
 /// @file
 /// Cuts the bytes of the BT1058 UART into lines, with a bound on memory.
 #pragma once
@@ -16,7 +16,7 @@ namespace bt1058 {
 /// CR or LF; empty lines and NUL bytes are ignored. A line longer than
 /// kBtLineMaxBytes is dropped whole and counted. At most kBtPendingLinesMax
 /// lines wait: the next ones are dropped and counted.
-// uses-cert: stamp GOLD CE04-8787-6C4E-C918
+// uses-cert: stamp GOLD 90A2-35BB-6736-F177
 class BtLineAssembler {
 public:
     /// Adds the bytes the UART gave.

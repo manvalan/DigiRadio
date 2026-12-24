@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FAF3-C997-EFB6-3375
+// uses-cert: stamp-file GOLD C222-9ADD-1B37-3848
 /// @file
 /// Host tests of lending the chip to another program.
 
@@ -8,7 +8,7 @@
 
 /// A running chip is lent out; the next step after its return downloads the
 /// program again.
-// uses-cert: stamp GOLD B49B-1C65-12B3-C1BA
+// uses-cert: stamp GOLD 871F-BDD8-E329-52B4
 TEST(DspService, MaintenanceLendsTheChipAndReloadsTheProgram)
 {
     dsp::test::Bench bench;
@@ -27,7 +27,7 @@ TEST(DspService, MaintenanceLendsTheChipAndReloadsTheProgram)
 
 /// Without the supply there is nothing to lend, and a supply lost while the
 /// chip is lent ends in AnalogOff, which a later return does not change.
-// uses-cert: stamp GOLD 2A57-3CC3-E889-A032
+// uses-cert: stamp GOLD 426D-6DD7-E315-29E6
 TEST(DspService, NoMaintenanceWithoutSupply)
 {
     dsp::test::Bench bench;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C638-A75D-46ED-0BA0
+// uses-cert: stamp-file GOLD 2DA3-3D25-606E-63D7
 /// @file
 /// The member of the health card about the confirmation of the image.
 #pragma once
@@ -16,7 +16,7 @@
 namespace boot {
 
 /// What the section reads, which must outlive it.
-// uses-cert: stamp GOLD A4E0-468C-796E-228B
+// uses-cert: stamp GOLD B2B8-2F04-E86E-D95C
 struct ConfirmReadings {
     /// Window that counts the analog-on time.
     const AnalogOnWindow& window;
@@ -33,7 +33,7 @@ struct ConfirmReadings {
 /// Writes "confirm": the matured analog-on seconds, the consent and who
 /// gave it, the stable boot write, the answer of the site and the fault,
 /// if any. It reads cached values only and changes nothing.
-// uses-cert: stamp GOLD C987-E04E-3626-7B81
+// uses-cert: stamp GOLD C61F-DD7E-79E7-193C
 class ConfirmSection final : public IHealthSection {
 public:
     /// Reads the parts and the clock, which must outlive the section.

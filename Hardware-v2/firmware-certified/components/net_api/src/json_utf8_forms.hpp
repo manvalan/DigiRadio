@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4FFC-1226-EBDC-EAFA
+// uses-cert: stamp-file GOLD B0B3-3297-DB45-F714
 /// @file
 /// The well-formed UTF-8 sequences of more than one byte (RFC 3629).
 #pragma once
@@ -9,7 +9,7 @@
 namespace api {
 
 /// The values a byte may take, both ends accepted.
-// uses-cert: stamp GOLD 8890-063D-0CEE-3A4B
+// uses-cert: stamp GOLD 7A37-42AD-FE8A-7549
 struct ByteRange {
     /// Smallest accepted byte.
     unsigned char first;
@@ -19,7 +19,7 @@ struct ByteRange {
 
 /// One form of sequence. The bytes after the second are plain
 /// continuation bytes.
-// uses-cert: stamp GOLD 742E-C067-CE95-4CE3
+// uses-cert: stamp GOLD 7AE0-4B6E-2D74-0FF2
 struct Utf8Form {
     /// First bytes that start this form.
     ByteRange lead;

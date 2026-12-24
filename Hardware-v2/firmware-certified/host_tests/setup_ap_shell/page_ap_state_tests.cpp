@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 821B-2CA3-198E-4AC9
+// uses-cert: stamp-file GOLD E3FE-089F-5C51-6AE4
 /// @file
 /// The state of the access point as the pages of the radio see it.
 
@@ -15,7 +15,7 @@ using setup_ap::ApState;
 using setup_ap::ApStateCell;
 using setup_ap_shell::PageApState;
 
-// uses-cert: stamp GOLD 90DE-B603-F788-8F6D
+// uses-cert: stamp GOLD DFF7-8B14-FFFE-7651
 TEST(PageApStateTest, IsOffBeforeAnythingIsPublished)
 {
     const ApStateCell cell;
@@ -23,7 +23,7 @@ TEST(PageApStateTest, IsOffBeforeAnythingIsPublished)
     EXPECT_EQ(state.accessPoint(), AccessPointState::Off);
 }
 
-// uses-cert: stamp GOLD 1067-B040-4E42-2EEC
+// uses-cert: stamp GOLD 5124-CC2A-C64F-E0DD
 TEST(PageApStateTest, IsOnOnlyWhileTheAccessPointIsOpen)
 {
     ApStateCell cell;
@@ -34,7 +34,7 @@ TEST(PageApStateTest, IsOnOnlyWhileTheAccessPointIsOpen)
     EXPECT_EQ(state.accessPoint(), AccessPointState::Off);
 }
 
-// uses-cert: stamp GOLD B0C2-ACD2-68C9-D8A3
+// uses-cert: stamp GOLD E4B6-E008-ADDC-9A45
 TEST(PageApStateTest, IsOffWhenTheOpeningFailed)
 {
     ApStateCell cell;

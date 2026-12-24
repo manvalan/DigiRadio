@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8966-C125-56FA-F69A
+// uses-cert: stamp-file GOLD 9674-8B01-4A15-3458
 /// @file
 /// A patch over a profile.
 
@@ -14,7 +14,7 @@ namespace {
 using Patched = std::expected<core::SoundProfile, core::ProfileError>;
 
 /// The profile with the stages the patch has.
-// uses-cert: stamp GOLD 97AF-C934-736F-3088
+// uses-cert: stamp GOLD 2CA0-23DE-2474-7B2A
 Patched withStages(core::SoundProfile profile, const ProfilePatch& patch)
 {
     for (std::size_t number = 0; number < patch.stages.size(); ++number) {
@@ -35,7 +35,7 @@ Patched withStages(core::SoundProfile profile, const ProfilePatch& patch)
 
 }  // namespace
 
-// uses-cert: stamp GOLD F211-7719-5428-E402
+// uses-cert: stamp GOLD 5E96-DD90-97CC-5018
 Patched patched(const core::SoundProfile& profile, const ProfilePatch& patch)
 {
     return withStages(profile, patch)

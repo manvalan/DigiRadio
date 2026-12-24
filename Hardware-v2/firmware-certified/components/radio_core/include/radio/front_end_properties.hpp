@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 646E-FAD5-5E69-2664
+// uses-cert: stamp-file GOLD 7B13-8D8D-682D-00E8
 /// @file
 /// Properties of the varactor front end.
 #pragma once
@@ -8,39 +8,39 @@
 namespace radio {
 
 /// Slope and intercept of the varactor network of one band.
-// uses-cert: stamp GOLD C8B3-FA70-EFE1-788F
+// uses-cert: stamp GOLD 421C-065E-FC88-7EA3
 class FrontEndCalibration {
 public:
     /// Codes of the FM row of AN851.
-    // uses-cert: stamp GOLD 1EC3-78DC-42D3-0E30
+    // uses-cert: stamp GOLD 352F-D6EF-0EFE-A647
     [[nodiscard]] static constexpr FrontEndCalibration fm() noexcept
     {
         return {kFmFrontEndSlope, kFmFrontEndIntercept};
     }
 
     /// Codes of the DAB row of AN851.
-    // uses-cert: stamp GOLD AF8E-8A17-559D-1964
+    // uses-cert: stamp GOLD FBCE-C507-23A2-845E
     [[nodiscard]] static constexpr FrontEndCalibration dab() noexcept
     {
         return {kDabFrontEndSlope, kDabFrontEndIntercept};
     }
 
     /// Slope code.
-    // uses-cert: stamp GOLD 17D4-C03D-A0B6-7FDA
+    // uses-cert: stamp GOLD 73A9-F881-4D29-E57D
     [[nodiscard]] constexpr std::uint16_t slope() const noexcept
     {
         return slope_;
     }
 
     /// Intercept code.
-    // uses-cert: stamp GOLD 6A03-6E29-29FB-5444
+    // uses-cert: stamp GOLD DDD2-5421-FB8E-4149
     [[nodiscard]] constexpr std::uint16_t intercept() const noexcept
     {
         return intercept_;
     }
 
 private:
-    // uses-cert: stamp GOLD F116-53C2-5BBE-7DA4
+    // uses-cert: stamp GOLD 9329-047E-4859-FBCE
     constexpr FrontEndCalibration(std::uint16_t slope,
                                   std::uint16_t intercept) noexcept
         : slope_(slope), intercept_(intercept)
@@ -52,11 +52,11 @@ private:
 };
 
 /// Makes the properties 0x1710 to 0x1712.
-// uses-cert: stamp GOLD 62C3-7CFD-DE17-84B8
+// uses-cert: stamp GOLD 5098-90DB-CB14-5091
 class FrontEndProperties {
 public:
     /// Slope of the network.
-    // uses-cert: stamp GOLD D713-2666-9413-64B2
+    // uses-cert: stamp GOLD AA4F-B3DA-DCC1-8139
     [[nodiscard]] static constexpr Property slope(
         FrontEndCalibration calibration) noexcept
     {
@@ -65,7 +65,7 @@ public:
     }
 
     /// Intercept of the network.
-    // uses-cert: stamp GOLD 7BFA-03EF-5EA9-6CF5
+    // uses-cert: stamp GOLD CA8E-BAB7-CFF9-E534
     [[nodiscard]] static constexpr Property intercept(
         FrontEndCalibration calibration) noexcept
     {
@@ -74,7 +74,7 @@ public:
     }
 
     /// Switches the front end on.
-    // uses-cert: stamp GOLD A2EF-A53F-DF78-E8D2
+    // uses-cert: stamp GOLD BAB0-FF8A-B206-35FE
     [[nodiscard]] static constexpr Property enable() noexcept
     {
         return {PropertyId::FrontEndEnable, PropertyValue{kFrontEndOn}};

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6EC3-FB7D-9A82-F390
+// uses-cert: stamp-file GOLD B307-760B-E7AC-037A
 /// @file
 /// The tables of the station errors: reason and statuses.
 
@@ -20,7 +20,7 @@ namespace {
 using boot::HttpStatus;
 
 /// Reason and statuses of one store error.
-// uses-cert: stamp GOLD E465-F508-1BE9-CC80
+// uses-cert: stamp GOLD 10AE-939A-9FF0-9805
 struct StoreRow {
     std::string_view reason;
     HttpStatus edited;
@@ -57,7 +57,7 @@ static_assert(kRecallReasons.size() ==
               "every recall step needs its reason");
 
 /// A recall that could not be done.
-// uses-cert: stamp GOLD C965-D014-351B-1265
+// uses-cert: stamp GOLD 5AF3-C94D-5332-B049
 boot::HttpResponse failedResponse(std::string_view reason)
 {
     return boot::HttpResponse{HttpStatus::InternalError, errorAnswer(reason)};
@@ -66,7 +66,7 @@ boot::HttpResponse failedResponse(std::string_view reason)
 /// A tune or a play that failed. A tuner that cannot be used now answers as
 /// the tuner commands do: 503 unavailable or analog_off, 409 not_booted
 /// (the app shows "radio not ready" for that pair) or busy.
-// uses-cert: stamp GOLD 8E0A-57AE-1802-74ED
+// uses-cert: stamp GOLD 9AED-43E0-A4D0-AF15
 boot::HttpResponse tunerStepResponse(PortFailure failure,
                                      std::string_view reason)
 {
@@ -85,7 +85,7 @@ boot::HttpResponse tunerStepResponse(PortFailure failure,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 0207-89F5-CC44-03D4
+// uses-cert: stamp GOLD 72B2-2BEF-87A3-C4B9
 boot::HttpResponse stationRefusal(StationChange change,
                                   svc::StationListError error)
 {
@@ -95,7 +95,7 @@ boot::HttpResponse stationRefusal(StationChange change,
     return boot::HttpResponse{status, errorAnswer(row.reason)};
 }
 
-// uses-cert: stamp GOLD 3EEB-EFA6-9728-9DC8
+// uses-cert: stamp GOLD 5305-52F1-ED60-862B
 std::optional<boot::HttpResponse> stationListStop(
     svc::StationListCondition condition)
 {
@@ -110,7 +110,7 @@ std::optional<boot::HttpResponse> stationListStop(
                               errorAnswer(tokens::kStationsUnreadable)};
 }
 
-// uses-cert: stamp GOLD 9F42-5F78-DE2B-5DE8
+// uses-cert: stamp GOLD 584B-EBB1-6CAC-3A08
 boot::HttpResponse recallFailureResponse(RecallFailure failure)
 {
     const std::string_view reason =

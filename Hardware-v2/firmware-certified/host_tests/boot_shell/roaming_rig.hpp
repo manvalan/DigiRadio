@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BB9B-C363-6D3B-BE5A
+// uses-cert: stamp-file GOLD A3E1-8139-86E4-63C9
 /// @file
 /// The pieces of the roaming that the board health tests drive together.
 #pragma once
@@ -11,7 +11,7 @@
 namespace boot_shell_test {
 
 /// Fake seam, the adapter over it, a fake update state and the service.
-// uses-cert: stamp GOLD 9A42-7BA1-2407-4163
+// uses-cert: stamp GOLD D659-CAC3-C6BC-E7F5
 struct RoamingRig {
     /// Seam the test sets.
     FakeEspRoamingApi api;

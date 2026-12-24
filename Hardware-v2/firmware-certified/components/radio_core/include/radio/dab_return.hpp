@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F8F5-CB75-403B-9409
+// uses-cert: stamp-file GOLD 56B6-B995-70C7-E915
 /// @file
 /// When to try the DAB programme again, once FM has taken its place.
 #pragma once
@@ -16,7 +16,7 @@
 namespace radio {
 
 /// Minutes between two tries, 0 to 120; zero is never.
-// uses-cert: stamp GOLD BA87-44C9-0C3A-8959
+// uses-cert: stamp GOLD 5321-295B-358A-CAFA
 class DabReturnInterval {
 public:
     /// The default.
@@ -42,7 +42,7 @@ private:
 };
 
 /// The DAB programme left, and the PI that stands for it on FM.
-// uses-cert: stamp GOLD 1A48-A844-74D6-7F7C
+// uses-cert: stamp GOLD 5164-F78F-2CDE-F02F
 struct DabReturnTarget {
     DabChannel channel;
     DabServiceId service{0};
@@ -50,7 +50,7 @@ struct DabReturnTarget {
 };
 
 /// Keeps the target and says when it is due.
-// uses-cert: stamp GOLD 1C87-4BB1-8D4B-4B01
+// uses-cert: stamp GOLD 5FD7-DEF0-9343-2758
 class DabReturnPolicy {
 public:
     /// The programme was left now.

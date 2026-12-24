@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3804-F75E-9FB2-D249
+// uses-cert: stamp-file GOLD 7A7C-1395-B6B7-E4C8
 /// @file
 /// Waits of the DSP code, never shorter than asked.
 #pragma once
@@ -13,11 +13,11 @@ namespace dsp_shell {
 
 /// Below kBusyWaitBelow it spins; from there on it sleeps in whole ticks,
 /// with the rounding of the radio delay.
-// uses-cert: stamp GOLD C478-904B-376A-D6F9
+// uses-cert: stamp GOLD 18E6-9A3F-C056-51BD
 class IdfDspDelay final : public dsp::IDspDelay {
 public:
     /// Both seams must outlive the object.
-    // uses-cert: stamp GOLD 6FAB-F54A-22E8-07E6
+    // uses-cert: stamp GOLD A123-DD9F-5E7E-EB01
     IdfDspDelay(radio_shell::IRtosTickApi& rtos, IBusyWaitApi& busy) noexcept
         : sleep_(rtos), busy_(busy) {}
 

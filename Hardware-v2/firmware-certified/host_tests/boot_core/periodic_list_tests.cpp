@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 175B-9729-0008-17CE
+// uses-cert: stamp-file GOLD 1866-4D99-5546-544D
 /// @file
 /// Host tests of the list of periodic works.
 
@@ -22,18 +22,18 @@ using boot::PeriodicListError;
 using test_time::at;
 
 /// A work that records its name and the time of every tick in a log.
-// uses-cert: stamp GOLD C41D-DB8F-31D3-4D69
+// uses-cert: stamp GOLD D45D-4F10-A5FB-32C9
 class LoggedJob final : public core::IPeriodic {
 public:
     /// Writes into the log, which outlives the job.
-    // uses-cert: stamp GOLD 4075-1391-59E9-4B74
+    // uses-cert: stamp GOLD F6E3-DE42-BCC8-59D5
     LoggedJob(std::vector<std::string>& log, std::string name)
         : log_(log), name_(std::move(name))
     {
     }
 
     /// Records "name@time".
-    // uses-cert: stamp GOLD 3B65-90E1-7F27-7321
+    // uses-cert: stamp GOLD 9C06-FF56-C94F-391E
     void tick(core::Instant<core::ms> now) override
     {
         log_.push_back(
@@ -46,7 +46,7 @@ private:
 };
 
 /// Why the list of these jobs is refused; nullopt when it is accepted.
-// uses-cert: stamp GOLD 9F94-AF6D-183C-B64F
+// uses-cert: stamp GOLD A22C-0F17-1F68-943F
 std::optional<PeriodicListError> refusal(
     std::span<core::IPeriodic* const> jobs)
 {
@@ -59,7 +59,7 @@ std::optional<PeriodicListError> refusal(
 
 }  // namespace
 
-// uses-cert: stamp GOLD 0D1B-5A31-4D7E-3989
+// uses-cert: stamp GOLD E550-AA4C-63BE-5C26
 TEST(PeriodicList, TicksTheJobsInOrderWithTheSameInstant)
 {
     std::vector<std::string> log;
@@ -75,7 +75,7 @@ TEST(PeriodicList, TicksTheJobsInOrderWithTheSameInstant)
     EXPECT_EQ(log, expected);
 }
 
-// uses-cert: stamp GOLD BC5E-49FE-4432-F8A4
+// uses-cert: stamp GOLD D2B1-AC7A-8944-65BC
 TEST(PeriodicList, TakesElevenJobsAndRefusesTwelve)
 {
     std::vector<std::string> log;
@@ -89,7 +89,7 @@ TEST(PeriodicList, TakesElevenJobsAndRefusesTwelve)
     EXPECT_EQ(refusal(jobs), PeriodicListError::TooMany);
 }
 
-// uses-cert: stamp GOLD F7E2-9954-394B-A8CE
+// uses-cert: stamp GOLD A512-0A1F-52AF-ECCB
 TEST(PeriodicList, RefusesAMissingJob)
 {
     std::vector<std::string> log;
@@ -98,7 +98,7 @@ TEST(PeriodicList, RefusesAMissingJob)
     EXPECT_EQ(refusal(jobs), PeriodicListError::MissingJob);
 }
 
-// uses-cert: stamp GOLD AF4F-E99D-D1A6-2254
+// uses-cert: stamp GOLD FA2D-0BC5-94DC-2A03
 TEST(PeriodicList, WithoutJobsIsValidAndDoesNothing)
 {
     auto list = boot::PeriodicList::make({});

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 652B-D854-891E-D9B1
+// uses-cert: stamp-file GOLD 6F3C-B9F3-8C3E-191F
 /// @file
 /// Values of the broadcast text tests.
 #pragma once

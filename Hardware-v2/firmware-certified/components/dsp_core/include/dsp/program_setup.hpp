@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1963-C49F-0724-41DA
+// uses-cert: stamp-file GOLD 3BA3-D955-7E48-EF03
 /// @file
 /// What a freshly downloaded program still needs before it may be heard.
 #pragma once
@@ -12,7 +12,7 @@ namespace dsp {
 /// The last part of the DSP start-up, run after each successful download
 /// while the master volume is still silent. No command that raises the
 /// volume is carried out before it succeeds.
-// uses-cert: stamp GOLD CCA3-7710-9BC4-8DA7
+// uses-cert: stamp GOLD DDCF-64AD-4B10-29D7
 class IProgramSetup {
 public:
     /// Setups are not destroyed through this interface's user.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5BB2-AECA-380D-42DD
+// uses-cert: stamp-file GOLD CE66-D02D-8938-2867
 /// @file
 /// Between the calibration views of the HTTP layer and the radio values.
 #pragma once

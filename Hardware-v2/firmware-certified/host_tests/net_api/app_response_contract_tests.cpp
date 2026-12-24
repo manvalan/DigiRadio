@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3ED8-D94E-7618-5659
+// uses-cert: stamp-file GOLD EFA7-39D5-8162-F455
 /// @file
 /// Every answer the iOS app decodes carries the members its models cannot do
 /// without, with a kind its decoder accepts.
@@ -20,7 +20,7 @@
 namespace {
 
 /// gain_db, center_hz and q of every EQBandState.
-// uses-cert: stamp GOLD 7405-B5BB-1842-B703
+// uses-cert: stamp GOLD E8C6-7CB0-C5D2-785D
 void expectBands(const api::JsonArray &bands)
 {
     ASSERT_EQ(bands.size(), api::kEqBandCount);
@@ -34,7 +34,7 @@ void expectBands(const api::JsonArray &bands)
 }
 
 /// left_db and right_db of MasterVolumeState.
-// uses-cert: stamp GOLD F3A1-97F0-6436-9632
+// uses-cert: stamp GOLD C601-5647-C8AC-7262
 void expectMaster(const api::JsonObject &profile)
 {
     const auto master = profile.object("master");
@@ -44,7 +44,7 @@ void expectMaster(const api::JsonObject &profile)
 }
 
 /// The first element of a list member, which must be there.
-// uses-cert: stamp GOLD 1DC5-C354-856A-6A0D
+// uses-cert: stamp GOLD 753D-111A-6F17-D05D
 std::expected<api::JsonObject, api::ApiError> firstOf(
     const std::string &body, std::string_view name)
 {
@@ -56,7 +56,7 @@ std::expected<api::JsonObject, api::ApiError> firstOf(
             [](const api::JsonArray &list) { return list.object(0); });
 }
 
-// uses-cert: stamp GOLD FDC4-4297-203B-80AD
+// uses-cert: stamp GOLD 79B4-2646-021A-E5F2
 TEST(AppResponses, StatusWithNothingKnownHasNullParts)
 {
     const std::string body = api::serializeTunerStatus({});
@@ -67,7 +67,7 @@ TEST(AppResponses, StatusWithNothingKnownHasNullParts)
     EXPECT_NE(body.find(R"("fm":null,"dab":null)"), std::string::npos);
 }
 
-// uses-cert: stamp GOLD 9B5A-C127-10AD-BF61
+// uses-cert: stamp GOLD B279-460F-DBFF-4903
 TEST(AppResponses, ServicesHaveIdentifiersAndLabel)
 {
     const api::DabServiceView service{api_test::kServiceId,
@@ -81,7 +81,7 @@ TEST(AppResponses, ServicesHaveIdentifiersAndLabel)
     EXPECT_TRUE(first->text("label").has_value());
 }
 
-// uses-cert: stamp GOLD 144B-F158-8FC7-B3BC
+// uses-cert: stamp GOLD 992A-C524-B33A-A441
 TEST(AppResponses, SeekHasAWholeFrequency)
 {
     const std::string body = api::serializeSeekResult(
@@ -92,7 +92,7 @@ TEST(AppResponses, SeekHasAWholeFrequency)
     EXPECT_TRUE(answer->integer("frequency_khz").has_value());
 }
 
-// uses-cert: stamp GOLD 6737-C1F6-85E6-5557
+// uses-cert: stamp GOLD CBEE-CE5D-5BAC-9C9B
 TEST(AppResponses, ProfileHasEveryRequiredMember)
 {
     const std::string body =
@@ -108,7 +108,7 @@ TEST(AppResponses, ProfileHasEveryRequiredMember)
     expectBands(*bands);
 }
 
-// uses-cert: stamp GOLD FA80-A4A6-9D84-E198
+// uses-cert: stamp GOLD D7DF-088D-A1FA-2E0B
 TEST(AppResponses, StationsHaveNameAndBand)
 {
     const std::array stations{api_test::jazzStation(),

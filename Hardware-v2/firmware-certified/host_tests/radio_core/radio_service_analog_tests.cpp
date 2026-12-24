@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 65C8-97C4-9810-676C
+// uses-cert: stamp-file GOLD 345A-B3F7-25E2-AAA7
 /// @file
 /// Host tests of the radio service when the analog side drops while a
 /// command runs.
@@ -20,7 +20,7 @@ using radio_test::Step;
 const radio::RadioCommand kBootFm = radio::command::Boot{radio::Band::Fm};
 
 /// The command failed because the analog side went away.
-// uses-cert: stamp GOLD 2CAD-0EF0-01B7-5557
+// uses-cert: stamp GOLD 620B-99B1-F96F-B1E2
 void expectAnalogOff(const radio::CommandStatus& status)
 {
     ASSERT_FALSE(status.outcome.has_value());
@@ -29,7 +29,7 @@ void expectAnalogOff(const radio::CommandStatus& status)
 }
 
 /// The published health holds no chip and no measure.
-// uses-cert: stamp GOLD 78D3-2716-089B-E1C7
+// uses-cert: stamp GOLD C144-B0D9-0962-F08B
 void expectForgotten(const radio::RadioHealth& health)
 {
     EXPECT_EQ(health.chip.run, radio::ChipRun::NotBooted);
@@ -39,7 +39,7 @@ void expectForgotten(const radio::RadioHealth& health)
 }
 
 /// The FM command of the tests.
-// uses-cert: stamp GOLD E0AE-5C69-AAC1-1305
+// uses-cert: stamp GOLD CC08-261A-9032-2DBB
 radio::RadioCommand tuneFm()
 {
     return radio::command::TuneFm{
@@ -47,7 +47,7 @@ radio::RadioCommand tuneFm()
 }
 
 /// Writes of the reset line that release it.
-// uses-cert: stamp GOLD DC88-81D3-FF4B-DC11
+// uses-cert: stamp GOLD 3A93-6732-0366-3CCF
 std::size_t releases(const Journal& journal)
 {
     std::size_t count = 0;
@@ -63,7 +63,7 @@ std::size_t releases(const Journal& journal)
 
 /// The section drops between the two levels of the reset: the line is not
 /// released and the bus is not used.
-// uses-cert: stamp GOLD 6E48-386C-2CD0-DB43
+// uses-cert: stamp GOLD 84BE-000D-F633-61CF
 TEST(RadioServiceAnalog, ADropDuringTheResetNeverReleasesTheChip)
 {
     ServiceRig rig;
@@ -75,7 +75,7 @@ TEST(RadioServiceAnalog, ADropDuringTheResetNeverReleasesTheChip)
 
 /// The section drops during a transfer of the boot: it is the last one and
 /// the reset line is not written any more.
-// uses-cert: stamp GOLD 4EF1-E9DF-9EF5-D139
+// uses-cert: stamp GOLD 0C53-619A-F99F-BB7B
 TEST(RadioServiceAnalog, ADropMidBootStopsBusAndLine)
 {
     ServiceRig rig;
@@ -92,7 +92,7 @@ TEST(RadioServiceAnalog, ADropMidBootStopsBusAndLine)
 }
 
 /// An off and on unseen but for the epoch stops the bus too.
-// uses-cert: stamp GOLD 19AB-A8B3-C189-81A1
+// uses-cert: stamp GOLD F117-D003-877D-DD7B
 TEST(RadioServiceAnalog, ANewPowerOnMidBootStopsTheBus)
 {
     ServiceRig rig;
@@ -105,7 +105,7 @@ TEST(RadioServiceAnalog, ANewPowerOnMidBootStopsTheBus)
 
 /// The section drops during the last transfer of a tune that works: the
 /// health shows no chip and no measure, and the command is AnalogOff.
-// uses-cert: stamp GOLD B3F9-7A65-85DE-C015
+// uses-cert: stamp GOLD 694A-40FC-B435-9A02
 TEST(RadioServiceAnalog, ADropAtTheLastTransferPublishesNoChip)
 {
     ServiceRig probe;
@@ -124,7 +124,7 @@ TEST(RadioServiceAnalog, ADropAtTheLastTransferPublishesNoChip)
 
 /// A power cycle inside a command loses the chip as well; the next command
 /// boots it again.
-// uses-cert: stamp GOLD BD35-DFFE-111A-70C1
+// uses-cert: stamp GOLD 39DB-C22B-E69E-82A0
 TEST(RadioServiceAnalog, APowerCycleDuringACommandForgetsTheChip)
 {
     ServiceRig rig;
@@ -142,7 +142,7 @@ TEST(RadioServiceAnalog, APowerCycleDuringACommandForgetsTheChip)
 
 /// With the analog side off no command reaches the runner: not even the
 /// waits of a boot happen.
-// uses-cert: stamp GOLD C2EB-5253-6FCD-A299
+// uses-cert: stamp GOLD 4B39-880D-494D-9255
 TEST(RadioServiceAnalog, ACommandWithAnalogOffNeverReachesTheRunner)
 {
     ServiceRig rig;

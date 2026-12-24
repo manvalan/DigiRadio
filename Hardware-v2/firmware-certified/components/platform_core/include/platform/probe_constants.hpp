@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3D88-1E2C-4A23-D2FB
+// uses-cert: stamp-file GOLD A6A3-8ABC-063E-1479
 /// @file
 /// Values of the pin probe: line levels, request parsing and the HTTP
 /// answers. This file holds values only, so that every number has one name.
@@ -17,7 +17,7 @@ constexpr std::uint8_t kProbeLevelLow = 0;
 constexpr std::uint8_t kProbeLevelHigh = 1;
 
 /// Time one probe may last, both ends included.
-// uses-cert: stamp GOLD 3588-D4DF-DDFC-06A2
+// uses-cert: stamp GOLD F54B-F3EB-F7A3-DA53
 struct ProbeDurationRange {
     /// Shortest probe.
     static constexpr core::Delay<core::s> kMin{1};

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5018-2DD3-E79C-F2E7
+// uses-cert: stamp-file GOLD 703A-4FA9-AFB0-4A4D
 /// @file
 /// Types of the sound of the DSP program as downloaded. Local to dsp_core,
 /// to be moved to the common typed units of core once they exist.
@@ -7,15 +7,15 @@
 namespace dsp {
 
 /// Centre or corner frequency of a filter.
-// uses-cert: stamp GOLD 6770-992F-E584-D6C7
+// uses-cert: stamp GOLD B83B-6A79-F4EB-997D
 class EqCentre {
 public:
     /// The frequency in Hz.
-    // uses-cert: stamp GOLD 547E-3E5F-5BCA-FE0B
+    // uses-cert: stamp GOLD C1B4-A1EA-2037-B18A
     constexpr explicit EqCentre(double hertz) noexcept : hertz_(hertz) {}
 
     /// Hz.
-    // uses-cert: stamp GOLD 320F-52D4-1236-182D
+    // uses-cert: stamp GOLD 0A21-5D3E-044E-782D
     [[nodiscard]] constexpr double hertz() const noexcept { return hertz_; }
 
 private:
@@ -23,15 +23,15 @@ private:
 };
 
 /// Quality factor of a filter.
-// uses-cert: stamp GOLD B751-F1F1-0ECA-171A
+// uses-cert: stamp GOLD 05A2-1BAD-0491-E4FE
 class EqQuality {
 public:
     /// A pure number.
-    // uses-cert: stamp GOLD EEF7-3568-E4B3-6288
+    // uses-cert: stamp GOLD 6CEB-A402-94F8-874A
     constexpr explicit EqQuality(double factor) noexcept : factor_(factor) {}
 
     /// The factor.
-    // uses-cert: stamp GOLD 4460-3223-18BB-5519
+    // uses-cert: stamp GOLD B720-4875-4642-8BF5
     [[nodiscard]] constexpr double factor() const noexcept { return factor_; }
 
 private:
@@ -39,16 +39,16 @@ private:
 };
 
 /// Gain of a peaking filter at its centre, negative for a cut.
-// uses-cert: stamp GOLD 33CA-92CB-71B3-2722
+// uses-cert: stamp GOLD 951B-5D1D-4F49-6A21
 class EqBoost {
 public:
     /// The gain in dB.
-    // uses-cert: stamp GOLD E639-A34B-2365-5852
+    // uses-cert: stamp GOLD 7400-C395-5180-D6CE
     constexpr explicit EqBoost(double decibels) noexcept
         : decibels_(decibels) {}
 
     /// dB.
-    // uses-cert: stamp GOLD D47A-F003-B5C7-1396
+    // uses-cert: stamp GOLD 7EA2-D222-8631-A684
     [[nodiscard]] constexpr double decibels() const noexcept
     {
         return decibels_;
@@ -59,16 +59,16 @@ private:
 };
 
 /// Level of an enhancement, 0 (off) to 100 (as compiled).
-// uses-cert: stamp GOLD B15E-E2EC-D515-B1F4
+// uses-cert: stamp GOLD C97D-D4F6-634D-3F8C
 class DefaultLevel {
 public:
     /// The level in percent.
-    // uses-cert: stamp GOLD 355C-CE3E-9CFC-BAB4
+    // uses-cert: stamp GOLD 57A7-2087-9DDA-B7D2
     constexpr explicit DefaultLevel(int percent) noexcept
         : percent_(percent) {}
 
     /// Percent.
-    // uses-cert: stamp GOLD 3268-14E6-E8FF-8A68
+    // uses-cert: stamp GOLD F7DE-1022-0B4A-29B6
     [[nodiscard]] constexpr int percent() const noexcept { return percent_; }
 
 private:
@@ -76,7 +76,7 @@ private:
 };
 
 /// The high pass stage of the equalizer.
-// uses-cert: stamp GOLD C5BF-6CA8-2B32-C51A
+// uses-cert: stamp GOLD 8487-9EC1-FEC9-215B
 struct EqDefaultHighPass {
     /// Corner frequency.
     EqCentre centre;
@@ -85,7 +85,7 @@ struct EqDefaultHighPass {
 };
 
 /// One peaking stage of the equalizer.
-// uses-cert: stamp GOLD AEE7-5305-6399-37ED
+// uses-cert: stamp GOLD 66F0-5596-6439-0BE9
 struct EqDefaultPeak {
     /// Centre frequency.
     EqCentre centre;

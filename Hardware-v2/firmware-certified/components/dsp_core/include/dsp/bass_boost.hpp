@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A66D-76C5-A44D-59B1
+// uses-cert: stamp-file GOLD 02C0-8160-C5DD-3292
 /// @file
 /// The dynamic bass boost of the program.
 #pragma once
@@ -14,11 +14,11 @@ namespace dsp {
 
 /// Moves filter and curve of both channels between flat (level 0) and the
 /// compiled ones (level 100), under the source mute.
-// uses-cert: stamp GOLD B05D-693F-14A8-8B4B
+// uses-cert: stamp GOLD B6BA-A8B9-607D-0BFE
 class BassBoost {
 public:
     /// Uses both, which must outlive this object.
-    // uses-cert: stamp GOLD 53FF-2EC0-697F-B9D5
+    // uses-cert: stamp GOLD 0C10-ECB2-AA1C-0540
     BassBoost(SafeloadWriter& writer, SilentSection& silent) noexcept
         : writer_(writer), silent_(silent) {}
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 764A-3247-8B07-29ED
+// uses-cert: stamp-file GOLD FEAD-F2EE-7582-CD32
 /// @file
 /// The levels of all meters and bands at one moment.
 #pragma once
@@ -19,7 +19,7 @@ namespace dsp {
 /// Levels at the floor, one for each index: a level has no value of its own.
 template <std::size_t... Index>
 constexpr std::array<core::Level<core::ddBFS>, sizeof...(Index)>
-// uses-cert: stamp GOLD FBF1-D994-DD05-E09E
+// uses-cert: stamp GOLD E3E0-A757-2522-EFDA
 floorLevels(std::index_sequence<Index...> /*indices*/)
 {
     return {(static_cast<void>(Index), kMeterFloor)...};
@@ -34,7 +34,7 @@ constexpr auto kSilentBands =
     floorLevels(std::make_index_sequence<kBandCells.size()>{});
 
 /// One sweep of the meters.
-// uses-cert: stamp GOLD D86D-33B9-2DE5-77C9
+// uses-cert: stamp GOLD D5C2-4739-83D0-97E8
 struct MeterSweep {
     /// The meters, in the order of MeterId.
     std::array<core::Level<core::ddBFS>, kMeterCount> meters = kSilentMeters;
@@ -47,7 +47,7 @@ struct MeterSweep {
     std::chrono::milliseconds took{};
 
     /// The level of one meter.
-    // uses-cert: stamp GOLD 17E2-D337-F549-B6D3
+    // uses-cert: stamp GOLD 239C-180C-5B97-7B65
     [[nodiscard]] core::Level<core::ddBFS> level(MeterId meter) const
     {
         return meters[static_cast<std::size_t>(meter)];

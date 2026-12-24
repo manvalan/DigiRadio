@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0707-9A7C-BA2A-B7A1
+// uses-cert: stamp-file GOLD C866-8C3F-D96C-827C
 /// @file
 /// Signal quality of the tuned FM channel, read from the chip reply.
 #pragma once
@@ -14,7 +14,7 @@
 namespace radio {
 
 /// What FM_RSQ_STATUS says about the tuned channel.
-// uses-cert: stamp GOLD 0881-9CC1-B509-5B19
+// uses-cert: stamp GOLD B561-80B2-EA6D-D3C8
 struct FmSignal {
     /// Received signal strength.
     SignalStrength rssi{};

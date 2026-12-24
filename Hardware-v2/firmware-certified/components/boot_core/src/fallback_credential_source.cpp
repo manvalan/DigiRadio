@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F3AF-E8A5-2A0C-74A4
+// uses-cert: stamp-file GOLD 4E0C-8D8A-615A-343B
 /// @file
 /// Fallback credential source: the first answer that is valid, else the last.
 
@@ -6,7 +6,7 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD F461-9558-B32F-F722
+// uses-cert: stamp GOLD B02B-0838-B919-2E55
 FallbackCredentialSource::FallbackCredentialSource(
     const IWifiCredentialSource& first,
     const IWifiCredentialSource& second) noexcept
@@ -14,7 +14,7 @@ FallbackCredentialSource::FallbackCredentialSource(
 {
 }
 
-// uses-cert: stamp GOLD FCAD-CC06-596B-B18A
+// uses-cert: stamp GOLD 77CA-99D5-A510-FA01
 std::expected<WifiCredentials, CredError> FallbackCredentialSource::read()
     const
 {

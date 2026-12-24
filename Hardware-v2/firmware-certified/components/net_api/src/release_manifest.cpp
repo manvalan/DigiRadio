@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 533A-CDDC-47D2-0368
+// uses-cert: stamp-file GOLD 1FEB-9ADF-2E0A-C96E
 /// @file
 /// Reads the manifest of a release, member by member.
 
@@ -19,7 +19,7 @@ template <typename Value>
 using Parsed = std::expected<Value, ManifestError>;
 
 /// The manifest reason of a failure of the JSON reader.
-// uses-cert: stamp GOLD C789-63BB-C4A9-8523
+// uses-cert: stamp GOLD 7763-5030-56C5-A1B5
 ManifestError reasonOf(ApiError error)
 {
     switch (error) {
@@ -36,7 +36,7 @@ ManifestError reasonOf(ApiError error)
 
 /// The value, or the reason given when there is none.
 template <typename Value>
-// uses-cert: stamp GOLD C842-BB28-D80F-DBC0
+// uses-cert: stamp GOLD 939C-035E-B664-FED7
 Parsed<Value> required(std::optional<Value> value, ManifestError wrong)
 {
     if (!value) {
@@ -47,7 +47,7 @@ Parsed<Value> required(std::optional<Value> value, ManifestError wrong)
 
 /// A text member, built into its type by make.
 template <typename Value>
-// uses-cert: stamp GOLD E231-9C6B-85B9-266A
+// uses-cert: stamp GOLD 37BA-E7BB-04F2-CF90
 Parsed<Value> member(const JsonObject& object, std::string_view name,
                      std::optional<Value> (*make)(std::string_view),
                      ManifestError wrong)
@@ -60,7 +60,7 @@ Parsed<Value> member(const JsonObject& object, std::string_view name,
 }
 
 /// A whole number member.
-// uses-cert: stamp GOLD 1886-704B-3A47-E21A
+// uses-cert: stamp GOLD 6ABF-C3BF-0D32-E99F
 Parsed<std::int64_t> numberMember(const JsonObject& object,
                                   std::string_view name)
 {
@@ -68,7 +68,7 @@ Parsed<std::int64_t> numberMember(const JsonObject& object,
 }
 
 /// Schema and board: whether this firmware reads the manifest at all.
-// uses-cert: stamp GOLD 1052-FC0A-7FDA-0D55
+// uses-cert: stamp GOLD 1644-4F1A-5451-C8F1
 Parsed<BoardModel> boardOfManifest(const JsonObject& object)
 {
     const auto schema = numberMember(object, keys::kSchema);
@@ -83,7 +83,7 @@ Parsed<BoardModel> boardOfManifest(const JsonObject& object)
 }
 
 /// The size of an image that fits an application slot.
-// uses-cert: stamp GOLD D00D-05FE-2359-687E
+// uses-cert: stamp GOLD 1A58-38B8-5011-005B
 Parsed<core::Size<core::bytes>> sizeOf(const JsonObject& object)
 {
     const auto count = numberMember(object, keys::kSize);
@@ -98,7 +98,7 @@ Parsed<core::Size<core::bytes>> sizeOf(const JsonObject& object)
 }
 
 /// Size, digest and place of the file.
-// uses-cert: stamp GOLD 50DC-17F7-79AB-1E53
+// uses-cert: stamp GOLD 28EE-CF22-A1BC-3057
 Parsed<ImageFile> fileOf(const JsonObject& object)
 {
     const auto size = sizeOf(object);
@@ -119,7 +119,7 @@ Parsed<ImageFile> fileOf(const JsonObject& object)
 }
 
 /// Project, version and file of the image.
-// uses-cert: stamp GOLD 7E66-2896-D1D8-FD45
+// uses-cert: stamp GOLD 7BD9-70B0-5D2D-311E
 Parsed<ReleaseImage> imageOf(const JsonObject& object)
 {
     const auto project = member(object, keys::kProject, &ProjectName::make,
@@ -140,7 +140,7 @@ Parsed<ReleaseImage> imageOf(const JsonObject& object)
 }
 
 /// One entry of the list of approved images.
-// uses-cert: stamp GOLD 9EBE-525D-534F-74AE
+// uses-cert: stamp GOLD AAC8-FD1D-C0B6-3979
 std::optional<ImageDigest> approvalAt(const JsonArray& list,
                                       std::size_t index)
 {
@@ -152,7 +152,7 @@ std::optional<ImageDigest> approvalAt(const JsonArray& list,
 }
 
 /// The digests of the list, at most kMaxApprovedImages.
-// uses-cert: stamp GOLD 26A2-4715-FAB0-0A9C
+// uses-cert: stamp GOLD 595D-00E3-89FE-8A5F
 Parsed<std::vector<ImageDigest>> digestsOf(const JsonArray& list)
 {
     if (list.size() > kMaxApprovedImages) {
@@ -170,7 +170,7 @@ Parsed<std::vector<ImageDigest>> digestsOf(const JsonArray& list)
 }
 
 /// The approved images.
-// uses-cert: stamp GOLD 6EE7-29E1-F83F-E04A
+// uses-cert: stamp GOLD 0E07-2742-8354-95FF
 Parsed<std::vector<ImageDigest>> approvedOf(const JsonObject& object)
 {
     const auto list = object.array(keys::kApproved);
@@ -181,7 +181,7 @@ Parsed<std::vector<ImageDigest>> approvedOf(const JsonObject& object)
 }
 
 /// Whether every released digest is also approved.
-// uses-cert: stamp GOLD 0E0B-828A-889F-75BC
+// uses-cert: stamp GOLD F1A3-C24D-6186-BA2A
 bool allApproved(const std::vector<ImageDigest>& released,
                  const std::vector<ImageDigest>& approved)
 {
@@ -192,7 +192,7 @@ bool allApproved(const std::vector<ImageDigest>& released,
 
 /// The released images: none without the member, which radios before it
 /// do not read either.
-// uses-cert: stamp GOLD 9169-3BAD-3059-DB5B
+// uses-cert: stamp GOLD C4D6-88E3-757A-8C39
 Parsed<std::vector<ImageDigest>> releasedOf(
     const JsonObject& object, const std::vector<ImageDigest>& approved)
 {
@@ -211,7 +211,7 @@ Parsed<std::vector<ImageDigest>> releasedOf(
 }
 
 /// Both lists of digests.
-// uses-cert: stamp GOLD 827F-3D79-D090-0C0A
+// uses-cert: stamp GOLD D174-06C2-590B-95CF
 struct DigestLists {
     /// The approved images.
     std::vector<ImageDigest> approved;
@@ -220,7 +220,7 @@ struct DigestLists {
 };
 
 /// The approved images, then the released ones among them.
-// uses-cert: stamp GOLD 57CA-693D-4DE0-D055
+// uses-cert: stamp GOLD 1B07-30D9-4B22-99D7
 Parsed<DigestLists> listsOf(const JsonObject& object)
 {
     auto approved = approvedOf(object);
@@ -235,7 +235,7 @@ Parsed<DigestLists> listsOf(const JsonObject& object)
 }
 
 /// Every member of the manifest, checked.
-// uses-cert: stamp GOLD 536D-06E5-8E41-AF43
+// uses-cert: stamp GOLD FA82-8F9F-FB2D-6FE5
 Parsed<ReleaseManifest> manifestOf(const JsonObject& object)
 {
     const auto board = boardOfManifest(object);
@@ -259,7 +259,7 @@ Parsed<ReleaseManifest> manifestOf(const JsonObject& object)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 07DF-B9D2-4853-A899
+// uses-cert: stamp GOLD 982E-EFC9-30D7-A325
 std::expected<ReleaseManifest, ManifestError> parseReleaseManifest(
     std::string_view text)
 {

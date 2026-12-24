@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7BEE-0858-5E2B-0D31
+// uses-cert: stamp-file GOLD 0B23-1561-DED0-DE89
 /// @file
 /// Files of a volume kept in memory, with faults on request.
 #pragma once
@@ -17,12 +17,12 @@ namespace storage_test {
 using Content = std::vector<std::uint8_t>;
 
 /// In-memory IFileIo that counts its writes.
-// uses-cert: stamp GOLD B94A-6D8A-7D5B-0092
+// uses-cert: stamp GOLD 8355-29B8-BCD7-E139
 class FakeFileIo final : public storage::IFileIo {
 public:
     [[nodiscard]] std::expected<std::optional<core::Size<core::bytes>>,
                                 storage::FsFileError>
-    // uses-cert: stamp GOLD 1AD4-D8F7-3615-7E7B
+    // uses-cert: stamp GOLD B088-2CAB-8420-D59A
     size(const storage::FileName& name) const override
     {
         const auto found = files.find(name.text());
@@ -34,7 +34,7 @@ public:
     }
 
     [[nodiscard]] std::expected<core::Size<core::bytes>, storage::FsFileError>
-    // uses-cert: stamp GOLD 1840-43B4-4026-816E
+    // uses-cert: stamp GOLD 6D26-0BCE-13E4-83A6
     readAt(const storage::FileName& name, core::Size<core::bytes> offset,
            std::span<std::uint8_t> out) const override
     {
@@ -45,7 +45,7 @@ public:
         return core::Size<core::bytes>(static_cast<std::int64_t>(count));
     }
 
-    // uses-cert: stamp GOLD 39B0-D60A-3AB5-11FC
+    // uses-cert: stamp GOLD 69E1-CF42-A758-ADB9
     [[nodiscard]] std::expected<void, storage::FsFileError> writeTemp(
         const storage::FileName& name,
         std::span<const std::uint8_t> data) override
@@ -55,7 +55,7 @@ public:
         return writeResult;
     }
 
-    // uses-cert: stamp GOLD 93FA-960D-C1CA-89EC
+    // uses-cert: stamp GOLD 6F22-1A03-0FA8-BC49
     [[nodiscard]] std::expected<void, storage::FsFileError> commitTemp(
         const storage::FileName& name) override
     {
@@ -66,7 +66,7 @@ public:
         return commitResult;
     }
 
-    // uses-cert: stamp GOLD ED46-BBFB-2588-CF92
+    // uses-cert: stamp GOLD F2B6-A191-8079-9937
     [[nodiscard]] std::expected<void, storage::FsFileError> remove(
         const storage::FileName& name) override
     {
@@ -77,13 +77,13 @@ public:
     }
 
     [[nodiscard]] std::expected<storage::FileCount, storage::FsFileError>
-    // uses-cert: stamp GOLD E6AD-8104-AE15-62F3
+    // uses-cert: stamp GOLD 396E-5155-511B-8A8B
     fileCount() const override
     {
         return storage::FileCount{files.size()};
     }
 
-    // uses-cert: stamp GOLD 17F4-33CA-E9CD-768A
+    // uses-cert: stamp GOLD A126-35EA-E823-D24D
     [[nodiscard]] std::expected<void, storage::FsFileError> removeLeftovers()
         override
     {

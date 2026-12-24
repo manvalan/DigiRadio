@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3FAC-A1D1-B11C-A4E5
+// uses-cert: stamp-file GOLD DF9B-F488-082B-C1B1
 /// @file
 /// Commands, status bits and wait bounds of the SPI NOR flashes. This file
 /// holds values only.

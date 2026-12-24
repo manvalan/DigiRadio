@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8A71-FD8B-7C14-F052
+// uses-cert: stamp-file GOLD 5096-7902-2E8E-2063
 /// @file
 /// The locked cell of the Wi-Fi status.
 
@@ -6,14 +6,14 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD 3480-9F16-B877-C89A
+// uses-cert: stamp GOLD 506C-2744-622D-EC64
 void WifiStatusCell::publishRoaming(const RoamStats& roaming) noexcept
 {
     const std::lock_guard lock(mutex_);
     status_.roaming = roaming;
 }
 
-// uses-cert: stamp GOLD FFFC-8F9E-20CF-3DE6
+// uses-cert: stamp GOLD 4FCF-CA46-CEA0-1566
 WifiStatus WifiStatusCell::read() const noexcept
 {
     const std::lock_guard lock(mutex_);

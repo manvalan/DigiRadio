@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 964C-9454-7842-938B
+// uses-cert: stamp-file GOLD 03DF-9A95-0543-6F9E
 /// @file
 /// JSON of the system routes.
 #pragma once

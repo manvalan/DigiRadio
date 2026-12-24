@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9F91-790B-1646-8E42
+// uses-cert: stamp-file GOLD ACD8-67B2-F1EE-928F
 /// @file
 /// The record of the last accepted join.
 
@@ -6,27 +6,27 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD A0C9-18C1-B12B-0E87
+// uses-cert: stamp GOLD 13B1-CAB3-41E7-F55D
 void JoinedNetworkRecord::keep(const WifiCredentials& credentials)
 {
     credentials_ = credentials;
     ++generation_;
 }
 
-// uses-cert: stamp GOLD B818-5D4C-AB1F-F8F7
+// uses-cert: stamp GOLD 7FCF-DDA0-2A18-8A4E
 void JoinedNetworkRecord::forget() noexcept
 {
     credentials_.reset();
 }
 
-// uses-cert: stamp GOLD CE86-E091-5BC0-0785
+// uses-cert: stamp GOLD 088A-2252-3E4F-8D76
 const std::optional<WifiCredentials>& JoinedNetworkRecord::credentials()
     const noexcept
 {
     return credentials_;
 }
 
-// uses-cert: stamp GOLD 2260-0377-D1D8-F3DD
+// uses-cert: stamp GOLD C1CD-46AA-A644-897C
 JoinGeneration JoinedNetworkRecord::generation() const noexcept
 {
     return JoinGeneration{generation_};

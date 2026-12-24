@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C7F9-2F1F-50D5-C5F9
+// uses-cert: stamp-file GOLD 9062-A672-DA64-0040
 /// @file
 /// Host tests of the apply command.
 
@@ -18,7 +18,7 @@ using radio_test::errorOf;
 using radio_test::reportOf;
 
 /// The chip refuses POWER_UP with the applied bias only.
-// uses-cert: stamp GOLD 6A57-005C-02BC-321C
+// uses-cert: stamp GOLD 51E6-A557-6DD4-5E71
 void refuseTheNewBias(CalibrationRig& rig)
 {
     rig.chip.duringTransfer([&rig] {
@@ -33,7 +33,7 @@ void refuseTheNewBias(CalibrationRig& rig)
 }
 
 /// FM tunes sent to the chip so far.
-// uses-cert: stamp GOLD FC64-A55B-3817-21B6
+// uses-cert: stamp GOLD A2F5-B61B-6420-1B34
 std::ptrdiff_t fmTunes(const CalibrationRig& rig)
 {
     return std::ranges::count(rig.opcodes(),
@@ -42,7 +42,7 @@ std::ptrdiff_t fmTunes(const CalibrationRig& rig)
 
 }  // namespace
 
-// uses-cert: stamp GOLD F4A0-A2BA-BD81-E342
+// uses-cert: stamp GOLD ACD9-06DB-8BF3-1B1F
 TEST(CrystalApplication, BootsWithTheValuesAndStoresThem)
 {
     CalibrationRig rig;
@@ -58,7 +58,7 @@ TEST(CrystalApplication, BootsWithTheValuesAndStoresThem)
               radio_test::kRecordBias);
 }
 
-// uses-cert: stamp GOLD FDB8-8E59-4D8F-E77E
+// uses-cert: stamp GOLD F883-0A39-2E12-33AC
 TEST(CrystalApplication, KeepsTheValuesLeftOut)
 {
     CalibrationRig rig;
@@ -68,7 +68,7 @@ TEST(CrystalApplication, KeepsTheValuesLeftOut)
     EXPECT_EQ(applied.trim, radio_test::kBootParams.trim);
 }
 
-// uses-cert: stamp GOLD 7451-ACCB-4FA8-54A2
+// uses-cert: stamp GOLD A993-77CE-8BC1-0AF5
 TEST(CrystalApplication, GoesBackWhenTheChipDoesNotBoot)
 {
     CalibrationRig rig;
@@ -81,7 +81,7 @@ TEST(CrystalApplication, GoesBackWhenTheChipDoesNotBoot)
               radio::CrystalOrigin::Default);
 }
 
-// uses-cert: stamp GOLD 0771-AD89-70E2-E011
+// uses-cert: stamp GOLD 0ED9-E8FD-ADF2-F109
 TEST(CrystalApplication, TellsWhenTheValuesAreNotStored)
 {
     CalibrationRig rig;
@@ -95,7 +95,7 @@ TEST(CrystalApplication, TellsWhenTheValuesAreNotStored)
               radio::CrystalOrigin::Default);
 }
 
-// uses-cert: stamp GOLD 1149-92CC-DB8F-8C74
+// uses-cert: stamp GOLD 77FC-2691-2CC1-BC81
 TEST(CrystalApplication, WithTheAnalogSideOffChangesNothing)
 {
     CalibrationRig rig;
@@ -106,7 +106,7 @@ TEST(CrystalApplication, WithTheAnalogSideOffChangesNothing)
     EXPECT_FALSE(rig.seams.store.saved.has_value());
 }
 
-// uses-cert: stamp GOLD C7BD-850D-186D-2877
+// uses-cert: stamp GOLD 13D3-CD52-CF70-B890
 TEST(CrystalApplication, GivesTheFmStationBack)
 {
     CalibrationRig rig;
@@ -118,7 +118,7 @@ TEST(CrystalApplication, GivesTheFmStationBack)
     EXPECT_EQ(status.health.chip.run, radio::ChipRun::Booted);
 }
 
-// uses-cert: stamp GOLD D9D4-FD17-16B8-CC22
+// uses-cert: stamp GOLD 695E-F540-45FD-AF22
 TEST(CrystalApplication, GivesTheFmStationBackAfterAFailedBoot)
 {
     CalibrationRig rig;

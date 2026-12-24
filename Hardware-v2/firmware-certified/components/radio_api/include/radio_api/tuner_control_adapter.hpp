@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ACD6-E436-070D-DD05
+// uses-cert: stamp-file GOLD 3D06-84EE-14D7-C287
 /// @file
 /// The radio behind the tuner port of the HTTP layer.
 #pragma once
@@ -19,7 +19,7 @@
 namespace radio_api {
 
 /// What the adapter is given. All must outlive it.
-// uses-cert: stamp GOLD 82D0-931E-E488-B82A
+// uses-cert: stamp GOLD 1D87-5333-196C-8EC0
 struct TunerAdapterPorts {
     /// The way to the radio task.
     IRadioCommandQueue& queue;
@@ -41,7 +41,7 @@ struct TunerAdapterPorts {
 /// services() read what is published and ask nothing of the radio. tune()
 /// and play() answer synchronously, each within its budget of those given.
 /// It never powers the analog side.
-// uses-cert: stamp GOLD DB3E-F183-1387-B7BB
+// uses-cert: stamp GOLD DEE2-77C1-2698-D693
 class TunerControlAdapter final : public api::ITunerControl {
 public:
     /// The ports and the store must outlive the adapter.

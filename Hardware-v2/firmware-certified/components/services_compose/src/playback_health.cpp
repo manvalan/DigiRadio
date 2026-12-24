@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 95D4-4C74-147A-8770
+// uses-cert: stamp-file GOLD D4BC-27D5-45DB-23B1
 /// @file
 /// JSON of the playback memory and of the restore.
 
@@ -10,20 +10,20 @@
 
 namespace compose {
 
-// uses-cert: stamp GOLD E146-8AB6-6BF6-4583
+// uses-cert: stamp GOLD 3CF1-7E66-DCF3-2654
 PlaybackHealth::PlaybackHealth(const svc::IPlaybackView& view,
                                const svc::IResumeStatus& resume) noexcept
     : view_(view), resume_(resume)
 {
 }
 
-// uses-cert: stamp GOLD 5E26-1812-6D1C-F9F0
+// uses-cert: stamp GOLD 8557-2917-3AAD-81B8
 boot::SectionName PlaybackHealth::name() const
 {
     return boot::SectionName::fixed(kPlaybackPartName);
 }
 
-// uses-cert: stamp GOLD 1D09-9112-E8A4-9D85
+// uses-cert: stamp GOLD B092-DEF1-F160-F84A
 std::optional<boot::SectionValue> PlaybackHealth::renderValue() const
 {
     const svc::PlaybackStatus status = view_.status();

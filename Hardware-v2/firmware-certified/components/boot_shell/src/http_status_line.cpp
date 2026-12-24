@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2A02-BAE5-8449-4AED
+// uses-cert: stamp-file GOLD 0BA6-B83E-9372-41F9
 /// @file
 /// Looks up the status line of a status code in the boot-path table.
 
@@ -11,7 +11,7 @@
 
 namespace boot_shell {
 
-// uses-cert: stamp GOLD 2189-3591-97F4-E983
+// uses-cert: stamp GOLD 4128-B6BC-60F0-A4EF
 std::string_view statusLineOf(std::uint16_t statusCode) noexcept
 {
     for (const StatusLineEntry& entry : kStatusLines) {

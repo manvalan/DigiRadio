@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 32D9-4449-AB52-C5D5
+// uses-cert: stamp-file GOLD 92FC-082A-5F3F-7450
 /// @file
 /// A RadioStack over fakes of the board.
 #pragma once
@@ -27,11 +27,11 @@ namespace radio_shell_test {
 constexpr std::uint32_t kRigTickMs = 1;
 
 /// Stop condition the test sets.
-// uses-cert: stamp GOLD 78B5-9E73-F65E-2D6A
+// uses-cert: stamp GOLD 13C8-11A0-938C-A43D
 class SetRun final : public boot::IRunCondition {
 public:
     /// What the test set.
-    // uses-cert: stamp GOLD 68F8-9106-AAC5-64B6
+    // uses-cert: stamp GOLD 961B-86FD-4423-8A7A
     [[nodiscard]] bool keepRunning() const override { return running; }
 
     /// Whether the loop goes on.
@@ -39,19 +39,19 @@ public:
 };
 
 /// The supply of the radio rig, as the owner of the bus sees it.
-// uses-cert: stamp GOLD 40A4-1449-450B-A722
+// uses-cert: stamp GOLD 1DA1-0D2F-982C-2A82
 class RigPower final : public platform::IPowerEpochSource {
 public:
     /// Over the analog side the test switches.
-    // uses-cert: stamp GOLD A6AA-D9C5-88FC-C447
+    // uses-cert: stamp GOLD B2DF-C69A-7379-489C
     explicit RigPower(const SetAnalog& analog) : analog_(analog) {}
 
     /// What the test set.
-    // uses-cert: stamp GOLD 636F-6A23-DEBC-0356
+    // uses-cert: stamp GOLD 38F4-0ADB-D78D-9DFB
     [[nodiscard]] bool analogOn() const override { return analog_.on; }
 
     /// The power-ons the test counted.
-    // uses-cert: stamp GOLD 2422-6EF6-9EFD-21B5
+    // uses-cert: stamp GOLD 1F60-B7F2-6C92-F6F4
     [[nodiscard]] core::PowerEpoch powerEpoch() const override
     {
         return analog_.cycles;
@@ -62,10 +62,10 @@ private:
 };
 
 /// The shared SPI host over its fake driver.
-// uses-cert: stamp GOLD FFE5-10B4-29FA-55C9
+// uses-cert: stamp GOLD 1CCB-3B60-D822-11E3
 struct RigSpi {
     /// Over the analog side the test switches.
-    // uses-cert: stamp GOLD 44E1-AAA2-79F6-E8D0
+    // uses-cert: stamp GOLD CAFE-CA6F-8A00-DC20
     explicit RigSpi(const SetAnalog& analog) : power(analog) {}
 
     /// Driver of the host.
@@ -82,7 +82,7 @@ struct RigSpi {
 };
 
 /// Fakes of the lines of the chip and of the flash.
-// uses-cert: stamp GOLD 1AE3-BDC3-85FF-90E5
+// uses-cert: stamp GOLD FC39-681F-7858-8811
 struct RigBoard {
     /// Analog side, off until the test powers it.
     SetAnalog analog;
@@ -99,7 +99,7 @@ struct RigBoard {
 };
 
 /// Fakes of time and tasks.
-// uses-cert: stamp GOLD 217C-C29C-C5AD-AEF9
+// uses-cert: stamp GOLD BA61-2984-32A7-10CE
 struct RigSystem {
     /// Timer of the uptime.
     boot_shell_test::FakeEspClockApi timer;
@@ -118,7 +118,7 @@ struct RigSystem {
 };
 
 /// Fakes of the settings the radio keeps.
-// uses-cert: stamp GOLD B4A9-18DD-64BB-6E4E
+// uses-cert: stamp GOLD DFB3-FD98-ACF5-BA8B
 struct RigSettings {
     /// Settings of following.
     radio_test::FakeAfStore following;
@@ -127,7 +127,7 @@ struct RigSettings {
 };
 
 /// Every seam of the radio, and the radio over them.
-// uses-cert: stamp GOLD 3A65-A78F-6AD8-EFD3
+// uses-cert: stamp GOLD 1DD2-B54F-469D-169A
 struct RadioStackRig {
     /// The board.
     RigBoard board;
@@ -142,7 +142,7 @@ struct RadioStackRig {
     /// What the user listens to.
     radio_test::FakeRadioUse use;
     /// What the stack takes from the board.
-    // uses-cert: stamp GOLD CFFB-CA7E-47BC-77A5
+    // uses-cert: stamp GOLD FD78-E4E0-04C6-C6FA
     [[nodiscard]] radio_shell::RadioBoardSeams boardSeams()
     {
         return {board.analog,
@@ -155,7 +155,7 @@ struct RadioStackRig {
     }
 
     /// Time and tasks of the stack.
-    // uses-cert: stamp GOLD 6649-48BF-78C6-6ACF
+    // uses-cert: stamp GOLD DBBC-54C8-74B2-6A78
     [[nodiscard]] radio_shell::RadioSystemSeams systemSeams()
     {
         return {system.timer,   system.uptime, system.ticks, system.signals,
@@ -166,7 +166,7 @@ struct RadioStackRig {
     radio_shell::RadioStack stack{boardSeams(), systemSeams()};
 
     /// Turns the analog side on, as its owner would after a command.
-    // uses-cert: stamp GOLD DB0B-AF17-6976-9866
+    // uses-cert: stamp GOLD 724B-2CAE-B329-B36B
     void powerOn()
     {
         board.analog.on = true;

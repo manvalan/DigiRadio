@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DB35-D527-3D66-9C26
+// uses-cert: stamp-file GOLD F9BF-C284-1265-F0F7
 /// @file
 /// Host tests of the little-endian numbers of the core component.
 
@@ -10,7 +10,7 @@
 #include "core/little_endian.hpp"
 #include "core_test_constants.hpp"
 
-// uses-cert: stamp GOLD B69E-BB96-9ECD-95C9
+// uses-cert: stamp GOLD 9370-65AA-ECAF-E38A
 TEST(LittleEndian, AppendWritesTheLowestByteFirst)
 {
     std::vector<std::uint8_t> out;
@@ -19,7 +19,7 @@ TEST(LittleEndian, AppendWritesTheLowestByteFirst)
                                              core_test::kLeBytes.end()));
 }
 
-// uses-cert: stamp GOLD 1EE5-C097-EFB0-2A41
+// uses-cert: stamp GOLD A393-F2E1-C26A-DE17
 TEST(LittleEndian, AppendKeepsTheBytesAlreadyThere)
 {
     std::vector<std::uint8_t> out{core_test::kLeLeadingByte};
@@ -28,13 +28,13 @@ TEST(LittleEndian, AppendKeepsTheBytesAlreadyThere)
     EXPECT_EQ(out.front(), core_test::kLeLeadingByte);
 }
 
-// uses-cert: stamp GOLD 98D3-3EBC-F5F0-5645
+// uses-cert: stamp GOLD 7C50-C02B-0B75-999C
 TEST(LittleEndian, ReadTakesTheFirstByteAsTheLowest)
 {
     EXPECT_EQ(core::readU32Le(core_test::kLeBytes, 0), core_test::kLeValue);
 }
 
-// uses-cert: stamp GOLD 2BEA-6B93-D6D7-1E87
+// uses-cert: stamp GOLD 310A-DB34-6D9C-B5AF
 TEST(LittleEndian, RoundTripAtAnOffsetGivesTheValueBack)
 {
     std::vector<std::uint8_t> out{core_test::kLeLeadingByte};

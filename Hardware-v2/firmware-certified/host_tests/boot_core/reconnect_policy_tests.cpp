@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4EAA-240F-02E2-6692
+// uses-cert: stamp-file GOLD D0A8-AF6B-A407-1499
 /// @file
 /// Host tests of the growing and capped delay between Wi-Fi reconnections.
 
@@ -23,7 +23,7 @@ constexpr std::size_t kLongOutageFailures =
 }  // namespace
 
 /// The first attempt waits the base delay.
-// uses-cert: stamp GOLD 9279-147D-2BB7-7EB9
+// uses-cert: stamp GOLD B9AC-69C1-4827-6F0B
 TEST(ReconnectPolicy, FirstDelayIsTheBaseDelay)
 {
     const boot::ReconnectPolicy policy;
@@ -31,7 +31,7 @@ TEST(ReconnectPolicy, FirstDelayIsTheBaseDelay)
 }
 
 /// One failure makes the next wait grow by the growth factor.
-// uses-cert: stamp GOLD 5FBA-A208-F9D3-8C20
+// uses-cert: stamp GOLD 76B9-65E6-0F90-E4B7
 TEST(ReconnectPolicy, OneFailureGrowsTheDelayByTheFactor)
 {
     boot::ReconnectPolicy policy;
@@ -41,7 +41,7 @@ TEST(ReconnectPolicy, OneFailureGrowsTheDelayByTheFactor)
 }
 
 /// Asking for the delay changes nothing: the next wait is the same.
-// uses-cert: stamp GOLD C6BF-E18A-BEA4-3CF4
+// uses-cert: stamp GOLD BD9D-4E1B-58F1-12F2
 TEST(ReconnectPolicy, QueryingTheDelayDoesNotChangeIt)
 {
     boot::ReconnectPolicy policy;
@@ -51,7 +51,7 @@ TEST(ReconnectPolicy, QueryingTheDelayDoesNotChangeIt)
 }
 
 /// Waits never shrink while the failures continue, and stop at the cap.
-// uses-cert: stamp GOLD C00A-0812-38FF-2819
+// uses-cert: stamp GOLD 0CBD-4F42-B50A-9E38
 TEST(ReconnectPolicy, DelayGrowsMonotonicallyAndStopsAtTheCap)
 {
     boot::ReconnectPolicy policy;
@@ -66,7 +66,7 @@ TEST(ReconnectPolicy, DelayGrowsMonotonicallyAndStopsAtTheCap)
 }
 
 /// A successful connection restarts the waits from the base delay.
-// uses-cert: stamp GOLD F314-EBA7-748E-0D66
+// uses-cert: stamp GOLD 741E-49CA-46DD-A9A7
 TEST(ReconnectPolicy, SuccessRestartsFromTheBaseDelay)
 {
     boot::ReconnectPolicy policy;
@@ -78,7 +78,7 @@ TEST(ReconnectPolicy, SuccessRestartsFromTheBaseDelay)
 }
 
 /// A success before any failure changes nothing.
-// uses-cert: stamp GOLD 1CE1-1769-D26C-2E8A
+// uses-cert: stamp GOLD 7859-937E-D167-273E
 TEST(ReconnectPolicy, SuccessWithoutFailureKeepsTheBaseDelay)
 {
     boot::ReconnectPolicy policy;
@@ -88,7 +88,7 @@ TEST(ReconnectPolicy, SuccessWithoutFailureKeepsTheBaseDelay)
 
 /// The first retry waits longer than a Wi-Fi scan lasts, so that a retry never
 /// restarts a scan that is still running.
-// uses-cert: stamp GOLD F59A-94D9-918C-8E86
+// uses-cert: stamp GOLD 1D68-CF46-421C-8077
 TEST(ReconnectPolicy, BaseDelayOutlastsAScan)
 {
     EXPECT_GT(boot::kReconnectBaseDelay, boot::kWifiScanDuration);

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B7E1-1843-68DA-5CEE
+// uses-cert: stamp-file GOLD BC0A-4F20-0C06-4B59
 /// @file
 /// Tells the update page where the copy of the home network stands.
 #pragma once
@@ -10,7 +10,7 @@ namespace composition {
 
 /// Reads the state published by the copy on the Wi-Fi task and gives it as
 /// the port of the API names it. Neither names the network.
-// uses-cert: stamp GOLD 7557-683C-6EDD-0EFD
+// uses-cert: stamp GOLD 998C-0480-41DB-8EC9
 class SafeNetworkStatusAdapter final : public api::ISafeNetworkStatus {
 public:
     /// Reads the cell, which must outlive the adapter.

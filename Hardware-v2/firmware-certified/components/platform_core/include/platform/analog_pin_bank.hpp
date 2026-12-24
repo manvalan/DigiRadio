@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 81EC-3013-6ED3-E3BC
+// uses-cert: stamp-file GOLD AD2D-15FB-F9ED-DFB0
 /// @file
 /// The pins of the analog domain, built from their list of GPIOs.
 #pragma once
@@ -21,23 +21,23 @@ namespace platform {
 /// One pin of type Pin for each entry of kAnalogDomainPins, in that order:
 /// what AnalogGate takes. A driver asks here for the pin of its GPIO, so it
 /// drives the same object the gate floats. Pin is built from a GPIO number.
-// uses-cert: stamp GOLD 5724-F1CB-F3C8-F486
+// uses-cert: stamp GOLD 0285-5E44-8399-7449
 template <class Pin>
 class AnalogPinBank final : public IPinSource {
 public:
     /// Builds every pin; no line is touched.
-    // uses-cert: stamp GOLD DA1B-E668-6662-839C
+    // uses-cert: stamp GOLD 1263-336B-813E-D15F
     AnalogPinBank() : AnalogPinBank(Indexes{}) {}
 
     /// The list the gate takes; it lives as long as the bank.
-    // uses-cert: stamp GOLD C0CB-C5C8-ED92-9080
+    // uses-cert: stamp GOLD B9A2-6730-72E4-40CF
     [[nodiscard]] AnalogPins pins() noexcept
     {
         return AnalogPins::fromSource(*this);
     }
 
     /// The pin of the GPIO, or nullptr outside the analog domain.
-    // uses-cert: stamp GOLD C6AC-060B-49C7-7437
+    // uses-cert: stamp GOLD 1598-24C3-DB0C-0B97
     [[nodiscard]] IGpioPin* pin(core::GpioNumber gpio) override
     {
         const auto found = std::ranges::find(kAnalogDomainPins, gpio);
@@ -49,7 +49,7 @@ public:
 
     /// The pin of a GPIO of the analog domain.
     template <std::uint8_t Gpio>
-    // uses-cert: stamp GOLD 2C3D-2BBC-C2E0-C6D1
+    // uses-cert: stamp GOLD 5DE6-3245-A96F-CD18
     [[nodiscard]] Pin& at() noexcept
     {
         constexpr auto kWanted = core::GpioNumber::fixed(Gpio);
@@ -64,7 +64,7 @@ private:
     using Indexes = std::make_index_sequence<kAnalogDomainPins.size()>;
 
     template <std::size_t... Index>
-    // uses-cert: stamp GOLD B478-B67B-8282-E155
+    // uses-cert: stamp GOLD 3414-CB11-0149-8B68
     explicit AnalogPinBank(std::index_sequence<Index...>)
         : pins_{Pin(kAnalogDomainPins[Index])...}
     {

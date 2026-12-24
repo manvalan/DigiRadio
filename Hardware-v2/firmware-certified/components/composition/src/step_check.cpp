@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BE9C-2FB0-79BF-65A9
+// uses-cert: stamp-file GOLD FBD0-9F04-899A-0F40
 /// @file
 /// The diag check of one start step: the step records, diag reads.
 
@@ -12,7 +12,7 @@
 
 namespace composition {
 
-// uses-cert: stamp GOLD 20F8-120B-85CD-8DD4
+// uses-cert: stamp GOLD AA0C-33E6-23C9-9820
 diag::Reading readingOf(const platform::PlatformStatus& status,
                         core::Instant<core::ms> at)
 {
@@ -25,14 +25,14 @@ diag::Reading readingOf(const platform::PlatformStatus& status,
                              stamp);
 }
 
-// uses-cert: stamp GOLD 4DF3-6B51-C85B-3BD8
+// uses-cert: stamp GOLD D4AC-4AEC-981A-B6F9
 void StepCheck::record(const diag::Reading& reading)
 {
     const std::scoped_lock guard{lock_};
     reading_ = reading;
 }
 
-// uses-cert: stamp GOLD 1FA8-F0CF-4892-FEDA
+// uses-cert: stamp GOLD 9374-25F8-10EB-F3CB
 diag::Reading StepCheck::read() const
 {
     const std::scoped_lock guard{lock_};

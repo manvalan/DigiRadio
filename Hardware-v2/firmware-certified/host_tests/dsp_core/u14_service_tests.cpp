@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9CA1-57CD-5C7B-0AAA
+// uses-cert: stamp-file GOLD 2548-CFF9-595D-2F96
 /// @file
 /// Host tests of the read-only check of U14 in the DSP task.
 
@@ -22,9 +22,9 @@ using dsp::U14State;
 using State = dsp::DspState;
 
 /// A bench whose DSP already runs the audio program.
-// uses-cert: stamp GOLD 4673-FB98-B327-F6D2
+// uses-cert: stamp GOLD 75B4-A6C7-86DE-2F2C
 struct Running : U14Bench {
-    // uses-cert: stamp GOLD 64A2-A4E3-2A96-524C
+    // uses-cert: stamp GOLD E6C2-70B2-FA5D-0BEF
     Running()
     {
         task.tick();
@@ -32,7 +32,7 @@ struct Running : U14Bench {
     }
 
     /// Ticks until the read has started.
-    // uses-cert: stamp GOLD CB3E-2BF9-1F93-49D3
+    // uses-cert: stamp GOLD CA5F-B911-48C5-4DBC
     void startReading()
     {
         ASSERT_TRUE(request());
@@ -41,7 +41,7 @@ struct Running : U14Bench {
     }
 
     /// The refusal the last operation ended with.
-    // uses-cert: stamp GOLD D8E9-C4D4-8DC7-0440
+    // uses-cert: stamp GOLD 860E-7296-D3F2-99B2
     U14Refusal endedWith()
     {
         return std::get<U14Refusal>(*u14.report().failure);
@@ -51,7 +51,7 @@ struct Running : U14Bench {
 }  // namespace
 
 /// Nothing is read and nothing is known until a command arrives.
-// uses-cert: stamp GOLD BADC-711A-F817-3B24
+// uses-cert: stamp GOLD 9711-A06C-EF4B-0067
 TEST(U14Service, NothingHappensWithoutARequest)
 {
     Running bench;
@@ -62,7 +62,7 @@ TEST(U14Service, NothingHappensWithoutARequest)
 }
 
 /// The whole path: audio lent, chip read, verdict, program back.
-// uses-cert: stamp GOLD 5D94-8B96-9673-6C58
+// uses-cert: stamp GOLD 8CA7-6AA7-4664-AA04
 TEST(U14Service, ReadsComparesAndGivesTheDspBack)
 {
     Running bench;
@@ -81,7 +81,7 @@ TEST(U14Service, ReadsComparesAndGivesTheDspBack)
 }
 
 /// Audio commands are told Busy while the chip is lent.
-// uses-cert: stamp GOLD 2A19-59C7-6E9B-3BA3
+// uses-cert: stamp GOLD 9A8A-EE58-9507-52AD
 TEST(U14Service, AudioCommandsAreBusyWhileReading)
 {
     Running bench;
@@ -95,7 +95,7 @@ TEST(U14Service, AudioCommandsAreBusyWhileReading)
 }
 
 /// One read at a time; an update or the bridge refuse without any traffic.
-// uses-cert: stamp GOLD 08A3-EFF8-B572-3CCB
+// uses-cert: stamp GOLD 6DE7-7D1A-0ED2-A91F
 TEST(U14Service, ARequestIsRefusedWithoutTraffic)
 {
     Running bench;
@@ -116,7 +116,7 @@ TEST(U14Service, ARequestIsRefusedWithoutTraffic)
 }
 
 /// Only HTTP may ask.
-// uses-cert: stamp GOLD 469A-432F-F22F-B98B
+// uses-cert: stamp GOLD 534E-5FC6-3B39-08D2
 TEST(U14Service, OnlyACommandOverHttpMakesARequest)
 {
     const auto ble = dsp::U14Check::make(
@@ -126,7 +126,7 @@ TEST(U14Service, OnlyACommandOverHttpMakesARequest)
 }
 
 /// An update, the bridge or a lost supply end a read already started.
-// uses-cert: stamp GOLD AE94-5C36-6DA4-2DED
+// uses-cert: stamp GOLD E97A-CCB9-FF95-B035
 TEST(U14Service, AConditionLostEndsTheRead)
 {
     Running bench;
@@ -147,7 +147,7 @@ TEST(U14Service, AConditionLostEndsTheRead)
 
 /// A condition that changes between the command and the task stops it before
 /// the chip is touched.
-// uses-cert: stamp GOLD B4B1-8B17-21A5-23EC
+// uses-cert: stamp GOLD 2E83-E79E-1F4B-8106
 TEST(U14Service, ALateConditionLeavesTheDspAlone)
 {
     Running bench;
@@ -160,7 +160,7 @@ TEST(U14Service, ALateConditionLeavesTheDspAlone)
 }
 
 /// A read error is Unreadable and the audio program comes back.
-// uses-cert: stamp GOLD 0C92-F15F-7070-C62F
+// uses-cert: stamp GOLD 344E-04D9-378F-281C
 TEST(U14Service, AReadErrorIsUnreadableAndTheProgramReturns)
 {
     Running bench;
@@ -175,7 +175,7 @@ TEST(U14Service, AReadErrorIsUnreadableAndTheProgramReturns)
 }
 
 /// A writer that does not start proves nothing about the chip.
-// uses-cert: stamp GOLD FB1E-30C3-82BA-B42D
+// uses-cert: stamp GOLD 39A3-EAFA-EA02-1946
 TEST(U14Service, AWriterThatDoesNotStartReadsNothing)
 {
     Running bench;
@@ -190,7 +190,7 @@ TEST(U14Service, AWriterThatDoesNotStartReadsNothing)
 }
 
 /// Other tasks may ask and look while the DSP task reads.
-// uses-cert: stamp GOLD 0170-52CA-8B7D-6B8F
+// uses-cert: stamp GOLD BEC4-3EC1-E326-EDFA
 TEST(U14Service, IsAskedFromAnotherThreadWhileItWorks)
 {
     Running bench;
@@ -212,7 +212,7 @@ TEST(U14Service, IsAskedFromAnotherThreadWhileItWorks)
 
 /// The silence before the reset is not the user's mute: a change of source
 /// after the read lets the audio through again.
-// uses-cert: stamp GOLD 7691-186E-E745-3DBC
+// uses-cert: stamp GOLD C923-1EA3-30BE-9BB9
 TEST(U14Service, TheSilenceBeforeTheResetIsNotKept)
 {
     Running bench;

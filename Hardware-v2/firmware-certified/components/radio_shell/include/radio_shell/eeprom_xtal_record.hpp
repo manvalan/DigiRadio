@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8820-C537-9184-AB0B
+// uses-cert: stamp-file GOLD 421B-3DA9-56C8-11F5
 /// @file
 /// The legacy crystal record of the EEPROM U1, read only.
 #pragma once
@@ -9,7 +9,7 @@
 namespace radio_shell {
 
 /// Six bytes from address 0x02. It only ever calls Eeprom24::read.
-// uses-cert: stamp GOLD 6DC0-2274-80FA-9C0F
+// uses-cert: stamp GOLD 8454-010A-84FC-84A2
 class EepromXtalRecord final : public radio::ILegacyXtalRecord {
 public:
     /// The driver must outlive the record.

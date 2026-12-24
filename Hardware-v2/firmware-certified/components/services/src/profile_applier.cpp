@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 089B-4F02-44B8-F4C1
+// uses-cert: stamp-file GOLD A6A7-1894-2ABB-2FEB
 /// @file
 /// The profile applied at a change of source.
 
@@ -6,14 +6,14 @@
 
 namespace svc {
 
-// uses-cert: stamp GOLD 83B8-BE17-3406-E497
+// uses-cert: stamp GOLD CF88-6F6D-9D66-6AAE
 ProfileApplier::ProfileApplier(const ProfileBook& book,
                                ISoundProfileSink& sink)
     : book_(book), sink_(sink)
 {
 }
 
-// uses-cert: stamp GOLD 31C2-BBCB-099F-1699
+// uses-cert: stamp GOLD 2954-2F95-32CB-B03F
 std::expected<void, SourceError> ProfileApplier::apply(AudioSource source)
 {
     const auto profiled = profiledSource(source);
@@ -28,7 +28,7 @@ std::expected<void, SourceError> ProfileApplier::apply(AudioSource source)
     return {};
 }
 
-// uses-cert: stamp GOLD EB63-15D1-49B3-5E13
+// uses-cert: stamp GOLD 5E66-335A-A263-CE9F
 ProfileApply ProfileApplier::lastApply() const noexcept { return last_; }
 
 }  // namespace svc

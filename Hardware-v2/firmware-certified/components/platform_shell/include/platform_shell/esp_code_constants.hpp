@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 29A2-209C-BC83-C9EE
+// uses-cert: stamp-file GOLD BA9E-FB31-385D-6333
 /// @file
 /// Result codes of ESP-IDF that the adapters translate. They are repeated
 /// here so that the translation builds without ESP-IDF. This file holds

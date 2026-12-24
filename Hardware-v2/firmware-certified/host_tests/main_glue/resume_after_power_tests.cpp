@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2C2C-5079-5C49-F41C
+// uses-cert: stamp-file GOLD 54F3-A55B-4434-1CC2
 /// @file
 /// The radio plugged in again resumes by itself the last station and volume.
 
@@ -21,7 +21,7 @@ using glue_test::Radio;
 using glue_test::withoutRamp;
 
 /// The last line of the log that is one of those two; empty if none is.
-// uses-cert: stamp GOLD BEF1-98A4-A131-AF99
+// uses-cert: stamp GOLD 0E32-8955-A655-7E98
 std::string lastOf(const Log& log, const std::string& one,
                    const std::string& other)
 {
@@ -34,7 +34,7 @@ std::string lastOf(const Log& log, const std::string& one,
 }
 
 /// The output is open, at the start-up volume.
-// uses-cert: stamp GOLD E0D9-1800-2E7D-3410
+// uses-cert: stamp GOLD BBA8-1F4F-C899-D393
 void expectOpenAtTheCeiling(const Log& log)
 {
     EXPECT_EQ(lastOf(log, "mute", "unmute"), "unmute");
@@ -44,7 +44,7 @@ void expectOpenAtTheCeiling(const Log& log)
 
 /// The listener tunes the FM station through the port of the routes, after
 /// a restore that was given up.
-// uses-cert: stamp GOLD 6C77-C8ED-6B3D-5C6C
+// uses-cert: stamp GOLD 76C3-F70B-588A-013D
 void tuneFmAfterAFailedResume(Board& board)
 {
     Radio radio(board);
@@ -60,7 +60,7 @@ void tuneFmAfterAFailedResume(Board& board)
     expectOpenAtTheCeiling(board.log);
 }
 
-// uses-cert: stamp GOLD F247-3368-EE07-AC75
+// uses-cert: stamp GOLD 96B8-CD5B-3F43-C75E
 TEST(ResumeAfterPower, WaitsForSupplyDspAndTunerThenVolumeRouteStation)
 {
     Board board;
@@ -86,7 +86,7 @@ TEST(ResumeAfterPower, WaitsForSupplyDspAndTunerThenVolumeRouteStation)
     EXPECT_EQ(radio.side.jobs.resumeJob.stage(), svc::ResumeStage::Done);
 }
 
-// uses-cert: stamp GOLD 43B2-6FC7-3476-DD33
+// uses-cert: stamp GOLD 558C-D636-DD61-B61F
 TEST(ResumeAfterPower, ADabStationNotFoundIsReportedAndLeftAlone)
 {
     Board board;
@@ -109,7 +109,7 @@ TEST(ResumeAfterPower, ADabStationNotFoundIsReportedAndLeftAlone)
     EXPECT_EQ(board.log, Log{});
 }
 
-// uses-cert: stamp GOLD DA01-4E6B-D7FC-553D
+// uses-cert: stamp GOLD BC4D-A149-38E2-D417
 TEST(ResumeAfterPower, AnFmChoiceAndAQuietVolumeComeBackAsTheyWere)
 {
     Board board;
@@ -137,7 +137,7 @@ TEST(ResumeAfterPower, AnFmChoiceAndAQuietVolumeComeBackAsTheyWere)
 
 /// The composition of Radio takes no Bluetooth port: the BT1058 has its own
 /// task, and no speaker is there for the restore to wait for.
-// uses-cert: stamp GOLD C8FE-5B38-E530-446D
+// uses-cert: stamp GOLD 71E6-641F-0351-C33A
 TEST(ResumeAfterPower, ASpeakerThatConnectsLaterNeitherDelaysNorFailsTheResume)
 {
     Board board;
@@ -160,7 +160,7 @@ TEST(ResumeAfterPower, ASpeakerThatConnectsLaterNeitherDelaysNorFailsTheResume)
     EXPECT_EQ(radio.side.jobs.resumeJob.stage(), svc::ResumeStage::Done);
 }
 
-// uses-cert: stamp GOLD E9D3-9C57-346A-567D
+// uses-cert: stamp GOLD 96D1-64AE-6BC9-3F92
 TEST(ResumeAfterPower, AfterAFailedResumeTheSourceIsOpenAndTheUserCanTune)
 {
     Board board;

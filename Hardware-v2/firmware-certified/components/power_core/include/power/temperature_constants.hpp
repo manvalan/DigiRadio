@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6A97-85EE-E897-39EA
+// uses-cert: stamp-file GOLD FF6E-D280-7FB7-F51F
 /// @file
 /// Window of the charge on the die temperature of the ESP32
 /// (batteria/02-analisi-piano.md, 2.f). Values only, so that every number

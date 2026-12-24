@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 42D1-A62C-F7C7-1043
+// uses-cert: stamp-file GOLD 8132-BD0D-41AC-7D3E
 /// @file
 /// Read-only source of the health report of the running board.
 #pragma once
@@ -9,7 +9,7 @@ namespace boot {
 
 /// Reads the health of the board. A read changes nothing: the health
 /// endpoint answers from it, and the confirm cycle decides from it.
-// uses-cert: stamp GOLD B266-7FAB-81F8-4587
+// uses-cert: stamp GOLD EDB5-EC9D-D97B-0E47
 class IHealthSource {
 public:
     /// Lets the concrete source release its resources.

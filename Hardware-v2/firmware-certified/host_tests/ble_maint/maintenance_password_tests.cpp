@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E8FB-6965-0649-EDF3
+// uses-cert: stamp-file GOLD 824F-4838-8B47-88B2
 /// @file
 /// Host tests of the maintenance password: limits, alphabet and wiping.
 
@@ -31,21 +31,21 @@ using ble_maint::PasswordError;
 constexpr std::string_view kSecretText = "correct horse battery";
 
 /// Text of the given length made of the letter a.
-// uses-cert: stamp GOLD 02A9-76F2-2096-118D
+// uses-cert: stamp GOLD 1BD7-B6C2-BE7E-D988
 std::string textOfLength(std::size_t length)
 {
     return std::string(length, 'a');
 }
 
 /// True when the text is accepted as a maintenance password.
-// uses-cert: stamp GOLD E135-695B-949D-78DA
+// uses-cert: stamp GOLD E455-CA99-8FB1-2223
 bool accepted(std::string_view text)
 {
     return MaintenancePassword::create(text).has_value();
 }
 
 /// The reason the text is refused, or nothing when it is accepted.
-// uses-cert: stamp GOLD 876D-D3A7-9F01-1E8D
+// uses-cert: stamp GOLD B5C0-6206-E399-5934
 std::optional<PasswordError> refusalOf(std::string_view text)
 {
     const auto result = MaintenancePassword::create(text);
@@ -75,7 +75,7 @@ static_assert(!std::formattable<MaintenancePassword, char>);
 namespace {
 
 template <typename Type>
-// uses-cert: stamp GOLD 1F4D-8F1E-1165-8C59
+// uses-cert: stamp GOLD FDF5-8C0E-7CD5-6FDE
 concept Streamable = requires(std::ostream& out, const Type& value) {
     out << value;
 };
@@ -84,14 +84,14 @@ static_assert(!Streamable<MaintenancePassword>);
 
 }  // namespace
 
-// uses-cert: stamp GOLD 1D64-F76E-5EC2-9B22
+// uses-cert: stamp GOLD 7793-6662-9CF9-228E
 TEST(MaintenancePassword, ShortestAcceptedLengthIsAccepted)
 {
     EXPECT_TRUE(
         accepted(textOfLength(ble_maint_test::kApprovedMinPasswordBytes)));
 }
 
-// uses-cert: stamp GOLD B9C9-17A4-8D7A-930E
+// uses-cert: stamp GOLD DD02-3516-0E1C-3536
 TEST(MaintenancePassword, OneByteBelowTheMinimumIsTooShort)
 {
     const std::size_t oneBelow =
@@ -99,20 +99,20 @@ TEST(MaintenancePassword, OneByteBelowTheMinimumIsTooShort)
     EXPECT_EQ(refusalOf(textOfLength(oneBelow)), PasswordError::TooShort);
 }
 
-// uses-cert: stamp GOLD EA47-32EE-23AE-1B97
+// uses-cert: stamp GOLD DB23-4EA8-0521-88CB
 TEST(MaintenancePassword, EmptyTextIsTooShort)
 {
     EXPECT_EQ(refusalOf(""), PasswordError::TooShort);
 }
 
-// uses-cert: stamp GOLD D9B3-BCC7-35DB-6780
+// uses-cert: stamp GOLD 7558-1C01-1FFF-487D
 TEST(MaintenancePassword, LongestAcceptedLengthIsAccepted)
 {
     EXPECT_TRUE(
         accepted(textOfLength(ble_maint_test::kApprovedMaxPasswordBytes)));
 }
 
-// uses-cert: stamp GOLD 3F70-4210-2F90-009D
+// uses-cert: stamp GOLD E02C-293D-7509-34D3
 TEST(MaintenancePassword, OneByteAboveTheMaximumIsTooLong)
 {
     const std::size_t oneAbove =
@@ -120,7 +120,7 @@ TEST(MaintenancePassword, OneByteAboveTheMaximumIsTooLong)
     EXPECT_EQ(refusalOf(textOfLength(oneAbove)), PasswordError::TooLong);
 }
 
-// uses-cert: stamp GOLD 5A5D-0364-540F-530A
+// uses-cert: stamp GOLD EA02-FC42-B4D0-529C
 TEST(MaintenancePassword, ControlCharacterIsNotPrintable)
 {
     std::string text(kSecretText);
@@ -128,7 +128,7 @@ TEST(MaintenancePassword, ControlCharacterIsNotPrintable)
     EXPECT_EQ(refusalOf(text), PasswordError::NotPrintable);
 }
 
-// uses-cert: stamp GOLD 80FC-03DA-396B-3FBA
+// uses-cert: stamp GOLD 364B-E9E3-0432-4770
 TEST(MaintenancePassword, DeleteCharacterIsNotPrintable)
 {
     std::string text(kSecretText);
@@ -136,20 +136,20 @@ TEST(MaintenancePassword, DeleteCharacterIsNotPrintable)
     EXPECT_EQ(refusalOf(text), PasswordError::NotPrintable);
 }
 
-// uses-cert: stamp GOLD C4ED-8196-A7C1-687B
+// uses-cert: stamp GOLD 61D5-1F6D-1516-ACE5
 TEST(MaintenancePassword, Utf8TextIsNotPrintable)
 {
     EXPECT_EQ(refusalOf("correct hörse battery"),
               PasswordError::NotPrintable);
 }
 
-// uses-cert: stamp GOLD 4909-88B2-556E-B8B7
+// uses-cert: stamp GOLD CAF2-6060-48A8-0F73
 TEST(MaintenancePassword, SpaceIsAccepted)
 {
     EXPECT_TRUE(accepted(kSecretText));
 }
 
-// uses-cert: stamp GOLD B1C1-7FE3-CAD4-7E71
+// uses-cert: stamp GOLD 24E7-6D34-A284-6415
 TEST(MaintenancePassword, FirstAndLastPrintableBytesAreAccepted)
 {
     std::string text = textOfLength(ble_maint_test::kApprovedMinPasswordBytes);
@@ -158,7 +158,7 @@ TEST(MaintenancePassword, FirstAndLastPrintableBytesAreAccepted)
     EXPECT_TRUE(accepted(text));
 }
 
-// uses-cert: stamp GOLD D751-501A-A23B-07C1
+// uses-cert: stamp GOLD 6A68-6007-9F27-1E5E
 TEST(MaintenancePassword, RevealReturnsTheParsedText)
 {
     const auto password = MaintenancePassword::create(kSecretText);
@@ -166,7 +166,7 @@ TEST(MaintenancePassword, RevealReturnsTheParsedText)
     EXPECT_EQ(password->reveal(), kSecretText);
 }
 
-// uses-cert: stamp GOLD 1B15-AF03-7BDD-9DC9
+// uses-cert: stamp GOLD DE3C-B846-411C-9404
 TEST(MaintenancePassword, MovedFromPasswordRevealsNothing)
 {
     auto parsed = MaintenancePassword::create(kSecretText);
@@ -176,7 +176,7 @@ TEST(MaintenancePassword, MovedFromPasswordRevealsNothing)
     EXPECT_TRUE(parsed->reveal().empty());
 }
 
-// uses-cert: stamp GOLD 2359-01DF-6B5C-3DD7
+// uses-cert: stamp GOLD A9E0-D585-BAA8-B415
 TEST(MaintenancePassword, DestructionErasesTheBuffer)
 {
     auto parsed = MaintenancePassword::create(kSecretText);
@@ -195,7 +195,7 @@ namespace {
 
 /// Longest password with a distinctive second half: a wipe that erased only
 /// the first half of the buffer would leave this half behind.
-// uses-cert: stamp GOLD 892D-937B-8EB7-3AC3
+// uses-cert: stamp GOLD 48A8-A553-2E7B-928A
 std::string longestPasswordWithDistinctHalves()
 {
     const std::size_t half = ble_maint_test::kApprovedMaxPasswordBytes / 2;
@@ -204,7 +204,7 @@ std::string longestPasswordWithDistinctHalves()
 
 }  // namespace
 
-// uses-cert: stamp GOLD 4A50-E632-2A5A-B850
+// uses-cert: stamp GOLD C457-C8C5-F6AA-C8DE
 TEST(MaintenancePassword, DestructionErasesTheWholeBufferOfTheLongestPassword)
 {
     const std::string text = longestPasswordWithDistinctHalves();
@@ -222,7 +222,7 @@ TEST(MaintenancePassword, DestructionErasesTheWholeBufferOfTheLongestPassword)
               storage.end());
 }
 
-// uses-cert: stamp GOLD 85EA-B1BF-B2EE-89FC
+// uses-cert: stamp GOLD F45D-C98F-EE4D-F943
 TEST(MaintenancePassword, MoveAssignmentErasesTheSource)
 {
     auto source = MaintenancePassword::create(kSecretText);

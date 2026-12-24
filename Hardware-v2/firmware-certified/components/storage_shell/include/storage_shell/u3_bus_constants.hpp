@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A99B-3C81-27DF-10CF
+// uses-cert: stamp-file GOLD 0930-7517-E4B2-5C6B
 /// @file
 /// Clocks at which esp_flash tries U3, and the layout of its ID. This file
 /// holds values only.

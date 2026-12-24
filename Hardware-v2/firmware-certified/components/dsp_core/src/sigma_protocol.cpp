@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 197C-C3C8-6BBD-4B56
+// uses-cert: stamp-file GOLD C5E1-E9B9-B830-D6C1
 /// @file
 /// Encoding of the SigmaStudio+ read responses. The chip byte is the DSP's:
 /// the bridge serves no other.
@@ -18,7 +18,7 @@ using Frame = std::vector<std::uint8_t>;
 
 /// A response of `length` data bytes, all zero, with its header filled in
 /// and success as status.
-// uses-cert: stamp GOLD F385-5867-2E68-093A
+// uses-cert: stamp GOLD D8BA-F122-DB2E-B368
 Frame emptyResponse(std::uint16_t address, std::size_t length)
 {
     Frame frame(kSigmaHeaderBytes + length);
@@ -37,7 +37,7 @@ Frame emptyResponse(std::uint16_t address, std::size_t length)
 
 }  // namespace
 
-// uses-cert: stamp GOLD B51F-D7B0-43E3-D4FB
+// uses-cert: stamp GOLD 2B73-E1F7-D684-E506
 std::vector<std::uint8_t> encodeReadResponse(
     std::uint16_t address, std::span<const std::uint8_t> data)
 {
@@ -46,7 +46,7 @@ std::vector<std::uint8_t> encodeReadResponse(
     return frame;
 }
 
-// uses-cert: stamp GOLD D172-2726-D1B7-8FC0
+// uses-cert: stamp GOLD 9A4A-252E-3908-056D
 std::vector<std::uint8_t> encodeReadFailure(
     std::uint16_t address, std::size_t length)
 {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 60BA-7A20-7B07-3BCE
+// uses-cert: stamp-file GOLD CE6B-958D-C1A7-3084
 /// @file
 /// Destination of a firmware image: one OTA slot, written through the OTA
 /// seam after a second check of the slot.
@@ -18,7 +18,7 @@ namespace boot_shell {
 /// Writes a new image into a non-running production slot. Before the write
 /// starts it reads the slot again and refuses the safe slot and the running
 /// one, even when the selector already chose another slot.
-// uses-cert: stamp GOLD 99F0-BC9F-924A-98B4
+// uses-cert: stamp GOLD 2498-5B73-7B01-EAEE
 class IdfOtaSink final : public boot::IOtaSink {
 public:
     /// Writes through the given OTA seam and checks the slots through the

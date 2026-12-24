@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F492-962B-9B56-7F61
+// uses-cert: stamp-file GOLD 3D65-99AD-E003-8EC6
 /// @file
 /// Download of the DSP program image into a chip already in SPI mode.
 #pragma once
@@ -20,11 +20,11 @@ namespace dsp {
 /// Writes the records of an image to the chip and nothing else: no EEPROM,
 /// no self boot. Memory is read back block by block; registers are not,
 /// because some clear themselves or are write-only.
-// uses-cert: stamp GOLD 8AE7-ADE6-4C8E-9651
+// uses-cert: stamp GOLD 71EF-F364-8CF5-5A49
 class ProgramLoader {
 public:
     /// Uses the bus and the delay, which must outlive this object.
-    // uses-cert: stamp GOLD E136-4D6F-78A7-7678
+    // uses-cert: stamp GOLD C652-DEA4-A022-12C7
     ProgramLoader(IAdauBus& bus, IDspDelay& delay) noexcept
         : bus_(bus), delay_(delay) {}
 
@@ -36,7 +36,7 @@ public:
 
     /// The words the last download read to judge the start; empty before
     /// that read, and again as soon as the next download begins.
-    // uses-cert: stamp GOLD A17F-DA96-C97E-8346
+    // uses-cert: stamp GOLD 8A47-6ED1-DFB6-DCF9
     [[nodiscard]] ChipWords startWords() const { return startWords_; }
 
 private:

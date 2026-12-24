@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 903F-9308-ABC4-F2F0
+// uses-cert: stamp-file GOLD E668-6567-21E1-B68E
 /// @file
 /// The values of the Bluetooth ports, as the app sees the module.
 #pragma once
@@ -36,7 +36,7 @@ enum class A2dpCodec : std::uint8_t {
 };
 
 /// Reconnection attempts the module takes; 0 switches them off.
-// uses-cert: stamp GOLD 0252-6E9E-E9D0-67D0
+// uses-cert: stamp GOLD E248-F466-F4FC-EB68
 struct ReconnectAttemptsRange {
     /// No automatic reconnection.
     static constexpr std::uint8_t kMin = 0;
@@ -49,7 +49,7 @@ using ReconnectAttempts =
     core::Bounded<std::uint8_t, ReconnectAttemptsRange>;
 
 /// Which codecs may be negotiated, one bit each; SBC always may.
-// uses-cert: stamp GOLD 4D35-ADA8-FC78-8057
+// uses-cert: stamp GOLD 65A5-93BF-EFE0-B5B5
 struct CodecMaskRange {
     /// SBC only.
     static constexpr std::uint8_t kMin = 0;
@@ -77,7 +77,7 @@ enum class BtPower : std::uint8_t { On, Off };
 enum class SpeakerMemory : std::uint8_t { Forget, Keep };
 
 /// How long a scan listens: 1 to 255 seconds.
-// uses-cert: stamp GOLD 80B0-8420-187A-26AD
+// uses-cert: stamp GOLD 7975-DF26-250B-0A69
 class BtScanDuration {
 public:
     /// The duration, or OutOfRange.
@@ -85,21 +85,21 @@ public:
         core::Delay<core::s> duration);
 
     /// The duration of a request that states none.
-    // uses-cert: stamp GOLD 1309-E60E-88D7-C219
+    // uses-cert: stamp GOLD 22C9-949A-008B-AC8E
     [[nodiscard]] static BtScanDuration standard() noexcept
     {
         return BtScanDuration(core::Delay<core::s>(kDefaultBtScanSeconds));
     }
 
     /// The seconds it listens.
-    // uses-cert: stamp GOLD DD10-04C1-D701-B7F0
+    // uses-cert: stamp GOLD B760-177F-A883-65E2
     [[nodiscard]] core::Delay<core::s> value() const noexcept
     {
         return value_;
     }
 
 private:
-    // uses-cert: stamp GOLD DF9C-BFAE-30C1-44D7
+    // uses-cert: stamp GOLD B13F-BB84-7BF7-F1F6
     explicit BtScanDuration(core::Delay<core::s> value) noexcept
         : value_(value)
     {
@@ -110,7 +110,7 @@ private:
 
 /// Name of another device: at most kMaxPeerNameBytes bytes and no control
 /// character; it may be empty, as many devices tell none.
-// uses-cert: stamp GOLD B162-329C-6EEE-06DC
+// uses-cert: stamp GOLD 6FA9-FE29-CB1F-1FAC
 class BtPeerName {
 public:
     /// The name, or OutOfRange.
@@ -118,18 +118,18 @@ public:
         std::string_view text);
 
     /// Its text.
-    // uses-cert: stamp GOLD 5F2E-C643-06D7-B6AB
+    // uses-cert: stamp GOLD 8F1E-E0D3-BF1B-3ACD
     [[nodiscard]] const std::string& text() const noexcept { return text_; }
 
 private:
-    // uses-cert: stamp GOLD 45DF-B6D4-4770-4710
+    // uses-cert: stamp GOLD 4482-0397-9E80-AD4C
     explicit BtPeerName(std::string text) : text_(std::move(text)) {}
 
     std::string text_;
 };
 
 /// Family of the positions of a device in a list of the module.
-// uses-cert: stamp GOLD DA81-8282-4329-3EF9
+// uses-cert: stamp GOLD 418B-1505-AEA1-EE21
 struct BtDeviceIndexTag {
     /// Width of a position.
     using Rep = std::uint8_t;
@@ -139,7 +139,7 @@ struct BtDeviceIndexTag {
 using BtDeviceIndex = core::Id<BtDeviceIndexTag>;
 
 /// The module as last seen; no value of it needs a command to be read.
-// uses-cert: stamp GOLD 9B75-AB69-E371-CBE8
+// uses-cert: stamp GOLD C29C-F314-C85B-7997
 struct BtStatusView {
     /// Where the module is; only Ready counts as booted.
     boot::BtStatus module = boot::BtStatus::NotStarted;
@@ -156,7 +156,7 @@ struct BtStatusView {
 };
 
 /// A device of a list of the module.
-// uses-cert: stamp GOLD 52EB-89B0-CD73-4636
+// uses-cert: stamp GOLD D33C-9485-8897-C687
 struct BtDeviceView {
     /// Position in the list.
     BtDeviceIndex index;
@@ -167,7 +167,7 @@ struct BtDeviceView {
 };
 
 /// A device a scan found.
-// uses-cert: stamp GOLD 48D7-3FE4-36FB-C5A5
+// uses-cert: stamp GOLD 1DD8-880A-C7CA-C0E7
 struct BtScanHit {
     /// The device.
     BtDeviceView device;
@@ -176,7 +176,7 @@ struct BtScanHit {
 };
 
 /// The speaker to connect.
-// uses-cert: stamp GOLD 7720-4CD7-29D7-9A41
+// uses-cert: stamp GOLD F24D-C82B-C3CE-EAFF
 struct BtConnectRequest {
     /// Its address.
     core::MacAddress mac;
@@ -187,7 +187,7 @@ struct BtConnectRequest {
 };
 
 /// The speaker kept for the reconnection.
-// uses-cert: stamp GOLD 172D-BD62-7F8F-46BE
+// uses-cert: stamp GOLD 55B1-513A-FF3B-7C43
 struct BtSpeaker {
     /// Its address.
     core::MacAddress mac;

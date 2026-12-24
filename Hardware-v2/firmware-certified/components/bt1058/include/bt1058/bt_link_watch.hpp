@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AC11-6499-60E9-CCAC
+// uses-cert: stamp-file GOLD 406F-E20E-68A0-3381
 /// @file
 /// Signs of life of the BT1058: what was heard, and the pings.
 #pragma once
@@ -12,7 +12,7 @@ namespace bt1058 {
 
 /// Says whether the module was heard or is lost, and when the next ping is
 /// due, on the instant it is given.
-// uses-cert: stamp GOLD 42F1-DF1D-B7F4-43F9
+// uses-cert: stamp GOLD CC77-07B6-65A0-6A6C
 class BtLinkWatch {
 public:
     /// Records that the module said something that shows it is alive.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6582-4A7E-F145-47E9
+// uses-cert: stamp-file GOLD 90E1-6914-26A2-E18A
 /// @file
 /// Constants used only by the host tests of the boot core.
 #pragma once

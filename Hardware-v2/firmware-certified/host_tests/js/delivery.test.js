@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 79F5-857E-8720-16B4
+// uses-cert: stamp-file GOLD 637F-02DB-E92A-2674
 // The one tap: the radio goes to the safe image, which joins the home
 // network on the same address and gets the image there.
 "use strict";
@@ -10,16 +10,16 @@ const { json, safeName } = require("./fake_world.js");
 // The version is read this many times before the copy is made.
 const asksBeforeTheCopy = 3;
 
-// uses-cert: stamp GOLD FAF5-44D5-D9A5-0E69
+// uses-cert: stamp GOLD 9196-3EED-5E93-F0F1
 const neverConfirms = (world) => assert.ok(!world.log.some(
-  // uses-cert: stamp GOLD 7F1D-2776-84D5-1633
+  // uses-cert: stamp GOLD CFA5-3A0F-05F8-5491
   (entry) => /confirm|reboot|suite/.test(entry.url)));
 
-// uses-cert: stamp GOLD 4A25-7C88-0937-2027
-// uses-cert: stamp GOLD C905-5CB1-D18E-0A7D
+// uses-cert: stamp GOLD 5996-06C4-4A4F-89E7
+// uses-cert: stamp GOLD AFEF-89E9-044D-7ECB
 const posts = (world) => world.log.filter((e) => e.method === "POST");
 
-// uses-cert: stamp GOLD D2D6-9649-B896-C527
+// uses-cert: stamp GOLD 0136-587F-F763-3740
 function sentAsContracted(world) {
   const [safe] = world.posts("/api/recovery/safe");
   assert.strictEqual(safe.options.body, "{}");
@@ -34,7 +34,7 @@ function sentAsContracted(world) {
   assert.deepStrictEqual(new Uint8Array(ota.options.body), world.image);
 }
 
-// uses-cert: stamp GOLD BFAC-2557-1D23-1549
+// uses-cert: stamp GOLD E5A5-5144-6E62-1257
 test("happy path: one tap, same address, in order", async () => {
   const { world, flow } = await ready();
   const result = await update(world, flow);
@@ -52,11 +52,11 @@ test("happy path: one tap, same address, in order", async () => {
   ]);
   sentAsContracted(world);
   neverConfirms(world);
-  // uses-cert: stamp GOLD B727-E391-A159-88A2
+  // uses-cert: stamp GOLD D488-B5DD-BF7C-0E4E
   assert.ok(!world.log.some((e) => e.url.includes("192.168.4.1")));
 });
 
-// uses-cert: stamp GOLD 97D1-FFF9-578E-83EE
+// uses-cert: stamp GOLD AA22-7DCD-BA38-E738
 test("every phase is said, in order", async () => {
   const { world, flow } = await ready();
   const said = [];
@@ -67,21 +67,21 @@ test("every phase is said, in order", async () => {
 });
 
 test("away is said once, after the checks, before the radio moves",
-  // uses-cert: stamp GOLD DF9E-C88C-D68C-2A40
+  // uses-cert: stamp GOLD 28DA-4B4E-39DA-273D
   async () => {
     const { world, flow } = await ready();
     const moments = [];
-    // uses-cert: stamp GOLD 6BF2-084B-C292-F1A6
-    // uses-cert: stamp GOLD 41DB-D8E9-6619-66D5
-    // uses-cert: stamp GOLD 6C94-E227-C30F-4E8D
+    // uses-cert: stamp GOLD D0D1-B5EA-3606-C8D0
+    // uses-cert: stamp GOLD BA83-6B15-15A2-8944
+    // uses-cert: stamp GOLD 1A43-022B-5D93-8BE7
     await flow.update(() => {}, () => {}, () => moments.push(
-      // uses-cert: stamp GOLD BE14-6D0E-7226-9DF5
+      // uses-cert: stamp GOLD 056D-EB32-406B-11EA
       [world.log.some((e) => e.url.endsWith(".bin")),
         world.posts("/api/recovery/safe").length]));
     assert.deepStrictEqual(moments, [[true, 0]]);
   });
 
-// uses-cert: stamp GOLD A9EC-AC4A-B4F4-C863
+// uses-cert: stamp GOLD B66F-A3D6-680D-551C
 test("the final screen is read from the new radio", async () => {
   const { world, flow } = await ready();
   const { message } = await update(world, flow);
@@ -90,7 +90,7 @@ test("the final screen is read from the new radio", async () => {
     "ascolto.");
 });
 
-// uses-cert: stamp GOLD 96E3-6A73-1388-6E21
+// uses-cert: stamp GOLD A93A-6E3F-B04D-C1C9
 test("a version already tried asks its minutes, not the hour", async () => {
   const { world, flow } = await ready();
   world.trial = { ...world.trial, trial_audio_s: 120,
@@ -101,7 +101,7 @@ test("a version already tried asks its minutes, not the hour", async () => {
     "ascolto.");
 });
 
-// uses-cert: stamp GOLD 8157-FCAD-4B06-6357
+// uses-cert: stamp GOLD A405-A772-8D84-36BB
 test("a safe image that joins home after 90 s still gets it", async () => {
   const { world, flow } = await ready();
   world.safeBootMs = 90000;
@@ -110,7 +110,7 @@ test("a safe image that joins home after 90 s still gets it", async () => {
 });
 
 test("a safe image never seen at home: its network, after 5 min",
-  // uses-cert: stamp GOLD 910C-3CA7-95C1-284A
+  // uses-cert: stamp GOLD DD3F-1827-9F7D-AF61
   async () => {
     const { world, flow } = await ready();
     world.safeAtHome = false;
@@ -127,10 +127,10 @@ test("a safe image never seen at home: its network, after 5 min",
       "http://192.168.4.1/api/system/ota");
   });
 
-// uses-cert: stamp GOLD 2553-A07D-0A6C-A087
+// uses-cert: stamp GOLD 01D5-2547-B769-3101
 test("a radio that never leaves: nothing changed, retry", async () => {
   const { world, flow } = await ready();
-  // uses-cert: stamp GOLD 31CB-FB29-23AB-E728
+  // uses-cert: stamp GOLD E07F-E111-D501-DC50
   world.safeAnswer = () => json({});
   const result = await update(world, flow);
   assert.strictEqual(result.status, "failed");
@@ -139,10 +139,10 @@ test("a radio that never leaves: nothing changed, retry", async () => {
   assert.strictEqual(world.posts("/api/system/ota").length, 0);
 });
 
-// uses-cert: stamp GOLD 1881-6E67-DBC3-985A
+// uses-cert: stamp GOLD 58EE-DD8D-3B3A-2FCA
 test("409 on safe stops: nothing else is sent", async () => {
   const { world, flow } = await ready();
-  // uses-cert: stamp GOLD 2DF0-7DF8-776F-09C8
+  // uses-cert: stamp GOLD CCA9-9339-A956-3980
   world.safeAnswer = () => json({}, 409);
   const result = await update(world, flow);
   assert.strictEqual(result.status, "failed");
@@ -150,20 +150,20 @@ test("409 on safe stops: nothing else is sent", async () => {
   assert.strictEqual(world.posts("/api/system/ota").length, 0);
 });
 
-// uses-cert: stamp GOLD 588B-B0C0-AA05-31CA
+// uses-cert: stamp GOLD 7E91-B221-598B-DF0A
 test("an error on safe can be retried", async () => {
   const { world, flow } = await ready();
-  // uses-cert: stamp GOLD BA04-AFA6-BC85-E94A
+  // uses-cert: stamp GOLD B8ED-5822-D4B5-CA4D
   world.safeAnswer = () => json({}, 500);
   const result = await update(world, flow);
   assert.strictEqual(result.status, "failed");
   assert.strictEqual(result.retry, true);
 });
 
-// uses-cert: stamp GOLD 994C-F2CC-F78E-4B85
+// uses-cert: stamp GOLD AEB2-3D50-2762-45E6
 test("a lost answer to safe: the wait tells, one POST", async () => {
   const { world, flow } = await ready();
-  // uses-cert: stamp GOLD F970-9926-7E1E-B16F
+  // uses-cert: stamp GOLD BAA9-1E8D-94A1-F774
   world.safeAnswer = () => {
     world.reboot("safe");
     throw new TypeError("connection reset");
@@ -172,11 +172,11 @@ test("a lost answer to safe: the wait tells, one POST", async () => {
   assert.strictEqual(world.posts("/api/recovery/safe").length, 1);
 });
 
-// uses-cert: stamp GOLD 1BD0-0C86-DD7B-130E
+// uses-cert: stamp GOLD DC5A-FC50-6517-0F20
 test("stored, but the answer lost: found at home, one POST", async () => {
   const { world, flow } = await ready();
   const deliver = world.homeOtaAnswer;
-  // uses-cert: stamp GOLD 9531-70CF-955D-2D90
+  // uses-cert: stamp GOLD 8A68-B232-8F74-2A5B
   world.homeOtaAnswer = () => {
     deliver();
     throw new TypeError("connection reset");
@@ -188,10 +188,10 @@ test("stored, but the answer lost: found at home, one POST", async () => {
 });
 
 test("a POST lost for good: the fallback with the file, one POST",
-  // uses-cert: stamp GOLD 10AF-230F-AC30-5CBA
+  // uses-cert: stamp GOLD 44F5-1079-52D4-9B95
   async () => {
     const { world, flow } = await ready();
-    // uses-cert: stamp GOLD 776D-F132-9863-FD56
+    // uses-cert: stamp GOLD 6D24-0FCD-04F7-C18E
     world.homeOtaAnswer = () => {
       throw new TypeError("connection reset");
     };
@@ -204,10 +204,10 @@ test("a POST lost for good: the fallback with the file, one POST",
     assert.ok(flow.image);
   });
 
-// uses-cert: stamp GOLD 5A20-48BB-A93D-B221
+// uses-cert: stamp GOLD 7DF6-FEBC-EDB4-3856
 test("the radio comes back old: said at once, retry", async () => {
   const { world, flow } = await ready();
-  // uses-cert: stamp GOLD FCC2-1A89-A0F0-7EB6
+  // uses-cert: stamp GOLD 3094-DC4D-6523-203A
   world.homeOtaAnswer = () => {
     world.reboot("production", "v1.2.0");
     return new Response("OK");
@@ -228,7 +228,7 @@ const tooLong = "Rete non copiabile nella sicura: nome o password troppo " +
   "lunghi o con caratteri non ammessi. L'aggiornamento non può partire.";
 
 // The answer to the tap when the radio says this of its safe image.
-// uses-cert: stamp GOLD 6CC2-AD15-8345-9C41
+// uses-cert: stamp GOLD DCAB-61C2-850C-0336
 async function updateWith(safeNetwork) {
   const { world, flow } = await ready();
   world.safeNetwork = safeNetwork;
@@ -238,7 +238,7 @@ async function updateWith(safeNetwork) {
 }
 
 test("a network not copied in 5 min: the page stops, no POST",
-  // uses-cert: stamp GOLD 87BA-A706-1FA3-6968
+  // uses-cert: stamp GOLD F4CE-FF94-1027-BC88
   async () => {
     for (const reason of ["not_tried", "store_failed", "something_new"]) {
       const { world, result, waited } = await updateWith(
@@ -252,7 +252,7 @@ test("a network not copied in 5 min: the page stops, no POST",
   });
 
 test("a network that can never be copied is said at once, no POST",
-  // uses-cert: stamp GOLD 4FC5-F11D-3713-EBD3
+  // uses-cert: stamp GOLD 45B7-9EF7-14FA-FF9A
   async () => {
     for (const reason of
       ["ssid_too_long", "key_is_hex64", "value_not_copyable"]) {
@@ -265,21 +265,21 @@ test("a network that can never be copied is said at once, no POST",
     }
   });
 
-// uses-cert: stamp GOLD 1447-AA61-3623-AF63
+// uses-cert: stamp GOLD 8BF2-3FEB-896C-2E3E
 test("a radio that says nothing of the copy is not moved", async () => {
   const { world, result } = await updateWith({});
   assert.strictEqual(result.message, notSaved);
   assert.strictEqual(world.posts("/api/recovery/safe").length, 0);
 });
 
-// uses-cert: stamp GOLD EC12-4890-A8F5-D4E8
+// uses-cert: stamp GOLD A613-771C-4578-BADE
 test("copied while the page waits: the same tap goes on", async () => {
   const { world, flow } = await ready();
   world.safeNetwork = { safe_network: "not_copied",
     safe_network_reason: "not_tried" };
   const info = world.info.bind(world);
   let asked = 0;
-  // uses-cert: stamp GOLD 1956-1937-99AA-2E76
+  // uses-cert: stamp GOLD 0837-0942-4F8F-51FC
   world.info = () => {
     asked += 1;
     if (asked > asksBeforeTheCopy) {
@@ -291,7 +291,7 @@ test("copied while the page waits: the same tap goes on", async () => {
   assert.strictEqual(world.posts("/api/recovery/safe").length, 1);
 });
 
-// uses-cert: stamp GOLD CEDF-DFD4-77CA-EDD3
+// uses-cert: stamp GOLD 1C7B-5D92-3DA7-7F19
 test("a radio silent before it leaves is not moved", async () => {
   const { world, flow } = await ready();
   world.mode = "down";
@@ -302,16 +302,16 @@ test("a radio silent before it leaves is not moved", async () => {
   assert.strictEqual(world.posts("/api/recovery/safe").length, 0);
 });
 
-// uses-cert: stamp GOLD F4B6-7629-4349-9AF1
+// uses-cert: stamp GOLD 61B7-E662-51F6-604D
 test("the old way through the access point stays no-cors", async () => {
   const { world, flow } = await ready();
   world.safeAtHome = false;
   await update(world, flow);
   await resume(world, flow);
-  // uses-cert: stamp GOLD 0DB5-A077-7D53-899F
+  // uses-cert: stamp GOLD 43E6-0AD1-DDF7-EBFD
   const ap = world.log.filter((e) => e.url.startsWith("http://192.168.4.1"));
   assert.ok(ap.length > 0);
-  // uses-cert: stamp GOLD 519A-FF74-EB71-5B5B
+  // uses-cert: stamp GOLD B5B5-8087-B7CC-3A4B
   ap.forEach((entry) => {
     assert.strictEqual(entry.options.mode, "no-cors");
     assert.deepStrictEqual(entry.options.headers,

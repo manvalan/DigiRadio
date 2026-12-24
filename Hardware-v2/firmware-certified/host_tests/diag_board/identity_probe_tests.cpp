@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FA48-64D5-F5D3-A909
+// uses-cert: stamp-file GOLD 9F10-20E5-7158-7B48
 /// @file
 /// Host tests of the periodic read of the identifier, over the real driver
 /// of a fake EEPROM.
@@ -21,14 +21,14 @@ using diag::Outcome;
 using diag_test::expectReading;
 
 /// An instant of the clock.
-// uses-cert: stamp GOLD 6D74-1C9D-EA6F-F4E6
+// uses-cert: stamp GOLD 960B-E325-1733-6D8C
 core::Instant<core::ms> at(core::Delay<core::ms> sinceBoot)
 {
     return core::Instant<core::ms>{sinceBoot};
 }
 
 /// An empty EEPROM and the time of its driver.
-// uses-cert: stamp GOLD 25C6-46B5-4EFA-A475
+// uses-cert: stamp GOLD AAEE-DE7D-012B-64D9
 struct FakeChips {
     /// The EEPROM and its bus.
     storage_test::FakeEepromBus bus;
@@ -37,7 +37,7 @@ struct FakeChips {
 };
 
 /// The probe over a programmed EEPROM.
-// uses-cert: stamp GOLD 87C7-94C7-DA99-9505
+// uses-cert: stamp GOLD C915-E0E4-CF22-C7F3
 struct Rig {
     /// What the driver talks to.
     FakeChips chips;
@@ -49,7 +49,7 @@ struct Rig {
     diag::IdentityProbe probe{{eeprom, eui}};
 
     /// Programs the EEPROM with an identifier.
-    // uses-cert: stamp GOLD 6E49-58F2-9227-02FC
+    // uses-cert: stamp GOLD AD22-9F96-82E9-8124
     Rig()
     {
         std::ranges::copy(storage_test::kEui,
@@ -58,20 +58,20 @@ struct Rig {
     }
 
     /// Calls on the I2C bus.
-    // uses-cert: stamp GOLD CD0F-4DA3-895E-EE8A
+    // uses-cert: stamp GOLD E91F-DDAD-5ADF-5A6F
     [[nodiscard]] std::size_t traffic() const { return chips.bus.calls(); }
 };
 
 }  // namespace
 
-// uses-cert: stamp GOLD A79C-D85A-3EA5-B7E6
+// uses-cert: stamp GOLD 2DD7-6007-A413-2AB9
 TEST(IdentityProbe, TouchesNoChipBeforeATick)
 {
     const Rig rig;
     EXPECT_EQ(rig.traffic(), 0U);
 }
 
-// uses-cert: stamp GOLD 8375-2C35-646B-C01C
+// uses-cert: stamp GOLD 3408-970E-A239-E694
 TEST(IdentityProbe, ReadsTheIdentifierAtTheFirstTick)
 {
     Rig rig;
@@ -80,7 +80,7 @@ TEST(IdentityProbe, ReadsTheIdentifierAtTheFirstTick)
     EXPECT_EQ(rig.eui.read().takenAtMs, diag_test::kFirstReadMs);
 }
 
-// uses-cert: stamp GOLD 6365-D997-E54A-A812
+// uses-cert: stamp GOLD F09F-CFC5-0CD4-4703
 TEST(IdentityProbe, DoesNotReadAgainBeforeAMinute)
 {
     Rig rig;
@@ -90,7 +90,7 @@ TEST(IdentityProbe, DoesNotReadAgainBeforeAMinute)
     EXPECT_EQ(rig.traffic(), after);
 }
 
-// uses-cert: stamp GOLD B656-907F-735C-92C3
+// uses-cert: stamp GOLD 0292-F906-6FB7-358D
 TEST(IdentityProbe, ReadsAgainAfterAMinute)
 {
     Rig rig;
@@ -101,7 +101,7 @@ TEST(IdentityProbe, ReadsAgainAfterAMinute)
     EXPECT_EQ(rig.eui.read().takenAtMs, diag_test::kAtRefreshMs);
 }
 
-// uses-cert: stamp GOLD EB67-760A-3563-A990
+// uses-cert: stamp GOLD C95B-6A84-ABC2-9CFD
 TEST(IdentityProbe, CountsTheNextMinuteFromTheLastRead)
 {
     Rig rig;
@@ -112,7 +112,7 @@ TEST(IdentityProbe, CountsTheNextMinuteFromTheLastRead)
     EXPECT_EQ(rig.traffic(), after);
 }
 
-// uses-cert: stamp GOLD 2FD6-E8E0-10E7-B057
+// uses-cert: stamp GOLD DD3D-D965-68C4-0CCE
 TEST(IdentityProbe, ReportsAChipThatStoppedAnswering)
 {
     Rig rig;

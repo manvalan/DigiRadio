@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CD62-0A0D-116C-884A
+// uses-cert: stamp-file GOLD 1205-5277-C8B8-72B5
 /// @file
 /// Port to the ADAU1452 SPI slave port, over the board SPI device.
 #pragma once
@@ -21,7 +21,7 @@ namespace dsp {
 /// byte at that position is clocked out. A read therefore clocks the header
 /// and then zeros, and drops what arrived under the header. The frames live
 /// in the object: use one bus from one task at a time.
-// uses-cert: stamp GOLD 0B5D-88DF-A217-015D
+// uses-cert: stamp GOLD A8F1-2D1B-2E6B-2C13
 class SpiAdauBus final : public IAdauBus {
 public:
     /// The device must outlive the bus.

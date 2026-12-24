@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E343-B138-75C2-7E5E
+// uses-cert: stamp-file GOLD C54C-73B7-85B1-235F
 /// @file
 /// Seam over the ESP-IDF HTTP server and its loopback client calls.
 #pragma once
@@ -13,7 +13,7 @@
 namespace boot_shell {
 
 /// The HTTP server of the board. The handlers it is given must outlive it.
-// uses-cert: stamp GOLD 980D-062E-F0BD-6CD4
+// uses-cert: stamp GOLD FDA7-2F94-E217-8096
 class IEspHttpApi {
 public:
     /// Lets the concrete seam release its resources.

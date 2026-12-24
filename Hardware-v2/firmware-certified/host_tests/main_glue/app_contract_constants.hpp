@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EE5F-1CF5-F695-C6A9
+// uses-cert: stamp-file GOLD 903B-25EA-017C-225A
 /// @file
 /// Values the app sends, from the contract of igiRadio
 /// (rotte-app-minimo.md, section 5).

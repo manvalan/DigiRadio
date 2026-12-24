@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AD04-D1CF-8D9F-1B1C
+// uses-cert: stamp-file GOLD 4FFB-8C05-235A-C620
 /// @file
 /// The "radio" section of the health card.
 #pragma once
@@ -13,7 +13,7 @@ namespace radio_health {
 /// The radio member of /api/health. It renders the health the radio last
 /// published, so a GET reaches neither the bus nor the radio task. The
 /// composition root lists it among the boot::HealthSections.
-// uses-cert: stamp GOLD 7257-333D-57E9-AE2A
+// uses-cert: stamp GOLD E4AD-6442-6223-C912
 class RadioHealthSection final : public boot::IHealthSection {
 public:
     /// Reads the source it is given, which must outlive the section.

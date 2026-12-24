@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 118A-BDE1-59DC-0CF9
+// uses-cert: stamp-file GOLD 85EA-63D5-187E-5D3F
 /// @file
 /// Lowering of the programme under the beep.
 
@@ -9,7 +9,7 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD A83A-3DF6-389E-C700
+// uses-cert: stamp GOLD 8EAC-BA47-316B-536B
 std::expected<void, DspError> Ducking::set(const SetDucking& wanted)
 {
     const double decibels =

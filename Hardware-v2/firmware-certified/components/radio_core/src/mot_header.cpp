@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9624-6D95-466B-B935
+// uses-cert: stamp-file GOLD 4A9B-8C8B-8180-4A18
 /// @file
 /// Reading of the MOT header of a picture.
 
@@ -12,7 +12,7 @@ namespace radio {
 
 namespace {
 
-// uses-cert: stamp GOLD 5F47-3F4B-3DEB-7C6A
+// uses-cert: stamp GOLD 8AF3-4032-D651-3691
 std::uint32_t byteAt(std::span<const std::byte> bytes,
                      std::size_t at) noexcept
 {
@@ -20,7 +20,7 @@ std::uint32_t byteAt(std::span<const std::byte> bytes,
 }
 
 /// The number of up to four bytes, the most significant first.
-// uses-cert: stamp GOLD 72E8-8912-80C8-2CE8
+// uses-cert: stamp GOLD BD97-401C-D449-761A
 std::uint32_t numberOf(std::span<const std::byte> bytes) noexcept
 {
     std::uint32_t value = 0;
@@ -31,7 +31,7 @@ std::uint32_t numberOf(std::span<const std::byte> bytes) noexcept
     return value;
 }
 
-// uses-cert: stamp GOLD 1CAB-7699-E6D3-89D1
+// uses-cert: stamp GOLD 8AD3-69C1-B89B-D368
 std::size_t bodySizeOf(std::span<const std::byte> core) noexcept
 {
     return (byteAt(core, kMotBodyAt0) << kMotBodyShift0) |
@@ -40,7 +40,7 @@ std::size_t bodySizeOf(std::span<const std::byte> core) noexcept
            (byteAt(core, kMotBodyAt3) >> kMotBodyLowShift);
 }
 
-// uses-cert: stamp GOLD 9215-7966-DEB3-490B
+// uses-cert: stamp GOLD C594-CB51-7616-4DD5
 std::size_t headerSizeOf(std::span<const std::byte> core) noexcept
 {
     return ((byteAt(core, kMotBodyAt3) & kMotHeaderHighMask)
@@ -49,20 +49,20 @@ std::size_t headerSizeOf(std::span<const std::byte> core) noexcept
            (byteAt(core, kMotTypeAt) >> kMotHeaderLowShift);
 }
 
-// uses-cert: stamp GOLD 5B07-BF8E-3ABE-9342
+// uses-cert: stamp GOLD 7B5D-51BF-950B-B1CE
 std::uint32_t contentTypeOf(std::span<const std::byte> core) noexcept
 {
     return (byteAt(core, kMotTypeAt) >> kMotTypeShift) & kMotTypeMask;
 }
 
-// uses-cert: stamp GOLD 9A99-4D5E-19D0-5994
+// uses-cert: stamp GOLD 7782-FDC9-C8FD-A101
 std::uint32_t subtypeOf(std::span<const std::byte> core) noexcept
 {
     return ((byteAt(core, kMotTypeAt) & 1U) << kMscByteBits) |
            byteAt(core, kMotSubtypeAt);
 }
 
-// uses-cert: stamp GOLD 0E07-FB43-C30E-C0CF
+// uses-cert: stamp GOLD 2AD3-A6BA-C214-86AB
 std::optional<ImageType> imageOf(std::span<const std::byte> core) noexcept
 {
     if (contentTypeOf(core) != kMotImageType) {
@@ -76,7 +76,7 @@ std::optional<ImageType> imageOf(std::span<const std::byte> core) noexcept
                : std::nullopt;
 }
 
-// uses-cert: stamp GOLD 14BF-602E-47C0-1681
+// uses-cert: stamp GOLD F79A-C71A-9B05-62B9
 bool isUpdate(std::span<const std::byte> core) noexcept
 {
     return contentTypeOf(core) == kMotTransportType &&
@@ -84,7 +84,7 @@ bool isUpdate(std::span<const std::byte> core) noexcept
 }
 
 /// The header of a picture, without name or time.
-// uses-cert: stamp GOLD 9D3A-AC5B-D612-0331
+// uses-cert: stamp GOLD 1955-CBF5-9350-BF9B
 RadioResult<MotHeader> pictureOf(
     std::span<const std::byte> core) noexcept
 {
@@ -101,7 +101,7 @@ RadioResult<MotHeader> pictureOf(
 }
 
 /// The header of the core alone.
-// uses-cert: stamp GOLD 2B5D-6F6C-7B7B-E7DE
+// uses-cert: stamp GOLD 2389-1F5F-939F-0321
 RadioResult<MotHeader> coreOf(std::span<const std::byte> bytes) noexcept
 {
     if (bytes.size() < kMotCoreBytes || headerSizeOf(bytes) != bytes.size()) {
@@ -116,7 +116,7 @@ RadioResult<MotHeader> coreOf(std::span<const std::byte> bytes) noexcept
 }
 
 /// One parameter of the header extension.
-// uses-cert: stamp GOLD F765-75DC-C4D2-54A3
+// uses-cert: stamp GOLD D2B5-A7AE-6950-0C01
 struct Param {
     std::uint8_t id{0};
     std::span<const std::byte> data{};
@@ -125,14 +125,14 @@ struct Param {
 };
 
 /// Where the data of a parameter starts and how long it is.
-// uses-cert: stamp GOLD 2A27-F630-E2FB-B778
+// uses-cert: stamp GOLD AE7E-C6B3-974D-B57E
 struct DataPlace {
     std::size_t at{1};
     std::size_t length{0};
 };
 
 /// The place of the data behind a DataFieldLength indicator.
-// uses-cert: stamp GOLD 25FA-E0EB-DBB2-0F65
+// uses-cert: stamp GOLD 71FE-36E2-F7EF-CD53
 std::optional<DataPlace> longPlace(std::span<const std::byte> rest) noexcept
 {
     if (rest.size() < kMotShortLengthBytes) {
@@ -151,7 +151,7 @@ std::optional<DataPlace> longPlace(std::span<const std::byte> rest) noexcept
 }
 
 /// The place of the data that the PLI of the first byte says.
-// uses-cert: stamp GOLD 8C93-61E4-00E5-1E1A
+// uses-cert: stamp GOLD DD55-198D-716E-2D3F
 std::optional<DataPlace> placeOf(std::span<const std::byte> rest) noexcept
 {
     const std::uint32_t pli = byteAt(rest, 0) >> kMotPliShift;
@@ -164,7 +164,7 @@ std::optional<DataPlace> placeOf(std::span<const std::byte> rest) noexcept
 }
 
 /// The first parameter of the rest, nothing when it is cut.
-// uses-cert: stamp GOLD AF2A-C1AE-A7F9-617E
+// uses-cert: stamp GOLD 34E9-377F-6506-876E
 std::optional<Param> paramAt(std::span<const std::byte> rest) noexcept
 {
     const auto place = placeOf(rest);
@@ -177,7 +177,7 @@ std::optional<Param> paramAt(std::span<const std::byte> rest) noexcept
 }
 
 /// Seconds from 1970 of the time of day and day of a TriggerTime.
-// uses-cert: stamp GOLD 01F8-55B4-9EC7-CEC1
+// uses-cert: stamp GOLD F16B-005D-AB5E-5FF9
 std::optional<std::int64_t> secondsOf(
     std::span<const std::byte> data) noexcept
 {
@@ -198,7 +198,7 @@ std::optional<std::int64_t> secondsOf(
 }
 
 /// Whether the parameter is as long as its UTC flag says.
-// uses-cert: stamp GOLD B7DA-E229-9764-99AE
+// uses-cert: stamp GOLD 7408-6401-DE05-3B2A
 bool hasTimeLength(std::span<const std::byte> data) noexcept
 {
     if (data.size() < kMotShortTimeBytes) {
@@ -210,7 +210,7 @@ bool hasTimeLength(std::span<const std::byte> data) noexcept
 }
 
 /// The time of a TriggerTime parameter; "Now" when it is not valid.
-// uses-cert: stamp GOLD 8B46-875D-07DE-D79A
+// uses-cert: stamp GOLD 9975-C58B-9C65-89D5
 std::optional<TriggerTime> triggerOf(
     std::span<const std::byte> data) noexcept
 {
@@ -229,7 +229,7 @@ std::optional<TriggerTime> triggerOf(
 }
 
 /// Adds what the parameter says to the header; false when it is broken.
-// uses-cert: stamp GOLD FAF8-7CBA-3499-0DB5
+// uses-cert: stamp GOLD 18C4-4973-1800-8C70
 bool isApplied(MotHeader& header, const Param& param) noexcept
 {
     if (param.id == kMotContentNameId) {
@@ -248,7 +248,7 @@ bool isApplied(MotHeader& header, const Param& param) noexcept
 }
 
 /// The header with its parameters; it must end up with a name.
-// uses-cert: stamp GOLD 1689-35AA-FC03-9E64
+// uses-cert: stamp GOLD 6E15-30FC-D702-7E9C
 RadioResult<MotHeader> withParams(
     MotHeader header, std::span<const std::byte> rest) noexcept
 {
@@ -267,7 +267,7 @@ RadioResult<MotHeader> withParams(
 
 }  // namespace
 
-// uses-cert: stamp GOLD B1F8-30E7-2A5C-1FE0
+// uses-cert: stamp GOLD 8152-8B3C-5753-98FF
 std::optional<ContentName> ContentName::of(
     std::span<const std::byte> bytes) noexcept
 {
@@ -284,7 +284,7 @@ std::optional<ContentName> ContentName::of(
     return name;
 }
 
-// uses-cert: stamp GOLD A971-7853-5E34-2E0E
+// uses-cert: stamp GOLD E6D1-B29D-C6B7-93F8
 RadioResult<MotHeader> parseMotHeader(
     std::span<const std::byte> bytes) noexcept
 {

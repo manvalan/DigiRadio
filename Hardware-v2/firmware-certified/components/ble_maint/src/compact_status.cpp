@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1199-F03B-69A9-CE49
+// uses-cert: stamp-file GOLD EED5-6038-27D2-1C01
 /// @file
 /// Members of the compact status, and the length of the longest one.
 
@@ -59,7 +59,7 @@ static_assert(kLetters.size() ==
 
 /// The name of the value in its table, or unknown when it has none.
 template <typename Enum, std::size_t Count>
-// uses-cert: stamp GOLD BC02-9716-E298-924B
+// uses-cert: stamp GOLD 7D67-7849-991F-997C
 std::string_view nameOf(const std::array<std::string_view, Count>& names,
                         Enum value) noexcept
 {
@@ -69,7 +69,7 @@ std::string_view nameOf(const std::array<std::string_view, Count>& names,
 }
 
 /// Length of a text once quoted; no text here needs escaping.
-// uses-cert: stamp GOLD 6C14-B36D-1A95-113E
+// uses-cert: stamp GOLD 51F4-E96D-6C92-A87F
 constexpr std::size_t quotedBytes(std::size_t characters) noexcept
 {
     return characters + 2;
@@ -77,7 +77,7 @@ constexpr std::size_t quotedBytes(std::size_t characters) noexcept
 
 /// Length of the longest name of the table, quoted.
 template <std::size_t Count>
-// uses-cert: stamp GOLD 589F-2589-46A3-5FC7
+// uses-cert: stamp GOLD B597-1FCD-6EE7-4CED
 constexpr std::size_t longestOf(
     const std::array<std::string_view, Count>& names) noexcept
 {
@@ -89,7 +89,7 @@ constexpr std::size_t longestOf(
 }
 
 /// Digits of the number in the JSON.
-// uses-cert: stamp GOLD 6324-479D-D92B-B01C
+// uses-cert: stamp GOLD 4765-6725-F1C9-8D74
 constexpr std::size_t digitsOf(std::uint64_t value) noexcept
 {
     std::size_t digits = 1;
@@ -101,7 +101,7 @@ constexpr std::size_t digitsOf(std::uint64_t value) noexcept
 }
 
 /// A member of the status: its name and the length of its longest value.
-// uses-cert: stamp GOLD E0B3-7223-B022-6D53
+// uses-cert: stamp GOLD 590B-856F-9036-3FB2
 struct Member {
     std::string_view key;
     std::size_t valueBytes;
@@ -144,7 +144,7 @@ constexpr auto kMembers = std::to_array<Member>({
 
 /// The braces, then for each member its name, colon, value and comma; the
 /// last comma is not written, so one brace takes its place.
-// uses-cert: stamp GOLD 21AF-CFE6-4C43-1061
+// uses-cert: stamp GOLD BFF6-D486-B2DA-98C1
 constexpr std::size_t worstBytes() noexcept
 {
     std::size_t total = 1;
@@ -158,14 +158,14 @@ static_assert(worstBytes() <= kBleStatusMaxBytes,
               "the longest compact status must fit in a BLE answer");
 
 /// True for printable ASCII that JSON writes as it is.
-// uses-cert: stamp GOLD DC76-0607-DA93-EE3E
+// uses-cert: stamp GOLD 7B3B-767F-CDA0-66C6
 bool isPlain(char symbol) noexcept
 {
     return symbol >= ' ' && symbol <= '~' && symbol != '"' && symbol != '\\';
 }
 
 /// The start of the firmware text, marked when it was cut.
-// uses-cert: stamp GOLD FF9A-8D86-A2D5-32B6
+// uses-cert: stamp GOLD 1F9B-CA4F-FE07-E449
 std::string shortFirmware(std::string_view firmware)
 {
     std::string text(firmware.substr(0, kBleStatusFirmwareChars));
@@ -179,7 +179,7 @@ std::string shortFirmware(std::string_view firmware)
 }
 
 /// Writes what runs: firmware, uptime, slot, confirmation and last reset.
-// uses-cert: stamp GOLD D2FC-C16E-694E-B0C8
+// uses-cert: stamp GOLD 44CB-77E9-EDF0-AE03
 void addIdentity(boot::JsonObjectBuilder& json,
                  const boot::HealthReport& report, std::string_view firmware)
 {
@@ -194,7 +194,7 @@ void addIdentity(boot::JsonObjectBuilder& json,
 }
 
 /// Writes the Wi-Fi state, the signal and the state of the BLE.
-// uses-cert: stamp GOLD 92D0-4BE2-7A42-E931
+// uses-cert: stamp GOLD 9972-0497-D637-89E1
 void addLinks(boot::JsonObjectBuilder& json, const boot::HealthReport& report)
 {
     json.addText(kBleStatusWifiKey, report.snapshot.wifiConnected
@@ -208,7 +208,7 @@ void addLinks(boot::JsonObjectBuilder& json, const boot::HealthReport& report)
 }
 
 /// Writes the letter of each subsystem.
-// uses-cert: stamp GOLD 3756-CB8C-16EC-5729
+// uses-cert: stamp GOLD A664-E50E-1F98-A319
 void addSubsystems(boot::JsonObjectBuilder& json,
                    const SubsystemStates& states)
 {
@@ -220,7 +220,7 @@ void addSubsystems(boot::JsonObjectBuilder& json,
 }
 
 /// Writes the recovery member, only when a return to the safe image failed.
-// uses-cert: stamp GOLD 7125-02E4-8707-8938
+// uses-cert: stamp GOLD 5577-2A1F-1FEA-0BA8
 void addRecovery(boot::JsonObjectBuilder& json,
                  boot::SafeReturnStatus status)
 {
@@ -235,7 +235,7 @@ void addRecovery(boot::JsonObjectBuilder& json,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 5CF5-873D-1775-04A3
+// uses-cert: stamp GOLD 6CAB-F038-D10B-1866
 std::string renderCompactStatus(const boot::HealthReport& report,
                                 const CompactExtras& extras)
 {
@@ -247,7 +247,7 @@ std::string renderCompactStatus(const boot::HealthReport& report,
     return json.str();
 }
 
-// uses-cert: stamp GOLD 5306-5052-D8BE-F0D2
+// uses-cert: stamp GOLD 4179-74D5-9038-43EB
 std::size_t compactStatusWorstBytes() noexcept
 {
     return worstBytes();

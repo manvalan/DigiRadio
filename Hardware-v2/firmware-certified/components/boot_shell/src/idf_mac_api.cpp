@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 74FF-4B43-05B6-64AF
+// uses-cert: stamp-file GOLD 85AA-60BA-D7E4-B121
 /// @file
 /// ESP-IDF forwarder of the MAC seam.
 
@@ -12,7 +12,7 @@
 
 namespace boot_shell {
 
-// uses-cert: stamp GOLD 4873-5B3F-0ECB-E688
+// uses-cert: stamp GOLD 516C-C4D7-A9C4-F23B
 EspResult<core::MacAddress> IdfMacApi::softApMac() const
 {
     std::array<std::uint8_t, core::MacAddressTag::kLength> raw{};

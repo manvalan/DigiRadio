@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D777-F113-15A1-B014
+// uses-cert: stamp-file GOLD C3C8-944D-80E2-AAC9
 /// @file
 /// Values that the FM host tests expect, worked out from the datasheet
 /// (AN649) and the legacy driver, not from the code under test.

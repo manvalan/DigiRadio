@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6B56-4CA9-1D92-9A21
+// uses-cert: stamp-file GOLD 3954-A868-1F84-EB70
 /// @file
 /// The approval of an image over a fake release site: every manifest of the
 /// test plan of U7 and every failure of the read.
@@ -22,7 +22,7 @@ using api_test::jsonText;
 using api_test::Members;
 
 /// A manifest that approves the digest of the tests.
-// uses-cert: stamp GOLD 74C4-2FC6-32C2-7939
+// uses-cert: stamp GOLD A9A0-8E6E-DFC5-E5F0
 Members approvingMembers()
 {
     Members members = goodMembers();
@@ -32,21 +32,21 @@ Members approvingMembers()
 }
 
 /// A good manifest padded to the given number of bytes.
-// uses-cert: stamp GOLD 68A5-C512-1CDC-AE30
+// uses-cert: stamp GOLD A6D7-8C99-8C35-D891
 std::string paddedBody(std::size_t bytes)
 {
     std::string body = bodyOf(approvingMembers());
     return body + std::string(bytes - body.size(), ' ');
 }
 
-// uses-cert: stamp GOLD D269-B53E-DAD3-9993
+// uses-cert: stamp GOLD 7ED5-BA05-A529-CA0D
 struct Rig {
     api_test::FakeSiteFetch site;
     api::SiteApproval approval{
         site, {api::BoardModel::DigiRadioV2,
                *api::ProjectName::make(api::kReleaseProjectName)}};
 
-        // uses-cert: stamp GOLD 4C8E-1881-24C5-A163
+        // uses-cert: stamp GOLD 1A42-4FFC-E027-E134
         ApprovalVerdict ask()
     {
         const auto image =
@@ -56,7 +56,7 @@ struct Rig {
 };
 
 /// Asks over a body and expects the outcome, and the verdict it means.
-// uses-cert: stamp GOLD 3FB6-EC26-4F91-9621
+// uses-cert: stamp GOLD 3782-6AD1-49BA-46A9
 void expectOutcome(const std::string& body, SiteApprovalOutcome outcome)
 {
     Rig rig;
@@ -72,7 +72,7 @@ void expectOutcome(const std::string& body, SiteApprovalOutcome outcome)
 }
 
 /// The good manifest with one member replaced.
-// uses-cert: stamp GOLD 22A8-375D-DB2D-0BED
+// uses-cert: stamp GOLD BA91-9D8D-A0D9-4ED0
 void expectOutcomeWith(const std::string& name, const std::string& value,
                        SiteApprovalOutcome outcome)
 {
@@ -81,7 +81,7 @@ void expectOutcomeWith(const std::string& name, const std::string& value,
     expectOutcome(bodyOf(members), outcome);
 }
 
-// uses-cert: stamp GOLD 9E31-4262-B2DF-44EC
+// uses-cert: stamp GOLD FFA5-4148-416F-7FA7
 struct BadRead {
     SiteFetchError error;
     SiteApprovalOutcome outcome;
@@ -89,7 +89,7 @@ struct BadRead {
 
 }  // namespace
 
-// uses-cert: stamp GOLD 39CB-E0D9-20CD-D250
+// uses-cert: stamp GOLD 06BC-F98F-2519-28F5
 TEST(SiteApproval, NothingIsCheckedBeforeTheFirstQuestion)
 {
     Rig rig;
@@ -97,7 +97,7 @@ TEST(SiteApproval, NothingIsCheckedBeforeTheFirstQuestion)
     EXPECT_EQ(rig.approval.outcome(), SiteApprovalOutcome::NotChecked);
 }
 
-// uses-cert: stamp GOLD BB01-F66F-731D-73D7
+// uses-cert: stamp GOLD BB84-4D5D-C535-1310
 TEST(SiteApproval, ReadsTheFixedManifestWithRoomForOneByteTooMany)
 {
     Rig rig;
@@ -108,7 +108,7 @@ TEST(SiteApproval, ReadsTheFixedManifestWithRoomForOneByteTooMany)
     EXPECT_EQ(rig.site.asked.capacity, api_test::kManifestBufferBytes);
 }
 
-// uses-cert: stamp GOLD E8B1-4F36-1768-22D9
+// uses-cert: stamp GOLD 725C-391F-E23C-D38B
 TEST(SiteApproval, ApprovesOnlyAListedDigest)
 {
     expectOutcome(bodyOf(approvingMembers()), SiteApprovalOutcome::Approved);
@@ -118,7 +118,7 @@ TEST(SiteApproval, ApprovesOnlyAListedDigest)
     expectOutcomeWith("approved", "[]", SiteApprovalOutcome::NotListed);
 }
 
-// uses-cert: stamp GOLD 5A07-8826-968F-9B74
+// uses-cert: stamp GOLD 942B-9A6D-1314-259E
 TEST(SiteApproval, TheFileDigestIsNoApproval)
 {
     Members members = approvingMembers();
@@ -128,7 +128,7 @@ TEST(SiteApproval, TheFileDigestIsNoApproval)
     expectOutcome(bodyOf(members), SiteApprovalOutcome::NotListed);
 }
 
-// uses-cert: stamp GOLD B281-3C54-D364-EC1D
+// uses-cert: stamp GOLD 5CF9-B57E-B048-A65B
 TEST(SiteApproval, AManifestOfAnotherReleaseApprovesNothing)
 {
     const auto invalid = SiteApprovalOutcome::ManifestInvalid;
@@ -147,7 +147,7 @@ TEST(SiteApproval, AManifestOfAnotherReleaseApprovesNothing)
                       invalid);
 }
 
-// uses-cert: stamp GOLD 482B-BFBF-BC2E-C4F7
+// uses-cert: stamp GOLD 82A1-B7A4-757F-2932
 TEST(SiteApproval, ABrokenOrTooLongManifestApprovesNothing)
 {
     const auto invalid = SiteApprovalOutcome::ManifestInvalid;
@@ -160,7 +160,7 @@ TEST(SiteApproval, ABrokenOrTooLongManifestApprovesNothing)
     expectOutcome(paddedBody(api_test::kManifestBufferBytes), invalid);
 }
 
-// uses-cert: stamp GOLD 7C0E-ADE5-9A42-7523
+// uses-cert: stamp GOLD FACD-1923-613E-04B9
 TEST(SiteApproval, AFailedReadWithholdsAndSaysWhy)
 {
     const BadRead rows[] = {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2328-1ED1-CAB8-4FE1
+// uses-cert: stamp-file GOLD 0F22-C8E2-39AC-4D5C
 /// @file
 /// Consent to confirm, kept in RAM for one boot.
 #pragma once
@@ -16,7 +16,7 @@ namespace boot {
 /// once the hour and the checks are matured, and the confirmation follows at
 /// once, so nothing has to outlive the boot. The no of the owner is kept the
 /// same way, and it wins over the site until the owner says yes.
-// uses-cert: stamp GOLD 84DE-C8B7-23E9-F935
+// uses-cert: stamp GOLD ACA5-1F15-259F-AC29
 class RamConfirmConsent final : public IConfirmConsent {
 public:
     /// The consent given in this boot; Withheld until it is given.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1DC0-0379-4B92-A800
+// uses-cert: stamp-file GOLD 2E7A-E88E-F0DE-039C
 /// @file
 /// Values of the site fetch tests.
 #pragma once
@@ -27,7 +27,7 @@ constexpr core::Delay<core::ms> kPastDeadline{16000};
 constexpr std::uint16_t kServedStatus = 200;
 
 /// A status that gives no body, and what the fetch says of it.
-// uses-cert: stamp GOLD EBD6-61E5-1E74-CCF3
+// uses-cert: stamp GOLD A60C-E4B5-4CF9-174B
 struct StatusRow {
     std::uint16_t status;
     api::SiteFetchError error;

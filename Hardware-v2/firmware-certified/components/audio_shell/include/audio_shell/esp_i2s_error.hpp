@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 90EF-F074-4E1E-D9D2
+// uses-cert: stamp-file GOLD E06E-4F97-B2B0-F4F6
 /// @file
 /// Turns the code of an ESP-IDF I2S transfer into a link error.
 #pragma once
@@ -10,7 +10,7 @@ namespace aio_shell {
 
 /// Link error of a failed transfer. A wait that ran out is told apart,
 /// because it may mean that the bus clock is missing.
-// uses-cert: stamp GOLD FA98-C82A-25F1-1DBF
+// uses-cert: stamp GOLD 1F0D-14E2-2DA4-B257
 [[nodiscard]] constexpr aio::I2sError i2sErrorOf(EspCode code) noexcept
 {
     return code == EspCode::Timeout ? aio::I2sError::Timeout

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EA9B-311A-6712-0FDE
+// uses-cert: stamp-file GOLD 2358-C9DF-AC7F-285B
 /// @file
 /// The section the health card tests register, and their common helpers.
 #pragma once
@@ -17,25 +17,25 @@
 namespace boot_test {
 
 /// A section that answers the name and the value the test chose.
-// uses-cert: stamp GOLD D73A-ACD0-A32D-BCDA
+// uses-cert: stamp GOLD 951F-8B8C-0C01-FB7E
 class FakeSection final : public boot::IHealthSection {
 public:
     /// Section with a name and a value; nullopt is a failed rendering.
-    // uses-cert: stamp GOLD 2373-3102-9F6B-974D
+    // uses-cert: stamp GOLD CCB8-5BAB-4E18-3DCA
     FakeSection(std::string name, std::optional<std::string> value)
         : name_(std::move(name)), value_(std::move(value))
     {
     }
 
     /// The chosen name, which must be one a section can take.
-    // uses-cert: stamp GOLD D0F7-4DF3-0D6C-C105
+    // uses-cert: stamp GOLD 53FF-C857-8640-ABED
     [[nodiscard]] boot::SectionName name() const override
     {
         return boot::SectionName::check(name_).value();
     }
 
     /// The chosen value.
-    // uses-cert: stamp GOLD 9DC9-E17D-C803-C51F
+    // uses-cert: stamp GOLD AE8C-C0DF-0FD4-46C5
     [[nodiscard]] std::optional<boot::SectionValue> renderValue()
         const override
     {
@@ -48,14 +48,14 @@ private:
 };
 
 /// The sample build.
-// uses-cert: stamp GOLD C8D3-2D08-9068-0CEC
+// uses-cert: stamp GOLD 32C6-3511-85BF-A37F
 inline boot::BuildInfo sectionsBuild()
 {
     return boot::BuildInfo{boot_test::kSectionsFirmware};
 }
 
 /// The error of a registration that must be refused.
-// uses-cert: stamp GOLD 7004-C54F-7690-3385
+// uses-cert: stamp GOLD A8A6-F827-D6FB-519B
 inline std::optional<boot::HealthSectionError> refusal(
     std::span<const boot::IHealthSection* const> list)
 {

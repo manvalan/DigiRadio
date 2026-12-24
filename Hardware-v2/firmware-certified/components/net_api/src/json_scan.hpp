@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0174-D00E-E2CB-93DF
+// uses-cert: stamp-file GOLD 5FDE-0758-2CAC-81FF
 /// @file
 /// The grammar of JSON objects, arrays and values.
 #pragma once

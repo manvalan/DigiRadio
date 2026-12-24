@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5B6A-D7C3-8C98-AF09
+// uses-cert: stamp-file GOLD AC41-57F9-F343-F067
 /// @file
 /// Reading of the FM_RSQ_STATUS reply.
 
@@ -13,14 +13,14 @@ namespace radio {
 namespace {
 
 /// Byte of the reply as the signed number it carries.
-// uses-cert: stamp GOLD 4994-A7B5-42F6-512B
+// uses-cert: stamp GOLD 00D7-D413-EC84-1CD5
 std::int8_t signedByte(std::uint8_t value) noexcept
 {
     return static_cast<std::int8_t>(value);
 }
 
 /// MULT, absent from a payload that ends at SNR.
-// uses-cert: stamp GOLD 8503-8F21-B534-2EE2
+// uses-cert: stamp GOLD 5E28-F16E-B751-4430
 std::optional<std::uint8_t> readMultipath(
     std::span<const std::uint8_t> payload) noexcept
 {
@@ -31,7 +31,7 @@ std::optional<std::uint8_t> readMultipath(
 }
 
 /// READFREQ in kHz.
-// uses-cert: stamp GOLD 990E-1DB2-1033-F11D
+// uses-cert: stamp GOLD FFD2-BF9C-6EF1-3249
 core::Frequency<core::kHz> readFrequency(
     std::span<const std::uint8_t> payload) noexcept
 {
@@ -42,7 +42,7 @@ core::Frequency<core::kHz> readFrequency(
 }
 
 /// The VALID flag.
-// uses-cert: stamp GOLD C4C0-C430-0A83-C027
+// uses-cert: stamp GOLD E2FB-8467-2BAD-646F
 SignalValidity validityOf(std::uint8_t flags) noexcept
 {
     return (flags & kFmRsqValidBit) != 0 ? SignalValidity::Valid
@@ -50,7 +50,7 @@ SignalValidity validityOf(std::uint8_t flags) noexcept
 }
 
 /// Fields of a payload of at least kFmRsqMinPayload bytes.
-// uses-cert: stamp GOLD CB91-9056-6570-1FDC
+// uses-cert: stamp GOLD 7157-689D-EFCB-27B0
 FmSignal readFields(std::span<const std::uint8_t> payload) noexcept
 {
     const std::uint8_t flags = payload[kFmRsqFlagsAt];
@@ -67,13 +67,13 @@ FmSignal readFields(std::span<const std::uint8_t> payload) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 0E91-3301-2296-1B48
+// uses-cert: stamp GOLD 0DC3-CFB2-2B43-F611
 bool stcReached(const SiReply& reply) noexcept
 {
     return (reply.status().front() & kStatusStcInt) != 0;
 }
 
-// uses-cert: stamp GOLD D4C8-CF7C-992F-05A0
+// uses-cert: stamp GOLD F5AC-37AE-0D9A-677A
 RadioResult<FmSignal> parseFmRsq(const SiReply& reply) noexcept
 {
     const auto accepted = reply.accepted();

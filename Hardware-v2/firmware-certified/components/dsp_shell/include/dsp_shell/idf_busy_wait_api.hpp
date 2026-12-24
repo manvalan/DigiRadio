@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 673F-5F3D-DE0A-2E73
+// uses-cert: stamp-file GOLD C63A-8B50-CDAD-532E
 /// @file
 /// ESP-IDF implementation of the spinning wait. Compiled for the target only.
 #pragma once
@@ -8,7 +8,7 @@
 namespace dsp_shell {
 
 /// Forwards the wait to the ROM.
-// uses-cert: stamp GOLD E784-DD65-27BE-349D
+// uses-cert: stamp GOLD 1EE8-61E5-BA73-10B4
 class IdfBusyWaitApi final : public IBusyWaitApi {
 public:
     /// Returns after at least this time; for waits of a few milliseconds.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 65F5-098C-0186-3C09
+// uses-cert: stamp-file GOLD DBB5-FF2A-66C3-ED1E
 /// @file
 /// The RDS decoder.
 
@@ -6,7 +6,7 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 6FC7-CF60-C23C-A2A1
+// uses-cert: stamp GOLD F60C-91C2-2334-8F1C
 void RdsDecoder::apply(const RdsGroup& group,
                        core::Instant<core::ms> at) noexcept
 {
@@ -18,7 +18,7 @@ void RdsDecoder::apply(const RdsGroup& group,
     ct_.apply(group, at);
 }
 
-// uses-cert: stamp GOLD ED95-6C60-3FB7-E245
+// uses-cert: stamp GOLD 3D6C-5CEE-5272-0533
 void RdsDecoder::applyTexts(const RdsGroup& group) noexcept
 {
     if (rt_.apply(group) == RtChange::Restarted) {
@@ -29,7 +29,7 @@ void RdsDecoder::applyTexts(const RdsGroup& group) noexcept
     af_.apply(group);
 }
 
-// uses-cert: stamp GOLD 163A-3436-48CD-8729
+// uses-cert: stamp GOLD 794A-2C27-AC33-70F9
 RdsSnapshot RdsDecoder::snapshot() const noexcept
 {
     return {.station = {identity_.programId(), identity_.programmeType()},
@@ -40,7 +40,7 @@ RdsSnapshot RdsDecoder::snapshot() const noexcept
             .clock = {ct_.latest(), ct_.trusted()}};
 }
 
-// uses-cert: stamp GOLD E99E-3F79-B380-79B4
+// uses-cert: stamp GOLD 5569-A6BB-F213-A48C
 void RdsDecoder::reset() noexcept
 {
     identity_.reset();

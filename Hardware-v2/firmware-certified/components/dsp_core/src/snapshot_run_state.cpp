@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9F84-5AC8-2B00-DDA8
+// uses-cert: stamp-file GOLD 99AD-D2A6-6168-C871
 /// @file
 /// Run state answered from the published status.
 
@@ -8,7 +8,7 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD BABC-631D-33EB-7A21
+// uses-cert: stamp GOLD 0F06-0EA5-9E16-971C
 bool SnapshotRunState::running() const
 {
     const DspSnapshot status = snapshot_.latest();

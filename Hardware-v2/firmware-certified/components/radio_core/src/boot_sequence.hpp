@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B10C-880C-5BFD-C93C
+// uses-cert: stamp-file GOLD C648-59E7-935B-0A1F
 /// @file
 /// The steps of one boot, in the order of the legacy driver.
 #pragma once
@@ -15,7 +15,7 @@
 namespace radio {
 
 /// One attempt to boot: every step is checked against the boot limit.
-// uses-cert: stamp GOLD 64D2-1B0F-3C03-C439
+// uses-cert: stamp GOLD F0FA-4BDD-716B-78B4
 class BootSequence {
 public:
     /// Both must outlive the sequence.

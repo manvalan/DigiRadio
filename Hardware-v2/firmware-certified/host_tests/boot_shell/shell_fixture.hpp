@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3A57-C24B-9425-1BC3
+// uses-cert: stamp-file GOLD FC3B-89AA-6337-B636
 /// @file
 /// Shared fixture of the OTA tests: a fake flash, the OTA seam over it and
 /// the slot table that reads the slots through that seam.
@@ -19,7 +19,7 @@
 namespace boot_shell_test {
 
 /// Subtype of the OTA slot with the given index, as the flash names it.
-// uses-cert: stamp GOLD F720-08FE-26E3-AC9A
+// uses-cert: stamp GOLD 71B5-3409-14BF-0A7C
 inline std::uint8_t subtypeOfIndex(std::uint8_t index)
 {
     return static_cast<std::uint8_t>(boot_shell::kFirstOtaSubtype + index);
@@ -27,11 +27,11 @@ inline std::uint8_t subtypeOfIndex(std::uint8_t index)
 
 /// Test fixture: every case starts from a board with no partitions, the
 /// running firmware on the running slot.
-// uses-cert: stamp GOLD 25B4-C772-DD85-A466
+// uses-cert: stamp GOLD DB45-49AC-9FAE-D92A
 class OtaFixture : public ::testing::Test {
 public:
     /// Puts the content into the OTA slot with the given index.
-    // uses-cert: stamp GOLD 17AA-070C-F140-986D
+    // uses-cert: stamp GOLD D8AD-117C-A0F4-CADA
     boot_shell::PartitionRef installSlot(std::uint8_t index,
                                          std::vector<std::uint8_t> content)
     {
@@ -39,7 +39,7 @@ public:
     }
 
     /// Reference of the partition of the OTA slot with the given index.
-    // uses-cert: stamp GOLD 6F47-85B5-7698-2A79
+    // uses-cert: stamp GOLD 2D70-7D85-3236-2639
     [[nodiscard]] boot_shell::PartitionRef slotRef(std::uint8_t index) const
     {
         return flash_.find(subtypeOfIndex(index));

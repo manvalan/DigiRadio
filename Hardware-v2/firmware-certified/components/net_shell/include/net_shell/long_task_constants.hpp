@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6A0A-B7BA-66DB-043A
+// uses-cert: stamp-file GOLD F1A9-13E9-F4C3-DB4D
 /// @file
 /// Identity, stack and priority of the long worker task.
 #pragma once

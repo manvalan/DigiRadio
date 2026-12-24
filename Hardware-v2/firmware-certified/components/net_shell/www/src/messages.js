@@ -1,30 +1,30 @@
-// uses-cert: stamp-file GOLD B3B1-ADAB-7733-B7D3
+// uses-cert: stamp-file GOLD C845-C2F1-EAD1-84E6
 // What the page says to the person about a delivery, and the results that
 // carry it.
 "use strict";
 {
   const DR = globalThis.DR || (globalThis.DR = {});
 
-  // uses-cert: stamp GOLD 4C91-C50B-BC63-86CB
+  // uses-cert: stamp GOLD 0579-2714-4CCF-809E
   const network = (name) => `la rete Wi-Fi ${name} (password ` +
     `${DR.config.safeApPassword})`;
 
-  // uses-cert: stamp GOLD 96F0-584C-B31C-0BE2
+  // uses-cert: stamp GOLD 3925-3F21-FD25-2FA2
   const joinAp = (message) => ({ status: "joinAp", message });
 
-  // uses-cert: stamp GOLD 3098-2CCE-EEB7-50E8
+  // uses-cert: stamp GOLD BBCF-F924-65A7-345F
   const fallback = (message) => ({ status: "fallback",
     message: `${message} Segui le istruzioni di emergenza qui sotto. Se ` +
       "il telefono non era ancora sulla rete di casa, ricollegalo e " +
       "ricarica questa pagina." });
 
-  // uses-cert: stamp GOLD 37FE-3BFF-5BE7-C03D
+  // uses-cert: stamp GOLD B997-1623-01BA-C003
   const failed = (message, retry) =>
     ({ status: "failed", message, retry });
 
   // The minutes of listening still missing in the trial hour, or null
   // when the radio does not say.
-  // uses-cert: stamp GOLD 7219-46AD-9AE6-CCF0
+  // uses-cert: stamp GOLD FFCE-3E5D-0546-4FA1
   function minutesToGo(info) {
     const { trial_audio_s: done, trial_required_s: required } = info;
     if (!Number.isInteger(done) || !Number.isInteger(required)) {
@@ -35,7 +35,7 @@
   }
 
   // The countdown of the trial hour and the checks still waited for.
-  // uses-cert: stamp GOLD BF15-B4A8-8DE9-77C6
+  // uses-cert: stamp GOLD FC88-C69A-E744-47CC
   function trialText(info) {
     const minute = DR.times.secondsPerMinute;
     const left = minutesToGo(info);
@@ -53,7 +53,7 @@
   }
 
   // The minutes of listening left in the trial hour, or "" without them.
-  // uses-cert: stamp GOLD C02A-A9D5-143F-4704
+  // uses-cert: stamp GOLD 74DF-5206-B157-70FB
   function minutesLeft(info) {
     const left = minutesToGo(info);
     return info.trial && left !== null ?
@@ -62,7 +62,7 @@
 
   // How long the trial wants, as the radio says: a version Michele already
   // tried asks minutes, the others the hour.
-  // uses-cert: stamp GOLD 6970-D1DD-2E9E-7E93
+  // uses-cert: stamp GOLD 7C60-1C01-5CC5-09E0
   function trialSpan(info) {
     const required = info.trial_required_s;
     return Number.isInteger(required) && required > 0 &&
@@ -72,7 +72,7 @@
   }
 
   // The one final screen of an update that arrived, read from the radio.
-  // uses-cert: stamp GOLD DBBE-3D28-8E45-CCAB
+  // uses-cert: stamp GOLD 8B76-E2DF-643F-04F3
   const updated = (info) => ({ status: "updated",
     message: `Aggiornata alla versione ${info.version}. Lascia la radio ` +
       `accesa su una stazione ${trialSpan(info)}.${minutesLeft(info)}` });
@@ -84,7 +84,7 @@
   // that no retry changes.
   const neverCopied = ["ssid_too_long", "key_is_hex64", "value_not_copyable"];
 
-  // uses-cert: stamp GOLD 1BF1-9130-CB13-801D
+  // uses-cert: stamp GOLD 3EB6-31BB-DC0C-F6D4
   const notCopied = (reason) => neverCopied.includes(reason) ?
     failed("Rete non copiabile nella sicura: nome o password troppo " +
       "lunghi o con caratteri non ammessi. L'aggiornamento non può " +
@@ -100,16 +100,16 @@
     notCopied,
     noRecovery: "Recupero assente: aggiornamento non disponibile. La " +
       "radio non ha ancora la sua immagine di recupero; riprova più tardi.",
-    // uses-cert: stamp GOLD FDE2-65B0-6611-652F
+    // uses-cert: stamp GOLD 1B51-7B4A-63C8-E892
     unheard: () => failed(silentRadio, true),
-    // uses-cert: stamp GOLD ED70-E5DB-D4D8-C5C3
+    // uses-cert: stamp GOLD 1322-5BAD-D55A-B6AC
     notFound: (name) => joinAp("Non trovo la radio. Controlla che il " +
       `telefono sia collegato al${network(name)}, poi premi Continua.`),
-    // uses-cert: stamp GOLD 70F4-34BD-5B65-E945
+    // uses-cert: stamp GOLD 7708-F2F4-6726-891B
     refused: () => failed("La radio non può aggiornarsi adesso. Non è " +
       "cambiato nulla. Spegnila, riaccendila e riapri questa pagina.",
       false),
-    // uses-cert: stamp GOLD 4F27-5AFD-6102-16B5
+    // uses-cert: stamp GOLD 0777-E395-2FFF-D593
     error: () => failed("La radio ha risposto con un errore. Riprova.",
       true),
     sent: "Fatto. Ricollega il telefono alla rete di casa.",
@@ -122,13 +122,13 @@
     installing: "Installo la versione nuova…",
     resuming: "La radio è ancora nella versione di emergenza: riprendo " +
       "l'aggiornamento…",
-    // uses-cert: stamp GOLD 5E19-CD8B-577B-0930
+    // uses-cert: stamp GOLD 9DFE-82D3-B94E-CBC4
     stayed: () => failed("La radio non è passata alla versione di " +
       "emergenza. Non è cambiato nulla: riprova.", true),
-    // uses-cert: stamp GOLD 7448-87CE-551D-92E1
+    // uses-cert: stamp GOLD 814C-A74E-236F-18B6
     notApplied: (info) => "L'aggiornamento non è riuscito: la radio ha " +
       `ancora la versione ${info.version}. Puoi riprovare.`,
-    // uses-cert: stamp GOLD 7A27-F55A-E119-F8E9
+    // uses-cert: stamp GOLD DA43-091D-2F2E-890B
     elsewhere: (name) => joinAp("La radio non risponde sulla rete di " +
       `casa. Collega il telefono al${network(name)}, poi torna qui e ` +
       "premi Continua."),
@@ -137,10 +137,10 @@
     interrupted: "L'invio si è interrotto: controllo se la radio l'ha " +
       "ricevuto. Ricollega il telefono alla rete di casa.",
     updated,
-    // uses-cert: stamp GOLD 5CF4-95A6-559A-057C
+    // uses-cert: stamp GOLD F561-21BE-A041-8BFE
     oldVersion: (info) => failed("Aggiornamento non riuscito: la radio è " +
       `tornata alla versione ${info.version}. Non è cambiato nulla.`, true),
-    // uses-cert: stamp GOLD B425-6FFA-8012-3AA3
+    // uses-cert: stamp GOLD A1FF-C719-525B-4B5D
     gone: () => fallback("La radio non risponde."),
   });
 }

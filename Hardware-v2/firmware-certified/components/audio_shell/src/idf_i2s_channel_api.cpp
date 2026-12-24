@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 707C-1ABA-B156-160D
+// uses-cert: stamp-file GOLD B555-71EE-22A1-1F15
 /// @file
 /// ESP-IDF forwarders of the I2S channel seam. The link is a slave of the
 /// codec: Philips format, 32 bit stereo slots, no MCLK line.
@@ -18,7 +18,7 @@ static_assert(static_cast<esp_err_t>(EspCode::Timeout) == ESP_ERR_TIMEOUT);
 static_assert(aio::kI2sSlotWidth == aio::SlotWidth::Bits32);
 
 /// Success, or the code that the driver returned.
-// uses-cert: stamp GOLD 1E60-8996-97BA-2A95
+// uses-cert: stamp GOLD 2E68-3D66-4300-FBF1
 EspResult<void> statusOf(esp_err_t code) noexcept
 {
     if (code != ESP_OK) {
@@ -28,7 +28,7 @@ EspResult<void> statusOf(esp_err_t code) noexcept
 }
 
 /// Bytes that a transfer moved, or the code that the driver returned.
-// uses-cert: stamp GOLD 697D-A35C-A82E-610D
+// uses-cert: stamp GOLD 98F1-00E5-B7CC-4CB7
 EspResult<core::Size<core::bytes>> movedOf(
     esp_err_t code, std::size_t bytes) noexcept
 {
@@ -39,21 +39,21 @@ EspResult<core::Size<core::bytes>> movedOf(
 }
 
 /// The number of the line as the driver names it.
-// uses-cert: stamp GOLD 926E-C26C-B50F-020A
+// uses-cert: stamp GOLD 3BB7-C5BB-12EE-AB99
 gpio_num_t lineOf(core::GpioNumber pin) noexcept
 {
     return static_cast<gpio_num_t>(pin.value());
 }
 
 /// The timeout as the driver counts it, in milliseconds.
-// uses-cert: stamp GOLD F697-AC60-9695-9C46
+// uses-cert: stamp GOLD BBC3-0A2A-14D9-B9DE
 std::uint32_t idfTimeoutOf(core::Delay<core::ms> timeout) noexcept
 {
     return static_cast<std::uint32_t>(timeout.value());
 }
 
 /// The four lines of the bus, none inverted.
-// uses-cert: stamp GOLD 37E0-2BE6-D860-1FE1
+// uses-cert: stamp GOLD C849-ABB1-D892-2D2A
 i2s_std_gpio_config_t gpioOf(const aio::I2sGpioNumbers& pins) noexcept
 {
     return {
@@ -72,7 +72,7 @@ i2s_std_gpio_config_t gpioOf(const aio::I2sGpioNumbers& pins) noexcept
 
 /// Standard mode set-up of one channel. A slave needs an internal clock of
 /// eight times BCLK, which the default source cannot give: APLL can.
-// uses-cert: stamp GOLD 97E4-F380-FFD2-BFFF
+// uses-cert: stamp GOLD FD2F-92B1-EA42-71E7
 i2s_std_config_t stdConfigOf(const aio::I2sLinkConfig& config) noexcept
 {
     i2s_std_config_t standard{
@@ -88,7 +88,7 @@ i2s_std_config_t stdConfigOf(const aio::I2sLinkConfig& config) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 2964-3FA0-54C3-3A91
+// uses-cert: stamp GOLD ED83-FD10-897C-7D36
 EspResult<void> IdfI2sChannelApi::newSlaveChannel()
 {
     i2s_chan_config_t channel =
@@ -101,7 +101,7 @@ EspResult<void> IdfI2sChannelApi::newSlaveChannel()
     return statusOf(i2s_new_channel(&channel, &transmit_, &receive_));
 }
 
-// uses-cert: stamp GOLD EAAA-1DE2-871F-DE07
+// uses-cert: stamp GOLD F263-F064-91BB-EB5D
 EspResult<void> IdfI2sChannelApi::initStd(
     I2sDirection direction, const aio::I2sLinkConfig& config)
 {
@@ -110,20 +110,20 @@ EspResult<void> IdfI2sChannelApi::initStd(
         i2s_channel_init_std_mode(handleOf(direction), &standard));
 }
 
-// uses-cert: stamp GOLD F794-EE83-613F-EF9F
+// uses-cert: stamp GOLD 5624-21FD-274C-F2B5
 EspResult<void> IdfI2sChannelApi::enable(I2sDirection direction)
 {
     return statusOf(i2s_channel_enable(handleOf(direction)));
 }
 
-// uses-cert: stamp GOLD 7DBD-0C9D-E3DA-CB8E
+// uses-cert: stamp GOLD E32C-D30F-F007-9C8F
 void IdfI2sChannelApi::disable(I2sDirection direction)
 {
     // A teardown step: there is nothing to do when the driver refuses.
     static_cast<void>(i2s_channel_disable(handleOf(direction)));
 }
 
-// uses-cert: stamp GOLD AFB7-E33F-BEDE-8303
+// uses-cert: stamp GOLD 83EF-CE31-46D7-6898
 void IdfI2sChannelApi::deleteChannel(I2sDirection direction)
 {
     i2s_chan_handle_t& handle = handleOf(direction);
@@ -131,7 +131,7 @@ void IdfI2sChannelApi::deleteChannel(I2sDirection direction)
     handle = nullptr;
 }
 
-// uses-cert: stamp GOLD 2828-0807-4AEA-CDAB
+// uses-cert: stamp GOLD 6D90-DE9C-4814-1D38
 EspResult<core::Size<core::bytes>> IdfI2sChannelApi::read(
     std::span<aio::PcmFrame> buffer, core::Delay<core::ms> timeout)
 {
@@ -142,7 +142,7 @@ EspResult<core::Size<core::bytes>> IdfI2sChannelApi::read(
     return movedOf(code, received);
 }
 
-// uses-cert: stamp GOLD E83C-DE3D-9558-E717
+// uses-cert: stamp GOLD D44D-3531-B1E0-895C
 EspResult<core::Size<core::bytes>> IdfI2sChannelApi::write(
     std::span<const aio::PcmFrame> frames, core::Delay<core::ms> timeout)
 {
@@ -153,7 +153,7 @@ EspResult<core::Size<core::bytes>> IdfI2sChannelApi::write(
     return movedOf(code, sent);
 }
 
-// uses-cert: stamp GOLD 2C05-B389-1C0D-D8AF
+// uses-cert: stamp GOLD 8219-C66A-5E0B-4AC5
 i2s_chan_handle_t& IdfI2sChannelApi::handleOf(I2sDirection direction)
 {
     return direction == I2sDirection::Transmit ? transmit_ : receive_;

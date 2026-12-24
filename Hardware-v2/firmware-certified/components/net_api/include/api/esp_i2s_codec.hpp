@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FA38-9855-71B6-C5E4
+// uses-cert: stamp-file GOLD 44D5-FE52-200F-7970
 /// @file
 /// Bodies of the ESP32 I2S option routes.
 #pragma once

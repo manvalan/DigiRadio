@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F005-7976-E71E-13E7
+// uses-cert: stamp-file GOLD 1265-3FDC-44ED-1538
 /// @file
 /// Values used only by the tests of the flash map.
 #pragma once

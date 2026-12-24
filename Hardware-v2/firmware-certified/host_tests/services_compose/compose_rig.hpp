@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DF7C-D71E-5A47-D14E
+// uses-cert: stamp-file GOLD 5EA5-8E4D-B305-1BB4
 /// @file
 /// The stores of the radio over fakes, as the composition builds them.
 #pragma once
@@ -13,7 +13,7 @@
 namespace compose_test {
 
 /// Station list with its migration, watched, and the playback memory.
-// uses-cert: stamp GOLD 2E11-57EC-A617-FABD
+// uses-cert: stamp GOLD B450-BE67-111D-D752
 struct StoreRig {
     /// The NVS of the services.
     RecordingStore kv;

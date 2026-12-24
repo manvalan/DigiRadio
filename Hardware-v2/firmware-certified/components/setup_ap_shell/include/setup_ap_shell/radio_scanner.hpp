@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3A50-E3EC-B342-4271
+// uses-cert: stamp-file GOLD BEDF-6EAB-EEDC-4823
 /// @file
 /// The scan of the radio, bounded in time, one at a time.
 #pragma once
@@ -11,7 +11,7 @@ namespace setup_ap_shell {
 
 /// Starts a scan, waits for its end and gives it up at the limit: a radio
 /// that never answers cannot hold the caller.
-// uses-cert: stamp GOLD 88BA-9C29-898B-4574
+// uses-cert: stamp GOLD 2B5E-2170-7C10-B6E2
 class RadioScanner final : public setup_ap::IScanDriver {
 public:
     /// The seam and the turn of the radio scan must outlive the scanner.

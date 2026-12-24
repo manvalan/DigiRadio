@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 568B-DAC6-0C12-AA6C
+// uses-cert: stamp-file GOLD D034-8308-A966-8811
 /// @file
 /// ESP-IDF implementation of one UART port.
 #pragma once
@@ -16,11 +16,11 @@ namespace platform_shell {
 
 /// One UART port whose ESP-IDF driver the caller has already installed.
 /// Compiled for the target only.
-// uses-cert: stamp GOLD 6B43-6A27-82C7-196A
+// uses-cert: stamp GOLD 5910-2D0B-BD6A-DDC4
 class IdfUart final : public platform::IUart {
 public:
     /// Names the port without touching the hardware.
-    // uses-cert: stamp GOLD 5D78-56F2-072E-B15C
+    // uses-cert: stamp GOLD DDC5-7A01-55B9-5BBC
     explicit IdfUart(platform::UartPortId port) noexcept : port_{port} {}
 
     /// Queues the bytes for sending. Returns how many were taken.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DA4C-C7A4-C28B-D8A0
+// uses-cert: stamp-file GOLD 8A6C-602C-40F9-A7BD
 /// @file
 /// The saved stations: gate, loaded list, body, one call of the store, answer.
 
@@ -28,7 +28,7 @@ constexpr Route kChangeRoute{boot::HttpMethod::Post,
 
 /// The answer that stops a request before its body: the shared refusals,
 /// then 503 while the saved list is not loaded.
-// uses-cert: stamp GOLD 9899-90E1-E361-1F7F
+// uses-cert: stamp GOLD 481B-BC22-38CB-F148
 std::optional<boot::HttpResponse> stopOf(const boot::HttpRequest &request,
     const Route &route, const ICommandGate &gate,
     const svc::IStationStore &stations)
@@ -41,7 +41,7 @@ std::optional<boot::HttpResponse> stopOf(const boot::HttpRequest &request,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 472D-4F7A-9074-3043
+// uses-cert: stamp GOLD C6F8-E135-6C91-E9E7
 boot::HttpResponse StationsEndpoint::handle(const boot::HttpRequest &request)
 {
     if (request.method == boot::HttpMethod::Post) {
@@ -50,7 +50,7 @@ boot::HttpResponse StationsEndpoint::handle(const boot::HttpRequest &request)
     return read(request);
 }
 
-// uses-cert: stamp GOLD 46E6-D8C5-6FD6-D2A5
+// uses-cert: stamp GOLD 804B-1BA3-7702-797F
 boot::HttpResponse StationsEndpoint::read(
     const boot::HttpRequest &request) const
 {
@@ -61,7 +61,7 @@ boot::HttpResponse StationsEndpoint::read(
     return okResponse(serializeStations(stations_.list()));
 }
 
-// uses-cert: stamp GOLD DB79-4421-F337-D3E0
+// uses-cert: stamp GOLD E071-8374-86F2-CF4E
 boot::HttpResponse StationsEndpoint::save(const boot::HttpRequest &request)
 {
     if (const auto stop =
@@ -80,7 +80,7 @@ boot::HttpResponse StationsEndpoint::save(const boot::HttpRequest &request)
     return okResponse(statusAnswer(tokens::kSaved));
 }
 
-// uses-cert: stamp GOLD 9D26-503E-DB58-2F31
+// uses-cert: stamp GOLD 2CDF-D024-F095-EDBA
 boot::HttpResponse StationRemoveEndpoint::handle(
     const boot::HttpRequest &request)
 {
@@ -104,7 +104,7 @@ boot::HttpResponse StationRemoveEndpoint::handle(
     return okResponse(statusAnswer(tokens::kRemoved));
 }
 
-// uses-cert: stamp GOLD 424B-8FB7-9E75-D9E8
+// uses-cert: stamp GOLD 986C-3783-555C-27BA
 boot::HttpResponse StationReorderEndpoint::handle(
     const boot::HttpRequest &request)
 {

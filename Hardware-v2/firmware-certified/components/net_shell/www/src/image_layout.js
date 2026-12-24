@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4269-0627-BBC1-D91B
+// uses-cert: stamp-file GOLD C5C9-805A-F7D5-2C4F
 // The structure of an ESP-IDF application image, as the page and the release
 // tool read it from a .bin. The offsets are DR.imageLayout.
 "use strict";
@@ -8,7 +8,7 @@
   const printable = /^[\x20-\x7e]+$/;
 
   // A NUL-terminated printable ASCII text, or null.
-  // uses-cert: stamp GOLD 2602-2783-59D4-F60F
+  // uses-cert: stamp GOLD 5144-643A-00BE-6108
   function readText(image, at) {
     const field = image.subarray(at, at + DR.imageLayout.textBytes);
     const end = field.indexOf(0);
@@ -16,18 +16,18 @@
     return text && printable.test(text) ? text : null;
   }
 
-  // uses-cert: stamp GOLD 19FE-3165-F4B2-8469
+  // uses-cert: stamp GOLD B6C4-C2B4-4F63-9639
   const fail = (message) => {
     throw new DR.UpdateError(message);
   };
 
-  // uses-cert: stamp GOLD DA1B-402F-323F-A1A3
+  // uses-cert: stamp GOLD F1D8-C11F-2996-6067
   const viewOf = (image) =>
     new DataView(image.buffer, image.byteOffset, image.byteLength);
 
   // Where the segment that starts at `at` ends: Infinity when its header is
   // not in the file.
-  // uses-cert: stamp GOLD 2959-DB2F-F076-EB64
+  // uses-cert: stamp GOLD B207-12A9-A739-7544
   function segmentEnd(view, at) {
     const data = at + DR.imageLayout.segmentHeaderBytes;
     return data > view.byteLength ? Infinity :
@@ -35,7 +35,7 @@
   }
 
   // Where the last segment ends, Infinity when they do not fit in the file.
-  // uses-cert: stamp GOLD 250F-A46D-F43E-5248
+  // uses-cert: stamp GOLD A985-3498-D7AA-FF05
   function segmentsEnd(image) {
     const count = image[DR.imageLayout.segmentCountAt];
     if (count === 0 || count > DR.imageLayout.maxSegments) {
@@ -52,7 +52,7 @@
   // Where the appended digest starts, as `esptool image_info` finds it. The
   // file must end right after it: anything more, a signature for one, is
   // refused rather than read as the digest.
-  // uses-cert: stamp GOLD 0BB9-A0FA-15CE-3EFD
+  // uses-cert: stamp GOLD 25B1-1E30-B0BC-86AE
   function digestStart(image) {
     const end = segmentsEnd(image);
     const align = DR.imageLayout.checksumAlign;
@@ -70,7 +70,7 @@
   // The digest ESP-IDF appends to the image, checked against the bytes
   // before it: the one that esp_partition_get_sha256 reports for a running
   // app, and the one an approval names.
-  // uses-cert: stamp GOLD 7AEF-5940-5429-EE01
+  // uses-cert: stamp GOLD FB87-CB9D-EA48-EC88
   function appendedDigest(image) {
     const layout = DR.imageLayout;
     if (image[layout.hashAppendedAt] !== layout.hashAppendedYes) {
@@ -84,7 +84,7 @@
     return stored;
   }
 
-  // uses-cert: stamp GOLD 8821-325A-59D2-9FAF
+  // uses-cert: stamp GOLD 92F4-21D4-B6D2-BAA9
   function isApp(image) {
     const layout = DR.imageLayout;
     if (image.length < layout.descriptorAt + layout.descriptorBytes) {
@@ -98,9 +98,9 @@
   DR.image = Object.freeze({
     isApp,
     appendedDigest,
-    // uses-cert: stamp GOLD B1B9-D435-B782-9212
+    // uses-cert: stamp GOLD 29A0-7ECE-CE9D-2B83
     project: (image) => readText(image, DR.imageLayout.projectAt),
-    // uses-cert: stamp GOLD 2D96-71AF-67E4-8590
+    // uses-cert: stamp GOLD DF2E-2663-DF9E-452A
     version: (image) => readText(image, DR.imageLayout.versionAt),
   });
 }

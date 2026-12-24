@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 515E-AD4E-6153-579C
+// uses-cert: stamp-file GOLD 4CCC-1AC9-93C7-BBCF
 /// @file
 /// One round from the sources of the time to the sink.
 
@@ -6,14 +6,14 @@
 
 namespace svc {
 
-// uses-cert: stamp GOLD 3900-2F64-A81E-B8DE
+// uses-cert: stamp GOLD E5E9-B422-D054-E810
 TimeSync::TimeSync(std::span<const ITimeSource* const> sources,
                    ITimeSink& sink)
     : sources_(sources), sink_(sink)
 {
 }
 
-// uses-cert: stamp GOLD ED39-F6A4-2D2F-5801
+// uses-cert: stamp GOLD E352-DAFD-45EE-C760
 void TimeSync::step()
 {
     for (const ITimeSource* source : sources_) {

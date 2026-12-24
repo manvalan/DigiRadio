@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5169-2D34-1F49-5D9C
+// uses-cert: stamp-file GOLD 063E-74D5-251A-DED3
 /// @file
 /// Measure of one level meter of the running program.
 
@@ -17,7 +17,7 @@ namespace dsp {
 namespace {
 
 /// The middle value, or the mean of the two middle ones; sorts the levels.
-// uses-cert: stamp GOLD 673C-F011-49E0-FC10
+// uses-cert: stamp GOLD D2DD-0438-5835-0956
 core::Level<core::ddBFS> medianOf(std::span<core::Level<core::ddBFS>> levels)
 {
     std::ranges::sort(levels);
@@ -28,7 +28,7 @@ core::Level<core::ddBFS> medianOf(std::span<core::Level<core::ddBFS>> levels)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 8878-8958-D8D8-6CE1
+// uses-cert: stamp GOLD 6DF1-2EDB-008C-4E53
 std::expected<core::Level<core::ddBFS>, DspError> LevelMeter::read(
     MeterId meter, PhaseSpread spread)
 {
@@ -48,7 +48,7 @@ std::expected<core::Level<core::ddBFS>, DspError> LevelMeter::read(
 }
 
 /// The level of the word the meter cell holds now.
-// uses-cert: stamp GOLD E2CF-6EFA-92FB-B42F
+// uses-cert: stamp GOLD B078-3BCB-BBAD-1CEE
 std::expected<core::Level<core::ddBFS>, DspError> LevelMeter::readOnce(
     MeterId meter) const
 {

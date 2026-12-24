@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2DB1-1378-1C91-4956
+// uses-cert: stamp-file GOLD 9D55-579B-1229-F88B
 /// @file
 /// The 8.24 words of a biquad as the cells of an EQ stage hold them.
 
@@ -17,7 +17,7 @@ namespace dsp {
 namespace {
 
 /// The 8.24 word of a coefficient; refuses one that reaches a limit.
-// uses-cert: stamp GOLD 1B2B-EF72-6A92-3964
+// uses-cert: stamp GOLD A8C4-113C-B7ED-A6E3
 std::expected<std::int32_t, DspError> exactWord(double coefficient)
 {
     using Limits = std::numeric_limits<std::int32_t>;
@@ -30,7 +30,7 @@ std::expected<std::int32_t, DspError> exactWord(double coefficient)
 
 /// True when both poles are inside the unit circle, judged on the words the
 /// core will run: |a2| < 1 and |a1| < 1 - a2, the feedback being added.
-// uses-cert: stamp GOLD 4343-70D4-6BA8-4ED3
+// uses-cert: stamp GOLD 13BF-77E7-487D-5D63
 bool stable(const EqWords& words)
 {
     constexpr std::int64_t kOne = std::int64_t{1} << kFixedFractionBits;
@@ -41,7 +41,7 @@ bool stable(const EqWords& words)
 
 }  // namespace
 
-// uses-cert: stamp GOLD DC5D-4023-35A0-563E
+// uses-cert: stamp GOLD 339E-35A4-E115-7045
 std::expected<EqWords, DspError> eqWords(const Biquad& filter)
 {
     std::array<double, kEqCoefficientCount> ordered{};

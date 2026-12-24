@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ADDC-024A-02FA-399E
+// uses-cert: stamp-file GOLD 0F6D-CB5B-6394-1422
 /// @file
 /// Fake HTTP server seam of the boot-shell tests. Routes are kept in a list;
 /// a request delivered by a test reaches the handler of its route, as the
@@ -21,7 +21,7 @@
 namespace boot_shell_test {
 
 /// Everything one fake request holds: its body, the reads and the answer.
-// uses-cert: stamp GOLD 56EB-7860-2B09-F2A5
+// uses-cert: stamp GOLD C7EE-73D1-4DCF-F41A
 struct ExchangeState {
     /// Body the request carries.
     std::string body;
@@ -46,7 +46,7 @@ struct ExchangeState {
 };
 
 /// The calls that built an answer, in order, and the faults of its stream.
-// uses-cert: stamp GOLD EF5D-D3EF-DF35-0E5D
+// uses-cert: stamp GOLD 501E-E442-2A39-4D98
 struct StreamRecord {
     /// One entry per call, such as "type:image/png" or "chunk:ab".
     std::vector<std::string> calls;
@@ -59,7 +59,7 @@ struct StreamRecord {
 };
 
 /// One request as the fake server holds it.
-// uses-cert: stamp GOLD 208D-DB21-4588-2EA1
+// uses-cert: stamp GOLD 12A3-F04F-881B-ACBC
 class FakeHttpExchange final : public boot_shell::IEspHttpExchange {
 public:
     /// Starts a request whose body is the given text.
@@ -102,7 +102,7 @@ public:
 };
 
 /// Failures the fake server returns for each call.
-// uses-cert: stamp GOLD 2D8B-57D7-FE01-FAC2
+// uses-cert: stamp GOLD 6E75-7D90-8CC8-8F6E
 struct HttpFaults {
     /// Code returned by start.
     boot_shell::EspCode start = boot_shell::kEspOk;
@@ -112,7 +112,7 @@ struct HttpFaults {
 };
 
 /// Everything the tests set and read on the fake HTTP seam.
-// uses-cert: stamp GOLD 09C8-EFFB-9A83-246A
+// uses-cert: stamp GOLD F0EF-4029-536C-EFC5
 struct HttpState {
     /// Failures of the calls.
     HttpFaults faults;
@@ -124,7 +124,7 @@ struct HttpState {
     std::uint16_t port = 0;
 
     /// Route of every registered handler, with its path and method.
-    // uses-cert: stamp GOLD 3A58-9ABC-6224-CE48
+    // uses-cert: stamp GOLD 8992-9738-39B9-0D4B
     struct Route {
         /// Path the route serves.
         std::string path;
@@ -141,7 +141,7 @@ struct HttpState {
 };
 
 /// HTTP server seam backed by an HttpState.
-// uses-cert: stamp GOLD 2616-D37C-0D26-CA55
+// uses-cert: stamp GOLD 7100-0992-1FDF-7FF8
 class FakeEspHttpApi final : public boot_shell::IEspHttpApi {
 public:
     /// Everything the tests set and read on this fake.

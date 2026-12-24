@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 64ED-08B1-AFA7-D259
+// uses-cert: stamp-file GOLD 3019-88BC-DC53-BDCB
 /// @file
 /// The read of the release site, as a job of the long worker.
 #pragma once
@@ -21,7 +21,7 @@ namespace composition {
 /// Reads the manifest once per run and keeps what it found in an atomic
 /// cell. The confirm task and the HTTP server read the cell, and never wait
 /// for the network. Once the outcome settles, a run does nothing.
-// uses-cert: stamp GOLD 9502-976D-7170-86E5
+// uses-cert: stamp GOLD A99C-815A-E14F-8A86
 class SiteReadJob final : public net_shell::IBackgroundJob,
                           public boot::IImageApproval,
                           public api::ISiteApprovalStatus {

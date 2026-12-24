@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A3BF-F96B-8850-5F2E
+// uses-cert: stamp-file GOLD E69A-8329-DEF2-EC1B
 /// @file
 /// Time to empty or to full, from the charge and the rate of the gauge.
 
@@ -14,7 +14,7 @@ namespace power {
 namespace {
 
 /// Which way the time runs for this rate and input; nothing for none.
-// uses-cert: stamp GOLD EE95-0797-6258-B88D
+// uses-cert: stamp GOLD E77D-EB70-D119-481A
 std::optional<RuntimeKind> kindOf(
     ChargeRate rate, std::optional<VbusPresence> input) noexcept
 {
@@ -31,7 +31,7 @@ std::optional<RuntimeKind> kindOf(
 }
 
 /// The charge between the level and the end, in SOC steps; never below 0.
-// uses-cert: stamp GOLD F442-9C02-F4E6-F091
+// uses-cert: stamp GOLD 71B4-E74D-6B40-8B3C
 std::int64_t stepsLeft(RuntimeKind kind, StateOfCharge charge) noexcept
 {
     const std::int64_t end = (kind == RuntimeKind::ToEmpty
@@ -46,7 +46,7 @@ std::int64_t stepsLeft(RuntimeKind kind, StateOfCharge charge) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 7FF1-4051-DB5F-D5C9
+// uses-cert: stamp GOLD F9A7-92AC-BEA9-812A
 std::optional<BatteryRuntime> batteryRuntime(
     const BatteryLevel& level, std::optional<VbusPresence> input) noexcept
 {

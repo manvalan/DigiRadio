@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 154F-8D70-5EDC-67AE
+// uses-cert: stamp-file GOLD 47D6-6BC4-228D-F5E3
 /// @file
 /// Host tests of the seek, from the command to the published data.
 
@@ -16,9 +16,9 @@ using radio::ScanState;
 constexpr radio::ScanRequest kSeekUp{.kind = radio::ScanKind::Seek};
 
 /// A rig with three stations.
-// uses-cert: stamp GOLD FEF1-F78E-4518-A695
+// uses-cert: stamp GOLD 3F5B-EC8D-FE00-5A41
 struct Rig : radio_test::ScanServiceRig {
-    // uses-cert: stamp GOLD E232-8B9E-4A36-41FC
+    // uses-cert: stamp GOLD 2288-8526-502F-899C
     Rig()
     {
         band.air(radio_test::kLowStation);
@@ -27,14 +27,14 @@ struct Rig : radio_test::ScanServiceRig {
     }
 
     /// The frequency of the station the seek ended on, in kHz.
-    // uses-cert: stamp GOLD CEE1-F790-1B04-A25D
+    // uses-cert: stamp GOLD 83C9-A83F-B12B-13BF
     std::int32_t reached() const
     {
         return station(0)->frequency.frequency().value();
     }
 };
 
-// uses-cert: stamp GOLD 35F9-4B22-228B-00A7
+// uses-cert: stamp GOLD 3567-C9C7-FFD1-225D
 TEST(ScanSeek, stopsOnTheNextStation)
 {
     Rig rig;
@@ -46,7 +46,7 @@ TEST(ScanSeek, stopsOnTheNextStation)
     EXPECT_EQ(rig.reached(), radio_test::kLowStationKhz);
 }
 
-// uses-cert: stamp GOLD 866D-A1EC-0BEB-772D
+// uses-cert: stamp GOLD 178B-1533-C296-7B42
 TEST(ScanSeek, goesOnFromTheTunedStation)
 {
     Rig rig;
@@ -59,7 +59,7 @@ TEST(ScanSeek, goesOnFromTheTunedStation)
     EXPECT_EQ(rig.reached(), radio_test::kMidStationKhz);
 }
 
-// uses-cert: stamp GOLD 7719-79A6-D4D0-ACDE
+// uses-cert: stamp GOLD 77DB-6D49-C581-D9A5
 TEST(ScanSeek, failsOnAnEmptyBand)
 {
     radio_test::ScanServiceRig rig;
@@ -70,7 +70,7 @@ TEST(ScanSeek, failsOnAnEmptyBand)
     EXPECT_EQ(rig.report().state, ScanState::Failed);
 }
 
-// uses-cert: stamp GOLD 8D46-2A34-A55D-0F8E
+// uses-cert: stamp GOLD 8996-003F-52C3-6981
 TEST(ScanSeek, abortsWhenItsTimeEnds)
 {
     Rig rig;
@@ -85,7 +85,7 @@ TEST(ScanSeek, abortsWhenItsTimeEnds)
     EXPECT_TRUE(rig.band.reachedStc());
 }
 
-// uses-cert: stamp GOLD 916A-BB0C-7FEB-D98C
+// uses-cert: stamp GOLD 420F-1C11-6B41-4F00
 TEST(ScanSeek, startsFmFromDab)
 {
     Rig rig;
@@ -98,7 +98,7 @@ TEST(ScanSeek, startsFmFromDab)
     EXPECT_EQ(rig.base.service.health().chip.band, radio::Band::Fm);
 }
 
-// uses-cert: stamp GOLD 11F1-27B7-C815-D786
+// uses-cert: stamp GOLD F140-11F7-EB30-0D6B
 TEST(ScanSeek, givesWayToATuneOfTheUser)
 {
     Rig rig;
@@ -112,7 +112,7 @@ TEST(ScanSeek, givesWayToATuneOfTheUser)
     EXPECT_EQ(rig.report().state, ScanState::Failed);
 }
 
-// uses-cert: stamp GOLD 3AFC-EB94-0F9D-22FD
+// uses-cert: stamp GOLD 4012-882F-3198-1B12
 TEST(ScanSeek, refusesASecondOperationAndACalibration)
 {
     Rig rig;
@@ -126,7 +126,7 @@ TEST(ScanSeek, refusesASecondOperationAndACalibration)
     EXPECT_TRUE(calibration.calibration.has_value());
 }
 
-// uses-cert: stamp GOLD 8AFB-1898-8B0F-2446
+// uses-cert: stamp GOLD 1E95-468D-F46D-AEEA
 TEST(ScanSeek, endsWithoutTheBusWhenTheAnalogSideDrops)
 {
     Rig rig;
@@ -142,7 +142,7 @@ TEST(ScanSeek, endsWithoutTheBusWhenTheAnalogSideDrops)
     EXPECT_EQ(rig.report().state, ScanState::Failed);
 }
 
-// uses-cert: stamp GOLD BFC0-0ABA-287D-69DA
+// uses-cert: stamp GOLD 0A62-EC5A-B2FA-B69A
 TEST(ScanSeek, endsWhenTheChipIsShutDown)
 {
     Rig rig;

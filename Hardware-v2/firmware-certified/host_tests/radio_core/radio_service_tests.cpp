@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4886-973C-CB3A-2C30
+// uses-cert: stamp-file GOLD 6D1A-1E9D-45D4-E4EC
 /// @file
 /// Host tests of the radio service: boot, analog side and store.
 
@@ -21,7 +21,7 @@ using radio_test::StoreSetup;
 const radio::RadioCommand kBootFm = radio::command::Boot{radio::Band::Fm};
 
 /// The command failed for this reason.
-// uses-cert: stamp GOLD 5819-A490-7B7C-ED35
+// uses-cert: stamp GOLD 3B78-50D8-D511-CC4C
 void expectError(const radio::CommandStatus& status, radio::RadioError error)
 {
     ASSERT_FALSE(status.outcome.has_value());
@@ -29,7 +29,7 @@ void expectError(const radio::CommandStatus& status, radio::RadioError error)
 }
 
 /// The FM command of the tests.
-// uses-cert: stamp GOLD 5CA2-AD8E-78DD-0691
+// uses-cert: stamp GOLD 4E47-8720-FBC1-AC1B
 radio::RadioCommand tuneFm()
 {
     return radio::command::TuneFm{
@@ -37,7 +37,7 @@ radio::RadioCommand tuneFm()
 }
 
 /// The DAB command of the tests.
-// uses-cert: stamp GOLD D037-FB4E-F89C-9035
+// uses-cert: stamp GOLD 1C40-B76E-8731-581B
 radio::RadioCommand tuneDab()
 {
     return radio::command::TuneDab{
@@ -52,7 +52,7 @@ const std::vector<std::uint32_t> kBootOpcodes = {
     radio_test::kSeenBoot,     radio_test::kSeenSysState};
 
 /// The opcodes followed by more.
-// uses-cert: stamp GOLD DF32-5E32-DD7A-584F
+// uses-cert: stamp GOLD 46F9-B809-36D2-5102
 std::vector<std::uint32_t> then(std::vector<std::uint32_t> sent,
                                 std::initializer_list<std::uint32_t> more)
 {
@@ -61,7 +61,7 @@ std::vector<std::uint32_t> then(std::vector<std::uint32_t> sent,
 }
 
 /// The boot of one band: the load, then one SET_PROPERTY per planned one.
-// uses-cert: stamp GOLD CF09-99EF-1741-79D4
+// uses-cert: stamp GOLD 7534-19FE-147C-B19B
 std::vector<std::uint32_t> bootOf(radio::Band band)
 {
     std::vector<std::uint32_t> sent = kBootOpcodes;
@@ -73,7 +73,7 @@ std::vector<std::uint32_t> bootOf(radio::Band band)
 }  // namespace
 
 /// Before any command: analog as read, store inspected, nothing booted.
-// uses-cert: stamp GOLD 764D-37DB-3F4C-7CD5
+// uses-cert: stamp GOLD 85AC-D520-829B-F2C8
 TEST(RadioService, PublishesTheStoreAtConstruction)
 {
     const ServiceRig rig;
@@ -86,7 +86,7 @@ TEST(RadioService, PublishesTheStoreAtConstruction)
 }
 
 /// Boot runs the firmware and the health shows band and time.
-// uses-cert: stamp GOLD 08A2-1C71-A177-C8A4
+// uses-cert: stamp GOLD 552D-BCC2-A76E-BC2D
 TEST(RadioService, BootShowsInTheHealth)
 {
     ServiceRig rig;
@@ -100,7 +100,7 @@ TEST(RadioService, BootShowsInTheHealth)
 }
 
 /// With the analog side off the chip is never touched.
-// uses-cert: stamp GOLD 53CC-D3EE-6D74-1705
+// uses-cert: stamp GOLD 397D-1B60-6871-9D1A
 TEST(RadioService, AnalogOffUsesNoBus)
 {
     ServiceRig rig;
@@ -114,7 +114,7 @@ TEST(RadioService, AnalogOffUsesNoBus)
 }
 
 /// Losing the analog side holds the chip and forgets the boot.
-// uses-cert: stamp GOLD 4471-8A19-E803-4397
+// uses-cert: stamp GOLD 4EE1-F312-A014-CC71
 TEST(RadioService, AnalogDroppingInvalidatesTheBoot)
 {
     ServiceRig rig;
@@ -134,7 +134,7 @@ TEST(RadioService, AnalogDroppingInvalidatesTheBoot)
 
 /// A power cycle that no command saw still loses the chip: it is held in
 /// reset and forgotten before the next command runs.
-// uses-cert: stamp GOLD 7FAA-3CE0-D884-658F
+// uses-cert: stamp GOLD CDB4-78A4-388E-0EC3
 TEST(RadioService, APowerCycleBetweenCommandsForgetsTheBoot)
 {
     ServiceRig rig;
@@ -150,7 +150,7 @@ TEST(RadioService, APowerCycleBetweenCommandsForgetsTheBoot)
 }
 
 /// The next tune after a power cycle boots again and sends the plan.
-// uses-cert: stamp GOLD E989-8547-A046-E480
+// uses-cert: stamp GOLD B5CB-21C6-0365-EE8A
 TEST(RadioService, APowerCycleMakesTheNextTuneBootAgain)
 {
     ServiceRig rig;
@@ -165,7 +165,7 @@ TEST(RadioService, APowerCycleMakesTheNextTuneBootAgain)
 }
 
 /// Shutdown works with the analog side off too.
-// uses-cert: stamp GOLD 28AF-84C0-C3C2-5E83
+// uses-cert: stamp GOLD 33FC-B5A5-C2A1-7952
 TEST(RadioService, ShutdownHoldsTheChip)
 {
     ServiceRig rig;
@@ -177,7 +177,7 @@ TEST(RadioService, ShutdownHoldsTheChip)
 }
 
 /// An erased store: ImageMissing, the chip and RSTB left alone.
-// uses-cert: stamp GOLD 935C-F9E6-2E16-46C3
+// uses-cert: stamp GOLD 296B-939A-0B6D-D586
 TEST(RadioService, AbsentStoreIsImageMissing)
 {
     ServiceRig rig{StoreSetup::Erased};
@@ -189,7 +189,7 @@ TEST(RadioService, AbsentStoreIsImageMissing)
 }
 
 /// A damaged image blocks its band only, chip and RSTB left alone.
-// uses-cert: stamp GOLD AA8C-8D1F-7835-8B8C
+// uses-cert: stamp GOLD E585-6B4F-F18C-2743
 TEST(RadioService, ADamagedImageBlocksItsBand)
 {
     ServiceRig rig{StoreSetup::BadDab};
@@ -200,7 +200,7 @@ TEST(RadioService, ADamagedImageBlocksItsBand)
 }
 
 /// An FM image that cannot be loaded leaves DAB working.
-// uses-cert: stamp GOLD 80AD-7793-57AF-83FE
+// uses-cert: stamp GOLD D1C0-9541-CB0B-283E
 TEST(RadioService, ADamagedFmImageLeavesDab)
 {
     for (const auto setup : {StoreSetup::BadFm, StoreSetup::UnalignedFm}) {
@@ -212,7 +212,7 @@ TEST(RadioService, ADamagedFmImageLeavesDab)
 }
 
 /// Both bands need the ROM patch.
-// uses-cert: stamp GOLD DEB0-5623-F9CB-C49A
+// uses-cert: stamp GOLD E8CF-F7D8-9001-D129
 TEST(RadioService, ADamagedPatchBlocksBothBands)
 {
     ServiceRig rig{StoreSetup::BadPatch};
@@ -224,7 +224,7 @@ TEST(RadioService, ADamagedPatchBlocksBothBands)
 }
 
 /// From cold, tuning FM boots FM first and then tunes.
-// uses-cert: stamp GOLD 9D79-13B1-DA20-7AA9
+// uses-cert: stamp GOLD 91F6-0971-DA30-83E8
 TEST(RadioService, TuneFmFromColdBootsThenTunes)
 {
     ServiceRig rig;
@@ -242,7 +242,7 @@ TEST(RadioService, TuneFmFromColdBootsThenTunes)
 }
 
 /// Changing band reboots, and the frequency list goes once per boot.
-// uses-cert: stamp GOLD EA2A-2DF5-1B08-11F8
+// uses-cert: stamp GOLD 737F-BEAC-438C-DA29
 TEST(RadioService, SwitchingToDabRebootsAndSendsThePlanOnce)
 {
     ServiceRig rig;
@@ -260,7 +260,7 @@ TEST(RadioService, SwitchingToDabRebootsAndSendsThePlanOnce)
 }
 
 /// The health follows the band: the FM measure goes, the DAB one comes.
-// uses-cert: stamp GOLD 0154-C247-E472-D20C
+// uses-cert: stamp GOLD 30FB-836E-D47B-CB8A
 TEST(RadioService, DabHealthReplacesTheFmMeasure)
 {
     ServiceRig rig;
@@ -273,7 +273,7 @@ TEST(RadioService, DabHealthReplacesTheFmMeasure)
 }
 
 /// After a shutdown the next DAB tune sends the list again.
-// uses-cert: stamp GOLD AD63-B1A6-095A-3BF1
+// uses-cert: stamp GOLD B57D-2358-53F0-56D6
 TEST(RadioService, ANewBootSendsThePlanAgain)
 {
     ServiceRig rig;

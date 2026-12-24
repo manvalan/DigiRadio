@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B97D-B202-C532-E613
+// uses-cert: stamp-file GOLD 48D9-FF98-788D-3A11
 /// @file
 /// Values of the FM properties that carry a range or a layout.
 #pragma once
@@ -17,12 +17,12 @@
 namespace radio {
 
 /// Limits of the FM seek.
-// uses-cert: stamp GOLD 4B3C-7559-CD49-B27C
+// uses-cert: stamp GOLD 94D2-EFAE-5D2C-EEA0
 class FmSeekBand {
 public:
     /// Accepts two limits of the FM band, on the grid of the chip, the
     /// first below the second; BadArgument otherwise.
-    // uses-cert: stamp GOLD DD90-984C-1B27-BAEF
+    // uses-cert: stamp GOLD 4BC4-5A1E-888F-9152
     [[nodiscard]] static constexpr RadioResult<FmSeekBand> make(
         KiloHertz bottom, KiloHertz top) noexcept
     {
@@ -33,25 +33,25 @@ public:
     }
 
     /// Lower limit.
-    // uses-cert: stamp GOLD 7C80-1154-AE5A-661A
+    // uses-cert: stamp GOLD 0B37-7923-6F79-EF79
     [[nodiscard]] constexpr KiloHertz bottom() const noexcept
     {
         return bottom_;
     }
 
     /// Upper limit.
-    // uses-cert: stamp GOLD 0A2B-5C75-3A71-9A2C
+    // uses-cert: stamp GOLD 1749-5290-0EC8-7A00
     [[nodiscard]] constexpr KiloHertz top() const noexcept { return top_; }
 
 private:
-    // uses-cert: stamp GOLD CD8F-ECC4-7B38-9580
+    // uses-cert: stamp GOLD 8290-A28C-6267-75EB
     constexpr FmSeekBand(KiloHertz bottom, KiloHertz top) noexcept
         : bottom_(bottom), top_(top)
     {
     }
 
     /// True inside the band and on the grid of the chip.
-    // uses-cert: stamp GOLD D823-C8F4-505D-9FFE
+    // uses-cert: stamp GOLD E7B0-04BF-F92E-77AA
     [[nodiscard]] static constexpr bool isLimit(KiloHertz limit) noexcept
     {
         return limit.value() >= kFmBandBottomKhz &&
@@ -64,11 +64,11 @@ private:
 };
 
 /// Step of the FM seek.
-// uses-cert: stamp GOLD 6C85-F9DB-A45B-0F21
+// uses-cert: stamp GOLD 394E-1B4A-DFF3-0A00
 class FmSeekSpacing {
 public:
     /// Accepts 50, 100 or 200 kHz; BadArgument otherwise.
-    // uses-cert: stamp GOLD 395F-40FB-1E8C-2157
+    // uses-cert: stamp GOLD 4A9F-887C-4965-44DE
     [[nodiscard]] static constexpr RadioResult<FmSeekSpacing> make(
         KiloHertz step) noexcept
     {
@@ -80,22 +80,22 @@ public:
     }
 
     /// The step.
-    // uses-cert: stamp GOLD D664-1B42-3F5B-2AEF
+    // uses-cert: stamp GOLD 47F6-1924-F4BA-39CF
     [[nodiscard]] constexpr KiloHertz step() const noexcept { return step_; }
 
 private:
-    // uses-cert: stamp GOLD F0E9-0E62-D00A-C697
+    // uses-cert: stamp GOLD EC7A-D197-F99D-E78D
     constexpr explicit FmSeekSpacing(KiloHertz step) noexcept : step_(step) {}
 
     KiloHertz step_;
 };
 
 /// RDS decoder on, with the block errors it accepts.
-// uses-cert: stamp GOLD A91D-1137-8054-582E
+// uses-cert: stamp GOLD B757-B250-48B4-B88D
 class RdsConfig {
 public:
     /// Tolerance of block B and of blocks C and D.
-    // uses-cert: stamp GOLD 5FDC-7F3C-01FE-D36D
+    // uses-cert: stamp GOLD CD56-9FC8-1267-98DC
     [[nodiscard]] static constexpr RdsConfig make(
         RdsBlockTolerance blockB, RdsBlockTolerance blocksCd) noexcept
     {
@@ -106,14 +106,14 @@ public:
     }
 
     /// Code of FM_RDS_CONFIG.
-    // uses-cert: stamp GOLD ACAB-52DF-4B81-61DC
+    // uses-cert: stamp GOLD FB5D-4EA8-FCA1-B2ED
     [[nodiscard]] constexpr std::uint16_t code() const noexcept
     {
         return code_;
     }
 
 private:
-    // uses-cert: stamp GOLD 8185-1E2E-39C6-7160
+    // uses-cert: stamp GOLD 6D12-6329-7594-2165
     constexpr explicit RdsConfig(std::uint16_t code) noexcept : code_(code)
     {
     }
@@ -122,11 +122,11 @@ private:
 };
 
 /// RDS groups received before the chip raises the RDS interrupt.
-// uses-cert: stamp GOLD 320C-E9C7-E076-8ABA
+// uses-cert: stamp GOLD 5526-80EE-E18C-E335
 class RdsFifoDepth {
 public:
     /// Refuses zero, which disables RDS reception.
-    // uses-cert: stamp GOLD 2A13-CB1A-33C4-71D1
+    // uses-cert: stamp GOLD 53CE-1DB2-4C23-05DA
     [[nodiscard]] static constexpr RadioResult<RdsFifoDepth> make(
         std::uint8_t groups) noexcept
     {
@@ -137,14 +137,14 @@ public:
     }
 
     /// Number of groups.
-    // uses-cert: stamp GOLD D87E-009E-5661-7B00
+    // uses-cert: stamp GOLD FD70-765A-C9E8-8E68
     [[nodiscard]] constexpr std::uint8_t groups() const noexcept
     {
         return groups_;
     }
 
 private:
-    // uses-cert: stamp GOLD 33DE-BF04-31E6-654B
+    // uses-cert: stamp GOLD 6B72-5B17-D999-90B0
     constexpr explicit RdsFifoDepth(std::uint8_t groups) noexcept
         : groups_(groups)
     {
@@ -154,14 +154,14 @@ private:
 };
 
 /// RSSI a station needs to count as valid.
-// uses-cert: stamp GOLD 1790-E2AD-5100-41B2
+// uses-cert: stamp GOLD 19CD-601F-46F0-2B98
 struct FmValidRssi {
     /// Threshold.
     DbMicroVolt threshold;
 };
 
 /// SNR a station needs to count as valid.
-// uses-cert: stamp GOLD 12DB-92BD-2914-53AF
+// uses-cert: stamp GOLD 4F65-EC87-D625-3092
 struct FmValidSnr {
     /// Threshold.
     Decibel threshold;

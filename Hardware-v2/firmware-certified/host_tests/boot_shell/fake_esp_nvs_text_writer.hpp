@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6208-B895-3006-4520
+// uses-cert: stamp-file GOLD C6FF-44C8-49EF-3DA6
 /// @file
 /// Fake of the NVS text seam: it stores into the fake NVS and logs.
 #pragma once
@@ -14,7 +14,7 @@
 namespace boot_shell_test {
 
 /// What the tests set and read on the fake text seam.
-// uses-cert: stamp GOLD 04FB-53E9-F9AC-4E73
+// uses-cert: stamp GOLD BC4F-D213-BE5A-162D
 struct NvsTextState {
     /// Key whose store fails; empty for none.
     std::string failingKey;
@@ -27,18 +27,18 @@ struct NvsTextState {
 };
 
 /// Stores the texts where the fake NVS reads them.
-// uses-cert: stamp GOLD 3AF2-DAF3-BBAC-3F8D
+// uses-cert: stamp GOLD 0F8C-489A-F913-4C96
 class FakeEspNvsTextWriter final : public boot_shell::IEspNvsTextWriter {
 public:
     /// Writes into the maps of the given fake.
-    // uses-cert: stamp GOLD EA27-08CA-1168-BF1D
+    // uses-cert: stamp GOLD 3E36-C2FC-9E1C-E543
     explicit FakeEspNvsTextWriter(FakeEspNvsApi& nvs) : nvs_(nvs) {}
 
     /// Everything the tests set and read on this fake.
     NvsTextState state;
 
     /// Stores the text under the namespace of the session.
-    // uses-cert: stamp GOLD 3C11-5AAA-EE6D-A4E2
+    // uses-cert: stamp GOLD A5A7-84FA-2C61-C0DC
     [[nodiscard]] boot_shell::EspResult<void> setString(
         boot_shell::NvsSessionId session, const char* key,
         const char* text) override
@@ -54,7 +54,7 @@ public:
 
 private:
     /// Logs the call and what had been committed before it.
-    // uses-cert: stamp GOLD 1487-2898-D47C-F5CE
+    // uses-cert: stamp GOLD E8E7-B80D-E18B-F1B3
     void note(const char* key)
     {
         state.keys.emplace_back(key);

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E50C-D279-04DD-E218
+// uses-cert: stamp-file GOLD F548-972B-6441-F05E
 /// @file
 /// Seam over the salted hash of the password (PBKDF2-HMAC-SHA256).
 #pragma once
@@ -22,7 +22,7 @@ enum class HashError {
 
 /// Derives the salted hash of a maintenance password. The real one forwards
 /// to the crypto library; tests use a fake.
-// uses-cert: stamp GOLD 8A1B-B67C-A93D-D6E5
+// uses-cert: stamp GOLD B8B6-350A-99A7-B6EB
 class IPasswordHasher {
 public:
     /// Lets the concrete hasher release its resources.

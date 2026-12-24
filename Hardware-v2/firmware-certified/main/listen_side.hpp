@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5AA5-7079-2B61-F8F9
+// uses-cert: stamp-file GOLD D841-1D04-68F3-47DE
 /// @file
 /// The listening commands with the analog domain off: the switch-on, and the
 /// preference stored once it has come up.
@@ -16,7 +16,7 @@
 namespace firmware {
 
 /// What the listening side is built over. All of it outlives the side.
-// uses-cert: stamp GOLD A458-9B60-6D51-2674
+// uses-cert: stamp GOLD 06DE-042A-EE83-40DF
 struct ListenSideParts {
     /// Dates the last station.
     const core::IMonotonicClock& uptime;
@@ -31,7 +31,7 @@ struct ListenSideParts {
 };
 
 /// The starter and the memory it records the requested station in.
-// uses-cert: stamp GOLD 2F31-670B-5623-7243
+// uses-cert: stamp GOLD E16E-6B4C-5DE4-5722
 struct ListenSide {
     /// Builds them; touches nothing.
     explicit ListenSide(const ListenSideParts& parts) noexcept;

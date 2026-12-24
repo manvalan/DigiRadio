@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0B43-11EC-4620-FE0E
+// uses-cert: stamp-file GOLD CF08-6DE7-6336-E123
 /// @file
 /// Values of the crystal calibration tests.
 #pragma once

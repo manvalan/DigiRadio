@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD C095-4F9D-3784-6A99
+# uses-cert: stamp-file GOLD E6D3-65AC-F653-C052
 """Converts the SigmaStudio+ export of the DSP program into a binary image.
 
 Format, version 1, all numbers big-endian:
@@ -25,7 +25,7 @@ import export_reader  # noqa: E402
 import image_constants as const  # noqa: E402
 
 
-# uses-cert: stamp GOLD 2BDD-F4EB-2469-7ECD
+# uses-cert: stamp GOLD 15A0-55C6-5D40-E3A2
 def _u16(value):
     """Encodes a number that must fit in 16 bits."""
     if not 0 <= value <= const.U16_MAX:
@@ -33,7 +33,7 @@ def _u16(value):
     return value.to_bytes(const.U16_BYTES, const.BYTE_ORDER)
 
 
-# uses-cert: stamp GOLD C0BF-8B7B-1C17-C8DC
+# uses-cert: stamp GOLD 29D3-2EF4-F941-698D
 def _record(step):
     """Encodes one step, refusing a shape the format does not allow."""
     if not step.data:
@@ -46,7 +46,7 @@ def _record(step):
     return kind + _u16(step.address) + _u16(len(step.data)) + step.data
 
 
-# uses-cert: stamp GOLD 9B84-6124-6F57-788C
+# uses-cert: stamp GOLD 0DCC-81DD-3347-CC7B
 def build_image(steps):
     """Returns the image bytes of the given download steps."""
     if not steps:
@@ -56,7 +56,7 @@ def build_image(steps):
     return head + b"".join(_record(step) for step in steps)
 
 
-# uses-cert: stamp GOLD 6A9C-F1EA-C7A6-9E91
+# uses-cert: stamp GOLD A1A9-9FAE-536E-C722
 def _arguments(argv):
     """Reads the command line."""
     parser = argparse.ArgumentParser(description="Build the DSP image.")
@@ -68,7 +68,7 @@ def _arguments(argv):
     return parser.parse_args(argv)
 
 
-# uses-cert: stamp GOLD 3F12-4211-8111-19F0
+# uses-cert: stamp GOLD 2383-6246-2428-4328
 def main(argv=None):
     """Writes the image; returns 1, writing nothing, on a bad export."""
     options = _arguments(argv)

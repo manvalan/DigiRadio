@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2D60-0EEE-A76B-6CA7
+// uses-cert: stamp-file GOLD 05F1-C9EC-DC00-060C
 /// @file
 /// Socket and task settings of the bridge shell. Values only: no function
 /// lives here.

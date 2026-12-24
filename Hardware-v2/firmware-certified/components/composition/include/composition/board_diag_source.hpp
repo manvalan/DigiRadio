@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BBE5-A9A6-FD5E-8EEB
+// uses-cert: stamp-file GOLD 8C80-3293-41A4-09E7
 /// @file
 /// What GET /api/diag reports in this image: the identifier, the boot
 /// checks and the peripheral checks.
@@ -14,7 +14,7 @@
 namespace composition {
 
 /// The sources the report is read from. All outlive the source.
-// uses-cert: stamp GOLD F96C-776F-CEE1-7903
+// uses-cert: stamp GOLD B8E5-41A5-512D-CEF9
 struct DiagSources {
     /// The boot self-test.
     const boot::ISelfTestSource& selfTest;
@@ -28,11 +28,11 @@ struct DiagSources {
 /// peripheral checks, which exist once the start built their registry. The
 /// firmware and system figures are not composed in this image and are left
 /// empty, which the report allows. It only reads.
-// uses-cert: stamp GOLD BC0A-8773-B22A-89F4
+// uses-cert: stamp GOLD ED15-2202-6797-95A2
 class BoardDiagSource final : public api::IDiagSource {
 public:
     /// Takes the sources; touches nothing.
-    // uses-cert: stamp GOLD 7F87-DA31-7DCE-6F71
+    // uses-cert: stamp GOLD F787-E6A8-70B5-8B02
     explicit BoardDiagSource(const DiagSources& sources) noexcept
         : sources_{sources}
     {

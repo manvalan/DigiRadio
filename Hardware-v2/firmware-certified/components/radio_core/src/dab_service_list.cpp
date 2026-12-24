@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6ACB-1593-9E53-F5A7
+// uses-cert: stamp-file GOLD 4679-472C-293A-204C
 /// @file
 /// Reading of the DAB service list.
 
@@ -16,7 +16,7 @@ using Payload = std::span<const std::uint8_t>;
 
 /// The bytes of the list, SIZE and the bytes it counts, when they hold a
 /// header and fit the limits.
-// uses-cert: stamp GOLD F4A9-D439-D78E-361F
+// uses-cert: stamp GOLD 93A5-23D2-69FE-6C88
 RadioResult<Payload> listBytes(Payload payload) noexcept
 {
     if (payload.size() < kListHeaderBytes) {
@@ -32,14 +32,14 @@ RadioResult<Payload> listBytes(Payload payload) noexcept
 }
 
 /// Components the record at the start of bytes announces.
-// uses-cert: stamp GOLD 30CB-455A-3DAB-8C27
+// uses-cert: stamp GOLD 7304-0D8A-D3AD-E0FC
 std::uint8_t componentCountOf(Payload bytes) noexcept
 {
     return bytes[kServiceComponentCountAt] & kComponentCountMask;
 }
 
 /// The record at the start of rest, when all of it is there.
-// uses-cert: stamp GOLD 133E-7069-A2B3-B1D8
+// uses-cert: stamp GOLD EF03-7E3F-FD90-AE77
 RadioResult<Payload> nextRecord(Payload rest) noexcept
 {
     if (rest.size() < kServiceFixedBytes) {
@@ -54,7 +54,7 @@ RadioResult<Payload> nextRecord(Payload rest) noexcept
 }
 
 /// Fills label with the record's text without its trailing padding.
-// uses-cert: stamp GOLD 639B-CC64-F427-1424
+// uses-cert: stamp GOLD 9641-DE44-F6F1-ADC3
 void copyLabel(Payload record,
                std::array<char, kDabLabelBytes + 1>& label) noexcept
 {
@@ -67,7 +67,7 @@ void copyLabel(Payload record,
     std::ranges::copy(text.first(length), label.begin());
 }
 
-// uses-cert: stamp GOLD ABAC-08D4-C58F-5A23
+// uses-cert: stamp GOLD 1090-2B4A-5435-9464
 DabService serviceOf(Payload record) noexcept
 {
     DabService service{.serviceId = DabServiceId{readLe32(record, 0)},
@@ -82,7 +82,7 @@ DabService serviceOf(Payload record) noexcept
 }
 
 /// Reads count records from rest.
-// uses-cert: stamp GOLD D629-03E7-7E08-1DDA
+// uses-cert: stamp GOLD 3A60-D924-17BE-475A
 RadioResult<ServiceList> readServices(Payload rest,
                                       std::size_t count) noexcept
 {
@@ -103,19 +103,19 @@ RadioResult<ServiceList> readServices(Payload rest,
 
 }  // namespace
 
-// uses-cert: stamp GOLD E637-091B-A386-CAED
+// uses-cert: stamp GOLD D36E-780A-D857-9663
 std::string_view DabService::name() const noexcept
 {
     return label.data();
 }
 
-// uses-cert: stamp GOLD C149-26D0-3D1E-06BD
+// uses-cert: stamp GOLD 624B-CF2D-B6EF-274A
 std::span<const DabService> ServiceList::services() const noexcept
 {
     return std::span<const DabService>(items_).first(size_);
 }
 
-// uses-cert: stamp GOLD 57A9-1646-8037-C193
+// uses-cert: stamp GOLD C380-0EAE-C41B-B723
 void ServiceList::append(const DabService& service) noexcept
 {
     if (size_ < items_.size()) {
@@ -124,7 +124,7 @@ void ServiceList::append(const DabService& service) noexcept
     }
 }
 
-// uses-cert: stamp GOLD FCEE-C0BB-29DA-05DA
+// uses-cert: stamp GOLD 56B6-F7AF-669D-8E26
 RadioResult<ServiceList> parseServiceList(
     std::span<const std::uint8_t> payload) noexcept
 {

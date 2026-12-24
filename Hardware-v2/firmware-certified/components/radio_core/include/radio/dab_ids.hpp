@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2F94-0F16-51C7-D5F4
+// uses-cert: stamp-file GOLD A0B8-4649-D1FE-7826
 /// @file
 /// Identifiers of DAB: a service, an ensemble and a component cannot be
 /// swapped with each other or with a number.
@@ -15,19 +15,19 @@
 namespace radio {
 
 /// Tag of the identifier of a service.
-// uses-cert: stamp GOLD 64E1-92DE-5B84-CCC0
+// uses-cert: stamp GOLD E9D6-BB1F-A859-0917
 struct DabServiceTag {
     using Rep = std::uint32_t;
 };
 
 /// Tag of the identifier of an ensemble.
-// uses-cert: stamp GOLD 059B-FC76-3AF7-27BB
+// uses-cert: stamp GOLD CF01-B528-BE50-45EB
 struct DabEnsembleTag {
     using Rep = std::uint16_t;
 };
 
 /// Tag of the identifier of a component of a service.
-// uses-cert: stamp GOLD E58C-98D9-7A8E-37F8
+// uses-cert: stamp GOLD 7808-390A-5054-2E8A
 struct DabComponentTag {
     using Rep = std::uint32_t;
 };
@@ -46,7 +46,7 @@ using DabComponentIds = std::array<DabComponentId, kMaxDabComponents>;
 
 /// Components that hold identifier zero, one for each position.
 template <std::size_t... Position>
-// uses-cert: stamp GOLD 4880-A1DF-EC00-12CF
+// uses-cert: stamp GOLD 9DB1-5A5E-07DB-7CA5
 [[nodiscard]] constexpr DabComponentIds blankComponents(
     std::index_sequence<Position...>) noexcept
 {

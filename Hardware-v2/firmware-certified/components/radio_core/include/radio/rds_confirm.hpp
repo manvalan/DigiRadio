@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 128E-4F8E-54AB-360A
+// uses-cert: stamp-file GOLD 34A9-9CD3-1E4F-5F6D
 /// @file
 /// A value is taken once two reads in a row agree.
 #pragma once
@@ -8,12 +8,12 @@
 namespace radio {
 
 /// Guards a value against one corrupted block.
-// uses-cert: stamp GOLD C31D-E5CA-66E7-8F36
+// uses-cert: stamp GOLD B7C2-67B5-6AD1-39BA
 template <typename T>
 class RdsConfirm {
 public:
     /// One more read.
-    // uses-cert: stamp GOLD C451-1B95-5E0D-120F
+    // uses-cert: stamp GOLD E2A3-295D-3AC1-0E24
     void offer(const T& value) noexcept
     {
         if (candidate_ == value) {
@@ -23,14 +23,14 @@ public:
     }
 
     /// The last value read twice in a row.
-    // uses-cert: stamp GOLD 4AC9-79B3-FDDB-32E9
+    // uses-cert: stamp GOLD 12DC-5C9F-BFD7-2221
     [[nodiscard]] std::optional<T> confirmed() const noexcept
     {
         return confirmed_;
     }
 
     /// Forgets both.
-    // uses-cert: stamp GOLD 077B-2D85-6714-5671
+    // uses-cert: stamp GOLD 8E4C-305C-B224-6AF2
     void reset() noexcept
     {
         candidate_.reset();
