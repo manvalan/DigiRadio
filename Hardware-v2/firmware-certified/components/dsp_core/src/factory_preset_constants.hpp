@@ -1,8 +1,8 @@
-// uses-cert: stamp-file GOLD E11C-F066-3982-71E2
+// uses-cert: stamp-file GOLD 4DED-FDE5-4C90-F345
 /// @file
 /// The 12 factory presets of the program (programma-dsp-v6.md, 4.d): names,
-/// band centres, the common Q and the gains. Values only: no function lives
-/// here.
+/// band shapes (3.3) and centres, the common Q and the gains. Values only: no
+/// function lives here.
 #pragma once
 
 #include <array>
@@ -12,6 +12,7 @@
 
 #include "core/profile_ranges.hpp"
 #include "core/quantity.hpp"
+#include "dsp/eq_curve.hpp"
 
 namespace dsp {
 
@@ -37,6 +38,14 @@ constexpr std::array<core::Frequency<core::Hz>, core::kEqStageCount>
                     core::Frequency<core::Hz>{4000},
                     core::Frequency<core::Hz>{8000},
                     core::Frequency<core::Hz>{16000}};
+
+/// Shapes of the bands of every preset (programma-dsp-v6.md, 3.3): a low
+/// shelf, eight peaks and a high shelf.
+constexpr std::array<CurveBandType, core::kEqStageCount> kFactoryShapes{
+    CurveBandType::LowShelf, CurveBandType::Peak, CurveBandType::Peak,
+    CurveBandType::Peak,     CurveBandType::Peak, CurveBandType::Peak,
+    CurveBandType::Peak,     CurveBandType::Peak, CurveBandType::Peak,
+    CurveBandType::HighShelf};
 
 /// Q of every factory band: one octave (programma-dsp-v6.md, 3.3).
 constexpr double kFactoryBandQ = 1.41;

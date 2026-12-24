@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DB76-ACC6-F296-6AC9
+// uses-cert: stamp-file GOLD 08CD-0BF9-0572-C205
 /// @file
 /// The factory presets, built from their table.
 
@@ -14,11 +14,11 @@ namespace dsp {
 namespace {
 
 /// The band of that stage of a preset. The table is inside every range.
-// uses-cert: stamp GOLD 216C-8877-F573-E23B
+// uses-cert: stamp GOLD 1721-001C-3DEF-9D79
 CurveBand factoryBand(std::size_t preset, std::size_t stage)
 {
     const core::Level<core::ddB> gain{kFactoryGains[preset][stage]};
-    return {CurveBandType::Peak,
+    return {kFactoryShapes[stage],
             *core::EqFrequency::make(kFactoryCentres[stage]),
             *core::QFactor::make(kFactoryBandQ), *core::EqGain::make(gain)};
 }

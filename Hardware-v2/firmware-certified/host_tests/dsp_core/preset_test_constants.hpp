@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 85EA-EA03-82B1-0B3E
+// uses-cert: stamp-file GOLD 6E63-1FFC-80FA-0A93
 /// @file
 /// Names, slots and the factory table as the preset tests expect them.
 #pragma once
@@ -9,6 +9,7 @@
 #include <string_view>
 
 #include "core/quantity.hpp"
+#include "dsp/eq_curve.hpp"
 #include "dsp/eq_preset.hpp"
 
 namespace dsp::test {
@@ -28,6 +29,13 @@ constexpr std::array<std::int32_t, 10> kIsoCentres{
     31, 63, 125, 250, 500, 1000, 2000, 4000, 8000, 16000};
 
 constexpr double kOctaveQ = 1.41;
+
+/// Shapes of every factory preset: shelves at the ends, peaks between.
+constexpr std::array<CurveBandType, 10> kFactoryBandShapes{
+    CurveBandType::LowShelf, CurveBandType::Peak, CurveBandType::Peak,
+    CurveBandType::Peak,     CurveBandType::Peak, CurveBandType::Peak,
+    CurveBandType::Peak,     CurveBandType::Peak, CurveBandType::Peak,
+    CurveBandType::HighShelf};
 
 /// One row of the table: preset, name, gains in tenths of a dB.
 // uses-cert: stamp GOLD 0004-D2B0-6C92-7B52

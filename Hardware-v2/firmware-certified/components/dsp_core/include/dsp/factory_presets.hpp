@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E81C-C8B9-D795-1061
+// uses-cert: stamp-file GOLD AA8C-ABB1-8F7B-AC6D
 /// @file
 /// The presets the radio ships with. Pure functions.
 #pragma once
@@ -7,7 +7,8 @@
 
 namespace dsp {
 
-/// The curve of that factory preset: ten peaks at the ISO octave centres.
+/// The curve of that factory preset: a low shelf, eight peaks and a high
+/// shelf at the ISO octave centres.
 [[nodiscard]] EqCurve factoryCurve(FactoryPreset which);
 
 /// That factory preset with its fixed name.
