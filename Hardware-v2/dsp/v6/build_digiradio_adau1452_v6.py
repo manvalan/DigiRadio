@@ -100,11 +100,15 @@ SLEW_RC_8MS = 0x208A
 # v6.1: blocchi mai usati nei programmi precedenti. Nome di classe e pin NON sono pubblici (ricerca E1): sono dedotti dallo
 # schema dei nomi della libreria e vanno confermati con --scopri sul portatile. Se uno e' sbagliato lo script si ferma
 # prima di salvare il progetto: correggere qui e rilanciare.
+  # parola slew_mode di difetto ADI: curva RC su e giu', tc 8 (circa 8 ms)
+# Nomi e pin confermati il 24/12 sul portatile con GetAllPlugins('Algorithms') e GetPinCollections su una tela vuota.
+# ChimeFrequencyLinear non esiste: la libreria ha ChimeFreq (solo curva di frequenza, 5 punti), ChimeFreqGain e
+# ChimeFreqGainContinuousPlay (curva di frequenza e di guadagno, 6 punti). Si usa ChimeFreq, come nel piano.
 NUOVI = {
-    'EnvelopePeak': ('DynamicsProcessors.Sigma300.Sample.EnvelopePeak', 'Input0', 'Output0'),
-    'Chime': ('Sources.Sigma300.Sample.ChimeFrequencyLinear', 'Input0', 'Output0'),  # Input0 = controllo (1 suona)
-    'Sweep': ('Sources.Sigma300.Sample.SweepLookUpSine', None, 'Output0'),
-}  # parola slew_mode di difetto ADI: curva RC su e giu', tc 8 (circa 8 ms)
+    'EnvelopePeak': (A + 'DynamicsProcessors.Sigma300.Sample.EnvelopePeak_v1.0.0.0', 'Input', 'Output'),  # Hold 0, Decay 10
+    'Chime': (A + 'Sources.Sigma300.Sample.ChimeFreq_v1.0.0.0', 'EnableDisableChime', 'ChimeOutput'),  # controllo: 1 suona
+    'Sweep': (A + 'Sources.Sigma300.Sample.SweepLookUpSine_v1.0.0.0', None, 'Output'),  # 150 -> 10000 Hz di difetto
+}
 
 def stereo(shape, label, x, y, **props):
     return [add(shape, f'{label}_{s}', x, y + n * 90, **props) for n, s in enumerate('LR')]

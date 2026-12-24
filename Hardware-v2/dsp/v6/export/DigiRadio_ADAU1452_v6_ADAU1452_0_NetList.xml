@@ -90,6 +90,41 @@
       <Algorithm name="Band_10000" friendlyname="Gives access to a variety of Second Order IIR filter algorithms.&#xA; Parametric, Shelving, General LP/HP/BP/BS, Tone Control etc." />
       <Algorithm name="Level_Band_10000" friendlyname="Displays output Level on a single bar" />
       <Algorithm name="Meter_Band_10000" friendlyname="Reads Values Back from the DSP at any Point in the Schematic design" />
+      <Algorithm name="KWeight" friendlyname="Gives access to a variety of Second Order IIR filter algorithms.&#xA; Parametric, Shelving, General LP/HP/BP/BS, Tone Control etc." />
+      <Algorithm name="Level_Lufs_L" friendlyname="Displays output Level on a single bar" />
+      <Algorithm name="Meter_Lufs_L" friendlyname="Reads Values Back from the DSP at any Point in the Schematic design" />
+      <Algorithm name="Level_Lufs_R" friendlyname="Displays output Level on a single bar" />
+      <Algorithm name="Meter_Lufs_R" friendlyname="Reads Values Back from the DSP at any Point in the Schematic design" />
+      <Algorithm name="Spec_31" friendlyname="Gives access to a variety of Second Order IIR filter algorithms.&#xA; Parametric, Shelving, General LP/HP/BP/BS, Tone Control etc." />
+      <Algorithm name="Level_Spec_31" friendlyname="Displays output Level on a single bar" />
+      <Algorithm name="Meter_Spec_31" friendlyname="Reads Values Back from the DSP at any Point in the Schematic design" />
+      <Algorithm name="Spec_63" friendlyname="Gives access to a variety of Second Order IIR filter algorithms.&#xA; Parametric, Shelving, General LP/HP/BP/BS, Tone Control etc." />
+      <Algorithm name="Level_Spec_63" friendlyname="Displays output Level on a single bar" />
+      <Algorithm name="Meter_Spec_63" friendlyname="Reads Values Back from the DSP at any Point in the Schematic design" />
+      <Algorithm name="Spec_125" friendlyname="Gives access to a variety of Second Order IIR filter algorithms.&#xA; Parametric, Shelving, General LP/HP/BP/BS, Tone Control etc." />
+      <Algorithm name="Level_Spec_125" friendlyname="Displays output Level on a single bar" />
+      <Algorithm name="Meter_Spec_125" friendlyname="Reads Values Back from the DSP at any Point in the Schematic design" />
+      <Algorithm name="Spec_250" friendlyname="Gives access to a variety of Second Order IIR filter algorithms.&#xA; Parametric, Shelving, General LP/HP/BP/BS, Tone Control etc." />
+      <Algorithm name="Level_Spec_250" friendlyname="Displays output Level on a single bar" />
+      <Algorithm name="Meter_Spec_250" friendlyname="Reads Values Back from the DSP at any Point in the Schematic design" />
+      <Algorithm name="Spec_500" friendlyname="Gives access to a variety of Second Order IIR filter algorithms.&#xA; Parametric, Shelving, General LP/HP/BP/BS, Tone Control etc." />
+      <Algorithm name="Level_Spec_500" friendlyname="Displays output Level on a single bar" />
+      <Algorithm name="Meter_Spec_500" friendlyname="Reads Values Back from the DSP at any Point in the Schematic design" />
+      <Algorithm name="Spec_1000" friendlyname="Gives access to a variety of Second Order IIR filter algorithms.&#xA; Parametric, Shelving, General LP/HP/BP/BS, Tone Control etc." />
+      <Algorithm name="Level_Spec_1000" friendlyname="Displays output Level on a single bar" />
+      <Algorithm name="Meter_Spec_1000" friendlyname="Reads Values Back from the DSP at any Point in the Schematic design" />
+      <Algorithm name="Spec_2000" friendlyname="Gives access to a variety of Second Order IIR filter algorithms.&#xA; Parametric, Shelving, General LP/HP/BP/BS, Tone Control etc." />
+      <Algorithm name="Level_Spec_2000" friendlyname="Displays output Level on a single bar" />
+      <Algorithm name="Meter_Spec_2000" friendlyname="Reads Values Back from the DSP at any Point in the Schematic design" />
+      <Algorithm name="Spec_4000" friendlyname="Gives access to a variety of Second Order IIR filter algorithms.&#xA; Parametric, Shelving, General LP/HP/BP/BS, Tone Control etc." />
+      <Algorithm name="Level_Spec_4000" friendlyname="Displays output Level on a single bar" />
+      <Algorithm name="Meter_Spec_4000" friendlyname="Reads Values Back from the DSP at any Point in the Schematic design" />
+      <Algorithm name="Spec_8000" friendlyname="Gives access to a variety of Second Order IIR filter algorithms.&#xA; Parametric, Shelving, General LP/HP/BP/BS, Tone Control etc." />
+      <Algorithm name="Level_Spec_8000" friendlyname="Displays output Level on a single bar" />
+      <Algorithm name="Meter_Spec_8000" friendlyname="Reads Values Back from the DSP at any Point in the Schematic design" />
+      <Algorithm name="Spec_16000" friendlyname="Gives access to a variety of Second Order IIR filter algorithms.&#xA; Parametric, Shelving, General LP/HP/BP/BS, Tone Control etc." />
+      <Algorithm name="Level_Spec_16000" friendlyname="Displays output Level on a single bar" />
+      <Algorithm name="Meter_Spec_16000" friendlyname="Reads Values Back from the DSP at any Point in the Schematic design" />
       <Algorithm name="AdaptiveEQ" friendlyname="Gives access to a variety of Second Order IIR filter algorithms.&#xA; Parametric, Shelving, General LP/HP/BP/BS, Tone Control etc." />
       <Algorithm name="BassPad_L" friendlyname="Multiplies the Input by desired Value" />
       <Algorithm name="BassPad_R" friendlyname="Multiplies the Input by desired Value" />
@@ -103,12 +138,15 @@
       <Algorithm name="StereoMatrix" friendlyname="Mix 'N' Inputs to 'M' Outputs" />
       <Algorithm name="Duck_L" friendlyname="All inputs volumes are governed by one single volume slider. &#xA;Optimum for simultaneous control of various channels within a single DSP" />
       <Algorithm name="Duck_R" friendlyname="All inputs volumes are governed by one single volume slider. &#xA;Optimum for simultaneous control of various channels within a single DSP" />
+      <Algorithm name="Chime" friendlyname="Creates a musical or signaling chime. Requires external input" />
+      <Algorithm name="ChimeTrigger" friendlyname="Use this control to test a DC voltage input" />
       <Algorithm name="DuckMix_L" friendlyname="Mix 'N' Inputs to 'M' Outputs" />
       <Algorithm name="DuckMix_R" friendlyname="Mix 'N' Inputs to 'M' Outputs" />
       <Algorithm name="TestTone" friendlyname="Generates a Sine Tone with selectable Frequency, Phase and Gain" />
       <Algorithm name="TestNoise" friendlyname="Outputs White Noise when turned ON" />
       <Algorithm name="PinkFilter" friendlyname="Gives access to a variety of Second Order IIR filter algorithms.&#xA; Parametric, Shelving, General LP/HP/BP/BS, Tone Control etc." />
       <Algorithm name="PinkLevel" friendlyname="Multiplies the Input by desired Value" />
+      <Algorithm name="TestSweep" friendlyname="Generates a Sine-tone sweep from the initial frequency to the ending frequency" />
       <Algorithm name="Test_Select" friendlyname="Allows selecting a stereo input value and route it into variable number of signal paths" />
       <Algorithm name="LoudnessLevel" friendlyname="Use this control to test a DC voltage input" />
       <Algorithm name="Loudness_L" friendlyname="Low and High frequency loudness volume control. &#xA; Uses an external Volume control" />
@@ -125,6 +163,16 @@
       <Algorithm name="Meter_OutBT_L" friendlyname="Reads Values Back from the DSP at any Point in the Schematic design" />
       <Algorithm name="Level_OutBT_R" friendlyname="Displays output Level on a single bar" />
       <Algorithm name="Meter_OutBT_R" friendlyname="Reads Values Back from the DSP at any Point in the Schematic design" />
+      <Algorithm name="DcWatch_BT_L" friendlyname="Gives access to a variety of Second Order IIR filter algorithms.&#xA; Parametric, Shelving, General LP/HP/BP/BS, Tone Control etc." />
+      <Algorithm name="Level_Dc_BT_L" friendlyname="Displays output Level on a single bar" />
+      <Algorithm name="Meter_Dc_BT_L" friendlyname="Reads Values Back from the DSP at any Point in the Schematic design" />
+      <Algorithm name="Peak_BT_L" friendlyname="Absolute Value Measurement Envelope Generator" />
+      <Algorithm name="Meter_Peak_BT_L" friendlyname="Reads Values Back from the DSP at any Point in the Schematic design" />
+      <Algorithm name="DcWatch_BT_R" friendlyname="Gives access to a variety of Second Order IIR filter algorithms.&#xA; Parametric, Shelving, General LP/HP/BP/BS, Tone Control etc." />
+      <Algorithm name="Level_Dc_BT_R" friendlyname="Displays output Level on a single bar" />
+      <Algorithm name="Meter_Dc_BT_R" friendlyname="Reads Values Back from the DSP at any Point in the Schematic design" />
+      <Algorithm name="Peak_BT_R" friendlyname="Absolute Value Measurement Envelope Generator" />
+      <Algorithm name="Meter_Peak_BT_R" friendlyname="Reads Values Back from the DSP at any Point in the Schematic design" />
       <Algorithm name="OutMatrix_ESP" friendlyname="Mix 'N' Inputs to 'M' Outputs" />
       <Algorithm name="OutVol_ESP_L" friendlyname="All inputs volumes are governed by one single volume slider. &#xA;Optimum for simultaneous control of various channels within a single DSP" />
       <Algorithm name="OutVol_ESP_R" friendlyname="All inputs volumes are governed by one single volume slider. &#xA;Optimum for simultaneous control of various channels within a single DSP" />
@@ -137,6 +185,16 @@
       <Algorithm name="Meter_OutLine_L" friendlyname="Reads Values Back from the DSP at any Point in the Schematic design" />
       <Algorithm name="Level_OutLine_R" friendlyname="Displays output Level on a single bar" />
       <Algorithm name="Meter_OutLine_R" friendlyname="Reads Values Back from the DSP at any Point in the Schematic design" />
+      <Algorithm name="DcWatch_ESP_L" friendlyname="Gives access to a variety of Second Order IIR filter algorithms.&#xA; Parametric, Shelving, General LP/HP/BP/BS, Tone Control etc." />
+      <Algorithm name="Level_Dc_ESP_L" friendlyname="Displays output Level on a single bar" />
+      <Algorithm name="Meter_Dc_ESP_L" friendlyname="Reads Values Back from the DSP at any Point in the Schematic design" />
+      <Algorithm name="Peak_ESP_L" friendlyname="Absolute Value Measurement Envelope Generator" />
+      <Algorithm name="Meter_Peak_ESP_L" friendlyname="Reads Values Back from the DSP at any Point in the Schematic design" />
+      <Algorithm name="DcWatch_ESP_R" friendlyname="Gives access to a variety of Second Order IIR filter algorithms.&#xA; Parametric, Shelving, General LP/HP/BP/BS, Tone Control etc." />
+      <Algorithm name="Level_Dc_ESP_R" friendlyname="Displays output Level on a single bar" />
+      <Algorithm name="Meter_Dc_ESP_R" friendlyname="Reads Values Back from the DSP at any Point in the Schematic design" />
+      <Algorithm name="Peak_ESP_R" friendlyname="Absolute Value Measurement Envelope Generator" />
+      <Algorithm name="Meter_Peak_ESP_R" friendlyname="Reads Values Back from the DSP at any Point in the Schematic design" />
       <Algorithm name="OutMatrix_TOS" friendlyname="Mix 'N' Inputs to 'M' Outputs" />
       <Algorithm name="OutVol_TOS_L" friendlyname="All inputs volumes are governed by one single volume slider. &#xA;Optimum for simultaneous control of various channels within a single DSP" />
       <Algorithm name="OutVol_TOS_R" friendlyname="All inputs volumes are governed by one single volume slider. &#xA;Optimum for simultaneous control of various channels within a single DSP" />
@@ -149,6 +207,16 @@
       <Algorithm name="Meter_OutTOS_L" friendlyname="Reads Values Back from the DSP at any Point in the Schematic design" />
       <Algorithm name="Level_OutTOS_R" friendlyname="Displays output Level on a single bar" />
       <Algorithm name="Meter_OutTOS_R" friendlyname="Reads Values Back from the DSP at any Point in the Schematic design" />
+      <Algorithm name="DcWatch_TOS_L" friendlyname="Gives access to a variety of Second Order IIR filter algorithms.&#xA; Parametric, Shelving, General LP/HP/BP/BS, Tone Control etc." />
+      <Algorithm name="Level_Dc_TOS_L" friendlyname="Displays output Level on a single bar" />
+      <Algorithm name="Meter_Dc_TOS_L" friendlyname="Reads Values Back from the DSP at any Point in the Schematic design" />
+      <Algorithm name="Peak_TOS_L" friendlyname="Absolute Value Measurement Envelope Generator" />
+      <Algorithm name="Meter_Peak_TOS_L" friendlyname="Reads Values Back from the DSP at any Point in the Schematic design" />
+      <Algorithm name="DcWatch_TOS_R" friendlyname="Gives access to a variety of Second Order IIR filter algorithms.&#xA; Parametric, Shelving, General LP/HP/BP/BS, Tone Control etc." />
+      <Algorithm name="Level_Dc_TOS_R" friendlyname="Displays output Level on a single bar" />
+      <Algorithm name="Meter_Dc_TOS_R" friendlyname="Reads Values Back from the DSP at any Point in the Schematic design" />
+      <Algorithm name="Peak_TOS_R" friendlyname="Absolute Value Measurement Envelope Generator" />
+      <Algorithm name="Meter_Peak_TOS_R" friendlyname="Reads Values Back from the DSP at any Point in the Schematic design" />
       <Algorithm name="BT_Out_L" friendlyname="Output" />
       <Algorithm name="BT_Out_R" friendlyname="Output" />
       <Algorithm name="ESP32_Out_L" friendlyname="Output" />

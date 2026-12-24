@@ -1,6 +1,6 @@
 /* 
  * File:	C:/Users/mikbi/AppData/Local/Temp/claude/s/296596856237/scratchpad/repo/Hardware-v2/dsp/v6/export\DigiRadio_ADAU1452_v6_ADAU145xSchematic_0_Defines.h
- * Created:	giovedì, 24 dicembre 2026 21:16 
+ * Created:	giovedì, 24 dicembre 2026 21:31 
  * Description:	Schematic default download data definitions.
  * 
  * This software is distributed in the hope that it will be useful, 
@@ -18,7 +18,7 @@
 #ifndef __DIGIRADIO_ADAU1452_V6_ADAU145XSCHEMATIC_0_DEFINES_H__
 #define __DIGIRADIO_ADAU1452_V6_ADAU145XSCHEMATIC_0_DEFINES_H__
 
-#define BufferSize_ADAU145XSCHEMATIC_0			79214
+#define BufferSize_ADAU145XSCHEMATIC_0			83806
 #define NumTransactions_ADAU145XSCHEMATIC_0		60
 
 #endif

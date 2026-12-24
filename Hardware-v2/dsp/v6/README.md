@@ -43,3 +43,11 @@ decide il firmware coi misuratori d'uscita.
 i loro nomi di classe e di pin sono dedotti (dizionario `NUOVI` in testa allo script). Trascinarne uno di ciascuno su una tela
 vuota, lanciare `--scopri`, correggere `NUOVI` se serve, poi ricompilare come sopra. Se un nome è sbagliato lo script si ferma
 prima di salvare. Criterio: cicli ≤ 55% (stima circa 49%).
+
+**Compilato il 24/12 sera (v6.1)** sul portatile, `--ip 127.0.0.1` senza target, nessun download: 0 errori, i soliti 2 avvisi
+di RMS4BandCompressor, cicli 51%, PM 43% (3566/8192, 2513 istruzioni), DM0 10%, DM1 76% (15502/20480); `check_v6_export.py`
+dice `OK`, nessuna riga `ATTENZIONE`. Nomi letti con `GetAllPlugins('Algorithms')` e `GetPinCollections` (al posto del
+trascinamento con `--scopri`): `EnvelopePeak_v1.0.0.0` (pin `Input`/`Output`), `SweepLookUpSine_v1.0.0.0` (pin `Output`,
+150-10000 Hz di difetto, celle `MOD_TESTSWEEP_*`). `ChimeFrequencyLinear` non esiste: si usa `ChimeFreq_v1.0.0.0` (pin
+`EnableDisableChime`/`ChimeOutput`, curva di 5 punti di frequenza, celle `MOD_CHIME_*`); in alternativa la libreria ha
+`ChimeFreqGain` e `ChimeFreqGainContinuousPlay`, con anche la curva di guadagno.
