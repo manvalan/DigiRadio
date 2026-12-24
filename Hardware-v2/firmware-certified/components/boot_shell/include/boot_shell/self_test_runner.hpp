@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D2A2-3712-EAD8-9D65
+// uses-cert: stamp-file GOLD 3137-2D5C-8009-DA13
 /// @file
 /// Self-test of the board: runs each check on the real board and keeps the
 /// outcome for the confirm policy.
@@ -6,6 +6,7 @@
 
 #include "boot/boot_loop_guard.hpp"
 #include "boot/heartbeat_monitor.hpp"
+#include "boot/install_status.hpp"
 #include "boot/self_test_report.hpp"
 #include "boot/self_test_source.hpp"
 #include "boot/slot_table.hpp"
@@ -16,9 +17,19 @@
 
 namespace boot_shell {
 
+/// What the safe-slot check reads: the flash, and what the installer says of
+/// the slot it rewrites.
+// uses-cert: stamp GOLD 274C-1EF2-542C-BD63
+struct SafeSlotSources {
+    /// Slot table the check reads.
+    boot::ISlotTable& slots;
+    /// Where the installation of the recovery image is.
+    const boot::InstallStatusCell& install;
+};
+
 /// Everything the self-test checks read, as references that must outlive
 /// the runner.
-// uses-cert: stamp GOLD F3B3-19E9-15AB-7EF1
+// uses-cert: stamp GOLD B5D9-E74A-B0D9-E659
 struct SelfTestInputs {
     /// Storage the NVS check opens.
     IEspNvsApi& nvs;
@@ -32,15 +43,15 @@ struct SelfTestInputs {
     const core::IMonotonicClock& clock;
     /// Guard whose last counter write the guard check reads.
     const boot::BootLoopGuard& guard;
-    /// Slot table the safe-slot check reads.
-    boot::ISlotTable& slots;
+    /// What the safe-slot check reads.
+    SafeSlotSources safeSlot;
 };
 
 /// Runs the six self-test checks. The boot checks run once at the start and
 /// again at each recheck; the live checks run at each recheck too. A check
 /// that cannot pass yet is NotRun, which waits; a check that finds a fault is
 /// Failed, which rejects and stays Failed.
-// uses-cert: stamp GOLD B6CB-58BE-6F94-61C7
+// uses-cert: stamp GOLD 2B2C-578B-43F1-6B12
 class SelfTestRunner final : public boot::ISelfTestSource {
 public:
     /// Runs the checks against the given inputs.

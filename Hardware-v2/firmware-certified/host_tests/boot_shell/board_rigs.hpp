@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 51DD-3882-2E63-8E3C
+// uses-cert: stamp-file GOLD 0A56-76B4-10A1-6A74
 /// @file
 /// Groups of fakes and real boot-shell classes that the host tests of the
 /// board wire together. Each group keeps its members in dependency order.
 #pragma once
 
+#include "boot/install_status.hpp"
 #include <cstdint>
 
 #include "../boot_core/fake_update_power.hpp"
@@ -64,7 +65,7 @@ public:
 };
 
 /// Reset history and guard, with the call log every fake writes to.
-// uses-cert: stamp GOLD 0A87-F162-B21E-5960
+// uses-cert: stamp GOLD 87C1-96BA-DA3C-0331
 class RecordRig {
 public:
     /// Builds the guard over the history, which writes to the shared log.
@@ -80,6 +81,8 @@ public:
     fakes::FakeBrownoutLog brownoutLog;
     /// Count of this boot.
     boot::BrownoutTally brownouts;
+    /// Where the installer of the recovery image is; it never started.
+    boot::InstallStatusCell install;
 };
 
 /// Board runtime: the storage, the link, the clock and the heartbeats.

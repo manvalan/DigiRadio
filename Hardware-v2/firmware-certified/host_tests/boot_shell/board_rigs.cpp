@@ -23,7 +23,7 @@ ServerRig::ServerRig(boot_shell::IEspOtaApi& ota, boot::ISlotTable& table)
 }
 
 /// The history logs every call; the guard decides over it.
-// uses-cert: stamp GOLD 9E30-C4D4-18BD-8D8A
+// uses-cert: stamp GOLD 3A25-98C7-0C16-3E52
 RecordRig::RecordRig()
     : history(log), guard(history, boot::kMaxAbnormalResets)
 {

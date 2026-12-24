@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BF91-1FCB-8225-AF74
+// uses-cert: stamp-file GOLD 9FCF-1593-240C-4E4C
 /// @file
 /// The six self-test checks, each reading one real condition of the board.
 
@@ -83,13 +83,13 @@ boot::CheckResult SelfTestRunner::guardWriteCheck() const
 /// the safe slot the image may still be placed there, so the check waits.
 /// Once the outcome is Passed or Failed the slot table is not read again: a
 /// found image stays found, and a fault stays a fault.
-// uses-cert: stamp GOLD A3E7-D740-4321-D6BD
+// uses-cert: stamp GOLD 151B-EEBF-C144-C82C
 boot::CheckResult SelfTestRunner::safeSlotCheck() const
 {
     if (safeSlotSettled_) {
         return report_.result(boot::CheckId::SafeSlotPresent);
     }
-    const auto safe = boot::findRestorableSafeSlot(inputs_.slots);
+    const auto safe = boot::findRestorableSafeSlot(inputs_.safeSlot.slots);
     if (safe && safe->has_value()) {
         return boot::CheckResult::Passed;
     }
