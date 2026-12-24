@@ -1,5 +1,7 @@
 idf_component_register(SRCS
     "src/adau_boot.cpp"
+    "src/mixer_inputs.cpp"
+    "src/mixer_state.cpp"
     "src/compressor.cpp"
     "src/compressor_setup.cpp"
     "src/toslink_delay_control.cpp"
