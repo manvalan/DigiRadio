@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 27FA-8BC3-18BB-ECE9
+// uses-cert: stamp-file GOLD 66BF-611A-052F-1D70
 /// @file
 /// Numbers of the net_shell tests.
 #pragma once
@@ -127,7 +127,12 @@ constexpr std::size_t kVersionFake = 56;
 
 /// Position of the battery reading endpoint among the fakes.
 constexpr std::size_t kBatteryReadingFake = 57;
-constexpr std::size_t kMixerFake = 58;
+
+/// Position of the stop of a person among the fakes.
+constexpr std::size_t kListenStopFake = 58;
+
+/// Position of the mixer endpoint among the fakes.
+constexpr std::size_t kMixerFake = 59;
 
 /// One request the app sends.
 // uses-cert: stamp GOLD 98F9-DAAB-0B2B-0361
@@ -179,14 +184,14 @@ constexpr std::size_t kFakeCount = api::kEndpointRouteCount - kSharedRows;
 /// The fake that each row answered on the server task must reach; the audio
 /// profile, the station list, the standby, the sleep timer, the clock, the
 /// following, the sweep, the parameters, the features and the DSP EEPROM serve
-/// two rows each.
+/// two rows each. The stop of a person comes after the analog rows.
 constexpr std::array<std::size_t, api::kEndpointRouteCount> kFakeOfRow{
     0, 1, 2,  3,  4,  4,  5,  5,  6,
-    7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17,
+    7, 8, 9, 10, 11, 12, 13, 14, 58, 15, 16, 17,
     18, 18, 19, 20, 56, 57, 21, 21, 22, 23, 24, 24,
     25, 25, 26, 27, 27, 28, 29, 30, 31, 32,
     33, 34, 35, 35, 36, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46,
-    58, 58, 55, 55, 47, 48, 49, 50,
+    59, 59, 55, 55, 47, 48, 49, 50,
     51, 52, 53, 50, 50, 54, 49};
 
 /// Positions of the long endpoints, in the order of the long rows.

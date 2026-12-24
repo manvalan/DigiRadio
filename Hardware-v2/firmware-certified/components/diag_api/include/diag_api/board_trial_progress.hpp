@@ -15,7 +15,7 @@ namespace diag {
 /// api::ITrialProgress over the confirmation gate of the board: the snapshot
 /// of boot::trialSnapshot(), with each check under its diag name. It reads
 /// published values only, so any task may call it.
-// uses-cert: stamp GOLD 6A95-A8B9-5D9F-CFD8
+// uses-cert: stamp GOLD 6C80-84D8-7D2E-EC99
 class BoardTrialProgress final : public api::ITrialProgress {
 public:
     /// Reads the window, the progress and the clock, which must outlive it.

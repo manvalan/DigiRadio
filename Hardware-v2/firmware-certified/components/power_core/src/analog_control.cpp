@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AE2A-7550-79D5-479B
+// uses-cert: stamp-file GOLD 18E0-FF81-1E8F-A376
 /// @file
 /// Rules of the explicit switching of the analog domain.
 #include "power/analog_control.hpp"
@@ -44,7 +44,7 @@ platform::PlatformError errorOf(Refusal barrier) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 9B42-1A3E-0377-5541
+// uses-cert: stamp GOLD 1B30-8D67-422D-3454
 platform::PlatformStatus AnalogControl::turnOn(
     const platform::ExplicitCommand& command, core::Instant<core::ms> now)
 {
@@ -59,7 +59,7 @@ platform::PlatformStatus AnalogControl::turnOn(
     return answer;
 }
 
-// uses-cert: stamp GOLD 4701-A279-4238-AF83
+// uses-cert: stamp GOLD 1D25-2F71-6B72-38D0
 Refusal AnalogControl::barrierTo(platform::CommandSource source) const noexcept
 {
     if (charge_.failure()) {
@@ -73,7 +73,7 @@ Refusal AnalogControl::barrierTo(platform::CommandSource source) const noexcept
     return overPreset ? Refusal::PresetSpent : Refusal::None;
 }
 
-// uses-cert: stamp GOLD E39D-BDB8-553E-4768
+// uses-cert: stamp GOLD 76B4-770C-800B-9FE7
 platform::PlatformStatus AnalogControl::enableThroughGate(
     const platform::ExplicitCommand& command, core::Instant<core::ms> now)
 {
@@ -91,25 +91,26 @@ platform::PlatformStatus AnalogControl::enableThroughGate(
     return {};
 }
 
-// uses-cert: stamp GOLD 6332-4235-441D-3889
+// uses-cert: stamp GOLD 4819-FFDF-12A3-85AD
 platform::PlatformStatus AnalogControl::turnOff(
     const platform::ExplicitCommand& command)
 {
     const std::lock_guard held{commands_};
-    if (platform::isPersonCommand(command.source())) {
+    if (platform::isPersonCommand(command.source()) ||
+        command.source() == platform::CommandSource::IdleGuard) {
         preset_.latch.spend();
     }
     return gate_.shutDown();
 }
 
-// uses-cert: stamp GOLD 3440-5E73-CB35-5351
+// uses-cert: stamp GOLD 7E1A-297F-8254-CEEE
 AnalogStatus AnalogControl::state(core::Instant<core::ms> now) const
 {
     return AnalogStatus{powerAt(now), lastRefusal_, lastOrigin_,
                         preset_.preference.current()};
 }
 
-// uses-cert: stamp GOLD CD72-B7D3-69CC-CCF6
+// uses-cert: stamp GOLD 9153-59DF-AE00-4628
 AnalogState AnalogControl::powerAt(
     core::Instant<core::ms> now) const noexcept
 {

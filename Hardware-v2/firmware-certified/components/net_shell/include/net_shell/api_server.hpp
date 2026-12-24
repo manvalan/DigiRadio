@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4FA2-B0FA-5667-99B7
+// uses-cert: stamp-file GOLD 293D-C1AE-19B6-426E
 /// @file
 /// Registers the application API on the HTTP server of the boot path.
 ///
@@ -72,7 +72,7 @@ struct TunerApiEndpoints {
 };
 
 /// The endpoints of the analog domain, all POST.
-// uses-cert: stamp GOLD 3A45-C9FF-7E11-CB2F
+// uses-cert: stamp GOLD 4597-78B1-F0EF-B700
 struct AnalogApiEndpoints {
     /// Power on.
     boot::IEndpoint& on;
@@ -82,6 +82,8 @@ struct AnalogApiEndpoints {
     boot::IEndpoint& autoOn;
     /// Power on only on a command.
     boot::IEndpoint& autoOff;
+    /// The stop of a person, muted first.
+    boot::IEndpoint& stop;
 };
 
 /// The endpoints of the saved stations.

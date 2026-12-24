@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 174C-4268-78BF-9970
+// uses-cert: stamp-file GOLD 2646-6697-6AA3-BDF0
 // The elements of the page. Every text from the site or the radio goes in
 // as textContent.
 "use strict";
@@ -6,7 +6,8 @@
   const DR = globalThis.DR || (globalThis.DR = {});
 
   const consentText = "Dopo l'aggiornamento lascia la radio accesa su una " +
-    "stazione per un'ora, senza staccare la spina.\nTieni questa pagina " +
+    "stazione per un'ora (pochi minuti se la versione è già stata " +
+    "provata), senza staccare la spina.\nTieni questa pagina " +
     "aperta fino alla fine: ci vogliono alcuni minuti.";
 
   const keepOpenText = "Non chiudere questa pagina e tieni lo schermo " +

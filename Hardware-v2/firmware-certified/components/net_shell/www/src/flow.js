@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E099-B211-0936-3FF0
+// uses-cert: stamp-file GOLD B781-86ED-2046-5018
 // The steps of an update, without the screen. Every dependency is given to
 // the constructor: fetch, sleep(ms) and now().
 "use strict";
@@ -57,7 +57,7 @@
     // { status: "updated", message } after an update this phone started,
     // { status: "resumable" } while it is still in the safe image, or
     // { status: "available", running, manifest, note }.
-    // uses-cert: stamp GOLD EC19-782A-FD20-5772
+    // uses-cert: stamp GOLD 5F30-F530-0531-14C0
     async start({ hostname, port }) {
       const answer = await this.delivery.radio.probe();
       if (answer.kind !== "production") {
@@ -70,7 +70,8 @@
         return { status: "redirect", url: `${origin}/update` };
       }
       return this.settle(running) ||
-        this.consider(running, await this.site.manifest());
+        this.consider(running, await this.site.manifest(),
+          await this.delivery.radio.hasRecovery());
     }
 
     // A radio that is not in production now: an update this phone started
@@ -104,9 +105,12 @@
       return null;
     }
 
-    // uses-cert: stamp GOLD 3956-EB05-BDE2-510E
-    consider(running, manifest) {
-      const reason = reasonToStop(manifest, running);
+    // Offers the release, unless it is not newer or the radio could not be
+    // brought back without its recovery image.
+    // uses-cert: stamp GOLD 1DE2-CF73-ACD2-4CDB
+    consider(running, manifest, recoverable = true) {
+      const reason = reasonToStop(manifest, running) ||
+        (recoverable ? null : DR.messages.noRecovery);
       this.offer = reason ? null : { running, manifest };
       return reason ? { status: "stop", running, manifest,
         message: stopMessage(reason, manifest, running) } :

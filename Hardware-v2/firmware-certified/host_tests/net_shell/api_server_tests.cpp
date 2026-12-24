@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5423-C3C9-F70B-D733
+// uses-cert: stamp-file GOLD FA55-AD2C-0685-BF4C
 /// @file
 /// ApiServer over the fake HTTP seam.
 #include <gtest/gtest.h>
@@ -148,7 +148,7 @@ protected:
 };
 
 /// The server over one fake endpoint per endpoint reference.
-// uses-cert: stamp GOLD 307B-EBBC-2C63-053C
+// uses-cert: stamp GOLD 939D-10CF-AB5D-1F84
 struct MappingRig {
     FakeEspHttpApi http;
     std::array<FakeEndpoint, kFakeCount> fakes;
@@ -183,7 +183,8 @@ struct MappingRig {
                 fakes[kReorderFake], fakes[kResetFake], fakes[kTuneFake]},
                fakes[kDiagFake],
                {fakes[kAnalogOnFake], fakes[kAnalogOffFake],
-                fakes[kAnalogAutoOnFake], fakes[kAnalogAutoOffFake]},
+                fakes[kAnalogAutoOnFake], fakes[kAnalogAutoOffFake],
+                fakes[net_shell_test::kListenStopFake]},
                {fakes[kWifiProvisionFake], fakes[kWifiResetFake],
                 fakes[kSafeFake], fakes[kPowerFake],
                 {fakes[kBatteryYesFake], fakes[kBatteryNoFake],
@@ -195,8 +196,7 @@ struct MappingRig {
         longSide.parts(longs[kWifiScanLong],
                        {longs[kSeekLong], longs[kStationScanLong],
                         longs[kBandScanLong],
-                        longs[kXtalMeasureLong],
-                        longs[kXtalCalibrateLong]},
+                        longs[kXtalMeasureLong], longs[kXtalCalibrateLong]},
                        {longs[kBtOnLong], longs[kBtOffLong],
                         longs[kBtScanLong], longs[kBtConnectLong],
                         longs[kBtReconnectLong]})};
@@ -452,7 +452,7 @@ TEST_F(ApiServerTest, TheStationTuneIsRegisteredForPost)
     EXPECT_EQ(endpoints_.ports.tuner.calls.mutations, 1U);
 }
 
-// uses-cert: stamp GOLD 4BE7-DFE9-CFA3-3662
+// uses-cert: stamp GOLD C34D-D126-2FC8-374D
 TEST_F(ApiServerTest, TheAnalogRoutesReachTheDispatcherPorts)
 {
     ASSERT_TRUE(server_.start().has_value());
@@ -463,7 +463,7 @@ TEST_F(ApiServerTest, TheAnalogRoutesReachTheDispatcherPorts)
 
     const AnalogFakes& fakes = endpoints_.analog.fakes;
     EXPECT_EQ(fakes.control.calls.ons, 1U);
-    EXPECT_EQ(fakes.control.calls.offs, 1U);
+    EXPECT_EQ(fakes.stopper.calls.size(), 2U);
     EXPECT_EQ(fakes.store.writes, 2U);
 }
 
