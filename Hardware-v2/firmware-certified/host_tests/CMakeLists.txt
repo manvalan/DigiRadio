@@ -1347,6 +1347,8 @@ add_library(radio_core
   ../components/radio_core/src/gated_reset_pin.cpp
   ../components/radio_core/src/smode_reset_pin.cpp
   ../components/radio_core/src/store_images.cpp
+  ../components/radio_core/src/chosen_images.cpp
+  ../components/radio_core/src/switched_images.cpp
   ../components/radio_core/src/gated_spi_device.cpp
   ../components/radio_core/src/running_application.cpp
   ../components/radio_core/src/post_boot_plan.cpp
@@ -2985,6 +2987,11 @@ add_executable(smode_reset_pin_tests radio_core/smode_reset_pin_tests.cpp)
 target_link_libraries(smode_reset_pin_tests PRIVATE radio_core platform_core
   GTest::gtest_main)
 add_test(NAME smode_reset_pin_tests COMMAND smode_reset_pin_tests)
+
+add_executable(chosen_images_tests radio_core/chosen_images_tests.cpp)
+target_include_directories(chosen_images_tests PRIVATE radio_core)
+target_link_libraries(chosen_images_tests PRIVATE radio_core GTest::gtest_main)
+add_test(NAME chosen_images_tests COMMAND chosen_images_tests)
 
 add_executable(store_images_tests radio_core/store_images_tests.cpp)
 target_include_directories(store_images_tests PRIVATE radio_core)

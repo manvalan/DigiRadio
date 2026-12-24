@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BADD-89F0-0A7B-E0DB
+// uses-cert: stamp-file GOLD B019-3291-49A4-78D2
 /// @file
 /// The groups a RadioStack is made of.
 #pragma once
@@ -16,6 +16,7 @@
 #include "radio/antenna_store.hpp"
 #include "radio/beating_delay.hpp"
 #include "radio/boot_loader.hpp"
+#include "radio/chosen_images.hpp"
 #include "radio/crystal_settings.hpp"
 #include "radio/cts_waiter.hpp"
 #include "radio/af_control_box.hpp"
@@ -43,6 +44,7 @@
 #include "radio/smode_reset_pin.hpp"
 #include "radio/stc_waiter.hpp"
 #include "radio/store_images.hpp"
+#include "radio/u3_store.hpp"
 #include "radio/xtal_stores.hpp"
 #include "radio_api/af_follow_adapter.hpp"
 #include "radio_api/calibration_control_adapter.hpp"
@@ -92,10 +94,19 @@ struct RadioTasking {
     const boot::IRunCondition& run;
 };
 
+/// Where the images of the chip are kept. Both must outlive the stack.
+// uses-cert: stamp GOLD C825-80DF-010B-D87D
+struct RadioImageSeams {
+    /// Main flash, which holds the internal image store.
+    const IFlashChipApi& flash;
+    /// The image file on U3, the other copy of the images.
+    const radio::IU3Store& u3;
+};
+
 /// What the stack takes from the board: the lines of the chip, the state of
 /// the analog side that gates them, the image store and the records.
 /// The stack creates none of them; all must outlive it.
-// uses-cert: stamp GOLD D541-C63D-12A2-0ECE
+// uses-cert: stamp GOLD 9DD3-DA00-2581-A6DB
 struct RadioBoardSeams {
     /// Analog side: on only while the lines below may be used.
     const radio::IAnalogState& analog;
@@ -108,8 +119,8 @@ struct RadioBoardSeams {
     /// SPI device of the chip; its bus is set up again by its owner after
     /// each power-on.
     platform::ISpiDevice& spi;
-    /// Main flash, which holds the image store.
-    const IFlashChipApi& flash;
+    /// The two copies of the images.
+    RadioImageSeams images;
     /// Records of the crystal and of following.
     RadioRecords records;
 };
@@ -175,7 +186,7 @@ struct RadioPace {
 };
 
 /// The image store and the boot of the chip.
-// uses-cert: stamp GOLD 5F85-1908-AED3-3B89
+// uses-cert: stamp GOLD A34D-6CE8-C5D1-2ED1
 struct RadioChip {
     /// Over the gated lines.
     RadioChip(const RadioBoardSeams& board, RadioLines& lines,
@@ -183,8 +194,8 @@ struct RadioChip {
 
     /// Image store.
     StoreFlashReader flash;
-    /// Images of the store.
-    radio::StoreImages images;
+    /// The copies of the images, chosen before every boot.
+    radio::ChosenImages images;
     /// Wait for CTS.
     radio::CtsWaiter cts;
     /// Commands.

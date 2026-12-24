@@ -33,7 +33,7 @@ enum class TunerCaller : std::uint8_t { Route, Background };
 /// crystal records once (the NVS must be initialised, and no other task may
 /// be using the bus of the EEPROM); no line and no bus of the chip is
 /// touched until a command finds the analog side on.
-// uses-cert: stamp GOLD 21EB-2BCC-60B7-4A10
+// uses-cert: stamp GOLD F6FD-AAC3-EFE4-BAF0
 class RadioStack final {
 public:
     /// The seams must outlive the stack. The composition owns the shelf of

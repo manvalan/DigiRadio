@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BAEA-86D0-7F90-9D04
+// uses-cert: stamp-file GOLD 486D-5DF0-D9E6-D7A6
 /// @file
 /// The band switch.
 
@@ -21,36 +21,47 @@ bool isLoadable(const StoreReport& store, BlobId id) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD B1C0-871A-3A1A-DD4E
+// uses-cert: stamp GOLD 002B-3C60-3D29-D2A4
 BandSwitch::BandSwitch(BootLoader& loader,
                        RadioTuners& tuners,
-                       HealthBox& box) noexcept
-    : loader_(loader), tuners_(tuners), box_(box)
+                       HealthBox& box,
+                       ChosenImages& images) noexcept
+    : loader_(loader), tuners_(tuners), box_(box), images_(images)
 {
 }
 
-// uses-cert: stamp GOLD 88FC-174B-45B4-BD72
+// uses-cert: stamp GOLD 2479-94FB-7E67-AA65
 RadioStatus BandSwitch::ensure(Band band)
 {
     if (loader_.state().isBooted(band)) {
         return {};
     }
     asked_ = band;
-    return checkStore(band).and_then([&] {
-        tuners_.forget();
-        plan_ = PlanState::NotSent;
-        box_.noteBooting();
-        return loader_.boot(band);
-    });
+    box_.noteImages(images_.choose());
+    return checkStore(band).and_then([&] { return bootChosen(band); });
 }
 
-// uses-cert: stamp GOLD CE7A-131E-A90D-3873
+// uses-cert: stamp GOLD 5740-C65B-A47D-05BA
+RadioStatus BandSwitch::bootChosen(Band band)
+{
+    tuners_.forget();
+    plan_ = PlanState::NotSent;
+    box_.noteBooting();
+    const RadioStatus booted = loader_.boot(band);
+    if (booted.has_value() || !images_.fallBack(booted.error())) {
+        return booted;
+    }
+    box_.noteImages(images_.report());
+    return checkStore(band).and_then([&] { return loader_.boot(band); });
+}
+
+// uses-cert: stamp GOLD 1D53-B41D-3936-0653
 RadioStatus BandSwitch::ensureDabPlan()
 {
     return ensure(Band::Dab).and_then([&] { return sendPlan(); });
 }
 
-// uses-cert: stamp GOLD BF7A-E231-0054-CDCB
+// uses-cert: stamp GOLD 0B28-E438-37BB-9819
 RadioStatus BandSwitch::shutdown()
 {
     asked_.reset();
@@ -59,7 +70,7 @@ RadioStatus BandSwitch::shutdown()
     return loader_.shutdown();
 }
 
-// uses-cert: stamp GOLD 1E49-9F4B-01B9-4677
+// uses-cert: stamp GOLD 1D0A-2BD5-6DEF-D099
 RadioBoot BandSwitch::chip() const noexcept
 {
     const BootState state = loader_.state();
@@ -74,7 +85,7 @@ RadioBoot BandSwitch::chip() const noexcept
     return chip;
 }
 
-// uses-cert: stamp GOLD 3755-8D76-0CED-FF6F
+// uses-cert: stamp GOLD 6AD9-E1A4-AFEB-1DB2
 RadioStatus BandSwitch::sendPlan()
 {
     if (plan_ == PlanState::Sent) {
@@ -85,7 +96,7 @@ RadioStatus BandSwitch::sendPlan()
     return sent;
 }
 
-// uses-cert: stamp GOLD E1EA-FA8F-4619-5138
+// uses-cert: stamp GOLD ECA2-EC90-2D7F-192F
 RadioStatus BandSwitch::checkStore(Band band) const noexcept
 {
     const StoreReport& store = box_.storeReport();

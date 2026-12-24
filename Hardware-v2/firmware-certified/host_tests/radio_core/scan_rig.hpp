@@ -1,30 +1,18 @@
-// uses-cert: stamp-file GOLD E022-3905-3AB3-1A4F
+// uses-cert: stamp-file GOLD ACDA-9EDC-AEBE-2AA3
 /// @file
 /// What the scan tests stand on: a chip behind RadioHardware and the
 /// scan data, without a RadioService in the way.
 #pragma once
 
-#include <array>
-#include <cstdint>
 
 #include "radio/radio_hardware.hpp"
 #include "radio/scan_job.hpp"
-#include "radio/service_constants.hpp"
-#include "radio/store_inspector.hpp"
 #include "service_rig.hpp"
 
 namespace radio_test {
 
-/// The store of a rig, checked once.
-// uses-cert: stamp GOLD 3243-A813-CA03-A53E
-inline radio::StoreReport inspected(const radio::IFlashReader& flash)
-{
-    std::array<std::uint8_t, radio::kStoreScratchBytes> scratch{};
-    return radio::inspectStore(flash, scratch);
-}
-
 /// The collaborators a rig gives to a RadioService or RadioHardware.
-// uses-cert: stamp GOLD 9A4E-3EA8-2E9D-F8B3
+// uses-cert: stamp GOLD 2DBD-EDCC-059F-F3A1
 inline radio::RadioParts partsOf(ServiceRig& base)
 {
     const radio::CalibrationParts calibration{
@@ -33,17 +21,17 @@ inline radio::RadioParts partsOf(ServiceRig& base)
     const radio::OperationParts operations{calibration, scan};
     return radio::RadioParts{
         base.loader,        base.wires.transport,    base.wires.stc,
-        base.seams.flash,   base.wires.gates.window, base.seams.alive,
+        base.images.chosen, base.wires.gates.window, base.seams.alive,
         operations};
 }
 
 /// The hardware of a service rig.
-// uses-cert: stamp GOLD D62E-71D5-A870-F7D8
+// uses-cert: stamp GOLD 9C2C-2816-2104-79EE
 struct ScanRig {
     /// Fakes of chip, clock and data.
     ServiceRig base;
     /// Store report of the boot.
-    radio::HealthBox health{inspected(base.seams.flash)};
+    radio::HealthBox health{base.images.chosen.choose()};
     /// Tuners and band.
     radio::RadioHardware hardware{partsOf(base), health};
     /// What the jobs work with.

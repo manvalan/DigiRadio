@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5F87-61E2-25AE-E792
+// uses-cert: stamp-file GOLD 818E-AD14-0087-F783
 /// @file
 /// Fields of the "radio" object, in the order the card shows them.
 
@@ -100,11 +100,11 @@ void addError(boot::JsonObjectBuilder& json, const radio::RadioHealth& health)
 }
 
 /// Writes the store, when it was inspected.
-// uses-cert: stamp GOLD 6696-9291-7790-82C6
+// uses-cert: stamp GOLD 0622-D75A-B87D-F550
 void addStore(boot::JsonObjectBuilder& json, const radio::RadioHealth& health)
 {
-    if (health.store.has_value()) {
-        json.addLiteral(kStoreField, renderStoreMember(*health.store));
+    if (health.images.has_value()) {
+        json.addLiteral(kStoreField, renderStoreMember(*health.images));
     }
 }
 

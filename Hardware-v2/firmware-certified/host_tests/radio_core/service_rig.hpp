@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B460-93B0-9ECF-1B4C
+// uses-cert: stamp-file GOLD 70F9-F632-3E90-7F61
 /// @file
 /// A RadioService over the fakes.
 #pragma once
@@ -9,8 +9,10 @@
 #include "crystal_values.hpp"
 #include "fake_identity.hpp"
 #include "fake_flash_reader.hpp"
+#include "fake_u3_store.hpp"
 #include "fake_xtal_stores.hpp"
 #include "image_test_constants.hpp"
+#include "radio/chosen_images.hpp"
 #include "radio/crystal_settings.hpp"
 #include "radio/gated_reset_pin.hpp"
 #include "radio/gated_spi_device.hpp"
@@ -40,7 +42,7 @@ struct ScanSeams {
 };
 
 /// Flash, analog side and watchdog.
-// uses-cert: stamp GOLD B3B6-5469-B570-CA57
+// uses-cert: stamp GOLD 71E4-5F4B-EBD7-6BCA
 struct ServiceSeams {
     /// Prepares the store.
     // uses-cert: stamp GOLD 2B61-133F-5D56-A776
@@ -74,6 +76,8 @@ struct ServiceSeams {
 
     /// Image store.
     FakeFlashReader flash;
+    /// Image file on U3, not mounted.
+    FakeU3Store u3;
     /// Analog section.
     FakeAnalog analog;
     /// Watchdog.
@@ -140,8 +144,26 @@ struct ServiceWires {
     radio::PostBootConfigurator setup;
 };
 
+/// The images of the rig: the synthetic ones of the boot and the choice
+/// between the copies of the store, internal first.
+// uses-cert: stamp GOLD 69E3-D5D9-D496-07A8
+struct ServiceImages {
+    /// Chooses over the store as the seams prepared it.
+    // uses-cert: stamp GOLD E719-70F5-708C-6287
+    explicit ServiceImages(const ServiceSeams& seams)
+        : chosen{{seams.flash, seams.u3},
+                 radio::SourcePriority::InternalFirst}
+    {
+    }
+
+    /// Synthetic images of the boot.
+    Images synthetic;
+    /// The copies of the store.
+    radio::ChosenImages chosen;
+};
+
 /// The service and everything around it.
-// uses-cert: stamp GOLD 6631-6C63-4F6E-FB8E
+// uses-cert: stamp GOLD 7701-C88A-7308-E057
 struct ServiceRig {
     /// A rig with this store.
     // uses-cert: stamp GOLD BA92-C994-90E7-21C9
@@ -158,17 +180,18 @@ struct ServiceRig {
     ServiceSeams seams;
     /// Lines and transport.
     ServiceWires wires{bench, chip, seams.analog};
-    /// Synthetic images of the boot.
-    Images images;
+    /// Images of the boot and of the store.
+    ServiceImages images{seams};
     /// Boot of the chip.
     radio::BootLoader loader{
         {wires.transport, wires.gates.rstb, wires.delay, bench.time,
          wires.setup},
-        {images.patch, images.fm, images.dab},
+        {images.synthetic.patch, images.synthetic.fm,
+         images.synthetic.dab},
         seams.crystal};
     /// The unit under test.
     radio::RadioService service{{loader, wires.transport, wires.stc,
-                                 seams.flash, wires.gates.window,
+                                 images.chosen, wires.gates.window,
                                  seams.alive,
                                  {{seams.crystal, seams.store,
                                    wires.delay},

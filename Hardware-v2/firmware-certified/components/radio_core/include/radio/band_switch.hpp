@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD E727-3DB5-6B9C-DCF6
+// uses-cert: stamp-file GOLD A612-4406-8444-0AED
 /// @file
 /// Keeps the chip on the band that a command needs.
 #pragma once
 
 #include "radio/band.hpp"
 #include "radio/boot_loader.hpp"
+#include "radio/chosen_images.hpp"
 #include "radio/health_box.hpp"
 #include "radio/radio_error.hpp"
 #include "radio/radio_health.hpp"
@@ -21,14 +22,15 @@ enum class PlanState : std::uint8_t {
 };
 
 /// Boots and shuts down the chip, and remembers what it was asked.
-// uses-cert: stamp GOLD 8FF0-ECB1-76F3-AF5A
+// uses-cert: stamp GOLD 7053-67B7-0374-5D69
 class BandSwitch {
 public:
     /// All must outlive the switch. The box says what the image store held
     /// when it was inspected, and is told when a boot starts.
     BandSwitch(BootLoader& loader,
                RadioTuners& tuners,
-               HealthBox& box) noexcept;
+               HealthBox& box,
+               ChosenImages& images) noexcept;
 
     /// Ok once the band runs, booting it when it does not. Without touching
     /// the chip: ImageMissing when there is no store, ImageCorrupt when the
@@ -52,9 +54,14 @@ private:
     /// Ok when the patch and the image of the band can be loaded.
     [[nodiscard]] RadioStatus checkStore(Band band) const noexcept;
 
+    /// Boots from the chosen copy; when the images of U3 fail, boots once
+    /// more from the internal copy.
+    [[nodiscard]] RadioStatus bootChosen(Band band);
+
     BootLoader& loader_;
     RadioTuners& tuners_;
     HealthBox& box_;
+    ChosenImages& images_;
     std::optional<Band> asked_{};
     PlanState plan_ = PlanState::NotSent;
 };

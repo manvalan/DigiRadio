@@ -11,7 +11,7 @@ namespace diag {
 
 /// Passes only when the store is valid and every image is good. It does not
 /// need the analog side.
-// uses-cert: stamp GOLD 9372-1E25-DDA8-C053
+// uses-cert: stamp GOLD 44DB-CCDE-332D-40CB
 class Si4684StoreCheck final : public IDiagCheck {
 public:
     /// Reads this health and this clock; both outlive the check.

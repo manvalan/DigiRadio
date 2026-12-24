@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E2B2-B4B2-F9BC-06DC
+// uses-cert: stamp-file GOLD 75C8-E921-8029-1970
 /// @file
 /// Names of the members and values of the "store" object. They are short.
 #pragma once
@@ -25,6 +25,17 @@ constexpr auto kStoreStateNames =
 constexpr std::array<std::string_view, radio::kStoreBlobCount>
     kStoreImageNames = {"patch", "dab", "fm"};
 
+/// Member with the copy the images come from.
+constexpr char kStoreSourceField[] = "source";
+/// Names of the copies, in the order of ImageSourceKind.
+constexpr auto kStoreSourceNames =
+    std::to_array<std::string_view>({"u3", "internal"});
+/// Member with the reason the copy on U3 is not used.
+constexpr char kStoreReasonField[] = "reason";
+/// Names of the reasons, in the order of FallbackReason.
+constexpr auto kFallbackReasonNames = std::to_array<std::string_view>(
+    {"priority", "not_mounted", "file_missing", "header_bad", "crc_bad",
+     "read_failed"});
 /// Member with the bytes of an image.
 constexpr char kImageSizeField[] = "size";
 

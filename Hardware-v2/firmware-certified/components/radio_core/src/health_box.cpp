@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C310-A723-772D-3EA0
+// uses-cert: stamp-file GOLD 2E03-EFFC-E9E5-832C
 /// @file
 /// The published health.
 
@@ -6,13 +6,19 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 54FC-DDAE-29DE-3CE3
-HealthBox::HealthBox(const StoreReport& store) : store_(store)
+// uses-cert: stamp GOLD 8785-E257-36B8-BDE5
+HealthBox::HealthBox(const ImagesReport& images) : images_(images)
 {
-    published_.store = store;
+    published_.images = images;
 }
 
-// uses-cert: stamp GOLD 615B-0B00-DC36-3CA6
+// uses-cert: stamp GOLD 7681-7346-1B39-3F4F
+void HealthBox::noteImages(const ImagesReport& images)
+{
+    images_ = images;
+}
+
+// uses-cert: stamp GOLD 369E-23B8-E625-B099
 void HealthBox::record(const RadioStatus& outcome) noexcept
 {
     lastError_.reset();
@@ -21,7 +27,7 @@ void HealthBox::record(const RadioStatus& outcome) noexcept
     }
 }
 
-// uses-cert: stamp GOLD 246A-D7EE-0B30-5294
+// uses-cert: stamp GOLD EDDC-02D2-24A0-8E61
 void HealthBox::noteFailure(const RadioStatus& outcome) noexcept
 {
     if (!outcome) {
@@ -29,24 +35,24 @@ void HealthBox::noteFailure(const RadioStatus& outcome) noexcept
     }
 }
 
-// uses-cert: stamp GOLD 1823-8158-32F3-3981
+// uses-cert: stamp GOLD B1BE-B340-A134-49F6
 void HealthBox::publish(RadioHealth readings)
 {
-    readings.store = store_;
+    readings.images = images_;
     readings.lastError = lastError_;
     const std::lock_guard lock(mutex_);
     published_ = readings;
     activity_ = BootActivity::Idle;
 }
 
-// uses-cert: stamp GOLD 3A99-6DDE-F34B-CB00
+// uses-cert: stamp GOLD 7702-1D4B-591F-DE6B
 void HealthBox::noteBooting()
 {
     const std::lock_guard lock(mutex_);
     activity_ = BootActivity::Booting;
 }
 
-// uses-cert: stamp GOLD 4D83-4BD4-459D-CCF4
+// uses-cert: stamp GOLD 4AA5-1413-D100-55CB
 RadioBrief HealthBox::brief() const
 {
     const std::lock_guard lock(mutex_);
@@ -54,17 +60,17 @@ RadioBrief HealthBox::brief() const
                                              : briefOf(published_);
 }
 
-// uses-cert: stamp GOLD 2A6F-2B9E-B7BC-2429
+// uses-cert: stamp GOLD 99A7-159D-7667-C042
 RadioHealth HealthBox::health() const
 {
     const std::lock_guard lock(mutex_);
     return published_;
 }
 
-// uses-cert: stamp GOLD 7276-7CC5-1ED9-CFFB
+// uses-cert: stamp GOLD F397-270D-11D9-7090
 const StoreReport& HealthBox::storeReport() const noexcept
 {
-    return store_;
+    return images_.store;
 }
 
 }  // namespace radio

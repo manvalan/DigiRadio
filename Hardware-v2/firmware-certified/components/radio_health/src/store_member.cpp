@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5F68-D72E-3865-BBDA
+// uses-cert: stamp-file GOLD 871F-DE11-E69F-2B59
 /// @file
 /// Members of the "store" object, in the order the card shows them.
 
@@ -42,14 +42,29 @@ std::string renderImage(const radio::ImageReport& image)
     return json.str();
 }
 
+/// Writes the copy in use and, for the internal one, why.
+// uses-cert: stamp GOLD 3244-5FB7-8174-1A99
+void addSource(boot::JsonObjectBuilder& json,
+               const radio::SourceChoice& source)
+{
+    json.addText(kStoreSourceField,
+                 kStoreSourceNames[std::to_underlying(source.kind())]);
+    if (const auto why = source.reason()) {
+        json.addText(kStoreReasonField,
+                     kFallbackReasonNames[std::to_underlying(*why)]);
+    }
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD 364A-CD54-6FAE-20CB
-std::string renderStoreMember(const radio::StoreReport& store)
+// uses-cert: stamp GOLD 7643-E345-75B3-D828
+std::string renderStoreMember(const radio::ImagesReport& images)
 {
+    const radio::StoreReport& store = images.store;
     boot::JsonObjectBuilder json;
     json.addText(kStoreStateField,
                  kStoreStateNames[std::to_underlying(store.state)]);
+    addSource(json, images.source);
     if (store.state == radio::StoreState::Absent) {
         return json.str();
     }

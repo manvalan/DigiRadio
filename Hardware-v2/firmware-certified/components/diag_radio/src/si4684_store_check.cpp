@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 86AB-70FA-E24C-0E62
+// uses-cert: stamp-file GOLD C35B-475D-AC51-E1F9
 /// @file
 /// Verdict on the image store.
 
@@ -48,17 +48,17 @@ Si4684StoreCheck::Si4684StoreCheck(
 {
 }
 
-// uses-cert: stamp GOLD 9F72-09FA-F102-C0BF
+// uses-cert: stamp GOLD FA30-70D7-7CFE-DDEE
 Reading Si4684StoreCheck::read() const
 {
     const auto health = health_.health();
     if (!health) {
         return makeReading(Outcome::NotRun, kRadioNotBuiltDetail);
     }
-    if (!health->store) {
+    if (!health->images) {
         return makeReading(Outcome::NotRun, kStoreNotInspectedDetail);
     }
-    Reading reading = storeVerdict(*health->store);
+    Reading reading = storeVerdict(health->images->store);
     reading.takenAtMs = stampOf(clock_.now());
     return reading;
 }
