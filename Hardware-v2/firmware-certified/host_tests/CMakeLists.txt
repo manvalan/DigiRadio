@@ -1090,6 +1090,8 @@ add_library(power_core
   ../components/power_core/src/charge_limit.cpp
   ../components/power_core/src/bq25896.cpp
   ../components/power_core/src/bq25896_adc.cpp
+  ../components/power_core/src/bq25896_ship.cpp
+  ../components/power_core/src/shutdown_policy.cpp
   ../components/power_core/src/bq25896_io.cpp
   ../components/power_core/src/charge_keeper.cpp
   ../components/power_core/src/identified_battery_fitment.cpp
@@ -2635,7 +2637,8 @@ add_test(NAME analog_auto_policy_tests COMMAND analog_auto_policy_tests)
 
 add_library(power_shell_logic
   ../components/power_shell/src/nvs_analog_preference.cpp
-  ../components/power_shell/src/nvs_battery_fitment.cpp)
+  ../components/power_shell/src/nvs_battery_fitment.cpp
+  ../components/power_shell/src/nvs_shutdown_record.cpp)
 target_include_directories(power_shell_logic PUBLIC
   ../components/power_shell/include)
 target_link_libraries(power_shell_logic PUBLIC power_core boot_shell_logic)
@@ -3406,6 +3409,7 @@ add_test(NAME late_analog_control_tests COMMAND late_analog_control_tests)
 target_sources(composition PRIVATE
   ../components/composition/src/power_side.cpp
   ../components/composition/src/battery_cutoff.cpp
+  ../components/composition/src/orderly_shutdown.cpp
   ../components/composition/src/late_restart_quiet.cpp)
 target_include_directories(composition PUBLIC ../components/services/include)
 
@@ -4362,6 +4366,25 @@ target_include_directories(chip_identity_source_tests PRIVATE diag_core
 target_link_libraries(chip_identity_source_tests PRIVATE composition net_api
   GTest::gtest_main)
 add_test(NAME chip_identity_source_tests COMMAND chip_identity_source_tests)
+
+add_executable(nvs_shutdown_record_tests
+  power_shell/nvs_shutdown_record_tests.cpp)
+target_include_directories(nvs_shutdown_record_tests PRIVATE platform_core
+  boot_shell power_core)
+target_link_libraries(nvs_shutdown_record_tests PRIVATE power_shell_logic
+  boot_shell_fakes GTest::gtest_main)
+add_test(NAME nvs_shutdown_record_tests COMMAND nvs_shutdown_record_tests)
+
+add_executable(shutdown_policy_tests power_core/shutdown_policy_tests.cpp)
+target_link_libraries(shutdown_policy_tests PRIVATE power_core
+  GTest::gtest_main)
+add_test(NAME shutdown_policy_tests COMMAND shutdown_policy_tests)
+
+add_executable(bq25896_ship_tests power_core/bq25896_ship_tests.cpp)
+target_include_directories(bq25896_ship_tests PRIVATE platform_core)
+target_link_libraries(bq25896_ship_tests PRIVATE power_core
+  GTest::gtest_main)
+add_test(NAME bq25896_ship_tests COMMAND bq25896_ship_tests)
 
 add_executable(charge_level_tests power_core/charge_level_tests.cpp)
 target_link_libraries(charge_level_tests PRIVATE power_core GTest::gtest_main)

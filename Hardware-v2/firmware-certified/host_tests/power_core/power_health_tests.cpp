@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2FF1-FCE6-8DBB-16FA
+// uses-cert: stamp-file GOLD D80B-3F47-2AE5-CBFE
 /// @file
 /// Host tests of the "power" health member.
 
@@ -141,5 +141,15 @@ TEST(PowerHealth, ShowsACriticalBatteryThatHoldsTheAnalog)
               std::string::npos);
     health.cell().onBattery(power::BatteryState::Low);
     EXPECT_NE(textOf(health).find(power_test::kLowBatteryText),
+              std::string::npos);
+}
+
+// uses-cert: stamp GOLD 9BD9-707B-2252-2667
+TEST(PowerHealth, ToldWhyTheBoardLastSwitchedItselfOff)
+{
+    power::PowerHealth health;
+    health.noteLastShutdown(power::ShutdownCause::BatteryCritical);
+    health.cell().onRound({}, {});
+    EXPECT_NE(textOf(health).find(power_test::kBatteryShutdownText),
               std::string::npos);
 }

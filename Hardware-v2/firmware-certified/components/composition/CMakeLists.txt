@@ -13,6 +13,7 @@ idf_component_register(SRCS "src/app_identity_cache.cpp" "src/bt_check.cpp" "src
     "src/not_composed_endpoint.cpp" "src/peripheral_diagnostics.cpp"
     "src/platform_steps.cpp" "src/power_side.cpp" "src/step_check.cpp"
     "src/battery_cutoff.cpp"
+    "src/orderly_shutdown.cpp"
     INCLUDE_DIRS "include"
     REQUIRES boot_core commands diag_api diag_core net_api net_shell radio_core
         platform_core power_core storage_core services

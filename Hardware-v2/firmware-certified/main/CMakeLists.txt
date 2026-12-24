@@ -2,6 +2,7 @@ idf_component_register(
     SRCS
         "app_main.cpp"
         "wiring.cpp"
+        "power_stores.cpp"
         "maintenance_wiring.cpp"
         "confirmation_wiring.cpp"
         "platform_side.cpp"

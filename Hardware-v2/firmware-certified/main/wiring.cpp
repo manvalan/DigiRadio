@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BE2F-138A-62EB-19BF
+// uses-cert: stamp-file GOLD 6D2F-0906-8EE1-67F4
 /// @file
 /// Construction of the boot path groups, in dependency order, and the start
 /// of the boot once every group exists.
@@ -277,28 +277,6 @@ Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation)
     parts.web.members.identity.source.bind(parts.diagnostics.peripherals);
 }
 
-/// The stores read and write through the NVS seam; the side is built over
-/// the platform drivers and touches nothing until the start.
-// uses-cert: stamp GOLD 7025-F2FE-FC27-738E
-PowerStores::PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs,
-                         power::PowerStatusCell& cell)
-    : fitment(nvs),
-      preference(nvs),
-      dispatcher(),
-      side(composition::PowerParts{.charger = platform.charge.charger,
-                                   .limit = platform.charge.limit,
-                                   .gauge = platform.charge.gauge,
-                                   .alert = platform.charge.alert,
-                                   .conditions =
-                                       {fitment,
-                                        platform.charge.dieTemperature},
-                                   .gate = platform.gate,
-                                   .preference = preference},
-           dispatcher),
-      status(cell)
-{
-}
-
 /// The task beats in the link monitor and ticks the power side.
 // uses-cert: stamp GOLD 3283-E719-8C0F-1231
 Services::Services(const ServicesParts& parts, const ServicesViews& views)
@@ -425,17 +403,17 @@ void openI2cBus(BusSide& bus)
     }
 }
 
-/// Opens the bus, loads the declared battery (an unreadable one stays No),
-/// runs the platform steps and registers their checks. A refused
+/// Opens the bus, loads the power stores, runs the platform steps and
+/// registers their checks. A refused
 /// registration makes the peripheral summary fail; the boot goes on.
-// uses-cert: stamp GOLD A5B8-E370-561C-D141
+// uses-cert: stamp GOLD CF05-0191-948B-6AA3
 void runPlatformSteps(Board& board)
 {
     openI2cBus(board.base.platform.bus);
     Diagnostics& diagnostics = board.diagnostics;
-    power_shell::NvsBatteryFitment& fitment = board.services.power.fitment;
-    static_cast<void>(fitment.load());
-    const power::BatteryFitted fitted = fitment.fitted();
+    loadPowerStores(board.services.power, board.web.power);
+    const power::BatteryFitted fitted =
+        board.services.power.fitment.fitted();
     diagnostics.peripherals.start(fitted);
     diagnostics.platformSteps.run();
     diagnostics.power.emplace(fitted);
@@ -460,11 +438,14 @@ void runPlatformSteps(Board& board)
 /// The alert line is made an input first: R11 pulls it up.
 /// The restart after a failed rejection gets the mute, before the confirm
 /// task starts.
-// uses-cert: stamp GOLD 65AF-A000-E3B9-7B7A
+// uses-cert: stamp GOLD 14FC-8560-EE28-965A
 void startServices(Board& board)
 {
     static_cast<void>(board.base.platform.charge.alertPin.releaseToHighZ());
     Services& services = board.services;
+    ShutdownStores& shutdown = services.power.shutdown;
+    shutdown.ports.emplace(shutdown.sleep, shutdown.record,
+                           board.supervision.image);
     board.base.confirmation.gate.fallback.quiet.attach(
         services.audio.dsp.exchange.sources.mute);
     services.power.side.start(composition::StartFacts{
@@ -472,7 +453,7 @@ void startServices(Board& board)
             board.diagnostics.platformSteps.startup()),
         .guard = boot::GuardAction::ContinueBoot,
         .cutoff = {services.audio.services.listening.standby,
-                   board.base.roaming.update},
+                   board.base.roaming.update, &*shutdown.ports},
         .observers = {&board.diagnostics.power->observers,
                       &board.diagnostics.power->gauge,
                       &services.power.status, &services.power.status}});

@@ -1,27 +1,34 @@
-// uses-cert: stamp-file GOLD 58A5-DD10-8771-3EF1
+// uses-cert: stamp-file GOLD A70E-64D2-D3DF-7246
 /// @file
 /// Acts on a critical battery: mute, then the analog off command.
 #pragma once
 
+#include <optional>
+
 #include "boot/wifi_roaming.hpp"
 #include "commands/command_dispatcher.hpp"
+#include "composition/orderly_shutdown.hpp"
 #include "core/point.hpp"
 #include "power/battery_state.hpp"
 #include "power/i_analog_control.hpp"
 #include "power/low_battery_tracker.hpp"
 #include "power/power_observers.hpp"
 #include "power/power_status.hpp"
+#include "power/shutdown_policy.hpp"
 #include "svc/source_control.hpp"
 
 namespace composition {
 
 /// What the start gives the cut-off. Both outlive the power side.
-// uses-cert: stamp GOLD 1298-2DBE-16E4-42E1
+// uses-cert: stamp GOLD 28CB-07EC-D381-867F
 struct CutoffPorts {
     /// The standby every actor uses: it mutes.
     svc::IStandby& standby;
     /// Whether an update is being received.
     const boot::IOtaState& update;
+    /// The shutdown on a battery that stays critical; without it the
+    /// cut-off only mutes and powers the analog domain down.
+    const ShutdownPorts* shutdown = nullptr;
 };
 
 /// The way of the analog off command. All outlive the cut-off.
@@ -44,17 +51,17 @@ struct BatteryListeners {
 
 /// Watches the battery each tick. While it is critical and the domain is
 /// powered, and no update is running, it mutes and then sends the analog off
-/// command. It never powers anything on.
-// uses-cert: stamp GOLD EFC3-E8E2-BB5C-ADBC
+/// command. With the shutdown ports it switches the board off once the
+/// policy asks for it; the gate is closed during an update and during the
+/// first kTrialShutdownGuard of an image in trial. It never powers anything
+/// on.
+// uses-cert: stamp GOLD FF5E-C96A-C0B4-42CE
 class BatteryCutoff {
 public:
     /// Takes its parts without touching them.
-    // uses-cert: stamp GOLD B91E-C6BE-3675-F524
     BatteryCutoff(const CutoffPorts& ports, const AnalogOffPath& path,
-                  const BatteryListeners& listeners) noexcept
-        : ports_{ports}, path_{path}, listeners_{listeners}
-    {
-    }
+                  const BatteryListeners& listeners,
+                  power::Bq25896& charger) noexcept;
 
     /// One round over the last status of the monitor.
     void apply(const power::PowerStatus& status, core::Instant<core::ms> now);
@@ -63,10 +70,20 @@ private:
     /// Mute, then analog off, unless an update or nothing to shut.
     void shutDown(core::Instant<core::ms> now);
 
+    /// Gives the round to the policy and switches off when it asks.
+    void switchOffIfDue(power::BatteryState state,
+                        core::Instant<core::ms> now);
+
+    /// Whether an update or a young image in trial forbids the shutdown.
+    [[nodiscard]] power::ShutdownGate gate(
+        core::Instant<core::ms> now) const;
+
     CutoffPorts ports_;
     AnalogOffPath path_;
     BatteryListeners listeners_;
     power::BatteryWatch watch_;
+    power::ShutdownPolicy policy_;
+    std::optional<OrderlyShutdown> orderly_;
 };
 
 }  // namespace composition

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2913-B947-C271-37D7
+// uses-cert: stamp-file GOLD 42D0-9617-C6B3-7BC9
 /// @file
 /// Register addresses, fields and safe values of the BQ25896 charger, from
 /// TI datasheet SLUSC76. This file holds values only, so that every number
@@ -124,6 +124,15 @@ constexpr ChargerRegister kRegThermalControl{0x08};
 constexpr ChargerByte kThermalLimitMask{0x03};
 /// TREG code of 80 degrees Celsius (p.41: 00 60, 01 80, 10 100, 11 120).
 constexpr std::uint8_t kThermalLimit80Code = 1;
+// REG09, p.42: ship mode.
+/// Address of REG09 (p.42).
+constexpr ChargerRegister kRegMiscOperation{0x09};
+/// BATFET_DIS bit of REG09: set, the BATFET opens and the chip is in ship
+/// mode until an adapter is plugged in (p.42, p.27 section 9.2.10.2).
+constexpr ChargerByte kBatfetOffBit{0x20};
+/// BATFET_DLY bit of REG09: set, the BATFET opens tSM_DLY after
+/// BATFET_DIS, 10 to 15 s (p.42, p.8).
+constexpr ChargerByte kBatfetDelayBit{0x08};
 // REG0B, p.44: status.
 
 /// Address of REG0B (p.44).
