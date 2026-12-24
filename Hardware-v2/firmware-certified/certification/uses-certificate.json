@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 3412
+      "gold": 3417
     },
     "class": {
-      "gold": 3816
+      "gold": 3817
     },
     "function": {
-      "gold": 14394
+      "gold": 14403
     }
   },
   "failures": {},
@@ -104408,6 +104408,83 @@
     },
     {
       "kind": "module",
+      "name": "components/dsp_core/include/dsp/routing_constants.hpp",
+      "path": "components/dsp_core/include/dsp/routing_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        20
+      ],
+      "sha256": "403ded0c48ae6a1a7f51f207169f5fd682773f66d5ddb62edc78b43233a8c603",
+      "metrics": {
+        "length_lines": 19,
+        "max_line_width": 73,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "5478-2A87-21A6-7724",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/dsp_core/include/dsp/routing_matrix.hpp",
+      "path": "components/dsp_core/include/dsp/routing_matrix.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        41
+      ],
+      "sha256": "f7c30c86e85a10dc22f97a3a1511aa36dd65fb48cdffd2514971cda4b2a78b0a",
+      "metrics": {
+        "length_lines": 39,
+        "max_line_width": 71,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "FA23-60C2-E01B-009D",
+      "children": [
+        {
+          "kind": "class",
+          "name": "dsp::mixer::StereoCross",
+          "path": "components/dsp_core/include/dsp/routing_matrix.hpp",
+          "language": "cpp",
+          "lines": [
+            21,
+            33
+          ],
+          "sha256": "44bfc00d7a7a41bef92d8f8f1000f234546beaa50607c67106a012eae001ba03",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 1,
+            "length_lines": 13,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E971-7228-6E46-C10E",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/dsp_core/include/dsp/run_change.hpp",
       "path": "components/dsp_core/include/dsp/run_change.hpp",
       "language": "cpp",
@@ -121051,6 +121128,114 @@
           "level": "gold",
           "certified": true,
           "stamp": "9889-6EA6-B481-05A2",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/dsp_core/src/routing_matrix.cpp",
+      "path": "components/dsp_core/src/routing_matrix.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        54
+      ],
+      "sha256": "4f893975ac3f7fc05c7efc7879186d692c8760842c389fb392be315c9fa397ca",
+      "metrics": {
+        "length_lines": 51,
+        "max_line_width": 72,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "9707-C3FD-FB77-7FE1",
+      "children": [
+        {
+          "kind": "function",
+          "name": "dsp::mixer::crossWord",
+          "path": "components/dsp_core/src/routing_matrix.cpp",
+          "language": "cpp",
+          "lines": [
+            28,
+            34
+          ],
+          "sha256": "1d0266a2cdbe88a91e5e72de8457efd3d6bd570cdb3fcd46db34f00928bcdf9d",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 7,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1D37-2EC1-F469-BDAD",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "dsp::mixer::crossOf",
+          "path": "components/dsp_core/src/routing_matrix.cpp",
+          "language": "cpp",
+          "lines": [
+            37,
+            52
+          ],
+          "sha256": "12398b2110aecb98ed1904a3b4f410a54226799c822a52f5a2cd67a7c4ab36b8",
+          "metrics": {
+            "cyclomatic_complexity": 6,
+            "parameter_count": 1,
+            "length_lines": 16,
+            "max_line_width": 42,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 5,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [
+            {
+              "rule_id": "CC-006",
+              "severity": "info",
+              "title": "At most 4 returns per function",
+              "metric": "return_count",
+              "value": 5,
+              "threshold": 4,
+              "operator": "<=",
+              "line": 37,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CB2F-C945-9BCF-546D",
           "children": []
         }
       ]
@@ -467891,6 +468076,302 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/dsp_core/routing_matrix_tests.cpp",
+      "path": "host_tests/dsp_core/routing_matrix_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        74
+      ],
+      "sha256": "a8468a9cdf94fc2fb84eb16a2ebdfad54b69d9bd4d0be806fd875e848afb4bbf",
+      "metrics": {
+        "length_lines": 66,
+        "max_line_width": 74,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "5DC3-2BAC-2D6E-3AD2",
+      "children": [
+        {
+          "kind": "function",
+          "name": "expectCross",
+          "path": "host_tests/dsp_core/routing_matrix_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            22,
+            25
+          ],
+          "sha256": "5c3e502b7ddd5cdb6da74739076f07a0c263d5838f2bd89ce1ad6dee9da0345c",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 4,
+            "max_line_width": 64,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3936-7CC1-31C7-73A4",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "wordOf",
+          "path": "host_tests/dsp_core/routing_matrix_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            29,
+            32
+          ],
+          "sha256": "0de95281677adcb8422a6cd79b0adf18266f2ce007c969a13310c935c0143256",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 4,
+            "max_line_width": 47,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "18C1-743A-850D-7D3E",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(MixCrossGain,RefusesOutOfRange)",
+          "path": "host_tests/dsp_core/routing_matrix_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            38,
+            42
+          ],
+          "sha256": "5d7af97a8c9b7d0d0a9865f1ed37dd91ad2e35303dd5d50c854d06edf767a03a",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "17F6-F133-C316-8118",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(MixCrossGain,GivesTheWordOfTheChip)",
+          "path": "host_tests/dsp_core/routing_matrix_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            46,
+            51
+          ],
+          "sha256": "3ec8cd24819799fe4dbd6cacf342425cda268c660662ad6476261a6797357c2f",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 53,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D7F3-AE89-2C05-2AB0",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(MixRoutingMatrix,KeepsOrSwapsTheChannels)",
+          "path": "host_tests/dsp_core/routing_matrix_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            55,
+            59
+          ],
+          "sha256": "6f232d44bd50a92f954127f6b93456d15c46f7d2319e204b9e6ba03924a16af2",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CB08-2C5E-1B5B-3094",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(MixRoutingMatrix,SumsToMono)",
+          "path": "host_tests/dsp_core/routing_matrix_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            63,
+            66
+          ],
+          "sha256": "c2ad422655483a45ad743e8d5942a699291850ab5371e5c31c2ef0ec781283ac",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 4,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8E79-A94D-685B-343D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(MixRoutingMatrix,PlaysOneChannelOnBoth)",
+          "path": "host_tests/dsp_core/routing_matrix_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            70,
+            74
+          ],
+          "sha256": "22e818587b31e9254e5c463c39c25493a70a75df66f643576bcee2c2a60f2f41",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D0F9-15BB-4FE2-EAE3",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/dsp_core/routing_test_constants.hpp",
+      "path": "host_tests/dsp_core/routing_test_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        22
+      ],
+      "sha256": "a7e28c268407c236492667e674a473ae77af8ea08000138eaa91c9f91a5fb151",
+      "metrics": {
+        "length_lines": 21,
+        "max_line_width": 54,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "57ED-51E6-DF3A-9651",
+      "children": []
+    },
+    {
+      "kind": "module",
       "name": "host_tests/dsp_core/safeload_log.hpp",
       "path": "host_tests/dsp_core/safeload_log.hpp",
       "language": "cpp",
@@ -688827,5 +689308,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "BB85-7D32-A320-2304"
+  "certificate_id": "BCB6-B7BB-A011-57BE"
 }
