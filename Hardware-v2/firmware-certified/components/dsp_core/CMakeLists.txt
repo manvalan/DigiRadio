@@ -7,6 +7,7 @@ idf_component_register(SRCS
     "src/mixer_chip_state.cpp"
     "src/mix_scene.cpp"
     "src/factory_scenes.cpp"
+    "src/headroom_rule.cpp"
     "src/trim_glide.cpp"
     "src/compressor.cpp"
     "src/compressor_setup.cpp"
