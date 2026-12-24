@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AB5A-55D1-41CD-CF79
+// uses-cert: stamp-file GOLD EB4F-B1CD-D693-BCDC
 /// @file
 /// The audio side of the board: SPI2 shared by the tuner and the DSP, and
 /// the DSP with its own task.
@@ -165,10 +165,21 @@ DspSide::DspSide(platform::ISpiDevice& device, PlatformSide& side,
 {
 }
 
+/// The mixer reads what the DSP task publishes and the services chose.
+// uses-cert: stamp GOLD DAF6-F393-99A5-F4FC
+RoutePorts::RoutePorts(RadioAccess& tuner, DspExchange& exchange,
+                       ServicesSide& services,
+                       const core::IMonotonicClock& clock) noexcept
+    : dspMixer({exchange.mailbox, exchange.snapshot,
+                services.listening.selector, services.library.playback}),
+      listener({tuner.routes, exchange.control, services, clock, dspMixer})
+{
+}
+
 /// The DSP device is the one of the shared host; the Bluetooth has its own
 /// UART. The services sit on the ports of the DSP and on the tuner port that
 /// startAudio attaches to the radio.
-// uses-cert: stamp GOLD 706C-E990-4FC3-A4D3
+// uses-cert: stamp GOLD 42AB-2C4D-D4A4-A0C1
 AudioSide::AudioSide(const ServicesParts& parts,
                      const analog_views::AnalogGateView& analog,
                      core::IPeriodic& upkeep)
@@ -178,9 +189,15 @@ AudioSide::AudioSide(const ServicesParts& parts,
       services({parts.storage.nvs, analog, dsp.exchange.sources.route,
                 dsp.exchange.sources.mute, dsp.exchange.sources.volume,
                 tuner.restore, parts.link.delay}),
-      ports({tuner.routes, dsp.exchange.control, services, parts.link.clock}),
+      ports(tuner, dsp.exchange, services, parts.link.clock),
       loop(upkeep, services.jobs.list)
 {
+}
+
+// uses-cert: stamp GOLD 258C-ABA0-E4EC-2699
+api::MixerPorts mixerPortsOf(AudioSide& audio) noexcept
+{
+    return {audio.ports.listener.mixer, audio.dsp.exchange.meters.port};
 }
 
 // uses-cert: stamp GOLD 0091-3D11-39D2-C86F

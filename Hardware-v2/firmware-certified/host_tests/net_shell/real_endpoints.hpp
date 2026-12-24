@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9E1E-8E81-64DA-21D1
+// uses-cert: stamp-file GOLD 6E0D-58BC-EB5A-D53F
 /// @file
 /// Every real endpoint of net_api over its fake port, as ApiServer tests use.
 #pragma once
@@ -15,7 +15,6 @@
 #include "api/dsp_eeprom_endpoint.hpp"
 #include "api/dsp_features_endpoint.hpp"
 #include "api/dsp_param_endpoint.hpp"
-#include "api/esp_i2s_endpoints.hpp"
 #include "api/enhancement_endpoints.hpp"
 #include "api/meter_endpoints.hpp"
 #include "api/follow_endpoints.hpp"
@@ -38,12 +37,12 @@
 #include "fake_clock_view.hpp"
 #include "fake_time_sink.hpp"
 #include "bluetooth_endpoint_sides.hpp"
+#include "sound_endpoint_sides.hpp"
 #include "fake_battery_fitment.hpp"
 #include "fake_diag_source.hpp"
 #include "fake_dsp_features.hpp"
 #include "fake_sigma_bridge.hpp"
 #include "fake_dsp_params.hpp"
-#include "fake_esp_i2s_setting.hpp"
 #include "fake_enhancement_control.hpp"
 #include "fake_esp_http_api.hpp"
 #include "fake_follow_ports.hpp"
@@ -358,28 +357,6 @@ struct BridgeSide {
     api::DspEepromEndpoint eeprom;
 };
 
-/// The board option endpoints over their fake.
-// uses-cert: stamp GOLD C3F4-97A8-2D5B-243C
-struct EspI2sSide {
-    // uses-cert: stamp GOLD 0E7A-5053-7CEA-B6AF
-    explicit EspI2sSide(const api::ICommandGate& gate)
-        : query(option, gate),
-          on({dispatcher, option, gate}, dsp::Esp32I2s::On),
-          off({dispatcher, option, gate}, dsp::Esp32I2s::Off)
-    {
-    }
-
-    commands::CommandDispatcher dispatcher;
-    api_test::FakeEspI2sSetting option;
-    api::EspI2sQueryEndpoint query;
-    api::EspI2sSwitchEndpoint on;
-    api::EspI2sSwitchEndpoint off;
-
-    /// The references the server takes.
-    // uses-cert: stamp GOLD 71E6-0D8A-F733-04D2
-    net_shell::EspI2sApiEndpoints all() { return {query, on, off}; }
-};
-
 /// The real DSP endpoints over their fake ports.
 // uses-cert: stamp GOLD 1203-3D78-0AB8-FEAB
 struct DspSide {
@@ -434,12 +411,13 @@ struct PresetSide {
 };
 
 /// The sides of the sound and of the DSP.
-// uses-cert: stamp GOLD 8CDB-4A0B-114E-BDB2
+// uses-cert: stamp GOLD 6F9B-D34E-0875-3E0A
 struct SoundSides {
-    // uses-cert: stamp GOLD 84F0-AD59-8EAC-11A5
+    // uses-cert: stamp GOLD 9D0F-F4C3-88A7-2CEC
     explicit SoundSides(Ports& ports)
         : sound(ports), dsp(ports), presets(ports), bridge(ports.gate),
-          espI2s(ports.gate), bluetooth(ports.gate)
+          espI2s(ports.gate), bluetooth(ports.gate),
+          mixer(dsp.meters, ports.gate)
     {
     }
 
@@ -449,13 +427,15 @@ struct SoundSides {
     BridgeSide bridge;
     EspI2sSide espI2s;
     BluetoothSide bluetooth;
+    MixerSide mixer;
 
     /// The references the server takes.
-    // uses-cert: stamp GOLD E6A1-5B6F-ACDB-28C8
+    // uses-cert: stamp GOLD B83B-2E93-33AC-5C2A
     net_shell::AudioApiEndpoints all()
     {
         return {sound.profile, sound.effects(), dsp.all(bridge),
-                presets.all(), espI2s.all(), bluetooth.all()};
+                presets.all(), espI2s.all(), bluetooth.all(),
+                mixer.endpoint};
     }
 };
 

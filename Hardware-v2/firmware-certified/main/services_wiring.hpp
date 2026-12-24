@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0915-B475-9D14-483F
+// uses-cert: stamp-file GOLD 22C5-CD87-D80D-B210
 /// @file
 /// Composition of the services (chapter 10): their stores, the source
 /// selector with its wait after the mute, the resume of the saved playback
@@ -11,6 +11,7 @@
 #include <optional>
 
 #include "api/audio_control.hpp"
+#include "api/mixer.hpp"
 #include "api/tuner_control.hpp"
 #include "boot/delay.hpp"
 #include "boot/group_health_section.hpp"
@@ -370,8 +371,29 @@ private:
     ListenerDesk& desk_;
 };
 
+/// The mixer port of the routes: the DSP port carries the changes out, and
+/// a moved speaker level is a volume command, ended and recorded as the one
+/// of the audio profile.
+// uses-cert: stamp GOLD 8762-F815-56C6-B691
+class RecordingMixer final : public api::IMixer {
+public:
+    /// Both must outlive the port.
+    RecordingMixer(api::IMixer& mixer, ListenerDesk& desk) noexcept;
+
+    /// The DSP's mixer.
+    [[nodiscard]] api::MixerView view() const override;
+
+    /// Applies the changes; a refused request records nothing.
+    [[nodiscard]] std::expected<void, dsp::MixerRefusal> apply(
+        std::span<const dsp::MixerChange> changes) override;
+
+private:
+    api::IMixer& mixer_;
+    ListenerDesk& desk_;
+};
+
 /// What the ports of the routes are built over.
-// uses-cert: stamp GOLD B85F-32E4-5959-CF4B
+// uses-cert: stamp GOLD 0981-4980-73B9-A7B7
 struct ListenerPortParts {
     /// The radio.
     api::ITunerControl& tuner;
@@ -381,10 +403,12 @@ struct ListenerPortParts {
     ServicesSide& services;
     /// The clock the choices are dated with.
     const core::IMonotonicClock& clock;
+    /// The mixer of the audio processing.
+    api::IMixer& mixer;
 };
 
 /// The ports the routes are given in place of the radio and the DSP ones.
-// uses-cert: stamp GOLD 4C30-50C8-A813-5839
+// uses-cert: stamp GOLD D975-BF7D-45B1-D4B8
 struct ListenerPorts {
     /// Builds them; commands nothing.
     explicit ListenerPorts(const ListenerPortParts& parts) noexcept;
@@ -395,6 +419,8 @@ struct ListenerPorts {
     RecordingTuner tuner;
     /// For the audio profile route.
     RecordingAudio audio;
+    /// For the mixer route.
+    RecordingMixer mixer;
 };
 
 /// Loads stations, then playback state, before the loop starts. A failed

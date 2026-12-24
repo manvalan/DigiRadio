@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2990-FBC4-A828-A303
+// uses-cert: stamp-file GOLD 1AA7-1D55-A42E-94C7
 /// @file
 /// The volume flow of the app over what main/ composes: the audio profile
 /// route, the recording port, the DSP ports and the DSP task on a fake chip.
@@ -11,8 +11,11 @@
 #include "api/audio_endpoint.hpp"
 #include "api/command_gate.hpp"
 #include "api/route_paths.hpp"
+#include "dsp/audio_constants.hpp"
+#include "dsp/path_constants.hpp"
 #include "dsp_ports/audio_control_adapter.hpp"
 #include "dsp_ports/dsp_sound.hpp"
+#include "dsp_ports/mixer_adapter.hpp"
 #include "dsp_ports/mute_adapter.hpp"
 #include "dsp_ports/source_route_adapter.hpp"
 #include "dsp_ports/volume_adapter.hpp"
@@ -85,15 +88,29 @@ struct DspPorts {
 };
 
 /// The DSP side of main/: the task on a fake chip and its ports.
-// uses-cert: stamp GOLD B797-FB53-9004-5C10
+// uses-cert: stamp GOLD 4F23-5257-B8B0-3FC4
 struct Chip {
     /// Ticks once and then keeps ticking in its own thread.
-    // uses-cert: stamp GOLD 9B95-828E-9EFC-8CAC
+    // uses-cert: stamp GOLD E4C3-9257-70C5-F80A
     Chip()
     {
+        holdMixerAsShipped();
         bench.task.tick();
         thread = std::jthread(dsp_ports::test::runTask,
                               std::ref(bench.task));
+    }
+
+    /// Every trim at unity and the output open, as the program ships.
+    // uses-cert: stamp GOLD 2BA2-B3FF-0D58-38EB
+    void holdMixerAsShipped()
+    {
+        for (const auto& trim : dsp::kTrimCells) {
+            for (const dsp::CellAddress cell : trim) {
+                bench.preload(dsp::addressOf(cell), dsp::test::kUnityCell);
+            }
+        }
+        bench.preload(dsp::kOutputMuteCells.left, dsp::kMuteOpen);
+        bench.preload(dsp::kOutputMuteCells.right, dsp::kMuteOpen);
     }
 
     dsp::test::TaskBench bench;
@@ -101,6 +118,7 @@ struct Chip {
     dsp_ports::AudioControlAdapter audio{bench.mailbox, bench.snapshot,
                                          sound};
     DspPorts ports{bench.mailbox};
+    CountedMute mute{ports.mute};
     SupplyOn supply;
     std::jthread thread;
 };
@@ -115,14 +133,16 @@ inline firmware::ServicesSideParts partsOf(glue_test::Board& board,
 }
 
 /// The radio as the app reaches it; the NVS of the board outlives it.
-// uses-cert: stamp GOLD 8C50-FC73-E133-4448
+// uses-cert: stamp GOLD D99A-66F5-313F-9B7A
 struct AppRadio {
     /// Composes and loads, as at a start.
-    // uses-cert: stamp GOLD 080A-33E6-A44A-6E56
+    // uses-cert: stamp GOLD 7317-1E35-B23D-9BD9
     explicit AppRadio(glue_test::Board& board)
         : clock(board.clock),
-          side(partsOf(board, chip, mute)),
-          ports({board.tuner, chip.audio, side, board.clock})
+          side(partsOf(board, chip, chip.mute)),
+          mixer({chip.bench.mailbox, chip.bench.snapshot,
+                 side.listening.selector, side.library.playback}),
+          ports({board.tuner, chip.audio, side, board.clock, mixer})
     {
         static_cast<void>(firmware::loadServices(side));
     }
@@ -155,8 +175,8 @@ struct AppRadio {
 
     glue_test::FakeUptime& clock;
     Chip chip;
-    CountedMute mute{chip.ports.mute};
     firmware::ServicesSide side;
+    dsp_ports::MixerAdapter mixer;
     firmware::ListenerPorts ports;
     api::HttpCommandGate gate;
     api::AudioProfileEndpoint profile{ports.audio, gate};

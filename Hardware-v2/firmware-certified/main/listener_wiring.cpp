@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 81EF-BC9A-56C6-91E2
+// uses-cert: stamp-file GOLD 6853-253F-BDAB-6FE8
 /// @file
 /// Composition of the ports of the routes: what the listener asks is brought
 /// to the radio and the DSP and recorded.
@@ -65,6 +65,29 @@ bool volumeMoved(const api::MasterView& asked,
                  const api::MasterView& shown) noexcept
 {
     return savedVolumeOf(asked.leftDb) != savedVolumeOf(shown.leftDb);
+}
+
+/// The level a request asks of the speaker, if it asks one.
+// uses-cert: stamp GOLD 77E1-22FE-D8D1-F148
+std::optional<core::Level<core::ddB>> speakerLevelOf(
+    std::span<const dsp::MixerChange> changes) noexcept
+{
+    std::optional<core::Level<core::ddB>> wanted;
+    for (const dsp::MixerChange& change : changes) {
+        const auto* level = std::get_if<dsp::mixer::SetOutputLevel>(&change);
+        if (level && level->output == dsp::MixerOutput::BtSpeaker) {
+            wanted = level->level;
+        }
+    }
+    return wanted;
+}
+
+/// A level in dB.
+// uses-cert: stamp GOLD BCCB-F32A-A367-D67B
+double decibelsOf(core::Level<core::ddB> level) noexcept
+{
+    using Tenth = core::ddB::Scale;
+    return static_cast<double>(level.value()) * Tenth::num / Tenth::den;
 }
 
 /// Whether the source is one of the two radio bands.
@@ -244,13 +267,45 @@ std::expected<void, api::PortFailure> RecordingAudio::apply(
     return desk_.askSource(profile.source).transform_error(portFailureOf);
 }
 
-// uses-cert: stamp GOLD 1F4E-AE3A-42BB-420C
+// uses-cert: stamp GOLD 31A3-900E-7F0C-1EFA
+RecordingMixer::RecordingMixer(api::IMixer& mixer,
+                               ListenerDesk& desk) noexcept
+    : mixer_(mixer), desk_(desk)
+{
+}
+
+// uses-cert: stamp GOLD 04C1-A6DF-5A5C-1EBC
+api::MixerView RecordingMixer::view() const
+{
+    return mixer_.view();
+}
+
+// uses-cert: stamp GOLD BC53-3CA4-72CF-E4E3
+std::expected<void, dsp::MixerRefusal> RecordingMixer::apply(
+    std::span<const dsp::MixerChange> changes)
+{
+    const auto wanted = speakerLevelOf(changes);
+    const bool moved = wanted
+        && *wanted != mixer_.view().state.output(dsp::MixerOutput::BtSpeaker)
+                          .level.value();
+    if (moved) {
+        desk_.takeVolume();
+    }
+    const auto applied = mixer_.apply(changes);
+    if (applied && moved) {
+        desk_.volumeChosen(decibelsOf(*wanted));
+    }
+    return applied;
+}
+
+// uses-cert: stamp GOLD 3949-AC67-B92A-A780
 ListenerPorts::ListenerPorts(const ListenerPortParts& parts) noexcept
     : desk(parts.services.listening.selector,
            parts.services.library.playback, parts.services.listening.ramp,
            parts.clock),
       tuner(parts.tuner, desk),
-      audio(parts.audio, desk)
+      audio(parts.audio, desk),
+      mixer(parts.mixer, desk)
 {
 }
 

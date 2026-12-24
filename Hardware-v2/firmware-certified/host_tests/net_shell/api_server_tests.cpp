@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6C2C-F4A8-6CB6-CC98
+// uses-cert: stamp-file GOLD 7C20-8F6D-5909-592D
 /// @file
 /// ApiServer over the fake HTTP seam.
 #include <gtest/gtest.h>
@@ -148,7 +148,7 @@ protected:
 };
 
 /// The server over one fake endpoint per endpoint reference.
-// uses-cert: stamp GOLD D5A0-329C-E070-E0DA
+// uses-cert: stamp GOLD A71C-FE5F-A614-3F04
 struct MappingRig {
     FakeEspHttpApi http;
     std::array<FakeEndpoint, kFakeCount> fakes;
@@ -177,13 +177,13 @@ struct MappingRig {
                 {fakes[kBtStatusFake], fakes[kBtPairedFake],
                  fakes[kBtCodecFake], fakes[kBtSpeakerFake],
                  {fakes[kBtPairFake], fakes[kBtPairStopFake],
-                  fakes[kBtDisconnectFake], fakes[kBtAttemptsFake]}}},
+                  fakes[kBtDisconnectFake], fakes[kBtAttemptsFake]}},
+                fakes[net_shell_test::kMixerFake]},
                {fakes[kListFake], fakes[kRemoveFake],
                 fakes[kReorderFake], fakes[kResetFake], fakes[kTuneFake]},
                fakes[kDiagFake],
                {fakes[kAnalogOnFake], fakes[kAnalogOffFake],
-                fakes[kAnalogAutoOnFake],
-                fakes[kAnalogAutoOffFake]},
+                fakes[kAnalogAutoOnFake], fakes[kAnalogAutoOffFake]},
                {fakes[kWifiProvisionFake], fakes[kWifiResetFake],
                 fakes[kSafeFake], fakes[kPowerFake],
                 {fakes[kBatteryYesFake], fakes[kBatteryNoFake],

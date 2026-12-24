@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1479-E499-1B3A-229E
+// uses-cert: stamp-file GOLD B21C-3AA1-C842-8F96
 /// @file
 /// The audio side of the board: the single owner of SPI2, shared by the
 /// tuner and the DSP, and the DSP with its own supervised task.
@@ -34,10 +34,12 @@
 #include "dsp/sound_restoring_setup.hpp"
 #include "dsp/spi_adau_bus.hpp"
 #include "dsp/verified_stage_writer.hpp"
+#include "api/mixer_endpoint.hpp"
 #include "dsp_ports/audio_control_adapter.hpp"
 #include "dsp_ports/dsp_diag_check.hpp"
 #include "dsp_ports/dsp_sound.hpp"
 #include "dsp_ports/level_meters_adapter.hpp"
+#include "dsp_ports/mixer_adapter.hpp"
 #include "dsp_ports/mute_adapter.hpp"
 #include "dsp_ports/source_route_adapter.hpp"
 #include "dsp_ports/volume_adapter.hpp"
@@ -307,9 +309,23 @@ struct DspSide {
     dsp_ports::DspDiagCheck health;
 };
 
+/// The ports of the routes over the DSP and the services.
+// uses-cert: stamp GOLD 783A-46E6-9974-1242
+struct RoutePorts {
+    /// Builds them; commands nothing. All must outlive them.
+    RoutePorts(RadioAccess& tuner, DspExchange& exchange,
+               ServicesSide& services,
+               const core::IMonotonicClock& clock) noexcept;
+
+    /// The mixer over the DSP task and the chosen source.
+    dsp_ports::MixerAdapter dspMixer;
+    /// The ports that record what the listener asks.
+    ListenerPorts listener;
+};
+
 /// SPI2, the DSP, the Bluetooth output and the services of the radio, which
 /// stand between the routes and the tuner and DSP ports.
-// uses-cert: stamp GOLD EF41-05A2-D9AC-E2CF
+// uses-cert: stamp GOLD A337-1075-84F7-33C8
 struct AudioSide {
     /// Builds everything over the board; reads, writes and starts nothing.
     /// The upkeep work runs before the works of the services in the loop.
@@ -328,12 +344,15 @@ struct AudioSide {
     RadioAccess tuner;
     /// Saved state, source selector, restore and their works.
     ServicesSide services;
-    /// The tuner and audio ports the routes are given.
-    ListenerPorts ports;
+    /// The tuner, audio and mixer ports the routes are given.
+    RoutePorts ports;
     /// The upkeep, then the works of the services: what the loop owes this
     /// side.
     boot::PeriodicPair loop;
 };
+
+/// What the mixer route reaches: the recording mixer and the meters.
+[[nodiscard]] api::MixerPorts mixerPortsOf(AudioSide& audio) noexcept;
 
 /// Registers the diag check of the DSP; call it before any task reads the
 /// registry. A refusal fails the peripheral summary.

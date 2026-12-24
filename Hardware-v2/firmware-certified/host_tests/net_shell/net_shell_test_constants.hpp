@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A8E1-AD88-486D-6DBC
+// uses-cert: stamp-file GOLD AF10-AB5E-C3DD-249B
 /// @file
 /// Numbers of the net_shell tests.
 #pragma once
@@ -127,6 +127,7 @@ constexpr std::size_t kVersionFake = 56;
 
 /// Position of the battery reading endpoint among the fakes.
 constexpr std::size_t kBatteryReadingFake = 57;
+constexpr std::size_t kMixerFake = 58;
 
 /// One request the app sends.
 // uses-cert: stamp GOLD 1F48-638A-65C1-1933
@@ -170,7 +171,7 @@ constexpr auto kBtLongOperations = std::to_array<Sent>({
 constexpr std::size_t kBtStateQueries = 3;
 
 /// Rows that share their endpoint with the row before them.
-constexpr std::size_t kSharedRows = 13;
+constexpr std::size_t kSharedRows = 14;
 
 /// Endpoint references of the server: one per row but the shared ones.
 constexpr std::size_t kFakeCount = api::kEndpointRouteCount - kSharedRows;
@@ -185,7 +186,7 @@ constexpr std::array<std::size_t, api::kEndpointRouteCount> kFakeOfRow{
     18, 18, 19, 20, 56, 57, 21, 21, 22, 23, 24, 24,
     25, 25, 26, 27, 27, 28, 29, 30, 31, 32,
     33, 34, 35, 35, 36, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46,
-    55, 55, 47, 48, 49, 50,
+    58, 58, 55, 55, 47, 48, 49, 50,
     51, 52, 53, 50, 50, 54, 49};
 
 /// Positions of the long endpoints, in the order of the long rows.

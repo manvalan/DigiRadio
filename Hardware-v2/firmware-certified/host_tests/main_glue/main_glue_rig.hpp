@@ -1,8 +1,10 @@
-// uses-cert: stamp-file GOLD BA98-1330-6666-713D
+// uses-cert: stamp-file GOLD E7D4-BFB6-B16C-5B6A
 /// @file
 /// The services as main/ composes them, over a fake board: DSP ports, tuner,
 /// NVS, delay and clock. Every command is written down in one log.
 #pragma once
+
+#include "net_api/fake_mixer.hpp"
 
 #include <gtest/gtest.h>
 
@@ -295,15 +297,15 @@ struct Board {
 
 /// The services and the ports of the routes over the board, loaded as at a
 /// start.
-// uses-cert: stamp GOLD 677E-F33C-F83A-BA29
+// uses-cert: stamp GOLD 2308-80E1-6A25-DCD6
 struct Radio {
     /// Composes and loads.
-    // uses-cert: stamp GOLD F258-2E34-D573-A0C7
+    // uses-cert: stamp GOLD E9F1-6B32-8468-E60E
     explicit Radio(Board& fake)
         : board(fake),
           side({fake.nvs, fake.dsp, fake.dsp, fake.dsp, fake.dsp, fake.tuner,
                 fake.delay}),
-          ports({fake.tuner, fake.audio, side, fake.clock})
+          ports({fake.tuner, fake.audio, side, fake.clock, mixer})
     {
         static_cast<void>(firmware::loadServices(side));
     }
@@ -331,6 +333,8 @@ struct Radio {
 
     Board& board;
     firmware::ServicesSide side;
+    /// The mixer behind the recording port.
+    api_test::FakeMixer mixer;
     firmware::ListenerPorts ports;
 };
 

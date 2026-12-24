@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0FBD-A54A-A42C-065D
+// uses-cert: stamp-file GOLD A842-A281-8AE7-4D7B
 /// @file
 /// Paths of the application API and the sizes of its route tables.
 #pragma once
@@ -184,6 +184,9 @@ constexpr char kEspI2sOnPath[] = "/api/board/esp-i2s/on";
 /// The ESP32 I2S option, stored as off.
 constexpr char kEspI2sOffPath[] = "/api/board/esp-i2s/off";
 
+/// The mixer, read and changed.
+constexpr char kAudioMixerPath[] = "/api/audio/mixer";
+
 /// State of the Bluetooth module.
 constexpr char kBtStatusPath[] = "/api/bluetooth/status";
 
@@ -271,7 +274,7 @@ constexpr std::size_t kTimerRouteCount =
 constexpr std::size_t kRadioRouteCount = 6;
 
 /// Rows of the audio and DSP routes.
-constexpr std::size_t kDspRouteCount = 20;
+constexpr std::size_t kDspRouteCount = 22;
 
 /// Rows of the routes of the DSP EEPROM.
 constexpr std::size_t kDspEepromRouteCount = 2;
