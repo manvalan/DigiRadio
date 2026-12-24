@@ -3355,6 +3355,11 @@ target_link_libraries(composition PUBLIC boot_core)
 add_executable(app_identity_cache_tests composition/app_identity_cache_tests.cpp)
 target_link_libraries(app_identity_cache_tests PRIVATE composition GTest::gtest_main)
 add_test(NAME app_identity_cache_tests COMMAND app_identity_cache_tests)
+
+add_executable(safe_copy_race_tests composition/safe_copy_race_tests.cpp)
+target_link_libraries(safe_copy_race_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME safe_copy_race_tests COMMAND safe_copy_race_tests)
 target_sources(composition PRIVATE
   ../components/composition/src/late_i2c_bus.cpp
   ../components/composition/src/platform_steps.cpp

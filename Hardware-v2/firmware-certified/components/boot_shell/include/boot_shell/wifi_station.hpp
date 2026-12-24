@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F7E5-D0C9-E4EC-FA92
+// uses-cert: stamp-file GOLD CE00-E002-63D9-0A3E
 /// @file
 /// The Wi-Fi station of the board: joins the home network and retries with
 /// the backoff of ReconnectPolicy, driven by the link events.
@@ -24,7 +24,7 @@ namespace boot_shell {
 /// a lost link is joined again after the backoff delay of ReconnectPolicy.
 /// No event handler of the driver is involved. Every join is asked in a turn
 /// of the radio, so that it does not cut a scan short.
-// uses-cert: stamp GOLD 3A65-BDC2-8737-30F5
+// uses-cert: stamp GOLD 266C-26B6-11C7-9EFA
 class WifiStation final : public boot::IWifi,
                           public boot::IStationRadio,
                           public core::IPeriodic {
@@ -36,6 +36,8 @@ public:
     /// Starts the station once, then joins the network with the credentials.
     /// While a scan holds the radio this is no failure: the credentials are
     /// kept, success is returned and tick joins once the radio is free.
+    /// While a join is in flight no setting changes: the same network does
+    /// nothing, another one is joined by tick once the flight is over.
     [[nodiscard]] std::expected<void, boot::BootError> connect(
         const boot::WifiCredentials& credentials) override;
 
@@ -49,8 +51,9 @@ public:
     /// Address of the station, empty when it has none.
     [[nodiscard]] std::string ipAddress() const override;
 
-    /// The network of the last join the driver accepted: empty from a
-    /// connect until its join is accepted, and after a refused one.
+    /// The network of the last join the driver accepted. Refused settings
+    /// leave it as it was; a join refused after its settings were taken
+    /// empties it.
     [[nodiscard]] const boot::JoinedNetworkRecord& joined() const noexcept;
 
     /// Samples the link at the given instant: a link that is up restarts the
@@ -88,9 +91,10 @@ private:
     /// What connect was last given. No lock: only the boot (before the
     /// Wi-Fi task starts) and the Wi-Fi task touch it. A caller from another
     /// task must add one first.
-    // uses-cert: stamp GOLD 8A29-31C1-92D5-664D
+    // uses-cert: stamp GOLD C275-5E98-EBF6-42B3
     struct Joins {
-        /// Credentials whose join waits for the turn of the radio.
+        /// Credentials whose join waits for the turn of the radio or for
+        /// the end of the join in flight.
         std::optional<boot::WifiCredentials> pending;
         /// Credentials of the last accepted join.
         boot::JoinedNetworkRecord accepted;
