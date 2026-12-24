@@ -2338,7 +2338,8 @@ add_test(NAME fs_service_tests COMMAND fs_service_tests)
 # File adapter of the filesystem, on a temporary directory.
 add_library(storage_posix_io
   ../components/storage_shell/src/posix_file_io.cpp
-  ../components/storage_shell/src/posix_paths.cpp)
+  ../components/storage_shell/src/posix_paths.cpp
+  ../components/storage_shell/src/posix_temp_file.cpp)
 target_include_directories(storage_posix_io PUBLIC
   ../components/storage_shell/include)
 target_link_libraries(storage_posix_io PUBLIC storage_core)

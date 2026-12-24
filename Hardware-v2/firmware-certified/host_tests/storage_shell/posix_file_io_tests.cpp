@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7522-DCB3-2922-0B92
+// uses-cert: stamp-file GOLD 6840-D9E9-7095-95B4
 /// @file
 /// Host tests of the file adapter on a temporary directory.
 
@@ -13,6 +13,7 @@
 #include <gtest/gtest.h>
 
 #include "storage_shell/posix_file_io.hpp"
+#include "storage_shell/posix_temp_file.hpp"
 
 namespace {
 
@@ -23,13 +24,17 @@ using Bytes = core::Size<core::bytes>;
 
 const Content kOld{1, 2, 1, 2, 1};
 const Content kNew{2, 2, 2};
+const Content kTail{1, 1};
 
 /// A temporary directory with the adapter over a subdirectory of it.
-// uses-cert: stamp GOLD 33E1-C9B7-F894-EB1E
+// uses-cert: stamp GOLD 8C89-9074-F7FB-F7D4
 class PosixFileIoTest : public ::testing::Test {
 protected:
-    // uses-cert: stamp GOLD FB64-673F-93F5-0A4A
-    PosixFileIoTest() : base_{makeBase()}, io{base_ + "/slides"} {}
+    // uses-cert: stamp GOLD F3DB-9077-6625-403A
+    PosixFileIoTest()
+        : base_{makeBase()}, io{base_ + "/slides"}, temp{base_ + "/slides"}
+    {
+    }
 
     // uses-cert: stamp GOLD 4085-BCEE-F6D3-B36D
     ~PosixFileIoTest() override { std::filesystem::remove_all(base_); }
@@ -59,6 +64,7 @@ protected:
 
     std::string base_;
     storage_shell::PosixFileIo io;
+    storage_shell::PosixTempFile temp;
     const FileName a = FileName::make("a").value();
 };
 
@@ -120,6 +126,48 @@ TEST_F(PosixFileIoTest, ReportsARootThatCannotBeADirectory)
     EXPECT_EQ(io.writeTemp(a, kNew).error(), FsFileError::Io);
     EXPECT_EQ(io.fileCount().error(), FsFileError::Io);
     EXPECT_EQ(io.size(a).error(), FsFileError::Io);
+}
+
+// uses-cert: stamp GOLD 8C5C-2BF2-B331-22BE
+TEST_F(PosixFileIoTest, StreamsATempFileAndRenamesItOverTheOldOne)
+{
+    store(a, kOld);
+    ASSERT_TRUE(temp.begin(a));
+    ASSERT_TRUE(temp.append(kNew));
+    ASSERT_TRUE(temp.append(kTail));
+    ASSERT_TRUE(temp.sync());
+    Content whole = kNew;
+    whole.insert(whole.end(), kTail.begin(), kTail.end());
+    Content back(whole.size());
+    EXPECT_EQ(temp.readAt(Bytes{0}, back).value().value(),
+              static_cast<std::int64_t>(whole.size()));
+    EXPECT_EQ(back, whole);
+    EXPECT_EQ(contentOf(a), kOld);
+    ASSERT_TRUE(temp.commit());
+    EXPECT_EQ(contentOf(a), whole);
+    EXPECT_EQ(io.fileCount().value().value(), 1U);
+}
+
+// uses-cert: stamp GOLD C5B5-A5DC-3272-0238
+TEST_F(PosixFileIoTest, AnAbortedTempFileLeavesTheOldFileAndNoLeftover)
+{
+    store(a, kOld);
+    ASSERT_TRUE(temp.begin(a));
+    ASSERT_TRUE(temp.append(kNew));
+    temp.abort();
+    EXPECT_EQ(contentOf(a), kOld);
+    EXPECT_FALSE(std::filesystem::exists(base_ + "/slides/a.tmp"));
+    EXPECT_EQ(temp.commit().error(), FsFileError::NotOpen);
+}
+
+// uses-cert: stamp GOLD 601F-AD47-AF18-B2D0
+TEST_F(PosixFileIoTest, ATempFileThatIsNotOpenRefusesEverything)
+{
+    EXPECT_EQ(temp.append(kNew).error(), FsFileError::NotOpen);
+    EXPECT_EQ(temp.sync().error(), FsFileError::NotOpen);
+    Content out(kNew.size());
+    EXPECT_EQ(temp.readAt(Bytes{0}, out).error(), FsFileError::NotOpen);
+    temp.abort();
 }
 
 }  // namespace

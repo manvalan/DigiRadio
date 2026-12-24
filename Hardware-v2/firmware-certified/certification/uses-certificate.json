@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 3402
+      "gold": 3404
     },
     "class": {
-      "gold": 3815
+      "gold": 3817
     },
     "function": {
-      "gold": 14359
+      "gold": 14370
     }
   },
   "failures": {},
@@ -310967,8 +310967,8 @@
       "path": "components/storage_shell/include/storage_shell/posix_stream.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        22
+        2,
+        25
       ],
       "sha256": "3145fcfacbe5a413ba28f7b6c7623391ec32e547525063d22f5ef9784ad690b3",
       "metrics": {
@@ -310991,8 +310991,8 @@
           "path": "components/storage_shell/include/storage_shell/posix_stream.hpp",
           "language": "cpp",
           "lines": [
-            11,
-            17
+            13,
+            20
           ],
           "sha256": "7c72c4fc3f95830ead6a88ba0eb33fdfee1402c4f8c86e186d83f05aa36feee6",
           "metrics": {
@@ -311016,8 +311016,8 @@
               "path": "components/storage_shell/include/storage_shell/posix_stream.hpp",
               "language": "cpp",
               "lines": [
-                13,
-                16
+                16,
+                19
               ],
               "sha256": "f74e8d5cbf640f7ef7b0b6e777d89148ef9b4ff815f0ba70dd9180e2cf4698a2",
               "metrics": {
@@ -311043,6 +311043,106 @@
               "level": "gold",
               "certified": true,
               "stamp": "487B-2B35-7CD6-6F7D",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/storage_shell/include/storage_shell/posix_temp_file.hpp",
+      "path": "components/storage_shell/include/storage_shell/posix_temp_file.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        43
+      ],
+      "sha256": "67295760d499452c2269694893b472f036b865d5670ca349dd2ecec4cd9e5135",
+      "metrics": {
+        "length_lines": 43,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "FF6E-0ADC-2926-2F1B",
+      "children": [
+        {
+          "kind": "class",
+          "name": "storage_shell::PosixTempFile",
+          "path": "components/storage_shell/include/storage_shell/posix_temp_file.hpp",
+          "language": "cpp",
+          "lines": [
+            16,
+            41
+          ],
+          "sha256": "9c05d87fd3f3cbb9b7e95cae8661441b1714bbc690dea4de0fc6e06c5b1e1e5a",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 7,
+            "length_lines": 26,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 6,
+            "weighted_complexity": 24
+          },
+          "violations": [
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 6,
+              "threshold": 0,
+              "operator": "==",
+              "line": 16,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B905-AFEF-2554-C119",
+          "children": [
+            {
+              "kind": "function",
+              "name": "storage_shell::PosixTempFile::PosixTempFile",
+              "path": "components/storage_shell/include/storage_shell/posix_temp_file.hpp",
+              "language": "cpp",
+              "lines": [
+                19,
+                19
+              ],
+              "sha256": "011bf90672002ac178df7ca6bee6472054c1e46e7e59b3fb4456936215ba85e8",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 1,
+                "max_line_width": 72,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "ECEF-70F0-BB5A-798A",
               "children": []
             }
           ]
@@ -315564,6 +315664,298 @@
           "certified": true,
           "stamp": "839D-ECA9-78FB-BD3C",
           "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/storage_shell/src/posix_temp_file.cpp",
+      "path": "components/storage_shell/src/posix_temp_file.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        110
+      ],
+      "sha256": "c035d86ff0176a5dd415a9f7551413da3a64ff07ed80d637bf50bce91e7650a1",
+      "metrics": {
+        "length_lines": 110,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "3589-A436-80E6-CC4D",
+      "children": [
+        {
+          "kind": "function",
+          "name": "storage_shell::ioFailure",
+          "path": "components/storage_shell/src/posix_temp_file.cpp",
+          "language": "cpp",
+          "lines": [
+            20,
+            23
+          ],
+          "sha256": "62ad77a1dbe69ba849cecb7af93773420a02e60856968ed94a5aac5aba63ab24",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 4,
+            "max_line_width": 49,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1EDB-299A-710F-CA81",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "storage_shell::PosixTempFile",
+          "path": "components/storage_shell/src/posix_temp_file.cpp",
+          "language": "cpp",
+          "lines": [
+            27,
+            108
+          ],
+          "sha256": "dd61a038421ffeebc9bd8e116b46e863f544b7ef77bde5fde98830ef8cdca32f",
+          "metrics": {
+            "length_lines": 82
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "25F7-88C5-406F-06BF",
+          "children": [
+            {
+              "kind": "function",
+              "name": "storage_shell::PosixTempFile::begin",
+              "path": "components/storage_shell/src/posix_temp_file.cpp",
+              "language": "cpp",
+              "lines": [
+                27,
+                40
+              ],
+              "sha256": "454fd8bfd1bb0281ce77d2fe129b96b8e568252acc3d9bf51f6c570ece1c7f67",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 1,
+                "length_lines": 14,
+                "max_line_width": 73,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "964B-D8B0-5134-20F9",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "storage_shell::PosixTempFile::append",
+              "path": "components/storage_shell/src/posix_temp_file.cpp",
+              "language": "cpp",
+              "lines": [
+                42,
+                53
+              ],
+              "sha256": "7a050b8a1142467f1b02592d9ba740ed27e0967eb25f056a5eb86303f0762b82",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 12,
+                "max_line_width": 66,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "A581-EBD6-40D8-B716",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "storage_shell::PosixTempFile::sync",
+              "path": "components/storage_shell/src/posix_temp_file.cpp",
+              "language": "cpp",
+              "lines": [
+                55,
+                65
+              ],
+              "sha256": "ae0c743e13a6860059e77e1f867d2f270ed8e396c7002f2889302105bf055287",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 0,
+                "length_lines": 11,
+                "max_line_width": 54,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "57CF-0EC9-F58B-DFD8",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "storage_shell::PosixTempFile::readAt",
+              "path": "components/storage_shell/src/posix_temp_file.cpp",
+              "language": "cpp",
+              "lines": [
+                67,
+                84
+              ],
+              "sha256": "86fbf07d98ec5df181f312993cbd9d60ba48b90680b0da8326c1263695c097be",
+              "metrics": {
+                "cyclomatic_complexity": 5,
+                "parameter_count": 2,
+                "length_lines": 18,
+                "max_line_width": 78,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 4,
+                "boolean_parameters": 0,
+                "activated_objects": 6,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "0480-3181-BE37-205E",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "storage_shell::PosixTempFile::commit",
+              "path": "components/storage_shell/src/posix_temp_file.cpp",
+              "language": "cpp",
+              "lines": [
+                86,
+                99
+              ],
+              "sha256": "c5ddae1fe58279922dab380abbd78a6e2d7429600d6b7ef5de914c253d710a16",
+              "metrics": {
+                "cyclomatic_complexity": 5,
+                "parameter_count": 0,
+                "length_lines": 14,
+                "max_line_width": 78,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "17F0-FECA-5212-5CF0",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "storage_shell::PosixTempFile::abort",
+              "path": "components/storage_shell/src/posix_temp_file.cpp",
+              "language": "cpp",
+              "lines": [
+                101,
+                108
+              ],
+              "sha256": "3d2ae1289739434d449693330d9b8c4a16bcad76b8ee296237f4c793ff577bc6",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 8,
+                "max_line_width": 71,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "B022-E28F-73DC-0FD0",
+              "children": []
+            }
+          ]
         }
       ]
     },
@@ -669695,12 +670087,12 @@
       "language": "cpp",
       "lines": [
         2,
-        125
+        170
       ],
-      "sha256": "cfdf15d281a35aef5ea1d1bb9adcac11236561dbd09399836e3fece8c3f5e12b",
+      "sha256": "e0de3bc1a238dd1ad646f038388b9e9b8a74766761e92234bea6c89d59d80c62",
       "metrics": {
-        "length_lines": 112,
-        "max_line_width": 74,
+        "length_lines": 157,
+        "max_line_width": 75,
         "todo_count": 0,
         "magic_numbers": 0,
         "mutable_globals": 0,
@@ -669710,7 +670102,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "7522-DCB3-2922-0B92",
+      "stamp": "6840-D9E9-7095-95B4",
       "children": [
         {
           "kind": "class",
@@ -669718,14 +670110,14 @@
           "path": "host_tests/storage_shell/posix_file_io_tests.cpp",
           "language": "cpp",
           "lines": [
-            29,
-            63
+            31,
+            69
           ],
-          "sha256": "b2da2484284af58342164eb93bcc7f323f6cc69e21896384ddb67d86033a399e",
+          "sha256": "a5a491c27d01b50877fcd76289c34ad3c88d155d35b3d028b8fdd93286da865d",
           "metrics": {
-            "field_count": 3,
+            "field_count": 4,
             "method_count": 5,
-            "length_lines": 30,
+            "length_lines": 34,
             "has_docstring": true,
             "is_public": false,
             "undocumented_public_members": 0,
@@ -669735,7 +670127,7 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "33E1-C9B7-F894-EB1E",
+          "stamp": "8C89-9074-F7FB-F7D4",
           "children": [
             {
               "kind": "function",
@@ -669743,15 +670135,15 @@
               "path": "host_tests/storage_shell/posix_file_io_tests.cpp",
               "language": "cpp",
               "lines": [
-                32,
-                32
+                34,
+                37
               ],
-              "sha256": "295bc1ef18e6548c11c25465e269ae69a2a3f5e6a2d2aab48fed309b07c638f4",
+              "sha256": "dc039e55fdece7fe2eca2102bba5f775e3f56cf152dd33d7ee4681708b73007a",
               "metrics": {
                 "cyclomatic_complexity": 1,
                 "parameter_count": 0,
-                "length_lines": 1,
-                "max_line_width": 67,
+                "length_lines": 4,
+                "max_line_width": 75,
                 "generic_name": false,
                 "swallowed_errors": 0,
                 "magic_numbers": 0,
@@ -669769,7 +670161,7 @@
               "score": 100,
               "level": "gold",
               "certified": true,
-              "stamp": "FB64-673F-93F5-0A4A",
+              "stamp": "F3DB-9077-6625-403A",
               "children": []
             },
             {
@@ -669778,8 +670170,8 @@
               "path": "host_tests/storage_shell/posix_file_io_tests.cpp",
               "language": "cpp",
               "lines": [
-                35,
-                35
+                40,
+                40
               ],
               "sha256": "7916aacb582117caba8156ef647ab5a36f9f03200a7ecbc2aa45da60e4c0f177",
               "metrics": {
@@ -669813,8 +670205,8 @@
               "path": "host_tests/storage_shell/posix_file_io_tests.cpp",
               "language": "cpp",
               "lines": [
-                38,
-                42
+                43,
+                47
               ],
               "sha256": "4ecb29a536fb180c2448ac68d1e6e246cff8b8a0c79af43b4a69f0ef8bf15724",
               "metrics": {
@@ -669848,8 +670240,8 @@
               "path": "host_tests/storage_shell/posix_file_io_tests.cpp",
               "language": "cpp",
               "lines": [
-                45,
-                49
+                50,
+                54
               ],
               "sha256": "512b7b0a8b5595c8b8b5c1a80728b9f1f3aa1733dd36e91d212aa0c202961617",
               "metrics": {
@@ -669883,8 +670275,8 @@
               "path": "host_tests/storage_shell/posix_file_io_tests.cpp",
               "language": "cpp",
               "lines": [
-                52,
-                58
+                57,
+                63
               ],
               "sha256": "39415c15e66599be168ddab018755306cf51bd2bcc9c5e1b9b4d8c47c645f3a3",
               "metrics": {
@@ -669920,8 +670312,8 @@
           "path": "host_tests/storage_shell/posix_file_io_tests.cpp",
           "language": "cpp",
           "lines": [
-            66,
-            72
+            72,
+            78
           ],
           "sha256": "b719f3150af71d163dab3d7b811561279af3203bd8a17a71ef5b1ffc44a13150",
           "metrics": {
@@ -669955,8 +670347,8 @@
           "path": "host_tests/storage_shell/posix_file_io_tests.cpp",
           "language": "cpp",
           "lines": [
-            75,
-            83
+            81,
+            89
           ],
           "sha256": "f2165cd4baf021647582f8ce178db53b10a2eb16989308bb4a63f18d21333833",
           "metrics": {
@@ -669990,8 +670382,8 @@
           "path": "host_tests/storage_shell/posix_file_io_tests.cpp",
           "language": "cpp",
           "lines": [
-            86,
-            92
+            92,
+            98
           ],
           "sha256": "ec7e26859f7c8ec5ba077af24ab045b730df635e58f66fb1b0cd2445ae807206",
           "metrics": {
@@ -670025,8 +670417,8 @@
           "path": "host_tests/storage_shell/posix_file_io_tests.cpp",
           "language": "cpp",
           "lines": [
-            95,
-            102
+            101,
+            108
           ],
           "sha256": "83a5d2f6a3652a0ac5d77951d0e1a551691999dd532944db3eecc5b983245b8b",
           "metrics": {
@@ -670060,8 +670452,8 @@
           "path": "host_tests/storage_shell/posix_file_io_tests.cpp",
           "language": "cpp",
           "lines": [
-            105,
-            114
+            111,
+            120
           ],
           "sha256": "0c30faa8bc53e94aad9ad0257cee9e6434fe31debab3104a9e0f031b105929db",
           "metrics": {
@@ -670095,8 +670487,8 @@
           "path": "host_tests/storage_shell/posix_file_io_tests.cpp",
           "language": "cpp",
           "lines": [
-            117,
-            123
+            123,
+            129
           ],
           "sha256": "2d767684084b1ad48cd8d046d3803f1e61efc3c72ee9de104bb46e0f2a4e87b9",
           "metrics": {
@@ -670122,6 +670514,111 @@
           "level": "gold",
           "certified": true,
           "stamp": "20BE-EDBB-A433-61B6",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(PosixFileIoTest,StreamsATempFileAndRenamesItOverTheOldOne)",
+          "path": "host_tests/storage_shell/posix_file_io_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            131,
+            148
+          ],
+          "sha256": "74664b8827eab04f2dc7fc5dacdff38b19ae45e948725202164d4ab0b9bf00e7",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 18,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8C5C-2BF2-B331-22BE",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(PosixFileIoTest,AnAbortedTempFileLeavesTheOldFileAndNoLeftover)",
+          "path": "host_tests/storage_shell/posix_file_io_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            150,
+            159
+          ],
+          "sha256": "686cd5dbb7ad5257439c6b5d42c0c7f3118b52403cf9654e4769684793973fcc",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C5B5-A5DC-3272-0238",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST_F(PosixFileIoTest,ATempFileThatIsNotOpenRefusesEverything)",
+          "path": "host_tests/storage_shell/posix_file_io_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            161,
+            168
+          ],
+          "sha256": "bd4642d3a83b1b51965e07ef5536617f658cf11db6a46de2cbfd2319e6ecead5",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "601F-AD47-AF18-B2D0",
           "children": []
         }
       ]
@@ -687380,5 +687877,5 @@
       ]
     }
   ],
-  "certificate_id": "FF96-A593-AF1A-06ED"
+  "certificate_id": "EC0C-4ACF-296E-BDA2"
 }
