@@ -22,10 +22,10 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 3352
+      "gold": 3354
     },
     "class": {
-      "gold": 3763
+      "gold": 3765
     },
     "function": {
       "gold": 14173
@@ -137974,6 +137974,58 @@
     },
     {
       "kind": "module",
+      "name": "components/net_api/include/api/listen_stop.hpp",
+      "path": "components/net_api/include/api/listen_stop.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        42
+      ],
+      "sha256": "70d54d2b83f1acba1fa9bb8240c8e0f5145af29bcc9f3cacb2007a10d063d285",
+      "metrics": {
+        "length_lines": 42,
+        "max_line_width": 79,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "B0C5-5768-0874-A516",
+      "children": [
+        {
+          "kind": "class",
+          "name": "api::IListenStop",
+          "path": "components/net_api/include/api/listen_stop.hpp",
+          "language": "cpp",
+          "lines": [
+            25,
+            40
+          ],
+          "sha256": "49274051bc1d6022058667ba65c8f58a4ea99feb410398857b82ac80e82f51f2",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 5,
+            "length_lines": 16,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9ADD-C029-7525-E6F5",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/net_api/include/api/local_minute.hpp",
       "path": "components/net_api/include/api/local_minute.hpp",
       "language": "cpp",
@@ -269762,6 +269814,58 @@
           "level": "gold",
           "certified": true,
           "stamp": "519A-E110-7DEE-294A",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/services/include/svc/speaker_listening.hpp",
+      "path": "components/services/include/svc/speaker_listening.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        48
+      ],
+      "sha256": "9b581e90b2bfa49a86fd76fce1bf941e093959b42bbc74405d74c62a532684f3",
+      "metrics": {
+        "length_lines": 48,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "4732-1554-A796-862F",
+      "children": [
+        {
+          "kind": "class",
+          "name": "svc::ISpeakerListening",
+          "path": "components/services/include/svc/speaker_listening.hpp",
+          "language": "cpp",
+          "lines": [
+            29,
+            46
+          ],
+          "sha256": "2245d868fd57672226a91e40529d7289e6d341ca090cd607bc566a0d03297ebd",
+          "metrics": {
+            "field_count": 0,
+            "method_count": 6,
+            "length_lines": 18,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "41EE-6A7E-5455-B5BD",
           "children": []
         }
       ]
@@ -678113,5 +678217,5 @@
       ]
     }
   ],
-  "certificate_id": "E81E-EF1E-EB2D-9244"
+  "certificate_id": "28B5-6F22-13FD-82B9"
 }
