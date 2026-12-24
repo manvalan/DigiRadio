@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2B02-9F6C-BF53-27B7
+// uses-cert: stamp-file GOLD C6DF-4C7F-94E7-9EA7
 /// @file
 /// The other slot: which one it is, what reaches it and its digests.
 
@@ -8,6 +8,7 @@
 #include "fake_esp_ota_api.hpp"
 #include "recovery_shell/esp_sha256.hpp"
 #include "recovery_shell/idf_slot_flash.hpp"
+#include "recovery_shell/psram_backup.hpp"
 #include "recovery_shell_test_constants.hpp"
 #include "shell_fakes.hpp"
 
@@ -144,6 +145,53 @@ TEST(IdfSlotFlash, TheImageDigestIsTheOneOfThePartition)
     EXPECT_TRUE(rig.slot.imageDigest());
     rig.flash.appended.reset();
     EXPECT_FALSE(rig.slot.imageDigest());
+}
+
+// uses-cert: stamp GOLD A2F3-22E3-1BB9-FB46
+TEST(IdfSlotFlash, ReadsTheBytesOfTheOtherSlot)
+{
+    Rig rig;
+    recovery_test::Bytes into(kBufferBytes);
+
+    EXPECT_TRUE(rig.slot.read(at(kPlace), into));
+
+    EXPECT_EQ(into, recovery_test::Bytes(kBufferBytes, std::byte{kFill}));
+    EXPECT_FALSE(rig.slot.read(at(kPastSlot), into));
+    rig.ota.state.partitionFaults.read = boot_shell::kEspFail;
+    EXPECT_FALSE(rig.slot.read(at(kPlace), into));
+}
+
+// uses-cert: stamp GOLD 35DF-809A-9730-28A1
+TEST(PsramBackup, KeepsTheFileUntilItIsDiscarded)
+{
+    FakeHeap heap;
+    recovery_shell::PsramBackup backup{heap};
+    backup.reserve(kBufferBytes);
+    EXPECT_EQ(backup.room().size(), kBufferBytes);
+    EXPECT_FALSE(backup.kept().has_value());
+
+    backup.keep(recovery_test::fakeDigest({}));
+
+    EXPECT_EQ(backup.kept()->bytes.size(), kBufferBytes);
+    backup.discard();
+    EXPECT_FALSE(backup.kept().has_value());
+    EXPECT_EQ(heap.blocks.live, 0);
+}
+
+// uses-cert: stamp GOLD 65F5-8ECF-119D-D3A1
+TEST(PsramBackup, ForgetsTheFileWhenThereIsNoRoom)
+{
+    FakeHeap heap;
+    recovery_shell::PsramBackup backup{heap};
+    backup.reserve(kBufferBytes);
+    backup.keep(recovery_test::fakeDigest({}));
+    heap.full = true;
+
+    backup.reserve(kBufferBytes);
+
+    EXPECT_TRUE(backup.room().empty());
+
+    EXPECT_FALSE(backup.kept().has_value());
 }
 
 // uses-cert: stamp GOLD 74A0-2B78-8022-8E61

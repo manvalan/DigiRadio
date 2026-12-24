@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8BAF-863F-EB11-08CF
+// uses-cert: stamp-file GOLD 7C41-ED8E-B078-2C25
 /// @file
 /// Reading back, or emptying, a slot left by a try that did not end.
 
@@ -8,27 +8,24 @@
 
 namespace recovery {
 
-// uses-cert: stamp GOLD 482F-AE4C-B512-2D26
+// uses-cert: stamp GOLD 6F38-6475-682E-3DD8
 InstallRefusal InterruptedSlot::judge(const InstallerPorts& ports,
                                       const RecoveryEntry& entry,
                                       const InstallJournal& journal,
                                       InstallRefusal refusal)
 {
-    const bool ending = refusal == InstallRefusal::AlreadyInstalled ||
-                        refusal == InstallRefusal::AttemptsExhausted;
-    if (!ending || !journal.touched()) {
+    if (refusal != InstallRefusal::AlreadyInstalled || !journal.touched()) {
         return refusal;
     }
-    if (readsBack(ports.flash, entry)) {
-        return InstallRefusal::AlreadyInstalled;
+    if (readsBack(ports.target.flash, entry)) {
+        return refusal;
     }
-    if (!eraseFirstSector(ports.flash) || !journal.exhausted()) {
-        return InstallRefusal::Flash;
-    }
-    return InstallRefusal::AttemptsExhausted;
+    // Whether it works or not, the slot stays touched and nothing is closed.
+    static_cast<void>(eraseFirstSector(ports.target.flash));
+    return InstallRefusal::Flash;
 }
 
-// uses-cert: stamp GOLD 0B75-07A2-B030-8A42
+// uses-cert: stamp GOLD C726-8F41-4E72-8BC0
 bool InterruptedSlot::readsBack(const ISlotFlash& flash,
                                 const RecoveryEntry& entry)
 {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0DFC-B62C-A38E-97E1
+// uses-cert: stamp-file GOLD AC51-5E5D-08FD-1F37
 /// @file
 /// Composition of the installer of the recovery image.
 #pragma once
@@ -17,6 +17,7 @@
 #include "recovery_shell/idf_recovery_flash_api.hpp"
 #include "recovery_shell/idf_slot_flash.hpp"
 #include "recovery_shell/nvs_install_record.hpp"
+#include "recovery_shell/psram_backup.hpp"
 #include "recovery_shell/recovery_job.hpp"
 #include "recovery_shell/recovery_periodic.hpp"
 
@@ -39,8 +40,8 @@ struct RecoveryViews {
     boot::InstallStatusCell& status;
 };
 
-/// The other slot and the hashers.
-// uses-cert: stamp GOLD 86A1-A66E-B390-1EC9
+/// The other slot, its old image and the hashers.
+// uses-cert: stamp GOLD A611-DFB3-011A-875B
 struct RecoveryFlash {
     /// Builds them over the OTA seam.
     explicit RecoveryFlash(const boot_shell::IEspOtaApi& ota) noexcept;
@@ -53,6 +54,10 @@ struct RecoveryFlash {
     recovery_shell::IdfSlotFlash slot;
     /// The hasher of the download.
     recovery_shell::EspSha256 sha{hash};
+    /// PSRAM of the copy.
+    recovery_shell::IdfHeapApi heap;
+    /// The old image of the slot, kept before the first erase.
+    recovery_shell::PsramBackup backup{heap};
 };
 
 /// What is read from the site.
@@ -101,7 +106,7 @@ struct RecoverySchedule {
 };
 
 /// The installer: its ports, the job of the long worker and its schedule.
-// uses-cert: stamp GOLD 344D-4CA5-6C5A-6E15
+// uses-cert: stamp GOLD 0C78-A6F7-B09B-9641
 struct RecoverySide {
     /// Builds it; reads, writes and submits nothing.
     RecoverySide(const ServicesParts& parts, const ServicesViews& views,

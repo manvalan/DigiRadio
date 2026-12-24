@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F4EC-DD3F-5A33-34B6
+// uses-cert: stamp-file GOLD 2BBE-D4FC-5CE6-38C4
 /// @file
 /// The names of the installation in the health card.
 #pragma once
@@ -13,7 +13,8 @@ namespace recovery_shell {
 /// Names of the stages, in the order of recovery::InstallStage.
 constexpr auto kStageNames = std::to_array<std::string_view>(
     {boot::kRecoveryStageIdle, "fetching", "verified", "erasing", "writing",
-     "sealing", "checking", "recording", "done", "failed"});
+     "sealing", "checking", "recording", "done", "failed",
+     "restoring", "retrying"});
 
 /// Names of the refusals, in the order of recovery::InstallRefusal.
 constexpr auto kRefusalNames = std::to_array<std::string_view>(
@@ -22,7 +23,7 @@ constexpr auto kRefusalNames = std::to_array<std::string_view>(
      "no_network", "safe_switch", "already_installed",
      "attempts_exhausted", "target_production", "target_running",
      "retry_later", "download", "digest", "not_app", "no_image_digest",
-     "not_safe", "flash", "record"});
+     "not_safe", "flash", "record", "backup"});
 
 /// Names of the slot contents, in the order of boot::SlotContent.
 constexpr auto kSlotNames =

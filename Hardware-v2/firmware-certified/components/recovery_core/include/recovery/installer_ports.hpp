@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FF12-03AC-5581-E8F4
+// uses-cert: stamp-file GOLD 0C79-8847-FC3E-958C
 /// @file
 /// Everything the installer asks of the radio.
 #pragma once
@@ -15,6 +15,7 @@
 #include "recovery/install_record.hpp"
 #include "recovery/recovery_entry.hpp"
 #include "recovery/sha256.hpp"
+#include "recovery/slot_backup.hpp"
 #include "recovery/slot_flash.hpp"
 
 namespace recovery {
@@ -69,9 +70,18 @@ public:
     [[nodiscard]] virtual BoardFacts board() const = 0;
 };
 
+/// The slot that is written and the memory that keeps what it held.
+// uses-cert: stamp GOLD BB33-3801-179A-5E62
+struct TargetSlot {
+    /// Its flash.
+    ISlotFlash& flash;
+    /// The copy of its old image.
+    ISlotBackup& backup;
+};
+
 /// The ports of one installer. There is no boot control among them: the
 /// installer never changes which slot starts.
-// uses-cert: stamp GOLD 99A0-0716-4A6E-7DF7
+// uses-cert: stamp GOLD 1BFB-2117-FFED-AAF2
 struct InstallerPorts {
     /// The facts of the board.
     IInstallFacts& facts;
@@ -82,7 +92,7 @@ struct InstallerPorts {
     /// The download.
     IImageSource& source;
     /// The slot that is written.
-    ISlotFlash& flash;
+    TargetSlot target;
     /// The hasher of the download.
     const ISha256& sha;
     /// The time, to wait between two downloads.

@@ -1,5 +1,5 @@
 idf_component_register(SRCS "src/esp_sha256.cpp" "src/idf_slot_flash.cpp"
-        "src/psram_image.cpp" "src/https_image_fetch.cpp"
+        "src/psram_image.cpp" "src/psram_backup.cpp" "src/https_image_fetch.cpp"
         "src/slot_claim.cpp" "src/claiming_ota_sink.cpp"
         "src/install_lock.cpp" "src/nvs_install_record.cpp"
         "src/idf_recovery_flash_api.cpp" "src/idf_hash_api.cpp"

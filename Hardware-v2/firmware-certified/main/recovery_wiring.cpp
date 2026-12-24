@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 35F0-3333-207B-2349
+// uses-cert: stamp-file GOLD 462F-4688-BA54-4681
 /// @file
 /// Construction of the installer of the recovery image.
 #include "wiring.hpp"
@@ -10,7 +10,7 @@
 namespace firmware {
 
 /// The slot is read through the OTA seam and changed through its own.
-// uses-cert: stamp GOLD 16C8-1292-2AD6-1E6B
+// uses-cert: stamp GOLD 5F72-B097-F8BA-B11D
 RecoveryFlash::RecoveryFlash(const boot_shell::IEspOtaApi& ota) noexcept
     : slot(recovery_shell::SlotFlashParts{ota, api, hash})
 {
@@ -46,7 +46,7 @@ RecoverySchedule::RecoverySchedule(
 
 /// The job takes every port of the installer; none of them is a boot
 /// control that could change which slot starts.
-// uses-cert: stamp GOLD E55C-97B5-84B9-8E1C
+// uses-cert: stamp GOLD 97B1-6214-9BE9-9CE3
 RecoverySide::RecoverySide(const ServicesParts& parts,
                            const ServicesViews& views,
                            net_shell::IJobSlot& worker)
@@ -59,7 +59,7 @@ RecoverySide::RecoverySide(const ServicesParts& parts,
       report(views.recovery.status),
       job({download.offer,
            {facts, views.recovery.slots, state.record, download.source,
-            flash.slot, flash.sha, parts.link.clock},
+            {flash.slot, flash.backup}, flash.sha, parts.link.clock},
            state.lock, parts.link.delay, report}),
       schedule({facts, worker, job})
 {

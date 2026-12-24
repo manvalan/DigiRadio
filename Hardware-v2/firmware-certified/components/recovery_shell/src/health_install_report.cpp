@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 91BA-9741-E5BB-89D3
+// uses-cert: stamp-file GOLD D9A1-4824-DB80-8D73
 /// @file
 /// From the values of the installer to their names.
 
@@ -14,9 +14,9 @@ namespace recovery_shell {
 namespace {
 
 static_assert(kStageNames.size() ==
-              std::to_underlying(recovery::InstallStage::Failed) + 1);
+              std::to_underlying(recovery::InstallStage::Retrying) + 1);
 static_assert(kRefusalNames.size() ==
-              std::to_underlying(recovery::InstallRefusal::Record) + 1);
+              std::to_underlying(recovery::InstallRefusal::Backup) + 1);
 static_assert(kSlotNames.size() ==
               std::to_underlying(boot::SlotContent::Safe) + 1);
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FBA2-BDBC-7790-C3B4
+// uses-cert: stamp-file GOLD C7EA-7B87-0A22-9890
 /// @file
 /// The record of the installation across restarts.
 
@@ -47,6 +47,33 @@ TEST(NvsInstallRecord, ReadsWhatItSaved)
     EXPECT_EQ(read->digest, rig.kept.digest);
     EXPECT_EQ(read->attempts.value(), kTries);
     EXPECT_EQ(read->stage, recovery::InstallStage::Erasing);
+}
+
+// uses-cert: stamp GOLD 9F59-5AA0-A50D-2B16
+TEST(NvsInstallRecord, ReadsTheOldImageOfTheSlot)
+{
+    Rig rig;
+    rig.kept.previous = recovery::OldImage{
+        recovery::ImageSize::make(core::Size<core::bytes>{kDigestedBytes})
+            .value(),
+        recovery_test::otherDigest()};
+
+    ASSERT_TRUE(rig.record.save(rig.kept));
+    const auto read = rig.record.read();
+
+    ASSERT_TRUE(read && read->previous);
+    EXPECT_EQ(read->previous->size.value().value(), kDigestedBytes);
+    EXPECT_EQ(read->previous->digest, recovery_test::otherDigest());
+}
+
+// uses-cert: stamp GOLD 4AB4-CCEC-030E-E137
+TEST(NvsInstallRecord, KeepsNoOldImageWhenThereWasNone)
+{
+    Rig rig;
+
+    ASSERT_TRUE(rig.record.save(rig.kept));
+
+    EXPECT_FALSE(rig.record.read()->previous.has_value());
 }
 
 // uses-cert: stamp GOLD F09C-C39E-584B-2925

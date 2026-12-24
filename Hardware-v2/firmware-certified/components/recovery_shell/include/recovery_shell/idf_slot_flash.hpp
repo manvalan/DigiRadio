@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7600-AD20-CA42-2EFD
+// uses-cert: stamp-file GOLD 1682-A6EE-3B0A-F1C8
 /// @file
 /// The other OTA slot as the installer writes it.
 #pragma once
@@ -29,7 +29,7 @@ struct SlotFlashParts {
 
 /// The OTA slot that is not running. No operation can reach the running
 /// one, nor bytes past the end of a slot.
-// uses-cert: stamp GOLD 097D-8233-9B85-3D91
+// uses-cert: stamp GOLD 6B03-D1EC-B17B-D36F
 class IdfSlotFlash final : public recovery::ISlotFlash {
 public:
     /// Works through the parts.
@@ -43,6 +43,10 @@ public:
     /// Writes the bytes into an erased place of the other slot.
     [[nodiscard]] Result write(recovery::SlotOffset at,
                                std::span<const std::byte> data) override;
+
+    /// Reads bytes of the other slot.
+    [[nodiscard]] Result read(recovery::SlotOffset at,
+                              std::span<std::byte> into) const override;
 
     /// SHA-256 of the first bytes of the other slot.
     [[nodiscard]] std::expected<core::Sha256Digest, recovery::SlotFlashError>

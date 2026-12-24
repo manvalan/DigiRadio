@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A978-8544-5558-4885
+// uses-cert: stamp-file GOLD 4925-FC8B-1212-0747
 /// @file
 /// The installation as the health card names it.
 
@@ -36,4 +36,17 @@ TEST(HealthInstallReport, LeavesOutWhatIsNotKnown)
     EXPECT_EQ(status.stage, "done");
     EXPECT_FALSE(status.last.has_value());
     EXPECT_EQ(status.slot, "unknown");
+}
+
+// uses-cert: stamp GOLD ACA9-255C-F75B-51D7
+TEST(HealthInstallReport, NamesTheWaitAndTheCopyThatFailed)
+{
+    boot::InstallStatusCell cell;
+    recovery_shell::HealthInstallReport report{cell};
+
+    report.onInstall({recovery::InstallStage::Retrying,
+                      recovery::InstallRefusal::Backup, std::nullopt});
+
+    EXPECT_EQ(cell.get().stage, "retrying");
+    EXPECT_EQ(cell.get().last, "backup");
 }

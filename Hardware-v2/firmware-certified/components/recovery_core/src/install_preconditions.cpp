@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9FF6-8100-BBF6-62F4
+// uses-cert: stamp-file GOLD BFD2-14C4-23C8-19AF
 /// @file
 /// The conditions of an installation.
 
@@ -8,7 +8,7 @@
 
 namespace recovery {
 
-// uses-cert: stamp GOLD 8E3E-2361-AB2B-7A2D
+// uses-cert: stamp GOLD 3409-BD8D-59C1-48E9
 std::expected<void, InstallRefusal> InstallPreconditions::check(
     const InstallInputs& inputs) noexcept
 {
@@ -16,7 +16,7 @@ std::expected<void, InstallRefusal> InstallPreconditions::check(
         [&inputs] { return checkHistory(inputs); });
 }
 
-// uses-cert: stamp GOLD 8523-AFE8-9CCF-F079
+// uses-cert: stamp GOLD F7A4-1367-72BD-2C4E
 std::expected<void, InstallRefusal> InstallPreconditions::checkBoard(
     const BoardFacts& board) noexcept
 {
@@ -25,7 +25,7 @@ std::expected<void, InstallRefusal> InstallPreconditions::checkBoard(
         .and_then([&board] { return checkMeans(board); });
 }
 
-// uses-cert: stamp GOLD C5FD-45D6-16AE-A696
+// uses-cert: stamp GOLD 74D0-81AE-70B1-63C8
 InstallPreconditions::Verdict InstallPreconditions::checkImage(
     const BoardFacts& board) noexcept
 {
@@ -36,7 +36,7 @@ InstallPreconditions::Verdict InstallPreconditions::checkImage(
     return {};
 }
 
-// uses-cert: stamp GOLD 68B9-1C88-FD13-9659
+// uses-cert: stamp GOLD 2C0E-77B0-C506-4B77
 InstallPreconditions::Verdict InstallPreconditions::checkQuiet(
     const BoardFacts& board) noexcept
 {
@@ -52,7 +52,7 @@ InstallPreconditions::Verdict InstallPreconditions::checkQuiet(
     return {};
 }
 
-// uses-cert: stamp GOLD 33F6-31ED-58CF-C0E9
+// uses-cert: stamp GOLD D3D1-C5AF-01FE-B7E8
 InstallPreconditions::Verdict InstallPreconditions::checkMeans(
     const BoardFacts& board) noexcept
 {
@@ -65,7 +65,7 @@ InstallPreconditions::Verdict InstallPreconditions::checkMeans(
     return {};
 }
 
-// uses-cert: stamp GOLD 3020-6DE8-4F7F-B3DD
+// uses-cert: stamp GOLD 9026-3762-F53E-A621
 InstallPreconditions::Verdict InstallPreconditions::checkHistory(
     const InstallInputs& inputs) noexcept
 {
@@ -75,7 +75,18 @@ InstallPreconditions::Verdict InstallPreconditions::checkHistory(
         (same && record->stage == InstallStage::Done)) {
         return std::unexpected(InstallRefusal::AlreadyInstalled);
     }
-    if (same && record->attempts.value() >= kInstallAttemptsMax) {
+    return checkTries(inputs);
+}
+
+/// Only an intact slot has a last try.
+// uses-cert: stamp GOLD 985F-6B95-835B-3D64
+InstallPreconditions::Verdict InstallPreconditions::checkTries(
+    const InstallInputs& inputs) noexcept
+{
+    const auto& record = inputs.record;
+    if (inputs.state == SlotState::Intact && record &&
+        record->digest == inputs.wanted &&
+        record->attempts.value() >= kInstallAttemptsMax) {
         return std::unexpected(InstallRefusal::AttemptsExhausted);
     }
     return {};

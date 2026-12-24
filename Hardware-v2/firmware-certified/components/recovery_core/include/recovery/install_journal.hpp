@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD ADAC-645A-9BB8-807F
+// uses-cert: stamp-file GOLD 6048-402F-7676-1CD3
 /// @file
 /// The record of the installation of one digest.
 #pragma once
 
 #include <expected>
+#include <optional>
 
 #include "core/ids.hpp"
 #include "recovery/install_record.hpp"
@@ -14,7 +15,7 @@ namespace recovery {
 
 /// Reads and writes the record as the installer of one digest sees it: the
 /// record of another digest counts no tries.
-// uses-cert: stamp GOLD DBE4-7CA5-4781-7A87
+// uses-cert: stamp GOLD 5C69-F89A-0F9A-5246
 class InstallJournal {
 public:
     /// The journal of this digest, which outlives it.
@@ -31,12 +32,17 @@ public:
     /// touched the slot, whatever its digest.
     [[nodiscard]] bool touched() const;
 
+    /// What the slot held before it was touched, whatever the digest.
+    [[nodiscard]] std::optional<OldImage> previous() const;
+
     /// Records that the slot is about to be touched, unless it says so.
     [[nodiscard]] std::expected<void, InstallRefusal> markTouched();
 
-    /// Counts one more try, before the flash is touched. A slot already
-    /// marked as touched stays so.
-    [[nodiscard]] std::expected<void, InstallRefusal> spendOne();
+    /// Counts one more try, up to the last one, before the flash is touched,
+    /// and remembers the old image. A slot already marked as touched stays
+    /// so.
+    [[nodiscard]] std::expected<void, InstallRefusal> spendOne(
+        const std::optional<OldImage>& old);
 
     /// Records where the installation ended, unless it says so already.
     [[nodiscard]] std::expected<void, InstallRefusal> close(
@@ -44,7 +50,8 @@ public:
 
 private:
     [[nodiscard]] std::expected<void, InstallRefusal> save(
-        InstallAttempts attempts, InstallStage stage);
+        InstallAttempts attempts, InstallStage stage,
+        const std::optional<OldImage>& old);
 
     IInstallRecord* record_;
     const core::Sha256Digest* digest_;

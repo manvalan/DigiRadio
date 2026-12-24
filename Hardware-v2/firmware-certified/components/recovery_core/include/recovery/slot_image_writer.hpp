@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 67C4-DCE4-F08C-965C
+// uses-cert: stamp-file GOLD 28B2-9E43-6FE7-AB3E
 /// @file
 /// Writing a checked image into the slot, one operation at a time.
 #pragma once
@@ -9,7 +9,7 @@
 
 #include "recovery/install_record.hpp"
 #include "recovery/install_refusal.hpp"
-#include "recovery/recovery_entry.hpp"
+#include "recovery/slot_backup.hpp"
 #include "recovery/slot_flash.hpp"
 
 namespace recovery {
@@ -23,13 +23,13 @@ namespace recovery {
 /// reads back wrong, has that sector erased again. Until the first
 /// sector is written the slot has no app descriptor and reads as empty.
 ///
-/// The entry and the bytes, which passed ImageCheck, outlive the writer.
-// uses-cert: stamp GOLD 0874-293C-C350-242F
+/// The bytes, those of a download that passed ImageCheck or of the backup of
+/// the old image, outlive the writer.
+// uses-cert: stamp GOLD 126F-5ECA-BCAC-4630
 class SlotImageWriter {
 public:
     /// Starts at the first erase.
-    SlotImageWriter(ISlotFlash& flash, const RecoveryEntry& entry,
-                    std::span<const std::byte> image) noexcept;
+    SlotImageWriter(ISlotFlash& flash, const SlotImage& image) noexcept;
 
     /// Makes one operation and says which stage comes next; Done makes no
     /// operation any more.
@@ -48,8 +48,7 @@ private:
     void unseal() const;
 
     ISlotFlash* flash_;
-    const RecoveryEntry* entry_;
-    std::span<const std::byte> image_;
+    SlotImage image_;
     InstallStage stage_ = InstallStage::Erasing;
     std::size_t done_ = 0;
 };

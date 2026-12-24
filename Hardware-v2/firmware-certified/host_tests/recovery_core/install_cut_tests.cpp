@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A89C-7087-E20F-ACC1
+// uses-cert: stamp-file GOLD DC60-74F7-206F-8A42
 /// @file
 /// Host tests of the installer under a power cut at every step of every try.
 
@@ -32,7 +32,7 @@ struct Story {
 };
 
 /// A radio, the entry that offers the published image, and its restarts.
-// uses-cert: stamp GOLD 0983-C8FB-140B-13F7
+// uses-cert: stamp GOLD 00D2-2A19-2956-64F2
 struct Bench {
     Radio radio;
     recovery::RecoveryEntry entry = entryOf(radio.source.published);
@@ -41,18 +41,19 @@ struct Bench {
     CutRecord record{radio.record, power};
 
     /// The ports of an installer whose slot and record draw the power.
-    // uses-cert: stamp GOLD 27A1-C17B-8D40-16B3
+    // uses-cert: stamp GOLD 60DA-8992-F10B-5824
     recovery::InstallerPorts ports()
     {
-        const auto plain = radio.ports();
-        return {plain.facts, plain.slots, record, plain.source,
-                flash,       plain.sha,   plain.clock};
+        auto cut = radio.portsOver({flash, radio.backup});
+        return {cut.facts,  cut.slots, record,   cut.source,
+                cut.target, cut.sha,   cut.clock};
     }
 
-    /// A fresh installer moved until it ends or refuses.
-    // uses-cert: stamp GOLD 9F3D-EAA4-D6CE-200C
+    /// A fresh installer, with an empty RAM, moved until it ends or refuses.
+    // uses-cert: stamp GOLD 8416-533E-49EA-E153
     void restart()
     {
+        radio.backup.discard();
         recovery::RecoveryInstaller installer{ports(), entry};
         for (std::size_t made = 0; made < kTickLimit; ++made) {
             const auto moved = installer.tick();
@@ -83,21 +84,13 @@ struct Bench {
         }
     }
 
-    /// True when the slot is empty or holds what it held before.
-    // uses-cert: stamp GOLD 4F52-1365-3738-767D
-    bool harmless() const
-    {
-        return radio.flash.describe() == boot::SlotContent::Empty ||
-               radio.flash.holds(oldRecoveryImage());
-    }
-
     /// Checks what an end of the installation left in the slot.
-    // uses-cert: stamp GOLD 2872-D4C9-8904-5B45
+    // uses-cert: stamp GOLD CC9D-617A-4258-B882
     void expectSound() const
     {
         const auto& kept = radio.record.kept;
         if (kept && kept->stage == InstallStage::Failed) {
-            EXPECT_TRUE(harmless());
+            EXPECT_TRUE(radio.flash.holds(oldRecoveryImage()));
         }
         if (kept && kept->stage == InstallStage::Done) {
             EXPECT_TRUE(radio.flash.holds(radio.source.published));
@@ -148,6 +141,41 @@ TEST(InstallCut, NeverLeavesAWrongSlotAtTheSecondTry) { cutAllStories(1); }
 // uses-cert: stamp GOLD A8D1-FC4C-8A08-E859
 TEST(InstallCut, NeverLeavesAWrongSlotAtTheThirdTry) { cutAllStories(2); }
 
+// uses-cert: stamp GOLD 5227-23AF-3D21-0B8E
+TEST(InstallCut, PutsTheOldImageBackOrGoesOnUnderACutDuringTheRestore)
+{
+    for (std::size_t at = 0; at < kRestoreCutLimit; ++at) {
+        for (const Tear tear : {Tear::Clean, Tear::Torn}) {
+            Bench bench;
+            bench.play({2, 1, Body::Sound, tear});
+            bench.flash.glitch();
+            bench.restartCut(at, tear);
+            SCOPED_TRACE(testing::Message() << "cut " << at);
+            bench.expectSound();
+            bench.restart();
+            bench.expectSound();
+        }
+    }
+}
+
+// uses-cert: stamp GOLD 8BEC-C66A-7986-6FC9
+TEST(InstallCut, NeverGivesUpOnASlotThatWasEmpty)
+{
+    for (std::size_t at = 0; at < kCutLimit; ++at) {
+        Bench bench;
+        bench.radio.flash = FakeSlotFlash();
+        for (std::uint8_t made = 0; made <= kAllAttempts; ++made) {
+            bench.restartCut(at, Tear::Clean);
+        }
+
+        bench.restart();
+
+        const auto& kept = bench.radio.record.kept;
+        EXPECT_EQ(kept->stage, InstallStage::Done) << at;
+        EXPECT_TRUE(bench.radio.flash.holds(bench.radio.source.published));
+    }
+}
+
 // uses-cert: stamp GOLD 025C-8413-8341-BB13
 TEST(InstallCut, KeepsTheOldImageWhenTheSlotWasNeverTouched)
 {
@@ -178,7 +206,7 @@ TEST(InstallCut, SaysDoneForARightSlotAfterTheLastTry)
     EXPECT_TRUE(bench.radio.flash.holds(bench.radio.source.published));
 }
 
-// uses-cert: stamp GOLD 1B9C-6B5D-8B6F-B655
+// uses-cert: stamp GOLD 054D-6FAF-844D-B51E
 TEST(InstallCut, RecordsNoFailureWhileTheWrongSlotCannotBeErased)
 {
     Bench bench;
@@ -187,14 +215,14 @@ TEST(InstallCut, RecordsNoFailureWhileTheWrongSlotCannotBeErased)
     }
     bench.flash.wear();
     bench.restartCut(kSealedOperations, Tear::Clean);
-    bench.radio.flash.breakDown();
+    bench.radio.flash.broken = true;
 
     bench.restart();
 
     EXPECT_EQ(bench.radio.record.kept->stage, InstallStage::Erasing);
 }
 
-// uses-cert: stamp GOLD 7762-156D-B096-85BE
+// uses-cert: stamp GOLD 2BDB-6F22-A43F-0CB9
 TEST(InstallCut, DoesNotTrustASlotWhoseImageIsNotApproved)
 {
     Bench bench;
@@ -206,7 +234,7 @@ TEST(InstallCut, DoesNotTrustASlotWhoseImageIsNotApproved)
 
     bench.restart();
 
-    EXPECT_EQ(bench.radio.record.kept->stage, InstallStage::Failed);
+    EXPECT_EQ(bench.radio.record.kept->stage, InstallStage::Erasing);
     EXPECT_EQ(bench.radio.flash.describe(), boot::SlotContent::Empty);
 }
 

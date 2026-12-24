@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6234-00A0-DC24-F313
+// uses-cert: stamp-file GOLD 5E28-15C0-92D5-F2B5
 /// @file
 /// The visits of the installer over the facts, the gate and the claim of
 /// the board, with the flash and the site of recovery_core in memory.
@@ -70,7 +70,7 @@ public:
 };
 
 /// The slot, noting whether the gate was locked at each change.
-// uses-cert: stamp GOLD 91F3-F3AA-0E02-388F
+// uses-cert: stamp GOLD CF68-92DB-54B7-424E
 class GateWatchedFlash final : public recovery::ISlotFlash {
 public:
     // uses-cert: stamp GOLD 2577-2D76-DC8C-B59C
@@ -97,6 +97,12 @@ public:
     {
         note();
         return inner_.write(at, data);
+    }
+    // uses-cert: stamp GOLD 58A5-BFD7-99D1-95DE
+    Result read(recovery::SlotOffset at,
+                std::span<std::byte> into) const override
+    {
+        return inner_.read(at, into);
     }
     // uses-cert: stamp GOLD BDFC-82EF-F0EF-E3C0
     std::expected<core::Sha256Digest, recovery::SlotFlashError> fileDigest(
@@ -131,15 +137,15 @@ struct RigParts {
     FakeDelay delay;
 };
 
-// uses-cert: stamp GOLD A0A9-BC01-49C0-40F4
+// uses-cert: stamp GOLD 005C-C183-FDCC-CF4F
 struct Rig : RigParts {
     FakeBoard board;
     GateWatchedFlash flash{radio.flash, board.domain.gate};
     AnalogAsker observer{board.domain.gate};
     recovery_shell::RecoveryJob job{
         {offer,
-         {board.facts, radio.slots, radio.record, radio.source, flash,
-          radio.sha, radio.clock},
+         {board.facts, radio.slots, radio.record, radio.source,
+          {flash, radio.backup}, radio.sha, radio.clock},
          board.lock, delay, observer}};
 
     // uses-cert: stamp GOLD 5B2B-469F-945A-8D26
@@ -215,20 +221,23 @@ TEST(RecoveryJob, TheAnalogSectionOnStopsItBeforeAnyDownload)
     rig.expectReleased();
 }
 
-// uses-cert: stamp GOLD 34E5-D523-53B2-601E
-TEST(RecoveryJob, AFailedWriteReleasesAndFailsForGoodAfterThreeTries)
+// uses-cert: stamp GOLD 6EAC-687F-51B3-DF98
+TEST(RecoveryJob, AFailedWriteReleasesAndGoesOnTrying)
 {
     Rig rig;
-    rig.radio.flash.breakDown();
+    rig.radio.flash.broken = true;
 
-    for (std::size_t visit = 0; visit < kAllTries; ++visit) {
+    for (std::size_t visit = 0; visit < kVisitsPastTheTries; ++visit) {
         rig.job.run();
         rig.expectReleased();
+        rig.radio.clock.at = rig.radio.clock.at + recovery_test::kHalfHour;
     }
 
-    EXPECT_EQ(rig.observer.last.stage, InstallStage::Failed);
+    EXPECT_EQ(rig.observer.last.stage, InstallStage::Retrying);
+    rig.radio.flash.broken = false;
+    rig.job.run();
+    EXPECT_EQ(rig.observer.last.stage, InstallStage::Done);
 }
-
 // uses-cert: stamp GOLD C111-168D-0915-A315
 TEST(RecoveryJob, ASettledEntryIsNotVisitedAgain)
 {
@@ -273,10 +282,12 @@ TEST(RecoveryJob, WithNothingOfferedOnlyTheSlotIsTold)
     EXPECT_EQ(rig.radio.source.fetches, 0U);
 }
 
-// uses-cert: stamp GOLD FDB2-4969-8805-7384
+// uses-cert: stamp GOLD D33F-8567-B45F-9A0D
 TEST(RecoveryJob, TheSlotOfAnInterruptedTryIsErasedUnderTheLock)
 {
     Rig rig;
+    rig.radio.flash = recovery_test::FakeSlotFlash(rig.radio.source.published);
+    rig.radio.flash.report(recovery_test::otherDigest());
     rig.radio.record.kept = recovery_test::recordOf(
         rig.offer.offered->fileDigest(), kAllTries,
         InstallStage::Erasing);
@@ -285,10 +296,9 @@ TEST(RecoveryJob, TheSlotOfAnInterruptedTryIsErasedUnderTheLock)
 
     EXPECT_EQ(rig.flash.changes, 1U);
     EXPECT_EQ(rig.flash.unlocked, 0U);
-    EXPECT_EQ(rig.observer.last.stage, InstallStage::Failed);
+    EXPECT_EQ(rig.observer.last.stage, InstallStage::Retrying);
     rig.expectReleased();
 }
-
 // uses-cert: stamp GOLD 519C-3A3C-1FDC-F32F
 TEST(RecoveryJob, EveryChangeOfTheFlashIsMadeUnderTheLock)
 {

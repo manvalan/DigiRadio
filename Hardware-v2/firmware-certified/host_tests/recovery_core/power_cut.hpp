@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CA63-58A9-ED4E-AF5E
+// uses-cert: stamp-file GOLD 6C8A-06F3-BE2C-4B71
 /// @file
 /// The power of the board, which a test cuts at one persistent operation,
 /// and the ports that draw from it.
@@ -6,6 +6,7 @@
 
 #include <cstddef>
 #include <optional>
+#include <vector>
 
 #include "installer_fakes.hpp"
 
@@ -62,7 +63,7 @@ private:
 
 /// The slot behind the power: a torn erase leaves the first sector of the
 /// block, or the first half of a sector; a torn write stores its first half.
-// uses-cert: stamp GOLD ADA9-6AC9-9A71-524A
+// uses-cert: stamp GOLD F1B6-BCA5-318B-960C
 class CutFlash final : public recovery::ISlotFlash {
 public:
     /// This slot, fed by this power.
@@ -75,6 +76,18 @@ public:
     /// Makes the first sector be written after a byte of the body went wrong.
     // uses-cert: stamp GOLD 5424-1A3B-DAEE-1EA0
     void wear() { worn_ = true; }
+
+    /// Makes the next write of the first sector fail, with power left.
+    // uses-cert: stamp GOLD 5802-52E6-1AEA-BC32
+    void glitch() { failingHead_ = heads_.size() + 1; }
+
+    /// The bytes at that place; reading draws no power.
+    // uses-cert: stamp GOLD 0827-F938-6841-2D53
+    Result read(recovery::SlotOffset at,
+                std::span<std::byte> into) const override
+    {
+        return slot_->read(at, into);
+    }
 
     /// Erases the block, or its far part, or nothing.
     // uses-cert: stamp GOLD A44D-869D-E57D-331F
@@ -92,14 +105,14 @@ public:
     }
 
     /// Writes the bytes, or half of them, or nothing.
-    // uses-cert: stamp GOLD 3498-7D1D-0D14-4C0F
+    // uses-cert: stamp GOLD DF0F-984D-0D09-3BBE
     Result write(recovery::SlotOffset at,
                  std::span<const std::byte> data) override
     {
         const Supply supply = power_->next();
         power_->spend();
-        if (worn_ && at.fromStart.value() == 0) {
-            slot_->corrupt(kChunk);
+        if (at.fromStart.value() == 0 && headFails(supply)) {
+            return std::unexpected(recovery::SlotFlashError::Failed);
         }
         if (supply == Supply::Steady) {
             return slot_->write(at, data);
@@ -127,6 +140,18 @@ public:
     }
 
 private:
+    /// A write of the first sector: the slot may go wrong before it, and it
+    /// may be the one that glitches.
+    // uses-cert: stamp GOLD 1630-193C-B632-D8DD
+    bool headFails(Supply supply)
+    {
+        if (worn_) {
+            slot_->corrupt(kChunk);
+        }
+        heads_.push_back(supply);
+        return supply == Supply::Steady && heads_.size() == failingHead_;
+    }
+
     /// The part of an erase that the failing power does.
     // uses-cert: stamp GOLD A150-75CE-2858-53D1
     void tornErase(recovery::SlotOffset at, recovery::EraseChunk chunk)
@@ -142,6 +167,8 @@ private:
     FakeSlotFlash* slot_;
     PowerCut* power_;
     bool worn_ = false;
+    std::size_t failingHead_ = 0;
+    std::vector<Supply> heads_;
 };
 
 /// The record behind the power: a save that loses it keeps nothing.

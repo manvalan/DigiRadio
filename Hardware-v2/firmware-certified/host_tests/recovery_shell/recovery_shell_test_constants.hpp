@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 272E-D105-3CEE-388D
+// uses-cert: stamp-file GOLD C236-B5E1-3CF7-C76B
 /// @file
 /// Values of the host tests of recovery_shell.
 #pragma once
@@ -58,6 +58,9 @@ namespace recovery_shell_test {
 
 /// The tries of an installation that fails for good.
 constexpr std::size_t kAllTries = 3;
+
+/// Visits that go past the tries of an intact slot.
+constexpr std::size_t kVisitsPastTheTries = 5;
 
 /// An instant of the services loop.
 constexpr core::Delay<core::ms> kFirstTick{5000};

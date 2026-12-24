@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 034F-0A8C-D134-928D
+// uses-cert: stamp-file GOLD E75A-FB15-610F-453B
 /// @file
 /// The installation of the recovery image, as a job of the long worker.
 #pragma once
@@ -35,7 +35,8 @@ struct RecoveryJobParts {
 /// with a pause between two moves. The lock is held during every move that
 /// may change the flash, and without a gap from the last check of the
 /// conditions until the installer rests, whatever the outcome.
-/// An entry that ended Done or Failed is left alone until the file changes.
+/// An entry that ended Done or Failed is left alone until the file changes;
+/// one that is Retrying is visited again.
 // uses-cert: stamp GOLD 874F-2BA1-D17C-52CE
 class RecoveryJob final : public net_shell::IBackgroundJob {
 public:

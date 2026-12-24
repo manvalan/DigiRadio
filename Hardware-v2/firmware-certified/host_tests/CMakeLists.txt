@@ -4407,7 +4407,8 @@ add_library(recovery_core
   ../components/recovery_core/src/install_journal.cpp
   ../components/recovery_core/src/install_gate.cpp
   ../components/recovery_core/src/recovery_installer.cpp
-  ../components/recovery_core/src/interrupted_slot.cpp)
+  ../components/recovery_core/src/interrupted_slot.cpp
+  ../components/recovery_core/src/slot_preservation.cpp)
 target_include_directories(recovery_core PUBLIC
   ../components/recovery_core/include)
 target_link_libraries(recovery_core PUBLIC core boot_core)
@@ -4445,6 +4446,12 @@ target_link_libraries(recovery_installer_tests PRIVATE recovery_core
   GTest::gtest_main)
 add_test(NAME recovery_installer_tests COMMAND recovery_installer_tests)
 
+add_executable(install_restore_tests
+  recovery_core/install_restore_tests.cpp)
+target_link_libraries(install_restore_tests PRIVATE recovery_core
+  GTest::gtest_main)
+add_test(NAME install_restore_tests COMMAND install_restore_tests)
+
 add_executable(install_cut_tests recovery_core/install_cut_tests.cpp)
 target_link_libraries(install_cut_tests PRIVATE recovery_core
   GTest::gtest_main)
@@ -4455,6 +4462,7 @@ add_library(recovery_shell
   ../components/recovery_shell/src/esp_sha256.cpp
   ../components/recovery_shell/src/idf_slot_flash.cpp
   ../components/recovery_shell/src/psram_image.cpp
+  ../components/recovery_shell/src/psram_backup.cpp
   ../components/recovery_shell/src/https_image_fetch.cpp
   ../components/recovery_shell/src/slot_claim.cpp
   ../components/recovery_shell/src/claiming_ota_sink.cpp

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FE05-FE37-606E-B21D
+// uses-cert: stamp-file GOLD 5A70-E2FA-121F-AD04
 /// @file
 /// Values of the host tests of recovery_core.
 #pragma once
@@ -195,6 +195,9 @@ namespace recovery_test {
 /// Persistent operations a start never needs more than.
 constexpr std::size_t kCutLimit = 12;
 
+/// The same for a start that also writes the old image back.
+constexpr std::size_t kRestoreCutLimit = 24;
+
 /// Where the earlier tries of a story are cut: after the try is counted, and
 /// in the first erase.
 constexpr std::array<std::size_t, 2> kEarlierCuts = {1, 2};
@@ -202,5 +205,16 @@ constexpr std::array<std::size_t, 2> kEarlierCuts = {1, 2};
 /// Operations of a first try after which the first sector is written: the
 /// count, the mark, three erases, three writes of body and the first sector.
 constexpr std::size_t kSealedOperations = 9;
+
+}  // namespace recovery_test
+
+namespace recovery_test {
+
+/// Failed writes of the first sector: every try, then also the restore.
+constexpr std::size_t kEveryTryFails = 3;
+constexpr std::size_t kTriesAndRestoreFail = 4;
+
+/// Tries of an empty slot well past the last one of an intact slot.
+constexpr std::size_t kManyTries = 6;
 
 }  // namespace recovery_test

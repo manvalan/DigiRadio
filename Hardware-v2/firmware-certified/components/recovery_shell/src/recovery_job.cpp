@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A617-3084-A000-F324
+// uses-cert: stamp-file GOLD C5D3-DEE1-1295-CE93
 /// @file
 /// One visit of the installer.
 
@@ -13,11 +13,12 @@ namespace recovery_shell {
 namespace {
 
 /// True where the installer is in the middle of an installation.
-// uses-cert: stamp GOLD A46B-16CD-1034-EA79
+// uses-cert: stamp GOLD F43E-E820-A992-6592
 bool isBusy(recovery::InstallStage stage) noexcept
 {
     return stage != recovery::InstallStage::Idle &&
            stage != recovery::InstallStage::Done &&
+           stage != recovery::InstallStage::Retrying &&
            stage != recovery::InstallStage::Failed;
 }
 

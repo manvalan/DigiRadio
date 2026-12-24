@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BF6E-5BAB-5C84-8B73
+// uses-cert: stamp-file GOLD 1031-E3E9-4BFB-5014
 /// @file
 /// Every value of the installer of the recovery image.
 #pragma once
@@ -59,10 +59,11 @@ struct ImageSizeRange {
 
 namespace recovery {
 
-/// Tries allowed to install one digest.
+/// Tries allowed to install one digest while the slot holds its old image.
 constexpr std::uint8_t kInstallAttemptsMax = 3;
 
-/// Range of the tries already spent on a digest.
+/// Range of the tries counted on a digest; a touched slot goes on being
+/// tried with the count at its end.
 // uses-cert: stamp GOLD 5E10-5E4F-14F9-52F7
 struct InstallAttemptsRange {
     /// None spent yet.
@@ -126,5 +127,8 @@ namespace recovery {
 
 /// The wait after a download that failed or gave a wrong image: 30 minutes.
 constexpr core::Delay<core::ms> kFetchRetry{30 * 60 * 1000};
+
+/// The wait after a write that left the slot touched: 30 minutes.
+constexpr core::Delay<core::ms> kTouchedRetry{30 * 60 * 1000};
 
 }  // namespace recovery

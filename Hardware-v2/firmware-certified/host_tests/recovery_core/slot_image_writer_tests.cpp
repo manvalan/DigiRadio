@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0623-BB3A-ABA7-B664
+// uses-cert: stamp-file GOLD 6336-9A91-2763-CCB1
 /// @file
 /// Host tests of the writing of the recovery slot.
 
@@ -16,12 +16,12 @@ using recovery::InstallRefusal;
 using recovery::InstallStage;
 
 /// A writer of the new image over a slot that holds the old one.
-// uses-cert: stamp GOLD CA9F-F1E5-1B82-3462
+// uses-cert: stamp GOLD D560-4B53-12AE-A8F2
 struct Bench {
     Bytes image = recoveryImage();
     recovery::RecoveryEntry entry = entryOf(image);
     FakeSlotFlash flash{oldRecoveryImage()};
-    recovery::SlotImageWriter writer{flash, entry, image};
+    recovery::SlotImageWriter writer{flash, {image, entry.fileDigest()}};
 
     /// Makes this many moves.
     // uses-cert: stamp GOLD 4A33-F50E-9247-B26E
@@ -143,14 +143,14 @@ TEST(SlotImageWriter, ReportsAnImageDigestThatCannotBeRead)
     EXPECT_EQ(checked.error(), InstallRefusal::Flash);
 }
 
-// uses-cert: stamp GOLD CFE2-676C-F551-59F9
+// uses-cert: stamp GOLD D09C-88A0-05E5-B202
 TEST(SlotImageWriter, ReportsAFlashThatFails)
 {
     for (const std::size_t before :
          {std::size_t{0}, kEraseMoves, kSealingMove - 1}) {
         Bench bench;
         bench.move(before);
-        bench.flash.breakDown();
+        bench.flash.broken = true;
 
         const auto moved = bench.writer.step();
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 07F9-82C2-66E3-813E
+// uses-cert: stamp-file GOLD 5D6A-E8A1-DD52-7FB6
 /// @file
 /// The slot an installation that did not end has touched.
 #pragma once
@@ -10,15 +10,13 @@
 
 namespace recovery {
 
-/// Judges a touched slot before an installation is refused for good.
-// uses-cert: stamp GOLD 3BDE-8346-7550-89D8
+/// Judges a touched slot before it is called installed.
+// uses-cert: stamp GOLD 9D70-AD52-C2D0-3A2A
 class InterruptedSlot {
 public:
     /// The refusal that holds. A touched slot that is to be called
-    /// installed, or out of tries, is read back first, as a file and as an
-    /// image. Right, it is installed; wrong, its first sector is erased
-    /// before anything is recorded. While that erase fails the refusal is
-    /// Flash, which records no end.
+    /// installed is read back first, as a file and as an image; wrong, its
+    /// first sector is erased and the refusal is Flash, which records no end.
     [[nodiscard]] static InstallRefusal judge(const InstallerPorts& ports,
                                               const RecoveryEntry& entry,
                                               const InstallJournal& journal,

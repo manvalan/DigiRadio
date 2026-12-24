@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F070-279A-D3A8-3DD5
+// uses-cert: stamp-file GOLD BDFD-46D5-AA3F-BF84
 /// @file
 /// Every value of the board side of the recovery installer.
 #pragma once
@@ -42,11 +42,14 @@ namespace recovery_shell {
 /// NVS key of the record of the installation.
 constexpr char kInstallRecordKey[] = "record";
 
-/// Layout of the stored record: version, digest, tries, stage.
-constexpr std::uint8_t kInstallRecordVersion = 1;
+/// Layout of the stored record: version, digest, tries, stage, then the old
+/// image of the slot, its length (zero when there is none) and its digest.
+constexpr std::uint8_t kInstallRecordVersion = 2;
 constexpr std::size_t kRecordDigestAt = 1;
 constexpr std::size_t kRecordAttemptsAt = 33;
 constexpr std::size_t kRecordStageAt = 34;
-constexpr std::size_t kRecordBytes = 35;
+constexpr std::size_t kRecordOldSizeAt = 35;
+constexpr std::size_t kRecordOldDigestAt = 39;
+constexpr std::size_t kRecordBytes = 71;
 
 }  // namespace recovery_shell

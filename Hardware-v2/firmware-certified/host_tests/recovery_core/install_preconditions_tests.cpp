@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 16AA-54D6-B933-5605
+// uses-cert: stamp-file GOLD B447-85C1-4A4E-C03A
 /// @file
 /// Host tests of the conditions of an installation.
 
@@ -183,6 +183,19 @@ TEST(InstallPreconditions, InstallsANewDigestAfterADoneOne)
 {
     auto inputs = readyInputs();
     inputs.record = recordOf(otherDigest(), kOneAttempt, InstallStage::Done);
+
+    EXPECT_EQ(refusalOf(inputs), std::nullopt);
+}
+
+// uses-cert: stamp GOLD 2A67-780D-9DB2-38D5
+TEST(InstallPreconditions, HasNoLastTryForATouchedSlot)
+{
+    auto inputs = readyInputs();
+    inputs.record =
+        recordOf(inputs.wanted, kAllAttempts, InstallStage::Erasing);
+    EXPECT_EQ(refusalOf(inputs), InstallRefusal::AttemptsExhausted);
+
+    inputs.state = recovery::SlotState::Touched;
 
     EXPECT_EQ(refusalOf(inputs), std::nullopt);
 }

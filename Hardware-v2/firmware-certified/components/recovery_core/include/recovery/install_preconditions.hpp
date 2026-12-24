@@ -1,8 +1,9 @@
-// uses-cert: stamp-file GOLD 3DF9-BD16-9F32-E25A
+// uses-cert: stamp-file GOLD E911-031E-326F-5410
 /// @file
 /// The conditions an installation needs, as a pure function.
 #pragma once
 
+#include <cstdint>
 #include <expected>
 #include <optional>
 
@@ -13,8 +14,12 @@
 
 namespace recovery {
 
+/// Whether the slot still holds an image of before the tries. An empty slot
+/// is Touched: the tries of a touched slot never end.
+enum class SlotState : std::uint8_t { Intact, Touched };
+
 /// Everything the conditions are judged on.
-// uses-cert: stamp GOLD A5D9-907E-7401-A3EB
+// uses-cert: stamp GOLD 4D8B-AB94-BBE9-9F61
 struct InstallInputs {
     /// The board now.
     BoardFacts board;
@@ -24,10 +29,12 @@ struct InstallInputs {
     std::optional<InstallRecord> record;
     /// The digest of the slot, over the length of the image, if known.
     std::optional<core::Sha256Digest> slotDigest;
+    /// What the tries have left of the slot.
+    SlotState state = SlotState::Intact;
 };
 
 /// Says whether an installation may start.
-// uses-cert: stamp GOLD 69AE-F424-3744-1920
+// uses-cert: stamp GOLD 0254-5509-1978-0C4F
 class InstallPreconditions {
 public:
     /// Nothing, or the first condition that does not hold.
@@ -45,6 +52,8 @@ private:
     [[nodiscard]] static Verdict checkQuiet(const BoardFacts& board) noexcept;
     [[nodiscard]] static Verdict checkMeans(const BoardFacts& board) noexcept;
     [[nodiscard]] static Verdict checkHistory(
+        const InstallInputs& inputs) noexcept;
+    [[nodiscard]] static Verdict checkTries(
         const InstallInputs& inputs) noexcept;
 };
 

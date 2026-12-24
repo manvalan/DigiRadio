@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B217-0834-E4B1-B8E8
+// uses-cert: stamp-file GOLD DDA3-9169-5A17-3655
 /// @file
 /// Why the recovery image is not installed.
 #pragma once
@@ -57,7 +57,9 @@ enum class InstallRefusal : std::uint8_t {
     /// The flash could not be erased, written or read.
     Flash,
     /// The record of the installation could not be saved.
-    Record
+    Record,
+    /// The old image of the slot could not be kept, so nothing is erased.
+    Backup
 };
 
 }  // namespace recovery

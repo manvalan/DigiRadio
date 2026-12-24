@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 469A-553C-A216-523F
+// uses-cert: stamp-file GOLD D267-5B01-4FC4-6A47
 /// @file
 /// Host tests of the installer of the recovery image, one move at a time.
 
@@ -44,14 +44,18 @@ std::optional<InstallRefusal> run(RecoveryInstaller& installer)
 }
 
 /// A radio and the entry that offers the published image.
-// uses-cert: stamp GOLD CC55-9B7E-44ED-066B
+// uses-cert: stamp GOLD E919-9EC6-5207-36F6
 struct Bench {
     Radio radio;
     recovery::RecoveryEntry entry = entryOf(radio.source.published);
 
-    /// A fresh installer, as after a restart.
-    // uses-cert: stamp GOLD FB9F-912E-91A5-EE4E
-    RecoveryInstaller installer() { return {radio.ports(), entry}; }
+    /// A fresh installer, as after a restart, which empties the RAM.
+    // uses-cert: stamp GOLD CAE9-F859-4A4C-E079
+    RecoveryInstaller installer()
+    {
+        radio.backup.discard();
+        return {radio.ports(), entry};
+    }
 
     /// Runs a fresh installer to its end.
     // uses-cert: stamp GOLD 0F60-8A57-5E43-F6B9
@@ -186,43 +190,19 @@ TEST(RecoveryInstaller, RecordsASlotThatHoldsTheImageWithoutWritingIt)
     EXPECT_EQ(bench.recordedStage(), InstallStage::Done);
 }
 
-// uses-cert: stamp GOLD 1057-8588-38BF-3B52
-TEST(RecoveryInstaller, FailsAfterThreeTriesAndMakesNoFourth)
-{
-    Bench bench;
-    bench.radio.flash.breakDown();
-    for (std::uint8_t made = 1; made <= kAllAttempts; ++made) {
-        EXPECT_EQ(bench.restart(), InstallRefusal::Flash);
-        EXPECT_EQ(bench.tries(), made);
-    }
-    EXPECT_EQ(bench.recordedStage(), InstallStage::Failed);
-    const std::size_t written = bench.radio.flash.log().size();
-    auto installer = bench.installer();
-
-    const auto fourth = installer.tick();
-
-    ASSERT_FALSE(fourth.has_value());
-    EXPECT_EQ(fourth.error(), InstallRefusal::AttemptsExhausted);
-    EXPECT_EQ(installer.stage(), InstallStage::Failed);
-    EXPECT_EQ(bench.radio.flash.log().size(), written);
-}
-
-// uses-cert: stamp GOLD 783D-5E5D-6AAB-3042
-TEST(RecoveryInstaller, CountsTheTriesCutByAPowerLoss)
+// uses-cert: stamp GOLD 3EDE-2BCB-373E-6AAC
+TEST(RecoveryInstaller, GoesOnAfterThreeTriesCutOverAnErasedSlot)
 {
     Bench bench;
     for (std::uint8_t made = 0; made < kAllAttempts; ++made) {
         auto installer = bench.installer();
         tick(installer, kTicksBeforeErase + 1);
     }
-    const std::size_t written = bench.radio.flash.log().size();
 
-    EXPECT_EQ(bench.restart(), InstallRefusal::AttemptsExhausted);
+    EXPECT_EQ(bench.restart(), std::nullopt);
 
-    const Operation emptied = {Move::Erase, kNoBytes, kSector};
-    EXPECT_EQ(bench.radio.flash.log().size(), written + 1);
-    EXPECT_EQ(bench.radio.flash.log().back(), emptied);
-    EXPECT_EQ(bench.recordedStage(), InstallStage::Failed);
+    EXPECT_EQ(bench.tries(), kAllAttempts);
+    EXPECT_TRUE(bench.radio.flash.holds(bench.radio.source.published));
 }
 
 // uses-cert: stamp GOLD F20B-17E8-7CC3-DFAA
@@ -242,7 +222,7 @@ TEST(RecoveryInstaller, GivesANewDigestThreeNewTries)
     EXPECT_TRUE(bench.radio.flash.holds(bench.radio.source.published));
 }
 
-// uses-cert: stamp GOLD C75C-332D-F134-86B6
+// uses-cert: stamp GOLD 6FB1-4069-C192-CC0F
 TEST(RecoveryInstaller, NeverSaysDoneForASlotThatReadsBackWrong)
 {
     Bench bench;
@@ -254,7 +234,7 @@ TEST(RecoveryInstaller, NeverSaysDoneForASlotThatReadsBackWrong)
 
     ASSERT_FALSE(checked.has_value());
     EXPECT_EQ(checked.error(), InstallRefusal::Digest);
-    EXPECT_EQ(installer.stage(), InstallStage::Idle);
+    EXPECT_EQ(installer.stage(), InstallStage::Retrying);
     EXPECT_EQ(bench.recordedStage(), InstallStage::Erasing);
     EXPECT_TRUE(bench.radio.source.buffer.empty());
 }
@@ -354,7 +334,7 @@ TEST(RecoveryInstaller, RecordsTheEndAgainAfterARecordThatFailed)
     EXPECT_EQ(bench.recordedStage(), InstallStage::Done);
 }
 
-// uses-cert: stamp GOLD 71E4-B74E-37C6-238F
+// uses-cert: stamp GOLD E73E-4EE3-E693-C646
 TEST(RecoveryInstaller, ReadsTheSlotEmptyAfterEveryFailedReadBack)
 {
     Bench bench;
@@ -369,7 +349,7 @@ TEST(RecoveryInstaller, ReadsTheSlotEmptyAfterEveryFailedReadBack)
             << static_cast<int>(made);
         EXPECT_EQ(bench.tries(), made);
     }
-    EXPECT_EQ(bench.recordedStage(), InstallStage::Failed);
+    EXPECT_EQ(bench.recordedStage(), InstallStage::Erasing);
 }
 
 // uses-cert: stamp GOLD B143-730F-38DA-2366
@@ -387,13 +367,13 @@ TEST(RecoveryInstaller, ErasesTheFirstSectorOfAnImageThatReadsBackWrong)
     EXPECT_EQ(bench.radio.flash.describe(), boot::SlotContent::Empty);
 }
 
-// uses-cert: stamp GOLD 496C-9BAD-17E2-63C2
+// uses-cert: stamp GOLD 77E0-817B-E5C6-8A66
 TEST(RecoveryInstaller, ReadsTheSlotEmptyAfterAFirstSectorThatFailed)
 {
     Bench bench;
     auto installer = bench.installer();
     tick(installer, kTicksUntilSealed - 1);
-    bench.radio.flash.breakDown();
+    bench.radio.flash.broken = true;
 
     ASSERT_FALSE(installer.tick().has_value());
 

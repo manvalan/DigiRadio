@@ -1,13 +1,15 @@
-// uses-cert: stamp-file GOLD A7FD-BCCC-6C46-D723
+// uses-cert: stamp-file GOLD 8853-36C9-C1BF-3B79
 /// @file
 /// What is remembered of an installation across restarts.
 #pragma once
 
 #include <cstdint>
+#include <optional>
 
 #include "core/bounded.hpp"
 #include "core/ids.hpp"
 #include "recovery/recovery_constants.hpp"
+#include "recovery/recovery_entry.hpp"
 
 namespace recovery {
 
@@ -16,6 +18,7 @@ using InstallAttempts = core::Bounded<std::uint8_t, InstallAttemptsRange>;
 
 /// Where an installation is. In the record of a try that has not ended,
 /// Verified says the slot is untouched and Erasing that it was touched.
+/// Restoring and Retrying are never recorded.
 enum class InstallStage : std::uint8_t {
     /// Nothing started.
     Idle,
@@ -35,12 +38,25 @@ enum class InstallStage : std::uint8_t {
     Recording,
     /// The slot holds the image.
     Done,
-    /// Every try failed.
-    Failed
+    /// Every try failed; the slot holds what it held before.
+    Failed,
+    /// The old image is being written back after the last try.
+    Restoring,
+    /// The slot is touched: another try comes after a wait.
+    Retrying
+};
+
+/// The file a slot held before its first erase.
+// uses-cert: stamp GOLD 2823-8074-D905-C2EC
+struct OldImage {
+    /// Bytes of the file.
+    ImageSize size;
+    /// SHA-256 of the file.
+    core::Sha256Digest digest;
 };
 
 /// The record of the installation of one digest.
-// uses-cert: stamp GOLD 8B29-F1E5-A358-ADBF
+// uses-cert: stamp GOLD 251C-CF8F-0263-9FE4
 struct InstallRecord {
     /// The image being installed.
     core::Sha256Digest digest;
@@ -48,6 +64,8 @@ struct InstallRecord {
     InstallAttempts attempts;
     /// Where the last try is.
     InstallStage stage;
+    /// What the slot held before it was touched, if it held an image.
+    std::optional<OldImage> previous = std::nullopt;
 };
 
 }  // namespace recovery

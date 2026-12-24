@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AA04-8EFC-8C98-DE51
+// uses-cert: stamp-file GOLD CD7F-8D88-FD92-FA28
 /// @file
 /// Port to the flash of the slot the recovery image goes to.
 #pragma once
@@ -34,7 +34,7 @@ enum class SlotFlashError : std::uint8_t { Failed };
 
 /// The slot that is written. The concrete port is bound to one slot and
 /// refuses the running one.
-// uses-cert: stamp GOLD 2C49-0A6A-968B-140B
+// uses-cert: stamp GOLD EBF7-112E-132D-2C37
 class ISlotFlash {
 public:
     /// Nothing, or why the operation failed.
@@ -49,6 +49,10 @@ public:
     /// Writes the bytes into an erased place.
     [[nodiscard]] virtual Result write(
         SlotOffset at, std::span<const std::byte> data) = 0;
+
+    /// Fills the buffer with the bytes at that place.
+    [[nodiscard]] virtual Result read(SlotOffset at,
+                                      std::span<std::byte> into) const = 0;
 
     /// SHA-256 of the first bytes of the slot, as many as the length says:
     /// the digest of the file, byte for byte.
