@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2687-54C9-3396-934D
+// uses-cert: stamp-file GOLD 4E32-D568-CCC4-6DF2
 /// @file
 /// Host tests of the "recovery" section of the health card.
 
@@ -109,4 +109,16 @@ TEST(RecoverySectionTest, HealthAnswerContainsTheSection)
               std::string::npos)
         << response.body;
     EXPECT_TRUE(api::JsonReader::parse(response.body).has_value());
+}
+
+/// Before the installer has moved: idle, nothing stopped, slot not read.
+// uses-cert: stamp GOLD 96B0-2694-3D09-4D36
+TEST(RecoverySectionTest, ReportsTheInstallationNotStarted)
+{
+    const boot::SafeReturnStatusCell cell;
+    const boot::InstallStatusCell install;
+    const boot::RecoverySection section{cell, kNothingCounted, install};
+    EXPECT_EQ(section.renderValue().value().text(),
+              "{\"safe_return\":\"ok\",\"brownout_count\":null,"
+              "\"stage\":\"idle\",\"last\":null,\"slot\":\"unknown\"}");
 }

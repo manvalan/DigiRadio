@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 86F2-1074-A202-1F6C
+// uses-cert: stamp-file GOLD FC97-82D1-A60E-D3CF
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -51,6 +51,7 @@
 #include "net_shell/api_server.hpp"
 #include "net_shell/idf_work_signal.hpp"
 #include "net_shell/long_worker_task.hpp"
+#include "upkeep_side.hpp"
 #include "boot_shell/idf_deferring_api.hpp"
 #include "net_shell/idf_mdns_api.hpp"
 #include "api/audio_endpoint.hpp"
@@ -357,22 +358,6 @@ struct NotComposed {
     composition::NoSlideStore slide;
 };
 
-/// The worker that completes the long routes and the way a request waits
-/// for it.
-// uses-cert: stamp GOLD E5B3-172A-D535-CAD3
-struct LongSide {
-    /// Builds the worker over the board tasks; it starts with the API.
-    LongSide(boot_shell::IEspTaskApi& tasks,
-             const boot::IRunCondition& run) noexcept;
-
-    /// Wakes the worker.
-    net_shell::IdfWorkSignal signal;
-    /// The task of the long work.
-    net_shell::LongWorkerTask worker;
-    /// Holds a request while it is completed.
-    boot_shell::IdfDeferringApi deferring;
-};
-
 /// GET /api/diag and what it reads.
 // uses-cert: stamp GOLD F885-26F6-E780-EC20
 struct DiagRoute {
@@ -439,7 +424,7 @@ struct ApiSide {
 
 /// What the services read of the start: the network stack, the analog gate
 /// and the Bluetooth speaker.
-// uses-cert: stamp GOLD 9954-1896-68A6-D238
+// uses-cert: stamp GOLD 1E34-08D6-A934-F35F
 struct ServicesViews {
     /// Whether the network stack started.
     const boot::NetworkStackStatusCell& stack;
@@ -453,41 +438,8 @@ struct ServicesViews {
     BtPorts bluetooth;
     /// Where the power monitor publishes.
     power::PowerStatusCell& power;
-};
-
-/// The announcement of the board on the local network, tried again at a slow
-/// pace until it succeeds.
-// uses-cert: stamp GOLD CC15-18EE-0B26-7BC3
-struct MdnsSide {
-    /// Builds the announcement over the status of the network stack.
-    explicit MdnsSide(const boot::NetworkStackStatusCell& stack) noexcept;
-
-    /// The mDNS responder.
-    net_shell::IdfMdnsApi api;
-    /// The station address the name is made of.
-    composition::IdfStaMac mac;
-    /// Announces once the stack runs.
-    composition::MdnsPeriodic announcement;
-    /// Spaces the attempts of the announcement.
-    boot::ThrottledPeriodic paced;
-};
-
-/// The slow works of the services loop that are not of the services: the
-/// announcement and the read of the release site, with the long worker that
-/// runs it and the long routes.
-// uses-cert: stamp GOLD 2214-662A-E3BD-63D1
-struct UpkeepSide {
-    /// Builds them; starts nothing.
-    UpkeepSide(const ServicesParts& parts, const ServicesViews& views);
-
-    /// The announcement on the local network.
-    MdnsSide mdns;
-    /// The worker of the long routes and of the read of the site.
-    LongSide longWork;
-    /// Submits the read while the image is on trial and the network is up.
-    composition::SiteReadPeriodic siteRead;
-    /// The announcement, then the read.
-    boot::PeriodicPair work;
+    /// What the installer of the recovery image takes of the start.
+    RecoveryViews recovery;
 };
 
 /// The services task, the power side and the loop it ticks, and the

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ED52-2633-D0E6-7A7B
+// uses-cert: stamp-file GOLD 6935-FAFA-B577-4D59
 /// @file
 /// Member and value names of the "recovery" health section.
 #pragma once
@@ -22,5 +22,16 @@ constexpr char kRecoverySafeReturnFailed[] = "failed";
 
 /// The safe image is needed and cannot be had: the board is in minimal mode.
 constexpr char kRecoverySafeReturnMinimal[] = "minimal_mode";
+
+/// Members with the installation of the recovery image.
+constexpr char kRecoveryStageField[] = "stage";
+constexpr char kRecoveryLastField[] = "last";
+constexpr char kRecoverySlotField[] = "slot";
+
+/// The stage before the installer has moved.
+constexpr char kRecoveryStageIdle[] = "idle";
+
+/// The slot before it has been read.
+constexpr char kRecoverySlotUnknown[] = "unknown";
 
 }  // namespace boot

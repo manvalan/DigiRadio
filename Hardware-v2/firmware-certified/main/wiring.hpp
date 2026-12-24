@@ -290,7 +290,7 @@ struct Bluetooth {
 
 /// HTTP side: the bridge the health route reads through, the three endpoints
 /// and the server that serves them.
-// uses-cert: stamp GOLD 495D-40D2-BE16-39E0
+// uses-cert: stamp GOLD AF0A-8131-F9DA-6878
 struct Web {
     /// Builds the endpoints and the server over the radio seams and the
     /// foundations: persistence, the roaming whose update state wraps the
