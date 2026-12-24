@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D001-7CC2-159C-DAC1
+// uses-cert: stamp-file GOLD EBE3-9D7C-0D17-A549
 // The elements of the page. Every text from the site or the radio goes in
 // as textContent.
 "use strict";
@@ -110,10 +110,11 @@
     }
 
     // The one final screen, and what is left to press.
-    // uses-cert: stamp GOLD 1688-14A8-2F56-AFA7
+    // uses-cert: stamp GOLD 336F-9E9E-622E-44A3
     result(result) {
       this.leaving = false;
       this.at("warning").className = "box";
+      this.at("warning").textContent = keepOpenText;
       this.say("");
       this.at("result").textContent = result.message;
       this.show("result");

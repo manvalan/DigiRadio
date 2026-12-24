@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 54CC-4415-A8A4-73E4
+// uses-cert: stamp-file GOLD E37C-05CC-5C9B-77BA
 // The served file: built from its sources, self-contained.
 "use strict";
 const test = require("node:test");
@@ -251,7 +251,18 @@ test("the screen: a version that is not approved", async () => {
   assert.strictEqual(world.log.filter((e) => e.method === "POST").length, 0);
 });
 
-// uses-cert: stamp GOLD 9506-A80F-8888-E76D
+test("the screen: the warning of the departure goes with the result",
+  // uses-cert: stamp GOLD 9301-D101-F319-F210
+  () => {
+    const DR = require("./load.js")();
+    const view = new DR.View(fakePage());
+    view.away();
+    view.result({ status: "joinAp", message: "" });
+    assert.doesNotMatch(view.at("warning").textContent, /manca circa/);
+    assert.strictEqual(view.at("warning").className, "box");
+  });
+
+// uses-cert: stamp GOLD C107-A6FA-BE6E-3FAA
 test("the screen: what stays after each result", () => {
   const DR = require("./load.js")();
   const view = new DR.View(fakePage());
@@ -259,7 +270,7 @@ test("the screen: what stays after each result", () => {
   const shown = (result) => {
     view.result({ message: "", ...result });
     return ["install", "resume", "save", "warning", "rescue"]
-      // uses-cert: stamp GOLD 8C1B-0013-92F2-D969
+      // uses-cert: stamp GOLD F5BA-5CCC-3A15-8ECF
       .filter((id) => !view.at(id).hidden).join(" ");
   };
   assert.strictEqual(shown({ status: "joinAp" }),
