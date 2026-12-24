@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AD4D-BA08-D82B-0B66
+// uses-cert: stamp-file GOLD E07C-7B09-FC34-54C4
 /// @file
 /// POST /api/tuner/tune, /api/tuner/play and /api/tuner/seek.
 
@@ -301,6 +301,35 @@ TEST_F(TunerCommandEndpointTest, ABadBodyDoesNotStart)
     expectRefused(play, "", "invalid_json");
 
     EXPECT_EQ(listen.start.calls.starts, 0U);
+}
+
+/// A channel that may not switch on keeps the answer of a tuner off.
+// uses-cert: stamp GOLD 256D-4B36-C5C0-89E7
+TEST_F(TunerCommandEndpointTest, ADeniedStartAnswersAnalogOff)
+{
+    listen.start.answer = std::unexpected(platform::PlatformError::Denied);
+
+    const auto response =
+        tune.handle(requestOf(HttpMethod::Post, kTuneBody));
+
+    EXPECT_EQ(response.status, boot::HttpStatus::ServiceUnavailable);
+    EXPECT_EQ(response.body, R"({"status":"error","reason":"analog_off"})");
+    EXPECT_EQ(tuner.calls.mutations, 0U);
+}
+
+/// Without AnalogOn the command goes on as before and is not listened.
+// uses-cert: stamp GOLD 37A8-10B3-E09B-A88F
+TEST_F(TunerCommandEndpointTest, WithoutAnalogOnTheCommandGoesOnAsBefore)
+{
+    listen.gate.answer = commands::Verdict::Denied;
+
+    const auto response =
+        play.handle(requestOf(HttpMethod::Post, kPlayBody));
+
+    EXPECT_EQ(response.status, boot::HttpStatus::Ok);
+    EXPECT_EQ(listen.gate.asked, commands::CommandId::AnalogOn);
+    EXPECT_EQ(listen.start.calls.starts, 0U);
+    EXPECT_EQ(listen.start.calls.listens, 0U);
 }
 
 }  // namespace

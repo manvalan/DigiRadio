@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FF57-D224-9B7C-90ED
+// uses-cert: stamp-file GOLD 3F1B-4153-0C33-C887
 /// @file
 /// Turns a person's command or stored preference into command tokens.
 #pragma once
@@ -28,10 +28,21 @@ enum class PresetReason : std::uint8_t {
 /// The command layer: the only code that can create command tokens. The HTTP
 /// and BLE front ends ask for a person's commands; the composition and the
 /// alarms ask for the stored preference, which the policy must allow. It
-/// keeps no state.
-// uses-cert: stamp GOLD 52EF-F504-CA38-045A
+/// keeps no state of its own.
+// uses-cert: stamp GOLD 73A4-23E4-843B-B3F3
 class CommandDispatcher {
 public:
+    /// A dispatcher that stores nothing when a person switches off.
+    CommandDispatcher() = default;
+
+    /// Stores the preference Off in it when a person switches the analog
+    /// domain off; it must outlive the dispatcher.
+    // uses-cert: stamp GOLD F56C-EC44-B04B-A633
+    explicit CommandDispatcher(power::IAnalogPreference& preference) noexcept
+        : preference_{&preference}
+    {
+    }
+
     /// The token of a command that arrived on the channel, or nothing when
     /// the rule table does not allow it there.
     [[nodiscard]] std::optional<platform::ExplicitCommand> token(
@@ -40,6 +51,8 @@ public:
     /// Runs AnalogOn or AnalogOff on the control. Any other command is
     /// BadArgument, and one the channel does not allow is Denied; neither
     /// touches the control. Otherwise the answer of the control is returned.
+    /// A successful AnalogOff also stores the preference Off, when it is not
+    /// already, so the radio stays off at the next start.
     [[nodiscard]] platform::PlatformStatus handleAnalog(
         CommandId id, Channel channel, power::IAnalogControl& control,
         core::Instant<core::ms> now) const;
@@ -68,6 +81,13 @@ public:
     [[nodiscard]] std::optional<platform::ExplicitCommand> presetToken(
         const power::IAnalogAutoPolicy& policy, PresetReason reason,
         core::Instant<core::ms> now) const;
+
+private:
+    /// Stores the preference Off for this person's command, only on change.
+    void keepOff(const platform::ExplicitCommand& command) const;
+
+    /// Where the choice to stay off is kept; none without it.
+    power::IAnalogPreference* preference_{nullptr};
 };
 
 }  // namespace commands

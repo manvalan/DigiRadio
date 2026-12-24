@@ -1,7 +1,6 @@
-// uses-cert: stamp-file GOLD 3BBD-3DAE-92D6-199D
+// uses-cert: stamp-file GOLD B771-B1B2-BE8C-F8BB
 /// @file
-/// Construction of the boot path groups, in dependency order, and the start
-/// of the boot once every group exists.
+/// The boot path groups, built in dependency order, and the start of the boot.
 
 #include "wiring.hpp"
 
@@ -279,12 +278,12 @@ Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation)
 
 /// The stores read and write through the NVS seam; the side is built over
 /// the platform drivers and touches nothing until the start.
-// uses-cert: stamp GOLD 7025-F2FE-FC27-738E
+// uses-cert: stamp GOLD EE0B-D53E-A65D-08E8
 PowerStores::PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs,
                          power::PowerStatusCell& cell)
     : fitment(nvs),
       preference(nvs),
-      dispatcher(),
+      dispatcher(preference),
       side(composition::PowerParts{.charger = platform.charge.charger,
                                    .limit = platform.charge.limit,
                                    .gauge = platform.charge.gauge,
@@ -300,12 +299,14 @@ PowerStores::PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs,
 }
 
 /// The task beats in the link monitor and ticks the power side.
-// uses-cert: stamp GOLD 3283-E719-8C0F-1231
+// uses-cert: stamp GOLD 79FA-B72B-5CB4-244C
 Services::Services(const ServicesParts& parts, const ServicesViews& views)
     : power(parts.platform, parts.storage.nvs, views.power),
       upkeep(parts, views),
       audio(parts, views.analog, upkeep.work),
-      loop(power.side, audio.loop),
+      loop(power.side, audio.loop,
+           {parts.link.clock, audio.services.library.playback,
+            power.dispatcher, power.side.control(), power.preference}),
       task(parts.link.tasks,
            boot_shell::PeriodicParts{loop.work, parts.link.monitor,
                                      parts.link.clock, parts.link.delay,
@@ -319,7 +320,7 @@ Services::Services(const ServicesParts& parts, const ServicesViews& views)
           PlayPorts{audio.ports.tuner, audio.ports.audio, radio.scan,
                     audio.dsp.exchange.meters.port,
                     stationPortsOf(audio, parts.link.clock),
-                    views.bluetooth},
+                    views.bluetooth, loop.listening.starter},
           ApiStart{views.system, upkeep.longWork})
 {
 }
@@ -384,8 +385,7 @@ ServicesViews servicesViews(Foundations& base, Web& web, Seams& seams)
 
 }  // namespace
 
-/// Builds the groups in the order they depend on each other; the health
-/// reads the preference of the power side, built after it.
+/// Builds the groups in dependency order; the health reads the preference.
 // uses-cert: stamp GOLD F817-1EA8-D35F-A64A
 Board::Board()
     : base(seams),

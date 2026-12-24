@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 20DD-D237-515F-3135
+// uses-cert: stamp-file GOLD 86F2-1074-A202-1F6C
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -270,7 +270,7 @@ struct TunerRoutes {
 };
 
 /// The ports the playing routes reach: the tuner and the DSP.
-// uses-cert: stamp GOLD F672-F23C-7B04-B32E
+// uses-cert: stamp GOLD 40EB-510F-06CA-AD2E
 struct PlayPorts {
     /// The tuner; Unavailable until the radio exists.
     api::ITunerControl& tuner;
@@ -284,8 +284,8 @@ struct PlayPorts {
     StationPorts stations;
     /// The Bluetooth speaker.
     BtPorts bluetooth;
-    /// The start of listening of the tune, play and recall routes.
-    api::ListenPorts listen;
+    /// What a listening route asks before it tunes or plays.
+    api::IListenStart& listen;
 };
 
 /// The station ports over the parts of the audio side: its stations, its

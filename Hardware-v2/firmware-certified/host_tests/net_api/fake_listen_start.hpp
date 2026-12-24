@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 44A0-B3E1-8925-ABE2
+// uses-cert: stamp-file GOLD 144B-1E54-A02C-AA4E
 /// @file
 /// Fake of the start of listening, and the ports the routes take over it.
 #pragma once
@@ -9,6 +9,7 @@
 
 #include "api/listen_answers.hpp"
 #include "api/listen_start.hpp"
+#include "endpoint_test_support.hpp"
 #include "fake_analog_ports.hpp"
 
 namespace api_test {
@@ -57,15 +58,17 @@ public:
     }
 };
 
-/// A fake start, its clock and the ports of the routes over them.
-// uses-cert: stamp GOLD 0E14-66E5-E20C-D441
+/// A fake start, its clock, its gate and the ports of the routes over them.
+// uses-cert: stamp GOLD 1CD7-701A-B10E-08E3
 struct ListenWorld {
     /// The start of listening.
     FakeListenStart start;
     /// The time of the commands.
     FakeClock clock;
+    /// The gate asked for AnalogOn.
+    FakeCommandGate gate;
     /// What the routes take.
-    api::ListenPorts ports{start, clock};
+    api::ListenPorts ports{start, clock, gate};
 };
 
 }  // namespace api_test

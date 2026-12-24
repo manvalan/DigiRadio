@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B40A-4657-E8A2-333F
+// uses-cert: stamp-file GOLD 5503-3F25-FE0F-443F
 /// @file
 /// Host tests of the command dispatcher.
 
@@ -282,4 +282,48 @@ TEST(CommandDispatcher, CutsTheAnalogForTheBatteryOnly)
     EXPECT_EQ(control.ons, 0);
     EXPECT_EQ(control.source, platform::CommandSource::BatteryGuard);
     EXPECT_FALSE(platform::isPersonCommand(control.source));
+}
+
+// A person who switches off stays off at the next start.
+// uses-cert: stamp GOLD 9487-7A7E-06FD-EED9
+TEST(CommandDispatcher, APersonsAnalogOffStoresThePreferenceOff)
+{
+    power_test::FakeAnalogPreference preference;
+    preference.value = power::AutoPreference::On;
+    FakeAnalogControl control;
+
+    ASSERT_TRUE(CommandDispatcher{preference}.handleAnalog(
+        CommandId::AnalogOff, Channel::Ble, control, kNow));
+
+    EXPECT_EQ(preference.value, power::AutoPreference::Off);
+    EXPECT_EQ(preference.source, platform::CommandSource::Ble);
+    EXPECT_EQ(preference.writes, 1);
+}
+
+// uses-cert: stamp GOLD 7195-B230-89E6-1099
+TEST(CommandDispatcher, AnalogOffWithThePreferenceOffWritesNothing)
+{
+    power_test::FakeAnalogPreference preference;
+    FakeAnalogControl control;
+
+    ASSERT_TRUE(CommandDispatcher{preference}.handleAnalog(
+        CommandId::AnalogOff, Channel::Http, control, kNow));
+
+    EXPECT_EQ(preference.writes, 0);
+}
+
+// uses-cert: stamp GOLD 4923-E921-0278-D210
+TEST(CommandDispatcher, OnlyAPersonsOffTouchesThePreference)
+{
+    power_test::FakeAnalogPreference preference;
+    preference.value = power::AutoPreference::On;
+    const CommandDispatcher dispatcher{preference};
+    FakeAnalogControl control;
+
+    ASSERT_TRUE(dispatcher.handleAnalog(CommandId::AnalogOn, Channel::Http,
+                                        control, kNow));
+    ASSERT_TRUE(dispatcher.cutAnalogForBattery(control));
+
+    EXPECT_EQ(preference.value, power::AutoPreference::On);
+    EXPECT_EQ(preference.writes, 0);
 }

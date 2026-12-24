@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4522-D56F-2704-6799
+// uses-cert: stamp-file GOLD 51AC-0AB4-9203-F920
 /// @file
 /// U3 without a filesystem: read by hand through its pads at the boot and
 /// in the services loop, for the flash_u3 check. No SPI3 and no esp_flash.
@@ -8,6 +8,7 @@
 #include "core/monotonic_clock.hpp"
 #include "diag_board/flash_u3_check.hpp"
 #include "diag_board/u3_watch.hpp"
+#include "listen_side.hpp"
 #include "storage/u3_reader.hpp"
 #include "storage_shell/idf_u3_bit_bang.hpp"
 
@@ -34,14 +35,17 @@ struct U3Side final : public core::IPeriodic {
 };
 
 /// What the services task ticks, and U3 that is one of its steps.
-// uses-cert: stamp GOLD 837C-DF02-C7B3-2029
+// uses-cert: stamp GOLD 560F-876B-F7EA-4B02
 struct ServicesLoop {
-    /// Builds the loop; starts nothing. The power side and the audio loop
-    /// must outlive it.
-    ServicesLoop(core::IPeriodic& power, core::IPeriodic& audio) noexcept;
+    /// Builds the loop; starts nothing. The power side, the audio loop and
+    /// the parts of the listening side must outlive it.
+    ServicesLoop(core::IPeriodic& power, core::IPeriodic& audio,
+                 const ListenSideParts& listen) noexcept;
 
     /// U3, read by hand.
     U3Side u3;
+    /// The switch-on by listening, one of the steps.
+    ListenSide listening;
     /// The steps of the loop, all ticked in order at every period. The list
     /// is written in the constructor: add a step there, as one more entry.
     boot::PeriodicList work;
