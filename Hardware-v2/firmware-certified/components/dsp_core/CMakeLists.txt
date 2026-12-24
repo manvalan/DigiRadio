@@ -10,6 +10,7 @@ idf_component_register(SRCS
     "src/headroom_rule.cpp"
     "src/routing_matrix.cpp"
     "src/eq_curve.cpp"
+    "src/eq_designer.cpp"
     "src/eq_preset.cpp"
     "src/factory_presets.cpp"
     "src/preset_book.cpp"
