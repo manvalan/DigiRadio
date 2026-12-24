@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E50D-A346-F973-A9D3
+// uses-cert: stamp-file GOLD 2232-40D9-E072-CB96
 /// @file
 /// The lock of the files and the published state of the volume, shared by
 /// the service and the file ports so that a format never meets a file call.
@@ -15,7 +15,7 @@ namespace storage {
 
 /// One lock for every call that reaches the volume, and the state that
 /// tells whether the volume may be reached. Safe between tasks.
-// uses-cert: stamp GOLD 56F3-BF98-DD54-BEF1
+// uses-cert: stamp GOLD 24C1-922A-849E-8444
 class FsAccess {
 public:
     /// Holds the lock of the volume until the result goes.
@@ -34,6 +34,13 @@ public:
     [[nodiscard]] bool formatting() const
     {
         return box_.read().state == FsState::Formatting;
+    }
+
+    /// Whether a volume is mounted and no format runs.
+    // uses-cert: stamp GOLD AF2F-1182-01B4-9207
+    [[nodiscard]] bool mounted() const
+    {
+        return box_.read().state == FsState::Mounted;
     }
 
     /// The result of a file call, with the volume marked when it failed
