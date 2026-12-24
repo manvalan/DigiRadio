@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0DDB-E7D9-3367-468E
+// uses-cert: stamp-file GOLD 8C25-A46A-70BA-7DD8
 /// @file
 /// The feature each route table stands for, and the features the composition
 /// registered, so that a client learns what the radio serves.
@@ -35,14 +35,15 @@ enum class Feature : std::uint8_t {
     Speaker,
     Page,
     Update,
-    Battery
+    Battery,
+    Mixer
 };
 
 /// The name of each feature, indexed by its value.
 constexpr auto kFeatureNames = std::to_array<std::string_view>(
     {"tuner", "stations", "audio", "diag", "analog", "wifi", "system",
      "timer", "clock", "radio_tools", "dsp", "bluetooth", "speaker",
-     "page", "update", "battery"});
+     "page", "update", "battery", "mixer"});
 
 /// Same path and method.
 // uses-cert: stamp GOLD 31B4-EE96-7FF2-1822
@@ -106,6 +107,41 @@ constexpr auto kSpeakerRoutes = speakerRows();
 /// The routes of the feature "bluetooth".
 constexpr auto kOtherBluetoothRoutes = otherBluetoothRows();
 
+/// True for a row of the mixer screen of the app.
+// uses-cert: stamp GOLD F5DE-8CE8-8BC0-1831
+[[nodiscard]] constexpr bool isMixerRow(const ApiRoute& route)
+{
+    return std::string_view(route.path) == kAudioMixerPath;
+}
+
+/// How many rows of the DSP table are the mixer's.
+constexpr auto kMixerRowCount = static_cast<std::size_t>(
+    std::ranges::count_if(kDspRoutes, isMixerRow));
+
+/// The mixer rows of the DSP table.
+// uses-cert: stamp GOLD A108-518E-ED09-FD4E
+[[nodiscard]] constexpr auto mixerRows()
+{
+    std::array<ApiRoute, kMixerRowCount> rows{};
+    std::ranges::copy_if(kDspRoutes, rows.begin(), isMixerRow);
+    return rows;
+}
+
+/// The rows of the DSP table that are not the mixer's.
+// uses-cert: stamp GOLD EB77-953B-5F5D-D77B
+[[nodiscard]] constexpr auto otherDspRows()
+{
+    std::array<ApiRoute, kDspRoutes.size() - kMixerRowCount> rows{};
+    std::ranges::remove_copy_if(kDspRoutes, rows.begin(), isMixerRow);
+    return rows;
+}
+
+/// The routes of the mixer screen: the feature "mixer".
+constexpr auto kMixerRoutes = mixerRows();
+
+/// The routes of the DSP table that belong to the feature "dsp".
+constexpr auto kOtherDspRoutes = otherDspRows();
+
 /// One route table and its feature.
 // uses-cert: stamp GOLD 3C76-51E3-2B70-8D31
 struct RouteGroup {
@@ -115,7 +151,8 @@ struct RouteGroup {
     std::span<const ApiRoute> routes;
 };
 
-/// Every route table; the two of Bluetooth are split by feature.
+/// Every route table; those of Bluetooth and of the DSP are split by
+/// feature.
 constexpr auto kRouteGroups = std::to_array<RouteGroup>({
     {Feature::Tuner, kTunerRoutes},
     {Feature::Audio, kAudioRoutes},
@@ -128,7 +165,8 @@ constexpr auto kRouteGroups = std::to_array<RouteGroup>({
     {Feature::Timer, kSleepAlarmRoutes},
     {Feature::Clock, kClockRoutes},
     {Feature::RadioTools, kRadioRoutes},
-    {Feature::Dsp, kDspRoutes},
+    {Feature::Dsp, kOtherDspRoutes},
+    {Feature::Mixer, kMixerRoutes},
     {Feature::Dsp, kDspEepromRoutes},
     {Feature::Speaker, kSpeakerRoutes},
     {Feature::Bluetooth, kOtherBluetoothRoutes},
