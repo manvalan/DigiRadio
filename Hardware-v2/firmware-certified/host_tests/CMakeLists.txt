@@ -4331,3 +4331,17 @@ target_include_directories(chip_identity_source_tests PRIVATE diag_core
 target_link_libraries(chip_identity_source_tests PRIVATE composition net_api
   GTest::gtest_main)
 add_test(NAME chip_identity_source_tests COMMAND chip_identity_source_tests)
+
+# ---- installer of the recovery image (immagine-di-recupero.md, 5) ----
+add_library(recovery_core
+  ../components/recovery_core/src/digest_hex.cpp
+  ../components/recovery_core/src/image_url.cpp
+  ../components/recovery_core/src/recovery_entry.cpp)
+target_include_directories(recovery_core PUBLIC
+  ../components/recovery_core/include)
+target_link_libraries(recovery_core PUBLIC core boot_core)
+
+add_executable(recovery_entry_tests recovery_core/recovery_entry_tests.cpp)
+target_link_libraries(recovery_entry_tests PRIVATE recovery_core
+  GTest::gtest_main)
+add_test(NAME recovery_entry_tests COMMAND recovery_entry_tests)

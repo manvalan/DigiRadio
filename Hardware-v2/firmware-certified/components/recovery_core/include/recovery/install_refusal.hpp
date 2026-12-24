@@ -1,0 +1,56 @@
+// uses-cert: stamp-file GOLD DBB9-5566-6537-2AC1
+/// @file
+/// Why the recovery image is not installed.
+#pragma once
+
+#include <cstdint>
+
+namespace recovery {
+
+/// The first rule that stops an installation.
+enum class InstallRefusal : std::uint8_t {
+    /// The address is not a file of the release folder of the site.
+    BadUrl,
+    /// The text is not 64 lowercase hexadecimal digits.
+    BadDigest,
+    /// The image is empty, or not as long as the entry says.
+    BadSize,
+    /// The image is larger than a slot.
+    TooBig,
+    /// The digest of the image is not in the approved list.
+    NotListed,
+    /// The running image is on trial or the listening hour is open.
+    NotConfirmed,
+    /// The analog section is on.
+    AudioOn,
+    /// An update or an upload is running.
+    OtaBusy,
+    /// The battery is low and nothing feeds the board.
+    PowerLow,
+    /// The network is down.
+    NoNetwork,
+    /// The radio is passing to the safe image.
+    SafeSwitchInProgress,
+    /// This image was installed already.
+    AlreadyInstalled,
+    /// Every try allowed for this digest has failed.
+    AttemptsExhausted,
+    /// The other slot holds a production image.
+    TargetProduction,
+    /// The slot to write is running, or the slots cannot be read.
+    TargetRunning,
+    /// The image could not be downloaded.
+    Download,
+    /// The bytes do not have the digest of the entry.
+    Digest,
+    /// The bytes are not an application image.
+    NotApp,
+    /// The image lacks the marker of a recovery image.
+    NotSafe,
+    /// The flash could not be erased, written or read.
+    Flash,
+    /// The record of the installation could not be saved.
+    Record
+};
+
+}  // namespace recovery
