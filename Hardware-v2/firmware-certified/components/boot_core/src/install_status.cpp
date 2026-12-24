@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 26B4-D61E-1E49-BE8E
+// uses-cert: stamp-file GOLD C5B5-68FA-B554-200E
 /// @file
 /// The status, copied whole under one lock.
 
@@ -14,6 +14,38 @@ static_assert(kRecoveryStageNames.size() ==
               std::to_underlying(InstallStage::Retrying) + 1);
 static_assert(kRecoverySlotNames.size() ==
               std::to_underlying(CardSlot::Safe) + 1);
+
+namespace {
+
+/// True where the slot is touched and not yet proven whole again.
+// uses-cert: stamp GOLD 52C6-8D4E-09EA-EAB7
+bool isSlotInDoubt(InstallStage stage) noexcept
+{
+    switch (stage) {
+    case InstallStage::Idle:
+    case InstallStage::Fetching:
+    case InstallStage::Verified:
+    case InstallStage::Done:
+    case InstallStage::Failed:
+        return false;
+    default:
+        return true;
+    }
+}
+
+}  // namespace
+
+// uses-cert: stamp GOLD 3364-0AEE-BD40-BE88
+std::optional<bool> InstallStatus::safeImageStands() const noexcept
+{
+    if (isSlotInDoubt(stage)) {
+        return false;
+    }
+    if (slot == CardSlot::Unknown) {
+        return std::nullopt;
+    }
+    return slot == CardSlot::Safe;
+}
 
 // uses-cert: stamp GOLD 1FC3-D38B-33CE-D98C
 std::string_view nameOf(InstallStage stage) noexcept

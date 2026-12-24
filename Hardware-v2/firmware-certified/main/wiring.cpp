@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E601-DBE2-B9F3-8A69
+// uses-cert: stamp-file GOLD C13F-488F-F566-E384
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -46,7 +46,7 @@ boot_shell::LiveSources liveSources(const SupervisionParts& parts)
 
 /// Records of the health: guard, history, slots, image state and what the
 /// start published.
-// uses-cert: stamp GOLD 936C-435D-A572-09E4
+// uses-cert: stamp GOLD 5A62-D9D9-39B7-C3D5
 boot_shell::RecordSources recordSources(
     const SupervisionParts& parts, const boot::IBootStateQuery& image)
 {
@@ -54,7 +54,8 @@ boot_shell::RecordSources recordSources(
         parts.persistence.guard, parts.persistence.history,
         parts.persistence.table, image,
         parts.maintenance.start.wifiPresence,
-        parts.maintenance.start.stackStatus};
+        parts.maintenance.start.stackStatus,
+        parts.maintenance.start.install};
 }
 
 /// Collaborators of the network start: the stack, the stored credentials,

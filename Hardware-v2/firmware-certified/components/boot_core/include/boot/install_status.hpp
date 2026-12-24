@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9E6C-1B32-BC5E-CF9E
+// uses-cert: stamp-file GOLD CA3E-94D8-2FAC-8D0B
 /// @file
 /// Where the installation of the recovery image is, shared between the task
 /// that installs and the health card.
@@ -60,7 +60,7 @@ enum class CardSlot : std::uint8_t {
 [[nodiscard]] std::string_view nameOf(CardSlot slot) noexcept;
 
 /// The three members of the card. The refusal is a constant of the program.
-// uses-cert: stamp GOLD B05D-B461-6472-622B
+// uses-cert: stamp GOLD 2315-7D66-992A-301F
 struct InstallStatus {
     /// The stage of the installation.
     InstallStage stage = InstallStage::Idle;
@@ -68,6 +68,11 @@ struct InstallStatus {
     std::optional<std::string_view> last;
     /// What the recovery slot holds.
     CardSlot slot = CardSlot::Unknown;
+
+    /// Whether the slot holds a safe image to boot: never from the first
+    /// erase until it reads back right. No value while the installer has
+    /// neither touched nor read it.
+    [[nodiscard]] std::optional<bool> safeImageStands() const noexcept;
 };
 
 /// The status, written by the installer task and read by the HTTP task.
