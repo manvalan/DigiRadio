@@ -1,8 +1,10 @@
-// uses-cert: stamp-file GOLD 3D69-094C-BA03-1207
+// uses-cert: stamp-file GOLD D80D-8CAE-4075-0915
 /// @file
 /// Host tests of the "power" health member.
 
+#include <optional>
 #include <string>
+#include <vector>
 
 #include <gtest/gtest.h>
 
@@ -10,6 +12,7 @@
 #include "fake_battery_fitment.hpp"
 #include "fake_gpio_pin.hpp"
 #include "fake_i2c_bus.hpp"
+#include "core/monotonic_clock.hpp"
 #include "power/charge_keeper.hpp"
 #include "power/power_health.hpp"
 #include "power/power_monitor.hpp"
@@ -163,14 +166,92 @@ TEST(PowerHealth, ShowsTheLimitReadBackAndTheFullCharge)
 }
 
 // The preference is read at each render, so a change shows at once.
-// uses-cert: stamp GOLD 87FA-20FC-E631-1778
+// uses-cert: stamp GOLD AC84-FFAA-6BAD-EBA3
 TEST(PowerHealth, ShowsTheBoundAutomaticPowerOn)
 {
     power::PowerHealth health;
     api_test::FakeAutoStore store;
     health.bindPreference(store);
     health.cell().onRound({}, {});
-    EXPECT_TRUE(textOf(health).ends_with(power_test::kAutoOffText));
+    EXPECT_NE(textOf(health).find(power_test::kAutoOffText), std::string::npos);
     store.value = power::AutoPreference::On;
-    EXPECT_TRUE(textOf(health).ends_with(power_test::kAutoOnText));
+    EXPECT_NE(textOf(health).find(power_test::kAutoOnText), std::string::npos);
+}
+
+namespace {
+
+/// A listening view that answers what the test sets, and the time it was
+/// asked at.
+// uses-cert: stamp GOLD 7AC6-40C0-FCE9-7607
+class FakeListeningView final : public power::IListeningView {
+public:
+    /// The view set by the test.
+    // uses-cert: stamp GOLD 3351-C455-124A-3D6E
+    [[nodiscard]] power::ListeningView view(
+        core::Instant<core::ms> now) const override
+    {
+        asked.push_back(now);
+        return scripted();
+    }
+
+    /// The view every read answers.
+    power::ListeningView answer{power::ListeningState::Off, std::nullopt,
+                                power::OffCause::None};
+    /// Times of the reads, in order.
+    mutable std::vector<core::Instant<core::ms>> asked;
+
+private:
+    /// The scripted view.
+    // uses-cert: stamp GOLD B8E3-83DD-500B-5D4A
+    [[nodiscard]] power::ListeningView scripted() const { return answer; }
+};
+
+/// A clock that stays where the test puts it.
+// uses-cert: stamp GOLD 9678-0F96-E623-2F8D
+class StillClock final : public core::IMonotonicClock {
+public:
+    /// The time the test set.
+    // uses-cert: stamp GOLD 75ED-1247-11F1-4000
+    [[nodiscard]] core::Instant<core::ms> now() const override
+    {
+        return at;
+    }
+
+    /// Where the clock stands.
+    core::Instant<core::ms> at{power_test::kIdleOffLeft};
+};
+
+}  // namespace
+
+// The listening is read at each render, at the time of the clock.
+// uses-cert: stamp GOLD BC85-CA6A-B543-A655
+TEST(PowerHealth, ShowsTheBoundListening)
+{
+    power::PowerHealth health;
+    FakeListeningView view;
+    const StillClock clock;
+    view.answer = {power::ListeningState::Idle, power_test::kIdleOffLeft,
+                   power::OffCause::Person};
+    health.bindListening(view, clock);
+    health.cell().onRound({}, {});
+    EXPECT_TRUE(textOf(health).ends_with(power_test::kIdleListeningText));
+    ASSERT_FALSE(view.asked.empty());
+    EXPECT_EQ(view.asked.back(), clock.at);
+    view.answer = {power::ListeningState::Off, std::nullopt,
+                   power::OffCause::BatteryCritical};
+    EXPECT_TRUE(textOf(health).ends_with(power_test::kOffListeningText));
+}
+
+// The sleep timer that ran out is told apart from a stop of a person.
+// uses-cert: stamp GOLD 58A4-FDFB-B3EE-E9BC
+TEST(PowerHealth, NamesTheSleepTimerAsTheLastSwitchOff)
+{
+    power::PowerHealth health;
+    FakeListeningView view;
+    const StillClock clock;
+    view.answer = {power::ListeningState::Off, std::nullopt,
+                   power::OffCause::Sleep};
+    health.bindListening(view, clock);
+    health.cell().onRound({}, {});
+    EXPECT_TRUE(textOf(health).ends_with(R"("last_off":"sleep"})"));
 }

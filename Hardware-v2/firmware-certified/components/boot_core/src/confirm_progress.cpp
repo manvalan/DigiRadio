@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 97D4-61AF-2871-D9E6
+// uses-cert: stamp-file GOLD 1DA0-F365-D3EA-7D27
 /// @file
 /// Stage of the confirmation: the image state first, then the readiness.
 
@@ -12,25 +12,25 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD 9BEC-9EC1-F961-68FB
+// uses-cert: stamp GOLD 233F-0507-2ADB-5865
 ConfirmProgress::ConfirmProgress(const IBootStateQuery& image) noexcept
     : image_(image)
 {
 }
 
-// uses-cert: stamp GOLD 8080-2CC4-71B4-8942
+// uses-cert: stamp GOLD 68A0-2DC2-7BCF-46CF
 std::unique_lock<std::mutex> ConfirmProgress::hold()
 {
     return std::unique_lock<std::mutex>{mutex_};
 }
 
-// uses-cert: stamp GOLD 1C94-F9A1-8495-BA99
+// uses-cert: stamp GOLD 5981-BB3B-BBA9-E1E0
 void ConfirmProgress::publish(ConfirmReadiness readiness) noexcept
 {
     readiness_ = readiness;
 }
 
-// uses-cert: stamp GOLD 914E-63D2-BC1D-6C07
+// uses-cert: stamp GOLD A216-FDFA-8BB4-32FE
 void ConfirmProgress::publishChecks(const SelfTestReport& report) noexcept
 {
     static_assert(kCheckCount <= std::numeric_limits<std::uint32_t>::digits,
@@ -47,13 +47,25 @@ void ConfirmProgress::publishChecks(const SelfTestReport& report) noexcept
         report.result(CheckId::Peripherals) == CheckResult::Failed;
 }
 
-// uses-cert: stamp GOLD 15BB-A18A-1093-D265
+// uses-cert: stamp GOLD 5F91-5383-6A94-13F6
 void ConfirmProgress::publishRejectFailure() noexcept
 {
     rejectFailed_ = true;
 }
 
-// uses-cert: stamp GOLD 8F90-5ED8-4BE1-8457
+// uses-cert: stamp GOLD 9792-9E0A-CAE1-38F6
+void ConfirmProgress::publishWindow(core::Delay<core::s> window) noexcept
+{
+    window_ = window;
+}
+
+// uses-cert: stamp GOLD 9DD3-26F4-1582-CBBF
+core::Delay<core::s> ConfirmProgress::window() const noexcept
+{
+    return window_;
+}
+
+// uses-cert: stamp GOLD A09F-4B98-76B3-199E
 ConfirmFault ConfirmProgress::fault() const noexcept
 {
     if (rejectFailed_) {
@@ -63,7 +75,7 @@ ConfirmFault ConfirmProgress::fault() const noexcept
                             : ConfirmFault::None;
 }
 
-// uses-cert: stamp GOLD A4F7-DD81-0C77-0A11
+// uses-cert: stamp GOLD 193D-912B-BB81-D187
 std::vector<CheckId> ConfirmProgress::pendingChecks() const
 {
     const std::uint32_t passed = passed_;
@@ -76,14 +88,21 @@ std::vector<CheckId> ConfirmProgress::pendingChecks() const
     return pending;
 }
 
-// uses-cert: stamp GOLD CF7A-2428-5A3F-BF80
+// uses-cert: stamp GOLD DC8D-D5C3-29BB-FE1E
 ConfirmStage ConfirmProgress::stage() const noexcept
 {
     if (image_.runningState() == BootImageState::Valid) {
         return ConfirmStage::Confirmed;
     }
-    return readiness_ == ConfirmReadiness::Ready ? ConfirmStage::Ready
-                                                 : ConfirmStage::NotReady;
+    switch (readiness_.load()) {
+    case ConfirmReadiness::Ready:
+        return ConfirmStage::Ready;
+    case ConfirmReadiness::Asking:
+        return ConfirmStage::Asking;
+    case ConfirmReadiness::NotReady:
+        break;
+    }
+    return ConfirmStage::NotReady;
 }
 
 // uses-cert: stamp GOLD D59C-E405-7CD7-5C54

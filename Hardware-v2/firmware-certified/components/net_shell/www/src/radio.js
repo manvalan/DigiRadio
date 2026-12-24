@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 14D3-4E38-37AB-3C97
+// uses-cert: stamp-file GOLD 11BA-1B94-B815-2509
 // The production image, as the page sees it on the home network.
 "use strict";
 {
@@ -52,6 +52,25 @@
         return info ? { kind: "production", info } : { kind: "silent" };
       } catch (error) {
         return { kind: "silent" };
+      }
+    }
+
+    // Whether the radio can be brought back if the update goes wrong: false
+    // when /api/health says the recovery slot is empty, or its installation
+    // is being retried or the old safe is being written again. A radio
+    // whose card has no such member, or that does
+    // not answer, is not refused here: its other steps decide.
+    // uses-cert: stamp GOLD A0C0-7D4C-F412-04EA
+    async hasRecovery() {
+      try {
+        const reply = await this.send("/api/health", {});
+        const health = reply.status === DR.http.ok &&
+          DR.parseJson(reply.bytes);
+        const recovery = (health && health.recovery) || {};
+        return recovery.slot !== DR.config.recoveryEmptySlot &&
+          !DR.config.recoveryBusyStages.includes(recovery.stage);
+      } catch (error) {
+        return true;
       }
     }
 

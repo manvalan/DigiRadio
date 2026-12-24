@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BB82-E0EE-BBCB-8278
+// uses-cert: stamp-file GOLD 1AF1-093A-14B6-67D6
 /// @file
 /// The analog routes: gate, one command through the dispatcher, answer.
 
@@ -79,6 +79,26 @@ boot::HttpResponse AnalogAutoEndpoint::handle(
     const bool stored =
         ports_.preference.current() == power::AutoPreference::On;
     return switchResponse(stored ? tokens::kOn : tokens::kOff);
+}
+
+// uses-cert: stamp GOLD FFCA-AFF7-7AE9-5452
+boot::HttpResponse ListenStopEndpoint::handle(
+    const boot::HttpRequest& request)
+{
+    const Route route{boot::HttpMethod::Post, CommandId::AnalogOff};
+    if (const auto refusal = refusalOf(request, route, ports_.gate)) {
+        return *refusal;
+    }
+    const auto stopped =
+        ports_.stop.stop(commands::Channel::Http, ports_.clock.now());
+    if (!stopped) {
+        return platformFailureResponse(stopped.error());
+    }
+    if (*stopped == ListenStopped::Stopping) {
+        return boot::HttpResponse{boot::HttpStatus::Accepted,
+                                  statusAnswer(tokens::kStopping)};
+    }
+    return switchResponse(tokens::kOff);
 }
 
 }  // namespace api

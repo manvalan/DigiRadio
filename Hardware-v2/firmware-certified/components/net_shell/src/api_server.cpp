@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AAFA-B4FB-A1AA-76D9
+// uses-cert: stamp-file GOLD C6B4-CB96-354C-F23A
 /// @file
 /// One endpoint route per table row, registered in table order.
 
@@ -32,7 +32,7 @@ constexpr std::size_t kCoreRouteCount = api::kEndpointRouteCount -
 /// The endpoints of the tuner, audio, station, diagnostics and analog rows.
 /// The audio profile and the station list appear twice: one row to read and
 /// one to write.
-// uses-cert: stamp GOLD 4CC2-1A91-4CBD-0E7D
+// uses-cert: stamp GOLD BAA4-94F0-A997-3D6D
 std::array<boot::IEndpoint*, kCoreRouteCount> coreRows(
     const ApiEndpoints& endpoints)
 {
@@ -47,7 +47,8 @@ std::array<boot::IEndpoint*, kCoreRouteCount> coreRows(
             &stations.reorder,       &stations.reset,
             &stations.tune,          &endpoints.diag,
             &analog.on,              &analog.off,
-            &analog.autoOn,          &analog.autoOff};
+            &analog.autoOn,          &analog.autoOff,
+            &analog.stop};
 }
 
 /// The endpoints of the Wi-Fi and system rows.

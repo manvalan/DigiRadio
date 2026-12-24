@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1BBF-7F30-DF32-ABB3
+// uses-cert: stamp-file GOLD 3519-9EE4-B42D-B247
 /// @file
 /// The manifest of the release published on the project site.
 #pragma once
@@ -37,7 +37,7 @@ struct ReleaseImage {
 };
 
 /// A manifest of schema 1 whose every member has been checked.
-// uses-cert: stamp GOLD C1EB-0F92-E8C9-C4FF
+// uses-cert: stamp GOLD 88FD-E5A3-AF1C-21CE
 struct ReleaseManifest {
     /// Board the release is for.
     BoardModel board;
@@ -45,8 +45,13 @@ struct ReleaseManifest {
     ReleaseImage image;
     /// Short text for the person.
     std::string notes;
-    /// Images tried and approved, at most kMaxApprovedImages.
+    /// Images tried and approved, at most kMaxApprovedImages: each one
+    /// confirms after the full hour of listening.
     std::vector<ImageDigest> approved;
+    /// Approved images the owner has already tried himself, released to
+    /// every radio: each one confirms after the short window. Empty when
+    /// the manifest has no "released".
+    std::vector<ImageDigest> released;
 };
 
 /// Why a text gives no manifest.
@@ -74,7 +79,9 @@ enum class ManifestError : std::uint8_t {
     /// Not a file of the release folder of the site.
     BadUrl,
     /// Too many approved images, or one that is not a digest.
-    BadApproved
+    BadApproved,
+    /// "released" is not a list of approved digests.
+    BadReleased
 };
 
 /// The manifest of the text, or why there is none. Unknown members are

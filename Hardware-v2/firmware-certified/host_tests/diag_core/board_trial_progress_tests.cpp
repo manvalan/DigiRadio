@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C88E-124C-B261-06D2
+// uses-cert: stamp-file GOLD 583F-C8CF-43F6-24FA
 /// @file
 /// Host tests of the trial progress the version route reads.
 
@@ -30,17 +30,19 @@ std::vector<std::string> namesOf(const api::TrialProgressView& view)
 }  // namespace
 
 /// Fixture with the cells the confirm task publishes to.
-// uses-cert: stamp GOLD 4BCE-C56D-3E9F-7607
+// uses-cert: stamp GOLD 65BC-B0D6-8571-59F5
 class BoardTrialProgressTest : public ::testing::Test {
 protected:
     /// What the port answers now.
-    // uses-cert: stamp GOLD 754A-B81E-B8C4-AA06
+    // uses-cert: stamp GOLD AAC2-5A8D-B511-5501
     [[nodiscard]] api::TrialProgressView view() const
     {
         const auto answer = adapter_.progress();
         EXPECT_TRUE(answer.has_value());
         return answer.value_or(
-            api::TrialProgressView{core::Delay<core::s>{0}, {}});
+            api::TrialProgressView{core::Delay<core::s>{0},
+                                   core::Delay<core::s>{0}, {},
+                                   boot::TrialWaiting::None});
     }
 
     diag_test::FakeClock clock_;

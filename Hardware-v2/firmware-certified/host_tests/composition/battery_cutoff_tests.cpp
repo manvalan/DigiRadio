@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C012-78C5-098B-70DC
+// uses-cert: stamp-file GOLD 4D72-BA95-AC8C-D72E
 /// @file
 /// Host tests of the low battery on the power side: a falling gauge, mute
 /// before the analog off, the cases without action, the refused power-on.
@@ -24,6 +24,8 @@
 #include "power_chapter_test_constants.hpp"
 #include "power_core_test_constants.hpp"
 #include "recording_i2c_bus.hpp"
+#include "sleep_fakes.hpp"
+#include "svc/sleep_runner.hpp"
 
 namespace {
 
@@ -47,13 +49,16 @@ struct Chips {
 };
 
 /// The stores and the command layer of the side.
-// uses-cert: stamp GOLD EBDA-C354-B7E1-D1CA
+// uses-cert: stamp GOLD 6300-E3E0-9D15-C9D9
 struct Stores {
     power_test::FakeBatteryFitment fitment;
     power_test::FakeAnalogPreference preference;
     power_test::FakeCoreTemperature temperature;
     power_test::FakeFullChargeStore fullCharge;
     commands::CommandDispatcher dispatcher;
+    /// The chosen volume, read by a sleep.
+    station_test::FakeKeyValueStore store;
+    svc::PlaybackMemory memory{store};
 };
 
 /// What the low battery acts on and where it publishes.
@@ -251,6 +256,29 @@ TEST(BatteryCutoff, NeverActsWithUsb)
     EXPECT_EQ(rig.state(), BatteryState::Normal);
 }
 
+// uses-cert: stamp GOLD 862C-AF45-4244-B213
+TEST(BatteryCutoff, CancelsTheSleepTimer)
+{
+    BatteryRig rig;
+    powerOn(rig);
+    auto& fakes = rig.watched.cutoff;
+    svc_test::FakeSleepBoard board{};
+    svc_test::FakeSleepEnd end{board};
+    svc::SleepOutput output{board, board, board,
+                            rig.stores.memory};
+    svc::SleepRunner sleep{fakes.desk, output, end};
+    ASSERT_TRUE(fakes.desk.request(svc::SleepStart{svc_test::kTwoMinutes}));
+    sleep.tick(rig.now);
+    ASSERT_EQ(fakes.desk.status().phase, svc::SleepPhase::Running);
+    fallToCritical(rig);
+    ASSERT_FALSE(rig.analogOn());
+    sleep.tick(rig.now);
+    EXPECT_EQ(fakes.desk.status().phase, svc::SleepPhase::Idle);
+    sleep.tick(rig.now + svc_test::kTwoMinutesMs);
+
+    EXPECT_EQ(board.state().log, std::vector<svc_test::Command>{});
+}
+
 // A gauge that does not acknowledge its probe is Absent.
 // uses-cert: stamp GOLD F428-771E-BD76-C25B
 TEST(BatteryCutoff, NeverActsWithoutAGauge)
@@ -340,4 +368,54 @@ TEST(BatteryCutoff, HoldsTheStoredPreferenceUntilUsb)
     rig.plugUsb();
     rig.run(power_test::kSecondsShort);
     EXPECT_TRUE(rig.analogOn());
+}
+
+// A round that cannot read does not lift the hold of a critical cell.
+// uses-cert: stamp GOLD B5E6-92EB-976F-7D38
+TEST(BatteryCutoff, KeepsTheHoldOnARoundThatCannotRead)
+{
+    BatteryRig rig;
+    powerOn(rig);
+    fallToCritical(rig);
+    rig.chips.gaugeBus.failNext(PlatformError::Timeout);
+    rig.run(1);
+    ASSERT_EQ(rig.state(), BatteryState::Unknown);
+    EXPECT_EQ(rig.turnOn().error(), PlatformError::BatteryCritical);
+    rig.chips.chargerBus.inject({.refusedRead = power::kRegInputAdc});
+    rig.run(1);
+    EXPECT_EQ(rig.turnOn().error(), PlatformError::BatteryCritical);
+    EXPECT_FALSE(rig.analogOn());
+}
+
+// USB present lifts the hold even while the gauge cannot be read.
+// uses-cert: stamp GOLD 7D01-3E65-F3A8-DFB9
+TEST(BatteryCutoff, UsbLiftsTheHoldWithoutAGaugeReading)
+{
+    BatteryRig rig;
+    powerOn(rig);
+    fallToCritical(rig);
+    rig.plugUsb();
+    rig.chips.gaugeBus.failNext(PlatformError::Timeout);
+    rig.run(1);
+    EXPECT_TRUE(rig.turnOn().has_value());
+}
+
+// The latch keeps its holds until a valid reading.
+// uses-cert: stamp GOLD 2F74-2CD3-9D6C-BC89
+TEST(BatteryLatch, AnUnreadRoundChangesNoHold)
+{
+    power::BatteryLatch latch;
+    latch.note(BatteryState::Unknown);
+    EXPECT_FALSE(latch.holdsUpdate());
+    latch.note(BatteryState::Low);
+    latch.note(BatteryState::Unknown);
+    EXPECT_TRUE(latch.holdsUpdate());
+    EXPECT_FALSE(latch.holdsAnalog());
+    latch.note(BatteryState::Critical);
+    latch.note(BatteryState::Unknown);
+    EXPECT_TRUE(latch.holdsAnalog());
+    latch.note(BatteryState::Low);
+    EXPECT_FALSE(latch.holdsAnalog());
+    latch.note(BatteryState::Normal);
+    EXPECT_FALSE(latch.holdsUpdate());
 }
