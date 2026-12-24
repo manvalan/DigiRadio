@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 16B6-B86B-FA7A-C36C
+// uses-cert: stamp-file GOLD 5162-DFF1-CE52-C235
 /// @file
 /// One read of the site, published in the cell.
 
@@ -41,14 +41,17 @@ void SiteReadJob::run()
     cell_.store(site_.outcome(), std::memory_order_release);
 }
 
-// uses-cert: stamp GOLD 703C-0434-C618-1D9D
+/// The outcome is read first: its acquire pairs with the release of run(),
+/// so the digest it published is only read once it is settled.
+// uses-cert: stamp GOLD BA5D-EEA2-7A92-82C9
 boot::ApprovalVerdict SiteReadJob::approvalOf(
     const core::Sha256Digest& image) const
 {
-    if (approved_ != image) {
+    const boot::ApprovalVerdict verdict = api::verdictOf(outcome());
+    if (verdict == boot::ApprovalVerdict::Withheld || approved_ != image) {
         return boot::ApprovalVerdict::Withheld;
     }
-    return api::verdictOf(outcome());
+    return verdict;
 }
 
 // uses-cert: stamp GOLD 88DF-6B87-3D94-B045
