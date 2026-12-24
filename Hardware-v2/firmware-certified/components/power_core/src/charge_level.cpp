@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 98AD-2583-BE63-7DB2
+// uses-cert: stamp-file GOLD 413E-76A5-6B5A-0548
 /// @file
 /// The level rule of the charge and the charge the app shows.
 
@@ -23,21 +23,41 @@ std::int64_t stepsOf(core::Ratio<core::percent> charge) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD D8D0-D1A0-94E9-8534
-void FullChargeRule::observe(
-    const std::optional<StateOfCharge>& charge) noexcept
+// uses-cert: stamp GOLD D5EA-DB23-D35E-89AB
+void FullChargeRule::observe(const std::optional<StateOfCharge>& charge,
+                             core::Instant<core::ms> now) noexcept
 {
-    if (!charge.has_value()) {
+    if (charge.has_value()) {
+        missingSince_.reset();
+        last_ = wanted(*charge);
         return;
     }
-    const std::int64_t steps = charge->value();
+    if (!missingSince_.has_value()) {
+        missingSince_ = now;
+    }
+    last_ = withoutReading(now);
+}
+
+// uses-cert: stamp GOLD DEF2-61DE-C2D1-B8EF
+LevelVerdict FullChargeRule::wanted(StateOfCharge charge) const noexcept
+{
+    const std::int64_t steps = charge.value();
     const bool full = steps >= stepsOf(kChargeStopCharge) ||
         (last_ == LevelVerdict::Full &&
          steps >= stepsOf(kChargeResumeCharge));
-    last_ = full ? LevelVerdict::Full : LevelVerdict::Room;
+    return full ? LevelVerdict::Full : LevelVerdict::Room;
 }
 
-// uses-cert: stamp GOLD 627F-D31B-495C-FD1F
+// uses-cert: stamp GOLD 1947-5338-E791-510D
+LevelVerdict FullChargeRule::withoutReading(
+    core::Instant<core::ms> now) const noexcept
+{
+    const bool settled = now < *missingSince_ ||
+        now - *missingSince_ >= kChargeLevelSettle;
+    return settled ? LevelVerdict::Unknown : last_;
+}
+
+// uses-cert: stamp GOLD A00E-F0C7-89CF-F0FA
 LevelVerdict FullChargeRule::verdict() const noexcept
 {
     return last_;

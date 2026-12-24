@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0BB8-803D-5548-F4A7
+// uses-cert: stamp-file GOLD 19AA-6BDD-7206-DFF2
 /// @file
 /// Values of the tests of the battery management (batteria/02-analisi-
 /// piano.md). Values only, so that every number has one name.
@@ -91,10 +91,12 @@ constexpr std::int64_t kHalfToEmptySeconds = 8134;
 constexpr std::int64_t kHalfToFullSeconds = 7788;
 /// SOC register at 95 %, the stop.
 constexpr std::uint16_t kStopCharge = 0x5F00;
-/// SOC register at 92 %, between the resume and the stop.
-constexpr std::uint16_t kBetweenCharge = 0x5C00;
-/// SOC register at 89 %, below the resume.
-constexpr std::uint16_t kBelowResumeCharge = 0x5900;
+/// SOC register just below 95 %, one step under the stop.
+constexpr std::uint16_t kBelowStopCharge = 0x5EFF;
+/// SOC register at 90 %, the resume, still held.
+constexpr std::uint16_t kResumeCharge = 0x5A00;
+/// SOC register just below 90 %, one step under the resume.
+constexpr std::uint16_t kBelowResumeCharge = 0x59FF;
 /// What the app shows for 50 %: 50 * 100 / 95, rounded down.
 constexpr std::int32_t kHalfShown = 52;
 /// A cell voltage for levels built by hand.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E55A-2D91-8878-BBA2
+// uses-cert: stamp-file GOLD 9D26-C62D-A367-D46E
 /// @file
 /// The level rule of the charge: held at kChargeStopCharge, started again
 /// below kChargeResumeCharge, from the charge the gauge reads.
@@ -7,6 +7,7 @@
 #include <cstdint>
 #include <optional>
 
+#include "core/point.hpp"
 #include "power/max17048.hpp"
 
 namespace power {
@@ -21,19 +22,30 @@ enum class LevelVerdict : std::uint8_t {
     Full,
 };
 
-/// The stop with its hysteresis. A missing reading keeps the verdict, so a
-/// single failed read does not start the charge again.
-// uses-cert: stamp GOLD 4E93-913B-A0C6-BC47
+/// The stop with its hysteresis. A missing reading keeps the verdict until
+/// readings have been missing for kChargeLevelSettle; then the rule holds
+/// nothing (Unknown), as with no gauge. So a read that comes and goes never
+/// beats the charge enable. A clock that went back counts as settled.
+// uses-cert: stamp GOLD F6E9-6334-A4C0-8FAC
 class FullChargeRule {
 public:
-    /// Takes the charge of one round; nothing keeps the verdict.
-    void observe(const std::optional<StateOfCharge>& charge) noexcept;
+    /// Takes the charge of one round at the time.
+    void observe(const std::optional<StateOfCharge>& charge,
+                 core::Instant<core::ms> now) noexcept;
 
-    /// The verdict of the last reading.
+    /// The verdict the rule holds now.
     [[nodiscard]] LevelVerdict verdict() const noexcept;
 
 private:
+    /// The verdict a reading asks for, given the one before.
+    [[nodiscard]] LevelVerdict wanted(StateOfCharge charge) const noexcept;
+
+    /// The verdict after a round without a reading.
+    [[nodiscard]] LevelVerdict withoutReading(
+        core::Instant<core::ms> now) const noexcept;
+
     LevelVerdict last_{LevelVerdict::Unknown};
+    std::optional<core::Instant<core::ms>> missingSince_{};
 };
 
 /// The charge as the app shows it: 0 to 100 over 0 to kChargeStopCharge,

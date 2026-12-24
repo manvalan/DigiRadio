@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 17AE-9C4B-649C-F3A2
+// uses-cert: stamp-file GOLD 15D6-DD56-A316-2BAD
 /// @file
 /// Host tests of the stop of the charge at 95 % and of the charge shown.
 
@@ -10,20 +10,25 @@
 #include "battery_management_test_constants.hpp"
 #include "power/charge_level.hpp"
 #include "power/gauge_constants.hpp"
+#include "power_chapter_test_constants.hpp"
+#include "power/power_constants.hpp"
+#include "power/charge_level_constants.hpp"
 
 namespace {
 
 using power::LevelVerdict;
 using power::StateOfCharge;
 
-/// The verdict after the readings, in order.
-// uses-cert: stamp GOLD A725-D7D7-79F7-2F0A
+/// The verdict after the readings, one a second from kStart.
+// uses-cert: stamp GOLD DAAE-5988-34BF-573F
 LevelVerdict after(
     std::initializer_list<std::optional<StateOfCharge>> charges)
 {
     power::FullChargeRule rule;
+    core::Instant<core::ms> now = power_test::kStart;
     for (const auto& charge : charges) {
-        rule.observe(charge);
+        rule.observe(charge, now);
+        now = now + power::kPowerPoll;
     }
     return rule.verdict();
 }
@@ -35,17 +40,30 @@ TEST(FullChargeRule, HoldsNothingWithoutAReading)
     EXPECT_EQ(after({std::nullopt}), LevelVerdict::Unknown);
 }
 
-// uses-cert: stamp GOLD 33D3-2EA7-C55E-6C71
+// uses-cert: stamp GOLD B321-17DE-7870-55CB
 TEST(FullChargeRule, StopsAtTheStopAndResumesBelowTheResume)
 {
     const StateOfCharge stop{power_test::kStopCharge};
-    const StateOfCharge between{power_test::kBetweenCharge};
-    const StateOfCharge below{power_test::kBelowResumeCharge};
-    EXPECT_EQ(after({between}), LevelVerdict::Room);
+    const StateOfCharge belowStop{power_test::kBelowStopCharge};
+    const StateOfCharge resume{power_test::kResumeCharge};
+    const StateOfCharge belowResume{power_test::kBelowResumeCharge};
+    EXPECT_EQ(after({belowStop}), LevelVerdict::Room);
     EXPECT_EQ(after({stop}), LevelVerdict::Full);
-    EXPECT_EQ(after({stop, between}), LevelVerdict::Full);
-    EXPECT_EQ(after({stop, std::nullopt}), LevelVerdict::Full);
-    EXPECT_EQ(after({stop, between, below}), LevelVerdict::Room);
+    EXPECT_EQ(after({stop, belowStop, resume}), LevelVerdict::Full);
+    EXPECT_EQ(after({stop, resume, belowResume}), LevelVerdict::Room);
+    EXPECT_EQ(after({stop, belowResume, belowStop}), LevelVerdict::Room);
+}
+
+// uses-cert: stamp GOLD BE07-3B5F-E109-A4AA
+TEST(FullChargeRule, AMissingReadKeepsTheHoldUntilTheGaugeIsGone)
+{
+    power::FullChargeRule rule;
+    rule.observe(StateOfCharge{power_test::kStopCharge}, power_test::kStart);
+    rule.observe(std::nullopt, power_test::kStart + power::kPowerPoll);
+    EXPECT_EQ(rule.verdict(), LevelVerdict::Full);
+    rule.observe(std::nullopt, power_test::kStart + power::kPowerPoll +
+                                   power::kChargeLevelSettle);
+    EXPECT_EQ(rule.verdict(), LevelVerdict::Unknown);
 }
 
 // uses-cert: stamp GOLD 5241-AADA-6FF1-3474

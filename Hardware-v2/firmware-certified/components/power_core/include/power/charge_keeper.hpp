@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 02AB-655B-CD8B-FC00
+// uses-cert: stamp-file GOLD F7B5-3202-5986-B2D1
 /// @file
 /// Keeps the charge enable as the declared battery requires.
 #pragma once
@@ -34,7 +34,7 @@ struct ChargeKeeperParts {
 /// Charges a declared battery and no other, and none while a fault is
 /// present or cooling. It runs in the power task, the
 /// only writer of the charger.
-// uses-cert: stamp GOLD B191-79CA-3820-41AE
+// uses-cert: stamp GOLD 9FFA-69C5-BB61-D8BC
 class ChargeKeeper {
 public:
     /// Takes the parts without touching them.
@@ -73,6 +73,10 @@ private:
     [[nodiscard]] ChargeHoldReason reasonOf(
         BatteryFitted battery, ChargeHoldReason faultHold) const;
 
+    /// Gives the faults and the charge of this round to their rules.
+    void observe(const std::optional<FaultReading>& faults,
+                 core::Instant<core::ms> now) noexcept;
+
     /// The decision this tick wants, before it is written.
     [[nodiscard]] ChargeDecision wantedAt(core::Instant<core::ms> now) const;
 
@@ -89,6 +93,7 @@ private:
     ChargeDecision decision_;
     DieNote temperature_{};
     FullChargeRule level_;
+    std::optional<StateOfCharge> charge_{};
 };
 
 }  // namespace power
