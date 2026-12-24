@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4DE3-F6ED-3E8D-3385
+// uses-cert: stamp-file GOLD F8D8-EDBA-423B-9E91
 /// @file
 /// JSON of GET /api/system/battery.
 #pragma once
@@ -7,13 +7,14 @@
 #include <string>
 
 #include "power/charge_decision.hpp"
+#include "power/full_charge.hpp"
 #include "power/i_battery_fitment.hpp"
 #include "power/power_status.hpp"
 
 namespace api {
 
 /// What the battery reading answers.
-// uses-cert: stamp GOLD 629F-77BF-F3AE-9C64
+// uses-cert: stamp GOLD 82A6-A370-7F1C-BFEE
 struct BatteryAnswer {
     /// The stored declaration.
     power::BatteryFitted fitted;
@@ -21,6 +22,8 @@ struct BatteryAnswer {
     power::PowerStatus status;
     /// What the charge keeper decided at that round; nothing before it.
     std::optional<power::ChargeDecision> charge{};
+    /// The recorded full charge; nothing while none is.
+    std::optional<power::FullCharge> full{};
 };
 
 /// {"fitted","valid","gauge","percent","percent_x256","battery_mv",

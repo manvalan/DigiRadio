@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C384-1216-5533-64B3
+// uses-cert: stamp-file GOLD AC21-21E5-027F-2370
 /// @file
 /// The battery reading route: gate, copy of the status, answer.
 
@@ -9,7 +9,7 @@
 
 namespace api {
 
-// uses-cert: stamp GOLD 2F2D-D6CD-736E-C55F
+// uses-cert: stamp GOLD 821A-97CD-5474-B521
 boot::HttpResponse BatteryReadingEndpoint::handle(
     const boot::HttpRequest& request)
 {
@@ -22,7 +22,8 @@ boot::HttpResponse BatteryReadingEndpoint::handle(
     return okResponse(serializeBattery(
         {.fitted = ports_.fitment.fitted(),
          .status = report ? report->status : power::PowerStatus{},
-         .charge = report ? std::optional{report->charge} : std::nullopt}));
+         .charge = report ? std::optional{report->charge} : std::nullopt,
+         .full = report ? report->full : std::nullopt}));
 }
 
 }  // namespace api
