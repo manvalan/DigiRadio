@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BFB1-A977-5766-CD6B
+// uses-cert: stamp-file GOLD E9BB-A951-A8DB-862B
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -349,6 +349,7 @@ constexpr std::string_view kStationsUnreadable = "stations_unreadable";
 constexpr std::string_view kOtaInProgress = "ota_in_progress";
 constexpr std::string_view kChargeNotSafe = "charge_not_safe";
 constexpr std::string_view kPinError = "pin_error";
+constexpr std::string_view kBatteryCritical = "battery_critical";
 
 /// Reasons of the Wi-Fi routes.
 constexpr std::string_view kInvalidSsid = "invalid_ssid";

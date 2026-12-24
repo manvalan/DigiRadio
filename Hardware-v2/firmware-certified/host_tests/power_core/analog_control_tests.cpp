@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4A53-124D-7DA9-AEB7
+// uses-cert: stamp-file GOLD 0FB5-41A6-FCD0-C18B
 /// @file
 /// Host tests of the explicit command control of the analog domain.
 
@@ -29,13 +29,13 @@ const platform::PlatformResult<power::StartupReport> kBootFailed{
     std::unexpected(PlatformError::Nack)};
 
 /// A control over the fake power domain, after a good or a bad start-up.
-// uses-cert: stamp GOLD 0B95-B6EF-5884-B1CE
+// uses-cert: stamp GOLD AF96-11EF-20AA-10BC
 struct ControlRig {
-    // uses-cert: stamp GOLD 5F80-BDC2-A060-E83E
+    // uses-cert: stamp GOLD 7A5F-1A1D-3A80-469A
     explicit ControlRig(
         const platform::PlatformResult<power::StartupReport>& boot = kBootOk)
         : control{domain.gate, power::ChargeSafety::fromBoot(boot),
-                  {preference, preset}}
+                  {preference, preset, battery}}
     {
     }
 
@@ -62,6 +62,7 @@ struct ControlRig {
     platform_test::FakePowerDomain domain;
     power_test::FakeAnalogPreference preference;
     power::BootPresetLatch preset;
+    power::BatteryLatch battery;
     power::AnalogControl control;
 };
 
@@ -220,4 +221,20 @@ TEST(AnalogControl, StatesAndRefusalsHaveTheirHealthNames)
     EXPECT_STREQ(power::textOf(Refusal::Ota), "ota");
     EXPECT_STREQ(power::textOf(Refusal::PinError), "pin_error");
     EXPECT_STREQ(power::textOf(Refusal::PresetSpent), "preset_spent");
+}
+
+// uses-cert: stamp GOLD 75B2-F33E-31FF-9C64
+TEST(AnalogControl, RefusesAPowerOnWhileTheBatteryIsCritical)
+{
+    ControlRig rig;
+    rig.battery.note(power::BatteryState::Critical);
+    const auto refused = rig.control.turnOn(command(), kStart);
+    ASSERT_FALSE(refused.has_value());
+    EXPECT_EQ(refused.error(), PlatformError::BatteryCritical);
+    EXPECT_EQ(rig.refusal(), Refusal::BatteryCritical);
+    EXPECT_STREQ(power::textOf(Refusal::BatteryCritical),
+                 "battery_critical");
+    EXPECT_TRUE(rig.stayedOff());
+    rig.battery.note(power::BatteryState::Low);
+    EXPECT_TRUE(rig.control.turnOn(command(), kStart).has_value());
 }
