@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8E54-BC70-6C29-DD76
+// uses-cert: stamp-file GOLD 3757-CD5B-2230-13C6
 // Before the radio is touched: what stops the update.
 "use strict";
 const test = require("node:test");
@@ -174,10 +174,11 @@ test("a silent download is abandoned", async () => {
   DR.times = whole;
 });
 
-// uses-cert: stamp GOLD 93A3-9EA5-DF69-BE15
+// uses-cert: stamp GOLD 7040-D4CA-0692-0803
 test("without its recovery image the radio is not updated", async () => {
   for (const recovery of [{ stage: "idle", slot: "empty" },
-    { stage: "retrying", slot: "unknown" }]) {
+    { stage: "retrying", slot: "unknown" },
+    { stage: "restoring", slot: "unknown" }]) {
     const world = new FakeWorld();
     world.recovery = recovery;
     const flow = new DR.UpdateFlow(world.deps());
