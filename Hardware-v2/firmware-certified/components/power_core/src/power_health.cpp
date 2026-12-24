@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BF8C-071B-DE64-5ABD
+// uses-cert: stamp-file GOLD 3F54-C11D-FB1A-9B7E
 /// @file
 /// The JSON of the last power report.
 #include "power/power_health.hpp"
@@ -10,6 +10,7 @@
 
 #include "boot/json_constants.hpp"
 #include "boot/json_writer.hpp"
+#include "power/gauge_constants.hpp"
 #include "power/max17048_registers.hpp"
 #include "power/power_health_constants.hpp"
 
@@ -116,6 +117,34 @@ void addBattery(boot::JsonObjectBuilder& json, BatteryState state)
                  state == BatteryState::Critical ? "yes" : "no");
 }
 
+/// A full charge in percent with one decimal, truncated.
+// uses-cert: stamp GOLD B5CE-6EB8-A0FB-1079
+std::string percentOf(const FullCharge& full)
+{
+    const std::int64_t tenths = std::int64_t{full.soc().value()} *
+        kTenthsPerPercent / kSocStepsPerPercent;
+    return std::to_string(tenths / kTenthsPerPercent) + '.' +
+        std::to_string(tenths % kTenthsPerPercent);
+}
+
+/// The charge voltage limit read back and the recorded full charge; null
+/// for what is not known.
+// uses-cert: stamp GOLD 6F26-3ED5-651F-D1F9
+void addCeiling(boot::JsonObjectBuilder& json, const PowerReport& report)
+{
+    if (report.charge.chargeLimit.has_value()) {
+        json.addNumber("charge_limit_mv", static_cast<std::uint64_t>(
+                           report.charge.chargeLimit->value()));
+    } else {
+        json.addLiteral("charge_limit_mv", boot::kJsonNull);
+    }
+    if (report.full.has_value()) {
+        json.addLiteral("full_soc", percentOf(*report.full));
+    } else {
+        json.addLiteral("full_soc", boot::kJsonNull);
+    }
+}
+
 /// The stored automatic power-on; null while no preference is bound.
 // uses-cert: stamp GOLD 866B-6DC0-D6F2-DB1B
 void addPreference(boot::JsonObjectBuilder& json,
@@ -137,7 +166,7 @@ boot::SectionName PowerHealth::name() const
     return boot::SectionName::fixed(kPowerSectionName);
 }
 
-// uses-cert: stamp GOLD 6B5C-2BD4-56EA-0E07
+// uses-cert: stamp GOLD DE54-08B0-3791-4F37
 std::optional<boot::SectionValue> PowerHealth::renderValue() const
 {
     const auto report = cell_.report();
@@ -150,6 +179,7 @@ std::optional<boot::SectionValue> PowerHealth::renderValue() const
     addLevel(json, report->status.level);
     json.addText("gauge", wordOf(kGaugeWords, report->status.gauge));
     addBattery(json, report->battery);
+    addCeiling(json, *report);
     addPreference(json, preference_);
     return boot::sectionValueOrNone(json.str());
 }

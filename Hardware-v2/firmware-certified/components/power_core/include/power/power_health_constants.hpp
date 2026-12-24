@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8B8F-2A0F-9264-1518
+// uses-cert: stamp-file GOLD 388C-AE3E-9D21-5F8C
 /// @file
 /// Names and digits of the "power" member of the health card. This file
 /// holds values only, so that every number has one name.
@@ -20,5 +20,8 @@ constexpr std::uint8_t kHexDigitBits = 4;
 
 /// Bits of the lower hexadecimal digit of a byte.
 constexpr std::uint8_t kLowDigitMask = 0x0F;
+
+/// Tenths in one percent, for the full charge with one decimal.
+constexpr std::uint32_t kTenthsPerPercent = 10;
 
 }  // namespace power
