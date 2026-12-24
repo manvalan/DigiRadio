@@ -1,10 +1,9 @@
-// uses-cert: stamp-file GOLD 0A56-76B4-10A1-6A74
+// uses-cert: stamp-file GOLD 5335-B36C-E056-62D5
 /// @file
 /// Groups of fakes and real boot-shell classes that the host tests of the
 /// board wire together. Each group keeps its members in dependency order.
 #pragma once
 
-#include "boot/install_status.hpp"
 #include <cstdint>
 
 #include "../boot_core/fake_update_power.hpp"
@@ -15,6 +14,7 @@
 #include "boot/boot_constants.hpp"
 #include "boot/boot_loop_guard.hpp"
 #include "boot/heartbeat_monitor.hpp"
+#include "boot/install_status.hpp"
 #include "boot/ota_endpoint.hpp"
 #include "boot_shell/health_probe.hpp"
 #include "boot_shell/http_server.hpp"

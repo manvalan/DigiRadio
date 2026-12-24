@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CA3E-94D8-2FAC-8D0B
+// uses-cert: stamp-file GOLD 900A-F6B9-48B0-2759
 /// @file
 /// Where the installation of the recovery image is, shared between the task
 /// that installs and the health card.
@@ -76,7 +76,7 @@ struct InstallStatus {
 };
 
 /// The status, written by the installer task and read by the HTTP task.
-// uses-cert: stamp GOLD FF2C-1915-DF90-7E3D
+// uses-cert: stamp GOLD FD92-EF2F-3D37-7C13
 class InstallStatusCell {
 public:
     /// Publishes where the installation is.
@@ -85,9 +85,16 @@ public:
     /// The status last published.
     [[nodiscard]] InstallStatus get() const;
 
+    /// Whether the slot holds a safe image, as the installer says once it
+    /// has touched it: false until it reads it back. No value while it has
+    /// not touched the slot, so what was read of it before still counts.
+    [[nodiscard]] std::optional<bool> standingSinceTouched() const;
+
 private:
     mutable std::mutex mutex_;
     InstallStatus status_;
+    /// True from the first status that left the slot in doubt.
+    bool touched_ = false;
 };
 
 }  // namespace boot

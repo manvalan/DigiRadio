@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C5B5-68FA-B554-200E
+// uses-cert: stamp-file GOLD 274C-F619-C0FF-39B7
 /// @file
 /// The status, copied whole under one lock.
 
@@ -59,18 +59,29 @@ std::string_view nameOf(CardSlot slot) noexcept
     return kRecoverySlotNames[std::to_underlying(slot)];
 }
 
-// uses-cert: stamp GOLD 3AEA-93DA-F4A1-2FDA
+// uses-cert: stamp GOLD 84AA-FC35-D7C8-B69D
 void InstallStatusCell::set(const InstallStatus& status)
 {
     const std::lock_guard held{mutex_};
     status_ = status;
+    touched_ = touched_ || isSlotInDoubt(status.stage);
 }
 
-// uses-cert: stamp GOLD 341D-007C-8B9B-91EC
+// uses-cert: stamp GOLD 5232-8377-97FC-24FD
 InstallStatus InstallStatusCell::get() const
 {
     const std::lock_guard held{mutex_};
     return status_;
+}
+
+// uses-cert: stamp GOLD F982-D0FB-F3BC-4E63
+std::optional<bool> InstallStatusCell::standingSinceTouched() const
+{
+    const std::lock_guard held{mutex_};
+    if (!touched_) {
+        return std::nullopt;
+    }
+    return status_.safeImageStands().value_or(false);
 }
 
 }  // namespace boot

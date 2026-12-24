@@ -519,6 +519,12 @@ add_executable(self_test_runner_tests boot_shell/self_test_runner_tests.cpp)
 target_link_libraries(self_test_runner_tests PRIVATE boot_shell_fakes
   GTest::gtest_main)
 add_test(NAME self_test_runner_tests COMMAND self_test_runner_tests)
+add_executable(self_test_installer_tests
+  boot_shell/self_test_installer_tests.cpp)
+target_link_libraries(self_test_installer_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME self_test_installer_tests
+  COMMAND self_test_installer_tests)
 add_executable(nvs_blob_store_tests boot_shell/nvs_blob_store_tests.cpp)
 target_link_libraries(nvs_blob_store_tests PRIVATE boot_shell_fakes
   GTest::gtest_main)

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3137-2D5C-8009-DA13
+// uses-cert: stamp-file GOLD 37AB-D955-818A-F1C8
 /// @file
 /// Self-test of the board: runs each check on the real board and keeps the
 /// outcome for the confirm policy.
@@ -51,7 +51,7 @@ struct SelfTestInputs {
 /// again at each recheck; the live checks run at each recheck too. A check
 /// that cannot pass yet is NotRun, which waits; a check that finds a fault is
 /// Failed, which rejects and stays Failed.
-// uses-cert: stamp GOLD 2B2C-578B-43F1-6B12
+// uses-cert: stamp GOLD 9CE6-8605-6C9B-9114
 class SelfTestRunner final : public boot::ISelfTestSource {
 public:
     /// Runs the checks against the given inputs.
@@ -69,7 +69,8 @@ public:
     /// recheck period, so that a check that was NotRun can pass later.
     void recheck() override;
 
-    /// Outcome of every check as last recorded.
+    /// Outcome of every check as last recorded; the safe-slot check follows
+    /// the installer from the moment it touches the slot.
     [[nodiscard]] boot::SelfTestReport report() const override;
 
 private:

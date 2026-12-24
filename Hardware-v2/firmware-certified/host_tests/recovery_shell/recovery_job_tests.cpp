@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FA26-23F2-0A92-9B41
+// uses-cert: stamp-file GOLD 3FA7-DD23-06F5-A62A
 /// @file
 /// The visits of the installer over the facts, the gate and the claim of
 /// the board, with the flash and the site of recovery_core in memory.
@@ -194,6 +194,22 @@ struct Rig : RigParts {
 };
 
 }  // namespace
+
+/// The first defence alone: the installer does not start on a trial image.
+// uses-cert: stamp GOLD D290-9AAC-AA98-D69C
+TEST(RecoveryJob, NeverStartsOnATrialImage)
+{
+    Rig rig;
+    rig.board.read.image.state = boot::BootImageState::PendingVerify;
+
+    rig.job.run();
+
+    EXPECT_EQ(rig.flash.changes, 0U);
+    EXPECT_EQ(rig.observer.last.stage, InstallStage::Idle);
+    EXPECT_EQ(rig.observer.last.last,
+              recovery::InstallRefusal::NotConfirmed);
+    rig.expectReleased();
+}
 
 // uses-cert: stamp GOLD 2F6D-21A8-6F0C-CCBA
 TEST(RecoveryJob, OneVisitInstallsAndReportsTheSlot)
