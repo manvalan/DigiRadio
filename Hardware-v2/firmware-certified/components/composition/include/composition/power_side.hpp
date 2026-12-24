@@ -78,7 +78,7 @@ struct PowerLatches {
 };
 
 /// The parts that need the outcome of the start-up.
-// uses-cert: stamp GOLD 1A00-924B-11B3-C2F8
+// uses-cert: stamp GOLD A3D3-78D3-0246-56C5
 struct PowerRuntime {
     /// Builds the keeper, the monitor and the control over the parts.
     PowerRuntime(const PowerParts& parts, PowerLatches& latches,

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 97E3-9B35-5675-1C77
+// uses-cert: stamp-file GOLD 52CD-0B1E-AF48-9B98
 /// @file
 /// Values that the power tests use. The tests name every number here, so
 /// that no literal other than 0, 1 and 2 appears in a test source.
@@ -139,7 +139,8 @@ constexpr core::Delay<core::ms> kTick{1};
 constexpr std::string_view kUnreadPowerText =
     R"({"battery_fitted":"no","charge":"unknown","hold_reason":"none",)"
     R"("reapplied":0,"faults":null,"source":null,"soc":null,"cell_mv":null,)"
-    R"("gauge":"unknown","battery":"unknown","analog_held":"no"})";
+    R"("gauge":"unknown","battery":"unknown","analog_held":"no",)"
+    R"("last_shutdown":"none"})";
 /// A cell at 57 % and 3912 mV.
 constexpr power::BatteryLevel kShownLevel{
     core::Voltage<core::mV>{3912}, power::StateOfCharge{57 * 256}};
@@ -147,17 +148,22 @@ constexpr power::BatteryLevel kShownLevel{
 constexpr std::string_view kFaultedPowerText =
     R"({"battery_fitted":"yes","charge":"off","hold_reason":"fault",)"
     R"("reapplied":0,"faults":"0x08","source":"none","soc":57,"cell_mv":3912,)"
-    R"("gauge":"present","battery":"unknown","analog_held":"no"})";
+    R"("gauge":"present","battery":"unknown","analog_held":"no",)"
+    R"("last_shutdown":"none"})";
 /// The member of an unidentified charger with USB attached.
 constexpr std::string_view kUnidentifiedPowerText =
     R"({"battery_fitted":"yes","charge":"unknown",)"
     R"("hold_reason":"not_identified","reapplied":0,"faults":"0x00",)"
     R"("source":"usb",)"
     R"("soc":null,"cell_mv":null,"gauge":"absent",)"
-    R"("battery":"unknown","analog_held":"no"})";
+    R"("battery":"unknown","analog_held":"no",)"
+    R"("last_shutdown":"none"})";
 /// The battery members while a critical battery holds the analog off.
 constexpr std::string_view kHeldBatteryText =
     R"("battery":"critical","analog_held":"yes")";
+/// The member of a board that switched itself off on a critical battery.
+constexpr std::string_view kBatteryShutdownText =
+    R"("last_shutdown":"battery_critical")";
 /// The battery members of a low battery.
 constexpr std::string_view kLowBatteryText =
     R"("battery":"low","analog_held":"no")";

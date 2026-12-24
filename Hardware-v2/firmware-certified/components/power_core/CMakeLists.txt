@@ -1,5 +1,7 @@
 idf_component_register(SRCS "src/charge_limit.cpp" "src/bq25896.cpp"
         "src/bq25896_adc.cpp"
+        "src/bq25896_ship.cpp"
+        "src/shutdown_policy.cpp"
         "src/bq25896_io.cpp" "src/charge_keeper.cpp"
         "src/identified_battery_fitment.cpp"
         "src/charger_status.cpp" "src/fault_hold.cpp"

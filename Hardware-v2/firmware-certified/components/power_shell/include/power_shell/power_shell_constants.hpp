@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4C65-42E5-50CC-EE4B
+// uses-cert: stamp-file GOLD CF89-4AAC-5509-FB43
 /// @file
 /// Names and values of what the power chapter stores in NVS. Values only.
 #pragma once
@@ -24,6 +24,18 @@ constexpr std::uint8_t kStoredBatteryFitted = 1;
 
 /// Stored value of no battery.
 constexpr std::uint8_t kStoredNoBattery = 0;
+
+/// NVS key of the cause of the last shutdown, an unsigned 8-bit value.
+constexpr char kShutdownCauseKey[] = "shutdown_why";
+
+/// Stored value of no shutdown.
+constexpr std::uint8_t kStoredNoShutdown = 0;
+
+/// Stored value of a shutdown on a critical battery.
+constexpr std::uint8_t kStoredBatteryShutdown = 1;
+
+/// Stored value of a shutdown by the storage command.
+constexpr std::uint8_t kStoredStorageShutdown = 2;
 
 /// Lowest die temperature the sensor range must cover, in degrees Celsius:
 /// below the cold stop of temperature_constants.hpp with margin.

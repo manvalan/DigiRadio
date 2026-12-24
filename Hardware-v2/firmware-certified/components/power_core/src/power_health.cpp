@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0EFF-0A10-4340-96E9
+// uses-cert: stamp-file GOLD 02FB-40B9-0295-8ED6
 /// @file
 /// The JSON of the last power report.
 #include "power/power_health.hpp"
@@ -37,6 +37,10 @@ constexpr auto kGaugeWords =
 /// Words of BatteryState, in its order.
 constexpr auto kBatteryWords = std::to_array<std::string_view>(
     {"unknown", "normal", "low", "critical"});
+
+/// Words of ShutdownCause, in its order.
+constexpr auto kShutdownWords = std::to_array<std::string_view>(
+    {"none", "battery_critical", "storage"});
 
 /// Words of VbusPresence, in its order.
 constexpr auto kSourceWords =
@@ -118,13 +122,13 @@ void addBattery(boot::JsonObjectBuilder& json, BatteryState state)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 7031-3A39-6F05-8A26
+// uses-cert: stamp GOLD BE45-F536-52A7-C91C
 boot::SectionName PowerHealth::name() const
 {
     return boot::SectionName::fixed(kPowerSectionName);
 }
 
-// uses-cert: stamp GOLD C8C2-E27B-6B5F-A55B
+// uses-cert: stamp GOLD F6F9-9F8C-0F0D-DF7C
 std::optional<boot::SectionValue> PowerHealth::renderValue() const
 {
     const auto report = cell_.report();
@@ -137,13 +141,21 @@ std::optional<boot::SectionValue> PowerHealth::renderValue() const
     addLevel(json, report->status.level);
     json.addText("gauge", wordOf(kGaugeWords, report->status.gauge));
     addBattery(json, report->battery);
+    json.addText("last_shutdown",
+                 wordOf(kShutdownWords, lastShutdown_.load()));
     return boot::sectionValueOrNone(json.str());
 }
 
-// uses-cert: stamp GOLD 2125-F1AC-C736-E22B
+// uses-cert: stamp GOLD FEAE-8AEF-1DD6-2F5D
 PowerStatusCell& PowerHealth::cell() noexcept
 {
     return cell_;
+}
+
+// uses-cert: stamp GOLD 59F6-34CD-D82B-891E
+void PowerHealth::noteLastShutdown(ShutdownCause cause) noexcept
+{
+    lastShutdown_ = cause;
 }
 
 }  // namespace power

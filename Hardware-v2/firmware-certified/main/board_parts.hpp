@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B32C-6A3C-DEB1-15C2
+// uses-cert: stamp-file GOLD 3410-98A4-9289-9AED
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -47,6 +47,7 @@
 #include "composition/peripheral_diagnostics.hpp"
 #include "composition/platform_steps.hpp"
 #include "composition/power_side.hpp"
+#include "power_stores.hpp"
 #include "net_shell/api_server.hpp"
 #include "net_shell/idf_work_signal.hpp"
 #include "net_shell/long_worker_task.hpp"
@@ -151,27 +152,6 @@ struct Diagnostics {
     diag::AnalogGateCheck analogGate;
     /// The power checks, from the reading of the declared battery on.
     std::optional<PowerChecks> power;
-};
-
-/// The power stores and the power side: the declared battery, the stored
-/// preference, the dispatcher of the preset token and the side itself.
-// uses-cert: stamp GOLD 4236-6DFA-6717-DC41
-struct PowerStores {
-    /// Builds the stores over the NVS seam and the side over the platform;
-    /// the status cell is the one the health section reads.
-    PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs,
-                power::PowerStatusCell& cell);
-
-    /// The declared battery, in NVS.
-    power_shell::NvsBatteryFitment fitment;
-    /// The automatic power-on preference, in NVS.
-    power_shell::NvsAnalogPreference preference;
-    /// Gives the token of the boot preset when the policy allows it.
-    commands::CommandDispatcher dispatcher;
-    /// Charge keeper, power monitor and analog control.
-    composition::PowerSide side;
-    /// The last report of the monitor, for the battery reading and health.
-    power::PowerStatusCell& status;
 };
 
 /// What the services task is built over.

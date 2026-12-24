@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D8B9-2050-446F-AE30
+// uses-cert: stamp-file GOLD B32C-7C43-FBC8-0C9C
 /// @file
 /// Driver of the BQ25896 charger: safe charge configuration and status.
 #pragma once
@@ -11,6 +11,7 @@
 #include "platform/platform_error.hpp"
 #include "power/bq25896_adc.hpp"
 #include "power/bq25896_io.hpp"
+#include "power/bq25896_ship.hpp"
 #include "power/charge_limit.hpp"
 #include "power/charger_status.hpp"
 
@@ -64,7 +65,7 @@ enum class ChargeEnable : std::uint8_t {
 /// the chip did not do what the driver asked. A chip whose REG14 does not
 /// name a BQ25896, or cannot be read, is never written: not even to turn
 /// the charge off.
-// uses-cert: stamp GOLD 8CC8-1CF9-AC75-79A8
+// uses-cert: stamp GOLD A8EF-315A-D8FF-D7E3
 class Bq25896 {
 public:
     /// Uses the bus without talking to the charger yet.
@@ -122,6 +123,10 @@ public:
     /// The ADC of this charger, over the same identified register access.
     // uses-cert: stamp GOLD F9AB-D7DF-E5FE-9EB4
     [[nodiscard]] Bq25896Adc adc() noexcept { return Bq25896Adc{io_}; }
+
+    /// The ship mode of this charger, over the same identified access.
+    // uses-cert: stamp GOLD DF13-5F0B-F13F-6C98
+    [[nodiscard]] Bq25896Ship ship() noexcept { return Bq25896Ship{io_}; }
 
 private:
     /// The configuration of configureSafeCharge().

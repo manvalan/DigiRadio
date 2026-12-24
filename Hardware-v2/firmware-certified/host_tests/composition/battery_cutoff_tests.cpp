@@ -1,7 +1,10 @@
-// uses-cert: stamp-file GOLD 8C7E-53DE-46DB-8A51
+// uses-cert: stamp-file GOLD 965A-6BC1-07E1-3F37
 /// @file
 /// Host tests of the low battery on the power side: a falling gauge, mute
 /// before the analog off, the cases without action, the refused power-on.
+
+#include <algorithm>
+#include <cstddef>
 
 #include <gtest/gtest.h>
 
@@ -22,7 +25,9 @@
 #include "power/power_status_cell.hpp"
 #include "power_chapter_test_constants.hpp"
 #include "power_core_test_constants.hpp"
+#include "power/shutdown_constants.hpp"
 #include "recording_i2c_bus.hpp"
+#include "shutdown_test_constants.hpp"
 
 namespace {
 
@@ -337,4 +342,148 @@ TEST(BatteryCutoff, HoldsTheStoredPreferenceUntilUsb)
     rig.plugUsb();
     rig.run(power_test::kSecondsShort);
     EXPECT_TRUE(rig.analogOn());
+}
+
+namespace {
+
+/// A rig whose cut-off has the shutdown, over a charger with REG09.
+// uses-cert: stamp GOLD 1562-3690-616C-D259
+struct ShutdownRig {
+    // uses-cert: stamp GOLD 2284-ECB8-DB05-C75B
+    ShutdownRig()
+    {
+        rig.watched.cutoff.shutdown = &fakes.ports;
+        rig.chips.chargerBus.setByte(power::kRegMiscOperation,
+                                     power_test::kMiscResetByte);
+    }
+
+    /// Powers on, then lets the cell fall to critical.
+    // uses-cert: stamp GOLD FACF-E736-D96F-D0A5
+    void fall()
+    {
+        powerOn(rig);
+        rig.cellReads(power_test::kVcellCritical, power_test::kSocHealthy);
+    }
+
+    composition_test::FakeShutdown fakes;
+    BatteryRig rig;
+};
+
+}  // namespace
+
+// uses-cert: stamp GOLD AEA2-4263-57E2-57F9
+TEST(BatteryShutdown, ArmsTheShipModeSixtySecondsAfterTheCut)
+{
+    ShutdownRig shut;
+    shut.fall();
+    shut.rig.run(power_test::kSecondsBeforeShutdown);
+    EXPECT_TRUE(shut.fakes.power.sleeps.empty());
+    shut.rig.run(1);
+    ASSERT_EQ(shut.fakes.power.sleeps.size(), 1U);
+    EXPECT_EQ(shut.fakes.power.sleeps.front(), power::kShipSettleSleep);
+    EXPECT_EQ(shut.fakes.record.causes,
+              std::vector{power::ShutdownCause::BatteryCritical});
+    EXPECT_EQ(shut.rig.chips.chargerBus.byteAt(power::kRegMiscOperation),
+              power_test::kMiscDelayedShipByte);
+    EXPECT_FALSE(shut.rig.analogOn());
+    shut.rig.run(power_test::kSecondsLong);
+    EXPECT_EQ(shut.fakes.power.sleeps.size(), 1U);
+}
+
+// uses-cert: stamp GOLD 06B7-B521-64C6-6C2B
+TEST(BatteryShutdown, NeverWithUsbNorDuringAnUpdate)
+{
+    ShutdownRig usb;
+    usb.rig.plugUsb();
+    usb.fall();
+    usb.rig.run(power_test::kSecondsLong + power_test::kSecondsLong);
+    EXPECT_TRUE(usb.fakes.power.sleeps.empty());
+    ShutdownRig update;
+    update.rig.watched.cutoff.update.running = true;
+    update.fall();
+    update.rig.run(power_test::kSecondsLong + power_test::kSecondsLong);
+    EXPECT_TRUE(update.fakes.power.sleeps.empty());
+}
+
+// uses-cert: stamp GOLD B9BF-344E-34AC-BE68
+TEST(BatteryShutdown, NeverWithoutAGauge)
+{
+    ShutdownRig shut;
+    shut.fall();
+    shut.rig.runWithGaugeFailing(PlatformError::Nack);
+    shut.rig.runWithGaugeFailing(PlatformError::Nack);
+    EXPECT_TRUE(shut.fakes.power.sleeps.empty());
+}
+
+// uses-cert: stamp GOLD 0584-D524-9C78-D097
+TEST(BatteryShutdown, AnImageInTrialWaitsTenMinutesFromTheStart)
+{
+    ShutdownRig shut;
+    shut.fakes.image.state = boot::BootImageState::PendingVerify;
+    shut.fall();
+    while (shut.fakes.power.sleeps.empty() &&
+           shut.rig.now.fromOrigin() < power_test::kAfterTrialGuard +
+                                           power_test::kGrace +
+                                           power_test::kGrace) {
+        shut.rig.run(1);
+    }
+    ASSERT_EQ(shut.fakes.power.sleeps.size(), 1U);
+    EXPECT_GE(shut.rig.now.fromOrigin(),
+              power_test::kAfterTrialGuard + power_test::kGrace);
+}
+
+// uses-cert: stamp GOLD 871B-F047-7721-E0A8
+TEST(BatteryShutdown, AShipModeThatFailsSleepsAnHour)
+{
+    ShutdownRig shut;
+    shut.rig.chips.chargerBus.inject(
+        {.refusedWrite = power::kRegMiscOperation});
+    shut.fakes.record.failing = true;
+    shut.fall();
+    shut.rig.run(power_test::kSecondsBeforeShutdown + 1);
+    ASSERT_EQ(shut.fakes.power.sleeps.size(), 1U);
+    EXPECT_EQ(shut.fakes.power.sleeps.front(), power::kShutdownRetrySleep);
+}
+
+// uses-cert: stamp GOLD C038-8D2F-F647-6337
+TEST(BatteryShutdown, TheCauseIsWrittenBeforeTheShipMode)
+{
+    ShutdownRig shut;
+    const auto& writes = shut.rig.chips.chargerBus.writes();
+    std::size_t writesAtRecord = 0;
+    shut.fakes.record.onRecord = [&writes, &writesAtRecord] {
+        writesAtRecord = writes.size();
+    };
+    shut.fall();
+    shut.rig.run(power_test::kSecondsBeforeShutdown + 1);
+    ASSERT_EQ(shut.fakes.power.sleeps.size(), 1U);
+    const auto first = std::ranges::find_if(writes, [](const auto& write) {
+        return write.reg == power::kRegMiscOperation;
+    });
+    ASSERT_NE(first, writes.end());
+    EXPECT_GE(static_cast<std::size_t>(first - writes.begin()),
+              writesAtRecord);
+}
+
+// uses-cert: stamp GOLD F0DC-CC68-1664-D650
+TEST(BatteryShutdown, AnInputClosesAShipModeLeftArmed)
+{
+    ShutdownRig shut;
+    shut.rig.chips.chargerBus.setByte(power::kRegMiscOperation,
+                                      power_test::kMiscDelayedShipByte);
+    shut.rig.plugUsb();
+    powerOn(shut.rig);
+    EXPECT_EQ(shut.rig.chips.chargerBus.byteAt(power::kRegMiscOperation),
+              power_test::kMiscDelayKeptByte);
+    EXPECT_TRUE(shut.fakes.power.sleeps.empty());
+}
+
+// uses-cert: stamp GOLD B364-4545-C048-1C22
+TEST(BatteryShutdown, AnUnknownImageStateNeverSwitchesOff)
+{
+    ShutdownRig shut;
+    shut.fakes.image.state = boot::BootImageState::Other;
+    shut.fall();
+    shut.rig.run(power_test::kSecondsLong + power_test::kSecondsLong);
+    EXPECT_TRUE(shut.fakes.power.sleeps.empty());
 }
