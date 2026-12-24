@@ -1,0 +1,30 @@
+# DigiRadio v2: programma ADAU1452 v6 (mixer, EQ a preset, strisce d'uscita)
+
+Script che costruisce il progetto SigmaStudio+ 3.4 `DigiRadio_ADAU1452_v6.ssprj`. Piano approvato da Michele il
+24/12/2026: `firmware-certified/elementi/programma-dsp-v6.md` nella cartella del progetto.
+
+**Stato:** script scritto, mai compilato. Nessun programma v6 è stato caricato su un DSP: si carica solo col sì
+scritto di Michele, e mai sulla scheda 3.
+
+## Cosa cambia rispetto al v5.1
+- `Source_Select` diventa un mixer: per ogni canale d'ingresso `InVol_*` e `InMute_*` con rampa HW, poi
+  `InputMix_L/R` (6 incroci ciascuno) e `MixHeadroom_L/R`. `Trim_*` e i misuratori d'ingresso restano.
+- Passa-alto `Subsonic` (Butterworth 4° ordine, 25 Hz) in un blocco proprio.
+- EQ su due banchi `EQ_A`/`EQ_B` (10 stadi doppia precisione, tipo 13) con `EqFade_A/B_L/R` ed `EqSum_L/R`:
+  il firmware scrive il preset nel banco muto e sfuma.
+- Super Bass tolto; `BassPad`/`BassBoost`/`BassMakeup` e `StereoSpread` con le esclusioni `Bypass_Bass`,
+  `Bypass_Spread` (0 = esclusa, difetto).
+- Tre strisce d'uscita uguali: `OutMatrix_*`, volume e muto per canale (`MasterVol`/`Mute` per la cassa BT,
+  `OutVol_ESP/TOS`, `OutMute_ESP/TOS`), `OutEQ_*` (4 stadi), limitatore (`Limiter_BT`, `Limiter_Line` per
+  l'ESP32, `Limiter_TOS`), misuratori `Meter_OutBT/OutLine/OutTOS`.
+- TOSLINK spenta di difetto: `SPDIF_TX_EN` = Disabled.
+
+## Domani sul portatile (passi del piano, sezione 7)
+1. SigmaStudio+ 3.4 con lo scripting attivo (porta 9090), `pip install thrift`, client Python sul `PYTHONPATH`.
+2. Facoltativo: trascinare un Limiter su una tela vuota e lanciare `--scopri` per leggere il nome del pin
+   `ActiveInactive`; se è quello, aggiungere `--limitatori` al passo 3.
+3. `python build_digiradio_adau1452_v6.py --ip <IP della radio> --compile` (compila ed esporta, non scarica).
+   Le righe `ATTENZIONE` dicono quali proprietà non esistono con quel nome.
+4. Controlli: 0 errori, cicli ≤ 55%, PM ≤ 50%, DM1 ≤ 90% nel `compiler_output.log`.
+5. `python -I check_v6_export.py export/DigiRadio_ADAU1452_v6_ADAU145xSchematic_0_PARAM.h` deve dire `OK`.
+6. Commit di progetto, `export/` e cartella del compilatore su questo ramo.
