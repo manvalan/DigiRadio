@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F17A-CA78-AF26-296D
+// uses-cert: stamp-file GOLD E1B1-17EB-097B-3B57
 // What the page says to the person about a delivery, and the results that
 // carry it.
 "use strict";
@@ -99,6 +99,7 @@
     // uses-cert: stamp GOLD 4F27-5AFD-6102-16B5
     error: () => failed("La radio ha risposto con un errore. Riprova.",
       true),
+    noRecovery: "recupero assente: aggiornamento non disponibile",
     sent: "Fatto. Ricollega il telefono alla rete di casa.",
     // The phases of the one tap, one sentence each.
     downloading: "Scarico e controllo l'aggiornamento…",

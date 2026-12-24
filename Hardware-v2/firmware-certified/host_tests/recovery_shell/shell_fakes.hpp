@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 13D0-5E4C-4B76-4132
+// uses-cert: stamp-file GOLD 898F-AF4D-3E52-7151
 /// @file
 /// Fakes of the seams of recovery_shell.
 #pragma once
@@ -30,7 +30,7 @@ struct FlashChange {
 };
 
 /// Records erases and writes; one failure fails every call.
-// uses-cert: stamp GOLD 0D24-E62E-80E6-42B8
+// uses-cert: stamp GOLD 407E-0791-11DD-E53A
 class FakeRecoveryFlash final
     : public recovery_shell::IEspRecoveryFlashApi {
 public:
@@ -43,24 +43,28 @@ public:
         recovery_shell::DigestBytes{}};
     /// True when erases and writes fail.
     bool broken = false;
+    /// The slot each change was asked for.
+    std::vector<core::SlotIndex> named;
 
     /// Records the erase.
-    // uses-cert: stamp GOLD 1835-C55A-CB98-3C0D
-    boot_shell::EspResult<void> erase(boot_shell::PartitionRef partition,
-                                      std::size_t offset,
-                                      std::size_t length) override
+    // uses-cert: stamp GOLD 2107-B829-3F65-BCB5
+    boot_shell::EspResult<void> erase(
+        const recovery_shell::AimedPartition& aimed, std::size_t offset,
+        std::size_t length) override
     {
-        erased.push_back({partition, offset, length});
+        named.push_back(aimed.slot.index());
+        erased.push_back({aimed.partition, offset, length});
         return outcome();
     }
 
     /// Records the write.
-    // uses-cert: stamp GOLD 88E4-68E7-2101-3418
+    // uses-cert: stamp GOLD 8CC5-3DD8-4AC2-E474
     boot_shell::EspResult<void> write(
-        boot_shell::PartitionRef partition, std::size_t offset,
+        const recovery_shell::AimedPartition& aimed, std::size_t offset,
         std::span<const std::byte> data) override
     {
-        written.push_back({partition, offset, data.size()});
+        named.push_back(aimed.slot.index());
+        written.push_back({aimed.partition, offset, data.size()});
         return outcome();
     }
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9188-4A23-1ED8-6B35
+// uses-cert: stamp-file GOLD 96AB-DDB7-1ACE-B1BD
 /// @file
 /// A slot in memory that logs what was done to it.
 #pragma once
@@ -48,8 +48,33 @@ struct Operation {
     bool operator==(const Operation&) const = default;
 };
 
+/// The answer of an erase or a write that fails.
+// uses-cert: stamp GOLD CC77-9886-3ABD-BCA8
+inline recovery::ISlotFlash::Result slotFailure()
+{
+    return std::unexpected(recovery::SlotFlashError::Failed);
+}
+
+/// What was asked of the slot.
+// uses-cert: stamp GOLD B650-895B-DC07-A264
+struct SlotHistory {
+    /// The operations, in order.
+    std::vector<Operation> operations;
+    /// Of each of them, whether a slot was named.
+    std::vector<bool> named;
+
+    /// Adds one operation.
+    // uses-cert: stamp GOLD 1A65-9B07-CF03-A1D3
+    void note(const Operation& asked,
+              const std::optional<recovery::RecoverySlot>& slot)
+    {
+        operations.push_back(asked);
+        named.push_back(slot.has_value());
+    }
+};
+
 /// The recovery slot, 4 MB of memory.
-// uses-cert: stamp GOLD 781D-5853-0CAC-222D
+// uses-cert: stamp GOLD B609-E0FF-330E-FE92
 class FakeSlotFlash final : public recovery::ISlotFlash {
 public:
     /// True when erases and writes fail.
@@ -63,26 +88,44 @@ public:
         std::ranges::copy(held, memory_.begin());
     }
 
+    /// The slot the installer named last, if any.
+    std::optional<recovery::RecoverySlot> aimed;
+    /// The erases and writes asked.
+    SlotHistory history;
+
+    /// Keeps the named slot.
+    // uses-cert: stamp GOLD 7769-F19E-1DB3-C32F
+    void aim(const std::optional<recovery::RecoverySlot>& slot) override
+    {
+        aimed = slot;
+    }
+
     /// Sets the block to the erased value.
-    // uses-cert: stamp GOLD 3563-A6C1-C64B-A2D5
+    // uses-cert: stamp GOLD 0B32-3173-0EE2-AE99
     Result erase(recovery::SlotOffset at, recovery::EraseChunk chunk) override
     {
-        log_.push_back({Move::Erase, at.fromStart, chunk.length});
+        history.note({Move::Erase, at.fromStart, chunk.length}, aimed);
         const auto start = memory_.begin() + at.fromStart.value();
         std::fill(start, start + chunk.length.value(), kErased);
-        return answer();
+        if (broken) {
+            return slotFailure();
+        }
+        return {};
     }
 
     /// Copies the bytes.
-    // uses-cert: stamp GOLD 98D8-C4A9-FC6E-C80C
+    // uses-cert: stamp GOLD B840-5D49-A8DD-6B48
     Result write(recovery::SlotOffset at,
                  std::span<const std::byte> data) override
     {
         const core::Size<core::bytes> length{
             static_cast<core::bytes::Rep>(data.size())};
-        log_.push_back({Move::Write, at.fromStart, length});
+        history.note({Move::Write, at.fromStart, length}, aimed);
         std::ranges::copy(data, memory_.begin() + at.fromStart.value());
-        return answer();
+        if (broken) {
+            return slotFailure();
+        }
+        return {};
     }
 
     /// The bytes at that place.
@@ -152,8 +195,11 @@ public:
     }
 
     /// The operations so far.
-    // uses-cert: stamp GOLD BF41-C803-EA1D-0F59
-    const std::vector<Operation>& log() const { return log_; }
+    // uses-cert: stamp GOLD 2793-7707-C42A-2E23
+    const std::vector<Operation>& log() const
+    {
+        return history.operations;
+    }
 
     /// Makes later writes change a byte of what they store.
     // uses-cert: stamp GOLD 25C2-2405-77A3-0796
@@ -163,18 +209,7 @@ public:
     }
 
 private:
-    /// What an erase or a write answers.
-    // uses-cert: stamp GOLD AD27-9CDF-6A10-7C3D
-    Result answer() const
-    {
-        if (broken) {
-            return std::unexpected(recovery::SlotFlashError::Failed);
-        }
-        return {};
-    }
-
     Bytes memory_;
-    std::vector<Operation> log_;
     std::optional<std::expected<core::Sha256Digest, recovery::SlotFlashError>>
         reported_;
 };

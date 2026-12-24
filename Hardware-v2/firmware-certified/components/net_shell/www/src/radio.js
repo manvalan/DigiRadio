@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A053-FD58-8744-2780
+// uses-cert: stamp-file GOLD 590D-092C-498F-F43D
 // The production image, as the page sees it on the home network.
 "use strict";
 {
@@ -10,6 +10,13 @@
     const info = reply.status === DR.http.ok && DR.parseJson(reply.bytes);
     return info && info.board === DR.config.board ? info : null;
   }
+
+  // Whether the "recovery" of the health card says that there is no recovery
+  // image: the slot is empty, or the installer has still to fill it.
+  // uses-cert: stamp GOLD FDB4-B278-7024-309A
+  const missingIn = (recovery) => Boolean(recovery) &&
+    (recovery.slot === "empty" ||
+      ["retrying", "restoring"].includes(recovery.stage));
 
   class Radio {
     // uses-cert: stamp GOLD 3EA7-8752-256D-0598
@@ -35,6 +42,20 @@
         return infoOf(reply);
       } catch (error) {
         return null;
+      }
+    }
+
+    // True when the radio says its recovery image is missing. A radio that
+    // does not say is not held back.
+    // uses-cert: stamp GOLD 76F0-0CF5-BD4A-4873
+    async recoveryMissing() {
+      try {
+        const reply = await this.send("/api/health", {});
+        const health = reply.status === DR.http.ok &&
+          DR.parseJson(reply.bytes);
+        return missingIn(health && health.recovery);
+      } catch (error) {
+        return false;
       }
     }
 

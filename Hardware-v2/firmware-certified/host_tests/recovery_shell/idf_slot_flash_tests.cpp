@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C6DF-4C7F-94E7-9EA7
+// uses-cert: stamp-file GOLD 2826-AFD2-1432-BA31
 /// @file
 /// The other slot: which one it is, what reaches it and its digests.
 
@@ -16,8 +16,22 @@ namespace {
 
 using namespace recovery_shell_test;
 
+/// The slot the rule names while the slot of this index runs.
+// uses-cert: stamp GOLD 8D60-21F4-1C72-45B4
+recovery::RecoverySlot namedSlot(std::uint8_t running)
+{
+    const auto slot = [running](std::uint8_t index) {
+        return boot::SlotInfo::create(
+                   boot::SlotNumber{index}, boot::SlotContent::Safe,
+                   index == running ? boot::RunningState::Running
+                                    : boot::RunningState::NotRunning)
+            .value();
+    };
+    return recovery::RecoveryTarget::select(slot(0), slot(1)).value();
+}
+
 /// A flash with both OTA slots, the first one running.
-// uses-cert: stamp GOLD 7AA8-C2AD-2BB1-E8AC
+// uses-cert: stamp GOLD E8A8-3047-1949-D40F
 struct Rig {
     boot_shell_test::FakeFlash partitions;
     boot_shell::PartitionRef first = partitions.addPartition(
@@ -31,6 +45,9 @@ struct Rig {
     FakeRecoveryFlash flash;
     FakeHash hash;
     recovery_shell::IdfSlotFlash slot{{ota, flash, hash}};
+
+    // uses-cert: stamp GOLD 8490-4597-3117-C641
+    Rig() { slot.aim(namedSlot(0)); }
 };
 
 // uses-cert: stamp GOLD 16DE-47F8-7676-AECE
@@ -65,30 +82,55 @@ TEST(IdfSlotFlash, ErasesAndWritesTheSlotThatIsNotRunning)
               (FlashChange{rig.second, place, data.size()}));
 }
 
-// uses-cert: stamp GOLD 6737-49C8-B22D-5B61
+// uses-cert: stamp GOLD 170C-1F8C-759B-8ECB
 TEST(IdfSlotFlash, WritesTheFirstSlotWhenTheSecondRuns)
 {
     Rig rig;
     boot_shell_test::FakeEspOtaApi ota{rig.partitions,
                                        boot_shell::subtypeOfSlot(1)};
     recovery_shell::IdfSlotFlash slot{{ota, rig.flash, rig.hash}};
+    slot.aim(namedSlot(1));
 
     EXPECT_TRUE(slot.erase(at(kPlace), {kPiece}));
 
     EXPECT_EQ(rig.flash.erased.front().partition, rig.first);
 }
 
-// uses-cert: stamp GOLD 38CE-B2CC-CAEA-19C3
+// uses-cert: stamp GOLD D841-79BC-31D4-AFA1
 TEST(IdfSlotFlash, TouchesNothingWhenNoOtaSlotRuns)
 {
     Rig rig;
     boot_shell_test::FakeEspOtaApi ota{rig.partitions, kFactorySubtype};
     recovery_shell::IdfSlotFlash slot{{ota, rig.flash, rig.hash}};
+    slot.aim(namedSlot(0));
 
     EXPECT_FALSE(slot.erase(at(kPlace), {kPiece}));
     EXPECT_FALSE(slot.imageDigest());
     EXPECT_FALSE(slot.fileDigest(digested()));
     EXPECT_TRUE(rig.flash.erased.empty());
+}
+
+// uses-cert: stamp GOLD 62CA-6DBF-DC8C-C182
+TEST(IdfSlotFlash, ChangesNothingUntilASlotIsNamed)
+{
+    Rig rig;
+    rig.slot.aim(std::nullopt);
+
+    EXPECT_FALSE(rig.slot.erase(at(kPlace), {kPiece}));
+    EXPECT_FALSE(rig.slot.write(at(kPlace), recovery_test::Bytes(1)));
+
+    EXPECT_TRUE(rig.flash.erased.empty());
+    EXPECT_TRUE(rig.flash.written.empty());
+}
+
+// uses-cert: stamp GOLD 9DB9-E663-120E-C27E
+TEST(IdfSlotFlash, PassesTheNamedSlotWithEveryChange)
+{
+    Rig rig;
+
+    EXPECT_TRUE(rig.slot.erase(at(kPlace), {kPiece}));
+
+    EXPECT_EQ(rig.flash.named.front(), namedSlot(0).index());
 }
 
 // uses-cert: stamp GOLD BA94-DC75-1819-5058

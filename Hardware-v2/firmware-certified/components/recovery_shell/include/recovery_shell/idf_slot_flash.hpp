@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1682-A6EE-3B0A-F1C8
+// uses-cert: stamp-file GOLD 3345-1229-D3C1-C494
 /// @file
 /// The other OTA slot as the installer writes it.
 #pragma once
@@ -29,12 +29,15 @@ struct SlotFlashParts {
 
 /// The OTA slot that is not running. No operation can reach the running
 /// one, nor bytes past the end of a slot.
-// uses-cert: stamp GOLD 6B03-D1EC-B17B-D36F
+// uses-cert: stamp GOLD 0E6C-B6DF-B759-F157
 class IdfSlotFlash final : public recovery::ISlotFlash {
 public:
     /// Works through the parts.
     // uses-cert: stamp GOLD E304-B73B-09E7-5881
     explicit IdfSlotFlash(SlotFlashParts parts) noexcept : parts_(parts) {}
+
+    /// Keeps the slot the rule named; without one nothing is changed.
+    void aim(const std::optional<recovery::RecoverySlot>& slot) override;
 
     /// Erases one block of the other slot.
     [[nodiscard]] Result erase(recovery::SlotOffset at,
@@ -60,6 +63,8 @@ private:
     [[nodiscard]] std::optional<boot_shell::PartitionRef> other() const;
     [[nodiscard]] std::optional<boot_shell::PartitionRef> reach(
         recovery::SlotOffset at, std::size_t length) const;
+    [[nodiscard]] std::optional<AimedPartition> changeable(
+        recovery::SlotOffset at, std::size_t length) const;
     [[nodiscard]] bool feed(boot_shell::PartitionRef slot,
                             std::size_t length) const;
     [[nodiscard]] bool feedBlock(boot_shell::PartitionRef slot,
@@ -67,6 +72,7 @@ private:
                                  std::span<std::uint8_t> block) const;
 
     SlotFlashParts parts_;
+    std::optional<recovery::RecoverySlot> aimed_;
 };
 
 }  // namespace recovery_shell

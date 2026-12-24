@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D267-5B01-4FC4-6A47
+// uses-cert: stamp-file GOLD E129-1631-6022-0226
 /// @file
 /// Host tests of the installer of the recovery image, one move at a time.
 
@@ -304,6 +304,31 @@ TEST(RecoveryInstaller, NeverWritesASlotWithAProductionImage)
 
     EXPECT_EQ(bench.radio.source.fetches, 0U);
     EXPECT_TRUE(bench.radio.flash.log().empty());
+}
+
+// uses-cert: stamp GOLD 2036-D835-8DB7-A62F
+TEST(RecoveryInstaller, NamesTheSlotOfTheRuleBeforeAnyChange)
+{
+    Bench bench;
+
+    EXPECT_EQ(bench.restart(), std::nullopt);
+
+    ASSERT_TRUE(bench.radio.flash.aimed.has_value());
+    EXPECT_EQ(bench.radio.flash.aimed->index().value().value(), 1);
+    const auto& named = bench.radio.flash.history.named;
+    EXPECT_EQ(std::ranges::count(named, false), 0);
+}
+
+// uses-cert: stamp GOLD CFA9-1E05-A0D5-24A7
+TEST(RecoveryInstaller, TakesTheNameBackWhenTheRuleRefuses)
+{
+    Bench bench;
+    static_cast<void>(bench.restart());
+    bench.radio.slots.forced = boot::SlotContent::Production;
+
+    EXPECT_EQ(bench.restart(), InstallRefusal::TargetProduction);
+
+    EXPECT_FALSE(bench.radio.flash.aimed.has_value());
 }
 
 // uses-cert: stamp GOLD F5C3-A8AE-9C59-C2AC

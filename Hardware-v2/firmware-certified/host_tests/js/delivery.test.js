@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7294-6747-6EDF-26EA
+// uses-cert: stamp-file GOLD 5B41-EE4F-2E87-E004
 // The one tap: the radio goes to the safe image, which joins the home
 // network on the same address and gets the image there.
 "use strict";
@@ -34,7 +34,7 @@ function sentAsContracted(world) {
   assert.deepStrictEqual(new Uint8Array(ota.options.body), world.image);
 }
 
-// uses-cert: stamp GOLD AB2D-6D7A-9C75-CA04
+// uses-cert: stamp GOLD BFAC-2557-1D23-1549
 test("happy path: one tap, same address, in order", async () => {
   const { world, flow } = await ready();
   const result = await update(world, flow);
@@ -42,6 +42,7 @@ test("happy path: one tap, same address, in order", async () => {
   assert.deepStrictEqual(story(world), [
     "GET /api/system/version @home",
     "GET site:manifest.json @home",
+    "GET /api/health @home",
     "GET site:digiradio-v2-v1.3.0.bin @home",
     "GET /api/system/version @home",
     "POST /api/recovery/safe @home",

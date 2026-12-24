@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5E28-15C0-92D5-F2B5
+// uses-cert: stamp-file GOLD 72A1-7BB4-B3B7-E123
 /// @file
 /// The visits of the installer over the facts, the gate and the claim of
 /// the board, with the flash and the site of recovery_core in memory.
@@ -70,7 +70,7 @@ public:
 };
 
 /// The slot, noting whether the gate was locked at each change.
-// uses-cert: stamp GOLD CF68-92DB-54B7-424E
+// uses-cert: stamp GOLD 4DAF-2398-8F95-925D
 class GateWatchedFlash final : public recovery::ISlotFlash {
 public:
     // uses-cert: stamp GOLD 2577-2D76-DC8C-B59C
@@ -83,6 +83,12 @@ public:
     /// Changes asked, and those asked with the gate open.
     std::size_t changes = 0;
     std::size_t unlocked = 0;
+
+    // uses-cert: stamp GOLD DC0F-8F72-CED9-9CC3
+    void aim(const std::optional<recovery::RecoverySlot>& slot) override
+    {
+        inner_.aim(slot);
+    }
 
     // uses-cert: stamp GOLD DBD2-7688-DEC2-37D0
     Result erase(recovery::SlotOffset at,

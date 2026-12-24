@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6274-872C-991D-C0C8
+// uses-cert: stamp-file GOLD BDE8-3C77-6244-2F45
 /// @file
 /// Host tests of the old image of the slot: kept before the first erase, put
 /// back after the last try, and tries with no end for a touched slot.
@@ -19,7 +19,7 @@ using recovery::RecoveryInstaller;
 
 /// The slot, whose first sector fails to be written this many times, and
 /// whose image digest may be unreadable.
-// uses-cert: stamp GOLD 3B8A-F56D-A667-9278
+// uses-cert: stamp GOLD 95B3-9307-9B15-64DE
 class FailingFlash final : public recovery::ISlotFlash {
 public:
     // uses-cert: stamp GOLD 7226-F161-7E68-E53D
@@ -29,6 +29,12 @@ public:
     std::size_t failures = 0;
     /// True when the image of the slot cannot be read back.
     bool blind = false;
+
+    // uses-cert: stamp GOLD 2ADF-1E9B-9E05-A4C6
+    void aim(const std::optional<recovery::RecoverySlot>& slot) override
+    {
+        slot_->aim(slot);
+    }
 
     // uses-cert: stamp GOLD 092A-BE54-998D-5ADB
     Result erase(recovery::SlotOffset at, recovery::EraseChunk chunk) override

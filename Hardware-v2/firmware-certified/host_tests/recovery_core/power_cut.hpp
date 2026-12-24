@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6C8A-06F3-BE2C-4B71
+// uses-cert: stamp-file GOLD 1293-A42D-1C01-1EAF
 /// @file
 /// The power of the board, which a test cuts at one persistent operation,
 /// and the ports that draw from it.
@@ -63,7 +63,7 @@ private:
 
 /// The slot behind the power: a torn erase leaves the first sector of the
 /// block, or the first half of a sector; a torn write stores its first half.
-// uses-cert: stamp GOLD F1B6-BCA5-318B-960C
+// uses-cert: stamp GOLD BDFA-542A-E651-FB9F
 class CutFlash final : public recovery::ISlotFlash {
 public:
     /// This slot, fed by this power.
@@ -80,6 +80,13 @@ public:
     /// Makes the next write of the first sector fail, with power left.
     // uses-cert: stamp GOLD 5802-52E6-1AEA-BC32
     void glitch() { failingHead_ = heads_.size() + 1; }
+
+    /// Keeps the named slot; it draws no power.
+    // uses-cert: stamp GOLD D78C-64F8-3C20-FF3F
+    void aim(const std::optional<recovery::RecoverySlot>& slot) override
+    {
+        slot_->aim(slot);
+    }
 
     /// The bytes at that place; reading draws no power.
     // uses-cert: stamp GOLD 0827-F938-6841-2D53

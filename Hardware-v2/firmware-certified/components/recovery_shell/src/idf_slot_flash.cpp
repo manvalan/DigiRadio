@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A962-5151-67E2-637D
+// uses-cert: stamp-file GOLD 3AEE-8D5C-11C4-DD69
 /// @file
 /// The operations on the slot that is not running.
 
@@ -26,12 +26,18 @@ std::size_t countOf(core::Size<core::bytes> size) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 4173-EF3B-3B9A-1156
+// uses-cert: stamp GOLD AEF3-ED0E-A280-64F0
+void IdfSlotFlash::aim(const std::optional<recovery::RecoverySlot>& slot)
+{
+    aimed_ = slot;
+}
+
+// uses-cert: stamp GOLD A5AC-3C95-A0D0-87AE
 IdfSlotFlash::Result IdfSlotFlash::erase(recovery::SlotOffset at,
                                          recovery::EraseChunk chunk)
 {
     const std::size_t length = countOf(chunk.length);
-    const auto slot = reach(at, length);
+    const auto slot = changeable(at, length);
     if (!slot ||
         !parts_.flash.erase(*slot, countOf(at.fromStart), length)) {
         return kFailed;
@@ -39,11 +45,11 @@ IdfSlotFlash::Result IdfSlotFlash::erase(recovery::SlotOffset at,
     return {};
 }
 
-// uses-cert: stamp GOLD D21A-F8EC-A417-799C
+// uses-cert: stamp GOLD E902-D84E-5007-6E1C
 IdfSlotFlash::Result IdfSlotFlash::write(recovery::SlotOffset at,
                                          std::span<const std::byte> data)
 {
-    const auto slot = reach(at, data.size());
+    const auto slot = changeable(at, data.size());
     if (!slot ||
         !parts_.flash.write(*slot, countOf(at.fromStart), data)) {
         return kFailed;
@@ -51,7 +57,7 @@ IdfSlotFlash::Result IdfSlotFlash::write(recovery::SlotOffset at,
     return {};
 }
 
-// uses-cert: stamp GOLD 8485-BD16-3380-701D
+// uses-cert: stamp GOLD 6E3C-88BA-A0AB-9F9B
 IdfSlotFlash::Result IdfSlotFlash::read(recovery::SlotOffset at,
                                         std::span<std::byte> into) const
 {
@@ -66,7 +72,7 @@ IdfSlotFlash::Result IdfSlotFlash::read(recovery::SlotOffset at,
 }
 
 std::expected<core::Sha256Digest, recovery::SlotFlashError>
-// uses-cert: stamp GOLD B51C-90D6-F4FD-3EC4
+// uses-cert: stamp GOLD 3590-D17F-AEF9-2A54
 IdfSlotFlash::fileDigest(recovery::ImageSize length) const
 {
     const auto slot = other();
@@ -82,7 +88,7 @@ IdfSlotFlash::fileDigest(recovery::ImageSize length) const
 }
 
 std::expected<core::Sha256Digest, recovery::SlotFlashError>
-// uses-cert: stamp GOLD 5FC5-459C-DDA5-5518
+// uses-cert: stamp GOLD F5E8-51EE-094B-658E
 IdfSlotFlash::imageDigest() const
 {
     const auto slot = other();
@@ -97,7 +103,7 @@ IdfSlotFlash::imageDigest() const
 }
 
 /// Nothing unless the running partition is one of the two OTA slots.
-// uses-cert: stamp GOLD E647-EA1B-E89A-0ED8
+// uses-cert: stamp GOLD 0B5B-6D94-EDF3-1F4F
 std::optional<boot_shell::PartitionRef> IdfSlotFlash::other() const
 {
     const std::uint8_t running = parts_.ota.runningSubtype();
@@ -115,7 +121,7 @@ std::optional<boot_shell::PartitionRef> IdfSlotFlash::other() const
 }
 
 /// The other slot, if the range stays inside it.
-// uses-cert: stamp GOLD 86A5-8846-243B-B1B8
+// uses-cert: stamp GOLD 1F2F-96CD-4CED-80BF
 std::optional<boot_shell::PartitionRef> IdfSlotFlash::reach(
     recovery::SlotOffset at, std::size_t length) const
 {
@@ -127,8 +133,20 @@ std::optional<boot_shell::PartitionRef> IdfSlotFlash::reach(
     return other();
 }
 
+/// The reachable slot, to be changed: nothing until the rule named one.
+// uses-cert: stamp GOLD 6784-E61A-7820-F8AF
+std::optional<AimedPartition> IdfSlotFlash::changeable(
+    recovery::SlotOffset at, std::size_t length) const
+{
+    const auto slot = reach(at, length);
+    if (!slot || !aimed_) {
+        return std::nullopt;
+    }
+    return AimedPartition{*aimed_, *slot};
+}
+
 /// The block is on the heap: the task stack is for TLS.
-// uses-cert: stamp GOLD 95D8-B8FB-2CD5-69FE
+// uses-cert: stamp GOLD 4356-A9DF-A0F6-02FB
 bool IdfSlotFlash::feed(boot_shell::PartitionRef slot,
                         std::size_t length) const
 {
@@ -144,7 +162,7 @@ bool IdfSlotFlash::feed(boot_shell::PartitionRef slot,
     return true;
 }
 
-// uses-cert: stamp GOLD 80AA-F9C5-F248-1269
+// uses-cert: stamp GOLD 4A0C-DACE-8941-6F06
 bool IdfSlotFlash::feedBlock(boot_shell::PartitionRef slot,
                              std::size_t offset,
                              std::span<std::uint8_t> block) const

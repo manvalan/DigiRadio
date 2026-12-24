@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CD7F-8D88-FD92-FA28
+// uses-cert: stamp-file GOLD 5B45-255F-E3DA-4AB2
 /// @file
 /// Port to the flash of the slot the recovery image goes to.
 #pragma once
@@ -6,12 +6,14 @@
 #include <cstddef>
 #include <cstdint>
 #include <expected>
+#include <optional>
 #include <span>
 
 #include "core/ids.hpp"
 #include "core/quantity.hpp"
 #include "recovery/recovery_constants.hpp"
 #include "recovery/recovery_entry.hpp"
+#include "recovery/recovery_target.hpp"
 
 namespace recovery {
 
@@ -33,8 +35,9 @@ struct EraseChunk {
 enum class SlotFlashError : std::uint8_t { Failed };
 
 /// The slot that is written. The concrete port is bound to one slot and
-/// refuses the running one.
-// uses-cert: stamp GOLD EBF7-112E-132D-2C37
+/// refuses the running one, and any change until it is told the slot the
+/// rule named.
+// uses-cert: stamp GOLD DF57-F0EF-3900-286A
 class ISlotFlash {
 public:
     /// Nothing, or why the operation failed.
@@ -42,6 +45,9 @@ public:
 
     /// Lets the concrete port release its resources.
     virtual ~ISlotFlash() = default;
+
+    /// The slot RecoveryTarget named, or none when it refused.
+    virtual void aim(const std::optional<RecoverySlot>& slot) = 0;
 
     /// Erases one block.
     [[nodiscard]] virtual Result erase(SlotOffset at, EraseChunk chunk) = 0;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 402A-B4B8-E4AE-0186
+// uses-cert: stamp-file GOLD 75B6-E352-CC3C-42EC
 // The steps of an update, without the screen. Every dependency is given to
 // the constructor: fetch, sleep(ms) and now().
 "use strict";
@@ -33,9 +33,10 @@
   }
 
   // What to say when there is nothing to install.
-  // uses-cert: stamp GOLD 070B-F353-0800-1465
+  // uses-cert: stamp GOLD 51AE-43B9-81B6-8808
   function stopMessage(reason, manifest, running) {
-    const onTrial = running.trial && manifest.version === running.version;
+    const onTrial = running.trial && manifest.version === running.version &&
+      reason !== DR.messages.noRecovery;
     return onTrial ? `${reason} ${DR.messages.trialText(running)}` : reason;
   }
 
@@ -57,7 +58,7 @@
     // { status: "updated", message } after an update this phone started,
     // { status: "resumable" } while it is still in the safe image, or
     // { status: "available", running, manifest, note }.
-    // uses-cert: stamp GOLD D1D6-77C6-E25C-DB17
+    // uses-cert: stamp GOLD 2913-BA3A-C616-703D
     async start({ hostname, port }) {
       const answer = await this.delivery.radio.probe();
       if (answer.kind !== "production") {
@@ -69,8 +70,7 @@
       if (!isAddress(hostname) && origin) {
         return { status: "redirect", url: `${origin}/update` };
       }
-      return this.settle(running) ||
-        this.consider(running, await this.site.manifest());
+      return this.settle(running) || this.judge(running);
     }
 
     // A radio that is not in production now: an update this phone started
@@ -104,9 +104,18 @@
       return null;
     }
 
-    // uses-cert: stamp GOLD 4079-01FF-9475-B22B
-    consider(running, manifest) {
-      const reason = reasonToStop(manifest, running);
+    // Without a recovery image nothing is installed, whatever the site has.
+    // uses-cert: stamp GOLD 8E60-8AEF-69B1-E2A5
+    async judge(running) {
+      const manifest = await this.site.manifest();
+      const held = await this.delivery.radio.recoveryMissing();
+      const reason = held ? DR.messages.noRecovery :
+        reasonToStop(manifest, running);
+      return this.consider(running, manifest, reason);
+    }
+
+    // uses-cert: stamp GOLD ED69-522C-D44D-E6AC
+    consider(running, manifest, reason) {
       this.offer = reason ? null : { running, manifest };
       return reason ? { status: "stop", running, manifest,
         message: stopMessage(reason, manifest, running) } :

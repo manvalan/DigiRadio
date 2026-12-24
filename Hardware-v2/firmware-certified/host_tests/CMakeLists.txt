@@ -4533,3 +4533,13 @@ target_link_libraries(health_install_report_tests PRIVATE recovery_shell
   GTest::gtest_main)
 add_test(NAME health_install_report_tests
   COMMAND health_install_report_tests)
+
+# The real board adapter of the recovery flash, over stand-ins of ESP-IDF.
+add_executable(recovery_flash_guard_tests
+  recovery_shell/recovery_flash_guard_tests.cpp
+  ../components/recovery_shell/src/idf_recovery_flash_api.cpp)
+target_include_directories(recovery_flash_guard_tests PRIVATE
+  recovery_shell/idf_stubs)
+target_link_libraries(recovery_flash_guard_tests PRIVATE recovery_shell
+  GTest::gtest_main)
+add_test(NAME recovery_flash_guard_tests COMMAND recovery_flash_guard_tests)

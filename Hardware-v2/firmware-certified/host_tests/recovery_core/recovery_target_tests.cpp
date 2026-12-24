@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 586A-EE78-AB5A-952E
+// uses-cert: stamp-file GOLD 3563-5514-C136-798F
 /// @file
 /// Host tests of the slot the installer may write.
 
@@ -39,7 +39,7 @@ SlotInfo runningFirst()
     return first(SlotContent::Production, RunningState::Running);
 }
 
-// uses-cert: stamp GOLD 412C-A9B9-9DD0-CBAB
+// uses-cert: stamp GOLD 292E-A9A9-1614-3B55
 TEST(RecoveryTarget, WritesTheOtherSlotThatHoldsARecovery)
 {
     const auto target = RecoveryTarget::select(
@@ -47,10 +47,10 @@ TEST(RecoveryTarget, WritesTheOtherSlotThatHoldsARecovery)
         second(SlotContent::Safe, RunningState::NotRunning));
 
     ASSERT_TRUE(target.has_value());
-    EXPECT_EQ(target->value().value(), 1);
+    EXPECT_EQ(target->index().value().value(), 1);
 }
 
-// uses-cert: stamp GOLD EF49-DB05-5464-97F0
+// uses-cert: stamp GOLD E517-3A19-16E5-87E2
 TEST(RecoveryTarget, WritesTheOtherSlotThatIsEmpty)
 {
     const auto target = RecoveryTarget::select(
@@ -58,7 +58,7 @@ TEST(RecoveryTarget, WritesTheOtherSlotThatIsEmpty)
         second(SlotContent::Production, RunningState::Running));
 
     ASSERT_TRUE(target.has_value());
-    EXPECT_EQ(target->value().value(), 0);
+    EXPECT_EQ(target->index().value().value(), 0);
 }
 
 // uses-cert: stamp GOLD 33D9-48F7-C84C-4AFE

@@ -1,10 +1,14 @@
-// uses-cert: stamp-file GOLD 326A-43E8-52F3-3606
+// uses-cert: stamp-file GOLD 2C3A-CE17-6D8F-7AA4
 /// @file
 /// ESP-IDF forwarders of the recovery flash seam.
 
 #include "recovery_shell/idf_recovery_flash_api.hpp"
 
+#include <cstdint>
+#include <string_view>
+
 #include "boot_shell/esp_constants.hpp"
+#include "boot_shell/ota_subtypes.hpp"
 #include "esp_ota_ops.h"
 #include "esp_partition.h"
 
@@ -20,23 +24,42 @@ const esp_partition_t* partitionOf(
     return reinterpret_cast<const esp_partition_t*>(partition);
 }
 
-/// True for the two OTA slots, never for NVS or any other data.
-// uses-cert: stamp GOLD F639-EE5C-BA48-6D20
-bool isOtaSlot(const esp_partition_t& partition) noexcept
+/// True when both entries are the same place of the partition table.
+// uses-cert: stamp GOLD F660-0A4E-90F0-6523
+bool isSame(const esp_partition_t& one, const esp_partition_t& two) noexcept
 {
-    return partition.type == ESP_PARTITION_TYPE_APP &&
-           (partition.subtype == ESP_PARTITION_SUBTYPE_APP_OTA_0 ||
-            partition.subtype == ESP_PARTITION_SUBTYPE_APP_OTA_1);
+    return one.address == two.address &&
+           std::string_view(one.label) == two.label;
 }
 
-/// The partition, if it is an OTA slot that is not running.
-// uses-cert: stamp GOLD 299F-EF8D-F4F6-5D87
-boot_shell::EspResult<const esp_partition_t*> writable(
-    boot_shell::PartitionRef partition)
+/// The table entry of the OTA slot the rule named, if the table has it.
+// uses-cert: stamp GOLD 668E-9DBF-0FF4-948D
+const esp_partition_t* entryOf(const recovery::RecoverySlot& slot)
 {
-    const esp_partition_t* target = partitionOf(partition);
-    if (target == nullptr || !isOtaSlot(*target) ||
-        target == esp_ota_get_running_partition()) {
+    const std::uint8_t subtype =
+        boot_shell::subtypeOfSlot(slot.index().value().value());
+    return esp_partition_find_first(
+        ESP_PARTITION_TYPE_APP,
+        static_cast<esp_partition_subtype_t>(subtype), nullptr);
+}
+
+/// True for an application entry that is the named one and does not run.
+// uses-cert: stamp GOLD E09A-14A4-0638-8E00
+bool isWritable(const esp_partition_t& target, const esp_partition_t& named)
+{
+    return target.type == ESP_PARTITION_TYPE_APP && isSame(target, named) &&
+           !isSame(target, *esp_ota_get_running_partition());
+}
+
+/// The partition, if it is the named slot and it is not running.
+// uses-cert: stamp GOLD 9595-37D0-FC3D-1914
+boot_shell::EspResult<const esp_partition_t*> writable(
+    const AimedPartition& aimed)
+{
+    const esp_partition_t* target = partitionOf(aimed.partition);
+    const esp_partition_t* named = entryOf(aimed.slot);
+    if (target == nullptr || named == nullptr ||
+        !isWritable(*target, *named)) {
         return std::unexpected(boot_shell::kEspFail);
     }
     return target;
@@ -54,28 +77,28 @@ boot_shell::EspResult<void> resultOf(esp_err_t code)
 
 }  // namespace
 
-// uses-cert: stamp GOLD EBFB-2BBC-8C80-112F
+// uses-cert: stamp GOLD A76F-EFC2-CAA3-E76D
 boot_shell::EspResult<void> IdfRecoveryFlashApi::erase(
-    boot_shell::PartitionRef partition, std::size_t offset,
+    const AimedPartition& aimed, std::size_t offset,
     std::size_t length)
 {
-    return writable(partition).and_then([=](const esp_partition_t* slot) {
+    return writable(aimed).and_then([=](const esp_partition_t* slot) {
         return resultOf(esp_partition_erase_range(slot, offset, length));
     });
 }
 
-// uses-cert: stamp GOLD BA1A-2950-70E9-EE8A
+// uses-cert: stamp GOLD A10F-6972-0A4A-BDEB
 boot_shell::EspResult<void> IdfRecoveryFlashApi::write(
-    boot_shell::PartitionRef partition, std::size_t offset,
+    const AimedPartition& aimed, std::size_t offset,
     std::span<const std::byte> data)
 {
-    return writable(partition).and_then([=](const esp_partition_t* slot) {
+    return writable(aimed).and_then([=](const esp_partition_t* slot) {
         return resultOf(esp_partition_write(slot, offset, data.data(),
                                             data.size()));
     });
 }
 
-// uses-cert: stamp GOLD 0E0F-D663-3700-D9D2
+// uses-cert: stamp GOLD 0608-27F6-8788-D484
 boot_shell::EspResult<DigestBytes> IdfRecoveryFlashApi::imageDigest(
     boot_shell::PartitionRef partition) const
 {
