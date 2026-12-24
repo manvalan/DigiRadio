@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 3D88-B2D5-4E1F-6C22
+// uses-cert: stamp-file GOLD 9320-1F66-27E9-AF16
 /// @file
 /// What the BOOT button says after the boot: its edges, the gestures read
 /// from them and what a touch did.
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 
 #include "boot/button.hpp"
@@ -12,12 +13,24 @@
 namespace button {
 
 /// One change of level on the BOOT pin, as the interrupt saw it.
-// uses-cert: stamp GOLD BA7F-7FA0-C990-B619
+// uses-cert: stamp GOLD F0E9-7B7F-C293-224C
 struct Edge {
     /// When it happened.
-    core::Instant<core::us> at;
+    core::Instant<core::us> at{core::Delay<core::us>{0}};
     /// The level after it.
-    boot::ButtonLevel level;
+    boot::ButtonLevel level{boot::ButtonLevel::Released};
+};
+
+/// Whether edges were lost since the reader last looked.
+enum class Overflow : std::uint8_t { No, Yes };
+
+/// What one read of the ring took.
+// uses-cert: stamp GOLD 442F-4463-B73C-7B55
+struct EdgeBatch {
+    /// Edges written at the start of the reader's buffer.
+    std::size_t count{0};
+    /// Whether some edge did not fit and was dropped.
+    Overflow overflow{Overflow::No};
 };
 
 /// What a finished press was.

@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 3392
+      "gold": 3400
     },
     "class": {
-      "gold": 3820
+      "gold": 3827
     },
     "function": {
-      "gold": 14345
+      "gold": 14379
     }
   },
   "failures": {},
@@ -73608,11 +73608,11 @@
       "language": "cpp",
       "lines": [
         2,
-        51
+        64
       ],
-      "sha256": "4ed372705da074cfb14d2c9fb9ad16ae0037d4e564161f6e47c6c24a8d3e01bd",
+      "sha256": "a50ce95099042987b253586d352ca0e02311517c4c0a2fcfabc9d2b12b9ef302",
       "metrics": {
-        "length_lines": 49,
+        "length_lines": 61,
         "max_line_width": 74,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -73623,7 +73623,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "3D88-B2D5-4E1F-6C22",
+      "stamp": "9320-1F66-27E9-AF16",
       "children": [
         {
           "kind": "class",
@@ -73631,10 +73631,10 @@
           "path": "components/button_core/include/button/button_types.hpp",
           "language": "cpp",
           "lines": [
-            16,
-            21
+            17,
+            22
           ],
-          "sha256": "07b5cacec49e321dade2efc99692821876c56d7fa10541a3e0126846bf56854e",
+          "sha256": "cb3323868bfb4bafb070492a4e5f98931dbc13358693d0be6d6aac0b756aa102",
           "metrics": {
             "field_count": 2,
             "method_count": 0,
@@ -73648,7 +73648,33 @@
           "score": 100,
           "level": "gold",
           "certified": true,
-          "stamp": "BA7F-7FA0-C990-B619",
+          "stamp": "F0E9-7B7F-C293-224C",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "button::EdgeBatch",
+          "path": "components/button_core/include/button/button_types.hpp",
+          "language": "cpp",
+          "lines": [
+            29,
+            34
+          ],
+          "sha256": "6037964cf272e193af8e9845d16e6abf6657830126f40f968c0c76d87b221c68",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "442F-4463-B73C-7B55",
           "children": []
         }
       ]
@@ -73677,6 +73703,207 @@
       "certified": true,
       "stamp": "3420-BE3A-9A18-14F0",
       "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/button_core/include/button/edge_ring.hpp",
+      "path": "components/button_core/include/button/edge_ring.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        76
+      ],
+      "sha256": "1df78033c1f33e7b7877bf539eac7701c252280edf66b9db966435d3bfc048a0",
+      "metrics": {
+        "length_lines": 71,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "9632-7C64-A036-13B1",
+      "children": [
+        {
+          "kind": "class",
+          "name": "button::EdgeRing",
+          "path": "components/button_core/include/button/edge_ring.hpp",
+          "language": "cpp",
+          "lines": [
+            20,
+            74
+          ],
+          "sha256": "e2759736ed5b980958074437e488f4d040cee801e2832b45273c44ced78480be",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 5,
+            "length_lines": 52,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 8
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "263F-BC02-0EE9-989F",
+          "children": [
+            {
+              "kind": "function",
+              "name": "button::EdgeRing::push",
+              "path": "components/button_core/include/button/edge_ring.hpp",
+              "language": "cpp",
+              "lines": [
+                25,
+                37
+              ],
+              "sha256": "b3014e1ced2d0c8c602753e03a747f243b5a6e91383916e01f35949e2fe05e72",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 2,
+                "length_lines": 13,
+                "max_line_width": 77,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 7,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "300F-7AAF-B70F-A7A9",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "button::EdgeRing::isFull",
+              "path": "components/button_core/include/button/edge_ring.hpp",
+              "language": "cpp",
+              "lines": [
+                62,
+                66
+              ],
+              "sha256": "feb3ffb2c99456571d7e9d6c8c02a5d62c2cd284c8f054f014f22f21e443e450",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 5,
+                "max_line_width": 74,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "A3A0-A872-99D9-10F5",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "button::EdgeRing::Slot",
+          "path": "components/button_core/include/button/edge_ring.hpp",
+          "language": "cpp",
+          "lines": [
+            47,
+            52
+          ],
+          "sha256": "4b04c459e8638113b58dc39b5ec10a6e9ae4d3c257c747a880f0c0f635d23127",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C0BF-808C-6EB1-4C59",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/button_core/include/button/gesture_reader.hpp",
+      "path": "components/button_core/include/button/gesture_reader.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        51
+      ],
+      "sha256": "6e651d515c835c79dd40aa52bc66960a892b6b3f2eae29e59cfda0b0e8114de7",
+      "metrics": {
+        "length_lines": 49,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "EF16-3C73-3DC8-38F6",
+      "children": [
+        {
+          "kind": "class",
+          "name": "button::GestureReader",
+          "path": "components/button_core/include/button/gesture_reader.hpp",
+          "language": "cpp",
+          "lines": [
+            18,
+            49
+          ],
+          "sha256": "9d53923fab17a24737224a7e65c28da7cd51493d3dbb5fb4beb73b234daa37bf",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 6,
+            "length_lines": 32,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 14
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E2B2-0ACC-A2CC-F4E9",
+          "children": []
+        }
+      ]
     },
     {
       "kind": "module",
@@ -73736,6 +73963,450 @@
           "certified": true,
           "stamp": "19EB-004E-F1FA-775D",
           "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/button_core/src/edge_ring.cpp",
+      "path": "components/button_core/src/edge_ring.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        36
+      ],
+      "sha256": "b61fb5cc600e421edb295dad60f99d71b0d988b27a8f474927ad3d41ac9bf58b",
+      "metrics": {
+        "length_lines": 32,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "4A54-D304-BD71-938B",
+      "children": [
+        {
+          "kind": "class",
+          "name": "button::EdgeRing",
+          "path": "components/button_core/src/edge_ring.cpp",
+          "language": "cpp",
+          "lines": [
+            9,
+            34
+          ],
+          "sha256": "d04b809aedc475c5851299b895c0afe9d3ba7e0060f47aea54555a632e3234e5",
+          "metrics": {
+            "length_lines": 24
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8859-AD6B-A604-09E7",
+          "children": [
+            {
+              "kind": "function",
+              "name": "button::EdgeRing::drain",
+              "path": "components/button_core/src/edge_ring.cpp",
+              "language": "cpp",
+              "lines": [
+                9,
+                19
+              ],
+              "sha256": "11d7cd87ecba415d5828703d0022fd4da255ca68e950a63156675bd1590d77f5",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 1,
+                "length_lines": 11,
+                "max_line_width": 69,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 6,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "48F8-9C2E-863C-8BDE",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "button::EdgeRing::takeOverflow",
+              "path": "components/button_core/src/edge_ring.cpp",
+              "language": "cpp",
+              "lines": [
+                22,
+                26
+              ],
+              "sha256": "019e483434f51efd973f7d0b7b9076b3330e727846e5dc3b3f92d0fadd776581",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 0,
+                "length_lines": 5,
+                "max_line_width": 75,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "081A-DB80-FEC3-DCE4",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "button::EdgeRing::edgeAt",
+              "path": "components/button_core/src/edge_ring.cpp",
+              "language": "cpp",
+              "lines": [
+                29,
+                34
+              ],
+              "sha256": "d9857f69837818433a857a44bdf487474989a7df5f53fbfd647c586202437f95",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 6,
+                "max_line_width": 70,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "8CCB-F94A-51BF-9A4F",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/button_core/src/gesture_reader.cpp",
+      "path": "components/button_core/src/gesture_reader.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        98
+      ],
+      "sha256": "433db37543ba7de70e29ffc6b15b82d67c3e5a2aa13261d5ab6698b287440216",
+      "metrics": {
+        "length_lines": 91,
+        "max_line_width": 71,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "232A-1338-5972-252C",
+      "children": [
+        {
+          "kind": "function",
+          "name": "button::gestureOf",
+          "path": "components/button_core/src/gesture_reader.cpp",
+          "language": "cpp",
+          "lines": [
+            14,
+            25
+          ],
+          "sha256": "fe23df6fed3246a60fc202959f75fef2f98cfb17e0851bc2ce00f89add6682e7",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 1,
+            "length_lines": 12,
+            "max_line_width": 60,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 3,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "03E4-1501-0BED-3189",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "button::GestureReader",
+          "path": "components/button_core/src/gesture_reader.cpp",
+          "language": "cpp",
+          "lines": [
+            30,
+            96
+          ],
+          "sha256": "72736ead7c686de7aacec6084b2eb07e6cb3f4b52600a161af394859e53a54f2",
+          "metrics": {
+            "length_lines": 63
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3361-4DCB-8248-F72A",
+          "children": [
+            {
+              "kind": "function",
+              "name": "button::GestureReader::feed",
+              "path": "components/button_core/src/gesture_reader.cpp",
+              "language": "cpp",
+              "lines": [
+                30,
+                35
+              ],
+              "sha256": "996ec1958e46bd4d83d1de0e6b24c4b83e7bfd64f5df6088f7f8a81768a5ca94",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 6,
+                "max_line_width": 71,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "A954-3910-AC36-C7CC",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "button::GestureReader::absorb",
+              "path": "components/button_core/src/gesture_reader.cpp",
+              "language": "cpp",
+              "lines": [
+                37,
+                46
+              ],
+              "sha256": "18fb628789d2317b3d049df96f3db8ce79eca936f4bf740d061daf2aff1b6713",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 2,
+                "length_lines": 10,
+                "max_line_width": 64,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "E663-C420-0A49-B71F",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "button::GestureReader::discard",
+              "path": "components/button_core/src/gesture_reader.cpp",
+              "language": "cpp",
+              "lines": [
+                49,
+                54
+              ],
+              "sha256": "9f2992f38c76c4f39b560b38e0b85449eb8292d6488996214e25ace7211f03a7",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 6,
+                "max_line_width": 44,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "BDF3-3392-A900-2B1A",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "button::GestureReader::settle",
+              "path": "components/button_core/src/gesture_reader.cpp",
+              "language": "cpp",
+              "lines": [
+                57,
+                71
+              ],
+              "sha256": "f209d1e355765b0f4411eaa4f8dfe6d2c71a3d70635bb77f621198baa337bcd1",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 1,
+                "length_lines": 15,
+                "max_line_width": 71,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "E1D8-D5DD-B9A7-25A0",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "button::GestureReader::finish",
+              "path": "components/button_core/src/gesture_reader.cpp",
+              "language": "cpp",
+              "lines": [
+                74,
+                84
+              ],
+              "sha256": "af371a5089eb8ff92384e164bb69040df605475ac10497b5c27f68444cc4d372",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 11,
+                "max_line_width": 71,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "6680-AA8D-565D-1912",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "button::GestureReader::note",
+              "path": "components/button_core/src/gesture_reader.cpp",
+              "language": "cpp",
+              "lines": [
+                87,
+                96
+              ],
+              "sha256": "9487cb91bc7db710fca163540ddf4253e85fc9a66cbdba0629500df9a3f221c0",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 10,
+                "max_line_width": 51,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 3,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "686B-1EA6-8E2C-F6A6",
+              "children": []
+            }
+          ]
         }
       ]
     },
@@ -417384,6 +418055,31 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/button_core/button_test_constants.hpp",
+      "path": "host_tests/button_core/button_test_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        64
+      ],
+      "sha256": "aeeff694c53bb4494ca5fcf241123aa7740e2fcf7a8b808ee8fdd72901f37aae",
+      "metrics": {
+        "length_lines": 63,
+        "max_line_width": 73,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "1FF4-5B27-26F3-7724",
+      "children": []
+    },
+    {
+      "kind": "module",
       "name": "host_tests/button_core/button_words_tests.cpp",
       "path": "host_tests/button_core/button_words_tests.cpp",
       "language": "cpp",
@@ -417474,6 +418170,881 @@
           "level": "gold",
           "certified": true,
           "stamp": "B9AD-97D8-F947-6673",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/button_core/edge_ring_tests.cpp",
+      "path": "host_tests/button_core/edge_ring_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        167
+      ],
+      "sha256": "2000a86015d25ac9492fcabb064d5e655eef05941cc44404a2d138c91d05babe",
+      "metrics": {
+        "length_lines": 156,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "B0C8-FE07-4FE8-3B8E",
+      "children": [
+        {
+          "kind": "function",
+          "name": "levelOf",
+          "path": "host_tests/button_core/edge_ring_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            30,
+            33
+          ],
+          "sha256": "76a510058dbab45bf865f96ab63e7ad8877804bbffe4c804eb05c348e7966c37",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 4,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1F19-9950-7918-0BAB",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "write",
+          "path": "host_tests/button_core/edge_ring_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            37,
+            42
+          ],
+          "sha256": "0552c967e5e5f0955089f373a74fe74f298950d73c6205ddc20593c31bf2a957",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 3,
+            "length_lines": 6,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "216E-F561-6F78-1F5F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "writeIncreasing",
+          "path": "host_tests/button_core/edge_ring_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            46,
+            51
+          ],
+          "sha256": "5bab0dd27102a695c92f2b45690ae75809b9039518f1f1fe4fb7265f0681eb76",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 6,
+            "max_line_width": 55,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D287-8FD7-C23A-B1ED",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "Read",
+          "path": "host_tests/button_core/edge_ring_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            55,
+            75
+          ],
+          "sha256": "28667cc07a3fcdceb64bff7809a687425abe598046b7e2e1b1dde26264badbc8",
+          "metrics": {
+            "field_count": 3,
+            "method_count": 1,
+            "length_lines": 20,
+            "has_docstring": true,
+            "is_public": false,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 3
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5349-E164-6E68-26AB",
+          "children": [
+            {
+              "kind": "function",
+              "name": "Read::takeFrom",
+              "path": "host_tests/button_core/edge_ring_tests.cpp",
+              "language": "cpp",
+              "lines": [
+                58,
+                67
+              ],
+              "sha256": "6003c701c6c70e9af014c63b2e51a578256d478d682082a12b8ca81b178009ac",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 1,
+                "length_lines": 10,
+                "max_line_width": 69,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 7,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2075-4EED-4F0B-E098",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "TEST(EdgeRing,GivesTheEdgesInOrder)",
+          "path": "host_tests/button_core/edge_ring_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            80,
+            94
+          ],
+          "sha256": "5954a0cd532216ab3c889965cddc62ec3449423ea4f9269273a9ceb8a5e21bf9",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 15,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1051-F1B7-C0CD-23F4",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(EdgeRing,AFullRingDropsAndSaysSoOnce)",
+          "path": "host_tests/button_core/edge_ring_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            97,
+            109
+          ],
+          "sha256": "ba141a8aed913d2f6cc167bb217b2801d54be97c940c6cc66406b88b03d0174a",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 47,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "18BC-BE05-2664-A329",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(EdgeRing,KeepsTheOrderAcrossTheEndOfTheRing)",
+          "path": "host_tests/button_core/edge_ring_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            112,
+            124
+          ],
+          "sha256": "a93a16cf116d260aa5680676229df620d172f07a8aefd1e5cf6e075b2d83d837",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 61,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A530-3A96-CF8E-8401",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(EdgeRing,ABurstOfBouncesIsNoTouchAndTheNextTouchCounts)",
+          "path": "host_tests/button_core/edge_ring_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            127,
+            146
+          ],
+          "sha256": "ca43a7e28441499a9ad23b3a29a394901bee00be975c6dcc712821d11e693faf",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 20,
+            "max_line_width": 77,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 6,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "484E-9EB3-782A-E798",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(EdgeRing,AWriterAndAReaderOnTwoThreads)",
+          "path": "host_tests/button_core/edge_ring_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            149,
+            167
+          ],
+          "sha256": "b70e863969906d0ce805111416f02b3758f64272d386e2d863fefddc4cd7c30c",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 2,
+            "length_lines": 19,
+            "max_line_width": 45,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0480-7190-46D6-7F1C",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/button_core/edges.hpp",
+      "path": "host_tests/button_core/edges.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        35
+      ],
+      "sha256": "b9e93f3d9a43ad6442fe527eb8f97a89d23843127ae43b89f6b9fce27063955f",
+      "metrics": {
+        "length_lines": 31,
+        "max_line_width": 73,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "14BE-7D7C-749A-3EAF",
+      "children": [
+        {
+          "kind": "function",
+          "name": "button_test::atMs",
+          "path": "host_tests/button_core/edges.hpp",
+          "language": "cpp",
+          "lines": [
+            16,
+            19
+          ],
+          "sha256": "6141b65a3087f06259511cf7c5c2334a2524418e520d6ccb704961971fdc8b69",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 4,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": true,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "246D-3380-9B01-6122",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "button_test::down",
+          "path": "host_tests/button_core/edges.hpp",
+          "language": "cpp",
+          "lines": [
+            23,
+            26
+          ],
+          "sha256": "b5116bf97044c2724385c28c8d4d477710774210afb5475995ec827787465d48",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 4,
+            "max_line_width": 50,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": true,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0A5C-A3E2-DB01-D13D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "button_test::up",
+          "path": "host_tests/button_core/edges.hpp",
+          "language": "cpp",
+          "lines": [
+            30,
+            33
+          ],
+          "sha256": "90c717cc7f04069b19313eff7c6241a0d728c9c8db8b5ccf47bad2398d8fdade",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 4,
+            "max_line_width": 51,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": true,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0D05-1C69-EE90-6436",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/button_core/gesture_reader_tests.cpp",
+      "path": "host_tests/button_core/gesture_reader_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        144
+      ],
+      "sha256": "7c2e6be847fbfe52cc170612f4f1116bd5216ce3cf94f37b512d23ea897e4df9",
+      "metrics": {
+        "length_lines": 133,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "D58F-E11D-FB2B-B3BF",
+      "children": [
+        {
+          "kind": "function",
+          "name": "pressFor",
+          "path": "host_tests/button_core/gesture_reader_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            23,
+            28
+          ],
+          "sha256": "f84cb3381986adbce963c950c443a8446c6b2c51d166b687ab7aba2fed749ecf",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BCA6-5909-C81E-E52D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "bouncy",
+          "path": "host_tests/button_core/gesture_reader_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            32,
+            43
+          ],
+          "sha256": "c6ba453f14aa7ac1cd1b9df3dab7b0ff14d589751932c6eae28b8be79e346218",
+          "metrics": {
+            "cyclomatic_complexity": 5,
+            "parameter_count": 0,
+            "length_lines": 12,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B5B7-33F3-1138-139F",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(GestureReader,ATouchIsSaidOnceItsReleaseIsStable)",
+          "path": "host_tests/button_core/gesture_reader_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            48,
+            61
+          ],
+          "sha256": "910c2179bf7ae3f1347cfaac42e743f8e2edd71c91a7d48d1aa0bd4314ea0f9a",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 14,
+            "max_line_width": 67,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "786A-1141-194E-0D14",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(GestureReader,RecordedBouncesAreOneTouch)",
+          "path": "host_tests/button_core/gesture_reader_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            64,
+            71
+          ],
+          "sha256": "68e258957c2268e85264470f1c4ae25890c4692944f9f2d129b0a58034b2c5a0",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5F70-66DB-3135-BAF8",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(GestureReader,ASpikeIsNothing)",
+          "path": "host_tests/button_core/gesture_reader_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            74,
+            79
+          ],
+          "sha256": "cf72913656cb11e48b213656a90b21418e4c443dfcee53f2e99f8685a6893f3c",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DFAD-6B0F-C5C5-9078",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(GestureReader,ShorterThanATouchIsNothing)",
+          "path": "host_tests/button_core/gesture_reader_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            82,
+            87
+          ],
+          "sha256": "b6428bdbcc90a4b1c8d8cbbeb8e2de7c2c0b847942b1aa4b4c3fcdb98947600a",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8FDE-CC1B-3AEF-9629",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(GestureReader,TheLimitsOfATouch)",
+          "path": "host_tests/button_core/gesture_reader_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            90,
+            99
+          ],
+          "sha256": "34ab10b5e35ddf7898a53e9f0769036359f521dbbc80d9c477944943783e720e",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D124-C2D7-B1EB-C7F7",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(GestureReader,APressHeldWhenTheEdgesBeginIsNothing)",
+          "path": "host_tests/button_core/gesture_reader_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            102,
+            114
+          ],
+          "sha256": "635dc8ca3abe871551b91406e4832327e5fe777e8913ad883d6cef9e640bd36c",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "15E1-C4C3-5B2F-19C1",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(GestureReader,AnEdgeBetweenTwoRoundsIsNotLost)",
+          "path": "host_tests/button_core/gesture_reader_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            117,
+            129
+          ],
+          "sha256": "766b2146551e309cba38485ce0d3d14a85acd18db12dbf8d1e83b39879de5f93",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 4,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C7C5-F7EC-D459-6F15",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(GestureReader,DiscardForgetsThePressUnderWay)",
+          "path": "host_tests/button_core/gesture_reader_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            132,
+            144
+          ],
+          "sha256": "9afdeb0fba31ae1f6d1f1bffbe194d9741be33c85c1706f2aa7693083b39acc5",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8065-F43A-EE71-DDF1",
           "children": []
         }
       ]
@@ -686719,5 +688290,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "DF76-F8E0-F9E5-EC6F"
+  "certificate_id": "60E8-4246-9822-4C52"
 }

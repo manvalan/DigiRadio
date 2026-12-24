@@ -4442,7 +4442,9 @@ add_test(NAME analog_gate_restart_tests COMMAND analog_gate_restart_tests)
 
 # ---- BOOT button after the boot (lavoro8-e-ascolto-bt-boot.md 4.3) -------
 add_library(button_core
-  ../components/button_core/src/button_words.cpp)
+  ../components/button_core/src/button_words.cpp
+  ../components/button_core/src/edge_ring.cpp
+  ../components/button_core/src/gesture_reader.cpp)
 target_include_directories(button_core PUBLIC
   ../components/button_core/include)
 target_link_libraries(button_core PUBLIC core boot_core)
@@ -4450,3 +4452,10 @@ target_link_libraries(button_core PUBLIC core boot_core)
 add_executable(button_words_tests button_core/button_words_tests.cpp)
 target_link_libraries(button_words_tests PRIVATE button_core GTest::gtest_main)
 add_test(NAME button_words_tests COMMAND button_words_tests)
+
+foreach(button_test gesture_reader edge_ring)
+  add_executable(${button_test}_tests button_core/${button_test}_tests.cpp)
+  target_link_libraries(${button_test}_tests PRIVATE button_core
+    GTest::gtest_main)
+  add_test(NAME ${button_test}_tests COMMAND ${button_test}_tests)
+endforeach()
