@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0116-7EA6-7A0D-301A
+// uses-cert: stamp-file GOLD 1539-02A8-4EB4-1DE3
 /// @file
 /// File calls of the adapter; every failure of the C library is reported.
 #include "storage_shell/posix_file_io.hpp"
@@ -15,6 +15,7 @@
 
 #include "storage/fs_limits.hpp"
 #include "storage_shell/posix_paths.hpp"
+#include "storage_shell/posix_stream.hpp"
 #include "storage_shell/storage_shell_constants.hpp"
 
 namespace storage_shell {
@@ -22,17 +23,6 @@ namespace {
 
 using storage::FsFileError;
 
-/// Closes a stream that no one closed by hand.
-// uses-cert: stamp GOLD DBD7-EF82-51FB-00DA
-struct StreamCloser {
-    // uses-cert: stamp GOLD BADF-28FD-4F42-5C65
-    void operator()(std::FILE* stream) const noexcept
-    {
-        static_cast<void>(std::fclose(stream));
-    }
-};
-
-using Stream = std::unique_ptr<std::FILE, StreamCloser>;
 using Names = std::vector<std::string>;
 
 /// The failure of the last C call: NotFound for a missing file, else Io.
