@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2E97-A930-CDB2-8442
+// uses-cert: stamp-file GOLD 6066-F455-BF3C-8FC6
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -334,17 +334,18 @@ struct PlayRoutes {
     api::SleepTimerEndpoint sleep;
 };
 
-/// The four analog routes: power on and off, automatic power-on on and off.
-// uses-cert: stamp GOLD B602-4ACE-6395-73CF
+/// The analog routes; power off and the listening stop are one ordered stop.
+// uses-cert: stamp GOLD FF2C-DD30-2044-AB14
 struct AnalogRoutes {
     /// Builds the routes over the ports.
     AnalogRoutes(const api::AnalogPowerPorts& power,
-                 const api::AnalogAutoPorts& automatic) noexcept;
+                 const api::AnalogAutoPorts& automatic,
+                 const api::ListenStopPorts& stopping) noexcept;
 
     /// POST /api/analog/on.
     api::AnalogPowerEndpoint on;
-    /// POST /api/analog/off.
-    api::AnalogPowerEndpoint off;
+    /// POST /api/analog/off and /api/listen/stop: mute, then off.
+    api::ListenStopEndpoint off;
     /// POST /api/analog/auto/on.
     api::AnalogAutoEndpoint autoOn;
     /// POST /api/analog/auto/off.
@@ -498,7 +499,7 @@ struct UpkeepSide {
 
 /// The services task, the power side and the loop it ticks, and the
 /// application API.
-// uses-cert: stamp GOLD D97B-B34B-03A1-E80A
+// uses-cert: stamp GOLD E886-9E7F-F027-58D9
 struct Services {
     /// Builds the power side, the loop, the task, the radio side
     /// and the API over the views of the start; starts nothing.
@@ -511,8 +512,7 @@ struct Services {
     /// SPI2, the DSP and the services of the radio; before the loop, whose
     /// work ends in them.
     AudioSide audio;
-    /// U3 and the steps of the loop, whose list points at the members
-    /// above.
+    /// U3 and the steps of the loop, whose list points at the members above.
     ServicesLoop loop;
     /// The services loop, its own supervised task.
     boot_shell::PeriodicTask task;
