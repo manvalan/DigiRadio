@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B185-59B6-3145-615E
+// uses-cert: stamp-file GOLD 2CB5-95CC-F211-1357
 /// @file
 /// JSON value of the "recovery" health section.
 
@@ -41,27 +41,51 @@ void addBrownoutCount(JsonObjectBuilder& json, const BrownoutTally& tally)
     json.addNumber(kRecoveryBrownoutCountField, *counted);
 }
 
+/// Writes where the installation is; "last" is null when nothing stopped.
+// uses-cert: stamp GOLD 954C-C06E-3287-DA6F
+void addInstall(JsonObjectBuilder& json, const InstallStatus& status)
+{
+    json.addText(kRecoveryStageField, status.stage);
+    if (status.last) {
+        json.addText(kRecoveryLastField, *status.last);
+    } else {
+        json.addLiteral(kRecoveryLastField, kJsonNull);
+    }
+    json.addText(kRecoverySlotField, status.slot);
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD 16E7-A91C-8004-39F2
+// uses-cert: stamp GOLD 09BD-E3A9-0AF6-77B0
 RecoverySection::RecoverySection(const SafeReturnStatusCell& safeReturn,
                                  const BrownoutTally& brownouts)
     : safeReturn_(safeReturn), brownouts_(brownouts)
 {
 }
 
-// uses-cert: stamp GOLD 24D4-336A-A64B-13AE
+// uses-cert: stamp GOLD D95E-845E-EA89-FE1B
+RecoverySection::RecoverySection(const SafeReturnStatusCell& safeReturn,
+                                 const BrownoutTally& brownouts,
+                                 const InstallStatusCell& install)
+    : safeReturn_(safeReturn), brownouts_(brownouts), install_(&install)
+{
+}
+
+// uses-cert: stamp GOLD CD2B-1092-4D11-753D
 SectionName RecoverySection::name() const
 {
     return SectionName::fixed(kRecoverySectionName);
 }
 
-// uses-cert: stamp GOLD A85B-3A24-1D50-5009
+// uses-cert: stamp GOLD CA7C-A1AD-948B-7A56
 std::optional<SectionValue> RecoverySection::renderValue() const
 {
     JsonObjectBuilder json;
     json.addText(kRecoverySafeReturnField, safeReturnText(safeReturn_.get()));
     addBrownoutCount(json, brownouts_);
+    if (install_ != nullptr) {
+        addInstall(json, install_->get());
+    }
     return sectionValueOrNone(json.str());
 }
 

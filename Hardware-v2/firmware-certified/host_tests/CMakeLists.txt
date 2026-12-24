@@ -149,6 +149,7 @@ add_library(boot_core
   ../components/boot_core/src/network_stack_status.cpp
   ../components/boot_core/src/safe_return_status.cpp
   ../components/boot_core/src/recovery_section.cpp
+  ../components/boot_core/src/install_status.cpp
   ../components/boot_core/src/brownout_tally.cpp
   ../components/boot_core/src/app_identity.cpp
   ../components/boot_core/src/board_ap_secret.cpp
@@ -4403,7 +4404,8 @@ add_library(recovery_shell
   ../components/recovery_shell/src/nvs_install_record.cpp
   ../components/recovery_shell/src/board_install_facts.cpp
   ../components/recovery_shell/src/recovery_job.cpp
-  ../components/recovery_shell/src/recovery_periodic.cpp)
+  ../components/recovery_shell/src/recovery_periodic.cpp
+  ../components/recovery_shell/src/health_install_report.cpp)
 target_include_directories(recovery_shell PUBLIC
   ../components/recovery_shell/include
   ../components/net_shell/include)
@@ -4458,3 +4460,10 @@ add_executable(recovery_periodic_tests
 target_link_libraries(recovery_periodic_tests PRIVATE recovery_shell
   GTest::gtest_main)
 add_test(NAME recovery_periodic_tests COMMAND recovery_periodic_tests)
+
+add_executable(health_install_report_tests
+  recovery_shell/health_install_report_tests.cpp)
+target_link_libraries(health_install_report_tests PRIVATE recovery_shell
+  GTest::gtest_main)
+add_test(NAME health_install_report_tests
+  COMMAND health_install_report_tests)
