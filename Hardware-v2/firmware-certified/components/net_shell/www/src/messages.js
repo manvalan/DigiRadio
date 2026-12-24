@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C2E4-CD60-71A2-3D42
+// uses-cert: stamp-file GOLD B3B1-ADAB-7733-B7D3
 // What the page says to the person about a delivery, and the results that
 // carry it.
 "use strict";
@@ -98,6 +98,8 @@
     trialText,
     silentRadio,
     notCopied,
+    noRecovery: "Recupero assente: aggiornamento non disponibile. La " +
+      "radio non ha ancora la sua immagine di recupero; riprova più tardi.",
     // uses-cert: stamp GOLD FDE2-65B0-6611-652F
     unheard: () => failed(silentRadio, true),
     // uses-cert: stamp GOLD ED70-E5DB-D4D8-C5C3
