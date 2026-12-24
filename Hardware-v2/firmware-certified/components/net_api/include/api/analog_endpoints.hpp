@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 187F-4158-7590-75D9
+// uses-cert: stamp-file GOLD 9C7E-7F95-AD38-2BA0
 /// @file
 /// The endpoints of the analog domain: power it and store the preference.
 /// Every change goes through the command layer, which alone creates tokens.
 #pragma once
 
 #include "api/command_gate.hpp"
+#include "api/listen_stop.hpp"
 #include "boot/endpoint.hpp"
 #include "commands/command_dispatcher.hpp"
 #include "core/monotonic_clock.hpp"
@@ -89,6 +90,40 @@ public:
 private:
     AnalogAutoPorts ports_;
     AnalogSwitch wanted_;
+};
+
+/// What the stop routes use; everything outlives the endpoints.
+// uses-cert: stamp GOLD 5F60-EBD8-4DA5-7175
+struct ListenStopPorts {
+    /// The ordered switch-off: mute first, then the supplies.
+    IListenStop& stop;
+    /// Time of the command.
+    const core::IMonotonicClock& clock;
+    /// The command gate, asked for AnalogOff.
+    const ICommandGate& gate;
+};
+
+/// POST /api/listen/stop and POST /api/analog/off: the stop of a person.
+/// The body is not read. 202 {"status":"stopping"} while the output mutes
+/// before the supplies go off, 200 {"status":"off"} when the domain was
+/// already off; both store the preference Off. A failure answers as
+/// POST /api/analog/on does (see api/platform_answers.hpp).
+// uses-cert: stamp GOLD D277-C093-CCFE-14B9
+class ListenStopEndpoint final : public boot::IEndpoint {
+public:
+    /// Serves the route over the ports.
+    // uses-cert: stamp GOLD F212-553D-DB25-E650
+    explicit ListenStopEndpoint(const ListenStopPorts& ports) noexcept
+        : ports_(ports)
+    {
+    }
+
+    /// Answers one request.
+    [[nodiscard]] boot::HttpResponse handle(
+        const boot::HttpRequest& request) override;
+
+private:
+    ListenStopPorts ports_;
 };
 
 }  // namespace api

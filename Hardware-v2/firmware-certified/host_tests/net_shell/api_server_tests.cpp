@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6C2C-F4A8-6CB6-CC98
+// uses-cert: stamp-file GOLD 5D78-43AD-A67E-1E6D
 /// @file
 /// ApiServer over the fake HTTP seam.
 #include <gtest/gtest.h>
@@ -148,7 +148,7 @@ protected:
 };
 
 /// The server over one fake endpoint per endpoint reference.
-// uses-cert: stamp GOLD D5A0-329C-E070-E0DA
+// uses-cert: stamp GOLD F7EA-5B27-9A19-D31D
 struct MappingRig {
     FakeEspHttpApi http;
     std::array<FakeEndpoint, kFakeCount> fakes;
@@ -182,8 +182,8 @@ struct MappingRig {
                 fakes[kReorderFake], fakes[kResetFake], fakes[kTuneFake]},
                fakes[kDiagFake],
                {fakes[kAnalogOnFake], fakes[kAnalogOffFake],
-                fakes[kAnalogAutoOnFake],
-                fakes[kAnalogAutoOffFake]},
+                fakes[kAnalogAutoOnFake], fakes[kAnalogAutoOffFake],
+                fakes[net_shell_test::kListenStopFake]},
                {fakes[kWifiProvisionFake], fakes[kWifiResetFake],
                 fakes[kSafeFake], fakes[kPowerFake],
                 {fakes[kBatteryYesFake], fakes[kBatteryNoFake],
@@ -452,7 +452,7 @@ TEST_F(ApiServerTest, TheStationTuneIsRegisteredForPost)
     EXPECT_EQ(endpoints_.ports.tuner.calls.mutations, 1U);
 }
 
-// uses-cert: stamp GOLD 9B95-C86D-E37A-CB40
+// uses-cert: stamp GOLD D3BC-D1BE-12FD-92EC
 TEST_F(ApiServerTest, TheAnalogRoutesReachTheDispatcherPorts)
 {
     ASSERT_TRUE(server_.start().has_value());
@@ -463,7 +463,7 @@ TEST_F(ApiServerTest, TheAnalogRoutesReachTheDispatcherPorts)
 
     const AnalogFakes& fakes = endpoints_.analog.fakes;
     EXPECT_EQ(fakes.control.calls.ons, 1U);
-    EXPECT_EQ(fakes.control.calls.offs, 1U);
+    EXPECT_EQ(fakes.stopper.calls.size(), 2U);
     EXPECT_EQ(fakes.store.writes, 2U);
 }
 

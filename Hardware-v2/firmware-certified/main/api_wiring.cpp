@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4D86-F08F-CFDB-CE6D
+// uses-cert: stamp-file GOLD A651-98D7-2A8C-107B
 /// @file
 /// Composition of the application API: its routes, the stand-ins of the
 /// parts not composed yet and the worker of the long routes.
@@ -93,7 +93,7 @@ net_shell::SystemApiEndpoints systemRoutesOf(ApiSide& api)
 /// The routes of the application API: diagnostics, analog, tuner, audio
 /// profile, saved stations and system are composed; the long ones are in
 /// longPartsOf().
-// uses-cert: stamp GOLD 4873-0671-8D01-19CF
+// uses-cert: stamp GOLD D015-0EF0-2FC2-1C4E
 net_shell::ApiEndpoints routesOf(ApiSide& api)
 {
     boot::IEndpoint& none = api.notComposed.plain;
@@ -105,7 +105,7 @@ net_shell::ApiEndpoints routesOf(ApiSide& api)
                      api.play.stations.recall.tune},
         .diag = api.board.diag.endpoint,
         .analog = {api.analog.on, api.analog.off, api.analog.autoOn,
-                   api.analog.autoOff},
+                   api.analog.autoOff, api.analog.stop},
         .system = systemRoutesOf(api),
         .timer = {none, none, none, none}};
 }
@@ -129,15 +129,17 @@ net_shell::LongApiParts longPartsOf(ApiSide& api)
 
 }  // namespace
 
-/// Power on and off go to the control; the automatic power-on to the
-/// stored preference.
-// uses-cert: stamp GOLD 7C0D-E8BA-8DB0-B2B9
+/// Power on goes to the control, power off to the ordered stop, the
+/// automatic power-on to the stored preference.
+// uses-cert: stamp GOLD 7D92-4C7F-7B77-BBE4
 AnalogRoutes::AnalogRoutes(const api::AnalogPowerPorts& power,
-                           const api::AnalogAutoPorts& automatic) noexcept
+                           const api::AnalogAutoPorts& automatic,
+                           const api::ListenStopPorts& stopping) noexcept
     : on(power, api::AnalogSwitch::On),
-      off(power, api::AnalogSwitch::Off),
+      off(stopping),
       autoOn(automatic, api::AnalogSwitch::On),
-      autoOff(automatic, api::AnalogSwitch::Off)
+      autoOff(automatic, api::AnalogSwitch::Off),
+      stop(stopping)
 {
 }
 
@@ -175,13 +177,14 @@ BoardRoutes::BoardRoutes(const ServicesParts& parts,
 
 /// The routes read the diagnostics and the analog side; the server takes
 /// every route, the long ones through the worker.
-// uses-cert: stamp GOLD 20BF-B7FF-58ED-6BAC
+// uses-cert: stamp GOLD 373D-D9E7-5EAF-20FA
 ApiSide::ApiSide(const ServicesParts& parts, PowerStores& power,
                  const PlayPorts& ports, const ApiStart& start)
     : board(parts, start.system, gate, power),
       analog(api::AnalogPowerPorts{power.dispatcher, power.side.control(),
                                    parts.link.clock, gate},
-             api::AnalogAutoPorts{power.dispatcher, power.preference, gate}),
+             api::AnalogAutoPorts{power.dispatcher, power.preference, gate},
+             api::ListenStopPorts{ports.listen.stop, parts.link.clock, gate}),
       play(ports, gate),
       longWork(start.longWork),
       server(parts.http, routesOf(*this), longPartsOf(*this))

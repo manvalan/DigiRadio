@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9E1E-8E81-64DA-21D1
+// uses-cert: stamp-file GOLD 4087-EF99-277D-E125
 /// @file
 /// Every real endpoint of net_api over its fake port, as ApiServer tests use.
 #pragma once
@@ -33,7 +33,7 @@
 #include "api/version_endpoint.hpp"
 #include "api/wifi_endpoints.hpp"
 #include "endpoint_test_support.hpp"
-#include "fake_analog_ports.hpp"
+#include "real_analog_endpoints.hpp"
 #include "fake_audio_control.hpp"
 #include "fake_clock_view.hpp"
 #include "fake_time_sink.hpp"
@@ -133,34 +133,6 @@ struct StationSide {
     api::StationsResetEndpoint reset;
     api::StationRecaller recaller;
     api::StationTuneEndpoint tune;
-};
-
-/// The fakes behind the analog endpoints.
-// uses-cert: stamp GOLD A47E-EBD5-EDF9-FE17
-struct AnalogFakes {
-    commands::CommandDispatcher dispatcher;
-    api_test::FakeAnalogSwitch control;
-    api_test::FakeAutoStore store;
-    api_test::FakeClock clock;
-};
-
-/// The real analog endpoints of net_api.
-// uses-cert: stamp GOLD 88C2-42F7-F1D5-6836
-struct AnalogSide {
-    // uses-cert: stamp GOLD 0B30-EAA6-E256-EA25
-    explicit AnalogSide(Ports& ports)
-        : power{fakes.dispatcher, fakes.control, fakes.clock, ports.gate},
-          autos{fakes.dispatcher, fakes.store, ports.gate}
-    {
-    }
-
-    AnalogFakes fakes;
-    api::AnalogPowerPorts power;
-    api::AnalogAutoPorts autos;
-    api::AnalogPowerEndpoint on{power, api::AnalogSwitch::On};
-    api::AnalogPowerEndpoint off{power, api::AnalogSwitch::Off};
-    api::AnalogAutoEndpoint autoOn{autos, api::AnalogSwitch::On};
-    api::AnalogAutoEndpoint autoOff{autos, api::AnalogSwitch::Off};
 };
 
 /// The real Wi-Fi endpoints of net_api and their fake ports.
@@ -495,14 +467,14 @@ struct LongSide {
 };
 
 /// Every real endpoint over its fake port.
-// uses-cert: stamp GOLD 369A-B60E-D791-10EC
+// uses-cert: stamp GOLD 6EB6-EB21-D706-1F5F
 struct RealEndpoints {
     Ports ports;
     TunerSide tuner{ports};
     SoundSides audio{ports};
     StationSide stations{ports};
     api::DiagEndpoint diag{ports.diag, ports.gate};
-    AnalogSide analog{ports};
+    AnalogSide analog{ports.gate};
     ExtendedSide extended{ports};
 
     /// The long radio endpoints the server takes.
@@ -527,7 +499,7 @@ struct RealEndpoints {
     }
 
     /// The references the server takes, over the given page sources.
-    // uses-cert: stamp GOLD C0F3-A55A-9F74-CE87
+    // uses-cert: stamp GOLD A73E-DCAD-AA57-0F76
     net_shell::ApiEndpoints all(
         const net_shell::PageContents& pages = fakePages())
     {
@@ -537,7 +509,7 @@ struct RealEndpoints {
                  stations.reset, stations.tune},
                 diag,
                 {analog.on, analog.off, analog.autoOn,
-                 analog.autoOff},
+                 analog.autoOff, analog.stop},
                 {extended.wifi.provision, extended.wifi.reset,
                  extended.system.safe, extended.system.power,
                  {extended.battery.yes, extended.battery.no,
