@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E31D-E263-684B-A577
+// uses-cert: stamp-file GOLD 8169-8187-1FAA-FCA5
 /// @file
 /// Composition of the radio: its seams, tuner and long routes, and start.
 #include "radio_wiring.hpp"
@@ -13,27 +13,36 @@ RadioStores::RadioStores(boot_shell::IEspNvsApi& nvs,
 {
 }
 
+/// The copy reads the battery as an update does, and writes only through
+/// the files of the fs side.
+// uses-cert: stamp GOLD 8F21-B76B-53E3-32CC
+RadioImageParts::RadioImageParts(const radio_shell::IFlashChipApi& flash,
+                                 const RadioImageSources& sources)
+    : internal(flash), mirror(internal, sources.power), u3(sources.files)
+{
+}
+
 /// The IDF seams need nothing; the records need the NVS and the EEPROM.
-// uses-cert: stamp GOLD AA07-E4B9-C6E6-0131
+// uses-cert: stamp GOLD FBA7-6114-AFEA-9E57
 RadioSeamParts::RadioSeamParts(boot_shell::IEspNvsApi& nvs,
                                storage::Eeprom24& eeprom,
-                               const storage::IFileReader& files)
-    : u3(files), stores(nvs, eeprom)
+                               const RadioImageSources& sources)
+    : images(flash, sources), stores(nvs, eeprom)
 {
 }
 
 /// The radio reads the analog gate through the same view as the confirm,
 /// and its images on U3 through the reader of the fs side, which runs the
 /// first copy once the volume is mounted, before the services task starts.
-// uses-cert: stamp GOLD 5125-89CE-2AAD-168E
-RadioSide::RadioSide(const ServicesParts& parts,
-                     const boot::IAnalogView& analog, FsSide& fs)
+// uses-cert: stamp GOLD 59F0-1591-93B0-A933
+RadioSide::RadioSide(const ServicesParts& parts, const ServicesViews& views,
+                     FsSide& fs)
     : seams(parts.storage.nvs, parts.platform.memory.eeprom,
-            fs.files.reader),
-      analog(analog),
+            {fs.files.reader, views.updatePower}),
+      analog(views.analog),
       diagnosis(parts.link.clock)
 {
-    fs.hook(seams.mirror);
+    fs.hook(seams.images.mirror);
 }
 
 /// Every tuner route goes through the command gate of the HTTP channel.
@@ -96,7 +105,7 @@ namespace {
 
 /// The lines, the SPI, the flash and the records of the radio. RSTB, SMODE
 /// and INTB are the objects of the analog bank, the ones the gate floats.
-// uses-cert: stamp GOLD FFFA-50EE-FBA5-FAFE
+// uses-cert: stamp GOLD 370E-5839-B09D-A950
 radio_shell::RadioBoardSeams radioBoardOf(Services& services,
                                           PlatformSide& side)
 {
@@ -110,7 +119,7 @@ radio_shell::RadioBoardSeams radioBoardOf(Services& services,
         .smode = pins.at<platform::kPinSi4684Smode.value()>(),
         .intb = pins.at<platform::kPinSi4684Intb.value()>(),
         .spi = services.audio.spi.tuner,
-        .images = {seams.flash, seams.u3},
+        .images = {seams.flash, seams.images.u3},
         .records = {{stores.crystal, stores.legacy},
                     stores.following,
                     stores.antennas}};
@@ -134,7 +143,7 @@ radio_shell::RadioSystemSeams radioSystemOf(Board& board)
 
 }  // namespace
 
-// uses-cert: stamp GOLD B16A-F5EC-1786-53C2
+// uses-cert: stamp GOLD CD33-4EB8-C249-2BE9
 void startRadio(Board& board)
 {
     RadioSide& radio = board.services.radio;
@@ -143,7 +152,8 @@ void startRadio(Board& board)
     static_cast<void>(radio.stack->start());
     radio.tuner.attach(radio.stack->tuner());
     radio.scan.attach(radio.stack->sweeps());
-    board.web.members.radio.bind(radio.stack->health());
+    radio.seams.images.health.bind(radio.stack->health());
+    board.web.members.radio.bind(radio.seams.images.health);
     radio.diagnosis.health.bind(radio.stack->health());
 }
 

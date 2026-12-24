@@ -1,14 +1,16 @@
-// uses-cert: stamp-file GOLD 9224-EC82-FF52-CC32
+// uses-cert: stamp-file GOLD 11C7-FCD0-FDC4-E6A0
 /// @file
 /// Exact text of the "store" member of the radio object.
 
 #include <cstddef>
+#include <utility>
 
 #include <gtest/gtest.h>
 
 #include "../radio_core/store_test_values.hpp"
 #include "image_test_constants.hpp"
 #include "radio_health/store_member.hpp"
+#include "radio_health/store_member_constants.hpp"
 
 namespace {
 
@@ -98,4 +100,26 @@ TEST(StoreMember, namesWhyU3IsNotUsed)
     EXPECT_EQ(renderStoreMember(readFailed),
               R"({"state":"absent","source":"internal",)"
               R"("reason":"read_failed"})");
+}
+
+/// The outcome of the first copy is named, where a copy is composed.
+// uses-cert: stamp GOLD 556A-FBC3-CCDB-E8C2
+TEST(StoreMember, namesWhatTheFirstCopyDid)
+{
+    const radio::ImagesReport pending{radio::SourceChoice::u3(), {},
+                                      radio::MirrorOutcome::Pending};
+    const radio::ImagesReport low{radio::SourceChoice::u3(), {},
+                                  radio::MirrorOutcome::BatteryLow};
+    EXPECT_EQ(renderStoreMember(pending),
+              R"({"state":"absent","source":"u3","mirror":"pending"})");
+    EXPECT_EQ(renderStoreMember(low),
+              R"({"state":"absent","source":"u3","mirror":"battery_low"})");
+}
+
+/// Every outcome of the copy has a name.
+// uses-cert: stamp GOLD 0B2C-CDFB-39C4-0A35
+TEST(StoreMember, hasANameForEveryOutcomeOfTheCopy)
+{
+    EXPECT_EQ(radio_health::kMirrorOutcomeNames.size(),
+              std::to_underlying(radio::MirrorOutcome::Failed) + 1U);
 }

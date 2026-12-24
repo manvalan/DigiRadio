@@ -1,14 +1,16 @@
-// uses-cert: stamp-file GOLD A6AD-E57D-9607-EA5A
+// uses-cert: stamp-file GOLD 9B8E-F92C-0154-0616
 /// @file
 /// First fill of the image file on U3 from the internal store.
 #pragma once
 
+#include <atomic>
 #include <cstdint>
 #include <expected>
-#include <optional>
 #include <span>
 
+#include "boot/update_power.hpp"
 #include "radio/flash_reader.hpp"
+#include "radio/image_mirror_report.hpp"
 #include "radio/image_store_header.hpp"
 #include "storage/file_reader.hpp"
 #include "storage/file_types.hpp"
@@ -17,37 +19,30 @@
 
 namespace radio_shell {
 
-/// What a mirror run did.
-enum class MirrorOutcome : std::uint8_t {
-    /// The file was written and read back whole.
-    Copied,
-    /// The file already holds the header and the size of the store.
-    AlreadyThere,
-    /// The internal store is not valid: nothing to copy.
-    NoSource,
-    /// No volume is mounted.
-    NotMounted,
-    /// An update runs: nothing is written.
-    OtaRunning,
-    /// The copy failed; the old file, if any, is left.
-    Failed,
-};
+/// The outcome of a mirror run.
+using radio::MirrorOutcome;
 
 /// Copies the bytes of the valid internal store, header first, into the
 /// image file on U3, once per boot, on the fs task: the filesystem calls
-/// it after the first mount. The internal store is only read.
-// uses-cert: stamp GOLD FF29-7713-F729-A5A4
-class ImageMirror final : public storage::IMountedHook {
+/// it after the first mount. It reads the file first and writes only when
+/// the file is missing or differs, never on a low battery, during an update
+/// or without a volume. The internal store is only read; the copy never
+/// formats.
+// uses-cert: stamp GOLD E465-4FA2-3F98-685F
+class ImageMirror final : public storage::IMountedHook,
+                          public radio::IMirrorReport {
 public:
-    /// The internal store must outlive the mirror.
-    explicit ImageMirror(const radio::IFlashReader& internal) noexcept;
+    /// The internal store and the power, read like an update reads it,
+    /// must outlive the mirror.
+    ImageMirror(const radio::IFlashReader& internal,
+                const boot::IUpdatePower& power) noexcept;
 
     /// One run, whose outcome is kept.
     void afterMount(storage::IFileWriter& writer,
                     const storage::IFileReader& reader) override;
 
-    /// What the last run did; empty before the first.
-    [[nodiscard]] std::optional<MirrorOutcome> outcome() const noexcept;
+    /// What the last run did; Pending before the first. Any task may read.
+    [[nodiscard]] MirrorOutcome outcome() const noexcept override;
 
     /// One run after the volume is mounted.
     [[nodiscard]] MirrorOutcome run(storage::IFileWriter& writer,
@@ -73,7 +68,9 @@ private:
         std::span<std::uint8_t> block) const;
 
     const radio::IFlashReader& internal_;
-    std::optional<MirrorOutcome> outcome_;
+    const boot::IUpdatePower& power_;
+    /// Written by the fs task, read by the health route.
+    std::atomic<MirrorOutcome> outcome_{MirrorOutcome::Pending};
 };
 
 }  // namespace radio_shell

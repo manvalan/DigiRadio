@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D671-A95C-99AF-648C
+// uses-cert: stamp-file GOLD 98A3-282B-EB11-623A
 /// @file
 /// First fill of the image file on U3.
 #include "radio_shell/image_mirror.hpp"
@@ -6,6 +6,7 @@
 #include <algorithm>
 #include <array>
 #include <cstddef>
+#include <optional>
 
 #include "radio/image_store_constants.hpp"
 #include "radio/service_constants.hpp"
@@ -59,29 +60,33 @@ MirrorOutcome outcomeOf(storage::FsFileError error) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 0054-CCCE-3D8A-52DA
-ImageMirror::ImageMirror(const radio::IFlashReader& internal) noexcept
-    : internal_(internal)
+// uses-cert: stamp GOLD D595-D360-A0BC-A500
+ImageMirror::ImageMirror(const radio::IFlashReader& internal,
+                         const boot::IUpdatePower& power) noexcept
+    : internal_(internal), power_(power)
 {
 }
 
-// uses-cert: stamp GOLD F187-5E06-D8BE-B984
+// uses-cert: stamp GOLD EB37-0C02-0018-7A5D
 void ImageMirror::afterMount(storage::IFileWriter& writer,
                              const storage::IFileReader& reader)
 {
-    outcome_ = run(writer, reader);
+    outcome_.store(run(writer, reader));
 }
 
-// uses-cert: stamp GOLD 02A5-D5EF-3CC6-8017
-std::optional<MirrorOutcome> ImageMirror::outcome() const noexcept
+// uses-cert: stamp GOLD 64A8-F8E8-CF9F-1E3A
+MirrorOutcome ImageMirror::outcome() const noexcept
 {
-    return outcome_;
+    return outcome_.load();
 }
 
-// uses-cert: stamp GOLD 0EAD-8FD7-7C2E-250A
+// uses-cert: stamp GOLD 6D44-5630-3AAC-3F8B
 MirrorOutcome ImageMirror::run(storage::IFileWriter& writer,
                                const storage::IFileReader& reader) const
 {
+    if (power_.now() == boot::UpdatePower::TooLow) {
+        return MirrorOutcome::BatteryLow;
+    }
     const auto name = storage::FileName::make(kU3ImageFileName);
     const std::optional<Bytes> size = validSize(internal_);
     if (!name.has_value() || !size.has_value()) {
@@ -97,7 +102,7 @@ MirrorOutcome ImageMirror::run(storage::IFileWriter& writer,
     return copy(writer, *name, *size);
 }
 
-// uses-cert: stamp GOLD 8BC6-BA8C-1D6D-C54B
+// uses-cert: stamp GOLD 9ED8-F603-8579-7D6B
 bool ImageMirror::isThere(const storage::IFileReader& reader,
                           const storage::FileName& name) const
 {
@@ -109,7 +114,7 @@ bool ImageMirror::isThere(const storage::IFileReader& reader,
            read->value() == theirs.size() && mine == theirs;
 }
 
-// uses-cert: stamp GOLD CE07-9135-5E94-C84A
+// uses-cert: stamp GOLD 0658-7021-AFD3-6E64
 MirrorOutcome ImageMirror::copy(storage::IFileWriter& writer,
                                 const storage::FileName& name,
                                 Bytes size) const
@@ -124,7 +129,7 @@ MirrorOutcome ImageMirror::copy(storage::IFileWriter& writer,
     return outcomeOf(written.error());
 }
 
-// uses-cert: stamp GOLD 448D-DCF9-988F-9303
+// uses-cert: stamp GOLD D6A3-3FDF-F49A-5901
 std::expected<void, storage::FsFileError> ImageMirror::stream(
     storage::IFileWriter& writer, Bytes size) const
 {
@@ -141,7 +146,7 @@ std::expected<void, storage::FsFileError> ImageMirror::stream(
     return {};
 }
 
-// uses-cert: stamp GOLD C25C-6F1A-3ACF-F77A
+// uses-cert: stamp GOLD 1BF7-704D-14FF-3310
 std::expected<void, storage::FsFileError> ImageMirror::copyBlock(
     storage::IFileWriter& writer, Bytes at,
     std::span<std::uint8_t> block) const

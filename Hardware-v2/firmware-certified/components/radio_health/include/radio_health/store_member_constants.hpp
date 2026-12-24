@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8EFF-8725-7B10-31B4
+// uses-cert: stamp-file GOLD EF57-E0B8-9CB8-3472
 /// @file
 /// Names of the members and values of the "store" object. They are short.
 #pragma once
@@ -36,6 +36,12 @@ constexpr char kStoreReasonField[] = "reason";
 constexpr auto kFallbackReasonNames = std::to_array<std::string_view>(
     {"priority", "not_mounted", "file_missing", "header_bad", "crc_bad",
      "read_failed"});
+/// Member with what the first copy to U3 did.
+constexpr char kStoreMirrorField[] = "mirror";
+/// Names of the outcomes of the copy, in the order of MirrorOutcome.
+constexpr auto kMirrorOutcomeNames = std::to_array<std::string_view>(
+    {"pending", "copied", "already_there", "no_source", "not_mounted",
+     "ota_running", "battery_low", "failed"});
 /// Member with the bytes of an image.
 constexpr char kImageSizeField[] = "size";
 

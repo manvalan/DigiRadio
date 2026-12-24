@@ -1516,6 +1516,7 @@ add_library(radio_health
   ../components/radio_health/src/store_member.cpp
   ../components/radio_health/src/xtal_member.cpp
   ../components/radio_health/src/radio_health_section.cpp
+  ../components/radio_health/src/mirrored_health.cpp
   ../components/radio_health/src/radio_health_bridge.cpp
   ../components/radio_health/src/rds_health_section.cpp
   ../components/radio_health/src/scan_health_section.cpp)

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 32F3-D47A-A90A-FF26
+// uses-cert: stamp-file GOLD 2509-2590-42D4-67FD
 /// @file
 /// Host tests of the image file on U3 and of its first fill.
 
@@ -8,6 +8,7 @@
 #include <cstdint>
 #include <vector>
 
+#include "../boot_core/fake_update_power.hpp"
 #include "../radio_core/fake_flash_reader.hpp"
 #include "fake_files.hpp"
 #include "radio/chosen_images.hpp"
@@ -22,14 +23,16 @@ using radio_shell::MirrorOutcome;
 using radio_shell_test::FsFileError;
 
 /// The internal store, the files of the volume and the mirror.
-// uses-cert: stamp GOLD 7C6A-3D11-F0CC-2BA2
+// uses-cert: stamp GOLD 40F2-6381-6059-179D
 struct MirrorRig {
     /// The internal store, valid.
     radio_test::FakeFlashReader internal;
     /// The files.
     radio_shell_test::FakeFiles files;
+    /// The power, read as an update reads it; Enough until set.
+    fakes::FakeUpdatePower power;
     /// The unit under test.
-    radio_shell::ImageMirror mirror{internal};
+    radio_shell::ImageMirror mirror{internal, power};
     /// The file on U3, read through the files.
     radio_shell::U3ImageFile u3{files};
 
@@ -72,11 +75,11 @@ TEST(ImageMirror, CopiesTheInternalStoreIntoAMissingFile)
 }
 
 /// The filesystem runs the mirror through its hook, and the outcome stays.
-// uses-cert: stamp GOLD 7083-568F-2401-8458
+// uses-cert: stamp GOLD 0B17-5DA5-FA1F-BADE
 TEST(ImageMirror, KeepsTheOutcomeOfItsHook)
 {
     MirrorRig rig;
-    EXPECT_FALSE(rig.mirror.outcome().has_value());
+    EXPECT_EQ(rig.mirror.outcome(), MirrorOutcome::Pending);
     storage::IMountedHook& hook = rig.mirror;
     hook.afterMount(rig.files, rig.files);
     EXPECT_EQ(rig.mirror.outcome(), MirrorOutcome::Copied);
@@ -144,6 +147,40 @@ TEST(ImageMirror, WritesNothingDuringAnUpdate)
     EXPECT_EQ(rig.run(), MirrorOutcome::OtaRunning);
     EXPECT_TRUE(rig.files.files.empty());
     EXPECT_EQ(rig.files.aborts, 1);
+}
+
+/// On a low battery nothing is read or written, and the mirror says so.
+// uses-cert: stamp GOLD E399-78F0-F20E-BEB8
+TEST(ImageMirror, WritesNothingOnALowBattery)
+{
+    MirrorRig rig;
+    rig.power.set(boot::UpdatePower::TooLow);
+    EXPECT_EQ(rig.run(), MirrorOutcome::BatteryLow);
+    EXPECT_EQ(rig.files.begins, 0);
+    EXPECT_TRUE(rig.files.files.empty());
+}
+
+/// Once the battery is no longer low, the next boot copies.
+// uses-cert: stamp GOLD E744-4B09-E195-225C
+TEST(ImageMirror, CopiesOnceTheBatteryIsNoLongerLow)
+{
+    MirrorRig rig;
+    rig.power.set(boot::UpdatePower::TooLow);
+    ASSERT_EQ(rig.run(), MirrorOutcome::BatteryLow);
+    rig.power.set(boot::UpdatePower::Enough);
+    EXPECT_EQ(rig.run(), MirrorOutcome::Copied);
+}
+
+/// The outcome is read through the port of the health.
+// uses-cert: stamp GOLD 3A09-CDE6-4FBA-0959
+TEST(ImageMirror, ReportsItsOutcomeToTheHealth)
+{
+    MirrorRig rig;
+    rig.files.fail.size = FsFileError::NotMounted;
+    storage::IMountedHook& hook = rig.mirror;
+    hook.afterMount(rig.files, rig.files);
+    const radio::IMirrorReport& report = rig.mirror;
+    EXPECT_EQ(report.outcome(), MirrorOutcome::NotMounted);
 }
 
 /// A copy that does not read back keeps the old file.

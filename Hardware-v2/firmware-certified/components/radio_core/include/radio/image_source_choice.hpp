@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1FF7-8CDD-D350-6229
+// uses-cert: stamp-file GOLD 6CD0-50E9-E158-DA9E
 /// @file
 /// Which copy of the images of the chip a boot uses, and why.
 #pragma once
@@ -6,6 +6,7 @@
 #include <cstdint>
 #include <optional>
 
+#include "radio/image_mirror_report.hpp"
 #include "radio/store_report.hpp"
 
 namespace radio {
@@ -95,12 +96,14 @@ private:
 };
 
 /// The copy in use and what its store holds.
-// uses-cert: stamp GOLD 82A7-6E5C-91DA-57E0
+// uses-cert: stamp GOLD 73E0-98B1-4A24-E044
 struct ImagesReport {
     /// Where the images come from.
     SourceChoice source;
     /// The store of that copy.
     StoreReport store{};
+    /// What the first copy to U3 did; empty where no copy is composed.
+    std::optional<MirrorOutcome> mirror{};
 };
 
 }  // namespace radio

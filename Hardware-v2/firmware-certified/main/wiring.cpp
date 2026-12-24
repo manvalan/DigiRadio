@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1BDC-61A5-EBB0-6884
+// uses-cert: stamp-file GOLD FF37-15F5-0E7C-D0E0
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -299,7 +299,7 @@ PowerStores::PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs,
 }
 
 /// The task beats in the link monitor and ticks the power side.
-// uses-cert: stamp GOLD 5D18-7B41-3FEE-ABF8
+// uses-cert: stamp GOLD 9C3B-B5A7-84F0-E165
 Services::Services(const ServicesParts& parts, const ServicesViews& views)
     : power(parts.platform, parts.storage.nvs, views.power),
       upkeep(parts, views),
@@ -315,7 +315,7 @@ Services::Services(const ServicesParts& parts, const ServicesViews& views)
                                     kServicesTaskStackWords,
                                     kServicesTaskPriority,
                                     svc_shell::kServicesPeriod}),
-      radio(parts, views.analog, loop.fs),
+      radio(parts, views, loop.fs),
       api(parts, power,
           PlayPorts{audio.ports.tuner, audio.ports.audio, radio.scan,
                     audio.dsp.exchange.meters.port,
@@ -366,7 +366,7 @@ BleSide::BleSide(const BleSideParts& parts)
 namespace {
 
 /// What the services read of the groups built before them.
-// uses-cert: stamp GOLD FF6C-C4F7-EE12-3F74
+// uses-cert: stamp GOLD 2509-29F3-6F73-7EF4
 ServicesViews servicesViews(Foundations& base, Web& web, Seams& seams)
 {
     return ServicesViews{base.maintenance.start.stackStatus,
@@ -380,7 +380,7 @@ ServicesViews servicesViews(Foundations& base, Web& web, Seams& seams)
                                        base.maintenance.start.safeCopy.cell},
                          base.confirmation.gate.site.job,
                          base.bluetooth.speaker.ports(),
-                         web.power.cell()};
+                         web.power.cell(), base.roaming.updatePower};
 }
 
 }  // namespace

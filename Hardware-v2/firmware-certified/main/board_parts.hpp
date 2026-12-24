@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1090-7040-F180-5968
+// uses-cert: stamp-file GOLD 2B38-78F3-F4D6-A0DC
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -10,6 +10,7 @@
 #include "boot/network_stack_status.hpp"
 #include "boot/periodic_compose.hpp"
 #include "boot/run_condition.hpp"
+#include "boot/update_power.hpp"
 #include "boot/analog_view.hpp"
 #include "boot/recovery_section.hpp"
 #include "boot_shell/idf_nvs_api.hpp"
@@ -372,7 +373,7 @@ struct ApiSide {
 
 /// What the services read of the start: the network stack, the analog gate
 /// and the Bluetooth speaker.
-// uses-cert: stamp GOLD F5FB-F309-F824-0910
+// uses-cert: stamp GOLD F084-62FD-7BD9-AFBD
 struct ServicesViews {
     /// Whether the network stack started.
     const boot::NetworkStackStatusCell& stack;
@@ -386,6 +387,9 @@ struct ServicesViews {
     BtPorts bluetooth;
     /// Where the power monitor publishes.
     power::PowerStatusCell& power;
+    /// Whether the battery lets the board write: the update and the first
+    /// copy of the images to U3 read it.
+    const boot::IUpdatePower& updatePower;
 };
 
 /// The announcement of the board on the local network, tried again at a slow
