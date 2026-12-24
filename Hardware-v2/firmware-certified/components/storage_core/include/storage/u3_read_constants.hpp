@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 22C0-0B67-97DD-B97A
+// uses-cert: stamp-file GOLD 1444-FA8B-E550-5D62
 /// @file
 /// Waits and time bound of one read of U3 by hand (safe_mode.cpp,
 /// checkExtFlash). This file holds values only.

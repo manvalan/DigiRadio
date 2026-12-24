@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6B7E-3FE1-3D37-5453
+// uses-cert: stamp-file GOLD B048-1BCC-B6DC-69B0
 /// @file
 /// The choice of the copy of the images.
 #include "radio/chosen_images.hpp"
@@ -14,7 +14,7 @@ namespace radio {
 namespace {
 
 /// The store checked through a buffer on the stack.
-// uses-cert: stamp GOLD 2681-4311-63F8-5416
+// uses-cert: stamp GOLD FF16-8B27-82B6-63E0
 StoreReport inspected(const IFlashReader& flash)
 {
     std::array<std::uint8_t, kStoreScratchBytes> scratch{};
@@ -22,7 +22,7 @@ StoreReport inspected(const IFlashReader& flash)
 }
 
 /// Why a store in this state cannot be used; empty when it can.
-// uses-cert: stamp GOLD F4AF-B98E-5B99-BBAD
+// uses-cert: stamp GOLD AE04-6B74-0F96-F60A
 std::optional<FallbackReason> reasonOf(StoreState state) noexcept
 {
     switch (state) {
@@ -38,7 +38,7 @@ std::optional<FallbackReason> reasonOf(StoreState state) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 8FF5-6546-A2E3-9B25
+// uses-cert: stamp GOLD 977A-E3F4-0345-85A2
 ChosenImages::ChosenImages(const ImageCopies& copies,
                            SourcePriority priority)
     : internal_(copies.internal),
@@ -51,7 +51,7 @@ ChosenImages::ChosenImages(const ImageCopies& copies,
 {
 }
 
-// uses-cert: stamp GOLD 101F-2E82-6546-518B
+// uses-cert: stamp GOLD 4958-586A-C1B9-6C8A
 const ImagesReport& ChosenImages::choose()
 {
     const bool internalValid = internalStore_.state == StoreState::Valid;
@@ -68,7 +68,7 @@ const ImagesReport& ChosenImages::choose()
     return report_;
 }
 
-// uses-cert: stamp GOLD D66C-3709-5552-AC7F
+// uses-cert: stamp GOLD B919-A6DD-74B8-48E8
 bool ChosenImages::fallBack(RadioError failure)
 {
     if (report_.source.kind() != ImageSourceKind::U3) {
@@ -88,19 +88,19 @@ bool ChosenImages::fallBack(RadioError failure)
     return true;
 }
 
-// uses-cert: stamp GOLD BF67-474B-F0AF-9B29
+// uses-cert: stamp GOLD B1BD-7325-EC9F-4CED
 BootImages ChosenImages::images() const noexcept
 {
     return switched_.images();
 }
 
-// uses-cert: stamp GOLD 67CF-1C3B-C516-940C
+// uses-cert: stamp GOLD CA8D-75E0-2CD2-18B1
 const ImagesReport& ChosenImages::report() const noexcept
 {
     return report_;
 }
 
-// uses-cert: stamp GOLD 05FA-E72C-8317-3C7C
+// uses-cert: stamp GOLD C820-3892-145F-2639
 ChosenImages::U3Look ChosenImages::lookAtU3() const
 {
     if (const auto why = u3_.unavailability()) {
@@ -110,7 +110,7 @@ ChosenImages::U3Look ChosenImages::lookAtU3() const
     return U3Look{reasonOf(store.state), store};
 }
 
-// uses-cert: stamp GOLD A900-EFFC-88A9-1ABE
+// uses-cert: stamp GOLD 1002-2F15-C9A4-95DD
 void ChosenImages::useU3(const StoreReport& store)
 {
     u3Images_.emplace(u3_);
@@ -118,7 +118,7 @@ void ChosenImages::useU3(const StoreReport& store)
     report_ = ImagesReport{SourceChoice::u3(), store};
 }
 
-// uses-cert: stamp GOLD D8EA-4DB4-041F-6230
+// uses-cert: stamp GOLD A82E-9C0A-3DC3-62E8
 void ChosenImages::useInternal(FallbackReason why)
 {
     switched_.aim(internal_.images());

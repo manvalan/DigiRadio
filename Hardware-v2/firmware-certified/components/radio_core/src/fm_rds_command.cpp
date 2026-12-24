@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D6F4-FB5F-7F00-89E0
+// uses-cert: stamp-file GOLD 1DC3-6485-688E-B228
 /// @file
 /// FM_RDS_STATUS.
 
@@ -13,7 +13,7 @@ namespace radio {
 namespace {
 
 /// The fields of a payload that is long enough.
-// uses-cert: stamp GOLD 6B0F-D6DE-CBB1-2DE1
+// uses-cert: stamp GOLD B921-A901-63E7-66AB
 FmRdsReply readRds(std::span<const std::uint8_t> payload) noexcept
 {
     const std::uint8_t flags = payload[kFmRdsFlagsAt];
@@ -31,7 +31,7 @@ FmRdsReply readRds(std::span<const std::uint8_t> payload) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 7C68-0910-1A1A-3BC6
+// uses-cert: stamp GOLD 00F0-485E-25E0-B3AF
 SiCommand fmRdsStatus(RdsIrq irq) noexcept
 {
     const std::uint8_t arg1 =
@@ -39,7 +39,7 @@ SiCommand fmRdsStatus(RdsIrq irq) noexcept
     return withArg1(kOpFmRdsStatus, arg1);
 }
 
-// uses-cert: stamp GOLD 3F8B-F4A5-9337-DB10
+// uses-cert: stamp GOLD BA42-BACC-059C-BD4E
 RadioResult<FmRdsReply> parseFmRds(const SiReply& reply) noexcept
 {
     const auto accepted = reply.accepted();

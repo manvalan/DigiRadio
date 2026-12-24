@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1601-2F5F-E6F0-C593
+// uses-cert: stamp-file GOLD 7860-DBC4-A1AC-B778
 /// @file
 /// The ordered table of alarms.
 #pragma once
@@ -17,7 +17,7 @@ namespace svc {
 enum class AlarmScheduleError : std::uint8_t { Full, NotFound };
 
 /// The alarm that fires soonest.
-// uses-cert: stamp GOLD 82AB-5606-3FFA-7317
+// uses-cert: stamp GOLD 4581-8414-E953-DB99
 struct NextAlarm {
     /// Position in the table.
     AlarmPosition position{AlarmPosition::fixed(0)};
@@ -26,7 +26,7 @@ struct NextAlarm {
 };
 
 /// At most kMaxAlarms alarms, in the order they were added.
-// uses-cert: stamp GOLD 33E8-9883-FF78-00F4
+// uses-cert: stamp GOLD 65E2-A705-32AA-A60F
 class AlarmSchedule {
 public:
     /// The alarms, first to last.

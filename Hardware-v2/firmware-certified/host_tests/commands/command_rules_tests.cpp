@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B20C-3BCA-BDB2-546D
+// uses-cert: stamp-file GOLD B354-27BA-D520-07DF
 /// @file
 /// Host tests of the command registry: every command on every channel.
 
@@ -18,7 +18,7 @@ using commands::SideEffect;
 using commands::Verdict;
 
 /// The verdicts one command must get on each channel, written by hand.
-// uses-cert: stamp GOLD BB61-CF62-AA40-6280
+// uses-cert: stamp GOLD 4A36-D096-5591-CC61
 struct ExpectedVerdicts {
     /// The command under test.
     CommandId id;
@@ -80,7 +80,7 @@ constexpr std::array<ExpectedVerdicts, commands::kCommandCount> kExpected{{
 /// or opens the DSP bridge, which the product never admits over BLE.
 /// Configuration and restart commands are not writing in this sense: the
 /// product admits them on purpose.
-// uses-cert: stamp GOLD 44A0-6FD3-3145-A09A
+// uses-cert: stamp GOLD 133F-7DD1-DC3F-C61A
 bool isWriting(SideEffect effect)
 {
     return effect == SideEffect::ImageWrite
@@ -91,7 +91,7 @@ bool isWriting(SideEffect effect)
 }
 
 /// The first command id beyond the enumeration.
-// uses-cert: stamp GOLD 437A-2078-2F44-F571
+// uses-cert: stamp GOLD 42EA-C315-78B1-7A53
 CommandId idOutsideTheEnumeration()
 {
     return static_cast<CommandId>(commands::kCommandCount);
@@ -99,7 +99,7 @@ CommandId idOutsideTheEnumeration()
 
 }  // namespace
 
-// uses-cert: stamp GOLD BA90-6F61-6576-DD7A
+// uses-cert: stamp GOLD 10D1-8402-47B0-0D06
 TEST(CommandRules, EveryCommandIsAllowedOverHttp)
 {
     for (const ExpectedVerdicts& expected : kExpected) {
@@ -107,7 +107,7 @@ TEST(CommandRules, EveryCommandIsAllowedOverHttp)
     }
 }
 
-// uses-cert: stamp GOLD 2907-7D8F-24A6-CFE3
+// uses-cert: stamp GOLD AA79-FBCA-8669-E832
 TEST(CommandRules, BleAdmitsOnlyTheApprovedCommands)
 {
     for (const ExpectedVerdicts& expected : kExpected) {
@@ -115,7 +115,7 @@ TEST(CommandRules, BleAdmitsOnlyTheApprovedCommands)
     }
 }
 
-// uses-cert: stamp GOLD 32AD-9E5C-CB92-3FF2
+// uses-cert: stamp GOLD 2C14-DB7E-EBF7-6E60
 TEST(CommandRules, UnknownCommandIsDeniedOnEveryChannel)
 {
     EXPECT_EQ(commands::allows(idOutsideTheEnumeration(), Channel::Http),
@@ -124,7 +124,7 @@ TEST(CommandRules, UnknownCommandIsDeniedOnEveryChannel)
               Verdict::Denied);
 }
 
-// uses-cert: stamp GOLD 1F77-0368-AD68-E7FA
+// uses-cert: stamp GOLD 5D5A-B9BB-2823-E36B
 TEST(CommandRules, EveryWritingCommandIsDeniedOverBle)
 {
     for (const commands::CommandRule& rule : commands::kCommandTable) {
@@ -134,7 +134,7 @@ TEST(CommandRules, EveryWritingCommandIsDeniedOverBle)
     }
 }
 
-// uses-cert: stamp GOLD D9F6-1FCA-EC8B-F20C
+// uses-cert: stamp GOLD B2CC-7A86-3167-CA96
 TEST(CommandRules, TableHasOneRowPerCommandInOrder)
 {
     for (std::size_t index = 0; index < commands::kCommandCount; ++index) {
@@ -145,7 +145,7 @@ TEST(CommandRules, TableHasOneRowPerCommandInOrder)
 
 // The Bluetooth has these two commands and no other: none hands text to the
 // module.
-// uses-cert: stamp GOLD DCF9-F6D0-F429-D6C3
+// uses-cert: stamp GOLD 175B-1311-168A-9A6E
 TEST(CommandRules, TheBluetoothHasNoPassthroughCommand)
 {
     const auto first = static_cast<std::size_t>(CommandId::BtStatus);
@@ -172,7 +172,7 @@ constexpr std::array kBleCommands{
     CommandId::BtStatus,    CommandId::BtPair};
 
 /// The side effect the table records for the command.
-// uses-cert: stamp GOLD 3FBC-1F49-C1CD-19C4
+// uses-cert: stamp GOLD 13F5-6918-A636-57D9
 SideEffect effectOf(CommandId id)
 {
     return commands::findRule(id).value().sideEffect;
@@ -180,7 +180,7 @@ SideEffect effectOf(CommandId id)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 01BA-162A-A5E1-165B
+// uses-cert: stamp GOLD F124-1BA3-B682-31FE
 TEST(CommandRules, WebCommandsAreAllowedOverHttpAndDeniedOverBle)
 {
     for (const CommandId id : kWebCommands) {
@@ -189,7 +189,7 @@ TEST(CommandRules, WebCommandsAreAllowedOverHttpAndDeniedOverBle)
     }
 }
 
-// uses-cert: stamp GOLD 57A5-8892-2599-2D70
+// uses-cert: stamp GOLD 75A2-5BF0-D386-93C9
 TEST(CommandRules, WebCommandsRecordWhatTheyChange)
 {
     EXPECT_EQ(effectOf(CommandId::RadioRead), SideEffect::ReadOnly);
@@ -200,14 +200,14 @@ TEST(CommandRules, WebCommandsRecordWhatTheyChange)
     EXPECT_EQ(effectOf(CommandId::AudioWrite), SideEffect::AudioControl);
 }
 
-// uses-cert: stamp GOLD 0ABB-6F86-CF0E-C911
+// uses-cert: stamp GOLD 6505-51BD-91BF-C3BB
 TEST(CommandRules, BleAdmitsAsManyCommandsAsApproved)
 {
     EXPECT_EQ(commands::countAllowedOn(Channel::Ble), kBleCommands.size());
     EXPECT_EQ(commands::kBleAllowedCount, kBleCommands.size());
 }
 
-// uses-cert: stamp GOLD 6A23-6406-501F-C96D
+// uses-cert: stamp GOLD 8377-D55B-DD3B-FA38
 TEST(CommandRules, WebCommandsFollowTheExistingRowsInOrder)
 {
     std::size_t index =
@@ -219,7 +219,7 @@ TEST(CommandRules, WebCommandsFollowTheExistingRowsInOrder)
     EXPECT_EQ(index + 1, static_cast<std::size_t>(CommandId::AnalogOn));
 }
 
-// uses-cert: stamp GOLD 8C03-97C1-E47F-9AF5
+// uses-cert: stamp GOLD 6421-F4B6-81BE-48C8
 TEST(CommandRules, AnalogOnIsHttpOnlyAndAnalogOffIsOnBothChannels)
 {
     EXPECT_EQ(commands::allows(CommandId::AnalogOn, Channel::Http),
@@ -234,7 +234,7 @@ TEST(CommandRules, AnalogOnIsHttpOnlyAndAnalogOffIsOnBothChannels)
     EXPECT_EQ(effectOf(CommandId::AnalogOff), SideEffect::AnalogPower);
 }
 
-// uses-cert: stamp GOLD ECCF-D3B1-9ED3-03B4
+// uses-cert: stamp GOLD E74C-2FD6-2E50-EE9C
 TEST(CommandRules, FormattingTheFilesystemIsAnEraseOverHttpOnly)
 {
     EXPECT_EQ(commands::allows(CommandId::FsFormat, Channel::Ble),
@@ -243,7 +243,7 @@ TEST(CommandRules, FormattingTheFilesystemIsAnEraseOverHttpOnly)
 }
 
 // The preference rows store configuration; only removing it works over BLE.
-// uses-cert: stamp GOLD F155-560B-7D53-D7D4
+// uses-cert: stamp GOLD A3CC-F846-B181-5D3C
 TEST(CommandRules, AnalogAutoRowsStoreConfiguration)
 {
     EXPECT_EQ(commands::allows(CommandId::AnalogAutoOn, Channel::Ble),
@@ -254,7 +254,7 @@ TEST(CommandRules, AnalogAutoRowsStoreConfiguration)
     EXPECT_EQ(effectOf(CommandId::AnalogAutoOff), SideEffect::ConfigWrite);
 }
 
-// uses-cert: stamp GOLD 3B0B-530E-9001-3B23
+// uses-cert: stamp GOLD C815-B147-F947-10A4
 TEST(CommandRules, BatteryFittedIsAStoredSettingSetOverHttpOnly)
 {
     EXPECT_EQ(commands::allows(CommandId::BatteryFittedSet, Channel::Ble),
@@ -263,7 +263,7 @@ TEST(CommandRules, BatteryFittedIsAStoredSettingSetOverHttpOnly)
 }
 
 // The chapter 5 commands change the board, U14 or the DSP: HTTP only.
-// uses-cert: stamp GOLD 9E4E-EFB5-14A2-5673
+// uses-cert: stamp GOLD 86A0-76C3-275E-F7B8
 TEST(CommandRules, DspAndBoardCommandsRecordWhatTheyChange)
 {
     EXPECT_EQ(effectOf(CommandId::BoardOptionWrite), SideEffect::ConfigWrite);
@@ -277,7 +277,7 @@ TEST(CommandRules, DspAndBoardCommandsRecordWhatTheyChange)
 namespace {
 
 /// One command of the extended routes and what the table says it changes.
-// uses-cert: stamp GOLD BD0D-51F5-54D7-710C
+// uses-cert: stamp GOLD F0DB-48DF-705A-933D
 struct ExpectedEffect {
     /// The command under test.
     CommandId id;
@@ -303,7 +303,7 @@ constexpr std::array kRouteCommands{
 
 }  // namespace
 
-// uses-cert: stamp GOLD 4D18-D36A-7493-DE65
+// uses-cert: stamp GOLD 081F-EB90-D8BB-A3DD
 TEST(CommandRules, TheExtendedRouteCommandsFollowTheTableInOrder)
 {
     std::size_t index =
@@ -317,7 +317,7 @@ TEST(CommandRules, TheExtendedRouteCommandsFollowTheTableInOrder)
               CommandId::GrantConfirmConsent);
 }
 
-// uses-cert: stamp GOLD 2262-F1D7-C01A-B8E5
+// uses-cert: stamp GOLD E39F-11F6-B2F2-2D22
 TEST(CommandRules, TheExtendedRouteCommandsRecordWhatTheyChange)
 {
     for (const ExpectedEffect& expected : kRouteCommands) {
@@ -325,7 +325,7 @@ TEST(CommandRules, TheExtendedRouteCommandsRecordWhatTheyChange)
     }
 }
 
-// uses-cert: stamp GOLD 9A05-5121-272B-1DB0
+// uses-cert: stamp GOLD 8615-D06A-3E71-43B5
 TEST(CommandRules, TheExtendedRouteCommandsAreServedOverHttpOnly)
 {
     for (const ExpectedEffect& expected : kRouteCommands) {

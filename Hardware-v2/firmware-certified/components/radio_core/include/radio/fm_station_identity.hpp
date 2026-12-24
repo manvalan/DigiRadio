@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AB0D-8871-8354-6E82
+// uses-cert: stamp-file GOLD 3AA2-5C09-AF2A-2A2A
 /// @file
 /// Who the FM station on air is and where else it is sent, from its RDS.
 #pragma once
@@ -13,14 +13,14 @@
 namespace radio {
 
 /// A station whose PI is confirmed.
-// uses-cert: stamp GOLD 39C3-4689-0A8B-15E5
+// uses-cert: stamp GOLD E85A-86C3-269C-7683
 struct FmStation {
     RdsProgramId pi;
     AfList alternates{};
 };
 
 /// The port following reads the RDS through.
-// uses-cert: stamp GOLD FCAD-EDED-905A-9A25
+// uses-cert: stamp GOLD 0734-8CF1-5C16-DE21
 class IFmStationIdentity {
 public:
     virtual ~IFmStationIdentity() = default;
@@ -36,7 +36,7 @@ public:
 };
 
 /// The port over the FM receiver.
-// uses-cert: stamp GOLD C886-64F1-8BFF-AD2D
+// uses-cert: stamp GOLD 5331-9EB8-B9D1-215B
 class FmStationReader final : public IFmStationIdentity {
 public:
     [[nodiscard]] std::optional<FmStation> station() const override;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4708-4329-20A3-5553
+// uses-cert: stamp-file GOLD 8E81-7AFE-E747-EAD5
 /// @file
 /// Validated band and stage of the parametric EQ.
 
@@ -12,7 +12,7 @@ namespace dsp {
 namespace {
 
 /// True inside the closed range; false for NaN.
-// uses-cert: stamp GOLD A0CF-7508-82DD-761F
+// uses-cert: stamp GOLD 3D4C-DD95-0147-93B9
 bool within(double value, double lowest, double highest)
 {
     return value >= lowest && value <= highest;
@@ -20,7 +20,7 @@ bool within(double value, double lowest, double highest)
 
 }  // namespace
 
-// uses-cert: stamp GOLD FDD3-BB36-6943-A98A
+// uses-cert: stamp GOLD 3A01-A69B-5178-F904
 std::expected<EqBandSetting, DspError> EqBandSetting::make(
     double centerHz, double q, double gainDb)
 {
@@ -32,7 +32,7 @@ std::expected<EqBandSetting, DspError> EqBandSetting::make(
     return EqBandSetting{centerHz, q, gainDb};
 }
 
-// uses-cert: stamp GOLD 40D2-0123-CB95-DF7E
+// uses-cert: stamp GOLD 79FB-6A6F-0382-40B2
 std::expected<EqStage, DspError> EqStage::make(std::size_t index)
 {
     if (index >= kEqStageCount) {
@@ -41,7 +41,7 @@ std::expected<EqStage, DspError> EqStage::make(std::size_t index)
     return EqStage{index};
 }
 
-// uses-cert: stamp GOLD F1C6-103F-F20B-C03C
+// uses-cert: stamp GOLD 11FB-144A-FD9F-54F6
 bool EqStage::locked() const noexcept
 {
     return index_ == kEqLockedStage;

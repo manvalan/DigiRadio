@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E566-A5D9-D3B1-9D30
+// uses-cert: stamp-file GOLD DD84-FFA8-57FA-6B83
 /// @file
 /// Registry of the peripheral checks, one for each expected peripheral.
 #pragma once
@@ -28,12 +28,12 @@ enum class Coverage { Complete, Missing };
 /// refused registration is remembered and makes the summary Failed; the boot
 /// goes on. add() runs before the tasks start, so the plain fields need no
 /// lock.
-// uses-cert: stamp GOLD 42E9-E643-C619-36DD
+// uses-cert: stamp GOLD E197-437D-3D7D-87BE
 class DiagRegistry {
 public:
     /// Judges the age of the readings on this clock, which must outlive the
     /// registry, and only the expected checks.
-    // uses-cert: stamp GOLD D741-CB6C-0686-E8BA
+    // uses-cert: stamp GOLD 3B23-BEF0-2EFE-D2A7
     DiagRegistry(const core::IMonotonicClock& clock,
                  const ExpectedChecks& expected) noexcept
         : clock_(clock), expected_(expected)

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B5C4-204E-B5FA-CBEE
+// uses-cert: stamp-file GOLD 870E-A626-A4C9-8FCE
 /// @file
 /// Verdict of the charger.
 
@@ -22,7 +22,7 @@ static_assert(kSafeConfigDetails.size() ==
 namespace {
 
 /// The words of a failed configuration; NotPowered is the closed bus.
-// uses-cert: stamp GOLD B6D8-5850-BE8A-285E
+// uses-cert: stamp GOLD 2F8A-3F81-0955-A700
 const char* configDetailOf(platform::PlatformError error) noexcept
 {
     return error == platform::PlatformError::NotPowered
@@ -31,7 +31,7 @@ const char* configDetailOf(platform::PlatformError error) noexcept
 }
 
 /// The words of a charger that was not identified, so never written.
-// uses-cert: stamp GOLD F8A9-E058-2EC7-0B6A
+// uses-cert: stamp GOLD 1C48-16D4-783D-5E23
 const char* unidentifiedDetailOf(power::ChargerIdentity identity) noexcept
 {
     return identity == power::ChargerIdentity::Unread
@@ -41,7 +41,7 @@ const char* unidentifiedDetailOf(power::ChargerIdentity identity) noexcept
 
 /// The words of a failed start of the charger. A closed bus stays
 /// bus_unavailable: REG14 could not even be asked for.
-// uses-cert: stamp GOLD 6974-7895-4B0C-3EE3
+// uses-cert: stamp GOLD CD89-A8B5-5342-7BDE
 const char* startDetailOf(
     platform::PlatformError error,
     power::ChargerIdentity identity) noexcept
@@ -53,7 +53,7 @@ const char* startDetailOf(
 }
 
 /// The present faults that count with this declaration, as a byte.
-// uses-cert: stamp GOLD 6EEC-23C9-A0FD-B972
+// uses-cert: stamp GOLD A2FE-8042-56D6-744F
 unsigned countedFaults(const power::FaultSet& present,
                        power::BatteryFitted fitted) noexcept
 {
@@ -67,7 +67,7 @@ unsigned countedFaults(const power::FaultSet& present,
 }
 
 /// The verdict of one reading, the configuration left aside.
-// uses-cert: stamp GOLD 66C2-5D15-18E0-1D94
+// uses-cert: stamp GOLD ADB0-0D0E-3546-B814
 Reading verdictOf(
     const platform::PlatformResult<power::ChargerStatus>& status,
     power::BatteryFitted fitted, std::uint32_t nowMs) noexcept
@@ -91,7 +91,7 @@ Reading verdictOf(
 
 }  // namespace
 
-// uses-cert: stamp GOLD E56E-F8EB-563E-DD20
+// uses-cert: stamp GOLD 6A2E-8FE7-B9CF-F129
 void ChargerCheck::onSafeConfig(
     const platform::PlatformResult<power::StartupReport>& report,
     power::ChargerIdentity identity, core::Instant<core::ms> at)
@@ -107,7 +107,7 @@ void ChargerCheck::onSafeConfig(
 }
 
 /// A clean reading is a pass only over an applied configuration.
-// uses-cert: stamp GOLD 8FFF-E4ED-792B-747C
+// uses-cert: stamp GOLD D8A0-AAAA-2B1C-F017
 void ChargerCheck::onStatus(
     const platform::PlatformResult<power::ChargerStatus>& status,
     std::uint32_t nowMs)
@@ -123,7 +123,7 @@ void ChargerCheck::onStatus(
                       : verdict);
 }
 
-// uses-cert: stamp GOLD D76B-DB29-092E-5622
+// uses-cert: stamp GOLD 68D7-9726-FC66-E128
 Reading ChargerCheck::read() const
 {
     return cell_.read();

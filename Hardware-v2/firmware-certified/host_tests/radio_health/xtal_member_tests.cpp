@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 57E1-D63B-8119-E9C5
+// uses-cert: stamp-file GOLD EED8-873C-117F-E8B6
 /// @file
 /// Tests of the "xtal" member and of the room it takes in the card.
 
@@ -13,7 +13,7 @@
 namespace {
 
 /// A powered DAB radio with every value at its longest.
-// uses-cert: stamp GOLD 4215-9C81-80D1-384E
+// uses-cert: stamp GOLD 9261-854C-DD0F-1353
 radio::RadioHealth fullestRadio()
 {
     radio::RadioHealth health{};
@@ -30,7 +30,7 @@ radio::RadioHealth fullestRadio()
 
 }  // namespace
 
-// uses-cert: stamp GOLD BE11-4B8D-65FD-C091
+// uses-cert: stamp GOLD 1088-77E1-CE94-D551
 TEST(XtalMember, TellsTheValuesTheOriginAndTheRecords)
 {
     const auto member = radio_health::renderXtalMember(
@@ -38,7 +38,7 @@ TEST(XtalMember, TellsTheValuesTheOriginAndTheRecords)
     EXPECT_EQ(member, radio_health_test::kEepromJson);
 }
 
-// uses-cert: stamp GOLD 6DCA-733F-F6B4-9C93
+// uses-cert: stamp GOLD E374-6CCB-7F53-F29F
 TEST(XtalMember, IsShownWithTheAnalogSideOff)
 {
     radio::RadioHealth health{};
@@ -48,7 +48,7 @@ TEST(XtalMember, IsShownWithTheAnalogSideOff)
                   radio_health_test::kEepromJson + "}");
 }
 
-// uses-cert: stamp GOLD D9C7-5B87-D0DF-191F
+// uses-cert: stamp GOLD 95DE-EA41-D8DA-01CB
 TEST(XtalMember, KeepsTheWholeRadioObjectWithinTheCard)
 {
     const auto member = radio_health::renderRadioMember(fullestRadio());

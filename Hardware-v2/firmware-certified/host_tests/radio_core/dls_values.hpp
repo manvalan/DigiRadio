@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B651-9DF0-644F-1C8E
+// uses-cert: stamp-file GOLD 0515-1BAF-4091-8525
 /// @file
 /// Builders of the DLS blocks of the host tests.
 #pragma once
@@ -17,7 +17,7 @@ namespace radio_test {
 using DlsPayload = std::vector<std::byte>;
 
 /// Bytes from numbers.
-// uses-cert: stamp GOLD EDDA-0CCC-B001-C14D
+// uses-cert: stamp GOLD F6B8-E03A-0A13-8A9A
 inline DlsPayload payloadOf(std::initializer_list<std::uint8_t> values)
 {
     DlsPayload out;
@@ -28,7 +28,7 @@ inline DlsPayload payloadOf(std::initializer_list<std::uint8_t> values)
 }
 
 /// A message with its prefix.
-// uses-cert: stamp GOLD 2ED2-F1B3-57B4-029F
+// uses-cert: stamp GOLD C87D-F719-1DAA-DA21
 inline DlsPayload messageOf(std::string_view text,
                             std::uint8_t first = kPrefixMessage)
 {
@@ -40,7 +40,7 @@ inline DlsPayload messageOf(std::string_view text,
 }
 
 /// A DL Plus command with one tag.
-// uses-cert: stamp GOLD 2C97-F653-E4DE-7B62
+// uses-cert: stamp GOLD 466A-DB95-33E4-9945
 inline DlsPayload plusOf(std::uint8_t head,
                          std::uint8_t type,
                          std::uint8_t start,
@@ -51,7 +51,7 @@ inline DlsPayload plusOf(std::uint8_t head,
 }
 
 /// The title and the artist of "Song by Band".
-// uses-cert: stamp GOLD 4603-B3EA-2151-DC11
+// uses-cert: stamp GOLD 7BE4-7F5C-78EB-01D5
 inline DlsPayload songAndBand()
 {
     return payloadOf({kPrefixPlus, kLinkZero, kRunningTwoTags, kTypeTitle,

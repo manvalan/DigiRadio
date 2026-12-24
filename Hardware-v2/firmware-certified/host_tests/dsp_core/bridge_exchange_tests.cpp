@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B609-44EB-ED51-42B0
+// uses-cert: stamp-file GOLD BFAD-9E2E-43E6-164E
 /// @file
 /// Tests of the hand over between the network task and the DSP task.
 
@@ -12,14 +12,14 @@ namespace dsp::test {
 namespace {
 
 /// A request to read one word.
-// uses-cert: stamp GOLD F14D-050E-5708-F340
+// uses-cert: stamp GOLD 3BCF-3641-55A7-4CB7
 SigmaRequest aRead()
 {
     return SigmaRead{0, 0, 1};
 }
 
 /// The network task asking, with its answer once joined.
-// uses-cert: stamp GOLD BEDD-3DDC-2A7F-A8AE
+// uses-cert: stamp GOLD B5D2-FE38-7DB0-D7DC
 struct Asker {
     BridgeExchange& exchange;
     std::expected<BridgeReply, DspError> answer =
@@ -28,7 +28,7 @@ struct Asker {
         [this] { answer = exchange.exchange(aRead(), kLongWait); }};
 };
 
-// uses-cert: stamp GOLD AB42-1321-E51B-9A89
+// uses-cert: stamp GOLD 814E-F03D-9285-78E3
 TEST(BridgeExchange, CarriesARequestThereAndItsReplyBack)
 {
     BridgeExchange exchange;
@@ -40,7 +40,7 @@ TEST(BridgeExchange, CarriesARequestThereAndItsReplyBack)
     EXPECT_EQ(asker.answer->response.size(), 2);
 }
 
-// uses-cert: stamp GOLD F621-88FA-7B5C-66D8
+// uses-cert: stamp GOLD E153-E4A9-99E6-CE2E
 TEST(BridgeExchange, AbandonWakesTheOneWhoWaits)
 {
     BridgeExchange exchange;
@@ -53,7 +53,7 @@ TEST(BridgeExchange, AbandonWakesTheOneWhoWaits)
     EXPECT_TRUE(asker.answer->response.empty());
 }
 
-// uses-cert: stamp GOLD B250-CBCF-26FC-F158
+// uses-cert: stamp GOLD 264B-6FD6-4DF3-5B65
 TEST(BridgeExchange, NeverGivesOutARequestThatTimedOut)
 {
     BridgeExchange exchange;
@@ -62,7 +62,7 @@ TEST(BridgeExchange, NeverGivesOutARequestThatTimedOut)
     EXPECT_FALSE(exchange.take(kShortWait).has_value());
 }
 
-// uses-cert: stamp GOLD 49D7-D89D-ADE8-184A
+// uses-cert: stamp GOLD 28A6-8B89-87E1-05FE
 TEST(BridgeExchange, IsBusyUntilATakenRequestIsAnswered)
 {
     BridgeExchange exchange;

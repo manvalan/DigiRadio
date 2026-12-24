@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 98F2-20B5-34AE-6E94
+// uses-cert: stamp-file GOLD E624-58C0-B2D1-AE7E
 /// @file
 /// Read-only port that tells which input the chip has. It belongs beside the
 /// other source ports of the services (svc), which do not declare it yet.
@@ -16,7 +16,7 @@ namespace dsp_ports {
 enum class RoutedInput : std::uint8_t { Tuner, Bluetooth, Beep, Esp32 };
 
 /// Who knows the routed input.
-// uses-cert: stamp GOLD D18A-74D6-21FC-C2AE
+// uses-cert: stamp GOLD ECD3-6D46-6CF2-4128
 class IRoutedSource {
 public:
     /// Lets the concrete port release its resources.

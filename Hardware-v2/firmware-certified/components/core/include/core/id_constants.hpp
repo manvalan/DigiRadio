@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E699-7767-4D03-B2AC
+// uses-cert: stamp-file GOLD A060-C49A-988A-BA7B
 /// @file
 /// Lengths of the byte identifiers.
 #pragma once

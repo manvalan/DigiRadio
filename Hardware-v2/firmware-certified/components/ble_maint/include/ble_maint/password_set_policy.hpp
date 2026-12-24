@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 181E-6328-B49D-21C7
+// uses-cert: stamp-file GOLD 8CE0-CC21-DB24-2342
 /// @file
 /// Policy that decides whether a client may set or change the password.
 #pragma once
@@ -20,7 +20,7 @@ enum class SetDecision {
 };
 
 /// What the client asks: the stored record, and the current password it gave.
-// uses-cert: stamp GOLD E1B8-1E07-6316-0D6A
+// uses-cert: stamp GOLD 614C-3D96-F362-8A4A
 struct SetRequest {
     /// The stored record; null when no password was ever set.
     const PasswordRecord* stored;
@@ -30,7 +30,7 @@ struct SetRequest {
 
 /// Decides a set request. The check is asked only when a password is stored
 /// and the client gave a current one, so that no compare ever runs for nothing.
-// uses-cert: stamp GOLD 9EB0-A602-4501-7E77
+// uses-cert: stamp GOLD 5EAA-7A22-988C-E1C0
 class PasswordSetPolicy {
 public:
     /// The policy compares through the check, which must outlive it.

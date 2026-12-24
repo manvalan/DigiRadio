@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 32AA-4550-9D79-E677
+// uses-cert: stamp-file GOLD B021-871F-F3E6-0E55
 /// @file
 /// Host tests of the order of the DSP start-up: download, compressor curve,
 /// wanted equalizer, Running, and only then volume and unmute.
@@ -24,7 +24,7 @@ using dsp::test::Loaded;
 using dsp::test::TaskBench;
 
 /// True for the first cell of a compressor table.
-// uses-cert: stamp GOLD C3B1-B1A1-3F40-B56A
+// uses-cert: stamp GOLD E4E1-6A04-7C1D-F9E4
 bool isCurve(const Loaded& loaded)
 {
     return std::ranges::find(dsp::test::kCompressorTables, loaded.cell)
@@ -32,7 +32,7 @@ bool isCurve(const Loaded& loaded)
 }
 
 /// True for the first cell of the first profile stage of the EQ.
-// uses-cert: stamp GOLD 4266-6A7C-3ACA-33DD
+// uses-cert: stamp GOLD 9185-5CE9-12C3-65A7
 bool isWantedStage(const Loaded& loaded)
 {
     return loaded.cell
@@ -40,7 +40,7 @@ bool isWantedStage(const Loaded& loaded)
 }
 
 /// True for a master volume cell.
-// uses-cert: stamp GOLD 073C-A0FB-F045-10A9
+// uses-cert: stamp GOLD 27F4-20E0-A481-7D93
 bool isVolume(const Loaded& loaded)
 {
     return loaded.cell == dsp::test::kMasterVolLeftCell
@@ -48,7 +48,7 @@ bool isVolume(const Loaded& loaded)
 }
 
 /// A running chip that was given one wanted band.
-// uses-cert: stamp GOLD E587-80CB-3458-4B48
+// uses-cert: stamp GOLD E8D3-277D-0EE8-0971
 void wantOneBand(TaskBench& bench)
 {
     bench.task.tick();
@@ -61,7 +61,7 @@ void wantOneBand(TaskBench& bench)
 }
 
 /// A chip that was running with one wanted band and lost its supply.
-// uses-cert: stamp GOLD 4B44-0CEC-93B9-30E7
+// uses-cert: stamp GOLD B2E5-FA0D-33D2-4935
 void wantOneBandThenPowerOff(TaskBench& bench)
 {
     wantOneBand(bench);
@@ -73,7 +73,7 @@ void wantOneBandThenPowerOff(TaskBench& bench)
 
 /// The service alone, with no tick after it, ends a new start-up in Running
 /// with the curve and then the wanted equalizer in the chip; volume follows.
-// uses-cert: stamp GOLD 5B07-D740-9F71-ED59
+// uses-cert: stamp GOLD C8F1-09A8-4E64-3072
 TEST(StartupOrder, CurveThenEqualizerThenRunningThenVolume)
 {
     TaskBench bench;
@@ -98,7 +98,7 @@ TEST(StartupOrder, CurveThenEqualizerThenRunningThenVolume)
 
 /// A new download overwrites the bands the chip held: they are written
 /// again, although no tick saw the chip away and marked them.
-// uses-cert: stamp GOLD E5E0-6FF2-3147-AAB6
+// uses-cert: stamp GOLD 7CE3-DD5F-7CBE-008C
 TEST(StartupOrder, ANewDownloadGetsTheAppliedBandsAgain)
 {
     TaskBench bench;
@@ -119,7 +119,7 @@ TEST(StartupOrder, ANewDownloadGetsTheAppliedBandsAgain)
 }
 
 /// A band that cannot be written leaves the start-up good.
-// uses-cert: stamp GOLD 53DF-BBD4-234C-FB0E
+// uses-cert: stamp GOLD 8778-66C5-9998-C22E
 TEST(StartupOrder, AFailedBandDoesNotFailTheStart)
 {
     TaskBench bench;

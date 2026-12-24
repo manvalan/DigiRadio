@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 40AA-770F-CE6D-C44A
+// uses-cert: stamp-file GOLD 9240-65FA-D67B-6F53
 /// @file
 /// Verdict on the radio tuner.
 
@@ -13,7 +13,7 @@ namespace {
 
 /// The verdict of a powered chip: the last failure wins over the boot; a
 /// chip never asked for a band has not been tried, which is not a fault.
-// uses-cert: stamp GOLD CFC0-7F86-FC22-B31F
+// uses-cert: stamp GOLD 2F0F-733D-8EC0-C0B4
 Reading poweredVerdict(const radio::RadioHealth& health)
 {
     if (health.lastError) {
@@ -34,14 +34,14 @@ Reading poweredVerdict(const radio::RadioHealth& health)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 5146-B0A8-3436-7043
+// uses-cert: stamp GOLD 903B-1DE3-7AD8-7185
 RadioCheck::RadioCheck(const LateRadioHealth& health,
                        const core::IMonotonicClock& clock) noexcept
     : health_(health), clock_(clock)
 {
 }
 
-// uses-cert: stamp GOLD 9641-27EE-DE9E-C164
+// uses-cert: stamp GOLD 0ABD-EABE-F487-99E1
 Reading RadioCheck::read() const
 {
     const auto health = health_.health();

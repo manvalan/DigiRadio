@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 04EA-E5EB-AB20-5FAC
+// uses-cert: stamp-file GOLD C241-3608-24BE-EB29
 /// @file
 /// The state of the module as the API reads it.
 #pragma once
@@ -14,7 +14,7 @@
 namespace bt_api {
 
 /// Reads published values only: it answers while the module is busy.
-// uses-cert: stamp GOLD 4E14-7234-41B1-1165
+// uses-cert: stamp GOLD 63A9-0C1A-977C-8DB8
 class BtStateAdapter final : public api::IBluetoothState {
 public:
     /// Reads the cells and the board, which outlive the adapter.

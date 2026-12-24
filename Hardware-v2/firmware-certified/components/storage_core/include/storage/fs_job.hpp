@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2791-4DD1-1819-88DF
+// uses-cert: stamp-file GOLD 2D54-4464-695B-6EB2
 /// @file
 /// The work handed from the services loop to the fs task, and the queue
 /// that carries it.
@@ -21,7 +21,7 @@ enum class FsJob : std::uint8_t {
 };
 
 /// The queue of the fs task. One task pushes and another takes.
-// uses-cert: stamp GOLD 0884-A7FD-947F-79A3
+// uses-cert: stamp GOLD 3C6F-7A02-21E1-DA1F
 class IFsJobQueue {
 public:
     /// Implementations are released through this interface.

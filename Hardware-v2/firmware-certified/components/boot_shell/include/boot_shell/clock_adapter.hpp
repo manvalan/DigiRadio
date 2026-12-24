@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9A63-2267-71E7-3DF5
+// uses-cert: stamp-file GOLD A240-2351-DBFF-CD7D
 /// @file
 /// Monotonic clock of the board, read from the timer seam in milliseconds.
 #pragma once
@@ -9,7 +9,7 @@
 namespace boot_shell {
 
 /// Clock of the board over the timer seam, which must outlive it.
-// uses-cert: stamp GOLD 8461-C3FB-6074-B2B5
+// uses-cert: stamp GOLD 7702-1B84-65C5-F6A1
 class ClockAdapter final : public core::IMonotonicClock {
 public:
     /// Reads the timer through the given seam.

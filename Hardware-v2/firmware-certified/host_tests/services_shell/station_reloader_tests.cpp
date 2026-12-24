@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B1D6-98E1-F462-7FAA
+// uses-cert: stamp-file GOLD 9E90-605B-6994-E3E2
 /// @file
 /// Tests of the retry of a station list that could not be loaded.
 #include <gtest/gtest.h>
@@ -16,19 +16,19 @@ using namespace services_shell_test;
 using svc::StationListCondition;
 
 /// A loader that counts the calls and ends in the condition it is told.
-// uses-cert: stamp GOLD 7B28-8A54-00F8-08B0
+// uses-cert: stamp GOLD 032A-14B4-9977-1796
 class FakeLoad final : public svc::IStationLoad {
 public:
     /// The condition the next load leaves.
-    // uses-cert: stamp GOLD E866-8E43-E16A-7EB0
+    // uses-cert: stamp GOLD 4E32-42DC-0369-B196
     void willEndIn(StationListCondition condition) { after_ = condition; }
 
     /// The loads asked for.
-    // uses-cert: stamp GOLD 9D4C-427D-2DC2-FF3C
+    // uses-cert: stamp GOLD A35F-E52A-FE93-51F0
     [[nodiscard]] std::size_t loads() const { return loads_; }
 
     /// Counts the call and takes the announced condition.
-    // uses-cert: stamp GOLD 8E8D-E38F-3DC7-2903
+    // uses-cert: stamp GOLD 729A-6750-17AD-800A
     std::expected<void, svc::StationLoadError> load() override
     {
         ++loads_;
@@ -37,7 +37,7 @@ public:
     }
 
     /// The condition of the list.
-    // uses-cert: stamp GOLD E460-CE25-8563-3C1D
+    // uses-cert: stamp GOLD 686A-5977-41E5-D677
     StationListCondition condition() const override { return condition_; }
 
 private:
@@ -47,7 +47,7 @@ private:
 };
 
 /// A reloader over the fake loader.
-// uses-cert: stamp GOLD C325-D03C-1D11-3B79
+// uses-cert: stamp GOLD 9DE1-EECC-BF68-6AE6
 class ReloaderFixture : public ::testing::Test {
 protected:
     FakeLoad load_;
@@ -57,7 +57,7 @@ protected:
 }  // namespace
 
 /// It tries at once, then only after a whole period.
-// uses-cert: stamp GOLD EE98-59E1-ED9B-465C
+// uses-cert: stamp GOLD D306-420E-8F6B-9F26
 TEST_F(ReloaderFixture, RetriesOncePerPeriod)
 {
     reloader_.tick(kStartMs);
@@ -71,7 +71,7 @@ TEST_F(ReloaderFixture, RetriesOncePerPeriod)
 }
 
 /// A loaded or an unreadable list is left alone.
-// uses-cert: stamp GOLD B5DA-9448-1E49-A841
+// uses-cert: stamp GOLD CADB-5904-637A-AA36
 TEST_F(ReloaderFixture, StopsOnceTheListIsKnown)
 {
     for (const auto known : {StationListCondition::Loaded,
@@ -88,7 +88,7 @@ TEST_F(ReloaderFixture, StopsOnceTheListIsKnown)
 }
 
 /// The period is measured beyond the range of a 32-bit millisecond counter.
-// uses-cert: stamp GOLD 117A-4917-5E31-40E9
+// uses-cert: stamp GOLD 3BD3-4476-76C6-F76E
 TEST_F(ReloaderFixture, MeasuresThePeriodBeyondThe32BitRange)
 {
     reloader_.tick(kNearWrapMs);

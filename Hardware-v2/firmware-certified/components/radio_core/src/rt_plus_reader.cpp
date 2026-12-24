@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 748C-A5D9-D424-FE42
+// uses-cert: stamp-file GOLD 441B-B512-8CD4-C33F
 /// @file
 /// RadioText Plus.
 
@@ -11,14 +11,14 @@ namespace radio {
 namespace {
 
 /// Whether blocks B and D, and C, arrived without errors.
-// uses-cert: stamp GOLD CA6A-DE57-AC0A-3189
+// uses-cert: stamp GOLD 406D-D882-17B8-19FC
 bool isClean(const RdsGroup& group, RdsBlockId block) noexcept
 {
     return group.quality(block) == BlockQuality::Clean;
 }
 
 /// The 35 bits of the two tags: the end of B, then C and D.
-// uses-cert: stamp GOLD 863B-F763-3F4A-E225
+// uses-cert: stamp GOLD 416F-698B-B275-14D9
 std::uint64_t tagBits(const RdsGroup& group) noexcept
 {
     const std::uint64_t high =
@@ -29,7 +29,7 @@ std::uint64_t tagBits(const RdsGroup& group) noexcept
 }
 
 /// The bits from shift under the mask.
-// uses-cert: stamp GOLD 7F48-F07A-FB95-06F1
+// uses-cert: stamp GOLD 09C0-A323-F7B1-E65E
 std::uint8_t field(std::uint64_t bits, unsigned shift,
                    unsigned mask) noexcept
 {
@@ -37,7 +37,7 @@ std::uint8_t field(std::uint64_t bits, unsigned shift,
 }
 
 /// The two tags; the length is sent as length - 1.
-// uses-cert: stamp GOLD 9E4B-BC38-6D18-ACAD
+// uses-cert: stamp GOLD E953-7BD3-52FE-C044
 std::array<RtPlusTag, kRtPlusTagCount> tagsOf(std::uint64_t bits) noexcept
 {
     const std::size_t first =
@@ -51,7 +51,7 @@ std::array<RtPlusTag, kRtPlusTagCount> tagsOf(std::uint64_t bits) noexcept
 }
 
 /// The characters of the tag of this content, when it is in the text.
-// uses-cert: stamp GOLD 7629-8797-5C03-703A
+// uses-cert: stamp GOLD C014-F249-AF47-8230
 std::optional<RadioText> taggedAs(
     std::uint8_t content,
     const std::array<RtPlusTag, kRtPlusTagCount>& tags,
@@ -68,7 +68,7 @@ std::optional<RadioText> taggedAs(
 
 }  // namespace
 
-// uses-cert: stamp GOLD 38D3-B3BB-0A64-DE18
+// uses-cert: stamp GOLD B4E0-05D1-C4A2-88B2
 void RtPlusReader::apply(const RdsGroup& group) noexcept
 {
     if (!isClean(group, RdsBlockId::B) || !isClean(group, RdsBlockId::D)) {
@@ -83,7 +83,7 @@ void RtPlusReader::apply(const RdsGroup& group) noexcept
     }
 }
 
-// uses-cert: stamp GOLD 8147-9821-993D-3BF5
+// uses-cert: stamp GOLD FA7E-D279-6AEC-79CE
 void RtPlusReader::announce(const RdsGroup& group) noexcept
 {
     const auto code = static_cast<std::uint8_t>(
@@ -94,7 +94,7 @@ void RtPlusReader::announce(const RdsGroup& group) noexcept
     }
 }
 
-// uses-cert: stamp GOLD AE4D-3C90-4826-7E21
+// uses-cert: stamp GOLD B531-7C8F-F5B8-7DE6
 void RtPlusReader::keep(const RdsGroup& group) noexcept
 {
     tags_ = tagsOf(tagBits(group));
@@ -102,7 +102,7 @@ void RtPlusReader::keep(const RdsGroup& group) noexcept
         (group.word(RdsBlockId::B).value & kRtPlusRunningBit) != 0;
 }
 
-// uses-cert: stamp GOLD CB35-0EBE-32F6-F65B
+// uses-cert: stamp GOLD 90E5-F481-67A0-F0EF
 RtPlusItem RtPlusReader::item(
     std::span<const std::byte> radioText) const noexcept
 {
@@ -113,14 +113,14 @@ RtPlusItem RtPlusReader::item(
             taggedAs(kRtPlusArtist, tags_, radioText)};
 }
 
-// uses-cert: stamp GOLD 22E9-08B5-33CE-B668
+// uses-cert: stamp GOLD FBDC-6CBD-A4FD-2918
 void RtPlusReader::invalidate() noexcept
 {
     tags_ = {};
     running_ = false;
 }
 
-// uses-cert: stamp GOLD 59B4-73A3-C8AC-B30C
+// uses-cert: stamp GOLD 4AE5-C5FB-2721-8745
 void RtPlusReader::reset() noexcept
 {
     invalidate();

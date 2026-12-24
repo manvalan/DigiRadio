@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5715-3660-734A-7E50
+// uses-cert: stamp-file GOLD 47EF-1530-4022-B858
 /// @file
 /// What the radio was playing: last station, volume and source.
 #pragma once
@@ -24,7 +24,7 @@ enum class PlaybackDecodeError : std::uint8_t {
 };
 
 /// A playback state that is valid by construction.
-// uses-cert: stamp GOLD 26BF-8EFF-1D06-5044
+// uses-cert: stamp GOLD 50D2-C8C2-033D-2E06
 class PlaybackState {
 public:
     /// Keeps the values when the last station, if any, is a target a station

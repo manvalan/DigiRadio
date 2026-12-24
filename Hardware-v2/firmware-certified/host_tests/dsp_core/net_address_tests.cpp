@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1080-F5FC-B8A8-18AC
+// uses-cert: stamp-file GOLD D61A-AF33-4C18-4879
 /// @file
 /// Tests of the reading of the client address.
 
@@ -13,13 +13,13 @@
 namespace dsp::test {
 namespace {
 
-// uses-cert: stamp GOLD 62C0-19F8-9239-CC08
+// uses-cert: stamp GOLD 37BF-1F4C-523F-7C61
 TEST(NetAddress, ReadsAUnicastAddress)
 {
     EXPECT_EQ(parseIpv4("192.168.1.20"), kBridgePeer);
 }
 
-// uses-cert: stamp GOLD C85C-F5B8-09BA-778E
+// uses-cert: stamp GOLD F2DC-75D9-DE2F-C75D
 TEST(NetAddress, RefusesAnythingElse)
 {
     constexpr auto kBad = std::to_array<std::string_view>({"", "192.168.1",

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1C0D-A5A6-A76C-8A0B
+// uses-cert: stamp-file GOLD 1111-5C76-5B37-27A0
 /// @file
 /// Asks for the audio again while a speaker stays connected without it.
 #pragma once
@@ -14,7 +14,7 @@ namespace bt1058 {
 
 /// In state connected, AT+A2DPAUDIO=1 every kBtAudioKickPeriodMs, at most
 /// kBtAudioKicks times for one connection.
-// uses-cert: stamp GOLD 499C-494D-12E9-92F8
+// uses-cert: stamp GOLD 0349-D363-890F-2892
 class BtAudioKick {
 public:
     /// Follows the state of the module.

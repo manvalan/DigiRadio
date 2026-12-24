@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9DC7-6E0A-9D63-B717
+// uses-cert: stamp-file GOLD 6FA0-3C80-A748-D391
 /// @file
 /// The health of the radio as last published, safe to read from any task.
 #pragma once
@@ -25,7 +25,7 @@ enum class BootActivity : std::uint8_t {
 
 /// Keeps the report of the images and the last failure, and hands out copies of
 /// the health. Only the radio task writes; any task may read health().
-// uses-cert: stamp GOLD AAE7-B4D5-8105-6C29
+// uses-cert: stamp GOLD 85F4-B887-7B71-D86E
 class HealthBox final : public IRadioHealthSource {
 public:
     /// Until the first publish only the images are known.

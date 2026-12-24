@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 543F-A431-081A-E19F
+// uses-cert: stamp-file GOLD 1F09-023C-92DF-E57C
 /// @file
 /// The one region the filesystem writes: the whole of U3. It is an address
 /// range of U3, not of the flash of the chip. This file holds values only.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6708-2CA8-7CC0-8755
+// uses-cert: stamp-file GOLD 6475-46E9-7B34-8F48
 /// @file
 /// The Bluetooth rows of the ApiServer over the fake HTTP seam.
 #include <gtest/gtest.h>
@@ -22,7 +22,7 @@ using net_shell_test::LongSide;
 using net_shell_test::RealEndpoints;
 
 /// The server over every real endpoint and its fake port.
-// uses-cert: stamp GOLD DD01-58EC-B748-F8D4
+// uses-cert: stamp GOLD 360D-D1A1-BCA5-9471
 class BluetoothServerTest : public ::testing::Test {
 protected:
     FakeEspHttpApi http_;
@@ -36,7 +36,7 @@ protected:
 
 }  // namespace
 
-// uses-cert: stamp GOLD 923C-DE71-C8D0-E3F6
+// uses-cert: stamp GOLD 787F-E1C7-367E-2B88
 TEST_F(BluetoothServerTest, TheBluetoothQueriesAreServedUnderTheLegacyPaths)
 {
     ASSERT_TRUE(server_.start().has_value());
@@ -54,7 +54,7 @@ TEST_F(BluetoothServerTest, TheBluetoothQueriesAreServedUnderTheLegacyPaths)
     EXPECT_EQ(endpoints_.audio.bluetooth.fakes.store.reads, 1U);
 }
 
-// uses-cert: stamp GOLD D4C1-5426-31B1-54C3
+// uses-cert: stamp GOLD DFC2-FC73-36DD-566C
 TEST_F(BluetoothServerTest, TheBluetoothChangesAreServedUnderTheLegacyPaths)
 {
     ASSERT_TRUE(server_.start().has_value());
@@ -71,7 +71,7 @@ TEST_F(BluetoothServerTest, TheBluetoothChangesAreServedUnderTheLegacyPaths)
     EXPECT_EQ(endpoints_.audio.bluetooth.fakes.store.writes, 2U);
 }
 
-// uses-cert: stamp GOLD 98D1-9648-5162-3532
+// uses-cert: stamp GOLD F464-FEC8-E495-83B3
 TEST_F(BluetoothServerTest, TheLongOperationsRunOnTheWorker)
 {
     ASSERT_TRUE(server_.start().has_value());

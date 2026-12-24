@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A612-4406-8444-0AED
+// uses-cert: stamp-file GOLD 1C2C-8E07-BF38-E13F
 /// @file
 /// Keeps the chip on the band that a command needs.
 #pragma once
@@ -22,7 +22,7 @@ enum class PlanState : std::uint8_t {
 };
 
 /// Boots and shuts down the chip, and remembers what it was asked.
-// uses-cert: stamp GOLD 7053-67B7-0374-5D69
+// uses-cert: stamp GOLD BAC4-CF9E-3F5B-AD90
 class BandSwitch {
 public:
     /// All must outlive the switch. The box says what the image store held

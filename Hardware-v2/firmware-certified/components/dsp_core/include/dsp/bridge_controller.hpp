@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C91E-1E80-38B2-5A02
+// uses-cert: stamp-file GOLD 7B4D-495C-1429-9378
 /// @file
 /// The one way into the bridge session, safe between tasks.
 #pragma once
@@ -19,11 +19,11 @@ namespace dsp {
 
 /// Opens only on a person's command and only when the guards allow it. It
 /// touches neither the bus nor a socket.
-// uses-cert: stamp GOLD 49C0-164B-83CE-6603
+// uses-cert: stamp GOLD 0915-2551-69FF-95BD
 class BridgeController final : public ISigmaBridge {
 public:
     /// Everything must outlive this object.
-    // uses-cert: stamp GOLD F907-0E0C-6F5F-4519
+    // uses-cert: stamp GOLD 7272-C8C1-991A-E946
     BridgeController(BridgeGuards guards, const IDspClock& clock,
         IU14Trust& u14, const IProgramOrigin& origin) noexcept
         : guards_(guards), clock_(clock), u14_(u14), origin_(origin) {}

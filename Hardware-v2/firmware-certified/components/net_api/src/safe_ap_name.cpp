@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 43DC-03AC-8B28-93C5
+// uses-cert: stamp-file GOLD 2560-AE9D-0BE3-E562
 /// @file
 /// Builds the name of the safe access point.
 
@@ -11,7 +11,7 @@
 
 namespace api {
 
-// uses-cert: stamp GOLD B353-BFAF-809F-AD6A
+// uses-cert: stamp GOLD DDFC-71CB-946A-95B8
 SafeApName SafeApName::ofSoftApMac(const core::MacAddress& mac)
 {
     constexpr std::string_view digits{kUpperHexDigits};

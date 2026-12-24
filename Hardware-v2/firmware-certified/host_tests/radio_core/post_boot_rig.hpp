@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0A18-E354-73DF-9752
+// uses-cert: stamp-file GOLD 4EC1-2ED6-D7B7-F6AB
 /// @file
 /// A PostBootConfigurator over the scripted SPI device.
 #pragma once
@@ -17,7 +17,7 @@
 namespace radio_test {
 
 /// Configurator with its transport, deadline and recording chip.
-// uses-cert: stamp GOLD EB12-FF9C-84C9-30DF
+// uses-cert: stamp GOLD 5B8B-39C5-F427-FC32
 struct ConfiguratorRig {
     /// Fake clock.
     FakeRadioTime time;
@@ -31,7 +31,7 @@ struct ConfiguratorRig {
     radio::PostBootConfigurator setup{transport};
 
     /// Configures the application of the band.
-    // uses-cert: stamp GOLD E5AF-2ED9-E9A7-23C9
+    // uses-cert: stamp GOLD 7E3B-D9DE-8A64-38A7
     [[nodiscard]] radio::RadioStatus apply(radio::Band band)
     {
         const auto image = band == radio::Band::Fm
@@ -43,7 +43,7 @@ struct ConfiguratorRig {
     }
 
     /// The writes the chip received, in order.
-    // uses-cert: stamp GOLD 7156-FB8D-0728-89E5
+    // uses-cert: stamp GOLD A083-550D-6E69-C5BB
     [[nodiscard]] std::vector<Bytes> writes() const
     {
         std::vector<Bytes> found;

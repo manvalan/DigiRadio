@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8FD2-E67D-077C-E8D5
+// uses-cert: stamp-file GOLD 2D00-1BC4-806D-09D2
 /// @file
 /// The starter over the real dispatcher, analog control and gate, with the
 /// playback memory and the restore that reads it.
@@ -30,18 +30,18 @@ inline constexpr core::Instant<core::ms> kSettled =
     kAsked + platform::kAnalogSettle;
 
 /// The real analog control, counting the power-ons asked of it.
-// uses-cert: stamp GOLD 10A0-8B73-A59D-DC8E
+// uses-cert: stamp GOLD 2138-716A-2327-918A
 class CountingControl final : public power::IAnalogControl {
 public:
     /// The control must outlive this.
-    // uses-cert: stamp GOLD AD2E-FC38-0B84-ABBF
+    // uses-cert: stamp GOLD 20EA-D5AA-902A-3832
     explicit CountingControl(power::IAnalogControl& control) noexcept
         : control_{control}
     {
     }
 
     /// Counts and passes on.
-    // uses-cert: stamp GOLD 9FB4-7423-222F-D5E6
+    // uses-cert: stamp GOLD F048-CCBF-A6A3-F225
     [[nodiscard]] platform::PlatformStatus turnOn(
         const platform::ExplicitCommand& command,
         core::Instant<core::ms> now) override
@@ -51,7 +51,7 @@ public:
     }
 
     /// Passes on.
-    // uses-cert: stamp GOLD 8416-2ECA-0F13-653A
+    // uses-cert: stamp GOLD 1D9E-DEFD-69FF-5CDC
     [[nodiscard]] platform::PlatformStatus turnOff(
         const platform::ExplicitCommand& command) override
     {
@@ -59,7 +59,7 @@ public:
     }
 
     /// Passes on.
-    // uses-cert: stamp GOLD AB19-9F13-67C6-6820
+    // uses-cert: stamp GOLD 7AB6-F7A4-4EB1-8635
     [[nodiscard]] power::AnalogStatus state(
         core::Instant<core::ms> now) const override
     {
@@ -74,10 +74,10 @@ private:
 };
 
 /// The analog domain with what may refuse it.
-// uses-cert: stamp GOLD BEAB-5D44-4BD6-587C
+// uses-cert: stamp GOLD ABD9-A9CF-32C4-F382
 struct Domain {
     /// Builds it over the preference, with the charger start-up outcome.
-    // uses-cert: stamp GOLD DA10-5C0A-BD44-C71C
+    // uses-cert: stamp GOLD 99F9-DB08-AFB0-8AAE
     Domain(const power::IAnalogPreference& preference,
            power::ChargeSafety charge) noexcept
         : control{power.gate, charge,
@@ -92,7 +92,7 @@ struct Domain {
 };
 
 /// What the resume reads and the starter writes.
-// uses-cert: stamp GOLD 91F8-DEB5-5E40-1DC4
+// uses-cert: stamp GOLD 36E4-00F4-0DF4-7F2C
 struct Memory {
     station_test::FakeKeyValueStore store;
     svc_shell::LockedPlaybackMemory playback{store};
@@ -100,7 +100,7 @@ struct Memory {
     svc::LastStationMemory last{playback, clock};
 
     /// The station the resume would tune; nothing when none is kept.
-    // uses-cert: stamp GOLD 9079-396B-80B8-4A76
+    // uses-cert: stamp GOLD 42CD-6E8D-16A8-4A62
     [[nodiscard]] std::optional<svc::TuneTarget> station() const
     {
         return playback.current().lastStation();
@@ -108,10 +108,10 @@ struct Memory {
 };
 
 /// The starter over its real parts.
-// uses-cert: stamp GOLD 3113-BED3-40A8-A012
+// uses-cert: stamp GOLD D66F-7B43-1490-208D
 struct ListenRig {
     /// A charger start-up that worked, unless told otherwise.
-    // uses-cert: stamp GOLD 270E-C6F1-130F-BE1B
+    // uses-cert: stamp GOLD 519E-AA8D-C209-F2C3
     explicit ListenRig(power::ChargeSafety charge = power::ChargeSafety::
                            fromBoot(power::StartupReport{})) noexcept
         : domain{preference, charge}
@@ -127,14 +127,14 @@ struct ListenRig {
         dispatcher, control, memory.last, preference}};
 
     /// A listening command over HTTP at kAsked.
-    // uses-cert: stamp GOLD EF8A-D44B-2C7D-433B
+    // uses-cert: stamp GOLD F4A4-832A-40E0-CE0A
     auto play(const svc::TuneTarget& target)
     {
         return starter.start(target, commands::Channel::Http, kAsked);
     }
 
     /// Whether the preference stored is On.
-    // uses-cert: stamp GOLD 13F5-7AC7-6D90-F443
+    // uses-cert: stamp GOLD 3193-45A3-C400-B5C0
     [[nodiscard]] bool listening() const
     {
         return preference.value == power::AutoPreference::On;

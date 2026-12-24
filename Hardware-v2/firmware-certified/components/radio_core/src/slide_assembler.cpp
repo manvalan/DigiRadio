@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AB83-878A-E661-3AAA
+// uses-cert: stamp-file GOLD 933F-3D94-2807-48DA
 /// @file
 /// Assembly of the body of one picture.
 
@@ -10,10 +10,10 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 36F7-A0D6-4CB8-E058
+// uses-cert: stamp GOLD 4003-5E59-7EB3-4B14
 SlideAssembler::SlideAssembler(SlideShelf& shelf) noexcept : shelf_(shelf) {}
 
-// uses-cert: stamp GOLD D016-83ED-3E13-034B
+// uses-cert: stamp GOLD 09A4-3200-152E-D43A
 RadioStatus SlideAssembler::start(TransportId id, const MotHeader& header)
 {
     follow(id);
@@ -30,7 +30,7 @@ RadioStatus SlideAssembler::start(TransportId id, const MotHeader& header)
     return {};
 }
 
-// uses-cert: stamp GOLD 382F-2F0C-4683-95B9
+// uses-cert: stamp GOLD 0B42-57BB-1F15-E9A1
 void SlideAssembler::follow(TransportId id) noexcept
 {
     if (object_ && object_->id() != id) {
@@ -38,7 +38,7 @@ void SlideAssembler::follow(TransportId id) noexcept
     }
 }
 
-// uses-cert: stamp GOLD 0BDE-68E9-74C6-EA7E
+// uses-cert: stamp GOLD F592-DAF1-85AE-4805
 RadioStatus SlideAssembler::add(const MscGroup& group)
 {
     follow(group.id);
@@ -52,7 +52,7 @@ RadioStatus SlideAssembler::add(const MscGroup& group)
     return checkWhole();
 }
 
-// uses-cert: stamp GOLD C719-40C2-4C39-3FF3
+// uses-cert: stamp GOLD 9E36-CA09-AD08-63D0
 std::optional<SlideDraft> SlideAssembler::finished() const noexcept
 {
     if (!object_ || object_->progress() != ObjectProgress::Complete) {
@@ -63,19 +63,19 @@ std::optional<SlideDraft> SlideAssembler::finished() const noexcept
                       header.trigger};
 }
 
-// uses-cert: stamp GOLD 621F-C0FE-C3A5-14C7
+// uses-cert: stamp GOLD 106E-3A75-4959-0992
 void SlideAssembler::drop() noexcept
 {
     object_.reset();
 }
 
-// uses-cert: stamp GOLD B642-6D57-9072-38B5
+// uses-cert: stamp GOLD DED1-6079-2EF2-3D50
 bool SlideAssembler::takes(const MscGroup& group) const noexcept
 {
     return object_ && !object_->has(group.number);
 }
 
-// uses-cert: stamp GOLD 354D-3D49-6EAD-38A7
+// uses-cert: stamp GOLD AC40-F1CE-A082-608E
 RadioStatus SlideAssembler::write(const MscGroup& group)
 {
     const auto offset = object_->place(group);
@@ -89,7 +89,7 @@ RadioStatus SlideAssembler::write(const MscGroup& group)
     return {};
 }
 
-// uses-cert: stamp GOLD CBED-279B-7458-E947
+// uses-cert: stamp GOLD EE36-9686-9C0D-7834
 RadioStatus SlideAssembler::checkWhole()
 {
     const auto whole = finished();

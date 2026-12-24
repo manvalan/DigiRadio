@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B167-514C-4D64-9683
+// uses-cert: stamp-file GOLD F181-1CF9-2607-4E70
 /// @file
 /// The HTTP server of the boot path: the boot routes, and the rule for
 /// when the server counts as responding.
@@ -20,7 +20,7 @@
 namespace boot_shell {
 
 /// The endpoints the server routes to, passed as one object.
-// uses-cert: stamp GOLD 1FED-A806-46A6-166E
+// uses-cert: stamp GOLD D457-8CE5-71C0-2875
 struct ServerEndpoints {
     /// Read-only health endpoint, on GET.
     boot::IEndpoint& health;
@@ -45,7 +45,7 @@ struct ServerEndpoints {
 };
 
 /// Serves the boot routes on the boot port.
-// uses-cert: stamp GOLD F8FD-A044-C87D-0982
+// uses-cert: stamp GOLD A442-2330-A027-8CE5
 class HttpServer final : public boot::IHttpListener {
 public:
     /// Serves the endpoints through the HTTP seam, which must outlive the
@@ -60,7 +60,7 @@ public:
 
 private:
     /// The maintenance route and the consent route, both on POST.
-    // uses-cert: stamp GOLD C53F-E4A2-47EB-0B31
+    // uses-cert: stamp GOLD 3387-FAEE-9C38-926E
     struct SystemRoutes {
         /// Serves the maintenance endpoint on its path.
         EndpointRoute maintenance;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6A63-17F7-E7DC-61EF
+// uses-cert: stamp-file GOLD 4DE3-F6ED-3E8D-3385
 /// @file
 /// JSON of GET /api/system/battery.
 #pragma once
@@ -13,7 +13,7 @@
 namespace api {
 
 /// What the battery reading answers.
-// uses-cert: stamp GOLD A0E8-669F-A0E7-C5DF
+// uses-cert: stamp GOLD 629F-77BF-F3AE-9C64
 struct BatteryAnswer {
     /// The stored declaration.
     power::BatteryFitted fitted;

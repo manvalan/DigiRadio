@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FB80-5FB7-77C3-DAE4
+// uses-cert: stamp-file GOLD 9C09-55F5-D57F-75A0
 /// @file
 /// Length of the JEDEC identification answer. This file holds values only.
 #pragma once

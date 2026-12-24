@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4DBC-D92B-59D5-1EFE
+// uses-cert: stamp-file GOLD 1085-3C6F-6173-4EFE
 /// @file
 /// Session that streams one firmware image into an OTA slot.
 #pragma once
@@ -30,7 +30,7 @@ enum class OtaSessionError {
 /// Any error that ends the transfer aborts the sink and leaves the session
 /// Aborted: no further bytes reach the sink. A session is used once; a new
 /// transfer needs a new session.
-// uses-cert: stamp GOLD 0F72-4596-FFAD-3246
+// uses-cert: stamp GOLD 2936-67AE-CC40-CC69
 class OtaSession {
 public:
     /// Binds the session to the sink and to the size of the target slot.

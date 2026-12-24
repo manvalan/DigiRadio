@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 65C4-D2B5-8B88-BAFB
+// uses-cert: stamp-file GOLD AE84-ECEB-E8E8-02A6
 /// @file
 /// Positions on a scale with an origin: instants and addresses.
 #pragma once
@@ -11,19 +11,19 @@ namespace core {
 
 /// A position, at a distance from an origin. Positions subtract into a
 /// quantity and move by one; two positions never add up.
-// uses-cert: stamp GOLD 65ED-3083-8DDB-F24D
+// uses-cert: stamp GOLD 1CF1-7C64-D110-F67A
 template <Unit U, typename Origin>
 class Point {
 public:
     /// Builds the position at this distance from the origin.
-    // uses-cert: stamp GOLD DAC8-806A-E5E5-1C1B
+    // uses-cert: stamp GOLD 9931-67A5-1964-5AC2
     constexpr explicit Point(Quantity<U> fromOrigin) noexcept
         : offset_(fromOrigin)
     {
     }
 
     /// Distance from the origin.
-    // uses-cert: stamp GOLD 39CD-7BF0-8C91-2D0D
+    // uses-cert: stamp GOLD 2A2F-4749-19B2-D980
     [[nodiscard]] constexpr Quantity<U> fromOrigin() const noexcept
     {
         return offset_;
@@ -38,21 +38,21 @@ public:
         const Point &) const noexcept = default;
 
     /// Signed distance from the other position to this one.
-    // uses-cert: stamp GOLD 3FD5-9254-B3DC-7546
+    // uses-cert: stamp GOLD F86A-9E5B-6A8A-535A
     [[nodiscard]] constexpr Quantity<U> operator-(Point other) const noexcept
     {
         return offset_ - other.offset_;
     }
 
     /// The position this far ahead.
-    // uses-cert: stamp GOLD 8867-0B77-A804-3899
+    // uses-cert: stamp GOLD D089-062C-CDA2-5242
     [[nodiscard]] constexpr Point operator+(Quantity<U> step) const noexcept
     {
         return Point(offset_ + step);
     }
 
     /// The position this far back.
-    // uses-cert: stamp GOLD 9F13-A163-4B5C-E30C
+    // uses-cert: stamp GOLD 11E0-3381-565F-D7AC
     [[nodiscard]] constexpr Point operator-(Quantity<U> step) const noexcept
     {
         return Point(offset_ - step);
@@ -63,19 +63,19 @@ private:
 };
 
 /// Origin of the monotonic clock: the start of the board.
-// uses-cert: stamp GOLD B4F4-E000-2302-21CE
+// uses-cert: stamp GOLD 4DCB-FA7B-C2D8-6C55
 struct BootOrigin {};
 
 /// Origin of the flash addresses: the first byte of the flash.
-// uses-cert: stamp GOLD B810-72ED-A0FE-E3C5
+// uses-cert: stamp GOLD A18E-B3A7-464E-F036
 struct FlashOrigin {};
 
 /// Origin of the positions in a partition: its first byte.
-// uses-cert: stamp GOLD 7592-0665-1FE5-4319
+// uses-cert: stamp GOLD 3164-7A5A-E394-D6E7
 struct PartitionOrigin {};
 
 /// Origin of the Celsius scale: the freezing point of water.
-// uses-cert: stamp GOLD DB06-2851-16E9-44A5
+// uses-cert: stamp GOLD 7BC5-FF33-4304-60D9
 struct CelsiusOrigin {};
 
 /// A temperature reading on the Celsius scale. Two readings differ by a

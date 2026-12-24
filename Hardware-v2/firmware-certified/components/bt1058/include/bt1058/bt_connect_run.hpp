@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9313-B486-B2F3-C6B1
+// uses-cert: stamp-file GOLD 449F-C568-9023-93BA
 /// @file
 /// One connection to a speaker.
 #pragma once
@@ -28,7 +28,7 @@ enum class BtConnectStep {
 /// a search or not) and, once connected, asks for the audio once, whatever
 /// the answer, and waits for state 5 at most kBtStreamWaitMs. The outcome is
 /// read from +A2DPSTAT, not from OK.
-// uses-cert: stamp GOLD E7B4-20BC-5517-3201
+// uses-cert: stamp GOLD 7898-F6C5-8F15-B849
 class BtConnectRun final : public IBtJobRun {
 public:
     /// Connects as the order asks.

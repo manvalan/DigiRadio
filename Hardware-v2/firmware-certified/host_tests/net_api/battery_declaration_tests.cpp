@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F511-BF6A-FC62-1A88
+// uses-cert: stamp-file GOLD 481C-0849-CBFB-6277
 /// @file
 /// The declaration routes as the image composes them: behind the identity of
 /// the charger.
@@ -19,7 +19,7 @@ using boot::HttpStatus;
 using power::BatteryFitted;
 
 /// The composed routes over a fake store and a charger on a fake bus.
-// uses-cert: stamp GOLD 2CA3-FCD1-1D83-6CFE
+// uses-cert: stamp GOLD 6BCD-BC77-B7D4-D45B
 struct Rig {
     power_test::RecordingI2cBus bus;
     power::Bq25896 charger{bus};
@@ -30,7 +30,7 @@ struct Rig {
         {dispatcher, store, charger, gate}};
 
     /// Runs the start of the charger.
-    // uses-cert: stamp GOLD 570B-74BA-6A42-5DF8
+    // uses-cert: stamp GOLD 3622-812F-4782-4407
     void start()
     {
         (void)charger.configureSafeCharge(
@@ -38,7 +38,7 @@ struct Rig {
     }
 };
 
-// uses-cert: stamp GOLD 9F91-A47F-C556-89B5
+// uses-cert: stamp GOLD 7669-A84A-6D69-FF3A
 boot::HttpResponse post(boot::IEndpoint& endpoint)
 {
     return endpoint.handle(requestOf(HttpMethod::Post));
@@ -46,7 +46,7 @@ boot::HttpResponse post(boot::IEndpoint& endpoint)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 5D09-A393-BD45-46FE
+// uses-cert: stamp GOLD C537-E112-CF91-63C7
 TEST(BatteryDeclaration, AcceptsABatteryOnAnIdentifiedCharger)
 {
     Rig rig;
@@ -58,7 +58,7 @@ TEST(BatteryDeclaration, AcceptsABatteryOnAnIdentifiedCharger)
     EXPECT_EQ(rig.store.value, BatteryFitted::Yes);
 }
 
-// uses-cert: stamp GOLD 8BEB-E659-B878-49C2
+// uses-cert: stamp GOLD EE99-596E-B062-D213
 TEST(BatteryDeclaration, RefusesABatteryBeforeTheStart)
 {
     Rig rig;
@@ -69,7 +69,7 @@ TEST(BatteryDeclaration, RefusesABatteryBeforeTheStart)
     EXPECT_EQ(rig.store.writes, 0);
 }
 
-// uses-cert: stamp GOLD 9EC5-1F3B-18B7-AD8E
+// uses-cert: stamp GOLD 836E-BDE2-188B-DAD3
 TEST(BatteryDeclaration, RefusesABatteryOnAnotherPart)
 {
     Rig rig;
@@ -82,7 +82,7 @@ TEST(BatteryDeclaration, RefusesABatteryOnAnotherPart)
     EXPECT_EQ(rig.store.writes, 0);
 }
 
-// uses-cert: stamp GOLD F702-E1F8-8C45-394A
+// uses-cert: stamp GOLD 4FD0-103E-6363-EE64
 TEST(BatteryDeclaration, AlwaysAcceptsNoBattery)
 {
     Rig rig;

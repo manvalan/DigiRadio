@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2FEE-4140-69E0-9A10
+// uses-cert: stamp-file GOLD 42F5-3935-C47A-36CC
 /// @file
 /// Host tests of the start order around the recovery: how long the button is
 /// followed after the window.
@@ -17,7 +17,7 @@ namespace {
 enum class Contact { Steady, Chattering };
 
 /// The one press of a scripted button, in time since the start of the window.
-// uses-cert: stamp GOLD A454-74B2-134A-1E1D
+// uses-cert: stamp GOLD AD55-F6EB-3251-D753
 struct Press {
     /// Start of the press.
     core::Delay<core::ms> from{0};
@@ -28,7 +28,7 @@ struct Press {
 };
 
 /// A press held for exactly the hold time from the given instant.
-// uses-cert: stamp GOLD 07FE-0B1A-9A61-E04D
+// uses-cert: stamp GOLD 6390-19EA-91DD-812D
 Press heldFrom(core::Delay<core::ms> from)
 {
     return Press{from, from + boot::kRecoveryHold + boot::kButtonPoll};
@@ -36,21 +36,21 @@ Press heldFrom(core::Delay<core::ms> from)
 
 /// A press from the given instant, sampled for the last time after the given
 /// hold.
-// uses-cert: stamp GOLD 103E-99DC-DD3B-EA0E
+// uses-cert: stamp GOLD 26E1-5CA9-D8FE-8D2E
 Press pressedFor(core::Delay<core::ms> from, core::Delay<core::ms> hold)
 {
     return Press{from, from + hold + boot::kButtonPoll};
 }
 
 /// Whether the press covers the given instant.
-// uses-cert: stamp GOLD D185-BC12-BBC5-56A4
+// uses-cert: stamp GOLD 1A2D-97D5-C1A9-18BA
 bool covers(const Press& press, core::Delay<core::ms> now)
 {
     return now >= press.from && now < press.until;
 }
 
 /// Time the start has spent between samples of the button.
-// uses-cert: stamp GOLD 1CA9-563B-F1D3-16F0
+// uses-cert: stamp GOLD AA76-4320-C050-9DFC
 core::Delay<core::ms> waited(const fakes::CallLog& log)
 {
     return boot::kButtonPoll *
@@ -58,18 +58,18 @@ core::Delay<core::ms> waited(const fakes::CallLog& log)
 }
 
 /// BOOT button that follows up to two presses, on the time the start waited.
-// uses-cert: stamp GOLD E2F2-49DB-C543-067B
+// uses-cert: stamp GOLD 6B8E-095A-D158-0735
 class ScriptedButton : public boot::IButton {
 public:
     /// Binds the button to the log and to the presses it plays.
-    // uses-cert: stamp GOLD 4637-2BF5-C6FB-A19E
+    // uses-cert: stamp GOLD DB97-8A53-1784-21E5
     ScriptedButton(fakes::CallLog& log, Press press, Press again) noexcept
         : log_(log), press_(press), again_(again)
     {
     }
 
     /// Level of the button at this read; every read is logged.
-    // uses-cert: stamp GOLD A749-BF76-9F35-CB87
+    // uses-cert: stamp GOLD 08A2-9A4B-D3E0-2423
     [[nodiscard]] boot::ButtonLevel read() const override
     {
         const core::Delay<core::ms> now = waited(log_);
@@ -84,7 +84,7 @@ public:
     }
 
 private:
-    // uses-cert: stamp GOLD 68F1-BF46-F110-6530
+    // uses-cert: stamp GOLD B43F-F51A-8429-E4FD
     [[nodiscard]] static boot::ButtonLevel levelInPress(
         const Press& press, core::Delay<core::ms> now)
     {
@@ -101,11 +101,11 @@ private:
 };
 
 /// A board whose BOOT button plays its presses over the recovery window.
-// uses-cert: stamp GOLD 6AE2-89BB-3E56-B83B
+// uses-cert: stamp GOLD D027-7C42-F181-894C
 class TimedPressTest : public ApplicationTest {
 protected:
     /// Runs the start order with the button following the presses.
-    // uses-cert: stamp GOLD E49B-3747-5345-2C33
+    // uses-cert: stamp GOLD C877-2A29-6C3A-9516
     [[nodiscard]] std::expected<boot::StartOutcome, boot::BootError> startWith(
         Press press, Press again = Press{})
     {
@@ -118,7 +118,7 @@ protected:
     }
 
 private:
-    // uses-cert: stamp GOLD 240A-443C-FE65-28FD
+    // uses-cert: stamp GOLD DF8F-672A-3182-09A6
     [[nodiscard]] boot::RecoveryServices recoveryWith(boot::IButton& button)
     {
         boot::RecoveryServices recovery = recovery_.services();
@@ -131,7 +131,7 @@ private:
 }  // namespace
 
 /// A press begun in the window is followed to the end of its hold.
-// uses-cert: stamp GOLD CE06-B101-0D94-3B9D
+// uses-cert: stamp GOLD 7964-B2F7-55A6-223D
 TEST_F(TimedPressTest, PressAt2500HeldGoesToSafe)
 {
     const auto outcome = startWith(heldFrom(boot_test::kLatePress));
@@ -141,7 +141,7 @@ TEST_F(TimedPressTest, PressAt2500HeldGoesToSafe)
 }
 
 /// The last sample of the window still starts a press that counts.
-// uses-cert: stamp GOLD D59E-030A-088C-CCA5
+// uses-cert: stamp GOLD 17F8-D82C-5D22-6F2D
 TEST_F(TimedPressTest, PressAtLastSampleHeldGoesToSafe)
 {
     const auto outcome = startWith(heldFrom(boot_test::kLastSamplePress));
@@ -151,7 +151,7 @@ TEST_F(TimedPressTest, PressAtLastSampleHeldGoesToSafe)
 }
 
 /// A press begun when the window closes is ignored, and the sampling ends.
-// uses-cert: stamp GOLD 9B89-882D-9C1D-C1C1
+// uses-cert: stamp GOLD 38DE-14FF-3C39-A136
 TEST_F(TimedPressTest, PressAtWindowEndIsIgnored)
 {
     const auto outcome = startWith(heldFrom(boot::kRecoveryWindow));
@@ -162,7 +162,7 @@ TEST_F(TimedPressTest, PressAtWindowEndIsIgnored)
 }
 
 /// A late press that is let go ends the sampling at the release.
-// uses-cert: stamp GOLD 0033-1899-2405-836D
+// uses-cert: stamp GOLD 96D8-DE2A-33E9-3814
 TEST_F(TimedPressTest, LatePressReleasedEndsAtTheRelease)
 {
     const auto outcome = startWith(Press{boot_test::kLastSamplePress,
@@ -174,7 +174,7 @@ TEST_F(TimedPressTest, LatePressReleasedEndsAtTheRelease)
 
 /// A contact that bounces at every sample counts as held by the debounce,
 /// and the sampling still ends within its limit.
-// uses-cert: stamp GOLD D2BA-E339-C37A-137D
+// uses-cert: stamp GOLD 6B01-C645-B360-3CB8
 TEST_F(TimedPressTest, ChatteringContactEndsWithinTheLimit)
 {
     const auto outcome = startWith(Press{
@@ -186,7 +186,7 @@ TEST_F(TimedPressTest, ChatteringContactEndsWithinTheLimit)
 }
 
 /// With no press the start leaves the window when it closes.
-// uses-cert: stamp GOLD CE91-789B-384F-A24D
+// uses-cert: stamp GOLD 7349-0292-6263-BD75
 TEST_F(TimedPressTest, NoPressLeavesAtTheWindow)
 {
     const auto outcome = startWith(Press{});
@@ -196,7 +196,7 @@ TEST_F(TimedPressTest, NoPressLeavesAtTheWindow)
 }
 
 /// Ten seconds held from a press begun in the window go to safe.
-// uses-cert: stamp GOLD ABD4-8F84-FA2F-C2F1
+// uses-cert: stamp GOLD 3912-7DCA-DBFF-C565
 TEST_F(TimedPressTest, TenSecondsHeldGoesToSafe)
 {
     const auto outcome = startWith(
@@ -209,7 +209,7 @@ TEST_F(TimedPressTest, TenSecondsHeldGoesToSafe)
 }
 
 /// A press let go just before ten seconds does nothing.
-// uses-cert: stamp GOLD 2777-FA21-DC74-2D64
+// uses-cert: stamp GOLD 9470-F4C2-666D-ACFF
 TEST_F(TimedPressTest, NinePointNineSecondsHeldDoesNothing)
 {
     const auto outcome = startWith(
@@ -221,7 +221,7 @@ TEST_F(TimedPressTest, NinePointNineSecondsHeldDoesNothing)
 }
 
 /// A press let go at nine seconds of hold does nothing.
-// uses-cert: stamp GOLD 075D-D875-7B7D-42A7
+// uses-cert: stamp GOLD F3DE-AF00-0C64-92E3
 TEST_F(TimedPressTest, ReleasedAtNineSecondsDoesNothing)
 {
     const auto outcome = startWith(
@@ -233,7 +233,7 @@ TEST_F(TimedPressTest, ReleasedAtNineSecondsDoesNothing)
 }
 
 /// A press begun after the window, however long, does nothing.
-// uses-cert: stamp GOLD 6F12-98B9-126A-96A8
+// uses-cert: stamp GOLD F056-B93E-0EC9-B02C
 TEST_F(TimedPressTest, PressAfterTheWindowDoesNothing)
 {
     const auto outcome = startWith(
@@ -244,7 +244,7 @@ TEST_F(TimedPressTest, PressAfterTheWindowDoesNothing)
 }
 
 /// A new press inside the window starts its hold from zero.
-// uses-cert: stamp GOLD C7B2-E133-961E-5FD1
+// uses-cert: stamp GOLD 9041-A8D6-F6D3-05B6
 TEST_F(TimedPressTest, NewPressInTheWindowStartsFromZero)
 {
     const auto outcome = startWith(
@@ -256,7 +256,7 @@ TEST_F(TimedPressTest, NewPressInTheWindowStartsFromZero)
 }
 
 /// The time of a press that was let go is not added to the next one.
-// uses-cert: stamp GOLD A53E-1D2E-54D0-B6F9
+// uses-cert: stamp GOLD 7650-7790-69B4-3379
 TEST_F(TimedPressTest, TwoShortPressesDoNotAddUp)
 {
     const auto outcome = startWith(
@@ -268,7 +268,7 @@ TEST_F(TimedPressTest, TwoShortPressesDoNotAddUp)
 }
 
 /// A new press begun after the window does not count.
-// uses-cert: stamp GOLD 6458-9DCE-D208-E90D
+// uses-cert: stamp GOLD 85F7-0550-65C5-3D6C
 TEST_F(TimedPressTest, NewPressAfterTheWindowDoesNotCount)
 {
     const auto outcome = startWith(
@@ -281,7 +281,7 @@ TEST_F(TimedPressTest, NewPressAfterTheWindowDoesNotCount)
 
 /// Held from the start of the window, the hold alone decides. On the board
 /// this gesture may not reach the firmware: host logic only.
-// uses-cert: stamp GOLD 8725-359F-2347-234B
+// uses-cert: stamp GOLD 2957-D7F0-566B-8405
 TEST_F(TimedPressTest, HeldFromTheStartGoesToSafe)
 {
     const auto outcome = startWith(
@@ -292,7 +292,7 @@ TEST_F(TimedPressTest, HeldFromTheStartGoesToSafe)
 }
 
 /// The hard limit of the sampling is the window plus the hold.
-// uses-cert: stamp GOLD 35EA-186B-29B6-FFF3
+// uses-cert: stamp GOLD C121-347F-BC30-5F05
 TEST(RecoverySamplingLimit, IsTheWindowPlusTheHold)
 {
     EXPECT_EQ(boot::kRecoverySamplingLimit,
@@ -300,19 +300,19 @@ TEST(RecoverySamplingLimit, IsTheWindowPlusTheHold)
 }
 
 /// Which step of the return to the safe image fails.
-// uses-cert: stamp GOLD 4DFA-31F7-59BC-E8F1
+// uses-cert: stamp GOLD F326-011D-CE25-D553
 class FailedSafeReturnTest : public TimedPressTest {
 protected:
     /// Makes the safe slot unreadable.
-    // uses-cert: stamp GOLD 9B20-78E0-86AA-6858
+    // uses-cert: stamp GOLD E4EB-3B7B-BD19-838A
     void failDescribe() { recovery_.slots.failRead(kSecondSlot); }
 
     /// Makes the activation of the safe slot fail.
-    // uses-cert: stamp GOLD EFAE-AEDE-AD76-DDFF
+    // uses-cert: stamp GOLD F125-AC56-B572-EFCA
     void failSelect() { recovery_.control.failSelect(); }
 
     /// Makes this boot the one at which the guard asks for the safe image.
-    // uses-cert: stamp GOLD DB48-CB11-273D-0183
+    // uses-cert: stamp GOLD B37A-A86A-B5EC-6F0A
     void makeGuardAskSafe()
     {
         guarding_.history.setLastReset(boot::ResetKind::Panic);
@@ -321,7 +321,7 @@ protected:
 
     /// The boot went on: stack, station and server started, and the failure
     /// is published.
-    // uses-cert: stamp GOLD 77FF-B1C2-97C4-C18B
+    // uses-cert: stamp GOLD 84BB-29F0-8FC4-E07D
     void expectBootContinued(
         const std::expected<boot::StartOutcome, boot::BootError>& outcome)
     {
@@ -330,7 +330,7 @@ protected:
     }
 
     /// The boot went on in minimal mode, with the same services started.
-    // uses-cert: stamp GOLD E6B2-4EEE-51CD-1EE6
+    // uses-cert: stamp GOLD DD7D-5338-0676-08EA
     void expectMinimalMode(
         const std::expected<boot::StartOutcome, boot::BootError>& outcome)
     {
@@ -340,7 +340,7 @@ protected:
     }
 
 private:
-    // uses-cert: stamp GOLD BCC6-ECBB-3519-9759
+    // uses-cert: stamp GOLD B155-89BF-E8FE-1A95
     void expectServing(
         const std::expected<boot::StartOutcome, boot::BootError>& outcome,
         boot::StartOutcome expected)
@@ -355,7 +355,7 @@ private:
 };
 
 /// The button asks for safe and the slot cannot be read.
-// uses-cert: stamp GOLD 7303-D32D-390A-3C2A
+// uses-cert: stamp GOLD A886-9F51-C92C-7F29
 TEST_F(FailedSafeReturnTest, ButtonWithUnreadableSlotContinues)
 {
     failDescribe();
@@ -363,7 +363,7 @@ TEST_F(FailedSafeReturnTest, ButtonWithUnreadableSlotContinues)
 }
 
 /// The button asks for safe and the activation is refused.
-// uses-cert: stamp GOLD B7D1-6F9A-49AD-2677
+// uses-cert: stamp GOLD 21C8-5336-62FE-81FA
 TEST_F(FailedSafeReturnTest, ButtonWithRefusedActivationContinues)
 {
     failSelect();
@@ -371,7 +371,7 @@ TEST_F(FailedSafeReturnTest, ButtonWithRefusedActivationContinues)
 }
 
 /// The guard asks for safe and the slot cannot be read.
-// uses-cert: stamp GOLD 4254-312B-0BB5-572F
+// uses-cert: stamp GOLD 11FD-0734-2B82-46B9
 TEST_F(FailedSafeReturnTest, GuardWithUnreadableSlotStaysInMinimalMode)
 {
     makeGuardAskSafe();
@@ -380,7 +380,7 @@ TEST_F(FailedSafeReturnTest, GuardWithUnreadableSlotStaysInMinimalMode)
 }
 
 /// The guard asks for safe and the activation is refused.
-// uses-cert: stamp GOLD 9F06-6626-24BD-7F1A
+// uses-cert: stamp GOLD 722D-C297-9ADA-663A
 TEST_F(FailedSafeReturnTest, GuardWithRefusedActivationStaysInMinimalMode)
 {
     makeGuardAskSafe();
@@ -389,7 +389,7 @@ TEST_F(FailedSafeReturnTest, GuardWithRefusedActivationStaysInMinimalMode)
 }
 
 /// With no server and no safe image the start still ends with the error.
-// uses-cert: stamp GOLD 6701-890A-1712-6357
+// uses-cert: stamp GOLD 02EA-3919-6AB1-7C65
 TEST_F(FailedSafeReturnTest, ServerAndSafeBothFailingIsAnError)
 {
     failSelect();
@@ -401,7 +401,7 @@ TEST_F(FailedSafeReturnTest, ServerAndSafeBothFailingIsAnError)
 }
 
 /// A start that asks for nothing publishes no failure.
-// uses-cert: stamp GOLD 2807-BB35-31BE-AE4F
+// uses-cert: stamp GOLD CA82-A0E7-DDF1-8D59
 TEST_F(FailedSafeReturnTest, OrdinaryStartPublishesNoFailure)
 {
     static_cast<void>(application().startOrder());

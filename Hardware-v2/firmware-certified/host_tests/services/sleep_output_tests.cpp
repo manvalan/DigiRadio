@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0E31-2467-B8C8-CCDC
+// uses-cert: stamp-file GOLD 8182-FCEE-B485-32DB
 /// @file
 /// Tests of the commands of a sleep: which ones, in which order.
 #include <gtest/gtest.h>
@@ -15,7 +15,7 @@ using Commands = std::vector<Command>;
 /// The volume set back to the choice of the listener.
 constexpr Command kRestore{Order::Volume, kQuietChoice};
 
-// uses-cert: stamp GOLD EE45-25D2-4E92-358B
+// uses-cert: stamp GOLD 3CA2-12A8-4357-9485
 TEST(SleepOutput, FadesFromTheVolumeChosenNow)
 {
     OutputRig rig;
@@ -27,7 +27,7 @@ TEST(SleepOutput, FadesFromTheVolumeChosenNow)
     EXPECT_EQ(rig.memory.current().volume(), kFlatChoice);
 }
 
-// uses-cert: stamp GOLD D18C-5A6F-0B45-DAAC
+// uses-cert: stamp GOLD 5116-9FB9-6158-2F76
 TEST(SleepOutput, EntersStandbyBeforeItRestoresTheVolume)
 {
     OutputRig rig;
@@ -35,7 +35,7 @@ TEST(SleepOutput, EntersStandbyBeforeItRestoresTheVolume)
     EXPECT_EQ(rig.taken(), (Commands{kEnter, kRestore}));
 }
 
-// uses-cert: stamp GOLD 2F56-60FC-9776-30CA
+// uses-cert: stamp GOLD D351-4E38-F6CC-3BE3
 TEST(SleepOutput, KeepsTheFadedVolumeWhenStandbyFails)
 {
     OutputRig rig;
@@ -46,7 +46,7 @@ TEST(SleepOutput, KeepsTheFadedVolumeWhenStandbyFails)
     EXPECT_EQ(rig.output.silence().error(), SleepOutputError::VolumeFailed);
 }
 
-// uses-cert: stamp GOLD 7424-1B47-2AFD-347E
+// uses-cert: stamp GOLD 46C6-C19B-66B9-9F09
 TEST(SleepOutput, RestoresTheVolumeWhileStillMutedThenWakes)
 {
     OutputRig rig;
@@ -54,7 +54,7 @@ TEST(SleepOutput, RestoresTheVolumeWhileStillMutedThenWakes)
     EXPECT_EQ(rig.taken(), (Commands{kRestore, kLeave}));
 }
 
-// uses-cert: stamp GOLD FE0E-6C6C-DD37-A17E
+// uses-cert: stamp GOLD E78D-E069-8898-0E8E
 TEST(SleepOutput, DoesNotWakeWithTheWrongVolume)
 {
     OutputRig rig;
@@ -65,7 +65,7 @@ TEST(SleepOutput, DoesNotWakeWithTheWrongVolume)
     EXPECT_EQ(rig.output.resume().error(), SleepOutputError::StandbyFailed);
 }
 
-// uses-cert: stamp GOLD 12AA-3EAC-4C29-E93A
+// uses-cert: stamp GOLD C8E3-5B1B-616D-1FF2
 TEST(SleepOutput, GivesNoCommandWithTheAnalogSupplyOff)
 {
     OutputRig rig;
@@ -77,7 +77,7 @@ TEST(SleepOutput, GivesNoCommandWithTheAnalogSupplyOff)
     EXPECT_TRUE(rig.taken().empty());
 }
 
-// uses-cert: stamp GOLD 88E2-C48B-8EF5-EE52
+// uses-cert: stamp GOLD 2406-ACB9-C459-8E19
 TEST(SleepOutput, ReportsAFailedFadeStep)
 {
     OutputRig rig;

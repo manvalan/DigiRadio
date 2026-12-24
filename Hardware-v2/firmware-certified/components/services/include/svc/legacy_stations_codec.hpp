@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2B59-6249-7A04-866E
+// uses-cert: stamp-file GOLD 5FA7-DA4B-5880-FD67
 /// @file
 /// The station list the legacy firmware stored as JSON text.
 #pragma once
@@ -15,7 +15,7 @@ namespace svc {
 enum class LegacyDecodeError : std::uint8_t { Malformed };
 
 /// What could be taken from the stored text.
-// uses-cert: stamp GOLD E98D-75CB-B2BA-E4C0
+// uses-cert: stamp GOLD 75F2-B8F4-A353-A07E
 struct LegacyImport {
     /// The stations that meet the rules of this firmware.
     StationList list;
@@ -24,7 +24,7 @@ struct LegacyImport {
 };
 
 /// Turns the legacy text into a station list.
-// uses-cert: stamp GOLD 6A2F-CB44-E19D-6B27
+// uses-cert: stamp GOLD 2F8D-B4FC-DAE9-B9AC
 class LegacyStationsCodec {
 public:
     /// The stations of the text, or Malformed when it is too long or its

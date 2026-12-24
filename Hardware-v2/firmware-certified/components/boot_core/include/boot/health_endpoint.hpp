@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8FA8-551A-9BC9-9A8D
+// uses-cert: stamp-file GOLD 38F4-9F37-D157-C2C4
 /// @file
 /// Endpoint that reports the health card. A query only: it holds no boot
 /// control, so reading the health can never confirm or reject an image.
@@ -14,7 +14,7 @@
 namespace boot {
 
 /// Answers GET with the health card rendered from a read-only source.
-// uses-cert: stamp GOLD 3A38-B4FC-5236-6EFC
+// uses-cert: stamp GOLD 31CC-C16B-68A2-63D5
 class HealthEndpoint : public IEndpoint {
 public:
     /// Binds the endpoint to the read-only source and to the build identity.

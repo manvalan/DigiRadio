@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5D97-5F98-24EF-AAF5
+// uses-cert: stamp-file GOLD 2690-33A5-CE4B-A046
 /// @file
 /// The whole radio over the seams of the board.
 #pragma once
@@ -33,7 +33,7 @@ enum class TunerCaller : std::uint8_t { Route, Background };
 /// crystal records once (the NVS must be initialised, and no other task may
 /// be using the bus of the EEPROM); no line and no bus of the chip is
 /// touched until a command finds the analog side on.
-// uses-cert: stamp GOLD F6FD-AAC3-EFE4-BAF0
+// uses-cert: stamp GOLD 0C8A-62C2-46D6-CB4D
 class RadioStack final {
 public:
     /// The seams must outlive the stack. The composition owns the shelf of

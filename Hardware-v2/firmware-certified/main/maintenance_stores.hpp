@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5864-1BBA-3239-463A
+// uses-cert: stamp-file GOLD FE7D-F9E3-6847-BDE0
 /// @file
 /// The NVS stores of the maintenance: board password and Wi-Fi credentials.
 #pragma once
@@ -16,7 +16,7 @@ namespace firmware {
 struct StorageSeams;
 
 /// The password of the board and the Wi-Fi credentials, kept in NVS.
-// uses-cert: stamp GOLD 8D72-3A8D-4595-2DDF
+// uses-cert: stamp GOLD 34EE-65F0-42F0-8122
 struct MaintenanceStores {
     /// Builds the stores over the NVS seam; the safe credentials are the
     /// fallback of the production ones.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F8A7-CCCE-82EB-745F
+// uses-cert: stamp-file GOLD B577-B36B-A758-F5AB
 /// @file
 /// The name of a member a chapter adds to the health card.
 #pragma once
@@ -23,13 +23,13 @@ enum class SectionNameError : std::uint8_t {
 /// A name a section can take: not empty, not too long, made of the
 /// characters of kSectionNameAlphabet and not one of the members the card
 /// already has. It does not own the text, which must outlive the name.
-// uses-cert: stamp GOLD 94C8-5183-4C4A-32D1
+// uses-cert: stamp GOLD E601-EF76-4FD1-0154
 class SectionName {
 public:
     /// The name, or why the text cannot be one. Pure.
     [[nodiscard]] static constexpr std::expected<SectionName,
                                                  SectionNameError>
-    // uses-cert: stamp GOLD 700C-BD77-8C9D-45DB
+    // uses-cert: stamp GOLD 1516-0B91-D01C-9304
     check(std::string_view text) noexcept
     {
         if (text.empty()) {
@@ -50,14 +50,14 @@ public:
     }
 
     /// A constant name; a text that cannot be one does not compile.
-    // uses-cert: stamp GOLD 1F29-32D7-92FF-FFE6
+    // uses-cert: stamp GOLD 3A46-F097-815C-6CFA
     [[nodiscard]] static consteval SectionName fixed(std::string_view text)
     {
         return check(text).value();
     }
 
     /// The text of the name.
-    // uses-cert: stamp GOLD DAEE-A5D3-5568-D9DC
+    // uses-cert: stamp GOLD 10B7-BB7A-563F-6256
     [[nodiscard]] constexpr std::string_view text() const noexcept
     {
         return text_;
@@ -65,7 +65,7 @@ public:
 
 private:
     /// Only check() builds a name.
-    // uses-cert: stamp GOLD F018-D6C0-323C-4F9D
+    // uses-cert: stamp GOLD B650-84F0-35AC-7106
     constexpr explicit SectionName(std::string_view text) noexcept
         : text_(text)
     {

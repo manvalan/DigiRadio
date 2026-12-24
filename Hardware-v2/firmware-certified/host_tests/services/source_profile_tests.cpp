@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0A1F-4F7C-A8F1-D12A
+// uses-cert: stamp-file GOLD 8DFF-92D3-D9B6-7429
 /// @file
 /// Tests of the profile inside the change of source.
 #include <gtest/gtest.h>
@@ -20,7 +20,7 @@ using svc_test::kWholeSwitch;
 using svc_test::SourceSelectorFixture;
 
 /// The profile of the new source is applied after the route, muted.
-// uses-cert: stamp GOLD A0FF-3159-DFDF-0A54
+// uses-cert: stamp GOLD 80C6-C3C1-B005-B0D5
 TEST_F(SourceSelectorFixture, AppliesTheProfileOfTheNewSource)
 {
     routeInitialSource();
@@ -34,7 +34,7 @@ TEST_F(SourceSelectorFixture, AppliesTheProfileOfTheNewSource)
 
 /// A profile that fails does not leave the radio silent; selecting the
 /// source again runs the whole sequence, and sync does not.
-// uses-cert: stamp GOLD 3894-1864-EB87-A8CB
+// uses-cert: stamp GOLD 5C23-1E54-6F3F-8207
 TEST_F(SourceSelectorFixture, AFailedProfileUnmutesAndIsRetriedBySelect)
 {
     routeInitialSource();
@@ -56,7 +56,7 @@ TEST_F(SourceSelectorFixture, AFailedProfileUnmutesAndIsRetriedBySelect)
 }
 
 /// Sync still reopens an output left muted while the profile is pending.
-// uses-cert: stamp GOLD 4D47-5DA7-B80B-D7E4
+// uses-cert: stamp GOLD 07A3-74A4-1456-B765
 TEST_F(SourceSelectorFixture, SyncRetriesTheUnmuteWithAPendingProfile)
 {
     routeInitialSource();
@@ -72,7 +72,7 @@ TEST_F(SourceSelectorFixture, SyncRetriesTheUnmuteWithAPendingProfile)
 }
 
 /// A refused route writes the old source back and leaves its profile alone.
-// uses-cert: stamp GOLD AB72-E1F1-9333-9CD3
+// uses-cert: stamp GOLD 926A-65BF-B53C-43A8
 TEST_F(SourceSelectorFixture, ARefusedRouteAppliesNoProfile)
 {
     routeInitialSource();
@@ -85,7 +85,7 @@ TEST_F(SourceSelectorFixture, ARefusedRouteAppliesNoProfile)
 
 /// A DSP just powered that refuses the new source still gets the profile of
 /// the source written back.
-// uses-cert: stamp GOLD 9424-B016-A579-2F54
+// uses-cert: stamp GOLD 3B6B-88B8-BB38-9467
 TEST_F(SourceSelectorFixture, ARefusedRouteAfterPowerOnShapesTheOldSource)
 {
     route_.refused = {AudioSource::Dab};
@@ -96,7 +96,7 @@ TEST_F(SourceSelectorFixture, ARefusedRouteAfterPowerOnShapesTheOldSource)
 }
 
 /// With both routes refused there is nothing to shape.
-// uses-cert: stamp GOLD B499-A598-6783-9A48
+// uses-cert: stamp GOLD C32B-958D-A9F2-0595
 TEST_F(SourceSelectorFixture, NoProfileWhileNoRouteIsWritten)
 {
     route_.refused = {AudioSource::Fm, AudioSource::Dab};
@@ -106,7 +106,7 @@ TEST_F(SourceSelectorFixture, NoProfileWhileNoRouteIsWritten)
 }
 
 /// In standby the profile is applied and the output stays shut.
-// uses-cert: stamp GOLD 5C33-AAFC-7FC2-910A
+// uses-cert: stamp GOLD 528C-9023-D724-022C
 TEST_F(SourceSelectorFixture, InStandbyTheProfileIsAppliedMuted)
 {
     routeInitialSource();
@@ -119,7 +119,7 @@ TEST_F(SourceSelectorFixture, InStandbyTheProfileIsAppliedMuted)
 }
 
 /// Reapply writes the profile again, before the unmute.
-// uses-cert: stamp GOLD 27AE-36E3-6D32-AB71
+// uses-cert: stamp GOLD 7878-0228-64F8-7EEF
 TEST_F(SourceSelectorFixture, ReapplyWritesTheProfileAgain)
 {
     routeInitialSource();

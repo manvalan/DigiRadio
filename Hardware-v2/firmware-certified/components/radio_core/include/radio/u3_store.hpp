@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AF5F-FAA6-7E8E-6102
+// uses-cert: stamp-file GOLD 0A3E-38F6-9838-1601
 /// @file
 /// The image file on U3, read as an image store.
 #pragma once
@@ -12,7 +12,7 @@ namespace radio {
 
 /// The file holds the layout of the internal store: offsets count from
 /// the start of the file.
-// uses-cert: stamp GOLD D8DD-D1EF-AF60-7165
+// uses-cert: stamp GOLD 69AC-D1F0-AB44-676A
 class IU3Store : public IFlashReader {
 public:
     /// Why the file cannot be read now; empty when it can. It never waits

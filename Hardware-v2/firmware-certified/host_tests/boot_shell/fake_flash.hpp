@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C00A-38F3-EE50-A6A4
+// uses-cert: stamp-file GOLD 0A89-5B72-90F2-6172
 /// @file
 /// In-memory flash of the boot-shell tests: OTA partitions that hold bytes,
 /// and the builders of the images the tests install in them.
@@ -18,7 +18,7 @@
 namespace boot_shell_test {
 
 /// One partition of the fake flash.
-// uses-cert: stamp GOLD 4234-BDD5-FCE1-5A7C
+// uses-cert: stamp GOLD 50E4-D2BC-651A-A30A
 struct FakePartition {
     /// Subtype the OTA lookup matches.
     std::uint8_t subtype;
@@ -32,7 +32,7 @@ struct FakePartition {
 
 /// Partitions of the fake flash. A reference is the position plus one, so
 /// that zero is left for "no partition".
-// uses-cert: stamp GOLD B711-3B0C-65A8-F4F6
+// uses-cert: stamp GOLD 27D4-BADC-99B4-8735
 class FakeFlash {
 public:
     /// Adds a partition with the given subtype and content.

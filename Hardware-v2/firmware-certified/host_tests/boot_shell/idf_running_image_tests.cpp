@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 51FA-8AC6-AA3D-B28D
+// uses-cert: stamp-file GOLD CAA9-EB95-0F43-FA86
 /// @file
 /// The running image over fake seams.
 #include <gtest/gtest.h>
@@ -19,7 +19,7 @@ using boot_shell_test::FakeEspReleaseApi;
 using boot_shell_test::FakeFlash;
 using boot_shell_test::FakeImageDigest;
 
-// uses-cert: stamp GOLD 6FD7-C4BA-EC34-591F
+// uses-cert: stamp GOLD 7979-155C-18C2-9050
 struct Rig {
     FakeFlash flash;
     FakeEspOtaApi ota{flash, boot_shell::kFirstOtaSubtype};
@@ -33,7 +33,7 @@ struct Rig {
 
 }  // namespace
 
-// uses-cert: stamp GOLD 5EB5-62B6-8591-A1C8
+// uses-cert: stamp GOLD 4142-59E6-9763-FEB1
 TEST(IdfRunningImage, DescribesTheRunningProductionImage)
 {
     Rig rig;
@@ -51,7 +51,7 @@ TEST(IdfRunningImage, DescribesTheRunningProductionImage)
     EXPECT_EQ(view->trial, api::TrialState::Confirmed);
 }
 
-// uses-cert: stamp GOLD B42E-CA27-E5BE-EA63
+// uses-cert: stamp GOLD B7DE-F5C7-D08D-74C4
 TEST(IdfRunningImage, TheSecondSlotIsOta1)
 {
     Rig rig;
@@ -61,7 +61,7 @@ TEST(IdfRunningImage, TheSecondSlotIsOta1)
     EXPECT_EQ(image.current()->slot, api::BootSlot::Ota1);
 }
 
-// uses-cert: stamp GOLD 124A-38B6-7548-B4C3
+// uses-cert: stamp GOLD 9F90-D80F-53DA-12B1
 TEST(IdfRunningImage, OnlyAnImageAwaitingItsConfirmIsOnTrial)
 {
     Rig rig;
@@ -70,7 +70,7 @@ TEST(IdfRunningImage, OnlyAnImageAwaitingItsConfirmIsOnTrial)
     EXPECT_EQ(rig.image.current()->trial, api::TrialState::Trial);
 }
 
-// uses-cert: stamp GOLD 515F-9415-9D96-0303
+// uses-cert: stamp GOLD 0185-62BB-7256-8119
 TEST(IdfRunningImage, AnImageWithoutOtaRecordIsNotOnTrial)
 {
     Rig rig;
@@ -79,7 +79,7 @@ TEST(IdfRunningImage, AnImageWithoutOtaRecordIsNotOnTrial)
     EXPECT_EQ(rig.image.current()->trial, api::TrialState::Confirmed);
 }
 
-// uses-cert: stamp GOLD 0CD8-3F48-0AB6-1AAE
+// uses-cert: stamp GOLD A389-1C7C-73CA-FAB6
 TEST(IdfRunningImage, AStateThatCannotBeReadIsNotGuessed)
 {
     Rig rig;
@@ -88,7 +88,7 @@ TEST(IdfRunningImage, AStateThatCannotBeReadIsNotGuessed)
     EXPECT_EQ(rig.image.current().error(), PortFailure::Unavailable);
 }
 
-// uses-cert: stamp GOLD 58DF-3969-2C96-71C8
+// uses-cert: stamp GOLD 5A17-98BE-5EAB-8868
 TEST(IdfRunningImage, ASlotThatIsNoOtaSlotIsUnavailable)
 {
     Rig rig;
@@ -98,7 +98,7 @@ TEST(IdfRunningImage, ASlotThatIsNoOtaSlotIsUnavailable)
     EXPECT_EQ(image.current().error(), PortFailure::Unavailable);
 }
 
-// uses-cert: stamp GOLD 9D58-1837-0F6E-7E5C
+// uses-cert: stamp GOLD 3FCA-231F-A701-A82F
 TEST(IdfRunningImage, NamesThatBreakTheirRulesAreUnavailable)
 {
     Rig project;
@@ -110,7 +110,7 @@ TEST(IdfRunningImage, NamesThatBreakTheirRulesAreUnavailable)
     EXPECT_EQ(version.image.current().error(), PortFailure::Unavailable);
 }
 
-// uses-cert: stamp GOLD 5A7B-A5C9-E6AE-F047
+// uses-cert: stamp GOLD 97C9-4EB8-9C89-091B
 TEST(IdfRunningImage, TheDigestIsReadOnce)
 {
     Rig rig;
@@ -121,7 +121,7 @@ TEST(IdfRunningImage, TheDigestIsReadOnce)
     EXPECT_EQ(rig.appended.reads.count, 1);
 }
 
-// uses-cert: stamp GOLD 3444-CD9E-DD4F-A621
+// uses-cert: stamp GOLD 0258-2CC5-A5A9-07C3
 TEST(IdfRunningImage, AFailedDigestIsAskedAgain)
 {
     Rig rig;

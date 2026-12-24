@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2402-11D9-68FA-340E
+// uses-cert: stamp-file GOLD E8C6-DFD0-7C5F-557D
 /// @file
 /// Host tests of the published health of the radio.
 
@@ -20,14 +20,14 @@ constexpr radio::ImagesReport kInternalImages{
 constexpr radio::ImagesReport kU3Images{radio::SourceChoice::u3(), {}};
 
 /// A failed outcome with this reason.
-// uses-cert: stamp GOLD EBBC-38A4-8085-E757
+// uses-cert: stamp GOLD A2F6-D748-599F-65EA
 radio::RadioStatus failure(radio::RadioError error)
 {
     return std::unexpected(error);
 }
 
 /// The health after publishing a powered radio.
-// uses-cert: stamp GOLD 6077-8E7C-EB71-7596
+// uses-cert: stamp GOLD F6D2-36EA-F7F9-D994
 radio::RadioHealth published(radio::HealthBox& box)
 {
     box.publish({.analog = radio::AnalogSupply::On});
@@ -37,7 +37,7 @@ radio::RadioHealth published(radio::HealthBox& box)
 }  // namespace
 
 /// Before any command only the store is known.
-// uses-cert: stamp GOLD 09F7-E055-E0A6-8F5B
+// uses-cert: stamp GOLD D5F4-A070-D508-57C4
 TEST(HealthBox, StartsWithTheStoreOnly)
 {
     const radio::HealthBox box{kInternalImages};
@@ -49,7 +49,7 @@ TEST(HealthBox, StartsWithTheStoreOnly)
 }
 
 /// A new choice of the images is published with the next health.
-// uses-cert: stamp GOLD 43AC-365C-2B23-2828
+// uses-cert: stamp GOLD B5B3-BAC0-F6C1-B183
 TEST(HealthBox, PublishesTheChosenCopy)
 {
     radio::HealthBox box{kInternalImages};
@@ -62,7 +62,7 @@ TEST(HealthBox, PublishesTheChosenCopy)
 }
 
 /// A failure stays until a command succeeds.
-// uses-cert: stamp GOLD 7AA3-E397-B639-6409
+// uses-cert: stamp GOLD CBD6-2CD9-A8BF-3A0C
 TEST(HealthBox, KeepsTheLastFailureUntilASuccess)
 {
     radio::HealthBox box{kInternalImages};
@@ -73,7 +73,7 @@ TEST(HealthBox, KeepsTheLastFailureUntilASuccess)
 }
 
 /// A refresh reports failures and never clears one.
-// uses-cert: stamp GOLD 4694-72BD-2FD8-A930
+// uses-cert: stamp GOLD 8FD2-3459-28BD-6687
 TEST(HealthBox, NotingASuccessKeepsTheFailure)
 {
     radio::HealthBox box{kInternalImages};
@@ -83,7 +83,7 @@ TEST(HealthBox, NotingASuccessKeepsTheFailure)
 }
 
 /// The analog side being off is a state, not a failure.
-// uses-cert: stamp GOLD C4C4-F89A-C4B8-EAB3
+// uses-cert: stamp GOLD 6529-C959-211F-9BDE
 TEST(HealthBox, AnalogOffClearsTheFailure)
 {
     radio::HealthBox box{kInternalImages};

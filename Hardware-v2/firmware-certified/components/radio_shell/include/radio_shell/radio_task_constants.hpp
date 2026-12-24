@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 16F9-3097-BD6A-1D66
+// uses-cert: stamp-file GOLD 3023-2CA7-B06D-85AC
 /// @file
 /// Identity, stack and priority of the radio task.
 #pragma once

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EC48-2D72-180C-15EC
+// uses-cert: stamp-file GOLD C758-BF5B-0F1B-E64E
 /// @file
 /// Tests of the bridge session through its controller.
 
@@ -10,7 +10,7 @@ namespace dsp::test {
 namespace {
 
 /// The state after the controller looked at its conditions.
-// uses-cert: stamp GOLD 22BF-F363-CC9F-FC87
+// uses-cert: stamp GOLD 54D8-937D-7A3E-06BF
 BridgeStatusView supervised(ControlRig& rig)
 {
     rig.control.supervise();
@@ -18,7 +18,7 @@ BridgeStatusView supervised(ControlRig& rig)
 }
 
 /// Expects the bridge closed for this reason.
-// uses-cert: stamp GOLD 0C40-D6C5-A663-A57F
+// uses-cert: stamp GOLD A3E4-2030-44BA-869A
 void expectClosed(const BridgeStatusView& view, BridgeCloseReason why)
 {
     EXPECT_EQ(view.state, BridgeState::Closed);
@@ -26,7 +26,7 @@ void expectClosed(const BridgeStatusView& view, BridgeCloseReason why)
     EXPECT_EQ(view.closed, why);
 }
 
-// uses-cert: stamp GOLD C407-E772-6EC6-73C1
+// uses-cert: stamp GOLD 1464-FE4C-ACF0-B5FF
 TEST(BridgeSession, IsClosedAndRefusesAClientAfterBoot)
 {
     ControlRig rig;
@@ -36,7 +36,7 @@ TEST(BridgeSession, IsClosedAndRefusesAClientAfterBoot)
     EXPECT_EQ(rig.guards.invalidations, 0);
 }
 
-// uses-cert: stamp GOLD B03E-7767-A651-1BDD
+// uses-cert: stamp GOLD 0E4E-B0C4-72BB-660D
 TEST(BridgeSession, OpensForOneScopeAndInvalidatesU14)
 {
     ControlRig rig;
@@ -48,7 +48,7 @@ TEST(BridgeSession, OpensForOneScopeAndInvalidatesU14)
     EXPECT_EQ(rig.guards.invalidations, 1);
 }
 
-// uses-cert: stamp GOLD 5987-8980-4E78-B16D
+// uses-cert: stamp GOLD 5C62-92D5-E088-AEFF
 TEST(BridgeSession, ASecondOpeningChangesNothing)
 {
     ControlRig rig;
@@ -61,7 +61,7 @@ TEST(BridgeSession, ASecondOpeningChangesNothing)
     expectClosed(supervised(rig), BridgeCloseReason::Idle);
 }
 
-// uses-cert: stamp GOLD F911-5E89-BCE9-6552
+// uses-cert: stamp GOLD F95A-56AC-F600-F6C5
 TEST(BridgeSession, RefusesToOpenWhileTheGuardsSayNo)
 {
     ControlRig rig;
@@ -77,7 +77,7 @@ TEST(BridgeSession, RefusesToOpenWhileTheGuardsSayNo)
     EXPECT_EQ(rig.guards.invalidations, 0);
 }
 
-// uses-cert: stamp GOLD DD3A-6B57-D953-2465
+// uses-cert: stamp GOLD 4239-6BBF-D5CF-D46F
 TEST(BridgeSession, ClosesWhenIdleAndNotBefore)
 {
     ControlRig rig;
@@ -91,7 +91,7 @@ TEST(BridgeSession, ClosesWhenIdleAndNotBefore)
     expectClosed(supervised(rig), BridgeCloseReason::Idle);
 }
 
-// uses-cert: stamp GOLD FAED-4D25-32AC-A311
+// uses-cert: stamp GOLD 120F-4F33-8A05-108A
 TEST(BridgeSession, ClosesWhenTheSupplyGoesOrAnUpdateStarts)
 {
     ControlRig rig;
@@ -104,7 +104,7 @@ TEST(BridgeSession, ClosesWhenTheSupplyGoesOrAnUpdateStarts)
     expectClosed(supervised(rig), BridgeCloseReason::AnalogOff);
 }
 
-// uses-cert: stamp GOLD DC3E-BCBA-C8E7-98A9
+// uses-cert: stamp GOLD F4D0-9F3D-231C-3FC0
 TEST(BridgeSession, ServesOnlyTheNamedPeerOneAtATime)
 {
     ControlRig rig;
@@ -118,7 +118,7 @@ TEST(BridgeSession, ServesOnlyTheNamedPeerOneAtATime)
     EXPECT_EQ(rig.control.status().state, BridgeState::Listening);
 }
 
-// uses-cert: stamp GOLD 1937-A6C0-D927-A073
+// uses-cert: stamp GOLD D632-14F4-A824-1384
 TEST(BridgeSession, KeepsTheFirstReasonOfAClosure)
 {
     ControlRig rig;
@@ -129,7 +129,7 @@ TEST(BridgeSession, KeepsTheFirstReasonOfAClosure)
     expectClosed(rig.control.status(), BridgeCloseReason::Command);
 }
 
-// uses-cert: stamp GOLD 8401-A325-17DD-7FC6
+// uses-cert: stamp GOLD 3BB4-FF1E-C1C8-2C31
 TEST(BridgeSession, TellsTheProgramOrigin)
 {
     ControlRig rig;

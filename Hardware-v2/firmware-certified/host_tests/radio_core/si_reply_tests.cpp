@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0914-83B6-2D22-D832
+// uses-cert: stamp-file GOLD 6DEC-0FD3-8CB8-90B8
 /// @file
 /// Host tests of the reading of the Si4684 reply bytes.
 
@@ -11,7 +11,7 @@
 #include "radio_test_constants.hpp"
 
 /// The lead-in byte is skipped and the status and payload are split.
-// uses-cert: stamp GOLD 3CCA-C446-7474-B7FB
+// uses-cert: stamp GOLD 1006-612A-8424-DC85
 TEST(SiReply, SplitsStatusAndPayload)
 {
     const auto reply = radio::SiReply::parse(radio_test::kReadyReply);
@@ -23,7 +23,7 @@ TEST(SiReply, SplitsStatusAndPayload)
 }
 
 /// With CTS low the chip is not ready: the caller must wait and read again.
-// uses-cert: stamp GOLD 8CD2-7BCE-CB9E-2926
+// uses-cert: stamp GOLD 684F-548B-8ED7-799B
 TEST(SiReply, CtsLowMeansNotReady)
 {
     const auto reply = radio::SiReply::parse(radio_test::kBusyReply);
@@ -33,7 +33,7 @@ TEST(SiReply, CtsLowMeansNotReady)
 }
 
 /// ERR_CMD with CTS means the chip refused the command.
-// uses-cert: stamp GOLD B153-E760-2BC7-0B64
+// uses-cert: stamp GOLD EC66-C94C-169C-56F9
 TEST(SiReply, ErrCmdMeansRejected)
 {
     const auto reply = radio::SiReply::parse(radio_test::kRejectedReply);
@@ -44,7 +44,7 @@ TEST(SiReply, ErrCmdMeansRejected)
 }
 
 /// A bus that reads all ones is a mute chip, never a ready one.
-// uses-cert: stamp GOLD B458-3C44-C264-1134
+// uses-cert: stamp GOLD 97C1-068B-CFF0-F484
 TEST(SiReply, AllOnesIsAMuteChip)
 {
     const auto reply = radio::SiReply::parse(radio_test::kMuteReply);
@@ -53,7 +53,7 @@ TEST(SiReply, AllOnesIsAMuteChip)
 }
 
 /// A reply cut inside the status bytes is refused.
-// uses-cert: stamp GOLD 856B-709D-44C4-EBAE
+// uses-cert: stamp GOLD D83A-D9DB-C70F-10FB
 TEST(SiReply, ShortReplyIsBad)
 {
     const auto reply = radio::SiReply::parse(radio_test::kShortReply);

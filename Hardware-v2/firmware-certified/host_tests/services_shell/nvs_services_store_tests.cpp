@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F673-74ED-5EDB-91A7
+// uses-cert: stamp-file GOLD DE1F-6474-EB31-7589
 /// @file
 /// Tests of NvsServicesStore, over the fake NVS seam of the boot shell.
 
@@ -35,14 +35,14 @@ const std::vector<std::uint8_t> kValue(kValueBytes, kValueByte);
 
 }  // namespace
 
-// uses-cert: stamp GOLD 2904-418F-BE08-1795
+// uses-cert: stamp GOLD 22DE-21B0-7617-A88A
 TEST(ReadErrorOf, ABlobLongerThanTheBufferIsTooLarge)
 {
     EXPECT_EQ(svc_shell::readErrorOf(BlobError::TooLarge),
               StoreError::TooLarge);
 }
 
-// uses-cert: stamp GOLD 8C60-ADB3-5E5B-2D62
+// uses-cert: stamp GOLD 5A95-0CE9-126B-34CC
 TEST(ReadErrorOf, EveryOtherFailureIsAFailedRead)
 {
     for (const auto error :
@@ -54,14 +54,14 @@ TEST(ReadErrorOf, EveryOtherFailureIsAFailedRead)
 }
 
 /// Fixture: the services store over the fake NVS.
-// uses-cert: stamp GOLD 595E-D44A-BFC1-90A4
+// uses-cert: stamp GOLD AEB5-D4AA-EF1C-9CE2
 class NvsServicesStoreFixture : public ::testing::Test {
 protected:
     boot_shell_test::FakeEspNvsApi nvs_;
     svc_shell::NvsServicesStore store_{nvs_};
 };
 
-// uses-cert: stamp GOLD 22B2-3745-5019-3499
+// uses-cert: stamp GOLD 6F84-E3D5-878B-6E51
 TEST(NvsKeyOf, NamesEveryKeyAsStored)
 {
     EXPECT_STREQ(svc_shell::nvsKeyOf(svc::StoreKey::Stations), "stations");
@@ -71,7 +71,7 @@ TEST(NvsKeyOf, NamesEveryKeyAsStored)
                  "profiles");
 }
 
-// uses-cert: stamp GOLD B281-6470-F6B4-1401
+// uses-cert: stamp GOLD BC14-CABB-9459-B15B
 TEST_F(NvsServicesStoreFixture, ReadsOnlyInTheServicesNamespace)
 {
     ASSERT_TRUE(store_.read(kKey).has_value());
@@ -81,7 +81,7 @@ TEST_F(NvsServicesStoreFixture, ReadsOnlyInTheServicesNamespace)
     EXPECT_TRUE(nvs_.state.openSessions.empty());
 }
 
-// uses-cert: stamp GOLD 6311-A05C-C328-74FC
+// uses-cert: stamp GOLD 6768-80C1-700B-B975
 TEST_F(NvsServicesStoreFixture, AMissingKeyReadsAsNothing)
 {
     const auto value = store_.read(kKey);
@@ -90,7 +90,7 @@ TEST_F(NvsServicesStoreFixture, AMissingKeyReadsAsNothing)
     EXPECT_FALSE(value->has_value());
 }
 
-// uses-cert: stamp GOLD 98D1-A178-B832-920A
+// uses-cert: stamp GOLD 54F1-E8ED-6ABC-AA34
 TEST_F(NvsServicesStoreFixture, ReadReturnsExactlyTheStoredBytes)
 {
     nvs_.state.blobs.values[kStoredKey] = kValue;
@@ -102,7 +102,7 @@ TEST_F(NvsServicesStoreFixture, ReadReturnsExactlyTheStoredBytes)
     EXPECT_EQ(**value, kValue);
 }
 
-// uses-cert: stamp GOLD 49E1-FB0A-D35D-8615
+// uses-cert: stamp GOLD 43EF-A07F-1685-679E
 TEST_F(NvsServicesStoreFixture, AReadFaultIsAFailedRead)
 {
     nvs_.state.faults.get = boot_shell_test::kEspErrNvsFailed;
@@ -113,7 +113,7 @@ TEST_F(NvsServicesStoreFixture, AReadFaultIsAFailedRead)
     EXPECT_EQ(value.error(), StoreError::ReadFailed);
 }
 
-// uses-cert: stamp GOLD ACAC-98CF-23EC-AE7A
+// uses-cert: stamp GOLD 56E9-5B44-B9C2-CD3F
 TEST_F(NvsServicesStoreFixture, AStoredValueOverTheMaximumIsTooLarge)
 {
     nvs_.state.blobs.values[kStoredKey].assign(
@@ -125,7 +125,7 @@ TEST_F(NvsServicesStoreFixture, AStoredValueOverTheMaximumIsTooLarge)
     EXPECT_EQ(value.error(), StoreError::TooLarge);
 }
 
-// uses-cert: stamp GOLD 8A27-6E5D-CFB2-B7E8
+// uses-cert: stamp GOLD 4564-336D-56D9-797A
 TEST_F(NvsServicesStoreFixture, AWrittenValueIsCommittedInDrSvcAndReadBack)
 {
     ASSERT_TRUE(store_.write(kKey, kValue).has_value());
@@ -140,7 +140,7 @@ TEST_F(NvsServicesStoreFixture, AWrittenValueIsCommittedInDrSvcAndReadBack)
     EXPECT_EQ(**value, kValue);
 }
 
-// uses-cert: stamp GOLD 982A-201E-4FCC-3EEB
+// uses-cert: stamp GOLD 47C8-D231-7C02-0654
 TEST_F(NvsServicesStoreFixture, AValueOfTheMaximumLengthIsStored)
 {
     const std::vector<std::uint8_t> longest(kLongestValueBytes,
@@ -149,7 +149,7 @@ TEST_F(NvsServicesStoreFixture, AValueOfTheMaximumLengthIsStored)
     EXPECT_TRUE(store_.write(kKey, longest).has_value());
 }
 
-// uses-cert: stamp GOLD AF86-1915-3276-74D4
+// uses-cert: stamp GOLD 1AF5-D3E7-FAD9-1610
 TEST_F(NvsServicesStoreFixture, AValueOverTheMaximumIsRefusedUntouched)
 {
     const std::vector<std::uint8_t> tooLong(
@@ -163,7 +163,7 @@ TEST_F(NvsServicesStoreFixture, AValueOverTheMaximumIsRefusedUntouched)
     EXPECT_TRUE(nvs_.state.openedNamespaces.empty());
 }
 
-// uses-cert: stamp GOLD 9A37-FECC-6B64-C790
+// uses-cert: stamp GOLD EDCC-547B-A8F1-3B54
 TEST_F(NvsServicesStoreFixture, AFailedStoreIsAFailedWrite)
 {
     nvs_.state.faults.set = boot_shell_test::kEspErrNvsFailed;
@@ -174,7 +174,7 @@ TEST_F(NvsServicesStoreFixture, AFailedStoreIsAFailedWrite)
     EXPECT_EQ(written.error(), StoreError::WriteFailed);
 }
 
-// uses-cert: stamp GOLD 1A0E-A6A8-A690-87D7
+// uses-cert: stamp GOLD 8B61-5843-B3B2-A9C8
 TEST_F(NvsServicesStoreFixture, AFailedCommitIsAFailedWrite)
 {
     nvs_.state.faults.commit = boot_shell_test::kEspErrNvsFailed;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 32E3-91C4-CC02-F899
+// uses-cert: stamp-file GOLD B6AA-AFC1-E984-3C41
 /// @file
 /// The atomic cell of the state of the copy.
 
@@ -6,13 +6,13 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD 2A66-AB37-5A92-67B4
+// uses-cert: stamp GOLD 72B7-3639-8624-5C4B
 void MirrorStatusCell::set(MirrorOutcome outcome) noexcept
 {
     outcome_.store(outcome);
 }
 
-// uses-cert: stamp GOLD 73D9-1038-42EF-3BF3
+// uses-cert: stamp GOLD 87AE-4118-3CE1-3E5B
 MirrorOutcome MirrorStatusCell::get() const noexcept
 {
     return outcome_.load();

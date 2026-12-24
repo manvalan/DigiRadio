@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9C83-005E-D0F1-7875
+// uses-cert: stamp-file GOLD 7BEE-BB6A-A0A8-F29C
 /// @file
 /// Check of an image against its CRC-32.
 
@@ -13,7 +13,7 @@ namespace radio {
 namespace {
 
 /// CRC-32 of the whole image.
-// uses-cert: stamp GOLD 6206-9022-6AAC-5E14
+// uses-cert: stamp GOLD BDAD-7D98-C6A5-06DD
 RadioResult<core::Crc32> checksum(const IImageSource& source,
                                     std::span<std::uint8_t> scratch)
 {
@@ -36,7 +36,7 @@ RadioResult<core::Crc32> checksum(const IImageSource& source,
 
 }  // namespace
 
-// uses-cert: stamp GOLD D2BB-6EE3-4190-B972
+// uses-cert: stamp GOLD 095D-7160-49EB-A93B
 RadioStatus ImageVerifier::verify(const IImageSource& source,
                                   std::span<std::uint8_t> scratch)
 {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6C00-3F20-AEA4-4C94
+// uses-cert: stamp-file GOLD 0611-EA06-0239-D7FE
 /// @file
 /// Host tests of the assembly of a picture.
 
@@ -19,7 +19,7 @@ using namespace radio_test;
 constexpr radio::TransportId kId{kTransport};
 constexpr radio::TransportId kNewId{kOtherTransport};
 
-// uses-cert: stamp GOLD 02DC-EE7A-0447-DD9E
+// uses-cert: stamp GOLD D6E3-17BE-62F8-1C8C
 radio::MotHeader headerOfSize(std::size_t bytes)
 {
     radio::MotHeader header;
@@ -29,7 +29,7 @@ radio::MotHeader headerOfSize(std::size_t bytes)
 }
 
 /// A body segment as parsed.
-// uses-cert: stamp GOLD 5E37-4F03-F242-D2E3
+// uses-cert: stamp GOLD D3D0-B025-D09B-2F89
 radio::MscGroup segmentOf(std::uint16_t number, const Octets& bytes,
                           radio::SegmentEnd end = radio::SegmentEnd::More)
 {
@@ -42,7 +42,7 @@ radio::MscGroup segmentOf(std::uint16_t number, const Octets& bytes,
 }
 
 /// An assembler that has started a picture of kPicture bytes.
-// uses-cert: stamp GOLD DBE8-4CE8-8AD4-DF3D
+// uses-cert: stamp GOLD 92E7-8B8E-7895-D69D
 struct Rig {
     SmallSlots slots;
     radio::SlideShelf shelf{slots.memory()};
@@ -52,17 +52,17 @@ struct Rig {
     Octets second = pieceOf(picture, kSecondNumber);
     Octets tail = pieceOf(picture, kLastNumber);
 
-    // uses-cert: stamp GOLD EE12-C4F7-0A60-4A76
+    // uses-cert: stamp GOLD A673-0FB8-DF7F-2A28
     Rig() { EXPECT_TRUE(assembler.start(kId, headerOfSize(kPicture))); }
 
-    // uses-cert: stamp GOLD 9A95-704C-FE82-5B08
+    // uses-cert: stamp GOLD 7663-38E3-1D7F-10C6
     bool add(std::uint16_t number)
     {
         const Octets& bytes = number == 0 ? first : second;
         return assembler.add(segmentOf(number, bytes)).has_value();
     }
 
-    // uses-cert: stamp GOLD 09A8-2B59-2DB9-46DB
+    // uses-cert: stamp GOLD 8E25-29BA-BC08-D6CD
     bool addTail()
     {
         return assembler
@@ -71,7 +71,7 @@ struct Rig {
     }
 
     /// Whether the slot of the finished picture holds its bytes.
-    // uses-cert: stamp GOLD 6F22-6241-7E03-A404
+    // uses-cert: stamp GOLD A0EE-C8FA-DD99-5FE6
     bool holdsPicture() const
     {
         const auto whole = assembler.finished();
@@ -82,7 +82,7 @@ struct Rig {
     }
 };
 
-// uses-cert: stamp GOLD 1C65-31DC-FF5E-5F56
+// uses-cert: stamp GOLD ADFB-4B5A-2388-8A7D
 TEST(SlideAssembler, PutsSegmentsOfAnyOrderInPlace)
 {
     Rig rig;
@@ -93,7 +93,7 @@ TEST(SlideAssembler, PutsSegmentsOfAnyOrderInPlace)
     EXPECT_TRUE(rig.holdsPicture());
 }
 
-// uses-cert: stamp GOLD 9DA6-1583-A5D9-1C9B
+// uses-cert: stamp GOLD B51F-381E-35B8-37EC
 TEST(SlideAssembler, IgnoresARepeatedSegment)
 {
     Rig rig;
@@ -106,7 +106,7 @@ TEST(SlideAssembler, IgnoresARepeatedSegment)
     EXPECT_TRUE(rig.holdsPicture());
 }
 
-// uses-cert: stamp GOLD 7563-9CAC-AF54-E1F5
+// uses-cert: stamp GOLD 401A-4FA0-355A-43EC
 TEST(SlideAssembler, RefusesASegmentThatDoesNotFit)
 {
     Rig rig;
@@ -119,7 +119,7 @@ TEST(SlideAssembler, RefusesASegmentThatDoesNotFit)
         segmentOf(kSecondNumber, rig.tail, radio::SegmentEnd::Last)));
 }
 
-// uses-cert: stamp GOLD C836-4AAF-6CEF-F215
+// uses-cert: stamp GOLD 0B89-D7A0-15CC-62D7
 TEST(SlideAssembler, NothingFollowsTheLast)
 {
     Rig rig;
@@ -129,7 +129,7 @@ TEST(SlideAssembler, NothingFollowsTheLast)
     EXPECT_FALSE(rig.addTail());
 }
 
-// uses-cert: stamp GOLD 982D-FF67-3D95-E04C
+// uses-cert: stamp GOLD 7807-DA47-C8B4-406E
 TEST(SlideAssembler, TheLastCannotComeBeforeAnotherOne)
 {
     Rig rig;
@@ -138,7 +138,7 @@ TEST(SlideAssembler, TheLastCannotComeBeforeAnotherOne)
         segmentOf(0, rig.tail, radio::SegmentEnd::Last)));
 }
 
-// uses-cert: stamp GOLD 745B-B6FB-73EA-965E
+// uses-cert: stamp GOLD 44E1-F0B5-963E-EC5E
 TEST(SlideAssembler, AnotherTransportIdDropsTheObject)
 {
     Rig rig;
@@ -149,7 +149,7 @@ TEST(SlideAssembler, AnotherTransportIdDropsTheObject)
     EXPECT_FALSE(rig.assembler.finished());
 }
 
-// uses-cert: stamp GOLD 90EA-645E-0C49-849E
+// uses-cert: stamp GOLD 6BB5-66B1-CC8B-654B
 TEST(SlideAssembler, ASegmentOfAnotherObjectDropsTheOldOne)
 {
     Rig rig;
@@ -162,7 +162,7 @@ TEST(SlideAssembler, ASegmentOfAnotherObjectDropsTheOldOne)
     EXPECT_FALSE(rig.assembler.finished());
 }
 
-// uses-cert: stamp GOLD 05A4-DD18-4983-A971
+// uses-cert: stamp GOLD C6BE-A113-18B4-EC1A
 TEST(SlideAssembler, TheSameHeaderAgainKeepsTheSegments)
 {
     Rig rig;
@@ -173,7 +173,7 @@ TEST(SlideAssembler, TheSameHeaderAgainKeepsTheSegments)
     EXPECT_TRUE(rig.holdsPicture());
 }
 
-// uses-cert: stamp GOLD 227F-8849-0222-4526
+// uses-cert: stamp GOLD 126B-7C65-7E74-2A8B
 TEST(SlideAssembler, DropsAPictureOfAnotherFormat)
 {
     Rig rig;
@@ -184,7 +184,7 @@ TEST(SlideAssembler, DropsAPictureOfAnotherFormat)
     EXPECT_FALSE(rig.assembler.finished());
 }
 
-// uses-cert: stamp GOLD 7323-D5EC-361E-86B3
+// uses-cert: stamp GOLD 67BC-BE84-7EA5-304D
 TEST(SlideAssembler, NeedsASlotLargeEnough)
 {
     Rig rig;
@@ -193,7 +193,7 @@ TEST(SlideAssembler, NeedsASlotLargeEnough)
     EXPECT_TRUE(rig.assembler.start(kId, headerOfSize(kTestSlot)));
 }
 
-// uses-cert: stamp GOLD 1C10-D2DB-038A-5F3E
+// uses-cert: stamp GOLD 43EC-1ACE-7B52-2571
 TEST(SlideSignature, KnowsJpegAndPng)
 {
     const Octets png(radio::kPngSignature.begin(),

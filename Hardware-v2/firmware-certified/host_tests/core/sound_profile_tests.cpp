@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 619D-A40B-1C4F-3ECA
+// uses-cert: stamp-file GOLD 97F6-ED3A-255E-4FD0
 /// @file
 /// Tests of the types of a sound profile.
 #include <gtest/gtest.h>
@@ -14,14 +14,14 @@ namespace {
 using namespace core_test;
 
 /// The stage of that number.
-// uses-cert: stamp GOLD D530-D441-5A87-D81B
+// uses-cert: stamp GOLD 19C2-CB81-A42B-5FE6
 core::EqStageIndex stageNumber(std::uint8_t number)
 {
     return core::EqStageIndex::make(number).value();
 }
 
 /// A valid band that cuts.
-// uses-cert: stamp GOLD 0103-A76D-6839-8DDD
+// uses-cert: stamp GOLD 7A9A-A3C4-63B4-F7C7
 core::EqBand cutBand()
 {
     return {core::EqFrequency::make(kMiddleHz).value(),
@@ -30,14 +30,14 @@ core::EqBand cutBand()
 }
 
 /// Parts of the factory profile.
-// uses-cert: stamp GOLD 7965-C617-11C1-C88A
+// uses-cert: stamp GOLD 5C88-E1E6-13E7-930D
 core::SoundProfileParts factoryParts()
 {
     const auto factory = core::SoundProfile::factory();
     return {{}, factory.level(), factory.loudness(), factory.bass()};
 }
 
-// uses-cert: stamp GOLD 0CF6-1BF5-E016-776F
+// uses-cert: stamp GOLD 8BD6-D223-5206-46E2
 TEST(EqRanges, FrequencyStopsAtTheAudibleBand)
 {
     EXPECT_FALSE(core::EqFrequency::make(kBelowLowestHz).has_value());
@@ -46,7 +46,7 @@ TEST(EqRanges, FrequencyStopsAtTheAudibleBand)
     EXPECT_FALSE(core::EqFrequency::make(kAboveHighestHz).has_value());
 }
 
-// uses-cert: stamp GOLD AF2A-2CCA-BF29-8DFB
+// uses-cert: stamp GOLD 4105-8E7E-729A-5FAB
 TEST(EqRanges, QualityIsKeptInHundredthsInsideItsRange)
 {
     EXPECT_FALSE(core::QFactor::make(kBelowLowestQ).has_value());
@@ -58,7 +58,7 @@ TEST(EqRanges, QualityIsKeptInHundredthsInsideItsRange)
               core::QFactor::make(kFineQ));
 }
 
-// uses-cert: stamp GOLD 24C7-D2AA-601B-C654
+// uses-cert: stamp GOLD 9C12-6E29-CE73-55D1
 TEST(EqRanges, QualityRefusesWhatIsNotANumber)
 {
     EXPECT_FALSE(core::QFactor::make(kNotANumber).has_value());
@@ -66,7 +66,7 @@ TEST(EqRanges, QualityRefusesWhatIsNotANumber)
     EXPECT_FALSE(core::QFactor::make(-kInfinite).has_value());
 }
 
-// uses-cert: stamp GOLD 4C48-4C69-2A3F-03E4
+// uses-cert: stamp GOLD 4A53-5960-2754-30D5
 TEST(EqRanges, GainLevelAndIntensityStopAtTheirEnds)
 {
     EXPECT_TRUE(core::EqGain::make(kTopGain).has_value());
@@ -81,14 +81,14 @@ TEST(EqRanges, GainLevelAndIntensityStopAtTheirEnds)
     EXPECT_FALSE(core::BassIntensity::make(kTooMuchBass).has_value());
 }
 
-// uses-cert: stamp GOLD 350B-9F5A-AE69-3B1D
+// uses-cert: stamp GOLD 9F3A-0DBB-EDDF-8A8C
 TEST(EqRanges, ThereAreTenStages)
 {
     EXPECT_TRUE(core::EqStageIndex::make(kLastStageNumber).has_value());
     EXPECT_FALSE(core::EqStageIndex::make(kNoStageNumber).has_value());
 }
 
-// uses-cert: stamp GOLD 7A48-6E44-ED17-A8DC
+// uses-cert: stamp GOLD 9D45-4B38-2208-3C80
 TEST(SoundProfileValue, TheFactoryProfileLeavesTheProgramAsItIs)
 {
     const auto factory = core::SoundProfile::factory();
@@ -103,7 +103,7 @@ TEST(SoundProfileValue, TheFactoryProfileLeavesTheProgramAsItIs)
     EXPECT_EQ(factory.bass().intensity.value(), kFullBass);
 }
 
-// uses-cert: stamp GOLD 6369-5440-8DB3-50A6
+// uses-cert: stamp GOLD 5545-C028-8EF2-C76B
 TEST(SoundProfileValue, TheFirstStageCannotBeChanged)
 {
     auto parts = factoryParts();
@@ -120,7 +120,7 @@ TEST(SoundProfileValue, TheFirstStageCannotBeChanged)
                     .has_value());
 }
 
-// uses-cert: stamp GOLD 7848-999C-825D-9863
+// uses-cert: stamp GOLD DDB3-C7D0-BC14-B3D3
 TEST(SoundProfileValue, ABandWithoutGainIsTheFactoryStage)
 {
     auto flat = cutBand();
@@ -135,7 +135,7 @@ TEST(SoundProfileValue, ABandWithoutGainIsTheFactoryStage)
     EXPECT_EQ(changed, core::SoundProfile::factory());
 }
 
-// uses-cert: stamp GOLD 3B72-A406-8BCE-EC8D
+// uses-cert: stamp GOLD 0C28-79EF-78B8-A53C
 TEST(SoundProfileValue, EachWitherChangesOnlyItsField)
 {
     const auto factory = core::SoundProfile::factory();

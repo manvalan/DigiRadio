@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CBD3-46C8-0043-F079
+// uses-cert: stamp-file GOLD 757F-31A5-EA17-C6E8
 /// @file
 /// Periodic measure of all meters by the task that owns the SPI bus.
 #pragma once
@@ -17,7 +17,7 @@
 namespace dsp {
 
 /// What the sweeper uses. All of them must outlive it.
-// uses-cert: stamp GOLD 73C1-5E73-6B44-88AC
+// uses-cert: stamp GOLD CB7E-2EB6-E6AD-7051
 struct MeterSweeperPorts {
     /// Slave port of the chip, only read.
     IAdauBus& bus;
@@ -32,11 +32,11 @@ struct MeterSweeperPorts {
 /// Reads every meter and band at most once in kMeterSweepPeriod, and only
 /// while they are asked for. It writes nothing. Only the DSP task may use
 /// it.
-// uses-cert: stamp GOLD 82C2-74BA-F998-A237
+// uses-cert: stamp GOLD 1563-7C49-0DB5-05F9
 class MeterSweeper {
 public:
     /// Touches nothing until a step.
-    // uses-cert: stamp GOLD 29C8-4B69-914F-4467
+    // uses-cert: stamp GOLD A914-F16B-E089-3BC9
     explicit MeterSweeper(MeterSweeperPorts ports) noexcept
         : ports_(ports) {}
 
@@ -51,7 +51,7 @@ public:
     void forget();
 
     /// The last complete sweep, if any.
-    // uses-cert: stamp GOLD AF39-2601-CD6E-FDBE
+    // uses-cert: stamp GOLD 4BE8-9954-5F97-1D00
     [[nodiscard]] const std::optional<MeterSweep>& latest() const noexcept
     {
         return last_;

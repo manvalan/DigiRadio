@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 70BE-75B8-FBBA-5559
+// uses-cert: stamp-file GOLD 6DCA-7884-7B68-2E14
 /// @file
 /// The stores of the password of the board, built in their order.
 #pragma once
@@ -14,7 +14,7 @@ namespace firmware {
 
 /// The password of the board: the record of the maintenance link, the access
 /// point secret, the writer of both and what they give as ways in.
-// uses-cert: stamp GOLD 75B5-1A5A-3E00-EDD1
+// uses-cert: stamp GOLD 9B1F-01A8-96D4-EBB6
 struct BoardPasswordStores {
     /// Builds the stores over the NVS seam, which must outlive them.
     explicit BoardPasswordStores(boot_shell::IEspNvsApi& nvs);

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 528C-C7C0-02AB-FF2C
+// uses-cert: stamp-file GOLD 6013-5CFE-73A5-BE54
 /// @file
 /// Rounds of the fs task.
 #include "storage/fs_worker.hpp"
@@ -7,7 +7,7 @@
 
 namespace storage {
 
-// uses-cert: stamp GOLD AF41-3202-A226-A34E
+// uses-cert: stamp GOLD B4E9-673B-2EBA-5502
 void FsWorker::tick(core::Instant<core::ms>)
 {
     if (const auto job = jobs_.take(kFsQueueWait)) {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3CAF-B5EB-7408-0268
+// uses-cert: stamp-file GOLD B1DA-8DFE-4B2D-D719
 /// @file
 /// Verdict of the fuel gauge.
 
@@ -11,7 +11,7 @@ namespace diag {
 namespace {
 
 /// True for figures that a cell gives: not zero, not a blank register.
-// uses-cert: stamp GOLD CAFE-6CD7-AFB8-0AD3
+// uses-cert: stamp GOLD 746A-D0DD-5784-8CBC
 bool isPlausible(const power::BatteryLevel& level) noexcept
 {
     return level.voltage.value() > 0 &&
@@ -20,7 +20,7 @@ bool isPlausible(const power::BatteryLevel& level) noexcept
 }
 
 /// The words of a reading, or kOkDetail for a good one.
-// uses-cert: stamp GOLD A833-9612-1C98-EADF
+// uses-cert: stamp GOLD 0F73-19BA-9167-E6DC
 const char* detailOf(
     const platform::PlatformResult<power::GaugeReading>& reading) noexcept
 {
@@ -39,7 +39,7 @@ const char* detailOf(
 }
 
 /// The verdict of one reading taken at the given uptime.
-// uses-cert: stamp GOLD D279-9302-EC39-0C9F
+// uses-cert: stamp GOLD 1394-9AE2-F5A5-1F0B
 Reading verdictOf(
     const platform::PlatformResult<power::GaugeReading>& reading,
     std::uint32_t nowMs) noexcept
@@ -55,7 +55,7 @@ Reading verdictOf(
 
 }  // namespace
 
-// uses-cert: stamp GOLD 6518-4735-0948-5A6C
+// uses-cert: stamp GOLD E145-33FA-2D20-2E1A
 void GaugeCheck::onReading(
     const platform::PlatformResult<power::GaugeReading>& reading,
     std::uint32_t nowMs)
@@ -63,7 +63,7 @@ void GaugeCheck::onReading(
     cell_.publish(verdictOf(reading, nowMs));
 }
 
-// uses-cert: stamp GOLD A452-E93C-06A5-C13F
+// uses-cert: stamp GOLD 1C7D-21FE-AD9B-CCC5
 Reading GaugeCheck::read() const
 {
     return cell_.read();

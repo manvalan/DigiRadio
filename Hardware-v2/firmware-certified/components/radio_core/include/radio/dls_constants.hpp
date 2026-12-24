@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FE9C-28E5-2378-1472
+// uses-cert: stamp-file GOLD 24D5-9564-0F38-3529
 /// @file
 /// Layout of the DLS blocks as the chip delivers them (AN649 p.433-434,
 /// ETSI EN 300 401 7.4.5.2 and ETSI TS 102 980).

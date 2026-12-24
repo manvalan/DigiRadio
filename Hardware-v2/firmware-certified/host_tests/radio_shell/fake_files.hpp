@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 527C-AA0D-C701-1C91
+// uses-cert: stamp-file GOLD 05A8-EB8F-BF07-E9C4
 /// @file
 /// Fake files of the volume: one reader and one writer over a map in RAM.
 #pragma once
@@ -22,7 +22,7 @@ using storage::FsFileError;
 using Bytes = core::Size<core::bytes>;
 
 /// Failures a test makes the fake answer.
-// uses-cert: stamp GOLD 9FF8-FAA0-2661-59A4
+// uses-cert: stamp GOLD F48E-2E78-59EB-C1EB
 struct FileFailures {
     /// Answer of size().
     std::optional<FsFileError> size;
@@ -35,12 +35,12 @@ struct FileFailures {
 };
 
 /// The files by name; a commit makes the temporary file the named one.
-// uses-cert: stamp GOLD FA5E-D6FB-E23E-B0A7
+// uses-cert: stamp GOLD 52CA-628F-2946-E499
 class FakeFiles final : public storage::IFileReader,
                         public storage::IFileWriter {
 public:
     /// The size of the file, or the failure set.
-    // uses-cert: stamp GOLD C26A-CBB9-61F7-7E5E
+    // uses-cert: stamp GOLD 9A9D-2867-7F5F-41A8
     [[nodiscard]] std::expected<std::optional<Bytes>, FsFileError> size(
         const storage::FileName& name) const override
     {
@@ -55,7 +55,7 @@ public:
     }
 
     /// Copies from offset on, or the failure set.
-    // uses-cert: stamp GOLD C865-2E54-1F1F-831D
+    // uses-cert: stamp GOLD B21F-157A-9979-0B2A
     [[nodiscard]] std::expected<Bytes, FsFileError> readAt(
         const storage::FileName& name, Bytes offset,
         std::span<std::uint8_t> out) const override
@@ -68,7 +68,7 @@ public:
     }
 
     /// Copies the bytes from offset on into out.
-    // uses-cert: stamp GOLD 699D-C517-82C2-F42D
+    // uses-cert: stamp GOLD CF7D-D2DB-A430-5BBB
     [[nodiscard]] static Bytes copyFrom(
         const std::vector<std::uint8_t>& bytes, Bytes offset,
         std::span<std::uint8_t> out)
@@ -81,7 +81,7 @@ public:
     }
 
     /// Opens the temporary file, or the failure set.
-    // uses-cert: stamp GOLD 0CF3-D585-891E-238D
+    // uses-cert: stamp GOLD AAC2-8F01-C214-0B07
     [[nodiscard]] std::expected<void, FsFileError> begin(
         const storage::FileName& name, Bytes total) override
     {
@@ -96,7 +96,7 @@ public:
     }
 
     /// Adds to the temporary file.
-    // uses-cert: stamp GOLD 81D8-DC2C-A7A8-465C
+    // uses-cert: stamp GOLD CBB7-6A42-63AD-6285
     [[nodiscard]] std::expected<void, FsFileError> append(
         std::span<const std::uint8_t> data) override
     {
@@ -105,7 +105,7 @@ public:
     }
 
     /// Renames the temporary file over the named one, or the failure set.
-    // uses-cert: stamp GOLD 44D6-5684-638E-3DC6
+    // uses-cert: stamp GOLD 2680-8C8A-8094-2F07
     [[nodiscard]] std::expected<void, FsFileError> commit() override
     {
         if (fail.commit) {
@@ -117,7 +117,7 @@ public:
     }
 
     /// Drops the temporary file.
-    // uses-cert: stamp GOLD FBA0-5F82-D798-0212
+    // uses-cert: stamp GOLD 8F8B-21D3-B62D-1F91
     void abort() noexcept override
     {
         ++aborts;
@@ -125,7 +125,7 @@ public:
     }
 
     /// Bytes of a count.
-    // uses-cert: stamp GOLD 9068-A098-F2DC-25AD
+    // uses-cert: stamp GOLD AD95-0AC3-ADEE-DB10
     [[nodiscard]] static Bytes bytesOf(std::size_t count)
     {
         return Bytes{static_cast<Bytes::Rep>(count)};

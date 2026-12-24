@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7F5D-0C8D-CD26-0356
+// uses-cert: stamp-file GOLD DA22-BBB4-DB6F-6336
 /// @file
 /// The image file on U3, read through the file port as an image store.
 #pragma once
@@ -17,7 +17,7 @@ namespace radio_shell {
 
 /// Offsets of the store are offsets in the file. Safe between tasks as its
 /// reader is; it never waits for a format.
-// uses-cert: stamp GOLD D5A5-E841-250D-6F8A
+// uses-cert: stamp GOLD F27C-0E67-8827-DB2D
 class U3ImageFile final : public radio::IU3Store {
 public:
     /// The reader must outlive the file.

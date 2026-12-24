@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F809-6AF5-D4AF-CFF9
+// uses-cert: stamp-file GOLD 60E8-C2CB-C592-30E5
 /// @file
 /// Values of the pairing window of the BT1058.
 #pragma once

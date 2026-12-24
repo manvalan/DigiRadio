@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 62DF-1EFC-9D6E-5C38
+// uses-cert: stamp-file GOLD 3B23-47E9-6CBE-A216
 /// @file
 /// Volume of the services over the DSP task.
 
@@ -25,7 +25,7 @@ constexpr std::array kTimeoutCauses{
     dsp::DspError::Timeout, dsp::DspError::OutcomeUnknown};
 
 /// What the services are told about a failed command.
-// uses-cert: stamp GOLD 7171-547C-A416-2CA1
+// uses-cert: stamp GOLD 0B3B-AA94-073C-8831
 svc::VolumeError volumeErrorOf(dsp::DspError cause)
 {
     if (std::ranges::contains(kNotReadyCauses, cause)) {
@@ -37,7 +37,7 @@ svc::VolumeError volumeErrorOf(dsp::DspError cause)
 }
 
 /// The level in dB, the unit of the volume command.
-// uses-cert: stamp GOLD 013B-94FF-E6E9-7C03
+// uses-cert: stamp GOLD 4C4B-0C4B-30EF-F00C
 double decibelsOf(core::VolumeLevel volume)
 {
     using Tenth = core::ddB::Scale;
@@ -47,7 +47,7 @@ double decibelsOf(core::VolumeLevel volume)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 42E4-863C-999B-9291
+// uses-cert: stamp GOLD E755-A099-E61F-38D2
 std::expected<void, svc::VolumeError> VolumeAdapter::setVolume(
     core::VolumeLevel volume)
 {

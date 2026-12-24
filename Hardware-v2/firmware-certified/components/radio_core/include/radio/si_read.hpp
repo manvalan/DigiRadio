@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5174-35F0-5A68-93F5
+// uses-cert: stamp-file GOLD 2F64-3C4F-A3AB-FF0C
 /// @file
 /// One read of the Si4684 over SPI, parsed.
 #pragma once

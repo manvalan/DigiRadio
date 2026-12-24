@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E3D7-AC56-3D2E-12F9
+// uses-cert: stamp-file GOLD 5A37-0422-202E-2C9D
 /// @file
 /// Time to empty or to full, from the charge and the rate of the gauge.
 #pragma once
@@ -21,7 +21,7 @@ enum class RuntimeKind : std::uint8_t {
 };
 
 /// One estimate of the time left.
-// uses-cert: stamp GOLD F4A0-C63A-33FA-5C5D
+// uses-cert: stamp GOLD 92BB-40AF-64B8-88F0
 struct BatteryRuntime {
     /// What it counts down to.
     RuntimeKind kind;

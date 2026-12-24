@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 08B4-725D-2D0A-12B9
+// uses-cert: stamp-file GOLD 62A5-DD8E-B348-7D64
 /// @file
 /// Bytes of the FM commands of the Si4684.
 #pragma once

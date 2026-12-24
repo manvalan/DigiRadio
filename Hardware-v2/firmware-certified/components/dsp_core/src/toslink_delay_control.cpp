@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8446-5024-2EE8-E706
+// uses-cert: stamp-file GOLD 0180-1A54-51D4-06DD
 /// @file
 /// Delay of the TOSLINK output.
 
@@ -8,7 +8,7 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD C3E1-9A70-8CA8-FF5E
+// uses-cert: stamp GOLD E8DC-4BBC-A24D-6B57
 std::expected<void, DspError> ToslinkDelayControl::set(ToslinkDelay delay)
 {
     return silent_.run([this, delay] {

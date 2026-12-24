@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 871F-DE11-E69F-2B59
+// uses-cert: stamp-file GOLD F90C-E224-14CA-F2ED
 /// @file
 /// Members of the "store" object, in the order the card shows them.
 
@@ -19,7 +19,7 @@ namespace radio_health {
 namespace {
 
 /// The CRC as the card shows it.
-// uses-cert: stamp GOLD C219-E884-E5C1-01F1
+// uses-cert: stamp GOLD CBD1-C6D0-A612-FD0F
 std::string crcText(std::uint32_t crc)
 {
     std::array<char, kCrcTextSize> text{};
@@ -29,7 +29,7 @@ std::string crcText(std::uint32_t crc)
 }
 
 /// The identity of one image, marked when its CRC differs.
-// uses-cert: stamp GOLD CC0C-BB1F-3854-43F8
+// uses-cert: stamp GOLD 442E-B642-6D33-6776
 std::string renderImage(const radio::ImageReport& image)
 {
     boot::JsonObjectBuilder json;
@@ -43,7 +43,7 @@ std::string renderImage(const radio::ImageReport& image)
 }
 
 /// Writes the copy in use and, for the internal one, why.
-// uses-cert: stamp GOLD 3244-5FB7-8174-1A99
+// uses-cert: stamp GOLD 7603-75B0-77D9-57AB
 void addSource(boot::JsonObjectBuilder& json,
                const radio::SourceChoice& source)
 {
@@ -57,7 +57,7 @@ void addSource(boot::JsonObjectBuilder& json,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 7643-E345-75B3-D828
+// uses-cert: stamp GOLD 7CF7-1E13-3594-310F
 std::string renderStoreMember(const radio::ImagesReport& images)
 {
     const radio::StoreReport& store = images.store;

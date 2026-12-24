@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 02D7-3FAF-368A-EFB6
+// uses-cert: stamp-file GOLD 962C-D687-E6B5-657A
 /// @file
 /// Identity, stack and priority of the confirm task.
 #pragma once

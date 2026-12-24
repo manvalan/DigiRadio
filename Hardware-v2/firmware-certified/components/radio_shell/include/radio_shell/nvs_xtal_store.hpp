@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4037-AF55-9F3B-1B5C
+// uses-cert: stamp-file GOLD 95BB-56E4-C820-FDFC
 /// @file
 /// The crystal record of this firmware, in NVS.
 #pragma once
@@ -13,7 +13,7 @@ namespace radio_shell {
 
 /// Record "xtal" of the namespace dr_radio. A missing key reads Absent, a
 /// record that does not decode Corrupt and a failed access Unreadable.
-// uses-cert: stamp GOLD BB65-9B44-0638-88F4
+// uses-cert: stamp GOLD 9540-18F9-E44C-7583
 class NvsXtalStore final : public radio::IXtalStore {
 public:
     /// The seam must outlive the store.

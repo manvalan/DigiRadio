@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 67FD-C8E4-9F0C-0FC4
+// uses-cert: stamp-file GOLD 15B7-216D-EB5D-538E
 /// @file
 /// Limits of the sound presets. Values only: no function lives here.
 #pragma once
@@ -24,7 +24,7 @@ constexpr std::size_t kMaxPresetNameBytes = 15;
 constexpr char kDeleteCharacter = '\x7f';
 
 /// Numbers of the user slots.
-// uses-cert: stamp GOLD A9FB-8E75-2756-39BA
+// uses-cert: stamp GOLD 2B0B-25B7-20EF-F214
 struct UserSlotRange {
     /// First slot.
     static constexpr std::uint8_t kMin = 0;
@@ -33,7 +33,7 @@ struct UserSlotRange {
 };
 
 /// Gain of one equalizer band of a preset, in dB.
-// uses-cert: stamp GOLD 9D12-0794-C04A-873C
+// uses-cert: stamp GOLD 37BA-43BA-80AD-738E
 struct PresetGainRange {
     /// Largest cut.
     static constexpr double kMin = -12;

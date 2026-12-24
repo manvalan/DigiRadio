@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 606D-3888-859E-37C6
+// uses-cert: stamp-file GOLD EA56-7A11-36C6-9560
 /// @file
 /// Status and code of each answer of the password endpoint.
 
@@ -19,7 +19,7 @@ namespace ble_maint {
 namespace {
 
 /// Status and code of one answer.
-// uses-cert: stamp GOLD 1041-F434-7C0F-129E
+// uses-cert: stamp GOLD 9E0F-44FF-8E81-4B1D
 struct AnswerText {
     boot::HttpStatus status;
     std::string_view code;
@@ -43,7 +43,7 @@ constexpr auto kAnswerTexts = std::to_array<AnswerText>({
 
 }  // namespace
 
-// uses-cert: stamp GOLD 17D7-820E-6577-FB35
+// uses-cert: stamp GOLD F430-6966-068C-D548
 boot::HttpResponse answerResponse(PasswordAnswer answer)
 {
     const AnswerText& text = kAnswerTexts[static_cast<std::size_t>(answer)];
@@ -54,7 +54,7 @@ boot::HttpResponse answerResponse(PasswordAnswer answer)
     return boot::HttpResponse{text.status, json.str()};
 }
 
-// uses-cert: stamp GOLD F210-3D7D-FAC8-1122
+// uses-cert: stamp GOLD 1DC0-740A-0EC3-1637
 boot::HttpResponse waitResponse(core::Delay<core::ms> wait)
 {
     constexpr std::int64_t kLargest =

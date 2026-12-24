@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9BB8-EF32-A289-05D6
+// uses-cert: stamp-file GOLD E532-794D-0907-B352
 /// @file
 /// Network stack: the netif first, then the event loop.
 
@@ -12,7 +12,7 @@ namespace boot_shell {
 namespace {
 
 /// The outcome of one start step: a step already done is a success.
-// uses-cert: stamp GOLD C00B-8469-9A09-72E6
+// uses-cert: stamp GOLD 9ADA-BA68-5F0E-4F2E
 std::expected<void, boot::BootError> stepOutcome(EspResult<void> step) noexcept
 {
     if (step || step.error() == kEspErrInvalidState) {
@@ -23,10 +23,10 @@ std::expected<void, boot::BootError> stepOutcome(EspResult<void> step) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 4857-540B-561A-5B1D
+// uses-cert: stamp GOLD D665-FA3B-F699-7BA1
 NetworkStack::NetworkStack(IEspNetifApi& api) noexcept : api_(api) {}
 
-// uses-cert: stamp GOLD 95EA-4712-58FE-FB2D
+// uses-cert: stamp GOLD E5DF-91FD-EDB0-2F04
 std::expected<void, boot::BootError> NetworkStack::start()
 {
     if (started_) {

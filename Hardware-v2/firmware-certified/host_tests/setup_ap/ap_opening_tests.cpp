@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F4BF-FE2E-ABF1-1D3F
+// uses-cert: stamp-file GOLD 9A52-86BA-82C3-662F
 /// @file
 /// When the access point opens.
 
@@ -11,14 +11,14 @@ namespace {
 using setup_ap::ApCommand;
 using namespace setup_ap_test;
 
-// uses-cert: stamp GOLD DE20-3673-AB8F-5CC7
+// uses-cert: stamp GOLD 393B-C4C8-A111-9D10
 TEST(ApOpeningTest, OpensAtOnceWhenNothingIsStored)
 {
     PolicyRig rig;
     EXPECT_EQ(rig.closed(kStart, kUnset), ApCommand::Open);
 }
 
-// uses-cert: stamp GOLD D58C-C74F-7F96-A43A
+// uses-cert: stamp GOLD 4EA7-FCE9-DE01-4E5B
 TEST(ApOpeningTest, WaitsTheWholeDelayWhenCredentialsAreStored)
 {
     PolicyRig rig;
@@ -27,7 +27,7 @@ TEST(ApOpeningTest, WaitsTheWholeDelayWhenCredentialsAreStored)
     EXPECT_EQ(rig.closed(kOpenDue, kLost), ApCommand::Open);
 }
 
-// uses-cert: stamp GOLD A41B-4057-0184-7D8E
+// uses-cert: stamp GOLD 5524-E093-8C79-D55C
 TEST(ApOpeningTest, CountsAgainFromTheLastLoss)
 {
     PolicyRig rig;
@@ -38,7 +38,7 @@ TEST(ApOpeningTest, CountsAgainFromTheLastLoss)
     EXPECT_EQ(rig.closed(kSecondDue, kLost), ApCommand::Open);
 }
 
-// uses-cert: stamp GOLD D154-D2FA-588A-578C
+// uses-cert: stamp GOLD 7C9D-D005-BC89-CBE7
 TEST(ApOpeningTest, NeverOpensOnAConnectedRadio)
 {
     PolicyRig rig;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0602-FCED-E4F7-4A29
+// uses-cert: stamp-file GOLD EE83-BEEE-8F7B-86B6
 /// @file
 /// Splits one SigmaStudio+ transfer into the transfers the chip takes.
 
@@ -13,7 +13,7 @@ namespace dsp {
 namespace {
 
 /// The transfer cut into pieces of at most `most` bytes.
-// uses-cert: stamp GOLD B86A-B42D-006E-E42B
+// uses-cert: stamp GOLD 8533-63B2-91AA-17D7
 std::vector<BusBlock> cut(AdauAddress first, ByteCount size, ByteCount most)
 {
     std::vector<BusBlock> blocks;
@@ -28,13 +28,13 @@ std::vector<BusBlock> cut(AdauAddress first, ByteCount size, ByteCount most)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 5134-ED1C-7199-4821
+// uses-cert: stamp GOLD B52A-BA12-6B49-4248
 std::vector<BusBlock> blocksOf(AdauAddress first, ByteCount size)
 {
     return cut(first, size, ByteCount{kBlockMaxBytes});
 }
 
-// uses-cert: stamp GOLD 2258-00BE-DF5C-6CFF
+// uses-cert: stamp GOLD 320A-D912-7175-F8B2
 std::vector<BusBlock> safeloadGroupsOf(AdauAddress first, ByteCount size)
 {
     return cut(first, size, ByteCount{kSafeloadMaxWords * kCellBytes});

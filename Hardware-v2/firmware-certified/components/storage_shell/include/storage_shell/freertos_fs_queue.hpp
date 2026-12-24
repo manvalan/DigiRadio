@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0268-A64F-6986-13A4
+// uses-cert: stamp-file GOLD D95C-1755-37DA-C59D
 /// @file
 /// The queue of the fs task over FreeRTOS. Compiled for the target only.
 #pragma once
@@ -11,7 +11,7 @@
 namespace storage_shell {
 
 /// IFsJobQueue on a FreeRTOS queue. It lives as long as the board.
-// uses-cert: stamp GOLD 9F01-1911-9601-35E0
+// uses-cert: stamp GOLD 363E-ED02-C94E-C07C
 class FreeRtosFsQueue final : public storage::IFsJobQueue {
 public:
     /// Creates the queue; without memory every push is refused.

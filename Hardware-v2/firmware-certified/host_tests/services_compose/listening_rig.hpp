@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 075A-7358-F220-278B
+// uses-cert: stamp-file GOLD 3D27-5FD0-F6B5-DA71
 /// @file
 /// Memory, selector and restore wired as main/ wires them, over fake ports.
 #pragma once
@@ -16,7 +16,7 @@
 namespace compose_test {
 
 /// The memory with the two views the selection needs of it and the supply.
-// uses-cert: stamp GOLD 4E03-8AEB-D1EE-4DD4
+// uses-cert: stamp GOLD 4320-C969-041E-3C9F
 struct RememberedRig {
     /// The NVS of the services.
     station_test::FakeKeyValueStore kv;
@@ -31,10 +31,10 @@ struct RememberedRig {
 };
 
 /// The restore over the real selector; the analog supply starts off.
-// uses-cert: stamp GOLD DBF1-19CD-B26B-E957
+// uses-cert: stamp GOLD 58DF-2BA6-650D-0DC1
 struct ListeningRig : RememberedRig {
     /// Switches the supply off before anything reads it.
-    // uses-cert: stamp GOLD 24B6-2044-C0C6-8B90
+    // uses-cert: stamp GOLD 30BE-7A6A-4A55-005F
     ListeningRig() { board.analog_.on = false; }
 
     /// Tuner of the restore; its log has the stations.

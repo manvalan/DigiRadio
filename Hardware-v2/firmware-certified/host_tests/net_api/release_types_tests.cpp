@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B42E-11D4-06F2-74EC
+// uses-cert: stamp-file GOLD C50E-4828-EB03-FFAA
 /// @file
 /// The checked values of a release.
 #include <gtest/gtest.h>
@@ -17,7 +17,7 @@ using api::SiteUrl;
 
 }  // namespace
 
-// uses-cert: stamp GOLD 9A25-3330-CA85-E648
+// uses-cert: stamp GOLD 12C2-2040-CF30-B988
 TEST(ImageDigest, SixtyFourLowercaseDigitsAreItsBytes)
 {
     const auto digest = ImageDigest::fromHex(api_test::kDigestHex);
@@ -26,7 +26,7 @@ TEST(ImageDigest, SixtyFourLowercaseDigitsAreItsBytes)
     EXPECT_EQ(digest->hex(), api_test::kDigestHex);
 }
 
-// uses-cert: stamp GOLD C722-33F4-51B3-9A9E
+// uses-cert: stamp GOLD E11B-9F32-DC54-2C64
 TEST(ImageDigest, TheBytesGiveTheSameDigestAsTheirText)
 {
     std::array<std::uint8_t, core::Sha256Tag::kLength> raw{};
@@ -38,7 +38,7 @@ TEST(ImageDigest, TheBytesGiveTheSameDigestAsTheirText)
     EXPECT_EQ(digest, ImageDigest::fromHex(api_test::kOtherDigestHex));
 }
 
-// uses-cert: stamp GOLD 9C33-CEEA-3495-4755
+// uses-cert: stamp GOLD 2FCF-D037-2C05-259C
 TEST(ImageDigest, AnyOtherTextIsNoDigest)
 {
     const std::string good{api_test::kDigestHex};
@@ -55,7 +55,7 @@ TEST(ImageDigest, AnyOtherTextIsNoDigest)
     }
 }
 
-// uses-cert: stamp GOLD DCF0-E7D5-B742-48D0
+// uses-cert: stamp GOLD 8F2E-3527-69A2-28CF
 TEST(PrintableName, OneToThirtyOnePrintableCharactersAreAName)
 {
     const std::string longest(api_test::kLongestReleaseName, 'v');
@@ -65,7 +65,7 @@ TEST(PrintableName, OneToThirtyOnePrintableCharactersAreAName)
     EXPECT_TRUE(ImageVersion::make("a b~").has_value());
 }
 
-// uses-cert: stamp GOLD CC37-A329-2581-291D
+// uses-cert: stamp GOLD 5277-2E3E-C7C1-2E4A
 TEST(PrintableName, EmptyLongerOrUnprintableTextIsNoName)
 {
     const std::string tooLong(api_test::kNameTooLong, 'v');
@@ -78,7 +78,7 @@ TEST(PrintableName, EmptyLongerOrUnprintableTextIsNoName)
     }
 }
 
-// uses-cert: stamp GOLD DE0B-52A4-1477-019C
+// uses-cert: stamp GOLD ACC5-1EA2-368A-B901
 TEST(BoardModel, TheOnlyBoardIsDigiRadioV2)
 {
     EXPECT_EQ(api::boardName(api::BoardModel::DigiRadioV2), "digiradio-v2");
@@ -87,7 +87,7 @@ TEST(BoardModel, TheOnlyBoardIsDigiRadioV2)
     EXPECT_FALSE(api::boardOfName("digiradio-v1").has_value());
 }
 
-// uses-cert: stamp GOLD 9E5E-EE68-5B92-5D3E
+// uses-cert: stamp GOLD 27A9-869C-225F-11AE
 TEST(SiteUrl, APathOfTheSiteIsAUrl)
 {
     const auto url =
@@ -99,7 +99,7 @@ TEST(SiteUrl, APathOfTheSiteIsAUrl)
     EXPECT_TRUE(SiteUrl::make("https://digiradio.michelebigi.it/").has_value());
 }
 
-// uses-cert: stamp GOLD 21B7-ED23-4C4B-CB05
+// uses-cert: stamp GOLD C38F-E759-DA35-F594
 TEST(SiteUrl, NoOtherHostSchemeUserOrPortCanBeBuilt)
 {
     for (const char* text :
@@ -113,7 +113,7 @@ TEST(SiteUrl, NoOtherHostSchemeUserOrPortCanBeBuilt)
     }
 }
 
-// uses-cert: stamp GOLD 06B6-D07E-A07F-37A4
+// uses-cert: stamp GOLD EFE2-99E5-8E0A-846A
 TEST(SiteUrl, APathThatCouldLeadElsewhereIsRefused)
 {
     for (const char* path :
@@ -124,7 +124,7 @@ TEST(SiteUrl, APathThatCouldLeadElsewhereIsRefused)
     }
 }
 
-// uses-cert: stamp GOLD E722-F63E-A436-3E9F
+// uses-cert: stamp GOLD BFDA-BECC-D8D2-BE6E
 TEST(SiteUrl, AReleaseFileLiesInTheReleaseFolder)
 {
     EXPECT_TRUE(SiteUrl::ofRelease(api_test::kImageUrl).has_value());

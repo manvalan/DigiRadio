@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 66C6-2A8E-73CD-088D
+// uses-cert: stamp-file GOLD 3FB5-5CE9-01E2-676B
 /// @file
 /// A station and a driver that record the order of their calls.
 #pragma once
@@ -14,7 +14,7 @@
 namespace setup_ap_test {
 
 /// The calls made, and the ones that must fail.
-// uses-cert: stamp GOLD CE1B-795A-61BB-BA48
+// uses-cert: stamp GOLD CD53-3D4A-2829-613F
 struct CallLog {
     /// Names of the calls, in order.
     std::vector<std::string> calls;
@@ -22,7 +22,7 @@ struct CallLog {
     std::set<std::string> failing;
 
     /// Records the call and tells whether it succeeds.
-    // uses-cert: stamp GOLD 1FE3-6C1A-D0F1-5A26
+    // uses-cert: stamp GOLD 240B-17DD-B578-FFF0
     bool record(const std::string& call)
     {
         calls.push_back(call);
@@ -31,15 +31,15 @@ struct CallLog {
 };
 
 /// A station that records its start.
-// uses-cert: stamp GOLD 2EC3-1927-1948-DBFF
+// uses-cert: stamp GOLD 19F1-E08C-27C5-6582
 class FakeStationRadio final : public boot::IStationRadio {
 public:
     /// Writes into the log, which must outlive the station.
-    // uses-cert: stamp GOLD CBBB-9343-C3F8-4EA1
+    // uses-cert: stamp GOLD 8F1B-66AA-B6D9-EAAC
     explicit FakeStationRadio(CallLog& log) : log_(log) {}
 
     /// Records "station".
-    // uses-cert: stamp GOLD AD10-DD67-FA0B-3540
+    // uses-cert: stamp GOLD 8608-9B92-5940-3D5B
     std::expected<void, boot::BootError> ensureStarted() override
     {
         if (!log_.record("station")) {
@@ -53,36 +53,36 @@ private:
 };
 
 /// A driver that records its calls.
-// uses-cert: stamp GOLD AD14-35A4-1E02-564A
+// uses-cert: stamp GOLD 0FF6-E6F9-7413-4EE2
 class FakeSoftApApi final : public setup_ap_shell::IEspSoftApApi {
 public:
     /// Writes into the log, which must outlive the driver.
-    // uses-cert: stamp GOLD 77B4-34AB-1BC1-7818
+    // uses-cert: stamp GOLD E646-7A90-FBB9-B19F
     explicit FakeSoftApApi(CallLog& log) : log_(log) {}
 
     /// Records "interface".
-    // uses-cert: stamp GOLD A61F-E8A8-644B-4FCC
+    // uses-cert: stamp GOLD 3B1A-CA11-393F-C9A0
     boot_shell::EspResult<void> createInterface() override
     {
         return answer("interface");
     }
 
     /// Records "off".
-    // uses-cert: stamp GOLD EE53-7117-678A-7CA0
+    // uses-cert: stamp GOLD CB81-0834-5318-2D14
     boot_shell::EspResult<void> stopRadio() override
     {
         return answer("off");
     }
 
     /// Records "both".
-    // uses-cert: stamp GOLD 4C0A-B6B7-D28E-302E
+    // uses-cert: stamp GOLD 62D7-0714-C79C-7C28
     boot_shell::EspResult<void> enterAccessPointAndStation() override
     {
         return answer("both");
     }
 
     /// Records "configure" and the name.
-    // uses-cert: stamp GOLD 4BA6-AEAC-2CAA-4D0E
+    // uses-cert: stamp GOLD 2DAD-DB20-5B31-0EFA
     boot_shell::EspResult<void> configure(
         const setup_ap::ApConfig& config) override
     {
@@ -90,21 +90,21 @@ public:
     }
 
     /// Records "on".
-    // uses-cert: stamp GOLD A85F-45DA-A4EB-168E
+    // uses-cert: stamp GOLD C214-4E04-54A5-B0A7
     boot_shell::EspResult<void> startRadio() override
     {
         return answer("on");
     }
 
     /// Records "leave".
-    // uses-cert: stamp GOLD 796D-480E-19A7-0C9B
+    // uses-cert: stamp GOLD 644E-7A60-F058-03D2
     boot_shell::EspResult<void> leaveAccessPoint() override
     {
         return answer("leave");
     }
 
 private:
-    // uses-cert: stamp GOLD C1D2-5923-E465-C3E3
+    // uses-cert: stamp GOLD EA6E-C540-1FB9-2AB3
     boot_shell::EspResult<void> answer(const std::string& call)
     {
         if (!log_.record(call)) {

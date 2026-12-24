@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9047-9443-37EA-2CB2
+// uses-cert: stamp-file GOLD 9598-745E-5F55-CECC
 /// @file
 /// Sizes of the shell of the services.
 #pragma once

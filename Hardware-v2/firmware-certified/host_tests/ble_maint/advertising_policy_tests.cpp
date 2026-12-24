@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E294-7A68-D6D8-BB70
+// uses-cert: stamp-file GOLD 0A91-078A-55B2-E1FF
 /// @file
 /// Host tests of the advertising policy: when the maintenance BLE advertises.
 
@@ -19,7 +19,7 @@ using ble_maint::PasswordState;
 
 }  // namespace
 
-// uses-cert: stamp GOLD 87A3-DBD6-A7D2-C7F9
+// uses-cert: stamp GOLD 7192-4F75-7FC4-7A6F
 TEST(AdvertisingPolicy, AbsentPasswordNeverAdvertisesWhateverTheLink)
 {
     const AdvertisingPolicy policy;
@@ -29,7 +29,7 @@ TEST(AdvertisingPolicy, AbsentPasswordNeverAdvertisesWhateverTheLink)
               AdvertisingMode::Off);
 }
 
-// uses-cert: stamp GOLD 1688-4C49-096E-DC6E
+// uses-cert: stamp GOLD 71C4-2DDB-526A-B755
 TEST(AdvertisingPolicy, PresentPasswordWithWifiUpAdvertisesSlowly)
 {
     const AdvertisingPolicy policy;
@@ -37,7 +37,7 @@ TEST(AdvertisingPolicy, PresentPasswordWithWifiUpAdvertisesSlowly)
               AdvertisingMode::Slow);
 }
 
-// uses-cert: stamp GOLD CEB4-67B5-76F3-C521
+// uses-cert: stamp GOLD E774-7AEA-19D0-1B9A
 TEST(AdvertisingPolicy, PresentPasswordWithWifiDownAdvertisesFast)
 {
     const AdvertisingPolicy policy;
@@ -45,7 +45,7 @@ TEST(AdvertisingPolicy, PresentPasswordWithWifiDownAdvertisesFast)
               AdvertisingMode::Fast);
 }
 
-// uses-cert: stamp GOLD 509D-DD4D-0ECC-823F
+// uses-cert: stamp GOLD 2BBE-ACD0-286F-61F0
 TEST(AdvertisingPolicy, EachModeHasItsInterval)
 {
     const AdvertisingPolicy policy;
@@ -54,7 +54,7 @@ TEST(AdvertisingPolicy, EachModeHasItsInterval)
     EXPECT_EQ(policy.interval(AdvertisingMode::Fast), kAdvFastInterval);
 }
 
-// uses-cert: stamp GOLD 5754-7501-813F-B4F0
+// uses-cert: stamp GOLD 33AC-CDF9-E5D3-D180
 TEST(AdvertisingPolicy, OffIsSilentAndFastIsFasterThanSlow)
 {
     EXPECT_EQ(kAdvOffInterval, core::Delay<core::ms>{0});

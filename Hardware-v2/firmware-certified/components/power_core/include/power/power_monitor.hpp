@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 71E5-C00A-5015-CA5D
+// uses-cert: stamp-file GOLD 5266-2715-02F0-6D6F
 /// @file
 /// Periodic status of the charger, the gauge and the alert line.
 #pragma once
@@ -20,12 +20,12 @@ namespace power {
 /// Keeps the last PowerStatus. The chips are read at most once per
 /// kPowerPoll; the alert line is sampled on every poll, because its
 /// debounce needs samples much closer than that.
-// uses-cert: stamp GOLD 63FD-1A4B-DF8D-30E7
+// uses-cert: stamp GOLD CFD7-BA1A-4062-FB86
 class PowerMonitor {
 public:
     /// Watches the three parts and drives the charge without reading them
     /// yet.
-    // uses-cert: stamp GOLD D66C-E209-E505-6E34
+    // uses-cert: stamp GOLD C893-1551-0972-04AD
     PowerMonitor(Bq25896& charger, GaugeKeeper& gauge, PowerAlert& alert,
                  ChargeKeeper& keeper) noexcept
         : charger_{charger}, gauge_{gauge}, alert_{alert}, keeper_{keeper}
@@ -56,7 +56,7 @@ private:
     };
 
     /// When the chips were read last and what that gave.
-    // uses-cert: stamp GOLD 8420-2601-562D-A9F0
+    // uses-cert: stamp GOLD 0F56-16EA-AC91-E42B
     struct Round {
         /// Clock reading; empty before the first one.
         std::optional<std::uint32_t> atMs;

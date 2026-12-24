@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 723E-F567-3368-B4AC
+// uses-cert: stamp-file GOLD 95B0-6C20-C868-E9F2
 /// @file
 /// Host tests of the beating pause: the longest silence of a cold tune.
 
@@ -30,23 +30,23 @@ constexpr auto kWatchdogMs =
 constexpr auto kSilenceBudgetMs = kWatchdogMs / 2;
 
 /// Watchdog that keeps the longest silence.
-// uses-cert: stamp GOLD 0089-814F-967B-DB8C
+// uses-cert: stamp GOLD 1538-CCE3-98E0-675F
 class GapAlive final : public radio::IAlive {
 public:
-    // uses-cert: stamp GOLD D226-B4F0-8482-EEBA
+    // uses-cert: stamp GOLD 334D-BCEC-EFA2-87D1
     explicit GapAlive(const core::IMonotonicClock& clock) noexcept
         : clock_(clock)
     {
     }
 
-    // uses-cert: stamp GOLD BD53-990C-9324-0B65
+    // uses-cert: stamp GOLD 02CC-1BE5-EB89-4BF0
     void beat() override
     {
         longest_ = std::max(longest_, nowMs() - last_);
         last_ = nowMs();
     }
 
-    // uses-cert: stamp GOLD 44F2-C218-A148-A261
+    // uses-cert: stamp GOLD 24A0-8991-CBBF-2099
     [[nodiscard]] std::uint64_t longestMs() const noexcept
     {
         return longest_;
@@ -54,7 +54,7 @@ public:
 
 private:
     /// Milliseconds since the boot, as the clock reads them.
-    // uses-cert: stamp GOLD 580B-30D2-41C0-5352
+    // uses-cert: stamp GOLD 3B77-C4E0-F98A-7817
     [[nodiscard]] std::uint64_t nowMs() const
     {
         return static_cast<std::uint64_t>(
@@ -67,9 +67,9 @@ private:
 };
 
 /// RSTB and the chip behind the analog gates.
-// uses-cert: stamp GOLD 792F-F03F-FC7A-1730
+// uses-cert: stamp GOLD D0C2-D2AF-E3BD-C47E
 struct BootLines {
-    // uses-cert: stamp GOLD AA17-4CC2-9153-47E7
+    // uses-cert: stamp GOLD CB94-166C-3DE4-19C6
     BootLines(radio_test::Bench& bench,
               radio_test::ServiceChip& chip,
               const radio::IAnalogState& analog)
@@ -82,9 +82,9 @@ struct BootLines {
 };
 
 /// The waits of the chip, each of them beating.
-// uses-cert: stamp GOLD D6F3-3B8C-8433-9F7A
+// uses-cert: stamp GOLD 9530-D16B-C0D6-307F
 struct BeatingPause {
-    // uses-cert: stamp GOLD BF1A-8D69-C9C4-4F36
+    // uses-cert: stamp GOLD B87A-F8A5-79FB-A992
     explicit BeatingPause(radio_test::Bench& bench) noexcept
         : alive(bench.time),
           journalDelay(bench.time, bench.journal),
@@ -98,9 +98,9 @@ struct BeatingPause {
 };
 
 /// The lines and the transport, with every wait beating.
-// uses-cert: stamp GOLD 4792-B8DE-1B44-B71D
+// uses-cert: stamp GOLD 4F5D-8EF5-EA2E-7118
 struct BeatingWires {
-    // uses-cert: stamp GOLD 955E-B18D-B460-6F10
+    // uses-cert: stamp GOLD F12A-FFD8-1D63-FB5B
     BeatingWires(radio_test::Bench& bench,
                  radio_test::ServiceChip& chip,
                  const radio::IAnalogState& analog)
@@ -122,7 +122,7 @@ struct BeatingWires {
 };
 
 /// A service whose waits beat, on a chip the test can hold back.
-// uses-cert: stamp GOLD 6FE8-237B-1E96-4B01
+// uses-cert: stamp GOLD 9023-F05D-D288-BB0F
 struct ColdTune {
     radio_test::Bench bench;
     radio_test::ServiceChip chip{bench.chip};
@@ -143,7 +143,7 @@ struct ColdTune {
                                   {seams.scans.box, bench.time}}}};
 };
 
-// uses-cert: stamp GOLD 484B-49D2-E27B-63B1
+// uses-cert: stamp GOLD 362D-1266-61A1-04AF
 TEST(BeatingDelay, WaitsThenBeats)
 {
     FakeRadioTime time;
@@ -154,7 +154,7 @@ TEST(BeatingDelay, WaitsThenBeats)
     EXPECT_EQ(alive.longestMs(), radio_test::kPauseMs);
 }
 
-// uses-cert: stamp GOLD 966B-CAE9-B9C6-A7D4
+// uses-cert: stamp GOLD 7C5A-51A1-3328-CD3D
 TEST(BeatingDelay, AColdDabTuneNeverStaysSilentForHalfTheTimeout)
 {
     ColdTune rig;
@@ -167,7 +167,7 @@ TEST(BeatingDelay, AColdDabTuneNeverStaysSilentForHalfTheTimeout)
     EXPECT_LT(rig.wires.pause.alive.longestMs(), kSilenceBudgetMs);
 }
 
-// uses-cert: stamp GOLD 8646-277C-003A-49B5
+// uses-cert: stamp GOLD F7AA-D7CD-BAF9-D04D
 TEST(BeatingDelay, ACrystalMeasureBeatsDuringItsWaits)
 {
     ColdTune rig;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 27A7-7178-EF46-5F27
+// uses-cert: stamp-file GOLD 73B4-9DA2-E55A-7842
 /// @file
 /// JSON of the alternate frequency following and of the signal quality.
 #pragma once

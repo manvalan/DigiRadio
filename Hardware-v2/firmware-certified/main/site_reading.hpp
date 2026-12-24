@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B4F2-33A3-CC2D-26B4
+// uses-cert: stamp-file GOLD D785-4436-028E-F31A
 /// @file
 /// Composition of the read of the release site.
 #pragma once
@@ -13,7 +13,7 @@ namespace firmware {
 
 /// The approval of the release site: the HTTPS client, the bounded fetch, the
 /// manifest verdict and the job that reads it on the long worker.
-// uses-cert: stamp GOLD AF79-1221-C1FC-FE9A
+// uses-cert: stamp GOLD 3A53-0F99-7858-7424
 struct SiteReading {
     /// Builds the reading over the board clock, which times its deadline,
     /// and the running image the site is asked about.

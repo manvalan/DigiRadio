@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 471E-93DE-B0A2-F98E
+// uses-cert: stamp-file GOLD 08E1-111A-0ADE-EC55
 /// @file
 /// What the RDS of the tuned FM station says, as the scan asks it. The RDS
 /// receiver implements it.
@@ -22,7 +22,7 @@ enum class RdsPresence : std::uint8_t {
 };
 
 /// RDS of the station tuned now.
-// uses-cert: stamp GOLD AD48-6904-A928-EB92
+// uses-cert: stamp GOLD 89CE-C24B-F10E-4259
 class IStationIdentity {
 public:
     /// Lets the concrete source release its resources.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DED0-C7B6-090C-EF9C
+// uses-cert: stamp-file GOLD BBD0-F6F0-55E9-03BB
 /// @file
 /// Source of the time of the network.
 #pragma once
@@ -19,7 +19,7 @@ enum class SntpState : std::uint8_t { Stopped, Running, Failed };
 
 /// Keeps the last time the SNTP client gave. Every method may be called from
 /// any task; start() from one task at a time.
-// uses-cert: stamp GOLD 0493-66E7-9D30-D0D7
+// uses-cert: stamp GOLD 96C3-EECF-8747-C2BF
 class SntpTimeSource final : public svc::ITimeSource, public ISntpListener {
 public:
     /// The client and the monotonic clock must outlive the source.

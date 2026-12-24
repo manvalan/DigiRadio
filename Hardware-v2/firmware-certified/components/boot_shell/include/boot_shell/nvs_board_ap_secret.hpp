@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AFE1-48E4-9EC5-4A27
+// uses-cert: stamp-file GOLD BF9C-FBD5-5902-97CC
 /// @file
 /// The access point passphrase of the board, kept in NVS.
 #pragma once
@@ -11,7 +11,7 @@
 namespace boot_shell {
 
 /// Keeps the passphrase as a blob of its own namespace.
-// uses-cert: stamp GOLD 6BB2-4C4B-53F2-2AAE
+// uses-cert: stamp GOLD 0489-5FB3-DDA3-0511
 class NvsBoardApSecret final : public boot::IBoardApSecret,
                                public boot::IBoardApSecretSink {
 public:

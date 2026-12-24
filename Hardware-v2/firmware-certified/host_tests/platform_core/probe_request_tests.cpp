@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 76B9-EA87-3649-BB7B
+// uses-cert: stamp-file GOLD 0B0C-9921-4CFB-9E08
 /// @file
 /// Host tests of the probe request parser.
 
@@ -17,7 +17,7 @@ using platform::ProbeFields;
 using platform::ProbeRequest;
 
 /// Whether the parser refuses the fields with BadArgument.
-// uses-cert: stamp GOLD 73A3-9EB8-DA2E-73F7
+// uses-cert: stamp GOLD 9B1B-7B5F-6772-D121
 bool isRefused(const ProbeFields& fields)
 {
     const auto request = ProbeRequest::parse(fields);
@@ -26,7 +26,7 @@ bool isRefused(const ProbeFields& fields)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 7D84-89BC-7ED8-40A0
+// uses-cert: stamp GOLD 200B-0041-4F64-9A95
 TEST(ProbeRequest, ValidFieldsGiveTheirValues)
 {
     const auto request = ProbeRequest::parse({"3", "1", "1"});
@@ -36,7 +36,7 @@ TEST(ProbeRequest, ValidFieldsGiveTheirValues)
     EXPECT_EQ(request->duration().value(), platform_test::kTestMin);
 }
 
-// uses-cert: stamp GOLD 196D-8B1D-74A9-CDA9
+// uses-cert: stamp GOLD 85B1-A02A-5F50-6BFB
 TEST(ProbeRequest, RefusesGpioThatIsNotAPlainDecimal)
 {
     for (const std::string_view gpio :
@@ -48,7 +48,7 @@ TEST(ProbeRequest, RefusesGpioThatIsNotAPlainDecimal)
     EXPECT_TRUE(isRefused({std::string_view{"3\0", 2}, "1", "1"}));
 }
 
-// uses-cert: stamp GOLD 224B-83B6-1A80-3BF6
+// uses-cert: stamp GOLD 1DA7-A366-9FAC-1A62
 TEST(ProbeRequest, RefusesPinsOutsideTheAllowedList)
 {
     EXPECT_TRUE(isRefused({"19", "1", "1"}));
@@ -56,7 +56,7 @@ TEST(ProbeRequest, RefusesPinsOutsideTheAllowedList)
     EXPECT_TRUE(isRefused({"4", "1", "1"}));
 }
 
-// uses-cert: stamp GOLD AD70-98A6-C71D-9A5F
+// uses-cert: stamp GOLD 3E95-3DBD-2753-5B4D
 TEST(ProbeRequest, OnlyAllowedPinsAreProbeGpios)
 {
     EXPECT_TRUE(platform::isProbeGpio(platform_test::kTestGpio));
@@ -65,7 +65,7 @@ TEST(ProbeRequest, OnlyAllowedPinsAreProbeGpios)
     EXPECT_FALSE(platform::isProbeGpio(platform_test::kTestForbiddenGpio));
 }
 
-// uses-cert: stamp GOLD 1288-AA19-98F3-6DA5
+// uses-cert: stamp GOLD D1E3-DB96-3959-4ABA
 TEST(ProbeRequest, AcceptsBothLevelsAndNothingElse)
 {
     EXPECT_FALSE(isRefused({"3", "0", "1"}));
@@ -74,7 +74,7 @@ TEST(ProbeRequest, AcceptsBothLevelsAndNothingElse)
     }
 }
 
-// uses-cert: stamp GOLD 8C22-1F43-C1EC-824E
+// uses-cert: stamp GOLD 5822-FE32-7D5E-C872
 TEST(ProbeRequest, RefusesSecondsOutOfRange)
 {
     for (const std::string_view seconds :
@@ -83,7 +83,7 @@ TEST(ProbeRequest, RefusesSecondsOutOfRange)
     }
 }
 
-// uses-cert: stamp GOLD FA18-CEEE-6FCC-3B03
+// uses-cert: stamp GOLD 6B7A-6435-75C6-BFBE
 TEST(ProbeRequest, AcceptsTheLongestDuration)
 {
     const auto request = ProbeRequest::parse({"3", "1", "300"});

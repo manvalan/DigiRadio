@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6E37-D031-61AC-02B6
+// uses-cert: stamp-file GOLD F9F5-40F1-3D37-4597
 /// @file
 /// The mute of the audio output.
 
@@ -6,7 +6,7 @@
 
 namespace svc {
 
-// uses-cert: stamp GOLD B229-AB70-B082-DC99
+// uses-cert: stamp GOLD F60A-2BFC-2651-F087
 std::expected<void, SourceError> OutputGate::close()
 {
     if (!inStandby()) {
@@ -15,7 +15,7 @@ std::expected<void, SourceError> OutputGate::close()
     return mute_.mute();
 }
 
-// uses-cert: stamp GOLD E48D-A999-A1AA-A99E
+// uses-cert: stamp GOLD F749-3FA0-F334-1D13
 std::expected<void, SourceError> OutputGate::open()
 {
     if (inStandby()) {
@@ -29,7 +29,7 @@ std::expected<void, SourceError> OutputGate::open()
     return {};
 }
 
-// uses-cert: stamp GOLD 162D-7F3D-E926-B993
+// uses-cert: stamp GOLD F884-32CE-12B2-7829
 std::expected<void, SourceError> OutputGate::openIfLeftMuted()
 {
     if (sound_ != OutputSound::MaybeMuted) {
@@ -38,7 +38,7 @@ std::expected<void, SourceError> OutputGate::openIfLeftMuted()
     return open();
 }
 
-// uses-cert: stamp GOLD EB46-4F2F-E018-E056
+// uses-cert: stamp GOLD 5744-9F4C-7FA9-6F40
 void OutputGate::forgetStandby() noexcept
 {
     if (inStandby()) {

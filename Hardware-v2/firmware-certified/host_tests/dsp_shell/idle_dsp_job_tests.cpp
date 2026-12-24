@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DFBA-1CC6-3126-085D
+// uses-cert: stamp-file GOLD EC45-136C-EAA7-C6AB
 /// @file
 /// Host test of the job that does nothing.
 
@@ -8,7 +8,7 @@
 #include "dsp_shell/idle_dsp_job.hpp"
 
 /// A task with the idle job comes up and leaves the chip to the program.
-// uses-cert: stamp GOLD 1FB5-BD9C-E85D-9EE5
+// uses-cert: stamp GOLD 82C1-5487-908B-A177
 TEST(IdleDspJob, LeavesTheDspRunning)
 {
     dsp::test::TaskBench bench;

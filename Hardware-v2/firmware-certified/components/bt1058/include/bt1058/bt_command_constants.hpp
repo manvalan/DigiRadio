@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8CB2-86C6-A599-6E50
+// uses-cert: stamp-file GOLD E2D3-ABB8-7884-9765
 /// @file
 /// Member names and values of the JSON of the Bluetooth commands.
 #pragma once

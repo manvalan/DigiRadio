@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 147C-DF08-0DF0-9A22
+// uses-cert: stamp-file GOLD 59A4-C47E-F03F-0CD8
 /// @file
 /// Identity of a SPI flash as its JEDEC ID states it, and the diagnostic
 /// verdict that compares it with the part the board should carry.
@@ -15,7 +15,7 @@
 namespace storage {
 
 /// The three bytes that the Read Identification command answers.
-// uses-cert: stamp GOLD 82DA-7765-BF6D-57C0
+// uses-cert: stamp GOLD B150-AF00-73D7-0265
 struct JedecId {
     /// Manufacturer byte.
     std::uint8_t manufacturer;
@@ -43,7 +43,7 @@ enum class FlashPart : std::uint8_t {
 };
 
 /// One known part: the ID it answers, its name and its size.
-// uses-cert: stamp GOLD DED2-199C-0F85-B0D0
+// uses-cert: stamp GOLD C135-E2EB-EBB3-713A
 struct FlashIdEntry {
     /// Its JEDEC ID.
     JedecId id;
@@ -74,7 +74,7 @@ enum class FlashReason : std::uint8_t {
 };
 
 /// Verdict of the diagnostic and its reason.
-// uses-cert: stamp GOLD 09FF-99CA-02BF-BFAB
+// uses-cert: stamp GOLD D052-08F8-2374-858B
 struct FlashVerdict {
     /// Pass only for the wanted part.
     Verdict verdict;

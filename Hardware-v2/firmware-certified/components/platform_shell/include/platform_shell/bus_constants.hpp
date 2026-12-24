@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 295A-B27B-1C0A-2B00
+// uses-cert: stamp-file GOLD E217-FB80-3DA2-D2A1
 /// @file
 /// Settings of the buses the adapters drive. This file holds values only,
 /// so that every number has one name.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DF48-E46B-2FD9-ACE9
+// uses-cert: stamp-file GOLD 2083-BD3B-77F0-123D
 /// @file
 /// Host tests of the reading shared between tasks.
 
@@ -9,7 +9,7 @@
 #include "diag/reading_cell.hpp"
 #include "diag_test_constants.hpp"
 
-// uses-cert: stamp GOLD 4AC1-2287-4FF6-C507
+// uses-cert: stamp GOLD F1D8-CE63-86DA-A424
 TEST(ReadingCell, IsNotReadUntilSomethingIsPublished)
 {
     const diag::ReadingCell cell;
@@ -17,7 +17,7 @@ TEST(ReadingCell, IsNotReadUntilSomethingIsPublished)
     EXPECT_STREQ(cell.read().detail.data(), "not_read");
 }
 
-// uses-cert: stamp GOLD 590D-E321-BC02-209A
+// uses-cert: stamp GOLD 5047-3B97-7EA9-B49F
 TEST(ReadingCell, GivesTheLastPublishedReading)
 {
     diag::ReadingCell cell;
@@ -28,7 +28,7 @@ TEST(ReadingCell, GivesTheLastPublishedReading)
 }
 
 /// Run under ThreadSanitizer too: one task publishes while another reads.
-// uses-cert: stamp GOLD 4F7D-EBDA-E766-CD3C
+// uses-cert: stamp GOLD 4757-60D4-55FF-054F
 TEST(ReadingCell, IsReadWhileItIsPublished)
 {
     diag::ReadingCell cell;

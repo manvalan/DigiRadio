@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BC9F-BEA2-8008-9D21
+// uses-cert: stamp-file GOLD 1FF7-8CDD-D350-6229
 /// @file
 /// Which copy of the images of the chip a boot uses, and why.
 #pragma once
@@ -46,18 +46,18 @@ enum class FallbackReason : std::uint8_t {
 
 /// The copy in use. Only the internal copy carries a reason, so a choice
 /// of U3 with a reason cannot be built.
-// uses-cert: stamp GOLD 3545-BC29-F9E5-E691
+// uses-cert: stamp GOLD 0DBC-6894-A570-5B2B
 class SourceChoice {
 public:
     /// The images come from U3.
-    // uses-cert: stamp GOLD 2CAB-441B-01C5-EE16
+    // uses-cert: stamp GOLD 9A5D-A918-1A80-3F05
     [[nodiscard]] static constexpr SourceChoice u3() noexcept
     {
         return SourceChoice{ImageSourceKind::U3, std::nullopt};
     }
 
     /// The images come from the internal store, for this reason.
-    // uses-cert: stamp GOLD ED46-9A30-8902-103F
+    // uses-cert: stamp GOLD B151-9F1F-29FE-A2A7
     [[nodiscard]] static constexpr SourceChoice internal(
         FallbackReason why) noexcept
     {
@@ -65,14 +65,14 @@ public:
     }
 
     /// Where the images come from.
-    // uses-cert: stamp GOLD 1341-B2C2-E43D-D66E
+    // uses-cert: stamp GOLD 182A-2CDD-C470-F93D
     [[nodiscard]] constexpr ImageSourceKind kind() const noexcept
     {
         return kind_;
     }
 
     /// Why U3 is not used; empty when it is.
-    // uses-cert: stamp GOLD 5FE0-853C-7C1A-EEE1
+    // uses-cert: stamp GOLD 4071-7D5A-B5AC-47C5
     [[nodiscard]] constexpr std::optional<FallbackReason> reason()
         const noexcept
     {
@@ -83,7 +83,7 @@ public:
         noexcept = default;
 
 private:
-    // uses-cert: stamp GOLD 5601-7E84-344D-C742
+    // uses-cert: stamp GOLD 8637-2003-3344-9F92
     constexpr SourceChoice(ImageSourceKind kind,
                            std::optional<FallbackReason> why) noexcept
         : kind_{kind}, reason_{why}
@@ -95,7 +95,7 @@ private:
 };
 
 /// The copy in use and what its store holds.
-// uses-cert: stamp GOLD 5388-AEFE-6829-ACBE
+// uses-cert: stamp GOLD 82A7-6E5C-91DA-57E0
 struct ImagesReport {
     /// Where the images come from.
     SourceChoice source;

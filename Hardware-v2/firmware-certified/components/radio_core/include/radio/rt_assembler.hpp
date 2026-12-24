@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EE82-05B6-4569-9EEF
+// uses-cert: stamp-file GOLD 173D-DAE3-BA3A-C866
 /// @file
 /// The RadioText, from groups 2A and 2B.
 #pragma once
@@ -18,7 +18,7 @@ namespace radio {
 enum class RtChange : std::uint8_t { None, Restarted };
 
 /// Version and A/B flag of the text on air.
-// uses-cert: stamp GOLD 358F-2F8E-6D85-37F4
+// uses-cert: stamp GOLD 0069-EDC2-C347-9B57
 struct RtLayout {
     /// Characters per segment: 4 (2A) or 2 (2B).
     std::size_t width = 0;
@@ -30,7 +30,7 @@ struct RtLayout {
 };
 
 /// Puts the text together. A change of the A/B flag clears it (IEC 62106).
-// uses-cert: stamp GOLD CC9E-421B-87BB-60CF
+// uses-cert: stamp GOLD 5692-5DE9-BF35-0B40
 class RtAssembler {
 public:
     /// Takes the segment of a type 2 group; other groups are ignored.

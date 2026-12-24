@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E830-AB02-C977-0996
+// uses-cert: stamp-file GOLD D575-1633-9BC4-163E
 /// @file
 /// The length of a byte buffer as an amount of memory.
 #pragma once
@@ -10,7 +10,7 @@
 namespace platform {
 
 /// The number of bytes a buffer holds or a transfer moved.
-// uses-cert: stamp GOLD 8343-F560-0EE7-2F90
+// uses-cert: stamp GOLD BD9A-7692-3A90-DFE4
 [[nodiscard]] constexpr core::Size<core::bytes> byteCount(
     std::size_t count) noexcept
 {

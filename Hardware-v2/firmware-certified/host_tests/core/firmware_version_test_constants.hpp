@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A251-C291-752E-41C0
+// uses-cert: stamp-file GOLD 2351-E2C0-8746-DDA9
 /// @file
 /// Values used only by the tests of the firmware version.
 #pragma once

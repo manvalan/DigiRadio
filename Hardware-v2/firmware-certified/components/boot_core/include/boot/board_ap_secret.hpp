@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 07AE-3DC1-1B71-4EF6
+// uses-cert: stamp-file GOLD 5C0D-43F0-7792-D29D
 /// @file
 /// Port for the passphrase of the access point of this board.
 #pragma once
@@ -31,7 +31,7 @@ enum class ApSecretError : std::uint8_t {
 parseBoardApPassphrase(std::string_view text) noexcept;
 
 /// The secret written once for each board, and printed on its label.
-// uses-cert: stamp GOLD 71B6-C939-130B-6F65
+// uses-cert: stamp GOLD EE7F-0792-C109-56B2
 class IBoardApSecret {
 public:
     /// Lets the concrete source release its resources.
@@ -44,7 +44,7 @@ public:
 
 /// Where the secret of the board is written. Only the command that sets the
 /// password of the board writes it.
-// uses-cert: stamp GOLD 5B72-5637-E961-7745
+// uses-cert: stamp GOLD C08A-712C-3BF4-AE8A
 class IBoardApSecretSink {
 public:
     /// Lets the concrete sink release its resources.

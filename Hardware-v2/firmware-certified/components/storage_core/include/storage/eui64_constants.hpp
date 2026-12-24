@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 678A-F3F1-6C7C-FCA3
+// uses-cert: stamp-file GOLD 4C60-2B5A-5D8C-5861
 /// @file
 /// Sizes and text format of an EUI-64. This file holds values only.
 #pragma once

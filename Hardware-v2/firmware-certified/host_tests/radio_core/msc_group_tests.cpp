@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AF90-E79C-E6DE-F4DA
+// uses-cert: stamp-file GOLD 9B6B-9AD6-3147-CEAF
 /// @file
 /// Host tests of the MSC data groups.
 
@@ -13,14 +13,14 @@ namespace {
 
 using namespace radio_test;
 
-// uses-cert: stamp GOLD 7420-19F8-102A-A191
+// uses-cert: stamp GOLD DAAB-9930-AE71-25A9
 bool isRefused(const Octets& group)
 {
     return !radio::parseMscGroup(group).has_value();
 }
 
 /// A sound group with one byte changed, sealed again.
-// uses-cert: stamp GOLD 0873-47D8-ABA4-1A74
+// uses-cert: stamp GOLD E5C7-B7B9-F5D8-FC3B
 Octets resealed(std::size_t at, std::uint8_t value)
 {
     Octets group = unsealedOf({}, octetsOf("abc"));
@@ -28,7 +28,7 @@ Octets resealed(std::size_t at, std::uint8_t value)
     return sealed(group);
 }
 
-// uses-cert: stamp GOLD 3789-4617-5A4F-8AFB
+// uses-cert: stamp GOLD 9EE5-52AA-7B08-310A
 TEST(MscGroup, CrcMatchesTheKnownValue)
 {
     Octets bytes = octetsOf("123456789");
@@ -39,7 +39,7 @@ TEST(MscGroup, CrcMatchesTheKnownValue)
     EXPECT_FALSE(radio::mscCrcMatches(Octets{}));
 }
 
-// uses-cert: stamp GOLD 75EB-B030-A090-311A
+// uses-cert: stamp GOLD 45D4-60EF-FAE4-7CCE
 TEST(MscGroup, ReadsTheSessionAndTheSegment)
 {
     const Octets payload = octetsOf("abc");
@@ -54,7 +54,7 @@ TEST(MscGroup, ReadsTheSessionAndTheSegment)
     EXPECT_TRUE(std::ranges::equal(group->segment, payload));
 }
 
-// uses-cert: stamp GOLD FF3D-CA09-2747-B9E4
+// uses-cert: stamp GOLD 9364-9FEB-6B2A-733D
 TEST(MscGroup, ReadsAHeaderGroupWithExtension)
 {
     const Octets bytes = groupOf(
@@ -69,7 +69,7 @@ TEST(MscGroup, ReadsAHeaderGroupWithExtension)
     EXPECT_EQ(group->segment.size(), 1U);
 }
 
-// uses-cert: stamp GOLD DEF0-EA91-C909-E9D7
+// uses-cert: stamp GOLD 632E-7FB9-5EBE-4789
 TEST(MscGroup, RefusesAWrongCrc)
 {
     Octets bytes = groupOf({}, octetsOf("abc"));
@@ -77,7 +77,7 @@ TEST(MscGroup, RefusesAWrongCrc)
     EXPECT_TRUE(isRefused(bytes));
 }
 
-// uses-cert: stamp GOLD 8CDF-6DE3-7488-4457
+// uses-cert: stamp GOLD 08D4-B50D-3074-AD31
 TEST(MscGroup, NeedsCrcSegmentAndAccessFlags)
 {
     for (const std::uint8_t flags :
@@ -86,14 +86,14 @@ TEST(MscGroup, NeedsCrcSegmentAndAccessFlags)
     }
 }
 
-// uses-cert: stamp GOLD 555E-E991-7CEA-26E9
+// uses-cert: stamp GOLD 59FB-EC9D-6DEF-6AA5
 TEST(MscGroup, RefusesAnotherType)
 {
     EXPECT_TRUE(
         isRefused(groupOf({.type = kTypeDirectory}, octetsOf("a"))));
 }
 
-// uses-cert: stamp GOLD 475A-9A3F-D749-2914
+// uses-cert: stamp GOLD E1F7-9DEA-C104-5F7C
 TEST(MscGroup, RefusesABrokenAccessFieldOrSize)
 {
     EXPECT_TRUE(isRefused(resealed(kAccessAt, kGroupAccessNoId)));
@@ -102,7 +102,7 @@ TEST(MscGroup, RefusesABrokenAccessFieldOrSize)
     EXPECT_TRUE(isRefused(resealed(kSizeAt, 0)));
 }
 
-// uses-cert: stamp GOLD C294-05BB-E2EF-30CD
+// uses-cert: stamp GOLD 239F-3A20-C85B-4CBD
 TEST(MscGroup, NumbersStopAt1023)
 {
     EXPECT_FALSE(
@@ -111,7 +111,7 @@ TEST(MscGroup, NumbersStopAt1023)
         isRefused(groupOf({.number = kPastSegment}, octetsOf("a"))));
 }
 
-// uses-cert: stamp GOLD 9599-5E1D-31BA-8B9F
+// uses-cert: stamp GOLD D020-AADA-CFC9-E9C0
 TEST(MscGroup, RefusesEveryCut)
 {
     const Octets open = unsealedOf({}, octetsOf("abc"));

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FC3C-BB08-0ED1-0A7A
+// uses-cert: stamp-file GOLD 32A7-C142-A04D-B0F8
 /// @file
 /// Health member of the SigmaStudio+ bridge.
 
@@ -11,13 +11,13 @@
 
 namespace dsp_ports {
 
-// uses-cert: stamp GOLD B04C-7826-54B4-A05A
+// uses-cert: stamp GOLD 3F9A-065A-20E1-482B
 boot::SectionName BridgeHealthSection::name() const
 {
     return boot::SectionName::fixed(kBridgeSectionName);
 }
 
-// uses-cert: stamp GOLD 4444-5361-F439-45DB
+// uses-cert: stamp GOLD B407-80A4-863F-0C38
 std::optional<boot::SectionValue> BridgeHealthSection::renderValue()
     const
 {

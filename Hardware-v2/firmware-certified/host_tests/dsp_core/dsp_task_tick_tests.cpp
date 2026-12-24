@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 224A-19DC-0D09-1C44
+// uses-cert: stamp-file GOLD 2277-0514-382B-554D
 /// @file
 /// Host tests of one tick of the DSP task: service step, one mailbox command
 /// and the published snapshot.
@@ -23,7 +23,7 @@ using State = dsp::DspState;
 using dsp::test::TaskBench;
 
 /// The answer a command already has.
-// uses-cert: stamp GOLD 1874-142D-F1CA-9891
+// uses-cert: stamp GOLD 0598-7905-E23C-A91D
 std::expected<void, dsp::DspError> answerOf(
     TaskBench& bench, dsp::AudioMailbox::Ticket ticket)
 {
@@ -33,7 +33,7 @@ std::expected<void, dsp::DspError> answerOf(
 }  // namespace
 
 /// Before the first tick the snapshot says off and knows no audio.
-// uses-cert: stamp GOLD 3D40-95FC-1A00-1060
+// uses-cert: stamp GOLD 2921-9B05-1D24-1A03
 TEST(DspTaskTick, SnapshotStartsUnknown)
 {
     TaskBench bench;
@@ -44,7 +44,7 @@ TEST(DspTaskTick, SnapshotStartsUnknown)
 }
 
 /// Supply off: every command is refused at once and the bus stays quiet.
-// uses-cert: stamp GOLD F9D5-64C8-83D6-5A98
+// uses-cert: stamp GOLD 6E8C-E297-6C59-5275
 TEST(DspTaskTick, RefusesAllCommandsWithoutSupply)
 {
     TaskBench bench;
@@ -58,7 +58,7 @@ TEST(DspTaskTick, RefusesAllCommandsWithoutSupply)
 }
 
 /// A failed bring-up refuses commands and publishes its cause.
-// uses-cert: stamp GOLD F256-D2B6-E1A2-88EF
+// uses-cert: stamp GOLD C871-D17E-7B6F-A8F3
 TEST(DspTaskTick, RefusesCommandsAfterAFailedStart)
 {
     TaskBench bench;
@@ -77,7 +77,7 @@ TEST(DspTaskTick, RefusesCommandsAfterAFailedStart)
 
 /// A command taken and never completed is answered once the service no
 /// longer runs, so its slot does not stay taken.
-// uses-cert: stamp GOLD C5AA-67ED-9569-613E
+// uses-cert: stamp GOLD 4B83-4451-0BF3-F5FF
 TEST(DspTaskTick, AnswersATakenCommandWhenTheSupplyGoes)
 {
     TaskBench bench;
@@ -90,7 +90,7 @@ TEST(DspTaskTick, AnswersATakenCommandWhenTheSupplyGoes)
 }
 
 /// Running: the snapshot holds what the chip holds, not a default.
-// uses-cert: stamp GOLD 6DD2-AF1C-FDEE-5D7D
+// uses-cert: stamp GOLD D509-16D3-C6E9-444D
 TEST(DspTaskTick, PublishesTheAudioOfTheChip)
 {
     TaskBench bench;
@@ -105,7 +105,7 @@ TEST(DspTaskTick, PublishesTheAudioOfTheChip)
 }
 
 /// Each kind of command is carried out, answered and seen in the snapshot.
-// uses-cert: stamp GOLD E79C-C1EE-EF00-3361
+// uses-cert: stamp GOLD 3150-C8F9-1753-75F1
 TEST(DspTaskTick, CarriesOutCommandsAndPublishes)
 {
     TaskBench bench;
@@ -124,7 +124,7 @@ TEST(DspTaskTick, CarriesOutCommandsAndPublishes)
 }
 
 /// The source command writes the beep and index cells and nothing else.
-// uses-cert: stamp GOLD 4E53-13C3-0864-2180
+// uses-cert: stamp GOLD 6BBB-E9D6-1DCA-086C
 TEST(DspTaskTick, SourceCommandDoesNotMute)
 {
     TaskBench bench;
@@ -145,7 +145,7 @@ TEST(DspTaskTick, SourceCommandDoesNotMute)
 }
 
 /// One command for each tick, oldest first.
-// uses-cert: stamp GOLD BD46-243D-9D1F-6335
+// uses-cert: stamp GOLD 5A81-131C-3409-A708
 TEST(DspTaskTick, CarriesOutOneCommandPerTick)
 {
     TaskBench bench;
@@ -161,7 +161,7 @@ TEST(DspTaskTick, CarriesOutOneCommandPerTick)
 }
 
 /// A volume whose waiter gave up never reaches the chip.
-// uses-cert: stamp GOLD A540-5E1A-ACE7-D151
+// uses-cert: stamp GOLD 5E9A-4644-CEE9-196C
 TEST(DspTaskTick, DoesNotCarryOutATimedOutCommand)
 {
     TaskBench bench;
@@ -176,7 +176,7 @@ TEST(DspTaskTick, DoesNotCarryOutATimedOutCommand)
 }
 
 /// A command that fails gives its cause to its waiter.
-// uses-cert: stamp GOLD C4B8-CE65-8DD8-1DAE
+// uses-cert: stamp GOLD 2A3F-6983-BC16-5479
 TEST(DspTaskTick, AnswersWithTheCauseOfAFailedCommand)
 {
     TaskBench bench;
@@ -188,7 +188,7 @@ TEST(DspTaskTick, AnswersWithTheCauseOfAFailedCommand)
 }
 
 /// A source cell that names no source makes the audio unknown.
-// uses-cert: stamp GOLD 4BE6-76EF-BFF7-C972
+// uses-cert: stamp GOLD 4E01-F1B7-0B18-C481
 TEST(DspTaskTick, UnreadableAudioIsNotInvented)
 {
     TaskBench bench;
@@ -200,7 +200,7 @@ TEST(DspTaskTick, UnreadableAudioIsNotInvented)
 }
 
 /// Losing the supply forgets the audio that was read.
-// uses-cert: stamp GOLD 2E04-D2A7-8F00-98C5
+// uses-cert: stamp GOLD 285B-26B3-7112-735C
 TEST(DspTaskTick, ForgetsTheAudioWhenTheSupplyGoes)
 {
     TaskBench bench;
@@ -214,7 +214,7 @@ TEST(DspTaskTick, ForgetsTheAudioWhenTheSupplyGoes)
 }
 
 /// The status carries what is known of the core and when it was taken.
-// uses-cert: stamp GOLD DB10-73E8-DB52-9735
+// uses-cert: stamp GOLD FBA3-87B5-4AE9-2512
 TEST(DspTaskTick, PublishesTheCoreAndTheInstant)
 {
     TaskBench bench;
@@ -227,7 +227,7 @@ TEST(DspTaskTick, PublishesTheCoreAndTheInstant)
 
 /// While the core is suspect the commands are refused and the audio is not
 /// claimed; a good read brings both back.
-// uses-cert: stamp GOLD 6201-C831-B6C0-9A9B
+// uses-cert: stamp GOLD 096F-1171-753A-1131
 TEST(DspTaskTick, RefusesCommandsWhileTheCoreIsSuspect)
 {
     TaskBench bench;
@@ -250,7 +250,7 @@ TEST(DspTaskTick, RefusesCommandsWhileTheCoreIsSuspect)
 }
 
 /// The query of the other tasks is answered without touching the bus.
-// uses-cert: stamp GOLD 138A-4321-8A75-4A24
+// uses-cert: stamp GOLD 3AC9-5C15-2A7F-80F7
 TEST(DspTaskTick, RunStateQueryLeavesTheBusAlone)
 {
     TaskBench bench;
@@ -263,7 +263,7 @@ TEST(DspTaskTick, RunStateQueryLeavesTheBusAlone)
 }
 
 /// No command writes a cell of program v5 into a foreign program.
-// uses-cert: stamp GOLD 627A-ACF1-C5D4-11C6
+// uses-cert: stamp GOLD 60F4-6A58-82C2-82CF
 TEST(DspTaskTick, RefusesCommandsOnAForeignProgram)
 {
     TaskBench bench;
@@ -280,7 +280,7 @@ TEST(DspTaskTick, RefusesCommandsOnAForeignProgram)
 }
 
 /// The stages of a foreign program are not the ones read before.
-// uses-cert: stamp GOLD CEF6-3831-6EED-5EAE
+// uses-cert: stamp GOLD BC9F-634B-22F9-B9AF
 TEST(DspTaskTick, ForgetsTheEnhancementsOfAForeignProgram)
 {
     TaskBench bench;
@@ -294,7 +294,7 @@ TEST(DspTaskTick, ForgetsTheEnhancementsOfAForeignProgram)
 }
 
 /// Once the firmware loads its program again, commands work again.
-// uses-cert: stamp GOLD E5EF-AE65-3251-8BE7
+// uses-cert: stamp GOLD FAC0-11DD-EF7D-90A0
 TEST(DspTaskTick, ServesAgainAfterTheFirmwareReload)
 {
     TaskBench bench;

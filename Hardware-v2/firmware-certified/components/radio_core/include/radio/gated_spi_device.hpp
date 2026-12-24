@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 03CA-7564-A62A-50D8
+// uses-cert: stamp-file GOLD ED14-83BD-B179-25F9
 /// @file
 /// The bus to the chip, used only while the analog side allows it.
 #pragma once
@@ -15,7 +15,7 @@ namespace radio {
 /// The SPI device of the chip behind the analog window, read again at every
 /// transfer: NotPowered, without touching the bus, when the section is off
 /// or was powered again.
-// uses-cert: stamp GOLD AF88-B9A1-FB81-0CB9
+// uses-cert: stamp GOLD 4E9F-D377-557B-12D7
 class GatedSpiDevice final : public platform::ISpiDevice {
 public:
     /// Both must outlive the gate.

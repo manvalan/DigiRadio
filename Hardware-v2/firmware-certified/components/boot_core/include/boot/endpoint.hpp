@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D42E-59C3-CFDE-2E79
+// uses-cert: stamp-file GOLD 7439-5EFC-7A9D-8E2C
 /// @file
 /// Interface of one HTTP endpoint of the boot path.
 #pragma once
@@ -10,7 +10,7 @@ namespace boot {
 /// One endpoint of the HTTP server. The handler answers a request with a
 /// status and a body; a GET handler must change no state (see the health
 /// endpoint, which has no access to the boot control).
-// uses-cert: stamp GOLD F94C-A9E0-6551-FAD9
+// uses-cert: stamp GOLD 5AA3-21E1-7183-DE2B
 class IEndpoint {
 public:
     /// Lets the concrete endpoint release its resources.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 67CD-5293-CE87-C589
+// uses-cert: stamp-file GOLD CB6D-A1EA-8F93-609D
 /// @file
 /// Host tests of the production Wi-Fi credentials store over the fake NVS:
 /// they live in the production namespace only, a corrupt record is an error
@@ -31,7 +31,7 @@ constexpr char kEightBitPassphrase[] =
     "word!";
 
 /// Name the fake stores the record under.
-// uses-cert: stamp GOLD C858-705C-C0A9-DB4A
+// uses-cert: stamp GOLD E808-F23C-C012-64C4
 std::string recordKey()
 {
     return std::string(boot_shell::kWifiProdNamespace) + "/" +
@@ -39,7 +39,7 @@ std::string recordKey()
 }
 
 /// Valid credentials with the given network name.
-// uses-cert: stamp GOLD 4E32-8359-2267-A3CB
+// uses-cert: stamp GOLD A0A1-862B-5BEA-BF1D
 boot::WifiCredentials credentialsOf(const char* ssid)
 {
     return boot::WifiCredentials::create(ssid, kPassphrase).value();
@@ -48,7 +48,7 @@ boot::WifiCredentials credentialsOf(const char* ssid)
 }  // namespace
 
 /// Fixture: the store over the fake NVS.
-// uses-cert: stamp GOLD 5D6F-C87B-745C-61CC
+// uses-cert: stamp GOLD B066-DABA-C46F-6C3A
 class WifiProdFixture : public ::testing::Test {
 protected:
     boot_shell_test::FakeEspNvsApi nvs_;
@@ -58,7 +58,7 @@ protected:
 
 /// With nothing stored, the read says the network name is missing, so the
 /// next source is asked.
-// uses-cert: stamp GOLD 2D1F-A1C3-6967-8DEF
+// uses-cert: stamp GOLD A179-47D2-4269-7A19
 TEST_F(WifiProdFixture, NothingStoredReadsAsMissing)
 {
     const auto read = store_.read();
@@ -68,7 +68,7 @@ TEST_F(WifiProdFixture, NothingStoredReadsAsMissing)
 }
 
 /// What is saved reads back, and sits in the production namespace.
-// uses-cert: stamp GOLD 01B0-D474-A515-185B
+// uses-cert: stamp GOLD 87B2-E275-1B92-BC64
 TEST_F(WifiProdFixture, SavedCredentialsReadBack)
 {
     ASSERT_TRUE(store_.save(credentialsOf(kSsid)));
@@ -82,7 +82,7 @@ TEST_F(WifiProdFixture, SavedCredentialsReadBack)
 }
 
 /// A passphrase may hold any byte: it is accepted, saved and read back whole.
-// uses-cert: stamp GOLD 178A-6018-43F3-AC1B
+// uses-cert: stamp GOLD F839-BF8B-604F-ECAB
 TEST_F(WifiProdFixture, APassphraseWithAByteOutsideAsciiReadsBackWhole)
 {
     const auto made =
@@ -97,7 +97,7 @@ TEST_F(WifiProdFixture, APassphraseWithAByteOutsideAsciiReadsBackWhole)
 }
 
 /// The longest record, a full SSID with a hex key, is saved and read back.
-// uses-cert: stamp GOLD A7CA-6E4F-A044-B202
+// uses-cert: stamp GOLD 32FB-310F-DE10-2C49
 TEST_F(WifiProdFixture, TheLongestRecordReadsBack)
 {
     const std::string ssid(boot::kWifiSsidMaxBytes, 's');
@@ -114,7 +114,7 @@ TEST_F(WifiProdFixture, TheLongestRecordReadsBack)
 }
 
 /// Only the production namespace is ever opened: the safe one is not.
-// uses-cert: stamp GOLD 0E38-3F6C-F14C-CD7F
+// uses-cert: stamp GOLD EDE3-0651-FB35-3B4B
 TEST_F(WifiProdFixture, TheSafeNamespaceIsNeverOpened)
 {
     ASSERT_TRUE(store_.save(credentialsOf(kSsid)));
@@ -126,7 +126,7 @@ TEST_F(WifiProdFixture, TheSafeNamespaceIsNeverOpened)
 }
 
 /// A corrupt record is an error and is left as it is.
-// uses-cert: stamp GOLD 6F14-CAC5-E98E-8EAC
+// uses-cert: stamp GOLD 2C1C-F642-5449-C385
 TEST_F(WifiProdFixture, CorruptRecordIsAnErrorAndNeverTouched)
 {
     const std::vector<std::uint8_t> junk(2, 1);
@@ -142,7 +142,7 @@ TEST_F(WifiProdFixture, CorruptRecordIsAnErrorAndNeverTouched)
 }
 
 /// A failed write keeps the old credentials and says so.
-// uses-cert: stamp GOLD D954-2BE3-3AE3-5F76
+// uses-cert: stamp GOLD 7399-EF73-7052-D230
 TEST_F(WifiProdFixture, FailedSaveKeepsTheOldCredentials)
 {
     ASSERT_TRUE(store_.save(credentialsOf(kSsid)));
@@ -156,7 +156,7 @@ TEST_F(WifiProdFixture, FailedSaveKeepsTheOldCredentials)
 }
 
 /// A read fault is reported as unavailable, not as missing.
-// uses-cert: stamp GOLD E0E6-FB60-E88D-2BCF
+// uses-cert: stamp GOLD 1DAD-2DA2-2DC8-0207
 TEST_F(WifiProdFixture, ReadFaultIsUnavailable)
 {
     nvs_.state.faults.get = boot_shell_test::kEspErrNvsFailed;

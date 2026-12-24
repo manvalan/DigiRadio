@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 61E0-FB69-8AC1-8A87
+// uses-cert: stamp-file GOLD 9AB2-E783-C1B9-DB42
 /// @file
 /// Port through which the command layer switches the analog domain.
 #pragma once
@@ -11,7 +11,7 @@
 namespace power {
 
 /// Switch of the analog domain that only a command token can operate.
-// uses-cert: stamp GOLD 0C0E-7496-E35C-9218
+// uses-cert: stamp GOLD A06C-BF37-CC89-998E
 class IAnalogControl {
 public:
     /// Lets the concrete control release its resources.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B150-2D5A-1347-4641
+// uses-cert: stamp-file GOLD 46E5-32B8-8F28-7B2D
 /// @file
 /// Values used only by the tests of the list of periodic works.
 #pragma once

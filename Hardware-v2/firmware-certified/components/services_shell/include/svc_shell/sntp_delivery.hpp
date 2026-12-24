@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4BC0-CBEC-B141-9B1C
+// uses-cert: stamp-file GOLD D12F-02E2-4DAC-5A8A
 /// @file
 /// Hands the seconds of the SNTP client to the listener.
 #pragma once

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FCF8-A3C8-59B2-6F73
+// uses-cert: stamp-file GOLD 6758-9A27-BDF0-D4C7
 /// @file
 /// Numbers of a request that are accepted only inside their own range.
 #pragma once
@@ -14,7 +14,7 @@
 namespace api {
 
 /// The whole number of a member; OutOfRange outside the range.
-// uses-cert: stamp GOLD C2BD-C50F-201D-2EB9
+// uses-cert: stamp GOLD F5F8-DF32-80AB-CC0F
 inline std::expected<std::int64_t, ApiError> integerWithin(
     const JsonObject &object, std::string_view name,
     const IntegerRange &range)
@@ -27,7 +27,7 @@ inline std::expected<std::int64_t, ApiError> integerWithin(
 }
 
 /// Stores a number of a member; OutOfRange outside the range.
-// uses-cert: stamp GOLD AAC4-DE83-496F-6EC9
+// uses-cert: stamp GOLD 648A-6266-6037-6A77
 inline std::expected<void, ApiError> readWithin(const JsonObject &object,
                                                 std::string_view name,
                                                 const DecimalRange &range,

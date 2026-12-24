@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D8BC-B24A-DCFA-33FF
+// uses-cert: stamp-file GOLD 241D-21B8-B3AE-9541
 /// @file
 /// The features of the registered route tables.
 
@@ -8,7 +8,7 @@
 
 namespace api {
 
-// uses-cert: stamp GOLD DBCE-24E3-0A7A-4B2F
+// uses-cert: stamp GOLD DB31-2185-14F6-F7B4
 void ComposedFeatures::add(std::span<const RouteGroup> groups) noexcept
 {
     for (const RouteGroup& group : groups) {
@@ -18,7 +18,7 @@ void ComposedFeatures::add(std::span<const RouteGroup> groups) noexcept
     }
 }
 
-// uses-cert: stamp GOLD 6A1A-C27E-2324-331A
+// uses-cert: stamp GOLD BB09-9630-AFAA-7241
 std::vector<std::string_view> ComposedFeatures::names() const
 {
     std::vector<std::string_view> names;

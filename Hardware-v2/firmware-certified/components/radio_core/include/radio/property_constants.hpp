@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EDA8-7717-E916-D19E
+// uses-cert: stamp-file GOLD 0ECD-0091-FA18-C0C0
 /// @file
 /// Identifiers and values of the Si4684 properties. The values come from
 /// the legacy driver (Si4684Driver.cpp, function configureAfterBoot).

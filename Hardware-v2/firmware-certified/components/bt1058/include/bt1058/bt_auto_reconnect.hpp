@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 85A1-0092-2E3E-38ED
+// uses-cert: stamp-file GOLD 6709-1AAA-4783-ABFA
 /// @file
 /// The radio goes back to its speaker by itself.
 #pragma once
@@ -18,7 +18,7 @@ namespace bt1058 {
 /// each wait of kBtAutoWaitsMs until one succeeds. It leaves alone a module
 /// already connected and a user who asked to stay disconnected, and never
 /// waits: it runs on the task of the module. The supply off arms it again.
-// uses-cert: stamp GOLD 4214-A8B6-F7BF-99D9
+// uses-cert: stamp GOLD 5675-94F3-ECCB-7807
 class BtAutoReconnect final : public core::IPeriodic {
 public:
     /// Uses the board, the saved speaker and the published state, which

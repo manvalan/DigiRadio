@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8946-BD7C-E8BC-0DB2
+// uses-cert: stamp-file GOLD 047D-B2F2-B6D3-997D
 /// @file
 /// What a RadioService is given.
 #pragma once
@@ -18,7 +18,7 @@ namespace radio {
 
 /// What the calibration of the crystal needs. All must outlive the
 /// service.
-// uses-cert: stamp GOLD 945E-6331-0AFC-CF4E
+// uses-cert: stamp GOLD 7B91-06BE-9D5A-26A0
 struct CalibrationParts {
     /// The crystal values in use; the loader boots with them.
     CrystalSettings& settings;
@@ -29,7 +29,7 @@ struct CalibrationParts {
 };
 
 /// What the scans need. All must outlive the service.
-// uses-cert: stamp GOLD E21A-8573-0AE1-19A5
+// uses-cert: stamp GOLD 2369-94C1-FAB5-DFC8
 struct ScanParts {
     /// The published scan data.
     ScanBox& box;
@@ -38,7 +38,7 @@ struct ScanParts {
 };
 
 /// What the long operations need.
-// uses-cert: stamp GOLD 1A06-33A7-1103-8CB1
+// uses-cert: stamp GOLD EC9A-57EE-7253-F56F
 struct OperationParts {
     /// The calibration.
     CalibrationParts calibration;
@@ -48,7 +48,7 @@ struct OperationParts {
 
 /// Collaborators of the service. All must outlive it. Only the task that
 /// runs the service may use the loader, the transport and the waiter.
-// uses-cert: stamp GOLD 2B5E-B67A-A548-BC5C
+// uses-cert: stamp GOLD E4B0-C64B-223D-6BBA
 struct RadioParts {
     /// Boot of the chip.
     BootLoader& loader;

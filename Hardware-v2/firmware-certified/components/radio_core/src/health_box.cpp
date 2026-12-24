@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2E03-EFFC-E9E5-832C
+// uses-cert: stamp-file GOLD E4B0-5FD8-FDDB-A74F
 /// @file
 /// The published health.
 
@@ -6,19 +6,19 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 8785-E257-36B8-BDE5
+// uses-cert: stamp GOLD 8D31-AE0E-60DA-CFD5
 HealthBox::HealthBox(const ImagesReport& images) : images_(images)
 {
     published_.images = images;
 }
 
-// uses-cert: stamp GOLD 7681-7346-1B39-3F4F
+// uses-cert: stamp GOLD ECD2-1688-3D51-5164
 void HealthBox::noteImages(const ImagesReport& images)
 {
     images_ = images;
 }
 
-// uses-cert: stamp GOLD 369E-23B8-E625-B099
+// uses-cert: stamp GOLD 00F5-9DD2-1380-5BA4
 void HealthBox::record(const RadioStatus& outcome) noexcept
 {
     lastError_.reset();
@@ -27,7 +27,7 @@ void HealthBox::record(const RadioStatus& outcome) noexcept
     }
 }
 
-// uses-cert: stamp GOLD EDDC-02D2-24A0-8E61
+// uses-cert: stamp GOLD 8EB6-8ED2-A4E0-28F0
 void HealthBox::noteFailure(const RadioStatus& outcome) noexcept
 {
     if (!outcome) {
@@ -35,7 +35,7 @@ void HealthBox::noteFailure(const RadioStatus& outcome) noexcept
     }
 }
 
-// uses-cert: stamp GOLD B1BE-B340-A134-49F6
+// uses-cert: stamp GOLD 2B9C-FAE4-D460-FD5C
 void HealthBox::publish(RadioHealth readings)
 {
     readings.images = images_;
@@ -45,14 +45,14 @@ void HealthBox::publish(RadioHealth readings)
     activity_ = BootActivity::Idle;
 }
 
-// uses-cert: stamp GOLD 7702-1D4B-591F-DE6B
+// uses-cert: stamp GOLD 9FA2-B1F3-7382-24C7
 void HealthBox::noteBooting()
 {
     const std::lock_guard lock(mutex_);
     activity_ = BootActivity::Booting;
 }
 
-// uses-cert: stamp GOLD 4AA5-1413-D100-55CB
+// uses-cert: stamp GOLD DE03-2037-E270-3D9F
 RadioBrief HealthBox::brief() const
 {
     const std::lock_guard lock(mutex_);
@@ -60,14 +60,14 @@ RadioBrief HealthBox::brief() const
                                              : briefOf(published_);
 }
 
-// uses-cert: stamp GOLD 99A7-159D-7667-C042
+// uses-cert: stamp GOLD 76CF-8473-2CE6-92E5
 RadioHealth HealthBox::health() const
 {
     const std::lock_guard lock(mutex_);
     return published_;
 }
 
-// uses-cert: stamp GOLD F397-270D-11D9-7090
+// uses-cert: stamp GOLD FEF7-8883-CCE7-2D88
 const StoreReport& HealthBox::storeReport() const noexcept
 {
     return images_.store;

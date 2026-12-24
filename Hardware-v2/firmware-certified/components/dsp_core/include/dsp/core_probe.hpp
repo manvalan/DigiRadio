@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 914F-660A-E331-A102
+// uses-cert: stamp-file GOLD E1F7-BB04-B6F1-BC5B
 /// @file
 /// Core probe over the core status register.
 #pragma once
@@ -15,11 +15,11 @@ namespace dsp {
 /// Asks the chip on every check and never answers from memory: a bus failure
 /// or a silent chip never counts as running. The last word is only kept to be
 /// told.
-// uses-cert: stamp GOLD 74DD-BD5D-694F-0844
+// uses-cert: stamp GOLD 3258-08A0-DA6D-F55C
 class CoreProbe final : public ICoreProbe {
 public:
     /// Uses the registers, which must outlive this object.
-    // uses-cert: stamp GOLD 19B0-DD46-0FD0-C83F
+    // uses-cert: stamp GOLD A706-5B31-888B-03CE
     explicit CoreProbe(const AdauRegisters& registers) noexcept
         : registers_(registers) {}
 
@@ -29,7 +29,7 @@ public:
     check() const override;
 
     /// The word of the last check, for diagnosis.
-    // uses-cert: stamp GOLD 5EDD-3605-208C-0427
+    // uses-cert: stamp GOLD 88A3-160C-9CBA-2B69
     [[nodiscard]] std::optional<CoreStatusWord> lastRead() const override
     {
         return lastRead_;

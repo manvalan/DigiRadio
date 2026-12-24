@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0ADA-ED91-A809-31A3
+// uses-cert: stamp-file GOLD 9ED8-BD62-2A21-3AED
 /// @file
 /// Words of the health member of the access point.
 #pragma once

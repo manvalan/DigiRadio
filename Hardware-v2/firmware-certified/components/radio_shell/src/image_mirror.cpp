@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9B58-100A-DCBA-7804
+// uses-cert: stamp-file GOLD 7EDF-FCD2-AE7B-5556
 /// @file
 /// First fill of the image file on U3.
 #include "radio_shell/image_mirror.hpp"
@@ -19,7 +19,7 @@ namespace {
 using Bytes = core::Size<core::bytes>;
 
 /// The end of the last image: the bytes of the store worth copying.
-// uses-cert: stamp GOLD 140F-D758-65C5-D204
+// uses-cert: stamp GOLD 62DF-EF5D-A781-F6C1
 Bytes storeEnd(const radio::StoreHeader& header) noexcept
 {
     Bytes end{static_cast<Bytes::Rep>(radio::kStoreHeaderSize)};
@@ -32,7 +32,7 @@ Bytes storeEnd(const radio::StoreHeader& header) noexcept
 }
 
 /// The size of a valid internal store, or nothing.
-// uses-cert: stamp GOLD 5E5A-5E44-8CA4-010E
+// uses-cert: stamp GOLD 6A65-93DC-EFEC-620C
 std::optional<Bytes> validSize(const radio::IFlashReader& internal)
 {
     std::array<std::uint8_t, radio::kStoreScratchBytes> scratch{};
@@ -45,7 +45,7 @@ std::optional<Bytes> validSize(const radio::IFlashReader& internal)
 }
 
 /// The outcome of a write that failed with this error.
-// uses-cert: stamp GOLD CC81-C0A1-25DE-92EF
+// uses-cert: stamp GOLD 04D7-991C-BB58-4CD8
 MirrorOutcome outcomeOf(storage::FsFileError error) noexcept
 {
     if (error == storage::FsFileError::OtaRunning) {
@@ -59,13 +59,13 @@ MirrorOutcome outcomeOf(storage::FsFileError error) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 327F-78AE-84AA-FE63
+// uses-cert: stamp GOLD 9F9E-E35C-0BDB-4854
 ImageMirror::ImageMirror(const radio::IFlashReader& internal) noexcept
     : internal_(internal)
 {
 }
 
-// uses-cert: stamp GOLD 9771-98EA-6A58-9F53
+// uses-cert: stamp GOLD 536C-24B2-24FD-23C4
 MirrorOutcome ImageMirror::run(storage::IFileWriter& writer,
                                const storage::IFileReader& reader)
 {
@@ -84,7 +84,7 @@ MirrorOutcome ImageMirror::run(storage::IFileWriter& writer,
     return copy(writer, *name, *size);
 }
 
-// uses-cert: stamp GOLD 89CC-0D05-B09A-DE46
+// uses-cert: stamp GOLD D077-5132-7E97-583C
 bool ImageMirror::isThere(const storage::IFileReader& reader,
                           const storage::FileName& name) const
 {
@@ -96,7 +96,7 @@ bool ImageMirror::isThere(const storage::IFileReader& reader,
            read->value() == theirs.size() && mine == theirs;
 }
 
-// uses-cert: stamp GOLD 3DD0-EACE-910A-069D
+// uses-cert: stamp GOLD F77C-50FA-D81D-9519
 MirrorOutcome ImageMirror::copy(storage::IFileWriter& writer,
                                 const storage::FileName& name,
                                 Bytes size) const
@@ -111,7 +111,7 @@ MirrorOutcome ImageMirror::copy(storage::IFileWriter& writer,
     return outcomeOf(written.error());
 }
 
-// uses-cert: stamp GOLD 49FD-1019-1EC4-C090
+// uses-cert: stamp GOLD F0F8-F382-F6D1-AD06
 std::expected<void, storage::FsFileError> ImageMirror::stream(
     storage::IFileWriter& writer, Bytes size) const
 {
@@ -128,7 +128,7 @@ std::expected<void, storage::FsFileError> ImageMirror::stream(
     return {};
 }
 
-// uses-cert: stamp GOLD 1DB9-D9EE-06FC-168C
+// uses-cert: stamp GOLD 6A9D-60CA-844C-5767
 std::expected<void, storage::FsFileError> ImageMirror::copyBlock(
     storage::IFileWriter& writer, Bytes at,
     std::span<std::uint8_t> block) const

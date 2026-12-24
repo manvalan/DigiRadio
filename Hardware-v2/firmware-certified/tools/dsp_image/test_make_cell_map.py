@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD E75F-0E31-D0D9-50F5
+# uses-cert: stamp-file GOLD F99D-8733-9FA5-2E03
 """Tests of the cell map generator on a synthetic PARAM header."""
 
 import contextlib
@@ -17,11 +17,11 @@ import image_constants as const  # noqa: E402
 import make_cell_map  # noqa: E402
 
 
-# uses-cert: stamp GOLD 4A43-5DE1-9DC1-0A82
+# uses-cert: stamp GOLD F594-3E3B-5779-6BD9
 class CellMapTest(unittest.TestCase):
     """The generator goes through its command line."""
 
-    # uses-cert: stamp GOLD 1AA3-3C65-63EF-FD59
+    # uses-cert: stamp GOLD 90F2-DF62-7700-137B
     def setUp(self):
         """Creates an empty export folder."""
         folder = tempfile.TemporaryDirectory()
@@ -29,13 +29,13 @@ class CellMapTest(unittest.TestCase):
         self.folder = Path(folder.name)
         self.output = self.folder / "cells.hpp"
 
-    # uses-cert: stamp GOLD 45D8-45AA-D32A-FE62
+    # uses-cert: stamp GOLD 8154-25CD-33E6-9426
     def _write_export(self, text):
         """Puts the text where the export keeps its PARAM header."""
         name = const.EXPORT_STEM + cells.PARAM_SUFFIX
         (self.folder / name).write_text(text, encoding="utf-8")
 
-    # uses-cert: stamp GOLD FB92-1140-EF1F-7B62
+    # uses-cert: stamp GOLD 6039-EC42-A3A6-4B29
     def _run(self, text=samples.PARAM_HEADER, extra=()):
         """Generates from the header text; returns status and errors."""
         self._write_export(text)
@@ -45,7 +45,7 @@ class CellMapTest(unittest.TestCase):
             status = make_cell_map.main(arguments + list(extra))
         return status, errors.getvalue()
 
-    # uses-cert: stamp GOLD E927-4CDB-DDC7-78C7
+    # uses-cert: stamp GOLD 8040-A3A3-A28F-E599
     def test_every_cell_becomes_a_constant(self):
         """The header holds a banner and one constant per cell."""
         status, _ = self._run()
@@ -55,7 +55,7 @@ class CellMapTest(unittest.TestCase):
         for line in samples.EXPECTED_LINES:
             self.assertIn(line, text)
 
-    # uses-cert: stamp GOLD BC4A-818D-4D61-255F
+    # uses-cert: stamp GOLD 1057-2D69-D769-F889
     def test_missing_or_oversized_cell_is_refused(self):
         """Nothing is written and the reason is printed."""
         damages = (
@@ -70,7 +70,7 @@ class CellMapTest(unittest.TestCase):
                 self.assertIn("make_cell_map:", message)
                 self.assertFalse(self.output.exists())
 
-    # uses-cert: stamp GOLD 18ED-A6CD-6947-7332
+    # uses-cert: stamp GOLD FD37-CB8B-3FEF-F391
     def test_comparison_ignores_only_certification_stamps(self):
         """A stamped copy passes; a changed address does not."""
         self._run()
@@ -84,7 +84,7 @@ class CellMapTest(unittest.TestCase):
         self.assertEqual(status, 1)
         self.assertIn("differs", message)
 
-    # uses-cert: stamp GOLD 0580-AA6C-674D-935A
+    # uses-cert: stamp GOLD BAE6-C529-549F-459C
     def test_eq_stages_become_bases_order_and_defaults(self):
         """The header holds the order, the bases and the shipped words."""
         status, _ = self._run()
@@ -93,7 +93,7 @@ class CellMapTest(unittest.TestCase):
         for line in samples.EXPECTED_EQ_LINES:
             self.assertIn(line, text)
 
-    # uses-cert: stamp GOLD F97F-0A2C-2378-433B
+    # uses-cert: stamp GOLD B321-7503-5BBF-9BA4
     def test_bad_eq_stage_is_refused(self):
         """A stage that is not five consecutive 8.24 cells stops it all."""
         for old, new in samples.EQ_DAMAGES:
@@ -105,7 +105,7 @@ class CellMapTest(unittest.TestCase):
                 self.assertIn("make_cell_map:", message)
                 self.assertFalse(self.output.exists())
 
-    # uses-cert: stamp GOLD 63C6-90E0-11CC-AD53
+    # uses-cert: stamp GOLD 76EC-D5AE-F569-54A1
     def test_stages_in_different_orders_are_refused(self):
         """One order serves every stage, so they must agree."""
         text = samples.PARAM_HEADER

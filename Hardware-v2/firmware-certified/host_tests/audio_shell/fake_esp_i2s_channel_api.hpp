@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BFD5-5C68-7BAC-2BD0
+// uses-cert: stamp-file GOLD 9F1B-FECF-8F41-DBFB
 /// @file
 /// Test double of the I2S channel seam.
 #pragma once
@@ -15,7 +15,7 @@
 namespace aio_shell_test {
 
 /// Logs the calls and fails the steps that a test names.
-// uses-cert: stamp GOLD D4A4-37A2-BEAA-1B05
+// uses-cert: stamp GOLD 8BE6-F163-695C-9761
 class FakeEspI2sChannelApi final : public aio_shell::IEspI2sChannelApi {
 public:
     /// Names of the calls, oldest first.
@@ -30,14 +30,14 @@ public:
     core::Size<core::bytes> movedBytes{0};
 
     /// Records the creation of the pair.
-    // uses-cert: stamp GOLD 979A-F7F7-4C21-CA32
+    // uses-cert: stamp GOLD F3D8-73FB-CB8E-47C0
     [[nodiscard]] aio_shell::EspResult<void> newSlaveChannel() override
     {
         return step("new");
     }
 
     /// Records the direction and keeps the configuration.
-    // uses-cert: stamp GOLD 34D9-1F23-0942-4712
+    // uses-cert: stamp GOLD 1D55-6ECF-DB70-6B84
     [[nodiscard]] aio_shell::EspResult<void> initStd(
         aio_shell::I2sDirection direction,
         const aio::I2sLinkConfig& wanted) override
@@ -47,7 +47,7 @@ public:
     }
 
     /// Records the start of one channel.
-    // uses-cert: stamp GOLD F342-DB7E-E658-0C9E
+    // uses-cert: stamp GOLD CA07-84FF-64B8-573D
     [[nodiscard]] aio_shell::EspResult<void> enable(
         aio_shell::I2sDirection direction) override
     {
@@ -55,21 +55,21 @@ public:
     }
 
     /// Records the stop of one channel.
-    // uses-cert: stamp GOLD D592-6179-7FFE-8508
+    // uses-cert: stamp GOLD 17CE-F384-92AC-8183
     void disable(aio_shell::I2sDirection direction) override
     {
         calls.push_back("disable " + nameOf(direction));
     }
 
     /// Records the removal of one channel.
-    // uses-cert: stamp GOLD A35F-B1C8-E5B6-9B46
+    // uses-cert: stamp GOLD 60A0-270B-DDDE-DFEF
     void deleteChannel(aio_shell::I2sDirection direction) override
     {
         calls.push_back("delete " + nameOf(direction));
     }
 
     /// Records the timeout and answers as scripted.
-    // uses-cert: stamp GOLD CFA6-1373-FBEE-2DAE
+    // uses-cert: stamp GOLD 1132-0C54-9681-64FF
     [[nodiscard]] aio_shell::EspResult<core::Size<core::bytes>> read(
         std::span<aio::PcmFrame>, core::Delay<core::ms> timeout) override
     {
@@ -78,7 +78,7 @@ public:
     }
 
     /// Records the timeout and answers as scripted.
-    // uses-cert: stamp GOLD 696A-6725-1638-4E6F
+    // uses-cert: stamp GOLD 4277-7884-B33F-4B6C
     [[nodiscard]] aio_shell::EspResult<core::Size<core::bytes>> write(
         std::span<const aio::PcmFrame>, core::Delay<core::ms> timeout) override
     {
@@ -88,14 +88,14 @@ public:
 
 private:
     /// Short name of a direction in the log.
-    // uses-cert: stamp GOLD 725D-C170-BC9C-C26E
+    // uses-cert: stamp GOLD 631F-ABBA-1375-7B94
     [[nodiscard]] static std::string nameOf(aio_shell::I2sDirection direction)
     {
         return direction == aio_shell::I2sDirection::Transmit ? "tx" : "rx";
     }
 
     /// Logs one step and fails it when scripted.
-    // uses-cert: stamp GOLD A50F-70A2-9017-4BD8
+    // uses-cert: stamp GOLD D137-80E6-D9D9-1FFD
     [[nodiscard]] aio_shell::EspResult<void> step(const std::string& name)
     {
         calls.push_back(name);
@@ -106,15 +106,15 @@ private:
     }
 
     /// Keeps the configuration that a channel was set up with.
-    // uses-cert: stamp GOLD C43B-E3ED-A0C4-95C8
+    // uses-cert: stamp GOLD 8DA2-9EF3-305F-FA54
     void keep(const aio::I2sLinkConfig& wanted) { config = wanted; }
 
     /// Keeps the timeout of a transfer.
-    // uses-cert: stamp GOLD ED90-5403-AC46-C76C
+    // uses-cert: stamp GOLD D9F4-FB47-A16E-D6A8
     void noteTimeout(core::Delay<core::ms> timeout) { lastTimeout = timeout; }
 
     /// Logs one transfer and answers as scripted.
-    // uses-cert: stamp GOLD 133B-F75A-A445-44D8
+    // uses-cert: stamp GOLD 4778-6F59-45E6-D0AB
     [[nodiscard]] aio_shell::EspResult<core::Size<core::bytes>> transfer(
         const std::string& name)
     {

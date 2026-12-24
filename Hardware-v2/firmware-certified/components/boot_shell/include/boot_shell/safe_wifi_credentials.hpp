@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FC9B-D4EF-17F8-133A
+// uses-cert: stamp-file GOLD 17E3-CF77-8EA9-52D8
 /// @file
 /// Safe Wi-Fi credentials, read from NVS and checked into a value.
 #pragma once
@@ -14,7 +14,7 @@ namespace boot_shell {
 
 /// Reads the network name and passphrase of the safe image from its NVS
 /// namespace. The namespace is opened read-only and nothing is written.
-// uses-cert: stamp GOLD 8D0D-3897-2AC7-444C
+// uses-cert: stamp GOLD 6AA5-1634-C2F2-0379
 class SafeWifiCredentials final : public boot::IWifiCredentialSource {
 public:
     /// Reads through the NVS seam, which must outlive the source.

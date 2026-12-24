@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5B1F-C4E8-0C27-4463
+// uses-cert: stamp-file GOLD 8CA1-30AD-9E18-775B
 /// @file
 /// Binary image of the DSP program, made by tools/dsp_image/make_dsp_image.py
 /// from the SigmaStudio+ export. Values only: no function lives here.
@@ -55,7 +55,7 @@ constexpr std::uint16_t kDelayAddress = 0;
 constexpr std::size_t kDelayBytes = 2;
 
 /// Addresses an image may write, and the bytes held by one address there.
-// uses-cert: stamp GOLD 607D-5792-4BB5-7C00
+// uses-cert: stamp GOLD 5870-C8B7-B214-BCFB
 struct ImageZone {
     /// First address of the zone.
     std::uint32_t first;

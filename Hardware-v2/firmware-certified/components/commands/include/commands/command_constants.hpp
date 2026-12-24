@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F7CD-79A4-BBB0-D299
+// uses-cert: stamp-file GOLD 13CD-22F1-2051-13AC
 /// @file
 /// Sizes of the command registry, fixed by the command list.
 #pragma once

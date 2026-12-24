@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 45F7-7F47-BF7E-2E5D
+// uses-cert: stamp-file GOLD 74DF-E126-0585-588A
 /// @file
 /// Names and identifiers of the maintenance BLE service.
 #pragma once
@@ -57,7 +57,7 @@ constexpr std::size_t kBleCommandCount = 5;
 constexpr std::size_t kBleEndpointCount = kBleCommandCount + 2;
 
 /// An endpoint and the UUID of its characteristic.
-// uses-cert: stamp GOLD 6D13-0555-348B-778F
+// uses-cert: stamp GOLD C1A7-7F95-0BF0-6966
 struct BleEndpoint {
     /// Name of the endpoint.
     const char* name;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 43DC-9B29-6AFC-2022
+// uses-cert: stamp-file GOLD F044-C484-82A5-15B6
 /// @file
 /// One bounded GET of the release site.
 
@@ -14,7 +14,7 @@ namespace boot_shell {
 namespace {
 
 /// Why a status gives no body; nothing for 200.
-// uses-cert: stamp GOLD 856D-374F-C436-1E98
+// uses-cert: stamp GOLD FAED-C122-2F66-5678
 std::optional<api::SiteFetchError> refusalOfStatus(std::uint16_t status)
 {
     if (status == kHttpStatusOk) {
@@ -29,7 +29,7 @@ std::optional<api::SiteFetchError> refusalOfStatus(std::uint16_t status)
 }  // namespace
 
 std::expected<std::span<const std::byte>, api::SiteFetchError>
-// uses-cert: stamp GOLD A4F3-66E7-CAD9-5418
+// uses-cert: stamp GOLD ACEF-DB3D-528E-E5F1
 IdfSiteFetch::fetch(const api::SiteUrl& url,
                     std::span<std::byte> buffer) const
 {
@@ -42,7 +42,7 @@ IdfSiteFetch::fetch(const api::SiteUrl& url,
     return body;
 }
 
-// uses-cert: stamp GOLD B479-CB6A-11A8-1245
+// uses-cert: stamp GOLD 044F-D058-7CDD-E8B1
 IdfSiteFetch::Body IdfSiteFetch::request(
     const std::string& url, std::span<std::byte> buffer,
     core::Instant<core::ms> deadline) const
@@ -57,7 +57,7 @@ IdfSiteFetch::Body IdfSiteFetch::request(
     return receive(buffer, deadline);
 }
 
-// uses-cert: stamp GOLD 6609-A772-0216-6A30
+// uses-cert: stamp GOLD A46F-BE6A-1036-0F92
 IdfSiteFetch::Body IdfSiteFetch::receive(
     std::span<std::byte> buffer, core::Instant<core::ms> deadline) const
 {
@@ -82,7 +82,7 @@ IdfSiteFetch::Body IdfSiteFetch::receive(
     return std::unexpected(api::SiteFetchError::TooLarge);
 }
 
-// uses-cert: stamp GOLD 218D-0ABB-78F2-931E
+// uses-cert: stamp GOLD 870A-597A-8172-16C4
 IdfSiteFetch::Body IdfSiteFetch::ended(std::span<std::byte> read) const
 {
     if (!parts_.api.isComplete()) {
@@ -91,14 +91,14 @@ IdfSiteFetch::Body IdfSiteFetch::ended(std::span<std::byte> read) const
     return read;
 }
 
-// uses-cert: stamp GOLD 1661-2A14-D417-F1F3
+// uses-cert: stamp GOLD 5C67-965F-3E39-2AB0
 core::Delay<core::ms> IdfSiteFetch::left(
     core::Instant<core::ms> deadline) const
 {
     return deadline - parts_.clock.now();
 }
 
-// uses-cert: stamp GOLD 3896-432C-1D10-2FA5
+// uses-cert: stamp GOLD 7ABB-3296-D493-9273
 api::SiteFetchError IdfSiteFetch::failureOf(
     EspCode code, core::Instant<core::ms> deadline) const
 {

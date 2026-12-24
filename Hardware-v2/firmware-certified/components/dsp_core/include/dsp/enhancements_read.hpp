@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2B53-D3A9-EED6-970D
+// uses-cert: stamp-file GOLD 3351-0A23-5976-B777
 /// @file
 /// The enhancement levels the chip holds. It writes nothing.
 #pragma once
@@ -12,7 +12,7 @@
 namespace dsp {
 
 /// Depth of the stereo spread and of the bass boost.
-// uses-cert: stamp GOLD 8967-622D-EFE3-513D
+// uses-cert: stamp GOLD 7CCA-69C3-234F-7FA1
 struct EnhancementLevels {
     /// Stereo spread.
     EnhanceLevel stereo;

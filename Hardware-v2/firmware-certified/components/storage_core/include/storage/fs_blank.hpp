@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 64B6-AFED-80FD-A32E
+// uses-cert: stamp-file GOLD 7905-9F19-73A2-D964
 /// @file
 /// Whether U3 holds nothing, judged on a sample of it: only such a part may
 /// be formatted without a person.

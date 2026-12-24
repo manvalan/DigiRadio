@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8313-9955-46BD-B304
+// uses-cert: stamp-file GOLD 6799-FDDD-45F7-A747
 /// @file
 /// The order of the driver calls that open and close the access point.
 
@@ -19,7 +19,7 @@ using namespace setup_ap_test;
 using Calls = std::vector<std::string>;
 
 /// The configuration the tests open with.
-// uses-cert: stamp GOLD EEBE-4AF4-FC1A-8141
+// uses-cert: stamp GOLD 6BFE-E44A-4DB3-5244
 setup_ap::ApConfig testConfig()
 {
     auto passphrase = setup_ap::ApPassphrase::make(kPassphrase);
@@ -28,7 +28,7 @@ setup_ap::ApConfig testConfig()
 }
 
 /// The access point over the recording fakes.
-// uses-cert: stamp GOLD 2E5D-AB75-80ED-7252
+// uses-cert: stamp GOLD D782-3EE4-D563-313D
 struct SoftApRig {
     CallLog log;
     FakeStationRadio radio{log};
@@ -37,7 +37,7 @@ struct SoftApRig {
 };
 
 /// The calls made when this one fails during a start.
-// uses-cert: stamp GOLD 6F5B-33B9-C1B0-3938
+// uses-cert: stamp GOLD AE82-5668-D005-36CB
 Calls callsWhenFailing(const std::string& call)
 {
     SoftApRig rig;
@@ -50,7 +50,7 @@ Calls callsWhenFailing(const std::string& call)
 
 constexpr char kConfigure[] = "configure DigiRadio-CC4D";
 
-// uses-cert: stamp GOLD 664D-E029-6C0D-DE48
+// uses-cert: stamp GOLD 14B1-0EA4-D4C1-6717
 TEST(SoftAccessPointTest, ConfiguresWithTheRadioOffTheAir)
 {
     SoftApRig rig;
@@ -59,7 +59,7 @@ TEST(SoftAccessPointTest, ConfiguresWithTheRadioOffTheAir)
                                     kConfigure, "on"}));
 }
 
-// uses-cert: stamp GOLD 0EC8-CC72-D452-FC05
+// uses-cert: stamp GOLD A1CB-404B-E952-34DC
 TEST(SoftAccessPointTest, StopsAtTheFirstRefusedStep)
 {
     EXPECT_EQ(callsWhenFailing("station"), (Calls{"station"}));
@@ -69,14 +69,14 @@ TEST(SoftAccessPointTest, StopsAtTheFirstRefusedStep)
               (Calls{"station", "interface", "off"}));
 }
 
-// uses-cert: stamp GOLD 1483-E41A-9149-BAB4
+// uses-cert: stamp GOLD 56C9-F0FB-275C-479E
 TEST(SoftAccessPointTest, GoesBackToTheStationWhenTheModeIsRefused)
 {
     EXPECT_EQ(callsWhenFailing("both"),
               (Calls{"station", "interface", "off", "both", "leave", "on"}));
 }
 
-// uses-cert: stamp GOLD 288B-09D2-FA25-8766
+// uses-cert: stamp GOLD 45E7-01F5-0C79-1F22
 TEST(SoftAccessPointTest, NeverStartsAnUnconfiguredAccessPoint)
 {
     EXPECT_EQ(callsWhenFailing(kConfigure),
@@ -84,7 +84,7 @@ TEST(SoftAccessPointTest, NeverStartsAnUnconfiguredAccessPoint)
                      "leave", "on"}));
 }
 
-// uses-cert: stamp GOLD 9676-0C28-6B84-5576
+// uses-cert: stamp GOLD F471-69AC-9AFA-5D10
 TEST(SoftAccessPointTest, KeepsTheRadioOffWhenItCannotLeave)
 {
     SoftApRig rig;
@@ -94,7 +94,7 @@ TEST(SoftAccessPointTest, KeepsTheRadioOffWhenItCannotLeave)
                                     kConfigure, "leave"}));
 }
 
-// uses-cert: stamp GOLD 746E-04E3-3CD6-6A21
+// uses-cert: stamp GOLD 12B4-A8B9-8209-8FDA
 TEST(SoftAccessPointTest, ClosesByLeavingTheAccessPoint)
 {
     SoftApRig rig;
@@ -102,7 +102,7 @@ TEST(SoftAccessPointTest, ClosesByLeavingTheAccessPoint)
     EXPECT_EQ(rig.log.calls, (Calls{"leave"}));
 }
 
-// uses-cert: stamp GOLD 9634-F5D2-9658-8C4C
+// uses-cert: stamp GOLD 9BB6-C447-F639-650A
 TEST(SoftAccessPointTest, ReportsARefusedClose)
 {
     SoftApRig rig;

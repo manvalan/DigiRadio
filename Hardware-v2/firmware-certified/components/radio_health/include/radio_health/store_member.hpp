@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D478-4F86-2024-B243
+// uses-cert: stamp-file GOLD 977E-632C-AFDE-B2A3
 /// @file
 /// The "store" member of the radio object, written from the store report.
 #pragma once

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D205-A849-25E3-45B4
+// uses-cert: stamp-file GOLD BCD0-4E94-6F0F-5918
 /// @file
 /// Host tests of the choice between the copies of the images.
 
@@ -20,7 +20,7 @@ using radio::SourceChoice;
 using radio::SourcePriority;
 
 /// The two copies, both valid, and U3 mounted.
-// uses-cert: stamp GOLD BDC2-5C56-7CC8-2FE4
+// uses-cert: stamp GOLD 827E-C530-7E06-DD37
 struct Copies {
     /// The store in the flash of the ESP32.
     radio_test::FakeFlashReader internal;
@@ -28,11 +28,11 @@ struct Copies {
     radio_test::FakeU3Store u3;
 
     /// Mounts the file on U3.
-    // uses-cert: stamp GOLD CBE4-ECFC-6AEC-C8DD
+    // uses-cert: stamp GOLD 458F-812E-35E8-A00F
     Copies() { u3.why.reset(); }
 
     /// The choice over these copies.
-    // uses-cert: stamp GOLD 4A6F-67D3-9D56-B61F
+    // uses-cert: stamp GOLD 8030-8F5F-FCAC-EE15
     [[nodiscard]] radio::ChosenImages choice(SourcePriority priority)
     {
         return radio::ChosenImages({internal, u3}, priority);
@@ -40,7 +40,7 @@ struct Copies {
 };
 
 /// Whether the image can be loaded, or why not.
-// uses-cert: stamp GOLD 240C-DAE6-B078-3AFC
+// uses-cert: stamp GOLD 4546-6827-1913-77DA
 radio::RadioStatus check(const radio::IImageSource& image)
 {
     std::array<std::uint8_t, radio_test::kImageSizes[0]> scratch{};
@@ -50,7 +50,7 @@ radio::RadioStatus check(const radio::IImageSource& image)
 }  // namespace
 
 /// With the internal copy first and valid, U3 is not used.
-// uses-cert: stamp GOLD C483-BFA0-4B87-D9E1
+// uses-cert: stamp GOLD 4A12-0F19-6EF1-645B
 TEST(ChosenImages, TakesTheInternalCopyFirstByPriority)
 {
     Copies copies;
@@ -61,7 +61,7 @@ TEST(ChosenImages, TakesTheInternalCopyFirstByPriority)
 }
 
 /// A valid file on U3 is read by the boot when U3 comes first.
-// uses-cert: stamp GOLD A22C-C26A-5C8F-022A
+// uses-cert: stamp GOLD 769E-22B0-AB88-F848
 TEST(ChosenImages, ReadsAValidFileOnU3)
 {
     Copies copies;
@@ -73,7 +73,7 @@ TEST(ChosenImages, ReadsAValidFileOnU3)
 }
 
 /// Without a volume the internal copy is used, and it says so.
-// uses-cert: stamp GOLD D419-829C-270A-FF3D
+// uses-cert: stamp GOLD F504-3412-DA18-0A29
 TEST(ChosenImages, SaysThatNoVolumeIsMounted)
 {
     Copies copies;
@@ -85,7 +85,7 @@ TEST(ChosenImages, SaysThatNoVolumeIsMounted)
 }
 
 /// A file that is not there is named as missing.
-// uses-cert: stamp GOLD 8ED4-2952-2350-47CB
+// uses-cert: stamp GOLD 5F0E-2787-E100-FBD1
 TEST(ChosenImages, SaysThatTheFileIsMissing)
 {
     Copies copies;
@@ -96,7 +96,7 @@ TEST(ChosenImages, SaysThatTheFileIsMissing)
 }
 
 /// A file without a valid header is not used.
-// uses-cert: stamp GOLD 835C-3E60-87E6-C500
+// uses-cert: stamp GOLD 0534-9BC3-DB5C-9207
 TEST(ChosenImages, RefusesAFileWithoutHeader)
 {
     Copies copies;
@@ -107,7 +107,7 @@ TEST(ChosenImages, RefusesAFileWithoutHeader)
 }
 
 /// A file whose image lost its CRC is not used.
-// uses-cert: stamp GOLD DBD8-10A5-B7B4-B8A4
+// uses-cert: stamp GOLD 3209-6708-3869-2834
 TEST(ChosenImages, RefusesAFileWithABadImage)
 {
     Copies copies;
@@ -119,7 +119,7 @@ TEST(ChosenImages, RefusesAFileWithABadImage)
 }
 
 /// With a broken internal store, U3 rescues the boot.
-// uses-cert: stamp GOLD 7E99-234A-3C7B-B437
+// uses-cert: stamp GOLD 9DA1-09D0-332E-9A72
 TEST(ChosenImages, TakesU3WhenTheInternalStoreIsBroken)
 {
     Copies copies;
@@ -130,7 +130,7 @@ TEST(ChosenImages, TakesU3WhenTheInternalStoreIsBroken)
 }
 
 /// With both copies broken, the internal one is reported with U3's reason.
-// uses-cert: stamp GOLD CAFE-238F-7348-55AA
+// uses-cert: stamp GOLD E93F-505D-4FF7-8413
 TEST(ChosenImages, ReportsTheBrokenInternalStoreWhenBothFail)
 {
     Copies copies;
@@ -144,7 +144,7 @@ TEST(ChosenImages, ReportsTheBrokenInternalStoreWhenBothFail)
 }
 
 /// A boot from U3 that found a corrupt image goes to the internal copy.
-// uses-cert: stamp GOLD 027A-FFAB-42A0-998B
+// uses-cert: stamp GOLD 3BFA-2844-58C1-5109
 TEST(ChosenImages, FallsBackAfterACorruptImageOnU3)
 {
     Copies copies;
@@ -158,7 +158,7 @@ TEST(ChosenImages, FallsBackAfterACorruptImageOnU3)
 }
 
 /// A missing image on U3 is a header that no longer holds.
-// uses-cert: stamp GOLD 8695-92CB-820A-6257
+// uses-cert: stamp GOLD 64C3-EC64-A37C-A93D
 TEST(ChosenImages, FallsBackAfterAMissingImageOnU3)
 {
     Copies copies;
@@ -170,7 +170,7 @@ TEST(ChosenImages, FallsBackAfterAMissingImageOnU3)
 }
 
 /// A bus failure is the file's only when U3 can no longer be read.
-// uses-cert: stamp GOLD FD4C-8EF8-5825-38DF
+// uses-cert: stamp GOLD CABA-C00C-E848-9707
 TEST(ChosenImages, FallsBackOnABusFailureOnlyWhenU3IsUnreadable)
 {
     Copies copies;
@@ -185,7 +185,7 @@ TEST(ChosenImages, FallsBackOnABusFailureOnlyWhenU3IsUnreadable)
 }
 
 /// A failure of the chip is not one of the images.
-// uses-cert: stamp GOLD CB0F-7D09-A2CF-4A39
+// uses-cert: stamp GOLD 356C-318A-CC11-606C
 TEST(ChosenImages, KeepsU3AfterAFailureOfTheChip)
 {
     Copies copies;
@@ -196,7 +196,7 @@ TEST(ChosenImages, KeepsU3AfterAFailureOfTheChip)
 }
 
 /// A boot from the internal copy has nothing to fall back to.
-// uses-cert: stamp GOLD 918E-4C8D-E62C-2788
+// uses-cert: stamp GOLD CDD5-C20D-365E-C626
 TEST(ChosenImages, DoesNotFallBackFromTheInternalCopy)
 {
     Copies copies;
@@ -208,7 +208,7 @@ TEST(ChosenImages, DoesNotFallBackFromTheInternalCopy)
 }
 
 /// Every choice is made again: a file mounted later is taken.
-// uses-cert: stamp GOLD 66B5-655C-1616-D8FA
+// uses-cert: stamp GOLD 6FAC-45C3-E9EA-1CC1
 TEST(ChosenImages, TakesAFileMountedAfterAnEarlierChoice)
 {
     Copies copies;

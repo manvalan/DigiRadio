@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DF7B-C119-9329-AFEA
+// uses-cert: stamp-file GOLD BD44-C604-1AA1-45D2
 /// @file
 /// Stable names of the radio errors, as diagnostics show them.
 #pragma once

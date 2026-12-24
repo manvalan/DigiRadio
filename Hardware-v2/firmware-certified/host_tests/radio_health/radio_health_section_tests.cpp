@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5A3F-82FD-24D6-2BC1
+// uses-cert: stamp-file GOLD 0125-A92A-54D3-4FF4
 /// @file
 /// Host tests of the "radio" section of the health card.
 
@@ -17,7 +17,7 @@
 namespace {
 
 /// A powered radio whose FM firmware runs.
-// uses-cert: stamp GOLD 64F5-2AE0-C6EC-8ABC
+// uses-cert: stamp GOLD C0F3-07E4-9A6F-F719
 radio::RadioHealth bootedFmRadio()
 {
     radio::RadioHealth health{};
@@ -28,7 +28,7 @@ radio::RadioHealth bootedFmRadio()
 }
 
 /// A DAB measure with every number at the widest text it can have.
-// uses-cert: stamp GOLD 9F13-F4EB-D597-E4D1
+// uses-cert: stamp GOLD 5E6E-3DFE-F991-E71D
 radio::DabSignal widestDab()
 {
     using Level = std::numeric_limits<std::int8_t>;
@@ -44,7 +44,7 @@ radio::DabSignal widestDab()
                  radio::SignalValidity::Valid, radio_test::kSampleDabIndex}};
 }
 
-// uses-cert: stamp GOLD DA67-4F0F-767D-0AE6
+// uses-cert: stamp GOLD A8C7-4275-5930-2AA8
 TEST(RadioHealthSection, isTheRadioMember)
 {
     const radio_test::FakeRadioHealthSource radio;
@@ -52,7 +52,7 @@ TEST(RadioHealthSection, isTheRadioMember)
     EXPECT_EQ(section.name().text(), "radio");
 }
 
-// uses-cert: stamp GOLD FB77-A523-FE45-A029
+// uses-cert: stamp GOLD E616-F12C-A175-9287
 TEST(RadioHealthSection, rendersARadioThatIsNotBooted)
 {
     radio_test::FakeRadioHealthSource radio;
@@ -64,7 +64,7 @@ TEST(RadioHealthSection, rendersARadioThatIsNotBooted)
               R"({"analog":true,"band":"none","booted":false,"boot_ms":0})");
 }
 
-// uses-cert: stamp GOLD D8CE-B34D-0E02-5B6D
+// uses-cert: stamp GOLD 6497-695A-EE0D-81A9
 TEST(RadioHealthSection, rendersABootedRadio)
 {
     radio_test::FakeRadioHealthSource radio;
@@ -74,7 +74,7 @@ TEST(RadioHealthSection, rendersABootedRadio)
               R"({"analog":true,"band":"fm","booted":true,"boot_ms":260})");
 }
 
-// uses-cert: stamp GOLD 0322-7193-76FE-351C
+// uses-cert: stamp GOLD 18FA-9761-917B-8997
 TEST(RadioHealthSection, rendersTheErrorOfTheRadio)
 {
     radio_test::FakeRadioHealthSource radio;
@@ -86,7 +86,7 @@ TEST(RadioHealthSection, rendersTheErrorOfTheRadio)
               R"("error":"image_corrupt"})");
 }
 
-// uses-cert: stamp GOLD BD69-D90D-7EBD-B94F
+// uses-cert: stamp GOLD 3F24-3922-0298-058E
 TEST(RadioHealthSection, isWrittenInTheCard)
 {
     const radio_test::FakeRadioHealthSource radio;
@@ -99,7 +99,7 @@ TEST(RadioHealthSection, isWrittenInTheCard)
     EXPECT_NE(card.find(R"("radio":{"analog":false})"), std::string::npos);
 }
 
-// uses-cert: stamp GOLD 0F45-CA26-9C02-F312
+// uses-cert: stamp GOLD 4C2A-D2DE-F38C-ABFB
 TEST(RadioHealthSection, fitsTheLimitAtItsLongest)
 {
     radio_test::FakeRadioHealthSource radio;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BF29-8C05-D7EA-2810
+// uses-cert: stamp-file GOLD B7C0-BD7C-F79D-ABF0
 /// @file
 /// The enhancement and beep bodies of the app contract.
 #include "api/enhancement_codec.hpp"
@@ -12,7 +12,7 @@ namespace api {
 namespace {
 
 /// The level of a whole number, which must be in range.
-// uses-cert: stamp GOLD 0ED8-16FD-EDE9-44FE
+// uses-cert: stamp GOLD 7A94-DFA6-7B0D-3B52
 std::expected<EnhanceLevel, ApiError> levelOf(std::int64_t number)
 {
     if (!std::in_range<std::uint8_t>(number)) {
@@ -25,7 +25,7 @@ std::expected<EnhanceLevel, ApiError> levelOf(std::int64_t number)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 484F-0964-73B9-BEAB
+// uses-cert: stamp GOLD 4190-4B62-741D-496A
 std::expected<EnhanceLevel, ApiError> parseEnhanceLevel(std::string_view body)
 {
     return JsonReader::parse(body)
@@ -35,7 +35,7 @@ std::expected<EnhanceLevel, ApiError> parseEnhanceLevel(std::string_view body)
         .and_then(levelOf);
 }
 
-// uses-cert: stamp GOLD AA4B-E0F7-ED85-0258
+// uses-cert: stamp GOLD EBA5-BE77-C155-A40B
 std::expected<BeepState, ApiError> parseBeep(std::string_view body)
 {
     return JsonReader::parse(body)

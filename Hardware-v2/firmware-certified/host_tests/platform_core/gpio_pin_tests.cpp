@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B0DA-296A-597A-D96C
+// uses-cert: stamp-file GOLD 1C17-FD50-2F94-7FF1
 /// @file
 /// Host tests of the GPIO pin interface, run through its fake.
 
@@ -17,14 +17,14 @@ using platform_test::FakeGpioPin;
 
 }  // namespace
 
-// uses-cert: stamp GOLD E2D4-82E6-669F-E17F
+// uses-cert: stamp GOLD 6A12-5C5A-F242-7476
 TEST(GpioPin, StartsFloating)
 {
     FakeGpioPin pin;
     EXPECT_EQ(pin.state(), FakeGpioPin::PinState::HighZ);
 }
 
-// uses-cert: stamp GOLD 15FB-A2A4-425A-2EF9
+// uses-cert: stamp GOLD D592-5A6A-F478-08A6
 TEST(GpioPin, SetOutputDrivesTheGivenLevel)
 {
     FakeGpioPin pin;
@@ -33,7 +33,7 @@ TEST(GpioPin, SetOutputDrivesTheGivenLevel)
     EXPECT_EQ(pin.outputLevel(), core::PinLevel::High);
 }
 
-// uses-cert: stamp GOLD 215C-AC24-9692-2A21
+// uses-cert: stamp GOLD 5281-93C2-BEF8-589D
 TEST(GpioPin, ReleaseReturnsPinToHighZ)
 {
     FakeGpioPin pin;
@@ -42,7 +42,7 @@ TEST(GpioPin, ReleaseReturnsPinToHighZ)
     EXPECT_EQ(pin.state(), FakeGpioPin::PinState::HighZ);
 }
 
-// uses-cert: stamp GOLD 0E39-83AE-D9F8-17D0
+// uses-cert: stamp GOLD F68F-CB74-87DE-A652
 TEST(GpioPin, ReadLevelOfInputReturnsConfiguredLevel)
 {
     FakeGpioPin pin;
@@ -52,7 +52,7 @@ TEST(GpioPin, ReadLevelOfInputReturnsConfiguredLevel)
     EXPECT_EQ(*level, core::PinLevel::High);
 }
 
-// uses-cert: stamp GOLD A4EC-FA44-B198-CED6
+// uses-cert: stamp GOLD 605B-0DAD-07D4-38B9
 TEST(GpioPin, ReadLevelOfOutputReturnsDrivenLevel)
 {
     FakeGpioPin pin;
@@ -62,7 +62,7 @@ TEST(GpioPin, ReadLevelOfOutputReturnsDrivenLevel)
     EXPECT_EQ(*level, core::PinLevel::High);
 }
 
-// uses-cert: stamp GOLD AEEA-A49D-3D57-F372
+// uses-cert: stamp GOLD 12FE-2C00-E061-3979
 TEST(GpioPin, ForcedErrorIsReturnedAndLeavesStateUnchanged)
 {
     FakeGpioPin pin;
@@ -74,7 +74,7 @@ TEST(GpioPin, ForcedErrorIsReturnedAndLeavesStateUnchanged)
     EXPECT_EQ(pin.outputLevel(), core::PinLevel::Low);
 }
 
-// uses-cert: stamp GOLD CC09-A5BA-1791-E94D
+// uses-cert: stamp GOLD 4503-1F2B-A5F1-038B
 TEST(GpioPin, ForcedErrorAffectsOnlyTheNextCall)
 {
     FakeGpioPin pin;
@@ -84,7 +84,7 @@ TEST(GpioPin, ForcedErrorAffectsOnlyTheNextCall)
     EXPECT_EQ(pin.state(), FakeGpioPin::PinState::Output);
 }
 
-// uses-cert: stamp GOLD 2777-A30A-4234-6798
+// uses-cert: stamp GOLD 7F92-8986-10DD-C7BF
 TEST(GpioPin, CallsAreRecordedInOrder)
 {
     FakeGpioPin pin;

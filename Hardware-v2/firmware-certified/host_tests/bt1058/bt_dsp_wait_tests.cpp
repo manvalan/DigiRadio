@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9E55-B249-EFA8-7F88
+// uses-cert: stamp-file GOLD DAC3-6EF1-1CDF-48E6
 /// @file
 /// The settings of the module, and its one reboot, wait until the DSP gives
 /// the audio clock.
@@ -25,7 +25,7 @@ constexpr std::string_view kPing = "AT\r\n";
 constexpr std::string_view kReboot = "AT+REBOOT\r\n";
 
 /// A module that needs PROFILE written and one reboot.
-// uses-cert: stamp GOLD DD5E-A8B4-70EE-215E
+// uses-cert: stamp GOLD 6745-EFCD-4794-F23F
 ModuleModel receiver()
 {
     return ModuleModel(bt1058_test::rightSettings(), Memory::Keeps,
@@ -33,11 +33,11 @@ ModuleModel receiver()
 }
 
 /// Fixture: the service with a DSP that has not given its clock yet.
-// uses-cert: stamp GOLD 8F89-97E3-99DF-12B2
+// uses-cert: stamp GOLD 0A7D-E0B3-8F2D-C7CE
 class DspWaitTest : public bt1058_test::ServiceFixture {
 protected:
     /// Whether nothing but the ping was ever written.
-    // uses-cert: stamp GOLD 55EA-6F48-6117-1F24
+    // uses-cert: stamp GOLD 28A1-644C-0C3E-B640
     bool onlyPinged() const
     {
         return std::ranges::all_of(
@@ -46,7 +46,7 @@ protected:
     }
 
     /// Converses until the line goes out.
-    // uses-cert: stamp GOLD 95EA-4731-A481-A0B8
+    // uses-cert: stamp GOLD F6EE-A730-02C1-F270
     void converseUntil(ModuleModel& model, std::string_view line)
     {
         for (std::uint32_t done = 0; done < kSettleSteps; ++done) {
@@ -59,7 +59,7 @@ protected:
 };
 
 /// The module answers, yet no line of the settings and no reboot goes out.
-// uses-cert: stamp GOLD EA9A-EE4B-5D26-821E
+// uses-cert: stamp GOLD CA7E-9C15-1274-1495
 TEST_F(DspWaitTest, NoSettingGoesOutWithoutTheClockOfTheDsp)
 {
     dsp_.clock = DspClock::Absent;
@@ -70,7 +70,7 @@ TEST_F(DspWaitTest, NoSettingGoesOutWithoutTheClockOfTheDsp)
 }
 
 /// A DSP already running changes nothing of the reconciliation.
-// uses-cert: stamp GOLD E011-B6DE-6934-844D
+// uses-cert: stamp GOLD 005C-C46F-08A5-6AED
 TEST_F(DspWaitTest, ARunningDspReconcilesAtOnce)
 {
     ModuleModel model = receiver();
@@ -81,7 +81,7 @@ TEST_F(DspWaitTest, ARunningDspReconcilesAtOnce)
 }
 
 /// A clock that comes 20 s later starts the reconciliation then, once.
-// uses-cert: stamp GOLD 3DD2-2B34-29C0-5CC6
+// uses-cert: stamp GOLD 935E-D6D2-1474-A88D
 TEST_F(DspWaitTest, ALateDspReconcilesOnceWithOneReboot)
 {
     dsp_.clock = DspClock::Absent;
@@ -96,7 +96,7 @@ TEST_F(DspWaitTest, ALateDspReconcilesOnceWithOneReboot)
 }
 
 /// The wait has its own status, not a failure of the module.
-// uses-cert: stamp GOLD CF59-504A-1B8D-7E28
+// uses-cert: stamp GOLD 53A6-214C-2503-16E3
 TEST_F(DspWaitTest, TheWaitIsShownAsItsStatus)
 {
     dsp_.clock = DspClock::Absent;
@@ -107,7 +107,7 @@ TEST_F(DspWaitTest, TheWaitIsShownAsItsStatus)
 }
 
 /// A clock lost after the reconciliation brings no second reboot.
-// uses-cert: stamp GOLD D7F1-2FFE-5A53-7B78
+// uses-cert: stamp GOLD 4DF8-F2AD-CE0B-847E
 TEST_F(DspWaitTest, ADspLostAfterwardsBringsNoSecondReboot)
 {
     ModuleModel model = receiver();
@@ -121,7 +121,7 @@ TEST_F(DspWaitTest, ADspLostAfterwardsBringsNoSecondReboot)
 }
 
 /// A clock lost between PROFILE and the reboot holds the reboot back.
-// uses-cert: stamp GOLD F84F-5C2D-F6CB-7D36
+// uses-cert: stamp GOLD CC60-110A-72C1-25E6
 TEST_F(DspWaitTest, ADspLostMidwayHoldsTheReboot)
 {
     ModuleModel model = receiver();

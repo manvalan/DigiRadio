@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6B6A-E677-D451-2A2F
+// uses-cert: stamp-file GOLD F045-8DA6-1A8D-0D18
 /// @file
 /// Equalizer and enhancements of the audio profile, as a part of its own.
 #pragma once
@@ -14,7 +14,7 @@ namespace dsp_ports {
 
 /// The sound of the profile: the bands the app shows and the levels of the
 /// enhancements.
-// uses-cert: stamp GOLD C5F9-B23A-5586-8662
+// uses-cert: stamp GOLD 7BD8-222D-955D-2747
 struct SoundView {
     /// Bands, in order: band i is stage i of the program's EQ block.
     std::array<api::EqBandView, api::kEqBandCount> eq{};
@@ -23,7 +23,7 @@ struct SoundView {
 };
 
 /// Who owns equalizer and enhancements of the running program.
-// uses-cert: stamp GOLD 3805-5A15-A473-A66B
+// uses-cert: stamp GOLD 4B89-1ECE-B0B7-7D1D
 class ISoundSection {
 public:
     /// Sections are not destroyed through this interface's owner.

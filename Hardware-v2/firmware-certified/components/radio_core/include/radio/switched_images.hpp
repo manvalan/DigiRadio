@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D4DF-D9ED-BC45-EA9D
+// uses-cert: stamp-file GOLD 9A00-0CCC-9A44-4701
 /// @file
 /// Images that a boot reads from whichever copy was chosen last.
 #pragma once
@@ -13,7 +13,7 @@
 namespace radio {
 
 /// One image that reads from the copy it was last aimed at.
-// uses-cert: stamp GOLD EFC2-32F4-9A28-E98D
+// uses-cert: stamp GOLD 3D95-BB65-DB39-20A8
 class SwitchedImage final : public IImageSource {
 public:
     /// Reads from first until aimed elsewhere; first must outlive it.
@@ -32,7 +32,7 @@ private:
 };
 
 /// The three images of a boot, switched together.
-// uses-cert: stamp GOLD 4F1C-0DA3-8EA7-4D16
+// uses-cert: stamp GOLD 74BA-D01A-A5F3-8AFB
 class SwitchedImages final {
 public:
     /// Reads from first until aimed elsewhere.

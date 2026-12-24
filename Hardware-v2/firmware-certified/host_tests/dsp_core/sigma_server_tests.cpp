@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 88A5-0B2E-27F2-5668
+// uses-cert: stamp-file GOLD 23F8-0F8B-657D-EA7A
 /// @file
 /// Tests of the bridge from the socket ports to the fake chip.
 
@@ -18,7 +18,7 @@ namespace dsp::test {
 namespace {
 
 /// What a client sends and receives; it outlives its connection.
-// uses-cert: stamp GOLD FD91-2D7B-8319-D389
+// uses-cert: stamp GOLD 9E70-FB3F-39C4-8422
 struct Script {
     std::deque<Frame> incoming;
     std::vector<Frame> sent;
@@ -26,13 +26,13 @@ struct Script {
 };
 
 /// A client that sends its script and then ends the connection.
-// uses-cert: stamp GOLD CA1B-BD29-AA51-CEBB
+// uses-cert: stamp GOLD 4EB3-906B-00BC-FC96
 class FakeConnection final : public ISigmaConnection {
 public:
-    // uses-cert: stamp GOLD 3D5C-E831-C88D-2250
+    // uses-cert: stamp GOLD 6CC9-27E4-0064-6E57
     explicit FakeConnection(Script& script) : script_(script) {}
 
-    // uses-cert: stamp GOLD 45A6-3E19-795C-AC23
+    // uses-cert: stamp GOLD 70A0-33F0-1CDA-7C97
     std::expected<ByteCount, SocketError> receive(
         std::span<std::uint8_t> out, std::chrono::milliseconds) override
     {
@@ -45,7 +45,7 @@ public:
         return ByteCount{chunk.size()};
     }
 
-    // uses-cert: stamp GOLD 711E-FF48-59E1-25C3
+    // uses-cert: stamp GOLD FB20-3073-AB7A-4B3E
     std::expected<void, SocketError> send(
         std::span<const std::uint8_t> bytes) override
     {
@@ -53,7 +53,7 @@ public:
         return {};
     }
 
-    // uses-cert: stamp GOLD AD0E-1100-27DC-EC98
+    // uses-cert: stamp GOLD 15A3-2A32-19B5-1554
     void close() override { ++script_.closes; }
 
 private:
@@ -61,10 +61,10 @@ private:
 };
 
 /// A listener that offers the clients a test queued.
-// uses-cert: stamp GOLD 529D-EF6B-6032-8146
+// uses-cert: stamp GOLD B21B-21B1-C928-11F3
 class FakeListener final : public ISigmaListener {
 public:
-    // uses-cert: stamp GOLD 619C-44E6-200B-D688
+    // uses-cert: stamp GOLD C07E-3C4C-D382-041A
     std::expected<void, SocketError> open(TcpPort port) override
     {
         ++opens;
@@ -75,7 +75,7 @@ public:
         return {};
     }
 
-    // uses-cert: stamp GOLD 0EF2-BD58-307B-352F
+    // uses-cert: stamp GOLD AEA0-7734-190E-ABFC
     std::expected<std::optional<SigmaPeer>, SocketError> accept(
         std::chrono::milliseconds) override
     {
@@ -91,7 +91,7 @@ public:
             address, std::make_unique<FakeConnection>(*script)};
     }
 
-    // uses-cert: stamp GOLD 3DA2-5082-19A1-B962
+    // uses-cert: stamp GOLD 1E0E-8225-28BF-49D0
     void close() override { ++closes; }
 
     std::deque<std::pair<Ipv4Address, Script*>> waiting;
@@ -103,7 +103,7 @@ public:
 };
 
 /// The whole bridge on fakes, the DSP side in its own thread.
-// uses-cert: stamp GOLD E3D2-8179-ED26-3EBF
+// uses-cert: stamp GOLD C832-A3AD-CCA1-064B
 struct ServerRig : DspSideRig {
     SigmaConnectionLoop loop{exchange, control};
     FakeListener listener;
@@ -111,7 +111,7 @@ struct ServerRig : DspSideRig {
     Script script;
 
     /// Serves one client that sends these chunks.
-    // uses-cert: stamp GOLD 20FD-9DB0-2D8C-AF3A
+    // uses-cert: stamp GOLD B11B-4E1B-F48A-0584
     void serve(std::deque<Frame> chunks, Ipv4Address from = kBridgePeer)
     {
         script.incoming = std::move(chunks);
@@ -121,7 +121,7 @@ struct ServerRig : DspSideRig {
     }
 };
 
-// uses-cert: stamp GOLD 2FD9-73E7-5552-C70B
+// uses-cert: stamp GOLD A79F-9776-1E70-BE06
 TEST(SigmaServer, OpensNoSocketWhileTheBridgeIsClosed)
 {
     ServerRig rig;
@@ -130,7 +130,7 @@ TEST(SigmaServer, OpensNoSocketWhileTheBridgeIsClosed)
     EXPECT_EQ(rig.listener.closes, 0);
 }
 
-// uses-cert: stamp GOLD 1E9B-E3D0-2AA8-1810
+// uses-cert: stamp GOLD E60D-F4CC-8AA9-560C
 TEST(SigmaServer, ListensOnThePortWhileOpenAndStopsAfter)
 {
     ServerRig rig;
@@ -145,7 +145,7 @@ TEST(SigmaServer, ListensOnThePortWhileOpenAndStopsAfter)
     EXPECT_EQ(rig.listener.closes, 1);
 }
 
-// uses-cert: stamp GOLD 7752-E1B1-D1D6-9081
+// uses-cert: stamp GOLD A6A1-2A68-F466-0D87
 TEST(SigmaServer, AnswersAClientWhoseBytesComeOneByOne)
 {
     ServerRig rig;
@@ -162,7 +162,7 @@ TEST(SigmaServer, AnswersAClientWhoseBytesComeOneByOne)
     EXPECT_EQ(rig.script.closes, 1);
 }
 
-// uses-cert: stamp GOLD AF18-0E8F-7CAE-ABE6
+// uses-cert: stamp GOLD 6972-F7B1-A578-F345
 TEST(SigmaServer, ClosesAnyOtherPeerUnheard)
 {
     ServerRig rig;
@@ -172,7 +172,7 @@ TEST(SigmaServer, ClosesAnyOtherPeerUnheard)
     EXPECT_EQ(rig.script.closes, 1);
 }
 
-// uses-cert: stamp GOLD 0B12-4D03-657B-A36E
+// uses-cert: stamp GOLD 6EA7-B0CB-D65E-0DD6
 TEST(SigmaServer, DropsTheClientAtARefusedWriteAndKeepsListening)
 {
     ServerRig rig;
@@ -184,7 +184,7 @@ TEST(SigmaServer, DropsTheClientAtARefusedWriteAndKeepsListening)
     EXPECT_EQ(rig.control.status().state, BridgeState::Listening);
 }
 
-// uses-cert: stamp GOLD F03B-158D-2132-1990
+// uses-cert: stamp GOLD CCF8-96CB-C313-15F7
 TEST(SigmaServer, AnswersARefusedReadAndGoesOn)
 {
     ServerRig rig;
@@ -194,7 +194,7 @@ TEST(SigmaServer, AnswersARefusedReadAndGoesOn)
     EXPECT_EQ(rig.script.sent.size(), kTwoAnswers);
 }
 
-// uses-cert: stamp GOLD C2F1-2241-0D24-4AAB
+// uses-cert: stamp GOLD A349-43A4-3EAD-EABA
 TEST(SigmaServer, DropsAClientThatSpeaksAnotherProtocol)
 {
     ServerRig rig;
@@ -204,7 +204,7 @@ TEST(SigmaServer, DropsAClientThatSpeaksAnotherProtocol)
     EXPECT_EQ(rig.script.incoming.size(), 1);
 }
 
-// uses-cert: stamp GOLD 163A-EC81-8C45-9D88
+// uses-cert: stamp GOLD 3451-ED5F-A816-F590
 TEST(SigmaServer, ClosesTheBridgeWhenItCannotListen)
 {
     ServerRig rig;
@@ -215,7 +215,7 @@ TEST(SigmaServer, ClosesTheBridgeWhenItCannotListen)
     EXPECT_EQ(rig.listener.closes, 0);
 }
 
-// uses-cert: stamp GOLD 2600-F7B1-2BA2-9E8A
+// uses-cert: stamp GOLD AB29-8CFC-9979-7DAB
 TEST(SigmaServer, ClosesTheBridgeWhenItCannotAccept)
 {
     ServerRig rig;

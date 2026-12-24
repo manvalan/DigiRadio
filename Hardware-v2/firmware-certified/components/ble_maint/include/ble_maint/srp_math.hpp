@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3BDE-3BBA-54A0-2584
+// uses-cert: stamp-file GOLD 722C-5155-6087-D8E0
 /// @file
 /// Seam over the SRP6a salt and verifier of a new password.
 #pragma once
@@ -20,7 +20,7 @@ enum class SrpError {
 };
 
 /// Salt and verifier of a password, as the Bluetooth security needs them.
-// uses-cert: stamp GOLD BB88-7591-CF78-C86F
+// uses-cert: stamp GOLD 1960-B320-4CC7-5EA4
 struct SrpMaterial {
     /// Random salt chosen by the generator.
     std::array<std::uint8_t, kSrpSaltBytes> salt;
@@ -30,7 +30,7 @@ struct SrpMaterial {
 
 /// Generates the SRP salt and verifier of a new password. The real one
 /// forwards to esp_srp_gen_salt_verifier; tests use a fake.
-// uses-cert: stamp GOLD A446-9676-E037-41C4
+// uses-cert: stamp GOLD DCB0-0569-1CC2-D17E
 class ISrpMath {
 public:
     /// Lets the concrete math release its resources.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CB1C-3B02-F862-B8A3
+// uses-cert: stamp-file GOLD 8A5D-48D9-3230-ADF1
 /// @file
 /// Linear fade-in in dB.
 
@@ -10,7 +10,7 @@
 
 namespace svc {
 
-// uses-cert: stamp GOLD 4DD0-C294-87B8-7662
+// uses-cert: stamp GOLD DAA7-6459-5841-3366
 core::VolumeLevel rampLevel(core::VolumeLevel target,
                             core::Delay<core::ms> elapsed,
                             FadeIn fade) noexcept

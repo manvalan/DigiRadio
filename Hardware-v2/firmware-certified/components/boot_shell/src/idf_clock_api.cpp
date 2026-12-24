@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F794-E899-9174-7B7A
+// uses-cert: stamp-file GOLD 34BB-40D6-1791-44EA
 /// @file
 /// ESP-IDF forwarder of the clock seam.
 
@@ -8,7 +8,7 @@
 
 namespace boot_shell {
 
-// uses-cert: stamp GOLD 4005-E7BB-894F-BF20
+// uses-cert: stamp GOLD 9B6A-819B-8694-40A4
 std::uint64_t IdfClockApi::microsSinceBoot() const
 {
     return static_cast<std::uint64_t>(esp_timer_get_time());

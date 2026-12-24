@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 275A-4459-FE9A-85D6
+// uses-cert: stamp-file GOLD FC1A-4423-973E-B854
 /// @file
 /// The segments of a RadioText.
 
@@ -13,7 +13,7 @@ namespace radio {
 namespace {
 
 /// The worst quality of the blocks that carry the segment.
-// uses-cert: stamp GOLD 945C-D98C-2897-EF2D
+// uses-cert: stamp GOLD 6EEC-5FB3-2D5C-9BF3
 BlockQuality qualityOf(const RdsGroup& group) noexcept
 {
     const BlockQuality worst = std::max(group.quality(RdsBlockId::B),
@@ -24,7 +24,7 @@ BlockQuality qualityOf(const RdsGroup& group) noexcept
 }
 
 /// Fills the characters: C then D for 2A, D alone for 2B.
-// uses-cert: stamp GOLD BE61-63A6-30F9-B9D6
+// uses-cert: stamp GOLD E967-F35E-3E63-9040
 void readCharacters(const RdsGroup& group, RtSegment& segment) noexcept
 {
     const auto last = charactersOf(group.word(RdsBlockId::D));
@@ -37,7 +37,7 @@ void readCharacters(const RdsGroup& group, RtSegment& segment) noexcept
 }
 
 /// The characters of the segment that count.
-// uses-cert: stamp GOLD 8C56-2622-6129-652E
+// uses-cert: stamp GOLD A383-BB07-502E-3EE2
 std::span<const std::byte> charactersOf(const RtSegment& segment) noexcept
 {
     return std::span(segment.characters).first(segment.width);
@@ -45,7 +45,7 @@ std::span<const std::byte> charactersOf(const RtSegment& segment) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 494E-1FD4-C2DF-4898
+// uses-cert: stamp GOLD CDAD-856C-7DFE-2619
 RtSegment segmentOf(const RdsGroup& group) noexcept
 {
     RtSegment segment{
@@ -56,7 +56,7 @@ RtSegment segmentOf(const RdsGroup& group) noexcept
     return segment;
 }
 
-// uses-cert: stamp GOLD 91F5-6085-D719-F282
+// uses-cert: stamp GOLD 014A-CF35-2410-3CEB
 void RtBuffer::take(const RtSegment& segment) noexcept
 {
     if (segment.quality == BlockQuality::Rejected) {
@@ -69,7 +69,7 @@ void RtBuffer::take(const RtSegment& segment) noexcept
     hold(segment);
 }
 
-// uses-cert: stamp GOLD 29BE-AA74-4006-45C8
+// uses-cert: stamp GOLD DBA2-8EE6-9F1E-DA08
 bool RtBuffer::repeats(const RtSegment& segment) const noexcept
 {
     const auto held = std::span(waiting_).subspan(
@@ -78,7 +78,7 @@ bool RtBuffer::repeats(const RtSegment& segment) const noexcept
            std::ranges::equal(held, charactersOf(segment));
 }
 
-// uses-cert: stamp GOLD 949E-1B19-782F-022D
+// uses-cert: stamp GOLD 0F90-2DCC-4DCC-9DC2
 void RtBuffer::accept(const RtSegment& segment) noexcept
 {
     std::ranges::copy(charactersOf(segment),
@@ -87,7 +87,7 @@ void RtBuffer::accept(const RtSegment& segment) noexcept
     pending_.reset(segment.index);
 }
 
-// uses-cert: stamp GOLD B23F-85F3-E3A4-5B3F
+// uses-cert: stamp GOLD 5FE9-44BE-96E3-4AA1
 void RtBuffer::hold(const RtSegment& segment) noexcept
 {
     std::ranges::copy(charactersOf(segment),
@@ -95,7 +95,7 @@ void RtBuffer::hold(const RtSegment& segment) noexcept
     pending_.set(segment.index);
 }
 
-// uses-cert: stamp GOLD B90E-9780-26E0-C44D
+// uses-cert: stamp GOLD 3BC5-017F-4381-99D6
 std::optional<std::size_t> RtBuffer::wholeLength(
     std::size_t width) const noexcept
 {
@@ -113,13 +113,13 @@ std::optional<std::size_t> RtBuffer::wholeLength(
     return kRtSegments * width;
 }
 
-// uses-cert: stamp GOLD DC83-9EA5-B5F2-A71E
+// uses-cert: stamp GOLD 8DA1-95F6-B736-F07D
 std::span<const std::byte> RtBuffer::characters() const noexcept
 {
     return taken_;
 }
 
-// uses-cert: stamp GOLD 994F-74EB-C273-BE44
+// uses-cert: stamp GOLD 248A-BF09-AD49-EDA1
 void RtBuffer::clear() noexcept
 {
     seen_.reset();

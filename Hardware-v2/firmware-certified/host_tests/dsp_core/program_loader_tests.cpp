@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ED10-66AB-4167-0052
+// uses-cert: stamp-file GOLD AB5E-3A6B-1CC4-895A
 /// @file
 /// Host tests of the DSP program download: synthetic images and the real one.
 
@@ -25,7 +25,7 @@ using Outcome = std::expected<void, dsp::DspError>;
 using Override = std::optional<dsp::RegisterOverride>;
 
 /// One record of a synthetic image.
-// uses-cert: stamp GOLD D4A0-360D-EF7D-BE44
+// uses-cert: stamp GOLD 30DB-6132-A18C-832A
 struct Step {
     /// Write or delay.
     std::uint8_t kind;
@@ -36,14 +36,14 @@ struct Step {
 };
 
 /// A write record.
-// uses-cert: stamp GOLD F525-39B0-EECE-FF53
+// uses-cert: stamp GOLD D3AA-C5C2-C421-D095
 Step writeOf(std::uint16_t address, std::span<const std::uint8_t> data)
 {
     return {dsp::kImageKindWrite, address, {data.begin(), data.end()}};
 }
 
 /// A delay record.
-// uses-cert: stamp GOLD B72E-1EF6-50B7-6020
+// uses-cert: stamp GOLD 0EDA-AA5D-CFA8-E81C
 Step delayOf()
 {
     return {dsp::kImageKindDelay, dsp::kDelayAddress,
@@ -51,7 +51,7 @@ Step delayOf()
 }
 
 /// Bytes that differ from one block to the next.
-// uses-cert: stamp GOLD F1BE-AC13-EBB3-8BAA
+// uses-cert: stamp GOLD AF69-5B6F-5C73-A3E9
 Buffer pattern(std::size_t size)
 {
     Buffer bytes(size);
@@ -62,7 +62,7 @@ Buffer pattern(std::size_t size)
 }
 
 /// Appends a 16-bit number, high byte first.
-// uses-cert: stamp GOLD B4AC-7557-DCBB-BFF6
+// uses-cert: stamp GOLD 1E28-64BD-4D61-D356
 void put16(Buffer& out, std::size_t value)
 {
     out.push_back(static_cast<std::uint8_t>(value >> dsp::kByteBits));
@@ -70,7 +70,7 @@ void put16(Buffer& out, std::size_t value)
 }
 
 /// The image holding the steps, in the committed format.
-// uses-cert: stamp GOLD EBBB-2F83-8F2A-6699
+// uses-cert: stamp GOLD A339-0B0C-AA7C-1006
 Buffer imageOf(const std::vector<Step>& steps)
 {
     Buffer image{dsp::kImageMagic.begin(), dsp::kImageMagic.end()};
@@ -86,7 +86,7 @@ Buffer imageOf(const std::vector<Step>& steps)
 }
 
 /// The bytes of a register value.
-// uses-cert: stamp GOLD 9D0B-60A4-F02A-F1C4
+// uses-cert: stamp GOLD F5F9-F242-9283-78C6
 Buffer registerBytes(std::uint16_t value)
 {
     Buffer bytes;
@@ -95,7 +95,7 @@ Buffer registerBytes(std::uint16_t value)
 }
 
 /// The committed image of program v5.
-// uses-cert: stamp GOLD 9BFA-8372-231E-B3DB
+// uses-cert: stamp GOLD A5AC-03B5-7069-AAEC
 Buffer committedImage()
 {
     std::ifstream file{DSP_PROGRAM_V5_PATH, std::ios::binary};
@@ -103,10 +103,10 @@ Buffer committedImage()
 }
 
 /// A loader on fakes whose chip reports a locked PLL and a running core.
-// uses-cert: stamp GOLD F60F-9F6A-06ED-05BF
+// uses-cert: stamp GOLD 2944-A5AE-A896-8821
 class ProgramLoaderTest : public ::testing::Test {
 protected:
-    // uses-cert: stamp GOLD 8880-39F9-AF7E-0E26
+    // uses-cert: stamp GOLD 8146-1814-2410-5BAF
     ProgramLoaderTest()
     {
         answer(dsp::test::kPllLockAddress, dsp::test::kPllLocked);
@@ -114,14 +114,14 @@ protected:
     }
 
     /// Forces the value of a status register.
-    // uses-cert: stamp GOLD 278B-1488-918D-6757
+    // uses-cert: stamp GOLD 471C-F108-2DFA-9443
     void answer(std::uint16_t address, std::uint16_t value)
     {
         bus_.serve(address, registerBytes(value));
     }
 
     /// Parses the bytes and downloads them.
-    // uses-cert: stamp GOLD 26A6-D015-CCBF-2308
+    // uses-cert: stamp GOLD 9333-7F76-5193-604F
     Outcome load(const Buffer& bytes, Override replacement = std::nullopt)
     {
         const auto image = dsp::ProgramImage::parse(bytes);
@@ -133,7 +133,7 @@ protected:
     }
 
     /// Checks address and data of one write.
-    // uses-cert: stamp GOLD 61EA-3D73-0D6F-8772
+    // uses-cert: stamp GOLD A36F-41F2-B9B9-0DEF
     void expectWrite(std::size_t index, std::uint16_t address,
                      std::span<const std::uint8_t> data) const
     {
@@ -148,14 +148,14 @@ protected:
 };
 
 /// Reads of the bus noted in the log.
-// uses-cert: stamp GOLD 9022-B786-DFCA-8851
+// uses-cert: stamp GOLD 5167-4F0F-3409-FC82
 std::size_t readsIn(const dsp::fakes::CallLog& log)
 {
     return static_cast<std::size_t>(std::ranges::count(log, "bus.read"));
 }
 
 /// Waits of the status poll noted in the log.
-// uses-cert: stamp GOLD 9269-A4E1-7EDE-049D
+// uses-cert: stamp GOLD 8D87-D563-277E-FF7E
 std::size_t pollWaitsIn(const dsp::fakes::CallLog& log)
 {
     const std::string wait =
@@ -173,7 +173,7 @@ constexpr dsp::CellOverride kInnerCells{
     dsp::ParamWord{dsp::test::kSilenceWord}};
 
 /// The bytes of all writes, one after the other.
-// uses-cert: stamp GOLD 324B-E39A-CB06-AD17
+// uses-cert: stamp GOLD 79C7-04CC-D569-477F
 Buffer sentBytes(const dsp::fakes::FakeAdauBus& bus)
 {
     Buffer all;
@@ -184,7 +184,7 @@ Buffer sentBytes(const dsp::fakes::FakeAdauBus& bus)
 }
 
 /// The bytes of all write records, one after the other.
-// uses-cert: stamp GOLD 6259-076A-665C-0256
+// uses-cert: stamp GOLD 088C-F91F-39EE-74C9
 Buffer imageBytes(const dsp::ProgramImage& image)
 {
     Buffer all;
@@ -197,7 +197,7 @@ Buffer imageBytes(const dsp::ProgramImage& image)
 }
 
 /// True when some write puts the value into the register.
-// uses-cert: stamp GOLD 4FAB-8467-8967-B15D
+// uses-cert: stamp GOLD 7E10-690C-1302-F1AA
 bool sentToRegister(const dsp::fakes::FakeAdauBus& bus,
                     std::uint16_t address, std::uint16_t value)
 {
@@ -209,7 +209,7 @@ bool sentToRegister(const dsp::fakes::FakeAdauBus& bus,
 }  // namespace
 
 /// Memory is cut into blocks of 4080 bytes, 1020 words apart.
-// uses-cert: stamp GOLD 85BA-EAA1-D66D-0911
+// uses-cert: stamp GOLD 1231-2D8B-1AFD-CD99
 TEST_F(ProgramLoaderTest, SplitsMemoryIntoBlocks)
 {
     const Buffer data = pattern(dsp::test::kLongMemoryBytes);
@@ -224,7 +224,7 @@ TEST_F(ProgramLoaderTest, SplitsMemoryIntoBlocks)
 }
 
 /// Registers hold 2 bytes per address, so blocks are 2040 addresses apart.
-// uses-cert: stamp GOLD A58D-F0BD-1536-FB96
+// uses-cert: stamp GOLD E15C-7824-A98E-62FD
 TEST_F(ProgramLoaderTest, SplitsRegistersByRegisterWords)
 {
     const Buffer data = pattern(dsp::test::kLongRegisterBytes);
@@ -238,7 +238,7 @@ TEST_F(ProgramLoaderTest, SplitsRegistersByRegisterWords)
 }
 
 /// A block that reads back differently stops the download at once.
-// uses-cert: stamp GOLD 08EA-163C-664F-843B
+// uses-cert: stamp GOLD 33EF-DEBD-BE60-6208
 TEST_F(ProgramLoaderTest, ReadBackMismatchStops)
 {
     bus_.corrupt(dsp::test::kDm1Address);
@@ -252,7 +252,7 @@ TEST_F(ProgramLoaderTest, ReadBackMismatchStops)
 }
 
 /// Memory is read back; registers are not, only the two status reads remain.
-// uses-cert: stamp GOLD 72A7-37B7-F103-8840
+// uses-cert: stamp GOLD 006F-CEF1-E7E9-EA13
 TEST_F(ProgramLoaderTest, ReadsBackMemoryOnly)
 {
     ASSERT_TRUE(load(imageOf(
@@ -265,7 +265,7 @@ TEST_F(ProgramLoaderTest, ReadsBackMemoryOnly)
 }
 
 /// A delay record waits 11 ms, whatever its count says.
-// uses-cert: stamp GOLD 69FE-10B3-B2CA-2CB0
+// uses-cert: stamp GOLD 4E66-2E7E-B61C-A292
 TEST_F(ProgramLoaderTest, DelayRecordWaitsElevenMs)
 {
     ASSERT_TRUE(load(imageOf({delayOf()})));
@@ -276,7 +276,7 @@ TEST_F(ProgramLoaderTest, DelayRecordWaitsElevenMs)
 }
 
 /// A silent chip or a wrong PLL value is never a success.
-// uses-cert: stamp GOLD 415D-353A-AF76-C038
+// uses-cert: stamp GOLD 2599-9353-3087-7623
 TEST_F(ProgramLoaderTest, RefusesEveryBadPllValue)
 {
     for (const std::uint16_t value : dsp::test::kBadPllValues) {
@@ -286,7 +286,7 @@ TEST_F(ProgramLoaderTest, RefusesEveryBadPllValue)
 }
 
 /// A core that reads silent or stopped is never a success.
-// uses-cert: stamp GOLD 91E4-A7AD-0E3B-AF84
+// uses-cert: stamp GOLD E289-17EF-F7BC-A1B1
 TEST_F(ProgramLoaderTest, RefusesACoreThatDoesNotRun)
 {
     answer(dsp::test::kCoreStatusAddress, dsp::test::kSilentLow);
@@ -299,7 +299,7 @@ TEST_F(ProgramLoaderTest, RefusesACoreThatDoesNotRun)
 
 /// The chip sleeps between two samples: the legacy driver takes that, and a
 /// brief stall, as running, so the download succeeds.
-// uses-cert: stamp GOLD 7F2F-BBA9-475A-ED82
+// uses-cert: stamp GOLD A642-E4C7-B2E4-4FDC
 TEST_F(ProgramLoaderTest, AcceptsEveryStateOfARunningCore)
 {
     for (const std::uint16_t word : dsp::test::kRunningCoreWords) {
@@ -311,7 +311,7 @@ TEST_F(ProgramLoaderTest, AcceptsEveryStateOfARunningCore)
 
 /// The chip gets 1 ms after each write that starts or stops its core, as
 /// the legacy driver gives it: the status is read only after that.
-// uses-cert: stamp GOLD 9A25-78A5-2EF1-C933
+// uses-cert: stamp GOLD 5A85-D817-3427-A551
 TEST_F(ProgramLoaderTest, WaitsAfterEachCoreRegister)
 {
     ASSERT_TRUE(load(imageOf(
@@ -328,7 +328,7 @@ TEST_F(ProgramLoaderTest, WaitsAfterEachCoreRegister)
 
 /// The words that judged the start are kept; a PLL that is not locked ends
 /// the start before the core status is read.
-// uses-cert: stamp GOLD 828B-D7E0-36ED-E761
+// uses-cert: stamp GOLD D7CE-786B-22AE-24E2
 TEST_F(ProgramLoaderTest, KeepsTheWordsOfTheStart)
 {
     const Buffer bytes = imageOf({delayOf()});
@@ -349,7 +349,7 @@ TEST_F(ProgramLoaderTest, KeepsTheWordsOfTheStart)
 }
 
 /// A failed write stops the download and is returned.
-// uses-cert: stamp GOLD BDC6-90FD-30A8-1AC8
+// uses-cert: stamp GOLD F743-F700-778D-EB98
 TEST_F(ProgramLoaderTest, WriteErrorStops)
 {
     bus_.failOnCall(dsp::test::kFirstCall);
@@ -362,7 +362,7 @@ TEST_F(ProgramLoaderTest, WriteErrorStops)
 }
 
 /// A failed read-back keeps its own cause.
-// uses-cert: stamp GOLD 0E8B-91AA-2501-4B59
+// uses-cert: stamp GOLD F506-84C2-1D46-1B51
 TEST_F(ProgramLoaderTest, ReadBackErrorIsReturned)
 {
     bus_.failOnCall(dsp::test::kSecondCall);
@@ -373,7 +373,7 @@ TEST_F(ProgramLoaderTest, ReadBackErrorIsReturned)
 }
 
 /// A failed status read keeps its own cause.
-// uses-cert: stamp GOLD 979E-9531-E71A-CE02
+// uses-cert: stamp GOLD 4B34-41C5-34E6-6587
 TEST_F(ProgramLoaderTest, StatusReadErrorIsReturned)
 {
     bus_.failOnCall(dsp::test::kFirstCall);
@@ -383,7 +383,7 @@ TEST_F(ProgramLoaderTest, StatusReadErrorIsReturned)
 }
 
 /// The override is sent in place of the value of the image.
-// uses-cert: stamp GOLD 9E95-7E9A-A1BF-09BD
+// uses-cert: stamp GOLD 494F-FE5A-45B5-A5E5
 TEST_F(ProgramLoaderTest, OverrideReplacesTheValue)
 {
     ASSERT_TRUE(load(imageOf({writeOf(dsp::test::kSerialByte50Address,
@@ -395,7 +395,7 @@ TEST_F(ProgramLoaderTest, OverrideReplacesTheValue)
 }
 
 /// Inside a longer register write only the named register changes.
-// uses-cert: stamp GOLD 2FEA-AC14-1708-F762
+// uses-cert: stamp GOLD B79F-DD1E-E6A0-D5A4
 TEST_F(ProgramLoaderTest, OverrideInsideALongerWrite)
 {
     ASSERT_TRUE(load(imageOf({writeOf(dsp::test::kBeforeSerialByte,
@@ -406,7 +406,7 @@ TEST_F(ProgramLoaderTest, OverrideInsideALongerWrite)
 }
 
 /// Without an override the value of the image is written.
-// uses-cert: stamp GOLD A6EE-FA61-590D-BEA6
+// uses-cert: stamp GOLD 0FE7-0259-416D-3700
 TEST_F(ProgramLoaderTest, WithoutOverrideTheOriginalIsWritten)
 {
     ASSERT_TRUE(load(imageOf({writeOf(dsp::test::kSerialByte50Address,
@@ -416,7 +416,7 @@ TEST_F(ProgramLoaderTest, WithoutOverrideTheOriginalIsWritten)
 }
 
 /// The committed program loads, and only its bytes reach the bus.
-// uses-cert: stamp GOLD F01B-7C56-B474-11D1
+// uses-cert: stamp GOLD A9BF-0C9F-3CC0-C616
 TEST_F(ProgramLoaderTest, LoadsTheCommittedProgram)
 {
     const Buffer bytes = committedImage();
@@ -429,7 +429,7 @@ TEST_F(ProgramLoaderTest, LoadsTheCommittedProgram)
 }
 
 /// With the board override the export value never reaches the register.
-// uses-cert: stamp GOLD 2846-8545-ADDB-6CD1
+// uses-cert: stamp GOLD 4BB3-8F38-757A-0326
 TEST_F(ProgramLoaderTest, CommittedProgramTakesTheBoardValue)
 {
     ASSERT_TRUE(load(committedImage(), kBoardOverride));
@@ -440,7 +440,7 @@ TEST_F(ProgramLoaderTest, CommittedProgramTakesTheBoardValue)
 }
 
 /// Both cells of a pair take the new word; the cells around them keep theirs.
-// uses-cert: stamp GOLD EDF3-9230-7CD0-95B3
+// uses-cert: stamp GOLD 5EAF-DFD2-367E-138F
 TEST_F(ProgramLoaderTest, CellOverrideReplacesOnlyItsCells)
 {
     const Buffer data = pattern(dsp::test::kFourCellBytes);
@@ -458,7 +458,7 @@ TEST_F(ProgramLoaderTest, CellOverrideReplacesOnlyItsCells)
 }
 
 /// An image that does not write both cells cannot take the override.
-// uses-cert: stamp GOLD 0D81-F870-5934-9B14
+// uses-cert: stamp GOLD 668E-F340-379B-F8DB
 TEST_F(ProgramLoaderTest, RefusesAnImageThatMissesACell)
 {
     const Buffer bytes = imageOf({writeOf(
@@ -473,7 +473,7 @@ TEST_F(ProgramLoaderTest, RefusesAnImageThatMissesACell)
 }
 
 /// A core not started yet at the first read is read again each 1 ms.
-// uses-cert: stamp GOLD 0961-23FE-B590-299A
+// uses-cert: stamp GOLD 81B1-7F40-9E1E-01BB
 TEST_F(ProgramLoaderTest, WaitsForACoreThatStartsLate)
 {
     bus_.serveCoreInTurn(dsp::test::kLateCoreWords);
@@ -483,7 +483,7 @@ TEST_F(ProgramLoaderTest, WaitsForACoreThatStartsLate)
 
 /// A core silent for the whole window is Unhealthy; the PLL read is the one
 /// read that is not of the status.
-// uses-cert: stamp GOLD 52DA-CDE8-1DDD-5E97
+// uses-cert: stamp GOLD A714-3592-F2F3-8CC9
 TEST_F(ProgramLoaderTest, GivesUpOnASilentCoreAfterTheWindow)
 {
     answer(dsp::test::kCoreStatusAddress, dsp::test::kSilentLow);
@@ -494,7 +494,7 @@ TEST_F(ProgramLoaderTest, GivesUpOnASilentCoreAfterTheWindow)
 }
 
 /// A core idle for the whole window is not running, and its word is kept.
-// uses-cert: stamp GOLD 3957-994B-C658-3E7D
+// uses-cert: stamp GOLD 8B80-4B3F-0513-E83A
 TEST_F(ProgramLoaderTest, GivesUpOnAnIdleCoreAfterTheWindow)
 {
     answer(dsp::test::kCoreStatusAddress, dsp::test::kStoppedCore);
@@ -511,7 +511,7 @@ TEST_F(ProgramLoaderTest, GivesUpOnAnIdleCoreAfterTheWindow)
 }
 
 /// A core already running is not waited for.
-// uses-cert: stamp GOLD A119-D7E3-88AC-14A2
+// uses-cert: stamp GOLD D5EB-4C6F-B653-6B51
 TEST_F(ProgramLoaderTest, DoesNotWaitForARunningCore)
 {
     answer(dsp::test::kCoreStatusAddress, dsp::test::kSleepingCore);
@@ -520,7 +520,7 @@ TEST_F(ProgramLoaderTest, DoesNotWaitForARunningCore)
 }
 
 /// A bus error during the poll ends it at once, with its own cause.
-// uses-cert: stamp GOLD A3F0-AF59-3D3E-6DE0
+// uses-cert: stamp GOLD 6045-2406-51E8-373C
 TEST_F(ProgramLoaderTest, PollEndsAtABusError)
 {
     answer(dsp::test::kCoreStatusAddress, dsp::test::kSilentLow);

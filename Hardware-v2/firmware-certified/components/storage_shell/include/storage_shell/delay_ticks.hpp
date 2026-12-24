@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3A76-3337-151E-CFFA
+// uses-cert: stamp-file GOLD 9249-43B3-AC96-7BEB
 /// @file
 /// Rounding of a wait in milliseconds to scheduler ticks. No ESP-IDF
 /// header is needed, so it is tested on the host.

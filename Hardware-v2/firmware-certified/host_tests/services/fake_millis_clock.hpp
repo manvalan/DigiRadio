@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EA51-ED13-CDFD-61C3
+// uses-cert: stamp-file GOLD 2652-B484-1801-2A1E
 /// @file
 /// A millisecond clock the test sets.
 #pragma once
@@ -10,15 +10,15 @@
 namespace svc_test {
 
 /// Answers the time it was given.
-// uses-cert: stamp GOLD B8D7-E4B0-5069-DC2A
+// uses-cert: stamp GOLD F457-8CC8-A34B-5132
 class FakeMillisClock final : public svc::IMillisClock {
 public:
     /// Sets the time answered from now on.
-    // uses-cert: stamp GOLD D224-2723-D247-C1B1
+    // uses-cert: stamp GOLD 0DA2-48B1-A497-765E
     void set(core::Instant<core::ms> now) { now_ = now; }
 
     /// The time set by the test.
-    // uses-cert: stamp GOLD 06EF-0CC0-A3FF-700E
+    // uses-cert: stamp GOLD 7159-11DF-0566-EEBF
     [[nodiscard]] core::Instant<core::ms> now() const override
     {
         return now_;

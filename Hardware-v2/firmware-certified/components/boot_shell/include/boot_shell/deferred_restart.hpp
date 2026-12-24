@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8F1E-29C8-C872-D3F5
+// uses-cert: stamp-file GOLD 72EC-C231-653C-A117
 /// @file
 /// Restart that is only programmed by the caller and runs in its own task.
 #pragma once
@@ -19,7 +19,7 @@ using RestartState = boot::RestartState;
 /// the caller returns and can send its reply. A dedicated task, not an
 /// esp_timer callback: the restart runs shutdown handlers that may block,
 /// which a timer callback must not do.
-// uses-cert: stamp GOLD 617D-37E7-25C4-1B61
+// uses-cert: stamp GOLD E87B-0409-EBB4-7755
 class DeferredRestart final : public IEspDeferredRestart {
 public:
     /// Works through the task seam and the blocking restart seam, which must

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 240A-4218-C9D4-9C67
+// uses-cert: stamp-file GOLD 8413-1258-18A7-139A
 /// @file
 /// Tests of the periodic query of the A2DP state of the BT1058.
 #include <gtest/gtest.h>
@@ -23,7 +23,7 @@ using bt1058_test::kStepMs;
 using bt1058_test::ModuleModel;
 using bt1058_test::SessionFixture;
 
-// uses-cert: stamp GOLD A8C5-C687-965E-7D95
+// uses-cert: stamp GOLD 17B9-CB02-7423-17B3
 TEST_F(SessionFixture, A2dpIsAskedTwoSecondsAfterDoneAndThenEveryTwo)
 {
     settle();
@@ -42,7 +42,7 @@ TEST_F(SessionFixture, A2dpIsAskedTwoSecondsAfterDoneAndThenEveryTwo)
     EXPECT_EQ(write(), kPoll);
 }
 
-// uses-cert: stamp GOLD E9C1-FB09-5226-0A9F
+// uses-cert: stamp GOLD C1A0-578F-9E1E-DADA
 TEST_F(SessionFixture, A2dpIsNotAskedBeforeTheSettingsAreDone)
 {
     ModuleModel model;
@@ -60,7 +60,7 @@ TEST_F(SessionFixture, A2dpIsNotAskedBeforeTheSettingsAreDone)
     EXPECT_EQ(write(), kPoll);
 }
 
-// uses-cert: stamp GOLD C7C9-1BAE-F58A-A356
+// uses-cert: stamp GOLD 12F1-0170-E948-D274
 TEST_F(SessionFixture, RefusedSettingsAreNeverFollowedByAQuery)
 {
     tickAt(kStartMs);
@@ -75,7 +75,7 @@ TEST_F(SessionFixture, RefusedSettingsAreNeverFollowedByAQuery)
     EXPECT_EQ(count(kPoll), 0);
 }
 
-// uses-cert: stamp GOLD 7E84-9ABB-EF7D-8DB7
+// uses-cert: stamp GOLD 0D14-B7B7-4681-FE81
 TEST_F(SessionFixture, TheAnswerToTheQueryTellsTheA2dpState)
 {
     reachPoll();
@@ -85,7 +85,7 @@ TEST_F(SessionFixture, TheAnswerToTheQueryTellsTheA2dpState)
               bt1058::A2dpState::Streaming);
 }
 
-// uses-cert: stamp GOLD 7359-6045-F304-8F7C
+// uses-cert: stamp GOLD 67D9-0534-98EF-2D69
 TEST_F(SessionFixture, ACodeOutOfRangeLeavesTheA2dpState)
 {
     reachPoll();
@@ -99,7 +99,7 @@ TEST_F(SessionFixture, ACodeOutOfRangeLeavesTheA2dpState)
               bt1058::A2dpState::Connected);
 }
 
-// uses-cert: stamp GOLD 6D56-690B-AF1B-2B95
+// uses-cert: stamp GOLD 3A87-737C-86E2-F21A
 TEST_F(SessionFixture, NoQueryWhileAnotherCommandIsInFlight)
 {
     reachPoll();
@@ -112,7 +112,7 @@ TEST_F(SessionFixture, NoQueryWhileAnotherCommandIsInFlight)
     EXPECT_EQ(write(), kPoll);
 }
 
-// uses-cert: stamp GOLD 9414-6714-01A4-4BFB
+// uses-cert: stamp GOLD 4511-DC44-6D2E-CE44
 TEST_F(SessionFixture, ThePairingGoesBeforeTheQuery)
 {
     settle();
@@ -123,7 +123,7 @@ TEST_F(SessionFixture, ThePairingGoesBeforeTheQuery)
     EXPECT_EQ(write(), kPoll);
 }
 
-// uses-cert: stamp GOLD B500-2266-AF6A-B39F
+// uses-cert: stamp GOLD 6864-B5BF-582F-DAB7
 TEST_F(SessionFixture, AnAnsweredQueryForgetsTheMissedOnes)
 {
     reachPoll();
@@ -142,7 +142,7 @@ TEST_F(SessionFixture, AnAnsweredQueryForgetsTheMissedOnes)
 
 /// While the audio runs the module is asked once every 30 s and nothing
 /// else is written.
-// uses-cert: stamp GOLD 3FD7-CECD-448B-8C5B
+// uses-cert: stamp GOLD A558-BDEC-817E-3F3C
 TEST_F(SessionFixture, AStreamingModuleIsAskedOnceEveryThirtySeconds)
 {
     reachPoll();
@@ -162,7 +162,7 @@ TEST_F(SessionFixture, AStreamingModuleIsAskedOnceEveryThirtySeconds)
     }
 }
 
-// uses-cert: stamp GOLD C211-5D9C-4D68-B9BE
+// uses-cert: stamp GOLD 651E-7635-C634-E792
 TEST_F(SessionFixture, AnUnrequestedStandbyBringsBackTheUsualCadence)
 {
     reachPoll();
@@ -177,7 +177,7 @@ TEST_F(SessionFixture, AnUnrequestedStandbyBringsBackTheUsualCadence)
     EXPECT_EQ(write(), kPing);
 }
 
-// uses-cert: stamp GOLD 9919-6C32-36A7-0EC1
+// uses-cert: stamp GOLD 412E-E014-28A1-B929
 TEST_F(SessionFixture, AStreamingModuleGoneSilentIsLostAtTheUsualCadence)
 {
     reachPoll();
@@ -194,7 +194,7 @@ TEST_F(SessionFixture, AStreamingModuleGoneSilentIsLostAtTheUsualCadence)
     EXPECT_EQ(session_.moduleSignal(), ModuleSignal::Lost);
 }
 
-// uses-cert: stamp GOLD F339-DA52-CC2C-E733
+// uses-cert: stamp GOLD DB3A-BB7A-A663-AB56
 TEST_F(SessionFixture, ARestartIsAskedOnTimeEvenIfStreamingWasTold)
 {
     ModuleModel model(bt1058_test::wrongSettings());

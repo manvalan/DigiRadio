@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4C3D-EA67-3B79-221B
+// uses-cert: stamp-file GOLD 57FB-9B11-EBE5-C91E
 /// @file
 /// Fake of the slide store.
 #pragma once
@@ -14,7 +14,7 @@
 namespace net_shell_test {
 
 /// What a test makes the store do.
-// uses-cert: stamp GOLD 1512-EFA1-2489-C319
+// uses-cert: stamp GOLD 422C-7C8A-F602-05C4
 struct SlideScript {
     /// Failure of current(), when set.
     std::optional<api::PortFailure> missing;
@@ -29,14 +29,14 @@ struct SlideScript {
 };
 
 /// A store that holds one slide in memory.
-// uses-cert: stamp GOLD 93DF-FE09-E120-5D1B
+// uses-cert: stamp GOLD ECA9-87CB-4520-277F
 class FakeSlideStore final : public api::ISlideStore {
 public:
     /// What it holds and how it fails.
     SlideScript script;
 
     /// The slide of the script.
-    // uses-cert: stamp GOLD 4212-8A62-E397-C0FD
+    // uses-cert: stamp GOLD 2E27-083D-E760-B968
     [[nodiscard]] std::expected<api::SlideInfo, api::PortFailure> current()
         const override
     {
@@ -49,7 +49,7 @@ public:
 
     /// Copies from the slide of the script.
     [[nodiscard]] std::expected<core::Size<core::bytes>, api::PortFailure>
-    // uses-cert: stamp GOLD A69C-23CF-29D3-08B0
+    // uses-cert: stamp GOLD 926B-EE5F-D441-0B13
     read(api::SlideId, core::Size<core::bytes> offset,
          std::span<std::byte> out) const override
     {
@@ -61,14 +61,14 @@ public:
     }
 
 private:
-    // uses-cert: stamp GOLD F519-8822-4631-A7C6
+    // uses-cert: stamp GOLD B13D-778A-E2F1-ABC4
     static core::Size<core::bytes> sizeOf(std::size_t count)
     {
         return core::Size<core::bytes>{
             static_cast<core::Size<core::bytes>::Rep>(count)};
     }
 
-    // uses-cert: stamp GOLD E4BF-B429-ED3B-413E
+    // uses-cert: stamp GOLD 19D8-AF33-8941-8D18
     core::Size<core::bytes> copyFrom(std::size_t from,
                                      std::span<std::byte> out) const
     {

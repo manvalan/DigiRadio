@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F3E8-BEE8-0BEE-2DE8
+// uses-cert: stamp-file GOLD 4E13-2C8B-2E1C-61DA
 /// @file
 /// The copy of the images that the next boot of the chip uses.
 #pragma once
@@ -17,7 +17,7 @@
 namespace radio {
 
 /// The two copies of the images. Both must outlive the choice.
-// uses-cert: stamp GOLD EDC2-57A5-7EF7-58E7
+// uses-cert: stamp GOLD 3EC4-7EC0-1D54-FAED
 struct ImageCopies {
     /// The store in the flash of the ESP32; it is never written.
     const IFlashReader& internal;
@@ -28,7 +28,7 @@ struct ImageCopies {
 /// Chooses a copy before every boot, after the priority, and falls back
 /// to the internal copy when U3 cannot be used, saying why. The images it
 /// hands out read from the copy chosen last. Only for the radio task.
-// uses-cert: stamp GOLD 04F3-EBD7-567C-C143
+// uses-cert: stamp GOLD 4FA5-4E9A-0589-1C83
 class ChosenImages final {
 public:
     /// Checks the internal store once: it does not change while the
@@ -56,7 +56,7 @@ public:
 
 private:
     /// What a look at U3 found.
-    // uses-cert: stamp GOLD 9191-B6BB-454D-8E94
+    // uses-cert: stamp GOLD E12D-EC60-18B0-CB0D
     struct U3Look {
         /// Why U3 cannot be used; empty when it can.
         std::optional<FallbackReason> why;

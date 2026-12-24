@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BE97-200E-9F3B-4EC8
+// uses-cert: stamp-file GOLD 773B-4CC1-EB55-DB7D
 /// @file
 /// Host tests of the confirm cycle on an image already confirmed: it is never
 /// rejected nor confirmed again, and a missing check is only told.
@@ -26,11 +26,11 @@ enum class Tasks { Alive, Stuck };
 
 /// Fixture: a healthy board with the consent given and the analog domain on;
 /// the image is on trial until a test confirms it.
-// uses-cert: stamp GOLD 42A7-E0A9-515A-DBEA
+// uses-cert: stamp GOLD CDCE-D9AD-A6A4-DC2B
 class ConfirmedImageTest : public ::testing::Test {
 protected:
     /// Healthy at the hour, with every check passed.
-    // uses-cert: stamp GOLD 50E4-68BF-C738-2754
+    // uses-cert: stamp GOLD 6657-00FF-C6AA-300E
     ConfirmedImageTest()
     {
         board_.stability.record(boot::StableWrite::Recorded);
@@ -40,7 +40,7 @@ protected:
     }
 
     /// Health at the hour, with the supervised tasks as given.
-    // uses-cert: stamp GOLD 7F9A-F7AB-ACA2-FC8C
+    // uses-cert: stamp GOLD 9F25-2D59-48F1-BB37
     void setTasks(Tasks tasks)
     {
         boot::HealthReport report{};
@@ -51,7 +51,7 @@ protected:
     }
 
     /// Every check passed but the given one, which failed.
-    // uses-cert: stamp GOLD 3CE6-A9B5-8876-1AF1
+    // uses-cert: stamp GOLD 53DE-EA39-AF52-A142
     void fail(boot::CheckId check)
     {
         boot::SelfTestReport report = fixtures::passedReport();
@@ -60,7 +60,7 @@ protected:
     }
 
     /// Runs one cycle step at the given uptime.
-    // uses-cert: stamp GOLD 331E-52F7-1BC3-9710
+    // uses-cert: stamp GOLD FDCE-CBE1-0384-F96A
     void stepAt(core::Delay<core::ms> now)
     {
         static_cast<void>(cycle_.step(at(now)));
@@ -78,7 +78,7 @@ protected:
 };
 
 /// A trial image that left a Required check out is rejected, once.
-// uses-cert: stamp GOLD 651B-9E37-65C2-8BEA
+// uses-cert: stamp GOLD AE75-302A-50F5-3BE3
 TEST_F(ConfirmedImageTest, ATrialImageMissingARequiredCheckIsRejected)
 {
     fail(boot::CheckId::Peripherals);
@@ -89,7 +89,7 @@ TEST_F(ConfirmedImageTest, ATrialImageMissingARequiredCheckIsRejected)
 }
 
 /// A confirmed image is never rejected: the missing check is only told.
-// uses-cert: stamp GOLD EAB9-891A-9B19-FC60
+// uses-cert: stamp GOLD 3C5C-0CD3-3707-B326
 TEST_F(ConfirmedImageTest, AMissingRequiredCheckIsOnlyTold)
 {
     board_.image.setState(boot::BootImageState::Valid);
@@ -104,7 +104,7 @@ TEST_F(ConfirmedImageTest, AMissingRequiredCheckIsOnlyTold)
 }
 
 /// Nor is it rejected for a stuck task or for any other failed check.
-// uses-cert: stamp GOLD 91BE-0112-470D-EE8B
+// uses-cert: stamp GOLD 2050-DE67-6D39-A60C
 TEST_F(ConfirmedImageTest, NoFaultRejectsIt)
 {
     board_.image.setState(boot::BootImageState::Valid);
@@ -116,7 +116,7 @@ TEST_F(ConfirmedImageTest, NoFaultRejectsIt)
 }
 
 /// It is not confirmed again either, with every condition met.
-// uses-cert: stamp GOLD B704-D209-6BA5-1DBD
+// uses-cert: stamp GOLD F815-6DA2-6CA6-A3B0
 TEST_F(ConfirmedImageTest, ItIsNotConfirmedAgain)
 {
     board_.image.setState(boot::BootImageState::Valid);

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0884-27F8-C1E3-E0BC
+// uses-cert: stamp-file GOLD AA55-A861-11CB-E695
 /// @file
 /// Place and format of the Si4684 image store: the legacy BlobStore layout
 /// in flash that the partition table leaves unused. Format numbers are

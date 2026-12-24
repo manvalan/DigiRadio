@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3850-51E6-A604-49B6
+// uses-cert: stamp-file GOLD 7E97-8736-6DF4-46E2
 /// @file
 /// Host tests of the JSON recogniser: names used twice in one object.
 
@@ -11,7 +11,7 @@ namespace {
 using core::json::SyntaxError;
 using namespace core_test;
 
-// uses-cert: stamp GOLD 62E8-F610-3B10-B0D4
+// uses-cert: stamp GOLD A63A-0B16-492A-EBFC
 TEST(JsonDuplicate, RefusesANameUsedTwice)
 {
     for (const char *text :
@@ -22,7 +22,7 @@ TEST(JsonDuplicate, RefusesANameUsedTwice)
     }
 }
 
-// uses-cert: stamp GOLD 3788-FFDB-F03E-EE52
+// uses-cert: stamp GOLD 3872-3518-0D44-222B
 TEST(JsonDuplicate, ComparesTheCharactersAndNotTheirSpelling)
 {
     for (const char *text :
@@ -33,7 +33,7 @@ TEST(JsonDuplicate, ComparesTheCharactersAndNotTheirSpelling)
     }
 }
 
-// uses-cert: stamp GOLD 4E93-E9D1-3D2C-B14F
+// uses-cert: stamp GOLD 4CF6-8D68-4443-DEFE
 TEST(JsonDuplicate, AcceptsTheSameNameInDifferentObjects)
 {
     for (const char *text :

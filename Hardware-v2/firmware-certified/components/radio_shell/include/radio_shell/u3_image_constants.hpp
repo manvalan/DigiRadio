@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4B45-7F0A-51A4-EE78
+// uses-cert: stamp-file GOLD EAFB-C8F2-EF36-3674
 /// @file
 /// The image file of the Si4684 on U3. This file holds values only.
 #pragma once

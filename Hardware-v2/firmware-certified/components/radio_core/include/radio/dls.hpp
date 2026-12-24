@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3498-8F5F-0340-B66F
+// uses-cert: stamp-file GOLD E83C-DDA9-3532-8ED1
 /// @file
 /// The blocks of a dynamic label: message, removal and DL Plus command.
 #pragma once
@@ -38,13 +38,13 @@ enum class CharPosition : std::uint8_t {};
 enum class CharCount : std::uint8_t {};
 
 /// The bytes of a message.
-// uses-cert: stamp GOLD 7B7D-9964-6C97-2CC1
+// uses-cert: stamp GOLD C4A1-4B73-180B-5CA4
 struct DlsBytes {
     std::array<std::byte, kDlsMaxBytes> items{};
     std::size_t size{0};
 
     /// The bytes that count.
-    // uses-cert: stamp GOLD A6C2-1427-74BE-2252
+    // uses-cert: stamp GOLD A28D-CF4D-DC21-4189
     [[nodiscard]] std::span<const std::byte> view() const noexcept
     {
         return std::span(items).first(size);
@@ -55,7 +55,7 @@ struct DlsBytes {
 };
 
 /// A dynamic label message.
-// uses-cert: stamp GOLD F8B5-0A5B-F1B4-9491
+// uses-cert: stamp GOLD 7F50-CD5C-E332-5FAB
 struct DlsMessage {
     DlsToggle toggle{DlsToggle::Zero};
     DabCharset charset{DabCharset::EbuLatin};
@@ -66,11 +66,11 @@ struct DlsMessage {
 };
 
 /// The command that clears the label.
-// uses-cert: stamp GOLD B3EB-61A3-815B-027E
+// uses-cert: stamp GOLD D815-D810-9364-4FB3
 struct DlsRemove {};
 
 /// One tag of DL Plus.
-// uses-cert: stamp GOLD 1292-3B57-B709-3B70
+// uses-cert: stamp GOLD 6057-466B-405D-8024
 struct DlPlusTag {
     DlPlusContentType type{DlPlusContentType::Dummy};
     CharPosition start{};
@@ -78,13 +78,13 @@ struct DlPlusTag {
 };
 
 /// The tags of one command.
-// uses-cert: stamp GOLD 5D05-2A1B-BE51-B06A
+// uses-cert: stamp GOLD 4764-0934-4FB6-B0F3
 struct DlPlusTagList {
     std::array<DlPlusTag, kDlPlusMaxTags> items{};
     std::size_t size{0};
 
     /// The tags that count.
-    // uses-cert: stamp GOLD 8E4F-A298-A288-05AD
+    // uses-cert: stamp GOLD 9D3F-2992-73EE-0B43
     [[nodiscard]] std::span<const DlPlusTag> view() const noexcept
     {
         return std::span(items).first(size);
@@ -92,7 +92,7 @@ struct DlPlusTagList {
 };
 
 /// A DL Plus tags command.
-// uses-cert: stamp GOLD 05D1-BC89-D939-FB4F
+// uses-cert: stamp GOLD 4FEB-82AE-8FC3-E631
 struct DlPlusCommand {
     /// Toggle of the message the tags refer to.
     DlsToggle link{DlsToggle::Zero};

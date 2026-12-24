@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4F39-1B70-7E77-E224
+// uses-cert: stamp-file GOLD 7B5B-2CD7-1112-98B5
 /// @file
 /// The requests and answers of the following and of the signal.
 
@@ -17,7 +17,7 @@ using core::Frequency;
 using core::kHz;
 
 /// A refused settings body and why.
-// uses-cert: stamp GOLD E522-3475-619C-C513
+// uses-cert: stamp GOLD F7B7-F1DB-2C2F-6EFE
 struct BadSettings {
     const char* body;
     ApiError error;
@@ -33,7 +33,7 @@ constexpr auto kBadSettings = std::to_array<BadSettings>({
     {R"({"enabled":true,"dab_return_min":"5"})", ApiError::InvalidJson},
 });
 
-// uses-cert: stamp GOLD 104A-EF36-3886-152C
+// uses-cert: stamp GOLD 654A-260B-AC55-48CD
 api::DabReturnState returnState()
 {
     return {api::DabReturnInterval::fixed(
@@ -43,7 +43,7 @@ api::DabReturnState returnState()
 
 }  // namespace
 
-// uses-cert: stamp GOLD 2B04-E1F1-B362-25E4
+// uses-cert: stamp GOLD 8D45-A8C3-EF0D-81A8
 TEST(FollowCodec, EachSettingIsReadOnItsOwn)
 {
     const auto follow = api::parseAfSettings(R"({"enabled":false})");
@@ -58,7 +58,7 @@ TEST(FollowCodec, EachSettingIsReadOnItsOwn)
     EXPECT_EQ(back->dabReturn->value().value(), api_test::kLongestReturn);
 }
 
-// uses-cert: stamp GOLD F5F4-6536-FF4C-1EFA
+// uses-cert: stamp GOLD D243-5146-C45C-D820
 TEST(FollowCodec, BadSettingsAreRefused)
 {
     for (const BadSettings& bad : kBadSettings) {
@@ -69,7 +69,7 @@ TEST(FollowCodec, BadSettingsAreRefused)
     }
 }
 
-// uses-cert: stamp GOLD 650A-1A01-90EC-C6FC
+// uses-cert: stamp GOLD 9F61-1B87-ED4A-8AF2
 TEST(FollowCodec, TheCountersAreWrittenAsTheLegacyFirmware)
 {
     const api::AfStatsView stats{
@@ -87,7 +87,7 @@ TEST(FollowCodec, TheCountersAreWrittenAsTheLegacyFirmware)
               R"("on_fm_fallback":true,"dab_returns":5})");
 }
 
-// uses-cert: stamp GOLD BFD6-4A01-CF3D-E3DA
+// uses-cert: stamp GOLD 01E7-6F33-B27A-21B6
 TEST(FollowCodec, NoChangeYetMeansNoLastFrequencies)
 {
     EXPECT_EQ(api::serializeAfStats(api::AfStatsView{}),
@@ -96,7 +96,7 @@ TEST(FollowCodec, NoChangeYetMeansNoLastFrequencies)
               R"("on_fm_fallback":false,"dab_returns":0})");
 }
 
-// uses-cert: stamp GOLD A052-55B5-B798-9E68
+// uses-cert: stamp GOLD 8AF0-457F-03EB-7D22
 TEST(FollowCodec, AnFmSignalIsWrittenWithoutTheDabMeasures)
 {
     const api::SignalQualityView signal{
@@ -113,7 +113,7 @@ TEST(FollowCodec, AnFmSignalIsWrittenWithoutTheDabMeasures)
               R"("quality":80,"grade":"excellent"})");
 }
 
-// uses-cert: stamp GOLD EE73-A979-3D1B-109E
+// uses-cert: stamp GOLD 6D29-6F09-11DC-031F
 TEST(FollowCodec, ADabSignalCarriesItsErrors)
 {
     api::SignalQualityView signal{.band = api::TunerBand::Dab};
@@ -126,7 +126,7 @@ TEST(FollowCodec, ADabSignalCarriesItsErrors)
               R"("grade":"none"})");
 }
 
-// uses-cert: stamp GOLD 511D-7840-0075-B73E
+// uses-cert: stamp GOLD D5D9-AF71-DD44-FC36
 TEST(FollowCodec, EveryGradeHasItsLegacyWord)
 {
     constexpr std::array words{"none", "poor", "fair", "good", "excellent"};

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EEE7-F80D-DF1B-1FC0
+// uses-cert: stamp-file GOLD 7433-2844-C890-8539
 /// @file
 /// Equalizer of the audio profile over the DSP task.
 
@@ -24,7 +24,7 @@ static_assert(dsp::kEqFirstProfileStage + dsp::kEqProfileStages
 namespace {
 
 /// A wanted band as the app sees it.
-// uses-cert: stamp GOLD 8655-11B0-8E34-BDE0
+// uses-cert: stamp GOLD 71FD-BAF0-302C-5BB4
 api::EqBandView shown(const dsp::EqBandSetting& band)
 {
     return {band.gainDb(),
@@ -34,7 +34,7 @@ api::EqBandView shown(const dsp::EqBandSetting& band)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 4754-F6D9-709E-A5FB
+// uses-cert: stamp GOLD D3E2-262C-E929-6329
 std::expected<SoundView, api::PortFailure> DspSound::current() const
 {
     const dsp::SoundSettings wanted = snapshot_.latest().sound;
@@ -48,7 +48,7 @@ std::expected<SoundView, api::PortFailure> DspSound::current() const
     });
 }
 
-// uses-cert: stamp GOLD 1B0D-EF8F-1D4A-3E1D
+// uses-cert: stamp GOLD 96A2-4F7D-5473-815D
 std::expected<void, api::PortFailure> DspSound::apply(const SoundView& sound)
 {
     return factory_.current()
@@ -65,7 +65,7 @@ std::expected<void, api::PortFailure> DspSound::apply(const SoundView& sound)
 }
 
 /// The settings asked for the bands of the profile.
-// uses-cert: stamp GOLD 191D-01A5-A66B-0CC2
+// uses-cert: stamp GOLD D538-BB34-571F-FA9C
 std::expected<dsp::ProfileBands, api::PortFailure> DspSound::bandsOf(
     const SoundView& sound)
 {
@@ -83,7 +83,7 @@ std::expected<dsp::ProfileBands, api::PortFailure> DspSound::bandsOf(
 }
 
 /// None for a band sent as the program ships it.
-// uses-cert: stamp GOLD 17B1-86F9-2D5F-BDEA
+// uses-cert: stamp GOLD 6341-E99E-B6FD-52A2
 std::expected<dsp::EqStageSetting, api::PortFailure> DspSound::settingOf(
     std::size_t band, const api::EqBandView& asked)
 {
@@ -102,7 +102,7 @@ std::expected<dsp::EqStageSetting, api::PortFailure> DspSound::settingOf(
 }
 
 /// Commands the change, unless it is what is wanted already.
-// uses-cert: stamp GOLD D73C-9BE3-EEBA-2CF3
+// uses-cert: stamp GOLD 0013-25A6-2906-4FE0
 std::expected<void, api::PortFailure> DspSound::send(
     const dsp::ProfileBands& bands)
 {

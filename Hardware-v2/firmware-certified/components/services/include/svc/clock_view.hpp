@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3A57-E195-E203-9993
+// uses-cert: stamp-file GOLD C367-00FC-4102-A3E2
 /// @file
 /// Port through which the time of the device is read.
 #pragma once
@@ -22,7 +22,7 @@ enum class ClockState : std::uint8_t { NotSynced, Synced, Holdover };
 enum class ClockError : std::uint8_t { NotSynced };
 
 /// The clock at one instant; source and age are present once synchronized.
-// uses-cert: stamp GOLD 81B8-8AE0-AAC4-DA5B
+// uses-cert: stamp GOLD B27E-6E11-8B87-45C2
 struct ClockStatus {
     ClockState state;
     std::optional<TimeSource> source;
@@ -33,7 +33,7 @@ struct ClockStatus {
 };
 
 /// Reads the time at an instant of the monotonic clock, from any task.
-// uses-cert: stamp GOLD 0FEC-6759-9148-D88D
+// uses-cert: stamp GOLD C60F-D3DE-DF58-EC3F
 class IClockView {
 public:
     /// Lets the concrete view release its resources.

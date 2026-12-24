@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C520-874D-08B1-D7C9
+// uses-cert: stamp-file GOLD 3FC5-ADF3-1701-E2C5
 /// @file
 /// The steps of the climb back to the saved volume.
 
@@ -14,7 +14,7 @@ namespace svc {
 namespace {
 
 /// One step above that level, no higher than the end of the climb.
-// uses-cert: stamp GOLD E9B7-34ED-6CAF-C7CB
+// uses-cert: stamp GOLD D791-1797-38AA-DEE0
 core::VolumeLevel stepAbove(core::VolumeLevel at, core::VolumeLevel to)
 {
     const core::Level<core::ddB> raised{
@@ -24,10 +24,10 @@ core::VolumeLevel stepAbove(core::VolumeLevel at, core::VolumeLevel to)
 
 }  // namespace
 
-// uses-cert: stamp GOLD E0A4-07CC-FFE9-38F2
+// uses-cert: stamp GOLD 5F50-BB49-6A64-7B32
 ResumeRamp::ResumeRamp(IVolume& volume) noexcept : volume_(volume) {}
 
-// uses-cert: stamp GOLD E530-3B85-B670-9F06
+// uses-cert: stamp GOLD B3BA-156F-BBAE-354A
 void ResumeRamp::arm()
 {
     const std::lock_guard lock(mutex_);
@@ -35,7 +35,7 @@ void ResumeRamp::arm()
     cancelled_ = false;
 }
 
-// uses-cert: stamp GOLD BD66-E594-044F-1B12
+// uses-cert: stamp GOLD 580B-5961-E825-1696
 void ResumeRamp::start(core::VolumeLevel saved)
 {
     const std::lock_guard lock(mutex_);
@@ -47,7 +47,7 @@ void ResumeRamp::start(core::VolumeLevel saved)
     }
 }
 
-// uses-cert: stamp GOLD 02EF-2CEC-2874-8824
+// uses-cert: stamp GOLD CD9F-2DED-FE42-D6B2
 void ResumeRamp::cancel()
 {
     const std::lock_guard lock(mutex_);
@@ -57,7 +57,7 @@ void ResumeRamp::cancel()
 
 // The lock is held while the step is set, so that a cancel cannot be
 // overtaken by a step already on its way.
-// uses-cert: stamp GOLD 4271-ABF4-C566-74EB
+// uses-cert: stamp GOLD 77C8-1062-0465-27A9
 void ResumeRamp::tick(core::Instant<core::ms> /*now*/)
 {
     const std::lock_guard lock(mutex_);

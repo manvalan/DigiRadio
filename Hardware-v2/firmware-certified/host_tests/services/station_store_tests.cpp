@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E50F-1D63-3CBC-8A7A
+// uses-cert: stamp-file GOLD A96B-C652-502F-C147
 /// @file
 /// Tests of the station list kept in the key-value store.
 #include <gtest/gtest.h>
@@ -30,7 +30,7 @@ using svc::StationLoadError;
 using svc::StationStore;
 
 /// A different FM station for each number.
-// uses-cert: stamp GOLD 5324-ED52-B987-DACE
+// uses-cert: stamp GOLD 5716-B9D8-6760-9B2A
 svc::Station numbered(std::size_t number)
 {
     const auto offset =
@@ -40,7 +40,7 @@ svc::Station numbered(std::size_t number)
 }
 
 /// The stored form of a list with the station 0.
-// uses-cert: stamp GOLD C5D3-25A4-B508-4EFD
+// uses-cert: stamp GOLD BD14-0104-7E99-BE66
 std::vector<std::uint8_t> savedBlob()
 {
     svc::StationList list;
@@ -49,7 +49,7 @@ std::vector<std::uint8_t> savedBlob()
 }
 
 /// The frequencies of the store, in its order.
-// uses-cert: stamp GOLD 15DC-F059-0020-D833
+// uses-cert: stamp GOLD 4629-25DC-B1FD-0D90
 Frequencies order(const StationStore& store)
 {
     Frequencies khz;
@@ -61,14 +61,14 @@ Frequencies order(const StationStore& store)
 
 /// The frequencies of the numbered stations, in the order given.
 template <typename... Numbers>
-// uses-cert: stamp GOLD C8DF-B0E5-48E8-58B5
+// uses-cert: stamp GOLD BC13-9466-2BE3-1793
 Frequencies orderOf(Numbers... numbers)
 {
     return {numbered(numbers).fmFrequency()...};
 }
 
 /// Saves the stations 0, 1, 2 and 3.
-// uses-cert: stamp GOLD AC62-9BE6-B0F2-65AB
+// uses-cert: stamp GOLD 3319-B880-2A7C-A336
 void fillFew(StationStore& store)
 {
     for (std::size_t number = 0; number < kFewStations; ++number) {
@@ -79,7 +79,7 @@ void fillFew(StationStore& store)
 }  // namespace
 
 /// A radio with no saved list starts empty and writes nothing.
-// uses-cert: stamp GOLD B8CE-3346-5F04-769D
+// uses-cert: stamp GOLD 8101-A3C8-A325-3D1E
 TEST(StationStoreTest, LoadsAnEmptyListWhenTheKeyHoldsNothing)
 {
     FakeKeyValueStore flash;
@@ -91,7 +91,7 @@ TEST(StationStoreTest, LoadsAnEmptyListWhenTheKeyHoldsNothing)
 }
 
 /// A saved list comes back.
-// uses-cert: stamp GOLD 8A54-992D-35A0-7B36
+// uses-cert: stamp GOLD DF65-D7E4-86AD-BD17
 TEST(StationStoreTest, LoadsTheSavedList)
 {
     FakeKeyValueStore flash;
@@ -103,7 +103,7 @@ TEST(StationStoreTest, LoadsTheSavedList)
 }
 
 /// A damaged or unknown blob is reported and left where it is.
-// uses-cert: stamp GOLD 22B1-0CA7-CCA7-ECCD
+// uses-cert: stamp GOLD 0727-99FD-029E-3660
 TEST(StationStoreTest, KeepsABadBlobAndWritesNothing)
 {
     auto damaged = savedBlob();
@@ -122,7 +122,7 @@ TEST(StationStoreTest, KeepsABadBlobAndWritesNothing)
 }
 
 /// A failed read is reported and nothing is written.
-// uses-cert: stamp GOLD 0C60-8342-02A7-DC8E
+// uses-cert: stamp GOLD 78D6-0955-9663-01E4
 TEST(StationStoreTest, ReportsAFailedRead)
 {
     FakeKeyValueStore flash;
@@ -134,7 +134,7 @@ TEST(StationStoreTest, ReportsAFailedRead)
 }
 
 /// One change, one write, and the written bytes hold the new list.
-// uses-cert: stamp GOLD CB15-3C83-8995-E578
+// uses-cert: stamp GOLD 8E69-64F3-516B-3A71
 TEST(StationStoreTest, SavesOnceOnAdd)
 {
     FakeKeyValueStore flash;
@@ -149,7 +149,7 @@ TEST(StationStoreTest, SavesOnceOnAdd)
 }
 
 /// When the write fails the station is not added.
-// uses-cert: stamp GOLD 6E84-4775-7AEB-088D
+// uses-cert: stamp GOLD 4507-3ACF-6783-D90C
 TEST(StationStoreTest, KeepsTheListWhenAddCannotBeSaved)
 {
     FakeKeyValueStore flash;
@@ -163,7 +163,7 @@ TEST(StationStoreTest, KeepsTheListWhenAddCannotBeSaved)
 }
 
 /// A change the list refuses is not written, and reading writes nothing.
-// uses-cert: stamp GOLD 5342-80C1-B62B-6526
+// uses-cert: stamp GOLD 0BD7-F09A-322F-4796
 TEST(StationStoreTest, WritesNothingWhenTheListRefuses)
 {
     FakeKeyValueStore flash;
@@ -180,7 +180,7 @@ TEST(StationStoreTest, WritesNothingWhenTheListRefuses)
 }
 
 /// Removal is saved; a failed or refused removal leaves list and flash.
-// uses-cert: stamp GOLD 1F92-338F-3D0A-25A0
+// uses-cert: stamp GOLD 1331-984A-ACD9-D39C
 TEST(StationStoreTest, RemovesAndSavesOrKeepsTheList)
 {
     FakeKeyValueStore flash;
@@ -199,7 +199,7 @@ TEST(StationStoreTest, RemovesAndSavesOrKeepsTheList)
 }
 
 /// A move is saved; a failed or refused move leaves list and flash.
-// uses-cert: stamp GOLD 0E60-8944-1931-56E7
+// uses-cert: stamp GOLD 4B36-D210-AEF4-34C2
 TEST(StationStoreTest, ReordersAndSavesOrKeepsTheList)
 {
     FakeKeyValueStore flash;
@@ -222,7 +222,7 @@ TEST(StationStoreTest, ReordersAndSavesOrKeepsTheList)
 }
 
 /// The store works through the port the network endpoints use.
-// uses-cert: stamp GOLD CD93-F47E-2617-29D9
+// uses-cert: stamp GOLD 8A0C-FFAF-2E77-595C
 TEST(StationStoreTest, WorksThroughThePort)
 {
     FakeKeyValueStore flash;
@@ -240,7 +240,7 @@ TEST(StationStoreTest, WorksThroughThePort)
 /// A list that could not be read is never written over: after a damaged
 /// blob, an unknown version (an older firmware after a rollback) or a read
 /// error, every change is refused and the saved bytes stay as they are.
-// uses-cert: stamp GOLD 20F2-8332-8D61-8F7C
+// uses-cert: stamp GOLD F657-DCD9-D340-1515
 TEST(StationStoreTest, NeverWritesOverAListItCouldNotRead)
 {
     auto damaged = savedBlob();
@@ -256,7 +256,7 @@ TEST(StationStoreTest, NeverWritesOverAListItCouldNotRead)
 }
 
 /// A read error blocks the changes too, until a load succeeds.
-// uses-cert: stamp GOLD 6D34-C288-0EDA-EE55
+// uses-cert: stamp GOLD 2E59-C160-AF37-76C9
 TEST(StationStoreTest, ChangesWaitForASuccessfulLoad)
 {
     FakeKeyValueStore flash;
@@ -275,7 +275,7 @@ TEST(StationStoreTest, ChangesWaitForASuccessfulLoad)
 
 /// The store says whether its list is the saved one, so the API can answer
 /// "not ready" instead of showing an empty list before the load.
-// uses-cert: stamp GOLD CAFB-09A3-1DDC-F641
+// uses-cert: stamp GOLD E2C3-9DEC-81DF-7136
 TEST(StationStoreTest, TellsWhetherTheSavedListIsLoaded)
 {
     FakeKeyValueStore flash;
@@ -290,7 +290,7 @@ TEST(StationStoreTest, TellsWhetherTheSavedListIsLoaded)
 }
 
 /// A blob that cannot be understood makes the list unreadable.
-// uses-cert: stamp GOLD 2635-3E0A-6211-3D6E
+// uses-cert: stamp GOLD D944-5A3D-9BD3-9FDB
 TEST(StationStoreConditionTest, TellsAnUnreadableList)
 {
     auto damaged = savedBlob();
@@ -311,7 +311,7 @@ TEST(StationStoreConditionTest, TellsAnUnreadableList)
 
 /// A failed read is transient: the list is just not loaded, until a load
 /// succeeds.
-// uses-cert: stamp GOLD 8F8F-6F17-EACD-5705
+// uses-cert: stamp GOLD 382B-A6D4-8A81-E892
 TEST(StationStoreConditionTest, AFailedReadLeavesTheListNotLoaded)
 {
     FakeKeyValueStore flash;
@@ -327,7 +327,7 @@ TEST(StationStoreConditionTest, AFailedReadLeavesTheListNotLoaded)
 }
 
 /// Only the exact confirmation text gives a confirmation.
-// uses-cert: stamp GOLD 8423-276A-C556-0FC7
+// uses-cert: stamp GOLD E930-9F54-FDD8-4567
 TEST(ResetConfirmationTest, IsBuiltOnlyFromTheExactText)
 {
     static_assert(!std::is_default_constructible_v<svc::ResetConfirmation>);
@@ -341,7 +341,7 @@ TEST(ResetConfirmationTest, IsBuiltOnlyFromTheExactText)
 namespace {
 
 /// A flash whose station list cannot be understood.
-// uses-cert: stamp GOLD A876-C557-8112-0E60
+// uses-cert: stamp GOLD AC63-BDDF-84A8-A3DC
 FakeKeyValueStore damagedFlash()
 {
     auto damaged = savedBlob();
@@ -352,7 +352,7 @@ FakeKeyValueStore damagedFlash()
 }
 
 /// The confirmation the listener gives.
-// uses-cert: stamp GOLD FA41-CC29-5348-C63E
+// uses-cert: stamp GOLD DE04-9786-4C51-99E4
 svc::ResetConfirmation confirmed()
 {
     return *svc::ResetConfirmation::make(kConfirmation);
@@ -361,7 +361,7 @@ svc::ResetConfirmation confirmed()
 }  // namespace
 
 /// The reset writes a valid empty list, and the store works again.
-// uses-cert: stamp GOLD 74D8-DE8A-1F2C-7844
+// uses-cert: stamp GOLD 2107-AD2D-E770-A251
 TEST(StationStoreResetTest, ReplacesAnUnreadableListWithAnEmptyOne)
 {
     FakeKeyValueStore flash = damagedFlash();
@@ -377,7 +377,7 @@ TEST(StationStoreResetTest, ReplacesAnUnreadableListWithAnEmptyOne)
 }
 
 /// A list that can be read is never reset, whatever it holds.
-// uses-cert: stamp GOLD 2062-2CDB-FF26-434C
+// uses-cert: stamp GOLD FB5E-FA65-7519-1B2F
 TEST(StationStoreResetTest, NeverTouchesAReadableList)
 {
     FakeKeyValueStore saved;
@@ -394,7 +394,7 @@ TEST(StationStoreResetTest, NeverTouchesAReadableList)
 }
 
 /// Neither loading an unreadable list nor a wrong confirmation writes.
-// uses-cert: stamp GOLD BE19-AD2B-2751-F46D
+// uses-cert: stamp GOLD 958E-201E-78B4-B828
 TEST(StationStoreResetTest, IsNeverDoneWithoutAConfirmation)
 {
     FakeKeyValueStore flash = damagedFlash();
@@ -408,7 +408,7 @@ TEST(StationStoreResetTest, IsNeverDoneWithoutAConfirmation)
 }
 
 /// Before a load, or after a failed read, the reset is refused.
-// uses-cert: stamp GOLD 03DC-BA84-ABE2-DF4E
+// uses-cert: stamp GOLD 1F23-3C03-A314-1CB1
 TEST(StationStoreResetTest, IsRefusedWhileTheListIsNotLoaded)
 {
     FakeKeyValueStore flash = damagedFlash();
@@ -425,7 +425,7 @@ TEST(StationStoreResetTest, IsRefusedWhileTheListIsNotLoaded)
 
 /// A reset that cannot be written leaves the old bytes, for this store and
 /// for the one of the next start: never a part of a list.
-// uses-cert: stamp GOLD 3551-32C3-DB0A-FA51
+// uses-cert: stamp GOLD 4335-2BBC-A732-526F
 TEST(StationStoreResetTest, AFailedWriteLeavesTheListUnreadable)
 {
     FakeKeyValueStore flash = damagedFlash();
@@ -445,7 +445,7 @@ TEST(StationStoreResetTest, AFailedWriteLeavesTheListUnreadable)
 
 /// A saved value too long for the store never becomes readable by retrying,
 /// so it is Unreadable (and can be reset), not a transient read failure.
-// uses-cert: stamp GOLD 2AFC-3AD1-D8DB-0E67
+// uses-cert: stamp GOLD F0B0-6C43-D561-BD6C
 TEST(StationStoreTest, ATooLongValueIsUnreadable)
 {
     FakeKeyValueStore flash;
@@ -456,7 +456,7 @@ TEST(StationStoreTest, ATooLongValueIsUnreadable)
 }
 
 /// The reset is reachable through its own port, for the API.
-// uses-cert: stamp GOLD F6C1-B73D-503E-3C5D
+// uses-cert: stamp GOLD 628A-CD29-5128-A25A
 TEST(StationStoreTest, ResetsThroughItsPort)
 {
     auto damaged = savedBlob();

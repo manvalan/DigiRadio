@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D2DD-E5A2-BB6E-C298
+// uses-cert: stamp-file GOLD 154F-6EFE-6290-C60A
 /// @file
 /// Tests of the order the session carries out, and of its place in the
 /// session.
@@ -24,21 +24,21 @@ constexpr std::string_view kDrop = "AT+A2DPDISC\r\n";
 constexpr std::string_view kAudio = "AT+A2DPAUDIO=1\r\n";
 constexpr std::string_view kScan = "AT+SCAN=1\r\n";
 
-// uses-cert: stamp GOLD 2188-1D31-A597-CC17
+// uses-cert: stamp GOLD 69CE-15ED-D0C1-DD1D
 class BtSpeakerJobTest : public SessionFixture {
 protected:
     bt1058::BtConnectOrder connect_{
         *bt1058::parseBtMac("000C8A000001"),
         core::Delay<core::ms>{bt1058_test::kConnectBudgetMs}};
 
-    // uses-cert: stamp GOLD EFC5-F6B5-4468-346B
+    // uses-cert: stamp GOLD 5179-E203-1D95-D57F
     void run(std::uint32_t steps)
     {
         ModuleModel model;
         converse(model, steps);
     }
 
-    // uses-cert: stamp GOLD 0EF4-AEA1-C9A0-DC34
+    // uses-cert: stamp GOLD 3903-7F63-3B58-A5DE
     std::optional<BtJobFailure> failure()
     {
         const auto& report = session_.job().report();
@@ -48,7 +48,7 @@ protected:
         return report->error();
     }
 
-    // uses-cert: stamp GOLD A7B4-7AD6-B684-0E17
+    // uses-cert: stamp GOLD 4E56-71EE-2DC9-C228
     void settleAndStart(const bt1058::BtOrder& order)
     {
         settle();
@@ -57,7 +57,7 @@ protected:
     }
 };
 
-// uses-cert: stamp GOLD 1273-A9AA-CEBB-FCD1
+// uses-cert: stamp GOLD 00D2-1A88-0120-4937
 TEST_F(BtSpeakerJobTest, NoPingNorQueryWhileAnOrderRuns)
 {
     settleAndStart(connect_);
@@ -70,7 +70,7 @@ TEST_F(BtSpeakerJobTest, NoPingNorQueryWhileAnOrderRuns)
     EXPECT_EQ(count(kPairOff), 0);
 }
 
-// uses-cert: stamp GOLD 8279-0A39-807A-5EC4
+// uses-cert: stamp GOLD D246-19FE-42B8-05F2
 TEST_F(BtSpeakerJobTest, TheQueriesComeBackAfterTheOrder)
 {
     settleAndStart(bt1058::BtDisconnectOrder{});
@@ -81,7 +81,7 @@ TEST_F(BtSpeakerJobTest, TheQueriesComeBackAfterTheOrder)
     EXPECT_GT(count(kPoll), 0);
 }
 
-// uses-cert: stamp GOLD B3D8-44F1-E3A4-EFE8
+// uses-cert: stamp GOLD B24C-4E4C-7205-0722
 TEST_F(BtSpeakerJobTest, TheSupplyOffEndsTheOrderAsAnalogOff)
 {
     settleAndStart(connect_);
@@ -89,7 +89,7 @@ TEST_F(BtSpeakerJobTest, TheSupplyOffEndsTheOrderAsAnalogOff)
     EXPECT_EQ(failure(), BtJobFailure::AnalogOff);
 }
 
-// uses-cert: stamp GOLD D2EE-5D4B-645C-0F90
+// uses-cert: stamp GOLD 30DC-2871-1BF8-B739
 TEST_F(BtSpeakerJobTest, AnOrderBeforeTheModuleIsReadyIsRefused)
 {
     session_.job().start(connect_);
@@ -97,7 +97,7 @@ TEST_F(BtSpeakerJobTest, AnOrderBeforeTheModuleIsReadyIsRefused)
     EXPECT_EQ(failure(), BtJobFailure::NotReady);
 }
 
-// uses-cert: stamp GOLD 5F91-D340-EDCF-AD72
+// uses-cert: stamp GOLD 53C9-EA71-629D-2AEE
 TEST_F(BtSpeakerJobTest, ARestartedModuleAbortsTheOrder)
 {
     settleAndStart(connect_);
@@ -105,7 +105,7 @@ TEST_F(BtSpeakerJobTest, ARestartedModuleAbortsTheOrder)
     EXPECT_EQ(failure(), BtJobFailure::Aborted);
 }
 
-// uses-cert: stamp GOLD AC8A-8934-7F73-98B6
+// uses-cert: stamp GOLD C256-48A9-DFE1-854C
 TEST_F(BtSpeakerJobTest, AMuteModuleEndsTheOrderAsNoAnswer)
 {
     settleAndStart(connect_);
@@ -116,7 +116,7 @@ TEST_F(BtSpeakerJobTest, AMuteModuleEndsTheOrderAsNoAnswer)
     EXPECT_EQ(failure(), BtJobFailure::NoAnswer);
 }
 
-// uses-cert: stamp GOLD F6AC-2A00-B597-1B0E
+// uses-cert: stamp GOLD 0541-5858-C418-AB78
 TEST_F(BtSpeakerJobTest, ASearchWritesItsLineThroughTheSession)
 {
     settleAndStart(bt1058::BtScanOrder{
@@ -127,7 +127,7 @@ TEST_F(BtSpeakerJobTest, ASearchWritesItsLineThroughTheSession)
     ASSERT_TRUE(session_.job().report().has_value());
 }
 
-// uses-cert: stamp GOLD A861-F6F7-CE72-ADC1
+// uses-cert: stamp GOLD 634A-2A69-0BA7-AE09
 TEST_F(BtSpeakerJobTest, ConnectedWithoutAudioItIsAskedFiveTimes)
 {
     settle();

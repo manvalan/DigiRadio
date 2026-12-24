@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 34C6-0A13-0E7A-EDE6
+// uses-cert: stamp-file GOLD 1DAC-EB1D-9EED-08F9
 /// @file
 /// Test doubles of the I2S driver and of the start conditions.
 #pragma once
@@ -18,7 +18,7 @@
 namespace aio_test {
 
 /// I2S driver fake: it logs the calls and returns what the test scripted.
-// uses-cert: stamp GOLD 5998-6A61-4B2F-5535
+// uses-cert: stamp GOLD 5583-C11F-EA44-ED32
 class FakeI2sApi final : public aio::II2sApi {
 public:
     /// Names of the calls, oldest first.
@@ -35,7 +35,7 @@ public:
     aio::FrameCount transferred{0};
 
     /// Records the configuration, or fails as scripted.
-    // uses-cert: stamp GOLD BF6A-E3B1-1D38-1A61
+    // uses-cert: stamp GOLD E28B-910E-0570-D794
     [[nodiscard]] aio::I2sStatus open(
         const aio::I2sLinkConfig& config) override
     {
@@ -48,7 +48,7 @@ public:
     }
 
     /// Records the call and runs the hook of the test.
-    // uses-cert: stamp GOLD 3CE3-9FF0-B256-288F
+    // uses-cert: stamp GOLD 3A6C-7B92-F3B5-8F52
     void close() override
     {
         calls.emplace_back("close");
@@ -58,7 +58,7 @@ public:
     }
 
     /// Records the timeout and answers as scripted.
-    // uses-cert: stamp GOLD ADCF-90C4-39E5-7C5B
+    // uses-cert: stamp GOLD DB81-8CD6-A06F-7387
     [[nodiscard]] aio::I2sResult<aio::FrameCount> write(
         std::span<const aio::PcmFrame>, core::Delay<core::ms> timeout) override
     {
@@ -67,7 +67,7 @@ public:
     }
 
     /// Records the timeout and answers as scripted.
-    // uses-cert: stamp GOLD 34E8-F0FE-432F-F1A6
+    // uses-cert: stamp GOLD 85D8-5517-1199-580B
     [[nodiscard]] aio::I2sResult<aio::FrameCount> read(
         std::span<aio::PcmFrame>, core::Delay<core::ms> timeout) override
     {
@@ -77,7 +77,7 @@ public:
 
 private:
     /// Logs one transfer.
-    // uses-cert: stamp GOLD 674B-0798-396B-66C7
+    // uses-cert: stamp GOLD 4C1B-DB7B-92F7-C60E
     void record(const std::string& name, core::Delay<core::ms> timeout)
     {
         calls.push_back(name);
@@ -85,7 +85,7 @@ private:
     }
 
     /// Outcome of a transfer as scripted.
-    // uses-cert: stamp GOLD 77D3-C018-4CBA-3758
+    // uses-cert: stamp GOLD C270-0466-BA9F-3547
     [[nodiscard]] aio::I2sResult<aio::FrameCount> answer() const
     {
         if (failure) {
@@ -96,7 +96,7 @@ private:
 };
 
 /// Start conditions that a test sets directly. Both hold at first.
-// uses-cert: stamp GOLD 7F2D-6686-71D7-C621
+// uses-cert: stamp GOLD 4CF9-034F-95F8-C57D
 class FakeI2sPreconditions final : public aio::II2sPreconditions {
 public:
     /// Board option that the link reads.
@@ -107,15 +107,15 @@ public:
     core::PowerEpoch epoch = core::PowerEpoch::first();
 
     /// The scripted board option.
-    // uses-cert: stamp GOLD 328F-F29C-6EF6-86D4
+    // uses-cert: stamp GOLD 05E8-3501-5E85-7A1B
     [[nodiscard]] bool optionEnabled() const override { return option; }
 
     /// The scripted DSP state.
-    // uses-cert: stamp GOLD 238A-1DE3-E98F-8614
+    // uses-cert: stamp GOLD 95AB-840F-E84F-1685
     [[nodiscard]] bool dspRunning() const override { return running; }
 
     /// The scripted power-up.
-    // uses-cert: stamp GOLD D87D-8AA1-9ABE-6219
+    // uses-cert: stamp GOLD 70CB-3F04-9276-AC16
     [[nodiscard]] core::PowerEpoch powerEpoch() const override
     {
         return epoch;

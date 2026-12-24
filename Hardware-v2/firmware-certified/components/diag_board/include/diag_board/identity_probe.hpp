@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C3C6-1A50-AC26-D237
+// uses-cert: stamp-file GOLD B322-3F3B-CAF7-C931
 /// @file
 /// Periodic read of the identifier of the EEPROM.
 #pragma once
@@ -18,11 +18,11 @@ namespace diag {
 ///
 /// tick() runs on the power task, the owner of I2C, and on no other. It
 /// writes to no chip.
-// uses-cert: stamp GOLD 7C8D-00D3-CB99-F0D0
+// uses-cert: stamp GOLD 5FE9-DD1B-9429-8BD8
 class IdentityProbe {
 public:
     /// The chip it reads and the check it feeds. Both must outlive it.
-    // uses-cert: stamp GOLD 68D5-6EE1-4C91-012D
+    // uses-cert: stamp GOLD 7340-D3B6-8236-75C6
     struct Parts {
         /// The EEPROM that holds the identifier.
         storage::Eeprom24& eeprom;
@@ -31,7 +31,7 @@ public:
     };
 
     /// Takes the parts without talking to the chip.
-    // uses-cert: stamp GOLD 5A4D-F19A-2CAA-3344
+    // uses-cert: stamp GOLD 2DEA-BA40-F318-1ACE
     explicit IdentityProbe(const Parts& parts) noexcept : parts_(parts) {}
 
     /// Reads when a period has passed since the last read, or at once the

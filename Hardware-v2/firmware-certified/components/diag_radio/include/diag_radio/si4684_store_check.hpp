@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0CB1-3272-F3E9-7A32
+// uses-cert: stamp-file GOLD C1F5-57C1-DC6B-4D8B
 /// @file
 /// The check of the stored images of the Si4684.
 #pragma once
@@ -11,7 +11,7 @@ namespace diag {
 
 /// Passes only when the store is valid and every image is good. It does not
 /// need the analog side.
-// uses-cert: stamp GOLD 44DB-CCDE-332D-40CB
+// uses-cert: stamp GOLD C4D2-D30B-DBCE-89D1
 class Si4684StoreCheck final : public IDiagCheck {
 public:
     /// Reads this health and this clock; both outlive the check.

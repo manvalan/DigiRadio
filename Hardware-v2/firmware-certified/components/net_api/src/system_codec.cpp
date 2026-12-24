@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A296-EB69-7F64-47F1
+// uses-cert: stamp-file GOLD 7F03-CC55-135F-4042
 /// @file
 /// JSON of the system routes.
 
@@ -20,7 +20,7 @@ constexpr auto kPowerWords =
     std::to_array<std::string_view>({tokens::kOn, tokens::kStandby});
 
 /// The state a word stands for.
-// uses-cert: stamp GOLD 0291-AEB6-D639-8856
+// uses-cert: stamp GOLD 679A-019B-47F4-6491
 std::expected<PowerState, ApiError> stateOf(std::string_view word)
 {
     if (word == tokens::kOn) {
@@ -34,7 +34,7 @@ std::expected<PowerState, ApiError> stateOf(std::string_view word)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 1D73-A8FE-005B-1D56
+// uses-cert: stamp GOLD E413-F928-FFF8-7F4F
 std::expected<PowerState, ApiError> parsePowerState(std::string_view body)
 {
     const auto object = JsonReader::parse(body);
@@ -48,7 +48,7 @@ std::expected<PowerState, ApiError> parsePowerState(std::string_view body)
     return stateOf(*word);
 }
 
-// uses-cert: stamp GOLD C91B-FE4C-95AA-1757
+// uses-cert: stamp GOLD F5B9-0BE6-420A-05FC
 std::string serializePowerState(PowerState state)
 {
     JsonBuilder body;

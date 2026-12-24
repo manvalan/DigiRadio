@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D47E-9350-20BF-3A64
+// uses-cert: stamp-file GOLD F570-DA83-7CC2-1066
 /// @file
 /// The AT lines the board sends to the BT1058, one function and no state.
 #pragma once

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D5EE-FDDE-48EB-EAC2
+// uses-cert: stamp-file GOLD 842C-7360-47BC-01D1
 /// @file
 /// Values of the slide port tests.
 #pragma once

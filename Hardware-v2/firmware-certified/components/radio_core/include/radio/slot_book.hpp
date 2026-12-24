@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7234-E4E3-3690-9758
+// uses-cert: stamp-file GOLD 4720-6313-C94E-A668
 /// @file
 /// Which slot of the shelf holds what.
 #pragma once
@@ -13,7 +13,7 @@
 namespace radio {
 
 /// Keeps the use of the slots. Not safe between tasks: the shelf locks.
-// uses-cert: stamp GOLD 35E6-0232-750E-9070
+// uses-cert: stamp GOLD 871C-2570-6FDB-5A93
 class SlotBook {
 public:
     /// A slot to fill: an unused one, else the picture before the current

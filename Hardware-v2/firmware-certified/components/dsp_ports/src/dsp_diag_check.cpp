@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 55EB-D26A-9E6B-ECEB
+// uses-cert: stamp-file GOLD 892C-1AC7-21FB-E7B2
 /// @file
 /// The diag check of the DSP, answered from the published status.
 
@@ -16,7 +16,7 @@ namespace dsp_ports {
 namespace {
 
 /// A failure with the words of its cause.
-// uses-cert: stamp GOLD 290B-359D-DC99-F906
+// uses-cert: stamp GOLD F8E7-B631-2CB0-741C
 DspVerdict failed(dsp::DspError cause)
 {
     return {diag::Outcome::Failed,
@@ -24,7 +24,7 @@ DspVerdict failed(dsp::DspError cause)
 }
 
 /// Running: the core must be seen running the firmware's program.
-// uses-cert: stamp GOLD 59C1-24B7-7DA0-FE9E
+// uses-cert: stamp GOLD D04C-9525-49EF-EAB2
 DspVerdict ofRunning(const dsp::DspSnapshot& status)
 {
     if (status.core.seen == dsp::CoreSeen::Unknown) {
@@ -41,7 +41,7 @@ DspVerdict ofRunning(const dsp::DspSnapshot& status)
 }
 
 /// The verdict of a status taken with the supply on.
-// uses-cert: stamp GOLD 820F-E2E9-1D1D-718E
+// uses-cert: stamp GOLD 65C7-6D01-5DAA-D992
 DspVerdict verdictOf(const dsp::DspSnapshot& status)
 {
     switch (status.state) {
@@ -60,7 +60,7 @@ DspVerdict verdictOf(const dsp::DspSnapshot& status)
 }
 
 /// An instant in the milliseconds of a reading.
-// uses-cert: stamp GOLD E47F-8219-7B69-6B8F
+// uses-cert: stamp GOLD BBB5-9401-099C-7EBB
 std::uint32_t millisecondsOf(dsp::BootInstant at)
 {
     return static_cast<std::uint32_t>(at.sinceBoot().count());
@@ -68,7 +68,7 @@ std::uint32_t millisecondsOf(dsp::BootInstant at)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 7E58-877F-32E3-1714
+// uses-cert: stamp GOLD A1AF-EFCF-313F-8821
 DspDiagCheck::DspDiagCheck(const dsp::AudioSnapshot& snapshot,
                            const dsp::IAnalogPower& power) noexcept
     : snapshot_(snapshot), power_(power)
@@ -77,13 +77,13 @@ DspDiagCheck::DspDiagCheck(const dsp::AudioSnapshot& snapshot,
         diag::makeReading(diag::Outcome::NotRun, kDspStartingDetail));
 }
 
-// uses-cert: stamp GOLD 0DBE-2B01-6485-CB01
+// uses-cert: stamp GOLD D4BA-15C0-0AA3-777D
 void DspDiagCheck::watch() noexcept
 {
     watching_ = true;
 }
 
-// uses-cert: stamp GOLD E014-6D6E-66FB-22DF
+// uses-cert: stamp GOLD F494-7A28-9D14-4B20
 void DspDiagCheck::reportBadProgram(dsp::BootInstant at)
 {
     start_.publish(diag::makeReading(
@@ -91,7 +91,7 @@ void DspDiagCheck::reportBadProgram(dsp::BootInstant at)
 }
 
 /// The supply is asked here too: it may have gone since the last status.
-// uses-cert: stamp GOLD AE74-B9C8-8E2D-2F36
+// uses-cert: stamp GOLD 2D59-CA0C-E1AD-F1C9
 diag::Reading DspDiagCheck::read() const
 {
     if (!watching_) {

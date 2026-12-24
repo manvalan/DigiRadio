@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 52E0-A627-6431-B513
+// uses-cert: stamp-file GOLD 3410-EDBC-71A5-27D8
 /// @file
 /// Host tests of the clock adapter: whole milliseconds from the timer.
 
@@ -13,7 +13,7 @@
 namespace {
 
 /// Clock adapter over a fake timer that reports the given microseconds.
-// uses-cert: stamp GOLD 3762-CE8F-7652-B42C
+// uses-cert: stamp GOLD 58D5-9AE0-35E3-2151
 core::Delay<core::ms> uptimeAfterMicros(std::uint64_t micros)
 {
     boot_shell_test::FakeEspClockApi timer;
@@ -23,7 +23,7 @@ core::Delay<core::ms> uptimeAfterMicros(std::uint64_t micros)
 }
 
 /// The timer count of an uptime, in microseconds.
-// uses-cert: stamp GOLD EFFE-B927-2A75-1CA0
+// uses-cert: stamp GOLD CFC7-A7FA-9C2E-0B82
 std::uint64_t microsOf(core::Delay<core::ms> uptime)
 {
     return static_cast<std::uint64_t>(
@@ -33,7 +33,7 @@ std::uint64_t microsOf(core::Delay<core::ms> uptime)
 }  // namespace
 
 /// The adapter reports the uptime in whole milliseconds.
-// uses-cert: stamp GOLD EBE4-E95C-437E-6E19
+// uses-cert: stamp GOLD 322F-309D-21FA-9B60
 TEST(ClockAdapterTest, ReportsWholeMilliseconds)
 {
     EXPECT_EQ(uptimeAfterMicros(microsOf(boot_shell_test::kSampleUptime)),
@@ -41,7 +41,7 @@ TEST(ClockAdapterTest, ReportsWholeMilliseconds)
 }
 
 /// Microseconds below one millisecond are dropped, never rounded up.
-// uses-cert: stamp GOLD B66F-6B25-376E-D715
+// uses-cert: stamp GOLD 2DDD-E34C-9AB8-8E91
 TEST(ClockAdapterTest, DropsTheMicrosecondsBelowOneMillisecond)
 {
     EXPECT_EQ(uptimeAfterMicros(boot_shell_test::kSubMillisecondMicros),
@@ -49,14 +49,14 @@ TEST(ClockAdapterTest, DropsTheMicrosecondsBelowOneMillisecond)
 }
 
 /// A timer at the start of the boot reports zero.
-// uses-cert: stamp GOLD AA90-5095-2153-BBA2
+// uses-cert: stamp GOLD D9E8-8593-791E-61A2
 TEST(ClockAdapterTest, ReportsZeroAtTheStartOfTheBoot)
 {
     EXPECT_EQ(uptimeAfterMicros(0), core::Delay<core::ms>{0});
 }
 
 /// A timer past 2^32 ms is read whole: the clock does not truncate.
-// uses-cert: stamp GOLD 20C5-C162-BD3B-7189
+// uses-cert: stamp GOLD B0E6-86A4-94FE-2907
 TEST(ClockAdapterTest, KeepsAllTheMillisecondsPastThirtyTwoBits)
 {
     const auto uptime =

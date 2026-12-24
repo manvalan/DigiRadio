@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F768-A8C5-4999-A220
+// uses-cert: stamp-file GOLD 2ED8-B7EE-6D57-3768
 /// @file
 /// The atomic cell of the credential presence.
 
@@ -6,13 +6,13 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD D5FC-4568-BD02-F9FE
+// uses-cert: stamp GOLD 8FDE-A358-B038-3BC2
 void CredentialPresenceCell::set(CredentialPresence presence) noexcept
 {
     presence_.store(presence, std::memory_order_relaxed);
 }
 
-// uses-cert: stamp GOLD 2A41-EE41-9E02-A749
+// uses-cert: stamp GOLD A394-680D-2123-BCE1
 CredentialPresence CredentialPresenceCell::get() const noexcept
 {
     return presence_.load(std::memory_order_relaxed);

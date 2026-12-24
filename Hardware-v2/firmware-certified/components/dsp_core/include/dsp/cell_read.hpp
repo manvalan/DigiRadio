@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C8E8-31C5-6E8B-C059
+// uses-cert: stamp-file GOLD A265-E087-2BA6-FF28
 /// @file
 /// Query of one parameter cell of the chip. It writes nothing.
 #pragma once

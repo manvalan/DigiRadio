@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9ED3-9CB6-2F1A-2C55
+// uses-cert: stamp-file GOLD F187-347F-2FA2-B48F
 /// @file
 /// Limits of a health section composed of parts, and the share of each part.
 #pragma once
@@ -16,7 +16,7 @@ constexpr std::size_t kMaxHealthParts = 7;
 
 /// Bytes a grouped section may spend on the member of one of its parts:
 /// quoted name, colon and value.
-// uses-cert: stamp GOLD 14BE-7541-EB59-AE56
+// uses-cert: stamp GOLD 81C9-99F8-B290-D444
 struct HealthPartQuota {
     std::string_view name;
     std::size_t bytes;

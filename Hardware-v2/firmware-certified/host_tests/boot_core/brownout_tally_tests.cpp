@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 33CC-7DC5-B963-B7F8
+// uses-cert: stamp-file GOLD B19E-A5CD-2363-BB64
 /// @file
 /// Host tests of the brownout count and of its place in the start order.
 
@@ -23,11 +23,11 @@ constexpr std::uint8_t kFullCount =
 }  // namespace
 
 /// Fixture with an empty counter and a chosen reset cause.
-// uses-cert: stamp GOLD A3C6-31F7-3476-4348
+// uses-cert: stamp GOLD 8EAD-9405-C98D-CDE6
 class BrownoutTallyTest : public ::testing::Test {
 protected:
     /// Records one boot after a reset of the given cause.
-    // uses-cert: stamp GOLD 2704-46FE-F473-3B55
+    // uses-cert: stamp GOLD 1160-0674-197A-4862
     void bootAfter(boot::ResetKind kind)
     {
         resets_.setLastReset(kind);
@@ -40,13 +40,13 @@ protected:
     boot::BrownoutTally tally_;
 };
 
-// uses-cert: stamp GOLD B733-34AA-F8DE-800A
+// uses-cert: stamp GOLD 5396-D5E7-08DC-5356
 TEST_F(BrownoutTallyTest, NothingIsShownBeforeTheBootIsRecorded)
 {
     EXPECT_FALSE(tally_.count().has_value());
 }
 
-// uses-cert: stamp GOLD 3191-2217-CB45-0007
+// uses-cert: stamp GOLD BFF1-74D7-D0B9-0922
 TEST_F(BrownoutTallyTest, EveryBrownoutBootAddsOne)
 {
     for (std::size_t boot = 0; boot < boot_test::kManyBoots; ++boot) {
@@ -56,7 +56,7 @@ TEST_F(BrownoutTallyTest, EveryBrownoutBootAddsOne)
     EXPECT_EQ(tally_.count(), boot_test::kManyBoots);
 }
 
-// uses-cert: stamp GOLD B1EE-3ED2-B82A-2732
+// uses-cert: stamp GOLD 8334-5008-970C-846A
 TEST_F(BrownoutTallyTest, OtherResetsShowTheCountAndKeepIt)
 {
     bootAfter(boot::ResetKind::Brownout);
@@ -65,7 +65,7 @@ TEST_F(BrownoutTallyTest, OtherResetsShowTheCountAndKeepIt)
     EXPECT_EQ(tally_.count(), 1);
 }
 
-// uses-cert: stamp GOLD A208-80DD-1724-1F7A
+// uses-cert: stamp GOLD 3439-26B3-0D15-41F0
 TEST_F(BrownoutTallyTest, TheCountStopsAtTheLargestValue)
 {
     log_.setCount(kFullCount);
@@ -73,7 +73,7 @@ TEST_F(BrownoutTallyTest, TheCountStopsAtTheLargestValue)
     EXPECT_EQ(tally_.count(), kFullCount);
 }
 
-// uses-cert: stamp GOLD 6144-AB37-C724-CF42
+// uses-cert: stamp GOLD 6D6E-7DBE-BBF7-B9FD
 TEST_F(BrownoutTallyTest, AnUnreadableCounterShowsNoValue)
 {
     log_.failReads();
@@ -81,7 +81,7 @@ TEST_F(BrownoutTallyTest, AnUnreadableCounterShowsNoValue)
     EXPECT_FALSE(tally_.count().has_value());
 }
 
-// uses-cert: stamp GOLD 82DE-EDEA-A5F4-EB6E
+// uses-cert: stamp GOLD 84D4-A7F4-6CED-A574
 TEST_F(BrownoutTallyTest, AFailedWriteShowsWhatIsStored)
 {
     log_.failWrites();
@@ -90,11 +90,11 @@ TEST_F(BrownoutTallyTest, AFailedWriteShowsWhatIsStored)
 }
 
 /// Fixture: the board of the application tests.
-// uses-cert: stamp GOLD 3C54-6D87-107C-FED3
+// uses-cert: stamp GOLD C8FE-EFAB-4383-ABD1
 class BrownoutStartTest : public ApplicationTest {};
 
 /// The start order counts the brownout that began the boot.
-// uses-cert: stamp GOLD 40F9-F820-0BDA-C0FC
+// uses-cert: stamp GOLD E366-9AAA-DD78-7384
 TEST_F(BrownoutStartTest, TheStartCountsABrownout)
 {
     recovery_.brownouts.resets.setLastReset(boot::ResetKind::Brownout);

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 676C-AD50-C957-5D09
+// uses-cert: stamp-file GOLD 8998-F99C-FB36-11AD
 /// @file
 /// Values that the audio_shell tests use, so that no literal other than 0, 1
 /// and 2 appears in a test source.

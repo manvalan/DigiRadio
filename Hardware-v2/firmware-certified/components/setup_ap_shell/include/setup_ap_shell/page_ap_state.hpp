@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 96E2-A7BA-0E90-5C14
+// uses-cert: stamp-file GOLD 2ED6-CF76-7523-5072
 /// @file
 /// The state of the access point as the pages of the radio see it.
 #pragma once
@@ -9,11 +9,11 @@
 namespace setup_ap_shell {
 
 /// Gives the page switch the state published by the access point.
-// uses-cert: stamp GOLD E37B-965B-5EC6-CB36
+// uses-cert: stamp GOLD 473E-7745-F5B8-DF5B
 class PageApState final : public net_shell::IAccessPointState {
 public:
     /// Reads the cell, which must outlive the adapter.
-    // uses-cert: stamp GOLD 6643-2306-469A-2571
+    // uses-cert: stamp GOLD D837-D25A-827A-7327
     explicit PageApState(const setup_ap::ApStateCell& cell) noexcept
         : cell_(cell)
     {
@@ -21,7 +21,7 @@ public:
 
     /// On only while the access point is really open: a failed opening is
     /// Off. Safe from any task, as the cell is.
-    // uses-cert: stamp GOLD F552-36A2-946B-182F
+    // uses-cert: stamp GOLD 6807-CEFF-A559-B91D
     [[nodiscard]] net_shell::AccessPointState accessPoint()
         const noexcept override
     {

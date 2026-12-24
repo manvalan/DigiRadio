@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0D45-163C-2F77-3516
+// uses-cert: stamp-file GOLD F443-0ECC-B9BB-CAE0
 /// @file
 /// Reading of the state of the image store. It only reads the flash.
 #pragma once

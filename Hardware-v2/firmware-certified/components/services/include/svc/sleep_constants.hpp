@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EC28-B0E2-4E85-F152
+// uses-cert: stamp-file GOLD 9345-7D5C-DA70-EB20
 /// @file
 /// Values of the sleep timer.
 #pragma once

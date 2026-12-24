@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E05F-B81F-1715-5833
+// uses-cert: stamp-file GOLD 31F8-4253-C4BE-8FC0
 /// @file
 /// Host tests of the charge enable that follows the declared battery.
 
@@ -24,23 +24,23 @@ using power::ChargeState;
 using power_test::kStart;
 
 /// The faults of a charger that reports none.
-// uses-cert: stamp GOLD 6AA5-D5C0-D08A-C9F0
+// uses-cert: stamp GOLD DCAB-932B-0393-8ED7
 std::optional<power::FaultReading> healthy()
 {
     return power::FaultReading{};
 }
 
 /// The faults of a charger that reports this present byte.
-// uses-cert: stamp GOLD 03D3-2AA5-B7BE-03D8
+// uses-cert: stamp GOLD E55D-6A37-7C73-3D95
 std::optional<power::FaultReading> present(power::ChargerByte raw)
 {
     return power::FaultReading{{}, power::FaultSet{raw}};
 }
 
 /// A keeper over a charger left as the start-up leaves it.
-// uses-cert: stamp GOLD 35A2-B18B-B646-2183
+// uses-cert: stamp GOLD A58B-202F-2428-71A8
 struct KeeperRig {
-    // uses-cert: stamp GOLD 5029-7961-1F33-6EE2
+    // uses-cert: stamp GOLD A226-0BA6-984A-83EF
     explicit KeeperRig(const platform::PlatformResult<power::StartupReport>&
                            boot = power::StartupReport{})
         : keeper{{charger, fitment, power::ChargeSafety::fromBoot(boot),
@@ -51,7 +51,7 @@ struct KeeperRig {
     }
 
     /// True when the charger is told to charge.
-    // uses-cert: stamp GOLD 58EF-EBBE-EE45-237F
+    // uses-cert: stamp GOLD EF8F-1107-4A69-ED42
     bool charging()
     {
         return (bus.byteAt(power::kRegPowerOnConfig)
@@ -65,7 +65,7 @@ struct KeeperRig {
 };
 
 /// Expects the error and a charger that does not charge.
-// uses-cert: stamp GOLD F492-4E2E-DE8E-4091
+// uses-cert: stamp GOLD B266-308C-A31A-B442
 void expectRefusal(KeeperRig& rig, PlatformError error)
 {
     rig.fitment.value = BatteryFitted::Yes;
@@ -77,7 +77,7 @@ void expectRefusal(KeeperRig& rig, PlatformError error)
 
 }  // namespace
 
-// uses-cert: stamp GOLD B0EE-4539-B820-8CA8
+// uses-cert: stamp GOLD 83EF-0B00-6F04-029F
 TEST(ChargeKeeper, DoesNotChargeAnUndeclaredBattery)
 {
     KeeperRig rig;
@@ -87,7 +87,7 @@ TEST(ChargeKeeper, DoesNotChargeAnUndeclaredBattery)
     EXPECT_EQ(rig.bus.writes().size(), writes);
 }
 
-// uses-cert: stamp GOLD CB97-4ADC-F12C-C526
+// uses-cert: stamp GOLD 612D-B32D-D90B-50FB
 TEST(ChargeKeeper, ChargesADeclaredBatteryWithinTheLimit)
 {
     KeeperRig rig;
@@ -99,7 +99,7 @@ TEST(ChargeKeeper, ChargesADeclaredBatteryWithinTheLimit)
     EXPECT_EQ(rig.bus.writes().front().reg, power::kRegChargeCurrent);
 }
 
-// uses-cert: stamp GOLD 1911-331C-AB44-0552
+// uses-cert: stamp GOLD 0D7B-B9F3-2FE4-440D
 TEST(ChargeKeeper, WritesNothingWhileTheChargerAlreadyAgrees)
 {
     KeeperRig rig;
@@ -110,7 +110,7 @@ TEST(ChargeKeeper, WritesNothingWhileTheChargerAlreadyAgrees)
     EXPECT_EQ(rig.bus.writes().size(), writes);
 }
 
-// uses-cert: stamp GOLD D19B-8ED9-0579-2AFA
+// uses-cert: stamp GOLD 0E15-6178-1B70-9A23
 TEST(ChargeKeeper, StopsTheChargeWhenTheDeclarationIsWithdrawn)
 {
     KeeperRig rig;
@@ -121,7 +121,7 @@ TEST(ChargeKeeper, StopsTheChargeWhenTheDeclarationIsWithdrawn)
     EXPECT_FALSE(rig.charging());
 }
 
-// uses-cert: stamp GOLD 19FA-D4BC-20CC-8CB0
+// uses-cert: stamp GOLD 8EBD-536A-37B5-D3C0
 TEST(ChargeKeeper, WritesTheLimitAgainBeforeChargingAResetCharger)
 {
     KeeperRig rig;
@@ -139,7 +139,7 @@ TEST(ChargeKeeper, WritesTheLimitAgainBeforeChargingAResetCharger)
     EXPECT_TRUE(rig.charging());
 }
 
-// uses-cert: stamp GOLD 0B3D-A633-D908-DB25
+// uses-cert: stamp GOLD 4172-68A3-E30E-8C76
 TEST(ChargeKeeper, NeverChargesAResetChargerThatTakesNoWrites)
 {
     KeeperRig rig;
@@ -150,7 +150,7 @@ TEST(ChargeKeeper, NeverChargesAResetChargerThatTakesNoWrites)
               power::ChargeHoldReason::UnsafeSession);
 }
 
-// uses-cert: stamp GOLD 64AC-4F6A-0E58-6A73
+// uses-cert: stamp GOLD 801C-8B21-7BC5-6B8B
 TEST(ChargeKeeper, ChargesAtTheLimitCodeAndRefusesTheNextOne)
 {
     KeeperRig rig;
@@ -167,7 +167,7 @@ TEST(ChargeKeeper, ChargesAtTheLimitCodeAndRefusesTheNextOne)
               power_test::kExpectedMaxChargeCode);
 }
 
-// uses-cert: stamp GOLD 2212-A668-FDE4-19DE
+// uses-cert: stamp GOLD BECD-D039-0832-6E16
 TEST(ChargeKeeper, FindsTheChargeOffRightAfterAFailedStartUp)
 {
     KeeperRig rig;
@@ -181,7 +181,7 @@ TEST(ChargeKeeper, FindsTheChargeOffRightAfterAFailedStartUp)
     EXPECT_FALSE(rig.charging());
 }
 
-// uses-cert: stamp GOLD D474-EFE9-E50C-ACE2
+// uses-cert: stamp GOLD C74E-4FB9-3D28-BD67
 TEST(ChargeKeeper, TurnsARunningWatchdogOffAgain)
 {
     KeeperRig rig;
@@ -192,7 +192,7 @@ TEST(ChargeKeeper, TurnsARunningWatchdogOffAgain)
               power_test::kSafeTimerByte);
 }
 
-// uses-cert: stamp GOLD C0D9-9B8A-90F8-F1BE
+// uses-cert: stamp GOLD 4561-E7F7-33CB-AE87
 TEST(ChargeKeeper, AnExpiredWatchdogWritesTheConfigurationAgain)
 {
     KeeperRig rig;
@@ -204,7 +204,7 @@ TEST(ChargeKeeper, AnExpiredWatchdogWritesTheConfigurationAgain)
     EXPECT_EQ(rig.keeper.decision().reapplied.value(), 1U);
 }
 
-// uses-cert: stamp GOLD 16F2-3EC4-9DC4-2CDA
+// uses-cert: stamp GOLD B2EC-4C11-DC0B-74BD
 TEST(ChargeKeeper, RetriesAFailedStartUpOnlyAfterTheWait)
 {
     KeeperRig rig{std::unexpected(PlatformError::Busy)};
@@ -220,7 +220,7 @@ TEST(ChargeKeeper, RetriesAFailedStartUpOnlyAfterTheWait)
     EXPECT_TRUE(rig.charging());
 }
 
-// uses-cert: stamp GOLD 590A-6303-92C5-3390
+// uses-cert: stamp GOLD 6DF3-5A7D-4594-95C8
 TEST(ChargeKeeper, TemperatureOutOfTheWindowHoldsTheChargeOnly)
 {
     KeeperRig rig;
@@ -236,7 +236,7 @@ TEST(ChargeKeeper, TemperatureOutOfTheWindowHoldsTheChargeOnly)
     EXPECT_TRUE(rig.charging());
 }
 
-// uses-cert: stamp GOLD 7F90-47CC-B399-5887
+// uses-cert: stamp GOLD 0651-7F17-A026-E040
 TEST(ChargeKeeper, AFullCellHoldsTheChargeUntilItDropsBelowTheResume)
 {
     KeeperRig rig;
@@ -251,7 +251,7 @@ TEST(ChargeKeeper, AFullCellHoldsTheChargeUntilItDropsBelowTheResume)
     EXPECT_TRUE(rig.charging());
 }
 
-// uses-cert: stamp GOLD 1F37-811C-92ED-DF22
+// uses-cert: stamp GOLD D8FB-2203-333C-4FA3
 TEST(ChargeKeeper, NeverChargesWithAnUnreadableCurrent)
 {
     KeeperRig rig;
@@ -259,7 +259,7 @@ TEST(ChargeKeeper, NeverChargesWithAnUnreadableCurrent)
     expectRefusal(rig, PlatformError::Nack);
 }
 
-// uses-cert: stamp GOLD 1E3C-754B-AFB6-CEE3
+// uses-cert: stamp GOLD E4C8-A68B-7A0C-DFC7
 TEST(ChargeKeeper, ReportsAChargeBitThatDoesNotStick)
 {
     KeeperRig rig;
@@ -267,7 +267,7 @@ TEST(ChargeKeeper, ReportsAChargeBitThatDoesNotStick)
     expectRefusal(rig, PlatformError::Driver);
 }
 
-// uses-cert: stamp GOLD 3701-E77F-3A49-C8E9
+// uses-cert: stamp GOLD 49B6-715B-3D05-9ECD
 TEST(ChargeKeeper, NeverEnablesTheChargeAfterAFailedStartUp)
 {
     KeeperRig rig{std::unexpected(PlatformError::Busy)};
@@ -283,7 +283,7 @@ TEST(ChargeKeeper, NeverEnablesTheChargeAfterAFailedStartUp)
               0);
 }
 
-// uses-cert: stamp GOLD 494D-66CE-8367-1BC2
+// uses-cert: stamp GOLD FE62-97AF-15B9-7BC9
 TEST(ChargeKeeper, KeepsTheStartUpErrorWhenTheChargeCannotBeTurnedOff)
 {
     KeeperRig rig{std::unexpected(PlatformError::Busy)};
@@ -294,14 +294,14 @@ TEST(ChargeKeeper, KeepsTheStartUpErrorWhenTheChargeCannotBeTurnedOff)
     EXPECT_EQ(status.error(), PlatformError::Busy);
 }
 
-// uses-cert: stamp GOLD 7250-F2EF-E532-1B56
+// uses-cert: stamp GOLD F9D0-C25A-2879-0E6A
 TEST(ChargeKeeper, KnowsNothingOfTheChargeBeforeTheFirstRound)
 {
     KeeperRig rig;
     EXPECT_EQ(rig.keeper.decision().state, ChargeState::Unknown);
 }
 
-// uses-cert: stamp GOLD 3679-0C1B-D31F-2FCE
+// uses-cert: stamp GOLD 2799-950B-B2FD-3746
 TEST(ChargeKeeper, SaysWhyItHoldsTheCharge)
 {
     KeeperRig rig;
@@ -315,7 +315,7 @@ TEST(ChargeKeeper, SaysWhyItHoldsTheCharge)
     EXPECT_EQ(rig.keeper.decision().battery, BatteryFitted::Yes);
 }
 
-// uses-cert: stamp GOLD A131-438B-7122-A369
+// uses-cert: stamp GOLD 7E03-23BF-5334-0130
 TEST(ChargeKeeper, StopsTheChargeAsSoonAsAFaultIsPresent)
 {
     for (const auto raw : {power::kBatteryFaultBit, power::kWatchdogFaultBit,
@@ -330,7 +330,7 @@ TEST(ChargeKeeper, StopsTheChargeAsSoonAsAFaultIsPresent)
     }
 }
 
-// uses-cert: stamp GOLD E510-0692-7D91-A5AB
+// uses-cert: stamp GOLD 8BD9-9D69-E147-AAD1
 TEST(ChargeKeeper, TakesFaultsThatCouldNotBeReadAsAFault)
 {
     KeeperRig rig;
@@ -340,7 +340,7 @@ TEST(ChargeKeeper, TakesFaultsThatCouldNotBeReadAsAFault)
     EXPECT_EQ(rig.keeper.decision().reason, ChargeHoldReason::Fault);
 }
 
-// uses-cert: stamp GOLD FE2D-AE7A-CF92-1419
+// uses-cert: stamp GOLD ED04-157F-9563-3B31
 TEST(ChargeKeeper, ChargesAgainOnlyAfterTheCooling)
 {
     KeeperRig rig;
@@ -356,7 +356,7 @@ TEST(ChargeKeeper, ChargesAgainOnlyAfterTheCooling)
     EXPECT_TRUE(rig.charging());
 }
 
-// uses-cert: stamp GOLD 386D-F3E2-3782-7DBC
+// uses-cert: stamp GOLD B0C7-1F8E-59E5-3F07
 TEST(ChargeKeeper, ReportsAnUnknownChargeThatCannotBeSet)
 {
     KeeperRig rig;
@@ -366,7 +366,7 @@ TEST(ChargeKeeper, ReportsAnUnknownChargeThatCannotBeSet)
     EXPECT_EQ(rig.keeper.decision().state, ChargeState::Unknown);
 }
 
-// uses-cert: stamp GOLD B407-FEE6-D288-E036
+// uses-cert: stamp GOLD 8215-5013-F6B0-C27E
 TEST(ChargeKeeper, NamesAFailedStartUpBeforeAnythingElse)
 {
     KeeperRig rig{std::unexpected(PlatformError::Busy)};

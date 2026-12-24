@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 81D9-9784-9DA4-F1A8
+// uses-cert: stamp-file GOLD 0412-2D8C-6DBD-8427
 /// @file
 /// Host tests of the physical presence: someone has just plugged the board
 /// in, which is the only way to recover a corrupt password record.
@@ -28,7 +28,7 @@ constexpr std::array kOtherResets = {
 }  // namespace
 
 /// Right after a power-on the presence is accepted.
-// uses-cert: stamp GOLD BD72-6C55-472F-2E5D
+// uses-cert: stamp GOLD 3E51-03C0-2714-F654
 TEST(PhysicalPresence, AcceptedRightAfterPowerOn)
 {
     const FakeResets resets;
@@ -38,7 +38,7 @@ TEST(PhysicalPresence, AcceptedRightAfterPowerOn)
 }
 
 /// The window closes at its limit: the last millisecond is in, the next out.
-// uses-cert: stamp GOLD 7ED3-464F-3BCF-F46D
+// uses-cert: stamp GOLD BC89-72AA-A7F0-A53A
 TEST(PhysicalPresence, TheWindowEnds)
 {
     const FakeResets resets;
@@ -51,7 +51,7 @@ TEST(PhysicalPresence, TheWindowEnds)
 
 /// No other reset counts: a software restart, the button, a panic, a
 /// brown-out can all be caused from the network or by a fault.
-// uses-cert: stamp GOLD D64E-77C3-93DD-DBB8
+// uses-cert: stamp GOLD 1B5C-6F81-D6F5-25EF
 TEST(PhysicalPresence, OtherResetsAreNeverAccepted)
 {
     for (const boot::ResetKind kind : kOtherResets) {

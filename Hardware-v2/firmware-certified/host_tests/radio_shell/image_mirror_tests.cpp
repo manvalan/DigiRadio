@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BA24-2C29-F87E-0324
+// uses-cert: stamp-file GOLD F6F8-3B98-4F6E-DA0C
 /// @file
 /// Host tests of the image file on U3 and of its first fill.
 
@@ -23,7 +23,7 @@ using radio_shell::MirrorOutcome;
 using radio_shell_test::FsFileError;
 
 /// The internal store, the files of the volume and the mirror.
-// uses-cert: stamp GOLD EADF-70EE-BF79-764C
+// uses-cert: stamp GOLD 7C6A-3D11-F0CC-2BA2
 struct MirrorRig {
     /// The internal store, valid.
     radio_test::FakeFlashReader internal;
@@ -35,18 +35,18 @@ struct MirrorRig {
     radio_shell::U3ImageFile u3{files};
 
     /// One run of the mirror.
-    // uses-cert: stamp GOLD 164B-7158-9CF1-706B
+    // uses-cert: stamp GOLD 199E-5FD8-1CF8-0875
     MirrorOutcome run() { return mirror.run(files, files); }
 
     /// The bytes of the image file.
-    // uses-cert: stamp GOLD 0CCC-63CA-AF4A-D817
+    // uses-cert: stamp GOLD 4EF3-BA0C-CD0E-FEF1
     [[nodiscard]] std::vector<std::uint8_t>& file()
     {
         return files.files[radio_shell::kU3ImageFileName];
     }
 
     /// The first bytes of the internal store.
-    // uses-cert: stamp GOLD 3DD1-6360-F2C8-AF67
+    // uses-cert: stamp GOLD 9C8E-39B5-E230-654F
     [[nodiscard]] std::vector<std::uint8_t> internalBytes(std::size_t n) const
     {
         std::vector<std::uint8_t> bytes(n);
@@ -64,7 +64,7 @@ constexpr std::size_t kStoreEnd =
 }  // namespace
 
 /// A missing file is written with the bytes of the store up to its end.
-// uses-cert: stamp GOLD 366A-3754-9181-81CC
+// uses-cert: stamp GOLD 5E07-8C7A-BF0C-6977
 TEST(ImageMirror, CopiesTheInternalStoreIntoAMissingFile)
 {
     MirrorRig rig;
@@ -73,7 +73,7 @@ TEST(ImageMirror, CopiesTheInternalStoreIntoAMissingFile)
 }
 
 /// A file that holds the store is left alone.
-// uses-cert: stamp GOLD 471D-6B3C-1A80-1C3D
+// uses-cert: stamp GOLD 5D58-7DC3-5306-AAE6
 TEST(ImageMirror, LeavesAFileThatIsAlreadyThere)
 {
     MirrorRig rig;
@@ -83,7 +83,7 @@ TEST(ImageMirror, LeavesAFileThatIsAlreadyThere)
 }
 
 /// A file with another header is written again.
-// uses-cert: stamp GOLD 4D71-A69F-4EE9-C8DE
+// uses-cert: stamp GOLD 93EF-6A1E-BA86-D4FC
 TEST(ImageMirror, ReplacesAFileWithAnotherHeader)
 {
     MirrorRig rig;
@@ -94,7 +94,7 @@ TEST(ImageMirror, ReplacesAFileWithAnotherHeader)
 }
 
 /// A file cut short is written again.
-// uses-cert: stamp GOLD C05E-B8A9-D023-477B
+// uses-cert: stamp GOLD 4B72-4631-48FC-0651
 TEST(ImageMirror, ReplacesAShortFile)
 {
     MirrorRig rig;
@@ -105,7 +105,7 @@ TEST(ImageMirror, ReplacesAShortFile)
 }
 
 /// An internal store that is not valid is never copied.
-// uses-cert: stamp GOLD 944B-299C-F179-1D5A
+// uses-cert: stamp GOLD 2497-9CB9-0FE1-E0EB
 TEST(ImageMirror, CopiesNothingFromABrokenStore)
 {
     MirrorRig rig;
@@ -115,7 +115,7 @@ TEST(ImageMirror, CopiesNothingFromABrokenStore)
 }
 
 /// Without a volume nothing is written.
-// uses-cert: stamp GOLD 05F1-5059-0775-F78A
+// uses-cert: stamp GOLD 8078-3FA1-AF58-243F
 TEST(ImageMirror, WritesNothingWithoutAVolume)
 {
     MirrorRig rig;
@@ -125,7 +125,7 @@ TEST(ImageMirror, WritesNothingWithoutAVolume)
 }
 
 /// During an update the writer refuses, and the mirror says so.
-// uses-cert: stamp GOLD 836C-382E-3149-1170
+// uses-cert: stamp GOLD FB7F-546C-AB3A-FE61
 TEST(ImageMirror, WritesNothingDuringAnUpdate)
 {
     MirrorRig rig;
@@ -136,7 +136,7 @@ TEST(ImageMirror, WritesNothingDuringAnUpdate)
 }
 
 /// A copy that does not read back keeps the old file.
-// uses-cert: stamp GOLD BA28-EAD1-4750-0541
+// uses-cert: stamp GOLD 1FAA-2DCA-18D4-1036
 TEST(ImageMirror, KeepsTheOldFileWhenTheCopyDoesNotReadBack)
 {
     MirrorRig rig;
@@ -148,7 +148,7 @@ TEST(ImageMirror, KeepsTheOldFileWhenTheCopyDoesNotReadBack)
 }
 
 /// The copied file is a valid store for the boot.
-// uses-cert: stamp GOLD 38BB-E7F5-996B-C1F3
+// uses-cert: stamp GOLD 96E2-B57F-AEC7-E578
 TEST(ImageMirror, MakesAFileTheBootCanUse)
 {
     MirrorRig rig;
@@ -161,7 +161,7 @@ TEST(ImageMirror, MakesAFileTheBootCanUse)
 }
 
 /// The file reads at the offsets of the store.
-// uses-cert: stamp GOLD 000A-EE73-B78E-6923
+// uses-cert: stamp GOLD 668F-08BD-1D95-54E2
 TEST(U3ImageFile, ReadsAtTheOffsetsOfTheStore)
 {
     MirrorRig rig;
@@ -175,7 +175,7 @@ TEST(U3ImageFile, ReadsAtTheOffsetsOfTheStore)
 }
 
 /// A failed read stops the boot as a bus failure.
-// uses-cert: stamp GOLD D3ED-A38F-BAC3-CC98
+// uses-cert: stamp GOLD 7A43-0074-82D5-E889
 TEST(U3ImageFile, ReportsAFailedReadAsABusFailure)
 {
     MirrorRig rig;
@@ -189,7 +189,7 @@ TEST(U3ImageFile, ReportsAFailedReadAsABusFailure)
 }
 
 /// Why the file cannot be used, from its size.
-// uses-cert: stamp GOLD 5670-07A7-FAF9-F171
+// uses-cert: stamp GOLD F3DE-C4BD-25CF-10E3
 TEST(U3ImageFile, SaysWhyItCannotBeUsed)
 {
     MirrorRig rig;
@@ -203,7 +203,7 @@ TEST(U3ImageFile, SaysWhyItCannotBeUsed)
 }
 
 /// An image without the filesystem never reads U3.
-// uses-cert: stamp GOLD 647C-1991-5474-FFB3
+// uses-cert: stamp GOLD 3B6A-47A0-29C4-8D14
 TEST(AbsentU3Store, IsNeverMounted)
 {
     const radio_shell::AbsentU3Store u3;

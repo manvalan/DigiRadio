@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 827F-F386-BBDD-3105
+// uses-cert: stamp-file GOLD ADF5-C3D5-CB36-31CA
 /// @file
 /// Host tests of the safeload writer.
 
@@ -16,7 +16,7 @@
 namespace {
 
 /// The writer on fake ports.
-// uses-cert: stamp GOLD 833F-4025-C114-2754
+// uses-cert: stamp GOLD D00D-FEC0-5308-136E
 struct Bench {
     /// Shared call log.
     dsp::fakes::CallLog log;
@@ -29,7 +29,7 @@ struct Bench {
 };
 
 /// Checks one bus write.
-// uses-cert: stamp GOLD 5F9E-84FE-B3B6-9F98
+// uses-cert: stamp GOLD 17E1-6579-F5F2-0EEC
 void expectBus(const dsp::fakes::BusWrite& write, std::uint16_t address,
                const std::array<std::uint8_t, dsp::kCellBytes>& bytes)
 {
@@ -39,7 +39,7 @@ void expectBus(const dsp::fakes::BusWrite& write, std::uint16_t address,
 }
 
 /// The call log of a successful one-word safeload.
-// uses-cert: stamp GOLD 7BD6-551C-7DE4-DEE3
+// uses-cert: stamp GOLD 8756-88EF-3FC8-9721
 dsp::fakes::CallLog oneSafeloadLog()
 {
     return {"bus.write", "bus.write", "bus.write",
@@ -49,7 +49,7 @@ dsp::fakes::CallLog oneSafeloadLog()
 }  // namespace
 
 /// Data, target and count go out as 4-byte writes, then one frame passes.
-// uses-cert: stamp GOLD 370B-0E58-6301-65FA
+// uses-cert: stamp GOLD EA2E-1389-420F-C1AB
 TEST(SafeloadWriter, WritesThePlanInOrderThenWaits)
 {
     Bench bench;
@@ -70,7 +70,7 @@ TEST(SafeloadWriter, WritesThePlanInOrderThenWaits)
 }
 
 /// A single cell is loaded with a one-word plan.
-// uses-cert: stamp GOLD C220-9407-B7D2-7E83
+// uses-cert: stamp GOLD 3FBB-795D-810B-0A80
 TEST(SafeloadWriter, WritesOneWord)
 {
     Bench bench;
@@ -82,7 +82,7 @@ TEST(SafeloadWriter, WritesOneWord)
 }
 
 /// The first bus error ends the safeload: no trigger and no wait.
-// uses-cert: stamp GOLD D77E-9832-A50D-5E0D
+// uses-cert: stamp GOLD 7DD1-6EE4-7A9C-C637
 TEST(SafeloadWriter, StopsAtTheFirstBusError)
 {
     Bench bench;
@@ -96,7 +96,7 @@ TEST(SafeloadWriter, StopsAtTheFirstBusError)
 }
 
 /// A stereo pair is two safeloads, left first.
-// uses-cert: stamp GOLD 8233-0C6F-200E-04C5
+// uses-cert: stamp GOLD 8CC5-0440-E265-4832
 TEST(SafeloadWriter, WritesAStereoPairLeftThenRight)
 {
     Bench bench;
@@ -107,7 +107,7 @@ TEST(SafeloadWriter, WritesAStereoPairLeftThenRight)
 }
 
 /// A failed left channel leaves the right one untouched.
-// uses-cert: stamp GOLD 3B4B-D064-A01D-7683
+// uses-cert: stamp GOLD AC37-B4B5-4603-BDA3
 TEST(SafeloadWriter, FailedLeftChannelSkipsTheRight)
 {
     Bench bench;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6F4A-6E73-3BC3-2097
+// uses-cert: stamp-file GOLD 4106-1275-9CF8-95C6
 /// @file
 /// The radio task in the heartbeat monitor of the board.
 #pragma once
@@ -12,7 +12,7 @@ namespace radio_shell {
 
 /// Turns a sign of life of the radio into a beat of its task. The
 /// composition registers the task in the monitor before it starts.
-// uses-cert: stamp GOLD 7F38-78FC-269E-5879
+// uses-cert: stamp GOLD FDEA-DFA2-DD90-48C1
 class HeartbeatAlive final : public radio::IAlive {
 public:
     /// The monitor and the clock must outlive this one.

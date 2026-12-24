@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ACDA-9EDC-AEBE-2AA3
+// uses-cert: stamp-file GOLD AC02-AF6A-2AB3-77D2
 /// @file
 /// What the scan tests stand on: a chip behind RadioHardware and the
 /// scan data, without a RadioService in the way.
@@ -12,7 +12,7 @@
 namespace radio_test {
 
 /// The collaborators a rig gives to a RadioService or RadioHardware.
-// uses-cert: stamp GOLD 2DBD-EDCC-059F-F3A1
+// uses-cert: stamp GOLD 9ACF-77E1-8E25-11DB
 inline radio::RadioParts partsOf(ServiceRig& base)
 {
     const radio::CalibrationParts calibration{
@@ -26,7 +26,7 @@ inline radio::RadioParts partsOf(ServiceRig& base)
 }
 
 /// The hardware of a service rig.
-// uses-cert: stamp GOLD 9C2C-2816-2104-79EE
+// uses-cert: stamp GOLD BD9C-FD5F-CE69-D89C
 struct ScanRig {
     /// Fakes of chip, clock and data.
     ServiceRig base;
@@ -40,7 +40,7 @@ struct ScanRig {
                                base.seams.scans.identity};
 
     /// The published report.
-    // uses-cert: stamp GOLD 08E8-8D80-2FFE-CB92
+    // uses-cert: stamp GOLD 5BFE-7AA5-4A42-F5AD
     [[nodiscard]] radio::ScanReport report() const
     {
         return base.seams.scans.box.report();

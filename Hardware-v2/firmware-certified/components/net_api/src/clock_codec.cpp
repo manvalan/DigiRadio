@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E104-7331-CDE2-E0A2
+// uses-cert: stamp-file GOLD 32C1-0AD1-07B2-55B1
 /// @file
 /// JSON of the clock routes.
 
@@ -18,7 +18,7 @@ namespace api {
 namespace {
 
 /// The source and the age of the last sample, null without one.
-// uses-cert: stamp GOLD EA9C-229A-92F0-D644
+// uses-cert: stamp GOLD 9222-6843-8327-C783
 void addOrigin(JsonBuilder& body, const svc::ClockStatus& status)
 {
     if (status.source) {
@@ -35,7 +35,7 @@ void addOrigin(JsonBuilder& body, const svc::ClockStatus& status)
 }
 
 /// The weekday (Monday is 0), hour and minute in Rome.
-// uses-cert: stamp GOLD 474A-0E0E-2BCE-B268
+// uses-cert: stamp GOLD 8866-3E5F-316C-CA70
 void addLocal(JsonBuilder& body, const std::optional<svc::LocalTime>& local)
 {
     if (!local) {
@@ -52,7 +52,7 @@ void addLocal(JsonBuilder& body, const std::optional<svc::LocalTime>& local)
 
 }  // namespace
 
-// uses-cert: stamp GOLD A560-EF35-B88E-422B
+// uses-cert: stamp GOLD 6857-F12F-4CE2-1ECC
 std::string serializeClock(const ClockReport& report)
 {
     JsonBuilder body;
@@ -68,7 +68,7 @@ std::string serializeClock(const ClockReport& report)
     return body.str();
 }
 
-// uses-cert: stamp GOLD 20F7-0E0D-C415-D109
+// uses-cert: stamp GOLD 744D-D179-E155-724E
 std::expected<svc::UtcTime, ApiError> parseClockSet(std::string_view body)
 {
     const auto object = JsonReader::parse(body);

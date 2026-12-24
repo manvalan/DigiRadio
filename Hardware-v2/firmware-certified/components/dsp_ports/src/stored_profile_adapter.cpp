@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6496-80C5-21F2-7710
+// uses-cert: stamp-file GOLD FA87-20A4-5CBB-A894
 /// @file
 /// The saved audio profile, applied again over the DSP task.
 
@@ -19,7 +19,7 @@ static_assert(kSwitchCommandTimeout + kProfileReplyBound
 namespace {
 
 /// Selector input the chip must have for the source.
-// uses-cert: stamp GOLD FA51-B173-2959-1B00
+// uses-cert: stamp GOLD D52D-C259-D182-7446
 RoutedInput inputWanted(svc::AudioSource source)
 {
     switch (source) {
@@ -37,7 +37,7 @@ RoutedInput inputWanted(svc::AudioSource source)
 }
 
 /// What the HTTP layer is told about a refused route.
-// uses-cert: stamp GOLD 216B-2982-D6EE-C2F8
+// uses-cert: stamp GOLD A9AE-1EA8-273C-17ED
 api::PortFailure failureOfRoute(svc::SourceError cause)
 {
     return cause == svc::SourceError::AnalogOff
@@ -46,7 +46,7 @@ api::PortFailure failureOfRoute(svc::SourceError cause)
 }
 
 /// What the HTTP layer is told about a sound that was not written.
-// uses-cert: stamp GOLD BA60-49D6-BF42-C1AE
+// uses-cert: stamp GOLD A329-CE67-7FC7-9D0B
 api::PortFailure failureOfSound(svc::SinkError cause)
 {
     switch (cause) {
@@ -66,7 +66,7 @@ api::PortFailure failureOfSound(svc::SinkError cause)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 132F-CE28-C3CB-2D30
+// uses-cert: stamp GOLD FE86-31DF-25D5-2978
 std::expected<void, api::PortFailure> StoredProfileAdapter::reapply()
 {
     return ready().and_then([this] {
@@ -79,7 +79,7 @@ std::expected<void, api::PortFailure> StoredProfileAdapter::reapply()
 }
 
 /// Whether the last status lets a command be carried out.
-// uses-cert: stamp GOLD E980-FE63-ADF8-F85E
+// uses-cert: stamp GOLD E200-A3C6-E404-2BE7
 std::expected<void, api::PortFailure> StoredProfileAdapter::ready() const
 {
     const dsp::DspState state = ports_.snapshot.latest().state;
@@ -93,7 +93,7 @@ std::expected<void, api::PortFailure> StoredProfileAdapter::ready() const
 }
 
 /// Writes the selector only when the chip is not known to have the source.
-// uses-cert: stamp GOLD 0F07-5369-AF9A-C653
+// uses-cert: stamp GOLD 05F2-4457-2282-4DF6
 std::expected<void, api::PortFailure> StoredProfileAdapter::restoreRoute(
     svc::AudioSource source)
 {
@@ -104,7 +104,7 @@ std::expected<void, api::PortFailure> StoredProfileAdapter::restoreRoute(
 }
 
 /// The beep has no saved sound.
-// uses-cert: stamp GOLD 5AD9-F2BE-48BE-CF10
+// uses-cert: stamp GOLD 42B9-9ADB-B295-C58E
 std::expected<void, api::PortFailure> StoredProfileAdapter::restoreSound(
     svc::AudioSource source)
 {

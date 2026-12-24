@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F3EE-E07F-989B-4CD5
+// uses-cert: stamp-file GOLD 1B30-9CD5-B9EE-2F82
 /// @file
 /// Construction of the system routes of the API.
 #include "wiring.hpp"
@@ -8,7 +8,7 @@
 namespace firmware {
 
 /// The image is read through the OTA seam, which also gives its state.
-// uses-cert: stamp GOLD 2400-CB50-9E6C-1469
+// uses-cert: stamp GOLD B01B-412A-C716-DBE4
 VersionSources::VersionSources(const ServicesParts& parts,
                                const SystemSources& start)
     : image(boot_shell::RunningImageSources{
@@ -21,7 +21,7 @@ VersionSources::VersionSources(const ServicesParts& parts,
 }
 
 /// The trial and the site answer are those of the confirmation.
-// uses-cert: stamp GOLD 7D7B-23F5-EDA5-17AD
+// uses-cert: stamp GOLD 10D5-E5B5-C566-0A9D
 VersionRoute::VersionRoute(const ServicesParts& parts,
                            const SystemSources& start,
                            const api::ICommandGate& gate)
@@ -35,7 +35,7 @@ VersionRoute::VersionRoute(const ServicesParts& parts,
 }
 
 /// Both adapters refuse while a firmware update is being received.
-// uses-cert: stamp GOLD 2594-C29F-C04D-7CA3
+// uses-cert: stamp GOLD E66B-21DC-DD16-DE79
 WifiRoutes::WifiRoutes(const SystemSources& start,
                        const api::ICommandGate& gate)
     : setup(start.sink, start.update),
@@ -49,14 +49,14 @@ WifiRoutes::WifiRoutes(const SystemSources& start,
 }
 
 /// The other pages are fixed: only the root one needs the state.
-// uses-cert: stamp GOLD 1B5A-8F3E-4688-2E77
+// uses-cert: stamp GOLD 5133-5534-CCB2-B89E
 PageRoutes::PageRoutes(const setup_ap::ApStateCell& apState) noexcept
     : ap(apState)
 {
 }
 
 /// Every route that changes state goes through the command gate.
-// uses-cert: stamp GOLD 7BFB-C78F-C88D-9D00
+// uses-cert: stamp GOLD 22FC-BBA8-224C-AE80
 SystemRoutes::SystemRoutes(const ServicesParts& parts,
                            const SystemSources& start,
                            const api::ICommandGate& gate)

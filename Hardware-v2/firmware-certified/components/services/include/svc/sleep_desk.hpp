@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6A25-4C43-A664-5D48
+// uses-cert: stamp-file GOLD 7438-5E59-CC80-5113
 /// @file
 /// Passes requests and status of the sleep between tasks.
 #pragma once
@@ -12,7 +12,7 @@ namespace svc {
 
 /// One request waits at most. A wake replaces nothing; any other request
 /// replaces what is waiting. No call does I/O under the lock.
-// uses-cert: stamp GOLD F4A0-1095-04B3-8063
+// uses-cert: stamp GOLD 6055-E095-78A6-8BDB
 class SleepDesk final : public ISleepControl, public ISleepInbox {
 public:
     /// The status of the supply must outlive this.

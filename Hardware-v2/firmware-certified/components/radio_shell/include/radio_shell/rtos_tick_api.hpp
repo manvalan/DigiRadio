@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6544-6312-A2E2-A289
+// uses-cert: stamp-file GOLD CEDA-7EA2-56F3-F5CC
 /// @file
 /// Seam over the RTOS tick: how long a tick lasts and a wait in ticks.
 #pragma once
@@ -11,7 +11,7 @@
 namespace radio_shell {
 
 /// Tag of a number of RTOS ticks.
-// uses-cert: stamp GOLD 47E2-90A0-801F-143C
+// uses-cert: stamp GOLD 9BDA-FB86-B106-9F36
 struct TickTag {
     using Rep = std::uint32_t;
 };
@@ -20,7 +20,7 @@ struct TickTag {
 using TickCount = core::Id<TickTag>;
 
 /// The RTOS tick of the calling task.
-// uses-cert: stamp GOLD 694C-C606-DD71-0301
+// uses-cert: stamp GOLD 5E4B-7733-4C02-9DB1
 class IRtosTickApi {
 public:
     /// Lets the concrete seam release its resources.

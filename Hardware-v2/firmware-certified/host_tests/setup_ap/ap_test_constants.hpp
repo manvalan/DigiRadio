@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 438A-2204-C246-F906
+// uses-cert: stamp-file GOLD 11B9-7263-DCF9-5668
 /// @file
 /// Values of the tests of the access point.
 #pragma once

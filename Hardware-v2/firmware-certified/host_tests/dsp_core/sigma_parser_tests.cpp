@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9DD6-EE0F-0EE7-48BA
+// uses-cert: stamp-file GOLD DF92-2730-9529-309C
 /// @file
 /// Tests of the incremental SigmaStudio+ frame parser.
 
@@ -15,7 +15,7 @@ namespace dsp::test {
 namespace {
 
 /// Expects the request of kSigmaWriteFrame at the front.
-// uses-cert: stamp GOLD 47D6-90FF-8C5B-8157
+// uses-cert: stamp GOLD 9B3F-4C21-520C-F458
 void expectLegacyWrite(const SigmaFrameParser& parser)
 {
     const auto request = parser.next();
@@ -27,7 +27,7 @@ void expectLegacyWrite(const SigmaFrameParser& parser)
 }
 
 /// Expects the parser to have refused its input for good.
-// uses-cert: stamp GOLD 9158-C362-A7E9-FF3F
+// uses-cert: stamp GOLD 38D9-E04F-070C-8D1C
 void expectRefused(SigmaFrameParser& parser)
 {
     EXPECT_EQ(parser.status().error(), DspError::BadArgument);
@@ -36,7 +36,7 @@ void expectRefused(SigmaFrameParser& parser)
     EXPECT_FALSE(parser.next().has_value());
 }
 
-// uses-cert: stamp GOLD 972F-276E-F769-940F
+// uses-cert: stamp GOLD E729-C8B7-0004-3161
 TEST(SigmaFrameParser, ReadsAWriteInOneChunk)
 {
     SigmaFrameParser parser;
@@ -46,7 +46,7 @@ TEST(SigmaFrameParser, ReadsAWriteInOneChunk)
     EXPECT_FALSE(parser.next().has_value());
 }
 
-// uses-cert: stamp GOLD 6D6C-6023-582C-2436
+// uses-cert: stamp GOLD 85D2-377B-E4B9-8138
 TEST(SigmaFrameParser, ReadsAWriteByteByByte)
 {
     SigmaFrameParser parser;
@@ -57,7 +57,7 @@ TEST(SigmaFrameParser, ReadsAWriteByteByByte)
     expectLegacyWrite(parser);
 }
 
-// uses-cert: stamp GOLD 3F8D-5D91-D4BC-697C
+// uses-cert: stamp GOLD CA85-FAAF-21E5-F76F
 TEST(SigmaFrameParser, WaitsForTheRestOfASplitFrame)
 {
     SigmaFrameParser parser;
@@ -69,7 +69,7 @@ TEST(SigmaFrameParser, WaitsForTheRestOfASplitFrame)
     expectLegacyWrite(parser);
 }
 
-// uses-cert: stamp GOLD 9CC7-0357-EA19-A02A
+// uses-cert: stamp GOLD 267C-221D-1B35-A120
 TEST(SigmaFrameParser, YieldsTwoFramesOfOneChunkInOrder)
 {
     SigmaFrameParser parser;
@@ -83,7 +83,7 @@ TEST(SigmaFrameParser, YieldsTwoFramesOfOneChunkInOrder)
     EXPECT_EQ(read.length, kSigmaOneWord);
 }
 
-// uses-cert: stamp GOLD 0542-5C68-77EC-3A90
+// uses-cert: stamp GOLD D90D-A4B2-76BD-2B59
 TEST(SigmaFrameParser, TellsASafeloadWrite)
 {
     SigmaFrameParser parser;
@@ -92,7 +92,7 @@ TEST(SigmaFrameParser, TellsASafeloadWrite)
     EXPECT_EQ(write.mode, SigmaWriteMode::Safeload);
 }
 
-// uses-cert: stamp GOLD A05F-3A24-3710-6FB5
+// uses-cert: stamp GOLD 4ECF-735D-5A05-F0B1
 TEST(SigmaFrameParser, RefusesAnUnknownCommandAtItsFirstByte)
 {
     SigmaFrameParser parser;
@@ -101,7 +101,7 @@ TEST(SigmaFrameParser, RefusesAnUnknownCommandAtItsFirstByte)
     expectRefused(parser);
 }
 
-// uses-cert: stamp GOLD 3F7A-9D93-441F-763C
+// uses-cert: stamp GOLD 9DDC-FE93-71A5-7131
 TEST(SigmaFrameParser, RefusesABadFrameBehindAGoodOne)
 {
     SigmaFrameParser parser;
@@ -113,7 +113,7 @@ TEST(SigmaFrameParser, RefusesABadFrameBehindAGoodOne)
     expectRefused(parser);
 }
 
-// uses-cert: stamp GOLD FD4A-C362-307D-2D82
+// uses-cert: stamp GOLD CCC4-C26A-4C4A-ED16
 TEST(SigmaFrameParser, RefusesATotalThatDisagreesWithTheDataLength)
 {
     SigmaFrameParser parser;
@@ -123,7 +123,7 @@ TEST(SigmaFrameParser, RefusesATotalThatDisagreesWithTheDataLength)
     expectRefused(parser);
 }
 
-// uses-cert: stamp GOLD 055C-3068-846C-341B
+// uses-cert: stamp GOLD C2AB-6F69-36DD-D3BD
 TEST(SigmaFrameParser, RefusesAnOversizeWriteFromItsHeader)
 {
     SigmaFrameParser parser;
@@ -133,7 +133,7 @@ TEST(SigmaFrameParser, RefusesAnOversizeWriteFromItsHeader)
     expectRefused(parser);
 }
 
-// uses-cert: stamp GOLD 1C1D-95B2-1D60-E3DE
+// uses-cert: stamp GOLD EE4C-B215-1CED-3D33
 TEST(SigmaFrameParser, RefusesOversizeAndEmptyReads)
 {
     SigmaFrameParser parser;
@@ -143,7 +143,7 @@ TEST(SigmaFrameParser, RefusesOversizeAndEmptyReads)
     EXPECT_FALSE(parser.feed(readFrame(kSigmaDataAddress, 0)));
 }
 
-// uses-cert: stamp GOLD BF1D-A3DA-38D9-CC04
+// uses-cert: stamp GOLD 49C2-F769-7E12-0D82
 TEST(SigmaFrameParser, TakesTheLargestMessage)
 {
     SigmaFrameParser parser;
@@ -154,7 +154,7 @@ TEST(SigmaFrameParser, TakesTheLargestMessage)
     EXPECT_TRUE(parser.feed(readFrame(kSigmaDm1Address, kSigmaLargest)));
 }
 
-// uses-cert: stamp GOLD 6FE5-A719-36D0-C3BD
+// uses-cert: stamp GOLD 4D45-0454-66EB-ABDC
 TEST(SigmaFrameParser, IgnoresTheTotalOfAReadRequest)
 {
     SigmaFrameParser parser;
@@ -164,7 +164,7 @@ TEST(SigmaFrameParser, IgnoresTheTotalOfAReadRequest)
     EXPECT_TRUE(parser.next().has_value());
 }
 
-// uses-cert: stamp GOLD 3920-F4D6-CB81-05EA
+// uses-cert: stamp GOLD 672A-F594-5F19-A03A
 TEST(SigmaFrameParser, BoundsWhatItHolds)
 {
     SigmaFrameParser parser;
@@ -177,7 +177,7 @@ TEST(SigmaFrameParser, BoundsWhatItHolds)
     expectRefused(parser);
 }
 
-// uses-cert: stamp GOLD 38C0-C0B0-D677-A913
+// uses-cert: stamp GOLD 5AE1-D2B7-FC05-6F11
 TEST(SigmaFrameParser, AcceptsInputAgainAfterReset)
 {
     SigmaFrameParser parser;

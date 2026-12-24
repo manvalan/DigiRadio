@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E5A2-32D1-5F95-2051
+// uses-cert: stamp-file GOLD 28AC-4FFD-0069-5492
 /// @file
 /// Clock of the DSP code over the monotonic clock of the board.
 #pragma once
@@ -10,11 +10,11 @@ namespace dsp_shell {
 
 /// Gives the board's instant in the DSP's own type. Any task may ask if the
 /// board's clock allows it.
-// uses-cert: stamp GOLD 5B5E-95A4-99D3-A612
+// uses-cert: stamp GOLD 2FCF-DFB4-9B3D-46DE
 class DspClockAdapter final : public dsp::IDspClock {
 public:
     /// The clock must outlive the object.
-    // uses-cert: stamp GOLD 1BDD-D9CE-FE87-33D0
+    // uses-cert: stamp GOLD 92B5-49E2-C8F6-0112
     explicit DspClockAdapter(const core::IMonotonicClock& clock) noexcept
         : clock_(clock) {}
 

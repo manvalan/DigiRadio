@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ADBC-EF14-44C3-359E
+// uses-cert: stamp-file GOLD 2171-21EF-4EC7-6D85
 /// @file
 /// Reading of one line of the BT1058.
 
@@ -18,7 +18,7 @@ namespace {
 
 constexpr BtEvent kUnknownEvent{BtEventKind::Unknown, {}, {}, 0};
 
-// uses-cert: stamp GOLD E601-89C8-CE52-98D3
+// uses-cert: stamp GOLD 1A6B-8280-6445-8041
 std::string_view trimmed(std::string_view text) noexcept
 {
     const std::size_t first = text.find_first_not_of(kTrimChars);
@@ -28,7 +28,7 @@ std::string_view trimmed(std::string_view text) noexcept
     return text.substr(first, text.find_last_not_of(kTrimChars) - first + 1);
 }
 
-// uses-cert: stamp GOLD EDBB-4E87-0ABE-8D25
+// uses-cert: stamp GOLD EF60-C947-9833-5A04
 BtEvent numbered(BtEventKind kind, std::string_view key, std::string_view text)
 {
     const auto number = btNumber(text);
@@ -39,7 +39,7 @@ BtEvent numbered(BtEventKind kind, std::string_view key, std::string_view text)
     return BtEvent{kind, std::string(key), std::string(text), *number};
 }
 
-// uses-cert: stamp GOLD 6910-5A20-F56F-773A
+// uses-cert: stamp GOLD 5C0C-6917-0E95-B299
 BtEvent classify(std::string_view key, std::string_view text)
 {
     if (key == kKeyVersion) {
@@ -58,7 +58,7 @@ BtEvent classify(std::string_view key, std::string_view text)
     return BtEvent{BtEventKind::Value, std::string(key), std::string(text), 0};
 }
 
-// uses-cert: stamp GOLD A45C-73FD-3256-805F
+// uses-cert: stamp GOLD DEF1-365C-DBEE-799B
 BtEvent parseValueLine(std::string_view line)
 {
     const std::size_t equals = line.find(kReplyEquals);
@@ -75,7 +75,7 @@ BtEvent parseValueLine(std::string_view line)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 2EBE-C061-90FB-163F
+// uses-cert: stamp GOLD 4014-2C59-641F-9A65
 std::optional<std::uint32_t> btNumber(std::string_view text) noexcept
 {
     std::uint32_t value = 0;
@@ -87,7 +87,7 @@ std::optional<std::uint32_t> btNumber(std::string_view text) noexcept
     return value;
 }
 
-// uses-cert: stamp GOLD 9BDA-8B47-2174-3928
+// uses-cert: stamp GOLD BCCB-5F64-92C2-93E8
 BtEvent parseBtLine(std::string_view raw)
 {
     const std::string_view line = trimmed(raw);

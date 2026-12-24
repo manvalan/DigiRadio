@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 70F9-F632-3E90-7F61
+// uses-cert: stamp-file GOLD CB45-9F8B-2CA9-211E
 /// @file
 /// A RadioService over the fakes.
 #pragma once
@@ -33,7 +33,7 @@ enum class StoreSetup : std::uint8_t {
 };
 
 /// The published scan data, and the RDS the job tests program.
-// uses-cert: stamp GOLD 2AF9-4D71-2568-0988
+// uses-cert: stamp GOLD 463F-78BE-B452-C6BE
 struct ScanSeams {
     /// Published data.
     radio::ScanBox box;
@@ -42,10 +42,10 @@ struct ScanSeams {
 };
 
 /// Flash, analog side and watchdog.
-// uses-cert: stamp GOLD 71E4-5F4B-EBD7-6BCA
+// uses-cert: stamp GOLD 0C74-A672-073A-399D
 struct ServiceSeams {
     /// Prepares the store.
-    // uses-cert: stamp GOLD 2B61-133F-5D56-A776
+    // uses-cert: stamp GOLD BEDE-4B5A-6261-542D
     explicit ServiceSeams(StoreSetup setup,
                           const core::IMonotonicClock& clock)
         : scans{radio::ScanBox{clock}}
@@ -57,7 +57,7 @@ struct ServiceSeams {
     }
 
     /// Spoils the one image the setup names.
-    // uses-cert: stamp GOLD 91C1-0941-AC46-7458
+    // uses-cert: stamp GOLD 682F-90AA-B207-2BAE
     void damage(StoreSetup setup)
     {
         if (setup == StoreSetup::BadPatch) {
@@ -91,10 +91,10 @@ struct ServiceSeams {
 };
 
 /// The analog window and the gates of the chip.
-// uses-cert: stamp GOLD DD40-0C1A-3E93-A2CD
+// uses-cert: stamp GOLD 7DEB-3E31-44CC-A4E0
 struct ServiceGates {
     /// Gates over the line and the chip.
-    // uses-cert: stamp GOLD 177E-1DDB-5E6E-FD34
+    // uses-cert: stamp GOLD 3F85-5A70-6F7B-1A90
     ServiceGates(const radio::IAnalogState& analog,
                  platform::IGpioPin& line,
                  platform::ISpiDevice& chip)
@@ -111,10 +111,10 @@ struct ServiceGates {
 };
 
 /// The lines of the chip, the transport and the STC wait.
-// uses-cert: stamp GOLD 4A9B-9DAA-8AFB-0B60
+// uses-cert: stamp GOLD 9513-52E9-F72A-6401
 struct ServiceWires {
     /// Wires the chip of a bench.
-    // uses-cert: stamp GOLD E2D3-97C4-41DF-1A4A
+    // uses-cert: stamp GOLD CACD-C348-4D2A-EF15
     ServiceWires(Bench& bench,
                  ServiceChip& chip,
                  const radio::IAnalogState& analog)
@@ -146,10 +146,10 @@ struct ServiceWires {
 
 /// The images of the rig: the synthetic ones of the boot and the choice
 /// between the copies of the store, internal first.
-// uses-cert: stamp GOLD 69E3-D5D9-D496-07A8
+// uses-cert: stamp GOLD F594-1861-A245-B4C8
 struct ServiceImages {
     /// Chooses over the store as the seams prepared it.
-    // uses-cert: stamp GOLD E719-70F5-708C-6287
+    // uses-cert: stamp GOLD AB54-7540-15CC-8D1E
     explicit ServiceImages(const ServiceSeams& seams)
         : chosen{{seams.flash, seams.u3},
                  radio::SourcePriority::InternalFirst}
@@ -163,10 +163,10 @@ struct ServiceImages {
 };
 
 /// The service and everything around it.
-// uses-cert: stamp GOLD 7701-C88A-7308-E057
+// uses-cert: stamp GOLD 9F53-7523-8DC0-EC1B
 struct ServiceRig {
     /// A rig with this store.
-    // uses-cert: stamp GOLD BA92-C994-90E7-21C9
+    // uses-cert: stamp GOLD 0A94-36E8-4F8F-F5C9
     explicit ServiceRig(StoreSetup setup = StoreSetup::Good)
         : seams(setup, bench.time)
     {
@@ -198,7 +198,7 @@ struct ServiceRig {
                                   {seams.scans.box, bench.time}}}};
 
     /// The opcodes written to the chip, oldest first.
-    // uses-cert: stamp GOLD D0C2-3DF8-61DD-8BD7
+    // uses-cert: stamp GOLD FE32-9B84-FE8B-D2F1
     [[nodiscard]] std::vector<std::uint32_t> opcodes() const
     {
         std::vector<std::uint32_t> sent;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2789-5052-D6BC-97BA
+// uses-cert: stamp-file GOLD 6EAC-144C-855E-8D14
 /// @file
 /// Tests of one search of speakers. The lines are the ones measured on board
 /// 3 (V2.1.0 and V2.1.2), with invented addresses.
@@ -29,19 +29,19 @@ constexpr char kEdifier[] =
 constexpr char kMacBook[] =
     "+SCAN=2,2,A09A00000002,-52,26,MacBook Air di Michele (2)";
 
-// uses-cert: stamp GOLD 7618-584E-F030-0D09
+// uses-cert: stamp GOLD 847D-5174-B843-E0AF
 class BtScanRunTest : public ::testing::Test {
 protected:
     bt1058::BtScanRun run_{bt1058::BtScanOrder{
         core::Delay<core::s>{bt1058_test::kInquiryS}}};
 
-    // uses-cert: stamp GOLD F6E8-7A3C-8FC7-EB13
+    // uses-cert: stamp GOLD 223E-7508-CF92-6253
     void start()
     {
         ASSERT_EQ(writeLine(run_, kStartMs), kStart);
     }
 
-    // uses-cert: stamp GOLD 1DB6-9275-AF0E-49E5
+    // uses-cert: stamp GOLD EB20-01D4-AB57-856D
     void finishStop()
     {
         ASSERT_EQ(writeLine(run_, kStartMs), kStop);
@@ -49,7 +49,7 @@ protected:
     }
 };
 
-// uses-cert: stamp GOLD F359-887A-81D4-12A8
+// uses-cert: stamp GOLD 4F9D-B912-A47B-DFEC
 TEST_F(BtScanRunTest, TheMeasuredSearchEndsAtItsMarker)
 {
     start();
@@ -66,7 +66,7 @@ TEST_F(BtScanRunTest, TheMeasuredSearchEndsAtItsMarker)
     EXPECT_EQ(bt1058::btMacText((**report)[1].mac), "A09A00000002");
 }
 
-// uses-cert: stamp GOLD FF37-9928-30F8-B034
+// uses-cert: stamp GOLD CB37-2F33-E348-AC30
 TEST_F(BtScanRunTest, TheTimeEndsTheListeningWithoutAMarker)
 {
     start();
@@ -80,7 +80,7 @@ TEST_F(BtScanRunTest, TheTimeEndsTheListeningWithoutAMarker)
     EXPECT_EQ((*run_.report())->size(), 1U);
 }
 
-// uses-cert: stamp GOLD A693-A3CE-E04F-B8A4
+// uses-cert: stamp GOLD E7A4-7FD1-251C-A3D4
 TEST_F(BtScanRunTest, OneEntryPerAddressAndTheStrangeLinesAreCounted)
 {
     start();
@@ -95,7 +95,7 @@ TEST_F(BtScanRunTest, OneEntryPerAddressAndTheStrangeLinesAreCounted)
     EXPECT_EQ(run_.discarded(), 1U);
 }
 
-// uses-cert: stamp GOLD 9EFE-2FCB-C2D5-F290
+// uses-cert: stamp GOLD 4FC9-D39B-2A65-4AD1
 TEST_F(BtScanRunTest, TheListIsBounded)
 {
     start();
@@ -112,7 +112,7 @@ TEST_F(BtScanRunTest, TheListIsBounded)
     EXPECT_EQ((*run_.report())->size(), bt1058::kBtScanListMax);
 }
 
-// uses-cert: stamp GOLD 94CD-A1BB-5706-28FE
+// uses-cert: stamp GOLD 55C8-2759-64AE-6029
 TEST_F(BtScanRunTest, ErrorRefusesTheSearch)
 {
     start();
@@ -120,7 +120,7 @@ TEST_F(BtScanRunTest, ErrorRefusesTheSearch)
     EXPECT_EQ(failureOf(run_), BtJobFailure::Refused);
 }
 
-// uses-cert: stamp GOLD D560-E545-EB37-C50C
+// uses-cert: stamp GOLD 656C-730F-C8D8-73DA
 TEST_F(BtScanRunTest, AMuteModuleGivesNoAnswer)
 {
     start();
@@ -131,7 +131,7 @@ TEST_F(BtScanRunTest, AMuteModuleGivesNoAnswer)
     EXPECT_EQ(failureOf(run_), BtJobFailure::NoAnswer);
 }
 
-// uses-cert: stamp GOLD 70FB-B766-906D-6825
+// uses-cert: stamp GOLD 8211-A940-6848-5D1E
 TEST_F(BtScanRunTest, StoppingSendsTheStopAndAborts)
 {
     start();
@@ -141,7 +141,7 @@ TEST_F(BtScanRunTest, StoppingSendsTheStopAndAborts)
     EXPECT_EQ(failureOf(run_), BtJobFailure::Aborted);
 }
 
-// uses-cert: stamp GOLD 0F35-23A3-011C-1C65
+// uses-cert: stamp GOLD 14BD-9CFB-F4F0-CF6F
 TEST_F(BtScanRunTest, StoppingBeforeTheStartSendsNothing)
 {
     run_.stop();

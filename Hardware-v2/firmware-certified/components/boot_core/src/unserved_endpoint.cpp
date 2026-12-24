@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DDF1-3948-C12C-9323
+// uses-cert: stamp-file GOLD C2D6-E12B-DDFF-2464
 /// @file
 /// The endpoint that serves nothing.
 
@@ -8,7 +8,7 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD 7C25-5C5D-D9EF-E9BA
+// uses-cert: stamp GOLD 88F4-51E7-A6B4-5BE9
 HttpResponse UnservedEndpoint::handle(const HttpRequest& request)
 {
     static_cast<void>(request);

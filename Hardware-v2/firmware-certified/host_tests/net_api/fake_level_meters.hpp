@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7CCF-65E7-8114-EB94
+// uses-cert: stamp-file GOLD 96E0-0DC9-7D3A-BA30
 /// @file
 /// A fake of the cached measures of the DSP.
 #pragma once
@@ -12,7 +12,7 @@
 namespace api_test {
 
 /// Answers the measures the test set, or its failure, and counts reads.
-// uses-cert: stamp GOLD 9584-7191-A9F3-773D
+// uses-cert: stamp GOLD 523B-5596-7218-66B5
 class FakeLevelMeters final : public api::ILevelMeters {
 public:
     /// Failure every read answers, when set.
@@ -26,7 +26,7 @@ public:
 
     /// The set levels.
     [[nodiscard]] std::expected<api::AudioLevelsView, api::PortFailure>
-    // uses-cert: stamp GOLD B64E-C8F1-E2CC-99AB
+    // uses-cert: stamp GOLD 3D56-9623-D1FF-3317
     levels() const override
     {
         noteRead();
@@ -34,7 +34,7 @@ public:
     }
 
     /// The set meters.
-    // uses-cert: stamp GOLD C341-DC65-5D56-6113
+    // uses-cert: stamp GOLD 360D-FC17-9FBA-3C83
     [[nodiscard]] std::expected<api::DspVuView, api::PortFailure> vu()
         const override
     {
@@ -44,7 +44,7 @@ public:
 
 private:
     /// Counts one read.
-    // uses-cert: stamp GOLD 016A-765C-B02C-0958
+    // uses-cert: stamp GOLD B820-0932-09EB-C2F3
     void noteRead() const { ++reads; }
 };
 

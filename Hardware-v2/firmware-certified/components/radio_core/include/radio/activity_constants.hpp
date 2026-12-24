@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BCCE-A876-38D5-E5E4
+// uses-cert: stamp-file GOLD 1867-182A-05D4-5E48
 /// @file
 /// Periods of the jobs of the radio task.
 #pragma once

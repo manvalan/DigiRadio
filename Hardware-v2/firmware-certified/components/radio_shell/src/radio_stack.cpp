@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6F2C-D3CC-72C7-175A
+// uses-cert: stamp-file GOLD F2C4-0981-F6F1-50F2
 /// @file
 /// The whole radio over the seams of the board.
 
@@ -8,7 +8,7 @@
 
 namespace radio_shell {
 
-// uses-cert: stamp GOLD 8FE7-9249-6980-E5FB
+// uses-cert: stamp GOLD C443-F21C-81D8-F7FB
 RadioStack::RadioStack(const RadioBoardSeams& board,
                        const RadioSystemSeams& system,
                        radio::SlideShelf* slides)
@@ -27,7 +27,7 @@ RadioStack::RadioStack(const RadioBoardSeams& board,
 {
 }
 
-// uses-cert: stamp GOLD E6E7-67C6-9CF1-69C5
+// uses-cert: stamp GOLD 3B2F-3211-A1EF-8C61
 std::expected<void, boot::BootError> RadioStack::start()
 {
     const auto registered =
@@ -50,25 +50,25 @@ std::expected<void, boot::BootError> RadioStack::start()
     return {};
 }
 
-// uses-cert: stamp GOLD 8390-913A-576F-66B3
+// uses-cert: stamp GOLD A8CA-208F-812E-6B4D
 const radio::IRadioHealthSource& RadioStack::health() const noexcept
 {
     return service_;
 }
 
-// uses-cert: stamp GOLD D520-2B7F-C307-7ECA
+// uses-cert: stamp GOLD 4BEC-A6D2-599F-75A2
 const radio::IRdsSource& RadioStack::programme() const noexcept
 {
     return front_.programme.fm.box;
 }
 
-// uses-cert: stamp GOLD C6D1-F331-9880-04F2
+// uses-cert: stamp GOLD 8EE2-D167-A231-1C78
 const radio::IFmTimeSource& RadioStack::fmTime() const noexcept
 {
     return front_.programme.fm.box;
 }
 
-// uses-cert: stamp GOLD 0198-B5AF-2F09-EC28
+// uses-cert: stamp GOLD 2604-2C81-D3D2-579A
 api::ITunerControl& RadioStack::tuner(TunerCaller caller) noexcept
 {
     if (caller == TunerCaller::Background) {
@@ -77,37 +77,37 @@ api::ITunerControl& RadioStack::tuner(TunerCaller caller) noexcept
     return front_.ports.tuner;
 }
 
-// uses-cert: stamp GOLD 9098-07AB-4210-121F
+// uses-cert: stamp GOLD E67D-BCCB-8677-5CC9
 api::IRadioCalibration& RadioStack::calibration() noexcept
 {
     return front_.ports.calibration;
 }
 
-// uses-cert: stamp GOLD E156-168F-F1E3-F717
+// uses-cert: stamp GOLD 77E4-23B7-DCC4-0B70
 api::IAfFollow& RadioStack::following() noexcept
 {
     return front_.ports.follow;
 }
 
-// uses-cert: stamp GOLD 9986-CF9D-199B-DA60
+// uses-cert: stamp GOLD 16D4-5B04-20CF-3E36
 radio_api::RadioScanAdapter& RadioStack::sweeps() noexcept
 {
     return front_.scan.ports;
 }
 
-// uses-cert: stamp GOLD 505C-5C97-36B5-7F15
+// uses-cert: stamp GOLD 8006-D43C-F96F-3D64
 const RadioReaders& RadioStack::readers() const noexcept
 {
     return front_.ports.readers;
 }
 
-// uses-cert: stamp GOLD 65E3-6379-4FE4-3FAD
+// uses-cert: stamp GOLD E508-1F32-DE34-C8E6
 const radio::IScanSource& RadioStack::scans() const noexcept
 {
     return pace_.scans.box;
 }
 
-// uses-cert: stamp GOLD 10B0-E60D-132A-FA0D
+// uses-cert: stamp GOLD 1D8C-EFA7-9766-F092
 RadioTask& RadioStack::task() noexcept
 {
     return front_.task;

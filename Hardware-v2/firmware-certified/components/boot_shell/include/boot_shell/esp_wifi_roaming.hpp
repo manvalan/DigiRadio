@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BE20-EB31-7CDD-1D67
+// uses-cert: stamp-file GOLD 2566-FC78-275C-59F1
 /// @file
 /// The roaming interface of the core over the ESP-IDF seam.
 #pragma once
@@ -16,7 +16,7 @@
 namespace boot_shell {
 
 /// Forwards to the seam and turns its codes into the errors of the core.
-// uses-cert: stamp GOLD 772F-6D7C-4A54-D0C7
+// uses-cert: stamp GOLD 3187-E62C-A5E8-CBAA
 class EspWifiRoaming final : public boot::IWifiRoaming {
 public:
     /// Uses the seam and the turn of the radio, which the caller keeps

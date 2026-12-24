@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EC97-222E-40A2-9CA8
+// uses-cert: stamp-file GOLD 0319-B154-DD73-747D
 /// @file
 /// A flash chip that holds the fake image store where the board keeps it.
 #pragma once
@@ -14,11 +14,11 @@
 namespace radio_shell_test {
 
 /// Serves the store of the legacy firmware at its flash address.
-// uses-cert: stamp GOLD E32C-0AD3-9DF3-45EF
+// uses-cert: stamp GOLD 3E75-084B-B105-83BF
 class StoreChipApi final : public radio_shell::IFlashChipApi {
 public:
     /// Reads of the store, by absolute address.
-    // uses-cert: stamp GOLD 0344-C091-1DED-64AC
+    // uses-cert: stamp GOLD 721B-82AD-CEA3-DA01
     [[nodiscard]] boot_shell::EspCode readChip(
         core::FlashOffset address,
         std::span<std::uint8_t> out) const override

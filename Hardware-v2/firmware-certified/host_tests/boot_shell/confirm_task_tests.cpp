@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9193-41F9-29DD-9036
+// uses-cert: stamp-file GOLD 57EE-D609-5529-8BAD
 /// @file
 /// Host tests of the confirm task: it starts one task, beats, checks and asks
 /// the application at each period, and never confirms before the window.
@@ -53,11 +53,11 @@ constexpr auto kOtherTask = boot::TaskId::Wifi;
 
 /// Delay that moves the clock like the fake timeline, and lets the Wi-Fi
 /// station join once the clock has reached the join time.
-// uses-cert: stamp GOLD EFAE-47AC-9BFE-7B79
+// uses-cert: stamp GOLD 0FF9-3443-C657-81BA
 class JoiningDelay final : public boot::IDelay {
 public:
     /// Binds the delay to the clock and the station, and sets the join time.
-    // uses-cert: stamp GOLD 60BC-387B-7D4B-75FA
+    // uses-cert: stamp GOLD 5ADB-12F4-2C99-4E0E
     JoiningDelay(boot_shell_test::FakeTimeline& clock,
                  boot_shell_test::FakeStation& station,
                  Delay joinAt) noexcept
@@ -66,7 +66,7 @@ public:
     }
 
     /// Advances the clock; the station joins when the join time is reached.
-    // uses-cert: stamp GOLD BCF3-881C-E712-A2BD
+    // uses-cert: stamp GOLD E351-5C1D-AD89-805E
     void wait(Delay duration) override
     {
         clock_.wait(duration);
@@ -82,7 +82,7 @@ private:
 };
 
 /// Health of a board that is working, at the approved window.
-// uses-cert: stamp GOLD 8521-1E4D-C5AE-3E63
+// uses-cert: stamp GOLD A08C-2F39-9DB5-4738
 boot::HealthReport healthyReport()
 {
     boot::HealthReport report{};
@@ -99,9 +99,9 @@ boot::HealthReport healthyReport()
 
 /// The self-test the application reads: the real runner with the peripheral
 /// checks added, each of them passing unless a test changes it.
-// uses-cert: stamp GOLD 73B9-5569-C888-E389
+// uses-cert: stamp GOLD 4F1D-4FD8-5C17-27A4
 struct GatedSelfTest {
-    // uses-cert: stamp GOLD C4C3-7748-C678-1483
+    // uses-cert: stamp GOLD 84C0-D0DD-CB2E-B25B
     explicit GatedSelfTest(boot_shell::SelfTestInputs inputs) noexcept
         : runner(inputs)
     {
@@ -116,11 +116,11 @@ struct GatedSelfTest {
 
 /// Fixture: a real self-test runner and application over fakes, so that the
 /// confirm task decides from the same checks the board would run.
-// uses-cert: stamp GOLD D474-11A8-5812-8B3A
+// uses-cert: stamp GOLD 2D17-F668-3890-CE51
 class ConfirmTaskFixture : public boot_shell_test::OtaFixture {
 protected:
     /// Parts of the task over the fixture, with the given stop condition.
-    // uses-cert: stamp GOLD 7289-4132-ACD5-526A
+    // uses-cert: stamp GOLD 40C6-C232-C5C7-11A3
     boot_shell::ConfirmTaskParts partsWith(const boot::IRunCondition& run)
     {
         return boot_shell::ConfirmTaskParts{
@@ -129,7 +129,7 @@ protected:
     }
 
     /// Stop condition that runs the given number of periods from now.
-    // uses-cert: stamp GOLD 1F9C-38C6-9355-75EE
+    // uses-cert: stamp GOLD DE49-BCDE-E0E1-FBD4
     boot_shell_test::RunUntil untilPeriods(std::size_t periods) const
     {
         return boot_shell_test::RunUntil(
@@ -139,7 +139,7 @@ protected:
     }
 
     /// Starts the task and expects success.
-    // uses-cert: stamp GOLD AA66-EBA0-31CB-3159
+    // uses-cert: stamp GOLD 0A3F-D604-5177-621D
     void startTask(boot_shell::ConfirmTask& task)
     {
         ASSERT_TRUE(task.start().has_value());
@@ -148,7 +148,7 @@ protected:
     /// Board whose every check passes, with the link up and the server on.
     /// The start order records the boot before any check, so the board does
     /// the same: without that record the guard check has no proof and waits.
-    // uses-cert: stamp GOLD FC3F-5500-6BE4-7FF7
+    // uses-cert: stamp GOLD FA7A-E1C1-EF3B-14D1
     void arrangeHealthyBoard()
     {
         installSlot(boot_shell_test::kOtherSlotIndex,
@@ -159,7 +159,7 @@ protected:
 
     /// Board as the start leaves it when no safe image is on the other slot:
     /// the link is up, the server answers, the boot is recorded and checked.
-    // uses-cert: stamp GOLD 3625-C3EE-CEA7-866B
+    // uses-cert: stamp GOLD FEE5-3C22-1D3C-86CA
     void arrangeBoardWithoutSafeSlot()
     {
         runtime_.station.linkUp();
@@ -170,14 +170,14 @@ protected:
     }
 
     /// Number of confirmations the control received.
-    // uses-cert: stamp GOLD 1A91-D28F-0CF5-DAFA
+    // uses-cert: stamp GOLD 34D2-5315-BA0F-A5B5
     std::size_t confirmationCount() const
     {
         return static_cast<std::size_t>(rig_.control.confirms);
     }
 
     /// Number of rejections the control received.
-    // uses-cert: stamp GOLD 804D-6892-C613-1AA4
+    // uses-cert: stamp GOLD 5B7F-2A3E-0BBF-B194
     std::size_t rejectionCount() const
     {
         return static_cast<std::size_t>(rig_.control.rejects);
@@ -198,7 +198,7 @@ protected:
 
 /// Starting the task creates one task with the confirm name, the approved
 /// stack and the approved priority.
-// uses-cert: stamp GOLD 5226-2920-CFF0-9E8F
+// uses-cert: stamp GOLD 15DC-D847-C153-8EDA
 TEST_F(ConfirmTaskFixture, StartCreatesTheConfirmTask)
 {
     const auto run = untilPeriods(0);
@@ -212,7 +212,7 @@ TEST_F(ConfirmTaskFixture, StartCreatesTheConfirmTask)
 }
 
 /// The size is not lowered without a measure on the board.
-// uses-cert: stamp GOLD EC97-691C-B4B5-1E2D
+// uses-cert: stamp GOLD F664-9A93-B4FC-3E48
 TEST_F(ConfirmTaskFixture, TheStackStaysUntilItIsMeasured)
 {
     EXPECT_EQ(boot_shell::kConfirmTaskStackBytes,
@@ -220,7 +220,7 @@ TEST_F(ConfirmTaskFixture, TheStackStaysUntilItIsMeasured)
 }
 
 /// A task the system refuses to create is reported, not hidden.
-// uses-cert: stamp GOLD DEC3-E414-A87C-1596
+// uses-cert: stamp GOLD 4199-3205-B5F1-3982
 TEST_F(ConfirmTaskFixture, RefusedTaskCreationIsReported)
 {
     tasks_.failWith(boot_shell::kEspFail);
@@ -232,7 +232,7 @@ TEST_F(ConfirmTaskFixture, RefusedTaskCreationIsReported)
 }
 
 /// Just before the minimum window nothing is confirmed.
-// uses-cert: stamp GOLD 1923-AE09-607A-BBBB
+// uses-cert: stamp GOLD AB97-CCD9-E36D-8D92
 TEST_F(ConfirmTaskFixture, NothingIsConfirmedBeforeTheMinimumWindow)
 {
     arrangeHealthyBoard();
@@ -245,7 +245,7 @@ TEST_F(ConfirmTaskFixture, NothingIsConfirmedBeforeTheMinimumWindow)
 }
 
 /// At the minimum window, with every check passed, the image is confirmed.
-// uses-cert: stamp GOLD D952-ACBA-3213-643A
+// uses-cert: stamp GOLD 8227-6B81-9E5E-A3F6
 TEST_F(ConfirmTaskFixture, TheImageIsConfirmedAtTheMinimumWindow)
 {
     arrangeHealthyBoard();
@@ -258,7 +258,7 @@ TEST_F(ConfirmTaskFixture, TheImageIsConfirmedAtTheMinimumWindow)
 
 /// A check that has not passed yet keeps the image waiting, however long the
 /// board runs.
-// uses-cert: stamp GOLD 2198-E339-B25B-20B8
+// uses-cert: stamp GOLD 210C-D3D8-310E-652E
 TEST_F(ConfirmTaskFixture, ANotRunCheckBlocksTheConfirmation)
 {
     arrangeHealthyBoard();
@@ -272,7 +272,7 @@ TEST_F(ConfirmTaskFixture, ANotRunCheckBlocksTheConfirmation)
 }
 
 /// A peripheral that has not passed keeps an otherwise healthy image waiting.
-// uses-cert: stamp GOLD 81A0-32C7-1E48-6FDE
+// uses-cert: stamp GOLD E122-2AE2-008F-9393
 TEST_F(ConfirmTaskFixture, APendingPeripheralBlocksTheConfirmation)
 {
     arrangeHealthyBoard();
@@ -286,7 +286,7 @@ TEST_F(ConfirmTaskFixture, APendingPeripheralBlocksTheConfirmation)
 }
 
 /// A check that has found a fault rejects the image at once.
-// uses-cert: stamp GOLD 7460-BDF2-06E8-1A5D
+// uses-cert: stamp GOLD 5B3D-5D65-3D21-CF3A
 TEST_F(ConfirmTaskFixture, AFailedCheckRejectsTheImageAtOnce)
 {
     arrangeHealthyBoard();
@@ -303,7 +303,7 @@ TEST_F(ConfirmTaskFixture, AFailedCheckRejectsTheImageAtOnce)
 }
 
 /// Once the image is confirmed, later periods do nothing more.
-// uses-cert: stamp GOLD 399D-81D9-34A2-3F3F
+// uses-cert: stamp GOLD E73B-FC5A-C64B-9DA8
 TEST_F(ConfirmTaskFixture, AConfirmedImageIsConfirmedOnlyOnce)
 {
     arrangeHealthyBoard();
@@ -317,7 +317,7 @@ TEST_F(ConfirmTaskFixture, AConfirmedImageIsConfirmedOnlyOnce)
 
 /// Each period beats the heartbeat of the confirm task, so a task that runs
 /// past the timeout is not seen as stuck.
-// uses-cert: stamp GOLD E490-54D0-3B5C-005C
+// uses-cert: stamp GOLD 0AD5-8B46-4260-5872
 TEST_F(ConfirmTaskFixture, EachPeriodBeatsTheHeartbeat)
 {
     arrangeHealthyBoard();
@@ -332,7 +332,7 @@ TEST_F(ConfirmTaskFixture, EachPeriodBeatsTheHeartbeat)
 }
 
 /// When the loop ends, the task parks itself so its stack stays alive.
-// uses-cert: stamp GOLD 0421-F2C9-3EA2-1CAB
+// uses-cert: stamp GOLD 0A82-DA8A-4F9E-4E14
 TEST_F(ConfirmTaskFixture, WhenTheLoopEndsTheTaskParksItself)
 {
     const auto run = untilPeriods(0);
@@ -345,7 +345,7 @@ TEST_F(ConfirmTaskFixture, WhenTheLoopEndsTheTaskParksItself)
 
 /// Without a safe image the safe-slot check waits inside the window, so the
 /// image is neither rejected nor confirmed there.
-// uses-cert: stamp GOLD 9E81-4465-A8DD-261B
+// uses-cert: stamp GOLD 04F3-D2CC-1CE2-EACC
 TEST_F(ConfirmTaskFixture, AMissingSafeImageWaitsInsideTheWindow)
 {
     arrangeBoardWithoutSafeSlot();
@@ -359,7 +359,7 @@ TEST_F(ConfirmTaskFixture, AMissingSafeImageWaitsInsideTheWindow)
 
 /// Without a safe image, the recheck at the window finds the check Failed:
 /// the image is rejected through the control and never confirmed.
-// uses-cert: stamp GOLD 61ED-593F-94BC-B1F4
+// uses-cert: stamp GOLD EAA3-3310-1C70-7B67
 TEST_F(ConfirmTaskFixture, AMissingSafeImageIsRejectedAtTheWindow)
 {
     arrangeBoardWithoutSafeSlot();
@@ -373,7 +373,7 @@ TEST_F(ConfirmTaskFixture, AMissingSafeImageIsRejectedAtTheWindow)
 
 /// A Wi-Fi link that joins after the start turns its NotRun into Passed on a
 /// later period, so the mature image is confirmed at the window.
-// uses-cert: stamp GOLD BA7D-46E4-81F6-5161
+// uses-cert: stamp GOLD 9FFF-FFF7-3863-FECB
 TEST_F(ConfirmTaskFixture, AWifiLinkThatJoinsLaterIsConfirmedAtTheWindow)
 {
     arrangeHealthyBoard();

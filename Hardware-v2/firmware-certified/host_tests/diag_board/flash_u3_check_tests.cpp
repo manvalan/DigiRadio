@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 00A9-D84B-89EA-3703
+// uses-cert: stamp-file GOLD 8F84-F905-AEB6-82BB
 /// @file
 /// Host tests of the check of the flash U3.
 
@@ -25,21 +25,21 @@ using storage::FlashPart;
 constexpr core::Instant<core::ms> kAt{diag_test::kFirstReadAt};
 
 /// The identity of an accepted part.
-// uses-cert: stamp GOLD 9042-6784-C9B2-2E0D
+// uses-cert: stamp GOLD E108-2BF4-D9DD-804A
 storage::FlashIdentity accepted(FlashPart part, storage::JedecId id)
 {
     return {.part = part, .readId = id};
 }
 
 /// The identity of an answer that was not accepted.
-// uses-cert: stamp GOLD 44A9-5169-5684-D030
+// uses-cert: stamp GOLD BA18-F0AF-0E25-BD73
 storage::FlashIdentity refused(storage::JedecId id)
 {
     return {.part = std::nullopt, .readId = id};
 }
 
 /// Tells a new check of one identification and expects its reading.
-// uses-cert: stamp GOLD 8529-71A8-ADCC-3CC9
+// uses-cert: stamp GOLD 5B8D-225C-2AFA-5885
 void expectVerdict(const platform::PlatformStatus& outcome,
                    const storage::FlashIdentity& identity, Outcome expected,
                    std::string_view detail)
@@ -56,14 +56,14 @@ const platform::PlatformStatus kRefused =
 
 }  // namespace
 
-// uses-cert: stamp GOLD 0EC4-26EE-1E29-353F
+// uses-cert: stamp GOLD EB3E-AB9E-9127-B774
 TEST(FlashU3Check, IsNotReadBeforeAnIdentify)
 {
     const FlashU3Check check;
     expectReading(check, Outcome::NotRun, "not_read");
 }
 
-// uses-cert: stamp GOLD C57B-F5DC-E9A3-9380
+// uses-cert: stamp GOLD C2FE-8FAA-7C95-14D3
 TEST(FlashU3Check, PassesForBothAcceptedParts)
 {
     expectVerdict({}, accepted(FlashPart::Gd25q128, diag_test::kGd25q128Id),
@@ -73,7 +73,7 @@ TEST(FlashU3Check, PassesForBothAcceptedParts)
                   Outcome::Passed, "ok EF4018");
 }
 
-// uses-cert: stamp GOLD 088F-6CEA-2C32-D808
+// uses-cert: stamp GOLD 7E1D-F078-A6E2-F61D
 TEST(FlashU3Check, FailsWhenNothingAnswers)
 {
     for (const auto id : {diag_test::kHighId, diag_test::kLowId}) {
@@ -84,7 +84,7 @@ TEST(FlashU3Check, FailsWhenNothingAnswers)
     }
 }
 
-// uses-cert: stamp GOLD C86E-9AA8-FBC3-4CBD
+// uses-cert: stamp GOLD 6C9A-2B14-B204-DCA5
 TEST(FlashU3Check, ShowsTheDoSampleOfAnAbsentFlash)
 {
     FlashU3Check check;
@@ -98,7 +98,7 @@ TEST(FlashU3Check, ShowsTheDoSampleOfAnAbsentFlash)
     expectReading(check, Outcome::Failed, "absent 00 00 00 do=1/0");
 }
 
-// uses-cert: stamp GOLD AA97-4658-14F9-A204
+// uses-cert: stamp GOLD F688-3E3B-F5A3-D263
 TEST(FlashU3Check, LeavesTheSampleOutOfAPass)
 {
     FlashU3Check check;
@@ -108,7 +108,7 @@ TEST(FlashU3Check, LeavesTheSampleOutOfAPass)
     expectReading(check, Outcome::Passed, "ok C84018");
 }
 
-// uses-cert: stamp GOLD F8E5-15AC-D664-ECEC
+// uses-cert: stamp GOLD AFCD-A5BC-AA7E-4E8E
 TEST(FlashU3Check, FailsForAPartThatIsNotU3)
 {
     expectVerdict(kRefused, refused(diag_test::kW25q16jwId), Outcome::Failed,
@@ -117,14 +117,14 @@ TEST(FlashU3Check, FailsForAPartThatIsNotU3)
                   "unknown_part C22018");
 }
 
-// uses-cert: stamp GOLD 5FB7-7B2A-4091-6595
+// uses-cert: stamp GOLD E348-290E-9860-9BD4
 TEST(FlashU3Check, NeverPassesAPartAcceptedForAnotherSocket)
 {
     expectVerdict({}, accepted(FlashPart::W25q16jw, diag_test::kW25q16jwId),
                   Outcome::Failed, "wrong_part EF6015");
 }
 
-// uses-cert: stamp GOLD 888D-04DC-BE45-7CF7
+// uses-cert: stamp GOLD 798D-49FF-270E-971E
 TEST(FlashU3Check, FailsWithoutAnId)
 {
     const storage::FlashIdentity none{};
@@ -135,7 +135,7 @@ TEST(FlashU3Check, FailsWithoutAnId)
                   Outcome::Failed, "bus_unavailable");
 }
 
-// uses-cert: stamp GOLD EEC6-836E-3EA8-A4DE
+// uses-cert: stamp GOLD 84C9-9E72-05B7-B317
 TEST(FlashU3Check, FailsAnAcceptedIdThatTheDriverDoesNotHold)
 {
     const auto identity = refused(diag_test::kGd25q128Id);
@@ -145,7 +145,7 @@ TEST(FlashU3Check, FailsAnAcceptedIdThatTheDriverDoesNotHold)
                   Outcome::Failed, "write_protected");
 }
 
-// uses-cert: stamp GOLD C04C-40E6-C118-A303
+// uses-cert: stamp GOLD 5F06-28B5-1DC5-A6E4
 TEST(FlashU3Check, FailsAnIdentifiedPartAfterAFailedCall)
 {
     expectVerdict(std::unexpected(PlatformError::Driver),

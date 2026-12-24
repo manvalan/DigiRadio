@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3F8E-F52F-6689-091F
+// uses-cert: stamp-file GOLD 9FAE-0C5B-2DDB-3D74
 /// @file
 /// Debounce of the PWR_ALERT line.
 #include "power/power_alert.hpp"
@@ -7,7 +7,7 @@
 
 namespace power {
 
-// uses-cert: stamp GOLD CD71-E8E2-F18C-D00E
+// uses-cert: stamp GOLD F1DA-749A-D1AE-4D5C
 void PowerAlert::sample(std::uint32_t nowMs)
 {
     const auto level = alertPin_.readLevel();
@@ -20,26 +20,26 @@ void PowerAlert::sample(std::uint32_t nowMs)
     }
 }
 
-// uses-cert: stamp GOLD F108-F521-B340-00BB
+// uses-cert: stamp GOLD 2360-4C22-849B-0FD6
 AlertState PowerAlert::state() const noexcept
 {
     return state_;
 }
 
-// uses-cert: stamp GOLD 67FA-5141-F922-8013
+// uses-cert: stamp GOLD 0DDB-9CD7-4D4F-DCD7
 bool PowerAlert::active() const noexcept
 {
     return state_ == AlertState::Active;
 }
 
-// uses-cert: stamp GOLD 6CF6-9C09-899C-7011
+// uses-cert: stamp GOLD 6269-4E93-A491-6A6B
 void PowerAlert::restart(AlertState state) noexcept
 {
     lowSinceMs_.reset();
     state_ = state;
 }
 
-// uses-cert: stamp GOLD 5774-2F55-1AA9-84B5
+// uses-cert: stamp GOLD 378D-B772-E3B1-5A49
 void PowerAlert::holdLow(std::uint32_t nowMs) noexcept
 {
     if (!lowSinceMs_.has_value()) {

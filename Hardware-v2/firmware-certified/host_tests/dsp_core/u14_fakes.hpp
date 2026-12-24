@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B4F5-4EFD-251C-CE98
+// uses-cert: stamp-file GOLD 22C7-F586-60BE-66C4
 /// @file
 /// A 25AA1024 in memory, seen transaction by transaction.
 #pragma once
@@ -18,10 +18,10 @@ namespace dsp::test {
 
 /// Answers the read instructions over a content that starts erased, and
 /// records every command it was given.
-// uses-cert: stamp GOLD 2C73-4646-F9E2-76FE
+// uses-cert: stamp GOLD 8E09-A15E-E587-974F
 class FakeU14Link : public dsp::IU14Link {
 public:
-    // uses-cert: stamp GOLD 3CC0-83F9-D86D-AD35
+    // uses-cert: stamp GOLD 0839-FDF6-E080-3D11
     std::expected<void, dsp::U14Error> receive(
         std::span<const std::uint8_t> command,
         std::span<std::uint8_t> reply) override
@@ -35,7 +35,7 @@ public:
     }
 
     /// Puts the bytes at the start of the chip.
-    // uses-cert: stamp GOLD 0EA3-C490-E52C-57AE
+    // uses-cert: stamp GOLD 0C13-7A79-B9FB-7AAB
     void store(std::span<const std::uint8_t> bytes)
     {
         std::ranges::copy(bytes, content.begin());
@@ -53,7 +53,7 @@ public:
     Buffer content = Buffer(dsp::kU14CapacityBytes, dsp::kU14ErasedByte);
 
 private:
-    // uses-cert: stamp GOLD 81FD-423C-787F-9078
+    // uses-cert: stamp GOLD E0DB-F749-2567-0E28
     void answer(std::span<const std::uint8_t> command,
         std::span<std::uint8_t> reply)
     {

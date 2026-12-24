@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F5CE-0BFE-544C-3982
+// uses-cert: stamp-file GOLD 3D0F-E7D0-9EF5-5870
 /// @file
 /// Tests of the periodic service of the BT1058 on fake UART, pins and supply.
 #include <gtest/gtest.h>
@@ -32,17 +32,17 @@ constexpr char kReboot[] = "AT+REBOOT\r\n";
 constexpr char kPoll[] = "AT+A2DPSTAT\r\n";
 
 /// A clock that stands still.
-// uses-cert: stamp GOLD 0BAB-6B60-AA5A-906F
+// uses-cert: stamp GOLD D386-EDA7-7E30-AF5C
 class StoppedClock final : public core::IMonotonicClock {
 public:
-    // uses-cert: stamp GOLD 4D9C-AEAA-DC6D-4221
+    // uses-cert: stamp GOLD 0A02-C040-6192-8554
     core::Instant<core::ms> now() const override
     {
         return core::Instant<core::ms>{core::Delay<core::ms>{1}};
     }
 };
 
-// uses-cert: stamp GOLD 8B42-42AC-5FFA-93D9
+// uses-cert: stamp GOLD 522C-58EC-42D5-D1DA
 TEST_F(ServiceFixture, AnalogOffMovesNoByteAndDrivesNoPin)
 {
     board_.analog.state = AnalogState::Off;
@@ -57,7 +57,7 @@ TEST_F(ServiceFixture, AnalogOffMovesNoByteAndDrivesNoPin)
     EXPECT_EQ(status(), BtStatus::AnalogOff);
 }
 
-// uses-cert: stamp GOLD 06D5-AA4B-10A4-C79B
+// uses-cert: stamp GOLD 1553-7ECA-E889-D4D8
 TEST_F(ServiceFixture, ResetsWaitsThenAsksTheModeOnTheBanner)
 {
     step();
@@ -74,7 +74,7 @@ TEST_F(ServiceFixture, ResetsWaitsThenAsksTheModeOnTheBanner)
     EXPECT_EQ(board_.log.written.front(), kVersionGet);
 }
 
-// uses-cert: stamp GOLD 6044-0577-8FAB-D44F
+// uses-cert: stamp GOLD 960E-7E47-1C1D-8CDD
 TEST_F(ServiceFixture, RightSettingsMakeItReady)
 {
     ModuleModel model;
@@ -83,7 +83,7 @@ TEST_F(ServiceFixture, RightSettingsMakeItReady)
     EXPECT_EQ(count(kReboot), 0);
 }
 
-// uses-cert: stamp GOLD F7F2-33BD-A6B4-B7FB
+// uses-cert: stamp GOLD 68D9-44D3-D886-337C
 TEST_F(ServiceFixture, WrongSettingsTakeOneReboot)
 {
     ModuleModel model(bt1058_test::wrongSettings());
@@ -92,7 +92,7 @@ TEST_F(ServiceFixture, WrongSettingsTakeOneReboot)
     EXPECT_EQ(count(kReboot), 1);
 }
 
-// uses-cert: stamp GOLD 4D5A-2299-293E-3B99
+// uses-cert: stamp GOLD 309A-C521-C300-5B8F
 TEST_F(ServiceFixture, SettingsThatDoNotPersistAreReported)
 {
     ModuleModel model(bt1058_test::wrongSettings(), Memory::Forgets);
@@ -101,7 +101,7 @@ TEST_F(ServiceFixture, SettingsThatDoNotPersistAreReported)
     EXPECT_EQ(count(kReboot), 1);
 }
 
-// uses-cert: stamp GOLD 2386-C328-7D48-8668
+// uses-cert: stamp GOLD 3E73-071F-C651-2E78
 TEST_F(ServiceFixture, ARefusalIsReported)
 {
     reachWaiting();
@@ -117,7 +117,7 @@ TEST_F(ServiceFixture, ARefusalIsReported)
     EXPECT_EQ(status(), BtStatus::SettingsRefused);
 }
 
-// uses-cert: stamp GOLD D651-764A-694C-B162
+// uses-cert: stamp GOLD 93F5-A1F2-2D7E-65A0
 TEST_F(ServiceFixture, ASilentModuleIsNoAnswer)
 {
     reachWaiting();
@@ -127,7 +127,7 @@ TEST_F(ServiceFixture, ASilentModuleIsNoAnswer)
     EXPECT_TRUE(board_.log.written.empty());
 }
 
-// uses-cert: stamp GOLD 1472-4537-9E86-5847
+// uses-cert: stamp GOLD 16B2-2BE0-B264-F7AF
 TEST_F(ServiceFixture, WithoutABannerAnOkToThePingMakesItReady)
 {
     reachWaiting();
@@ -149,7 +149,7 @@ TEST_F(ServiceFixture, WithoutABannerAnOkToThePingMakesItReady)
     EXPECT_EQ(status(), BtStatus::Ready);
 }
 
-// uses-cert: stamp GOLD 061F-BA8A-4D6D-7999
+// uses-cert: stamp GOLD FD5F-8002-1FDC-6DE7
 TEST_F(ServiceFixture, AModuleThatIgnoresThePingsIsNoAnswerOnTime)
 {
     reachWaiting();
@@ -164,7 +164,7 @@ TEST_F(ServiceFixture, AModuleThatIgnoresThePingsIsNoAnswerOnTime)
     EXPECT_EQ(count(kPing), board_.log.written.size());
 }
 
-// uses-cert: stamp GOLD 9235-8C9B-D7A1-1BB6
+// uses-cert: stamp GOLD BA59-8E9F-18DD-1A0F
 TEST_F(ServiceFixture, LostPingsResetTheModuleAgain)
 {
     ModuleModel model;
@@ -181,7 +181,7 @@ TEST_F(ServiceFixture, LostPingsResetTheModuleAgain)
     EXPECT_EQ(board_.pins.reset, BtPinMode::Low);
 }
 
-// uses-cert: stamp GOLD 96B4-F649-CDE0-5F5E
+// uses-cert: stamp GOLD 2A28-C478-D9C5-1472
 TEST_F(ServiceFixture, AFailedWriteIsRepeatedAtTheNextTick)
 {
     reachWaiting();
@@ -195,7 +195,7 @@ TEST_F(ServiceFixture, AFailedWriteIsRepeatedAtTheNextTick)
     EXPECT_EQ(board_.log.written.front(), kVersionGet);
 }
 
-// uses-cert: stamp GOLD F564-C3E9-781D-BED2
+// uses-cert: stamp GOLD F9F3-43D8-F3B0-BDFA
 TEST_F(ServiceFixture, CuttingTheSupplyDropsTheHalfLineAndThePins)
 {
     reachWaiting();
@@ -212,7 +212,7 @@ TEST_F(ServiceFixture, CuttingTheSupplyDropsTheHalfLineAndThePins)
     EXPECT_EQ(status(), BtStatus::WaitingModule);
 }
 
-// uses-cert: stamp GOLD 1456-E60F-0EEB-556A
+// uses-cert: stamp GOLD FE8E-C540-F923-1743
 TEST_F(ServiceFixture, OneTickReadsABoundedNumberOfBlocks)
 {
     board_.log.incoming = std::string(bt1058_test::kFloodBytes, 'x');
@@ -223,7 +223,7 @@ TEST_F(ServiceFixture, OneTickReadsABoundedNumberOfBlocks)
                   bt1058::kBtReadChunksPerTick * bt1058::kBtReadChunkBytes);
 }
 
-// uses-cert: stamp GOLD 4F1E-FC43-45FC-7041
+// uses-cert: stamp GOLD 8C1D-2220-F90C-7093
 TEST_F(ServiceFixture, ShutDownReleasesThePinsAndStopsForGood)
 {
     reachWaiting();
@@ -240,7 +240,7 @@ TEST_F(ServiceFixture, ShutDownReleasesThePinsAndStopsForGood)
     EXPECT_EQ(status(), BtStatus::Stopped);
 }
 
-// uses-cert: stamp GOLD 1D65-BB78-724D-23C8
+// uses-cert: stamp GOLD 22A9-1400-1E4E-DE93
 TEST_F(ServiceFixture, NeverConnectsWithTheSupplyOffFromTheStart)
 {
     board_.analog.state = AnalogState::Off;
@@ -251,7 +251,7 @@ TEST_F(ServiceFixture, NeverConnectsWithTheSupplyOffFromTheStart)
     EXPECT_EQ(board_.log.lines.releases, 0);
 }
 
-// uses-cert: stamp GOLD 841D-168F-2E78-E90F
+// uses-cert: stamp GOLD 8DA5-6B35-7E99-9EF7
 TEST_F(ServiceFixture, ConnectsOnceBeforeTheFirstByte)
 {
     ModuleModel model;
@@ -261,7 +261,7 @@ TEST_F(ServiceFixture, ConnectsOnceBeforeTheFirstByte)
     EXPECT_EQ(status(), BtStatus::Ready);
 }
 
-// uses-cert: stamp GOLD 9605-AE0F-74D8-51E9
+// uses-cert: stamp GOLD 661F-6AF7-9A67-FCC9
 TEST_F(ServiceFixture, ReleasesTheLinesOnceWhenTheSupplyGoesOff)
 {
     reachWaiting();
@@ -274,7 +274,7 @@ TEST_F(ServiceFixture, ReleasesTheLinesOnceWhenTheSupplyGoesOff)
     EXPECT_EQ(board_.log.reads, reads);
 }
 
-// uses-cert: stamp GOLD 2212-C1F6-52ED-A823
+// uses-cert: stamp GOLD 29E8-B909-1E21-AB27
 TEST_F(ServiceFixture, ConnectsAgainWhenTheSupplyReturns)
 {
     ModuleModel model;
@@ -289,7 +289,7 @@ TEST_F(ServiceFixture, ConnectsAgainWhenTheSupplyReturns)
     EXPECT_EQ(status(), BtStatus::Ready);
 }
 
-// uses-cert: stamp GOLD DE57-46BE-AAF1-6489
+// uses-cert: stamp GOLD 6EE5-6E9F-4A2E-D9ED
 TEST_F(ServiceFixture, AFailedConnectionMovesNoByteAndIsRepeated)
 {
     board_.log.lines.calls = LineCalls::Fail;
@@ -305,7 +305,7 @@ TEST_F(ServiceFixture, AFailedConnectionMovesNoByteAndIsRepeated)
     EXPECT_EQ(status(), BtStatus::Configuring);
 }
 
-// uses-cert: stamp GOLD 5F08-6111-5D65-9F42
+// uses-cert: stamp GOLD FC69-ABBB-27B5-CED8
 TEST_F(ServiceFixture, LinesThatNeverConnectEndInNoAnswerWithoutAByte)
 {
     board_.log.lines.calls = LineCalls::Fail;
@@ -317,7 +317,7 @@ TEST_F(ServiceFixture, LinesThatNeverConnectEndInNoAnswerWithoutAByte)
     EXPECT_EQ(board_.log.lines.strayUses, 0);
 }
 
-// uses-cert: stamp GOLD 09E0-8E57-4586-368C
+// uses-cert: stamp GOLD 14BC-8D27-B304-216C
 TEST_F(ServiceFixture, AFailedReleaseIsCountedAndRepeated)
 {
     reachWaiting();
@@ -334,7 +334,7 @@ TEST_F(ServiceFixture, AFailedReleaseIsCountedAndRepeated)
     EXPECT_EQ(board_.log.lines.state, Lines::Released);
 }
 
-// uses-cert: stamp GOLD 1690-FA70-F7A2-2FBD
+// uses-cert: stamp GOLD 6BDB-CB9D-F9E1-2D04
 TEST_F(ServiceFixture, ShutDownReleasesTheLines)
 {
     reachWaiting();
@@ -343,7 +343,7 @@ TEST_F(ServiceFixture, ShutDownReleasesTheLines)
     EXPECT_EQ(board_.log.lines.state, Lines::Released);
 }
 
-// uses-cert: stamp GOLD 265D-D204-4152-4D34
+// uses-cert: stamp GOLD 99F2-8B6B-695D-8738
 TEST_F(ServiceFixture, TheQueriesStopWithTheSupply)
 {
     ModuleModel model;
@@ -357,7 +357,7 @@ TEST_F(ServiceFixture, TheQueriesStopWithTheSupply)
     EXPECT_EQ(board_.log.written.size(), written);
 }
 
-// uses-cert: stamp GOLD FC79-6489-9F11-351C
+// uses-cert: stamp GOLD 1221-AE25-E5C0-26BC
 TEST_F(ServiceFixture, AMissedPowerCycleRedoesTheLinesAndTheReset)
 {
     ModuleModel model;
@@ -376,7 +376,7 @@ TEST_F(ServiceFixture, AMissedPowerCycleRedoesTheLinesAndTheReset)
     EXPECT_EQ(board_.log.lines.connects, 2);
 }
 
-// uses-cert: stamp GOLD 8002-E341-EE05-4D02
+// uses-cert: stamp GOLD EC99-E0B3-977F-7356
 TEST_F(ServiceFixture, AfterAMissedCycleTheSessionStartsOver)
 {
     ModuleModel model;
@@ -394,7 +394,7 @@ TEST_F(ServiceFixture, AfterAMissedCycleTheSessionStartsOver)
     EXPECT_EQ(board_.log.lines.strayUses, 0);
 }
 
-// uses-cert: stamp GOLD 9AA6-04A8-AE07-9761
+// uses-cert: stamp GOLD C656-83A6-458A-A702
 TEST_F(ServiceFixture, AMissedCycleGivesTheSettingsTheirRebootAgain)
 {
     ModuleModel model(bt1058_test::wrongSettings(), Memory::Forgets);
@@ -406,7 +406,7 @@ TEST_F(ServiceFixture, AMissedCycleGivesTheSettingsTheirRebootAgain)
     EXPECT_EQ(count(kReboot), 2);
 }
 
-// uses-cert: stamp GOLD B8CC-CB00-51E9-DBE0
+// uses-cert: stamp GOLD 182A-39B7-5B24-46CA
 TEST_F(ServiceFixture, AMissedCycleDropsTheHalfLine)
 {
     reachWaiting();
@@ -419,7 +419,7 @@ TEST_F(ServiceFixture, AMissedCycleDropsTheHalfLine)
     EXPECT_EQ(status(), BtStatus::WaitingModule);
 }
 
-// uses-cert: stamp GOLD A88B-2DEB-BF16-566F
+// uses-cert: stamp GOLD 8F95-DD93-7632-98C6
 TEST_F(ServiceFixture, TheSamePowerUpLeavesTheModuleAlone)
 {
     board_.analog.epoch = board_.analog.epoch.next();
@@ -432,7 +432,7 @@ TEST_F(ServiceFixture, TheSamePowerUpLeavesTheModuleAlone)
     EXPECT_EQ(status(), BtStatus::Ready);
 }
 
-// uses-cert: stamp GOLD 45C1-A5E9-F173-5301
+// uses-cert: stamp GOLD 33F3-294F-FF6C-D738
 TEST_F(ServiceFixture, ACycleSeenAsOffRestartsOnlyOnce)
 {
     ModuleModel model;
@@ -452,7 +452,7 @@ TEST_F(ServiceFixture, ACycleSeenAsOffRestartsOnlyOnce)
 }  // namespace
 
 /// The version the module told is published for the health card.
-// uses-cert: stamp GOLD AD76-C7DB-6746-3856
+// uses-cert: stamp GOLD 4E2F-C854-9B36-C0B7
 TEST_F(ServiceFixture, TheVersionIsPublished)
 {
     ModuleModel model(bt1058_test::rightSettings(), Memory::Keeps,
@@ -463,7 +463,7 @@ TEST_F(ServiceFixture, TheVersionIsPublished)
 
 /// Ten minutes of audio: few queries, no ping, and the diag check of the
 /// module never leaves Passed.
-// uses-cert: stamp GOLD 6499-0169-5399-C8A8
+// uses-cert: stamp GOLD 5922-B319-A16A-C345
 TEST_F(ServiceFixture, TheBtCheckStaysPassedForTenMinutesOfStreaming)
 {
     ModuleModel model;

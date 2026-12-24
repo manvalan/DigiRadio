@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 61D6-BB1A-E0D1-5427
+// uses-cert: stamp-file GOLD 64F1-F0F0-8D11-813A
 /// @file
 /// Tests of the diagnostic check of the crystal.
 
@@ -8,7 +8,7 @@
 #include "radio_api/xtal_diag.hpp"
 #include "xtal_diag_values.hpp"
 
-// uses-cert: stamp GOLD 779F-A4A7-17D6-CDA3
+// uses-cert: stamp GOLD 3953-CEDB-6AA2-26AF
 TEST(XtalDiag, FailsOnACorruptRecord)
 {
     const auto check =
@@ -18,7 +18,7 @@ TEST(XtalDiag, FailsOnACorruptRecord)
     EXPECT_EQ(check.detail, "19199750 eeprom nvs=corrupt u1=valid");
 }
 
-// uses-cert: stamp GOLD 3224-5FA9-6852-1B96
+// uses-cert: stamp GOLD 8054-E09B-B889-7B0D
 TEST(XtalDiag, FitsTheLongestDetail)
 {
     const auto check =
@@ -26,7 +26,7 @@ TEST(XtalDiag, FitsTheLongestDetail)
     EXPECT_LE(check.detail.size(), radio_api_test::kMaxDetail);
 }
 
-// uses-cert: stamp GOLD BE0D-B842-D38A-AB74
+// uses-cert: stamp GOLD 170E-73AA-D1BB-EC14
 TEST(XtalDiag, PassesOnAbsentRecords)
 {
     const auto check =

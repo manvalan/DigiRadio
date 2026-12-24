@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1F8F-3F67-3735-06B3
+// uses-cert: stamp-file GOLD 6217-3CB8-021E-3F7A
 /// @file
 /// Where the jobs write their results and where the readers take them.
 #pragma once
@@ -14,7 +14,7 @@
 namespace radio {
 
 /// A fixed view of the last operation.
-// uses-cert: stamp GOLD 85B2-DA23-D6ED-AC05
+// uses-cert: stamp GOLD AE13-6371-1C97-92A5
 struct ScanReport {
     /// Where it stands.
     ScanState state{ScanState::Idle};
@@ -33,7 +33,7 @@ struct ScanReport {
 };
 
 /// Writing side of the scan data; only the radio task uses it.
-// uses-cert: stamp GOLD 1785-2BFA-C7DF-B19C
+// uses-cert: stamp GOLD 6D6A-1B1F-121B-D415
 class IScanSink {
 public:
     /// Lets the concrete sink release its resources.
@@ -62,7 +62,7 @@ public:
 };
 
 /// Reading side of the scan data; any task may use it.
-// uses-cert: stamp GOLD 0B74-5B50-0576-C1BC
+// uses-cert: stamp GOLD 1BB4-A5CA-B72E-1914
 class IScanSource {
 public:
     /// Lets the concrete source release its resources.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7C7A-7D16-0DFD-EA61
+// uses-cert: stamp-file GOLD 3BD0-A580-D46E-5341
 /// @file
 /// Delays before opening and closing the access point.
 
@@ -6,13 +6,13 @@
 
 namespace setup_ap {
 
-// uses-cert: stamp GOLD 5BD4-2FE8-7100-8773
+// uses-cert: stamp GOLD DF4E-F1AC-865C-A46B
 AccessPointPolicy::AccessPointPolicy(const ApTiming& timing) noexcept
     : timing_(timing)
 {
 }
 
-// uses-cert: stamp GOLD 24D2-93F1-8BF8-4D12
+// uses-cert: stamp GOLD 2E2E-C26B-DA9C-F7D3
 ApCommand AccessPointPolicy::decide(const NetworkObservation& network,
                                     ApState state,
                                     core::Instant<core::ms> now) noexcept
@@ -30,13 +30,13 @@ ApCommand AccessPointPolicy::decide(const NetworkObservation& network,
     return decideClosed(network, now);
 }
 
-// uses-cert: stamp GOLD 3CCB-7812-DC7D-50EA
+// uses-cert: stamp GOLD 4376-C19D-D16A-8277
 void AccessPointPolicy::onFailure(core::Instant<core::ms> now) noexcept
 {
     failedAt_ = now;
 }
 
-// uses-cert: stamp GOLD 9D17-EDC6-7B16-D205
+// uses-cert: stamp GOLD 1E54-8152-B05B-368F
 void AccessPointPolicy::trackLink(core::LinkState link,
                                   core::Instant<core::ms> now) noexcept
 {
@@ -49,7 +49,7 @@ void AccessPointPolicy::trackLink(core::LinkState link,
     }
 }
 
-// uses-cert: stamp GOLD 81C7-D5CA-299E-C688
+// uses-cert: stamp GOLD A93F-15EC-3BB9-ABDD
 ApCommand AccessPointPolicy::decideClosed(
     const NetworkObservation& network,
     core::Instant<core::ms> now) const noexcept
@@ -64,7 +64,7 @@ ApCommand AccessPointPolicy::decideClosed(
     return ApCommand::Keep;
 }
 
-// uses-cert: stamp GOLD 498C-3BBF-A09F-D4D7
+// uses-cert: stamp GOLD 7DD3-8004-0B34-5C27
 ApCommand AccessPointPolicy::decideOpen(
     core::Instant<core::ms> now) const noexcept
 {
@@ -74,7 +74,7 @@ ApCommand AccessPointPolicy::decideOpen(
     return ApCommand::Keep;
 }
 
-// uses-cert: stamp GOLD 3C8E-23E1-DBCF-9C70
+// uses-cert: stamp GOLD 260B-4F58-4898-2124
 ApCommand AccessPointPolicy::decideFailed(
     const NetworkObservation& network,
     core::Instant<core::ms> now) const noexcept

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5069-CB00-B057-425B
+// uses-cert: stamp-file GOLD 404A-054B-FBEB-84D3
 /// @file
 /// Port to the cached measures of the DSP, given by its owner.
 #pragma once
@@ -12,14 +12,14 @@
 namespace api {
 
 /// A digital level against full scale.
-// uses-cert: stamp GOLD 17F1-1EEA-9559-5D37
+// uses-cert: stamp GOLD 5F86-55D3-0309-BA1C
 struct FullScaleLevel {
     /// Value in dBFS.
     double db;
 };
 
 /// The two channels of one point of the signal path.
-// uses-cert: stamp GOLD 73A5-1568-F45D-39E7
+// uses-cert: stamp GOLD 07AA-1762-3675-50CD
 struct StereoLevel {
     /// Left channel.
     FullScaleLevel left{};
@@ -28,7 +28,7 @@ struct StereoLevel {
 };
 
 /// The levels the app shows.
-// uses-cert: stamp GOLD D495-F12D-E857-9E15
+// uses-cert: stamp GOLD 54E1-0F9B-7450-B283
 struct AudioLevelsView {
     /// Input from the radio.
     StereoLevel radio{};
@@ -39,7 +39,7 @@ struct AudioLevelsView {
 };
 
 /// The meters and the analyser of the DSP.
-// uses-cert: stamp GOLD 093C-277A-368E-3869
+// uses-cert: stamp GOLD 1A29-3DA9-9156-FD43
 struct DspVuView {
     /// Input from the radio.
     StereoLevel radio{};
@@ -58,7 +58,7 @@ struct DspVuView {
 /// Reads the measures the DSP task last published. The calls change
 /// nothing, take no bus transfer and answer at once. With the analog
 /// section off they answer AnalogOff.
-// uses-cert: stamp GOLD FED7-13B1-BB82-AF45
+// uses-cert: stamp GOLD 17E6-ECDF-3F06-026D
 class ILevelMeters {
 public:
     /// Lets the concrete port release its resources.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6243-DF0A-1E87-08D6
+// uses-cert: stamp-file GOLD D6C5-E3F9-AA54-3AF7
 /// @file
 /// Tests of the DSP side of the bridge.
 
@@ -13,7 +13,7 @@ namespace dsp::test {
 namespace {
 
 /// A write of one word of data memory.
-// uses-cert: stamp GOLD 3F2E-866A-A41C-4342
+// uses-cert: stamp GOLD 1AB2-CC70-F28F-23AF
 SigmaRequest aWrite()
 {
     return SigmaWrite{kSigmaDataAddress, 0, SigmaWriteMode::Block,
@@ -22,7 +22,7 @@ SigmaRequest aWrite()
 
 /// Queues the write from another task, lets `before` change the world and
 /// serves it; returns the outcome the network task got.
-// uses-cert: stamp GOLD C7BA-0EE3-5B74-9705
+// uses-cert: stamp GOLD 0574-7AAB-5AA9-E6CA
 std::expected<void, DspError> served(
     DspSideRig& rig, const std::function<void()>& before)
 {
@@ -40,9 +40,9 @@ std::expected<void, DspError> served(
 }
 
 /// A bridge with its client connected.
-// uses-cert: stamp GOLD 8C6C-5B83-DED6-E599
+// uses-cert: stamp GOLD 3424-B658-28D4-D3C8
 struct ConnectedRig : DspSideRig {
-    // uses-cert: stamp GOLD C42E-C278-70EE-11EC
+    // uses-cert: stamp GOLD A9B1-71F0-7E22-5497
     ConnectedRig()
     {
         EXPECT_TRUE(open().has_value());
@@ -50,7 +50,7 @@ struct ConnectedRig : DspSideRig {
     }
 };
 
-// uses-cert: stamp GOLD A9A7-5581-C23A-EABA
+// uses-cert: stamp GOLD 205D-4B65-64FB-BECF
 TEST(BridgeTick, CarriesOutARequestAndCountsItAsActivity)
 {
     ConnectedRig rig;
@@ -62,7 +62,7 @@ TEST(BridgeTick, CarriesOutARequestAndCountsItAsActivity)
     EXPECT_EQ(rig.control.status().state, BridgeState::Connected);
 }
 
-// uses-cert: stamp GOLD 8840-09EF-B23D-9F2A
+// uses-cert: stamp GOLD 9451-B3A9-FFFF-EDA5
 TEST(BridgeTick, RefusesAQueuedRequestOnceTheBridgeMustClose)
 {
     ConnectedRig rig;
@@ -73,7 +73,7 @@ TEST(BridgeTick, RefusesAQueuedRequestOnceTheBridgeMustClose)
               BridgeCloseReason::UpdateStarted);
 }
 
-// uses-cert: stamp GOLD 0B73-6ED1-F886-E175
+// uses-cert: stamp GOLD 7905-51BF-E0C3-AED9
 TEST(BridgeTick, RefusesAQueuedRequestOnceTheSupplyIsGone)
 {
     ConnectedRig rig;
@@ -81,7 +81,7 @@ TEST(BridgeTick, RefusesAQueuedRequestOnceTheSupplyIsGone)
     EXPECT_TRUE(rig.log.empty());
 }
 
-// uses-cert: stamp GOLD 11ED-2489-5898-B2D0
+// uses-cert: stamp GOLD DB5D-EE0A-E9E3-8B5D
 TEST(BridgeTick, ClosesAnIdleBridgeWithNoRequest)
 {
     ConnectedRig rig;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F11D-B247-81FC-F36B
+// uses-cert: stamp-file GOLD 3B5A-86E9-3BF5-08A3
 /// @file
 /// Host tests of the loudness and output mute commands through the task.
 
@@ -23,7 +23,7 @@ using dsp::test::wordsOf;
 
 /// Off holds the loudness at the word the program ships, and a volume
 /// change does not touch it.
-// uses-cert: stamp GOLD 731C-92DE-C04C-4E00
+// uses-cert: stamp GOLD 825F-3859-97DF-AEFF
 TEST(SoundCommand, LoudnessOffStaysFlatAcrossVolumeChanges)
 {
     TaskBench bench;
@@ -35,7 +35,7 @@ TEST(SoundCommand, LoudnessOffStaysFlatAcrossVolumeChanges)
 }
 
 /// On again, the loudness follows the volume the chip holds.
-// uses-cert: stamp GOLD A860-BAB7-AF28-1E25
+// uses-cert: stamp GOLD 7D35-EE7D-EBEA-B5AB
 TEST(SoundCommand, LoudnessOnFollowsTheVolume)
 {
     TaskBench bench;
@@ -48,7 +48,7 @@ TEST(SoundCommand, LoudnessOnFollowsTheVolume)
 
 /// The output mute closes and opens the two Bluetooth cells and leaves the
 /// volume alone.
-// uses-cert: stamp GOLD C684-19FA-64EA-FA2C
+// uses-cert: stamp GOLD D448-73F1-07B8-EB5F
 TEST(SoundCommand, OutputMuteLeavesTheVolume)
 {
     TaskBench bench;
@@ -63,7 +63,7 @@ TEST(SoundCommand, OutputMuteLeavesTheVolume)
 }
 
 /// A stopped core refuses both and nothing is written.
-// uses-cert: stamp GOLD 961F-55A8-8BA2-B2DC
+// uses-cert: stamp GOLD 4E9E-2BE1-84AB-C970
 TEST(SoundCommand, StoppedCoreWritesNothing)
 {
     TaskBench bench;

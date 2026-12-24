@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 22CB-5940-948A-9A8D
+// uses-cert: stamp-file GOLD B26A-3700-E3FB-00D9
 /// @file
 /// A fake of the SigmaStudio+ bridge service.
 #pragma once
@@ -12,7 +12,7 @@
 namespace api_test {
 
 /// Records every opening and closing.
-// uses-cert: stamp GOLD 3523-2A1E-422A-FB2A
+// uses-cert: stamp GOLD F65C-6796-CD96-CF62
 class FakeSigmaBridge final : public dsp::ISigmaBridge {
 public:
     /// Refusal every opening answers, when set.
@@ -23,7 +23,7 @@ public:
     int closings = 0;
 
     /// Records the opening.
-    // uses-cert: stamp GOLD 0238-C0E1-B581-94EB
+    // uses-cert: stamp GOLD 78DB-671B-53CE-57E6
     std::expected<void, dsp::BridgeError> open(
         const platform::ExplicitCommand&,
         const dsp::BridgeOpenRequest& request) override
@@ -36,11 +36,11 @@ public:
     }
 
     /// Records the closing.
-    // uses-cert: stamp GOLD B576-ECC2-BF70-6D6E
+    // uses-cert: stamp GOLD 2925-AC7F-29B7-0267
     void close(const platform::ExplicitCommand&) override { ++closings; }
 
     /// A closed bridge.
-    // uses-cert: stamp GOLD 5C20-5525-9C2D-3C21
+    // uses-cert: stamp GOLD 6C77-499B-AC2B-B849
     [[nodiscard]] dsp::BridgeStatusView status() const override { return {}; }
 };
 

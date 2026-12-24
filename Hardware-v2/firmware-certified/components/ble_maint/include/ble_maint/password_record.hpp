@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 40F8-2414-AB15-D0B9
+// uses-cert: stamp-file GOLD 742B-84D6-388E-8885
 /// @file
 /// Record of the maintenance password: the SRP salt and verifier, stored as
 /// one record.
@@ -33,7 +33,7 @@ enum class RecordError {
 
 /// Salted hash of the maintenance password, used only to check the current
 /// password when it is changed. It is PBKDF2-HMAC-SHA256 with a random salt.
-// uses-cert: stamp GOLD 50AF-A51C-598C-7443
+// uses-cert: stamp GOLD 3159-5F41-1B44-0A36
 struct PasswordHash {
     /// Random salt of the hash, never reused.
     std::array<std::uint8_t, kHashSaltBytes> salt;
@@ -47,7 +47,7 @@ struct PasswordHash {
 /// verifier for the Bluetooth link, and the salted hash that checks the
 /// current password. It is valid by construction: the salt has its exact size
 /// and the verifier is never empty nor larger than kSrpVerifierMaxBytes.
-// uses-cert: stamp GOLD CA61-0D82-FB4C-5EE4
+// uses-cert: stamp GOLD 2ADF-5832-E270-820E
 class PasswordRecord {
 public:
     /// Reads a stored record of version 3 or 2, refusing it when its layout,

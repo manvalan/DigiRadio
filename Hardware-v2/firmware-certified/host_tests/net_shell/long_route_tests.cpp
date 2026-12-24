@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F73D-9AA5-D059-EB8F
+// uses-cert: stamp-file GOLD FDBB-E0B0-0C95-B336
 /// @file
 /// The long route over the long worker: refusals, busy worker, closed
 /// client, deadline and the release of every held request.
@@ -24,7 +24,7 @@ using boot::HttpStatus;
 using boot_shell_test::FakeHttpExchange;
 
 /// The route and the worker over their fakes; no task runs by itself.
-// uses-cert: stamp GOLD FB26-5A94-C1C6-5B2A
+// uses-cert: stamp GOLD 0BEA-83F2-6517-AE69
 class LongRouteRig : public ::testing::Test {
 protected:
     boot_shell_test::FakeEspTaskApi tasks;
@@ -37,7 +37,7 @@ protected:
                                net_shell_test::kLongRow};
 
     /// Delivers a request with the body and returns the exchange.
-    // uses-cert: stamp GOLD CD24-5C56-4045-5122
+    // uses-cert: stamp GOLD E282-BEC0-0B5B-06CC
     FakeHttpExchange send(std::string body = "{}")
     {
         FakeHttpExchange exchange{std::move(body)};
@@ -47,10 +47,10 @@ protected:
 };
 
 /// The same rig with the worker running on a thread of its own.
-// uses-cert: stamp GOLD 8249-0F9C-441D-08B0
+// uses-cert: stamp GOLD 216C-CB55-2CD9-FAD4
 class RunningLongRoute : public LongRouteRig {
 protected:
-    // uses-cert: stamp GOLD 7EA5-4C8A-77DF-D545
+    // uses-cert: stamp GOLD D788-DCE8-C4C5-8A85
     ~RunningLongRoute() override
     {
         run.stop();
@@ -62,7 +62,7 @@ private:
     std::thread thread_{[this] { worker.run(); }};
 };
 
-// uses-cert: stamp GOLD FA6F-6E18-1120-3524
+// uses-cert: stamp GOLD 6568-0A67-1008-D21D
 TEST_F(LongRouteRig, TheTaskHasItsOwnStack)
 {
     ASSERT_TRUE(worker.start());
@@ -72,7 +72,7 @@ TEST_F(LongRouteRig, TheTaskHasItsOwnStack)
     EXPECT_STREQ(tasks.started()->name, net_shell::kLongTaskName);
 }
 
-// uses-cert: stamp GOLD 2A81-4DCB-56A8-7EEF
+// uses-cert: stamp GOLD 4CD6-419D-F88F-9D08
 TEST_F(LongRouteRig, ATaskThatCanNotStartIsReported)
 {
     tasks.failWith(boot_shell::kEspFail);
@@ -83,7 +83,7 @@ TEST_F(LongRouteRig, ATaskThatCanNotStartIsReported)
     EXPECT_EQ(started.error(), boot::BootError::TaskStartFailed);
 }
 
-// uses-cert: stamp GOLD FDD5-FEAB-A92A-79F4
+// uses-cert: stamp GOLD 14BA-51C6-BFA8-7F7A
 TEST_F(LongRouteRig, ARefusalIsAnsweredAtOnceWithoutTheWorker)
 {
     for (const HttpStatus status :
@@ -98,7 +98,7 @@ TEST_F(LongRouteRig, ARefusalIsAnsweredAtOnceWithoutTheWorker)
     EXPECT_TRUE(deferring.held.empty());
 }
 
-// uses-cert: stamp GOLD 5C1D-A76E-0610-0941
+// uses-cert: stamp GOLD B8B8-8551-482D-E1C5
 TEST_F(LongRouteRig, ABodyOverTheLimitOfTheRowIsRefusedAtOnce)
 {
     const std::size_t limit = net_shell_test::kLongRow.maxBody.value();
@@ -110,7 +110,7 @@ TEST_F(LongRouteRig, ABodyOverTheLimitOfTheRowIsRefusedAtOnce)
     EXPECT_TRUE(deferring.held.empty());
 }
 
-// uses-cert: stamp GOLD 133E-6886-7D1F-87A9
+// uses-cert: stamp GOLD 3961-E4F4-1554-1C1E
 TEST_F(LongRouteRig, ARequestThatCanNotBeHeldIsUnavailable)
 {
     deferring.failing = true;
@@ -121,7 +121,7 @@ TEST_F(LongRouteRig, ARequestThatCanNotBeHeldIsUnavailable)
               static_cast<std::uint16_t>(HttpStatus::ServiceUnavailable));
 }
 
-// uses-cert: stamp GOLD E929-7D68-8A12-BE73
+// uses-cert: stamp GOLD 85EF-E0A5-B62F-3D8E
 TEST_F(LongRouteRig, ASecondWorkIsBusyWhileTheFirstOneIsNotDone)
 {
     const FakeHttpExchange first = send();
@@ -137,7 +137,7 @@ TEST_F(LongRouteRig, ASecondWorkIsBusyWhileTheFirstOneIsNotDone)
     EXPECT_EQ(second.state.replyStatus, 0);
 }
 
-// uses-cert: stamp GOLD 6E7B-0732-26E2-EF1A
+// uses-cert: stamp GOLD 4EBD-AF49-338E-C3F3
 TEST_F(RunningLongRoute, TheWorkerAnswersAndReleases)
 {
     const FakeHttpExchange exchange = send("{\"a\":1}");
@@ -150,7 +150,7 @@ TEST_F(RunningLongRoute, TheWorkerAnswersAndReleases)
     EXPECT_EQ(deferring.held.front().releases, 1);
 }
 
-// uses-cert: stamp GOLD 3489-A23B-2BB2-50BD
+// uses-cert: stamp GOLD 346B-E5B4-7E81-5336
 TEST_F(RunningLongRoute, AnOperationPastItsDeadlineAnswersTimeout)
 {
     endpoint.port.needs = api::kWifiScanDeadline + core::Delay<core::ms>{1};
@@ -164,7 +164,7 @@ TEST_F(RunningLongRoute, AnOperationPastItsDeadlineAnswersTimeout)
     EXPECT_EQ(deferring.held.front().releases, 1);
 }
 
-// uses-cert: stamp GOLD DAD7-5FF7-40F6-F571
+// uses-cert: stamp GOLD 55E2-F4E8-5700-5F37
 TEST_F(RunningLongRoute, AClosedClientIsReleasedAndTheWorkerIsFree)
 {
     deferring.client = net_shell_test::Client::Gone;
@@ -181,7 +181,7 @@ TEST_F(RunningLongRoute, AClosedClientIsReleasedAndTheWorkerIsFree)
     EXPECT_EQ(deferring.held.back().answer->status, HttpStatus::Ok);
 }
 
-// uses-cert: stamp GOLD 6F19-E143-BEF6-643D
+// uses-cert: stamp GOLD 4C50-9E90-00F8-0C41
 TEST_F(RunningLongRoute, EveryHeldRequestIsReleasedOnceUnderLoad)
 {
     for (int round = 0; round < net_shell_test::kStormRequests; ++round) {
@@ -197,13 +197,13 @@ TEST_F(RunningLongRoute, EveryHeldRequestIsReleasedOnceUnderLoad)
     }
 }
 
-// uses-cert: stamp GOLD 874E-0C62-E214-15DF
+// uses-cert: stamp GOLD 9406-3B94-4675-C424
 TEST_F(LongRouteRig, IsNotServingBeforeAnyRequest)
 {
     EXPECT_FALSE(route.served());
 }
 
-// uses-cert: stamp GOLD 673B-C4E3-274A-C9D5
+// uses-cert: stamp GOLD 7FB5-C04B-66EE-F07D
 TEST_F(LongRouteRig, ARefusalSentAtOnceCountsAsServed)
 {
     endpoint.refused = boot::HttpResponse{HttpStatus::Forbidden, "{}"};
@@ -213,7 +213,7 @@ TEST_F(LongRouteRig, ARefusalSentAtOnceCountsAsServed)
     EXPECT_TRUE(route.served());
 }
 
-// uses-cert: stamp GOLD 8407-03D7-DEDF-E258
+// uses-cert: stamp GOLD A2BB-4217-8259-3AFA
 TEST_F(LongRouteRig, ARequestHandedToTheWorkerCountsAsServed)
 {
     send();

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3C16-239C-153B-F084
+// uses-cert: stamp-file GOLD 8AB7-672A-E7F8-94CC
 /// @file
 /// Interface of the I2C bus as the board drivers use it.
 #pragma once
@@ -16,7 +16,7 @@ namespace platform {
 
 /// One write followed by one read to the same device. The request goes
 /// out first, then the reply is filled from the device.
-// uses-cert: stamp GOLD 7B95-214D-3279-F51F
+// uses-cert: stamp GOLD D746-05F4-809B-9561
 struct I2cExchange {
     /// Address of the device on the bus.
     core::I2cAddress address;
@@ -29,7 +29,7 @@ struct I2cExchange {
 };
 
 /// The I2C bus shared by the board drivers. Every call is one transfer.
-// uses-cert: stamp GOLD 4E3E-CB1F-F1E4-EA17
+// uses-cert: stamp GOLD 81FF-E851-7A27-FE63
 class II2cBus {
 public:
     /// Lets the concrete bus release its resources.

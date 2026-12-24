@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CBF0-E393-3EF9-61C9
+// uses-cert: stamp-file GOLD 0BC6-677F-3AFB-F150
 /// @file
 /// Service of the maintenance BLE: starts the link when a password is stored
 /// and follows the Wi-Fi link with the advertising.
@@ -22,7 +22,7 @@
 namespace ble_maint {
 
 /// What the service works with. Every member must outlive the service.
-// uses-cert: stamp GOLD A1DC-F5E8-7855-B242
+// uses-cert: stamp GOLD B366-0C99-43E5-3C5A
 struct BleServiceParts {
     /// Where the password record is kept.
     const IPasswordStore& store;
@@ -49,7 +49,7 @@ using BleState = boot::BleStatus;
 /// or to advertise is published as TransportFailed, stopped, and tried again
 /// after a growing wait. The failures in a row are counted in the status cell,
 /// until the stack advertises again.
-// uses-cert: stamp GOLD CBE3-816F-927C-6BF5
+// uses-cert: stamp GOLD 06A4-E72A-3C13-7047
 class BleService final : public core::IPeriodic {
 public:
     /// Works with the given parts.

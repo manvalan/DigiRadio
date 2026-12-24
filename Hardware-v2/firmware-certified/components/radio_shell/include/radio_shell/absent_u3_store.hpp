@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8CEB-BC4C-E330-1F13
+// uses-cert: stamp-file GOLD D366-ADC8-7438-40E9
 /// @file
 /// The image file on U3 of an image built without the filesystem.
 #pragma once
@@ -14,7 +14,7 @@ namespace radio_shell {
 
 /// No volume is ever mounted: every boot uses the internal store and says
 /// not_mounted. It reads nothing.
-// uses-cert: stamp GOLD 7FAA-7840-D7CF-E3E0
+// uses-cert: stamp GOLD 497A-2115-D030-881E
 class AbsentU3Store final : public radio::IU3Store {
 public:
     /// Bus: there is nothing to read.

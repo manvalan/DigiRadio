@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DFDE-F682-490F-8D4F
+// uses-cert: stamp-file GOLD 1E0F-9CA5-2F6B-8F19
 /// @file
 /// Fake roaming seam of the boot-shell tests, driven by a state the test owns.
 #pragma once
@@ -13,7 +13,7 @@
 namespace boot_shell_test {
 
 /// Everything the tests set and read on the fake roaming seam.
-// uses-cert: stamp GOLD 06CD-7084-61B2-2560
+// uses-cert: stamp GOLD 0F26-B2F9-73FF-B716
 struct RoamingState {
     /// The link the seam reports.
     std::optional<boot::LinkInfo> link;
@@ -32,14 +32,14 @@ struct RoamingState {
 };
 
 /// Roaming seam backed by a RoamingState.
-// uses-cert: stamp GOLD 68F5-F7EE-3532-2F31
+// uses-cert: stamp GOLD EB55-FC46-9299-3607
 class FakeEspRoamingApi final : public boot_shell::IEspRoamingApi {
 public:
     /// The state the test sets and reads.
     RoamingState state;
 
     /// The state's link.
-    // uses-cert: stamp GOLD 3C40-1EE8-89A4-B910
+    // uses-cert: stamp GOLD 3268-315C-F492-947F
     [[nodiscard]] std::optional<boot::LinkInfo> linkInfo() const override
     {
         return state.link;
@@ -47,14 +47,14 @@ public:
 
     /// The state's nodes, or its scan code.
     [[nodiscard]] boot_shell::EspResult<std::vector<boot::ApCandidate>>
-    // uses-cert: stamp GOLD BC14-469E-DB4A-B0B9
+    // uses-cert: stamp GOLD 902E-DF36-D0E5-6ECB
     scanJoinedNetwork() override
     {
         return boot_shell::valueOf(state.scanCode, state.nodes);
     }
 
     /// Records the node, or returns the state's join code.
-    // uses-cert: stamp GOLD 23E0-6F0E-E423-E724
+    // uses-cert: stamp GOLD 3607-72F5-718B-2CF9
     [[nodiscard]] boot_shell::EspResult<void> joinNode(
         const boot::Bssid& bssid) override
     {
@@ -63,7 +63,7 @@ public:
     }
 
     /// Counts the release, or returns the state's release code.
-    // uses-cert: stamp GOLD D213-F5DF-A947-93CE
+    // uses-cert: stamp GOLD 208E-2B27-9156-0C5A
     [[nodiscard]] boot_shell::EspResult<void> releaseNode() override
     {
         ++state.releases;

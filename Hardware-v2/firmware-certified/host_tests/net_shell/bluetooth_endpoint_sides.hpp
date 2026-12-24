@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5ECD-45AE-ABCA-8602
+// uses-cert: stamp-file GOLD B97B-EF31-A5B1-36B1
 /// @file
 /// The Bluetooth endpoints over their fake ports, for the ApiServer tests.
 #pragma once
@@ -15,7 +15,7 @@
 namespace net_shell_test {
 
 /// The fake Bluetooth ports.
-// uses-cert: stamp GOLD F70C-8925-61F2-920B
+// uses-cert: stamp GOLD 0DCA-7A59-BCB4-F8E2
 struct BluetoothFakes {
     api_test::FakeBluetoothState state;
     api_test::FakeSpeakerStore store;
@@ -24,9 +24,9 @@ struct BluetoothFakes {
 };
 
 /// The endpoints of the Bluetooth commands over the fake module.
-// uses-cert: stamp GOLD C077-1774-6B19-0E64
+// uses-cert: stamp GOLD B6D5-F68F-50D0-1A42
 struct BluetoothDrive {
-    // uses-cert: stamp GOLD D154-F9CF-B2BE-86A2
+    // uses-cert: stamp GOLD 2E2B-3325-FBBF-0110
     BluetoothDrive(BluetoothFakes& fakes, const api::ICommandGate& gate)
         : pair(fakes.control, gate, api::BtAction::Pair),
           pairStop(fakes.control, gate, api::BtAction::StopPairing),
@@ -41,7 +41,7 @@ struct BluetoothDrive {
     api::AutoReconnectEndpoint attempts;
 
     /// The references the server takes.
-    // uses-cert: stamp GOLD ED17-61A5-D5C8-1B96
+    // uses-cert: stamp GOLD F76A-FAF8-811F-BA7D
     net_shell::BluetoothCommandEndpoints all()
     {
         return {pair, pairStop, disconnect, attempts};
@@ -49,9 +49,9 @@ struct BluetoothDrive {
 };
 
 /// The long Bluetooth endpoints over the fake module and discovery.
-// uses-cert: stamp GOLD 8274-B858-5EE6-F592
+// uses-cert: stamp GOLD 02C6-CC2E-C58E-9885
 struct BluetoothLongSide {
-    // uses-cert: stamp GOLD AE0A-1CB2-12A1-5BAC
+    // uses-cert: stamp GOLD D9C2-A1C2-F070-671C
     BluetoothLongSide(BluetoothFakes& fakes, const api::ICommandGate& gate)
         : on(fakes.control, gate, api::BtPower::On),
           off(fakes.control, gate, api::BtPower::Off),
@@ -67,7 +67,7 @@ struct BluetoothLongSide {
     api::BluetoothReconnectEndpoint reconnect;
 
     /// The references the server takes.
-    // uses-cert: stamp GOLD 4405-8F18-B6C8-CC77
+    // uses-cert: stamp GOLD B970-8331-0B59-38D4
     net_shell::BluetoothLongEndpoints all()
     {
         return {on, off, scan, connect, reconnect};
@@ -75,9 +75,9 @@ struct BluetoothLongSide {
 };
 
 /// The Bluetooth endpoints over their fake ports.
-// uses-cert: stamp GOLD A08E-9A1A-BBBA-7C7D
+// uses-cert: stamp GOLD DDB8-D8F5-1061-4F7E
 struct BluetoothSide {
-    // uses-cert: stamp GOLD D642-ECE9-9FBA-0258
+    // uses-cert: stamp GOLD 5C00-AEA2-1DCE-8100
     explicit BluetoothSide(const api::ICommandGate& gate)
         : status(fakes.state, gate), paired(fakes.state, gate),
           codec(fakes.state, fakes.control, gate),
@@ -94,7 +94,7 @@ struct BluetoothSide {
     BluetoothLongSide longs;
 
     /// The references the server takes.
-    // uses-cert: stamp GOLD 94F2-A25F-038E-75CD
+    // uses-cert: stamp GOLD 8AE6-5EFF-93ED-2E41
     net_shell::BluetoothApiEndpoints all()
     {
         return {status, paired, codec, speaker, drive.all()};

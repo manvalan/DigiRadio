@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 79FA-AB1B-CBF6-594B
+// uses-cert: stamp-file GOLD 179D-BE9D-CF98-8092
 /// @file
 /// Port for one SPI transaction with the self boot EEPROM U14.
 #pragma once
@@ -13,7 +13,7 @@ namespace dsp {
 
 /// Transactions with U14. It can only ask and listen: nothing in it sends
 /// data to be stored.
-// uses-cert: stamp GOLD C388-983E-0819-558D
+// uses-cert: stamp GOLD A1A8-0E7C-84F9-FC13
 class IU14Link {
 public:
     /// Lets the concrete link release its resources.

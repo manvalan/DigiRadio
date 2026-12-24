@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 23EE-5019-B2F2-F602
+// uses-cert: stamp-file GOLD 4A85-06FE-12B6-DDDA
 /// @file
 /// First fill of the image file on U3 from the internal store.
 #pragma once
@@ -35,7 +35,7 @@ enum class MirrorOutcome : std::uint8_t {
 /// Copies the bytes of the valid internal store, header first, into the
 /// image file on U3, once per boot, on the fs task. The internal store is
 /// only read.
-// uses-cert: stamp GOLD 0234-D623-109B-74F9
+// uses-cert: stamp GOLD 983D-EDF3-26F4-CAB5
 class ImageMirror final {
 public:
     /// The internal store must outlive the mirror.

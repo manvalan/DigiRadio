@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 86E8-854E-D040-19C2
+// uses-cert: stamp-file GOLD 0B81-36FB-9B10-6516
 /// @file
 /// Values that the tuner host tests use, from AN649 and the legacy driver.
 #pragma once

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 672C-47E1-6D59-33BF
+// uses-cert: stamp-file GOLD 0C19-E2CC-C25E-782B
 /// @file
 /// The radio: one owner of the chip that takes commands and publishes its
 /// health.
@@ -25,7 +25,7 @@
 namespace radio {
 
 /// How a command went, with the health right after it.
-// uses-cert: stamp GOLD 2B11-BC80-4BED-A462
+// uses-cert: stamp GOLD 1CF2-B4BB-F1FC-CB5A
 struct CommandStatus {
     /// Ok, or why the command failed.
     RadioStatus outcome;
@@ -39,7 +39,7 @@ struct CommandStatus {
 /// handle() on one task only; health() and brief() may be called from any
 /// task. About 7 KB with the tuners: keep it static. It never powers the
 /// analog side.
-// uses-cert: stamp GOLD 2003-2687-3F91-1098
+// uses-cert: stamp GOLD 124B-D68F-6DFB-3CEE
 class RadioService final
     : public IRadioHealthSource, public IRadioBriefState {
 public:

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F238-156C-67DB-729E
+// uses-cert: stamp-file GOLD 4095-67E0-FF5D-375C
 /// @file
 /// Fixture of the host tests of the maintenance service: the service over
 /// fakes, and what the tests watch.
@@ -39,7 +39,7 @@ inline constexpr char kPassword[] = "fake-first-password";
 
 /// What the tests watch besides the transport: how many checks of the record
 /// ran, and the state the service published.
-// uses-cert: stamp GOLD 6C22-FFCE-FB1F-E72D
+// uses-cert: stamp GOLD B648-026F-3142-35A8
 struct Observed {
     /// Checks of the record the test has made due so far.
     std::uint32_t checks = 0;
@@ -53,7 +53,7 @@ struct Observed {
 
 /// Fixture: a service over a store that the test fills, a fake transport and
 /// a fake link.
-// uses-cert: stamp GOLD 9133-3C5C-AADB-9631
+// uses-cert: stamp GOLD 99AB-0CD4-1328-0AD6
 class ServiceFixture : public ::testing::Test {
 protected:
     PasswordRig rig_;
@@ -67,14 +67,14 @@ protected:
     Observed observed_;
 
     /// Ticks at the time of the next check of the record.
-    // uses-cert: stamp GOLD 4B07-B14B-B5DC-1F9D
+    // uses-cert: stamp GOLD AE8A-A633-A1E9-AB38
     void nextCheck()
     {
         service_.tick(at(ble_maint::kBleRecheck * ++observed_.checks));
     }
 
     /// Wrong passwords enough to make the next sessions wait.
-    // uses-cert: stamp GOLD B0D3-6516-DA00-6744
+    // uses-cert: stamp GOLD C01F-ECC7-E844-508A
     void startAWait()
     {
         for (std::size_t index = 0;
@@ -85,7 +85,7 @@ protected:
 
     /// Ticks just before the wait is over, when nothing may be asked of the
     /// transport, then at its end, when one new start must be.
-    // uses-cert: stamp GOLD 7B11-F96B-2BB0-54BD
+    // uses-cert: stamp GOLD 6C64-588D-FCBD-A325
     void expectAttemptAfter(Delay from, Delay wait)
     {
         const std::size_t before = transportLog_.startAttempts;
@@ -96,7 +96,7 @@ protected:
     }
 
     /// The health card with the member of the record.
-    // uses-cert: stamp GOLD 6853-C71B-762B-9429
+    // uses-cert: stamp GOLD EC2D-E6F6-7A80-FC18
     std::string card() const
     {
         const auto list = std::to_array<const boot::IHealthSection*>(

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E78C-5B84-C726-D727
+// uses-cert: stamp-file GOLD 154F-51C1-C9EF-6703
 /// @file
 /// Host tests of the whole radio over fakes of the board.
 
@@ -24,7 +24,7 @@ constexpr core::Instant<core::ms> kBoot{core::Delay<core::ms>{0}};
 }  // namespace
 
 /// With the analog side off a turn of the task uses no line and no bus.
-// uses-cert: stamp GOLD 4D52-0714-0850-303C
+// uses-cert: stamp GOLD 6287-BBB7-0AD9-DFA6
 TEST(RadioStack, AnalogOffTouchesNothing)
 {
     RadioStackRig rig;
@@ -37,7 +37,7 @@ TEST(RadioStack, AnalogOffTouchesNothing)
 }
 
 /// The reading ports answer from what the radio left, sending nothing.
-// uses-cert: stamp GOLD A575-B47C-1AD1-9637
+// uses-cert: stamp GOLD A1E8-A88D-683B-879C
 TEST(RadioStack, ServesSignalAndSlidesWithNothingHeard)
 {
     const RadioStackRig rig;
@@ -48,7 +48,7 @@ TEST(RadioStack, ServesSignalAndSlidesWithNothingHeard)
 }
 
 /// Before anything is heard the RDS and its time are empty.
-// uses-cert: stamp GOLD F9DD-DA67-41D8-87AE
+// uses-cert: stamp GOLD F2FB-107C-2072-975F
 TEST(RadioStack, PublishesNoRdsAtStart)
 {
     const RadioStackRig rig;
@@ -59,7 +59,7 @@ TEST(RadioStack, PublishesNoRdsAtStart)
 
 /// Powered by a person, a boot selects SPI, opens the bus and drives the
 /// chip; a mute chip is left in reset.
-// uses-cert: stamp GOLD DD69-DC68-296F-4922
+// uses-cert: stamp GOLD EBA3-1EC0-1A2F-22EB
 TEST(RadioStack, BootsThroughTheGatedLines)
 {
     RadioStackRig rig;
@@ -77,7 +77,7 @@ TEST(RadioStack, BootsThroughTheGatedLines)
 }
 
 /// The task is supervised before it exists.
-// uses-cert: stamp GOLD EA75-442B-B0F7-FF6D
+// uses-cert: stamp GOLD 1975-DB08-32A0-5B9E
 TEST(RadioStack, StartRegistersTheHeartbeatAndCreatesTheTask)
 {
     RadioStackRig rig;
@@ -90,7 +90,7 @@ TEST(RadioStack, StartRegistersTheHeartbeatAndCreatesTheTask)
 }
 
 /// A task the system refuses is reported.
-// uses-cert: stamp GOLD 0C3F-84CC-3AB7-BFAD
+// uses-cert: stamp GOLD 06EE-718B-0A9C-7A4B
 TEST(RadioStack, StartReportsARefusedTask)
 {
     RadioStackRig rig;
@@ -99,7 +99,7 @@ TEST(RadioStack, StartReportsARefusedTask)
 }
 
 /// A heartbeat slot already taken is reported, and no task is made.
-// uses-cert: stamp GOLD C7FC-8674-DBC2-69D7
+// uses-cert: stamp GOLD 52C2-3BC3-C233-4231
 TEST(RadioStack, StartNeedsItsHeartbeatSlot)
 {
     RadioStackRig rig;
@@ -111,7 +111,7 @@ TEST(RadioStack, StartNeedsItsHeartbeatSlot)
 }
 
 /// The entry the system runs loops while asked to, then parks.
-// uses-cert: stamp GOLD 962D-5E6D-256D-8C69
+// uses-cert: stamp GOLD 7925-F458-7528-3768
 TEST(RadioStack, TheTaskEntryParksWhenTheLoopEnds)
 {
     RadioStackRig rig;
@@ -123,7 +123,7 @@ TEST(RadioStack, TheTaskEntryParksWhenTheLoopEnds)
 }
 
 /// The stack resolves the crystal from the records it is given.
-// uses-cert: stamp GOLD F4DC-934B-2F36-189B
+// uses-cert: stamp GOLD 0838-890E-6AA0-0501
 TEST(RadioStack, StartsFromTheLegacyRecordItIsGiven)
 {
     RadioStackRig rig;
@@ -137,7 +137,7 @@ TEST(RadioStack, StartsFromTheLegacyRecordItIsGiven)
 }
 
 /// The following port stores through the seam of the board.
-// uses-cert: stamp GOLD E6C4-2452-C6A9-C0CE
+// uses-cert: stamp GOLD 436B-4864-313E-9DC4
 TEST(RadioStack, ServesFollowingFromItsStore)
 {
     RadioStackRig rig;
@@ -152,7 +152,7 @@ TEST(RadioStack, ServesFollowingFromItsStore)
 }
 
 /// The stack starts on the internal copy, chosen by priority.
-// uses-cert: stamp GOLD 936F-8BF3-A60A-87F0
+// uses-cert: stamp GOLD 7264-CA16-8089-E7C8
 TEST(RadioStack, StartsOnTheInternalCopyOfTheImages)
 {
     const RadioStackRig rig;
@@ -163,7 +163,7 @@ TEST(RadioStack, StartsOnTheInternalCopyOfTheImages)
 }
 
 /// Before a boot the copy is chosen again, and still not read on U3.
-// uses-cert: stamp GOLD C6BC-3430-A7C7-AE86
+// uses-cert: stamp GOLD 3CB9-8FE2-BF7E-056C
 TEST(RadioStack, ChoosesTheCopyAgainBeforeABoot)
 {
     RadioStackRig rig;

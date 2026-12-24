@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AA16-22B5-890E-58DB
+// uses-cert: stamp-file GOLD D649-5C42-BF20-47B0
 /// @file
 /// Tests of the note of the restart after a failed rejection: bound to the
 /// running image, in the boot guard's NVS namespace only.
@@ -22,7 +22,7 @@ using boot::HistoryError;
 using boot::RejectRestartMade;
 
 /// Test fixture: a note over the fake NVS and app seams.
-// uses-cert: stamp GOLD E4E2-B6B2-720B-F27D
+// uses-cert: stamp GOLD 71D3-C171-206A-233C
 class RejectNoteTest : public ::testing::Test {
 public:
     /// NVS seam, which records the namespaces opened.
@@ -35,7 +35,7 @@ public:
     boot_shell::NvsRejectRestartNote note_{nvs_, app_};
 };
 
-// uses-cert: stamp GOLD 6E39-F360-2C8B-2819
+// uses-cert: stamp GOLD 6870-8747-777C-D848
 TEST_F(RejectNoteTest, NothingStoredIsNo)
 {
     EXPECT_EQ(note_.read(), RejectRestartMade::No);
@@ -43,14 +43,14 @@ TEST_F(RejectNoteTest, NothingStoredIsNo)
     EXPECT_EQ(note_.read(), RejectRestartMade::No);
 }
 
-// uses-cert: stamp GOLD A89C-2A05-487D-A171
+// uses-cert: stamp GOLD 4912-4738-C3F3-1781
 TEST_F(RejectNoteTest, ANoteOfAnotherLengthIsNo)
 {
     nvs_.state.faults.get = boot_shell::kEspErrNvsInvalidLength;
     EXPECT_EQ(note_.read(), RejectRestartMade::No);
 }
 
-// uses-cert: stamp GOLD 50F2-5FB7-D546-D5D6
+// uses-cert: stamp GOLD C1D3-5F4A-C838-C3F9
 TEST_F(RejectNoteTest, ARecordIsReadBackAndCommitted)
 {
     ASSERT_TRUE(note_.record().has_value());
@@ -58,7 +58,7 @@ TEST_F(RejectNoteTest, ARecordIsReadBackAndCommitted)
     EXPECT_EQ(nvs_.state.blobs.commits, 1);
 }
 
-// uses-cert: stamp GOLD DEEF-989D-A716-5609
+// uses-cert: stamp GOLD E47D-AC09-EB8A-3E2A
 TEST_F(RejectNoteTest, TheNoteOfAnotherImageIsNo)
 {
     ASSERT_TRUE(note_.record().has_value());
@@ -67,7 +67,7 @@ TEST_F(RejectNoteTest, TheNoteOfAnotherImageIsNo)
     EXPECT_EQ(note_.read(), RejectRestartMade::No);
 }
 
-// uses-cert: stamp GOLD DAAE-3101-84AA-49E2
+// uses-cert: stamp GOLD 4F4E-BF01-C5A2-9B1D
 TEST_F(RejectNoteTest, OnlyTheGuardNamespaceIsUsed)
 {
     ASSERT_TRUE(note_.record().has_value());
@@ -79,7 +79,7 @@ TEST_F(RejectNoteTest, OnlyTheGuardNamespaceIsUsed)
     EXPECT_TRUE(nvs_.state.openSessions.empty());
 }
 
-// uses-cert: stamp GOLD 6F2A-04E6-492C-49C6
+// uses-cert: stamp GOLD 0459-A161-68D4-010A
 TEST_F(RejectNoteTest, AFailedOpenOrReadIsReadFailed)
 {
     ASSERT_TRUE(note_.record().has_value());
@@ -89,7 +89,7 @@ TEST_F(RejectNoteTest, AFailedOpenOrReadIsReadFailed)
     EXPECT_EQ(note_.read(), std::unexpected(HistoryError::ReadFailed));
 }
 
-// uses-cert: stamp GOLD 10EF-966B-4229-5A0E
+// uses-cert: stamp GOLD D496-305E-681F-F1A2
 TEST_F(RejectNoteTest, AFailedStoreOrCommitIsWriteFailed)
 {
     nvs_.state.faults.setBlob = boot_shell_test::kEspErrNvsFailed;

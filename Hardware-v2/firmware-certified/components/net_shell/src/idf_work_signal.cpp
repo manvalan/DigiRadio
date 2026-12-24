@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8ACC-9FC4-87DD-7AEF
+// uses-cert: stamp-file GOLD A7D1-A238-993A-7F8E
 /// @file
 /// FreeRTOS forwarder of the work signal.
 
@@ -6,19 +6,19 @@
 
 namespace net_shell {
 
-// uses-cert: stamp GOLD 7043-4F3B-2C0B-3FA3
+// uses-cert: stamp GOLD CC46-62C1-D427-4416
 IdfWorkSignal::IdfWorkSignal() noexcept
     : handle_(xSemaphoreCreateBinaryStatic(&memory_))
 {
 }
 
-// uses-cert: stamp GOLD FE81-3598-E91F-FE36
+// uses-cert: stamp GOLD 715E-3DB9-B386-DCF1
 void IdfWorkSignal::raise()
 {
     static_cast<void>(xSemaphoreGive(handle_));
 }
 
-// uses-cert: stamp GOLD 5BE7-A742-EDA1-D353
+// uses-cert: stamp GOLD 9261-D5B5-5FB8-E29F
 void IdfWorkSignal::wait()
 {
     static_cast<void>(xSemaphoreTake(handle_, portMAX_DELAY));

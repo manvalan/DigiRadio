@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8F53-8E1A-408E-1E6D
+// uses-cert: stamp-file GOLD BD66-9D3D-7A20-24D1
 /// @file
 /// The two control pins of the BT1058 and the seam that drives them.
 #pragma once
@@ -24,7 +24,7 @@ enum class BtPinMode {
 };
 
 /// The processor side of the control pins, one call per change.
-// uses-cert: stamp GOLD 6A01-3667-951D-21BB
+// uses-cert: stamp GOLD A390-CEE8-4FDC-77CE
 class IBtPins {
 public:
     /// Lets the concrete pins release their resources.

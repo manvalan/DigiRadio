@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD E8C4-D450-E1BA-105E
+# uses-cert: stamp-file GOLD CE46-31E3-7D27-6735
 """Compares a generated source file with the committed one."""
 
 import export_reader
@@ -7,14 +7,14 @@ import export_reader
 STAMP_MARK = "uses-cert: stamp"
 
 
-# uses-cert: stamp GOLD E51D-3BE7-B8C0-1284
+# uses-cert: stamp GOLD 9003-41F3-6A4F-6DFC
 def _without_stamps(text):
     """Drops the certification stamp lines."""
     lines = text.splitlines()
     return [line for line in lines if STAMP_MARK not in line]
 
 
-# uses-cert: stamp GOLD F1C1-F1D8-6F00-193C
+# uses-cert: stamp GOLD 9C51-CE74-B25B-E142
 def require_equal(generated, committed):
     """Refuses a committed file that the export no longer gives."""
     found = committed.read_text(encoding="utf-8")

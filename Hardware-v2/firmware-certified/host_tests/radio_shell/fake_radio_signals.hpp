@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B9FC-0A6A-222C-F0C7
+// uses-cert: stamp-file GOLD 2561-BD3A-7BCE-4882
 /// @file
 /// Signals and clock that only the test moves.
 #pragma once
@@ -14,29 +14,29 @@ namespace radio_shell_test {
 
 /// A wait lets the whole time pass, after running what the test hooked in:
 /// the radio task acting while a caller sleeps.
-// uses-cert: stamp GOLD F8FA-842D-C516-0784
+// uses-cert: stamp GOLD 4D19-5BDB-13A3-6DBA
 class FakeRadioSignals final : public radio_shell::IRadioSignals,
                                public core::IMonotonicClock {
 public:
-    // uses-cert: stamp GOLD 69EE-5197-E78B-E71E
+    // uses-cert: stamp GOLD 34DB-4D0B-732C-B859
     void raiseWork() override { ++workRaised; }
 
-    // uses-cert: stamp GOLD 3463-5EEF-688A-3F26
+    // uses-cert: stamp GOLD FE4E-7E3C-8CF7-BCCA
     void waitWork(core::Delay<core::ms> most) override { pass(most); }
 
-    // uses-cert: stamp GOLD EA7D-6497-E457-2F8A
+    // uses-cert: stamp GOLD 44D0-6591-D5F0-2890
     void raiseReply(radio_shell::ReplySlot slot) override
     {
         replies.push_back(slot);
     }
 
-    // uses-cert: stamp GOLD FDB7-3F0B-E93C-3E77
+    // uses-cert: stamp GOLD C808-3278-FC3A-45F7
     void waitReply(radio_shell::ReplySlot, core::Delay<core::ms> most) override
     {
         pass(most);
     }
 
-    // uses-cert: stamp GOLD 9033-1A0A-F41E-5BAD
+    // uses-cert: stamp GOLD 8D98-2FB3-E0F9-97E6
     [[nodiscard]] core::Instant<core::ms> now() const override
     {
         return core::Instant<core::ms>{core::Delay<core::ms>{
@@ -53,7 +53,7 @@ public:
     std::function<void()> duringWait;
 
 private:
-    // uses-cert: stamp GOLD B1F1-E004-82C4-B0E4
+    // uses-cert: stamp GOLD 02DD-3F4A-E976-E154
     void pass(core::Delay<core::ms> most)
     {
         if (auto hook = std::exchange(duringWait, {})) {

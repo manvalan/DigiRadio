@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5742-C67A-B59A-93EF
+// uses-cert: stamp-file GOLD 226D-E4A6-8FC3-323B
 /// @file
 /// Result codes of the ESP-IDF I2S calls that the audio shell depends on.
 /// This file holds values only, so that every number has one name.

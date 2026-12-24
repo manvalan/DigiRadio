@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8F25-62CD-F76C-50D5
+// uses-cert: stamp-file GOLD 5F0A-5A1A-FD3B-7DC4
 /// @file
 /// Expected cells and words of the sound and path commands, repeated as
 /// literals on purpose.
@@ -93,7 +93,7 @@ constexpr std::size_t kLastPoint = 52;
 constexpr std::size_t kExtraWord = 53;
 
 /// Words at the first, last and extra places of a table.
-// uses-cert: stamp GOLD B096-94F3-6F08-F64F
+// uses-cert: stamp GOLD 41F7-D9D6-1758-E022
 struct CurveProbe {
     /// First point.
     std::int32_t first;

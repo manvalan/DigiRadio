@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8E82-F5B4-3709-38FB
+// uses-cert: stamp-file GOLD DD04-870D-59EB-B37F
 /// @file
 /// The radio service.
 
@@ -17,7 +17,7 @@ namespace radio {
 namespace {
 
 /// Whether the outcome says that the chip can no longer be talked to.
-// uses-cert: stamp GOLD 83C0-0023-5F06-0BC1
+// uses-cert: stamp GOLD 2FB3-BE4F-3CA4-8DE9
 bool isUnreachable(const RadioStatus& outcome)
 {
     return !outcome && (outcome.error() == RadioError::ChipMute ||
@@ -25,7 +25,7 @@ bool isUnreachable(const RadioStatus& outcome)
 }
 
 /// Whether a command leaves the last failure as it is when it works.
-// uses-cert: stamp GOLD F6CE-689B-B434-F0E9
+// uses-cert: stamp GOLD 84F7-B19D-F85B-949D
 bool isSideCommand(const RadioCommand& command)
 {
     return std::holds_alternative<command::Refresh>(command) ||
@@ -34,7 +34,7 @@ bool isSideCommand(const RadioCommand& command)
 }
 
 /// Whether the command of a user takes the radio from a scan.
-// uses-cert: stamp GOLD C7A2-BD20-26FA-B625
+// uses-cert: stamp GOLD 9B70-CDB3-2002-691B
 bool takesOver(const RadioCommand& command)
 {
     return !isScanCommand(command) && !isSideCommand(command);
@@ -42,7 +42,7 @@ bool takesOver(const RadioCommand& command)
 
 }  // namespace
 
-// uses-cert: stamp GOLD E4C9-9CC2-5999-B203
+// uses-cert: stamp GOLD D001-E5E9-E4A9-3616
 RadioService::RadioService(const RadioParts& parts)
     : window_(parts.window),
       alive_(parts.alive),
@@ -55,7 +55,7 @@ RadioService::RadioService(const RadioParts& parts)
     publish();
 }
 
-// uses-cert: stamp GOLD 0A03-0E91-313E-2C5A
+// uses-cert: stamp GOLD BF0D-6701-8A44-28BF
 CommandStatus RadioService::handle(const RadioCommand& command)
 {
     // A new power-on leaves a chip that knows nothing.
@@ -77,7 +77,7 @@ CommandStatus RadioService::handle(const RadioCommand& command)
     return {outcome, box_.health(), calibration};
 }
 
-// uses-cert: stamp GOLD 7AA8-A683-0744-4705
+// uses-cert: stamp GOLD 1F93-0EF0-B212-4C93
 RadioStatus RadioService::poll(IChipWork& work)
 {
     RadioStatus outcome = std::unexpected(RadioError::AnalogOff);
@@ -94,25 +94,25 @@ RadioStatus RadioService::poll(IChipWork& work)
     return outcome;
 }
 
-// uses-cert: stamp GOLD D6E5-ECC8-F164-A75E
+// uses-cert: stamp GOLD 0AAA-0D5F-8E84-992D
 RadioPublications RadioService::publications() const noexcept
 {
     return runner_.publications();
 }
 
-// uses-cert: stamp GOLD C519-0CB4-0D7E-645E
+// uses-cert: stamp GOLD 6FD2-BCC2-42B5-783F
 RadioHealth RadioService::health() const
 {
     return box_.health();
 }
 
-// uses-cert: stamp GOLD 1C43-7B36-02F2-118A
+// uses-cert: stamp GOLD 1B7A-FF4D-7EC9-D22C
 RadioBrief RadioService::brief() const
 {
     return box_.brief();
 }
 
-// uses-cert: stamp GOLD 6320-122F-2156-354E
+// uses-cert: stamp GOLD 2A13-9CD8-6B70-F361
 RadioStatus RadioService::gated(
     const RadioCommand& command,
     std::optional<CalibrationOutcome>& calibration)
@@ -137,7 +137,7 @@ RadioStatus RadioService::gated(
     return std::unexpected(RadioError::AnalogOff);
 }
 
-// uses-cert: stamp GOLD 2103-5314-7861-25DE
+// uses-cert: stamp GOLD 16E4-2335-C5F3-6C65
 RadioStatus RadioService::execute(
     const RadioCommand& command,
     std::optional<CalibrationOutcome>& calibration)
@@ -154,13 +154,13 @@ RadioStatus RadioService::execute(
     return runner_.run(command);
 }
 
-// uses-cert: stamp GOLD 6480-D39D-13E7-0B34
+// uses-cert: stamp GOLD BA4E-34CB-2E6F-2CD3
 ScanActivity RadioService::scanActivity() const noexcept
 {
     return operations_.activity();
 }
 
-// uses-cert: stamp GOLD CB51-FA56-B34C-5A4F
+// uses-cert: stamp GOLD EE3D-30BC-E446-5FDA
 void RadioService::forgetChip()
 {
     window_.open();
@@ -170,7 +170,7 @@ void RadioService::forgetChip()
     static_cast<void>(runner_.run(command::Shutdown{}));
 }
 
-// uses-cert: stamp GOLD D0EA-345B-0F54-EFAE
+// uses-cert: stamp GOLD 62FF-7F0A-FC8B-05E9
 void RadioService::forgetUnreachableChip(const RadioStatus& outcome)
 {
     RadioHealth readings{};
@@ -182,7 +182,7 @@ void RadioService::forgetUnreachableChip(const RadioStatus& outcome)
     }
 }
 
-// uses-cert: stamp GOLD C01A-E1AB-6475-D834
+// uses-cert: stamp GOLD 94A9-65CC-8249-8031
 void RadioService::publish()
 {
     RadioHealth readings{.analog = window_.isOn() ? AnalogSupply::On

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3CBB-A870-9014-6828
+// uses-cert: stamp-file GOLD 704F-6806-68E7-25AB
 /// @file
 /// JSON of the Wi-Fi routes.
 #pragma once

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A4FA-AD09-372F-CB4E
+// uses-cert: stamp-file GOLD C288-F811-145D-E935
 /// @file
 /// Carries out the calibration commands.
 #pragma once
@@ -15,7 +15,7 @@ namespace radio {
 
 /// The calibration on the radio task. The service calls it only when the
 /// chip may be used.
-// uses-cert: stamp GOLD 6C9A-2DC6-F8EA-18FC
+// uses-cert: stamp GOLD E34B-95E9-1133-B2DB
 class CrystalCalibrator {
 public:
     /// The hardware and the parts must outlive the calibrator.

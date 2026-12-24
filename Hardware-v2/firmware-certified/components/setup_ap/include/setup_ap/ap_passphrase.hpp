@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8B3D-8093-A823-A99B
+// uses-cert: stamp-file GOLD B90B-36B8-1E29-6059
 /// @file
 /// Passphrase of the access point.
 #pragma once
@@ -22,7 +22,7 @@ enum class ApPassphraseError : std::uint8_t {
 
 /// A WPA2 passphrase that is valid by construction, so an access point can
 /// never be opened without one.
-// uses-cert: stamp GOLD 04EF-18F2-559E-F720
+// uses-cert: stamp GOLD 7339-8A7B-35F3-A192
 class ApPassphrase {
 public:
     /// Copies the text into a secret when its length fits WPA2.

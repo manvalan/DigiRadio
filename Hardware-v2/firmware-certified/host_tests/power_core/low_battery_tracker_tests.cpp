@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7FD0-A038-D3BC-E50A
+// uses-cert: stamp-file GOLD 0108-524A-38C3-7BD5
 /// @file
 /// Host tests of the debounce and hysteresis of the low battery, and of
 /// when a power status counts at all.
@@ -16,10 +16,10 @@ using power::BatteryState;
 using power_test::kOneSecond;
 
 /// A tracker fed one sample a second.
-// uses-cert: stamp GOLD 973A-64C2-AD83-D0E3
+// uses-cert: stamp GOLD DF2D-FF3B-F8EA-94F9
 struct Fed {
     /// Feeds the sample for the seconds and keeps the last answer.
-    // uses-cert: stamp GOLD 7895-2D05-CA0D-A895
+    // uses-cert: stamp GOLD D882-E9ED-2005-98BB
     void run(const BatterySample& sample, int seconds)
     {
         for (int second = 0; second < seconds; ++second) {
@@ -30,7 +30,7 @@ struct Fed {
     }
 
     /// Feeds the sample for a whole debounce.
-    // uses-cert: stamp GOLD 0CB8-B01A-7C64-F79A
+    // uses-cert: stamp GOLD 4383-053B-662A-CA17
     void debounce(const BatterySample& sample)
     {
         run(sample, power_test::kSecondsBefore + 1);
@@ -42,7 +42,7 @@ struct Fed {
 };
 
 /// A status of a cell on the battery alone, with its gauge read.
-// uses-cert: stamp GOLD F857-ADD7-CD50-46BA
+// uses-cert: stamp GOLD 02C9-E2A0-0149-9DFD
 power::PowerStatus statusOf(std::optional<power::VbusPresence> vbus)
 {
     power::PowerStatus status;
@@ -56,7 +56,7 @@ power::PowerStatus statusOf(std::optional<power::VbusPresence> vbus)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 58F1-CFBC-062B-BFA8
+// uses-cert: stamp GOLD 8F7D-7FFC-985F-67F5
 TEST(LowBatteryTracker, WarnsAfterThirtySecondsAndNotBefore)
 {
     Fed fed;
@@ -66,7 +66,7 @@ TEST(LowBatteryTracker, WarnsAfterThirtySecondsAndNotBefore)
     EXPECT_EQ(fed.state, BatteryState::Low);
 }
 
-// uses-cert: stamp GOLD DA2E-DFE1-ECCC-08A2
+// uses-cert: stamp GOLD C70B-6C0B-CB6E-6E1F
 TEST(LowBatteryTracker, WarnsOnTheChargeAlone)
 {
     Fed fed;
@@ -74,7 +74,7 @@ TEST(LowBatteryTracker, WarnsOnTheChargeAlone)
     EXPECT_EQ(fed.state, BatteryState::Low);
 }
 
-// uses-cert: stamp GOLD 4E75-ED04-D989-3124
+// uses-cert: stamp GOLD B0FD-791F-7653-1B09
 TEST(LowBatteryTracker, DoesNotWarnAtTheVoltageItself)
 {
     Fed fed;
@@ -82,7 +82,7 @@ TEST(LowBatteryTracker, DoesNotWarnAtTheVoltageItself)
     EXPECT_EQ(fed.state, BatteryState::Normal);
 }
 
-// uses-cert: stamp GOLD FD5C-FC72-1B93-6999
+// uses-cert: stamp GOLD F3A5-C23A-87B2-4138
 TEST(LowBatteryTracker, IsCriticalOnTheVoltageOrTheCharge)
 {
     Fed onVoltage;
@@ -93,7 +93,7 @@ TEST(LowBatteryTracker, IsCriticalOnTheVoltageOrTheCharge)
     EXPECT_EQ(onCharge.state, BatteryState::Critical);
 }
 
-// uses-cert: stamp GOLD F51D-BFB5-7F9E-F947
+// uses-cert: stamp GOLD 1D46-93AB-C531-080D
 TEST(LowBatteryTracker, ForgetsADipOfTwentyNineSeconds)
 {
     Fed fed;
@@ -103,7 +103,7 @@ TEST(LowBatteryTracker, ForgetsADipOfTwentyNineSeconds)
     EXPECT_EQ(fed.state, BatteryState::Normal);
 }
 
-// uses-cert: stamp GOLD 81C6-050C-2494-B79C
+// uses-cert: stamp GOLD 1281-6406-8137-00BE
 TEST(LowBatteryTracker, ClearsOnlyBeyondTheMargins)
 {
     Fed fed;
@@ -116,7 +116,7 @@ TEST(LowBatteryTracker, ClearsOnlyBeyondTheMargins)
     EXPECT_EQ(fed.state, BatteryState::Normal);
 }
 
-// uses-cert: stamp GOLD ABD8-405E-42AC-2D05
+// uses-cert: stamp GOLD 358A-3FD2-B7B5-47DC
 TEST(LowBatteryTracker, IsUnknownWithoutAReadingAndRestartsTheDebounce)
 {
     Fed fed;
@@ -126,7 +126,7 @@ TEST(LowBatteryTracker, IsUnknownWithoutAReadingAndRestartsTheDebounce)
     EXPECT_EQ(fed.state, BatteryState::Normal);
 }
 
-// uses-cert: stamp GOLD 7231-9703-5117-1B69
+// uses-cert: stamp GOLD 9D6F-F50F-0691-76BC
 TEST(LowBatteryTracker, RemembersTheLevelAcrossAFailedReading)
 {
     Fed fed;
@@ -136,7 +136,7 @@ TEST(LowBatteryTracker, RemembersTheLevelAcrossAFailedReading)
     EXPECT_EQ(fed.state, BatteryState::Critical);
 }
 
-// uses-cert: stamp GOLD ED13-040B-0BEA-240B
+// uses-cert: stamp GOLD 1DD9-94E0-6144-5671
 TEST(BatteryWatch, CountsOnlyACellWithoutInput)
 {
     power::BatteryWatch watch;
@@ -150,7 +150,7 @@ TEST(BatteryWatch, CountsOnlyACellWithoutInput)
     EXPECT_EQ(watch.observe(absent, now), BatteryState::Normal);
 }
 
-// uses-cert: stamp GOLD 8EB6-E0E4-9265-4E78
+// uses-cert: stamp GOLD 7DDF-A66D-CA86-C119
 TEST(BatteryWatch, IsUnknownWithoutTheInputOrTheLevel)
 {
     power::BatteryWatch watch;

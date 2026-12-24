@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 66BF-8A16-949D-583C
+// uses-cert: stamp-file GOLD EECD-99FD-6B29-9F57
 /// @file
 /// In-memory fakes of the boot-path interfaces, shared by the host tests.
 #pragma once
@@ -23,22 +23,22 @@
 namespace fakes {
 
 /// Ordered record of the calls made on every fake, shared by one test.
-// uses-cert: stamp GOLD BDA6-BB5F-311C-53E2
+// uses-cert: stamp GOLD 9E5B-EF48-D13A-1301
 class CallLog {
 public:
     /// Appends one call, written as "component.method".
-    // uses-cert: stamp GOLD 3C98-C681-FD04-B03B
+    // uses-cert: stamp GOLD 3FE2-3E37-7FDB-F866
     void record(std::string_view call) { calls_.emplace_back(call); }
 
     /// Every call so far, in the order they happened.
-    // uses-cert: stamp GOLD B038-C74E-11DB-1A02
+    // uses-cert: stamp GOLD 0EF7-DEAE-75B7-4FA7
     [[nodiscard]] const std::vector<std::string>& calls() const noexcept
     {
         return calls_;
     }
 
     /// Number of calls equal to the given one.
-    // uses-cert: stamp GOLD 51BC-B4BB-7D29-B9D5
+    // uses-cert: stamp GOLD 9019-516B-0E9B-205E
     [[nodiscard]] std::size_t countOf(std::string_view call) const noexcept
     {
         std::size_t count = 0;
@@ -49,7 +49,7 @@ public:
     }
 
     /// Position of the first call equal to the given one, or npos.
-    // uses-cert: stamp GOLD 39FD-689F-A4C6-50E5
+    // uses-cert: stamp GOLD B553-D748-99D0-3883
     [[nodiscard]] std::size_t indexOf(std::string_view call) const noexcept
     {
         for (std::size_t index = 0; index < calls_.size(); ++index) {
@@ -65,31 +65,31 @@ private:
 };
 
 /// Reset history kept in memory, with switchable write failures.
-// uses-cert: stamp GOLD 1E62-D5DA-ADE6-FBD3
+// uses-cert: stamp GOLD 3964-0B11-C458-7B0C
 class FakeResetHistory : public boot::IResetHistory {
 public:
     /// Binds the history to the shared call log.
-    // uses-cert: stamp GOLD BA77-757D-F880-3DF2
+    // uses-cert: stamp GOLD 0488-40B6-1FFE-741F
     explicit FakeResetHistory(CallLog& log) noexcept : log_(log) {}
 
     /// Sets the cause of the reset that the next boot will see.
-    // uses-cert: stamp GOLD 2026-7743-AF8B-F830
+    // uses-cert: stamp GOLD B113-2AF8-16E2-5984
     void setLastReset(boot::ResetKind kind) noexcept { reset_ = kind; }
 
     /// Makes every later write of the counter fail.
-    // uses-cert: stamp GOLD A7B6-EE4A-11D9-1E78
+    // uses-cert: stamp GOLD 6F68-2F76-6E75-BB1A
     void failWrites() noexcept { writesFail_ = true; }
 
     /// Lets the writes succeed again.
-    // uses-cert: stamp GOLD C82B-ED59-8230-E759
+    // uses-cert: stamp GOLD 7457-9123-7788-DD93
     void restoreWrites() noexcept { writesFail_ = false; }
 
     /// Sets the abnormal-reset counter the boot starts with.
-    // uses-cert: stamp GOLD 3176-DFC2-1F46-8757
+    // uses-cert: stamp GOLD 850D-258C-2487-7196
     void setAbnormalCount(std::uint8_t count) noexcept { count_ = count; }
 
     /// Cause of the reset that started the current boot.
-    // uses-cert: stamp GOLD D526-D62C-006D-133B
+    // uses-cert: stamp GOLD 7DED-621B-F607-277A
     [[nodiscard]] boot::ResetKind lastReset() const noexcept override
     {
         log_.record("history.lastReset");
@@ -97,12 +97,12 @@ public:
     }
 
     /// Makes every later read of the counter fail.
-    // uses-cert: stamp GOLD 2A39-E797-27A1-7F89
+    // uses-cert: stamp GOLD B23E-1F09-2571-EDF1
     void failReads() noexcept { readsFail_ = true; }
 
     /// Abnormal resets in a row, as last stored, or a read failure.
     [[nodiscard]] std::expected<std::uint8_t, boot::HistoryError>
-    // uses-cert: stamp GOLD 7293-17B3-6326-FFF4
+    // uses-cert: stamp GOLD 6FA7-E155-847B-A85B
     abnormalCount() const noexcept override
     {
         if (readsFail_) {
@@ -112,7 +112,7 @@ public:
     }
 
     /// Stores the counter unless writes were set to fail.
-    // uses-cert: stamp GOLD 80D6-1DCB-91DF-2683
+    // uses-cert: stamp GOLD 6EE2-8B6C-9513-2010
     [[nodiscard]] std::expected<void, boot::HistoryError> storeAbnormalCount(
         std::uint8_t count) noexcept override
     {
@@ -132,16 +132,16 @@ private:
 };
 
 /// BOOT button that always reads the same level.
-// uses-cert: stamp GOLD C764-5FAE-28B7-DCA8
+// uses-cert: stamp GOLD 576A-13A7-23D8-BB2B
 class FakeButton : public boot::IButton {
 public:
     /// Binds the button to the log and to the level it always reads.
-    // uses-cert: stamp GOLD B6BC-7014-2B24-CCD7
+    // uses-cert: stamp GOLD 56DC-956D-D60F-605B
     FakeButton(CallLog& log, boot::ButtonLevel level) noexcept
         : log_(log), level_(level) {}
 
     /// Level of the button; every read is logged.
-    // uses-cert: stamp GOLD 0BE6-03F2-B96C-42CF
+    // uses-cert: stamp GOLD 5A95-12A5-757D-F3B2
     [[nodiscard]] boot::ButtonLevel read() const override
     {
         log_.record("button.read");
@@ -154,15 +154,15 @@ private:
 };
 
 /// Delay that records how long each wait lasts, without waiting.
-// uses-cert: stamp GOLD 2455-911D-0388-9DFA
+// uses-cert: stamp GOLD C392-4ECE-FB15-9564
 class FakeDelay : public boot::IDelay {
 public:
     /// Binds the delay to the shared call log.
-    // uses-cert: stamp GOLD 0A6F-0786-EF5B-D0C7
+    // uses-cert: stamp GOLD 912D-15F0-A0B0-F9A7
     explicit FakeDelay(CallLog& log) noexcept : log_(log) {}
 
     /// Records one wait; no time passes.
-    // uses-cert: stamp GOLD 5A7B-84F4-B20A-9D1D
+    // uses-cert: stamp GOLD CB33-43C2-B14C-BF99
     void wait(core::Delay<core::ms> duration) override
     {
         log_.record("delay.wait");
@@ -170,7 +170,7 @@ public:
     }
 
     /// Length of the last wait.
-    // uses-cert: stamp GOLD AC0C-945F-CB73-8FF5
+    // uses-cert: stamp GOLD B82D-0861-0E26-B866
     [[nodiscard]] core::Delay<core::ms> lastWait() const noexcept
     {
         return lastWait_;
@@ -182,7 +182,7 @@ private:
 };
 
 /// One OTA slot as the fake table describes it.
-// uses-cert: stamp GOLD 49EE-FF38-CC88-B777
+// uses-cert: stamp GOLD D231-F901-5E7A-FDE0
 struct FakeSlot {
     /// Content the slot reports.
     boot::SlotContent content = boot::SlotContent::Empty;
@@ -193,36 +193,36 @@ struct FakeSlot {
 };
 
 /// Slot table with scripted contents and read failures.
-// uses-cert: stamp GOLD 1BE7-859C-8334-9E62
+// uses-cert: stamp GOLD B9A0-BC1C-2B63-1484
 class FakeSlotTable : public boot::ISlotTable {
 public:
     /// Binds the table to the shared call log.
-    // uses-cert: stamp GOLD 995C-2C06-D59C-97BC
+    // uses-cert: stamp GOLD 8712-4799-B93D-49CD
     explicit FakeSlotTable(CallLog& log) noexcept : log_(log) {}
 
     /// Sets what a slot holds.
-    // uses-cert: stamp GOLD BA5C-5B71-9397-9C65
+    // uses-cert: stamp GOLD F127-26D2-4E6D-3CF4
     void setContent(std::uint8_t index, boot::SlotContent content) noexcept
     {
         slots_[index].content = content;
     }
 
     /// Makes every read of a slot fail.
-    // uses-cert: stamp GOLD 6991-28B8-B7C4-5602
+    // uses-cert: stamp GOLD BC63-5845-C2A7-DF30
     void failRead(std::uint8_t index) noexcept
     {
         slots_[index].readFails = true;
     }
 
     /// Makes the slot hold a different content from its next read on.
-    // uses-cert: stamp GOLD D587-670F-C533-5AC5
+    // uses-cert: stamp GOLD 3529-9054-DA3A-BA6B
     void changeAfterNextRead(std::uint8_t index, boot::SlotContent content)
     {
         slots_[index].nextContent = content;
     }
 
     /// Describes the slot; each read is logged.
-    // uses-cert: stamp GOLD 5CE3-B3F9-2782-D34E
+    // uses-cert: stamp GOLD CAC1-5FB8-374E-3F18
     [[nodiscard]] std::expected<boot::SlotInfo, boot::SlotError> describe(
         boot::SlotNumber number) override
     {
@@ -235,18 +235,18 @@ public:
     }
 
     /// Index of the slot the running image came from.
-    // uses-cert: stamp GOLD 3E95-7FA5-D257-CC5C
+    // uses-cert: stamp GOLD AAA6-1FDD-01F1-EAF4
     [[nodiscard]] boot::SlotNumber runningIndex() const override
     {
         return boot::SlotNumber{running_};
     }
 
     /// Makes the slot with the given index the running one.
-    // uses-cert: stamp GOLD 3E93-9297-8247-D433
+    // uses-cert: stamp GOLD 5B62-E1BF-0D95-EC0A
     void setRunning(std::uint8_t index) noexcept { running_ = index; }
 
 private:
-    // uses-cert: stamp GOLD 2BA0-96CA-6DE1-A8C5
+    // uses-cert: stamp GOLD 9FA1-5C57-78A1-BF98
     [[nodiscard]] std::expected<boot::SlotInfo, boot::SlotError> describeSlot(
         std::uint8_t index) noexcept
     {
@@ -271,7 +271,7 @@ private:
 
 /// Arranges the board as it is after a boot from the safe image: the safe
 /// image runs from slot 1 and slot 0 holds nothing.
-// uses-cert: stamp GOLD 5415-1BFA-E4E4-1DD4
+// uses-cert: stamp GOLD BFFE-C6E1-8444-F3A1
 inline void arrangeSafeRunning(FakeSlotTable& slots)
 {
     slots.setRunning(1);
@@ -281,7 +281,7 @@ inline void arrangeSafeRunning(FakeSlotTable& slots)
 
 /// Arranges the board with the production image running from slot 0 and the
 /// safe image idle in slot 1.
-// uses-cert: stamp GOLD 06FA-5DD0-6003-4133
+// uses-cert: stamp GOLD 8B20-2C5F-A9B5-C8A0
 inline void arrangeProductionRunningBesideSafe(FakeSlotTable& slots)
 {
     slots.setRunning(0);

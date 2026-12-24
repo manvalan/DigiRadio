@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8D71-3FE9-0568-7C3B
+// uses-cert: stamp-file GOLD 9224-EC82-FF52-CC32
 /// @file
 /// Exact text of the "store" member of the radio object.
 
@@ -15,7 +15,7 @@ namespace {
 using radio_health::renderStoreMember;
 
 /// A valid store with the synthetic images of the tests.
-// uses-cert: stamp GOLD F7C3-6B19-860B-1A67
+// uses-cert: stamp GOLD 81DF-C776-821D-1F8C
 radio::StoreReport validStore()
 {
     radio::StoreReport store{.state = radio::StoreState::Valid};
@@ -29,7 +29,7 @@ radio::StoreReport validStore()
 }
 
 /// The internal copy, in use by priority, with this store.
-// uses-cert: stamp GOLD 4204-5586-5D6A-2330
+// uses-cert: stamp GOLD 0D74-FD4F-F12B-9FCD
 radio::ImagesReport internalCopy(const radio::StoreReport& store)
 {
     return {radio::SourceChoice::internal(radio::FallbackReason::Priority),
@@ -39,7 +39,7 @@ radio::ImagesReport internalCopy(const radio::StoreReport& store)
 }  // namespace
 
 /// An absent store has nothing to say about its images.
-// uses-cert: stamp GOLD C6F1-74D8-D9F3-25B8
+// uses-cert: stamp GOLD 0F00-A474-93A4-5A16
 TEST(StoreMember, saysOnlyThatTheStoreIsAbsent)
 {
     EXPECT_EQ(renderStoreMember(internalCopy(radio::StoreReport{})),
@@ -48,7 +48,7 @@ TEST(StoreMember, saysOnlyThatTheStoreIsAbsent)
 }
 
 /// A valid store lists every image with its size and CRC.
-// uses-cert: stamp GOLD 61CC-E849-89EB-7AD3
+// uses-cert: stamp GOLD 9419-2711-9EC2-047B
 TEST(StoreMember, listsTheImagesOfAValidStore)
 {
     EXPECT_EQ(renderStoreMember(internalCopy(validStore())),
@@ -60,7 +60,7 @@ TEST(StoreMember, listsTheImagesOfAValidStore)
 }
 
 /// Only the image whose CRC differs is marked.
-// uses-cert: stamp GOLD E3D8-B207-8A26-9350
+// uses-cert: stamp GOLD E7BF-9D4D-AF1C-6870
 TEST(StoreMember, marksTheBadImageOnly)
 {
     radio::StoreReport store = validStore();
@@ -75,7 +75,7 @@ TEST(StoreMember, marksTheBadImageOnly)
 }
 
 /// The copy on U3 carries no reason.
-// uses-cert: stamp GOLD AB30-ED3F-00C8-49E3
+// uses-cert: stamp GOLD 09C2-F321-67F8-198E
 TEST(StoreMember, namesTheCopyOnU3WithoutAReason)
 {
     EXPECT_EQ(renderStoreMember({radio::SourceChoice::u3(), {}}),
@@ -83,7 +83,7 @@ TEST(StoreMember, namesTheCopyOnU3WithoutAReason)
 }
 
 /// Every reason has its name.
-// uses-cert: stamp GOLD 7234-DBE6-4AB0-E5D1
+// uses-cert: stamp GOLD 15E2-135F-3E49-9B8C
 TEST(StoreMember, namesWhyU3IsNotUsed)
 {
     const radio::ImagesReport notMounted{
