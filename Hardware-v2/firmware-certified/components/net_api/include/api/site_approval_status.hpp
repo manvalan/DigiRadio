@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EA2F-735C-340E-5504
+// uses-cert: stamp-file GOLD DE81-762C-5429-BA49
 /// @file
 /// Port that tells what the last read of the release site found.
 #pragma once
@@ -18,7 +18,9 @@ enum class SiteApprovalOutcome : std::uint8_t {
     /// The manifest could not be read.
     SiteUnreachable,
     /// What was read is not a manifest of this board and project.
-    ManifestInvalid
+    ManifestInvalid,
+    /// The manifest lists the image as released: tried by the owner.
+    Released
 };
 
 /// The last outcome. A read changes nothing.

@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 854B-16AE-B8A0-7109
+// uses-cert: stamp-file GOLD 533A-CDDC-47D2-0368
 /// @file
 /// Reads the manifest of a release, member by member.
 
 #include "api/release_manifest.hpp"
 
+#include <algorithm>
 #include <optional>
 #include <utility>
 
@@ -179,8 +180,62 @@ Parsed<std::vector<ImageDigest>> approvedOf(const JsonObject& object)
     return digestsOf(*list);
 }
 
+/// Whether every released digest is also approved.
+// uses-cert: stamp GOLD 0E0B-828A-889F-75BC
+bool allApproved(const std::vector<ImageDigest>& released,
+                 const std::vector<ImageDigest>& approved)
+{
+    return std::ranges::all_of(released, [&](const ImageDigest& digest) {
+        return std::ranges::find(approved, digest) != approved.end();
+    });
+}
+
+/// The released images: none without the member, which radios before it
+/// do not read either.
+// uses-cert: stamp GOLD 9169-3BAD-3059-DB5B
+Parsed<std::vector<ImageDigest>> releasedOf(
+    const JsonObject& object, const std::vector<ImageDigest>& approved)
+{
+    const auto list = object.array(keys::kReleased);
+    if (!list) {
+        if (list.error() == ApiError::MissingField) {
+            return std::vector<ImageDigest>{};
+        }
+        return std::unexpected(ManifestError::BadReleased);
+    }
+    const auto digests = digestsOf(*list);
+    if (!digests || !allApproved(*digests, approved)) {
+        return std::unexpected(ManifestError::BadReleased);
+    }
+    return *digests;
+}
+
+/// Both lists of digests.
+// uses-cert: stamp GOLD 827F-3D79-D090-0C0A
+struct DigestLists {
+    /// The approved images.
+    std::vector<ImageDigest> approved;
+    /// The released ones among them.
+    std::vector<ImageDigest> released;
+};
+
+/// The approved images, then the released ones among them.
+// uses-cert: stamp GOLD 57CA-693D-4DE0-D055
+Parsed<DigestLists> listsOf(const JsonObject& object)
+{
+    auto approved = approvedOf(object);
+    if (!approved) {
+        return std::unexpected(approved.error());
+    }
+    auto released = releasedOf(object, *approved);
+    if (!released) {
+        return std::unexpected(released.error());
+    }
+    return DigestLists{std::move(*approved), std::move(*released)};
+}
+
 /// Every member of the manifest, checked.
-// uses-cert: stamp GOLD 713C-9810-B04F-8A3F
+// uses-cert: stamp GOLD 536D-06E5-8E41-AF43
 Parsed<ReleaseManifest> manifestOf(const JsonObject& object)
 {
     const auto board = boardOfManifest(object);
@@ -195,8 +250,10 @@ Parsed<ReleaseManifest> manifestOf(const JsonObject& object)
     if (!notes) {
         return std::unexpected(reasonOf(notes.error()));
     }
-    return approvedOf(object).transform([&](auto approved) {
-        return ReleaseManifest{*board, *image, *notes, std::move(approved)};
+    return listsOf(object).transform([&](DigestLists lists) {
+        return ReleaseManifest{*board, *image, *notes,
+                               std::move(lists.approved),
+                               std::move(lists.released)};
     });
 }
 

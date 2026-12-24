@@ -80,6 +80,8 @@
     // mesh network may take minutes to give it its address again.
     returnWaitMs: 300000,
     secondsPerMinute: 60,
+    // The trial a version not yet tried by Michele asks.
+    trialHourS: 3600,
     // How often, and how long, the page asks the radio's own address for the
     // safe image after sending it there.
     probeMs: 3000,
@@ -866,10 +868,20 @@
       ` Mancano ${left} minuti di ascolto.` : "";
   }
 
+  // How long the trial wants, as the radio says: a version Michele already
+  // tried asks minutes, the others the hour.
+  function trialSpan(info) {
+    const required = info.trial_required_s;
+    return Number.isInteger(required) && required > 0 &&
+      required < DR.times.trialHourS ?
+      `per ${Math.ceil(required / DR.times.secondsPerMinute)} minuti` :
+      "per un'ora";
+  }
+
   // The one final screen of an update that arrived, read from the radio.
   const updated = (info) => ({ status: "updated",
     message: `Aggiornata alla versione ${info.version}. Lascia la radio ` +
-      `accesa su una stazione per un'ora.${minutesLeft(info)}` });
+      `accesa su una stazione ${trialSpan(info)}.${minutesLeft(info)}` });
 
   const silentRadio = "La radio non risponde. Controlla che sia accesa e " +
     "che il telefono sia sulla stessa rete Wi-Fi.";
@@ -1289,7 +1301,8 @@
   const DR = globalThis.DR || (globalThis.DR = {});
 
   const consentText = "Dopo l'aggiornamento lascia la radio accesa su una " +
-    "stazione per un'ora, senza staccare la spina.\nTieni questa pagina " +
+    "stazione per un'ora (pochi minuti se la versione è già stata " +
+    "provata), senza staccare la spina.\nTieni questa pagina " +
     "aperta fino alla fine: ci vogliono alcuni minuti.";
 
   const keepOpenText = "Non chiudere questa pagina e tieni lo schermo " +

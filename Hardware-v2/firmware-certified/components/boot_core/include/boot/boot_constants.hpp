@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C4DD-A4C1-9E76-8EF1
+// uses-cert: stamp-file GOLD 15FF-1F78-1A93-3B2C
 /// @file
 /// Timing and policy values of the boot path.
 #pragma once
@@ -55,6 +55,20 @@ constexpr core::Delay<core::s> kConfirmAnalogWindow{3600};
 
 static_assert(kConfirmAnalogWindow >= core::Delay<core::s>{3600},
               "the confirm window must be one hour with analog on");
+
+/// Shortest window a released image may ever have: one minute, the default
+/// of ESPHome (Ricerca 3, 24/12).
+constexpr core::Delay<core::s> kReleaseWindowFloor{60};
+
+/// Continuous time with the analog domain on before an image the owner has
+/// already tried may be confirmed: five minutes (Architetto, 24/12), so that
+/// the checks of the audio have run on this radio.
+constexpr core::Delay<core::s> kReleaseAnalogWindow{300};
+
+static_assert(kReleaseAnalogWindow >= kReleaseWindowFloor,
+              "the release window must leave the checks time to run");
+static_assert(kReleaseAnalogWindow < kConfirmAnalogWindow,
+              "a released image must not wait the hour of a trial");
 
 /// Uptime after which a safe image that is still missing fails its check:
 /// ten minutes, the time the safe image may take to be placed on the flash.

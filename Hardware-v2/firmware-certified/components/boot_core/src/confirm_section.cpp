@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4765-8D2F-E730-72F7
+// uses-cert: stamp-file GOLD 589F-ACCE-8091-8CC3
 /// @file
 /// Health section of the confirmation.
 
@@ -6,23 +6,42 @@
 
 #include "boot/json_constants.hpp"
 #include "boot/json_writer.hpp"
+#include "boot/trial_snapshot.hpp"
 
 namespace boot {
 
-// uses-cert: stamp GOLD 4111-05F1-D344-1309
+namespace {
+
+/// The scope of the consent and what the trial waits for.
+// uses-cert: stamp GOLD B235-1FAA-2D8E-2573
+void addTrialState(JsonObjectBuilder& json, const ConfirmReadings& readings,
+                   core::Instant<core::ms> now)
+{
+    const bool release =
+        readings.consent.scope() == ConsentScope::Release;
+    json.addText(kJsonConfirmScopeField,
+                 release ? kJsonScopeRelease : kJsonScopeTrial);
+    const TrialSnapshot trial =
+        trialSnapshot(readings.window, readings.progress, now);
+    json.addText(kJsonConfirmWaitingField, trialWaitingName(trial.waiting));
+}
+
+}  // namespace
+
+// uses-cert: stamp GOLD 6119-FE6D-2662-9803
 ConfirmSection::ConfirmSection(ConfirmReadings readings,
                                const core::IMonotonicClock& clock) noexcept
     : readings_(readings), clock_(clock)
 {
 }
 
-// uses-cert: stamp GOLD 14E0-036D-180D-3AA8
+// uses-cert: stamp GOLD C57E-6632-A652-7C3C
 SectionName ConfirmSection::name() const
 {
     return SectionName::fixed(kJsonConfirmField);
 }
 
-// uses-cert: stamp GOLD ECAE-051F-31C9-E62F
+// uses-cert: stamp GOLD 5E31-2348-766C-2B96
 std::optional<SectionValue> ConfirmSection::renderValue() const
 {
     const core::Delay<core::s> matured = readings_.window.matured(clock_.now());
@@ -39,6 +58,7 @@ std::optional<SectionValue> ConfirmSection::renderValue() const
                  siteAnswerName(readings_.site.answer()));
     json.addText(kJsonConfirmFaultField,
                  confirmFaultName(readings_.progress.fault()));
+    addTrialState(json, readings_, clock_.now());
     return sectionValueOrNone(json.str());
 }
 

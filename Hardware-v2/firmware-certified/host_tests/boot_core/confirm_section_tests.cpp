@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FBF0-0835-4A41-BFAC
+// uses-cert: stamp-file GOLD FA3B-6155-F452-6840
 /// @file
 /// Host tests of the "confirm" member of the health card.
 
@@ -75,7 +75,7 @@ TEST_F(ConfirmSectionTest, ItsNameIsAccepted)
     EXPECT_TRUE(boot::HealthSections::create(list).has_value());
 }
 
-// uses-cert: stamp GOLD 9326-211C-82B2-70A3
+// uses-cert: stamp GOLD 98B0-704F-209B-2051
 TEST_F(ConfirmSectionTest, AtTheStartNothingIsMaturedNorGiven)
 {
     EXPECT_EQ(section_.renderValue().value().text(),
@@ -83,10 +83,12 @@ TEST_F(ConfirmSectionTest, AtTheStartNothingIsMaturedNorGiven)
               "\"confirm_consent_from\":\"none\","
               "\"confirm_stable_write\":\"pending\","
               "\"confirm_site\":\"not_asked\","
-              "\"confirm_fault\":\"none\"}");
+              "\"confirm_fault\":\"none\","
+              "\"confirm_scope\":\"trial\","
+              "\"confirm_waiting\":\"listening\"}");
 }
 
-// uses-cert: stamp GOLD D82D-F8E3-0DF9-9B65
+// uses-cert: stamp GOLD DAAD-0F22-74D2-A171
 TEST_F(ConfirmSectionTest, ShowsTheMaturedSecondsAndTheConsent)
 {
     board_.analog.powerOn();
@@ -100,7 +102,9 @@ TEST_F(ConfirmSectionTest, ShowsTheMaturedSecondsAndTheConsent)
               "\"confirm_consent_from\":\"local\","
               "\"confirm_stable_write\":\"recorded\","
               "\"confirm_site\":\"not_asked\","
-              "\"confirm_fault\":\"none\"}");
+              "\"confirm_fault\":\"none\","
+              "\"confirm_scope\":\"trial\","
+              "\"confirm_waiting\":\"checks\"}");
 }
 
 // uses-cert: stamp GOLD E6B3-3938-682D-17D5
@@ -169,5 +173,14 @@ TEST_F(ConfirmSectionTest, ShowsNoSourceOnceTheConsentIsTakenBack)
     askTheSite();
     static_cast<void>(board_.consent.withdraw());
     EXPECT_NE(shown().find("\"confirm_consent_from\":\"none\""),
+              std::string::npos);
+}
+
+// uses-cert: stamp GOLD 4273-A2AD-39E9-43A2
+TEST_F(ConfirmSectionTest, ShowsTheScopeOfAReleaseConsent)
+{
+    static_cast<void>(
+        board_.consent.grantFromSite(boot::ConsentScope::Release));
+    EXPECT_NE(shown().find("\"confirm_scope\":\"release\""),
               std::string::npos);
 }

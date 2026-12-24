@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 72D8-8EE1-56F3-4116
+// uses-cert: stamp-file GOLD FB99-892F-CB64-789E
 /// @file
 /// Host tests of the peripherals added to the boot self-test, judged by the
 /// real confirm policy.
@@ -29,6 +29,7 @@ using diag_test::Trouble;
 /// consent and the recorded stable boot.
 constexpr boot::ConfirmEvidence kFullEvidence{boot::kConfirmAnalogWindow,
                                               boot::ConfirmConsent::Granted,
+                                              boot::ConsentScope::Trial,
                                               boot::StableWrite::Recorded};
 
 constexpr auto kTroubles =

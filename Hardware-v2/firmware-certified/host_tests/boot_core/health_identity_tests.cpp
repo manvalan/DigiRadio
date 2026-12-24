@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E0C7-54A8-25F9-8D83
+// uses-cert: stamp-file GOLD 1357-5CD8-0D8C-6AFE
 /// @file
 /// Contract of the health card with the app: HealthResponse of the iOS
 /// client, decoded with a JSON reader.
@@ -152,7 +152,7 @@ TEST_F(HealthIdentityTest, BlankEuiGivesUnknownSerial)
 
 /// "status":"ok" says that HTTP answers, not that the board is well: the
 /// card of a board the policy rejects says it too.
-// uses-cert: stamp GOLD ADEF-0C04-4B45-FDA4
+// uses-cert: stamp GOLD ED53-C516-71FF-1257
 TEST_F(HealthIdentityTest, StatusOkIsNotABoardVerdict)
 {
     boot::HealthReport report{};
@@ -168,6 +168,7 @@ TEST_F(HealthIdentityTest, StatusOkIsNotABoardVerdict)
                               boot::ConfirmEvidence{
                                   boot::kConfirmAnalogWindow,
                                   boot::ConfirmConsent::Granted,
+                                  boot::ConsentScope::Trial,
                                   boot::StableWrite::Recorded}),
               boot::ConfirmDecision::Reject);
 }

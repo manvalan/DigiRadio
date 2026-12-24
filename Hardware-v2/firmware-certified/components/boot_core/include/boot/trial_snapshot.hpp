@@ -1,9 +1,11 @@
-// uses-cert: stamp-file GOLD A43D-B3AF-0A5E-C6F6
+// uses-cert: stamp-file GOLD 798E-C385-203E-AAC9
 /// @file
 /// How far the trial of the running image has gone, read from what the
 /// confirm task publishes, so that any task may ask.
 #pragma once
 
+#include <cstdint>
+#include <string_view>
 #include <vector>
 
 #include "boot/analog_on_window.hpp"
@@ -14,15 +16,29 @@
 
 namespace boot {
 
+/// What the trial still waits for, the first missing in this order: None
+/// once confirmed; Listening, analog-on time (the radio never powers the
+/// analog side on to confirm itself); Checks, a check not passed; Site, the
+/// consent.
+enum class TrialWaiting : std::uint8_t { None, Listening, Checks, Site };
+
 /// The trial at one instant. A confirmed image reads as a matured window
 /// with nothing pending.
-// uses-cert: stamp GOLD 15A6-B0FB-1E75-D2D7
+// uses-cert: stamp GOLD D0D8-40F8-3446-8AF5
 struct TrialSnapshot {
-    /// Continuous analog-on time of this boot, at most the confirm window.
+    /// Continuous analog-on time of this boot, at most the window.
     core::Delay<core::s> audio;
+    /// Analog-on time the confirmation needs now.
+    core::Delay<core::s> required;
     /// Checks not passed, NotRun ones included.
     std::vector<CheckId> pending;
+    /// What is missing first.
+    TrialWaiting waiting;
 };
+
+/// Name of what the trial waits for, in JSON.
+[[nodiscard]] std::string_view trialWaitingName(
+    TrialWaiting waiting) noexcept;
 
 /// The trial at the instant. It changes nothing.
 [[nodiscard]] TrialSnapshot trialSnapshot(const AnalogOnWindow& window,

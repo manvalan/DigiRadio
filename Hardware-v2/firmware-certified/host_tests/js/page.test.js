@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E37C-05CC-5C9B-77BA
+// uses-cert: stamp-file GOLD 57E1-5976-CE9C-DC56
 // The served file: built from its sources, self-contained.
 "use strict";
 const test = require("node:test");
@@ -155,7 +155,7 @@ async function settle(world) {
   }
 }
 
-// uses-cert: stamp GOLD E429-08D7-BDCF-9D84
+// uses-cert: stamp GOLD 5BBF-6559-9AF8-937F
 test("the screen: one warning and one button", async () => {
   const page = await open(new FakeWorld());
   assert.match(page.at("running").textContent, /v1\.2\.0/);
@@ -163,7 +163,8 @@ test("the screen: one warning and one button", async () => {
   assert.strictEqual(page.at("notes").textContent, "Correzioni varie.");
   assert.strictEqual(page.at("warning").textContent,
     "Dopo l'aggiornamento lascia la radio accesa su una stazione per " +
-    "un'ora, senza staccare la spina.\nTieni questa pagina aperta fino " +
+    "un'ora (pochi minuti se la versione è già stata provata), senza " +
+    "staccare la spina.\nTieni questa pagina aperta fino " +
     "alla fine: ci vogliono alcuni minuti.");
   assert.strictEqual(page.at("install").hidden, false);
   for (const id of ["resume", "save", "rescue", "result"]) {

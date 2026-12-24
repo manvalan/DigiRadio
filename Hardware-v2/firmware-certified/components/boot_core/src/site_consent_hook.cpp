@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D513-499E-BFA4-972A
+// uses-cert: stamp-file GOLD 35CB-A026-A0C9-6EC4
 /// @file
 /// The question to the site until its yes, and the consent the yes gives.
 
@@ -8,19 +8,21 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD 1F2F-F54A-9C83-A59A
+// uses-cert: stamp GOLD 1666-1015-E8FE-2025
 SiteConsentHook::SiteConsentHook(SiteConsentParts parts) noexcept
     : parts_(parts)
 {
 }
 
-/// Ready already means an image on trial and a board that is connected: a
-/// Valid image reads Confirmed, and the cycle publishes no Ready for a board
-/// that is not connected. A digest that failed stays Withheld.
-// uses-cert: stamp GOLD 8F76-BC92-FF53-0DA1
+/// Asking or Ready already means an image on trial and a board that is
+/// connected: a Valid image reads Confirmed, and the cycle publishes neither
+/// for a board that is not connected. A digest that failed stays Withheld.
+// uses-cert: stamp GOLD 476E-ED8B-4B67-CF57
 void SiteConsentHook::askUntilApproved()
 {
-    if (settled_ || parts_.progress.stage() != ConfirmStage::Ready) {
+    const ConfirmStage stage = parts_.progress.stage();
+    if (settled_
+        || (stage != ConfirmStage::Asking && stage != ConfirmStage::Ready)) {
         return;
     }
     readDigestOnce();
@@ -30,7 +32,7 @@ void SiteConsentHook::askUntilApproved()
 }
 
 /// The failure is kept like a digest: there is no second read.
-// uses-cert: stamp GOLD 7609-DDB8-0344-A9E8
+// uses-cert: stamp GOLD 5A81-CE51-B6A0-F3AC
 void SiteConsentHook::readDigestOnce()
 {
     if (!digest_) {
@@ -38,7 +40,7 @@ void SiteConsentHook::readDigestOnce()
     }
 }
 
-// uses-cert: stamp GOLD FD21-5AA2-246A-BB90
+// uses-cert: stamp GOLD AB42-8D38-A3AD-1C88
 SiteAnswer SiteConsentHook::answer() const noexcept
 {
     return answer_;
@@ -46,32 +48,54 @@ SiteAnswer SiteConsentHook::answer() const noexcept
 
 /// The first yes ends the questions, so that it can give the consent only
 /// once, whatever happens to the consent afterwards.
-// uses-cert: stamp GOLD 580B-A159-BDE3-3B15
+// uses-cert: stamp GOLD C9B1-A403-3F32-62F0
 void SiteConsentHook::keep(ApprovalVerdict verdict)
 {
-    if (verdict != ApprovalVerdict::Approved) {
+    const auto scope = scopeOf(verdict);
+    if (!scope) {
         answer_ = SiteAnswer::Withheld;
         return;
     }
     settled_ = true;
-    give();
+    give(parts_.version.allowsRelease() ? *scope : ConsentScope::Trial);
 }
 
 /// The consent changes while the progress is held, as for the POST; the read
 /// of the image and of the site are made before, so they never hold the route.
-// uses-cert: stamp GOLD F04B-7303-ED4B-DC47
-void SiteConsentHook::give()
+// uses-cert: stamp GOLD A810-24E5-FE42-996F
+void SiteConsentHook::give(ConsentScope scope)
 {
     const auto held = parts_.progress.hold();
-    const bool given = parts_.consent.grantFromSite().has_value();
-    answer_ = given ? SiteAnswer::Approved : SiteAnswer::Withheld;
+    const bool given = parts_.consent.grantFromSite(scope).has_value();
+    if (!given) {
+        answer_ = SiteAnswer::Withheld;
+        return;
+    }
+    answer_ = scope == ConsentScope::Release ? SiteAnswer::Released
+                                             : SiteAnswer::Approved;
 }
 
-// uses-cert: stamp GOLD 7BB7-9F54-342A-388A
+// uses-cert: stamp GOLD 7CDC-8488-D5E3-10AB
+std::optional<ConsentScope> scopeOf(ApprovalVerdict verdict) noexcept
+{
+    switch (verdict) {
+    case ApprovalVerdict::Approved:
+        return ConsentScope::Trial;
+    case ApprovalVerdict::Released:
+        return ConsentScope::Release;
+    default:
+        return std::nullopt;
+    }
+}
+
+// uses-cert: stamp GOLD BD88-4BCC-B843-1BBA
 std::string_view siteAnswerName(SiteAnswer answer) noexcept
 {
     if (answer == SiteAnswer::Approved) {
         return kJsonSiteApproved;
+    }
+    if (answer == SiteAnswer::Released) {
+        return kJsonSiteReleased;
     }
     return answer == SiteAnswer::Withheld ? kJsonSiteWithheld
                                           : kJsonSiteNotAsked;

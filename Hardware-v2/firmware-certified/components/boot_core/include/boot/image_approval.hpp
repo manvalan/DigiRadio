@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1909-603B-1D3A-B707
+// uses-cert: stamp-file GOLD 399C-B293-9D4E-FDEC
 /// @file
 /// Port that tells whether the release site approves an image.
 #pragma once
@@ -9,9 +9,11 @@
 
 namespace boot {
 
-/// Whether the site approves an image. Anything that leaves the approval
-/// unknown, an error or a site out of reach included, is Withheld.
-enum class ApprovalVerdict : std::uint8_t { Approved, Withheld };
+/// Whether the site approves an image. Approved: on trial, it confirms after
+/// the full hour. Released: tried by the owner, it confirms after the short
+/// window. Anything that leaves the approval unknown, an error or a site out
+/// of reach included, is Withheld.
+enum class ApprovalVerdict : std::uint8_t { Approved, Withheld, Released };
 
 /// The approval of an image, as published with the release. The confirm task
 /// asks at every step, so the source it is given must answer without

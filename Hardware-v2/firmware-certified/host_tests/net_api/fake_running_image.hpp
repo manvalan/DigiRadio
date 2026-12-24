@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AFA1-C416-F80C-AD89
+// uses-cert: stamp-file GOLD 35E6-4CA2-C363-105A
 /// @file
 /// The running image and the station address the version tests answer with.
 #pragma once
@@ -11,6 +11,7 @@
 #include "api/site_approval_status.hpp"
 #include "api/station_address.hpp"
 #include "api/trial_progress.hpp"
+#include "boot/boot_constants.hpp"
 #include "api_test_constants.hpp"
 #include "fake_diag_source.hpp"
 #include "release_test_constants.hpp"
@@ -122,11 +123,13 @@ public:
 };
 
 /// A trial five minutes in, with two checks still waited for.
-// uses-cert: stamp GOLD 08B4-A32C-F57B-8769
+// uses-cert: stamp GOLD 99CE-6F12-BD54-BD8F
 inline api::TrialProgressView startedTrial()
 {
     return {kTrialAudio,
-            {*api::CheckName::make("tuner"), *api::CheckName::make("wifi")}};
+            boot::kConfirmAnalogWindow,
+            {*api::CheckName::make("tuner"), *api::CheckName::make("wifi")},
+            boot::TrialWaiting::Listening};
 }
 
 /// Answers what the test chose.

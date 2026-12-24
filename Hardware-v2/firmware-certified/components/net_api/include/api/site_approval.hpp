@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B707-DCE2-1D28-1B07
+// uses-cert: stamp-file GOLD CAFC-18C4-C922-9493
 /// @file
 /// The approval of the running image, as the release manifest publishes it.
 #pragma once
@@ -25,10 +25,16 @@ struct ExpectedRelease {
     ProjectName project;
 };
 
+/// The verdict an outcome gives: Approved and Released as found, everything
+/// else Withheld.
+[[nodiscard]] boot::ApprovalVerdict verdictOf(
+    SiteApprovalOutcome outcome) noexcept;
+
 /// Reads the manifest at its fixed place and approves an image only when
-/// "approved" lists its digest, the SHA-256 of the ELF file that the app
-/// descriptor holds. Everything else is Withheld.
-// uses-cert: stamp GOLD 800A-B562-527D-7E4B
+/// "approved" lists its digest, the SHA-256 appended to the image; when
+/// "released" lists it too, the verdict is Released. Everything else is
+/// Withheld.
+// uses-cert: stamp GOLD BD16-40CF-48CA-BF03
 class SiteApproval final : public boot::IImageApproval,
                            public ISiteApprovalStatus {
 public:

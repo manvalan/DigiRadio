@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0F50-8661-6AE1-83AF
+// uses-cert: stamp-file GOLD 7D19-A706-360D-513A
 /// @file
 /// Host tests of the decision to confirm, wait or reject the running image.
 
@@ -30,10 +30,11 @@ boot::HealthSnapshot healthyAt(core::Delay<core::ms> uptime)
 }
 
 /// Evidence with the consent given and the given analog-on time.
-// uses-cert: stamp GOLD B0F1-B50E-A4FE-B68A
+// uses-cert: stamp GOLD E967-0F40-247A-EEE1
 boot::ConfirmEvidence evidenceAfter(core::Delay<core::s> analogOn)
 {
     return boot::ConfirmEvidence{analogOn, boot::ConfirmConsent::Granted,
+                                 boot::ConsentScope::Trial,
                                  boot::StableWrite::Recorded};
 }
 
@@ -75,7 +76,7 @@ TEST(BootConfirmPolicy, ConfirmsTheInstantTheWindowEnds)
               boot::ConfirmDecision::Confirm);
 }
 
-// uses-cert: stamp GOLD 9D3C-8929-9923-4CE8
+// uses-cert: stamp GOLD 2D32-74D2-663A-8D3B
 TEST(BootConfirmPolicy, WaitsWithoutConsentHoweverMature)
 {
     EXPECT_EQ(productPolicy().evaluate(
@@ -83,6 +84,7 @@ TEST(BootConfirmPolicy, WaitsWithoutConsentHoweverMature)
                   boot::ConfirmEvidence{
                       boot::kConfirmAnalogWindow * boot_test::kManyHours,
                       boot::ConfirmConsent::Withheld,
+                      boot::ConsentScope::Trial,
                       boot::StableWrite::Recorded}),
               boot::ConfirmDecision::Wait);
 }

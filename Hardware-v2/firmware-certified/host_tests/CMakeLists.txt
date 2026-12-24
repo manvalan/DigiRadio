@@ -143,6 +143,7 @@ add_library(boot_core
   ../components/boot_core/src/confirm_section.cpp
   ../components/boot_core/src/image_approval.cpp
   ../components/boot_core/src/site_consent_hook.cpp
+  ../components/boot_core/src/release_version.cpp
   ../components/boot_core/src/stability_record.cpp
   ../components/boot_core/src/application.cpp
   ../components/boot_core/src/credential_presence.cpp
@@ -201,6 +202,9 @@ add_test(NAME self_test_report_tests COMMAND self_test_report_tests)
 add_executable(boot_confirm_policy_tests boot_core/boot_confirm_policy_tests.cpp)
 target_link_libraries(boot_confirm_policy_tests PRIVATE boot_core GTest::gtest_main)
 add_test(NAME boot_confirm_policy_tests COMMAND boot_confirm_policy_tests)
+add_executable(release_window_tests boot_core/release_window_tests.cpp)
+target_link_libraries(release_window_tests PRIVATE boot_core GTest::gtest_main)
+add_test(NAME release_window_tests COMMAND release_window_tests)
 
 add_executable(heartbeat_monitor_tests boot_core/heartbeat_monitor_tests.cpp)
 target_link_libraries(heartbeat_monitor_tests PRIVATE boot_core GTest::gtest_main)

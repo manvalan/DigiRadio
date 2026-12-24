@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DBDC-416C-6A92-C962
+// uses-cert: stamp-file GOLD B637-0B44-0EB6-AB2B
 /// @file
 /// Translation of the trial snapshot into the view of the version route.
 
@@ -34,12 +34,13 @@ BoardTrialProgress::BoardTrialProgress(
 }
 
 std::expected<api::TrialProgressView, api::PortFailure>
-// uses-cert: stamp GOLD 63C6-4443-1D95-2FBA
+// uses-cert: stamp GOLD C749-FB36-012E-1E68
 BoardTrialProgress::progress() const
 {
     const boot::TrialSnapshot trial =
         boot::trialSnapshot(window_, gate_, clock_.now());
-    api::TrialProgressView view{trial.audio, {}};
+    api::TrialProgressView view{trial.audio, trial.required, {},
+                                trial.waiting};
     for (const boot::CheckId check : trial.pending) {
         if (auto name = api::CheckName::make(nameOf(check))) {
             view.pending.push_back(*std::move(name));

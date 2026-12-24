@@ -1,9 +1,11 @@
-// uses-cert: stamp-file GOLD 9211-1F51-4D92-01BD
+// uses-cert: stamp-file GOLD C053-D163-7C84-41E5
 /// @file
 /// Construction of the confirmation of the running image.
 #include "wiring.hpp"
 
 #include "api/release_constants.hpp"
+#include "boot/release_version.hpp"
+#include "composition/idf_running_image.hpp"
 #include "firmware_constants.hpp"
 
 namespace firmware {
@@ -22,7 +24,7 @@ SiteReading::SiteReading(const core::IMonotonicClock& clock,
 
 /// The consent is in RAM and starts Withheld at every boot; the route and
 /// the release site give it, the health member reads it.
-// uses-cert: stamp GOLD C087-CFDB-D2EE-3350
+// uses-cert: stamp GOLD 0582-D400-FD35-F0CE
 Confirmation::Confirmation(StorageSeams& storage,
                            const core::IMonotonicClock& clock,
                            platform::AnalogGate& analogGate)
@@ -35,8 +37,9 @@ Confirmation::Confirmation(StorageSeams& storage,
                                                          storage.app},
                 .restart = boot::RejectRestart{boot::RejectRestartParts{
                     gate.image, gate.fallback.quiet, gate.fallback.note}}}},
-      siteHook(boot::SiteConsentParts{gate.site.job, consent,
-                                      gate.progress, gate.digest}),
+      siteHook(boot::SiteConsentParts{
+          gate.site.job, consent, gate.progress, gate.digest,
+          boot::ReleaseVersion::of(composition::readRunningImage().version)}),
       section(boot::ConfirmReadings{gate.window, consent, gate.stability,
                                     siteHook, gate.progress},
               clock),

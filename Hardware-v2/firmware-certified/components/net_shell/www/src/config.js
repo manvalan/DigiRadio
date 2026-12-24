@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5A6E-FF1A-72EC-F97D
+// uses-cert: stamp-file GOLD 8669-795B-4DA4-6A5A
 // Every address, limit, time and offset of the update page: no code here.
 "use strict";
 {
@@ -38,6 +38,8 @@
     // mesh network may take minutes to give it its address again.
     returnWaitMs: 300000,
     secondsPerMinute: 60,
+    // The trial a version not yet tried by Michele asks.
+    trialHourS: 3600,
     // How often, and how long, the page asks the radio's own address for the
     // safe image after sending it there.
     probeMs: 3000,

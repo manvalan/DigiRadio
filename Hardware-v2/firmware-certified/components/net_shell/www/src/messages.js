@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F17A-CA78-AF26-296D
+// uses-cert: stamp-file GOLD C2E4-CD60-71A2-3D42
 // What the page says to the person about a delivery, and the results that
 // carry it.
 "use strict";
@@ -60,11 +60,22 @@
       ` Mancano ${left} minuti di ascolto.` : "";
   }
 
+  // How long the trial wants, as the radio says: a version Michele already
+  // tried asks minutes, the others the hour.
+  // uses-cert: stamp GOLD 6970-D1DD-2E9E-7E93
+  function trialSpan(info) {
+    const required = info.trial_required_s;
+    return Number.isInteger(required) && required > 0 &&
+      required < DR.times.trialHourS ?
+      `per ${Math.ceil(required / DR.times.secondsPerMinute)} minuti` :
+      "per un'ora";
+  }
+
   // The one final screen of an update that arrived, read from the radio.
-  // uses-cert: stamp GOLD 8134-7477-D417-65A7
+  // uses-cert: stamp GOLD DBBE-3D28-8E45-CCAB
   const updated = (info) => ({ status: "updated",
     message: `Aggiornata alla versione ${info.version}. Lascia la radio ` +
-      `accesa su una stazione per un'ora.${minutesLeft(info)}` });
+      `accesa su una stazione ${trialSpan(info)}.${minutesLeft(info)}` });
 
   const silentRadio = "La radio non risponde. Controlla che sia accesa e " +
     "che il telefono sia sulla stessa rete Wi-Fi.";

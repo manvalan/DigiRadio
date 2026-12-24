@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FDB0-B0BA-FC12-4FE6
+// uses-cert: stamp-file GOLD D773-A809-8134-AB11
 /// @file
 /// Writes the version answer.
 
@@ -22,7 +22,7 @@ constexpr auto kSlotWords =
 /// Words of SiteApprovalOutcome, indexed by its value.
 constexpr auto kSiteWords = std::to_array<std::string_view>(
     {tokens::kNotChecked, tokens::kApproved, tokens::kNotListed,
-     tokens::kUnreachable, tokens::kInvalid});
+     tokens::kUnreachable, tokens::kInvalid, tokens::kReleased});
 
 /// Words of SafeNetworkState, indexed by its value: the reason of a network
 /// not copied; the first one is never a reason.
@@ -70,21 +70,26 @@ void addAddress(JsonBuilder& body,
 }
 
 /// How far the trial has gone, and how long it takes.
-// uses-cert: stamp GOLD ED0D-1790-2098-8224
+// uses-cert: stamp GOLD 2123-48AC-2BD4-DE24
 void addTrial(JsonBuilder& body,
               const std::optional<TrialProgressView>& trial)
 {
     JsonArrayBuilder pending;
-    if (trial) {
-        body.addSigned(keys::kTrialAudioS, trial->audio.value());
-        for (const CheckName& check : trial->pending) {
-            pending.addText(check.text());
-        }
-    } else {
+    if (!trial) {
         body.addNull(keys::kTrialAudioS);
+        body.addSigned(keys::kTrialRequiredS,
+                       boot::kConfirmAnalogWindow.value());
+        body.addArray(keys::kChecksPending, pending);
+        body.addNull(keys::kTrialWaiting);
+        return;
     }
-    body.addSigned(keys::kTrialRequiredS, boot::kConfirmAnalogWindow.value());
+    body.addSigned(keys::kTrialAudioS, trial->audio.value());
+    body.addSigned(keys::kTrialRequiredS, trial->required.value());
+    for (const CheckName& check : trial->pending) {
+        pending.addText(check.text());
+    }
     body.addArray(keys::kChecksPending, pending);
+    body.addText(keys::kTrialWaiting, boot::trialWaitingName(trial->waiting));
 }
 
 /// Whether the safe image has the home network, with the reason when not.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9989-5C1A-CE5E-17CF
+// uses-cert: stamp-file GOLD A236-AD01-2BD6-8972
 /// @file
 /// How far the confirmation of the running image has gone, shared by the
 /// confirm cycle and the consent route.
@@ -10,16 +10,19 @@
 #include <string_view>
 #include <vector>
 
+#include "boot/boot_constants.hpp"
 #include "boot/boot_state_query.hpp"
 #include "boot/self_test_report.hpp"
 
 namespace boot {
 
-/// Whether the hour is matured and every check is passed, as last judged.
-enum class ConfirmReadiness : std::uint8_t { NotReady, Ready };
+/// What is matured, with every check passed, as last judged. Asking: the
+/// short window, the site may be asked. Ready: the hour, the owner may give
+/// the consent too.
+enum class ConfirmReadiness : std::uint8_t { NotReady, Asking, Ready };
 
-/// What the consent route may do at this moment.
-enum class ConfirmStage : std::uint8_t { NotReady, Ready, Confirmed };
+/// What the consent route and the site hook may do at this moment.
+enum class ConfirmStage : std::uint8_t { NotReady, Asking, Ready, Confirmed };
 
 /// What is wrong with the confirmation, as the health card tells it.
 /// MissingRequired: a Required check was not registered, or its registration
@@ -32,7 +35,7 @@ enum class ConfirmFault : std::uint8_t { None, MissingRequired, RejectFailed };
 /// pending checks. Whoever changes the consent or confirms holds the
 /// progress, so that the consent cannot change between the reading of it and
 /// the confirmation of the image.
-// uses-cert: stamp GOLD 1276-705A-C6F4-7ECD
+// uses-cert: stamp GOLD 036E-A354-6AF9-95BB
 class ConfirmProgress {
 public:
     /// Reads the image state through the query, which must outlive it.
@@ -52,6 +55,13 @@ public:
     /// Takes the failure of the rejection; it holds for the whole boot.
     void publishRejectFailure() noexcept;
 
+    /// Takes the analog-on time the consent in force needs.
+    void publishWindow(core::Delay<core::s> window) noexcept;
+
+    /// The analog-on time the confirmation needs now: the hour until a
+    /// Release consent is given.
+    [[nodiscard]] core::Delay<core::s> window() const noexcept;
+
     /// None until a fault is published; a failed rejection wins over a
     /// missing check.
     [[nodiscard]] ConfirmFault fault() const noexcept;
@@ -70,6 +80,7 @@ private:
     std::atomic<std::uint32_t> passed_ = 0;
     std::atomic<bool> rejectFailed_ = false;
     std::atomic<bool> requiredMissing_ = false;
+    std::atomic<core::Delay<core::s>> window_ = kConfirmAnalogWindow;
 };
 
 /// Name of the fault in JSON.
