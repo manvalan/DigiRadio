@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 3417
+      "gold": 3422
     },
     "class": {
-      "gold": 3817
+      "gold": 3820
     },
     "function": {
-      "gold": 14409
+      "gold": 14424
     }
   },
   "failures": {},
@@ -99391,6 +99391,155 @@
     },
     {
       "kind": "module",
+      "name": "components/dsp_core/include/dsp/eq_curve.hpp",
+      "path": "components/dsp_core/include/dsp/eq_curve.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        75
+      ],
+      "sha256": "a674d0df78cd9ca57d93127aee2218612bc73f0ff2c9bcec3a536d718ea34203",
+      "metrics": {
+        "length_lines": 70,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "F41D-EDC6-45F9-143E",
+      "children": [
+        {
+          "kind": "class",
+          "name": "dsp::CurveBand",
+          "path": "components/dsp_core/include/dsp/eq_curve.hpp",
+          "language": "cpp",
+          "lines": [
+            28,
+            40
+          ],
+          "sha256": "869f7526539518901f3227af9a88ba7325d965bcbd6ffe216487fed271c852c9",
+          "metrics": {
+            "field_count": 4,
+            "method_count": 1,
+            "length_lines": 13,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4339-992C-1B7E-A77A",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "dsp::EqCurve",
+          "path": "components/dsp_core/include/dsp/eq_curve.hpp",
+          "language": "cpp",
+          "lines": [
+            47,
+            69
+          ],
+          "sha256": "8b16e8c07bece38e7e1faba55aed025150385e6956329b7069d5d5c91dcae6ca",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 5,
+            "length_lines": 21,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 4
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "591E-AE3A-D64E-B037",
+          "children": [
+            {
+              "kind": "function",
+              "name": "dsp::EqCurve::EqCurve",
+              "path": "components/dsp_core/include/dsp/eq_curve.hpp",
+              "language": "cpp",
+              "lines": [
+                51,
+                51
+              ],
+              "sha256": "78d30a26c83b7f41df49cd9180975dee9db32ea58294893c0647f768964b9ea1",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 1,
+                "max_line_width": 64,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "50DD-635B-1F24-F499",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "dsp::EqCurve::bands",
+              "path": "components/dsp_core/include/dsp/eq_curve.hpp",
+              "language": "cpp",
+              "lines": [
+                58,
+                58
+              ],
+              "sha256": "6e76ef135a9a2cb6e2bc26af70e394c6fc5438cefa916f24592f2e823a76a489",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 0,
+                "length_lines": 1,
+                "max_line_width": 68,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "428D-B2F6-18B8-AB61",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/dsp_core/include/dsp/eq_default.hpp",
       "path": "components/dsp_core/include/dsp/eq_default.hpp",
       "language": "cpp",
@@ -114999,6 +115148,193 @@
           "level": "gold",
           "certified": true,
           "stamp": "7023-D048-28A1-8CC2",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/dsp_core/src/eq_curve.cpp",
+      "path": "components/dsp_core/src/eq_curve.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        54
+      ],
+      "sha256": "6f8e722707c974f88a8236ead13a6e5052b53c83fd437d4345d726692cb77ea9",
+      "metrics": {
+        "length_lines": 49,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "E8C6-C611-F642-EC88",
+      "children": [
+        {
+          "kind": "function",
+          "name": "dsp::usesGain",
+          "path": "components/dsp_core/src/eq_curve.cpp",
+          "language": "cpp",
+          "lines": [
+            19,
+            23
+          ],
+          "sha256": "509519954c620d1032f27d0365c1019ef751a2ec2d84945aae593d1162cd3a46",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 5,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "10FF-CF44-0D2C-FF89",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "dsp::EqCurve",
+          "path": "components/dsp_core/src/eq_curve.cpp",
+          "language": "cpp",
+          "lines": [
+            28,
+            40
+          ],
+          "sha256": "0e45ab4dd4765577983b60c8eb47315e0704d69c5312e737b16b8c9cc44a4a5f",
+          "metrics": {
+            "length_lines": 12
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A429-EC5A-4694-A896",
+          "children": [
+            {
+              "kind": "function",
+              "name": "dsp::EqCurve::band",
+              "path": "components/dsp_core/src/eq_curve.cpp",
+              "language": "cpp",
+              "lines": [
+                28,
+                31
+              ],
+              "sha256": "435dddbd1a2829d25f55cb2a7e4447cbe020f67051e5fc97d5fffa38e17f439e",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 4,
+                "max_line_width": 62,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 2,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "3D21-4246-17AD-B253",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "dsp::EqCurve::withBand",
+              "path": "components/dsp_core/src/eq_curve.cpp",
+              "language": "cpp",
+              "lines": [
+                34,
+                40
+              ],
+              "sha256": "22d90604e1f2e76fc7888531f515f293a1893fb00939aa1f113f2d9ed53a31b2",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 2,
+                "length_lines": 7,
+                "max_line_width": 54,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "A177-FA49-08D4-A076",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "dsp::largestBoost",
+          "path": "components/dsp_core/src/eq_curve.cpp",
+          "language": "cpp",
+          "lines": [
+            43,
+            52
+          ],
+          "sha256": "3adb2fb89d383eb219fe0c82755481e224791e75ce204ee208c98f0988c32844",
+          "metrics": {
+            "cyclomatic_complexity": 3,
+            "parameter_count": 1,
+            "length_lines": 10,
+            "max_line_width": 57,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 2,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "6137-1E16-5904-1ECB",
           "children": []
         }
       ]
@@ -456481,6 +456817,398 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/dsp_core/eq_curve_test_constants.hpp",
+      "path": "host_tests/dsp_core/eq_curve_test_constants.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        25
+      ],
+      "sha256": "80cc65eddaf61b875cbe3eba15ab705120dbc9567de3475f853d287ce446430d",
+      "metrics": {
+        "length_lines": 24,
+        "max_line_width": 54,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "8591-464D-99D0-6146",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/dsp_core/eq_curve_test_values.hpp",
+      "path": "host_tests/dsp_core/eq_curve_test_values.hpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        39
+      ],
+      "sha256": "dd4f72147b1894be3e5778e717a6fb7fb7321237794b0b522a12982d03bf5d1d",
+      "metrics": {
+        "length_lines": 35,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "030D-0936-17BE-28A6",
+      "children": [
+        {
+          "kind": "function",
+          "name": "dsp::test::bandOf",
+          "path": "host_tests/dsp_core/eq_curve_test_values.hpp",
+          "language": "cpp",
+          "lines": [
+            15,
+            21
+          ],
+          "sha256": "0f79cf60f56c23a4c6cb84904d91f23225c5eb7ad40b283ed2d2529e956d09a7",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": true,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "4305-A9F7-ABD6-F3E8",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "dsp::test::flatCurve",
+          "path": "host_tests/dsp_core/eq_curve_test_values.hpp",
+          "language": "cpp",
+          "lines": [
+            25,
+            30
+          ],
+          "sha256": "942bc7390b1424e8b2d716e9ad4189d88c223ed8693b84009319795cb5eb8a4a",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 0,
+            "length_lines": 6,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": true,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "FA05-51E2-39C8-81B8",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "dsp::test::stageAt",
+          "path": "host_tests/dsp_core/eq_curve_test_values.hpp",
+          "language": "cpp",
+          "lines": [
+            34,
+            37
+          ],
+          "sha256": "bf841e9cea5df23a3dfabfdfcb9bac17dd5fb2253f229973629aae027da1c9e8",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 4,
+            "max_line_width": 54,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": true,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "FA9D-018F-A824-1A5A",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "host_tests/dsp_core/eq_curve_tests.cpp",
+      "path": "host_tests/dsp_core/eq_curve_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        2,
+        87
+      ],
+      "sha256": "554e0eacafd597db8bbea59e974af280f72fb03721deea88bfabbb37615fbe55",
+      "metrics": {
+        "length_lines": 80,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "C37A-E27E-1974-89AB",
+      "children": [
+        {
+          "kind": "function",
+          "name": "boostWith",
+          "path": "host_tests/dsp_core/eq_curve_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            19,
+            25
+          ],
+          "sha256": "e2ae9fd03390e52e638356ad701baf45b8d35862b9dda3ea4b0492ed311ca075",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 7,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "51AB-625D-7AA0-D4B0",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(EqCurve,WithBandChangesOneStage)",
+          "path": "host_tests/dsp_core/eq_curve_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            31,
+            43
+          ],
+          "sha256": "c0ca8156aada7154f0b550df780dad9139ed19c60d7128e888ee2398f2efaa9b",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1F78-1C3C-D9E5-C7FA",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(EqCurveBoost,NoneWhenNothingRaises)",
+          "path": "host_tests/dsp_core/eq_curve_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            47,
+            52
+          ],
+          "sha256": "12d59f1afdfdb25e0a84abd84a0c13b0ece84582b9920879015db24434cea3b6",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "DD74-F8CC-6F99-7AAB",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(EqCurveBoost,PeaksAndShelvesCount)",
+          "path": "host_tests/dsp_core/eq_curve_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            56,
+            63
+          ],
+          "sha256": "be203a73122864e45900b259e2a7761c2827fc3bb1b7ee98df44af5c2f46992b",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 73,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "976B-C201-944B-E911",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(EqCurveBoost,FiltersWithoutGainNeverBoost)",
+          "path": "host_tests/dsp_core/eq_curve_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            67,
+            74
+          ],
+          "sha256": "2a6fefef1bff6875eb028e37f09cec1a975d98e8226424118aa4cb2507274213",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "24FD-D724-5A1A-C093",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(EqCurveBoost,TheHighestOfTheBands)",
+          "path": "host_tests/dsp_core/eq_curve_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            78,
+            87
+          ],
+          "sha256": "cb0429ad8ef8dc82c1b1b0b1fd5ba76106db6ff88bed0d6a0cf797b8cb39d2b9",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8AF1-9E7D-307C-9C67",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/dsp_core/eq_design_tests.cpp",
       "path": "host_tests/dsp_core/eq_design_tests.cpp",
       "language": "cpp",
@@ -689518,5 +690246,5 @@
       "framework": "ESP-IDF 6.1"
     }
   ],
-  "certificate_id": "1F58-222E-2A04-CCE3"
+  "certificate_id": "05D3-81B7-59B5-30D3"
 }

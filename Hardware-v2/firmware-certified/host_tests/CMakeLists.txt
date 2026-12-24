@@ -823,6 +823,7 @@ add_library(dsp_core
   ../components/dsp_core/src/factory_scenes.cpp
   ../components/dsp_core/src/headroom_rule.cpp
   ../components/dsp_core/src/routing_matrix.cpp
+  ../components/dsp_core/src/eq_curve.cpp
   ../components/dsp_core/src/trim_glide.cpp
   ../components/dsp_core/src/compressor.cpp
   ../components/dsp_core/src/compressor_setup.cpp
@@ -918,6 +919,7 @@ add_executable(dsp_core_tests
   dsp_core/mix_scene_tests.cpp
   dsp_core/headroom_rule_tests.cpp
   dsp_core/routing_matrix_tests.cpp
+  dsp_core/eq_curve_tests.cpp
   dsp_core/trim_glide_tests.cpp
   dsp_core/adau_registers_tests.cpp
   dsp_core/dsp_service_start_tests.cpp

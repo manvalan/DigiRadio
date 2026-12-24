@@ -9,6 +9,7 @@ idf_component_register(SRCS
     "src/factory_scenes.cpp"
     "src/headroom_rule.cpp"
     "src/routing_matrix.cpp"
+    "src/eq_curve.cpp"
     "src/trim_glide.cpp"
     "src/compressor.cpp"
     "src/compressor_setup.cpp"
