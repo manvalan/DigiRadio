@@ -2383,7 +2383,8 @@ add_test(NAME littlefs_volume_tests COMMAND littlefs_volume_tests)
 add_executable(no_format_on_mount_tests
   storage_core/no_format_on_mount_tests.cpp)
 target_compile_definitions(no_format_on_mount_tests PRIVATE
-  DIGIRADIO_COMPONENTS_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../components")
+  DIGIRADIO_COMPONENTS_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../components"
+  DIGIRADIO_MAIN_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../main")
 target_link_libraries(no_format_on_mount_tests PRIVATE GTest::gtest_main)
 add_test(NAME no_format_on_mount_tests COMMAND no_format_on_mount_tests)
 

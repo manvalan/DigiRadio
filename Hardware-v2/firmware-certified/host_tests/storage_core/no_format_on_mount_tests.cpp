@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 60E9-F416-539D-20CC
+// uses-cert: stamp-file GOLD 10A2-6A85-F38B-408E
 /// @file
 /// No source asks the filesystem to format when a mount fails, and only the
 /// adapters of the library under the volume may call its format.
@@ -36,18 +36,31 @@ void expectNoSilentFormat(const std::filesystem::path& path)
     }
 }
 
-// uses-cert: stamp GOLD D457-89C8-D1AC-5319
-TEST(NoFormatOnMount, HoldsForEverySourceOfTheComponents)
+/// Looks at every file under the root and says how many it saw.
+// uses-cert: stamp GOLD 43CF-936E-B23D-5DEA
+int expectNoSilentFormatUnder(const char* root)
 {
     int seen = 0;
-    for (const auto& entry : std::filesystem::recursive_directory_iterator(
-             DIGIRADIO_COMPONENTS_DIR)) {
+    for (const auto& entry :
+         std::filesystem::recursive_directory_iterator(root)) {
         if (entry.is_regular_file()) {
             expectNoSilentFormat(entry.path());
             ++seen;
         }
     }
-    EXPECT_GT(seen, 0);
+    return seen;
+}
+
+// uses-cert: stamp GOLD 3211-1B16-B130-8077
+TEST(NoFormatOnMount, HoldsForEverySourceOfTheComponents)
+{
+    EXPECT_GT(expectNoSilentFormatUnder(DIGIRADIO_COMPONENTS_DIR), 0);
+}
+
+// uses-cert: stamp GOLD 90D5-D32F-E2EF-57BA
+TEST(NoFormatOnMount, HoldsForTheCompositionOfMain)
+{
+    EXPECT_GT(expectNoSilentFormatUnder(DIGIRADIO_MAIN_DIR), 0);
 }
 
 }  // namespace

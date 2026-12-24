@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3C4A-88E6-849B-1B9F
+// uses-cert: stamp-file GOLD F79D-8F46-8713-F3EE
 /// @file
 /// Composition of the filesystem on U3 (filesystem.md 4-bis, W6) and of
 /// the services loop.
@@ -76,7 +76,7 @@ FsCore::FsCore(FsSide& side, FsBlock& block,
 }
 
 /// The task beats in the monitor of the link, under the Fs identity.
-// uses-cert: stamp GOLD 163D-786F-FFA7-B612
+// uses-cert: stamp GOLD E437-6659-9D1E-2B14
 FsRunner::FsRunner(FsSide& side, FsCore& core, Link& link,
                    const boot::IRunCondition& run) noexcept
     : writer({.access = side.files.access,
@@ -86,7 +86,7 @@ FsRunner::FsRunner(FsSide& side, FsCore& core, Link& link,
       worker(side.queue, core.service),
       hooks(side.files.access, side.mountedWork(),
             {.writer = writer, .reader = side.files.reader}),
-      round(stepList({&worker, &hooks})),
+      round(stepList({&side, &worker, &hooks})),
       task(link.tasks,
            boot_shell::PeriodicParts{round, link.monitor, link.clock,
                                      link.delay, run},
@@ -111,7 +111,7 @@ void NoMountedWork::afterMount(storage::IFileWriter& /*writer*/,
 }
 
 /// Nothing here talks to U3.
-// uses-cert: stamp GOLD 273B-FC0C-A000-64D0
+// uses-cert: stamp GOLD 8329-011D-9E8F-AE8B
 FsSide::FsSide(const boot::IOtaState& update, U3Side& u3) noexcept
     : u3(u3), ota(update)
 {
@@ -119,7 +119,7 @@ FsSide::FsSide(const boot::IOtaState& update, U3Side& u3) noexcept
 
 /// Without a look there is no probe, so nothing is built. A task that
 /// cannot start is not retried: its heartbeat stays registered and silent.
-// uses-cert: stamp GOLD 3C14-601A-1425-3DC9
+// uses-cert: stamp GOLD FD63-C5CD-4FD1-514D
 void FsSide::start(Link& link, const boot::IRunCondition& run)
 {
     if (!u3.found) {
@@ -129,14 +129,13 @@ void FsSide::start(Link& link, const boot::IRunCondition& run)
     stack.emplace(*this, probe, link, run);
     u3.watch.watchVolume(stack->core.service);
     stack->core.service.start(probe);
-    // The first step mounts here, on the boot task, before the audio.
-    static_cast<void>(stack->core.service.step());
+    // The fs task mounts at its first round: no other task waits for U3.
     static_cast<void>(stack->runner.task.start());
 }
 
-/// A step that fails is tried again at a later one, as FsService decides;
-/// what failed is in the published state.
-// uses-cert: stamp GOLD 076B-2798-5054-BF2B
+/// Ticked by the fs task. A step that fails is tried again at a later one,
+/// as FsService decides; what failed is in the published state.
+// uses-cert: stamp GOLD B9B7-2F67-182B-B331
 void FsSide::tick(core::Instant<core::ms> /*now*/)
 {
     if (stack) {
@@ -171,21 +170,20 @@ FsDiagEntry::diagnostics() const
     return report;
 }
 
-/// U3 and the filesystem come after the power side and the audio: a read
-/// of U3 or a mount never delays them.
-// uses-cert: stamp GOLD 4761-81D0-B826-76EE
+/// U3 comes after the power side and the audio: its read never delays
+/// them. The filesystem is not a step: the fs task mounts it.
+// uses-cert: stamp GOLD D656-7F8F-2C83-7025
 ServicesLoop::ServicesLoop(const ServicesLoopParts& parts,
                            const ListenSideParts& listen) noexcept
     : u3(parts.link),
       fs(parts.update, u3),
       listening(listen),
-      work(stepList(
-          {&parts.power, &parts.audio, &listening.starter, &u3, &fs}))
+      work(stepList({&parts.power, &parts.audio, &listening.starter, &u3}))
 {
 }
 
 /// The look comes first: the filesystem is built over what it found.
-// uses-cert: stamp GOLD 0D4A-B42B-FCE7-9C77
+// uses-cert: stamp GOLD C430-0914-CA69-4C4B
 void ServicesLoop::start(Link& link, const boot::IRunCondition& run)
 {
     u3.start(link.clock);
