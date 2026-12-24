@@ -18,7 +18,7 @@
   .box { border: 2px solid #a84f00; border-radius: 0.6rem; padding: 0.75rem;
     background: #fff; white-space: pre-line; }
   #notes { white-space: pre-line; }
-  #digest { overflow-wrap: anywhere; font-size: 0.8rem; }
+  .result { font-size: 1.6rem; font-weight: 700; line-height: 1.3; }
   @media (prefers-color-scheme: dark) {
     body { background: #0b0c10; color: #f1f2f4; }
     .box { background: #16181d; }
@@ -33,12 +33,10 @@
 <p id="status" role="status" aria-live="polite">Un momento…</p>
 <progress id="progress" max="1" value="0" hidden></progress>
 <p id="warning" class="box" hidden></p>
-<button id="accept" type="button" hidden>Sì, cominciamo</button>
-<button id="download" type="button" hidden>Scarica</button>
-<button id="save" type="button" hidden>Salva il file</button>
+<p id="result" class="result" role="status" hidden></p>
 <button id="install" type="button" hidden>Aggiorna</button>
 <button id="resume" type="button" hidden>Continua</button>
-<p id="digest" hidden></p>
+<button id="save" type="button" hidden>Salva il file</button>
 <p id="rescue" class="box" hidden></p>
 <noscript><p>Per aggiornare la radio serve JavaScript.</p></noscript>
 <script>
@@ -77,13 +75,29 @@
     stallTimeoutMs: 30000,
     deliveryTimeoutMs: 180000,
     pollMs: 2000,
-    // How long the page looks for the radio back on the home network.
-    returnWaitMs: 180000,
+    // How long the page looks for the radio back on the home network: a
+    // mesh network may take minutes to give it its address again.
+    returnWaitMs: 300000,
     secondsPerMinute: 60,
+    // How often, and how long, the page asks the radio's own address for the
+    // safe image after sending it there.
+    probeMs: 3000,
+    safeWaitMs: 300000,
+    // How long the page waits for the home network to be copied.
+    copyWaitMs: 300000,
+    // How long the phone keeps the record of an update it started.
+    attemptMaxAgeMs: 3600000,
+  });
+
+  // Where the phone keeps the update it started (localStorage of the
+  // radio's address), so that a page opened again knows the outcome.
+  DR.storage = Object.freeze({
+    attemptKey: "digiradio-update",
   });
 
   DR.http = Object.freeze({
     ok: 200,
+    notFound: 404,
     conflict: 409,
   });
 
@@ -626,6 +640,12 @@
 {
   const DR = globalThis.DR || (globalThis.DR = {});
 
+  // The version of this radio's production image in a reply, or null.
+  function infoOf(reply) {
+    const info = reply.status === DR.http.ok && DR.parseJson(reply.bytes);
+    return info && info.board === DR.config.board ? info : null;
+  }
+
   class Radio {
     constructor(fetchImpl) {
       this.fetch = fetchImpl;
@@ -644,11 +664,42 @@
     async version(origin = "") {
       try {
         const reply = await this.send(`${origin}/api/system/version`, {});
-        const info = reply.status === DR.http.ok &&
-          DR.parseJson(reply.bytes);
-        return info && info.board === DR.config.board ? info : null;
+        return infoOf(reply);
       } catch (error) {
         return null;
+      }
+    }
+
+    // What answers on the page's own address: { kind: "production", info }
+    // for this radio, { kind: "safe" } for a 404 on the version (the safe
+    // image has no such route), else { kind: "silent" }. It changes nothing.
+    async probe() {
+      try {
+        const reply = await this.send("/api/system/version", {});
+        if (reply.status === DR.http.notFound) {
+          return { kind: "safe" };
+        }
+        const info = infoOf(reply);
+        return info ? { kind: "production", info } : { kind: "silent" };
+      } catch (error) {
+        return { kind: "silent" };
+      }
+    }
+
+    // True when the safe image on the page's own address stored the image.
+    // Same origin: the answer can be read and no CORS is needed.
+    async deliver(image) {
+      try {
+        const reply = await DR.exchange(this.fetch, {
+          url: "/api/system/ota", timeoutMs: DR.times.deliveryTimeoutMs,
+          limit: DR.limits.replyBytes,
+          options: { method: "POST", cache: "no-store",
+            headers: { "Content-Type": "application/octet-stream" },
+            body: image.slice().buffer },
+        });
+        return reply.status === DR.http.ok;
+      } catch (error) {
+        return false;
       }
     }
 
@@ -779,15 +830,26 @@
   const failed = (message, retry) =>
     ({ status: "failed", message, retry });
 
+  // The minutes of listening still missing in the trial hour, or null
+  // when the radio does not say.
+  function minutesToGo(info) {
+    const { trial_audio_s: done, trial_required_s: required } = info;
+    if (!Number.isInteger(done) || !Number.isInteger(required)) {
+      return null;
+    }
+    return Math.ceil(Math.max(required - done, 0) /
+      DR.times.secondsPerMinute);
+  }
+
   // The countdown of the trial hour and the checks still waited for.
   function trialText(info) {
     const minute = DR.times.secondsPerMinute;
-    const { trial_audio_s: done, trial_required_s: required } = info;
+    const left = minutesToGo(info);
     const parts = ["Ora è in prova: ascoltala senza staccare la spina."];
-    if (Number.isInteger(done) && Number.isInteger(required)) {
-      const left = Math.ceil(Math.max(required - done, 0) / minute);
+    if (left !== null) {
       parts.push(`Mancano ${left} minuti di ascolto ` +
-        `(${Math.floor(done / minute)} su ${required / minute}).`);
+        `(${Math.floor(info.trial_audio_s / minute)} su ` +
+        `${info.trial_required_s / minute}).`);
     }
     const pending = info.checks_pending || [];
     if (pending.length > 0) {
@@ -795,6 +857,18 @@
     }
     return parts.join(" ");
   }
+
+  // The minutes of listening left in the trial hour, or "" without them.
+  function minutesLeft(info) {
+    const left = minutesToGo(info);
+    return info.trial && left !== null ?
+      ` Mancano ${left} minuti di ascolto.` : "";
+  }
+
+  // The one final screen of an update that arrived, read from the radio.
+  const updated = (info) => ({ status: "updated",
+    message: `Aggiornata alla versione ${info.version}. Lascia la radio ` +
+      `accesa su una stazione per un'ora.${minutesLeft(info)}` });
 
   const silentRadio = "La radio non risponde. Controlla che sia accesa e " +
     "che il telefono sia sulla stessa rete Wi-Fi.";
@@ -817,12 +891,6 @@
     silentRadio,
     notCopied,
     unheard: () => failed(silentRadio, true),
-    join: (name) => joinAp(`Collega il telefono al${network(name)}, ` +
-      "poi torna qui e premi Continua."),
-    joinUnsure: (name) => joinAp("Non so se la radio si è preparata. " +
-      `Collega il telefono al${network(name)}, poi torna qui e premi ` +
-      "Continua. Se la rete non compare, ricollegati alla rete di casa e " +
-      "ricarica la pagina."),
     notFound: (name) => joinAp("Non trovo la radio. Controlla che il " +
       `telefono sia collegato al${network(name)}, poi premi Continua.`),
     refused: () => failed("La radio non può aggiornarsi adesso. Non è " +
@@ -831,15 +899,84 @@
     error: () => failed("La radio ha risposto con un errore. Riprova.",
       true),
     sent: "Fatto. Ricollega il telefono alla rete di casa.",
+    // The phases of the one tap, one sentence each.
+    downloading: "Scarico e controllo l'aggiornamento…",
+    preparing: "Preparo la radio…",
+    restarting: "La radio si riavvia nella versione di emergenza. Non " +
+      "chiudere questa pagina.",
+    sending: "Invio l'aggiornamento alla radio…",
+    installing: "Installo la versione nuova…",
+    resuming: "La radio è ancora nella versione di emergenza: riprendo " +
+      "l'aggiornamento…",
+    stayed: () => failed("La radio non è passata alla versione di " +
+      "emergenza. Non è cambiato nulla: riprova.", true),
+    notApplied: (info) => "L'aggiornamento non è riuscito: la radio ha " +
+      `ancora la versione ${info.version}. Puoi riprovare.`,
+    elsewhere: (name) => joinAp("La radio non risponde sulla rete di " +
+      `casa. Collega il telefono al${network(name)}, poi torna qui e ` +
+      "premi Continua."),
+    checking: "L'invio si è interrotto: controllo se la radio l'ha " +
+      "ricevuto…",
     interrupted: "L'invio si è interrotto: controllo se la radio l'ha " +
       "ricevuto. Ricollega il telefono alla rete di casa.",
-    updated: (info) => ({ status: "updated",
-      message: `Aggiornata alla versione ${info.version}.` +
-        (info.trial ? ` ${trialText(info)}` : "") }),
-    oldVersion: (info) => fallback("La radio è ripartita con la versione " +
-      `${info.version}: l'aggiornamento non è riuscito.`),
-    gone: () => fallback("La radio non è tornata sulla rete di casa."),
+    updated,
+    oldVersion: (info) => failed("Aggiornamento non riuscito: la radio è " +
+      `tornata alla versione ${info.version}. Non è cambiato nulla.`, true),
+    gone: () => fallback("La radio non risponde."),
   });
+}
+// The update the phone started, kept in the localStorage of the radio's
+// address. The radio writes nothing: a page opened again reads it to say
+// how the update ended.
+"use strict";
+{
+  const DR = globalThis.DR || (globalThis.DR = {});
+
+  class Attempt {
+    // `storage` is the window's localStorage, or null when there is none.
+    constructor(storage, now) {
+      this.storage = storage;
+      this.now = now;
+    }
+
+    // Keeps the target version and the image that ran before it.
+    save(target, running) {
+      this.write(JSON.stringify({ target, from: running.version,
+        fromSha: running.sha256, at: this.now() }));
+    }
+
+    // The record, or null when there is none or it is older than an hour.
+    load() {
+      try {
+        const record = JSON.parse(this.storage.getItem(
+          DR.storage.attemptKey));
+        const fresh = record && typeof record.target === "string" &&
+          this.now() - record.at < DR.times.attemptMaxAgeMs;
+        return fresh ? record : null;
+      } catch (error) {
+        return null;
+      }
+    }
+
+    clear() {
+      try {
+        this.storage.removeItem(DR.storage.attemptKey);
+      } catch (error) {
+        // A phone without storage keeps nothing to clear.
+      }
+    }
+
+    // A phone in private mode may refuse: the update goes on without it.
+    write(text) {
+      try {
+        this.storage.setItem(DR.storage.attemptKey, text);
+      } catch (error) {
+        // Only the outcome after a reload is lost.
+      }
+    }
+  }
+
+  DR.Attempt = Attempt;
 }
 // The way of an image into the radio: to the safe image, through its
 // access point into the other slot, then back to the home network.
@@ -867,10 +1004,65 @@
         DR.messages.notCopied(info.safe_network_reason);
     }
 
-    // Sends the radio to the safe image, if it can join the home network
-    // from there.
-    async leave(release) {
-      return await this.unready() || this.depart(release);
+    // Waits, at most copyWaitMs, for the home network to be copied into the
+    // safe image; null when it is, else why the radio must stay.
+    async copied() {
+      const deadline = this.clock.now() + DR.times.copyWaitMs;
+      let reason = await this.unready();
+      while (reason && reason.retry && this.clock.now() < deadline) {
+        await this.clock.sleep(DR.times.probeMs);
+        reason = await this.unready();
+      }
+      return reason;
+    }
+
+    // The one tap: the radio goes to the safe image, which joins the home
+    // network on the same address and gets the image there. `hooks` holds
+    // onStep(text) and onLeave(), called just before the radio is moved.
+    async run(release, hooks) {
+      hooks.onStep(DR.messages.preparing);
+      const stop = await this.copied();
+      if (stop) {
+        return stop;
+      }
+      hooks.onLeave();
+      const left = await this.depart(release);
+      if (left.status !== "left") {
+        return left;
+      }
+      hooks.onStep(DR.messages.restarting);
+      return this.meetSafe(release, hooks.onStep);
+    }
+
+    // Hands the image over once the safe image answers on the same address.
+    async meetSafe(release, onStep) {
+      const seen = await this.awaitSafe();
+      if (seen === "safe") {
+        return this.handOver(release, onStep);
+      }
+      return seen === "production" ? DR.messages.stayed() :
+        DR.messages.elsewhere(release.network);
+    }
+
+    // What answered last on the page's own address, asked every probeMs for
+    // at most safeWaitMs: "safe" as soon as the safe image does.
+    async awaitSafe() {
+      const deadline = this.clock.now() + DR.times.safeWaitMs;
+      let seen = "silent";
+      while (seen !== "safe" && this.clock.now() < deadline) {
+        await this.clock.sleep(DR.times.probeMs);
+        seen = (await this.radio.probe()).kind;
+      }
+      return seen;
+    }
+
+    // One POST of the image to the safe image on the same address, then the
+    // wait for the new version.
+    async handOver(release, onStep) {
+      onStep(DR.messages.sending);
+      const answered = await this.radio.deliver(release.image);
+      onStep(answered ? DR.messages.installing : DR.messages.checking);
+      return this.comeBack(release);
     }
 
     // The one request that moves the radio.
@@ -882,8 +1074,9 @@
       if (answer === "error") {
         return DR.messages.error();
       }
-      return answer === "ok" ? DR.messages.join(release.network) :
-        DR.messages.joinUnsure(release.network);
+      // A lost answer may still have moved it: the wait tells.
+      return { status: "left", sure: answer === "ok",
+        network: release.network };
     }
 
     // One POST of the image for each call, never more.
@@ -951,9 +1144,10 @@
   }
 
   class UpdateFlow {
-    constructor({ fetch: fetchImpl, sleep, now }) {
+    constructor({ fetch: fetchImpl, sleep, now, storage = null }) {
       this.site = new DR.Site(fetchImpl);
       this.delivery = new DR.Delivery(fetchImpl, { sleep, now });
+      this.attempt = new DR.Attempt(storage, now);
       this.port = "";
       this.offer = null;
       this.accepted = false;
@@ -962,19 +1156,52 @@
       this.release = null;
     }
 
-    // { status: "redirect", url }, { status: "stop", message, ... } or
-    // { status: "available", running, manifest }.
+    // { status: "redirect", url }, { status: "stop", message, ... },
+    // { status: "updated", message } after an update this phone started,
+    // { status: "resumable" } while it is still in the safe image, or
+    // { status: "available", running, manifest, note }.
     async start({ hostname, port }) {
-      const running = await this.delivery.radio.version();
-      if (!running) {
-        throw new DR.UpdateError(DR.messages.silentRadio);
+      const answer = await this.delivery.radio.probe();
+      if (answer.kind !== "production") {
+        return this.whileAway(answer);
       }
+      const running = answer.info;
       this.port = port;
       const origin = homeOrigin(running, port);
       if (!isAddress(hostname) && origin) {
         return { status: "redirect", url: `${origin}/update` };
       }
-      return this.consider(running, await this.site.manifest());
+      return this.settle(running) ||
+        this.consider(running, await this.site.manifest());
+    }
+
+    // A radio that is not in production now: an update this phone started
+    // goes on while it is in the safe image; anything else is silence.
+    whileAway(answer) {
+      this.pending = this.attempt.load();
+      if (answer.kind === "safe" && this.pending) {
+        return { status: "resumable" };
+      }
+      throw new DR.UpdateError(DR.messages.silentRadio);
+    }
+
+    // The end of an update this phone started: the final screen when the
+    // radio runs its version, else null with a note when it runs the one
+    // from before. The record goes once nothing is left to say.
+    settle(running) {
+      const record = this.attempt.load();
+      if (record && running.version === record.target) {
+        if (!running.trial) {
+          this.attempt.clear();
+        }
+        return DR.messages.updated(running);
+      }
+      if (record) {
+        this.attempt.clear();
+        this.note = running.version === record.from ?
+          DR.messages.notApplied(running) : null;
+      }
+      return null;
     }
 
     consider(running, manifest) {
@@ -982,10 +1209,10 @@
       this.offer = reason ? null : { running, manifest };
       return reason ? { status: "stop", running, manifest,
         message: stopMessage(reason, manifest, running) } :
-        { status: "available", running, manifest };
+        { status: "available", running, manifest, note: this.note };
     }
 
-    // The person's yes to the trial hour and the change of network.
+    // The person's tap on "Aggiorna".
     accept() {
       this.accepted = true;
     }
@@ -1002,19 +1229,41 @@
       return bytes;
     }
 
-    // Sends the radio to the safe image: see Delivery.leave.
-    async install() {
-      if (!this.image) {
-        throw new DR.UpdateError("Prima scarica l'aggiornamento.");
-      }
-      const { manifest, running } = this.offer;
-      this.release = {
-        version: manifest.version,
-        image: this.image,
+    // The one tap: download and check, then the radio goes to the safe
+    // image and comes back with the new version. onStep(text) says each
+    // phase, onProgress(done, total) the download.
+    async update(onStep, onProgress) {
+      this.accept();
+      onStep(DR.messages.downloading);
+      await this.download(onProgress);
+      this.release = this.releaseOf(this.offer);
+      const { running } = this.offer;
+      return this.delivery.run(this.release, { onStep,
+        onLeave: () => this.attempt.save(this.release.version, running) });
+    }
+
+    // What the delivery needs of the offer and the checked image.
+    releaseOf({ manifest, running }) {
+      return { version: manifest.version, image: this.image,
         network: running.safe_ap || DR.config.safeApPrefix,
-        origin: homeOrigin(running, this.port),
-      };
-      return this.delivery.leave(this.release);
+        origin: homeOrigin(running, this.port) };
+    }
+
+    // The page opened again while the radio waits in the safe image: the
+    // release is downloaded and checked again, then handed over.
+    async resumeAfterReload(onStep, onProgress) {
+      onStep(DR.messages.resuming);
+      const record = this.pending;
+      const manifest = await this.site.manifest();
+      if (manifest.version !== record.target) {
+        throw new DR.UpdateError(DR.messages.silentRadio);
+      }
+      this.offer = { manifest,
+        running: { version: record.from, sha256: record.fromSha } };
+      this.accept();
+      await this.download(onProgress);
+      this.release = this.releaseOf(this.offer);
+      return this.delivery.handOver(this.release, onStep);
     }
 
     // The person's "Continua", on the radio's network.
@@ -1034,14 +1283,12 @@
 {
   const DR = globalThis.DR || (globalThis.DR = {});
 
-  const consentText = "Dopo l'aggiornamento serve un'ora di ascolto " +
-    "senza staccare la spina; comincia quando puoi.\nDurante " +
-    "l'aggiornamento il telefono dovrà collegarsi per un minuto alla rete " +
-    "Wi-Fi della radio.";
+  const consentText = "Dopo l'aggiornamento lascia la radio accesa su una " +
+    "stazione per un'ora, senza staccare la spina.\nTieni questa pagina " +
+    "aperta fino alla fine: ci vogliono alcuni minuti.";
 
   const keepOpenText = "Non chiudere questa pagina e tieni lo schermo " +
-    "acceso fino alla fine. Non togliere la corrente alla radio.\n" +
-    "Su iPhone: Impostazioni, Schermo e luminosità, Blocco automatico, Mai.";
+    "acceso fino alla fine. Non togliere la corrente alla radio.";
 
   const rescueText = (network) =>
     "Se la pagina si chiude o la radio non si riprende:\n" +
@@ -1049,14 +1296,15 @@
     `2. Apri nel browser http://${DR.config.safeApAddress}/\n` +
     "3. Sotto «Firmware OTA» scegli il file salvato e premi «Upload».";
 
-  const buttons = ["accept", "download", "install", "resume"];
+  const buttons = ["install", "resume", "save"];
 
-  // Which buttons and boxes each result of a delivery leaves on screen.
+  // Which buttons and boxes each result leaves on screen: the radio's
+  // network and the file appear only when the way at home failed.
   const shownAfter = {
-    joinAp: ["resume", "warning", "rescue"],
-    fallback: ["resume", "rescue"],
-    failed: ["install", "rescue"],
-    refused: ["rescue"],
+    joinAp: ["resume", "save", "warning", "rescue"],
+    fallback: ["resume", "save", "rescue"],
+    failed: ["install"],
+    refused: [],
     updated: [],
   };
 
@@ -1083,49 +1331,44 @@
       });
     }
 
+    // The versions, the notes and, when there is one, the single button.
     offer(result) {
       this.at("running").textContent =
         `Versione nella radio: ${result.running.version}`;
       this.at("offer").textContent =
         `Versione sul sito: ${result.manifest.version}`;
       this.at("notes").textContent = result.manifest.notes;
+      this.at("rescue").textContent = rescueText(
+        result.running.safe_ap || DR.config.safeApPrefix);
       const available = result.status === "available";
-      this.say(available ? "C'è una versione nuova." : result.message);
+      this.say(available ? result.note || "C'è una versione nuova." :
+        result.message);
       this.at("warning").textContent = consentText;
       this.show("warning", available);
-      this.show("accept", available);
+      this.show("install", available);
     }
 
-    accepted() {
-      this.show("warning", false);
-      this.show("accept", false);
-      this.show("download");
-    }
-
-    downloaded(network, digest) {
-      this.at("digest").textContent = `impronta dell'immagine: ${digest}`;
-      this.show("digest");
-      this.show("download", false);
-      this.show("save");
-      this.show("install");
-      this.at("rescue").textContent = rescueText(network);
-      this.show("rescue");
-      this.say("File controllato. Premi «Salva il file» per tenerne una " +
-        "copia, poi «Aggiorna».");
-    }
-
-    working() {
+    // One phase of the update: its sentence, and nothing to press.
+    working(text) {
+      this.say(text);
       this.at("warning").textContent = keepOpenText;
       this.show("warning");
-      this.show("install", false);
-      this.show("resume", false);
+      buttons.forEach((id) => this.show(id, false));
     }
 
+    progressTo(fraction) {
+      this.show("progress");
+      this.at("progress").value = fraction;
+    }
+
+    // The one final screen, and what is left to press.
     result(result) {
-      this.say(result.message);
+      this.say("");
+      this.at("result").textContent = result.message;
+      this.show("result");
       const refused = result.status === "failed" && !result.retry;
       const shown = shownAfter[refused ? "refused" : result.status];
-      ["install", "resume", "warning", "rescue"].forEach(
+      [...buttons, "warning", "rescue"].forEach(
         (id) => this.show(id, shown.includes(id)));
     }
   }
@@ -1143,6 +1386,15 @@
     now: () => win.Date.now(),
   });
 
+  // Safari in private mode may refuse localStorage: then nothing is kept.
+  function storageOf(win) {
+    try {
+      return win.localStorage;
+    } catch (error) {
+      return null;
+    }
+  }
+
   // Only secure pages have wakeLock: on the radio it is usually missing.
   async function keepAwake(win) {
     try {
@@ -1156,7 +1408,8 @@
     constructor(win) {
       this.win = win;
       this.view = new DR.View(win.document);
-      this.flow = new DR.UpdateFlow(browserDeps(win));
+      this.flow = new DR.UpdateFlow({ ...browserDeps(win),
+        storage: storageOf(win) });
       this.busy = false;
       // True from "Aggiorna" until the radio is back.
       this.away = false;
@@ -1181,29 +1434,26 @@
       }
     }
 
+    // The first screen: the offer, the end of an update or its next step.
     async open() {
       this.view.say("Controllo se c'è una versione nuova…");
       const result = await this.flow.start(this.win.location);
       if (result.status === "redirect") {
         this.win.location.replace(result.url);
-        return;
+      } else if (result.status === "resumable") {
+        await this.deliver((onStep, onProgress) =>
+          this.flow.resumeAfterReload(onStep, onProgress));
+      } else if (result.status === "updated") {
+        this.view.result(result);
+      } else {
+        this.view.offer(result);
       }
-      this.view.offer(result);
     }
 
-    accept() {
-      this.flow.accept();
-      this.view.accepted();
-    }
-
-    async download() {
-      this.view.say("Scarico l'aggiornamento…");
-      this.view.show("progress");
-      await this.flow.download((done, total) => {
-        this.view.at("progress").value = done / total;
-      });
-      this.view.downloaded(this.flow.offer.running.safe_ap ||
-        DR.config.safeApPrefix, this.flow.imageDigest);
+    // The one tap.
+    update() {
+      return this.deliver((onStep, onProgress) =>
+        this.flow.update(onStep, onProgress));
     }
 
     save() {
@@ -1215,14 +1465,14 @@
       link.click();
     }
 
-    // Runs a step of the delivery with the screen kept on.
+    // Runs the delivery with the screen kept on, then shows how it ended.
     async deliver(step) {
       this.away = true;
-      this.view.working();
       const lock = await keepAwake(this.win);
       try {
-        const result = await step();
-        this.away = result.status !== "updated";
+        const result = await step((text) => this.view.working(text),
+          (done, total) => this.view.progressTo(done / total));
+        this.away = !["updated", "failed"].includes(result.status);
         this.view.result(result);
       } finally {
         if (lock) {
@@ -1231,13 +1481,9 @@
       }
     }
 
-    install() {
-      return this.deliver(() => this.flow.install());
-    }
-
+    // "Continua", after the phone joined the radio's own network.
     resume() {
-      return this.deliver(
-        () => this.flow.resume((text) => this.view.say(text)));
+      return this.deliver((onStep) => this.flow.resume(onStep));
     }
 
     // Asks before leaving while the radio may be waiting for the file.
@@ -1250,10 +1496,9 @@
     wire() {
       const on = (id, action) => this.view.at(id)
         .addEventListener("click", action);
-      on("accept", () => this.accept());
       on("save", () => this.save());
-      ["download", "install", "resume"].forEach((name) =>
-        on(name, () => this.oneAtATime(this[name])));
+      on("install", () => this.oneAtATime(this.update));
+      on("resume", () => this.oneAtATime(this.resume));
       this.win.addEventListener("beforeunload",
         (event) => this.guard(event));
       return this.oneAtATime(this.open);

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 60E9-1561-9C9E-B942
+// uses-cert: stamp-file GOLD DA4F-C218-4D9E-EACC
 // The steps of an update, without the screen. Every dependency is given to
 // the constructor: fetch, sleep(ms) and now().
 "use strict";
@@ -40,10 +40,11 @@
   }
 
   class UpdateFlow {
-    // uses-cert: stamp GOLD 2CFB-3C01-11B2-F643
-    constructor({ fetch: fetchImpl, sleep, now }) {
+    // uses-cert: stamp GOLD 0730-9FCE-EA82-674A
+    constructor({ fetch: fetchImpl, sleep, now, storage = null }) {
       this.site = new DR.Site(fetchImpl);
       this.delivery = new DR.Delivery(fetchImpl, { sleep, now });
+      this.attempt = new DR.Attempt(storage, now);
       this.port = "";
       this.offer = null;
       this.accepted = false;
@@ -52,32 +53,67 @@
       this.release = null;
     }
 
-    // { status: "redirect", url }, { status: "stop", message, ... } or
-    // { status: "available", running, manifest }.
-    // uses-cert: stamp GOLD 05F9-40D6-2072-2CB9
+    // { status: "redirect", url }, { status: "stop", message, ... },
+    // { status: "updated", message } after an update this phone started,
+    // { status: "resumable" } while it is still in the safe image, or
+    // { status: "available", running, manifest, note }.
+    // uses-cert: stamp GOLD D1D6-77C6-E25C-DB17
     async start({ hostname, port }) {
-      const running = await this.delivery.radio.version();
-      if (!running) {
-        throw new DR.UpdateError(DR.messages.silentRadio);
+      const answer = await this.delivery.radio.probe();
+      if (answer.kind !== "production") {
+        return this.whileAway(answer);
       }
+      const running = answer.info;
       this.port = port;
       const origin = homeOrigin(running, port);
       if (!isAddress(hostname) && origin) {
         return { status: "redirect", url: `${origin}/update` };
       }
-      return this.consider(running, await this.site.manifest());
+      return this.settle(running) ||
+        this.consider(running, await this.site.manifest());
     }
 
-    // uses-cert: stamp GOLD 92C0-16A9-D6BF-56D5
+    // A radio that is not in production now: an update this phone started
+    // goes on while it is in the safe image; anything else is silence.
+    // uses-cert: stamp GOLD A53B-1175-0E62-D36A
+    whileAway(answer) {
+      this.pending = this.attempt.load();
+      if (answer.kind === "safe" && this.pending) {
+        return { status: "resumable" };
+      }
+      throw new DR.UpdateError(DR.messages.silentRadio);
+    }
+
+    // The end of an update this phone started: the final screen when the
+    // radio runs its version, else null with a note when it runs the one
+    // from before. The record goes once nothing is left to say.
+    // uses-cert: stamp GOLD 53B9-F4AB-4433-70DC
+    settle(running) {
+      const record = this.attempt.load();
+      if (record && running.version === record.target) {
+        if (!running.trial) {
+          this.attempt.clear();
+        }
+        return DR.messages.updated(running);
+      }
+      if (record) {
+        this.attempt.clear();
+        this.note = running.version === record.from ?
+          DR.messages.notApplied(running) : null;
+      }
+      return null;
+    }
+
+    // uses-cert: stamp GOLD 4079-01FF-9475-B22B
     consider(running, manifest) {
       const reason = reasonToStop(manifest, running);
       this.offer = reason ? null : { running, manifest };
       return reason ? { status: "stop", running, manifest,
         message: stopMessage(reason, manifest, running) } :
-        { status: "available", running, manifest };
+        { status: "available", running, manifest, note: this.note };
     }
 
-    // The person's yes to the trial hour and the change of network.
+    // The person's tap on "Aggiorna".
     // uses-cert: stamp GOLD 7043-3047-0D97-1C6E
     accept() {
       this.accepted = true;
@@ -97,20 +133,45 @@
       return bytes;
     }
 
-    // Sends the radio to the safe image: see Delivery.leave.
-    // uses-cert: stamp GOLD BD30-89ED-22CD-785C
-    async install() {
-      if (!this.image) {
-        throw new DR.UpdateError("Prima scarica l'aggiornamento.");
-      }
-      const { manifest, running } = this.offer;
-      this.release = {
-        version: manifest.version,
-        image: this.image,
+    // The one tap: download and check, then the radio goes to the safe
+    // image and comes back with the new version. onStep(text) says each
+    // phase, onProgress(done, total) the download.
+    // uses-cert: stamp GOLD 7413-8228-C54D-54EF
+    async update(onStep, onProgress) {
+      this.accept();
+      onStep(DR.messages.downloading);
+      await this.download(onProgress);
+      this.release = this.releaseOf(this.offer);
+      const { running } = this.offer;
+      return this.delivery.run(this.release, { onStep,
+        // uses-cert: stamp GOLD 2A3E-FF76-8FB3-8340
+        onLeave: () => this.attempt.save(this.release.version, running) });
+    }
+
+    // What the delivery needs of the offer and the checked image.
+    // uses-cert: stamp GOLD 976E-EB48-576E-E3FC
+    releaseOf({ manifest, running }) {
+      return { version: manifest.version, image: this.image,
         network: running.safe_ap || DR.config.safeApPrefix,
-        origin: homeOrigin(running, this.port),
-      };
-      return this.delivery.leave(this.release);
+        origin: homeOrigin(running, this.port) };
+    }
+
+    // The page opened again while the radio waits in the safe image: the
+    // release is downloaded and checked again, then handed over.
+    // uses-cert: stamp GOLD 7859-471A-AE71-B904
+    async resumeAfterReload(onStep, onProgress) {
+      onStep(DR.messages.resuming);
+      const record = this.pending;
+      const manifest = await this.site.manifest();
+      if (manifest.version !== record.target) {
+        throw new DR.UpdateError(DR.messages.silentRadio);
+      }
+      this.offer = { manifest,
+        running: { version: record.from, sha256: record.fromSha } };
+      this.accept();
+      await this.download(onProgress);
+      this.release = this.releaseOf(this.offer);
+      return this.delivery.handOver(this.release, onStep);
     }
 
     // The person's "Continua", on the radio's network.

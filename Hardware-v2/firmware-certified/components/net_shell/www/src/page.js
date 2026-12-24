@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9CC3-35C7-7D56-FFF8
+// uses-cert: stamp-file GOLD 3371-653B-075D-02BC
 // The screen: what each button does. `win` is the browser's window.
 "use strict";
 {
@@ -15,6 +15,16 @@
     now: () => win.Date.now(),
   });
 
+  // Safari in private mode may refuse localStorage: then nothing is kept.
+  // uses-cert: stamp GOLD E4C5-44A1-8417-5E2A
+  function storageOf(win) {
+    try {
+      return win.localStorage;
+    } catch (error) {
+      return null;
+    }
+  }
+
   // Only secure pages have wakeLock: on the radio it is usually missing.
   // uses-cert: stamp GOLD B129-BB4C-BF87-4DA5
   async function keepAwake(win) {
@@ -26,11 +36,12 @@
   }
 
   class Page {
-    // uses-cert: stamp GOLD E2D7-73A1-D804-DF82
+    // uses-cert: stamp GOLD 7364-E21E-9C97-18E2
     constructor(win) {
       this.win = win;
       this.view = new DR.View(win.document);
-      this.flow = new DR.UpdateFlow(browserDeps(win));
+      this.flow = new DR.UpdateFlow({ ...browserDeps(win),
+        storage: storageOf(win) });
       this.busy = false;
       // True from "Aggiorna" until the radio is back.
       this.away = false;
@@ -56,33 +67,30 @@
       }
     }
 
-    // uses-cert: stamp GOLD CB4B-663D-ECBB-91F3
+    // The first screen: the offer, the end of an update or its next step.
+    // uses-cert: stamp GOLD 1667-DBE6-1BC7-8489
     async open() {
       this.view.say("Controllo se c'è una versione nuova…");
       const result = await this.flow.start(this.win.location);
       if (result.status === "redirect") {
         this.win.location.replace(result.url);
-        return;
+      } else if (result.status === "resumable") {
+        // uses-cert: stamp GOLD B2CA-341D-7930-E63F
+        await this.deliver((onStep, onProgress) =>
+          this.flow.resumeAfterReload(onStep, onProgress));
+      } else if (result.status === "updated") {
+        this.view.result(result);
+      } else {
+        this.view.offer(result);
       }
-      this.view.offer(result);
     }
 
-    // uses-cert: stamp GOLD 837B-9E21-1A59-AF78
-    accept() {
-      this.flow.accept();
-      this.view.accepted();
-    }
-
-    // uses-cert: stamp GOLD 39E4-D269-3186-C51A
-    async download() {
-      this.view.say("Scarico l'aggiornamento…");
-      this.view.show("progress");
-      // uses-cert: stamp GOLD 1A8C-6C21-9C88-B72A
-      await this.flow.download((done, total) => {
-        this.view.at("progress").value = done / total;
-      });
-      this.view.downloaded(this.flow.offer.running.safe_ap ||
-        DR.config.safeApPrefix, this.flow.imageDigest);
+    // The one tap.
+    // uses-cert: stamp GOLD DCB9-9B97-8D8D-45D6
+    update() {
+      // uses-cert: stamp GOLD 8A06-168E-DEE1-DAF3
+      return this.deliver((onStep, onProgress) =>
+        this.flow.update(onStep, onProgress));
     }
 
     // uses-cert: stamp GOLD 8989-8D6E-616A-EFCD
@@ -95,15 +103,17 @@
       link.click();
     }
 
-    // Runs a step of the delivery with the screen kept on.
-    // uses-cert: stamp GOLD DC99-638E-7F6B-C432
+    // Runs the delivery with the screen kept on, then shows how it ended.
+    // uses-cert: stamp GOLD 5787-FE07-00BC-FC8C
     async deliver(step) {
       this.away = true;
-      this.view.working();
       const lock = await keepAwake(this.win);
       try {
-        const result = await step();
-        this.away = result.status !== "updated";
+        // uses-cert: stamp GOLD 326A-FF4E-E93C-7A60
+        const result = await step((text) => this.view.working(text),
+          // uses-cert: stamp GOLD 3D64-59E2-7103-3B24
+          (done, total) => this.view.progressTo(done / total));
+        this.away = !["updated", "failed"].includes(result.status);
         this.view.result(result);
       } finally {
         if (lock) {
@@ -112,18 +122,11 @@
       }
     }
 
-    // uses-cert: stamp GOLD C9A9-5821-6358-55F6
-    install() {
-      // uses-cert: stamp GOLD 41FE-7AAB-F53B-760A
-      return this.deliver(() => this.flow.install());
-    }
-
-    // uses-cert: stamp GOLD 636B-DE6A-0AB4-EFCA
+    // "Continua", after the phone joined the radio's own network.
+    // uses-cert: stamp GOLD 700D-BB22-C571-5FBE
     resume() {
-      return this.deliver(
-        // uses-cert: stamp GOLD F10A-7508-7D3E-3ED9
-        // uses-cert: stamp GOLD 9DC7-EE07-FF4E-98B1
-        () => this.flow.resume((text) => this.view.say(text)));
+      // uses-cert: stamp GOLD B3FF-FAB8-82C1-99B7
+      return this.deliver((onStep) => this.flow.resume(onStep));
     }
 
     // Asks before leaving while the radio may be waiting for the file.
@@ -134,19 +137,17 @@
       }
     }
 
-    // uses-cert: stamp GOLD 04E5-DBEF-3F6F-BBC3
+    // uses-cert: stamp GOLD 8E87-E149-608C-26CE
     wire() {
       // uses-cert: stamp GOLD A3A2-AE1C-7057-51A7
       const on = (id, action) => this.view.at(id)
         .addEventListener("click", action);
-      // uses-cert: stamp GOLD FE1B-3788-453E-6DBF
-      on("accept", () => this.accept());
       // uses-cert: stamp GOLD 548C-F08B-BA16-EA53
       on("save", () => this.save());
-      // uses-cert: stamp GOLD B6F7-D881-F016-32E2
-      ["download", "install", "resume"].forEach((name) =>
-        // uses-cert: stamp GOLD DA5F-5C88-006B-6FCC
-        on(name, () => this.oneAtATime(this[name])));
+      // uses-cert: stamp GOLD 32AD-1286-DDC5-8C8F
+      on("install", () => this.oneAtATime(this.update));
+      // uses-cert: stamp GOLD 2FC5-1EBF-A98B-9541
+      on("resume", () => this.oneAtATime(this.resume));
       this.win.addEventListener("beforeunload",
         // uses-cert: stamp GOLD B75A-360A-D603-AEF8
         (event) => this.guard(event));
