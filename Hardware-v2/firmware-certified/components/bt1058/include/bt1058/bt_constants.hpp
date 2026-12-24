@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5CDF-9341-801D-731E
+// uses-cert: stamp-file GOLD 4821-664F-1608-82A4
 /// @file
 /// Values of the FSC-BT1058 AT interface: the lines the board sends and the
 /// limits of the device name. Everything here is a fact of the module or of
@@ -77,6 +77,20 @@ constexpr char kKeyVersion[] = "VER";
 constexpr char kKeyDeviceStatus[] = "DEVSTAT";
 constexpr char kKeyA2dpStatus[] = "A2DPSTAT";
 constexpr char kKeyPair[] = "PAIR";
+/// The remote control keys of the speaker, sent with no value, and the state
+/// of its playback: 0 stopped, 1 playing, 2 paused.
+constexpr char kKeyRemotePlay[] = "CTPLAY";
+constexpr char kKeyRemotePause[] = "CTPAUSE";
+constexpr char kKeyRemoteStop[] = "CTSTOP";
+constexpr char kKeyPlayStatus[] = "PLAYSTAT";
+constexpr std::uint32_t kPlayStatusStopped = 0;
+constexpr std::uint32_t kPlayStatusPlaying = 1;
+constexpr std::uint32_t kPlayStatusPaused = 2;
+
+/// Bits of the published word of the speaker that hold its state; the
+/// instant of its change takes the rest.
+constexpr unsigned kBtListeningStateBits = 8;
+
 /// The lines of the stream the module sends by itself.
 constexpr char kKeyI2sRate[] = "I2SSR";
 constexpr char kKeyA2dpRate[] = "A2DPSR";

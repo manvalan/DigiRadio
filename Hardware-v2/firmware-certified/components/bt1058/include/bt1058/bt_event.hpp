@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E09A-2D9A-6295-98E9
+// uses-cert: stamp-file GOLD F6AF-5777-A484-5051
 /// @file
 /// What one line of the BT1058 says, as a value.
 #pragma once
@@ -26,6 +26,8 @@ enum class BtEventKind {
     Pair,
     /// Any other +KEY=text line, such as +MODCFG=1.
     Value,
+    /// +CTPLAY, +CTPAUSE or +CTSTOP: a key with no value.
+    Notice,
     /// A line this firmware does not understand.
     Unknown,
 };

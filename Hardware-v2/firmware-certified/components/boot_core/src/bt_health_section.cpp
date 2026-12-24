@@ -1,8 +1,11 @@
-// uses-cert: stamp-file GOLD B943-B2F4-9461-3EDC
+// uses-cert: stamp-file GOLD F5EB-1123-0081-EBEA
 /// @file
 /// Health section of the Bluetooth module.
 
 #include "boot/bt_health_section.hpp"
+
+#include <array>
+#include <utility>
 
 #include "boot/json_constants.hpp"
 #include "boot/json_writer.hpp"
@@ -48,21 +51,44 @@ void addStream(JsonObjectBuilder& json, const BtStreamReport& stream)
     json.addNumber(kJsonDiscardedField, stream.discarded);
 }
 
+/// Names of the states of the speaker, in the order of SpeakerListening.
+constexpr auto kSpeakerNames = std::to_array<std::string_view>(
+    {kJsonSpeakerUnknown, kJsonSpeakerNone, kJsonSpeakerLinked,
+     kJsonSpeakerListening, kJsonSpeakerPaused});
+static_assert(kSpeakerNames.size() ==
+              std::to_underlying(SpeakerListening::Paused) + 1U);
+
+/// Writes the state of the speaker and since when, null while unknown.
+// uses-cert: stamp GOLD 7A68-E480-3FA5-13EA
+void addSpeaker(JsonObjectBuilder& json, const SpeakerReading& speaker)
+{
+    json.addText(kJsonSpeakerField,
+                 kSpeakerNames[std::to_underlying(speaker.state)]);
+    if (speaker.state == SpeakerListening::Unknown) {
+        json.addLiteral(kJsonSpeakerSinceField, kJsonNull);
+        return;
+    }
+    json.addNumber(kJsonSpeakerSinceField,
+                   static_cast<std::uint64_t>(
+                       speaker.since.fromOrigin().value()));
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD 7FD6-7156-ABD5-F53D
-BtHealthSection::BtHealthSection(const BtStatusCell& status) noexcept
-    : status_(status)
+// uses-cert: stamp GOLD 9C41-DABF-E6A9-1932
+BtHealthSection::BtHealthSection(const BtStatusCell& status,
+                                 const ISpeakerReading& speaker) noexcept
+    : status_(status), speaker_(speaker)
 {
 }
 
-// uses-cert: stamp GOLD FC1C-2C04-1EBD-6C50
+// uses-cert: stamp GOLD F301-C0D7-D5AF-DC58
 SectionName BtHealthSection::name() const
 {
     return SectionName::fixed(kJsonBtField);
 }
 
-// uses-cert: stamp GOLD 1C61-F583-D794-DD1A
+// uses-cert: stamp GOLD 654E-FA1D-E032-2B67
 std::optional<SectionValue> BtHealthSection::renderValue() const
 {
     JsonObjectBuilder json;
@@ -76,6 +102,7 @@ std::optional<SectionValue> BtHealthSection::renderValue() const
         json.addText(kJsonProfileBeforeField, before);
     }
     addStream(json, status_.stream());
+    addSpeaker(json, speaker_.reading());
     return sectionValueOrNone(json.str());
 }
 

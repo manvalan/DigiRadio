@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8963-3B3B-342C-E3C0
+// uses-cert: stamp-file GOLD F920-BDCD-BD51-29E0
 /// @file
 /// Values the BT1058 tests use.
 #pragma once
@@ -93,5 +93,20 @@ constexpr std::uint32_t kRate44k = 44100;
 
 /// One line with a value not valid for each member of the format.
 constexpr std::uint16_t kThreeLines = 3;
+
+}  // namespace bt1058_test
+
+namespace bt1058_test {
+
+/// Instants of the changes of the speaker, in ms.
+constexpr std::int64_t kHeardMs = 4000;
+constexpr std::int64_t kLaterHeardMs = 9000;
+constexpr std::int64_t kLastHeardMs = 12000;
+
+/// An uptime past 49 days, beyond 32 bits, in ms.
+constexpr std::int64_t kLongUptimeMs = 5000000000;
+
+/// Publications of the race between the writer and a reader.
+constexpr std::int64_t kRacePublications = 20000;
 
 }  // namespace bt1058_test

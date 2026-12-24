@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B771-B1B2-BE8C-F8BB
+// uses-cert: stamp-file GOLD D0D2-20A0-6BAD-B8B6
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -207,12 +207,12 @@ BtModuleViews::BtModuleViews(const boot::BtStatusCell& status,
 }
 
 /// The speaker side stands on the same cells, and on the NVS seam.
-// uses-cert: stamp GOLD 3234-D630-757C-113E
+// uses-cert: stamp GOLD 4F07-D878-1B68-6AD9
 Bluetooth::Bluetooth(boot_shell::IEspNvsApi& nvs,
                      const core::IMonotonicClock& clock,
                      boot::IDelay& delay) noexcept
-    : views(status, link, pairRequest, clock),
-      speaker(BtSpeakerParts{nvs, clock, delay, status, link,
+    : views(status, cells.state, pairRequest, clock),
+      speaker(BtSpeakerParts{nvs, clock, delay, status, cells.state,
                              {pairRequest, jobs}})
 {
 }

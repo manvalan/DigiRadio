@@ -4389,3 +4389,22 @@ target_include_directories(listen_starter_tests PRIVATE power_core
 target_link_libraries(listen_starter_tests PRIVATE composition compose_lib
   GTest::gtest_main)
 add_test(NAME listen_starter_tests COMMAND listen_starter_tests)
+
+# Lavoro 1-BT: whether the Bluetooth speaker is listening.
+target_sources(bt1058 PRIVATE
+  ../components/bt1058/src/bt_speaker_listening.cpp)
+target_sources(bt_api PRIVATE
+  ../components/bt_api/src/speaker_listening_adapter.cpp)
+target_include_directories(bt_api PUBLIC ../components/services/include)
+
+add_executable(bt_listening_tests bt1058/bt_listening_tests.cpp)
+target_include_directories(bt_listening_tests PRIVATE bt1058)
+target_link_libraries(bt_listening_tests PRIVATE bt1058 GTest::gtest_main
+  Threads::Threads)
+add_test(NAME bt_listening_tests COMMAND bt_listening_tests)
+
+add_executable(speaker_port_tests bt_api/speaker_port_tests.cpp)
+target_include_directories(speaker_port_tests PRIVATE bt1058 bt_api)
+target_link_libraries(speaker_port_tests PRIVATE bt_api boot_shell_fakes
+  GTest::gtest_main Threads::Threads)
+add_test(NAME speaker_port_tests COMMAND speaker_port_tests)

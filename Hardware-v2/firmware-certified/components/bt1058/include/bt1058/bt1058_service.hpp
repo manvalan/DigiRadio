@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 58B0-BB8C-E410-7CB2
+// uses-cert: stamp-file GOLD 7D48-CF95-0B27-D30D
 /// @file
 /// Periodic service of the BT1058: the UART, the pins and the status around
 /// the power sequencer and the module session.
@@ -17,6 +17,7 @@
 #include "bt1058/bt_power_sequencer.hpp"
 #include "bt1058/bt_remote_cells.hpp"
 #include "bt1058/bt_serial_hookup.hpp"
+#include "bt1058/bt_speaker_listening.hpp"
 #include "boot/bt_status.hpp"
 #include "core/point.hpp"
 #include "core/periodic.hpp"
@@ -36,10 +37,12 @@ struct BtMailboxes {
 };
 
 /// What the service leaves behind for others.
-// uses-cert: stamp GOLD 3A31-827F-AB7B-C513
+// uses-cert: stamp GOLD 80D4-2BC3-D3E7-B74C
 struct BtServiceRecords {
     /// Where the service publishes the A2DP state and the pairing window.
     BtLinkStateCell& link;
+    /// Hears the speaker and publishes whether it is listening.
+    SpeakerWatch speaker;
     /// Keeps the value of PROFILE before it is written. Without it, or when
     /// it fails, PROFILE is not written.
     IBtProfileMemo* profileMemo = nullptr;
@@ -55,7 +58,7 @@ struct BtBoardViews {
 };
 
 /// What the service works with. Every member must outlive the service.
-// uses-cert: stamp GOLD 3963-0BE9-017B-FB31
+// uses-cert: stamp GOLD DCCA-76DF-7BD2-E587
 struct Bt1058ServiceParts {
     /// The UART of the module.
     platform::IUart& uart;
@@ -69,7 +72,7 @@ struct Bt1058ServiceParts {
     boot::BtStatusCell& status;
     /// Where the commands leave their requests.
     BtMailboxes mail;
-    /// The link cell and the memo of PROFILE.
+    /// The link cell, the speaker watch and the memo of PROFILE.
     BtServiceRecords records;
 };
 
@@ -78,7 +81,7 @@ struct Bt1058ServiceParts {
 /// bytes only while the lines are connected.
 /// A supply cut and raised between two ticks is taken as an Off and then an
 /// On in the same tick: lines, reset and session start over.
-// uses-cert: stamp GOLD 0FE9-6C11-C65C-0328
+// uses-cert: stamp GOLD C5AA-4699-B541-AA43
 class Bt1058Service final : public core::IPeriodic {
 public:
     /// Works with the given parts.
@@ -105,7 +108,7 @@ private:
     void readModule(core::Instant<core::ms> now);
     void takeLines(core::Instant<core::ms> now);
     void writeNextLine(core::Instant<core::ms> now);
-    void publish();
+    void publish(core::Instant<core::ms> now);
 
     Bt1058ServiceParts parts_;
     BtPowerSequencer sequencer_;

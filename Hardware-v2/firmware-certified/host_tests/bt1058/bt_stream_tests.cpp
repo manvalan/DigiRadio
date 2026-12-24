@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C950-D048-CE36-76F3
+// uses-cert: stamp-file GOLD 05C9-0F23-4F66-D151
 /// @file
 /// The stream as the BT1058 tells it by itself: format and early streaming.
 
@@ -252,13 +252,14 @@ TEST_F(BtStreamServiceTest, AStoppedServicePublishesNothingKnown)
 }
 
 /// The number after the last known codec is unknown, in health too.
-// uses-cert: stamp GOLD BF84-94F6-77A1-A608
+// uses-cert: stamp GOLD F531-DEAD-BD1C-86EA
 TEST_F(BtStreamServiceTest, ACodecPastTheLastKnownOneIsNull)
 {
     static_cast<void>(writtenWhenTold("+I2SSR=48000\r\n+A2DPENC=3\r\n"));
     EXPECT_EQ(board_.cell.stream().format.i2s, SampleRate{kRate48k});
     EXPECT_FALSE(board_.cell.stream().format.codec.has_value());
-    const auto value = boot::BtHealthSection{board_.cell}.renderValue();
+    const boot::BtHealthSection section{board_.cell, listening_};
+    const auto value = section.renderValue();
     ASSERT_TRUE(value.has_value());
     EXPECT_NE(value->text().find(R"("codec":null)"), std::string_view::npos);
 }
@@ -331,7 +332,7 @@ protected:
 };
 
 /// A rate told before AT+REBOOT says nothing of the restarted module.
-// uses-cert: stamp GOLD 60E6-51B2-66D9-C1F1
+// uses-cert: stamp GOLD 3D54-8056-F422-0470
 TEST_F(BtStreamRebootTest, TheFormatToldBeforeTheRebootIsForgotten)
 {
     const StillClock clock;
@@ -344,7 +345,8 @@ TEST_F(BtStreamRebootTest, TheFormatToldBeforeTheRebootIsForgotten)
     EXPECT_FALSE(format.a2dp.has_value());
     EXPECT_FALSE(format.codec.has_value());
     EXPECT_NE(check.read().outcome, diag::Outcome::Failed);
-    const auto value = boot::BtHealthSection{board_.cell}.renderValue();
+    const boot::BtHealthSection section{board_.cell, listening_};
+    const auto value = section.renderValue();
     ASSERT_TRUE(value.has_value());
     EXPECT_NE(value->text().find(R"("i2s_rate_hz":null)"),
               std::string_view::npos);

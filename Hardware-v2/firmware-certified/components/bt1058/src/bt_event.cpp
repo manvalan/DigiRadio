@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ADBC-EF14-44C3-359E
+// uses-cert: stamp-file GOLD 9245-DAC1-658B-06B5
 /// @file
 /// Reading of one line of the BT1058.
 
@@ -73,6 +73,18 @@ BtEvent parseValueLine(std::string_view line)
     return classify(key, trimmed(line.substr(equals + 1)));
 }
 
+/// Whether the line is a key of the remote control of the speaker.
+// uses-cert: stamp GOLD 5D8C-09C0-C762-8A25
+bool isRemoteKey(std::string_view line) noexcept
+{
+    if (line.empty() || line.front() != kReplyPlus) {
+        return false;
+    }
+    const std::string_view key = line.substr(1);
+    return key == kKeyRemotePlay || key == kKeyRemotePause ||
+           key == kKeyRemoteStop;
+}
+
 }  // namespace
 
 // uses-cert: stamp GOLD 2EBE-C061-90FB-163F
@@ -87,7 +99,7 @@ std::optional<std::uint32_t> btNumber(std::string_view text) noexcept
     return value;
 }
 
-// uses-cert: stamp GOLD 9BDA-8B47-2174-3928
+// uses-cert: stamp GOLD 808B-A3B8-4CF7-DA1D
 BtEvent parseBtLine(std::string_view raw)
 {
     const std::string_view line = trimmed(raw);
@@ -96,6 +108,9 @@ BtEvent parseBtLine(std::string_view raw)
     }
     if (line.starts_with(kReplyError)) {
         return BtEvent{BtEventKind::Error, {}, {}, 0};
+    }
+    if (isRemoteKey(line)) {
+        return BtEvent{BtEventKind::Notice, std::string(line.substr(1)), {}, 0};
     }
     return parseValueLine(line);
 }

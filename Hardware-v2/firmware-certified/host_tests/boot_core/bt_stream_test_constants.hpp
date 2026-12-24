@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A923-97E5-F1CA-246F
+// uses-cert: stamp-file GOLD B147-150F-7CD3-AF8B
 /// @file
 /// Numbers of the tests of the stream members of the "bt" card.
 #pragma once
@@ -13,5 +13,8 @@ constexpr std::uint32_t kA2dpRate = 44100;
 
 /// Lines dropped as not valid.
 constexpr std::uint16_t kDiscardedLines = 7;
+
+/// Instant of a change of the speaker, in ms.
+constexpr std::int64_t kSpeakerSinceMs = 123456;
 
 }  // namespace boot_test
