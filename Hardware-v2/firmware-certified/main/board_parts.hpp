@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 69D0-E5C5-2782-6C76
+// uses-cert: stamp-file GOLD C312-E7C7-873B-C204
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -78,8 +78,9 @@ struct Foundations;
 struct Link;
 struct StorageSeams;
 
-/// Health members the web side owns: the identity the app reads, the
-/// recovery, password record, radio, access point and services sections.
+/// Members of the health route that the web side owns: the identity the
+/// app reads, the recovery, password record, radio, access point and
+/// services sections.
 // uses-cert: stamp GOLD 5CA4-47E5-65D5-73D4
 struct HealthMembers {
     /// Reads the running image and binds the recovery and access point
@@ -134,7 +135,7 @@ struct PowerChecks {
 };
 
 /// Self-test of the board and the platform steps of the start.
-// uses-cert: stamp GOLD 1819-3297-AB7B-E31C
+// uses-cert: stamp GOLD A66A-B672-A7B7-099F
 struct Diagnostics {
     /// Builds the self-test, the peripherals and the platform steps.
     explicit Diagnostics(const DiagnosticsParts& parts);
@@ -142,8 +143,9 @@ struct Diagnostics {
     /// Self-test runner of chapter 1.
     boot_shell::SelfTestRunner checks;
     /// Peripheral registry, built once the start reads the declared battery,
-    /// and the self-test with the summary the confirm reads. A peripheral
-    /// no step registered reads NotRun, so nothing confirms without it.
+    /// and the self-test with the peripheral summary the confirm reads. A
+    /// peripheral no step registered reads NotRun, so nothing confirms
+    /// without it.
     composition::PeripheralDiagnostics peripherals;
     /// Checks the platform steps record.
     composition::PlatformChecks platformChecks;
@@ -392,10 +394,9 @@ struct DiagRoute {
 };
 
 /// The routes about the board itself: its diagnostics and its system.
-// uses-cert: stamp GOLD BCAC-713F-7017-8F92
+// uses-cert: stamp GOLD DBDA-7E94-C44D-8664
 struct BoardRoutes {
-    /// Builds all three over the start, the command gate and the power
-    /// stores.
+    /// Builds all three over the start, the command gate and the power stores.
     BoardRoutes(const ServicesParts& parts, const SystemSources& start,
                 const api::ICommandGate& gate, PowerStores& power);
 
@@ -496,8 +497,7 @@ struct UpkeepSide {
     boot::PeriodicPair work;
 };
 
-/// The services task, the power side and the loop it ticks, and the
-/// application API.
+/// The services task, the power side, the loop it ticks and the API.
 // uses-cert: stamp GOLD D97B-B34B-03A1-E80A
 struct Services {
     /// Builds the power side, the loop, the task, the radio side
