@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A5DF-9F2B-538C-2D26
+// uses-cert: stamp-file GOLD C199-43C6-2181-6CBA
 /// @file
 /// Tests of WifiStation on the fake Wi-Fi seam: start, join, and the
 /// reconnection sampled at each tick with the delays of ReconnectPolicy.
@@ -141,10 +141,12 @@ TEST_F(WifiStationFixture, AJoinAfterTheRadioPortDoesNotStartAgain)
     EXPECT_EQ(countCalls(api_.state.calls, "start"), 1U);
 }
 
-// uses-cert: stamp GOLD 0052-E07F-D770-90F2
+// uses-cert: stamp GOLD 78EE-1DDA-1FC2-ADF3
 TEST_F(WifiStationFixture, StationStartsOnlyOnce)
 {
     connectValid();
+    api_.setAddress(boot_shell_test::kTestAddress);
+    station_.tick(at(Delay{0}));
     connectValid();
 
     EXPECT_EQ(countCalls(api_.state.calls, "start"), 1U);

@@ -363,7 +363,8 @@ add_library(boot_shell_logic
   ../components/boot_shell/src/network_stack.cpp
   ../components/boot_shell/src/deferred_restart.cpp
   ../components/boot_shell/src/station_mode.cpp
-  ../components/boot_shell/src/nvs_board_ap_secret.cpp)
+  ../components/boot_shell/src/nvs_board_ap_secret.cpp
+  ../components/boot_shell/src/idf_linked_network.cpp)
 target_include_directories(boot_shell_logic PUBLIC
   ../components/boot_shell/include)
 target_link_libraries(boot_shell_logic PUBLIC boot_core)
@@ -3356,6 +3357,11 @@ target_link_libraries(composition PUBLIC boot_core)
 add_executable(app_identity_cache_tests composition/app_identity_cache_tests.cpp)
 target_link_libraries(app_identity_cache_tests PRIVATE composition GTest::gtest_main)
 add_test(NAME app_identity_cache_tests COMMAND app_identity_cache_tests)
+
+add_executable(safe_copy_race_tests composition/safe_copy_race_tests.cpp)
+target_link_libraries(safe_copy_race_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME safe_copy_race_tests COMMAND safe_copy_race_tests)
 target_sources(composition PRIVATE
   ../components/composition/src/late_i2c_bus.cpp
   ../components/composition/src/platform_steps.cpp
@@ -4231,6 +4237,12 @@ add_executable(wifi_station_joined_tests
 target_link_libraries(wifi_station_joined_tests PRIVATE boot_shell_fakes
   GTest::gtest_main)
 add_test(NAME wifi_station_joined_tests COMMAND wifi_station_joined_tests)
+
+add_executable(idf_linked_network_tests
+  boot_shell/idf_linked_network_tests.cpp)
+target_link_libraries(idf_linked_network_tests PRIVATE boot_shell_fakes
+  GTest::gtest_main)
+add_test(NAME idf_linked_network_tests COMMAND idf_linked_network_tests)
 
 # ---- stand-in of the saved audio profile (chapter 9) -------------------
 target_sources(composition PRIVATE

@@ -1,10 +1,13 @@
-// uses-cert: stamp-file GOLD 6288-78B3-5263-7806
+// uses-cert: stamp-file GOLD 5980-689B-D8E8-4A87
 /// @file
 /// Safe namespace and update state of the mirror job tests.
 #pragma once
 
 #include <expected>
 #include <optional>
+#include <string>
+
+#include "boot/linked_network.hpp"
 
 #include "boot/safe_network_mirror.hpp"
 #include "boot/wifi_credential_source.hpp"
@@ -72,6 +75,22 @@ private:
         if (state.sticks) {
             state.stored = network;
         }
+    }
+};
+
+/// The association of the station, which the test moves.
+// uses-cert: stamp GOLD 68C9-65F6-5D5A-94F1
+class LinkedFake final : public boot::ILinkedNetwork {
+public:
+    /// Name of the associated network, empty for none.
+    std::string ssid;
+
+    /// Whether the associated network has that name.
+    // uses-cert: stamp GOLD C241-C95D-9E9C-F02B
+    [[nodiscard]] bool carries(
+        const boot::WifiCredentials& credentials) const override
+    {
+        return credentials.ssid() == ssid;
     }
 };
 

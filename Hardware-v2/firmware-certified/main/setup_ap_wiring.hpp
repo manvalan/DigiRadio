@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AC03-BD00-1C9C-AF84
+// uses-cert: stamp-file GOLD 1144-75AA-C1AF-2B96
 /// @file
 /// Composition of the setup access point and of the work of the Wi-Fi task
 /// that it joins.
@@ -6,6 +6,8 @@
 
 #include "boot/periodic_compose.hpp"
 #include "boot/safe_network_mirror_job.hpp"
+#include "boot_shell/idf_ap_record_api.hpp"
+#include "boot_shell/idf_linked_network.hpp"
 #include "boot_shell/idf_nvs_text_writer.hpp"
 #include "boot_shell/nvs_safe_network_mirror.hpp"
 #include "setup_ap/access_point_controller.hpp"
@@ -56,11 +58,15 @@ struct SetupApSide {
 };
 
 /// The copy of the proven network into the safe namespace.
-// uses-cert: stamp GOLD DC9E-6885-753B-2A18
+// uses-cert: stamp GOLD 3491-F4E1-DB2A-ECC3
 struct SafeCopySide {
     /// Builds it over the station, the safe reader and the status cell.
     explicit SafeCopySide(const WifiWorkParts& parts);
 
+    /// The access point record of the station, read by the link alone.
+    boot_shell::IdfApRecordApi apRecord;
+    /// The network the station is associated with.
+    boot_shell::IdfLinkedNetwork link{apRecord};
     /// Store of a text of ESP-IDF, given to the mirror alone.
     boot_shell::IdfNvsTextWriter writer;
     /// The only writer of the safe namespace.

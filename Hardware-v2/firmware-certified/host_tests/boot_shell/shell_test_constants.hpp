@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7A62-E4BC-1AA8-3502
+// uses-cert: stamp-file GOLD 151E-6A8C-E6A0-1E7D
 /// @file
 /// Constants used only by the boot-shell host tests: byte patterns, image
 /// offsets and the ESP-IDF error codes the fakes return.
@@ -21,6 +21,10 @@ constexpr std::int32_t kEspErrInvalidArg = 0x102;
 
 /// ESP-IDF code of an invalid state (ESP_ERR_INVALID_STATE).
 constexpr std::int32_t kEspErrInvalidState = 0x103;
+
+/// ESP-IDF code of a command the Wi-Fi driver refuses in its present state
+/// (ESP_ERR_WIFI_STATE), such as new settings while it is joining.
+constexpr std::int32_t kEspErrWifiState = 0x3007;
 
 /// ESP-IDF code of an invalid size (ESP_ERR_INVALID_SIZE).
 constexpr std::int32_t kEspErrInvalidSize = 0x104;
