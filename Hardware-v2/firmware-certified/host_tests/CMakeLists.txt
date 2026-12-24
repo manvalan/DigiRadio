@@ -2760,6 +2760,7 @@ add_library(dsp_ports
   ../components/dsp_ports/src/dsp_words_reading.cpp
   ../components/dsp_ports/src/factory_sound.cpp
   ../components/dsp_ports/src/level_meters_adapter.cpp
+  ../components/dsp_ports/src/mixer_adapter.cpp
   ../components/dsp_ports/src/mute_adapter.cpp
   ../components/dsp_ports/src/ota_update_activity.cpp
   ../components/dsp_ports/src/profile_mapping.cpp
@@ -2772,7 +2773,7 @@ add_library(dsp_ports
   ../components/dsp_ports/src/volume_adapter.cpp)
 target_include_directories(dsp_ports PUBLIC ../components/dsp_ports/include)
 target_link_libraries(dsp_ports PUBLIC core dsp_core svc_source
-  svc_profiles net_api diag_core)
+  svc_profiles svc_playback net_api diag_core)
 
 add_executable(dsp_ports_tests
   dsp_ports/audio_control_adapter_tests.cpp
@@ -2785,6 +2786,7 @@ add_executable(dsp_ports_tests
   dsp_ports/factory_sound_tests.cpp
   dsp_ports/profile_mapping_tests.cpp
   dsp_ports/mute_adapter_tests.cpp
+  dsp_ports/mixer_adapter_tests.cpp
   dsp_ports/ota_update_activity_tests.cpp
   dsp_ports/routed_source_adapter_tests.cpp
   dsp_ports/source_change_wait_tests.cpp

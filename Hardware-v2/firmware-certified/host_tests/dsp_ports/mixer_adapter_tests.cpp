@@ -1,0 +1,191 @@
+// uses-cert: stamp-file GOLD FFFE-FF93-E857-4710
+/// @file
+/// Host tests of the mixer over the DSP task.
+
+#include <gtest/gtest.h>
+
+#include <variant>
+#include <vector>
+
+#include "mixer_bench.hpp"
+#include "scripted_dsp.hpp"
+
+namespace {
+
+using dsp::MixerChange;
+using dsp::MixerInput;
+using dsp::MixerOutput;
+using dsp::MixerRefusal;
+using dsp::MuteState;
+using dsp_ports::test::MixerBench;
+using dsp_ports::test::ScriptedDsp;
+namespace mix = dsp::mixer;
+
+/// What a refused request left queued.
+// uses-cert: stamp GOLD 6329-0B48-DBEB-CA1A
+MixerRefusal refusedWithNothingQueued(
+    MixerBench& bench, const std::vector<MixerChange>& changes)
+{
+    const auto applied = bench.mixer.apply(changes);
+    EXPECT_FALSE(bench.mailbox.takeNext());
+    return applied.error();
+}
+
+/// A change of Bluetooth's trim.
+const std::vector<MixerChange> kTrimChange{mix::SetInputLevel{
+    MixerInput::Bluetooth, dsp_ports::test::kWantedTrim}};
+
+}  // namespace
+
+/// A running chip is shown as it was read.
+// uses-cert: stamp GOLD 07F4-B860-5E8C-84FD
+TEST(MixerAdapter, ShowsWhatTheChipHolds)
+{
+    MixerBench bench;
+    bench.run({dsp_ports::test::kChipVolumeDb, true, {}}, MuteState::Muted);
+    bench.source.current = svc::AudioSource::Bluetooth;
+    const auto view = bench.mixer.view();
+    const auto& state = view.state;
+    EXPECT_EQ(state.listening(), MixerInput::Bluetooth);
+    EXPECT_EQ(state.input(MixerInput::Bluetooth).level.value(),
+              dsp_ports::test::kChipTrim);
+    EXPECT_EQ(state.input(MixerInput::Bluetooth).mute, MuteState::Muted);
+    EXPECT_EQ(state.input(MixerInput::Radio).mute, MuteState::Passing);
+    EXPECT_EQ(state.output(MixerOutput::BtSpeaker).level.value(),
+              dsp_ports::test::kChipVolume);
+    EXPECT_EQ(state.output(MixerOutput::BtSpeaker).mute, MuteState::Muted);
+}
+
+/// Only the listened input can be muted.
+// uses-cert: stamp GOLD E92E-4727-023E-6BDF
+TEST(MixerAdapter, OnlyTheListenedInputHasAMute)
+{
+    MixerBench bench;
+    bench.run();
+    const auto view = bench.mixer.view();
+    const auto& inputs = view.capabilities.inputs;
+    EXPECT_EQ(inputs[0].mute, dsp::MuteKind::Ramped);
+    EXPECT_EQ(inputs[1].mute, dsp::MuteKind::Unavailable);
+    EXPECT_EQ(refusedWithNothingQueued(bench,
+                  {mix::SetInputMute{MixerInput::Esp32, MuteState::Muted}}),
+              MixerRefusal::NoMute);
+}
+
+/// Without the supply the stored levels are shown, with every mute open.
+// uses-cert: stamp GOLD 4FE5-2762-0DEF-36D8
+TEST(MixerAdapter, ShowsTheStoredLevelsWithoutTheSupply)
+{
+    MixerBench bench;
+    const auto view = bench.mixer.view();
+    const auto& state = view.state;
+    EXPECT_EQ(state.output(MixerOutput::BtSpeaker).level.value(),
+              dsp_ports::test::kChosenVolume);
+    EXPECT_EQ(state.input(MixerInput::Bluetooth).level.value(),
+              dsp_ports::test::kZeroLevel);
+    EXPECT_EQ(state.input(MixerInput::Radio).mute, MuteState::Passing);
+    EXPECT_EQ(state.output(MixerOutput::BtSpeaker).mute, MuteState::Passing);
+}
+
+/// A volume below the range is shown as its lowest value.
+// uses-cert: stamp GOLD 6F19-6151-EBE7-C9BB
+TEST(MixerAdapter, ShowsASilentChipAtTheBottomOfTheRange)
+{
+    MixerBench bench;
+    bench.run({dsp_ports::test::kSilentVolumeDb, false, {}});
+    EXPECT_EQ(bench.mixer.view().state.output(MixerOutput::BtSpeaker)
+                  .level.value(),
+              core::VolumeRange::kMin);
+}
+
+/// The beep has no input of its own to mute.
+// uses-cert: stamp GOLD 82A2-22EC-E673-C6C4
+TEST(MixerAdapter, HasNoInputMuteWhileTheBeepPlays)
+{
+    MixerBench bench;
+    bench.run({dsp_ports::test::kChipVolumeDb, true, {}});
+    bench.source.current = svc::AudioSource::Beep;
+    const auto view = bench.mixer.view();
+    EXPECT_EQ(view.state.listening(), MixerInput::Radio);
+    EXPECT_EQ(view.capabilities.inputs[0].mute, dsp::MuteKind::Unavailable);
+}
+
+/// Each change becomes its command of the DSP task, in order.
+// uses-cert: stamp GOLD C460-0C12-34A3-867E
+TEST(MixerAdapter, SendsTheCommandsInOrder)
+{
+    MixerBench bench;
+    bench.run();
+    ScriptedDsp chip{bench.mailbox};
+    const std::vector<MixerChange> changes{
+        mix::SetInputLevel{MixerInput::Bluetooth,
+                           dsp_ports::test::kWantedTrim},
+        mix::SetInputMute{MixerInput::Radio, MuteState::Muted},
+        mix::SetOutputLevel{MixerOutput::BtSpeaker,
+                            dsp_ports::test::kWantedVolume},
+        mix::SetOutputMute{MixerOutput::BtSpeaker, MuteState::Muted}};
+    EXPECT_TRUE(bench.mixer.apply(changes));
+    const auto seen = chip.commands();
+    ASSERT_EQ(seen.size(), changes.size());
+    const auto& trim = std::get<dsp::SetSourceTrim>(
+        std::get<dsp::PathCommand>(seen[0]));
+    EXPECT_DOUBLE_EQ(trim.gain.decibels(), dsp_ports::test::kWantedTrimDb);
+    EXPECT_TRUE(std::holds_alternative<dsp::Mute>(seen[1]));
+    EXPECT_DOUBLE_EQ(std::get<dsp::SetVolumeDb>(seen[seen.size() - 2]).db,
+                     dsp_ports::test::kWantedVolumeDb);
+    EXPECT_TRUE(std::holds_alternative<dsp::PathCommand>(seen.back()));
+}
+
+/// A refused change stops the whole request.
+// uses-cert: stamp GOLD 5120-6EEB-8820-F1D2
+TEST(MixerAdapter, SendsNothingWhenOneChangeIsRefused)
+{
+    MixerBench bench;
+    bench.run();
+    std::vector<MixerChange> changes = kTrimChange;
+    changes.push_back(mix::SetOutputMute{
+        MixerOutput::Toslink, MuteState::Muted});
+    EXPECT_EQ(refusedWithNothingQueued(bench, changes),
+              MixerRefusal::NoMute);
+}
+
+/// Without the supply nothing is queued.
+// uses-cert: stamp GOLD AC6F-265D-5378-A0FF
+TEST(MixerAdapter, RefusesWithTheSupplyOff)
+{
+    MixerBench bench;
+    EXPECT_EQ(refusedWithNothingQueued(bench, kTrimChange),
+              MixerRefusal::AnalogOff);
+}
+
+/// A chip that does not run yet takes nothing.
+// uses-cert: stamp GOLD E848-6BEE-810D-A417
+TEST(MixerAdapter, IsBusyUntilTheChipRuns)
+{
+    MixerBench bench;
+    bench.snapshot.publish({.state = dsp::DspState::Booting});
+    EXPECT_EQ(refusedWithNothingQueued(bench, kTrimChange),
+              MixerRefusal::Busy);
+}
+
+/// A full queue is busy.
+// uses-cert: stamp GOLD 45C9-034F-A7FB-6660
+TEST(MixerAdapter, TellsAFullQueue)
+{
+    MixerBench bench;
+    bench.run();
+    while (bench.mailbox.submit(dsp::Mute{})) {
+    }
+    EXPECT_EQ(bench.mixer.apply(kTrimChange).error(), MixerRefusal::Busy);
+}
+
+/// A supply gone meanwhile is told as such.
+// uses-cert: stamp GOLD B185-1439-4E09-E4C3
+TEST(MixerAdapter, TellsASupplyLostWhileSending)
+{
+    MixerBench bench;
+    bench.run();
+    const ScriptedDsp chip{
+        bench.mailbox, std::unexpected(dsp::DspError::NotPowered)};
+    EXPECT_EQ(bench.mixer.apply(kTrimChange).error(),
+              MixerRefusal::AnalogOff);
+}

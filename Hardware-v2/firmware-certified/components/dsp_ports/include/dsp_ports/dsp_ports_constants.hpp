@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AE1E-8DA6-33BC-B9EA
+// uses-cert: stamp-file GOLD 558F-26AB-3D40-F246
 /// @file
 /// Waits and fixed audio settings of the DSP adapters. Values only: no
 /// function lives here.
@@ -24,6 +24,10 @@ constexpr std::chrono::milliseconds kSwitchCommandTimeout{250};
 /// task, its writes included. With two commands of kCommandTimeout, the most
 /// one call needs, it stays within the reply time of the HTTP ports.
 constexpr std::chrono::milliseconds kSoundCommandTimeout{180};
+
+/// Most commands of one change of the mixer: a trim for each input, the
+/// source mute, the volume and the output mute.
+constexpr int kMixerCommandsPerRequest = 6;
 
 /// Time the source selector allows the profile sink: it waits with its own
 /// mutex held.
