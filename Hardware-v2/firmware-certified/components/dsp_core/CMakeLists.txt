@@ -66,6 +66,7 @@ idf_component_register(SRCS
     "src/program_file.cpp"
     "src/program_image.cpp"
     "src/program_loader.cpp"
+    "src/program_seeder.cpp"
     "src/rails_analog_power.cpp"
     "src/register_span.cpp"
     "src/safeload.cpp"

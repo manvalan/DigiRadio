@@ -880,6 +880,7 @@ add_library(dsp_core
   ../components/dsp_core/src/program_file.cpp
   ../components/dsp_core/src/program_image.cpp
   ../components/dsp_core/src/program_loader.cpp
+  ../components/dsp_core/src/program_seeder.cpp
   ../components/dsp_core/src/rails_analog_power.cpp
   ../components/dsp_core/src/register_span.cpp
   ../components/dsp_core/src/safeload.cpp
@@ -948,6 +949,7 @@ add_executable(dsp_core_tests
   dsp_core/program_file_tests.cpp
   dsp_core/program_image_tests.cpp
   dsp_core/program_loader_tests.cpp
+  dsp_core/program_seeder_tests.cpp
   dsp_core/safeload_tests.cpp
   dsp_core/safeload_writer_tests.cpp
   dsp_core/selfboot_image_tests.cpp
