@@ -36,3 +36,9 @@ if(NOT DIGIRADIO_TEST_SITE_URL STREQUAL "")
     target_compile_definitions(${COMPONENT_LIB} PRIVATE
         "DIGIRADIO_TEST_SITE_URL=\"${DIGIRADIO_TEST_SITE_URL}\"")
 endif()
+
+# Diagnostic image for one board: see ../u3_probe/probe.cmake.
+option(DIGIRADIO_U3_PROBE_IMAGE "U3 probe image, never released" OFF)
+if(DIGIRADIO_U3_PROBE_IMAGE)
+    include("${CMAKE_CURRENT_LIST_DIR}/../u3_probe/probe.cmake")
+endif()

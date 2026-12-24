@@ -4315,3 +4315,13 @@ target_include_directories(chip_identity_source_tests PRIVATE diag_core
 target_link_libraries(chip_identity_source_tests PRIVATE composition net_api
   GTest::gtest_main)
 add_test(NAME chip_identity_source_tests COMMAND chip_identity_source_tests)
+
+# The health member of the U3 probe image.
+add_executable(u3_probe_section_tests u3_probe/section_tests.cpp
+  ../u3_probe/probe_section.cpp)
+target_include_directories(u3_probe_section_tests PRIVATE ../u3_probe
+  ../components/storage_core/include
+  ../components/platform_core/include ../components/core/include)
+target_link_libraries(u3_probe_section_tests PRIVATE boot_core
+  GTest::gtest_main)
+add_test(NAME u3_probe_section_tests COMMAND u3_probe_section_tests)
