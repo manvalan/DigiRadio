@@ -1,4 +1,4 @@
-"""Passo S5 del piano v6: confronta l'export (PARAM.h) col contratto delle celle, senza SigmaStudio.
+"""Passo S5 del piano v6 (e v6.1): confronta l'export (PARAM.h) col contratto delle celle, senza SigmaStudio.
 Uso: python -I check_v6_export.py export/DigiRadio_ADAU1452_v6_ADAU145xSchematic_0_PARAM.h
 Esce con 1 se manca un blocco del contratto, se resta un blocco tolto o se un valore di difetto e' sbagliato."""
 import re
@@ -19,7 +19,13 @@ REQUIRED = [
     'OUTMATRIX_TOS', 'OUTVOL_TOS_L', 'OUTVOL_TOS_R', 'OUTMUTE_TOS_L', 'OUTMUTE_TOS_R', 'OUTEQ_TOS',
     'LIMITER_TOS_L', 'LIMITER_TOS_R', 'TOSLINKDELAY_L', 'TOSLINKDELAY_R',
     'METER_RADIO_L', 'METER_BT_L', 'METER_ESP32_L', 'METER_OUTBT_L', 'METER_OUTLINE_L', 'METER_OUTTOS_L',
+    # v6.1
+    'KWEIGHT', 'METER_LUFS_L', 'METER_LUFS_R', 'SPEC_31', 'SPEC_16000', 'METER_SPEC_31', 'METER_SPEC_16000',
+    'DCWATCH_BT_L', 'DCWATCH_TOS_R', 'METER_DC_BT_L', 'METER_DC_TOS_R', 'PEAK_BT_L', 'PEAK_TOS_R',
+    'METER_PEAK_BT_L', 'METER_PEAK_TOS_R', 'CHIME', 'CHIMETRIGGER', 'TESTSWEEP',
 ]
+# celle che devono esistere per nome intero (non blocchi)
+CELLS = ['MOD_OUTEQ_BT_STAGE7_B0_ADDR', 'MOD_TEST_SELECT_INDEX_ADDR']
 REMOVED = ['SOURCE_SELECT', 'CHAIN_SELECT', 'BASSENHANCER', 'LIMITER_LINE_TOS']
 # (cella, valore FIXPT atteso): esclusioni a 0, banco B chiuso, banco A aperto
 DEFAULTS = {
@@ -34,6 +40,9 @@ def main(path):
     for block in REQUIRED:
         if not any(n == 'MOD_' + block or n.startswith('MOD_' + block + '_') for n in names):
             errors.append('manca ' + block)
+    for cell in CELLS:
+        if cell not in text:
+            errors.append('manca la cella ' + cell)
     for block in REMOVED:
         if any(n.startswith('MOD_' + block) for n in names):
             errors.append('resta ' + block)

@@ -1,4 +1,4 @@
-"""Costruisce DigiRadio_ADAU1452_v6.ssprj (mixer di ingresso a 6 canali, EQ a 10 bande su due banchi con sfumatura,
+"""Costruisce DigiRadio_ADAU1452_v6.ssprj (v6.1: con sorveglianza delle uscite, LUFS, spettro, suoneria e sweep; mixer di ingresso a 6 canali, EQ a 10 bande su due banchi con sfumatura,
 strisce d'uscita con volume e muto per canale, Super Bass tolto) per la scheda v2 reale via scripting SigmaStudio+ (porta 9090), senza download.
 Collegamento: TCP/IP verso il bridge dell'ESP32 (porta 8086) sulla porta SPI slave dell'ADAU1452, senza scheda di valutazione.
 Uso: python build_digiradio_adau1452_v6.py [--ip 192.168.x.y] [--compile] [--limitatori]
@@ -96,7 +96,15 @@ GSO = A + 'Filters.Sigma300.Sample.GenSecondOrder_v1.0.0.0'
 SWITCH = 'MuxesAndDemuxes.Sigma300.Sample.StereoSwitchNx2'
 GAIN = 'Gain.Sigma300.Sample.Gain'
 LIMITER = 'DynamicsProcessors.Sigma300.Sample.Limiter'
-SLEW_RC_8MS = 0x208A  # parola slew_mode di difetto ADI: curva RC su e giu', tc 8 (circa 8 ms)
+SLEW_RC_8MS = 0x208A
+# v6.1: blocchi mai usati nei programmi precedenti. Nome di classe e pin NON sono pubblici (ricerca E1): sono dedotti dallo
+# schema dei nomi della libreria e vanno confermati con --scopri sul portatile. Se uno e' sbagliato lo script si ferma
+# prima di salvare il progetto: correggere qui e rilanciare.
+NUOVI = {
+    'EnvelopePeak': ('DynamicsProcessors.Sigma300.Sample.EnvelopePeak', 'Input0', 'Output0'),
+    'Chime': ('Sources.Sigma300.Sample.ChimeFrequencyLinear', 'Input0', 'Output0'),  # Input0 = controllo (1 suona)
+    'Sweep': ('Sources.Sigma300.Sample.SweepLookUpSine', None, 'Output0'),
+}  # parola slew_mode di difetto ADI: curva RC su e giu', tc 8 (circa 8 ms)
 
 def stereo(shape, label, x, y, **props):
     return [add(shape, f'{label}_{s}', x, y + n * 90, **props) for n, s in enumerate('LR')]
@@ -131,6 +139,15 @@ def highpass(f, q, fs=48000):
     # RBJ passa-alto, restituito nella convenzione v1 (a1, a2 col segno della somma)
     w = 2 * math.pi * f / fs; al = math.sin(w) / (2 * q); a0 = 1 + al; cw = math.cos(w)
     return ((1 + cw) / 2 / a0, -(1 + cw) / a0, (1 + cw) / 2 / a0, 2 * cw / a0, -(1 - al) / a0)
+
+def lowpass(f, q, fs=48000):
+    w = 2 * math.pi * f / fs; al = math.sin(w) / (2 * q); a0 = 1 + al; cw = math.cos(w)
+    return ((1 - cw) / 2 / a0, (1 - cw) / a0, (1 - cw) / 2 / a0, 2 * cw / a0, -(1 - al) / a0)
+
+# Pesatura K di ITU-R BS.1770 a 48 kHz (shelving + passa-alto RLB), nella convenzione v1 (segno di a1, a2 invertito)
+K_WEIGHT = [(1.53512485958697, -2.69169618940638, 1.19839281085285, 1.69065929318241, -0.73248077421585),
+            (1.0, -2.0, 1.0, 1.99004745483398, -0.99007225036621)]
+ISO_BANDS = (31, 63, 125, 250, 500, 1000, 2000, 4000, 8000, 16000)
 
 def bandpass(f, q=1.4, fs=48000):
     w = 2 * math.pi * f / fs; al = math.sin(w) / (2 * q); a0 = 1 + al
@@ -220,6 +237,18 @@ for k, f in enumerate((60, 200, 800, 3000, 10000)):
     wire(asum, 'Output0', bp, 'Input0')
     meter(f'Band_{f}', bp, 'Output0', 1550, 900 + k * 120)
 
+# v6.1 funzione 4: loudness ITU-R BS.1770 del programma. Pesatura K per canale + misuratore; la media su 400 ms,
+# le porte -70 LKFS / -10 LU e la somma dei canali le fa l'ESP32 leggendo Meter_Lufs_L/R.
+kw = biquads('KWeight', 1250, 1550, K_WEIGHT)
+for n, s in enumerate('LR'):
+    wire(smute[n], 'Output0', kw, f'Input{n}')
+    meter(f'Lufs_{s}', kw, f'Output{n}', 1400, 1550 + n * 60)
+# v6.1 funzione 5: spettro a 10 bande ISO per l'app, alle frequenze dell'EQ (Q 1,41); le 5 bande adattive restano
+for k, f in enumerate(ISO_BANDS):
+    sp = biquads(f'Spec_{f}', 1700, 900 + k * 70, [bandpass(f, 1.41)], channels=1)
+    wire(asum, 'Output0', sp, 'Input0')
+    meter(f'Spec_{f}', sp, 'Output0', 1850, 900 + k * 70)
+
 # EQ adattivo come v5.1 (4 stadi piatti)
 aeq = biquads('AdaptiveEQ', 2300, 250, [FLAT] * 4)
 for n in range(2): wire(esum[n], 'Output0', aeq, f'Input{n}')
@@ -245,11 +274,17 @@ for n in range(2):
 mtx = mixer('StereoMatrix', 3350, 300, 2, 2, {(0, 0): 1, (0, 1): 0, (1, 0): 0, (1, 1): 1})
 for n in range(2): wire(bys, f'Output{n}', mtx, f'Input{n}')
 duck = stereo(VOL, 'Duck', 3500, 300, Gain=0, SlewType='HW Slew')
+# v6.1 funzione 6: suoneria della sveglia dal DSP (Chime Frequency), terzo ingresso di DuckMix. ChimeTrigger 0 = muta,
+# il firmware scrive 1 per farla suonare; la curva di frequenza la programma il firmware.
+cls, cin, cout = NUOVI['Chime']
+chime = add(cls, 'Chime', 3500, 800)
+ctrig = add(A + 'Sources.Sigma300.Sample.DCInput_v1.0.0.0', 'ChimeTrigger', 3350, 800, DCValue=0.0)
+wire(ctrig, 'Output', chime, cin)
 dmix = []
 for n, s in enumerate('LR'):
-    m = mixer(f'DuckMix_{s}', 3650, 300 + n * 90, 2, 1, {})
+    m = mixer(f'DuckMix_{s}', 3650, 300 + n * 90, 3, 1, {(0, 0): 1.0, (0, 1): 1.0, (0, 2): 1.0})
     wire(mtx, f'Output{n}', duck[n], 'Input0'); wire(duck[n], 'Output0', m, 'Input0')
-    wire(split, f'Output{n}', m, 'Input1')
+    wire(split, f'Output{n}', m, 'Input1'); wire(chime, cout, m, 'Input2')
     dmix.append(m)
 
 # Segnali di prova come v5.1
@@ -263,26 +298,45 @@ for s, (b0, b1, b2, a1, a2) in enumerate(PINK):
     for k, v in zip(('B0', 'B1', 'B2', 'A1', 'A2'), (b0, b1, b2, -a1, -a2)): setp(pink, f'Stage{s}_{k}', v)
 plev = add(GAIN, 'PinkLevel', 3800, 730, Gain=0.5)
 wire(wn, 'WhiteNoise', pink, 'Input0'); wire(pink, 'Output0', plev, 'Input')
-tsel = add(SWITCH, 'Test_Select', 3950, 400, NumStereoChannels=3, SelectedVal=0)
+# v6.1 funzione 7: sweep sinusoidale per la misura della stanza col telefono (Test_Select 3), spento di difetto
+cls, _, sout = NUOVI['Sweep']
+sweep = add(cls, 'TestSweep', 3500, 860)
+tsel = add(SWITCH, 'Test_Select', 3950, 400, NumStereoChannels=4, SelectedVal=0)
 wire(dmix[0], 'Output0', tsel, 'Input0'); wire(dmix[1], 'Output0', tsel, 'Input1')
 wire(tone, 'Output0', tsel, 'Input2'); wire(tone, 'Output0', tsel, 'Input3')
 wire(plev, 'Output', tsel, 'Input4'); wire(plev, 'Output', tsel, 'Input5')
+wire(sweep, sout, tsel, 'Input6'); wire(sweep, sout, tsel, 'Input7')
 
 # 4. Mixer di uscita: per ogni uscita matrice 2x2, volume e muto per canale con rampa, EQ di correzione (4 stadi),
 # limitatore, misuratori. La cassa BT tiene i nomi del v5.1 (MasterVol, Mute, Limiter_BT); l'ESP32 tiene Limiter_Line.
 STEREO_ID = {(0, 0): 1, (0, 1): 0, (1, 0): 0, (1, 1): 1}
 
-def strip(tag, src_pins, y, vol_label, mute_label, lim_label, meter_label, vol_db):
+def watch(tag, lim, y):
+    # v6.1 funzioni 1 e 3: sorveglianza di ogni canale d'uscita. DC = passa-basso a 1 Hz + misuratore (segnale bloccato,
+    # come il +42 dBFS della scheda 3); picco tenuto = Envelope Peak + misuratore (indicatore di clip per l'app).
+    # La funzione 2 (silenzio prolungato) la decide il firmware coi misuratori d'uscita: nessun blocco in piu'.
+    pcls, pin, pout = NUOVI['EnvelopePeak']
+    for n, s in enumerate('LR'):
+        dc = biquads(f'DcWatch_{tag}_{s}', 5150, y + 200 + n * 60, [lowpass(1, 0.7071068)], channels=1)
+        wire(lim[n], 'Output', dc, 'Input0')
+        meter(f'Dc_{tag}_{s}', dc, 'Output0', 5300, y + 200 + n * 60)
+        pk = add(pcls, f'Peak_{tag}_{s}', 5150, y + 320 + n * 60)
+        wire(lim[n], 'Output', pk, pin)
+        rb = add('BasicAlgorithms.Sigma300.Sample.DSPReadBack', f'Meter_Peak_{tag}_{s}', 5300, y + 320 + n * 60)
+        wire(pk, pout, rb, 'Input')
+
+def strip(tag, src_pins, y, vol_label, mute_label, lim_label, meter_label, vol_db, eq_stages=4):
     mtx_o = mixer(f'OutMatrix_{tag}', 4250, y, 2, 2, STEREO_ID)
     for n in range(2): wire(*src_pins[n], mtx_o, f'Input{n}')
     v = slewed(VOL, vol_label, 4400, y, Gain=vol_db)
     mu = slewed(MUTE, mute_label, 4550, y)
-    eq = biquads(f'OutEQ_{tag}', 4700, y, [FLAT] * 4)
+    eq = biquads(f'OutEQ_{tag}', 4700, y, [FLAT] * eq_stages)
     lim = stereo(LIMITER, lim_label, 4850, y, Threshold=-1.0, RMSTC=50, Decay=12)
     for n, s in enumerate('LR'):
         wire(mtx_o, f'Output{n}', v[n], 'Input0'); wire(v[n], 'Output0', mu[n], 'Input0')
         wire(mu[n], 'Output0', eq, f'Input{n}'); wire(eq, f'Output{n}', lim[n], 'Input')
         meter(f'{meter_label}_{s}', lim[n], 'Output', 5000, y + n * 90)
+    watch(tag, lim, y)
     return lim
 
 # Cassa BT: loudness legata al volume prima della striscia, come v5.1. Volume dell'app = MasterVol_L/R.
@@ -290,7 +344,8 @@ lvl = add(A + 'Sources.Sigma300.Sample.DCInput_v1.0.0.0', 'LoudnessLevel', 3950,
 loud = stereo(A + 'ADIAlgorithms.Sigma300.Sample.LoudnessLowHighExtCtrl_v1.0.0.0', 'Loudness', 4100, 50)
 for n in range(2):
     wire(lvl, 'Output', loud[n], 'Volume'); wire(tsel, f'Output{n}', loud[n], 'Input0')
-limBT = strip('BT', [(loud[0], 'Output0'), (loud[1], 'Output0')], 50, 'MasterVol', 'Mute', 'Limiter_BT', 'OutBT', -30)
+limBT = strip('BT', [(loud[0], 'Output0'), (loud[1], 'Output0')], 50, 'MasterVol', 'Mute', 'Limiter_BT', 'OutBT', -30,
+              eq_stages=8)  # v6.1 funzione 8: 8 stadi per la correzione della stanza
 limE = strip('ESP', [(tsel, 'Output0'), (tsel, 'Output1')], 450, 'OutVol_ESP', 'OutMute_ESP', 'Limiter_Line', 'OutLine', 0)
 limT = strip('TOS', [(tsel, 'Output0'), (tsel, 'Output1')], 850, 'OutVol_TOS', 'OutMute_TOS', 'Limiter_TOS', 'OutTOS', 0)
 

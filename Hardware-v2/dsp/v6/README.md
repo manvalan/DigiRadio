@@ -32,3 +32,14 @@ scritto di Michele, e mai sulla scheda 3.
 4. Controlli: 0 errori, cicli ≤ 55%, PM ≤ 50%, DM1 ≤ 90% nel `compiler_output.log`.
 5. `python -I check_v6_export.py export/DigiRadio_ADAU1452_v6_ADAU145xSchematic_0_PARAM.h` deve dire `OK`.
 6. Commit di progetto, `export/` e cartella del compilatore su questo ramo.
+
+## v6.1 (24/12 sera, scelta di Michele: tutte e 8 le funzioni in più)
+Lo script aggiunge: `DcWatch_*` + `Meter_Dc_*` (DC per canale d'uscita), `Peak_*` + `Meter_Peak_*` (picco tenuto),
+`KWeight` + `Meter_Lufs_L/R` (loudness BS.1770), `Spec_<f>` + `Meter_Spec_<f>` (10 bande ISO), `Chime` + `ChimeTrigger`
+(terzo ingresso di `DuckMix`), `TestSweep` (posizione 3 di `Test_Select`), `OutEQ_BT` a 8 stadi. Il silenzio prolungato lo
+decide il firmware coi misuratori d'uscita.
+
+**Prima di ricompilare:** i blocchi `EnvelopePeak`, `ChimeFrequencyLinear` e `SweepLookUpSine` non sono mai stati usati e
+i loro nomi di classe e di pin sono dedotti (dizionario `NUOVI` in testa allo script). Trascinarne uno di ciascuno su una tela
+vuota, lanciare `--scopri`, correggere `NUOVI` se serve, poi ricompilare come sopra. Se un nome è sbagliato lo script si ferma
+prima di salvare. Criterio: cicli ≤ 55% (stima circa 49%).
