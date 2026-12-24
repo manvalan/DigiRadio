@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6571-B877-38D7-8D52
+// uses-cert: stamp-file GOLD 5EC6-E789-1438-9907
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -314,17 +314,18 @@ struct PlayRoutes {
     api::SleepTimerEndpoint sleep;
 };
 
-/// The four analog routes: power on and off, automatic power-on on and off.
-// uses-cert: stamp GOLD B602-4ACE-6395-73CF
+/// The analog routes; power off and the listening stop are one ordered stop.
+// uses-cert: stamp GOLD FF2C-DD30-2044-AB14
 struct AnalogRoutes {
     /// Builds the routes over the ports.
     AnalogRoutes(const api::AnalogPowerPorts& power,
-                 const api::AnalogAutoPorts& automatic) noexcept;
+                 const api::AnalogAutoPorts& automatic,
+                 const api::ListenStopPorts& stopping) noexcept;
 
     /// POST /api/analog/on.
     api::AnalogPowerEndpoint on;
-    /// POST /api/analog/off.
-    api::AnalogPowerEndpoint off;
+    /// POST /api/analog/off and /api/listen/stop: mute, then off.
+    api::ListenStopEndpoint off;
     /// POST /api/analog/auto/on.
     api::AnalogAutoEndpoint autoOn;
     /// POST /api/analog/auto/off.

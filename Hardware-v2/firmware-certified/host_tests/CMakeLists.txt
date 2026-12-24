@@ -2025,6 +2025,9 @@ target_include_directories(analog_endpoint_tests PRIVATE platform_core)
 target_link_libraries(analog_endpoint_tests PRIVATE net_api power_core
   GTest::gtest_main)
 add_test(NAME analog_endpoint_tests COMMAND analog_endpoint_tests)
+add_executable(listen_stop_endpoint_tests net_api/listen_stop_endpoint_tests.cpp)
+target_link_libraries(listen_stop_endpoint_tests PRIVATE net_api GTest::gtest_main)
+add_test(NAME listen_stop_endpoint_tests COMMAND listen_stop_endpoint_tests)
 
 add_executable(bluetooth_query_tests net_api/bluetooth_query_tests.cpp)
 target_link_libraries(bluetooth_query_tests PRIVATE net_api GTest::gtest_main)
