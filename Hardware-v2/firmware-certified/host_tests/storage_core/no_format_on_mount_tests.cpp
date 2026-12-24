@@ -1,7 +1,7 @@
-// uses-cert: stamp-file GOLD 17C0-F63A-B85E-21C4
+// uses-cert: stamp-file GOLD 60E9-F416-539D-20CC
 /// @file
 /// No source asks the filesystem to format when a mount fails, and only the
-/// volume adapter may call a format of the library.
+/// adapters of the library under the volume may call its format.
 
 #include <filesystem>
 #include <string>
@@ -14,14 +14,23 @@ namespace {
 
 using storage_test::textOf;
 
+/// The two adapters of the library under LittleFsVolume, on a partition
+/// and on the block device of U3: only they may name its format.
+// uses-cert: stamp GOLD 10CA-B5DA-60E6-480D
+bool adaptsTheLibrary(const std::filesystem::path& path)
+{
+    return path.filename() == "littlefs_volume.cpp" ||
+           path.filename() == "idf_littlefs_blockdev_api.cpp";
+}
+
 /// Expects the file to hold no format that a person did not ask for.
-// uses-cert: stamp GOLD 244B-098F-9970-D2BE
+// uses-cert: stamp GOLD C222-E260-49D9-6287
 void expectNoSilentFormat(const std::filesystem::path& path)
 {
     const std::string text = textOf(path);
     EXPECT_EQ(text.find("format_if_mount_failed = true"), std::string::npos)
         << path;
-    if (path.filename() != "littlefs_volume.cpp") {
+    if (!adaptsTheLibrary(path)) {
         EXPECT_EQ(text.find("esp_littlefs_format"), std::string::npos)
             << path;
     }

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F6F8-3B98-4F6E-DA0C
+// uses-cert: stamp-file GOLD 2029-9CB0-79E2-1BFD
 /// @file
 /// Host tests of the image file on U3 and of its first fill.
 
@@ -69,6 +69,18 @@ TEST(ImageMirror, CopiesTheInternalStoreIntoAMissingFile)
 {
     MirrorRig rig;
     EXPECT_EQ(rig.run(), MirrorOutcome::Copied);
+    EXPECT_EQ(rig.file(), rig.internalBytes(kStoreEnd));
+}
+
+/// The filesystem runs the mirror through its hook, and the outcome stays.
+// uses-cert: stamp GOLD 7083-568F-2401-8458
+TEST(ImageMirror, KeepsTheOutcomeOfItsHook)
+{
+    MirrorRig rig;
+    EXPECT_FALSE(rig.mirror.outcome().has_value());
+    storage::IMountedHook& hook = rig.mirror;
+    hook.afterMount(rig.files, rig.files);
+    EXPECT_EQ(rig.mirror.outcome(), MirrorOutcome::Copied);
     EXPECT_EQ(rig.file(), rig.internalBytes(kStoreEnd));
 }
 

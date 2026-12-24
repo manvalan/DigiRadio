@@ -1,0 +1,218 @@
+// uses-cert: stamp-file GOLD DCFB-06B8-B407-1A90
+/// @file
+/// The filesystem on U3 over the transport by hand, the fs task that is the
+/// only writer of U3, and the services loop that mounts it.
+#pragma once
+
+#include <optional>
+
+#include "boot/periodic_compose.hpp"
+#include "boot/run_condition.hpp"
+#include "boot/wifi_roaming.hpp"
+#include "boot_shell/periodic_task.hpp"
+#include "storage/file_store.hpp"
+#include "storage/flash_session.hpp"
+#include "storage/fs_access.hpp"
+#include "storage/fs_file_reader.hpp"
+#include "storage/fs_file_writer.hpp"
+#include "storage/fs_mount.hpp"
+#include "storage/fs_service.hpp"
+#include "storage/fs_worker.hpp"
+#include "storage/mounted_hook.hpp"
+#include "storage_health/boot_ota_state.hpp"
+#include "storage_shell/bit_bang_flash_attach.hpp"
+#include "storage_shell/freertos_fs_queue.hpp"
+#include "storage_shell/idf_littlefs_blockdev_api.hpp"
+#include "storage_shell/littlefs_volume.hpp"
+#include "storage_shell/posix_file_io.hpp"
+#include "storage_shell/posix_temp_file.hpp"
+#include "storage_shell/u3_block_device.hpp"
+#include "storage_shell/u3_block_ops.hpp"
+#include "listen_side.hpp"
+#include "u3_wiring.hpp"
+
+namespace firmware {
+
+struct FsSide;
+struct Link;
+
+/// The files of the volume and the lock that guards them. They exist from
+/// the boot on and answer NotMounted until the volume is mounted.
+// uses-cert: stamp GOLD 9F63-5C75-5914-CF1E
+struct FsFiles {
+    /// Puts the files under the directory of the slides.
+    FsFiles();
+
+    /// The raw files.
+    storage_shell::PosixFileIo io;
+    /// The temporary file of the stream writer.
+    storage_shell::PosixTempFile temp;
+    /// The lock and the published state.
+    storage::FsAccess access;
+    /// The block reader that any task may use.
+    storage::FsFileReader reader{access, io};
+};
+
+/// The block device of U3, over the transport and a gate that knows the
+/// part the boot probed.
+// uses-cert: stamp GOLD 3B5A-752D-0CCD-3BEE
+struct FsBlock {
+    /// Only the probed part is written; the transport and the update state
+    /// must outlive the device.
+    FsBlock(U3Transport& transport, const storage::U3Probe& probe,
+            const storage::IOtaState& ota) noexcept;
+
+    /// One session per write: same ID, no update.
+    storage::FlashSession gate;
+    /// Pages and sectors over the transport.
+    storage_shell::U3BlockOps ops;
+    /// The esp_blockdev that esp_littlefs mounts.
+    storage_shell::U3BlockDevice device{ops};
+    /// The calls of esp_littlefs on the device.
+    storage_shell::IdfLittleFsBlockdevApi calls{device, ops};
+    /// Hands out the device once U3 answers the probed ID again.
+    storage_shell::BitBangFlashAttach attach;
+};
+
+/// The volume and its one owner.
+// uses-cert: stamp GOLD 5F1E-4442-0442-EBF6
+struct FsCore {
+    /// The volume beats and yields between the erased blocks of a format.
+    FsCore(FsSide& side, FsBlock& block,
+           const storage::U3Probe& probe) noexcept;
+
+    /// LittleFS on U3.
+    storage_shell::LittleFsVolume volume;
+    /// Decides, mounts and formats.
+    storage::FsMount mount;
+    /// Whole files over the raw ones.
+    storage::FileStore files;
+    /// Serialises mount, format and files.
+    storage::FsService service;
+};
+
+/// The fs task: the formats, and the hook once the volume is mounted.
+// uses-cert: stamp GOLD 8183-C1D3-626D-2215
+struct FsRunner {
+    /// Builds the task; starts nothing.
+    FsRunner(FsSide& side, FsCore& core, Link& link,
+             const boot::IRunCondition& run) noexcept;
+
+    /// The stream writer, used only on this task.
+    storage::FsFileWriter writer;
+    /// Runs a handed format.
+    storage::FsWorker worker;
+    /// Runs the hook once.
+    storage::MountedHookRunner hooks;
+    /// The two works of a round.
+    boot::PeriodicList round;
+    /// The supervised task.
+    boot_shell::PeriodicTask task;
+};
+
+/// What exists once U3 has been looked at.
+// uses-cert: stamp GOLD 51F0-7516-49D8-B3AA
+struct FsStack {
+    /// Builds the device, the volume and the task over the probe.
+    FsStack(FsSide& side, const storage::U3Probe& probe, Link& link,
+            const boot::IRunCondition& run) noexcept;
+
+    /// The block device.
+    FsBlock block;
+    /// The volume and its service.
+    FsCore core;
+    /// The fs task.
+    FsRunner runner;
+};
+
+/// The hook of a boot that registered none.
+// uses-cert: stamp GOLD 8CFF-F9F6-A797-9300
+struct NoMountedWork final : public storage::IMountedHook {
+    /// Nothing to do on the files.
+    void afterMount(storage::IFileWriter& writer,
+                    const storage::IFileReader& reader) override;
+};
+
+/// The filesystem of the board. Its tick is the short step of the services
+/// loop.
+// uses-cert: stamp GOLD 64FE-DBC9-109A-56F6
+struct FsSide final : public core::IPeriodic {
+    /// Builds what exists before the look at U3; touches nothing. U3 must
+    /// outlive the filesystem.
+    FsSide(const boot::IOtaState& update, U3Side& u3) noexcept;
+
+    /// Registers the work of the first mount, which must outlive the side.
+    /// Call it before start().
+    // uses-cert: stamp GOLD 3FC3-A0F2-EC72-0D0F
+    void hook(storage::IMountedHook& work) noexcept { work_ = &work; }
+
+    /// Builds the stack over what the look of U3 found, mounts the volume
+    /// from the boot task, so before the audio starts, and starts the fs
+    /// task. Call it once, after U3Side::start() and before the services
+    /// task.
+    void start(Link& link, const boot::IRunCondition& run);
+
+    /// Mounts or hands over a format.
+    void tick(core::Instant<core::ms> now) override;
+
+    /// The work of the first mount: the registered one, or nothing.
+    // uses-cert: stamp GOLD B1B9-7B16-1C33-7FB1
+    [[nodiscard]] storage::IMountedHook& mountedWork() const noexcept
+    {
+        return *work_;
+    }
+
+    /// U3, its transport and its watch.
+    U3Side& u3;
+    /// Carries a format to the fs task.
+    storage_shell::FreeRtosFsQueue queue;
+    /// Whether an update is being received.
+    storage_health::BootOtaState ota;
+    /// The files and the reader, from the boot on.
+    FsFiles files;
+    /// The hook when none is registered.
+    NoMountedWork idle;
+    /// The volume and the task, from the start on.
+    std::optional<FsStack> stack;
+
+private:
+    storage::IMountedHook* work_{&idle};
+};
+
+/// What the services loop is built over. All of it outlives the loop.
+// uses-cert: stamp GOLD D81F-DE3A-BBA8-643C
+struct ServicesLoopParts {
+    /// Heartbeats, clock and tasks.
+    Link& link;
+    /// Whether an update is being received.
+    const boot::IOtaState& update;
+    /// The power side, the first step.
+    core::IPeriodic& power;
+    /// The audio loop, the second step.
+    core::IPeriodic& audio;
+};
+
+/// What the services task ticks, with U3 and the filesystem, which are two
+/// of its steps.
+// uses-cert: stamp GOLD 4B90-1B7E-9ECC-40BF
+struct ServicesLoop {
+    /// Builds the loop; starts nothing.
+    ServicesLoop(const ServicesLoopParts& parts,
+                 const ListenSideParts& listen) noexcept;
+
+    /// Looks at U3, then builds and mounts the filesystem. Call it once,
+    /// from the boot task, before the services task.
+    void start(Link& link, const boot::IRunCondition& run);
+
+    /// U3, read and written by hand.
+    U3Side u3;
+    /// The filesystem on U3.
+    FsSide fs;
+    /// The switch-on by listening, one of the steps.
+    ListenSide listening;
+    /// The steps of the loop, all ticked in order at every period. The list
+    /// is written in the constructor: add a step there, as one more entry.
+    boot::PeriodicList work;
+};
+
+}  // namespace firmware

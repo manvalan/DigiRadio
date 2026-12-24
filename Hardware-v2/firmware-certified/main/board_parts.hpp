@@ -63,7 +63,7 @@
 #include "audio_wiring.hpp"
 #include "battery_routes.hpp"
 #include "bt_speaker_side.hpp"
-#include "u3_wiring.hpp"
+#include "fs_wiring.hpp"
 #include "station_routes.hpp"
 #include "system_routes.hpp"
 #include "platform_side.hpp"

@@ -19,7 +19,7 @@ enum class FsFileError : std::uint8_t {
     NotFound,
     /// The name is not one the store takes.
     BadName,
-    /// The file is larger than kMaxFileBytes.
+    /// More bytes than the writer was told to expect.
     TooLarge,
     /// No slot or no room is left.
     Full,
@@ -31,6 +31,10 @@ enum class FsFileError : std::uint8_t {
     VerifyFailed,
     /// A firmware update is running, so nothing is written.
     OtaRunning,
+    /// The writer already has a file open.
+    WriterBusy,
+    /// The writer has no file open.
+    NotOpen,
 };
 
 /// What replace did.

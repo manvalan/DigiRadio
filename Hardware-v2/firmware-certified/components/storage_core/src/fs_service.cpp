@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C6AC-210A-EB1C-F58C
+// uses-cert: stamp-file GOLD 16A2-1852-38CF-7D10
 /// @file
 /// Steps, requests and file calls of the filesystem service.
 #include "storage/fs_service.hpp"
@@ -32,13 +32,6 @@ void publishFormatting(SnapshotBox& box, const FsMount& mount)
     running.state = FsState::Formatting;
     running.diag = mount.diag();
     box.publish(running);
-}
-
-/// Whether the files are out of reach because a format runs.
-// uses-cert: stamp GOLD 03C8-E555-57A7-39CE
-bool formatting(const SnapshotBox& box)
-{
-    return box.read().state == FsState::Formatting;
 }
 
 /// Runs the format of the job on the mount. Formatting is published, so
@@ -85,18 +78,6 @@ std::optional<FsRequestError> refusal(
     return std::nullopt;
 }
 
-/// Marks the volume when a file call failed on it.
-template <typename Value>
-// uses-cert: stamp GOLD C016-594E-2E70-E4AA
-std::expected<Value, FsFileError> noted(
-    SnapshotBox& box, const std::expected<Value, FsFileError>& done)
-{
-    if (!done && done.error() == FsFileError::Io) {
-        box.markIoFailed();
-    }
-    return done;
-}
-
 /// The status of a mount, or Driver, with the volume marked, when the
 /// leftovers of a mounted volume cannot be removed.
 // uses-cert: stamp GOLD DE12-BCA3-9028-9FF7
@@ -112,21 +93,21 @@ platform::PlatformStatus cleared(IFileIo& io, SnapshotBox& box,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 815F-8124-5CF3-09F3
+// uses-cert: stamp GOLD 4E0D-3A84-24BA-B889
 void FsService::start(const U3Probe& probe)
 {
-    const std::lock_guard hold{lock_};
+    const auto hold = parts_.access.hold();
     probe_ = probe;
 }
 
-// uses-cert: stamp GOLD 9646-34F5-E133-6454
+// uses-cert: stamp GOLD 60FF-E6FE-B673-DE45
 platform::PlatformStatus FsService::step()
 {
     if (parts_.ota.activity() == OtaActivity::Running) {
         return {};
     }
-    const std::lock_guard hold{lock_};
-    if (formatting(box_)) {
+    const auto hold = parts_.access.hold();
+    if (parts_.access.formatting()) {
         return {};
     }
     if (probe_) {
@@ -136,35 +117,36 @@ platform::PlatformStatus FsService::step()
                            : platform::PlatformStatus{};
 }
 
-// uses-cert: stamp GOLD 6881-80A4-E620-D73B
+// uses-cert: stamp GOLD 87B5-E67A-D301-40C0
 platform::PlatformStatus FsService::runFormat(FsJob job)
 {
     // Without the lock: an erase must make no other task wait.
     const platform::PlatformStatus done =
         formatted(parts_.mount, slot_, job);
-    const std::lock_guard hold{lock_};
+    const auto hold = parts_.access.hold();
     publish();
-    return cleared(parts_.io, box_, done);
+    return cleared(parts_.io, parts_.access.box(), done);
 }
 
-// uses-cert: stamp GOLD 5DFF-933C-DFE6-32E7
+// uses-cert: stamp GOLD ADA0-FF3B-F1D0-8702
 std::expected<void, FsRequestError> FsService::requestFormat(
     const platform::ExplicitCommand& command)
 {
-    if (const auto why = refusal(command, parts_.ota, box_.read())) {
+    const FsSnapshot now = parts_.access.box().read();
+    if (const auto why = refusal(command, parts_.ota, now)) {
         return std::unexpected{*why};
     }
     return slot_.put(command);
 }
 
-// uses-cert: stamp GOLD A132-123B-4EF3-248A
+// uses-cert: stamp GOLD A2AF-C2A2-DBBE-F63C
 platform::PlatformStatus FsService::mountProbed()
 {
     const platform::PlatformStatus mounted = parts_.mount.mountFor(*probe_);
     if (mounted || !parts_.mount.blankToFormat()) {
         probe_.reset();
         publish();
-        return cleared(parts_.io, box_, mounted);
+        return cleared(parts_.io, parts_.access.box(), mounted);
     }
     // An update that started meanwhile: the probe is kept for a later step.
     if (parts_.ota.activity() == OtaActivity::Running) {
@@ -177,11 +159,11 @@ platform::PlatformStatus FsService::mountProbed()
     return handed;
 }
 
-// uses-cert: stamp GOLD 9A47-FC10-C710-F9C1
+// uses-cert: stamp GOLD E9AD-DAB7-9105-466A
 platform::PlatformStatus FsService::handOver(FsJob job)
 {
     // Before the push: the fs task publishes the result after it.
-    publishFormatting(box_, parts_.mount);
+    publishFormatting(parts_.access.box(), parts_.mount);
     const platform::PlatformStatus pushed = parts_.jobs.push(job);
     if (!pushed) {
         publish();
@@ -189,7 +171,7 @@ platform::PlatformStatus FsService::handOver(FsJob job)
     return pushed;
 }
 
-// uses-cert: stamp GOLD F06E-FB02-163A-D24D
+// uses-cert: stamp GOLD 0F72-61E8-9995-E2CC
 void FsService::publish()
 {
     FsSnapshot now;
@@ -198,43 +180,43 @@ void FsService::publish()
     if (const auto usage = parts_.volume.usage()) {
         now.usage = *usage;
     }
-    box_.publish(now);
+    parts_.access.box().publish(now);
 }
 
-// uses-cert: stamp GOLD 99C7-1E1E-DA06-97DB
+// uses-cert: stamp GOLD 99BD-25DB-D815-A046
 std::expected<ReplaceOutcome, FsFileError> FsService::replace(
     const FileName& name, std::span<const std::uint8_t> data)
 {
-    const std::lock_guard hold{lock_};
-    if (formatting(box_)) {
+    const auto hold = parts_.access.hold();
+    if (parts_.access.formatting()) {
         return notMounted();
     }
-    const auto done = noted(box_, parts_.files.replace(name, data));
+    const auto done = parts_.access.noted(parts_.files.replace(name, data));
     if (done == ReplaceOutcome::Written) {
         publish();
     }
     return done;
 }
 
-// uses-cert: stamp GOLD 9C8C-D5DF-6A8D-6696
+// uses-cert: stamp GOLD E001-0A6F-289B-B178
 std::expected<core::Size<core::bytes>, FsFileError> FsService::read(
     const FileName& name, std::span<std::uint8_t> out) const
 {
-    const std::lock_guard hold{lock_};
-    if (formatting(box_)) {
+    const auto hold = parts_.access.hold();
+    if (parts_.access.formatting()) {
         return notMounted();
     }
-    return noted(box_, parts_.files.read(name, out));
+    return parts_.access.noted(parts_.files.read(name, out));
 }
 
-// uses-cert: stamp GOLD 3954-11A2-EC01-8563
+// uses-cert: stamp GOLD 4A31-3BBC-CF0C-D210
 std::expected<void, FsFileError> FsService::remove(const FileName& name)
 {
-    const std::lock_guard hold{lock_};
-    if (formatting(box_)) {
+    const auto hold = parts_.access.hold();
+    if (parts_.access.formatting()) {
         return notMounted();
     }
-    const auto done = noted(box_, parts_.files.remove(name));
+    const auto done = parts_.access.noted(parts_.files.remove(name));
     if (done) {
         publish();
     }

@@ -1,0 +1,222 @@
+// uses-cert: stamp-file GOLD 7FA1-EF7A-CD7F-83D9
+/// @file
+/// Host tests of the hand-driven transport of U3 over a fake NOR flash.
+
+#include <gtest/gtest.h>
+
+#include <array>
+#include <atomic>
+#include <thread>
+#include <vector>
+
+#include "bit_bang_flash_test_constants.hpp"
+#include "fake_nor_pins.hpp"
+#include "storage_shell/bit_bang_flash_io.hpp"
+
+namespace {
+
+using namespace storage;
+using namespace storage_test;
+using Bytes = core::Size<core::bytes>;
+using platform::PlatformError;
+
+/// Counts the beats.
+// uses-cert: stamp GOLD 2826-023E-56A2-FD20
+class CountingBeat final : public IHeartbeat {
+public:
+    /// Adds one.
+    // uses-cert: stamp GOLD C40E-4A64-82A8-09B9
+    void beat() override { ++beats; }
+
+    /// Beats so far.
+    int beats = 0;
+};
+
+/// A clock that moves only when the task gives the processor away.
+// uses-cert: stamp GOLD B57E-2525-1BAB-D4E5
+class SteppingTime final : public IYield, public core::IMonotonicClock {
+public:
+    /// Moves the clock on.
+    // uses-cert: stamp GOLD 9E9E-C325-142E-0AC6
+    void yieldFor(std::uint32_t /*ms*/) override
+    {
+        ++yields;
+        nowMs += kYieldStepMs;
+    }
+
+    /// The time so far.
+    // uses-cert: stamp GOLD 5D93-1033-3DA1-58ED
+    [[nodiscard]] core::Instant<core::ms> now() const override
+    {
+        return core::Instant<core::ms>{core::Delay<core::ms>{nowMs}};
+    }
+
+    /// Yields so far.
+    int yields = 0;
+    /// Milliseconds so far.
+    std::int64_t nowMs = 0;
+};
+
+/// The transport over a fake part.
+// uses-cert: stamp GOLD D9B8-27B6-11D7-047B
+struct Rig {
+    /// The part.
+    FakeNorPins pins;
+    /// The pad lock.
+    U3PadLock lock;
+    /// The heartbeat.
+    CountingBeat beat;
+    /// Clock and scheduler.
+    SteppingTime time;
+    /// The transport under test.
+    storage_shell::BitBangFlashIo io{{pins, lock, beat, time, time}};
+};
+
+/// The address of a count of bytes.
+// uses-cert: stamp GOLD 462F-B83A-29F5-160A
+core::FlashOffset at(std::int64_t count)
+{
+    return core::FlashOffset{Bytes{count}};
+}
+
+/// The test page.
+// uses-cert: stamp GOLD 6142-6BD7-644C-F9C2
+PageAddress page()
+{
+    return PageAddress::make(at(kTestPage)).value();
+}
+
+/// The test sector.
+// uses-cert: stamp GOLD 9F28-5E14-7F33-F700
+SectorAddress sector()
+{
+    return SectorAddress::make(at(kTestSector)).value();
+}
+
+/// A page full of the test byte.
+// uses-cert: stamp GOLD B4C0-EA2E-E554-C8F4
+std::array<std::uint8_t, kPageBytes> fullPage()
+{
+    std::array<std::uint8_t, kPageBytes> data{};
+    data.fill(kTestByte);
+    return data;
+}
+
+// uses-cert: stamp GOLD 3DBE-B170-89BF-82B7
+TEST(BitBangFlashIo, ProgramsAPageAndReadsItBack)
+{
+    Rig rig;
+    rig.pins.chip.faults.busyReads = kBusyReads;
+    const auto data = fullPage();
+    EXPECT_TRUE(rig.io.program(page(), data));
+    EXPECT_EQ(rig.pins.chip.memory[kTestPage], kTestByte);
+    std::array<std::uint8_t, kPageBytes> seen{};
+    EXPECT_TRUE(rig.io.read(page().address(), seen));
+    EXPECT_EQ(seen, data);
+    EXPECT_EQ(rig.time.yields, kBusyReads);
+    EXPECT_EQ(rig.pins.claims, rig.pins.parks);
+    EXPECT_EQ(rig.pins.chip.unknownFrames, 0);
+}
+
+// uses-cert: stamp GOLD FD57-9F11-C09D-455D
+TEST(BitBangFlashIo, ErasesASectorAndBeats)
+{
+    Rig rig;
+    const auto data = fullPage();
+    ASSERT_TRUE(rig.io.program(page(), data));
+    EXPECT_TRUE(rig.io.eraseSector(sector()));
+    EXPECT_EQ(rig.pins.chip.memory[kTestPage], kErasedByte);
+    EXPECT_GE(rig.beat.beats, 1);
+}
+
+// uses-cert: stamp GOLD E701-ADE5-6690-4EBD
+TEST(BitBangFlashIo, FindsAPageCutByAPowerLoss)
+{
+    Rig rig;
+    rig.pins.chip.faults.powerLossAfter = kHalfPage;
+    EXPECT_EQ(rig.io.program(page(), fullPage()).error(),
+              PlatformError::Driver);
+}
+
+// uses-cert: stamp GOLD DBDE-5023-F336-CEE6
+TEST(BitBangFlashIo, FindsAnEraseCutByAPowerLoss)
+{
+    Rig rig;
+    ASSERT_TRUE(rig.io.program(page(), fullPage()));
+    rig.pins.chip.faults.eraseLossAfter = kHalfSector;
+    rig.pins.chip.memory[kTestPage + kHalfSector] = kTestByte;
+    EXPECT_EQ(rig.io.eraseSector(sector()).error(), PlatformError::Driver);
+}
+
+// uses-cert: stamp GOLD 8CA7-3384-2B9F-6660
+TEST(BitBangFlashIo, GivesUpOnAPartThatStaysBusy)
+{
+    Rig rig;
+    rig.pins.chip.faults.stuckBusy = true;
+    EXPECT_EQ(rig.io.program(page(), fullPage()).error(),
+              PlatformError::Timeout);
+    EXPECT_EQ(rig.pins.claims, rig.pins.parks);
+}
+
+// uses-cert: stamp GOLD 6DF5-5A8B-3864-7DD4
+TEST(BitBangFlashIo, StopsWhenWritingIsNotEnabled)
+{
+    Rig rig;
+    rig.pins.chip.faults.ignoreWriteEnable = true;
+    EXPECT_EQ(rig.io.program(page(), fullPage()).error(),
+              PlatformError::WriteProtected);
+    EXPECT_EQ(rig.pins.chip.memory[kTestPage], kErasedByte);
+}
+
+// uses-cert: stamp GOLD FB95-D342-15C7-5CAB
+TEST(BitBangFlashIo, RefusesBadSizesWithoutTouchingThePads)
+{
+    Rig rig;
+    const std::vector<std::uint8_t> tooLong(kPageBytes + 1, kTestByte);
+    EXPECT_EQ(rig.io.program(page(), tooLong).error(),
+              PlatformError::BadArgument);
+    std::array<std::uint8_t, 2> past{};
+    const auto last =
+        U3Address::make(kU3FsRegion.end() - Bytes{1}).value();
+    EXPECT_EQ(rig.io.read(last, past).error(), PlatformError::BadArgument);
+    EXPECT_EQ(rig.pins.claims, 0);
+}
+
+// uses-cert: stamp GOLD 1ACC-3551-212D-0A5B
+TEST(BitBangFlashIo, ReadsInFramesWithABeatEach)
+{
+    Rig rig;
+    std::vector<std::uint8_t> out(kLongRead);
+    EXPECT_TRUE(rig.io.read(page().address(), out));
+    EXPECT_EQ(rig.beat.beats, kLongReadFrames);
+}
+
+// uses-cert: stamp GOLD DBE0-81AE-A7E7-DF0D
+TEST(BitBangFlashIo, AnswersTheIdOfThePart)
+{
+    Rig rig;
+    const auto id = rig.io.identity();
+    ASSERT_TRUE(id);
+    EXPECT_EQ(*id, (JedecId{kMakerGigaDevice, kTypeQ, kCapacity128Mbit}));
+}
+
+// uses-cert: stamp GOLD 0C14-C158-A374-B65A
+TEST(BitBangFlashIo, IsBusyWhileAnotherUserHoldsThePads)
+{
+    Rig rig;
+    std::atomic<bool> held{false};
+    std::atomic<bool> done{false};
+    std::thread other{[&] {
+        auto lease = rig.lock.acquire(core::Delay<core::ms>{1});
+        held = true;
+        while (!done) {
+        }
+    }};
+    while (!held) {
+    }
+    EXPECT_EQ(rig.io.identity().error(), PlatformError::Busy);
+    done = true;
+    other.join();
+}
+
+}  // namespace

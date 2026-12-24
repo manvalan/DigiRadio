@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A42C-C08F-CC94-B122
+// uses-cert: stamp-file GOLD 35FC-7FAA-7F90-8CB9
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -299,12 +299,12 @@ PowerStores::PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs,
 }
 
 /// The task beats in the link monitor and ticks the power side.
-// uses-cert: stamp GOLD 4C51-D21B-7CEB-6AB4
+// uses-cert: stamp GOLD 22F1-D26B-CED7-34FA
 Services::Services(const ServicesParts& parts, const ServicesViews& views)
     : power(parts.platform, parts.storage.nvs, views.power),
       upkeep(parts, views),
       audio(parts, views.analog, upkeep.work),
-      loop(power.side, audio.loop,
+      loop({parts.link, views.system.update, power.side, audio.loop},
            {parts.link.clock, audio.services.library.playback,
             power.dispatcher, power.side.control(), power.preference}),
       task(parts.link.tasks,
@@ -462,7 +462,7 @@ void runPlatformSteps(Board& board)
 /// The alert line is made an input first: R11 pulls it up.
 /// The restart after a failed rejection gets the mute, before the confirm
 /// task starts.
-// uses-cert: stamp GOLD 30C9-0ECB-DC80-D3E2
+// uses-cert: stamp GOLD FA60-7307-CA21-AD44
 void startServices(Board& board)
 {
     static_cast<void>(board.base.platform.charge.alertPin.releaseToHighZ());
@@ -479,7 +479,7 @@ void startServices(Board& board)
                       &board.diagnostics.power->gauge,
                       &services.power.status, &services.power.status}});
     board.base.roaming.updatePower.attach(services.power.side.battery());
-    services.loop.u3.start(board.base.link.clock);
+    services.loop.start(board.base.link, board.supervision.run);
     static_cast<void>(services.task.start());
     static_cast<void>(services.upkeep.longWork.worker.start());
     static_cast<void>(services.api.server.start());

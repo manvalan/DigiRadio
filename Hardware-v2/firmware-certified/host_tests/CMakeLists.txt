@@ -1227,6 +1227,25 @@ target_link_libraries(delay_ticks_tests PRIVATE storage_shell_host
   GTest::gtest_main)
 add_test(NAME delay_ticks_tests COMMAND delay_ticks_tests)
 
+add_library(storage_shell_bit_bang
+  ../components/storage_shell/src/bit_bang_flash_io.cpp
+  ../components/storage_shell/src/u3_block_ops.cpp
+  ../components/storage_shell/src/bit_bang_flash_attach.cpp)
+target_include_directories(storage_shell_bit_bang PUBLIC
+  ../components/storage_shell/include)
+target_link_libraries(storage_shell_bit_bang PUBLIC storage_core)
+
+add_executable(bit_bang_flash_io_tests
+  storage_shell/bit_bang_flash_io_tests.cpp)
+target_link_libraries(bit_bang_flash_io_tests PRIVATE storage_shell_bit_bang
+  GTest::gtest_main)
+add_test(NAME bit_bang_flash_io_tests COMMAND bit_bang_flash_io_tests)
+
+add_executable(u3_block_ops_tests storage_shell/u3_block_ops_tests.cpp)
+target_link_libraries(u3_block_ops_tests PRIVATE storage_shell_bit_bang
+  GTest::gtest_main)
+add_test(NAME u3_block_ops_tests COMMAND u3_block_ops_tests)
+
 add_library(bt1058
   ../components/bt1058/src/bt_at_line.cpp
   ../components/bt1058/src/bt_device_name.cpp
@@ -2210,10 +2229,23 @@ add_library(storage_core
   ../components/storage_core/src/eui64.cpp
   ../components/storage_core/src/write_plan.cpp
   ../components/storage_core/src/eeprom24.cpp
-  ../components/storage_core/src/fs_mount.cpp)
+  ../components/storage_core/src/fs_mount.cpp
+  ../components/storage_core/src/u3_address.cpp
+  ../components/storage_core/src/content_limit.cpp
+  ../components/storage_core/src/u3_pad_lock.cpp
+  ../components/storage_core/src/flash_session.cpp)
 target_include_directories(storage_core PUBLIC
   ../components/storage_core/include)
 target_link_libraries(storage_core PUBLIC platform_core core)
+
+add_executable(u3_types_tests storage_core/u3_types_tests.cpp)
+target_link_libraries(u3_types_tests PRIVATE storage_core GTest::gtest_main)
+add_test(NAME u3_types_tests COMMAND u3_types_tests)
+
+add_executable(flash_session_tests storage_core/flash_session_tests.cpp)
+target_link_libraries(flash_session_tests PRIVATE storage_core
+  GTest::gtest_main)
+add_test(NAME flash_session_tests COMMAND flash_session_tests)
 
 add_executable(jedec_id_tests storage_core/jedec_id_tests.cpp)
 target_link_libraries(jedec_id_tests PRIVATE storage_core GTest::gtest_main)
@@ -2278,7 +2310,16 @@ add_test(NAME u3_prober_tests COMMAND u3_prober_tests)
 # Whole-file store of the filesystem.
 target_sources(storage_core PRIVATE
   ../components/storage_core/src/file_name.cpp
-  ../components/storage_core/src/file_store.cpp)
+  ../components/storage_core/src/file_store.cpp
+  ../components/storage_core/src/file_room.cpp
+  ../components/storage_core/src/fs_file_reader.cpp
+  ../components/storage_core/src/fs_file_writer.cpp
+  ../components/storage_core/src/mounted_hook.cpp)
+
+add_executable(fs_file_ports_tests storage_core/fs_file_ports_tests.cpp)
+target_link_libraries(fs_file_ports_tests PRIVATE storage_core
+  GTest::gtest_main)
+add_test(NAME fs_file_ports_tests COMMAND fs_file_ports_tests)
 
 add_executable(file_store_tests storage_core/file_store_tests.cpp)
 target_link_libraries(file_store_tests PRIVATE storage_core GTest::gtest_main)
@@ -2308,7 +2349,9 @@ add_test(NAME fs_service_tests COMMAND fs_service_tests)
 
 # File adapter of the filesystem, on a temporary directory.
 add_library(storage_posix_io
-  ../components/storage_shell/src/posix_file_io.cpp)
+  ../components/storage_shell/src/posix_file_io.cpp
+  ../components/storage_shell/src/posix_paths.cpp
+  ../components/storage_shell/src/posix_temp_file.cpp)
 target_include_directories(storage_posix_io PUBLIC
   ../components/storage_shell/include)
 target_link_libraries(storage_posix_io PUBLIC storage_core)
