@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 62D4-4800-94BD-0508
+// uses-cert: stamp-file GOLD 4D35-37B3-24DE-1DB4
 /// @file
 /// Title and artist that DL Plus marks in a message.
 #pragma once
@@ -10,7 +10,7 @@
 namespace radio {
 
 /// Title and artist; an empty text means there is none.
-// uses-cert: stamp GOLD 6F10-EE62-C8A2-6136
+// uses-cert: stamp GOLD 57D7-7F2E-D7F5-8DBC
 struct ItemTags {
     Utf8Text<kDlsUtf8Bytes> title{};
     Utf8Text<kDlsUtf8Bytes> artist{};

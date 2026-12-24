@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9D9A-0448-F836-99D6
+// uses-cert: stamp-file GOLD 92EE-F604-F51B-0101
 /// @file
 /// Verdict of the battery faults.
 
@@ -13,7 +13,7 @@ namespace diag {
 namespace {
 
 /// The verdict of one reading; anything but a clean status fails.
-// uses-cert: stamp GOLD 3CD0-E76D-00DD-1651
+// uses-cert: stamp GOLD C404-813B-EA56-5C7A
 Reading verdictOf(
     const platform::PlatformResult<power::ChargerStatus>& status,
     std::uint32_t nowMs) noexcept
@@ -33,7 +33,7 @@ Reading verdictOf(
 
 }  // namespace
 
-// uses-cert: stamp GOLD 5BA3-5F61-C9E7-C6C8
+// uses-cert: stamp GOLD F8D1-537F-A010-37AC
 void BatteryCheck::onStatus(
     const platform::PlatformResult<power::ChargerStatus>& status,
     std::uint32_t nowMs)
@@ -41,7 +41,7 @@ void BatteryCheck::onStatus(
     cell_.publish(verdictOf(status, nowMs));
 }
 
-// uses-cert: stamp GOLD B347-A00D-0DBF-D215
+// uses-cert: stamp GOLD C215-E3E7-1060-1067
 Reading BatteryCheck::read() const
 {
     return cell_.read();

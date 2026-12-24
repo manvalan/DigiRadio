@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1F9B-7BA9-2B11-04C1
+// uses-cert: stamp-file GOLD 74F9-55C6-60DA-D5F3
 /// @file
 /// Host tests of the loop of the radio task, without FreeRTOS.
 
@@ -23,25 +23,25 @@ namespace command = radio::command;
 
 /// A wait for work lets the time of the bench pass, after running once what
 /// the test hooked in; a wait for a reply runs the hook too.
-// uses-cert: stamp GOLD A83B-4848-3122-8BAF
+// uses-cert: stamp GOLD 28F7-19DD-CF12-DFEE
 class BenchSignals final : public radio_shell::IRadioSignals {
 public:
-    // uses-cert: stamp GOLD 0FCB-538D-C18D-AAFA
+    // uses-cert: stamp GOLD 84B4-F27E-ADE9-15F3
     explicit BenchSignals(radio_test::FakeRadioTime& time) noexcept
         : time_(time)
     {
     }
 
-    // uses-cert: stamp GOLD 0694-DCFB-B8EA-5B52
+    // uses-cert: stamp GOLD C9F1-1335-DBCF-2D58
     void raiseWork() override {}
 
-    // uses-cert: stamp GOLD 11B8-0395-1823-AAD8
+    // uses-cert: stamp GOLD 27EB-B578-6447-FBF2
     void waitWork(core::Delay<core::ms> most) override { pass(most); }
 
-    // uses-cert: stamp GOLD 7C7B-A056-4E22-5CA4
+    // uses-cert: stamp GOLD 2AC7-0D6D-597C-D252
     void raiseReply(radio_shell::ReplySlot) override {}
 
-    // uses-cert: stamp GOLD C349-F119-9A95-73A8
+    // uses-cert: stamp GOLD B6AD-0796-D59F-4E65
     void waitReply(radio_shell::ReplySlot, core::Delay<core::ms> most) override
     {
         pass(most);
@@ -50,7 +50,7 @@ public:
     std::function<void()> duringWait;
 
 private:
-    // uses-cert: stamp GOLD ABF9-8EB9-96A1-539F
+    // uses-cert: stamp GOLD 3D4F-FAF5-C6AC-DF4E
     void pass(core::Delay<core::ms> most)
     {
         if (auto hook = std::exchange(duringWait, {})) {
@@ -64,22 +64,22 @@ private:
 };
 
 /// Activities whose job is due when the test says, and only counted.
-// uses-cert: stamp GOLD BD8E-27F9-1026-9471
+// uses-cert: stamp GOLD 24AE-5F3C-9EA7-DA74
 class FakeActivities final : public radio::IRadioActivities {
 public:
-    // uses-cert: stamp GOLD 6662-F0FD-C7AF-02F7
+    // uses-cert: stamp GOLD 4900-28AB-2CFF-5F96
     explicit FakeActivities(const core::IMonotonicClock& clock) noexcept
         : clock_(clock)
     {
     }
 
-    // uses-cert: stamp GOLD BEA5-7605-0BFC-FA7F
+    // uses-cert: stamp GOLD BAD5-9FE0-A11B-AD5C
     void afterCommand(radio::RadioService&) override { ++followed; }
 
-    // uses-cert: stamp GOLD E6C8-0CAB-97B3-BD55
+    // uses-cert: stamp GOLD 2A7D-161D-3DEA-9E14
     void runDue(radio::RadioService&) override { ++runs; }
 
-    // uses-cert: stamp GOLD E4D4-9612-F7E0-58D8
+    // uses-cert: stamp GOLD 44ED-9FB2-AA56-970C
     [[nodiscard]] core::Instant<core::ms> nextDue() const override
     {
         const core::Delay<core::ms> later =
@@ -96,7 +96,7 @@ private:
 };
 
 /// The task over a service on the bench.
-// uses-cert: stamp GOLD BDAD-9844-0FF5-7809
+// uses-cert: stamp GOLD CC0F-6B63-1507-D533
 struct Rig {
     radio_test::ServiceRig radio;
     BenchSignals signals{radio.bench.time};
@@ -109,7 +109,7 @@ struct Rig {
 
     /// Submits, with the task stepping while the caller waits: twice at
     /// most, as the first turn may be a refresh.
-    // uses-cert: stamp GOLD 70F6-CBD2-ABF0-2EC3
+    // uses-cert: stamp GOLD B2F0-DC7D-132E-54C9
     [[nodiscard]] bool call(const radio::RadioCommand& command)
     {
         signals.duringWait = [this] {
@@ -126,16 +126,16 @@ struct Rig {
 };
 
 /// Runs while the clock is below the limit.
-// uses-cert: stamp GOLD 39D5-E042-1621-1A52
+// uses-cert: stamp GOLD E59B-6E72-8102-133B
 class Until final : public boot::IRunCondition {
 public:
-    // uses-cert: stamp GOLD B251-AA87-1225-FA25
+    // uses-cert: stamp GOLD 959F-5966-18C7-FB35
     Until(const core::IMonotonicClock& clock, std::uint64_t limit) noexcept
         : clock_(clock), limit_(limit)
     {
     }
 
-    // uses-cert: stamp GOLD 5A93-CF5D-9543-7AEF
+    // uses-cert: stamp GOLD 2BA5-6BCB-3A6F-69D9
     [[nodiscard]] bool keepRunning() const override
     {
         return clock_.now().fromOrigin() <
@@ -147,7 +147,7 @@ private:
     std::uint64_t limit_;
 };
 
-// uses-cert: stamp GOLD B07D-BFFD-29B3-D61D
+// uses-cert: stamp GOLD 210F-5880-B027-C886
 TEST(RadioTask, RefreshesOncePerPeriod)
 {
     Rig rig;
@@ -160,7 +160,7 @@ TEST(RadioTask, RefreshesOncePerPeriod)
     EXPECT_EQ(rig.radio.seams.alive.beats, first + 1);
 }
 
-// uses-cert: stamp GOLD A812-C4BE-C201-EABA
+// uses-cert: stamp GOLD 91ED-48A3-B149-4509
 TEST(RadioTask, RefreshesUnderAStreamOfCommands)
 {
     Rig rig;
@@ -173,7 +173,7 @@ TEST(RadioTask, RefreshesUnderAStreamOfCommands)
     EXPECT_EQ(rig.radio.opcodes(), refresh);
 }
 
-// uses-cert: stamp GOLD F2A5-713E-03F0-1171
+// uses-cert: stamp GOLD CF45-026A-A05D-8173
 TEST(RadioTask, PublishesTheListBeforeTheReplyAndWithdrawsIt)
 {
     Rig rig;
@@ -190,7 +190,7 @@ TEST(RadioTask, PublishesTheListBeforeTheReplyAndWithdrawsIt)
     EXPECT_FALSE(rig.lists.catalog().has_value());
 }
 
-// uses-cert: stamp GOLD 49AA-9DE5-8CD6-F5A1
+// uses-cert: stamp GOLD 8FA3-463F-7529-34B4
 TEST(RadioTask, RunsWhileToldTo)
 {
     Rig rig;
@@ -203,7 +203,7 @@ TEST(RadioTask, RunsWhileToldTo)
 
 /// With the analog side off the periodic refresh drives neither RSTB nor
 /// the bus.
-// uses-cert: stamp GOLD 11D9-1268-ECF1-780E
+// uses-cert: stamp GOLD 61FB-589E-6F9B-2396
 TEST(RadioTask, RefreshWithTheAnalogSideOffTouchesNothing)
 {
     Rig rig;
@@ -222,7 +222,7 @@ TEST(RadioTask, RefreshWithTheAnalogSideOffTouchesNothing)
 }
 
 /// A job that is always due does not starve the commands.
-// uses-cert: stamp GOLD EB1C-039C-434C-E917
+// uses-cert: stamp GOLD 1DDD-F7E1-DC89-E48D
 TEST(RadioTask, ACommandPassesUnderAJobThatIsAlwaysDue)
 {
     Rig rig;
@@ -232,7 +232,7 @@ TEST(RadioTask, ACommandPassesUnderAJobThatIsAlwaysDue)
     EXPECT_GT(rig.activities.runs, 0);
 }
 
-// uses-cert: stamp GOLD 4FC0-54BC-44A7-0BAB
+// uses-cert: stamp GOLD AD13-D1DC-A3DD-FE9A
 TEST(RadioTask, TheActivitiesFollowEveryCommand)
 {
     Rig rig;
@@ -243,9 +243,9 @@ TEST(RadioTask, TheActivitiesFollowEveryCommand)
 }
 
 /// A task with a seek under way on a slow band.
-// uses-cert: stamp GOLD E85F-683C-D192-4C36
+// uses-cert: stamp GOLD 11DE-266B-0FD2-15E9
 struct SeekingTask : Rig {
-    // uses-cert: stamp GOLD C4A1-8EBA-6F8A-BECB
+    // uses-cert: stamp GOLD A888-41E7-E011-4CFB
     SeekingTask()
     {
         radio.chip.replies().air().fm = &band;
@@ -258,14 +258,14 @@ struct SeekingTask : Rig {
     }
 
     /// Whether the seek still runs.
-    // uses-cert: stamp GOLD C4C2-BC68-A82B-E7E0
+    // uses-cert: stamp GOLD 1455-F39F-AAF0-857D
     [[nodiscard]] bool scanning() const
     {
         return radio.service.scanActivity() == radio::ScanActivity::Running;
     }
 
     /// Steps until the seek ends, at most kMostTurns times.
-    // uses-cert: stamp GOLD 5581-D240-2674-610C
+    // uses-cert: stamp GOLD 620D-3BD2-1F54-2CF6
     void stepToEnd()
     {
         for (std::size_t turn = 0;
@@ -278,7 +278,7 @@ struct SeekingTask : Rig {
     bool started = false;
 };
 
-// uses-cert: stamp GOLD 9741-6C23-1AE5-5736
+// uses-cert: stamp GOLD 9FBC-1713-ECF9-0111
 TEST(RadioTaskScan, givesTheScanItsTurnsUntilItEnds)
 {
     SeekingTask rig;
@@ -291,7 +291,7 @@ TEST(RadioTaskScan, givesTheScanItsTurnsUntilItEnds)
               radio::ScanState::Done);
 }
 
-// uses-cert: stamp GOLD 07D8-CC9E-5C34-5049
+// uses-cert: stamp GOLD 9DBC-E103-0C8D-0480
 TEST(RadioTaskScan, takesACommandBeforeTheNextTurn)
 {
     SeekingTask rig;
@@ -305,7 +305,7 @@ TEST(RadioTaskScan, takesACommandBeforeTheNextTurn)
 }  // namespace
 
 /// The RDS a job read is published again after a command.
-// uses-cert: stamp GOLD A838-01F2-ECBF-6DE0
+// uses-cert: stamp GOLD 8FE9-9E0C-F31A-AA49
 TEST(RadioTask, PublishesTheRds)
 {
     Rig rig;

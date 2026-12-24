@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 921C-7DF1-9DEB-BD7C
+// uses-cert: stamp-file GOLD 8411-F357-D4C8-2F82
 /// @file
 /// Says when the station list is no longer written by the services task.
 #pragma once
@@ -13,7 +13,7 @@ namespace compose {
 /// Stands in front of the loader the boot and the reloader use. The reloader
 /// stops once the list is no longer NotLoaded: from then on the services
 /// task does not write it, and another task may read the store.
-// uses-cert: stamp GOLD 32B4-CD48-A924-2FFE
+// uses-cert: stamp GOLD C178-3E9B-1AB8-83F3
 class StationLoadWatch final : public svc::IStationLoad {
 public:
     /// The loader must outlive the watch.

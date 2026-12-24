@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 06A3-3893-3DD5-9737
+// uses-cert: stamp-file GOLD 86FE-4C31-EFEF-0297
 /// @file
 /// Length limits of Wi-Fi credentials, from the IEEE 802.11 and WPA2 rules.
 #pragma once

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 59B1-5776-E894-1E57
+// uses-cert: stamp-file GOLD 4A51-793F-665B-E147
 /// @file
 /// Limits and formats of the Bluetooth routes.
 #pragma once

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9DEB-7D88-8EA8-1A46
+// uses-cert: stamp-file GOLD D39E-0300-87BC-1BD5
 /// @file
 /// Sends an endpoint answer: its status and its body; or a body in chunks.
 
@@ -13,14 +13,14 @@
 
 namespace boot_shell {
 
-// uses-cert: stamp GOLD 2FE6-320D-0D46-5C04
+// uses-cert: stamp GOLD 28D6-657D-B50B-7589
 bool sendAnswer(IEspHttpExchange& exchange,
                 const boot::HttpResponse& response)
 {
     return exchange.reply(response.status, response.body).has_value();
 }
 
-// uses-cert: stamp GOLD 3C3B-A9BD-3CEB-48D6
+// uses-cert: stamp GOLD 5135-FB14-283D-BBEB
 EspResult<void> sendChunked(IEspHttpExchange& exchange,
                             std::span<const std::byte> body,
                             core::Size<core::bytes> chunkSize)

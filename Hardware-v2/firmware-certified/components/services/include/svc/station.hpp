@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 61EB-7F00-F461-43EB
+// uses-cert: stamp-file GOLD 135E-E972-1065-B5C7
 /// @file
 /// A saved station and the small values it is made of.
 #pragma once
@@ -26,7 +26,7 @@ enum class StationError : std::uint8_t {
 };
 
 /// Number of a preset key.
-// uses-cert: stamp GOLD 940A-480F-8656-D7A5
+// uses-cert: stamp GOLD 5232-03D9-BABC-9BF3
 class PresetSlot {
 public:
     /// The slot with this number, or BadSlot.
@@ -46,7 +46,7 @@ private:
 };
 
 /// Name of a station: UTF-8 text that fits the display and the flash.
-// uses-cert: stamp GOLD 2FBC-6DD3-7713-3A79
+// uses-cert: stamp GOLD D538-680D-6729-BE90
 class StationName {
 public:
     /// The name, or EmptyName or NameTooLong.
@@ -63,7 +63,7 @@ private:
 };
 
 /// Where a DAB station is: the ensemble and, if known, the service.
-// uses-cert: stamp GOLD 7D80-9EF8-02FC-20A0
+// uses-cert: stamp GOLD 9FC8-4AC5-CEDB-E640
 struct DabTarget {
     /// Channel of the band III table.
     radio::DabChannel channel;
@@ -73,7 +73,7 @@ struct DabTarget {
     std::optional<std::uint32_t> componentId{};
 
     /// Equal when the channel, the service and the component are equal.
-    // uses-cert: stamp GOLD 3D44-F479-4080-4BEC
+    // uses-cert: stamp GOLD 57BD-F377-8C0C-C80F
     [[nodiscard]] bool operator==(const DabTarget& other) const noexcept
     {
         return channel.index() == other.channel.index() &&
@@ -91,7 +91,7 @@ using TuneTarget =
     const TuneTarget& target);
 
 /// A saved station. It never changes and is always tunable.
-// uses-cert: stamp GOLD 70D9-F4CD-2060-AA83
+// uses-cert: stamp GOLD 5342-F600-DE3C-BD12
 class Station {
 public:
     /// An FM station, or OutOfRange or BadStep.

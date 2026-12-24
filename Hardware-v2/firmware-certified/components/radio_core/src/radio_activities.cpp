@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F3E0-B44C-ECE5-E54F
+// uses-cert: stamp-file GOLD 7D99-DBC4-48B3-78C7
 /// @file
 /// The periodic jobs of the radio task.
 
@@ -11,7 +11,7 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD C966-31CB-898A-72B5
+// uses-cert: stamp GOLD EFD4-1430-F3C2-2B5C
 RadioActivities::RadioActivities(const ActivityJobs& jobs,
                                  const core::IMonotonicClock& clock) noexcept
     : periodic_{{{jobs.data, kDataPollPeriod},
@@ -22,13 +22,13 @@ RadioActivities::RadioActivities(const ActivityJobs& jobs,
 {
 }
 
-// uses-cert: stamp GOLD 8C49-7E01-A3B9-C0FA
+// uses-cert: stamp GOLD 04DD-C380-852F-43D5
 void RadioActivities::afterCommand(RadioService& service)
 {
     run(service, periodic_.front().work);
 }
 
-// uses-cert: stamp GOLD 3B4D-A65B-186B-1A90
+// uses-cert: stamp GOLD 45E0-329A-2C35-0831
 void RadioActivities::beforeCommand(RadioService& service,
                                     const RadioCommand& command)
 {
@@ -39,7 +39,7 @@ void RadioActivities::beforeCommand(RadioService& service,
     }
 }
 
-// uses-cert: stamp GOLD 57D9-3CD8-AF38-27CF
+// uses-cert: stamp GOLD F943-2C0D-2BEA-B910
 void RadioActivities::runDue(RadioService& service)
 {
     ticker_.tick();
@@ -55,13 +55,13 @@ void RadioActivities::runDue(RadioService& service)
                         clock_.now() + core::Delay<core::ms>{1});
 }
 
-// uses-cert: stamp GOLD BD78-0478-6228-EF80
+// uses-cert: stamp GOLD 9B01-1345-83B3-219F
 core::Instant<core::ms> RadioActivities::nextDue() const
 {
     return std::ranges::min_element(periodic_, {}, &PeriodicJob::next)->next;
 }
 
-// uses-cert: stamp GOLD 55CC-2FAD-CFF5-67BF
+// uses-cert: stamp GOLD 5DAC-7A19-79E4-68F5
 void RadioActivities::run(RadioService& service, IFollowingWork& work)
 {
     // Another failure says nothing here: the health carries the chip.

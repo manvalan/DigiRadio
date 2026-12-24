@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D32B-C5FE-5D24-D153
+// uses-cert: stamp-file GOLD 4D46-4914-AE11-61A4
 /// @file
 /// Bytes of the FM commands.
 
@@ -8,7 +8,7 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 36DC-4CCF-76FC-B314
+// uses-cert: stamp GOLD 56F6-8C91-8261-20C4
 SiCommand fmTuneFreq(const FmFrequency& frequency,
                      AntennaCapacitor capacitor) noexcept
 {
@@ -19,7 +19,7 @@ SiCommand fmTuneFreq(const FmFrequency& frequency,
     return command;
 }
 
-// uses-cert: stamp GOLD F233-9BEA-5111-6F1F
+// uses-cert: stamp GOLD 9310-DC4F-F868-455C
 SiCommand fmRsqStatus(StcAck ack) noexcept
 {
     const std::uint8_t arg1 =
@@ -27,7 +27,7 @@ SiCommand fmRsqStatus(StcAck ack) noexcept
     return withArg1(kOpFmRsqStatus, arg1);
 }
 
-// uses-cert: stamp GOLD B771-E999-9F08-F3AE
+// uses-cert: stamp GOLD DB30-B040-92BF-79E8
 SiCommand fmSeekStart(SeekWay way, SeekWrap wrap) noexcept
 {
     const std::uint8_t up = way == SeekWay::Up ? kFmSeekUpBit : kNoArgument;
@@ -40,7 +40,7 @@ SiCommand fmSeekStart(SeekWay way, SeekWrap wrap) noexcept
     return command;
 }
 
-// uses-cert: stamp GOLD 96AB-477A-0B64-B9E0
+// uses-cert: stamp GOLD A737-C850-1D1C-2823
 SiCommand fmRsqCancel() noexcept
 {
     return withArg1(kOpFmRsqStatus, kFmRsqCancelBit);

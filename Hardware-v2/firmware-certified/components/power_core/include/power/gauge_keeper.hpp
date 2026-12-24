@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 16EC-FFAD-6833-8ED4
+// uses-cert: stamp-file GOLD E815-179C-4BE5-49AB
 /// @file
 /// Keeps the MAX17048 configured for this board and its alert line free.
 #pragma once
@@ -15,11 +15,11 @@ namespace power {
 /// it clears pending alerts, so that ALRT stops holding PWR_ALERT low and
 /// leaves the line to the charger's INT; it reads CRATE. It runs in the
 /// power task and does nothing to a gauge that is not there.
-// uses-cert: stamp GOLD 2FB7-D74B-4AFE-B9D3
+// uses-cert: stamp GOLD 05DA-8B8E-31C3-764F
 class GaugeKeeper {
 public:
     /// Family of the counts of rounds since the last write.
-    // uses-cert: stamp GOLD FEE2-6D23-9F42-4A0E
+    // uses-cert: stamp GOLD 174E-DF10-AF5C-E6E2
     struct RoundTag {
         /// Width of the count.
         using Rep = std::uint32_t;
@@ -28,7 +28,7 @@ public:
     using Rounds = core::Id<RoundTag>;
 
     /// Looks after this gauge, without talking to it yet.
-    // uses-cert: stamp GOLD 371C-7182-50C9-5330
+    // uses-cert: stamp GOLD B0AE-C801-6610-6C10
     explicit GaugeKeeper(Max17048& gauge) noexcept : gauge_{gauge} {}
 
     /// The gauge as Max17048::read() reads it.

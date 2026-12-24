@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D0D1-C4A8-830C-695A
+// uses-cert: stamp-file GOLD 1482-2E83-210B-0BB3
 /// @file
 /// Host tests of the 8.24 fixed point used by the ADAU1452 parameter cells.
 
@@ -18,7 +18,7 @@ constexpr double kInf = std::numeric_limits<double>::infinity();
 }  // namespace
 
 /// Unity, zero and minus unity give the words SigmaStudio writes.
-// uses-cert: stamp GOLD 959F-8DAC-6128-6358
+// uses-cert: stamp GOLD 51C1-CD5E-4D93-C971
 TEST(FixedPoint, KnownWords)
 {
     EXPECT_EQ(dsp::toFixed824(dsp::test::kUnity), dsp::test::kOneFixed);
@@ -28,7 +28,7 @@ TEST(FixedPoint, KnownWords)
 }
 
 /// Values beyond the range stop at its ends.
-// uses-cert: stamp GOLD 79E6-9193-1D9E-EC04
+// uses-cert: stamp GOLD CF55-BF2E-9B0C-918F
 TEST(FixedPoint, OutOfRangeSaturates)
 {
     EXPECT_EQ(dsp::toFixed824(dsp::test::kFarAboveRange),
@@ -38,7 +38,7 @@ TEST(FixedPoint, OutOfRangeSaturates)
 }
 
 /// NaN and infinity are refused.
-// uses-cert: stamp GOLD 8DB2-0F69-D8BB-EFC6
+// uses-cert: stamp GOLD 593D-DFBD-2A52-21B5
 TEST(FixedPoint, NonFiniteLinearIsRefused)
 {
     for (const double value : {kNan, kInf, -kInf}) {
@@ -49,7 +49,7 @@ TEST(FixedPoint, NonFiniteLinearIsRefused)
 }
 
 /// A converted value comes back within one LSB.
-// uses-cert: stamp GOLD CD8E-A9F6-74E1-1EB9
+// uses-cert: stamp GOLD 021B-6896-6B98-55F2
 TEST(FixedPoint, RoundTripStaysWithinOneLsb)
 {
     for (const double value : dsp::test::kRoundTripValues) {
@@ -60,7 +60,7 @@ TEST(FixedPoint, RoundTripStaysWithinOneLsb)
 }
 
 /// 0 dB is unity and -6.02 dB is one half.
-// uses-cert: stamp GOLD C7C8-5967-BAD9-A4FB
+// uses-cert: stamp GOLD C724-2D7A-242F-49CF
 TEST(FixedGain, KnownGains)
 {
     EXPECT_EQ(dsp::gainDbToFixed824(dsp::test::kUnityGainDb),
@@ -71,7 +71,7 @@ TEST(FixedGain, KnownGains)
 }
 
 /// The highest gain passes; anything above it is refused, never clamped.
-// uses-cert: stamp GOLD 4CF6-DD01-9B23-AB2D
+// uses-cert: stamp GOLD ECAB-5C39-746F-ECB8
 TEST(FixedGain, AboveTheMaximumIsRefused)
 {
     EXPECT_TRUE(
@@ -82,7 +82,7 @@ TEST(FixedGain, AboveTheMaximumIsRefused)
 }
 
 /// NaN and infinity are refused, also minus infinity.
-// uses-cert: stamp GOLD EE06-EE28-816A-F99C
+// uses-cert: stamp GOLD D1FC-8C48-B0C6-2EBD
 TEST(FixedGain, NonFiniteGainIsRefused)
 {
     for (const double db : {kNan, kInf, -kInf}) {
@@ -93,7 +93,7 @@ TEST(FixedGain, NonFiniteGainIsRefused)
 }
 
 /// A very low gain is silence, not an error.
-// uses-cert: stamp GOLD 9D6F-637E-1729-B6BE
+// uses-cert: stamp GOLD 5F5E-42BC-56F8-605A
 TEST(FixedGain, VeryLowGainIsSilence)
 {
     EXPECT_EQ(dsp::gainDbToFixed824(dsp::test::kVeryLowGainDb), 0);

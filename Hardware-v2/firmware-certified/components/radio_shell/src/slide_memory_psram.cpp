@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4544-DC33-EDDB-50D7
+// uses-cert: stamp-file GOLD EEEB-DE94-084E-9DFF
 /// @file
 /// The buffers of the slideshow in the external RAM.
 
@@ -10,7 +10,7 @@ namespace radio_shell {
 
 namespace {
 
-// uses-cert: stamp GOLD 48B6-0C56-9B8C-8BE2
+// uses-cert: stamp GOLD 7FB5-9806-3D82-5160
 void releaseAll(IPsramHeap& heap, const radio::SlideMemory& memory)
 {
     for (const auto& slot : memory.slots) {
@@ -22,7 +22,7 @@ void releaseAll(IPsramHeap& heap, const radio::SlideMemory& memory)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 874D-6767-6B3F-7003
+// uses-cert: stamp GOLD 6ADE-3F03-D83C-54CA
 SlideMemoryPsram::SlideMemoryPsram(IPsramHeap& heap)
 {
     const core::Size<core::bytes> size(
@@ -37,7 +37,7 @@ SlideMemoryPsram::SlideMemoryPsram(IPsramHeap& heap)
     blocks_ = memory;
 }
 
-// uses-cert: stamp GOLD 2786-A3BD-5545-F131
+// uses-cert: stamp GOLD D961-91B5-7491-74C4
 std::optional<radio::SlideMemory> SlideMemoryPsram::memory() const noexcept
 {
     return blocks_;

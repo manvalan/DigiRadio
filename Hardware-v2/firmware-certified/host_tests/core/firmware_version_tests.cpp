@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F961-5C18-5120-5A9D
+// uses-cert: stamp-file GOLD 18C3-D453-72D0-082C
 /// @file
 /// Host tests of the firmware version.
 
@@ -22,7 +22,7 @@ static_assert(FirmwareVersion{VersionPart{kMajor}, VersionPart{kMinor},
                   .patch()
                   .value() == kPatch);
 
-// uses-cert: stamp GOLD 13B6-CF0B-DC48-2D47
+// uses-cert: stamp GOLD 5CE0-4CF6-9280-6F74
 TEST(FirmwareVersion, ParsesThreeNumbers)
 {
     const auto version = FirmwareVersion::parse(kVersionText);
@@ -32,7 +32,7 @@ TEST(FirmwareVersion, ParsesThreeNumbers)
     EXPECT_EQ(version->patch().value(), kPatch);
 }
 
-// uses-cert: stamp GOLD 6B00-95B6-399E-3637
+// uses-cert: stamp GOLD 016D-5849-8F11-B5D8
 TEST(FirmwareVersion, ParsesTheLargestNumbers)
 {
     const auto version = FirmwareVersion::parse(kLargestText);
@@ -41,7 +41,7 @@ TEST(FirmwareVersion, ParsesTheLargestNumbers)
     EXPECT_EQ(version->patch().value(), kLargestPart);
 }
 
-// uses-cert: stamp GOLD A01C-0656-9B3B-3A1F
+// uses-cert: stamp GOLD 1835-F73E-86BA-BBF0
 TEST(FirmwareVersion, RefusesMalformedTexts)
 {
     for (const auto text : kMalformedTexts) {
@@ -51,7 +51,7 @@ TEST(FirmwareVersion, RefusesMalformedTexts)
     }
 }
 
-// uses-cert: stamp GOLD 3A99-C8B6-9F88-E8A8
+// uses-cert: stamp GOLD 179E-C069-C8D7-C8ED
 TEST(FirmwareVersion, RefusesANumberThatIsTooLarge)
 {
     for (const auto text : kTooLargeTexts) {
@@ -61,7 +61,7 @@ TEST(FirmwareVersion, RefusesANumberThatIsTooLarge)
     }
 }
 
-// uses-cert: stamp GOLD 8CD0-8777-2ABF-4909
+// uses-cert: stamp GOLD 77FF-281F-C31F-162A
 TEST(FirmwareVersion, OrdersReleasesByNumber)
 {
     const auto older = FirmwareVersion::parse(kOlderText);

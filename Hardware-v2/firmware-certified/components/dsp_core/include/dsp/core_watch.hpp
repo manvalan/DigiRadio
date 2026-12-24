@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 146D-3AC1-1717-8F7B
+// uses-cert: stamp-file GOLD 817F-0190-5DC3-3F0F
 /// @file
 /// Supervision of a core that was proven running: when it is read again and
 /// when it counts as lost.
@@ -26,7 +26,7 @@ enum class CoreSeen : std::uint8_t {
 };
 
 /// The knowledge of the core at one moment.
-// uses-cert: stamp GOLD A8AC-EF20-58AD-C169
+// uses-cert: stamp GOLD 5A85-A2B4-C4AC-9C39
 struct CoreView {
     /// How much to trust the core.
     CoreSeen seen = CoreSeen::Unknown;
@@ -39,11 +39,11 @@ struct CoreView {
 /// Reads the core every kCoreCheckPeriod and, after a bad read, at each
 /// next look until it is good again or the core is lost. It uses the probe,
 /// so it belongs to the task that owns the bus.
-// uses-cert: stamp GOLD 7CBC-84FA-0629-2668
+// uses-cert: stamp GOLD 2C10-6191-16FA-AEE7
 class CoreWatch {
 public:
     /// Uses the probe, which must outlive this object.
-    // uses-cert: stamp GOLD 8BA3-7024-8EED-639A
+    // uses-cert: stamp GOLD 7407-2D14-DB8C-18D4
     explicit CoreWatch(const ICoreProbe& probe) noexcept : probe_(probe) {}
 
     /// The start has just proven the core running. The first period begins

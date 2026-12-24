@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1D10-8C59-1670-F2A2
+// uses-cert: stamp-file GOLD 74CC-B270-17FB-9394
 /// @file
 /// Fakes of the whole analog pin list and of the gate over them.
 #pragma once
@@ -16,10 +16,10 @@ namespace platform_test {
 
 /// One fake pin for each entry of kAnalogDomainPins, handed out by GPIO by
 /// the pin source a gate takes its pins from.
-// uses-cert: stamp GOLD B47B-DE8D-87E4-94A2
+// uses-cert: stamp GOLD 3D4B-86CF-1EB5-EC64
 struct FakeAnalogPins {
     /// Binds every entry of the list to its fake.
-    // uses-cert: stamp GOLD 0CA6-0977-4913-D391
+    // uses-cert: stamp GOLD B6D4-AC26-9A34-564D
     FakeAnalogPins() noexcept
     {
         std::ranges::transform(
@@ -36,7 +36,7 @@ struct FakeAnalogPins {
 };
 
 /// The enable line, the power switch and the gate over fake analog pins.
-// uses-cert: stamp GOLD 4907-C3C1-1362-2DDA
+// uses-cert: stamp GOLD 4599-2D8F-FEFE-7D17
 struct FakePowerDomain {
     FakeGpioPin enable;
     platform::PowerRails rails{enable};

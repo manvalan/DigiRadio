@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 134C-EF3C-0A70-45BF
+// uses-cert: stamp-file GOLD C29B-EDA7-8222-E208
 /// @file
 /// GET and PUT /api/audio/profile.
 
@@ -19,7 +19,7 @@ using api_test::requestOf;
 using boot::HttpMethod;
 
 /// The fakes and the endpoint over them.
-// uses-cert: stamp GOLD E0B0-A573-3CD7-4CD8
+// uses-cert: stamp GOLD 3E7D-B928-8C80-91E4
 class AudioProfileEndpointTest : public ::testing::Test {
 protected:
     api_test::FakeAudioControl audio;
@@ -27,21 +27,21 @@ protected:
     api::AudioProfileEndpoint endpoint{audio, gate};
 
     /// A body the app could send: the profile the port holds.
-    // uses-cert: stamp GOLD B58F-22D7-3152-C594
+    // uses-cert: stamp GOLD FC33-0827-32DA-8494
     std::string goodBody() const
     {
         return api::serializeAudioProfile(api_test::factoryProfile());
     }
 
     /// The answer to a PUT of a body.
-    // uses-cert: stamp GOLD 2C35-AC17-0AF2-95AB
+    // uses-cert: stamp GOLD 0831-EF35-7DAF-6405
     boot::HttpResponse put(const std::string &body)
     {
         return endpoint.handle(requestOf(HttpMethod::Put, body));
     }
 
     /// The answer to a GET.
-    // uses-cert: stamp GOLD 9A3B-F812-364D-D9CC
+    // uses-cert: stamp GOLD 34F1-3EC8-A8D5-EC7A
     boot::HttpResponse get()
     {
         return endpoint.handle(requestOf(HttpMethod::Get));
@@ -49,7 +49,7 @@ protected:
 };
 
 /// GET answers the profile of the port and changes nothing.
-// uses-cert: stamp GOLD 0B4C-DA68-C7F2-C58C
+// uses-cert: stamp GOLD B274-BDD0-6F0A-2003
 TEST_F(AudioProfileEndpointTest, GetAnswersTheProfile)
 {
     audio.current = api_test::factoryProfile();
@@ -64,7 +64,7 @@ TEST_F(AudioProfileEndpointTest, GetAnswersTheProfile)
 }
 
 /// PUT applies the whole profile once and answers "saved".
-// uses-cert: stamp GOLD 33E3-252D-7101-4B04
+// uses-cert: stamp GOLD 5D6F-1752-960F-A4F1
 TEST_F(AudioProfileEndpointTest, PutAppliesTheProfile)
 {
     const auto response = put(goodBody());
@@ -82,7 +82,7 @@ TEST_F(AudioProfileEndpointTest, PutAppliesTheProfile)
 }
 
 /// Bad bodies are refused with the legacy tokens, and nothing is applied.
-// uses-cert: stamp GOLD FB1A-AB4D-C88B-949F
+// uses-cert: stamp GOLD DF4A-3971-152B-C0D8
 TEST_F(AudioProfileEndpointTest, BadBodiesAreRefused)
 {
     const auto unreadable = put("nonsense");
@@ -101,7 +101,7 @@ TEST_F(AudioProfileEndpointTest, BadBodiesAreRefused)
 }
 
 /// Every failure of the port has its row, for both methods.
-// uses-cert: stamp GOLD F37B-CA14-5BC3-BC47
+// uses-cert: stamp GOLD E33A-69A8-CD95-23B3
 TEST_F(AudioProfileEndpointTest, EveryPortFailureIsAnswered)
 {
     for (const api::PortFailure failure : api_test::kAllFailures) {
@@ -114,7 +114,7 @@ TEST_F(AudioProfileEndpointTest, EveryPortFailureIsAnswered)
 }
 
 /// Only GET and PUT are served.
-// uses-cert: stamp GOLD 99F8-5D5B-C28C-19D4
+// uses-cert: stamp GOLD 8229-717F-8548-190D
 TEST_F(AudioProfileEndpointTest, PostIsNotServed)
 {
     api_test::expectNotServed(endpoint, HttpMethod::Post);
@@ -123,7 +123,7 @@ TEST_F(AudioProfileEndpointTest, PostIsNotServed)
 }
 
 /// A refused command never reaches the port.
-// uses-cert: stamp GOLD 6A01-D63C-C905-742C
+// uses-cert: stamp GOLD EA72-10C9-AE81-661E
 TEST_F(AudioProfileEndpointTest, DeniedCommandDoesNotReachThePort)
 {
     gate.answer = commands::Verdict::Denied;

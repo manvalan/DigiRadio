@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1672-1987-7CAB-BF85
+// uses-cert: stamp-file GOLD 6229-48AD-6592-723B
 /// @file
 /// Seam to the scan of the radio.
 #pragma once
@@ -17,7 +17,7 @@ using ScanRecords =
     std::expected<std::vector<api::WifiNetworkView>, ScanError>;
 
 /// Scans every channel and reports each node heard, as it was heard.
-// uses-cert: stamp GOLD A977-232B-724A-1D17
+// uses-cert: stamp GOLD A05E-432C-FA47-87C7
 class IScanDriver {
 public:
     /// Lets the concrete driver release its resources.

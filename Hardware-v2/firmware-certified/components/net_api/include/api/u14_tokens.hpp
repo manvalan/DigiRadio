@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 98F2-E609-521F-0647
+// uses-cert: stamp-file GOLD FD5A-0271-D6F2-E373
 /// @file
 /// Member names and tokens of the EEPROM answers. Values only: no function
 /// lives here.

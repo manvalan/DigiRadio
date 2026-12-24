@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CB7C-B442-7440-786C
+// uses-cert: stamp-file GOLD 4541-4901-123C-0F23
 /// @file
 /// Putting the writer program into the DSP.
 #pragma once
@@ -15,11 +15,11 @@ namespace dsp {
 /// Resets the chip with SELFBOOT low and downloads the writer program into
 /// its RAM. It is gone at the next reset, which the service does when it
 /// takes the chip back.
-// uses-cert: stamp GOLD D8DB-4D58-F4A9-E0CB
+// uses-cert: stamp GOLD E14D-0513-90A8-A2D7
 class U14WriterSession {
 public:
     /// All three must outlive the session.
-    // uses-cert: stamp GOLD A5AA-8ED2-9F13-C48C
+    // uses-cert: stamp GOLD 09DB-98E6-4278-23AF
     U14WriterSession(AdauBoot& boot, ProgramLoader& loader,
         const ProgramImage& writer) noexcept
         : boot_(boot), loader_(loader), writer_(writer) {}

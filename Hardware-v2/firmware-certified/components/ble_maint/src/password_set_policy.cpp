@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 667D-931F-4192-ACF9
+// uses-cert: stamp-file GOLD 468E-EA46-C604-55C4
 /// @file
 /// Password set policy implementation: no stored password, or a current match.
 #include "ble_maint/password_set_policy.hpp"
@@ -7,13 +7,13 @@
 
 namespace ble_maint {
 
-// uses-cert: stamp GOLD 53E1-9830-C603-56FA
+// uses-cert: stamp GOLD CB99-F743-B25B-2C04
 PasswordSetPolicy::PasswordSetPolicy(const IPasswordCheck& check)
     : check_(check)
 {
 }
 
-// uses-cert: stamp GOLD DA66-B434-7B84-0F74
+// uses-cert: stamp GOLD BF18-FE08-C3F0-E62E
 SetDecision PasswordSetPolicy::decide(const SetRequest& request) const
 {
     if (request.stored == nullptr) {
@@ -25,7 +25,7 @@ SetDecision PasswordSetPolicy::decide(const SetRequest& request) const
     return verdictAgainst(*request.current, *request.stored);
 }
 
-// uses-cert: stamp GOLD 79D3-1043-25AD-2B3C
+// uses-cert: stamp GOLD 07C5-4216-B17A-AA18
 SetDecision PasswordSetPolicy::verdictAgainst(
     const MaintenancePassword& current, const PasswordRecord& stored) const
 {

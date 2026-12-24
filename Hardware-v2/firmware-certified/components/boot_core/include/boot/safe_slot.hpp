@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6FFD-F7CE-F929-F457
+// uses-cert: stamp-file GOLD 07A3-9850-0446-EE00
 /// @file
 /// Helpers that find the safe image on the flash and boot into a slot.
 #pragma once

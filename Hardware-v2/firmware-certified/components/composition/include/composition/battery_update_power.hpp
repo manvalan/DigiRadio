@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 63B1-3FCD-E38C-B46A
+// uses-cert: stamp-file GOLD 465D-70F2-872D-7BB4
 /// @file
 /// The power an update needs, read from the battery latch of the power
 /// side, which is built after the routes.
@@ -14,7 +14,7 @@ namespace composition {
 /// Says TooLow while the latch holds updates. Until attach() there is no
 /// reading yet, so the answer is Enough, as for an Unknown battery: the
 /// rule refuses only a battery known to be low.
-// uses-cert: stamp GOLD 1F79-C714-9D7B-3257
+// uses-cert: stamp GOLD 2C8C-D9E8-C51E-F588
 class BatteryUpdatePower final : public boot::IUpdatePower {
 public:
     /// Reads the latch from now on; it must outlive this source.

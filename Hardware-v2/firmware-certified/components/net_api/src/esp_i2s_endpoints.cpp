@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7907-7176-5F94-00FD
+// uses-cert: stamp-file GOLD 8BE8-D0A3-8C2F-3517
 /// @file
 /// The option routes: gate, consent, token, one store, answer.
 #include "api/esp_i2s_endpoints.hpp"
@@ -22,7 +22,7 @@ constexpr Route kSwitchRoute{boot::HttpMethod::Post,
                              commands::CommandId::BoardOptionWrite};
 
 /// The answer that stops an "on" without the word; nothing when it has it.
-// uses-cert: stamp GOLD D113-A44D-0388-CB5F
+// uses-cert: stamp GOLD 6A17-42BF-4CBD-FC6C
 std::optional<boot::HttpResponse> unconfirmed(std::string_view body)
 {
     const auto consent = parseEspI2sConsent(body);
@@ -38,7 +38,7 @@ std::optional<boot::HttpResponse> unconfirmed(std::string_view body)
 
 }  // namespace
 
-// uses-cert: stamp GOLD C0B3-AF18-8BD3-AFB6
+// uses-cert: stamp GOLD D474-12C8-BB74-8B37
 boot::HttpResponse EspI2sQueryEndpoint::handle(
     const boot::HttpRequest& request)
 {
@@ -52,7 +52,7 @@ boot::HttpResponse EspI2sQueryEndpoint::handle(
     return okResponse(serializeEspI2s(*view));
 }
 
-// uses-cert: stamp GOLD 7D63-49B3-1546-00BC
+// uses-cert: stamp GOLD 2C3F-E354-2FD5-34DB
 boot::HttpResponse EspI2sSwitchEndpoint::handle(
     const boot::HttpRequest& request)
 {
@@ -72,7 +72,7 @@ boot::HttpResponse EspI2sSwitchEndpoint::handle(
     return store(*command);
 }
 
-// uses-cert: stamp GOLD 3C35-34B9-83D7-8162
+// uses-cert: stamp GOLD E9EC-3839-7C66-BA30
 boot::HttpResponse EspI2sSwitchEndpoint::store(
     const platform::ExplicitCommand& command)
 {

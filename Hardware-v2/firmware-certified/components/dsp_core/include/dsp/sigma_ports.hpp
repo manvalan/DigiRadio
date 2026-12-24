@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F648-6903-E823-CC18
+// uses-cert: stamp-file GOLD 56CF-789C-C245-EAD1
 /// @file
 /// Ports to the TCP sockets of the bridge.
 #pragma once
@@ -26,7 +26,7 @@ enum class SocketError : std::uint8_t {
 };
 
 /// One client.
-// uses-cert: stamp GOLD 04F7-AF4D-2BA1-5BD8
+// uses-cert: stamp GOLD 28B0-5F8F-7F9C-836C
 class ISigmaConnection {
 public:
     /// Closes the socket if it is still open.
@@ -46,7 +46,7 @@ public:
 };
 
 /// A client that asks to be served.
-// uses-cert: stamp GOLD E42A-A922-9E5D-0078
+// uses-cert: stamp GOLD 53AB-932D-5065-A57C
 struct SigmaPeer {
     /// Its address.
     Ipv4Address address;
@@ -55,7 +55,7 @@ struct SigmaPeer {
 };
 
 /// The listening socket.
-// uses-cert: stamp GOLD D4BF-3AC4-1C80-3415
+// uses-cert: stamp GOLD DE6E-7FF5-9999-0080
 class ISigmaListener {
 public:
     /// Closes the socket if it is still open.

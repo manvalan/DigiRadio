@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 349A-3756-A3D5-1042
+// uses-cert: stamp-file GOLD C6FF-CC69-6591-F75F
 /// @file
 /// Charge phase, input and faults as the BQ25896 reports them.
 #pragma once
@@ -66,7 +66,7 @@ enum class InputLimit : std::uint8_t {
 };
 
 /// What the charger says about its own limits.
-// uses-cert: stamp GOLD 16E9-7893-43F2-08DD
+// uses-cert: stamp GOLD EA60-1326-415A-8507
 struct ChargerRegulation {
     /// Thermal regulation of the die.
     DieRegulation die;
@@ -75,7 +75,7 @@ struct ChargerRegulation {
 };
 
 /// The two answers of REG0C to two reads in a row (p.45).
-// uses-cert: stamp GOLD C4AE-965A-3C2E-E6DA
+// uses-cert: stamp GOLD 9EC6-38F1-E4B3-4FCD
 struct FaultReading {
     /// Answer of the first read: faults latched since the previous read.
     FaultSet latched;
@@ -84,7 +84,7 @@ struct FaultReading {
 };
 
 /// State of the charger at one reading.
-// uses-cert: stamp GOLD 0608-D2E5-F83A-C2E6
+// uses-cert: stamp GOLD 6762-09B0-0D85-A9C7
 struct ChargerStatus {
     /// Charge phase.
     ChargePhase phase;

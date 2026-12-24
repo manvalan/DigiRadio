@@ -1,11 +1,11 @@
-// uses-cert: stamp-file GOLD 21C2-3EBB-CBBD-8DD2
+// uses-cert: stamp-file GOLD EEB8-45F7-24E1-45CC
 /// @file
 /// Hand-over of the format request under a lock.
 #include "storage/format_slot.hpp"
 
 namespace storage {
 
-// uses-cert: stamp GOLD 58AB-2EA0-7C06-46D5
+// uses-cert: stamp GOLD C068-79E7-262B-DBD9
 std::expected<void, FsRequestError> FormatSlot::put(
     const platform::ExplicitCommand& command)
 {
@@ -18,14 +18,14 @@ std::expected<void, FsRequestError> FormatSlot::put(
     return {};
 }
 
-// uses-cert: stamp GOLD 3C0A-7A0B-26AC-3D6C
+// uses-cert: stamp GOLD D455-C540-8F45-46F6
 std::optional<platform::ExplicitCommand> FormatSlot::waiting() const
 {
     const std::lock_guard hold{lock_};
     return pending_;
 }
 
-// uses-cert: stamp GOLD 8662-0EA8-B107-D00A
+// uses-cert: stamp GOLD 9501-1147-6F27-12E4
 void FormatSlot::begin()
 {
     const std::lock_guard hold{lock_};
@@ -33,14 +33,14 @@ void FormatSlot::begin()
     busy_ = FormatActivity::Running;
 }
 
-// uses-cert: stamp GOLD 4A27-B3BE-6134-3147
+// uses-cert: stamp GOLD 5C5E-FCF8-8CE5-E34D
 void FormatSlot::done()
 {
     const std::lock_guard hold{lock_};
     busy_ = FormatActivity::Idle;
 }
 
-// uses-cert: stamp GOLD CD8A-152D-4C76-097C
+// uses-cert: stamp GOLD 58A3-8F91-78B3-E365
 FormatActivity FormatSlot::activity() const
 {
     const std::lock_guard hold{lock_};

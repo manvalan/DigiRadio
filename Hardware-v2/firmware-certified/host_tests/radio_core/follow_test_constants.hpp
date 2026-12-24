@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 998D-F762-4A40-372F
+// uses-cert: stamp-file GOLD B55E-7F44-0875-A738
 /// @file
 /// Values of the tests of service following, written by hand.
 #pragma once

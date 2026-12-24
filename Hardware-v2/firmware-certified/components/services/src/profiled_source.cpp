@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5EEC-A31A-0979-B84D
+// uses-cert: stamp-file GOLD 1927-D9C9-FA74-0830
 /// @file
 /// Which profile a source uses.
 
@@ -6,7 +6,7 @@
 
 namespace svc {
 
-// uses-cert: stamp GOLD 6FE5-197D-847E-29AA
+// uses-cert: stamp GOLD 948E-3458-020F-FF5E
 std::optional<ProfiledSource> profiledSource(AudioSource source) noexcept
 {
     switch (source) {

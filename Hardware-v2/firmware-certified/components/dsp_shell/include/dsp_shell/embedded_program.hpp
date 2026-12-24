@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B9DF-54C1-A975-5FBF
+// uses-cert: stamp-file GOLD B783-F48E-E380-F275
 /// @file
 /// The DSP program image built into the firmware. ESP-IDF builds only.
 #pragma once

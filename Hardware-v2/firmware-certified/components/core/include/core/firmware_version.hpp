@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CC46-D130-3518-ED41
+// uses-cert: stamp-file GOLD 953C-A765-27E5-F633
 /// @file
 /// Version of a firmware image, as major.minor.patch.
 #pragma once
@@ -21,7 +21,7 @@ enum class VersionError : std::uint8_t {
 };
 
 /// Family of the numbers of a version.
-// uses-cert: stamp GOLD 91F6-84E4-DC0B-6585
+// uses-cert: stamp GOLD 509D-A82A-CC98-0311
 struct VersionPartTag {
     /// Width of a number.
     using Rep = std::uint16_t;
@@ -31,11 +31,11 @@ struct VersionPartTag {
 using VersionPart = Id<VersionPartTag>;
 
 /// A version, ordered by major, then minor, then patch.
-// uses-cert: stamp GOLD 89F6-B644-4B59-B57F
+// uses-cert: stamp GOLD 1544-9A93-D3CC-43F0
 class FirmwareVersion {
 public:
     /// Builds the version from its three numbers.
-    // uses-cert: stamp GOLD 987A-186D-5F82-C484
+    // uses-cert: stamp GOLD 1945-BA87-43F5-DDC5
     constexpr FirmwareVersion(VersionPart major, VersionPart minor,
                               VersionPart patch) noexcept
         : major_(major), minor_(minor), patch_(patch)
@@ -48,21 +48,21 @@ public:
         std::string_view text) noexcept;
 
     /// First number: incompatible changes.
-    // uses-cert: stamp GOLD 5B4C-8F23-A288-9247
+    // uses-cert: stamp GOLD 4815-3963-6192-B7EE
     [[nodiscard]] constexpr VersionPart major() const noexcept
     {
         return major_;
     }
 
     /// Second number: compatible additions.
-    // uses-cert: stamp GOLD A5A1-487A-8C54-A562
+    // uses-cert: stamp GOLD C008-C4DC-9853-97CB
     [[nodiscard]] constexpr VersionPart minor() const noexcept
     {
         return minor_;
     }
 
     /// Third number: fixes.
-    // uses-cert: stamp GOLD 8B2F-27D9-44C7-6213
+    // uses-cert: stamp GOLD 6133-C143-F09B-9189
     [[nodiscard]] constexpr VersionPart patch() const noexcept
     {
         return patch_;

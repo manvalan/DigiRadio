@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5F6E-EBC5-AAA7-5756
+// uses-cert: stamp-file GOLD 8DBC-DE7E-D708-5420
 /// @file
 /// The characters a block carries.
 #pragma once

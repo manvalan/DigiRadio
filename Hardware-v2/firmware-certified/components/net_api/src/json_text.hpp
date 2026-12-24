@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8091-F186-DE8D-EF63
+// uses-cert: stamp-file GOLD B1AC-6A71-E0C5-2F79
 /// @file
 /// Decodes the content of a JSON string.
 #pragma once

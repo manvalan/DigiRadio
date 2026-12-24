@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6BE1-8062-B17F-C973
+// uses-cert: stamp-file GOLD 2D49-4236-9406-6779
 /// @file
 /// A fake of the sound presets.
 #pragma once
@@ -15,7 +15,7 @@
 namespace api_test {
 
 /// Answers the bank the test set and records every write as a line.
-// uses-cert: stamp GOLD 5D5D-0BC6-C590-AB3D
+// uses-cert: stamp GOLD 6482-2D77-6DAB-3DE0
 class FakeSoundPresets final : public api::ISoundPresets {
 public:
     /// Failure every call answers, when set.
@@ -26,7 +26,7 @@ public:
     std::vector<std::string> writes;
 
     /// The set bank.
-    // uses-cert: stamp GOLD 9C4E-FDEF-5F12-E109
+    // uses-cert: stamp GOLD F4F6-3529-F0A0-66E4
     [[nodiscard]] std::expected<api::PresetBankView, api::PortFailure> bank()
         const override
     {
@@ -34,7 +34,7 @@ public:
     }
 
     /// Records the recall.
-    // uses-cert: stamp GOLD 99C5-4E8C-1664-A18A
+    // uses-cert: stamp GOLD F13E-7AAA-B708-CB3C
     [[nodiscard]] std::expected<void, api::PortFailure> apply(
         api::SoundPresetId id) override
     {
@@ -42,7 +42,7 @@ public:
     }
 
     /// Records the save.
-    // uses-cert: stamp GOLD 71B8-6670-39F4-6E30
+    // uses-cert: stamp GOLD D303-C152-CD30-934D
     [[nodiscard]] std::expected<void, api::PortFailure> save(
         api::UserPresetSlot slot, const api::PresetName& name) override
     {
@@ -51,7 +51,7 @@ public:
     }
 
     /// Records the erase.
-    // uses-cert: stamp GOLD 899E-9B80-B6C3-E4C2
+    // uses-cert: stamp GOLD 2C90-D131-37A5-ACBA
     [[nodiscard]] std::expected<void, api::PortFailure> erase(
         api::UserPresetSlot slot) override
     {
@@ -59,7 +59,7 @@ public:
     }
 
     /// Records the defaults.
-    // uses-cert: stamp GOLD DFCE-1E86-2FC0-A14A
+    // uses-cert: stamp GOLD 39F1-11FB-99BF-B2A2
     [[nodiscard]] std::expected<void, api::PortFailure> setDefaults(
         const api::PresetDefaults& defaults) override
     {
@@ -68,19 +68,19 @@ public:
     }
 
 private:
-    // uses-cert: stamp GOLD 39DA-55A4-C204-4DC8
+    // uses-cert: stamp GOLD 2872-17D4-0175-EB7A
     static std::string text(api::SoundPresetId id)
     {
         return std::to_string(id.value());
     }
 
-    // uses-cert: stamp GOLD F8E7-E61D-3155-CB96
+    // uses-cert: stamp GOLD 9272-DD1C-757A-58B8
     static std::string textOf(std::optional<api::SoundPresetId> id)
     {
         return id ? text(*id) : "none";
     }
 
-    // uses-cert: stamp GOLD D44F-4808-A2DB-795D
+    // uses-cert: stamp GOLD FE51-AF9C-F8B4-04A4
     std::expected<void, api::PortFailure> record(const std::string& line)
     {
         writes.push_back(line);

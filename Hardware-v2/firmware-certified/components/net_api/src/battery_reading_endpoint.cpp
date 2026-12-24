@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2079-3994-8A65-206A
+// uses-cert: stamp-file GOLD C384-1216-5533-64B3
 /// @file
 /// The battery reading route: gate, copy of the status, answer.
 
@@ -9,7 +9,7 @@
 
 namespace api {
 
-// uses-cert: stamp GOLD AB1C-21EC-5851-B069
+// uses-cert: stamp GOLD 2F2D-D6CD-736E-C55F
 boot::HttpResponse BatteryReadingEndpoint::handle(
     const boot::HttpRequest& request)
 {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3273-AA8F-E1F2-3C03
+// uses-cert: stamp-file GOLD 0D30-4D2F-F9EB-6D06
 /// @file
 /// Host tests of the endpoint of the self boot EEPROM.
 
@@ -16,14 +16,14 @@ using api::PortDomain;
 using boot::HttpMethod;
 
 /// The endpoint over its fakes.
-// uses-cert: stamp GOLD 1CDB-82EC-1D3A-8E9E
+// uses-cert: stamp GOLD 07EC-103D-B0C6-AB4C
 struct Rig {
     api_test::FakeU14Control eeprom;
     api_test::FakeCommandGate gate;
     commands::CommandDispatcher dispatcher;
     api::DspEepromEndpoint endpoint{eeprom, gate, dispatcher};
 
-    // uses-cert: stamp GOLD FC52-C215-20C7-1CD9
+    // uses-cert: stamp GOLD 4747-61D2-9407-5E47
     boot::HttpResponse send(HttpMethod method)
     {
         return endpoint.handle(api_test::requestOf(method));
@@ -33,7 +33,7 @@ struct Rig {
 }  // namespace
 
 /// Before any read everything but state, phase and progress is null.
-// uses-cert: stamp GOLD 2CFE-66C3-04A1-6EED
+// uses-cert: stamp GOLD 4D97-C343-3F74-B870
 TEST(DspEepromEndpoint, AnswersAnEmptyReport)
 {
     Rig rig;
@@ -48,7 +48,7 @@ TEST(DspEepromEndpoint, AnswersAnEmptyReport)
 }
 
 /// A finished read shows what it found.
-// uses-cert: stamp GOLD F148-A16A-1F80-E647
+// uses-cert: stamp GOLD C2E5-E76F-218D-EF24
 TEST(DspEepromEndpoint, AnswersAFullReport)
 {
     Rig rig;
@@ -65,7 +65,7 @@ TEST(DspEepromEndpoint, AnswersAFullReport)
 }
 
 /// A POST asks for one read with a token of the HTTP channel.
-// uses-cert: stamp GOLD 5163-9B45-52A8-02EF
+// uses-cert: stamp GOLD CACF-05FF-DD0C-F0A1
 TEST(DspEepromEndpoint, APostAsksForARead)
 {
     Rig rig;
@@ -76,7 +76,7 @@ TEST(DspEepromEndpoint, APostAsksForARead)
 }
 
 /// A refused command reaches no port; a refused read says why.
-// uses-cert: stamp GOLD 3857-92C5-7B69-03B0
+// uses-cert: stamp GOLD ACCA-3B92-1CE3-0305
 TEST(DspEepromEndpoint, RefusalsAreReported)
 {
     Rig rig;
@@ -95,7 +95,7 @@ TEST(DspEepromEndpoint, RefusalsAreReported)
 }
 
 /// A stored preference or an alarm is nobody asking now: no read starts.
-// uses-cert: stamp GOLD 7224-8DC2-2865-E0F0
+// uses-cert: stamp GOLD BAC4-F6C2-17BE-8F9A
 TEST(DspEepromEndpoint, OnlyAPersonStartsARead)
 {
     Rig rig;

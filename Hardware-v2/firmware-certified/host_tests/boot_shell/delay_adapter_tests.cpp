@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 006D-D1DB-377D-131B
+// uses-cert: stamp-file GOLD 5B94-5FFC-74DC-D461
 /// @file
 /// Host tests of the delay adapter: the boot path waits through the seam.
 
@@ -9,7 +9,7 @@
 #include "shell_test_constants.hpp"
 
 /// The adapter forwards each wait to the delay seam, unchanged.
-// uses-cert: stamp GOLD D40E-4B90-0A6C-CF8B
+// uses-cert: stamp GOLD 2112-728D-51D3-7FAE
 TEST(DelayAdapterTest, ForwardsEachWaitToTheSeam)
 {
     boot_shell_test::FakeEspDelayApi seam;
@@ -22,7 +22,7 @@ TEST(DelayAdapterTest, ForwardsEachWaitToTheSeam)
 }
 
 /// A wait of zero is still forwarded: the caller decides, not the adapter.
-// uses-cert: stamp GOLD 768F-B1F7-B7B1-3180
+// uses-cert: stamp GOLD CE3C-2BE5-5A4F-7869
 TEST(DelayAdapterTest, ForwardsAZeroWait)
 {
     boot_shell_test::FakeEspDelayApi seam;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6A26-BA4A-45DD-7CAC
+// uses-cert: stamp-file GOLD 7C4E-397A-4332-D86F
 /// @file
 /// Tests of the diag check of the Bluetooth module.
 #include <gtest/gtest.h>
@@ -16,16 +16,16 @@ using boot::BtStatus;
 using diag::Outcome;
 
 /// A clock the test sets.
-// uses-cert: stamp GOLD FE5F-A9A2-40D0-9651
+// uses-cert: stamp GOLD 95F1-28E3-CA9A-729F
 class SetClock final : public core::IMonotonicClock {
 public:
-    // uses-cert: stamp GOLD EDF7-BACB-1A24-2E35
+    // uses-cert: stamp GOLD B16B-F2FB-5902-7727
     core::Instant<core::ms> now() const override { return at; }
 
     core::Instant<core::ms> at{core::Delay<core::ms>{1}};
 };
 
-// uses-cert: stamp GOLD FBFE-C86C-3853-1E66
+// uses-cert: stamp GOLD 5294-C806-FB13-B76E
 class BtCheckTest : public ::testing::Test {
 protected:
     boot::BtStatusCell cell_;
@@ -33,13 +33,13 @@ protected:
     composition::BtCheck check_{cell_, clock_};
 
     /// Publishes the rate the module told of its I2S input.
-    // uses-cert: stamp GOLD 4CE0-330E-F3AD-0B5F
+    // uses-cert: stamp GOLD D4B1-9648-998B-C015
     void tellI2sRate(std::uint32_t rate)
     {
         cell_.reportStream({{boot::SampleRate{rate}, {}, {}}, {}});
     }
 
-    // uses-cert: stamp GOLD 0905-93B3-94D8-8C03
+    // uses-cert: stamp GOLD 33D2-4573-4863-4B71
     void expect(BtStatus status, Outcome outcome,
                 std::string_view detail) const
     {
@@ -51,7 +51,7 @@ protected:
 };
 
 /// Each status published on a fresh cell has its outcome and reason.
-// uses-cert: stamp GOLD DFE3-298F-D578-F772
+// uses-cert: stamp GOLD 4DB0-4C54-055D-140C
 TEST_F(BtCheckTest, EachStatusHasItsOutcome)
 {
     const auto table =
@@ -76,7 +76,7 @@ TEST_F(BtCheckTest, EachStatusHasItsOutcome)
 }
 
 /// A mute module stays Failed while it is tried again, until it is ready.
-// uses-cert: stamp GOLD 9D4E-E645-7AE3-5E9A
+// uses-cert: stamp GOLD 3821-71FE-5EB9-1FCC
 TEST_F(BtCheckTest, AFailureStaysDuringTheRetries)
 {
     cell_.set(BtStatus::NoAnswer);
@@ -92,7 +92,7 @@ TEST_F(BtCheckTest, AFailureStaysDuringTheRetries)
 }
 
 /// Cutting the supply forgets the failure.
-// uses-cert: stamp GOLD 65A8-19DE-2FA5-7A27
+// uses-cert: stamp GOLD ADD1-1D03-1F99-F310
 TEST_F(BtCheckTest, ACutSupplyForgetsTheFailure)
 {
     cell_.set(BtStatus::NoAnswer);
@@ -102,7 +102,7 @@ TEST_F(BtCheckTest, ACutSupplyForgetsTheFailure)
 }
 
 /// A reconciled module whose I2S input is not at the rate of the DSP fails.
-// uses-cert: stamp GOLD 698D-6488-C0FD-D5C5
+// uses-cert: stamp GOLD 0A95-64A8-4801-CE4A
 TEST_F(BtCheckTest, AnI2sRateOtherThanTheDspOneFails)
 {
     cell_.set(BtStatus::Ready);
@@ -111,7 +111,7 @@ TEST_F(BtCheckTest, AnI2sRateOtherThanTheDspOneFails)
 }
 
 /// Before the module is reconciled the rate is not judged.
-// uses-cert: stamp GOLD 673A-2AB0-B219-3AC2
+// uses-cert: stamp GOLD 05C1-0A78-8E32-3646
 TEST_F(BtCheckTest, TheI2sRateIsNotJudgedBeforeTheReconciliation)
 {
     tellI2sRate(composition_test::kWrongI2sRate);
@@ -128,7 +128,7 @@ TEST_F(BtCheckTest, TheI2sRateIsNotJudgedBeforeTheReconciliation)
 }
 
 /// The rate of the DSP passes.
-// uses-cert: stamp GOLD AF52-6AA1-DE42-86BD
+// uses-cert: stamp GOLD AAA5-4658-54C7-793B
 TEST_F(BtCheckTest, TheI2sRateOfTheDspPasses)
 {
     cell_.set(BtStatus::Ready);
@@ -137,7 +137,7 @@ TEST_F(BtCheckTest, TheI2sRateOfTheDspPasses)
 }
 
 /// A failure of the module keeps its own reason.
-// uses-cert: stamp GOLD 67C7-0B32-E457-00F9
+// uses-cert: stamp GOLD 6899-937F-FC81-941F
 TEST_F(BtCheckTest, AFailureOfTheModuleComesBeforeTheRate)
 {
     cell_.set(BtStatus::NoAnswer);

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6C8F-1267-EC44-58E0
+// uses-cert: stamp-file GOLD F2BB-62C8-C423-8BB8
 /// @file
 /// Limits of the files of the volume. This file holds values only.
 #pragma once

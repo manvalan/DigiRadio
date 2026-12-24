@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E0C7-54A8-25F9-8D83
+// uses-cert: stamp-file GOLD E6ED-450F-7F49-8FF6
 /// @file
 /// Contract of the health card with the app: HealthResponse of the iOS
 /// client, decoded with a JSON reader.
@@ -39,14 +39,14 @@ static_assert(std::is_invocable_r_v<
 constexpr char kSampleFirmware[] = "digiradio-v2";
 
 /// A source that answers the identity the test chose.
-// uses-cert: stamp GOLD 4D0E-488E-1457-2F11
+// uses-cert: stamp GOLD 2BF8-41F1-E771-AEBD
 class FakeIdentitySource final : public boot::IAppIdentitySource {
 public:
     /// Identity answered by the read; nothing read until the test says so.
     boot::AppIdentity current;
 
     /// The chosen identity.
-    // uses-cert: stamp GOLD FF4E-F59F-9B87-3107
+    // uses-cert: stamp GOLD 6DBD-4F8E-32C8-2BF9
     [[nodiscard]] boot::AppIdentity identity() const override
     {
         return current;
@@ -54,7 +54,7 @@ public:
 };
 
 /// The health endpoint with an identity source.
-// uses-cert: stamp GOLD FBB4-7EEE-CC45-80CD
+// uses-cert: stamp GOLD 4B0F-D69D-DD6D-EAE5
 class HealthIdentityTest : public ::testing::Test {
 protected:
     fakes::FakeHealthSource health;
@@ -63,7 +63,7 @@ protected:
         health, boot::BuildInfo{kSampleFirmware}, identity};
 
     /// The body of the answer to a GET of the health.
-    // uses-cert: stamp GOLD 482E-70A0-6F9E-ECB2
+    // uses-cert: stamp GOLD ADE1-7A14-AED7-29F7
     std::string answer()
     {
         return endpoint.handle({boot::HttpMethod::Get, "/api/health", {}})
@@ -71,7 +71,7 @@ protected:
     }
 
     /// The card decoded; it views the body, which must outlive it.
-    // uses-cert: stamp GOLD 7EC4-C6FA-3FFA-A59C
+    // uses-cert: stamp GOLD CC6B-9987-102B-76DB
     static api::JsonObject decode(const std::string &body)
     {
         const auto parsed = api::JsonReader::parse(body);
@@ -80,7 +80,7 @@ protected:
     }
 
     /// The flag of one chip; a missing or mistyped flag fails the test.
-    // uses-cert: stamp GOLD 9F5C-71C9-3094-2BBC
+    // uses-cert: stamp GOLD 08DE-1FC5-B6FA-06DE
     bool chip(const std::string &name)
     {
         const std::string body = answer();
@@ -93,7 +93,7 @@ protected:
 
     /// The five chip members, in the order si4684, adau1701, adau1452,
     /// bt1035, bt1058, as one digit each.
-    // uses-cert: stamp GOLD D642-D578-0546-72BB
+    // uses-cert: stamp GOLD 78BD-A539-58EE-72BF
     std::string chipDigits()
     {
         std::string digits;
@@ -107,7 +107,7 @@ protected:
 
 /// Every member HealthResponse requires is there with its type, and the
 /// app's probe accepts the status.
-// uses-cert: stamp GOLD 4F33-6C39-5AA1-AD35
+// uses-cert: stamp GOLD 270D-565B-2538-FE41
 TEST_F(HealthIdentityTest, HasEveryMemberTheAppRequires)
 {
     identity.current.eui64 = boot_test::kSampleEui;
@@ -126,7 +126,7 @@ TEST_F(HealthIdentityTest, HasEveryMemberTheAppRequires)
 
 /// An identity that was not read gives the legacy serial word and empty
 /// eui64 and fw: nothing is made up.
-// uses-cert: stamp GOLD 33BD-C335-5C18-E0F5
+// uses-cert: stamp GOLD 7C46-D6E7-20AF-5CB4
 TEST_F(HealthIdentityTest, UnreadIdentityIsNeverMadeUp)
 {
     const std::string body = answer();
@@ -138,7 +138,7 @@ TEST_F(HealthIdentityTest, UnreadIdentityIsNeverMadeUp)
 }
 
 /// A blank EEPROM gives the legacy unknown serial and no eui64.
-// uses-cert: stamp GOLD 784F-9F1C-98DD-E87A
+// uses-cert: stamp GOLD 29E6-63A5-1210-A79F
 TEST_F(HealthIdentityTest, BlankEuiGivesUnknownSerial)
 {
     identity.current.eui64 = boot_test::kErasedEui;
@@ -152,7 +152,7 @@ TEST_F(HealthIdentityTest, BlankEuiGivesUnknownSerial)
 
 /// "status":"ok" says that HTTP answers, not that the board is well: the
 /// card of a board the policy rejects says it too.
-// uses-cert: stamp GOLD ADEF-0C04-4B45-FDA4
+// uses-cert: stamp GOLD D47F-695E-A0E7-C784
 TEST_F(HealthIdentityTest, StatusOkIsNotABoardVerdict)
 {
     boot::HealthReport report{};
@@ -173,14 +173,14 @@ TEST_F(HealthIdentityTest, StatusOkIsNotABoardVerdict)
 }
 
 /// No chip is reported as started until its service verified it.
-// uses-cert: stamp GOLD 9A1D-6910-BACD-F808
+// uses-cert: stamp GOLD 4F0C-E9F8-DA3B-B704
 TEST_F(HealthIdentityTest, ChipsAreFalseByDefault)
 {
     EXPECT_EQ(chipDigits(), "00000");
 }
 
 /// The legacy names are aliases of the real chips.
-// uses-cert: stamp GOLD E21A-715F-36D5-2A40
+// uses-cert: stamp GOLD 33C3-BC89-B2DA-6BC2
 TEST_F(HealthIdentityTest, LegacyNamesEqualTheRealChips)
 {
     identity.current.chips.adau1452 = boot::ChipState::Verified;
@@ -196,7 +196,7 @@ TEST_F(HealthIdentityTest, LegacyNamesEqualTheRealChips)
 }
 
 /// The members the card already had are unchanged and come first.
-// uses-cert: stamp GOLD 637B-4AC6-C984-0E39
+// uses-cert: stamp GOLD B25F-3CEA-F442-D561
 TEST_F(HealthIdentityTest, KeepsTheCertifiedCardUnchanged)
 {
     const std::string plain = boot::renderHealth(
@@ -206,7 +206,7 @@ TEST_F(HealthIdentityTest, KeepsTheCertifiedCardUnchanged)
 }
 
 /// Another method gets no health card.
-// uses-cert: stamp GOLD A846-71A4-EB6C-D44D
+// uses-cert: stamp GOLD 4873-7596-4668-10B8
 TEST_F(HealthIdentityTest, PostIsNotServed)
 {
     const auto response =

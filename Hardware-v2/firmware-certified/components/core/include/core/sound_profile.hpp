@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 41B8-B218-8549-7845
+// uses-cert: stamp-file GOLD 51EC-0B66-1E36-B1A1
 /// @file
 /// How one source sounds: equalizer, level, loudness and bass enhancer.
 #pragma once
@@ -27,7 +27,7 @@ enum class LoudnessMode : std::uint8_t { Off, On };
 enum class BassEnhancerMode : std::uint8_t { Off, On };
 
 /// Setting of the bass enhancer.
-// uses-cert: stamp GOLD FCD9-14EA-C875-75E8
+// uses-cert: stamp GOLD BE43-69B1-4DF4-C844
 struct BassEnhancer {
     /// Off or on.
     BassEnhancerMode mode;
@@ -40,7 +40,7 @@ struct BassEnhancer {
 };
 
 /// The parts of a profile, not yet checked as a whole.
-// uses-cert: stamp GOLD 1A16-F747-B25D-6C98
+// uses-cert: stamp GOLD BFAE-1040-C935-14AF
 struct SoundProfileParts {
     /// The stages of the equalizer, first to last.
     std::array<EqStage, kEqStageCount> bands;
@@ -60,7 +60,7 @@ enum class ProfileError : std::uint8_t { LockedStage };
 
 /// A valid profile: the locked stage is the one of the program, and a band
 /// without gain is the factory stage.
-// uses-cert: stamp GOLD 0266-2C07-B8E1-0EFF
+// uses-cert: stamp GOLD 72BD-12B7-11D6-1143
 class SoundProfile {
 public:
     /// The profile of those parts, or why they are refused.
@@ -74,15 +74,15 @@ public:
     [[nodiscard]] EqStage stage(EqStageIndex index) const;
 
     /// Level of the source.
-    // uses-cert: stamp GOLD 435D-B3F8-0F1D-E9E5
+    // uses-cert: stamp GOLD 6C2F-BF6B-8CD4-3EA1
     [[nodiscard]] TrimGain level() const { return parts_.level; }
 
     /// Loudness.
-    // uses-cert: stamp GOLD BA6B-8322-229A-41F4
+    // uses-cert: stamp GOLD 1279-3849-4DBB-C41E
     [[nodiscard]] LoudnessMode loudness() const { return parts_.loudness; }
 
     /// Bass enhancer.
-    // uses-cert: stamp GOLD E7E9-80F8-3A02-D805
+    // uses-cert: stamp GOLD 86DE-9EAC-FFAF-2BF5
     [[nodiscard]] BassEnhancer bass() const { return parts_.bass; }
 
     /// This profile with another stage, unless that stage is locked.
@@ -102,7 +102,7 @@ public:
     [[nodiscard]] bool operator==(const SoundProfile&) const = default;
 
 private:
-    // uses-cert: stamp GOLD A994-D783-86F5-D2E4
+    // uses-cert: stamp GOLD BF86-7DC4-2FCE-4DE4
     explicit SoundProfile(const SoundProfileParts& parts) : parts_(parts) {}
 
     SoundProfileParts parts_;

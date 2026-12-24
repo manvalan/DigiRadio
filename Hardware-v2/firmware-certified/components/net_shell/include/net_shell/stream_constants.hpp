@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 422B-D83F-8BDA-9B4C
+// uses-cert: stamp-file GOLD 0442-7D59-5C76-CB69
 /// @file
 /// Block sizes of the routes that move a binary body block by block.
 #pragma once

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BFFA-5A1F-4878-C4CE
+// uses-cert: stamp-file GOLD 3B52-4E89-87A9-8D7E
 /// @file
 /// The ADC of the BQ25896: one conversion at a time, and VBUS_GD.
 #pragma once
@@ -14,11 +14,11 @@ namespace power {
 
 /// The ADC of one charger, over its register access; the write of REG02
 /// goes through the same identity check as every other write.
-// uses-cert: stamp GOLD ADD4-B35F-6AD9-FE49
+// uses-cert: stamp GOLD 8333-1670-DF3E-2F7C
 class Bq25896Adc {
 public:
     /// Uses the access of the charger, which must outlive this.
-    // uses-cert: stamp GOLD E94B-6765-67AA-1332
+    // uses-cert: stamp GOLD A277-2B91-DCDB-C45B
     explicit Bq25896Adc(Bq25896Io& io) noexcept : io_{io} {}
 
     /// Starts one ADC conversion: CONV_START 1, CONV_RATE 0 and FORCE_DPDM

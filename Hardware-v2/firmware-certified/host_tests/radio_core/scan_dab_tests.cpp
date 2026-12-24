@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 927A-500A-987A-5357
+// uses-cert: stamp-file GOLD 09BB-5708-365F-9AB0
 /// @file
 /// Host tests of the DAB scan.
 
@@ -18,13 +18,13 @@ constexpr radio::ScanRequest kFull{.kind = radio::ScanKind::Full,
                                    .band = radio::Band::Dab};
 
 /// A rig with ensembles on the air.
-// uses-cert: stamp GOLD 599F-883B-F750-82AB
+// uses-cert: stamp GOLD 876A-5A73-C1BD-D2CC
 struct Rig : radio_test::ScanServiceRig {
-    // uses-cert: stamp GOLD D3BA-CB73-1731-CB62
+    // uses-cert: stamp GOLD B3F9-E082-52CC-D909
     Rig() { base.chip.replies().air().dab = &dab; }
 
     /// Runs the request to its end.
-    // uses-cert: stamp GOLD FB4B-9F03-7CE9-0A38
+    // uses-cert: stamp GOLD F06F-B97A-AD97-28E8
     void scan(const radio::ScanRequest& request)
     {
         ASSERT_TRUE(start(request));
@@ -32,7 +32,7 @@ struct Rig : radio_test::ScanServiceRig {
     }
 
     /// Services of the list.
-    // uses-cert: stamp GOLD 7E6D-0740-774C-FC7D
+    // uses-cert: stamp GOLD E4D6-03BC-B051-5771
     std::size_t listed() const
     {
         std::array<std::optional<radio::FoundDab>,
@@ -46,7 +46,7 @@ struct Rig : radio_test::ScanServiceRig {
 };
 
 /// A search by a name on DAB.
-// uses-cert: stamp GOLD 78EE-3F77-42AA-CA8E
+// uses-cert: stamp GOLD 84C9-9B72-20B7-B1C1
 radio::ScanRequest find(std::string_view name)
 {
     auto request = kFull;
@@ -55,7 +55,7 @@ radio::ScanRequest find(std::string_view name)
     return request;
 }
 
-// uses-cert: stamp GOLD FE03-1EE2-A7F3-82E0
+// uses-cert: stamp GOLD 0D60-29D1-1451-D0B8
 TEST(ScanDab, endsOnAnEmptyBand)
 {
     Rig rig;
@@ -67,7 +67,7 @@ TEST(ScanDab, endsOnAnEmptyBand)
     EXPECT_EQ(rig.report().tally.steps, radio::kDabChannelCount);
 }
 
-// uses-cert: stamp GOLD 2EE1-7405-8E9F-06D5
+// uses-cert: stamp GOLD F297-6465-8F3B-8D62
 TEST(ScanDab, listsTheServicesOfEveryEnsemble)
 {
     Rig rig;
@@ -81,7 +81,7 @@ TEST(ScanDab, listsTheServicesOfEveryEnsemble)
               radio_test::kFewServices + radio_test::kFewServices);
 }
 
-// uses-cert: stamp GOLD B7D6-094E-596A-248E
+// uses-cert: stamp GOLD 3AE6-4AD8-8512-9DAD
 TEST(ScanDab, leavesOutAPoorEnsemble)
 {
     Rig rig;
@@ -92,7 +92,7 @@ TEST(ScanDab, leavesOutAPoorEnsemble)
     EXPECT_EQ(rig.listed(), 0U);
 }
 
-// uses-cert: stamp GOLD A558-5262-CBB1-E931
+// uses-cert: stamp GOLD 6E13-C4D0-5B97-116A
 TEST(ScanDab, saysSoWhenTheServicesDoNotFit)
 {
     Rig rig;
@@ -107,7 +107,7 @@ TEST(ScanDab, saysSoWhenTheServicesDoNotFit)
               radio::ScanCompleteness::Incomplete);
 }
 
-// uses-cert: stamp GOLD DE25-CD3C-D7CF-5824
+// uses-cert: stamp GOLD 9B5C-D90B-0A1F-82D7
 TEST(ScanDab, findsAServiceByItsNameAndPlaysIt)
 {
     Rig rig;

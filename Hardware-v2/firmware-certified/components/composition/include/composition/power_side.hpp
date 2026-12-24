@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 72D8-0635-106B-0B6E
+// uses-cert: stamp-file GOLD B7D0-337A-21E3-2F7D
 /// @file
 /// The charge keeper, the power monitor and the analog control, built once
 /// the start knows how the charger start-up ended.
@@ -27,7 +27,7 @@
 namespace composition {
 
 /// What the charge follows besides the faults. Both outlive the power side.
-// uses-cert: stamp GOLD A2DD-94C1-F3FE-6C13
+// uses-cert: stamp GOLD FFAF-1447-C04E-80FF
 struct ChargeConditions {
     /// The declared battery.
     const power::IBatteryFitment& fitment;
@@ -36,7 +36,7 @@ struct ChargeConditions {
 };
 
 /// The drivers and stores the power side is built over. All outlive it.
-// uses-cert: stamp GOLD 5347-8076-C604-42F4
+// uses-cert: stamp GOLD A754-4195-31F1-A9CB
 struct PowerParts {
     /// The charger, configured by the start-up.
     power::Bq25896& charger;
@@ -55,7 +55,7 @@ struct PowerParts {
 };
 
 /// What the start knows when the power side is built.
-// uses-cert: stamp GOLD EF6F-AE03-2A43-4895
+// uses-cert: stamp GOLD F20D-1668-FC6E-FB73
 struct StartFacts {
     /// How the charger start-up ended.
     power::ChargeSafety charge;
@@ -69,7 +69,7 @@ struct StartFacts {
 };
 
 /// What the power side remembers for the control it builds.
-// uses-cert: stamp GOLD 28B4-127E-F8D0-062E
+// uses-cert: stamp GOLD 9A67-4E2D-BFB8-DB8A
 struct PowerLatches {
     /// Whether the boot preset is over.
     power::BootPresetLatch preset;
@@ -78,7 +78,7 @@ struct PowerLatches {
 };
 
 /// The parts that need the outcome of the start-up.
-// uses-cert: stamp GOLD 1A00-924B-11B3-C2F8
+// uses-cert: stamp GOLD 59F1-E14C-4901-209E
 struct PowerRuntime {
     /// Builds the keeper, the monitor and the control over the parts.
     PowerRuntime(const PowerParts& parts, PowerLatches& latches,
@@ -107,7 +107,7 @@ struct PowerRuntime {
 /// each tick of the services task reads the die temperature, polls the
 /// chips, acts on a critical battery and applies the boot preset when the
 /// policy allows it, once.
-// uses-cert: stamp GOLD 7698-16AB-B234-EC5A
+// uses-cert: stamp GOLD F2AF-6915-D7DE-12F5
 class PowerSide final : public core::IPeriodic {
 public:
     /// Takes the parts and the dispatcher; touches nothing.

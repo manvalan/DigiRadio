@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3E16-5A47-A803-8CC8
+// uses-cert: stamp-file GOLD D9D7-7A0C-D6A7-0666
 /// @file
 /// Diag source that counts the runs and answers what the test scripted.
 #pragma once
@@ -11,18 +11,18 @@
 namespace api_test {
 
 /// How often the source was run.
-// uses-cert: stamp GOLD B57F-335E-D409-4EC8
+// uses-cert: stamp GOLD 4A81-63F3-3166-1FCE
 struct DiagRuns {
     /// Number of runs so far.
     std::size_t count = 0;
 
     /// Notes one run.
-    // uses-cert: stamp GOLD 5AD0-78D3-0799-117C
+    // uses-cert: stamp GOLD 133D-40E6-2188-A588
     void note() { ++count; }
 };
 
 /// A source that answers the report, or the failure when one is set.
-// uses-cert: stamp GOLD 5B4A-3A30-3112-1823
+// uses-cert: stamp GOLD 8F0B-98D7-5545-605D
 class FakeDiagSource final : public api::IDiagSource {
 public:
     /// Failure the run answers, when set.
@@ -34,7 +34,7 @@ public:
 
     /// The scripted report.
     [[nodiscard]] std::expected<api::DiagReport, api::PortFailure>
-    // uses-cert: stamp GOLD 1903-5B8F-312E-4587
+    // uses-cert: stamp GOLD 0083-9D1A-0060-47B3
     diagnostics() const override
     {
         runs.note();

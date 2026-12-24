@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BCC9-F3C4-E164-F72C
+// uses-cert: stamp-file GOLD CE42-56E1-32D1-3B64
 /// @file
 /// Values of the tests of the ADC of the BQ25896 and of its readings.
 /// Every number of those tests has a name here.

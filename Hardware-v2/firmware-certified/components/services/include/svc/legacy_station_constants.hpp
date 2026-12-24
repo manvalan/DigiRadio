@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 76EC-B187-71A2-F536
+// uses-cert: stamp-file GOLD 33B5-D487-0D0B-D0C4
 /// @file
 /// Where the legacy firmware kept its stations and how it wrote them.
 #pragma once

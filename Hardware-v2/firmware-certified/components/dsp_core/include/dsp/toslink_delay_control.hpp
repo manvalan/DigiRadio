@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 97E5-682D-3F44-5BC9
+// uses-cert: stamp-file GOLD 07ED-CF53-1B75-7E90
 /// @file
 /// Delay of the TOSLINK output.
 #pragma once
@@ -14,11 +14,11 @@ namespace dsp {
 
 /// Writes the delay of both channels under the source mute, since a delay
 /// that changes while playing clicks.
-// uses-cert: stamp GOLD 5384-80DF-7207-B5C9
+// uses-cert: stamp GOLD 024D-9F7C-40CA-DDDB
 class ToslinkDelayControl {
 public:
     /// Uses both, which must outlive this object.
-    // uses-cert: stamp GOLD A9F3-D472-D49F-8460
+    // uses-cert: stamp GOLD CF7F-8EB1-CBC8-8F38
     ToslinkDelayControl(
         SafeloadWriter& writer, SilentSection& silent) noexcept
         : writer_(writer), silent_(silent) {}

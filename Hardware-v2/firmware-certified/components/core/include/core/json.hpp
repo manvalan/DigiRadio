@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F772-0EF6-E68D-C006
+// uses-cert: stamp-file GOLD 4329-641F-CE1A-52DF
 /// @file
 /// Recogniser of one JSON value (RFC 8259): no allocation, no I/O.
 #pragma once
@@ -13,7 +13,7 @@
 namespace core::json {
 
 /// How large a text may be.
-// uses-cert: stamp GOLD 55C5-1672-E0FA-3069
+// uses-cert: stamp GOLD 2A9E-6119-B74E-F274
 struct Limits {
     /// Longest text, whitespace included.
     Size<bytes> maxBytes;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E8F4-18A1-F4CC-7D7F
+// uses-cert: stamp-file GOLD 7369-5421-9B6A-346B
 /// @file
 /// Limits of the composition of periodic works.
 #pragma once

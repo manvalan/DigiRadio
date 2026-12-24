@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9932-43C0-1B64-FACF
+// uses-cert: stamp-file GOLD AB72-02A9-7E87-3745
 /// @file
 /// Register addresses, memory zones and limits of the ADAU1452 (data sheet
 /// Rev. D). Values only: no function lives here.

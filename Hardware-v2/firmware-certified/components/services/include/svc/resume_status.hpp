@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 168E-6A43-9427-F8F7
+// uses-cert: stamp-file GOLD 3932-73E8-07C1-27BA
 /// @file
 /// Port that tells how far the restore is.
 #pragma once
@@ -18,7 +18,7 @@ enum class ResumeStage : std::uint8_t {
 };
 
 /// Read-only view of the restore; an alarm waits for Done before it acts.
-// uses-cert: stamp GOLD E18B-355A-033C-AABE
+// uses-cert: stamp GOLD CB10-5507-DECD-01F9
 class IResumeStatus {
 public:
     /// Lets the concrete restore release its resources.

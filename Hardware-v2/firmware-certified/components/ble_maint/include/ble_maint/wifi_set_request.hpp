@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 819A-311F-4C24-1B43
+// uses-cert: stamp-file GOLD 2410-3C98-26A0-A843
 /// @file
 /// The Wi-Fi settings request of the maintenance link: the network name and
 /// the passphrase, checked once, by the same rules as every other source.
@@ -27,7 +27,7 @@ enum class WifiSetError {
 
 /// The reason of a refusal, with the credential rule that refused the
 /// values when the request was well formed.
-// uses-cert: stamp GOLD 9BCC-7CC7-443F-054E
+// uses-cert: stamp GOLD B3A4-3C60-B37E-0AFD
 struct WifiSetFailure {
     /// Why the request was refused.
     WifiSetError error;

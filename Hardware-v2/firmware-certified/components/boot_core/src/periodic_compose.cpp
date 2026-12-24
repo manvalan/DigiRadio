@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6270-1DAE-7F48-C236
+// uses-cert: stamp-file GOLD F932-5EA5-405B-0CDC
 /// @file
 /// Ways to run several periodic works from one task.
 
@@ -8,28 +8,28 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD 74E5-142F-CE15-D09C
+// uses-cert: stamp GOLD 97B3-E441-C289-6E33
 PeriodicPair::PeriodicPair(core::IPeriodic& first,
                            core::IPeriodic& second) noexcept
     : first_(first), second_(second)
 {
 }
 
-// uses-cert: stamp GOLD CCB2-34DB-AEFA-F78B
+// uses-cert: stamp GOLD 822D-4CDD-E912-4630
 void PeriodicPair::tick(core::Instant<core::ms> now)
 {
     first_.tick(now);
     second_.tick(now);
 }
 
-// uses-cert: stamp GOLD 1AD6-9758-606A-EE43
+// uses-cert: stamp GOLD 4ACB-FF3D-A196-9310
 ThrottledPeriodic::ThrottledPeriodic(core::IPeriodic& work,
                                      core::Delay<core::ms> period) noexcept
     : work_(work), period_(period)
 {
 }
 
-// uses-cert: stamp GOLD 6D9A-FD1D-88BB-6BB7
+// uses-cert: stamp GOLD 5471-5D20-BC5E-1D86
 void ThrottledPeriodic::tick(core::Instant<core::ms> now)
 {
     if (last_ && now - *last_ < period_) {
@@ -39,7 +39,7 @@ void ThrottledPeriodic::tick(core::Instant<core::ms> now)
     work_.tick(now);
 }
 
-// uses-cert: stamp GOLD 6CC4-0437-40C5-5957
+// uses-cert: stamp GOLD 1F95-3965-1DDF-3384
 std::expected<PeriodicList, PeriodicListError> PeriodicList::make(
     std::span<core::IPeriodic* const> jobs)
 {
@@ -55,7 +55,7 @@ std::expected<PeriodicList, PeriodicListError> PeriodicList::make(
     return list;
 }
 
-// uses-cert: stamp GOLD 907D-13ED-DD05-9516
+// uses-cert: stamp GOLD 17C9-026D-E11E-91B0
 void PeriodicList::tick(core::Instant<core::ms> now)
 {
     for (core::IPeriodic* job : std::span(jobs_).first(count_)) {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4606-FC6D-048F-D115
+// uses-cert: stamp-file GOLD 7B60-7281-5295-7BFF
 /// @file
 /// Work of the loop that keeps the source of the DSP aligned.
 #pragma once
@@ -17,7 +17,7 @@ enum class RouteView : std::uint8_t { Pending, Routed, Failed };
 
 /// Syncs the selector once the restore has chosen the source, so that the
 /// source the selector was born with is never routed in its place.
-// uses-cert: stamp GOLD D0A0-1DBB-F850-C925
+// uses-cert: stamp GOLD D9FF-6B02-C44D-D9E3
 class SourceSyncJob final : public core::IPeriodic {
 public:
     /// Both must outlive the job.

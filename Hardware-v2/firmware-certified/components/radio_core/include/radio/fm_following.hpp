@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 88A7-087E-E8BD-754F
+// uses-cert: stamp-file GOLD 1BE2-5600-98FB-165D
 /// @file
 /// FM following, one turn at a time.
 #pragma once
@@ -15,7 +15,7 @@
 namespace radio {
 
 /// Watches the FM station on air and searches when it grows weak.
-// uses-cert: stamp GOLD 0026-FE88-7E13-8B70
+// uses-cert: stamp GOLD E863-5187-6421-DD78
 class FmFollowing {
 public:
     /// Both must outlive the object.

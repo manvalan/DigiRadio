@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 79B1-4419-9464-3C01
+// uses-cert: stamp-file GOLD 9AB3-E937-3B74-EB07
 /// @file
 /// The scan never waits past its time, and one runs at a time.
 
@@ -14,7 +14,7 @@ using setup_ap::ScanError;
 using boot_shell::ScanProgress;
 
 /// The scanner over the fake radio.
-// uses-cert: stamp GOLD 0AA5-96A4-BB7B-FC4C
+// uses-cert: stamp GOLD EA0E-3136-2906-8997
 class RadioScannerTest : public ::testing::Test {
 protected:
     boot_shell::ScanTurn turn_;
@@ -22,7 +22,7 @@ protected:
     setup_ap_shell::RadioScanner scanner_{api_, turn_};
 };
 
-// uses-cert: stamp GOLD 509C-9865-E962-12C4
+// uses-cert: stamp GOLD A286-B412-83BC-1FF8
 TEST_F(RadioScannerTest, waitsForTheEndAndReadsTheRecords)
 {
     EXPECT_TRUE(scanner_.scanAll(kScanLimit).has_value());
@@ -30,7 +30,7 @@ TEST_F(RadioScannerTest, waitsForTheEndAndReadsTheRecords)
     EXPECT_EQ(api_.stops(), 0U);
 }
 
-// uses-cert: stamp GOLD D809-1085-385B-E0F5
+// uses-cert: stamp GOLD 36EF-F058-F6FC-2362
 TEST_F(RadioScannerTest, stopsTheRadioAtTheDeadline)
 {
     api_.endsAs(ScanProgress::Running);
@@ -41,7 +41,7 @@ TEST_F(RadioScannerTest, stopsTheRadioAtTheDeadline)
     EXPECT_EQ(api_.pauses(), kPausesOfTheLimit + 1);
 }
 
-// uses-cert: stamp GOLD D51B-2265-E72A-D73E
+// uses-cert: stamp GOLD 049F-6C6B-2E7E-6E50
 TEST_F(RadioScannerTest, reportsAScanTheRadioFailed)
 {
     api_.endsAs(ScanProgress::Failed);
@@ -49,7 +49,7 @@ TEST_F(RadioScannerTest, reportsAScanTheRadioFailed)
     EXPECT_EQ(api_.stops(), 0U);
 }
 
-// uses-cert: stamp GOLD 2EA7-A8F9-D815-F484
+// uses-cert: stamp GOLD 5932-4D5F-A45B-F2BB
 TEST_F(RadioScannerTest, doesNotWaitForAScanThatDidNotStart)
 {
     api_.refuses(ScanError::Busy);
@@ -57,7 +57,7 @@ TEST_F(RadioScannerTest, doesNotWaitForAScanThatDidNotStart)
     EXPECT_EQ(api_.pauses(), 0U);
 }
 
-// uses-cert: stamp GOLD 557C-316E-36C3-ACC3
+// uses-cert: stamp GOLD 52CF-A17D-70BA-82B4
 TEST_F(RadioScannerTest, isBusyWhileAnotherHoldsTheTurn)
 {
     ASSERT_TRUE(turn_.tryTake().has_value());
@@ -66,7 +66,7 @@ TEST_F(RadioScannerTest, isBusyWhileAnotherHoldsTheTurn)
     turn_.release();
 }
 
-// uses-cert: stamp GOLD 111D-727D-4DAE-6608
+// uses-cert: stamp GOLD 3B40-89AD-4E49-CD96
 TEST_F(RadioScannerTest, givesTheTurnBackAfterAFailure)
 {
     api_.endsAs(ScanProgress::Running);

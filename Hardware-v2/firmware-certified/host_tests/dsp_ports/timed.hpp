@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B7BF-7D67-2A9E-1C06
+// uses-cert: stamp-file GOLD 9F83-AB7B-0A3B-C80C
 /// @file
 /// Wall time of one call, for the tests of the waits.
 #pragma once
@@ -9,7 +9,7 @@ namespace dsp_ports::test {
 
 /// How long the call took.
 template <typename Call>
-// uses-cert: stamp GOLD 79B6-253D-0864-EE7E
+// uses-cert: stamp GOLD 5D68-0B62-9AFC-E07D
 std::chrono::steady_clock::duration timed(Call call)
 {
     const auto start = std::chrono::steady_clock::now();

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0556-379C-A702-01AF
+// uses-cert: stamp-file GOLD 0119-A40B-7F11-D7BF
 /// @file
 /// Tests of the playback memory shared between tasks; run them with TSan.
 
@@ -20,7 +20,7 @@ namespace {
 using station_test::FakeKeyValueStore;
 
 /// Chooses alternately two volumes, as the HTTP task would.
-// uses-cert: stamp GOLD 681E-F5A4-06D2-BD56
+// uses-cert: stamp GOLD 74F5-CC6A-F725-A252
 void chooseRepeatedly(svc::IListenerChoice& choice)
 {
     for (std::size_t i = 0; i < svc_test::kConcurrentCalls; ++i) {
@@ -31,7 +31,7 @@ void chooseRepeatedly(svc::IListenerChoice& choice)
 }
 
 /// Ticks and reads, as the services task would.
-// uses-cert: stamp GOLD 01D0-F05E-070E-AE8F
+// uses-cert: stamp GOLD 9463-4F3B-3D09-29A4
 void tickRepeatedly(svc_shell::LockedPlaybackMemory& memory)
 {
     const auto due =
@@ -42,7 +42,7 @@ void tickRepeatedly(svc_shell::LockedPlaybackMemory& memory)
     }
 }
 
-// uses-cert: stamp GOLD 86D6-836A-C530-81DC
+// uses-cert: stamp GOLD 4232-D08D-D5BD-125C
 TEST(LockedPlaybackMemory, ChoicesAndTicksOfTwoTasksDoNotRace)
 {
     FakeKeyValueStore store;
@@ -55,7 +55,7 @@ TEST(LockedPlaybackMemory, ChoicesAndTicksOfTwoTasksDoNotRace)
 }
 
 /// Recalls the same station again and again, as a preset key would.
-// uses-cert: stamp GOLD 923E-E39E-18A2-F326
+// uses-cert: stamp GOLD 597D-A43E-6B32-0ECD
 void recallRepeatedly(svc::ILastStation& last)
 {
     for (std::size_t i = 0; i < svc_test::kConcurrentCalls; ++i) {
@@ -63,7 +63,7 @@ void recallRepeatedly(svc::ILastStation& last)
     }
 }
 
-// uses-cert: stamp GOLD 325F-D94C-1902-EF2D
+// uses-cert: stamp GOLD D562-0D7B-A38D-19D6
 TEST(LockedPlaybackMemory, RecallsAndTicksOfTwoTasksDoNotRace)
 {
     FakeKeyValueStore store;
@@ -78,7 +78,7 @@ TEST(LockedPlaybackMemory, RecallsAndTicksOfTwoTasksDoNotRace)
               svc::TuneTarget{svc_test::kStationKhz});
 }
 
-// uses-cert: stamp GOLD 290C-5ACE-EF13-63B6
+// uses-cert: stamp GOLD 6FA4-26C8-EE1D-B6B3
 TEST(LockedPlaybackMemory, DelegatesToTheMemory)
 {
     FakeKeyValueStore store;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 41A7-491F-D5CF-A66F
+// uses-cert: stamp-file GOLD C593-FB4B-EBD7-0C2C
 /// @file
 /// Asking U3 who it is again after the boot, through whoever reads it.
 #pragma once
@@ -11,7 +11,7 @@
 namespace storage {
 
 /// The identifier of U3, read again.
-// uses-cert: stamp GOLD E505-0BCB-952F-3381
+// uses-cert: stamp GOLD DE9D-A8EC-89CB-B435
 class IExternalFlashIdentity {
 public:
     /// Implementations are released through this interface.
@@ -31,7 +31,7 @@ enum class U3Activity : std::uint8_t {
 };
 
 /// Tells what U3 is doing. Any task may ask; it never blocks.
-// uses-cert: stamp GOLD 2690-9B97-1005-B295
+// uses-cert: stamp GOLD CB68-6DB1-A1DB-4462
 class IU3Activity {
 public:
     /// Implementations are released through this interface.

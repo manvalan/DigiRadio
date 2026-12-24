@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1193-B737-35C3-5DBA
+// uses-cert: stamp-file GOLD C055-3932-2EAF-6334
 /// @file
 /// One reading of the UTC time, with where and when it was taken.
 #pragma once
@@ -22,7 +22,7 @@ enum class SyncRefusal : std::uint8_t {
 
 /// The UTC time, the instant of the monotonic clock at which it was true,
 /// and its source.
-// uses-cert: stamp GOLD CA41-514B-8179-5D86
+// uses-cert: stamp GOLD 4C96-54DF-920C-F692
 struct TimeSample {
     UtcTime utc;
     core::Instant<core::ms> takenAt;

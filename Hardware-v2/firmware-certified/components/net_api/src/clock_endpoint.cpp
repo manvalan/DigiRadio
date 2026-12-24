@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9178-7196-BC1D-84FB
+// uses-cert: stamp-file GOLD 1905-FB76-FF52-49CD
 /// @file
 /// The clock of the device over HTTP.
 
@@ -14,7 +14,7 @@ namespace api {
 namespace {
 
 /// The reason of a sample the clock did not take.
-// uses-cert: stamp GOLD A763-AB32-A263-0D2C
+// uses-cert: stamp GOLD E62A-6A51-B744-001D
 std::string_view reasonOf(svc::SyncRefusal refusal)
 {
     return refusal == svc::SyncRefusal::BetterSourceActive
@@ -24,7 +24,7 @@ std::string_view reasonOf(svc::SyncRefusal refusal)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 59D1-8D2B-791A-B484
+// uses-cert: stamp GOLD 3E8B-4E79-C72D-0DD8
 boot::HttpResponse ClockEndpoint::handle(const boot::HttpRequest& request)
 {
     const bool posting = request.method == boot::HttpMethod::Post;
@@ -38,7 +38,7 @@ boot::HttpResponse ClockEndpoint::handle(const boot::HttpRequest& request)
     return posting ? offer(request.body) : report();
 }
 
-// uses-cert: stamp GOLD 8357-89BB-5465-9455
+// uses-cert: stamp GOLD F900-C5B4-633F-0E89
 boot::HttpResponse ClockEndpoint::report() const
 {
     const core::Instant<core::ms> at = time_.now();
@@ -52,7 +52,7 @@ boot::HttpResponse ClockEndpoint::report() const
     return okResponse(serializeClock(clock));
 }
 
-// uses-cert: stamp GOLD F6A5-3FF3-36BC-C6F3
+// uses-cert: stamp GOLD 4F70-09C5-BFF9-EA12
 boot::HttpResponse ClockEndpoint::offer(std::string_view body)
 {
     const auto utc = parseClockSet(body);

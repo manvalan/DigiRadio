@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3723-1B29-0A3F-8AA4
+// uses-cert: stamp-file GOLD 79F0-EC20-3AA1-8108
 /// @file
 /// Properties of the audio output of the chip.
 #pragma once
@@ -14,11 +14,11 @@
 namespace radio {
 
 /// A sample rate the audio bus runs at.
-// uses-cert: stamp GOLD 47C8-2835-0B1D-38BA
+// uses-cert: stamp GOLD 4E70-D99F-2FF6-5D5D
 class AudioSampleRate {
 public:
     /// Accepts the rate of the DSP bus only; BadArgument otherwise.
-    // uses-cert: stamp GOLD E26F-6D3B-0417-0AA7
+    // uses-cert: stamp GOLD 1661-2F03-9A90-B451
     [[nodiscard]] static constexpr RadioResult<AudioSampleRate> make(
         Hertz rate) noexcept
     {
@@ -29,11 +29,11 @@ public:
     }
 
     /// The rate.
-    // uses-cert: stamp GOLD 0FE0-7EED-E1EC-B9C0
+    // uses-cert: stamp GOLD DCFF-727A-835C-11B5
     [[nodiscard]] constexpr Hertz hertz() const noexcept { return rate_; }
 
 private:
-    // uses-cert: stamp GOLD 19FB-C36F-4D86-892A
+    // uses-cert: stamp GOLD EF9F-D702-D580-C6CA
     constexpr explicit AudioSampleRate(Hertz rate) noexcept : rate_(rate) {}
 
     Hertz rate_;
@@ -41,32 +41,32 @@ private:
 
 /// A step of the chip attenuator. The volume is set on the DSP, so only
 /// the two ends are needed.
-// uses-cert: stamp GOLD 968B-22FD-4C82-DF33
+// uses-cert: stamp GOLD 7958-2ABA-9653-3EC1
 class ChipVolume {
 public:
     /// Loudest step.
-    // uses-cert: stamp GOLD 9C8A-1B11-BA53-B50F
+    // uses-cert: stamp GOLD FC62-42A8-6078-34E6
     [[nodiscard]] static constexpr ChipVolume maximum() noexcept
     {
         return ChipVolume{kChipVolumeMax};
     }
 
     /// Silent step.
-    // uses-cert: stamp GOLD AD86-4C9B-8EDD-CDC8
+    // uses-cert: stamp GOLD 9B8D-6002-97FF-F549
     [[nodiscard]] static constexpr ChipVolume muted() noexcept
     {
         return ChipVolume{kChipVolumeMuted};
     }
 
     /// Step number.
-    // uses-cert: stamp GOLD 090E-CEE7-B695-B772
+    // uses-cert: stamp GOLD 95ED-5270-AE87-7C28
     [[nodiscard]] constexpr std::uint16_t step() const noexcept
     {
         return step_;
     }
 
 private:
-    // uses-cert: stamp GOLD 76B7-A321-E79E-F3D5
+    // uses-cert: stamp GOLD 985C-D0BC-9676-1868
     constexpr explicit ChipVolume(std::uint16_t step) noexcept : step_(step)
     {
     }
@@ -75,18 +75,18 @@ private:
 };
 
 /// Makes the properties of the digital and audio output.
-// uses-cert: stamp GOLD ADA5-0BF8-85BF-C4D7
+// uses-cert: stamp GOLD E8F7-847E-9302-8ACE
 class DigitalAudioProperties {
 public:
     /// The chip is I2S slave: the DSP drives the clocks.
-    // uses-cert: stamp GOLD 1B75-2BDB-DDAC-0C27
+    // uses-cert: stamp GOLD A2E8-F78F-1436-D322
     [[nodiscard]] static constexpr Property slavePort() noexcept
     {
         return {PropertyId::DigitalOutputSelect, PropertyValue{0}};
     }
 
     /// Frame of the I2S port.
-    // uses-cert: stamp GOLD 16D6-27DA-FEBB-C04A
+    // uses-cert: stamp GOLD 684E-2BF9-4AB1-B8E4
     [[nodiscard]] static constexpr Property format(
         I2sFrameFormat frame) noexcept
     {
@@ -95,7 +95,7 @@ public:
     }
 
     /// Sample rate of the I2S port.
-    // uses-cert: stamp GOLD 4219-7D1C-FE16-F401
+    // uses-cert: stamp GOLD FFB4-A6F9-73E3-5A92
     [[nodiscard]] static constexpr Property sampleRate(
         AudioSampleRate rate) noexcept
     {
@@ -105,7 +105,7 @@ public:
     }
 
     /// Pins that are switched on.
-    // uses-cert: stamp GOLD D4AE-3B34-38D1-CBE8
+    // uses-cert: stamp GOLD F4E8-1A76-2EE8-6EDD
     [[nodiscard]] static constexpr Property outputEnable(
         DigitalOutput outputs) noexcept
     {
@@ -114,7 +114,7 @@ public:
     }
 
     /// Mute of the output.
-    // uses-cert: stamp GOLD 3FD4-152A-0C30-4DEF
+    // uses-cert: stamp GOLD 505E-2E73-902D-39AB
     [[nodiscard]] static constexpr Property mute(AudioMute mute) noexcept
     {
         return {PropertyId::AudioMute,
@@ -122,7 +122,7 @@ public:
     }
 
     /// Stereo or mono.
-    // uses-cert: stamp GOLD A413-0B99-C145-1200
+    // uses-cert: stamp GOLD F962-6943-AEAF-31F4
     [[nodiscard]] static constexpr Property channels(
         AudioChannels channels) noexcept
     {
@@ -131,7 +131,7 @@ public:
     }
 
     /// Volume of the chip.
-    // uses-cert: stamp GOLD 053B-DAE2-11EA-0A33
+    // uses-cert: stamp GOLD 4B19-00A0-4F2B-1825
     [[nodiscard]] static constexpr Property volume(
         ChipVolume volume) noexcept
     {

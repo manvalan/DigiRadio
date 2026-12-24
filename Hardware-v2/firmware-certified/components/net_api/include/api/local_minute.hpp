@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 228E-111A-6326-AD28
+// uses-cert: stamp-file GOLD AA29-E106-2082-5E92
 /// @file
 /// A minute of the local calendar, as the alarm table shows it.
 #pragma once
@@ -12,7 +12,7 @@
 namespace api {
 
 /// Date, hour and minute in Rome.
-// uses-cert: stamp GOLD 14BD-74EE-8815-FFD9
+// uses-cert: stamp GOLD C57C-556D-B00B-13A0
 struct LocalMinute {
     /// Day of the calendar.
     std::chrono::year_month_day date;

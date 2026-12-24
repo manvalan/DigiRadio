@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 03D3-1BFC-2A01-689A
+// uses-cert: stamp-file GOLD 5CCA-AD8D-9575-4396
 /// @file
 /// Test double of the pin source: it owns a fake pin for each GPIO added.
 #pragma once
@@ -12,15 +12,15 @@
 namespace platform_test {
 
 /// Pin source fake. GPIOs that were not added have no pin.
-// uses-cert: stamp GOLD 7BE5-A72D-31ED-63E0
+// uses-cert: stamp GOLD CE29-BBF5-24A9-9E52
 class FakePinSource final : public platform::IPinSource {
 public:
     /// Gives the GPIO a fake pin and returns it.
-    // uses-cert: stamp GOLD 3A89-4C15-E10A-A140
+    // uses-cert: stamp GOLD 7987-A834-AF84-B80D
     FakeGpioPin& add(core::GpioNumber gpio) { return pins_[gpio]; }
 
     /// The pin of the GPIO, or nullptr when it was not added.
-    // uses-cert: stamp GOLD 658E-CC8E-A870-65B5
+    // uses-cert: stamp GOLD A5B4-ED55-C8CC-A8E3
     [[nodiscard]] platform::IGpioPin* pin(core::GpioNumber gpio) override
     {
         const auto found = pins_.find(gpio);

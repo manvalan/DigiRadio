@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E151-D3EB-BFC0-43CA
+// uses-cert: stamp-file GOLD 53E6-F69D-C80C-0C4E
 /// @file
 /// The request: gate, loaded list, body, recall (tune, play, profile, last
 /// station), answer.
@@ -21,7 +21,7 @@ constexpr Route kTuneRoute{boot::HttpMethod::Post,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 09C0-665C-D658-8E34
+// uses-cert: stamp GOLD B5BA-163B-76B2-DF7D
 boot::HttpResponse StationTuneEndpoint::handle(
     const boot::HttpRequest &request)
 {
@@ -43,7 +43,7 @@ boot::HttpResponse StationTuneEndpoint::handle(
     return recall(**index);
 }
 
-// uses-cert: stamp GOLD FFB5-1375-8D7B-1E46
+// uses-cert: stamp GOLD E700-6315-4FBA-3403
 boot::HttpResponse StationTuneEndpoint::recall(svc::PresetIndex index)
 {
     const auto stations = stations_.list();
@@ -59,7 +59,7 @@ boot::HttpResponse StationTuneEndpoint::recall(svc::PresetIndex index)
     return listenTo(station);
 }
 
-// uses-cert: stamp GOLD 9E09-1355-16F5-C83B
+// uses-cert: stamp GOLD C730-D75D-5F65-4EAD
 boot::HttpResponse StationTuneEndpoint::listenTo(const svc::Station &station)
 {
     const auto done = recaller_.recall(station);

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BECA-1CDC-7041-C02D
+// uses-cert: stamp-file GOLD 4D5F-1EF6-78CD-F450
 /// @file
 /// Values of the mailbox tests. Every value is synthetic.
 #pragma once

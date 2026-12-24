@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 39DC-F3FB-D999-4314
+// uses-cert: stamp-file GOLD DE7F-0CD8-1AF1-A9F3
 /// @file
 /// Command registry: which command may arrive over which channel.
 #pragma once
@@ -149,18 +149,18 @@ enum class SideEffect : std::uint8_t {
 };
 
 /// The set of channels that admit a command.
-// uses-cert: stamp GOLD 03E1-6F8A-62E4-B727
+// uses-cert: stamp GOLD FA65-2B67-D497-7D81
 class ChannelMask {
 public:
     /// The set that holds this channel only.
-    // uses-cert: stamp GOLD 3EEE-EEDE-FF60-547E
+    // uses-cert: stamp GOLD 74F9-8FA5-FBB1-B14A
     constexpr explicit ChannelMask(Channel channel) noexcept
         : bits_(bitOf(channel))
     {
     }
 
     /// The same set with one more channel.
-    // uses-cert: stamp GOLD 3490-CB10-C38B-CF6C
+    // uses-cert: stamp GOLD 2742-24D1-95D2-099B
     [[nodiscard]] constexpr ChannelMask with(Channel channel) const noexcept
     {
         ChannelMask wider{*this};
@@ -169,7 +169,7 @@ public:
     }
 
     /// True when the set holds the channel.
-    // uses-cert: stamp GOLD BDBD-2209-0593-D0C6
+    // uses-cert: stamp GOLD BF40-D274-E269-5C5A
     [[nodiscard]] constexpr bool contains(Channel channel) const noexcept
     {
         return (bits_ & bitOf(channel)) != 0;
@@ -177,7 +177,7 @@ public:
 
 private:
     /// Bit of one channel.
-    // uses-cert: stamp GOLD D7CB-6FE0-4B41-9C0C
+    // uses-cert: stamp GOLD FE93-2FE7-BD77-12A9
     [[nodiscard]] static constexpr std::uint8_t bitOf(
         Channel channel) noexcept
     {
@@ -196,7 +196,7 @@ constexpr ChannelMask kBothChannels =
 constexpr ChannelMask kHttpOnly{Channel::Http};
 
 /// One row of the rule table: a command and the channels that admit it.
-// uses-cert: stamp GOLD FFF3-3490-8E42-9659
+// uses-cert: stamp GOLD CF3D-45F0-E6C9-E0F6
 struct CommandRule {
     /// The command this row decides.
     CommandId id;
@@ -255,7 +255,7 @@ constexpr std::array<CommandRule, kCommandCount> kCommandTable{{
 }};
 
 /// The table row of a command, or nothing when the id is not in the table.
-// uses-cert: stamp GOLD 255C-4331-D8FD-8681
+// uses-cert: stamp GOLD DAA0-F3E9-33BD-127C
 constexpr std::optional<CommandRule> findRule(CommandId id)
 {
     for (const CommandRule& rule : kCommandTable) {
@@ -268,7 +268,7 @@ constexpr std::optional<CommandRule> findRule(CommandId id)
 
 /// Decides whether the channel may run the command. An unknown command is
 /// refused on every channel, so a missing row can never open a channel.
-// uses-cert: stamp GOLD B11D-8202-05CD-7059
+// uses-cert: stamp GOLD 5D02-6659-172E-B5E4
 constexpr Verdict allows(CommandId id, Channel channel)
 {
     const std::optional<CommandRule> rule = findRule(id);
@@ -279,7 +279,7 @@ constexpr Verdict allows(CommandId id, Channel channel)
 }
 
 /// Number of commands the table admits on the channel.
-// uses-cert: stamp GOLD A5E9-8510-7159-9A78
+// uses-cert: stamp GOLD 1424-EBFA-1E59-B126
 constexpr std::size_t countAllowedOn(Channel channel)
 {
     std::size_t count = 0;

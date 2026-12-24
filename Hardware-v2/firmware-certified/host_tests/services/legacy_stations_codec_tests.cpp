@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B4BA-39AA-9D8D-031B
+// uses-cert: stamp-file GOLD ADBA-4DEE-1A76-63BC
 /// @file
 /// Tests of the legacy JSON turned into a station list.
 #include <gtest/gtest.h>
@@ -20,7 +20,7 @@ using namespace legacy_test;
 using svc::LegacyStationsCodec;
 
 /// A list of one station more than the radio keeps.
-// uses-cert: stamp GOLD 8DE4-A552-8CD6-52CB
+// uses-cert: stamp GOLD B1E6-29A2-B475-B8B9
 std::string overfullList()
 {
     std::string json = kListStart;
@@ -34,7 +34,7 @@ std::string overfullList()
 }
 
 /// A list of many objects that hold nothing.
-// uses-cert: stamp GOLD 8A2E-0AE8-42F1-3A7D
+// uses-cert: stamp GOLD C438-522D-3821-B546
 std::string listOfEmptyObjects()
 {
     std::string json = std::string(kListStart) + "{}";
@@ -47,7 +47,7 @@ std::string listOfEmptyObjects()
 }  // namespace
 
 /// The list of the plan comes back field by field.
-// uses-cert: stamp GOLD 0205-3AD7-1419-5252
+// uses-cert: stamp GOLD 9F55-BC64-BBF3-F4E4
 TEST(LegacyStationsCodecTest, ImportsFmAndDabStations)
 {
     const auto read = LegacyStationsCodec::decode(kValidList);
@@ -67,7 +67,7 @@ TEST(LegacyStationsCodecTest, ImportsFmAndDabStations)
 }
 
 /// An empty list is a list, however it is spaced.
-// uses-cert: stamp GOLD 4583-C428-640D-7917
+// uses-cert: stamp GOLD 546C-5804-AF2E-D983
 TEST(LegacyStationsCodecTest, ImportsAnEmptyList)
 {
     for (const auto json : kEmptyLists) {
@@ -78,7 +78,7 @@ TEST(LegacyStationsCodecTest, ImportsAnEmptyList)
 }
 
 /// A broken structure gives nothing at all.
-// uses-cert: stamp GOLD A7D2-F889-5D6B-7E3F
+// uses-cert: stamp GOLD B3C5-1B4C-1B9C-36A9
 TEST(LegacyStationsCodecTest, RefusesABrokenList)
 {
     for (const auto json : kBrokenLists) {
@@ -87,7 +87,7 @@ TEST(LegacyStationsCodecTest, RefusesABrokenList)
 }
 
 /// A text over the limit is refused even when it is a list.
-// uses-cert: stamp GOLD 8849-34F8-2A1C-A12B
+// uses-cert: stamp GOLD 3681-EF07-840A-A972
 TEST(LegacyStationsCodecTest, RefusesATextOverTheLimit)
 {
     std::string json = kListStart;
@@ -97,7 +97,7 @@ TEST(LegacyStationsCodecTest, RefusesATextOverTheLimit)
 }
 
 /// A station the new rules refuse is skipped and counted, the rest stays.
-// uses-cert: stamp GOLD F8D9-7BDB-B7EB-D614
+// uses-cert: stamp GOLD A93B-555C-E102-2822
 TEST(LegacyStationsCodecTest, SkipsAndCountsRefusedStations)
 {
     const auto read = LegacyStationsCodec::decode(kPartlyRefused);
@@ -108,7 +108,7 @@ TEST(LegacyStationsCodecTest, SkipsAndCountsRefusedStations)
 }
 
 /// Each way a station can be wrong.
-// uses-cert: stamp GOLD 9A12-4E3D-0CDE-F9AC
+// uses-cert: stamp GOLD 2ACA-9724-C3AE-66FF
 TEST(LegacyStationsCodecTest, RefusesEachInvalidStation)
 {
     for (const auto object : kRefusedStations) {
@@ -122,7 +122,7 @@ TEST(LegacyStationsCodecTest, RefusesEachInvalidStation)
 }
 
 /// An unusable component is dropped and the station kept.
-// uses-cert: stamp GOLD 28AC-B90A-2B0E-A19D
+// uses-cert: stamp GOLD A929-42E3-7095-9161
 TEST(LegacyStationsCodecTest, KeepsAStationWithoutItsUnusableComponent)
 {
     const auto read = LegacyStationsCodec::decode(kDroppedComponents);
@@ -134,7 +134,7 @@ TEST(LegacyStationsCodecTest, KeepsAStationWithoutItsUnusableComponent)
 }
 
 /// A preset key already taken refuses the later station.
-// uses-cert: stamp GOLD DE32-D5E8-E9ED-8E47
+// uses-cert: stamp GOLD 8D3E-F518-782C-EFF5
 TEST(LegacyStationsCodecTest, SkipsAStationOnATakenKey)
 {
     const auto read = LegacyStationsCodec::decode(kSameSlot);
@@ -144,7 +144,7 @@ TEST(LegacyStationsCodecTest, SkipsAStationOnATakenKey)
 }
 
 /// The list holds twenty; the next one is skipped.
-// uses-cert: stamp GOLD EC73-A79C-6312-FDC3
+// uses-cert: stamp GOLD 5EA5-8971-707D-F476
 TEST(LegacyStationsCodecTest, SkipsWhatAFullListCannotHold)
 {
     const auto read = LegacyStationsCodec::decode(overfullList());
@@ -154,7 +154,7 @@ TEST(LegacyStationsCodecTest, SkipsWhatAFullListCannotHold)
 }
 
 /// The counter of skipped stations stops at its largest value.
-// uses-cert: stamp GOLD 49BD-D9D3-D25C-C1D5
+// uses-cert: stamp GOLD FABB-C82E-1287-9874
 TEST(LegacyStationsCodecTest, StopsCountingAtTheCeiling)
 {
     const auto read = LegacyStationsCodec::decode(listOfEmptyObjects());

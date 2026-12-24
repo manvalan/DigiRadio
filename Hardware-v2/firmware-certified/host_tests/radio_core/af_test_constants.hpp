@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D140-2BC1-5E1C-E61E
+// uses-cert: stamp-file GOLD 98A3-A173-6634-D8BE
 /// @file
 /// Values of the tests of the settings of following.
 #pragma once

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E818-CB90-11C4-6F0D
+// uses-cert: stamp-file GOLD 8B14-FFF5-694F-B8E7
 /// @file
 /// POST /api/tuner/xtal-calibrate.
 
@@ -24,7 +24,7 @@ constexpr char kBody[] =
     R"({"xtal_freq_hz":19199750,"ibias":72,"ctun":5})";
 
 /// The fakes and the endpoint over them.
-// uses-cert: stamp GOLD 8921-79C1-A6D4-D0E2
+// uses-cert: stamp GOLD CE9A-DEB4-D8D9-F176
 struct Rig {
     api_test::FakeRadioCalibration calibration;
     api_test::FakeCommandGate gate;
@@ -32,7 +32,7 @@ struct Rig {
     api::CrystalCalibrationEndpoint endpoint{calibration, gate, update};
     api_test::LongAsEndpoint served{endpoint};
 
-    // uses-cert: stamp GOLD A4B8-F419-F259-687A
+    // uses-cert: stamp GOLD 5BD2-31C9-1F13-9FA5
     boot::HttpResponse post(const std::string& body)
     {
         return served.handle(requestOf(HttpMethod::Post, body));
@@ -41,7 +41,7 @@ struct Rig {
 
 }  // namespace
 
-// uses-cert: stamp GOLD F8FB-8441-66D5-B6A0
+// uses-cert: stamp GOLD 0FD9-5131-DD13-8DE7
 TEST(CrystalApply, TheThreeValuesAreRead)
 {
     const auto read = api::parseCrystalChange(kBody);
@@ -52,7 +52,7 @@ TEST(CrystalApply, TheThreeValuesAreRead)
     EXPECT_EQ(read->trim.value().value(), api_test::kTrim);
 }
 
-// uses-cert: stamp GOLD 7519-BDB0-B626-1415
+// uses-cert: stamp GOLD 20FF-3194-E900-4D02
 TEST(CrystalApply, APartialOrOutOfRangeBodyWritesNothing)
 {
     Rig rig;
@@ -74,7 +74,7 @@ TEST(CrystalApply, APartialOrOutOfRangeBodyWritesNothing)
     EXPECT_TRUE(rig.calibration.applies.changes.empty());
 }
 
-// uses-cert: stamp GOLD AD85-33E0-22F4-01A6
+// uses-cert: stamp GOLD 377D-7F6A-99D9-F1A7
 TEST(CrystalApply, TheConfirmedValuesAreAppliedWithinTenSeconds)
 {
     Rig rig;
@@ -91,7 +91,7 @@ TEST(CrystalApply, TheConfirmedValuesAreAppliedWithinTenSeconds)
               std::vector{api::kXtalCalibrateDeadline});
 }
 
-// uses-cert: stamp GOLD 5E93-5272-49DA-905E
+// uses-cert: stamp GOLD ADEE-11FB-4F4A-F453
 TEST(CrystalApply, AValueThatWasNotSavedSaysSo)
 {
     Rig rig;
@@ -103,7 +103,7 @@ TEST(CrystalApply, AValueThatWasNotSavedSaysSo)
         << response.body;
 }
 
-// uses-cert: stamp GOLD 336F-A9D3-62AB-82BF
+// uses-cert: stamp GOLD C2B1-0267-9637-A945
 TEST(CrystalApply, AValueNeverMeasuredIsAConflict)
 {
     Rig rig;
@@ -116,7 +116,7 @@ TEST(CrystalApply, AValueNeverMeasuredIsAConflict)
               R"({"status":"error","reason":"not_measured"})");
 }
 
-// uses-cert: stamp GOLD 09D9-0A4A-D9D1-098B
+// uses-cert: stamp GOLD 2BCC-8D46-AAE1-28CD
 TEST(CrystalApply, WithTheAnalogSectionOffTheAnswerIs503)
 {
     Rig rig;
@@ -125,7 +125,7 @@ TEST(CrystalApply, WithTheAnalogSectionOffTheAnswerIs503)
     EXPECT_EQ(rig.post(kBody).status, HttpStatus::ServiceUnavailable);
 }
 
-// uses-cert: stamp GOLD 884F-28A2-ABB6-ED47
+// uses-cert: stamp GOLD C2A8-EEBC-9E40-FA4A
 TEST(CrystalApply, DuringAnUpdateItIsBusyAndWritesNothing)
 {
     Rig rig;
@@ -138,7 +138,7 @@ TEST(CrystalApply, DuringAnUpdateItIsBusyAndWritesNothing)
     EXPECT_TRUE(rig.calibration.applies.changes.empty());
 }
 
-// uses-cert: stamp GOLD 03ED-2BBC-1644-330F
+// uses-cert: stamp GOLD DE94-92D2-D1C7-7D0C
 TEST(CrystalApply, AnUpdateThatStartsWhileTheRequestWaitsStopsIt)
 {
     Rig rig;
@@ -152,7 +152,7 @@ TEST(CrystalApply, AnUpdateThatStartsWhileTheRequestWaitsStopsIt)
     EXPECT_TRUE(rig.calibration.applies.changes.empty());
 }
 
-// uses-cert: stamp GOLD AA23-D827-C777-BBCC
+// uses-cert: stamp GOLD 98DE-0562-F055-7A47
 TEST(CrystalApply, ARefusedCommandOrMethodNeverReachesThePort)
 {
     Rig rig;

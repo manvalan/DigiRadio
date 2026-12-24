@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 08AE-EFA9-27F3-5483
+// uses-cert: stamp-file GOLD 689E-8FCA-9F13-DD0F
 /// @file
 /// Test of the start of the network task.
 
@@ -14,7 +14,7 @@
 namespace sigma_shell {
 namespace {
 
-// uses-cert: stamp GOLD F4F8-0565-0D90-9751
+// uses-cert: stamp GOLD D970-DC76-D01E-13BA
 TEST(SigmaTask, StartsOneTaskForTheServer)
 {
     dsp::test::DspSideRig rig;

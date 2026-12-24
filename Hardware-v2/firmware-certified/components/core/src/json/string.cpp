@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3F77-ECE6-ECD5-2C3C
+// uses-cert: stamp-file GOLD 1F00-B9DD-01E6-0D4A
 /// @file
 /// A string: its quotes and the characters between them.
 
@@ -7,7 +7,7 @@
 
 namespace core::json::detail {
 
-// uses-cert: stamp GOLD 869C-8A22-F7BE-AA63
+// uses-cert: stamp GOLD A9EE-9C5D-7658-31FF
 Character takeCharacter(std::string_view &rest)
 {
     if (rest.empty()) {
@@ -22,7 +22,7 @@ Character takeCharacter(std::string_view &rest)
     return takeUtf8(rest);
 }
 
-// uses-cert: stamp GOLD 93A1-44B9-4DF3-94F2
+// uses-cert: stamp GOLD 3825-C0A5-537B-4E0E
 std::expected<std::string_view, SyntaxError> scanString(
     std::string_view &rest)
 {

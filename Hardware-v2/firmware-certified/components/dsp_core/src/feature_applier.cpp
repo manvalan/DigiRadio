@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8AF8-F60E-2BC4-3130
+// uses-cert: stamp-file GOLD 314D-0146-A3B6-B3CB
 /// @file
 /// Keeps the wanted sound and writes it on the running program.
 
@@ -17,7 +17,7 @@ static_assert(kEqFirstFreeStage + kEqFreeStages == kEqStageCount,
 namespace {
 
 /// Puts the bands of the profile in their stages.
-// uses-cert: stamp GOLD DDEE-0C0F-5D66-A4C4
+// uses-cert: stamp GOLD DF20-602D-E69A-66AD
 void merge(SoundSettings& sound, const ProfileBands& bands)
 {
     std::ranges::copy(bands.stages,
@@ -25,14 +25,14 @@ void merge(SoundSettings& sound, const ProfileBands& bands)
 }
 
 /// Puts the free bands in their stages.
-// uses-cert: stamp GOLD A68C-321D-280A-4802
+// uses-cert: stamp GOLD 0303-416F-2ACB-D83D
 void merge(SoundSettings& sound, const FreeBands& bands)
 {
     std::ranges::copy(bands.stages, sound.eq.begin() + kEqFirstFreeStage);
 }
 
 /// Puts both groups of bands in their stages.
-// uses-cert: stamp GOLD CB35-B098-DFB0-2EC6
+// uses-cert: stamp GOLD DF84-AC67-087B-6A1F
 void merge(SoundSettings& sound, const EqBands& bands)
 {
     merge(sound, bands.profile);
@@ -41,7 +41,7 @@ void merge(SoundSettings& sound, const EqBands& bands)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 4DB1-F407-9320-E6EC
+// uses-cert: stamp GOLD C37A-AB53-8362-5072
 std::expected<void, DspError> FeatureApplier::change(
     const FeatureChange& change)
 {
@@ -50,7 +50,7 @@ std::expected<void, DspError> FeatureApplier::change(
     return adopt(next);
 }
 
-// uses-cert: stamp GOLD 9ACA-9270-C674-BE2F
+// uses-cert: stamp GOLD E5B8-42B0-C064-435F
 std::expected<void, DspError> FeatureApplier::reapply()
 {
     for (std::size_t stage = 0; stage < stale_.size(); ++stage) {
@@ -66,7 +66,7 @@ std::expected<void, DspError> FeatureApplier::reapply()
     return {};
 }
 
-// uses-cert: stamp GOLD 863E-2087-929C-D94C
+// uses-cert: stamp GOLD 1870-7A27-E321-5FB8
 void FeatureApplier::invalidate() noexcept
 {
     for (std::size_t stage = 0; stage < stale_.size(); ++stage) {
@@ -77,7 +77,7 @@ void FeatureApplier::invalidate() noexcept
 }
 
 /// Writes what differs; a failure puts the stages touched back.
-// uses-cert: stamp GOLD DC22-316B-7C14-20EC
+// uses-cert: stamp GOLD 6D71-16F3-9879-08A4
 std::expected<void, DspError> FeatureApplier::adopt(const SoundSettings& next)
 {
     std::bitset<kEqStageCount> touched;
@@ -101,7 +101,7 @@ std::expected<void, DspError> FeatureApplier::adopt(const SoundSettings& next)
 }
 
 /// Writes one stage as wanted.
-// uses-cert: stamp GOLD 693C-DEBB-B8EF-F607
+// uses-cert: stamp GOLD D4BC-B8C2-D09A-DD60
 std::expected<void, DspError> FeatureApplier::write(
     std::size_t stage, const EqStageSetting& setting)
 {

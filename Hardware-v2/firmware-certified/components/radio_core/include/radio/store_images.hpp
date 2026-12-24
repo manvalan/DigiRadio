@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9FC7-2B9C-4D73-05D7
+// uses-cert: stamp-file GOLD 55BF-B4E4-819E-8982
 /// @file
 /// The three images of the store, as the boot of the chip takes them.
 #pragma once
@@ -12,7 +12,7 @@ namespace radio {
 
 /// Reads the store header once. With no valid header every image is empty,
 /// so a boot answers ImageMissing without using the bus.
-// uses-cert: stamp GOLD DC00-FB74-2A23-C681
+// uses-cert: stamp GOLD 5171-AAF6-5696-47BA
 class StoreImages final {
 public:
     /// The flash must outlive the images.

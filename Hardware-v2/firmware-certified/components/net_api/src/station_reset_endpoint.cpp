@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 60EE-B504-C5DB-16F6
+// uses-cert: stamp-file GOLD AE25-9091-9B87-8953
 /// @file
 /// The reset: gate, confirmation word, one call of the port, answer.
 
@@ -20,7 +20,7 @@ constexpr Route kResetRoute{boot::HttpMethod::Post,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 7414-2CDF-1265-D8AE
+// uses-cert: stamp GOLD A811-2473-3781-DC5E
 boot::HttpResponse StationsResetEndpoint::handle(
     const boot::HttpRequest &request)
 {

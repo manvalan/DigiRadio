@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D306-3BE5-FA28-9AF5
+// uses-cert: stamp-file GOLD 195A-3B13-1881-7526
 /// @file
 /// Layout of the stored Wi-Fi credentials record.
 #pragma once

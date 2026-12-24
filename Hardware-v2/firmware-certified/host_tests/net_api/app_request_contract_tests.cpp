@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AA89-329C-30B3-FF7F
+// uses-cert: stamp-file GOLD 0DD8-318D-6926-5B27
 /// @file
 /// The request bodies the iOS app sends, through the endpoints that read
 /// them.
@@ -26,7 +26,7 @@ using boot::HttpMethod;
 using boot::HttpStatus;
 
 /// Answer of an endpoint to a body of the app, expected to be accepted.
-// uses-cert: stamp GOLD 69C9-12FC-F8CF-4FFC
+// uses-cert: stamp GOLD E457-20E3-F0F5-C805
 void expectAccepted(boot::IEndpoint &endpoint, HttpMethod method,
                     std::string_view body)
 {
@@ -37,7 +37,7 @@ void expectAccepted(boot::IEndpoint &endpoint, HttpMethod method,
 }
 
 /// The tuner endpoints over one fake port.
-// uses-cert: stamp GOLD 7A82-2DAB-7888-5D99
+// uses-cert: stamp GOLD A817-D5DC-9CCA-BA2B
 class AppTunerRequestTest : public ::testing::Test {
 protected:
     api_test::FakeTunerControl tuner;
@@ -49,7 +49,7 @@ protected:
     api_test::LongAsEndpoint seek{longSeek};
 
     /// The tune the port received for a body.
-    // uses-cert: stamp GOLD BB1D-5706-293D-6CA1
+    // uses-cert: stamp GOLD D494-D407-8F36-6589
     api::TuneRequest tuned(std::string_view body)
     {
         expectAccepted(tune, HttpMethod::Post, body);
@@ -57,7 +57,7 @@ protected:
     }
 };
 
-// uses-cert: stamp GOLD 5EF5-0062-E771-6D4C
+// uses-cert: stamp GOLD 1026-AEF7-B82C-9CF8
 TEST_F(AppTunerRequestTest, FmTuneWithoutAntcap)
 {
     const auto request = tuned(api_test::kAppTuneFm);
@@ -67,7 +67,7 @@ TEST_F(AppTunerRequestTest, FmTuneWithoutAntcap)
     EXPECT_FALSE(request.antCap.has_value());
 }
 
-// uses-cert: stamp GOLD 5AD6-8F6C-6DCA-3B22
+// uses-cert: stamp GOLD DE75-23E4-4CEF-DD23
 TEST_F(AppTunerRequestTest, FmTuneWithAntcap)
 {
     const auto request = tuned(api_test::kAppTuneFmAntcap);
@@ -75,7 +75,7 @@ TEST_F(AppTunerRequestTest, FmTuneWithAntcap)
     EXPECT_EQ(request.antCap, api_test::kHighestAntcap);
 }
 
-// uses-cert: stamp GOLD F71B-7EE1-DDCD-3456
+// uses-cert: stamp GOLD D197-F6BC-B255-8DA9
 TEST_F(AppTunerRequestTest, DabTune)
 {
     const auto request = tuned(api_test::kAppTuneDab);
@@ -85,7 +85,7 @@ TEST_F(AppTunerRequestTest, DabTune)
     EXPECT_FALSE(request.antCap.has_value());
 }
 
-// uses-cert: stamp GOLD 2C34-E6A6-12B1-CF24
+// uses-cert: stamp GOLD 5216-37A8-9F36-DDA5
 TEST_F(AppTunerRequestTest, Play)
 {
     expectAccepted(play, HttpMethod::Post, api_test::kAppPlay);
@@ -95,7 +95,7 @@ TEST_F(AppTunerRequestTest, Play)
     EXPECT_EQ(tuner.calls.play->componentId, api_test::kComponentId);
 }
 
-// uses-cert: stamp GOLD 9928-F87E-1B74-910A
+// uses-cert: stamp GOLD C2EB-341D-EE4B-C45B
 TEST_F(AppTunerRequestTest, SeekUp)
 {
     expectAccepted(seek, HttpMethod::Post, api_test::kAppSeekUp);
@@ -103,7 +103,7 @@ TEST_F(AppTunerRequestTest, SeekUp)
     EXPECT_EQ(tuner.calls.seek, api::SeekDirection::Up);
 }
 
-// uses-cert: stamp GOLD 292B-6DE8-93EE-9523
+// uses-cert: stamp GOLD 7B65-709B-AB83-FEDA
 TEST_F(AppTunerRequestTest, SeekDown)
 {
     expectAccepted(seek, HttpMethod::Post, api_test::kAppSeekDown);
@@ -112,7 +112,7 @@ TEST_F(AppTunerRequestTest, SeekDown)
 }
 
 /// The profile endpoint over a fake port.
-// uses-cert: stamp GOLD 7588-D348-ABDB-184F
+// uses-cert: stamp GOLD 5B67-C766-575F-EE78
 class AppProfileRequestTest : public ::testing::Test {
 protected:
     api_test::FakeAudioControl audio;
@@ -120,7 +120,7 @@ protected:
     api::AudioProfileEndpoint endpoint{audio, gate};
 
     /// The profile the port received for a body.
-    // uses-cert: stamp GOLD CA0A-69D8-0F42-F2A9
+    // uses-cert: stamp GOLD 3BB7-EDBB-8690-28ED
     api::AudioProfileView applied(std::string_view body)
     {
         expectAccepted(endpoint, HttpMethod::Put, body);
@@ -128,7 +128,7 @@ protected:
     }
 };
 
-// uses-cert: stamp GOLD 33FF-1696-213F-501F
+// uses-cert: stamp GOLD 2B4C-50E9-EA41-13EF
 TEST_F(AppProfileRequestTest, LongDecimalsAreKept)
 {
     const auto profile = applied(api_test::kAppProfile);
@@ -141,7 +141,7 @@ TEST_F(AppProfileRequestTest, LongDecimalsAreKept)
     EXPECT_FALSE(profile.eq[0].locked);
 }
 
-// uses-cert: stamp GOLD 2761-A93D-5F06-1DEB
+// uses-cert: stamp GOLD CFD3-D215-B104-70C0
 TEST_F(AppProfileRequestTest, FaderEndsAnyOrderAndAnExtraMember)
 {
     const auto profile = applied(api_test::kAppProfileEnds);
@@ -153,7 +153,7 @@ TEST_F(AppProfileRequestTest, FaderEndsAnyOrderAndAnExtraMember)
     EXPECT_EQ(profile.enhancements.bassLevel, api_test::kAppBass);
 }
 
-// uses-cert: stamp GOLD 4184-EC55-0159-BBC6
+// uses-cert: stamp GOLD 76E6-8D99-1F74-5C66
 TEST(AppProfileBody, FitsTheLargestAcceptedBody)
 {
     EXPECT_LE(boot::byteSize(api_test::kAppProfile.size()),

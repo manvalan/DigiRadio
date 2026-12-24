@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DCDD-97FA-3AA5-B21F
+// uses-cert: stamp-file GOLD 86FF-E603-E371-2A08
 /// @file
 /// Mute and analog off before a restart, over parts the start attaches late.
 #pragma once
@@ -11,7 +11,7 @@ namespace composition {
 
 /// Quiets the board through the gate and, once attached, through the mute of
 /// the services, which is built after the confirmation.
-// uses-cert: stamp GOLD DB46-A750-952E-5050
+// uses-cert: stamp GOLD CD89-6902-F890-33D7
 class LateRestartQuiet final : public boot::IRestartQuiet {
 public:
     /// The gate must outlive this.

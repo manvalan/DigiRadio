@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6FC3-B473-86CF-4749
+// uses-cert: stamp-file GOLD 8A18-CB08-C238-CCCA
 /// @file
 /// Roaming between the nodes of the network, with the update state and the
 /// power an update needs.
@@ -18,7 +18,7 @@ struct RadioSeams;
 
 /// Roaming between the nodes of the network: the update state that it reads,
 /// the service and what the Wi-Fi task runs.
-// uses-cert: stamp GOLD F1E5-9886-A5D5-FA0F
+// uses-cert: stamp GOLD 5EDB-D62C-4A31-8F42
 struct Roaming {
     /// Builds the roaming over the radio seams, the station and the sink of
     /// the firmware image.

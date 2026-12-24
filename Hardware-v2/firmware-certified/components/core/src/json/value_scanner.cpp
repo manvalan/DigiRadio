@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9F5A-1FE1-6DB3-E08C
+// uses-cert: stamp-file GOLD A44F-9CB4-E96F-E779
 /// @file
 /// Objects, arrays and the choice of what a value is.
 
@@ -11,7 +11,7 @@ namespace core::json::detail {
 namespace {
 
 /// Moves past a value that holds no other value.
-// uses-cert: stamp GOLD 5794-D970-B874-D2B2
+// uses-cert: stamp GOLD E7EC-A9C6-8D5D-207F
 Step scalar(std::string_view &rest)
 {
     if (rest.empty()) {
@@ -28,7 +28,7 @@ Step scalar(std::string_view &rest)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 1913-F759-95FF-2ADA
+// uses-cert: stamp GOLD B755-69C9-7DEC-3534
 Step ValueScanner::value()
 {
     if (rest_.starts_with(kObjectOpen)) {
@@ -40,7 +40,7 @@ Step ValueScanner::value()
     return scalar(rest_);
 }
 
-// uses-cert: stamp GOLD A71D-2054-9956-2A63
+// uses-cert: stamp GOLD 1CC7-C95F-EDD5-7E6B
 Step ValueScanner::container(char close)
 {
     if (open_ == limits_.depth.value()) {
@@ -52,7 +52,7 @@ Step ValueScanner::container(char close)
     return items(close);
 }
 
-// uses-cert: stamp GOLD 27F1-8A89-C1CA-5056
+// uses-cert: stamp GOLD 7614-86F0-C957-E03E
 Step ValueScanner::items(char close)
 {
     if (rest_.starts_with(close)) {
@@ -73,13 +73,13 @@ Step ValueScanner::items(char close)
     return std::unexpected(SyntaxError::TooLarge);
 }
 
-// uses-cert: stamp GOLD 9B2A-003E-8C81-A454
+// uses-cert: stamp GOLD C50D-1BA6-743B-B2B2
 Step ValueScanner::item(char close, std::string_view written)
 {
     return close == kObjectClose ? member(written) : value();
 }
 
-// uses-cert: stamp GOLD 8135-2F8F-13EB-DCE0
+// uses-cert: stamp GOLD 61D4-CFA3-79FE-B445
 Step ValueScanner::member(std::string_view written)
 {
     const std::string_view before =
@@ -98,7 +98,7 @@ Step ValueScanner::member(std::string_view written)
     });
 }
 
-// uses-cert: stamp GOLD 558D-350A-212B-276C
+// uses-cert: stamp GOLD B814-F0E9-648A-C064
 std::expected<After, SyntaxError> ValueScanner::afterItem(char close)
 {
     skipWhitespace(rest_);

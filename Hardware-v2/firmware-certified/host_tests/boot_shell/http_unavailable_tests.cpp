@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0636-479C-2947-1D1D
+// uses-cert: stamp-file GOLD A8AA-46F8-430E-8D9E
 /// @file
 /// The 503 status of the application API has its own status line.
 
@@ -12,7 +12,7 @@
 namespace {
 
 /// An unavailable device is not reported as an internal error.
-// uses-cert: stamp GOLD A90D-C1AC-6FE6-3D15
+// uses-cert: stamp GOLD A283-64BE-69D3-3C4B
 TEST(HttpUnavailableTest, ServiceUnavailableHasItsStatusLine)
 {
     const auto code =

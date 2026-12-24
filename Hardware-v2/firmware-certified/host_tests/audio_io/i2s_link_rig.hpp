@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4725-F683-D113-814E
+// uses-cert: stamp-file GOLD C9F5-FF65-5602-A406
 /// @file
 /// An I2S link wired to fakes, shared by the link tests.
 #pragma once
@@ -10,7 +10,7 @@
 namespace aio_test {
 
 /// The link under test and everything it talks to.
-// uses-cert: stamp GOLD 0EA0-CCD9-D89F-A0EE
+// uses-cert: stamp GOLD 5463-2563-5F11-B88A
 struct LinkRig {
     /// Driver fake.
     FakeI2sApi api;

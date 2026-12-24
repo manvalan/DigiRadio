@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9298-47B7-FB16-DA82
+// uses-cert: stamp-file GOLD 7B23-564A-6936-6828
 /// @file
 /// The restart task: it waits and reboots while the caller goes on.
 
@@ -10,7 +10,7 @@
 
 namespace boot_shell {
 
-// uses-cert: stamp GOLD 5681-DF3B-B53C-09FE
+// uses-cert: stamp GOLD 4582-FD9C-9992-D5F4
 DeferredRestart::DeferredRestart(IEspTaskApi& tasks,
                                  IEspRestartApi& chip) noexcept
     : tasks_(tasks), chip_(chip)
@@ -19,7 +19,7 @@ DeferredRestart::DeferredRestart(IEspTaskApi& tasks,
 
 /// The flag is taken before the task starts, so that two callers at the same
 /// time cannot both start one.
-// uses-cert: stamp GOLD 41C3-6FAE-079D-577F
+// uses-cert: stamp GOLD CEF2-243B-2043-3F27
 void DeferredRestart::restartAfter(core::Delay<core::ms> delay)
 {
     RestartState idle = RestartState::Idle;
@@ -33,7 +33,7 @@ void DeferredRestart::restartAfter(core::Delay<core::ms> delay)
     }
 }
 
-// uses-cert: stamp GOLD 4F02-5C84-8550-1276
+// uses-cert: stamp GOLD 84A6-F7EE-F4F4-78FB
 RestartState DeferredRestart::state() const noexcept
 {
     return state_;
@@ -41,7 +41,7 @@ RestartState DeferredRestart::state() const noexcept
 
 /// The restart does not return on the target; if it did, the task parks
 /// itself, because a FreeRTOS task must not return.
-// uses-cert: stamp GOLD B7C5-1A3E-2CB7-4861
+// uses-cert: stamp GOLD 5337-35CB-1B39-D466
 void DeferredRestart::entry(void* context)
 {
     auto* restart = static_cast<DeferredRestart*>(context);
@@ -50,7 +50,7 @@ void DeferredRestart::entry(void* context)
 }
 
 /// The task runs the entry with this object as its context.
-// uses-cert: stamp GOLD 79EF-3614-3A43-6CDF
+// uses-cert: stamp GOLD 4C01-CA59-9B10-CAF2
 TaskSpec DeferredRestart::spec() noexcept
 {
     return TaskSpec{&DeferredRestart::entry, this, kRestartTaskName,

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4852-B49F-6C03-19A5
+// uses-cert: stamp-file GOLD B5D4-C75B-EED9-D9CF
 /// @file
 /// The selector used by several tasks at once; run also with the thread
 /// sanitizer.
@@ -23,7 +23,7 @@ const CallLog kWholeSwitch{Call::Mute, Call::Wait, Call::Route,
                            Call::Profile, Call::Unmute};
 
 /// Asks for two sources in turn, many times.
-// uses-cert: stamp GOLD 7EE2-2471-D414-BFF6
+// uses-cert: stamp GOLD 8DDE-171C-0980-3013
 void alternate(svc::ISourceSelect& selector, AudioSource first,
                AudioSource second)
 {
@@ -34,7 +34,7 @@ void alternate(svc::ISourceSelect& selector, AudioSource first,
 }
 
 /// Goes in and out of standby and syncs, many times.
-// uses-cert: stamp GOLD BCCF-D031-9778-A535
+// uses-cert: stamp GOLD 5210-F13C-2C36-A1FF
 void sleepAndWake(svc::SourceSelector& selector)
 {
     for (int i = 0; i < svc_test::kConcurrentSelects; ++i) {
@@ -46,7 +46,7 @@ void sleepAndWake(svc::SourceSelector& selector)
 }
 
 /// Reads what any task may read while another changes it.
-// uses-cert: stamp GOLD 0F89-06C0-2818-25BD
+// uses-cert: stamp GOLD 9758-8197-443B-2D5C
 void read(const svc::ISourceSelect& selector)
 {
     for (int i = 0; i < svc_test::kConcurrentSelects; ++i) {
@@ -57,7 +57,7 @@ void read(const svc::ISourceSelect& selector)
 }
 
 /// True when the log is only whole changes, one after the other.
-// uses-cert: stamp GOLD 8304-CF78-E2F7-2B38
+// uses-cert: stamp GOLD 14EE-6A4E-A918-9AA5
 bool isWholeSwitches(std::span<const Call> log)
 {
     const std::size_t length = kWholeSwitch.size();
@@ -73,7 +73,7 @@ bool isWholeSwitches(std::span<const Call> log)
 }
 
 /// Two tasks changing the source never interleave their calls.
-// uses-cert: stamp GOLD 1AD8-6DB6-EA1C-CE58
+// uses-cert: stamp GOLD 7643-FCE2-6AB1-C47F
 TEST(SourceSelectorTasks, ChangesFromTwoTasksNeverInterleave)
 {
     svc_test::FakeBoard board;
@@ -94,7 +94,7 @@ TEST(SourceSelectorTasks, ChangesFromTwoTasksNeverInterleave)
 }
 
 /// Standby, sync, reapply and changes may come from different tasks.
-// uses-cert: stamp GOLD 710C-8097-61B4-DB3C
+// uses-cert: stamp GOLD E177-C3CF-3628-EA7F
 TEST(SourceSelectorTasks, StandbyAndChangesMayRunTogether)
 {
     svc_test::FakeBoard board;

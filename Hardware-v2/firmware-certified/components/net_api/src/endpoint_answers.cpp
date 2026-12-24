@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F0C1-F0C8-C2CC-C44E
+// uses-cert: stamp-file GOLD 2D95-ACC7-23ED-5C3F
 /// @file
 /// The HTTP answers the application endpoints share.
 
@@ -17,7 +17,7 @@ namespace api {
 namespace {
 
 /// Statuses and reason of one port failure.
-// uses-cert: stamp GOLD A9DD-A4AB-5228-27A5
+// uses-cert: stamp GOLD C960-C1B3-07B9-D250
 struct FailureRow {
     boot::HttpStatus tuner;
     boot::HttpStatus audio;
@@ -56,7 +56,7 @@ static_assert(kFailureRows.size() ==
               "every port failure needs its row");
 
 /// The status of one row for the family of the port.
-// uses-cert: stamp GOLD 0500-545C-4981-CE4F
+// uses-cert: stamp GOLD BDDB-0607-471D-3751
 HttpStatus statusOf(const FailureRow &row, PortDomain domain)
 {
     if (domain == PortDomain::Tuner) {
@@ -69,7 +69,7 @@ HttpStatus statusOf(const FailureRow &row, PortDomain domain)
 }
 
 /// An answer that reports a failure.
-// uses-cert: stamp GOLD 8A22-B434-B313-6614
+// uses-cert: stamp GOLD 7FC7-2C9C-D77D-3172
 boot::HttpResponse errorResponse(HttpStatus status, std::string_view reason)
 {
     return boot::HttpResponse{status, errorAnswer(reason)};
@@ -77,7 +77,7 @@ boot::HttpResponse errorResponse(HttpStatus status, std::string_view reason)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 35FC-F975-1991-17F7
+// uses-cert: stamp GOLD D8C7-4584-4CE3-A5D5
 std::optional<boot::HttpResponse> refusalOf(const boot::HttpRequest &request,
                                             const Route &route,
                                             const ICommandGate &gate)
@@ -91,7 +91,7 @@ std::optional<boot::HttpResponse> refusalOf(const boot::HttpRequest &request,
     return std::nullopt;
 }
 
-// uses-cert: stamp GOLD E470-A0C3-9DC6-F83B
+// uses-cert: stamp GOLD 817D-C13F-BBF0-4565
 std::string_view requestErrorToken(BodyRule rule, ApiError error)
 {
     if (error == ApiError::InvalidName) {
@@ -108,14 +108,14 @@ std::string_view requestErrorToken(BodyRule rule, ApiError error)
     return tokens::kMissingField;
 }
 
-// uses-cert: stamp GOLD 3705-03DC-198A-0165
+// uses-cert: stamp GOLD 32B2-B9A6-FE28-7229
 boot::HttpResponse requestErrorResponse(BodyRule rule, ApiError error)
 {
     return errorResponse(HttpStatus::BadRequest,
                          requestErrorToken(rule, error));
 }
 
-// uses-cert: stamp GOLD C197-FFF9-8151-14AA
+// uses-cert: stamp GOLD 1C5B-783F-A4A1-350D
 boot::HttpResponse portFailureResponse(PortDomain domain, PortFailure failure)
 {
     const FailureRow &row = kFailureRows[static_cast<std::size_t>(failure)];
@@ -126,13 +126,13 @@ boot::HttpResponse portFailureResponse(PortDomain domain, PortFailure failure)
     return errorResponse(status, row.reason);
 }
 
-// uses-cert: stamp GOLD B5D2-AE43-CDF0-1822
+// uses-cert: stamp GOLD 7FA1-F9C4-E831-9F0C
 boot::HttpResponse forbiddenResponse()
 {
     return errorResponse(HttpStatus::Forbidden, tokens::kForbidden);
 }
 
-// uses-cert: stamp GOLD 7E7D-1B9C-AA69-8540
+// uses-cert: stamp GOLD 176D-99C5-E6EB-A647
 boot::HttpResponse okResponse(std::string body)
 {
     return boot::HttpResponse{HttpStatus::Ok, std::move(body)};

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8F75-2220-A190-589A
+// uses-cert: stamp-file GOLD D78B-57C7-4D3A-CE01
 /// @file
 /// What the app needs to recognise the radio: its identifier, the running
 /// image and the chips that have started.
@@ -23,7 +23,7 @@ using Eui64 = std::array<std::uint8_t, kEui64Bytes>;
 using ElfSha256 = std::array<std::uint8_t, kElfSha256Bytes>;
 
 /// The running image, as its ESP-IDF app descriptor describes it.
-// uses-cert: stamp GOLD 702E-5DAD-134A-6ABF
+// uses-cert: stamp GOLD 16D9-47CF-1B29-2D1D
 struct ImageIdentity {
     /// The version, from git describe; empty when it was not read.
     std::string version;
@@ -40,7 +40,7 @@ enum class ChipState {
 };
 
 /// The boot state of each companion chip.
-// uses-cert: stamp GOLD 7925-7AD2-89BB-E715
+// uses-cert: stamp GOLD FDB8-9488-0480-FDA2
 struct ChipStates {
     /// The radio receiver.
     ChipState si4684 = ChipState::NotVerified;
@@ -51,7 +51,7 @@ struct ChipStates {
 };
 
 /// The identity of the board at one instant.
-// uses-cert: stamp GOLD 3134-BBA5-DB90-3814
+// uses-cert: stamp GOLD A4F5-BE28-FC04-319A
 struct AppIdentity {
     /// The identifier read from the EEPROM; empty when it was not read.
     std::optional<Eui64> eui64;
@@ -64,7 +64,7 @@ struct AppIdentity {
 /// Read-only source of the identity. A read changes nothing and returns at
 /// once, with values already read from the hardware: it does no bus access
 /// that can hold the HTTP server.
-// uses-cert: stamp GOLD 3A4B-6E4D-2E0F-E7A1
+// uses-cert: stamp GOLD 558C-32AF-26D1-92C1
 class IAppIdentitySource {
 public:
     /// Lets the concrete source release its resources.
@@ -82,7 +82,7 @@ enum class SerialError : std::uint8_t {
 
 /// The serial number of the legacy firmware: the six bytes of the EUI-64
 /// read at address 0xFA. It is never made up from a blank identifier.
-// uses-cert: stamp GOLD 8284-A317-3E78-75CA
+// uses-cert: stamp GOLD 6A17-3329-9B7B-F60B
 class SerialNumber {
 public:
     /// The serial number of the identifier, unless the identifier is blank.
@@ -94,7 +94,7 @@ public:
 
 private:
     /// Keeps the bytes of a serial number already checked by make().
-    // uses-cert: stamp GOLD 97DC-0B48-4726-CD63
+    // uses-cert: stamp GOLD 211A-4078-22DE-D977
     explicit SerialNumber(
         const std::array<std::uint8_t, kEui48Bytes> &eui48) noexcept
         : eui48_(eui48)

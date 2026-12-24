@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 011C-B5B5-C78C-E8D4
+// uses-cert: stamp-file GOLD AAFA-B4FB-A1AA-76D9
 /// @file
 /// One endpoint route per table row, registered in table order.
 
@@ -32,7 +32,7 @@ constexpr std::size_t kCoreRouteCount = api::kEndpointRouteCount -
 /// The endpoints of the tuner, audio, station, diagnostics and analog rows.
 /// The audio profile and the station list appear twice: one row to read and
 /// one to write.
-// uses-cert: stamp GOLD 9E85-FBCA-4C5C-E93F
+// uses-cert: stamp GOLD 4CC2-1A91-4CBD-0E7D
 std::array<boot::IEndpoint*, kCoreRouteCount> coreRows(
     const ApiEndpoints& endpoints)
 {
@@ -51,7 +51,7 @@ std::array<boot::IEndpoint*, kCoreRouteCount> coreRows(
 }
 
 /// The endpoints of the Wi-Fi and system rows.
-// uses-cert: stamp GOLD 5656-6E76-6EFB-4A78
+// uses-cert: stamp GOLD 88BE-01DF-82D0-7704
 std::array<boot::IEndpoint*, api::kSystemRouteCount> systemRows(
     const SystemApiEndpoints& system)
 {
@@ -62,7 +62,7 @@ std::array<boot::IEndpoint*, api::kSystemRouteCount> systemRows(
 }
 
 /// The endpoints of the timer and clock rows.
-// uses-cert: stamp GOLD 9563-52E9-408E-CC1F
+// uses-cert: stamp GOLD F7C2-412E-A8B7-E098
 std::array<boot::IEndpoint*, api::kTimerRouteCount> timerRows(
     const TimerApiEndpoints& timer)
 {
@@ -71,7 +71,7 @@ std::array<boot::IEndpoint*, api::kTimerRouteCount> timerRows(
 }
 
 /// The endpoints of the extended radio rows.
-// uses-cert: stamp GOLD 7EA0-A89B-E7D5-330B
+// uses-cert: stamp GOLD 7AFA-01BD-6253-2C21
 std::array<boot::IEndpoint*, api::kRadioRouteCount> radioRows(
     const RadioApiEndpoints& radio)
 {
@@ -80,7 +80,7 @@ std::array<boot::IEndpoint*, api::kRadioRouteCount> radioRows(
 }
 
 /// The endpoints of the sound and DSP rows.
-// uses-cert: stamp GOLD 21C4-A7A3-97C4-9F99
+// uses-cert: stamp GOLD 73AF-AF06-404B-7EFE
 std::array<boot::IEndpoint*, api::kDspRouteCount> soundRows(
     const AudioApiEndpoints& audio)
 {
@@ -97,7 +97,7 @@ std::array<boot::IEndpoint*, api::kDspRouteCount> soundRows(
 }
 
 /// The endpoints of the DSP EEPROM rows: one reports, one reads.
-// uses-cert: stamp GOLD 0E0D-CA21-7BB1-6679
+// uses-cert: stamp GOLD 3507-40C3-298A-79DB
 std::array<boot::IEndpoint*, api::kDspEepromRouteCount> eepromRows(
     const DspApiEndpoints& dsp)
 {
@@ -105,7 +105,7 @@ std::array<boot::IEndpoint*, api::kDspEepromRouteCount> eepromRows(
 }
 
 /// The endpoints of the Bluetooth rows.
-// uses-cert: stamp GOLD 6534-0AE0-B12F-C57F
+// uses-cert: stamp GOLD 6EBD-850F-AD78-5812
 std::array<boot::IEndpoint*, api::kBluetoothRouteCount> bluetoothRows(
     const BluetoothApiEndpoints& bt)
 {
@@ -117,7 +117,7 @@ std::array<boot::IEndpoint*, api::kBluetoothRouteCount> bluetoothRows(
 }
 
 /// Puts the endpoints in the order of the table rows.
-// uses-cert: stamp GOLD 6E42-2BB1-5124-D942
+// uses-cert: stamp GOLD 46CA-57BF-10B8-FD29
 RowEndpoints inRowOrder(const ApiEndpoints& endpoints)
 {
     return api::joinRows(coreRows(endpoints), systemRows(endpoints.system),
@@ -130,7 +130,7 @@ RowEndpoints inRowOrder(const ApiEndpoints& endpoints)
 
 /// Builds the route of each row over its endpoint.
 template <std::size_t... Row>
-// uses-cert: stamp GOLD D5FD-016D-FD17-7969
+// uses-cert: stamp GOLD 26CB-486C-5A1E-3CBC
 std::array<boot_shell::EndpointRoute, api::kEndpointRouteCount> makeRoutes(
     const RowEndpoints& endpoints, std::index_sequence<Row...>)
 {
@@ -145,7 +145,7 @@ using LongEndpoints =
     std::array<api::ILongEndpoint*, api::kLongRouteCount>;
 
 /// Puts the long endpoints in the order of the table rows.
-// uses-cert: stamp GOLD 017F-9F97-984C-1B88
+// uses-cert: stamp GOLD B32C-122B-2E7E-0B56
 LongEndpoints inLongRowOrder(const LongApiParts& parts)
 {
     const RadioLongEndpoints& radio = parts.radio;
@@ -158,7 +158,7 @@ LongEndpoints inLongRowOrder(const LongApiParts& parts)
 
 /// Builds the long route of each long row over its endpoint.
 template <std::size_t... Row>
-// uses-cert: stamp GOLD DB00-C256-C2C0-7066
+// uses-cert: stamp GOLD 489F-1C3E-21A2-2526
 std::array<LongRoute, api::kLongRouteCount> makeLongRoutes(
     const LongApiParts& parts, std::index_sequence<Row...>)
 {
@@ -169,7 +169,7 @@ std::array<LongRoute, api::kLongRouteCount> makeLongRoutes(
 
 }  // namespace
 
-// uses-cert: stamp GOLD AD07-5B76-34E3-F9DF
+// uses-cert: stamp GOLD 4715-F39B-9998-9C33
 ApiServer::ApiServer(boot_shell::IEspHttpApi& http,
                      const ApiEndpoints& endpoints,
                      const LongApiParts& parts)
@@ -187,7 +187,7 @@ ApiServer::ApiServer(boot_shell::IEspHttpApi& http,
 {
 }
 
-// uses-cert: stamp GOLD D272-2B47-7CC5-9CCB
+// uses-cert: stamp GOLD E88F-28C3-353F-02D9
 std::expected<void, boot::BootError> ApiServer::start()
 {
     for (std::size_t row = 0; row < api::kApiRouteTable.size(); ++row) {
@@ -199,7 +199,7 @@ std::expected<void, boot::BootError> ApiServer::start()
     return {};
 }
 
-// uses-cert: stamp GOLD C590-DB43-A4EB-DE39
+// uses-cert: stamp GOLD F9F8-4613-826F-CFB8
 bool ApiServer::isServing() const noexcept
 {
     return slide_.served() ||
@@ -208,7 +208,7 @@ bool ApiServer::isServing() const noexcept
            std::ranges::any_of(longRoutes_, &LongRoute::served);
 }
 
-// uses-cert: stamp GOLD F9F5-9F66-6A05-5859
+// uses-cert: stamp GOLD 5ACC-B119-8DAD-8504
 boot_shell::IEspHttpHandler& ApiServer::handlerOf(std::size_t row)
 {
     if (row < routes_.size()) {

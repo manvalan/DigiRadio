@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 25BE-4019-16A9-117D
+// uses-cert: stamp-file GOLD 6495-D532-3779-147A
 /// @file
 /// Reading of the MAX17048 fuel gauge and its diagnostic.
 #include "power/max17048.hpp"
@@ -14,7 +14,7 @@ namespace {
 
 /// Cell voltage of a VCELL value, rounded down to whole millivolts. The
 /// product needs 64 bits.
-// uses-cert: stamp GOLD 52AE-75A4-EC2A-A5C1
+// uses-cert: stamp GOLD 40C6-9B4A-A514-F05F
 core::Voltage<core::mV> cellVoltage(std::uint16_t raw) noexcept
 {
     return core::Voltage<core::mV>{
@@ -23,7 +23,7 @@ core::Voltage<core::mV> cellVoltage(std::uint16_t raw) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD F2D7-4CBC-9436-5F40
+// uses-cert: stamp GOLD 642C-B790-D4AE-4046
 platform::PlatformResult<GaugeReading> Max17048::read()
 {
     const auto answer = io_.probe();
@@ -36,7 +36,7 @@ platform::PlatformResult<GaugeReading> Max17048::read()
     return std::unexpected(answer.error());
 }
 
-// uses-cert: stamp GOLD 0A5B-8095-80EB-D8CA
+// uses-cert: stamp GOLD 9C63-7EB5-2400-B0F5
 platform::PlatformResult<GaugeReading> Max17048::readPresent()
 {
     const auto version = io_.read(kRegVersion);
@@ -50,7 +50,7 @@ platform::PlatformResult<GaugeReading> Max17048::readPresent()
     return readLevel();
 }
 
-// uses-cert: stamp GOLD 90BD-F237-5893-C4CE
+// uses-cert: stamp GOLD A024-34BA-51F4-ED19
 platform::PlatformResult<GaugeReading> Max17048::readLevel()
 {
     const auto cell = io_.read(kRegVcell);
@@ -66,7 +66,7 @@ platform::PlatformResult<GaugeReading> Max17048::readLevel()
     return GaugeReading{GaugePresence::Present, level};
 }
 
-// uses-cert: stamp GOLD 7CD1-7CC9-1A85-018B
+// uses-cert: stamp GOLD 7277-E09E-A027-8E16
 platform::PlatformStatus Max17048::configure()
 {
     const auto version = readPresent();
@@ -90,7 +90,7 @@ platform::PlatformStatus Max17048::configure()
     return done;
 }
 
-// uses-cert: stamp GOLD 86C4-BE1A-F699-35CE
+// uses-cert: stamp GOLD 3F26-5961-F8A1-6B49
 platform::PlatformResult<GaugeFlags> Max17048::flags()
 {
     const auto status = io_.read(kRegGaugeStatus);
@@ -104,7 +104,7 @@ platform::PlatformResult<GaugeFlags> Max17048::flags()
     return GaugeFlags{*status, *config};
 }
 
-// uses-cert: stamp GOLD 1047-E5A1-D87C-30F8
+// uses-cert: stamp GOLD 5855-A999-B5D9-67C2
 platform::PlatformStatus Max17048::clearAlerts(const GaugeFlags& found)
 {
     const GaugeWord status{static_cast<GaugeWord::Rep>(
@@ -119,7 +119,7 @@ platform::PlatformStatus Max17048::clearAlerts(const GaugeFlags& found)
     return io_.update(kRegConfig, config, kConfigAlertBit);
 }
 
-// uses-cert: stamp GOLD A47E-3CDC-5D53-8073
+// uses-cert: stamp GOLD BCE9-BD7A-3A19-FF2C
 platform::PlatformResult<ChargeRate> Max17048::rate()
 {
     const auto raw = io_.read(kRegChargeRate);
@@ -129,7 +129,7 @@ platform::PlatformResult<ChargeRate> Max17048::rate()
     return ChargeRate{static_cast<ChargeRate::Rep>(raw->value())};
 }
 
-// uses-cert: stamp GOLD 6145-DF8F-C9AF-70C0
+// uses-cert: stamp GOLD 566A-7378-45B9-BFC4
 platform::PlatformStatus Max17048::updateReset()
 {
     const auto old = io_.read(kRegReset);
@@ -142,7 +142,7 @@ platform::PlatformStatus Max17048::updateReset()
     return io_.update(kRegReset, wanted, kResetWritableMask);
 }
 
-// uses-cert: stamp GOLD 86E6-0F22-4AA5-B9AD
+// uses-cert: stamp GOLD FF8D-7A6E-5EAD-FAFC
 GaugeFault diagFault(
     const platform::PlatformResult<GaugeReading>& reading) noexcept
 {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6F61-96CD-4355-8CB0
+// uses-cert: stamp-file GOLD 68E3-E218-77F0-CE14
 /// @file
 /// Host tests of the trial snapshot: the matured analog-on time and the
 /// pending checks, as the confirm cycle publishes them.
@@ -27,7 +27,7 @@ using test_time::at;
 constexpr core::Delay<core::ms> kStart{0};
 
 /// Every check there is, as the pending list names them at the start.
-// uses-cert: stamp GOLD 9BDA-4B68-CBA7-0E13
+// uses-cert: stamp GOLD 64D1-7E03-5FFC-F57C
 std::vector<boot::CheckId> allChecks()
 {
     return {fixtures::kAllChecks.begin(), fixtures::kAllChecks.end()};
@@ -36,18 +36,18 @@ std::vector<boot::CheckId> allChecks()
 }  // namespace
 
 /// Fixture with a confirm cycle that publishes to the snapshot's cells.
-// uses-cert: stamp GOLD 60F8-F91A-5C99-7F18
+// uses-cert: stamp GOLD 4A87-B2E3-1342-1040
 class TrialSnapshotTest : public ::testing::Test {
 protected:
     /// Runs one cycle step at the given uptime.
-    // uses-cert: stamp GOLD 9314-4D91-72B7-879F
+    // uses-cert: stamp GOLD AADE-D338-8448-69BA
     void stepAt(core::Delay<core::ms> now)
     {
         static_cast<void>(cycle_->step(at(now)));
     }
 
     /// The snapshot at the given uptime.
-    // uses-cert: stamp GOLD 14F1-49EB-FD9F-0D86
+    // uses-cert: stamp GOLD 8E79-3C6E-6149-12BF
     [[nodiscard]] boot::TrialSnapshot snapshotAt(
         core::Delay<core::ms> now) const
     {
@@ -67,7 +67,7 @@ protected:
 };
 
 /// Before the cycle has run nothing is matured and every check is pending.
-// uses-cert: stamp GOLD E8D9-4F6A-001F-2028
+// uses-cert: stamp GOLD 15CC-37A7-44B5-2489
 TEST_F(TrialSnapshotTest, AtTheStartNothingIsMaturedAndEveryCheckPends)
 {
     const boot::TrialSnapshot trial = snapshotAt(kStart);
@@ -76,7 +76,7 @@ TEST_F(TrialSnapshotTest, AtTheStartNothingIsMaturedAndEveryCheckPends)
 }
 
 /// Half way through the hour the seconds are those matured.
-// uses-cert: stamp GOLD 5A24-7AC1-A693-F3F8
+// uses-cert: stamp GOLD 790B-6025-CF45-5F2D
 TEST_F(TrialSnapshotTest, HalfWayTheMaturedSecondsAreTold)
 {
     selfTest_.setReport(fixtures::passedReport());
@@ -86,7 +86,7 @@ TEST_F(TrialSnapshotTest, HalfWayTheMaturedSecondsAreTold)
 }
 
 /// The count never goes past the time the trial needs.
-// uses-cert: stamp GOLD 3A78-7D39-42C5-42D2
+// uses-cert: stamp GOLD B8B5-615A-5821-15B4
 TEST_F(TrialSnapshotTest, TheSecondsStopAtTheConfirmWindow)
 {
     selfTest_.setReport(fixtures::passedReport());
@@ -97,7 +97,7 @@ TEST_F(TrialSnapshotTest, TheSecondsStopAtTheConfirmWindow)
 }
 
 /// With the analog domain off nothing is matured.
-// uses-cert: stamp GOLD 5927-6CC4-581C-C1B3
+// uses-cert: stamp GOLD D33B-97ED-F0EC-2CA0
 TEST_F(TrialSnapshotTest, WithTheAnalogDomainOffNothingIsMatured)
 {
     selfTest_.setReport(fixtures::passedReport());
@@ -109,7 +109,7 @@ TEST_F(TrialSnapshotTest, WithTheAnalogDomainOffNothingIsMatured)
 }
 
 /// A passed check leaves the pending list; the others stay.
-// uses-cert: stamp GOLD 0841-6B0A-206B-0FBE
+// uses-cert: stamp GOLD C21D-CE37-8073-FF87
 TEST_F(TrialSnapshotTest, APassedCheckIsNoLongerPending)
 {
     boot::SelfTestReport report = fixtures::passedReport();
@@ -123,7 +123,7 @@ TEST_F(TrialSnapshotTest, APassedCheckIsNoLongerPending)
 }
 
 /// A check that passed and then fails is pending again.
-// uses-cert: stamp GOLD 2441-D2BC-9C78-3D84
+// uses-cert: stamp GOLD C1A6-0C1F-E5A3-C189
 TEST_F(TrialSnapshotTest, ACheckThatStopsPassingPendsAgain)
 {
     board_.progress.publishChecks(fixtures::passedReport());
@@ -133,7 +133,7 @@ TEST_F(TrialSnapshotTest, ACheckThatStopsPassingPendsAgain)
 }
 
 /// A confirmed image reads as a whole window with nothing pending.
-// uses-cert: stamp GOLD FA63-156D-9E54-0090
+// uses-cert: stamp GOLD 5F98-DF0C-612E-4BD0
 TEST_F(TrialSnapshotTest, AConfirmedImageHasNothingLeftToDo)
 {
     board_.image.setState(boot::BootImageState::Valid);
@@ -143,7 +143,7 @@ TEST_F(TrialSnapshotTest, AConfirmedImageHasNothingLeftToDo)
 }
 
 /// The snapshot is read by another task while the checks are published.
-// uses-cert: stamp GOLD 3248-D63D-2163-0742
+// uses-cert: stamp GOLD 944D-904B-1AE0-E9F2
 TEST_F(TrialSnapshotTest, ItIsReadWhileTheChecksArePublished)
 {
     std::atomic<bool> done = false;

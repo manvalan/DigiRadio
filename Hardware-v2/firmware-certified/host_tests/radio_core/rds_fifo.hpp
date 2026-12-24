@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E349-5814-560E-2457
+// uses-cert: stamp-file GOLD 9651-DDA2-4506-481B
 /// @file
 /// A scripted RDS FIFO over the fake SPI device.
 #pragma once
@@ -11,7 +11,7 @@
 namespace radio_test {
 
 /// Queues one FM_RDS_STATUS exchange: the CTS poll and the reply.
-// uses-cert: stamp GOLD 3D14-72ED-10F8-D12A
+// uses-cert: stamp GOLD 0A05-E238-710E-1035
 inline void queueReply(FakeRadioSpi& spi, const RdsFrame& frame,
                        std::uint8_t used, std::uint8_t flags = kFlagSync)
 {
@@ -19,7 +19,7 @@ inline void queueReply(FakeRadioSpi& spi, const RdsFrame& frame,
 }
 
 /// The 0B frame of one segment of an eight-character name.
-// uses-cert: stamp GOLD F24C-AC9B-2CA9-EA5A
+// uses-cert: stamp GOLD B1CA-43AF-9DBF-BC93
 [[nodiscard]] inline RdsFrame psFrame(std::string_view name,
                                       std::size_t segment) noexcept
 {
@@ -28,7 +28,7 @@ inline void queueReply(FakeRadioSpi& spi, const RdsFrame& frame,
 }
 
 /// Queues the four segments of a name twice, as one full FIFO of eight.
-// uses-cert: stamp GOLD 6E37-1184-4121-CC9E
+// uses-cert: stamp GOLD 1804-AA6C-8BDA-D8CD
 inline void queueName(FakeRadioSpi& spi, std::string_view name)
 {
     for (std::size_t i = 0; i < kNameGroups; ++i) {

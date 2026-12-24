@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 77DE-530B-7C28-0A47
+# uses-cert: stamp-file GOLD EACE-FB7B-0031-77C9
 """Writes one C++ header of cells for each group of the DSP program."""
 
 import re
@@ -12,7 +12,7 @@ import image_constants as const
 WORD_DIGITS = 2 * const.U16_BYTES * 2
 
 
-# uses-cert: stamp GOLD 7838-50E8-A81B-BCE2
+# uses-cert: stamp GOLD A7FE-4450-D36B-E6B6
 def _define(tokens, template, name):
     """Returns the value of one #define of a cell."""
     define = template.format(name=name)
@@ -21,7 +21,7 @@ def _define(tokens, template, name):
     return tokens[define]
 
 
-# uses-cert: stamp GOLD 1769-90FE-B200-576B
+# uses-cert: stamp GOLD A650-DFC5-BD52-D2EF
 def _words(tokens, name, count, wanted_type):
     """Returns the shipped words of a cell or table as signed numbers."""
     if _define(tokens, cells.TYPE_DEFINE, name) != wanted_type:
@@ -36,7 +36,7 @@ def _words(tokens, name, count, wanted_type):
         for at in range(0, len(digits), WORD_DIGITS)]
 
 
-# uses-cert: stamp GOLD 8F13-D948-B90A-471C
+# uses-cert: stamp GOLD 07C2-5166-1E3A-634B
 def _address(tokens, name):
     """Returns the address of a cell, which must fit in 16 bits."""
     address = int(_define(tokens, groups.ADDRESS_DEFINE, name))
@@ -45,7 +45,7 @@ def _address(tokens, name):
     return address
 
 
-# uses-cert: stamp GOLD BA2B-4122-8B10-4D42
+# uses-cert: stamp GOLD BC93-A95A-61FD-5748
 def _first_address(tokens, names):
     """Returns the address of the first cell; the others must follow it."""
     found = [_address(tokens, name) for name in names]
@@ -55,7 +55,7 @@ def _first_address(tokens, names):
     return found[0]
 
 
-# uses-cert: stamp GOLD 4097-2965-618D-1B34
+# uses-cert: stamp GOLD 7CB2-A6D9-9545-60A9
 def _rows(words):
     """Returns the initializer lines of a list of words."""
     items = [groups.WORD_TEMPLATE.format(value=word) for word in words]
@@ -65,7 +65,7 @@ def _rows(words):
         for at in range(0, len(items), size))
 
 
-# uses-cert: stamp GOLD F3CA-FED2-956C-2A0F
+# uses-cert: stamp GOLD E5D3-7FEC-6798-02D3
 def _shipped(tokens, entry):
     """Returns the words of all the cells of one entry, in order."""
     kind, _, _, names, count = entry
@@ -75,7 +75,7 @@ def _shipped(tokens, entry):
             for word in _words(tokens, name, count, wanted)]
 
 
-# uses-cert: stamp GOLD F010-B24C-287F-0D00
+# uses-cert: stamp GOLD 8CC3-FD83-5F73-EA0A
 def _constant(kind, name, words):
     """Returns the C++ constant of the shipped words."""
     if kind in (groups.WORD, groups.WHOLE):
@@ -84,7 +84,7 @@ def _constant(kind, name, words):
         name=name, count=len(words), rows=_rows(words))
 
 
-# uses-cert: stamp GOLD 8207-B621-A42E-3D8B
+# uses-cert: stamp GOLD 0E8A-E88E-AD46-826B
 def _location(tokens, entry):
     """Returns the C++ constant of the first cell of an entry."""
     _, name, doc, names, _ = entry
@@ -92,14 +92,14 @@ def _location(tokens, entry):
         doc=doc, name=name, address=_first_address(tokens, names))
 
 
-# uses-cert: stamp GOLD BFAF-5428-01A9-BDFE
+# uses-cert: stamp GOLD 7EB4-0B28-125F-EE46
 def _entry(tokens, entry):
     """Returns the C++ constants of one entry of a group."""
     words = _shipped(tokens, entry)
     return _location(tokens, entry) + _constant(entry[0], entry[1], words)
 
 
-# uses-cert: stamp GOLD 08B4-B03F-9E92-3619
+# uses-cert: stamp GOLD 63C3-86AC-8C7B-8EA2
 def curve_words(script, last_word):
     """Returns the v1 curve as the compressor table takes it, from the text
     of the project builder, ending with the export's extra word."""
@@ -115,7 +115,7 @@ def curve_words(script, last_word):
     return [point * groups.CURVE_SCALE for point in grid] + [last_word]
 
 
-# uses-cert: stamp GOLD 411C-B7C9-AA1E-FFAF
+# uses-cert: stamp GOLD 9588-FED8-F326-85A0
 def _curve(tokens, entry, script):
     """Returns the constant of the v1 compressor curve."""
     shipped = _shipped(tokens, entry)
@@ -125,7 +125,7 @@ def _curve(tokens, entry, script):
     return groups.CURVE_TEMPLATE.format(count=len(words), rows=_rows(words))
 
 
-# uses-cert: stamp GOLD 5CB3-5361-03B0-E143
+# uses-cert: stamp GOLD 63AE-27F5-7F9F-BCB0
 def build_group(tokens, named_group, script):
     """Returns the header of one (name, entries) group."""
     group, entries = named_group
@@ -135,7 +135,7 @@ def build_group(tokens, named_group, script):
     return groups.GROUP_HEAD.format(group=group) + body + cells.HEADER_TAIL
 
 
-# uses-cert: stamp GOLD F05C-CA87-B35B-9F84
+# uses-cert: stamp GOLD 3675-B746-EB18-9E43
 def build_groups(text, script):
     """Returns (file name, header) for every group, from the text of the
     PARAM header and of the project builder."""

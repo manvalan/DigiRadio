@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 34D3-99D1-42FD-5A42
+// uses-cert: stamp-file GOLD 95BC-BBA0-34DF-7F7B
 /// @file
 /// Stereo spread and output matrix of the program.
 
@@ -19,7 +19,7 @@ namespace dsp {
 namespace {
 
 /// Linear gains of the matrix, in cell order: LL, LR, RL, RR.
-// uses-cert: stamp GOLD FA6C-2297-C38C-537E
+// uses-cert: stamp GOLD 5DE2-ABB4-9693-3690
 std::array<double, kShippedMatrix.size()> gainsOf(
     const MatrixSetting& setting)
 {
@@ -34,7 +34,7 @@ std::array<double, kShippedMatrix.size()> gainsOf(
 
 }  // namespace
 
-// uses-cert: stamp GOLD 002D-6DE7-6547-7E3E
+// uses-cert: stamp GOLD 6D34-8B2A-AD3A-8568
 std::expected<void, DspError> StereoImage::setMatrix(
     const MatrixSetting& setting)
 {
@@ -50,7 +50,7 @@ std::expected<void, DspError> StereoImage::setMatrix(
     return writeTable(writer_, kCellMatrix, words);
 }
 
-// uses-cert: stamp GOLD 88F5-C922-D9DE-A576
+// uses-cert: stamp GOLD 1C35-55FB-E009-4BD8
 std::expected<void, DspError> StereoImage::setSpread(EnhanceLevel level)
 {
     std::array<std::int32_t, kShippedSpread.size()> words{};

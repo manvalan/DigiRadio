@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 698D-EF5E-8BB3-E6FB
+// uses-cert: stamp-file GOLD B7DA-C02F-F366-D9C5
 /// @file
 /// Plan of one safeload of the ADAU1452: which cells are written, in which
 /// order (data sheet Rev. D, Table 62). Pure: it touches no bus.
@@ -16,7 +16,7 @@
 namespace dsp {
 
 /// One write of a 4-byte parameter cell.
-// uses-cert: stamp GOLD F704-CEED-3D3A-3401
+// uses-cert: stamp GOLD 4543-70FB-FCDE-6729
 struct CellWrite {
     /// Address of the cell or safeload register.
     std::uint16_t address;
@@ -26,7 +26,7 @@ struct CellWrite {
 
 /// The writes of one safeload, in the order they must reach the chip. Only
 /// planSafeload makes one, so every plan ends with the word count.
-// uses-cert: stamp GOLD 0BA4-5F20-FE63-7BA3
+// uses-cert: stamp GOLD B973-6113-5117-750C
 class SafeloadPlan {
 public:
     /// The planned writes, first to last.

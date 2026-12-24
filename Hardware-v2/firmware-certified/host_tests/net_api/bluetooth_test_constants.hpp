@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9FEE-F289-29DE-FA17
+// uses-cert: stamp-file GOLD 4DEF-40F2-D2B2-D0E1
 /// @file
 /// Values of the Bluetooth tests.
 #pragma once

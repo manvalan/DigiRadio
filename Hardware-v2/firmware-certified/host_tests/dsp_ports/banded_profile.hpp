@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BCF5-82C7-E517-B3C3
+// uses-cert: stamp-file GOLD AE08-1D6F-DFFA-6B87
 /// @file
 /// A sound profile that differs from the program, shared by the tests that
 /// write one.
@@ -10,7 +10,7 @@
 namespace dsp_ports::test {
 
 /// A profile with a band in one stage, softer than the calibration.
-// uses-cert: stamp GOLD 7A0A-EAA8-CBCD-24F8
+// uses-cert: stamp GOLD 23EA-1FA5-451C-0DAE
 inline core::SoundProfile bandedProfile()
 {
     const core::EqBand band{

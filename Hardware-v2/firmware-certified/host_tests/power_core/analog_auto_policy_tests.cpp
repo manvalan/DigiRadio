@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3CDB-2436-DDFE-E32C
+// uses-cert: stamp-file GOLD B4C5-CC73-D741-B518
 /// @file
 /// Host tests of the automatic power-on: policy, preset token and control.
 
@@ -40,9 +40,9 @@ const platform::PlatformResult<power::StartupReport> kBootFailed{
     std::unexpected(PlatformError::Nack)};
 
 /// A policy and a control over the fake domain, with the preference On.
-// uses-cert: stamp GOLD 817C-7522-71AB-475A
+// uses-cert: stamp GOLD 6F2E-9708-E6B2-BD41
 struct AutoRig {
-    // uses-cert: stamp GOLD 826E-BE44-49C5-D9DD
+    // uses-cert: stamp GOLD E5E0-8080-9883-0A21
     explicit AutoRig(
         const platform::PlatformResult<power::StartupReport>& boot = kBootOk,
         GuardAction guard = GuardAction::ContinueBoot)
@@ -53,7 +53,7 @@ struct AutoRig {
     }
 
     /// Marks the end of the boot.
-    // uses-cert: stamp GOLD 4F6D-26C2-98D2-9A30
+    // uses-cert: stamp GOLD 1C03-97B1-30E0-EE20
     void finishBoot()
     {
         EXPECT_TRUE(policy.markBootComplete(kBoot).has_value());
@@ -72,9 +72,9 @@ struct AutoRig {
 /// Whether a control can be asked to power on without a token.
 template <typename T>
 concept PowersWithoutToken =
-    // uses-cert: stamp GOLD 6354-F176-5B14-AF48
+    // uses-cert: stamp GOLD ACD6-3111-6A59-CEEF
     requires(T control, core::Instant<core::ms> now) { control.turnOn(now); }
-    // uses-cert: stamp GOLD F6AA-6CF3-C450-03A1
+    // uses-cert: stamp GOLD 0AA9-AAF4-F197-6E14
     || requires(T control, core::Instant<core::ms> now) {
         control.turnOn({}, now);
     };
@@ -82,7 +82,7 @@ concept PowersWithoutToken =
 static_assert(!PowersWithoutToken<power::AnalogControl>);
 
 /// Applies the preference for the reason and powers on with the token.
-// uses-cert: stamp GOLD 0836-8F99-4F44-C8B1
+// uses-cert: stamp GOLD 005C-8A4E-C666-7B89
 PowerOrigin originAfter(AutoRig& rig, PresetReason reason)
 {
     const auto token =
@@ -93,7 +93,7 @@ PowerOrigin originAfter(AutoRig& rig, PresetReason reason)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 9BBA-B2F2-563B-5F12
+// uses-cert: stamp GOLD B785-5078-2BD5-5068
 TEST(AnalogAutoPolicy, IsFalseBeforeTheBootIsComplete)
 {
     const AutoRig rig;
@@ -104,7 +104,7 @@ TEST(AnalogAutoPolicy, IsFalseBeforeTheBootIsComplete)
         kBoot + platform_test::kTurnOf32Bits));
 }
 
-// uses-cert: stamp GOLD 8FCF-1435-356B-6E2D
+// uses-cert: stamp GOLD D852-80B1-A472-95CA
 TEST(AnalogAutoPolicy, IsFalseDuringTheDelayAndTrueAfterIt)
 {
     AutoRig rig;
@@ -115,7 +115,7 @@ TEST(AnalogAutoPolicy, IsFalseDuringTheDelayAndTrueAfterIt)
     EXPECT_TRUE(rig.policy.mayAutoEnable(kReady));
 }
 
-// uses-cert: stamp GOLD A4EC-EB38-1B77-6613
+// uses-cert: stamp GOLD 33ED-FECE-4F91-8B7D
 TEST(AnalogAutoPolicy, ALaterMarkKeepsTheFirstTime)
 {
     AutoRig rig;
@@ -126,7 +126,7 @@ TEST(AnalogAutoPolicy, ALaterMarkKeepsTheFirstTime)
     EXPECT_TRUE(rig.policy.mayAutoEnable(kReady));
 }
 
-// uses-cert: stamp GOLD 72E6-72E9-9AB4-B188
+// uses-cert: stamp GOLD D46D-E159-2EAA-AE89
 TEST(AnalogAutoPolicy, AReadingOlderThanTheMarkIsRefused)
 {
     AutoRig rig;
@@ -137,7 +137,7 @@ TEST(AnalogAutoPolicy, AReadingOlderThanTheMarkIsRefused)
 }
 
 /// Further back than the delay: a distance is not an elapsed time.
-// uses-cert: stamp GOLD 91DD-6BC8-5030-B38E
+// uses-cert: stamp GOLD 0954-B604-542F-4882
 TEST(AnalogAutoPolicy, AReadingFarOlderThanTheMarkIsRefused)
 {
     AutoRig rig;
@@ -147,7 +147,7 @@ TEST(AnalogAutoPolicy, AReadingFarOlderThanTheMarkIsRefused)
         kBoot - power::kAnalogAutoDelay - kOneMs));
 }
 
-// uses-cert: stamp GOLD 44DE-D2C0-920E-D0E3
+// uses-cert: stamp GOLD 371F-40DD-8971-CC6C
 TEST(AnalogAutoPolicy, StaysAllowedAtAnyLaterReadingOfTheClock)
 {
     AutoRig rig;
@@ -160,7 +160,7 @@ TEST(AnalogAutoPolicy, StaysAllowedAtAnyLaterReadingOfTheClock)
         kBoot + platform_test::kTurnOf32Bits + kOneMs));
 }
 
-// uses-cert: stamp GOLD 2E35-5BFC-92CB-E961
+// uses-cert: stamp GOLD 69C9-064F-29B8-C8CA
 TEST(AnalogAutoPolicy, IsFalseWithThePreferenceOff)
 {
     AutoRig rig;
@@ -170,7 +170,7 @@ TEST(AnalogAutoPolicy, IsFalseWithThePreferenceOff)
     EXPECT_FALSE(rig.policy.mayAutoEnable(kReady));
 }
 
-// uses-cert: stamp GOLD 2F8F-ED55-3750-03AF
+// uses-cert: stamp GOLD 519A-9B85-1EBD-45A5
 TEST(AnalogAutoPolicy, IsFalseWithUnsafeCharge)
 {
     AutoRig rig{kBootFailed};
@@ -179,7 +179,7 @@ TEST(AnalogAutoPolicy, IsFalseWithUnsafeCharge)
     EXPECT_FALSE(rig.policy.mayAutoEnable(kReady));
 }
 
-// uses-cert: stamp GOLD 0A2E-E86A-3242-A920
+// uses-cert: stamp GOLD 38B2-8321-C120-F7F5
 TEST(AnalogAutoPolicy, IsFalseWithTheGuardInAlarm)
 {
     AutoRig rig{kBootOk, GuardAction::GoToSafe};
@@ -188,7 +188,7 @@ TEST(AnalogAutoPolicy, IsFalseWithTheGuardInAlarm)
     EXPECT_FALSE(rig.policy.mayAutoEnable(kReady));
 }
 
-// uses-cert: stamp GOLD 3CF1-C3FE-9FF8-8DEA
+// uses-cert: stamp GOLD 7466-F2DF-96DC-A386
 TEST(AnalogAutoPolicy, IsFalseOnlyWhileAnOtaLocksTheGate)
 {
     AutoRig rig;
@@ -201,7 +201,7 @@ TEST(AnalogAutoPolicy, IsFalseOnlyWhileAnOtaLocksTheGate)
     EXPECT_TRUE(rig.policy.mayAutoEnable(kReady));
 }
 
-// uses-cert: stamp GOLD 1C79-78CD-42E1-43E9
+// uses-cert: stamp GOLD 476A-CFFD-7708-DF82
 TEST(PresetToken, IsNothingWhenThePolicySaysNo)
 {
     AutoRig rig;
@@ -214,7 +214,7 @@ TEST(PresetToken, IsNothingWhenThePolicySaysNo)
         dispatcher.presetToken(rig.policy, PresetReason::Boot, kBoot));
 }
 
-// uses-cert: stamp GOLD D7D9-9A9D-8456-DC53
+// uses-cert: stamp GOLD 6DDF-BD88-4EE8-4CD8
 TEST(PresetToken, NamesItsReason)
 {
     AutoRig rig;
@@ -231,7 +231,7 @@ TEST(PresetToken, NamesItsReason)
               platform::CommandSource::Alarm);
 }
 
-// uses-cert: stamp GOLD DB7F-056D-0A5D-043B
+// uses-cert: stamp GOLD FAAE-B39B-E12A-8811
 TEST(PresetToken, AskingPowersNothing)
 {
     AutoRig rig;
@@ -245,7 +245,7 @@ TEST(PresetToken, AskingPowersNothing)
     EXPECT_TRUE(rig.domain.enable.calls().empty());
 }
 
-// uses-cert: stamp GOLD 41E5-010E-AFFF-D4A7
+// uses-cert: stamp GOLD FED1-C0CB-77F3-0133
 TEST(AnalogOrigin, IsUserPresetAfterTheBoot)
 {
     AutoRig rig;
@@ -254,7 +254,7 @@ TEST(AnalogOrigin, IsUserPresetAfterTheBoot)
     EXPECT_EQ(originAfter(rig, PresetReason::Boot), PowerOrigin::UserPreset);
 }
 
-// uses-cert: stamp GOLD B6C6-55D8-024F-A645
+// uses-cert: stamp GOLD B0B9-8FB2-CDDF-3709
 TEST(AnalogOrigin, IsAlarmForAnAlarm)
 {
     AutoRig rig;
@@ -263,7 +263,7 @@ TEST(AnalogOrigin, IsAlarmForAnAlarm)
     EXPECT_EQ(originAfter(rig, PresetReason::Alarm), PowerOrigin::Alarm);
 }
 
-// uses-cert: stamp GOLD 6E08-26F7-309E-BE4A
+// uses-cert: stamp GOLD AEF3-5F7C-22D8-CE1E
 TEST(AnalogOrigin, IsKeptByACommandThatPowersNothingNew)
 {
     AutoRig rig;
@@ -281,7 +281,7 @@ TEST(AnalogOrigin, IsKeptByACommandThatPowersNothingNew)
     EXPECT_EQ(rig.control.state(kReady).lastOrigin, PowerOrigin::Command);
 }
 
-// uses-cert: stamp GOLD CA8B-ED1D-6161-FE3D
+// uses-cert: stamp GOLD 26AD-496E-67F2-EC7E
 TEST(AnalogOrigin, StatusReportsThePreferenceAndTheNames)
 {
     const AutoRig rig;
@@ -298,7 +298,7 @@ TEST(AnalogOrigin, StatusReportsThePreferenceAndTheNames)
     EXPECT_STREQ(power::textOf(AutoPreference::On), "on");
 }
 
-// uses-cert: stamp GOLD 8B15-6168-87A5-7A69
+// uses-cert: stamp GOLD 9BD7-FCC4-0A32-03D0
 TEST(BootPreset, APersonsOffDuringTheBootCancelsIt)
 {
     AutoRig rig;
@@ -310,7 +310,7 @@ TEST(BootPreset, APersonsOffDuringTheBootCancelsIt)
         rig.policy, PresetReason::Boot, kReady));
 }
 
-// uses-cert: stamp GOLD E5F7-7937-A16A-BD9C
+// uses-cert: stamp GOLD D2CB-9794-423F-1CDF
 TEST(BootPreset, ATokenTakenBeforeTheOffIsRefused)
 {
     AutoRig rig;
@@ -327,7 +327,7 @@ TEST(BootPreset, ATokenTakenBeforeTheOffIsRefused)
     EXPECT_FALSE(rig.domain.rails.analogEnabled());
 }
 
-// uses-cert: stamp GOLD 3C22-B48C-C110-E9CF
+// uses-cert: stamp GOLD 294F-B708-AEE9-9C16
 TEST(BootPreset, ActsOnlyOncePerBoot)
 {
     AutoRig rig;
@@ -337,7 +337,7 @@ TEST(BootPreset, ActsOnlyOncePerBoot)
     EXPECT_FALSE(rig.policy.mayAutoEnable(kReady));
 }
 
-// uses-cert: stamp GOLD 7899-6B95-ECCE-2E60
+// uses-cert: stamp GOLD F1FB-3E8D-CCE3-7D60
 TEST(BootPreset, AlarmsStillPowerOnAfterAPersonsOff)
 {
     AutoRig rig;
@@ -348,7 +348,7 @@ TEST(BootPreset, AlarmsStillPowerOnAfterAPersonsOff)
     EXPECT_EQ(originAfter(rig, PresetReason::Alarm), PowerOrigin::Alarm);
 }
 
-// uses-cert: stamp GOLD 4207-8086-4C3B-4ED1
+// uses-cert: stamp GOLD E16C-451A-FFD4-BBC2
 TEST(BootPreset, APersonMayStillPowerOnAfterTheOff)
 {
     AutoRig rig;
@@ -357,7 +357,7 @@ TEST(BootPreset, APersonMayStillPowerOnAfterTheOff)
     EXPECT_TRUE(rig.control.turnOn(command(), kReady).has_value());
 }
 
-// uses-cert: stamp GOLD 38C5-594F-8D2B-8E20
+// uses-cert: stamp GOLD 0AF2-095E-D4DB-B6CE
 TEST(BootPreset, APresetThatFailsMayBeTriedAgain)
 {
     AutoRig rig;

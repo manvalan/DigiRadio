@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7452-425C-D6E6-EF1D
+// uses-cert: stamp-file GOLD 8225-6CF2-8BF7-78D5
 /// @file
 /// Plan of one safeload of the ADAU1452.
 
@@ -6,20 +6,20 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD ABB3-AED8-407C-0D48
+// uses-cert: stamp GOLD 14FD-32AC-95B2-F3DB
 std::span<const CellWrite> SafeloadPlan::writes() const
 {
     return std::span{cells_}.first(size_);
 }
 
-// uses-cert: stamp GOLD A98C-7282-2BF9-2666
+// uses-cert: stamp GOLD 77CA-03DC-A2DA-F318
 void SafeloadPlan::add(std::uint16_t address, std::int32_t value)
 {
     cells_[size_] = CellWrite{address, value};
     ++size_;
 }
 
-// uses-cert: stamp GOLD 7018-B26A-0243-F5D8
+// uses-cert: stamp GOLD 3DE1-E28F-FA2E-29D4
 std::expected<SafeloadPlan, DspError> planSafeload(
     std::uint16_t target, std::span<const std::int32_t> words)
 {
@@ -36,7 +36,7 @@ std::expected<SafeloadPlan, DspError> planSafeload(
     return plan;
 }
 
-// uses-cert: stamp GOLD D71B-83DC-5168-E65A
+// uses-cert: stamp GOLD B0F3-04A5-AFA2-C2A2
 std::array<std::uint8_t, kCellBytes> cellBytes(std::int32_t value)
 {
     const auto bits = static_cast<std::uint32_t>(value);
@@ -49,7 +49,7 @@ std::array<std::uint8_t, kCellBytes> cellBytes(std::int32_t value)
     return bytes;
 }
 
-// uses-cert: stamp GOLD 6AAF-513E-8BB6-152E
+// uses-cert: stamp GOLD 1AFC-4B8B-5647-05FD
 std::int32_t cellValue(const std::array<std::uint8_t, kCellBytes>& bytes)
 {
     std::uint32_t bits = 0;

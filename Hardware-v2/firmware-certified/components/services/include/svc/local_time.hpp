@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C86A-2D08-684C-0970
+// uses-cert: stamp-file GOLD EE69-284E-1707-CA7A
 /// @file
 /// A moment of the week, already in local time.
 #pragma once
@@ -22,7 +22,7 @@ enum class Weekday : std::uint8_t {
 };
 
 /// Hours a day can have.
-// uses-cert: stamp GOLD 319E-D56B-2482-75A2
+// uses-cert: stamp GOLD 7B02-4E5F-6F38-5397
 struct HourRange {
     /// The first hour.
     static constexpr int kMin = 0;
@@ -31,7 +31,7 @@ struct HourRange {
 };
 
 /// Minutes an hour can have.
-// uses-cert: stamp GOLD 25D3-710E-5116-398F
+// uses-cert: stamp GOLD CF99-C7E5-0C15-D3E4
 struct MinuteRange {
     /// The first minute.
     static constexpr int kMin = 0;
@@ -46,7 +46,7 @@ using HourOfDay = core::Bounded<int, HourRange>;
 using MinuteOfHour = core::Bounded<int, MinuteRange>;
 
 /// Day of the week, hour and minute of the local clock.
-// uses-cert: stamp GOLD AA89-3D91-08B8-5ED3
+// uses-cert: stamp GOLD D330-8C63-56BF-7677
 struct LocalTime {
     /// Day of the week.
     Weekday weekday;

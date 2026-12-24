@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 692D-4BB3-A2FB-3C2E
+// uses-cert: stamp-file GOLD 9D1A-11CF-119C-5D1A
 /// @file
 /// A power monitor over a fake charger, gauge and alert line, shared by the
 /// tests of the monitor.
@@ -22,7 +22,7 @@
 namespace power_test {
 
 /// The fake buses and alert line a monitor watches.
-// uses-cert: stamp GOLD 2157-A103-13B1-7C7B
+// uses-cert: stamp GOLD 69A5-0978-9828-DAE7
 struct FakeBoard {
     /// Bus of the charger.
     power_test::RecordingI2cBus bus;
@@ -33,9 +33,9 @@ struct FakeBoard {
 };
 
 /// A monitor over a fake charger, gauge and alert line.
-// uses-cert: stamp GOLD A5C9-A560-98FE-878F
+// uses-cert: stamp GOLD 807F-A481-CCBE-EB4D
 struct MonitorRig : FakeBoard {
-    // uses-cert: stamp GOLD C275-441E-45AB-32E4
+    // uses-cert: stamp GOLD 2A99-313B-A4F9-11FF
     MonitorRig()
     {
         pin.setInputLevel(core::PinLevel::High);
@@ -46,7 +46,7 @@ struct MonitorRig : FakeBoard {
     }
 
     /// Puts a MAX17048 on the bus.
-    // uses-cert: stamp GOLD 1960-2F9C-DF79-1382
+    // uses-cert: stamp GOLD E2FD-FE9F-B62F-B8F6
     void addGauge()
     {
         gaugeWord(power::kRegVersion, {power_test::kVersionHighByte,
@@ -58,7 +58,7 @@ struct MonitorRig : FakeBoard {
     }
 
     /// Sets one gauge register.
-    // uses-cert: stamp GOLD 6640-CAFE-C31E-F77B
+    // uses-cert: stamp GOLD 51A7-2CF8-FCB4-53A7
     void gaugeWord(power::GaugeRegister reg, std::vector<std::uint8_t> bytes)
     {
         gaugeBus.setRegister(

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9452-9042-A9B9-69E8
+// uses-cert: stamp-file GOLD 9884-4A61-62D4-E241
 /// @file
 /// The bounded wait for a scan.
 
@@ -11,7 +11,7 @@ namespace boot_shell {
 namespace {
 
 /// Waits for the end of the scan of the turn, at most for the limit.
-// uses-cert: stamp GOLD 1EE8-7CB8-BD62-AE03
+// uses-cert: stamp GOLD 9ECE-FC6F-34D4-8DD3
 ScanProgress waitForEnd(IScanWatch& scan, const ScanTurn& turn,
                         TurnNumber number, core::Delay<core::ms> limit)
 {
@@ -24,7 +24,7 @@ ScanProgress waitForEnd(IScanWatch& scan, const ScanTurn& turn,
 }
 
 /// Stops the scan and takes its end, or records that it is owed.
-// uses-cert: stamp GOLD 9453-73F6-85D8-7793
+// uses-cert: stamp GOLD F29F-624D-0E2E-A622
 void drain(IScanWatch& scan, ScanTurn& turn, TurnNumber number)
 {
     scan.stop();
@@ -36,7 +36,7 @@ void drain(IScanWatch& scan, ScanTurn& turn, TurnNumber number)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 8EA9-3B40-7428-B9D3
+// uses-cert: stamp GOLD 1293-5F49-F5CF-8BB5
 ScanProgress awaitScan(IScanWatch& scan, ScanTurn& turn, TurnNumber number,
                        core::Delay<core::ms> limit)
 {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8604-05FE-58CF-4CBA
+// uses-cert: stamp-file GOLD 0D37-03AC-A004-C87F
 /// @file
 /// Strict parsing of a probe request.
 #include "platform/probe_request.hpp"
@@ -16,7 +16,7 @@ namespace platform {
 namespace {
 
 /// False for an empty text and for a number written with a leading zero.
-// uses-cert: stamp GOLD 74FF-2D19-FF6F-BFF0
+// uses-cert: stamp GOLD EBEB-0D52-F918-0C29
 bool hasCanonicalStart(std::string_view text)
 {
     return !text.empty() && (text.size() == 1 || text.front() != '0');
@@ -24,7 +24,7 @@ bool hasCanonicalStart(std::string_view text)
 
 /// Value of a canonical decimal text: one to kProbeMaxDigits digits, with
 /// no leading zero unless the text is just "0".
-// uses-cert: stamp GOLD B020-2B98-B91A-C04C
+// uses-cert: stamp GOLD F636-3E95-935E-2C7B
 std::optional<std::uint32_t> parseDecimal(std::string_view text)
 {
     if (text.size() > kProbeMaxDigits || !hasCanonicalStart(text)) {
@@ -41,7 +41,7 @@ std::optional<std::uint32_t> parseDecimal(std::string_view text)
 }
 
 /// The GPIO named by the text, when a probe may drive it.
-// uses-cert: stamp GOLD C3BB-630A-5935-0C09
+// uses-cert: stamp GOLD 42BB-731E-C2A4-93A1
 std::optional<core::GpioNumber> parseGpio(std::string_view text)
 {
     const auto value = parseDecimal(text);
@@ -58,7 +58,7 @@ std::optional<core::GpioNumber> parseGpio(std::string_view text)
 }
 
 /// The level named by the text, low or high.
-// uses-cert: stamp GOLD 322E-CD6A-8CF4-653C
+// uses-cert: stamp GOLD 14A4-B86F-36D1-33E8
 std::optional<core::PinLevel> parseLevel(std::string_view text)
 {
     const auto value = parseDecimal(text);
@@ -71,7 +71,7 @@ std::optional<core::PinLevel> parseLevel(std::string_view text)
 }
 
 /// The duration of a text that names a number of seconds in range.
-// uses-cert: stamp GOLD 6ED9-2E2F-15CA-326C
+// uses-cert: stamp GOLD 3266-8E85-690B-5064
 std::optional<ProbeDuration> parseDuration(std::string_view text)
 {
     const auto seconds = parseDecimal(text);
@@ -88,7 +88,7 @@ std::optional<ProbeDuration> parseDuration(std::string_view text)
 
 }  // namespace
 
-// uses-cert: stamp GOLD EE15-1E49-86B8-E287
+// uses-cert: stamp GOLD 3C51-C629-3907-ED99
 bool isProbeGpio(core::GpioNumber gpio) noexcept
 {
     return gpio != kPinEnableAnalog && gpio != kPinBootButton
@@ -96,7 +96,7 @@ bool isProbeGpio(core::GpioNumber gpio) noexcept
         != kProbeAllowedPins.end();
 }
 
-// uses-cert: stamp GOLD 2567-137F-72EF-B909
+// uses-cert: stamp GOLD D708-23E1-6CE2-D45E
 PlatformResult<ProbeRequest> ProbeRequest::parse(const ProbeFields& fields)
 {
     const auto gpio = parseGpio(fields.gpio);

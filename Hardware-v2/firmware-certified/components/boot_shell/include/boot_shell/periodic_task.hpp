@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BD19-5857-8B8C-D6A5
+// uses-cert: stamp-file GOLD B50C-EE39-DC96-B809
 /// @file
 /// A supervised task that does one piece of work once per period: it beats
 /// its heartbeat and ticks the work with the uptime of the period.
@@ -19,7 +19,7 @@ namespace boot_shell {
 
 /// Collaborators of the task, passed as one object. All of them must outlive
 /// the task.
-// uses-cert: stamp GOLD B1B0-87A6-B08E-9F2F
+// uses-cert: stamp GOLD E1B5-8E20-5A58-A932
 struct PeriodicParts {
     /// Work ticked at each period.
     core::IPeriodic& work;
@@ -34,7 +34,7 @@ struct PeriodicParts {
 };
 
 /// Identity, size and period of the task.
-// uses-cert: stamp GOLD BF41-5575-1283-95EF
+// uses-cert: stamp GOLD 8E52-5DAC-F5BE-0A01
 struct PeriodicPlan {
     /// Identity under which the task beats in the heartbeat monitor.
     boot::TaskId id;
@@ -50,7 +50,7 @@ struct PeriodicPlan {
 
 /// Runs the periodic loop as a task of the system. The loop ends only when
 /// its stop condition does; a task that ends parks itself, never returns.
-// uses-cert: stamp GOLD FFA0-2BC8-CBF8-7348
+// uses-cert: stamp GOLD E4B5-3B93-B162-FA8F
 class PeriodicTask final {
 public:
     /// Starts the task through the given seam, with the given collaborators.

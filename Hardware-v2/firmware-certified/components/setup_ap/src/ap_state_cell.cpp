@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 396A-1CE1-F246-F2F6
+// uses-cert: stamp-file GOLD A840-721E-8D21-98F3
 /// @file
 /// Atomic publication of the access point state.
 
@@ -6,20 +6,20 @@
 
 namespace setup_ap {
 
-// uses-cert: stamp GOLD 4F11-17F4-9C53-5127
+// uses-cert: stamp GOLD 0C7A-D013-547E-900D
 void ApStateCell::publish(ApState state, ApFault fault) noexcept
 {
     state_.store(state);
     fault_.store(fault);
 }
 
-// uses-cert: stamp GOLD 800B-4DF4-1EA4-E2D2
+// uses-cert: stamp GOLD 931F-7ECB-C7A2-5074
 ApState ApStateCell::state() const noexcept
 {
     return state_.load();
 }
 
-// uses-cert: stamp GOLD 0783-964B-E14B-ACE4
+// uses-cert: stamp GOLD 3FF2-1431-9D8B-4468
 ApFault ApStateCell::fault() const noexcept
 {
     return fault_.load();

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 67E7-FBF8-E580-8A80
+// uses-cert: stamp-file GOLD 8352-9EFE-B927-4DD0
 /// @file
 /// Hands U3 over to esp_flash and registers it, after the probe.
 #pragma once
@@ -12,11 +12,11 @@ namespace storage_shell {
 
 /// IFlashAttach for U3. Before the first attach the device that probed U3
 /// must be off the bus: the chip select has one owner at a time.
-// uses-cert: stamp GOLD D9AB-3038-4B02-FE60
+// uses-cert: stamp GOLD 0FC6-2F62-F674-D006
 class ExternalFlashAttach final : public storage::IFlashAttach {
 public:
     /// Uses the calls, which must outlive this object.
-    // uses-cert: stamp GOLD CFA2-126E-7DEF-F8A1
+    // uses-cert: stamp GOLD 73F1-64DF-C118-F87F
     explicit ExternalFlashAttach(IEspFlashApi& flash) noexcept
         : flash_{flash}
     {

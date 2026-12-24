@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E1C5-2488-07BB-7ECD
+// uses-cert: stamp-file GOLD 8816-BE45-B071-A989
 /// @file
 /// Choice between spinning and sleeping.
 
@@ -10,13 +10,13 @@
 
 namespace dsp_shell {
 
-// uses-cert: stamp GOLD 38BF-4DCF-142C-F894
+// uses-cert: stamp GOLD 6DE9-537F-3A22-F050
 void IdfDspDelay::waitMs(std::uint32_t milliseconds)
 {
     wait(core::convertTo<core::us>(core::Delay<core::ms>{milliseconds}));
 }
 
-// uses-cert: stamp GOLD A51C-44AB-6883-7682
+// uses-cert: stamp GOLD 91B0-12E5-0139-F1E5
 void IdfDspDelay::wait(core::Delay<core::us> time)
 {
     if (time < core::convertTo<core::us>(kBusyWaitBelow)) {

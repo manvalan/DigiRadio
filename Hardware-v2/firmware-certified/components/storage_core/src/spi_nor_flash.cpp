@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6247-55BC-C659-B3B0
+// uses-cert: stamp-file GOLD 80C5-DEDC-9B6B-5852
 /// @file
 /// SPI NOR flash driver: identity gate, commands and cooperative wait.
 #include "storage/spi_nor_flash.hpp"
@@ -13,7 +13,7 @@ namespace storage {
 namespace {
 
 /// Opcode followed by the address, most significant byte first.
-// uses-cert: stamp GOLD 831C-275B-7F9D-2308
+// uses-cert: stamp GOLD 49DC-DF4B-5529-100F
 std::array<std::uint8_t, kCommandBytes> commandAt(
     std::uint8_t opcode, std::uint32_t address) noexcept
 {
@@ -26,14 +26,14 @@ std::array<std::uint8_t, kCommandBytes> commandAt(
 }
 
 /// The failure of a call that the driver refuses.
-// uses-cert: stamp GOLD 64CF-E06F-71B8-EE7B
+// uses-cert: stamp GOLD A333-C3E1-8F3A-5974
 std::unexpected<platform::PlatformError> refused() noexcept
 {
     return std::unexpected{platform::PlatformError::BadArgument};
 }
 
 /// Fails with WriteProtected unless the status shows writing enabled.
-// uses-cert: stamp GOLD AA01-590F-7EB4-9FB5
+// uses-cert: stamp GOLD 20DE-BCB4-4FD0-8A35
 platform::PlatformStatus requireWriteEnabled(std::uint8_t status) noexcept
 {
     if ((status & kWelBit) == 0) {
@@ -43,7 +43,7 @@ platform::PlatformStatus requireWriteEnabled(std::uint8_t status) noexcept
 }
 
 /// Reads one page or less and fails with Driver unless it equals expected.
-// uses-cert: stamp GOLD 55B7-0BEE-FECF-5CD3
+// uses-cert: stamp GOLD 92E0-BF0B-2B95-51AA
 platform::PlatformStatus compareAt(SpiNorFlash& flash, std::uint32_t address,
                                    std::span<const std::uint8_t> expected)
 {
@@ -60,7 +60,7 @@ platform::PlatformStatus compareAt(SpiNorFlash& flash, std::uint32_t address,
 }
 
 /// Reads the flash back a pattern at a time and stops at the first failure.
-// uses-cert: stamp GOLD F716-4F1E-9ED9-F4DA
+// uses-cert: stamp GOLD 4074-F50B-B3EF-E062
 platform::PlatformStatus readBack(SpiNorFlash& flash,
                                   const ExpectedContent& expected)
 {
@@ -75,7 +75,7 @@ platform::PlatformStatus readBack(SpiNorFlash& flash,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 3500-C414-E20F-7240
+// uses-cert: stamp GOLD 313F-199D-C418-8B3D
 platform::PlatformStatus SpiNorFlash::identify(
     std::span<const FlashPart> accepted)
 {
@@ -98,7 +98,7 @@ platform::PlatformStatus SpiNorFlash::identify(
     return {};
 }
 
-// uses-cert: stamp GOLD FDFC-6FC3-E55D-5407
+// uses-cert: stamp GOLD EC6F-24B6-4A83-11DE
 platform::PlatformResult<std::size_t> SpiNorFlash::read(
     std::uint32_t address, std::span<std::uint8_t> out)
 {
@@ -118,7 +118,7 @@ platform::PlatformResult<std::size_t> SpiNorFlash::read(
     return out.size();
 }
 
-// uses-cert: stamp GOLD A7D1-32A2-C10B-306F
+// uses-cert: stamp GOLD 289D-473C-8E60-A8FC
 platform::PlatformStatus SpiNorFlash::programPage(
     std::uint32_t address, std::span<const std::uint8_t> data)
 {
@@ -135,7 +135,7 @@ platform::PlatformStatus SpiNorFlash::programPage(
                     {.address = address, .pattern = data, .repeats = 1});
 }
 
-// uses-cert: stamp GOLD 0770-4994-D30E-3A72
+// uses-cert: stamp GOLD 39AC-5419-A058-7479
 platform::PlatformStatus SpiNorFlash::eraseSector(std::uint32_t address)
 {
     if (address % kSectorBytes != 0 || !holds(address, kSectorBytes)) {
@@ -149,7 +149,7 @@ platform::PlatformStatus SpiNorFlash::eraseSector(std::uint32_t address)
                      .repeats = kSectorBytes / kPageBytes});
 }
 
-// uses-cert: stamp GOLD 28EA-8F9F-2929-4BC7
+// uses-cert: stamp GOLD F879-0706-0F28-BB05
 bool SpiNorFlash::holds(std::uint32_t address, std::size_t length) const
 {
     if (!part_) {
@@ -160,7 +160,7 @@ bool SpiNorFlash::holds(std::uint32_t address, std::size_t length) const
     return address <= size && length <= size - address;
 }
 
-// uses-cert: stamp GOLD 8781-39D5-3D66-B00F
+// uses-cert: stamp GOLD 5DB9-5DD5-B81B-4931
 platform::PlatformStatus SpiNorFlash::exchange(
     std::span<const std::uint8_t> out, std::span<std::uint8_t> in)
 {
@@ -174,7 +174,7 @@ platform::PlatformStatus SpiNorFlash::exchange(
     return {};
 }
 
-// uses-cert: stamp GOLD 7F03-941E-B3E6-DB69
+// uses-cert: stamp GOLD AA51-C175-7F36-5197
 platform::PlatformStatus SpiNorFlash::readChunk(
     std::uint32_t address, std::span<std::uint8_t> out)
 {
@@ -191,7 +191,7 @@ platform::PlatformStatus SpiNorFlash::readChunk(
     return sent;
 }
 
-// uses-cert: stamp GOLD 4679-C4E6-61D3-1869
+// uses-cert: stamp GOLD 6B49-9774-34A6-CD43
 platform::PlatformStatus SpiNorFlash::runWrite(
     std::span<const std::uint8_t> command, std::uint32_t timeoutMs,
     const ExpectedContent& expected)
@@ -209,7 +209,7 @@ platform::PlatformStatus SpiNorFlash::runWrite(
     return done;
 }
 
-// uses-cert: stamp GOLD 4777-F451-4781-7DEA
+// uses-cert: stamp GOLD B915-F29C-3EAE-1ECD
 platform::PlatformStatus SpiNorFlash::waitReady(std::uint32_t timeoutMs)
 {
     const std::uint32_t start = clock_.nowMs();
@@ -228,7 +228,7 @@ platform::PlatformStatus SpiNorFlash::waitReady(std::uint32_t timeoutMs)
     }
 }
 
-// uses-cert: stamp GOLD 61C9-4039-0151-D02D
+// uses-cert: stamp GOLD B9E1-2786-18A5-0570
 platform::PlatformResult<std::uint8_t> SpiNorFlash::readStatus()
 {
     const std::array<std::uint8_t, 2> out{kOpReadStatus, kDummyByte};

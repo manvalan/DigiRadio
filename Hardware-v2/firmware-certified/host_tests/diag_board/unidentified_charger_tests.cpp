@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9D5D-6A28-9D11-3147
+// uses-cert: stamp-file GOLD 5913-C767-88BD-EEA7
 /// @file
 /// Host tests of a charger that REG14 does not identify: nothing is written
 /// to it, its check fails with the exact reason, the charge is not kept and
@@ -33,7 +33,7 @@ constexpr power::ChargerRegister kPartRegister{
     power_test::kExpectedPartRegister};
 
 /// The power parts over one bus, as a start composes them.
-// uses-cert: stamp GOLD 414E-5EF8-EAF8-7EA2
+// uses-cert: stamp GOLD DCF8-4DED-3D16-2660
 struct Rig {
     power_test::RecordingI2cBus bus;
     power::Bq25896 charger{bus};
@@ -42,7 +42,7 @@ struct Rig {
     diag::ChargerCheck check{BatteryFitted::Yes};
 
     /// Configures the charger and tells the check how it went.
-    // uses-cert: stamp GOLD 4336-7244-1E63-A683
+    // uses-cert: stamp GOLD FEC0-0A92-B009-1140
     platform::PlatformResult<power::StartupReport> start()
     {
         const auto report = charger.configureSafeCharge(
@@ -53,7 +53,7 @@ struct Rig {
 };
 
 /// Reads of REG04 so far.
-// uses-cert: stamp GOLD B24E-D559-D892-1BDC
+// uses-cert: stamp GOLD CCDA-21F3-2D68-2F7E
 std::ptrdiff_t currentReads(const Rig& rig)
 {
     return std::ranges::count(rig.bus.reads(), power::kRegChargeCurrent);
@@ -61,7 +61,7 @@ std::ptrdiff_t currentReads(const Rig& rig)
 
 /// Expects a keeper that only repeats the error of the start-up: its tick
 /// never reads REG04, the first step towards charging.
-// uses-cert: stamp GOLD D5D9-1AFB-4436-9946
+// uses-cert: stamp GOLD 4684-66EF-C608-008D
 void expectKeeperStopped(
     Rig& rig, const platform::PlatformResult<power::StartupReport>& report)
 {
@@ -80,7 +80,7 @@ void expectKeeperStopped(
 }
 
 /// Expects that whatever was written only turned the charge off.
-// uses-cert: stamp GOLD 5F86-8F63-CB67-4872
+// uses-cert: stamp GOLD ABF5-02E0-91EF-5B6E
 void expectOnlyChargeOffWrites(const Rig& rig)
 {
     for (const auto& write : rig.bus.writes()) {
@@ -90,7 +90,7 @@ void expectOnlyChargeOffWrites(const Rig& rig)
 }
 
 /// Expects a refused "battery fitted: yes" and an accepted "no".
-// uses-cert: stamp GOLD A85D-3658-4AD1-4951
+// uses-cert: stamp GOLD AA57-25FD-0E9C-0FB2
 void expectNoBatteryDeclarable(Rig& rig)
 {
     rig.stored.value = BatteryFitted::No;
@@ -106,7 +106,7 @@ void expectNoBatteryDeclarable(Rig& rig)
 
 /// Runs start, keeper, poll and preference; expects the detail and not one
 /// write on the bus.
-// uses-cert: stamp GOLD DD97-C609-E730-647E
+// uses-cert: stamp GOLD 416D-A790-3E11-E327
 void expectUntouched(Rig& rig, const char* detail)
 {
     const auto report = rig.start();
@@ -120,7 +120,7 @@ void expectUntouched(Rig& rig, const char* detail)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 6CF1-35A0-B40D-02DE
+// uses-cert: stamp GOLD F52C-B68C-B558-4767
 TEST(UnidentifiedCharger, UnreadablePartNumberIsNeverWritten)
 {
     Rig rig;
@@ -130,7 +130,7 @@ TEST(UnidentifiedCharger, UnreadablePartNumberIsNeverWritten)
     expectUntouched(rig, "not_identified_read_charge_on");
 }
 
-// uses-cert: stamp GOLD 153D-1220-7CD0-D13B
+// uses-cert: stamp GOLD BC7E-DA65-C2CE-8753
 TEST(UnidentifiedCharger, AnotherPartNumberIsNeverWritten)
 {
     Rig rig;
@@ -139,7 +139,7 @@ TEST(UnidentifiedCharger, AnotherPartNumberIsNeverWritten)
     EXPECT_EQ(rig.charger.identity(), power::ChargerIdentity::OtherPart);
 }
 
-// uses-cert: stamp GOLD D48B-30BF-6D95-6EC9
+// uses-cert: stamp GOLD 4415-C7DD-20ED-F783
 TEST(UnidentifiedCharger, AnIdentifiedChargerTakesTheDeclaration)
 {
     Rig rig;
@@ -151,7 +151,7 @@ TEST(UnidentifiedCharger, AnIdentifiedChargerTakesTheDeclaration)
     EXPECT_EQ(rig.stored.source, platform::CommandSource::Http);
 }
 
-// uses-cert: stamp GOLD AFE4-B546-9876-682B
+// uses-cert: stamp GOLD 71A0-A9F4-1F05-F402
 TEST(UnidentifiedCharger, AClosedBusIsStillBusUnavailable)
 {
     Rig rig;
@@ -160,7 +160,7 @@ TEST(UnidentifiedCharger, AClosedBusIsStillBusUnavailable)
     expectUntouched(rig, "bus_unavailable");
 }
 
-// uses-cert: stamp GOLD 9E64-CF6D-F7D4-2A3A
+// uses-cert: stamp GOLD C361-B4B7-A11D-EDCB
 TEST(UnidentifiedCharger, ALaterReadOfREG14KeepsTheStartsVerdict)
 {
     Rig rig;
@@ -180,7 +180,7 @@ TEST(UnidentifiedCharger, ALaterReadOfREG14KeepsTheStartsVerdict)
     expectOnlyChargeOffWrites(rig);
 }
 
-// uses-cert: stamp GOLD 5FE1-7E64-DF75-A37E
+// uses-cert: stamp GOLD 2883-317E-6F6D-4ED7
 TEST(UnidentifiedCharger, ALaterConfigurationKeepsTheRefusal)
 {
     Rig rig;
@@ -192,7 +192,7 @@ TEST(UnidentifiedCharger, ALaterConfigurationKeepsTheRefusal)
     expectNoBatteryDeclarable(rig);
 }
 
-// uses-cert: stamp GOLD 6197-7E77-2E31-3957
+// uses-cert: stamp GOLD 03CE-6803-62D9-B7D0
 TEST(UnidentifiedCharger, ABatteryIsNotDeclarableBeforeTheStart)
 {
     Rig rig;

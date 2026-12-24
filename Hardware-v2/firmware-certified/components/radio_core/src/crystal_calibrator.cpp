@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 993B-EA8E-8351-D54C
+// uses-cert: stamp-file GOLD D1A5-8757-7096-138B
 /// @file
 /// The routing of the calibration commands.
 
@@ -9,7 +9,7 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 78E1-CB7F-80EB-1A4C
+// uses-cert: stamp GOLD 2F9F-DA4E-33DE-DB25
 CrystalCalibrator::CrystalCalibrator(RadioHardware& radio,
                                      const CalibrationParts& parts) noexcept
     : desk_(radio, parts.delay),
@@ -18,7 +18,7 @@ CrystalCalibrator::CrystalCalibrator(RadioHardware& radio,
 {
 }
 
-// uses-cert: stamp GOLD 6084-7510-F6CC-6A91
+// uses-cert: stamp GOLD 8D97-CA2C-E999-3677
 CalibrationOutcome CrystalCalibrator::run(
     const command::Calibration& request)
 {

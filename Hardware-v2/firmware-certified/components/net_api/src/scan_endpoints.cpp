@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9D8C-B6C1-7FDD-8EEE
+// uses-cert: stamp-file GOLD F185-A8FD-3E7A-D06C
 /// @file
 /// The scan routes: gate, body, one call of the port, answer.
 
@@ -20,7 +20,7 @@ constexpr Route kScanRoute{boot::HttpMethod::Post,
                            commands::CommandId::RadioControl};
 
 /// The answer to a refused band scan body.
-// uses-cert: stamp GOLD 09BE-D896-1EBC-C82F
+// uses-cert: stamp GOLD A788-55A3-2A10-3162
 boot::HttpResponse bandRefusal(ApiError error)
 {
     if (error == ApiError::OutOfRange) {
@@ -32,7 +32,7 @@ boot::HttpResponse bandRefusal(ApiError error)
 
 }  // namespace
 
-// uses-cert: stamp GOLD C01F-C2F9-CCC7-9107
+// uses-cert: stamp GOLD 4F75-0124-5F4B-6C6C
 std::expected<ScanRequest, boot::HttpResponse> StationScanEndpoint::requestOf(
     const boot::HttpRequest& request) const
 {
@@ -47,14 +47,14 @@ std::expected<ScanRequest, boot::HttpResponse> StationScanEndpoint::requestOf(
     return *parsed;
 }
 
-// uses-cert: stamp GOLD 9909-0E9A-78A2-C163
+// uses-cert: stamp GOLD 0D62-EC7B-7394-25D1
 std::optional<boot::HttpResponse> StationScanEndpoint::refusal(
     const boot::HttpRequest& request) const
 {
     return refusalIn(requestOf(request));
 }
 
-// uses-cert: stamp GOLD 297E-17AF-1177-AD2E
+// uses-cert: stamp GOLD 9532-EFD3-9604-979D
 boot::HttpResponse StationScanEndpoint::complete(
     const boot::HttpRequest& request)
 {
@@ -69,7 +69,7 @@ boot::HttpResponse StationScanEndpoint::complete(
     return okResponse(serializeScanOutcome(*outcome));
 }
 
-// uses-cert: stamp GOLD ACB2-5D20-AE7A-2CC2
+// uses-cert: stamp GOLD 39A1-FC47-B011-B995
 std::expected<TunerBand, boot::HttpResponse> BandScanEndpoint::bandOf(
     const boot::HttpRequest& request) const
 {
@@ -83,14 +83,14 @@ std::expected<TunerBand, boot::HttpResponse> BandScanEndpoint::bandOf(
     return *band;
 }
 
-// uses-cert: stamp GOLD B7ED-CB7A-6624-ACA8
+// uses-cert: stamp GOLD B6D6-0636-D38E-4587
 std::optional<boot::HttpResponse> BandScanEndpoint::refusal(
     const boot::HttpRequest& request) const
 {
     return refusalIn(bandOf(request));
 }
 
-// uses-cert: stamp GOLD 1FFD-AF75-95C6-BD3D
+// uses-cert: stamp GOLD 2B2B-410E-AD15-4EFB
 boot::HttpResponse BandScanEndpoint::complete(const boot::HttpRequest& request)
 {
     const auto band = bandOf(request);

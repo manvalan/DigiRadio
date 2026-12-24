@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F5B4-18E3-858B-39DA
+// uses-cert: stamp-file GOLD 251A-69C4-169F-4444
 /// @file
 /// Tests of the adapters between the ports of the services.
 #include <gtest/gtest.h>
@@ -19,7 +19,7 @@ using svc::SourceResumeError;
 using test_time::at;
 
 /// The adapters over the wired rig.
-// uses-cert: stamp GOLD FA59-BE7D-A8A0-D97A
+// uses-cert: stamp GOLD 2DC0-D93A-D4B4-10D5
 class AdaptersFixture : public ::testing::Test {
 protected:
     compose_test::ListeningRig rig_;
@@ -29,7 +29,7 @@ protected:
 }  // namespace
 
 /// The selector reads the volume the listener chose.
-// uses-cert: stamp GOLD DCE8-7F62-98ED-5E8C
+// uses-cert: stamp GOLD 3F01-7E37-020A-F294
 TEST_F(AdaptersFixture, ChosenVolumeIsTheRememberedOne)
 {
     ASSERT_TRUE(rig_.memory.chooseVolume(kChosenVolume, at(kAtBoot)));
@@ -38,7 +38,7 @@ TEST_F(AdaptersFixture, ChosenVolumeIsTheRememberedOne)
 }
 
 /// The restore and the selector see the same supply.
-// uses-cert: stamp GOLD A9C4-ED55-AE0B-B2DA
+// uses-cert: stamp GOLD ABBE-74E6-3550-B292
 TEST_F(AdaptersFixture, CycleViewFollowsTheStatus)
 {
     EXPECT_FALSE(rig_.cycle.analogOn());
@@ -49,7 +49,7 @@ TEST_F(AdaptersFixture, CycleViewFollowsTheStatus)
 }
 
 /// A source with no hardware role stays Unavailable, so another is taken.
-// uses-cert: stamp GOLD EEC3-6163-F788-108E
+// uses-cert: stamp GOLD E814-03CF-E54D-A78E
 TEST_F(AdaptersFixture, UnavailableSourceIsKeptUnavailable)
 {
     const auto selected = rig_.source.select(AudioSource::Bluetooth);
@@ -59,7 +59,7 @@ TEST_F(AdaptersFixture, UnavailableSourceIsKeptUnavailable)
 }
 
 /// Every other refusal may be tried again.
-// uses-cert: stamp GOLD 0572-1545-4386-D4D3
+// uses-cert: stamp GOLD F73A-8422-2D1C-EDB0
 TEST_F(AdaptersFixture, OtherRefusalsAreFailures)
 {
     const auto selected = rig_.source.select(AudioSource::Dab);
@@ -69,7 +69,7 @@ TEST_F(AdaptersFixture, OtherRefusalsAreFailures)
 }
 
 /// Sync writes again what a power-on lost, when the memory agrees.
-// uses-cert: stamp GOLD 2AD8-57B9-9452-130C
+// uses-cert: stamp GOLD 7AF8-53FC-9388-9704
 TEST_F(AdaptersFixture, SyncRoutesTheRememberedSource)
 {
     rig_.board.analog_.on = true;
@@ -80,7 +80,7 @@ TEST_F(AdaptersFixture, SyncRoutesTheRememberedSource)
 }
 
 /// It never routes a source the listener did not leave: select follows.
-// uses-cert: stamp GOLD 1AE4-3D11-C074-40E9
+// uses-cert: stamp GOLD 4BDC-4511-9BE9-F7C5
 TEST_F(AdaptersFixture, SyncLeavesAnotherSourceToSelect)
 {
     rig_.board.analog_.on = true;
@@ -92,7 +92,7 @@ TEST_F(AdaptersFixture, SyncLeavesAnotherSourceToSelect)
 }
 
 /// The ledger remembers a standby until leave.
-// uses-cert: stamp GOLD 8693-BAA7-D78A-CA99
+// uses-cert: stamp GOLD 0EB0-A484-E714-FD72
 TEST_F(AdaptersFixture, LedgerFollowsEnterAndLeave)
 {
     rig_.board.analog_.on = true;
@@ -105,7 +105,7 @@ TEST_F(AdaptersFixture, LedgerFollowsEnterAndLeave)
 }
 
 /// A refused standby is not held.
-// uses-cert: stamp GOLD 2404-BB03-40A6-796C
+// uses-cert: stamp GOLD F9B3-657C-B047-3A9A
 TEST_F(AdaptersFixture, LedgerIgnoresARefusedStandby)
 {
     EXPECT_FALSE(ledger_.enter());
@@ -114,7 +114,7 @@ TEST_F(AdaptersFixture, LedgerIgnoresARefusedStandby)
 }
 
 /// A new power-on of the DSP has undone the standby.
-// uses-cert: stamp GOLD F3BA-FAC6-5936-B223
+// uses-cert: stamp GOLD ABA0-5B95-F319-3B35
 TEST_F(AdaptersFixture, LedgerForgetsAtANewPowerCycle)
 {
     rig_.board.analog_.on = true;

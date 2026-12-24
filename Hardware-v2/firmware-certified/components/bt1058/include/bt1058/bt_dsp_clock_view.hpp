@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B185-A6F0-940E-E498
+// uses-cert: stamp-file GOLD 7869-61A8-359E-0D6E
 /// @file
 /// Whether the DSP gives the module its audio clock, only looked at.
 #pragma once
@@ -15,7 +15,7 @@ enum class DspClock {
 
 /// Read-only view of that clock. The settings of the module are aligned, and
 /// the module rebooted, only while it is Running.
-// uses-cert: stamp GOLD 232E-F640-32D9-37E7
+// uses-cert: stamp GOLD 409E-5C85-4B0C-8A6E
 class IBtDspClockView {
 public:
     /// Lets the concrete view release its resources.

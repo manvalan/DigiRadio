@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0229-AC98-D551-3500
+// uses-cert: stamp-file GOLD 9825-6EAC-A469-BA56
 /// @file
 /// IEspFlashApi over esp_flash on SPI3. The bus must be initialised.
 #pragma once
@@ -10,7 +10,7 @@
 namespace storage_shell {
 
 /// The device of U3 as ESP-IDF drives it.
-// uses-cert: stamp GOLD 1577-2E47-F8D8-0700
+// uses-cert: stamp GOLD 4E2C-F558-FF04-1BA5
 class IdfEspFlashApi final : public IEspFlashApi {
 public:
     [[nodiscard]] platform::PlatformStatus add(

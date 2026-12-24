@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6FC9-6D34-C054-02CF
+// uses-cert: stamp-file GOLD B39D-8826-5E53-0350
 /// @file
 /// What a fake port answers to a query.
 #pragma once
@@ -12,7 +12,7 @@ namespace api_test {
 
 /// The failure when the test chose one, the value otherwise.
 template <typename View>
-// uses-cert: stamp GOLD 5B09-2D1F-C3EB-4F86
+// uses-cert: stamp GOLD EED6-DE40-87C7-91C3
 std::expected<View, api::PortFailure> answerOf(
     const std::optional<api::PortFailure>& failure, const View& view)
 {

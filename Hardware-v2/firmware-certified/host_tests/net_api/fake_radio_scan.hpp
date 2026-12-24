@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AEE8-0910-156C-E7E8
+// uses-cert: stamp-file GOLD 7A77-D9F6-3172-80CE
 /// @file
 /// Fake of the scan port of the radio.
 #pragma once
@@ -12,7 +12,7 @@
 namespace api_test {
 
 /// What the scans were asked.
-// uses-cert: stamp GOLD EE70-3061-C306-561B
+// uses-cert: stamp GOLD C571-77DD-3EBC-2423
 struct ScanCalls {
     /// Every station search asked.
     std::vector<api::ScanRequest> searches;
@@ -23,7 +23,7 @@ struct ScanCalls {
 };
 
 /// Scans that record what they were asked and answer what the test chose.
-// uses-cert: stamp GOLD 62D4-758C-7C37-1B52
+// uses-cert: stamp GOLD 9696-E450-92FA-58CA
 class FakeRadioScan final : public api::IRadioScan {
 public:
     /// Failure every call answers, when set.
@@ -37,7 +37,7 @@ public:
 
     /// Records the search.
     [[nodiscard]] std::expected<api::ScanOutcome, api::PortFailure>
-    // uses-cert: stamp GOLD 0CD8-7626-D16B-5E4E
+    // uses-cert: stamp GOLD B9EB-A910-A19E-F229
     scanStation(const api::ScanRequest& request,
                 core::Delay<core::ms> within) override
     {
@@ -50,7 +50,7 @@ public:
     }
 
     /// Records the band.
-    // uses-cert: stamp GOLD E1F0-AEFF-4F3B-A58D
+    // uses-cert: stamp GOLD 2EBE-219C-DF53-AA7B
     [[nodiscard]] std::expected<api::BandScanView, api::PortFailure> scanBand(
         api::TunerBand band, core::Delay<core::ms> within) override
     {

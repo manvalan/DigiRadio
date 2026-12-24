@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F940-64B5-1F10-B7DE
+// uses-cert: stamp-file GOLD 5DB2-B1E6-CCAB-C4C1
 /// @file
 /// Reading of the client address.
 
@@ -13,7 +13,7 @@ namespace dsp {
 namespace {
 
 /// The number of one part: digits only, at most one byte.
-// uses-cert: stamp GOLD ED8C-D50A-E22C-31A9
+// uses-cert: stamp GOLD 1B9D-6E42-E638-1786
 std::optional<std::uint8_t> octetOf(std::string_view part)
 {
     std::uint8_t value = 0;
@@ -26,7 +26,7 @@ std::optional<std::uint8_t> octetOf(std::string_view part)
 }
 
 /// The four numbers between the dots.
-// uses-cert: stamp GOLD 295D-A9B9-F0C3-B7CB
+// uses-cert: stamp GOLD 3EF3-2431-4975-91F5
 std::optional<Ipv4Octets> octetsOf(std::string_view text)
 {
     Ipv4Octets octets{};
@@ -46,7 +46,7 @@ std::optional<Ipv4Octets> octetsOf(std::string_view text)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 1277-A293-4ECF-B81E
+// uses-cert: stamp GOLD C600-FD3A-EB10-849F
 std::optional<Ipv4Address> parseIpv4(std::string_view text)
 {
     const auto octets = octetsOf(text);

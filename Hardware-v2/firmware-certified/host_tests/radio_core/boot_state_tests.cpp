@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E419-7661-250F-86AF
+// uses-cert: stamp-file GOLD 87E3-93D3-DA4B-1413
 /// @file
 /// Host tests of the value that says where the boot of the chip stands.
 
@@ -7,7 +7,7 @@
 #include "radio/boot_state.hpp"
 
 /// A chip that was never booted is off.
-// uses-cert: stamp GOLD 4904-55D4-3ED4-368F
+// uses-cert: stamp GOLD 2BC9-08FE-5A4E-8EB2
 TEST(BootState, StartsOff)
 {
     const radio::BootState state;
@@ -17,7 +17,7 @@ TEST(BootState, StartsOff)
 }
 
 /// A booted state knows its band only.
-// uses-cert: stamp GOLD 485A-73DD-3C3D-C3E2
+// uses-cert: stamp GOLD F6DE-16ED-9BC6-15AA
 TEST(BootState, BootedKnowsItsBand)
 {
     const auto state = radio::BootState::booted(radio::Band::Dab);
@@ -27,7 +27,7 @@ TEST(BootState, BootedKnowsItsBand)
 }
 
 /// A failed state keeps the reason and is not booted.
-// uses-cert: stamp GOLD 9E09-8538-3B02-9C21
+// uses-cert: stamp GOLD D827-1463-C346-EF63
 TEST(BootState, FailedKeepsTheError)
 {
     const auto state =
@@ -38,7 +38,7 @@ TEST(BootState, FailedKeepsTheError)
 }
 
 /// While a boot runs, no band is booted.
-// uses-cert: stamp GOLD 4352-205F-B9E0-A58F
+// uses-cert: stamp GOLD EF17-2849-A6A8-F4D9
 TEST(BootState, BootingIsNotBooted)
 {
     const auto state = radio::BootState::booting();

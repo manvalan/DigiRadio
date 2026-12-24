@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B06B-DF5A-A1E1-9D98
+// uses-cert: stamp-file GOLD 9A82-4D32-5442-1CD6
 /// @file
 /// Executes SigmaStudio+ requests on the ADAU1452.
 
@@ -15,7 +15,7 @@ namespace dsp {
 namespace {
 
 /// The parameter words of the bytes, whose size is a whole number of cells.
-// uses-cert: stamp GOLD 2A63-D6CC-35DB-0984
+// uses-cert: stamp GOLD F56A-F45B-BCF7-008F
 std::vector<std::int32_t> wordsIn(std::span<const std::uint8_t> data)
 {
     std::vector<std::int32_t> words;
@@ -27,7 +27,7 @@ std::vector<std::int32_t> wordsIn(std::span<const std::uint8_t> data)
 }
 
 /// The transfers one write needs.
-// uses-cert: stamp GOLD 872D-4B70-EADE-DDA0
+// uses-cert: stamp GOLD DC81-C9B0-F919-8E2E
 std::vector<BusBlock> transfersOf(const SigmaWrite& write)
 {
     const AdauAddress first{write.address};
@@ -39,7 +39,7 @@ std::vector<BusBlock> transfersOf(const SigmaWrite& write)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 2E70-3F97-4671-9124
+// uses-cert: stamp GOLD 6A08-B526-9B65-7FC9
 std::expected<void, DspError> SigmaBridgeCore::execute(
     const SigmaRequest& request, BridgeScope scope)
 {
@@ -52,7 +52,7 @@ std::expected<void, DspError> SigmaBridgeCore::execute(
     });
 }
 
-// uses-cert: stamp GOLD 4E32-EBE8-BCD2-7E40
+// uses-cert: stamp GOLD 719A-8F44-543F-2712
 std::expected<void, DspError> SigmaBridgeCore::carryOut(
     const SigmaRead& read)
 {
@@ -66,7 +66,7 @@ std::expected<void, DspError> SigmaBridgeCore::carryOut(
 
 /// The origin is marked before the bus is used: a failed write may have
 /// changed the program. The wait follows even a failed write.
-// uses-cert: stamp GOLD 8DAE-E26C-CEA4-2D74
+// uses-cert: stamp GOLD 8FDA-8A5A-D91D-1267
 std::expected<void, DspError> SigmaBridgeCore::carryOut(
     const SigmaWrite& write)
 {
@@ -80,7 +80,7 @@ std::expected<void, DspError> SigmaBridgeCore::carryOut(
     return done;
 }
 
-// uses-cert: stamp GOLD 7016-BFB9-0477-7BF1
+// uses-cert: stamp GOLD C579-380C-1CAD-8404
 std::expected<void, DspError> SigmaBridgeCore::send(const SigmaWrite& write)
 {
     for (const BusBlock& block : transfersOf(write)) {
@@ -91,7 +91,7 @@ std::expected<void, DspError> SigmaBridgeCore::send(const SigmaWrite& write)
     return {};
 }
 
-// uses-cert: stamp GOLD A568-70B1-C05C-2640
+// uses-cert: stamp GOLD 7E8B-CD92-5B9F-7C2F
 std::expected<void, DspError> SigmaBridgeCore::sendBlock(
     const SigmaWrite& write, const BusBlock& block)
 {
@@ -106,7 +106,7 @@ std::expected<void, DspError> SigmaBridgeCore::sendBlock(
         });
 }
 
-// uses-cert: stamp GOLD 67D4-82B9-D721-083C
+// uses-cert: stamp GOLD 2790-C9EB-1538-BDF9
 std::expected<void, DspError> SigmaBridgeCore::readBlocks(
     AdauAddress first, std::span<std::uint8_t> out)
 {

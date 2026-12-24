@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 74FA-D13C-C4BD-5EE9
+// uses-cert: stamp-file GOLD 11ED-B029-2B95-B196
 /// @file
 /// Host tests of the quoting of JSON texts.
 
@@ -14,7 +14,7 @@
 namespace {
 
 /// True when the core recogniser accepts the text as one JSON value.
-// uses-cert: stamp GOLD C461-503F-7116-EA50
+// uses-cert: stamp GOLD 44FF-F0FC-C517-A027
 bool isJson(const std::string& text)
 {
     constexpr core::json::Limits kLimits{
@@ -25,7 +25,7 @@ bool isJson(const std::string& text)
 }
 
 /// The control characters are written as unicode escapes.
-// uses-cert: stamp GOLD 236E-625A-D3E6-C2A6
+// uses-cert: stamp GOLD 63FC-11FE-E736-0BDC
 TEST(QuoteJsonTextTest, EscapesTheControlCharacters)
 {
     EXPECT_EQ(boot::quoteJsonText(boot_test::kNulText), boot_test::kQuotedNul);
@@ -36,7 +36,7 @@ TEST(QuoteJsonTextTest, EscapesTheControlCharacters)
 }
 
 /// The quote and the backslash keep their short escapes.
-// uses-cert: stamp GOLD 8C13-4E8C-60B6-A5AD
+// uses-cert: stamp GOLD 079E-AFD0-CB66-E3D0
 TEST(QuoteJsonTextTest, KeepsTheEscapesOfQuoteAndBackslash)
 {
     EXPECT_EQ(boot::quoteJsonText("\""), boot_test::kQuotedQuote);
@@ -44,7 +44,7 @@ TEST(QuoteJsonTextTest, KeepsTheEscapesOfQuoteAndBackslash)
 }
 
 /// Ordinary text, UTF-8 included, is not changed.
-// uses-cert: stamp GOLD 7A62-98B6-F966-68F9
+// uses-cert: stamp GOLD D117-2880-67BF-006A
 TEST(QuoteJsonTextTest, LeavesPlainTextUnchanged)
 {
     EXPECT_EQ(boot::quoteJsonText(boot_test::kPlainText),
@@ -52,7 +52,7 @@ TEST(QuoteJsonTextTest, LeavesPlainTextUnchanged)
 }
 
 /// Every control character gives a text the JSON recogniser accepts.
-// uses-cert: stamp GOLD 5611-7F88-99FD-E746
+// uses-cert: stamp GOLD 34F6-3DE6-3F50-0368
 TEST(QuoteJsonTextTest, GivesValidJsonForEveryControlCharacter)
 {
     for (char symbol = 0; symbol < ' '; ++symbol) {
@@ -64,14 +64,14 @@ TEST(QuoteJsonTextTest, GivesValidJsonForEveryControlCharacter)
 }
 
 /// A null character written as an escape is valid JSON (RFC 8259).
-// uses-cert: stamp GOLD BA82-2682-1361-A3EF
+// uses-cert: stamp GOLD 8F5E-0A1A-152C-C7B8
 TEST(QuoteJsonTextTest, WritesANullCharacterTheCoreRecogniserAccepts)
 {
     EXPECT_TRUE(isJson(boot::quoteJsonText(boot_test::kNulText)));
 }
 
 /// A member with control characters keeps the whole object valid.
-// uses-cert: stamp GOLD D6A3-313F-1DC2-220F
+// uses-cert: stamp GOLD 5816-F589-EBC7-AECC
 TEST(QuoteJsonTextTest, KeepsAnObjectValidJson)
 {
     boot::JsonObjectBuilder object;

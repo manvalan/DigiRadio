@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A930-B3D3-EABA-EC7B
+// uses-cert: stamp-file GOLD D87A-6629-54A2-C684
 /// @file
 /// Host tests of the DAB services and of the refresh of the radio service.
 
@@ -29,7 +29,7 @@ constexpr radio::DabServiceRef kNoSuchComponent{
     radio_test::kFirstServiceId, radio_test::kComponentId};
 
 /// Tunes DAB and loads the list: the start of every service test.
-// uses-cert: stamp GOLD 18CC-8BEF-79B5-5704
+// uses-cert: stamp GOLD CD0A-A676-BE87-3478
 void prepare(ServiceRig& rig)
 {
     const radio::RadioCommand tune = radio::command::TuneDab{
@@ -41,7 +41,7 @@ void prepare(ServiceRig& rig)
 }
 
 /// The command failed for this reason.
-// uses-cert: stamp GOLD 856A-84D1-7305-6EBD
+// uses-cert: stamp GOLD 6965-99F0-7A63-BEBF
 void expectError(const radio::CommandStatus& status, radio::RadioError error)
 {
     ASSERT_FALSE(status.outcome.has_value());
@@ -51,7 +51,7 @@ void expectError(const radio::CommandStatus& status, radio::RadioError error)
 }  // namespace
 
 /// The list read is what services() hands out.
-// uses-cert: stamp GOLD 0FB9-070C-60B6-25E5
+// uses-cert: stamp GOLD C513-9230-FD22-AE00
 TEST(RadioServiceDab, LoadServicesKeepsTheList)
 {
     ServiceRig rig;
@@ -64,7 +64,7 @@ TEST(RadioServiceDab, LoadServicesKeepsTheList)
 
 /// An ensemble whose list does not fit one read shows as a failure in the
 /// health, not as an empty list.
-// uses-cert: stamp GOLD 074F-1E94-997E-AB2D
+// uses-cert: stamp GOLD 985F-188F-BE15-AC98
 TEST(RadioServiceDab, AListBeyondTheReadLimitIsAnError)
 {
     ServiceRig rig;
@@ -77,7 +77,7 @@ TEST(RadioServiceDab, AListBeyondTheReadLimitIsAnError)
 }
 
 /// Without a loaded list no service starts and no byte goes out.
-// uses-cert: stamp GOLD 9BBB-D012-8913-B2C7
+// uses-cert: stamp GOLD 8B80-D6EC-A723-DC0F
 TEST(RadioServiceDab, StartWithoutAListIsRefused)
 {
     ServiceRig rig;
@@ -89,7 +89,7 @@ TEST(RadioServiceDab, StartWithoutAListIsRefused)
 }
 
 /// Start, then stop what was started; a second stop has nothing to do.
-// uses-cert: stamp GOLD AD0C-D37C-0443-AFA9
+// uses-cert: stamp GOLD 7CCF-1C35-631F-1A8E
 TEST(RadioServiceDab, StartThenStop)
 {
     ServiceRig rig;
@@ -107,7 +107,7 @@ TEST(RadioServiceDab, StartThenStop)
 
 /// A service or component outside the list is refused: no byte goes out
 /// and what plays goes on.
-// uses-cert: stamp GOLD AF56-F625-9756-062A
+// uses-cert: stamp GOLD 2E34-9D22-57B1-EB82
 TEST(RadioServiceDab, StartingWhatIsNotListedIsRefused)
 {
     ServiceRig rig;
@@ -124,7 +124,7 @@ TEST(RadioServiceDab, StartingWhatIsNotListedIsRefused)
 }
 
 /// Starting a second service stops the one that plays first.
-// uses-cert: stamp GOLD 9C8E-911E-DAD3-122A
+// uses-cert: stamp GOLD 199C-AC49-D9AC-B629
 TEST(RadioServiceDab, StartStopsThePreviousService)
 {
     ServiceRig rig;
@@ -141,7 +141,7 @@ TEST(RadioServiceDab, StartStopsThePreviousService)
 }
 
 /// A new tune forgets the list and what was playing.
-// uses-cert: stamp GOLD EAED-5251-93C7-180A
+// uses-cert: stamp GOLD 83FA-0029-F31B-361C
 TEST(RadioServiceDab, RetuningForgetsTheService)
 {
     ServiceRig rig;
@@ -155,7 +155,7 @@ TEST(RadioServiceDab, RetuningForgetsTheService)
 }
 
 /// Losing the analog side drops the list.
-// uses-cert: stamp GOLD DFA2-151E-B08D-5F8E
+// uses-cert: stamp GOLD 05EF-8896-CDFC-EE6E
 TEST(RadioServiceDab, AnalogDroppingDropsTheList)
 {
     ServiceRig rig;
@@ -169,7 +169,7 @@ TEST(RadioServiceDab, AnalogDroppingDropsTheList)
 }
 
 /// The list is read by the refresh that finds it ready, not before.
-// uses-cert: stamp GOLD 1877-A113-4A3D-0FA1
+// uses-cert: stamp GOLD BA81-5AC7-93F4-CE89
 TEST(RadioServiceRefresh, ReadsTheListOnceTheChipHasIt)
 {
     ServiceRig rig;
@@ -188,7 +188,7 @@ TEST(RadioServiceRefresh, ReadsTheListOnceTheChipHasIt)
 }
 
 /// Refresh reads the signal of the running band again, and nothing else.
-// uses-cert: stamp GOLD 45CF-784B-12BE-7105
+// uses-cert: stamp GOLD D516-EF34-763A-939F
 TEST(RadioServiceRefresh, ReadsTheSignalOfTheBand)
 {
     ServiceRig rig;
@@ -203,7 +203,7 @@ TEST(RadioServiceRefresh, ReadsTheSignalOfTheBand)
 }
 
 /// The same on FM; the RDS has its own job.
-// uses-cert: stamp GOLD FB7B-9D4F-9A12-A649
+// uses-cert: stamp GOLD EC78-DBAC-4D38-65A7
 TEST(RadioServiceRefresh, ReadsTheFmSignal)
 {
     ServiceRig rig;
@@ -218,7 +218,7 @@ TEST(RadioServiceRefresh, ReadsTheFmSignal)
 
 /// With nothing booted there is nothing to read, and the last failure
 /// stays visible.
-// uses-cert: stamp GOLD E52B-0342-38F1-0FDC
+// uses-cert: stamp GOLD 1EB3-B4B7-FC2D-2F38
 TEST(RadioServiceRefresh, KeepsTheLastFailure)
 {
     ServiceRig rig;
@@ -232,7 +232,7 @@ TEST(RadioServiceRefresh, KeepsTheLastFailure)
 }
 
 /// Refresh is a chip command too.
-// uses-cert: stamp GOLD 4F9A-FE85-6085-BA13
+// uses-cert: stamp GOLD ADB5-6D9A-2045-B437
 TEST(RadioServiceRefresh, AnalogOffUsesNoBus)
 {
     ServiceRig rig;
@@ -243,7 +243,7 @@ TEST(RadioServiceRefresh, AnalogOffUsesNoBus)
 }
 
 /// health() is read by other tasks while the radio task works.
-// uses-cert: stamp GOLD 2A64-09D9-2CD0-2A87
+// uses-cert: stamp GOLD 9088-4D2F-BCD4-D8CD
 TEST(RadioServiceThreads, HealthIsReadWhileCommandsRun)
 {
     ServiceRig rig;
@@ -262,7 +262,7 @@ TEST(RadioServiceThreads, HealthIsReadWhileCommandsRun)
 }
 
 /// The capacitor of a command reaches the tune bytes of the chip.
-// uses-cert: stamp GOLD 74F3-D56E-A1DC-FF11
+// uses-cert: stamp GOLD 242A-239C-D379-EAA1
 TEST(RadioServiceDab, ATuneCommandCarriesTheAntennaCapacitor)
 {
     ServiceRig rig;
@@ -284,7 +284,7 @@ TEST(RadioServiceDab, ATuneCommandCarriesTheAntennaCapacitor)
 
 /// Booted on DAB and never asked for the services, a tune still gives the
 /// chip the frequency list before DAB_TUNE_FREQ.
-// uses-cert: stamp GOLD F205-3065-15F1-7565
+// uses-cert: stamp GOLD 6B03-B561-DC81-352C
 TEST(RadioServiceDab, ATuneAfterABootAloneSendsThePlanFirst)
 {
     ServiceRig rig;

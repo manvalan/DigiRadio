@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5EA1-F966-2F5E-A5FC
+// uses-cert: stamp-file GOLD 1400-B4EF-9B71-BA6F
 /// @file
 /// The sound wanted from the DSP program, and the changes one command makes
 /// to it.
@@ -19,7 +19,7 @@ namespace dsp {
 using EqStageSetting = std::optional<EqBandSetting>;
 
 /// Everything wanted that differs, or may differ, from the program.
-// uses-cert: stamp GOLD D5C4-27E9-ABEF-9823
+// uses-cert: stamp GOLD 53C0-6AA3-A20C-5E0A
 struct SoundSettings {
     /// One setting per stage of the EQ block.
     std::array<EqStageSetting, kEqStageCount> eq{};
@@ -27,21 +27,21 @@ struct SoundSettings {
 
 /// The bands of the app's audio profile: the stages from
 /// kEqFirstProfileStage on.
-// uses-cert: stamp GOLD 5A19-868E-FA7F-7580
+// uses-cert: stamp GOLD CAC3-F7E2-1718-7E87
 struct ProfileBands {
     /// Settings, in stage order.
     std::array<EqStageSetting, kEqProfileStages> stages{};
 };
 
 /// The bands the profile does not show: the stages from kEqFirstFreeStage on.
-// uses-cert: stamp GOLD D41F-942F-6DAC-E1C8
+// uses-cert: stamp GOLD CF42-DA47-6C2C-1F57
 struct FreeBands {
     /// Settings, in stage order.
     std::array<EqStageSetting, kEqFreeStages> stages{};
 };
 
 /// Every band that may be changed, so that all are adopted or none.
-// uses-cert: stamp GOLD 0F0F-610E-8A2B-918A
+// uses-cert: stamp GOLD 3D85-5E23-BEB5-10CF
 struct EqBands {
     /// The bands of the profile.
     ProfileBands profile{};

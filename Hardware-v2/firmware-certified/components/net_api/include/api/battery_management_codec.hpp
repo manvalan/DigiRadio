@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8F1B-4A64-9C16-25E2
+// uses-cert: stamp-file GOLD 5420-766F-1895-083B
 /// @file
 /// The members of GET /api/system/battery that the battery management adds:
 /// what feeds the charger and how it is limited, how the gauge is kept,

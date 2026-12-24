@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3CA6-A22C-7B16-7A30
+// uses-cert: stamp-file GOLD FD3F-F65C-9A59-FAF8
 /// @file
 /// The Bluetooth speaker as the board composes it.
 #include "bt_speaker_side.hpp"
@@ -9,7 +9,7 @@ namespace firmware {
 
 /// The adapters and the connection by itself share one saved speaker and one
 /// board of orders.
-// uses-cert: stamp GOLD 2CBA-3378-70C4-22C5
+// uses-cert: stamp GOLD 45CE-B535-E551-7F92
 BtSpeakerSide::BtSpeakerSide(const BtSpeakerParts& parts) noexcept
     : store(parts.nvs, boot_shell::kBluetoothNamespace),
       client(parts.mail.jobs, parts.clock, parts.delay),
@@ -21,13 +21,13 @@ BtSpeakerSide::BtSpeakerSide(const BtSpeakerParts& parts) noexcept
 {
 }
 
-// uses-cert: stamp GOLD 36E4-D128-9C18-7A12
+// uses-cert: stamp GOLD 7331-F866-3018-B366
 BtPorts BtSpeakerSide::ports() noexcept
 {
     return BtPorts{state, control, speakers, discovery};
 }
 
-// uses-cert: stamp GOLD BA0F-C33B-97D2-7A4D
+// uses-cert: stamp GOLD 8D69-CE65-10DA-45B5
 BtQueryRoutes::BtQueryRoutes(const BtPorts& ports,
                              const api::ICommandGate& gate) noexcept
     : status(ports.state, gate),
@@ -37,7 +37,7 @@ BtQueryRoutes::BtQueryRoutes(const BtPorts& ports,
 {
 }
 
-// uses-cert: stamp GOLD ED50-DD3E-9A67-2CAC
+// uses-cert: stamp GOLD 42F5-CE6A-8E69-C426
 BtCommandRoutes::BtCommandRoutes(api::IBluetoothControl& control,
                                  const api::ICommandGate& gate) noexcept
     : pair(control, gate, api::BtAction::Pair),
@@ -47,7 +47,7 @@ BtCommandRoutes::BtCommandRoutes(api::IBluetoothControl& control,
 {
 }
 
-// uses-cert: stamp GOLD EBEF-B041-4E3E-3872
+// uses-cert: stamp GOLD 65CF-1D89-F1FF-E0BE
 BtLongRoutes::BtLongRoutes(const BtPorts& ports,
                            const api::ICommandGate& gate) noexcept
     : enable(ports.control, gate, api::BtPower::On),
@@ -58,7 +58,7 @@ BtLongRoutes::BtLongRoutes(const BtPorts& ports,
 {
 }
 
-// uses-cert: stamp GOLD 6DDA-9971-121C-77E7
+// uses-cert: stamp GOLD 3B36-FCD9-34BC-74D3
 BtApiRoutes::BtApiRoutes(const BtPorts& ports,
                          const api::ICommandGate& gate) noexcept
     : queries(ports, gate),

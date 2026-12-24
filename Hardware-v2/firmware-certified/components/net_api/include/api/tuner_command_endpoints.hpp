@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1700-8BD5-FFF4-EAA1
+// uses-cert: stamp-file GOLD 898A-1AB6-1A64-4028
 /// @file
 /// The tuner endpoints that command the radio.
 #pragma once
@@ -17,11 +17,11 @@ namespace api {
 /// POST /api/tuner/tune: tunes and answers the state after it. With the
 /// analog side off it powers it on instead and answers 202 starting: the
 /// radio then resumes the frequency or the ensemble asked for.
-// uses-cert: stamp GOLD 4288-CB80-FA54-6A62
+// uses-cert: stamp GOLD 94FA-9427-8603-3B8C
 class TunerTuneEndpoint final : public boot::IEndpoint {
 public:
     /// Uses the ports and the gate, which must outlive the endpoint.
-    // uses-cert: stamp GOLD 6ED4-D28D-D9BB-D2FD
+    // uses-cert: stamp GOLD 5D2F-B0BB-96B9-2F99
     TunerTuneEndpoint(ITunerControl &tuner, const ICommandGate &gate,
         const ListenPorts &listen) noexcept
         : tuner_(tuner), gate_(gate), listen_(listen)
@@ -43,11 +43,11 @@ private:
 /// POST /api/tuner/play: plays a DAB service. With the analog side off it
 /// powers it on instead and answers 202 starting: the radio then resumes
 /// the last station.
-// uses-cert: stamp GOLD B9D9-E6FF-1D8E-106D
+// uses-cert: stamp GOLD AEBF-EF7E-3055-F05A
 class TunerPlayEndpoint final : public boot::IEndpoint {
 public:
     /// Uses the port and the gate, which must outlive the endpoint.
-    // uses-cert: stamp GOLD 50B9-AD1B-9E4D-22D3
+    // uses-cert: stamp GOLD C239-DDCE-DFF9-8FD8
     TunerPlayEndpoint(ITunerControl &tuner, const ICommandGate &gate,
         const ListenPorts &listen) noexcept
         : tuner_(tuner), gate_(gate), listen_(listen)
@@ -69,11 +69,11 @@ private:
 /// POST /api/tuner/seek, a long route: seeks an FM station within
 /// kSeekDeadline. No station by then is 409 tune_failed; a second long job
 /// is 409 busy.
-// uses-cert: stamp GOLD F37D-5268-DFCF-4361
+// uses-cert: stamp GOLD 198E-DBA1-EF12-2777
 class TunerSeekEndpoint final : public ILongEndpoint {
 public:
     /// Uses the port and the gate, which must outlive the endpoint.
-    // uses-cert: stamp GOLD D3F0-AC78-BB0A-4CA7
+    // uses-cert: stamp GOLD 1759-E5A0-CF9A-D305
     TunerSeekEndpoint(ITunerControl &tuner,
         const ICommandGate &gate) noexcept
         : tuner_(tuner), gate_(gate)

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AB52-E2D2-2997-5CBE
+// uses-cert: stamp-file GOLD 023F-7971-5014-99DB
 /// @file
 /// Host tests of the confirm cycle: it confirms only after one hour with the
 /// analog domain on, every check passed and the consent given; it rejects at
@@ -28,7 +28,7 @@ namespace {
 using test_time::at;
 
 /// Health of a board that is working, with the given uptime.
-// uses-cert: stamp GOLD 5DDB-8E3C-0D33-982D
+// uses-cert: stamp GOLD FC89-36D0-FC63-E3EF
 boot::HealthReport healthAt(core::Delay<core::ms> uptime)
 {
     boot::HealthReport report{};
@@ -43,11 +43,11 @@ boot::HealthReport healthAt(core::Delay<core::ms> uptime)
 }  // namespace
 
 /// Fixture with every source of the cycle, and a healthy board.
-// uses-cert: stamp GOLD A6E6-2AAF-8497-F992
+// uses-cert: stamp GOLD E971-631B-4A5B-4085
 class ConfirmCycleTest : public ::testing::Test {
 protected:
     /// The analog domain is on since the boot and the consent is given.
-    // uses-cert: stamp GOLD 3A79-77B1-B38D-2140
+    // uses-cert: stamp GOLD DF6B-E356-02F0-D25A
     ConfirmCycleTest()
     {
         conditions_.stability.record(boot::StableWrite::Recorded);
@@ -55,14 +55,14 @@ protected:
     }
 
     /// Sets the health the sources report, at the given uptime.
-    // uses-cert: stamp GOLD 314E-7B16-AA1B-1C16
+    // uses-cert: stamp GOLD 0F3C-5189-D6E4-1BAF
     void setHealthy(core::Delay<core::ms> uptime)
     {
         health_.setReport(healthAt(uptime));
     }
 
     /// Sets a board whose Wi-Fi link is down, at the given uptime.
-    // uses-cert: stamp GOLD 09D9-49FA-A808-6668
+    // uses-cert: stamp GOLD DC32-AEE5-35AF-2C56
     void setWifiDown(core::Delay<core::ms> uptime)
     {
         boot::HealthReport report = healthAt(uptime);
@@ -71,7 +71,7 @@ protected:
     }
 
     /// Sets a board with a supervised task that has stopped, at the uptime.
-    // uses-cert: stamp GOLD 6819-93DB-454C-AA95
+    // uses-cert: stamp GOLD A00E-6E65-85F8-0F11
     void setTaskStuck(core::Delay<core::ms> uptime)
     {
         boot::HealthReport report = healthAt(uptime);
@@ -80,14 +80,14 @@ protected:
     }
 
     /// Runs one cycle step at the given uptime.
-    // uses-cert: stamp GOLD 3954-C043-6E61-92AA
+    // uses-cert: stamp GOLD B5BC-33EF-7377-1EE7
     void stepAt(core::Delay<core::ms> now)
     {
         static_cast<void>(cycle().step(at(now)));
     }
 
     /// Cycle over the fixture's sources, with the approved window.
-    // uses-cert: stamp GOLD C9F1-5D15-4C74-DA9A
+    // uses-cert: stamp GOLD C833-F55E-7093-55BF
     boot::ConfirmCycle& cycle()
     {
         return *cycle_;
@@ -106,7 +106,7 @@ protected:
 };
 
 /// Before the stability window nothing is confirmed or rejected.
-// uses-cert: stamp GOLD E888-5BAC-6378-37E1
+// uses-cert: stamp GOLD 54C2-1762-8C49-26EE
 TEST_F(ConfirmCycleTest, BeforeTheWindowNothingHappens)
 {
     setHealthy(boot_test::kJustUnderOneHourMs);
@@ -117,7 +117,7 @@ TEST_F(ConfirmCycleTest, BeforeTheWindowNothingHappens)
 
 /// At the window, with every check passed and the board healthy, the image
 /// is confirmed.
-// uses-cert: stamp GOLD D869-D38E-9AB5-2AFE
+// uses-cert: stamp GOLD 3983-58ED-ACE3-D81A
 TEST_F(ConfirmCycleTest, HealthyBoardIsConfirmedAtTheWindow)
 {
     setHealthy(boot_test::kOneHourMs);
@@ -127,7 +127,7 @@ TEST_F(ConfirmCycleTest, HealthyBoardIsConfirmedAtTheWindow)
 }
 
 /// A window shorter than the approved one is raised to it.
-// uses-cert: stamp GOLD ACEF-31D2-4AD2-F791
+// uses-cert: stamp GOLD 698C-821E-426E-86AD
 TEST_F(ConfirmCycleTest, AShorterWindowIsRaisedToTheApprovedOne)
 {
     cycle_.emplace(
@@ -141,7 +141,7 @@ TEST_F(ConfirmCycleTest, AShorterWindowIsRaisedToTheApprovedOne)
 }
 
 /// Without Wi-Fi the image is never confirmed, however long it runs.
-// uses-cert: stamp GOLD 9093-F736-3DA1-D53C
+// uses-cert: stamp GOLD B0B4-2661-90DA-B746
 TEST_F(ConfirmCycleTest, WithoutWifiNothingIsConfirmed)
 {
     setWifiDown(boot_test::kOneHourMs);
@@ -153,7 +153,7 @@ TEST_F(ConfirmCycleTest, WithoutWifiNothingIsConfirmed)
 
 /// A check that is not passed at the window blocks the confirmation: a
 /// failed check rejects the image, a check that did not run waits.
-// uses-cert: stamp GOLD C09A-ADCE-94EB-F7A7
+// uses-cert: stamp GOLD ECA1-218D-A58E-914F
 TEST_F(ConfirmCycleTest, EveryCheckMustPassBeforeConfirmation)
 {
     for (const auto check : fixtures::kAllChecks) {
@@ -168,7 +168,7 @@ TEST_F(ConfirmCycleTest, EveryCheckMustPassBeforeConfirmation)
 }
 
 /// A failed check rejects the image at once, even before the window.
-// uses-cert: stamp GOLD CE30-CF69-8153-0A96
+// uses-cert: stamp GOLD F6F1-500A-A9A6-12A9
 TEST_F(ConfirmCycleTest, FailedCheckRejectsAtOnce)
 {
     boot::SelfTestReport report = fixtures::passedReport();
@@ -181,7 +181,7 @@ TEST_F(ConfirmCycleTest, FailedCheckRejectsAtOnce)
 }
 
 /// A stuck task rejects the image.
-// uses-cert: stamp GOLD 9B87-16F4-A9AF-B74C
+// uses-cert: stamp GOLD 0820-EEC2-BB35-F0A1
 TEST_F(ConfirmCycleTest, StuckTaskRejectsTheImage)
 {
     selfTest_.setReport(fixtures::passedReport());
@@ -192,7 +192,7 @@ TEST_F(ConfirmCycleTest, StuckTaskRejectsTheImage)
 }
 
 /// Once rejected, the cycle does not reject the same image again.
-// uses-cert: stamp GOLD 37F2-DB6B-9A2F-1128
+// uses-cert: stamp GOLD 4263-B322-699C-E3AB
 TEST_F(ConfirmCycleTest, RejectIsSentOnlyOnce)
 {
     selfTest_.setReport(fixtures::passedReport());
@@ -203,7 +203,7 @@ TEST_F(ConfirmCycleTest, RejectIsSentOnlyOnce)
 }
 
 /// Once confirmed, the cycle does not confirm the image again.
-// uses-cert: stamp GOLD E7FD-7065-875A-AB32
+// uses-cert: stamp GOLD 67DA-FCBC-3B96-006F
 TEST_F(ConfirmCycleTest, ConfirmIsSentOnlyOnce)
 {
     selfTest_.setReport(fixtures::passedReport());
@@ -214,7 +214,7 @@ TEST_F(ConfirmCycleTest, ConfirmIsSentOnlyOnce)
 }
 
 /// A failed confirmation is reported and retried on the next step.
-// uses-cert: stamp GOLD D116-392D-8CEE-C76B
+// uses-cert: stamp GOLD 9672-36F5-BCBC-5686
 TEST_F(ConfirmCycleTest, FailedConfirmIsReportedAndRetried)
 {
     selfTest_.setReport(fixtures::passedReport());
@@ -228,7 +228,7 @@ TEST_F(ConfirmCycleTest, FailedConfirmIsReportedAndRetried)
 
 /// A rejection that fails on a trial image, with no image to go back to, is
 /// reported once and is never tried again in this boot.
-// uses-cert: stamp GOLD 0BC6-1978-E131-3ED5
+// uses-cert: stamp GOLD 318E-9DCC-C049-CBF2
 TEST_F(ConfirmCycleTest, AFailedRejectIsTriedOnlyOnceInTheBoot)
 {
     boot::SelfTestReport report = fixtures::passedReport();
@@ -248,7 +248,7 @@ TEST_F(ConfirmCycleTest, AFailedRejectIsTriedOnlyOnceInTheBoot)
 
 /// After a failed rejection the image is not confirmed either, also when the
 /// fault goes away and every condition is met.
-// uses-cert: stamp GOLD 5F5A-EF13-5B56-4E40
+// uses-cert: stamp GOLD 58CB-3FB4-4EAE-063D
 TEST_F(ConfirmCycleTest, AfterAFailedRejectNothingIsConfirmed)
 {
     selfTest_.setReport(fixtures::passedReport());
@@ -262,7 +262,7 @@ TEST_F(ConfirmCycleTest, AfterAFailedRejectNothingIsConfirmed)
 
 /// On a trial image the rejection succeeds at the first attempt, and no
 /// failure is published.
-// uses-cert: stamp GOLD EFCA-B994-1E38-18D2
+// uses-cert: stamp GOLD 7F43-0BB2-B740-62DC
 TEST_F(ConfirmCycleTest, ARejectThatSucceedsPublishesNoFailure)
 {
     selfTest_.setReport(fixtures::passedReport());
@@ -274,7 +274,7 @@ TEST_F(ConfirmCycleTest, ARejectThatSucceedsPublishesNoFailure)
 
 /// The checks are read again once per recheck period, not at every confirm
 /// poll: a check that was NotRun before the window can change during it.
-// uses-cert: stamp GOLD 9022-EE4E-8EE0-F9BB
+// uses-cert: stamp GOLD EEBE-5907-A996-64AB
 TEST_F(ConfirmCycleTest, TheChecksAreRecheckedOncePerRecheckPeriod)
 {
     setHealthy(core::Delay<core::ms>{0});
@@ -288,11 +288,11 @@ TEST_F(ConfirmCycleTest, TheChecksAreRecheckedOncePerRecheckPeriod)
 }
 
 /// Fixture of the three conditions: a healthy board with nothing given yet.
-// uses-cert: stamp GOLD 5FB4-F797-ED12-ADB4
+// uses-cert: stamp GOLD 3D07-9789-C0E9-9BE2
 class ThreeConditionsTest : public ::testing::Test {
 protected:
     /// Every check passed and the board healthy.
-    // uses-cert: stamp GOLD 3044-043E-6394-F62C
+    // uses-cert: stamp GOLD DB0C-E018-373B-F869
     ThreeConditionsTest()
     {
         conditions_.stability.record(boot::StableWrite::Recorded);
@@ -301,7 +301,7 @@ protected:
     }
 
     /// Runs one step per confirm poll from the first instant up to the last.
-    // uses-cert: stamp GOLD 46C3-81EE-0E37-F03B
+    // uses-cert: stamp GOLD E1CB-EDA0-0F78-6E7A
     void runBetween(core::Delay<core::ms> first, core::Delay<core::ms> last)
     {
         for (auto now = first; now <= last; now = now + boot::kConfirmPoll) {
@@ -310,14 +310,14 @@ protected:
     }
 
     /// Confirmations the control received.
-    // uses-cert: stamp GOLD C007-AA8A-87A1-C7B4
+    // uses-cert: stamp GOLD 71E7-E505-CBDE-B541
     [[nodiscard]] std::size_t confirmations() const
     {
         return log_.countOf("control.confirm");
     }
 
     /// The status of a POST on the consent route with the body.
-    // uses-cert: stamp GOLD 4792-1E10-ADDA-4E8C
+    // uses-cert: stamp GOLD C117-3B35-4053-E485
     boot::HttpStatus post(const std::string& body)
     {
         boot::ConsentEndpoint endpoint{conditions_.consent,
@@ -340,7 +340,7 @@ protected:
 };
 
 /// Everything green for hours, without consent: never confirmed.
-// uses-cert: stamp GOLD A62E-84C6-7D40-5E67
+// uses-cert: stamp GOLD A569-0DFC-3520-F9EA
 TEST_F(ThreeConditionsTest, WithoutConsentNothingIsEverConfirmed)
 {
     conditions_.analog.powerOn();
@@ -351,7 +351,7 @@ TEST_F(ThreeConditionsTest, WithoutConsentNothingIsEverConfirmed)
 }
 
 /// Consent and the hour, with one check not passed: never confirmed.
-// uses-cert: stamp GOLD 8E5A-9AB3-B13B-60FC
+// uses-cert: stamp GOLD D0A2-57EE-6994-F4F3
 TEST_F(ThreeConditionsTest, AFailedCheckIsNeverConfirmed)
 {
     boot::SelfTestReport report = fixtures::passedReport();
@@ -365,7 +365,7 @@ TEST_F(ThreeConditionsTest, AFailedCheckIsNeverConfirmed)
 }
 
 /// Consent without the analog domain ever on: never confirmed.
-// uses-cert: stamp GOLD 4519-4607-A847-1BB2
+// uses-cert: stamp GOLD 3B53-9FAC-718D-842A
 TEST_F(ThreeConditionsTest, WithoutAnalogNothingIsConfirmed)
 {
     static_cast<void>(conditions_.consent.grant());
@@ -375,7 +375,7 @@ TEST_F(ThreeConditionsTest, WithoutAnalogNothingIsConfirmed)
 }
 
 /// One second short of the hour is not enough; the hour is, once.
-// uses-cert: stamp GOLD 6AF6-91D2-CD59-1636
+// uses-cert: stamp GOLD 95C2-90DC-2180-3177
 TEST_F(ThreeConditionsTest, TheHourWithConsentAndChecksConfirmsOnce)
 {
     conditions_.analog.powerOn();
@@ -388,7 +388,7 @@ TEST_F(ThreeConditionsTest, TheHourWithConsentAndChecksConfirmsOnce)
 }
 
 /// Going off at 3000 s starts the hour again when the domain returns.
-// uses-cert: stamp GOLD DE54-6317-2F5A-C438
+// uses-cert: stamp GOLD 6766-6755-6D20-5C17
 TEST_F(ThreeConditionsTest, GoingOffStartsTheHourAgain)
 {
     conditions_.analog.powerOn();
@@ -406,7 +406,7 @@ TEST_F(ThreeConditionsTest, GoingOffStartsTheHourAgain)
 }
 
 /// The hour completed without consent waits; the consent then confirms.
-// uses-cert: stamp GOLD C3BB-6DB0-BF69-ED50
+// uses-cert: stamp GOLD A098-27BA-267D-5270
 TEST_F(ThreeConditionsTest, ALateConsentConfirmsAMatureImage)
 {
     conditions_.analog.powerOn();
@@ -418,7 +418,7 @@ TEST_F(ThreeConditionsTest, ALateConsentConfirmsAMatureImage)
 }
 
 /// Before the hour the route refuses the consent and stores nothing.
-// uses-cert: stamp GOLD 651D-2311-530D-CC32
+// uses-cert: stamp GOLD 7122-07DC-26E6-BF6C
 TEST_F(ThreeConditionsTest, ConsentBeforeTheHourIsRefused)
 {
     conditions_.analog.powerOn();
@@ -428,7 +428,7 @@ TEST_F(ThreeConditionsTest, ConsentBeforeTheHourIsRefused)
 }
 
 /// At the hour with a check that did not pass the consent is refused.
-// uses-cert: stamp GOLD 8DE6-5490-EB52-8408
+// uses-cert: stamp GOLD 18EC-8CAA-013F-1D65
 TEST_F(ThreeConditionsTest, ConsentWithACheckNotPassedIsRefused)
 {
     constexpr auto kNotPassed = std::to_array(
@@ -445,7 +445,7 @@ TEST_F(ThreeConditionsTest, ConsentWithACheckNotPassedIsRefused)
 }
 
 /// The domain going off takes the readiness away.
-// uses-cert: stamp GOLD A006-48C1-ABBA-2FC5
+// uses-cert: stamp GOLD CB7D-5ADA-0207-8720
 TEST_F(ThreeConditionsTest, ConsentAfterTheDomainWentOffIsRefused)
 {
     conditions_.analog.powerOn();
@@ -457,7 +457,7 @@ TEST_F(ThreeConditionsTest, ConsentAfterTheDomainWentOffIsRefused)
 
 /// A consent given at a matured hour confirms at the next step; after that it
 /// cannot be taken back.
-// uses-cert: stamp GOLD 1896-A3BB-AE59-3601
+// uses-cert: stamp GOLD D5E2-F775-E6AA-5E93
 TEST_F(ThreeConditionsTest, AfterTheConfirmationAWithdrawalHasNoEffect)
 {
     conditions_.analog.powerOn();
@@ -472,7 +472,7 @@ TEST_F(ThreeConditionsTest, AfterTheConfirmationAWithdrawalHasNoEffect)
 
 /// A settled cycle still reads the analog domain: the window shown by the
 /// health card does not keep growing after the domain goes off.
-// uses-cert: stamp GOLD 12A6-F3BB-9BBC-E878
+// uses-cert: stamp GOLD D7E9-AD4C-EA43-F7B5
 TEST_F(ThreeConditionsTest, AfterTheConfirmationGoingOffDropsTheWindow)
 {
     conditions_.analog.powerOn();
@@ -486,7 +486,7 @@ TEST_F(ThreeConditionsTest, AfterTheConfirmationGoingOffDropsTheWindow)
 }
 
 /// Withdrawn before the next step, the consent confirms nothing.
-// uses-cert: stamp GOLD B404-6F9B-0A00-C93F
+// uses-cert: stamp GOLD E315-40FB-6C32-85E3
 TEST_F(ThreeConditionsTest, AWithdrawnConsentConfirmsNothing)
 {
     conditions_.analog.powerOn();
@@ -500,7 +500,7 @@ TEST_F(ThreeConditionsTest, AWithdrawnConsentConfirmsNothing)
 
 /// The step that reaches Ready asks the site, after its own decision: the yes
 /// is the consent the next step confirms with.
-// uses-cert: stamp GOLD 88DA-EE2E-DCEA-6ED3
+// uses-cert: stamp GOLD FDF6-535E-3578-5215
 TEST_F(ThreeConditionsTest, TheSiteAnswerCountsFromTheNextStep)
 {
     conditions_.analog.powerOn();

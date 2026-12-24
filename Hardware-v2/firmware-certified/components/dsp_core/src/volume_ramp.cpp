@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B3F4-A483-5C4A-6A40
+// uses-cert: stamp-file GOLD 0B16-9385-B61C-58E4
 /// @file
 /// Volume that moves in small steps on the ADAU1452.
 
@@ -15,7 +15,7 @@ namespace dsp {
 namespace {
 
 /// Linear 8.24 word of a volume; silence below the audible range.
-// uses-cert: stamp GOLD 489D-DF25-FD30-9CA0
+// uses-cert: stamp GOLD 6C46-CBCE-4A75-58BA
 std::expected<std::int32_t, DspError> volumeWord(double db)
 {
     if (db < kMinVolumeDb) {
@@ -26,7 +26,7 @@ std::expected<std::int32_t, DspError> volumeWord(double db)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 2E74-E8C6-14EE-1F34
+// uses-cert: stamp GOLD 5B7D-7853-A704-1886
 std::expected<void, DspError> VolumeRamp::setLoudness(
     LoudnessMode mode, const ChannelLevels& held)
 {
@@ -40,7 +40,7 @@ std::expected<void, DspError> VolumeRamp::setLoudness(
         });
 }
 
-// uses-cert: stamp GOLD 99D5-1BC7-C321-B5F0
+// uses-cert: stamp GOLD 34F7-22A8-F5E6-ADB0
 std::expected<void, DspError> VolumeRamp::rampTo(
     const ChannelLevels& from, double targetDb)
 {
@@ -62,7 +62,7 @@ std::expected<void, DspError> VolumeRamp::rampTo(
 
 // Uneven channels (a step cut short by a bus error) are both brought to the
 // lower of the two levels, so that none gets louder.
-// uses-cert: stamp GOLD 56E0-A4A2-9C3A-8894
+// uses-cert: stamp GOLD 24EB-67B0-F7F3-A569
 std::expected<void, DspError> VolumeRamp::balance(const ChannelLevels& from)
 {
     if (from.leftDb == from.rightDb) {
@@ -72,7 +72,7 @@ std::expected<void, DspError> VolumeRamp::balance(const ChannelLevels& from)
         .transform([this] { delay_.waitMs(kVolumeStepWaitMs); });
 }
 
-// uses-cert: stamp GOLD F6C1-58AF-B576-7E87
+// uses-cert: stamp GOLD 09BC-9DAE-753E-5CC9
 std::expected<void, DspError> VolumeRamp::writeStep(double db)
 {
     // With the loudness off the level cell keeps the word of the program.

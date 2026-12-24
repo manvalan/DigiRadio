@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D7C9-7255-767F-DC09
+// uses-cert: stamp-file GOLD 165C-4EA7-3895-F993
 /// @file
 /// Fakes of the Wi-Fi ports.
 #pragma once
@@ -14,7 +14,7 @@
 namespace api_test {
 
 /// What the credentials storage was asked.
-// uses-cert: stamp GOLD 2A3D-ACEA-7FD8-F412
+// uses-cert: stamp GOLD 1AF3-3165-002E-B008
 struct WifiStorageCalls {
     /// Stores asked.
     std::size_t stores = 0;
@@ -27,7 +27,7 @@ struct WifiStorageCalls {
 };
 
 /// Credentials storage that records what it was asked.
-// uses-cert: stamp GOLD 81F7-98D9-F3AA-1F9D
+// uses-cert: stamp GOLD 287D-6D20-3DF0-E691
 class FakeWifiSetup final : public api::IWifiSetup {
 public:
     /// Failure every call answers, when set.
@@ -36,7 +36,7 @@ public:
     WifiStorageCalls calls;
 
     /// Records the credentials.
-    // uses-cert: stamp GOLD 89D7-3438-4E6B-2529
+    // uses-cert: stamp GOLD 1430-BB6C-424E-DCB9
     [[nodiscard]] std::expected<void, api::PortFailure> store(
         const boot::WifiCredentials& credentials) override
     {
@@ -48,7 +48,7 @@ public:
     }
 
     /// Records the erasure.
-    // uses-cert: stamp GOLD 70CD-7F9B-B7AE-B713
+    // uses-cert: stamp GOLD EEE1-DCD5-5C6F-36A0
     [[nodiscard]] std::expected<void, api::PortFailure> forget() override
     {
         ++calls.forgets;
@@ -58,7 +58,7 @@ public:
 };
 
 /// A scan that answers the report or the failure the test chose.
-// uses-cert: stamp GOLD 32B5-1D96-7F1A-3FFD
+// uses-cert: stamp GOLD 7ED0-9564-02B6-CAC9
 class FakeWifiScan final : public api::IWifiScan {
 public:
     /// Failure the scan answers, when set.
@@ -69,7 +69,7 @@ public:
     std::vector<core::Delay<core::ms>> deadlines;
 
     /// The chosen answer.
-    // uses-cert: stamp GOLD 9E2A-004B-1DA1-DA9F
+    // uses-cert: stamp GOLD D72E-4D63-897E-BAC2
     [[nodiscard]] std::expected<api::WifiScanReport, api::PortFailure> scan(
         core::Delay<core::ms> within) override
     {

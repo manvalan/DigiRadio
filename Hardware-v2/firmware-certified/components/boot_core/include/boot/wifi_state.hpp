@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E930-31B5-F3D9-DDE1
+// uses-cert: stamp-file GOLD DE9B-7541-1F68-D6B0
 /// @file
 /// The Wi-Fi state that the health card names.
 #pragma once

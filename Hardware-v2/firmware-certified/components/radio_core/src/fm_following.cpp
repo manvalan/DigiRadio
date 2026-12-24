@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 84E0-3850-0EBC-1DEF
+// uses-cert: stamp-file GOLD DB11-60AB-A60C-F0AC
 /// @file
 /// FM following.
 
@@ -9,7 +9,7 @@ namespace radio {
 namespace {
 
 /// A search from this station, when its PI and an alternative are known.
-// uses-cert: stamp GOLD A71C-EDE6-9D1A-929F
+// uses-cert: stamp GOLD 6B97-B05F-1A8A-FC59
 std::optional<FmHunt> huntFrom(FmProbe home,
                                const std::optional<FmStation>& station)
 {
@@ -26,20 +26,20 @@ std::optional<FmHunt> huntFrom(FmProbe home,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 312D-E2AE-70D1-363A
+// uses-cert: stamp GOLD 0D2C-6F86-C95D-18A0
 FmFollowing::FmFollowing(IFmStationIdentity& station,
                          IFollowLog& log) noexcept
     : station_(station), log_(log)
 {
 }
 
-// uses-cert: stamp GOLD 90DA-5837-123E-529E
+// uses-cert: stamp GOLD 214F-040C-2CDF-B5C1
 RadioStatus FmFollowing::step(FollowDesk& desk, core::Instant<core::ms> now)
 {
     return hunt_ ? search(desk, now) : watch(desk, now);
 }
 
-// uses-cert: stamp GOLD 85FC-6D5C-7B20-0A87
+// uses-cert: stamp GOLD 65A9-EFE0-A037-477B
 RadioStatus FmFollowing::watch(FollowDesk& desk, core::Instant<core::ms> now)
 {
     const auto tuned = desk.listening();
@@ -60,7 +60,7 @@ RadioStatus FmFollowing::watch(FollowDesk& desk, core::Instant<core::ms> now)
     return {};
 }
 
-// uses-cert: stamp GOLD 55F4-4B6F-B7FB-82A2
+// uses-cert: stamp GOLD 4907-5E41-8EAB-A972
 void FmFollowing::track(const Listening& tuned, core::Instant<core::ms> now)
 {
     if (tuned.fm != last_) {
@@ -70,7 +70,7 @@ void FmFollowing::track(const Listening& tuned, core::Instant<core::ms> now)
     }
 }
 
-// uses-cert: stamp GOLD EF37-5A8E-58F5-9B64
+// uses-cert: stamp GOLD 2EA8-F4C3-8858-CB22
 void FmFollowing::begin(const FmProbe& origin, core::Instant<core::ms> now)
 {
     hunt_ = huntFrom(origin, station_.station());
@@ -81,7 +81,7 @@ void FmFollowing::begin(const FmProbe& origin, core::Instant<core::ms> now)
     log_.note(follow::FmHunted{});
 }
 
-// uses-cert: stamp GOLD FCE7-D2B4-A273-6DB1
+// uses-cert: stamp GOLD D686-0732-327A-2C32
 RadioStatus FmFollowing::search(FollowDesk& desk, core::Instant<core::ms> now)
 {
     const auto state = hunt_->advance(desk, station_);
@@ -96,7 +96,7 @@ RadioStatus FmFollowing::search(FollowDesk& desk, core::Instant<core::ms> now)
     return {};
 }
 
-// uses-cert: stamp GOLD AC1E-4237-F458-942A
+// uses-cert: stamp GOLD DF3E-49DF-C70C-D97A
 void FmFollowing::finish(core::Instant<core::ms> now)
 {
     if (const auto hop = hunt_->hop()) {
@@ -107,19 +107,19 @@ void FmFollowing::finish(core::Instant<core::ms> now)
     hunt_.reset();
 }
 
-// uses-cert: stamp GOLD 2B95-4512-56AA-B002
+// uses-cert: stamp GOLD F2C0-18E3-F4AA-8921
 void FmFollowing::interrupt(FollowDesk& desk)
 {
     endHunt(hunt_, desk);
 }
 
-// uses-cert: stamp GOLD 3ED3-4A03-902A-CCEB
+// uses-cert: stamp GOLD 70D2-5312-5B62-7FBC
 void FmFollowing::cancel() noexcept
 {
     hunt_.reset();
 }
 
-// uses-cert: stamp GOLD C7BC-10CE-B38E-9EF6
+// uses-cert: stamp GOLD A0A5-DC33-44F4-6F5F
 bool FmFollowing::isHunting() const noexcept
 {
     return hunt_.has_value();

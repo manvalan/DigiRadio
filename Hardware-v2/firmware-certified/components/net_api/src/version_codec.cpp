@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FDB0-B0BA-FC12-4FE6
+// uses-cert: stamp-file GOLD C909-B47B-DF28-5A5B
 /// @file
 /// Writes the version answer.
 
@@ -31,7 +31,7 @@ constexpr auto kSafeNetworkWords = std::to_array<std::string_view>(
      tokens::kKeyIsHex64, tokens::kStoreFailed, tokens::kValueNotCopyable});
 
 /// The dotted text of an address.
-// uses-cert: stamp GOLD 4AE7-C99E-340F-3D5B
+// uses-cert: stamp GOLD 2560-60E3-FA72-F566
 std::string dottedText(const core::Ipv4Address& address)
 {
     std::string text;
@@ -45,7 +45,7 @@ std::string dottedText(const core::Ipv4Address& address)
 }
 
 /// The members that name the image.
-// uses-cert: stamp GOLD B040-E2A9-1974-5FFB
+// uses-cert: stamp GOLD 6CB1-DC8B-87AA-C491
 void addImage(JsonBuilder& body, const RunningImageView& image)
 {
     body.addText(keys::kBoard, boardName(image.board));
@@ -58,7 +58,7 @@ void addImage(JsonBuilder& body, const RunningImageView& image)
 }
 
 /// The address, or null.
-// uses-cert: stamp GOLD 6565-895F-8B90-6278
+// uses-cert: stamp GOLD 0A00-BDE5-715B-B495
 void addAddress(JsonBuilder& body,
                 const std::optional<core::Ipv4Address>& address)
 {
@@ -70,7 +70,7 @@ void addAddress(JsonBuilder& body,
 }
 
 /// How far the trial has gone, and how long it takes.
-// uses-cert: stamp GOLD ED0D-1790-2098-8224
+// uses-cert: stamp GOLD 752C-B5D2-85E6-B6B8
 void addTrial(JsonBuilder& body,
               const std::optional<TrialProgressView>& trial)
 {
@@ -88,7 +88,7 @@ void addTrial(JsonBuilder& body,
 }
 
 /// Whether the safe image has the home network, with the reason when not.
-// uses-cert: stamp GOLD D5D6-113F-25BA-B95D
+// uses-cert: stamp GOLD 44E6-BD3E-4478-144D
 void addSafeNetwork(JsonBuilder& body, SafeNetworkState state)
 {
     if (state == SafeNetworkState::Copied) {
@@ -103,7 +103,7 @@ void addSafeNetwork(JsonBuilder& body, SafeNetworkState state)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 83DD-D356-421E-4A19
+// uses-cert: stamp GOLD 805F-2274-B304-1507
 std::string serializeVersion(const VersionAnswer& answer,
                              std::span<const std::string_view> features)
 {

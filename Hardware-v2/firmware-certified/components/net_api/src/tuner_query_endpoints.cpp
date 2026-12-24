@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8A10-0737-54C4-4FFE
+// uses-cert: stamp-file GOLD 688B-F5AF-30B8-5572
 /// @file
 /// The tuner queries: ask the gate, read the port, write the JSON.
 
@@ -17,7 +17,7 @@ constexpr Route kQueryRoute{boot::HttpMethod::Get,
 
 }  // namespace
 
-// uses-cert: stamp GOLD C16D-7290-F775-F6FC
+// uses-cert: stamp GOLD BD37-DD61-5DBE-F9CE
 boot::HttpResponse TunerStatusEndpoint::handle(
     const boot::HttpRequest &request)
 {
@@ -31,7 +31,7 @@ boot::HttpResponse TunerStatusEndpoint::handle(
     return okResponse(serializeTunerStatus(*status));
 }
 
-// uses-cert: stamp GOLD 98A5-CD52-764F-4707
+// uses-cert: stamp GOLD 76E7-02D0-D7C2-5D35
 boot::HttpResponse TunerServicesEndpoint::handle(
     const boot::HttpRequest &request)
 {

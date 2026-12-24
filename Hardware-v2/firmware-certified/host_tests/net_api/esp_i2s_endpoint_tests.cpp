@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8DA7-C12F-11B5-219E
+// uses-cert: stamp-file GOLD 0C0F-7807-BC96-1E8D
 /// @file
 /// GET /api/board/esp-i2s and the POST of on and off.
 #include <gtest/gtest.h>
@@ -24,7 +24,7 @@ constexpr auto kNoWord = std::to_array<const char*>(
      R"({"confirm":"ESP-I2S-ON"})"});
 
 /// The three endpoints over one fake.
-// uses-cert: stamp GOLD A267-FD74-A57E-8EA8
+// uses-cert: stamp GOLD 9FAB-4DB0-6FB9-4B65
 struct Rig {
     api_test::FakeEspI2sSetting option;
     api_test::FakeCommandGate gate;
@@ -34,19 +34,19 @@ struct Rig {
     api::EspI2sSwitchEndpoint on{ports, dsp::Esp32I2s::On};
     api::EspI2sSwitchEndpoint off{ports, dsp::Esp32I2s::Off};
 
-    // uses-cert: stamp GOLD BD66-EDED-44DB-CDBA
+    // uses-cert: stamp GOLD 6133-FEAC-FA6B-CB41
     boot::HttpResponse get()
     {
         return query.handle(requestOf(HttpMethod::Get));
     }
 
-    // uses-cert: stamp GOLD B916-AF52-2CFD-869A
+    // uses-cert: stamp GOLD 471C-1B43-7748-0059
     boot::HttpResponse turnOn(const char* body)
     {
         return on.handle(requestOf(HttpMethod::Post, body));
     }
 
-    // uses-cert: stamp GOLD F458-85C2-927F-44A1
+    // uses-cert: stamp GOLD 0F22-5561-2361-5A3C
     boot::HttpResponse turnOff()
     {
         return off.handle(requestOf(HttpMethod::Post));
@@ -55,7 +55,7 @@ struct Rig {
 
 }  // namespace
 
-// uses-cert: stamp GOLD 9C08-1F43-681D-0033
+// uses-cert: stamp GOLD E882-6C76-2CDD-7057
 TEST(EspI2sApi, TheQueryTellsAppliedAndStoredAndWritesNothing)
 {
     Rig rig;
@@ -69,7 +69,7 @@ TEST(EspI2sApi, TheQueryTellsAppliedAndStoredAndWritesNothing)
     EXPECT_TRUE(rig.option.stored.empty());
 }
 
-// uses-cert: stamp GOLD 5E11-0D55-86DE-0A97
+// uses-cert: stamp GOLD 4BDD-2108-FF8E-E473
 TEST(EspI2sApi, AStoredValueThatDiffersNeedsARestart)
 {
     Rig rig;
@@ -80,7 +80,7 @@ TEST(EspI2sApi, AStoredValueThatDiffersNeedsARestart)
               R"("restart":"needed"})");
 }
 
-// uses-cert: stamp GOLD 25EA-A3C0-5CA9-3F54
+// uses-cert: stamp GOLD 573D-C646-9228-69DA
 TEST(EspI2sApi, AStoreThatCannotBeReadIsUnreadable)
 {
     Rig rig;
@@ -92,7 +92,7 @@ TEST(EspI2sApi, AStoreThatCannotBeReadIsUnreadable)
               R"("stored":"unreadable","restart":"not_needed"})");
 }
 
-// uses-cert: stamp GOLD 7128-CDD0-98E8-2212
+// uses-cert: stamp GOLD 89C4-540D-2E3B-A13A
 TEST(EspI2sApi, OnNeedsTheWordAndAppliesAtTheNextRestart)
 {
     Rig rig;
@@ -104,7 +104,7 @@ TEST(EspI2sApi, OnNeedsTheWordAndAppliesAtTheNextRestart)
     EXPECT_EQ(rig.gate.asked, commands::CommandId::BoardOptionWrite);
 }
 
-// uses-cert: stamp GOLD 3AC4-CCE6-7B54-E996
+// uses-cert: stamp GOLD 3054-B272-1CC3-6B99
 TEST(EspI2sApi, OnWithoutTheWordStoresNothing)
 {
     Rig rig;
@@ -119,7 +119,7 @@ TEST(EspI2sApi, OnWithoutTheWordStoresNothing)
     EXPECT_TRUE(rig.option.stored.empty());
 }
 
-// uses-cert: stamp GOLD 169E-2AB4-FF0D-6515
+// uses-cert: stamp GOLD A456-CE4B-03CF-79D1
 TEST(EspI2sApi, OffNeedsNoWordAndIsStoredEvenWhenAbsent)
 {
     Rig rig;
@@ -131,7 +131,7 @@ TEST(EspI2sApi, OffNeedsNoWordAndIsStoredEvenWhenAbsent)
     EXPECT_EQ(rig.option.stored.front(), dsp::Esp32I2s::Off);
 }
 
-// uses-cert: stamp GOLD 0C86-4E24-3544-A0D9
+// uses-cert: stamp GOLD FDAF-3B19-4840-69BA
 TEST(EspI2sApi, AFailedStoreOrQueryKeepsItsRow)
 {
     Rig rig;
@@ -146,7 +146,7 @@ TEST(EspI2sApi, AFailedStoreOrQueryKeepsItsRow)
     EXPECT_EQ(rig.option.stored.size(), 1U);
 }
 
-// uses-cert: stamp GOLD 42F8-1C83-1DE5-EA15
+// uses-cert: stamp GOLD 7D7C-1BE8-524F-0688
 TEST(EspI2sApi, ARefusedCommandAndAWrongMethodReachNoPort)
 {
     Rig rig;

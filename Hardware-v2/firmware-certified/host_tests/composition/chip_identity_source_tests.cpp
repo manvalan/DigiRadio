@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CC73-9E24-843E-7EBE
+// uses-cert: stamp-file GOLD A915-397F-A450-C022
 /// @file
 /// Host tests of the chip states of the health card, read from the checks of
 /// the diagnostics.
@@ -19,20 +19,20 @@
 namespace {
 
 /// The chapter 1 self-test, every check passed.
-// uses-cert: stamp GOLD AFD5-A8D0-7D7E-5589
+// uses-cert: stamp GOLD A439-4DBC-B754-361C
 class PassedSelfTest final : public boot::ISelfTestSource {
 public:
-    // uses-cert: stamp GOLD 8430-F602-D935-80BF
+    // uses-cert: stamp GOLD 919C-0FBE-969C-7462
     [[nodiscard]] boot::SelfTestReport report() const override
     {
         return fixtures::passedReport();
     }
-    // uses-cert: stamp GOLD 7A22-1B9F-5D97-B5B2
+    // uses-cert: stamp GOLD 1FA0-3E27-63A3-8D91
     void recheck() override {}
 };
 
 /// An image with a version, so that the tests can see it kept.
-// uses-cert: stamp GOLD CCCC-F819-577D-D1A8
+// uses-cert: stamp GOLD ADAF-4CEA-B9E6-8067
 boot::ImageIdentity testImage()
 {
     return boot::ImageIdentity{.version = "test-version",
@@ -40,7 +40,7 @@ boot::ImageIdentity testImage()
 }
 
 /// The diagnostics of the board over a passed self-test and a fake clock.
-// uses-cert: stamp GOLD 4A07-938A-4802-C792
+// uses-cert: stamp GOLD 709E-4E7B-C3D5-40FB
 struct DiagnosticsRig {
     PassedSelfTest selfTest;
     diag_test::FakeClock clock;
@@ -48,7 +48,7 @@ struct DiagnosticsRig {
 };
 
 /// The fake checks of the three chips.
-// uses-cert: stamp GOLD 22B3-D44D-2F89-5D33
+// uses-cert: stamp GOLD 5BB5-5462-A476-97C4
 struct ChipChecks {
     diag_test::FakeCheck radio;
     diag_test::FakeCheck dsp;
@@ -57,11 +57,11 @@ struct ChipChecks {
 
 /// The health endpoint over the chip source and fake checks of the three
 /// chips.
-// uses-cert: stamp GOLD FE89-F972-6FEF-5D20
+// uses-cert: stamp GOLD 59B4-797F-F4DD-930D
 class ChipIdentitySourceTest : public ::testing::Test {
 protected:
     /// Starts the diagnostics and binds them to the source.
-    // uses-cert: stamp GOLD BEA5-C00C-FE8B-6FD6
+    // uses-cert: stamp GOLD 1C06-CC83-B1B7-D26A
     void SetUp() override
     {
         rig.peripherals.start(power::BatteryFitted::No);
@@ -70,7 +70,7 @@ protected:
     }
 
     /// Registers the three chip checks, all passing.
-    // uses-cert: stamp GOLD 805A-07B0-C13B-6557
+    // uses-cert: stamp GOLD 5FA2-5AEA-50A0-41AA
     void registerChips()
     {
         add(diag::PeripheralCheck::Radio, checks.radio);
@@ -79,14 +79,14 @@ protected:
     }
 
     /// Registers one check, which the registry must accept.
-    // uses-cert: stamp GOLD A83D-7461-1AF5-2A22
+    // uses-cert: stamp GOLD F32B-5B34-BDE7-8FEE
     void add(diag::PeripheralCheck id, const diag::IDiagCheck& check)
     {
         ASSERT_TRUE(rig.peripherals.add(id, check).has_value());
     }
 
     /// The flag of one chip in the health JSON.
-    // uses-cert: stamp GOLD 1216-8FAB-686E-1D7C
+    // uses-cert: stamp GOLD E014-95DE-62AC-5E53
     bool chip(const std::string& name)
     {
         const std::string body =
@@ -100,7 +100,7 @@ protected:
 
     /// The members si4684, adau1452, adau1701, bt1058 and bt1035, in this
     /// order, as one digit each.
-    // uses-cert: stamp GOLD 5592-705C-F277-8463
+    // uses-cert: stamp GOLD 8E06-C283-CD16-FF45
     std::string chipDigits()
     {
         std::string digits;
@@ -118,34 +118,34 @@ protected:
     boot::HealthEndpoint endpoint{
         health, boot::BuildInfo{"digiradio-v2"}, identity.source};
 };
-// uses-cert: stamp GOLD 2C26-5AF5-7317-26EE
+// uses-cert: stamp GOLD A012-EE75-0C20-12E5
 TEST_F(ChipIdentitySourceTest, ThreePassedChecksGiveThreeVerifiedChips)
 {
     registerChips();
     EXPECT_EQ(chipDigits(), "11111");
 }
-// uses-cert: stamp GOLD 6D5F-DC32-0BC5-DEBA
+// uses-cert: stamp GOLD 9362-1D00-348F-B87E
 TEST_F(ChipIdentitySourceTest, AFailedDspCheckClearsOnlyTheDsp)
 {
     registerChips();
     checks.dsp.outcome = diag::Outcome::Failed;
     EXPECT_EQ(chipDigits(), "10011");
 }
-// uses-cert: stamp GOLD 8BBE-9526-4CF0-82D5
+// uses-cert: stamp GOLD 92BF-B181-349F-A0AE
 TEST_F(ChipIdentitySourceTest, ACheckNotRunIsNotVerified)
 {
     registerChips();
     checks.radio.outcome = diag::Outcome::NotRun;
     EXPECT_EQ(chipDigits(), "01111");
 }
-// uses-cert: stamp GOLD F7D0-79AA-A686-CEC4
+// uses-cert: stamp GOLD 52D3-443D-5DCE-FEED
 TEST_F(ChipIdentitySourceTest, AMissingCheckIsNotVerified)
 {
     add(diag::PeripheralCheck::Radio, checks.radio);
     add(diag::PeripheralCheck::Dsp, checks.dsp);
     EXPECT_EQ(chipDigits(), "11100");
 }
-// uses-cert: stamp GOLD 2FEA-3FBC-6130-48D5
+// uses-cert: stamp GOLD BC4F-0D6D-1C23-A27B
 TEST_F(ChipIdentitySourceTest, AStalePassIsNotVerified)
 {
     registerChips();
@@ -154,7 +154,7 @@ TEST_F(ChipIdentitySourceTest, AStalePassIsNotVerified)
     checks.bluetooth.takenAtMs = diag::kLiveMaxAgeMs + 1;
     EXPECT_EQ(chipDigits(), "10011");
 }
-// uses-cert: stamp GOLD 4953-27B1-0232-BD7E
+// uses-cert: stamp GOLD C883-63F4-A2A3-7795
 TEST_F(ChipIdentitySourceTest, EachReadFollowsTheChecks)
 {
     registerChips();
@@ -163,7 +163,7 @@ TEST_F(ChipIdentitySourceTest, EachReadFollowsTheChecks)
     checks.bluetooth.outcome = diag::Outcome::Passed;
     EXPECT_TRUE(chip("bt1058"));
 }
-// uses-cert: stamp GOLD 050A-438F-38C7-D433
+// uses-cert: stamp GOLD 9D4D-2997-DC37-0293
 TEST_F(ChipIdentitySourceTest, KeepsTheIdentifierAndTheImage)
 {
     registerChips();
@@ -174,7 +174,7 @@ TEST_F(ChipIdentitySourceTest, KeepsTheIdentifierAndTheImage)
 }
 
 /// Without diagnostics, or before their start, no chip is made up.
-// uses-cert: stamp GOLD 3363-FB49-E2D0-C6D1
+// uses-cert: stamp GOLD 326F-FF03-9878-0F04
 TEST(ChipIdentitySource, WithoutARegistryNoChipIsVerified)
 {
     PassedSelfTest inner;

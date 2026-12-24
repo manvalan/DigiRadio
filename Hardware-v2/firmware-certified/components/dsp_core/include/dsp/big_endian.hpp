@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 60BD-1605-E413-CAA0
+// uses-cert: stamp-file GOLD 23E7-CD43-B0A9-D3EA
 /// @file
 /// Big-endian numbers inside byte sequences.
 #pragma once

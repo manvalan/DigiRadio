@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6A53-4221-5C23-945A
+// uses-cert: stamp-file GOLD 8B12-7CAB-D2CD-C1F7
 /// @file
 /// The command of the role of the BT1058.
 
@@ -23,20 +23,20 @@ constexpr auto kRoleSettings = std::to_array<BtSetting>({
 
 }  // namespace
 
-// uses-cert: stamp GOLD 5615-0199-1DF6-267A
+// uses-cert: stamp GOLD C1D0-735B-B686-11A1
 void BtRoleSetting::plan(const ModuleFirmware& firmware) noexcept
 {
     order_ = roleCommands(firmware);
     refused_ = 0;
 }
 
-// uses-cert: stamp GOLD 2E30-8318-C584-F5E9
+// uses-cert: stamp GOLD 8CF2-3BEE-9789-ED61
 void BtRoleSetting::refuse() noexcept
 {
     ++refused_;
 }
 
-// uses-cert: stamp GOLD 874B-04A6-9892-F4C6
+// uses-cert: stamp GOLD 5EF5-3219-E7AB-5450
 const BtSetting* BtRoleSetting::current() const noexcept
 {
     if (refused_ >= order_.size()) {

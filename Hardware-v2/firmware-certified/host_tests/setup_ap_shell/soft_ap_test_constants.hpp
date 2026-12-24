@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7D12-CD3A-3D8A-1C15
+// uses-cert: stamp-file GOLD 96EA-D476-D1D7-AC6F
 /// @file
 /// Values of the tests of the soft access point.
 #pragma once

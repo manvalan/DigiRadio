@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 35B3-147B-D25F-7F63
+// uses-cert: stamp-file GOLD 913B-B626-5C40-8F03
 /// @file
 /// The calendar day of Rome beside the hour that RomeTime gives.
 
@@ -13,7 +13,7 @@
 
 namespace api {
 
-// uses-cert: stamp GOLD 7C09-8940-B4F2-CAB4
+// uses-cert: stamp GOLD 1839-1BD0-DE2E-F3C6
 LocalMinute romeMinuteOf(svc::UtcTime utc)
 {
     const auto offset = svc::RomeTime::isSummer(utc) ? svc::kRomeSummerOffset
@@ -25,7 +25,7 @@ LocalMinute romeMinuteOf(svc::UtcTime utc)
             time.minute};
 }
 
-// uses-cert: stamp GOLD 1A1F-6F05-C82F-C785
+// uses-cert: stamp GOLD EA38-ED49-69DF-59B0
 std::string writeLocalMinute(const LocalMinute& local)
 {
     std::array<char, kLocalMinuteRoom> text{};

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EFB2-30B4-FD73-2859
+// uses-cert: stamp-file GOLD CC90-C63A-FD56-2DED
 /// @file
 /// Start of the ADAU1452 with its slave port in SPI mode.
 #pragma once
@@ -15,7 +15,7 @@ namespace dsp {
 
 /// The board ports the start needs besides the registers. All of them must
 /// outlive the object that uses them.
-// uses-cert: stamp GOLD B725-A298-1ABC-D813
+// uses-cert: stamp GOLD 1401-82DF-391A-0367
 struct BootPorts {
     /// Reset and SELFBOOT lines.
     IDspPins& pins;
@@ -26,11 +26,11 @@ struct BootPorts {
 };
 
 /// Resets the chip and selects SPI on its slave port.
-// uses-cert: stamp GOLD DD38-002A-3CD8-468D
+// uses-cert: stamp GOLD 53D2-79A4-5DDC-94F1
 class AdauBoot {
 public:
     /// Uses the registers and ports, which must outlive this object.
-    // uses-cert: stamp GOLD D159-E13C-2A9D-6746
+    // uses-cert: stamp GOLD 4E1E-93FD-D57C-E530
     AdauBoot(AdauRegisters& registers, BootPorts ports) noexcept
         : registers_(registers), ports_(ports) {}
 

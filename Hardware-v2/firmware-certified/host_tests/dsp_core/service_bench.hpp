@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 76F9-94D4-C78B-8D22
+// uses-cert: stamp-file GOLD CE1E-0534-AC16-E9B8
 /// @file
 /// The DSP service on fake hardware, shared by the host tests of the
 /// service and of its task tick.
@@ -28,7 +28,7 @@ using Buffer = std::vector<std::uint8_t>;
 using State = dsp::DspState;
 
 /// The bytes of a register value, high byte first.
-// uses-cert: stamp GOLD CAAF-E989-8ACA-133A
+// uses-cert: stamp GOLD FF31-03B4-3720-C994
 inline Buffer registerBytes(std::uint16_t value)
 {
     return {static_cast<std::uint8_t>(value >> dsp::kByteBits),
@@ -36,7 +36,7 @@ inline Buffer registerBytes(std::uint16_t value)
 }
 
 /// The committed image of program v5.
-// uses-cert: stamp GOLD 6965-2D95-A05E-3D02
+// uses-cert: stamp GOLD 04B8-501D-648E-051F
 inline Buffer committedImage()
 {
     std::ifstream file{DSP_PROGRAM_V5_PATH, std::ios::binary};
@@ -44,17 +44,17 @@ inline Buffer committedImage()
 }
 
 /// Delay that also notes the state of the service at each wait.
-// uses-cert: stamp GOLD 7BE0-E244-C53A-9272
+// uses-cert: stamp GOLD 6838-3D60-9EED-4880
 class ProbeDelay : public dsp::fakes::FakeDelay {
 public:
     using FakeDelay::FakeDelay;
 
     /// Looks at this service from now on.
-    // uses-cert: stamp GOLD 4B09-D96A-CF88-D255
+    // uses-cert: stamp GOLD EC1E-9D9B-08AC-2756
     void watch(const dsp::DspService& service) { service_ = &service; }
 
     /// Records the wait and the state seen during it.
-    // uses-cert: stamp GOLD 0064-4ABE-7C6E-D68F
+    // uses-cert: stamp GOLD E750-FC9C-1BF4-011A
     void waitMs(std::uint32_t milliseconds) override
     {
         FakeDelay::waitMs(milliseconds);
@@ -64,7 +64,7 @@ public:
     }
 
     /// The states seen, in order.
-    // uses-cert: stamp GOLD 3A9E-F146-97D2-0A57
+    // uses-cert: stamp GOLD 54F0-BC59-4483-909F
     [[nodiscard]] const std::vector<State>& seen() const { return seen_; }
 
 private:
@@ -73,7 +73,7 @@ private:
 };
 
 /// The fake hardware.
-// uses-cert: stamp GOLD 8877-88F6-4601-584A
+// uses-cert: stamp GOLD 2CF3-C975-B7F2-4B1C
 struct Board {
     /// Calls on the fakes.
     dsp::fakes::CallLog log;
@@ -92,7 +92,7 @@ struct Board {
 };
 
 /// What the service is built from, over the fake hardware.
-// uses-cert: stamp GOLD 63CE-2AF6-C384-202A
+// uses-cert: stamp GOLD 8E6E-5F8C-0F21-E6FE
 struct Parts {
     /// The fake hardware.
     Board& board;
@@ -112,10 +112,10 @@ struct Parts {
 
 /// The equalizer of the running program, the owner of the wanted sound and
 /// the setup of a downloaded program.
-// uses-cert: stamp GOLD 7067-8E14-2CE5-7F38
+// uses-cert: stamp GOLD 7CCD-C480-C817-958A
 struct SoundBench {
     /// Over the bus and delay of the task.
-    // uses-cert: stamp GOLD 6C60-D2A4-6DBD-F04A
+    // uses-cert: stamp GOLD C105-D4EB-B5A5-74E0
     SoundBench(dsp::IAdauBus& bus, dsp::IDspDelay& delay,
                const dsp::ICoreProbe& probe)
         : safeload(bus, delay),
@@ -137,17 +137,17 @@ struct SoundBench {
 };
 
 /// The origin of the program on the chip, which outlives the service.
-// uses-cert: stamp GOLD 063C-BD03-E444-9707
+// uses-cert: stamp GOLD CAD9-F8DC-B59F-4266
 struct OriginBench {
     /// Told by each finished download, or by a test that plays the bridge.
     dsp::ProgramOriginTracker origin;
 };
 
 /// The service with the real boot and loader, over an image.
-// uses-cert: stamp GOLD D2F6-9E69-E4B6-7A62
+// uses-cert: stamp GOLD C28C-E9EE-E935-DB7E
 struct Bench : OriginBench {
     /// A chip that answers as a healthy one.
-    // uses-cert: stamp GOLD 7136-2068-852D-810C
+    // uses-cert: stamp GOLD 1556-43CF-5FFB-3156
     explicit Bench(Buffer source = committedImage())
         : bytes(std::move(source))
     {
@@ -159,11 +159,11 @@ struct Bench : OriginBench {
     }
 
     /// One step of the service at the time of the clock.
-    // uses-cert: stamp GOLD 1334-5BF7-89C4-5010
+    // uses-cert: stamp GOLD D454-6EA2-B262-574D
     void step() { service.step(board.clock.now()); }
 
     /// One step after this much time.
-    // uses-cert: stamp GOLD DF61-AEA8-52F5-B132
+    // uses-cert: stamp GOLD C533-4A90-4D1C-6275
     void stepAfter(std::chrono::milliseconds wait)
     {
         board.clock.advance(wait);
@@ -171,7 +171,7 @@ struct Bench : OriginBench {
     }
 
     /// Forces the value of a register of the chip.
-    // uses-cert: stamp GOLD 8799-0F18-E5CD-F280
+    // uses-cert: stamp GOLD 4038-6A1F-48C0-8660
     void serve(std::uint16_t address, std::uint16_t value)
     {
         board.bus.serve(address, registerBytes(value));

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BEA7-D4E4-D312-6886
+// uses-cert: stamp-file GOLD 0828-AEA2-ECAE-D973
 /// @file
 /// Host tests of FM_RDS_STATUS and of the RDS group.
 
@@ -15,7 +15,7 @@ constexpr radio_test::RdsFrame kFrame{radio_test::kWords,
                                       radio_test::kBleRising};
 
 /// The parse of a reply.
-// uses-cert: stamp GOLD 7DC2-DE5B-16D4-0551
+// uses-cert: stamp GOLD DBC9-B2E5-0956-F4FD
 radio::RadioResult<radio::FmRdsReply> parsed(std::span<const std::uint8_t> raw)
 {
     const auto reply = radio::SiReply::parse(raw);
@@ -25,7 +25,7 @@ radio::RadioResult<radio::FmRdsReply> parsed(std::span<const std::uint8_t> raw)
 }  // namespace
 
 /// INTACK only when asked; never STATUSONLY or MTFIFO.
-// uses-cert: stamp GOLD 7BF8-1E44-E3DD-D98A
+// uses-cert: stamp GOLD 1253-101D-5AC4-9165
 TEST(FmRdsStatus, CommandBytes)
 {
     const auto keep = radio::fmRdsStatus(radio::RdsIrq::Keep);
@@ -35,7 +35,7 @@ TEST(FmRdsStatus, CommandBytes)
 }
 
 /// Blocks, type and the quality of each block: BLE 0, 1, 2 and 3.
-// uses-cert: stamp GOLD 28C6-50B7-756A-D269
+// uses-cert: stamp GOLD 5E6F-EB8A-421E-FC10
 TEST(RdsGroup, ReadsBlocksAndQuality)
 {
     const radio::RdsGroup group = radio_test::groupOf(kFrame);
@@ -54,7 +54,7 @@ TEST(RdsGroup, ReadsBlocksAndQuality)
 }
 
 /// A reply with groups carries the oldest one.
-// uses-cert: stamp GOLD 1964-1884-FAF7-1281
+// uses-cert: stamp GOLD FCD2-879D-2BC2-C45F
 TEST(ParseFmRds, ReadsStateAndGroup)
 {
     const auto read = parsed(radio_test::rdsReply(
@@ -68,7 +68,7 @@ TEST(ParseFmRds, ReadsStateAndGroup)
 }
 
 /// An empty FIFO has no group.
-// uses-cert: stamp GOLD F06A-499B-27C9-51AA
+// uses-cert: stamp GOLD B74D-0247-5605-D8B9
 TEST(ParseFmRds, EmptyFifoHasNoGroup)
 {
     const auto read = parsed(radio_test::rdsReply(kFrame, 0, 0));
@@ -79,7 +79,7 @@ TEST(ParseFmRds, EmptyFifoHasNoGroup)
 }
 
 /// A short reply, an impossible count and a refused command are errors.
-// uses-cert: stamp GOLD 5B39-A3B7-40A9-8281
+// uses-cert: stamp GOLD 91CB-82B9-A26F-8B0F
 TEST(ParseFmRds, RefusesBadReplies)
 {
     const auto whole = radio_test::rdsReply(kFrame, 1, 0);

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CACD-8FB5-EFEB-8C7A
+// uses-cert: stamp-file GOLD 755F-3A5D-997F-5328
 /// @file
 /// Stored form of the profiles: version, one fixed-length record per source
 /// and CRC-32.
@@ -17,7 +17,7 @@ namespace svc {
 enum class ProfileDecodeError : std::uint8_t { UnknownVersion, Corrupt };
 
 /// Turns the profiles into the bytes that are stored.
-// uses-cert: stamp GOLD EE5B-7F12-AEA7-7028
+// uses-cert: stamp GOLD E76C-2440-E0BD-FF11
 class ProfileCodec {
 public:
     /// The bytes of the profiles.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FEAA-7D8A-B30A-381F
+// uses-cert: stamp-file GOLD 499F-F834-D06E-2A7F
 /// @file
 /// Values the DSP shell tests use.
 #pragma once

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6B09-6F96-3C3B-4AE5
+// uses-cert: stamp-file GOLD 9996-83A4-986B-9282
 /// @file
 /// The sources that have a sound profile of their own.
 #pragma once

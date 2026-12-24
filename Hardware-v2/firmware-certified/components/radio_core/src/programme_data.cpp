@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DE92-6950-5649-7AA9
+// uses-cert: stamp-file GOLD 3C11-1FB2-DAF9-E619
 /// @file
 /// The data of the programme on air.
 
@@ -8,13 +8,13 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD EF48-C815-AB3E-8F4C
+// uses-cert: stamp GOLD D720-7C14-19CB-A2B8
 ProgrammeData::ProgrammeData(MetadataBox& box, SlideIntake& slides) noexcept
     : box_(box), slides_(slides)
 {
 }
 
-// uses-cert: stamp GOLD EAEA-B9BC-8AD7-9C4B
+// uses-cert: stamp GOLD CC87-9A00-266D-EAC6
 void ProgrammeData::follow(const Listening& now)
 {
     if (now.service == onAir_) {
@@ -26,7 +26,7 @@ void ProgrammeData::follow(const Listening& now)
     publish();
 }
 
-// uses-cert: stamp GOLD C135-D2F5-DDED-D67B
+// uses-cert: stamp GOLD C456-B136-C72C-E09D
 void ProgrammeData::accept(const ServiceDataBlock& block)
 {
     if (!isWanted(block)) {
@@ -38,7 +38,7 @@ void ProgrammeData::accept(const ServiceDataBlock& block)
     publish();
 }
 
-// uses-cert: stamp GOLD EA45-AD2B-A838-52D5
+// uses-cert: stamp GOLD 65C8-FAF3-29EC-0C33
 void ProgrammeData::note(DataLoss loss)
 {
     if (loss == DataLoss::Overflow) {
@@ -49,14 +49,14 @@ void ProgrammeData::note(DataLoss loss)
     publish();
 }
 
-// uses-cert: stamp GOLD 9675-3166-91BE-3C8F
+// uses-cert: stamp GOLD 380E-DFB6-FD2A-90BA
 bool ProgrammeData::isWanted(const ServiceDataBlock& block) const
 {
     return onAir_ == block.from && block.state != ServiceState::Errored &&
            block.part.total.value() <= 1;
 }
 
-// uses-cert: stamp GOLD 612F-72AE-EF2C-8334
+// uses-cert: stamp GOLD BCA0-FA7B-C682-0555
 void ProgrammeData::take(const ServiceDataBlock& block)
 {
     if (block.source == DataSource::PadLabel) {
@@ -67,7 +67,7 @@ void ProgrammeData::take(const ServiceDataBlock& block)
     }
 }
 
-// uses-cert: stamp GOLD B7D6-6715-E19C-858D
+// uses-cert: stamp GOLD 4170-CF1E-29ED-7E49
 void ProgrammeData::takeLabel(std::span<const std::byte> payload)
 {
     const auto parsed = parseDlsBlock(payload);
@@ -78,7 +78,7 @@ void ProgrammeData::takeLabel(std::span<const std::byte> payload)
     }
 }
 
-// uses-cert: stamp GOLD 9355-D69F-75B3-2D67
+// uses-cert: stamp GOLD 7B36-BEFC-FE35-7D84
 void ProgrammeData::publish()
 {
     box_.publish({label_.view(), counters_, onAir_});

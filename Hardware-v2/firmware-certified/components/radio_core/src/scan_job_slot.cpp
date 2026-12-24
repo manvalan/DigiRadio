@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 079E-5130-17C9-AEF8
+// uses-cert: stamp-file GOLD 772B-E652-6D38-6F3E
 /// @file
 /// The job slot.
 
@@ -6,13 +6,13 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 3E6D-3532-69F7-2F89
+// uses-cert: stamp GOLD A0EE-715B-9C26-2CDB
 ScanJobSlot::ScanJobSlot(const ScanContext& context) noexcept
     : context_(context)
 {
 }
 
-// uses-cert: stamp GOLD D717-B9E7-9015-3816
+// uses-cert: stamp GOLD 6E4B-1C83-9D0C-09F7
 IScanJob* ScanJobSlot::make(const ScanRequest& request)
 {
     if (request.kind == ScanKind::Seek) {
@@ -25,7 +25,7 @@ IScanJob* ScanJobSlot::make(const ScanRequest& request)
 }
 
 template <typename Fm, typename Dab>
-// uses-cert: stamp GOLD 2AB2-F8AB-F3DD-199F
+// uses-cert: stamp GOLD 9C94-76B1-3F9F-1B66
 IScanJob* ScanJobSlot::byBand(const ScanRequest& request)
 {
     if (request.band == Band::Fm) {

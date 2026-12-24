@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E505-C003-DFF6-8CDC
+// uses-cert: stamp-file GOLD 1528-AFC8-96C7-C899
 /// @file
 /// Host tests of RadioText Plus; vectors of the legacy tests.
 
@@ -12,7 +12,7 @@
 namespace {
 
 /// The item over the song text.
-// uses-cert: stamp GOLD 8DDC-20E1-DCBB-2A0C
+// uses-cert: stamp GOLD 95EF-53EC-D56E-B5F3
 radio::RtPlusItem itemOf(const radio::RtPlusReader& reader)
 {
     const std::span<const char> text(radio_test::kSongText);
@@ -21,14 +21,14 @@ radio::RtPlusItem itemOf(const radio::RtPlusReader& reader)
 }
 
 /// The text, or "-".
-// uses-cert: stamp GOLD 200C-572A-07D1-63CB
+// uses-cert: stamp GOLD 9321-020E-A461-D3B4
 std::string shown(const std::optional<radio::RadioText>& text)
 {
     return text ? std::string(text->view()) : std::string("-");
 }
 
 /// A reader that heard the announcement and then these tags.
-// uses-cert: stamp GOLD 1305-6A09-4D37-FE16
+// uses-cert: stamp GOLD 9E6B-EBFE-EE2E-9648
 radio::RtPlusReader readerWith(const radio_test::RtPlusWords& tags)
 {
     radio::RtPlusReader reader;
@@ -40,7 +40,7 @@ radio::RtPlusReader readerWith(const radio_test::RtPlusWords& tags)
 }  // namespace
 
 /// The tags cut title and artist out of the text.
-// uses-cert: stamp GOLD F6D5-3285-5CEC-6733
+// uses-cert: stamp GOLD 635F-0184-8564-78D6
 TEST(RtPlusReader, SplitsTitleAndArtist)
 {
     const auto reader = readerWith(radio_test::kSongTags);
@@ -49,7 +49,7 @@ TEST(RtPlusReader, SplitsTitleAndArtist)
 }
 
 /// Without the 3A announcement of the RT+ id the group means nothing.
-// uses-cert: stamp GOLD F22D-8319-6481-FAA0
+// uses-cert: stamp GOLD CD73-2C37-893B-786D
 TEST(RtPlusReader, NeedsTheAnnouncement)
 {
     radio::RtPlusReader reader;
@@ -61,7 +61,7 @@ TEST(RtPlusReader, NeedsTheAnnouncement)
 }
 
 /// Tags count only while the item runs, from clean blocks.
-// uses-cert: stamp GOLD E525-A4EF-2D63-B589
+// uses-cert: stamp GOLD EA4F-9488-EEBA-B275
 TEST(RtPlusReader, NotRunningHidesTheTags)
 {
     auto reader = readerWith(radio_test::kSongTags);
@@ -74,7 +74,7 @@ TEST(RtPlusReader, NotRunningHidesTheTags)
 }
 
 /// A tag past the text is nothing; a long one is cut at the end.
-// uses-cert: stamp GOLD 8F64-C040-C1A8-07F7
+// uses-cert: stamp GOLD E509-00A6-4ED0-7350
 TEST(RtPlusReader, ClipsToTheText)
 {
     EXPECT_EQ(shown(itemOf(readerWith(radio_test::kBeyondTags)).title), "-");
@@ -83,7 +83,7 @@ TEST(RtPlusReader, ClipsToTheText)
 }
 
 /// invalidate() drops the tags and keeps the announcement; reset() both.
-// uses-cert: stamp GOLD FDC8-5A76-D39A-6EC9
+// uses-cert: stamp GOLD 03F4-E2A8-704C-2FBF
 TEST(RtPlusReader, InvalidateAndReset)
 {
     auto reader = readerWith(radio_test::kSongTags);

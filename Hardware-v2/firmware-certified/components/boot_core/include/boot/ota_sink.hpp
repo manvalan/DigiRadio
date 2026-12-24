@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 20A8-C282-C84A-4D5B
+// uses-cert: stamp-file GOLD AB0C-699C-594C-A333
 /// @file
 /// Destination of the bytes of a firmware image being received.
 #pragma once
@@ -20,7 +20,7 @@ enum class SinkError { Rejected, StorageFailed };
 ///
 /// A session calls begin() once, then write() for each block and finish()
 /// once. abort() is called when the transfer is given up, after any error.
-// uses-cert: stamp GOLD FC24-DB23-FF77-B2F7
+// uses-cert: stamp GOLD F161-52A6-1DA4-358E
 class IOtaSink {
 public:
     /// Lets the concrete sink release its resources.

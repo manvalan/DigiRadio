@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D8A3-1130-638F-5258
+// uses-cert: stamp-file GOLD 23E9-B062-E36A-9F81
 /// @file
 /// Limits of the scan requests, taken from the legacy firmware and from the
 /// element of the scan.

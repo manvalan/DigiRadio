@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8558-D56E-EDC7-2795
+// uses-cert: stamp-file GOLD 6B2C-78AD-4C3B-E3F0
 /// @file
 /// Reads the two records and says whether either gives a way in.
 
@@ -6,14 +6,14 @@
 
 namespace ble_maint {
 
-// uses-cert: stamp GOLD 6E77-B7AF-8E32-69B9
+// uses-cert: stamp GOLD F4CE-FD71-A364-FA69
 StoredWaysIn::StoredWaysIn(const IPasswordStore& records,
                            const boot::IBoardApSecret& secret) noexcept
     : records_(records), secret_(secret)
 {
 }
 
-// uses-cert: stamp GOLD 16A4-4FF9-233B-348A
+// uses-cert: stamp GOLD 0CB5-2597-C152-1CB5
 boot::WaysIn StoredWaysIn::look() const
 {
     const auto record = records_.load();

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2F9E-4859-635E-8A44
+// uses-cert: stamp-file GOLD 9073-72F5-B20F-FD93
 /// @file
 /// Numbers of the FM side of the Si4684 (Silicon Labs AN649).
 #pragma once

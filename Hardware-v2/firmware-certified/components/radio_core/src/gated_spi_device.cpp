@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7A74-DE7A-54AD-DAE9
+// uses-cert: stamp-file GOLD 05E3-D251-9F6F-E475
 /// @file
 /// The gated bus.
 
@@ -6,14 +6,14 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 003D-45A9-03A2-2673
+// uses-cert: stamp GOLD C09E-0D26-7AA0-2197
 GatedSpiDevice::GatedSpiDevice(platform::ISpiDevice& bus,
                                const AnalogWindow& window) noexcept
     : bus_(bus), window_(window)
 {
 }
 
-// uses-cert: stamp GOLD 6B3B-2D41-01D1-4F7F
+// uses-cert: stamp GOLD BB6B-E8C8-E25C-6428
 platform::PlatformResult<core::Size<core::bytes>> GatedSpiDevice::transfer(
     std::span<const std::uint8_t> out, std::span<std::uint8_t> in)
 {

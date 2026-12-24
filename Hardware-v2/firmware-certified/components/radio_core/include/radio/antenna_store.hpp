@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F662-C18E-4A3B-1253
+// uses-cert: stamp-file GOLD 15EC-B939-957A-72E0
 /// @file
 /// Port to the antenna capacitor kept for each band.
 #pragma once
@@ -17,7 +17,7 @@ enum class AntennaStoreError : std::uint8_t { WriteFailed };
 
 /// The default capacitor of each band, kept over a restart. Both calls are
 /// safe from any task.
-// uses-cert: stamp GOLD 2494-99F7-86F2-457E
+// uses-cert: stamp GOLD 65EC-78E7-B228-D301
 class IAntennaCapStore {
 public:
     /// Lets the concrete store release its resources.

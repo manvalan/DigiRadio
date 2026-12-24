@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 33B3-19CB-72FC-21E1
+// uses-cert: stamp-file GOLD 84A0-5AE0-F8C1-2CA1
 /// @file
 /// Buffers for the shelf of the host tests.
 #pragma once
@@ -13,13 +13,13 @@
 namespace radio_test {
 
 /// Three small slots.
-// uses-cert: stamp GOLD ED72-4BA3-1FE9-F6B2
+// uses-cert: stamp GOLD 93C3-A1F2-DF8A-C006
 struct SmallSlots {
     /// The bytes of the slots.
     std::array<std::array<std::byte, kTestSlot>, radio::kSlideSlots> data{};
 
     /// The slots as the shelf takes them.
-    // uses-cert: stamp GOLD 0386-696A-5415-9747
+    // uses-cert: stamp GOLD DE2F-9526-202A-923B
     [[nodiscard]] radio::SlideMemory memory()
     {
         radio::SlideMemory out;
@@ -32,7 +32,7 @@ struct SmallSlots {
 
 /// Fills a claimed slot with one value and publishes it; false when there
 /// was no slot.
-// uses-cert: stamp GOLD 702D-9157-F954-26B2
+// uses-cert: stamp GOLD 06A9-33B9-C7F9-574F
 inline bool publishFilled(radio::SlideShelf& shelf, std::byte value)
 {
     const auto draft = shelf.claimDraft();

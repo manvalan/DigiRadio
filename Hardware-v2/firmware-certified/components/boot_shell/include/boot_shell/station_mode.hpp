@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 62FA-C58C-6676-31D5
+// uses-cert: stamp-file GOLD F474-DC60-809A-24BA
 /// @file
 /// Which radio mode the station start asks for, given the mode the driver
 /// already holds. Pure, so the choice tests on the build machine.

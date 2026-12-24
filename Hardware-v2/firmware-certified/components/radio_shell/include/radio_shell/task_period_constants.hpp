@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6121-D9AA-86F8-FEC9
+// uses-cert: stamp-file GOLD 7FD3-5E45-BD5D-7B5F
 /// @file
 /// Timing of the loop of the radio task.
 #pragma once

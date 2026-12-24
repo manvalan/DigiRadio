@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 903D-0B3B-47AD-292E
+// uses-cert: stamp-file GOLD BE0A-E0CA-F013-F7D0
 /// @file
 /// ESP-IDF implementation of the I2S channel seam. Compiled for the target
 /// only.
@@ -14,7 +14,7 @@ namespace aio_shell {
 
 /// Forwards the calls to the ESP-IDF standard mode driver of I2S port 0 and
 /// keeps the two handles it creates.
-// uses-cert: stamp GOLD 24D6-9888-4D78-F529
+// uses-cert: stamp GOLD 0F63-3ACD-F45D-7F1C
 class IdfI2sChannelApi final : public IEspI2sChannelApi {
 public:
     /// Creates both channels at once, as slaves of the bus.

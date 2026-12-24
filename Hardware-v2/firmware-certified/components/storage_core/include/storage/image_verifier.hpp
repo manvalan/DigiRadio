@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1ACE-31D2-1265-2FEF
+// uses-cert: stamp-file GOLD 2E2A-4A5A-0E67-6B41
 /// @file
 /// Proof that a stored image is the expected one, by reading all of it.
 /// Nothing is assumed: what cannot be read does not pass.
@@ -12,7 +12,7 @@
 namespace storage {
 
 /// What the stored image must be.
-// uses-cert: stamp GOLD 700E-A294-761B-8875
+// uses-cert: stamp GOLD C8CE-E136-C2E8-A1E1
 struct ImageExpectation {
     /// Length of the image in bytes, from offset 0.
     std::uint32_t size;

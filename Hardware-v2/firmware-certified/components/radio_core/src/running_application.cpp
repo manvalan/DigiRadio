@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D541-18A1-8743-2F8A
+// uses-cert: stamp-file GOLD B351-73FB-3A97-2DE3
 /// @file
 /// Proof that the application of a band runs on the chip.
 
@@ -6,10 +6,10 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 0A52-1CDA-E54D-2663
+// uses-cert: stamp GOLD DFF0-1FDD-ACCD-A23B
 RunningApplication::RunningApplication(Band band) noexcept : band_(band) {}
 
-// uses-cert: stamp GOLD 8D8E-986E-CD32-1486
+// uses-cert: stamp GOLD 1EF0-1D79-1214-E417
 RadioResult<RunningApplication> RunningApplication::from(SysImage reported,
                                                          Band wanted) noexcept
 {
@@ -23,7 +23,7 @@ RadioResult<RunningApplication> RunningApplication::from(SysImage reported,
                                : RadioError::WrongBand);
 }
 
-// uses-cert: stamp GOLD 115F-F6AF-C2CA-78E4
+// uses-cert: stamp GOLD 6343-9F1F-B7C3-A864
 Band RunningApplication::band() const noexcept
 {
     return band_;

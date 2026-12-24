@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A9AB-A7E0-C44D-2F4F
+// uses-cert: stamp-file GOLD 861B-7E7C-0BCE-4D13
 /// @file
 /// Fake ports of the source selection; all write into one log, so that a
 /// test can check the order of the calls.
@@ -26,15 +26,15 @@ using CallLog = std::vector<Call>;
 using Answer = std::expected<void, SourceError>;
 
 /// Route that writes down each call and refuses the sources it is told to.
-// uses-cert: stamp GOLD 841B-4DC4-9558-10F5
+// uses-cert: stamp GOLD 77F3-DB92-4669-3282
 class FakeRoute final : public svc::ISourceRoute {
 public:
     /// Writes into the log the test reads.
-    // uses-cert: stamp GOLD 026A-30F0-B31C-4E3A
+    // uses-cert: stamp GOLD 8F9E-2AEA-A5D6-40C0
     explicit FakeRoute(CallLog& log) : log_(log) {}
 
     /// Records the call and the routed source.
-    // uses-cert: stamp GOLD 6907-6E47-AD56-6B95
+    // uses-cert: stamp GOLD 71F3-4755-0229-1F35
     Answer route(AudioSource source) override
     {
         log_.push_back(Call::Route);
@@ -53,15 +53,15 @@ private:
 };
 
 /// Mute that writes down each call and answers as told.
-// uses-cert: stamp GOLD DDE1-DD4D-409B-8F54
+// uses-cert: stamp GOLD A253-9B9B-9648-17BA
 class FakeMute final : public svc::IMute {
 public:
     /// Writes into the log the test reads.
-    // uses-cert: stamp GOLD 96C0-0B12-FC40-1D1E
+    // uses-cert: stamp GOLD 75EC-1C31-CC4F-A678
     explicit FakeMute(CallLog& log) : log_(log) {}
 
     /// Records the call.
-    // uses-cert: stamp GOLD 0B2B-69A5-D5BB-5513
+    // uses-cert: stamp GOLD F6AD-BCF4-8B63-8345
     Answer mute() override
     {
         log_.push_back(Call::Mute);
@@ -69,7 +69,7 @@ public:
     }
 
     /// Records the call.
-    // uses-cert: stamp GOLD F8C8-7BE5-9EB3-DBD1
+    // uses-cert: stamp GOLD C194-2580-6FA6-BFDA
     Answer unmute() override
     {
         log_.push_back(Call::Unmute);
@@ -84,15 +84,15 @@ private:
 };
 
 /// Profile port that writes down each call and answers as told.
-// uses-cert: stamp GOLD 760F-0F21-BCF3-FCB7
+// uses-cert: stamp GOLD 3363-A017-D69A-30C8
 class FakeProfile final : public svc::ISourceProfile {
 public:
     /// Writes into the log the test reads.
-    // uses-cert: stamp GOLD F2B7-4AEA-AF48-1BCA
+    // uses-cert: stamp GOLD F5F8-BB39-082A-4AE2
     explicit FakeProfile(CallLog& log) : log_(log) {}
 
     /// Records the call and the source whose profile is applied.
-    // uses-cert: stamp GOLD 2C47-FC80-DB36-FAC8
+    // uses-cert: stamp GOLD DFBE-6AC4-8737-A2EF
     Answer apply(AudioSource source) override
     {
         log_.push_back(Call::Profile);
@@ -110,15 +110,15 @@ private:
 };
 
 /// Analog supply in the state the test sets.
-// uses-cert: stamp GOLD F3C4-2626-6400-2AB4
+// uses-cert: stamp GOLD 2BE2-05F1-F34E-47D3
 class FakeAnalog final : public svc::IAnalogStatus {
 public:
     /// The state the test set.
-    // uses-cert: stamp GOLD 623B-C81B-C269-3423
+    // uses-cert: stamp GOLD 808C-3C6C-8DAB-C62E
     bool analogOn() const override { return on; }
 
     /// The count the test set.
-    // uses-cert: stamp GOLD 8006-EB23-4892-59C9
+    // uses-cert: stamp GOLD 9E57-191D-161D-92E6
     core::PowerEpoch powerEpoch() const override { return epoch; }
 
     bool on = true;
@@ -126,15 +126,15 @@ public:
 };
 
 /// Wait that writes down how long it was asked to wait.
-// uses-cert: stamp GOLD 653B-8B1E-FF33-484E
+// uses-cert: stamp GOLD 84CB-A2EE-C3FE-69D5
 class FakeWait final : public svc::IWait {
 public:
     /// Writes into the log the test reads.
-    // uses-cert: stamp GOLD 7CC9-B49F-6587-EC25
+    // uses-cert: stamp GOLD 0CBF-AD50-23FF-557C
     explicit FakeWait(CallLog& log) : log_(log) {}
 
     /// Records the call and its length, and returns at once.
-    // uses-cert: stamp GOLD 6E98-D555-706C-4DAE
+    // uses-cert: stamp GOLD 2696-7180-797C-F766
     void wait(core::Delay<core::ms> time) override
     {
         log_.push_back(Call::Wait);
@@ -148,15 +148,15 @@ private:
 };
 
 /// Volume that writes down what it is set to and answers as told.
-// uses-cert: stamp GOLD 3C56-E137-1AED-F3FC
+// uses-cert: stamp GOLD 2345-57B4-A685-DF39
 class FakeVolume final : public svc::IVolume {
 public:
     /// Writes into the log the test reads.
-    // uses-cert: stamp GOLD 6BDE-87C8-B9D1-C07C
+    // uses-cert: stamp GOLD F563-C44A-3FAC-F4DB
     explicit FakeVolume(CallLog& log) : log_(log) {}
 
     /// Records the call and the level.
-    // uses-cert: stamp GOLD 1636-DE3F-E88F-549F
+    // uses-cert: stamp GOLD 5E8E-7960-D3FD-931F
     std::expected<void, svc::VolumeError> setVolume(
         core::VolumeLevel level) override
     {
@@ -173,11 +173,11 @@ private:
 };
 
 /// The volume the listener chose, as the test sets it.
-// uses-cert: stamp GOLD 0019-F445-13B0-7C99
+// uses-cert: stamp GOLD B6EA-2556-CD7A-2BDB
 class FakeChosenVolume final : public svc::IChosenVolume {
 public:
     /// The level the test set.
-    // uses-cert: stamp GOLD C2D6-A8DF-7C84-2CA1
+    // uses-cert: stamp GOLD BBF6-EC16-7B31-3E72
     core::VolumeLevel volume() const override { return db; }
 
     core::VolumeLevel db =
@@ -185,7 +185,7 @@ public:
 };
 
 /// The log and the profile fake, built before the other fakes.
-// uses-cert: stamp GOLD C3F3-F7BA-8F72-E169
+// uses-cert: stamp GOLD 8357-35F3-AC2C-5196
 class FakeShaping {
 public:
     /// Every call, in order.
@@ -195,11 +195,11 @@ public:
 };
 
 /// Every fake port of a selector, over one log.
-// uses-cert: stamp GOLD A069-C6D5-9B90-EB98
+// uses-cert: stamp GOLD 22CE-6485-2A63-CDAE
 class FakeBoard : public FakeShaping {
 public:
     /// The fakes as the selector takes them.
-    // uses-cert: stamp GOLD DD12-E131-66FD-F096
+    // uses-cert: stamp GOLD 746D-4BDE-F9AE-E1D1
     svc::SourcePorts ports()
     {
         return {route_, mute_,   analog_, wait_,

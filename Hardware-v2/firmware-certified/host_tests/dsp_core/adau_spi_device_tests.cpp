@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1BF8-4487-3F2A-D2DD
+// uses-cert: stamp-file GOLD B3AE-3A9D-963B-5845
 /// @file
 /// The settings of the ADAU1452 on the shared SPI host.
 
@@ -8,7 +8,7 @@
 #include "dsp/adau_spi_device.hpp"
 
 /// Chip select 20, mode 3, 10 MHz, and room for a whole block.
-// uses-cert: stamp GOLD D7F8-3B63-6768-F023
+// uses-cert: stamp GOLD D810-F095-CF11-0B85
 TEST(AdauSpiDevice, IsTheLegacyWiring)
 {
     EXPECT_EQ(dsp::kAdauSpiDevice.cs, platform::kPinAdauCs);

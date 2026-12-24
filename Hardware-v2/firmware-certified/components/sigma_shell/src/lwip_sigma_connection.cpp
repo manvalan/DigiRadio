@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A20E-8A29-A8A8-B614
+// uses-cert: stamp-file GOLD E620-725B-BCEF-5D93
 /// @file
 /// One client over a TCP socket.
 
@@ -15,7 +15,7 @@
 
 namespace sigma_shell {
 
-// uses-cert: stamp GOLD 888E-40A1-490C-02FF
+// uses-cert: stamp GOLD 367F-CCF2-3B46-EE6D
 LwipSigmaConnection::LwipSigmaConnection(SocketHandle socket) noexcept
     : socket_(std::move(socket))
 {
@@ -27,7 +27,7 @@ LwipSigmaConnection::LwipSigmaConnection(SocketHandle socket) noexcept
         socket_.get(), SOL_SOCKET, SO_SNDTIMEO, &limit, sizeof(limit));
 }
 
-// uses-cert: stamp GOLD D87B-D97C-E3AD-FEB4
+// uses-cert: stamp GOLD BD83-2A54-663E-D873
 std::expected<dsp::ByteCount, dsp::SocketError> LwipSigmaConnection::receive(
     std::span<std::uint8_t> out, std::chrono::milliseconds wait)
 {
@@ -46,7 +46,7 @@ std::expected<dsp::ByteCount, dsp::SocketError> LwipSigmaConnection::receive(
     return dsp::ByteCount{static_cast<std::size_t>(got)};
 }
 
-// uses-cert: stamp GOLD 7ACD-4BEA-ED2F-CDB8
+// uses-cert: stamp GOLD AD78-69A6-9AA8-BA68
 std::expected<void, dsp::SocketError> LwipSigmaConnection::send(
     std::span<const std::uint8_t> bytes)
 {
@@ -61,7 +61,7 @@ std::expected<void, dsp::SocketError> LwipSigmaConnection::send(
     return {};
 }
 
-// uses-cert: stamp GOLD 4ED3-CC0B-C001-6997
+// uses-cert: stamp GOLD 0F4E-7A83-7907-D13C
 void LwipSigmaConnection::close()
 {
     socket_ = SocketHandle{};

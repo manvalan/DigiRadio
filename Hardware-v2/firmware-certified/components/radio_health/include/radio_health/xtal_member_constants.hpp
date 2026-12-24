@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F694-5A43-D0BC-2EF8
+// uses-cert: stamp-file GOLD 0227-9D64-E5B2-CFB6
 /// @file
 /// Names of the members and values of the "xtal" object. They are short.
 #pragma once

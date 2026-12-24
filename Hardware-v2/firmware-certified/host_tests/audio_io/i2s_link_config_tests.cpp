@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 36AD-3552-7178-062C
+// uses-cert: stamp-file GOLD 2D06-469D-F9E7-4079
 /// @file
 /// Host tests of the I2S link configuration.
 
@@ -17,7 +17,7 @@ using aio::I2sConfigError;
 using aio::I2sLinkConfig;
 
 /// The board pins, to be altered one at a time by a test.
-// uses-cert: stamp GOLD DD79-855C-71F1-E872
+// uses-cert: stamp GOLD 0E0E-5506-3BA7-586C
 I2sGpioNumbers boardPins()
 {
     return {
@@ -29,7 +29,7 @@ I2sGpioNumbers boardPins()
 
 }  // namespace
 
-// uses-cert: stamp GOLD 5168-4428-17EB-1954
+// uses-cert: stamp GOLD CCE3-71E3-F4EB-2242
 TEST(AudioConstants, DescribeThePhilipsFrame)
 {
     EXPECT_EQ(aio::kI2sSampleRate, aio_test::kExpectedRate);
@@ -38,14 +38,14 @@ TEST(AudioConstants, DescribeThePhilipsFrame)
     EXPECT_EQ(aio::kI2sIoTimeout, aio_test::kExpectedTimeout);
 }
 
-// uses-cert: stamp GOLD B4C0-D194-BD0D-F3AB
+// uses-cert: stamp GOLD D097-A61C-BF02-5439
 TEST(AudioConstants, KeepTheDefaultDmaQueueOfTheDriver)
 {
     EXPECT_EQ(aio::kI2sDma.descriptors, aio_test::kIdfDmaDescriptors);
     EXPECT_EQ(aio::kI2sDma.framesPerDescriptor, aio_test::kIdfDmaFrames);
 }
 
-// uses-cert: stamp GOLD 105E-6B36-352E-75AA
+// uses-cert: stamp GOLD E773-B1FF-4690-1F55
 TEST(I2sLinkConfig, BoardConfigurationUsesTheBoardPins)
 {
     const auto config = I2sLinkConfig::forBoard();
@@ -53,7 +53,7 @@ TEST(I2sLinkConfig, BoardConfigurationUsesTheBoardPins)
     EXPECT_EQ(config.sampleRate(), aio_test::kExpectedRate);
 }
 
-// uses-cert: stamp GOLD 3812-4C1F-50E0-BA40
+// uses-cert: stamp GOLD E1CF-5D16-CD61-6EA0
 TEST(I2sLinkConfig, CreateAcceptsTheBoardValues)
 {
     const auto config =
@@ -62,7 +62,7 @@ TEST(I2sLinkConfig, CreateAcceptsTheBoardValues)
     EXPECT_EQ(*config, I2sLinkConfig::forBoard());
 }
 
-// uses-cert: stamp GOLD 153B-9F67-A7A3-6B4A
+// uses-cert: stamp GOLD 6DE8-873B-AD02-6F92
 TEST(I2sLinkConfig, CreateRefusesAPinUsedTwice)
 {
     auto pins = boardPins();
@@ -72,7 +72,7 @@ TEST(I2sLinkConfig, CreateRefusesAPinUsedTwice)
     EXPECT_EQ(config.error(), I2sConfigError::DuplicatePin);
 }
 
-// uses-cert: stamp GOLD 380D-137B-95C3-32EF
+// uses-cert: stamp GOLD 9511-F132-C17B-825C
 TEST(I2sLinkConfig, CreateRefusesAPinOutsideTheAnalogDomain)
 {
     auto pins = boardPins();
@@ -82,7 +82,7 @@ TEST(I2sLinkConfig, CreateRefusesAPinOutsideTheAnalogDomain)
     EXPECT_EQ(config.error(), I2sConfigError::NotAnalogDomainPin);
 }
 
-// uses-cert: stamp GOLD 0A4B-2B61-B488-5027
+// uses-cert: stamp GOLD F630-C1BB-5E30-D870
 TEST(I2sLinkConfig, CreateRefusesAnotherSampleRate)
 {
     const auto config =

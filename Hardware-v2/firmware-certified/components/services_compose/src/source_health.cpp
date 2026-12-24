@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5B80-0AA4-33B9-5606
+// uses-cert: stamp-file GOLD 8E0C-1C6C-F8CE-5B5A
 /// @file
 /// JSON of the audio source.
 
@@ -11,7 +11,7 @@
 
 namespace compose {
 
-// uses-cert: stamp GOLD 145E-AF4A-E6AA-E55E
+// uses-cert: stamp GOLD 0960-367C-9D85-3590
 SourceHealth::SourceHealth(const svc::ISourceSelect& selection,
                            const StandbyLedger& standby,
                            const SourceSyncJob& sync) noexcept
@@ -19,13 +19,13 @@ SourceHealth::SourceHealth(const svc::ISourceSelect& selection,
 {
 }
 
-// uses-cert: stamp GOLD 0F55-5786-E75F-76A0
+// uses-cert: stamp GOLD 0E66-F986-98F2-4F50
 boot::SectionName SourceHealth::name() const
 {
     return boot::SectionName::fixed(kSourcePartName);
 }
 
-// uses-cert: stamp GOLD 6318-0EE9-B50F-2857
+// uses-cert: stamp GOLD 5004-1C16-7C28-A129
 std::optional<boot::SectionValue> SourceHealth::renderValue() const
 {
     boot::JsonObjectBuilder json;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C199-43C6-2181-6CBA
+// uses-cert: stamp-file GOLD 35FF-687D-C5D0-1914
 /// @file
 /// Tests of WifiStation on the fake Wi-Fi seam: start, join, and the
 /// reconnection sampled at each tick with the delays of ReconnectPolicy.
@@ -34,7 +34,7 @@ using boot::BootError;
 using boot_shell_test::FakeEspWifiApi;
 
 /// Credentials built from the valid test values.
-// uses-cert: stamp GOLD F133-3CD1-44DC-AC12
+// uses-cert: stamp GOLD 8477-4426-85CC-71E8
 boot::WifiCredentials validCredentials()
 {
     auto made = boot::WifiCredentials::create(boot_shell_test::kTestSsid,
@@ -43,7 +43,7 @@ boot::WifiCredentials validCredentials()
 }
 
 /// Number of entries of the call log that equal the given one.
-// uses-cert: stamp GOLD E9D7-EC66-CBE7-4C8D
+// uses-cert: stamp GOLD 6D99-F39F-BAF2-A2EF
 std::size_t countCalls(const std::vector<std::string>& calls,
                        const std::string& call)
 {
@@ -52,11 +52,11 @@ std::size_t countCalls(const std::vector<std::string>& calls,
 }
 
 /// Source that always holds the valid test credentials.
-// uses-cert: stamp GOLD FB13-2088-E23B-499D
+// uses-cert: stamp GOLD 0742-03B2-F34E-8D25
 class ValidSource final : public boot::IWifiCredentialSource {
 public:
     /// The valid test credentials.
-    // uses-cert: stamp GOLD A396-F7D5-7A1E-7AC1
+    // uses-cert: stamp GOLD BF80-FC88-CF4C-732D
     [[nodiscard]] std::expected<boot::WifiCredentials, boot::CredError> read()
         const override
     {
@@ -65,11 +65,11 @@ public:
 };
 
 /// Fixture: a station on the fake seam, with a connect that succeeds.
-// uses-cert: stamp GOLD FB18-AF5E-F9B6-4BA7
+// uses-cert: stamp GOLD 68A7-678E-14AC-CB4E
 class WifiStationFixture : public ::testing::Test {
 protected:
     /// Connects with the valid credentials and expects success.
-    // uses-cert: stamp GOLD A6CE-38DB-00C9-2F7F
+    // uses-cert: stamp GOLD D87C-A4EA-DE08-A56D
     void connectValid()
     {
         ASSERT_TRUE(station_.connect(validCredentials()).has_value());
@@ -78,7 +78,7 @@ protected:
     /// Lets the grace of the first join pass with the link still down, so
     /// that the next tick arms the first retry. Returns the uptime at which
     /// that retry is armed.
-    // uses-cert: stamp GOLD 1862-F3A7-A304-F9BC
+    // uses-cert: stamp GOLD 7B47-E070-A177-0C46
     core::Delay<core::ms> armRetries()
     {
         station_.tick(at(core::Delay<core::ms>{0}));
@@ -93,7 +93,7 @@ protected:
 
 }  // namespace
 
-// uses-cert: stamp GOLD 70AB-4618-2DBA-7B99
+// uses-cert: stamp GOLD 6782-A65A-2447-3FE8
 TEST_F(WifiStationFixture, ConnectStartsConfiguresThenJoins)
 {
     connectValid();
@@ -105,7 +105,7 @@ TEST_F(WifiStationFixture, ConnectStartsConfiguresThenJoins)
     EXPECT_EQ(api_.state.calls, expected);
 }
 
-// uses-cert: stamp GOLD 0BFF-E294-49C9-CED4
+// uses-cert: stamp GOLD 1270-EFF1-20EE-42EF
 TEST_F(WifiStationFixture, ConnectPassesCredentialsAndTransmitPower)
 {
     connectValid();
@@ -116,7 +116,7 @@ TEST_F(WifiStationFixture, ConnectPassesCredentialsAndTransmitPower)
     EXPECT_EQ(api_.state.txQuarterDbm, boot::kWifiTxPowerQuarterDbm);
 }
 
-// uses-cert: stamp GOLD E3AC-6C47-56C4-A458
+// uses-cert: stamp GOLD DF4D-2F28-0842-CD77
 TEST_F(WifiStationFixture, TheRadioPortStartsWithoutJoining)
 {
     boot::IStationRadio& radio = station_;
@@ -130,7 +130,7 @@ TEST_F(WifiStationFixture, TheRadioPortStartsWithoutJoining)
 }
 
 /// The join that follows finds the radio started: no second start.
-// uses-cert: stamp GOLD 9DE4-2711-6C4D-EBC3
+// uses-cert: stamp GOLD BEAF-0B75-B22F-7671
 TEST_F(WifiStationFixture, AJoinAfterTheRadioPortDoesNotStartAgain)
 {
     boot::IStationRadio& radio = station_;
@@ -141,7 +141,7 @@ TEST_F(WifiStationFixture, AJoinAfterTheRadioPortDoesNotStartAgain)
     EXPECT_EQ(countCalls(api_.state.calls, "start"), 1U);
 }
 
-// uses-cert: stamp GOLD 78EE-1DDA-1FC2-ADF3
+// uses-cert: stamp GOLD 7199-7F69-C86B-626F
 TEST_F(WifiStationFixture, StationStartsOnlyOnce)
 {
     connectValid();
@@ -153,7 +153,7 @@ TEST_F(WifiStationFixture, StationStartsOnlyOnce)
     EXPECT_EQ(countCalls(api_.state.calls, "join"), 2U);
 }
 
-// uses-cert: stamp GOLD 89FD-2669-87D3-92D9
+// uses-cert: stamp GOLD 5A8E-D826-30B7-2DB8
 TEST_F(WifiStationFixture, FailedStartIsConnectFailedAndNeverJoins)
 {
     api_.state.faults.start = boot_shell_test::kEspErrInvalidState;
@@ -165,7 +165,7 @@ TEST_F(WifiStationFixture, FailedStartIsConnectFailedAndNeverJoins)
     EXPECT_EQ(countCalls(api_.state.calls, "join"), 0U);
 }
 
-// uses-cert: stamp GOLD FF3D-986A-BA95-04BE
+// uses-cert: stamp GOLD 9B9F-FFB0-E96D-284F
 TEST_F(WifiStationFixture, FailedPowerSettingIsConnectFailed)
 {
     api_.state.faults.power = boot_shell_test::kEspErrInvalidArg;
@@ -176,7 +176,7 @@ TEST_F(WifiStationFixture, FailedPowerSettingIsConnectFailed)
     EXPECT_EQ(result.error(), BootError::ConnectFailed);
 }
 
-// uses-cert: stamp GOLD A6B9-3DCC-6C34-F33F
+// uses-cert: stamp GOLD ABA8-8691-7F80-AB96
 TEST_F(WifiStationFixture, FailedConfigureIsConnectFailed)
 {
     api_.state.faults.configure = boot_shell_test::kEspErrInvalidArg;
@@ -187,7 +187,7 @@ TEST_F(WifiStationFixture, FailedConfigureIsConnectFailed)
     EXPECT_EQ(result.error(), BootError::ConnectFailed);
 }
 
-// uses-cert: stamp GOLD D4E6-556E-9469-7023
+// uses-cert: stamp GOLD 2E7B-31C5-7AA8-DBD5
 TEST_F(WifiStationFixture, RefusedJoinIsConnectFailed)
 {
     api_.state.faults.join = boot_shell_test::kEspErrInvalidState;
@@ -198,14 +198,14 @@ TEST_F(WifiStationFixture, RefusedJoinIsConnectFailed)
     EXPECT_EQ(result.error(), BootError::ConnectFailed);
 }
 
-// uses-cert: stamp GOLD 9317-6046-6578-F861
+// uses-cert: stamp GOLD B37A-1EEE-82DF-DC78
 TEST_F(WifiStationFixture, NotConnectedWithoutAnAddress)
 {
     EXPECT_FALSE(station_.isConnected());
     EXPECT_TRUE(station_.ipAddress().empty());
 }
 
-// uses-cert: stamp GOLD 9E93-3F75-8A3A-DA97
+// uses-cert: stamp GOLD 8CB4-F1AE-0914-EEE1
 TEST_F(WifiStationFixture, ConnectedOnceTheAddressIsObtained)
 {
     connectValid();
@@ -216,7 +216,7 @@ TEST_F(WifiStationFixture, ConnectedOnceTheAddressIsObtained)
     EXPECT_EQ(station_.ipAddress(), boot_shell_test::kTestAddress);
 }
 
-// uses-cert: stamp GOLD 9B51-04E1-C8CB-6A84
+// uses-cert: stamp GOLD C7AF-886A-BF9B-B3BE
 TEST_F(WifiStationFixture, TickBeforeConnectNeverJoins)
 {
     station_.tick(at(Delay{0}));
@@ -225,7 +225,7 @@ TEST_F(WifiStationFixture, TickBeforeConnectNeverJoins)
     EXPECT_EQ(countCalls(api_.state.calls, "join"), 0U);
 }
 
-// uses-cert: stamp GOLD 9B2F-E177-00ED-E74F
+// uses-cert: stamp GOLD 814E-43EA-723C-3373
 TEST_F(WifiStationFixture, TickWhileConnectedNeverJoinsAgain)
 {
     connectValid();
@@ -237,7 +237,7 @@ TEST_F(WifiStationFixture, TickWhileConnectedNeverJoinsAgain)
     EXPECT_EQ(countCalls(api_.state.calls, "join"), 1U);
 }
 
-// uses-cert: stamp GOLD 43FC-BE3A-44A3-58E0
+// uses-cert: stamp GOLD 92E7-0023-FF74-0521
 TEST_F(WifiStationFixture, LinkLossRetriesAfterTheBaseDelay)
 {
     connectValid();
@@ -250,7 +250,7 @@ TEST_F(WifiStationFixture, LinkLossRetriesAfterTheBaseDelay)
     EXPECT_EQ(countCalls(api_.state.calls, "join"), 2U);
 }
 
-// uses-cert: stamp GOLD 7660-2203-3AE6-59C3
+// uses-cert: stamp GOLD C878-05E4-DAF7-BEB4
 TEST_F(WifiStationFixture, RetryDelaysGrowAndStopAtTheCap)
 {
     connectValid();
@@ -269,7 +269,7 @@ TEST_F(WifiStationFixture, RetryDelaysGrowAndStopAtTheCap)
     }
 }
 
-// uses-cert: stamp GOLD 0314-B25A-6D33-FD03
+// uses-cert: stamp GOLD D6B9-926B-4E2A-C036
 TEST_F(WifiStationFixture, LinkUpRestartsTheBackoff)
 {
     connectValid();
@@ -289,7 +289,7 @@ TEST_F(WifiStationFixture, LinkUpRestartsTheBackoff)
     EXPECT_EQ(countCalls(api_.state.calls, "join"), before + 1);
 }
 
-// uses-cert: stamp GOLD EBE9-0F19-5B44-A068
+// uses-cert: stamp GOLD 428A-F1CB-F4D9-9C30
 TEST_F(WifiStationFixture, RetryWaitHoldsPastThirtyTwoBits)
 {
     connectValid();
@@ -308,7 +308,7 @@ TEST_F(WifiStationFixture, RetryWaitHoldsPastThirtyTwoBits)
     EXPECT_EQ(countCalls(api_.state.calls, "join"), 2U);
 }
 
-// uses-cert: stamp GOLD 6D85-2DBB-46A8-07DE
+// uses-cert: stamp GOLD F52B-565F-EB41-2CCD
 TEST_F(WifiStationFixture, RefusedRetryJoinIsTriedAgainAtTheNextDelay)
 {
     connectValid();
@@ -323,7 +323,7 @@ TEST_F(WifiStationFixture, RefusedRetryJoinIsTriedAgainAtTheNextDelay)
               boot_shell_test::kJoinsAfterTwoRetries);
 }
 
-// uses-cert: stamp GOLD 32D3-436E-24FE-3FF4
+// uses-cert: stamp GOLD D284-E743-ACF8-AAB9
 TEST_F(WifiStationFixture, NoRetryIsCountedDuringTheFirstJoinGrace)
 {
     connectValid();
@@ -337,7 +337,7 @@ TEST_F(WifiStationFixture, NoRetryIsCountedDuringTheFirstJoinGrace)
     EXPECT_EQ(countCalls(api_.state.calls, "join"), 1U);
 }
 
-// uses-cert: stamp GOLD FD28-4BA0-917C-E99B
+// uses-cert: stamp GOLD D816-8D2E-8101-484A
 TEST_F(WifiStationFixture, ALinkLostAfterTheFirstJoinIsRetriedWithoutGrace)
 {
     connectValid();
@@ -354,7 +354,7 @@ TEST_F(WifiStationFixture, ALinkLostAfterTheFirstJoinIsRetriedWithoutGrace)
 
 /// A scan holds the radio: no join is asked, and the first tick that finds
 /// the radio free joins, with no further wait.
-// uses-cert: stamp GOLD 7FA1-DC48-7CF4-1F62
+// uses-cert: stamp GOLD 9034-FAA3-A6C0-6C03
 TEST_F(WifiStationFixture, ARetryWaitsForTheTurnOfTheRadio)
 {
     connectValid();
@@ -371,7 +371,7 @@ TEST_F(WifiStationFixture, ARetryWaitsForTheTurnOfTheRadio)
 
 /// A tick put off by a scan is not a failed attempt: the wait that follows
 /// the join is the second of the backoff.
-// uses-cert: stamp GOLD 14E5-6905-3344-7840
+// uses-cert: stamp GOLD 5DEA-75B8-C680-E880
 TEST_F(WifiStationFixture, APutOffRetryDoesNotGrowTheBackoff)
 {
     connectValid();
@@ -395,7 +395,7 @@ TEST_F(WifiStationFixture, APutOffRetryDoesNotGrowTheBackoff)
 
 /// With the radio free the retry joins and gives the turn back at once,
 /// also when the driver refuses the join.
-// uses-cert: stamp GOLD C62C-0270-2B01-C400
+// uses-cert: stamp GOLD 5E8B-87F4-D7C6-C2C9
 TEST_F(WifiStationFixture, ARetryGivesTheTurnBackAfterTheJoin)
 {
     connectValid();
@@ -410,7 +410,7 @@ TEST_F(WifiStationFixture, ARetryGivesTheTurnBackAfterTheJoin)
 
 /// A scan holds the radio at the first join: nothing is refused and nothing
 /// is sent, and the first tick that finds the radio free joins.
-// uses-cert: stamp GOLD 109E-FE71-9F2F-764D
+// uses-cert: stamp GOLD 71EC-359E-B435-7D7C
 TEST_F(WifiStationFixture, AConnectWaitsForTheTurnOfTheRadio)
 {
     ASSERT_TRUE(turn_.tryTake().has_value());
@@ -429,7 +429,7 @@ TEST_F(WifiStationFixture, AConnectWaitsForTheTurnOfTheRadio)
 
 /// With the radio free the first join is asked at once and the turn is given
 /// back, also when the driver refuses it; the refusal is not asked again.
-// uses-cert: stamp GOLD 279D-E821-382E-0FAC
+// uses-cert: stamp GOLD 56B7-DB81-AC0F-99FE
 TEST_F(WifiStationFixture, AConnectGivesTheTurnBackAfterTheJoin)
 {
     api_.state.faults.join = boot_shell_test::kEspErrInvalidState;
@@ -443,7 +443,7 @@ TEST_F(WifiStationFixture, AConnectGivesTheTurnBackAfterTheJoin)
 
 /// A join put off and then refused by the driver stays due, and the radio is
 /// given back each time.
-// uses-cert: stamp GOLD 21AC-F9E3-CFB8-3B13
+// uses-cert: stamp GOLD 16E6-08AF-E901-CC1A
 TEST_F(WifiStationFixture, APutOffJoinStaysDueUntilTheDriverTakesIt)
 {
     ASSERT_TRUE(turn_.tryTake().has_value());
@@ -462,7 +462,7 @@ TEST_F(WifiStationFixture, APutOffJoinStaysDueUntilTheDriverTakesIt)
 
 /// A save put off by a scan is dropped by a newer save made with the radio
 /// free: the newer network is joined and the older one never comes back.
-// uses-cert: stamp GOLD 6867-0519-9DDC-05F2
+// uses-cert: stamp GOLD B453-2235-75E5-3422
 TEST_F(WifiStationFixture, ANewerConnectDropsTheJoinPutOff)
 {
     ASSERT_TRUE(turn_.tryTake().has_value());
@@ -482,7 +482,7 @@ TEST_F(WifiStationFixture, ANewerConnectDropsTheJoinPutOff)
 
 /// A save from the page while a scan runs is taken, not failed: the station
 /// joins on its first tick with the radio free.
-// uses-cert: stamp GOLD 6E6D-DDAE-22CE-C608
+// uses-cert: stamp GOLD 5FED-ED4A-8EEE-FB43
 TEST_F(WifiStationFixture, ASavedJoinWaitsForTheTurnOfTheRadio)
 {
     boot::CredentialRevisionCell revisions;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AAEC-8BA3-2595-DBFB
+// uses-cert: stamp-file GOLD 57E7-6BC2-17C5-3BAF
 /// @file
 /// Port that tells whether the home network is copied for the safe image.
 #pragma once
@@ -27,7 +27,7 @@ enum class SafeNetworkState : std::uint8_t {
 };
 
 /// The state of the copy. A read changes nothing.
-// uses-cert: stamp GOLD 3B22-E5F3-4D17-348B
+// uses-cert: stamp GOLD 7C9D-352F-D6D8-51EF
 class ISafeNetworkStatus {
 public:
     /// Lets the concrete port release its resources.
@@ -38,11 +38,11 @@ public:
 };
 
 /// Stands in while nothing on the board copies the network.
-// uses-cert: stamp GOLD 2B26-9EFC-DAD1-9961
+// uses-cert: stamp GOLD A6C4-0D84-1824-BE6F
 class NoSafeNetworkCopy final : public ISafeNetworkStatus {
 public:
     /// Always NotTried.
-    // uses-cert: stamp GOLD 7E51-92D7-3974-F646
+    // uses-cert: stamp GOLD C229-9C4F-0980-DF54
     [[nodiscard]] SafeNetworkState state() const noexcept override
     {
         return SafeNetworkState::NotTried;

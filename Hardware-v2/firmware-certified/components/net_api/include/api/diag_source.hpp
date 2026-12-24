@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D66E-5E18-7A8F-0528
+// uses-cert: stamp-file GOLD 7B38-9EB1-96C5-1FCB
 /// @file
 /// Port through which the HTTP layer reaches the diagnostics of the board.
 #pragma once
@@ -16,7 +16,7 @@ namespace api {
 /// with Timeout past it. A check that could not be read is returned as
 /// NotRun or MeasuredFailed, never left out and never as MeasuredOk. At most
 /// kMaxDiagChecks checks and kMaxDiagTasks task stacks.
-// uses-cert: stamp GOLD BED4-6DF5-3D6F-B42A
+// uses-cert: stamp GOLD 2E04-6344-AF28-9724
 class IDiagSource {
 public:
     /// Lets the concrete source release its resources.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D1BD-A1FA-B5CF-E1DD
+// uses-cert: stamp-file GOLD 9541-2196-9346-09FB
 /// @file
 /// Host tests of the views of the radio values.
 
@@ -16,7 +16,7 @@ using radio_api::serviceViewsOf;
 using radio_api::statusViewOf;
 
 /// A booted radio on FM with a valid channel.
-// uses-cert: stamp GOLD 8D75-4EE1-13F4-7088
+// uses-cert: stamp GOLD F4B1-7AEC-7849-7A2A
 radio::RadioHealth fmHealth()
 {
     radio::RadioHealth health{};
@@ -32,7 +32,7 @@ radio::RadioHealth fmHealth()
 }
 
 /// A booted radio on DAB with an acquired ensemble.
-// uses-cert: stamp GOLD EE31-68A1-3F4C-9E06
+// uses-cert: stamp GOLD F2A8-B6E7-8D6A-1386
 radio::RadioHealth dabHealth()
 {
     radio::RadioHealth health{};
@@ -50,7 +50,7 @@ radio::RadioHealth dabHealth()
     return health;
 }
 
-// uses-cert: stamp GOLD 0717-95EA-C184-B116
+// uses-cert: stamp GOLD CE4F-B654-2AB8-597C
 TEST(TunerViewMap, showsNothingBootedWithTheAnalogSideOff)
 {
     const api::TunerStatusView view = statusViewOf(radio::RadioHealth{});
@@ -62,7 +62,7 @@ TEST(TunerViewMap, showsNothingBootedWithTheAnalogSideOff)
     EXPECT_FALSE(view.dab.has_value());
 }
 
-// uses-cert: stamp GOLD B2F6-655B-7E25-1C40
+// uses-cert: stamp GOLD 18AD-8797-3281-DF49
 TEST(TunerViewMap, showsTheFmMeasure)
 {
     const api::TunerStatusView view = statusViewOf(fmHealth());
@@ -79,7 +79,7 @@ TEST(TunerViewMap, showsTheFmMeasure)
     EXPECT_TRUE(view.fm->rds.stationName.empty());
 }
 
-// uses-cert: stamp GOLD 2362-4B06-9753-59ED
+// uses-cert: stamp GOLD 8D5C-3B8F-B7BF-C350
 TEST(TunerViewMap, showsTheDabMeasure)
 {
     const api::TunerStatusView view = statusViewOf(dabHealth());
@@ -95,7 +95,7 @@ TEST(TunerViewMap, showsTheDabMeasure)
     EXPECT_FALSE(view.dab->programme.serviceId.has_value());
 }
 
-// uses-cert: stamp GOLD EBF8-3E59-7EA9-4A32
+// uses-cert: stamp GOLD 3F35-804D-DB4E-F9A3
 TEST(TunerViewMap, showsTheServiceOnAir)
 {
     api::TunerStatusView view = statusViewOf(dabHealth());
@@ -110,7 +110,7 @@ TEST(TunerViewMap, showsTheServiceOnAir)
               radio_api_test::kComponentId);
 }
 
-// uses-cert: stamp GOLD F2B4-70D4-6960-EE75
+// uses-cert: stamp GOLD B1B6-D4EB-A93A-C17E
 TEST(TunerViewMap, showsNoServiceWhenNonePlays)
 {
     api::TunerStatusView view = statusViewOf(dabHealth());
@@ -120,7 +120,7 @@ TEST(TunerViewMap, showsNoServiceWhenNonePlays)
     EXPECT_FALSE(view.dab->programme.componentId.has_value());
 }
 
-// uses-cert: stamp GOLD AE8A-2E8B-D45B-BBEF
+// uses-cert: stamp GOLD 71F1-2DE9-DB1C-B3A5
 TEST(TunerViewMap, isNotLockedWithoutAValidMeasure)
 {
     radio::RadioHealth fm = fmHealth();
@@ -133,7 +133,7 @@ TEST(TunerViewMap, isNotLockedWithoutAValidMeasure)
     EXPECT_FALSE(statusViewOf(dab).locked);
 }
 
-// uses-cert: stamp GOLD 8660-3A1C-EFAE-493B
+// uses-cert: stamp GOLD A4BF-CF8F-E89F-69FD
 TEST(TunerViewMap, listsTheFirstComponentOfEachService)
 {
     radio::ServiceList list = radio_api_test::sampleList();
@@ -149,7 +149,7 @@ TEST(TunerViewMap, listsTheFirstComponentOfEachService)
 }
 
 /// Name and text go out as their UTF-8; nothing heard, nothing sent.
-// uses-cert: stamp GOLD 6F19-0AFA-874D-156F
+// uses-cert: stamp GOLD 292A-A2B5-1EB2-1B7E
 TEST(TunerViewMap, mapsTheRdsTexts)
 {
     const std::array<std::byte, 2> bytes{std::byte{'h'}, std::byte{'i'}};

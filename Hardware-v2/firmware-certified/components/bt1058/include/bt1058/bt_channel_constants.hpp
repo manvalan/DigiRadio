@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5333-5578-ADC6-9643
+// uses-cert: stamp-file GOLD 0DEB-053B-53AB-189F
 /// @file
 /// Values of the channel of the AT commands of the BT1058.
 #pragma once

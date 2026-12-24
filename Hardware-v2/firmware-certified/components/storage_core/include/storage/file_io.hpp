@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 338F-270B-0DA3-5D2C
+// uses-cert: stamp-file GOLD 35B7-B66E-B7B9-0A2D
 /// @file
 /// Seam to the raw files of the mounted volume.
 #pragma once
@@ -14,7 +14,7 @@
 namespace storage {
 
 /// Raw operations on the files. One task at a time may use it.
-// uses-cert: stamp GOLD C433-EB46-3F58-A409
+// uses-cert: stamp GOLD 42F0-A1CD-CC1F-4B6C
 class IFileIo {
 public:
     /// Implementations are released through this interface.

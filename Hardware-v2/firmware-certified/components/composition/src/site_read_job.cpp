@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F161-CA48-8047-A699
+// uses-cert: stamp-file GOLD C54F-E638-3B34-7E4F
 /// @file
 /// One read of the site, published in the cell.
 
@@ -6,14 +6,14 @@
 
 namespace composition {
 
-// uses-cert: stamp GOLD CC6A-9446-4FF7-385D
+// uses-cert: stamp GOLD 53A7-281B-7427-BAD4
 bool settles(api::SiteApprovalOutcome found) noexcept
 {
     return found != api::SiteApprovalOutcome::NotChecked &&
            found != api::SiteApprovalOutcome::SiteUnreachable;
 }
 
-// uses-cert: stamp GOLD 1105-4BAA-53C4-B7D7
+// uses-cert: stamp GOLD B535-F6D4-A292-212B
 SiteReadJob::SiteReadJob(const api::SiteApproval& site,
                          const boot::IRunningImage& image) noexcept
     : site_(site), image_(image)
@@ -22,7 +22,7 @@ SiteReadJob::SiteReadJob(const api::SiteApproval& site,
 
 /// Only this run writes the cell, and it stops for good once Approved: the
 /// digest is never rewritten after a reader may look at it.
-// uses-cert: stamp GOLD D431-2184-F456-C755
+// uses-cert: stamp GOLD 7FC0-E4FC-B81E-FA00
 void SiteReadJob::run()
 {
     if (settles(cell_.load(std::memory_order_relaxed))) {
@@ -41,7 +41,7 @@ void SiteReadJob::run()
     cell_.store(site_.outcome(), std::memory_order_release);
 }
 
-// uses-cert: stamp GOLD B9B8-7D23-15EF-D180
+// uses-cert: stamp GOLD 3C5D-CAC1-9B76-9D28
 boot::ApprovalVerdict SiteReadJob::approvalOf(
     const core::Sha256Digest& image) const
 {
@@ -51,7 +51,7 @@ boot::ApprovalVerdict SiteReadJob::approvalOf(
                : boot::ApprovalVerdict::Withheld;
 }
 
-// uses-cert: stamp GOLD 88DF-6B87-3D94-B045
+// uses-cert: stamp GOLD 3E21-A1DC-036B-6976
 api::SiteApprovalOutcome SiteReadJob::outcome() const noexcept
 {
     return cell_.load(std::memory_order_acquire);

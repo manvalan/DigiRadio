@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1830-7029-9C9A-7032
+// uses-cert: stamp-file GOLD 66AD-8B46-F56C-5B30
 /// @file
 /// Test double of the flash chip seam.
 #pragma once
@@ -14,18 +14,18 @@
 namespace radio_shell_test {
 
 /// Chip that records each read and fills the bytes with one value.
-// uses-cert: stamp GOLD 2429-326F-356B-1AEC
+// uses-cert: stamp GOLD 8102-EBA7-0AD5-E3BD
 class FakeFlashChipApi final : public radio_shell::IFlashChipApi {
 public:
     /// One read as it reached the chip.
-    // uses-cert: stamp GOLD E73F-ECFB-847A-7BB8
+    // uses-cert: stamp GOLD 6C04-CF8B-4591-3D58
     struct Read {
         std::uint32_t address;
         std::size_t size;
     };
 
     /// Records the read, fills out and returns the scripted code.
-    // uses-cert: stamp GOLD 04B5-AAA5-EF16-EE2D
+    // uses-cert: stamp GOLD 79B1-A78A-121D-D887
     [[nodiscard]] boot_shell::EspCode readChip(
         core::FlashOffset address,
         std::span<std::uint8_t> out) const override
@@ -38,11 +38,11 @@ public:
     }
 
     /// Makes every later read return the given code.
-    // uses-cert: stamp GOLD D3AB-91C3-FCCD-2BFD
+    // uses-cert: stamp GOLD 0BF0-DA0E-52E8-6812
     void failWith(boot_shell::EspCode code) noexcept { code_ = code; }
 
     /// Every read asked for, in order.
-    // uses-cert: stamp GOLD 33DE-3D06-7FB8-6950
+    // uses-cert: stamp GOLD 646D-2B18-C88E-DF53
     [[nodiscard]] const std::vector<Read>& reads() const noexcept
     {
         return reads_;

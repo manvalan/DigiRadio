@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7639-68A7-112A-727D
+// uses-cert: stamp-file GOLD A356-AA73-A298-883C
 /// @file
 /// Seam to the board filesystem: where it can live and what can be done
 /// with it. The shell over the real filesystem implements it.
@@ -30,11 +30,11 @@ enum class FsContent : std::uint8_t {
 };
 
 /// Room of a mounted volume; what is used never exceeds the total.
-// uses-cert: stamp GOLD CAC7-7D4C-5B00-858B
+// uses-cert: stamp GOLD 7530-E179-DF16-36ED
 class FsUsage {
 public:
     /// The figures, or AboveMax when used is larger than total.
-    // uses-cert: stamp GOLD 550A-2397-E9BA-C2AF
+    // uses-cert: stamp GOLD 4052-2050-4ED3-7D6D
     [[nodiscard]] static std::expected<FsUsage, core::RangeError> make(
         core::Size<core::bytes> total,
         core::Size<core::bytes> used) noexcept
@@ -46,28 +46,28 @@ public:
     }
 
     /// Bytes the volume can hold.
-    // uses-cert: stamp GOLD 2AA3-98E9-EEDB-E1CE
+    // uses-cert: stamp GOLD D766-21D6-0CB1-EC40
     [[nodiscard]] core::Size<core::bytes> total() const noexcept
     {
         return total_;
     }
 
     /// Bytes taken.
-    // uses-cert: stamp GOLD 6D76-0B4D-2F0F-F773
+    // uses-cert: stamp GOLD C412-88E2-57E3-D1DF
     [[nodiscard]] core::Size<core::bytes> used() const noexcept
     {
         return used_;
     }
 
     /// Bytes still free.
-    // uses-cert: stamp GOLD 421C-C05C-EE20-7499
+    // uses-cert: stamp GOLD 7FFB-B482-C83E-7DE9
     [[nodiscard]] core::Size<core::bytes> free() const noexcept
     {
         return total_ - used_;
     }
 
 private:
-    // uses-cert: stamp GOLD 55EF-F4FA-380E-E68B
+    // uses-cert: stamp GOLD DA6B-128E-9A31-B36A
     FsUsage(core::Size<core::bytes> total,
             core::Size<core::bytes> used) noexcept
         : total_{total}, used_{used}
@@ -79,7 +79,7 @@ private:
 };
 
 /// Filesystem volume on one of the targets.
-// uses-cert: stamp GOLD 1448-E694-C33F-1EB1
+// uses-cert: stamp GOLD 8F38-8B15-FE5B-FBC8
 class IFsVolume {
 public:
     /// Implementations are released through this interface.

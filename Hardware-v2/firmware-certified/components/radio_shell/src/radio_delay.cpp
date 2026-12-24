@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 591A-A07E-E1A3-4CF7
+// uses-cert: stamp-file GOLD 6FAC-8AA9-7A3B-1124
 /// @file
 /// Rounding of a wait to whole ticks.
 
@@ -8,10 +8,10 @@
 
 namespace radio_shell {
 
-// uses-cert: stamp GOLD F042-3B92-9A34-53C7
+// uses-cert: stamp GOLD 9DEA-1063-EC8D-3FDA
 RadioDelay::RadioDelay(IRtosTickApi& rtos) noexcept : rtos_(rtos) {}
 
-// uses-cert: stamp GOLD 403B-29B1-8094-0F2C
+// uses-cert: stamp GOLD 9864-AC04-5BE9-58A9
 void RadioDelay::wait(core::Delay<core::ms> duration)
 {
     const auto ms = static_cast<std::uint32_t>(duration.value());

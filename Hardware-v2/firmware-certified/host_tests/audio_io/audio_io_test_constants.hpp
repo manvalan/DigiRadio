@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6598-091B-50E0-0DF6
+// uses-cert: stamp-file GOLD AEAD-470D-0414-5953
 /// @file
 /// Values that the audio_io tests use. The tests name every number here, so
 /// that no literal other than 0, 1 and 2 appears in a test source.

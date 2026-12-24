@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 21E5-E519-5DF8-74D2
+// uses-cert: stamp-file GOLD 05E6-EB89-C5B3-63C4
 /// @file
 /// The reader of the data queue.
 
@@ -9,13 +9,13 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 908C-3222-0004-67A2
+// uses-cert: stamp GOLD C0B3-28A3-914A-E4C2
 ServiceDataReader::ServiceDataReader(ServiceBlockBuffer& buffer) noexcept
     : buffer_(buffer)
 {
 }
 
-// uses-cert: stamp GOLD D0E6-9352-E6BA-C5B8
+// uses-cert: stamp GOLD 2880-93A1-0B61-5EC6
 RadioStatus ServiceDataReader::drain(TunerLink& link, IServiceDataSink& sink)
 {
     const auto queue =
@@ -34,7 +34,7 @@ RadioStatus ServiceDataReader::drain(TunerLink& link, IServiceDataSink& sink)
     return outcome;
 }
 
-// uses-cert: stamp GOLD D722-2EC6-2780-96AF
+// uses-cert: stamp GOLD 2393-6BA0-0EED-E87D
 RadioResult<QueueStatus> ServiceDataReader::peek(TunerLink& link)
 {
     const auto header =
@@ -43,7 +43,7 @@ RadioResult<QueueStatus> ServiceDataReader::peek(TunerLink& link)
         .and_then(parseQueueStatus);
 }
 
-// uses-cert: stamp GOLD AE0A-31B3-BD9D-9464
+// uses-cert: stamp GOLD 3DFA-44C1-6CC2-304C
 RadioStatus ServiceDataReader::takeOne(TunerLink& link,
                                        IServiceDataSink& sink)
 {
@@ -62,7 +62,7 @@ RadioStatus ServiceDataReader::takeOne(TunerLink& link,
     return deliver(link, *bytes, sink);
 }
 
-// uses-cert: stamp GOLD 0900-2B67-356D-289A
+// uses-cert: stamp GOLD 79F2-308D-F135-BF17
 RadioStatus ServiceDataReader::deliver(TunerLink& link,
                                        std::size_t bytes,
                                        IServiceDataSink& sink)

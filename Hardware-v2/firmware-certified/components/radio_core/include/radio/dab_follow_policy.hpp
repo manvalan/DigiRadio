@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0810-F954-4709-AB7F
+// uses-cert: stamp-file GOLD 5DFF-0D29-3AA4-1E46
 /// @file
 /// The decisions of DAB following.
 #pragma once
@@ -13,7 +13,7 @@
 namespace radio {
 
 /// When a DAB service is lost, and when its linking is to be read.
-// uses-cert: stamp GOLD AC15-D0BD-CE95-3BDB
+// uses-cert: stamp GOLD 3724-269A-D774-A8D1
 class DabFollowPolicy {
 public:
     /// Notes what plays; another service starts over.

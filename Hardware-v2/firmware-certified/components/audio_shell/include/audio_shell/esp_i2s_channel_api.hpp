@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 55A4-35E1-28C8-DE55
+// uses-cert: stamp-file GOLD 5DEC-F28F-B224-BDB1
 /// @file
 /// Seam over the ESP-IDF calls on a pair of I2S channels.
 #pragma once
@@ -13,7 +13,7 @@
 namespace aio_shell {
 
 /// The slave channel pair of one I2S port, one driver call per method.
-// uses-cert: stamp GOLD 82CD-E12E-811C-5ACC
+// uses-cert: stamp GOLD 4115-D6C5-A91F-2EFE
 class IEspI2sChannelApi {
 public:
     /// Lets the concrete seam release its resources.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0C28-1676-70E4-F83A
+// uses-cert: stamp-file GOLD A03B-8E91-BE06-7801
 /// @file
 /// An antenna store the tests fill and break.
 #pragma once
@@ -10,7 +10,7 @@
 namespace radio_test {
 
 /// Keeps the capacitors in memory.
-// uses-cert: stamp GOLD 069E-7CDB-D997-5A6C
+// uses-cert: stamp GOLD 4E2A-6EEF-BEA1-E10C
 class FakeAntennaStore final : public radio::IAntennaCapStore {
 public:
     /// What is kept, by band.
@@ -19,7 +19,7 @@ public:
     bool broken = false;
 
     /// See the interface.
-    // uses-cert: stamp GOLD D592-FFEF-0827-538D
+    // uses-cert: stamp GOLD 12D9-9276-FE97-D103
     [[nodiscard]] std::optional<radio::AntennaCapacitor> load(
         radio::Band band) const override
     {
@@ -31,7 +31,7 @@ public:
     }
 
     /// See the interface.
-    // uses-cert: stamp GOLD 9CA2-12C1-CBB7-7BF7
+    // uses-cert: stamp GOLD 52C9-A1D6-47EE-C556
     [[nodiscard]] std::expected<void, radio::AntennaStoreError> save(
         radio::Band band, radio::AntennaCapacitor capacitor) override
     {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FE1A-A56D-8677-8F48
+// uses-cert: stamp-file GOLD D851-37B2-476A-C5B5
 /// @file
 /// Tests of the time of Rome.
 #include <gtest/gtest.h>
@@ -12,7 +12,7 @@ namespace {
 using namespace svc_test;
 using svc::RomeTime;
 
-// uses-cert: stamp GOLD C78F-64A5-E696-DC39
+// uses-cert: stamp GOLD 7F32-0ADB-3CD6-546C
 TEST(RomeTime, SummerTimeFollowsTheLastSundays)
 {
     EXPECT_FALSE(RomeTime::isSummer(kEpoch));
@@ -24,13 +24,13 @@ TEST(RomeTime, SummerTimeFollowsTheLastSundays)
     EXPECT_TRUE(RomeTime::isSummer(kFirstSummerSecond2027));
 }
 
-// uses-cert: stamp GOLD 68B3-BA06-24BF-EFC5
+// uses-cert: stamp GOLD 90E3-4DCC-A80C-19C1
 TEST(RomeTime, TheEpochIsAThursdayAtOne)
 {
     EXPECT_EQ(RomeTime::fromUtc(kEpoch), localAt(kThursday, 1, 0));
 }
 
-// uses-cert: stamp GOLD 29F9-0D26-6C18-D7C1
+// uses-cert: stamp GOLD 5812-F136-10F0-2DF0
 TEST(RomeTime, TheClockJumpsAndRepeatsAtTheChanges)
 {
     EXPECT_EQ(RomeTime::fromUtc(kLastWinterSecond2026),
@@ -43,7 +43,7 @@ TEST(RomeTime, TheClockJumpsAndRepeatsAtTheChanges)
               localAt(kSunday, 2, 0));
 }
 
-// uses-cert: stamp GOLD E7A4-BF15-1095-CDFD
+// uses-cert: stamp GOLD C996-CFE9-3847-CBE2
 TEST(RomeTime, TheWeekWrapsAtLocalMidnight)
 {
     EXPECT_EQ(RomeTime::fromUtc(kLastSundaySecond),
@@ -54,7 +54,7 @@ TEST(RomeTime, TheWeekWrapsAtLocalMidnight)
               localAt(kWednesday, 0, 0));
 }
 
-// uses-cert: stamp GOLD 9D7F-FE17-55C6-5355
+// uses-cert: stamp GOLD 385A-C132-D42F-8258
 TEST(RomeTime, KnowsTheLeapDay)
 {
     EXPECT_EQ(RomeTime::fromUtc(kLeapDayNoon),

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9ACB-C7F8-E242-170B
+// uses-cert: stamp-file GOLD F024-A9EC-E285-E3F2
 /// @file
 /// POST /api/bluetooth/enable, disable, scan, connect and reconnect: long
 /// routes, completed by the long worker.
@@ -16,11 +16,11 @@ namespace api {
 
 /// POST enable or disable, answering {"status":"enabled"} or "disabled".
 /// The body is not read.
-// uses-cert: stamp GOLD 8B3E-6239-ACAA-242D
+// uses-cert: stamp GOLD 8C2C-AAEF-8BDD-1DF6
 class BluetoothPowerEndpoint final : public ILongEndpoint {
 public:
     /// Serves one direction over the port, which must outlive the endpoint.
-    // uses-cert: stamp GOLD 9166-22C2-8F08-1717
+    // uses-cert: stamp GOLD 7AC2-673C-ABFF-9357
     BluetoothPowerEndpoint(IBluetoothControl& port, const ICommandGate& gate,
                            BtPower target) noexcept
         : port_(port), gate_(gate), target_(target)
@@ -42,11 +42,11 @@ private:
 };
 
 /// POST scan: {"seconds":1..255}, 45 by default.
-// uses-cert: stamp GOLD 969F-4A4F-BB06-AE03
+// uses-cert: stamp GOLD B185-7518-7A4C-D47C
 class BluetoothScanEndpoint final : public ILongEndpoint {
 public:
     /// Serves the route over the port, which must outlive the endpoint.
-    // uses-cert: stamp GOLD 59A6-C7BB-9C18-43F6
+    // uses-cert: stamp GOLD D476-6453-7343-8A4B
     BluetoothScanEndpoint(IBluetoothDiscovery& port,
                           const ICommandGate& gate) noexcept
         : port_(port), gate_(gate)
@@ -70,11 +70,11 @@ private:
 };
 
 /// POST connect: {"mac":…,"name":…,"save":…}.
-// uses-cert: stamp GOLD CCDF-892B-7636-108E
+// uses-cert: stamp GOLD D5D5-53A1-72FF-FACE
 class BluetoothConnectEndpoint final : public ILongEndpoint {
 public:
     /// Serves the route over the port, which must outlive the endpoint.
-    // uses-cert: stamp GOLD 0C69-C2B9-EBB5-3658
+    // uses-cert: stamp GOLD 75E6-0BFB-4C8E-9C24
     BluetoothConnectEndpoint(IBluetoothDiscovery& port,
                              const ICommandGate& gate) noexcept
         : port_(port), gate_(gate)
@@ -98,11 +98,11 @@ private:
 };
 
 /// POST reconnect: connects the saved speaker. The body is not read.
-// uses-cert: stamp GOLD FBC2-CAA6-8E7A-513A
+// uses-cert: stamp GOLD 19C8-7332-4C1C-328C
 class BluetoothReconnectEndpoint final : public ILongEndpoint {
 public:
     /// Serves the route over the port, which must outlive the endpoint.
-    // uses-cert: stamp GOLD 5AC6-B39B-F1CE-0D60
+    // uses-cert: stamp GOLD 3F73-4424-0098-574D
     BluetoothReconnectEndpoint(IBluetoothDiscovery& port,
                                const ICommandGate& gate) noexcept
         : port_(port), gate_(gate)

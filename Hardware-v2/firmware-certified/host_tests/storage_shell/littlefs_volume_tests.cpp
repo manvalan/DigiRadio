@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FE77-D7DB-E183-0375
+// uses-cert: stamp-file GOLD D1BA-4E9C-48A3-AE5B
 /// @file
 /// Host tests of the volume over fakes of the attach and of the library.
 
@@ -21,7 +21,7 @@ using storage_test::kProbed;
 using Log = std::vector<std::string>;
 
 /// A volume over fakes.
-// uses-cert: stamp GOLD 9944-41C3-2F69-3F46
+// uses-cert: stamp GOLD 7EFE-6D1E-CD48-73E4
 struct Rig {
     storage_test::FakeAttach attach;
     storage_test::FakeLittleFs library;
@@ -30,7 +30,7 @@ struct Rig {
     storage_test::LoggingHeartbeat heart{library.log};
     storage_shell::LittleFsVolume volume;
 
-    // uses-cert: stamp GOLD 899C-B946-60F0-389E
+    // uses-cert: stamp GOLD ED0D-997A-905C-7449
     explicit Rig(const U3Probe& probe = U3Probe::read(kProbed))
         : volume{{attach, library, yield, ota, heart}, probe}
     {
@@ -38,7 +38,7 @@ struct Rig {
 };
 
 /// The log of a format of the given number of blocks.
-// uses-cert: stamp GOLD EAAF-A7EE-4DEB-8AE9
+// uses-cert: stamp GOLD 63A8-AAB5-5506-0EAA
 Log formatLog(std::size_t blocks)
 {
     Log log;
@@ -52,7 +52,7 @@ Log formatLog(std::size_t blocks)
 }
 
 /// Expects the erased blocks to cover the region of U3 in order.
-// uses-cert: stamp GOLD F741-C02C-A3C9-9B69
+// uses-cert: stamp GOLD 62B1-9415-D767-F25F
 void expectWholeRegion(const std::vector<core::FlashRegion>& erased)
 {
     core::FlashOffset next = storage::kU3FsRegion.start();
@@ -63,7 +63,7 @@ void expectWholeRegion(const std::vector<core::FlashRegion>& erased)
     EXPECT_EQ(next, storage::kU3FsRegion.end());
 }
 
-// uses-cert: stamp GOLD A637-8F66-01D7-CFB4
+// uses-cert: stamp GOLD 7353-0BCA-35C5-6179
 TEST(LittleFsVolumeMount, AttachesWithTheProbedIdAndNeverFormats)
 {
     Rig rig;
@@ -72,7 +72,7 @@ TEST(LittleFsVolumeMount, AttachesWithTheProbedIdAndNeverFormats)
     EXPECT_EQ(rig.library.log, Log{"mount"});
 }
 
-// uses-cert: stamp GOLD 60D3-4430-D0E9-4416
+// uses-cert: stamp GOLD DDB6-EED2-EFB7-CA29
 TEST(LittleFsVolumeMount, ReportsAFailedMountAndStaysUnmounted)
 {
     Rig rig;
@@ -83,7 +83,7 @@ TEST(LittleFsVolumeMount, ReportsAFailedMountAndStaysUnmounted)
     EXPECT_FALSE(rig.volume.usage());
 }
 
-// uses-cert: stamp GOLD C498-97A6-2684-42EE
+// uses-cert: stamp GOLD 12F4-6C32-5793-5693
 TEST(LittleFsVolumeMount, ReportsAFailedAttach)
 {
     Rig rig;
@@ -93,7 +93,7 @@ TEST(LittleFsVolumeMount, ReportsAFailedAttach)
     EXPECT_EQ(rig.library.log, Log{});
 }
 
-// uses-cert: stamp GOLD 4B64-D4D6-723E-26E5
+// uses-cert: stamp GOLD A5E9-897B-D967-65F0
 TEST(LittleFsVolumeMount, RefusesNoTarget)
 {
     Rig rig;
@@ -102,7 +102,7 @@ TEST(LittleFsVolumeMount, RefusesNoTarget)
     EXPECT_TRUE(rig.attach.ids.empty());
 }
 
-// uses-cert: stamp GOLD DA2A-6541-974B-63E0
+// uses-cert: stamp GOLD 4717-1532-5807-91B1
 TEST(LittleFsVolumeMount, AttachesNothingWithoutAnIdFromAnIdlePart)
 {
     for (const U3Probe& probe :
@@ -114,7 +114,7 @@ TEST(LittleFsVolumeMount, AttachesNothingWithoutAnIdFromAnIdlePart)
     }
 }
 
-// uses-cert: stamp GOLD BF63-1394-EDC2-E468
+// uses-cert: stamp GOLD C3A9-D197-68C3-8AC3
 TEST(LittleFsVolumeMount, RefusesASecondMount)
 {
     Rig rig;
@@ -123,7 +123,7 @@ TEST(LittleFsVolumeMount, RefusesASecondMount)
               PlatformError::Busy);
 }
 
-// uses-cert: stamp GOLD 307D-4B05-2908-194F
+// uses-cert: stamp GOLD 6441-5041-6CD0-DD56
 TEST(LittleFsVolumeContent, AnErasedPartIsBlankAndOnlyRead)
 {
     Rig rig;
@@ -134,7 +134,7 @@ TEST(LittleFsVolumeContent, AnErasedPartIsBlankAndOnlyRead)
     EXPECT_EQ(rig.library.log, Log{});
 }
 
-// uses-cert: stamp GOLD 4DB5-E33E-340C-B9D6
+// uses-cert: stamp GOLD 0442-C9AF-EDA9-6316
 TEST(LittleFsVolumeContent, StoredBytesAreContent)
 {
     Rig rig;
@@ -143,7 +143,7 @@ TEST(LittleFsVolumeContent, StoredBytesAreContent)
               storage::FsContent::Written);
 }
 
-// uses-cert: stamp GOLD DEFB-033E-01DE-A041
+// uses-cert: stamp GOLD C847-B346-E48C-FAEF
 TEST(LittleFsVolumeContent, ReportsAFailedRead)
 {
     Rig rig;
@@ -152,7 +152,7 @@ TEST(LittleFsVolumeContent, ReportsAFailedRead)
               PlatformError::Timeout);
 }
 
-// uses-cert: stamp GOLD C31E-C314-15F7-3D85
+// uses-cert: stamp GOLD 5295-CDFC-131A-95AC
 TEST(LittleFsVolumeContent, ReadsNothingWithoutAnAttachedPart)
 {
     Rig rig{U3Probe::failed()};
@@ -161,7 +161,7 @@ TEST(LittleFsVolumeContent, ReadsNothingWithoutAnAttachedPart)
     EXPECT_TRUE(rig.library.reading.offsets.empty());
 }
 
-// uses-cert: stamp GOLD 5F4E-DD1C-B4FB-719C
+// uses-cert: stamp GOLD F2BE-3DEF-E4F9-B2C8
 TEST(LittleFsVolumeUsage, FailsUntilMounted)
 {
     Rig rig;
@@ -171,7 +171,7 @@ TEST(LittleFsVolumeUsage, FailsUntilMounted)
     EXPECT_EQ(rig.volume.usage()->used(), storage_test::kUsedBytes);
 }
 
-// uses-cert: stamp GOLD E898-E221-EC56-2488
+// uses-cert: stamp GOLD C8CD-7E46-EFC2-EBDE
 TEST(LittleFsVolumeFormat, YieldsAfterEveryBlockThenFormats)
 {
     Rig rig;
@@ -181,7 +181,7 @@ TEST(LittleFsVolumeFormat, YieldsAfterEveryBlockThenFormats)
     expectWholeRegion(rig.library.erases.blocks);
 }
 
-// uses-cert: stamp GOLD 83C5-E73B-9183-0AE4
+// uses-cert: stamp GOLD 3D78-0E4F-9BD3-7A85
 TEST(LittleFsVolumeFormat, LeavesAMountedVolumeUnmounted)
 {
     Rig rig;
@@ -191,7 +191,7 @@ TEST(LittleFsVolumeFormat, LeavesAMountedVolumeUnmounted)
     EXPECT_FALSE(rig.volume.usage());
 }
 
-// uses-cert: stamp GOLD 3721-9BF3-12C0-954E
+// uses-cert: stamp GOLD A440-1F11-4B81-2EA1
 TEST(LittleFsVolumeFormat, ErasesNothingPastTheRegionOfU3)
 {
     Rig rig;
@@ -201,7 +201,7 @@ TEST(LittleFsVolumeFormat, ErasesNothingPastTheRegionOfU3)
     EXPECT_EQ(rig.library.log, Log{});
 }
 
-// uses-cert: stamp GOLD 7A4D-A343-865C-387A
+// uses-cert: stamp GOLD E63B-B279-91BB-17DB
 TEST(LittleFsVolumeFormat, ErasesNothingOfTheFlashOfTheChip)
 {
     Rig rig;
@@ -211,7 +211,7 @@ TEST(LittleFsVolumeFormat, ErasesNothingOfTheFlashOfTheChip)
     EXPECT_EQ(rig.library.log, Log{});
 }
 
-// uses-cert: stamp GOLD 5539-F23C-03C7-27D8
+// uses-cert: stamp GOLD 5415-0A12-124D-0C1D
 TEST(LittleFsVolumeFormat, IsRefusedDuringAnUpdate)
 {
     Rig rig;
@@ -222,7 +222,7 @@ TEST(LittleFsVolumeFormat, IsRefusedDuringAnUpdate)
     EXPECT_TRUE(rig.attach.ids.empty());
 }
 
-// uses-cert: stamp GOLD 7103-FE9B-9600-EC49
+// uses-cert: stamp GOLD B468-6DA6-FC1C-2729
 TEST(LittleFsVolumeFormat, StopsWhenAnUpdateStarts)
 {
     Rig rig;
@@ -238,7 +238,7 @@ TEST(LittleFsVolumeFormat, StopsWhenAnUpdateStarts)
     EXPECT_EQ(rig.library.log.back(), "yield");
 }
 
-// uses-cert: stamp GOLD 7666-8C1D-D522-F4CA
+// uses-cert: stamp GOLD D034-198D-B2FA-ACE7
 TEST(LittleFsVolumeFormat, BeatsOnceAfterEveryBlockItErases)
 {
     Rig rig;
@@ -249,7 +249,7 @@ TEST(LittleFsVolumeFormat, BeatsOnceAfterEveryBlockItErases)
               static_cast<std::ptrdiff_t>(blocks));
 }
 
-// uses-cert: stamp GOLD B09E-8F6D-C794-080B
+// uses-cert: stamp GOLD 6751-6C73-D78C-AFE4
 TEST(LittleFsVolumeFormat, StopsAtAFailedErase)
 {
     Rig rig;
@@ -259,7 +259,7 @@ TEST(LittleFsVolumeFormat, StopsAtAFailedErase)
     EXPECT_EQ(rig.library.log, Log{"erase"});
 }
 
-// uses-cert: stamp GOLD 6CC3-D663-C2CD-636A
+// uses-cert: stamp GOLD EF81-16F8-83C1-93DE
 TEST(LittleFsVolumeFormat, ReportsAFailedFormat)
 {
     Rig rig;
@@ -268,7 +268,7 @@ TEST(LittleFsVolumeFormat, ReportsAFailedFormat)
               PlatformError::Driver);
 }
 
-// uses-cert: stamp GOLD 0C4C-A49C-2690-4713
+// uses-cert: stamp GOLD 36E4-B7BC-5D81-2533
 TEST(LittleFsVolume, SaysItErasesWhileAFormatRuns)
 {
     Rig rig;
@@ -284,7 +284,7 @@ TEST(LittleFsVolume, SaysItErasesWhileAFormatRuns)
     EXPECT_EQ(rig.volume.activity(), storage::U3Activity::Idle);
 }
 
-// uses-cert: stamp GOLD 9DCD-B44A-4101-F10C
+// uses-cert: stamp GOLD B918-7A0A-9F57-DB26
 TEST(LittleFsVolume, IsIdleAgainAfterAFailedFormat)
 {
     Rig rig;

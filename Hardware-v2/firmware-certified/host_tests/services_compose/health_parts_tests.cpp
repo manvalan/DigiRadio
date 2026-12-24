@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 81D7-8696-C8D4-DFC2
+// uses-cert: stamp-file GOLD 7DA2-604B-42CC-7F4C
 /// @file
 /// Tests of the three parts of the "services" health section.
 #include <gtest/gtest.h>
@@ -26,7 +26,7 @@ using svc::AudioSource;
 using test_time::at;
 
 /// Bytes of the part as a member of its section.
-// uses-cert: stamp GOLD F3D5-2844-C884-5293
+// uses-cert: stamp GOLD CA73-D61B-2377-8A97
 std::size_t memberBytes(const boot::IHealthSection& part)
 {
     return part.name().text().size() + kMemberMarkBytes +
@@ -34,7 +34,7 @@ std::size_t memberBytes(const boot::IHealthSection& part)
 }
 
 /// A station on that frequency.
-// uses-cert: stamp GOLD 6BF2-C76E-70A1-0694
+// uses-cert: stamp GOLD 2231-AEEA-8236-C1DA
 svc::Station fmStation(std::uint32_t khz)
 {
     return *svc::Station::fm(core::Frequency<core::kHz>{khz},
@@ -42,7 +42,7 @@ svc::Station fmStation(std::uint32_t khz)
 }
 
 /// The stations part over the watched store.
-// uses-cert: stamp GOLD 6A06-E8C5-D958-BD91
+// uses-cert: stamp GOLD 3F7A-088A-5AE7-34C4
 class StationsHealthFixture : public ::testing::Test {
 protected:
     compose_test::StoreRig rig_;
@@ -50,7 +50,7 @@ protected:
 };
 
 /// The playback and source parts over the wired rig.
-// uses-cert: stamp GOLD 101B-E5BD-6799-CF0E
+// uses-cert: stamp GOLD B654-CE88-5DBE-BF02
 class ListeningHealthFixture : public ::testing::Test {
 protected:
     compose_test::ListeningRig rig_;
@@ -64,7 +64,7 @@ protected:
 }  // namespace
 
 /// Before any load the list is not loaded and counts nothing.
-// uses-cert: stamp GOLD 5F2F-6CC0-9951-D90E
+// uses-cert: stamp GOLD D6D7-161B-5CD9-1503
 TEST_F(StationsHealthFixture, SaysNotLoadedBeforeTheBoot)
 {
     EXPECT_EQ(part_.name().text(), "stations");
@@ -73,7 +73,7 @@ TEST_F(StationsHealthFixture, SaysNotLoadedBeforeTheBoot)
 }
 
 /// The count follows the list once it is settled.
-// uses-cert: stamp GOLD 964E-3FBC-BC94-325F
+// uses-cert: stamp GOLD 4528-BCA6-0C38-1D72
 TEST_F(StationsHealthFixture, ShowsConditionCountAndMigration)
 {
     ASSERT_TRUE(rig_.watch.load());
@@ -85,7 +85,7 @@ TEST_F(StationsHealthFixture, ShowsConditionCountAndMigration)
 }
 
 /// A damaged saved list is told apart, and the part stays in its quota.
-// uses-cert: stamp GOLD 67A4-91D6-BCE9-6E06
+// uses-cert: stamp GOLD 1834-13CC-2B88-D098
 TEST_F(StationsHealthFixture, ShowsAnUnreadableListWithinTheQuota)
 {
     rig_.kv.values.state().values[svc::StoreKey::Stations] = {1};
@@ -97,7 +97,7 @@ TEST_F(StationsHealthFixture, ShowsAnUnreadableListWithinTheQuota)
 }
 
 /// A full list fits too.
-// uses-cert: stamp GOLD B51A-6591-B1EE-9024
+// uses-cert: stamp GOLD 5256-32FF-3813-6E5B
 TEST_F(StationsHealthFixture, FullListFitsTheQuota)
 {
     ASSERT_TRUE(rig_.watch.load());
@@ -110,7 +110,7 @@ TEST_F(StationsHealthFixture, FullListFitsTheQuota)
 }
 
 /// Another task renders while the loop loads the list.
-// uses-cert: stamp GOLD DD27-61F8-7011-9C2B
+// uses-cert: stamp GOLD F6F6-8288-4FDE-7BC5
 TEST_F(StationsHealthFixture, RendersWhileTheLoopLoads)
 {
     std::thread loop([&] { static_cast<void>(rig_.watch.load()); });
@@ -124,7 +124,7 @@ TEST_F(StationsHealthFixture, RendersWhileTheLoopLoads)
 }
 
 /// Loads, writes and the stage of the restore.
-// uses-cert: stamp GOLD F88A-E8F2-0DCA-04C2
+// uses-cert: stamp GOLD C939-3394-965E-CFC9
 TEST_F(ListeningHealthFixture, PlaybackShowsLoadWriteAndResume)
 {
     EXPECT_EQ(playback_.name().text(), "playback");
@@ -140,7 +140,7 @@ TEST_F(ListeningHealthFixture, PlaybackShowsLoadWriteAndResume)
 }
 
 /// The longest words stay in the quota.
-// uses-cert: stamp GOLD 67B0-21BA-4C93-8089
+// uses-cert: stamp GOLD B08C-6CDC-BA21-E519
 TEST_F(ListeningHealthFixture, LongestPlaybackFitsTheQuota)
 {
     rig_.kv.state().values[svc::StoreKey::Playback] = {
@@ -151,7 +151,7 @@ TEST_F(ListeningHealthFixture, LongestPlaybackFitsTheQuota)
 }
 
 /// Source, standby and route, before and after the supply comes on.
-// uses-cert: stamp GOLD 4207-89EA-F4B3-D28A
+// uses-cert: stamp GOLD 374D-03C9-458E-D756
 TEST_F(ListeningHealthFixture, SourceShowsSourceStandbyAndRoute)
 {
     EXPECT_EQ(source_.name().text(), "source");

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 472F-843D-EBCA-7175
+// uses-cert: stamp-file GOLD 296F-A6B5-809B-C05F
 /// @file
 /// One search of the DAB programme elsewhere, a step at each turn.
 #pragma once
@@ -26,7 +26,7 @@ enum class DabProbeStage : std::uint8_t {
 
 /// Tries the candidates in order and stays on the first that is good. The
 /// chip is muted until then; with none, the origin is given back.
-// uses-cert: stamp GOLD D10B-0990-D14B-2CE4
+// uses-cert: stamp GOLD 4297-14BD-3F5E-7C82
 class DabHunt {
 public:
     /// What to give back, where to look and the least DAB reception.

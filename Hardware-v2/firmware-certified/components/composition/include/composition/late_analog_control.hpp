@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3C90-69B9-CADF-3512
+// uses-cert: stamp-file GOLD 9839-CD55-7266-1816
 /// @file
 /// The analog control the routes are built over before the start makes the
 /// real one.
@@ -15,12 +15,12 @@ namespace composition {
 /// turnOn is NotPowered, as when the charging is not safe; turnOff has
 /// nothing to do, since the start keeps the domain off; the state is off,
 /// with the stored preference.
-// uses-cert: stamp GOLD A005-B195-4A05-0A5A
+// uses-cert: stamp GOLD B6BF-9F6B-53D1-3B85
 class LateAnalogControl final : public power::IAnalogControl {
 public:
     /// Reads the stored preference for the state before attach(); it must
     /// outlive this control.
-    // uses-cert: stamp GOLD 7790-9A17-E1FB-BEC8
+    // uses-cert: stamp GOLD 173C-1759-C3CA-9D6F
     explicit LateAnalogControl(
         const power::IAnalogPreference& preference) noexcept
         : preference_{preference}

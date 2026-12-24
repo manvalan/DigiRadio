@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1411-66F4-68C4-3ACC
+// uses-cert: stamp-file GOLD 8576-B363-04C7-9F3D
 /// @file
 /// Host tests of the safe-slot helpers shared by the boot endpoints.
 
@@ -24,7 +24,7 @@ constexpr std::uint8_t kSecondSlot = 1;
 }  // namespace
 
 /// Fixture of a flash whose two slots the test sets up.
-// uses-cert: stamp GOLD 3161-4209-636D-93B1
+// uses-cert: stamp GOLD F5B2-E110-DBD0-E7B5
 class SafeSlotTest : public ::testing::Test {
 protected:
     fakes::CallLog log_;
@@ -34,7 +34,7 @@ protected:
 
 /// Without a safe image on the flash no slot is found, and that is not an
 /// error.
-// uses-cert: stamp GOLD 6F6D-0CD9-F224-236F
+// uses-cert: stamp GOLD 6AC5-F4B4-B0F5-1838
 TEST_F(SafeSlotTest, NoSafeImageFindsNothing)
 {
     slots_.setContent(kFirstSlot, boot::SlotContent::Production);
@@ -44,7 +44,7 @@ TEST_F(SafeSlotTest, NoSafeImageFindsNothing)
 }
 
 /// An idle safe image is found by its index.
-// uses-cert: stamp GOLD 75D4-0480-1DEE-A421
+// uses-cert: stamp GOLD 3B2A-09D7-E1F4-9CC2
 TEST_F(SafeSlotTest, IdleSafeImageIsFound)
 {
     slots_.setRunning(kFirstSlot);
@@ -57,7 +57,7 @@ TEST_F(SafeSlotTest, IdleSafeImageIsFound)
 }
 
 /// The safe image that is running is not a slot to boot into.
-// uses-cert: stamp GOLD 5970-4F7E-C994-26B7
+// uses-cert: stamp GOLD 8389-56E1-69DE-847C
 TEST_F(SafeSlotTest, RunningSafeImageFindsNothing)
 {
     slots_.setRunning(kSecondSlot);
@@ -68,7 +68,7 @@ TEST_F(SafeSlotTest, RunningSafeImageFindsNothing)
 }
 
 /// A slot that cannot be read is reported, not taken for an empty flash.
-// uses-cert: stamp GOLD 823B-E8DC-A3B7-D861
+// uses-cert: stamp GOLD 90EE-36F9-E679-35D7
 TEST_F(SafeSlotTest, UnreadableSlotIsReported)
 {
     slots_.failRead(kFirstSlot);
@@ -78,7 +78,7 @@ TEST_F(SafeSlotTest, UnreadableSlotIsReported)
 }
 
 /// Booting into a slot selects it, then restarts the board.
-// uses-cert: stamp GOLD D161-FBC9-A089-BC20
+// uses-cert: stamp GOLD ECDE-680C-E08F-0A29
 TEST_F(SafeSlotTest, BootIntoSlotSelectsThenRestarts)
 {
     const auto booted = boot::bootIntoSlot(
@@ -91,7 +91,7 @@ TEST_F(SafeSlotTest, BootIntoSlotSelectsThenRestarts)
 }
 
 /// A slot that cannot be selected is not booted: no restart follows.
-// uses-cert: stamp GOLD A81C-77A5-74D6-3798
+// uses-cert: stamp GOLD EF4D-A075-430B-2C07
 TEST_F(SafeSlotTest, FailedSelectionDoesNotRestart)
 {
     control_.failSelect();

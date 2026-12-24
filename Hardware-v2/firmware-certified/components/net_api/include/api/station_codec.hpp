@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D7F2-5C1A-3837-E3B4
+// uses-cert: stamp-file GOLD 7D7B-D652-B45C-09B1
 /// @file
 /// JSON of the station endpoints, as the legacy firmware writes and reads it.
 ///
@@ -28,7 +28,7 @@
 namespace api {
 
 /// Positions of a reorder request.
-// uses-cert: stamp GOLD B040-645B-CB97-FB96
+// uses-cert: stamp GOLD E2A9-3972-B693-74AA
 struct StationMove {
     /// Position of the station to move.
     svc::PresetIndex from;

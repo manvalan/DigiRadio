@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AC8E-D39E-0092-B69F
+// uses-cert: stamp-file GOLD 5893-C629-1640-D7D6
 /// @file
 /// A shared SPI bus with its two chips over fakes.
 #pragma once
@@ -15,7 +15,7 @@
 namespace platform_test {
 
 /// A device of the rig on the given chip select.
-// uses-cert: stamp GOLD 55FE-AF2E-5F4B-4BAB
+// uses-cert: stamp GOLD 2AD9-3051-99EB-453D
 constexpr platform::SpiDeviceConfig rigDevice(core::GpioNumber cs,
                                               std::size_t longest)
 {
@@ -27,7 +27,7 @@ constexpr platform::SpiDeviceConfig rigDevice(core::GpioNumber cs,
 }
 
 /// Fakes, bus and the two devices.
-// uses-cert: stamp GOLD 2A16-40EB-A930-BCE8
+// uses-cert: stamp GOLD DA86-BD56-48B4-9A17
 struct SharedSpiRig {
     /// Driver of the host.
     FakeSpiHostApi api;
@@ -45,7 +45,7 @@ struct SharedSpiRig {
     platform::SharedSpiDevice dsp{bus, platform::SpiAudioChip::Dsp};
 
     /// One byte to a device; true when it moved.
-    // uses-cert: stamp GOLD 2319-E3D8-1CB9-AACE
+    // uses-cert: stamp GOLD 18E6-209F-0E12-8B34
     [[nodiscard]] static bool send(platform::SharedSpiDevice& device)
     {
         const std::array<std::uint8_t, 1> frame{};

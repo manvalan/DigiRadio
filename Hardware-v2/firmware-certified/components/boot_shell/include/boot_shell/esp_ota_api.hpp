@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 64F6-402C-98A9-7AF3
+// uses-cert: stamp-file GOLD 23B8-172E-C571-B45A
 /// @file
 /// Seam over the ESP-IDF OTA and partition calls. Each method forwards one
 /// ESP-IDF call; the logic that decides what to call lives in the classes
@@ -15,7 +15,7 @@ namespace boot_shell {
 
 /// Access to the OTA slots of the flash and to the OTA state of the board.
 /// Only the classes of the shell call the write and the mark methods.
-// uses-cert: stamp GOLD 7440-7D51-8204-E642
+// uses-cert: stamp GOLD FBCC-F121-9BC9-1D1C
 class IEspOtaApi {
 public:
     /// Lets the concrete seam release its resources.

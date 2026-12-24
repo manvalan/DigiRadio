@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3948-1896-F4B6-CC9D
+// uses-cert: stamp-file GOLD 369F-3460-6E84-96AF
 /// @file
 /// Host tests of the sink that announces newly saved credentials, and of the
 /// revision cell it advances.
@@ -12,11 +12,11 @@
 namespace {
 
 /// Sink that answers what the test sets.
-// uses-cert: stamp GOLD C4BE-2C1C-B4D0-1E3D
+// uses-cert: stamp GOLD 1D9F-C61F-3406-ECB2
 class ScriptedSink final : public boot::IWifiCredentialSink {
 public:
     /// The scripted outcome.
-    // uses-cert: stamp GOLD 5AF4-ED37-4CE2-A712
+    // uses-cert: stamp GOLD 762A-7CB3-28B9-7E9C
     std::expected<void, boot::CredError> save(
         const boot::WifiCredentials& credentials) override
     {
@@ -31,7 +31,7 @@ public:
 };
 
 /// Valid credentials.
-// uses-cert: stamp GOLD 31E0-90C6-F78F-14C5
+// uses-cert: stamp GOLD C2D4-1EB9-9AA4-9AF5
 boot::WifiCredentials credentials()
 {
     return boot::WifiCredentials::create("new-ssid", "fake-pass-for-tests")
@@ -40,7 +40,7 @@ boot::WifiCredentials credentials()
 
 }  // namespace
 
-// uses-cert: stamp GOLD F1E3-07B6-ED49-3E54
+// uses-cert: stamp GOLD C6FB-B4A2-175A-46B6
 TEST(AnnouncingCredentialSink, ASaveThatWorksAdvancesTheRevision)
 {
     ScriptedSink inner;
@@ -54,7 +54,7 @@ TEST(AnnouncingCredentialSink, ASaveThatWorksAdvancesTheRevision)
     EXPECT_NE(revisions.current(), before);
 }
 
-// uses-cert: stamp GOLD E1A8-044E-CEB8-9648
+// uses-cert: stamp GOLD C46C-5355-26E8-A249
 TEST(AnnouncingCredentialSink, AFailedSaveAnnouncesNothing)
 {
     ScriptedSink inner;

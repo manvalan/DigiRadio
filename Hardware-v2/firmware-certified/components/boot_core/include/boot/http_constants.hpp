@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CDF1-A193-2365-0FCB
+// uses-cert: stamp-file GOLD E678-42B4-2B43-A00A
 /// @file
 /// Port and paths of the HTTP endpoints used by the boot path.
 #pragma once

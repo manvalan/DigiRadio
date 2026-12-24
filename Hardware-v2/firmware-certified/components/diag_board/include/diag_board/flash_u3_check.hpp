@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6EE1-5BD5-44E0-D77C
+// uses-cert: stamp-file GOLD 1871-7450-0F94-F5D7
 /// @file
 /// Check of the flash U3.
 #pragma once
@@ -31,7 +31,7 @@ enum class RereadFault : std::uint8_t {
 };
 
 /// Reads of the ID after the boot that brought none, since the start.
-// uses-cert: stamp GOLD DF97-0128-FF02-62BE
+// uses-cert: stamp GOLD A1CC-984D-C463-1FFA
 struct ReadErrors {
     /// How many.
     std::uint32_t seen = 0;
@@ -45,7 +45,7 @@ struct ReadErrors {
 /// do=0/1".
 /// Once a read of the ID after the boot has failed, every detail ends with
 /// how many did.
-// uses-cert: stamp GOLD 9AA7-20B2-570C-3DD1
+// uses-cert: stamp GOLD 4584-DFA5-DFE5-E330
 class FlashU3Check final : public IDiagCheck {
 public:
     /// Records the outcome of one identify() and the identity it left.
@@ -55,7 +55,7 @@ public:
 
     /// Keeps the sample of DO of the boot, for the detail of an absent
     /// flash. Call it before onIdentify.
-    // uses-cert: stamp GOLD 0566-16FC-DDD4-BE38
+    // uses-cert: stamp GOLD E1A4-7E92-0EF2-3C36
     void noteIdleSample(const storage::DoSample& idle) noexcept
     {
         idle_ = idle;

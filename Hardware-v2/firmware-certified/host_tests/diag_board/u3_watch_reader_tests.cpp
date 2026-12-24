@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B9AE-0039-0998-541B
+// uses-cert: stamp-file GOLD 9512-331E-F54B-6936
 /// @file
 /// Host tests of the watch of U3 over the reader by hand, as composed.
 
@@ -20,7 +20,7 @@ using diag_test::expectReading;
 using u3_watch_test::at;
 
 /// The watch over the reader over the pads, as main composes them.
-// uses-cert: stamp GOLD 7CCD-A6CD-13F4-C929
+// uses-cert: stamp GOLD CDBA-A841-4C87-43DB
 struct HandRig {
     storage_test::FakeU3BitBang pins;
     storage::U3BitBangReader reader{pins};
@@ -28,7 +28,7 @@ struct HandRig {
     diag::U3Watch watch{flash, reader};
 
     /// Makes U3 answer this ID, idle.
-    // uses-cert: stamp GOLD BB90-E1FC-D660-4574
+    // uses-cert: stamp GOLD 1E12-30D3-B14F-A322
     void answer(const storage::JedecId& id)
     {
         pins.replies = {storage_test::kIdleStatus, id.manufacturer, id.type,
@@ -36,7 +36,7 @@ struct HandRig {
     }
 
     /// The boot on a good part.
-    // uses-cert: stamp GOLD 54CE-F71B-6039-5AF5
+    // uses-cert: stamp GOLD 244B-A126-A524-9DA3
     void boot()
     {
         answer(storage_test::kBoardU3);
@@ -45,7 +45,7 @@ struct HandRig {
     }
 };
 
-// uses-cert: stamp GOLD 7B61-A19D-CF96-5C6D
+// uses-cert: stamp GOLD 4D4B-12BE-6DA9-5467
 TEST(U3WatchByHand, TheRereadGoesThroughThePads)
 {
     HandRig rig;
@@ -57,7 +57,7 @@ TEST(U3WatchByHand, TheRereadGoesThroughThePads)
     expectReading(rig.flash, Outcome::Passed, "ok C84018");
 }
 
-// uses-cert: stamp GOLD 8EEF-78C7-28AF-1ED6
+// uses-cert: stamp GOLD 3CB1-177B-3CB2-B6D9
 TEST(U3WatchByHand, AnotherIdStaysChanged)
 {
     HandRig rig;
@@ -70,7 +70,7 @@ TEST(U3WatchByHand, AnotherIdStaysChanged)
     expectReading(rig.flash, Outcome::Failed, "identity_changed");
 }
 
-// uses-cert: stamp GOLD B314-0840-634D-4D4A
+// uses-cert: stamp GOLD 7BF2-3760-E129-4D2E
 TEST(U3WatchByHand, PadsThatCannotBeTakenReadFailedThenRecover)
 {
     HandRig rig;
@@ -85,7 +85,7 @@ TEST(U3WatchByHand, PadsThatCannotBeTakenReadFailedThenRecover)
     EXPECT_EQ(rig.flash.read().outcome, Outcome::Passed);
 }
 
-// uses-cert: stamp GOLD E37C-EEB3-A0BB-6DEA
+// uses-cert: stamp GOLD 919D-C7C1-0539-7D6B
 TEST(U3WatchByHand, AnAbsentPartSaysItsBytesAndDo)
 {
     HandRig rig;

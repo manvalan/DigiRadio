@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5840-4EB8-D0E9-FA3B
+// uses-cert: stamp-file GOLD DA0A-E256-6528-32B2
 /// @file
 /// Scale of the level meters of DSP program v5. Values only: no function
 /// lives here.
@@ -22,7 +22,7 @@ constexpr double kDeciDecibelsPerDecade = 200;
 namespace dsp {
 
 /// Fewest and most reads of one measure.
-// uses-cert: stamp GOLD 52FA-910B-F668-32EB
+// uses-cert: stamp GOLD 820D-E7AE-C7A7-2EDD
 struct MeterReadsRange {
     /// One read.
     static constexpr std::uint8_t kMin = 1;

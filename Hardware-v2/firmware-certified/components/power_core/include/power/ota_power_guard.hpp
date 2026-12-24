@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9547-630A-CBFC-FE78
+// uses-cert: stamp-file GOLD 12AA-AA46-042E-809C
 /// @file
 /// Power rules of an OTA: low transmit power and analog domain off.
 #pragma once
@@ -20,7 +20,7 @@ enum class OtaSession : std::uint8_t {
 };
 
 /// What the guard acts on. All of it outlives the guard.
-// uses-cert: stamp GOLD CE80-996A-E564-7B7C
+// uses-cert: stamp GOLD 9A4E-7160-DE69-609A
 struct OtaPowerParts {
     /// Transmit power of the Wi-Fi radio.
     IRadioPower& radio;
@@ -31,11 +31,11 @@ struct OtaPowerParts {
 /// Brackets one OTA: begin, then succeeded or failed. The guard never
 /// switches the analog domain on: after a failed OTA only a new command of
 /// a person does.
-// uses-cert: stamp GOLD 09A8-23EF-F325-7A12
+// uses-cert: stamp GOLD E195-853F-4D2E-C6DF
 class OtaPowerGuard {
 public:
     /// Takes the parts without touching them.
-    // uses-cert: stamp GOLD 4026-8688-6D5D-3623
+    // uses-cert: stamp GOLD BB59-E17F-3845-DDB3
     explicit OtaPowerGuard(const OtaPowerParts& parts) noexcept
         : parts_{parts}
     {

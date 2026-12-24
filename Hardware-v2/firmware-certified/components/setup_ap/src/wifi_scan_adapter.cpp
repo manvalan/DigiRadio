@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 029C-9396-867E-9F53
+// uses-cert: stamp-file GOLD BC57-422F-2069-AE04
 /// @file
 /// Gate, scan and ranking.
 
@@ -15,7 +15,7 @@ namespace setup_ap {
 namespace {
 
 /// The answer of the route for a failed scan.
-// uses-cert: stamp GOLD 2699-0163-9C17-FB3F
+// uses-cert: stamp GOLD 1687-F000-F602-1500
 api::PortFailure portFailureOf(ScanError cause)
 {
     switch (cause) {
@@ -31,14 +31,14 @@ api::PortFailure portFailureOf(ScanError cause)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 8AC7-51EE-A2D5-CCF9
+// uses-cert: stamp GOLD 5908-6861-9B63-89FE
 WifiScanAdapter::WifiScanAdapter(IScanDriver& driver,
                                  const boot::IOtaState& update) noexcept
     : driver_(driver), update_(update)
 {
 }
 
-// uses-cert: stamp GOLD 1FD8-1EDB-0A84-B7C8
+// uses-cert: stamp GOLD 141A-D2E0-497D-6558
 std::expected<api::WifiScanReport, api::PortFailure> WifiScanAdapter::scan(
     core::Delay<core::ms> deadline)
 {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D98A-D71E-7E43-16FA
+// uses-cert: stamp-file GOLD 8BFD-30B0-9C05-ADBC
 /// @file
 /// Test values of the SRP record and CRC-32 tests: fill bytes and vectors.
 #pragma once

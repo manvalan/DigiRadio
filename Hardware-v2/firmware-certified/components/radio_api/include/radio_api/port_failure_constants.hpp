@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C11B-6328-539E-C006
+// uses-cert: stamp-file GOLD BAF7-7950-D650-B259
 /// @file
 /// Which failure of the tuner port each error of the radio is.
 #pragma once

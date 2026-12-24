@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D4C5-76E2-3379-9B7E
+// uses-cert: stamp-file GOLD 0139-1D43-1577-0AFF
 /// @file
 /// Seam over the ESP-IDF Wi-Fi station calls. Each method forwards one call
 /// (or a fixed pair of calls); the decisions live in the classes that use it.
@@ -13,7 +13,7 @@
 namespace boot_shell {
 
 /// The Wi-Fi station of the board. Only values of this project cross it.
-// uses-cert: stamp GOLD DAFA-7A64-2568-C22C
+// uses-cert: stamp GOLD A3A3-2EEF-9664-0710
 class IEspWifiApi {
 public:
     /// Lets the concrete seam release its resources.

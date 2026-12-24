@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C1F4-AD68-7E84-E38C
+// uses-cert: stamp-file GOLD 3240-4D3F-B7DE-D662
 /// @file
 /// Port to the time of the FM station, for the clock of the device.
 #pragma once
@@ -10,7 +10,7 @@
 namespace radio {
 
 /// The radio never sets the clock: it offers what a station broadcasts.
-// uses-cert: stamp GOLD 44E5-9D99-9C0E-2AFC
+// uses-cert: stamp GOLD 3463-E1B7-D581-560C
 class IFmTimeSource {
 public:
     /// Lets the concrete source release its resources.

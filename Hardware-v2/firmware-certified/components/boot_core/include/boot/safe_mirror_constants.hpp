@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3167-9A5B-1413-78C4
+// uses-cert: stamp-file GOLD 27E3-FEB1-15F3-381C
 /// @file
 /// Limits of the copy of the proven home network into the safe Wi-Fi
 /// namespace, and how long a link must hold before it is proven.

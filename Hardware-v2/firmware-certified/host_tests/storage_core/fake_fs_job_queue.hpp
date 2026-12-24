@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5D93-1E6F-B688-2859
+// uses-cert: stamp-file GOLD E1DD-EE7A-F8CB-B3AB
 /// @file
 /// Stand-in for the queue of the fs task, safe between threads.
 #pragma once
@@ -13,10 +13,10 @@
 namespace storage_test {
 
 /// Queue that keeps the jobs and remembers how long each take would wait.
-// uses-cert: stamp GOLD 5177-D6F1-720F-843E
+// uses-cert: stamp GOLD CD4C-9949-5EE5-58A7
 class FakeFsJobQueue final : public storage::IFsJobQueue {
 public:
-    // uses-cert: stamp GOLD B98A-822A-7025-1AF1
+    // uses-cert: stamp GOLD 6F68-E7BA-F981-E218
     [[nodiscard]] platform::PlatformStatus push(storage::FsJob job) override
     {
         const std::lock_guard hold{lock_};
@@ -26,7 +26,7 @@ public:
         return pushResult;
     }
 
-    // uses-cert: stamp GOLD 7441-F6B3-0506-457C
+    // uses-cert: stamp GOLD F252-BDD8-C91A-0C42
     [[nodiscard]] std::optional<storage::FsJob> take(
         core::Delay<core::ms> wait) override
     {
@@ -41,7 +41,7 @@ public:
     }
 
     /// Jobs waiting now.
-    // uses-cert: stamp GOLD 2053-811A-FA72-DE26
+    // uses-cert: stamp GOLD 7C71-B184-5735-79A5
     [[nodiscard]] std::size_t size() const
     {
         const std::lock_guard hold{lock_};

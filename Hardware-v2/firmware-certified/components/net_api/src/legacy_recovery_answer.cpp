@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F0FC-F013-DE3B-505C
+// uses-cert: stamp-file GOLD A5C3-604D-4828-6F68
 /// @file
 /// The recovery answered as the legacy firmware did.
 
@@ -15,7 +15,7 @@ namespace api {
 namespace {
 
 /// The answer of the recovery in the legacy form.
-// uses-cert: stamp GOLD F73D-7353-3D44-4ECF
+// uses-cert: stamp GOLD 9709-9551-1746-12A1
 boot::HttpResponse legacyFormOf(boot::HttpResponse recovered)
 {
     if (recovered.status == boot::HttpStatus::Ok) {
@@ -29,7 +29,7 @@ boot::HttpResponse legacyFormOf(boot::HttpResponse recovered)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 5117-09AE-10E3-D60D
+// uses-cert: stamp GOLD 03C4-B4E6-AFB8-1133
 boot::HttpResponse LegacyRecoveryAnswer::handle(
     const boot::HttpRequest& request)
 {

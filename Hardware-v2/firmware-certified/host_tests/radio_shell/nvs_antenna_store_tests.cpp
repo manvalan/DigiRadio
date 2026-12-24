@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CF53-4933-069E-4811
+// uses-cert: stamp-file GOLD D88A-97F2-4A30-ECC8
 /// @file
 /// Host tests of the antenna capacitors in NVS.
 
@@ -20,7 +20,7 @@ constexpr char kStored[] = "dr_radio/ant_fm";
 using radio_shell_test::kAntennaStep;
 using radio_shell_test::kBadAntennaStep;
 
-// uses-cert: stamp GOLD 440C-3164-B2C5-30D7
+// uses-cert: stamp GOLD 96EB-4A69-FF1A-8A04
 struct Rig {
     boot_shell_test::FakeEspNvsApi nvs;
     radio_shell::NvsAntennaCapStore store{nvs};
@@ -28,7 +28,7 @@ struct Rig {
         radio::AntennaCapacitor::make(kAntennaStep).value();
 };
 
-// uses-cert: stamp GOLD CACF-DB83-CC09-1F60
+// uses-cert: stamp GOLD 0FDF-4681-7B6A-535B
 TEST(NvsAntennaCapStore, KeepsOneValueForEachBand)
 {
     Rig rig;
@@ -38,7 +38,7 @@ TEST(NvsAntennaCapStore, KeepsOneValueForEachBand)
     EXPECT_FALSE(rig.store.load(radio::Band::Dab));
 }
 
-// uses-cert: stamp GOLD E1B7-2013-7286-BF8E
+// uses-cert: stamp GOLD F7FA-84A3-79B4-818E
 TEST(NvsAntennaCapStore, RefusesABadRecord)
 {
     Rig rig;
@@ -51,7 +51,7 @@ TEST(NvsAntennaCapStore, RefusesABadRecord)
     EXPECT_FALSE(rig.store.load(radio::Band::Fm));
 }
 
-// uses-cert: stamp GOLD CD75-065A-E025-F306
+// uses-cert: stamp GOLD C89A-A927-0FBA-5C1C
 TEST(NvsAntennaCapStore, ReportsAFailedWrite)
 {
     Rig rig;

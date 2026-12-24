@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7A88-C876-B073-F319
+// uses-cert: stamp-file GOLD 3F22-FB11-17CC-98EC
 /// @file
 /// The reading of a level meter as a level below full scale.
 
@@ -12,7 +12,7 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD 107B-BA85-4E41-B287
+// uses-cert: stamp GOLD BF17-3169-DDA9-E920
 core::Level<core::ddBFS> meterLevel(ParamWord reading)
 {
     const double share = std::fabs(static_cast<double>(reading.value()))

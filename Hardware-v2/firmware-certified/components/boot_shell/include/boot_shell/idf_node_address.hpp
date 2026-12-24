@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C865-5698-C41F-09E6
+// uses-cert: stamp-file GOLD FF13-A466-74DF-5E4B
 /// @file
 /// The address of a node as ESP-IDF holds it, in the type of the core.
 #pragma once
@@ -13,7 +13,7 @@
 namespace boot_shell {
 
 /// Copies the address of a node into the type of the core.
-// uses-cert: stamp GOLD 326F-B374-715A-C54E
+// uses-cert: stamp GOLD BF65-B671-CDD7-D4B5
 [[nodiscard]] inline boot::Bssid addressOf(
     const std::uint8_t (&raw)[kIdfBssidBytes])
 {

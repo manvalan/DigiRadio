@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6494-3742-489C-5F13
+// uses-cert: stamp-file GOLD ECAD-BC44-8A25-A2C6
 /// @file
 /// Which erase and program operations turn the flash content into the
 /// wanted one.
@@ -14,7 +14,7 @@ namespace {
 using Bytes = std::span<const std::uint8_t>;
 
 /// The same address range as it is and as it must become.
-// uses-cert: stamp GOLD 4289-7DDF-A3B4-1F98
+// uses-cert: stamp GOLD D322-3CB0-E33D-6B4E
 struct Range {
     /// Bytes read.
     Bytes current;
@@ -22,7 +22,7 @@ struct Range {
     Bytes wanted;
 
     /// The part that starts at offset, cut at the end of the range.
-    // uses-cert: stamp GOLD 55CD-8545-ECFC-1A74
+    // uses-cert: stamp GOLD 0564-461E-1D5C-D26C
     [[nodiscard]] Range part(std::size_t offset, std::size_t count) const
     {
         const std::size_t length = std::min(count, current.size() - offset);
@@ -32,7 +32,7 @@ struct Range {
 };
 
 /// One sector and where its pages are.
-// uses-cert: stamp GOLD 38BF-6140-2394-07BC
+// uses-cert: stamp GOLD 38AA-7E65-7341-6BD4
 struct Sector {
     /// Content of the sector, or of the part that holds data.
     Range bytes;
@@ -48,7 +48,7 @@ struct Sector {
 using PageTest = bool (*)(const Range&);
 
 /// Sizes that a plan can be made for.
-// uses-cert: stamp GOLD AFFA-71E9-B801-E107
+// uses-cert: stamp GOLD B19E-1B60-240E-2987
 bool isUsable(const PlanInput& input)
 {
     const Geometry& size = input.geometry;
@@ -58,7 +58,7 @@ bool isUsable(const PlanInput& input)
 }
 
 /// Programming only clears bits, so a bit that must be set needs an erase.
-// uses-cert: stamp GOLD 3DDB-4F98-B458-E216
+// uses-cert: stamp GOLD 5474-BCDE-F4FE-DA2F
 bool needsErase(const Range& range)
 {
     return !std::ranges::equal(
@@ -69,14 +69,14 @@ bool needsErase(const Range& range)
 }
 
 /// Page test of a sector that keeps its content.
-// uses-cert: stamp GOLD 0BA4-94F2-791B-55DA
+// uses-cert: stamp GOLD 96D2-EC6A-F754-514B
 bool differs(const Range& page)
 {
     return !std::ranges::equal(page.current, page.wanted);
 }
 
 /// Page test of an erased sector, whatever it held before.
-// uses-cert: stamp GOLD AB17-B081-16DA-ACD6
+// uses-cert: stamp GOLD 1A72-51AD-3979-F013
 bool holdsData(const Range& page)
 {
     return std::ranges::any_of(page.wanted, [](std::uint8_t byte) {
@@ -85,7 +85,7 @@ bool holdsData(const Range& page)
 }
 
 /// Adds a program operation for each page that the test selects.
-// uses-cert: stamp GOLD EE80-4544-8EBF-F9E3
+// uses-cert: stamp GOLD 3CA5-D371-4992-23F4
 void appendPrograms(const Sector& sector, PageTest isNeeded,
                     std::vector<PlannedOp>& plan)
 {
@@ -100,7 +100,7 @@ void appendPrograms(const Sector& sector, PageTest isNeeded,
 }
 
 /// Adds what one sector needs: nothing when it is already right.
-// uses-cert: stamp GOLD CC53-E02A-E87B-18B8
+// uses-cert: stamp GOLD DEAC-D3F9-7A2D-A68D
 void appendSector(const Sector& sector, std::vector<PlannedOp>& plan)
 {
     if (!needsErase(sector.bytes)) {
@@ -112,7 +112,7 @@ void appendSector(const Sector& sector, std::vector<PlannedOp>& plan)
 }
 
 /// The sector that starts at offset.
-// uses-cert: stamp GOLD 706A-8F91-7D04-5231
+// uses-cert: stamp GOLD 3268-8795-ED33-E077
 Sector sectorAt(const PlanInput& input, std::size_t offset)
 {
     const Geometry& size = input.geometry;
@@ -125,7 +125,7 @@ Sector sectorAt(const PlanInput& input, std::size_t offset)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 94C0-BA4B-5010-C473
+// uses-cert: stamp GOLD 5D72-8C3E-2A8D-07ED
 platform::PlatformResult<std::vector<PlannedOp>> planWrite(
     const PlanInput& input)
 {

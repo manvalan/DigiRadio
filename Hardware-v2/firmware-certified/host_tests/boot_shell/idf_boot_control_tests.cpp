@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1AE1-670F-B751-F530
+// uses-cert: stamp-file GOLD E7DB-5ED8-F289-EA34
 /// @file
 /// Tests of the boot control: each command reaches the OTA seam once, only
 /// confirmRunning marks the image valid, and no command writes a slot.
@@ -23,11 +23,11 @@ using boot_shell_test::kRunningSlotIndex;
 using boot_shell_test::OtaFixture;
 
 /// Test fixture: a control over the fake OTA seam and the fake restart.
-// uses-cert: stamp GOLD BDC2-063E-86D7-308B
+// uses-cert: stamp GOLD A2CB-D3CB-7B43-B856
 class BootControlTest : public OtaFixture {
 public:
     /// Board with a production image in each slot.
-    // uses-cert: stamp GOLD 9D58-A30C-5671-479E
+    // uses-cert: stamp GOLD B6E7-7AAA-0D8E-7518
     void installBoard()
     {
         installSlot(kRunningSlotIndex, boot_shell_test::productionImage());
@@ -41,7 +41,7 @@ public:
     boot_shell::IdfBootControl control_{ota_, restart_};
 };
 
-// uses-cert: stamp GOLD 556B-A7A9-E817-7F9E
+// uses-cert: stamp GOLD B967-6B57-26D1-30A2
 TEST_F(BootControlTest, SelectSlotSetsTheBootPartitionOfTheSlot)
 {
     installBoard();
@@ -50,7 +50,7 @@ TEST_F(BootControlTest, SelectSlotSetsTheBootPartitionOfTheSlot)
     EXPECT_EQ(ota_.state.calls.setBoots, 1);
 }
 
-// uses-cert: stamp GOLD B6AD-C47F-A958-4034
+// uses-cert: stamp GOLD 8E4E-563C-DE80-A099
 TEST_F(BootControlTest, SelectSlotRejectsIndexOutOfRange)
 {
     installBoard();
@@ -60,7 +60,7 @@ TEST_F(BootControlTest, SelectSlotRejectsIndexOutOfRange)
     EXPECT_EQ(ota_.state.calls.setBoots, 0);
 }
 
-// uses-cert: stamp GOLD 2AC6-88AB-2756-F498
+// uses-cert: stamp GOLD E30C-8F8F-FF7D-EA6B
 TEST_F(BootControlTest, SelectSlotWithoutPartitionIsInvalid)
 {
     installSlot(kRunningSlotIndex, boot_shell_test::productionImage());
@@ -69,7 +69,7 @@ TEST_F(BootControlTest, SelectSlotWithoutPartitionIsInvalid)
     EXPECT_EQ(selected.error(), BootError::InvalidSlot);
 }
 
-// uses-cert: stamp GOLD D3AE-5DCB-3C70-E57A
+// uses-cert: stamp GOLD 04B9-45A5-7D1E-ADA8
 TEST_F(BootControlTest, SelectSlotFailureIsActivationFailed)
 {
     installBoard();
@@ -79,14 +79,14 @@ TEST_F(BootControlTest, SelectSlotFailureIsActivationFailed)
     EXPECT_EQ(selected.error(), BootError::ActivationFailed);
 }
 
-// uses-cert: stamp GOLD E663-8CEB-0FB5-B9ED
+// uses-cert: stamp GOLD ECC5-7E99-7108-3082
 TEST_F(BootControlTest, ConfirmRunningMarksTheImageValid)
 {
     EXPECT_TRUE(control_.confirmRunning().has_value());
     EXPECT_EQ(ota_.state.calls.markValids, 1);
 }
 
-// uses-cert: stamp GOLD 58D4-8A49-61D4-616C
+// uses-cert: stamp GOLD 95A2-4F74-0885-BE69
 TEST_F(BootControlTest, ConfirmFailureIsConfirmFailed)
 {
     ota_.state.writeFaults.markValid = boot_shell_test::kEspErrInvalidState;
@@ -95,14 +95,14 @@ TEST_F(BootControlTest, ConfirmFailureIsConfirmFailed)
     EXPECT_EQ(confirmed.error(), BootError::ConfirmFailed);
 }
 
-// uses-cert: stamp GOLD 7C62-AD21-7C03-63CE
+// uses-cert: stamp GOLD 7889-094B-41B2-0FC8
 TEST_F(BootControlTest, RejectRunningMarksTheImageInvalid)
 {
     static_cast<void>(control_.rejectRunning());
     EXPECT_EQ(ota_.state.calls.markInvalids, 1);
 }
 
-// uses-cert: stamp GOLD 4589-B697-05F6-66F1
+// uses-cert: stamp GOLD 5167-B3CB-79AE-A7F6
 TEST_F(BootControlTest, RejectFailureIsRejectFailed)
 {
     ota_.state.writeFaults.markInvalid = boot_shell_test::kEspErrInvalidState;
@@ -111,7 +111,7 @@ TEST_F(BootControlTest, RejectFailureIsRejectFailed)
     EXPECT_EQ(rejected.error(), BootError::RejectFailed);
 }
 
-// uses-cert: stamp GOLD 35DF-F55E-108F-7CF1
+// uses-cert: stamp GOLD 11EB-D5CD-289C-A828
 TEST_F(BootControlTest, OnlyConfirmRunningMarksValid)
 {
     installBoard();
@@ -121,7 +121,7 @@ TEST_F(BootControlTest, OnlyConfirmRunningMarksValid)
     EXPECT_EQ(ota_.state.calls.markValids, 0);
 }
 
-// uses-cert: stamp GOLD 9E0C-094F-28C2-854C
+// uses-cert: stamp GOLD 5103-9802-274C-BA45
 TEST_F(BootControlTest, RestartAsksForTheApprovedDelay)
 {
     control_.restart();
@@ -129,7 +129,7 @@ TEST_F(BootControlTest, RestartAsksForTheApprovedDelay)
     EXPECT_EQ(restart_.delays().front(), boot::kRestartDelay);
 }
 
-// uses-cert: stamp GOLD 6E75-E260-2C56-7D5C
+// uses-cert: stamp GOLD 5502-20E6-779B-AFAA
 TEST_F(BootControlTest, NoCommandWritesAnySlot)
 {
     installBoard();

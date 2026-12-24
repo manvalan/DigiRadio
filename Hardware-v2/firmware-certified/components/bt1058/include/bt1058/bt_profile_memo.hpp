@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9EDB-5564-F679-CE32
+// uses-cert: stamp-file GOLD 464F-6709-A21C-397A
 /// @file
 /// Where the value PROFILE had before the firmware wrote it is kept.
 #pragma once
@@ -16,7 +16,7 @@ enum class BtMemoError {
 };
 
 /// The first value of PROFILE ever replaced, so that it can be put back.
-// uses-cert: stamp GOLD 700B-B834-A2E9-B305
+// uses-cert: stamp GOLD 7904-33BE-9683-BE59
 class IBtProfileMemo {
 public:
     virtual ~IBtProfileMemo() = default;

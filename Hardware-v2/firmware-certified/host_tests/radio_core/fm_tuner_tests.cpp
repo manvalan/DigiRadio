@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BD82-8F61-2773-36DC
+// uses-cert: stamp-file GOLD 823E-9E63-BAC2-A435
 /// @file
 /// Host tests of the FM tuner.
 
@@ -13,9 +13,9 @@
 namespace {
 
 /// A tuner over a chip that runs FM, or the given state.
-// uses-cert: stamp GOLD 50E4-3881-5D43-39DA
+// uses-cert: stamp GOLD D7CB-6D27-01A3-DBCB
 struct Rig {
-    // uses-cert: stamp GOLD 07F1-6B51-7779-BBB6
+    // uses-cert: stamp GOLD 6558-405A-DDE6-E825
     explicit Rig(const radio::BootState& state =
                      radio::BootState::booted(radio::Band::Fm)) noexcept
         : chip(state)
@@ -27,14 +27,14 @@ struct Rig {
 };
 
 /// The channel of the tests.
-// uses-cert: stamp GOLD 4F43-2FAC-8951-0D92
+// uses-cert: stamp GOLD F995-2661-7540-2C36
 radio::FmFrequency midChannel()
 {
     return *radio_test::fmAt(radio_test::kMidKhz);
 }
 
 /// Replies of a tune that works: clear, tune, STC, RSQ command, RSQ.
-// uses-cert: stamp GOLD D893-71D1-4A2C-00E0
+// uses-cert: stamp GOLD 93A1-02CD-8FA4-E00E
 void scriptGoodTune(radio_test::FakeRadioSpi& spi)
 {
     spi.addReply(radio_test::kStcPending, 2);
@@ -47,7 +47,7 @@ void scriptGoodTune(radio_test::FakeRadioSpi& spi)
 }  // namespace
 
 /// Clear the old STC, tune, wait, then read and acknowledge.
-// uses-cert: stamp GOLD C907-6F49-485F-8668
+// uses-cert: stamp GOLD C477-64FE-4009-500F
 TEST(FmTuner, TuneSendsTheCommandsInOrder)
 {
     Rig rig;
@@ -61,7 +61,7 @@ TEST(FmTuner, TuneSendsTheCommandsInOrder)
 }
 
 /// The measure of the tune is what signal() answers.
-// uses-cert: stamp GOLD DA87-EB06-5401-A904
+// uses-cert: stamp GOLD 0158-9E8F-3ECF-21CF
 TEST(FmTuner, TuneStoresTheSignal)
 {
     Rig rig;
@@ -79,7 +79,7 @@ TEST(FmTuner, TuneStoresTheSignal)
 }
 
 /// No STC: Timeout and no measure, not even the one of before.
-// uses-cert: stamp GOLD D821-2DE6-A4B4-8C05
+// uses-cert: stamp GOLD 2C90-2590-D6E9-B407
 TEST(FmTuner, StcTimeoutInvalidatesTheSignal)
 {
     Rig rig;
@@ -94,7 +94,7 @@ TEST(FmTuner, StcTimeoutInvalidatesTheSignal)
 }
 
 /// A chip that has not booted is not touched.
-// uses-cert: stamp GOLD 6FBD-8DD9-77C1-35AA
+// uses-cert: stamp GOLD 36D7-185B-81EB-5884
 TEST(FmTuner, NotBootedUsesNoBus)
 {
     Rig rig{radio::BootState{}};
@@ -108,7 +108,7 @@ TEST(FmTuner, NotBootedUsesNoBus)
 }
 
 /// Neither is a chip that runs the DAB application.
-// uses-cert: stamp GOLD EBDD-248A-D581-B065
+// uses-cert: stamp GOLD DC3E-B42C-3062-0DD4
 TEST(FmTuner, WrongBandUsesNoBus)
 {
     Rig rig{radio::BootState::booted(radio::Band::Dab)};
@@ -119,7 +119,7 @@ TEST(FmTuner, WrongBandUsesNoBus)
 }
 
 /// ERR_CMD on the tune command.
-// uses-cert: stamp GOLD B5E9-2FA6-2BF3-1D8F
+// uses-cert: stamp GOLD 9B7D-FA56-2D7E-DB31
 TEST(FmTuner, RefusedTuneIsCommandRejected)
 {
     Rig rig;
@@ -132,7 +132,7 @@ TEST(FmTuner, RefusedTuneIsCommandRejected)
 }
 
 /// A mute chip never tunes.
-// uses-cert: stamp GOLD 9713-741C-9AB1-B358
+// uses-cert: stamp GOLD 7A39-BAAC-1BE3-D299
 TEST(FmTuner, MuteChipIsChipMute)
 {
     Rig rig;
@@ -143,7 +143,7 @@ TEST(FmTuner, MuteChipIsChipMute)
 }
 
 /// refresh() reads again without acknowledging or tuning.
-// uses-cert: stamp GOLD 5160-4648-5274-B9B5
+// uses-cert: stamp GOLD EF98-F2D7-B3D0-01F5
 TEST(FmTuner, RefreshReadsWithoutTuning)
 {
     Rig rig;
@@ -158,7 +158,7 @@ TEST(FmTuner, RefreshReadsWithoutTuning)
 }
 
 /// A refresh that fails leaves no stale measure.
-// uses-cert: stamp GOLD 2DB2-328F-1B1D-C263
+// uses-cert: stamp GOLD E2C1-1877-0F07-3432
 TEST(FmTuner, FailedRefreshInvalidatesTheSignal)
 {
     Rig rig;

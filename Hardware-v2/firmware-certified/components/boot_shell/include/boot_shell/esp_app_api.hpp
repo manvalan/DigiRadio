@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EFCE-D501-8DE3-2B24
+// uses-cert: stamp-file GOLD 923E-9573-8233-278C
 /// @file
 /// Seam over the ESP-IDF description of the running app.
 #pragma once
@@ -8,7 +8,7 @@
 namespace boot_shell {
 
 /// Reads what identifies the running app image. A read changes nothing.
-// uses-cert: stamp GOLD 3D9B-B7D6-B53A-F238
+// uses-cert: stamp GOLD 533B-A71F-707A-DD2A
 class IEspAppApi {
 public:
     /// Lets the concrete seam release its resources.

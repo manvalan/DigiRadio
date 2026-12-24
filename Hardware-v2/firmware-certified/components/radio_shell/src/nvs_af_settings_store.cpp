@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6C73-79C3-FD0D-CA6E
+// uses-cert: stamp-file GOLD 0765-F4B0-49B5-4393
 /// @file
 /// The settings of following in NVS.
 
@@ -18,7 +18,7 @@ namespace {
 using Record = std::array<std::uint8_t, kAfRecordBytes>;
 
 /// The settings of a record of this version and within range.
-// uses-cert: stamp GOLD 696D-61E0-F556-4CB1
+// uses-cert: stamp GOLD 4DA4-DBA2-C382-6B79
 std::optional<radio::AfSettingsNow> decoded(const Record& record) noexcept
 {
     const auto back =
@@ -36,13 +36,13 @@ std::optional<radio::AfSettingsNow> decoded(const Record& record) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 5E6B-2B9B-D5C9-BA97
+// uses-cert: stamp GOLD 964C-FBAD-973A-B634
 NvsAfSettingsStore::NvsAfSettingsStore(boot_shell::IEspNvsApi& nvs) noexcept
     : blobs_(nvs, boot_shell::kRadioNamespace)
 {
 }
 
-// uses-cert: stamp GOLD 7100-C79B-4981-5502
+// uses-cert: stamp GOLD 0ADC-418C-58CD-F3F9
 std::optional<radio::AfSettingsNow> NvsAfSettingsStore::load() const
 {
     Record record{};
@@ -53,7 +53,7 @@ std::optional<radio::AfSettingsNow> NvsAfSettingsStore::load() const
     return decoded(record);
 }
 
-// uses-cert: stamp GOLD F56E-A2A1-3F52-D859
+// uses-cert: stamp GOLD F27F-6C42-1594-6B3A
 std::expected<void, radio::AfStoreError> NvsAfSettingsStore::save(
     const radio::AfSettingsNow& settings)
 {

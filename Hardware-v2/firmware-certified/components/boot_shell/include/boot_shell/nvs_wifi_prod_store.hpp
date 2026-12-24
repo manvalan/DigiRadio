@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 926A-CC5B-FA88-4EA8
+// uses-cert: stamp-file GOLD 9AF2-9F6A-F9CF-D1B2
 /// @file
 /// Wi-Fi credentials of the production, kept in its own NVS namespace.
 #pragma once
@@ -17,7 +17,7 @@ constexpr char kWifiProdRecordKey[] = "creds";
 /// Reads and writes the credentials as one record through the blob store,
 /// which must work in the production namespace. The safe namespace is never
 /// opened here, so the safe credentials stay as they are.
-// uses-cert: stamp GOLD 72FC-F00A-5647-FB1C
+// uses-cert: stamp GOLD 4F47-5DBC-4E66-B540
 class NvsWifiProdStore final : public boot::IWifiCredentialSource,
                                public boot::IWifiCredentialSink {
 public:

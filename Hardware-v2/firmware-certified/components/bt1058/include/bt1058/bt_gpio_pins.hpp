@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A5E1-CC99-09F1-7BAB
+// uses-cert: stamp-file GOLD CBB3-CB06-2C31-B203
 /// @file
 /// The control pins of the BT1058 over two GPIO pins of the board.
 #pragma once
@@ -18,7 +18,7 @@ namespace bt1058 {
 /// supply was being cut; only the few microseconds between that read and the
 /// write stay open. A pin that fails is counted: IBtPins has no way to
 /// return the error, and the call is not repeated.
-// uses-cert: stamp GOLD EBE6-91B5-1E11-C385
+// uses-cert: stamp GOLD 9993-A32B-9915-B9C6
 class BtGpioPins final : public IBtPins {
 public:
     /// Takes the RESET pin (kPinBtReset) and the SYS_CTRL pin

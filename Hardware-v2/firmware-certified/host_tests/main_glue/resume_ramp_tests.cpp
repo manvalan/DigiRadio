@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 291E-2201-BEBF-1F40
+// uses-cert: stamp-file GOLD 36EE-82EC-3B22-DE60
 /// @file
 /// After an analog power-on the volume climbs from the start-up ceiling to
 /// the saved one, no higher than the resume ceiling.
@@ -19,7 +19,7 @@ using glue_test::powerAgain;
 using glue_test::Radio;
 
 /// The profile route asks for that volume on both channels.
-// uses-cert: stamp GOLD 3093-8DCF-49A9-3AC7
+// uses-cert: stamp GOLD F9C1-466B-824D-D3E7
 void ask(Radio& radio, double db)
 {
     api::AudioProfileView profile{};
@@ -28,7 +28,7 @@ void ask(Radio& radio, double db)
 }
 
 /// A radio that saved that volume, plugged in again.
-// uses-cert: stamp GOLD 0B37-0F80-310F-1503
+// uses-cert: stamp GOLD F899-03EC-E703-7B32
 void unpluggedAt(Board& board, double db)
 {
     board.dsp.on = true;
@@ -44,7 +44,7 @@ void unpluggedAt(Board& board, double db)
 }
 
 /// The volumes the DSP was given, in tenths of a dB.
-// uses-cert: stamp GOLD 3D7B-59E1-A42A-C6BA
+// uses-cert: stamp GOLD 50E5-2CBB-EEB2-159D
 std::vector<int> volumes(const Log& log)
 {
     const std::string prefix = "volume ";
@@ -59,7 +59,7 @@ std::vector<int> volumes(const Log& log)
 
 /// The start-up volume twice (restore and selector), then one step of 1 dB
 /// after another up to the last level.
-// uses-cert: stamp GOLD 3126-4ED9-DFD8-00F8
+// uses-cert: stamp GOLD 4F91-7617-44CB-2499
 std::vector<int> climbTo(int last)
 {
     std::vector<int> expected{glue_test::kStartTenths};
@@ -71,13 +71,13 @@ std::vector<int> climbTo(int last)
 }
 
 /// The saved volume of the radio.
-// uses-cert: stamp GOLD 3F61-B471-D18B-9BB8
+// uses-cert: stamp GOLD C302-7DDE-3EC4-0003
 core::VolumeLevel saved(const Radio& radio)
 {
     return radio.side.library.playback.current().volume();
 }
 
-// uses-cert: stamp GOLD 9EC7-5EC0-96E1-415C
+// uses-cert: stamp GOLD F239-FADC-43F7-BCDA
 TEST(ResumeRampGlue, ClimbsOneDecibelARoundToTheSavedVolume)
 {
     Board board;
@@ -88,7 +88,7 @@ TEST(ResumeRampGlue, ClimbsOneDecibelARoundToTheSavedVolume)
     EXPECT_EQ(saved(radio).value().value(), glue_test::kModerateTenths);
 }
 
-// uses-cert: stamp GOLD 2E1A-962B-4D69-85B2
+// uses-cert: stamp GOLD 7245-0B4B-A53D-13AD
 TEST(ResumeRampGlue, AVeryLoudSavedVolumeStopsAtTheResumeCeiling)
 {
     Board board;
@@ -100,7 +100,7 @@ TEST(ResumeRampGlue, AVeryLoudSavedVolumeStopsAtTheResumeCeiling)
 }
 
 /// What the DSP is given after a command in the middle of the climb.
-// uses-cert: stamp GOLD 641F-A3CA-0339-61AF
+// uses-cert: stamp GOLD 5DD9-F0C8-F244-29E2
 void expectStoppedBy(double db)
 {
     Board board;
@@ -113,14 +113,14 @@ void expectStoppedBy(double db)
     EXPECT_EQ(volumes(board.log), std::vector<int>{});
 }
 
-// uses-cert: stamp GOLD FA41-6251-4E5A-0412
+// uses-cert: stamp GOLD 9D19-422E-24AC-E60D
 TEST(ResumeRampGlue, AVolumeOfTheUserStopsTheClimbAndStays)
 {
     expectStoppedBy(glue_test::kQuietDb);
 }
 
 /// The slider at the bottom is the mute of the app.
-// uses-cert: stamp GOLD E84E-A35F-A0A0-7A0F
+// uses-cert: stamp GOLD 0DC5-B568-D645-A4AE
 TEST(ResumeRampGlue, AMuteOfTheUserStopsTheClimb)
 {
     expectStoppedBy(glue_test::kMuteDb);
@@ -128,7 +128,7 @@ TEST(ResumeRampGlue, AMuteOfTheUserStopsTheClimb)
 
 /// A profile sent back with the volume the chip shows, as for a change of
 /// the equalizer, is no volume command.
-// uses-cert: stamp GOLD 7FE5-7196-A1B1-27A9
+// uses-cert: stamp GOLD 94FB-E7F9-080B-8B0D
 TEST(ResumeRampGlue, AProfileThatKeepsTheVolumeNeitherStopsNorSaves)
 {
     Board board;
@@ -142,7 +142,7 @@ TEST(ResumeRampGlue, AProfileThatKeepsTheVolumeNeitherStopsNorSaves)
     EXPECT_EQ(saved(radio).value().value(), glue_test::kModerateTenths);
 }
 
-// uses-cert: stamp GOLD BF4F-8B62-EB23-28CB
+// uses-cert: stamp GOLD DB97-CC67-1097-4443
 TEST(ResumeRampGlue, AQuietSavedVolumeDoesNotClimb)
 {
     Board board;
@@ -153,7 +153,7 @@ TEST(ResumeRampGlue, AQuietSavedVolumeDoesNotClimb)
     EXPECT_EQ(volumes(board.log), (std::vector<int>{quiet, quiet}));
 }
 
-// uses-cert: stamp GOLD E81D-6D1D-4098-8BC5
+// uses-cert: stamp GOLD B26F-C8EE-374B-F9E6
 TEST(ResumeRampGlue, AStepTheDspDoesNotTakeIsAskedAgain)
 {
     Board board;
@@ -166,7 +166,7 @@ TEST(ResumeRampGlue, AStepTheDspDoesNotTakeIsAskedAgain)
 }
 
 /// Off in the middle of the climb: nothing more; on again, from the start.
-// uses-cert: stamp GOLD 0C5A-60B9-DFDE-5244
+// uses-cert: stamp GOLD B1EF-1A40-CF21-7FD7
 TEST(ResumeRampGlue, TheSupplyOffEndsTheClimbAndTheNextOneStartsOver)
 {
     Board board;
@@ -183,7 +183,7 @@ TEST(ResumeRampGlue, TheSupplyOffEndsTheClimbAndTheNextOneStartsOver)
     EXPECT_EQ(volumes(board.log).front(), glue_test::kStartTenths);
 }
 
-// uses-cert: stamp GOLD BABA-7A2E-C25A-E52B
+// uses-cert: stamp GOLD 9F3F-06DC-66DA-4B42
 TEST(ResumeRampGlue, AChangeOfSourceDoesNotClimbAgain)
 {
     Board board;
