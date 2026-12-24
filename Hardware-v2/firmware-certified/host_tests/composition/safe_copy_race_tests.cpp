@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E9A0-2950-4551-6EAD
+// uses-cert: stamp-file GOLD 3269-13C8-CD35-B4DE
 /// @file
 /// The start of board one: a save from the app arrives while the first join
 /// is in flight, and the safe copy must still settle. The station, the rejoin
@@ -12,8 +12,10 @@
 #include "../instant_at.hpp"
 #include "boot/safe_network_mirror_job.hpp"
 #include "boot/saved_credentials_join.hpp"
+#include "boot_shell/idf_linked_network.hpp"
 #include "boot_shell/scan_turn.hpp"
 #include "boot_shell/wifi_station.hpp"
+#include "fake_esp_ap_record_api.hpp"
 #include "fake_esp_wifi_api.hpp"
 #include "shell_test_constants.hpp"
 
@@ -32,11 +34,13 @@ boot::WifiCredentials network(const char* ssid)
 }
 
 /// The station of the board over the fake driver.
-// uses-cert: stamp GOLD 390A-B9B0-0A1B-CF48
+// uses-cert: stamp GOLD A494-1101-8F46-B571
 struct StationRig {
     boot_shell_test::FakeEspWifiApi api;
     boot_shell::ScanTurn turn;
     boot_shell::WifiStation station{api, turn};
+    boot_shell_test::FakeEspApRecordApi record;
+    boot_shell::IdfLinkedNetwork linked{record};
 };
 
 /// The two Wi-Fi namespaces and the update state.
@@ -56,7 +60,7 @@ struct Cells {
 };
 
 /// The Wi-Fi task of the board, with the safe network already stored.
-// uses-cert: stamp GOLD 057D-09E3-92C3-B7BE
+// uses-cert: stamp GOLD 7A8A-FC8C-0C61-3B8D
 class SafeCopyRaceTest : public ::testing::Test {
 protected:
     // uses-cert: stamp GOLD 68AB-1510-AEEF-80A4
@@ -77,7 +81,7 @@ protected:
     /// The boot joins the safe network; the production one is saved while
     /// that join is in flight, and the driver refuses new settings until the
     /// address arrives. Then the link holds for the settle time.
-    // uses-cert: stamp GOLD ADB0-1C37-A535-F46A
+    // uses-cert: stamp GOLD 940C-0AD7-67C9-CB8F
     void startAndSave(const char* prodSsid)
     {
         stores_.prod.state.stored = network(prodSsid);
@@ -87,6 +91,7 @@ protected:
         wifi_.api.state.faults.configure = boot_shell_test::kEspErrWifiState;
         cells_.revisions.advance();
         tickAt(Delay{1});
+        wifi_.record.associate(prodSsid);
         arriveAndSettle();
     }
 
@@ -102,13 +107,44 @@ protected:
         tickAt(next + boot_test::kExpectedSettle);
     }
 
+    /// The board is online on the safe network, which the job has looked at.
+    // uses-cert: stamp GOLD 000C-5914-7181-8088
+    void settleOnSafeNetwork()
+    {
+        ASSERT_TRUE(
+            wifi_.station.connect(*stores_.safe.state.stored).has_value());
+        wifi_.record.associate(boot_shell_test::kTestSsid);
+        wifi_.api.setAddress(boot_shell_test::kTestAddress);
+        tickAt(Delay{0});
+        tickAt(boot_test::kExpectedSettle);
+        ASSERT_EQ(cells_.status.get(), MirrorOutcome::SameAlready);
+    }
+
+    /// Asks for the other network while the driver keeps its address.
+    // uses-cert: stamp GOLD E700-2FB2-13AD-EE79
+    [[nodiscard]] bool joinNewer()
+    {
+        return wifi_.station
+            .connect(network(boot_shell_test::kNewerTestSsid))
+            .has_value();
+    }
+
+    /// Two settle times pass, ticked at each end.
+    // uses-cert: stamp GOLD 5A21-F20A-8834-6E4B
+    void twoSettlesPass()
+    {
+        tickAt(boot_test::kExpectedSettle + Delay{1});
+        tickAt(boot_test::kExpectedSettle * 2 + Delay{1});
+        tickAt(boot_test::kExpectedSettle * 2 + boot_test::kExpectedSettle);
+    }
+
     StationRig wifi_;
     Namespaces stores_;
     Cells cells_;
     boot::SavedCredentialsJoin rejoin_{cells_.revisions, stores_.prod,
                                        wifi_.station, cells_.presence};
     boot::SafeNetworkMirrorJob job_{{wifi_.station, wifi_.station.joined(),
-                                     stores_.safe, stores_.safe,
+                                     wifi_.linked, stores_.safe, stores_.safe,
                                      stores_.update, cells_.status}};
 };
 
@@ -134,4 +170,56 @@ TEST_F(SafeCopyRaceTest, TheBoardOneStartWithAnotherNetworkEndsCopied)
               boot_shell_test::kNewerTestSsid);
     EXPECT_EQ(wifi_.api.state.configuredSsid,
               boot_shell_test::kNewerTestSsid);
+}
+
+/// The driver takes and accepts the other network but stays on the first,
+/// with its address: the record names a network that was never proven.
+// uses-cert: stamp GOLD AF2D-C686-1DD2-BDD6
+TEST_F(SafeCopyRaceTest, AJoinOfBWhileOnAIsNeverCopiedBeforeBCarries)
+{
+    settleOnSafeNetwork();
+    ASSERT_TRUE(joinNewer());
+
+    twoSettlesPass();
+
+    EXPECT_EQ(cells_.status.get(), MirrorOutcome::NotSettled);
+    EXPECT_EQ(stores_.safe.state.writes, 0);
+
+    const Delay moved = boot_test::kExpectedSettle * 2 * 2;
+    wifi_.record.associate(boot_shell_test::kNewerTestSsid);
+    tickAt(moved);
+    tickAt(moved + boot_test::kExpectedSettle);
+
+    EXPECT_EQ(cells_.status.get(), MirrorOutcome::Copied);
+    ASSERT_TRUE(stores_.safe.state.stored.has_value());
+    EXPECT_EQ(stores_.safe.state.stored->ssid(),
+              boot_shell_test::kNewerTestSsid);
+}
+
+// The driver refuses the settings of the other network: nothing changes.
+// uses-cert: stamp GOLD AC00-E59E-5D5F-6649
+TEST_F(SafeCopyRaceTest, AJoinOfBWhileOnAIsNeverCopiedWhenSettingsAreRefused)
+{
+    settleOnSafeNetwork();
+    wifi_.api.state.faults.configure = boot_shell_test::kEspErrWifiState;
+    ASSERT_FALSE(joinNewer());
+
+    twoSettlesPass();
+
+    EXPECT_EQ(cells_.status.get(), MirrorOutcome::SameAlready);
+    EXPECT_EQ(stores_.safe.state.writes, 0);
+}
+
+// The settings are taken and the join is refused: the record is emptied.
+// uses-cert: stamp GOLD 8B87-7E18-962F-C677
+TEST_F(SafeCopyRaceTest, AJoinOfBWhileOnAIsNeverCopiedWhenTheJoinIsRefused)
+{
+    settleOnSafeNetwork();
+    wifi_.api.state.faults.join = boot_shell_test::kEspErrWifiState;
+    ASSERT_FALSE(joinNewer());
+
+    twoSettlesPass();
+
+    EXPECT_EQ(cells_.status.get(), MirrorOutcome::NotSettled);
+    EXPECT_EQ(stores_.safe.state.writes, 0);
 }

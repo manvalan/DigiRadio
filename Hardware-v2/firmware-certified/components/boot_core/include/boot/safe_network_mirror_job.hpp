@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B0F2-85E4-0976-3065
+// uses-cert: stamp-file GOLD D989-D70A-91DD-BB96
 /// @file
 /// Copies the proven home network into the safe Wi-Fi namespace.
 #pragma once
@@ -6,6 +6,7 @@
 #include <optional>
 
 #include "boot/joined_network_record.hpp"
+#include "boot/linked_network.hpp"
 #include "boot/mirror_status_cell.hpp"
 #include "boot/safe_network_mirror.hpp"
 #include "boot/wifi.hpp"
@@ -16,12 +17,14 @@
 namespace boot {
 
 /// What the job works over. All of them must outlive it.
-// uses-cert: stamp GOLD 6223-3A6A-0580-AA4C
+// uses-cert: stamp GOLD C2D1-ABA0-2DC0-CCF5
 struct MirrorJobParts {
     /// Whether the station holds an address.
     const IWifi& station;
     /// The network of the last accepted join.
     const JoinedNetworkRecord& joined;
+    /// The network the station is associated with.
+    const ILinkedNetwork& link;
     /// The network the safe image holds.
     const IWifiCredentialSource& safe;
     /// The only writer of that network.
@@ -33,10 +36,11 @@ struct MirrorJobParts {
 };
 
 /// Runs on the Wi-Fi task. Once the station has held the link for
-/// kMirrorSettle with the same join, it copies that network into the safe
+/// kMirrorSettle with the same join, associated all along with the network
+/// that join named, it copies that network into the safe
 /// namespace, unless it holds it already, and reads it back. Never during an
 /// update. After a failed write it writes no more until the next boot.
-// uses-cert: stamp GOLD 3766-98F4-209C-4256
+// uses-cert: stamp GOLD FBC5-530E-A49C-4B4D
 class SafeNetworkMirrorJob final : public core::IPeriodic {
 public:
     /// Works over the parts.
