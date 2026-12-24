@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4597-9794-6A8E-28D4
+// uses-cert: stamp-file GOLD 5A6E-FF1A-72EC-F97D
 // Every address, limit, time and offset of the update page: no code here.
 "use strict";
 {
@@ -34,13 +34,29 @@
     stallTimeoutMs: 30000,
     deliveryTimeoutMs: 180000,
     pollMs: 2000,
-    // How long the page looks for the radio back on the home network.
-    returnWaitMs: 180000,
+    // How long the page looks for the radio back on the home network: a
+    // mesh network may take minutes to give it its address again.
+    returnWaitMs: 300000,
     secondsPerMinute: 60,
+    // How often, and how long, the page asks the radio's own address for the
+    // safe image after sending it there.
+    probeMs: 3000,
+    safeWaitMs: 300000,
+    // How long the page waits for the home network to be copied.
+    copyWaitMs: 300000,
+    // How long the phone keeps the record of an update it started.
+    attemptMaxAgeMs: 3600000,
+  });
+
+  // Where the phone keeps the update it started (localStorage of the
+  // radio's address), so that a page opened again knows the outcome.
+  DR.storage = Object.freeze({
+    attemptKey: "digiradio-update",
   });
 
   DR.http = Object.freeze({
     ok: 200,
+    notFound: 404,
     conflict: 409,
   });
 
