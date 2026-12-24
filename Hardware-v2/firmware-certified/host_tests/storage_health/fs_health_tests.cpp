@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6DEC-B63C-04ED-9EFA
+// uses-cert: stamp-file GOLD 8E9F-BF96-89D6-6E0E
 /// @file
 /// Host tests of what the filesystem shows in health and diag, and of the
 /// adapters to the update state and to the HTTP port.
@@ -13,6 +13,7 @@
 #include "service_layers.hpp"
 #include "fake_fs_job_queue.hpp"
 #include "fake_fs_volume.hpp"
+#include "fake_format_window.hpp"
 #include "fake_ota_state.hpp"
 #include "file_store_test_constants.hpp"
 #include "boot/health_section_constants.hpp"
@@ -32,16 +33,17 @@ using storage::FsState;
 using storage::U3Probe;
 
 /// The fakes under the service.
-// uses-cert: stamp GOLD 81D1-0A7B-7A8D-3A76
+// uses-cert: stamp GOLD 7810-E6AC-233B-0D07
 struct Fakes {
     storage_test::FakeFsVolume volume;
     storage_test::FakeFileIo io;
     storage_test::FakeOtaState ota;
+    storage_test::FakeFormatWindow window;
     storage_test::FakeFsJobQueue jobs;
 };
 
 /// The service over fakes.
-// uses-cert: stamp GOLD FFAB-A8A9-7D8D-EA89
+// uses-cert: stamp GOLD CF8F-4CCE-4421-FB70
 struct Rig : Fakes {
     // uses-cert: stamp GOLD 373A-34BE-54EF-8678
     Rig()
@@ -69,8 +71,9 @@ struct Rig : Fakes {
     storage_test::ServiceLayers layers{volume, io};
     storage::FsService service{
         {.mount = layers.mount, .files = layers.files,
-         .volume = volume, .io = io, .ota = ota,
-         .jobs = jobs, .access = layers.access}};
+         .volume = volume, .io = io,
+         .guards = {.ota = ota, .window = window}, .jobs = jobs,
+         .access = layers.access}};
     storage_health::FsDiagCheck check{service};
 };
 

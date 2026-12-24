@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A541-4EBF-091D-7EE9
+// uses-cert: stamp-file GOLD 2349-B888-0661-79FB
 /// @file
 /// Host tests of the filesystem service: what runs on a step, what a
 /// format request gets and how files behave meanwhile, also between tasks.
@@ -12,6 +12,7 @@
 #include "fake_file_io.hpp"
 #include "fake_fs_job_queue.hpp"
 #include "fake_fs_volume.hpp"
+#include "fake_format_window.hpp"
 #include "fake_ota_state.hpp"
 #include "file_store_test_constants.hpp"
 #include "service_layers.hpp"
@@ -47,7 +48,7 @@ U3Probe bomProbe()
 }
 
 /// The service over fakes.
-// uses-cert: stamp GOLD E805-11CD-AEB7-22B6
+// uses-cert: stamp GOLD 20C7-5F83-16E2-2936
 struct Rig {
     // uses-cert: stamp GOLD BB42-8E4A-3AD0-5D79
     Rig()
@@ -59,12 +60,14 @@ struct Rig {
     storage_test::FakeFsVolume volume;
     storage_test::FakeFileIo io;
     storage_test::FakeOtaState ota;
+    storage_test::FakeFormatWindow window;
     storage_test::FakeFsJobQueue jobs;
     storage_test::ServiceLayers layers{volume, io};
     storage::FsService service{
         {.mount = layers.mount, .files = layers.files,
-         .volume = volume, .io = io, .ota = ota,
-         .jobs = jobs, .access = layers.access}};
+         .volume = volume, .io = io,
+         .guards = {.ota = ota, .window = window}, .jobs = jobs,
+         .access = layers.access}};
 
     /// One round of the fs task.
     // uses-cert: stamp GOLD 5962-4A02-08F8-E3FC
@@ -262,6 +265,36 @@ void expectOwnFormat(const Rig& rig)
     EXPECT_EQ(rig.volume.calls, wanted);
 }
 
+/// Expects the calls of a format that waited after the failed mount.
+// uses-cert: stamp GOLD A3C6-F5DC-079B-85CB
+void expectLateFormat(const Rig& rig)
+{
+    const std::vector<storage_test::FsCall> wanted{
+        {FsOp::Format, storage::FsTarget::ExternalFlash},
+        {FsOp::Mount, storage::FsTarget::ExternalFlash}};
+    EXPECT_EQ(rig.volume.calls, wanted);
+}
+
+/// Expects a blank part held by the window to wait, published as missing,
+/// without a call or a look, and to be formatted once the window opens.
+// uses-cert: stamp GOLD 8947-028B-4A0F-3DB4
+void expectHeldThenFormatted(Rig& rig, storage::FormatHold hold)
+{
+    rig.window.hold = hold;
+    startBlank(rig);
+    EXPECT_TRUE(rig.turn());
+    rig.volume.calls.clear();
+    EXPECT_TRUE(rig.turn());
+    EXPECT_TRUE(rig.volume.calls.empty());
+    EXPECT_EQ(rig.volume.look.seen.size(), 1U);
+    EXPECT_EQ(rig.service.snapshot().diag.reason,
+              storage::FsReason::MountFailed);
+    rig.window.hold = storage::FormatHold::None;
+    EXPECT_TRUE(rig.turn());
+    expectLateFormat(rig);
+    EXPECT_EQ(rig.service.snapshot().state, FsState::Mounted);
+}
+
 /// Expects every file call and request to be turned away at once.
 // uses-cert: stamp GOLD 5EDB-887D-C6BC-0776
 void expectBusyFormatting(Rig& rig)
@@ -318,7 +351,7 @@ TEST(FsServiceBlank, NothingIsAskedOfAnAbsentOrUnknownPart)
     }
 }
 
-// uses-cert: stamp GOLD A895-D287-4D91-00FC
+// uses-cert: stamp GOLD B4F6-CA7C-A9A3-7C26
 TEST(FsServiceBlank, AnUpdateThatStartsMeanwhileMakesItWait)
 {
     Rig rig;
@@ -327,12 +360,45 @@ TEST(FsServiceBlank, AnUpdateThatStartsMeanwhileMakesItWait)
     EXPECT_TRUE(rig.turn());
     EXPECT_TRUE(rig.turn());
     EXPECT_EQ(rig.volume.calls.size(), 1U);
-    EXPECT_EQ(rig.service.snapshot().state, FsState::Starting);
+    EXPECT_EQ(rig.service.snapshot().diag.reason,
+              storage::FsReason::MountFailed);
     rig.ota.running = false;
     rig.volume.look.during = nullptr;
     rig.volume.calls.clear();
     EXPECT_TRUE(rig.turn());
-    expectOwnFormat(rig);
+    expectLateFormat(rig);
+}
+
+// uses-cert: stamp GOLD AEB4-6FBF-557B-6D10
+TEST(FsServiceBlank, ALowBatteryMakesItWait)
+{
+    Rig rig;
+    expectHeldThenFormatted(rig, storage::FormatHold::LowPower);
+}
+
+// uses-cert: stamp GOLD 2569-EFF0-D8B2-BB3B
+TEST(FsServiceBlank, AnImageOnTrialMakesItWait)
+{
+    Rig rig;
+    expectHeldThenFormatted(rig, storage::FormatHold::ImageOnTrial);
+}
+
+// uses-cert: stamp GOLD ED06-A594-93A0-16DD
+TEST(FsServiceBlank, APersonsFormatIsNotHeldAndTakesItsPlace)
+{
+    Rig rig;
+    rig.window.hold = storage::FormatHold::ImageOnTrial;
+    startBlank(rig);
+    EXPECT_TRUE(rig.turn());
+    EXPECT_TRUE(rig.service.requestFormat(kPerson));
+    rig.volume.calls.clear();
+    EXPECT_TRUE(rig.turn());
+    expectLateFormat(rig);
+    rig.window.hold = storage::FormatHold::None;
+    rig.volume.calls.clear();
+    EXPECT_TRUE(rig.turn());
+    EXPECT_TRUE(rig.volume.calls.empty());
+    EXPECT_EQ(rig.service.snapshot().state, FsState::Mounted);
 }
 
 // uses-cert: stamp GOLD 642E-17D3-CE98-206F

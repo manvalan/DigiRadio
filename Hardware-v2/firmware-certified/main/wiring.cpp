@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3C42-C09C-D415-ED6D
+// uses-cert: stamp-file GOLD 7F52-A021-0060-65E1
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -299,12 +299,12 @@ PowerStores::PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs,
 }
 
 /// The task beats in the link monitor and ticks the power side.
-// uses-cert: stamp GOLD EDA1-E57B-FD4E-E776
+// uses-cert: stamp GOLD A2ED-8458-2A67-9036
 Services::Services(const ServicesParts& parts, const ServicesViews& views)
     : power(parts.platform, parts.storage.nvs, views.power),
       upkeep(parts, views),
       audio(parts, views.analog, upkeep.work),
-      loop({parts.link, views.system.update, power.side, audio.loop},
+      loop({parts.link, views.system, power.side, audio.loop},
            {parts.link.clock, audio.services.library.playback,
             power.dispatcher, power.side.control(), power.preference}),
       task(parts.link.tasks,
@@ -324,7 +324,6 @@ Services::Services(const ServicesParts& parts, const ServicesViews& views)
           ApiStart{views.system, upkeep.longWork, loop.fs})
 {
 }
-
 
 /// The groups every other group stands on, in dependency order.
 // uses-cert: stamp GOLD 2934-C988-23C9-DB80

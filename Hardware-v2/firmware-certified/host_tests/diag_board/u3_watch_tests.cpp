@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CC30-25DA-C801-2F02
+// uses-cert: stamp-file GOLD 46D4-E6E0-5574-CE02
 /// @file
 /// Host tests of the verdict of U3 after the boot, over the real filesystem
 /// service on a fake volume.
@@ -20,6 +20,7 @@
 #include "fake_file_io.hpp"
 #include "fake_fs_job_queue.hpp"
 #include "fake_fs_volume.hpp"
+#include "fake_format_window.hpp"
 #include "fake_ota_state.hpp"
 #include "file_store_test_constants.hpp"
 #include "service_layers.hpp"
@@ -41,16 +42,17 @@ using u3_watch_test::FakeIdentity;
 using u3_watch_test::goodLook;
 
 /// What the filesystem service works on.
-// uses-cert: stamp GOLD D788-1094-7DCF-8F60
+// uses-cert: stamp GOLD 5293-7AC7-CEC3-3F38
 struct FakeStorage {
     storage_test::FakeFsVolume volume;
     storage_test::FakeFileIo io;
     storage_test::FakeOtaState ota;
+    storage_test::FakeFormatWindow window;
     storage_test::FakeFsJobQueue jobs;
 };
 
 /// The watch over a service whose volume is a fake.
-// uses-cert: stamp GOLD A1F7-F2A0-6A80-11AA
+// uses-cert: stamp GOLD 0D67-0B4C-B6A1-9450
 struct Rig {
     // uses-cert: stamp GOLD 441C-D141-20ED-3558
     Rig()
@@ -121,7 +123,8 @@ struct Rig {
     storage_test::ServiceLayers layers{fakes.volume, fakes.io};
     storage::FsService service{
         {.mount = layers.mount, .files = layers.files,
-         .volume = fakes.volume, .io = fakes.io, .ota = fakes.ota,
+         .volume = fakes.volume, .io = fakes.io,
+         .guards = {.ota = fakes.ota, .window = fakes.window},
          .jobs = fakes.jobs, .access = layers.access}};
     diag::FlashU3Check flash;
     FakeIdentity identity;

@@ -4373,6 +4373,14 @@ target_link_libraries(battery_update_power_tests PRIVATE composition
   GTest::gtest_main)
 add_test(NAME battery_update_power_tests COMMAND battery_update_power_tests)
 
+target_sources(composition PRIVATE
+  ../components/composition/src/boot_format_window.cpp)
+add_executable(boot_format_window_tests
+  composition/boot_format_window_tests.cpp)
+target_link_libraries(boot_format_window_tests PRIVATE composition
+  GTest::gtest_main)
+add_test(NAME boot_format_window_tests COMMAND boot_format_window_tests)
+
 add_executable(battery_management_tests net_api/battery_management_tests.cpp)
 target_include_directories(battery_management_tests PRIVATE power_core)
 target_link_libraries(battery_management_tests PRIVATE net_api
