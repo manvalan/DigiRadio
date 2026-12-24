@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C437-4E73-D28B-5BA0
+// uses-cert: stamp-file GOLD FF12-03AC-5581-E8F4
 /// @file
 /// Everything the installer asks of the radio.
 #pragma once
@@ -10,6 +10,7 @@
 #include <span>
 
 #include "boot/slot_table.hpp"
+#include "core/monotonic_clock.hpp"
 #include "recovery/board_facts.hpp"
 #include "recovery/install_record.hpp"
 #include "recovery/recovery_entry.hpp"
@@ -70,7 +71,7 @@ public:
 
 /// The ports of one installer. There is no boot control among them: the
 /// installer never changes which slot starts.
-// uses-cert: stamp GOLD 6DD2-CE55-ACCB-8CC1
+// uses-cert: stamp GOLD 99A0-0716-4A6E-7DF7
 struct InstallerPorts {
     /// The facts of the board.
     IInstallFacts& facts;
@@ -84,6 +85,8 @@ struct InstallerPorts {
     ISlotFlash& flash;
     /// The hasher of the download.
     const ISha256& sha;
+    /// The time, to wait between two downloads.
+    const core::IMonotonicClock& clock;
 };
 
 }  // namespace recovery

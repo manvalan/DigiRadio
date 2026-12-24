@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DC13-8287-698D-DEA6
+// uses-cert: stamp-file GOLD 61CA-EB6C-5DB6-2F98
 /// @file
 /// The moves of the installer.
 
@@ -6,17 +6,33 @@
 
 #include "recovery/image_check.hpp"
 #include "recovery/install_gate.hpp"
+#include "recovery/recovery_constants.hpp"
 
 namespace recovery {
 
-// uses-cert: stamp GOLD 744E-349F-0410-A9D3
+namespace {
+
+/// The image of the entry, downloaded and checked.
+// uses-cert: stamp GOLD 1BA1-8107-42A5-3004
+std::expected<void, InstallRefusal> download(const InstallerPorts& ports,
+                                             const RecoveryEntry& entry)
+{
+    if (!ports.source.fetch(entry)) {
+        return std::unexpected(InstallRefusal::Download);
+    }
+    return ImageCheck::check(entry, ports.source.image(), ports.sha);
+}
+
+}  // namespace
+
+// uses-cert: stamp GOLD 1FDB-5914-8D1D-49EB
 RecoveryInstaller::RecoveryInstaller(const InstallerPorts& ports,
                                      const RecoveryEntry& entry) noexcept
     : ports_(ports), entry_(&entry), journal_(ports.record, entry.fileDigest())
 {
 }
 
-// uses-cert: stamp GOLD 3218-1A1E-CC01-6B5D
+// uses-cert: stamp GOLD 3076-67E7-F7C7-058F
 std::expected<InstallStage, InstallRefusal> RecoveryInstaller::tick()
 {
     failure_.reset();
@@ -27,7 +43,7 @@ std::expected<InstallStage, InstallRefusal> RecoveryInstaller::tick()
     return stage_;
 }
 
-// uses-cert: stamp GOLD C512-D926-1786-5624
+// uses-cert: stamp GOLD F054-1BC2-5847-82EC
 void RecoveryInstaller::move()
 {
     switch (stage_) {
@@ -51,9 +67,13 @@ void RecoveryInstaller::move()
     }
 }
 
-// uses-cert: stamp GOLD DDCB-A256-91FE-9DC4
+// uses-cert: stamp GOLD ED3B-667E-DE62-1493
 void RecoveryInstaller::open()
 {
+    if (retryAt_ && ports_.clock.now() < *retryAt_) {
+        halt(InstallRefusal::RetryLater);
+        return;
+    }
     const auto passed = InstallGate::pass(ports_, *entry_);
     if (!passed) {
         halt(passed.error());
@@ -62,23 +82,19 @@ void RecoveryInstaller::open()
     stage_ = InstallStage::Fetching;
 }
 
-// uses-cert: stamp GOLD 7B6C-A50F-3207-4CC4
+// uses-cert: stamp GOLD A4A3-C4EB-0A0B-22AA
 void RecoveryInstaller::fetch()
 {
-    if (!ports_.source.fetch(*entry_)) {
-        halt(InstallRefusal::Download);
-        return;
-    }
-    const auto checked =
-        ImageCheck::check(*entry_, ports_.source.image(), ports_.sha);
+    const auto checked = download(ports_, *entry_);
     if (!checked) {
+        retryAt_ = ports_.clock.now() + kFetchRetry;
         halt(checked.error());
         return;
     }
     stage_ = InstallStage::Verified;
 }
 
-// uses-cert: stamp GOLD DC8A-95D0-C9F9-3A4E
+// uses-cert: stamp GOLD 9269-408D-0C77-40F9
 void RecoveryInstaller::commit()
 {
     const auto counted = InstallGate::pass(ports_, *entry_)
@@ -91,7 +107,7 @@ void RecoveryInstaller::commit()
     stage_ = InstallStage::Erasing;
 }
 
-// uses-cert: stamp GOLD A9E9-6330-1C50-9B1C
+// uses-cert: stamp GOLD 1939-994C-F859-09CE
 void RecoveryInstaller::write()
 {
     const auto moved = writer_->step();
@@ -102,7 +118,7 @@ void RecoveryInstaller::write()
     stage_ = *moved == InstallStage::Done ? InstallStage::Recording : *moved;
 }
 
-// uses-cert: stamp GOLD AE84-E1E2-771A-D19A
+// uses-cert: stamp GOLD E359-4BA7-4757-8298
 void RecoveryInstaller::record()
 {
     const auto closed = journal_.close(InstallStage::Done);
@@ -114,7 +130,7 @@ void RecoveryInstaller::record()
     stage_ = InstallStage::Done;
 }
 
-// uses-cert: stamp GOLD 18B0-7FE3-6A1E-661B
+// uses-cert: stamp GOLD 01E1-C81A-7550-447A
 InstallStage RecoveryInstaller::restingStage(InstallRefusal refusal) const
 {
     if (refusal == InstallRefusal::AlreadyInstalled) {
@@ -127,7 +143,7 @@ InstallStage RecoveryInstaller::restingStage(InstallRefusal refusal) const
     return InstallStage::Idle;
 }
 
-// uses-cert: stamp GOLD F98A-564C-D87D-370E
+// uses-cert: stamp GOLD CEB5-B69B-7FBC-6739
 void RecoveryInstaller::halt(InstallRefusal refusal)
 {
     const InstallStage rest = restingStage(refusal);
@@ -138,7 +154,7 @@ void RecoveryInstaller::halt(InstallRefusal refusal)
     release();
 }
 
-// uses-cert: stamp GOLD 93C0-38DF-B1D4-C3FF
+// uses-cert: stamp GOLD 7BA2-9FF3-EB11-CE96
 void RecoveryInstaller::release()
 {
     writer_.reset();

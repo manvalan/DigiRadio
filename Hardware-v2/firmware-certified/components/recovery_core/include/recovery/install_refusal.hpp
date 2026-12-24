@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2FC8-3BF5-4CA0-750A
+// uses-cert: stamp-file GOLD B217-0834-E4B1-B8E8
 /// @file
 /// Why the recovery image is not installed.
 #pragma once
@@ -41,6 +41,8 @@ enum class InstallRefusal : std::uint8_t {
     TargetProduction,
     /// The slot to write is running, or the slots cannot be read.
     TargetRunning,
+    /// The last download failed too recently to try again.
+    RetryLater,
     /// The image could not be downloaded.
     Download,
     /// The bytes do not have the digest of the entry, or the digest appended

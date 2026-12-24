@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A4A5-0330-3F9F-14B3
+// uses-cert: stamp-file GOLD EFFF-52B1-3F2E-2C23
 /// @file
 /// The ports of the installer in memory: what survives a restart.
 #pragma once
@@ -7,6 +7,7 @@
 #include <span>
 
 #include "boot/slot_table.hpp"
+#include "core/monotonic_clock.hpp"
 #include "fake_slot_flash.hpp"
 #include "install_fixtures.hpp"
 #include "recovery/installer_ports.hpp"
@@ -92,6 +93,18 @@ public:
     recovery::BoardFacts board() const override { return now; }
 };
 
+/// A clock that a test moves.
+// uses-cert: stamp GOLD 320D-0040-0418-8417
+class FakeClock final : public core::IMonotonicClock {
+public:
+    /// The instant of now.
+    core::Instant<core::ms> at{core::Delay<core::ms>{0}};
+
+    /// The instant set by the test.
+    // uses-cert: stamp GOLD 6631-9F42-820D-03C0
+    core::Instant<core::ms> now() const override { return at; }
+};
+
 /// Production running in the first slot, the flash under test in the second.
 // uses-cert: stamp GOLD 6820-1100-A247-07DF
 class FakeSlots final : public boot::ISlotTable {
@@ -129,7 +142,7 @@ private:
 };
 
 /// The radio: everything here survives the installer.
-// uses-cert: stamp GOLD B5F0-43B3-D558-CC2C
+// uses-cert: stamp GOLD 52EA-F3DA-D4C8-1841
 struct Radio {
     /// The board.
     FakeFacts facts;
@@ -143,12 +156,14 @@ struct Radio {
     FakeSlots slots{flash};
     /// The hasher.
     FakeSha256 sha;
+    /// The time since the start.
+    FakeClock clock;
 
     /// The ports of an installer on this radio.
-    // uses-cert: stamp GOLD 0011-2969-1D8F-043D
+    // uses-cert: stamp GOLD 3ECC-0E07-431E-58AB
     recovery::InstallerPorts ports()
     {
-        return {facts, slots, record, source, flash, sha};
+        return {facts, slots, record, source, flash, sha, clock};
     }
 };
 

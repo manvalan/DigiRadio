@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FE0B-DB5C-E4FC-A6DF
+// uses-cert: stamp-file GOLD 230A-5BAD-B98F-73DF
 /// @file
 /// Values of the host tests of recovery_core.
 #pragma once
@@ -179,5 +179,13 @@ constexpr std::size_t kTicksUntilChecked = 11;
 
 /// Ticks a test never needs more than.
 constexpr std::size_t kTickLimit = 32;
+
+}  // namespace recovery_test
+
+namespace recovery_test {
+
+/// The wait after a failed download, and the smallest time before it ends.
+constexpr core::Delay<core::ms> kHalfHour{30 * 60 * 1000};
+constexpr core::Delay<core::ms> kOneMilli{1};
 
 }  // namespace recovery_test

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A268-0C87-8D3C-C5AF
+// uses-cert: stamp-file GOLD 1F44-3DC1-6214-0D95
 /// @file
 /// Host tests of the installer of the recovery image, one move at a time.
 
@@ -396,6 +396,43 @@ TEST(RecoveryInstaller, ReadsTheSlotEmptyAfterAFirstSectorThatFailed)
     ASSERT_FALSE(installer.tick().has_value());
 
     EXPECT_EQ(bench.radio.flash.describe(), boot::SlotContent::Empty);
+}
+
+// uses-cert: stamp GOLD 0F98-F487-9427-75FC
+TEST(RecoveryInstaller, WaitsHalfAnHourAfterAFailedDownload)
+{
+    Bench bench;
+    bench.radio.source.offline = true;
+    auto installer = bench.installer();
+    EXPECT_EQ(run(installer), InstallRefusal::Download);
+    bench.radio.source.offline = false;
+    bench.radio.clock.at = bench.radio.clock.at + kHalfHour - kOneMilli;
+
+    EXPECT_EQ(run(installer), InstallRefusal::RetryLater);
+
+    EXPECT_EQ(installer.stage(), InstallStage::Idle);
+    EXPECT_EQ(bench.radio.source.fetches, 1U);
+    bench.radio.clock.at = bench.radio.clock.at + kOneMilli;
+    EXPECT_EQ(run(installer), std::nullopt);
+    EXPECT_EQ(bench.radio.source.fetches, 2U);
+    EXPECT_EQ(bench.tries(), 1);
+}
+
+// uses-cert: stamp GOLD BFB8-6864-C683-531C
+TEST(RecoveryInstaller, WaitsAlsoAfterAWrongImage)
+{
+    Bench bench;
+    bench.radio.source.published[kBodyByte] = kErased;
+    auto installer = bench.installer();
+    EXPECT_EQ(run(installer), InstallRefusal::Digest);
+
+    EXPECT_EQ(run(installer), InstallRefusal::RetryLater);
+
+    EXPECT_EQ(bench.radio.source.fetches, 1U);
+    EXPECT_FALSE(bench.radio.record.kept.has_value());
+    bench.radio.clock.at = bench.radio.clock.at + kHalfHour;
+    EXPECT_EQ(run(installer), InstallRefusal::Digest);
+    EXPECT_EQ(bench.radio.source.fetches, 2U);
 }
 
 }  // namespace

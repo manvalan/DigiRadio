@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B105-54C0-E658-81EB
+// uses-cert: stamp-file GOLD BF6E-5BAB-5C84-8B73
 /// @file
 /// Every value of the installer of the recovery image.
 #pragma once
@@ -119,5 +119,12 @@ constexpr std::size_t kSegmentLengthAt = 4;
 /// The appended digest starts at the next multiple of this after the
 /// segments, which leaves room for the checksum byte.
 constexpr std::size_t kChecksumAlign = 16;
+
+}  // namespace recovery
+
+namespace recovery {
+
+/// The wait after a download that failed or gave a wrong image: 30 minutes.
+constexpr core::Delay<core::ms> kFetchRetry{30 * 60 * 1000};
 
 }  // namespace recovery
