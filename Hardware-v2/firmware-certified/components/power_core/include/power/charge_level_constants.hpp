@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C421-D5AA-7328-D2C3
+// uses-cert: stamp-file GOLD 5C9D-1EC1-1021-F4CA
 /// @file
 /// Where the charge stops and starts again, as Michele decided on 24/12: the
 /// cell is kept below full to last longer. The BQ25896 knows only the
@@ -20,6 +20,13 @@ constexpr core::Ratio<core::percent> kChargeResumeCharge{90};
 /// read that comes and goes never beats CHG_CONFIG.
 constexpr core::Delay<core::ms> kChargeLevelSettle{60000};
 
+/// Lowest charge a charge can end at and be taken as full.
+constexpr core::Ratio<core::percent> kFullMarkLowest{80};
+
+/// Highest charge a charge can end at and be taken as full.
+constexpr core::Ratio<core::percent> kFullMarkHighest{95};
+
 static_assert(kChargeResumeCharge < kChargeStopCharge);
+static_assert(kFullMarkLowest < kFullMarkHighest);
 
 }  // namespace power

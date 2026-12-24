@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 055C-7B82-E01B-9603
+// uses-cert: stamp-file GOLD 4F71-27C4-98E6-766A
 /// @file
 /// Values that the power tests use. The tests name every number here, so
 /// that no literal other than 0, 1 and 2 appears in a test source.
@@ -43,6 +43,18 @@ constexpr std::uint8_t kSafeTerminationByte = 0x11;
 constexpr std::uint8_t kResetThermalByte = 0x03;
 /// REG08 byte expected: TREG 80 degrees Celsius.
 constexpr std::uint8_t kSafeThermalByte = 0x01;
+/// REG06 byte after chip reset: VREG 4.208 V, BATLOWV 3.0 V, VRECHG 100 mV.
+constexpr std::uint8_t kResetVoltageByte = 0x5E;
+/// REG06 byte expected: VREG 4.112 V, the other bits as after reset.
+constexpr std::uint8_t kSafeVoltageByte = 0x46;
+/// REG06 reset byte with VRECHG (bit 0) set too.
+constexpr std::uint8_t kRechargeVoltageByte = 0x5F;
+/// REG06 byte expected from it: VRECHG kept.
+constexpr std::uint8_t kSafeRechargeVoltageByte = 0x47;
+/// The charge voltage limit the board writes, in mV.
+constexpr std::int32_t kExpectedLimitMv = 4112;
+/// The charge voltage limit after a reset, in mV.
+constexpr std::int32_t kResetLimitMv = 4208;
 /// REG04 byte with EN_PUMPX set and the reset current.
 constexpr std::uint8_t kPumpxChargeByte = 0xA0;
 /// REG04 byte expected from the chip reset value: 1024 mA.
@@ -77,13 +89,15 @@ constexpr std::uint8_t kMiddlePartByte = 0x12;
 /// REG14 byte with the highest bit of PN[2:0] (bit 5) set.
 constexpr std::uint8_t kHighPartByte = 0x22;
 /// Writes of a complete safe configuration.
-constexpr std::size_t kSafeWriteCount = 7;
+constexpr std::size_t kSafeWriteCount = 8;
 /// Writes up to the charge disable, the second one.
 constexpr std::size_t kWritesUpToChargeOff = 2;
 /// Writes up to the watchdog, the third one.
 constexpr std::size_t kWritesUpToWatchdog = 3;
-/// Ordinal of the SYS_MIN write, the first one of the charge profile.
-constexpr std::size_t kSysMinWrite = 4;
+/// Ordinal of the VREG write, the first one of the charge profile.
+constexpr std::size_t kVoltageWrite = 4;
+/// Ordinal of the SYS_MIN write, the second one of the charge profile.
+constexpr std::size_t kSysMinWrite = 5;
 
 /// REG0B CHRG_STAT 00, every other bit clear: not charging.
 constexpr std::uint8_t kStatusNotCharging = 0x00;
@@ -140,8 +154,8 @@ constexpr std::string_view kUnreadPowerText =
     R"({"battery_fitted":"no","charge":"unknown","hold_reason":"none",)"
     R"("reapplied":0,"faults":null,"source":null,"soc":null,"cell_mv":null,)"
     R"("gauge":"unknown","battery":"unknown","analog_held":"no",)"
-    R"("analog_auto":null,"listening":null,"idle_off_in_s":null,)"
-    R"("last_off":null})";
+    R"("charge_limit_mv":null,"full_soc":null,"analog_auto":null,)"
+    R"("listening":null,"idle_off_in_s":null,"last_off":null})";
 /// A cell at 57 % and 3912 mV.
 constexpr power::BatteryLevel kShownLevel{
     core::Voltage<core::mV>{3912}, power::StateOfCharge{57 * 256}};
@@ -150,8 +164,8 @@ constexpr std::string_view kFaultedPowerText =
     R"({"battery_fitted":"yes","charge":"off","hold_reason":"fault",)"
     R"("reapplied":0,"faults":"0x08","source":"none","soc":57,"cell_mv":3912,)"
     R"("gauge":"present","battery":"unknown","analog_held":"no",)"
-    R"("analog_auto":null,"listening":null,"idle_off_in_s":null,)"
-    R"("last_off":null})";
+    R"("charge_limit_mv":null,"full_soc":null,"analog_auto":null,)"
+    R"("listening":null,"idle_off_in_s":null,"last_off":null})";
 /// The member of an unidentified charger with USB attached.
 constexpr std::string_view kUnidentifiedPowerText =
     R"({"battery_fitted":"yes","charge":"unknown",)"
@@ -159,8 +173,8 @@ constexpr std::string_view kUnidentifiedPowerText =
     R"("source":"usb",)"
     R"("soc":null,"cell_mv":null,"gauge":"absent",)"
     R"("battery":"unknown","analog_held":"no",)"
-    R"("analog_auto":null,"listening":null,"idle_off_in_s":null,)"
-    R"("last_off":null})";
+    R"("charge_limit_mv":null,"full_soc":null,"analog_auto":null,)"
+    R"("listening":null,"idle_off_in_s":null,"last_off":null})";
 /// The preference member once a stored On is bound.
 constexpr std::string_view kAutoOnText = R"("analog_auto":"on",)";
 /// The preference member once a stored Off is bound.
@@ -181,5 +195,34 @@ constexpr std::string_view kHeldBatteryText =
 /// The battery members of a low battery.
 constexpr std::string_view kLowBatteryText =
     R"("battery":"low","analog_held":"no")";
+
+
+/// REG0B while charging fast from an adapter: VBUS_STAT 2, CHRG_STAT 10.
+constexpr std::uint8_t kAdapterFastByte = 0x52;
+/// REG0B when the charge is done, from an adapter.
+constexpr std::uint8_t kAdapterDoneByte = 0x5A;
+/// SOC of 91 %, in 1/256 %.
+constexpr std::uint16_t kSoc91 = 91 * 256;
+/// SOC of 45.5 %, half of 91 %.
+constexpr std::uint16_t kSoc45AndHalf = 91 * 128;
+/// SOC of 80 %, the lowest full charge.
+constexpr std::uint16_t kSocLowestFull = 80 * 256;
+/// SOC of 95 %, the highest full charge.
+constexpr std::uint16_t kSocHighestFull = 95 * 256;
+/// One step below 80 %.
+constexpr std::uint16_t kSocBelowFull = 80 * 256 - 1;
+/// One step above 95 %.
+constexpr std::uint16_t kSocAboveFull = 95 * 256 + 1;
+/// SOC high byte of 91 %.
+constexpr std::uint8_t kSoc91HighByte = 0x5B;
+/// What the app shows at half of the full charge.
+constexpr std::int32_t kHalfOfFull = 50;
+/// The power members once the limit and the full charge are known.
+constexpr std::string_view kCeilingText =
+    R"("charge_limit_mv":4112,"full_soc":91.0,)";
+/// A full charge of 91.5 %, in 1/256 %.
+constexpr std::uint16_t kSoc91AndHalf = 91 * 256 + 128;
+/// The full charge member of 91.5 %.
+constexpr std::string_view kFullTenthText = R"("full_soc":91.5,)";
 
 }  // namespace power_test
