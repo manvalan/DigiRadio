@@ -8,6 +8,7 @@
 #include "platform/platform_error.hpp"
 #include "power/bq25896_io.hpp"
 #include "power/charger_measurements.hpp"
+#include "power/charger_status.hpp"
 
 namespace power {
 
@@ -32,6 +33,10 @@ public:
     /// succeeded: otherwise the registers hold no measurement of its own.
     [[nodiscard]] platform::PlatformResult<
         std::optional<ChargerMeasurements>> measurements();
+
+    /// THERM_STAT of REG0E and VDPM_STAT, IDPM_STAT of REG13, read now
+    /// (p.46, p.49).
+    [[nodiscard]] platform::PlatformResult<ChargerRegulation> regulation();
 
     /// VBUS_GD of REG11, read now (p.48).
     [[nodiscard]] platform::PlatformResult<VbusPresence> vbus();

@@ -73,6 +73,19 @@ platform::PlatformResult<VbusPresence> Bq25896Adc::vbus()
 }
 
 // uses-cert: stamp GOLD 6BEF-9FDF-957C-DB93
+platform::PlatformResult<ChargerRegulation> Bq25896Adc::regulation()
+{
+    const auto thermal = io_.read(kRegBatteryAdc);
+    if (!thermal.has_value()) {
+        return std::unexpected(thermal.error());
+    }
+    const auto dpm = io_.read(kRegDpmStatus);
+    if (!dpm.has_value()) {
+        return std::unexpected(dpm.error());
+    }
+    return regulationOf(*thermal, *dpm);
+}
+
 platform::PlatformResult<AdcBytes> Bq25896Adc::readAdc()
 {
     constexpr std::array registers{

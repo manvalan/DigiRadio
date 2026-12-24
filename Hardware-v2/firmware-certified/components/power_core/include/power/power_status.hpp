@@ -35,6 +35,8 @@ struct ChargerReading {
     /// Results of the conversion of the round before; nothing while there
     /// is none, or when it could not be read.
     std::optional<ChargerMeasurements> measured{};
+    /// Thermal regulation and input limits; nothing when not read.
+    std::optional<ChargerRegulation> regulation{};
 };
 
 /// State of the power parts at the last poll. Before the first one,

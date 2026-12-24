@@ -36,7 +36,14 @@ struct FakeBoard {
 // uses-cert: stamp GOLD C00D-B6D4-F5F4-CBD9
 struct MonitorRig : FakeBoard {
     // uses-cert: stamp GOLD 0377-0045-8E75-804B
-    MonitorRig() { pin.setInputLevel(core::PinLevel::High); }
+    MonitorRig()
+    {
+        pin.setInputLevel(core::PinLevel::High);
+        // As at the start of the board: the charger holds the safe
+        // configuration before the first poll.
+        (void)charger.configureSafeCharge(
+            *power::ChargeLimit::make(power::kMaxCharge));
+    }
 
     /// Puts a MAX17048 on the bus.
     // uses-cert: stamp GOLD 1960-2F9C-DF79-1382

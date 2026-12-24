@@ -25,10 +25,16 @@ bool watchdogExpired(const std::optional<FaultReading>& faults) noexcept
 platform::PlatformStatus ChargerUpkeep::tick(
     const std::optional<FaultReading>& faults, core::Instant<core::ms> now)
 {
-    if (safety_.failure().has_value()) {
-        return retry(now);
+    const auto failure = safety_.failure();
+    if (!failure.has_value()) {
+        return keep(faults);
     }
-    return keep(faults);
+    // A part that REG14 did not name at the start is never charged, so a
+    // new start-up would change nothing.
+    if (charger_.bootIdentity() != BootIdentity::Identified) {
+        return std::unexpected(*failure);
+    }
+    return retry(now);
 }
 
 // uses-cert: stamp GOLD 3E84-8CDE-F84A-F72D
@@ -46,10 +52,12 @@ ReapplyCount ChargerUpkeep::reapplied() const noexcept
 // uses-cert: stamp GOLD 1D12-0C79-CDC6-B93C
 platform::PlatformStatus ChargerUpkeep::retry(core::Instant<core::ms> now)
 {
-    // A clock that went back counts as due: the retry is never lost.
-    const bool waiting = lastRetry_.has_value() && now >= *lastRetry_ &&
-        now - *lastRetry_ < kSafetyRetry;
-    if (waiting) {
+    // The first round only starts the wait. A clock that went back counts
+    // as due: the retry is never lost.
+    if (!lastRetry_.has_value()) {
+        lastRetry_ = now;
+    }
+    if (now >= *lastRetry_ && now - *lastRetry_ < kSafetyRetry) {
         return std::unexpected(*safety_.failure());
     }
     lastRetry_ = now;

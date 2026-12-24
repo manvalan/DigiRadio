@@ -30,6 +30,49 @@ enum class InputPower : std::uint8_t {
     Good,
 };
 
+/// VBUS_STAT of REG0B: what the chip found at the input (p.44).
+enum class InputSource : std::uint8_t {
+    /// No input.
+    None,
+    /// A USB host (SDP).
+    UsbHost,
+    /// An adapter; with PSEL low, as on this board, any input reads so.
+    Adapter,
+    /// The chip runs the boost output.
+    Otg,
+    /// A code the datasheet does not name.
+    Other,
+};
+
+/// THERM_STAT of REG0E.
+enum class DieRegulation : std::uint8_t {
+    /// The die is below TREG.
+    Normal,
+    /// The die reached TREG: the charge current is reduced.
+    Regulating,
+};
+
+/// VDPM_STAT and IDPM_STAT of REG13: whether the input limits act, as with
+/// a weak supply or a long cable.
+enum class InputLimit : std::uint8_t {
+    /// Neither acts.
+    None,
+    /// The input voltage limit (VINDPM) acts.
+    Voltage,
+    /// The input current limit (IINDPM or ILIM) acts.
+    Current,
+    /// Both act.
+    Both,
+};
+
+/// What the charger says about its own limits.
+struct ChargerRegulation {
+    /// Thermal regulation of the die.
+    DieRegulation die;
+    /// Limits of the input.
+    InputLimit input;
+};
+
 /// The two answers of REG0C to two reads in a row (p.45).
 // uses-cert: stamp GOLD C4AE-965A-3C2E-E6DA
 struct FaultReading {
@@ -48,7 +91,16 @@ struct ChargerStatus {
     InputPower input;
     /// The two answers of REG0C.
     FaultReading faults;
+    /// VBUS_STAT.
+    InputSource source{InputSource::Other};
 };
+
+/// VBUS_STAT of the byte of REG0B.
+[[nodiscard]] InputSource inputSourceOf(ChargerByte reg0b) noexcept;
+
+/// THERM_STAT of REG0E and the DPM bits of REG13.
+[[nodiscard]] ChargerRegulation regulationOf(
+    ChargerByte reg0e, ChargerByte reg13) noexcept;
 
 /// Meaning of the byte of REG0B, with the bytes read from REG0C.
 [[nodiscard]] ChargerStatus decodeStatus(

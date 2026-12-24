@@ -121,12 +121,29 @@ TEST(ChargeKeeper, StopsTheChargeWhenTheDeclarationIsWithdrawn)
 }
 
 // uses-cert: stamp GOLD 6426-D6B5-6BF8-5723
-TEST(ChargeKeeper, NeverChargesAboveTheLimit)
+TEST(ChargeKeeper, WritesTheLimitAgainBeforeChargingAResetCharger)
 {
     KeeperRig rig;
     rig.bus.setByte(power::kRegChargeCurrent, power_test::kResetChargeByte);
     rig.bus.setByte(power::kRegPowerOnConfig, power_test::kResetConfigByte);
+    const std::size_t before = rig.bus.writes().size();
+    rig.fitment.value = BatteryFitted::Yes;
+    ASSERT_TRUE(rig.keeper.tick(healthy(), kStart).has_value());
+    EXPECT_EQ(rig.bus.writes().at(before).reg, power::kRegChargeCurrent);
+    EXPECT_EQ(rig.bus.byteAt(power::kRegChargeCurrent),
+              power_test::kSafeChargeByte);
+    EXPECT_EQ(rig.keeper.decision().reapplied.value(), 1U);
+    EXPECT_TRUE(rig.charging());
+}
+
+TEST(ChargeKeeper, NeverChargesAResetChargerThatTakesNoWrites)
+{
+    KeeperRig rig;
+    rig.bus.setByte(power::kRegChargeCurrent, power_test::kResetChargeByte);
+    rig.bus.inject({.stuckWrite = power::kRegChargeCurrent});
     expectRefusal(rig, PlatformError::Driver);
+    EXPECT_EQ(rig.keeper.decision().reason,
+              power::ChargeHoldReason::UnsafeSession);
 }
 
 // uses-cert: stamp GOLD C7AE-988A-AE7C-F458
@@ -140,7 +157,10 @@ TEST(ChargeKeeper, ChargesAtTheLimitCodeAndRefusesTheNextOne)
     ASSERT_TRUE(rig.charging());
     rig.bus.setByte(power::kRegChargeCurrent,
                     power_test::kAboveMaxChargeCode);
-    expectRefusal(rig, PlatformError::Driver);
+    ASSERT_TRUE(rig.keeper.tick(healthy(), kStart).has_value());
+    EXPECT_EQ(rig.bus.byteAt(power::kRegChargeCurrent) &
+                  power::kIchgMask.value(),
+              power_test::kExpectedMaxChargeCode);
 }
 
 // uses-cert: stamp GOLD 2212-A668-FDE4-19DE
@@ -158,11 +178,54 @@ TEST(ChargeKeeper, FindsTheChargeOffRightAfterAFailedStartUp)
 }
 
 // uses-cert: stamp GOLD 3789-03EB-E6AE-063F
-TEST(ChargeKeeper, NeverChargesWithTheWatchdogRunning)
+TEST(ChargeKeeper, TurnsARunningWatchdogOffAgain)
 {
     KeeperRig rig;
     rig.bus.setByte(power::kRegTimerControl, power_test::kResetTimerByte);
-    expectRefusal(rig, PlatformError::Driver);
+    rig.fitment.value = BatteryFitted::Yes;
+    ASSERT_TRUE(rig.keeper.tick(healthy(), kStart).has_value());
+    EXPECT_EQ(rig.bus.byteAt(power::kRegTimerControl),
+              power_test::kSafeTimerByte);
+}
+
+TEST(ChargeKeeper, AnExpiredWatchdogWritesTheConfigurationAgain)
+{
+    KeeperRig rig;
+    rig.fitment.value = BatteryFitted::Yes;
+    const power::FaultReading expired{
+        power::FaultSet{power::ChargerByte{power_test::kWatchdogFaultByte}},
+        power::FaultSet{}};
+    ASSERT_TRUE(rig.keeper.tick(expired, kStart).has_value());
+    EXPECT_EQ(rig.keeper.decision().reapplied.value(), 1U);
+}
+
+TEST(ChargeKeeper, RetriesAFailedStartUpOnlyAfterTheWait)
+{
+    KeeperRig rig{std::unexpected(PlatformError::Busy)};
+    rig.fitment.value = BatteryFitted::Yes;
+    ASSERT_FALSE(rig.keeper.tick(healthy(), kStart).has_value());
+    const auto almost = kStart + power::kSafetyRetry -
+        core::Delay<core::ms>{1};
+    ASSERT_FALSE(rig.keeper.tick(healthy(), almost).has_value());
+    EXPECT_EQ(rig.keeper.decision().reapplied.value(), 0U);
+    ASSERT_TRUE(
+        rig.keeper.tick(healthy(), kStart + power::kSafetyRetry).has_value());
+    EXPECT_EQ(rig.keeper.decision().reapplied.value(), 1U);
+    EXPECT_TRUE(rig.charging());
+}
+
+TEST(ChargeKeeper, TemperatureOutOfTheWindowHoldsTheChargeOnly)
+{
+    KeeperRig rig;
+    rig.fitment.value = BatteryFitted::Yes;
+    rig.keeper.noteTemperature(power::TemperatureVerdict::TooHot);
+    ASSERT_TRUE(rig.keeper.tick(healthy(), kStart).has_value());
+    EXPECT_FALSE(rig.charging());
+    EXPECT_EQ(rig.keeper.decision().reason,
+              power::ChargeHoldReason::Temperature);
+    rig.keeper.noteTemperature(power::TemperatureVerdict::Unknown);
+    ASSERT_TRUE(rig.keeper.tick(healthy(), kStart).has_value());
+    EXPECT_TRUE(rig.charging());
 }
 
 // uses-cert: stamp GOLD 1F37-811C-92ED-DF22

@@ -211,11 +211,12 @@ TEST(PowerMonitor, ReportsALatchedOnlyFaultWithoutCallingItAFault)
 TEST(PowerMonitor, ReadsTheFaultRegisterTwiceOnEveryRealPoll)
 {
     MonitorRig rig;
+    const auto atStart = std::ranges::count(rig.bus.reads(), power::kRegFault);
     ASSERT_TRUE(rig.monitor.poll(kStartMs).has_value());
     ASSERT_TRUE(rig.monitor.poll(kStartMs + 1).has_value());
     ASSERT_TRUE(rig.monitor.poll(kStartMs + kExpectedPollMs).has_value());
     const auto faultReads =
-        std::ranges::count(rig.bus.reads(), power::kRegFault);
+        std::ranges::count(rig.bus.reads(), power::kRegFault) - atStart;
     EXPECT_EQ(faultReads, 2 + 2);
 }
 
@@ -259,6 +260,9 @@ TEST(PowerMonitor, FollowsANewDeclarationWithinAPeriod)
 TEST(PowerMonitor, ReportsAChargeThatCannotBeSet)
 {
     MonitorRig rig;
+    // The chip lost its configuration and charges; REG03 no longer takes
+    // writes, so neither the new start-up nor the charge off can stick.
+    rig.bus.setByte(power::kRegPowerOnConfig, power_test::kResetConfigByte);
     rig.bus.inject({.stuckWrite = power::kRegPowerOnConfig});
     const auto status = rig.monitor.poll(kStartMs);
     ASSERT_FALSE(status.has_value());

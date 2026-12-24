@@ -1098,6 +1098,12 @@ target_include_directories(fault_hold_tests PRIVATE platform_core)
 target_link_libraries(fault_hold_tests PRIVATE power_core GTest::gtest_main)
 add_test(NAME fault_hold_tests COMMAND fault_hold_tests)
 
+add_executable(charge_temperature_tests
+  power_core/charge_temperature_tests.cpp)
+target_link_libraries(charge_temperature_tests PRIVATE power_core
+  GTest::gtest_main)
+add_test(NAME charge_temperature_tests COMMAND charge_temperature_tests)
+
 add_executable(charger_status_tests power_core/charger_status_tests.cpp)
 target_include_directories(charger_status_tests PRIVATE platform_core)
 target_link_libraries(charger_status_tests PRIVATE power_core

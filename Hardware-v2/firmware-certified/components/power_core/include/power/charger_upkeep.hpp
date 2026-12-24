@@ -18,7 +18,8 @@ namespace power {
 /// Writes the safe configuration again when the chip has lost it: an
 /// expired watchdog in the latched faults, or any safe field that no longer
 /// reads as written (a reset of the chip puts 2048 mA and the charge back).
-/// After a failed start-up it tries a new one every kSafetyRetry. Every new
+/// After a failed start-up of an identified BQ25896 it tries a new one
+/// every kSafetyRetry, the first kSafetyRetry after its first round. Every new
 /// start-up turns the charge off first. It runs in the power task.
 // uses-cert: stamp GOLD 5ED1-B8FC-0A7A-F0BD
 class ChargerUpkeep {

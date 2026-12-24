@@ -9,6 +9,7 @@
 #include "power/bq25896_registers.hpp"
 #include "power/charger_status.hpp"
 #include "power_core_test_constants.hpp"
+#include "battery_management_test_constants.hpp"
 #include "recording_i2c_bus.hpp"
 
 namespace {
@@ -175,4 +176,66 @@ TEST(Bq25896Status, AStatusByteWithoutItsFixedBitIsNeverAStatus)
     const auto status = charger.status();
     ASSERT_FALSE(status.has_value());
     EXPECT_EQ(status.error(), PlatformError::Driver);
+}
+
+TEST(Bq25896Status, NamesEverySourceOfVbusStat)
+{
+    using power::ChargerByte;
+    using power::InputSource;
+    EXPECT_EQ(power::inputSourceOf(ChargerByte{power_test::kNoInputStatusByte}),
+              InputSource::None);
+    EXPECT_EQ(power::inputSourceOf(ChargerByte{power_test::kUsbHostStatusByte}),
+              InputSource::UsbHost);
+    EXPECT_EQ(power::inputSourceOf(ChargerByte{power_test::kAdapterStatusByte}),
+              InputSource::Adapter);
+    EXPECT_EQ(power::inputSourceOf(ChargerByte{power_test::kOtgStatusByte}),
+              InputSource::Otg);
+    EXPECT_EQ(power::inputSourceOf(
+                  ChargerByte{power_test::kUnnamedSourceStatusByte}),
+              InputSource::Other);
+}
+
+TEST(Bq25896Status, TheStatusCarriesTheSource)
+{
+    RecordingI2cBus bus;
+    bus.setByte(power::kRegStatus, power_test::kAdapterStatusByte);
+    power::Bq25896 charger{bus};
+    const auto status = charger.status();
+    ASSERT_TRUE(status.has_value());
+    EXPECT_EQ(status->source, power::InputSource::Adapter);
+}
+
+TEST(Bq25896Status, DecodesTheThermalAndInputLimits)
+{
+    using power::ChargerByte;
+    const auto hot = power::regulationOf(
+        ChargerByte{power_test::kThermalRegulationByte},
+        ChargerByte{power_test::kBothDpmByte});
+    EXPECT_EQ(hot.die, power::DieRegulation::Regulating);
+    EXPECT_EQ(hot.input, power::InputLimit::Both);
+    const auto calm = power::regulationOf(
+        ChargerByte{power_test::kNoThermalRegulationByte},
+        ChargerByte{power_test::kNoDpmByte});
+    EXPECT_EQ(calm.die, power::DieRegulation::Normal);
+    EXPECT_EQ(calm.input, power::InputLimit::None);
+    EXPECT_EQ(power::regulationOf(ChargerByte{0},
+                                  ChargerByte{power_test::kVoltageDpmByte})
+                  .input,
+              power::InputLimit::Voltage);
+    EXPECT_EQ(power::regulationOf(ChargerByte{0},
+                                  ChargerByte{power_test::kCurrentDpmByte})
+                  .input,
+              power::InputLimit::Current);
+}
+
+TEST(Bq25896Status, TheAdcReadsTheRegulation)
+{
+    RecordingI2cBus bus;
+    bus.setByte(power::kRegBatteryAdc, power_test::kThermalRegulationByte);
+    bus.setByte(power::kRegDpmStatus, power_test::kCurrentDpmByte);
+    power::Bq25896 charger{bus};
+    const auto read = charger.adc().regulation();
+    ASSERT_TRUE(read.has_value());
+    EXPECT_EQ(read->die, power::DieRegulation::Regulating);
+    EXPECT_EQ(read->input, power::InputLimit::Current);
 }

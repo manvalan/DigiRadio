@@ -28,6 +28,16 @@ core::Instant<core::ms> instantOf(std::uint32_t nowMs) noexcept
     return core::Instant<core::ms>{core::Delay<core::ms>{nowMs}};
 }
 
+/// The regulation bits, or nothing when they cannot be read.
+std::optional<ChargerRegulation> regulationIn(Bq25896& charger)
+{
+    const auto read = charger.adc().regulation();
+    if (!read.has_value()) {
+        return std::nullopt;
+    }
+    return *read;
+}
+
 /// VBUS_GD, or nothing when it cannot be read.
 // uses-cert: stamp GOLD 3F25-7F63-C025-A879
 std::optional<VbusPresence> vbusOf(Bq25896& charger)
@@ -106,7 +116,8 @@ platform::PlatformStatus PowerMonitor::storeCharger(
         round_.conversion = Conversion::None;
         return std::unexpected(report.error());
     }
-    status_.reading = ChargerReading{*report, vbusOf(charger_), convert()};
+    status_.reading = ChargerReading{*report, vbusOf(charger_), convert(),
+                                     regulationIn(charger_)};
     status_.charger = report->faults.present.raw().value() == 0
         ? ChargerHealth::Ok
         : ChargerHealth::Fault;
