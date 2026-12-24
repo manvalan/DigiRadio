@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B3F8-6B66-8625-7470
+// uses-cert: stamp-file GOLD E05F-B81F-1715-5833
 /// @file
 /// Host tests of the charge enable that follows the declared battery.
 
@@ -11,6 +11,7 @@
 #include "power/charge_keeper.hpp"
 #include "power/power_constants.hpp"
 #include "power_chapter_test_constants.hpp"
+#include "battery_management_test_constants.hpp"
 #include "power_core_test_constants.hpp"
 #include "recording_i2c_bus.hpp"
 
@@ -231,6 +232,21 @@ TEST(ChargeKeeper, TemperatureOutOfTheWindowHoldsTheChargeOnly)
     EXPECT_EQ(rig.keeper.decision().reason,
               power::ChargeHoldReason::Temperature);
     rig.keeper.noteTemperature({});
+    ASSERT_TRUE(rig.keeper.tick(healthy(), kStart).has_value());
+    EXPECT_TRUE(rig.charging());
+}
+
+// uses-cert: stamp GOLD 7F90-47CC-B399-5887
+TEST(ChargeKeeper, AFullCellHoldsTheChargeUntilItDropsBelowTheResume)
+{
+    KeeperRig rig;
+    rig.fitment.value = BatteryFitted::Yes;
+    rig.keeper.noteCharge(power::StateOfCharge{power_test::kStopCharge});
+    ASSERT_TRUE(rig.keeper.tick(healthy(), kStart).has_value());
+    EXPECT_FALSE(rig.charging());
+    EXPECT_EQ(rig.keeper.decision().reason, power::ChargeHoldReason::Full);
+    rig.keeper.noteCharge(
+        power::StateOfCharge{power_test::kBelowResumeCharge});
     ASSERT_TRUE(rig.keeper.tick(healthy(), kStart).has_value());
     EXPECT_TRUE(rig.charging());
 }

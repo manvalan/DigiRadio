@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C5E6-7568-E565-1FD3
+// uses-cert: stamp-file GOLD 0EFF-0A10-4340-96E9
 /// @file
 /// The JSON of the last power report.
 #include "power/power_health.hpp"
@@ -28,7 +28,7 @@ constexpr auto kChargeWords =
 /// Words of ChargeHoldReason, in its order.
 constexpr auto kHoldWords = std::to_array<std::string_view>(
     {"none", "not_identified", "unsafe_session", "not_fitted", "fault",
-     "fault_cooling", "temperature"});
+     "fault_cooling", "temperature", "full"});
 
 /// Words of GaugePresence, in its order.
 constexpr auto kGaugeWords =

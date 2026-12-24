@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8EE7-7C3E-83D9-FD5C
+// uses-cert: stamp-file GOLD 32BE-BF0B-3426-8874
 /// @file
 /// What the charge keeper decided at its last round, and why.
 #pragma once
@@ -27,6 +27,9 @@ enum class ChargeHoldReason : std::uint8_t {
     FaultCooling,
     /// The die temperature of the ESP32 is out of the charge window.
     Temperature,
+    /// The cell reached kChargeStopCharge and is not yet back below
+    /// kChargeResumeCharge.
+    Full,
 };
 
 /// Family of the counts of new start-ups of the charger.

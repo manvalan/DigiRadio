@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2738-2ED9-3A10-FDD6
+// uses-cert: stamp-file GOLD A3BF-F96B-8850-5F2E
 /// @file
 /// Time to empty or to full, from the charge and the rate of the gauge.
 
@@ -6,6 +6,7 @@
 
 #include <cstdlib>
 
+#include "power/charge_level_constants.hpp"
 #include "power/gauge_constants.hpp"
 
 namespace power {
@@ -30,12 +31,12 @@ std::optional<RuntimeKind> kindOf(
 }
 
 /// The charge between the level and the end, in SOC steps; never below 0.
-// uses-cert: stamp GOLD D865-E0AC-D1A5-C0A4
+// uses-cert: stamp GOLD F442-9C02-F4E6-F091
 std::int64_t stepsLeft(RuntimeKind kind, StateOfCharge charge) noexcept
 {
     const std::int64_t end = (kind == RuntimeKind::ToEmpty
                                   ? kCutCharge.value()
-                                  : kFullCharge.value()) *
+                                  : kChargeStopCharge.value()) *
         kSocStepsPerPercent;
     const std::int64_t left = kind == RuntimeKind::ToEmpty
         ? charge.value() - end

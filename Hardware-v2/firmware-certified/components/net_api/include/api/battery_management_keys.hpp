@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 65EE-4102-4996-16C1
+// uses-cert: stamp-file GOLD 340A-780F-ECB4-6DDD
 /// @file
 /// Member names and tokens that the battery management adds to GET
 /// /api/system/battery. Values only.
@@ -18,6 +18,8 @@ constexpr std::string_view kInputLimit = "input_limit";
 constexpr std::string_view kGaugeSetup = "gauge_setup";
 /// The alert flags the gauge raised.
 constexpr std::string_view kGaugeAlerts = "gauge_alerts";
+/// The charge as the app shows it: 0-100 over 0-95 % of the gauge.
+constexpr std::string_view kPercentShown = "percent_display";
 /// The charge rate of the gauge, in thousandths of a percent per hour.
 constexpr std::string_view kRateMilliPercentPerHour = "rate_mpct_h";
 /// Seconds left to the cut charge, on battery alone.
@@ -78,6 +80,7 @@ constexpr std::string_view kHoldNotFitted = "not_fitted";
 constexpr std::string_view kHoldFault = "fault";
 constexpr std::string_view kHoldFaultCooling = "fault_cooling";
 constexpr std::string_view kHoldTemperature = "temperature";
+constexpr std::string_view kHoldFull = "full";
 
 /// Values of "die_rule", in the order of TemperatureVerdict.
 constexpr std::string_view kDieUnknown = "unknown";

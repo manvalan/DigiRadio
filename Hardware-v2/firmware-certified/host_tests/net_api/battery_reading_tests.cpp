@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0FD4-79E5-E389-C657
+// uses-cert: stamp-file GOLD A826-D4C4-BD5F-6DC2
 /// @file
 /// GET /api/system/battery: the body, every omission rule and the route.
 #include <gtest/gtest.h>
@@ -43,14 +43,14 @@ bool holds(const std::string& body, const char* part)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 2DF7-62FB-1240-FAF4
+// uses-cert: stamp GOLD 0E53-17AF-E478-92BC
 TEST(BatteryReading, SendsTheValuesOfABatteryNotDeclared)
 {
     EXPECT_EQ(
         bodyOf(api_test::batteryOnlyStatus()),
         R"({"fitted":false,"valid":true,"gauge":"present",)"
         R"("percent":101,"percent_x256":25984,"battery_mv":3880,)"
-        R"("gauge_setup":"unknown",)"
+        R"("percent_display":100,"gauge_setup":"unknown",)"
         R"("charger_valid":true,"usb":false,"power_good":false,)"
         R"("charge":"not_charging","charge_ma":0,"vbat_mv":3884,)"
         R"("sys_mv":3904,"temp":"normal","faults":[],)"

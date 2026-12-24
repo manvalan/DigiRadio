@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D6DB-A17D-7259-8F48
+// uses-cert: stamp-file GOLD 8F1B-4A64-9C16-25E2
 /// @file
 /// The members of GET /api/system/battery that the battery management adds:
 /// what feeds the charger and how it is limited, how the gauge is kept,
@@ -20,9 +20,9 @@ namespace api {
 void addChargerManagement(JsonBuilder& body,
                           const power::ChargerReading& reading);
 
-/// "gauge_setup", "gauge_alerts" when the flags were read, "rate_mpct_h"
-/// when the rate was, and "time_to_empty_s" or "time_to_full_s" when
-/// batteryRuntime() gives one for the input.
+/// "percent_display", "gauge_setup", "gauge_alerts" when the flags were
+/// read, "rate_mpct_h" when the rate was, and "time_to_empty_s" or
+/// "time_to_full_s" when batteryRuntime() gives one for the input.
 void addGaugeManagement(JsonBuilder& body, const power::BatteryLevel& level,
                         std::optional<power::VbusPresence> input);
 

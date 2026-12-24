@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BA1B-6E0C-976D-611F
+// uses-cert: stamp-file GOLD 926D-BD31-07B4-210A
 /// @file
 /// Writes the members of the battery management.
 
@@ -11,6 +11,7 @@
 
 #include "api/battery_management_keys.hpp"
 #include "power/battery_runtime.hpp"
+#include "power/charge_level.hpp"
 #include "power/max17048_registers.hpp"
 
 namespace api {
@@ -40,7 +41,8 @@ constexpr auto kEnableWords = std::to_array<std::string_view>(
 constexpr auto kHoldWords = std::to_array<std::string_view>(
     {tokens::kHoldNone, tokens::kHoldNotIdentified,
      tokens::kHoldUnsafeSession, tokens::kHoldNotFitted, tokens::kHoldFault,
-     tokens::kHoldFaultCooling, tokens::kHoldTemperature});
+     tokens::kHoldFaultCooling, tokens::kHoldTemperature,
+     tokens::kHoldFull});
 
 /// Words of TemperatureVerdict, indexed by its value.
 constexpr auto kVerdictWords = std::to_array<std::string_view>(
@@ -121,11 +123,13 @@ void addChargerManagement(JsonBuilder& body,
                  wordOf(kLimitWords, reading.regulation->input));
 }
 
-// uses-cert: stamp GOLD 0C68-6A42-7B32-B378
+// uses-cert: stamp GOLD 0F3D-6546-F168-CD08
 void addGaugeManagement(JsonBuilder& body, const power::BatteryLevel& level,
                         std::optional<power::VbusPresence> input)
 {
     const power::GaugeService& service = level.service;
+    body.addUnsigned(keys::kPercentShown,
+                     power::shownCharge(level.charge).value());
     body.addText(keys::kGaugeSetup, wordOf(kSetupWords, service.setup));
     if (service.flags.has_value()) {
         body.addArray(keys::kGaugeAlerts, alertNames(*service.flags));

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FA44-9C90-BDA3-10F9
+// uses-cert: stamp-file GOLD 02AB-655B-CD8B-FC00
 /// @file
 /// Keeps the charge enable as the declared battery requires.
 #pragma once
@@ -9,6 +9,7 @@
 #include "platform/platform_error.hpp"
 #include "power/bq25896.hpp"
 #include "power/charge_decision.hpp"
+#include "power/charge_level.hpp"
 #include "power/charge_safety.hpp"
 #include "power/charge_temperature.hpp"
 #include "power/charger_upkeep.hpp"
@@ -33,7 +34,7 @@ struct ChargeKeeperParts {
 /// Charges a declared battery and no other, and none while a fault is
 /// present or cooling. It runs in the power task, the
 /// only writer of the charger.
-// uses-cert: stamp GOLD 05CC-5B0C-6208-6423
+// uses-cert: stamp GOLD B191-79CA-3820-41AE
 class ChargeKeeper {
 public:
     /// Takes the parts without touching them.
@@ -46,6 +47,10 @@ public:
     /// Takes the die reading and verdict the next tick follows; Unknown
     /// until the first call, which holds nothing.
     void noteTemperature(const DieNote& note) noexcept;
+
+    /// Takes the charge of the cell the next tick follows; nothing keeps
+    /// what was known. Unknown until the first reading, which holds nothing.
+    void noteCharge(const std::optional<StateOfCharge>& charge) noexcept;
 
     /// Keeps the safe configuration first (ChargerUpkeep), then enables or
     /// disables the charge according to the declaration, the faults just
@@ -71,7 +76,7 @@ private:
     /// The decision this tick wants, before it is written.
     [[nodiscard]] ChargeDecision wantedAt(core::Instant<core::ms> now) const;
 
-    /// The fault hold, or Temperature when only the temperature holds.
+    /// The fault hold, else Temperature, else Full, else None.
     [[nodiscard]] ChargeHoldReason heldBy(
         ChargeHoldReason faultHold) const noexcept;
 
@@ -83,6 +88,7 @@ private:
     FaultHold hold_;
     ChargeDecision decision_;
     DieNote temperature_{};
+    FullChargeRule level_;
 };
 
 }  // namespace power

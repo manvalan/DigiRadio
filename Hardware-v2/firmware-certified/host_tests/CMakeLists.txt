@@ -1109,6 +1109,7 @@ add_library(power_core
   ../components/power_core/src/low_battery_tracker.cpp
   ../components/power_core/src/charger_upkeep.cpp
   ../components/power_core/src/charge_temperature.cpp
+  ../components/power_core/src/charge_level.cpp
   ../components/power_core/src/gauge_keeper.cpp
   ../components/power_core/src/battery_runtime.cpp)
 target_include_directories(power_core PUBLIC
@@ -4361,3 +4362,7 @@ target_include_directories(chip_identity_source_tests PRIVATE diag_core
 target_link_libraries(chip_identity_source_tests PRIVATE composition net_api
   GTest::gtest_main)
 add_test(NAME chip_identity_source_tests COMMAND chip_identity_source_tests)
+
+add_executable(charge_level_tests power_core/charge_level_tests.cpp)
+target_link_libraries(charge_level_tests PRIVATE power_core GTest::gtest_main)
+add_test(NAME charge_level_tests COMMAND charge_level_tests)

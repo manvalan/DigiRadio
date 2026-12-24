@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C217-5A6B-241A-ED63
+// uses-cert: stamp-file GOLD 980C-1D49-AB30-207D
 /// @file
 /// Collection of the power status.
 #include "power/power_monitor.hpp"
@@ -37,6 +37,17 @@ std::optional<BatteryLevel> withService(std::optional<BatteryLevel> level,
         level->service = service;
     }
     return level;
+}
+
+/// The charge of the level; nothing without one.
+// uses-cert: stamp GOLD FFE7-1389-7922-01E0
+std::optional<StateOfCharge> chargeIn(
+    const std::optional<BatteryLevel>& level) noexcept
+{
+    if (!level.has_value()) {
+        return std::nullopt;
+    }
+    return level->charge;
 }
 
 /// The regulation bits, or nothing when they cannot be read.
@@ -160,10 +171,11 @@ platform::PlatformStatus PowerMonitor::readGauge(std::uint32_t nowMs)
     return {};
 }
 
-// uses-cert: stamp GOLD 483D-05DB-D9C5-8A5C
+// uses-cert: stamp GOLD F44C-4CF2-EB87-1C7B
 void PowerMonitor::publish()
 {
     dropUnpowered();
+    keeper_.noteCharge(chargeIn(status_.level));
     if (observers_.status != nullptr) {
         observers_.status->onRound(status_, keeper_.decision());
     }
