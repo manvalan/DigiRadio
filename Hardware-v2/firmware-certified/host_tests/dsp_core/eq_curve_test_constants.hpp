@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8591-464D-99D0-6146
+// uses-cert: stamp-file GOLD BD1D-5C41-51C6-DFE5
 /// @file
 /// Bands, stages and boosts of the curve tests.
 #pragma once
@@ -18,7 +18,6 @@ constexpr std::uint8_t kLastStage = 9;
 
 constexpr core::Level<core::ddB> kFlatGain{0};
 constexpr core::Level<core::ddB> kSmallBoost{35};
-constexpr core::Level<core::ddB> kBigBoost{80};
 constexpr core::Level<core::ddB> kTopBoost{120};
 constexpr core::Level<core::ddB> kSomeCut{-60};
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F41D-EDC6-45F9-143E
+// uses-cert: stamp-file GOLD 8EBA-7D10-CB9F-C083
 /// @file
 /// The curve of the v6 equalizer: ten bands, each with its own shape. Pure
 /// values.
@@ -9,7 +9,6 @@
 
 #include "core/eq_stage.hpp"
 #include "core/profile_ranges.hpp"
-#include "dsp/headroom_rule.hpp"
 
 namespace dsp {
 
@@ -67,9 +66,5 @@ public:
 private:
     CurveBands bands_;
 };
-
-/// The highest gain of a peak or shelf band, none when they all cut. Bands
-/// that overlap are not summed.
-[[nodiscard]] mixer::EqBoost largestBoost(const EqCurve& curve);
 
 }  // namespace dsp

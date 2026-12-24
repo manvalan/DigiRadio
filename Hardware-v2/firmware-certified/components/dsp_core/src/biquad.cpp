@@ -1,10 +1,11 @@
-// uses-cert: stamp-file GOLD 537E-8D0F-C50D-68DC
+// uses-cert: stamp-file GOLD F9FE-514D-89CE-6EF2
 /// @file
-/// Design of the biquad filters of the parametric EQ.
+/// Design of the biquad filters of the parametric EQ and their response.
 
 #include "dsp/biquad.hpp"
 
 #include <cmath>
+#include <complex>
 #include <numbers>
 
 #include "dsp/dsp_constants.hpp"
@@ -27,6 +28,20 @@ Biquad normalised(double cosine, double boost, double cut)
 }
 
 }  // namespace
+
+// uses-cert: stamp GOLD 96E5-D448-64BC-C84D
+ResponseGain responseAt(const Biquad& filter, ProbeFrequency at,
+                        core::Frequency<core::Hz> sampleRate)
+{
+    const double omega =
+        2 * std::numbers::pi * at.hertz / sampleRate.value();
+    const std::complex<double> delay = std::polar(1.0, -omega);
+    const std::complex<double> forward =
+        filter.b0 + delay * (filter.b1 + delay * filter.b2);
+    const std::complex<double> back =
+        1.0 - delay * (filter.a1 + delay * filter.a2);
+    return {kDbDivisor * std::log10(std::abs(forward / back))};
+}
 
 // uses-cert: stamp GOLD 850B-9D78-418F-52BB
 Biquad peaking(

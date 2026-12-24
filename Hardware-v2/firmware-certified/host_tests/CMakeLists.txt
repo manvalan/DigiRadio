@@ -824,6 +824,7 @@ add_library(dsp_core
   ../components/dsp_core/src/headroom_rule.cpp
   ../components/dsp_core/src/routing_matrix.cpp
   ../components/dsp_core/src/eq_curve.cpp
+  ../components/dsp_core/src/curve_boost.cpp
   ../components/dsp_core/src/eq_designer.cpp
   ../components/dsp_core/src/eq_preset.cpp
   ../components/dsp_core/src/factory_presets.cpp
@@ -924,6 +925,7 @@ add_executable(dsp_core_tests
   dsp_core/headroom_rule_tests.cpp
   dsp_core/routing_matrix_tests.cpp
   dsp_core/eq_curve_tests.cpp
+  dsp_core/curve_boost_tests.cpp
   dsp_core/eq_designer_tests.cpp
   dsp_core/factory_presets_tests.cpp
   dsp_core/preset_book_tests.cpp
