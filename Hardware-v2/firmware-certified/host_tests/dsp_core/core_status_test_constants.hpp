@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5818-4117-ED58-F2C9
+// uses-cert: stamp-file GOLD 517D-632F-8529-E38F
 /// @file
 /// CORE_STATUS words of the host tests. This file holds values only.
 #pragma once

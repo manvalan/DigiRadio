@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9934-49CE-970C-9144
+// uses-cert: stamp-file GOLD 0083-1F0B-5571-F517
 /// @file
 /// Fakes of the crypto and random seams of the maintenance link, shared by
 /// the tests. Each keeps its state in an external log or in its own fields.
@@ -31,7 +31,7 @@ using Salt = std::array<std::uint8_t, ble_maint::kHashSaltBytes>;
 using Digest = std::array<std::uint8_t, ble_maint::kPasswordHashBytes>;
 
 /// An accepted iteration count that is not the default.
-// uses-cert: stamp GOLD B271-ACDB-944F-3BB8
+// uses-cert: stamp GOLD 5CF2-A595-0744-25B3
 inline ble_maint::Pbkdf2Iterations otherIterations()
 {
     return ble_maint::Pbkdf2Iterations::make(
@@ -42,7 +42,7 @@ inline ble_maint::Pbkdf2Iterations otherIterations()
 /// What the fake hasher saw: how many calls, and the salt and iterations of
 /// the last one. It
 /// lives outside the fake so that the fake's query has no state of its own.
-// uses-cert: stamp GOLD 550E-8E2C-D709-2608
+// uses-cert: stamp GOLD C95D-3CDE-DA1B-3700
 struct HasherLog {
     /// Number of calls so far.
     std::size_t calls = 0;
@@ -54,18 +54,18 @@ struct HasherLog {
 
 /// Hasher that mixes password, salt and iterations in a way that tells them
 /// apart, remembers what it got and can fail on demand.
-// uses-cert: stamp GOLD 5D89-66A1-59F5-48DB
+// uses-cert: stamp GOLD EEC9-B1DB-A931-186E
 class FakeHasher final : public ble_maint::IPasswordHasher {
 public:
     /// Writes what it saw in the given log, which must outlive the fake.
-        // uses-cert: stamp GOLD CE53-C756-3989-6995
+        // uses-cert: stamp GOLD B9F7-0E08-60BF-B8F4
         explicit FakeHasher(HasherLog& log) : log_(log) {}
 
     /// Makes every later derive fail with the given error.
-        // uses-cert: stamp GOLD F3BE-3091-46FF-2FB4
+        // uses-cert: stamp GOLD 640B-F70D-F127-7767
         void failWith(HashError error) { failure_ = error; }
 
-        // uses-cert: stamp GOLD FBC6-8649-4FC0-D45A
+        // uses-cert: stamp GOLD 394A-FA49-B64F-BDD5
         std::expected<Digest, HashError> derive(
         const MaintenancePassword& password,
         std::span<const std::uint8_t, ble_maint::kHashSaltBytes> salt,
@@ -81,7 +81,7 @@ public:
     }
 
     /// The digest the fake gives for the password, salt and iterations.
-        // uses-cert: stamp GOLD 0EAD-5B0B-D7AF-4841
+        // uses-cert: stamp GOLD 0018-8EA6-754E-613C
         static Digest mixed(
         const MaintenancePassword& password,
         std::span<const std::uint8_t, ble_maint::kHashSaltBytes> salt,
@@ -104,19 +104,19 @@ private:
 };
 
 /// SRP math that gives a fixed salt and a verifier of the length it is told.
-// uses-cert: stamp GOLD 4D15-E4B7-37FE-7BFB
+// uses-cert: stamp GOLD 13F7-C3F4-E01E-C73B
 class FakeSrpMath final : public ble_maint::ISrpMath {
 public:
     /// Gives a verifier of the given length from now on.
-    // uses-cert: stamp GOLD 8CFA-2E3B-C74C-7726
+    // uses-cert: stamp GOLD FB92-A9A2-1A89-5398
     void giveVerifierOfLength(std::size_t length) { verifierLength_ = length; }
 
     /// Fails from now on.
-    // uses-cert: stamp GOLD 04D1-94EE-CCA7-CAFF
+    // uses-cert: stamp GOLD D82C-7568-BC0B-AA85
     void fail() { failing_ = true; }
 
     /// A salt of repeated bytes and the verifier of the chosen length.
-    // uses-cert: stamp GOLD 6380-3C8C-584B-2366
+    // uses-cert: stamp GOLD D74F-D90D-0904-6C34
     std::expected<ble_maint::SrpMaterial, ble_maint::SrpError> generate(
         const MaintenancePassword& password) const override
     {
@@ -136,15 +136,15 @@ private:
 };
 
 /// Random source that gives a different run of bytes at every call.
-// uses-cert: stamp GOLD 1A26-1A67-B2BC-E50F
+// uses-cert: stamp GOLD 3529-92B3-774C-39B2
 class FakeRandom final : public ble_maint::IRandomSource {
 public:
     /// Fails from now on.
-    // uses-cert: stamp GOLD F229-F8D8-113C-1AB4
+    // uses-cert: stamp GOLD 6A6D-D37D-8568-1B27
     void fail() { failing_ = true; }
 
     /// Fills the bytes with the call number, so no two fills are equal.
-    // uses-cert: stamp GOLD E8C5-B875-8F76-6F63
+    // uses-cert: stamp GOLD D4AF-D080-147B-7376
     std::expected<void, ble_maint::RandomError> fill(
         std::span<std::uint8_t> bytes) override
     {

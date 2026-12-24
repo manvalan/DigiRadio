@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5087-0AAB-7405-850C
+// uses-cert: stamp-file GOLD A342-0179-ADAF-2669
 /// @file
 /// Host tests of the consent in RAM: it lives for one boot. A restart is a
 /// new keeper, as the RAM of the board starts again.
@@ -21,7 +21,7 @@ namespace {
 using boot::ConfirmConsent;
 
 /// The status of one POST of the owner on the consent route.
-// uses-cert: stamp GOLD 13A7-2C0B-EF3B-89DC
+// uses-cert: stamp GOLD E205-5BDF-878F-38AE
 boot::HttpStatus postConsent(boot::IConfirmConsent& consent,
                              boot::ConfirmProgress& progress,
                              const char* body)
@@ -35,11 +35,11 @@ boot::HttpStatus postConsent(boot::IConfirmConsent& consent,
 
 /// One boot of the board: its own consent in RAM under the real cycle and
 /// route, with the hour matured and every check passed.
-// uses-cert: stamp GOLD C708-4325-9E57-0866
+// uses-cert: stamp GOLD 378E-0F06-F782-17EB
 class Boot {
 public:
     /// Powers the analog domain at the start of the boot.
-    // uses-cert: stamp GOLD 61FC-7189-527A-8BD9
+    // uses-cert: stamp GOLD 0FCA-0F00-EF05-9B44
     Boot()
     {
         boot::HealthReport report{};
@@ -55,7 +55,7 @@ public:
     }
 
     /// One cycle step at the matured hour.
-    // uses-cert: stamp GOLD A2E1-0455-1979-F30B
+    // uses-cert: stamp GOLD 1C72-531E-C7E8-C6A8
     void stepAtTheHour()
     {
         static_cast<void>(
@@ -63,28 +63,28 @@ public:
     }
 
     /// The status of one POST on the consent route.
-    // uses-cert: stamp GOLD 248F-5638-51D6-FA69
+    // uses-cert: stamp GOLD DCB3-074A-051A-8FF1
     boot::HttpStatus post(const char* body)
     {
         return postConsent(consent_, board_.progress, body);
     }
 
     /// The consent kept by this boot.
-    // uses-cert: stamp GOLD D562-42C0-1853-5DD5
+    // uses-cert: stamp GOLD 798A-B71F-3228-23E6
     [[nodiscard]] ConfirmConsent consent() const
     {
         return consent_.consent();
     }
 
     /// Confirmations asked in this boot.
-    // uses-cert: stamp GOLD A69C-B5BF-2974-B9D6
+    // uses-cert: stamp GOLD F189-FB4F-070A-691F
     [[nodiscard]] std::size_t confirms() const
     {
         return log_.countOf("control.confirm");
     }
 
     /// The image reads Valid, as after a confirmation in an earlier boot.
-    // uses-cert: stamp GOLD 86D2-D98B-113C-21B9
+    // uses-cert: stamp GOLD 72EC-4542-CB5B-7690
     void startConfirmed()
     {
         board_.image.setState(boot::BootImageState::Valid);
@@ -109,25 +109,25 @@ private:
 
 /// One boot with the two voices on the same consent in RAM: the owner on the
 /// route and the release site through the real hook, at the Ready stage.
-// uses-cert: stamp GOLD 910C-C0B5-D058-B697
+// uses-cert: stamp GOLD ABBB-FF12-3550-008A
 class OwnerAndSite {
 public:
     /// The board has passed what the confirmation asks for.
-    // uses-cert: stamp GOLD 8EB7-08AF-D32F-4975
+    // uses-cert: stamp GOLD 30A2-16E8-B344-9D4D
     OwnerAndSite()
     {
         board_.progress.publish(boot::ConfirmReadiness::Ready);
     }
 
     /// One POST of the owner on the consent route.
-    // uses-cert: stamp GOLD EDBF-D4B8-F843-0F4E
+    // uses-cert: stamp GOLD 3688-83A5-6678-E071
     boot::HttpStatus post(const char* body)
     {
         return postConsent(consent_, board_.progress, body);
     }
 
     /// The site approves the running image and is asked.
-    // uses-cert: stamp GOLD DF68-E9A1-AF3F-9CE9
+    // uses-cert: stamp GOLD F819-F741-DA2C-C05E
     void siteApproves()
     {
         site_.approval.approve();
@@ -135,21 +135,21 @@ public:
     }
 
     /// The consent kept by this boot.
-    // uses-cert: stamp GOLD C710-C8C3-61A6-1BF5
+    // uses-cert: stamp GOLD 6523-0AC2-CBCF-9D66
     [[nodiscard]] ConfirmConsent consent() const
     {
         return consent_.consent();
     }
 
     /// Who gave the consent kept by this boot.
-    // uses-cert: stamp GOLD F70B-86CA-C44C-2EA6
+    // uses-cert: stamp GOLD 547A-EA37-7773-0F94
     [[nodiscard]] boot::ConsentSource source() const
     {
         return consent_.source();
     }
 
     /// What the hook reports of the site.
-    // uses-cert: stamp GOLD C82A-FCC4-863F-4616
+    // uses-cert: stamp GOLD 1840-97BA-D888-379C
     [[nodiscard]] boot::SiteAnswer siteAnswer() const
     {
         return site_.hook.answer();
@@ -163,14 +163,14 @@ private:
 
 }  // namespace
 
-// uses-cert: stamp GOLD 9601-2A90-B020-3FCC
+// uses-cert: stamp GOLD 29F3-48AC-832D-2080
 TEST(RamConfirmConsent, TheDefaultIsWithheld)
 {
     const boot::RamConfirmConsent consent;
     EXPECT_EQ(consent.consent(), ConfirmConsent::Withheld);
 }
 
-// uses-cert: stamp GOLD 2F76-6D2C-5D5E-D216
+// uses-cert: stamp GOLD 3916-A77A-33D8-6E17
 TEST(RamConfirmConsent, AGivenConsentIsReadInTheSameBoot)
 {
     boot::RamConfirmConsent consent;
@@ -178,7 +178,7 @@ TEST(RamConfirmConsent, AGivenConsentIsReadInTheSameBoot)
     EXPECT_EQ(consent.consent(), ConfirmConsent::Granted);
 }
 
-// uses-cert: stamp GOLD E12D-A304-BECB-8AF6
+// uses-cert: stamp GOLD 83FB-6191-3701-E320
 TEST(RamConfirmConsent, WithheldTakesTheConsentBack)
 {
     boot::RamConfirmConsent consent;
@@ -188,7 +188,7 @@ TEST(RamConfirmConsent, WithheldTakesTheConsentBack)
     EXPECT_EQ(consent.consent(), ConfirmConsent::Withheld);
 }
 
-// uses-cert: stamp GOLD 9073-5A9E-FED1-8C74
+// uses-cert: stamp GOLD 78CC-D0C0-956C-D96D
 TEST(RamConfirmConsent, ARestartBeforeTheConfirmationWithholds)
 {
     Boot first;
@@ -202,7 +202,7 @@ TEST(RamConfirmConsent, ARestartBeforeTheConfirmationWithholds)
     EXPECT_EQ(second.confirms(), 0U);
 }
 
-// uses-cert: stamp GOLD AB1D-2F92-C42E-88AC
+// uses-cert: stamp GOLD 148D-DED7-5790-1C8F
 TEST(RamConfirmConsent, ANewConsentAfterARestartConfirms)
 {
     Boot second;
@@ -212,7 +212,7 @@ TEST(RamConfirmConsent, ANewConsentAfterARestartConfirms)
     EXPECT_EQ(second.confirms(), 1U);
 }
 
-// uses-cert: stamp GOLD 4AD1-8F83-5DEF-C479
+// uses-cert: stamp GOLD 7E51-1DB9-D4FE-B1E0
 TEST(RamConfirmConsent, AConfirmedImageAfterARestartTakesNoConsent)
 {
     Boot later;
@@ -224,7 +224,7 @@ TEST(RamConfirmConsent, AConfirmedImageAfterARestartTakesNoConsent)
     EXPECT_EQ(later.consent(), ConfirmConsent::Withheld);
 }
 
-// uses-cert: stamp GOLD 7A58-ECB0-2D96-A88F
+// uses-cert: stamp GOLD D091-3862-855C-9F5F
 TEST(RamConfirmConsent, ANoOfTheOwnerWinsOverALaterYesOfTheSite)
 {
     OwnerAndSite boot;
@@ -234,7 +234,7 @@ TEST(RamConfirmConsent, ANoOfTheOwnerWinsOverALaterYesOfTheSite)
     EXPECT_EQ(boot.siteAnswer(), boot::SiteAnswer::Withheld);
 }
 
-// uses-cert: stamp GOLD 463E-B1B2-09E0-358D
+// uses-cert: stamp GOLD A822-B9BD-370A-6B28
 TEST(RamConfirmConsent, ALaterYesOfTheOwnerUndoesTheNo)
 {
     OwnerAndSite boot;
@@ -244,7 +244,7 @@ TEST(RamConfirmConsent, ALaterYesOfTheOwnerUndoesTheNo)
     EXPECT_EQ(boot.consent(), ConfirmConsent::Granted);
 }
 
-// uses-cert: stamp GOLD 2FA4-993E-49A5-F958
+// uses-cert: stamp GOLD A428-9068-BA1E-A1E6
 TEST(RamConfirmConsent, WithoutAWordOfTheOwnerTheSiteGivesTheConsent)
 {
     OwnerAndSite boot;
@@ -253,7 +253,7 @@ TEST(RamConfirmConsent, WithoutAWordOfTheOwnerTheSiteGivesTheConsent)
     EXPECT_EQ(boot.siteAnswer(), boot::SiteAnswer::Approved);
 }
 
-// uses-cert: stamp GOLD 05C5-18F4-2D48-D16A
+// uses-cert: stamp GOLD 1888-3CF0-A8B4-30D0
 TEST(RamConfirmConsent, ARestartForgetsTheNoOfTheOwner)
 {
     OwnerAndSite first;
@@ -263,7 +263,7 @@ TEST(RamConfirmConsent, ARestartForgetsTheNoOfTheOwner)
     EXPECT_EQ(second.consent(), ConfirmConsent::Granted);
 }
 
-// uses-cert: stamp GOLD 0D69-C28E-30FA-6286
+// uses-cert: stamp GOLD 74E1-8219-6C71-8F49
 TEST(RamConfirmConsent, TheSourceIsWhoGaveTheConsent)
 {
     OwnerAndSite boot;
@@ -276,7 +276,7 @@ TEST(RamConfirmConsent, TheSourceIsWhoGaveTheConsent)
     EXPECT_EQ(boot.source(), boot::ConsentSource::None);
 }
 
-// uses-cert: stamp GOLD 0D58-2B15-55A3-367B
+// uses-cert: stamp GOLD 9BF8-A1F2-C63F-CE2E
 TEST(RamConfirmConsent, AYesOfTheSiteKeepsTheSourceOfTheOwner)
 {
     OwnerAndSite boot;

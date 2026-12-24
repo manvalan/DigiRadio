@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AF77-6E85-8B7D-AA73
+// uses-cert: stamp-file GOLD CE3F-8314-C7EA-1CCA
 /// @file
 /// The antenna capacitors in NVS.
 
@@ -17,14 +17,14 @@ namespace {
 using Record = std::array<std::uint8_t, kAntennaRecordBytes>;
 
 /// The key of a band.
-// uses-cert: stamp GOLD 968D-66BC-D2FD-1F40
+// uses-cert: stamp GOLD 1A63-89B3-53D4-77A4
 const char* keyOf(radio::Band band) noexcept
 {
     return band == radio::Band::Dab ? kAntennaDabKey : kAntennaFmKey;
 }
 
 /// The capacitor of a record of this version and within range.
-// uses-cert: stamp GOLD 1190-A52E-1F6E-8C42
+// uses-cert: stamp GOLD E299-0FFC-D716-AB94
 std::optional<radio::AntennaCapacitor> decoded(const Record& record) noexcept
 {
     const auto capacitor =
@@ -37,13 +37,13 @@ std::optional<radio::AntennaCapacitor> decoded(const Record& record) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 2B6B-7B79-444C-7818
+// uses-cert: stamp GOLD 09CF-8D9E-2011-5031
 NvsAntennaCapStore::NvsAntennaCapStore(boot_shell::IEspNvsApi& nvs) noexcept
     : blobs_(nvs, boot_shell::kRadioNamespace)
 {
 }
 
-// uses-cert: stamp GOLD A2DB-27F9-C186-150F
+// uses-cert: stamp GOLD 8421-FB46-4034-948E
 std::optional<radio::AntennaCapacitor> NvsAntennaCapStore::load(
     radio::Band band) const
 {
@@ -55,7 +55,7 @@ std::optional<radio::AntennaCapacitor> NvsAntennaCapStore::load(
     return decoded(record);
 }
 
-// uses-cert: stamp GOLD 86B5-E907-727C-FBFF
+// uses-cert: stamp GOLD A81E-F5B1-A354-B30C
 std::expected<void, radio::AntennaStoreError> NvsAntennaCapStore::save(
     radio::Band band, radio::AntennaCapacitor capacitor)
 {

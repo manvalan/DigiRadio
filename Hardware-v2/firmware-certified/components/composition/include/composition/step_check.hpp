@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4036-0064-0D2E-7678
+// uses-cert: stamp-file GOLD F155-15D0-252F-DC7D
 /// @file
 /// The diag check of one start step: the step records, diag reads.
 #pragma once
@@ -19,7 +19,7 @@ namespace composition {
 
 /// Keeps the last reading of a start step. Until the step records one, the
 /// check reads NotRun, which blocks the confirmation like a failure.
-// uses-cert: stamp GOLD BC3A-6D7B-95A5-0CDB
+// uses-cert: stamp GOLD 04DE-D441-DD74-72CE
 class StepCheck final : public diag::IDiagCheck {
 public:
     /// Keeps the reading; the start step is its only writer.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7AE6-8E79-93AF-E28F
+// uses-cert: stamp-file GOLD B176-1286-B2D7-51C6
 /// @file
 /// The analog state and the use the composition gives the radio.
 #include <gtest/gtest.h>
@@ -8,7 +8,7 @@
 namespace {
 
 /// View with a scripted state.
-// uses-cert: stamp GOLD A385-5CDF-05D8-C61B
+// uses-cert: stamp GOLD E48D-3F28-0C49-216C
 class FakeView final : public boot::IAnalogView {
 public:
     /// Whether the pins may be used.
@@ -16,10 +16,10 @@ public:
     /// The power-on now.
     core::PowerEpoch epoch = core::PowerEpoch::first();
 
-    // uses-cert: stamp GOLD CA45-4878-5BB4-366B
+    // uses-cert: stamp GOLD DA20-16B9-4024-A68F
     [[nodiscard]] bool analogOn() const override { return on; }
 
-    // uses-cert: stamp GOLD 92ED-B805-F738-7F7F
+    // uses-cert: stamp GOLD 6AED-8228-F4D0-1B81
     [[nodiscard]] core::PowerEpoch powerEpoch() const override
     {
         return epoch;
@@ -28,7 +28,7 @@ public:
 
 }  // namespace
 
-// uses-cert: stamp GOLD 6A92-D073-4C28-7473
+// uses-cert: stamp GOLD F017-7822-4588-8BA6
 TEST(RadioAnalogState, ReadsTheViewOfTheGate)
 {
     FakeView view;
@@ -42,7 +42,7 @@ TEST(RadioAnalogState, ReadsTheViewOfTheGate)
     EXPECT_EQ(state.powerCycles(), core::PowerEpoch::first().next());
 }
 
-// uses-cert: stamp GOLD ED54-DE91-179C-87B5
+// uses-cert: stamp GOLD E26D-4B65-E505-E88F
 TEST(RadioUseBeforeSelector, NeverLetsTheFollowingAct)
 {
     const composition::RadioUseBeforeSelector use;

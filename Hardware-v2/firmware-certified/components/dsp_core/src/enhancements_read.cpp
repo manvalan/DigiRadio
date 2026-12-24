@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 257B-593F-9128-0D88
+// uses-cert: stamp-file GOLD 07EA-13DC-EEEF-EA5E
 /// @file
 /// The enhancement levels the chip holds.
 
@@ -17,7 +17,7 @@ namespace dsp {
 namespace {
 
 /// The level that the word of one cell stands for.
-// uses-cert: stamp GOLD 19F7-421B-4495-B845
+// uses-cert: stamp GOLD 37B8-B3C3-ADA1-4793
 std::expected<EnhanceLevel, DspError> levelIn(
     IAdauBus& bus, CellAddress cell, ParamWord rest, ParamWord full)
 {
@@ -34,7 +34,7 @@ std::expected<EnhanceLevel, DspError> levelIn(
 
 }  // namespace
 
-// uses-cert: stamp GOLD 0730-1720-31DB-7E64
+// uses-cert: stamp GOLD 7023-D048-28A1-8CC2
 std::expected<EnhancementLevels, DspError> readEnhancements(IAdauBus& bus)
 {
     const auto last = static_cast<std::uint16_t>(

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3131-8443-5872-3B46
+// uses-cert: stamp-file GOLD B027-39AA-E777-B682
 /// @file
 /// PI and PTY of an FM station.
 #pragma once
@@ -10,7 +10,7 @@
 namespace radio {
 
 /// Programme identification code, never zero.
-// uses-cert: stamp GOLD 388E-E315-4D83-F7A3
+// uses-cert: stamp GOLD CA0F-892F-140E-5D39
 class RdsProgramId {
 public:
     /// BadArgument for zero.
@@ -31,7 +31,7 @@ private:
 };
 
 /// Programme type (PTY), 0 to 31.
-// uses-cert: stamp GOLD 3DF7-4EE9-3456-70A5
+// uses-cert: stamp GOLD 84C5-665D-AFAB-88A8
 class ProgrammeType {
 public:
     /// BadArgument above 31.

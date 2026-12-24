@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3A60-6A91-3B57-6800
+// uses-cert: stamp-file GOLD 51C7-26E1-6ECC-5B25
 /// @file
 /// The settings of following, in NVS.
 #pragma once
@@ -13,7 +13,7 @@
 namespace radio_shell {
 
 /// Record "af" of the namespace dr_radio.
-// uses-cert: stamp GOLD 5E8D-9860-5515-E769
+// uses-cert: stamp GOLD BD65-F86C-1FE6-2391
 class NvsAfSettingsStore final : public radio::IAfSettingsStore {
 public:
     /// The seam must outlive the store.

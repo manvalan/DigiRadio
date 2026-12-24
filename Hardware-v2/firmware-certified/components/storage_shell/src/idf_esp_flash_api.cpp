@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0436-A098-489D-06E4
+// uses-cert: stamp-file GOLD 1572-DDB2-9FB9-BB9D
 /// @file
 /// The esp_flash and esp_partition calls on U3.
 #include "storage_shell/idf_esp_flash_api.hpp"
@@ -14,7 +14,7 @@
 #include "storage_shell/u3_bus_constants.hpp"
 
 namespace storage_shell {
-// uses-cert: stamp GOLD 497C-AD9C-5F9F-6D5B
+// uses-cert: stamp GOLD BC5B-0956-F236-31A1
 platform::PlatformStatus IdfEspFlashApi::add(core::Frequency<core::Hz> clock)
 {
     esp_flash_spi_device_config_t device{};
@@ -25,13 +25,13 @@ platform::PlatformStatus IdfEspFlashApi::add(core::Frequency<core::Hz> clock)
     return idfStatus(spi_bus_add_flash_device(&chip_, &device));
 }
 
-// uses-cert: stamp GOLD A908-9643-7ADC-885C
+// uses-cert: stamp GOLD 7ED2-D6CC-1330-1B69
 platform::PlatformStatus IdfEspFlashApi::init()
 {
     return idfStatus(esp_flash_init(chip_));
 }
 
-// uses-cert: stamp GOLD 209B-7507-0B2D-C359
+// uses-cert: stamp GOLD C290-5F97-9731-67A6
 platform::PlatformResult<storage::JedecId> IdfEspFlashApi::readId()
 {
     // esp_flash takes a null chip as the flash of the module.
@@ -49,7 +49,7 @@ platform::PlatformResult<storage::JedecId> IdfEspFlashApi::readId()
 }
 
 platform::PlatformResult<storage::PartitionHandle>
-// uses-cert: stamp GOLD 9E63-823B-FA23-D7D4
+// uses-cert: stamp GOLD AD39-6196-E2BE-EFA0
 IdfEspFlashApi::registerPartition(const core::FlashRegion& region,
                                   const storage::PartitionLabel& label)
 {
@@ -65,7 +65,7 @@ IdfEspFlashApi::registerPartition(const core::FlashRegion& region,
         [&] { return storage::PartitionHandle::make(partition); });
 }
 
-// uses-cert: stamp GOLD 8928-C23D-0BB9-AAC1
+// uses-cert: stamp GOLD A4BA-C0C4-8474-A6B8
 void IdfEspFlashApi::remove()
 {
     if (chip_ != nullptr) {

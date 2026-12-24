@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9B26-AA65-08CB-0E3C
+// uses-cert: stamp-file GOLD C1F0-F396-C2B5-8DF1
 /// @file
 /// Health endpoint: renders the read-only health report on each GET.
 
@@ -11,27 +11,27 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD F181-B941-1493-8C10
+// uses-cert: stamp GOLD A565-0594-1507-4D82
 HealthEndpoint::HealthEndpoint(const IHealthSource& source, BuildInfo build)
     : source_(source), build_(std::move(build))
 {
 }
 
-// uses-cert: stamp GOLD 6150-D8D6-A614-C649
+// uses-cert: stamp GOLD 34CD-F2E3-16E1-7B29
 HealthEndpoint::HealthEndpoint(const IHealthSource& source, BuildInfo build,
                                const IAppIdentitySource& identity)
     : source_(source), build_(std::move(build)), identity_(&identity)
 {
 }
 
-// uses-cert: stamp GOLD FF58-46FE-3DBA-07A2
+// uses-cert: stamp GOLD 718B-A1DF-EFB9-71E9
 HealthEndpoint::HealthEndpoint(const IHealthSource& source, BuildInfo build,
                                HealthSections sections)
     : source_(source), build_(std::move(build)), sections_(sections)
 {
 }
 
-// uses-cert: stamp GOLD 34F0-B601-0E8E-5998
+// uses-cert: stamp GOLD F665-7B4D-B32C-5DD1
 HealthEndpoint::HealthEndpoint(const IHealthSource& source, BuildInfo build,
                                const IAppIdentitySource& identity,
                                HealthSections sections)
@@ -42,7 +42,7 @@ HealthEndpoint::HealthEndpoint(const IHealthSource& source, BuildInfo build,
 {
 }
 
-// uses-cert: stamp GOLD 09C5-7FE6-DF11-A58F
+// uses-cert: stamp GOLD 3081-41EE-FD9E-FDAC
 HttpResponse HealthEndpoint::handle(const HttpRequest& request)
 {
     if (request.method != HttpMethod::Get) {
@@ -51,7 +51,7 @@ HttpResponse HealthEndpoint::handle(const HttpRequest& request)
     return HttpResponse{HttpStatus::Ok, card()};
 }
 
-// uses-cert: stamp GOLD E975-A51D-3608-E7B5
+// uses-cert: stamp GOLD 33C4-50E0-8577-1AF2
 std::string HealthEndpoint::card() const
 {
     if (identity_ == nullptr) {

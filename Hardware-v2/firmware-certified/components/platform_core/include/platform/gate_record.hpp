@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 56BC-8BC6-5B30-FECE
+// uses-cert: stamp-file GOLD FAA7-4E4C-CAE1-C663
 /// @file
 /// What the analog gate remembers beside the state of the power switch.
 #pragma once
@@ -45,7 +45,7 @@ enum class OtaCut : std::uint8_t {
 
 /// The OTA lock, the grant on the pins and the epoch of the power. Only the
 /// gate writes it; any task may read it meanwhile.
-// uses-cert: stamp GOLD 5970-9C3F-58BD-E769
+// uses-cert: stamp GOLD ADAB-EC55-A346-FA14
 class GateRecord {
 public:
     /// Refuses the use of the analog pins until a power-on.

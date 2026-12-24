@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9EFA-1542-CA1E-4B24
+// uses-cert: stamp-file GOLD 60B3-95CA-5451-FC35
 /// @file
 /// Words and limits of the member "clock" of the health card. They are short:
 /// the whole member has 70 bytes. Each table is indexed by its enum.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A7F9-12CA-099C-25FD
+// uses-cert: stamp-file GOLD 1C5B-88E9-3AF7-7286
 /// @file
 /// Reads and writes of the declaration: every session is closed on every
 /// path.
@@ -12,7 +12,7 @@ namespace power_shell {
 namespace {
 
 /// A namespace or key never written means the default, No.
-// uses-cert: stamp GOLD 4CBE-4F3E-ED81-5BFC
+// uses-cert: stamp GOLD A2C0-6260-6599-CF3B
 std::expected<power::BatteryFitted, platform::PlatformError> noOrFailure(
     boot_shell::EspCode code) noexcept
 {
@@ -24,7 +24,7 @@ std::expected<power::BatteryFitted, platform::PlatformError> noOrFailure(
 
 }  // namespace
 
-// uses-cert: stamp GOLD 4A2A-9F97-5610-9801
+// uses-cert: stamp GOLD A483-EC50-6ED3-35E2
 platform::PlatformStatus NvsBatteryFitment::load()
 {
     const auto stored = read();
@@ -35,13 +35,13 @@ platform::PlatformStatus NvsBatteryFitment::load()
     return {};
 }
 
-// uses-cert: stamp GOLD B6AB-15D6-2B18-582C
+// uses-cert: stamp GOLD DA64-FD3E-FC1C-D030
 power::BatteryFitted NvsBatteryFitment::fitted() const
 {
     return cached_;
 }
 
-// uses-cert: stamp GOLD 6E65-63C7-CD30-78F4
+// uses-cert: stamp GOLD DD76-B298-C2F7-7DE0
 platform::PlatformStatus NvsBatteryFitment::set(
     const platform::ExplicitCommand& command, power::BatteryFitted fitted)
 {
@@ -62,7 +62,7 @@ platform::PlatformStatus NvsBatteryFitment::set(
 }
 
 std::expected<power::BatteryFitted, platform::PlatformError>
-// uses-cert: stamp GOLD 0916-AE4E-5770-4402
+// uses-cert: stamp GOLD BFB0-426D-FB41-8DCE
 NvsBatteryFitment::read() const
 {
     const auto session = nvs_.open(boot_shell::kPlatformNamespace,
@@ -78,7 +78,7 @@ NvsBatteryFitment::read() const
     return fitmentOf(*stored);
 }
 
-// uses-cert: stamp GOLD A8B6-108C-E066-2B46
+// uses-cert: stamp GOLD EA43-83BE-63D6-7E37
 platform::PlatformStatus NvsBatteryFitment::storeIn(
     boot_shell::NvsSessionId session, std::uint8_t value)
 {

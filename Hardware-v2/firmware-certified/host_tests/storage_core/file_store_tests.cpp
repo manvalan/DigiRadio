@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 305A-6CF0-56D1-7B50
+// uses-cert: stamp-file GOLD 0C66-2C26-6D81-BEB9
 /// @file
 /// Host tests of the whole-file store: names, limits, atomic replacement.
 
@@ -19,9 +19,9 @@ using storage::ReplaceOutcome;
 using storage_test::Content;
 
 /// A mounted fake volume, its files and the store over them.
-// uses-cert: stamp GOLD A754-18D6-7D97-15C2
+// uses-cert: stamp GOLD 1C86-5BC2-8093-1485
 struct Rig {
-    // uses-cert: stamp GOLD 2AFD-AF64-CFF1-3E8B
+    // uses-cert: stamp GOLD 34E5-BB7D-4A28-8D3C
     Rig()
     {
         volume.usageResult = storage::FsUsage::make(
@@ -33,26 +33,26 @@ struct Rig {
     storage::FileStore store{io, volume};
 };
 
-// uses-cert: stamp GOLD FADC-7E57-90A4-1B59
+// uses-cert: stamp GOLD AB94-A8BF-3312-E416
 FileName named(const std::string& text)
 {
     return FileName::make(text).value();
 }
 
-// uses-cert: stamp GOLD FC54-6516-66FB-8B1B
+// uses-cert: stamp GOLD 7A5C-61D8-7BE0-BAB0
 Content filled(std::size_t size)
 {
     return Content(size, storage_test::kFill);
 }
 
-// uses-cert: stamp GOLD 1C37-F8E3-7356-446C
+// uses-cert: stamp GOLD 8318-5808-D2CA-91D3
 TEST(FileNames, TakesLowerCaseDigitsDotsAndDashes)
 {
     EXPECT_TRUE(FileName::make("slide_0-a.jpg"));
     EXPECT_TRUE(FileName::make(std::string(storage_test::kLongestName, 'a')));
 }
 
-// uses-cert: stamp GOLD 010F-92A2-CE04-555B
+// uses-cert: stamp GOLD AD9A-834D-FF4D-74E6
 TEST(FileNames, RefusesWhatCouldEscapeOrCollide)
 {
     for (const std::string& bad :
@@ -64,7 +64,7 @@ TEST(FileNames, RefusesWhatCouldEscapeOrCollide)
     }
 }
 
-// uses-cert: stamp GOLD 3246-33DF-3295-B5E0
+// uses-cert: stamp GOLD 6F75-C3CD-F46F-D229
 TEST(FileStore, WritesANewFileThroughATemporary)
 {
     Rig rig;
@@ -74,7 +74,7 @@ TEST(FileStore, WritesANewFileThroughATemporary)
     EXPECT_TRUE(rig.io.temps.empty());
 }
 
-// uses-cert: stamp GOLD 3888-25A5-2B53-64C1
+// uses-cert: stamp GOLD E37C-10B3-4EFF-6C2F
 TEST(FileStore, WritesNothingWhenTheContentIsTheSame)
 {
     Rig rig;
@@ -84,7 +84,7 @@ TEST(FileStore, WritesNothingWhenTheContentIsTheSame)
     EXPECT_EQ(rig.io.writes, 0);
 }
 
-// uses-cert: stamp GOLD 7276-F19A-EA7F-0467
+// uses-cert: stamp GOLD AC4C-954C-2F2F-485C
 TEST(FileStore, SeesADifferenceInTheLastByte)
 {
     Rig rig;
@@ -95,7 +95,7 @@ TEST(FileStore, SeesADifferenceInTheLastByte)
     EXPECT_EQ(rig.io.files.at("a"), data);
 }
 
-// uses-cert: stamp GOLD 7A4E-66D3-5B85-8F58
+// uses-cert: stamp GOLD D9D4-B975-F7A8-2621
 TEST(FileStore, KeepsTheOldFileWhenTheCommitFails)
 {
     Rig rig;
@@ -107,7 +107,7 @@ TEST(FileStore, KeepsTheOldFileWhenTheCommitFails)
     EXPECT_EQ(rig.io.files.at("a"), old);
 }
 
-// uses-cert: stamp GOLD 17A1-9B19-640B-6753
+// uses-cert: stamp GOLD 3B91-61F9-4A1B-32C6
 TEST(FileStore, DoesNotCommitAFailedWrite)
 {
     Rig rig;
@@ -117,7 +117,7 @@ TEST(FileStore, DoesNotCommitAFailedWrite)
     EXPECT_TRUE(rig.io.files.empty());
 }
 
-// uses-cert: stamp GOLD 77C7-AA33-B46C-EEF6
+// uses-cert: stamp GOLD 9AE1-ECF1-C6AF-9F07
 TEST(FileStore, TakesAFileLargerThanTheOldFixedLimit)
 {
     Rig rig;
@@ -126,7 +126,7 @@ TEST(FileStore, TakesAFileLargerThanTheOldFixedLimit)
     EXPECT_EQ(rig.io.files.at("a").size(), storage_test::kAdauProgramBytes);
 }
 
-// uses-cert: stamp GOLD 86E1-1C9D-118E-1112
+// uses-cert: stamp GOLD D6D7-72E8-093C-20BB
 TEST(FileStore, RefusesAFileBeyondTheLastSlot)
 {
     Rig rig;
@@ -139,7 +139,7 @@ TEST(FileStore, RefusesAFileBeyondTheLastSlot)
                                   filled(storage_test::kSmallFile)));
 }
 
-// uses-cert: stamp GOLD E639-4361-36D0-EE43
+// uses-cert: stamp GOLD 1639-73DA-C834-648F
 TEST(FileStore, KeepsTwiceTheFileSizeFree)
 {
     Rig rig;
@@ -152,7 +152,7 @@ TEST(FileStore, KeepsTwiceTheFileSizeFree)
     EXPECT_EQ(rig.io.writes, 0);
 }
 
-// uses-cert: stamp GOLD FA7B-6BFC-847F-4BBA
+// uses-cert: stamp GOLD A479-5FF2-671C-A3A9
 TEST(FileStore, TouchesNothingWithoutAVolume)
 {
     Rig rig;
@@ -167,7 +167,7 @@ TEST(FileStore, TouchesNothingWithoutAVolume)
     EXPECT_EQ(rig.io.writes, 0);
 }
 
-// uses-cert: stamp GOLD 846A-2955-AE92-1570
+// uses-cert: stamp GOLD B172-EBC7-380B-F217
 TEST(FileStore, ReadsAWholeFileIntoTheBuffer)
 {
     Rig rig;
@@ -179,7 +179,7 @@ TEST(FileStore, ReadsAWholeFileIntoTheBuffer)
     EXPECT_EQ(out, rig.io.files.at("a"));
 }
 
-// uses-cert: stamp GOLD 1228-05C4-5CFB-46D6
+// uses-cert: stamp GOLD 1ED0-CDC7-06A1-B529
 TEST(FileStore, SaysWhyItCannotRead)
 {
     Rig rig;
@@ -190,7 +190,7 @@ TEST(FileStore, SaysWhyItCannotRead)
               FsFileError::BufferTooSmall);
 }
 
-// uses-cert: stamp GOLD E189-1806-9FAD-0A98
+// uses-cert: stamp GOLD E4AC-8CDD-3F26-A8E6
 TEST(FileStore, RemovesAFile)
 {
     Rig rig;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F71B-8C28-C504-78FC
+// uses-cert: stamp-file GOLD 42A5-1623-37C6-4C3A
 /// @file
 /// The gate to writing U3: it opens only for the part that the boot probe
 /// saw and only while no update runs.
@@ -28,11 +28,11 @@ enum class FlashRefusal : std::uint8_t {
 
 /// Leave to write U3, given only by FlashSession::open. It carries the
 /// transport; it adds no check of its own.
-// uses-cert: stamp GOLD 159F-F950-9757-0A6D
+// uses-cert: stamp GOLD 6050-DE74-E941-5512
 class WriteSession {
 public:
     /// Fills out from the address on.
-    // uses-cert: stamp GOLD F57C-D2FE-0E02-F80B
+    // uses-cert: stamp GOLD 2F23-08D9-8AAB-0F28
     [[nodiscard]] platform::PlatformStatus read(
         U3Address from, std::span<std::uint8_t> out)
     {
@@ -40,7 +40,7 @@ public:
     }
 
     /// Programs a page and reads it back.
-    // uses-cert: stamp GOLD 7542-5556-8CF3-503B
+    // uses-cert: stamp GOLD 5906-2475-8397-7535
     [[nodiscard]] platform::PlatformStatus program(
         PageAddress at, std::span<const std::uint8_t> data)
     {
@@ -48,7 +48,7 @@ public:
     }
 
     /// Erases a sector and reads it back.
-    // uses-cert: stamp GOLD 7A21-EEB4-672F-49CD
+    // uses-cert: stamp GOLD ED44-1DFD-E7C1-D8EC
     [[nodiscard]] platform::PlatformStatus eraseSector(SectorAddress at)
     {
         return io_->eraseSector(at);
@@ -57,19 +57,19 @@ public:
 private:
     friend class FlashSession;
 
-    // uses-cert: stamp GOLD AC49-EA5F-7AD0-7816
+    // uses-cert: stamp GOLD C99F-D09E-B420-87A5
     explicit WriteSession(IFlashIo& io) noexcept : io_{&io} {}
 
     IFlashIo* io_;
 };
 
 /// Opens write sessions on U3.
-// uses-cert: stamp GOLD 5092-1EEB-E678-6147
+// uses-cert: stamp GOLD 1044-93BE-B26F-C791
 class FlashSession {
 public:
     /// The probe is the one of this boot. The transport and the update
     /// state must outlive the gate.
-    // uses-cert: stamp GOLD F3AE-6726-EC30-0949
+    // uses-cert: stamp GOLD 140F-1CCA-2D21-B2AB
     FlashSession(IFlashIo& io, const U3Probe& probe,
                  const IOtaState& ota) noexcept
         : io_{io}, probe_{probe}, ota_{ota}

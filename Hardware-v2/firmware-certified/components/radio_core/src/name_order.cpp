@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D7BE-E72D-A1F9-4461
+// uses-cert: stamp-file GOLD 7200-8FA0-E18A-8EFD
 /// @file
 /// Strongest first.
 
@@ -9,7 +9,7 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 09F0-AB51-303D-12DB
+// uses-cert: stamp GOLD 30B7-9B2C-2B32-EC20
 void NameOrder::plan(const IScanSource& source)
 {
     std::array<std::optional<FoundFm>, 1> entry{};
@@ -26,13 +26,13 @@ void NameOrder::plan(const IScanSource& source)
                              });
 }
 
-// uses-cert: stamp GOLD DC94-5753-38AF-9D41
+// uses-cert: stamp GOLD A1F9-50EA-E0AD-EFEF
 void NameOrder::limit(std::size_t most) noexcept
 {
     size_ = std::min(size_, most);
 }
 
-// uses-cert: stamp GOLD 81C6-E500-6E2C-1CB3
+// uses-cert: stamp GOLD D639-6554-4BD4-207C
 std::optional<std::size_t> NameOrder::next() const noexcept
 {
     if (visited_ >= size_) {
@@ -41,19 +41,19 @@ std::optional<std::size_t> NameOrder::next() const noexcept
     return places_[visited_];
 }
 
-// uses-cert: stamp GOLD 18EF-6760-22DB-4448
+// uses-cert: stamp GOLD 071D-B5DC-CEA6-64BF
 void NameOrder::advance() noexcept
 {
     ++visited_;
 }
 
-// uses-cert: stamp GOLD 644B-75F8-9BDB-4341
+// uses-cert: stamp GOLD A2D6-9679-126B-CAAE
 std::size_t NameOrder::visited() const noexcept
 {
     return visited_;
 }
 
-// uses-cert: stamp GOLD 8FA3-1992-F1D6-A9CE
+// uses-cert: stamp GOLD 53E7-7B80-B4C8-049B
 std::size_t NameOrder::size() const noexcept
 {
     return size_;

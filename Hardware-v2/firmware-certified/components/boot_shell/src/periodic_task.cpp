@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E9DE-B375-350C-F634
+// uses-cert: stamp-file GOLD EBEA-C543-48CF-A9C1
 /// @file
 /// The periodic loop: the stop condition is asked before each period.
 
@@ -9,7 +9,7 @@
 namespace boot_shell {
 
 /// Keeps the seam that starts the task, the collaborators and the plan.
-// uses-cert: stamp GOLD BF51-D863-C332-088B
+// uses-cert: stamp GOLD C116-D759-215F-FE8F
 PeriodicTask::PeriodicTask(IEspTaskApi& tasks, PeriodicParts parts,
                            PeriodicPlan plan) noexcept
     : tasks_(tasks), parts_(parts), plan_(plan)
@@ -18,7 +18,7 @@ PeriodicTask::PeriodicTask(IEspTaskApi& tasks, PeriodicParts parts,
 
 /// Registers the heartbeat first, so the task is never seen as missing, then
 /// creates the task. A failure of either step is reported as a start failure.
-// uses-cert: stamp GOLD 656C-D6C2-FC57-6C5E
+// uses-cert: stamp GOLD 8B43-99CB-339F-1E61
 std::expected<void, boot::BootError> PeriodicTask::start()
 {
     const auto registered =
@@ -34,7 +34,7 @@ std::expected<void, boot::BootError> PeriodicTask::start()
 }
 
 /// Asks the stop condition before each period, then waits the period.
-// uses-cert: stamp GOLD 492A-C0B4-AB53-3DE5
+// uses-cert: stamp GOLD 8671-2E95-98E0-534C
 void PeriodicTask::runPeriods()
 {
     while (parts_.run.keepRunning()) {
@@ -45,7 +45,7 @@ void PeriodicTask::runPeriods()
 
 /// The system calls the entry with the task as its context. When the loop
 /// ends the task suspends itself: a task that returned would be deleted.
-// uses-cert: stamp GOLD A67D-D267-C8AF-014C
+// uses-cert: stamp GOLD CA16-2BB7-1D10-77C6
 void PeriodicTask::entry(void* context)
 {
     auto* task = static_cast<PeriodicTask*>(context);
@@ -55,7 +55,7 @@ void PeriodicTask::entry(void* context)
 
 /// The heartbeat is beaten first, so that a slow piece of work cannot look
 /// like a stuck task; then the work is ticked with the same instant.
-// uses-cert: stamp GOLD 344F-751F-80E6-0F9D
+// uses-cert: stamp GOLD 5495-EA9D-B93A-DECF
 void PeriodicTask::tick()
 {
     const core::Instant<core::ms> now = parts_.clock.now();
@@ -64,7 +64,7 @@ void PeriodicTask::tick()
 }
 
 /// The task runs the entry with this object as its context.
-// uses-cert: stamp GOLD 7B8B-50DA-743B-BA19
+// uses-cert: stamp GOLD FB74-3730-20A8-3017
 TaskSpec PeriodicTask::spec() noexcept
 {
     return TaskSpec{&PeriodicTask::entry, this, plan_.name, plan_.stackWords,

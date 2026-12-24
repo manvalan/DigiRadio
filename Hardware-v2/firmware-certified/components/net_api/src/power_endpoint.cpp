@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C6C1-C4E4-8936-5CB5
+// uses-cert: stamp-file GOLD 13C8-F061-8D2D-CE46
 /// @file
 /// The standby route: gate, body, one port call, answer.
 
@@ -16,7 +16,7 @@ namespace {
 using commands::CommandId;
 
 /// The answer of a change that failed.
-// uses-cert: stamp GOLD 4066-C500-C616-CC10
+// uses-cert: stamp GOLD F416-DE07-07CB-4908
 boot::HttpResponse changeFailure(PortFailure failure)
 {
     if (failure == PortFailure::Rejected) {
@@ -27,7 +27,7 @@ boot::HttpResponse changeFailure(PortFailure failure)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 3F07-BCA0-77EB-E8E7
+// uses-cert: stamp GOLD 91B1-E04E-1C32-9A73
 boot::HttpResponse PowerEndpoint::handle(const boot::HttpRequest& request)
 {
     if (request.method == boot::HttpMethod::Get) {
@@ -36,7 +36,7 @@ boot::HttpResponse PowerEndpoint::handle(const boot::HttpRequest& request)
     return write(request);
 }
 
-// uses-cert: stamp GOLD F05E-B156-DC42-A202
+// uses-cert: stamp GOLD F7F7-D439-18CC-541F
 boot::HttpResponse PowerEndpoint::read(const boot::HttpRequest& request) const
 {
     const Route route{boot::HttpMethod::Get, CommandId::SystemRead};
@@ -50,7 +50,7 @@ boot::HttpResponse PowerEndpoint::read(const boot::HttpRequest& request) const
     return okResponse(serializePowerState(*state));
 }
 
-// uses-cert: stamp GOLD 6A43-DF5C-0493-7509
+// uses-cert: stamp GOLD AF8D-0D47-5880-FD99
 boot::HttpResponse PowerEndpoint::write(const boot::HttpRequest& request)
 {
     const Route route{boot::HttpMethod::Post, CommandId::PowerControl};

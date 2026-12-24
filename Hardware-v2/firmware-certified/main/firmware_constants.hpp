@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 29A5-E4BE-5254-A353
+// uses-cert: stamp-file GOLD 52C1-489A-7899-062F
 /// @file
 /// Identity of the firmware, shown by the health route.
 #pragma once

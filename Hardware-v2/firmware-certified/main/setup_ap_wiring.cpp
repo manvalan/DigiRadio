@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7A80-354A-B5FE-BDC9
+// uses-cert: stamp-file GOLD BF95-9EF0-5639-AFF7
 /// @file
 /// Construction of the setup access point on the Wi-Fi task.
 #include "wiring.hpp"
@@ -14,7 +14,7 @@ namespace {
 
 /// The Bluetooth address, whose end is in the name printed on the label and
 /// in the BLE maintenance name. One that cannot be read stays at zero.
-// uses-cert: stamp GOLD 3A0F-1776-F69F-E859
+// uses-cert: stamp GOLD 234A-D075-FC93-EC6E
 core::MacAddress bluetoothMac()
 {
     std::array<std::uint8_t, core::MacAddressTag::kLength> raw{};
@@ -25,7 +25,7 @@ core::MacAddress bluetoothMac()
 }  // namespace
 
 /// The controller publishes in the cell the pages and the health read.
-// uses-cert: stamp GOLD 1ACC-7212-0FC8-4394
+// uses-cert: stamp GOLD F470-E06A-DAF5-A09D
 SetupApSide::SetupApSide(const WifiWorkParts& parts)
     : accessPoint(parts.link.station, api),
       config(parts.maintenance.stores.password.apSecret, bluetoothMac()),
@@ -37,7 +37,7 @@ SetupApSide::SetupApSide(const WifiWorkParts& parts)
 {
 }
 
-// uses-cert: stamp GOLD 5F68-4A86-7A3E-06E7
+// uses-cert: stamp GOLD A391-C600-FD21-4755
 SafeCopySide::SafeCopySide(const WifiWorkParts& parts)
     : mirror(parts.nvs, writer),
       job(boot::MirrorJobParts{
@@ -48,7 +48,7 @@ SafeCopySide::SafeCopySide(const WifiWorkParts& parts)
 }
 
 /// The access point comes after the station has had its turn.
-// uses-cert: stamp GOLD 2013-5AFA-344A-5A1C
+// uses-cert: stamp GOLD EF9E-0ACB-361E-50A6
 WifiWork::WifiWork(const WifiWorkParts& parts)
     : joining(parts.maintenance.rejoin, parts.roaming.loop),
       safeCopy(parts),

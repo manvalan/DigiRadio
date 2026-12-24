@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 08DC-64E7-DDFE-1FDF
+// uses-cert: stamp-file GOLD 8865-C52E-CDD0-8F73
 /// @file
 /// The collection of the stations.
 
@@ -11,7 +11,7 @@ namespace radio {
 namespace {
 
 /// Whether the measure is a station for the list.
-// uses-cert: stamp GOLD F9E6-2885-D109-30B6
+// uses-cert: stamp GOLD 248A-2684-A3CB-91F8
 bool isStation(const FmSignal& signal) noexcept
 {
     return signal.validity == SignalValidity::Valid &&
@@ -21,7 +21,7 @@ bool isStation(const FmSignal& signal) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 2686-BE66-5ED7-AC5D
+// uses-cert: stamp GOLD ECD8-BA71-2DDF-AD00
 FmHitJob::FmHitJob(const ScanContext& context,
                    const ScanRequest& request) noexcept
     : context_(context),
@@ -30,7 +30,7 @@ FmHitJob::FmHitJob(const ScanContext& context,
 {
 }
 
-// uses-cert: stamp GOLD 745E-CC17-B19E-B64C
+// uses-cert: stamp GOLD D27C-E423-3125-E31A
 StepStatus FmHitJob::step()
 {
     if (budget_.isSpent(context_.clock.now())) {
@@ -43,7 +43,7 @@ StepStatus FmHitJob::step()
     return phase_ == Phase::Ask ? ask() : watch();
 }
 
-// uses-cert: stamp GOLD 4016-CC85-A8D7-1146
+// uses-cert: stamp GOLD 8177-0B91-F32C-0D45
 void FmHitJob::abort() noexcept
 {
     if (phase_ == Phase::Watch) {
@@ -51,13 +51,13 @@ void FmHitJob::abort() noexcept
     }
 }
 
-// uses-cert: stamp GOLD 1193-E92C-93C3-7632
+// uses-cert: stamp GOLD F959-4E46-F3EE-D1BF
 ScanTally FmHitJob::tally() const noexcept
 {
     return {.steps = merge_.count()};
 }
 
-// uses-cert: stamp GOLD 8449-9F86-37CA-834D
+// uses-cert: stamp GOLD 3010-80D5-F054-3454
 StepStatus FmHitJob::tuneBottom()
 {
     FmReceiver& tuner = context_.radio.tuners.fm();
@@ -71,7 +71,7 @@ StepStatus FmHitJob::tuneBottom()
     return ScanStep::Continue;
 }
 
-// uses-cert: stamp GOLD DA2F-F0D7-99C7-B0F3
+// uses-cert: stamp GOLD DDA6-22AA-6F2C-13D6
 StepStatus FmHitJob::ask()
 {
     // The seek leaves the station without a tune of the receiver.
@@ -83,7 +83,7 @@ StepStatus FmHitJob::ask()
     return ScanStep::Continue;
 }
 
-// uses-cert: stamp GOLD 8032-FA1B-4132-7C58
+// uses-cert: stamp GOLD F7D0-1A5D-929C-52DB
 StepStatus FmHitJob::watch()
 {
     const auto reading = link_.read();
@@ -100,7 +100,7 @@ StepStatus FmHitJob::watch()
                                                 : ScanStep::Continue;
 }
 
-// uses-cert: stamp GOLD A206-DA48-FDCA-41BB
+// uses-cert: stamp GOLD FF3F-5D0B-0DCE-0918
 void FmHitJob::consider(const FmSignal& signal)
 {
     context_.box.progress(
@@ -115,7 +115,7 @@ void FmHitJob::consider(const FmSignal& signal)
     merge_.take(*station, context_.box);
 }
 
-// uses-cert: stamp GOLD F804-B8EE-0357-E208
+// uses-cert: stamp GOLD 05E4-CEA6-24C2-A6C5
 StepStatus FmHitJob::end(ScanStep how)
 {
     merge_.flush(context_.box);

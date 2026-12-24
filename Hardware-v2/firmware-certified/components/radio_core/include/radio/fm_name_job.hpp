@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7F22-125E-16C3-7902
+// uses-cert: stamp-file GOLD 4AF1-21F9-D7B1-3019
 /// @file
 /// The names of the listed FM stations, and the search for one.
 #pragma once
@@ -15,7 +15,7 @@ namespace radio {
 /// RDS synchronism a station is left after kNameSyncWait, otherwise after
 /// kNameWait. A Find stops, tuned, on the first station whose name holds
 /// the one asked. Partial when the budget ends.
-// uses-cert: stamp GOLD FCBC-1194-9411-0674
+// uses-cert: stamp GOLD 4B8F-F643-7A4F-0504
 class FmNameJob final : public IScanJob {
 public:
     /// The context must outlive the job.
@@ -32,7 +32,7 @@ public:
 
 private:
     /// The place being read and since when.
-    // uses-cert: stamp GOLD 1E1F-9F93-4762-CCB6
+    // uses-cert: stamp GOLD 91E7-49A2-F4D3-558D
     struct Visit {
         /// Place of the list.
         std::size_t place{0};

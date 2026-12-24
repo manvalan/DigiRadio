@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9AB7-57F9-0D6E-3BD0
+// uses-cert: stamp-file GOLD 983C-0FB3-52DF-A762
 /// @file
 /// The operations of the block device of U3, in its own addresses, cut into
 /// the pages and sectors of IFlashIo. Writes and erases go through a write
@@ -17,11 +17,11 @@ namespace storage_shell {
 
 /// Read, write and erase as esp_littlefs asks for them, from byte 0 of
 /// kU3FsRegion on.
-// uses-cert: stamp GOLD 2C91-C0C0-1730-E086
+// uses-cert: stamp GOLD CCC7-D28E-E7FD-1103
 class U3BlockOps {
 public:
     /// Both must outlive the operations.
-    // uses-cert: stamp GOLD 475E-F312-10F1-AB70
+    // uses-cert: stamp GOLD EA9E-A975-580A-29AB
     U3BlockOps(storage::IFlashIo& io, storage::FlashSession& gate) noexcept
         : io_{io}, gate_{gate}
     {

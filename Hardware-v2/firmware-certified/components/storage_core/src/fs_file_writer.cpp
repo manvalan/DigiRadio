@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 48C5-4D9E-D02C-EAE1
+// uses-cert: stamp-file GOLD 1217-90D9-6AE9-10C8
 /// @file
 /// The stream writer: room and refusals at begin, CRC-32 while appending,
 /// read-back before the rename.
@@ -10,14 +10,14 @@ namespace storage {
 namespace {
 
 /// The size of a buffer as a typed size.
-// uses-cert: stamp GOLD 8EDE-715C-F38A-4C59
+// uses-cert: stamp GOLD 2AE1-B43F-EDB1-A533
 core::Size<core::bytes> sizeOf(std::span<const std::uint8_t> data) noexcept
 {
     return core::Size<core::bytes>{static_cast<std::int64_t>(data.size())};
 }
 
 /// The bytes of a block of room bytes that are left after done.
-// uses-cert: stamp GOLD C08F-4D5C-886C-7F12
+// uses-cert: stamp GOLD A60A-F808-790C-BC68
 std::size_t blockAfter(core::Size<core::bytes> done,
                        core::Size<core::bytes> total, std::size_t room)
 {
@@ -26,7 +26,7 @@ std::size_t blockAfter(core::Size<core::bytes> done,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 1419-74EA-FC88-58FD
+// uses-cert: stamp GOLD AEA1-5987-BBD1-9E4B
 std::expected<void, FsFileError> FsFileWriter::begin(
     const FileName& name, core::Size<core::bytes> total)
 {
@@ -47,7 +47,7 @@ std::expected<void, FsFileError> FsFileWriter::begin(
     return opened;
 }
 
-// uses-cert: stamp GOLD B554-A972-0E76-9FC9
+// uses-cert: stamp GOLD A6C4-F80C-4F22-44C8
 std::expected<void, FsFileError> FsFileWriter::append(
     std::span<const std::uint8_t> data)
 {
@@ -67,7 +67,7 @@ std::expected<void, FsFileError> FsFileWriter::append(
     return {};
 }
 
-// uses-cert: stamp GOLD 9AC6-1A21-6D58-7BCE
+// uses-cert: stamp GOLD 5016-C31C-1960-BDC3
 std::expected<void, FsFileError> FsFileWriter::commit()
 {
     const auto hold = parts_.access.hold();
@@ -84,14 +84,14 @@ std::expected<void, FsFileError> FsFileWriter::commit()
     return {};
 }
 
-// uses-cert: stamp GOLD 35F9-99AC-EF3D-8471
+// uses-cert: stamp GOLD 2297-A147-6EF7-5F44
 void FsFileWriter::abort() noexcept
 {
     const auto hold = parts_.access.hold();
     static_cast<void>(dropped(FsFileError::NotOpen));
 }
 
-// uses-cert: stamp GOLD DEA4-CA29-71C9-BCED
+// uses-cert: stamp GOLD 3795-CD9B-4674-807E
 std::optional<FsFileError> FsFileWriter::blocked() const
 {
     if (!parts_.access.mounted()) {
@@ -103,7 +103,7 @@ std::optional<FsFileError> FsFileWriter::blocked() const
     return std::nullopt;
 }
 
-// uses-cert: stamp GOLD 716B-D23B-CDCC-0B1A
+// uses-cert: stamp GOLD E6F0-D706-8C6A-D3FA
 std::optional<FsFileError> FsFileWriter::appendRefusal(
     std::span<const std::uint8_t> data) const
 {
@@ -116,7 +116,7 @@ std::optional<FsFileError> FsFileWriter::appendRefusal(
     return std::nullopt;
 }
 
-// uses-cert: stamp GOLD 51FA-F3E4-B094-5394
+// uses-cert: stamp GOLD 102C-EC7A-9D75-FA33
 std::expected<void, FsFileError> FsFileWriter::verified()
 {
     if (const auto why = blocked()) {
@@ -136,7 +136,7 @@ std::expected<void, FsFileError> FsFileWriter::verified()
         });
 }
 
-// uses-cert: stamp GOLD 843B-F712-E157-68FD
+// uses-cert: stamp GOLD 8683-860F-5FA0-EDF7
 std::expected<std::uint32_t, FsFileError> FsFileWriter::readBackCrc()
 {
     Crc32 back;
@@ -156,7 +156,7 @@ std::expected<std::uint32_t, FsFileError> FsFileWriter::readBackCrc()
     return back.value();
 }
 
-// uses-cert: stamp GOLD 57EB-70C8-2C7B-ECD6
+// uses-cert: stamp GOLD 6AF4-F866-D38C-3B76
 std::unexpected<FsFileError> FsFileWriter::dropped(FsFileError why) noexcept
 {
     if (pending_) {
@@ -166,7 +166,7 @@ std::unexpected<FsFileError> FsFileWriter::dropped(FsFileError why) noexcept
     return std::unexpected{why};
 }
 
-// uses-cert: stamp GOLD CBCD-F1B5-7CC5-E836
+// uses-cert: stamp GOLD 94E1-5AD9-7827-ADF0
 void FsFileWriter::publishUsage() const
 {
     FsSnapshot now = parts_.access.box().read();

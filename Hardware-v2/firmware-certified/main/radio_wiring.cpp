@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9240-FAC9-B349-3E18
+// uses-cert: stamp-file GOLD FAEC-7FD4-3D90-ACEB
 /// @file
 /// Composition of the radio: its seams, tuner and long routes, and start.
 #include "radio_wiring.hpp"
@@ -6,7 +6,7 @@
 namespace firmware {
 
 /// The records read and write the production NVS and the EEPROM U1.
-// uses-cert: stamp GOLD 6FB2-45AE-5BDD-2883
+// uses-cert: stamp GOLD 9983-AD1C-E0D5-511A
 RadioStores::RadioStores(boot_shell::IEspNvsApi& nvs,
                          storage::Eeprom24& eeprom)
     : crystal(nvs), legacy(eeprom), following(nvs), antennas(nvs)
@@ -14,7 +14,7 @@ RadioStores::RadioStores(boot_shell::IEspNvsApi& nvs,
 }
 
 /// The IDF seams need nothing; the records need the NVS and the EEPROM.
-// uses-cert: stamp GOLD 9FEF-E2B7-0E43-E656
+// uses-cert: stamp GOLD 37B0-1454-4768-F74B
 RadioSeamParts::RadioSeamParts(boot_shell::IEspNvsApi& nvs,
                                storage::Eeprom24& eeprom)
     : stores(nvs, eeprom)
@@ -22,7 +22,7 @@ RadioSeamParts::RadioSeamParts(boot_shell::IEspNvsApi& nvs,
 }
 
 /// The radio reads the analog gate through the same view as the confirm.
-// uses-cert: stamp GOLD D9CC-F50B-CD2C-CCA4
+// uses-cert: stamp GOLD 50CD-7110-C383-67DA
 RadioSide::RadioSide(const ServicesParts& parts,
                      const boot::IAnalogView& analog)
     : seams(parts.storage.nvs, parts.platform.memory.eeprom),
@@ -32,7 +32,7 @@ RadioSide::RadioSide(const ServicesParts& parts,
 }
 
 /// Every tuner route goes through the command gate of the HTTP channel.
-// uses-cert: stamp GOLD 8BEC-F848-233A-665C
+// uses-cert: stamp GOLD 2605-4934-9DA4-0084
 TunerRoutes::TunerRoutes(api::ITunerControl& tuner,
                          const api::ICommandGate& gate,
                          const api::ListenPorts& listen) noexcept
@@ -44,7 +44,7 @@ TunerRoutes::TunerRoutes(api::ITunerControl& tuner,
 }
 
 /// The long radio routes go through the command gate of the HTTP channel.
-// uses-cert: stamp GOLD 1428-6369-AD9A-AA4F
+// uses-cert: stamp GOLD 25A3-B638-36FB-C7AC
 RadioLongRoutes::RadioLongRoutes(const PlayPorts& ports,
                                  const api::ICommandGate& gate) noexcept
     : seek(ports.tuner, gate),
@@ -57,7 +57,7 @@ namespace {
 
 /// The start of listening, dated by the clock of the station recall and
 /// gated as the other routes are.
-// uses-cert: stamp GOLD 046D-F04D-C6F4-6F58
+// uses-cert: stamp GOLD 8F7B-2308-31C5-E537
 api::ListenPorts listenPortsOf(const PlayPorts& ports,
                                const api::ICommandGate& gate) noexcept
 {
@@ -67,7 +67,7 @@ api::ListenPorts listenPortsOf(const PlayPorts& ports,
 }  // namespace
 
 /// The routes reach the radio and the DSP only through their ports.
-// uses-cert: stamp GOLD 0876-996F-D141-BE0D
+// uses-cert: stamp GOLD 5C11-2C83-9F1D-911F
 PlayRoutes::PlayRoutes(const PlayPorts& ports,
                        const api::ICommandGate& gate) noexcept
     : tuner(ports.tuner, gate, listenPortsOf(ports, gate)),
@@ -80,7 +80,7 @@ PlayRoutes::PlayRoutes(const PlayPorts& ports,
 }
 
 /// Both read the same port.
-// uses-cert: stamp GOLD DF35-36C2-A8AA-C1B9
+// uses-cert: stamp GOLD 4902-1E25-EE6F-A03D
 MeterRoutes::MeterRoutes(const api::ILevelMeters& port,
                          const api::ICommandGate& gate) noexcept
     : levels(port, gate), vu(port, gate)
@@ -91,7 +91,7 @@ namespace {
 
 /// The lines, the SPI, the flash and the records of the radio. RSTB, SMODE
 /// and INTB are the objects of the analog bank, the ones the gate floats.
-// uses-cert: stamp GOLD AE47-B5B2-B2DC-E802
+// uses-cert: stamp GOLD 24F3-BE4F-546C-9288
 radio_shell::RadioBoardSeams radioBoardOf(Services& services,
                                           PlatformSide& side)
 {
@@ -112,7 +112,7 @@ radio_shell::RadioBoardSeams radioBoardOf(Services& services,
 }
 
 /// Time, tasks and heartbeat of the radio: the ones of the board.
-// uses-cert: stamp GOLD B836-A3AD-2565-746B
+// uses-cert: stamp GOLD 206D-92F9-D29C-AE33
 radio_shell::RadioSystemSeams radioSystemOf(Board& board)
 {
     RadioSide& radio = board.services.radio;
@@ -129,7 +129,7 @@ radio_shell::RadioSystemSeams radioSystemOf(Board& board)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 653B-DB81-250D-0509
+// uses-cert: stamp GOLD B16A-F5EC-1786-53C2
 void startRadio(Board& board)
 {
     RadioSide& radio = board.services.radio;
@@ -142,7 +142,7 @@ void startRadio(Board& board)
     radio.diagnosis.health.bind(radio.stack->health());
 }
 
-// uses-cert: stamp GOLD C1F0-3E00-B50F-A499
+// uses-cert: stamp GOLD C8C0-271D-F53E-142D
 void registerRadioChecks(Board& board)
 {
     composition::PeripheralDiagnostics& registry =

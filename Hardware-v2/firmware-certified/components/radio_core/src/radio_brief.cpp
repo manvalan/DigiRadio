@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 595C-E0BB-6876-9831
+// uses-cert: stamp-file GOLD 1DCA-73B5-DED9-9134
 /// @file
 /// The letter of a health.
 
@@ -6,7 +6,7 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD D798-2FCD-D7D2-39A8
+// uses-cert: stamp GOLD FAE7-EAF2-C95C-2793
 RadioBrief briefOf(const RadioHealth& health) noexcept
 {
     if (health.analog != AnalogSupply::On) {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E5D5-97C1-917C-9A36
+// uses-cert: stamp-file GOLD E58C-39C1-8961-D513
 /// @file
 /// What is published of the programme on air.
 #pragma once
@@ -12,7 +12,7 @@
 namespace radio {
 
 /// Data blocks since the boot of the board.
-// uses-cert: stamp GOLD 12C3-EA83-2B80-442C
+// uses-cert: stamp GOLD B1BC-8B38-7A9C-4C80
 struct DataCounters {
     /// Blocks of the service on air.
     std::uint32_t read{0};
@@ -26,7 +26,7 @@ struct DataCounters {
 };
 
 /// The published copy.
-// uses-cert: stamp GOLD AF18-7DF5-139E-DD9F
+// uses-cert: stamp GOLD 070A-E899-EC01-5937
 struct ProgrammeMetadata {
     DynamicLabelView label{};
     DataCounters counters{};
@@ -35,7 +35,7 @@ struct ProgrammeMetadata {
 };
 
 /// Port that any task reads the programme from.
-// uses-cert: stamp GOLD 63C2-75F2-543C-7082
+// uses-cert: stamp GOLD 5A46-C26A-5CB1-7844
 class IProgrammeMetadataSource {
 public:
     virtual ~IProgrammeMetadataSource() = default;

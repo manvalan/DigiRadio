@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F6F8-BE7A-11FC-2A99
+// uses-cert: stamp-file GOLD 259A-3D8C-A080-D0E3
 /// @file
 /// An analog supply the test switches.
 #pragma once
@@ -11,22 +11,22 @@ namespace platform_test {
 
 /// Answers what the test set; on, first power-on, at the start. Safe across
 /// tasks.
-// uses-cert: stamp GOLD 19E7-C4A9-721A-2167
+// uses-cert: stamp GOLD 86AB-E217-ECC6-54CD
 class FakePowerEpochSource final : public platform::IPowerEpochSource {
 public:
     /// What the test set.
-    // uses-cert: stamp GOLD 9AB7-E958-F070-57FD
+    // uses-cert: stamp GOLD C8D9-05B0-FA11-7A1F
     [[nodiscard]] bool analogOn() const override { return on; }
 
     /// The power-ons the test counted.
-    // uses-cert: stamp GOLD C38F-11E9-5A32-CFFF
+    // uses-cert: stamp GOLD 842D-5206-E607-EC10
     [[nodiscard]] core::PowerEpoch powerEpoch() const override
     {
         return epoch;
     }
 
     /// Off and on again: a new power-on.
-    // uses-cert: stamp GOLD 2DDD-8A0C-7FBE-0917
+    // uses-cert: stamp GOLD A901-C34F-26C9-0E8A
     void powerCycle() noexcept { epoch = epoch.load().next(); }
 
     /// The state of the supply.

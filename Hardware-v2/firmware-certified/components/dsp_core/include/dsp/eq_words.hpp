@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BC5B-5F13-FED0-7FC5
+// uses-cert: stamp-file GOLD 9993-CF1B-4CCD-7BB2
 /// @file
 /// The 8.24 words of a biquad as the cells of an EQ stage hold them.
 #pragma once

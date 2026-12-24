@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D4AB-74B1-EB5F-177D
+// uses-cert: stamp-file GOLD 60C2-BDA3-2169-34D2
 /// @file
 /// Tests of the health member about the copy of the network.
 #include <gtest/gtest.h>
@@ -11,7 +11,7 @@
 namespace {
 
 /// The value of the section once the state is published.
-// uses-cert: stamp GOLD 70A3-F999-24ED-5B68
+// uses-cert: stamp GOLD EB48-C0F4-F339-5C17
 std::optional<std::string> valueFor(boot::MirrorOutcome outcome)
 {
     boot::MirrorStatusCell status;
@@ -21,7 +21,7 @@ std::optional<std::string> valueFor(boot::MirrorOutcome outcome)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 7390-587A-1E4C-037E
+// uses-cert: stamp GOLD 623B-AB7F-4618-BA05
 TEST(SafeCopySection, IsNamedSafeCopy)
 {
     const boot::MirrorStatusCell status;
@@ -29,7 +29,7 @@ TEST(SafeCopySection, IsNamedSafeCopy)
     EXPECT_EQ(boot::SafeCopySection(status).name().text(), "safe_copy");
 }
 
-// uses-cert: stamp GOLD AFD5-1650-82F7-CC26
+// uses-cert: stamp GOLD E65A-6395-4EBB-AA02
 TEST(SafeCopySection, StartsNotCopiedAndNotSettled)
 {
     const boot::MirrorStatusCell status;
@@ -38,7 +38,7 @@ TEST(SafeCopySection, StartsNotCopiedAndNotSettled)
               R"({"copied":false,"reason":"not_settled"})");
 }
 
-// uses-cert: stamp GOLD 1C48-8F0A-18F7-6F2B
+// uses-cert: stamp GOLD 14A4-C0F8-EE7A-8781
 TEST(SafeCopySection, IsCopiedWhenWrittenOrAlreadyThere)
 {
     EXPECT_EQ(valueFor(boot::MirrorOutcome::Copied),
@@ -47,7 +47,7 @@ TEST(SafeCopySection, IsCopiedWhenWrittenOrAlreadyThere)
               R"({"copied":true,"reason":"same_already"})");
 }
 
-// uses-cert: stamp GOLD FD23-7A84-7941-2929
+// uses-cert: stamp GOLD D32B-D2EA-14C2-61CA
 TEST(SafeCopySection, IsNotCopiedForEveryOtherState)
 {
     EXPECT_EQ(valueFor(boot::MirrorOutcome::SsidTooLong),

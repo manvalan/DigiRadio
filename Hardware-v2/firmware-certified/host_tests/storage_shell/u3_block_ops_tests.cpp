@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 95E6-FC3E-FA94-D94F
+// uses-cert: stamp-file GOLD 8513-CD4A-23B5-0108
 /// @file
 /// Host tests of the block operations and of the attach of U3.
 
@@ -20,14 +20,14 @@ using namespace storage_test;
 using platform::PlatformError;
 
 /// The ID of the part of the boards.
-// uses-cert: stamp GOLD 5121-569E-96BE-8A77
+// uses-cert: stamp GOLD 7604-ED55-4ED1-A9A2
 JedecId gd25q128()
 {
     return {kMakerGigaDevice, kTypeQ, kCapacity128Mbit};
 }
 
 /// Block operations over a fake transport probed with the boards' part.
-// uses-cert: stamp GOLD CBB1-2212-7C2F-90B8
+// uses-cert: stamp GOLD 2BCF-A229-2C1D-17E5
 struct Rig {
     /// The transport.
     FakeFlashIo io;
@@ -39,7 +39,7 @@ struct Rig {
     storage_shell::U3BlockOps ops{io, gate};
 };
 
-// uses-cert: stamp GOLD 323C-8CE0-AA39-1B7C
+// uses-cert: stamp GOLD 3590-86B4-3219-D65E
 TEST(U3BlockOps, WritesWholePagesThroughOneSession)
 {
     Rig rig;
@@ -53,7 +53,7 @@ TEST(U3BlockOps, WritesWholePagesThroughOneSession)
     EXPECT_EQ(seen, data);
 }
 
-// uses-cert: stamp GOLD BC81-EC88-1273-9BE4
+// uses-cert: stamp GOLD B1C4-4371-22CE-65E0
 TEST(U3BlockOps, RefusesPartsOfPagesAndOfSectors)
 {
     Rig rig;
@@ -71,7 +71,7 @@ TEST(U3BlockOps, RefusesPartsOfPagesAndOfSectors)
     EXPECT_EQ(rig.io.counts.programs + rig.io.counts.erases, 0);
 }
 
-// uses-cert: stamp GOLD 4F21-B16D-7BD7-824F
+// uses-cert: stamp GOLD 7D3E-97CE-AC79-D99F
 TEST(U3BlockOps, ErasesEachSectorInASessionOfItsOwn)
 {
     Rig rig;
@@ -81,7 +81,7 @@ TEST(U3BlockOps, ErasesEachSectorInASessionOfItsOwn)
     EXPECT_EQ(rig.io.counts.identityReads, static_cast<int>(kEraseSectors));
 }
 
-// uses-cert: stamp GOLD 746D-2970-FAE8-01DA
+// uses-cert: stamp GOLD 7387-3DA7-0B7E-884C
 TEST(U3BlockOps, WritesNothingDuringAnUpdate)
 {
     Rig rig;
@@ -95,7 +95,7 @@ TEST(U3BlockOps, WritesNothingDuringAnUpdate)
     EXPECT_EQ(rig.io.counts.programs + rig.io.counts.erases, 0);
 }
 
-// uses-cert: stamp GOLD BAF6-E1C9-A56F-7711
+// uses-cert: stamp GOLD EAA1-9737-482D-F797
 TEST(U3BlockOps, StopsAtTheFirstPageThatFails)
 {
     Rig rig;
@@ -106,7 +106,7 @@ TEST(U3BlockOps, StopsAtTheFirstPageThatFails)
     EXPECT_EQ(rig.io.counts.programs, 1);
 }
 
-// uses-cert: stamp GOLD 3F5E-2A67-A56A-B654
+// uses-cert: stamp GOLD 0901-8C9E-2D19-7338
 TEST(U3BlockOps, RefusesAnotherPart)
 {
     Rig rig;
@@ -117,7 +117,7 @@ TEST(U3BlockOps, RefusesAnotherPart)
               PlatformError::WrongDevice);
 }
 
-// uses-cert: stamp GOLD E8CB-9AB6-5848-95AD
+// uses-cert: stamp GOLD 8D3A-2583-9E2F-72D7
 TEST(BitBangFlashAttach, HandsOutTheDeviceOnlyForTheProbedPart)
 {
     FakeFlashIo io;

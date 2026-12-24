@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5993-E751-D601-D01B
+// uses-cert: stamp-file GOLD 2339-839F-DB08-A21F
 /// @file
 /// OTA upload route: the body is read block by block into the route's storage.
 
@@ -14,13 +14,13 @@
 
 namespace boot_shell {
 
-// uses-cert: stamp GOLD 8172-62D2-4D40-3664
+// uses-cert: stamp GOLD AF0D-8C8A-CE65-FF7E
 UploadRoute::UploadRoute(boot::OtaEndpoint& upload) noexcept
     : upload_(upload)
 {
 }
 
-// uses-cert: stamp GOLD A360-39A3-42B1-C135
+// uses-cert: stamp GOLD D89C-3E6E-95C8-8E6B
 void UploadRoute::onRequest(IEspHttpExchange& exchange)
 {
     ExchangeBodyReader body(exchange, chunk_);
@@ -29,7 +29,7 @@ void UploadRoute::onRequest(IEspHttpExchange& exchange)
     }
 }
 
-// uses-cert: stamp GOLD 7D5E-64E7-DE5B-6FBE
+// uses-cert: stamp GOLD 52A8-F0C9-E75C-853C
 bool UploadRoute::served() const noexcept
 {
     return served_.load(std::memory_order_relaxed);

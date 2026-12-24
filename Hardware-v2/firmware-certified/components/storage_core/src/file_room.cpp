@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CE93-B812-6714-F737
+// uses-cert: stamp-file GOLD E540-B180-87F4-69C0
 /// @file
 /// The room check shared by the store and the stream writer.
 #include "storage/file_room.hpp"
@@ -9,7 +9,7 @@ namespace storage {
 namespace {
 
 /// Fails with Full when a new name finds no slot.
-// uses-cert: stamp GOLD 220B-44A7-A3BC-AB82
+// uses-cert: stamp GOLD FDB6-ED38-54ED-61AC
 std::expected<void, FsFileError> requireSlot(const IFileIo& io,
                                              const FileName& name)
 {
@@ -26,7 +26,7 @@ std::expected<void, FsFileError> requireSlot(const IFileIo& io,
 
 }  // namespace
 
-// uses-cert: stamp GOLD C142-1804-42E4-BDCE
+// uses-cert: stamp GOLD FDA5-133E-A2FE-00EF
 std::expected<void, FsFileError> requireRoom(const RoomSources& sources,
                                              const FileName& name,
                                              core::Size<core::bytes> size)

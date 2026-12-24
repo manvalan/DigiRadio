@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B4DE-9A07-8965-94CA
+// uses-cert: stamp-file GOLD E4E6-B278-D643-185E
 /// @file
 /// Waits of the hand-driven transport of U3. This file holds values only.
 #pragma once

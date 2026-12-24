@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 962B-C40A-DD75-9F05
+// uses-cert: stamp-file GOLD 698E-4704-D18A-D85C
 /// @file
 /// The "filesystem" check of the diagnostics. The composition that mounts
 /// the filesystem adds it to the expected checks.
@@ -14,18 +14,18 @@ namespace storage_health {
 [[nodiscard]] api::DiagCheck fsDiagOf(const storage::FsSnapshot& snapshot);
 
 /// The check over the published state; it touches no volume.
-// uses-cert: stamp GOLD 74F1-CF04-D35A-7A1E
+// uses-cert: stamp GOLD FE56-EA54-292C-0BC3
 class FsDiagCheck {
 public:
     /// Reads the service, which must outlive the check.
-    // uses-cert: stamp GOLD F8D8-E3C8-B413-4B41
+    // uses-cert: stamp GOLD B077-FB74-66B2-C2E3
     explicit FsDiagCheck(const storage::FsService& source) noexcept
         : source_{source}
     {
     }
 
     /// The reading now.
-    // uses-cert: stamp GOLD C59B-1327-8389-A6F6
+    // uses-cert: stamp GOLD 24B0-109E-B176-FFFF
     [[nodiscard]] api::DiagCheck read() const
     {
         return fsDiagOf(source_.snapshot());

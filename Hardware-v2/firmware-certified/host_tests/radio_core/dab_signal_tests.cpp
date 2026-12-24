@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C37A-9FE8-5A50-9DB6
+// uses-cert: stamp-file GOLD 0E9B-C5D3-9B40-7748
 /// @file
 /// Host tests of the reading of DAB_DIGRAD_STATUS.
 
@@ -9,7 +9,7 @@
 
 namespace {
 
-// uses-cert: stamp GOLD 2BB2-6794-EF09-CB03
+// uses-cert: stamp GOLD E5DF-A25A-238D-D243
 TEST(DabSignal, refusesAShortReply)
 {
     const auto reply = radio::SiReply::parse(radio_test::kShortDigradReply);
@@ -19,14 +19,14 @@ TEST(DabSignal, refusesAShortReply)
     EXPECT_EQ(signal.error(), radio::RadioError::BadReply);
 }
 
-// uses-cert: stamp GOLD 6910-48F8-66CC-9EF8
+// uses-cert: stamp GOLD DD96-8181-3694-3F8E
 radio::DabSignal signalOf(std::span<const std::uint8_t> raw)
 {
     return radio::parseDigradStatus(radio::SiReply::parse(raw).value())
         .value();
 }
 
-// uses-cert: stamp GOLD 8CA1-2C90-B99B-C835
+// uses-cert: stamp GOLD 8A92-480F-46AC-C8C4
 TEST(DabSignal, readsTheLevelsAndTheFic)
 {
     const auto signal = signalOf(radio_test::kDigradReply);
@@ -38,7 +38,7 @@ TEST(DabSignal, readsTheLevelsAndTheFic)
     EXPECT_TRUE(signal.fic.errors);
 }
 
-// uses-cert: stamp GOLD 1E2D-F4C8-8913-D3EB
+// uses-cert: stamp GOLD DF66-4FCF-66E0-0358
 TEST(DabSignal, readsTheLock)
 {
     const auto locked = signalOf(radio_test::kDigradReply);

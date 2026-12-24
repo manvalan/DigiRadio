@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0CB0-B0B8-DAB7-73F6
+// uses-cert: stamp-file GOLD 8166-D74F-ABF7-4881
 /// @file
 /// Read-only port to what the legacy firmware saved. It has no write and no
 /// erase operation: the legacy namespace cannot be changed through it.
@@ -20,7 +20,7 @@ enum class LegacyReadError : std::uint8_t {
 };
 
 /// The station list of the legacy firmware, as it stored it.
-// uses-cert: stamp GOLD 2D62-AE73-68C2-AEAB
+// uses-cert: stamp GOLD 7715-194E-9BE3-4AAC
 class ILegacyStations {
 public:
     /// Lets the concrete reader release its resources.

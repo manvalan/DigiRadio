@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F4E5-15FE-90BC-A13B
+// uses-cert: stamp-file GOLD 4681-891F-2DA9-6CB6
 /// @file
 /// Host tests of the status and fault registers of the BQ25896.
 
@@ -20,28 +20,28 @@ using power::InputPower;
 using power_test::RecordingI2cBus;
 
 /// Phase decoded from a status byte, with no fault.
-// uses-cert: stamp GOLD 2E3B-A212-D96B-2F3D
+// uses-cert: stamp GOLD 8636-42CA-A114-914A
 ChargePhase phaseOf(std::uint8_t reg0b)
 {
     return power::decodeStatus(power::ChargerByte{reg0b}, {}).phase;
 }
 
 /// Input state decoded from a status byte.
-// uses-cert: stamp GOLD 2A67-9FD8-554D-067A
+// uses-cert: stamp GOLD 55C3-00F1-644B-45F2
 InputPower inputOf(std::uint8_t reg0b)
 {
     return power::decodeStatus(power::ChargerByte{reg0b}, {}).input;
 }
 
 /// The faults of the byte.
-// uses-cert: stamp GOLD 795A-BC0D-2F2F-EC3E
+// uses-cert: stamp GOLD A0C1-C0B8-E9F9-5136
 power::FaultSet faultsOf(std::uint8_t byte)
 {
     return power::FaultSet{power::ChargerByte{byte}};
 }
 
 /// Expects that a refused read of the register gives its error.
-// uses-cert: stamp GOLD 48D2-81A7-18F9-0626
+// uses-cert: stamp GOLD 1B3D-37F0-A13A-D4C1
 void expectRefusedRead(power::ChargerRegister reg)
 {
     RecordingI2cBus bus;
@@ -53,7 +53,7 @@ void expectRefusedRead(power::ChargerRegister reg)
 }
 
 /// The byte of one answer of REG0C.
-// uses-cert: stamp GOLD B8E4-6960-8B63-36CD
+// uses-cert: stamp GOLD F2F6-EA73-B476-F191
 std::uint8_t byteOf(power::FaultSet faults)
 {
     return faults.raw().value();
@@ -61,7 +61,7 @@ std::uint8_t byteOf(power::FaultSet faults)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 5242-1981-1515-B6EE
+// uses-cert: stamp GOLD 13DA-820D-A506-7F94
 TEST(ChargerStatus, DecodesTheFourPhases)
 {
     EXPECT_EQ(phaseOf(power_test::kStatusNotCharging),
@@ -72,14 +72,14 @@ TEST(ChargerStatus, DecodesTheFourPhases)
     EXPECT_EQ(phaseOf(power_test::kStatusDone), ChargePhase::Done);
 }
 
-// uses-cert: stamp GOLD C217-5DD5-E64E-EB31
+// uses-cert: stamp GOLD 67E2-3110-2FB5-F013
 TEST(ChargerStatus, DecodesPowerGoodOnAndOff)
 {
     EXPECT_EQ(inputOf(power_test::kStatusFastPowerGood), InputPower::Good);
     EXPECT_EQ(inputOf(power_test::kStatusFastCharge), InputPower::NotGood);
 }
 
-// uses-cert: stamp GOLD BB7B-F15A-B500-7A39
+// uses-cert: stamp GOLD 56BB-0158-78BA-A57A
 TEST(ChargerStatus, IgnoresTheOtherStatusBits)
 {
     const auto status =
@@ -89,7 +89,7 @@ TEST(ChargerStatus, IgnoresTheOtherStatusBits)
     EXPECT_EQ(status.input, InputPower::NotGood);
 }
 
-// uses-cert: stamp GOLD 6C7E-6CC7-7306-F550
+// uses-cert: stamp GOLD 3FC3-E612-3E23-B7EE
 TEST(ChargerStatus, PassesBothFaultBytesThrough)
 {
     const auto status = power::decodeStatus(
@@ -100,7 +100,7 @@ TEST(ChargerStatus, PassesBothFaultBytesThrough)
     EXPECT_EQ(byteOf(status.faults.present), power_test::kMixedFaultByte);
 }
 
-// uses-cert: stamp GOLD 568A-0A54-CAC6-92EE
+// uses-cert: stamp GOLD FD62-B1E7-F0B2-0A63
 TEST(Bq25896Status, ReadsStatusAndFaultRegisters)
 {
     RecordingI2cBus bus;
@@ -115,7 +115,7 @@ TEST(Bq25896Status, ReadsStatusAndFaultRegisters)
     EXPECT_TRUE(bus.writes().empty());
 }
 
-// uses-cert: stamp GOLD 436C-7FF7-FD0F-564A
+// uses-cert: stamp GOLD D9DC-3DEC-74C2-F696
 TEST(Bq25896Status, ReadsTheFaultRegisterEveryTime)
 {
     RecordingI2cBus bus;
@@ -128,19 +128,19 @@ TEST(Bq25896Status, ReadsTheFaultRegisterEveryTime)
     EXPECT_EQ(byteOf(status->faults.present), power_test::kWatchdogFaultByte);
 }
 
-// uses-cert: stamp GOLD 8556-1D32-09A5-73F2
+// uses-cert: stamp GOLD 13F4-B6E5-BE13-3084
 TEST(Bq25896Status, UnreadableStatusRegisterGivesTheError)
 {
     expectRefusedRead(power::kRegStatus);
 }
 
-// uses-cert: stamp GOLD ADE9-6BFA-AAEA-8DF5
+// uses-cert: stamp GOLD C3CB-587A-74C2-C527
 TEST(Bq25896Status, UnreadableFaultRegisterGivesTheError)
 {
     expectRefusedRead(power::kRegFault);
 }
 
-// uses-cert: stamp GOLD 4D5B-EE5F-570A-B892
+// uses-cert: stamp GOLD BDC6-874F-9214-7C40
 TEST(Bq25896Status, AbsentChargerIsNeverADefaultStatus)
 {
     platform_test::FakeI2cBus bus;
@@ -150,7 +150,7 @@ TEST(Bq25896Status, AbsentChargerIsNeverADefaultStatus)
     EXPECT_EQ(status.error(), PlatformError::Nack);
 }
 
-// uses-cert: stamp GOLD 8305-C4C3-6F65-13E2
+// uses-cert: stamp GOLD 8304-3A1D-F471-EE86
 TEST(Bq25896Status, ReadsTheLatchedThenTheCurrentFaults)
 {
     RecordingI2cBus bus;
@@ -167,7 +167,7 @@ TEST(Bq25896Status, ReadsTheLatchedThenTheCurrentFaults)
 }
 
 /// REG0B bit 1 always reads 1 (p.44): a byte without it is not a BQ25896.
-// uses-cert: stamp GOLD 7FDA-1056-5523-43DB
+// uses-cert: stamp GOLD 3EA4-3348-4C0A-A33F
 TEST(Bq25896Status, AStatusByteWithoutItsFixedBitIsNeverAStatus)
 {
     RecordingI2cBus bus;
@@ -178,7 +178,7 @@ TEST(Bq25896Status, AStatusByteWithoutItsFixedBitIsNeverAStatus)
     EXPECT_EQ(status.error(), PlatformError::Driver);
 }
 
-// uses-cert: stamp GOLD 41E3-F16F-25E1-9C98
+// uses-cert: stamp GOLD 10A8-BFB2-3A5C-FA97
 TEST(Bq25896Status, NamesEverySourceOfVbusStat)
 {
     using power::ChargerByte;
@@ -196,7 +196,7 @@ TEST(Bq25896Status, NamesEverySourceOfVbusStat)
               InputSource::Other);
 }
 
-// uses-cert: stamp GOLD 9E9C-4D11-E7EF-79A0
+// uses-cert: stamp GOLD 4A2C-146D-6E10-6266
 TEST(Bq25896Status, TheStatusCarriesTheSource)
 {
     RecordingI2cBus bus;
@@ -207,7 +207,7 @@ TEST(Bq25896Status, TheStatusCarriesTheSource)
     EXPECT_EQ(status->source, power::InputSource::Adapter);
 }
 
-// uses-cert: stamp GOLD 9E0D-A906-9BFA-B576
+// uses-cert: stamp GOLD D51B-50CA-5E08-8589
 TEST(Bq25896Status, DecodesTheThermalAndInputLimits)
 {
     using power::ChargerByte;
@@ -231,7 +231,7 @@ TEST(Bq25896Status, DecodesTheThermalAndInputLimits)
               power::InputLimit::Current);
 }
 
-// uses-cert: stamp GOLD 48D8-9AAE-2E50-1494
+// uses-cert: stamp GOLD F299-A9DF-AFEF-FD17
 TEST(Bq25896Status, TheAdcReadsTheRegulation)
 {
     RecordingI2cBus bus;

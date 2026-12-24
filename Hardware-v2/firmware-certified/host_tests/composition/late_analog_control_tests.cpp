@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2D66-82B7-E54C-799A
+// uses-cert: stamp-file GOLD D2CC-C3EB-95EC-68B3
 /// @file
 /// Host tests of the analog control that the start attaches late.
 
@@ -14,10 +14,10 @@ namespace {
 constexpr core::Instant<core::ms> kNow{core::Delay<core::ms>{0}};
 
 /// A control that records the calls it gets and answers Ok.
-// uses-cert: stamp GOLD 2DED-BFD7-8260-880B
+// uses-cert: stamp GOLD 92BC-4908-A5B4-A128
 class RecordingControl final : public power::IAnalogControl {
 public:
-    // uses-cert: stamp GOLD 7483-CD31-0FF4-6CAE
+    // uses-cert: stamp GOLD CF28-5637-329F-C64F
     [[nodiscard]] platform::PlatformStatus turnOn(
         const platform::ExplicitCommand& /*command*/,
         core::Instant<core::ms> /*now*/) override
@@ -26,7 +26,7 @@ public:
         return {};
     }
 
-    // uses-cert: stamp GOLD B50C-C0F7-068C-1512
+    // uses-cert: stamp GOLD 05C5-411F-EFA5-EE3B
     [[nodiscard]] platform::PlatformStatus turnOff(
         const platform::ExplicitCommand& /*command*/) override
     {
@@ -34,7 +34,7 @@ public:
         return {};
     }
 
-    // uses-cert: stamp GOLD 9D51-18F6-F186-5E7A
+    // uses-cert: stamp GOLD 4F63-BA25-D041-509C
     [[nodiscard]] power::AnalogStatus state(
         core::Instant<core::ms> /*now*/) const override
     {
@@ -53,7 +53,7 @@ public:
 
 }  // namespace
 
-// uses-cert: stamp GOLD AB5A-2736-FDCD-45E9
+// uses-cert: stamp GOLD AE63-518D-3DFB-ADE9
 TEST(LateAnalogControl, RefusesPowerOnBeforeAttach)
 {
     power_test::FakeAnalogPreference preference;
@@ -63,7 +63,7 @@ TEST(LateAnalogControl, RefusesPowerOnBeforeAttach)
     EXPECT_EQ(status.error(), platform::PlatformError::NotPowered);
 }
 
-// uses-cert: stamp GOLD 4CD7-4F35-D1F9-382D
+// uses-cert: stamp GOLD 327E-EB5E-7CEF-251D
 TEST(LateAnalogControl, PowerOffBeforeAttachIsAlreadyDone)
 {
     power_test::FakeAnalogPreference preference;
@@ -71,7 +71,7 @@ TEST(LateAnalogControl, PowerOffBeforeAttachIsAlreadyDone)
     EXPECT_TRUE(control.turnOff(power_test::command()).has_value());
 }
 
-// uses-cert: stamp GOLD D24F-7B9B-FBEF-C166
+// uses-cert: stamp GOLD 8458-4759-1A7A-5462
 TEST(LateAnalogControl, StateBeforeAttachIsOffWithTheStoredPreference)
 {
     power_test::FakeAnalogPreference preference;
@@ -83,7 +83,7 @@ TEST(LateAnalogControl, StateBeforeAttachIsOffWithTheStoredPreference)
     EXPECT_EQ(status.autoPreference, power::AutoPreference::On);
 }
 
-// uses-cert: stamp GOLD D37A-45DA-BE28-51D0
+// uses-cert: stamp GOLD 4319-1400-1DC2-C128
 TEST(LateAnalogControl, GoesToTheAttachedControl)
 {
     power_test::FakeAnalogPreference preference;

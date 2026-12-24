@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8B1E-28BE-F22D-6AA9
+// uses-cert: stamp-file GOLD DF8B-5B46-D193-7D2C
 /// @file
 /// From the published scan data to the views.
 
@@ -15,7 +15,7 @@ namespace radio_api {
 namespace {
 
 /// A published FM station as the port answers it.
-// uses-cert: stamp GOLD 6ECC-2B97-F70D-83E1
+// uses-cert: stamp GOLD 492D-B17F-BA6D-0C8E
 api::FmStationHit fmHitOf(const radio::FoundFm& station)
 {
     return {.frequency = station.frequency.frequency(),
@@ -25,7 +25,7 @@ api::FmStationHit fmHitOf(const radio::FoundFm& station)
 }
 
 /// Where a published DAB service is.
-// uses-cert: stamp GOLD F967-5308-D1F8-8551
+// uses-cert: stamp GOLD 4A2B-900E-5BB1-318F
 api::DabAddress addressOf(const radio::FoundDab& service)
 {
     return {api::DabChannelNumber{service.channel.index().value()},
@@ -34,7 +34,7 @@ api::DabAddress addressOf(const radio::FoundDab& service)
 }
 
 /// A published DAB service as the port answers it.
-// uses-cert: stamp GOLD 53B7-DED2-2C3D-8CFB
+// uses-cert: stamp GOLD BFCA-3AC9-7B2D-4297
 api::DabStationHit dabHitOf(const radio::FoundDab& service)
 {
     return {.frequency = service.channel.frequency(),
@@ -44,7 +44,7 @@ api::DabStationHit dabHitOf(const radio::FoundDab& service)
 }
 
 /// A point of the spectrum as the port answers it.
-// uses-cert: stamp GOLD 77EF-3685-30D8-49AF
+// uses-cert: stamp GOLD 94AC-61EF-4EA9-AEEF
 api::SpectrumPoint pointViewOf(const radio::SpectrumPoint& point)
 {
     api::SpectrumPoint view{.frequency = point.frequency,
@@ -60,7 +60,7 @@ api::SpectrumPoint pointViewOf(const radio::SpectrumPoint& point)
 
 /// Every entry a copy function gives, mapped.
 template <typename View, typename Entry, typename Copy, typename Map>
-// uses-cert: stamp GOLD 634C-1A12-275C-752D
+// uses-cert: stamp GOLD 5F78-7B17-493C-EF12
 std::vector<View> collect(Copy copy, Map map)
 {
     std::array<std::optional<Entry>, kScanCopyChunk> chunk{};
@@ -76,7 +76,7 @@ std::vector<View> collect(Copy copy, Map map)
 }
 
 /// The state member of a published state.
-// uses-cert: stamp GOLD 6179-F521-5317-3FC8
+// uses-cert: stamp GOLD 8D8B-02FD-9851-8E74
 api::SpectrumState stateOf(radio::ScanState state) noexcept
 {
     switch (state) {
@@ -92,7 +92,7 @@ api::SpectrumState stateOf(radio::ScanState state) noexcept
 }
 
 /// The band member.
-// uses-cert: stamp GOLD 2E73-81EE-9E88-2F93
+// uses-cert: stamp GOLD 9F01-410A-FFAA-A4A0
 api::TunerBand bandOf(radio::Band band) noexcept
 {
     return band == radio::Band::Dab ? api::TunerBand::Dab
@@ -100,7 +100,7 @@ api::TunerBand bandOf(radio::Band band) noexcept
 }
 
 /// Puts the FM station found in the outcome.
-// uses-cert: stamp GOLD 2687-3DE0-A9BA-FD12
+// uses-cert: stamp GOLD 4F09-0CE6-2699-166A
 void addFm(const radio::IScanSource& source, std::size_t place,
            api::ScanOutcome& outcome)
 {
@@ -115,7 +115,7 @@ void addFm(const radio::IScanSource& source, std::size_t place,
 }
 
 /// Puts the DAB service found in the outcome.
-// uses-cert: stamp GOLD 1E05-AE18-BE95-0FF4
+// uses-cert: stamp GOLD 58AE-676A-3E96-354A
 void addDab(const radio::IScanSource& source, std::size_t place,
             api::ScanOutcome& outcome)
 {
@@ -132,7 +132,7 @@ void addDab(const radio::IScanSource& source, std::size_t place,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 1CB3-DA97-BDCF-075A
+// uses-cert: stamp GOLD D151-3605-62F5-743D
 std::vector<api::FmStationHit> fmHitsOf(const radio::IScanSource& source)
 {
     return collect<api::FmStationHit, radio::FoundFm>(
@@ -140,7 +140,7 @@ std::vector<api::FmStationHit> fmHitsOf(const radio::IScanSource& source)
         fmHitOf);
 }
 
-// uses-cert: stamp GOLD 9520-6136-3B0C-DCCD
+// uses-cert: stamp GOLD 2B02-2B9F-409A-0996
 std::vector<api::DabStationHit> dabHitsOf(const radio::IScanSource& source)
 {
     return collect<api::DabStationHit, radio::FoundDab>(
@@ -150,7 +150,7 @@ std::vector<api::DabStationHit> dabHitsOf(const radio::IScanSource& source)
         dabHitOf);
 }
 
-// uses-cert: stamp GOLD D493-A53D-E83C-AA3A
+// uses-cert: stamp GOLD F6EE-FB7C-3639-B340
 api::SpectrumView spectrumViewOf(const radio::IScanSource& source)
 {
     const radio::ScanReport report = source.report();
@@ -167,7 +167,7 @@ api::SpectrumView spectrumViewOf(const radio::IScanSource& source)
                 pointViewOf)};
 }
 
-// uses-cert: stamp GOLD BA21-DD49-71C6-8921
+// uses-cert: stamp GOLD 63CB-8F68-B7C7-D4BB
 api::ScanOutcome outcomeOf(const radio::IScanSource& source,
                            const radio::ScanReport& report)
 {

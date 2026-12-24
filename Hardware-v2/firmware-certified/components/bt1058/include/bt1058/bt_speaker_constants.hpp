@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C7EF-BD28-8B6C-8037
+// uses-cert: stamp-file GOLD B9FC-F31A-E726-0C03
 /// @file
 /// Values of the search of the speakers of the BT1058: the lines, as
 /// measured on the modules V2.1.0 and V2.1.2, and the limits.

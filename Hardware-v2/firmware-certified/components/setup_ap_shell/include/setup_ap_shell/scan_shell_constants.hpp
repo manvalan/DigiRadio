@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8A22-70C4-E7BF-EF78
+// uses-cert: stamp-file GOLD 3D04-844F-4C82-A293
 /// @file
 /// Values of the scan through ESP-IDF.
 #pragma once

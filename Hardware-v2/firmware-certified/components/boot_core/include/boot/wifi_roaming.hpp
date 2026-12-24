@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A02F-12D5-3829-B8E2
+// uses-cert: stamp-file GOLD 9E4A-E9BA-70BD-9452
 /// @file
 /// Interfaces the roaming needs from the Wi-Fi station and from the update.
 #pragma once
@@ -13,7 +13,7 @@
 namespace boot {
 
 /// The Wi-Fi station seen by the roaming: link, scan and move.
-// uses-cert: stamp GOLD 2007-38C3-2C78-49E9
+// uses-cert: stamp GOLD D56F-ECAA-7AAD-823C
 class IWifiRoaming {
 public:
     /// Lets the concrete station release its resources.
@@ -37,7 +37,7 @@ public:
 };
 
 /// Tells whether a firmware update is being received.
-// uses-cert: stamp GOLD E382-04B3-A792-B937
+// uses-cert: stamp GOLD E9DF-D95D-E8BD-EF1B
 class IOtaState {
 public:
     /// Lets the concrete source release its resources.

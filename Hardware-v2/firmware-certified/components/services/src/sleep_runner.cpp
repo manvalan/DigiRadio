@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3EA1-9B59-E884-4611
+// uses-cert: stamp-file GOLD 6D23-A0AF-7021-D4BB
 /// @file
 /// The state machine of the sleep.
 
@@ -8,13 +8,13 @@
 
 namespace svc {
 
-// uses-cert: stamp GOLD DE60-7DD7-6E36-9D78
+// uses-cert: stamp GOLD 9762-3BC0-2BF8-BF72
 SleepRunner::SleepRunner(ISleepInbox& inbox, SleepOutput& output) noexcept
     : inbox_(inbox), output_(output)
 {
 }
 
-// uses-cert: stamp GOLD 7B7E-04DE-415F-A9C3
+// uses-cert: stamp GOLD 16AA-03F6-17CE-0BBC
 void SleepRunner::tick(core::Instant<core::ms> now)
 {
     if (const auto asked = inbox_.take()) {
@@ -25,7 +25,7 @@ void SleepRunner::tick(core::Instant<core::ms> now)
     publish(now);
 }
 
-// uses-cert: stamp GOLD 9935-1B04-EDE4-29BA
+// uses-cert: stamp GOLD 5C95-CAD5-D9C3-1BE5
 void SleepRunner::accept(const SleepRequest& asked,
                          core::Instant<core::ms> now)
 {
@@ -41,7 +41,7 @@ void SleepRunner::accept(const SleepRequest& asked,
     }
 }
 
-// uses-cert: stamp GOLD AD41-BB92-51D8-78E1
+// uses-cert: stamp GOLD 5B23-EF6F-3C37-6990
 void SleepRunner::start(SleepMinutes length, core::Instant<core::ms> now)
 {
     timer_.start(length, now);
@@ -50,7 +50,7 @@ void SleepRunner::start(SleepMinutes length, core::Instant<core::ms> now)
     phase_ = untouched ? SleepPhase::Running : SleepPhase::Resuming;
 }
 
-// uses-cert: stamp GOLD 433E-8DB1-1894-F9B4
+// uses-cert: stamp GOLD 3C22-C63E-3FC1-AB26
 void SleepRunner::cancel()
 {
     if (phase_ == SleepPhase::Standby) {
@@ -62,7 +62,7 @@ void SleepRunner::cancel()
     phase_ = untouched ? SleepPhase::Idle : SleepPhase::Resuming;
 }
 
-// uses-cert: stamp GOLD ED61-461F-0F77-C8F6
+// uses-cert: stamp GOLD E6C2-2526-C64B-DB3F
 void SleepRunner::wake()
 {
     if (phase_ == SleepPhase::Standby || phase_ == SleepPhase::Silencing) {
@@ -70,7 +70,7 @@ void SleepRunner::wake()
     }
 }
 
-// uses-cert: stamp GOLD 3D60-F664-C722-0580
+// uses-cert: stamp GOLD 7013-C44E-84B9-2CFE
 void SleepRunner::advance(core::Instant<core::ms> now)
 {
     const SleepStep step = timer_.tick(now);
@@ -88,7 +88,7 @@ void SleepRunner::advance(core::Instant<core::ms> now)
     }
 }
 
-// uses-cert: stamp GOLD 8EB3-42FF-366E-A66C
+// uses-cert: stamp GOLD 1A94-9E15-B97C-709C
 void SleepRunner::pursue()
 {
     if (phase_ == SleepPhase::Silencing) {
@@ -100,7 +100,7 @@ void SleepRunner::pursue()
     }
 }
 
-// uses-cert: stamp GOLD 4A93-5547-5D09-3D6D
+// uses-cert: stamp GOLD 25D0-866F-89C9-9896
 void SleepRunner::settle()
 {
     const auto outcome = output_.silence();
@@ -112,7 +112,7 @@ void SleepRunner::settle()
                                                   : SleepPhase::Idle;
 }
 
-// uses-cert: stamp GOLD 8422-E4E6-AB77-CF1D
+// uses-cert: stamp GOLD 6845-335E-1EA6-DBE4
 void SleepRunner::rouse()
 {
     if (!output_.resume()) {
@@ -122,7 +122,7 @@ void SleepRunner::rouse()
     phase_ = timer_.active() ? SleepPhase::Running : SleepPhase::Idle;
 }
 
-// uses-cert: stamp GOLD 8EF5-2EC5-2B7B-734E
+// uses-cert: stamp GOLD 94E2-D9FA-1DE9-E339
 void SleepRunner::publish(core::Instant<core::ms> now)
 {
     const auto left =

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B0CF-4218-1010-C154
+// uses-cert: stamp-file GOLD 4BED-D3CA-DE66-7975
 /// @file
 /// Status, error codes and texts of the boot endpoint answers.
 
@@ -17,7 +17,7 @@ namespace boot {
 namespace {
 
 /// Status, error code and text of one failure.
-// uses-cert: stamp GOLD FE54-D151-CB18-888F
+// uses-cert: stamp GOLD 235E-B8B7-B442-FB9E
 struct FailureText {
     HttpStatus status;
     std::string_view code;
@@ -50,7 +50,7 @@ constexpr auto kFailureTexts = std::to_array<FailureText>({
 });
 
 /// The status and texts of one failure.
-// uses-cert: stamp GOLD 4A34-3604-84D3-9A90
+// uses-cert: stamp GOLD 6588-EE7F-5F5F-1A1B
 const FailureText& textOf(EndpointFailure failure)
 {
     return kFailureTexts[static_cast<std::size_t>(failure)];
@@ -58,7 +58,7 @@ const FailureText& textOf(EndpointFailure failure)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 2874-93E1-E4A7-49B0
+// uses-cert: stamp GOLD C6FA-5CFF-466B-C934
 HttpResponse failureResponse(EndpointFailure failure)
 {
     const FailureText& text = textOf(failure);
@@ -68,7 +68,7 @@ HttpResponse failureResponse(EndpointFailure failure)
     return HttpResponse{text.status, json.str()};
 }
 
-// uses-cert: stamp GOLD 4763-FA9D-7C6F-00E5
+// uses-cert: stamp GOLD DD2F-3B2A-5262-95B2
 HttpResponse restartingResponse()
 {
     JsonObjectBuilder json;
@@ -76,7 +76,7 @@ HttpResponse restartingResponse()
     return HttpResponse{HttpStatus::Ok, json.str()};
 }
 
-// uses-cert: stamp GOLD C9B2-2C0C-E8C8-B995
+// uses-cert: stamp GOLD 1A9D-FA23-82F3-5BC0
 HttpResponse otaStoredResponse(core::Delay<core::s> after)
 {
     JsonObjectBuilder json;
@@ -86,7 +86,7 @@ HttpResponse otaStoredResponse(core::Delay<core::s> after)
     return HttpResponse{HttpStatus::Ok, json.str()};
 }
 
-// uses-cert: stamp GOLD 16C5-DDAB-7A56-1BFB
+// uses-cert: stamp GOLD 3E49-D97F-F96F-63FD
 HttpResponse otaFailureResponse(EndpointFailure failure)
 {
     const FailureText& text = textOf(failure);
@@ -95,7 +95,7 @@ HttpResponse otaFailureResponse(EndpointFailure failure)
     return HttpResponse{text.status, json.str()};
 }
 
-// uses-cert: stamp GOLD 857B-F98B-DA8A-7802
+// uses-cert: stamp GOLD F0DC-83F3-7E84-B198
 HttpResponse notServedResponse()
 {
     return HttpResponse{HttpStatus::NotFound, {}};

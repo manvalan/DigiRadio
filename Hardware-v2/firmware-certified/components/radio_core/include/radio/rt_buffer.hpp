@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 66B8-B52E-32FE-F2AA
+// uses-cert: stamp-file GOLD 90A1-D556-30B1-14F4
 /// @file
 /// The segments of a RadioText being received.
 #pragma once
@@ -14,7 +14,7 @@
 namespace radio {
 
 /// One segment as read from a group.
-// uses-cert: stamp GOLD 53D8-E0F7-39B0-E660
+// uses-cert: stamp GOLD 5F38-184D-D94F-0041
 struct RtSegment {
     /// Its address.
     std::size_t index = 0;
@@ -30,7 +30,7 @@ struct RtSegment {
 [[nodiscard]] RtSegment segmentOf(const RdsGroup& group) noexcept;
 
 /// The text so far. A corrected segment waits for a second equal read.
-// uses-cert: stamp GOLD C376-6AB4-EEDA-9AD6
+// uses-cert: stamp GOLD CB72-1C52-ADA5-650A
 class RtBuffer {
 public:
     /// Takes a segment, unless its blocks cannot be used.

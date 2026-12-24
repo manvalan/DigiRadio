@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9163-073C-7DAF-9B63
+// uses-cert: stamp-file GOLD 3F2E-4944-0339-2CEF
 /// @file
 /// Host tests of the buffers of the slideshow.
 
@@ -11,10 +11,10 @@
 namespace {
 
 /// A heap that stops after some blocks.
-// uses-cert: stamp GOLD CDE9-654C-22B1-C9AF
+// uses-cert: stamp GOLD D705-FD1E-9A77-C890
 class CountingHeap final : public radio_shell::IPsramHeap {
 public:
-    // uses-cert: stamp GOLD D74C-910F-1CE1-8907
+    // uses-cert: stamp GOLD 8AB1-C7BB-4CE5-5E3B
     [[nodiscard]] std::span<std::byte> allocate(
         core::Size<core::bytes> size) override
     {
@@ -25,7 +25,7 @@ public:
         return blocks.back();
     }
 
-    // uses-cert: stamp GOLD B070-7C96-A29E-613B
+    // uses-cert: stamp GOLD F91F-9A3C-32FF-BF64
     void release(std::span<std::byte>) override { ++released; }
 
     std::size_t limit{radio::kSlideSlots};
@@ -33,7 +33,7 @@ public:
     std::vector<std::vector<std::byte>> blocks{};
 };
 
-// uses-cert: stamp GOLD 9BBB-426F-3DAC-57FD
+// uses-cert: stamp GOLD A59B-C403-F507-4D8F
 TEST(SlideMemoryPsram, AllocatesThreeSlotsOnce)
 {
     CountingHeap heap;
@@ -47,7 +47,7 @@ TEST(SlideMemoryPsram, AllocatesThreeSlotsOnce)
     }
 }
 
-// uses-cert: stamp GOLD BA0B-C464-BF2F-EC5C
+// uses-cert: stamp GOLD 817D-3970-B88C-446A
 TEST(SlideMemoryPsram, KeepsNothingWhenABlockIsMissing)
 {
     CountingHeap heap;

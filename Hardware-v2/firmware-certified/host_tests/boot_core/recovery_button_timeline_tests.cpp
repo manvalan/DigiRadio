@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0CF7-C14F-73E2-AF5D
+// uses-cert: stamp-file GOLD CC7E-BEDE-E919-64BE
 /// @file
 /// Host tests of the timeline that reads the BOOT button in the recovery
 /// window.
@@ -23,34 +23,34 @@ constexpr core::Delay<core::ms> kThirdSample =
 }  // namespace
 
 /// Fixture with a timeline built from the boot constants.
-// uses-cert: stamp GOLD 584E-B7B8-C874-5C87
+// uses-cert: stamp GOLD C099-5C57-57AF-B328
 class RecoveryButtonTimelineTest : public ::testing::Test {
 protected:
     boot::RecoveryButtonTimeline timeline_{boot::kRecoveryWindow,
                                            boot::kRecoveryHold};
 
     /// Samples the button pressed at the given uptime.
-    // uses-cert: stamp GOLD 0E1D-4761-9585-A47F
+    // uses-cert: stamp GOLD 67B7-ED82-F9D1-DCD4
     void pressAt(core::Delay<core::ms> elapsed)
     {
         timeline_.sample(elapsed, boot::ButtonLevel::Pressed);
     }
 
     /// Samples the button released at the given uptime.
-    // uses-cert: stamp GOLD AFAA-C7B8-14FE-1A6B
+    // uses-cert: stamp GOLD 9189-8223-3B85-9E34
     void releaseAt(core::Delay<core::ms> elapsed)
     {
         timeline_.sample(elapsed, boot::ButtonLevel::Released);
     }
 };
 
-// uses-cert: stamp GOLD 0E1B-3CBA-F992-2C44
+// uses-cert: stamp GOLD 5664-CC27-6451-80FA
 TEST_F(RecoveryButtonTimelineTest, WaitsBeforeAnyPress)
 {
     EXPECT_EQ(timeline_.action(), boot::ButtonAction::Waiting);
 }
 
-// uses-cert: stamp GOLD 4B1A-1536-5FE9-1E65
+// uses-cert: stamp GOLD 89B0-8023-E74E-2416
 TEST_F(RecoveryButtonTimelineTest, ShortPressStaysWaiting)
 {
     pressAt(core::Delay<core::ms>{0});
@@ -59,7 +59,7 @@ TEST_F(RecoveryButtonTimelineTest, ShortPressStaysWaiting)
     EXPECT_EQ(timeline_.action(), boot::ButtonAction::Waiting);
 }
 
-// uses-cert: stamp GOLD 2C73-BF47-21DD-5BC0
+// uses-cert: stamp GOLD FE9B-DD74-A086-87D1
 TEST_F(RecoveryButtonTimelineTest, HoldOneMillisecondShortIsStillWaiting)
 {
     pressAt(core::Delay<core::ms>{0});
@@ -67,7 +67,7 @@ TEST_F(RecoveryButtonTimelineTest, HoldOneMillisecondShortIsStillWaiting)
     EXPECT_EQ(timeline_.action(), boot::ButtonAction::Waiting);
 }
 
-// uses-cert: stamp GOLD D981-CF44-8C32-31A2
+// uses-cert: stamp GOLD 7298-9F6A-26AC-E484
 TEST_F(RecoveryButtonTimelineTest, HoldExactlyCompletesToSafe)
 {
     pressAt(core::Delay<core::ms>{0});
@@ -75,7 +75,7 @@ TEST_F(RecoveryButtonTimelineTest, HoldExactlyCompletesToSafe)
     EXPECT_EQ(timeline_.action(), boot::ButtonAction::GoToSafe);
 }
 
-// uses-cert: stamp GOLD 2CB5-61B3-0CA1-E45A
+// uses-cert: stamp GOLD 64AA-A8A0-213C-5341
 TEST_F(RecoveryButtonTimelineTest, HoldOneMillisecondPastCompletesToSafe)
 {
     pressAt(core::Delay<core::ms>{0});
@@ -83,7 +83,7 @@ TEST_F(RecoveryButtonTimelineTest, HoldOneMillisecondPastCompletesToSafe)
     EXPECT_EQ(timeline_.action(), boot::ButtonAction::GoToSafe);
 }
 
-// uses-cert: stamp GOLD 8C72-95DE-18A1-247C
+// uses-cert: stamp GOLD F585-49ED-BF85-C55F
 TEST_F(RecoveryButtonTimelineTest, PressStartedAfterWindowIsIgnored)
 {
     pressAt(boot::kRecoveryWindow);
@@ -91,7 +91,7 @@ TEST_F(RecoveryButtonTimelineTest, PressStartedAfterWindowIsIgnored)
     EXPECT_EQ(timeline_.action(), boot::ButtonAction::None);
 }
 
-// uses-cert: stamp GOLD 9463-531D-207B-809D
+// uses-cert: stamp GOLD DEAE-F297-AC8C-E774
 TEST_F(RecoveryButtonTimelineTest, PressStartedOneMillisecondBeforeWindowEnd)
 {
     pressAt(boot::kRecoveryWindow - core::Delay<core::ms>{1});
@@ -100,14 +100,14 @@ TEST_F(RecoveryButtonTimelineTest, PressStartedOneMillisecondBeforeWindowEnd)
     EXPECT_EQ(timeline_.action(), boot::ButtonAction::GoToSafe);
 }
 
-// uses-cert: stamp GOLD 542C-0C3F-9461-5A47
+// uses-cert: stamp GOLD E88A-CCC1-EE7E-1254
 TEST_F(RecoveryButtonTimelineTest, WindowWithoutPressExpiresToNone)
 {
     releaseAt(boot::kRecoveryWindow);
     EXPECT_EQ(timeline_.action(), boot::ButtonAction::None);
 }
 
-// uses-cert: stamp GOLD D8BB-2338-5E98-3F32
+// uses-cert: stamp GOLD B4FF-CDF7-5608-504B
 TEST_F(RecoveryButtonTimelineTest, BounceShorterThanDebounceKeepsHold)
 {
     pressAt(core::Delay<core::ms>{0});
@@ -117,7 +117,7 @@ TEST_F(RecoveryButtonTimelineTest, BounceShorterThanDebounceKeepsHold)
     EXPECT_EQ(timeline_.action(), boot::ButtonAction::GoToSafe);
 }
 
-// uses-cert: stamp GOLD DBE9-0257-0384-349C
+// uses-cert: stamp GOLD 0D85-8B74-D8F9-392C
 TEST_F(RecoveryButtonTimelineTest, ConfirmedReleaseRestartsTheHold)
 {
     pressAt(core::Delay<core::ms>{0});
@@ -130,7 +130,7 @@ TEST_F(RecoveryButtonTimelineTest, ConfirmedReleaseRestartsTheHold)
     EXPECT_EQ(timeline_.action(), boot::ButtonAction::GoToSafe);
 }
 
-// uses-cert: stamp GOLD D468-7424-4AD3-F0C2
+// uses-cert: stamp GOLD 3788-EA4B-37D7-DA4F
 TEST_F(RecoveryButtonTimelineTest, CompletedDecisionStaysGoToSafe)
 {
     pressAt(core::Delay<core::ms>{0});
@@ -140,7 +140,7 @@ TEST_F(RecoveryButtonTimelineTest, CompletedDecisionStaysGoToSafe)
     EXPECT_EQ(timeline_.action(), boot::ButtonAction::GoToSafe);
 }
 
-// uses-cert: stamp GOLD ED64-24BA-E48E-253E
+// uses-cert: stamp GOLD 6F54-5701-07D6-9BF4
 TEST_F(RecoveryButtonTimelineTest, ResetRestartsTheTimeline)
 {
     pressAt(core::Delay<core::ms>{0});
@@ -152,7 +152,7 @@ TEST_F(RecoveryButtonTimelineTest, ResetRestartsTheTimeline)
     EXPECT_EQ(timeline_.action(), boot::ButtonAction::GoToSafe);
 }
 
-// uses-cert: stamp GOLD F2DE-8937-FA9E-BFDC
+// uses-cert: stamp GOLD B1B0-3D97-0244-0569
 TEST_F(RecoveryButtonTimelineTest, HoldOfNinePointNineSecondsIsStillWaiting)
 {
     pressAt(core::Delay<core::ms>{0});
@@ -160,7 +160,7 @@ TEST_F(RecoveryButtonTimelineTest, HoldOfNinePointNineSecondsIsStillWaiting)
     EXPECT_EQ(timeline_.action(), boot::ButtonAction::Waiting);
 }
 
-// uses-cert: stamp GOLD 3351-BB5D-0EBF-4549
+// uses-cert: stamp GOLD 80D5-2002-0528-F35E
 TEST_F(RecoveryButtonTimelineTest, HoldOfTenSecondsCompletesToSafe)
 {
     pressAt(core::Delay<core::ms>{0});

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 80B0-952F-F935-5D38
+// uses-cert: stamp-file GOLD BF8C-071B-DE64-5ABD
 /// @file
 /// The JSON of the last power report.
 #include "power/power_health.hpp"
@@ -44,7 +44,7 @@ constexpr auto kSourceWords =
 
 /// The word of a value, from the table in the order of its type.
 template <typename Value, std::size_t Size>
-// uses-cert: stamp GOLD BDA9-277D-97EB-8340
+// uses-cert: stamp GOLD 2FD7-6F4B-A4DD-DD6D
 std::string_view wordOf(
     const std::array<std::string_view, Size>& words, Value value) noexcept
 {
@@ -52,7 +52,7 @@ std::string_view wordOf(
 }
 
 /// The byte as "0x" and two digits.
-// uses-cert: stamp GOLD FF7D-410E-57CF-853A
+// uses-cert: stamp GOLD EB4A-6821-8858-1905
 std::string hexOf(ChargerByte byte)
 {
     std::string text{kHexPrefix};
@@ -62,7 +62,7 @@ std::string hexOf(ChargerByte byte)
 }
 
 /// The declaration, the charge and why it is held.
-// uses-cert: stamp GOLD 87F6-D5C5-21D2-B19A
+// uses-cert: stamp GOLD C145-28DD-DE58-775F
 void addCharge(boot::JsonObjectBuilder& json, const PowerReport& report)
 {
     json.addText("battery_fitted",
@@ -74,7 +74,7 @@ void addCharge(boot::JsonObjectBuilder& json, const PowerReport& report)
 }
 
 /// The present faults and the input; null for what was not read.
-// uses-cert: stamp GOLD FEE7-502B-4364-96DB
+// uses-cert: stamp GOLD A984-1314-EBD4-B79F
 void addCharger(boot::JsonObjectBuilder& json,
                 const std::optional<ChargerReading>& reading)
 {
@@ -92,7 +92,7 @@ void addCharger(boot::JsonObjectBuilder& json,
 }
 
 /// Charge and voltage of the cell; null without a gauge that was read.
-// uses-cert: stamp GOLD C3C0-614E-7E40-6CFD
+// uses-cert: stamp GOLD 4811-007E-8AA5-EE0D
 void addLevel(boot::JsonObjectBuilder& json,
               const std::optional<BatteryLevel>& level)
 {
@@ -108,7 +108,7 @@ void addLevel(boot::JsonObjectBuilder& json,
 }
 
 /// The low battery, and whether it holds the analog domain off.
-// uses-cert: stamp GOLD 51E8-A125-1589-84F6
+// uses-cert: stamp GOLD D984-C4A1-7078-3356
 void addBattery(boot::JsonObjectBuilder& json, BatteryState state)
 {
     json.addText("battery", wordOf(kBatteryWords, state));
@@ -117,7 +117,7 @@ void addBattery(boot::JsonObjectBuilder& json, BatteryState state)
 }
 
 /// The stored automatic power-on; null while no preference is bound.
-// uses-cert: stamp GOLD 4DC4-9D30-1B4B-AFB0
+// uses-cert: stamp GOLD 866B-6DC0-D6F2-DB1B
 void addPreference(boot::JsonObjectBuilder& json,
                    const IAnalogPreference* preference)
 {
@@ -131,13 +131,13 @@ void addPreference(boot::JsonObjectBuilder& json,
 
 }  // namespace
 
-// uses-cert: stamp GOLD D335-4643-03CF-66C7
+// uses-cert: stamp GOLD FC3E-1A9B-28A7-EE20
 boot::SectionName PowerHealth::name() const
 {
     return boot::SectionName::fixed(kPowerSectionName);
 }
 
-// uses-cert: stamp GOLD DBBE-92FF-6A2F-7296
+// uses-cert: stamp GOLD 6B5C-2BD4-56EA-0E07
 std::optional<boot::SectionValue> PowerHealth::renderValue() const
 {
     const auto report = cell_.report();
@@ -154,13 +154,13 @@ std::optional<boot::SectionValue> PowerHealth::renderValue() const
     return boot::sectionValueOrNone(json.str());
 }
 
-// uses-cert: stamp GOLD 95ED-5C62-C34B-2EAA
+// uses-cert: stamp GOLD 9426-68F6-F954-E377
 PowerStatusCell& PowerHealth::cell() noexcept
 {
     return cell_;
 }
 
-// uses-cert: stamp GOLD D580-E54C-5AA7-5825
+// uses-cert: stamp GOLD B95E-E68A-FD63-1029
 void PowerHealth::bindPreference(const IAnalogPreference& preference) noexcept
 {
     preference_ = &preference;

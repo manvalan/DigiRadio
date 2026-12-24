@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A00F-C3A2-EBF6-C2FB
+// uses-cert: stamp-file GOLD 9043-2E69-346D-B2CE
 /// @file
 /// Values of the tests of the U3 addresses, commands and limits. This file
 /// holds values only.

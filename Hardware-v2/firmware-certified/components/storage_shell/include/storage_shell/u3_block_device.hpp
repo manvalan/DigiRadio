@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3D8E-5A8D-D4DE-0F0B
+// uses-cert: stamp-file GOLD 0A1B-DC97-6CB3-B959
 /// @file
 /// The esp_blockdev of U3 that esp_littlefs mounts. Target only.
 #pragma once
@@ -11,14 +11,14 @@ namespace storage_shell {
 
 /// An esp_blockdev whose read, write and erase are U3BlockOps. It has no
 /// release: the composition owns it for as long as the firmware runs.
-// uses-cert: stamp GOLD 1975-0FEE-A00B-5C7E
+// uses-cert: stamp GOLD CF48-BC82-FB00-596D
 class U3BlockDevice {
 public:
     /// The operations must outlive the device.
     explicit U3BlockDevice(U3BlockOps& ops) noexcept;
 
     /// The handle esp_littlefs takes in conf.blockdev.
-    // uses-cert: stamp GOLD ADC7-3D4A-DCD2-ADB6
+    // uses-cert: stamp GOLD 2185-4745-0462-4621
     [[nodiscard]] esp_blockdev_handle_t blockdev() noexcept { return &device_; }
 
     /// A copy would hand esp_littlefs a second device on the same part.

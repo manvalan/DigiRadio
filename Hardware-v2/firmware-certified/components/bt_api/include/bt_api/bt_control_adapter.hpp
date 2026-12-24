@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3FCB-3DE2-220F-FA72
+// uses-cert: stamp-file GOLD FEF2-6F78-007D-0D1A
 /// @file
 /// The commands of the API over the mailboxes of the module.
 #pragma once
@@ -13,7 +13,7 @@ namespace bt_api {
 
 /// Leaves requests and answers at once: pairing Start and disconnect; the
 /// other commands are not offered.
-// uses-cert: stamp GOLD EEE5-F59A-F977-7A06
+// uses-cert: stamp GOLD E39F-5FF3-AC24-CFE9
 class BtControlAdapter final : public api::IBluetoothControl {
 public:
     /// Uses the mailboxes and the status, which outlive the adapter.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 335D-604F-3579-2986
+// uses-cert: stamp-file GOLD 0129-E2C7-099F-BE32
 /// @file
 /// Reading of the firmware version of the BT1058.
 
@@ -16,7 +16,7 @@ namespace bt1058 {
 namespace {
 
 /// The text of a known version and its name.
-// uses-cert: stamp GOLD 2598-5A61-0B2C-4FE5
+// uses-cert: stamp GOLD A51A-FED0-95D7-B83C
 struct NamedVersion {
     std::string_view text;
     KnownFirmware firmware;
@@ -28,7 +28,7 @@ constexpr auto kKnown = std::to_array<NamedVersion>({
 });
 
 /// The second field of the +VER text; empty when there is none.
-// uses-cert: stamp GOLD 576C-DD1E-7AF3-6DFF
+// uses-cert: stamp GOLD F563-8BDA-5D15-3D47
 std::string_view versionField(std::string_view text) noexcept
 {
     const std::size_t first = text.find(kBtVersionSeparator);
@@ -41,7 +41,7 @@ std::string_view versionField(std::string_view text) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 80A2-3734-EBC7-6F40
+// uses-cert: stamp GOLD C61F-F622-5F09-ACA4
 ModuleFirmware parseModuleFirmware(std::string_view version)
 {
     const auto known =
@@ -53,7 +53,7 @@ ModuleFirmware parseModuleFirmware(std::string_view version)
         std::string(version.substr(0, kBtVersionTextMax))};
 }
 
-// uses-cert: stamp GOLD AAD8-37D8-7E9F-300E
+// uses-cert: stamp GOLD B6D4-4308-2C9D-31DE
 std::span<const RoleCommand> roleCommands(
     const ModuleFirmware& firmware) noexcept
 {

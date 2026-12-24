@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0627-0E08-A14B-01EE
+// uses-cert: stamp-file GOLD 745F-27EB-852D-425F
 /// @file
 /// Name of the access point from the board address.
 
@@ -14,7 +14,7 @@ namespace setup_ap {
 namespace {
 
 /// Writes the two hexadecimal digits of a byte and returns what follows.
-// uses-cert: stamp GOLD 9FA2-5EDB-1426-3557
+// uses-cert: stamp GOLD 32AF-367A-8B4D-15C6
 char* writeHex(std::uint8_t byte, char* out) noexcept
 {
     *out++ = boot::kSerialHexDigits[byte >> kDigitBits];
@@ -24,7 +24,7 @@ char* writeHex(std::uint8_t byte, char* out) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD B799-854F-6FAE-7E75
+// uses-cert: stamp GOLD 7175-FA02-22ED-78FF
 ApSsid ApSsid::forBoard(const core::MacAddress& mac) noexcept
 {
     ApSsid ssid;
@@ -36,7 +36,7 @@ ApSsid ApSsid::forBoard(const core::MacAddress& mac) noexcept
     return ssid;
 }
 
-// uses-cert: stamp GOLD 51B7-7699-F2EB-50F2
+// uses-cert: stamp GOLD E33A-84D8-8066-AA96
 std::string_view ApSsid::text() const noexcept
 {
     return {text_.data(), text_.size()};

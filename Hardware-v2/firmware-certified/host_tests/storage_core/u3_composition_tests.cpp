@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DED8-D23A-7390-F21B
+// uses-cert: stamp-file GOLD 69D4-34D5-B414-4CA4
 /// @file
 /// U3 looked at in the sources: nothing composed opens SPI3 or attaches
 /// esp_flash, and only the recovery, the reader and the transport by hand
@@ -30,7 +30,7 @@ constexpr auto kByteSenders = std::to_array<std::string_view>(
      "u3_recovery.cpp", "u3_reader.cpp", "bit_bang_flash_io.cpp"});
 
 /// Expects none of the names of SPI3 in the file.
-// uses-cert: stamp GOLD 62A8-E70C-C77C-90AB
+// uses-cert: stamp GOLD FD34-45D1-4A17-0265
 void expectNoSpi3(const std::filesystem::path& path)
 {
     const std::string text = textOf(path);
@@ -40,7 +40,7 @@ void expectNoSpi3(const std::filesystem::path& path)
 }
 
 /// Expects no byte clocked out by the file, unless it is one of the few.
-// uses-cert: stamp GOLD 138B-C748-13B3-A841
+// uses-cert: stamp GOLD 2133-4459-E757-7E1E
 void expectNoByteSent(const std::filesystem::path& path)
 {
     if (std::ranges::contains(kByteSenders, path.filename().string())) {
@@ -49,7 +49,7 @@ void expectNoByteSent(const std::filesystem::path& path)
     EXPECT_EQ(textOf(path).find("clockOut("), std::string::npos) << path;
 }
 
-// uses-cert: stamp GOLD 696E-1ECC-20AE-6C5D
+// uses-cert: stamp GOLD 9C88-A9AD-B8BD-E66F
 TEST(U3Composition, MainNeverReachesSpi3)
 {
     int seen = 0;
@@ -61,7 +61,7 @@ TEST(U3Composition, MainNeverReachesSpi3)
     EXPECT_GT(seen, 0);
 }
 
-// uses-cert: stamp GOLD 5BEE-EB27-27C7-E270
+// uses-cert: stamp GOLD 174F-15BB-A9EE-EBA5
 TEST(U3Composition, TheWatchRereadsThroughTheTransportByHand)
 {
     const std::string wiring = textOf(
@@ -74,7 +74,7 @@ TEST(U3Composition, TheWatchRereadsThroughTheTransportByHand)
               std::string::npos);
 }
 
-// uses-cert: stamp GOLD 9323-500C-2D8E-8B80
+// uses-cert: stamp GOLD F6B1-D4C0-7823-EFC2
 TEST(U3Composition, OnlyRecoveryAndReaderSendBytes)
 {
     for (const auto& root : {DIGIRADIO_COMPONENTS_DIR, DIGIRADIO_MAIN_DIR}) {

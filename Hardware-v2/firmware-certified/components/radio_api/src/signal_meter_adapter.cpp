@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DEAB-A5A3-0273-D11B
+// uses-cert: stamp-file GOLD BBCA-7350-4CD7-295B
 #include "radio_api/signal_meter_adapter.hpp"
 
 #include <algorithm>
@@ -10,7 +10,7 @@ namespace radio_api {
 namespace {
 
 /// Where a value falls in its range, from nothing to the full score.
-// uses-cert: stamp GOLD D530-4D4D-AAC5-6041
+// uses-cert: stamp GOLD B13D-FDE2-0257-1B0F
 int scaled(int value, ScoreRange range) noexcept
 {
     const int share =
@@ -19,14 +19,14 @@ int scaled(int value, ScoreRange range) noexcept
 }
 
 /// Two scores weighed by the share of the first.
-// uses-cert: stamp GOLD 2C62-4AB0-C6CC-84FA
+// uses-cert: stamp GOLD CC2C-ACF3-8F6C-9642
 int blended(int first, int second, int firstShare) noexcept
 {
     return (first * firstShare + second * (kFullScore - firstShare)) /
            kFullScore;
 }
 
-// uses-cert: stamp GOLD 4718-94EA-DB93-BF8F
+// uses-cert: stamp GOLD 47C1-70A3-4E5A-1945
 api::SignalGrade gradeOf(int score) noexcept
 {
     for (const GradeFloor& floor : kGradeFloors) {
@@ -37,7 +37,7 @@ api::SignalGrade gradeOf(int score) noexcept
     return api::SignalGrade::None;
 }
 
-// uses-cert: stamp GOLD 717C-9C14-1EA7-CC29
+// uses-cert: stamp GOLD 040F-23F0-ED6A-BE94
 api::SignalQualityView scoredView(api::SignalQualityView view,
                                   int score) noexcept
 {
@@ -46,7 +46,7 @@ api::SignalQualityView scoredView(api::SignalQualityView view,
     return view;
 }
 
-// uses-cert: stamp GOLD F6C1-4ED9-387A-475C
+// uses-cert: stamp GOLD 4648-7F0B-3706-FE8D
 api::SignalQualityView fmView(const radio::FmSignal& signal) noexcept
 {
     const bool locked = signal.validity == radio::SignalValidity::Valid;
@@ -62,7 +62,7 @@ api::SignalQualityView fmView(const radio::FmSignal& signal) noexcept
     return scoredView(view, locked ? blend : std::min(blend, kUnlockedFmCap));
 }
 
-// uses-cert: stamp GOLD D2BA-88F9-E676-C57B
+// uses-cert: stamp GOLD 9B6C-B29A-7939-5823
 int dabScore(const radio::DabSignal& signal) noexcept
 {
     if (signal.lock.acquisition != radio::Acquisition::Acquired) {
@@ -74,7 +74,7 @@ int dabScore(const radio::DabSignal& signal) noexcept
     return blended(fic, scaled(cnr, kDabCnrRange), kDabFicShare);
 }
 
-// uses-cert: stamp GOLD D56F-8C7C-4985-C12C
+// uses-cert: stamp GOLD 6120-3215-382B-EE48
 api::SignalQualityView dabView(const radio::DabSignal& signal) noexcept
 {
     const bool locked =
@@ -93,7 +93,7 @@ api::SignalQualityView dabView(const radio::DabSignal& signal) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 77C6-05AA-7056-2FF0
+// uses-cert: stamp GOLD 3A9C-955B-8DFA-446D
 SignalMeterAdapter::SignalMeterAdapter(
     const radio::IRadioHealthSource& health,
     const radio::IAnalogState& analog) noexcept
@@ -102,7 +102,7 @@ SignalMeterAdapter::SignalMeterAdapter(
 }
 
 std::expected<api::SignalQualityView, api::PortFailure>
-// uses-cert: stamp GOLD 93D3-0188-2EFE-F461
+// uses-cert: stamp GOLD 6D4C-C8E4-8EF5-5ED1
 SignalMeterAdapter::quality() const
 {
     if (!analog_.analogOn()) {

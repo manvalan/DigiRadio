@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A455-B2C1-1521-9B6A
+// uses-cert: stamp-file GOLD FC17-F61E-9652-594A
 /// @file
 /// Values of the tests of the file ports. This file holds values only.
 #pragma once

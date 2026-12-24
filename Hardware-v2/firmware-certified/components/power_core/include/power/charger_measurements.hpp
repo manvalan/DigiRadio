@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 81E2-F2E6-C1F5-37C4
+// uses-cert: stamp-file GOLD 6827-9EA5-A3EB-13A4
 /// @file
 /// What the ADC of the BQ25896 measured, and whether VBUS is there.
 #pragma once
@@ -21,7 +21,7 @@ enum class VbusPresence : std::uint8_t {
 };
 
 /// Results of one finished conversion.
-// uses-cert: stamp GOLD DA48-4357-3F70-7BE9
+// uses-cert: stamp GOLD 2805-0C43-D181-C502
 struct ChargerMeasurements {
     /// Battery voltage, BATV of REG0E.
     core::Voltage<core::mV> battery;

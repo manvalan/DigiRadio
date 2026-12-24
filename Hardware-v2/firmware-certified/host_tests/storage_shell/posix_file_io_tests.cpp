@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6840-D9E9-7095-95B4
+// uses-cert: stamp-file GOLD 32EC-ACBB-3EA0-C473
 /// @file
 /// Host tests of the file adapter on a temporary directory.
 
@@ -27,33 +27,33 @@ const Content kNew{2, 2, 2};
 const Content kTail{1, 1};
 
 /// A temporary directory with the adapter over a subdirectory of it.
-// uses-cert: stamp GOLD 8C89-9074-F7FB-F7D4
+// uses-cert: stamp GOLD EB60-798D-A326-E49E
 class PosixFileIoTest : public ::testing::Test {
 protected:
-    // uses-cert: stamp GOLD F3DB-9077-6625-403A
+    // uses-cert: stamp GOLD AD0E-482F-92A7-9C1D
     PosixFileIoTest()
         : base_{makeBase()}, io{base_ + "/slides"}, temp{base_ + "/slides"}
     {
     }
 
-    // uses-cert: stamp GOLD 4085-BCEE-F6D3-B36D
+    // uses-cert: stamp GOLD C071-3177-1DF2-2FE1
     ~PosixFileIoTest() override { std::filesystem::remove_all(base_); }
 
-    // uses-cert: stamp GOLD 15A1-FFE1-DE63-9123
+    // uses-cert: stamp GOLD 1005-4D5E-5CF9-7D04
     static std::string makeBase()
     {
         std::string pattern = ::testing::TempDir() + "fsioXXXXXX";
         return ::mkdtemp(pattern.data());
     }
 
-    // uses-cert: stamp GOLD E157-5DDF-4217-A60C
+    // uses-cert: stamp GOLD 8D97-2B4E-5028-B60F
     void store(const FileName& name, const Content& data)
     {
         EXPECT_TRUE(io.writeTemp(name, data));
         EXPECT_TRUE(io.commitTemp(name));
     }
 
-    // uses-cert: stamp GOLD 982B-A200-E047-8255
+    // uses-cert: stamp GOLD 4C45-ECC0-CD77-4085
     Content contentOf(const FileName& name)
     {
         const auto size = io.size(name).value();
@@ -68,7 +68,7 @@ protected:
     const FileName a = FileName::make("a").value();
 };
 
-// uses-cert: stamp GOLD 0865-9528-8682-BAAF
+// uses-cert: stamp GOLD 4291-C84C-1B27-07D4
 TEST_F(PosixFileIoTest, AnEmptyVolumeHasNoFilesAndNeedsNoWrite)
 {
     EXPECT_EQ(io.fileCount().value().value(), 0U);
@@ -77,7 +77,7 @@ TEST_F(PosixFileIoTest, AnEmptyVolumeHasNoFilesAndNeedsNoWrite)
     EXPECT_FALSE(std::filesystem::exists(base_ + "/slides"));
 }
 
-// uses-cert: stamp GOLD 720B-CF59-E865-400F
+// uses-cert: stamp GOLD 3B36-B8C6-D088-6C49
 TEST_F(PosixFileIoTest, ReplacesAFileOnlyAtTheCommit)
 {
     store(a, kOld);
@@ -88,7 +88,7 @@ TEST_F(PosixFileIoTest, ReplacesAFileOnlyAtTheCommit)
     EXPECT_EQ(contentOf(a), kNew);
 }
 
-// uses-cert: stamp GOLD 4A84-8B32-65B8-1801
+// uses-cert: stamp GOLD 2466-0B1D-ABF5-0FFB
 TEST_F(PosixFileIoTest, ReadsFromAnOffset)
 {
     store(a, kOld);
@@ -97,7 +97,7 @@ TEST_F(PosixFileIoTest, ReadsFromAnOffset)
     EXPECT_EQ(out, (Content{kOld[2], kOld[1]}));
 }
 
-// uses-cert: stamp GOLD 9E81-1872-5D1A-D554
+// uses-cert: stamp GOLD AF80-EE2A-506A-6E7B
 TEST_F(PosixFileIoTest, RemovesLeftoversAndKeepsTheFiles)
 {
     store(a, kOld);
@@ -107,7 +107,7 @@ TEST_F(PosixFileIoTest, RemovesLeftoversAndKeepsTheFiles)
     EXPECT_EQ(contentOf(a), kOld);
 }
 
-// uses-cert: stamp GOLD 462F-1AB5-79BF-938B
+// uses-cert: stamp GOLD 6CE8-C59E-94D3-9426
 TEST_F(PosixFileIoTest, SaysWhenAFileIsNotThere)
 {
     Content out(2);
@@ -119,7 +119,7 @@ TEST_F(PosixFileIoTest, SaysWhenAFileIsNotThere)
     EXPECT_FALSE(io.size(a).value().has_value());
 }
 
-// uses-cert: stamp GOLD 20BE-EDBB-A433-61B6
+// uses-cert: stamp GOLD 4395-6B65-0466-426F
 TEST_F(PosixFileIoTest, ReportsARootThatCannotBeADirectory)
 {
     std::ofstream{base_ + "/slides"} << "in the way";
@@ -128,7 +128,7 @@ TEST_F(PosixFileIoTest, ReportsARootThatCannotBeADirectory)
     EXPECT_EQ(io.size(a).error(), FsFileError::Io);
 }
 
-// uses-cert: stamp GOLD 8C5C-2BF2-B331-22BE
+// uses-cert: stamp GOLD 17F7-F30F-6A81-C91A
 TEST_F(PosixFileIoTest, StreamsATempFileAndRenamesItOverTheOldOne)
 {
     store(a, kOld);
@@ -148,7 +148,7 @@ TEST_F(PosixFileIoTest, StreamsATempFileAndRenamesItOverTheOldOne)
     EXPECT_EQ(io.fileCount().value().value(), 1U);
 }
 
-// uses-cert: stamp GOLD C5B5-A5DC-3272-0238
+// uses-cert: stamp GOLD 21FD-3E9C-DA1B-F07A
 TEST_F(PosixFileIoTest, AnAbortedTempFileLeavesTheOldFileAndNoLeftover)
 {
     store(a, kOld);
@@ -160,7 +160,7 @@ TEST_F(PosixFileIoTest, AnAbortedTempFileLeavesTheOldFileAndNoLeftover)
     EXPECT_EQ(temp.commit().error(), FsFileError::NotOpen);
 }
 
-// uses-cert: stamp GOLD 601F-AD47-AF18-B2D0
+// uses-cert: stamp GOLD FD85-AC91-B847-C74C
 TEST_F(PosixFileIoTest, ATempFileThatIsNotOpenRefusesEverything)
 {
     EXPECT_EQ(temp.append(kNew).error(), FsFileError::NotOpen);

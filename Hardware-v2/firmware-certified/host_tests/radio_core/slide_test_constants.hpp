@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6BA6-86BD-C452-48B9
+// uses-cert: stamp-file GOLD 1521-E4F9-2670-B812
 /// @file
 /// Numbers of the host tests of the slideshow.
 #pragma once

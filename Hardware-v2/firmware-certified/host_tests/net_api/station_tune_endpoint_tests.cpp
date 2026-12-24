@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EA6D-6089-E8AC-A04F
+// uses-cert: stamp-file GOLD 5F0F-6669-7339-3FB9
 /// @file
 /// The recall of a saved station over a fake store and fake ports.
 
@@ -29,7 +29,7 @@ constexpr std::string_view kSecond = R"({"index":1})";
 constexpr std::string_view kBeyond = R"({"index":2})";
 
 /// One failure of the tuner with the answer it gets.
-// uses-cert: stamp GOLD C54A-C013-436B-0E2A
+// uses-cert: stamp GOLD A333-624A-1323-EEAC
 struct RecallRow {
     PortFailure failure;
     HttpStatus status;
@@ -53,14 +53,14 @@ constexpr auto kRecallRows = std::to_array<RecallRow>({
 static_assert(kRecallRows.size() == api_test::kAllFailures.size());
 
 /// The answer that reports a reason.
-// uses-cert: stamp GOLD FA48-1926-2964-9EFA
+// uses-cert: stamp GOLD 33F7-4BB3-2D6B-117B
 std::string errorBody(std::string_view reason)
 {
     return R"({"status":"error","reason":")" + std::string(reason) + R"("})";
 }
 
 /// The start of listening the recall goes through.
-// uses-cert: stamp GOLD D95D-0E66-7097-5E31
+// uses-cert: stamp GOLD 9F18-8888-B5B8-EEED
 class ListenFixture : public ::testing::Test {
 protected:
     api_test::ListenWorld listen;
@@ -68,7 +68,7 @@ protected:
 
 /// The fakes and the endpoint over them; the store holds an FM station and
 /// then a DAB one.
-// uses-cert: stamp GOLD 2A51-7B4C-4D03-AD32
+// uses-cert: stamp GOLD 8227-83AD-897E-BFA5
 class StationTuneTest : public ListenFixture {
 protected:
     api_test::FakeStationStore store;
@@ -79,14 +79,14 @@ protected:
     api::StationRecaller recaller{tuner, profile, last};
     api::StationTuneEndpoint endpoint{store, recaller, gate, listen.ports};
 
-    // uses-cert: stamp GOLD B0F5-C1A5-2346-6E06
+    // uses-cert: stamp GOLD 1EB2-CB53-BA73-52EA
     void SetUp() override
     {
         store.stations = {api_test::jazzStation(), api_test::bbcStation()};
     }
 
     /// The answer to a POST.
-    // uses-cert: stamp GOLD DF05-81E2-0BD7-91CB
+    // uses-cert: stamp GOLD F7A9-9108-1144-29EF
     boot::HttpResponse post(std::string_view body)
     {
         const std::string text(body);
@@ -94,7 +94,7 @@ protected:
     }
 
     /// An answer with a status and a reason, with no recall port asked.
-    // uses-cert: stamp GOLD BDCA-D365-AEA2-DABB
+    // uses-cert: stamp GOLD 45CE-19BC-FB3E-2F01
     void expectUntouched(const boot::HttpResponse &response,
                          HttpStatus status, std::string_view reason) const
     {
@@ -104,7 +104,7 @@ protected:
     }
 
     /// No port of the recall was asked.
-    // uses-cert: stamp GOLD 0549-2D03-15D1-5675
+    // uses-cert: stamp GOLD ACB3-99EC-90B5-21FA
     void expectNoRecall() const
     {
         EXPECT_EQ(tuner.calls.mutations, 0U);
@@ -112,7 +112,7 @@ protected:
     }
 
     /// Neither the profile nor the last station was asked.
-    // uses-cert: stamp GOLD AF88-AA4E-E5E2-F7E6
+    // uses-cert: stamp GOLD 02B9-95A3-929A-3733
     void expectNothingKept() const
     {
         EXPECT_EQ(profile.reapplications, 0U);
@@ -120,7 +120,7 @@ protected:
     }
 
     /// A failed recall of a row, for the station of a body.
-    // uses-cert: stamp GOLD 4053-0AF5-2B5A-1C28
+    // uses-cert: stamp GOLD C611-EFCB-510D-5418
     void expectRow(const RecallRow &row, std::string_view body)
     {
         const auto response = post(body);
@@ -130,7 +130,7 @@ protected:
     }
 };
 
-// uses-cert: stamp GOLD ABB5-7FF4-38A2-4DD7
+// uses-cert: stamp GOLD E9B1-501F-EA90-49DE
 TEST_F(StationTuneTest, AnFmStationIsTunedAndNotPlayed)
 {
     const auto response = post(kFirst);
@@ -144,7 +144,7 @@ TEST_F(StationTuneTest, AnFmStationIsTunedAndNotPlayed)
     EXPECT_EQ(store.calls.mutations, 0U);
 }
 
-// uses-cert: stamp GOLD A1A8-0792-A040-B237
+// uses-cert: stamp GOLD D758-7ECB-FE77-D60C
 TEST_F(StationTuneTest, ADabStationIsTunedThenPlayed)
 {
     const auto response = post(kSecond);
@@ -157,7 +157,7 @@ TEST_F(StationTuneTest, ADabStationIsTunedThenPlayed)
     EXPECT_EQ(tuner.calls.mutations, 2U);
 }
 
-// uses-cert: stamp GOLD D4FC-C24A-C07D-F99F
+// uses-cert: stamp GOLD 8168-8A99-B322-E11C
 TEST_F(StationTuneTest, ADabStationWithoutItsServiceIsOnlyTuned)
 {
     store.stations = {*svc::Station::dab(
@@ -172,7 +172,7 @@ TEST_F(StationTuneTest, ADabStationWithoutItsServiceIsOnlyTuned)
     EXPECT_FALSE(tuner.calls.play.has_value());
 }
 
-// uses-cert: stamp GOLD 335D-F22D-B6A4-0EDB
+// uses-cert: stamp GOLD CC1B-6F9B-3647-4889
 TEST_F(StationTuneTest, EveryFailedTuneHasItsRowAndPlaysNothing)
 {
     for (const RecallRow &row : kRecallRows) {
@@ -183,7 +183,7 @@ TEST_F(StationTuneTest, EveryFailedTuneHasItsRowAndPlaysNothing)
     expectNothingKept();
 }
 
-// uses-cert: stamp GOLD A532-5FDD-0A9A-8917
+// uses-cert: stamp GOLD 6D0B-0B50-72B2-4A45
 TEST_F(StationTuneTest, EveryFailedPlayHasItsRow)
 {
     for (const RecallRow &row : kRecallRows) {
@@ -194,7 +194,7 @@ TEST_F(StationTuneTest, EveryFailedPlayHasItsRow)
     expectNothingKept();
 }
 
-// uses-cert: stamp GOLD 1E11-7A2C-0EA5-7C03
+// uses-cert: stamp GOLD E49C-81EA-B625-5A72
 TEST_F(StationTuneTest, ASuccessReappliesThenRemembersTheStation)
 {
     const auto response = post(kSecond);
@@ -206,7 +206,7 @@ TEST_F(StationTuneTest, ASuccessReappliesThenRemembersTheStation)
     EXPECT_EQ(last.remembered.front(), store.stations[1].tuneTarget());
 }
 
-// uses-cert: stamp GOLD 9921-B90D-548A-998C
+// uses-cert: stamp GOLD 231C-4B56-7959-88A5
 TEST_F(StationTuneTest, EveryFailedProfileIsAudioFailedAndRemembersNothing)
 {
     for (const PortFailure failure : api_test::kAllFailures) {
@@ -217,7 +217,7 @@ TEST_F(StationTuneTest, EveryFailedProfileIsAudioFailedAndRemembersNothing)
     EXPECT_TRUE(last.remembered.empty());
 }
 
-// uses-cert: stamp GOLD 6E22-385E-0EF6-7D56
+// uses-cert: stamp GOLD EE43-CD06-4720-86FA
 TEST_F(StationTuneTest, ARefusedMemoryIsStoreFailed)
 {
     last.failure = svc::PlaybackError::OutOfRange;
@@ -229,13 +229,13 @@ TEST_F(StationTuneTest, ARefusedMemoryIsStoreFailed)
     EXPECT_EQ(last.remembered.size(), 1U);
 }
 
-// uses-cert: stamp GOLD C6C7-C895-4C84-E3DF
+// uses-cert: stamp GOLD 8ECD-E593-74EB-8F29
 TEST_F(StationTuneTest, AnIndexBeyondTheListIsNotFound)
 {
     expectUntouched(post(kBeyond), HttpStatus::NotFound, "not_found");
 }
 
-// uses-cert: stamp GOLD 6B09-7ACD-489D-6494
+// uses-cert: stamp GOLD BAA6-DB36-F65A-A29F
 TEST_F(StationTuneTest, BadBodiesNeverReachTheTuner)
 {
     for (const std::string_view body : {"nonsense", "{}"}) {
@@ -243,7 +243,7 @@ TEST_F(StationTuneTest, BadBodiesNeverReachTheTuner)
     }
 }
 
-// uses-cert: stamp GOLD D309-9887-4C7B-BA9A
+// uses-cert: stamp GOLD 4CE9-1C58-4047-192D
 TEST_F(StationTuneTest, AListNotLoadedYetIsUnavailable)
 {
     store.saved = svc::StationListCondition::NotLoaded;
@@ -253,7 +253,7 @@ TEST_F(StationTuneTest, AListNotLoadedYetIsUnavailable)
     EXPECT_EQ(store.calls.reads, 0U);
 }
 
-// uses-cert: stamp GOLD 48E2-CF34-3F6A-EB6E
+// uses-cert: stamp GOLD BD3E-9DD5-3CD2-719B
 TEST_F(StationTuneTest, AnUnreadableListIsSaidSo)
 {
     store.saved = svc::StationListCondition::Unreadable;
@@ -263,7 +263,7 @@ TEST_F(StationTuneTest, AnUnreadableListIsSaidSo)
     EXPECT_EQ(store.calls.reads, 0U);
 }
 
-// uses-cert: stamp GOLD 30B0-260A-3F8D-C843
+// uses-cert: stamp GOLD F4DB-8C50-6CAF-A3E8
 TEST_F(StationTuneTest, ADeniedCommandReachesNothing)
 {
     gate.answer = commands::Verdict::Denied;
@@ -273,7 +273,7 @@ TEST_F(StationTuneTest, ADeniedCommandReachesNothing)
     EXPECT_EQ(store.calls.reads, 0U);
 }
 
-// uses-cert: stamp GOLD F858-FAC4-797E-76EE
+// uses-cert: stamp GOLD 3D90-E5AA-B1B6-7F3C
 TEST_F(StationTuneTest, OtherMethodsAreNotServed)
 {
     api_test::expectNotServed(endpoint, HttpMethod::Get);
@@ -283,7 +283,7 @@ TEST_F(StationTuneTest, OtherMethodsAreNotServed)
 }
 
 /// With the analog side off, a recall powers it on and keeps the station.
-// uses-cert: stamp GOLD 090A-159D-7D85-1062
+// uses-cert: stamp GOLD 3240-794A-8868-6170
 TEST_F(StationTuneTest, ARecallWithTheAnalogOffAnswersStarting)
 {
     listen.start.answer = api::ListenStart::Starting;
@@ -299,7 +299,7 @@ TEST_F(StationTuneTest, ARecallWithTheAnalogOffAnswersStarting)
 }
 
 /// A refused power-on answers as POST /api/analog/on and recalls nothing.
-// uses-cert: stamp GOLD FC44-AACE-0654-FDCF
+// uses-cert: stamp GOLD 659D-6D1C-2EA4-FE3E
 TEST_F(StationTuneTest, ARefusedStartRecallsNothing)
 {
     listen.start.answer =
@@ -310,7 +310,7 @@ TEST_F(StationTuneTest, ARefusedStartRecallsNothing)
 }
 
 /// A recall with the analog side on is listened once it succeeds.
-// uses-cert: stamp GOLD FE64-2E81-C277-C4C4
+// uses-cert: stamp GOLD 9213-6095-0525-6E2D
 TEST_F(StationTuneTest, ARecallThatRanIsListened)
 {
     EXPECT_EQ(post(kFirst).status, HttpStatus::Ok);
@@ -320,7 +320,7 @@ TEST_F(StationTuneTest, ARecallThatRanIsListened)
 }
 
 /// A recall that failed is not listened.
-// uses-cert: stamp GOLD D140-0C52-961B-6E2A
+// uses-cert: stamp GOLD 3651-0F2F-C216-D2D5
 TEST_F(StationTuneTest, AFailedRecallIsNotListened)
 {
     tuner.failure = PortFailure::Rejected;
@@ -331,7 +331,7 @@ TEST_F(StationTuneTest, AFailedRecallIsNotListened)
 }
 
 /// A station past the end never asks for the analog side.
-// uses-cert: stamp GOLD 5255-88F3-909F-2058
+// uses-cert: stamp GOLD 7989-AD6F-1FD5-F4F3
 TEST_F(StationTuneTest, AMissingStationDoesNotStart)
 {
     static_cast<void>(post(kBeyond));

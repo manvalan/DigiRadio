@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F72A-13E9-FA43-F0A3
+// uses-cert: stamp-file GOLD A6E7-831A-6589-5BFE
 /// @file
 /// The transport of the filesystem to U3 on the pads driven by hand, the
 /// only way that has read C8 40 18 on the boards.
@@ -18,7 +18,7 @@
 namespace storage_shell {
 
 /// What the transport works with. All must outlive it.
-// uses-cert: stamp GOLD BECD-42AB-66F0-E2BE
+// uses-cert: stamp GOLD 9630-279C-2EE8-E508
 struct BitBangFlashParts {
     /// The pads of U3.
     storage::IU3ReadPins& pins;
@@ -36,11 +36,11 @@ struct BitBangFlashParts {
 /// read back after every program and erase. The pads are taken under the
 /// lock and let go after every call; a call that does not get them within
 /// kPadLeaseWait answers Busy.
-// uses-cert: stamp GOLD DD9D-D050-9D48-500A
+// uses-cert: stamp GOLD AFAC-8C96-309F-0C43
 class BitBangFlashIo final : public storage::IFlashIo {
 public:
     /// Takes the parts without touching the pads.
-    // uses-cert: stamp GOLD E9AA-6282-2D16-0E40
+    // uses-cert: stamp GOLD B29A-8AF2-987A-2A02
     explicit BitBangFlashIo(const BitBangFlashParts& parts) noexcept
         : parts_{parts}
     {

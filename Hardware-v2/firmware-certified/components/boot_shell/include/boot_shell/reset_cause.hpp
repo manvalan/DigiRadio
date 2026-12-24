@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2905-0912-B0A7-D2AA
+// uses-cert: stamp-file GOLD D09A-7BEC-70BB-1B16
 /// @file
 /// Translation of the chip's raw reset code into the boot core's cause.
 #pragma once

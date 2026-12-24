@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 15DF-3336-22DB-601B
+// uses-cert: stamp-file GOLD D131-4C54-5FE9-2261
 /// @file
 /// The I2C bus the drivers are built over before the start opens it.
 #pragma once
@@ -11,7 +11,7 @@ namespace composition {
 /// drivers are built over it with the board, without I/O; each call goes
 /// to the attached bus, or fails with Driver while none is attached.
 /// attach() runs in the start, before any task uses the drivers.
-// uses-cert: stamp GOLD 7CAF-5F46-EBD5-9669
+// uses-cert: stamp GOLD AB8F-068F-40D0-66CE
 class LateI2cBus final : public platform::II2cBus {
 public:
     /// Sends every later call to the bus; it must outlive this one.

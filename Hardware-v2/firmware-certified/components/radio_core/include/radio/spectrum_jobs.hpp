@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AD73-0C82-1318-1E84
+// uses-cert: stamp-file GOLD E4DA-508D-373D-04C6
 /// @file
 /// The measured points of a whole band.
 #pragma once
@@ -10,7 +10,7 @@
 namespace radio {
 
 /// Measures the FM band every kSpectrumFmStep, from the bottom to the top.
-// uses-cert: stamp GOLD FE7B-AAFF-0FDC-8EEA
+// uses-cert: stamp GOLD 3174-ADBE-D455-4D62
 class FmSpectrumJob final : public IScanJob {
 public:
     /// The context must outlive the job.
@@ -21,7 +21,7 @@ public:
     [[nodiscard]] StepStatus step() override;
 
     /// Nothing runs on the chip between two turns.
-    // uses-cert: stamp GOLD 4063-D806-EA26-F379
+    // uses-cert: stamp GOLD 9C4D-C8C9-39C6-60A6
     void abort() noexcept override {}
 
     /// See the interface.
@@ -34,7 +34,7 @@ private:
 };
 
 /// Measures every channel of the Band III plan.
-// uses-cert: stamp GOLD 11A3-5A03-AA22-C453
+// uses-cert: stamp GOLD 326E-59FB-C1E3-9577
 class DabSpectrumJob final : public IScanJob {
 public:
     /// The context must outlive the job.
@@ -45,7 +45,7 @@ public:
     [[nodiscard]] StepStatus step() override;
 
     /// Nothing runs on the chip between two turns.
-    // uses-cert: stamp GOLD 1CB6-C78B-0B94-542E
+    // uses-cert: stamp GOLD C6DB-63CA-87D0-30A1
     void abort() noexcept override {}
 
     /// See the interface.

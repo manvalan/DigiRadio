@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4AE8-27E9-692F-A7B0
+// uses-cert: stamp-file GOLD DAB6-5D82-6D6C-F767
 /// @file
 /// Tests of the changes to the profile of the source in use.
 #include <gtest/gtest.h>
@@ -27,7 +27,7 @@ using svc::SinkError;
 const auto kPlain = core::SoundProfile::factory();
 
 /// A patch that only changes the level.
-// uses-cert: stamp GOLD 8659-66B7-3322-C189
+// uses-cert: stamp GOLD F4D5-B42D-0AEE-6E5F
 ProfilePatch levelPatch()
 {
     ProfilePatch patch;
@@ -36,20 +36,20 @@ ProfilePatch levelPatch()
 }
 
 /// The plain profile at the level of the patch.
-// uses-cert: stamp GOLD 8CFE-042B-A9C9-F964
+// uses-cert: stamp GOLD 9982-6416-2201-B42B
 core::SoundProfile quieter()
 {
     return kPlain.withLevel(*levelPatch().level);
 }
 
-// uses-cert: stamp GOLD 1452-D81E-542A-BAE7
+// uses-cert: stamp GOLD BB9C-F472-9EFD-E7FB
 TEST(ProfilePatching, AnEmptyPatchChangesNothing)
 {
     EXPECT_EQ(svc::patched(shapedProfile(), ProfilePatch{}),
               shapedProfile());
 }
 
-// uses-cert: stamp GOLD 0965-3850-3D37-B8BC
+// uses-cert: stamp GOLD 9C18-BD83-CF5D-8FFB
 TEST(ProfilePatching, EachPresentFieldIsTaken)
 {
     ProfilePatch patch = levelPatch();
@@ -67,7 +67,7 @@ TEST(ProfilePatching, EachPresentFieldIsTaken)
     EXPECT_EQ(next->bass(), *patch.bass);
 }
 
-// uses-cert: stamp GOLD 3246-0807-5924-557C
+// uses-cert: stamp GOLD 5B6D-95F6-BDBD-B894
 TEST(ProfilePatching, ABandOnTheFirstStageIsRefused)
 {
     ProfilePatch patch;
@@ -78,7 +78,7 @@ TEST(ProfilePatching, ABandOnTheFirstStageIsRefused)
 }
 
 /// Editing over a real selector and book, with a fake sink.
-// uses-cert: stamp GOLD 3D17-90A7-B706-7C9F
+// uses-cert: stamp GOLD 9891-AE58-6037-8162
 class ProfileEditingFixture : public ::testing::Test,
                               protected FakeBoard {
 protected:
@@ -89,11 +89,11 @@ protected:
     svc::SourceSelector selector_{ports(), AudioSource::Fm};
     svc::ProfileEditing editing_{book_, sink_, selector_, clock_};
 
-    // uses-cert: stamp GOLD 72C9-0BF0-A699-85BC
+    // uses-cert: stamp GOLD 5B35-EC4C-1F48-E41D
     void SetUp() override { ASSERT_TRUE(book_.load().has_value()); }
 };
 
-// uses-cert: stamp GOLD 6DB3-54E1-37E4-DD6F
+// uses-cert: stamp GOLD B519-A301-507A-53FC
 TEST_F(ProfileEditingFixture, AChangeSoundsAndIsRecorded)
 {
     ASSERT_TRUE(selector_.select(AudioSource::Dab).has_value());
@@ -108,7 +108,7 @@ TEST_F(ProfileEditingFixture, AChangeSoundsAndIsRecorded)
     EXPECT_EQ(editing_.read().profile, quieter());
 }
 
-// uses-cert: stamp GOLD 531C-9B9D-DF11-08EE
+// uses-cert: stamp GOLD 16A9-76ED-C8CE-408D
 TEST_F(ProfileEditingFixture, TheWriteIsCountedFromTheChange)
 {
     clock_.set(at(kMidway));
@@ -120,14 +120,14 @@ TEST_F(ProfileEditingFixture, TheWriteIsCountedFromTheChange)
     EXPECT_EQ(store_.state().writes, 1U);
 }
 
-// uses-cert: stamp GOLD 337E-3963-5298-0CBF
+// uses-cert: stamp GOLD 8BF0-5063-C5B0-C27A
 TEST_F(ProfileEditingFixture, AnEmptyPatchCallsNothing)
 {
     EXPECT_TRUE(editing_.change(ProfilePatch{}).has_value());
     EXPECT_TRUE(sink_.calls.empty());
 }
 
-// uses-cert: stamp GOLD 3C27-FB3D-F072-D349
+// uses-cert: stamp GOLD 1E31-9040-BB69-EFD3
 TEST_F(ProfileEditingFixture, ALockedStageCallsNothing)
 {
     ProfilePatch patch;
@@ -138,7 +138,7 @@ TEST_F(ProfileEditingFixture, ALockedStageCallsNothing)
     EXPECT_TRUE(sink_.calls.empty());
 }
 
-// uses-cert: stamp GOLD B02B-B3E4-E367-8474
+// uses-cert: stamp GOLD 4B9B-05B6-0E2C-7EAC
 TEST_F(ProfileEditingFixture, AFailedSinkRestoresAndRecordsNothing)
 {
     const std::pair<SinkError, ProfileEditError> cases[]{
@@ -160,7 +160,7 @@ TEST_F(ProfileEditingFixture, AFailedSinkRestoresAndRecordsNothing)
     }
 }
 
-// uses-cert: stamp GOLD 78E3-4CB5-A012-9313
+// uses-cert: stamp GOLD 75D9-F8B5-2B3E-5079
 TEST_F(ProfileEditingFixture, ABookThatCannotWriteCallsNothing)
 {
     svc::ProfileBook unloaded{store_};
@@ -171,7 +171,7 @@ TEST_F(ProfileEditingFixture, ABookThatCannotWriteCallsNothing)
     EXPECT_TRUE(sink_.calls.empty());
 }
 
-// uses-cert: stamp GOLD 085E-A443-AEC0-ADF2
+// uses-cert: stamp GOLD 8CCD-0284-C62E-790D
 TEST_F(ProfileEditingFixture, TheBeepHasNoProfileAndShowsTheLastRadio)
 {
     ASSERT_TRUE(selector_.select(AudioSource::Dab).has_value());
@@ -184,7 +184,7 @@ TEST_F(ProfileEditingFixture, TheBeepHasNoProfileAndShowsTheLastRadio)
 }
 
 /// A selector, a book and an editor wired as in the radio, over fakes.
-// uses-cert: stamp GOLD B0A3-4538-9C39-13A4
+// uses-cert: stamp GOLD 09C2-CEDF-D106-B9FB
 struct Radio : FakeBoard {
     station_test::FakeKeyValueStore store;
     svc::ProfileBook book{store};
@@ -195,7 +195,7 @@ struct Radio : FakeBoard {
     svc::ProfileEditing editing{book, sink, selector, clock};
 
     /// The fake ports, with the real applier as the profile port.
-    // uses-cert: stamp GOLD 108E-5B18-AB30-0AC1
+    // uses-cert: stamp GOLD A255-1F8F-00AB-5AC7
     svc::SourcePorts shapingPorts()
     {
         const svc::SourcePorts fakes = ports();
@@ -205,7 +205,7 @@ struct Radio : FakeBoard {
 };
 
 /// Asks for DAB and ESP32 in turn, many times.
-// uses-cert: stamp GOLD 0BC4-44C0-13A9-E9D2
+// uses-cert: stamp GOLD ACF6-5467-BD30-DD14
 void changeSources(svc::ISourceSelect& selection)
 {
     for (int i = 0; i < kConcurrentRounds; ++i) {
@@ -215,7 +215,7 @@ void changeSources(svc::ISourceSelect& selection)
 }
 
 /// Changes and reads the profile in use, many times.
-// uses-cert: stamp GOLD DF0C-C409-6C2D-5E09
+// uses-cert: stamp GOLD CA8F-B1ED-E7C3-E193
 void editProfiles(svc::IProfileEditor& editor)
 {
     for (int i = 0; i < kConcurrentRounds; ++i) {
@@ -227,7 +227,7 @@ void editProfiles(svc::IProfileEditor& editor)
 
 /// Every profile written is the one of the source routed at that moment,
 /// while one task changes the source and another the profile.
-// uses-cert: stamp GOLD F062-3EBA-7EB4-DF4E
+// uses-cert: stamp GOLD 3A60-DD5A-6E91-7030
 TEST(ProfileEditingTasks, AProfileNeverLandsOnAnotherSource)
 {
     Radio radio;

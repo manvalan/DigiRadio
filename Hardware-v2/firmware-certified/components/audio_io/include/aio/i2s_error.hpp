@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 28F0-5705-2AA4-A122
+// uses-cert: stamp-file GOLD C522-9E25-8949-55F0
 /// @file
 /// Errors of the I2S link and the result types that carry them.
 #pragma once

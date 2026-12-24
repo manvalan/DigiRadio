@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C3DA-A038-4844-1309
+// uses-cert: stamp-file GOLD 10AF-ABF5-272A-98B9
 /// @file
 /// Values of the tests of the block device of U3. This file holds values
 /// only.

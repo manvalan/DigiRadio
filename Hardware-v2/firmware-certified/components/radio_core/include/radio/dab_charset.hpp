@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D4D1-E2EC-BF3E-2668
+// uses-cert: stamp-file GOLD 3D97-BBB5-7B6F-4720
 /// @file
 /// Character sets of the DAB texts (ETSI TS 101 756, table 1).
 #pragma once

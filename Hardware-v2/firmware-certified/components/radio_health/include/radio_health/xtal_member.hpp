@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 658B-CDC4-EF4B-4B0B
+// uses-cert: stamp-file GOLD 11DF-B74B-E335-09F3
 /// @file
 /// The "xtal" member of the radio object.
 #pragma once

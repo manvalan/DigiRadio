@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E661-AFB4-FC29-D7B5
+// uses-cert: stamp-file GOLD AA88-D49F-A988-338F
 /// @file
 /// Byte layout of the stored playback state.
 
@@ -22,7 +22,7 @@ namespace svc {
 namespace {
 
 /// The stored bytes of the last station.
-// uses-cert: stamp GOLD 321D-38C8-471F-4AB8
+// uses-cert: stamp GOLD D069-C7C7-B12F-A2EC
 std::span<const std::uint8_t> targetBytes(std::span<const std::uint8_t> bytes)
 {
     return bytes.subspan(kPlaybackTargetOffset, kTuneTargetBytes);
@@ -30,7 +30,7 @@ std::span<const std::uint8_t> targetBytes(std::span<const std::uint8_t> bytes)
 
 /// The last station of the bytes, none, or Corrupt when no station could
 /// have it.
-// uses-cert: stamp GOLD 2E87-8955-F24E-1D25
+// uses-cert: stamp GOLD 03D3-C602-0B50-1847
 std::expected<std::optional<TuneTarget>, PlaybackDecodeError> stationAt(
     std::span<const std::uint8_t> bytes)
 {
@@ -45,7 +45,7 @@ std::expected<std::optional<TuneTarget>, PlaybackDecodeError> stationAt(
 }
 
 /// Checks the CRC-32 stored after the fields.
-// uses-cert: stamp GOLD B5A3-90F0-9403-D28A
+// uses-cert: stamp GOLD E166-D222-A555-F996
 std::expected<void, PlaybackDecodeError> checkChecksum(
     std::span<const std::uint8_t> bytes)
 {
@@ -57,7 +57,7 @@ std::expected<void, PlaybackDecodeError> checkChecksum(
 }
 
 /// Bytes of a stored state of that version, or nothing for an unknown one.
-// uses-cert: stamp GOLD C5F8-E9CE-89AD-6603
+// uses-cert: stamp GOLD 68DB-6C5E-584F-A3F1
 std::optional<std::size_t> storedBytesOf(std::uint8_t version)
 {
     if (version == kPlaybackFormatVersion) {
@@ -70,7 +70,7 @@ std::optional<std::size_t> storedBytesOf(std::uint8_t version)
 }
 
 /// Checks that there is something, of a known version and of the right size.
-// uses-cert: stamp GOLD 98ED-3BFF-8DA5-CADC
+// uses-cert: stamp GOLD C2A6-B0BC-4349-9E14
 std::expected<void, PlaybackDecodeError> checkFrame(
     std::span<const std::uint8_t> bytes)
 {
@@ -89,7 +89,7 @@ std::expected<void, PlaybackDecodeError> checkFrame(
 
 /// True when the flags, the band and the source are values that encode
 /// writes.
-// uses-cert: stamp GOLD 91F2-2D79-7427-0EEA
+// uses-cert: stamp GOLD B025-37B8-72B3-0042
 bool hasKnownFields(std::span<const std::uint8_t> bytes)
 {
     return bytes[kPlaybackHasStationOffset] <= 1 &&
@@ -99,7 +99,7 @@ bool hasKnownFields(std::span<const std::uint8_t> bytes)
 }
 
 /// The state of the fields of a checked frame, in the current layout.
-// uses-cert: stamp GOLD 787B-0515-3C52-63B1
+// uses-cert: stamp GOLD DE3F-3045-5A36-634B
 std::expected<PlaybackState, PlaybackDecodeError> readFields(
     std::span<const std::uint8_t> bytes)
 {
@@ -121,7 +121,7 @@ std::expected<PlaybackState, PlaybackDecodeError> readFields(
 
 }  // namespace
 
-// uses-cert: stamp GOLD DB2E-CB67-A128-DBCE
+// uses-cert: stamp GOLD 8F6F-B89C-07BB-D04B
 std::vector<std::uint8_t> PlaybackCodec::encode(const PlaybackState& state)
 {
     const auto station = state.lastStation();
@@ -139,7 +139,7 @@ std::vector<std::uint8_t> PlaybackCodec::encode(const PlaybackState& state)
     return bytes;
 }
 
-// uses-cert: stamp GOLD 0578-E518-8D41-C5AA
+// uses-cert: stamp GOLD 1AC8-AF72-AF10-E96C
 std::expected<PlaybackState, PlaybackDecodeError> PlaybackCodec::decode(
     std::span<const std::uint8_t> bytes)
 {

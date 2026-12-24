@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0496-1B40-A0ED-F769
+// uses-cert: stamp-file GOLD 406D-07D1-7962-8283
 /// @file
 /// Host tests of the block reader and of the stream writer of the files.
 
@@ -27,14 +27,14 @@ using storage::FsFileError;
 using Bytes = core::Size<core::bytes>;
 
 /// The size of a count of bytes.
-// uses-cert: stamp GOLD C344-FA32-913B-78E3
+// uses-cert: stamp GOLD 1973-286B-0E6A-E561
 Bytes bytesOf(std::size_t count)
 {
     return Bytes{static_cast<std::int64_t>(count)};
 }
 
 /// Bytes that differ from one place to the next.
-// uses-cert: stamp GOLD 4557-ABAB-6A39-544E
+// uses-cert: stamp GOLD BD99-FD5E-6E34-7F16
 Content pattern(std::size_t count)
 {
     Content data(count);
@@ -43,17 +43,17 @@ Content pattern(std::size_t count)
 }
 
 /// The name of the image of the radio chip.
-// uses-cert: stamp GOLD 7E0D-04B9-873C-3280
+// uses-cert: stamp GOLD 1BEA-247A-E2EC-33F8
 FileName imageName()
 {
     return FileName::make("si4684.img").value();
 }
 
 /// Reader and writer over fakes, on a mounted volume.
-// uses-cert: stamp GOLD 2A0A-0A7A-A4B1-4210
+// uses-cert: stamp GOLD DB99-2C60-BC1A-4DAF
 struct Rig {
     /// Publishes a mounted volume with room.
-    // uses-cert: stamp GOLD AF53-0D5A-BC0E-DC5F
+    // uses-cert: stamp GOLD C633-2452-9158-0364
     Rig()
     {
         volume.usageResult =
@@ -62,7 +62,7 @@ struct Rig {
     }
 
     /// Publishes a phase of the volume.
-    // uses-cert: stamp GOLD A8C4-7D14-8124-E119
+    // uses-cert: stamp GOLD D125-4843-7BE0-19AE
     void publish(storage::FsState state)
     {
         storage::FsSnapshot now;
@@ -71,7 +71,7 @@ struct Rig {
     }
 
     /// Writes data in blocks of the given size and commits it.
-    // uses-cert: stamp GOLD C265-2459-B76C-9D5F
+    // uses-cert: stamp GOLD D6DF-310C-B1FA-F5CA
     std::expected<void, FsFileError> stream(const Content& data,
                                             std::size_t block)
     {
@@ -84,7 +84,7 @@ struct Rig {
     }
 
     /// Reads the whole file back in blocks of the given size.
-    // uses-cert: stamp GOLD 21BD-D2DB-27EF-166A
+    // uses-cert: stamp GOLD 6F69-DC16-C148-50C0
     Content readBack(std::size_t block) const
     {
         Content seen;
@@ -116,7 +116,7 @@ struct Rig {
     storage::FsFileReader reader{access, io};
 };
 
-// uses-cert: stamp GOLD 97C5-A74B-BDEE-A261
+// uses-cert: stamp GOLD 264A-07DD-7FA4-B96B
 TEST(FsFilePorts, StreamsAndReadsInSmallBlocks)
 {
     Rig rig;
@@ -128,7 +128,7 @@ TEST(FsFilePorts, StreamsAndReadsInSmallBlocks)
     EXPECT_EQ(rig.temp.syncs, 1);
 }
 
-// uses-cert: stamp GOLD 9FB5-4D56-FB9E-BFBE
+// uses-cert: stamp GOLD 9CCF-B8BD-141C-0D3F
 TEST(FsFilePorts, StreamsAndReadsInLargeBlocks)
 {
     Rig rig;
@@ -137,14 +137,14 @@ TEST(FsFilePorts, StreamsAndReadsInLargeBlocks)
     EXPECT_EQ(rig.readBack(kLargeBlock), data);
 }
 
-// uses-cert: stamp GOLD 11EF-8C69-B77B-5A33
+// uses-cert: stamp GOLD B0BB-90D4-E56C-164D
 TEST(FsFilePorts, AMissingFileHasNoSize)
 {
     Rig rig;
     EXPECT_EQ(rig.reader.size(imageName()).value(), std::nullopt);
 }
 
-// uses-cert: stamp GOLD 5B66-B39B-32D4-A15D
+// uses-cert: stamp GOLD 0BD1-8624-E453-772A
 TEST(FsFilePorts, NothingReachesTheVolumeDuringAFormat)
 {
     Rig rig;
@@ -161,7 +161,7 @@ TEST(FsFilePorts, NothingReachesTheVolumeDuringAFormat)
               FsFileError::NotMounted);
 }
 
-// uses-cert: stamp GOLD C721-5300-1B3C-1774
+// uses-cert: stamp GOLD 6796-E37C-F3F2-BE47
 TEST(FsFilePorts, WritesNothingDuringAnUpdate)
 {
     Rig rig;
@@ -176,7 +176,7 @@ TEST(FsFilePorts, WritesNothingDuringAnUpdate)
     EXPECT_EQ(rig.temp.aborts, 1);
 }
 
-// uses-cert: stamp GOLD CD95-D41D-C581-EF57
+// uses-cert: stamp GOLD 45DD-E477-C7E6-CD79
 TEST(FsFilePorts, AWrongReadBackKeepsTheOldFile)
 {
     Rig rig;
@@ -189,7 +189,7 @@ TEST(FsFilePorts, AWrongReadBackKeepsTheOldFile)
     EXPECT_EQ(rig.temp.aborts, 1);
 }
 
-// uses-cert: stamp GOLD 5C39-2231-F450-35D7
+// uses-cert: stamp GOLD 2977-B7D7-7636-B775
 TEST(FsFilePorts, HoldsToTheAnnouncedSize)
 {
     Rig rig;
@@ -202,7 +202,7 @@ TEST(FsFilePorts, HoldsToTheAnnouncedSize)
     EXPECT_TRUE(rig.io.files.empty());
 }
 
-// uses-cert: stamp GOLD 1A61-756E-B416-E65A
+// uses-cert: stamp GOLD 9A18-9D32-7F99-CE52
 TEST(FsFilePorts, WritesOneFileAtATime)
 {
     Rig rig;
@@ -216,7 +216,7 @@ TEST(FsFilePorts, WritesOneFileAtATime)
     EXPECT_TRUE(rig.writer.begin(imageName(), bytesOf(kSmallBlock)));
 }
 
-// uses-cert: stamp GOLD B7D2-BEE0-B021-2EF7
+// uses-cert: stamp GOLD 50CD-0AE6-E3C3-BFAB
 TEST(FsFilePorts, RefusesAFileWithoutRoom)
 {
     Rig rig;
@@ -226,7 +226,7 @@ TEST(FsFilePorts, RefusesAFileWithoutRoom)
               FsFileError::Full);
 }
 
-// uses-cert: stamp GOLD B04B-AAF9-E2C7-F421
+// uses-cert: stamp GOLD 4485-0300-35F8-1E1C
 TEST(FsFilePorts, AFailedCommitKeepsTheOldFile)
 {
     Rig rig;
@@ -240,11 +240,11 @@ TEST(FsFilePorts, AFailedCommitKeepsTheOldFile)
 }
 
 /// A hook that writes the image once and counts its calls.
-// uses-cert: stamp GOLD 27C5-1FDC-84BB-E11F
+// uses-cert: stamp GOLD F40E-FDD5-F5B3-9B4B
 class CountingHook final : public storage::IMountedHook {
 public:
     /// Writes a small image and reads its size back.
-    // uses-cert: stamp GOLD 8B67-CA0A-6F69-99F9
+    // uses-cert: stamp GOLD 8BE9-085B-CD44-B269
     void afterMount(storage::IFileWriter& writer,
                     const storage::IFileReader& reader) override
     {
@@ -265,7 +265,7 @@ public:
     std::optional<Bytes> seen;
 };
 
-// uses-cert: stamp GOLD 9432-3F68-C1D0-438D
+// uses-cert: stamp GOLD A28F-11F6-EE6A-9727
 TEST(MountedHookRunner, RunsOnceAndOnlyOnAMountedVolume)
 {
     Rig rig;
@@ -283,7 +283,7 @@ TEST(MountedHookRunner, RunsOnceAndOnlyOnAMountedVolume)
     EXPECT_EQ(hook.seen, bytesOf(kSmallBlock));
 }
 
-// uses-cert: stamp GOLD 11DF-2146-19A2-9FC7
+// uses-cert: stamp GOLD 27E5-A1AB-C65D-2B42
 TEST(FlashIoIdentity, AnswersWhatTheTransportReads)
 {
     FakeFlashIo io;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5F64-4352-F699-21D2
+// uses-cert: stamp-file GOLD 68D9-3265-441F-6861
 /// @file
 /// Host tests of the I2C bus that the start attaches late.
 
@@ -19,7 +19,7 @@ constexpr platform::I2cTimeout kTiming = platform::kI2cDefaultTimeout;
 
 }  // namespace
 
-// uses-cert: stamp GOLD 45E1-41D3-6931-F3E9
+// uses-cert: stamp GOLD F81D-41F3-AEDB-333F
 TEST(LateI2cBus, FailsWithDriverBeforeAttach)
 {
     composition::LateI2cBus bus;
@@ -28,7 +28,7 @@ TEST(LateI2cBus, FailsWithDriverBeforeAttach)
     EXPECT_EQ(status.error(), platform::PlatformError::Driver);
 }
 
-// uses-cert: stamp GOLD 5181-5DE2-7F00-EEC4
+// uses-cert: stamp GOLD 8435-2FD1-FAC1-0AAB
 TEST(LateI2cBus, EveryCallFailsBeforeAttach)
 {
     composition::LateI2cBus bus;
@@ -42,7 +42,7 @@ TEST(LateI2cBus, EveryCallFailsBeforeAttach)
         .timeout = kTiming}));
 }
 
-// uses-cert: stamp GOLD 1DE4-23FD-6B88-4141
+// uses-cert: stamp GOLD 84A8-09E1-7C37-F572
 TEST(LateI2cBus, GoesToTheAttachedBus)
 {
     storage_test::FakeEepromBus real;

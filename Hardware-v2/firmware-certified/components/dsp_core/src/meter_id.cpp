@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A995-10A6-C3AA-7A2E
+// uses-cert: stamp-file GOLD 10DC-DA58-2799-F0F1
 /// @file
 /// The level meters of DSP program v5 that the firmware reads.
 
@@ -22,7 +22,7 @@ constexpr std::array kMeterCells{kCellMeterRadioLeft, kCellMeterRadioRight,
 
 }  // namespace
 
-// uses-cert: stamp GOLD DD56-F5D6-7327-C40F
+// uses-cert: stamp GOLD 2065-5144-4EFA-9388
 CellAddress meterCell(MeterId meter)
 {
     return kMeterCells[static_cast<std::size_t>(meter)];

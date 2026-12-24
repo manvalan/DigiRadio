@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BEAB-C44B-C208-0C2C
+// uses-cert: stamp-file GOLD D7DB-2D70-D03A-9213
 /// @file
 /// Host tests of the fs task in the heartbeat monitor, also through a whole
 /// format of U3 with every block at its worst.
@@ -18,10 +18,10 @@
 namespace {
 
 /// Uptime the test sets.
-// uses-cert: stamp GOLD 4952-64B5-206E-289F
+// uses-cert: stamp GOLD 7121-7A3C-FCD3-FE03
 class SetClock final : public core::IMonotonicClock {
 public:
-    // uses-cert: stamp GOLD 5D15-1EA6-8DA5-1EA7
+    // uses-cert: stamp GOLD 02D9-6610-DEB4-3479
     [[nodiscard]] core::Instant<core::ms> now() const override
     {
         return at;
@@ -31,7 +31,7 @@ public:
 };
 
 /// The fakes under the volume.
-// uses-cert: stamp GOLD 2B9C-2980-D6CE-3131
+// uses-cert: stamp GOLD D8C4-D9DA-9965-AA47
 struct Fakes {
     storage_test::FakeAttach attach;
     storage_test::FakeLittleFs library;
@@ -40,9 +40,9 @@ struct Fakes {
 };
 
 /// The volume beating in a monitor where the fs task is registered.
-// uses-cert: stamp GOLD 4152-C528-4098-D7CE
+// uses-cert: stamp GOLD 4EB3-D2E2-DA2F-950A
 struct Rig : Fakes {
-    // uses-cert: stamp GOLD 3CA7-0BAB-AC0D-DDF7
+    // uses-cert: stamp GOLD 3BA7-2A2C-F740-0699
     Rig()
     {
         EXPECT_TRUE(
@@ -57,7 +57,7 @@ struct Rig : Fakes {
         storage::U3Probe::read(storage_test::kProbed)};
 };
 
-// uses-cert: stamp GOLD 5D4A-D793-AC13-532D
+// uses-cert: stamp GOLD 602F-A152-3A4C-B3A0
 TEST(MonitorHeartbeat, KeepsTheFsTaskAliveThroughAWholeSlowFormat)
 {
     Rig rig;
@@ -70,7 +70,7 @@ TEST(MonitorHeartbeat, KeepsTheFsTaskAliveThroughAWholeSlowFormat)
     EXPECT_GT(rig.library.erases.blocks.size(), 2U);
 }
 
-// uses-cert: stamp GOLD 2263-AF47-0045-76E1
+// uses-cert: stamp GOLD 4E98-91E2-3D28-8022
 TEST(FsTaskPlan, IsTheIdlePriorityTaskNineThatTheMonitorWatches)
 {
     const boot_shell::PeriodicPlan plan = storage_shell::fsTaskPlan();
@@ -81,7 +81,7 @@ TEST(FsTaskPlan, IsTheIdlePriorityTaskNineThatTheMonitorWatches)
     EXPECT_GT(plan.stackWords, 0U);
 }
 
-// uses-cert: stamp GOLD B120-B336-20B5-E2A6
+// uses-cert: stamp GOLD CF32-1EC5-70B4-49F2
 TEST(FsTaskPlan, KeepsTheWorstSilenceWithItsShortQueueWait)
 {
     EXPECT_EQ(storage::kFsQueueWait, storage_test::kExpectedFsQueueWait);

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 18E6-7B76-4F01-076A
+// uses-cert: stamp-file GOLD C2BE-CD5F-4EFA-DDE8
 /// @file
 /// A policy driven with instants in milliseconds.
 #pragma once
@@ -25,13 +25,13 @@ constexpr setup_ap::NetworkObservation kUnset{
     setup_ap::UpdateActivity::Idle};
 
 /// The policy of the product and the way to ask it.
-// uses-cert: stamp GOLD B706-858E-883F-BA2B
+// uses-cert: stamp GOLD BF17-6DE6-5089-E7B6
 struct PolicyRig {
     /// The policy under test.
     setup_ap::AccessPointPolicy policy{setup_ap::kDefaultApTiming};
 
     /// What the policy asks at the instant.
-    // uses-cert: stamp GOLD 1BF8-52F1-D2D9-BD32
+    // uses-cert: stamp GOLD 9BC6-E4AB-3B43-D684
     setup_ap::ApCommand at(core::Delay<core::ms> since,
                            const setup_ap::NetworkObservation& seen,
                            setup_ap::ApState state)
@@ -40,7 +40,7 @@ struct PolicyRig {
     }
 
     /// What the policy asks with the access point closed.
-    // uses-cert: stamp GOLD E63C-68DD-74D2-8EB6
+    // uses-cert: stamp GOLD 80A4-B424-DB98-AA41
     setup_ap::ApCommand closed(core::Delay<core::ms> since,
                                const setup_ap::NetworkObservation& seen)
     {

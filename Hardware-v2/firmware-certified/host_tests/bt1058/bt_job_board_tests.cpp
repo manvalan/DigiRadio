@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F7F8-11ED-9D95-A59C
+// uses-cert: stamp-file GOLD 1A7F-9DE5-63CF-A630
 /// @file
 /// Tests of the board of the orders, also across two tasks.
 #include <gtest/gtest.h>
@@ -20,7 +20,7 @@ using bt1058::UserStop;
 
 const bt1058::BtOrder kDrop = bt1058::BtDisconnectOrder{};
 
-// uses-cert: stamp GOLD 08C3-598E-1056-603E
+// uses-cert: stamp GOLD 2A68-FAE1-4F7D-A820
 bt1058::BtOrder connection()
 {
     return bt1058::BtConnectOrder{
@@ -28,7 +28,7 @@ bt1058::BtOrder connection()
         core::Delay<core::ms>{bt1058_test::kConnectBudgetMs}};
 }
 
-// uses-cert: stamp GOLD 0CBB-F852-6A0C-F727
+// uses-cert: stamp GOLD CA20-C424-D56D-933D
 bt1058::BtJobReceipt give(BtJobBoard& board, const bt1058::BtOrder& order,
                           BtJobOrigin origin)
 {
@@ -37,7 +37,7 @@ bt1058::BtJobReceipt give(BtJobBoard& board, const bt1058::BtOrder& order,
     return receipt;
 }
 
-// uses-cert: stamp GOLD 92F9-1055-2242-238B
+// uses-cert: stamp GOLD 9387-1978-50E7-3745
 std::optional<BtJobFailure> failureOf(const BtJobBoard& board,
                                       bt1058::BtJobId id)
 {
@@ -48,7 +48,7 @@ std::optional<BtJobFailure> failureOf(const BtJobBoard& board,
     return report->error();
 }
 
-// uses-cert: stamp GOLD 4FA8-F23D-86F3-A900
+// uses-cert: stamp GOLD 0C68-D576-16E2-6729
 TEST(BtJobBoard, OneOrderOfTheUserAtATime)
 {
     BtJobBoard board;
@@ -62,7 +62,7 @@ TEST(BtJobBoard, OneOrderOfTheUserAtATime)
               BtJobFailure::Busy);
 }
 
-// uses-cert: stamp GOLD 032C-70EC-B16E-B6D7
+// uses-cert: stamp GOLD F31A-0DE5-7425-5CC1
 TEST(BtJobBoard, TheEndIsCollectedAndTheBoardIsFreeAgain)
 {
     BtJobBoard board;
@@ -77,7 +77,7 @@ TEST(BtJobBoard, TheEndIsCollectedAndTheBoardIsFreeAgain)
     EXPECT_TRUE(give(board, kDrop, BtJobOrigin::User).has_value());
 }
 
-// uses-cert: stamp GOLD EA00-E806-ED59-FBFB
+// uses-cert: stamp GOLD 66D2-693B-0DF1-4990
 TEST(BtJobBoard, TheUserTakesBackWhatTheRadioDoesByItself)
 {
     BtJobBoard board;
@@ -93,7 +93,7 @@ TEST(BtJobBoard, TheUserTakesBackWhatTheRadioDoesByItself)
     EXPECT_FALSE(board.collect(*user).has_value());
 }
 
-// uses-cert: stamp GOLD D7B7-1506-EC1D-D63C
+// uses-cert: stamp GOLD 865A-2893-4BCB-F0D6
 TEST(BtJobBoard, AWaitingOrderOfTheRadioIsReplaced)
 {
     BtJobBoard board;
@@ -103,7 +103,7 @@ TEST(BtJobBoard, AWaitingOrderOfTheRadioIsReplaced)
     EXPECT_EQ(failureOf(board, *own), BtJobFailure::Aborted);
 }
 
-// uses-cert: stamp GOLD 5706-B5FF-DF64-E2CC
+// uses-cert: stamp GOLD 4DF6-A785-BD85-2C5C
 TEST(BtJobBoard, ACancelledOrderEnds)
 {
     BtJobBoard board;
@@ -116,7 +116,7 @@ TEST(BtJobBoard, ACancelledOrderEnds)
     EXPECT_EQ(failureOf(board, *id), BtJobFailure::Aborted);
 }
 
-// uses-cert: stamp GOLD 881A-E04C-C37A-A49D
+// uses-cert: stamp GOLD EDEB-70CE-75FB-285A
 TEST(BtJobBoard, ACancelBeforeTheStartNeverStartsIt)
 {
     BtJobBoard board;
@@ -129,7 +129,7 @@ TEST(BtJobBoard, ACancelBeforeTheStartNeverStartsIt)
     EXPECT_EQ(failureOf(board, *id), BtJobFailure::Aborted);
 }
 
-// uses-cert: stamp GOLD CB9A-95A4-FD4B-DF80
+// uses-cert: stamp GOLD B939-0EE7-70DC-4913
 TEST(BtJobBoard, TellsTheActivityAndTheWishToStayDisconnected)
 {
     BtJobBoard board;
@@ -148,7 +148,7 @@ TEST(BtJobBoard, TellsTheActivityAndTheWishToStayDisconnected)
     EXPECT_EQ(board.userStop(), UserStop::None);
 }
 
-// uses-cert: stamp GOLD 9A7E-2407-5214-F33B
+// uses-cert: stamp GOLD DEF2-ABED-C613-971C
 TEST(BtJobBoard, TwoTasksMeetWithoutARace)
 {
     BtJobBoard board;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8387-F8EC-BBD7-9291
+// uses-cert: stamp-file GOLD BB52-8FC9-AE96-7EB2
 /// @file
 /// Constant-time comparison: the differences of all bytes are folded in one
 /// value that is looked at only at the end.
@@ -9,7 +9,7 @@
 
 namespace ble_maint {
 
-// uses-cert: stamp GOLD 29F9-9867-AA38-F5A3
+// uses-cert: stamp GOLD A773-25C2-0525-E576
 bool constantTimeEqual(std::span<const std::uint8_t> first,
                        std::span<const std::uint8_t> second) noexcept
 {

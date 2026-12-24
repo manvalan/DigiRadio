@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B8C4-E8C8-5FE5-1B93
+// uses-cert: stamp-file GOLD 9A49-2E85-EE91-3C18
 /// @file
 /// Tests of the profiles in RAM and of their delayed writing.
 #include <gtest/gtest.h>
@@ -29,25 +29,25 @@ using svc::StoreKey;
 const auto kPlain = core::SoundProfile::factory();
 
 /// A book over a hooked store.
-// uses-cert: stamp GOLD 051A-704D-10A7-BECE
+// uses-cert: stamp GOLD 74BE-84C5-2FF2-BB2C
 class ProfileBookFixture : public ::testing::Test {
 protected:
     HookedStore store_;
     ProfileBook book_{store_};
 
     /// The fake underneath.
-    // uses-cert: stamp GOLD 6828-F475-D10D-E2C4
+    // uses-cert: stamp GOLD 204E-F3AD-46A6-9290
     station_test::FakeStoreState& stored() { return store_.inner.state(); }
 
     /// Puts the bytes under the key of the profiles.
-    // uses-cert: stamp GOLD 2E65-CF08-93AD-D606
+    // uses-cert: stamp GOLD 0F36-02FD-D3CC-1B92
     void keep(const std::vector<std::uint8_t>& bytes)
     {
         stored().values[StoreKey::AudioProfiles] = bytes;
     }
 
     /// Changes the DAB profile.
-    // uses-cert: stamp GOLD FA82-8829-83DE-A436
+    // uses-cert: stamp GOLD 1448-7366-E1FB-D994
     void shapeDab(core::Delay<core::ms> when)
     {
         ASSERT_TRUE(
@@ -55,7 +55,7 @@ protected:
     }
 };
 
-// uses-cert: stamp GOLD F4AB-99FF-6E86-9CFD
+// uses-cert: stamp GOLD D52E-EAE4-4A41-AC49
 TEST_F(ProfileBookFixture, RefusesChangesBeforeTheLoad)
 {
     EXPECT_FALSE(book_.writable());
@@ -65,7 +65,7 @@ TEST_F(ProfileBookFixture, RefusesChangesBeforeTheLoad)
     EXPECT_EQ(book_.profileOf(ProfiledSource::Dab), kPlain);
 }
 
-// uses-cert: stamp GOLD 71A1-944B-C845-0245
+// uses-cert: stamp GOLD 5F4B-4C2C-F4BA-B65F
 TEST_F(ProfileBookFixture, AnAbsentKeyGivesTheFactoryProfiles)
 {
     EXPECT_TRUE(book_.load().has_value());
@@ -77,7 +77,7 @@ TEST_F(ProfileBookFixture, AnAbsentKeyGivesTheFactoryProfiles)
     EXPECT_EQ(stored().writes, 0U);
 }
 
-// uses-cert: stamp GOLD A077-095D-02FA-370F
+// uses-cert: stamp GOLD D5C7-B616-386F-E2F8
 TEST_F(ProfileBookFixture, TakesTheStoredProfiles)
 {
     keep(svc::ProfileCodec::encode(svc::ProfileSet::factory().with(
@@ -89,7 +89,7 @@ TEST_F(ProfileBookFixture, TakesTheStoredProfiles)
     EXPECT_EQ(book_.profileOf(ProfiledSource::Fm), kPlain);
 }
 
-// uses-cert: stamp GOLD 82F9-7C40-05E7-5D56
+// uses-cert: stamp GOLD F5CD-104C-41A5-0585
 TEST_F(ProfileBookFixture, ACorruptBlobIsReplacedByTheNextChange)
 {
     keep({svc::kProfileBlobVersion});
@@ -102,7 +102,7 @@ TEST_F(ProfileBookFixture, ACorruptBlobIsReplacedByTheNextChange)
     EXPECT_EQ(stored().writes, 1U);
 }
 
-// uses-cert: stamp GOLD 8E89-C15E-7B75-D3A1
+// uses-cert: stamp GOLD F41B-A566-4800-4DCD
 TEST_F(ProfileBookFixture, AValueTooLongIsCorrupt)
 {
     stored().readFailure = StoreError::TooLarge;
@@ -111,7 +111,7 @@ TEST_F(ProfileBookFixture, AValueTooLongIsCorrupt)
     EXPECT_TRUE(book_.writable());
 }
 
-// uses-cert: stamp GOLD C231-A94D-094F-E9CB
+// uses-cert: stamp GOLD 9F9C-781C-0F64-DCD4
 TEST_F(ProfileBookFixture, ANewerVersionIsNeverWrittenOver)
 {
     keep({kUnknownVersion});
@@ -127,7 +127,7 @@ TEST_F(ProfileBookFixture, ANewerVersionIsNeverWrittenOver)
     EXPECT_EQ(stored().reads, 1U);
 }
 
-// uses-cert: stamp GOLD 193D-1228-DADA-370C
+// uses-cert: stamp GOLD C3C8-424A-5302-F430
 TEST_F(ProfileBookFixture, AFailedReadIsTriedAgainOncePerDelay)
 {
     stored().readFailure = StoreError::ReadFailed;
@@ -144,7 +144,7 @@ TEST_F(ProfileBookFixture, AFailedReadIsTriedAgainOncePerDelay)
     EXPECT_EQ(stored().writes, 0U);
 }
 
-// uses-cert: stamp GOLD 5D56-099D-521B-0938
+// uses-cert: stamp GOLD 5386-3C61-A481-51D8
 TEST_F(ProfileBookFixture, WritesOnlyAfterTheQuietTime)
 {
     ASSERT_TRUE(book_.load().has_value());
@@ -161,7 +161,7 @@ TEST_F(ProfileBookFixture, WritesOnlyAfterTheQuietTime)
     EXPECT_EQ(again.profileOf(ProfiledSource::Dab), shapedProfile());
 }
 
-// uses-cert: stamp GOLD A7DF-B3DD-151F-C67E
+// uses-cert: stamp GOLD E1C3-A3F6-16EF-87E1
 TEST_F(ProfileBookFixture, AChangeUndoneInTimeWritesNothing)
 {
     ASSERT_TRUE(book_.load().has_value());
@@ -173,7 +173,7 @@ TEST_F(ProfileBookFixture, AChangeUndoneInTimeWritesNothing)
     EXPECT_EQ(stored().writes, 0U);
 }
 
-// uses-cert: stamp GOLD DFF2-C733-9051-378C
+// uses-cert: stamp GOLD EDD9-AD31-86CF-3F9D
 TEST_F(ProfileBookFixture, AFailedWriteIsReportedAndTriedAgain)
 {
     ASSERT_TRUE(book_.load().has_value());
@@ -190,7 +190,7 @@ TEST_F(ProfileBookFixture, AFailedWriteIsReportedAndTriedAgain)
     EXPECT_EQ(book_.status().write, ProfileWrite::Written);
 }
 
-// uses-cert: stamp GOLD 1F2B-B4AA-EAB4-3103
+// uses-cert: stamp GOLD 1822-25AD-CA29-47C2
 TEST_F(ProfileBookFixture, AChangeMadeWhileWritingIsWrittenToo)
 {
     ASSERT_TRUE(book_.load().has_value());
@@ -207,7 +207,7 @@ TEST_F(ProfileBookFixture, AChangeMadeWhileWritingIsWrittenToo)
     EXPECT_EQ(stored().writes, 2U);
 }
 
-// uses-cert: stamp GOLD D2FA-072D-D19E-93C7
+// uses-cert: stamp GOLD BDD8-C47A-B999-4559
 TEST_F(ProfileBookFixture, CountsTimeBeyondThirtyTwoBits)
 {
     ASSERT_TRUE(book_.load().has_value());
@@ -219,7 +219,7 @@ TEST_F(ProfileBookFixture, CountsTimeBeyondThirtyTwoBits)
     EXPECT_EQ(stored().writes, 1U);
 }
 
-// uses-cert: stamp GOLD 69AE-DAF1-5B22-97A2
+// uses-cert: stamp GOLD ABF3-B1E6-E928-DCE8
 TEST_F(ProfileBookFixture, ChangesReadsAndWritesMayRunTogether)
 {
     ASSERT_TRUE(book_.load().has_value());

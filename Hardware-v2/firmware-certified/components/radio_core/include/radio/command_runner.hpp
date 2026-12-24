@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 00EA-997C-E471-344A
+// uses-cert: stamp-file GOLD 3028-DB94-95E6-DE8C
 /// @file
 /// Carries out the radio commands on the chip.
 #pragma once
@@ -13,7 +13,7 @@ namespace radio {
 
 /// Does what a command says. It does not ask about the analog side: the
 /// service calls it only when the chip may be used.
-// uses-cert: stamp GOLD 6E82-888D-D6E3-F18E
+// uses-cert: stamp GOLD B8E0-5A5D-B6C1-9B16
 class CommandRunner {
 public:
     /// The hardware must outlive the runner.

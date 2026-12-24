@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4468-8628-8C2F-2982
+// uses-cert: stamp-file GOLD 306C-885E-1921-98E8
 // The release manifest, with the rules of the radio's own parser: fixed
 // host, https only, under /firmware/v2/, at most 4096 bytes.
 "use strict";
@@ -10,11 +10,11 @@
   const segment = "[A-Za-z0-9_-][A-Za-z0-9._-]*";
   const filePath = new RegExp(`^(${segment}/)*${segment}$`);
 
-  // uses-cert: stamp GOLD 48C9-FFDB-F843-608F
+  // uses-cert: stamp GOLD 5CD6-F083-8888-7494
   const isDigest = (value) => typeof value === "string" &&
     value.length === DR.limits.digestHexDigits && hexDigits.test(value);
 
-  // uses-cert: stamp GOLD 5AB7-3E41-29B1-84B5
+  // uses-cert: stamp GOLD 8C05-260E-70AB-2915
   function isFirmwareUrl(value) {
     const prefix = DR.config.siteBase + DR.config.firmwarePath;
     return typeof value === "string" && value.startsWith(prefix) &&
@@ -22,41 +22,41 @@
   }
 
   const rules = {
-    // uses-cert: stamp GOLD 843B-4582-1381-08FC
+    // uses-cert: stamp GOLD 8277-861E-DA14-5187
     schema: (value) => value === 1,
-    // uses-cert: stamp GOLD C8FC-6631-2E44-32F7
+    // uses-cert: stamp GOLD 298F-B98D-5120-A90C
     board: (value) => value === DR.config.board,
-    // uses-cert: stamp GOLD 2756-9E81-6BB2-65E4
+    // uses-cert: stamp GOLD 3FE3-1372-D424-F4A5
     project: (value) => value === DR.config.project,
-    // uses-cert: stamp GOLD BB5C-9230-DF0E-8EFA
+    // uses-cert: stamp GOLD 5265-CC4F-DD0A-87CD
     version: (value) => DR.parseVersion(value) !== null,
-    // uses-cert: stamp GOLD 5225-F8DC-501A-2FA6
+    // uses-cert: stamp GOLD B843-98B8-CD1F-9F28
     size: (value) => Number.isInteger(value) && value > 0 &&
       value <= DR.limits.imageBytes,
     sha256: isDigest,
     url: isFirmwareUrl,
-    // uses-cert: stamp GOLD 5656-F225-2BD9-1995
+    // uses-cert: stamp GOLD 672B-8EDB-C99B-EECE
     notes: (value) => typeof value === "string",
-    // uses-cert: stamp GOLD 3A4F-4EB4-EF32-8F43
+    // uses-cert: stamp GOLD D226-F3D6-420C-AAC8
     approved: (value) => Array.isArray(value) &&
       value.length <= DR.limits.approvedEntries && value.every(isDigest),
   };
 
-  // uses-cert: stamp GOLD 5435-C113-8FAD-8AA5
+  // uses-cert: stamp GOLD 0DDC-7A66-93E7-1C25
   const invalid = () => new DR.UpdateError(
     "Le informazioni sull'aggiornamento sul sito non sono valide.");
 
-  // uses-cert: stamp GOLD 2616-AB58-9FC5-F37B
+  // uses-cert: stamp GOLD E5C2-A74D-C54C-6A8B
   DR.parseManifest = (bytes) => {
     const manifest = bytes.length <= DR.limits.manifestBytes &&
       DR.parseJson(bytes);
     if (!manifest || !Object.entries(rules)
-      // uses-cert: stamp GOLD 9DC4-1449-EE68-410A
+      // uses-cert: stamp GOLD FEF4-399C-FB3A-8909
       .every(([name, holds]) => holds(manifest[name]))) {
       throw invalid();
     }
     return { ...manifest, sha256: manifest.sha256.toLowerCase(),
-      // uses-cert: stamp GOLD B8AF-6870-E32D-83F7
+      // uses-cert: stamp GOLD 4C21-BDE4-B472-D212
       approved: manifest.approved.map((digest) => digest.toLowerCase()) };
   };
 }

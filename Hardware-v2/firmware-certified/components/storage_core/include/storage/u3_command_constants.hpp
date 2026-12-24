@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 47C1-8E4F-6887-09B2
+// uses-cert: stamp-file GOLD 6056-AC99-DE6D-029E
 /// @file
 /// Opcodes that no command of the filesystem may ever send to U3. This
 /// file holds values only.

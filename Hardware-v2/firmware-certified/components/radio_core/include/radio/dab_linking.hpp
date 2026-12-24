@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 73F8-C488-4D3B-E95C
+// uses-cert: stamp-file GOLD 17ED-8841-D3C7-8551
 /// @file
 /// Where the service on air is also sent: FIG 0/6, 0/24 and 0/21 as the
 /// Si4684 gives them.
@@ -21,19 +21,19 @@
 namespace radio {
 
 /// Tag of a linkage set number.
-// uses-cert: stamp GOLD 643E-C399-6EBD-63A2
+// uses-cert: stamp GOLD 536C-3B32-8F28-EB30
 struct LinkageSetTag {
     using Rep = std::uint16_t;
 };
 
 /// Tag of an identifier inside a linkage set: a SId or a PI.
-// uses-cert: stamp GOLD 80A9-C259-A3F2-341B
+// uses-cert: stamp GOLD 8B6F-73F2-275F-8260
 struct LinkIdTag {
     using Rep = std::uint32_t;
 };
 
 /// Tag of the key of a frequency entry: an EId or a PI.
-// uses-cert: stamp GOLD A705-1EFB-F1CE-6482
+// uses-cert: stamp GOLD 4E2B-7D75-EFA3-DAC6
 struct FiKeyTag {
     using Rep = std::uint32_t;
 };
@@ -52,7 +52,7 @@ enum class LinkHardness : std::uint8_t { Soft, Hard };
 enum class LinkKind : std::uint8_t { Dab, RdsPi, AmFm, Drm };
 
 /// One segment of a linkage set.
-// uses-cert: stamp GOLD 220D-6603-77F0-3CCB
+// uses-cert: stamp GOLD 0B59-8552-C75E-9C37
 struct LinkageSet {
     LinkageSetNumber lsn{0};
     LinkActivation activation{LinkActivation::Inactive};
@@ -70,7 +70,7 @@ using OtherEnsembles = FixedList<DabEnsembleId, kMaxOtherEnsembles>;
 using FiTarget = std::variant<DabChannel, FmFrequency>;
 
 /// One frequency of a DAB ensemble or of an FM station.
-// uses-cert: stamp GOLD 3197-0BFA-6172-FFCE
+// uses-cert: stamp GOLD 25F7-9ADC-AC6D-C8B2
 struct FrequencyEntry {
     FiKey key;
     FiTarget target;

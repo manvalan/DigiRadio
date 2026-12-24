@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2FC2-9D0B-BE81-6A6D
+// uses-cert: stamp-file GOLD 7FA1-EF7A-CD7F-83D9
 /// @file
 /// Host tests of the hand-driven transport of U3 over a fake NOR flash.
 
@@ -21,11 +21,11 @@ using Bytes = core::Size<core::bytes>;
 using platform::PlatformError;
 
 /// Counts the beats.
-// uses-cert: stamp GOLD 3B1A-DA0D-D873-F5A9
+// uses-cert: stamp GOLD 2826-023E-56A2-FD20
 class CountingBeat final : public IHeartbeat {
 public:
     /// Adds one.
-    // uses-cert: stamp GOLD 3BE9-C640-D81D-89D3
+    // uses-cert: stamp GOLD C40E-4A64-82A8-09B9
     void beat() override { ++beats; }
 
     /// Beats so far.
@@ -33,11 +33,11 @@ public:
 };
 
 /// A clock that moves only when the task gives the processor away.
-// uses-cert: stamp GOLD A946-AE36-A445-F94E
+// uses-cert: stamp GOLD B57E-2525-1BAB-D4E5
 class SteppingTime final : public IYield, public core::IMonotonicClock {
 public:
     /// Moves the clock on.
-    // uses-cert: stamp GOLD 7970-C7D6-C7F0-A07B
+    // uses-cert: stamp GOLD 9E9E-C325-142E-0AC6
     void yieldFor(std::uint32_t /*ms*/) override
     {
         ++yields;
@@ -45,7 +45,7 @@ public:
     }
 
     /// The time so far.
-    // uses-cert: stamp GOLD 046A-4416-CCB4-D366
+    // uses-cert: stamp GOLD 5D93-1033-3DA1-58ED
     [[nodiscard]] core::Instant<core::ms> now() const override
     {
         return core::Instant<core::ms>{core::Delay<core::ms>{nowMs}};
@@ -58,7 +58,7 @@ public:
 };
 
 /// The transport over a fake part.
-// uses-cert: stamp GOLD EBE6-38B3-FB95-D11E
+// uses-cert: stamp GOLD D9B8-27B6-11D7-047B
 struct Rig {
     /// The part.
     FakeNorPins pins;
@@ -73,28 +73,28 @@ struct Rig {
 };
 
 /// The address of a count of bytes.
-// uses-cert: stamp GOLD 5D75-1A10-6D3D-7B54
+// uses-cert: stamp GOLD 462F-B83A-29F5-160A
 core::FlashOffset at(std::int64_t count)
 {
     return core::FlashOffset{Bytes{count}};
 }
 
 /// The test page.
-// uses-cert: stamp GOLD 35F4-DF65-D18E-E80A
+// uses-cert: stamp GOLD 6142-6BD7-644C-F9C2
 PageAddress page()
 {
     return PageAddress::make(at(kTestPage)).value();
 }
 
 /// The test sector.
-// uses-cert: stamp GOLD 3A7D-7692-4850-B297
+// uses-cert: stamp GOLD 9F28-5E14-7F33-F700
 SectorAddress sector()
 {
     return SectorAddress::make(at(kTestSector)).value();
 }
 
 /// A page full of the test byte.
-// uses-cert: stamp GOLD 23D3-AC34-65B2-0B4A
+// uses-cert: stamp GOLD B4C0-EA2E-E554-C8F4
 std::array<std::uint8_t, kPageBytes> fullPage()
 {
     std::array<std::uint8_t, kPageBytes> data{};
@@ -102,7 +102,7 @@ std::array<std::uint8_t, kPageBytes> fullPage()
     return data;
 }
 
-// uses-cert: stamp GOLD EA88-5311-E60B-E149
+// uses-cert: stamp GOLD 3DBE-B170-89BF-82B7
 TEST(BitBangFlashIo, ProgramsAPageAndReadsItBack)
 {
     Rig rig;
@@ -118,7 +118,7 @@ TEST(BitBangFlashIo, ProgramsAPageAndReadsItBack)
     EXPECT_EQ(rig.pins.chip.unknownFrames, 0);
 }
 
-// uses-cert: stamp GOLD EFF8-2EF9-057A-E982
+// uses-cert: stamp GOLD FD57-9F11-C09D-455D
 TEST(BitBangFlashIo, ErasesASectorAndBeats)
 {
     Rig rig;
@@ -129,7 +129,7 @@ TEST(BitBangFlashIo, ErasesASectorAndBeats)
     EXPECT_GE(rig.beat.beats, 1);
 }
 
-// uses-cert: stamp GOLD 0AF1-A338-ADD0-4B9F
+// uses-cert: stamp GOLD E701-ADE5-6690-4EBD
 TEST(BitBangFlashIo, FindsAPageCutByAPowerLoss)
 {
     Rig rig;
@@ -138,7 +138,7 @@ TEST(BitBangFlashIo, FindsAPageCutByAPowerLoss)
               PlatformError::Driver);
 }
 
-// uses-cert: stamp GOLD D097-2AF3-8CFB-F997
+// uses-cert: stamp GOLD DBDE-5023-F336-CEE6
 TEST(BitBangFlashIo, FindsAnEraseCutByAPowerLoss)
 {
     Rig rig;
@@ -148,7 +148,7 @@ TEST(BitBangFlashIo, FindsAnEraseCutByAPowerLoss)
     EXPECT_EQ(rig.io.eraseSector(sector()).error(), PlatformError::Driver);
 }
 
-// uses-cert: stamp GOLD 0168-1435-CD21-6D01
+// uses-cert: stamp GOLD 8CA7-3384-2B9F-6660
 TEST(BitBangFlashIo, GivesUpOnAPartThatStaysBusy)
 {
     Rig rig;
@@ -158,7 +158,7 @@ TEST(BitBangFlashIo, GivesUpOnAPartThatStaysBusy)
     EXPECT_EQ(rig.pins.claims, rig.pins.parks);
 }
 
-// uses-cert: stamp GOLD FD60-6A3C-C4BA-2A50
+// uses-cert: stamp GOLD 6DF5-5A8B-3864-7DD4
 TEST(BitBangFlashIo, StopsWhenWritingIsNotEnabled)
 {
     Rig rig;
@@ -168,7 +168,7 @@ TEST(BitBangFlashIo, StopsWhenWritingIsNotEnabled)
     EXPECT_EQ(rig.pins.chip.memory[kTestPage], kErasedByte);
 }
 
-// uses-cert: stamp GOLD D163-9261-5B82-54DD
+// uses-cert: stamp GOLD FB95-D342-15C7-5CAB
 TEST(BitBangFlashIo, RefusesBadSizesWithoutTouchingThePads)
 {
     Rig rig;
@@ -182,7 +182,7 @@ TEST(BitBangFlashIo, RefusesBadSizesWithoutTouchingThePads)
     EXPECT_EQ(rig.pins.claims, 0);
 }
 
-// uses-cert: stamp GOLD 596C-80CA-EFDC-C1CB
+// uses-cert: stamp GOLD 1ACC-3551-212D-0A5B
 TEST(BitBangFlashIo, ReadsInFramesWithABeatEach)
 {
     Rig rig;
@@ -191,7 +191,7 @@ TEST(BitBangFlashIo, ReadsInFramesWithABeatEach)
     EXPECT_EQ(rig.beat.beats, kLongReadFrames);
 }
 
-// uses-cert: stamp GOLD E5E9-BCBF-E99E-7BE0
+// uses-cert: stamp GOLD DBE0-81AE-A7E7-DF0D
 TEST(BitBangFlashIo, AnswersTheIdOfThePart)
 {
     Rig rig;
@@ -200,7 +200,7 @@ TEST(BitBangFlashIo, AnswersTheIdOfThePart)
     EXPECT_EQ(*id, (JedecId{kMakerGigaDevice, kTypeQ, kCapacity128Mbit}));
 }
 
-// uses-cert: stamp GOLD 6964-3235-D855-D922
+// uses-cert: stamp GOLD 0C14-C158-A374-B65A
 TEST(BitBangFlashIo, IsBusyWhileAnotherUserHoldsThePads)
 {
     Rig rig;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F8A6-72D0-290A-ABD8
+// uses-cert: stamp-file GOLD 7360-D482-AC7E-8178
 /// @file
 /// A list of fixed capacity that says when it drops an item.
 #pragma once
@@ -17,12 +17,12 @@ namespace radio {
 using ListStatus = ScanCompleteness;
 
 /// At most N items, in the order they were added. No allocation.
-// uses-cert: stamp GOLD 4D3E-5F39-72A4-4ACB
+// uses-cert: stamp GOLD 025F-8B87-7714-78A5
 template <typename T, std::size_t N>
 class FixedList {
 public:
     /// Adds an item; Incomplete, and the item dropped, when full.
-    // uses-cert: stamp GOLD 8E53-8F1E-853B-D52B
+    // uses-cert: stamp GOLD 2550-C0EA-9DA1-1C32
     [[nodiscard]] ListStatus append(const T& item) noexcept
     {
         if (size_ == N) {
@@ -33,29 +33,29 @@ public:
     }
 
     /// Items held.
-    // uses-cert: stamp GOLD A97C-8AFB-D4E4-D16F
+    // uses-cert: stamp GOLD B27F-327E-CCC0-6DDF
     [[nodiscard]] std::size_t size() const noexcept { return size_; }
 
     /// The item at a place below size().
-    // uses-cert: stamp GOLD D396-F23F-65AE-79AB
+    // uses-cert: stamp GOLD 9179-93D1-ED1B-AED4
     [[nodiscard]] const T& at(std::size_t place) const noexcept
     {
         return *items_[place];
     }
 
     /// Replaces the item at a place below size().
-    // uses-cert: stamp GOLD 6A29-DC7D-1E10-889D
+    // uses-cert: stamp GOLD 8525-9F68-8283-46EF
     void replace(std::size_t place, const T& item) noexcept
     {
         items_[place] = item;
     }
 
     /// Drops every item.
-    // uses-cert: stamp GOLD 72E4-395E-38EE-6D1C
+    // uses-cert: stamp GOLD DD74-CA40-A59B-5251
     void clear() noexcept { size_ = 0; }
 
     /// Copies the items from a place on; returns how many were copied.
-    // uses-cert: stamp GOLD ECD0-E07E-98F6-7FA2
+    // uses-cert: stamp GOLD B03A-A567-75BF-9C55
     [[nodiscard]] std::size_t copy(
         std::size_t from, std::span<std::optional<T>> out) const noexcept
     {

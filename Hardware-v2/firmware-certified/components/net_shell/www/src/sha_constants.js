@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E49A-C1BD-B87E-DA29
+// uses-cert: stamp-file GOLD 6F98-657E-F586-684D
 // The numbers of SHA-256 (FIPS 180-4): no code here.
 "use strict";
 {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D1F6-0093-5D73-B409
+// uses-cert: stamp-file GOLD AF25-6C4C-E133-5E4B
 /// @file
 /// A transport to U3 that keeps its bytes in memory and fails on demand.
 #pragma once
@@ -15,11 +15,11 @@
 namespace storage_test {
 
 /// IFlashIo over a vector as large as the region of U3, erased at start.
-// uses-cert: stamp GOLD 2E42-254E-309E-B84F
+// uses-cert: stamp GOLD 42F2-5C29-36E0-0D39
 class FakeFlashIo final : public storage::IFlashIo {
 public:
     /// What the next calls answer.
-    // uses-cert: stamp GOLD 5367-53E6-CF62-8646
+    // uses-cert: stamp GOLD 30E3-9AFA-C286-F500
     struct Results {
         /// Answer of read.
         platform::PlatformStatus read{};
@@ -34,7 +34,7 @@ public:
     };
 
     /// How often each call came.
-    // uses-cert: stamp GOLD 7066-BB0A-30CC-55D3
+    // uses-cert: stamp GOLD 3E76-29B5-43DC-3090
     struct Counts {
         /// Reads.
         int reads = 0;
@@ -47,7 +47,7 @@ public:
     };
 
     /// An erased region.
-    // uses-cert: stamp GOLD 238A-1ADB-FB3A-1E48
+    // uses-cert: stamp GOLD ED2D-5CA3-00D3-06D1
     FakeFlashIo()
         : bytes(static_cast<std::size_t>(
                     storage::kU3FsRegion.length().value()),
@@ -56,7 +56,7 @@ public:
     }
 
     /// Copies the bytes and answers results.read.
-    // uses-cert: stamp GOLD A52D-9C85-F4FA-BEFF
+    // uses-cert: stamp GOLD F902-06CD-4BCB-D5B5
     [[nodiscard]] platform::PlatformStatus read(
         storage::U3Address from, std::span<std::uint8_t> out) override
     {
@@ -71,7 +71,7 @@ public:
     }
 
     /// ANDs the bytes in, as a NOR flash does, and answers results.program.
-    // uses-cert: stamp GOLD A754-3ACA-6708-7C8A
+    // uses-cert: stamp GOLD A3B3-4EF7-7B0B-8EC5
     [[nodiscard]] platform::PlatformStatus program(
         storage::PageAddress at, std::span<const std::uint8_t> data) override
     {
@@ -87,7 +87,7 @@ public:
     }
 
     /// Sets the sector to FF and answers results.erase.
-    // uses-cert: stamp GOLD F288-0382-0ED6-3A0D
+    // uses-cert: stamp GOLD 8CD3-AC0C-75F4-31B6
     [[nodiscard]] platform::PlatformStatus eraseSector(
         storage::SectorAddress at) override
     {
@@ -99,7 +99,7 @@ public:
     }
 
     /// Answers results.identity.
-    // uses-cert: stamp GOLD 8BCE-D161-2F75-1C8F
+    // uses-cert: stamp GOLD 5851-1208-70EF-7A81
     [[nodiscard]] platform::PlatformResult<storage::JedecId> identity()
         override
     {
@@ -108,7 +108,7 @@ public:
     }
 
     /// Index of an address in bytes.
-    // uses-cert: stamp GOLD 1305-CC1B-3BE4-40C8
+    // uses-cert: stamp GOLD 7429-A285-89B8-88F6
     [[nodiscard]] static std::size_t indexOf(storage::U3Address address)
     {
         return static_cast<std::size_t>(

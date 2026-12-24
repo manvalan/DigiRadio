@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0A45-E162-B16D-D30D
+// uses-cert: stamp-file GOLD 278E-D87E-EB13-1875
 /// @file
 /// Host tests of the password record store over the fake NVS: a missing record
 /// is nothing, a corrupt one is an error and is never touched, a failed save
@@ -28,7 +28,7 @@ using ble_maint::PasswordRecord;
 using ble_maint::StoreError;
 
 /// Name the fake stores the record under.
-// uses-cert: stamp GOLD FC4F-7AB6-FFF5-3A23
+// uses-cert: stamp GOLD 9EA9-4D0E-F0D8-183E
 std::string recordKey()
 {
     return std::string(boot_shell::kBleMaintNamespace) + "/" +
@@ -36,7 +36,7 @@ std::string recordKey()
 }
 
 /// A valid record with the given fill byte in its verifier.
-// uses-cert: stamp GOLD CBB8-8195-CEAF-E103
+// uses-cert: stamp GOLD 5063-B9A5-2D5C-AAF3
 PasswordRecord recordFilledWith(std::uint8_t fill)
 {
     const std::array<std::uint8_t, ble_maint::kSrpSaltBytes> salt{};
@@ -49,7 +49,7 @@ PasswordRecord recordFilledWith(std::uint8_t fill)
 }  // namespace
 
 /// Fixture: a store over the fake NVS.
-// uses-cert: stamp GOLD 5312-15A5-D7A0-E48D
+// uses-cert: stamp GOLD 25A4-B32F-753A-2AEA
 class PasswordStoreFixture : public ::testing::Test {
 protected:
     boot_shell_test::FakeEspNvsApi nvs_;
@@ -57,7 +57,7 @@ protected:
     ble_shell::NvsPasswordStore store_{blobs_};
 };
 
-// uses-cert: stamp GOLD 0852-8256-6186-6187
+// uses-cert: stamp GOLD BEDC-3E46-B9C2-8A8A
 TEST_F(PasswordStoreFixture, NothingStoredLoadsAsNothing)
 {
     const auto loaded = store_.load();
@@ -66,7 +66,7 @@ TEST_F(PasswordStoreFixture, NothingStoredLoadsAsNothing)
     EXPECT_FALSE(loaded->has_value());
 }
 
-// uses-cert: stamp GOLD 14DB-EA71-1BA3-77A8
+// uses-cert: stamp GOLD 09E1-ADD7-CFF2-28D4
 TEST_F(PasswordStoreFixture, ASavedRecordLoadsBackIdentical)
 {
     const PasswordRecord record =
@@ -80,7 +80,7 @@ TEST_F(PasswordStoreFixture, ASavedRecordLoadsBackIdentical)
     EXPECT_EQ((*loaded)->serialize(), record.serialize());
 }
 
-// uses-cert: stamp GOLD EAF4-F868-E7EE-41D0
+// uses-cert: stamp GOLD 57DF-7EB9-3A50-2D96
 TEST_F(PasswordStoreFixture, ACorruptRecordIsAnErrorAndIsNeverTouched)
 {
     auto blob = recordFilledWith(ble_maint_test::kSrpVerifierFill).serialize();
@@ -96,7 +96,7 @@ TEST_F(PasswordStoreFixture, ACorruptRecordIsAnErrorAndIsNeverTouched)
     EXPECT_EQ(nvs_.state.blobs.values[recordKey()], blob);
 }
 
-// uses-cert: stamp GOLD AA79-2C0C-7D2D-D4C9
+// uses-cert: stamp GOLD 5009-A195-AF78-F93D
 TEST_F(PasswordStoreFixture, ABlobLargerThanAnyRecordIsCorrupt)
 {
     nvs_.state.blobs.values[recordKey()] =
@@ -108,7 +108,7 @@ TEST_F(PasswordStoreFixture, ABlobLargerThanAnyRecordIsCorrupt)
     EXPECT_EQ(loaded.error(), StoreError::Corrupt);
 }
 
-// uses-cert: stamp GOLD 43D8-6441-50EA-89AD
+// uses-cert: stamp GOLD 9D64-E94A-3C47-96EE
 TEST_F(PasswordStoreFixture, ARecordOfALaterVersionIsNewerAndNeverTouched)
 {
     auto blob = recordFilledWith(ble_maint_test::kSrpVerifierFill).serialize();
@@ -124,7 +124,7 @@ TEST_F(PasswordStoreFixture, ARecordOfALaterVersionIsNewerAndNeverTouched)
     EXPECT_EQ(nvs_.state.blobs.values[recordKey()], blob);
 }
 
-// uses-cert: stamp GOLD DF33-9E6D-C308-D24B
+// uses-cert: stamp GOLD 48A4-8D3C-6CE9-F7D0
 TEST_F(PasswordStoreFixture, ALongerRecordOfALaterVersionIsNewer)
 {
     nvs_.state.blobs.values[recordKey()] = std::vector<std::uint8_t>(
@@ -136,7 +136,7 @@ TEST_F(PasswordStoreFixture, ALongerRecordOfALaterVersionIsNewer)
     EXPECT_EQ(loaded.error(), StoreError::NewerVersion);
 }
 
-// uses-cert: stamp GOLD C8AA-B552-F8C9-8415
+// uses-cert: stamp GOLD EE4A-1146-4F23-0683
 TEST_F(PasswordStoreFixture, AReadFaultIsReportedApartFromCorruption)
 {
     nvs_.state.faults.get = boot_shell_test::kEspErrNvsFailed;
@@ -147,7 +147,7 @@ TEST_F(PasswordStoreFixture, AReadFaultIsReportedApartFromCorruption)
     EXPECT_EQ(loaded.error(), StoreError::ReadFailed);
 }
 
-// uses-cert: stamp GOLD 5DB8-BCBA-832B-687A
+// uses-cert: stamp GOLD CCFF-C567-FF1C-C6A9
 TEST_F(PasswordStoreFixture, AFailedSaveLeavesTheOldRecord)
 {
     const PasswordRecord old =
@@ -163,7 +163,7 @@ TEST_F(PasswordStoreFixture, AFailedSaveLeavesTheOldRecord)
     EXPECT_EQ(nvs_.state.blobs.values[recordKey()], old.serialize());
 }
 
-// uses-cert: stamp GOLD 419C-42B5-8993-052F
+// uses-cert: stamp GOLD 02D6-A98F-BE5A-DD66
 TEST_F(PasswordStoreFixture, AFailedCommitIsAWriteFailure)
 {
     nvs_.state.faults.commit = boot_shell_test::kEspErrNvsFailed;
@@ -175,7 +175,7 @@ TEST_F(PasswordStoreFixture, AFailedCommitIsAWriteFailure)
     EXPECT_EQ(saved.error(), StoreError::WriteFailed);
 }
 
-// uses-cert: stamp GOLD F3EA-C1E0-9755-E473
+// uses-cert: stamp GOLD 491B-FFC3-922C-5E53
 TEST_F(PasswordStoreFixture, TheLargestRecordFitsTheStore)
 {
     const std::array<std::uint8_t, ble_maint::kSrpSaltBytes> salt{};

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E3C4-0E16-0404-EE61
+// uses-cert: stamp-file GOLD 19B6-EBDA-ACAA-0F33
 /// @file
 /// Header of a transfer on the ADAU1452 SPI slave port.
 
@@ -9,7 +9,7 @@ namespace dsp {
 namespace {
 
 /// First header byte: chip address shifted over the R/W bit.
-// uses-cert: stamp GOLD 98D4-BED6-79A5-5EA4
+// uses-cert: stamp GOLD 3949-9835-D477-1955
 std::uint8_t firstByte(SpiOp op)
 {
     const std::uint8_t rw = op == SpiOp::Read ? kReadBit : 0;
@@ -18,7 +18,7 @@ std::uint8_t firstByte(SpiOp op)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 1891-DD11-C9E0-3D9D
+// uses-cert: stamp GOLD 2878-27CC-4A71-F7D9
 SpiHeader spiHeader(SpiOp op, std::uint16_t address)
 {
     return SpiHeader{

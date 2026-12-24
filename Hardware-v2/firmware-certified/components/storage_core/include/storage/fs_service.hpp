@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 65A0-F9CD-A23A-79FE
+// uses-cert: stamp-file GOLD 9F0C-ED97-A6C4-DDB9
 /// @file
 /// The one owner of the filesystem: it mounts on the step of the services,
 /// formats on the fs task, and serves files and state to every task.
@@ -23,11 +23,11 @@
 namespace storage {
 
 /// Serialises mount, format and files.
-// uses-cert: stamp GOLD 66A8-0E3B-0118-9F6F
+// uses-cert: stamp GOLD C685-5E92-7D24-ED4C
 class FsService final : public IFileStore {
 public:
     /// What the service works with. All must outlive it.
-    // uses-cert: stamp GOLD CEE2-3658-B7BC-0695
+    // uses-cert: stamp GOLD 3588-17E0-0177-14B3
     struct Parts {
         /// Decides, mounts and formats.
         FsMount& mount;
@@ -46,7 +46,7 @@ public:
     };
 
     /// Takes the parts without touching them.
-    // uses-cert: stamp GOLD 83E7-92B6-51B5-E757
+    // uses-cert: stamp GOLD 9490-C78C-F4DA-FF8D
     explicit FsService(const Parts& parts) noexcept : parts_{parts} {}
 
     /// Records the probe of U3. It calls no volume, so the boot may call it.
@@ -69,7 +69,7 @@ public:
         const platform::ExplicitCommand& command);
 
     /// The latest state. It does not block on a mount or a format.
-    // uses-cert: stamp GOLD A802-74E0-6B40-A5AC
+    // uses-cert: stamp GOLD 3B43-058D-83C2-1A77
     [[nodiscard]] FsSnapshot snapshot() const {
         return parts_.access.box().read();
     }

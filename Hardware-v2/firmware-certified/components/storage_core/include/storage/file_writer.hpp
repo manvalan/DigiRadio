@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F3A5-044F-9B9B-8524
+// uses-cert: stamp-file GOLD 3D1B-1BD1-C50E-1CFE
 /// @file
 /// Port through which the fs task writes one file as a stream.
 #pragma once
@@ -15,7 +15,7 @@ namespace storage {
 /// Writes one file at a time into a temporary file and makes it the named
 /// file only once it reads back whole. A reset or an abort leaves the old
 /// file. Only the fs task calls it; nothing is written during an update.
-// uses-cert: stamp GOLD 6E7A-59A5-7EA4-F021
+// uses-cert: stamp GOLD 8032-611C-FDD0-720E
 class IFileWriter {
 public:
     /// Implementations are released through this interface.

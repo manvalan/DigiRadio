@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2535-7F18-DAE5-FBEB
+// uses-cert: stamp-file GOLD 96AD-AA23-FB99-EA68
 /// @file
 /// Work of the clock in the periodic cycle of the services.
 #pragma once
@@ -12,7 +12,7 @@ namespace svc_shell {
 
 /// At every period starts SNTP, if the network stack is up and the client is
 /// not running, and carries the samples to the clock. It has no task.
-// uses-cert: stamp GOLD C645-320E-3AB0-9CA0
+// uses-cert: stamp GOLD 789C-362C-ECD2-DD2B
 class ClockPeriodic final : public core::IPeriodic {
 public:
     /// The three objects must outlive the work.

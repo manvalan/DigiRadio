@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1FDC-8149-0EBB-F605
+// uses-cert: stamp-file GOLD 8FB0-40F3-7E3C-BA59
 /// @file
 /// The hold of the charge after a fault.
 #include "power/fault_hold.hpp"
@@ -11,7 +11,7 @@ namespace power {
 namespace {
 
 /// Whether the charger stopped for heat or for its safety timer.
-// uses-cert: stamp GOLD AB9C-DD1E-0DA9-67E5
+// uses-cert: stamp GOLD 3400-B37C-E788-599A
 bool stopsCharge(ChargeFault fault) noexcept
 {
     return fault == ChargeFault::Thermal ||
@@ -20,7 +20,7 @@ bool stopsCharge(ChargeFault fault) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD F7AC-0546-1042-E4E2
+// uses-cert: stamp GOLD BFFA-3DB2-5062-543F
 FaultPresence chargeFaultPresence(
     const std::optional<FaultReading>& faults) noexcept
 {
@@ -35,7 +35,7 @@ FaultPresence chargeFaultPresence(
     return raised ? FaultPresence::Present : FaultPresence::Absent;
 }
 
-// uses-cert: stamp GOLD 8FF6-2486-3006-A61C
+// uses-cert: stamp GOLD E91A-B952-2947-E65E
 void FaultHold::observe(
     FaultPresence presence, core::Instant<core::ms> now) noexcept
 {
@@ -49,7 +49,7 @@ void FaultHold::observe(
     }
 }
 
-// uses-cert: stamp GOLD FE79-EB11-9465-DC05
+// uses-cert: stamp GOLD EA7B-DA47-C7D7-A105
 ChargeHoldReason FaultHold::holdAt(core::Instant<core::ms> now) const noexcept
 {
     if (last_ == FaultPresence::Present) {

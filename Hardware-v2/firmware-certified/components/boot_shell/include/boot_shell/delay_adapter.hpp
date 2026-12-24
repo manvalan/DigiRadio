@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D10D-F24D-2DB8-36A5
+// uses-cert: stamp-file GOLD 8D5F-854E-3557-E27F
 /// @file
 /// Wait of the boot path, done through the delay seam.
 #pragma once
@@ -11,7 +11,7 @@
 namespace boot_shell {
 
 /// Delay of the boot path over the delay seam, which must outlive it.
-// uses-cert: stamp GOLD 7495-C854-85B1-A2D8
+// uses-cert: stamp GOLD 6D74-9C0F-544C-848A
 class DelayAdapter final : public boot::IDelay {
 public:
     /// Waits through the given seam.

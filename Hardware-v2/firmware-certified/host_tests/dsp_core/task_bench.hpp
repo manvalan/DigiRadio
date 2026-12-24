@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0544-D27D-6E2F-562E
+// uses-cert: stamp-file GOLD 6E9A-F081-9027-EB97
 /// @file
 /// The DSP task on fake hardware, shared by the host tests of its tick and
 /// of the adapters that command it.
@@ -21,15 +21,15 @@
 namespace dsp::test {
 
 /// A task with no long work.
-// uses-cert: stamp GOLD 205C-B450-B89C-9B7F
+// uses-cert: stamp GOLD AA1B-6C12-B5F5-F097
 class NoJob : public dsp::IDspJob {
 public:
-    // uses-cert: stamp GOLD D099-6274-A320-0363
+    // uses-cert: stamp GOLD BBA6-280E-DBA6-1029
     void step(dsp::BootInstant /*now*/) override {}
 };
 
 /// The service with the meters: their demand and their sweeper.
-// uses-cert: stamp GOLD 3495-4649-FD55-75B5
+// uses-cert: stamp GOLD BC63-F6B0-4AB5-2C03
 struct MeterBench : dsp::test::Bench {
     /// Whether anyone asks for the meters.
     dsp::MeterDemand demand;
@@ -38,10 +38,10 @@ struct MeterBench : dsp::test::Bench {
 };
 
 /// The service with its controls, mailbox, snapshot and tick.
-// uses-cert: stamp GOLD A63D-0E72-F21A-F24A
+// uses-cert: stamp GOLD 692C-34C4-82CC-F6CC
 struct TaskBench : MeterBench {
     /// A chip holding the start volume, with the source not muted.
-    // uses-cert: stamp GOLD AA09-17BF-6087-F67A
+    // uses-cert: stamp GOLD 4559-C6F2-4602-59FD
     TaskBench()
     {
         preload(dsp::test::kMasterVolLeftCell, dsp::test::kStartWord);
@@ -54,7 +54,7 @@ struct TaskBench : MeterBench {
     }
 
     /// Puts one word in a cell of the chip.
-    // uses-cert: stamp GOLD DCC3-C6E2-8560-DD43
+    // uses-cert: stamp GOLD 8ACE-9EDE-92F0-ADBE
     void preload(std::uint16_t cell, std::int32_t word)
     {
         const auto bytes = dsp::cellBytes(word);
@@ -62,7 +62,7 @@ struct TaskBench : MeterBench {
     }
 
     /// Gives the command to the task, ticks once and returns its answer.
-    // uses-cert: stamp GOLD 8FC1-6864-10C8-9C8D
+    // uses-cert: stamp GOLD BC3A-FE2B-80AC-3998
     std::expected<void, dsp::DspError> served(dsp::AudioCommand command)
     {
         const auto ticket = mailbox.submit(command).value();

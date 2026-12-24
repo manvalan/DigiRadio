@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E807-0116-9B77-A097
+// uses-cert: stamp-file GOLD 1650-6C11-B57B-5342
 /// @file
 /// The password record kept in the NVS namespace of the maintenance link.
 #pragma once
@@ -13,7 +13,7 @@ constexpr char kPasswordRecordKey[] = "pw_rec";
 
 /// Loads and saves the record as one blob. A corrupt record is reported and
 /// never erased or rewritten here: the board goes on with the link off.
-// uses-cert: stamp GOLD 98FA-E7C5-8A9C-C610
+// uses-cert: stamp GOLD 7147-BEF2-5903-BFCD
 class NvsPasswordStore final : public ble_maint::IPasswordStore {
 public:
     /// Works through the blob store, which must outlive this store.

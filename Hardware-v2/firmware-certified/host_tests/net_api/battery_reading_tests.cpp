@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A826-D4C4-BD5F-6DC2
+// uses-cert: stamp-file GOLD DB84-8FDC-932D-DF65
 /// @file
 /// GET /api/system/battery: the body, every omission rule and the route.
 #include <gtest/gtest.h>
@@ -18,7 +18,7 @@ namespace {
 using boot::HttpMethod;
 using power::BatteryFitted;
 
-// uses-cert: stamp GOLD 4C4D-473B-C91B-0918
+// uses-cert: stamp GOLD 1020-1296-377F-C95E
 std::string bodyOf(const power::PowerStatus& status,
                    BatteryFitted fitted = BatteryFitted::No)
 {
@@ -26,7 +26,7 @@ std::string bodyOf(const power::PowerStatus& status,
 }
 
 /// The status on battery only with this byte as the present faults.
-// uses-cert: stamp GOLD 4E7C-38E6-34A0-9B7F
+// uses-cert: stamp GOLD 2B03-71EB-20CE-B678
 std::string withFaults(std::uint8_t byte)
 {
     power::PowerStatus status = api_test::batteryOnlyStatus();
@@ -35,7 +35,7 @@ std::string withFaults(std::uint8_t byte)
     return bodyOf(status);
 }
 
-// uses-cert: stamp GOLD 9A48-969C-BCF5-9DF9
+// uses-cert: stamp GOLD A793-0CD1-3A58-6E6F
 bool holds(const std::string& body, const char* part)
 {
     return body.find(part) != std::string::npos;
@@ -43,7 +43,7 @@ bool holds(const std::string& body, const char* part)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 0E53-17AF-E478-92BC
+// uses-cert: stamp GOLD E084-C328-392A-AEEF
 TEST(BatteryReading, SendsTheValuesOfABatteryNotDeclared)
 {
     EXPECT_EQ(
@@ -57,7 +57,7 @@ TEST(BatteryReading, SendsTheValuesOfABatteryNotDeclared)
         R"("input_type":"other"})");
 }
 
-// uses-cert: stamp GOLD 510E-BDFF-7527-8FF5
+// uses-cert: stamp GOLD D8D6-46D1-9801-3AB2
 TEST(BatteryReading, SendsTheInputVoltageWhileUsbIsThere)
 {
     power::PowerStatus status = api_test::batteryOnlyStatus();
@@ -75,7 +75,7 @@ TEST(BatteryReading, SendsTheInputVoltageWhileUsbIsThere)
                             R"("vbus_mv":5000,)"));
 }
 
-// uses-cert: stamp GOLD 6492-7852-07BC-16C2
+// uses-cert: stamp GOLD 5EA9-D959-E84B-0BD6
 TEST(BatteryReading, SaysNothingBeforeTheFirstRound)
 {
     EXPECT_EQ(bodyOf({}),
@@ -83,7 +83,7 @@ TEST(BatteryReading, SaysNothingBeforeTheFirstRound)
               R"("charger_valid":false})");
 }
 
-// uses-cert: stamp GOLD BFAE-272B-C67A-E7A7
+// uses-cert: stamp GOLD 2155-1F21-55A2-508D
 TEST(BatteryReading, NamesWhyTheGaugeGivesNothing)
 {
     using power::GaugeFault;
@@ -103,7 +103,7 @@ TEST(BatteryReading, NamesWhyTheGaugeGivesNothing)
     }
 }
 
-// uses-cert: stamp GOLD BD01-8548-53B5-489F
+// uses-cert: stamp GOLD 967F-2985-71D4-A44E
 TEST(BatteryReading, LeavesOutTheAdcWithoutAFinishedConversion)
 {
     power::PowerStatus status = api_test::batteryOnlyStatus();
@@ -115,7 +115,7 @@ TEST(BatteryReading, LeavesOutTheAdcWithoutAFinishedConversion)
     EXPECT_TRUE(holds(body, R"("charge":"not_charging","temp")"));
 }
 
-// uses-cert: stamp GOLD 4EFD-DA02-5760-ABD8
+// uses-cert: stamp GOLD 6E88-97DA-9E53-0AB4
 TEST(BatteryReading, LeavesOutUsbWhenVbusWasNotRead)
 {
     power::PowerStatus status = api_test::batteryOnlyStatus();
@@ -126,7 +126,7 @@ TEST(BatteryReading, LeavesOutUsbWhenVbusWasNotRead)
     EXPECT_TRUE(holds(body, R"("charger_valid":true,"power_good")"));
 }
 
-// uses-cert: stamp GOLD 85C3-D376-9BC9-654D
+// uses-cert: stamp GOLD C3CF-6717-5FEC-4DA6
 TEST(BatteryReading, NamesTheChargePhases)
 {
     using power::ChargePhase;
@@ -140,7 +140,7 @@ TEST(BatteryReading, NamesTheChargePhases)
     }
 }
 
-// uses-cert: stamp GOLD 7E4F-3CE8-1821-BCF3
+// uses-cert: stamp GOLD CA57-6ABA-E415-7424
 TEST(BatteryReading, ListsThePresentFaults)
 {
     EXPECT_TRUE(holds(
@@ -155,7 +155,7 @@ TEST(BatteryReading, ListsThePresentFaults)
                       R"("temp":"cool","faults":["ntc_cool"],)"));
 }
 
-// uses-cert: stamp GOLD 7B67-90EC-8AD7-47AA
+// uses-cert: stamp GOLD 7BBB-0825-8EC4-6E3D
 TEST(BatteryReading, LeavesOutATemperatureTheDatasheetDoesNotDefine)
 {
     const std::string body = withFaults(api_test::kUndefinedNtcByte);
@@ -163,7 +163,7 @@ TEST(BatteryReading, LeavesOutATemperatureTheDatasheetDoesNotDefine)
     EXPECT_TRUE(holds(body, R"("faults":[],)"));
 }
 
-// uses-cert: stamp GOLD 0994-5722-59BD-7A00
+// uses-cert: stamp GOLD 48ED-269F-83CF-15A7
 TEST(BatteryReading, DoesNotListALatchedFault)
 {
     power::PowerStatus status = api_test::batteryOnlyStatus();
@@ -174,9 +174,9 @@ TEST(BatteryReading, DoesNotListALatchedFault)
 
 namespace {
 
-// uses-cert: stamp GOLD AE97-4C36-2476-4D2B
+// uses-cert: stamp GOLD 89B3-D9C3-F2C8-20DD
 struct Rig {
-    // uses-cert: stamp GOLD 7DF8-14AB-A4EE-31A1
+    // uses-cert: stamp GOLD 7FFF-F0D8-372F-E9E9
     boot::HttpResponse ask(HttpMethod method)
     {
         return endpoint.handle(api_test::requestOf(method));
@@ -190,7 +190,7 @@ struct Rig {
 
 }  // namespace
 
-// uses-cert: stamp GOLD 187E-9BBC-F5DE-7766
+// uses-cert: stamp GOLD B1DC-5AD5-A58B-792E
 TEST(BatteryReadingEndpoint, AnswersWithTheStoredDeclarationAndTheCell)
 {
     Rig rig;
@@ -205,7 +205,7 @@ TEST(BatteryReadingEndpoint, AnswersWithTheStoredDeclarationAndTheCell)
     EXPECT_EQ(rig.gate.asked, commands::CommandId::SystemRead);
 }
 
-// uses-cert: stamp GOLD 3767-08AB-260D-F036
+// uses-cert: stamp GOLD D240-CB77-A54A-08FC
 TEST(BatteryReadingEndpoint, ServesGetOnly)
 {
     Rig rig;
@@ -217,7 +217,7 @@ TEST(BatteryReadingEndpoint, ServesGetOnly)
     }
 }
 
-// uses-cert: stamp GOLD 1DB1-8D31-1A9D-692B
+// uses-cert: stamp GOLD 1EF5-F38C-EB32-189C
 TEST(BatteryReadingEndpoint, RefusesACommandTheGateDenies)
 {
     Rig rig;

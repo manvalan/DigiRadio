@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 20D1-B00F-B913-57E7
+// uses-cert: stamp-file GOLD 2C36-F10E-5CBD-4AE0
 /// @file
 /// The one AT command of the BT1058 that is waiting for its answer.
 #pragma once
@@ -30,7 +30,7 @@ enum class BtCommandOwner {
 };
 
 /// A line to be written on the UART, and who its answer belongs to.
-// uses-cert: stamp GOLD EC7E-D422-F380-7AE4
+// uses-cert: stamp GOLD 6DAA-2101-2C5C-05B1
 struct BtOutgoing {
     /// The line, with its line end.
     std::string_view line;
@@ -51,7 +51,7 @@ enum class BtAnswerOutcome {
 };
 
 /// The end of one command.
-// uses-cert: stamp GOLD 8D0F-5B79-F509-F11E
+// uses-cert: stamp GOLD 8A1F-B7E5-44DF-9EB3
 struct BtCommandAnswer {
     /// Who wrote the command.
     BtCommandOwner owner;
@@ -65,7 +65,7 @@ struct BtCommandAnswer {
 /// here, on a monotonic instant. The caller
 /// reads and consumes the answer after every onEvent() and tick(): a later
 /// answer replaces one not consumed.
-// uses-cert: stamp GOLD 69B9-DF79-2BA2-96B4
+// uses-cert: stamp GOLD A76F-ACD2-030B-B9E9
 class BtCommandChannel {
 public:
     /// Records that a line of the owner was just written, and how long its
@@ -103,7 +103,7 @@ public:
 
 private:
     /// The command waiting for its answer.
-    // uses-cert: stamp GOLD D341-CCF4-5104-237A
+    // uses-cert: stamp GOLD 3D76-56AF-21B3-AB36
     struct InFlight {
         /// Who wrote it.
         BtCommandOwner owner;

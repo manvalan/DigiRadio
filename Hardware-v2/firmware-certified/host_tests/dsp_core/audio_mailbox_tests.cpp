@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F245-5EFB-F572-BD4E
+// uses-cert: stamp-file GOLD 0493-82C3-C3DF-9000
 /// @file
 /// Host tests of the audio mailbox: order, capacity, timeouts and the hand
 /// over between two threads.
@@ -25,7 +25,7 @@ using Ticket = dsp::AudioMailbox::Ticket;
 using Outcome = std::expected<void, dsp::DspError>;
 
 /// Fills every slot of the mailbox with a mute and gives the tickets.
-// uses-cert: stamp GOLD 2E2E-4FB2-A497-EE83
+// uses-cert: stamp GOLD 7B0D-6D59-CFFE-0E1C
 std::vector<Ticket> fill(dsp::AudioMailbox& mailbox)
 {
     std::vector<Ticket> tickets;
@@ -36,7 +36,7 @@ std::vector<Ticket> fill(dsp::AudioMailbox& mailbox)
 }
 
 /// Takes the oldest command and answers it.
-// uses-cert: stamp GOLD 6E63-0A61-3BC8-7489
+// uses-cert: stamp GOLD 0C23-EF94-11C6-A5BA
 void answer(dsp::AudioMailbox& mailbox, Outcome outcome = Outcome())
 {
     const auto next = mailbox.takeNext();
@@ -45,7 +45,7 @@ void answer(dsp::AudioMailbox& mailbox, Outcome outcome = Outcome())
 }
 
 /// Submits volumes one after the other and waits for each answer.
-// uses-cert: stamp GOLD 4435-D7AC-B79D-B80E
+// uses-cert: stamp GOLD C8AA-06A6-479A-C448
 void produce(dsp::AudioMailbox& mailbox, std::size_t& answered)
 {
     for (std::size_t i = 0; i < dsp::test::kProducedCommands; ++i) {
@@ -58,7 +58,7 @@ void produce(dsp::AudioMailbox& mailbox, std::size_t& answered)
 }
 
 /// What the waiter of one raced command was told.
-// uses-cert: stamp GOLD 5DFB-C8E9-57B1-E32C
+// uses-cert: stamp GOLD 2739-FA45-7AA1-817E
 struct Raced {
     /// The command.
     Ticket ticket;
@@ -67,7 +67,7 @@ struct Raced {
 };
 
 /// Submits commands and gives up at once on each, then raises done.
-// uses-cert: stamp GOLD D55D-DC78-5BD0-C546
+// uses-cert: stamp GOLD BAFF-581A-9C19-E57A
 void giveUpOnEach(dsp::AudioMailbox& mailbox, std::vector<Raced>& raced,
                   std::atomic<bool>& done)
 {
@@ -85,7 +85,7 @@ void giveUpOnEach(dsp::AudioMailbox& mailbox, std::vector<Raced>& raced,
 }
 
 /// Plays the DSP task until done; gives the tickets it took.
-// uses-cert: stamp GOLD 8752-E706-13B1-DC40
+// uses-cert: stamp GOLD 4656-F526-5673-0178
 std::vector<Ticket> serveUntil(dsp::AudioMailbox& mailbox,
                                const std::atomic<bool>& done)
 {
@@ -102,7 +102,7 @@ std::vector<Ticket> serveUntil(dsp::AudioMailbox& mailbox,
 
 /// Submits commands and waits long for each; counts the answers that say
 /// the chip is unpowered, then raises done.
-// uses-cert: stamp GOLD A169-9356-E146-5D36
+// uses-cert: stamp GOLD F584-D770-AB88-2AAB
 void waitForRefusals(dsp::AudioMailbox& mailbox, std::size_t& refused,
                      std::atomic<bool>& done)
 {
@@ -120,7 +120,7 @@ void waitForRefusals(dsp::AudioMailbox& mailbox, std::size_t& refused,
 }
 
 /// True when what the waiter was told agrees with what the DSP side did.
-// uses-cert: stamp GOLD 455E-3850-27EE-C00F
+// uses-cert: stamp GOLD D051-CC4F-FCF4-3945
 bool truthful(const Raced& raced, const std::vector<Ticket>& taken)
 {
     const bool ran = std::ranges::find(taken, raced.ticket) != taken.end();
@@ -135,7 +135,7 @@ bool truthful(const Raced& raced, const std::vector<Ticket>& taken)
 }  // namespace
 
 /// Commands leave in the order they came, with their values.
-// uses-cert: stamp GOLD 73B6-FBE0-7F95-5352
+// uses-cert: stamp GOLD AF5B-DD6F-5120-582D
 TEST(AudioMailbox, GivesCommandsInOrder)
 {
     dsp::AudioMailbox mailbox;
@@ -156,7 +156,7 @@ TEST(AudioMailbox, GivesCommandsInOrder)
 }
 
 /// A full mailbox says Busy, also while a command is being carried out.
-// uses-cert: stamp GOLD 40A3-BCFB-1D1B-9C7A
+// uses-cert: stamp GOLD 1FFA-D384-4095-9426
 TEST(AudioMailbox, FullIsBusy)
 {
     dsp::AudioMailbox mailbox;
@@ -168,7 +168,7 @@ TEST(AudioMailbox, FullIsBusy)
 }
 
 /// Without an answer the waiter gets Timeout.
-// uses-cert: stamp GOLD A1AD-62BF-BBEB-9FEC
+// uses-cert: stamp GOLD 732F-5F7E-506A-251E
 TEST(AudioMailbox, NoAnswerIsTimeout)
 {
     dsp::AudioMailbox mailbox;
@@ -179,7 +179,7 @@ TEST(AudioMailbox, NoAnswerIsTimeout)
 }
 
 /// A command that timed out while queued is never handed to the DSP side.
-// uses-cert: stamp GOLD FD42-6FEA-FA56-53D7
+// uses-cert: stamp GOLD BDB5-8412-1723-4B71
 TEST(AudioMailbox, TimedOutQueuedCommandIsCancelled)
 {
     dsp::AudioMailbox mailbox;
@@ -191,7 +191,7 @@ TEST(AudioMailbox, TimedOutQueuedCommandIsCancelled)
 }
 
 /// Cancelling one command keeps the others in their order.
-// uses-cert: stamp GOLD 7848-0A5C-5C12-F5EF
+// uses-cert: stamp GOLD 7B14-7F17-720D-2659
 TEST(AudioMailbox, CancellingKeepsTheOrderOfTheOthers)
 {
     dsp::AudioMailbox mailbox;
@@ -208,7 +208,7 @@ TEST(AudioMailbox, CancellingKeepsTheOrderOfTheOthers)
 }
 
 /// Cancelled commands give their room back at once.
-// uses-cert: stamp GOLD 80FC-DD35-4CC9-D7F8
+// uses-cert: stamp GOLD 87D9-EF5E-E265-3F87
 TEST(AudioMailbox, CancelledCommandsFreeTheirSlots)
 {
     dsp::AudioMailbox mailbox;
@@ -220,7 +220,7 @@ TEST(AudioMailbox, CancelledCommandsFreeTheirSlots)
 
 /// A command already taken has an unknown outcome, and its late answer is
 /// dropped: no other ticket gets it.
-// uses-cert: stamp GOLD 7B73-8554-3BE0-270D
+// uses-cert: stamp GOLD 6907-13EE-40F6-ED4A
 TEST(AudioMailbox, TimedOutTakenCommandIsUnknownAndItsAnswerDropped)
 {
     dsp::AudioMailbox mailbox;
@@ -238,7 +238,7 @@ TEST(AudioMailbox, TimedOutTakenCommandIsUnknownAndItsAnswerDropped)
 }
 
 /// The slot of an abandoned command is free again once it is answered.
-// uses-cert: stamp GOLD B1E9-C58F-C64F-C7A8
+// uses-cert: stamp GOLD BAE7-95F8-4CDC-9891
 TEST(AudioMailbox, AnsweredAbandonedCommandsFreeTheirSlots)
 {
     dsp::AudioMailbox mailbox;
@@ -252,7 +252,7 @@ TEST(AudioMailbox, AnsweredAbandonedCommandsFreeTheirSlots)
 }
 
 /// Each ticket gets its own answer, whatever the order of the waiters.
-// uses-cert: stamp GOLD 9DDF-C4A6-12FC-3980
+// uses-cert: stamp GOLD 606D-B0F3-D1F2-1686
 TEST(AudioMailbox, AnswersTheRightTicket)
 {
     dsp::AudioMailbox mailbox;
@@ -267,7 +267,7 @@ TEST(AudioMailbox, AnswersTheRightTicket)
 
 /// An answer nobody has collected is never evicted: with every slot holding
 /// one the mailbox is Busy, and each waiter still gets its own answer.
-// uses-cert: stamp GOLD A00B-2677-EDA1-8991
+// uses-cert: stamp GOLD BE5D-B1DF-619E-F743
 TEST(AudioMailbox, UncollectedAnswersAreNeverEvicted)
 {
     dsp::AudioMailbox mailbox;
@@ -283,7 +283,7 @@ TEST(AudioMailbox, UncollectedAnswersAreNeverEvicted)
 }
 
 /// A ticket no longer held is never reported as a success.
-// uses-cert: stamp GOLD 254A-980D-8660-5D3A
+// uses-cert: stamp GOLD C44C-1099-7C56-CD14
 TEST(AudioMailbox, CollectedTicketIsUnknown)
 {
     dsp::AudioMailbox mailbox;
@@ -296,7 +296,7 @@ TEST(AudioMailbox, CollectedTicketIsUnknown)
 
 /// One thread produces, this one plays the DSP task; every command is
 /// answered. Also run under ThreadSanitizer.
-// uses-cert: stamp GOLD FBFA-911D-2B78-9FD3
+// uses-cert: stamp GOLD 370F-4A26-FEB2-7739
 TEST(AudioMailbox, ServesAnotherThread)
 {
     dsp::AudioMailbox mailbox;
@@ -316,7 +316,7 @@ TEST(AudioMailbox, ServesAnotherThread)
 
 /// A waiter gives up while the DSP side takes: Timeout means never taken,
 /// anything else means taken. Also run under ThreadSanitizer.
-// uses-cert: stamp GOLD DFD1-9488-5AD9-BE41
+// uses-cert: stamp GOLD 00A6-8D55-7D91-1F70
 TEST(AudioMailbox, TimeoutRacingTakeStaysTruthful)
 {
     dsp::AudioMailbox mailbox;
@@ -332,7 +332,7 @@ TEST(AudioMailbox, TimeoutRacingTakeStaysTruthful)
 }
 
 /// Queued and taken commands are both answered with the given cause.
-// uses-cert: stamp GOLD 6AE7-F365-5274-A373
+// uses-cert: stamp GOLD 13A3-C601-701C-1789
 TEST(AudioMailbox, AbandoningAnswersQueuedAndTakenCommands)
 {
     dsp::AudioMailbox mailbox;
@@ -349,7 +349,7 @@ TEST(AudioMailbox, AbandoningAnswersQueuedAndTakenCommands)
 
 /// A late completion changes neither the answer given at abandoning nor an
 /// answer already given.
-// uses-cert: stamp GOLD 3958-33CB-CF36-427C
+// uses-cert: stamp GOLD 5AE3-FF7F-4BFF-54D0
 TEST(AudioMailbox, AbandoningKeepsAnswersAlreadyGiven)
 {
     dsp::AudioMailbox mailbox;
@@ -366,7 +366,7 @@ TEST(AudioMailbox, AbandoningKeepsAnswersAlreadyGiven)
 }
 
 /// A slot whose waiter gave up is free after abandoning.
-// uses-cert: stamp GOLD 63F2-C337-03BB-1388
+// uses-cert: stamp GOLD F198-7425-95F0-CC23
 TEST(AudioMailbox, AbandoningFreesTheSlotsNobodyWaitsOn)
 {
     dsp::AudioMailbox mailbox;
@@ -381,7 +381,7 @@ TEST(AudioMailbox, AbandoningFreesTheSlotsNobodyWaitsOn)
 /// A waiter in another thread is woken by abandoning, with the DSP side
 /// taking some commands and never completing them. Also run under
 /// ThreadSanitizer.
-// uses-cert: stamp GOLD 0D09-2E5C-215C-D774
+// uses-cert: stamp GOLD 4E40-CC63-3EFD-64B1
 TEST(AudioMailbox, AbandoningWakesAWaiterOfAnotherThread)
 {
     dsp::AudioMailbox mailbox;

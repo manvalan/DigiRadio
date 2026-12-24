@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 02CE-D9E3-5CC2-CB82
+// uses-cert: stamp-file GOLD 60E9-F416-539D-20CC
 /// @file
 /// No source asks the filesystem to format when a mount fails, and only the
 /// adapters of the library under the volume may call its format.
@@ -16,7 +16,7 @@ using storage_test::textOf;
 
 /// The two adapters of the library under LittleFsVolume, on a partition
 /// and on the block device of U3: only they may name its format.
-// uses-cert: stamp GOLD 2B11-D4E5-74C3-372A
+// uses-cert: stamp GOLD 10CA-B5DA-60E6-480D
 bool adaptsTheLibrary(const std::filesystem::path& path)
 {
     return path.filename() == "littlefs_volume.cpp" ||
@@ -24,7 +24,7 @@ bool adaptsTheLibrary(const std::filesystem::path& path)
 }
 
 /// Expects the file to hold no format that a person did not ask for.
-// uses-cert: stamp GOLD AA65-18FA-D7E0-CA6D
+// uses-cert: stamp GOLD C222-E260-49D9-6287
 void expectNoSilentFormat(const std::filesystem::path& path)
 {
     const std::string text = textOf(path);
@@ -36,7 +36,7 @@ void expectNoSilentFormat(const std::filesystem::path& path)
     }
 }
 
-// uses-cert: stamp GOLD 1727-885E-671B-8A9A
+// uses-cert: stamp GOLD D457-89C8-D1AC-5319
 TEST(NoFormatOnMount, HoldsForEverySourceOfTheComponents)
 {
     int seen = 0;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A1DD-EF3A-F9A3-E4BE
+// uses-cert: stamp-file GOLD 9BA9-1DE5-DC47-B56D
 /// @file
 /// What GET /api/diag reports: the check readings and the figures of the
 /// firmware and of the system.
@@ -24,7 +24,7 @@ enum class CheckOutcome {
 };
 
 /// The reading of one check.
-// uses-cert: stamp GOLD 2660-8687-E39F-C8A4
+// uses-cert: stamp GOLD 10AF-FF5C-1604-FC15
 struct DiagCheck {
     /// Name of the check.
     std::string name;
@@ -35,7 +35,7 @@ struct DiagCheck {
 };
 
 /// Which firmware build is running.
-// uses-cert: stamp GOLD 8C7C-7A49-081D-A0E9
+// uses-cert: stamp GOLD 3428-29C9-D745-3CE2
 struct FirmwareBuild {
     /// Version of the application.
     std::string version;
@@ -46,7 +46,7 @@ struct FirmwareBuild {
 };
 
 /// The figures of the running firmware.
-// uses-cert: stamp GOLD 4C91-DEAC-CB6F-3E86
+// uses-cert: stamp GOLD 9D4F-0E02-AED6-E3B3
 struct FirmwareRuntime {
     /// Code of the last reset, as ESP-IDF numbers it.
     std::int32_t resetReason;
@@ -61,7 +61,7 @@ struct FirmwareRuntime {
 };
 
 /// The "firmware" object of the report.
-// uses-cert: stamp GOLD 0C7A-8CD8-6F01-FD97
+// uses-cert: stamp GOLD 259B-594D-36B8-10D7
 struct DiagFirmware {
     /// The build.
     FirmwareBuild build;
@@ -70,7 +70,7 @@ struct DiagFirmware {
 };
 
 /// The boot of the running system.
-// uses-cert: stamp GOLD D812-EA85-379D-91F9
+// uses-cert: stamp GOLD FE92-9864-6920-8343
 struct BootFigures {
     /// Name of the last reset.
     std::string resetReason;
@@ -83,7 +83,7 @@ struct BootFigures {
 };
 
 /// The internal heap, in bytes.
-// uses-cert: stamp GOLD C1CE-6D80-9276-2453
+// uses-cert: stamp GOLD 723C-944C-4599-CFBC
 struct HeapFigures {
     /// Free now.
     std::uint32_t free;
@@ -94,7 +94,7 @@ struct HeapFigures {
 };
 
 /// The images of the radio chip kept by the firmware.
-// uses-cert: stamp GOLD CDF0-D80C-EA29-6AA2
+// uses-cert: stamp GOLD 4DD5-F1A1-7660-7BF8
 struct ImageStoreFigures {
     /// State of the store.
     std::string store;
@@ -103,7 +103,7 @@ struct ImageStoreFigures {
 };
 
 /// The least stack a task ever had free.
-// uses-cert: stamp GOLD C2D0-0E74-7B29-1BF0
+// uses-cert: stamp GOLD FEE9-E008-D5F6-9345
 struct TaskStack {
     /// Name of the task.
     std::string name;
@@ -112,7 +112,7 @@ struct TaskStack {
 };
 
 /// The last values of the fuel gauge and of the charger.
-// uses-cert: stamp GOLD B51D-199E-8D4B-5EC2
+// uses-cert: stamp GOLD 7EA5-A364-5213-1E60
 struct PowerFigures {
     /// True when the values come from a reading.
     bool valid;
@@ -127,7 +127,7 @@ struct PowerFigures {
 };
 
 /// The "system" object of the report.
-// uses-cert: stamp GOLD 5F52-F454-28C9-E940
+// uses-cert: stamp GOLD 5853-E688-44C4-8A6E
 struct DiagSystem {
     /// The boot.
     BootFigures boot;
@@ -142,7 +142,7 @@ struct DiagSystem {
 };
 
 /// Everything one diagnostic run found.
-// uses-cert: stamp GOLD EBAD-F62C-4F20-A640
+// uses-cert: stamp GOLD 8A3B-7749-74E0-4A9B
 struct DiagReport {
     /// The identifier of the EEPROM; empty when it was not read.
     std::optional<boot::Eui64> eui64;

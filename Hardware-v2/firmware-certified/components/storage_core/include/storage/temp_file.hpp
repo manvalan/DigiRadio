@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 328B-4592-DD69-849F
+// uses-cert: stamp-file GOLD 4331-ADA2-C4CE-A2F0
 /// @file
 /// Port to the one temporary file that the stream writer fills.
 #pragma once
@@ -14,7 +14,7 @@ namespace storage {
 
 /// The temporary file of one name at a time, renamed over the name only
 /// on commit. One task at a time may use it.
-// uses-cert: stamp GOLD 6151-A1F1-E71A-7C72
+// uses-cert: stamp GOLD 854E-1C27-DBAD-B655
 class ITempFile {
 public:
     /// Implementations are released through this interface.

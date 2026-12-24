@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FF6E-0ADC-2926-2F1B
+// uses-cert: stamp-file GOLD 9D41-EE53-924E-F93E
 /// @file
 /// The temporary file of the stream writer, through stdio and the virtual
 /// filesystem.
@@ -14,11 +14,11 @@
 namespace storage_shell {
 
 /// ITempFile in one directory, next to the files of PosixFileIo.
-// uses-cert: stamp GOLD B905-AFEF-2554-C119
+// uses-cert: stamp GOLD 8D91-4AA5-0FAC-ECF8
 class PosixTempFile final : public storage::ITempFile {
 public:
     /// Keeps the temporary file directly in root.
-    // uses-cert: stamp GOLD ECEF-70F0-BB5A-798A
+    // uses-cert: stamp GOLD 770F-2006-7198-F4E8
     explicit PosixTempFile(std::string root) : root_{std::move(root)} {}
 
     [[nodiscard]] std::expected<void, storage::FsFileError> begin(

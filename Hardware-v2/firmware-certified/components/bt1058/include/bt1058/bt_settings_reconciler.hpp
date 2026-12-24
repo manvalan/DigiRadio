@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D4CC-192C-3CC7-B22B
+// uses-cert: stamp-file GOLD E64C-5E92-0236-6908
 /// @file
 /// Brings the BT1058 to the settings the board needs: asks first, writes
 /// only what differs, reboots at most once for each power-up.
@@ -52,7 +52,7 @@ enum class ProfileWrite { Available, Spent };
 /// PROFILE is written only after a read with a value, once for each power-up:
 /// without a value, or with a wrong one after the write, the role is
 /// unsupported.
-// uses-cert: stamp GOLD 1BB8-6B19-F1F7-4870
+// uses-cert: stamp GOLD 0F5A-EC76-4169-2C75
 class BtSettingsReconciler {
 public:
     /// Starts, or starts again, from the first setting. The reboot already
@@ -91,7 +91,7 @@ private:
     /// Whether the OK that closes the answer to a query is still to come.
     enum class QueryOk { NotDue, Due };
     /// Progress of one pass over the settings.
-    // uses-cert: stamp GOLD DC39-5B68-0972-45F4
+    // uses-cert: stamp GOLD E32F-4A54-E11C-6B87
     struct Round {
         /// Setting in hand.
         std::size_t setting = 0;
@@ -104,7 +104,7 @@ private:
     };
 
     /// Writes that stay in the module, so never repeated in a loop.
-    // uses-cert: stamp GOLD 4E63-AE20-6463-5437
+    // uses-cert: stamp GOLD 4846-8A5E-611E-D032
     struct SpentOnce {
         /// The AT+REBOOT, for a value that does not persist.
         RestartUse reboot = RestartUse::Available;

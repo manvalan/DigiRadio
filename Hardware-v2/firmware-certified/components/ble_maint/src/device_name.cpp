@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E248-4169-62A1-A1DE
+// uses-cert: stamp-file GOLD 122A-6D2F-396E-3653
 /// @file
 /// Advertised name from the MAC address.
 
@@ -11,7 +11,7 @@ namespace ble_maint {
 namespace {
 
 /// The two hexadecimal digits of a byte.
-// uses-cert: stamp GOLD B151-A90D-8552-CB1A
+// uses-cert: stamp GOLD 1A59-7934-F5B4-A51B
 std::string hexByte(std::uint8_t byte)
 {
     return {boot::kSerialHexDigits[byte >> kNibbleBits],
@@ -20,7 +20,7 @@ std::string hexByte(std::uint8_t byte)
 
 }  // namespace
 
-// uses-cert: stamp GOLD DE1A-A803-A343-E6AE
+// uses-cert: stamp GOLD F59F-CE98-7861-047F
 std::string deviceName(const BoardMac& mac)
 {
     return kDeviceNamePrefix + hexByte(mac[kMacBytes - 2]) +

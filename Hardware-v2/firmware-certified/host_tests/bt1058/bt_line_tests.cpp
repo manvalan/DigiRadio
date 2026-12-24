@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C9AE-E415-8040-6267
+// uses-cert: stamp-file GOLD 444F-3316-7632-B10B
 /// @file
 /// Tests of the line assembler and of the line reader of the BT1058.
 #include <gtest/gtest.h>
@@ -20,7 +20,7 @@ using bt1058::BtEventKind;
 using namespace std::string_view_literals;
 
 /// Feeds the text as the bytes the UART gave.
-// uses-cert: stamp GOLD C144-961F-A987-D7B8
+// uses-cert: stamp GOLD B548-3111-9541-B1EE
 void feedText(bt1058::BtLineAssembler& assembler, std::string_view text)
 {
     const std::vector<std::uint8_t> bytes(text.begin(), text.end());
@@ -28,7 +28,7 @@ void feedText(bt1058::BtLineAssembler& assembler, std::string_view text)
 }
 
 /// Takes every waiting line out of the assembler.
-// uses-cert: stamp GOLD BCE0-26FA-7607-BEF8
+// uses-cert: stamp GOLD 9979-0912-DC91-B19A
 std::vector<std::string> drain(bt1058::BtLineAssembler& assembler)
 {
     std::vector<std::string> lines;
@@ -42,7 +42,7 @@ std::vector<std::string> drain(bt1058::BtLineAssembler& assembler)
 }  // namespace
 
 /// A line split across two reads comes out whole, once.
-// uses-cert: stamp GOLD 86DA-6E46-1483-AF95
+// uses-cert: stamp GOLD 6AD9-0702-A18F-2D4E
 TEST(BtLineAssemblerTest, JoinsALineSplitAcrossReads)
 {
     bt1058::BtLineAssembler assembler;
@@ -56,7 +56,7 @@ TEST(BtLineAssemblerTest, JoinsALineSplitAcrossReads)
 
 /// Two lines in one read come out in order, and the empty line between the
 /// CR and the LF is not a line.
-// uses-cert: stamp GOLD 16CC-177C-BA72-7CEB
+// uses-cert: stamp GOLD E8E1-17B1-15F6-C88C
 TEST(BtLineAssemblerTest, SeparatesTwoLinesOfOneRead)
 {
     bt1058::BtLineAssembler assembler;
@@ -68,7 +68,7 @@ TEST(BtLineAssemblerTest, SeparatesTwoLinesOfOneRead)
 }
 
 /// NUL bytes are noise and never part of a line.
-// uses-cert: stamp GOLD 279D-EC9E-662A-2DC7
+// uses-cert: stamp GOLD EEAB-289B-694F-86C9
 TEST(BtLineAssemblerTest, IgnoresNulBytes)
 {
     bt1058::BtLineAssembler assembler;
@@ -80,7 +80,7 @@ TEST(BtLineAssemblerTest, IgnoresNulBytes)
 
 /// A line of the longest size is kept; one byte more drops the whole line,
 /// counts it once, and the next line is intact.
-// uses-cert: stamp GOLD 3662-E93F-9E20-68D9
+// uses-cert: stamp GOLD DAC1-624D-70FF-1B65
 TEST(BtLineAssemblerTest, DropsAnOverlongLineWhole)
 {
     bt1058::BtLineAssembler assembler;
@@ -96,7 +96,7 @@ TEST(BtLineAssemblerTest, DropsAnOverlongLineWhole)
 
 /// When too many lines wait, the extra ones are dropped and counted, and the
 /// first ones are not lost.
-// uses-cert: stamp GOLD 8CDF-C54D-BEF4-243A
+// uses-cert: stamp GOLD F1FF-6DB0-F580-EA47
 TEST(BtLineAssemblerTest, DropsLinesWhenTheQueueIsFull)
 {
     bt1058::BtLineAssembler assembler;
@@ -111,7 +111,7 @@ TEST(BtLineAssemblerTest, DropsLinesWhenTheQueueIsFull)
 }
 
 /// next() with nothing waiting changes nothing.
-// uses-cert: stamp GOLD C02D-DC72-00EA-0F62
+// uses-cert: stamp GOLD D74E-CEE1-707C-3381
 TEST(BtLineAssemblerTest, NextWithNoLineKeepsTheCurrentOne)
 {
     bt1058::BtLineAssembler assembler;
@@ -124,7 +124,7 @@ TEST(BtLineAssemblerTest, NextWithNoLineKeepsTheCurrentOne)
 }
 
 /// OK and ERROR are told apart, with spaces around them trimmed.
-// uses-cert: stamp GOLD 6DF7-C145-5504-AC42
+// uses-cert: stamp GOLD 2B32-ECB8-BFD6-9B9A
 TEST(BtEventTest, ReadsOkAndError)
 {
     EXPECT_EQ(bt1058::parseBtLine("OK").kind, BtEventKind::Ok);
@@ -134,7 +134,7 @@ TEST(BtEventTest, ReadsOkAndError)
 }
 
 /// The version line is the banner and keeps its text.
-// uses-cert: stamp GOLD BD22-4D20-9DD3-8D31
+// uses-cert: stamp GOLD 5576-C216-8DAB-E807
 TEST(BtEventTest, ReadsTheBanner)
 {
     const bt1058::BtEvent event =
@@ -146,7 +146,7 @@ TEST(BtEventTest, ReadsTheBanner)
 }
 
 /// The numbered events carry their number.
-// uses-cert: stamp GOLD 0096-77CD-5B19-1452
+// uses-cert: stamp GOLD FFA8-704A-A61E-BE08
 TEST(BtEventTest, ReadsTheNumberedEvents)
 {
     const bt1058::BtEvent device = bt1058::parseBtLine("+DEVSTAT=1");
@@ -163,7 +163,7 @@ TEST(BtEventTest, ReadsTheNumberedEvents)
 
 /// An A2DP state above the highest the manual lists, or one that is not a
 /// number, is not trusted.
-// uses-cert: stamp GOLD 9021-178D-2AF8-89F8
+// uses-cert: stamp GOLD 5150-D332-190A-13F7
 TEST(BtEventTest, RefusesAnA2dpStateOutOfRange)
 {
     EXPECT_EQ(bt1058::parseBtLine("+A2DPSTAT=5").kind,
@@ -175,7 +175,7 @@ TEST(BtEventTest, RefusesAnA2dpStateOutOfRange)
 
 /// Other value lines keep their key and text, so the settings can be
 /// compared.
-// uses-cert: stamp GOLD 43FC-953B-2C81-85CF
+// uses-cert: stamp GOLD 08BC-403A-ECE8-27C6
 TEST(BtEventTest, ReadsAValueLine)
 {
     const bt1058::BtEvent event = bt1058::parseBtLine("+MODCFG=1");
@@ -186,7 +186,7 @@ TEST(BtEventTest, ReadsAValueLine)
 }
 
 /// Lines that are not understood are Unknown, never an error of the module.
-// uses-cert: stamp GOLD C9DC-517B-801B-A3DF
+// uses-cert: stamp GOLD 78FD-7E12-6320-535D
 TEST(BtEventTest, UnknownLinesAreUnknown)
 {
     EXPECT_EQ(bt1058::parseBtLine("").kind, BtEventKind::Unknown);
@@ -197,7 +197,7 @@ TEST(BtEventTest, UnknownLinesAreUnknown)
 
 /// Spaces around the key and the value are not part of them, as the legacy
 /// driver accepted "+SCAN =" and "+SCAN= END" from the module.
-// uses-cert: stamp GOLD C2A9-25A8-D28D-A422
+// uses-cert: stamp GOLD FEB0-5DC6-8C31-DF5F
 TEST(BtEventTest, IgnoresSpacesAroundTheEqualsSign)
 {
     const bt1058::BtEvent a2dp = bt1058::parseBtLine("+A2DPSTAT = 3");

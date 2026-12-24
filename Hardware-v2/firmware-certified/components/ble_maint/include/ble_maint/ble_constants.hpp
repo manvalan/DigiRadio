@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2345-7EB0-8C36-F343
+// uses-cert: stamp-file GOLD 1A1F-A748-C828-91A5
 /// @file
 /// Limits of the maintenance password accepted over BLE.
 #pragma once

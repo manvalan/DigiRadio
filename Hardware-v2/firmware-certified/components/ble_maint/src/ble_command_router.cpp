@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FA04-D06A-D838-99A1
+// uses-cert: stamp-file GOLD B341-76E0-EE8B-16D0
 /// @file
 /// Command router: the filter first, then the endpoint of the command.
 
@@ -14,21 +14,21 @@ namespace ble_maint {
 namespace {
 
 /// The request that an endpoint gets: a method, no path, the body.
-// uses-cert: stamp GOLD F3EF-4ACA-2D40-3180
+// uses-cert: stamp GOLD 62DC-BE89-3FE6-921B
 boot::HttpRequest requestOf(boot::HttpMethod method, std::string_view body)
 {
     return boot::HttpRequest{method, {}, std::string(body)};
 }
 
 /// The answer of a command that has no endpoint on this build.
-// uses-cert: stamp GOLD 5410-6709-8D65-2FBE
+// uses-cert: stamp GOLD ABFB-E98E-0FA7-5033
 boot::HttpResponse notAvailable()
 {
     return errorResponse(boot::HttpStatus::NotFound, kErrorNotAvailable);
 }
 
 /// Asks the endpoint, when the build composed one.
-// uses-cert: stamp GOLD A6BD-1A4A-7C9F-3C21
+// uses-cert: stamp GOLD AD5E-338B-F9A5-45D7
 boot::HttpResponse askOptional(boot::IEndpoint* endpoint,
                                boot::HttpMethod method, std::string_view body)
 {
@@ -40,13 +40,13 @@ boot::HttpResponse askOptional(boot::IEndpoint* endpoint,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 2D91-C76B-78CA-8994
+// uses-cert: stamp GOLD 1C09-5E3D-F688-82F4
 BleCommandRouter::BleCommandRouter(const BleEndpoints& endpoints) noexcept
     : endpoints_(endpoints)
 {
 }
 
-// uses-cert: stamp GOLD 62CB-28CE-C3D7-CDC6
+// uses-cert: stamp GOLD 3E10-E6DC-4546-EDD6
 boot::HttpResponse BleCommandRouter::run(commands::CommandId id,
                                          std::string_view body)
 {
@@ -56,7 +56,7 @@ boot::HttpResponse BleCommandRouter::run(commands::CommandId id,
     return dispatch(id, body);
 }
 
-// uses-cert: stamp GOLD E03C-4A7B-34E7-EE15
+// uses-cert: stamp GOLD 215B-71F4-E6FC-BB55
 boot::HttpResponse BleCommandRouter::dispatch(commands::CommandId id,
                                               std::string_view body)
 {

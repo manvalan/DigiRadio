@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 372A-7A11-43EE-5285
+// uses-cert: stamp-file GOLD EBEB-45F8-8C26-6B6F
 /// @file
 /// Carries out the sound commands on the running program.
 #pragma once
@@ -15,11 +15,11 @@ namespace dsp {
 
 /// Owner of the enhancements and dynamics. With the core stopped a command
 /// gives CoreNotRunning and writes nothing.
-// uses-cert: stamp GOLD 3B99-D8D1-C29B-2548
+// uses-cert: stamp GOLD 9D87-197B-9068-18A7
 class SoundControls {
 public:
     /// The ports and the audio controls must outlive this object.
-    // uses-cert: stamp GOLD 1327-62C4-71FC-C308
+    // uses-cert: stamp GOLD 9D47-3F06-972C-E366
     SoundControls(AudioPorts ports, AudioControls& controls) noexcept
         : probe_(ports.probe),
           bus_(ports.bus),

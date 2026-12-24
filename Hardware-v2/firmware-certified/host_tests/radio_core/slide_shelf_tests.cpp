@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A9F6-6058-2911-327C
+// uses-cert: stamp-file GOLD BE36-3CA2-B4B2-9A18
 /// @file
 /// Host tests of the shelf of the pictures.
 
@@ -21,13 +21,13 @@ constexpr std::byte kSecond{2};
 using Picture = std::array<std::byte, kPicture>;
 
 /// A shelf over small slots.
-// uses-cert: stamp GOLD F7DE-6639-38AE-0E35
+// uses-cert: stamp GOLD 96F9-5670-5742-B6E3
 struct Rig {
     SmallSlots slots;
     radio::SlideShelf shelf{slots.memory()};
 
     /// Publishes a picture of one value and gives its number.
-    // uses-cert: stamp GOLD 2EAF-2860-1B3B-0221
+    // uses-cert: stamp GOLD C0B4-1C9A-9B8C-750B
     radio::SlideId show(std::byte value)
     {
         EXPECT_TRUE(publishFilled(shelf, value));
@@ -35,7 +35,7 @@ struct Rig {
     }
 
     /// Whether the picture reads as this value all over.
-    // uses-cert: stamp GOLD 8BED-5671-5806-5949
+    // uses-cert: stamp GOLD 91D2-5003-18FC-BEAB
     bool reads(radio::SlideId id, std::byte value)
     {
         Picture out{};
@@ -45,7 +45,7 @@ struct Rig {
     }
 };
 
-// uses-cert: stamp GOLD 7A8D-B931-1151-4DB0
+// uses-cert: stamp GOLD 50F1-A891-26AA-9560
 TEST(SlideShelf, IsEmptyAtFirst)
 {
     Rig rig;
@@ -53,14 +53,14 @@ TEST(SlideShelf, IsEmptyAtFirst)
     EXPECT_FALSE(rig.shelf.lease());
 }
 
-// uses-cert: stamp GOLD 8B61-8BCE-A6D1-D47C
+// uses-cert: stamp GOLD E7CE-13C7-1A8E-7FC2
 TEST(SlideShelf, WithoutBuffersThereIsNoSlot)
 {
     radio::SlideShelf shelf{radio::SlideMemory{}};
     EXPECT_FALSE(shelf.claimDraft());
 }
 
-// uses-cert: stamp GOLD A2FA-3E95-CA6C-2CE6
+// uses-cert: stamp GOLD AAC0-A79C-F463-11B6
 TEST(SlideShelf, NumbersGrowAndTheOneBeforeStaysReadable)
 {
     Rig rig;
@@ -72,7 +72,7 @@ TEST(SlideShelf, NumbersGrowAndTheOneBeforeStaysReadable)
     EXPECT_TRUE(rig.reads(second, kSecond));
 }
 
-// uses-cert: stamp GOLD FCF6-3191-173C-C6F5
+// uses-cert: stamp GOLD 8FF3-92A0-25D7-25B1
 TEST(SlideShelf, AnOldNumberFailsAfterTwoMorePictures)
 {
     Rig rig;
@@ -82,7 +82,7 @@ TEST(SlideShelf, AnOldNumberFailsAfterTwoMorePictures)
     EXPECT_FALSE(rig.reads(first, kFirst));
 }
 
-// uses-cert: stamp GOLD D0B9-2058-DEB5-7F8F
+// uses-cert: stamp GOLD F6FF-5F0B-A23D-90F2
 TEST(SlideShelf, ReadsFromAnOffsetAndStopsAtTheEnd)
 {
     Rig rig;
@@ -95,7 +95,7 @@ TEST(SlideShelf, ReadsFromAnOffsetAndStopsAtTheEnd)
     EXPECT_FALSE(rig.shelf.read(id, end + core::Size<core::bytes>(1), out));
 }
 
-// uses-cert: stamp GOLD F51E-8876-42BA-CFE6
+// uses-cert: stamp GOLD 438D-6FE4-F934-0CF8
 TEST(SlideShelf, WithdrawHidesEveryPicture)
 {
     Rig rig;
@@ -107,7 +107,7 @@ TEST(SlideShelf, WithdrawHidesEveryPicture)
     EXPECT_FALSE(rig.reads(second, kSecond));
 }
 
-// uses-cert: stamp GOLD 80B0-A436-2F0D-D0D6
+// uses-cert: stamp GOLD 15D6-D73C-AF2A-B5E8
 TEST(SlideShelf, ALentSlotIsNotFilledAgain)
 {
     Rig rig;
@@ -122,7 +122,7 @@ TEST(SlideShelf, ALentSlotIsNotFilledAgain)
     EXPECT_EQ(lease->bytes().front(), kFirst);
 }
 
-// uses-cert: stamp GOLD CC8F-8351-B5FB-7663
+// uses-cert: stamp GOLD 8330-BC10-61A7-DE44
 TEST(SlideShelf, AReturnedSlotIsFreeAgain)
 {
     Rig rig;
@@ -141,7 +141,7 @@ TEST(SlideShelf, AReturnedSlotIsFreeAgain)
     EXPECT_EQ(std::ranges::adjacent_find(used), used.end());
 }
 
-// uses-cert: stamp GOLD 16C2-5D12-F0DE-6128
+// uses-cert: stamp GOLD 9C10-711A-B019-2263
 TEST(SlideShelf, IsReadAndLentWhilePublished)
 {
     Rig rig;

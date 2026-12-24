@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 980F-B9DD-0395-5C74
+// uses-cert: stamp-file GOLD 10DF-90AB-7CAE-A90D
 /// @file
 /// Tests of the works of the services loop.
 #include <gtest/gtest.h>
@@ -27,11 +27,11 @@ using svc_test::Call;
 using test_time::at;
 
 /// The three works over the wired rig, ticked as the loop does.
-// uses-cert: stamp GOLD D1B5-603D-7BB4-4C4D
+// uses-cert: stamp GOLD B37F-BB18-C904-5CB3
 class JobsFixture : public ::testing::Test {
 protected:
     /// One round of the loop, restore before sync.
-    // uses-cert: stamp GOLD F040-6ACC-D9CB-75E0
+    // uses-cert: stamp GOLD D13C-3FAA-0D65-3ABC
     void round(core::Delay<core::ms> since)
     {
         resumeJob_.tick(at(since));
@@ -47,7 +47,7 @@ protected:
 }  // namespace
 
 /// A choice is written only after it has been quiet for long enough.
-// uses-cert: stamp GOLD A032-60CF-E3D3-935F
+// uses-cert: stamp GOLD 011E-D91A-8623-84A4
 TEST_F(JobsFixture, WritesTheChoiceWhenItIsDue)
 {
     ASSERT_TRUE(rig_.memory.chooseVolume(compose_test::kChosenVolume,
@@ -62,7 +62,7 @@ TEST_F(JobsFixture, WritesTheChoiceWhenItIsDue)
 }
 
 /// With the supply off nothing is asked of any port.
-// uses-cert: stamp GOLD C2CA-9C45-8767-C7F8
+// uses-cert: stamp GOLD 6AE6-53AA-7BB6-19EC
 TEST_F(JobsFixture, SupplyOffLeavesEveryPortAlone)
 {
     round(kChoiceAt);
@@ -74,7 +74,7 @@ TEST_F(JobsFixture, SupplyOffLeavesEveryPortAlone)
 }
 
 /// Switched on, the remembered source is routed once, with no other before.
-// uses-cert: stamp GOLD 1FB9-0A6C-C1C4-73C9
+// uses-cert: stamp GOLD C463-1650-4A25-6602
 TEST_F(JobsFixture, SupplyOnRestoresTheRememberedSourceAndStation)
 {
     ASSERT_TRUE(rig_.memory.chooseSource(AudioSource::Dab, at(kAtBoot)));
@@ -93,7 +93,7 @@ TEST_F(JobsFixture, SupplyOnRestoresTheRememberedSourceAndStation)
 }
 
 /// Until the restore has chosen the source the selector is not synced.
-// uses-cert: stamp GOLD 3AA8-41AA-B872-2578
+// uses-cert: stamp GOLD 2962-6E40-B2C8-EACF
 TEST_F(JobsFixture, NoSyncBeforeTheRestoreChoseTheSource)
 {
     ASSERT_TRUE(rig_.memory.chooseSource(AudioSource::Dab, at(kAtBoot)));
@@ -109,7 +109,7 @@ TEST_F(JobsFixture, NoSyncBeforeTheRestoreChoseTheSource)
 }
 
 /// A failed sync is kept for the health card and tried at the next round.
-// uses-cert: stamp GOLD 2E09-4F43-76F8-40CE
+// uses-cert: stamp GOLD 1A41-CF00-E353-6184
 TEST_F(JobsFixture, FailedSyncIsReportedAndRetried)
 {
     rig_.board.analog_.on = true;
@@ -127,7 +127,7 @@ TEST_F(JobsFixture, FailedSyncIsReportedAndRetried)
 }
 
 /// Another task reads stage and route while the loop runs.
-// uses-cert: stamp GOLD 8D9C-53F9-EC9A-48A2
+// uses-cert: stamp GOLD 2C2D-E15E-622B-785F
 TEST_F(JobsFixture, StageAndRouteAreReadFromAnotherTask)
 {
     rig_.board.analog_.on = true;

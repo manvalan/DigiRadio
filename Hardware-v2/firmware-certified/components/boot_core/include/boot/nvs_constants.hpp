@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 810B-2349-1A16-449B
+// uses-cert: stamp-file GOLD 0AD4-50C5-EDAD-BE78
 /// @file
 /// Length limits of the NVS names used by the boot path.
 #pragma once

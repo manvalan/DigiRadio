@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7151-CC5E-96F0-B710
+// uses-cert: stamp-file GOLD EC8A-3F7E-AC7A-8AFB
 /// @file
 /// Volume of the services over the DSP task.
 #pragma once
@@ -12,11 +12,11 @@ namespace dsp_ports {
 
 /// Volume port over the DSP task: one level for both channels, reached by the
 /// task's ramp. It never touches the bus and remembers nothing.
-// uses-cert: stamp GOLD 18D0-3735-3DB4-12CC
+// uses-cert: stamp GOLD CFF6-7A22-D1CF-87AD
 class VolumeAdapter final : public svc::IVolume {
 public:
     /// The mailbox of the DSP task must outlive the adapter.
-    // uses-cert: stamp GOLD 1C86-2E3E-357E-FA33
+    // uses-cert: stamp GOLD 05FB-F96D-3ABE-15D4
     explicit VolumeAdapter(dsp::AudioMailbox& mailbox) noexcept
         : mailbox_(mailbox) {}
 

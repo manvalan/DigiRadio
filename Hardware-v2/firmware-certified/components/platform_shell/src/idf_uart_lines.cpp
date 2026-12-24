@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3F7B-E360-776F-7BE4
+// uses-cert: stamp-file GOLD FB1A-163C-3541-7BA3
 /// @file
 /// ESP-IDF forwarders of the lines of one UART port.
 
@@ -17,21 +17,21 @@ namespace platform_shell {
 namespace {
 
 /// The port as the driver names it.
-// uses-cert: stamp GOLD 52E8-65C0-8A82-E8D3
+// uses-cert: stamp GOLD F98A-4A0C-3C02-F67C
 uart_port_t portOf(const platform::UartLinkFields& link)
 {
     return static_cast<uart_port_t>(std::to_underlying(link.port));
 }
 
 /// The bit of the GPIO in a pin mask.
-// uses-cert: stamp GOLD EA2F-98DE-A9D1-10F6
+// uses-cert: stamp GOLD D2DC-FEC4-0726-2F3A
 std::uint64_t maskOf(platform::GpioNumber gpio)
 {
     return std::uint64_t{1} << std::to_underlying(gpio);
 }
 
 /// Speed and frame of the port.
-// uses-cert: stamp GOLD 4F8A-4263-A93C-962F
+// uses-cert: stamp GOLD CF0E-97E7-5D92-AAAB
 platform::PlatformStatus setUpPort(const platform::UartLinkFields& link)
 {
     uart_config_t setup{};
@@ -45,7 +45,7 @@ platform::PlatformStatus setUpPort(const platform::UartLinkFields& link)
 }
 
 /// The driver with a receive buffer and no send buffer.
-// uses-cert: stamp GOLD 3748-B6A2-0ED7-7E8C
+// uses-cert: stamp GOLD 5DF2-3116-D9F6-A724
 platform::PlatformStatus installDriver(const platform::UartLinkFields& link)
 {
     const auto rxBytes =
@@ -56,7 +56,7 @@ platform::PlatformStatus installDriver(const platform::UartLinkFields& link)
 
 }  // namespace
 
-// uses-cert: stamp GOLD DC72-4FBD-8768-C79F
+// uses-cert: stamp GOLD 5195-1B1B-9D01-1994
 platform::PlatformResult<IdfUartLines> IdfUartLines::install(
     const platform::UartLinkConfig& config)
 {
@@ -70,7 +70,7 @@ platform::PlatformResult<IdfUartLines> IdfUartLines::install(
     return lines;
 }
 
-// uses-cert: stamp GOLD 0B15-D440-DE91-82B0
+// uses-cert: stamp GOLD 71EB-E2DF-EB2A-B495
 platform::PlatformStatus IdfUartLines::connect()
 {
     const auto& link = config_.fields();
@@ -82,7 +82,7 @@ platform::PlatformStatus IdfUartLines::connect()
     });
 }
 
-// uses-cert: stamp GOLD A233-ABA5-4A6D-8FD6
+// uses-cert: stamp GOLD 656D-0126-9F93-82A5
 platform::PlatformStatus IdfUartLines::release()
 {
     // gpio_config takes the pins off the UART without the pull-up that

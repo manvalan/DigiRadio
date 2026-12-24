@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8D81-D492-2A34-0E94
+// uses-cert: stamp-file GOLD C10C-A040-F83C-CE41
 /// @file
 /// Host tests of the write gate of U3 and of the lock of its pads.
 
@@ -20,14 +20,14 @@ using namespace storage;
 using namespace storage_test;
 
 /// The ID of the part of the boards.
-// uses-cert: stamp GOLD 5ED5-6EC5-A718-0D2F
+// uses-cert: stamp GOLD 42B9-A888-9422-DC84
 JedecId gd25q128()
 {
     return {kMakerGigaDevice, kTypeQ, kCapacity128Mbit};
 }
 
 /// A gate over a fake transport, probed at boot with the given result.
-// uses-cert: stamp GOLD 5E63-F1DC-169B-65B0
+// uses-cert: stamp GOLD 122E-EC48-FB4D-DD9B
 struct Rig {
     /// The transport.
     FakeFlashIo io;
@@ -37,11 +37,11 @@ struct Rig {
     FlashSession gate;
 
     /// Probed at boot with probe.
-    // uses-cert: stamp GOLD 090C-4EED-EACA-5CD4
+    // uses-cert: stamp GOLD AA84-EAF2-AB57-C1DE
     explicit Rig(const U3Probe& probe) : gate{io, probe, ota} {}
 };
 
-// uses-cert: stamp GOLD 9B5B-F6FF-F405-A5D3
+// uses-cert: stamp GOLD C18A-E073-4C80-A5D3
 TEST(FlashSession, OpensForTheProbedPart)
 {
     Rig rig{U3Probe::read(gd25q128())};
@@ -56,7 +56,7 @@ TEST(FlashSession, OpensForTheProbedPart)
     EXPECT_EQ(rig.io.bytes[kSessionPage], kSessionByte);
 }
 
-// uses-cert: stamp GOLD 635B-18A2-BD80-CDB7
+// uses-cert: stamp GOLD 6631-1557-DC79-8B4A
 TEST(FlashSession, RefusesDuringAnUpdate)
 {
     Rig rig{U3Probe::read(gd25q128())};
@@ -65,14 +65,14 @@ TEST(FlashSession, RefusesDuringAnUpdate)
     EXPECT_EQ(rig.io.counts.identityReads, 0);
 }
 
-// uses-cert: stamp GOLD 9A33-63BB-1C8F-EB19
+// uses-cert: stamp GOLD EE2C-8C97-E8BC-3249
 TEST(FlashSession, RefusesWithoutAProbedId)
 {
     Rig rig{U3Probe::failed()};
     EXPECT_EQ(rig.gate.open().error(), FlashRefusal::NotProbed);
 }
 
-// uses-cert: stamp GOLD AB56-6B21-0BEF-C125
+// uses-cert: stamp GOLD 5079-585D-F6E7-D08A
 TEST(FlashSession, RefusesWhenTheIdCannotBeRead)
 {
     Rig rig{U3Probe::read(gd25q128())};
@@ -80,7 +80,7 @@ TEST(FlashSession, RefusesWhenTheIdCannotBeRead)
     EXPECT_EQ(rig.gate.open().error(), FlashRefusal::ReadFailed);
 }
 
-// uses-cert: stamp GOLD 43E2-D44B-835F-2509
+// uses-cert: stamp GOLD 0760-FABA-A8A0-D00D
 TEST(FlashSession, RefusesAnotherPart)
 {
     Rig rig{U3Probe::read(gd25q128())};
@@ -89,7 +89,7 @@ TEST(FlashSession, RefusesAnotherPart)
     EXPECT_EQ(rig.gate.open().error(), FlashRefusal::IdentityChanged);
 }
 
-// uses-cert: stamp GOLD FACF-5BB8-3947-E44C
+// uses-cert: stamp GOLD F170-471F-5C62-4D46
 TEST(U3PadLock, GivesThePadsToOneUserAtATime)
 {
     U3PadLock lock;
@@ -100,7 +100,7 @@ TEST(U3PadLock, GivesThePadsToOneUserAtATime)
     EXPECT_FALSE(other.get());
 }
 
-// uses-cert: stamp GOLD D9B2-3130-6BD1-A056
+// uses-cert: stamp GOLD 2762-5BE4-DC0A-0E33
 TEST(U3PadLock, FreesThePadsOnceWhenTheLeaseMoves)
 {
     U3PadLock lock;

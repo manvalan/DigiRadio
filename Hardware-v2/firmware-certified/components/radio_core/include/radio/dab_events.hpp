@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 33B8-F133-B86C-CF6A
+// uses-cert: stamp-file GOLD 929A-AEA3-F439-B114
 /// @file
 /// The events DAB_GET_EVENT_STATUS tells, all of them.
 #pragma once
@@ -11,7 +11,7 @@
 namespace radio {
 
 /// The known event bits of one reply, or of several put together.
-// uses-cert: stamp GOLD 23D9-C5F0-8168-8A10
+// uses-cert: stamp GOLD FF54-A286-B3F9-8BE2
 class DabEventFlags {
 public:
     /// No event.
@@ -42,7 +42,7 @@ private:
 
 /// The events read from the chip and not yet taken by their reader: the
 /// chip forgets them once acknowledged.
-// uses-cert: stamp GOLD 5879-BE60-D6F0-DCBE
+// uses-cert: stamp GOLD 6CF1-3079-306D-F2C2
 class DabEventLog {
 public:
     /// Adds what one reply told.

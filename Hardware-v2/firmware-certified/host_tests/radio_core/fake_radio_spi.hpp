@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6CE1-FA07-0D9B-1BF1
+// uses-cert: stamp-file GOLD 2394-37BB-1515-B0FB
 /// @file
 /// Test double of the radio SPI device: a scripted sequence of replies and a
 /// record of every transfer.
@@ -21,7 +21,7 @@ namespace radio_test {
 using Bytes = std::vector<std::uint8_t>;
 
 /// One transfer as the chip saw it.
-// uses-cert: stamp GOLD D372-4EA3-B33A-A53B
+// uses-cert: stamp GOLD BA0A-5C1B-DA3B-7A37
 struct Transfer {
     /// Bytes clocked out.
     Bytes out;
@@ -33,15 +33,15 @@ struct Transfer {
 
 /// SPI device whose reads follow a script. A transfer that asks for no bytes
 /// is a write and uses no reply. The last reply repeats.
-// uses-cert: stamp GOLD 0826-C1AB-93BD-62ED
+// uses-cert: stamp GOLD 4FF5-DFEF-A6F6-BD0C
 class FakeRadioSpi final : public platform::ISpiDevice {
 public:
     /// The device stamps its transfers with the given clock.
-    // uses-cert: stamp GOLD 7143-884F-0AF5-695D
+    // uses-cert: stamp GOLD 44FE-A783-D122-B42A
     explicit FakeRadioSpi(const FakeRadioTime& time) noexcept : time_(time) {}
 
     /// Adds a reply for the next read, repeated count times.
-    // uses-cert: stamp GOLD 3F9C-90AD-5FCB-18B3
+    // uses-cert: stamp GOLD FA1E-1394-281D-41E1
     void addReply(std::span<const std::uint8_t> reply, std::size_t count = 1)
     {
         script_.insert(script_.end(), count,
@@ -49,21 +49,21 @@ public:
     }
 
     /// Makes every transfer fail after this many more of them.
-    // uses-cert: stamp GOLD EAE4-E6E3-8A48-B22F
+    // uses-cert: stamp GOLD DE56-3174-2B2C-9ECE
     void breakBus(std::size_t healthy = 0) noexcept
     {
         healthyUntil_ = transfers_.size() + healthy;
     }
 
     /// Every transfer, oldest first.
-    // uses-cert: stamp GOLD 26E2-A013-7530-2647
+    // uses-cert: stamp GOLD D0B2-7BA4-6CC9-3687
     [[nodiscard]] const std::vector<Transfer>& transfers() const noexcept
     {
         return transfers_;
     }
 
     /// Records the transfer and answers with the next scripted reply.
-    // uses-cert: stamp GOLD C3FB-DEA3-6DC2-FFF8
+    // uses-cert: stamp GOLD F5AB-9B0A-BAB6-A2DC
     [[nodiscard]] platform::PlatformResult<core::Size<core::bytes>> transfer(
         std::span<const std::uint8_t> out,
         std::span<std::uint8_t> in) override
@@ -78,7 +78,7 @@ public:
 
 private:
     /// Copies the reply of this read into the buffer; returns its length.
-    // uses-cert: stamp GOLD 7C21-8A77-E0AB-CA0A
+    // uses-cert: stamp GOLD B58B-FD63-7D01-3063
     [[nodiscard]] std::size_t deliver(std::span<std::uint8_t> in) const
     {
         if (script_.empty()) {
@@ -91,7 +91,7 @@ private:
     }
 
     /// Transfers so far that asked for bytes.
-    // uses-cert: stamp GOLD EE6B-7860-1A34-855E
+    // uses-cert: stamp GOLD 6F91-D159-1673-B91D
     [[nodiscard]] std::size_t reads() const
     {
         return static_cast<std::size_t>(std::ranges::count_if(

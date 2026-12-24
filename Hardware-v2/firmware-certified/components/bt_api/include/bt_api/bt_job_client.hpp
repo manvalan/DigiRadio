@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 857E-9D1B-0AB4-7763
+// uses-cert: stamp-file GOLD 4301-08C7-ECEF-4478
 /// @file
 /// Gives an order to the task of the module and waits for its end.
 #pragma once
@@ -14,7 +14,7 @@ namespace bt_api {
 
 /// Waits on the task of its caller, never on the one of the module, in steps
 /// of kClientStep.
-// uses-cert: stamp GOLD 9979-722E-1DF4-BA35
+// uses-cert: stamp GOLD 7D54-0E77-7ACE-0CB6
 class BtJobClient {
 public:
     /// Uses the board, the clock and the delay, which outlive the client.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 37AA-8719-5C57-B99B
+// uses-cert: stamp-file GOLD 2C88-4EDB-96E9-A4BD
 /// @file
 /// The commands other tasks may give to the DSP task.
 #pragma once
@@ -13,29 +13,29 @@
 namespace dsp {
 
 /// Ramp the master volume to this level.
-// uses-cert: stamp GOLD 7350-C901-7302-48F6
+// uses-cert: stamp GOLD 3B17-8B70-F953-93B4
 struct SetVolumeDb {
     /// Target in dB; see AudioControls::setVolume.
     double db;
 };
 
 /// Mute the source.
-// uses-cert: stamp GOLD F172-41DA-5221-7204
+// uses-cert: stamp GOLD 760E-FE7C-06F9-69B2
 struct Mute {};
 
 /// Let the source through again.
-// uses-cert: stamp GOLD 59BF-D62E-4F99-AC57
+// uses-cert: stamp GOLD 5953-872B-B8D5-7269
 struct Unmute {};
 
 /// Set the source selector. It does not mute: the caller mutes around it.
-// uses-cert: stamp GOLD FAB9-4255-6FE1-77C2
+// uses-cert: stamp GOLD BE01-1696-12D0-CACD
 struct SetSourceIndex {
     /// Input to route.
     SourceIndex source;
 };
 
 /// Change a group of the settings of the sound.
-// uses-cert: stamp GOLD 5F3A-0B94-EB28-12C9
+// uses-cert: stamp GOLD A9BB-0C2B-62AB-54C4
 struct ChangeFeature {
     /// The group and its new values.
     FeatureChange change;
@@ -44,7 +44,7 @@ struct ChangeFeature {
 /// Make one input sound its own way. It is one command, so that it is
 /// waited for once: the bands, then the trim, the loudness and the bass
 /// enhancer; the first failure ends it and leaves what was written.
-// uses-cert: stamp GOLD BA23-BA86-893C-8B10
+// uses-cert: stamp GOLD 4048-8837-A146-33D8
 struct ApplySourceSound {
     /// Every band that may be changed.
     EqBands eq;

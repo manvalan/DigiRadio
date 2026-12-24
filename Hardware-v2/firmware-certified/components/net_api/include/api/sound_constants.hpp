@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A51C-8FF4-B8DB-B161
+// uses-cert: stamp-file GOLD 2A55-AB42-331A-9777
 /// @file
 /// Limits of the sound routes. Values only: no function lives here.
 #pragma once
@@ -9,7 +9,7 @@
 namespace api {
 
 /// Levels of the stereo and bass enhancement.
-// uses-cert: stamp GOLD D1CA-9D2A-B77B-ED94
+// uses-cert: stamp GOLD ED32-ACEF-78B6-C846
 struct EnhanceLevelRange {
     /// No effect.
     static constexpr std::uint8_t kMin = 0;
@@ -30,7 +30,7 @@ constexpr char kFirstPrintable = ' ';
 constexpr char kLastPrintable = '~';
 
 /// Values of a cell in the 8.24 fixed point format.
-// uses-cert: stamp GOLD 03C8-31D7-FCE6-BF92
+// uses-cert: stamp GOLD D5D0-A8A4-ADD7-6D3A
 struct DspParamRange {
     /// Smallest value.
     static constexpr double kMin = -128;

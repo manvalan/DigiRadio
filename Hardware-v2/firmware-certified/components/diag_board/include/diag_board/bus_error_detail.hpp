@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D0B2-5022-D880-CD97
+// uses-cert: stamp-file GOLD F835-078C-1792-A462
 /// @file
 /// The words of a failed exchange with a chip.
 #pragma once

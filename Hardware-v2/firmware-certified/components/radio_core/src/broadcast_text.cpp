@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CCDD-8B60-BB75-8B37
+// uses-cert: stamp-file GOLD E5A0-72FF-9560-C0CE
 /// @file
 /// EBU Latin to UTF-8.
 
@@ -15,7 +15,7 @@ namespace radio {
 namespace {
 
 /// The character of a byte as RDS reads it.
-// uses-cert: stamp GOLD AC2C-BEE3-9466-D89F
+// uses-cert: stamp GOLD BACA-5048-4C38-2C16
 char32_t rdsCharacter(std::byte each) noexcept
 {
     const auto code = std::to_integer<std::uint8_t>(each);
@@ -28,7 +28,7 @@ char32_t rdsCharacter(std::byte each) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 63BC-95AE-A06A-CF71
+// uses-cert: stamp GOLD 9AF3-95CB-177B-9B4E
 std::size_t ebuLatinToUtf8(std::span<const std::byte> text,
                            std::span<char> out) noexcept
 {

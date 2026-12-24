@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 07FF-3653-5E86-4208
+// uses-cert: stamp-file GOLD 7DBA-6AB9-C4D8-3A80
 /// @file
 /// The one port through which the filesystem moves bytes to and from U3.
 #pragma once
@@ -15,7 +15,7 @@ namespace storage {
 /// Reads, programs and erases kU3FsRegion of U3, and nothing else: every
 /// address is a type that only exists inside the region. A program or an
 /// erase answers OK only once it reads back right.
-// uses-cert: stamp GOLD E08B-9D08-B410-F187
+// uses-cert: stamp GOLD A74D-6022-285C-E838
 class IFlashIo {
 public:
     /// Implementations are released through this interface.

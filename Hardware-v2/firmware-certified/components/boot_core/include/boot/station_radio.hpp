@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 03BF-4066-51F0-5E64
+// uses-cert: stamp-file GOLD 8E00-5820-EE12-4603
 /// @file
 /// Port that starts the Wi-Fi radio in station mode, without joining.
 #pragma once
@@ -11,7 +11,7 @@ namespace boot {
 
 /// The radio of the station. Whoever adds an access point asks for it first,
 /// so that a later join does not set the radio to station mode alone.
-// uses-cert: stamp GOLD CFF1-96D0-E38B-C303
+// uses-cert: stamp GOLD 2B7C-9737-48C9-5CEA
 class IStationRadio {
 public:
     /// Lets the concrete radio release its resources.

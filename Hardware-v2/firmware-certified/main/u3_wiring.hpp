@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ADE9-A8A8-5287-7DFC
+// uses-cert: stamp-file GOLD 5DEB-D6F7-BA7E-71A9
 /// @file
 /// U3 read and written through its pads by hand: the look at the boot, the
 /// transport of the filesystem and the watch of flash_u3. No SPI3 and no
@@ -25,7 +25,7 @@ namespace firmware {
 struct Link;
 
 /// The one transport of U3 after the boot, under the lock of its pads.
-// uses-cert: stamp GOLD 529C-35B2-BB5F-CDBA
+// uses-cert: stamp GOLD 1348-2AD6-F5D8-FD43
 struct U3Transport {
     /// The transport beats the fs task in the monitor of the link; the pads
     /// and the link must outlive it.
@@ -42,7 +42,7 @@ struct U3Transport {
 };
 
 /// U3 of the board. Its tick keeps the verdict of flash_u3 true.
-// uses-cert: stamp GOLD F093-10E3-8C92-5C59
+// uses-cert: stamp GOLD 1A67-4B85-49B2-D650
 struct U3Side final : public core::IPeriodic {
     /// Builds the pads and the transport; touches nothing.
     explicit U3Side(Link& link) noexcept;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B33B-B0B5-9F92-7BED
+// uses-cert: stamp-file GOLD 8AF1-83B6-5F86-06AE
 /// @file
 /// The raw status words last read from the chip, kept for diagnosis.
 #pragma once
@@ -17,7 +17,7 @@ enum class PllLockWord : std::uint16_t {};
 
 /// What the chip answered, whether or not it was a good answer. A word is
 /// empty while the register was not read or the bus failed.
-// uses-cert: stamp GOLD DC20-9ACC-114D-DE94
+// uses-cert: stamp GOLD A3F7-417C-53D2-65C6
 struct ChipWords {
     /// CORE_STATUS.
     std::optional<CoreStatusWord> status{};
@@ -27,7 +27,7 @@ struct ChipWords {
 
 /// The word of a register read, empty when the bus gave none.
 template <class Word>
-// uses-cert: stamp GOLD 97D0-DA24-F05A-A06E
+// uses-cert: stamp GOLD A12D-61F5-A16E-7D15
 [[nodiscard]] std::optional<Word> wordOf(const RegisterRead& read)
 {
     if (!read) {

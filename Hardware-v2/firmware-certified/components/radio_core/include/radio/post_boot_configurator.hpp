@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BF4A-5933-484E-44F3
+// uses-cert: stamp-file GOLD 5105-F87C-5946-009D
 /// @file
 /// Sends the properties of a band to the chip.
 #pragma once
@@ -12,7 +12,7 @@
 namespace radio {
 
 /// Sends every property of the PostBootPlan and stops at the first error.
-// uses-cert: stamp GOLD 66A2-C759-628A-14FC
+// uses-cert: stamp GOLD C0A3-5E59-61F6-0A73
 class PostBootConfigurator final : public IPostBootSetup {
 public:
     /// The transport must outlive the configurator.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FAE2-52CD-90AE-B225
+// uses-cert: stamp-file GOLD 8568-3F7F-A751-F4AA
 /// @file
 /// One well-formed UTF-8 sequence and the code point it writes.
 
@@ -12,7 +12,7 @@ namespace core::json::detail {
 namespace {
 
 /// Whether the byte is one of the range.
-// uses-cert: stamp GOLD 9355-33C5-2715-81E2
+// uses-cert: stamp GOLD C947-811E-39DF-751D
 bool isWithin(char byte, ByteRange range)
 {
     const auto value = static_cast<unsigned char>(byte);
@@ -20,7 +20,7 @@ bool isWithin(char byte, ByteRange range)
 }
 
 /// Whether the sequence, its first byte already matched, fits the form.
-// uses-cert: stamp GOLD A892-1ED7-E188-2905
+// uses-cert: stamp GOLD F1D8-3EAE-3BED-FCBD
 bool fits(std::string_view sequence, const Utf8Form &form)
 {
     if (sequence.size() < form.length ||
@@ -33,7 +33,7 @@ bool fits(std::string_view sequence, const Utf8Form &form)
 }
 
 /// The code point of a sequence that fits a form.
-// uses-cert: stamp GOLD 2129-64A9-F0F1-DC6C
+// uses-cert: stamp GOLD AEBD-20EA-A438-D202
 char32_t codePointOf(std::string_view sequence)
 {
     const auto lead = static_cast<unsigned char>(sequence.front());
@@ -47,7 +47,7 @@ char32_t codePointOf(std::string_view sequence)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 3A1D-72F5-148B-03E5
+// uses-cert: stamp GOLD C2D5-F213-5345-0A12
 Character takeUtf8(std::string_view &rest)
 {
     const auto lead = static_cast<unsigned char>(rest.front());

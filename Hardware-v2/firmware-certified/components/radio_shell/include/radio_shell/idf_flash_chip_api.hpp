@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 81DD-3CE3-3634-6987
+// uses-cert: stamp-file GOLD DC1E-591B-4524-0711
 /// @file
 /// ESP-IDF implementation of the flash seam. Compiled for the target only.
 #pragma once
@@ -11,7 +11,7 @@
 namespace radio_shell {
 
 /// Forwards the read to the default flash chip of ESP-IDF.
-// uses-cert: stamp GOLD 0D3A-14DE-40F5-5628
+// uses-cert: stamp GOLD 7FA2-2881-EE67-CD30
 class IdfFlashChipApi final : public IFlashChipApi {
 public:
     /// Fills out with the bytes of the main flash at the address.

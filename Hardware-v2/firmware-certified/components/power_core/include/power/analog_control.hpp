@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4464-B513-5C43-5EBC
+// uses-cert: stamp-file GOLD 0779-0486-C908-6FD9
 /// @file
 /// Explicit command control of the analog domain.
 #pragma once
@@ -19,7 +19,7 @@
 namespace power {
 
 /// What the control reads before a power-on. All of it outlives it.
-// uses-cert: stamp GOLD 5F23-5CC8-D2B4-85DD
+// uses-cert: stamp GOLD 1721-C38E-6C98-5449
 struct PresetSources {
     /// The stored automatic power-on preference.
     const IAnalogPreference& preference;
@@ -33,13 +33,13 @@ struct PresetSources {
 /// Nothing is stored here: after a reboot the domain is off until a token
 /// powers it. Any task may command it: a command and its check of the boot
 /// preset run as one.
-// uses-cert: stamp GOLD 3CC3-386B-A2A2-2B76
+// uses-cert: stamp GOLD D45E-3B25-0463-7A7C
 class AnalogControl final : public IAnalogControl {
 public:
     /// Takes the gate, which outlives the control, the outcome of the
     /// start-up, and the preference with the latch of the boot preset.
     /// Switches nothing.
-    // uses-cert: stamp GOLD 8CFE-03D3-F4A3-F131
+    // uses-cert: stamp GOLD A327-817B-F48F-8727
     AnalogControl(platform::AnalogGate& gate, ChargeSafety charge,
                   const PresetSources& preset) noexcept
         : gate_{gate}, charge_{charge}, preset_{preset}

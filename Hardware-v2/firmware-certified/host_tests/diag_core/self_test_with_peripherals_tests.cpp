@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 72D8-8EE1-56F3-4116
+// uses-cert: stamp-file GOLD A8EA-1D95-3D08-FAA3
 /// @file
 /// Host tests of the peripherals added to the boot self-test, judged by the
 /// real confirm policy.
@@ -41,7 +41,7 @@ constexpr auto kBootChecks = std::to_array(
      boot::CheckId::SafeSlotPresent});
 
 /// What the product policy decides on a healthy, mature board.
-// uses-cert: stamp GOLD 6C9D-AC5D-6975-CBFE
+// uses-cert: stamp GOLD C5CA-83D2-DC29-7E81
 boot::ConfirmDecision decisionFor(const diag::DiagRegistry& registry)
 {
     FakeSelfTest inner;
@@ -58,7 +58,7 @@ boot::ConfirmDecision decisionFor(const diag::DiagRegistry& registry)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 8740-388F-EABC-4060
+// uses-cert: stamp GOLD 5951-9411-831F-9F15
 TEST(SelfTestWithPeripherals, EmptyRegistryIsNeverConfirmed)
 {
     const diag_test::FakeClock clock;
@@ -67,7 +67,7 @@ TEST(SelfTestWithPeripherals, EmptyRegistryIsNeverConfirmed)
     EXPECT_EQ(decisionFor(registry), boot::ConfirmDecision::Reject);
 }
 
-// uses-cert: stamp GOLD 980A-FED1-E314-6A37
+// uses-cert: stamp GOLD 1DAE-7E0C-3195-29B8
 TEST(SelfTestWithPeripherals, OneMissingCheckIsNotConfirmed)
 {
     const diag_test::FilledRegistry filled{0};
@@ -75,7 +75,7 @@ TEST(SelfTestWithPeripherals, OneMissingCheckIsNotConfirmed)
 }
 
 /// A failed peripheral waits and does not reject.
-// uses-cert: stamp GOLD FA2B-7272-76AB-0400
+// uses-cert: stamp GOLD 679E-FF78-0088-1492
 TEST(SelfTestWithPeripherals, AFailedPeripheralHoldsTheConfirm)
 {
     diag_test::FilledRegistry filled;
@@ -83,14 +83,14 @@ TEST(SelfTestWithPeripherals, AFailedPeripheralHoldsTheConfirm)
     EXPECT_EQ(decisionFor(filled.registry), boot::ConfirmDecision::Wait);
 }
 
-// uses-cert: stamp GOLD B37B-3C96-DB2D-5984
+// uses-cert: stamp GOLD 1A14-5C27-C81C-5ED7
 TEST(SelfTestWithPeripherals, AllPassedIsConfirmed)
 {
     const diag_test::FilledRegistry filled;
     EXPECT_EQ(decisionFor(filled.registry), boot::ConfirmDecision::Confirm);
 }
 
-// uses-cert: stamp GOLD E1EA-44F0-46D7-EEA9
+// uses-cert: stamp GOLD 3F98-D858-E8D3-5D56
 TEST(SelfTestWithPeripherals, OutcomesMapToConfirmResults)
 {
     constexpr auto kAll = diag::Registrations::AllAccepted;
@@ -103,7 +103,7 @@ TEST(SelfTestWithPeripherals, OutcomesMapToConfirmResults)
               boot::CheckResult::NotRun);
 }
 
-// uses-cert: stamp GOLD 2EB0-340C-5BCA-0020
+// uses-cert: stamp GOLD B8E1-B144-2248-479F
 TEST(SelfTestWithPeripherals, ARefusedRegistrationIsToldAsFailed)
 {
     for (const auto outcome :
@@ -115,7 +115,7 @@ TEST(SelfTestWithPeripherals, ARefusedRegistrationIsToldAsFailed)
     }
 }
 
-// uses-cert: stamp GOLD B5A0-19A4-8BED-C106
+// uses-cert: stamp GOLD 5698-B06A-939C-079F
 TEST(SelfTestWithPeripherals, KeepsTheInnerChecksAndLeavesTheSource)
 {
     FakeSelfTest inner;
@@ -129,7 +129,7 @@ TEST(SelfTestWithPeripherals, KeepsTheInnerChecksAndLeavesTheSource)
     EXPECT_EQ(inner.rechecks, 0);
 }
 
-// uses-cert: stamp GOLD BA4D-7E0E-172D-C11A
+// uses-cert: stamp GOLD E81B-B735-D76D-3EB4
 TEST(SelfTestWithPeripherals, RecheckGoesToTheInnerSource)
 {
     FakeSelfTest inner;
@@ -141,7 +141,7 @@ TEST(SelfTestWithPeripherals, RecheckGoesToTheInnerSource)
     EXPECT_EQ(inner.rechecks, 1);
 }
 
-// uses-cert: stamp GOLD C1DB-8B84-68AD-E421
+// uses-cert: stamp GOLD 5EFA-7073-D215-06B2
 TEST(SelfTestWithPeripherals, ARefusedRegistrationRejectsTheImage)
 {
     diag_test::FilledRegistry filled;
@@ -150,7 +150,7 @@ TEST(SelfTestWithPeripherals, ARefusedRegistrationRejectsTheImage)
     EXPECT_EQ(decisionFor(filled.registry), boot::ConfirmDecision::Reject);
 }
 
-// uses-cert: stamp GOLD D1DF-C23F-6E5A-700C
+// uses-cert: stamp GOLD 3B47-20FF-2580-7DC9
 TEST(SelfTestWithPeripherals, AStalePassIsNotConfirmed)
 {
     diag_test::FilledRegistry filled;
@@ -161,7 +161,7 @@ TEST(SelfTestWithPeripherals, AStalePassIsNotConfirmed)
 
 /// NotRun has no deadline: the policy keeps waiting, it does not reject. The
 /// limit is the next reset, which goes back to the previous image.
-// uses-cert: stamp GOLD 2CC7-6125-4565-CADB
+// uses-cert: stamp GOLD BC76-720F-11FB-78DE
 TEST(SelfTestWithPeripherals, NotRunStillWaitsAfterThreeWindows)
 {
     diag_test::FilledRegistry filled;
@@ -181,7 +181,7 @@ TEST(SelfTestWithPeripherals, NotRunStillWaitsAfterThreeWindows)
 }
 
 /// U7 is only informative: an image is confirmed without its pass.
-// uses-cert: stamp GOLD DD38-F676-0C70-7D92
+// uses-cert: stamp GOLD BD04-29A1-0726-32E4
 TEST(SelfTestWithPeripherals, AnUnreadU7DoesNotHoldTheConfirm)
 {
     diag_test::FilledRegistry filled;
@@ -190,7 +190,7 @@ TEST(SelfTestWithPeripherals, AnUnreadU7DoesNotHoldTheConfirm)
 }
 
 /// A failed U7 is reported by diag and leaves the confirm alone.
-// uses-cert: stamp GOLD AB1B-8A1F-16D5-E99A
+// uses-cert: stamp GOLD 5E76-E149-60A3-6AB9
 TEST(SelfTestWithPeripherals, AFailedU7DoesNotHoldTheConfirm)
 {
     diag_test::FilledRegistry filled;
@@ -199,7 +199,7 @@ TEST(SelfTestWithPeripherals, AFailedU7DoesNotHoldTheConfirm)
 }
 
 /// Every other check, failed alone, keeps the image unconfirmed.
-// uses-cert: stamp GOLD 2705-FF04-5AAB-FB8A
+// uses-cert: stamp GOLD 8C46-C952-2B7E-45C2
 TEST(SelfTestWithPeripherals, AnyOtherFailedCheckIsNotConfirmed)
 {
     for (std::size_t at = 0; at < diag::kPeripheralCheckCount; ++at) {
@@ -215,7 +215,7 @@ TEST(SelfTestWithPeripherals, AnyOtherFailedCheckIsNotConfirmed)
 
 /// A check that fails, does not run or goes stale in the hour drops the
 /// count: nothing is confirmed when the first hour would have ended.
-// uses-cert: stamp GOLD 0614-2C6A-8F35-E11B
+// uses-cert: stamp GOLD C6B2-C7AA-76A8-2014
 TEST(SelfTestWithPeripherals, ATroubleInTheHourDropsTheCount)
 {
     for (const auto trouble : kTroubles) {
@@ -233,7 +233,7 @@ TEST(SelfTestWithPeripherals, ATroubleInTheHourDropsTheCount)
 }
 
 /// After the trouble a whole new hour, counted from the pass, confirms.
-// uses-cert: stamp GOLD 9348-B6B4-1919-724D
+// uses-cert: stamp GOLD 7C41-1E8D-7AF1-C961
 TEST(SelfTestWithPeripherals, AfterATroubleOnlyAWholeNewHourConfirms)
 {
     for (const auto trouble : kTroubles) {
@@ -253,7 +253,7 @@ TEST(SelfTestWithPeripherals, AfterATroubleOnlyAWholeNewHourConfirms)
 
 /// A module that answers late at the start blocks nothing: the hour begins
 /// at the first instant with everything passed.
-// uses-cert: stamp GOLD 5F5B-A2C0-312A-4999
+// uses-cert: stamp GOLD 58FB-A925-CBDD-04A9
 TEST(SelfTestWithPeripherals, ALateModuleIsConfirmedAnHourAfterItPasses)
 {
     for (const auto trouble : {Trouble::Failed, Trouble::NotRun}) {
@@ -272,7 +272,7 @@ TEST(SelfTestWithPeripherals, ALateModuleIsConfirmedAnHourAfterItPasses)
 }
 
 /// A peripheral that stays failed for hours is waited for: no rejection.
-// uses-cert: stamp GOLD 1701-8BB3-3555-CD79
+// uses-cert: stamp GOLD BFE3-1904-3E4A-9F87
 TEST(SelfTestWithPeripherals, AFailedPeripheralNeverRejects)
 {
     CycleRig rig;
@@ -285,7 +285,7 @@ TEST(SelfTestWithPeripherals, AFailedPeripheralNeverRejects)
 }
 
 /// The informative U7 leaves the count alone.
-// uses-cert: stamp GOLD ACAB-B437-772B-CAB5
+// uses-cert: stamp GOLD DAE2-0340-18C0-24A5
 TEST(SelfTestWithPeripherals, AFailedU7DoesNotDropTheCount)
 {
     CycleRig rig;
@@ -296,7 +296,7 @@ TEST(SelfTestWithPeripherals, AFailedU7DoesNotDropTheCount)
     EXPECT_EQ(rig.confirms(), 1U);
 }
 
-// uses-cert: stamp GOLD 3B65-C857-4A0C-8D5F
+// uses-cert: stamp GOLD 0346-E981-6959-CB5C
 TEST(SelfTestWithPeripherals, AMissingCheckIsToldAsFailed)
 {
     for (const auto outcome :
@@ -309,7 +309,7 @@ TEST(SelfTestWithPeripherals, AMissingCheckIsToldAsFailed)
 }
 
 /// Every expected Required check left unregistered rejects the image.
-// uses-cert: stamp GOLD DA3B-A6E9-78DE-B8F6
+// uses-cert: stamp GOLD 59C8-A064-7084-CFA6
 TEST(SelfTestWithPeripherals, AnyUnregisteredRequiredCheckRejects)
 {
     for (std::size_t at = 0; at < diag::kPeripheralCheckCount; ++at) {
@@ -322,7 +322,7 @@ TEST(SelfTestWithPeripherals, AnyUnregisteredRequiredCheckRejects)
     }
 }
 
-// uses-cert: stamp GOLD DCAD-3629-181C-311D
+// uses-cert: stamp GOLD E2E7-DDD8-B7D1-BB23
 TEST(SelfTestWithPeripherals, AnUnregisteredU7DoesNotReject)
 {
     const diag_test::FilledRegistry filled{diag_test::kU7At};
@@ -330,7 +330,7 @@ TEST(SelfTestWithPeripherals, AnUnregisteredU7DoesNotReject)
 }
 
 /// Without a battery its two checks are not expected, registered or not.
-// uses-cert: stamp GOLD 9169-8221-0EE3-D073
+// uses-cert: stamp GOLD 11BF-59EE-8782-4971
 TEST(SelfTestWithPeripherals, AnUnexpectedCheckIsNotMissing)
 {
     const diag_test::FilledRegistry filled{
@@ -340,7 +340,7 @@ TEST(SelfTestWithPeripherals, AnUnexpectedCheckIsNotMissing)
 }
 
 /// End to end: the real cycle rejects an image that left a check out.
-// uses-cert: stamp GOLD AAB0-1588-4FA7-D8B1
+// uses-cert: stamp GOLD DE7C-9E5B-F7CC-2EE1
 TEST(SelfTestWithPeripherals, TheCycleRejectsAnUnregisteredCheck)
 {
     CycleRig rig{0};
@@ -350,7 +350,7 @@ TEST(SelfTestWithPeripherals, TheCycleRejectsAnUnregisteredCheck)
 }
 
 /// End to end: on a confirmed image the same hole is only told.
-// uses-cert: stamp GOLD E4BE-D5E6-848F-800A
+// uses-cert: stamp GOLD 9AA2-BD07-0370-F1D6
 TEST(SelfTestWithPeripherals, AConfirmedImageWithAnUnregisteredCheckStays)
 {
     CycleRig rig{0};
@@ -365,7 +365,7 @@ TEST(SelfTestWithPeripherals, AConfirmedImageWithAnUnregisteredCheckStays)
 
 /// A Wi-Fi outage in the middle of the hour drops nothing: the first hour
 /// still confirms.
-// uses-cert: stamp GOLD 4F30-5D09-B3A4-96A3
+// uses-cert: stamp GOLD 92C5-4641-2CD0-A689
 TEST(SelfTestWithPeripherals, AWifiOutageInTheHourKeepsTheCount)
 {
     CycleRig rig;
@@ -386,7 +386,7 @@ TEST(SelfTestWithPeripherals, AWifiOutageInTheHourKeepsTheCount)
 
 /// With the Wi-Fi down when the hour ends nothing is confirmed until it is
 /// back, and no new hour is asked.
-// uses-cert: stamp GOLD E172-E59D-46C4-EC09
+// uses-cert: stamp GOLD E31C-7CA0-6A60-B5A0
 TEST(SelfTestWithPeripherals, WithoutWifiAtTheEndOfTheHourItWaitsForIt)
 {
     CycleRig rig;
@@ -403,7 +403,7 @@ TEST(SelfTestWithPeripherals, WithoutWifiAtTheEndOfTheHourItWaitsForIt)
 
 /// A boot check that has not run when the hour ends holds the confirm until
 /// it passes, without a new hour.
-// uses-cert: stamp GOLD EF79-EDF8-2284-EFBA
+// uses-cert: stamp GOLD 6F7B-E85B-879D-C800
 TEST(SelfTestWithPeripherals, ABootCheckNotRunHoldsTheConfirmNotTheHour)
 {
     for (const auto check : kBootChecks) {

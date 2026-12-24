@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 06CD-60A7-67FD-57DE
+// uses-cert: stamp-file GOLD FCEB-7BE5-29A5-CF92
 /// @file
 /// Reconciliation of the settings of the BT1058.
 
@@ -26,14 +26,14 @@ constexpr std::size_t kSettingCount = 1 + kSettings.size();
 
 /// The setting at the index: the role first. While the index is 0 the role
 /// has a command in hand.
-// uses-cert: stamp GOLD A57F-146B-1FB6-BC9F
+// uses-cert: stamp GOLD 292E-9F73-AC23-D1D5
 const BtSetting& settingAt(std::size_t index,
                            const BtRoleSetting& role) noexcept
 {
     return index == 0 ? *role.current() : kSettings[index - 1];
 }
 
-// uses-cert: stamp GOLD A462-7495-CB54-92FA
+// uses-cert: stamp GOLD F507-1B26-79E1-C579
 bool isWaiting(ReconcileAction action) noexcept
 {
     return action == ReconcileAction::AwaitReply ||
@@ -41,14 +41,14 @@ bool isWaiting(ReconcileAction action) noexcept
 }
 
 /// Whether the setting is the role held in PROFILE.
-// uses-cert: stamp GOLD 1CB8-53B0-EECC-99B6
+// uses-cert: stamp GOLD BD14-92A2-2AE8-1654
 bool isProfile(const BtSetting& setting) noexcept
 {
     return setting.key == kKeyProfileSetting;
 }
 
 /// Whether the answer to the query of PROFILE ended without a value.
-// uses-cert: stamp GOLD 3C7A-90AA-760F-BBB1
+// uses-cert: stamp GOLD D2D8-5402-8368-D4C2
 bool lacksProfile(const BtEvent& event, const BtSetting& setting) noexcept
 {
     const bool empty = event.kind == BtEventKind::Value &&
@@ -57,7 +57,7 @@ bool lacksProfile(const BtEvent& event, const BtSetting& setting) noexcept
 }
 
 /// What a value still wrong after the reboot of this power-up means.
-// uses-cert: stamp GOLD FC5A-260C-D9FA-529F
+// uses-cert: stamp GOLD F81E-44B9-D30E-AD52
 ReconcileFailure mismatchFailure(const BtSetting& setting) noexcept
 {
     return isProfile(setting) ? ReconcileFailure::RoleUnsupported
@@ -65,7 +65,7 @@ ReconcileFailure mismatchFailure(const BtSetting& setting) noexcept
 }
 
 /// Ends the pass with the failure.
-// uses-cert: stamp GOLD 3C76-D646-B046-7DDA
+// uses-cert: stamp GOLD 2EC0-83B5-1D63-483E
 void fail(ReconcileAction& action, ReconcileFailure& failure,
           ReconcileFailure reason) noexcept
 {
@@ -74,7 +74,7 @@ void fail(ReconcileAction& action, ReconcileFailure& failure,
 }
 
 /// Whether the line says that the setting has its new value.
-// uses-cert: stamp GOLD 52AD-360B-14E5-56BA
+// uses-cert: stamp GOLD C790-410F-9690-D386
 bool confirms(const BtEvent& event, const BtSetting& setting) noexcept
 {
     if (event.kind == BtEventKind::Ok) {
@@ -86,7 +86,7 @@ bool confirms(const BtEvent& event, const BtSetting& setting) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 265A-08B9-3D58-737F
+// uses-cert: stamp GOLD 9D6C-D9CA-EDC3-767B
 void BtSettingsReconciler::begin(const ModuleFirmware& firmware) noexcept
 {
     role_.plan(firmware);
@@ -97,7 +97,7 @@ void BtSettingsReconciler::begin(const ModuleFirmware& firmware) noexcept
     failure_ = ReconcileFailure::None;
 }
 
-// uses-cert: stamp GOLD 52EE-EA6F-E259-255F
+// uses-cert: stamp GOLD FD8E-47C8-6D3E-4139
 void BtSettingsReconciler::markSent() noexcept
 {
     if (action_ != ReconcileAction::Send) {
@@ -119,7 +119,7 @@ void BtSettingsReconciler::markSent() noexcept
     action_ = ReconcileAction::AwaitRestart;
 }
 
-// uses-cert: stamp GOLD 7969-2270-58AD-5E07
+// uses-cert: stamp GOLD 0AA9-252B-4CF5-C7FF
 void BtSettingsReconciler::onEvent(const BtEvent& event)
 {
     if (event.kind == BtEventKind::Ok && round_.queryOk == QueryOk::Due) {
@@ -131,7 +131,7 @@ void BtSettingsReconciler::onEvent(const BtEvent& event)
     }
 }
 
-// uses-cert: stamp GOLD 96F8-6863-2C81-A522
+// uses-cert: stamp GOLD DBDF-BDE8-0A09-BFA0
 void BtSettingsReconciler::onTimeout() noexcept
 {
     if (round_.step == Step::Query && round_.setting == 0 &&
@@ -147,19 +147,19 @@ void BtSettingsReconciler::onTimeout() noexcept
     }
 }
 
-// uses-cert: stamp GOLD 4683-6B3D-C04F-1041
+// uses-cert: stamp GOLD D896-2884-DA1B-4F13
 void BtSettingsReconciler::newPowerUp() noexcept
 {
     *this = BtSettingsReconciler{};
 }
 
-// uses-cert: stamp GOLD 76E0-CE18-64C9-95D1
+// uses-cert: stamp GOLD 0573-0798-D15E-1AB2
 ReconcileAction BtSettingsReconciler::action() const noexcept
 {
     return action_;
 }
 
-// uses-cert: stamp GOLD 0C7C-D66A-DA4E-2A74
+// uses-cert: stamp GOLD 3608-0096-0107-37B9
 std::string_view BtSettingsReconciler::lineToSend() const noexcept
 {
     if (action_ != ReconcileAction::Send) {
@@ -172,13 +172,13 @@ std::string_view BtSettingsReconciler::lineToSend() const noexcept
     return atLine(round_.step == Step::Query ? setting.get : setting.set);
 }
 
-// uses-cert: stamp GOLD FEB8-B801-FF86-9D27
+// uses-cert: stamp GOLD A196-C92B-F431-3846
 ReconcileFailure BtSettingsReconciler::failure() const noexcept
 {
     return failure_;
 }
 
-// uses-cert: stamp GOLD 0476-EB96-A0DF-5C79
+// uses-cert: stamp GOLD 5B5F-3771-EDE4-D15E
 void BtSettingsReconciler::takeReply(const BtEvent& event)
 {
     const BtSetting& setting = settingAt(round_.setting, role_);
@@ -197,7 +197,7 @@ void BtSettingsReconciler::takeReply(const BtEvent& event)
     }
 }
 
-// uses-cert: stamp GOLD 9738-5E69-DBD7-B8B2
+// uses-cert: stamp GOLD D7EE-55AF-2590-F90E
 void BtSettingsReconciler::takeValue(const BtSetting& setting,
                                      std::string_view value) noexcept
 {
@@ -218,7 +218,7 @@ void BtSettingsReconciler::takeValue(const BtSetting& setting,
     }
 }
 
-// uses-cert: stamp GOLD DF83-8DA9-078E-A369
+// uses-cert: stamp GOLD 1845-F175-EB55-7E38
 void BtSettingsReconciler::takeRefusal() noexcept
 {
     // Only the role has another command to try.
@@ -234,7 +234,7 @@ void BtSettingsReconciler::takeRefusal() noexcept
     }
 }
 
-// uses-cert: stamp GOLD 7AE2-23F7-0DA3-139E
+// uses-cert: stamp GOLD 0A4C-01FB-D2C4-7307
 void BtSettingsReconciler::advance() noexcept
 {
     ++round_.setting;

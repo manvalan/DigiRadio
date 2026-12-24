@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3589-A436-80E6-CC4D
+// uses-cert: stamp-file GOLD 622A-6D8F-27BD-BDD5
 /// @file
 /// The temporary file kept open while it is written, read back through a
 /// second stream, renamed on commit.
@@ -18,7 +18,7 @@ namespace {
 using storage::FsFileError;
 
 /// The failure of the volume.
-// uses-cert: stamp GOLD 1EDB-299A-710F-CA81
+// uses-cert: stamp GOLD FF2F-F60C-CF47-855E
 std::unexpected<FsFileError> ioFailure() noexcept
 {
     return std::unexpected{FsFileError::Io};
@@ -26,7 +26,7 @@ std::unexpected<FsFileError> ioFailure() noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 964B-D8B0-5134-20F9
+// uses-cert: stamp GOLD 82C8-4194-36B2-661A
 std::expected<void, FsFileError> PosixTempFile::begin(
     const storage::FileName& name)
 {
@@ -42,7 +42,7 @@ std::expected<void, FsFileError> PosixTempFile::begin(
     return {};
 }
 
-// uses-cert: stamp GOLD A581-EBD6-40D8-B716
+// uses-cert: stamp GOLD FE44-208A-C8D0-8F36
 std::expected<void, FsFileError> PosixTempFile::append(
     std::span<const std::uint8_t> data)
 {
@@ -56,7 +56,7 @@ std::expected<void, FsFileError> PosixTempFile::append(
     return {};
 }
 
-// uses-cert: stamp GOLD 57CF-0EC9-F58B-DFD8
+// uses-cert: stamp GOLD 593D-60A0-B823-4343
 std::expected<void, FsFileError> PosixTempFile::sync()
 {
     if (!stream_) {
@@ -69,7 +69,7 @@ std::expected<void, FsFileError> PosixTempFile::sync()
     return {};
 }
 
-// uses-cert: stamp GOLD 0480-3181-BE37-205E
+// uses-cert: stamp GOLD D6D2-C829-1FBF-E5CA
 std::expected<core::Size<core::bytes>, FsFileError> PosixTempFile::readAt(
     core::Size<core::bytes> offset, std::span<std::uint8_t> out) const
 {
@@ -89,7 +89,7 @@ std::expected<core::Size<core::bytes>, FsFileError> PosixTempFile::readAt(
     return core::Size<core::bytes>{static_cast<std::int64_t>(got)};
 }
 
-// uses-cert: stamp GOLD 17F0-FECA-5212-5CF0
+// uses-cert: stamp GOLD 2C8C-37DF-7471-508B
 std::expected<void, FsFileError> PosixTempFile::commit()
 {
     if (!stream_ || !name_) {
@@ -105,7 +105,7 @@ std::expected<void, FsFileError> PosixTempFile::commit()
     return {};
 }
 
-// uses-cert: stamp GOLD B022-E28F-73DC-0FD0
+// uses-cert: stamp GOLD 3851-5E54-2700-0662
 void PosixTempFile::abort() noexcept
 {
     stream_.reset();

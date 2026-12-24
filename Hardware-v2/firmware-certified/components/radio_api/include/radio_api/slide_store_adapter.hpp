@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A7F5-1700-9595-E02C
+// uses-cert: stamp-file GOLD 2801-5D0D-204A-1D45
 /// @file
 /// The shelf of the slideshow as the slide port of the HTTP layer.
 #pragma once
@@ -13,7 +13,7 @@
 namespace radio_api {
 
 /// Hands out the picture the radio published. It sends nothing to the radio.
-// uses-cert: stamp GOLD 2C57-17A6-746C-7958
+// uses-cert: stamp GOLD D0ED-3257-4FBA-D641
 class SlideStoreAdapter final : public api::ISlideStore {
 public:
     /// @param shelf  Where the radio publishes its pictures.

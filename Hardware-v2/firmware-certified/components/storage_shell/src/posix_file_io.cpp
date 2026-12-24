@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1539-02A8-4EB4-1DE3
+// uses-cert: stamp-file GOLD 4646-E270-56B7-3BCB
 /// @file
 /// File calls of the adapter; every failure of the C library is reported.
 #include "storage_shell/posix_file_io.hpp"
@@ -26,7 +26,7 @@ using storage::FsFileError;
 using Names = std::vector<std::string>;
 
 /// The failure of the last C call: NotFound for a missing file, else Io.
-// uses-cert: stamp GOLD E701-892F-6A84-1D50
+// uses-cert: stamp GOLD BF48-74F8-028E-C7CA
 std::unexpected<FsFileError> lastFailure() noexcept
 {
     return std::unexpected{errno == ENOENT ? FsFileError::NotFound
@@ -34,7 +34,7 @@ std::unexpected<FsFileError> lastFailure() noexcept
 }
 
 /// The names in the directory; none when the directory is not there.
-// uses-cert: stamp GOLD 8378-AFEB-2FE6-CF40
+// uses-cert: stamp GOLD F7BF-460C-AABB-95E9
 std::expected<Names, FsFileError> namesIn(const std::string& root)
 {
     Names names;
@@ -56,7 +56,7 @@ std::expected<Names, FsFileError> namesIn(const std::string& root)
 }
 
 /// Writes all of data, syncs it and closes the stream.
-// uses-cert: stamp GOLD DCBF-F317-18EB-9CE9
+// uses-cert: stamp GOLD C474-2C45-7659-F6D3
 std::expected<void, FsFileError> writeAll(
     Stream stream, std::span<const std::uint8_t> data)
 {
@@ -75,7 +75,7 @@ std::expected<void, FsFileError> writeAll(
 }  // namespace
 
 std::expected<std::optional<core::Size<core::bytes>>, FsFileError>
-// uses-cert: stamp GOLD FA2C-4B98-BEDC-6C5E
+// uses-cert: stamp GOLD 0AA5-CE63-DF96-2060
 PosixFileIo::size(const storage::FileName& name) const
 {
     struct stat facts {};
@@ -88,7 +88,7 @@ PosixFileIo::size(const storage::FileName& name) const
     return std::unexpected{FsFileError::Io};
 }
 
-// uses-cert: stamp GOLD 4949-F68D-6821-4315
+// uses-cert: stamp GOLD 042F-4BBB-29EA-B804
 std::expected<core::Size<core::bytes>, FsFileError> PosixFileIo::readAt(
     const storage::FileName& name, core::Size<core::bytes> offset,
     std::span<std::uint8_t> out) const
@@ -109,7 +109,7 @@ std::expected<core::Size<core::bytes>, FsFileError> PosixFileIo::readAt(
     return core::Size<core::bytes>{static_cast<std::int64_t>(got)};
 }
 
-// uses-cert: stamp GOLD 8DD8-7E4C-6D6D-FAAC
+// uses-cert: stamp GOLD 99E7-C3AA-D7B9-4E30
 std::expected<void, FsFileError> PosixFileIo::writeTemp(
     const storage::FileName& name, std::span<const std::uint8_t> data)
 {
@@ -123,7 +123,7 @@ std::expected<void, FsFileError> PosixFileIo::writeTemp(
     return writeAll(std::move(stream), data);
 }
 
-// uses-cert: stamp GOLD 898E-4AED-F2CA-BDA6
+// uses-cert: stamp GOLD EDC6-E17F-7247-567C
 std::expected<void, FsFileError> PosixFileIo::commitTemp(
     const storage::FileName& name)
 {
@@ -134,7 +134,7 @@ std::expected<void, FsFileError> PosixFileIo::commitTemp(
     return {};
 }
 
-// uses-cert: stamp GOLD 02AE-4E54-63C4-F3A0
+// uses-cert: stamp GOLD A24B-0BB8-053A-704F
 std::expected<void, FsFileError> PosixFileIo::remove(
     const storage::FileName& name)
 {
@@ -144,7 +144,7 @@ std::expected<void, FsFileError> PosixFileIo::remove(
     return {};
 }
 
-// uses-cert: stamp GOLD 05BD-2E74-031F-3EB5
+// uses-cert: stamp GOLD 76F2-7A00-45AB-AC13
 std::expected<storage::FileCount, FsFileError> PosixFileIo::fileCount() const
 {
     const auto names = namesIn(root_);
@@ -158,7 +158,7 @@ std::expected<storage::FileCount, FsFileError> PosixFileIo::fileCount() const
     return storage::FileCount{count};
 }
 
-// uses-cert: stamp GOLD 53E2-8442-A30F-6285
+// uses-cert: stamp GOLD 5770-F2EC-3C7C-D294
 std::expected<void, FsFileError> PosixFileIo::removeLeftovers()
 {
     const auto names = namesIn(root_);

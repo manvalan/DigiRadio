@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E451-48C3-3C38-0AE0
+// uses-cert: stamp-file GOLD CCFA-D2D7-A687-A975
 /// @file
 /// GET and POST /api/tuner/spectrum: the bodies and the answers.
 
@@ -25,7 +25,7 @@ using core::kHz;
 constexpr char kFm[] = R"({"band":"fm"})";
 
 /// A port failure and the answer of the route.
-// uses-cert: stamp GOLD CF97-B22C-6F9D-3939
+// uses-cert: stamp GOLD 6EB9-6C62-829B-A848
 struct Answer {
     api::PortFailure failure;
     HttpStatus status;
@@ -43,26 +43,26 @@ constexpr auto kStartFailures = std::to_array<Answer>({
 });
 
 /// The fake and the endpoint over it.
-// uses-cert: stamp GOLD 5BAB-9B84-2BC5-525A
+// uses-cert: stamp GOLD 467A-6E54-3CBC-A07B
 struct Rig {
     api_test::FakeSpectrum sweep;
     api_test::FakeCommandGate gate;
     api::SpectrumEndpoint endpoint{sweep, gate};
 
-    // uses-cert: stamp GOLD C910-9ED1-1CBE-16F9
+    // uses-cert: stamp GOLD FEAE-D393-B1A1-12F5
     boot::HttpResponse get()
     {
         return endpoint.handle(requestOf(HttpMethod::Get));
     }
 
-    // uses-cert: stamp GOLD 61C5-5117-49E6-4F80
+    // uses-cert: stamp GOLD 5B34-CF57-91D3-086E
     boot::HttpResponse post(const std::string& body)
     {
         return endpoint.handle(requestOf(HttpMethod::Post, body));
     }
 };
 
-// uses-cert: stamp GOLD 909E-21D9-667E-7EF2
+// uses-cert: stamp GOLD D8BE-2F5B-5C09-7CD5
 api::SpectrumPoint dabPoint()
 {
     return {Frequency<kHz>{api_test::kEnsembleKhz},
@@ -75,7 +75,7 @@ api::SpectrumPoint dabPoint()
 
 }  // namespace
 
-// uses-cert: stamp GOLD 3947-831C-A769-B241
+// uses-cert: stamp GOLD 6896-58B4-AB43-9DF2
 TEST(SpectrumCodec, TheRequestNamesTheBand)
 {
     const auto fm = api::parseSpectrumRequest(kFm);
@@ -87,7 +87,7 @@ TEST(SpectrumCodec, TheRequestNamesTheBand)
     EXPECT_EQ(*dab, api::TunerBand::Dab);
 }
 
-// uses-cert: stamp GOLD C8AB-0AD5-B40E-0947
+// uses-cert: stamp GOLD FD11-1FBA-AC0E-C74A
 TEST(SpectrumCodec, ARequestWithoutAKnownBandIsRefused)
 {
     for (const char* body :
@@ -98,14 +98,14 @@ TEST(SpectrumCodec, ARequestWithoutAKnownBandIsRefused)
     }
 }
 
-// uses-cert: stamp GOLD 1F9C-29CD-04B2-4CA4
+// uses-cert: stamp GOLD ECDF-EFAC-7C5F-982E
 TEST(SpectrumCodec, AnIdleSweepHasNoPoints)
 {
     EXPECT_EQ(api::serializeSpectrum(api::SpectrumView{}),
               R"({"state":"idle","band":"fm","progress":0,"points":[]})");
 }
 
-// uses-cert: stamp GOLD 3EDD-9E14-8DF6-B0DF
+// uses-cert: stamp GOLD 879F-9275-4AD5-A825
 TEST(SpectrumCodec, APointCarriesOnlyWhatWasMeasured)
 {
     const api::SpectrumView sweep{
@@ -122,7 +122,7 @@ TEST(SpectrumCodec, APointCarriesOnlyWhatWasMeasured)
               R"({"freq_khz":98400}]})");
 }
 
-// uses-cert: stamp GOLD 3A4F-AFC3-D4C0-6C6D
+// uses-cert: stamp GOLD 2B22-8F39-50C0-DB20
 TEST(SpectrumCodec, EveryStateHasItsLegacyWord)
 {
     constexpr std::array words{"idle", "running", "done", "failed"};
@@ -136,7 +136,7 @@ TEST(SpectrumCodec, EveryStateHasItsLegacyWord)
     }
 }
 
-// uses-cert: stamp GOLD D03D-E371-388A-C112
+// uses-cert: stamp GOLD CE49-5934-C025-1E20
 TEST(SpectrumEndpoint, AGetReadsTheSweepAndStartsNothing)
 {
     Rig rig;
@@ -149,7 +149,7 @@ TEST(SpectrumEndpoint, AGetReadsTheSweepAndStartsNothing)
     EXPECT_TRUE(rig.sweep.started.empty());
 }
 
-// uses-cert: stamp GOLD 68D6-731A-225F-0B82
+// uses-cert: stamp GOLD 1D3C-F3A6-BD3A-8CC4
 TEST(SpectrumEndpoint, APostStartsTheSweepAndAnswersAccepted)
 {
     Rig rig;
@@ -163,7 +163,7 @@ TEST(SpectrumEndpoint, APostStartsTheSweepAndAnswersAccepted)
               std::vector<api::TunerBand>{api::TunerBand::Fm});
 }
 
-// uses-cert: stamp GOLD EED4-5090-E7EB-BDBD
+// uses-cert: stamp GOLD C0CE-73C1-BABD-4147
 TEST(SpectrumEndpoint, ARefusedBodyStartsNothing)
 {
     Rig rig;
@@ -178,7 +178,7 @@ TEST(SpectrumEndpoint, ARefusedBodyStartsNothing)
     EXPECT_TRUE(rig.sweep.started.empty());
 }
 
-// uses-cert: stamp GOLD A22B-80B1-A7A2-A641
+// uses-cert: stamp GOLD 59FD-F38D-2BAD-E95D
 TEST(SpectrumEndpoint, AFailureAnswersAsTheLegacyFirmware)
 {
     Rig rig;
@@ -192,7 +192,7 @@ TEST(SpectrumEndpoint, AFailureAnswersAsTheLegacyFirmware)
     }
 }
 
-// uses-cert: stamp GOLD 33AB-5181-3DAF-34A3
+// uses-cert: stamp GOLD 6B72-FE34-2740-6163
 TEST(SpectrumEndpoint, AFailedReadKeepsTheLegacyBody)
 {
     Rig rig;
@@ -204,7 +204,7 @@ TEST(SpectrumEndpoint, AFailedReadKeepsTheLegacyBody)
     EXPECT_EQ(response.body, R"({"error":"analog_off"})");
 }
 
-// uses-cert: stamp GOLD 9F96-E9D4-E5A7-6DD6
+// uses-cert: stamp GOLD 5F51-361D-9905-B818
 TEST(SpectrumEndpoint, ARefusedCommandOrMethodNeverReachesThePort)
 {
     Rig rig;

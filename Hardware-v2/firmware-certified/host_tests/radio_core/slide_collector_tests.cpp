@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F411-6CC6-F7C5-3490
+// uses-cert: stamp-file GOLD 160B-9CCE-D9E4-5538
 /// @file
 /// Host tests of the slideshow from the data groups to the shelf.
 
@@ -18,7 +18,7 @@ namespace {
 using namespace radio_test;
 
 /// The header group of a picture of kPicture bytes.
-// uses-cert: stamp GOLD 9D10-9AAF-5C96-1BDB
+// uses-cert: stamp GOLD F753-ABB7-E4FD-92FD
 Octets headerGroup(std::string_view name, std::uint16_t id,
                    const Octets& params = Octets())
 {
@@ -28,7 +28,7 @@ Octets headerGroup(std::string_view name, std::uint16_t id,
 }
 
 /// A body group of the picture cut in kSegment pieces.
-// uses-cert: stamp GOLD AF15-FA57-447D-F5AE
+// uses-cert: stamp GOLD 9446-334B-154A-C4ED
 Octets bodyGroup(std::uint16_t number, std::uint16_t id)
 {
     return groupOf({.number = number, .last = number == kLastNumber,
@@ -37,7 +37,7 @@ Octets bodyGroup(std::uint16_t number, std::uint16_t id)
 }
 
 /// The whole chain over small slots.
-// uses-cert: stamp GOLD CC97-E9A9-46EE-3D57
+// uses-cert: stamp GOLD FDED-9849-C009-DCCE
 struct Rig {
     SmallSlots slots;
     radio::SlideShelf shelf{slots.memory()};
@@ -47,10 +47,10 @@ struct Rig {
     radio::SlideCounters counters;
     radio::SlideCollector collector{shelf, presenter, counters};
 
-    // uses-cert: stamp GOLD 052D-149F-D703-A13C
+    // uses-cert: stamp GOLD B1F3-DDE3-8D39-DF9D
     void feed(const Octets& group) { collector.accept(group); }
 
-    // uses-cert: stamp GOLD 8A3D-E866-6479-90A8
+    // uses-cert: stamp GOLD 9BF2-A3F5-5455-0798
     void body(std::uint16_t id)
     {
         for (const std::uint16_t number :
@@ -59,14 +59,14 @@ struct Rig {
         }
     }
 
-    // uses-cert: stamp GOLD FCA1-40A0-F08D-727B
+    // uses-cert: stamp GOLD 4363-69D7-0D78-681C
     void picture(std::string_view name, std::uint16_t id)
     {
         feed(headerGroup(name, id));
         body(id);
     }
 
-    // uses-cert: stamp GOLD 06E8-8E39-2782-0674
+    // uses-cert: stamp GOLD 053A-626F-EEEE-2C68
     std::uint32_t shownId() const
     {
         const auto now = shelf.current();
@@ -74,7 +74,7 @@ struct Rig {
     }
 };
 
-// uses-cert: stamp GOLD 546B-B620-4A5E-7A5C
+// uses-cert: stamp GOLD 8DBE-37A6-66D6-C443
 TEST(SlideCollector, PublishesAWholePicture)
 {
     Rig rig;
@@ -85,7 +85,7 @@ TEST(SlideCollector, PublishesAWholePicture)
     EXPECT_EQ(rig.counters.discarded, 0U);
 }
 
-// uses-cert: stamp GOLD 9F4E-2E3B-00DA-C76A
+// uses-cert: stamp GOLD 4D44-0296-1A82-42BB
 TEST(SlideCollector, IgnoresARepetitionOfTheSameName)
 {
     Rig rig;
@@ -98,7 +98,7 @@ TEST(SlideCollector, IgnoresARepetitionOfTheSameName)
     EXPECT_EQ(rig.shownId(), 2U);
 }
 
-// uses-cert: stamp GOLD 7740-5100-0CF0-A0D1
+// uses-cert: stamp GOLD A756-BA52-D23E-6881
 TEST(SlideCollector, ABodyWithoutHeaderIsNoPicture)
 {
     Rig rig;
@@ -106,7 +106,7 @@ TEST(SlideCollector, ABodyWithoutHeaderIsNoPicture)
     EXPECT_EQ(rig.shownId(), 0U);
 }
 
-// uses-cert: stamp GOLD 4D9C-B6A4-EFFF-0EF3
+// uses-cert: stamp GOLD 0190-8BF6-38A7-9CBA
 TEST(SlideCollector, ANewTransportIdDropsTheUnfinishedObject)
 {
     Rig rig;
@@ -118,7 +118,7 @@ TEST(SlideCollector, ANewTransportIdDropsTheUnfinishedObject)
     EXPECT_EQ(rig.shownId(), 0U);
 }
 
-// uses-cert: stamp GOLD 6403-D993-7603-EF03
+// uses-cert: stamp GOLD DFF2-4605-2E55-7400
 TEST(SlideCollector, CountsWhatItRefuses)
 {
     Rig rig;
@@ -129,7 +129,7 @@ TEST(SlideCollector, CountsWhatItRefuses)
     EXPECT_EQ(rig.counters.discarded, kThirdId);
 }
 
-// uses-cert: stamp GOLD 47BE-7F10-B850-B506
+// uses-cert: stamp GOLD C537-47C7-8DBC-DC87
 TEST(SlideCollector, CountsASegmentThatDoesNotFit)
 {
     Rig rig;
@@ -140,7 +140,7 @@ TEST(SlideCollector, CountsASegmentThatDoesNotFit)
     EXPECT_EQ(rig.counters.discarded, 1U);
 }
 
-// uses-cert: stamp GOLD 2F7F-E1D1-AC3C-2C14
+// uses-cert: stamp GOLD 1939-4F3F-27A3-4F6B
 TEST(SlideCollector, AHeaderUpdateShowsTheHeldPicture)
 {
     Rig rig;
@@ -156,7 +156,7 @@ TEST(SlideCollector, AHeaderUpdateShowsTheHeldPicture)
     EXPECT_EQ(rig.shownId(), 1U);
 }
 
-// uses-cert: stamp GOLD 6112-6938-0C85-FDAB
+// uses-cert: stamp GOLD 9559-E31D-3F8E-F8DC
 TEST(SlideCollector, AnotherPictureTakesThePlaceOfTheHeldOne)
 {
     Rig rig;
@@ -171,7 +171,7 @@ TEST(SlideCollector, AnotherPictureTakesThePlaceOfTheHeldOne)
     EXPECT_EQ(rig.shownId(), 1U);
 }
 
-// uses-cert: stamp GOLD AAD3-8BF1-5FF8-68CE
+// uses-cert: stamp GOLD F9A3-4CFE-6CFB-B544
 TEST(SlideCollector, ResetWithdrawsAndForgets)
 {
     Rig rig;

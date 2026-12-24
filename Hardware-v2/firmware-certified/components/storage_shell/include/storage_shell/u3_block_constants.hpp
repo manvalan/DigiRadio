@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7138-9E95-8B47-F78D
+// uses-cert: stamp-file GOLD 8D6B-8FE5-EF59-5A1C
 /// @file
 /// Geometry of the block device of U3 that LittleFS sees. This file holds
 /// values only.

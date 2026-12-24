@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8814-97B2-E21D-9C49
+// uses-cert: stamp-file GOLD 748E-A55B-8534-A71B
 /// @file
 /// Access to the 16-bit registers of the MAX17048.
 #pragma once
@@ -11,11 +11,11 @@ namespace power {
 
 /// Moves register words from the gauge. A bus failure keeps its own error;
 /// a short answer fails with Driver.
-// uses-cert: stamp GOLD 05D5-5F48-DB5C-0352
+// uses-cert: stamp GOLD 5BA2-A166-6B80-821C
 class Max17048RegisterIo {
 public:
     /// Uses the bus without talking to the gauge yet.
-    // uses-cert: stamp GOLD 7662-CD32-2F17-1A78
+    // uses-cert: stamp GOLD 47DA-2217-C2CF-8E59
     explicit Max17048RegisterIo(platform::II2cBus& bus) noexcept : bus_{bus}
     {
     }

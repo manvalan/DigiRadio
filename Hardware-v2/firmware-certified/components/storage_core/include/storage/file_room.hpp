@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C873-DA93-2E22-C4D8
+// uses-cert: stamp-file GOLD EBB6-D1CD-14F9-106B
 /// @file
 /// Whether the volume has room for a file, the one rule for every writer.
 #pragma once
@@ -13,7 +13,7 @@
 namespace storage {
 
 /// The volume and the files that a room check reads.
-// uses-cert: stamp GOLD 4FAF-DFF3-59AA-F525
+// uses-cert: stamp GOLD E112-B19C-7225-77E8
 struct RoomSources {
     /// The files, for the slot of a new name.
     const IFileIo& io;

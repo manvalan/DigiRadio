@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 44F9-C0E4-0663-444E
+// uses-cert: stamp-file GOLD F2A5-648C-B411-50B0
 /// @file
 /// The operations of the block device of U3.
 
@@ -12,7 +12,7 @@ namespace storage_shell {
 namespace {
 
 /// The offset on U3 of a byte of the block device.
-// uses-cert: stamp GOLD 69D3-B2C1-45E5-E460
+// uses-cert: stamp GOLD 478D-6F3C-A100-480E
 core::FlashOffset offsetOf(std::uint64_t address)
 {
     return storage::kU3FsRegion.start() +
@@ -20,7 +20,7 @@ core::FlashOffset offsetOf(std::uint64_t address)
 }
 
 /// BadArgument when the length is not a whole number of units.
-// uses-cert: stamp GOLD 63B9-2F1B-8700-66F7
+// uses-cert: stamp GOLD 2C05-76E3-EC07-60B5
 platform::PlatformStatus whole(std::size_t length, std::size_t unit)
 {
     if (length == 0 || length % unit != 0) {
@@ -31,7 +31,7 @@ platform::PlatformStatus whole(std::size_t length, std::size_t unit)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 9AD4-6B87-7A49-B483
+// uses-cert: stamp GOLD AEA4-3636-F703-6BC7
 platform::PlatformError errorOf(storage::FlashRefusal refusal) noexcept
 {
     switch (refusal) {
@@ -46,7 +46,7 @@ platform::PlatformError errorOf(storage::FlashRefusal refusal) noexcept
     return platform::PlatformError::NotPowered;
 }
 
-// uses-cert: stamp GOLD CDAC-2EE4-AF7D-174A
+// uses-cert: stamp GOLD 3F31-3C74-7440-6EC3
 platform::PlatformStatus U3BlockOps::read(std::uint64_t address,
                                           std::span<std::uint8_t> out)
 {
@@ -54,7 +54,7 @@ platform::PlatformStatus U3BlockOps::read(std::uint64_t address,
         .and_then([&](storage::U3Address from) { return io_.read(from, out); });
 }
 
-// uses-cert: stamp GOLD CC7B-34CB-AD39-1538
+// uses-cert: stamp GOLD 25A6-AEA8-29A6-FF1A
 platform::PlatformStatus U3BlockOps::write(std::uint64_t address,
                                            std::span<const std::uint8_t> data)
 {
@@ -74,7 +74,7 @@ platform::PlatformStatus U3BlockOps::write(std::uint64_t address,
     return open ? done : std::unexpected{open.error()};
 }
 
-// uses-cert: stamp GOLD 0C65-0FEE-8B9B-6D7F
+// uses-cert: stamp GOLD 0DED-D6EC-4E40-44AB
 platform::PlatformStatus U3BlockOps::erase(std::uint64_t address,
                                            std::size_t length)
 {
@@ -93,7 +93,7 @@ platform::PlatformStatus U3BlockOps::erase(std::uint64_t address,
     return done;
 }
 
-// uses-cert: stamp GOLD 561A-D1BE-DF0D-0972
+// uses-cert: stamp GOLD CC34-E3C0-C813-47D7
 platform::PlatformResult<storage::WriteSession> U3BlockOps::session()
 {
     auto open = gate_.open();

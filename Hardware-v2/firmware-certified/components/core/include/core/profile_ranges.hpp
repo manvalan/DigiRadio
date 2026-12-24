@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 58F6-57AA-A7DF-3B12
+// uses-cert: stamp-file GOLD B334-F008-4CB2-DB65
 /// @file
 /// Ranges and factory values of a sound profile.
 #pragma once
@@ -20,7 +20,7 @@ constexpr std::size_t kLockedStage = 0;
 constexpr double kQStepsPerUnit = 100.0;
 
 /// Stages of the equalizer, by number.
-// uses-cert: stamp GOLD 2B83-FD0F-5C76-61D6
+// uses-cert: stamp GOLD 59AD-1B4B-9417-CFC7
 struct EqStageRange {
     /// First stage.
     static constexpr std::uint8_t kMin = 0;
@@ -29,7 +29,7 @@ struct EqStageRange {
 };
 
 /// Centre of a band: the audible frequencies.
-// uses-cert: stamp GOLD A1E8-8CA5-D987-D8B5
+// uses-cert: stamp GOLD B94E-58CA-9B97-B725
 struct EqFrequencyRange {
     /// Lowest centre.
     static constexpr Quantity<Hz> kMin{20};
@@ -38,7 +38,7 @@ struct EqFrequencyRange {
 };
 
 /// Quality factor of a band, in hundredths.
-// uses-cert: stamp GOLD 113D-C1A1-6363-01F2
+// uses-cert: stamp GOLD 7A03-81EB-C483-66E7
 struct QFactorRange {
     /// Widest band.
     static constexpr Quantity<percent> kMin{10};
@@ -47,7 +47,7 @@ struct QFactorRange {
 };
 
 /// Gain of a band.
-// uses-cert: stamp GOLD 8E31-8479-8756-806A
+// uses-cert: stamp GOLD 10A6-6C8F-7ECF-99B9
 struct EqGainRange {
     /// Deepest cut.
     static constexpr Quantity<ddB> kMin{-120};
@@ -56,7 +56,7 @@ struct EqGainRange {
 };
 
 /// Level of a source relative to the calibration of its input.
-// uses-cert: stamp GOLD 3895-B712-D0D4-1563
+// uses-cert: stamp GOLD F73B-EE5D-F4D2-67C7
 struct TrimGainRange {
     /// Softest.
     static constexpr Quantity<ddB> kMin{-240};
@@ -65,7 +65,7 @@ struct TrimGainRange {
 };
 
 /// Bass intensity, as a share of the one compiled in the program.
-// uses-cert: stamp GOLD 55CC-9631-8F9C-FA49
+// uses-cert: stamp GOLD 4BEC-C917-1B76-CA8F
 struct BassIntensityRange {
     /// None.
     static constexpr Quantity<percent> kMin{0};

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0265-F913-6C1D-1F27
+// uses-cert: stamp-file GOLD C02C-3B51-D369-A043
 /// @file
 /// The diagnostic report the diag tests share.
 #pragma once
@@ -9,14 +9,14 @@
 namespace api_test {
 
 /// A check with a name and an outcome.
-// uses-cert: stamp GOLD 3059-BD94-353B-0858
+// uses-cert: stamp GOLD 7544-2EAD-3151-BF5D
 inline api::DiagCheck check(const char *name, api::CheckOutcome outcome)
 {
     return api::DiagCheck{name, outcome, "read"};
 }
 
 /// Firmware figures of a sample run.
-// uses-cert: stamp GOLD 6641-6DB5-2C2A-8230
+// uses-cert: stamp GOLD 9900-8D83-AF97-4E9F
 inline api::DiagFirmware sampleFirmware()
 {
     return api::DiagFirmware{{"2.0", "v6.0", "Dec 21 2026 10:00:00"},
@@ -25,7 +25,7 @@ inline api::DiagFirmware sampleFirmware()
 }
 
 /// System figures of a sample run.
-// uses-cert: stamp GOLD B3DD-D4AB-C70D-6987
+// uses-cert: stamp GOLD C82E-3851-35DB-9FA4
 inline api::DiagSystem sampleSystem()
 {
     return api::DiagSystem{

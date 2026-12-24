@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FBF4-C04E-9C3A-4CF0
+// uses-cert: stamp-file GOLD 117E-405C-5261-A8E8
 /// @file
 /// The linking commands and their replies.
 
@@ -17,7 +17,7 @@ namespace {
 using Payload = std::span<const std::uint8_t>;
 
 /// 0xB7 and 0xC1 share the argument layout.
-// uses-cert: stamp GOLD 06AC-2959-A6C6-0E1B
+// uses-cert: stamp GOLD 7A60-0019-D734-FD26
 SiCommand serviceQuery(std::uint8_t opcode, DabServiceId service) noexcept
 {
     SiCommand command = withArg1(opcode, kNoArgument);
@@ -27,7 +27,7 @@ SiCommand serviceQuery(std::uint8_t opcode, DabServiceId service) noexcept
 }
 
 /// The bytes of the segment at the start of rest, when all are there.
-// uses-cert: stamp GOLD C5DE-2571-1D00-9E66
+// uses-cert: stamp GOLD D74F-3108-AA74-BA5D
 RadioResult<Payload> segmentOf(Payload rest) noexcept
 {
     if (rest.size() < kSegmentHeaderBytes) {
@@ -42,7 +42,7 @@ RadioResult<Payload> segmentOf(Payload rest) noexcept
 }
 
 /// The header of a segment.
-// uses-cert: stamp GOLD 2FA9-49D5-2689-43BE
+// uses-cert: stamp GOLD B67F-D9E9-8606-7166
 LinkageSet headerOf(Payload segment) noexcept
 {
     const std::uint8_t flags = segment[kSegmentFlagsAt];
@@ -56,7 +56,7 @@ LinkageSet headerOf(Payload segment) noexcept
 }
 
 /// A segment with its identifiers; those past the room are dropped.
-// uses-cert: stamp GOLD 8CBE-C843-615E-C2D2
+// uses-cert: stamp GOLD 06A9-DF26-0E36-1E50
 LinkageSet setOf(Payload segment) noexcept
 {
     LinkageSet set = headerOf(segment);
@@ -68,7 +68,7 @@ LinkageSet setOf(Payload segment) noexcept
 }
 
 /// Where an entry leads, when this radio can go there.
-// uses-cert: stamp GOLD 8794-F87D-CCD5-0CF9
+// uses-cert: stamp GOLD 9F3E-C5C7-F767-6709
 std::optional<FiTarget> targetOf(Payload entry) noexcept
 {
     if (entry[kFiRnmAt] == kRnmDabEnsemble) {
@@ -86,7 +86,7 @@ std::optional<FiTarget> targetOf(Payload entry) noexcept
 
 /// The bytes of the entries. AN649 does not say whether LENGTH_FI_LIST
 /// counts entries or bytes: entries when they all fit, else bytes.
-// uses-cert: stamp GOLD 7F64-420B-1681-1645
+// uses-cert: stamp GOLD 46A5-3CE6-7761-7269
 RadioResult<Payload> entryBytes(Payload payload) noexcept
 {
     if (payload.size() < kFiListAt) {
@@ -105,25 +105,25 @@ RadioResult<Payload> entryBytes(Payload payload) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 62CA-13B5-3F01-0467
+// uses-cert: stamp GOLD BB15-4833-B96D-59BA
 SiCommand dabGetServiceLinking(DabServiceId service) noexcept
 {
     return serviceQuery(kOpDabGetServiceLinking, service);
 }
 
-// uses-cert: stamp GOLD 6706-57B1-FE80-8DD1
+// uses-cert: stamp GOLD EBAF-5921-F0FB-0020
 SiCommand dabGetOeServices(DabServiceId service) noexcept
 {
     return serviceQuery(kOpDabGetOeServices, service);
 }
 
-// uses-cert: stamp GOLD D198-C75F-20F5-6D0C
+// uses-cert: stamp GOLD 80D7-21B7-FDD6-64D6
 SiCommand dabGetFreqInfo() noexcept
 {
     return withArg1(kOpDabGetFreqInfo, kNoArgument);
 }
 
-// uses-cert: stamp GOLD 5732-5E5A-0157-E6D0
+// uses-cert: stamp GOLD ACE2-048B-42C6-ACA7
 RadioResult<LinkageSets> parseServiceLinking(const SiReply& reply) noexcept
 {
     const Payload payload = reply.payload();
@@ -143,7 +143,7 @@ RadioResult<LinkageSets> parseServiceLinking(const SiReply& reply) noexcept
     return sets;
 }
 
-// uses-cert: stamp GOLD 10EF-6478-FA5F-D561
+// uses-cert: stamp GOLD 160C-EDA1-7060-E27D
 RadioResult<OtherEnsembles> parseOeServices(const SiReply& reply) noexcept
 {
     const Payload payload = reply.payload();
@@ -160,7 +160,7 @@ RadioResult<OtherEnsembles> parseOeServices(const SiReply& reply) noexcept
     return ensembles;
 }
 
-// uses-cert: stamp GOLD DFB3-8452-5E95-044F
+// uses-cert: stamp GOLD F363-6A62-C677-1922
 RadioResult<FrequencyEntries> parseFreqInfo(const SiReply& reply) noexcept
 {
     const auto bytes = entryBytes(reply.payload());

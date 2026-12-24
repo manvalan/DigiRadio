@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D37A-F732-91B4-B941
+// uses-cert: stamp-file GOLD 8697-744C-7BA9-E00C
 /// @file
 /// Bytes and code points of the DAB text tests.
 #pragma once

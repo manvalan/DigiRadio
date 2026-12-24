@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8420-32F0-4653-E88C
+// uses-cert: stamp-file GOLD 65C3-F97D-265A-B053
 /// @file
 /// The JSON of the station endpoints against the legacy contract.
 
@@ -23,7 +23,7 @@ constexpr std::string_view kBbcJson =
     R"("dab_service_id":42,"dab_component_id":1})";
 
 /// The text of the list that holds one station after parsing it.
-// uses-cert: stamp GOLD CCFC-F149-F4D3-1991
+// uses-cert: stamp GOLD 951D-ACF3-C299-9BED
 std::string reparsed(std::string_view body)
 {
     const auto station = api::parseStation(body);
@@ -34,13 +34,13 @@ std::string reparsed(std::string_view body)
 }
 
 /// The same station as the only element of the list.
-// uses-cert: stamp GOLD BBAE-23BB-3287-8B7E
+// uses-cert: stamp GOLD 2288-C153-52A8-F4CA
 std::string listOf(std::string_view station)
 {
     return R"({"stations":[)" + std::string(station) + "]}";
 }
 
-// uses-cert: stamp GOLD 8CD1-3582-494A-E404
+// uses-cert: stamp GOLD D5C1-AF5F-88F0-444B
 TEST(StationCodec, TheListHasTheLegacyBytes)
 {
     const std::vector<svc::Station> stations{api_test::jazzStation(),
@@ -51,20 +51,20 @@ TEST(StationCodec, TheListHasTheLegacyBytes)
                   std::string(kBbcJson) + "]}");
 }
 
-// uses-cert: stamp GOLD 599D-2D5C-5501-EC32
+// uses-cert: stamp GOLD BB83-C4B7-3A86-2AE9
 TEST(StationCodec, AnEmptyListIsAnEmptyArray)
 {
     EXPECT_EQ(api::serializeStations({}), R"({"stations":[]})");
 }
 
-// uses-cert: stamp GOLD B7C6-5420-D5F6-FD24
+// uses-cert: stamp GOLD 51E6-1BC3-A18F-05FD
 TEST(StationCodec, AStationReadsBackAsItWasWritten)
 {
     EXPECT_EQ(reparsed(kJazzJson), listOf(kJazzJson));
     EXPECT_EQ(reparsed(kBbcJson), listOf(kBbcJson));
 }
 
-// uses-cert: stamp GOLD 9DAB-A354-64C8-1850
+// uses-cert: stamp GOLD C11D-78A6-37A3-BBC3
 TEST(StationCodec, ADabStationNeedsOnlyItsEnsemble)
 {
     constexpr std::string_view bare =
@@ -73,7 +73,7 @@ TEST(StationCodec, ADabStationNeedsOnlyItsEnsemble)
     EXPECT_EQ(reparsed(bare), listOf(bare));
 }
 
-// uses-cert: stamp GOLD 98EA-CB91-5123-0B29
+// uses-cert: stamp GOLD 069D-31ED-16FF-8116
 TEST(StationCodec, AnOptionalMemberOfAnotherKindIsLeftOut)
 {
     EXPECT_EQ(reparsed(R"({"name":"X","band":"dab","dab_freq_index":0,)"
@@ -81,7 +81,7 @@ TEST(StationCodec, AnOptionalMemberOfAnotherKindIsLeftOut)
               listOf(R"({"name":"X","band":"dab","dab_freq_index":0})"));
 }
 
-// uses-cert: stamp GOLD 3571-CCD5-26FD-AC0E
+// uses-cert: stamp GOLD 455E-E03C-4C2A-C80D
 TEST(StationCodec, ANameWithAQuoteIsEscaped)
 {
     constexpr std::string_view quoted =
@@ -114,7 +114,7 @@ constexpr auto kRefused = std::to_array<std::string_view>({
     R"("dab_component_id":4294967296})",
 });
 
-// uses-cert: stamp GOLD CE87-3DF2-558C-5AFF
+// uses-cert: stamp GOLD DC98-E024-20F4-5DB7
 TEST(StationCodec, BadStationsAreRefused)
 {
     for (const std::string_view body : kRefused) {
@@ -122,7 +122,7 @@ TEST(StationCodec, BadStationsAreRefused)
     }
 }
 
-// uses-cert: stamp GOLD 123A-2FAE-F4B2-FAEC
+// uses-cert: stamp GOLD 637C-E293-7A96-1037
 TEST(StationCodec, AnIndexIsReadFromTheRemoveBody)
 {
     const auto index = api::parseStationIndex(R"({"index":2})");
@@ -131,7 +131,7 @@ TEST(StationCodec, AnIndexIsReadFromTheRemoveBody)
     EXPECT_EQ((*index)->value(), 2U);
 }
 
-// uses-cert: stamp GOLD 1797-1FC2-F356-1026
+// uses-cert: stamp GOLD A06E-6610-8F67-F27C
 TEST(StationCodec, BadIndexesAreRefused)
 {
     for (const std::string_view body :
@@ -141,7 +141,7 @@ TEST(StationCodec, BadIndexesAreRefused)
     }
 }
 
-// uses-cert: stamp GOLD 6822-8B60-43B8-8A55
+// uses-cert: stamp GOLD A295-B0A9-DE09-31F5
 TEST(StationCodec, AMoveIsReadFromTheReorderBody)
 {
     const auto move = api::parseStationMove(R"({"from":1,"to":0})");
@@ -151,7 +151,7 @@ TEST(StationCodec, AMoveIsReadFromTheReorderBody)
     EXPECT_EQ((*move)->to.value(), 0U);
 }
 
-// uses-cert: stamp GOLD AFC0-3099-15CA-F197
+// uses-cert: stamp GOLD EDC3-DBD8-ACBF-BD3C
 TEST(StationCodec, BadMovesAreRefused)
 {
     for (const std::string_view body :

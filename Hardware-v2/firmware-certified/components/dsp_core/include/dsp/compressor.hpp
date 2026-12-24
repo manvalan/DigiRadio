@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7783-7CF9-E9C1-6002
+// uses-cert: stamp-file GOLD F130-A263-794B-BE8D
 /// @file
 /// Curves of the four-band compressor, loaded at run time: the tables of the
 /// program v5 export are flat.
@@ -23,11 +23,11 @@ namespace dsp {
     SafeloadWriter& writer, IAdauBus& bus, CompressorProfile profile);
 
 /// Loads the curves of the running program under the source mute.
-// uses-cert: stamp GOLD 8916-235D-5CE4-7881
+// uses-cert: stamp GOLD 7F10-D42F-F58C-F3B9
 class Compressor {
 public:
     /// All three must outlive this object.
-    // uses-cert: stamp GOLD 4038-D262-015B-DF35
+    // uses-cert: stamp GOLD 3D5F-296E-489F-F5EA
     Compressor(SafeloadWriter& writer, IAdauBus& bus,
                SilentSection& silent) noexcept
         : writer_(writer), bus_(bus), silent_(silent) {}

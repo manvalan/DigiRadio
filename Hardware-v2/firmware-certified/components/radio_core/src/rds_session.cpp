@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2D4C-4EDA-C8B1-65C9
+// uses-cert: stamp-file GOLD 5856-F52D-CB7A-E404
 /// @file
 /// The RDS session.
 
@@ -8,7 +8,7 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 0F09-4D49-55AE-E2EF
+// uses-cert: stamp GOLD F271-CBC5-7157-5FDB
 RdsSession::RdsSession(SiTransport& transport,
                        const IBootStatus& boot,
                        StcWaiter& stc) noexcept
@@ -16,14 +16,14 @@ RdsSession::RdsSession(SiTransport& transport,
 {
 }
 
-// uses-cert: stamp GOLD 2D20-4424-8765-E235
+// uses-cert: stamp GOLD 205E-B84C-53BA-832F
 RadioStatus RdsSession::poll(core::Instant<core::ms> at)
 {
     return reader_.drain(decoder_, at).transform(
         [this](const RdsDrain& drain) { count(drain); });
 }
 
-// uses-cert: stamp GOLD 70A8-0524-D03A-3204
+// uses-cert: stamp GOLD 37B9-DB97-46FC-03FB
 RdsSnapshot RdsSession::snapshot() const noexcept
 {
     RdsSnapshot now = decoder_.snapshot();
@@ -31,20 +31,20 @@ RdsSnapshot RdsSession::snapshot() const noexcept
     return now;
 }
 
-// uses-cert: stamp GOLD 76B1-A607-3A7E-1EBF
+// uses-cert: stamp GOLD 2B50-54B9-16D4-FDBD
 RdsStats RdsSession::stats() const noexcept
 {
     return stats_;
 }
 
-// uses-cert: stamp GOLD 9A37-90BA-B059-FDB3
+// uses-cert: stamp GOLD C3F6-6171-5280-F2C8
 void RdsSession::reset() noexcept
 {
     decoder_.reset();
     sync_ = RdsSync::Lost;
 }
 
-// uses-cert: stamp GOLD C8B0-D182-FD91-2CE7
+// uses-cert: stamp GOLD 2467-0FB2-BBF2-2CD2
 void RdsSession::count(const RdsDrain& drain) noexcept
 {
     stats_.read += drain.read;

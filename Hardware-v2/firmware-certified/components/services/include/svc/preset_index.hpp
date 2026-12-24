@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B1C2-2A78-8AD2-ACB6
+// uses-cert: stamp-file GOLD 5EC9-3AFD-A849-558A
 /// @file
 /// Position of a station in the saved list.
 #pragma once
@@ -11,7 +11,7 @@
 namespace svc {
 
 /// Positions a list of kMaxStations can have.
-// uses-cert: stamp GOLD 354F-AE2D-BAB8-A85A
+// uses-cert: stamp GOLD 79F1-B764-9AB1-589A
 struct PresetIndexRange {
     /// The first station.
     static constexpr std::size_t kMin = 0;

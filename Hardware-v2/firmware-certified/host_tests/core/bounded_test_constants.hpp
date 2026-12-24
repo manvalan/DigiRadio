@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5151-EE9A-424F-9045
+// uses-cert: stamp-file GOLD 3CAE-312D-D21F-B1A8
 /// @file
 /// Values used only by the tests of the bounded values.
 #pragma once

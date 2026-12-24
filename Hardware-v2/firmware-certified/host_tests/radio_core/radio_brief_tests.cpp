@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 158C-5A58-0C6B-A1CF
+// uses-cert: stamp-file GOLD AA10-D151-CF1F-3515
 /// @file
 /// Host tests of the one letter summary of the radio.
 
@@ -21,14 +21,14 @@ const radio::RadioCommand kBootDab = radio::command::Boot{radio::Band::Dab};
 const radio::RadioCommand kRefresh = radio::command::Refresh{};
 
 /// Runs a command whose outcome the test reads from the summary only.
-// uses-cert: stamp GOLD 8E9D-6AB2-9055-87F4
+// uses-cert: stamp GOLD 54BF-4268-EF6F-25E2
 void run(ServiceRig& rig, const radio::RadioCommand& command)
 {
     static_cast<void>(rig.service.handle(command));
 }
 
 /// The letters another thread reads while the command talks to the chip.
-// uses-cert: stamp GOLD 0B24-F398-A35B-3743
+// uses-cert: stamp GOLD E139-1C2C-BB2B-B407
 std::set<RadioBrief> seenDuring(ServiceRig& rig,
                                 const radio::RadioCommand& command)
 {
@@ -42,7 +42,7 @@ std::set<RadioBrief> seenDuring(ServiceRig& rig,
     return seen;
 }
 
-// uses-cert: stamp GOLD F466-7D09-17B0-1B9C
+// uses-cert: stamp GOLD 937D-7267-07B4-5ECA
 TEST(RadioBrief, LettersAreThoseOfTheProtocol)
 {
     EXPECT_EQ(static_cast<char>(RadioBrief::Off), 'o');
@@ -53,7 +53,7 @@ TEST(RadioBrief, LettersAreThoseOfTheProtocol)
     EXPECT_EQ(static_cast<char>(RadioBrief::Error), 'e');
 }
 
-// uses-cert: stamp GOLD A735-54E0-A7D2-4107
+// uses-cert: stamp GOLD 043D-84B5-3728-3472
 TEST(RadioBrief, IsIdleWithTheAnalogSideOnAndNothingBooted)
 {
     ServiceRig rig;
@@ -63,7 +63,7 @@ TEST(RadioBrief, IsIdleWithTheAnalogSideOnAndNothingBooted)
     EXPECT_EQ(state.brief(), RadioBrief::Idle);
 }
 
-// uses-cert: stamp GOLD F631-0CF9-1ACF-63EA
+// uses-cert: stamp GOLD C9BF-9BED-55F7-802C
 TEST(RadioBrief, IsOffWithoutTheAnalogSideAndNotAnError)
 {
     ServiceRig rig;
@@ -73,7 +73,7 @@ TEST(RadioBrief, IsOffWithoutTheAnalogSideAndNotAnError)
     EXPECT_EQ(rig.service.brief(), RadioBrief::Off);
 }
 
-// uses-cert: stamp GOLD 77E8-91DE-2348-5FD4
+// uses-cert: stamp GOLD FB13-D677-850F-925D
 TEST(RadioBrief, NamesTheBandThatRuns)
 {
     ServiceRig rig;
@@ -83,7 +83,7 @@ TEST(RadioBrief, NamesTheBandThatRuns)
     EXPECT_EQ(rig.service.brief(), RadioBrief::Dab);
 }
 
-// uses-cert: stamp GOLD BD7B-1EF9-6A79-96DB
+// uses-cert: stamp GOLD 5FC8-B894-E45A-35C7
 TEST(RadioBrief, ShowsAFailedCommandUntilOneWorks)
 {
     ServiceRig rig{StoreSetup::BadDab};
@@ -95,7 +95,7 @@ TEST(RadioBrief, ShowsAFailedCommandUntilOneWorks)
     EXPECT_EQ(rig.service.brief(), RadioBrief::Fm);
 }
 
-// uses-cert: stamp GOLD B1B7-FD95-B96B-9337
+// uses-cert: stamp GOLD 41E4-D561-609B-4EAC
 TEST(RadioBrief, IsBootingWhileTheChipBoots)
 {
     ServiceRig rig;
@@ -107,7 +107,7 @@ TEST(RadioBrief, IsBootingWhileTheChipBoots)
     EXPECT_EQ(rig.service.brief(), RadioBrief::Dab);
 }
 
-// uses-cert: stamp GOLD 3480-48A2-F8F3-F1FB
+// uses-cert: stamp GOLD 0BB6-3D5F-C3C1-4EDF
 TEST(RadioBrief, IsReadByAnotherTaskWhileCommandsRun)
 {
     ServiceRig rig;

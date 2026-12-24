@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0C27-A372-8D1A-8CE5
+// uses-cert: stamp-file GOLD A541-4EBF-091D-7EE9
 /// @file
 /// Host tests of the filesystem service: what runs on a step, what a
 /// format request gets and how files behave meanwhile, also between tasks.
@@ -30,7 +30,7 @@ using storage::U3Probe;
 using storage_test::Content;
 using storage_test::FsOp;
 
-// uses-cert: stamp GOLD B4B6-2FE9-BA9F-177B
+// uses-cert: stamp GOLD A26F-D568-84B7-9F01
 platform::ExplicitCommand commandFrom(CommandSource source)
 {
     return platform::CommandAuthority::fromCommand(
@@ -39,7 +39,7 @@ platform::ExplicitCommand commandFrom(CommandSource source)
 
 const platform::ExplicitCommand kPerson = commandFrom(CommandSource::Ble);
 
-// uses-cert: stamp GOLD C5FE-DA09-AD09-CCAD
+// uses-cert: stamp GOLD 55D4-DD1B-FDE6-38A5
 U3Probe bomProbe()
 {
     return U3Probe::read(
@@ -47,9 +47,9 @@ U3Probe bomProbe()
 }
 
 /// The service over fakes.
-// uses-cert: stamp GOLD 6E38-6BDE-E818-59F0
+// uses-cert: stamp GOLD E805-11CD-AEB7-22B6
 struct Rig {
-    // uses-cert: stamp GOLD B8B4-8E6D-5E2B-BB5F
+    // uses-cert: stamp GOLD BB42-8E4A-3AD0-5D79
     Rig()
     {
         volume.usageResult = storage::FsUsage::make(
@@ -67,7 +67,7 @@ struct Rig {
          .jobs = jobs, .access = layers.access}};
 
     /// One round of the fs task.
-    // uses-cert: stamp GOLD 559C-0CC0-BA71-4706
+    // uses-cert: stamp GOLD 5962-4A02-08F8-E3FC
     void work()
     {
         storage::FsWorker{jobs, service}.tick(
@@ -75,7 +75,7 @@ struct Rig {
     }
 
     /// One step of the services loop, then one round of the fs task.
-    // uses-cert: stamp GOLD 8527-B3C9-95A5-37BA
+    // uses-cert: stamp GOLD C2C9-FD83-4D48-17D4
     platform::PlatformStatus turn()
     {
         const auto stepped = service.step();
@@ -85,7 +85,7 @@ struct Rig {
 };
 
 /// Starts a service whose volume does not mount.
-// uses-cert: stamp GOLD E389-E675-5BDC-63D3
+// uses-cert: stamp GOLD 114E-1BDB-36D0-41F8
 void startMissing(Rig& rig)
 {
     rig.volume.mountResult =
@@ -96,7 +96,7 @@ void startMissing(Rig& rig)
     rig.volume.calls.clear();
 }
 
-// uses-cert: stamp GOLD D8FE-5DEE-7964-D84B
+// uses-cert: stamp GOLD F7A3-9752-7DB9-02D6
 TEST(FsService, StartTouchesNoVolume)
 {
     Rig rig;
@@ -105,7 +105,7 @@ TEST(FsService, StartTouchesNoVolume)
     EXPECT_EQ(rig.service.snapshot().state, FsState::Starting);
 }
 
-// uses-cert: stamp GOLD FA00-2B82-0CC4-B8F9
+// uses-cert: stamp GOLD E667-004C-0C7D-80EE
 TEST(FsService, TheFirstStepMountsAndRemovesLeftovers)
 {
     Rig rig;
@@ -120,7 +120,7 @@ TEST(FsService, TheFirstStepMountsAndRemovesLeftovers)
     EXPECT_EQ(now.usage->total(), storage_test::kVolumeTotal);
 }
 
-// uses-cert: stamp GOLD F67A-B641-8881-88D5
+// uses-cert: stamp GOLD 1642-8AAC-5494-A2E4
 TEST(FsService, AFailedMountStaysMissingAndIsNotFormatted)
 {
     Rig rig;
@@ -131,7 +131,7 @@ TEST(FsService, AFailedMountStaysMissingAndIsNotFormatted)
     EXPECT_EQ(rig.io.cleanups, 0);
 }
 
-// uses-cert: stamp GOLD 3DCC-3A7A-0D96-6BE4
+// uses-cert: stamp GOLD 9198-14ED-9D93-58B3
 TEST(FsService, NothingMountsDuringAnOta)
 {
     Rig rig;
@@ -144,7 +144,7 @@ TEST(FsService, NothingMountsDuringAnOta)
     EXPECT_EQ(rig.service.snapshot().state, FsState::Mounted);
 }
 
-// uses-cert: stamp GOLD BCDC-930A-13A8-49E1
+// uses-cert: stamp GOLD 59A4-C5F6-CD03-D52D
 TEST(FsService, APersonsRequestFormatsOnTheNextStep)
 {
     Rig rig;
@@ -157,7 +157,7 @@ TEST(FsService, APersonsRequestFormatsOnTheNextStep)
     EXPECT_EQ(rig.service.snapshot().state, FsState::Mounted);
 }
 
-// uses-cert: stamp GOLD 5C66-8E82-AC69-2AA0
+// uses-cert: stamp GOLD 183B-4C5A-A8F4-F093
 TEST(FsService, RefusesARequestThatIsNotAPersons)
 {
     Rig rig;
@@ -171,7 +171,7 @@ TEST(FsService, RefusesARequestThatIsNotAPersons)
     EXPECT_TRUE(rig.volume.calls.empty());
 }
 
-// uses-cert: stamp GOLD FB55-A4BA-D23F-776A
+// uses-cert: stamp GOLD 50AC-8DF5-6EBF-BC87
 TEST(FsService, RefusesAFormatWithoutAKnownPart)
 {
     Rig rig;
@@ -185,7 +185,7 @@ TEST(FsService, RefusesAFormatWithoutAKnownPart)
     EXPECT_TRUE(rig.volume.calls.empty());
 }
 
-// uses-cert: stamp GOLD 56D3-B0D6-B419-2E60
+// uses-cert: stamp GOLD 434E-DA54-B95B-44C0
 TEST(FsService, RefusesAFormatOfAMountedVolume)
 {
     Rig rig;
@@ -195,7 +195,7 @@ TEST(FsService, RefusesAFormatOfAMountedVolume)
               FsRequestError::VolumeMounted);
 }
 
-// uses-cert: stamp GOLD CBBF-00CD-3B87-A630
+// uses-cert: stamp GOLD C3E3-1434-9CFD-145C
 TEST(FsService, RefusesASecondRequest)
 {
     Rig rig;
@@ -205,7 +205,7 @@ TEST(FsService, RefusesASecondRequest)
               FsRequestError::AlreadyRunning);
 }
 
-// uses-cert: stamp GOLD 69C0-28B6-00CD-B770
+// uses-cert: stamp GOLD 21DC-9454-31DC-A2DA
 TEST(FsService, AnOtaRefusesTheRequestAndHoldsAnAcceptedOne)
 {
     Rig rig;
@@ -221,7 +221,7 @@ TEST(FsService, AnOtaRefusesTheRequestAndHoldsAnAcceptedOne)
     EXPECT_FALSE(rig.volume.calls.empty());
 }
 
-// uses-cert: stamp GOLD E0C0-3CB0-5FE7-D9EF
+// uses-cert: stamp GOLD EDE8-6257-67D1-BFB7
 TEST(FsService, ServesFilesOnlyWhileMounted)
 {
     Rig rig;
@@ -241,7 +241,7 @@ TEST(FsService, ServesFilesOnlyWhileMounted)
 }
 
 /// A rig whose U3 is blank: it mounts only once it has been formatted.
-// uses-cert: stamp GOLD 1801-1C90-6F2B-026C
+// uses-cert: stamp GOLD EB6F-A2ED-3F7F-5E91
 void startBlank(Rig& rig)
 {
     rig.volume.look.result = storage::FsContent::Blank;
@@ -252,7 +252,7 @@ void startBlank(Rig& rig)
 }
 
 /// Expects the calls of one format of its own after a failed mount.
-// uses-cert: stamp GOLD F86C-D42E-16A5-D3CB
+// uses-cert: stamp GOLD F7D7-B2E7-A3B9-969C
 void expectOwnFormat(const Rig& rig)
 {
     const std::vector<storage_test::FsCall> wanted{
@@ -263,7 +263,7 @@ void expectOwnFormat(const Rig& rig)
 }
 
 /// Expects every file call and request to be turned away at once.
-// uses-cert: stamp GOLD 05F3-F0FA-FDB0-3AC1
+// uses-cert: stamp GOLD 5EDB-887D-C6BC-0776
 void expectBusyFormatting(Rig& rig)
 {
     const auto name = FileName::make("a").value();
@@ -277,7 +277,7 @@ void expectBusyFormatting(Rig& rig)
               FsRequestError::AlreadyRunning);
 }
 
-// uses-cert: stamp GOLD FE95-EEA4-9A81-FD39
+// uses-cert: stamp GOLD 6CFB-4203-D71F-C571
 TEST(FsServiceBlank, TheFirstStepFormatsABlankPartOnceAndMounts)
 {
     Rig rig;
@@ -290,7 +290,7 @@ TEST(FsServiceBlank, TheFirstStepFormatsABlankPartOnceAndMounts)
     EXPECT_EQ(rig.io.cleanups, 1);
 }
 
-// uses-cert: stamp GOLD ADD1-073A-902D-5B64
+// uses-cert: stamp GOLD FF7B-B696-1EEC-AAF4
 TEST(FsServiceBlank, APartWithContentIsNotFormatted)
 {
     Rig rig;
@@ -302,7 +302,7 @@ TEST(FsServiceBlank, APartWithContentIsNotFormatted)
     EXPECT_EQ(now.diag.reason, storage::FsReason::MountFailed);
 }
 
-// uses-cert: stamp GOLD 1E54-6F97-573C-5BC0
+// uses-cert: stamp GOLD 951D-ED07-4C27-8292
 TEST(FsServiceBlank, NothingIsAskedOfAnAbsentOrUnknownPart)
 {
     for (const auto& answer : {storage_test::kHighAnswer,
@@ -318,7 +318,7 @@ TEST(FsServiceBlank, NothingIsAskedOfAnAbsentOrUnknownPart)
     }
 }
 
-// uses-cert: stamp GOLD 8FB2-5286-D80E-7595
+// uses-cert: stamp GOLD A895-D287-4D91-00FC
 TEST(FsServiceBlank, AnUpdateThatStartsMeanwhileMakesItWait)
 {
     Rig rig;
@@ -335,7 +335,7 @@ TEST(FsServiceBlank, AnUpdateThatStartsMeanwhileMakesItWait)
     expectOwnFormat(rig);
 }
 
-// uses-cert: stamp GOLD FD50-F2D9-37C9-2DA7
+// uses-cert: stamp GOLD 642E-17D3-CE98-206F
 TEST(FsServiceBlank, SaysFormattingAndRefusesFilesMeanwhile)
 {
     Rig rig;
@@ -348,7 +348,7 @@ TEST(FsServiceBlank, SaysFormattingAndRefusesFilesMeanwhile)
     EXPECT_EQ(rig.service.snapshot().state, FsState::Mounted);
 }
 
-// uses-cert: stamp GOLD 3F06-47BA-B62B-1923
+// uses-cert: stamp GOLD 738A-2A6F-7DF6-C6B8
 TEST(FsServiceBlank, AFailedFormatIsNotTriedAgainButAPersonMay)
 {
     Rig rig;
@@ -369,7 +369,7 @@ TEST(FsServiceBlank, AFailedFormatIsNotTriedAgainButAPersonMay)
 }
 
 /// A volume that lets the test look at the service while it formats.
-// uses-cert: stamp GOLD AD48-3C11-4F66-1CCE
+// uses-cert: stamp GOLD 4597-3380-3D25-0DBE
 TEST(FsService, SaysFormattingAndRefusesFilesMeanwhile)
 {
     Rig rig;
@@ -385,7 +385,7 @@ TEST(FsService, SaysFormattingAndRefusesFilesMeanwhile)
     EXPECT_TRUE(rig.turn());
 }
 
-// uses-cert: stamp GOLD 9E10-7B34-7EC8-D02C
+// uses-cert: stamp GOLD 49B3-960C-34CF-393B
 TEST(FsService, StandsConcurrentTasks)
 {
     Rig rig;
@@ -408,7 +408,7 @@ TEST(FsService, StandsConcurrentTasks)
     client.join();
 }
 
-// uses-cert: stamp GOLD 9BEB-EEFB-7BB3-16B3
+// uses-cert: stamp GOLD A93B-37BD-7CC9-6AFC
 TEST(FsService, AFailedWriteMarksTheVolumeForTheRestOfTheBoot)
 {
     Rig rig;
@@ -425,7 +425,7 @@ TEST(FsService, AFailedWriteMarksTheVolumeForTheRestOfTheBoot)
     EXPECT_EQ(rig.service.snapshot().io, storage::VolumeIo::Failed);
 }
 
-// uses-cert: stamp GOLD 7EF8-B098-953D-1B85
+// uses-cert: stamp GOLD 4CCE-4961-7DD3-5B69
 TEST(FsService, AMissingFileIsNotAFailureOfTheVolume)
 {
     Rig rig;

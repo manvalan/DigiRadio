@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1405-764E-8833-FEB1
+// uses-cert: stamp-file GOLD 16A2-1852-38CF-7D10
 /// @file
 /// Steps, requests and file calls of the filesystem service.
 #include "storage/fs_service.hpp"
@@ -7,7 +7,7 @@ namespace storage {
 namespace {
 
 /// Phase that goes with the diagnostic of the mount.
-// uses-cert: stamp GOLD 2E70-6DB8-1100-8F32
+// uses-cert: stamp GOLD C8B2-542A-5206-75A4
 FsState phaseOf(const FsDiag& diag) noexcept
 {
     if (diag.reason == FsReason::NotRun) {
@@ -18,14 +18,14 @@ FsState phaseOf(const FsDiag& diag) noexcept
 }
 
 /// The refusal of a file call while a format runs.
-// uses-cert: stamp GOLD E792-0A05-5D7D-C61E
+// uses-cert: stamp GOLD 3BED-C398-86C1-C6DC
 std::unexpected<FsFileError> notMounted() noexcept
 {
     return std::unexpected{FsFileError::NotMounted};
 }
 
 /// Publishes that a format of the volume of the mount runs.
-// uses-cert: stamp GOLD 9F5D-16AB-4A7E-9026
+// uses-cert: stamp GOLD D9BD-0F54-6C8A-C902
 void publishFormatting(SnapshotBox& box, const FsMount& mount)
 {
     FsSnapshot running = box.read();
@@ -36,7 +36,7 @@ void publishFormatting(SnapshotBox& box, const FsMount& mount)
 
 /// Runs the format of the job on the mount. Formatting is published, so
 /// no other task touches the mount meanwhile.
-// uses-cert: stamp GOLD D71D-6FEB-AFEA-52D5
+// uses-cert: stamp GOLD 3EBC-CABB-B66E-E9D7
 platform::PlatformStatus formatted(FsMount& mount, FormatSlot& slot,
                                    FsJob job)
 {
@@ -54,7 +54,7 @@ platform::PlatformStatus formatted(FsMount& mount, FormatSlot& slot,
 }
 
 /// Why a request cannot be kept, if it cannot.
-// uses-cert: stamp GOLD E6C2-17A8-9A8B-B253
+// uses-cert: stamp GOLD A525-39DA-B844-2CE6
 std::optional<FsRequestError> refusal(
     const platform::ExplicitCommand& command, const IOtaState& ota,
     const FsSnapshot& now)
@@ -80,7 +80,7 @@ std::optional<FsRequestError> refusal(
 
 /// The status of a mount, or Driver, with the volume marked, when the
 /// leftovers of a mounted volume cannot be removed.
-// uses-cert: stamp GOLD 42F0-49E3-09D6-4775
+// uses-cert: stamp GOLD DE12-BCA3-9028-9FF7
 platform::PlatformStatus cleared(IFileIo& io, SnapshotBox& box,
                                  const platform::PlatformStatus& mounted)
 {
@@ -93,14 +93,14 @@ platform::PlatformStatus cleared(IFileIo& io, SnapshotBox& box,
 
 }  // namespace
 
-// uses-cert: stamp GOLD DFE9-686A-565F-3B35
+// uses-cert: stamp GOLD 4E0D-3A84-24BA-B889
 void FsService::start(const U3Probe& probe)
 {
     const auto hold = parts_.access.hold();
     probe_ = probe;
 }
 
-// uses-cert: stamp GOLD 0F65-433C-1115-F176
+// uses-cert: stamp GOLD 60FF-E6FE-B673-DE45
 platform::PlatformStatus FsService::step()
 {
     if (parts_.ota.activity() == OtaActivity::Running) {
@@ -117,7 +117,7 @@ platform::PlatformStatus FsService::step()
                            : platform::PlatformStatus{};
 }
 
-// uses-cert: stamp GOLD D89B-710D-4964-15E0
+// uses-cert: stamp GOLD 87B5-E67A-D301-40C0
 platform::PlatformStatus FsService::runFormat(FsJob job)
 {
     // Without the lock: an erase must make no other task wait.
@@ -128,7 +128,7 @@ platform::PlatformStatus FsService::runFormat(FsJob job)
     return cleared(parts_.io, parts_.access.box(), done);
 }
 
-// uses-cert: stamp GOLD 27C7-4FEE-445C-A786
+// uses-cert: stamp GOLD ADA0-FF3B-F1D0-8702
 std::expected<void, FsRequestError> FsService::requestFormat(
     const platform::ExplicitCommand& command)
 {
@@ -139,7 +139,7 @@ std::expected<void, FsRequestError> FsService::requestFormat(
     return slot_.put(command);
 }
 
-// uses-cert: stamp GOLD 5155-9D0B-D17F-CA9F
+// uses-cert: stamp GOLD A2AF-C2A2-DBBE-F63C
 platform::PlatformStatus FsService::mountProbed()
 {
     const platform::PlatformStatus mounted = parts_.mount.mountFor(*probe_);
@@ -159,7 +159,7 @@ platform::PlatformStatus FsService::mountProbed()
     return handed;
 }
 
-// uses-cert: stamp GOLD 7E0E-997F-094B-D409
+// uses-cert: stamp GOLD E9AD-DAB7-9105-466A
 platform::PlatformStatus FsService::handOver(FsJob job)
 {
     // Before the push: the fs task publishes the result after it.
@@ -171,7 +171,7 @@ platform::PlatformStatus FsService::handOver(FsJob job)
     return pushed;
 }
 
-// uses-cert: stamp GOLD 1E06-1120-7CE1-E3EA
+// uses-cert: stamp GOLD 0F72-61E8-9995-E2CC
 void FsService::publish()
 {
     FsSnapshot now;
@@ -183,7 +183,7 @@ void FsService::publish()
     parts_.access.box().publish(now);
 }
 
-// uses-cert: stamp GOLD EDCF-838A-6A59-F6DE
+// uses-cert: stamp GOLD 99BD-25DB-D815-A046
 std::expected<ReplaceOutcome, FsFileError> FsService::replace(
     const FileName& name, std::span<const std::uint8_t> data)
 {
@@ -198,7 +198,7 @@ std::expected<ReplaceOutcome, FsFileError> FsService::replace(
     return done;
 }
 
-// uses-cert: stamp GOLD 45CF-51FF-56EA-5BB8
+// uses-cert: stamp GOLD E001-0A6F-289B-B178
 std::expected<core::Size<core::bytes>, FsFileError> FsService::read(
     const FileName& name, std::span<std::uint8_t> out) const
 {
@@ -209,7 +209,7 @@ std::expected<core::Size<core::bytes>, FsFileError> FsService::read(
     return parts_.access.noted(parts_.files.read(name, out));
 }
 
-// uses-cert: stamp GOLD A96F-D11A-C028-3491
+// uses-cert: stamp GOLD 4A31-3BBC-CF0C-D210
 std::expected<void, FsFileError> FsService::remove(const FileName& name)
 {
     const auto hold = parts_.access.hold();

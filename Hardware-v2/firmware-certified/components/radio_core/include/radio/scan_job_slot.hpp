@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 80B2-33B3-6B73-D940
+// uses-cert: stamp-file GOLD A743-544F-066C-D27A
 /// @file
 /// The storage of the one job that runs.
 #pragma once
@@ -14,7 +14,7 @@
 namespace radio {
 
 /// Builds the job of a request in place: no allocation.
-// uses-cert: stamp GOLD B6E3-EF80-4F19-3677
+// uses-cert: stamp GOLD 0E2D-B2F4-4A86-9278
 class ScanJobSlot final : public IScanJobFactory {
 public:
     /// The context must outlive the slot.

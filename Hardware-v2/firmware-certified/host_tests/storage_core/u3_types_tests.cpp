@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 707F-B5D7-D240-715C
+// uses-cert: stamp-file GOLD 6ED5-0E31-D92F-44C2
 /// @file
 /// Host tests of the U3 addresses, the U3 commands and the content limit.
 
@@ -19,7 +19,7 @@ using namespace storage;
 using namespace storage_test;
 
 /// The offset of a count of bytes from the start of U3.
-// uses-cert: stamp GOLD 17ED-0968-72FC-FD7F
+// uses-cert: stamp GOLD 2727-AD73-F19E-81FE
 FlashOffset at(std::int64_t count)
 {
     return FlashOffset{Bytes{count}};
@@ -32,7 +32,7 @@ static_assert(commandsAreSafe());
 static_assert(opcodeOf(U3Command::SectorErase) == kOpSectorErase);
 static_assert(opcodeOf(U3Command::PageProgram) == kOpPageProgram);
 
-// uses-cert: stamp GOLD D2A6-A30F-F6BB-0767
+// uses-cert: stamp GOLD 5838-BE7A-B6C7-EC56
 TEST(U3Address, ExistsOnlyInsideTheRegion)
 {
     EXPECT_TRUE(U3Address::make(at(0)));
@@ -40,7 +40,7 @@ TEST(U3Address, ExistsOnlyInsideTheRegion)
     EXPECT_FALSE(U3Address::make(at(kPastEnd)));
 }
 
-// uses-cert: stamp GOLD 3C64-2F70-88B4-7D98
+// uses-cert: stamp GOLD 0040-E4C1-256F-F307
 TEST(U3Address, HoldsOnlyWhatFitsBeforeTheEnd)
 {
     const auto last = U3Address::make(at(kLastByte)).value();
@@ -48,7 +48,7 @@ TEST(U3Address, HoldsOnlyWhatFitsBeforeTheEnd)
     EXPECT_FALSE(last.holds(Bytes{2}));
 }
 
-// uses-cert: stamp GOLD 6785-E124-345C-C008
+// uses-cert: stamp GOLD 0611-7672-29EB-5D39
 TEST(PageAddress, NeedsAPageBoundary)
 {
     EXPECT_TRUE(PageAddress::make(at(kPageStart)));
@@ -56,7 +56,7 @@ TEST(PageAddress, NeedsAPageBoundary)
     EXPECT_FALSE(PageAddress::make(at(kPastEnd)));
 }
 
-// uses-cert: stamp GOLD A6DE-7EDD-6A3F-87EA
+// uses-cert: stamp GOLD 9E4D-DAB8-E459-D9E2
 TEST(SectorAddress, NeedsASectorBoundary)
 {
     EXPECT_TRUE(SectorAddress::make(at(kSectorStart)));
@@ -65,7 +65,7 @@ TEST(SectorAddress, NeedsASectorBoundary)
               at(kSectorStart));
 }
 
-// uses-cert: stamp GOLD 2888-3FDD-A758-E123
+// uses-cert: stamp GOLD 892D-196D-B66B-081E
 TEST(U3Command, NoneIsForbidden)
 {
     for (const U3Command command : kU3Commands) {
@@ -74,7 +74,7 @@ TEST(U3Command, NoneIsForbidden)
     }
 }
 
-// uses-cert: stamp GOLD 07AB-444E-B3A3-9BAB
+// uses-cert: stamp GOLD E8C4-C346-8AD7-87A6
 TEST(ContentLimit, IsDeclaredByItsUser)
 {
     EXPECT_FALSE(ContentLimit::make(Bytes{0}));

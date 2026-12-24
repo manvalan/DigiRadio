@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 65AA-30E0-9B42-7EB8
+// uses-cert: stamp-file GOLD 2470-E295-90DB-F46E
 /// @file
 /// Commands on the parametric EQ of the running program.
 #pragma once
@@ -13,11 +13,11 @@ namespace dsp {
 
 /// Writes one EQ stage at a time. With the core stopped a command gives
 /// CoreNotRunning and writes nothing.
-// uses-cert: stamp GOLD E6BC-57E5-4A76-AF13
+// uses-cert: stamp GOLD C724-9354-361A-F1F4
 class EqWriter {
 public:
     /// Uses the stage writer, which must outlive this object.
-    // uses-cert: stamp GOLD 94E0-A0F2-8D66-AD8D
+    // uses-cert: stamp GOLD F118-F954-B62E-8BB5
     explicit EqWriter(VerifiedStageWriter& stages) noexcept
         : stages_(stages) {}
 

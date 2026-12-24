@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 75CB-DA36-2B9D-C79D
+// uses-cert: stamp-file GOLD 0C90-32CA-A10B-98D3
 /// @file
 /// Identity of the certified firmware.
 #pragma once

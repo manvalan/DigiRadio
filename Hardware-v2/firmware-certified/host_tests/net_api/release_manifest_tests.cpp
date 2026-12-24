@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4B89-9E6D-C530-00BC
+// uses-cert: stamp-file GOLD EFAD-6CD8-684D-567F
 /// @file
 /// The manifest of a release, good and broken member by member.
 #include <gtest/gtest.h>
@@ -18,7 +18,7 @@ using api_test::jsonText;
 using api_test::Members;
 
 /// A list of the given number of copies of one digest.
-// uses-cert: stamp GOLD 54C4-3CE8-3F69-FE8F
+// uses-cert: stamp GOLD 2575-70A5-9B06-7D02
 std::string listOf(std::size_t count)
 {
     std::string list = "[";
@@ -29,7 +29,7 @@ std::string listOf(std::size_t count)
 }
 
 /// The error of the good manifest with one member replaced.
-// uses-cert: stamp GOLD 7EC0-5E53-152C-8B1C
+// uses-cert: stamp GOLD F2D2-769E-3F0B-D286
 std::optional<ManifestError> errorWith(const std::string& name,
                                        const std::string& value)
 {
@@ -43,7 +43,7 @@ std::optional<ManifestError> errorWith(const std::string& name,
     return manifest.error();
 }
 
-// uses-cert: stamp GOLD 9ADD-8FED-1925-7A13
+// uses-cert: stamp GOLD CC70-BD43-D127-D211
 struct BadMember {
     const char* name;
     std::string value;
@@ -52,7 +52,7 @@ struct BadMember {
 
 }  // namespace
 
-// uses-cert: stamp GOLD 7790-F53F-F6E5-22A6
+// uses-cert: stamp GOLD 4ABE-936B-107E-5F8D
 TEST(ReleaseManifest, AGoodManifestGivesItsImage)
 {
     const std::string body = bodyOf(goodMembers());
@@ -69,7 +69,7 @@ TEST(ReleaseManifest, AGoodManifestGivesItsImage)
     EXPECT_EQ(image.file.url.text(), api_test::kImageUrl);
 }
 
-// uses-cert: stamp GOLD 8E5C-F0F1-C512-D69D
+// uses-cert: stamp GOLD B4A9-FE97-9DFA-A6E4
 TEST(ReleaseManifest, AGoodManifestGivesItsNotesAndApprovals)
 {
     const std::string body = bodyOf(goodMembers());
@@ -82,14 +82,14 @@ TEST(ReleaseManifest, AGoodManifestGivesItsNotesAndApprovals)
     EXPECT_EQ(manifest->approved.front().hex(), api_test::kOtherDigestHex);
 }
 
-// uses-cert: stamp GOLD D037-A42F-343C-07CF
+// uses-cert: stamp GOLD B73E-2BF0-A5CA-0BA8
 TEST(ReleaseManifest, UnknownMembersAreIgnored)
 {
     EXPECT_EQ(errorWith("minimum", jsonText("1.0.0")), std::nullopt);
 }
 
 /// The recovery image a later release announces beside its own image.
-// uses-cert: stamp GOLD 4171-678C-ABE5-C667
+// uses-cert: stamp GOLD 5AA4-6A7A-51FB-8B9E
 TEST(ReleaseManifest, AnUnknownObjectWithAListIsIgnored)
 {
     const std::string recovery = "{\"version\":" + jsonText("1.0.0") +
@@ -99,7 +99,7 @@ TEST(ReleaseManifest, AnUnknownObjectWithAListIsIgnored)
     EXPECT_EQ(errorWith("recovery", recovery), std::nullopt);
 }
 
-// uses-cert: stamp GOLD B109-F8F6-AF41-2C58
+// uses-cert: stamp GOLD A74C-AFED-BA02-11AE
 TEST(ReleaseManifest, EveryMemberIsRequired)
 {
     for (const auto& [name, value] : goodMembers()) {
@@ -114,7 +114,7 @@ TEST(ReleaseManifest, EveryMemberIsRequired)
     }
 }
 
-// uses-cert: stamp GOLD 17B2-AB34-28BA-534A
+// uses-cert: stamp GOLD F26E-39C2-DC0D-60FB
 TEST(ReleaseManifest, AMemberOfAnotherTypeIsRefused)
 {
     for (const auto& [name, value] : goodMembers()) {
@@ -124,7 +124,7 @@ TEST(ReleaseManifest, AMemberOfAnotherTypeIsRefused)
     EXPECT_EQ(errorWith("approved", "[1]"), ManifestError::BadApproved);
 }
 
-// uses-cert: stamp GOLD 22B1-DD83-E925-68C4
+// uses-cert: stamp GOLD DB22-A275-8C78-F605
 TEST(ReleaseManifest, AWrongNameIsRefusedForItsReason)
 {
     const std::string tooLong(api_test::kNameTooLong, '1');
@@ -140,7 +140,7 @@ TEST(ReleaseManifest, AWrongNameIsRefusedForItsReason)
     }
 }
 
-// uses-cert: stamp GOLD 0A14-DE0E-7BD5-322D
+// uses-cert: stamp GOLD 546D-3BEC-6A3F-9275
 TEST(ReleaseManifest, AWrongSizeOrDigestIsRefusedForItsReason)
 {
     const BadMember rows[] = {
@@ -158,7 +158,7 @@ TEST(ReleaseManifest, AWrongSizeOrDigestIsRefusedForItsReason)
     }
 }
 
-// uses-cert: stamp GOLD 898E-72F2-189F-D118
+// uses-cert: stamp GOLD DE3A-CFB7-4DDC-D5A2
 TEST(ReleaseManifest, AnImageUrlElsewhereIsRefused)
 {
     for (const char* url :
@@ -170,7 +170,7 @@ TEST(ReleaseManifest, AnImageUrlElsewhereIsRefused)
     }
 }
 
-// uses-cert: stamp GOLD FF35-0118-0D20-635F
+// uses-cert: stamp GOLD 0A98-20C5-C868-60A8
 TEST(ReleaseManifest, SixteenApprovalsFitAndMoreDoNot)
 {
     EXPECT_EQ(errorWith("approved", listOf(api::kMaxApprovedImages)),
@@ -181,7 +181,7 @@ TEST(ReleaseManifest, SixteenApprovalsFitAndMoreDoNot)
                     .has_value());
 }
 
-// uses-cert: stamp GOLD 1E2E-325E-C589-384B
+// uses-cert: stamp GOLD 7492-57AB-A4C0-D407
 TEST(ReleaseManifest, AManifestOverTheLimitIsNotRead)
 {
     const std::string body = bodyOf(goodMembers());
@@ -196,7 +196,7 @@ TEST(ReleaseManifest, AManifestOverTheLimitIsNotRead)
     EXPECT_EQ(refused.error(), ManifestError::TooLarge);
 }
 
-// uses-cert: stamp GOLD 05E8-780A-0DF0-833B
+// uses-cert: stamp GOLD D354-0DBB-2DB0-3080
 TEST(ReleaseManifest, TextThatIsNotOneObjectIsRefused)
 {
     for (const char* text : {"", "[]", "{", R"({"a":1,"a":2})", "{} x"}) {

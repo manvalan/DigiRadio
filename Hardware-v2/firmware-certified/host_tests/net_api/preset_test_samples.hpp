@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0A56-F666-0D1F-546C
+// uses-cert: stamp-file GOLD F6E3-F6E2-CC11-ECA8
 /// @file
 /// The sample bank of the sound preset tests.
 #pragma once
@@ -9,7 +9,7 @@
 namespace api_test {
 
 /// One factory preset, one user preset in slot 1, a default and a last.
-// uses-cert: stamp GOLD ECE7-F4E1-70B8-C1AA
+// uses-cert: stamp GOLD 87A7-7163-A311-E1F6
 inline api::PresetBankView sampleBank()
 {
     const api::EnhanceLevel none = api::EnhanceLevel::fixed(0);

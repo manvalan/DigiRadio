@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B7CC-59C8-7D99-03FD
+// uses-cert: stamp-file GOLD EC16-EDEA-B413-6D40
 /// @file
 /// When a new load of the station list is due.
 
@@ -8,13 +8,13 @@
 
 namespace svc_shell {
 
-// uses-cert: stamp GOLD D4FF-2F22-2C05-20F5
+// uses-cert: stamp GOLD 384B-5B5A-C314-DDCA
 StationReloader::StationReloader(svc::IStationLoad& load) noexcept
     : load_(load)
 {
 }
 
-// uses-cert: stamp GOLD 5089-A7BF-2B63-1244
+// uses-cert: stamp GOLD 2F75-3167-A21E-7BBB
 void StationReloader::tick(core::Instant<core::ms> now)
 {
     if (load_.condition() != svc::StationListCondition::NotLoaded) {

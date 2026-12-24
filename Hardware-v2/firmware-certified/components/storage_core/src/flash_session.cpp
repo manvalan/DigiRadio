@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7AFE-1632-F0BE-79C4
+// uses-cert: stamp-file GOLD 35FA-1581-01F6-0C24
 /// @file
 /// The gate to writing U3.
 
@@ -11,7 +11,7 @@ namespace storage {
 namespace {
 
 /// Why the part answering now is not the probed one, if it is not.
-// uses-cert: stamp GOLD 0BDB-3F61-BC58-B1DC
+// uses-cert: stamp GOLD CB0C-339F-2491-C8BC
 std::optional<FlashRefusal> identityRefusal(
     const platform::PlatformResult<JedecId>& now, const JedecId& probed)
 {
@@ -24,7 +24,7 @@ std::optional<FlashRefusal> identityRefusal(
 
 }  // namespace
 
-// uses-cert: stamp GOLD 2A8F-6EEE-9273-6356
+// uses-cert: stamp GOLD BF34-592E-683F-4B37
 std::expected<WriteSession, FlashRefusal> FlashSession::open()
 {
     if (ota_.activity() == OtaActivity::Running) {

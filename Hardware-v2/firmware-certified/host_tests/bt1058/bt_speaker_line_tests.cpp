@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1C69-62E5-7583-FD52
+// uses-cert: stamp-file GOLD B9FF-7687-6885-58C5
 /// @file
 /// Tests of the lines of the BT1058 about speakers. The lines are the ones
 /// measured on board 3, with invented addresses.
@@ -14,7 +14,7 @@ namespace {
 
 using bt1058::parseScanEntry;
 
-// uses-cert: stamp GOLD 0018-3DB7-DB62-468A
+// uses-cert: stamp GOLD BCD7-A856-FB51-6DDA
 TEST(BtSpeakerLines, ReadsTheMeasuredLineOfASearch)
 {
     const auto entry =
@@ -25,7 +25,7 @@ TEST(BtSpeakerLines, ReadsTheMeasuredLineOfASearch)
     EXPECT_EQ(entry->name, "EDIFIER R1280DBs");
 }
 
-// uses-cert: stamp GOLD 8CCB-E972-5590-1040
+// uses-cert: stamp GOLD A94E-2064-8D4A-12D1
 TEST(BtSpeakerLines, TheLengthKeepsTheCommasOfAName)
 {
     const auto entry =
@@ -34,7 +34,7 @@ TEST(BtSpeakerLines, TheLengthKeepsTheCommasOfAName)
     EXPECT_EQ(entry->name, "Sala, 2 B");
 }
 
-// uses-cert: stamp GOLD 8A76-3F97-61A9-5B07
+// uses-cert: stamp GOLD EE8E-605B-A7FD-DE2C
 TEST(BtSpeakerLines, ANameMayBeEmptyOrTrimmedShort)
 {
     const auto unnamed = parseScanEntry("1,2,08F000000001,-57,0,");
@@ -45,7 +45,7 @@ TEST(BtSpeakerLines, ANameMayBeEmptyOrTrimmedShort)
     EXPECT_EQ(trimmed->name, "Box");
 }
 
-// uses-cert: stamp GOLD 972F-A91B-98CB-9277
+// uses-cert: stamp GOLD 6290-99EC-E671-CD67
 TEST(BtSpeakerLines, RefusesWhatItDoesNotUnderstand)
 {
     for (const char* text :
@@ -56,7 +56,7 @@ TEST(BtSpeakerLines, RefusesWhatItDoesNotUnderstand)
     }
 }
 
-// uses-cert: stamp GOLD B2F8-7110-378D-6A10
+// uses-cert: stamp GOLD ACDC-A2A1-5230-B8B8
 TEST(BtSpeakerLines, AnAddressNeverSeenMakesTheLineThatConnectsIt)
 {
     const auto mac = bt1058::parseBtMac("000c8a78ab62");
@@ -64,7 +64,7 @@ TEST(BtSpeakerLines, AnAddressNeverSeenMakesTheLineThatConnectsIt)
     EXPECT_EQ(bt1058::connectLine(*mac), "AT+A2DPCONN=000C8A78AB62\r\n");
 }
 
-// uses-cert: stamp GOLD F61C-6759-AADD-03FF
+// uses-cert: stamp GOLD AEC3-7F4C-F934-1E89
 TEST(BtSpeakerLines, ALongScanLineIsKept)
 {
     EXPECT_GE(bt1058::kBtLineMaxBytes, bt1058_test::kLongScanLine);

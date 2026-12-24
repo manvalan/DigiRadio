@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1556-5A88-DA61-3032
+// uses-cert: stamp-file GOLD 3134-1F41-94D0-4C66
 /// @file
 /// The level meters of DSP program v5 that the firmware reads.
 #pragma once

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ABE4-5DBA-BA2E-ADE4
+// uses-cert: stamp-file GOLD B539-7114-E9CB-3062
 /// @file
 /// The transport of the filesystem to U3 on the pads driven by hand.
 
@@ -28,7 +28,7 @@ constexpr auto kErasedPage = [] {
 }();
 
 /// The address bytes of a U3 address, most significant first.
-// uses-cert: stamp GOLD 2B5D-5851-4C75-5404
+// uses-cert: stamp GOLD 6058-9DA9-F24C-E02E
 std::array<std::uint8_t, storage::kAddressBytes> addressBytes(
     storage::U3Address address)
 {
@@ -44,7 +44,7 @@ std::array<std::uint8_t, storage::kAddressBytes> addressBytes(
 }
 
 /// The address count bytes later.
-// uses-cert: stamp GOLD 807C-0D38-CB34-8F9E
+// uses-cert: stamp GOLD C81F-FFBF-7212-2B20
 storage::U3Address advanced(storage::U3Address from, std::size_t count)
 {
     const core::Size<core::bytes> step{static_cast<std::int64_t>(count)};
@@ -52,14 +52,14 @@ storage::U3Address advanced(storage::U3Address from, std::size_t count)
 }
 
 /// The size of a span as a quantity.
-// uses-cert: stamp GOLD AC12-AD32-3754-068E
+// uses-cert: stamp GOLD E074-8FB4-D14B-AE55
 core::Size<core::bytes> sizeOf(std::span<const std::uint8_t> bytes)
 {
     return core::Size<core::bytes>{static_cast<std::int64_t>(bytes.size())};
 }
 
 /// Sends a command and an address, with CS left low.
-// uses-cert: stamp GOLD 792E-A66E-98EF-FE10
+// uses-cert: stamp GOLD DCF4-DCE4-8A6B-AFA5
 void startAddressed(storage::IU3ReadPins& pins, U3Command command,
                     storage::U3Address address)
 {
@@ -71,7 +71,7 @@ void startAddressed(storage::IU3ReadPins& pins, U3Command command,
 }
 
 /// Status register 1.
-// uses-cert: stamp GOLD 5B66-E449-49C7-9BCA
+// uses-cert: stamp GOLD DAA8-0B63-9D11-0379
 std::uint8_t status(storage::IU3ReadPins& pins)
 {
     pins.setCs(core::PinLevel::Low);
@@ -82,7 +82,7 @@ std::uint8_t status(storage::IU3ReadPins& pins)
 }
 
 /// Busy when the lease was not given.
-// uses-cert: stamp GOLD 3D70-4AD2-34F3-4393
+// uses-cert: stamp GOLD 5E55-1079-267E-D371
 platform::PlatformStatus busy()
 {
     return std::unexpected{platform::PlatformError::Busy};
@@ -90,7 +90,7 @@ platform::PlatformStatus busy()
 
 }  // namespace
 
-// uses-cert: stamp GOLD E809-9D7A-8EBD-E5DF
+// uses-cert: stamp GOLD 8EB4-75FD-5FB4-C103
 platform::PlatformStatus BitBangFlashIo::read(storage::U3Address from,
                                               std::span<std::uint8_t> out)
 {
@@ -107,7 +107,7 @@ platform::PlatformStatus BitBangFlashIo::read(storage::U3Address from,
     return done;
 }
 
-// uses-cert: stamp GOLD 072B-6C1E-87B4-6975
+// uses-cert: stamp GOLD A181-B5F2-DF23-A9AC
 platform::PlatformStatus BitBangFlashIo::program(
     storage::PageAddress at, std::span<const std::uint8_t> data)
 {
@@ -124,7 +124,7 @@ platform::PlatformStatus BitBangFlashIo::program(
     return done;
 }
 
-// uses-cert: stamp GOLD A7D7-652A-7224-C574
+// uses-cert: stamp GOLD 8825-7D62-CD9E-ACBF
 platform::PlatformStatus BitBangFlashIo::eraseSector(
     storage::SectorAddress at)
 {
@@ -139,7 +139,7 @@ platform::PlatformStatus BitBangFlashIo::eraseSector(
     return done;
 }
 
-// uses-cert: stamp GOLD A66D-522F-B740-648D
+// uses-cert: stamp GOLD 580D-4C42-312A-7162
 platform::PlatformResult<storage::JedecId> BitBangFlashIo::identity()
 {
     const auto lease = parts_.lock.acquire(kPadLeaseWait);
@@ -160,7 +160,7 @@ platform::PlatformResult<storage::JedecId> BitBangFlashIo::identity()
     return done.transform([&] { return storage::parseJedecId(id); });
 }
 
-// uses-cert: stamp GOLD F592-0C45-E23A-FC00
+// uses-cert: stamp GOLD F100-CFAB-8334-24D8
 platform::PlatformStatus BitBangFlashIo::readHeld(
     storage::U3Address from, std::span<std::uint8_t> out)
 {
@@ -176,7 +176,7 @@ platform::PlatformStatus BitBangFlashIo::readHeld(
     return {};
 }
 
-// uses-cert: stamp GOLD 025A-5BE2-07B5-1764
+// uses-cert: stamp GOLD 83D7-8CC9-D2B8-971D
 platform::PlatformStatus BitBangFlashIo::enableWrite()
 {
     parts_.pins.setCs(core::PinLevel::Low);
@@ -188,7 +188,7 @@ platform::PlatformStatus BitBangFlashIo::enableWrite()
     return {};
 }
 
-// uses-cert: stamp GOLD 33F9-AEEB-C20A-FF7C
+// uses-cert: stamp GOLD 0B57-62B2-698D-360E
 platform::PlatformStatus BitBangFlashIo::waitIdle(
     core::Delay<core::ms> limit)
 {
@@ -202,7 +202,7 @@ platform::PlatformStatus BitBangFlashIo::waitIdle(
     return {};
 }
 
-// uses-cert: stamp GOLD 255C-6221-7D3A-58FB
+// uses-cert: stamp GOLD 4265-F538-7C25-43EC
 platform::PlatformStatus BitBangFlashIo::programHeld(
     storage::PageAddress at, std::span<const std::uint8_t> data)
 {
@@ -217,7 +217,7 @@ platform::PlatformStatus BitBangFlashIo::programHeld(
         .and_then([&] { return readBack(at.address(), data); });
 }
 
-// uses-cert: stamp GOLD E30E-1386-A696-2897
+// uses-cert: stamp GOLD DD83-3B55-05B7-349B
 platform::PlatformStatus BitBangFlashIo::eraseHeld(storage::SectorAddress at)
 {
     auto done = enableWrite().and_then([&] {
@@ -232,7 +232,7 @@ platform::PlatformStatus BitBangFlashIo::eraseHeld(storage::SectorAddress at)
     return done;
 }
 
-// uses-cert: stamp GOLD 8A7D-8BAE-36C1-38EE
+// uses-cert: stamp GOLD 21B6-841B-53BF-D899
 platform::PlatformStatus BitBangFlashIo::readBack(
     storage::U3Address from, std::span<const std::uint8_t> expected)
 {

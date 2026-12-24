@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 768A-2EA9-0ADC-DA08
+// uses-cert: stamp-file GOLD D23A-5421-3B3F-1EBC
 /// @file
 /// IFileWriter of the mounted volume: a stream into a temporary file that
 /// becomes the named file only once it reads back with the same CRC-32.
@@ -19,7 +19,7 @@
 namespace storage {
 
 /// The file being written.
-// uses-cert: stamp GOLD 849D-7433-EE08-1F3B
+// uses-cert: stamp GOLD 7FD6-8E8B-5AF3-19F8
 struct PendingFile {
     /// The name it will take.
     FileName name;
@@ -33,11 +33,11 @@ struct PendingFile {
 
 /// Writes one file at a time under the lock of the volume. A format, an
 /// update or any failure drops the temporary file, so the old file stays.
-// uses-cert: stamp GOLD 86E3-7178-161F-2D9F
+// uses-cert: stamp GOLD 04DF-299C-C21B-E324
 class FsFileWriter final : public IFileWriter {
 public:
     /// What the writer works with. All must outlive it.
-    // uses-cert: stamp GOLD F57B-D5C6-72B7-4A1A
+    // uses-cert: stamp GOLD F0DC-1829-446C-6781
     struct Parts {
         /// The lock and the state of the volume.
         const FsAccess& access;
@@ -50,7 +50,7 @@ public:
     };
 
     /// Takes the parts without touching them.
-    // uses-cert: stamp GOLD 6BE9-6ADC-F223-C3DC
+    // uses-cert: stamp GOLD FC35-3657-B70D-9E90
     explicit FsFileWriter(const Parts& parts) noexcept : parts_{parts} {}
 
     [[nodiscard]] std::expected<void, FsFileError> begin(

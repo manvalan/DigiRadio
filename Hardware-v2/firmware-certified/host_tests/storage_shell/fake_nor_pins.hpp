@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 094B-6D38-C190-A37C
+// uses-cert: stamp-file GOLD DBA9-B68F-3FA2-C16C
 /// @file
 /// A NOR flash behind hand-driven pads: it decodes every frame between two
 /// edges of CS, as U3 does, and fails on demand.
@@ -21,7 +21,7 @@
 namespace storage_test {
 
 /// Faults the fake can show.
-// uses-cert: stamp GOLD EECC-B490-1A8F-78B1
+// uses-cert: stamp GOLD 2266-D24A-2C70-CA32
 struct NorFaults {
     /// Status reads that still show WIP after a program or an erase.
     int busyReads = 0;
@@ -37,11 +37,11 @@ struct NorFaults {
 };
 
 /// The memory and the command logic of a NOR part.
-// uses-cert: stamp GOLD B266-F457-AF93-2018
+// uses-cert: stamp GOLD FF97-8804-551E-B25D
 class NorChip {
 public:
     /// An erased part.
-    // uses-cert: stamp GOLD B28D-3E9D-802B-BC37
+    // uses-cert: stamp GOLD 8A6A-8FEE-71A4-2040
     NorChip()
         : memory(static_cast<std::size_t>(
                      storage::kU3FsRegion.length().value()),
@@ -50,7 +50,7 @@ public:
     }
 
     /// The reply to the byte read at this position of the frame.
-    // uses-cert: stamp GOLD 9436-222C-375A-CB4F
+    // uses-cert: stamp GOLD 9CC2-235C-75B7-5C75
     [[nodiscard]] std::uint8_t reply(const std::vector<std::uint8_t>& frame,
                                      std::size_t index)
     {
@@ -67,7 +67,7 @@ public:
     }
 
     /// Status register 1; the read uses up one busy read.
-    // uses-cert: stamp GOLD 74CB-EEF5-BE3C-C16C
+    // uses-cert: stamp GOLD 7748-E471-A9AE-48AC
     [[nodiscard]] std::uint8_t statusThenSpend()
     {
         const std::uint8_t value = statusValue();
@@ -76,7 +76,7 @@ public:
     }
 
     /// Runs the command of a closed frame.
-    // uses-cert: stamp GOLD B827-AC78-FE78-D4BB
+    // uses-cert: stamp GOLD 12CA-E27D-FEBB-9272
     void finishFrame(const std::vector<std::uint8_t>& frame)
     {
         switch (frame.front()) {
@@ -107,7 +107,7 @@ public:
 
 private:
     /// The 24-bit address of a frame, most significant byte first.
-    // uses-cert: stamp GOLD 620A-5D52-D7A7-8D17
+    // uses-cert: stamp GOLD E0BF-0454-90E7-6AA7
     [[nodiscard]] static std::size_t addressOf(
         const std::vector<std::uint8_t>& frame)
     {
@@ -119,7 +119,7 @@ private:
     }
 
     /// Status register 1, with WIP while busy reads are left.
-    // uses-cert: stamp GOLD BDDF-CA11-92CF-A6E6
+    // uses-cert: stamp GOLD 6FBB-BF0F-644A-5CC1
     [[nodiscard]] std::uint8_t statusValue() const
     {
         const std::uint8_t enabled = writeEnabled_ ? storage::kWelBit : 0;
@@ -127,18 +127,18 @@ private:
     }
 
     /// Whether U3 still shows a write in progress.
-    // uses-cert: stamp GOLD 1AFA-C4C8-BE57-D91E
+    // uses-cert: stamp GOLD 885C-3207-797D-6C7B
     [[nodiscard]] bool busy() const
     {
         return faults.stuckBusy || busyLeft_ > 0;
     }
 
     /// One busy read is used up.
-    // uses-cert: stamp GOLD 08A6-967C-D92D-558D
+    // uses-cert: stamp GOLD E0A7-E95E-EFF7-CB7D
     void spendBusyRead() { busyLeft_ = busy() ? busyLeft_ - 1 : 0; }
 
     /// Programs the frame, if writing is enabled.
-    // uses-cert: stamp GOLD 72B4-C6B0-8A46-DD54
+    // uses-cert: stamp GOLD 90A0-D812-6D16-27E9
     void program(const std::vector<std::uint8_t>& frame)
     {
         if (!std::exchange(writeEnabled_, false)) {
@@ -150,7 +150,7 @@ private:
     }
 
     /// ANDs the data in, wrapping within its page, up to a power loss.
-    // uses-cert: stamp GOLD 81A1-E044-E1FA-8002
+    // uses-cert: stamp GOLD 0C75-B975-1941-8313
     void writePage(std::size_t start, std::span<const std::uint8_t> data)
     {
         const std::size_t page = start & ~(storage::kPageBytes - 1);
@@ -163,7 +163,7 @@ private:
     }
 
     /// Sets the sector to FF, up to a power loss.
-    // uses-cert: stamp GOLD 9FFE-87E9-745D-55C8
+    // uses-cert: stamp GOLD 46B2-08CF-6E8A-BCBB
     void erase(std::size_t address)
     {
         if (!std::exchange(writeEnabled_, false)) {
@@ -187,11 +187,11 @@ private:
 
 /// IU3ReadPins in front of a NOR part: it cuts the bytes into frames at the
 /// edges of CS, as U3 does.
-// uses-cert: stamp GOLD B098-D6F4-A16A-384E
+// uses-cert: stamp GOLD B56D-671B-6237-C31D
 class FakeNorPins final : public storage::IU3ReadPins {
 public:
     /// Always takes the pads.
-    // uses-cert: stamp GOLD 96D1-F1CE-7FF9-68A3
+    // uses-cert: stamp GOLD DBA4-FC82-98B9-89F3
     [[nodiscard]] platform::PlatformStatus claim() override
     {
         ++claims;
@@ -199,7 +199,7 @@ public:
     }
 
     /// A falling edge opens a frame, a rising one runs it.
-    // uses-cert: stamp GOLD 35EE-463D-61D6-B54A
+    // uses-cert: stamp GOLD 2952-027D-7F03-512A
     void setCs(core::PinLevel level) override
     {
         if (level == core::PinLevel::Low) {
@@ -211,19 +211,19 @@ public:
     }
 
     /// Not used by the transport.
-    // uses-cert: stamp GOLD C1C2-C979-54C5-7EFD
+    // uses-cert: stamp GOLD 1A69-72B8-96E9-FFA5
     void driveMiso(core::PinLevel /*level*/) override {}
 
     /// Not used by the transport.
-    // uses-cert: stamp GOLD 82CE-65D3-3A7F-43E6
+    // uses-cert: stamp GOLD 5056-A268-1658-F300
     void releaseMiso() override {}
 
     /// Adds a byte to the frame.
-    // uses-cert: stamp GOLD 6678-225A-7164-444E
+    // uses-cert: stamp GOLD E12F-D52D-38F3-3160
     void clockOut(std::uint8_t byte) override { frame_.push_back(byte); }
 
     /// The reply byte for the frame so far.
-    // uses-cert: stamp GOLD 6AC5-23C9-538D-4BDB
+    // uses-cert: stamp GOLD 82B3-0C00-DBE7-57D6
     [[nodiscard]] std::uint8_t clockIn() override
     {
         const std::size_t index =
@@ -232,22 +232,22 @@ public:
     }
 
     /// Counts the times the pads were let go.
-    // uses-cert: stamp GOLD 7E41-5F06-033A-6D39
+    // uses-cert: stamp GOLD 2C4D-3351-CC21-CC05
     void park() override { ++parks; }
 
     /// Not used by the transport.
-    // uses-cert: stamp GOLD 31AE-F84A-B0FE-A0CF
+    // uses-cert: stamp GOLD C273-3ABE-E12C-36C2
     void pullMiso(storage::MisoPull /*pull*/) override {}
 
     /// Not used by the transport.
-    // uses-cert: stamp GOLD CA26-59C3-6893-C3B1
+    // uses-cert: stamp GOLD 5115-BEC1-1A5A-5F4C
     [[nodiscard]] core::PinLevel readMiso() override
     {
         return core::PinLevel::High;
     }
 
     /// Not used by the transport.
-    // uses-cert: stamp GOLD 0DB8-C0B3-EA84-3F4A
+    // uses-cert: stamp GOLD 1541-DFA4-263F-E3D2
     void delay(core::Delay<core::us> /*time*/) override {}
 
     /// The part behind the pads.

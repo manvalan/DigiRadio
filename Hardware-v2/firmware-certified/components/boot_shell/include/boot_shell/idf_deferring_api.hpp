@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 218B-415C-245D-BFF4
+// uses-cert: stamp-file GOLD 7556-ECAB-CDDE-32D5
 /// @file
 /// ESP-IDF implementation of the held requests. Compiled for the target
 /// only.
@@ -12,7 +12,7 @@ namespace boot_shell {
 /// The copy of a request the server keeps for an asynchronous answer. It is
 /// allocated by defer() and destroys itself in release(); the server bounds
 /// their number by its open sockets.
-// uses-cert: stamp GOLD 777E-9CC9-6736-BC20
+// uses-cert: stamp GOLD 5168-F7AE-D6DB-F04C
 class IdfDeferredExchange final : public IDeferredExchange {
 public:
     /// Takes the copy made by the server.
@@ -30,7 +30,7 @@ private:
 };
 
 /// Holds requests through the asynchronous handlers of the server.
-// uses-cert: stamp GOLD D9C9-9F9F-3088-A768
+// uses-cert: stamp GOLD 2059-DCB7-4DF8-59B8
 class IdfDeferringApi final : public IDeferringApi {
 public:
     /// Copies the request. The exchange must be the one of the ESP-IDF

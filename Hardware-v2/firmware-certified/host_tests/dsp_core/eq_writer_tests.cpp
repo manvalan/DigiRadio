@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CCE2-18D8-C1C6-CBA3
+// uses-cert: stamp-file GOLD B9BC-6A7A-D15B-FBDC
 /// @file
 /// Host tests of the EQ writer: one safeload per band, locked stage, restore.
 
@@ -17,7 +17,7 @@
 namespace {
 
 /// The writer on fake ports.
-// uses-cert: stamp GOLD 77E6-7286-E847-2AC5
+// uses-cert: stamp GOLD 1B9C-C89B-52B9-4D53
 struct Bench {
     /// Shared call log.
     dsp::fakes::CallLog log;
@@ -36,7 +36,7 @@ struct Bench {
 };
 
 /// The reference band of the test constants.
-// uses-cert: stamp GOLD 7B44-C14C-0890-3747
+// uses-cert: stamp GOLD D13E-8A1A-4AF3-8C94
 dsp::EqBandSetting referenceBand()
 {
     return dsp::EqBandSetting::make(dsp::test::kRefCenterHz, dsp::test::kRefQ,
@@ -45,14 +45,14 @@ dsp::EqBandSetting referenceBand()
 }
 
 /// The stage with this index.
-// uses-cert: stamp GOLD D89C-D948-EC3F-C111
+// uses-cert: stamp GOLD 9FB1-80E8-852C-270F
 dsp::EqStage stage(std::size_t index)
 {
     return dsp::EqStage::make(index).value();
 }
 
 /// Checks that the bus saw exactly one safeload of five words at the base.
-// uses-cert: stamp GOLD 66B0-087E-297E-0132
+// uses-cert: stamp GOLD F9B2-C20F-5983-99C1
 void expectOneSafeload(const Bench& bench, std::uint16_t base,
                        const std::vector<std::int32_t>& words)
 {
@@ -71,7 +71,7 @@ void expectOneSafeload(const Bench& bench, std::uint16_t base,
 }
 
 /// The shipped words of a stage as the bus carries them.
-// uses-cert: stamp GOLD 8980-5456-E0C7-1E6F
+// uses-cert: stamp GOLD E0C6-1C7B-0AB3-D84A
 std::vector<std::int32_t> shipped(std::size_t index)
 {
     std::vector<std::int32_t> words;
@@ -84,7 +84,7 @@ std::vector<std::int32_t> shipped(std::size_t index)
 }  // namespace
 
 /// One five-word safeload at the stage base, words in memory order.
-// uses-cert: stamp GOLD A3CE-17AF-131C-BCBB
+// uses-cert: stamp GOLD 2883-B860-07E5-0A8D
 TEST(EqWriter, SetBandIsOneSafeloadInMemoryOrder)
 {
     Bench bench;
@@ -97,7 +97,7 @@ TEST(EqWriter, SetBandIsOneSafeloadInMemoryOrder)
 
 /// A band at 0 dB is the filter the program ships with, so that an equalizer
 /// with every gain at zero sounds like the program.
-// uses-cert: stamp GOLD 4D7D-9057-E380-CB03
+// uses-cert: stamp GOLD BF1D-4C52-BC0D-5CC5
 TEST(EqWriter, FlatBandWritesTheShippedWords)
 {
     Bench bench;
@@ -110,7 +110,7 @@ TEST(EqWriter, FlatBandWritesTheShippedWords)
 }
 
 /// A flat band of a stage shipped flat is written as the identity.
-// uses-cert: stamp GOLD 80F8-C5F5-3D8D-5944
+// uses-cert: stamp GOLD DD30-FE78-BD39-1912
 TEST(EqWriter, FlatBandOfAFreeStageWritesTheIdentity)
 {
     Bench bench;
@@ -124,7 +124,7 @@ TEST(EqWriter, FlatBandOfAFreeStageWritesTheIdentity)
 }
 
 /// The 20 Hz high-pass cannot be replaced.
-// uses-cert: stamp GOLD E612-D7CF-80A7-5470
+// uses-cert: stamp GOLD B9C6-B44F-8C3C-E0B8
 TEST(EqWriter, StageZeroIsLocked)
 {
     Bench bench;
@@ -137,7 +137,7 @@ TEST(EqWriter, StageZeroIsLocked)
 
 /// Restoring writes exactly the export defaults, stage 0 included. The even
 /// stages lie in DM0 and the odd ones in DM1: both use one count register.
-// uses-cert: stamp GOLD 01DF-00B3-0617-518C
+// uses-cert: stamp GOLD 450B-2BC1-259F-C6B5
 TEST(EqWriter, RestoreWritesTheShippedWords)
 {
     for (std::size_t index = 0; index < dsp::test::kEqStages; ++index) {
@@ -148,7 +148,7 @@ TEST(EqWriter, RestoreWritesTheShippedWords)
 }
 
 /// With the core stopped nothing touches the bus.
-// uses-cert: stamp GOLD B934-BD76-940E-A355
+// uses-cert: stamp GOLD 513E-C9AA-FBAC-3CB0
 TEST(EqWriter, NothingIsWrittenWhileTheCoreIsStopped)
 {
     Bench bench;
@@ -163,7 +163,7 @@ TEST(EqWriter, NothingIsWrittenWhileTheCoreIsStopped)
 }
 
 /// A bus error is passed on and the safeload is never triggered.
-// uses-cert: stamp GOLD 9E31-1B39-422F-857A
+// uses-cert: stamp GOLD 3924-80B7-0922-22D9
 TEST(EqWriter, BusErrorIsPassedOn)
 {
     Bench bench;
@@ -176,7 +176,7 @@ TEST(EqWriter, BusErrorIsPassedOn)
 
 /// A cell that does not read back as written fails the command: the last
 /// word of the stage counts as much as the first.
-// uses-cert: stamp GOLD 356E-E633-7F93-E10A
+// uses-cert: stamp GOLD ABD8-2E00-90CB-8806
 TEST(EqWriter, ADifferentReadBackIsAMismatch)
 {
     for (std::size_t slot = 0; slot < dsp::kEqCoefficientCount; ++slot) {
@@ -191,7 +191,7 @@ TEST(EqWriter, ADifferentReadBackIsAMismatch)
 }
 
 /// A failed read back is no success either.
-// uses-cert: stamp GOLD 2C23-ADDE-A047-03CD
+// uses-cert: stamp GOLD 47D9-C894-6138-1E59
 TEST(EqWriter, AFailedReadBackIsPassedOn)
 {
     Bench bench;

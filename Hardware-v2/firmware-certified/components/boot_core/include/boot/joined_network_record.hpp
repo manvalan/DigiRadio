@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C245-6C46-A6EA-E12E
+// uses-cert: stamp-file GOLD 8243-0D0F-8ECE-62F8
 /// @file
 /// The network the station was last told to join, and that it accepted.
 #pragma once
@@ -17,7 +17,7 @@ enum class JoinGeneration : std::uint32_t {};
 /// by the link is what was used, never what was saved since. No lock: the
 /// boot (before the Wi-Fi task starts) and the Wi-Fi task are its only
 /// callers.
-// uses-cert: stamp GOLD 2ADC-67B0-6AAC-50EF
+// uses-cert: stamp GOLD FFF7-7245-B2A7-CAE7
 class JoinedNetworkRecord {
 public:
     /// Records the credentials of an accepted join, as a new generation.

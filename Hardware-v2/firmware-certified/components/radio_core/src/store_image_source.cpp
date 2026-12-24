@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3A5B-474A-E1A2-0B62
+// uses-cert: stamp-file GOLD 4068-7F84-58CD-7CAC
 /// @file
 /// Reading of one image of the store.
 
@@ -11,20 +11,20 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 2924-8044-3B0F-37AF
+// uses-cert: stamp GOLD 66CF-AADE-754E-5749
 StoreImageSource::StoreImageSource(const IFlashReader& flash,
                                    const BlobEntry& entry) noexcept
     : flash_(flash), entry_(entry)
 {
 }
 
-// uses-cert: stamp GOLD AF37-6F93-7B2D-E11D
+// uses-cert: stamp GOLD 8FDB-4605-F7B0-6C2E
 core::Size<core::bytes> StoreImageSource::size() const noexcept
 {
     return entry_.size;
 }
 
-// uses-cert: stamp GOLD 6710-527F-9CDE-6AAA
+// uses-cert: stamp GOLD 64E8-7AB7-9CDE-0C04
 RadioResult<std::size_t> StoreImageSource::read(
     ImageOffset offset, std::span<std::uint8_t> out) const
 {
@@ -35,7 +35,7 @@ RadioResult<std::size_t> StoreImageSource::read(
     return flash_.read(entry_.offset + from, out.first(count));
 }
 
-// uses-cert: stamp GOLD 5316-B8E7-06C2-F922
+// uses-cert: stamp GOLD 3EAA-680A-393A-BF1C
 core::Crc32 StoreImageSource::expectedCrc() const noexcept
 {
     return entry_.crc32;

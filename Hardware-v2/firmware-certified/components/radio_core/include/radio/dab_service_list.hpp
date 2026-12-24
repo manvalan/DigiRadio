@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 81E7-C66D-281F-418A
+// uses-cert: stamp-file GOLD C805-6814-FBA7-D5A5
 /// @file
 /// Services of a DAB ensemble, read from GET_DIGITAL_SERVICE_LIST. The
 /// storage is fixed: a longer list is refused, never grown into.
@@ -22,7 +22,7 @@ namespace radio {
 enum class DabServiceType : std::uint8_t {};
 
 /// One service of the ensemble.
-// uses-cert: stamp GOLD C340-4326-E837-7326
+// uses-cert: stamp GOLD 231B-0E34-C6F2-A949
 struct DabService {
     /// DAB service identifier.
     DabServiceId serviceId{0};
@@ -41,7 +41,7 @@ struct DabService {
 };
 
 /// The services of one ensemble, at most kMaxDabServices.
-// uses-cert: stamp GOLD 6C09-1C33-B7C9-88CD
+// uses-cert: stamp GOLD 4373-EC88-B494-9BBC
 class ServiceList {
 public:
     /// Services in the order of the chip.

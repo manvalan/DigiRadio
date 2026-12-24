@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 210C-25EC-0957-AEC9
+// uses-cert: stamp-file GOLD 993D-4741-0A10-D03A
 /// @file
 /// Host tests of the bounded values.
 
@@ -32,7 +32,7 @@ static_assert(!std::is_default_constructible_v<BaudRate>);
 static_assert(sizeof(BaudRate) == sizeof(std::int32_t));
 static_assert(std::is_trivially_copyable_v<BaudRate>);
 
-// uses-cert: stamp GOLD 2353-64D6-C447-25B8
+// uses-cert: stamp GOLD 68AA-20E3-37F4-1737
 TEST(Bounded, AcceptsBothEndsOfTheRange)
 {
     const auto slowest = BaudRate::make(Quantity<baud>{kSlowestBaud});
@@ -43,7 +43,7 @@ TEST(Bounded, AcceptsBothEndsOfTheRange)
     EXPECT_EQ(fastest->value().value(), kFastestBaud);
 }
 
-// uses-cert: stamp GOLD 0419-F15F-C7F4-23A9
+// uses-cert: stamp GOLD 1B6C-A355-2014-6A50
 TEST(Bounded, RefusesAValueJustOutside)
 {
     const auto slow = BaudRate::make(Quantity<baud>{kTooSlowBaud});
@@ -54,7 +54,7 @@ TEST(Bounded, RefusesAValueJustOutside)
     EXPECT_EQ(fast.error(), RangeError::AboveMax);
 }
 
-// uses-cert: stamp GOLD 4061-A68B-9F84-4266
+// uses-cert: stamp GOLD 2678-E660-9536-9289
 TEST(Bounded, ChecksPercentagesTheSameWay)
 {
     EXPECT_TRUE(Percent::make(Quantity<percent>{kNonePercent}));
@@ -65,7 +65,7 @@ TEST(Bounded, ChecksPercentagesTheSameWay)
               RangeError::AboveMax);
 }
 
-// uses-cert: stamp GOLD A302-DDFB-1A47-73E6
+// uses-cert: stamp GOLD 101E-7DB6-1903-7FD2
 TEST(Bounded, BuildsConstantsAndComparesThem)
 {
     constexpr auto usual = BaudRate::fixed(Quantity<baud>{kUsualBaud});

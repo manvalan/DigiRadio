@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EAEE-9D3B-9A34-EBC4
+// uses-cert: stamp-file GOLD 6970-C4DE-CC3B-E3F5
 /// @file
 /// Translation between the audio profile of the HTTP layer and the DSP
 /// values. Pure functions: no mailbox, no snapshot, no bus.

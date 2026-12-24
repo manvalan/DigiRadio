@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1496-0CB2-9781-11D5
+// uses-cert: stamp-file GOLD F2C6-3B0B-157F-3577
 /// @file
 /// Writes that must not be heard, made under the source mute.
 
@@ -8,14 +8,14 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD 0B89-B731-E452-7535
+// uses-cert: stamp GOLD 7BB0-A713-369A-5FBC
 std::expected<void, DspError> SilentSection::close()
 {
     return writer_.writeStereo(kSourceMuteCells, kMuteClosed)
         .transform([this] { delay_.waitMs(kSourceMuteSlewMs); });
 }
 
-// uses-cert: stamp GOLD 3752-A59C-203B-B9C0
+// uses-cert: stamp GOLD 25CB-E626-85F9-31F4
 std::expected<void, DspError> SilentSection::reopen()
 {
     if (controls_.muteWish() == MuteState::Muted) {
@@ -26,7 +26,7 @@ std::expected<void, DspError> SilentSection::reopen()
 
 /// The failure of the write is the one reported; a second failure here
 /// changes nothing, the cells were already closed.
-// uses-cert: stamp GOLD CAFB-2819-BB6F-4F2A
+// uses-cert: stamp GOLD 6239-B35F-4481-EBD8
 void SilentSection::keepMuted()
 {
     static_cast<void>(controls_.mute());

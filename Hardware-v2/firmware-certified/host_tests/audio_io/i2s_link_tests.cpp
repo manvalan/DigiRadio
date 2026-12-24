@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 961E-090D-2404-8355
+// uses-cert: stamp-file GOLD 4035-6C5A-67A2-8656
 /// @file
 /// Host tests of the I2S link state machine.
 
@@ -22,7 +22,7 @@ using platform_test::FakeGpioPin;
 constexpr char kReleased[] = "releaseToHighZ";
 
 /// Expects the same calls on each of the four pins.
-// uses-cert: stamp GOLD 46F7-1A0D-F28D-ECB7
+// uses-cert: stamp GOLD EECD-8D24-DF75-E2DB
 void expectPinCalls(const LinkRig& rig, const Calls& expected)
 {
     for (const FakeGpioPin* pin : {&rig.bclk, &rig.ws, &rig.dout, &rig.din}) {
@@ -32,7 +32,7 @@ void expectPinCalls(const LinkRig& rig, const Calls& expected)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 713D-DC32-5638-2D4F
+// uses-cert: stamp GOLD 102D-8DBE-F68E-7951
 TEST(I2sLink, StartsParkedAndTouchesNothing)
 {
     const LinkRig rig;
@@ -40,7 +40,7 @@ TEST(I2sLink, StartsParkedAndTouchesNothing)
     EXPECT_TRUE(rig.api.calls.empty());
 }
 
-// uses-cert: stamp GOLD 88B6-DF02-E15B-71B0
+// uses-cert: stamp GOLD 2672-3144-ADC0-91B2
 TEST(I2sLink, StartOpensTheChannelWithTheConfiguration)
 {
     LinkRig rig;
@@ -50,7 +50,7 @@ TEST(I2sLink, StartOpensTheChannelWithTheConfiguration)
     EXPECT_EQ(rig.api.opened, aio::I2sLinkConfig::forBoard());
 }
 
-// uses-cert: stamp GOLD 0160-6026-CABE-0E49
+// uses-cert: stamp GOLD F8F9-4067-6E6F-0203
 TEST(I2sLink, StartWithTheOptionOffParksThePinsAndOpensNothing)
 {
     LinkRig rig;
@@ -63,7 +63,7 @@ TEST(I2sLink, StartWithTheOptionOffParksThePinsAndOpensNothing)
     expectPinCalls(rig, {kReleased});
 }
 
-// uses-cert: stamp GOLD 9D8D-1EE9-1C3C-11EF
+// uses-cert: stamp GOLD 377F-6951-101B-745D
 TEST(I2sLink, OptionTurnedOffClosesAnOpenChannel)
 {
     LinkRig rig;
@@ -74,7 +74,7 @@ TEST(I2sLink, OptionTurnedOffClosesAnOpenChannel)
     EXPECT_EQ(rig.link.state(), I2sLinkState::Disabled);
 }
 
-// uses-cert: stamp GOLD B122-374B-1503-6CDB
+// uses-cert: stamp GOLD 79F1-A0E8-C752-211A
 TEST(I2sLink, APinThatDoesNotFloatIsReportedAndTheOthersStillDo)
 {
     LinkRig rig;
@@ -86,7 +86,7 @@ TEST(I2sLink, APinThatDoesNotFloatIsReportedAndTheOthersStillDo)
     expectPinCalls(rig, {kReleased});
 }
 
-// uses-cert: stamp GOLD 016A-61F0-F8ED-4D70
+// uses-cert: stamp GOLD FD50-FAE6-B8BE-B0E6
 TEST(I2sLink, StartWithoutARunningDspTouchesNothing)
 {
     LinkRig rig;
@@ -99,7 +99,7 @@ TEST(I2sLink, StartWithoutARunningDspTouchesNothing)
     expectPinCalls(rig, {});
 }
 
-// uses-cert: stamp GOLD 2A16-AC6F-408D-2E3B
+// uses-cert: stamp GOLD A150-E137-AABD-91F5
 TEST(I2sLink, StartTwiceOpensOnce)
 {
     LinkRig rig;
@@ -108,7 +108,7 @@ TEST(I2sLink, StartTwiceOpensOnce)
     EXPECT_EQ(rig.api.calls, Calls{"open"});
 }
 
-// uses-cert: stamp GOLD 84BE-DB2D-23B5-312B
+// uses-cert: stamp GOLD BFB4-053E-8EE3-678F
 TEST(I2sLink, AFailedOpenParksThePins)
 {
     LinkRig rig;
@@ -120,7 +120,7 @@ TEST(I2sLink, AFailedOpenParksThePins)
     expectPinCalls(rig, {kReleased});
 }
 
-// uses-cert: stamp GOLD 3C3C-1326-0940-551D
+// uses-cert: stamp GOLD 4D52-F83B-881B-3153
 TEST(I2sLink, StopClosesTheChannelBeforeParkingThePins)
 {
     LinkRig rig;
@@ -132,7 +132,7 @@ TEST(I2sLink, StopClosesTheChannelBeforeParkingThePins)
     expectPinCalls(rig, {kReleased});
 }
 
-// uses-cert: stamp GOLD EB33-1FFC-18A9-05C4
+// uses-cert: stamp GOLD 60FA-E140-9656-464F
 TEST(I2sLink, StopWithoutAChannelOnlyParksThePins)
 {
     LinkRig rig;
@@ -141,7 +141,7 @@ TEST(I2sLink, StopWithoutAChannelOnlyParksThePins)
     expectPinCalls(rig, {kReleased});
 }
 
-// uses-cert: stamp GOLD 4376-285C-B478-86FB
+// uses-cert: stamp GOLD 0710-9003-FBDE-3450
 TEST(I2sLink, StopReportsAPinThatDoesNotFloat)
 {
     LinkRig rig;
@@ -151,7 +151,7 @@ TEST(I2sLink, StopReportsAPinThatDoesNotFloat)
     EXPECT_EQ(stopped.error(), I2sError::IoFailed);
 }
 
-// uses-cert: stamp GOLD D6F4-0080-42B6-96F6
+// uses-cert: stamp GOLD 233D-15F1-DF8D-8DBC
 TEST(I2sLink, APowerCycleOfTheAnalogSectionReopensTheChannel)
 {
     LinkRig rig;
@@ -166,7 +166,7 @@ TEST(I2sLink, APowerCycleOfTheAnalogSectionReopensTheChannel)
     expectPinCalls(rig, {kReleased});
 }
 
-// uses-cert: stamp GOLD CBAC-B61E-8B9D-7B26
+// uses-cert: stamp GOLD 39EB-1873-2276-D564
 TEST(I2sLink, AStartWithTheAnalogSectionOffLeavesTheLinkNotOpen)
 {
     LinkRig rig;
@@ -184,7 +184,7 @@ TEST(I2sLink, AStartWithTheAnalogSectionOffLeavesTheLinkNotOpen)
     EXPECT_EQ(rig.api.calls, (Calls{"open", "close", "open"}));
 }
 
-// uses-cert: stamp GOLD EDA7-9C18-62A7-A705
+// uses-cert: stamp GOLD 6F88-658B-6888-67BA
 TEST(I2sLink, StartInTheSamePowerUpDoesNotReopen)
 {
     LinkRig rig;
@@ -195,7 +195,7 @@ TEST(I2sLink, StartInTheSamePowerUpDoesNotReopen)
     expectPinCalls(rig, {});
 }
 
-// uses-cert: stamp GOLD C62B-9BF1-5BEF-0084
+// uses-cert: stamp GOLD 7668-BD80-D1B4-4271
 TEST(I2sLink, AfterAPowerCycleTheOptionOffStillDisables)
 {
     LinkRig rig;
@@ -209,7 +209,7 @@ TEST(I2sLink, AfterAPowerCycleTheOptionOffStillDisables)
     EXPECT_EQ(rig.api.calls, (Calls{"open", "close"}));
 }
 
-// uses-cert: stamp GOLD CE50-75BA-EF9E-9BC7
+// uses-cert: stamp GOLD D8F9-F137-9719-C5B8
 TEST(I2sLink, AStaleChannelWhosePinsDoNotFloatIsReportedNotReopened)
 {
     LinkRig rig;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 06F5-FBA3-F88E-E1A1
+// uses-cert: stamp-file GOLD F9C1-38B1-71E0-60CA
 /// @file
 /// Identity of the board with the boot state of each chip.
 
@@ -10,7 +10,7 @@ namespace composition {
 namespace {
 
 /// Only a pass of now verifies the boot of a chip.
-// uses-cert: stamp GOLD 73EC-3F9B-01A0-7CF1
+// uses-cert: stamp GOLD 4282-381D-C82D-A7DA
 boot::ChipState stateOf(const diag::DiagRegistry& registry,
                         diag::PeripheralCheck check)
 {
@@ -21,21 +21,21 @@ boot::ChipState stateOf(const diag::DiagRegistry& registry,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 54A1-B543-3D1E-7247
+// uses-cert: stamp GOLD 1E1D-42F8-E73B-F6EF
 ChipIdentitySource::ChipIdentitySource(
     const boot::IAppIdentitySource& recorded) noexcept
     : recorded_(recorded)
 {
 }
 
-// uses-cert: stamp GOLD BB2D-8ACB-CD2D-6664
+// uses-cert: stamp GOLD C1A7-F65D-8273-9050
 void ChipIdentitySource::bind(
     const PeripheralDiagnostics& peripherals) noexcept
 {
     peripherals_ = &peripherals;
 }
 
-// uses-cert: stamp GOLD F61B-3D4F-014B-CA9E
+// uses-cert: stamp GOLD 96A0-3D52-F775-331E
 boot::AppIdentity ChipIdentitySource::identity() const
 {
     boot::AppIdentity identity = recorded_.identity();
@@ -43,7 +43,7 @@ boot::AppIdentity ChipIdentitySource::identity() const
     return identity;
 }
 
-// uses-cert: stamp GOLD 756F-01BC-D2DC-FAE7
+// uses-cert: stamp GOLD C74F-75FC-7ACA-4900
 boot::ChipStates ChipIdentitySource::chips() const
 {
     const diag::DiagRegistry* registry =
@@ -56,7 +56,7 @@ boot::ChipStates ChipIdentitySource::chips() const
             .bt1058 = stateOf(*registry, diag::PeripheralCheck::Bt)};
 }
 
-// uses-cert: stamp GOLD 3387-22FC-3640-8D17
+// uses-cert: stamp GOLD 1178-84D4-B4A0-812B
 HealthIdentity::HealthIdentity(boot::ImageIdentity image) noexcept
     : cache(std::move(image))
 {

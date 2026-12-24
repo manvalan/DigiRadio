@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2639-8832-86C7-DEDA
+// uses-cert: stamp-file GOLD 6DEC-B63C-04ED-9EFA
 /// @file
 /// Host tests of what the filesystem shows in health and diag, and of the
 /// adapters to the update state and to the HTTP port.
@@ -32,7 +32,7 @@ using storage::FsState;
 using storage::U3Probe;
 
 /// The fakes under the service.
-// uses-cert: stamp GOLD ECA1-E81E-E4AF-FCD0
+// uses-cert: stamp GOLD 81D1-0A7B-7A8D-3A76
 struct Fakes {
     storage_test::FakeFsVolume volume;
     storage_test::FakeFileIo io;
@@ -41,16 +41,16 @@ struct Fakes {
 };
 
 /// The service over fakes.
-// uses-cert: stamp GOLD D563-B559-F462-8D2D
+// uses-cert: stamp GOLD FFAB-A8A9-7D8D-EA89
 struct Rig : Fakes {
-    // uses-cert: stamp GOLD 190D-2D44-FFC9-1579
+    // uses-cert: stamp GOLD 373A-34BE-54EF-8678
     Rig()
     {
         volume.usageResult = storage::FsUsage::make(
             storage_test::kVolumeTotal, storage_test::kVolumeUsed).value();
     }
 
-    // uses-cert: stamp GOLD D3A1-58C8-E00C-E53A
+    // uses-cert: stamp GOLD E9EC-0FDE-CAC0-BA6A
     void boot(const std::array<std::uint8_t, storage::kJedecIdBytes>& answer)
     {
         service.start(U3Probe::read(storage::parseJedecId(answer)));
@@ -59,7 +59,7 @@ struct Rig : Fakes {
     }
 
     /// One round of the fs task.
-    // uses-cert: stamp GOLD E5E3-B205-01AC-0542
+    // uses-cert: stamp GOLD B516-EB72-9696-307B
     void work()
     {
         storage::FsWorker{jobs, service}.tick(
@@ -74,7 +74,7 @@ struct Rig : Fakes {
     storage_health::FsDiagCheck check{service};
 };
 
-// uses-cert: stamp GOLD 110C-68CD-9612-0575
+// uses-cert: stamp GOLD DFAA-FA33-B175-02CF
 TEST(FsHealth, ShowsAMountedVolume)
 {
     Rig rig;
@@ -86,7 +86,7 @@ TEST(FsHealth, ShowsAMountedVolume)
               R"("u3":"c84018","total_bytes":16777216,"used_bytes":8192})");
 }
 
-// uses-cert: stamp GOLD 3AAA-2BD1-71E5-DF81
+// uses-cert: stamp GOLD 6BAA-BC64-1DA4-1349
 TEST(FsHealth, ShowsNullBeforeTheFirstStep)
 {
     const Rig rig;
@@ -96,7 +96,7 @@ TEST(FsHealth, ShowsNullBeforeTheFirstStep)
               R"("u3":null,"total_bytes":null,"used_bytes":null})");
 }
 
-// uses-cert: stamp GOLD 1FEA-46AA-D58B-F1EB
+// uses-cert: stamp GOLD 1FB9-4118-1B24-017B
 TEST(FsHealth, NamesEveryReasonAndStateWithinTheLimit)
 {
     const std::array reasons{"none", "not_run", "unknown_part", "wrong_part",
@@ -113,7 +113,7 @@ TEST(FsHealth, NamesEveryReasonAndStateWithinTheLimit)
     }
 }
 
-// uses-cert: stamp GOLD 0EC8-6E12-6794-87ED
+// uses-cert: stamp GOLD 0681-AD79-DA3F-7630
 TEST(FsDiagCheckTest, IsNotRunUntilAStepLooked)
 {
     const Rig rig;
@@ -122,7 +122,7 @@ TEST(FsDiagCheckTest, IsNotRunUntilAStepLooked)
     EXPECT_EQ(got.outcome, CheckOutcome::NotRun);
 }
 
-// uses-cert: stamp GOLD FDC3-BA3E-489D-ACC7
+// uses-cert: stamp GOLD BCB2-DC76-0ADF-90E0
 TEST(FsDiagCheckTest, PassesOnlyWhenMounted)
 {
     Rig rig;
@@ -134,7 +134,7 @@ TEST(FsDiagCheckTest, PassesOnlyWhenMounted)
     EXPECT_EQ(stranger.check.read().detail, "unknown_part");
 }
 
-// uses-cert: stamp GOLD 97D9-8607-A778-A2AC
+// uses-cert: stamp GOLD A939-EA65-0591-77DA
 TEST(FsDiagCheckTest, IsNotRunWhileFormatting)
 {
     FsSnapshot snapshot;
@@ -144,7 +144,7 @@ TEST(FsDiagCheckTest, IsNotRunWhileFormatting)
               CheckOutcome::NotRun);
 }
 
-// uses-cert: stamp GOLD C664-D432-4E53-49DE
+// uses-cert: stamp GOLD 53AC-3438-9919-0D57
 TEST(FsDiagCheckTest, IsNotRunWhileABlankPartIsFormatted)
 {
     Rig rig;
@@ -160,15 +160,15 @@ TEST(FsDiagCheckTest, IsNotRunWhileABlankPartIsFormatted)
 }
 
 /// An update state that the test sets.
-// uses-cert: stamp GOLD 4CB6-DB22-873E-510C
+// uses-cert: stamp GOLD 645C-4944-AC6A-4F82
 class FakeBootOta final : public boot::IOtaState {
 public:
-    // uses-cert: stamp GOLD C7B5-6DE7-8FE2-4995
+    // uses-cert: stamp GOLD 822D-AEFB-8474-BDB3
     [[nodiscard]] bool inProgress() const override { return running; }
     bool running = false;
 };
 
-// uses-cert: stamp GOLD A8A9-8C2A-25D1-C54F
+// uses-cert: stamp GOLD 5C56-A3B8-458F-892C
 TEST(BootOtaStateTest, FollowsTheBootFlag)
 {
     FakeBootOta boot;
@@ -178,7 +178,7 @@ TEST(BootOtaStateTest, FollowsTheBootFlag)
     EXPECT_EQ(state.activity(), storage::OtaActivity::Running);
 }
 
-// uses-cert: stamp GOLD 67F8-CAD5-8869-2273
+// uses-cert: stamp GOLD 70CD-3138-19E9-4448
 TEST(FsControlTest, MapsTheRefusalsToPortFailures)
 {
     const auto command = platform::CommandAuthority::fromCommand(
@@ -193,7 +193,7 @@ TEST(FsControlTest, MapsTheRefusalsToPortFailures)
               api::PortFailure::Rejected);
 }
 
-// uses-cert: stamp GOLD 4BD0-CAFF-B326-FC29
+// uses-cert: stamp GOLD 1E44-6EFF-F95B-98B2
 TEST(FsControlTest, TakesTheFormatOfAMissingVolume)
 {
     const auto command = platform::CommandAuthority::fromCommand(

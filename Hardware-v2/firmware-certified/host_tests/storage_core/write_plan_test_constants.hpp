@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9A1E-2BEC-A40F-C6BA
+// uses-cert: stamp-file GOLD A7A1-0323-7474-CCD3
 /// @file
 /// Small geometry and byte patterns of the write plan tests.
 #pragma once

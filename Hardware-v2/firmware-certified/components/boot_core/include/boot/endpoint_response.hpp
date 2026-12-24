@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CAB7-96F8-FE6D-9A9C
+// uses-cert: stamp-file GOLD 4BFC-9C01-881B-B636
 /// @file
 /// Answers of the boot endpoints: one error per failure, and the restart.
 #pragma once

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 168C-A62D-3E57-6494
+// uses-cert: stamp-file GOLD B1BC-F721-CD29-A6D3
 /// @file
 /// Where a file of the volume and its temporary file live under a root.
 #pragma once

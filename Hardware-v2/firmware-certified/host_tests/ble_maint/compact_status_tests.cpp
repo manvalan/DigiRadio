@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 645A-4A33-AC36-F4B3
+// uses-cert: stamp-file GOLD 16DF-3733-98F4-28BF
 /// @file
 /// Host tests of the compact BLE status: its members, its bound and the
 /// endpoint the BLE status command reaches.
@@ -26,7 +26,7 @@ using ble_maint::SubsystemStates;
 using ble_maint_test::isFlatJsonObject;
 
 /// A connected board with a confirmed image.
-// uses-cert: stamp GOLD 0CA0-9D55-7308-49F4
+// uses-cert: stamp GOLD 4329-FED0-C79A-5A0B
 boot::HealthReport exampleReport()
 {
     boot::HealthReport report{};
@@ -43,7 +43,7 @@ boot::HealthReport exampleReport()
 }
 
 /// Every member at its longest value.
-// uses-cert: stamp GOLD 9A10-FA69-938A-E694
+// uses-cert: stamp GOLD E88C-B171-3E08-7653
 boot::HealthReport worstReport()
 {
     boot::HealthReport report = exampleReport();
@@ -59,14 +59,14 @@ boot::HealthReport worstReport()
 }
 
 /// True when the text holds the piece.
-// uses-cert: stamp GOLD 7AF9-814D-14BF-155F
+// uses-cert: stamp GOLD A3C1-AF41-F416-DE7F
 bool holds(const std::string& text, const std::string& piece)
 {
     return text.find(piece) != std::string::npos;
 }
 
 /// Status with every subsystem in the given state.
-// uses-cert: stamp GOLD 194D-E2C3-F86C-7A96
+// uses-cert: stamp GOLD 64D0-7CBA-114E-F6C3
 std::string statusWithAll(SubsystemState state)
 {
     const SubsystemStates all{state, state, state, state, state};
@@ -74,11 +74,11 @@ std::string statusWithAll(SubsystemState state)
 }
 
 /// Health source that always gives the example report.
-// uses-cert: stamp GOLD 47E5-ABA6-8219-BB1E
+// uses-cert: stamp GOLD 0E2E-B226-BAA3-C5E7
 class ExampleSource final : public boot::IHealthSource {
 public:
     /// The example report.
-    // uses-cert: stamp GOLD 206C-3EC4-DD71-1966
+    // uses-cert: stamp GOLD 0416-AD14-26D1-0C4F
     boot::HealthReport report() const override
     {
         return exampleReport();
@@ -86,7 +86,7 @@ public:
 };
 
 /// Fixture: the endpoint over the example source.
-// uses-cert: stamp GOLD 8E49-5568-AAB0-4F11
+// uses-cert: stamp GOLD 9C09-C0B8-D098-2D12
 class CompactEndpointFixture : public ::testing::Test {
 protected:
     ExampleSource source_;
@@ -96,7 +96,7 @@ protected:
         source_, boot::BuildInfo{"fw-1"}, bt_, safeReturn_};
 
     /// The body of a GET of the status.
-    // uses-cert: stamp GOLD 29C1-C1BD-2A7A-9FC2
+    // uses-cert: stamp GOLD 9EBE-6011-5665-0742
     std::string statusBody()
     {
         return endpoint_.handle({boot::HttpMethod::Get, {}, {}}).body;
@@ -104,7 +104,7 @@ protected:
 };
 
 /// The subsystem members when only the Bluetooth one has the given letter.
-// uses-cert: stamp GOLD B847-2A65-F574-4BED
+// uses-cert: stamp GOLD 59A9-E521-0D63-C00B
 std::string subsystemsWithBt(const std::string& letter)
 {
     return R"("a":"-","d":"-","r":"-","b":")" + letter + R"(","c":"-"})";
@@ -133,7 +133,7 @@ static_assert(kBtLetters.size() ==
 }  // namespace
 
 /// The members, in order, with the uptime in seconds.
-// uses-cert: stamp GOLD F196-787B-711E-DEE2
+// uses-cert: stamp GOLD 28B2-A918-6E71-A007
 TEST(CompactStatus, RendersTheFixedMembers)
 {
     const std::string expected =
@@ -146,7 +146,7 @@ TEST(CompactStatus, RendersTheFixedMembers)
 }
 
 /// Without a link the signal is null.
-// uses-cert: stamp GOLD 99E3-5691-AEA1-ABA0
+// uses-cert: stamp GOLD 8EFD-05D7-EFAB-7269
 TEST(CompactStatus, NoLinkGivesANullSignal)
 {
     boot::HealthReport report = exampleReport();
@@ -160,7 +160,7 @@ TEST(CompactStatus, NoLinkGivesANullSignal)
 }
 
 /// The longest status is whole, fits and is as long as the computed bound.
-// uses-cert: stamp GOLD AECA-D544-8171-8333
+// uses-cert: stamp GOLD F674-0593-80C2-2A92
 TEST(CompactStatus, WorstCaseFitsTheLimit)
 {
     const std::string huge(ble_maint_test::kHugeFirmwareChars, 'x');
@@ -175,7 +175,7 @@ TEST(CompactStatus, WorstCaseFitsTheLimit)
 }
 
 /// The bound computed from the longest members is inside the limit.
-// uses-cert: stamp GOLD 993F-5401-446A-CD88
+// uses-cert: stamp GOLD 4500-315B-E1CD-C025
 TEST(CompactStatus, ComputedBoundIsInsideTheLimit)
 {
     EXPECT_GT(ble_maint::compactStatusWorstBytes(), 0U);
@@ -184,7 +184,7 @@ TEST(CompactStatus, ComputedBoundIsInsideTheLimit)
 }
 
 /// A firmware of the longest length is shown whole.
-// uses-cert: stamp GOLD 0C97-704E-FEF8-18D7
+// uses-cert: stamp GOLD 2E86-9595-9552-9879
 TEST(CompactStatus, FirmwareAtTheLimitIsWhole)
 {
     const std::string firmware(ble_maint::kBleStatusFirmwareChars, 'v');
@@ -196,7 +196,7 @@ TEST(CompactStatus, FirmwareAtTheLimitIsWhole)
 }
 
 /// A longer firmware is cut to the length and ends with the mark.
-// uses-cert: stamp GOLD 776B-E453-A1D4-1802
+// uses-cert: stamp GOLD FE7F-4B0C-4478-AC41
 TEST(CompactStatus, LongerFirmwareIsCutAndMarked)
 {
     const std::string firmware(ble_maint::kBleStatusFirmwareChars + 1, 'v');
@@ -211,7 +211,7 @@ TEST(CompactStatus, LongerFirmwareIsCutAndMarked)
 }
 
 /// Quotes, backslashes and control bytes never reach the JSON.
-// uses-cert: stamp GOLD CF10-9525-0F19-52C4
+// uses-cert: stamp GOLD 772C-7130-D56E-CAF6
 TEST(CompactStatus, UnsafeFirmwareBytesAreReplaced)
 {
     const auto text = renderCompactStatus(
@@ -222,7 +222,7 @@ TEST(CompactStatus, UnsafeFirmwareBytesAreReplaced)
 }
 
 /// Each state of a subsystem has its own letter.
-// uses-cert: stamp GOLD C6DA-4BF8-E5BA-BFCB
+// uses-cert: stamp GOLD F8D2-4BCB-6E95-B393
 TEST(CompactStatus, EverySubsystemStateHasItsLetter)
 {
     EXPECT_TRUE(holds(statusWithAll(SubsystemState::Absent),
@@ -236,7 +236,7 @@ TEST(CompactStatus, EverySubsystemStateHasItsLetter)
 }
 
 /// Each subsystem is written under its own name.
-// uses-cert: stamp GOLD 8F04-96F2-A08F-ECFC
+// uses-cert: stamp GOLD E67A-9707-E549-DFF8
 TEST(CompactStatus, EachSubsystemHasItsOwnMember)
 {
     const SubsystemStates mixed{SubsystemState::Passed,
@@ -252,7 +252,7 @@ TEST(CompactStatus, EachSubsystemHasItsOwnMember)
 }
 
 /// A value outside its enumeration is named unknown, never read past a table.
-// uses-cert: stamp GOLD BF37-8017-BB40-D100
+// uses-cert: stamp GOLD A832-4536-0AFE-8CB8
 TEST(CompactStatus, ValuesOutsideTheEnumsAreUnknown)
 {
     boot::HealthReport report = exampleReport();
@@ -268,7 +268,7 @@ TEST(CompactStatus, ValuesOutsideTheEnumsAreUnknown)
 }
 
 /// A GET answers the compact status of the source.
-// uses-cert: stamp GOLD DEFB-5A52-DD39-00C0
+// uses-cert: stamp GOLD 8D5A-AF39-086F-6E30
 TEST_F(CompactEndpointFixture, GetAnswersTheCompactStatus)
 {
     const auto response =
@@ -281,7 +281,7 @@ TEST_F(CompactEndpointFixture, GetAnswersTheCompactStatus)
 }
 
 /// A failed return and the minimal mode are told over the BLE.
-// uses-cert: stamp GOLD CF2D-B040-9638-B943
+// uses-cert: stamp GOLD 8C2D-2293-0469-5751
 TEST_F(CompactEndpointFixture, RecoveryIsShownWhenItFailed)
 {
     safeReturn_.set(boot::SafeReturnStatus::Failed);
@@ -294,7 +294,7 @@ TEST_F(CompactEndpointFixture, RecoveryIsShownWhenItFailed)
 }
 
 /// The status is read-only: a POST is not served.
-// uses-cert: stamp GOLD 5485-2A60-0F57-908F
+// uses-cert: stamp GOLD 5E9B-08B7-7F04-1D4C
 TEST_F(CompactEndpointFixture, PostIsNotServed)
 {
     const auto response =
@@ -304,7 +304,7 @@ TEST_F(CompactEndpointFixture, PostIsNotServed)
 }
 
 /// The BLE status command reaches the compact endpoint.
-// uses-cert: stamp GOLD EDA0-2A5A-4046-6407
+// uses-cert: stamp GOLD 029F-6D54-3C69-C291
 TEST_F(CompactEndpointFixture, RouterStatusGivesTheCompactStatus)
 {
     ble_maint::BleCommandRouter router{
@@ -317,7 +317,7 @@ TEST_F(CompactEndpointFixture, RouterStatusGivesTheCompactStatus)
 }
 
 /// Every status of the Bluetooth module gives its letter; the others stay "-".
-// uses-cert: stamp GOLD E60C-A050-D96D-F097
+// uses-cert: stamp GOLD 2581-F9BF-8B17-B134
 TEST_F(CompactEndpointFixture, EveryBtStatusHasItsLetter)
 {
     for (const auto& [status, letter] : kBtLetters) {
@@ -329,7 +329,7 @@ TEST_F(CompactEndpointFixture, EveryBtStatusHasItsLetter)
 }
 
 /// The cell is read at every GET, not once.
-// uses-cert: stamp GOLD 1446-E9FB-F564-1AFC
+// uses-cert: stamp GOLD 2673-39DB-E80E-36C2
 TEST_F(CompactEndpointFixture, ReadsTheBtCellAtEveryRequest)
 {
     bt_.set(boot::BtStatus::Ready);
@@ -340,7 +340,7 @@ TEST_F(CompactEndpointFixture, ReadsTheBtCellAtEveryRequest)
 }
 
 /// A value outside the enumeration is shown as absent.
-// uses-cert: stamp GOLD AC04-34AB-BABF-4318
+// uses-cert: stamp GOLD A379-6B8A-73B3-96E8
 TEST_F(CompactEndpointFixture, BtValueOutsideTheEnumIsAbsent)
 {
     bt_.set(static_cast<boot::BtStatus>(ble_maint_test::kOutOfRangeValue));

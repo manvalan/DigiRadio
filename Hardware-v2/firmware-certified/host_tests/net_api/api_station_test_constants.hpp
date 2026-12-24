@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FB50-A50F-AF2A-666B
+// uses-cert: stamp-file GOLD DFCC-E234-A523-1F5D
 /// @file
 /// Numbers of the station tests of net_api.
 #pragma once

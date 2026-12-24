@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B00C-564B-F5C2-1EF8
+// uses-cert: stamp-file GOLD 0E80-6EC1-437F-356B
 /// @file
 /// Time limit of one boot.
 
@@ -8,19 +8,19 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 79D6-E785-59BB-FB29
+// uses-cert: stamp GOLD A47E-A541-0B6E-CC01
 BootDeadline::BootDeadline(const core::IMonotonicClock& clock) noexcept
     : clock_(clock), start_(clock.now())
 {
 }
 
-// uses-cert: stamp GOLD 2BF5-CA8D-BA0C-C96F
+// uses-cert: stamp GOLD 0484-3A78-A2E5-52CC
 core::Delay<core::ms> BootDeadline::elapsed() const
 {
     return clock_.now() - start_;
 }
 
-// uses-cert: stamp GOLD 5FB2-BE07-3681-1273
+// uses-cert: stamp GOLD BD16-86B2-B540-F8A7
 RadioStatus BootDeadline::inTime() const
 {
     if (elapsed() > kBootTimeout) {

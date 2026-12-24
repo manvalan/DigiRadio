@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3EF5-6EE6-1CB2-09A4
+// uses-cert: stamp-file GOLD 937B-CC10-0BC1-D127
 /// @file
 /// Test doubles of the boot: a chip that answers by the last command, the
 /// RSTB line, the delay, an image, all writing one journal.
@@ -29,7 +29,7 @@ namespace radio_test {
 enum class Step : std::uint8_t { Rstb, Wait, Command };
 
 /// One entry of the journal.
-// uses-cert: stamp GOLD 9B61-5F15-D271-8760
+// uses-cert: stamp GOLD 1C5B-C5CC-5AC3-DCD0
 struct Event {
     /// Kind of the entry.
     Step step;
@@ -43,22 +43,22 @@ struct Event {
 using Journal = std::vector<Event>;
 
 /// Delay that writes the journal and moves the fake clock.
-// uses-cert: stamp GOLD CEC1-9D4C-BA5E-7C61
+// uses-cert: stamp GOLD 773A-D3E9-685A-516B
 class JournalDelay final : public radio::IDelay {
 public:
     /// Both must outlive the delay.
-    // uses-cert: stamp GOLD 2F58-D682-28CC-71EA
+    // uses-cert: stamp GOLD 8840-1D45-620F-D160
     JournalDelay(FakeRadioTime& time, Journal& journal) noexcept
         : time_(time), journal_(journal)
     {
     }
 
     /// Runs hook at every later wait; an empty one stops.
-    // uses-cert: stamp GOLD D16D-C9CB-5A96-7F6F
+    // uses-cert: stamp GOLD C67E-AEBE-11D6-0FFA
     void duringWait(std::function<void()> hook) { hook_ = std::move(hook); }
 
     /// Writes the wait down and moves the clock.
-    // uses-cert: stamp GOLD 61A9-B982-836C-CED2
+    // uses-cert: stamp GOLD E634-41E6-B1AF-1608
     void wait(core::Delay<core::ms> duration) override
     {
         const auto ms = static_cast<std::uint32_t>(duration.value());
@@ -76,19 +76,19 @@ private:
 };
 
 /// RSTB line that writes the journal.
-// uses-cert: stamp GOLD F4D6-6072-A11F-4E52
+// uses-cert: stamp GOLD 4456-C9FC-AA51-0B4D
 class JournalPin final : public platform::IGpioPin {
 public:
     /// The journal must outlive the pin.
-    // uses-cert: stamp GOLD 2C72-D81D-A5A6-2BDA
+    // uses-cert: stamp GOLD 6BCF-6302-C52A-4830
     explicit JournalPin(Journal& journal) noexcept : journal_(journal) {}
 
     /// Makes every write fail.
-    // uses-cert: stamp GOLD 9EE3-5F6B-A86F-A7FD
+    // uses-cert: stamp GOLD 1840-F583-68D7-1A9F
     void breakPin() noexcept { broken_ = true; }
 
     /// Writes the level down.
-    // uses-cert: stamp GOLD BA58-6E69-2A0B-2BBF
+    // uses-cert: stamp GOLD 54B0-4595-0C61-741C
     [[nodiscard]] platform::PlatformStatus setOutput(
         core::PinLevel level) override
     {
@@ -101,7 +101,7 @@ public:
     }
 
     /// Always low: the boot never reads it.
-    // uses-cert: stamp GOLD ED5E-CDA6-AE74-1417
+    // uses-cert: stamp GOLD CEC4-D49E-666A-2E17
     [[nodiscard]] platform::PlatformResult<core::PinLevel> readLevel()
         const override
     {
@@ -109,7 +109,7 @@ public:
     }
 
     /// The boot never releases the line.
-    // uses-cert: stamp GOLD 3654-B8C2-84DD-5FE8
+    // uses-cert: stamp GOLD 454D-3B1E-5C8A-72D9
     [[nodiscard]] platform::PlatformStatus releaseToHighZ() override
     {
         return {};
@@ -121,7 +121,7 @@ private:
 };
 
 /// What a test makes the fake chip do.
-// uses-cert: stamp GOLD 0BB3-1D66-3152-976F
+// uses-cert: stamp GOLD 078E-418C-2A99-AE27
 struct ChipScript {
     /// Opcode answered with ERR_CMD.
     std::optional<std::uint8_t> refused;
@@ -138,29 +138,29 @@ struct ChipScript {
 };
 
 /// Chip that answers according to the last command written to it.
-// uses-cert: stamp GOLD C17E-9934-7860-C126
+// uses-cert: stamp GOLD 7985-70D6-FAA2-8A90
 class BootChip final : public platform::ISpiDevice {
 public:
     /// Both must outlive the chip.
-    // uses-cert: stamp GOLD BA58-3A3E-C9F1-1A93
+    // uses-cert: stamp GOLD 28CF-4090-AAF5-BA54
     BootChip(FakeRadioTime& time, Journal& journal) noexcept
         : time_(time), journal_(journal)
     {
     }
 
     /// Behaviour of the chip, for the test to change.
-    // uses-cert: stamp GOLD 7B42-82D4-A983-41EF
+    // uses-cert: stamp GOLD CA0A-85D9-8F7F-78C5
     [[nodiscard]] ChipScript& script() noexcept { return script_; }
 
     /// Bytes of the last POWER_UP.
-    // uses-cert: stamp GOLD 37EE-D139-F179-9DE4
+    // uses-cert: stamp GOLD 7373-0E75-4656-6568
     [[nodiscard]] const std::vector<std::uint8_t>& powerUpSent() const noexcept
     {
         return powerUp_;
     }
 
     /// Bytes of the host load transfers, oldest first.
-    // uses-cert: stamp GOLD D65A-D359-91AF-1380
+    // uses-cert: stamp GOLD 6CBE-157F-D162-BF67
     [[nodiscard]] const std::vector<std::vector<std::uint8_t>>& loads()
         const noexcept
     {
@@ -168,7 +168,7 @@ public:
     }
 
     /// Takes a command, or answers a read.
-    // uses-cert: stamp GOLD 27F7-B007-63BF-6632
+    // uses-cert: stamp GOLD E366-3538-48D0-412C
     [[nodiscard]] platform::PlatformResult<core::Size<core::bytes>> transfer(
         std::span<const std::uint8_t> out,
         std::span<std::uint8_t> in) override
@@ -182,7 +182,7 @@ public:
     }
 
 private:
-    // uses-cert: stamp GOLD 5CD1-CE07-5D0F-8661
+    // uses-cert: stamp GOLD B459-7367-210E-70F1
     void take(std::span<const std::uint8_t> out)
     {
         last_ = out.front();
@@ -192,7 +192,7 @@ private:
         spendTime();
     }
 
-    // uses-cert: stamp GOLD 44EB-F91A-F86D-9540
+    // uses-cert: stamp GOLD 6C6D-87CD-BB57-7C13
     void keep(std::span<const std::uint8_t> out)
     {
         if (last_ == kSeenHostLoad) {
@@ -203,7 +203,7 @@ private:
         }
     }
 
-    // uses-cert: stamp GOLD 0E4E-B358-609F-70D2
+    // uses-cert: stamp GOLD 49D3-FA35-FCB4-4540
     void spendTime()
     {
         const std::uint32_t busy = last_ == kSeenBoot ? script_.bootMs : 0;
@@ -211,7 +211,7 @@ private:
         time_.waitMs(script_.writeMs);
     }
 
-    // uses-cert: stamp GOLD E7A1-3FF0-87BD-5CC2
+    // uses-cert: stamp GOLD 5B65-5946-4921-E9C0
     [[nodiscard]] std::uint8_t status() const
     {
         if (script_.mute) {
@@ -223,7 +223,7 @@ private:
         return last_ == script_.refused ? kChipRefuses : kChipReady;
     }
 
-    // uses-cert: stamp GOLD 75D9-7372-6152-EB84
+    // uses-cert: stamp GOLD A72A-9C41-909E-5EEB
     void answer(std::span<std::uint8_t> in) const
     {
         std::ranges::fill(in, script_.mute ? kChipDead : std::uint8_t{0});
@@ -233,7 +233,7 @@ private:
         }
     }
 
-    // uses-cert: stamp GOLD FF93-5B26-3932-DD26
+    // uses-cert: stamp GOLD 5595-E0C5-EB02-BA17
     void describe(std::span<std::uint8_t> in) const noexcept
     {
         if (in.size() > kRawPartHighAt) {
@@ -243,7 +243,7 @@ private:
         }
     }
 
-    // uses-cert: stamp GOLD 1E2E-FED1-60FD-3864
+    // uses-cert: stamp GOLD 98CD-4832-D4FD-03BF
     static void describePart(std::span<std::uint8_t> in) noexcept
     {
         in[kRawRevisionAt] = kChipRevision;
@@ -262,7 +262,7 @@ private:
 };
 
 /// How long each transfer is.
-// uses-cert: stamp GOLD E1EF-2339-76CE-A3EF
+// uses-cert: stamp GOLD 01CA-F4B1-B000-4104
 inline std::vector<std::size_t> sizesOf(
     const std::vector<std::vector<std::uint8_t>>& transfers)
 {
@@ -274,11 +274,11 @@ inline std::vector<std::size_t> sizesOf(
 }
 
 /// Synthetic image in RAM with its true CRC.
-// uses-cert: stamp GOLD 38DD-4F51-8788-CF92
+// uses-cert: stamp GOLD 3DA2-1CF7-652E-D675
 class FakeImage final : public radio::IImageSource {
 public:
     /// An image of this many patterned bytes.
-    // uses-cert: stamp GOLD 6D1B-655F-B37F-016D
+    // uses-cert: stamp GOLD 6918-D515-2A92-AF3C
     explicit FakeImage(std::size_t size) : bytes_(size)
     {
         for (std::size_t i = 0; i < size; ++i) {
@@ -287,22 +287,22 @@ public:
     }
 
     /// Makes the expected CRC differ from the bytes.
-    // uses-cert: stamp GOLD EE40-0DB9-E8F6-1558
+    // uses-cert: stamp GOLD 4A5A-55C7-F0A6-4735
     void corrupt() noexcept { crcError_ = 1; }
 
     /// Makes the image read short.
-    // uses-cert: stamp GOLD AB58-C193-499C-78C1
+    // uses-cert: stamp GOLD 06CF-C0B6-A19C-C4D0
     void breakReads() noexcept { unreadable_ = true; }
 
     /// Bytes of the image.
-    // uses-cert: stamp GOLD 8FDE-2692-D99B-939F
+    // uses-cert: stamp GOLD 6604-BBE3-37D3-7603
     [[nodiscard]] core::Size<core::bytes> size() const noexcept override
     {
         return sizeOf(bytes_.size());
     }
 
     /// Copies from the image, or nothing when broken.
-    // uses-cert: stamp GOLD 3752-236D-622D-5706
+    // uses-cert: stamp GOLD 3B0E-A1C9-DA3A-1182
     [[nodiscard]] radio::RadioResult<std::size_t> read(
         radio::ImageOffset offset,
         std::span<std::uint8_t> out) const override
@@ -320,7 +320,7 @@ public:
     }
 
     /// CRC of the bytes, off by one when corrupt.
-    // uses-cert: stamp GOLD 40B5-33AC-6610-E4C5
+    // uses-cert: stamp GOLD 581B-7C09-E0A6-8D0A
     [[nodiscard]] core::Crc32 expectedCrc() const noexcept override
     {
         radio::Crc32Accumulator crc;
@@ -335,7 +335,7 @@ private:
 };
 
 /// The fake clock, the journal and the chip that uses both.
-// uses-cert: stamp GOLD 0F48-CE5D-0975-A0F8
+// uses-cert: stamp GOLD 6FC2-D426-D3F5-0E0C
 struct Bench {
     /// Fake clock.
     FakeRadioTime time;
@@ -346,10 +346,10 @@ struct Bench {
 };
 
 /// The lines of the chip and the transport over them.
-// uses-cert: stamp GOLD 30D1-9E3D-FAEF-5911
+// uses-cert: stamp GOLD 6586-E6FB-30B4-0A6D
 struct Wires {
     /// Wires the fake chip of a bench.
-    // uses-cert: stamp GOLD DE4F-CA84-D753-B099
+    // uses-cert: stamp GOLD 723A-D8A7-FE18-F60E
     explicit Wires(Bench& bench) noexcept
         : pin(bench.journal),
           delay(bench.time, bench.journal),
@@ -369,7 +369,7 @@ struct Wires {
 };
 
 /// The three synthetic images.
-// uses-cert: stamp GOLD 42E9-3879-CF4D-70F4
+// uses-cert: stamp GOLD 5AB8-32EE-57A1-881B
 struct Images {
     /// ROM patch.
     FakeImage patch{kPatchSize};

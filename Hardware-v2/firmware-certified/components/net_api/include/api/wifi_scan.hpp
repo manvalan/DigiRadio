@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4D9D-985E-2F1D-5014
+// uses-cert: stamp-file GOLD 011C-D8B7-479E-3183
 /// @file
 /// Port to the search of the networks nearby.
 #pragma once
@@ -12,7 +12,7 @@
 namespace api {
 
 /// Looks for the networks nearby; it changes no configuration.
-// uses-cert: stamp GOLD 1E8B-7A29-173D-1DB1
+// uses-cert: stamp GOLD C99A-464C-355D-04F5
 class IWifiScan {
 public:
     /// Lets the concrete port release its resources.

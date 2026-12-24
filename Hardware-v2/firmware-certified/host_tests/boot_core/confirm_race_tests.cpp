@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 22D8-2E5F-3DC8-E79E
+// uses-cert: stamp-file GOLD 1E2D-F38A-07CF-8378
 /// @file
 /// Host test of the confirm cycle against the consent route on two threads:
 /// the image is never confirmed unless the consent read Granted still holds.
@@ -26,11 +26,11 @@ using test_time::at;
 
 /// Control whose confirmation lasts long enough to be raced, and which
 /// counts the confirmations made while the consent did not hold.
-// uses-cert: stamp GOLD 2BCC-4B51-1491-255A
+// uses-cert: stamp GOLD 4AD7-447D-8DF5-0E70
 class SlowControl final : public fakes::FakeBootControl {
 public:
     /// Watches the consent and the withdrawals answered by the route.
-    // uses-cert: stamp GOLD 7827-375D-FE40-11BA
+    // uses-cert: stamp GOLD C3F6-3325-65AD-C563
     SlowControl(fakes::CallLog& log, fakes::FakeConfirmation& conditions,
                 const std::atomic<std::size_t>& withdrawals) noexcept
         : fakes::FakeBootControl(log),
@@ -40,7 +40,7 @@ public:
     }
 
     /// Waits, then confirms; the image reads Valid from here on.
-    // uses-cert: stamp GOLD 88E0-4DE6-14A2-A2C8
+    // uses-cert: stamp GOLD AC8D-34B1-1A59-A5EB
     std::expected<void, boot::BootError> confirmRunning() override
     {
         const std::size_t before = withdrawals_;
@@ -55,11 +55,11 @@ public:
     }
 
     /// Confirmations asked.
-    // uses-cert: stamp GOLD 1ADB-F12F-38BD-288A
+    // uses-cert: stamp GOLD E32B-E61D-1945-EF75
     [[nodiscard]] std::size_t confirms() const noexcept { return confirms_; }
 
     /// Confirmations made without the consent they were decided on.
-    // uses-cert: stamp GOLD CBAD-4561-023B-CAB2
+    // uses-cert: stamp GOLD AF82-9B87-9BDF-809C
     [[nodiscard]] std::size_t broken() const noexcept { return broken_; }
 
 private:
@@ -70,11 +70,11 @@ private:
 };
 
 /// One matured board: its cycle on this thread, its consent route on another.
-// uses-cert: stamp GOLD 9562-87A5-8178-CACB
+// uses-cert: stamp GOLD 83B7-6675-4872-F7A0
 class RacedBoard {
 public:
     /// Every check passed and the analog domain on since the boot.
-    // uses-cert: stamp GOLD 3380-663A-F3A1-45EA
+    // uses-cert: stamp GOLD E8FA-284D-8295-F4E0
     RacedBoard()
     {
         boot::HealthReport report{};
@@ -90,7 +90,7 @@ public:
     }
 
     /// Steps until the image is confirmed, while the route is alternated.
-    // uses-cert: stamp GOLD 6330-E3C8-CE8D-0EB1
+    // uses-cert: stamp GOLD AB85-DD93-E9F7-3082
     void race()
     {
         std::jthread route{[this](std::stop_token stop) { alternate(stop); }};
@@ -101,7 +101,7 @@ public:
     }
 
     /// Confirmations made without the consent they were decided on.
-    // uses-cert: stamp GOLD 5EA1-DBFD-1A8E-9DC5
+    // uses-cert: stamp GOLD 3A35-76B8-0E7B-D519
     [[nodiscard]] std::size_t broken() const noexcept
     {
         return control_.broken();
@@ -109,7 +109,7 @@ public:
 
 private:
     /// Gives and takes back the consent until asked to stop.
-    // uses-cert: stamp GOLD 2E9A-D094-A6A0-735F
+    // uses-cert: stamp GOLD 217E-6C77-B119-5177
     void alternate(const std::stop_token& stop)
     {
         boot::ConsentEndpoint endpoint{conditions_.consent,
@@ -124,7 +124,7 @@ private:
     }
 
     /// The status of one POST on the consent route.
-    // uses-cert: stamp GOLD 1D76-79D8-A6AA-2183
+    // uses-cert: stamp GOLD C9E2-E90C-C8E3-80D2
     static boot::HttpStatus post(boot::ConsentEndpoint& endpoint,
                                  const char* body)
     {
@@ -150,7 +150,7 @@ private:
 
 /// A withdrawal that arrives during the confirmation step waits for its end:
 /// no confirmation is ever made against an answered withdrawal.
-// uses-cert: stamp GOLD 76C1-876D-6E36-CC52
+// uses-cert: stamp GOLD 9FE6-4F73-C06F-174C
 TEST(ConfirmRace, NoConfirmationWithoutTheConsentItWasDecidedOn)
 {
     for (std::size_t round = 0; round < boot_test::kRaceRounds; ++round) {

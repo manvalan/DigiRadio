@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 47FE-5A19-E92E-63B2
+// uses-cert: stamp-file GOLD 9AF4-B468-53C7-A57E
 /// @file
 /// The settings of the BT1058 and the choice of the command of its role.
 #pragma once
@@ -14,7 +14,7 @@
 namespace bt1058 {
 
 /// One setting: how to ask it, what it must be and how to write it.
-// uses-cert: stamp GOLD 6B61-DA0E-B470-A4EF
+// uses-cert: stamp GOLD 5F15-4889-EB3A-5633
 struct BtSetting {
     /// Key of its value line.
     std::string_view key;
@@ -31,7 +31,7 @@ enum class RestartUse { Available, Spent };
 
 /// The role commands of the firmware, tried one after the other while the
 /// module refuses them.
-// uses-cert: stamp GOLD 055C-C33C-8FFB-E7EA
+// uses-cert: stamp GOLD 292F-7834-CE8A-33CD
 class BtRoleSetting {
 public:
     /// Takes the commands of the firmware and starts from the first.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 475D-D162-F931-2966
+// uses-cert: stamp-file GOLD 502D-D21D-C1A9-A209
 /// @file
 /// Host tests of the debounced PWR_ALERT line.
 
@@ -20,13 +20,13 @@ constexpr core::PinLevel kLow = core::PinLevel::Low;
 constexpr core::PinLevel kHigh = core::PinLevel::High;
 
 /// An alert on a fake line that idles high.
-// uses-cert: stamp GOLD 66D6-6E6D-4AA1-7BAF
+// uses-cert: stamp GOLD CE9C-E4A9-1F55-EA4D
 struct AlertRig {
-    // uses-cert: stamp GOLD 2616-7327-A373-2A11
+    // uses-cert: stamp GOLD DEE5-8B66-3693-2963
     AlertRig() { pin.setInputLevel(core::PinLevel::High); }
 
     /// Samples with the line at the level.
-    // uses-cert: stamp GOLD 07CD-F3F5-EF21-0C33
+    // uses-cert: stamp GOLD C1A2-D1A0-EAB8-C229
     void at(core::PinLevel level, std::uint32_t nowMs)
     {
         pin.setInputLevel(level);
@@ -39,13 +39,13 @@ struct AlertRig {
 
 }  // namespace
 
-// uses-cert: stamp GOLD 6853-BFDF-DD83-CD78
+// uses-cert: stamp GOLD 9857-B24F-F74E-F063
 TEST(PowerAlert, UsesTheDebounceTime)
 {
     EXPECT_EQ(power::kAlertDebounce.value(), kExpectedDebounceMs);
 }
 
-// uses-cert: stamp GOLD 4394-9150-AD32-0777
+// uses-cert: stamp GOLD FC59-3FE0-0BDE-AFAA
 TEST(PowerAlert, IsUnknownBeforeTheFirstSample)
 {
     AlertRig rig;
@@ -53,7 +53,7 @@ TEST(PowerAlert, IsUnknownBeforeTheFirstSample)
     EXPECT_FALSE(rig.alert.active());
 }
 
-// uses-cert: stamp GOLD 2807-01FB-F8EF-3BE0
+// uses-cert: stamp GOLD ECD1-9171-A579-E73D
 TEST(PowerAlert, IgnoresAShortLowPulse)
 {
     AlertRig rig;
@@ -66,7 +66,7 @@ TEST(PowerAlert, IgnoresAShortLowPulse)
     EXPECT_EQ(rig.alert.state(), AlertState::Idle);
 }
 
-// uses-cert: stamp GOLD DF1D-BAEB-74B5-3A27
+// uses-cert: stamp GOLD 4A64-0707-CC37-AD42
 TEST(PowerAlert, IsActiveAfterAStableLow)
 {
     AlertRig rig;
@@ -77,7 +77,7 @@ TEST(PowerAlert, IsActiveAfterAStableLow)
     EXPECT_TRUE(rig.alert.active());
 }
 
-// uses-cert: stamp GOLD 593A-B62C-CBC5-33AC
+// uses-cert: stamp GOLD 63C4-96EF-5C89-7863
 TEST(PowerAlert, StaysUnknownWhileTheFirstLowIsNotStable)
 {
     AlertRig rig;
@@ -85,7 +85,7 @@ TEST(PowerAlert, StaysUnknownWhileTheFirstLowIsNotStable)
     EXPECT_EQ(rig.alert.state(), AlertState::Unknown);
 }
 
-// uses-cert: stamp GOLD D71B-A18A-FCD2-04BB
+// uses-cert: stamp GOLD CF1D-58FE-5D1F-FAF2
 TEST(PowerAlert, GoesIdleWhenTheLineIsBackHigh)
 {
     AlertRig rig;
@@ -95,7 +95,7 @@ TEST(PowerAlert, GoesIdleWhenTheLineIsBackHigh)
     EXPECT_EQ(rig.alert.state(), AlertState::Idle);
 }
 
-// uses-cert: stamp GOLD 3B42-6424-044C-24C1
+// uses-cert: stamp GOLD 4742-6C29-5236-3759
 TEST(PowerAlert, IsUnknownOnAReadErrorAndRestartsTheDebounce)
 {
     AlertRig rig;
@@ -107,7 +107,7 @@ TEST(PowerAlert, IsUnknownOnAReadErrorAndRestartsTheDebounce)
     EXPECT_EQ(rig.alert.state(), AlertState::Unknown);
 }
 
-// uses-cert: stamp GOLD B7EB-D3F4-A392-F287
+// uses-cert: stamp GOLD 9FBA-D227-97C0-39D5
 TEST(PowerAlert, MeasuresTheTimeAcrossAClockWrap)
 {
     AlertRig rig;

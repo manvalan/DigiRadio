@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 53C2-B3D8-E20A-F123
+// uses-cert: stamp-file GOLD 2AAC-2AAC-A817-BF4F
 /// @file
 /// A band programmed with stations: it answers tunes, seeks and their
 /// cancellation as the chip does.
@@ -16,7 +16,7 @@
 namespace radio_test {
 
 /// Signal of a programmed station.
-// uses-cert: stamp GOLD DAB6-1C3D-DB2C-A36D
+// uses-cert: stamp GOLD 829E-D9E2-DC55-6ADB
 struct BandStation {
     /// Strength, in dBuV.
     std::uint8_t rssi = kBandStrongRssi;
@@ -25,29 +25,29 @@ struct BandStation {
 };
 
 /// The stations of a fake FM band, in chip units of 10 kHz.
-// uses-cert: stamp GOLD 2A24-E120-EB05-5DA5
+// uses-cert: stamp GOLD 8177-11DA-DA0B-6E22
 class FakeBand {
 public:
     /// Puts a station on the air.
-    // uses-cert: stamp GOLD B415-E745-B31E-4FFA
+    // uses-cert: stamp GOLD 5022-D770-422B-1E96
     void air(std::uint16_t units, const BandStation& station = BandStation())
     {
         stations_[units] = station;
     }
 
     /// The seek from now on needs this many looks to end.
-    // uses-cert: stamp GOLD 33D6-0EEB-9E98-7483
+    // uses-cert: stamp GOLD C404-A8B0-C7DA-CC88
     void slowDown(std::size_t looks) noexcept { slow_ = looks; }
 
     /// The values written to AUDIO_MUTE, oldest first.
-    // uses-cert: stamp GOLD E86D-6212-691F-16EA
+    // uses-cert: stamp GOLD EEB1-BD83-F307-876B
     [[nodiscard]] const std::vector<std::uint8_t>& mutes() const noexcept
     {
         return mutes_;
     }
 
     /// Takes the command the chip was written.
-    // uses-cert: stamp GOLD F6A9-17AB-8C0D-AD63
+    // uses-cert: stamp GOLD 4215-5A04-D557-B2BA
     void note(std::span<const std::uint8_t> out)
     {
         if (isMute(out)) {
@@ -68,15 +68,15 @@ public:
     }
 
     /// The channel the chip is on.
-    // uses-cert: stamp GOLD A48A-FA15-3F45-F43A
+    // uses-cert: stamp GOLD 67F1-9D49-CC40-C2F9
     [[nodiscard]] std::uint16_t tuned() const noexcept { return tuned_; }
 
     /// The STC bit of the status of this look.
-    // uses-cert: stamp GOLD 7842-3D32-E5B8-2287
+    // uses-cert: stamp GOLD B8D1-CBDB-08C5-3C03
     [[nodiscard]] bool reachedStc() const noexcept { return pending_ == 0; }
 
     /// Writes the FM_RSQ_STATUS reply, then counts the look down.
-    // uses-cert: stamp GOLD 62D3-6D1B-DED9-0655
+    // uses-cert: stamp GOLD EF80-136D-A058-A4A9
     void answer(std::span<std::uint8_t> in)
     {
         if (in.size() >= kBandReplyBytes) {
@@ -91,7 +91,7 @@ public:
 
 private:
     /// Whether the command sets AUDIO_MUTE.
-    // uses-cert: stamp GOLD CEF2-3FB3-60FE-370F
+    // uses-cert: stamp GOLD C0B8-C1B3-9411-92D0
     [[nodiscard]] static bool isMute(std::span<const std::uint8_t> out)
     {
         return out.front() == kBandSetPropertyOp &&
@@ -100,7 +100,7 @@ private:
     }
 
     /// The fields after the status.
-    // uses-cert: stamp GOLD 6194-B1B9-FB9B-4EF8
+    // uses-cert: stamp GOLD FEF0-AC8F-035E-9831
     void describe(std::span<std::uint8_t> in) const
     {
         const auto found = stations_.find(tuned_);
@@ -117,7 +117,7 @@ private:
     }
 
     /// Moves to the next station in the way of the flags.
-    // uses-cert: stamp GOLD FE70-8B91-EC91-927F
+    // uses-cert: stamp GOLD 0CAA-C35E-E3AE-1520
     void seek(std::uint8_t flags)
     {
         pending_ = slow_;
@@ -130,7 +130,7 @@ private:
     }
 
     /// The next station above, or the end of the band.
-    // uses-cert: stamp GOLD E3B6-E1E4-7694-02BC
+    // uses-cert: stamp GOLD E5DA-D306-43C2-C829
     void climb(std::uint8_t flags)
     {
         const auto next = stations_.upper_bound(tuned_);
@@ -145,7 +145,7 @@ private:
     }
 
     /// The next station below, or the end of the band.
-    // uses-cert: stamp GOLD 2B9F-0741-3D51-FC44
+    // uses-cert: stamp GOLD 712D-B6A4-6190-1566
     void descend(std::uint8_t flags)
     {
         auto next = stations_.lower_bound(tuned_);

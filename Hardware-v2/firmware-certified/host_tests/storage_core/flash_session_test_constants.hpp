@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E388-E057-16F0-B9FB
+// uses-cert: stamp-file GOLD 2685-2056-1A59-6FE0
 /// @file
 /// Values of the tests of the write gate and the pad lock. This file holds
 /// values only.

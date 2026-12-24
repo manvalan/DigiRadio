@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A866-9965-5F73-7F4A
+// uses-cert: stamp-file GOLD 8379-F665-427E-4EDE
 /// @file
 /// A scan asked of the radio task, and the wait for its end.
 #pragma once
@@ -14,7 +14,7 @@
 namespace radio_api {
 
 /// What a scan call is given. All must outlive it.
-// uses-cert: stamp GOLD 305F-35C4-7FEF-4129
+// uses-cert: stamp GOLD CC7B-8285-F02A-B135
 struct ScanCallPorts {
     /// The way to the radio task.
     IRadioCommandQueue& queue;
@@ -28,7 +28,7 @@ struct ScanCallPorts {
 
 /// Runs one scan for a caller that waits for it. It reads only the
 /// published data while it waits.
-// uses-cert: stamp GOLD 4A5B-3CDD-6FBA-DC50
+// uses-cert: stamp GOLD FCB5-31EC-F9E3-6714
 class ScanCall {
 public:
     /// The collaborators must outlive the call.

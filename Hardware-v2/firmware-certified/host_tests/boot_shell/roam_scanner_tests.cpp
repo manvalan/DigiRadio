@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 415E-0D41-7AEA-D7F7
+// uses-cert: stamp-file GOLD 7583-CC8C-B4B6-81CC
 /// @file
 /// The scan of the roaming never waits past its time and never runs beside
 /// the one of the page.
@@ -17,7 +17,7 @@ namespace boot_shell_test {
 namespace {
 
 /// The two scanners over their fake radios and one turn.
-// uses-cert: stamp GOLD 0B12-94EB-89A5-7288
+// uses-cert: stamp GOLD 4E71-3A4C-4EF7-9A02
 class RoamScannerTest : public ::testing::Test {
 protected:
     boot_shell::ScanTurn turn_;
@@ -27,7 +27,7 @@ protected:
     setup_ap_shell::RadioScanner page_{pageApi_, turn_};
 };
 
-// uses-cert: stamp GOLD 748C-16EC-6D5F-C3CB
+// uses-cert: stamp GOLD 0A5A-3126-569A-87D7
 TEST_F(RoamScannerTest, readsTheNodesOfAScanDoneInTime)
 {
     const auto nodes = roaming_.scan(roam_test::kScanLimit);
@@ -37,7 +37,7 @@ TEST_F(RoamScannerTest, readsTheNodesOfAScanDoneInTime)
     EXPECT_EQ(api_.state.stops, 0);
 }
 
-// uses-cert: stamp GOLD 4AFD-C85C-7116-6CB6
+// uses-cert: stamp GOLD D0A9-737F-4D22-E7FA
 TEST_F(RoamScannerTest, stopsTheRadioAtTheDeadline)
 {
     api_.state.end = boot_shell::ScanProgress::Running;
@@ -50,7 +50,7 @@ TEST_F(RoamScannerTest, stopsTheRadioAtTheDeadline)
               roam_test::kPausesOfTheLimit + roam_test::kPausesOfTheDrain);
 }
 
-// uses-cert: stamp GOLD 6FFB-1F4C-AFCE-25F3
+// uses-cert: stamp GOLD 5082-511B-8A6D-9110
 TEST_F(RoamScannerTest, givesUpAScanTheRadioFailed)
 {
     api_.state.end = boot_shell::ScanProgress::Failed;
@@ -60,7 +60,7 @@ TEST_F(RoamScannerTest, givesUpAScanTheRadioFailed)
     EXPECT_EQ(api_.forgets(), 1);
 }
 
-// uses-cert: stamp GOLD EE41-B691-4FC2-D640
+// uses-cert: stamp GOLD 8938-5764-A0CD-8DE3
 TEST_F(RoamScannerTest, doesNotWaitForAScanThatDidNotStart)
 {
     api_.state.startCode = boot_shell::kEspErrWifiState;
@@ -69,7 +69,7 @@ TEST_F(RoamScannerTest, doesNotWaitForAScanThatDidNotStart)
     EXPECT_EQ(api_.state.pauses, 0);
 }
 
-// uses-cert: stamp GOLD 9C5D-9CB2-F026-6E2D
+// uses-cert: stamp GOLD B41A-92F9-E1AB-17F3
 TEST_F(RoamScannerTest, isBusyWhileThePageScans)
 {
     ASSERT_TRUE(turn_.tryTake().has_value());
@@ -79,7 +79,7 @@ TEST_F(RoamScannerTest, isBusyWhileThePageScans)
     turn_.release();
 }
 
-// uses-cert: stamp GOLD 44B6-C219-4031-689E
+// uses-cert: stamp GOLD 63F2-B8CD-ED90-EE0A
 TEST_F(RoamScannerTest, thePageIsBusyWhileTheRoamingScans)
 {
     std::optional<setup_ap::ScanError> seen;
@@ -91,7 +91,7 @@ TEST_F(RoamScannerTest, thePageIsBusyWhileTheRoamingScans)
     EXPECT_EQ(pageApi_.starts(), 0U);
 }
 
-// uses-cert: stamp GOLD 0E49-0B1C-CA89-E5B0
+// uses-cert: stamp GOLD 3011-3AA6-2CA7-E556
 TEST_F(RoamScannerTest, givesTheTurnBackWhenTheDrainExpires)
 {
     api_.state.end = boot_shell::ScanProgress::Running;
@@ -100,7 +100,7 @@ TEST_F(RoamScannerTest, givesTheTurnBackWhenTheDrainExpires)
 }
 
 /// The turn is held while a stopped scan has not announced its end.
-// uses-cert: stamp GOLD 6C80-CD2C-A7CA-B77F
+// uses-cert: stamp GOLD 690E-8B28-44A0-CA50
 TEST_F(RoamScannerTest, holdsTheTurnUntilTheStoppedScanEnds)
 {
     api_.state.end = boot_shell::ScanProgress::Running;
@@ -119,7 +119,7 @@ TEST_F(RoamScannerTest, holdsTheTurnUntilTheStoppedScanEnds)
 
 /// An end that arrives after the drain has expired belongs to the scan that
 /// was given up: the next one waits for its own.
-// uses-cert: stamp GOLD 75F7-45C0-AA7B-AE71
+// uses-cert: stamp GOLD 158D-6605-2FDC-4725
 TEST_F(RoamScannerTest, aLateEndDoesNotCloseTheNextScan)
 {
     api_.state.end = boot_shell::ScanProgress::Running;

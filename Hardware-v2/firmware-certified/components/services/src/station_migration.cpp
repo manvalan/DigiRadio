@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F44C-1187-F194-C849
+// uses-cert: stamp-file GOLD 9ECE-9882-9530-59CB
 /// @file
 /// The order of the migration: saved list first, legacy list only without.
 
@@ -11,7 +11,7 @@
 
 namespace svc {
 
-// uses-cert: stamp GOLD F702-98FB-9B37-1361
+// uses-cert: stamp GOLD B9B8-0074-DD80-9E40
 StationMigration::StationMigration(IKeyValueStore& store,
                                    const ILegacyStations& legacy,
                                    IStationLoad& target) noexcept
@@ -19,7 +19,7 @@ StationMigration::StationMigration(IKeyValueStore& store,
 {
 }
 
-// uses-cert: stamp GOLD 6C60-253C-D801-DC5F
+// uses-cert: stamp GOLD 8BAE-3A00-2148-34E0
 std::expected<void, StationLoadError> StationMigration::load()
 {
     const auto saved = store_.read(StoreKey::Stations);
@@ -30,19 +30,19 @@ std::expected<void, StationLoadError> StationMigration::load()
     return saved.error() == StoreError::TooLarge ? keepSaved() : retryLater();
 }
 
-// uses-cert: stamp GOLD 0D67-C3AA-2FEC-DFA2
+// uses-cert: stamp GOLD 901D-26C4-9B17-64C1
 StationListCondition StationMigration::condition() const
 {
     return target_.condition();
 }
 
-// uses-cert: stamp GOLD 2FC8-F7B1-BE31-0457
+// uses-cert: stamp GOLD D855-6F29-0C5A-76F1
 LegacyImportReport StationMigration::report() const
 {
     return {outcome_.load(), skipped_.load()};
 }
 
-// uses-cert: stamp GOLD 454C-4749-50A8-B6B8
+// uses-cert: stamp GOLD 8440-031B-A9FA-E1E5
 std::expected<void, StationLoadError> StationMigration::keepSaved()
 {
     if (outcome_ == LegacyMigration::Imported) {
@@ -51,7 +51,7 @@ std::expected<void, StationLoadError> StationMigration::keepSaved()
     return finish(LegacyMigration::NotNeeded);
 }
 
-// uses-cert: stamp GOLD 3149-107A-D1E0-B781
+// uses-cert: stamp GOLD 3B45-BAFC-14E9-F878
 std::expected<void, StationLoadError> StationMigration::importLegacy()
 {
     const auto text = legacy_.read();
@@ -67,7 +67,7 @@ std::expected<void, StationLoadError> StationMigration::importLegacy()
     return import ? save(*import) : finish(LegacyMigration::Broken);
 }
 
-// uses-cert: stamp GOLD 96CE-020A-13CF-4F13
+// uses-cert: stamp GOLD 5AAF-DA84-C631-E3AB
 std::expected<void, StationLoadError> StationMigration::save(
     const LegacyImport& import)
 {
@@ -79,7 +79,7 @@ std::expected<void, StationLoadError> StationMigration::save(
     return finish(LegacyMigration::Imported);
 }
 
-// uses-cert: stamp GOLD 09BA-FDDA-3980-499B
+// uses-cert: stamp GOLD AD63-1BFD-7B9D-8DEE
 std::expected<void, StationLoadError> StationMigration::finish(
     LegacyMigration outcome)
 {
@@ -87,7 +87,7 @@ std::expected<void, StationLoadError> StationMigration::finish(
     return target_.load();
 }
 
-// uses-cert: stamp GOLD 76E0-CD35-858E-2589
+// uses-cert: stamp GOLD 509F-0A2C-5DB1-27B4
 std::expected<void, StationLoadError> StationMigration::retryLater()
 {
     outcome_ = LegacyMigration::Retry;

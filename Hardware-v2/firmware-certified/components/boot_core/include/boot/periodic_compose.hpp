@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 024C-FA3C-AE4D-3581
+// uses-cert: stamp-file GOLD F16B-F1A1-14A0-7DE4
 /// @file
 /// Ways to run several periodic works from one task.
 #pragma once
@@ -16,7 +16,7 @@
 namespace boot {
 
 /// Runs two works one after the other on every tick, the first one first.
-// uses-cert: stamp GOLD 7773-99E8-11AC-A4A3
+// uses-cert: stamp GOLD 8F1E-6D72-CBE9-DBCE
 class PeriodicPair final : public core::IPeriodic {
 public:
     /// Uses the two works, which the caller keeps alive.
@@ -32,7 +32,7 @@ private:
 
 /// Passes a tick to its work at most once in every period. The first tick
 /// always goes through.
-// uses-cert: stamp GOLD C04F-168B-79E6-81A4
+// uses-cert: stamp GOLD 6100-C2C1-8792-A2D2
 class ThrottledPeriodic final : public core::IPeriodic {
 public:
     /// Uses the work, which the caller keeps alive, at the given period.
@@ -57,7 +57,7 @@ enum class PeriodicListError : std::uint8_t {
 
 /// Immutable, bounded list of works ticked one after the other, in the order
 /// given. It does not own them: they must outlive it and every copy of it.
-// uses-cert: stamp GOLD 40D3-6C0D-A359-7D5F
+// uses-cert: stamp GOLD B93D-BB34-4E8E-FC00
 class PeriodicList final : public core::IPeriodic {
 public:
     /// The list of the given works, or why they are refused. A list without

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6685-2D01-AD50-3E49
+// uses-cert: stamp-file GOLD 24F7-945F-ABD1-B5F2
 /// @file
 /// ESP-IDF implementation of the SRP math: esp_srp_gen_salt_verifier.
 /// Compiled for the target only.
@@ -12,7 +12,7 @@
 namespace ble_shell {
 
 /// Generates the SRP6a salt and verifier with the IDF library.
-// uses-cert: stamp GOLD 98B9-00B1-A5BB-53EC
+// uses-cert: stamp GOLD A0F3-F207-2136-164F
 class IdfSrpMath final : public ble_maint::ISrpMath {
 public:
     /// A fresh salt and the verifier of the password, for kSrpUsername.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2259-8164-D316-F481
+// uses-cert: stamp-file GOLD 7701-BC5F-2FC0-F09C
 /// @file
 /// The reset line of the chip with its boot mode line.
 #pragma once
@@ -11,7 +11,7 @@ namespace radio {
 /// RSTB that first holds SMODE low, which selects SPI, whenever the reset
 /// is released: the chip reads SMODE as it leaves reset. It drives the
 /// lines without asking the analog side: put it behind a GatedResetPin.
-// uses-cert: stamp GOLD 8B3C-7EEC-B4C7-1B3E
+// uses-cert: stamp GOLD BDCA-D366-DE19-9249
 class SmodeResetPin final : public platform::IGpioPin {
 public:
     /// Both must outlive this one.

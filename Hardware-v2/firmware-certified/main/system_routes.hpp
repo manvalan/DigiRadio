@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B0F7-5554-C43E-15B9
+// uses-cert: stamp-file GOLD 3AB5-4ADF-E6AA-E2C0
 /// @file
 /// Composition of the system routes of the API: the version, the Wi-Fi
 /// provisioning and scan, the legacy path of the safe image and the pages.
@@ -31,7 +31,7 @@ namespace firmware {
 struct ServicesParts;
 
 /// What the system routes take of the start; all outlive the API.
-// uses-cert: stamp GOLD 872B-93F7-C257-4084
+// uses-cert: stamp GOLD 6689-A3F1-AED3-7F03
 struct SystemSources {
     /// Digest, trial and site answer of the running image.
     const Confirmation& confirmation;
@@ -50,7 +50,7 @@ struct SystemSources {
 };
 
 /// What the version route reads of the board.
-// uses-cert: stamp GOLD A617-6D88-E10C-84F5
+// uses-cert: stamp GOLD 9120-8AB7-83E9-AECC
 struct VersionSources {
     /// Reads through the seams of the start.
     VersionSources(const ServicesParts& parts, const SystemSources& start);
@@ -72,7 +72,7 @@ struct VersionSources {
 };
 
 /// GET /api/system/version and what it reads.
-// uses-cert: stamp GOLD C8D2-469A-D49C-9162
+// uses-cert: stamp GOLD 7457-D21C-5D5E-BC5D
 struct VersionRoute {
     /// Builds the sources and the route over the gate.
     VersionRoute(const ServicesParts& parts, const SystemSources& start,
@@ -85,7 +85,7 @@ struct VersionRoute {
 };
 
 /// The Wi-Fi routes: provisioning, reset and the long scan.
-// uses-cert: stamp GOLD 42EB-CEA6-D646-BF4C
+// uses-cert: stamp GOLD D472-6A13-7ED6-2095
 struct WifiRoutes {
     /// Builds the routes over the production sink and the update state.
     WifiRoutes(const SystemSources& start, const api::ICommandGate& gate);
@@ -107,7 +107,7 @@ struct WifiRoutes {
 };
 
 /// The pages of the radio.
-// uses-cert: stamp GOLD 0202-F1EC-3C0B-32FD
+// uses-cert: stamp GOLD 955C-0855-21FA-1155
 struct PageRoutes {
     /// The root page follows the state published in the cell.
     explicit PageRoutes(const setup_ap::ApStateCell& apState) noexcept;
@@ -125,7 +125,7 @@ struct PageRoutes {
 };
 
 /// The system routes of the API.
-// uses-cert: stamp GOLD D8CF-6860-8DD1-8C8F
+// uses-cert: stamp GOLD 1990-9996-1737-B85B
 struct SystemRoutes {
     /// Builds the routes over what they take of the start.
     SystemRoutes(const ServicesParts& parts, const SystemSources& start,

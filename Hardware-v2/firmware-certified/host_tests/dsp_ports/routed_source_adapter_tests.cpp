@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E2F8-6725-C20D-3356
+// uses-cert: stamp-file GOLD 3D4E-5B04-679E-AF92
 /// @file
 /// Host tests of the routed source read from the published status. Also run
 /// under ThreadSanitizer.
@@ -21,10 +21,10 @@ using dsp_ports::RoutedInput;
 using svc::SourceError;
 
 /// An adapter over a status the test publishes.
-// uses-cert: stamp GOLD D971-DCDB-A2ED-9C8F
+// uses-cert: stamp GOLD 37BD-1B10-7806-3245
 struct RoutedBench {
     /// Publishes a running chip on this selector input.
-    // uses-cert: stamp GOLD 409E-E53E-678F-044F
+    // uses-cert: stamp GOLD 26B7-3D56-D3D6-FB5D
     void publish(SourceIndex input)
     {
         snapshot.publish({DspState::Running, std::nullopt,
@@ -32,7 +32,7 @@ struct RoutedBench {
     }
 
     /// Publishes a state whose audio is not known for this reason.
-    // uses-cert: stamp GOLD 0A68-5E8E-FB28-42C7
+    // uses-cert: stamp GOLD D65A-2EA4-C7DE-FA80
     void publish(DspState state, DspError why)
     {
         snapshot.publish({state, std::nullopt, std::unexpected(why)});
@@ -45,7 +45,7 @@ struct RoutedBench {
 };
 
 /// A selector index and the input it is for the services.
-// uses-cert: stamp GOLD 87AF-16A5-FDB0-925B
+// uses-cert: stamp GOLD 0B1E-B915-042D-8501
 struct Routed {
     SourceIndex index;
     RoutedInput input;
@@ -59,7 +59,7 @@ constexpr auto kRouted = std::to_array<Routed>({
 });
 
 /// A state without audio, its cause and what the services are told.
-// uses-cert: stamp GOLD 3200-5D39-A2C0-5B47
+// uses-cert: stamp GOLD 7F46-F52A-98FA-D581
 struct Unknown {
     DspState state;
     DspError why;
@@ -77,7 +77,7 @@ constexpr auto kUnknown = std::to_array<Unknown>({
 }  // namespace
 
 /// Each selector index names one input; FM and DAB share the tuner.
-// uses-cert: stamp GOLD C6B9-5BB3-C7D2-88B2
+// uses-cert: stamp GOLD B2B9-0521-44F1-031B
 TEST(RoutedSourceAdapter, NamesTheInputOfTheChip)
 {
     RoutedBench bench;
@@ -88,7 +88,7 @@ TEST(RoutedSourceAdapter, NamesTheInputOfTheChip)
 }
 
 /// Without a reading there is no input: a missing supply is told apart.
-// uses-cert: stamp GOLD 4301-F0E1-D012-EB88
+// uses-cert: stamp GOLD D8B4-2362-9AA2-3E2F
 TEST(RoutedSourceAdapter, TellsWhyTheInputIsNotKnown)
 {
     RoutedBench bench;
@@ -100,7 +100,7 @@ TEST(RoutedSourceAdapter, TellsWhyTheInputIsNotKnown)
 }
 
 /// Asking neither uses the bus nor commands the DSP task.
-// uses-cert: stamp GOLD 71C9-BB5D-39CC-F748
+// uses-cert: stamp GOLD C29E-D2F5-E673-F81C
 TEST(RoutedSourceAdapter, NeverTouchesTheBusOrTheMailbox)
 {
     dsp::test::TaskBench bench;
@@ -113,7 +113,7 @@ TEST(RoutedSourceAdapter, NeverTouchesTheBusOrTheMailbox)
 }
 
 /// Asked while the status is published, it always gives an input.
-// uses-cert: stamp GOLD 77A2-2724-F9F9-189F
+// uses-cert: stamp GOLD A6B0-92D8-7DFC-C60D
 TEST(RoutedSourceAdapter, IsSafeWhileTheStatusChanges)
 {
     RoutedBench bench;

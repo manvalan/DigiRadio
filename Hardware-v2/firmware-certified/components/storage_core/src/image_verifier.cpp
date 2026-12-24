@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FFEF-66AF-941A-1D8F
+// uses-cert: stamp-file GOLD C0B1-2A61-4A20-6380
 /// @file
 /// Chunked read and CRC comparison of a stored image.
 #include "storage/image_verifier.hpp"
@@ -14,7 +14,7 @@ namespace storage {
 namespace {
 
 /// Whether the reader filled the whole buffer from the offset.
-// uses-cert: stamp GOLD 7AC0-CE86-9AA6-14C2
+// uses-cert: stamp GOLD 7D34-A6FB-3B68-232F
 bool readWhole(IBlockReader& reader, std::uint32_t offset,
                std::span<std::uint8_t> buffer)
 {
@@ -23,7 +23,7 @@ bool readWhole(IBlockReader& reader, std::uint32_t offset,
 }
 
 /// CRC of the first size bytes, or nothing when any of them was not read.
-// uses-cert: stamp GOLD 8CCC-E69E-7FCD-C1CF
+// uses-cert: stamp GOLD 1D67-7A1F-9BE9-CA1A
 std::optional<std::uint32_t> crcOfStored(IBlockReader& reader,
                                          std::uint32_t size)
 {
@@ -43,7 +43,7 @@ std::optional<std::uint32_t> crcOfStored(IBlockReader& reader,
 
 }  // namespace
 
-// uses-cert: stamp GOLD D89C-71B7-817B-B1A6
+// uses-cert: stamp GOLD 6951-D4AB-407E-5F2E
 ImageVerdict verifyImage(IBlockReader& reader,
                          const ImageExpectation& expected)
 {

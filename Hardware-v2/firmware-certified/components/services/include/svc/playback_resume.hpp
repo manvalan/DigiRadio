@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DE12-A429-4D48-62F4
+// uses-cert: stamp-file GOLD 555B-60A9-C85F-8A78
 /// @file
 /// Brings volume, source and station back at every switch-on of the analog
 /// supply.
@@ -25,7 +25,7 @@ enum class ResumeError : std::uint8_t { Volume, Source, Tune };
 
 /// Everything the restore reads and drives. It can neither switch the
 /// analog supply nor record a choice.
-// uses-cert: stamp GOLD C6E0-0DEA-D3C4-9945
+// uses-cert: stamp GOLD 12AD-C388-216C-5101
 struct ResumePorts {
     const IPlaybackView& view;
     IVolume& volume;
@@ -38,7 +38,7 @@ struct ResumePorts {
 /// Applies the start-up volume, then lets the source unmute, starts the
 /// climb back to the saved volume and tunes. While volume or source fail,
 /// the station is still tuned once: the radio does not wait for the DSP.
-// uses-cert: stamp GOLD 3910-2795-1F5C-8242
+// uses-cert: stamp GOLD A205-217A-246C-3020
 class PlaybackResume final : public IResumeStatus {
 public:
     /// The ports must outlive this.

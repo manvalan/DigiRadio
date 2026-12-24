@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EF44-155D-1B58-6657
+// uses-cert: stamp-file GOLD 997C-8986-A7D2-2CF0
 /// @file
 /// Seam of the SNTP client of the board.
 #pragma once
@@ -21,7 +21,7 @@ enum class SntpError : std::uint8_t { StartFailed };
 enum class NtpDhcpMode : std::uint8_t { PreferDhcp };
 
 /// What the client is started with.
-// uses-cert: stamp GOLD 7C39-8464-C066-B781
+// uses-cert: stamp GOLD 8981-D534-2B07-2124
 struct SntpSettings {
     /// The fixed servers, in the order they are asked.
     std::array<NtpServerName, kNtpFixedServers> fixed;
@@ -33,7 +33,7 @@ struct SntpSettings {
 };
 
 /// Receives what the server said, on the task of the client.
-// uses-cert: stamp GOLD D716-2AAA-46A6-04F4
+// uses-cert: stamp GOLD 3B31-4585-9036-8440
 class ISntpListener {
 public:
     /// Lets the concrete listener release its resources.
@@ -47,7 +47,7 @@ public:
 };
 
 /// The SNTP client: after a start it keeps asking the server by itself.
-// uses-cert: stamp GOLD B2D8-D85C-177B-083A
+// uses-cert: stamp GOLD 3151-6052-B765-4361
 class ISntpApi {
 public:
     /// Lets the concrete client release its resources.

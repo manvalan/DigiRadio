@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0BF5-1F03-74B1-2734
+// uses-cert: stamp-file GOLD CF01-F16C-C0DF-B757
 /// @file
 /// Host tests of the measure command.
 
@@ -16,14 +16,14 @@ using radio_test::proposalOf;
 using radio_test::station;
 
 /// The command that tunes FM for the rig to listen.
-// uses-cert: stamp GOLD 1897-2ECA-06A2-3F84
+// uses-cert: stamp GOLD C23C-6963-77DB-0CAA
 radio::RadioCommand listenToFm()
 {
     return radio::command::TuneFm{station(radio_test::kMidKhz)};
 }
 
 /// The command that tunes DAB.
-// uses-cert: stamp GOLD E160-9296-5502-A801
+// uses-cert: stamp GOLD 7964-D0A8-AAA3-FCA4
 radio::RadioCommand listenToDab()
 {
     return radio::command::TuneDab{
@@ -31,7 +31,7 @@ radio::RadioCommand listenToDab()
 }
 
 /// A second station with that many steps.
-// uses-cert: stamp GOLD C901-E23C-2A09-7EEF
+// uses-cert: stamp GOLD 7128-66BD-004B-54F7
 radio::CommandStatus measureTwo(CalibrationRig& rig, std::int8_t steps)
 {
     rig.chip.replies().hearStation(radio_test::kSecondStationUnits, steps);
@@ -41,7 +41,7 @@ radio::CommandStatus measureTwo(CalibrationRig& rig, std::int8_t steps)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 4ADA-D986-1B63-4468
+// uses-cert: stamp GOLD BAC2-3AD1-1ADE-8B72
 TEST(CrystalMeasure, ProposesWithoutStoringOrChangingAnything)
 {
     CalibrationRig rig;
@@ -58,7 +58,7 @@ TEST(CrystalMeasure, ProposesWithoutStoringOrChangingAnything)
     EXPECT_EQ(status.health.chip.run, radio::ChipRun::NotBooted);
 }
 
-// uses-cert: stamp GOLD 746F-9510-2168-C183
+// uses-cert: stamp GOLD 1930-95E6-0607-2412
 TEST(CrystalMeasure, WithTheAnalogSideOffTouchesNothing)
 {
     CalibrationRig rig;
@@ -68,7 +68,7 @@ TEST(CrystalMeasure, WithTheAnalogSideOffTouchesNothing)
     EXPECT_EQ(rig.chip.transfers(), 0);
 }
 
-// uses-cert: stamp GOLD 760C-41EF-5298-6278
+// uses-cert: stamp GOLD 8050-EF23-A790-B893
 TEST(CrystalMeasure, RefusesToInterruptUnlessAsked)
 {
     CalibrationRig rig;
@@ -79,7 +79,7 @@ TEST(CrystalMeasure, RefusesToInterruptUnlessAsked)
     EXPECT_EQ(rig.chip.transfers(), before);
 }
 
-// uses-cert: stamp GOLD 028A-4282-ED2C-652E
+// uses-cert: stamp GOLD 7511-EFB2-4FEF-883B
 TEST(CrystalMeasure, GivesTheFmStationBack)
 {
     CalibrationRig rig;
@@ -90,7 +90,7 @@ TEST(CrystalMeasure, GivesTheFmStationBack)
     EXPECT_EQ(status.health.chip.run, radio::ChipRun::Booted);
 }
 
-// uses-cert: stamp GOLD 734A-CD86-39C0-E4C9
+// uses-cert: stamp GOLD 5986-A5E8-CA2D-D6FB
 TEST(CrystalMeasure, GivesTheDabServiceBack)
 {
     CalibrationRig rig;
@@ -108,7 +108,7 @@ TEST(CrystalMeasure, GivesTheDabServiceBack)
     EXPECT_EQ(rig.opcodes().back(), radio_test::kSeenStart);
 }
 
-// uses-cert: stamp GOLD 0A18-1E0F-07EF-E989
+// uses-cert: stamp GOLD 2837-6C9C-E918-828F
 TEST(CrystalMeasure, UsesTheMeanOfTwoStationsThatAgree)
 {
     CalibrationRig rig;
@@ -118,7 +118,7 @@ TEST(CrystalMeasure, UsesTheMeanOfTwoStationsThatAgree)
     EXPECT_EQ(proposal.measured.value(), radio_test::kTwoStationPpm);
 }
 
-// uses-cert: stamp GOLD FC33-C14B-64C1-76C1
+// uses-cert: stamp GOLD A0C0-67C4-7AB4-BFE6
 TEST(CrystalMeasure, RefusesTwoStationsThatDisagree)
 {
     CalibrationRig rig;
@@ -126,7 +126,7 @@ TEST(CrystalMeasure, RefusesTwoStationsThatDisagree)
     EXPECT_EQ(errorOf(status), radio::XtalError::StationsDisagree);
 }
 
-// uses-cert: stamp GOLD 7241-D6CD-6829-D000
+// uses-cert: stamp GOLD C39D-3161-3473-EC2C
 TEST(CrystalMeasure, RefusesAWeakStation)
 {
     CalibrationRig rig;
@@ -137,7 +137,7 @@ TEST(CrystalMeasure, RefusesAWeakStation)
     EXPECT_EQ(errorOf(status), radio::XtalError::WeakSignal);
 }
 
-// uses-cert: stamp GOLD BE27-A599-9294-6615
+// uses-cert: stamp GOLD 9AC6-1F33-3BED-E8E6
 TEST(CrystalMeasure, TellsATuneThatNeverEnds)
 {
     CalibrationRig rig;
@@ -146,7 +146,7 @@ TEST(CrystalMeasure, TellsATuneThatNeverEnds)
     EXPECT_EQ(errorOf(status), radio::XtalError::TuneFailed);
 }
 
-// uses-cert: stamp GOLD C87F-B79E-9EF3-38DC
+// uses-cert: stamp GOLD 1664-E426-F8CB-BE51
 TEST(CrystalMeasure, TellsAChipThatDoesNotBoot)
 {
     CalibrationRig rig;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A90F-F3CD-BDFC-0D5E
+// uses-cert: stamp-file GOLD 88D1-C50A-5B70-3C12
 /// @file
 /// The decisions of FM following.
 #pragma once
@@ -14,7 +14,7 @@
 namespace radio {
 
 /// One measure of a frequency.
-// uses-cert: stamp GOLD DBC9-578F-07E4-190F
+// uses-cert: stamp GOLD 2586-3E7E-2723-3163
 struct FmProbe {
     FmFrequency frequency;
     SignalStrength rssi{};
@@ -29,7 +29,7 @@ struct FmProbe {
     const FmFollowLimits& limits) noexcept;
 
 /// When an FM station is weak enough to search.
-// uses-cert: stamp GOLD 6EBA-F1E0-7181-32C8
+// uses-cert: stamp GOLD F6AC-9CDD-42C4-C55C
 class FmFollowPolicy {
 public:
     explicit FmFollowPolicy(const FmFollowLimits& limits) noexcept;

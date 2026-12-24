@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5388-656D-F18C-CBD5
+// uses-cert: stamp-file GOLD EBAD-0730-BD08-B389
 /// @file
 /// Numbers of the RDS tests.
 #pragma once

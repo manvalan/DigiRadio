@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FA77-B7AF-6993-1638
+// uses-cert: stamp-file GOLD EFC3-0433-5C48-45F7
 /// @file
 /// Host tests of the recovery of U3, pin by pin and frame by frame.
 
@@ -26,7 +26,7 @@ const Events kSafeSequence{
     "cs 1",   "wait 10",   "cs 0",      "out 99",   "cs 1",    "wait 100",
     "cs 0",   "out ab",    "cs 1",      "wait 50"};
 
-// uses-cert: stamp GOLD 4938-5B4C-21E7-20E1
+// uses-cert: stamp GOLD 21D8-5C23-B2C2-77E8
 TEST(U3Recovery, RunsTheSequenceOfTheSafeFirmware)
 {
     FakeU3BitBang pins;
@@ -34,7 +34,7 @@ TEST(U3Recovery, RunsTheSequenceOfTheSafeFirmware)
     EXPECT_EQ(pins.events, kSafeSequence);
 }
 
-// uses-cert: stamp GOLD 8421-1D44-70AF-77D2
+// uses-cert: stamp GOLD C90D-A8F7-4C29-0F89
 TEST(U3Recovery, DrivesDoHighOnlyAroundTheFfFfFrame)
 {
     FakeU3BitBang pins;
@@ -47,7 +47,7 @@ TEST(U3Recovery, DrivesDoHighOnlyAroundTheFfFfFrame)
     EXPECT_EQ(std::ranges::count(pins.events, "drive 1"), 1);
 }
 
-// uses-cert: stamp GOLD 1D5E-0A80-4277-B331
+// uses-cert: stamp GOLD 9BE9-E342-F4FF-2DC0
 TEST(U3Recovery, ReportsDoWithEachPull)
 {
     FakeU3BitBang pins;
@@ -59,7 +59,7 @@ TEST(U3Recovery, ReportsDoWithEachPull)
     EXPECT_EQ(idle->pulledUp, PinLevel::Low);
 }
 
-// uses-cert: stamp GOLD F0FD-524E-AB02-437A
+// uses-cert: stamp GOLD C56E-10E1-E00E-0140
 TEST(U3Recovery, PadsThatCannotBeClaimedSendNothing)
 {
     FakeU3BitBang pins;

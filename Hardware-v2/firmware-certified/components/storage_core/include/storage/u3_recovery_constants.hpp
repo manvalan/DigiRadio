@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D0A0-87EE-2D8A-1CC8
+// uses-cert: stamp-file GOLD 46A8-535D-D3A5-CE22
 /// @file
 /// Frames and waits of the recovery of U3, as the safe firmware sends them
 /// (safe_mode.cpp, checkExtFlash). This file holds values only.
@@ -13,7 +13,7 @@
 namespace storage {
 
 /// One command of one byte and the wait that follows it.
-// uses-cert: stamp GOLD 972C-57DA-844C-4F7F
+// uses-cert: stamp GOLD 09BE-0D18-6CAC-9500
 struct U3Command {
     /// Its opcode.
     std::uint8_t opcode;

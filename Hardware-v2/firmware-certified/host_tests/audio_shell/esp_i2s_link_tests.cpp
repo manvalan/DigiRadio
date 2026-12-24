@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DD98-CF10-169E-56DE
+// uses-cert: stamp-file GOLD DA0C-7864-FB8E-5661
 /// @file
 /// Host tests of the opening and closing of the ESP-IDF I2S link.
 
@@ -18,7 +18,7 @@ using aio_shell_test::kIdfFailCode;
 using Calls = std::vector<std::string>;
 
 /// Opens a link whose named step fails and returns what was called.
-// uses-cert: stamp GOLD 7E80-7D29-6532-8608
+// uses-cert: stamp GOLD 39ED-41EB-E92D-16D1
 Calls callsWhenFailing(const std::string& step)
 {
     FakeEspI2sChannelApi api;
@@ -32,7 +32,7 @@ Calls callsWhenFailing(const std::string& step)
 
 }  // namespace
 
-// uses-cert: stamp GOLD A7F7-A46A-019E-7144
+// uses-cert: stamp GOLD C4A7-2ECB-74FD-87CF
 TEST(EspI2sLink, OpenCreatesSetsUpAndEnablesBothChannels)
 {
     FakeEspI2sChannelApi api;
@@ -44,13 +44,13 @@ TEST(EspI2sLink, OpenCreatesSetsUpAndEnablesBothChannels)
     EXPECT_EQ(api.config, aio::I2sLinkConfig::forBoard());
 }
 
-// uses-cert: stamp GOLD D613-A259-567A-99A2
+// uses-cert: stamp GOLD D1BA-2658-3F94-6EEC
 TEST(EspI2sLink, AFailedCreationHasNothingToDelete)
 {
     EXPECT_EQ(callsWhenFailing("new"), Calls{"new"});
 }
 
-// uses-cert: stamp GOLD 9FA8-FC29-77D7-8E15
+// uses-cert: stamp GOLD 492E-1E71-1F4B-C1C2
 TEST(EspI2sLink, AFailedSetUpDeletesBothChannels)
 {
     EXPECT_EQ(
@@ -61,7 +61,7 @@ TEST(EspI2sLink, AFailedSetUpDeletesBothChannels)
         (Calls{"new", "init tx", "init rx", "delete tx", "delete rx"}));
 }
 
-// uses-cert: stamp GOLD D7F6-1F02-287A-8465
+// uses-cert: stamp GOLD 5197-5FBD-C6DE-6730
 TEST(EspI2sLink, AFailedFirstEnableDisablesNothing)
 {
     EXPECT_EQ(
@@ -71,7 +71,7 @@ TEST(EspI2sLink, AFailedFirstEnableDisablesNothing)
             "delete rx"}));
 }
 
-// uses-cert: stamp GOLD 60C1-E85D-4D65-97D1
+// uses-cert: stamp GOLD 9A61-90B9-0C2E-DB56
 TEST(EspI2sLink, AFailedSecondEnableStopsTheFirstChannel)
 {
     EXPECT_EQ(
@@ -81,7 +81,7 @@ TEST(EspI2sLink, AFailedSecondEnableStopsTheFirstChannel)
             "disable tx", "delete tx", "delete rx"}));
 }
 
-// uses-cert: stamp GOLD 3BE9-C096-D7A5-80AE
+// uses-cert: stamp GOLD 4A66-BC0A-6307-3E39
 TEST(EspI2sLink, ASecondOpenFailsWithoutASecondChannel)
 {
     FakeEspI2sChannelApi api;
@@ -94,7 +94,7 @@ TEST(EspI2sLink, ASecondOpenFailsWithoutASecondChannel)
     EXPECT_TRUE(api.calls.empty());
 }
 
-// uses-cert: stamp GOLD 1323-D673-8C9B-B145
+// uses-cert: stamp GOLD CD7E-5B99-7D87-9BA0
 TEST(EspI2sLink, CloseStopsAndDeletesBothChannels)
 {
     FakeEspI2sChannelApi api;
@@ -107,7 +107,7 @@ TEST(EspI2sLink, CloseStopsAndDeletesBothChannels)
         (Calls{"disable tx", "disable rx", "delete tx", "delete rx"}));
 }
 
-// uses-cert: stamp GOLD 74AC-1BAE-7356-66F7
+// uses-cert: stamp GOLD 54DE-F58B-7472-E316
 TEST(EspI2sLink, CloseWithoutAChannelCallsNothing)
 {
     FakeEspI2sChannelApi api;
@@ -116,7 +116,7 @@ TEST(EspI2sLink, CloseWithoutAChannelCallsNothing)
     EXPECT_TRUE(api.calls.empty());
 }
 
-// uses-cert: stamp GOLD 687A-3AC0-2B61-88BA
+// uses-cert: stamp GOLD 7FEA-B3CC-9C5A-6BBA
 TEST(EspI2sLink, OpensAgainAfterClose)
 {
     FakeEspI2sChannelApi api;

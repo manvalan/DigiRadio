@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C9A0-0677-F0A5-231A
+// uses-cert: stamp-file GOLD 872C-CA3F-8694-CED2
 /// @file
 /// ILittleFsApi over esp_littlefs on the block device of U3. Target only.
 
@@ -18,7 +18,7 @@ namespace storage_shell {
 namespace {
 
 /// The byte of the block device at an offset of U3.
-// uses-cert: stamp GOLD 5129-E148-5BAB-40CD
+// uses-cert: stamp GOLD 538B-25B5-B552-E6AE
 std::uint64_t deviceAddress(core::FlashOffset at)
 {
     return static_cast<std::uint64_t>(
@@ -27,14 +27,14 @@ std::uint64_t deviceAddress(core::FlashOffset at)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 2AE2-C898-70F5-7BE1
+// uses-cert: stamp GOLD 0790-FCB6-8486-5CE6
 platform::PlatformResult<core::FlashRegion> IdfLittleFsBlockdevApi::extent(
     const storage::PartitionHandle& partition) const
 {
     return ours(partition).transform([] { return storage::kU3FsRegion; });
 }
 
-// uses-cert: stamp GOLD 3AD7-E839-D8E4-B63A
+// uses-cert: stamp GOLD DFA9-5427-ADB4-EEB6
 platform::PlatformStatus IdfLittleFsBlockdevApi::read(
     const storage::PartitionHandle& partition, core::FlashOffset at,
     std::span<std::uint8_t> out) const
@@ -43,7 +43,7 @@ platform::PlatformStatus IdfLittleFsBlockdevApi::read(
         [&] { return ops_.read(deviceAddress(at), out); });
 }
 
-// uses-cert: stamp GOLD A021-FB55-C23A-0257
+// uses-cert: stamp GOLD 68E9-108E-4F05-F320
 platform::PlatformStatus IdfLittleFsBlockdevApi::erase(
     const storage::PartitionHandle& partition, const core::FlashRegion& block)
 {
@@ -53,7 +53,7 @@ platform::PlatformStatus IdfLittleFsBlockdevApi::erase(
     });
 }
 
-// uses-cert: stamp GOLD 10A1-3A09-FB78-390A
+// uses-cert: stamp GOLD B166-C1AA-AB3B-17D0
 platform::PlatformStatus IdfLittleFsBlockdevApi::formatEmpty(
     const storage::PartitionHandle& partition)
 {
@@ -62,7 +62,7 @@ platform::PlatformStatus IdfLittleFsBlockdevApi::formatEmpty(
     });
 }
 
-// uses-cert: stamp GOLD 42F3-89A6-1242-9E95
+// uses-cert: stamp GOLD FD13-5FB1-DD0A-168A
 platform::PlatformStatus IdfLittleFsBlockdevApi::mount(
     const storage::PartitionHandle& partition)
 {
@@ -75,7 +75,7 @@ platform::PlatformStatus IdfLittleFsBlockdevApi::mount(
     });
 }
 
-// uses-cert: stamp GOLD 6296-5A05-D6A9-8EAF
+// uses-cert: stamp GOLD 99B8-ACA8-7EC7-7478
 platform::PlatformStatus IdfLittleFsBlockdevApi::unmount(
     const storage::PartitionHandle& partition)
 {
@@ -85,7 +85,7 @@ platform::PlatformStatus IdfLittleFsBlockdevApi::unmount(
     });
 }
 
-// uses-cert: stamp GOLD F637-569A-461A-B1B5
+// uses-cert: stamp GOLD 13C2-32AE-2EEF-4648
 platform::PlatformResult<storage::FsUsage> IdfLittleFsBlockdevApi::usage(
     const storage::PartitionHandle& partition) const
 {
@@ -107,7 +107,7 @@ platform::PlatformResult<storage::FsUsage> IdfLittleFsBlockdevApi::usage(
     return *usage;
 }
 
-// uses-cert: stamp GOLD 64B6-6095-158D-4FCA
+// uses-cert: stamp GOLD 167C-C2E5-F9D5-489E
 platform::PlatformStatus IdfLittleFsBlockdevApi::ours(
     const storage::PartitionHandle& partition) const
 {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C502-0A6E-4D3D-DDDC
+// uses-cert: stamp-file GOLD 4847-FA90-181E-AAEB
 /// @file
 /// Status, ID, let the pads go.
 #include "storage/u3_reader.hpp"
@@ -16,7 +16,7 @@ namespace storage {
 namespace {
 
 /// The byte of a command; whatever the value, it is one of the two.
-// uses-cert: stamp GOLD 002C-7134-4A96-21DF
+// uses-cert: stamp GOLD 6D47-5E8F-3895-1086
 std::uint8_t opcodeOf(U3ReadCommand command) noexcept
 {
     return command == U3ReadCommand::JedecId ? kOpReadJedecId
@@ -25,7 +25,7 @@ std::uint8_t opcodeOf(U3ReadCommand command) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD ACC8-A19A-43CF-F0CA
+// uses-cert: stamp GOLD 2C1C-8630-F6F6-28B3
 void readU3Frame(IU3ReadPins& pins, U3ReadCommand command,
                  std::span<std::uint8_t> reply)
 {
@@ -37,7 +37,7 @@ void readU3Frame(IU3ReadPins& pins, U3ReadCommand command,
     pins.setCs(core::PinLevel::High);
 }
 
-// uses-cert: stamp GOLD 68C1-90C9-6304-DEDE
+// uses-cert: stamp GOLD 9D1C-60EB-44BF-7283
 U3Look U3BitBangReader::look()
 {
     const auto idle = recoverU3(pins_);
@@ -53,7 +53,7 @@ U3Look U3BitBangReader::look()
     return found;
 }
 
-// uses-cert: stamp GOLD A623-7CC9-22DC-CF3B
+// uses-cert: stamp GOLD 4460-9E6B-ABD1-CB98
 platform::PlatformResult<JedecId> U3BitBangReader::readId()
 {
     if (const auto claimed = pins_.claim(); !claimed) {
@@ -66,7 +66,7 @@ platform::PlatformResult<JedecId> U3BitBangReader::readId()
     return seen.id;
 }
 
-// uses-cert: stamp GOLD 49CB-F4BD-0C8C-866F
+// uses-cert: stamp GOLD F76E-9537-DD39-FC01
 U3BitBangReader::Sample U3BitBangReader::sample()
 {
     std::array<std::uint8_t, 1> status{};
@@ -77,7 +77,7 @@ U3BitBangReader::Sample U3BitBangReader::sample()
     return {status.front(), parseJedecId(id)};
 }
 
-// uses-cert: stamp GOLD EE84-7D0B-6642-7A5C
+// uses-cert: stamp GOLD 830F-DA3E-E7D4-D7B0
 U3Look U3BitBangReader::judged(const Sample& seen)
 {
     const FlashPart part = identify(seen.id);

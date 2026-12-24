@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 852A-F4EE-A294-30FB
+// uses-cert: stamp-file GOLD EB1D-2098-E877-47E6
 /// @file
 /// A value that is always inside its range.
 #pragma once
@@ -27,12 +27,12 @@ void fixedValueIsOutOfRange() noexcept;
 }  // namespace detail
 
 /// A Value within [Range::kMin, Range::kMax], both included.
-// uses-cert: stamp GOLD 2CEB-A316-C1A8-BC5B
+// uses-cert: stamp GOLD 567D-9837-4CB7-7208
 template <typename Value, typename Range>
 class Bounded {
 public:
     /// The checked value, or the side of the range it falls out of.
-    // uses-cert: stamp GOLD 78D8-CA2E-A9AA-A9BF
+    // uses-cert: stamp GOLD 0D19-88EC-903E-ECFF
     [[nodiscard]] static constexpr std::expected<Bounded, RangeError> make(
         Value value) noexcept
     {
@@ -46,7 +46,7 @@ public:
     }
 
     /// A constant: out of range is a compile error.
-    // uses-cert: stamp GOLD 95A5-1697-300A-64B6
+    // uses-cert: stamp GOLD 86F9-B4B9-4D49-C7E6
     [[nodiscard]] static consteval Bounded fixed(Value value)
     {
         if (value < Range::kMin || Range::kMax < value) {
@@ -56,7 +56,7 @@ public:
     }
 
     /// The value held.
-    // uses-cert: stamp GOLD 5FEE-93B6-54B6-8297
+    // uses-cert: stamp GOLD E446-572F-8410-7DE5
     [[nodiscard]] constexpr Value value() const noexcept { return value_; }
 
     /// Same value.
@@ -68,7 +68,7 @@ public:
         const Bounded &) const noexcept = default;
 
 private:
-    // uses-cert: stamp GOLD EC18-F1AF-BD7A-8BAD
+    // uses-cert: stamp GOLD BF18-71E1-3ED0-E30B
     constexpr explicit Bounded(Value value) noexcept : value_(value) {}
 
     Value value_;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A628-4610-7DD4-D89D
+// uses-cert: stamp-file GOLD 968C-FC47-CFB6-2706
 // Writes the pages of the radio that are built from several files:
 // update.html from src/ and setup.html from setup/. Each one is the
 // page.html of its folder with its scripts inlined, in one self-contained
@@ -37,24 +37,24 @@ const pages = {
 };
 const mark = "/* SCRIPTS */\n";
 
-// uses-cert: stamp GOLD A838-6652-5679-7A60
+// uses-cert: stamp GOLD E341-6F6E-FF30-0D08
 const read = (folder, name) =>
   fs.readFileSync(path.join(__dirname, folder, name), "utf8");
 
-// uses-cert: stamp GOLD 5F8A-A947-870F-A511
+// uses-cert: stamp GOLD 1ECF-4AD9-2B1B-BAE3
 function build(page) {
   const { folder, scripts } = pages[page];
   // The certification stamps stay in the sources: the page does not need
   // them, and a new stamp does not change the served file.
-  // uses-cert: stamp GOLD F09F-5882-1F62-DDE2
+  // uses-cert: stamp GOLD 794E-90E6-596E-B46C
   const code = scripts.map((name) => read(folder, name)).join("")
     .replace(/^[ \t]*\/\/ uses-cert: stamp.*\n/gm, "");
   // A function, so that "$" in the code is not a replacement pattern.
-  // uses-cert: stamp GOLD 290B-F9B1-B7EA-9703
+  // uses-cert: stamp GOLD 5CE1-2BEB-8A1E-49C3
   return read(folder, "page.html").replace(mark, () => code);
 }
 
-// uses-cert: stamp GOLD E8B9-C16A-07EE-4108
+// uses-cert: stamp GOLD 7E80-785A-B457-5C17
 function write(page) {
   fs.writeFileSync(path.join(__dirname, pages[page].output), build(page));
 }

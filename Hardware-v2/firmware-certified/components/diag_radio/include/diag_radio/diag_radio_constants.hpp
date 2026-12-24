@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 172A-18CA-C36C-018D
+// uses-cert: stamp-file GOLD CEBA-C4A2-8AE5-8A16
 /// @file
 /// Words of the readings of the radio and of the image store. Values only.
 #pragma once

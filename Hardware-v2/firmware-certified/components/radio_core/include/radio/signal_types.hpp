@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D1E9-0A8B-2970-CE77
+// uses-cert: stamp-file GOLD F640-AA34-570D-D01D
 /// @file
 /// Typed values of a measure of the tuner, FM or DAB.
 #pragma once
@@ -8,7 +8,7 @@
 namespace radio {
 
 /// Signal strength as the chip measures it.
-// uses-cert: stamp GOLD E8E3-88BA-62EF-52B9
+// uses-cert: stamp GOLD 9878-F9A5-E510-1E27
 struct SignalStrength {
     /// In dBuV.
     std::int8_t dbuv{0};

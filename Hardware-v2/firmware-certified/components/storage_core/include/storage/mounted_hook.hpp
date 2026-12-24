@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 085C-4E5A-2691-2C42
+// uses-cert: stamp-file GOLD 9899-3B32-29CC-418D
 /// @file
 /// The work that other components do on the files once per boot, on the fs
 /// task, once the volume is mounted.
@@ -13,7 +13,7 @@ namespace storage {
 
 /// What a component does once the volume is mounted, such as copying an
 /// internal image to U3. It runs on the fs task, the only writer of U3.
-// uses-cert: stamp GOLD C0F8-77E6-1452-9424
+// uses-cert: stamp GOLD 1631-D513-38EF-246E
 class IMountedHook {
 public:
     /// Implementations are released through this interface.
@@ -29,7 +29,7 @@ protected:
 };
 
 /// The files that a hook is given.
-// uses-cert: stamp GOLD ECAA-EA44-CB2E-0F8B
+// uses-cert: stamp GOLD F0E2-6B78-3936-F77E
 struct HookFiles {
     /// The stream writer.
     IFileWriter& writer;
@@ -39,11 +39,11 @@ struct HookFiles {
 
 /// Runs a hook once, at the first tick that finds the volume mounted. A
 /// boot whose volume never mounts never runs it.
-// uses-cert: stamp GOLD 4E80-F865-4A46-096F
+// uses-cert: stamp GOLD 9C88-FDAC-ED4A-DBE9
 class MountedHookRunner final : public core::IPeriodic {
 public:
     /// All must outlive the runner.
-    // uses-cert: stamp GOLD 9C1B-3365-3D9E-F8DC
+    // uses-cert: stamp GOLD A35D-D324-9B62-A8D3
     MountedHookRunner(const FsAccess& access, IMountedHook& hook,
                       const HookFiles& files) noexcept
         : access_{access}, hook_{hook}, files_{files}

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D82A-1FEF-6216-E4E9
+// uses-cert: stamp-file GOLD AB65-4676-FBEF-0C32
 /// @file
 /// IFlashAttach for the block device of U3.
 
@@ -6,7 +6,7 @@
 
 namespace storage_shell {
 
-// uses-cert: stamp GOLD 30F3-3DF6-B705-EE13
+// uses-cert: stamp GOLD 8B25-55E2-E771-5703
 platform::PlatformResult<storage::PartitionHandle> BitBangFlashAttach::attach(
     const storage::JedecId& probed)
 {

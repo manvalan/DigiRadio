@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C765-71F3-3324-51C8
+// uses-cert: stamp-file GOLD A28E-E109-751E-8FFA
 /// @file
 /// Host tests of the lookup in a flat JSON object.
 
@@ -18,7 +18,7 @@ const std::vector<ble_maint::JsonField> kFields = {{"first", "one"},
 }  // namespace
 
 /// The value of a key that is there is found.
-// uses-cert: stamp GOLD 0DF0-EB3F-4F79-70DD
+// uses-cert: stamp GOLD 1A75-905B-22BD-D93F
 TEST(FlatJson, FindsTheValueOfAKey)
 {
     const std::string* value = ble_maint::findValue(kFields, "second");
@@ -27,7 +27,7 @@ TEST(FlatJson, FindsTheValueOfAKey)
 }
 
 /// A key that is not there gives no value.
-// uses-cert: stamp GOLD F225-825F-0331-B854
+// uses-cert: stamp GOLD DAB0-2F07-E54F-CD4F
 TEST(FlatJson, GivesNothingForAMissingKey)
 {
     EXPECT_EQ(ble_maint::findValue(kFields, "third"), nullptr);

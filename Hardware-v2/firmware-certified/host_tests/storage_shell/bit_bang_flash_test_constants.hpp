@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CCBE-C7A9-1240-398D
+// uses-cert: stamp-file GOLD 62E9-41C2-AB9F-20C7
 /// @file
 /// Values of the tests of the hand-driven transport of U3. This file holds
 /// values only.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D52C-64F9-EDAC-4BE8
+// uses-cert: stamp-file GOLD 2CFE-C10C-7908-5C24
 /// @file
 /// Header of a transfer on the ADAU1452 SPI slave port.
 #pragma once

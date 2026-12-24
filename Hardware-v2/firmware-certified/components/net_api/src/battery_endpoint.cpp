@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 335F-606F-F814-DD5F
+// uses-cert: stamp-file GOLD 29E0-A301-FBF4-41BB
 /// @file
 /// The battery route: gate, one command through the dispatcher, answer.
 
@@ -11,7 +11,7 @@
 
 namespace api {
 
-// uses-cert: stamp GOLD 12E2-7B2A-6C02-9D39
+// uses-cert: stamp GOLD 6F1A-1B15-8D28-9B07
 boot::HttpResponse BatteryFittedEndpoint::handle(
     const boot::HttpRequest& request)
 {

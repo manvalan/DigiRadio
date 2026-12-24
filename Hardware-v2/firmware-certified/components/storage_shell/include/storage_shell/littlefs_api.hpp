@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 33D4-7A16-58C9-0EBE
+// uses-cert: stamp-file GOLD 69F9-F457-E23F-A97A
 /// @file
 /// Seam over the ESP-IDF calls on the filesystem partition of U3.
 #pragma once
@@ -14,7 +14,7 @@
 namespace storage_shell {
 
 /// LittleFS and the flash below it, on one registered partition.
-// uses-cert: stamp GOLD 76B8-7518-B785-68D0
+// uses-cert: stamp GOLD 4155-79D6-6923-76D5
 class ILittleFsApi {
 public:
     /// Implementations are released through this interface.

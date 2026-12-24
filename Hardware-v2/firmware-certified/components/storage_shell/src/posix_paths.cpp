@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 15D2-53C9-D1F0-4913
+// uses-cert: stamp-file GOLD 7244-7216-3799-22B6
 /// @file
 /// Paths of the files of the volume.
 #include "storage_shell/posix_paths.hpp"
@@ -7,13 +7,13 @@
 
 namespace storage_shell {
 
-// uses-cert: stamp GOLD E6A6-5ED6-8E42-97A9
+// uses-cert: stamp GOLD 2535-5D74-9048-8F68
 std::string pathIn(const std::string& root, const storage::FileName& name)
 {
     return root + '/' + name.text();
 }
 
-// uses-cert: stamp GOLD 839D-ECA9-78FB-BD3C
+// uses-cert: stamp GOLD 9431-4875-46B9-E2AA
 std::string tempPathIn(const std::string& root,
                        const storage::FileName& name)
 {

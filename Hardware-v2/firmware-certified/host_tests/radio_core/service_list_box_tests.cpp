@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9FB4-DD97-FC67-0691
+// uses-cert: stamp-file GOLD 1276-EC62-16C1-DD1C
 /// @file
 /// Host tests of the published list of services.
 
@@ -10,14 +10,14 @@
 
 namespace {
 
-// uses-cert: stamp GOLD 2A5E-0ACE-7E76-C0A4
+// uses-cert: stamp GOLD 6F3B-1B24-D0E5-E191
 TEST(ServiceListBox, HoldsNothingUntilPublished)
 {
     const radio::ServiceListBox box;
     EXPECT_FALSE(box.catalog().has_value());
 }
 
-// uses-cert: stamp GOLD C22E-7009-0347-4AA0
+// uses-cert: stamp GOLD A2E0-B8BA-08BA-08C5
 TEST(ServiceListBox, HandsOutTheLastListAndWithdrawsIt)
 {
     radio::ServiceListBox box;

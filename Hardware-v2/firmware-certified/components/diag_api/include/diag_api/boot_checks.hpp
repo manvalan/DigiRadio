@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DCFF-0788-9009-EFE2
+// uses-cert: stamp-file GOLD E102-1108-D21A-14D2
 /// @file
 /// The checks of the boot self-test as GET /api/diag reports them.
 #pragma once

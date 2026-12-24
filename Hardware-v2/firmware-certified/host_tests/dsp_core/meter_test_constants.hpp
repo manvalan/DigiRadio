@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 880D-5D49-A0A0-56CD
+// uses-cert: stamp-file GOLD 072B-954E-3929-8C6C
 /// @file
 /// Words and levels of the meter tests. Values only.
 #pragma once

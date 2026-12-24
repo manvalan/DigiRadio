@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6D92-B766-00A3-C75D
+// uses-cert: stamp-file GOLD 2EF8-CE28-92D9-6A5A
 /// @file
 /// ESP-IDF implementation of the NVS text seam.
 #pragma once
@@ -8,7 +8,7 @@
 namespace boot_shell {
 
 /// Forwards the store of a text to ESP-IDF. Compiled for the target only.
-// uses-cert: stamp GOLD E09B-8E0B-2979-0D03
+// uses-cert: stamp GOLD 57FE-D737-C4F3-FA54
 class IdfNvsTextWriter final : public IEspNvsTextWriter {
 public:
     /// Stores the text under the key, not yet committed.

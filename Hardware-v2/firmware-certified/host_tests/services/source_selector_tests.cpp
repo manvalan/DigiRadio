@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 43E9-60C3-9BA9-6F7C
+// uses-cert: stamp-file GOLD D86E-1E3E-DB0B-3752
 /// @file
 /// Tests of the source selection on fake ports.
 #include <gtest/gtest.h>
@@ -26,14 +26,14 @@ using svc_test::kSwitchWithRewrite;
 using svc_test::kWholeSwitch;
 using svc_test::SourceSelectorFixture;
 
-// uses-cert: stamp GOLD BBD2-27D7-4F79-9BDB
+// uses-cert: stamp GOLD E0F4-6D55-8DA7-627C
 TEST_F(SourceSelectorFixture, StartsOnTheInitialSourceWithoutCalls)
 {
     EXPECT_EQ(selector_.current(), AudioSource::Fm);
     EXPECT_TRUE(log_.empty());
 }
 
-// uses-cert: stamp GOLD 0C4F-8288-D542-372E
+// uses-cert: stamp GOLD 9075-25F3-5105-96BC
 TEST_F(SourceSelectorFixture, RefusesWithoutCallsWhileAnalogIsOff)
 {
     analog_.on = false;
@@ -44,7 +44,7 @@ TEST_F(SourceSelectorFixture, RefusesWithoutCallsWhileAnalogIsOff)
     EXPECT_TRUE(log_.empty());
 }
 
-// uses-cert: stamp GOLD 9558-7DBC-6A05-995D
+// uses-cert: stamp GOLD 85AB-E330-041B-3B65
 TEST_F(SourceSelectorFixture, SwitchesMutedWithOneWaitBeforeTheRoute)
 {
     routeInitialSource();
@@ -56,7 +56,7 @@ TEST_F(SourceSelectorFixture, SwitchesMutedWithOneWaitBeforeTheRoute)
     EXPECT_EQ(selector_.current(), AudioSource::Dab);
 }
 
-// uses-cert: stamp GOLD 4CFD-D7A8-8C6F-342D
+// uses-cert: stamp GOLD 09DD-3D5E-A916-7E3D
 TEST_F(SourceSelectorFixture, SameSourceSucceedsWithoutCalls)
 {
     routeInitialSource();
@@ -66,7 +66,7 @@ TEST_F(SourceSelectorFixture, SameSourceSucceedsWithoutCalls)
 
 /// A failed mute may have half silenced the output: it is reopened at once
 /// and the route is not touched.
-// uses-cert: stamp GOLD 45D2-2C01-3D1C-5C4F
+// uses-cert: stamp GOLD A4D3-212D-5172-187A
 TEST_F(SourceSelectorFixture, FailedMuteReopensAtOnceWithoutRouting)
 {
     routeInitialSource();
@@ -81,7 +81,7 @@ TEST_F(SourceSelectorFixture, FailedMuteReopensAtOnceWithoutRouting)
     EXPECT_TRUE(log_.empty());
 }
 
-// uses-cert: stamp GOLD 9C29-2D70-D178-BA4C
+// uses-cert: stamp GOLD 6389-26AC-23DC-99F8
 TEST_F(SourceSelectorFixture, FailedRouteUnmutesAndKeepsTheSource)
 {
     routeInitialSource();
@@ -95,7 +95,7 @@ TEST_F(SourceSelectorFixture, FailedRouteUnmutesAndKeepsTheSource)
     EXPECT_EQ(selector_.current(), AudioSource::Fm);
 }
 
-// uses-cert: stamp GOLD F78B-F584-617D-DE9C
+// uses-cert: stamp GOLD 17C0-B25B-B0EE-76C1
 TEST_F(SourceSelectorFixture, FailedUnmuteStillRecordsTheNewSource)
 {
     mute_.unmuteAnswer = std::unexpected(SourceError::UnmuteFailed);
@@ -107,7 +107,7 @@ TEST_F(SourceSelectorFixture, FailedUnmuteStillRecordsTheNewSource)
 
 /// After a failed unmute, selecting the same source again retries the
 /// unmute, so the radio does not stay silent (Verifica PR 59, B1).
-// uses-cert: stamp GOLD 192B-F725-A1B4-F369
+// uses-cert: stamp GOLD 913F-ADA0-C62D-BCC6
 TEST_F(SourceSelectorFixture, SameSourceRetriesAFailedUnmute)
 {
     mute_.unmuteAnswer = std::unexpected(SourceError::UnmuteFailed);
@@ -124,7 +124,7 @@ TEST_F(SourceSelectorFixture, SameSourceRetriesAFailedUnmute)
 
 /// When mute and unmute both fail, the next selection of the same source
 /// tries to unmute again.
-// uses-cert: stamp GOLD 90A6-BABA-9E54-C502
+// uses-cert: stamp GOLD 2118-A872-84F4-D21D
 TEST_F(SourceSelectorFixture, SameSourceUnmutesWhenTheReopeningFailed)
 {
     routeInitialSource();
@@ -140,7 +140,7 @@ TEST_F(SourceSelectorFixture, SameSourceUnmutesWhenTheReopeningFailed)
 }
 
 /// The initial source was never routed: selecting it routes it.
-// uses-cert: stamp GOLD 9CA5-6BC4-7363-B2FA
+// uses-cert: stamp GOLD DD7F-9073-1F39-2A5B
 TEST_F(SourceSelectorFixture, SelectingTheUnroutedSourceRoutesIt)
 {
     EXPECT_TRUE(selector_.select(AudioSource::Fm).has_value());
@@ -148,7 +148,7 @@ TEST_F(SourceSelectorFixture, SelectingTheUnroutedSourceRoutesIt)
 }
 
 /// Sync makes no call while the analog supply is off.
-// uses-cert: stamp GOLD 7411-9F56-4992-6F83
+// uses-cert: stamp GOLD 7A3F-B83B-411A-71C1
 TEST_F(SourceSelectorFixture, SyncWaitsForTheAnalogSupply)
 {
     analog_.on = false;
@@ -161,7 +161,7 @@ TEST_F(SourceSelectorFixture, SyncWaitsForTheAnalogSupply)
 }
 
 /// A routed source is not routed again until the next power-on.
-// uses-cert: stamp GOLD BCBC-5675-4309-906A
+// uses-cert: stamp GOLD 24DE-CF69-2725-77C4
 TEST_F(SourceSelectorFixture, SyncRoutesOncePerPowerOn)
 {
     routeInitialSource();
@@ -174,7 +174,7 @@ TEST_F(SourceSelectorFixture, SyncRoutesOncePerPowerOn)
 }
 
 /// Only a change of epoch matters, also towards one seen before.
-// uses-cert: stamp GOLD 64A1-6126-FF92-BEFD
+// uses-cert: stamp GOLD 2542-D529-1F90-1A93
 TEST_F(SourceSelectorFixture, SyncSeesAnyOtherEpoch)
 {
     routeInitialSource();
@@ -186,7 +186,7 @@ TEST_F(SourceSelectorFixture, SyncSeesAnyOtherEpoch)
 
 /// When neither route can be written the output is reopened all the same,
 /// and sync tries again.
-// uses-cert: stamp GOLD 5F5F-66C4-232A-6D7E
+// uses-cert: stamp GOLD EA03-86B1-3FED-1DD0
 TEST_F(SourceSelectorFixture, SyncRetriesWhenBothRoutesFailed)
 {
     routeInitialSource();
@@ -202,7 +202,7 @@ TEST_F(SourceSelectorFixture, SyncRetriesWhenBothRoutesFailed)
 }
 
 /// Sync retries only the unmute of an output left muted.
-// uses-cert: stamp GOLD 0E5F-A53E-6F19-F2D2
+// uses-cert: stamp GOLD B206-CC04-2687-6F43
 TEST_F(SourceSelectorFixture, SyncRetriesAFailedUnmute)
 {
     mute_.unmuteAnswer = std::unexpected(SourceError::UnmuteFailed);
@@ -215,7 +215,7 @@ TEST_F(SourceSelectorFixture, SyncRetriesAFailedUnmute)
 }
 
 /// The BT1058 is an output: Bluetooth cannot be listened to.
-// uses-cert: stamp GOLD 097F-58F7-F088-7CFA
+// uses-cert: stamp GOLD E562-C596-EB78-F240
 TEST_F(SourceSelectorFixture, BluetoothIsUnavailableWithoutCalls)
 {
     EXPECT_EQ(selector_.select(AudioSource::Bluetooth),
@@ -228,7 +228,7 @@ TEST_F(SourceSelectorFixture, BluetoothIsUnavailableWithoutCalls)
 }
 
 /// A selector cannot start on a source that cannot be selected.
-// uses-cert: stamp GOLD D90B-F96F-7586-1406
+// uses-cert: stamp GOLD DC30-D0B1-5514-A93C
 TEST_F(SourceSelectorFixture, AnUnavailableInitialSourceBecomesFm)
 {
     svc::SourceSelector selector{ports(), AudioSource::Bluetooth};
@@ -238,7 +238,7 @@ TEST_F(SourceSelectorFixture, AnUnavailableInitialSourceBecomesFm)
 }
 
 /// The beep is a source like the others, but it is not a radio.
-// uses-cert: stamp GOLD B40E-36B2-C014-1E7B
+// uses-cert: stamp GOLD 51F4-40B8-DB43-0EBF
 TEST_F(SourceSelectorFixture, TheBeepLeavesTheLastRadio)
 {
     routeInitialSource();
@@ -249,7 +249,7 @@ TEST_F(SourceSelectorFixture, TheBeepLeavesTheLastRadio)
 }
 
 /// The last radio is the band last selected with success.
-// uses-cert: stamp GOLD 2D60-931C-1EA6-3411
+// uses-cert: stamp GOLD D575-0050-5963-764C
 TEST_F(SourceSelectorFixture, TheLastRadioFollowsFmAndDabOnly)
 {
     EXPECT_TRUE(selector_.select(AudioSource::Dab).has_value());
@@ -261,7 +261,7 @@ TEST_F(SourceSelectorFixture, TheLastRadioFollowsFmAndDabOnly)
 }
 
 /// The initial radio is the last radio; otherwise FM is.
-// uses-cert: stamp GOLD EBE5-D865-006D-A93F
+// uses-cert: stamp GOLD FBC9-EBBE-64F8-F098
 TEST_F(SourceSelectorFixture, TheLastRadioStartsFromTheInitialSource)
 {
     EXPECT_EQ((svc::SourceSelector{ports(), AudioSource::Dab}.lastRadio()),
@@ -271,7 +271,7 @@ TEST_F(SourceSelectorFixture, TheLastRadioStartsFromTheInitialSource)
 }
 
 /// The beep is never a stored source: a blob that holds it is refused.
-// uses-cert: stamp GOLD 17A1-7554-77BD-1CB5
+// uses-cert: stamp GOLD CA62-220D-EA5C-F297
 TEST(SourceSelectorStoredState, RefusesAStoredBeep)
 {
     const auto state = svc::PlaybackState::create(
@@ -282,7 +282,7 @@ TEST(SourceSelectorStoredState, RefusesAStoredBeep)
 
 /// After a power-on the chosen volume, capped, is written before the sound
 /// comes back.
-// uses-cert: stamp GOLD 4177-CDE5-215D-4C6B
+// uses-cert: stamp GOLD B926-578E-329D-F2B8
 TEST_F(SourceSelectorFixture, ReapplyCapsTheVolumeBeforeTheUnmute)
 {
     routeInitialSource();
@@ -296,7 +296,7 @@ TEST_F(SourceSelectorFixture, ReapplyCapsTheVolumeBeforeTheUnmute)
 }
 
 /// A volume below the ceiling is written as it is.
-// uses-cert: stamp GOLD F0A0-377B-97C9-2C24
+// uses-cert: stamp GOLD B92D-92ED-519B-F631
 TEST_F(SourceSelectorFixture, ReapplyKeepsASoftVolume)
 {
     chosen_.db = svc_test::kSoftVolumeDb;
@@ -307,7 +307,7 @@ TEST_F(SourceSelectorFixture, ReapplyKeepsASoftVolume)
 }
 
 /// Without the start-up volume the output stays muted until sync gets it.
-// uses-cert: stamp GOLD 0326-48EE-CB6C-82CF
+// uses-cert: stamp GOLD 13B5-51C8-0B9F-4DD4
 TEST_F(SourceSelectorFixture, AFailedVolumeNeverUnmutes)
 {
     volume_.answer = std::unexpected(svc::VolumeError::NotReady);
@@ -322,7 +322,7 @@ TEST_F(SourceSelectorFixture, AFailedVolumeNeverUnmutes)
 }
 
 /// A failed mute does not reopen an output whose volume is still to set.
-// uses-cert: stamp GOLD 4EFE-82DA-0480-7EBA
+// uses-cert: stamp GOLD 141B-8CBD-EB3F-CC5A
 TEST_F(SourceSelectorFixture, AFailedMuteStaysShutWhileTheVolumeIsDue)
 {
     mute_.muteAnswer = std::unexpected(SourceError::MuteFailed);
@@ -332,7 +332,7 @@ TEST_F(SourceSelectorFixture, AFailedMuteStaysShutWhileTheVolumeIsDue)
 }
 
 /// Reapply needs the analog supply.
-// uses-cert: stamp GOLD 5705-1670-9C55-993C
+// uses-cert: stamp GOLD DFD9-78C0-58C3-ABCE
 TEST_F(SourceSelectorFixture, ReapplyRefusesWhileAnalogIsOff)
 {
     analog_.on = false;
@@ -342,7 +342,7 @@ TEST_F(SourceSelectorFixture, ReapplyRefusesWhileAnalogIsOff)
 }
 
 /// Standby mutes once, however many times it is asked.
-// uses-cert: stamp GOLD 9A9D-AEEE-F2E4-EB4D
+// uses-cert: stamp GOLD E22D-2214-5CD5-BE6D
 TEST_F(SourceSelectorFixture, EnteringStandbyTwiceMutesOnce)
 {
     routeInitialSource();
@@ -353,7 +353,7 @@ TEST_F(SourceSelectorFixture, EnteringStandbyTwiceMutesOnce)
 }
 
 /// In standby the route changes but the output stays shut until leave.
-// uses-cert: stamp GOLD D509-C140-5CCC-2B3E
+// uses-cert: stamp GOLD 7E39-4C55-BE72-A3FF
 TEST_F(SourceSelectorFixture, NothingUnmutesInStandbyUntilLeave)
 {
     routeInitialSource();
@@ -371,7 +371,7 @@ TEST_F(SourceSelectorFixture, NothingUnmutesInStandbyUntilLeave)
 }
 
 /// A refused route in standby does not reopen the output either.
-// uses-cert: stamp GOLD 0F3F-D08F-BB08-C7B3
+// uses-cert: stamp GOLD B284-2E7A-BD01-E66E
 TEST_F(SourceSelectorFixture, ARefusedRouteInStandbyStaysShut)
 {
     routeInitialSource();
@@ -387,7 +387,7 @@ TEST_F(SourceSelectorFixture, ARefusedRouteInStandbyStaysShut)
 }
 
 /// Standby needs the analog supply.
-// uses-cert: stamp GOLD B3CD-D5A4-1284-2849
+// uses-cert: stamp GOLD 6A56-068A-4301-8E17
 TEST_F(SourceSelectorFixture, StandbyRefusesWhileAnalogIsOff)
 {
     analog_.on = false;
@@ -397,7 +397,7 @@ TEST_F(SourceSelectorFixture, StandbyRefusesWhileAnalogIsOff)
 }
 
 /// A failed mute leaves the radio out of standby and audible.
-// uses-cert: stamp GOLD D61E-E02E-B836-789B
+// uses-cert: stamp GOLD 9357-655B-9556-30D0
 TEST_F(SourceSelectorFixture, AFailedMuteDoesNotEnterStandby)
 {
     routeInitialSource();
@@ -411,7 +411,7 @@ TEST_F(SourceSelectorFixture, AFailedMuteDoesNotEnterStandby)
 }
 
 /// An unmute that fails on leave is retried.
-// uses-cert: stamp GOLD 308B-EC63-222E-1CB3
+// uses-cert: stamp GOLD FEB4-20E0-DA4E-E661
 TEST_F(SourceSelectorFixture, LeaveReportsAFailedUnmuteAndSyncRetries)
 {
     routeInitialSource();
@@ -428,7 +428,7 @@ TEST_F(SourceSelectorFixture, LeaveReportsAFailedUnmuteAndSyncRetries)
 
 /// Leaving with the supply off calls nothing; the source is routed again
 /// when the supply is back.
-// uses-cert: stamp GOLD 3928-4AF5-363A-3203
+// uses-cert: stamp GOLD D632-ACCE-9521-F4DC
 TEST_F(SourceSelectorFixture, LeaveWithAnalogOffRoutesAgainLater)
 {
     routeInitialSource();
@@ -444,7 +444,7 @@ TEST_F(SourceSelectorFixture, LeaveWithAnalogOffRoutesAgainLater)
 }
 
 /// A new power-on ends standby: the radio comes back audible.
-// uses-cert: stamp GOLD 43CE-045D-56B0-9435
+// uses-cert: stamp GOLD A0B5-AA2B-EA5F-053D
 TEST_F(SourceSelectorFixture, ANewPowerOnEndsStandby)
 {
     routeInitialSource();

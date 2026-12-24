@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 18EE-4BA0-5083-41A5
+// uses-cert: stamp-file GOLD 5F79-7B92-4A97-A3FE
 /// @file
 /// Tests of the AT lines and of the device name of the BT1058.
 #include <gtest/gtest.h>
@@ -20,7 +20,7 @@ using bt1058::NameSuffix;
 constexpr char kGoodName[] = "DigiRadio";
 
 /// Name that the tests know is valid.
-// uses-cert: stamp GOLD E565-6F37-7A84-512B
+// uses-cert: stamp GOLD 24F6-FF31-7710-CC2F
 bt1058::BtDeviceName goodName()
 {
     return *bt1058::BtDeviceName::create(kGoodName);
@@ -29,7 +29,7 @@ bt1058::BtDeviceName goodName()
 }  // namespace
 
 /// Each command is the exact line the module expects, ended by CR LF.
-// uses-cert: stamp GOLD 5CEE-9B58-B874-961D
+// uses-cert: stamp GOLD 790B-7E13-CD10-AB81
 TEST(BtAtLineTest, EachCommandIsItsExactLine)
 {
     EXPECT_EQ(bt1058::atLine(BtAtCommand::Ping), "AT\r\n");
@@ -54,7 +54,7 @@ TEST(BtAtLineTest, EachCommandIsItsExactLine)
 }
 
 /// Every line ends with exactly one CR LF, so that one send is one command.
-// uses-cert: stamp GOLD 849F-13B9-43BF-23AD
+// uses-cert: stamp GOLD 7039-B86E-0B83-BDB8
 TEST(BtAtLineTest, EveryLineHasExactlyOneEnd)
 {
     for (int index = 0; index <= static_cast<int>(BtAtCommand::Reboot);
@@ -69,7 +69,7 @@ TEST(BtAtLineTest, EveryLineHasExactlyOneEnd)
 
 /// The name line carries the name and says whether the module adds the end
 /// of its address.
-// uses-cert: stamp GOLD FFC7-FC9F-5043-C386
+// uses-cert: stamp GOLD B5EE-B69E-63E4-2D38
 TEST(BtAtLineTest, NameLineCarriesTheNameAndTheSuffixChoice)
 {
     EXPECT_EQ(bt1058::nameSetLine(goodName(), NameSuffix::None),
@@ -79,7 +79,7 @@ TEST(BtAtLineTest, NameLineCarriesTheNameAndTheSuffixChoice)
 }
 
 /// A name of one byte and one of the longest size are valid.
-// uses-cert: stamp GOLD 9985-A81A-9843-A46C
+// uses-cert: stamp GOLD 2983-2F57-CAC3-EFA2
 TEST(BtDeviceNameTest, AcceptsTheShortestAndTheLongestName)
 {
     EXPECT_TRUE(bt1058::BtDeviceName::create("A").has_value());
@@ -89,7 +89,7 @@ TEST(BtDeviceNameTest, AcceptsTheShortestAndTheLongestName)
 }
 
 /// An empty name and one byte too many are refused, each with its reason.
-// uses-cert: stamp GOLD 68E9-02D8-112B-9154
+// uses-cert: stamp GOLD D242-9FF3-5923-C020
 TEST(BtDeviceNameTest, RefusesAnEmptyAndAnOverlongName)
 {
     EXPECT_EQ(bt1058::BtDeviceName::create("").error(), BtNameError::Empty);
@@ -101,7 +101,7 @@ TEST(BtDeviceNameTest, RefusesAnEmptyAndAnOverlongName)
 
 /// A comma, a CR or LF, a control byte and a byte above ASCII are refused:
 /// none can end up in a line as a second argument or a second command.
-// uses-cert: stamp GOLD 5A93-7999-FCAD-300D
+// uses-cert: stamp GOLD EF59-95D0-98A9-1F87
 TEST(BtDeviceNameTest, RefusesCharactersThatCouldInjectACommand)
 {
     const auto bad = std::to_array<std::string_view>(
@@ -116,7 +116,7 @@ TEST(BtDeviceNameTest, RefusesCharactersThatCouldInjectACommand)
 }
 
 /// A name with a space and punctuation, such as the product name, is valid.
-// uses-cert: stamp GOLD C846-34D4-AB4D-32F5
+// uses-cert: stamp GOLD 9EB1-81C9-9C40-C7A6
 TEST(BtDeviceNameTest, AcceptsSpacesAndPunctuation)
 {
     const auto name = bt1058::BtDeviceName::create("Digi Radio v2-A.1");

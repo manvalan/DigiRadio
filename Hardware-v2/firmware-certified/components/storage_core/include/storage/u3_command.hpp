@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 357A-D49D-D8CC-9EE0
+// uses-cert: stamp-file GOLD 1DE1-EF43-1CF0-6EFA
 /// @file
 /// The only commands the filesystem sends to U3. There is no way to name
 /// a chip erase, a status write or a reset.
@@ -43,14 +43,14 @@ inline constexpr std::array kU3Opcodes{kOpReadJedecId, kOpReadStatus,
 static_assert(kU3Opcodes.size() == kU3Commands.size());
 
 /// The opcode sent for the command.
-// uses-cert: stamp GOLD 4D15-B1E6-F0F7-8874
+// uses-cert: stamp GOLD C9FE-7BCA-5007-437A
 [[nodiscard]] constexpr std::uint8_t opcodeOf(U3Command command) noexcept
 {
     return kU3Opcodes[std::to_underlying(command)];
 }
 
 /// True when no command of the filesystem maps to a forbidden opcode.
-// uses-cert: stamp GOLD 2F15-82EF-88D3-9C14
+// uses-cert: stamp GOLD 8CCC-4A1C-6447-79AF
 [[nodiscard]] constexpr bool commandsAreSafe() noexcept
 {
     return std::ranges::none_of(kU3Commands, [](U3Command command) {

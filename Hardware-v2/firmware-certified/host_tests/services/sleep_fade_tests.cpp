@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7C54-9437-AD2B-F542
+// uses-cert: stamp-file GOLD 0712-57B2-7F22-2204
 /// @file
 /// Tests of the level of the fade out.
 #include <gtest/gtest.h>
@@ -11,7 +11,7 @@ namespace {
 using namespace svc_test;
 using svc::fadedVolume;
 
-// uses-cert: stamp GOLD D478-3C37-251D-0304
+// uses-cert: stamp GOLD 5C46-0734-4A08-FFF4
 TEST(SleepFade, GoesFromTheChosenVolumeDownToSilence)
 {
     EXPECT_EQ(fadedVolume(kQuietChoice, kNoProgress), kQuietChoice);
@@ -20,7 +20,7 @@ TEST(SleepFade, GoesFromTheChosenVolumeDownToSilence)
     EXPECT_EQ(fadedVolume(kQuietChoice, kFullProgress), kSilent);
 }
 
-// uses-cert: stamp GOLD 413A-8986-C08B-1588
+// uses-cert: stamp GOLD 9581-FCB9-A0DB-0954
 TEST(SleepFade, ReachesSilenceFromAnyChosenVolume)
 {
     EXPECT_EQ(fadedVolume(kFlatChoice, kHalfProgress), kFlatAtHalf);

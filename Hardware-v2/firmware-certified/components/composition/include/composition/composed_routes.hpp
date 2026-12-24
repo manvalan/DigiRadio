@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C304-9E8B-0870-7F0A
+// uses-cert: stamp-file GOLD A9C0-6190-065C-CFF8
 /// @file
 /// The route groups this image composes, for the version route.
 #pragma once

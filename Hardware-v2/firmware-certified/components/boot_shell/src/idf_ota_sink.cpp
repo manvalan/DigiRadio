@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DC95-0EA0-5E23-0B76
+// uses-cert: stamp-file GOLD C801-21EF-01FA-007E
 /// @file
 /// Destination of a firmware image: one OTA slot, written through the OTA
 /// seam after a second check of the slot.
@@ -17,13 +17,13 @@
 
 namespace boot_shell {
 
-// uses-cert: stamp GOLD CE16-EAE1-1D81-77DD
+// uses-cert: stamp GOLD C554-3878-EE27-9ACA
 IdfOtaSink::IdfOtaSink(IEspOtaApi& ota, boot::ISlotTable& slots) noexcept
     : ota_(ota), slots_(slots), session_(0), phase_(Phase::Idle)
 {
 }
 
-// uses-cert: stamp GOLD 073B-5515-EDFB-D968
+// uses-cert: stamp GOLD 6554-4E4B-A75B-932A
 std::expected<void, boot::SinkError> IdfOtaSink::begin(
     boot::SlotNumber slot, core::Size<core::bytes> size)
 {
@@ -43,7 +43,7 @@ std::expected<void, boot::SinkError> IdfOtaSink::begin(
     return {};
 }
 
-// uses-cert: stamp GOLD 1C17-13C1-00BA-70F4
+// uses-cert: stamp GOLD 2D00-BF42-5BD6-9008
 std::expected<void, boot::SinkError> IdfOtaSink::write(
     std::span<const std::uint8_t> block)
 {
@@ -56,7 +56,7 @@ std::expected<void, boot::SinkError> IdfOtaSink::write(
     return {};
 }
 
-// uses-cert: stamp GOLD 1B6C-9AC5-816A-D3CB
+// uses-cert: stamp GOLD C6CF-BBA9-F6F7-81F1
 std::expected<void, boot::SinkError> IdfOtaSink::finish()
 {
     if (phase_ != Phase::Writing) {
@@ -70,7 +70,7 @@ std::expected<void, boot::SinkError> IdfOtaSink::finish()
     return {};
 }
 
-// uses-cert: stamp GOLD A6EC-29AF-1F45-D20F
+// uses-cert: stamp GOLD C38A-84FC-06EE-BEE4
 void IdfOtaSink::abort() noexcept
 {
     if (phase_ == Phase::Writing) {
@@ -79,7 +79,7 @@ void IdfOtaSink::abort() noexcept
     phase_ = Phase::Idle;
 }
 
-// uses-cert: stamp GOLD 9BA2-0B53-1524-9C29
+// uses-cert: stamp GOLD DFA1-6AC7-C134-BAFB
 std::expected<PartitionRef, boot::SinkError> IdfOtaSink::checkedTarget(
     std::uint8_t slot)
 {
@@ -94,7 +94,7 @@ std::expected<PartitionRef, boot::SinkError> IdfOtaSink::checkedTarget(
     return partition;
 }
 
-// uses-cert: stamp GOLD F4C6-3F07-1457-0B27
+// uses-cert: stamp GOLD 12F4-0143-66CE-94FA
 bool IdfOtaSink::isWritableSlot(std::uint8_t slot)
 {
     if (slot >= boot::kOtaSlotCount) {
@@ -108,7 +108,7 @@ bool IdfOtaSink::isWritableSlot(std::uint8_t slot)
            !described->isRunning();
 }
 
-// uses-cert: stamp GOLD 7550-DD16-9C4F-C600
+// uses-cert: stamp GOLD E201-B717-0033-97C8
 bool IdfOtaSink::isSizeAccepted(core::Size<core::bytes> size) noexcept
 {
     return size > core::Size<core::bytes>{0} &&

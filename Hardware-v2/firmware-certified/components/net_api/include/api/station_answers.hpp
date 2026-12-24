@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DE88-05F0-884E-A910
+// uses-cert: stamp-file GOLD 0649-D6EA-EA3D-67AD
 /// @file
 /// The answers the station endpoints share. To a change of the saved
 /// stations that the store refused:

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A40B-510E-2EEC-1E76
+// uses-cert: stamp-file GOLD F8C5-2649-A031-299E
 /// @file
 /// The list of networks, given to the scan route.
 #pragma once
@@ -12,7 +12,7 @@
 namespace setup_ap {
 
 /// Scans and ranks; refuses while a firmware update is being received.
-// uses-cert: stamp GOLD 96BD-77D4-8DD4-B18A
+// uses-cert: stamp GOLD 7B9D-073A-4EA7-36A6
 class WifiScanAdapter : public api::IWifiScan {
 public:
     /// The driver and the state of the update must outlive the adapter.

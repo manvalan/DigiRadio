@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CDAB-67BC-139F-3590
+// uses-cert: stamp-file GOLD 563C-040B-B29D-CA68
 /// @file
 /// The status and the reason of each calibration failure.
 
@@ -18,7 +18,7 @@ namespace {
 using boot::HttpStatus;
 
 /// Status and reason of one failure.
-// uses-cert: stamp GOLD F39D-142B-C007-38A3
+// uses-cert: stamp GOLD 5B68-7548-E475-FE62
 struct Row {
     HttpStatus status;
     std::string_view reason;
@@ -48,7 +48,7 @@ static_assert(kRows.size() ==
 
 }  // namespace
 
-// uses-cert: stamp GOLD 630A-5AA8-175D-112F
+// uses-cert: stamp GOLD 5C75-FEA7-F543-5752
 boot::HttpResponse calibrationFailureResponse(CalibrationFailure failure)
 {
     const Row& row = kRows.at(static_cast<std::size_t>(failure));

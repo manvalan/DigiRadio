@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6717-6D17-4815-B04C
+// uses-cert: stamp-file GOLD 8D31-D759-122E-CDB9
 /// @file
 /// Announces the radio on the local network, so that the app finds it.
 #pragma once
@@ -40,7 +40,7 @@ enum class MdnsError {
 /// the hostname as instance name. A failure leaves the radio working and
 /// reachable by address: the caller reports it (log, health) and goes on
 /// with the boot, never stopping or restarting it.
-// uses-cert: stamp GOLD 7AB6-BB3F-DFBA-5E7C
+// uses-cert: stamp GOLD 2338-D69B-5D9F-326F
 class MdnsAnnouncer {
 public:
     /// Announces the address through the seam, which must outlive this.

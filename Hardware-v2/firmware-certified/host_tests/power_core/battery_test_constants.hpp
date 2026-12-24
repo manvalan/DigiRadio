@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4C8B-D0BD-CD79-E307
+// uses-cert: stamp-file GOLD BD3E-7963-9B47-A28F
 /// @file
 /// Cells, gauge registers and times of the low battery tests. Values only.
 #pragma once
@@ -48,7 +48,7 @@ constexpr power::BatterySample kClearing{
     core::Ratio<core::percent>{13}, core::Voltage<core::mV>{3450}};
 
 /// The two bytes of a gauge register.
-// uses-cert: stamp GOLD 1BB6-8D41-BC2D-4568
+// uses-cert: stamp GOLD 05BA-CE07-A4C2-7677
 struct GaugeWord {
     /// First byte on the bus.
     std::uint8_t high;

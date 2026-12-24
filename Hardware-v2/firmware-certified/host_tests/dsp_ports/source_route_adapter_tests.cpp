@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 84F9-66A5-C3B8-36E5
+// uses-cert: stamp-file GOLD 2A23-60CB-41AE-1355
 /// @file
 /// Host tests of the source route over the DSP task.
 
@@ -15,7 +15,7 @@ using dsp_ports::test::ScriptedDsp;
 using Source = svc::AudioSource;
 
 /// Routes a source and expects exactly one selector command for the input.
-// uses-cert: stamp GOLD 270B-6B68-8E93-1114
+// uses-cert: stamp GOLD A137-0739-C73D-AC45
 void expectInput(Source source, dsp::SourceIndex input)
 {
     dsp::AudioMailbox mailbox;
@@ -28,7 +28,7 @@ void expectInput(Source source, dsp::SourceIndex input)
 }
 
 /// The error of a route that the DSP task answers with this cause.
-// uses-cert: stamp GOLD 20A4-BC9B-745B-990C
+// uses-cert: stamp GOLD 5422-1C9D-D786-1B3B
 svc::SourceError errorFor(dsp::DspError cause)
 {
     dsp::AudioMailbox mailbox;
@@ -40,7 +40,7 @@ svc::SourceError errorFor(dsp::DspError cause)
 }  // namespace
 
 /// Each source goes to its input of the selector; both tuners to the radio.
-// uses-cert: stamp GOLD 52C3-C751-CA28-D781
+// uses-cert: stamp GOLD 3470-9055-2B2C-DFD7
 TEST(SourceRouteAdapter, SelectsTheInputOfTheSource)
 {
     expectInput(Source::Fm, dsp::SourceIndex::Radio);
@@ -51,7 +51,7 @@ TEST(SourceRouteAdapter, SelectsTheInputOfTheSource)
 }
 
 /// Only a missing supply is told apart from the other failures.
-// uses-cert: stamp GOLD 8B12-513E-8D78-9EDF
+// uses-cert: stamp GOLD E8D0-AB29-CF81-4549
 TEST(SourceRouteAdapter, MapsTheFailures)
 {
     EXPECT_EQ(errorFor(dsp::DspError::NotPowered),
@@ -62,7 +62,7 @@ TEST(SourceRouteAdapter, MapsTheFailures)
 }
 
 /// With no DSP task the route fails within the wait and leaves no command.
-// uses-cert: stamp GOLD AF2D-D12E-5672-5EEC
+// uses-cert: stamp GOLD F7C1-5D3A-C303-AAAD
 TEST(SourceRouteAdapter, WithoutAnAnswerFails)
 {
     dsp::AudioMailbox mailbox;

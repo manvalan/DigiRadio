@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7FC8-E4EA-E4CC-633D
+// uses-cert: stamp-file GOLD 23C3-4E0C-B9EA-09C2
 /// @file
 /// ILittleFsApi over esp_littlefs on the block device of U3, with no
 /// esp_flash and no SPI peripheral. Target only.
@@ -12,11 +12,11 @@ namespace storage_shell {
 
 /// The calls of the volume on the one block device of U3. Any other
 /// partition handle is Denied.
-// uses-cert: stamp GOLD E5FA-EBFD-D0B2-5DB7
+// uses-cert: stamp GOLD EE63-D353-61EC-0310
 class IdfLittleFsBlockdevApi final : public ILittleFsApi {
 public:
     /// Both must outlive the calls.
-    // uses-cert: stamp GOLD 66ED-E7F0-9AB1-06C1
+    // uses-cert: stamp GOLD 939F-4A67-0973-DDC4
     IdfLittleFsBlockdevApi(U3BlockDevice& device, U3BlockOps& ops) noexcept
         : device_{device}, ops_{ops}
     {

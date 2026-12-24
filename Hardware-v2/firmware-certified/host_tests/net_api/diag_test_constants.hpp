@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 272D-EB04-88C5-19AE
+// uses-cert: stamp-file GOLD 5B93-E837-202A-8000
 /// @file
 /// Values used only by the diag tests.
 #pragma once

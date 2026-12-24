@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0C52-BA5D-22AA-3050
+// uses-cert: stamp-file GOLD F009-EB0D-0BC5-0742
 /// @file
 /// Endpoint of the BLE status command: the compact status, never the health
 /// card, which does not fit in a BLE answer.
@@ -14,7 +14,7 @@
 namespace ble_maint {
 
 /// Answers GET with the compact status rendered from a read-only source.
-// uses-cert: stamp GOLD 5E8D-06EC-854A-1345
+// uses-cert: stamp GOLD 8AF6-F6D6-B9C0-4CCF
 class CompactStatusEndpoint : public boot::IEndpoint {
 public:
     /// Binds the endpoint to the read-only source, to the build identity, to

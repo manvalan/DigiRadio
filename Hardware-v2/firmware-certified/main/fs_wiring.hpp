@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7CA4-3979-5AFB-98C5
+// uses-cert: stamp-file GOLD DCFB-06B8-B407-1A90
 /// @file
 /// The filesystem on U3 over the transport by hand, the fs task that is the
 /// only writer of U3, and the services loop that mounts it.
@@ -38,7 +38,7 @@ struct Link;
 
 /// The files of the volume and the lock that guards them. They exist from
 /// the boot on and answer NotMounted until the volume is mounted.
-// uses-cert: stamp GOLD 7E23-D663-64B2-2869
+// uses-cert: stamp GOLD 9F63-5C75-5914-CF1E
 struct FsFiles {
     /// Puts the files under the directory of the slides.
     FsFiles();
@@ -55,7 +55,7 @@ struct FsFiles {
 
 /// The block device of U3, over the transport and a gate that knows the
 /// part the boot probed.
-// uses-cert: stamp GOLD A38D-7D8D-BC01-25EE
+// uses-cert: stamp GOLD 3B5A-752D-0CCD-3BEE
 struct FsBlock {
     /// Only the probed part is written; the transport and the update state
     /// must outlive the device.
@@ -75,7 +75,7 @@ struct FsBlock {
 };
 
 /// The volume and its one owner.
-// uses-cert: stamp GOLD 2F62-08BB-93DE-95C6
+// uses-cert: stamp GOLD 5F1E-4442-0442-EBF6
 struct FsCore {
     /// The volume beats and yields between the erased blocks of a format.
     FsCore(FsSide& side, FsBlock& block,
@@ -92,7 +92,7 @@ struct FsCore {
 };
 
 /// The fs task: the formats, and the hook once the volume is mounted.
-// uses-cert: stamp GOLD 4184-81F8-B5A9-28E9
+// uses-cert: stamp GOLD 8183-C1D3-626D-2215
 struct FsRunner {
     /// Builds the task; starts nothing.
     FsRunner(FsSide& side, FsCore& core, Link& link,
@@ -111,7 +111,7 @@ struct FsRunner {
 };
 
 /// What exists once U3 has been looked at.
-// uses-cert: stamp GOLD 6C7E-8F12-CEFE-EA69
+// uses-cert: stamp GOLD 51F0-7516-49D8-B3AA
 struct FsStack {
     /// Builds the device, the volume and the task over the probe.
     FsStack(FsSide& side, const storage::U3Probe& probe, Link& link,
@@ -126,7 +126,7 @@ struct FsStack {
 };
 
 /// The hook of a boot that registered none.
-// uses-cert: stamp GOLD BA8D-C481-6F11-E070
+// uses-cert: stamp GOLD 8CFF-F9F6-A797-9300
 struct NoMountedWork final : public storage::IMountedHook {
     /// Nothing to do on the files.
     void afterMount(storage::IFileWriter& writer,
@@ -135,7 +135,7 @@ struct NoMountedWork final : public storage::IMountedHook {
 
 /// The filesystem of the board. Its tick is the short step of the services
 /// loop.
-// uses-cert: stamp GOLD 970A-9FBA-EE99-65C3
+// uses-cert: stamp GOLD 64FE-DBC9-109A-56F6
 struct FsSide final : public core::IPeriodic {
     /// Builds what exists before the look at U3; touches nothing. U3 must
     /// outlive the filesystem.
@@ -143,7 +143,7 @@ struct FsSide final : public core::IPeriodic {
 
     /// Registers the work of the first mount, which must outlive the side.
     /// Call it before start().
-    // uses-cert: stamp GOLD DDD2-691E-8978-2060
+    // uses-cert: stamp GOLD 3FC3-A0F2-EC72-0D0F
     void hook(storage::IMountedHook& work) noexcept { work_ = &work; }
 
     /// Builds the stack over what the look of U3 found, mounts the volume
@@ -156,7 +156,7 @@ struct FsSide final : public core::IPeriodic {
     void tick(core::Instant<core::ms> now) override;
 
     /// The work of the first mount: the registered one, or nothing.
-    // uses-cert: stamp GOLD D8D4-954A-36DD-EC03
+    // uses-cert: stamp GOLD B1B9-7B16-1C33-7FB1
     [[nodiscard]] storage::IMountedHook& mountedWork() const noexcept
     {
         return *work_;
@@ -180,7 +180,7 @@ private:
 };
 
 /// What the services loop is built over. All of it outlives the loop.
-// uses-cert: stamp GOLD 9AAE-B761-9567-4D4C
+// uses-cert: stamp GOLD D81F-DE3A-BBA8-643C
 struct ServicesLoopParts {
     /// Heartbeats, clock and tasks.
     Link& link;
@@ -194,7 +194,7 @@ struct ServicesLoopParts {
 
 /// What the services task ticks, with U3 and the filesystem, which are two
 /// of its steps.
-// uses-cert: stamp GOLD A0C8-4D72-10C3-8128
+// uses-cert: stamp GOLD 4B90-1B7E-9ECC-40BF
 struct ServicesLoop {
     /// Builds the loop; starts nothing.
     ServicesLoop(const ServicesLoopParts& parts,

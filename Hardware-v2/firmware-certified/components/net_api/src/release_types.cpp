@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8D6F-375F-704C-7EA4
+// uses-cert: stamp-file GOLD 6C43-7ACE-58DC-2615
 /// @file
 /// The rules of the values of a release.
 
@@ -15,7 +15,7 @@ namespace api {
 namespace {
 
 /// The value of a lowercase hexadecimal digit, or nothing.
-// uses-cert: stamp GOLD EAE6-C761-3887-247A
+// uses-cert: stamp GOLD D28E-244C-314E-DE17
 std::optional<std::uint8_t> digitValue(char digit)
 {
     const std::string_view digits{kHexDigits};
@@ -27,7 +27,7 @@ std::optional<std::uint8_t> digitValue(char digit)
 }
 
 /// The byte written by two lowercase hexadecimal digits.
-// uses-cert: stamp GOLD 5404-62B8-874C-FB2C
+// uses-cert: stamp GOLD 9A29-F1A9-D4CC-A12B
 std::optional<std::uint8_t> byteValue(std::string_view pair)
 {
     const auto high = digitValue(pair.front());
@@ -39,7 +39,7 @@ std::optional<std::uint8_t> byteValue(std::string_view pair)
 }
 
 /// True for a character a path of the site may hold.
-// uses-cert: stamp GOLD EE8B-930B-03F5-CDC5
+// uses-cert: stamp GOLD 6041-EE05-C6FC-1624
 bool isPathCharacter(char character)
 {
     const bool letter = (character >= 'a' && character <= 'z') ||
@@ -51,7 +51,7 @@ bool isPathCharacter(char character)
 }
 
 /// True for a path that stays on the site and climbs out of no folder.
-// uses-cert: stamp GOLD 4FB3-1D47-DF1B-96F9
+// uses-cert: stamp GOLD 0064-6DB0-8345-96B6
 bool isSitePath(std::string_view path)
 {
     return std::ranges::all_of(path, isPathCharacter) &&
@@ -60,7 +60,7 @@ bool isSitePath(std::string_view path)
 
 }  // namespace
 
-// uses-cert: stamp GOLD F555-6C17-1CF6-2EED
+// uses-cert: stamp GOLD C315-9FFC-43D6-02B6
 std::optional<ImageDigest> ImageDigest::fromHex(std::string_view text)
 {
     std::array<std::uint8_t, core::Sha256Tag::kLength> raw{};
@@ -78,7 +78,7 @@ std::optional<ImageDigest> ImageDigest::fromHex(std::string_view text)
     return ImageDigest{core::Sha256Digest{raw}};
 }
 
-// uses-cert: stamp GOLD A509-A94A-D343-5720
+// uses-cert: stamp GOLD A7FA-11B8-4F60-9562
 std::string ImageDigest::hex() const
 {
     std::string text;
@@ -89,7 +89,7 @@ std::string ImageDigest::hex() const
     return text;
 }
 
-// uses-cert: stamp GOLD 79B4-81AF-8820-CE89
+// uses-cert: stamp GOLD 2C72-25AA-DE6A-9424
 bool isPrintableName(std::string_view text, std::size_t maxChars)
 {
     const auto printable = [](char character) {
@@ -99,13 +99,13 @@ bool isPrintableName(std::string_view text, std::size_t maxChars)
            std::ranges::all_of(text, printable);
 }
 
-// uses-cert: stamp GOLD 3BB3-07A2-0E48-4246
+// uses-cert: stamp GOLD FBDE-785A-BEAF-6DEA
 std::string_view boardName(BoardModel) noexcept
 {
     return kBoardDigiRadioV2;
 }
 
-// uses-cert: stamp GOLD 103B-9B8E-267A-F79D
+// uses-cert: stamp GOLD 3041-6AB1-8A26-F4DE
 std::optional<BoardModel> boardOfName(std::string_view name)
 {
     if (name != kBoardDigiRadioV2) {
@@ -114,7 +114,7 @@ std::optional<BoardModel> boardOfName(std::string_view name)
     return BoardModel::DigiRadioV2;
 }
 
-// uses-cert: stamp GOLD B054-710E-3498-7BC3
+// uses-cert: stamp GOLD D7AB-5C41-7785-9E2F
 std::optional<SiteUrl> SiteUrl::make(std::string_view text)
 {
     if (!text.starts_with(kSiteOrigin) ||
@@ -124,7 +124,7 @@ std::optional<SiteUrl> SiteUrl::make(std::string_view text)
     return SiteUrl(std::string(text));
 }
 
-// uses-cert: stamp GOLD 5CA6-2ACD-3E7E-2885
+// uses-cert: stamp GOLD CF7B-5881-D5C6-3E94
 std::optional<SiteUrl> SiteUrl::ofRelease(std::string_view text)
 {
     const std::size_t folder = kSiteOrigin.size() - 1;
@@ -136,7 +136,7 @@ std::optional<SiteUrl> SiteUrl::ofRelease(std::string_view text)
     return make(text);
 }
 
-// uses-cert: stamp GOLD 7252-C369-B038-A7A1
+// uses-cert: stamp GOLD 7565-6F78-5D87-E7A7
 SiteUrl SiteUrl::manifest()
 {
     return SiteUrl(std::string(kManifestUrl));

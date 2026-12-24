@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E6E8-5C28-6248-AD31
+// uses-cert: stamp-file GOLD B10C-28F3-A60F-1631
 /// @file
 /// Test values of the core tests: CRC-32 and little-endian vectors.
 #pragma once

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 49A8-74FD-BDDE-52F5
+// uses-cert: stamp-file GOLD 7384-4F20-C42A-745B
 /// @file
 /// SET_PROPERTY frames of the table "Proprieta dopo il BOOT" of the design,
 /// transcribed from that table, not from the code: opcode, zero, id and

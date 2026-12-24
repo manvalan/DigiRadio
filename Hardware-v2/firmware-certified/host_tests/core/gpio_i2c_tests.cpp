@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 18D0-7205-36BC-43C6
+// uses-cert: stamp-file GOLD 5A50-5EF1-251E-0CFC
 /// @file
 /// Host tests of the pin numbers and of the I2C addresses.
 
@@ -30,7 +30,7 @@ concept AddressCompiles = requires {
 };
 
 template <typename T>
-// uses-cert: stamp GOLD 6771-CD72-BF89-28F6
+// uses-cert: stamp GOLD 31E7-79F7-153F-35A7
 concept Addable = requires(T a, T b) { a + b; };
 
 static_assert(PinCompiles<kPresentPins.front()>);
@@ -52,7 +52,7 @@ static_assert(!Addable<I2cAddress>);
 static_assert(sizeof(GpioNumber) == sizeof(std::uint8_t));
 static_assert(sizeof(I2cAddress) == sizeof(std::uint8_t));
 
-// uses-cert: stamp GOLD CA67-DDCD-69FE-DCC0
+// uses-cert: stamp GOLD 23BB-9449-DD4B-79FF
 TEST(GpioNumber, AcceptsTheEndsOfEveryRunOfPins)
 {
     for (const std::uint8_t number : kPresentPins) {
@@ -62,7 +62,7 @@ TEST(GpioNumber, AcceptsTheEndsOfEveryRunOfPins)
     }
 }
 
-// uses-cert: stamp GOLD 17EB-C88C-300A-124E
+// uses-cert: stamp GOLD 3CF0-5FAA-1ABC-FD83
 TEST(GpioNumber, RefusesTheNumbersWithoutAPin)
 {
     EXPECT_EQ(GpioNumber::make(kFirstAbsentPin).error(), RangeError::Gap);
@@ -70,7 +70,7 @@ TEST(GpioNumber, RefusesTheNumbersWithoutAPin)
     EXPECT_EQ(GpioNumber::make(kTooHighPin).error(), RangeError::AboveMax);
 }
 
-// uses-cert: stamp GOLD B3C1-1DC1-5F11-D523
+// uses-cert: stamp GOLD 4946-9D61-AFD6-F0A1
 TEST(GpioNumber, BuildsConstantsAndComparesThem)
 {
     constexpr auto low = GpioNumber::fixed(kPresentPins.front());
@@ -81,7 +81,7 @@ TEST(GpioNumber, BuildsConstantsAndComparesThem)
     EXPECT_NE(low, high);
 }
 
-// uses-cert: stamp GOLD D798-1044-9129-99EE
+// uses-cert: stamp GOLD CBD0-6986-C111-D57F
 TEST(I2cAddress, AcceptsBothEndsOfTheRange)
 {
     const auto lowest = I2cAddress::make(RawAddress{kLowestAddress});
@@ -92,7 +92,7 @@ TEST(I2cAddress, AcceptsBothEndsOfTheRange)
     EXPECT_EQ(highest->value().value(), kHighestAddress);
 }
 
-// uses-cert: stamp GOLD 0B92-1C49-6CFB-A601
+// uses-cert: stamp GOLD DE1B-8B67-9F06-FBA8
 TEST(I2cAddress, RefusesTheReservedAddresses)
 {
     EXPECT_EQ(I2cAddress::make(RawAddress{kTooLowAddress}).error(),

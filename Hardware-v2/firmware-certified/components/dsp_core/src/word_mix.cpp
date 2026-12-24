@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5687-51AF-557F-E5C7
+// uses-cert: stamp-file GOLD 6564-9818-A3CA-83A9
 /// @file
 /// Parameter words between two settings of a cell.
 
@@ -13,7 +13,7 @@ namespace dsp {
 namespace {
 
 /// Quotient rounded to the nearest, halves away from zero.
-// uses-cert: stamp GOLD 8EC8-90BE-8B52-3E02
+// uses-cert: stamp GOLD 508F-6C7D-4011-6B06
 std::int64_t roundedDivision(std::int64_t value, std::int64_t divisor)
 {
     const std::int64_t half = divisor / 2;
@@ -23,7 +23,7 @@ std::int64_t roundedDivision(std::int64_t value, std::int64_t divisor)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 9D0F-96A9-36B5-156C
+// uses-cert: stamp GOLD ED89-75A5-CF04-130E
 ParamWord scaledWord(ParamWord rest, ParamWord full, int percent) noexcept
 {
     const std::int64_t span =
@@ -32,14 +32,14 @@ ParamWord scaledWord(ParamWord rest, ParamWord full, int percent) noexcept
         rest.value() + roundedDivision(span * percent, kEnhanceFull))};
 }
 
-// uses-cert: stamp GOLD 4691-82DC-F4EB-C8B8
+// uses-cert: stamp GOLD A87C-6B00-CC4B-C122
 ParamWord mixedWord(ParamWord rest, ParamWord full,
                     EnhanceLevel level) noexcept
 {
     return scaledWord(rest, full, level.percent());
 }
 
-// uses-cert: stamp GOLD BD14-052B-887F-5C2F
+// uses-cert: stamp GOLD DCC1-413E-B884-8D0B
 std::expected<EnhanceLevel, DspError> levelOfWord(
     ParamWord rest, ParamWord full, ParamWord held)
 {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 91E4-B1C2-25B9-A4EE
+// uses-cert: stamp-file GOLD 3315-462E-7A85-B1B0
 /// @file
 /// Host tests of the session gate: failed sessions make the next ones wait.
 
@@ -16,11 +16,11 @@ namespace {
 using ble_maint::SessionVerdict;
 
 /// Fixture: a gate over a guard and a clock the test sets.
-// uses-cert: stamp GOLD 9A48-2998-1571-DC7D
+// uses-cert: stamp GOLD 8B68-1868-3BC2-4FE0
 class GateFixture : public ::testing::Test {
 protected:
     /// Ends the tolerated number of sessions with a wrong password.
-    // uses-cert: stamp GOLD 2FD3-9993-E32C-650D
+    // uses-cert: stamp GOLD 7907-DF36-5FF8-37A3
     void failTheTolerated()
     {
         for (std::size_t index = 0; index < ble_maint::kBleFailuresBeforeWait;
@@ -37,7 +37,7 @@ protected:
 }  // namespace
 
 /// Sessions are admitted while the channel is free.
-// uses-cert: stamp GOLD 075A-1012-E3FB-105B
+// uses-cert: stamp GOLD 1F91-D7B7-900C-1F31
 TEST_F(GateFixture, SessionsAreAdmittedWhileTheChannelIsFree)
 {
     EXPECT_EQ(gate_.admit(), SessionVerdict::Admit);
@@ -45,7 +45,7 @@ TEST_F(GateFixture, SessionsAreAdmittedWhileTheChannelIsFree)
 
 /// After the tolerated failed sessions the next ones wait, until the wait
 /// is over.
-// uses-cert: stamp GOLD 27AA-A58A-568B-F51F
+// uses-cert: stamp GOLD 702D-51D9-59F3-3D09
 TEST_F(GateFixture, FailedSessionsMakeTheNextOnesWait)
 {
     failTheTolerated();
@@ -56,7 +56,7 @@ TEST_F(GateFixture, FailedSessionsMakeTheNextOnesWait)
 }
 
 /// A session that succeeds forgets the failures.
-// uses-cert: stamp GOLD 56D5-5211-E5BC-7D21
+// uses-cert: stamp GOLD AD6E-0752-E21C-DD77
 TEST_F(GateFixture, ASuccessfulSessionClearsTheFailures)
 {
     failTheTolerated();

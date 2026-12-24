@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4028-AC98-CD0A-FE4E
+// uses-cert: stamp-file GOLD 6F8D-02CF-6218-DDBF
 /// @file
 /// Check of the factory identifier of the EEPROM.
 #pragma once
@@ -14,7 +14,7 @@ namespace diag {
 /// storage::Eui64::parse took, so a blank read never passes. The reading
 /// carries the uptime of the read, without which the registry would not
 /// count a pass.
-// uses-cert: stamp GOLD 5DD6-F35A-6D7A-A0FD
+// uses-cert: stamp GOLD 7E24-74E7-B92A-05FC
 class Eui64Check final : public IDiagCheck {
 public:
     /// Records the outcome of one read.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 572D-A176-00D9-28EC
+// uses-cert: stamp-file GOLD 8FF2-A6C2-12E3-B764
 /// @file
 /// The read instructions of the 25AA1024.
 
@@ -16,7 +16,7 @@ namespace {
 using Addressed = std::array<std::uint8_t, kU14AddressedBytes>;
 
 /// The instruction with the address behind it, high byte first.
-// uses-cert: stamp GOLD 0D02-0D97-3988-4C08
+// uses-cert: stamp GOLD 7DE9-737D-A763-4BF5
 Addressed addressed(std::uint8_t instruction, U14Address at)
 {
     Addressed command{};
@@ -29,7 +29,7 @@ Addressed addressed(std::uint8_t instruction, U14Address at)
 }  // namespace
 
 /// The signature follows three dummy address bytes (data sheet, p. 19).
-// uses-cert: stamp GOLD 65A3-4A3B-0100-F8FF
+// uses-cert: stamp GOLD 2A1F-1B9B-6EB0-30B1
 std::expected<U14Signature, U14Error> Eeprom25aa1024::signature()
 {
     std::array<std::uint8_t, 1> reply{};
@@ -39,7 +39,7 @@ std::expected<U14Signature, U14Error> Eeprom25aa1024::signature()
     });
 }
 
-// uses-cert: stamp GOLD E79F-6294-CFDC-F724
+// uses-cert: stamp GOLD F932-0D60-FEA4-7F8C
 std::expected<U14Status, U14Error> Eeprom25aa1024::status()
 {
     const std::array<std::uint8_t, 1> command{kU14OpReadStatus};
@@ -49,7 +49,7 @@ std::expected<U14Status, U14Error> Eeprom25aa1024::status()
     });
 }
 
-// uses-cert: stamp GOLD 899A-003A-71C5-7B49
+// uses-cert: stamp GOLD B2E0-C39B-AEB2-E8A4
 std::expected<void, U14Error> Eeprom25aa1024::read(
     U14Address at, std::span<std::uint8_t> out)
 {

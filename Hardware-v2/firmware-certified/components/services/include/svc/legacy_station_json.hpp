@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 35C8-8BAB-718C-6345
+// uses-cert: stamp-file GOLD 38B6-1528-A445-FD80
 /// @file
 /// One station object of the legacy firmware.
 #pragma once
@@ -12,7 +12,7 @@ namespace svc {
 
 /// Reads the fields of one stored object the way the legacy firmware did:
 /// by name, a text up to the first quote. The object must outlive it.
-// uses-cert: stamp GOLD AC3B-4769-D2C2-3FDB
+// uses-cert: stamp GOLD F7C2-9B67-4632-54AD
 class LegacyStationJson {
 public:
     /// The object, braces included.

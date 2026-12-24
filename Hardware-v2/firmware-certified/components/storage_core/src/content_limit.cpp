@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A5CB-0A41-B5DD-827E
+// uses-cert: stamp-file GOLD A043-82C7-9030-E595
 /// @file
 /// The largest size a user of a file expects it to have.
 
@@ -8,7 +8,7 @@
 
 namespace storage {
 
-// uses-cert: stamp GOLD AA2F-C022-5ED4-B372
+// uses-cert: stamp GOLD 952B-C109-B8B5-8C71
 platform::PlatformResult<ContentLimit> ContentLimit::make(
     core::Size<core::bytes> largest) noexcept
 {

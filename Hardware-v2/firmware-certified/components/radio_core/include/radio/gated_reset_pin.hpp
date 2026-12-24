@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CE01-96EC-11CA-9310
+// uses-cert: stamp-file GOLD 99D8-8737-E514-EDD6
 /// @file
 /// The reset line of the chip, driven only while the analog side allows it.
 #pragma once
@@ -12,7 +12,7 @@ namespace radio {
 /// section off the line is never driven: asserting the reset does nothing,
 /// as the line already floats, and releasing it is NotPowered. After a new
 /// power-on only the assertion goes through, until the window is opened.
-// uses-cert: stamp GOLD AA83-2CEA-A8BB-FB78
+// uses-cert: stamp GOLD 52F0-6077-E6D6-73B0
 class GatedResetPin final : public platform::IGpioPin {
 public:
     /// Both must outlive the gate.

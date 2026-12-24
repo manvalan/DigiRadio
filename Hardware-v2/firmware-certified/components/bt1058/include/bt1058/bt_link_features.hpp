@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8AD6-10B4-FBD9-F9D1
+// uses-cert: stamp-file GOLD 9A34-8344-FCC3-21A5
 /// @file
 /// What the module offers on top of the link: the pairing window and the
 /// A2DP state. No input or output.
@@ -17,7 +17,7 @@
 namespace bt1058 {
 
 /// The pairing window with the refusals of its commands, and the A2DP state.
-// uses-cert: stamp GOLD 6F9D-D366-5126-D075
+// uses-cert: stamp GOLD 37DB-ADFF-CF9C-E6E3
 class BtLinkFeatures {
 public:
     /// Takes in one event of the module, for the A2DP state.

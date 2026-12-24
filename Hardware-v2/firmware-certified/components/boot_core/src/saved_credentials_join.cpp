@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8FA6-931B-C8D0-A49D
+// uses-cert: stamp-file GOLD B1F6-4E8E-BBAD-4780
 /// @file
 /// The join with saved credentials.
 
@@ -6,7 +6,7 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD DFE0-7578-208A-7F2E
+// uses-cert: stamp GOLD A6E0-4B9A-B415-E149
 SavedCredentialsJoin::SavedCredentialsJoin(
     const CredentialRevisionCell& revisions,
     const IWifiCredentialSource& source, IWifi& wifi,
@@ -15,7 +15,7 @@ SavedCredentialsJoin::SavedCredentialsJoin(
 {
 }
 
-// uses-cert: stamp GOLD A490-26C5-A5F3-B791
+// uses-cert: stamp GOLD 73AB-9F9E-FE13-A364
 void SavedCredentialsJoin::tick(core::Instant<core::ms> now)
 {
     static_cast<void>(now);
@@ -26,7 +26,7 @@ void SavedCredentialsJoin::tick(core::Instant<core::ms> now)
 }
 
 /// The save stays waiting until the station has taken it.
-// uses-cert: stamp GOLD 780C-8AE9-5E96-960B
+// uses-cert: stamp GOLD E15A-F3B2-6D5B-D810
 void SavedCredentialsJoin::join(CredentialRevision revision)
 {
     const auto credentials = source_.read();

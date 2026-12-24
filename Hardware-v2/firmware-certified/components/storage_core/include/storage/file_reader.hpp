@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 85B4-080D-051B-F6B9
+// uses-cert: stamp-file GOLD DDA6-5D1F-0B30-DD68
 /// @file
 /// Port through which any task reads a file block by block.
 #pragma once
@@ -16,7 +16,7 @@ namespace storage {
 /// Reads files of the mounted volume in blocks of the caller's size, so a
 /// file may be larger than any buffer. Safe between tasks; while a format
 /// runs every call answers NotMounted at once.
-// uses-cert: stamp GOLD 15EE-C5DC-7D7E-4889
+// uses-cert: stamp GOLD F20D-A8CA-1190-37E3
 class IFileReader {
 public:
     /// Implementations are released through this interface.

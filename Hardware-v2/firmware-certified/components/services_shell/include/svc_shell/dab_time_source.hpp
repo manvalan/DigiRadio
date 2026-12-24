@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BAFF-9646-F562-42F9
+// uses-cert: stamp-file GOLD 5F3B-8A25-DB7E-3E54
 /// @file
 /// Source of the time of the DAB multiplex.
 #pragma once
@@ -11,7 +11,7 @@
 namespace svc_shell {
 
 /// Turns the last reading of the radio into a sample of the time.
-// uses-cert: stamp GOLD E1E7-649B-D5B0-DAFB
+// uses-cert: stamp GOLD 0E32-920E-49AA-B5AB
 class DabTimeSource final : public svc::ITimeSource {
 public:
     /// The radio port must outlive the source.

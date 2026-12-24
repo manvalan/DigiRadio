@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4201-AD69-4177-6193
+// uses-cert: stamp-file GOLD 7037-84D2-AA82-4A24
 /// @file
 /// Limits of the alarms and of the wake-up fade-in.
 #pragma once

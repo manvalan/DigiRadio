@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6F18-C7EA-6D49-165A
+// uses-cert: stamp-file GOLD 2191-E323-B12B-0F3B
 /// @file
 /// Composition of the filesystem on U3 (filesystem.md 4-bis, W6) and of
 /// the services loop.
@@ -19,7 +19,7 @@ namespace {
 /// The list of the steps written in place. It cannot be refused: the count
 /// is checked when compiled and each entry is the address of an object.
 template <std::size_t N>
-// uses-cert: stamp GOLD F398-C12A-77EF-CC11
+// uses-cert: stamp GOLD F6EF-CED2-607D-A532
 boot::PeriodicList stepList(core::IPeriodic* const (&steps)[N])
 {
     static_assert(N <= boot::kMaxPeriodicJobs, "too many service steps");
@@ -28,7 +28,7 @@ boot::PeriodicList stepList(core::IPeriodic* const (&steps)[N])
 
 /// The partition handle of the block device. It cannot be refused: the
 /// device is a member, never null.
-// uses-cert: stamp GOLD DE16-4B1A-FDF1-8B62
+// uses-cert: stamp GOLD C10F-8C69-A877-23D9
 storage::PartitionHandle handleOf(storage_shell::U3BlockDevice& device)
 {
     return *storage::PartitionHandle::make(device.blockdev());
@@ -37,14 +37,14 @@ storage::PartitionHandle handleOf(storage_shell::U3BlockDevice& device)
 }  // namespace
 
 /// The files and the temporary file live in the directory of the slides.
-// uses-cert: stamp GOLD 899F-52B8-5A69-2500
+// uses-cert: stamp GOLD 91EE-8C15-FEA4-FBDB
 FsFiles::FsFiles()
     : io(storage_shell::kSlidesPath), temp(storage_shell::kSlidesPath)
 {
 }
 
 /// Built in the order the parts depend on each other.
-// uses-cert: stamp GOLD CDF8-9F4C-9472-6AF6
+// uses-cert: stamp GOLD 8A39-9AD8-5282-998D
 FsBlock::FsBlock(U3Transport& transport, const storage::U3Probe& probe,
                  const storage::IOtaState& ota) noexcept
     : gate(transport.io, probe, ota),
@@ -54,7 +54,7 @@ FsBlock::FsBlock(U3Transport& transport, const storage::U3Probe& probe,
 }
 
 /// The volume beats and yields between the erased blocks of a format.
-// uses-cert: stamp GOLD B0E1-0328-78AC-9523
+// uses-cert: stamp GOLD 57A9-5C4A-E21F-6B37
 FsCore::FsCore(FsSide& side, FsBlock& block,
                const storage::U3Probe& probe) noexcept
     : volume({block.attach, block.calls, side.u3.transport.yield, side.ota,
@@ -73,7 +73,7 @@ FsCore::FsCore(FsSide& side, FsBlock& block,
 }
 
 /// The task beats in the monitor of the link, under the Fs identity.
-// uses-cert: stamp GOLD FD12-FF38-E596-DF4B
+// uses-cert: stamp GOLD 163D-786F-FFA7-B612
 FsRunner::FsRunner(FsSide& side, FsCore& core, Link& link,
                    const boot::IRunCondition& run) noexcept
     : writer({.access = side.files.access,
@@ -92,7 +92,7 @@ FsRunner::FsRunner(FsSide& side, FsCore& core, Link& link,
 }
 
 /// Built in the order the parts depend on each other.
-// uses-cert: stamp GOLD ADD4-91E0-0B12-932E
+// uses-cert: stamp GOLD 3736-21CB-C87E-2F1B
 FsStack::FsStack(FsSide& side, const storage::U3Probe& probe, Link& link,
                  const boot::IRunCondition& run) noexcept
     : block(side.u3.transport, probe, side.ota),
@@ -101,14 +101,14 @@ FsStack::FsStack(FsSide& side, const storage::U3Probe& probe, Link& link,
 {
 }
 
-// uses-cert: stamp GOLD 52E5-13B8-12EF-4461
+// uses-cert: stamp GOLD 0786-3084-EEB3-9032
 void NoMountedWork::afterMount(storage::IFileWriter& /*writer*/,
                                const storage::IFileReader& /*reader*/)
 {
 }
 
 /// Nothing here talks to U3.
-// uses-cert: stamp GOLD 8B0A-1507-A827-7BD5
+// uses-cert: stamp GOLD 58FA-0391-AAD4-5C79
 FsSide::FsSide(const boot::IOtaState& update, U3Side& u3) noexcept
     : u3(u3), ota(update)
 {
@@ -116,7 +116,7 @@ FsSide::FsSide(const boot::IOtaState& update, U3Side& u3) noexcept
 
 /// Without a look there is no probe, so nothing is built. A task that
 /// cannot start is not retried: its heartbeat stays registered and silent.
-// uses-cert: stamp GOLD 9856-13C1-4ED7-1F0C
+// uses-cert: stamp GOLD D05C-7DA6-0FBC-2CC7
 void FsSide::start(Link& link, const boot::IRunCondition& run)
 {
     if (!u3.found) {
@@ -133,7 +133,7 @@ void FsSide::start(Link& link, const boot::IRunCondition& run)
 
 /// A step that fails is tried again at a later one, as FsService decides;
 /// what failed is in the published state.
-// uses-cert: stamp GOLD 4299-43EB-98F4-0E1D
+// uses-cert: stamp GOLD 765D-DFA1-6705-04CD
 void FsSide::tick(core::Instant<core::ms> /*now*/)
 {
     if (stack) {
@@ -143,7 +143,7 @@ void FsSide::tick(core::Instant<core::ms> /*now*/)
 
 /// U3 and the filesystem come after the power side and the audio: a read
 /// of U3 or a mount never delays them.
-// uses-cert: stamp GOLD 49B0-B682-E1D2-96D8
+// uses-cert: stamp GOLD 4761-81D0-B826-76EE
 ServicesLoop::ServicesLoop(const ServicesLoopParts& parts,
                            const ListenSideParts& listen) noexcept
     : u3(parts.link),
@@ -155,7 +155,7 @@ ServicesLoop::ServicesLoop(const ServicesLoopParts& parts,
 }
 
 /// The look comes first: the filesystem is built over what it found.
-// uses-cert: stamp GOLD EA47-45C3-7BB8-991F
+// uses-cert: stamp GOLD 0D4A-B42B-FCE7-9C77
 void ServicesLoop::start(Link& link, const boot::IRunCondition& run)
 {
     u3.start(link.clock);

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0112-D465-3600-5B7A
+// uses-cert: stamp-file GOLD 73C8-4F22-6565-4B7B
 /// @file
 /// IFileReader of the mounted volume, behind the lock of the service.
 #pragma once
@@ -11,11 +11,11 @@ namespace storage {
 
 /// Reads the files block by block under the lock of the volume. While a
 /// format runs, or no volume is mounted, it answers NotMounted at once.
-// uses-cert: stamp GOLD FC26-0A7F-1135-F813
+// uses-cert: stamp GOLD 6909-A563-3398-C1DB
 class FsFileReader final : public IFileReader {
 public:
     /// Both must outlive the reader.
-    // uses-cert: stamp GOLD 6396-E2A1-FCF5-9C65
+    // uses-cert: stamp GOLD 966D-8CCE-D0E7-5D19
     FsFileReader(const FsAccess& access, const IFileIo& io) noexcept
         : access_{access}, io_{io}
     {

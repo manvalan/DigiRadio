@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8779-2AD1-F291-E453
+// uses-cert: stamp-file GOLD FBC4-1EBA-1F69-378E
 /// @file
 /// Fake NVS seam of the boot-shell tests. Values live in maps, and every
 /// namespace opened and every failure is recorded in the fake's state.
@@ -16,7 +16,7 @@
 namespace boot_shell_test {
 
 /// Failures the fake returns for each NVS call.
-// uses-cert: stamp GOLD FFD7-525C-368A-0C32
+// uses-cert: stamp GOLD AD73-5019-772E-E473
 struct NvsFaults {
     /// Code returned by initialize.
     boot_shell::EspCode init = boot_shell::kEspOk;
@@ -38,7 +38,7 @@ struct NvsFaults {
 };
 
 /// Byte blobs of the fake, with the number of commits that made them durable.
-// uses-cert: stamp GOLD A46E-8F2B-966E-AC49
+// uses-cert: stamp GOLD 7D10-D75E-8EAB-A8FC
 struct NvsBlobs {
     /// Stored byte blobs, keyed by "namespace/key".
     std::map<std::string, std::vector<std::uint8_t>> values;
@@ -48,7 +48,7 @@ struct NvsBlobs {
 };
 
 /// Counters of the calls the tests look at.
-// uses-cert: stamp GOLD FA49-F0E8-C5BC-4D2C
+// uses-cert: stamp GOLD 2354-3AF5-9BD8-DCC9
 struct NvsCounts {
     /// Number of sessions closed so far.
     int closes = 0;
@@ -59,7 +59,7 @@ struct NvsCounts {
 };
 
 /// Everything the tests set and read on the fake NVS seam.
-// uses-cert: stamp GOLD AF08-779F-F591-0761
+// uses-cert: stamp GOLD 2D19-E474-57E4-3157
 struct NvsState {
     /// Failures of the calls.
     NvsFaults faults;
@@ -85,7 +85,7 @@ struct NvsState {
 };
 
 /// NVS seam backed by maps. It can erase one key, never a namespace.
-// uses-cert: stamp GOLD DEAB-2D33-DB4A-08C1
+// uses-cert: stamp GOLD C2F5-A82D-0534-A16E
 class FakeEspNvsApi final : public boot_shell::IEspNvsApi {
 public:
     /// Everything the tests set and read on this fake.
