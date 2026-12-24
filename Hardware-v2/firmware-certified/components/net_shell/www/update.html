@@ -1384,6 +1384,7 @@
     result(result) {
       this.leaving = false;
       this.at("warning").className = "box";
+      this.at("warning").textContent = keepOpenText;
       this.say("");
       this.at("result").textContent = result.message;
       this.show("result");
