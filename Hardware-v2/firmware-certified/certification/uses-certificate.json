@@ -22,13 +22,13 @@
   "level": "gold",
   "summary": {
     "module": {
-      "gold": 3362
+      "gold": 3368
     },
     "class": {
-      "gold": 3771
+      "gold": 3779
     },
     "function": {
-      "gold": 14195
+      "gold": 14230
     }
   },
   "failures": {},
@@ -101654,8 +101654,8 @@
       "path": "components/dsp_core/include/dsp/mixer_capabilities_constants.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        32
+        2,
+        33
       ],
       "sha256": "59c981e0cab1dd1fe6bef1d4174e5713ac2c5feed0c70d40b5cd8d7b772af663",
       "metrics": {
@@ -101675,12 +101675,142 @@
     },
     {
       "kind": "module",
+      "name": "components/dsp_core/include/dsp/mixer_change.hpp",
+      "path": "components/dsp_core/include/dsp/mixer_change.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        54
+      ],
+      "sha256": "b2db4b2e20a0a2fe82335b83b6060d81681e039d21bdf3d939873db5dcbc4fd7",
+      "metrics": {
+        "length_lines": 54,
+        "max_line_width": 75,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "FFB4-5865-576A-C8CC",
+      "children": [
+        {
+          "kind": "class",
+          "name": "dsp::mixer::SetInputLevel",
+          "path": "components/dsp_core/include/dsp/mixer_change.hpp",
+          "language": "cpp",
+          "lines": [
+            17,
+            22
+          ],
+          "sha256": "74693ead8ef0c4586c9c64a610013ec9008c977e1ae1ca6894fbe1e207b9615c",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A0A2-364B-FD0C-53BE",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "dsp::mixer::SetInputMute",
+          "path": "components/dsp_core/include/dsp/mixer_change.hpp",
+          "language": "cpp",
+          "lines": [
+            25,
+            30
+          ],
+          "sha256": "553e4646fc76485ddf40a017a8e064f157be33d6f3644e842dff67a219380cd4",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "59EC-BB8F-25DB-4CB5",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "dsp::mixer::SetOutputLevel",
+          "path": "components/dsp_core/include/dsp/mixer_change.hpp",
+          "language": "cpp",
+          "lines": [
+            33,
+            38
+          ],
+          "sha256": "09ddc00f44aae27de5b98a2e5d24280cbdc70137203fdca5d410e85a7bc4f778",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "5416-8ADD-62BE-0D78",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "dsp::mixer::SetOutputMute",
+          "path": "components/dsp_core/include/dsp/mixer_change.hpp",
+          "language": "cpp",
+          "lines": [
+            41,
+            46
+          ],
+          "sha256": "6450bb26b269933828e23beb3d41cf406a45681ec3e3092732b752de47c55383",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0C08-B20B-5DC3-CEA0",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/dsp_core/include/dsp/mixer_constants.hpp",
       "path": "components/dsp_core/include/dsp/mixer_constants.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        17
+        2,
+        18
       ],
       "sha256": "8cd6be53d113454db586ddc106dc4e6846a36fa786d5c4264e3f4de3615600e6",
       "metrics": {
@@ -101704,8 +101834,8 @@
       "path": "components/dsp_core/include/dsp/mixer_inputs.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        23
+        2,
+        24
       ],
       "sha256": "f78b1781e4edde1a4e13bf7931ed9b6d8679e51bef40e39ad2a4f4d239dc7eda",
       "metrics": {
@@ -101725,12 +101855,200 @@
     },
     {
       "kind": "module",
+      "name": "components/dsp_core/include/dsp/mixer_names.hpp",
+      "path": "components/dsp_core/include/dsp/mixer_names.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        26
+      ],
+      "sha256": "44cb1a30ffe08040f1f24a3037c51fe68862c37f8d82941085bf3710cd342f13",
+      "metrics": {
+        "length_lines": 26,
+        "max_line_width": 60,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "DD24-CA6A-1E46-DBED",
+      "children": []
+    },
+    {
+      "kind": "module",
+      "name": "components/dsp_core/include/dsp/mixer_rules.hpp",
+      "path": "components/dsp_core/include/dsp/mixer_rules.hpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        63
+      ],
+      "sha256": "f3a819b4ead49cedad6a7e1846f507949cb36e4f4b4f0ed0caeb6af4946dc569",
+      "metrics": {
+        "length_lines": 63,
+        "max_line_width": 77,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "9EA8-0E8B-E2EB-08F3",
+      "children": [
+        {
+          "kind": "class",
+          "name": "dsp::MixerOutcome",
+          "path": "components/dsp_core/include/dsp/mixer_rules.hpp",
+          "language": "cpp",
+          "lines": [
+            21,
+            26
+          ],
+          "sha256": "6bbc3a5666b47dd65c9ef7b87371f9bf1ecd9a021f425c4f97284d42f39b61f5",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 6,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "FA3E-8110-215E-D319",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "dsp::MixerRules",
+          "path": "components/dsp_core/include/dsp/mixer_rules.hpp",
+          "language": "cpp",
+          "lines": [
+            29,
+            56
+          ],
+          "sha256": "9e2bebbcf46df64d52be70a32c41185e1cc49ab4598aafe04c49888018dbd08d",
+          "metrics": {
+            "field_count": 1,
+            "method_count": 6,
+            "length_lines": 28,
+            "has_docstring": true,
+            "is_public": true,
+            "undocumented_public_members": 0,
+            "weighted_complexity": 17
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "77FD-A847-F275-7ED8",
+          "children": [
+            {
+              "kind": "function",
+              "name": "dsp::MixerRules::MixerRules",
+              "path": "components/dsp_core/include/dsp/mixer_rules.hpp",
+              "language": "cpp",
+              "lines": [
+                32,
+                33
+              ],
+              "sha256": "43069b815b0bc9e70b31290468766646d9d5af574ae15fa60216de8c297a3b2c",
+              "metrics": {
+                "cyclomatic_complexity": 1,
+                "parameter_count": 1,
+                "length_lines": 2,
+                "max_line_width": 71,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 0,
+                "boolean_parameters": 0,
+                "activated_objects": 1,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": true,
+                "is_public": true,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "2BB2-FEC2-8FDA-D435",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "dsp::MixerRules::Draft",
+          "path": "components/dsp_core/include/dsp/mixer_rules.hpp",
+          "language": "cpp",
+          "lines": [
+            41,
+            44
+          ],
+          "sha256": "645fb54a63864b86c4d40b63ed1a09330293602e3eb4bbf0619d98b1fe40518d",
+          "metrics": {
+            "field_count": 2,
+            "method_count": 0,
+            "length_lines": 4,
+            "has_docstring": false,
+            "is_public": true,
+            "undocumented_public_members": 2,
+            "weighted_complexity": 0
+          },
+          "violations": [
+            {
+              "rule_id": "CC-004",
+              "severity": "info",
+              "title": "Public classes have a docstring",
+              "metric": "has_docstring",
+              "value": false,
+              "threshold": true,
+              "operator": "==",
+              "line": 41,
+              "suppressed": false
+            },
+            {
+              "rule_id": "CC-015",
+              "severity": "info",
+              "title": "Public members of a class are documented",
+              "metric": "undocumented_public_members",
+              "value": 2,
+              "threshold": 0,
+              "operator": "==",
+              "line": 41,
+              "suppressed": false
+            }
+          ],
+          "score": 96,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9FB8-2D78-5DED-0D2A",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/dsp_core/include/dsp/mixer_state.hpp",
       "path": "components/dsp_core/include/dsp/mixer_state.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        83
+        2,
+        91
       ],
       "sha256": "f7e9a5901a54a61f088466ed6f547f454ce926274d96c74d80423a6bf712d8da",
       "metrics": {
@@ -101753,8 +102071,8 @@
           "path": "components/dsp_core/include/dsp/mixer_state.hpp",
           "language": "cpp",
           "lines": [
-            17,
-            25
+            19,
+            27
           ],
           "sha256": "3c521c594d3a2969024ca9e9a0e221d5466fb795ea75aa96fae6473b684a3a95",
           "metrics": {
@@ -101779,8 +102097,8 @@
           "path": "components/dsp_core/include/dsp/mixer_state.hpp",
           "language": "cpp",
           "lines": [
-            28,
-            36
+            31,
+            39
           ],
           "sha256": "7e9a71378ec7f1ebc1d68115bd739fa95b05c6aa56586d435828fda6d09e9adb",
           "metrics": {
@@ -101805,8 +102123,8 @@
           "path": "components/dsp_core/include/dsp/mixer_state.hpp",
           "language": "cpp",
           "lines": [
-            39,
-            49
+            43,
+            53
           ],
           "sha256": "f7e2c8f8cd59e7e43e0cff28f63e0cc732bb2019dc7815c14c8772ce65ef0192",
           "metrics": {
@@ -101831,8 +102149,8 @@
           "path": "components/dsp_core/include/dsp/mixer_state.hpp",
           "language": "cpp",
           "lines": [
-            53,
-            81
+            58,
+            89
           ],
           "sha256": "82dc12c6bdfdfcc78f54998029ce9746d82917ed35685b5e85685ca5fd5396d1",
           "metrics": {
@@ -101856,8 +102174,8 @@
               "path": "components/dsp_core/include/dsp/mixer_state.hpp",
               "language": "cpp",
               "lines": [
-                66,
-                66
+                72,
+                72
               ],
               "sha256": "99043fbcda71eee70c0bbb5f2377508c6b4488dbb0ad1f72dd618d322d09e68d",
               "metrics": {
@@ -101891,8 +102209,8 @@
               "path": "components/dsp_core/include/dsp/mixer_state.hpp",
               "language": "cpp",
               "lines": [
-                69,
-                69
+                76,
+                76
               ],
               "sha256": "71ef23e7698b023a3064a9a05d1774dc8ec83803ecf9be5f98e41f76790659ba",
               "metrics": {
@@ -101926,8 +102244,8 @@
               "path": "components/dsp_core/include/dsp/mixer_state.hpp",
               "language": "cpp",
               "lines": [
-                78,
-                78
+                86,
+                86
               ],
               "sha256": "8cfcae5a230fc8ef9a850974a1b2785002822bd5d4eae1220b66df9241f78baa",
               "metrics": {
@@ -101965,8 +102283,8 @@
       "path": "components/dsp_core/include/dsp/mixer_types.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        67
+        2,
+        71
       ],
       "sha256": "479fcf4b04699562f9157b1dbf83e690d0087b4de1eefe2edefd094ac8fda728",
       "metrics": {
@@ -101989,8 +102307,8 @@
           "path": "components/dsp_core/include/dsp/mixer_types.hpp",
           "language": "cpp",
           "lines": [
-            40,
-            45
+            42,
+            47
           ],
           "sha256": "4096eeb246cf55d3515a712e8153b4681cb36ceeab72a5bb60dfadad7bb850cd",
           "metrics": {
@@ -102015,8 +102333,8 @@
           "path": "components/dsp_core/include/dsp/mixer_types.hpp",
           "language": "cpp",
           "lines": [
-            48,
-            55
+            51,
+            58
           ],
           "sha256": "329ab9d1c3873d8d69661bb1ffe3c92447497e8b99d097914cd2c4ea23711ce0",
           "metrics": {
@@ -102041,8 +102359,8 @@
           "path": "components/dsp_core/include/dsp/mixer_types.hpp",
           "language": "cpp",
           "lines": [
-            58,
-            65
+            62,
+            69
           ],
           "sha256": "7d31b02813e06e9a0422430d4727c0b68daec07ced03e9798b464bdaa3d1bf3f",
           "metrics": {
@@ -116388,8 +116706,8 @@
       "path": "components/dsp_core/src/mixer_inputs.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        49
+        2,
+        53
       ],
       "sha256": "072c9decbed9408be93c045e534c8b9bb6f3978942630c3e32baa54b6bb03bda",
       "metrics": {
@@ -116412,8 +116730,8 @@
           "path": "components/dsp_core/src/mixer_inputs.cpp",
           "language": "cpp",
           "lines": [
-            8,
-            19
+            10,
+            21
           ],
           "sha256": "6b245b7bf75181a8f103cbd6bc716568775bc82facd02ec4167093f50e6d4e39",
           "metrics": {
@@ -116447,8 +116765,8 @@
           "path": "components/dsp_core/src/mixer_inputs.cpp",
           "language": "cpp",
           "lines": [
-            21,
-            32
+            24,
+            35
           ],
           "sha256": "eac732f4317fcb1b77002b1a5175b8b844baebdfee6e655bfe0bbabd1a91a6e8",
           "metrics": {
@@ -116482,8 +116800,8 @@
           "path": "components/dsp_core/src/mixer_inputs.cpp",
           "language": "cpp",
           "lines": [
-            34,
-            47
+            38,
+            51
           ],
           "sha256": "6b2e479c9ec9b620321dace4390fcb903251fb8d4ec9b5117fbcce9b8b6bebcc",
           "metrics": {
@@ -116515,12 +116833,657 @@
     },
     {
       "kind": "module",
+      "name": "components/dsp_core/src/mixer_names.cpp",
+      "path": "components/dsp_core/src/mixer_names.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        69
+      ],
+      "sha256": "29066d254facb3d70019e93524c51d19c637f3217cb8d60025146a717fbf3103",
+      "metrics": {
+        "length_lines": 69,
+        "max_line_width": 62,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "2FE4-3E85-D815-D2B9",
+      "children": [
+        {
+          "kind": "function",
+          "name": "dsp::nameOf(MixerRefusal)",
+          "path": "components/dsp_core/src/mixer_names.cpp",
+          "language": "cpp",
+          "lines": [
+            8,
+            23
+          ],
+          "sha256": "27f31eb0e7ad3d3925ad3d931cb52574b4a8ff824764ef1fdb9840719b9e5db9",
+          "metrics": {
+            "cyclomatic_complexity": 6,
+            "parameter_count": 1,
+            "length_lines": 16,
+            "max_line_width": 45,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 5,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [
+            {
+              "rule_id": "CC-006",
+              "severity": "info",
+              "title": "At most 4 returns per function",
+              "metric": "return_count",
+              "value": 5,
+              "threshold": 4,
+              "operator": "<=",
+              "line": 8,
+              "suppressed": false
+            }
+          ],
+          "score": 98,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1426-7A35-F1C9-0B98",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "dsp::nameOf(MixerInput)",
+          "path": "components/dsp_core/src/mixer_names.cpp",
+          "language": "cpp",
+          "lines": [
+            25,
+            36
+          ],
+          "sha256": "cc451f335277d4795fbfb5316a43653f02995cefd9fc96e7a2c3c0106bffdf9e",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 1,
+            "length_lines": 12,
+            "max_line_width": 41,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 3,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8031-2953-F017-947C",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "dsp::nameOf(MixerOutput)",
+          "path": "components/dsp_core/src/mixer_names.cpp",
+          "language": "cpp",
+          "lines": [
+            38,
+            49
+          ],
+          "sha256": "91b0a2aca1eed5d1addc5f155651f13bd8c9ec95c35026eac404a0085bdf7de6",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 1,
+            "length_lines": 12,
+            "max_line_width": 43,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 3,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "9691-E931-DC8B-CCCC",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "dsp::nameOf(LevelKind)",
+          "path": "components/dsp_core/src/mixer_names.cpp",
+          "language": "cpp",
+          "lines": [
+            51,
+            54
+          ],
+          "sha256": "0e28664ee60afd9d80be020af404f6cc0830cadc32aac4f4e89cd0c3e8d23fe8",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 4,
+            "max_line_width": 62,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C489-6126-0F31-9FDE",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "dsp::nameOf(MuteKind)",
+          "path": "components/dsp_core/src/mixer_names.cpp",
+          "language": "cpp",
+          "lines": [
+            56,
+            67
+          ],
+          "sha256": "d03db39ace6c9902ae4c975505a81f25ccfcd8f086ce40411c66efe69455eff3",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 1,
+            "length_lines": 12,
+            "max_line_width": 38,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 3,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C1BA-C35A-A562-4BF3",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
+      "name": "components/dsp_core/src/mixer_rules.cpp",
+      "path": "components/dsp_core/src/mixer_rules.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        163
+      ],
+      "sha256": "08ed3f741682a6bbd446b0daa8445b4962848a441b2869bef420f0ead1aa0b96",
+      "metrics": {
+        "length_lines": 163,
+        "max_line_width": 78,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "0F1A-62CF-C88F-02F9",
+      "children": [
+        {
+          "kind": "function",
+          "name": "dsp::checkLevel",
+          "path": "components/dsp_core/src/mixer_rules.cpp",
+          "language": "cpp",
+          "lines": [
+            15,
+            26
+          ],
+          "sha256": "8107eaaaac8dccc3fdfddf12875fca5a563247ac0eca7ecb584db58306a01cdf",
+          "metrics": {
+            "cyclomatic_complexity": 4,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 3,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "E01A-68C5-0C2C-BACA",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "dsp::checkMute",
+          "path": "components/dsp_core/src/mixer_rules.cpp",
+          "language": "cpp",
+          "lines": [
+            29,
+            35
+          ],
+          "sha256": "082b96de1cb36397f95094a005accfbba0d7d80bbd902a8c793770d2202bb52a",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 7,
+            "max_line_width": 78,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "96FB-2860-0199-2305",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "dsp::decibelsOf",
+          "path": "components/dsp_core/src/mixer_rules.cpp",
+          "language": "cpp",
+          "lines": [
+            38,
+            42
+          ],
+          "sha256": "2b986e0ace33083bf43e4e9202effd5401228838f16d00092070261512c107d7",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 5,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "408A-633F-8088-56FE",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "dsp::trimOf",
+          "path": "components/dsp_core/src/mixer_rules.cpp",
+          "language": "cpp",
+          "lines": [
+            45,
+            53
+          ],
+          "sha256": "037160051dad7311bed0e566d534d6473f5b8b7b577da8b618e53a984dcc23d8",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 57,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B29B-4BE8-6DB9-EA77",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "dsp::sourceMuteFor",
+          "path": "components/dsp_core/src/mixer_rules.cpp",
+          "language": "cpp",
+          "lines": [
+            56,
+            62
+          ],
+          "sha256": "503eb99d0dc85667fe0716d10f247a951db18bb0873ea62d6eef544f8b2537ee",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 7,
+            "max_line_width": 41,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 2,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "C335-4F43-BD64-38DD",
+          "children": []
+        },
+        {
+          "kind": "class",
+          "name": "dsp::MixerRules",
+          "path": "components/dsp_core/src/mixer_rules.cpp",
+          "language": "cpp",
+          "lines": [
+            66,
+            155
+          ],
+          "sha256": "a9926d566d5f0c14fb283c839ebc8d9b246edec0358232b9d467a3c34d521ca6",
+          "metrics": {
+            "length_lines": 90
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "BAA6-9C1E-8D8F-BF65",
+          "children": [
+            {
+              "kind": "function",
+              "name": "dsp::MixerRules::apply",
+              "path": "components/dsp_core/src/mixer_rules.cpp",
+              "language": "cpp",
+              "lines": [
+                66,
+                84
+              ],
+              "sha256": "a78e00d00abc667272f428ac6e0aa23eebd1789f0bb3911e4aad6693a154d38e",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 2,
+                "length_lines": 19,
+                "max_line_width": 72,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 2,
+                "return_count": 2,
+                "boolean_parameters": 0,
+                "activated_objects": 6,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "CDA3-A87B-0320-3A8C",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "dsp::MixerRules::take(Draft&,const mixer::SetInputLevel&) const",
+              "path": "components/dsp_core/src/mixer_rules.cpp",
+              "language": "cpp",
+              "lines": [
+                86,
+                103
+              ],
+              "sha256": "1116b46bc0c3136bde529c2550457d0dd14720ff9e081b60261a0941900c60f3",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 2,
+                "length_lines": 18,
+                "max_line_width": 59,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 7,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "3B5D-15DD-7484-1F44",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "dsp::MixerRules::take(Draft&,const mixer::SetInputMute&) const",
+              "path": "components/dsp_core/src/mixer_rules.cpp",
+              "language": "cpp",
+              "lines": [
+                105,
+                116
+              ],
+              "sha256": "0b05e50d5f15fb77a7bdfdf73d8a5c8e1f8bba5182fc97cbafa71f3b1f7a0a47",
+              "metrics": {
+                "cyclomatic_complexity": 2,
+                "parameter_count": 2,
+                "length_lines": 12,
+                "max_line_width": 68,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 0,
+                "return_count": 1,
+                "boolean_parameters": 0,
+                "activated_objects": 4,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "5152-8419-E4FC-BFF1",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "dsp::MixerRules::take(Draft&,const mixer::SetOutputLevel&) const",
+              "path": "components/dsp_core/src/mixer_rules.cpp",
+              "language": "cpp",
+              "lines": [
+                118,
+                138
+              ],
+              "sha256": "604b827dac268cce762372d396801a9b4c039cc44a7a5e987f7792aae0c55dfa",
+              "metrics": {
+                "cyclomatic_complexity": 4,
+                "parameter_count": 2,
+                "length_lines": 21,
+                "max_line_width": 70,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 4,
+                "boolean_parameters": 0,
+                "activated_objects": 6,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "0E89-2F12-D973-4D76",
+              "children": []
+            },
+            {
+              "kind": "function",
+              "name": "dsp::MixerRules::take(Draft&,const mixer::SetOutputMute&) const",
+              "path": "components/dsp_core/src/mixer_rules.cpp",
+              "language": "cpp",
+              "lines": [
+                140,
+                155
+              ],
+              "sha256": "744b84c95e18d9ea82a42729c47b06e021b55b7d0978d50d0f2cf683310e63a9",
+              "metrics": {
+                "cyclomatic_complexity": 3,
+                "parameter_count": 2,
+                "length_lines": 16,
+                "max_line_width": 62,
+                "generic_name": false,
+                "swallowed_errors": 0,
+                "magic_numbers": 0,
+                "max_nesting": 1,
+                "return_count": 3,
+                "boolean_parameters": 0,
+                "activated_objects": 5,
+                "global_statements": 0,
+                "mixes_command_and_query": false,
+                "has_docstring": false,
+                "is_public": false,
+                "duplicate_count": 0
+              },
+              "violations": [],
+              "score": 100,
+              "level": "gold",
+              "certified": true,
+              "stamp": "A63D-BA75-CE3C-FB9A",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "dsp::afterListenedChanged",
+          "path": "components/dsp_core/src/mixer_rules.cpp",
+          "language": "cpp",
+          "lines": [
+            157,
+            161
+          ],
+          "sha256": "a05cc2d79e502e96495515697797992f55b5f03c11806394d270a726fa22605b",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 5,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": false,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "AA88-518A-364E-5843",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "components/dsp_core/src/mixer_state.cpp",
       "path": "components/dsp_core/src/mixer_state.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        72
+        2,
+        79
       ],
       "sha256": "f83c196f70dc4161f77272b0eea42211c5e03672a845f0edbd681bd39e362d95",
       "metrics": {
@@ -116543,8 +117506,8 @@
           "path": "components/dsp_core/src/mixer_state.cpp",
           "language": "cpp",
           "lines": [
-            13,
-            25
+            15,
+            27
           ],
           "sha256": "1e73fb7f704556dce8a50705403093f66331500bc4c823cbb76b24c9a722a792",
           "metrics": {
@@ -116578,8 +117541,8 @@
           "path": "components/dsp_core/src/mixer_state.cpp",
           "language": "cpp",
           "lines": [
-            29,
-            41
+            32,
+            44
           ],
           "sha256": "c06460ae5215a94ecaa1e571889553f1071b98806247f52b4d4c81822e6977e9",
           "metrics": {
@@ -116613,8 +117576,8 @@
           "path": "components/dsp_core/src/mixer_state.cpp",
           "language": "cpp",
           "lines": [
-            45,
-            70
+            49,
+            77
           ],
           "sha256": "041ba1fb856c1bad1d660d7e04ee03cf2665cd409434240e13f14034243919c1",
           "metrics": {
@@ -116632,8 +117595,8 @@
               "path": "components/dsp_core/src/mixer_state.cpp",
               "language": "cpp",
               "lines": [
-                45,
-                53
+                49,
+                57
               ],
               "sha256": "2b7e636579d56138a1cdb746b71daedac8d9928e75a97379858dffc246df804b",
               "metrics": {
@@ -116667,8 +117630,8 @@
               "path": "components/dsp_core/src/mixer_state.cpp",
               "language": "cpp",
               "lines": [
-                55,
-                58
+                60,
+                63
               ],
               "sha256": "22dc2c6bd86672ee1a54f9d543a8859695e06dee413f76ad524a93ab74f3ec86",
               "metrics": {
@@ -116702,8 +117665,8 @@
               "path": "components/dsp_core/src/mixer_state.cpp",
               "language": "cpp",
               "lines": [
-                60,
-                63
+                66,
+                69
               ],
               "sha256": "bc4bcf4b79247421c64759b62ef818f86a376bafcc79198e14eb31a5149630c0",
               "metrics": {
@@ -116737,8 +117700,8 @@
               "path": "components/dsp_core/src/mixer_state.cpp",
               "language": "cpp",
               "lines": [
-                65,
-                70
+                72,
+                77
               ],
               "sha256": "de92fdb98130a0f2cd5f0600fd48910e9cd4ceecf06bb39fd0253783ccc4b382",
               "metrics": {
@@ -457703,12 +458666,668 @@
     },
     {
       "kind": "module",
+      "name": "host_tests/dsp_core/mixer_rules_tests.cpp",
+      "path": "host_tests/dsp_core/mixer_rules_tests.cpp",
+      "language": "cpp",
+      "lines": [
+        1,
+        230
+      ],
+      "sha256": "4d87c56365a2e4951d6564514b0ca769f69398ec0bed5b99514a6aa60f564b2d",
+      "metrics": {
+        "length_lines": 230,
+        "max_line_width": 76,
+        "todo_count": 0,
+        "magic_numbers": 0,
+        "mutable_globals": 0,
+        "commented_code_lines": 0
+      },
+      "violations": [],
+      "score": 100,
+      "level": "gold",
+      "certified": true,
+      "stamp": "6D26-7B4F-A24B-AA0F",
+      "children": [
+        {
+          "kind": "function",
+          "name": "applied",
+          "path": "host_tests/dsp_core/mixer_rules_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            23,
+            28
+          ],
+          "sha256": "a94f05ee20e1bbb611911a9d784b6d30c9f9c0f76d1869abc179f5b6dc337465",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 6,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "48F3-98AC-395C-8FFF",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "refusalOf",
+          "path": "host_tests/dsp_core/mixer_rules_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            31,
+            34
+          ],
+          "sha256": "68aad7ca8de5d7276e0df805a0a106cfbacf370e7d79e9a390cc2614bb414901",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 4,
+            "max_line_width": 63,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "83AC-E164-4A3F-EF6B",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "onlyAction",
+          "path": "host_tests/dsp_core/mixer_rules_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            38,
+            43
+          ],
+          "sha256": "21eba4480630d698fa1ff387245ebe9bb0814f52d5df7f3fc037f30aa44589de",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 1,
+            "length_lines": 6,
+            "max_line_width": 58,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CAC0-9191-4C88-8E7B",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "withMuted",
+          "path": "host_tests/dsp_core/mixer_rules_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            46,
+            51
+          ],
+          "sha256": "1af9180270331a33bc01bd2a244e8edac1e3fb7d1e5699e6f08d895c401ed54a",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 1,
+            "length_lines": 6,
+            "max_line_width": 54,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 1,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "3848-4734-CD52-C922",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(MixerRules,InputLevelIsATrim)",
+          "path": "host_tests/dsp_core/mixer_rules_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            56,
+            67
+          ],
+          "sha256": "a34eed7a0f57cb04e6ce7278615a16c03874954f76a9869714dd25915e89021c",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "F61B-6E41-974B-A7CF",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(MixerRules,MuteOfTheListenedInputIsTheSourceMute)",
+          "path": "host_tests/dsp_core/mixer_rules_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            70,
+            80
+          ],
+          "sha256": "a8e391612e6c27e894161ef089cd6aea5774eb661fbc83dde1a271d200c981cf",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 68,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "A1F3-B1FD-4D80-74C1",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(MixerRules,MuteOfAnotherInputTouchesNothing)",
+          "path": "host_tests/dsp_core/mixer_rules_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            83,
+            91
+          ],
+          "sha256": "6ae6ef11c44828340fb185e517dea01d3d1e8d4f2adec403975c280516e2b867",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1925-2DFD-3957-1FA7",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(MixerRules,ListeningToAMutedInputKeepsTheSourceClosed)",
+          "path": "host_tests/dsp_core/mixer_rules_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            94,
+            103
+          ],
+          "sha256": "e9beb5c21479dd39f64dbfd56629e0221cf4b1837758530c2f56e01286988593",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 65,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B810-6B5B-4DE8-8C6A",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(MixerRules,SpeakerLevelIsTheVolume)",
+          "path": "host_tests/dsp_core/mixer_rules_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            106,
+            117
+          ],
+          "sha256": "f6636d1792955b3527054ae3a972be5cf7bf256903f2d13fdb5fc448ceb21bce",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 71,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B3C1-2FBF-D1D4-A792",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(MixerRules,SpeakerMuteIsTheOutputMute)",
+          "path": "host_tests/dsp_core/mixer_rules_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            120,
+            128
+          ],
+          "sha256": "6d81bd6b25c9a6c31d81965114f53c3f817ea6bc97b24ebd6e7594ea2a0a1691",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 9,
+            "max_line_width": 72,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 2,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "8CC9-08B7-6F06-4ACC",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(MixerRules,LineOutputsAreRefused)",
+          "path": "host_tests/dsp_core/mixer_rules_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            131,
+            140
+          ],
+          "sha256": "b22a07c705c27781b73a3d54b7b5269310f1ecbc64ea0b76926552517d7034db",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 74,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "CBE6-3BA3-999D-D777",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(MixerRules,NeverPretendsToMoveALineOutput)",
+          "path": "host_tests/dsp_core/mixer_rules_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            143,
+            155
+          ],
+          "sha256": "565cc7a1f277d434ae15c3322a68edce3836de958a7f40c7f0f21171c3c369c1",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 13,
+            "max_line_width": 75,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 5,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "766B-25A5-D68B-36CD",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(MixerRules,RefusesAMuteTheTableDoesNotHave)",
+          "path": "host_tests/dsp_core/mixer_rules_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            158,
+            167
+          ],
+          "sha256": "2814876d4c114ce3b2e98b8f383f655b72640f01dc11c8bd42305a9132132063",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 10,
+            "max_line_width": 66,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 3,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "20CA-5E13-05EE-D138",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(MixerRules,RefusesLevelsOutOfRange)",
+          "path": "host_tests/dsp_core/mixer_rules_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            170,
+            180
+          ],
+          "sha256": "a76deb61cbe8e45224f79bb345602ba1084a4c667783ddef98487f6e05db5a0f",
+          "metrics": {
+            "cyclomatic_complexity": 2,
+            "parameter_count": 2,
+            "length_lines": 11,
+            "max_line_width": 76,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 1,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "0648-CDB8-6EDD-F43A",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(MixerRules,KeepsTheOrderOfTheActions)",
+          "path": "host_tests/dsp_core/mixer_rules_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            183,
+            194
+          ],
+          "sha256": "08b0a55587c4f8d1a8eb176a66245117202e44e422a41eaf128750269c55f708",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 12,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D8EE-57D4-62F1-C292",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(MixerRules,AllOrNothing)",
+          "path": "host_tests/dsp_core/mixer_rules_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            197,
+            204
+          ],
+          "sha256": "0bae8d48eda476470640b4ee01bfb8597d3abc76345c98b157e3e9e9cdc5fdbe",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 1,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "1401-5795-D887-3B4D",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(MixerNames,Refusals)",
+          "path": "host_tests/dsp_core/mixer_rules_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            207,
+            214
+          ],
+          "sha256": "95db5e04c0c15298742db1d8a54d879bc920a65361734c70bf44aaa70ac2255c",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 8,
+            "max_line_width": 69,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "B66A-E826-11D2-5819",
+          "children": []
+        },
+        {
+          "kind": "function",
+          "name": "TEST(MixerNames,StripsAndKinds)",
+          "path": "host_tests/dsp_core/mixer_rules_tests.cpp",
+          "language": "cpp",
+          "lines": [
+            217,
+            230
+          ],
+          "sha256": "6d39da0a6e2151733b93936b204928a82278e86da228b3955096baae75c4c156",
+          "metrics": {
+            "cyclomatic_complexity": 1,
+            "parameter_count": 2,
+            "length_lines": 14,
+            "max_line_width": 70,
+            "generic_name": false,
+            "swallowed_errors": 0,
+            "magic_numbers": 0,
+            "max_nesting": 0,
+            "return_count": 0,
+            "boolean_parameters": 0,
+            "activated_objects": 0,
+            "global_statements": 0,
+            "mixes_command_and_query": false,
+            "has_docstring": true,
+            "is_public": false,
+            "duplicate_count": 0
+          },
+          "violations": [],
+          "score": 100,
+          "level": "gold",
+          "certified": true,
+          "stamp": "D541-C0E7-8A99-AF6D",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "module",
       "name": "host_tests/dsp_core/mixer_state_tests.cpp",
       "path": "host_tests/dsp_core/mixer_state_tests.cpp",
       "language": "cpp",
       "lines": [
-        1,
-        103
+        2,
+        112
       ],
       "sha256": "1776fa7260acd7d8233e73d4df0d70c58b73d8a780d9193f283f06fd07081f1d",
       "metrics": {
@@ -457731,8 +459350,8 @@
           "path": "host_tests/dsp_core/mixer_state_tests.cpp",
           "language": "cpp",
           "lines": [
-            17,
-            20
+            19,
+            22
           ],
           "sha256": "434b8f09f6e8b9dc85b5199f9c1cc7cb1b65c68ab78a7228c60d0028f9cca127",
           "metrics": {
@@ -457766,8 +459385,8 @@
           "path": "host_tests/dsp_core/mixer_state_tests.cpp",
           "language": "cpp",
           "lines": [
-            25,
-            34
+            28,
+            37
           ],
           "sha256": "ed7a97e45ab9e0f09cc913cff8862d52cc4845b99d01d963e2cf7fab83b34c17",
           "metrics": {
@@ -457801,8 +459420,8 @@
           "path": "host_tests/dsp_core/mixer_state_tests.cpp",
           "language": "cpp",
           "lines": [
-            37,
-            47
+            41,
+            51
           ],
           "sha256": "33e8b8430f3591377e8865af719ca8d5d022f01c91a1e3da6cae83d658c5185a",
           "metrics": {
@@ -457836,8 +459455,8 @@
           "path": "host_tests/dsp_core/mixer_state_tests.cpp",
           "language": "cpp",
           "lines": [
-            50,
-            60
+            55,
+            65
           ],
           "sha256": "7edeb4b3c614b3f8f7de75759d35da768eea19b738b1292482b65b62f3ef24b0",
           "metrics": {
@@ -457871,8 +459490,8 @@
           "path": "host_tests/dsp_core/mixer_state_tests.cpp",
           "language": "cpp",
           "lines": [
-            63,
-            69
+            69,
+            75
           ],
           "sha256": "98d1247cc4e598425bf0c2313f29a3a2529204bb07f30c12f160f390075cad58",
           "metrics": {
@@ -457906,8 +459525,8 @@
           "path": "host_tests/dsp_core/mixer_state_tests.cpp",
           "language": "cpp",
           "lines": [
-            72,
-            77
+            79,
+            84
           ],
           "sha256": "4457c07cd363655ff149c4469388a7c3af74dfd598aba65882ecf73c928de59b",
           "metrics": {
@@ -457941,8 +459560,8 @@
           "path": "host_tests/dsp_core/mixer_state_tests.cpp",
           "language": "cpp",
           "lines": [
-            80,
-            89
+            88,
+            97
           ],
           "sha256": "8e4131f8e7d81f025220fe9d90404c9744b78f46ff59c6b12e59c67053a97486",
           "metrics": {
@@ -457976,8 +459595,8 @@
           "path": "host_tests/dsp_core/mixer_state_tests.cpp",
           "language": "cpp",
           "lines": [
-            92,
-            103
+            101,
+            112
           ],
           "sha256": "9fa6e6f762871aa081e727de1c69a6e8b54b04cc50deffde5eb3f51e7c9029a6",
           "metrics": {
@@ -458013,12 +459632,12 @@
       "path": "host_tests/dsp_core/mixer_test_constants.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        16
+        2,
+        26
       ],
-      "sha256": "528457d3a53a58417b7354df92c1cc2119979ab886502b12519ceb02945314d6",
+      "sha256": "01b72fb9c60093a325a8b64e33acda2d0a74264922a4eea729b1a7fc324d8dfe",
       "metrics": {
-        "length_lines": 16,
+        "length_lines": 25,
         "max_line_width": 71,
         "todo_count": 0,
         "magic_numbers": 0,
@@ -458029,7 +459648,7 @@
       "score": 100,
       "level": "gold",
       "certified": true,
-      "stamp": "E51A-CAF1-4D22-5CCC",
+      "stamp": "E50B-73B2-C4C5-F7FB",
       "children": []
     },
     {
@@ -458038,8 +459657,8 @@
       "path": "host_tests/dsp_core/mixer_test_states.hpp",
       "language": "cpp",
       "lines": [
-        1,
-        33
+        2,
+        36
       ],
       "sha256": "9922910d0e9cab6b46ac313a690abd7903292b4bc907363350738c7d38e559ff",
       "metrics": {
@@ -458062,8 +459681,8 @@
           "path": "host_tests/dsp_core/mixer_test_states.hpp",
           "language": "cpp",
           "lines": [
-            12,
-            25
+            14,
+            27
           ],
           "sha256": "03df3a3d0a759da1251a5e82f9ee348ee1b4b5432a37154018303cc90f1feec7",
           "metrics": {
@@ -458097,8 +459716,8 @@
           "path": "host_tests/dsp_core/mixer_test_states.hpp",
           "language": "cpp",
           "lines": [
-            28,
-            31
+            31,
+            34
           ],
           "sha256": "2c377988abfc79485014c53ebcceb2594c6d72f98bc5fed1551d909451357c72",
           "metrics": {
@@ -679343,5 +680962,5 @@
       ]
     }
   ],
-  "certificate_id": "E1DD-3C57-FEC0-65B8"
+  "certificate_id": "82A3-26F3-2DD1-B1BB"
 }

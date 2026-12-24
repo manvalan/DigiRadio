@@ -816,6 +816,8 @@ add_library(dsp_core
   ../components/dsp_core/src/adau_boot.cpp
   ../components/dsp_core/src/mixer_inputs.cpp
   ../components/dsp_core/src/mixer_state.cpp
+  ../components/dsp_core/src/mixer_rules.cpp
+  ../components/dsp_core/src/mixer_names.cpp
   ../components/dsp_core/src/compressor.cpp
   ../components/dsp_core/src/compressor_setup.cpp
   ../components/dsp_core/src/toslink_delay_control.cpp
@@ -904,6 +906,7 @@ add_executable(dsp_core_tests
   dsp_core/adau_spi_device_tests.cpp
   dsp_core/adau_boot_tests.cpp
   dsp_core/mixer_state_tests.cpp
+  dsp_core/mixer_rules_tests.cpp
   dsp_core/adau_registers_tests.cpp
   dsp_core/dsp_service_start_tests.cpp
   dsp_core/audio_controls_tests.cpp

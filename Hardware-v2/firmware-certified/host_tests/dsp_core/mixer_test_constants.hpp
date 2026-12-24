@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E51A-CAF1-4D22-5CCC
+// uses-cert: stamp-file GOLD E50B-73B2-C4C5-F7FB
 /// @file
 /// Levels of the mixer tests, in tenths of a dB unless said otherwise.
 #pragma once
@@ -13,5 +13,14 @@ constexpr core::Level<core::ddB> kEsp32Trim{-60};
 constexpr core::Level<core::ddB> kSpeakerLevel{-300};
 constexpr core::Level<core::ddB> kLineLevel{0};
 constexpr core::Level<core::ddB> kLineOffLevel{-10};
+
+constexpr core::Level<core::ddB> kNewTrim{-30};
+constexpr core::Level<core::ddB> kNewSpeakerLevel{-255};
+constexpr core::Level<core::ddB> kTrimTooLoud{125};
+constexpr core::Level<core::ddB> kTrimTooSoft{-245};
+constexpr core::Level<core::ddB> kSpeakerTooLoud{125};
+
+constexpr double kNewTrimDb = -3.0;
+constexpr double kNewSpeakerDb = -25.5;
 
 }  // namespace dsp::test
