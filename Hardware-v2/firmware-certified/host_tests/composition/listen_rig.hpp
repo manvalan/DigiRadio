@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3C53-D92C-6702-C562
+// uses-cert: stamp-file GOLD 2D44-9540-C48F-1A5B
 /// @file
 /// The starter over the real dispatcher, analog control and gate, with the
 /// playback memory and the restore that reads it.
@@ -23,6 +23,7 @@
 #include "svc/last_station_memory.hpp"
 #include "svc/playback_resume.hpp"
 #include "svc/resume_ramp.hpp"
+#include "svc/sleep_desk.hpp"
 #include "svc/speaker_listening.hpp"
 #include "svc_shell/locked_playback_memory.hpp"
 
@@ -205,6 +206,32 @@ public:
     }
 };
 
+/// The analog supply as the sleep asks it.
+// uses-cert: stamp GOLD 3135-123F-352A-55D6
+class DomainStatus final : public svc::IAnalogStatus {
+public:
+    // uses-cert: stamp GOLD D743-5EF6-BB33-8A03
+    explicit DomainStatus(const power::IAnalogControl& control) noexcept
+        : control_{control}
+    {
+    }
+
+    // uses-cert: stamp GOLD 8C82-DF93-84D7-865C
+    [[nodiscard]] bool analogOn() const override
+    {
+        return control_.state(kSettled).state != power::AnalogState::Off;
+    }
+
+    // uses-cert: stamp GOLD D469-4B51-000A-4372
+    [[nodiscard]] core::PowerEpoch powerEpoch() const override
+    {
+        return core::PowerEpoch::first();
+    }
+
+private:
+    const power::IAnalogControl& control_;
+};
+
 /// The analog domain, the preference and the memory of the station.
 // uses-cert: stamp GOLD 5E04-8DD8-2D29-7C90
 struct RadioParts {
@@ -228,7 +255,7 @@ struct RadioParts {
 };
 
 /// The output standby over the domain.
-// uses-cert: stamp GOLD A110-DC94-920E-BFBE
+// uses-cert: stamp GOLD E12F-B816-DED2-12B7
 struct OutputParts : RadioParts {
     using RadioParts::RadioParts;
 
@@ -240,10 +267,14 @@ struct OutputParts : RadioParts {
     DomainCycle cycle{domain.control};
     /// The standby every actor uses.
     compose::StandbyLedger ledger{output, cycle};
+    /// The supply as the sleep asks it.
+    DomainStatus status{domain.control};
+    /// What is asked of the sleep timer.
+    svc::SleepDesk desk{status};
 };
 
 /// The starter over its real parts.
-// uses-cert: stamp GOLD 4BFA-0194-C21C-9A57
+// uses-cert: stamp GOLD C414-63C2-4245-DA25
 struct ListenRig : OutputParts {
     /// A charger start-up that worked, unless told otherwise.
     // uses-cert: stamp GOLD F07B-F592-09DF-FBE2
@@ -260,7 +291,7 @@ struct ListenRig : OutputParts {
         dispatcher, control, memory.last, preference, quiet}};
     /// The stop of a person.
     composition::ListenStopper stopper{
-        {starter, quiet, dispatcher, control}};
+        {starter, quiet, dispatcher, control, desk}};
 
     /// A listening command over HTTP at kAsked.
     // uses-cert: stamp GOLD F4A4-832A-40E0-CE0A

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8E08-20B9-0870-417E
+// uses-cert: stamp-file GOLD C5FE-AB34-6C0C-7847
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -462,7 +462,7 @@ void runPlatformSteps(Board& board)
 /// The alert line is made an input first: R11 pulls it up.
 /// The restart after a failed rejection gets the mute, before the confirm
 /// task starts.
-// uses-cert: stamp GOLD 30C9-0ECB-DC80-D3E2
+// uses-cert: stamp GOLD BB12-4AD7-1356-7AF7
 void startServices(Board& board)
 {
     static_cast<void>(board.base.platform.charge.alertPin.releaseToHighZ());
@@ -474,7 +474,7 @@ void startServices(Board& board)
             board.diagnostics.platformSteps.startup()),
         .guard = boot::GuardAction::ContinueBoot,
         .cutoff = {services.audio.services.listening.standby,
-                   board.base.roaming.update},
+                   board.base.roaming.update, services.loop.desk},
         .observers = {&board.diagnostics.power->observers,
                       &board.diagnostics.power->gauge,
                       &services.power.status, &services.power.status}});

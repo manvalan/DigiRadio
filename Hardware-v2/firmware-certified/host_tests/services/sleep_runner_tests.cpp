@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1395-C473-DB9B-E189
+// uses-cert: stamp-file GOLD 861C-4CD1-9EFD-73D0
 /// @file
 /// Tests of the states of the sleep: running, fading and requests.
 #include <gtest/gtest.h>
@@ -14,6 +14,7 @@ using Commands = std::vector<Command>;
 const svc::SleepRequest kStart{svc::SleepStart{kTwoMinutes}};
 const svc::SleepRequest kCancel{svc::SleepCancel{}};
 const svc::SleepRequest kYield{svc::SleepYield{}};
+const svc::SleepRequest kStop{svc::SleepStop{}};
 
 /// A sleep of two minutes half way through its fade out.
 // uses-cert: stamp GOLD 6D27-C062-3FF2-6F59
@@ -101,6 +102,30 @@ TEST(SleepRunner, YieldDuringTheFadeGivesNoCommand)
     rig.askAt(kHalfFadeAtMs, kYield);
     EXPECT_EQ(rig.phase(), SleepPhase::Idle);
     EXPECT_TRUE(rig.taken().empty());
+}
+
+// The radio goes off under a mute: nothing may reopen the output.
+// uses-cert: stamp GOLD A8EB-398D-E9E4-2748
+TEST(SleepRunner, StopDuringTheFadeRestoresWithoutWaking)
+{
+    FadingRig rig;
+    rig.askAt(kHalfFadeAtMs, kStop);
+    EXPECT_EQ(rig.phase(), SleepPhase::Idle);
+    EXPECT_EQ(rig.taken(), (Commands{kRestore}));
+    rig.tickAt(kTwoMinutesMs);
+    EXPECT_TRUE(rig.taken().empty());
+}
+
+// uses-cert: stamp GOLD 499A-A4FB-F552-F7E3
+TEST(SleepRunner, StopEndsAWakeStillRetrying)
+{
+    FadingRig rig;
+    rig.board.state().leaveFailures = kThreeFailures;
+    rig.askAt(kHalfFadeAtMs, kCancel);
+    static_cast<void>(rig.taken());
+    rig.askAt(kHalfFadeAtMs, kStop);
+    EXPECT_EQ(rig.phase(), SleepPhase::Idle);
+    EXPECT_EQ(rig.taken(), (Commands{kRestore}));
 }
 
 // uses-cert: stamp GOLD 0F40-D9FE-6AD5-0A36
