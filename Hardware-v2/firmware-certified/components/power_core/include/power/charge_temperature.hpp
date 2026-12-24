@@ -1,10 +1,10 @@
-// uses-cert: stamp-file GOLD 54F0-BDB4-D7A2-74B2
+// uses-cert: stamp-file GOLD C5AE-753F-1179-ACC1
 /// @file
 /// The temperature rule of the charge: the board has no sensor on the cell,
 /// so the die of the ESP32 stands in for it (batteria/02-analisi-piano.md,
-/// 2.f). The hot limit assumes a die warmer than the air around the cell.
-/// The sensor is not measured yet, so the rule is a coarse guard; limits
-/// and sources are in temperature_constants.hpp. The rule only ever holds
+/// 2.f). The hot limit allows for a sensor that reads low. The sensor is
+/// not calibrated, so the rule is a coarse guard; limits and sources are in
+/// temperature_constants.hpp. The rule only ever holds
 /// the charge: it never shuts anything down.
 #pragma once
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4235-A5EB-7A13-ADC7
+// uses-cert: stamp-file GOLD 5B66-1F59-7DB2-C656
 /// @file
 /// Values of the tests of the battery management (batteria/02-analisi-
 /// piano.md). Values only, so that every number has one name.
@@ -37,7 +37,7 @@ constexpr std::uint8_t kNoDpmByte = 0x0A;
 
 /// A room-temperature die.
 constexpr core::Temperature<core::degC> kWarmRoomDie{
-    core::TemperatureInterval<core::degC>{40}};
+    core::TemperatureInterval<core::degC>{25}};
 /// One degree below the cold stop.
 constexpr core::Temperature<core::degC> kBelowColdStop{
     core::TemperatureInterval<core::degC>{4}};
@@ -59,15 +59,30 @@ constexpr core::Temperature<core::degC> kAboveColdResume{
 /// The die of board 3 in a room of the house, held by the old rule.
 constexpr core::Temperature<core::degC> kHouseDie{
     core::TemperatureInterval<core::degC>{15}};
+/// One degree below the hot stop.
+constexpr core::Temperature<core::degC> kBelowHotStop{
+    core::TemperatureInterval<core::degC>{39}};
+/// The hot stop itself: the rule stops only above it.
+constexpr core::Temperature<core::degC> kAtHotStop{
+    core::TemperatureInterval<core::degC>{40}};
 /// One degree above the hot stop.
 constexpr core::Temperature<core::degC> kAboveHotStop{
-    core::TemperatureInterval<core::degC>{66}};
+    core::TemperatureInterval<core::degC>{41}};
 /// Between the hot resume and the hot stop.
 constexpr core::Temperature<core::degC> kInHotBand{
-    core::TemperatureInterval<core::degC>{62}};
+    core::TemperatureInterval<core::degC>{38}};
+/// The hot resume itself: the rule resumes only below it.
+constexpr core::Temperature<core::degC> kAtHotResume{
+    core::TemperatureInterval<core::degC>{35}};
 /// One degree below the hot resume.
 constexpr core::Temperature<core::degC> kBelowHotResume{
-    core::TemperatureInterval<core::degC>{59}};
+    core::TemperatureInterval<core::degC>{34}};
+/// A die on a summer day, at the charge limit of the similar cell.
+constexpr core::Temperature<core::degC> kSummerDie{
+    core::TemperatureInterval<core::degC>{45}};
+/// A die the former hot stop of 65 degrees still allowed.
+constexpr core::Temperature<core::degC> kFormerlyAllowedHotDie{
+    core::TemperatureInterval<core::degC>{60}};
 
 /// CONFIG as the gauge starts: RCOMP 0x97, ATHD 4 %.
 constexpr std::uint16_t kResetConfigWord = 0x971C;

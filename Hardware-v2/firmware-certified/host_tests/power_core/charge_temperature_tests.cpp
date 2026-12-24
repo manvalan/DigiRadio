@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 21DE-58BC-7F25-428C
+// uses-cert: stamp-file GOLD 7907-45E9-0373-9F69
 /// @file
 /// Host tests of the temperature rule of the charge.
 
@@ -94,6 +94,23 @@ TEST(ChargeTemperatureRule, HeatStopsAndResumesOnlyPastTheMargin)
     EXPECT_EQ(after({power_test::kAboveHotStop, power_test::kBelowHotResume}),
               TemperatureVerdict::Allowed);
     EXPECT_EQ(after({power_test::kInHotBand}), TemperatureVerdict::Allowed);
+}
+
+// uses-cert: stamp GOLD 1931-7662-D28F-D58A
+TEST(ChargeTemperatureRule, TheHotEdgesBelongToTheBand)
+{
+    EXPECT_EQ(after({power_test::kBelowHotStop}), TemperatureVerdict::Allowed);
+    EXPECT_EQ(after({power_test::kAtHotStop}), TemperatureVerdict::Allowed);
+    EXPECT_EQ(after({power_test::kAboveHotStop, power_test::kAtHotResume}),
+              TemperatureVerdict::TooHot);
+}
+
+// uses-cert: stamp GOLD 6BB2-B9E8-733D-01A8
+TEST(ChargeTemperatureRule, ASummerDieHoldsTheCharge)
+{
+    EXPECT_EQ(after({power_test::kSummerDie}), TemperatureVerdict::TooHot);
+    EXPECT_EQ(after({power_test::kFormerlyAllowedHotDie}),
+              TemperatureVerdict::TooHot);
 }
 
 // uses-cert: stamp GOLD CA94-43C0-37CA-52A9

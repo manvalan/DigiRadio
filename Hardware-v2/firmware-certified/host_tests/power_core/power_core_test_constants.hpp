@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 401A-B464-8D79-8616
+// uses-cert: stamp-file GOLD A826-AC4F-2116-66C6
 /// @file
 /// Values that the power tests use. The tests name every number here, so
 /// that no literal other than 0, 1 and 2 appears in a test source.
@@ -172,6 +172,9 @@ constexpr std::string_view kUnidentifiedPowerText =
     R"("soc":null,"cell_mv":null,"gauge":"absent",)"
     R"("battery":"unknown","analog_held":"no",)"
     R"("charge_limit_mv":null,"full_soc":null,"analog_auto":null})";
+/// The charge members while the temperature holds the charge.
+constexpr std::string_view kTemperatureHoldText =
+    R"("charge":"off","hold_reason":"temperature")";
 /// The preference member once a stored On is bound.
 constexpr std::string_view kAutoOnText = R"("analog_auto":"on"})";
 /// The preference member once a stored Off is bound.
