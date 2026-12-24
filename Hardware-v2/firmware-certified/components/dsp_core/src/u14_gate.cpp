@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AB65-F3D2-148C-D24D
+// uses-cert: stamp-file GOLD 2647-D10D-6D23-A94C
 /// @file
 /// The conditions of a U14 operation.
 
@@ -6,7 +6,7 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD E93B-5A81-22B0-51FE
+// uses-cert: stamp GOLD C478-30F9-EC1E-6E4A
 std::expected<void, U14Refusal> U14Gate::check() const
 {
     if (!analog_.analogOn()) {

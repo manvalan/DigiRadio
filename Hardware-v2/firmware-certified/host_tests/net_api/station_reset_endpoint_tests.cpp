@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BF1D-5332-1EB0-67E2
+// uses-cert: stamp-file GOLD 0553-4232-6C91-267B
 /// @file
 /// The reset of an unreadable station list over a fake port.
 
@@ -21,7 +21,7 @@ using boot::HttpStatus;
 constexpr std::string_view kConfirmed = R"({"confirm":"erase-stations"})";
 
 /// The fakes and the endpoint over them.
-// uses-cert: stamp GOLD 977C-AF34-6B9F-DFF4
+// uses-cert: stamp GOLD BDB1-BA70-2FD6-6C19
 class StationResetEndpointTest : public ::testing::Test {
 protected:
     api_test::FakeStationReset port;
@@ -29,7 +29,7 @@ protected:
     api::StationsResetEndpoint endpoint{port, gate};
 
     /// The answer to a POST.
-    // uses-cert: stamp GOLD 358D-70B3-0A8B-AD25
+    // uses-cert: stamp GOLD 1DD4-D57E-1840-76FF
     boot::HttpResponse post(std::string_view body)
     {
         const std::string text(body);
@@ -37,7 +37,7 @@ protected:
     }
 
     /// A 400 with a reason, with the port left alone.
-    // uses-cert: stamp GOLD 6919-BC2A-8670-C85D
+    // uses-cert: stamp GOLD 7EAF-500E-BB40-BBCB
     void expectBadRequest(std::string_view body, std::string_view reason)
     {
         const auto response = post(body);
@@ -50,7 +50,7 @@ protected:
     }
 };
 
-// uses-cert: stamp GOLD 548B-702B-5D2B-DFA6
+// uses-cert: stamp GOLD 9BA8-FEAA-161E-657E
 TEST_F(StationResetEndpointTest, TheConfirmedRequestResetsTheList)
 {
     const auto response = post(kConfirmed);
@@ -61,7 +61,7 @@ TEST_F(StationResetEndpointTest, TheConfirmedRequestResetsTheList)
     EXPECT_EQ(port.resets, 1U);
 }
 
-// uses-cert: stamp GOLD 180D-5D72-6D5E-9D52
+// uses-cert: stamp GOLD C1D1-FE7B-69CE-8DE7
 TEST_F(StationResetEndpointTest, AMissingOrWrongWordIsNotConfirmed)
 {
     for (const std::string_view body :
@@ -72,7 +72,7 @@ TEST_F(StationResetEndpointTest, AMissingOrWrongWordIsNotConfirmed)
     }
 }
 
-// uses-cert: stamp GOLD 3FF6-E004-54C9-A734
+// uses-cert: stamp GOLD A4E2-B9D2-0485-25B2
 TEST_F(StationResetEndpointTest, AnUnreadableBodyIsInvalidJson)
 {
     for (const std::string_view body : {"", "erase-stations", "[]", "{"}) {
@@ -80,7 +80,7 @@ TEST_F(StationResetEndpointTest, AnUnreadableBodyIsInvalidJson)
     }
 }
 
-// uses-cert: stamp GOLD A4F4-F18C-1954-2752
+// uses-cert: stamp GOLD 9D84-1C44-C4BE-3427
 TEST_F(StationResetEndpointTest, AListThatIsNotUnreadableIsAConflict)
 {
     port.failure = svc::StationListError::NotUnreadable;
@@ -92,7 +92,7 @@ TEST_F(StationResetEndpointTest, AListThatIsNotUnreadableIsAConflict)
               R"({"status":"error","reason":"not_unreadable"})");
 }
 
-// uses-cert: stamp GOLD F51F-F0B0-82CE-D6C2
+// uses-cert: stamp GOLD 37FD-7210-A0F4-D574
 TEST_F(StationResetEndpointTest, AFailedWriteIsReported)
 {
     port.failure = svc::StationListError::PersistFailed;
@@ -104,7 +104,7 @@ TEST_F(StationResetEndpointTest, AFailedWriteIsReported)
               R"({"status":"error","reason":"persist_failed"})");
 }
 
-// uses-cert: stamp GOLD 3EAF-B2B1-9B9E-2174
+// uses-cert: stamp GOLD 7EF6-1263-F735-01BD
 TEST_F(StationResetEndpointTest, OtherMethodsAreNotServed)
 {
     api_test::expectNotServed(endpoint, HttpMethod::Get);
@@ -113,7 +113,7 @@ TEST_F(StationResetEndpointTest, OtherMethodsAreNotServed)
     EXPECT_EQ(port.resets, 0U);
 }
 
-// uses-cert: stamp GOLD EA81-B2E5-20C3-E559
+// uses-cert: stamp GOLD BA38-6465-9384-0332
 TEST_F(StationResetEndpointTest, ADeniedCommandDoesNotReachThePort)
 {
     gate.answer = commands::Verdict::Denied;

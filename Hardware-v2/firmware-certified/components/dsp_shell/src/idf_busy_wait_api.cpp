@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E1E2-99E2-E809-DE35
+// uses-cert: stamp-file GOLD B07A-8E17-B7F4-F781
 /// @file
 /// ROM forwarder of the spinning wait.
 
@@ -10,7 +10,7 @@
 
 namespace dsp_shell {
 
-// uses-cert: stamp GOLD 63FA-CD97-2FA2-F596
+// uses-cert: stamp GOLD 1FAB-1035-CFE0-DA11
 void IdfBusyWaitApi::spin(core::Delay<core::us> time)
 {
     esp_rom_delay_us(static_cast<std::uint32_t>(time.value()));

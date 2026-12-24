@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9725-2849-45F8-779B
+// uses-cert: stamp-file GOLD 9D0C-B2DE-CA4A-AB23
 /// @file
 /// POST /api/tuner/scan and /api/tuner/scan/full.
 
@@ -19,7 +19,7 @@ using boot::HttpStatus;
 using commands::CommandId;
 
 /// The fake and the two endpoints over it.
-// uses-cert: stamp GOLD CFCB-20C5-9885-3817
+// uses-cert: stamp GOLD 1C57-BA09-F870-338F
 struct Rig {
     api_test::FakeRadioScan port;
     api_test::FakeCommandGate gate;
@@ -29,7 +29,7 @@ struct Rig {
     api_test::LongAsEndpoint sweep{band};
 };
 
-// uses-cert: stamp GOLD B2FD-964B-CA4E-0FA7
+// uses-cert: stamp GOLD 6EBE-E2AF-F271-9D5F
 boot::HttpResponse post(boot::IEndpoint& endpoint, const std::string& body)
 {
     return endpoint.handle(requestOf(HttpMethod::Post, body));
@@ -37,7 +37,7 @@ boot::HttpResponse post(boot::IEndpoint& endpoint, const std::string& body)
 
 }  // namespace
 
-// uses-cert: stamp GOLD F493-F608-4381-C93B
+// uses-cert: stamp GOLD 7290-9E17-F623-A8AF
 TEST(ScanEndpoint, ASearchRunsWithinItsDeadlineAndAnswersTheOutcome)
 {
     Rig rig;
@@ -53,7 +53,7 @@ TEST(ScanEndpoint, ASearchRunsWithinItsDeadlineAndAnswersTheOutcome)
     EXPECT_EQ(rig.port.calls.searches.front().band, api::TunerBand::Dab);
 }
 
-// uses-cert: stamp GOLD FAEB-05AF-5F30-D8FE
+// uses-cert: stamp GOLD C094-EC00-8121-554E
 TEST(ScanEndpoint, ABandScanOfTheAppRunsOverFmWithinItsDeadline)
 {
     Rig rig;
@@ -66,7 +66,7 @@ TEST(ScanEndpoint, ABandScanOfTheAppRunsOverFmWithinItsDeadline)
     EXPECT_EQ(rig.port.calls.deadlines.front(), api::kBandScanDeadline);
 }
 
-// uses-cert: stamp GOLD 0902-F148-AB60-EFAD
+// uses-cert: stamp GOLD D03C-911F-3FF4-EC6D
 TEST(ScanEndpoint, ARefusedBodyIsStoppedBeforeTheWorker)
 {
     Rig rig;
@@ -85,7 +85,7 @@ TEST(ScanEndpoint, ARefusedBodyIsStoppedBeforeTheWorker)
               R"({"status":"error","reason":"invalid_band"})");
 }
 
-// uses-cert: stamp GOLD 3C51-6C6F-B1CB-3CEC
+// uses-cert: stamp GOLD 8AFD-9D6A-400F-185E
 TEST(ScanEndpoint, ABandScanBodyThatIsNoObjectIsInvalidJson)
 {
     Rig rig;
@@ -97,7 +97,7 @@ TEST(ScanEndpoint, ABandScanBodyThatIsNoObjectIsInvalidJson)
     EXPECT_TRUE(rig.port.calls.bands.empty());
 }
 
-// uses-cert: stamp GOLD E774-B130-C0F0-B9B4
+// uses-cert: stamp GOLD 674E-652B-F45D-DEF0
 TEST(ScanEndpoint, APortFailureAnswersAsTheTunerCommands)
 {
     Rig rig;
@@ -111,7 +111,7 @@ TEST(ScanEndpoint, APortFailureAnswersAsTheTunerCommands)
     }
 }
 
-// uses-cert: stamp GOLD 1435-2844-EB1F-3370
+// uses-cert: stamp GOLD 1C2C-3C4E-58F3-2039
 TEST(ScanEndpoint, ARefusedCommandOrMethodNeverReachesThePort)
 {
     Rig rig;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8290-DEBC-71FF-FE35
+// uses-cert: stamp-file GOLD F9AA-D494-6E8B-859F
 /// @file
 /// DAB following.
 
@@ -11,7 +11,7 @@ namespace radio {
 namespace {
 
 /// The single place of a return.
-// uses-cert: stamp GOLD 5117-39CB-0F0C-10E3
+// uses-cert: stamp GOLD 99C2-0732-71AD-9E27
 FollowCandidates returnTo(const DabReturnTarget& target) noexcept
 {
     FollowCandidates one;
@@ -21,7 +21,7 @@ FollowCandidates returnTo(const DabReturnTarget& target) noexcept
 }
 
 /// What to count for a taken candidate, and the way back from FM.
-// uses-cert: stamp GOLD 56C5-7B0D-4E8D-B6B1
+// uses-cert: stamp GOLD 1B87-9F11-9D4F-723E
 FollowEvent eventOf(const Listening& origin,
                     const FollowCandidate& taken) noexcept
 {
@@ -35,7 +35,7 @@ FollowEvent eventOf(const Listening& origin,
 }
 
 /// Whether the station heard is no longer the one that took the place.
-// uses-cert: stamp GOLD B8E2-7992-C650-C1B5
+// uses-cert: stamp GOLD 942D-8587-D224-25FC
 bool movedAway(const DabReturnPolicy& way, const IFmStationIdentity& station)
 {
     const auto kept = way.target();
@@ -44,7 +44,7 @@ bool movedAway(const DabReturnPolicy& way, const IFmStationIdentity& station)
 }
 
 /// Arms the way back after a fall to FM, forgets it on a DAB service.
-// uses-cert: stamp GOLD D9D5-C38D-9655-74E5
+// uses-cert: stamp GOLD 2883-21F0-9674-CE51
 void keepWayBack(DabReturnPolicy& way, const Listening& origin,
                  const FollowCandidate& taken, core::Instant<core::ms> now)
 {
@@ -58,14 +58,14 @@ void keepWayBack(DabReturnPolicy& way, const Listening& origin,
 
 }  // namespace
 
-// uses-cert: stamp GOLD F01E-8365-769D-7321
+// uses-cert: stamp GOLD 0084-3CAB-CEAC-0A59
 DabFollowing::DabFollowing(IFmStationIdentity& station,
                            IFollowLog& log) noexcept
     : station_(station), log_(log)
 {
 }
 
-// uses-cert: stamp GOLD C7CB-7FF8-72DE-D819
+// uses-cert: stamp GOLD FCAD-EF34-F12B-E6F6
 RadioStatus DabFollowing::step(const DabTurn& turn)
 {
     if (hunt_) {
@@ -81,7 +81,7 @@ RadioStatus DabFollowing::step(const DabTurn& turn)
     return {};
 }
 
-// uses-cert: stamp GOLD B962-CEAF-941E-F0C6
+// uses-cert: stamp GOLD A5D8-998C-8DB6-319D
 RadioStatus DabFollowing::watch(FollowDesk& desk, core::Instant<core::ms> now)
 {
     const Listening playing = desk.listening();
@@ -107,7 +107,7 @@ RadioStatus DabFollowing::watch(FollowDesk& desk, core::Instant<core::ms> now)
                                                   : RadioStatus{};
 }
 
-// uses-cert: stamp GOLD 7176-7679-0EB1-043B
+// uses-cert: stamp GOLD E020-A62B-FD2D-12A9
 RadioStatus DabFollowing::readLinks(FollowDesk& desk,
                                     core::Instant<core::ms> now)
 {
@@ -122,7 +122,7 @@ RadioStatus DabFollowing::readLinks(FollowDesk& desk,
                         links_);
 }
 
-// uses-cert: stamp GOLD C591-F92D-FCAD-EFC7
+// uses-cert: stamp GOLD 4857-DED4-5BF5-095E
 void DabFollowing::begin(const Listening& playing,
                          core::Instant<core::ms> now)
 {
@@ -135,7 +135,7 @@ void DabFollowing::begin(const Listening& playing,
     log_.note(follow::DabHunted{});
 }
 
-// uses-cert: stamp GOLD EE62-6079-BD5F-A01B
+// uses-cert: stamp GOLD 1BEE-9073-0406-A854
 void DabFollowing::tryReturn(const DabTurn& turn)
 {
     if (movedAway(back_, station_)) {
@@ -150,7 +150,7 @@ void DabFollowing::tryReturn(const DabTurn& turn)
     }
 }
 
-// uses-cert: stamp GOLD DCC0-8D6D-1035-BAB8
+// uses-cert: stamp GOLD 0570-9242-9216-F3B3
 RadioStatus DabFollowing::search(FollowDesk& desk,
                                  core::Instant<core::ms> now)
 {
@@ -166,7 +166,7 @@ RadioStatus DabFollowing::search(FollowDesk& desk,
     return {};
 }
 
-// uses-cert: stamp GOLD 0D29-916A-67BC-AA1A
+// uses-cert: stamp GOLD D682-93BD-3B87-0019
 void DabFollowing::finish(core::Instant<core::ms> now)
 {
     if (const auto taken = hunt_->taken()) {
@@ -177,19 +177,19 @@ void DabFollowing::finish(core::Instant<core::ms> now)
     hunt_.reset();
 }
 
-// uses-cert: stamp GOLD D975-90A1-1BE0-24F8
+// uses-cert: stamp GOLD 045A-249F-10AF-B0FB
 void DabFollowing::interrupt(FollowDesk& desk)
 {
     endHunt(hunt_, desk);
 }
 
-// uses-cert: stamp GOLD 5529-D304-F37C-1EB5
+// uses-cert: stamp GOLD A637-09CE-D531-B456
 void DabFollowing::cancel() noexcept
 {
     hunt_.reset();
 }
 
-// uses-cert: stamp GOLD 31E7-2E86-9148-B2EC
+// uses-cert: stamp GOLD 57C1-C574-2D5B-8FDD
 void DabFollowing::release()
 {
     if (back_.target()) {
@@ -198,7 +198,7 @@ void DabFollowing::release()
     }
 }
 
-// uses-cert: stamp GOLD 4BFD-87DF-5C3A-8D9C
+// uses-cert: stamp GOLD 56DB-F538-EE0B-1F27
 bool DabFollowing::isHunting() const noexcept
 {
     return hunt_.has_value();

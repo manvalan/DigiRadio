@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5D97-45DC-8B0D-64DB
+// uses-cert: stamp-file GOLD EBA6-7B9C-D9B5-E96F
 /// @file
 /// A fake of the mailbox of the sleep.
 #pragma once
@@ -12,7 +12,7 @@
 namespace api_test {
 
 /// Keeps every request and answers the status the test chose.
-// uses-cert: stamp GOLD DF2D-3627-71FC-6642
+// uses-cert: stamp GOLD 2C23-5E81-CE54-2CC2
 class FakeSleepMailbox final : public svc::ISleepControl {
 public:
     /// Refusal every request gets, when set.
@@ -23,7 +23,7 @@ public:
     std::vector<svc::SleepRequest> asked;
 
     /// Records the request.
-    // uses-cert: stamp GOLD 9B36-BEB7-A287-D043
+    // uses-cert: stamp GOLD 9BAE-DF7B-E691-EB1D
     [[nodiscard]] std::expected<void, svc::SleepRequestError> request(
         const svc::SleepRequest& wanted) override
     {
@@ -35,7 +35,7 @@ public:
     }
 
     /// The chosen status.
-    // uses-cert: stamp GOLD FEC5-0E87-AA7D-F10D
+    // uses-cert: stamp GOLD 1075-CA26-1C04-389E
     [[nodiscard]] svc::SleepStatus status() const override { return said; }
 };
 

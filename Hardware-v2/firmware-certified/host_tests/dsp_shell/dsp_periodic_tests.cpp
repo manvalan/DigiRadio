@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2F5C-807E-8DD4-0C94
+// uses-cert: stamp-file GOLD B4BF-5027-BB21-7865
 /// @file
 /// Host tests of the DSP tick behind the periodic interface.
 
@@ -9,7 +9,7 @@
 #include "instant_at.hpp"
 
 /// Each period is one tick: the service comes up and is published.
-// uses-cert: stamp GOLD 67AA-63BD-306C-5058
+// uses-cert: stamp GOLD 7D76-23EA-C56B-A832
 TEST(DspPeriodic, RunsOneTickOfTheDspTask)
 {
     dsp::test::TaskBench bench;

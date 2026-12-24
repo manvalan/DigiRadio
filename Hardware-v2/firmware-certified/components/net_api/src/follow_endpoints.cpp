@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C9B0-3C6E-1372-41D8
+// uses-cert: stamp-file GOLD 6550-180D-4048-175F
 /// @file
 /// The following and signal routes: gate, one call of the port, answer.
 
@@ -21,7 +21,7 @@ constexpr Route kWriteRoute{boot::HttpMethod::Post,
 
 }  // namespace
 
-// uses-cert: stamp GOLD BCBD-3015-886B-4B5C
+// uses-cert: stamp GOLD BEF4-E5ED-3198-C99D
 boot::HttpResponse AfFollowEndpoint::handle(const boot::HttpRequest& request)
 {
     if (request.method == boot::HttpMethod::Post) {
@@ -30,7 +30,7 @@ boot::HttpResponse AfFollowEndpoint::handle(const boot::HttpRequest& request)
     return read(request);
 }
 
-// uses-cert: stamp GOLD 35E2-EF1A-0448-0CB7
+// uses-cert: stamp GOLD 5152-7999-13D1-B581
 boot::HttpResponse AfFollowEndpoint::read(
     const boot::HttpRequest& request) const
 {
@@ -40,7 +40,7 @@ boot::HttpResponse AfFollowEndpoint::read(
     return statsAnswer();
 }
 
-// uses-cert: stamp GOLD 8393-B621-2B3B-2D21
+// uses-cert: stamp GOLD 3E16-84A8-DA1E-7DEA
 boot::HttpResponse AfFollowEndpoint::write(const boot::HttpRequest& request)
 {
     if (const auto refusal = refusalOf(request, kWriteRoute, gate_)) {
@@ -57,7 +57,7 @@ boot::HttpResponse AfFollowEndpoint::write(const boot::HttpRequest& request)
     return statsAnswer();
 }
 
-// uses-cert: stamp GOLD AAF6-D01B-472B-7409
+// uses-cert: stamp GOLD 1E18-30B8-A78C-04FC
 boot::HttpResponse AfFollowEndpoint::statsAnswer() const
 {
     const auto stats = port_.stats();
@@ -67,7 +67,7 @@ boot::HttpResponse AfFollowEndpoint::statsAnswer() const
     return okResponse(serializeAfStats(*stats));
 }
 
-// uses-cert: stamp GOLD 50DF-8743-68F1-17FB
+// uses-cert: stamp GOLD C5D0-9D7D-D75E-1C68
 boot::HttpResponse SignalEndpoint::handle(const boot::HttpRequest& request)
 {
     if (const auto refusal = refusalOf(request, kReadRoute, gate_)) {

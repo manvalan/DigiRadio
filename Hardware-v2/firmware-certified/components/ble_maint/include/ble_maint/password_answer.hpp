@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 37D8-D131-4A55-0045
+// uses-cert: stamp-file GOLD DED1-62D1-5827-877E
 /// @file
 /// Answers of the password endpoint: one status and one code each, with no
 /// text of the request in them.

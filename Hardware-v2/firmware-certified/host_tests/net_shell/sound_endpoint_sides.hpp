@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C3C0-35BA-C78D-3314
+// uses-cert: stamp-file GOLD DBA0-69ED-A4C3-854F
 /// @file
 /// The real endpoints of the board option and of the mixer over their fakes.
 #pragma once
@@ -13,9 +13,9 @@
 namespace net_shell_test {
 
 /// The board option endpoints over their fake.
-// uses-cert: stamp GOLD 28A9-C598-C651-AE18
+// uses-cert: stamp GOLD 9A29-38AB-EBA3-C6CA
 struct EspI2sSide {
-    // uses-cert: stamp GOLD 4A23-5A05-57AE-EE82
+    // uses-cert: stamp GOLD 9955-315C-80FD-C14E
     explicit EspI2sSide(const api::ICommandGate& gate)
         : query(option, gate),
           on({dispatcher, option, gate}, dsp::Esp32I2s::On),
@@ -30,15 +30,15 @@ struct EspI2sSide {
     api::EspI2sSwitchEndpoint off;
 
     /// The references the server takes.
-    // uses-cert: stamp GOLD 5EB3-1FB8-0146-4FD3
+    // uses-cert: stamp GOLD D7B2-63E2-B353-762F
     net_shell::EspI2sApiEndpoints all() { return {query, on, off}; }
 };
 
 /// The mixer route over its fake and the meters of the DSP side.
-// uses-cert: stamp GOLD AE95-AEEF-DB32-CD10
+// uses-cert: stamp GOLD 4F23-A5AF-A41E-CEE7
 struct MixerSide {
     /// The meters and the gate must outlive the side.
-    // uses-cert: stamp GOLD BBF6-7EE9-8E51-FC6D
+    // uses-cert: stamp GOLD 9E1E-F17B-C361-92B5
     MixerSide(const api::ILevelMeters& meters, const api::ICommandGate& gate)
         : endpoint({mixer, meters}, gate)
     {

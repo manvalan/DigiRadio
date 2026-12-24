@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CFA6-D143-979F-3045
+// uses-cert: stamp-file GOLD 2D8E-D82A-2FE9-B6E9
 /// @file
 /// Host tests of the one command that writes the sound of a source.
 
@@ -19,7 +19,7 @@ namespace {
 using dsp::test::TaskBench;
 
 /// The reference band.
-// uses-cert: stamp GOLD EC74-EE13-F33E-D0EB
+// uses-cert: stamp GOLD 0F9B-A121-3057-3B4F
 dsp::EqBandSetting band()
 {
     return dsp::EqBandSetting::make(dsp::test::kRefCenterHz,
@@ -29,7 +29,7 @@ dsp::EqBandSetting band()
 
 /// The reference band in the first stage of the profile and in the first
 /// free one, a Bluetooth trim of 0 dB, no loudness and no enhancer.
-// uses-cert: stamp GOLD 1791-313A-54B7-A675
+// uses-cert: stamp GOLD A4B9-70A1-6015-503E
 dsp::ApplySourceSound sourceSound()
 {
     dsp::EqBands eq;
@@ -43,7 +43,7 @@ dsp::ApplySourceSound sourceSound()
 }
 
 /// The word the chip holds in a cell.
-// uses-cert: stamp GOLD 2301-E5FA-E70A-58E1
+// uses-cert: stamp GOLD A146-AAC2-84D0-69ED
 std::int32_t held(TaskBench& bench, std::uint16_t cell)
 {
     return dsp::readCellWord(bench.parts.bus, cell).value();
@@ -53,7 +53,7 @@ std::int32_t held(TaskBench& bench, std::uint16_t cell)
 
 /// One command writes both groups of bands, the trim, the loudness and the
 /// enhancer.
-// uses-cert: stamp GOLD 59BE-0B65-4D08-BEE7
+// uses-cert: stamp GOLD 7C83-04CB-306B-8325
 TEST(SourceSound, WritesTheWholeSoundInOneCommand)
 {
     TaskBench bench;
@@ -71,7 +71,7 @@ TEST(SourceSound, WritesTheWholeSoundInOneCommand)
 }
 
 /// A band that does not read back ends the command before the trim.
-// uses-cert: stamp GOLD 6F07-CEAE-CAB9-F9EF
+// uses-cert: stamp GOLD D312-DB42-52AF-5AFC
 TEST(SourceSound, AFailedBandWritesNoTrim)
 {
     TaskBench bench;

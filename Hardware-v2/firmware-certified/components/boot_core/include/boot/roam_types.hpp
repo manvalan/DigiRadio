@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2D9E-7B58-DCB7-BCF1
+// uses-cert: stamp-file GOLD 3865-4682-C62C-F3AF
 /// @file
 /// What the station knows about the nodes of its network.
 #pragma once
@@ -16,7 +16,7 @@ namespace boot {
 using Bssid = std::array<std::uint8_t, 6>;
 
 /// A node of the same network seen by a scan.
-// uses-cert: stamp GOLD CA51-A6E6-75D9-2AD4
+// uses-cert: stamp GOLD A657-B2DE-7CAE-C0A5
 struct ApCandidate {
     /// Address of the node.
     Bssid bssid;
@@ -27,7 +27,7 @@ struct ApCandidate {
 };
 
 /// How the station looks for the node to join in a mesh network.
-// uses-cert: stamp GOLD 43E1-3E3F-0485-7FA2
+// uses-cert: stamp GOLD 5E61-77E4-BB95-AED3
 struct StaJoinSettings {
     /// Scan every channel before joining, not only until the first match.
     bool scanAllChannels;
@@ -44,7 +44,7 @@ struct StaJoinSettings {
 };
 
 /// The node the station is joined to.
-// uses-cert: stamp GOLD D552-5033-30AD-263B
+// uses-cert: stamp GOLD C33E-4A72-725C-D954
 struct LinkInfo {
     /// Signal of the node.
     core::Level<core::dBm> rssi{0};
@@ -55,7 +55,7 @@ struct LinkInfo {
 };
 
 /// What the roaming did so far, for the health card.
-// uses-cert: stamp GOLD 8563-F868-7C25-D67A
+// uses-cert: stamp GOLD 1DB2-EABA-5C8F-43BD
 struct RoamStats {
     /// Moves to another node that were requested.
     std::uint32_t moves;

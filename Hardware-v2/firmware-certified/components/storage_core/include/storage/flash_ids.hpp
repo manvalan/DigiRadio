@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B0AA-4998-77D7-393E
+// uses-cert: stamp-file GOLD 56A3-1DA6-CE9C-8A38
 /// @file
 /// JEDEC identity bytes and sizes of the flash parts of the boards, the
 /// table of the known parts, and the bytes that a blank read holds. This

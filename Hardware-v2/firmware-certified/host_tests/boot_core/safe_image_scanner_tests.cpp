@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B0A3-978C-E0C6-749B
+// uses-cert: stamp-file GOLD 0351-2123-CEFF-03B3
 /// @file
 /// Host tests of the safe-image marker scanner.
 
@@ -28,7 +28,7 @@ static_assert(sizeof(kExpectedMarker) - 1 == boot::kSafeMarkerLength,
 
 /// An image of the given size filled with zeros, holding the marker at
 /// position.
-// uses-cert: stamp GOLD EFDF-5409-BE74-5E8B
+// uses-cert: stamp GOLD E1DE-4FDA-6312-031B
 Bytes imageWithMarkerAt(std::size_t size, std::size_t position)
 {
     Bytes image(size, 0);
@@ -39,7 +39,7 @@ Bytes imageWithMarkerAt(std::size_t size, std::size_t position)
 }
 
 /// Feeds the image to the scanner in blocks of the given size.
-// uses-cert: stamp GOLD 527F-7DCE-CD03-B233
+// uses-cert: stamp GOLD 1B0D-753A-A732-3A7D
 void feedInBlocks(boot::SafeImageScanner& scanner, const Bytes& image,
                   std::size_t blockSize)
 {
@@ -52,7 +52,7 @@ void feedInBlocks(boot::SafeImageScanner& scanner, const Bytes& image,
 }
 
 /// Feeds the image as two blocks, cut after the given number of bytes.
-// uses-cert: stamp GOLD 6E88-4179-4664-B009
+// uses-cert: stamp GOLD 70C8-543C-0110-48FD
 void feedSplitAt(boot::SafeImageScanner& scanner, const Bytes& image,
                  std::size_t cut)
 {
@@ -69,7 +69,7 @@ constexpr std::size_t kSmallImageSize =
     kSmallPadding + boot::kSafeMarkerLength + kSmallPadding;
 
 /// The small image: the marker between two bytes of filler.
-// uses-cert: stamp GOLD F575-4F60-42AA-E3D2
+// uses-cert: stamp GOLD 81BA-7B53-C7BA-7DB8
 Bytes smallImageWithMarker()
 {
     return imageWithMarkerAt(kSmallImageSize, kSmallMarkerPosition);
@@ -77,7 +77,7 @@ Bytes smallImageWithMarker()
 
 }  // namespace
 
-// uses-cert: stamp GOLD 515E-8B36-8117-0CAE
+// uses-cert: stamp GOLD 8D2C-A4B7-3B3C-779A
 TEST(SafeImageScanner, ImageWithoutMarkerIsNotFound)
 {
     boot::SafeImageScanner scanner;
@@ -87,7 +87,7 @@ TEST(SafeImageScanner, ImageWithoutMarkerIsNotFound)
     EXPECT_EQ(scanner.scanned(), image.size());
 }
 
-// uses-cert: stamp GOLD 24AF-21CB-3630-6FA5
+// uses-cert: stamp GOLD 460B-5464-4197-DB8C
 TEST(SafeImageScanner, MarkerAtStartIsFound)
 {
     boot::SafeImageScanner scanner;
@@ -96,7 +96,7 @@ TEST(SafeImageScanner, MarkerAtStartIsFound)
     EXPECT_TRUE(scanner.found());
 }
 
-// uses-cert: stamp GOLD 3628-88EF-96A8-D5F5
+// uses-cert: stamp GOLD 38B3-ABA7-386D-02F8
 TEST(SafeImageScanner, MarkerInTheMiddleIsFound)
 {
     boot::SafeImageScanner scanner;
@@ -106,7 +106,7 @@ TEST(SafeImageScanner, MarkerInTheMiddleIsFound)
     EXPECT_TRUE(scanner.found());
 }
 
-// uses-cert: stamp GOLD B820-2127-3DD9-1A4D
+// uses-cert: stamp GOLD 3640-3952-1649-2972
 TEST(SafeImageScanner, MarkerSplitAtEveryCutIsFound)
 {
     const Bytes image = smallImageWithMarker();
@@ -117,7 +117,7 @@ TEST(SafeImageScanner, MarkerSplitAtEveryCutIsFound)
     }
 }
 
-// uses-cert: stamp GOLD 1FD5-7F13-6ED9-F871
+// uses-cert: stamp GOLD C206-E5D2-22CF-18FC
 TEST(SafeImageScanner, MarkerSplitInOneByteBlocksIsFound)
 {
     boot::SafeImageScanner scanner;
@@ -125,7 +125,7 @@ TEST(SafeImageScanner, MarkerSplitInOneByteBlocksIsFound)
     EXPECT_TRUE(scanner.found());
 }
 
-// uses-cert: stamp GOLD 55CB-A211-0623-2043
+// uses-cert: stamp GOLD F4FC-8DD7-DF71-345F
 TEST(SafeImageScanner, MarkerEndingOnTheLastScannedByteIsFound)
 {
     constexpr std::size_t position =
@@ -138,7 +138,7 @@ TEST(SafeImageScanner, MarkerEndingOnTheLastScannedByteIsFound)
     EXPECT_EQ(scanner.scanned(), boot::kScanLimitBytes);
 }
 
-// uses-cert: stamp GOLD 1F26-B276-8847-D003
+// uses-cert: stamp GOLD A757-7200-EE0D-0DD8
 TEST(SafeImageScanner, MarkerEndingOneByteAfterTheLimitIsNotFound)
 {
     constexpr std::size_t position =
@@ -152,7 +152,7 @@ TEST(SafeImageScanner, MarkerEndingOneByteAfterTheLimitIsNotFound)
     EXPECT_EQ(scanner.scanned(), boot::kScanLimitBytes);
 }
 
-// uses-cert: stamp GOLD A35E-2FD7-CBD2-1B9F
+// uses-cert: stamp GOLD 1975-36B2-28F9-A3CD
 TEST(SafeImageScanner, MarkerPastTheLimitInOwnBlockIsIgnored)
 {
     boot::SafeImageScanner scanner;
@@ -163,7 +163,7 @@ TEST(SafeImageScanner, MarkerPastTheLimitInOwnBlockIsIgnored)
     EXPECT_EQ(scanner.scanned(), boot::kScanLimitBytes);
 }
 
-// uses-cert: stamp GOLD 881C-A202-ABAC-1A96
+// uses-cert: stamp GOLD DB89-02E1-4FAB-C113
 TEST(SafeImageScanner, FoundStaysSetAndStopsCounting)
 {
     boot::SafeImageScanner scanner;
@@ -175,7 +175,7 @@ TEST(SafeImageScanner, FoundStaysSetAndStopsCounting)
     EXPECT_EQ(scanner.scanned(), scannedWhenFound);
 }
 
-// uses-cert: stamp GOLD 2B83-C928-B913-3F85
+// uses-cert: stamp GOLD 1165-D851-B6B2-083E
 TEST(SafeImageScanner, ResetForgetsFoundAndScannedBytes)
 {
     boot::SafeImageScanner scanner;
@@ -186,7 +186,7 @@ TEST(SafeImageScanner, ResetForgetsFoundAndScannedBytes)
     EXPECT_EQ(scanner.scanned(), 0U);
 }
 
-// uses-cert: stamp GOLD A7DB-5FC1-1CA7-1FCA
+// uses-cert: stamp GOLD B215-EF78-8A68-E70D
 TEST(SafeImageScanner, ResetDropsTheTailOfThePreviousImage)
 {
     const Bytes image = smallImageWithMarker();

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EC99-2BBB-30C5-BAC0
+// uses-cert: stamp-file GOLD 5E47-1BC5-4982-8A1B
 /// @file
 /// Host tests of the DSP program image: synthetic cases and the real file.
 
@@ -19,14 +19,14 @@ namespace {
 using Buffer = std::vector<std::uint8_t>;
 
 /// A writable copy of the valid synthetic image.
-// uses-cert: stamp GOLD 743D-0F79-D4C2-8E94
+// uses-cert: stamp GOLD 91E6-E21C-7E1B-55CB
 Buffer validImage()
 {
     return {dsp::test::kValidImage.begin(), dsp::test::kValidImage.end()};
 }
 
 /// An image with one write of zeros.
-// uses-cert: stamp GOLD 9ECF-3608-4079-10D4
+// uses-cert: stamp GOLD BC67-77D5-FFDD-6C40
 Buffer oneWrite(const dsp::test::WriteCase& write)
 {
     Buffer image{
@@ -40,7 +40,7 @@ Buffer oneWrite(const dsp::test::WriteCase& write)
 }
 
 /// True when the parser refuses the bytes as a bad image.
-// uses-cert: stamp GOLD E95C-E61B-D85C-BC7C
+// uses-cert: stamp GOLD F385-F1D0-82B7-D393
 bool refused(const Buffer& bytes)
 {
     const auto image = dsp::ProgramImage::parse(bytes);
@@ -48,7 +48,7 @@ bool refused(const Buffer& bytes)
 }
 
 /// The committed image of program v5.
-// uses-cert: stamp GOLD F28A-F01C-30EE-279B
+// uses-cert: stamp GOLD 86E6-F1C5-ED73-39B3
 Buffer committedImage()
 {
     std::ifstream file{DSP_PROGRAM_V5_PATH, std::ios::binary};
@@ -58,7 +58,7 @@ Buffer committedImage()
 }  // namespace
 
 /// Both records come back with kind, address and data.
-// uses-cert: stamp GOLD 4665-7639-DC1A-36B5
+// uses-cert: stamp GOLD 6170-0EAC-D8A9-97BC
 TEST(ProgramImage, ValidImageGivesItsRecords)
 {
     const Buffer bytes = validImage();
@@ -72,7 +72,7 @@ TEST(ProgramImage, ValidImageGivesItsRecords)
 }
 
 /// A delay record keeps the count of the export as its data.
-// uses-cert: stamp GOLD 2316-2A0D-F2C1-19D0
+// uses-cert: stamp GOLD F70F-5037-2F90-1CFE
 TEST(ProgramImage, DelayRecordKeepsItsCount)
 {
     const Buffer bytes = validImage();
@@ -84,7 +84,7 @@ TEST(ProgramImage, DelayRecordKeepsItsCount)
 }
 
 /// One wrong byte of header or record refuses the whole image.
-// uses-cert: stamp GOLD F6A8-A6A6-6189-166B
+// uses-cert: stamp GOLD 9F76-CFB1-D2D7-BED1
 TEST(ProgramImage, RefusesEveryWrongByte)
 {
     for (const dsp::test::Patch& patch : dsp::test::kBadPatches) {
@@ -95,7 +95,7 @@ TEST(ProgramImage, RefusesEveryWrongByte)
 }
 
 /// An image cut anywhere, in the header or in a record, is refused.
-// uses-cert: stamp GOLD 2BA9-D9DD-8164-52B9
+// uses-cert: stamp GOLD 3A82-F421-F9D9-BEDB
 TEST(ProgramImage, RefusesEveryTruncation)
 {
     Buffer bytes = validImage();
@@ -106,7 +106,7 @@ TEST(ProgramImage, RefusesEveryTruncation)
 }
 
 /// Bytes after the last record are not ignored.
-// uses-cert: stamp GOLD 3F5D-7B92-FFAB-56F5
+// uses-cert: stamp GOLD ADCA-6534-09D6-010C
 TEST(ProgramImage, RefusesTrailingBytes)
 {
     Buffer bytes = validImage();
@@ -115,7 +115,7 @@ TEST(ProgramImage, RefusesTrailingBytes)
 }
 
 /// Writes up to the last word of every zone pass.
-// uses-cert: stamp GOLD B0F3-8FFB-5343-82C5
+// uses-cert: stamp GOLD 1B30-4761-0181-E293
 TEST(ProgramImage, AcceptsWritesInsideTheZones)
 {
     for (const dsp::test::WriteCase& write : dsp::test::kAllowedWrites) {
@@ -125,7 +125,7 @@ TEST(ProgramImage, AcceptsWritesInsideTheZones)
 }
 
 /// Writes elsewhere, past a zone end or of half words are refused.
-// uses-cert: stamp GOLD F8F0-DD54-3C53-A790
+// uses-cert: stamp GOLD 4826-84B5-A0D1-285D
 TEST(ProgramImage, RefusesWritesOutsideTheZones)
 {
     for (const dsp::test::WriteCase& write : dsp::test::kRefusedWrites) {
@@ -134,14 +134,14 @@ TEST(ProgramImage, RefusesWritesOutsideTheZones)
 }
 
 /// The committed file is the one whose digest the firmware names.
-// uses-cert: stamp GOLD 6FCA-FBD4-FF55-3C5D
+// uses-cert: stamp GOLD 044A-0C51-DAB7-7E67
 TEST(ProgramImage, CommittedFileHasTheExpectedDigest)
 {
     EXPECT_EQ(std::string_view{DSP_PROGRAM_V5_SHA256}, dsp::kImageV5Sha256);
 }
 
 /// The committed program v5 parses, with every step of the export.
-// uses-cert: stamp GOLD BB4B-04FE-3C86-1C96
+// uses-cert: stamp GOLD 0B3B-DA63-CF01-38F1
 TEST(ProgramImage, CommittedFileParsesWithEveryStep)
 {
     const Buffer bytes = committedImage();

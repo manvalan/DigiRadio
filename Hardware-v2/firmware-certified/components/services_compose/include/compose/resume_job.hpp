@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8EB0-81F2-FBB7-3BAD
+// uses-cert: stamp-file GOLD 31E2-AC7A-ECBB-8482
 /// @file
 /// Work of the loop that advances the restore and publishes its stage.
 #pragma once
@@ -13,7 +13,7 @@ namespace compose {
 
 /// Steps the restore on the loop task; any task reads the stage here, never
 /// from the restore itself.
-// uses-cert: stamp GOLD 30C8-B2D1-CC21-E551
+// uses-cert: stamp GOLD 5FCF-9314-A59F-2B09
 class ResumeJob final : public core::IPeriodic, public svc::IResumeStatus {
 public:
     /// The restore must outlive the job.

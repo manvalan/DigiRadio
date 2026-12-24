@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3EF9-D090-777E-5F59
+// uses-cert: stamp-file GOLD 2111-9B10-043C-A542
 /// @file
 /// What DSP program v5.1 lets the mixer do, one line per strip. Values only:
 /// no function lives here.

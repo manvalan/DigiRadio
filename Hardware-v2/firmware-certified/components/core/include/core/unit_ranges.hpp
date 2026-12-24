@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F1A3-BE9B-0AC8-489C
+// uses-cert: stamp-file GOLD 2A34-1453-C5BA-8AD0
 /// @file
 /// Ranges of the bounded values shared by the components.
 #pragma once
@@ -12,7 +12,7 @@
 namespace core {
 
 /// Speeds a serial line may run at.
-// uses-cert: stamp GOLD D4FF-D377-9812-0D6D
+// uses-cert: stamp GOLD 199B-230E-4F7E-098D
 struct BaudRange {
     /// Slowest accepted speed.
     static constexpr Quantity<baud> kMin{1200};
@@ -21,7 +21,7 @@ struct BaudRange {
 };
 
 /// A percentage of a whole.
-// uses-cert: stamp GOLD F1B7-32A1-6E4C-4196
+// uses-cert: stamp GOLD C2F9-A0BE-D917-9E47
 struct PercentRange {
     /// Nothing.
     static constexpr Quantity<percent> kMin{0};
@@ -30,7 +30,7 @@ struct PercentRange {
 };
 
 /// Addresses of a 7 bit I2C bus that are not reserved.
-// uses-cert: stamp GOLD D945-3466-A36F-D6D9
+// uses-cert: stamp GOLD 7B0B-7BFE-7422-B772
 struct I2cAddressRange {
     /// Lowest address a device may use.
     static constexpr Id<I2cAddressTag> kMin{kMinI2cAddress};
@@ -39,7 +39,7 @@ struct I2cAddressRange {
 };
 
 /// Volumes the radio can play at.
-// uses-cert: stamp GOLD 5389-0F5C-375C-CCB4
+// uses-cert: stamp GOLD A509-BE37-AACF-800A
 struct VolumeRange {
     /// Quietest.
     static constexpr Level<ddB> kMin{kMinVolumeDeciDecibels};
@@ -48,7 +48,7 @@ struct VolumeRange {
 };
 
 /// Volumes the radio may start at, so that it never starts loud.
-// uses-cert: stamp GOLD 5762-26A9-E50F-AA9A
+// uses-cert: stamp GOLD CAF8-16DF-5C44-B686
 struct StartupVolumeRange {
     /// Quietest.
     static constexpr Level<ddB> kMin{kMinVolumeDeciDecibels};

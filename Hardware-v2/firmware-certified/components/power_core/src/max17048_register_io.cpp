@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 380E-3814-945A-3062
+// uses-cert: stamp-file GOLD 776F-0897-3006-E9A3
 /// @file
 /// Register transfers of the MAX17048.
 #include "power/max17048_register_io.hpp"
@@ -19,13 +19,13 @@ constexpr platform::I2cTimeout kTimeout = platform::kI2cDefaultTimeout;
 
 }  // namespace
 
-// uses-cert: stamp GOLD F9BA-3DD0-C682-4A10
+// uses-cert: stamp GOLD AE56-7E87-6610-3DC1
 platform::PlatformStatus Max17048RegisterIo::probe()
 {
     return bus_.probe(platform::kAddrMax17048, kTimeout);
 }
 
-// uses-cert: stamp GOLD 919C-A489-57D3-D97E
+// uses-cert: stamp GOLD 8647-0090-BD49-F78B
 platform::PlatformResult<GaugeWord> Max17048RegisterIo::read(
     GaugeRegister reg)
 {
@@ -43,7 +43,7 @@ platform::PlatformResult<GaugeWord> Max17048RegisterIo::read(
         (reply.front() << kGaugeHighByteShift) | reply.back())};
 }
 
-// uses-cert: stamp GOLD 3FD0-4A15-80EB-568B
+// uses-cert: stamp GOLD 4E2E-72E7-D219-9677
 platform::PlatformStatus Max17048RegisterIo::write(
     GaugeRegister reg, GaugeWord value)
 {
@@ -54,7 +54,7 @@ platform::PlatformStatus Max17048RegisterIo::write(
     return bus_.write(platform::kAddrMax17048, data, kTimeout);
 }
 
-// uses-cert: stamp GOLD D285-B20D-1529-2760
+// uses-cert: stamp GOLD 68E8-231A-7491-DE85
 platform::PlatformStatus Max17048RegisterIo::update(
     GaugeRegister reg, GaugeWord value, GaugeWord checked)
 {

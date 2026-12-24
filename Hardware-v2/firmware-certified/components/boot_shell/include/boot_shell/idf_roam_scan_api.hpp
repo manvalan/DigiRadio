@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C0C2-D3BE-51EF-1657
+// uses-cert: stamp-file GOLD 1795-91CD-E0CF-A6D1
 /// @file
 /// The scan of the joined network through ESP-IDF. Target only.
 #pragma once
@@ -12,7 +12,7 @@
 namespace boot_shell {
 
 /// A scan of every channel for one network name, ended by its event.
-// uses-cert: stamp GOLD 1F8A-EA2B-1662-7975
+// uses-cert: stamp GOLD F4BD-32E7-4A22-8616
 class IdfRoamScanApi final : public IEspRoamScanApi {
 public:
     /// Uses the listener that every scan shares, which must outlive the seam.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3B70-C54D-E03A-1131
+// uses-cert: stamp-file GOLD 2980-EBD5-9264-5507
 /// @file
 /// Tests of the OTA sink. The sink must never write the safe slot or the
 /// running slot, and it must check the target with describe() before it
@@ -31,21 +31,21 @@ using boot_shell_test::kTestBlockBytes;
 using boot_shell_test::OtaFixture;
 
 /// Block of payload bytes the tests send to the sink.
-// uses-cert: stamp GOLD 1BA9-AEA5-546C-6A9A
+// uses-cert: stamp GOLD C14D-6C12-C3FF-68A4
 std::vector<std::uint8_t> payloadBlock()
 {
     return std::vector<std::uint8_t>(kTestBlockBytes, kPayloadByte);
 }
 
 /// Test fixture: a sink that checks its target with the real slot table.
-// uses-cert: stamp GOLD 7C03-CC72-9E63-75A8
+// uses-cert: stamp GOLD 1A98-8952-A5AA-D40E
 class SinkTest : public OtaFixture {
 public:
     /// Sink over the real slot table, which reads the fake flash.
     boot_shell::IdfOtaSink sink_{ota_, table_};
 
     /// Starts an image in the other slot and reports the result.
-    // uses-cert: stamp GOLD 1980-ABBE-9DDF-1630
+    // uses-cert: stamp GOLD EEF6-BCDA-1C2E-0672
     [[nodiscard]] std::expected<void, SinkError> beginOther()
     {
         return sink_.begin(boot_shell_test::kOtherSlot,
@@ -54,7 +54,7 @@ public:
 
     /// Installs a production image in the running slot and a copy of the
     /// given image in the other slot.
-    // uses-cert: stamp GOLD F0F9-B949-060D-F780
+    // uses-cert: stamp GOLD ECE3-B9C7-1962-DA15
     void installBoard(std::vector<std::uint8_t> other)
     {
         installSlot(kRunningSlotIndex, boot_shell_test::productionImage());
@@ -62,7 +62,7 @@ public:
     }
 };
 
-// uses-cert: stamp GOLD E158-AED1-C6A6-283B
+// uses-cert: stamp GOLD 32AA-837C-383A-1991
 TEST_F(SinkTest, ProductionSlotAcceptsAndStoresTheBytes)
 {
     installBoard(boot_shell_test::productionImage());
@@ -75,7 +75,7 @@ TEST_F(SinkTest, ProductionSlotAcceptsAndStoresTheBytes)
     EXPECT_EQ(flash_.bytesOf(other).front(), kPayloadByte);
 }
 
-// uses-cert: stamp GOLD 5EC0-F69C-31BD-5052
+// uses-cert: stamp GOLD 0250-AA56-A8EF-2869
 TEST_F(SinkTest, FinishNeverSelectsTheBootSlot)
 {
     installBoard(boot_shell_test::productionImage());
@@ -85,7 +85,7 @@ TEST_F(SinkTest, FinishNeverSelectsTheBootSlot)
     EXPECT_EQ(ota_.state.calls.setBoots, 0);
 }
 
-// uses-cert: stamp GOLD BF41-B2E3-2195-CC06
+// uses-cert: stamp GOLD DD48-0519-A316-8012
 TEST_F(SinkTest, SafeSlotIsRefusedAndNothingIsWritten)
 {
     installBoard(boot_shell_test::safeImage());
@@ -97,7 +97,7 @@ TEST_F(SinkTest, SafeSlotIsRefusedAndNothingIsWritten)
     EXPECT_EQ(flash_.bytesOf(slotRef(kOtherSlotIndex)), before);
 }
 
-// uses-cert: stamp GOLD 84A3-5E49-878B-570A
+// uses-cert: stamp GOLD 8B42-79D3-423F-004F
 TEST_F(SinkTest, RunningSlotIsRefusedAndNothingIsWritten)
 {
     installBoard(boot_shell_test::productionImage());
@@ -108,7 +108,7 @@ TEST_F(SinkTest, RunningSlotIsRefusedAndNothingIsWritten)
     EXPECT_EQ(flash_.writtenTo(slotRef(kRunningSlotIndex)), 0U);
 }
 
-// uses-cert: stamp GOLD 1BE1-8E6A-135E-B57C
+// uses-cert: stamp GOLD 2718-47F6-4588-2F21
 TEST_F(SinkTest, DescribeDecidesEvenWhenTheFlashLooksProduction)
 {
     installBoard(boot_shell_test::productionImage());
@@ -122,7 +122,7 @@ TEST_F(SinkTest, DescribeDecidesEvenWhenTheFlashLooksProduction)
     EXPECT_EQ(ota_.state.calls.begins, 0);
 }
 
-// uses-cert: stamp GOLD B02B-D7C9-644D-34BE
+// uses-cert: stamp GOLD 2F0A-8C6B-F11C-F2D4
 TEST_F(SinkTest, UnreadableSlotIsRefused)
 {
     installBoard(boot_shell_test::productionImage());
@@ -136,7 +136,7 @@ TEST_F(SinkTest, UnreadableSlotIsRefused)
     EXPECT_EQ(ota_.state.calls.begins, 0);
 }
 
-// uses-cert: stamp GOLD CC1A-EE4E-BB2B-6251
+// uses-cert: stamp GOLD CE67-D048-B10D-0E62
 TEST_F(SinkTest, IndexOutOfRangeIsRefused)
 {
     installBoard(boot_shell_test::productionImage());
@@ -146,7 +146,7 @@ TEST_F(SinkTest, IndexOutOfRangeIsRefused)
     EXPECT_EQ(ota_.state.calls.begins, 0);
 }
 
-// uses-cert: stamp GOLD 728B-2DAA-D67E-70C6
+// uses-cert: stamp GOLD 6B56-3BBF-B339-66C0
 TEST_F(SinkTest, EmptyAndOversizeImagesAreRefused)
 {
     installBoard(boot_shell_test::productionImage());
@@ -159,7 +159,7 @@ TEST_F(SinkTest, EmptyAndOversizeImagesAreRefused)
     EXPECT_EQ(ota_.state.calls.begins, 0);
 }
 
-// uses-cert: stamp GOLD 1896-9132-12A9-BF90
+// uses-cert: stamp GOLD EC97-47FB-A85E-7664
 TEST_F(SinkTest, BeginFailureIsStorageFailed)
 {
     installBoard(boot_shell_test::productionImage());
@@ -169,7 +169,7 @@ TEST_F(SinkTest, BeginFailureIsStorageFailed)
     EXPECT_EQ(started.error(), SinkError::StorageFailed);
 }
 
-// uses-cert: stamp GOLD 669A-CD95-6567-E411
+// uses-cert: stamp GOLD E07F-2207-137D-DBC3
 TEST_F(SinkTest, WriteBeforeBeginIsRejected)
 {
     installBoard(boot_shell_test::productionImage());
@@ -179,7 +179,7 @@ TEST_F(SinkTest, WriteBeforeBeginIsRejected)
     EXPECT_EQ(flash_.writtenTo(slotRef(kOtherSlotIndex)), 0U);
 }
 
-// uses-cert: stamp GOLD A2E2-FAFD-5980-4A56
+// uses-cert: stamp GOLD 5C07-9E4F-97F8-0029
 TEST_F(SinkTest, WriteFailureIsStorageFailed)
 {
     installBoard(boot_shell_test::productionImage());
@@ -190,7 +190,7 @@ TEST_F(SinkTest, WriteFailureIsStorageFailed)
     EXPECT_EQ(written.error(), SinkError::StorageFailed);
 }
 
-// uses-cert: stamp GOLD EDCD-514A-B358-74B3
+// uses-cert: stamp GOLD E5E2-21F8-7BF4-98E6
 TEST_F(SinkTest, FinishFailureIsStorageFailed)
 {
     installBoard(boot_shell_test::productionImage());
@@ -201,7 +201,7 @@ TEST_F(SinkTest, FinishFailureIsStorageFailed)
     EXPECT_EQ(finished.error(), SinkError::StorageFailed);
 }
 
-// uses-cert: stamp GOLD 1059-6607-EE45-ED53
+// uses-cert: stamp GOLD AB48-529F-4A15-3E9A
 TEST_F(SinkTest, AbortAfterBeginAbortsOnce)
 {
     installBoard(boot_shell_test::productionImage());
@@ -210,7 +210,7 @@ TEST_F(SinkTest, AbortAfterBeginAbortsOnce)
     EXPECT_EQ(ota_.state.calls.aborts, 1);
 }
 
-// uses-cert: stamp GOLD 7641-1C88-CD17-370F
+// uses-cert: stamp GOLD 8097-CE7C-9E05-DD07
 TEST_F(SinkTest, AbortWithoutBeginDoesNothing)
 {
     installBoard(boot_shell_test::productionImage());
@@ -218,7 +218,7 @@ TEST_F(SinkTest, AbortWithoutBeginDoesNothing)
     EXPECT_EQ(ota_.state.calls.aborts, 0);
 }
 
-// uses-cert: stamp GOLD 81B8-DCC6-46E0-AD37
+// uses-cert: stamp GOLD DD75-F2BF-9BCC-5A86
 TEST_F(SinkTest, AbortedImageCannotBeWrittenAnymore)
 {
     installBoard(boot_shell_test::productionImage());
@@ -228,7 +228,7 @@ TEST_F(SinkTest, AbortedImageCannotBeWrittenAnymore)
     EXPECT_EQ(flash_.writtenTo(slotRef(kOtherSlotIndex)), 0U);
 }
 
-// uses-cert: stamp GOLD 7B11-3124-D31E-8D48
+// uses-cert: stamp GOLD 384B-0083-2656-7A50
 TEST_F(SinkTest, SecondBeginWhileWritingIsRejected)
 {
     installBoard(boot_shell_test::productionImage());

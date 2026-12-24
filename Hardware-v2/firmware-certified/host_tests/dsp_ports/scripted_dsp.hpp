@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6785-5498-3801-4084
+// uses-cert: stamp-file GOLD F5F5-4E5B-7F41-1BC0
 /// @file
 /// A stand-in for the DSP task that answers every command as told.
 #pragma once
@@ -17,11 +17,11 @@ using Outcome = std::expected<void, dsp::DspError>;
 
 /// Takes and answers the commands of a mailbox in its own thread, until
 /// it is asked what it saw.
-// uses-cert: stamp GOLD CB56-EAF0-4A50-8801
+// uses-cert: stamp GOLD 83ED-577D-714D-4256
 class ScriptedDsp {
 public:
     /// Every command is answered with this outcome.
-    // uses-cert: stamp GOLD F27E-6563-DCDC-0ABA
+    // uses-cert: stamp GOLD 6843-EA26-D4CD-73C9
     explicit ScriptedDsp(
         dsp::AudioMailbox& mailbox, Outcome outcome = Outcome())
         : mailbox_(mailbox), outcome_(outcome)
@@ -31,7 +31,7 @@ public:
     }
 
     /// Stops the thread and gives the commands taken, in order.
-    // uses-cert: stamp GOLD CAB6-0FD5-5A61-CA4B
+    // uses-cert: stamp GOLD F0D2-D41C-62E8-50F1
     std::vector<dsp::AudioCommand> commands()
     {
         thread_.request_stop();
@@ -40,7 +40,7 @@ public:
     }
 
 private:
-    // uses-cert: stamp GOLD 7F78-40D1-7182-9178
+    // uses-cert: stamp GOLD ABED-302F-E07F-9447
     void serve(const std::stop_token& stop)
     {
         while (!stop.stop_requested()) {

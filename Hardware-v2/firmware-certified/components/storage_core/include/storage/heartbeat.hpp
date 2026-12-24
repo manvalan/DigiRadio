@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9660-DC40-E2EE-C7A1
+// uses-cert: stamp-file GOLD 7CD6-EA41-916D-2F8A
 /// @file
 /// The sign of life a long work of the storage gives between its steps.
 #pragma once
@@ -6,7 +6,7 @@
 namespace storage {
 
 /// Tells the supervisor that the task doing the work is not stuck.
-// uses-cert: stamp GOLD 824C-2E77-DAED-4885
+// uses-cert: stamp GOLD 4071-E03D-DCEF-4CF0
 class IHeartbeat {
 public:
     /// Lets the concrete object release its resources.

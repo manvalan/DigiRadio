@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6414-7EE0-A74D-3D1A
+// uses-cert: stamp-file GOLD 6C27-AC5E-FFC6-C943
 /// @file
 /// The question a tuner asks about the boot, without owning the loader.
 #pragma once
@@ -10,7 +10,7 @@
 namespace radio {
 
 /// Where the boot stands. A read changes nothing.
-// uses-cert: stamp GOLD 5E10-FCB8-DCD7-91EE
+// uses-cert: stamp GOLD 7A6A-9F46-E2FA-0FC5
 class IBootStatus {
 public:
     /// Lets the concrete status release its resources.

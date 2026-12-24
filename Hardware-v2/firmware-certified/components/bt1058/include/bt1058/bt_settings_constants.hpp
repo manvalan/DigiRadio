@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 59C3-8DCE-65E3-5CE8
+// uses-cert: stamp-file GOLD 2F24-776B-DEA9-7D5E
 /// @file
 /// Keys and values of the settings the board needs from the BT1058.
 #pragma once

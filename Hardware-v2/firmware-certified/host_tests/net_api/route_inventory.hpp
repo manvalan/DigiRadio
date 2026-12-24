@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CAC9-6AC7-291C-73DC
+// uses-cert: stamp-file GOLD B96A-BE81-A67C-EB22
 /// @file
 /// The routes of the legacy contract listed in section 1.2 of the plan of
 /// the extended API, and the ones this release leaves out. Data only.
@@ -23,7 +23,7 @@ enum class LeftOutReason {
 };
 
 /// One route as a client asks it.
-// uses-cert: stamp GOLD 0047-6C97-4585-C630
+// uses-cert: stamp GOLD 7A85-ECB1-E56B-6807
 struct LegacyRoute {
     /// Method of the request.
     HttpMethod method;
@@ -32,7 +32,7 @@ struct LegacyRoute {
 };
 
 /// One route left out, and why.
-// uses-cert: stamp GOLD B626-F8EA-C78C-8DA2
+// uses-cert: stamp GOLD 20A1-BB74-CB49-05EF
 struct LeftOutRoute {
     /// The route.
     LegacyRoute route;

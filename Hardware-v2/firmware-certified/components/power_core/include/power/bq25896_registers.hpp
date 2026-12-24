@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2913-B947-C271-37D7
+// uses-cert: stamp-file GOLD A909-84AD-0274-E2DF
 /// @file
 /// Register addresses, fields and safe values of the BQ25896 charger, from
 /// TI datasheet SLUSC76. This file holds values only, so that every number
@@ -13,7 +13,7 @@
 namespace power {
 
 /// The BQ25896 as the owner of its registers.
-// uses-cert: stamp GOLD 7A81-F001-74EF-0E1C
+// uses-cert: stamp GOLD 1D22-2960-CF69-3239
 struct Bq25896Chip {
     /// Width of a register address.
     using RegisterRep = std::uint8_t;

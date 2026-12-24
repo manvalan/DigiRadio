@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8197-E451-B967-DACA
+// uses-cert: stamp-file GOLD C3AC-19C9-1776-E8F8
 /// @file
 /// A radio use the test sets.
 #pragma once
@@ -8,10 +8,10 @@
 namespace radio_test {
 
 /// Listening until the test says otherwise.
-// uses-cert: stamp GOLD D1A5-B771-BC0E-14E1
+// uses-cert: stamp GOLD 4953-4A3E-7533-806D
 class FakeRadioUse final : public radio::IRadioUse {
 public:
-    // uses-cert: stamp GOLD B268-C2FB-0CEE-DAAB
+    // uses-cert: stamp GOLD 6B9F-8C48-00A9-5332
     [[nodiscard]] radio::RadioUse use() const override { return now; }
 
     radio::RadioUse now = radio::RadioUse::Listening;

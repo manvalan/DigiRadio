@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 139C-881B-81E3-75DE
+// uses-cert: stamp-file GOLD A680-06CE-C221-EB58
 /// @file
 /// The stream as the BT1058 tells it.
 
@@ -17,7 +17,7 @@ namespace bt1058 {
 namespace {
 
 /// The rate a line tells; nothing when it is not a rate.
-// uses-cert: stamp GOLD 850E-A375-1509-8C1D
+// uses-cert: stamp GOLD FEEC-D55F-7C2C-2B02
 std::optional<SampleRate> rateOf(std::string_view text) noexcept
 {
     const auto number = btNumber(text);
@@ -30,7 +30,7 @@ std::optional<SampleRate> rateOf(std::string_view text) noexcept
 }
 
 /// The codec a line tells; nothing when the number is not a known one.
-// uses-cert: stamp GOLD CD3F-6C73-C254-CABE
+// uses-cert: stamp GOLD 79EF-A48A-7556-58D3
 std::optional<A2dpCodec> codecOf(std::string_view text) noexcept
 {
     const auto number = btNumber(text);
@@ -44,7 +44,7 @@ std::optional<A2dpCodec> codecOf(std::string_view text) noexcept
 /// Keeps the value a line told; a value that is not valid is dropped and
 /// counted, and the last valid one stays.
 template <typename Value>
-// uses-cert: stamp GOLD 99AD-DFD2-C0FE-FE2E
+// uses-cert: stamp GOLD 7406-5E17-2BA7-DAD5
 void keepValid(const std::optional<Value>& told, std::optional<Value>& kept,
                std::uint16_t& discarded) noexcept
 {
@@ -56,7 +56,7 @@ void keepValid(const std::optional<Value>& told, std::optional<Value>& kept,
 }
 
 /// Takes one +KEY=text line of the format; other keys change nothing.
-// uses-cert: stamp GOLD 6887-536E-7515-E8F6
+// uses-cert: stamp GOLD D911-B0D5-0A16-0932
 void takeValue(const BtEvent& event, boot::BtStreamReport& report) noexcept
 {
     BtStreamFormat& format = report.format;
@@ -71,7 +71,7 @@ void takeValue(const BtEvent& event, boot::BtStreamReport& report) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 3422-1B85-76B6-7518
+// uses-cert: stamp GOLD 30E7-F02C-74FB-7F8E
 void BtStreamRecord::onEvent(const BtEvent& event) noexcept
 {
     if (event.kind == BtEventKind::Value) {
@@ -83,16 +83,16 @@ void BtStreamRecord::onEvent(const BtEvent& event) noexcept
     }
 }
 
-// uses-cert: stamp GOLD 2438-8E74-1B02-1DA8
+// uses-cert: stamp GOLD 769C-B681-2298-4D3F
 void BtStreamRecord::seeDspClock(DspClock clock) noexcept { clock_ = clock; }
 
-// uses-cert: stamp GOLD 32A2-36E7-7B32-7A3F
+// uses-cert: stamp GOLD 3D42-CBE0-8EE7-89A2
 void BtStreamRecord::forgetModule() noexcept { report_ = {}; }
 
-// uses-cert: stamp GOLD F7DE-44CC-C014-3A22
+// uses-cert: stamp GOLD 0DDA-3B21-82A1-5FCA
 void BtStreamRecord::forgetFormat() noexcept { report_.format = {}; }
 
-// uses-cert: stamp GOLD C69D-73F0-7D16-8C7D
+// uses-cert: stamp GOLD 8EE7-44F2-F508-DEB1
 const boot::BtStreamReport& BtStreamRecord::report() const noexcept
 {
     return report_;

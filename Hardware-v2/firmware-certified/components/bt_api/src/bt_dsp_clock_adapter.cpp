@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FAD5-FFAE-E91D-C5FA
+// uses-cert: stamp-file GOLD 9713-89B0-8993-10AE
 /// @file
 /// The audio clock of the module, as the run state of the DSP tells it.
 
@@ -6,7 +6,7 @@
 
 namespace bt_api {
 
-// uses-cert: stamp GOLD 10EC-A887-2921-ED05
+// uses-cert: stamp GOLD B447-601A-68EC-597C
 bt1058::DspClock BtDspClockAdapter::dspClock() const
 {
     const bool runs = run_ != nullptr && run_->running();

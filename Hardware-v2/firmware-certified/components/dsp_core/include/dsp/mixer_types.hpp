@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FE87-D18A-5501-7EFD
+// uses-cert: stamp-file GOLD 5778-97BE-EC8E-441F
 /// @file
 /// The strips of the mixer and what a program lets each of them do.
 #pragma once
@@ -38,7 +38,7 @@ enum class MixerRefusal : std::uint8_t {
 };
 
 /// The levels a strip may be at, both ends included.
-// uses-cert: stamp GOLD 73E3-4440-35B5-3242
+// uses-cert: stamp GOLD 6E74-3962-2FB9-4986
 struct LevelSpan {
     /// Lowest level.
     core::Level<core::ddB> lowest;
@@ -47,7 +47,7 @@ struct LevelSpan {
 };
 
 /// What the loaded program lets one strip do.
-// uses-cert: stamp GOLD 6E05-15E0-D29B-FCB6
+// uses-cert: stamp GOLD 0C88-11DE-8E81-96F8
 struct StripCapability {
     /// Whether the level moves.
     LevelKind level;
@@ -58,7 +58,7 @@ struct StripCapability {
 };
 
 /// What the loaded program lets the mixer do.
-// uses-cert: stamp GOLD 5684-F105-A35B-1125
+// uses-cert: stamp GOLD 551F-8969-0119-96A5
 struct MixerCapabilities {
     /// One per input, in the order of MixerInput.
     std::array<StripCapability, kMixerStripCount> inputs;

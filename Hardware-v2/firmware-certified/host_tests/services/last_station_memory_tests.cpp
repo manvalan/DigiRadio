@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BCFF-5406-C672-0BA2
+// uses-cert: stamp-file GOLD 281F-C8DC-0714-3D00
 /// @file
 /// Tests of the last station kept in the playback memory.
 
@@ -17,7 +17,7 @@ namespace {
 
 using station_test::FakeKeyValueStore;
 
-// uses-cert: stamp GOLD 200C-C4C6-37BF-C196
+// uses-cert: stamp GOLD F867-0EEF-9C72-EEA5
 TEST(LastStationMemory, KeepsTheStationAndLeavesVolumeAndSource)
 {
     FakeKeyValueStore store;
@@ -33,7 +33,7 @@ TEST(LastStationMemory, KeepsTheStationAndLeavesVolumeAndSource)
     EXPECT_EQ(memory.current().source(), svc::AudioSource::Dab);
 }
 
-// uses-cert: stamp GOLD 2BDB-4C6B-65F3-D891
+// uses-cert: stamp GOLD 13EF-A8A5-2711-7B2B
 TEST(LastStationMemory, TheWriteDelayStartsWhenItIsRemembered)
 {
     FakeKeyValueStore store;
@@ -50,7 +50,7 @@ TEST(LastStationMemory, TheWriteDelayStartsWhenItIsRemembered)
     EXPECT_EQ(store.state().writes, 1U);
 }
 
-// uses-cert: stamp GOLD 5944-6647-8BD0-1403
+// uses-cert: stamp GOLD CF06-FA28-2F06-3BEE
 TEST(LastStationMemory, ATargetNoStationCouldHaveIsRefused)
 {
     FakeKeyValueStore store;

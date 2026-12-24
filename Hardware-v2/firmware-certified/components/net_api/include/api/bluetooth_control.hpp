@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2FD9-A06C-652E-68B4
+// uses-cert: stamp-file GOLD 0369-182E-5FEA-71E9
 /// @file
 /// Port that drives the Bluetooth module, given by its owner.
 #pragma once
@@ -14,7 +14,7 @@ namespace api {
 /// The commands of the module. Every call but power() answers within
 /// kPortReplyTimeoutMs; none powers the analog section and answers
 /// AnalogOff with the supply off.
-// uses-cert: stamp GOLD 755D-187B-C835-E51C
+// uses-cert: stamp GOLD 1D77-BD65-F9DB-E0D8
 class IBluetoothControl {
 public:
     /// Lets the concrete port release its resources.

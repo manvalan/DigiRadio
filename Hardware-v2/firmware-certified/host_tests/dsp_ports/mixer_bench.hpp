@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1534-5FF0-E433-D1BC
+// uses-cert: stamp-file GOLD 951C-4C8B-478F-00B4
 /// @file
 /// The mixer adapter over a published status and fake services.
 #pragma once
@@ -9,11 +9,11 @@
 namespace dsp_ports::test {
 
 /// A source held still, counting the holds.
-// uses-cert: stamp GOLD 74A4-EA3B-08AA-A3C6
+// uses-cert: stamp GOLD 4DFE-B441-ED03-F2D3
 class StillSource final : public svc::ISourceHold {
 public:
     /// Holds the chosen source.
-    // uses-cert: stamp GOLD 1143-6203-0766-414F
+    // uses-cert: stamp GOLD 64D3-9E84-679E-B94C
     svc::SourceHold hold() override
     {
         return {std::unique_lock{mutex_}, current, svc::AudioSource::Fm};
@@ -27,11 +27,11 @@ private:
 };
 
 /// The saved playback state.
-// uses-cert: stamp GOLD 6B58-2684-817F-578F
+// uses-cert: stamp GOLD 24B5-8A02-1229-4936
 class SavedVolume final : public svc::IPlaybackView {
 public:
     /// The default state at the chosen volume.
-    // uses-cert: stamp GOLD 33B6-35BB-3D0C-8DD4
+    // uses-cert: stamp GOLD A6C9-BF85-ECA0-1168
     svc::PlaybackState current() const override
     {
         return *svc::PlaybackState::defaults().withVolume(
@@ -39,15 +39,15 @@ public:
     }
 
     /// Nothing loaded nor written.
-    // uses-cert: stamp GOLD 341E-2E6A-92E5-F3FC
+    // uses-cert: stamp GOLD 5946-E847-355D-4D2C
     svc::PlaybackStatus status() const override { return {}; }
 };
 
 /// The adapter and everything it reads.
-// uses-cert: stamp GOLD CABB-796C-CD91-B5B7
+// uses-cert: stamp GOLD 323B-7CCD-5A9C-E795
 struct MixerBench {
     /// Publishes a running chip.
-    // uses-cert: stamp GOLD 991D-081A-0267-923B
+    // uses-cert: stamp GOLD 066C-128B-1138-DA0E
     void run(const dsp::AudioSettings& audio,
              dsp::MuteState outputMute = dsp::MuteState::Passing)
     {
@@ -59,7 +59,7 @@ struct MixerBench {
     }
 
     /// Publishes the usual running chip.
-    // uses-cert: stamp GOLD 491D-72B5-1912-FDA9
+    // uses-cert: stamp GOLD 5E55-B5E5-66AF-CC3F
     void run()
     {
         run({kChipVolumeDb, false, dsp::SourceIndex::Radio});

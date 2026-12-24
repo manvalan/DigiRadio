@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8842-134E-2FCD-FA51
+// uses-cert: stamp-file GOLD 7AEC-85DC-ADE7-7CCE
 /// @file
 /// Limits of the passphrase of the access point of the board.
 #pragma once

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E4D8-73C2-3185-193D
+// uses-cert: stamp-file GOLD 5BB7-A666-E023-1E4B
 /// @file
 /// A BootLoader over the boot fakes.
 #pragma once
@@ -11,7 +11,7 @@
 namespace radio_test {
 
 /// Loader with everything it needs.
-// uses-cert: stamp GOLD ED46-1326-434F-87E5
+// uses-cert: stamp GOLD 3EAD-74E7-F79A-CD6F
 struct LoaderRig {
     /// Clock, journal and chip.
     Bench bench;

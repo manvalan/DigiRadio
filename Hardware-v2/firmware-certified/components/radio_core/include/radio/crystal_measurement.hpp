@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9BAD-BA1B-6952-DAD0
+// uses-cert: stamp-file GOLD 0A68-D6A0-A40B-93C1
 /// @file
 /// A whole measure and the values it proposes.
 #pragma once
@@ -14,7 +14,7 @@
 namespace radio {
 
 /// Measures and proposes. It stores nothing.
-// uses-cert: stamp GOLD 779F-EC2B-42AB-09BF
+// uses-cert: stamp GOLD F18C-A23C-A1A9-A758
 class CrystalMeasurement {
 public:
     /// All must outlive the measurement.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7B76-AEA9-FE49-C39C
+// uses-cert: stamp-file GOLD D19C-0E9F-3309-3022
 /// @file
 /// The "band" words of the app contract, both ways.
 #pragma once
@@ -12,14 +12,14 @@
 namespace api {
 
 /// The word of a band.
-// uses-cert: stamp GOLD BD54-F473-1FCD-8497
+// uses-cert: stamp GOLD 99ED-7D59-4F8A-254B
 inline std::string_view tokenOfBand(TunerBand band)
 {
     return band == TunerBand::Dab ? tokens::kBandDab : tokens::kBandFm;
 }
 
 /// The band a word names.
-// uses-cert: stamp GOLD 0DE9-018E-B0B2-FA53
+// uses-cert: stamp GOLD 05CC-C8D7-88C7-8410
 inline std::optional<TunerBand> bandOfToken(std::string_view token)
 {
     if (token == tokens::kBandFm) {

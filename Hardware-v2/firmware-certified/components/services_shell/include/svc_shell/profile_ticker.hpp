@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4F00-435F-7A74-4A2C
+// uses-cert: stamp-file GOLD A960-5A51-E5F4-6FA1
 /// @file
 /// Periodic work of the sound profiles.
 #pragma once
@@ -10,7 +10,7 @@
 namespace svc_shell {
 
 /// Moves the delayed writing of the profiles forward.
-// uses-cert: stamp GOLD E5ED-3B43-0266-A7B9
+// uses-cert: stamp GOLD 650D-5009-9196-9400
 class ProfileTicker final : public core::IPeriodic {
 public:
     /// Works on the book, which must outlive the ticker.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1544-E30B-9BCA-4A09
+// uses-cert: stamp-file GOLD C66E-D27A-C4FD-1D39
 /// @file
 /// When the access point opens and closes.
 #pragma once
@@ -14,7 +14,7 @@
 namespace setup_ap {
 
 /// What is known of the network at one instant.
-// uses-cert: stamp GOLD CF54-46B3-CC0C-7E10
+// uses-cert: stamp GOLD 8C8C-8050-0C1C-C5CE
 struct NetworkObservation {
     /// Whether the station is on the network.
     core::LinkState link;
@@ -25,7 +25,7 @@ struct NetworkObservation {
 };
 
 /// The delays of the policy.
-// uses-cert: stamp GOLD DD29-8394-CC5C-1A9C
+// uses-cert: stamp GOLD 60D9-5F03-C4C9-458B
 struct ApTiming {
     /// Time without the network before opening.
     core::Delay<core::ms> openAfter;
@@ -40,7 +40,7 @@ constexpr ApTiming kDefaultApTiming{kApOpenAfter, kApLinger, kApRetryAfter};
 
 /// Decides whether to open or close the access point. It knows nothing of
 /// the radio: it is given what the station does and the instant.
-// uses-cert: stamp GOLD 1CC6-3C41-9DC5-B5F2
+// uses-cert: stamp GOLD C1A4-FD1F-5A5C-5769
 class AccessPointPolicy {
 public:
     /// Decides with these delays.

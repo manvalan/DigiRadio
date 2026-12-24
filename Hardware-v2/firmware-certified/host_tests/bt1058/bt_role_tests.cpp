@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2888-9CE8-512F-9C8A
+// uses-cert: stamp-file GOLD 563E-8667-8CEB-FFE0
 /// @file
 /// The role of the module on each firmware, over a fake module.
 #include <gtest/gtest.h>
@@ -31,13 +31,13 @@ constexpr std::string_view kModeSet = "AT+MODCFG=1\r\n";
 constexpr std::string_view kReboot = "AT+REBOOT\r\n";
 
 /// A reconciler in conversation with a fake module.
-// uses-cert: stamp GOLD 0592-FE55-AE70-3619
+// uses-cert: stamp GOLD 7CBD-2565-8092-89C4
 class RoleFixture : public ::testing::Test {
 protected:
     bt1058::BtSettingsReconciler reconciler_;
     std::vector<std::string> sent_;
 
-    // uses-cert: stamp GOLD D614-F9A2-DD24-82F9
+    // uses-cert: stamp GOLD 90B3-3D3A-E92D-522B
     void runRound(ModuleModel& module, const ModuleFirmware& firmware)
     {
         reconciler_.begin(firmware);
@@ -52,13 +52,13 @@ protected:
         }
     }
 
-    // uses-cert: stamp GOLD D835-5802-CA55-F9B9
+    // uses-cert: stamp GOLD 8E9B-4BBF-1AB7-54D6
     auto count(std::string_view line) const
     {
         return std::ranges::count(sent_, line);
     }
 
-    // uses-cert: stamp GOLD 7042-DF14-92D4-3F98
+    // uses-cert: stamp GOLD 4F90-920E-5975-3124
     auto writes() const
     {
         return std::ranges::count_if(sent_, [](const std::string& line) {
@@ -66,7 +66,7 @@ protected:
         });
     }
 
-    // uses-cert: stamp GOLD 6100-16EB-75FA-3E96
+    // uses-cert: stamp GOLD 3F01-46C6-1785-9387
     void expectUnsupported() const
     {
         EXPECT_EQ(reconciler_.action(), ReconcileAction::Failed);
@@ -75,7 +75,7 @@ protected:
 };
 
 /// A module with these settings and this firmware.
-// uses-cert: stamp GOLD 9992-5BC5-B509-6CA0
+// uses-cert: stamp GOLD CC3F-D8E7-930D-EE13
 ModuleModel module(Firmware firmware,
                    ModelSettings settings = bt1058_test::rightSettings(),
                    Memory memory = Memory::Keeps)
@@ -84,7 +84,7 @@ ModuleModel module(Firmware firmware,
 }
 
 /// V2.1.0: MODCFG, never PROFILE.
-// uses-cert: stamp GOLD F99F-5F00-EFC0-9C4D
+// uses-cert: stamp GOLD 334F-9360-960D-A307
 TEST_F(RoleFixture, V210SetsTheRoleWithModcfg)
 {
     auto model = module(bt1058_test::v210(), bt1058_test::wrongSettings());
@@ -96,7 +96,7 @@ TEST_F(RoleFixture, V210SetsTheRoleWithModcfg)
 }
 
 /// V2.1.2: PROFILE, which takes effect with AT+REBOOT, without MODCFG.
-// uses-cert: stamp GOLD DFC5-7B80-854C-A557
+// uses-cert: stamp GOLD 8161-003B-C8D3-5DF5
 TEST_F(RoleFixture, V212SetsTheRoleWithProfileAndOneReboot)
 {
     auto model = module(bt1058_test::v212());
@@ -112,7 +112,7 @@ TEST_F(RoleFixture, V212SetsTheRoleWithProfileAndOneReboot)
 
 /// The module reads 339 after 343 was written: that is a source, on this
 /// power-up and on the next one.
-// uses-cert: stamp GOLD 8351-884D-75D8-9B8E
+// uses-cert: stamp GOLD 2061-FB28-8221-FAFC
 TEST_F(RoleFixture, ASourceReadBackIsNotWrittenAgain)
 {
     auto model = module(bt1058_test::v212());
@@ -126,7 +126,7 @@ TEST_F(RoleFixture, ASourceReadBackIsNotWrittenAgain)
 }
 
 /// Settings already right: nothing is written, on every firmware.
-// uses-cert: stamp GOLD F120-F612-13F2-3E8A
+// uses-cert: stamp GOLD 8444-843C-A36E-1B0B
 TEST_F(RoleFixture, RightSettingsAreNeverWritten)
 {
     Firmware source = bt1058_test::v212();
@@ -141,7 +141,7 @@ TEST_F(RoleFixture, RightSettingsAreNeverWritten)
 }
 
 /// PROFILE and the other settings share one reboot, as on board 3.
-// uses-cert: stamp GOLD 9061-C831-8242-1C3B
+// uses-cert: stamp GOLD AEE7-5AA3-0FAA-FC64
 TEST_F(RoleFixture, ProfileAndTheOtherSettingsShareTheReboot)
 {
     auto model = module(bt1058_test::v212(), {"1", "0", "0"});
@@ -154,7 +154,7 @@ TEST_F(RoleFixture, ProfileAndTheOtherSettingsShareTheReboot)
 }
 
 /// Unknown: MODCFG refused, PROFILE taken.
-// uses-cert: stamp GOLD 49F6-7674-14F7-473E
+// uses-cert: stamp GOLD 9E09-8FFD-90DC-A5B8
 TEST_F(RoleFixture, UnknownFallsBackToProfile)
 {
     auto model = module(bt1058_test::v900(Roles::Profile));
@@ -166,7 +166,7 @@ TEST_F(RoleFixture, UnknownFallsBackToProfile)
 }
 
 /// No role command: AUXCFG and I2SCFG are still set, and it is declared.
-// uses-cert: stamp GOLD E883-B8A5-9442-BE2E
+// uses-cert: stamp GOLD 7A7B-E7EB-54BB-0972
 TEST_F(RoleFixture, WithoutARoleTheOtherSettingsAreStillSet)
 {
     auto model = module(bt1058_test::v900(Roles::Neither), {"0", "0", "0"});
@@ -180,7 +180,7 @@ TEST_F(RoleFixture, WithoutARoleTheOtherSettingsAreStillSet)
 }
 
 /// A refused write of the role owes no reboot.
-// uses-cert: stamp GOLD 7C16-1436-EB23-0887
+// uses-cert: stamp GOLD 7180-1A34-4369-2763
 TEST_F(RoleFixture, ARefusedRoleWriteOwesNoReboot)
 {
     reconciler_.begin(KnownFirmware::V2_1_2);
@@ -193,7 +193,7 @@ TEST_F(RoleFixture, ARefusedRoleWriteOwesNoReboot)
 }
 
 /// A role that does not persist is written once for each power-up.
-// uses-cert: stamp GOLD B5D1-BFAF-7F87-0C51
+// uses-cert: stamp GOLD A6DC-5724-A059-6063
 TEST_F(RoleFixture, AProfileThatDoesNotPersistIsNotWrittenAgain)
 {
     auto model = module(bt1058_test::v212(), bt1058_test::rightSettings(),
@@ -210,7 +210,7 @@ TEST_F(RoleFixture, AProfileThatDoesNotPersistIsNotWrittenAgain)
 
 /// A PROFILE query closed by OK alone, or by an empty value: no write, the
 /// other settings are still asked.
-// uses-cert: stamp GOLD 7840-DD91-CABE-F138
+// uses-cert: stamp GOLD 601C-E8CA-DB12-4448
 TEST_F(RoleFixture, AProfileWithoutAValueIsNeverWritten)
 {
     for (const char* reply : {"OK", "+PROFILE="}) {
@@ -223,7 +223,7 @@ TEST_F(RoleFixture, AProfileWithoutAValueIsNeverWritten)
 }
 
 /// A PROFILE query never answered: no write either.
-// uses-cert: stamp GOLD CF57-5144-EF61-C32D
+// uses-cert: stamp GOLD 89E8-62B5-2BAD-51CA
 TEST_F(RoleFixture, ASilentProfileQueryIsNeverWritten)
 {
     reconciler_.begin(KnownFirmware::V2_1_2);
@@ -234,7 +234,7 @@ TEST_F(RoleFixture, ASilentProfileQueryIsNeverWritten)
 
 /// The write went out and a later setting failed before the reboot: the next
 /// round does not write again, it reboots and reads.
-// uses-cert: stamp GOLD 8914-72B0-E31E-3F05
+// uses-cert: stamp GOLD 2C0E-373F-8090-359F
 TEST_F(RoleFixture, AProfileWrittenBeforeAFailedRoundIsNotWrittenTwice)
 {
     reconciler_.begin(KnownFirmware::V2_1_2);

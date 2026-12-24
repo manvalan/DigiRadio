@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AA01-FD88-AF7E-9E79
+// uses-cert: stamp-file GOLD 011E-A082-D54D-5BD1
 /// @file
 /// The I2S driver of the audio link, built on the ESP-IDF channel seam.
 #pragma once
@@ -13,11 +13,11 @@
 namespace aio_shell {
 
 /// Owns the slave channel pair: it exists and runs as a whole, or not at all.
-// uses-cert: stamp GOLD 37A3-E8F7-0A77-C8EF
+// uses-cert: stamp GOLD EFF4-C268-464E-6BF4
 class EspI2sLink final : public aio::II2sApi {
 public:
     /// The seam must outlive the link.
-    // uses-cert: stamp GOLD FCB4-3B74-2499-2595
+    // uses-cert: stamp GOLD 7A64-5B85-F25C-26AD
     explicit EspI2sLink(IEspI2sChannelApi& api) noexcept : api_{api} {}
 
     /// Creates, sets up and enables both channels. Fails when already open.

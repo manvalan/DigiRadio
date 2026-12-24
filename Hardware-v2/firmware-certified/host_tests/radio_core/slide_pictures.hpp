@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7CD9-816B-D310-69E0
+// uses-cert: stamp-file GOLD B951-B65C-2EDA-191E
 /// @file
 /// Pictures and their segments for the host tests.
 #pragma once
@@ -13,7 +13,7 @@
 namespace radio_test {
 
 /// A JPEG of kPicture bytes: the signature, then a count.
-// uses-cert: stamp GOLD 079F-343A-8594-1376
+// uses-cert: stamp GOLD 9314-B7E4-179A-1644
 inline Octets jpegPicture()
 {
     Octets out(radio::kJpegSignature.begin(), radio::kJpegSignature.end());
@@ -24,7 +24,7 @@ inline Octets jpegPicture()
 }
 
 /// The bytes of one segment of a picture cut in kSegment pieces.
-// uses-cert: stamp GOLD 74A4-FB0D-8B59-B611
+// uses-cert: stamp GOLD 8AD0-FB35-B1DD-45BC
 inline Octets pieceOf(const Octets& picture, std::size_t number)
 {
     const std::size_t from = number * kSegment;

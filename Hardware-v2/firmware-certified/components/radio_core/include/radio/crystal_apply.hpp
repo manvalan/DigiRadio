@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1301-B4D6-C0EE-864A
+// uses-cert: stamp-file GOLD D8AA-DC95-5E82-F2E7
 /// @file
 /// Tries new values, stores them or goes back.
 #pragma once
@@ -15,7 +15,7 @@
 namespace radio {
 
 /// Reboots the chip with the values and keeps them only when it boots.
-// uses-cert: stamp GOLD 6E1C-B11D-2151-0338
+// uses-cert: stamp GOLD 6EE9-FD40-E5BA-6D8F
 class CrystalApply {
 public:
     /// All must outlive the application.

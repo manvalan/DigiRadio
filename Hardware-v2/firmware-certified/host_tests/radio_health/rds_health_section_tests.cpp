@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9753-225C-85A5-43D3
+// uses-cert: stamp-file GOLD 38AF-0CDE-99C0-DC4B
 /// @file
 /// Host tests of the "rds" section of the health card.
 
@@ -11,7 +11,7 @@
 #include "radio_health/rds_health_section.hpp"
 
 /// Nothing heard yet.
-// uses-cert: stamp GOLD D27E-4709-BCB9-DFE4
+// uses-cert: stamp GOLD D02D-6EE0-0CEB-31E7
 TEST(RdsHealthSection, RendersAnEmptyReception)
 {
     const radio::RdsBox box;
@@ -22,7 +22,7 @@ TEST(RdsHealthSection, RendersAnEmptyReception)
 }
 
 /// The published synchronization and counters; the widest still fit.
-// uses-cert: stamp GOLD D7BE-07E9-5ADB-93FE
+// uses-cert: stamp GOLD 1810-6973-D258-9A60
 TEST(RdsHealthSection, RendersTheCounters)
 {
     radio::RdsBox box;

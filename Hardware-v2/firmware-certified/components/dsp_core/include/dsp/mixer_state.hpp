@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B964-8054-DA03-D44E
+// uses-cert: stamp-file GOLD 6A80-A77B-30F4-6AAA
 /// @file
 /// Levels, mutes and listened input of the mixer.
 #pragma once
@@ -15,7 +15,7 @@
 namespace dsp {
 
 /// One input.
-// uses-cert: stamp GOLD D69E-CCE9-FBCC-2D0C
+// uses-cert: stamp GOLD 4F25-9A33-007C-8201
 struct InputStrip {
     /// Its trim.
     core::TrimGain level;
@@ -27,7 +27,7 @@ struct InputStrip {
 };
 
 /// One output.
-// uses-cert: stamp GOLD D99B-832E-2D65-C7D8
+// uses-cert: stamp GOLD 449E-0ADE-669F-989C
 struct OutputStrip {
     /// Its level.
     core::VolumeLevel level;
@@ -39,7 +39,7 @@ struct OutputStrip {
 };
 
 /// The parts of a state, not yet checked as a whole.
-// uses-cert: stamp GOLD C549-4703-22E2-9B5D
+// uses-cert: stamp GOLD DFC8-4B43-49FA-3A69
 struct MixerStateParts {
     /// In the order of MixerInput.
     std::array<InputStrip, kMixerStripCount> inputs;
@@ -54,7 +54,7 @@ struct MixerStateParts {
 
 /// A state the program can be in: every level inside the span of its strip,
 /// and no strip muted that cannot be.
-// uses-cert: stamp GOLD 5024-F275-16AD-BBD7
+// uses-cert: stamp GOLD 00AC-ACB8-2BB9-F8C9
 class MixerState {
 public:
     /// The state of those parts, or OutOfRange or NoMute.
@@ -68,11 +68,11 @@ public:
     [[nodiscard]] const OutputStrip& output(MixerOutput output) const;
 
     /// The input routed to the outputs.
-    // uses-cert: stamp GOLD 44A0-5F77-0507-A7CC
+    // uses-cert: stamp GOLD 05EB-EAD3-45BE-C4A9
     [[nodiscard]] MixerInput listening() const { return parts_.listening; }
 
     /// All of it, to build the next state from.
-    // uses-cert: stamp GOLD A844-B8E8-BDA2-A08A
+    // uses-cert: stamp GOLD 6DFC-D733-2BE3-7278
     [[nodiscard]] const MixerStateParts& parts() const { return parts_; }
 
     /// This state with another input routed.
@@ -82,7 +82,7 @@ public:
     [[nodiscard]] bool operator==(const MixerState&) const = default;
 
 private:
-    // uses-cert: stamp GOLD 5F7E-681D-FA5E-FEF9
+    // uses-cert: stamp GOLD 052A-926F-0B02-AF4B
     explicit MixerState(const MixerStateParts& parts) : parts_(parts) {}
 
     MixerStateParts parts_;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A04E-3B3F-207A-0386
+// uses-cert: stamp-file GOLD 1517-D669-B7CE-BCCF
 /// @file
 /// The rules of the mixer.
 
@@ -13,7 +13,7 @@ namespace dsp {
 namespace {
 
 /// Whether a strip of that capability can move to the level.
-// uses-cert: stamp GOLD E01A-68C5-0C2C-BACA
+// uses-cert: stamp GOLD 6E0B-68BF-8666-E611
 std::expected<void, MixerRefusal> checkLevel(
     const StripCapability& capability, core::Level<core::ddB> level)
 {
@@ -28,7 +28,7 @@ std::expected<void, MixerRefusal> checkLevel(
 }
 
 /// Whether a strip of that capability can be muted.
-// uses-cert: stamp GOLD 96FB-2860-0199-2305
+// uses-cert: stamp GOLD C10B-DF6A-A0FA-81C9
 std::expected<void, MixerRefusal> checkMute(const StripCapability& capability)
 {
     if (capability.mute == MuteKind::Unavailable) {
@@ -38,7 +38,7 @@ std::expected<void, MixerRefusal> checkMute(const StripCapability& capability)
 }
 
 /// The level in dB, the unit of the commands.
-// uses-cert: stamp GOLD 408A-633F-8088-56FE
+// uses-cert: stamp GOLD 4520-20F1-4481-2251
 double decibelsOf(core::Level<core::ddB> level)
 {
     using Tenth = core::ddB::Scale;
@@ -46,7 +46,7 @@ double decibelsOf(core::Level<core::ddB> level)
 }
 
 /// The trim command of an input at a level.
-// uses-cert: stamp GOLD B29B-4BE8-6DB9-EA77
+// uses-cert: stamp GOLD 8F2D-14CA-35A3-EA36
 std::expected<SetSourceTrim, MixerRefusal> trimOf(
     MixerInput input, core::Level<core::ddB> level)
 {
@@ -58,7 +58,7 @@ std::expected<SetSourceTrim, MixerRefusal> trimOf(
 }
 
 /// The source mute as that state of the listened input wants it.
-// uses-cert: stamp GOLD C335-4F43-BD64-38DD
+// uses-cert: stamp GOLD AC63-AC6F-CA29-80B9
 MixerAction sourceMuteFor(MuteState mute)
 {
     if (mute == MuteState::Muted) {
@@ -69,7 +69,7 @@ MixerAction sourceMuteFor(MuteState mute)
 
 }  // namespace
 
-// uses-cert: stamp GOLD CDA3-A87B-0320-3A8C
+// uses-cert: stamp GOLD 2A88-E9DF-33F5-3D1A
 std::expected<MixerOutcome, MixerRefusal> MixerRules::apply(
     const MixerState& state, std::span<const MixerChange> changes) const
 {
@@ -90,7 +90,7 @@ std::expected<MixerOutcome, MixerRefusal> MixerRules::apply(
         });
 }
 
-// uses-cert: stamp GOLD C0D4-5671-BC74-501A
+// uses-cert: stamp GOLD 0C42-162E-2BD2-2D16
 std::expected<void, MixerRefusal> MixerRules::take(
     Draft& draft, const mixer::SetInputLevel& wanted) const
 {
@@ -113,7 +113,7 @@ std::expected<void, MixerRefusal> MixerRules::take(
     return {};
 }
 
-// uses-cert: stamp GOLD D360-0825-4F84-5DA4
+// uses-cert: stamp GOLD F6EF-8834-7360-98FC
 std::expected<void, MixerRefusal> MixerRules::take(
     Draft& draft, const mixer::SetInputMute& wanted) const
 {
@@ -130,7 +130,7 @@ std::expected<void, MixerRefusal> MixerRules::take(
         });
 }
 
-// uses-cert: stamp GOLD 2570-052A-236E-4917
+// uses-cert: stamp GOLD 4577-F4F0-F6F5-781F
 std::expected<void, MixerRefusal> MixerRules::take(
     Draft& draft, const mixer::SetOutputLevel& wanted) const
 {
@@ -156,7 +156,7 @@ std::expected<void, MixerRefusal> MixerRules::take(
     return {};
 }
 
-// uses-cert: stamp GOLD 5972-C8F9-E36C-BC6F
+// uses-cert: stamp GOLD 20EE-B684-A2EC-57DF
 std::expected<void, MixerRefusal> MixerRules::take(
     Draft& draft, const mixer::SetOutputMute& wanted) const
 {
@@ -177,7 +177,7 @@ std::expected<void, MixerRefusal> MixerRules::take(
     return {};
 }
 
-// uses-cert: stamp GOLD AA88-518A-364E-5843
+// uses-cert: stamp GOLD 7F4B-95BB-B6B6-1445
 MixerOutcome afterListenedChanged(const MixerState& state, MixerInput now)
 {
     return {state.listeningTo(now),

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CC94-B7C6-15C9-5401
+// uses-cert: stamp-file GOLD E193-EC9D-7B33-D6B4
 /// @file
 /// How a trim moves. Values only: no function lives here.
 #pragma once

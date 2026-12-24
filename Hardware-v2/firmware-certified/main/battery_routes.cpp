@@ -1,11 +1,11 @@
-// uses-cert: stamp-file GOLD 0F85-EF7A-2792-561E
+// uses-cert: stamp-file GOLD D82F-352B-805D-84CC
 /// @file
 /// Construction of the battery routes of the API.
 #include "battery_routes.hpp"
 
 namespace firmware {
 
-// uses-cert: stamp GOLD 3E83-7B99-9DA0-E51D
+// uses-cert: stamp GOLD FE5D-FF7C-C8B6-2336
 BatteryRoute::BatteryRoute(const api::BatteryDeclarationPorts& ports,
                            const power::PowerStatusCell& status) noexcept
     : declaration(ports),

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8A4C-E14F-EBD7-2B22
+// uses-cert: stamp-file GOLD 482B-7919-2128-33F3
 /// @file
 /// Numbers of the tests of the radio routes.
 #pragma once

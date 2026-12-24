@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 66BF-F12C-FEA0-790D
+// uses-cert: stamp-file GOLD FCEB-E1D0-DFFB-7A33
 /// @file
 /// One stored station turned into a station of this firmware.
 #pragma once

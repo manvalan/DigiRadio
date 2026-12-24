@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 994B-67DE-0CB2-2464
+// uses-cert: stamp-file GOLD 5393-F282-3C68-440C
 /// @file
 /// Byte values that the radio host tests expect, copied from the datasheet
 /// (AN649) and not from the code under test.

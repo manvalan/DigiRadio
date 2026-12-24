@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2FE4-3E85-D815-D2B9
+// uses-cert: stamp-file GOLD D3F6-09BA-560C-7F71
 /// @file
 /// Names of the mixer.
 
@@ -6,7 +6,7 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD 1426-7A35-F1C9-0B98
+// uses-cert: stamp GOLD 91D9-26EC-C5EE-4EE3
 std::string_view nameOf(MixerRefusal refusal)
 {
     switch (refusal) {
@@ -24,7 +24,7 @@ std::string_view nameOf(MixerRefusal refusal)
     return "busy";
 }
 
-// uses-cert: stamp GOLD 8031-2953-F017-947C
+// uses-cert: stamp GOLD 2D69-D757-9B74-01E2
 std::string_view nameOf(MixerInput input)
 {
     switch (input) {
@@ -38,7 +38,7 @@ std::string_view nameOf(MixerInput input)
     return "esp32";
 }
 
-// uses-cert: stamp GOLD 9691-E931-DC8B-CCCC
+// uses-cert: stamp GOLD F913-D490-DE44-7C50
 std::string_view nameOf(MixerOutput output)
 {
     switch (output) {
@@ -52,13 +52,13 @@ std::string_view nameOf(MixerOutput output)
     return "esp32";
 }
 
-// uses-cert: stamp GOLD C489-6126-0F31-9FDE
+// uses-cert: stamp GOLD F93D-D6D4-7991-7EA7
 std::string_view nameOf(LevelKind kind)
 {
     return kind == LevelKind::Variable ? "variable" : "fixed";
 }
 
-// uses-cert: stamp GOLD C1BA-C35A-A562-4BF3
+// uses-cert: stamp GOLD B586-03D7-EC6B-9EBA
 std::string_view nameOf(MuteKind kind)
 {
     switch (kind) {

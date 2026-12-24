@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5722-E649-619C-AE56
+// uses-cert: stamp-file GOLD EBE6-CB78-FC43-BA1D
 /// @file
 /// Part "source" of the "services" health section.
 #pragma once
@@ -13,7 +13,7 @@
 namespace compose {
 
 /// Chosen source, standby and route. It never waits on the selector.
-// uses-cert: stamp GOLD 514E-2E91-F5F0-4799
+// uses-cert: stamp GOLD 13F0-57B9-7981-A61B
 class SourceHealth final : public boot::IHealthSection {
 public:
     /// All must outlive the part.

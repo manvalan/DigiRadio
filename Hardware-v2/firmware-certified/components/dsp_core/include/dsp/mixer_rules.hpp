@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9EA8-0E8B-E2EB-08F3
+// uses-cert: stamp-file GOLD 2F2E-C1ED-D2C3-AF75
 /// @file
 /// What a change of the mixer does on the program. Pure: nothing is written.
 #pragma once
@@ -19,7 +19,7 @@ using MixerAction = std::variant<SetSourceTrim, Mute, Unmute, SetVolumeDb,
     SetOutputMute>;
 
 /// What accepted changes give.
-// uses-cert: stamp GOLD FA3E-8110-215E-D319
+// uses-cert: stamp GOLD 19D8-C6F8-1BFE-E96C
 struct MixerOutcome {
     /// The state after them.
     MixerState state;
@@ -28,11 +28,11 @@ struct MixerOutcome {
 };
 
 /// The rules under the capabilities of one program.
-// uses-cert: stamp GOLD F523-EBC3-12D6-BF24
+// uses-cert: stamp GOLD B264-5243-99A7-94F8
 class MixerRules {
 public:
     /// The capabilities must outlive this object.
-    // uses-cert: stamp GOLD 2BB2-FEC2-8FDA-D435
+    // uses-cert: stamp GOLD EE13-F27E-1D04-F39D
     explicit MixerRules(const MixerCapabilities& capabilities) noexcept
         : capabilities_(capabilities) {}
 
@@ -42,7 +42,7 @@ public:
         const MixerState& state, std::span<const MixerChange> changes) const;
 
 private:
-    // uses-cert: stamp GOLD 9FB8-2D78-5DED-0D2A
+    // uses-cert: stamp GOLD 1CE9-B391-E859-7E39
     struct Draft {
         MixerStateParts parts;
         std::vector<MixerAction> actions;

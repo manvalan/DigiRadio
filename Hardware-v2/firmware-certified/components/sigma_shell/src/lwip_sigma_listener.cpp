@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 89B1-83BC-66EE-AB37
+// uses-cert: stamp-file GOLD DDC2-79B3-8536-8889
 /// @file
 /// The listening TCP socket of the bridge.
 
@@ -19,7 +19,7 @@ namespace sigma_shell {
 namespace {
 
 /// Every interface of the board, on this port.
-// uses-cert: stamp GOLD CCA8-CBCF-D1EF-90D2
+// uses-cert: stamp GOLD 3E45-F5B1-6326-88BD
 sockaddr_in anyAddress(dsp::TcpPort port)
 {
     sockaddr_in address{};
@@ -30,7 +30,7 @@ sockaddr_in anyAddress(dsp::TcpPort port)
 }
 
 /// Bound and listening; false leaves the socket unusable.
-// uses-cert: stamp GOLD 5660-C799-2C3B-9AE7
+// uses-cert: stamp GOLD 5334-6231-9382-E470
 bool startListening(const SocketHandle& socket, dsp::TcpPort port)
 {
     const int on = 1;
@@ -42,7 +42,7 @@ bool startListening(const SocketHandle& socket, dsp::TcpPort port)
 }
 
 /// The address of the client, whose bytes are in network order.
-// uses-cert: stamp GOLD 5774-A2B7-51E4-8D6E
+// uses-cert: stamp GOLD 2732-B780-75EA-2346
 dsp::Ipv4Address addressOf(const sockaddr_in& from)
 {
     dsp::Ipv4Octets octets{};
@@ -52,7 +52,7 @@ dsp::Ipv4Address addressOf(const sockaddr_in& from)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 619E-00CE-8F79-AF42
+// uses-cert: stamp GOLD F35E-A774-D96E-2674
 std::expected<void, dsp::SocketError> LwipSigmaListener::open(
     dsp::TcpPort port)
 {
@@ -65,7 +65,7 @@ std::expected<void, dsp::SocketError> LwipSigmaListener::open(
 }
 
 std::expected<std::optional<dsp::SigmaPeer>, dsp::SocketError>
-// uses-cert: stamp GOLD 525F-0C90-A749-D315
+// uses-cert: stamp GOLD 64FE-327B-806A-6276
 LwipSigmaListener::accept(std::chrono::milliseconds wait)
 {
     const Readiness found = socket_.waitReadable(wait);
@@ -84,13 +84,13 @@ LwipSigmaListener::accept(std::chrono::milliseconds wait)
         std::make_unique<LwipSigmaConnection>(std::move(client))};
 }
 
-// uses-cert: stamp GOLD 8080-FFD4-4AD6-DBC9
+// uses-cert: stamp GOLD A747-9960-7654-0821
 void LwipSigmaListener::close()
 {
     socket_ = SocketHandle{};
 }
 
-// uses-cert: stamp GOLD 2851-54EF-91F0-6A21
+// uses-cert: stamp GOLD D62D-6F53-13AC-73A5
 std::optional<dsp::TcpPort> LwipSigmaListener::boundPort() const
 {
     sockaddr_in address{};

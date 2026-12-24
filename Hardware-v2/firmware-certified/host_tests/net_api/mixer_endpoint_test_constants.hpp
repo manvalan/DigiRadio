@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2334-5212-24BC-3E0E
+// uses-cert: stamp-file GOLD 9763-15A7-D70A-9C64
 /// @file
 /// Values of the tests of the mixer route.
 #pragma once

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7468-FD8F-F5AC-EA7D
+// uses-cert: stamp-file GOLD 84EB-1B58-F35F-9C9F
 /// @file
 /// The ESP32 I2S option bodies.
 #include "api/esp_i2s_codec.hpp"
@@ -13,7 +13,7 @@ namespace api {
 namespace {
 
 /// The consent an object carries.
-// uses-cert: stamp GOLD FE89-3F84-9EEB-EB38
+// uses-cert: stamp GOLD 1963-9670-669A-E6CA
 EspI2sConsent consentIn(const JsonObject& body)
 {
     const auto word = body.text(keys::kConfirm);
@@ -22,7 +22,7 @@ EspI2sConsent consentIn(const JsonObject& body)
 }
 
 /// The word for what the store holds.
-// uses-cert: stamp GOLD 0B97-2580-E541-D062
+// uses-cert: stamp GOLD 0A21-4963-7FF9-131D
 std::string_view storedText(const dsp::StoredEspI2s& stored)
 {
     if (!stored) {
@@ -35,7 +35,7 @@ std::string_view storedText(const dsp::StoredEspI2s& stored)
 }
 
 /// The word for a restart need.
-// uses-cert: stamp GOLD E426-BFE0-AF55-8452
+// uses-cert: stamp GOLD 4691-CEB3-53EF-0B67
 std::string_view restartText(RestartNeed restart)
 {
     return restart == RestartNeed::Needed ? kRestartNeeded
@@ -44,7 +44,7 @@ std::string_view restartText(RestartNeed restart)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 2C8B-EBD6-4377-534C
+// uses-cert: stamp GOLD 9A7F-DC0C-004F-B776
 std::expected<EspI2sConsent, ApiError> parseEspI2sConsent(
     std::string_view body)
 {
@@ -54,7 +54,7 @@ std::expected<EspI2sConsent, ApiError> parseEspI2sConsent(
     return JsonReader::parse(body).transform(consentIn);
 }
 
-// uses-cert: stamp GOLD D983-A377-EA1A-F60A
+// uses-cert: stamp GOLD E38A-4E14-4A22-64B4
 std::string serializeEspI2s(const EspI2sView& view)
 {
     const auto next = dsp::resolveEspI2sSetting(view.stored).value;
@@ -69,7 +69,7 @@ std::string serializeEspI2s(const EspI2sView& view)
     return body.str();
 }
 
-// uses-cert: stamp GOLD FAF6-42DA-266A-629C
+// uses-cert: stamp GOLD 748A-A7E6-203F-3ED8
 std::string serializeEspI2sStored(RestartNeed restart)
 {
     JsonBuilder body;

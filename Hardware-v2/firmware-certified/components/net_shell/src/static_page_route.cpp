@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 89EA-530E-B8DE-9919
+// uses-cert: stamp-file GOLD 86A2-121F-935E-12D8
 /// @file
 /// The page route: the body limit, the type, the encoding and the blocks.
 
@@ -13,7 +13,7 @@
 
 namespace net_shell {
 
-// uses-cert: stamp GOLD 5D82-2420-AA54-25A9
+// uses-cert: stamp GOLD F440-A565-91AC-23DC
 void StaticPageRoute::onRequest(boot_shell::IEspHttpExchange& exchange)
 {
     const bool tooLong = boot::byteSize(exchange.contentLength()) >
@@ -28,7 +28,7 @@ void StaticPageRoute::onRequest(boot_shell::IEspHttpExchange& exchange)
     }
 }
 
-// uses-cert: stamp GOLD FDBC-2D51-EC6B-C3D1
+// uses-cert: stamp GOLD 52D9-4B6E-479D-8BDD
 bool StaticPageRoute::sendPage(boot_shell::IEspHttpExchange& exchange) const
 {
     return exchange.setContentType(boot_shell::ContentType::Html) &&

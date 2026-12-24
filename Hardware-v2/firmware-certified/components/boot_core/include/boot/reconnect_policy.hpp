@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 96F9-2366-58B8-50D0
+// uses-cert: stamp-file GOLD 3E52-8F2E-E3C6-44A1
 /// @file
 /// Growing and capped wait between two Wi-Fi reconnection attempts.
 #pragma once
@@ -10,7 +10,7 @@ namespace boot {
 /// Decides how long to wait before the next reconnection attempt. The first
 /// wait is the base delay; every failure lengthens it by the growth factor
 /// up to the cap; a success starts again from the base delay.
-// uses-cert: stamp GOLD 3AFB-AD7F-30DE-53EC
+// uses-cert: stamp GOLD 9580-3761-CF6A-B0DB
 class ReconnectPolicy {
 public:
     /// Starts with the base delay, before any failure.

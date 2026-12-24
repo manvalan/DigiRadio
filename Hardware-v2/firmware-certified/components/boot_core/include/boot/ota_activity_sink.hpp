@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C5F1-B1B8-0009-0E38
+// uses-cert: stamp-file GOLD 70FD-1113-6458-B6CB
 /// @file
 /// Sink of the firmware image that tells whether an update is running.
 #pragma once
@@ -16,7 +16,7 @@ namespace boot {
 
 /// Passes every call to the real sink and keeps, from the begin to the end
 /// or the abort of an image, a flag that other tasks may read at any time.
-// uses-cert: stamp GOLD 7B2D-5D2A-DA13-A72A
+// uses-cert: stamp GOLD 1DCC-50D4-3067-217D
 class OtaActivitySink final : public IOtaSink, public IOtaState {
 public:
     /// Wraps the real sink, which the caller keeps alive.

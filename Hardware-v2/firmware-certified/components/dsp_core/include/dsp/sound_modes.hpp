@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7CD0-0CFA-D8E9-7FA9
+// uses-cert: stamp-file GOLD 49A4-9195-AE92-2CB8
 /// @file
 /// Two-state and few-state choices of the sound and path commands.
 #pragma once

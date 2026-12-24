@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 021E-4A25-495F-B5C2
+// uses-cert: stamp-file GOLD 5F1F-B62A-1AAE-9EF2
 /// @file
 /// The long worker: one slot, filled by submit and emptied by the task.
 
@@ -9,7 +9,7 @@
 
 namespace net_shell {
 
-// uses-cert: stamp GOLD 9360-BB35-7B58-7A37
+// uses-cert: stamp GOLD B518-7E58-06E8-CC9A
 LongWorkerTask::LongWorkerTask(boot_shell::IEspTaskApi& tasks,
                                IWorkSignal& signal,
                                const boot::IRunCondition& run) noexcept
@@ -17,7 +17,7 @@ LongWorkerTask::LongWorkerTask(boot_shell::IEspTaskApi& tasks,
 {
 }
 
-// uses-cert: stamp GOLD DA68-6347-F1B8-241B
+// uses-cert: stamp GOLD AEB8-4ED6-BABC-838F
 std::expected<void, boot::BootError> LongWorkerTask::start()
 {
     const boot_shell::TaskSpec spec{&LongWorkerTask::entry, this,
@@ -29,21 +29,21 @@ std::expected<void, boot::BootError> LongWorkerTask::start()
     return {};
 }
 
-// uses-cert: stamp GOLD 453E-3C68-7C9B-4A1C
+// uses-cert: stamp GOLD B87B-4DFA-08AF-0662
 std::expected<void, api::PortFailure> LongWorkerTask::submit(
     const LongWork& work)
 {
     return fill(Pending{work});
 }
 
-// uses-cert: stamp GOLD 66B0-00A6-B432-DC2C
+// uses-cert: stamp GOLD F036-FFAE-1A17-F86D
 std::expected<void, api::PortFailure> LongWorkerTask::submitJob(
     IBackgroundJob& job)
 {
     return fill(Pending{&job});
 }
 
-// uses-cert: stamp GOLD C541-B41F-51CA-7DF2
+// uses-cert: stamp GOLD AA55-51D7-4145-076E
 std::expected<void, api::PortFailure> LongWorkerTask::fill(
     const Pending& work)
 {
@@ -55,7 +55,7 @@ std::expected<void, api::PortFailure> LongWorkerTask::fill(
     return {};
 }
 
-// uses-cert: stamp GOLD C269-1437-28CD-69DD
+// uses-cert: stamp GOLD 1FC1-1561-0713-C93E
 void LongWorkerTask::run()
 {
     while (run_.keepRunning()) {
@@ -64,7 +64,7 @@ void LongWorkerTask::run()
     }
 }
 
-// uses-cert: stamp GOLD 6661-81C7-3A96-6380
+// uses-cert: stamp GOLD 96CB-0644-EC00-1B5B
 void LongWorkerTask::entry(void* context)
 {
     auto* worker = static_cast<LongWorkerTask*>(context);
@@ -72,7 +72,7 @@ void LongWorkerTask::entry(void* context)
     worker->tasks_.suspendCurrent();
 }
 
-// uses-cert: stamp GOLD D2ED-A672-2F30-1285
+// uses-cert: stamp GOLD B956-7576-55B7-1A8D
 void LongWorkerTask::completePending()
 {
     if (!pending_) {
@@ -85,7 +85,7 @@ void LongWorkerTask::completePending()
 
 /// The slot is freed before the answer is sent, so that a client that has
 /// the answer can at once ask for the next operation.
-// uses-cert: stamp GOLD 9B5F-09DF-ECDB-C5FC
+// uses-cert: stamp GOLD AB7D-3E7F-029C-83A9
 void LongWorkerTask::perform(const LongWork& work)
 {
     const boot::HttpResponse answer = work.endpoint.complete(work.request);
@@ -93,7 +93,7 @@ void LongWorkerTask::perform(const LongWork& work)
     boot_shell::replyAndRelease(work.exchange, answer);
 }
 
-// uses-cert: stamp GOLD 90D4-9699-1913-36B5
+// uses-cert: stamp GOLD 8E02-A555-38AD-814E
 void LongWorkerTask::perform(IBackgroundJob* job)
 {
     job->run();

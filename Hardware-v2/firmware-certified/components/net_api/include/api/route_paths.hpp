@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A842-A281-8AE7-4D7B
+// uses-cert: stamp-file GOLD D9F2-FB61-1259-335F
 /// @file
 /// Paths of the application API and the sizes of its route tables.
 #pragma once

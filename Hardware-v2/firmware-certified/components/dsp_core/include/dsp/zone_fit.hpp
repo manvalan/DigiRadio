@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 31FD-C90D-E5C5-1C7D
+// uses-cert: stamp-file GOLD E56C-84AC-E2D9-4396
 /// @file
 /// Whether a transfer stays inside the memory and register zones.
 #pragma once

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EB34-D5EC-4924-0FBA
+// uses-cert: stamp-file GOLD 1606-26E0-5F4C-DE05
 /// @file
 /// Runs one long operation at a time.
 #pragma once
@@ -16,7 +16,7 @@ namespace radio {
 /// Starts a job, gives it turns and ends it. Only for the radio task. A
 /// scan is silent; at its end what played comes back, unless a seek or a
 /// Find stopped on what it looked for.
-// uses-cert: stamp GOLD FACF-4877-FF23-E663
+// uses-cert: stamp GOLD D374-BD47-F3DA-0C6A
 class ScanRunner {
 public:
     /// Both must outlive the runner.

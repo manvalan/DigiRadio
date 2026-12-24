@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2138-13D9-B631-A8A7
+// uses-cert: stamp-file GOLD CAC6-CB9A-39E7-4D3A
 /// @file
 /// The mixer: gate, body, one call of the port, answer.
 
@@ -26,14 +26,14 @@ constexpr Route kWriteRoute{boot::HttpMethod::Put,
 
 }  // namespace
 
-// uses-cert: stamp GOLD FC3F-FCAA-C291-68A7
+// uses-cert: stamp GOLD 53EF-B00A-B885-3518
 boot::HttpResponse MixerEndpoint::handle(const boot::HttpRequest& request)
 {
     return request.method == boot::HttpMethod::Put ? write(request)
                                                    : read(request);
 }
 
-// uses-cert: stamp GOLD CD6B-E5F7-73B7-1341
+// uses-cert: stamp GOLD C62F-77A7-BBBE-F3BA
 boot::HttpResponse MixerEndpoint::read(
     const boot::HttpRequest& request) const
 {
@@ -45,7 +45,7 @@ boot::HttpResponse MixerEndpoint::read(
         vu ? std::optional{*vu} : std::nullopt));
 }
 
-// uses-cert: stamp GOLD 5B1D-8EE9-94CC-88E6
+// uses-cert: stamp GOLD A426-BD60-44F5-5EBB
 boot::HttpResponse MixerEndpoint::write(const boot::HttpRequest& request)
 {
     if (const auto refusal = refusalOf(request, kWriteRoute, gate_)) {

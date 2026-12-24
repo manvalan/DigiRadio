@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3DB2-7DC7-8191-6300
+// uses-cert: stamp-file GOLD CBD8-39AC-559E-DDA5
 /// @file
 /// Typed reading of the values of a parsed body.
 
@@ -17,7 +17,7 @@ namespace api {
 namespace {
 
 /// The failure of a value of another kind than the wanted one.
-// uses-cert: stamp GOLD E815-C8EF-A1F7-1353
+// uses-cert: stamp GOLD 5DD5-F417-0A21-5C26
 std::unexpected<ApiError> wrongType()
 {
     return std::unexpected(ApiError::WrongType);
@@ -25,7 +25,7 @@ std::unexpected<ApiError> wrongType()
 
 /// The number a whole token writes, when the type can hold it.
 template <typename Number>
-// uses-cert: stamp GOLD 36D5-00B9-34B4-88C6
+// uses-cert: stamp GOLD E0FA-D01A-D753-85EC
 std::expected<Number, ApiError> numberOf(std::string_view token)
 {
     Number number{};
@@ -42,7 +42,7 @@ std::expected<Number, ApiError> numberOf(std::string_view token)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 93F8-72F7-8147-5B72
+// uses-cert: stamp GOLD A965-B68F-99DC-04D6
 std::expected<std::string, ApiError> JsonValue::asText() const
 {
     if (kind_ != JsonKind::Text) {
@@ -51,7 +51,7 @@ std::expected<std::string, ApiError> JsonValue::asText() const
     return decodeJsonText(raw_);
 }
 
-// uses-cert: stamp GOLD 77E6-CF24-56CB-68C5
+// uses-cert: stamp GOLD 4DCD-96CD-3B7B-867A
 std::expected<std::int64_t, ApiError> JsonValue::asInteger() const
 {
     if (kind_ != JsonKind::Number ||
@@ -61,7 +61,7 @@ std::expected<std::int64_t, ApiError> JsonValue::asInteger() const
     return numberOf<std::int64_t>(raw_);
 }
 
-// uses-cert: stamp GOLD F795-0CC2-9707-8A03
+// uses-cert: stamp GOLD 389A-4E3E-1776-AF7A
 std::expected<double, ApiError> JsonValue::asDecimal() const
 {
     if (kind_ != JsonKind::Number) {
@@ -70,7 +70,7 @@ std::expected<double, ApiError> JsonValue::asDecimal() const
     return numberOf<double>(raw_);
 }
 
-// uses-cert: stamp GOLD 928C-3219-35DE-95D8
+// uses-cert: stamp GOLD 0AC1-7D36-D31A-830E
 std::expected<bool, ApiError> JsonValue::asBoolean() const
 {
     if (kind_ != JsonKind::True && kind_ != JsonKind::False) {
@@ -79,7 +79,7 @@ std::expected<bool, ApiError> JsonValue::asBoolean() const
     return kind_ == JsonKind::True;
 }
 
-// uses-cert: stamp GOLD D57A-0379-EB83-BB54
+// uses-cert: stamp GOLD 283D-6E02-9AB1-EAF4
 std::expected<JsonObject, ApiError> JsonValue::asObject() const
 {
     if (kind_ != JsonKind::Object) {
@@ -90,7 +90,7 @@ std::expected<JsonObject, ApiError> JsonValue::asObject() const
         [](auto members) { return JsonObject(std::move(members)); });
 }
 
-// uses-cert: stamp GOLD BD88-70A6-1AC4-466B
+// uses-cert: stamp GOLD 1765-BFDF-3BE1-1D06
 std::expected<JsonArray, ApiError> JsonValue::asArray() const
 {
     if (kind_ != JsonKind::Array) {
@@ -101,7 +101,7 @@ std::expected<JsonArray, ApiError> JsonValue::asArray() const
         [](auto elements) { return JsonArray(std::move(elements)); });
 }
 
-// uses-cert: stamp GOLD 0ED5-9F98-BC6D-1BEF
+// uses-cert: stamp GOLD D343-C3D5-BD71-62CB
 std::expected<JsonValue, ApiError> JsonObject::find(
     std::string_view name) const
 {
@@ -113,14 +113,14 @@ std::expected<JsonValue, ApiError> JsonObject::find(
     return found->value;
 }
 
-// uses-cert: stamp GOLD E985-6116-9060-C932
+// uses-cert: stamp GOLD A7F4-7738-D34E-3727
 std::expected<std::string, ApiError> JsonObject::text(
     std::string_view name) const
 {
     return find(name).and_then(&JsonValue::asText);
 }
 
-// uses-cert: stamp GOLD 77C2-34DA-1AA9-F053
+// uses-cert: stamp GOLD 8D8B-D089-1039-32BA
 std::expected<std::int64_t, ApiError> JsonObject::integer(
     std::string_view name) const
 {
@@ -128,7 +128,7 @@ std::expected<std::int64_t, ApiError> JsonObject::integer(
 }
 
 std::expected<std::optional<std::int64_t>, ApiError>
-// uses-cert: stamp GOLD AB96-9435-5ECE-8179
+// uses-cert: stamp GOLD FE12-9049-DD4F-72F7
 JsonObject::nullableInteger(std::string_view name) const
 {
     using Result = std::expected<std::optional<std::int64_t>, ApiError>;
@@ -140,34 +140,34 @@ JsonObject::nullableInteger(std::string_view name) const
     });
 }
 
-// uses-cert: stamp GOLD 83C9-64B6-6598-4823
+// uses-cert: stamp GOLD 816F-9F22-EDBB-04D4
 std::expected<double, ApiError> JsonObject::decimal(
     std::string_view name) const
 {
     return find(name).and_then(&JsonValue::asDecimal);
 }
 
-// uses-cert: stamp GOLD 2881-0299-32F2-E4CD
+// uses-cert: stamp GOLD 0A7D-5716-2523-8080
 std::expected<bool, ApiError> JsonObject::boolean(std::string_view name) const
 {
     return find(name).and_then(&JsonValue::asBoolean);
 }
 
-// uses-cert: stamp GOLD 1F54-41DD-A045-F259
+// uses-cert: stamp GOLD D216-E26E-D5D4-6441
 std::expected<JsonObject, ApiError> JsonObject::object(
     std::string_view name) const
 {
     return find(name).and_then(&JsonValue::asObject);
 }
 
-// uses-cert: stamp GOLD 1414-3611-A891-A27A
+// uses-cert: stamp GOLD 4BF2-B5F6-CC12-38C0
 std::expected<JsonArray, ApiError> JsonObject::array(
     std::string_view name) const
 {
     return find(name).and_then(&JsonValue::asArray);
 }
 
-// uses-cert: stamp GOLD 80CE-3576-A15A-A776
+// uses-cert: stamp GOLD CD4A-898F-6FF3-082B
 std::expected<JsonValue, ApiError> JsonArray::at(std::size_t index) const
 {
     if (index >= elements_.size()) {
@@ -176,20 +176,20 @@ std::expected<JsonValue, ApiError> JsonArray::at(std::size_t index) const
     return elements_[index];
 }
 
-// uses-cert: stamp GOLD BD9E-545A-1CE8-CDC7
+// uses-cert: stamp GOLD FD3E-690A-4E12-AA62
 std::expected<std::int64_t, ApiError> JsonArray::integer(
     std::size_t index) const
 {
     return at(index).and_then(&JsonValue::asInteger);
 }
 
-// uses-cert: stamp GOLD A4EC-1D3E-1507-9306
+// uses-cert: stamp GOLD 8B3D-3479-D4E1-F857
 std::expected<std::string, ApiError> JsonArray::text(std::size_t index) const
 {
     return at(index).and_then(&JsonValue::asText);
 }
 
-// uses-cert: stamp GOLD 9B8E-0AF5-E1AB-5EC6
+// uses-cert: stamp GOLD 889C-5346-90D5-3836
 std::expected<JsonObject, ApiError> JsonArray::object(std::size_t index) const
 {
     return at(index).and_then(&JsonValue::asObject);

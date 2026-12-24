@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D4A7-9BE5-69D8-54A5
+// uses-cert: stamp-file GOLD D062-E48D-E913-1529
 /// @file
 /// Compact status of the device for the maintenance BLE: fixed members, no
 /// lists and no free text, so its length is bounded by construction.
@@ -18,7 +18,7 @@ namespace ble_maint {
 enum class SubsystemState { Absent, NotRun, Passed, Failed };
 
 /// State of each subsystem. Absent until the build reports it.
-// uses-cert: stamp GOLD F397-3544-A6F8-39AA
+// uses-cert: stamp GOLD 2007-D20B-7675-19C8
 struct SubsystemStates {
     /// Analog section.
     SubsystemState analog = SubsystemState::Absent;
@@ -33,7 +33,7 @@ struct SubsystemStates {
 };
 
 /// What the status shows that the health report does not hold.
-// uses-cert: stamp GOLD BFDB-169B-E2EA-0224
+// uses-cert: stamp GOLD BD91-6EE9-1331-B2E7
 struct CompactExtras {
     /// Name or version of the firmware; only its start is shown.
     std::string_view firmware;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 39A3-AE10-0DBF-4282
+// uses-cert: stamp-file GOLD 3559-33CF-2DE3-1D63
 /// @file
 /// The one place where an input of the mixer becomes the input of a trim or
 /// of the source selector.

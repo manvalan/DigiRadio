@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FE10-9937-D579-B49A
+// uses-cert: stamp-file GOLD 1E36-8FBA-B2FF-B9D3
 /// @file
 /// Names of the members and values of the "scan" object.
 #pragma once

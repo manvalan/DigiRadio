@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 71C6-3AD2-6B32-8702
+// uses-cert: stamp-file GOLD A06E-BE27-B6A5-9EC2
 /// @file
 /// Storage of a secret text.
 
@@ -8,10 +8,10 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD CABC-CBAB-5713-E448
+// uses-cert: stamp GOLD 7530-407A-1F05-3785
 Secret::Secret(std::string value) noexcept : value_(std::move(value)) {}
 
-// uses-cert: stamp GOLD 3CBD-BBFA-016D-45AA
+// uses-cert: stamp GOLD 2CA5-F532-0F2B-9A67
 std::string_view Secret::reveal() const noexcept
 {
     return value_;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D35F-0F9F-2523-21D6
+// uses-cert: stamp-file GOLD 94B8-AB25-61F7-2C0F
 /// @file
 /// The routed input, read from the status the DSP task publishes.
 #pragma once
@@ -12,11 +12,11 @@ namespace dsp_ports {
 
 /// Routed source over the snapshot. It never touches the bus and sends no
 /// command; it may be asked from any task.
-// uses-cert: stamp GOLD 11DE-3849-4DC6-A43B
+// uses-cert: stamp GOLD 0009-3E03-1F5C-D951
 class RoutedSourceAdapter final : public IRoutedSource {
 public:
     /// The snapshot of the DSP task must outlive the adapter.
-    // uses-cert: stamp GOLD 3936-1097-5CD6-27F6
+    // uses-cert: stamp GOLD 4DB3-AD69-C943-CA37
     explicit RoutedSourceAdapter(const dsp::AudioSnapshot& snapshot) noexcept
         : snapshot_(snapshot) {}
 

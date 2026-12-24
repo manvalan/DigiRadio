@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FFB4-5865-576A-C8CC
+// uses-cert: stamp-file GOLD 5F00-610E-BE62-426C
 /// @file
 /// The changes one request asks of the mixer.
 #pragma once
@@ -15,7 +15,7 @@ namespace dsp {
 namespace mixer {
 
 /// Move the level of an input.
-// uses-cert: stamp GOLD A0A2-364B-FD0C-53BE
+// uses-cert: stamp GOLD 1A6B-DE55-8FD1-6AF6
 struct SetInputLevel {
     /// The strip.
     MixerInput input;
@@ -24,7 +24,7 @@ struct SetInputLevel {
 };
 
 /// Mute or let through an input.
-// uses-cert: stamp GOLD 59EC-BB8F-25DB-4CB5
+// uses-cert: stamp GOLD FC6E-2834-788A-5B07
 struct SetInputMute {
     /// The strip.
     MixerInput input;
@@ -33,7 +33,7 @@ struct SetInputMute {
 };
 
 /// Move the level of an output.
-// uses-cert: stamp GOLD 5416-8ADD-62BE-0D78
+// uses-cert: stamp GOLD 719E-7527-A582-DB20
 struct SetOutputLevel {
     /// The strip.
     MixerOutput output;
@@ -42,7 +42,7 @@ struct SetOutputLevel {
 };
 
 /// Mute or let through an output.
-// uses-cert: stamp GOLD 0C08-B20B-5DC3-CEA0
+// uses-cert: stamp GOLD 1F09-92F9-C01F-BEE2
 struct SetOutputMute {
     /// The strip.
     MixerOutput output;

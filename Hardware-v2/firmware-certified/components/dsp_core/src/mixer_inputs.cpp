@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 319F-1814-4225-3654
+// uses-cert: stamp-file GOLD 75B6-0213-386E-3531
 /// @file
 /// Inputs of the mixer, of the trims and of the selector.
 
@@ -6,7 +6,7 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD F080-A1A8-B866-DEE4
+// uses-cert: stamp GOLD 91B5-72E3-AE6B-08CF
 TrimInput trimInputOf(MixerInput input)
 {
     switch (input) {
@@ -20,7 +20,7 @@ TrimInput trimInputOf(MixerInput input)
     return TrimInput::Radio;
 }
 
-// uses-cert: stamp GOLD E8F2-EDD9-F6F1-295E
+// uses-cert: stamp GOLD 2221-A6FD-0DB3-7F6D
 SourceIndex sourceIndexOf(MixerInput input)
 {
     switch (input) {
@@ -34,7 +34,7 @@ SourceIndex sourceIndexOf(MixerInput input)
     return SourceIndex::Radio;
 }
 
-// uses-cert: stamp GOLD 87A3-89E5-7B82-3299
+// uses-cert: stamp GOLD AF0A-F7B8-B1D2-ECF4
 std::optional<MixerInput> mixerInputOf(SourceIndex source)
 {
     switch (source) {

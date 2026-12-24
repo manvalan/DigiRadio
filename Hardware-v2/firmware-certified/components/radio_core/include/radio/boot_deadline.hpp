@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 14A2-BB97-3F2C-FC91
+// uses-cert: stamp-file GOLD CE3A-C9A1-6332-1900
 /// @file
 /// Time limit of one boot.
 #pragma once
@@ -11,7 +11,7 @@
 namespace radio {
 
 /// Starts when it is built and says when the boot has lasted too long.
-// uses-cert: stamp GOLD FD6C-A2AD-BFCB-C55A
+// uses-cert: stamp GOLD D389-5F2E-E36D-836C
 class BootDeadline {
 public:
     /// The clock must outlive the deadline.

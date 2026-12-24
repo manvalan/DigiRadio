@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 64E9-6FEF-7B5D-D71B
+// uses-cert: stamp-file GOLD 3602-C7E9-AEB4-597E
 /// @file
 /// Host tests of the sample that says whether U3 is blank.
 
@@ -17,7 +17,7 @@ using storage::FsContent;
 using storage_test::FakeErasedReader;
 
 /// What the sample says of a part with one written byte.
-// uses-cert: stamp GOLD FA71-438C-8241-E7FE
+// uses-cert: stamp GOLD 3256-B1F7-ABFB-2ADD
 FsContent contentWith(std::uint32_t at)
 {
     FakeErasedReader reader;
@@ -25,7 +25,7 @@ FsContent contentWith(std::uint32_t at)
     return storage::sampledContent(reader).value();
 }
 
-// uses-cert: stamp GOLD 18B9-E073-9DA4-8B9F
+// uses-cert: stamp GOLD BDD0-CDA3-09B9-28F5
 TEST(FsBlank, AnErasedPartIsBlankOnTheWholeSample)
 {
     FakeErasedReader reader;
@@ -34,7 +34,7 @@ TEST(FsBlank, AnErasedPartIsBlankOnTheWholeSample)
     EXPECT_EQ(std::ranges::max(reader.offsets), storage_test::kLastSample);
 }
 
-// uses-cert: stamp GOLD F26F-2CCC-F22E-24AE
+// uses-cert: stamp GOLD 1D52-9874-BFD2-F5C7
 TEST(FsBlank, AByteInAnySampledZoneIsContent)
 {
     for (const std::uint32_t at :
@@ -44,7 +44,7 @@ TEST(FsBlank, AByteInAnySampledZoneIsContent)
     }
 }
 
-// uses-cert: stamp GOLD 45D3-BCA9-86A8-DB6E
+// uses-cert: stamp GOLD 01CB-D668-8EB4-03BC
 TEST(FsBlank, AFailedReadIsNotBlank)
 {
     FakeErasedReader reader;
@@ -53,7 +53,7 @@ TEST(FsBlank, AFailedReadIsNotBlank)
               PlatformError::Timeout);
 }
 
-// uses-cert: stamp GOLD 605B-097E-BF71-CA48
+// uses-cert: stamp GOLD 8F3A-D87A-B4B3-8D32
 TEST(FsBlank, AShortReadIsNotBlank)
 {
     FakeErasedReader reader;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AAD6-E2F6-98E6-1E9A
+// uses-cert: stamp-file GOLD 1ADA-82DE-E7F8-D2E9
 /// @file
 /// Member names of the bodies of the mixer. The names of the strips and of
 /// their kinds are those of dsp::nameOf.

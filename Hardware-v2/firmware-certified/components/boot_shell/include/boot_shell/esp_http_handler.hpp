@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 59D8-F511-BB6E-B753
+// uses-cert: stamp-file GOLD 88A9-5992-F963-E8F7
 /// @file
 /// Receiver of the requests of one route of the ESP-IDF HTTP server.
 #pragma once
@@ -9,7 +9,7 @@ namespace boot_shell {
 
 /// Serves the requests that arrive on one path and method. The server calls
 /// it on its own task; the handler must outlive the route.
-// uses-cert: stamp GOLD 3291-478E-FBE8-2704
+// uses-cert: stamp GOLD 82A4-5DE4-FDC4-DB2E
 class IEspHttpHandler {
 public:
     /// Lets the concrete handler release its resources.

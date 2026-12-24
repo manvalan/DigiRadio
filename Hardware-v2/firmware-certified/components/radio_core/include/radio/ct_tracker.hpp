@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 24AE-3BD3-7C7F-52FA
+// uses-cert: stamp-file GOLD 1844-8776-30A6-A561
 /// @file
 /// Clock time of group 4A, and whether it can be trusted.
 #pragma once
@@ -18,7 +18,7 @@ namespace radio {
     const RdsGroup& group) noexcept;
 
 /// Keeps the last time, and the last one that two reads agree on.
-// uses-cert: stamp GOLD 6105-2139-86BA-B587
+// uses-cert: stamp GOLD 5F8D-948D-C44A-0C81
 class CtTracker {
 public:
     /// Takes a 4A group read at this instant; other groups are ignored.

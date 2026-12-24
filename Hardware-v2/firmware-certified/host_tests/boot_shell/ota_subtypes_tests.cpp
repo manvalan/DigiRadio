@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E6C4-7656-F5A5-0317
+// uses-cert: stamp-file GOLD 4928-CC30-6BDA-A7EC
 /// @file
 /// Tests of the mapping between OTA slot indices and partition subtypes.
 #include <gtest/gtest.h>
@@ -10,14 +10,14 @@
 
 namespace {
 
-// uses-cert: stamp GOLD 5C90-621A-EF49-944C
+// uses-cert: stamp GOLD 10FF-5A8C-A6C3-9823
 TEST(OtaSubtypes, FirstSlotUsesTheFirstOtaSubtype)
 {
     EXPECT_EQ(boot_shell::subtypeOfSlot(boot_shell_test::kRunningSlotIndex),
               boot_shell::kFirstOtaSubtype);
 }
 
-// uses-cert: stamp GOLD A8B7-9D28-A63F-3648
+// uses-cert: stamp GOLD 913B-210D-FA83-24AC
 TEST(OtaSubtypes, SubtypeAndSlotRoundTripForEverySlot)
 {
     for (std::uint8_t index = 0; index < boot::kOtaSlotCount; ++index) {
@@ -26,7 +26,7 @@ TEST(OtaSubtypes, SubtypeAndSlotRoundTripForEverySlot)
     }
 }
 
-// uses-cert: stamp GOLD BB92-CFAA-EEAB-748D
+// uses-cert: stamp GOLD 18CD-06A4-EDC0-7963
 TEST(OtaSubtypes, SecondSlotIsTheSubtypeAfterTheFirst)
 {
     EXPECT_EQ(boot_shell::subtypeOfSlot(boot_shell_test::kOtherSlotIndex),

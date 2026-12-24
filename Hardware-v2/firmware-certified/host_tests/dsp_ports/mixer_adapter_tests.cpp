@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FFFE-FF93-E857-4710
+// uses-cert: stamp-file GOLD C444-272D-B177-37C4
 /// @file
 /// Host tests of the mixer over the DSP task.
 
@@ -22,7 +22,7 @@ using dsp_ports::test::ScriptedDsp;
 namespace mix = dsp::mixer;
 
 /// What a refused request left queued.
-// uses-cert: stamp GOLD 6329-0B48-DBEB-CA1A
+// uses-cert: stamp GOLD 5E0C-C026-0F83-B398
 MixerRefusal refusedWithNothingQueued(
     MixerBench& bench, const std::vector<MixerChange>& changes)
 {
@@ -38,7 +38,7 @@ const std::vector<MixerChange> kTrimChange{mix::SetInputLevel{
 }  // namespace
 
 /// A running chip is shown as it was read.
-// uses-cert: stamp GOLD 07F4-B860-5E8C-84FD
+// uses-cert: stamp GOLD E3BB-3310-C7B2-3327
 TEST(MixerAdapter, ShowsWhatTheChipHolds)
 {
     MixerBench bench;
@@ -57,7 +57,7 @@ TEST(MixerAdapter, ShowsWhatTheChipHolds)
 }
 
 /// Only the listened input can be muted.
-// uses-cert: stamp GOLD E92E-4727-023E-6BDF
+// uses-cert: stamp GOLD A411-F26E-DCA5-4D7F
 TEST(MixerAdapter, OnlyTheListenedInputHasAMute)
 {
     MixerBench bench;
@@ -72,7 +72,7 @@ TEST(MixerAdapter, OnlyTheListenedInputHasAMute)
 }
 
 /// Without the supply the stored levels are shown, with every mute open.
-// uses-cert: stamp GOLD 4FE5-2762-0DEF-36D8
+// uses-cert: stamp GOLD 6105-94A6-C88B-FAD8
 TEST(MixerAdapter, ShowsTheStoredLevelsWithoutTheSupply)
 {
     MixerBench bench;
@@ -87,7 +87,7 @@ TEST(MixerAdapter, ShowsTheStoredLevelsWithoutTheSupply)
 }
 
 /// A volume below the range is shown as its lowest value.
-// uses-cert: stamp GOLD 6F19-6151-EBE7-C9BB
+// uses-cert: stamp GOLD F316-60D4-BDC0-7F23
 TEST(MixerAdapter, ShowsASilentChipAtTheBottomOfTheRange)
 {
     MixerBench bench;
@@ -98,7 +98,7 @@ TEST(MixerAdapter, ShowsASilentChipAtTheBottomOfTheRange)
 }
 
 /// The beep has no input of its own to mute.
-// uses-cert: stamp GOLD 82A2-22EC-E673-C6C4
+// uses-cert: stamp GOLD CF1E-8E6B-AD01-56AC
 TEST(MixerAdapter, HasNoInputMuteWhileTheBeepPlays)
 {
     MixerBench bench;
@@ -110,7 +110,7 @@ TEST(MixerAdapter, HasNoInputMuteWhileTheBeepPlays)
 }
 
 /// Each change becomes its command of the DSP task, in order.
-// uses-cert: stamp GOLD C460-0C12-34A3-867E
+// uses-cert: stamp GOLD 03C7-E43A-63C7-1321
 TEST(MixerAdapter, SendsTheCommandsInOrder)
 {
     MixerBench bench;
@@ -136,7 +136,7 @@ TEST(MixerAdapter, SendsTheCommandsInOrder)
 }
 
 /// A refused change stops the whole request.
-// uses-cert: stamp GOLD 5120-6EEB-8820-F1D2
+// uses-cert: stamp GOLD AB1F-52EA-68CA-9BF2
 TEST(MixerAdapter, SendsNothingWhenOneChangeIsRefused)
 {
     MixerBench bench;
@@ -149,7 +149,7 @@ TEST(MixerAdapter, SendsNothingWhenOneChangeIsRefused)
 }
 
 /// Without the supply nothing is queued.
-// uses-cert: stamp GOLD AC6F-265D-5378-A0FF
+// uses-cert: stamp GOLD 7215-A2CF-3995-653A
 TEST(MixerAdapter, RefusesWithTheSupplyOff)
 {
     MixerBench bench;
@@ -158,7 +158,7 @@ TEST(MixerAdapter, RefusesWithTheSupplyOff)
 }
 
 /// A chip that does not run yet takes nothing.
-// uses-cert: stamp GOLD E848-6BEE-810D-A417
+// uses-cert: stamp GOLD 01C8-7F07-FFAB-E1DF
 TEST(MixerAdapter, IsBusyUntilTheChipRuns)
 {
     MixerBench bench;
@@ -168,7 +168,7 @@ TEST(MixerAdapter, IsBusyUntilTheChipRuns)
 }
 
 /// A full queue is busy.
-// uses-cert: stamp GOLD 45C9-034F-A7FB-6660
+// uses-cert: stamp GOLD 9441-573A-4EB4-1636
 TEST(MixerAdapter, TellsAFullQueue)
 {
     MixerBench bench;
@@ -179,7 +179,7 @@ TEST(MixerAdapter, TellsAFullQueue)
 }
 
 /// A supply gone meanwhile is told as such.
-// uses-cert: stamp GOLD B185-1439-4E09-E4C3
+// uses-cert: stamp GOLD 97A7-84D6-E734-E752
 TEST(MixerAdapter, TellsASupplyLostWhileSending)
 {
     MixerBench bench;

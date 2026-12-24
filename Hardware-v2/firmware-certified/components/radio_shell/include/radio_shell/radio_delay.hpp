@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A843-C3E9-660A-6C1A
+// uses-cert: stamp-file GOLD 0395-E5B4-38D3-3167
 /// @file
 /// Wait of the radio code, counted in whole RTOS ticks.
 #pragma once
@@ -11,7 +11,7 @@
 namespace radio_shell {
 
 /// Delay of the radio over the tick seam, which must outlive it.
-// uses-cert: stamp GOLD 0878-11CB-270A-54B9
+// uses-cert: stamp GOLD F87B-CD83-EB38-6127
 class RadioDelay final : public radio::IDelay {
 public:
     /// Waits through the given seam.

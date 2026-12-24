@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3308-B4C2-B84A-2FAF
+// uses-cert: stamp-file GOLD C56C-D9FB-30BD-57A8
 /// @file
 /// The loop of the network task of the bridge.
 
@@ -8,7 +8,7 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD 26F6-DE43-D647-B992
+// uses-cert: stamp GOLD CCB2-EE76-D942-CFA0
 void SigmaServer::runOnce()
 {
     if (!control_.awaitOpen(kSigmaPoll)) {
@@ -21,7 +21,7 @@ void SigmaServer::runOnce()
     }
 }
 
-// uses-cert: stamp GOLD 603A-A90E-AC30-9FE8
+// uses-cert: stamp GOLD 2F95-2040-25CE-084E
 void SigmaServer::stopListening()
 {
     if (socket_ == Socket::Listening) {
@@ -30,7 +30,7 @@ void SigmaServer::stopListening()
     }
 }
 
-// uses-cert: stamp GOLD 78DC-7274-428C-A591
+// uses-cert: stamp GOLD FC0F-7B6E-1E41-40D8
 void SigmaServer::listen()
 {
     if (socket_ == Socket::Listening) {
@@ -43,7 +43,7 @@ void SigmaServer::listen()
     }
 }
 
-// uses-cert: stamp GOLD F62D-5818-E0EA-3BA5
+// uses-cert: stamp GOLD B00A-9773-A35D-9C44
 void SigmaServer::acceptClient()
 {
     auto accepted = listener_.accept(kSigmaPoll);
@@ -58,7 +58,7 @@ void SigmaServer::acceptClient()
 }
 
 /// Any other peer is closed at once.
-// uses-cert: stamp GOLD 6655-C53A-BAD6-7E0C
+// uses-cert: stamp GOLD D8FE-B45D-DD57-2F21
 void SigmaServer::welcome(SigmaPeer& peer)
 {
     if (control_.connect(peer.address)) {

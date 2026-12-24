@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FBEF-06D1-463A-034D
+// uses-cert: stamp-file GOLD 5B51-F4FA-EEAA-CEC4
 /// @file
 /// Port of whoever takes the MOT data groups of the service on air.
 #pragma once
@@ -9,7 +9,7 @@
 namespace radio {
 
 /// Takes the data groups of the slideshow as they are read.
-// uses-cert: stamp GOLD 318A-8917-68BB-8E77
+// uses-cert: stamp GOLD D5AD-808B-3B5C-510B
 class SlideIntake {
 public:
     /// Lets the concrete intake release its resources.

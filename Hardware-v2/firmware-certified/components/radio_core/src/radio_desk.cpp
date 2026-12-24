@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2DE4-2D69-E7F6-4DFF
+// uses-cert: stamp-file GOLD 1260-96E1-BB1E-D126
 /// @file
 /// The radio desk.
 
@@ -11,26 +11,26 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD A72B-6F5D-DFEC-BEE9
+// uses-cert: stamp GOLD 7604-A3F7-A29D-5204
 RadioDesk::RadioDesk(RadioHardware& radio, IDelay& delay) noexcept
     : radio_(radio), delay_(delay)
 {
 }
 
-// uses-cert: stamp GOLD 45C3-D12F-37A8-0BCF
+// uses-cert: stamp GOLD A7E7-F96C-4420-4EBC
 Listening RadioDesk::listening() const noexcept
 {
     return radio_.tuners.listening();
 }
 
-// uses-cert: stamp GOLD 6E16-5A4F-1565-F6C1
+// uses-cert: stamp GOLD CB88-D922-5302-6DB3
 RadioStatus RadioDesk::tune(const FmFrequency& frequency)
 {
     return radio_.band.ensure(Band::Fm).and_then(
         [&] { return radio_.tuners.fm().tune(frequency); });
 }
 
-// uses-cert: stamp GOLD 9243-318C-8E43-4B6A
+// uses-cert: stamp GOLD 28B7-6F82-53EF-BE32
 RadioResult<FmSignal> RadioDesk::measure()
 {
     const RadioStatus measured = radio_.tuners.fm().refresh();
@@ -44,14 +44,14 @@ RadioResult<FmSignal> RadioDesk::measure()
     return *signal;
 }
 
-// uses-cert: stamp GOLD 1851-1319-322E-225B
+// uses-cert: stamp GOLD B147-723D-B3E5-39BE
 RadioStatus RadioDesk::restart(Band band)
 {
     return radio_.band.shutdown().and_then(
         [&] { return radio_.band.ensure(band); });
 }
 
-// uses-cert: stamp GOLD 7C98-CDB6-BEA2-C65E
+// uses-cert: stamp GOLD 537E-40C4-9935-8490
 RestoreOutcome RadioDesk::restore(const Listening& before)
 {
     const RadioStatus back = retune(before);
@@ -62,7 +62,7 @@ RestoreOutcome RadioDesk::restore(const Listening& before)
                             : RestoreOutcome::NothingToRestore;
 }
 
-// uses-cert: stamp GOLD 9A5C-4E02-1123-8E07
+// uses-cert: stamp GOLD 2BAC-155C-B3F9-E9D9
 RadioStatus RadioDesk::retune(const Listening& before)
 {
     if (!before.band) {
@@ -77,7 +77,7 @@ RadioStatus RadioDesk::retune(const Listening& before)
     });
 }
 
-// uses-cert: stamp GOLD 873C-D7F5-58A5-D399
+// uses-cert: stamp GOLD 7F61-1A0B-45BA-8BCC
 RadioStatus RadioDesk::retuneDab(const Listening& before)
 {
     if (!before.dab) {
@@ -90,7 +90,7 @@ RadioStatus RadioDesk::retuneDab(const Listening& before)
         });
 }
 
-// uses-cert: stamp GOLD E927-4753-F6C7-4EEE
+// uses-cert: stamp GOLD 2C2B-C0D4-2E01-5524
 RadioStatus RadioDesk::replay(const DabServiceRef& service)
 {
     RadioStatus played = std::unexpected(RadioError::NotReady);

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 742A-8587-297B-33F1
+// uses-cert: stamp-file GOLD 536F-AC9A-01AB-CF78
 /// @file
 /// The slide route: gate, the first block, then the type and the blocks.
 
@@ -20,7 +20,7 @@ namespace net_shell {
 namespace {
 
 /// The content type of a picture format.
-// uses-cert: stamp GOLD A50D-BE79-068D-A627
+// uses-cert: stamp GOLD 7A92-3CF0-CE9D-91FC
 boot_shell::ContentType typeOf(api::ImageType type)
 {
     return type == api::ImageType::Png ? boot_shell::ContentType::Png
@@ -28,7 +28,7 @@ boot_shell::ContentType typeOf(api::ImageType type)
 }
 
 /// The answer to a slide that cannot be read.
-// uses-cert: stamp GOLD 1448-FD9D-A860-4CEF
+// uses-cert: stamp GOLD 0AEB-1173-5EAF-2FDA
 boot::HttpResponse slideFailure(api::PortFailure failure)
 {
     if (failure == api::PortFailure::NotFound) {
@@ -40,7 +40,7 @@ boot::HttpResponse slideFailure(api::PortFailure failure)
 
 }  // namespace
 
-// uses-cert: stamp GOLD FE06-D323-6E73-6B72
+// uses-cert: stamp GOLD 2496-7C14-F714-49A2
 void SlideRoute::onRequest(boot_shell::IEspHttpExchange& exchange)
 {
     if (boot::byteSize(exchange.contentLength()) >
@@ -64,7 +64,7 @@ void SlideRoute::onRequest(boot_shell::IEspHttpExchange& exchange)
 
 /// The first block is read before the type is declared, so that a slide
 /// already gone is still answered with its status.
-// uses-cert: stamp GOLD AA56-01A9-281E-AD7C
+// uses-cert: stamp GOLD F84F-AF61-CE9E-E0DB
 void SlideRoute::sendSlide(boot_shell::IEspHttpExchange& exchange,
                            const api::SlideInfo& slide)
 {
@@ -79,7 +79,7 @@ void SlideRoute::sendSlide(boot_shell::IEspHttpExchange& exchange,
     }
 }
 
-// uses-cert: stamp GOLD FAA9-AAF9-DC57-4439
+// uses-cert: stamp GOLD 2FD5-C27A-79B2-887D
 bool SlideRoute::sendBlocks(boot_shell::IEspHttpExchange& exchange,
                             const api::SlideInfo& slide, Block first)
 {
@@ -97,7 +97,7 @@ bool SlideRoute::sendBlocks(boot_shell::IEspHttpExchange& exchange,
 }
 
 /// Zero at the end of the slide.
-// uses-cert: stamp GOLD A3F2-F0C2-60C8-8583
+// uses-cert: stamp GOLD C48E-DB9C-D304-014A
 std::expected<SlideRoute::Block, api::PortFailure> SlideRoute::readAt(
     const api::SlideInfo& slide, Block offset)
 {
@@ -113,7 +113,7 @@ std::expected<SlideRoute::Block, api::PortFailure> SlideRoute::readAt(
             [](core::Size<core::bytes> count) { return count.value(); });
 }
 
-// uses-cert: stamp GOLD 4A2B-B24F-5017-3C17
+// uses-cert: stamp GOLD 9828-3CFF-5E00-3D06
 void SlideRoute::answerNow(boot_shell::IEspHttpExchange& exchange,
                            const boot::HttpResponse& response)
 {

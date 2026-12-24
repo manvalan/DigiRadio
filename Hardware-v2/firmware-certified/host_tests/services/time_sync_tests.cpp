@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F4CE-DDC3-A369-814E
+// uses-cert: stamp-file GOLD E2A0-1556-59C0-7508
 /// @file
 /// Tests of the round that carries the samples from the sources to the sink.
 #include <gtest/gtest.h>
@@ -19,10 +19,10 @@ using svc::TimeSample;
 using svc::TimeSource;
 
 /// Keeps every sample offered and refuses them all.
-// uses-cert: stamp GOLD 4426-D9DB-8129-79A8
+// uses-cert: stamp GOLD 0210-A501-004A-32CD
 class RefusingSink final : public svc::ITimeSink {
 public:
-    // uses-cert: stamp GOLD F2A7-0D04-F012-52CF
+    // uses-cert: stamp GOLD D984-3640-F1FB-2A8A
     std::expected<void, svc::SyncRefusal> offer(
         const TimeSample& sample) override
     {
@@ -31,7 +31,7 @@ public:
     }
 
     /// The samples, in the order of the offers.
-    // uses-cert: stamp GOLD E150-0EC6-9BD7-1926
+    // uses-cert: stamp GOLD 3310-EBC4-681C-9FB1
     [[nodiscard]] const std::vector<TimeSample>& offered() const
     {
         return offered_;
@@ -41,7 +41,7 @@ private:
     std::vector<TimeSample> offered_;
 };
 
-// uses-cert: stamp GOLD 33F0-A76C-0648-DF11
+// uses-cert: stamp GOLD 7F83-5B3D-5EB2-74B2
 TEST(TimeSync, OffersNothingWithoutSamples)
 {
     RefusingSink sink;
@@ -52,7 +52,7 @@ TEST(TimeSync, OffersNothingWithoutSamples)
     EXPECT_TRUE(sink.offered().empty());
 }
 
-// uses-cert: stamp GOLD D8A2-A6C4-3AC1-FDB5
+// uses-cert: stamp GOLD BFFD-ED52-7D3E-6AB8
 TEST(TimeSync, OffersEveryLatestSampleInTheOrderOfTheList)
 {
     RefusingSink sink;
@@ -68,7 +68,7 @@ TEST(TimeSync, OffersEveryLatestSampleInTheOrderOfTheList)
     EXPECT_EQ(sink.offered(), expected);
 }
 
-// uses-cert: stamp GOLD 7DA5-4141-C704-69E0
+// uses-cert: stamp GOLD 7967-E4CE-3134-4E51
 TEST(TimeSync, LetsTheAgeGrowWhenTheSampleIsTheSame)
 {
     svc::Clock clock;

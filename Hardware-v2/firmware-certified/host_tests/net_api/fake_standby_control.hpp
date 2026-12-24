@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F800-2C98-9E38-F136
+// uses-cert: stamp-file GOLD AC9F-53E5-917B-BFAA
 /// @file
 /// A fake of the standby port.
 #pragma once
@@ -12,7 +12,7 @@
 namespace api_test {
 
 /// A standby held in memory that can refuse to be read or changed.
-// uses-cert: stamp GOLD 50AD-9827-DED9-5BFD
+// uses-cert: stamp GOLD 0992-43FD-2EEB-30F2
 class FakeStandbyControl final : public api::IStandbyControl {
 public:
     /// Failure every call answers, when set.
@@ -23,7 +23,7 @@ public:
     std::vector<api::PowerState> asked;
 
     /// The state held.
-    // uses-cert: stamp GOLD 41DD-34FE-A8E9-82B1
+    // uses-cert: stamp GOLD CBCE-D615-2A9D-C226
     [[nodiscard]] std::expected<api::PowerState, api::PortFailure> state()
         const override
     {
@@ -34,7 +34,7 @@ public:
     }
 
     /// Takes the state unless a failure is set.
-    // uses-cert: stamp GOLD FD03-9AC2-07CD-0C3D
+    // uses-cert: stamp GOLD 58AF-37F5-2E47-02EB
     [[nodiscard]] std::expected<void, api::PortFailure> set(
         api::PowerState wanted) override
     {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4C4F-9151-347E-65EB
+// uses-cert: stamp-file GOLD 7C47-25F3-5DDA-4B70
 /// @file
 /// The loop of the radio task.
 #pragma once
@@ -17,7 +17,7 @@
 namespace radio_shell {
 
 /// What the task works with. All must outlive it.
-// uses-cert: stamp GOLD CAF8-5CE8-627E-1813
+// uses-cert: stamp GOLD 696E-94A3-B93A-392A
 struct RadioTaskParts {
     /// The radio; only this task calls it after this.
     radio::RadioService& service;
@@ -41,7 +41,7 @@ struct RadioTaskParts {
 /// activities follow, before the caller of a command has its reply. The
 /// composition registers the heartbeat and starts run() on a task of its
 /// own, with at least 8 KB of stack.
-// uses-cert: stamp GOLD 07BD-B6C4-FE8A-B937
+// uses-cert: stamp GOLD 6C72-B836-5493-5DA1
 class RadioTask {
 public:
     /// The first step refreshes.

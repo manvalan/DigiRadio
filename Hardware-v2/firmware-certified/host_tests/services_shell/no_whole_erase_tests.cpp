@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 57B0-8AFD-044F-581A
+// uses-cert: stamp-file GOLD F74A-F838-334E-12BE
 /// @file
 /// The firmware sources never wipe a whole NVS namespace or partition, so
 /// no path (BLE reset, recovery, credential removal) can wipe dr_svc.
@@ -20,7 +20,7 @@ using services_shell_test::kSourceEndings;
 using services_shell_test::kWholeEraseCalls;
 
 /// True when the path names a C++ source or header.
-// uses-cert: stamp GOLD 0C21-1E05-9A77-BC41
+// uses-cert: stamp GOLD D337-2CB8-32F7-ED33
 bool isSource(const std::filesystem::path& path)
 {
     const std::string ending = path.extension().string();
@@ -28,7 +28,7 @@ bool isSource(const std::filesystem::path& path)
 }
 
 /// The whole text of the file.
-// uses-cert: stamp GOLD 027C-0001-669B-8DEE
+// uses-cert: stamp GOLD 1B98-3A06-6B89-DB96
 std::string textOf(const std::filesystem::path& path)
 {
     std::ifstream file(path);
@@ -37,7 +37,7 @@ std::string textOf(const std::filesystem::path& path)
 }
 
 /// Adds to found the sources under root that name a whole-erase call.
-// uses-cert: stamp GOLD 8AF8-C550-DB61-3337
+// uses-cert: stamp GOLD EA08-A016-379C-A889
 void collectWholeErases(const std::filesystem::path& root,
                         std::vector<std::string>& found)
 {
@@ -56,7 +56,7 @@ void collectWholeErases(const std::filesystem::path& root,
 }
 
 /// The sources of the components and of main that name a whole erase.
-// uses-cert: stamp GOLD FCF3-B5E8-91C6-002B
+// uses-cert: stamp GOLD 4264-70C4-E235-996D
 std::vector<std::string> sourcesNamingAWholeErase()
 {
     std::vector<std::string> found;
@@ -69,7 +69,7 @@ std::vector<std::string> sourcesNamingAWholeErase()
 }  // namespace
 
 /// The scan sees the sources: the adapter of the services is among them.
-// uses-cert: stamp GOLD E1EE-EA75-37C5-76B7
+// uses-cert: stamp GOLD 2435-172E-9E3B-F03F
 TEST(NoWholeEraseTest, TheScanReadsTheSources)
 {
     const std::filesystem::path root(DIGIRADIO_COMPONENTS_DIR);
@@ -78,7 +78,7 @@ TEST(NoWholeEraseTest, TheScanReadsTheSources)
 }
 
 /// No firmware source names a call that wipes a namespace or the partition.
-// uses-cert: stamp GOLD 8B92-C3B7-BF39-6DA2
+// uses-cert: stamp GOLD B5E3-1A23-0286-1DDB
 TEST(NoWholeEraseTest, NoSourceWipesANamespace)
 {
     EXPECT_EQ(sourcesNamingAWholeErase(), std::vector<std::string>{});

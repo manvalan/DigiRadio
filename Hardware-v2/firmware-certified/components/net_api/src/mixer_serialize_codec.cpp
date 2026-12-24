@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5DF0-F238-C086-2200
+// uses-cert: stamp-file GOLD 3E63-3622-2509-5443
 /// @file
 /// The mixer as the app reads it.
 
@@ -15,7 +15,7 @@ namespace api {
 namespace {
 
 /// A level of the mixer in dB, with its one decimal.
-// uses-cert: stamp GOLD E2EA-1993-66D0-8B7C
+// uses-cert: stamp GOLD 92C1-84E9-4367-2758
 FormattedNumber decibels(core::Level<core::ddB> level)
 {
     using Tenth = core::ddB::Scale;
@@ -24,7 +24,7 @@ FormattedNumber decibels(core::Level<core::ddB> level)
 }
 
 /// The members every strip starts with.
-// uses-cert: stamp GOLD B9C7-A457-A18D-53EA
+// uses-cert: stamp GOLD 6363-B282-44F6-3E98
 JsonBuilder stripBody(std::string_view id, core::Level<core::ddB> level)
 {
     JsonBuilder strip;
@@ -34,14 +34,14 @@ JsonBuilder stripBody(std::string_view id, core::Level<core::ddB> level)
 }
 
 /// Adds whether it is muted.
-// uses-cert: stamp GOLD 3B2A-E38A-DE15-72DB
+// uses-cert: stamp GOLD B620-7A20-FD8A-4769
 void addMuted(JsonBuilder& strip, dsp::MuteState mute)
 {
     strip.addBool(keys::kMuted, {mute == dsp::MuteState::Muted});
 }
 
 /// Adds what the strip lets be done.
-// uses-cert: stamp GOLD 4C53-F34D-68E9-9021
+// uses-cert: stamp GOLD 027B-3186-B0C0-6D66
 void addKinds(JsonBuilder& strip, const dsp::StripCapability& capability)
 {
     strip.addText(keys::kLevel, dsp::nameOf(capability.level));
@@ -49,7 +49,7 @@ void addKinds(JsonBuilder& strip, const dsp::StripCapability& capability)
 }
 
 /// Adds the two channels of the meter of an input, or null.
-// uses-cert: stamp GOLD 1D61-2DDB-EF40-44ED
+// uses-cert: stamp GOLD 0B81-2340-E408-3D7F
 void addMeter(JsonBuilder& strip, dsp::MixerInput input,
               const std::optional<DspVuView>& meters)
 {
@@ -67,7 +67,7 @@ void addMeter(JsonBuilder& strip, dsp::MixerInput input,
 }
 
 /// One input of the list.
-// uses-cert: stamp GOLD 66ED-4971-E793-7AC4
+// uses-cert: stamp GOLD 4D47-D74B-7C1E-12E6
 JsonBuilder inputBody(const MixerView& view, dsp::MixerInput input,
                       const std::optional<DspVuView>& meters)
 {
@@ -84,7 +84,7 @@ JsonBuilder inputBody(const MixerView& view, dsp::MixerInput input,
 }
 
 /// One output of the list.
-// uses-cert: stamp GOLD 4549-E45D-7A59-6CF2
+// uses-cert: stamp GOLD 1E91-A1FF-12A8-D9D3
 JsonBuilder outputBody(const MixerView& view, dsp::MixerOutput output)
 {
     const auto& capability =
@@ -100,7 +100,7 @@ JsonBuilder outputBody(const MixerView& view, dsp::MixerOutput output)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 8FD1-E473-5535-ED29
+// uses-cert: stamp GOLD E528-4316-7C31-1F88
 std::string serializeMixer(
     const MixerView& view, const std::optional<DspVuView>& meters)
 {

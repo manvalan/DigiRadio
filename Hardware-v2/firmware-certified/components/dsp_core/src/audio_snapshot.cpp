@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 35B7-2F8F-051B-1EF7
+// uses-cert: stamp-file GOLD A898-BC44-7DF6-2F6A
 /// @file
 /// Copy of the DSP status for tasks that may not use the bus.
 
@@ -6,42 +6,42 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD 75A8-FC85-732C-1B41
+// uses-cert: stamp GOLD 2593-467E-C32F-5159
 void AudioSnapshot::publish(const DspSnapshot& status)
 {
     const std::lock_guard<std::mutex> lock(mutex_);
     status_ = status;
 }
 
-// uses-cert: stamp GOLD EAFC-0ED0-8FB1-250F
+// uses-cert: stamp GOLD A2F3-3DAB-ADC8-D114
 DspSnapshot AudioSnapshot::latest() const
 {
     const std::lock_guard<std::mutex> lock(mutex_);
     return status_;
 }
 
-// uses-cert: stamp GOLD AC96-C801-BA7B-6C91
+// uses-cert: stamp GOLD 4882-2C4E-A874-7450
 void AudioSnapshot::publishMeters(const std::optional<MeterSweep>& sweep)
 {
     const std::lock_guard<std::mutex> lock(mutex_);
     meters_ = sweep;
 }
 
-// uses-cert: stamp GOLD 41B8-9B00-5134-8D3B
+// uses-cert: stamp GOLD F283-0521-4782-26A0
 std::optional<MeterSweep> AudioSnapshot::meters() const
 {
     const std::lock_guard<std::mutex> lock(mutex_);
     return meters_;
 }
 
-// uses-cert: stamp GOLD 6D91-ECE5-2950-6D60
+// uses-cert: stamp GOLD 7278-C341-DD36-608A
 void AudioSnapshot::publishMixer(const std::optional<MixerChipState>& held)
 {
     const std::lock_guard<std::mutex> lock(mutex_);
     mixer_ = held;
 }
 
-// uses-cert: stamp GOLD C813-4C2D-826D-51BC
+// uses-cert: stamp GOLD DBFE-9D43-4614-BEF5
 std::optional<MixerChipState> AudioSnapshot::mixer() const
 {
     const std::lock_guard<std::mutex> lock(mutex_);

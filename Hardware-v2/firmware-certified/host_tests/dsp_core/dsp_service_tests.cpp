@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 83BA-3111-5CCB-C68A
+// uses-cert: stamp-file GOLD C56F-A3F7-E3B4-82F4
 /// @file
 /// Host tests of the DSP service: one cooperative step at a time, with the
 /// real boot, loader and committed program on fake ports.
@@ -34,7 +34,7 @@ using dsp::test::sentToCell;
 using State = dsp::DspState;
 
 /// Steps the service many times.
-// uses-cert: stamp GOLD 93FE-1E2C-AD45-D5FC
+// uses-cert: stamp GOLD 6858-DEEA-067F-E2F7
 void tickMany(Bench& bench)
 {
     for (std::uint32_t tick = 0; tick < dsp::test::kManyTicks; ++tick) {
@@ -43,7 +43,7 @@ void tickMany(Bench& bench)
 }
 
 /// Writes of the bus that go to the register holding the value.
-// uses-cert: stamp GOLD 950B-D81F-FCC0-F12B
+// uses-cert: stamp GOLD 90DA-DC26-25E8-32DC
 bool wrote(const dsp::fakes::FakeAdauBus& bus, std::uint16_t value)
 {
     const Buffer wanted = registerBytes(value);
@@ -57,7 +57,7 @@ bool wrote(const dsp::fakes::FakeAdauBus& bus, std::uint16_t value)
 }
 
 /// Writes of the bus before the one that starts the core.
-// uses-cert: stamp GOLD BD99-696E-AD6D-340D
+// uses-cert: stamp GOLD D143-75CF-43DD-7685
 std::span<const dsp::fakes::BusWrite> beforeCoreStart(
     const dsp::fakes::FakeAdauBus& bus)
 {
@@ -70,7 +70,7 @@ std::span<const dsp::fakes::BusWrite> beforeCoreStart(
 }
 
 /// Checks a failed attempt and its cause.
-// uses-cert: stamp GOLD 69AF-E86B-8211-373F
+// uses-cert: stamp GOLD FE21-13DC-C080-B496
 void expectFailed(const dsp::DspService& service, dsp::DspError cause)
 {
     EXPECT_EQ(service.state(), State::Failed);
@@ -78,7 +78,7 @@ void expectFailed(const dsp::DspService& service, dsp::DspError cause)
 }
 
 /// One register value that must make the bring-up fail.
-// uses-cert: stamp GOLD EF13-9D8F-042B-5EFB
+// uses-cert: stamp GOLD A1A4-A4E3-988F-33D7
 struct BadRead {
     std::uint16_t address;
     std::uint16_t value;
@@ -100,7 +100,7 @@ constexpr auto kBadReads = std::to_array<BadRead>({
 });
 
 /// True for a call that drives nothing into the chip.
-// uses-cert: stamp GOLD 3832-C46E-AB45-C81D
+// uses-cert: stamp GOLD 06B0-5ECF-C04B-DA9E
 bool isHarmless(const std::string& call)
 {
     return call == "pins.releaseSelfBoot" || call == "pins.releaseAll"
@@ -108,7 +108,7 @@ bool isHarmless(const std::string& call)
 }
 
 /// Calls of a whole healthy bring-up.
-// uses-cert: stamp GOLD D31D-7A93-5242-DFCF
+// uses-cert: stamp GOLD B18E-9BC3-B59E-66A9
 std::size_t bringUpCalls()
 {
     Bench bench;
@@ -117,7 +117,7 @@ std::size_t bringUpCalls()
 }
 
 /// Checks a bring-up cut off by the supply after this many calls.
-// uses-cert: stamp GOLD 0855-32D6-0393-5E26
+// uses-cert: stamp GOLD D2DC-AC8C-6769-9546
 void expectCutOff(std::size_t calls)
 {
     Bench bench;
@@ -134,7 +134,7 @@ void expectCutOff(std::size_t calls)
 }  // namespace
 
 /// Every state has its own health text.
-// uses-cert: stamp GOLD D7E1-5370-02E6-D526
+// uses-cert: stamp GOLD 0597-D5C6-5B0C-227E
 TEST(DspStateToken, NamesEveryState)
 {
     EXPECT_EQ(dsp::stateToken(State::AnalogOff), dsp::test::kAnalogOffText);
@@ -146,7 +146,7 @@ TEST(DspStateToken, NamesEveryState)
 
 /// With the analog supply off the pins are released and nothing else is done:
 /// no pin is driven to a level and the bus stays quiet.
-// uses-cert: stamp GOLD F437-182E-D249-466E
+// uses-cert: stamp GOLD CFF5-08BB-509A-8D1F
 TEST(DspService, StaysOffWithoutAnalogSupply)
 {
     Bench bench;
@@ -159,7 +159,7 @@ TEST(DspService, StaysOffWithoutAnalogSupply)
 }
 
 /// Only a finished download of the firmware's image clears a foreign origin.
-// uses-cert: stamp GOLD BAB6-5339-4E88-7B1F
+// uses-cert: stamp GOLD E9A0-C629-8E96-C953
 TEST(DspService, ClearsAForeignOriginWithItsOwnDownload)
 {
     Bench bench;
@@ -176,7 +176,7 @@ TEST(DspService, ClearsAForeignOriginWithItsOwnDownload)
 }
 
 /// Supply on: SPI-mode start, download, checks, and then Running, once.
-// uses-cert: stamp GOLD BC4C-3842-1301-98AC
+// uses-cert: stamp GOLD 0298-81E5-2ADE-2032
 TEST(DspService, BringsTheChipUpOnce)
 {
     Bench bench;
@@ -189,7 +189,7 @@ TEST(DspService, BringsTheChipUpOnce)
 }
 
 /// The pins come first, then the SPI toggles, and the status reads last.
-// uses-cert: stamp GOLD 0FDC-4F1D-05B1-366C
+// uses-cert: stamp GOLD A474-ED02-C968-1C60
 TEST(DspService, KeepsTheOrderOfTheSequence)
 {
     Bench bench;
@@ -206,7 +206,7 @@ TEST(DspService, KeepsTheOrderOfTheSequence)
 }
 
 /// Other tasks see Booting during the start and Loading during the load.
-// uses-cert: stamp GOLD FC6F-E587-7E28-70D6
+// uses-cert: stamp GOLD 11F8-8136-45DA-90FC
 TEST(DspService, ShowsBootingThenLoading)
 {
     Bench bench;
@@ -219,7 +219,7 @@ TEST(DspService, ShowsBootingThenLoading)
 }
 
 /// A bad status value ends in Failed with its cause.
-// uses-cert: stamp GOLD BD71-4F54-D5EF-8B24
+// uses-cert: stamp GOLD 1FB1-B259-6AF0-113B
 TEST(DspService, FailsWithTheCauseOfABadRead)
 {
     for (const BadRead& bad : kBadReads) {
@@ -231,7 +231,7 @@ TEST(DspService, FailsWithTheCauseOfABadRead)
 }
 
 /// An image that never sets the serial port is refused before any action.
-// uses-cert: stamp GOLD BFFB-CEB4-96DB-91B0
+// uses-cert: stamp GOLD B632-2B0F-2E11-D126
 TEST(DspService, RefusesAnImageWithoutSerialByte)
 {
     Bench bench{Buffer{dsp::test::kValidImage.begin(),
@@ -242,7 +242,7 @@ TEST(DspService, RefusesAnImageWithoutSerialByte)
 }
 
 /// A pin that fails ends the attempt before any download.
-// uses-cert: stamp GOLD 4C9B-328C-451D-18DD
+// uses-cert: stamp GOLD 4ECC-6160-9013-D3C1
 TEST(DspService, FailsWhenAPinFails)
 {
     Bench bench;
@@ -253,7 +253,7 @@ TEST(DspService, FailsWhenAPinFails)
 }
 
 /// No retry while the supply stays on.
-// uses-cert: stamp GOLD ED95-5FA0-C6B9-623D
+// uses-cert: stamp GOLD 8C6C-57A3-1D0A-13D5
 TEST(DspService, DoesNotRetryWhileSupplyStaysOn)
 {
     Bench bench;
@@ -267,7 +267,7 @@ TEST(DspService, DoesNotRetryWhileSupplyStaysOn)
 }
 
 /// Off and on again gives exactly one new attempt.
-// uses-cert: stamp GOLD 2150-03FA-E384-A326
+// uses-cert: stamp GOLD 6043-724E-88E2-67FB
 TEST(DspService, RetriesOnceAfterAPowerCycle)
 {
     Bench bench;
@@ -285,7 +285,7 @@ TEST(DspService, RetriesOnceAfterAPowerCycle)
 
 /// Losing the supply while running goes back to AnalogOff; the only action is
 /// the release of the pins, once.
-// uses-cert: stamp GOLD 619B-FB71-D502-6DE3
+// uses-cert: stamp GOLD 812B-CD40-F3AB-98BD
 TEST(DspService, GoesOffWhenTheSupplyGoes)
 {
     Bench bench;
@@ -299,7 +299,7 @@ TEST(DspService, GoesOffWhenTheSupplyGoes)
 }
 
 /// A failed attempt also ends with released pins when the supply goes.
-// uses-cert: stamp GOLD A2BB-1A2C-7B0C-6EEE
+// uses-cert: stamp GOLD C7F7-7448-162E-2479
 TEST(DspService, ReleasesThePinsFromFailed)
 {
     Bench bench;
@@ -313,7 +313,7 @@ TEST(DspService, ReleasesThePinsFromFailed)
 }
 
 /// Every new loss of the supply releases the pins again.
-// uses-cert: stamp GOLD F9DA-64AD-16D7-91C4
+// uses-cert: stamp GOLD 7EDF-2B59-853C-9B96
 TEST(DspService, ReleasesThePinsAtEveryTransition)
 {
     Bench bench;
@@ -327,7 +327,7 @@ TEST(DspService, ReleasesThePinsAtEveryTransition)
 }
 
 /// A release that fails is tried again at the next tick, until it works.
-// uses-cert: stamp GOLD 4121-17E6-424E-06BB
+// uses-cert: stamp GOLD CF6E-C7C7-63F4-60D5
 TEST(DspService, RetriesAFailedRelease)
 {
     Bench bench;
@@ -341,7 +341,7 @@ TEST(DspService, RetriesAFailedRelease)
 }
 
 /// Every step beats, whatever the state.
-// uses-cert: stamp GOLD 0A93-6D91-9BCA-9E98
+// uses-cert: stamp GOLD FAC5-8B7D-655B-69BF
 TEST(DspService, CountsEveryStep)
 {
     Bench bench;
@@ -355,7 +355,7 @@ TEST(DspService, CountsEveryStep)
 
 /// A core that stops is Suspect at the next check, then Lost: Failed with
 /// CoreNotRunning, at most 600 ms after the last good sight.
-// uses-cert: stamp GOLD 4C79-4D76-9F33-B0C1
+// uses-cert: stamp GOLD A05B-C342-3651-5CDF
 TEST(DspServiceCore, FailsWhenTheCoreStops)
 {
     Bench bench;
@@ -372,7 +372,7 @@ TEST(DspServiceCore, FailsWhenTheCoreStops)
 }
 
 /// The core status is not read again before the period is over.
-// uses-cert: stamp GOLD EE23-C570-1C2C-C51D
+// uses-cert: stamp GOLD 74B3-12E1-6982-365B
 TEST(DspServiceCore, DoesNotReadBeforeThePeriod)
 {
     Bench bench;
@@ -387,7 +387,7 @@ TEST(DspServiceCore, DoesNotReadBeforeThePeriod)
 
 /// The core of the real board is caught sleeping between two samples: the
 /// start reaches Running and the supervision keeps seeing it run.
-// uses-cert: stamp GOLD 0C21-3742-FD8C-8FD9
+// uses-cert: stamp GOLD A0F0-7F34-E652-26A3
 TEST(DspServiceCore, RunsWithASleepingCore)
 {
     Bench bench;
@@ -402,7 +402,7 @@ TEST(DspServiceCore, RunsWithASleepingCore)
 
 /// The status carries the words of the start, then the one that lost the
 /// core.
-// uses-cert: stamp GOLD AB8B-692F-B61F-6D04
+// uses-cert: stamp GOLD 919F-409D-6DC5-48AF
 TEST(DspServiceCore, TellsTheWordsTheChipGave)
 {
     Bench bench;
@@ -418,7 +418,7 @@ TEST(DspServiceCore, TellsTheWordsTheChipGave)
 }
 
 /// A silent chip, a stopped core and a dead bus are never "running".
-// uses-cert: stamp GOLD D84C-74DE-DF66-F713
+// uses-cert: stamp GOLD A3EA-E2C9-C7F8-53DB
 TEST(DspServiceCore, NeverTakesASilentReadForRunning)
 {
     for (const std::uint16_t word :
@@ -435,7 +435,7 @@ TEST(DspServiceCore, NeverTakesASilentReadForRunning)
 }
 
 /// Failed stays until the supply has been off; a new start sees the core.
-// uses-cert: stamp GOLD 9FDD-B4BE-40E5-1611
+// uses-cert: stamp GOLD C359-36B0-6BFE-BA13
 TEST(DspServiceCore, StaysLostUntilAPowerCycle)
 {
     Bench bench;
@@ -459,7 +459,7 @@ TEST(DspServiceCore, StaysLostUntilAPowerCycle)
 
 /// With the option Off the serial port gets the slave value, never the
 /// master value of the program.
-// uses-cert: stamp GOLD F7E8-EEE5-7114-4F81
+// uses-cert: stamp GOLD 30CB-9F59-A151-EE9A
 TEST(DspService, OptionOffWritesTheSlaveValue)
 {
     Bench bench;
@@ -473,7 +473,7 @@ TEST(DspService, OptionOffWritesTheSlaveValue)
 }
 
 /// An unreadable option counts as Off.
-// uses-cert: stamp GOLD 77E1-F07F-226C-07DB
+// uses-cert: stamp GOLD A8CC-3328-4406-F3D2
 TEST(DspService, UnreadableOptionCountsAsOff)
 {
     Bench bench;
@@ -487,7 +487,7 @@ TEST(DspService, UnreadableOptionCountsAsOff)
 
 /// Wherever the supply goes during the start or the download, nothing is
 /// driven afterwards, the pins float and the state is AnalogOff, not Failed.
-// uses-cert: stamp GOLD 2AE8-CC5B-C603-15E3
+// uses-cert: stamp GOLD FC03-4048-F160-0C5C
 TEST(DspServiceSupplyLoss, StopsAtOnceAtEveryPointOfTheBringUp)
 {
     const std::size_t calls = bringUpCalls();
@@ -497,7 +497,7 @@ TEST(DspServiceSupplyLoss, StopsAtOnceAtEveryPointOfTheBringUp)
 }
 
 /// A new supply after a cut off bring-up starts the chip again.
-// uses-cert: stamp GOLD 47AD-BA0D-0CC5-0C7D
+// uses-cert: stamp GOLD 0371-2161-2468-C627
 TEST(DspServiceSupplyLoss, StartsAgainWhenTheSupplyReturns)
 {
     Bench bench;
@@ -512,7 +512,7 @@ TEST(DspServiceSupplyLoss, StartsAgainWhenTheSupplyReturns)
 
 /// The program starts muted: the one word each master volume cell gets
 /// before the core starts is silence, and the chip reads back as silent.
-// uses-cert: stamp GOLD 7876-618E-F9ED-E25F
+// uses-cert: stamp GOLD 64BA-7BF9-2FCC-F2FF
 TEST(DspService, StartsTheCoreWithTheVolumeSilent)
 {
     Bench bench;

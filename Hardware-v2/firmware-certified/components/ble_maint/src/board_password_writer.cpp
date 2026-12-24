@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 77AD-B2C2-89D7-FF2E
+// uses-cert: stamp-file GOLD 90DC-F739-769F-D853
 /// @file
 /// Secret first, record second, and the secret back when something fails.
 
@@ -6,14 +6,14 @@
 
 namespace ble_maint {
 
-// uses-cert: stamp GOLD 8C31-C005-9E9E-ADB4
+// uses-cert: stamp GOLD CB5E-D739-F4FB-7424
 BoardPasswordWriter::BoardPasswordWriter(
     const BoardPasswordParts& parts) noexcept
     : parts_(parts)
 {
 }
 
-// uses-cert: stamp GOLD 5167-6EA6-F3BE-B019
+// uses-cert: stamp GOLD 6FB8-BE90-7B3F-0C27
 std::expected<void, StoreError> BoardPasswordWriter::save(
     const PasswordRecord& record, const boot::BoardApPassphrase& passphrase)
 {
@@ -35,7 +35,7 @@ std::expected<void, StoreError> BoardPasswordWriter::save(
 
 /// The request fails whatever these calls answer, so their answers are not
 /// used: there is nothing left to undo them with.
-// uses-cert: stamp GOLD 87DC-DF86-97FB-B441
+// uses-cert: stamp GOLD FF9C-B27A-C002-BDE2
 void BoardPasswordWriter::restore(
     const std::expected<boot::BoardApPassphrase, boot::ApSecretError>&
         previous)

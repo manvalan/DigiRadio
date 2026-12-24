@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CEFB-A530-C88F-5E3B
+// uses-cert: stamp-file GOLD 551F-891B-1C1F-895C
 /// @file
 /// The name filter of a station search.
 
@@ -13,14 +13,14 @@ namespace api {
 namespace {
 
 /// A byte no station name holds.
-// uses-cert: stamp GOLD C50F-0154-FF17-6E28
+// uses-cert: stamp GOLD CD42-3314-6CED-B7E0
 bool isControl(char letter)
 {
     return static_cast<unsigned char>(letter) < kFirstPlainCharacter;
 }
 
 /// The ASCII capital made small; every other byte is kept.
-// uses-cert: stamp GOLD C863-B77F-9F51-DE01
+// uses-cert: stamp GOLD F7B8-4F2C-AF64-EAC2
 char lowered(char letter)
 {
     if (letter < 'A' || letter > 'Z') {
@@ -31,7 +31,7 @@ char lowered(char letter)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 7255-D4AA-B8AC-9806
+// uses-cert: stamp GOLD 2817-FA80-9A33-C2EC
 std::expected<ScanName, ApiError> ScanName::make(std::string text)
 {
     if (text.size() > kMaxScanNameBytes ||

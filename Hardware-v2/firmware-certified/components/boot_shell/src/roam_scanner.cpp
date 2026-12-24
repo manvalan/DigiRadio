@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3562-ACDA-856D-C0C6
+// uses-cert: stamp-file GOLD 4E98-7487-F3EE-DEE8
 /// @file
 /// Turn, start and bounded wait of the scan of the roaming.
 
@@ -10,13 +10,13 @@
 
 namespace boot_shell {
 
-// uses-cert: stamp GOLD E374-68B2-C61C-0A32
+// uses-cert: stamp GOLD 99BF-FF1E-E91A-DB0B
 RoamScanner::RoamScanner(IEspRoamScanApi& api, ScanTurn& turn) noexcept
     : api_(api), turn_(turn)
 {
 }
 
-// uses-cert: stamp GOLD E2E2-CF81-F126-3C4D
+// uses-cert: stamp GOLD 9599-324A-DE00-FE09
 EspResult<std::vector<boot::ApCandidate>> RoamScanner::scan(
     core::Delay<core::ms> limit)
 {
@@ -29,7 +29,7 @@ EspResult<std::vector<boot::ApCandidate>> RoamScanner::scan(
     return nodes;
 }
 
-// uses-cert: stamp GOLD AC3B-5558-3782-317D
+// uses-cert: stamp GOLD BBEC-31D7-1D7E-AAB9
 EspResult<std::vector<boot::ApCandidate>> RoamScanner::scanInTurn(
     TurnNumber number, core::Delay<core::ms> limit)
 {

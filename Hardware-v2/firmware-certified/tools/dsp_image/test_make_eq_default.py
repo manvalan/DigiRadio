@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 3A03-B3EB-6F10-1728
+# uses-cert: stamp-file GOLD 305B-E2EF-A5FE-FBCA
 """Tests of the equalizer default generator, on a synthetic export and on
 the export of program v5."""
 
@@ -21,13 +21,13 @@ import image_constants as const  # noqa: E402
 import make_eq_default  # noqa: E402
 
 
-# uses-cert: stamp GOLD B2EE-CEB6-FD03-E312
+# uses-cert: stamp GOLD 31F6-169C-0DA9-0A93
 def _define(name, word):
     """One FIXPT line of a PARAM header."""
     return f"#define MOD_{name}_FIXPT          0x{word}\n"
 
 
-# uses-cert: stamp GOLD BFEA-2EF8-268B-1CA0
+# uses-cert: stamp GOLD 1AA1-D8B3-B417-4548
 def sample_header(spread=samples.SPREAD_WORD, table=samples.BOOST_WORD):
     """The synthetic PARAM header with these enhancement words."""
     lines = [
@@ -41,17 +41,17 @@ def sample_header(spread=samples.SPREAD_WORD, table=samples.BOOST_WORD):
     return "".join(lines)
 
 
-# uses-cert: stamp GOLD AB91-51D9-4D07-76C7
+# uses-cert: stamp GOLD D1C2-53E6-C8B2-BC2B
 def numbers(text, cpp_type):
     """The values the generated header gives to this type, in order."""
     return [float(v) for v in re.findall(cpp_type + r"\{([-0-9.]+)\}", text)]
 
 
-# uses-cert: stamp GOLD D057-A26B-D90D-F10E
+# uses-cert: stamp GOLD EEA4-8A59-49C8-614E
 class EqDefaultTest(unittest.TestCase):
     """The generator goes through its command line."""
 
-    # uses-cert: stamp GOLD 22D6-BFE2-A8B7-3C36
+    # uses-cert: stamp GOLD 3302-7AC4-1F48-1A0D
     def setUp(self):
         """Creates an empty export folder."""
         folder = tempfile.TemporaryDirectory()
@@ -59,7 +59,7 @@ class EqDefaultTest(unittest.TestCase):
         self.folder = Path(folder.name)
         self.output = self.folder / "eq.hpp"
 
-    # uses-cert: stamp GOLD E08F-8C0D-8216-A1A0
+    # uses-cert: stamp GOLD 1C72-9D9D-E633-2B74
     def _run(self, text=None, extra=()):
         """Generates from the header text; returns status and errors."""
         name = const.EXPORT_STEM + eq.PARAM_SUFFIX
@@ -67,7 +67,7 @@ class EqDefaultTest(unittest.TestCase):
             text or sample_header(), encoding="utf-8")
         return self._main(["--export", str(self.folder), *extra])
 
-    # uses-cert: stamp GOLD 3FEE-ED34-98FD-2C31
+    # uses-cert: stamp GOLD 3893-A83F-A614-C230
     def _main(self, arguments):
         """Runs the generator into the output of the test."""
         with contextlib.redirect_stderr(io.StringIO()) as errors:
@@ -75,12 +75,12 @@ class EqDefaultTest(unittest.TestCase):
                 arguments + ["--output", str(self.output)])
         return status, errors.getvalue()
 
-    # uses-cert: stamp GOLD 273C-C908-A633-29E1
+    # uses-cert: stamp GOLD 534F-A800-1AC5-1410
     def _text(self):
         """The generated header."""
         return self.output.read_text(encoding="utf-8")
 
-    # uses-cert: stamp GOLD A7B5-9325-01D7-A0B2
+    # uses-cert: stamp GOLD 875F-EAE2-D749-FDB3
     def _assert_close(self, found, wanted):
         """Compares lists within the tolerance of the synthetic words."""
         self.assertEqual(len(found), len(wanted))
@@ -88,7 +88,7 @@ class EqDefaultTest(unittest.TestCase):
             self.assertAlmostEqual(
                 value, target, delta=eq.SAMPLE_TOLERANCE)
 
-    # uses-cert: stamp GOLD FE56-CA30-28BD-8DA5
+    # uses-cert: stamp GOLD 02C9-B7D3-AE53-C0AF
     def test_sample_export_gives_the_designed_filters(self):
         """Centres, Q and gains come back from the words."""
         self.assertEqual(self._run()[0], 0)
@@ -100,7 +100,7 @@ class EqDefaultTest(unittest.TestCase):
         self._assert_close(numbers(text, "EqQuality"), [high_q, *peaks[1]])
         self._assert_close(numbers(text, "EqBoost"), list(peaks[2]))
 
-    # uses-cert: stamp GOLD E884-DF5D-C8CC-8817
+    # uses-cert: stamp GOLD D55C-AEE5-D8B2-CEF0
     def test_levels_follow_the_enhancement_cells(self):
         """Compiled words are level 100, neutral words are level 0."""
         cases = (
@@ -115,7 +115,7 @@ class EqDefaultTest(unittest.TestCase):
                     re.findall(r"Level\{(\d+)\}", self._text()),
                     levels)
 
-    # uses-cert: stamp GOLD F64A-1D4B-33E7-AD19
+    # uses-cert: stamp GOLD D693-4EA6-9E65-EB43
     def test_missing_or_foreign_stage_is_refused(self):
         """Nothing is written and the reason is printed."""
         damages = (samples.MISSING_STAGE, samples.FLAT_PEAK,
@@ -127,7 +127,7 @@ class EqDefaultTest(unittest.TestCase):
                 self.assertIn("make_eq_default:", message)
                 self.assertFalse(self.output.exists())
 
-    # uses-cert: stamp GOLD C6CE-D609-19C6-BF25
+    # uses-cert: stamp GOLD B648-FFA4-B528-BF41
     def test_comparison_ignores_only_certification_stamps(self):
         """A stamped copy passes; a changed value does not."""
         self._run()
@@ -144,11 +144,11 @@ class EqDefaultTest(unittest.TestCase):
         self.assertIn("differs", message)
 
 
-# uses-cert: stamp GOLD 88D2-37F3-DEAB-7E0C
+# uses-cert: stamp GOLD 9BFE-03A5-4521-B9BC
 class V5ExportTest(unittest.TestCase):
     """The header made from the export of program v5."""
 
-    # uses-cert: stamp GOLD AE93-6B03-C7D9-2322
+    # uses-cert: stamp GOLD AAD3-9E75-316F-6F2C
     def setUp(self):
         """Generates from the real export."""
         folder = tempfile.TemporaryDirectory()
@@ -161,7 +161,7 @@ class V5ExportTest(unittest.TestCase):
         self.words = dict(re.findall(
             eq.FIXPT_PATTERN, source.read_text(encoding="utf-8"), re.M))
 
-    # uses-cert: stamp GOLD 8F5C-B96F-6540-C935
+    # uses-cert: stamp GOLD D4DF-3BA5-6A10-AA30
     def _rebuilt(self):
         """Biquads designed from the printed values, stage by stage."""
         centres = numbers(self.text, "EqCentre")
@@ -172,13 +172,13 @@ class V5ExportTest(unittest.TestCase):
             eq_biquad.peaking(*band)
             for band in zip(centres[1:], qualities[1:], gains)]
 
-    # uses-cert: stamp GOLD CCEC-DCC7-28CF-B847
+    # uses-cert: stamp GOLD 9BF8-9463-E50E-FA2D
     def _exported(self, stage, cell):
         """One signed coefficient word of the export."""
         word = self.words[f"MOD_EQ_STAGE{stage}_{cell}_FIXPT"]
         return eq_biquad.signed(int(word, eq.HEX_BASE))
 
-    # uses-cert: stamp GOLD EE32-476E-74D6-75C2
+    # uses-cert: stamp GOLD 2DA1-EE53-2C31-8D75
     def test_printed_values_give_the_thirty_coefficients(self):
         """Every coefficient is within two steps of the export."""
         stages = self._rebuilt()

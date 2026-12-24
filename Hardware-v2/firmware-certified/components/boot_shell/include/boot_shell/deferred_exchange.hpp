@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AABD-598C-AC8E-21D7
+// uses-cert: stamp-file GOLD 0EF9-CE50-5012-7349
 /// @file
 /// Seam over the requests the HTTP server keeps open, to be answered later
 /// from another task.
@@ -12,7 +12,7 @@ namespace boot_shell {
 
 /// One request held open. Whoever holds it must call release() exactly
 /// once, answered or not: it gives the socket back to the server.
-// uses-cert: stamp GOLD C215-A1C3-A1E0-CADC
+// uses-cert: stamp GOLD 1017-C3AD-04F5-B5AC
 class IDeferredExchange {
 public:
     /// Lets the concrete exchange release its resources.
@@ -27,7 +27,7 @@ public:
 };
 
 /// Makes a request of the server outlive its handler.
-// uses-cert: stamp GOLD D11A-1F3B-370C-955A
+// uses-cert: stamp GOLD CE44-D333-7A9E-D8B1
 class IDeferringApi {
 public:
     /// Lets the concrete seam release its resources.

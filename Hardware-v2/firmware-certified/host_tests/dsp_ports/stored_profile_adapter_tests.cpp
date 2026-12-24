@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7809-2AF9-83AA-6C4D
+// uses-cert: stamp-file GOLD EDD3-3758-7F98-A0A4
 /// @file
 /// Host tests of the reapplication of the saved profile, against the real
 /// selector and the real DSP task on a fake chip. Also run under
@@ -34,9 +34,9 @@ using api::PortFailure;
 using Result = std::expected<void, PortFailure>;
 
 /// A book holding that profile for the ESP32.
-// uses-cert: stamp GOLD 1B7C-EF5A-AFA0-55AC
+// uses-cert: stamp GOLD C990-DC9E-E489-4EDA
 struct SavedBook {
-    // uses-cert: stamp GOLD 858B-C426-D56E-B025
+    // uses-cert: stamp GOLD F998-B3BA-A8BD-C60C
     SavedBook()
     {
         EXPECT_TRUE(book.load());
@@ -50,10 +50,10 @@ struct SavedBook {
 };
 
 /// The adapter over the real selector, ports and task.
-// uses-cert: stamp GOLD 32B2-77BC-7DE3-4265
+// uses-cert: stamp GOLD 103B-8216-872F-6F92
 struct Rig : dsp::test::TaskBench {
     /// Reapplies while the task runs.
-    // uses-cert: stamp GOLD 66F1-01BA-7A2B-6760
+    // uses-cert: stamp GOLD 3561-95D7-E588-79B2
     Result reapply()
     {
         std::jthread dspTask{values::runTask, std::ref(task)};
@@ -63,7 +63,7 @@ struct Rig : dsp::test::TaskBench {
     /// Takes the supply away and gives it back: the program is downloaded
     /// again. The fake keeps single cells across a download, so those the
     /// test reads are put back to what the program holds.
-    // uses-cert: stamp GOLD 02C2-24C3-232A-4E76
+    // uses-cert: stamp GOLD B413-EC24-ED22-8569
     void reload()
     {
         board.power.switchOff();
@@ -76,7 +76,7 @@ struct Rig : dsp::test::TaskBench {
     }
 
     /// The word the chip holds in a cell.
-    // uses-cert: stamp GOLD ADFA-463F-E0F7-8520
+    // uses-cert: stamp GOLD 3490-E19B-E634-413D
     std::int32_t held(std::uint16_t cell)
     {
         return dsp::readCellWord(board.bus, cell).value();
@@ -93,7 +93,7 @@ struct Rig : dsp::test::TaskBench {
 };
 
 /// The mailbox, the status and the adapters of the DSP ports over them.
-// uses-cert: stamp GOLD 9557-B3CD-C7B6-A384
+// uses-cert: stamp GOLD 003C-833B-03C0-CF51
 struct DspPortsOf {
     dsp::AudioMailbox mailbox;
     dsp::AudioSnapshot snapshot;
@@ -103,10 +103,10 @@ struct DspPortsOf {
 };
 
 /// The adapter over a status the test publishes and a scripted task.
-// uses-cert: stamp GOLD B40A-715E-9E8C-DC38
+// uses-cert: stamp GOLD AFF8-897B-6A1B-7411
 struct ScriptRig {
     /// A running DSP with this input and this source chosen.
-    // uses-cert: stamp GOLD 3780-6728-272F-E54D
+    // uses-cert: stamp GOLD C8B4-2C81-D4AF-1EA1
     explicit ScriptRig(dsp::SourceIndex input = dsp::SourceIndex::Radio,
                        svc::AudioSource chosen = svc::AudioSource::Esp32)
         : selector{others.ports(), chosen}
@@ -114,7 +114,7 @@ struct ScriptRig {
         publish(dsp::DspState::Running, input);
     }
 
-    // uses-cert: stamp GOLD 208A-515F-D20C-98E0
+    // uses-cert: stamp GOLD 9FD7-2129-15E6-BC2D
     void publish(dsp::DspState state, dsp::SourceIndex input)
     {
         dsp::DspSnapshot status;
@@ -137,7 +137,7 @@ struct ScriptRig {
 
 /// After a new download the saved sound and source are back, and the volume
 /// cells and the volume port are left alone.
-// uses-cert: stamp GOLD E716-9A99-15EC-841F
+// uses-cert: stamp GOLD 85A5-59F0-4C32-AD74
 TEST(StoredProfile, RestoresSoundAndSourceButNotVolume)
 {
     Rig rig;
@@ -158,7 +158,7 @@ TEST(StoredProfile, RestoresSoundAndSourceButNotVolume)
 }
 
 /// A download ships the beep shut: with the beep chosen it is opened again.
-// uses-cert: stamp GOLD ADB9-D4BC-C851-7B6C
+// uses-cert: stamp GOLD E5C4-6525-7DC4-89D7
 TEST(StoredProfile, OpensTheBeepAgainAfterANewDownload)
 {
     Rig rig;
@@ -174,7 +174,7 @@ TEST(StoredProfile, OpensTheBeepAgainAfterANewDownload)
 }
 
 /// Without the supply nothing reaches the bus.
-// uses-cert: stamp GOLD 9E9A-08DA-2417-1AB6
+// uses-cert: stamp GOLD 925D-EE4A-CE36-C47F
 TEST(StoredProfile, RefusesWithoutSupply)
 {
     Rig rig;
@@ -187,7 +187,7 @@ TEST(StoredProfile, RefusesWithoutSupply)
 }
 
 /// Without a running DSP nothing is sent.
-// uses-cert: stamp GOLD 560F-7FA0-5ADD-C9E4
+// uses-cert: stamp GOLD 354A-C610-526E-0199
 TEST(StoredProfile, RefusesWhileNotRunning)
 {
     for (const auto state : {dsp::DspState::Booting, dsp::DspState::Loading,
@@ -201,7 +201,7 @@ TEST(StoredProfile, RefusesWhileNotRunning)
 }
 
 /// A chip that has the source already is not routed again.
-// uses-cert: stamp GOLD 5D2E-51ED-79DE-99D6
+// uses-cert: stamp GOLD 8A03-22FE-6526-5BB4
 TEST(StoredProfile, WritesOnlyTheSoundOfARoutedSource)
 {
     ScriptRig rig{dsp::SourceIndex::Esp32};
@@ -213,7 +213,7 @@ TEST(StoredProfile, WritesOnlyTheSoundOfARoutedSource)
 }
 
 /// The beep has no saved sound.
-// uses-cert: stamp GOLD 1212-FA43-FB83-89F4
+// uses-cert: stamp GOLD F400-BE49-E52B-A3BE
 TEST(StoredProfile, RoutesTheBeepWithoutSound)
 {
     ScriptRig rig{dsp::SourceIndex::Radio, svc::AudioSource::Beep};
@@ -225,7 +225,7 @@ TEST(StoredProfile, RoutesTheBeepWithoutSound)
 }
 
 /// A route that fails ends the call: no sound is written.
-// uses-cert: stamp GOLD FB4C-7D93-54B2-37C2
+// uses-cert: stamp GOLD AFBC-694A-09E0-7227
 TEST(StoredProfile, StopsAtARefusedRoute)
 {
     for (const auto& [cause, failure] :
@@ -240,7 +240,7 @@ TEST(StoredProfile, StopsAtARefusedRoute)
 }
 
 /// The failure of the sound is told as the port asks.
-// uses-cert: stamp GOLD E618-11B6-9C6D-68B5
+// uses-cert: stamp GOLD AEC2-5113-AFC4-3795
 TEST(StoredProfile, TellsWhyTheSoundWasNotWritten)
 {
     for (const auto& [cause, failure] :
@@ -257,7 +257,7 @@ TEST(StoredProfile, TellsWhyTheSoundWasNotWritten)
 }
 
 /// With no task to answer it gives up.
-// uses-cert: stamp GOLD BCDF-0E2B-F097-F5AB
+// uses-cert: stamp GOLD 3A13-B954-53DE-C636
 TEST(StoredProfile, TimesOutWithoutATask)
 {
     ScriptRig rig{dsp::SourceIndex::Esp32};
@@ -266,7 +266,7 @@ TEST(StoredProfile, TimesOutWithoutATask)
 }
 
 /// A change of source from another task does not interleave with it.
-// uses-cert: stamp GOLD 453D-2790-A6C7-7238
+// uses-cert: stamp GOLD 8152-39CA-C7D7-031C
 TEST(StoredProfile, RunsBesideChangesOfSource)
 {
     Rig rig;

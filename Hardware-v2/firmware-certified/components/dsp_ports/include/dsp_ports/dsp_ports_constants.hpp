@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 558F-26AB-3D40-F246
+// uses-cert: stamp-file GOLD 7D53-FABE-D5B3-04BF
 /// @file
 /// Waits and fixed audio settings of the DSP adapters. Values only: no
 /// function lives here.

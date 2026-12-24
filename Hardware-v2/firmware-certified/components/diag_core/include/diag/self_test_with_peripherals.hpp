@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D66C-48F6-A03C-6BC8
+// uses-cert: stamp-file GOLD AAB4-393E-C392-F9D6
 /// @file
 /// Adds the peripheral checks to the boot self-test, so that the confirm
 /// policy waits for them without being changed.
@@ -28,7 +28,7 @@ namespace diag {
 
 /// The self-test of another source, with CheckId::Peripherals recorded from
 /// the summary of the registry.
-// uses-cert: stamp GOLD B424-3F62-E83D-479E
+// uses-cert: stamp GOLD 19CA-14DE-2DE5-237C
 class SelfTestWithPeripherals final : public boot::ISelfTestSource {
 public:
     /// Both references must outlive this object.

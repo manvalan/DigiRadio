@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0FCE-55EE-5019-A3B9
+// uses-cert: stamp-file GOLD 9FE8-3678-0E81-E64D
 /// @file
 /// Port to the pins that control the ADAU1452 start.
 #pragma once
@@ -10,7 +10,7 @@
 namespace dsp {
 
 /// Reset and SELFBOOT lines of the chip.
-// uses-cert: stamp GOLD 53DF-1AB6-3CCF-05CB
+// uses-cert: stamp GOLD E47C-999C-795A-9B99
 class IDspPins {
 public:
     /// Lets the concrete pins release their resources.

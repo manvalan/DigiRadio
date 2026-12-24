@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0504-9B5A-E6D4-C8DE
+// uses-cert: stamp-file GOLD 8B80-11D0-9728-232D
 /// @file
 /// One alarm: what it does, when and how it sounds.
 #pragma once
@@ -20,7 +20,7 @@ enum class AlarmAction : std::uint8_t { TurnOn, TurnOff };
 enum class AlarmState : std::uint8_t { Enabled, Disabled };
 
 /// The values asked for an alarm, not yet checked.
-// uses-cert: stamp GOLD 9706-94F9-5840-269F
+// uses-cert: stamp GOLD D1C5-3AE0-6F9D-14FA
 struct AlarmSpec {
     /// Turn the radio on or off.
     AlarmAction action{AlarmAction::TurnOn};
@@ -35,7 +35,7 @@ struct AlarmSpec {
 };
 
 /// An alarm that is valid by construction.
-// uses-cert: stamp GOLD 1876-399D-9C95-5579
+// uses-cert: stamp GOLD 0C9F-F365-F6AB-391F
 class Alarm {
 public:
     /// The alarm, or the first value that is outside its limits.

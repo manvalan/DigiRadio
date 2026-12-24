@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 63AC-E8D3-271F-668C
+// uses-cert: stamp-file GOLD 373B-F2C8-40C8-346A
 /// @file
 /// Keeps the verdict of U3 true after the boot, by reading its ID again.
 /// It is in diag_board because it feeds a check: storage must not depend on
@@ -36,12 +36,12 @@ namespace diag {
 /// task is at most 700 ms after the one before, under half of the
 /// boot::kHeartbeatTimeout of 10000 ms. A static_assert of the host tests
 /// holds it.
-// uses-cert: stamp GOLD 69A8-2887-973F-2689
+// uses-cert: stamp GOLD 357B-F127-5492-0140
 class U3Watch {
 public:
     /// The check it feeds, the service it asks and the chip it reads; all
     /// must outlive it.
-    // uses-cert: stamp GOLD 6A0B-D12F-0543-E137
+    // uses-cert: stamp GOLD 88BA-547D-A335-A1A6
     U3Watch(FlashU3Check& flash, const storage::FsService& files,
             storage::IExternalFlashIdentity& identity) noexcept
         : flash_{flash}, identity_{identity}, files_{&files}
@@ -49,7 +49,7 @@ public:
     }
 
     /// The same without a filesystem; both must outlive it.
-    // uses-cert: stamp GOLD F501-2FC8-1A0D-A5AC
+    // uses-cert: stamp GOLD BC83-1429-CE9B-CF17
     U3Watch(FlashU3Check& flash,
             storage::IExternalFlashIdentity& identity) noexcept
         : flash_{flash}, identity_{identity}
@@ -58,7 +58,7 @@ public:
 
     /// Follows the health of this filesystem too, which must outlive the
     /// watch. Call it before the task that ticks starts.
-    // uses-cert: stamp GOLD 7812-D1C5-8470-4345
+    // uses-cert: stamp GOLD 4416-1D49-1270-FA28
     void watchVolume(const storage::FsService& files) noexcept
     {
         files_ = &files;
@@ -88,7 +88,7 @@ private:
     [[nodiscard]] Health volumeHealth() const noexcept;
 
     /// What was published last and when.
-    // uses-cert: stamp GOLD A0E8-8ACE-6FAF-44AA
+    // uses-cert: stamp GOLD E86D-0597-1675-8C3F
     struct Published {
         Health health;
         core::Instant<core::ms> at;

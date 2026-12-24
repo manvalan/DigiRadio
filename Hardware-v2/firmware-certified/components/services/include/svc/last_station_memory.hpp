@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E973-737E-BB85-12D9
+// uses-cert: stamp-file GOLD 0C68-C705-CD0D-B074
 /// @file
 /// The last station, kept in the playback memory.
 #pragma once
@@ -14,7 +14,7 @@ namespace svc {
 
 /// Records a recalled station as a choice of the listener made now; volume
 /// and source stay as they are.
-// uses-cert: stamp GOLD 1723-D4CD-FDAE-3175
+// uses-cert: stamp GOLD AEFE-95B6-E585-6793
 class LastStationMemory final : public ILastStation {
 public:
     /// Both must outlive this. The choice port protects itself between

@@ -1,22 +1,22 @@
-// uses-cert: stamp-file GOLD 1A0A-933F-D4BB-229B
+// uses-cert: stamp-file GOLD 0942-994F-483C-D11E
 // The screen: what each button does. `win` is the browser's window.
 "use strict";
 {
   const DR = globalThis.DR || (globalThis.DR = {});
 
-  // uses-cert: stamp GOLD AB7B-1A7D-BE9F-78F1
+  // uses-cert: stamp GOLD B098-3A0F-CF71-7839
   const browserDeps = (win) => ({
-    // uses-cert: stamp GOLD AD4B-090F-749C-563B
+    // uses-cert: stamp GOLD D399-6729-D70B-3F75
     fetch: (url, options) => win.fetch(url, options),
-    // uses-cert: stamp GOLD D776-E222-6F05-FED6
-    // uses-cert: stamp GOLD E5FE-7E30-8298-C7AD
+    // uses-cert: stamp GOLD 5E06-7257-0961-5403
+    // uses-cert: stamp GOLD B21B-5587-D7CA-9F5C
     sleep: (ms) => new Promise((done) => win.setTimeout(done, ms)),
-    // uses-cert: stamp GOLD 2AC4-5580-988D-5E56
+    // uses-cert: stamp GOLD 2A0B-3FAB-B94A-9AEF
     now: () => win.Date.now(),
   });
 
   // Safari in private mode may refuse localStorage: then nothing is kept.
-  // uses-cert: stamp GOLD E4C5-44A1-8417-5E2A
+  // uses-cert: stamp GOLD 0F77-42C9-8B1F-9034
   function storageOf(win) {
     try {
       return win.localStorage;
@@ -26,7 +26,7 @@
   }
 
   // Only secure pages have wakeLock: on the radio it is usually missing.
-  // uses-cert: stamp GOLD B129-BB4C-BF87-4DA5
+  // uses-cert: stamp GOLD 1A0C-558A-8EF2-3B17
   async function keepAwake(win) {
     try {
       return await win.navigator.wakeLock.request("screen");
@@ -36,7 +36,7 @@
   }
 
   class Page {
-    // uses-cert: stamp GOLD A6CF-C123-93C7-C706
+    // uses-cert: stamp GOLD 5D10-CA09-020E-6217
     constructor(win) {
       this.win = win;
       this.view = new DR.View(win.document);
@@ -49,7 +49,7 @@
     }
 
     // One action at a time; an UpdateError becomes the status line.
-    // uses-cert: stamp GOLD AD26-FC42-3352-B4ED
+    // uses-cert: stamp GOLD EC52-EC01-E4A3-7808
     async oneAtATime(action) {
       if (this.busy) {
         return;
@@ -69,7 +69,7 @@
     }
 
     // The first screen: the offer, the end of an update or its next step.
-    // uses-cert: stamp GOLD 2761-23F3-96E4-0448
+    // uses-cert: stamp GOLD 4E0E-7C0E-3428-43CF
     async open() {
       this.view.say("Controllo se c'è una versione nuova…");
       const result = await this.flow.start(this.win.location);
@@ -77,7 +77,7 @@
         this.win.location.replace(result.url);
       } else if (result.status === "resumable") {
         this.leave();
-        // uses-cert: stamp GOLD B2CA-341D-7930-E63F
+        // uses-cert: stamp GOLD 95E0-6C96-64CF-F094
         await this.deliver((onStep, onProgress) =>
           this.flow.resumeAfterReload(onStep, onProgress));
       } else if (result.status === "updated") {
@@ -88,22 +88,22 @@
     }
 
     // The one tap.
-    // uses-cert: stamp GOLD 5ECC-AD3A-4D5C-76FB
+    // uses-cert: stamp GOLD 1BA4-C645-7733-9293
     update() {
-      // uses-cert: stamp GOLD 9E63-1427-1F45-154F
+      // uses-cert: stamp GOLD BCDA-6FC1-CBEB-5567
       return this.deliver((onStep, onProgress) =>
-        // uses-cert: stamp GOLD 6950-B321-676D-A1B1
+        // uses-cert: stamp GOLD AEB6-DD8D-67EC-CC44
         this.flow.update(onStep, onProgress, () => this.leave()));
     }
 
     // The radio has left for the safe image.
-    // uses-cert: stamp GOLD E2F3-7456-CBD2-886F
+    // uses-cert: stamp GOLD 60EE-84F1-A70F-A4D0
     leave() {
       this.away = true;
       this.view.away();
     }
 
-    // uses-cert: stamp GOLD 8989-8D6E-616A-EFCD
+    // uses-cert: stamp GOLD ADBB-010E-74D4-1514
     save() {
       const link = this.win.document.createElement("a");
       const blob = new this.win.Blob([this.flow.image],
@@ -114,13 +114,13 @@
     }
 
     // Runs the delivery with the screen kept on, then shows how it ended.
-    // uses-cert: stamp GOLD 06EE-150D-FC8B-C5DA
+    // uses-cert: stamp GOLD A6DC-F279-A9BC-2E4A
     async deliver(step) {
       const lock = await keepAwake(this.win);
       try {
-        // uses-cert: stamp GOLD F53D-43DB-5580-B0FD
+        // uses-cert: stamp GOLD 330F-8B25-9F70-C477
         const result = await step((text) => this.view.working(text),
-          // uses-cert: stamp GOLD 69D5-3CFA-C4BF-300F
+          // uses-cert: stamp GOLD 4480-C53A-5111-41E6
           (done, total) => this.view.progressTo(done / total));
         this.away = !["updated", "failed"].includes(result.status);
         this.view.result(result);
@@ -132,15 +132,15 @@
     }
 
     // "Continua", after the phone joined the radio's own network.
-    // uses-cert: stamp GOLD EC1C-E274-066C-C5D0
+    // uses-cert: stamp GOLD C624-04D4-BE57-946F
     resume() {
       this.leave();
-      // uses-cert: stamp GOLD DE68-421F-1D27-B76B
+      // uses-cert: stamp GOLD 4D1B-39CC-4269-B581
       return this.deliver((onStep) => this.flow.resume(onStep));
     }
 
     // Asks before leaving while the radio may be waiting for the file.
-    // uses-cert: stamp GOLD FC0F-5880-30C8-6485
+    // uses-cert: stamp GOLD 206F-C8B8-EADF-B2ED
     guard(event) {
       if (this.away) {
         event.preventDefault();
@@ -148,19 +148,19 @@
       }
     }
 
-    // uses-cert: stamp GOLD 8E87-E149-608C-26CE
+    // uses-cert: stamp GOLD 991D-946E-24B5-3257
     wire() {
-      // uses-cert: stamp GOLD A3A2-AE1C-7057-51A7
+      // uses-cert: stamp GOLD 22E6-D365-8C04-39EA
       const on = (id, action) => this.view.at(id)
         .addEventListener("click", action);
-      // uses-cert: stamp GOLD 005F-9F15-CE25-1744
+      // uses-cert: stamp GOLD A43E-0661-4487-6A3F
       on("save", () => this.save());
-      // uses-cert: stamp GOLD 830F-FAC8-C2AC-CF87
+      // uses-cert: stamp GOLD EF8D-1F8F-4684-CF72
       on("install", () => this.oneAtATime(this.update));
-      // uses-cert: stamp GOLD B288-AB50-973D-C913
+      // uses-cert: stamp GOLD 7654-55EA-A575-610B
       on("resume", () => this.oneAtATime(this.resume));
       this.win.addEventListener("beforeunload",
-        // uses-cert: stamp GOLD DB58-FA57-B454-BE23
+        // uses-cert: stamp GOLD 47EB-3261-CC63-C663
         (event) => this.guard(event));
       return this.oneAtATime(this.open);
     }

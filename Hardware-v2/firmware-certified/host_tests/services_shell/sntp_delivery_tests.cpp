@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 41D0-4CA6-E563-D2B8
+// uses-cert: stamp-file GOLD 7969-A00C-7E74-627A
 /// @file
 /// Tests of the check of the seconds the SNTP client gives.
 #include <gtest/gtest.h>
@@ -13,21 +13,21 @@ namespace {
 using namespace svc_shell_test;
 
 /// Keeps what it was told.
-// uses-cert: stamp GOLD 846A-28FF-F767-9A68
+// uses-cert: stamp GOLD 56CF-EF0A-D4DC-58CC
 class Listener final : public svc_shell::ISntpListener {
 public:
-    // uses-cert: stamp GOLD E7BE-D4EF-4E32-B74A
+    // uses-cert: stamp GOLD 57A8-D4EC-9F03-70AC
     void onTime(svc::UtcTime utc) override { time_ = utc; }
 
-    // uses-cert: stamp GOLD 103C-B403-9786-0D71
+    // uses-cert: stamp GOLD EDD7-F947-DAD3-B3F0
     void onInvalidTime() override { ++invalid_; }
 
     /// The last time, if any.
-    // uses-cert: stamp GOLD C38D-4958-FCCC-4D87
+    // uses-cert: stamp GOLD 4D3D-8706-5A7A-95EC
     [[nodiscard]] std::optional<svc::UtcTime> time() const { return time_; }
 
     /// How many invalid times.
-    // uses-cert: stamp GOLD FDBB-4AB8-C39C-A4A8
+    // uses-cert: stamp GOLD D33A-9EFF-24B2-B983
     [[nodiscard]] int invalid() const { return invalid_; }
 
 private:
@@ -35,7 +35,7 @@ private:
     int invalid_{0};
 };
 
-// uses-cert: stamp GOLD 939F-30E7-0E35-F5EF
+// uses-cert: stamp GOLD 8FD6-32EC-3D8E-3440
 TEST(SntpDelivery, GivesTheSecondsThatAUtcTimeCanHold)
 {
     for (const std::int64_t seconds :
@@ -48,7 +48,7 @@ TEST(SntpDelivery, GivesTheSecondsThatAUtcTimeCanHold)
     }
 }
 
-// uses-cert: stamp GOLD 3150-0F5C-3DF9-39FC
+// uses-cert: stamp GOLD 55C7-B099-CA31-C999
 TEST(SntpDelivery, ReportsTheSecondsOutsideTheRange)
 {
     for (const std::int64_t seconds :

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1940-35EA-47E0-89E6
+// uses-cert: stamp-file GOLD 77E2-D3C3-00DB-3638
 /// @file
 /// Password record in NVS.
 
@@ -16,7 +16,7 @@ namespace ble_shell {
 namespace {
 
 /// What the record store reports for bytes it cannot read as a record.
-// uses-cert: stamp GOLD 0F70-F5B1-7805-63DF
+// uses-cert: stamp GOLD A2E7-2C88-B044-21B7
 ble_maint::StoreError refusedRecordOf(ble_maint::RecordError error)
 {
     return error == ble_maint::RecordError::NewerVersion
@@ -25,7 +25,7 @@ ble_maint::StoreError refusedRecordOf(ble_maint::RecordError error)
 }
 
 /// Maps a failure of the blob store to what the record store reports.
-// uses-cert: stamp GOLD AB9D-7CEE-E842-4AD1
+// uses-cert: stamp GOLD 9153-4F14-2F64-60AB
 ble_maint::StoreError storeErrorOf(boot_shell::BlobError error)
 {
     if (error == boot_shell::BlobError::TooLarge) {
@@ -39,14 +39,14 @@ ble_maint::StoreError storeErrorOf(boot_shell::BlobError error)
 
 }  // namespace
 
-// uses-cert: stamp GOLD F106-130B-2DB9-10E5
+// uses-cert: stamp GOLD 657C-E5C8-5E3F-232B
 NvsPasswordStore::NvsPasswordStore(boot_shell::NvsBlobStore& blobs) noexcept
     : blobs_(blobs)
 {
 }
 
 std::expected<std::optional<ble_maint::PasswordRecord>, ble_maint::StoreError>
-// uses-cert: stamp GOLD 1B97-4D1C-0891-7DE3
+// uses-cert: stamp GOLD B010-BF62-999F-F0E1
 NvsPasswordStore::load() const
 {
     std::vector<std::uint8_t> buffer(ble_maint::kRecordReadBytes);
@@ -65,7 +65,7 @@ NvsPasswordStore::load() const
     return std::optional<ble_maint::PasswordRecord>{std::move(*record)};
 }
 
-// uses-cert: stamp GOLD 29BA-ED76-5E5A-0808
+// uses-cert: stamp GOLD 6192-94E2-73A5-AF5F
 std::expected<void, ble_maint::StoreError> NvsPasswordStore::save(
     const ble_maint::PasswordRecord& record)
 {

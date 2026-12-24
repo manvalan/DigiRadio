@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0E5E-A3F6-5CA1-F47A
+// uses-cert: stamp-file GOLD E004-25F4-0BE9-F469
 /// @file
 /// Fakes of the bus and the delay for the meters.
 #pragma once
@@ -18,7 +18,7 @@ namespace dsp::fakes {
 
 /// Gives the queued words to successive reads; records the addresses.
 /// Without a queued word it reads the steady one, or fails.
-// uses-cert: stamp GOLD ACD0-16B6-D638-A316
+// uses-cert: stamp GOLD AC33-6180-B504-F463
 class MeterBus final : public IAdauBus {
 public:
     /// Words read first.
@@ -31,7 +31,7 @@ public:
     bool broken = false;
 
     /// Never written by the meters.
-    // uses-cert: stamp GOLD 7C69-D74A-4028-F749
+    // uses-cert: stamp GOLD BEC3-1667-70ED-6597
     std::expected<void, DspError> write(
         std::uint16_t /*address*/,
         std::span<const std::uint8_t> /*data*/) override
@@ -40,7 +40,7 @@ public:
     }
 
     /// One cell word.
-    // uses-cert: stamp GOLD 1A9D-65CF-F2EA-BD39
+    // uses-cert: stamp GOLD D704-5D57-F14B-56D3
     std::expected<void, DspError> read(
         std::uint16_t address, std::span<std::uint8_t> out) override
     {
@@ -54,7 +54,7 @@ public:
     }
 
 private:
-    // uses-cert: stamp GOLD A8A1-CBA5-F133-70CA
+    // uses-cert: stamp GOLD D573-72B6-40A1-187D
     std::int32_t next()
     {
         if (words.empty()) {
@@ -67,18 +67,18 @@ private:
 };
 
 /// Records the short waits.
-// uses-cert: stamp GOLD A50C-D23D-F6D0-0633
+// uses-cert: stamp GOLD A035-CA5F-25E6-0499
 class MeterDelay final : public IDspDelay {
 public:
     /// Waits asked, in order.
     std::vector<core::Delay<core::us>> waits;
 
     /// Not used by the meters.
-    // uses-cert: stamp GOLD 89C3-150C-9FF1-7D38
+    // uses-cert: stamp GOLD 1211-22A6-B42A-B979
     void waitMs(std::uint32_t /*milliseconds*/) override {}
 
     /// Records the wait.
-    // uses-cert: stamp GOLD 813A-0A05-E6B2-94B9
+    // uses-cert: stamp GOLD 2CCA-C621-1D78-945E
     void wait(core::Delay<core::us> time) override { waits.push_back(time); }
 };
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D6F9-BF77-F63D-45A8
+// uses-cert: stamp-file GOLD 5A8D-1B10-1D63-0380
 /// @file
 /// Host tests of the registry of the peripheral checks.
 
@@ -19,7 +19,7 @@ using diag::PeripheralCheck;
 
 }  // namespace
 
-// uses-cert: stamp GOLD 3A17-50F3-DD94-0C48
+// uses-cert: stamp GOLD B0DD-9793-E6B4-816A
 TEST(DiagRegistry, EmptyRegistryHasNotRun)
 {
     const diag_test::FakeClock clock;
@@ -28,7 +28,7 @@ TEST(DiagRegistry, EmptyRegistryHasNotRun)
     EXPECT_EQ(registry.summary(), Outcome::NotRun);
 }
 
-// uses-cert: stamp GOLD 7CD2-703F-5CD9-41F3
+// uses-cert: stamp GOLD B09F-5602-E243-043D
 TEST(DiagRegistry, UnregisteredCheckReadsAsNotRegistered)
 {
     const diag_test::FakeClock clock;
@@ -39,14 +39,14 @@ TEST(DiagRegistry, UnregisteredCheckReadsAsNotRegistered)
     EXPECT_STREQ(reading.detail.data(), "not_registered");
 }
 
-// uses-cert: stamp GOLD 88F8-3D86-5CE3-E6A8
+// uses-cert: stamp GOLD F430-B27C-1CA7-21E2
 TEST(DiagRegistry, AllPassedIsPassed)
 {
     const diag_test::FilledRegistry filled;
     EXPECT_EQ(filled.registry.summary(), Outcome::Passed);
 }
 
-// uses-cert: stamp GOLD 8F2C-9695-0031-D2A4
+// uses-cert: stamp GOLD 6347-A174-0BA0-8641
 TEST(DiagRegistry, AnyOneMissingCheckIsNotRun)
 {
     for (std::size_t at = 0; at < diag::kPeripheralCheckCount; ++at) {
@@ -57,7 +57,7 @@ TEST(DiagRegistry, AnyOneMissingCheckIsNotRun)
     }
 }
 
-// uses-cert: stamp GOLD 992A-C0D7-D0AF-F566
+// uses-cert: stamp GOLD 2E32-344B-9187-B798
 TEST(DiagRegistry, AnyOneFailedCheckIsFailed)
 {
     for (std::size_t at = 0; at < diag::kPeripheralCheckCount; ++at) {
@@ -69,7 +69,7 @@ TEST(DiagRegistry, AnyOneFailedCheckIsFailed)
     }
 }
 
-// uses-cert: stamp GOLD B544-CECF-E4E8-34B6
+// uses-cert: stamp GOLD 48BD-8DAE-2D37-7564
 TEST(DiagRegistry, FailedWinsOverNotRun)
 {
     diag_test::FilledRegistry filled;
@@ -78,7 +78,7 @@ TEST(DiagRegistry, FailedWinsOverNotRun)
     EXPECT_EQ(filled.registry.summary(), Outcome::Failed);
 }
 
-// uses-cert: stamp GOLD 0394-3B6E-B292-5B84
+// uses-cert: stamp GOLD 3E8F-20A1-37D0-23E3
 TEST(DiagRegistry, SummaryReadsEachCheckOnce)
 {
     const diag_test::FilledRegistry filled;
@@ -89,7 +89,7 @@ TEST(DiagRegistry, SummaryReadsEachCheckOnce)
     }
 }
 
-// uses-cert: stamp GOLD 97A0-C611-A1B9-783E
+// uses-cert: stamp GOLD 9A5D-9BCC-21C4-3125
 TEST(DiagRegistry, DuplicateIsRefusedAndTheFirstIsKept)
 {
     diag_test::FilledRegistry filled;
@@ -102,7 +102,7 @@ TEST(DiagRegistry, DuplicateIsRefusedAndTheFirstIsKept)
               Outcome::Passed);
 }
 
-// uses-cert: stamp GOLD 56B1-910E-4534-3814
+// uses-cert: stamp GOLD 0294-11F6-B81D-1F95
 TEST(DiagRegistry, IdOutsideTheListIsRefused)
 {
     const diag_test::FakeClock clock;
@@ -120,7 +120,7 @@ TEST(DiagRegistry, IdOutsideTheListIsRefused)
     EXPECT_EQ(registry.summary(), Outcome::Failed);
 }
 
-// uses-cert: stamp GOLD CD9A-E9B7-21B8-A2FC
+// uses-cert: stamp GOLD A371-9173-7C18-B515
 TEST(DiagRegistry, DuplicateMakesTheSummaryFailedWithAllChecksPassing)
 {
     diag_test::FilledRegistry filled;
@@ -132,7 +132,7 @@ TEST(DiagRegistry, DuplicateMakesTheSummaryFailedWithAllChecksPassing)
     EXPECT_EQ(filled.registry.summary(), Outcome::Failed);
 }
 
-// uses-cert: stamp GOLD B014-D604-64D8-3715
+// uses-cert: stamp GOLD A50D-D57C-F027-0DE8
 TEST(DiagRegistryAge, APassCountsUpToItsMaximumAgeAndNotBeyond)
 {
     for (std::size_t at = 0; at < diag::kPeripheralCheckCount; ++at) {
@@ -152,7 +152,7 @@ TEST(DiagRegistryAge, APassCountsUpToItsMaximumAgeAndNotBeyond)
 
 /// The passes done once per start, the analog gate and the factory
 /// identifier, still count when the hour of the trial is over.
-// uses-cert: stamp GOLD 0BF0-5D31-C6FD-5884
+// uses-cert: stamp GOLD F8F7-4303-84C3-8C57
 TEST(DiagRegistryAge, APassThatNeverExpiresCountsAfterTheHourOfTheTrial)
 {
     for (std::size_t at = 0; at < diag::kPeripheralCheckCount; ++at) {
@@ -168,7 +168,7 @@ TEST(DiagRegistryAge, APassThatNeverExpiresCountsAfterTheHourOfTheTrial)
 
 /// A pass of the services loop held for its call bound leaves the power
 /// readings fresh: the hour of the trial goes on.
-// uses-cert: stamp GOLD C799-8F0F-3F6B-C161
+// uses-cert: stamp GOLD BAA1-6FE6-BE44-79C9
 TEST(DiagRegistryAge, AHeldServicesLoopDoesNotExpireThePowerChecks)
 {
     diag_test::FilledRegistry filled;
@@ -179,7 +179,7 @@ TEST(DiagRegistryAge, AHeldServicesLoopDoesNotExpireThePowerChecks)
 }
 
 /// A loop held past the age of a power pass still drops it.
-// uses-cert: stamp GOLD 5DEC-DC0E-97F4-B085
+// uses-cert: stamp GOLD 9E40-CE8D-6E6B-F4DC
 TEST(DiagRegistryAge, ALoopHeldPastTheirAgeExpiresThePowerChecks)
 {
     diag_test::FilledRegistry filled;
@@ -189,7 +189,7 @@ TEST(DiagRegistryAge, ALoopHeldPastTheirAgeExpiresThePowerChecks)
     }
 }
 
-// uses-cert: stamp GOLD DEBE-3775-3CFA-6E10
+// uses-cert: stamp GOLD B109-AE0E-7061-19B1
 TEST(DiagRegistryAge, APassWithoutAnInstantIsNotAPass)
 {
     diag_test::FilledRegistry filled;
@@ -200,7 +200,7 @@ TEST(DiagRegistryAge, APassWithoutAnInstantIsNotAPass)
     EXPECT_EQ(filled.registry.summary(), Outcome::NotRun);
 }
 
-// uses-cert: stamp GOLD A78E-864D-DD06-9BE2
+// uses-cert: stamp GOLD E91D-F76F-0198-EA70
 TEST(DiagRegistryAge, AnOldFailureStaysFailed)
 {
     diag_test::FilledRegistry filled;
@@ -210,7 +210,7 @@ TEST(DiagRegistryAge, AnOldFailureStaysFailed)
               Outcome::Failed);
 }
 
-// uses-cert: stamp GOLD 9370-D214-9FE3-6C1B
+// uses-cert: stamp GOLD 1DCA-AA30-B473-2BD5
 TEST(DiagRegistryAge, AgeIsTheTimeSinceTheReadingAcrossTheClockWrap)
 {
     diag_test::FilledRegistry filled;
@@ -226,7 +226,7 @@ TEST(DiagRegistryAge, AgeIsTheTimeSinceTheReadingAcrossTheClockWrap)
 }
 
 /// The clock is past 2^32 ms; the reading instants wrap, so the age must.
-// uses-cert: stamp GOLD D23D-243E-6418-7619
+// uses-cert: stamp GOLD 4143-70B0-4C91-1B2E
 TEST(DiagRegistryAge, AClockBeyondThirtyTwoBitsKeepsAFreshPassFresh)
 {
     diag_test::FilledRegistry filled;
@@ -240,7 +240,7 @@ TEST(DiagRegistryAge, AClockBeyondThirtyTwoBitsKeepsAFreshPassFresh)
 }
 
 /// bootSafe() is done once, so its pass does not expire.
-// uses-cert: stamp GOLD CBA5-A64F-ABCB-2D30
+// uses-cert: stamp GOLD 7262-001E-DEBF-3F95
 TEST(DiagRegistryAge, TheAnalogGatePassNeverExpires)
 {
     diag_test::FilledRegistry filled;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F1F7-E7BC-ADCE-B42D
+// uses-cert: stamp-file GOLD 8535-A051-2CC7-38B2
 /// @file
 /// What a sleep does to the output: fade, standby and wake.
 #pragma once
@@ -26,7 +26,7 @@ enum class SilenceOutcome : std::uint8_t {
 
 /// Turns the steps of a sleep into commands. It reads the chosen volume and
 /// cannot change it.
-// uses-cert: stamp GOLD 9103-A002-C998-680E
+// uses-cert: stamp GOLD A0BD-F5E7-2F01-D598
 class SleepOutput {
 public:
     /// All must outlive this.

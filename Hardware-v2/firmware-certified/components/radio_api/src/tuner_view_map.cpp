@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1508-69A7-A3A6-31A6
+// uses-cert: stamp-file GOLD D8CC-E8B5-585A-B181
 /// @file
 /// The views of the radio values.
 
@@ -13,7 +13,7 @@ namespace radio_api {
 namespace {
 
 /// The FM part of a measure.
-// uses-cert: stamp GOLD 2C01-C14A-7963-3170
+// uses-cert: stamp GOLD 22F4-AFC5-83AA-DEBA
 api::FmPartView fmPart(const radio::FmSignal& fm)
 {
     api::FmPartView part{};
@@ -26,7 +26,7 @@ api::FmPartView fmPart(const radio::FmSignal& fm)
 }
 
 /// The DAB part of a measure.
-// uses-cert: stamp GOLD 9076-53ED-543C-4357
+// uses-cert: stamp GOLD 8DE4-033B-5040-D477
 api::DabPartView dabPart(const radio::DabSignal& dab)
 {
     api::DabPartView part{};
@@ -40,7 +40,7 @@ api::DabPartView dabPart(const radio::DabSignal& dab)
 
 /// The level of the chip attenuator, which every boot sets to its loudest
 /// step; 0 while no application runs.
-// uses-cert: stamp GOLD A0FD-B96A-2CDC-CC5C
+// uses-cert: stamp GOLD 86EA-2E7A-1FA7-1592
 std::uint8_t attenuatorLevel(const radio::RadioBoot& chip)
 {
     const radio::ChipVolume level = chip.run == radio::ChipRun::Booted
@@ -51,14 +51,14 @@ std::uint8_t attenuatorLevel(const radio::RadioBoot& chip)
 
 /// The text, or nothing when it was not received.
 template <typename Text>
-// uses-cert: stamp GOLD AB8C-5F4E-DBE4-AA88
+// uses-cert: stamp GOLD A40D-4183-74D2-E9B9
 std::string textOf(const std::optional<Text>& text)
 {
     return text ? std::string(text->view()) : std::string{};
 }
 
 /// Adds the measure of the band of the view, and whether it is locked.
-// uses-cert: stamp GOLD 8957-72C0-A00C-C51B
+// uses-cert: stamp GOLD 684E-2823-77DB-8713
 void addMeasure(api::TunerStatusView& view, const radio::RadioHealth& health)
 {
     if (view.band == api::TunerBand::Fm && health.fm.has_value()) {
@@ -75,7 +75,7 @@ void addMeasure(api::TunerStatusView& view, const radio::RadioHealth& health)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 86DC-A56E-598E-789B
+// uses-cert: stamp GOLD CC9F-009C-30F4-DBE1
 api::TunerStatusView statusViewOf(const radio::RadioHealth& health)
 {
     api::TunerStatusView view{};
@@ -88,7 +88,7 @@ api::TunerStatusView statusViewOf(const radio::RadioHealth& health)
     return view;
 }
 
-// uses-cert: stamp GOLD E710-1FDA-D575-D46A
+// uses-cert: stamp GOLD 3A11-97C1-C98C-7FEB
 void addProgramme(api::TunerStatusView& view,
                   const radio::ProgrammeMetadata& metadata)
 {
@@ -105,7 +105,7 @@ void addProgramme(api::TunerStatusView& view,
                         api::UiText{metadata.label.item.artist.text()}};
 }
 
-// uses-cert: stamp GOLD D9A0-1ABD-E280-D731
+// uses-cert: stamp GOLD 25E4-9D05-1E34-6865
 api::FmRdsView rdsViewOf(const radio::RdsSnapshot& rds)
 {
     return {.stationName = textOf(rds.name),
@@ -119,7 +119,7 @@ api::FmRdsView rdsViewOf(const radio::RdsSnapshot& rds)
                 [](const radio::FmTimeReading& read) { return read.utc; })};
 }
 
-// uses-cert: stamp GOLD 8851-83E3-B495-10BB
+// uses-cert: stamp GOLD 3FEF-9A2E-A316-FC68
 std::vector<api::DabServiceView> serviceViewsOf(
     const radio::ServiceList& list)
 {

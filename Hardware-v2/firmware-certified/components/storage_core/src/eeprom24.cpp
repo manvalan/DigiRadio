@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8B5C-F347-C73B-DFAB
+// uses-cert: stamp-file GOLD 7265-741D-F64E-8097
 /// @file
 /// 24AA025E64 driver: reads, page writes where needed and acknowledge
 /// polling.
@@ -15,21 +15,21 @@ namespace storage {
 namespace {
 
 /// The failure of a call that the driver refuses.
-// uses-cert: stamp GOLD F839-6A65-C19C-69CA
+// uses-cert: stamp GOLD 5078-E063-E175-40BD
 std::unexpected<platform::PlatformError> refused() noexcept
 {
     return std::unexpected{platform::PlatformError::BadArgument};
 }
 
 /// True when length bytes from address on, at least one, end by limit.
-// uses-cert: stamp GOLD 119E-B51A-34D5-8BD6
+// uses-cert: stamp GOLD 416E-A9CA-9E71-0C32
 bool fits(std::uint8_t address, std::size_t length, std::size_t limit)
 {
     return length > 0 && address < limit && length <= limit - address;
 }
 
 /// True when the failure of a poll is what a writing device looks like.
-// uses-cert: stamp GOLD E4C4-43CE-712D-89F4
+// uses-cert: stamp GOLD 0A27-3B32-4A0A-8FC6
 bool meansBusy(platform::PlatformError error) noexcept
 {
     return error == platform::PlatformError::Nack ||
@@ -38,7 +38,7 @@ bool meansBusy(platform::PlatformError error) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 45BD-F720-8153-51FF
+// uses-cert: stamp GOLD 5A4D-963D-A86B-3044
 EepromPageSet changedPages(
     std::span<const std::uint8_t> current,
     std::span<const std::uint8_t> wanted,
@@ -53,7 +53,7 @@ EepromPageSet changedPages(
     return changed;
 }
 
-// uses-cert: stamp GOLD 10B7-22AF-99C5-3E9D
+// uses-cert: stamp GOLD 1042-46AB-2824-0FAF
 platform::PlatformStatus Eeprom24::read(
     std::uint8_t address, std::span<std::uint8_t> out)
 {
@@ -72,7 +72,7 @@ platform::PlatformStatus Eeprom24::read(
     return {};
 }
 
-// uses-cert: stamp GOLD B174-994E-1F50-F7E3
+// uses-cert: stamp GOLD 3B4A-BF74-9535-E5F2
 platform::PlatformResult<Eui64> Eeprom24::readEui64()
 {
     std::array<std::uint8_t, kEui64Bytes> raw{};
@@ -81,7 +81,7 @@ platform::PlatformResult<Eui64> Eeprom24::readEui64()
     });
 }
 
-// uses-cert: stamp GOLD 7590-ED26-A7C5-0AB0
+// uses-cert: stamp GOLD F9D6-45B0-6B96-9A7B
 platform::PlatformStatus Eeprom24::writeIfDifferent(
     std::uint8_t address, std::span<const std::uint8_t> wanted)
 {
@@ -102,7 +102,7 @@ platform::PlatformStatus Eeprom24::writeIfDifferent(
     });
 }
 
-// uses-cert: stamp GOLD FE24-587D-454D-AB3D
+// uses-cert: stamp GOLD 60F4-FF09-50D1-41B6
 platform::PlatformStatus Eeprom24::writePages(
     std::uint8_t address, std::span<const std::uint8_t> wanted,
     const EepromPageSet& changed)
@@ -123,7 +123,7 @@ platform::PlatformStatus Eeprom24::writePages(
     return {};
 }
 
-// uses-cert: stamp GOLD 6B51-C28A-BBD0-6104
+// uses-cert: stamp GOLD E350-4803-DE19-ACA0
 platform::PlatformStatus Eeprom24::writePage(
     std::uint8_t address, std::span<const std::uint8_t> data)
 {
@@ -135,7 +135,7 @@ platform::PlatformStatus Eeprom24::writePage(
         .and_then([this] { return waitWritten(); });
 }
 
-// uses-cert: stamp GOLD E982-207C-730A-74A6
+// uses-cert: stamp GOLD A48A-B01C-7604-40AD
 platform::PlatformStatus Eeprom24::waitWritten()
 {
     const std::uint32_t start = clock_.nowMs();
@@ -152,7 +152,7 @@ platform::PlatformStatus Eeprom24::waitWritten()
     }
 }
 
-// uses-cert: stamp GOLD 77E6-873F-D0CE-0320
+// uses-cert: stamp GOLD B7FB-B502-7FD4-B64E
 platform::PlatformStatus Eeprom24::verify(
     std::uint8_t address, std::span<const std::uint8_t> wanted)
 {

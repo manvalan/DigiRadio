@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7EA9-243E-D9C3-BA30
+// uses-cert: stamp-file GOLD 2A10-DCCF-F3CF-F0CE
 /// @file
 /// HTTP server of the boot path: listen, then register the routes.
 
@@ -17,7 +17,7 @@ namespace boot_shell {
 namespace {
 
 /// Error every failed call of the start turns into.
-// uses-cert: stamp GOLD F07E-2159-1201-BF21
+// uses-cert: stamp GOLD 16C7-B815-8E4B-6C2B
 boot::BootError listenFailed(EspCode code) noexcept
 {
     static_cast<void>(code);
@@ -26,7 +26,7 @@ boot::BootError listenFailed(EspCode code) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 0EE4-70FF-EA1E-0CDA
+// uses-cert: stamp GOLD D021-8857-73DB-6A8C
 HttpServer::HttpServer(IEspHttpApi& http, ServerEndpoints endpoints) noexcept
     : http_(http),
       healthRoute_(endpoints.health, boot::HttpMethod::Get, boot::kHealthPath),
@@ -41,7 +41,7 @@ HttpServer::HttpServer(IEspHttpApi& http, ServerEndpoints endpoints) noexcept
 {
 }
 
-// uses-cert: stamp GOLD 71E6-4EE6-5A3F-1D21
+// uses-cert: stamp GOLD 1FBD-02B1-C480-6C5B
 std::expected<void, boot::BootError> HttpServer::start()
 {
     return http_.start(boot::kHttpPort.value().value())
@@ -52,14 +52,14 @@ std::expected<void, boot::BootError> HttpServer::start()
         });
 }
 
-// uses-cert: stamp GOLD 7B1D-DD13-F29A-255E
+// uses-cert: stamp GOLD 3BB1-DFF7-F30C-D2DC
 bool HttpServer::isResponding() const noexcept
 {
     return listening_.load(std::memory_order_relaxed) &&
            anyRouteServed();
 }
 
-// uses-cert: stamp GOLD 5B06-268C-5A6D-FA4F
+// uses-cert: stamp GOLD 55D1-F33D-49F6-DE56
 std::expected<void, boot::BootError> HttpServer::registerRoutes()
 {
     return http_
@@ -78,13 +78,13 @@ std::expected<void, boot::BootError> HttpServer::registerRoutes()
         .transform_error(listenFailed);
 }
 
-// uses-cert: stamp GOLD 1A18-E6E6-6952-F6D4
+// uses-cert: stamp GOLD 5410-E42D-5362-CC2D
 EspResult<void> HttpServer::registerPost(EndpointRoute& route)
 {
     return http_.registerRoute(route.path(), boot::HttpMethod::Post, route);
 }
 
-// uses-cert: stamp GOLD EE45-7D84-4F94-B7E7
+// uses-cert: stamp GOLD ACB8-CC88-98FD-6B90
 bool HttpServer::anyRouteServed() const noexcept
 {
     return healthRoute_.served() || recoveryRoute_.served() ||

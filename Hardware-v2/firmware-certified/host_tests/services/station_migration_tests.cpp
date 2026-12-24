@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 17E3-6529-DCC0-8DC1
+// uses-cert: stamp-file GOLD C1F9-5544-6516-652C
 /// @file
 /// Tests of the one-time import of the legacy station list.
 #include <gtest/gtest.h>
@@ -22,11 +22,11 @@ using svc::LegacyMigration;
 using svc::StationListCondition;
 
 /// A station store and its migration over the two fakes.
-// uses-cert: stamp GOLD E59D-3848-8B7B-7431
+// uses-cert: stamp GOLD D948-A462-95FC-B6C2
 class MigrationFixture : public ::testing::Test {
 protected:
     /// The outcome after a load that must succeed.
-    // uses-cert: stamp GOLD 29C7-D02E-A345-9557
+    // uses-cert: stamp GOLD D900-042B-0A47-F5E5
     LegacyMigration loaded()
     {
         EXPECT_TRUE(migration_.load().has_value());
@@ -34,7 +34,7 @@ protected:
     }
 
     /// The same flash after a restart.
-    // uses-cert: stamp GOLD 5E26-CC7E-9955-9F1A
+    // uses-cert: stamp GOLD 5BC4-A677-F366-B61B
     LegacyMigration loadedAfterRestart()
     {
         svc::StationStore store{flash_};
@@ -53,7 +53,7 @@ protected:
 }  // namespace
 
 /// Before the first load nothing has happened.
-// uses-cert: stamp GOLD AE5E-42C4-06D0-EFE8
+// uses-cert: stamp GOLD B9A6-D6CB-4FCA-4D2C
 TEST_F(MigrationFixture, StartsNotRun)
 {
     EXPECT_EQ(migration_.report().outcome, LegacyMigration::NotRun);
@@ -61,7 +61,7 @@ TEST_F(MigrationFixture, StartsNotRun)
 }
 
 /// A valid legacy list is saved once and becomes the list.
-// uses-cert: stamp GOLD 9E95-2742-A09F-184B
+// uses-cert: stamp GOLD 8B20-8998-DA44-0FBF
 TEST_F(MigrationFixture, ImportsAValidList)
 {
     legacy_.state().text = kValidList;
@@ -74,7 +74,7 @@ TEST_F(MigrationFixture, ImportsAValidList)
 }
 
 /// An empty legacy list is imported as an empty list.
-// uses-cert: stamp GOLD F740-7052-FB51-B7DF
+// uses-cert: stamp GOLD 1B3B-20D7-74F4-0DC8
 TEST_F(MigrationFixture, ImportsAnEmptyList)
 {
     legacy_.state().text = std::string(kEmptyLists.front());
@@ -85,7 +85,7 @@ TEST_F(MigrationFixture, ImportsAnEmptyList)
 }
 
 /// Refused stations are counted in the report.
-// uses-cert: stamp GOLD F8FE-3B18-D90A-D6E5
+// uses-cert: stamp GOLD C82C-9416-E7D3-CADD
 TEST_F(MigrationFixture, ReportsTheSkippedStations)
 {
     legacy_.state().text = kPartlyRefused;
@@ -95,7 +95,7 @@ TEST_F(MigrationFixture, ReportsTheSkippedStations)
 }
 
 /// Broken text imports nothing and writes nothing.
-// uses-cert: stamp GOLD 24FD-4FF7-75A2-6826
+// uses-cert: stamp GOLD 0A07-1231-9889-DE44
 TEST_F(MigrationFixture, ImportsNothingFromBrokenText)
 {
     for (const auto text : kBrokenLists) {
@@ -109,7 +109,7 @@ TEST_F(MigrationFixture, ImportsNothingFromBrokenText)
 }
 
 /// A text too long to be a list is broken too.
-// uses-cert: stamp GOLD 8896-9D68-7DEF-1FCB
+// uses-cert: stamp GOLD BCA0-A971-B1C1-8E07
 TEST_F(MigrationFixture, ATooLongTextIsBroken)
 {
     legacy_.state().failure = svc::LegacyReadError::TooLarge;
@@ -120,7 +120,7 @@ TEST_F(MigrationFixture, ATooLongTextIsBroken)
 }
 
 /// Without a legacy list there is nothing to do.
-// uses-cert: stamp GOLD 203E-2980-6C52-100F
+// uses-cert: stamp GOLD AF5D-72F1-418B-5FE8
 TEST_F(MigrationFixture, FindsNothingToImport)
 {
     EXPECT_EQ(loaded(), LegacyMigration::NothingToImport);
@@ -129,7 +129,7 @@ TEST_F(MigrationFixture, FindsNothingToImport)
 }
 
 /// With a saved list, even an empty one, the legacy is not read.
-// uses-cert: stamp GOLD 0F4B-B021-FFC6-DABD
+// uses-cert: stamp GOLD E924-4256-011B-34BF
 TEST_F(MigrationFixture, DoesNotReadTheLegacyWhenAListIsSaved)
 {
     legacy_.state().text = kValidList;
@@ -142,7 +142,7 @@ TEST_F(MigrationFixture, DoesNotReadTheLegacyWhenAListIsSaved)
 }
 
 /// A damaged saved list is reported, never replaced by the legacy one.
-// uses-cert: stamp GOLD C541-A5EF-F323-B684
+// uses-cert: stamp GOLD 58B0-46CA-2160-DDF9
 TEST_F(MigrationFixture, KeepsADamagedSavedList)
 {
     legacy_.state().text = kValidList;
@@ -158,7 +158,7 @@ TEST_F(MigrationFixture, KeepsADamagedSavedList)
 }
 
 /// A saved value too long to read is a saved list as well.
-// uses-cert: stamp GOLD 0809-84E6-5CCD-4083
+// uses-cert: stamp GOLD 1CAF-C879-D2FF-1F72
 TEST_F(MigrationFixture, TreatsATooLongSavedValueAsSaved)
 {
     flash_.state().readFailure = svc::StoreError::TooLarge;
@@ -169,7 +169,7 @@ TEST_F(MigrationFixture, TreatsATooLongSavedValueAsSaved)
 }
 
 /// The second start finds the saved list and leaves the legacy alone.
-// uses-cert: stamp GOLD C6D8-244D-FF7E-FD9E
+// uses-cert: stamp GOLD A283-9AF4-749D-CE29
 TEST_F(MigrationFixture, DoesNotImportTwice)
 {
     legacy_.state().text = kValidList;
@@ -182,7 +182,7 @@ TEST_F(MigrationFixture, DoesNotImportTwice)
 }
 
 /// Loading again keeps the report of the import.
-// uses-cert: stamp GOLD D3F1-18B4-81DD-8A4B
+// uses-cert: stamp GOLD E410-A132-6CF7-3A47
 TEST_F(MigrationFixture, KeepsTheImportedOutcome)
 {
     legacy_.state().text = kValidList;
@@ -192,7 +192,7 @@ TEST_F(MigrationFixture, KeepsTheImportedOutcome)
 }
 
 /// While the legacy cannot be read, nothing can be changed.
-// uses-cert: stamp GOLD 8CBA-EF12-8225-BA7F
+// uses-cert: stamp GOLD 4B8B-8282-1B9C-1E4E
 TEST_F(MigrationFixture, AFailedLegacyReadIsTriedAgain)
 {
     legacy_.state().text = kValidList;
@@ -208,7 +208,7 @@ TEST_F(MigrationFixture, AFailedLegacyReadIsTriedAgain)
 }
 
 /// A failed read of the saved list leaves the legacy untouched.
-// uses-cert: stamp GOLD 4767-1380-2213-341A
+// uses-cert: stamp GOLD 21CA-12B3-4094-2C6C
 TEST_F(MigrationFixture, AFailedSavedReadIsTriedAgain)
 {
     flash_.state().readFailure = svc::StoreError::ReadFailed;
@@ -219,7 +219,7 @@ TEST_F(MigrationFixture, AFailedSavedReadIsTriedAgain)
 }
 
 /// A failed save is tried again.
-// uses-cert: stamp GOLD 993A-4A5D-0315-3417
+// uses-cert: stamp GOLD 3B09-4CE6-8AC7-B8E8
 TEST_F(MigrationFixture, AFailedWriteIsTriedAgain)
 {
     legacy_.state().text = kValidList;

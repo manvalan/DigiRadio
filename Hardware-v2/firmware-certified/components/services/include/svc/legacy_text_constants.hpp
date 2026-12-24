@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E3E7-FE69-C478-15D9
+// uses-cert: stamp-file GOLD 877B-1611-83F9-2D72
 /// @file
 /// JSON escapes the legacy firmware understood, and the UTF-8 layout used to
 /// write a \u code.
@@ -11,7 +11,7 @@
 namespace svc {
 
 /// A one-letter escape and the character it stands for.
-// uses-cert: stamp GOLD EE9F-602F-AF05-E8A2
+// uses-cert: stamp GOLD DF3D-0C0B-6848-EA8C
 struct LegacyEscape {
     /// The letter after the backslash.
     char letter;
@@ -46,7 +46,7 @@ inline constexpr char32_t kSupplementaryFirst = 0x10000;
 
 /// How a code is written in UTF-8: codes below `limit` use a first byte
 /// marked `lead` followed by `tails` continuation bytes.
-// uses-cert: stamp GOLD 6060-3D80-0807-0248
+// uses-cert: stamp GOLD E9F6-45A9-E244-D026
 struct Utf8Writing {
     char32_t limit;
     char32_t lead;

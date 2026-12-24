@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DE25-41E4-D9FC-7EA1
+// uses-cert: stamp-file GOLD D2CE-1848-6772-0EC8
 /// @file
 /// Constants of the audio mailbox and task tick host tests.
 #pragma once

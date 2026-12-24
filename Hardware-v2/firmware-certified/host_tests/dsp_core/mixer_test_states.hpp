@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BB34-2BE7-F4AC-CC13
+// uses-cert: stamp-file GOLD 8AD6-83E2-DD36-3202
 /// @file
 /// A state of the mixer shared by its tests.
 #pragma once
@@ -10,7 +10,7 @@
 namespace dsp::test {
 
 /// Parts valid for program v5.1: nothing muted, the radio listened.
-// uses-cert: stamp GOLD 5982-3C5F-AD5D-0962
+// uses-cert: stamp GOLD 6D2A-83E5-6F4D-123C
 inline MixerStateParts usualParts()
 {
     const auto trim = [](core::Level<core::ddB> level) {
@@ -27,7 +27,7 @@ inline MixerStateParts usualParts()
 }
 
 /// The state made of the usual parts.
-// uses-cert: stamp GOLD B741-B564-9512-4A13
+// uses-cert: stamp GOLD 2BB2-F0C5-F9E8-A20F
 inline MixerState usualState()
 {
     return MixerState::make(usualParts(), kProgramV51Mixer).value();

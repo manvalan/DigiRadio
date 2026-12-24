@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D94A-AFA8-FF7A-58EE
+// uses-cert: stamp-file GOLD 9C9D-EEC3-0396-D270
 /// @file
 /// Bodies of the DSP parameter routes.
 #pragma once
@@ -14,7 +14,7 @@
 namespace api {
 
 /// What a write asks for.
-// uses-cert: stamp GOLD FEC1-1CA3-466F-BBB2
+// uses-cert: stamp GOLD 41B9-4DC2-09DF-64B2
 struct DspParamWrite {
     /// Cell to write.
     DspParamName name;

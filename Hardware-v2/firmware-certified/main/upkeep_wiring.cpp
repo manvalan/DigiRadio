@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0148-4B94-5B4B-7AAA
+// uses-cert: stamp-file GOLD 26EB-D0CE-79E5-E321
 /// @file
 /// The upkeep of the services loop: the announcement on the local network
 /// and the read of the release site on the long worker.
@@ -10,7 +10,7 @@ namespace firmware {
 
 /// The read of the site goes to the worker of the long routes, from the same
 /// loop as the announcement.
-// uses-cert: stamp GOLD C15B-8459-9E0A-D6AF
+// uses-cert: stamp GOLD 449A-7B54-5BE6-794E
 UpkeepSide::UpkeepSide(const ServicesParts& parts, const ServicesViews& views)
     : mdns(views.stack),
       longWork(parts.link.tasks, parts.run),
@@ -21,7 +21,7 @@ UpkeepSide::UpkeepSide(const ServicesParts& parts, const ServicesViews& views)
 }
 
 /// The name is read from the station address once the stack runs.
-// uses-cert: stamp GOLD 2C6E-13D1-AD55-39B6
+// uses-cert: stamp GOLD 6F26-F9F5-D3EC-EEF9
 MdnsSide::MdnsSide(const boot::NetworkStackStatusCell& stack) noexcept
     : announcement(api, mac, stack),
       paced(announcement, kMdnsRetryPeriod)

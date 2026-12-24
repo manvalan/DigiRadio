@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A303-B90C-AB0B-2335
+// uses-cert: stamp-file GOLD 22A8-D5CD-5261-71C5
 /// @file
 /// Push and take of the fs jobs.
 #include "storage_shell/freertos_fs_queue.hpp"
@@ -9,13 +9,13 @@
 
 namespace storage_shell {
 
-// uses-cert: stamp GOLD 4493-4D1A-A2C4-DF57
+// uses-cert: stamp GOLD 381B-7BBE-B314-E177
 FreeRtosFsQueue::FreeRtosFsQueue() noexcept
     : queue_{xQueueCreate(kFsQueueLength, sizeof(storage::FsJob))}
 {
 }
 
-// uses-cert: stamp GOLD 3F32-E9FD-CAF6-F7D5
+// uses-cert: stamp GOLD 270B-D73C-F816-0BEF
 platform::PlatformStatus FreeRtosFsQueue::push(storage::FsJob job)
 {
     if (queue_ == nullptr || xQueueSend(queue_, &job, 0) != pdTRUE) {
@@ -24,7 +24,7 @@ platform::PlatformStatus FreeRtosFsQueue::push(storage::FsJob job)
     return {};
 }
 
-// uses-cert: stamp GOLD 8B27-BA56-049F-2C0D
+// uses-cert: stamp GOLD 2D8B-5099-03BB-9F24
 std::optional<storage::FsJob> FreeRtosFsQueue::take(
     core::Delay<core::ms> wait)
 {

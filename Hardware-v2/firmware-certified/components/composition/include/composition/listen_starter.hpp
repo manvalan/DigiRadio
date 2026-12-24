@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BFEE-F144-5A58-5D41
+// uses-cert: stamp-file GOLD 812C-2A66-F64B-351E
 /// @file
 /// A listening command with the analog domain off switches it on; the
 /// preference to listen is stored once the domain has come up.
@@ -18,7 +18,7 @@
 namespace composition {
 
 /// What the starter acts through. All of it outlives the starter.
-// uses-cert: stamp GOLD B501-1459-A24E-BD44
+// uses-cert: stamp GOLD F47B-3ECC-7B87-1940
 struct ListenPorts {
     /// Gives the tokens, so the refusals are those of the analog routes.
     const commands::CommandDispatcher& dispatcher;
@@ -33,7 +33,7 @@ struct ListenPorts {
 /// Starts the listening for the routes. The requested station is only
 /// recorded: the resume of the saved state tunes it when the domain is up.
 /// Routes call it from their task, tick() runs on the services task.
-// uses-cert: stamp GOLD 3823-493F-399F-9149
+// uses-cert: stamp GOLD 6204-5312-C3FE-5459
 class ListenStarter final : public api::IListenStart,
                             public core::IPeriodic {
 public:

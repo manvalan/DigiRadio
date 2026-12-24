@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 755E-5347-89A2-5F8A
+// uses-cert: stamp-file GOLD 47D9-9ED0-193E-080D
 /// @file
 /// Levels, waits and cell pairs of the audio controls. Values only: no
 /// function lives here.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0ADF-F4BE-07E5-C740
+// uses-cert: stamp-file GOLD 6F75-CF52-002F-BE7F
 /// @file
 /// Identity, size and period of the services task. Values only.
 #pragma once

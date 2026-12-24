@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C0DB-971D-9913-0014
+// uses-cert: stamp-file GOLD 2A53-37AD-37FE-9254
 /// @file
 /// Host tests of the consent endpoint: POST gives it, GET changes nothing.
 
@@ -13,11 +13,11 @@ using boot::ConfirmConsent;
 using boot::HttpMethod;
 
 /// Fixture: the endpoint over a consent in memory and a real progress.
-// uses-cert: stamp GOLD 9F5F-0B90-8BF4-FAD2
+// uses-cert: stamp GOLD B44E-0D6B-F41F-AE50
 class ConsentEndpointTest : public ::testing::Test {
 protected:
     /// The answer to a request with the method and the body.
-    // uses-cert: stamp GOLD 8480-4AF7-D92F-965C
+    // uses-cert: stamp GOLD 7AFA-F27F-3546-22EF
     boot::HttpResponse ask(HttpMethod method, const std::string& body)
     {
         return endpoint_.handle(
@@ -25,14 +25,14 @@ protected:
     }
 
     /// The answer to a POST with the body.
-    // uses-cert: stamp GOLD 8F40-EC84-8DB2-3643
+    // uses-cert: stamp GOLD A61E-0635-6E49-7D5A
     boot::HttpResponse post(const std::string& body)
     {
         return ask(HttpMethod::Post, body);
     }
 
     /// Publishes that the hour and the checks are matured.
-    // uses-cert: stamp GOLD 3F50-3F09-79AB-AFBB
+    // uses-cert: stamp GOLD 2115-5FAA-B4DB-A94A
     void becomeReady()
     {
         progress_.publish(boot::ConfirmReadiness::Ready);
@@ -46,7 +46,7 @@ protected:
 
 }  // namespace
 
-// uses-cert: stamp GOLD 9E1C-8BAF-8A23-0D80
+// uses-cert: stamp GOLD E368-D09D-8025-678E
 TEST_F(ConsentEndpointTest, PostGivesTheConsentOnceReady)
 {
     becomeReady();
@@ -57,7 +57,7 @@ TEST_F(ConsentEndpointTest, PostGivesTheConsentOnceReady)
     EXPECT_EQ(post("granted").status, boot::HttpStatus::Ok);
 }
 
-// uses-cert: stamp GOLD C0FC-6758-371A-8A6B
+// uses-cert: stamp GOLD 2D75-D2E6-D514-230D
 TEST_F(ConsentEndpointTest, BeforeReadyTheConsentIsRefusedAndNotStored)
 {
     const auto answer = post("");
@@ -67,7 +67,7 @@ TEST_F(ConsentEndpointTest, BeforeReadyTheConsentIsRefusedAndNotStored)
     EXPECT_EQ(consent_.writes(), 0U);
 }
 
-// uses-cert: stamp GOLD 07BE-EB9E-35C8-5EE5
+// uses-cert: stamp GOLD 03D6-AB72-1D70-B1F2
 TEST_F(ConsentEndpointTest, WithheldTakesTheConsentBack)
 {
     becomeReady();
@@ -78,7 +78,7 @@ TEST_F(ConsentEndpointTest, WithheldTakesTheConsentBack)
     EXPECT_EQ(consent_.consent(), ConfirmConsent::Withheld);
 }
 
-// uses-cert: stamp GOLD C96A-9D8A-62FF-E3C5
+// uses-cert: stamp GOLD F82B-6185-7323-0053
 TEST_F(ConsentEndpointTest, WithheldNeedsNoReadiness)
 {
     static_cast<void>(consent_.grant());
@@ -86,7 +86,7 @@ TEST_F(ConsentEndpointTest, WithheldNeedsNoReadiness)
     EXPECT_EQ(consent_.consent(), ConfirmConsent::Withheld);
 }
 
-// uses-cert: stamp GOLD 66BF-F544-653D-52F4
+// uses-cert: stamp GOLD 806E-F2A3-7101-A486
 TEST_F(ConsentEndpointTest, AConfirmedImageTakesNoChange)
 {
     static_cast<void>(consent_.grant());
@@ -100,7 +100,7 @@ TEST_F(ConsentEndpointTest, AConfirmedImageTakesNoChange)
     EXPECT_EQ(consent_.writes(), 1U);
 }
 
-// uses-cert: stamp GOLD E23D-8DC5-5B5A-4033
+// uses-cert: stamp GOLD 9335-2943-0CBD-DAE5
 TEST_F(ConsentEndpointTest, AnUnknownBodyChangesNothing)
 {
     becomeReady();
@@ -110,7 +110,7 @@ TEST_F(ConsentEndpointTest, AnUnknownBodyChangesNothing)
     EXPECT_EQ(consent_.writes(), 0U);
 }
 
-// uses-cert: stamp GOLD 4B19-E540-2065-34DF
+// uses-cert: stamp GOLD 90A1-84F3-4233-0D9E
 TEST_F(ConsentEndpointTest, GetAndPutChangeNothing)
 {
     becomeReady();
@@ -119,7 +119,7 @@ TEST_F(ConsentEndpointTest, GetAndPutChangeNothing)
     EXPECT_EQ(consent_.writes(), 0U);
 }
 
-// uses-cert: stamp GOLD FE1E-A31E-067D-2903
+// uses-cert: stamp GOLD 99B2-1E15-908F-4FFF
 TEST_F(ConsentEndpointTest, AFailedStoreIsAnInternalError)
 {
     becomeReady();

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4A50-914B-1ED0-B5E7
+// uses-cert: stamp-file GOLD BC25-8C55-637D-0591
 /// @file
 /// Where the antenna capacitors live in NVS, and their layout.
 #pragma once

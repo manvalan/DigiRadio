@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BCF9-F6DE-BD37-9904
+// uses-cert: stamp-file GOLD C461-7914-7986-A8B7
 /// @file
 /// Words of the health part of the profiles. Each table is indexed by the
 /// value of its enum.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B649-9CD4-9177-7A0F
+// uses-cert: stamp-file GOLD B726-21E7-2175-7E99
 /// @file
 /// What igiRadio does to change the volume, on the composition of main/.
 /// Also run under ThreadSanitizer.
@@ -22,7 +22,7 @@ using app_test::withObject;
 using glue_test::Board;
 
 /// Moves the slider: GET, then PUT of what it got.
-// uses-cert: stamp GOLD 45B8-E340-67C6-55D9
+// uses-cert: stamp GOLD 592E-D67E-2E55-DC3F
 boot::HttpResponse slideTo(AppRadio& radio, const char* db)
 {
     const auto got = radio.get();
@@ -30,7 +30,7 @@ boot::HttpResponse slideTo(AppRadio& radio, const char* db)
     return radio.put(appBody(got.body, db));
 }
 
-// uses-cert: stamp GOLD BA82-267D-FDBC-7604
+// uses-cert: stamp GOLD 424B-D372-93A4-B81F
 TEST(AppContract, ThePutOfTheAppChangesTheMasterVolumeOfTheDsp)
 {
     Board board;
@@ -48,7 +48,7 @@ TEST(AppContract, ThePutOfTheAppChangesTheMasterVolumeOfTheDsp)
     }
 }
 
-// uses-cert: stamp GOLD 6A57-DBB9-4B0E-4A00
+// uses-cert: stamp GOLD 2473-8E27-8430-31DF
 TEST(AppContract, TheSourceTheRadioIsOnIsNeitherRoutedNorMuted)
 {
     Board board;
@@ -64,7 +64,7 @@ TEST(AppContract, TheSourceTheRadioIsOnIsNeitherRoutedNorMuted)
 }
 
 /// Sets the slider and lets the state reach the NVS.
-// uses-cert: stamp GOLD 8315-B38F-F9CA-7C93
+// uses-cert: stamp GOLD 83AB-0D20-8F73-4A14
 void chooseAndSave(Board& board, const char* db)
 {
     AppRadio radio(board);
@@ -73,7 +73,7 @@ void chooseAndSave(Board& board, const char* db)
     radio.run(app_test::kRoundsToWrite);
 }
 
-// uses-cert: stamp GOLD 7F82-E864-5B6C-F5EE
+// uses-cert: stamp GOLD 6057-7597-B3E8-B7EE
 TEST(AppContract, TheNextPowerOnResumesTheVolumeOfTheApp)
 {
     Board board;
@@ -87,7 +87,7 @@ TEST(AppContract, TheNextPowerOnResumesTheVolumeOfTheApp)
 
 /// The bottom of the slider is below what can be saved: the quietest level
 /// is saved, not the volume before.
-// uses-cert: stamp GOLD 81EF-3EAD-0B68-E90A
+// uses-cert: stamp GOLD 98DC-1CBE-C27F-A893
 TEST(AppContract, TheBottomOfTheSliderIsSavedAsTheQuietestVolume)
 {
     Board board;
@@ -101,7 +101,7 @@ TEST(AppContract, TheBottomOfTheSliderIsSavedAsTheQuietestVolume)
 
 /// A loud choice comes back no louder than the resume ceiling, stays the
 /// saved one, and a profile sent back as it came leaves it so.
-// uses-cert: stamp GOLD F092-3728-F1E5-8A4F
+// uses-cert: stamp GOLD 139B-CB62-4AD4-A7F7
 TEST(AppContract, ALoudVolumeClimbsBackToTheResumeCeilingOnTheDsp)
 {
     Board board;
@@ -121,7 +121,7 @@ TEST(AppContract, ALoudVolumeClimbsBackToTheResumeCeilingOnTheDsp)
 /// The levels cannot be changed by this image and the answer says so: the
 /// app posts them only to a radio that declares "enhance". main/ gives both
 /// routes this endpoint.
-// uses-cert: stamp GOLD BF75-A694-F787-0399
+// uses-cert: stamp GOLD 98EE-EB27-C2AD-5D97
 TEST(AppContract, BothEnhanceRoutesAnswerNotComposed)
 {
     composition::NotComposedEndpoint route;

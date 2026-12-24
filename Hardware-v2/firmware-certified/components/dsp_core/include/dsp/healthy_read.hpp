@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BAC2-EDB3-727D-1AC5
+// uses-cert: stamp-file GOLD A2A9-A26F-CF4B-81FF
 /// @file
 /// Rules that decide whether a register read proves anything.
 #pragma once

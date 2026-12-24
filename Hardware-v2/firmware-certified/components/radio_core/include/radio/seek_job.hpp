@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3750-AE33-CDBA-E697
+// uses-cert: stamp-file GOLD 091A-40B0-737D-072E
 /// @file
 /// The seek to the next station.
 #pragma once
@@ -13,7 +13,7 @@ namespace radio {
 /// Seeks once, in one way, round the band. Done with the station in the
 /// list; Failed when there is none, when the chip fails or when the budget
 /// of the request ends, after aborting the seek.
-// uses-cert: stamp GOLD 5D6B-CCEC-8CD7-E49D
+// uses-cert: stamp GOLD BC2E-3DAD-4710-72BC
 class SeekJob final : public IScanJob {
 public:
     /// The context must outlive the job.

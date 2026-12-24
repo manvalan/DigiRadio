@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DF6F-1471-AEA3-541B
+// uses-cert: stamp-file GOLD 5A62-996A-1433-F07D
 /// @file
 /// The mixer of the app over what main/ composes: the route, the recording
 /// port, the DSP adapter and the DSP task on a fake chip.
@@ -21,13 +21,13 @@ namespace {
 using app_test::AppRadio;
 
 /// The composed radio with its mixer route.
-// uses-cert: stamp GOLD EA32-E536-3D2E-BA81
+// uses-cert: stamp GOLD ACC1-0D8C-BBD9-9AFF
 struct MixedRadio {
-    // uses-cert: stamp GOLD 8A24-236B-1647-DE88
+    // uses-cert: stamp GOLD 1534-2741-0F73-B2AB
     explicit MixedRadio(glue_test::Board& board) : radio(board) {}
 
     /// GET or PUT /api/audio/mixer.
-    // uses-cert: stamp GOLD 7583-27A5-D575-C102
+    // uses-cert: stamp GOLD AE6A-0476-A03C-7CEE
     boot::HttpResponse ask(boot::HttpMethod method,
                            const std::string& body = "")
     {
@@ -35,7 +35,7 @@ struct MixedRadio {
     }
 
     /// Stops the task, so that the writes of the bus may be read.
-    // uses-cert: stamp GOLD 4046-57DE-E6CB-99DA
+    // uses-cert: stamp GOLD 61AC-FEBC-79CE-BD9D
     void stop()
     {
         radio.chip.thread.request_stop();
@@ -43,7 +43,7 @@ struct MixedRadio {
     }
 
     /// The last word safeloaded into a cell.
-    // uses-cert: stamp GOLD 9CE9-7138-9B0C-9CC7
+    // uses-cert: stamp GOLD 12A4-C5F7-B290-67B5
     std::int32_t lastWord(std::uint16_t cell)
     {
         const auto words =
@@ -60,7 +60,7 @@ struct MixedRadio {
 }  // namespace
 
 /// A request moves the trim, the source mute and the speaker, and no more.
-// uses-cert: stamp GOLD AFF2-1EBF-99B7-5238
+// uses-cert: stamp GOLD 081C-F060-FEE6-381D
 TEST(AppMixerContract, WritesTheCellsOfTheStripsItNames)
 {
     glue_test::Board board;
@@ -83,7 +83,7 @@ TEST(AppMixerContract, WritesTheCellsOfTheStripsItNames)
 }
 
 /// The speaker strip is the volume of the app, recorded as such.
-// uses-cert: stamp GOLD 5142-DCC8-5FAE-057A
+// uses-cert: stamp GOLD 58E5-C80D-1F40-8DCE
 TEST(AppMixerContract, TheSpeakerIsTheVolumeOfTheProfile)
 {
     glue_test::Board board;
@@ -108,7 +108,7 @@ TEST(AppMixerContract, TheSpeakerIsTheVolumeOfTheProfile)
 }
 
 /// A refused request answers why and writes nothing.
-// uses-cert: stamp GOLD FAE9-FA05-8E3D-6E69
+// uses-cert: stamp GOLD 17AB-CDD3-7B12-1D35
 TEST(AppMixerContract, ARefusedRequestWritesNothing)
 {
     glue_test::Board board;

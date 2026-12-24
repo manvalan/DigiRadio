@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0303-88F5-ED7A-FB6B
+// uses-cert: stamp-file GOLD 1E24-FD0F-5B25-22DA
 /// @file
 /// A fake of the mixer.
 #pragma once
@@ -13,7 +13,7 @@
 namespace api_test {
 
 /// The radio listened, Bluetooth lowered, the speaker muted.
-// uses-cert: stamp GOLD B51A-15AD-96C1-766D
+// uses-cert: stamp GOLD D26D-2634-7AB2-CCA6
 inline dsp::MixerState sampleMixerState()
 {
     const auto in = [](core::Level<core::ddB> level) {
@@ -33,7 +33,7 @@ inline dsp::MixerState sampleMixerState()
 }
 
 /// Shows the sample state, keeps what it is asked and answers as told.
-// uses-cert: stamp GOLD 1329-945C-06B7-3D65
+// uses-cert: stamp GOLD D254-7042-E1EB-43D6
 class FakeMixer final : public api::IMixer {
 public:
     /// Refusal every change answers, when set.
@@ -44,14 +44,14 @@ public:
     int applied = 0;
 
     /// The sample.
-    // uses-cert: stamp GOLD 945B-6954-DF54-B98F
+    // uses-cert: stamp GOLD 1D3E-EDAD-01E2-E268
     [[nodiscard]] api::MixerView view() const override
     {
         return {sampleMixerState(), dsp::kProgramV51Mixer};
     }
 
     /// Keeps the changes.
-    // uses-cert: stamp GOLD 526A-995C-AE7D-846C
+    // uses-cert: stamp GOLD FDFE-BD83-DA51-1A9D
     [[nodiscard]] std::expected<void, dsp::MixerRefusal> apply(
         std::span<const dsp::MixerChange> changes) override
     {

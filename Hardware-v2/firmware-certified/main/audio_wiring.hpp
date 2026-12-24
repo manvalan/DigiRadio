@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B21C-3AA1-C842-8F96
+// uses-cert: stamp-file GOLD DC00-411E-A5CF-A945
 /// @file
 /// The audio side of the board: the single owner of SPI2, shared by the
 /// tuner and the DSP, and the DSP with its own supervised task.
@@ -68,7 +68,7 @@ struct ServicesParts;
 
 /// SPI2 and its two chips. The host is set up again at every power-on of the
 /// analog domain, before the first frame.
-// uses-cert: stamp GOLD 4F63-65C9-413A-5BCC
+// uses-cert: stamp GOLD BABC-6AA3-4818-2291
 struct AudioSpi {
     /// Touches no pin; the power epoch comes from the analog gate.
     explicit AudioSpi(const platform::IPowerEpochSource& power) noexcept;
@@ -85,7 +85,7 @@ struct AudioSpi {
 
 /// The slave port, the start lines and the waits of the ADAU1452. Bus and
 /// lines answer only while the analog supply is usable.
-// uses-cert: stamp GOLD AD85-E837-C401-E3E9
+// uses-cert: stamp GOLD 61B8-B378-F039-EEC1
 struct DspChip {
     /// Builds the chip over its SPI device and the pins of the analog bank.
     DspChip(platform::ISpiDevice& device, PlatformSide& side,
@@ -108,7 +108,7 @@ struct DspChip {
 };
 
 /// The start of the chip and the program it runs.
-// uses-cert: stamp GOLD F008-E168-4240-8691
+// uses-cert: stamp GOLD 31F1-90E2-14C4-5C6D
 struct DspProgram {
     /// Builds the start and parses the embedded program.
     DspProgram(DspChip& chip, const dsp::IAnalogPower& power);
@@ -124,7 +124,7 @@ struct DspProgram {
 };
 
 /// What writes the sound of the running program.
-// uses-cert: stamp GOLD 45D3-8C5B-D3EF-ABBE
+// uses-cert: stamp GOLD F4F4-92D7-155B-6F9B
 struct DspSoundParts {
     /// Builds the writers over the slave port of the chip.
     DspSoundParts(DspChip& chip, const dsp::AdauRegisters& registers) noexcept;
@@ -146,7 +146,7 @@ struct DspSoundParts {
 };
 
 /// The parts the service of the chip stands on.
-// uses-cert: stamp GOLD DC5A-658B-44A4-76AE
+// uses-cert: stamp GOLD 6B57-85F3-586F-F021
 struct DspCoreParts {
     /// The chip.
     DspChip& chip;
@@ -163,7 +163,7 @@ struct DspCoreParts {
 };
 
 /// The service of the chip and the commands on its program.
-// uses-cert: stamp GOLD 2B4B-FF46-228F-6205
+// uses-cert: stamp GOLD 1107-6070-7EBB-1903
 struct DspCore {
     /// Builds the service; touches nothing until the first tick.
     explicit DspCore(const DspCoreParts& parts) noexcept;
@@ -185,7 +185,7 @@ struct DspCore {
 };
 
 /// The ports of the services over the mailbox of the DSP task.
-// uses-cert: stamp GOLD 72B7-635C-A17D-ADAF
+// uses-cert: stamp GOLD 0DEF-4F4A-7BBB-098C
 struct DspSourcePorts {
     /// Builds the ports; the mailbox must outlive them.
     explicit DspSourcePorts(dsp::AudioMailbox& mailbox) noexcept;
@@ -199,7 +199,7 @@ struct DspSourcePorts {
 };
 
 /// What the HTTP layer and the DSP task share about the meters.
-// uses-cert: stamp GOLD 57D3-D0A3-5F63-BAF2
+// uses-cert: stamp GOLD 7F9D-41FA-4BAD-ADDA
 struct DspMeterSide {
     /// Builds the port; both must outlive it.
     DspMeterSide(const dsp::AudioSnapshot& snapshot,
@@ -215,7 +215,7 @@ struct DspMeterSide {
 /// out, and the port of the HTTP layer over them. Built with the board, so
 /// that the routes exist before the task; without the task a command waits
 /// for its reply time and answers Timeout.
-// uses-cert: stamp GOLD AF6B-FB93-403C-93C8
+// uses-cert: stamp GOLD 63F4-30F6-93AD-5FE8
 struct DspExchange {
     /// Builds the ports over the mailbox and the snapshot; the clock must
     /// outlive them.
@@ -236,7 +236,7 @@ struct DspExchange {
 };
 
 /// The parts the task of the DSP stands on.
-// uses-cert: stamp GOLD 44D8-A16C-7A00-9687
+// uses-cert: stamp GOLD 4A3A-0F18-0CCC-0206
 struct DspTaskParts {
     /// The service and its commands.
     DspCore& core;
@@ -255,7 +255,7 @@ struct DspTaskParts {
 };
 
 /// The supervised task that owns the work on the chip.
-// uses-cert: stamp GOLD 132A-C9AB-A8E7-D4B5
+// uses-cert: stamp GOLD 4286-2962-57A7-CCCF
 struct DspTask {
     /// Builds the tick and the task; starts nothing.
     explicit DspTask(const DspTaskParts& parts);
@@ -273,7 +273,7 @@ struct DspTask {
 };
 
 /// What exists only once the program parsed.
-// uses-cert: stamp GOLD F129-8A4A-28A2-415E
+// uses-cert: stamp GOLD CD37-85A6-0193-3B21
 struct DspStarted {
     /// The service, from the start on.
     std::optional<DspCore> core;
@@ -285,7 +285,7 @@ struct DspStarted {
 
 /// The DSP: chip, program and sound built with the board; service and task
 /// only once the program parsed.
-// uses-cert: stamp GOLD B183-D4C6-1426-CC6E
+// uses-cert: stamp GOLD 4619-DDA0-A0C9-3643
 struct DspSide {
     /// Builds the chip, the program and the sound writers.
     DspSide(platform::ISpiDevice& device, PlatformSide& side,
@@ -310,7 +310,7 @@ struct DspSide {
 };
 
 /// The ports of the routes over the DSP and the services.
-// uses-cert: stamp GOLD 783A-46E6-9974-1242
+// uses-cert: stamp GOLD 2D60-E80F-C5BA-5662
 struct RoutePorts {
     /// Builds them; commands nothing. All must outlive them.
     RoutePorts(RadioAccess& tuner, DspExchange& exchange,
@@ -325,7 +325,7 @@ struct RoutePorts {
 
 /// SPI2, the DSP, the Bluetooth output and the services of the radio, which
 /// stand between the routes and the tuner and DSP ports.
-// uses-cert: stamp GOLD A337-1075-84F7-33C8
+// uses-cert: stamp GOLD 3643-8299-95C4-2716
 struct AudioSide {
     /// Builds everything over the board; reads, writes and starts nothing.
     /// The upkeep work runs before the works of the services in the loop.

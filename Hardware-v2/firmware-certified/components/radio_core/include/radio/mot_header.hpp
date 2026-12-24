@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AF8B-6488-4772-2D6E
+// uses-cert: stamp-file GOLD 3D45-F6D7-E69C-470B
 /// @file
 /// The MOT header of a picture of the slideshow (ETSI EN 301 234 and ETSI
 /// TS 101 499, MOT header mode).
@@ -26,7 +26,7 @@ enum class HeaderKind : std::uint8_t { Picture, Update };
 
 /// The ContentName of an object: what tells one picture from another. The
 /// first byte is its character set.
-// uses-cert: stamp GOLD A429-BB56-5F1E-54EF
+// uses-cert: stamp GOLD 91ED-1B2C-720E-C935
 class ContentName {
 public:
     /// The empty name, of no object.
@@ -46,14 +46,14 @@ private:
 };
 
 /// Show the picture as soon as it arrives ("Now").
-// uses-cert: stamp GOLD 6A11-3F0A-9E70-5231
+// uses-cert: stamp GOLD 28FE-663D-1921-EFDE
 struct TriggerNow {
     /// Always the same.
     [[nodiscard]] bool operator==(const TriggerNow&) const = default;
 };
 
 /// The header says nothing about when.
-// uses-cert: stamp GOLD F366-AF9C-F6F1-D211
+// uses-cert: stamp GOLD C9CC-8AA6-BA33-9633
 struct TriggerAbsent {
     /// Always the same.
     [[nodiscard]] bool operator==(const TriggerAbsent&) const = default;
@@ -65,7 +65,7 @@ using TriggerTime =
     std::variant<TriggerNow, core::Delay<core::s>, TriggerAbsent>;
 
 /// What the header of a picture says.
-// uses-cert: stamp GOLD 4AB6-B95C-F977-581A
+// uses-cert: stamp GOLD 013B-A716-8075-881B
 struct MotHeader {
     /// What it describes.
     HeaderKind kind{HeaderKind::Picture};

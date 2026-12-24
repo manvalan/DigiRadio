@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5FE6-F21B-58D7-8738
+// uses-cert: stamp-file GOLD E4F6-0077-446B-0FD6
 /// @file
 /// Shared status of the Bluetooth module.
 
@@ -31,7 +31,7 @@ constexpr auto kBtNames = std::to_array<std::string_view>({
 static_assert(kBtNames.size() == std::to_underlying(BtStatus::Stopped) + 1U);
 
 /// Whether the status ends the story of an earlier failure.
-// uses-cert: stamp GOLD 89B4-2376-62FD-0DA9
+// uses-cert: stamp GOLD 9FA3-043C-8378-62DE
 bool isFresh(BtStatus status) noexcept
 {
     return status == BtStatus::Ready || status == BtStatus::AnalogOff ||
@@ -40,7 +40,7 @@ bool isFresh(BtStatus status) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD D274-3FAC-B4AB-E741
+// uses-cert: stamp GOLD BCE0-A779-8B99-7DFE
 bool isBtFailure(BtStatus status) noexcept
 {
     return status == BtStatus::NoAnswer ||
@@ -49,13 +49,13 @@ bool isBtFailure(BtStatus status) noexcept
            status == BtStatus::RoleUnsupported;
 }
 
-// uses-cert: stamp GOLD B214-EC20-515E-E329
+// uses-cert: stamp GOLD CE99-4267-4F60-F06F
 std::string_view btStatusName(BtStatus status) noexcept
 {
     return kBtNames[std::to_underlying(status)];
 }
 
-// uses-cert: stamp GOLD 72E4-01CC-D5BD-002D
+// uses-cert: stamp GOLD 752A-F3C0-41C8-1B39
 void BtStatusCell::set(BtStatus status) noexcept
 {
     status_.store(status, std::memory_order_relaxed);
@@ -66,69 +66,69 @@ void BtStatusCell::set(BtStatus status) noexcept
     }
 }
 
-// uses-cert: stamp GOLD A385-F3AF-85BC-9280
+// uses-cert: stamp GOLD 7E10-F4A0-7D01-0E0F
 BtStatus BtStatusCell::get() const noexcept
 {
     return status_.load(std::memory_order_relaxed);
 }
 
-// uses-cert: stamp GOLD 26CA-75D4-F088-4AB9
+// uses-cert: stamp GOLD C95A-2EFE-6CB9-F7BC
 void BtStatusCell::reportFirmware(std::string_view version)
 {
     const std::scoped_lock guard{lock_};
     firmware_ = version;
 }
 
-// uses-cert: stamp GOLD FF0F-5B68-7D08-2A6D
+// uses-cert: stamp GOLD 8C69-0875-8E5C-526C
 std::string BtStatusCell::firmware() const
 {
     const std::scoped_lock guard{lock_};
     return firmware_;
 }
 
-// uses-cert: stamp GOLD 1BB2-48E3-5628-D1C8
+// uses-cert: stamp GOLD 7B24-5F2A-BA47-D040
 void BtStatusCell::reportProfileRead(std::string_view value)
 {
     const std::scoped_lock guard{lock_};
     profileRead_ = value;
 }
 
-// uses-cert: stamp GOLD E80F-EE4A-13B5-D0F4
+// uses-cert: stamp GOLD 1864-0149-23B0-D365
 std::string BtStatusCell::profileRead() const
 {
     const std::scoped_lock guard{lock_};
     return profileRead_;
 }
 
-// uses-cert: stamp GOLD A526-387D-4795-2DA3
+// uses-cert: stamp GOLD 602E-3B3B-B241-37CB
 void BtStatusCell::reportProfileBefore(std::string_view value)
 {
     const std::scoped_lock guard{lock_};
     profileBefore_ = value;
 }
 
-// uses-cert: stamp GOLD 9C51-58B5-3DBC-E607
+// uses-cert: stamp GOLD 739D-878C-C818-174E
 std::string BtStatusCell::profileBefore() const
 {
     const std::scoped_lock guard{lock_};
     return profileBefore_;
 }
 
-// uses-cert: stamp GOLD 3CB0-7237-48EE-ED02
+// uses-cert: stamp GOLD 8F86-2045-8BBC-86E0
 void BtStatusCell::reportStream(const BtStreamReport& stream)
 {
     const std::scoped_lock guard{lock_};
     stream_ = stream;
 }
 
-// uses-cert: stamp GOLD 48F1-3741-D393-BCF0
+// uses-cert: stamp GOLD 9CDF-F550-586A-D88E
 BtStreamReport BtStatusCell::stream() const
 {
     const std::scoped_lock guard{lock_};
     return stream_;
 }
 
-// uses-cert: stamp GOLD 6CE9-C5E0-DCEA-EDC1
+// uses-cert: stamp GOLD A356-0ADB-CC52-F499
 BtStatus BtStatusCell::verdict() const noexcept
 {
     const BtStatus failure = failure_.load(std::memory_order_relaxed);

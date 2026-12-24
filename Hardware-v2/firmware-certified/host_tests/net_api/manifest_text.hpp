@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6ACC-ECAF-9ABC-1359
+// uses-cert: stamp-file GOLD 2449-52C1-E662-DF5B
 /// @file
 /// A release manifest as JSON text, member by member.
 #pragma once
@@ -15,14 +15,14 @@ namespace api_test {
 using Members = std::map<std::string, std::string>;
 
 /// The text as a JSON string.
-// uses-cert: stamp GOLD 8D32-4087-1EB5-0F47
+// uses-cert: stamp GOLD 118B-F707-F7B1-52B3
 inline std::string jsonText(std::string_view text)
 {
     return "\"" + std::string(text) + "\"";
 }
 
 /// The members of a good manifest.
-// uses-cert: stamp GOLD 9A55-DE8F-9F19-7032
+// uses-cert: stamp GOLD EA01-6742-73E2-E991
 inline Members goodMembers()
 {
     return {{"schema", "1"},
@@ -37,7 +37,7 @@ inline Members goodMembers()
 }
 
 /// The JSON object of the members.
-// uses-cert: stamp GOLD CA66-3FA7-7CF0-AC8E
+// uses-cert: stamp GOLD 6594-0548-FC3E-7C8A
 inline std::string bodyOf(const Members& members)
 {
     std::string body = "{";

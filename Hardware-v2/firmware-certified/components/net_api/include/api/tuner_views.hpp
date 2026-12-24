@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0A33-84C2-CAF1-550D
+// uses-cert: stamp-file GOLD 4CF8-E73A-254C-0789
 /// @file
 /// The tuner as the HTTP layer sees it. The owners of the domain map their
 /// state into these values when the application is composed.
@@ -21,7 +21,7 @@ namespace api {
 enum class TunerBand { Fm, Dab };
 
 /// Title and artist of what is on air; an empty text is not sent.
-// uses-cert: stamp GOLD 6E66-868A-3EB1-6220
+// uses-cert: stamp GOLD 94E5-240B-5347-8506
 struct ItemTagsView {
     /// Title of the item.
     UiText title;
@@ -30,7 +30,7 @@ struct ItemTagsView {
 };
 
 /// What the tuner measures on the FM frequency.
-// uses-cert: stamp GOLD B9DE-B468-7AA0-9DB4
+// uses-cert: stamp GOLD 56BF-53AD-4D0C-DD1B
 struct FmSignalView {
     /// Tuned frequency in kHz. The app requires it.
     std::uint32_t frequencyKhz = 0;
@@ -45,7 +45,7 @@ struct FmSignalView {
 };
 
 /// What the RDS of the FM station says. Empty values are not sent.
-// uses-cert: stamp GOLD A546-E87C-A9BF-E8D0
+// uses-cert: stamp GOLD 91C8-2180-B9F7-4364
 struct FmRdsView {
     /// Programme service name.
     std::string stationName;
@@ -64,7 +64,7 @@ struct FmRdsView {
 };
 
 /// The FM part of the status.
-// uses-cert: stamp GOLD 2575-5DA5-BE9C-D830
+// uses-cert: stamp GOLD CA4A-143E-075F-4D1E
 struct FmPartView {
     /// Measures of the radio signal.
     FmSignalView signal;
@@ -73,7 +73,7 @@ struct FmPartView {
 };
 
 /// What the tuner measures on the DAB ensemble.
-// uses-cert: stamp GOLD 38C7-542B-D9E2-81F6
+// uses-cert: stamp GOLD AA49-4531-DF8E-523E
 struct DabSignalView {
     /// Band III ensemble index.
     std::uint8_t freqIndex = 0;
@@ -86,7 +86,7 @@ struct DabSignalView {
 };
 
 /// The DAB service being played. Empty values are not sent.
-// uses-cert: stamp GOLD E416-92D5-DB37-5CD1
+// uses-cert: stamp GOLD 80B9-79BD-73D4-E370
 struct DabProgrammeView {
     /// Identifier of the service.
     std::optional<std::uint32_t> serviceId;
@@ -101,7 +101,7 @@ struct DabProgrammeView {
 };
 
 /// The DAB part of the status.
-// uses-cert: stamp GOLD A47E-7B02-2C19-F150
+// uses-cert: stamp GOLD 68C7-386D-9F9C-CBA7
 struct DabPartView {
     /// Measures of the radio signal.
     DabSignalView signal;
@@ -110,7 +110,7 @@ struct DabPartView {
 };
 
 /// Snapshot of the tuner. Only the part of its band is sent.
-// uses-cert: stamp GOLD 66FE-3142-BBDD-838D
+// uses-cert: stamp GOLD 334A-2087-9DC3-0E60
 struct TunerStatusView {
     /// The tuner chip has started.
     bool booted = false;
@@ -127,7 +127,7 @@ struct TunerStatusView {
 };
 
 /// One programme of the DAB ensemble.
-// uses-cert: stamp GOLD F970-5AF1-9B9D-1ABA
+// uses-cert: stamp GOLD 120F-8F26-BB9A-7440
 struct DabServiceView {
     /// Identifier of the service.
     std::uint32_t serviceId = 0;
@@ -138,7 +138,7 @@ struct DabServiceView {
 };
 
 /// Body of a tune request; only the field of its band is meaningful.
-// uses-cert: stamp GOLD 0D82-6909-F5C2-D6C8
+// uses-cert: stamp GOLD E828-ADDD-458C-0EAE
 struct TuneRequest {
     /// Band to tune.
     TunerBand band = TunerBand::Fm;
@@ -151,7 +151,7 @@ struct TuneRequest {
 };
 
 /// Body of a play request.
-// uses-cert: stamp GOLD 8372-2DA5-13FA-8BAA
+// uses-cert: stamp GOLD 980D-2F4F-E023-F408
 struct PlayRequest {
     /// DAB service to play.
     std::uint32_t serviceId = 0;

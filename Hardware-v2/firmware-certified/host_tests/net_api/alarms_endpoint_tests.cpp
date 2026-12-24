@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 00CA-1F74-639A-D338
+// uses-cert: stamp-file GOLD 4A22-1124-FB0F-9FDF
 /// @file
 /// GET and PUT /api/alarms of the release without alarms.
 
@@ -19,7 +19,7 @@ using boot::HttpMethod;
 using boot::HttpStatus;
 
 /// A UTC instant and the answer of the GET at it.
-// uses-cert: stamp GOLD DE84-1511-6B01-C9D2
+// uses-cert: stamp GOLD FACC-D507-BC1D-AE5C
 struct Reading {
     std::int64_t utc;
     const char* body;
@@ -39,7 +39,7 @@ constexpr char kUnknownTime[] =
     R"({"time_valid":false,"local_time":"","alarms":[]})";
 
 /// The two endpoints over their fakes.
-// uses-cert: stamp GOLD A5FF-2EC4-2222-576E
+// uses-cert: stamp GOLD 6DDD-23AD-D1DF-BDA5
 struct Rig {
     api_test::FakeClockView clock;
     api_test::FakeClock uptime;
@@ -47,7 +47,7 @@ struct Rig {
     api::AlarmsPlaceholderEndpoint table{clock, uptime, gate};
     api::AlarmsRefusalEndpoint replace{gate};
 
-    // uses-cert: stamp GOLD D0D9-F1AA-EDC0-6495
+    // uses-cert: stamp GOLD D6DE-5A53-1C32-3DDD
     boot::HttpResponse get()
     {
         return table.handle(requestOf(HttpMethod::Get));
@@ -56,7 +56,7 @@ struct Rig {
 
 }  // namespace
 
-// uses-cert: stamp GOLD E444-E9AC-6E1A-CF09
+// uses-cert: stamp GOLD D5F6-6F34-AAFE-7D48
 TEST(AlarmsPlaceholder, AValidClockGivesTheRomeMinuteAndNoAlarm)
 {
     Rig rig;
@@ -71,7 +71,7 @@ TEST(AlarmsPlaceholder, AValidClockGivesTheRomeMinuteAndNoAlarm)
     EXPECT_EQ(rig.gate.asked, commands::CommandId::TimerRead);
 }
 
-// uses-cert: stamp GOLD 9D18-3B83-7B2D-20BB
+// uses-cert: stamp GOLD 7991-DD86-591D-617F
 TEST(AlarmsPlaceholder, AnUnknownTimeIsInvalidAndEmpty)
 {
     Rig rig;
@@ -79,7 +79,7 @@ TEST(AlarmsPlaceholder, AnUnknownTimeIsInvalidAndEmpty)
     EXPECT_EQ(rig.get().body, kUnknownTime);
 }
 
-// uses-cert: stamp GOLD B0BD-08AA-2D1A-799D
+// uses-cert: stamp GOLD 1B65-F68B-5DB0-83C0
 TEST(AlarmsRefusal, APutIsNotAvailableAndTheTableStaysEmpty)
 {
     Rig rig;
@@ -93,7 +93,7 @@ TEST(AlarmsRefusal, APutIsNotAvailableAndTheTableStaysEmpty)
     EXPECT_EQ(rig.get().body, kUnknownTime);
 }
 
-// uses-cert: stamp GOLD 873A-2043-8DB3-E0FF
+// uses-cert: stamp GOLD 358D-E8E5-52C6-A1F1
 TEST(AlarmsEndpoints, ARefusedCommandAndOtherMethodsAreTurnedAway)
 {
     Rig rig;

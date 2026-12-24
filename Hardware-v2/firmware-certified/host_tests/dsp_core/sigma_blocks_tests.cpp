@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A6A2-45D7-6EF4-1EC0
+// uses-cert: stamp-file GOLD 4A6E-1A8B-ECF2-282F
 /// @file
 /// Tests of the split of a transfer into blocks and safeload groups.
 
@@ -13,7 +13,7 @@ namespace dsp::test {
 namespace {
 
 /// The expected shape of one block.
-// uses-cert: stamp GOLD 33B4-B268-E520-FFD1
+// uses-cert: stamp GOLD 1B39-B77B-F270-B52D
 struct Shape {
     std::uint16_t address;
     std::size_t offset;
@@ -21,7 +21,7 @@ struct Shape {
     bool operator==(const Shape&) const = default;
 };
 
-// uses-cert: stamp GOLD 4029-548D-A56A-A414
+// uses-cert: stamp GOLD 5343-6EAA-AE9B-D12C
 std::vector<Shape> shapes(const std::vector<BusBlock>& blocks)
 {
     std::vector<Shape> out;
@@ -32,26 +32,26 @@ std::vector<Shape> shapes(const std::vector<BusBlock>& blocks)
     return out;
 }
 
-// uses-cert: stamp GOLD 4D35-08C3-D73D-D677
+// uses-cert: stamp GOLD BEF9-4851-C409-62C6
 std::vector<Shape> blocks(std::uint16_t address, std::size_t size)
 {
     return shapes(blocksOf(AdauAddress{address}, ByteCount{size}));
 }
 
-// uses-cert: stamp GOLD 2281-3ABC-ACEE-D322
+// uses-cert: stamp GOLD F5C0-D9DE-E939-6273
 std::vector<Shape> groups(std::uint16_t address, std::size_t size)
 {
     return shapes(safeloadGroupsOf(AdauAddress{address}, ByteCount{size}));
 }
 
-// uses-cert: stamp GOLD A9E9-8181-2D5F-2F17
+// uses-cert: stamp GOLD C0AB-6DB8-A0CC-5201
 TEST(SigmaBlocks, KeepsOneLargestBlockWhole)
 {
     const std::vector<Shape> one{{kSigmaDm1Address, 0, kSigmaOneBlock}};
     EXPECT_EQ(blocks(kSigmaDm1Address, kSigmaOneBlock), one);
 }
 
-// uses-cert: stamp GOLD 4173-044B-CFDF-9D11
+// uses-cert: stamp GOLD D77D-DD45-A0AC-6F00
 TEST(SigmaBlocks, AdvancesByMemoryWords)
 {
     const std::vector<Shape> two{
@@ -61,7 +61,7 @@ TEST(SigmaBlocks, AdvancesByMemoryWords)
     EXPECT_EQ(blocks(kSigmaDm1Address, kSigmaBlockAndWord), two);
 }
 
-// uses-cert: stamp GOLD 6AC2-59D3-83F9-307F
+// uses-cert: stamp GOLD 08AB-6932-B551-7404
 TEST(SigmaBlocks, AdvancesByRegisters)
 {
     const std::vector<Shape> two{
@@ -70,7 +70,7 @@ TEST(SigmaBlocks, AdvancesByRegisters)
     EXPECT_EQ(blocks(kPllCtrl0Address, kSigmaBlockAndRegister), two);
 }
 
-// uses-cert: stamp GOLD 73C1-B81F-46BA-7A3F
+// uses-cert: stamp GOLD B75A-8593-746D-5FC8
 TEST(SigmaBlocks, GroupsASafeloadByFiveWords)
 {
     const std::vector<Shape> three{

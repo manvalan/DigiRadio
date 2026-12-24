@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B476-5555-DF34-6D87
+// uses-cert: stamp-file GOLD F88F-8168-7AEC-17C9
 /// @file
 /// One period of the DSP task: the service step, the mailbox and the
 /// published status.
@@ -25,7 +25,7 @@ namespace dsp {
 
 /// What acts on the sound of the running program. All of them must outlive
 /// the tick.
-// uses-cert: stamp GOLD EEB1-FED1-8E04-8F5B
+// uses-cert: stamp GOLD 0C49-6DB7-DE56-2E2B
 struct SoundPorts {
     /// Enhancement and dynamics commands.
     SoundControls& sound;
@@ -36,7 +36,7 @@ struct SoundPorts {
 };
 
 /// Those that put another program on the chip. Both must outlive the tick.
-// uses-cert: stamp GOLD 7C45-0AAD-9AE6-43BF
+// uses-cert: stamp GOLD 434D-7131-5ADC-82BD
 struct ChipSharers {
     /// Whether the cells of the firmware's program are on the chip.
     const IProgramOrigin& origin;
@@ -45,7 +45,7 @@ struct ChipSharers {
 };
 
 /// What the tick uses. All of them must outlive it.
-// uses-cert: stamp GOLD 6C2C-2F4E-3976-65A9
+// uses-cert: stamp GOLD CA1E-421A-0A26-5A47
 struct DspTaskPorts {
     /// Brings the chip up and tells where it stands.
     DspService& service;
@@ -64,12 +64,12 @@ struct DspTaskPorts {
 };
 
 /// Runs in the task that owns the SPI bus, every kDspServicePeriod.
-// uses-cert: stamp GOLD 1E4F-E99E-7614-E7BD
+// uses-cert: stamp GOLD 1467-2361-ECED-051D
 class DspTaskTick {
 public:
     /// Touches nothing until the first tick. The sweeper must outlive the
     /// tick.
-    // uses-cert: stamp GOLD ED76-CE1C-7536-55F1
+    // uses-cert: stamp GOLD 2410-F378-D17B-B3BD
     DspTaskTick(DspTaskPorts ports, MeterSweeper& meters) noexcept
         : ports_(ports), meters_(meters) {}
 

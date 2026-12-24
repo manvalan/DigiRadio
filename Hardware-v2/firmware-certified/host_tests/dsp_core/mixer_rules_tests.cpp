@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ED85-292D-B469-532B
+// uses-cert: stamp-file GOLD B832-71A7-15CB-5764
 /// @file
 /// Host tests of the rules of the mixer and of its names.
 
@@ -21,7 +21,7 @@ using dsp::MuteState;
 namespace mix = dsp::mixer;
 
 /// What the rules of program v5.1 make of those changes to that state.
-// uses-cert: stamp GOLD 48F3-98AC-395C-8FFF
+// uses-cert: stamp GOLD B1F1-21E4-A57A-A29F
 std::expected<dsp::MixerOutcome, MixerRefusal> applied(
     const dsp::MixerState& state, const std::vector<MixerChange>& changes)
 {
@@ -30,7 +30,7 @@ std::expected<dsp::MixerOutcome, MixerRefusal> applied(
 }
 
 /// The refusal of those changes to the usual state.
-// uses-cert: stamp GOLD 83AC-E164-4A3F-EF6B
+// uses-cert: stamp GOLD 2961-FED4-89E8-92D2
 MixerRefusal refusalOf(const std::vector<MixerChange>& changes)
 {
     return applied(dsp::test::usualState(), changes).error();
@@ -38,7 +38,7 @@ MixerRefusal refusalOf(const std::vector<MixerChange>& changes)
 
 /// The only action of an outcome, if it is of that kind.
 template <typename Action>
-// uses-cert: stamp GOLD CAC0-9191-4C88-8E7B
+// uses-cert: stamp GOLD 29F1-E412-B5AB-EC44
 const Action* onlyAction(const dsp::MixerOutcome& outcome)
 {
     return outcome.actions.size() == 1
@@ -47,7 +47,7 @@ const Action* onlyAction(const dsp::MixerOutcome& outcome)
 }
 
 /// The usual state with the input muted.
-// uses-cert: stamp GOLD 3848-4734-CD52-C922
+// uses-cert: stamp GOLD 9103-E074-96B8-3386
 dsp::MixerState withMuted(MixerInput input)
 {
     const auto done = applied(dsp::test::usualState(),
@@ -58,7 +58,7 @@ dsp::MixerState withMuted(MixerInput input)
 }  // namespace
 
 /// The level of any input is its trim, listened or not.
-// uses-cert: stamp GOLD F61B-6E41-974B-A7CF
+// uses-cert: stamp GOLD D850-DEFA-62FD-6E05
 TEST(MixerRules, InputLevelIsATrim)
 {
     const auto done = applied(dsp::test::usualState(),
@@ -73,7 +73,7 @@ TEST(MixerRules, InputLevelIsATrim)
 }
 
 /// Muting the listened input closes the source; unmuting opens it.
-// uses-cert: stamp GOLD A1F3-B1FD-4D80-74C1
+// uses-cert: stamp GOLD 3B46-E487-D45D-22CF
 TEST(MixerRules, MuteOfTheListenedInputIsTheSourceMute)
 {
     const auto muted = applied(dsp::test::usualState(),
@@ -87,7 +87,7 @@ TEST(MixerRules, MuteOfTheListenedInputIsTheSourceMute)
 }
 
 /// What a strip already has is asked for nothing.
-// uses-cert: stamp GOLD E751-F3D1-3E1D-37EA
+// uses-cert: stamp GOLD F3B6-659D-AD20-0156
 TEST(MixerRules, TheValueAStripAlreadyHasGivesNoAction)
 {
     const auto done = applied(dsp::test::usualState(),
@@ -102,7 +102,7 @@ TEST(MixerRules, TheValueAStripAlreadyHasGivesNoAction)
 }
 
 /// The mute of another input is only remembered.
-// uses-cert: stamp GOLD 1925-2DFD-3957-1FA7
+// uses-cert: stamp GOLD 8F58-D319-F449-575B
 TEST(MixerRules, MuteOfAnotherInputTouchesNothing)
 {
     const auto done = applied(dsp::test::usualState(),
@@ -114,7 +114,7 @@ TEST(MixerRules, MuteOfAnotherInputTouchesNothing)
 }
 
 /// A muted input that becomes the listened one stays silent.
-// uses-cert: stamp GOLD B810-6B5B-4DE8-8C6A
+// uses-cert: stamp GOLD 1071-41B8-7A44-9504
 TEST(MixerRules, ListeningToAMutedInputKeepsTheSourceClosed)
 {
     const auto done = dsp::afterListenedChanged(
@@ -127,7 +127,7 @@ TEST(MixerRules, ListeningToAMutedInputKeepsTheSourceClosed)
 }
 
 /// The speaker level is the master volume.
-// uses-cert: stamp GOLD B3C1-2FBF-D1D4-A792
+// uses-cert: stamp GOLD C650-055C-1993-4E72
 TEST(MixerRules, SpeakerLevelIsTheVolume)
 {
     const auto done = applied(dsp::test::usualState(),
@@ -142,7 +142,7 @@ TEST(MixerRules, SpeakerLevelIsTheVolume)
 }
 
 /// The speaker mute is the output mute.
-// uses-cert: stamp GOLD 8CC9-08B7-6F06-4ACC
+// uses-cert: stamp GOLD 2228-A45B-F91A-845F
 TEST(MixerRules, SpeakerMuteIsTheOutputMute)
 {
     const auto done = applied(dsp::test::usualState(),
@@ -154,7 +154,7 @@ TEST(MixerRules, SpeakerMuteIsTheOutputMute)
 }
 
 /// The line outputs have no level and no mute.
-// uses-cert: stamp GOLD CBE6-3BA3-999D-D777
+// uses-cert: stamp GOLD 697A-C987-A691-A79B
 TEST(MixerRules, LineOutputsAreRefused)
 {
     for (const auto line : {MixerOutput::Toslink, MixerOutput::Esp32}) {
@@ -167,7 +167,7 @@ TEST(MixerRules, LineOutputsAreRefused)
 }
 
 /// There is no command for a line output, whatever a table says.
-// uses-cert: stamp GOLD 766B-25A5-D68B-36CD
+// uses-cert: stamp GOLD 5632-93B5-D782-764C
 TEST(MixerRules, NeverPretendsToMoveALineOutput)
 {
     auto capabilities = dsp::kProgramV51Mixer;
@@ -183,7 +183,7 @@ TEST(MixerRules, NeverPretendsToMoveALineOutput)
 }
 
 /// An input that cannot be muted is not.
-// uses-cert: stamp GOLD 20CA-5E13-05EE-D138
+// uses-cert: stamp GOLD 85FF-0F9B-89D1-7F05
 TEST(MixerRules, RefusesAMuteTheTableDoesNotHave)
 {
     auto capabilities = dsp::kProgramV51Mixer;
@@ -196,7 +196,7 @@ TEST(MixerRules, RefusesAMuteTheTableDoesNotHave)
 }
 
 /// Levels outside the span of the strip are refused.
-// uses-cert: stamp GOLD 0648-CDB8-6EDD-F43A
+// uses-cert: stamp GOLD 40A5-3E42-D806-4075
 TEST(MixerRules, RefusesLevelsOutOfRange)
 {
     for (const auto level :
@@ -210,7 +210,7 @@ TEST(MixerRules, RefusesLevelsOutOfRange)
 }
 
 /// Several changes are carried out in the order given.
-// uses-cert: stamp GOLD D8EE-57D4-62F1-C292
+// uses-cert: stamp GOLD CE00-9DB6-DC60-A593
 TEST(MixerRules, KeepsTheOrderOfTheActions)
 {
     const auto done = applied(dsp::test::usualState(),
@@ -225,7 +225,7 @@ TEST(MixerRules, KeepsTheOrderOfTheActions)
 }
 
 /// One refused change refuses the whole list: no state, no action.
-// uses-cert: stamp GOLD 1401-5795-D887-3B4D
+// uses-cert: stamp GOLD 86FB-646B-1EE1-AD92
 TEST(MixerRules, AllOrNothing)
 {
     const auto done = applied(dsp::test::usualState(),
@@ -236,7 +236,7 @@ TEST(MixerRules, AllOrNothing)
 }
 
 /// The names of the refusals in the JSON of the app.
-// uses-cert: stamp GOLD B66A-E826-11D2-5819
+// uses-cert: stamp GOLD 28B8-FF68-62C9-D144
 TEST(MixerNames, Refusals)
 {
     EXPECT_EQ(dsp::nameOf(MixerRefusal::FixedLevel), "fixed_level");
@@ -247,7 +247,7 @@ TEST(MixerNames, Refusals)
 }
 
 /// The names of the strips and of what they can do.
-// uses-cert: stamp GOLD D541-C0E7-8A99-AF6D
+// uses-cert: stamp GOLD C944-E20D-8A9F-9A5D
 TEST(MixerNames, StripsAndKinds)
 {
     EXPECT_EQ(dsp::nameOf(MixerInput::Radio), "radio");

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5319-B899-553C-FF68
+// uses-cert: stamp-file GOLD 4E3F-ABD4-BFA6-2D0C
 /// @file
 /// Task seam that creates the task on one core. Compiled for the target only.
 #pragma once
@@ -9,11 +9,11 @@
 namespace dsp_shell {
 
 /// Like boot_shell::IdfTaskApi, with the task bound to the given core.
-// uses-cert: stamp GOLD 4DA1-25B0-18E9-BAD7
+// uses-cert: stamp GOLD 071C-A039-F80D-AB19
 class PinnedTaskApi final : public boot_shell::IEspTaskApi {
 public:
     /// Every task started through this object runs on that core.
-    // uses-cert: stamp GOLD 2130-82CF-659A-922B
+    // uses-cert: stamp GOLD BFAF-CB94-A641-C277
     explicit PinnedTaskApi(core::CpuCore cpu) noexcept : cpu_(cpu) {}
 
     /// Starts a task described by the spec; its stack is in bytes.

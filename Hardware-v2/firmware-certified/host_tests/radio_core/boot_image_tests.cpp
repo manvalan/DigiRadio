@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CE45-5B45-0C19-4A82
+// uses-cert: stamp-file GOLD 4D64-C6DD-2C7C-6C1C
 /// @file
 /// Host tests of the image check that precedes a boot.
 
@@ -9,7 +9,7 @@
 namespace {
 
 /// Expects the boot to fail this way without touching the chip.
-// uses-cert: stamp GOLD 5F8C-94D5-D53E-1346
+// uses-cert: stamp GOLD D8E1-84C0-55B5-E903
 void expectUntouched(radio_test::LoaderRig& rig, radio::RadioError error)
 {
     const auto result = rig.loader.boot(radio::Band::Fm);
@@ -22,7 +22,7 @@ void expectUntouched(radio_test::LoaderRig& rig, radio::RadioError error)
 }  // namespace
 
 /// An empty application image is missing.
-// uses-cert: stamp GOLD 9173-0C85-550A-6D11
+// uses-cert: stamp GOLD 1E02-3CAA-D7DA-549A
 TEST(BootImages, MissingApplicationTouchesNothing)
 {
     radio_test::LoaderRig rig;
@@ -31,7 +31,7 @@ TEST(BootImages, MissingApplicationTouchesNothing)
 }
 
 /// A patch with the wrong CRC is corrupt.
-// uses-cert: stamp GOLD C003-90B3-342B-01F0
+// uses-cert: stamp GOLD 05EF-6003-6A7F-3987
 TEST(BootImages, CorruptPatchTouchesNothing)
 {
     radio_test::LoaderRig rig;
@@ -40,7 +40,7 @@ TEST(BootImages, CorruptPatchTouchesNothing)
 }
 
 /// An application with the wrong CRC is corrupt.
-// uses-cert: stamp GOLD 0BF4-4356-4A5B-865C
+// uses-cert: stamp GOLD 1CA4-014B-7A22-25B0
 TEST(BootImages, CorruptApplicationTouchesNothing)
 {
     radio_test::LoaderRig rig;

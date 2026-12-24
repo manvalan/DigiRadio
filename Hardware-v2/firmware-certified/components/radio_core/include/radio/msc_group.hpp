@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 807D-5414-93DE-B309
+// uses-cert: stamp-file GOLD 94CC-3DA5-4959-2A64
 /// @file
 /// One MSC data group that carries a segment of a MOT object.
 #pragma once
@@ -21,7 +21,7 @@ enum class MotGroupType : std::uint8_t { Header = 3, Body = 4 };
 enum class SegmentEnd : std::uint8_t { More, Last };
 
 /// Segments an object may have.
-// uses-cert: stamp GOLD 19E4-16CB-CE4B-C921
+// uses-cert: stamp GOLD AB4C-FFD5-1527-30AF
 struct SegmentNumberRange {
     /// The first segment.
     static constexpr std::uint16_t kMin = 0;
@@ -33,7 +33,7 @@ struct SegmentNumberRange {
 using SegmentNumber = core::Bounded<std::uint16_t, SegmentNumberRange>;
 
 /// Tag of the TransportId of a MOT object.
-// uses-cert: stamp GOLD 596F-B693-F988-CEA7
+// uses-cert: stamp GOLD 1B16-C1A2-33B5-DEE2
 struct TransportIdTag {
     using Rep = std::uint16_t;
 };
@@ -43,7 +43,7 @@ using TransportId = core::Id<TransportIdTag>;
 
 /// A sound data group. The segment points into the bytes it was read from
 /// and has neither the segmentation header nor the CRC.
-// uses-cert: stamp GOLD F7D2-75CA-5F79-DE1C
+// uses-cert: stamp GOLD DB94-7E11-9B35-CF17
 struct MscGroup {
     /// Header or body of the object.
     MotGroupType type{MotGroupType::Body};

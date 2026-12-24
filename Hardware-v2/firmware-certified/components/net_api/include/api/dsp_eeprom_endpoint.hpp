@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F072-FF6A-F1C1-92DD
+// uses-cert: stamp-file GOLD 668A-5549-17C3-F3DD
 /// @file
 /// The endpoint of the self boot EEPROM of the DSP.
 #pragma once
@@ -14,12 +14,12 @@ namespace api {
 
 /// GET answers what is known and changes nothing; POST asks for one read,
 /// with the token the dispatcher gives for that command over HTTP.
-// uses-cert: stamp GOLD FDF7-A264-6B0C-CB6C
+// uses-cert: stamp GOLD 07E7-29E6-90EE-699A
 class DspEepromEndpoint final : public boot::IEndpoint {
 public:
     /// Uses the port, the gate and the dispatcher, which must outlive the
     /// endpoint.
-    // uses-cert: stamp GOLD C37E-5D14-F2FD-285A
+    // uses-cert: stamp GOLD CFDF-61A1-FA9F-FAC7
     DspEepromEndpoint(IU14Control& eeprom, const ICommandGate& gate,
         const commands::CommandDispatcher& dispatcher) noexcept
         : eeprom_(eeprom), gate_(gate), dispatcher_(dispatcher) {}

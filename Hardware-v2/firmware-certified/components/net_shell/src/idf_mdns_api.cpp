@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 190E-4AA6-BC80-CC0D
+// uses-cert: stamp-file GOLD 8329-4952-2917-BEBE
 /// @file
 /// ESP-IDF forwarders of the mDNS seam.
 
@@ -11,20 +11,20 @@
 
 namespace net_shell {
 
-// uses-cert: stamp GOLD 1D90-0F74-7CA4-A43C
+// uses-cert: stamp GOLD 978C-E818-7E0C-1A09
 boot_shell::EspResult<void> IdfMdnsApi::init()
 {
     return boot_shell::statusOf(mdns_init());
 }
 
-// uses-cert: stamp GOLD 9F7B-F244-BFB1-53E4
+// uses-cert: stamp GOLD 61BB-FBE2-1254-4DF4
 boot_shell::EspResult<void> IdfMdnsApi::setHostname(
     const std::string& hostname)
 {
     return boot_shell::statusOf(mdns_hostname_set(hostname.c_str()));
 }
 
-// uses-cert: stamp GOLD 5ED0-349D-000A-B679
+// uses-cert: stamp GOLD FA83-F849-E34C-146A
 boot_shell::EspResult<void> IdfMdnsApi::addService(const MdnsService& service)
 {
     return boot_shell::statusOf(

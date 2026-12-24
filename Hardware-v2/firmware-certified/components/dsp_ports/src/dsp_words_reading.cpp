@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A49F-F0C9-75C0-671B
+// uses-cert: stamp-file GOLD E274-76E1-2A85-CBC7
 /// @file
 /// The detail of a reading of the DSP, with the words of the chip.
 
@@ -21,7 +21,7 @@ using WordText = std::array<char, kDspWordTextSize>;
 
 /// One word as it is told.
 template <class Word>
-// uses-cert: stamp GOLD 7931-4C92-9A15-A343
+// uses-cert: stamp GOLD 0A32-9019-E50B-8DC4
 WordText textOf(const std::optional<Word>& word)
 {
     WordText text{};
@@ -35,7 +35,7 @@ WordText textOf(const std::optional<Word>& word)
 }
 
 /// True for a failure that the words of the chip help to explain.
-// uses-cert: stamp GOLD 8CA7-76E0-539D-23E5
+// uses-cert: stamp GOLD 2AA4-1091-BDD6-BEA0
 bool toldByWords(const DspVerdict& verdict)
 {
     return verdict.cause == dsp::DspError::CoreNotRunning
@@ -44,7 +44,7 @@ bool toldByWords(const DspVerdict& verdict)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 8DAF-F499-A734-AB2D
+// uses-cert: stamp GOLD 29C2-9EBA-0132-ECE3
 DspDetail detailOf(const DspVerdict& verdict, const dsp::ChipWords& words)
 {
     DspDetail text{};

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4AA8-644C-5585-B295
+// uses-cert: stamp-file GOLD 1D82-416A-5034-716F
 /// @file
 /// The running image as its ESP-IDF app descriptor describes it.
 
@@ -11,7 +11,7 @@
 
 namespace composition {
 
-// uses-cert: stamp GOLD 374E-C821-316C-626D
+// uses-cert: stamp GOLD 432A-A79B-CCD0-3B5B
 boot::ImageIdentity readRunningImage()
 {
     const esp_app_desc_t* description = esp_app_get_description();

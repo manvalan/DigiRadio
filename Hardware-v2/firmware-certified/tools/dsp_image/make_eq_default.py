@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD F2F4-801E-CC45-F895
+# uses-cert: stamp-file GOLD D767-E78F-B8EB-83CE
 """Writes the C++ header of the sound of the DSP program, as downloaded,
 from the PARAM header of the SigmaStudio+ export.
 
@@ -30,7 +30,7 @@ import generated_file  # noqa: E402
 import image_constants as const  # noqa: E402
 
 
-# uses-cert: stamp GOLD 1A09-F239-BDC2-3616
+# uses-cert: stamp GOLD 204E-B2AB-E7F3-336E
 def _words(defines, name):
     """Returns the 8.24 words of one cell or table of the export."""
     if name not in defines:
@@ -43,14 +43,14 @@ def _words(defines, name):
         for start in range(0, len(text), eq.WORD_HEX_DIGITS)]
 
 
-# uses-cert: stamp GOLD C605-37FE-69AB-501A
+# uses-cert: stamp GOLD AE0E-BF03-DA62-BFEE
 def _stage(defines, stage):
     """Returns the five coefficient words of one stage, signed."""
     names = [f"MOD_EQ_STAGE{stage}_{cell}_FIXPT" for cell in eq.STAGE_CELLS]
     return [eq_biquad.signed(_words(defines, name)[0]) for name in names]
 
 
-# uses-cert: stamp GOLD 3FB6-73F1-E96C-FE6D
+# uses-cert: stamp GOLD 5348-70AA-4AD6-FAEE
 def _fit(words, read, build):
     """Returns the values read from a stage, if they give it back."""
     coefficients = [word / (1 << eq.FRACTION_BITS) for word in words]
@@ -62,7 +62,7 @@ def _fit(words, read, build):
     return values
 
 
-# uses-cert: stamp GOLD 53D9-4DDE-03C4-4B07
+# uses-cert: stamp GOLD D9A7-B5A3-4C3F-313A
 def _filter(defines, stage, design):
     """Reads one stage as the designed filter, (read, build)."""
     words = _stage(defines, stage)
@@ -74,13 +74,13 @@ def _filter(defines, stage, design):
         ) from error
 
 
-# uses-cert: stamp GOLD 8331-89C9-FFAE-B1A0
+# uses-cert: stamp GOLD DB3D-9560-9C7D-F0F8
 def _print(value):
     """Formats one value of the header."""
     return eq.VALUE_FORMAT.format(value)
 
 
-# uses-cert: stamp GOLD 72EB-DD8E-8235-72E6
+# uses-cert: stamp GOLD 9FBE-7540-49ED-685E
 def _high_pass_text(defines):
     """Returns the lines of stage 0."""
     centre, quality = _filter(
@@ -89,7 +89,7 @@ def _high_pass_text(defines):
         centre=_print(centre), quality=_print(quality))
 
 
-# uses-cert: stamp GOLD 403B-5C5C-1836-B310
+# uses-cert: stamp GOLD 055E-FB07-CFD2-D3C6
 def _peak_text(defines, stage):
     """Returns the lines of one peaking stage."""
     centre, quality, gain = _filter(
@@ -98,7 +98,7 @@ def _peak_text(defines, stage):
         centre=_print(centre), quality=_print(quality), gain=_print(gain))
 
 
-# uses-cert: stamp GOLD 3A6E-6EEB-13BD-3ACE
+# uses-cert: stamp GOLD 189C-A9FE-0B85-D3CF
 def _peaks_text(defines):
     """Returns the array of the peaking stages."""
     body = "".join(
@@ -107,7 +107,7 @@ def _peaks_text(defines):
     return head + body + eq.PEAKS_TAIL
 
 
-# uses-cert: stamp GOLD 91AB-C57C-8259-067F
+# uses-cert: stamp GOLD ED9B-385C-3F08-FC30
 def _level(defines, names, neutral):
     """Level of an enhancement: neutral cells are 0, compiled ones 100."""
     found = [_words(defines, name) for name in names]
@@ -119,7 +119,7 @@ def _level(defines, names, neutral):
     return eq.COMPILED_LEVEL
 
 
-# uses-cert: stamp GOLD F1D1-3F57-1CF5-1BC0
+# uses-cert: stamp GOLD B9A9-D8C4-557C-DE04
 def build_header(text):
     """Returns the C++ header made from the text of the PARAM header."""
     defines = dict(re.findall(eq.FIXPT_PATTERN, text, flags=re.M))
@@ -130,7 +130,7 @@ def build_header(text):
             + _peaks_text(defines) + levels + eq.HEADER_TAIL)
 
 
-# uses-cert: stamp GOLD 56AE-63CC-9494-CA58
+# uses-cert: stamp GOLD B747-0691-B59A-D5CA
 def _options(argv):
     """Reads the command line."""
     parser = argparse.ArgumentParser(description="Build the EQ defaults.")
@@ -142,7 +142,7 @@ def _options(argv):
     return parser.parse_args(argv)
 
 
-# uses-cert: stamp GOLD 26D9-7974-FF46-66F5
+# uses-cert: stamp GOLD 737E-C1DB-2D92-2AF9
 def main(argv=None):
     """Writes the header; returns 1 on a bad export or a difference."""
     options = _options(argv)

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7DE8-2645-3EB3-598B
+// uses-cert: stamp-file GOLD 6FB6-C18C-4EA5-98E4
 /// @file
 /// Host tests of the signal port over the health of the radio.
 
@@ -11,17 +11,17 @@
 
 namespace {
 
-// uses-cert: stamp GOLD CA8E-9285-0EC4-FEF5
+// uses-cert: stamp GOLD 4EF4-9C3F-DBCB-A0D5
 struct Rig {
     radio_test::FakeRadioHealthSource source;
     radio_test::FakeAnalog analog;
     radio_api::SignalMeterAdapter adapter{source, analog};
 
-    // uses-cert: stamp GOLD EDCC-99DE-85C5-5E91
+    // uses-cert: stamp GOLD 454F-FAEA-B890-380F
     Rig() { source.value.chip.run = radio::ChipRun::Booted; }
 
     /// Puts an FM measure on air.
-    // uses-cert: stamp GOLD 1464-76B2-1133-D4CF
+    // uses-cert: stamp GOLD 355F-B2A7-50DD-631F
     void onFm(std::int8_t snr, std::int8_t rssi,
               radio::SignalValidity validity = radio::SignalValidity::Valid)
     {
@@ -33,7 +33,7 @@ struct Rig {
     }
 
     /// Puts a DAB measure on air.
-    // uses-cert: stamp GOLD 2A17-929E-8EA8-EE25
+    // uses-cert: stamp GOLD 9B12-FE1B-5976-8AD8
     void onDab(const radio_test::DabScoreCase& given)
     {
         source.value.chip.band = radio::Band::Dab;
@@ -45,7 +45,7 @@ struct Rig {
     }
 };
 
-// uses-cert: stamp GOLD 8E42-362D-9A3D-6042
+// uses-cert: stamp GOLD D522-4BBA-D197-E30C
 TEST(SignalMeterAdapter, ScoresTheEndsOfTheRangesOfFm)
 {
     Rig rig;
@@ -60,7 +60,7 @@ TEST(SignalMeterAdapter, ScoresTheEndsOfTheRangesOfFm)
     }
 }
 
-// uses-cert: stamp GOLD 02D1-426B-2012-5688
+// uses-cert: stamp GOLD 1ADE-6A25-809E-6846
 TEST(SignalMeterAdapter, CapsAnFmStationNotLocked)
 {
     Rig rig;
@@ -76,7 +76,7 @@ TEST(SignalMeterAdapter, CapsAnFmStationNotLocked)
     EXPECT_EQ(view->snr->value(), radio_test::kCappedSnr);
 }
 
-// uses-cert: stamp GOLD F336-9141-D7B5-2AD9
+// uses-cert: stamp GOLD E5D2-1464-6065-9EE4
 TEST(SignalMeterAdapter, GradesDabAtEveryFloor)
 {
     Rig rig;
@@ -91,7 +91,7 @@ TEST(SignalMeterAdapter, GradesDabAtEveryFloor)
     }
 }
 
-// uses-cert: stamp GOLD 1216-0576-11DD-173B
+// uses-cert: stamp GOLD 07B6-651F-6953-8E2D
 TEST(SignalMeterAdapter, ScoresNothingForDabNotAcquired)
 {
     Rig rig;
@@ -108,7 +108,7 @@ TEST(SignalMeterAdapter, ScoresNothingForDabNotAcquired)
     EXPECT_EQ(view->dab.fic, api::FicState::Unreadable);
 }
 
-// uses-cert: stamp GOLD 8F5A-8410-25F5-7803
+// uses-cert: stamp GOLD 5D0D-A8D2-8543-647F
 TEST(SignalMeterAdapter, SaysAnalogOff)
 {
     Rig rig;
@@ -117,7 +117,7 @@ TEST(SignalMeterAdapter, SaysAnalogOff)
     EXPECT_EQ(rig.adapter.quality().error(), api::PortFailure::AnalogOff);
 }
 
-// uses-cert: stamp GOLD E717-0703-4922-68FB
+// uses-cert: stamp GOLD BD62-BFE5-B7D8-FBD9
 TEST(SignalMeterAdapter, SaysNotBootedAndNoMeasure)
 {
     Rig rig;

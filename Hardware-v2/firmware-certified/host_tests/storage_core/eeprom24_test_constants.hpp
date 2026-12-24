@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A8A6-3318-7468-2BF7
+// uses-cert: stamp-file GOLD 26C2-3575-EEFC-668A
 /// @file
 /// Values that the EEPROM driver tests use. This file holds values only.
 #pragma once

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0589-AE7C-9C7D-7882
+// uses-cert: stamp-file GOLD AE84-00D7-87F4-1F63
 /// @file
 /// One period of the DSP task.
 
@@ -14,7 +14,7 @@ namespace dsp {
 namespace {
 
 /// Carries out each kind of command on the controls.
-// uses-cert: stamp GOLD 46F0-241B-B037-CF30
+// uses-cert: stamp GOLD 989F-65B1-DA84-EFD5
 struct CommandRunner {
     /// The controls of the running program.
     AudioControls& controls;
@@ -22,28 +22,28 @@ struct CommandRunner {
     SoundPorts sounds;
 
     /// Ramps the volume.
-    // uses-cert: stamp GOLD C49F-BD42-6374-6058
+    // uses-cert: stamp GOLD 62A0-A056-B07C-2F6C
     std::expected<void, DspError> operator()(const SetVolumeDb& wanted) const
     {
         return controls.setVolume(wanted.db);
     }
 
     /// Mutes.
-    // uses-cert: stamp GOLD FF70-DDC1-3871-785A
+    // uses-cert: stamp GOLD 8172-BC78-29C3-9C66
     std::expected<void, DspError> operator()(const Mute& /*wanted*/) const
     {
         return controls.mute();
     }
 
     /// Unmutes.
-    // uses-cert: stamp GOLD F100-B1EB-F032-4524
+    // uses-cert: stamp GOLD 7AAF-A8DC-84B2-AF62
     std::expected<void, DspError> operator()(const Unmute& /*wanted*/) const
     {
         return controls.unmute();
     }
 
     /// Routes the source, with no mute of its own.
-    // uses-cert: stamp GOLD DBDD-A96C-6C63-2E98
+    // uses-cert: stamp GOLD 4808-66F0-F7A6-EB1B
     std::expected<void, DspError> operator()(
         const SetSourceIndex& wanted) const
     {
@@ -51,28 +51,28 @@ struct CommandRunner {
     }
 
     /// Changes the sound.
-    // uses-cert: stamp GOLD AD67-8009-39AF-6240
+    // uses-cert: stamp GOLD 2974-AA12-2917-F397
     std::expected<void, DspError> operator()(const SoundCommand& wanted) const
     {
         return sounds.sound.run(wanted);
     }
 
     /// Changes a path.
-    // uses-cert: stamp GOLD 9AA0-3DB0-BB00-6304
+    // uses-cert: stamp GOLD EE5C-62D6-3A95-F9A9
     std::expected<void, DspError> operator()(const PathCommand& wanted) const
     {
         return sounds.paths.run(wanted);
     }
 
     /// Changes a group of the wanted sound.
-    // uses-cert: stamp GOLD 09A6-4B40-393A-3628
+    // uses-cert: stamp GOLD 918F-E068-1227-E3BA
     std::expected<void, DspError> operator()(const ChangeFeature& wanted) const
     {
         return sounds.features.change(wanted.change);
     }
 
     /// Makes an input sound its own way, one owner after the other.
-    // uses-cert: stamp GOLD 00AE-5A4F-4B31-C5AA
+    // uses-cert: stamp GOLD CDA4-2141-DD7C-8CB9
     std::expected<void, DspError> operator()(
         const ApplySourceSound& wanted) const
     {
@@ -90,7 +90,7 @@ struct CommandRunner {
 };
 
 /// What a command is told in a state that cannot serve it.
-// uses-cert: stamp GOLD C108-E784-A161-F332
+// uses-cert: stamp GOLD 5AD9-063D-BF5B-4FC7
 DspError refusalIn(DspState state)
 {
     if (state == DspState::AnalogOff) {
@@ -103,7 +103,7 @@ DspError refusalIn(DspState state)
 
 }  // namespace
 
-// uses-cert: stamp GOLD A97D-D93C-1FF3-EADD
+// uses-cert: stamp GOLD 31A6-3C28-0EE3-1379
 void DspTaskTick::tick()
 {
     ports_.service.step(ports_.clock.now());
@@ -122,7 +122,7 @@ void DspTaskTick::tick()
 }
 
 /// The work of a tick on a running program of the firmware.
-// uses-cert: stamp GOLD 9B06-F624-120F-5D14
+// uses-cert: stamp GOLD 8F76-7C34-2A25-DE2E
 void DspTaskTick::serveRunning()
 {
     if (!audio_ || !enhancements_) {
@@ -140,7 +140,7 @@ void DspTaskTick::serveRunning()
 }
 
 /// Carries out the oldest command, reads the chip again and answers.
-// uses-cert: stamp GOLD 6807-BAC9-F1F7-3FD8
+// uses-cert: stamp GOLD 6F53-832A-2070-BF04
 void DspTaskTick::serveOne()
 {
     const auto next = ports_.mailbox.takeNext();
@@ -155,7 +155,7 @@ void DspTaskTick::serveOne()
     ports_.mailbox.complete(next->ticket, outcome);
 }
 
-// uses-cert: stamp GOLD BFD5-9F67-1123-7162
+// uses-cert: stamp GOLD 97E3-E52B-2776-DBF4
 void DspTaskTick::readChip()
 {
     audio_ = ports_.controls.settings();
@@ -166,7 +166,7 @@ void DspTaskTick::readChip()
 
 /// Forgets the audio and answers what waits or was taken. It does so in one
 /// pass, so that a busy producer cannot hold the tick.
-// uses-cert: stamp GOLD 85C1-AF24-6CBC-CD04
+// uses-cert: stamp GOLD C7DE-22F1-0AFE-A796
 void DspTaskTick::refuseAll(DspState state)
 {
     const DspError refusal = refusalIn(state);
@@ -183,7 +183,7 @@ void DspTaskTick::refuseAll(DspState state)
 }
 
 /// The cells of a foreign program are unknown: nothing is read or written.
-// uses-cert: stamp GOLD C03E-ACD0-1A6A-F7CA
+// uses-cert: stamp GOLD 5DA1-2810-4968-DC1B
 void DspTaskTick::refuseForeign()
 {
     audio_ = std::unexpected(DspError::ForeignProgram);
@@ -194,7 +194,7 @@ void DspTaskTick::refuseForeign()
     ports_.mailbox.abandonInFlight(DspError::ForeignProgram);
 }
 
-// uses-cert: stamp GOLD BFC5-99C8-FEB6-B723
+// uses-cert: stamp GOLD 43C7-A812-F058-383D
 void DspTaskTick::publish()
 {
     // Timed here: a start or a command may have taken long.

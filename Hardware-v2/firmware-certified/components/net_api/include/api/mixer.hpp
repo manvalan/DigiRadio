@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 04E3-F850-000E-7E01
+// uses-cert: stamp-file GOLD 2C33-1C60-BDED-5FE7
 /// @file
 /// Port through which the HTTP layer reaches the mixer.
 #pragma once
@@ -12,7 +12,7 @@
 namespace api {
 
 /// The mixer as it is now and what each of its strips lets be done.
-// uses-cert: stamp GOLD D43F-5AB5-57C0-4D9A
+// uses-cert: stamp GOLD 1A12-EAB4-0F20-12D8
 struct MixerView {
     /// Levels, mutes and listened input.
     dsp::MixerState state;
@@ -22,7 +22,7 @@ struct MixerView {
 
 /// The mixer. No call switches the analog supply on, and every call answers
 /// within kPortReplyTimeoutMs.
-// uses-cert: stamp GOLD 3154-7D5A-CB1D-1283
+// uses-cert: stamp GOLD A3D5-30BD-D1BB-BD26
 class IMixer {
 public:
     /// Lets the concrete port release its resources.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F7EA-275F-9C01-2874
+// uses-cert: stamp-file GOLD 4DB0-3D1D-7A97-ED57
 /// @file
 /// Kind of each raw reset code the chip reports, indexed by the code.
 #pragma once

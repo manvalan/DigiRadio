@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0175-ABCB-2455-6857
+// uses-cert: stamp-file GOLD DDF0-A683-3FDA-599A
 /// @file
 /// Guard that sends a boot looping on faults to the safe image.
 #pragma once
@@ -22,7 +22,7 @@ enum class GuardAction { ContinueBoot, GoToSafe };
 /// proof that the history works. The count is cleared only by onStable(), so
 /// a boot that resets by software or power-on neither adds to it nor clears
 /// it.
-// uses-cert: stamp GOLD 0222-843C-F857-6FC0
+// uses-cert: stamp GOLD 14CC-65B2-354D-8C1A
 class BootLoopGuard {
 public:
     /// Binds the guard to the history and to the abnormal resets allowed in

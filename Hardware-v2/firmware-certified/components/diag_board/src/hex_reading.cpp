@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 583A-91EC-0954-AFA2
+// uses-cert: stamp-file GOLD 9E60-1316-33A4-910E
 /// @file
 /// Bytes of a chip in the detail of a reading.
 
@@ -14,7 +14,7 @@ namespace diag {
 namespace {
 
 /// The text of a detail while it is written; the last byte stays NUL.
-// uses-cert: stamp GOLD D765-7C98-9C8F-EFFC
+// uses-cert: stamp GOLD E766-4938-301B-45F4
 struct DetailBuffer {
     /// Characters so far.
     std::array<char, kDetailSize> text{};
@@ -22,7 +22,7 @@ struct DetailBuffer {
     std::size_t used = 0;
 
     /// Adds what fits of the words.
-    // uses-cert: stamp GOLD F2CB-0335-09C9-D2B1
+    // uses-cert: stamp GOLD E6EE-9CFE-3C84-7700
     void append(std::string_view words) noexcept
     {
         const auto room = std::min(words.size(), kDetailSize - 1 - used);
@@ -32,7 +32,7 @@ struct DetailBuffer {
 };
 
 /// Adds the two digits of a byte.
-// uses-cert: stamp GOLD C8BC-6A57-DF1F-E1FB
+// uses-cert: stamp GOLD E9CC-7B24-762E-1AF1
 void appendHex(DetailBuffer& buffer, std::uint8_t byte) noexcept
 {
     const std::array<char, 2> digits{
@@ -43,7 +43,7 @@ void appendHex(DetailBuffer& buffer, std::uint8_t byte) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD D36D-EE9E-2BED-9CE9
+// uses-cert: stamp GOLD 2127-69D6-39EE-E16B
 Reading makeHexReading(Outcome outcome, const HexDetail& detail,
                        std::uint32_t takenAtMs) noexcept
 {

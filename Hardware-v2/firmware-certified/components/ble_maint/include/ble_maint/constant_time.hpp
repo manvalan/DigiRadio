@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4621-FFD9-1C46-5B62
+// uses-cert: stamp-file GOLD B026-421E-0AEB-B1BB
 /// @file
 /// Comparison of secret bytes whose duration does not depend on where the
 /// bytes differ.

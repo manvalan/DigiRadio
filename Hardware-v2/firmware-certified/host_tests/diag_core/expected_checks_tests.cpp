@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 112A-AA41-BF1A-03F8
+// uses-cert: stamp-file GOLD 1AE0-4FD6-33ED-16A9
 /// @file
 /// Host tests of the checks expected at one start.
 
@@ -20,7 +20,7 @@ using diag::PeripheralCheck;
 using power::BatteryFitted;
 
 /// The checks that only a declared battery brings.
-// uses-cert: stamp GOLD DC50-14B1-470D-6445
+// uses-cert: stamp GOLD AA10-D847-3703-8ECD
 bool needsBattery(PeripheralCheck check)
 {
     return check == PeripheralCheck::Gauge ||
@@ -28,7 +28,7 @@ bool needsBattery(PeripheralCheck check)
 }
 
 /// The checks of this start that hold the confirm back, in list order.
-// uses-cert: stamp GOLD CDDC-BD17-DBF9-6F7A
+// uses-cert: stamp GOLD B8F9-9F87-B924-11C5
 std::vector<PeripheralCheck> blockingChecks(BatteryFitted fitted)
 {
     const auto expected = diag::expectedChecks(fitted);
@@ -42,7 +42,7 @@ std::vector<PeripheralCheck> blockingChecks(BatteryFitted fitted)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 2FE9-2335-5A82-F93F
+// uses-cert: stamp GOLD 1768-3305-292B-E4C8
 TEST(ExpectedChecks, WithABatteryEveryCheckIsExpected)
 {
     const auto expected = diag::expectedChecks(BatteryFitted::Yes);
@@ -52,7 +52,7 @@ TEST(ExpectedChecks, WithABatteryEveryCheckIsExpected)
     }
 }
 
-// uses-cert: stamp GOLD BFD2-D3FA-0CD9-D027
+// uses-cert: stamp GOLD 7E34-8AA2-B2CA-53D5
 TEST(ExpectedChecks, WithoutABatteryOnlyTheBatteryChecksLeave)
 {
     const auto expected = diag::expectedChecks(BatteryFitted::No);
@@ -61,7 +61,7 @@ TEST(ExpectedChecks, WithoutABatteryOnlyTheBatteryChecksLeave)
     }
 }
 
-// uses-cert: stamp GOLD E821-AA88-A5E8-AA92
+// uses-cert: stamp GOLD 0917-2ABE-5729-1388
 TEST(ExpectedChecks, AnIdOutsideTheListIsNotExpected)
 {
     const auto outside =
@@ -69,7 +69,7 @@ TEST(ExpectedChecks, AnIdOutsideTheListIsNotExpected)
     EXPECT_FALSE(diag_test::allExpected().contains(outside));
 }
 
-// uses-cert: stamp GOLD 2F6D-5739-BF3C-F66D
+// uses-cert: stamp GOLD 562C-1990-8655-23E6
 TEST(ExpectedRegistry, ANotExpectedCheckIsTakenButNeverReadNorListed)
 {
     diag_test::FilledRegistry filled{diag::kPeripheralCheckCount,
@@ -92,7 +92,7 @@ TEST(ExpectedRegistry, ANotExpectedCheckIsTakenButNeverReadNorListed)
 }
 
 /// With and without a battery, every required check holds the summary back.
-// uses-cert: stamp GOLD 96F3-771B-DE6F-A384
+// uses-cert: stamp GOLD D3AE-A506-2820-B00D
 TEST(ExpectedRegistry, EveryExpectedCheckStillBlocks)
 {
     for (const auto battery : {BatteryFitted::No, BatteryFitted::Yes}) {
@@ -109,7 +109,7 @@ TEST(ExpectedRegistry, EveryExpectedCheckStillBlocks)
 
 /// The required checks, written out: a check cannot stop blocking, nor U7
 /// start to, without this list changing.
-// uses-cert: stamp GOLD 7175-63F8-1407-C12E
+// uses-cert: stamp GOLD 245C-46B8-713F-122A
 TEST(ExpectedChecks, TheRequiredChecksAreExactlyThese)
 {
     using enum PeripheralCheck;
@@ -124,7 +124,7 @@ TEST(ExpectedChecks, TheRequiredChecksAreExactlyThese)
 }
 
 /// U7 stays expected, so it is still read and reported.
-// uses-cert: stamp GOLD E19D-5528-5E56-FA16
+// uses-cert: stamp GOLD D7F8-94ED-CD28-35F3
 TEST(ExpectedChecks, OnlyFlashU7IsInformative)
 {
     const auto expected = diag_test::allExpected();

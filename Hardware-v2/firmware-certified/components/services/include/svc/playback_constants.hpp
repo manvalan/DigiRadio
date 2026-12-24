@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2FA7-69CC-D255-07CA
+// uses-cert: stamp-file GOLD 2943-1282-76E1-15AC
 /// @file
 /// Values of the playback memory: stored format, write delay and volume
 /// limits.

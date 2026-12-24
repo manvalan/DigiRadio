@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3ED3-12FC-164E-0BAF
+// uses-cert: stamp-file GOLD 0E92-EEE8-2A08-A1A1
 /// @file
 /// Host tests of the trim that moves in small steps.
 
@@ -15,15 +15,15 @@ namespace {
 using dsp::TrimPermit;
 
 /// A gate the test opens and closes.
-// uses-cert: stamp GOLD 576D-575A-ECB1-02D1
+// uses-cert: stamp GOLD 0585-E087-76E6-EAFC
 class FakeTrimGate : public dsp::ITrimGate {
 public:
     /// Says from now on what may be done.
-    // uses-cert: stamp GOLD F66E-4802-1864-5BA7
+    // uses-cert: stamp GOLD 308E-6C23-BA53-6F93
     void say(TrimPermit permit) { permit_ = permit; }
 
     /// What the test last said.
-    // uses-cert: stamp GOLD 90D9-0443-794B-F212
+    // uses-cert: stamp GOLD 5930-F9F5-D878-55D3
     [[nodiscard]] TrimPermit permit() const override { return permit_; }
 
 private:
@@ -31,21 +31,21 @@ private:
 };
 
 /// The gain of so many dB.
-// uses-cert: stamp GOLD 6F97-4FFC-179B-55C7
+// uses-cert: stamp GOLD 8CAF-8204-371B-CBA9
 dsp::TrimGain gain(double decibels)
 {
     return dsp::TrimGain::make(decibels).value();
 }
 
 /// A glide of the radio trim over a fake chip.
-// uses-cert: stamp GOLD C9CE-8502-5D56-1401
+// uses-cert: stamp GOLD B0D4-7DC3-3352-5B27
 struct GlideBench {
-    // uses-cert: stamp GOLD 55FB-7F9D-C9A3-AD10
+    // uses-cert: stamp GOLD DF99-859A-7906-BECE
     explicit GlideBench(double heldDb = 0)
         : glide({trims, gate}, {dsp::TrimInput::Radio, gain(heldDb)}) {}
 
     /// One step; the gain the left and the right cell then hold must agree.
-    // uses-cert: stamp GOLD 5277-B84A-9A2E-1F7A
+    // uses-cert: stamp GOLD 13F9-A1CE-F0B4-F138
     std::int32_t stepped()
     {
         EXPECT_TRUE(glide.step());
@@ -67,7 +67,7 @@ struct GlideBench {
 };
 
 /// The word of a gain.
-// uses-cert: stamp GOLD 704E-7D03-1AEE-05C7
+// uses-cert: stamp GOLD F932-1E85-0C1E-F93B
 std::int32_t word(double decibels)
 {
     return dsp::gainDbToFixed824(decibels).value();
@@ -76,7 +76,7 @@ std::int32_t word(double decibels)
 }  // namespace
 
 /// Nothing is written while there is nowhere to go.
-// uses-cert: stamp GOLD 20AE-4331-112F-17E2
+// uses-cert: stamp GOLD 6667-B856-57F2-1153
 TEST(TrimGlide, StartsIdle)
 {
     GlideBench bench;
@@ -86,7 +86,7 @@ TEST(TrimGlide, StartsIdle)
 }
 
 /// Steps of one dB and an exact arrival.
-// uses-cert: stamp GOLD BA6E-BBAB-539E-AEF9
+// uses-cert: stamp GOLD A048-0186-8A83-3E6F
 TEST(TrimGlide, MovesByStepsAndArrives)
 {
     GlideBench bench;
@@ -100,7 +100,7 @@ TEST(TrimGlide, MovesByStepsAndArrives)
 }
 
 /// A rounding residue does not cost a step.
-// uses-cert: stamp GOLD F744-8495-9C16-C2AC
+// uses-cert: stamp GOLD FB0F-62CA-6D95-49C5
 TEST(TrimGlide, OneStepWhenTheEndIsOneStepAway)
 {
     GlideBench bench(dsp::test::kUnevenStartDb);
@@ -110,7 +110,7 @@ TEST(TrimGlide, OneStepWhenTheEndIsOneStepAway)
 }
 
 /// A new target is approached from where the glide is.
-// uses-cert: stamp GOLD A3BF-C16A-1A4D-898F
+// uses-cert: stamp GOLD 6B8C-98AE-E418-433C
 TEST(TrimGlide, TurnsFromTheCurrentGain)
 {
     GlideBench bench;
@@ -124,7 +124,7 @@ TEST(TrimGlide, TurnsFromTheCurrentGain)
 }
 
 /// A bus error is reported and ends the course.
-// uses-cert: stamp GOLD 2479-7F7F-9949-0E47
+// uses-cert: stamp GOLD 9980-4510-8C47-5AA5
 TEST(TrimGlide, StopsOnABusError)
 {
     GlideBench bench;
@@ -141,7 +141,7 @@ TEST(TrimGlide, StopsOnABusError)
 }
 
 /// While the chip is being changed nothing is written; then it goes on.
-// uses-cert: stamp GOLD 5EC1-08FF-B79C-9BA2
+// uses-cert: stamp GOLD 8938-FFF0-7E16-F159
 TEST(TrimGlide, WaitsWhileTheGateSaysSo)
 {
     GlideBench bench;
@@ -158,7 +158,7 @@ TEST(TrimGlide, WaitsWhileTheGateSaysSo)
 }
 
 /// A trim written by someone else ends the course and is the new start.
-// uses-cert: stamp GOLD BBB0-79E7-D974-5427
+// uses-cert: stamp GOLD E62A-F23B-CE0F-525E
 TEST(TrimGlide, TakesOverAGainWrittenElsewhere)
 {
     GlideBench bench;

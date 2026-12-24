@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 77F0-5C37-56BD-9D53
+// uses-cert: stamp-file GOLD 30B7-C846-8454-A40D
 /// @file
 /// The temperature rule of the charge.
 
@@ -9,7 +9,7 @@
 
 namespace power {
 
-// uses-cert: stamp GOLD 4042-0FD7-2C3B-CFCC
+// uses-cert: stamp GOLD 70D4-26D1-26BC-A940
 void ChargeTemperatureRule::observe(
     const std::optional<DieTemperature>& reading) noexcept
 {
@@ -20,13 +20,13 @@ void ChargeTemperatureRule::observe(
     }
 }
 
-// uses-cert: stamp GOLD 46B5-C75F-5160-8C24
+// uses-cert: stamp GOLD DCF7-641E-7500-F2F3
 TemperatureVerdict ChargeTemperatureRule::verdict() const noexcept
 {
     return last_;
 }
 
-// uses-cert: stamp GOLD D937-EF12-7B61-2534
+// uses-cert: stamp GOLD 240E-9759-B9FF-A94B
 TemperatureVerdict ChargeTemperatureRule::next(
     DieTemperature reading) const noexcept
 {
@@ -42,7 +42,7 @@ TemperatureVerdict ChargeTemperatureRule::next(
     return TemperatureVerdict::Allowed;
 }
 
-// uses-cert: stamp GOLD 5318-4698-11F4-C571
+// uses-cert: stamp GOLD 4F80-BA92-BA19-67B7
 void DieWatch::poll(ICoreTemperature& sensor, core::Instant<core::ms> now)
 {
     if (!due(now)) {
@@ -53,13 +53,13 @@ void DieWatch::poll(ICoreTemperature& sensor, core::Instant<core::ms> now)
     rule_.observe(reading_);
 }
 
-// uses-cert: stamp GOLD 6506-82C2-8DB7-807C
+// uses-cert: stamp GOLD 8DB1-207C-C119-6168
 DieNote DieWatch::note() const noexcept
 {
     return {reading_, rule_.verdict()};
 }
 
-// uses-cert: stamp GOLD 194F-06DA-74F4-37CC
+// uses-cert: stamp GOLD 2FC6-1588-24FC-C8CA
 bool DieWatch::due(core::Instant<core::ms> now) const noexcept
 {
     return !lastRead_.has_value() || now < *lastRead_ ||

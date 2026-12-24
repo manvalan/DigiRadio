@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 816E-2E2D-47E2-B851
+// uses-cert: stamp-file GOLD 03A8-BBB6-4D5E-D455
 /// @file
 /// The input trims and the output mute as the chip holds them. It writes
 /// nothing.
@@ -16,7 +16,7 @@
 namespace dsp {
 
 /// What the chip holds of the mixer and no other status tells.
-// uses-cert: stamp GOLD D795-5286-9FFA-2A10
+// uses-cert: stamp GOLD 4E78-355D-8F1F-6068
 struct MixerChipState {
     /// In the order of TrimInput.
     std::array<TrimGain, kMixerStripCount> trims;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4B99-0A49-B82A-F2CD
+// uses-cert: stamp-file GOLD E39A-456E-A2D1-A6F8
 /// @file
 /// Little-endian numbers of a reply.
 
@@ -8,7 +8,7 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 8034-4533-7D2C-C606
+// uses-cert: stamp GOLD 08D0-B81A-02D9-F620
 std::uint16_t readLe16(std::span<const std::uint8_t> bytes,
                        std::size_t offset) noexcept
 {
@@ -16,7 +16,7 @@ std::uint16_t readLe16(std::span<const std::uint8_t> bytes,
         bytes[offset] | (bytes[offset + 1] << kBitsPerByte));
 }
 
-// uses-cert: stamp GOLD E1CC-DA34-7F0B-8D1D
+// uses-cert: stamp GOLD 002D-DA56-734B-DB5F
 std::uint32_t readLe32(std::span<const std::uint8_t> bytes,
                        std::size_t offset) noexcept
 {

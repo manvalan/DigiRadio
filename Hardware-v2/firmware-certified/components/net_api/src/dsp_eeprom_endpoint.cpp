@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2D98-D2EF-C387-AB62
+// uses-cert: stamp-file GOLD EFD2-537F-1F9F-909D
 /// @file
 /// The EEPROM of the DSP: gate, token, one call of the port, answer.
 
@@ -25,7 +25,7 @@ constexpr Route kReadRoute{boot::HttpMethod::Post,
     commands::CommandId::DspEepromRead};
 
 /// Adds the members that are null until a read has given them.
-// uses-cert: stamp GOLD E70B-19FD-E5AA-4CC4
+// uses-cert: stamp GOLD 2544-BCE0-38F8-47AD
 void addFindings(JsonBuilder& body, const U14View& view)
 {
     if (view.reason) {
@@ -48,7 +48,7 @@ void addFindings(JsonBuilder& body, const U14View& view)
 }
 
 /// The report as JSON.
-// uses-cert: stamp GOLD AC55-DBD5-EC16-DBC1
+// uses-cert: stamp GOLD FB7C-8AE9-7657-7DDB
 std::string reportJson(const U14View& view)
 {
     JsonBuilder body;
@@ -69,7 +69,7 @@ std::string reportJson(const U14View& view)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 3CFF-315F-95BC-1C74
+// uses-cert: stamp GOLD 89FD-BF1A-1DCF-BF17
 boot::HttpResponse DspEepromEndpoint::handle(
     const boot::HttpRequest& request)
 {
@@ -79,7 +79,7 @@ boot::HttpResponse DspEepromEndpoint::handle(
     return report(request);
 }
 
-// uses-cert: stamp GOLD 3D91-D913-0876-1628
+// uses-cert: stamp GOLD 354A-28C5-7D0B-8129
 boot::HttpResponse DspEepromEndpoint::report(
     const boot::HttpRequest& request) const
 {
@@ -94,7 +94,7 @@ boot::HttpResponse DspEepromEndpoint::report(
 }
 
 /// The body is not read: the request says all there is to say.
-// uses-cert: stamp GOLD 08AD-3035-CE7D-66BC
+// uses-cert: stamp GOLD 5627-3ABB-1AA8-CEBB
 boot::HttpResponse DspEepromEndpoint::read(const boot::HttpRequest& request)
 {
     if (const auto refusal = refusalOf(request, kReadRoute, gate_)) {
@@ -104,7 +104,7 @@ boot::HttpResponse DspEepromEndpoint::read(const boot::HttpRequest& request)
         dispatcher_.token(kReadRoute.command, commands::Channel::Http));
 }
 
-// uses-cert: stamp GOLD 4674-B091-6FE1-BD19
+// uses-cert: stamp GOLD 56CB-2F08-C017-275F
 boot::HttpResponse DspEepromEndpoint::start(
     const std::optional<platform::ExplicitCommand>& token)
 {

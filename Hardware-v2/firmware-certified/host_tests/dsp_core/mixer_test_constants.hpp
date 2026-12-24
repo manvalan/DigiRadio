@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E50B-73B2-C4C5-F7FB
+// uses-cert: stamp-file GOLD 217A-6BAD-CD7E-68BD
 /// @file
 /// Levels of the mixer tests, in tenths of a dB unless said otherwise.
 #pragma once

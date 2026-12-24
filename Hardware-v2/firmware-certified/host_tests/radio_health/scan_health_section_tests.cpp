@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7C48-643F-B891-C6AB
+// uses-cert: stamp-file GOLD 022C-9E0F-054A-DB54
 /// @file
 /// Host tests of the scan section of the health card.
 
@@ -11,14 +11,14 @@
 namespace {
 
 /// The section over the real scan data.
-// uses-cert: stamp GOLD 9AD3-47BC-64C3-C3B2
+// uses-cert: stamp GOLD 820E-90B8-8915-71F8
 struct Rig {
     radio_test::FakeRadioTime time;
     radio::ScanBox box{time};
     radio_health::ScanHealthSection section{box};
 };
 
-// uses-cert: stamp GOLD A8C1-83D9-CB2E-482B
+// uses-cert: stamp GOLD 6654-BB55-C591-AB55
 TEST(ScanHealthSection, saysIdleBeforeAnyScan)
 {
     Rig rig;
@@ -28,7 +28,7 @@ TEST(ScanHealthSection, saysIdleBeforeAnyScan)
               R"({"state":"idle","kind":"full","ms":0,"complete":true})");
 }
 
-// uses-cert: stamp GOLD DAD5-6EA4-96A6-73A1
+// uses-cert: stamp GOLD E61D-D25B-92FF-B4B4
 TEST(ScanHealthSection, saysHowTheLastScanEnded)
 {
     Rig rig;

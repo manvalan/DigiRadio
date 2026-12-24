@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0B89-01AE-359E-4D64
+// uses-cert: stamp-file GOLD 95D3-E732-09ED-3651
 /// @file
 /// Depth of the DMA queue of one I2S channel.
 #pragma once
@@ -10,7 +10,7 @@
 namespace aio {
 
 /// How many buffers the driver chains and how long each one is.
-// uses-cert: stamp GOLD 6C28-0D65-C81F-CAF7
+// uses-cert: stamp GOLD B435-BBE8-3222-B38D
 struct I2sDmaGeometry {
     /// Number of DMA descriptors; a bare count, with no unit.
     std::uint32_t descriptors;

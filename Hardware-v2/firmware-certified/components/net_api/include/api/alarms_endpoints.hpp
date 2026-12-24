@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0711-F7DB-60A8-B447
+// uses-cert: stamp-file GOLD CF54-BB98-5E18-689C
 /// @file
 /// GET and PUT /api/alarms of the release that has no alarms yet: the app
 /// reads an empty table, so that it goes on to the sleep timer.
@@ -13,11 +13,11 @@ namespace api {
 
 /// GET: {"time_valid":…,"local_time":"YYYY-MM-DDTHH:MM","alarms":[]}, with
 /// an empty local_time while the time is unknown.
-// uses-cert: stamp GOLD 489E-03A2-167A-1D55
+// uses-cert: stamp GOLD 814B-35DF-8D92-46FE
 class AlarmsPlaceholderEndpoint final : public boot::IEndpoint {
 public:
     /// Reads the view at the monotonic clock; all must outlive it.
-    // uses-cert: stamp GOLD 02D2-2673-6F75-ED54
+    // uses-cert: stamp GOLD 92D8-E49C-7A57-B468
     AlarmsPlaceholderEndpoint(const svc::IClockView& clock,
                               const core::IMonotonicClock& time,
                               const ICommandGate& gate) noexcept
@@ -37,11 +37,11 @@ private:
 
 /// PUT: always 503 {"error":"not_available"}; the body is ignored and
 /// nothing is stored.
-// uses-cert: stamp GOLD 564C-3392-AE64-5D56
+// uses-cert: stamp GOLD 3A4C-66D6-D97D-DB20
 class AlarmsRefusalEndpoint final : public boot::IEndpoint {
 public:
     /// The gate must outlive the endpoint.
-    // uses-cert: stamp GOLD 7FA5-2F14-C849-3A4E
+    // uses-cert: stamp GOLD 028B-AE82-D4DC-058C
     explicit AlarmsRefusalEndpoint(const ICommandGate& gate) noexcept
         : gate_(gate)
     {

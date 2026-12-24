@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1AD6-091D-FDF6-0992
+// uses-cert: stamp-file GOLD D683-3CE0-42CD-7CB9
 /// @file
 /// The switch-on asked by a listening command and the preference it leaves.
 
@@ -6,13 +6,13 @@
 
 namespace composition {
 
-// uses-cert: stamp GOLD D353-9EC9-E49A-7641
+// uses-cert: stamp GOLD B0AA-D5F9-9C7D-E391
 ListenStarter::ListenStarter(const ListenPorts& ports) noexcept
     : ports_{ports}
 {
 }
 
-// uses-cert: stamp GOLD 16B0-0C0E-47F5-3928
+// uses-cert: stamp GOLD D045-9929-3688-8334
 std::expected<api::ListenStart, platform::PlatformError> ListenStarter::start(
     const std::optional<svc::TuneTarget>& target, commands::Channel channel,
     core::Instant<core::ms> now)
@@ -25,7 +25,7 @@ std::expected<api::ListenStart, platform::PlatformError> ListenStarter::start(
     return found;
 }
 
-// uses-cert: stamp GOLD 4A11-7777-560E-D9C6
+// uses-cert: stamp GOLD 73EF-48FD-DC27-0034
 std::expected<api::ListenStart, platform::PlatformError> ListenStarter::raise(
     commands::Channel channel, core::Instant<core::ms> now)
 {
@@ -46,7 +46,7 @@ std::expected<api::ListenStart, platform::PlatformError> ListenStarter::raise(
     return api::ListenStart::Starting;
 }
 
-// uses-cert: stamp GOLD FC87-E303-E8A9-EE52
+// uses-cert: stamp GOLD B617-9AFB-F4FA-7D9A
 void ListenStarter::listened(commands::Channel channel)
 {
     if (channel != commands::Channel::Http) {
@@ -56,7 +56,7 @@ void ListenStarter::listened(commands::Channel channel)
     preferListening();
 }
 
-// uses-cert: stamp GOLD B88A-76B6-B20D-2A2B
+// uses-cert: stamp GOLD E6F0-33B7-CCE2-E6B7
 void ListenStarter::tick(core::Instant<core::ms> now)
 {
     const std::lock_guard held{mutex_};
@@ -73,7 +73,7 @@ void ListenStarter::tick(core::Instant<core::ms> now)
     }
 }
 
-// uses-cert: stamp GOLD 13E0-71ED-D9F7-7811
+// uses-cert: stamp GOLD 7A66-DF2F-D18E-653B
 void ListenStarter::expect(const std::optional<svc::TuneTarget>& target)
 {
     if (target) {
@@ -84,7 +84,7 @@ void ListenStarter::expect(const std::optional<svc::TuneTarget>& target)
     pending_ = true;
 }
 
-// uses-cert: stamp GOLD 2D47-A3CC-68D0-E3D9
+// uses-cert: stamp GOLD 7D54-D78D-0D2C-3F61
 void ListenStarter::preferListening()
 {
     if (ports_.preference.current() == power::AutoPreference::On) {

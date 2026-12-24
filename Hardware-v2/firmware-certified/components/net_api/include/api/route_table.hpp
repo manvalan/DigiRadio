@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F075-56C1-A4FD-F6FB
+// uses-cert: stamp-file GOLD 783E-6289-F131-A1C1
 /// @file
 /// The routes of the application API: path, method and the command each one
 /// needs. The static checks keep a GET from ever changing state.
@@ -19,7 +19,7 @@
 namespace api {
 
 /// One route of the application API.
-// uses-cert: stamp GOLD A5CA-EC12-9AA1-52D2
+// uses-cert: stamp GOLD 26BC-589D-720D-D984
 struct ApiRoute {
     /// Path served; a string with static storage.
     const char* path;
@@ -33,7 +33,7 @@ struct ApiRoute {
 
 /// The rows of the tables, one table after the other.
 template <typename Row, std::size_t... Sizes>
-// uses-cert: stamp GOLD 9BF4-CFB8-27AF-C6E3
+// uses-cert: stamp GOLD B2F6-72CF-EB36-A9E2
 constexpr std::array<Row, (Sizes + ...)> joinRows(
     const std::array<Row, Sizes>&... tables)
 {
@@ -308,7 +308,7 @@ constexpr std::array<ApiRoute, kApiRouteCount> kApiRouteTable = joinRows(
 
 /// True when every GET row has a command that changes nothing. A command
 /// missing from the registry counts as changing something.
-// uses-cert: stamp GOLD 771E-0827-0A44-C62A
+// uses-cert: stamp GOLD DF25-E6D6-A834-2D47
 constexpr bool getRoutesReadOnly(std::span<const ApiRoute> routes)
 {
     for (const ApiRoute& route : routes) {
@@ -323,7 +323,7 @@ constexpr bool getRoutesReadOnly(std::span<const ApiRoute> routes)
 }
 
 /// True when the registry admits every row's command over HTTP.
-// uses-cert: stamp GOLD EDCA-2A72-DA61-F557
+// uses-cert: stamp GOLD 7B1D-0C88-1875-EC92
 constexpr bool routesAllowedOverHttp(std::span<const ApiRoute> routes)
 {
     for (const ApiRoute& route : routes) {
@@ -336,7 +336,7 @@ constexpr bool routesAllowedOverHttp(std::span<const ApiRoute> routes)
 }
 
 /// True when no two rows share both path and method.
-// uses-cert: stamp GOLD 2D90-F141-A8D8-24FD
+// uses-cert: stamp GOLD 3573-C4EB-1CE6-0E3E
 constexpr bool routesUnique(std::span<const ApiRoute> routes)
 {
     for (std::size_t first = 0; first < routes.size(); ++first) {

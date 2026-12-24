@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 69DE-58F3-EEB7-282D
+// uses-cert: stamp-file GOLD EFE9-9341-4342-1B5E
 /// @file
 /// Host tests of the types, the capabilities and the state of the mixer.
 
@@ -15,7 +15,7 @@ using dsp::MixerOutput;
 using dsp::MuteKind;
 
 /// The refusal of those parts for program v5.1.
-// uses-cert: stamp GOLD 1428-CE97-DCBD-8350
+// uses-cert: stamp GOLD 3939-B660-16C5-47E2
 dsp::MixerRefusal refusalOf(const dsp::MixerStateParts& parts)
 {
     return dsp::MixerState::make(parts, dsp::kProgramV51Mixer).error();
@@ -24,7 +24,7 @@ dsp::MixerRefusal refusalOf(const dsp::MixerStateParts& parts)
 }  // namespace
 
 /// Every input has a ramped mute and the trim range; only one is heard.
-// uses-cert: stamp GOLD 483F-775C-C07F-136F
+// uses-cert: stamp GOLD 3FEF-2487-1808-CF6B
 TEST(MixerCapabilities, InputsOfProgramV51AreVariable)
 {
     for (const auto& strip : dsp::kProgramV51Mixer.inputs) {
@@ -37,7 +37,7 @@ TEST(MixerCapabilities, InputsOfProgramV51AreVariable)
 }
 
 /// The speaker is variable; the two line outputs are fixed and not mutable.
-// uses-cert: stamp GOLD AF05-27DB-95C0-2A95
+// uses-cert: stamp GOLD 7F1A-5D7E-52BC-EB71
 TEST(MixerCapabilities, OnlyTheSpeakerOutputOfProgramV51Moves)
 {
     const auto& [speaker, toslink, esp32] = dsp::kProgramV51Mixer.outputs;
@@ -51,7 +51,7 @@ TEST(MixerCapabilities, OnlyTheSpeakerOutputOfProgramV51Moves)
 }
 
 /// The state gives back each strip and the listened input.
-// uses-cert: stamp GOLD E3F3-238B-4CD7-7628
+// uses-cert: stamp GOLD 2DFD-5A2B-EFD0-4C4F
 TEST(MixerState, HoldsItsStrips)
 {
     const auto state = dsp::test::usualState();
@@ -65,7 +65,7 @@ TEST(MixerState, HoldsItsStrips)
 }
 
 /// A line output away from its fixed level does not exist.
-// uses-cert: stamp GOLD 94C3-6E90-0DB9-9D60
+// uses-cert: stamp GOLD 57FC-CF54-5C9D-1858
 TEST(MixerState, RefusesAMovedLineOutput)
 {
     auto parts = dsp::test::usualParts();
@@ -75,7 +75,7 @@ TEST(MixerState, RefusesAMovedLineOutput)
 }
 
 /// Nor does a muted output that cannot be muted.
-// uses-cert: stamp GOLD E2FC-66FA-B02B-7C7C
+// uses-cert: stamp GOLD 9A8B-CE5F-CEC8-C8C2
 TEST(MixerState, RefusesAMutedLineOutput)
 {
     auto parts = dsp::test::usualParts();
@@ -84,7 +84,7 @@ TEST(MixerState, RefusesAMutedLineOutput)
 }
 
 /// An input outside the span of the program does not exist either.
-// uses-cert: stamp GOLD 308E-1A83-01BB-E681
+// uses-cert: stamp GOLD CF6F-4250-368D-1370
 TEST(MixerState, RefusesAnInputOutsideItsSpan)
 {
     auto capabilities = dsp::kProgramV51Mixer;
@@ -97,7 +97,7 @@ TEST(MixerState, RefusesAnInputOutsideItsSpan)
 }
 
 /// The inputs of the mixer are those of the trims and of the selector.
-// uses-cert: stamp GOLD 8ECD-1EAF-592E-FAED
+// uses-cert: stamp GOLD 7D9E-084A-D68F-C082
 TEST(MixerInputs, ConvertBothWays)
 {
     for (const auto input :

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6A81-DC81-F54C-40E7
+// uses-cert: stamp-file GOLD C966-3BDD-7D3F-595F
 /// @file
 /// Nothing is saved, so nothing is sent.
 
@@ -6,7 +6,7 @@
 
 namespace composition {
 
-// uses-cert: stamp GOLD D073-3AF1-5958-F0AE
+// uses-cert: stamp GOLD 3AB5-92F4-026C-83E0
 std::expected<void, api::PortFailure> NoStoredProfile::reapply()
 {
     return {};

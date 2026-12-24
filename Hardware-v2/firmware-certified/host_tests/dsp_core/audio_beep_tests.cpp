@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3CEF-3BFD-9F1E-A97F
+// uses-cert: stamp-file GOLD 488D-DA95-3A60-E399
 /// @file
 /// Host tests of the beep gate that follows the source selector.
 
@@ -19,7 +19,7 @@ using dsp::test::sourceMute;
 }  // namespace
 
 /// The beep sounds only once the selector has moved to it.
-// uses-cert: stamp GOLD 8490-409E-68CD-8FB8
+// uses-cert: stamp GOLD 4701-D69E-7BD2-EF13
 TEST(AudioBeep, RouteOpensTheBeepAfterTheSelector)
 {
     Bench bench;
@@ -31,7 +31,7 @@ TEST(AudioBeep, RouteOpensTheBeepAfterTheSelector)
 }
 
 /// The beep stops before the selector leaves for any other source.
-// uses-cert: stamp GOLD 7BF5-A927-CB8F-32F1
+// uses-cert: stamp GOLD 8B59-356A-E65E-1C70
 TEST(AudioBeep, RouteShutsTheBeepBeforeTheSelector)
 {
     const std::vector<std::pair<dsp::SourceIndex, std::int32_t>> cases{
@@ -49,7 +49,7 @@ TEST(AudioBeep, RouteShutsTheBeepBeforeTheSelector)
 }
 
 /// The muted switch opens the beep under the mute, after the selector.
-// uses-cert: stamp GOLD EDCA-B29E-9A2B-E8AC
+// uses-cert: stamp GOLD E054-F83B-9368-646E
 TEST(AudioBeep, SelectOpensTheBeepUnderTheMute)
 {
     Bench bench;
@@ -65,7 +65,7 @@ TEST(AudioBeep, SelectOpensTheBeepUnderTheMute)
 }
 
 /// A beep that cannot be stopped is returned and the selector stays.
-// uses-cert: stamp GOLD 25E0-A283-AB6E-6840
+// uses-cert: stamp GOLD D67A-D660-F319-2E94
 TEST(AudioBeep, AFailedStopIsReturnedBeforeTheSelector)
 {
     Bench bench;
@@ -81,7 +81,7 @@ TEST(AudioBeep, AFailedStopIsReturnedBeforeTheSelector)
 }
 
 /// A beep that cannot be started is returned after the selector.
-// uses-cert: stamp GOLD ABF2-9DCF-3C4B-21CA
+// uses-cert: stamp GOLD C2E9-144A-965A-D6A3
 TEST(AudioBeep, AFailedStartIsReturned)
 {
     Bench bench;

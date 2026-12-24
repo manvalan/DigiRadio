@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F92F-8724-71F1-14E6
+// uses-cert: stamp-file GOLD 8EFB-19DA-B1ED-80C1
 /// @file
 /// Test double of the I2C bus with a 24AA025E64 on it.
 #pragma once
@@ -19,7 +19,7 @@
 namespace storage_test {
 
 /// What a test can make go wrong.
-// uses-cert: stamp GOLD A228-2161-91F0-A770
+// uses-cert: stamp GOLD 151A-4D7A-76B5-F2A4
 struct EepromFaults {
     /// Polls that fail after each write, as during the write cycle.
     std::uint32_t busyPolls = 0;
@@ -37,16 +37,16 @@ struct EepromFaults {
 
 /// 256 bytes with 16 byte pages that wrap, a protected upper half and a
 /// device that does not answer while it writes.
-// uses-cert: stamp GOLD BD18-400F-32B8-1210
+// uses-cert: stamp GOLD A2B9-4D88-71E7-52E3
 class FakeEepromBus final : public platform::II2cBus {
 public:
     /// The faults to inject.
-    // uses-cert: stamp GOLD 0896-537C-1574-60CB
+    // uses-cert: stamp GOLD C9F3-9905-233F-E93A
     [[nodiscard]] EepromFaults& faults() noexcept { return faults_; }
 
     /// Content of the memory.
     [[nodiscard]] std::array<std::uint8_t, storage::kEepromBytes>&
-    // uses-cert: stamp GOLD EEDC-E1F1-74E0-07AD
+    // uses-cert: stamp GOLD 2328-9BF8-4A56-2417
     memory() noexcept
     {
         return memory_;
@@ -54,18 +54,18 @@ public:
 
     /// Frames of the writes, word address first.
     [[nodiscard]] const std::vector<std::vector<std::uint8_t>>&
-    // uses-cert: stamp GOLD DA9A-8568-AAB4-D099
+    // uses-cert: stamp GOLD 0801-34E3-F4BE-A523
     writes() const noexcept
     {
         return writes_;
     }
 
     /// Calls of any kind made on the bus.
-    // uses-cert: stamp GOLD 133A-2AC7-790C-E1FA
+    // uses-cert: stamp GOLD 79F0-D955-FCB1-D37C
     [[nodiscard]] std::size_t calls() const noexcept { return calls_; }
 
     /// Fails while the device writes.
-    // uses-cert: stamp GOLD 2195-8D3A-D53C-0126
+    // uses-cert: stamp GOLD 538A-7D6A-514D-198B
     [[nodiscard]] platform::PlatformStatus probe(
         core::I2cAddress address, platform::I2cTimeout) override
     {
@@ -81,7 +81,7 @@ public:
     }
 
     /// Stores the bytes as the device would.
-    // uses-cert: stamp GOLD 317A-7AD5-54DE-ACA5
+    // uses-cert: stamp GOLD E283-9CE3-BAF2-D2BA
     [[nodiscard]] platform::PlatformStatus write(
         core::I2cAddress address, std::span<const std::uint8_t> data,
         platform::I2cTimeout) override
@@ -100,7 +100,7 @@ public:
     }
 
     /// The driver always names the word address, so this is never valid.
-    // uses-cert: stamp GOLD 0D3D-7B9D-1275-C439
+    // uses-cert: stamp GOLD 76F9-E873-6525-CF56
     [[nodiscard]] platform::PlatformResult<core::Size<core::bytes>> read(
         core::I2cAddress, std::span<std::uint8_t>,
         platform::I2cTimeout) override
@@ -110,7 +110,7 @@ public:
     }
 
     /// Reads from the word address on.
-    // uses-cert: stamp GOLD E22E-69A0-A219-1F57
+    // uses-cert: stamp GOLD C5DE-25D2-E326-D9DA
     [[nodiscard]] platform::PlatformResult<core::Size<core::bytes>> writeRead(
         const platform::I2cExchange& exchange) override
     {
@@ -130,12 +130,12 @@ public:
 
 private:
     /// Notes one call on the bus.
-    // uses-cert: stamp GOLD B260-9E56-AC8D-CABA
+    // uses-cert: stamp GOLD 809B-CCC2-AA6F-FA02
     void countCall() noexcept { ++calls_; }
 
     /// Page write: the address wraps inside its page and the protected
     /// half keeps its content.
-    // uses-cert: stamp GOLD 1569-B51E-3018-BD26
+    // uses-cert: stamp GOLD 29AE-22D4-D154-9E2A
     void store(std::span<const std::uint8_t> frame)
     {
         const std::size_t first = frame.front();

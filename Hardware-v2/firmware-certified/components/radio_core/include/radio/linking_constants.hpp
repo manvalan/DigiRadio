@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 90DE-37F1-A23A-F01E
+// uses-cert: stamp-file GOLD C227-63F4-576A-D714
 /// @file
 /// Numbers of the DAB linking commands of the Si4684 (AN649 p.190-211).
 #pragma once

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9949-6287-1924-CD9F
+// uses-cert: stamp-file GOLD 9E02-1407-41C4-AA05
 /// @file
 /// Brute-force guard implementation: doubling wait on a 64-bit clock.
 #include "ble_maint/brute_force_guard.hpp"
@@ -16,7 +16,7 @@ namespace {
 /// Wait that follows the given number of failures: none before the
 /// threshold, then the base doubled at each further failure, up to the cap.
 /// The loop stops at the cap, so the doubling never overflows.
-// uses-cert: stamp GOLD 825C-BFB8-2E70-B675
+// uses-cert: stamp GOLD 7A9A-AE75-E122-999A
 core::Delay<core::ms> waitAfterFailures(std::uint32_t failures)
 {
     if (failures < kBleFailuresBeforeWait) {
@@ -31,7 +31,7 @@ core::Delay<core::ms> waitAfterFailures(std::uint32_t failures)
 }
 
 /// Time from now to the deadline, zero once it has passed.
-// uses-cert: stamp GOLD 582F-9B0A-5B24-0626
+// uses-cert: stamp GOLD 35CD-283B-7DEE-4833
 core::Delay<core::ms> remainingAt(core::Instant<core::ms> deadline,
     core::Instant<core::ms> now)
 {
@@ -40,7 +40,7 @@ core::Delay<core::ms> remainingAt(core::Instant<core::ms> deadline,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 2152-132A-B393-2A94
+// uses-cert: stamp GOLD 2DEF-5F9E-C469-D996
 void BruteForceGuard::recordFailure(core::Instant<core::ms> now)
 {
     const std::lock_guard<std::mutex> lock(mutex_);
@@ -50,7 +50,7 @@ void BruteForceGuard::recordFailure(core::Instant<core::ms> now)
     blockedUntil_ = now + waitAfterFailures(failures_);
 }
 
-// uses-cert: stamp GOLD 34B7-D3A6-37DD-E4EF
+// uses-cert: stamp GOLD EE5D-A69C-1AEF-7CB0
 void BruteForceGuard::recordSuccess()
 {
     const std::lock_guard<std::mutex> lock(mutex_);
@@ -59,7 +59,7 @@ void BruteForceGuard::recordSuccess()
         core::Delay<core::ms>{0}};
 }
 
-// uses-cert: stamp GOLD 94BC-7204-DB63-90B9
+// uses-cert: stamp GOLD C9B2-3E1C-854D-1ED0
 core::Delay<core::ms> BruteForceGuard::remainingWait(
     core::Instant<core::ms> now) const
 {

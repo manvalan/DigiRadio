@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F9FD-3252-208A-CB89
+// uses-cert: stamp-file GOLD 1026-37BE-4B4B-A384
 /// @file
 /// The files of the mounted volume through stdio and the virtual filesystem.
 #pragma once
@@ -11,11 +11,11 @@
 namespace storage_shell {
 
 /// IFileIo on one directory. It creates the directory only to write.
-// uses-cert: stamp GOLD F290-4DB5-A495-BC42
+// uses-cert: stamp GOLD 5050-461C-1125-FD08
 class PosixFileIo final : public storage::IFileIo {
 public:
     /// Keeps the files directly in root.
-    // uses-cert: stamp GOLD 0F78-F65F-331F-D4C6
+    // uses-cert: stamp GOLD 0B2F-9998-6010-FCAD
     explicit PosixFileIo(std::string root) : root_{std::move(root)} {}
 
     [[nodiscard]] std::expected<std::optional<core::Size<core::bytes>>,

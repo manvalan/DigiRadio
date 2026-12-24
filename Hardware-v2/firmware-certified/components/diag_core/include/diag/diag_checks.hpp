@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 29EA-81EF-1AB0-2B7D
+// uses-cert: stamp-file GOLD ACA5-C2FC-880C-92A1
 /// @file
 /// The fixed list of the peripheral checks, their names and the sizes of a
 /// reading. This file holds values only. The Wi-Fi is not listed: it is a

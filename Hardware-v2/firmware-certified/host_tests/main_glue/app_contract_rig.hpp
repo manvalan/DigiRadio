@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1AA7-1D55-A42E-94C7
+// uses-cert: stamp-file GOLD BD81-845E-B658-FBB9
 /// @file
 /// The volume flow of the app over what main/ composes: the audio profile
 /// route, the recording port, the DSP ports and the DSP task on a fake chip.
@@ -27,15 +27,15 @@
 namespace app_test {
 
 /// The supply, on since the first power-on.
-// uses-cert: stamp GOLD DA06-4CBE-574B-283F
+// uses-cert: stamp GOLD C143-3AF6-2EC6-E30A
 class SupplyOn final : public svc::IAnalogStatus {
 public:
     /// Always on.
-    // uses-cert: stamp GOLD 64FD-9022-54E1-AFB4
+    // uses-cert: stamp GOLD F5CD-00E7-9E88-7B44
     bool analogOn() const override { return true; }
 
     /// The first power-on.
-    // uses-cert: stamp GOLD 79F9-021F-3A6B-30D0
+    // uses-cert: stamp GOLD 5484-8141-063B-66A8
     core::PowerEpoch powerEpoch() const override
     {
         return core::PowerEpoch::first().next();
@@ -43,15 +43,15 @@ public:
 };
 
 /// The mute of the DSP, counted.
-// uses-cert: stamp GOLD C2EB-79F8-78F9-0738
+// uses-cert: stamp GOLD E3E8-748C-B5F8-63BE
 class CountedMute final : public svc::IMute {
 public:
     /// The mute must outlive this.
-    // uses-cert: stamp GOLD C424-6AD4-2EE7-CA45
+    // uses-cert: stamp GOLD AC6D-4492-9045-6D37
     explicit CountedMute(svc::IMute& inner) : inner_(inner) {}
 
     /// Counts and mutes.
-    // uses-cert: stamp GOLD D068-3BBB-B214-423A
+    // uses-cert: stamp GOLD FBDE-3146-D84F-3621
     std::expected<void, svc::SourceError> mute() override
     {
         ++mutes;
@@ -59,7 +59,7 @@ public:
     }
 
     /// Unmutes.
-    // uses-cert: stamp GOLD E1AD-3976-26C3-DB8B
+    // uses-cert: stamp GOLD 0D78-D71B-73A5-48C7
     std::expected<void, svc::SourceError> unmute() override
     {
         return inner_.unmute();
@@ -73,10 +73,10 @@ private:
 };
 
 /// The ports of the services over the DSP task.
-// uses-cert: stamp GOLD DA63-B914-AA93-964B
+// uses-cert: stamp GOLD F1AD-D0DF-7883-FD72
 struct DspPorts {
     /// The mailbox must outlive the ports.
-    // uses-cert: stamp GOLD FA53-28E5-E491-853C
+    // uses-cert: stamp GOLD 5DBA-4ED1-0B1E-FDD7
     explicit DspPorts(dsp::AudioMailbox& mailbox)
         : volume(mailbox), mute(mailbox), route(mailbox)
     {
@@ -88,10 +88,10 @@ struct DspPorts {
 };
 
 /// The DSP side of main/: the task on a fake chip and its ports.
-// uses-cert: stamp GOLD 4F23-5257-B8B0-3FC4
+// uses-cert: stamp GOLD B1D3-7AEC-C10D-3105
 struct Chip {
     /// Ticks once and then keeps ticking in its own thread.
-    // uses-cert: stamp GOLD E4C3-9257-70C5-F80A
+    // uses-cert: stamp GOLD BC50-ACCA-4B36-637D
     Chip()
     {
         holdMixerAsShipped();
@@ -101,7 +101,7 @@ struct Chip {
     }
 
     /// Every trim at unity and the output open, as the program ships.
-    // uses-cert: stamp GOLD 2BA2-B3FF-0D58-38EB
+    // uses-cert: stamp GOLD 5ADF-C5AF-A269-3F16
     void holdMixerAsShipped()
     {
         for (const auto& trim : dsp::kTrimCells) {
@@ -124,7 +124,7 @@ struct Chip {
 };
 
 /// What main/ gives the services: the board and the DSP ports.
-// uses-cert: stamp GOLD 21ED-6BAF-C3C4-D2DF
+// uses-cert: stamp GOLD D0CF-BAA4-9127-2E7E
 inline firmware::ServicesSideParts partsOf(glue_test::Board& board,
                                            Chip& chip, svc::IMute& mute)
 {
@@ -133,10 +133,10 @@ inline firmware::ServicesSideParts partsOf(glue_test::Board& board,
 }
 
 /// The radio as the app reaches it; the NVS of the board outlives it.
-// uses-cert: stamp GOLD D99A-66F5-313F-9B7A
+// uses-cert: stamp GOLD FBAD-ECD1-60DA-583B
 struct AppRadio {
     /// Composes and loads, as at a start.
-    // uses-cert: stamp GOLD 7317-1E35-B23D-9BD9
+    // uses-cert: stamp GOLD ED45-4552-EC62-18B5
     explicit AppRadio(glue_test::Board& board)
         : clock(board.clock),
           side(partsOf(board, chip, chip.mute)),
@@ -148,7 +148,7 @@ struct AppRadio {
     }
 
     /// Runs the services loop for that many rounds.
-    // uses-cert: stamp GOLD 5DE7-A7FC-A073-00DA
+    // uses-cert: stamp GOLD BAAB-BFD0-C271-9D04
     void run(int rounds)
     {
         for (int round = 0; round < rounds; ++round) {
@@ -158,7 +158,7 @@ struct AppRadio {
     }
 
     /// GET /api/audio/profile.
-    // uses-cert: stamp GOLD 185A-AA65-1753-34BA
+    // uses-cert: stamp GOLD CA61-810A-ADAC-F7FC
     boot::HttpResponse get()
     {
         return profile.handle(
@@ -166,7 +166,7 @@ struct AppRadio {
     }
 
     /// PUT /api/audio/profile.
-    // uses-cert: stamp GOLD 03D0-17A1-D015-3709
+    // uses-cert: stamp GOLD 1DA8-59CF-A07B-5731
     boot::HttpResponse put(const std::string& body)
     {
         return profile.handle(
@@ -183,7 +183,7 @@ struct AppRadio {
 };
 
 /// The body with the object of that member replaced.
-// uses-cert: stamp GOLD 6C42-816C-CEEE-0230
+// uses-cert: stamp GOLD 7F86-5EB3-D3EA-4DF4
 inline std::string withObject(std::string body, std::string_view name,
                               const std::string& object)
 {
@@ -195,7 +195,7 @@ inline std::string withObject(std::string body, std::string_view name,
 
 /// What the app sends back: the profile it got, with its master volume and
 /// the enhancements at zero.
-// uses-cert: stamp GOLD C80D-23EA-59DF-F70A
+// uses-cert: stamp GOLD 6A51-4EFB-B1DE-59BA
 inline std::string appBody(const std::string& got, const std::string& db)
 {
     const std::string master =
@@ -206,7 +206,7 @@ inline std::string appBody(const std::string& got, const std::string& db)
 }
 
 /// The volume the radio has saved, or will save, in dB.
-// uses-cert: stamp GOLD 96AA-3C65-B6B0-4E4A
+// uses-cert: stamp GOLD 1BDA-FB3A-CDFF-B284
 inline double savedDb(const AppRadio& radio)
 {
     using Tenth = core::ddB::Scale;
@@ -216,7 +216,7 @@ inline double savedDb(const AppRadio& radio)
 }
 
 /// The master volume GET shows.
-// uses-cert: stamp GOLD A1C0-23A6-99AC-86A5
+// uses-cert: stamp GOLD 5164-E8F1-E1B7-EF67
 inline double shownDb(AppRadio& radio)
 {
     const auto now = radio.ports.audio.profile();

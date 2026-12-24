@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4C59-69A0-FF9D-2BF6
+// uses-cert: stamp-file GOLD 4B15-4771-7FE1-533F
 /// @file
 /// GET and PUT /api/audio/mixer.
 
@@ -38,7 +38,7 @@ constexpr char kMixer[] =
     R"("mute":"unavailable"}]})";
 
 /// The endpoint over its fakes.
-// uses-cert: stamp GOLD 8973-9AF6-7E5B-B84F
+// uses-cert: stamp GOLD B40E-CF8B-2BE5-6599
 struct Rig {
     api_test::FakeMixer mixer;
     api_test::FakeLevelMeters meters;
@@ -47,14 +47,14 @@ struct Rig {
 };
 
 /// PUT of that body.
-// uses-cert: stamp GOLD 3EE0-1DDB-9A99-F12D
+// uses-cert: stamp GOLD 951C-DCE7-B791-160E
 boot::HttpResponse put(Rig& rig, const std::string& body)
 {
     return rig.endpoint.handle(requestOf(HttpMethod::Put, body));
 }
 
 /// The answer of a body that is not taken, with nothing asked.
-// uses-cert: stamp GOLD AC53-FFD6-B82A-3E5A
+// uses-cert: stamp GOLD BED9-3629-79B0-56EF
 void expectBadRequest(const std::string& body, const std::string& reason)
 {
     Rig rig;
@@ -67,7 +67,7 @@ void expectBadRequest(const std::string& body, const std::string& reason)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 1E13-8A45-BEA7-081C
+// uses-cert: stamp GOLD 7D5C-08E9-F17F-9969
 TEST(MixerApi, ShowsEveryStripWithWhatItLetsBeDone)
 {
     Rig rig;
@@ -82,7 +82,7 @@ TEST(MixerApi, ShowsEveryStripWithWhatItLetsBeDone)
     EXPECT_EQ(rig.mixer.applied, 0);
 }
 
-// uses-cert: stamp GOLD 28B2-F398-3B7A-E3C7
+// uses-cert: stamp GOLD A75D-644A-A70D-07AC
 TEST(MixerApi, MetersThatCannotBeReadAreNull)
 {
     Rig rig;
@@ -95,7 +95,7 @@ TEST(MixerApi, MetersThatCannotBeReadAreNull)
     EXPECT_NE(response.body.find(R"("meter_db":null})"), std::string::npos);
 }
 
-// uses-cert: stamp GOLD BC59-91BA-D069-09A4
+// uses-cert: stamp GOLD 15D2-04D8-E68E-A46B
 TEST(MixerApi, APartialPutAsksOnlyWhatItNames)
 {
     Rig rig;
@@ -120,7 +120,7 @@ TEST(MixerApi, APartialPutAsksOnlyWhatItNames)
     EXPECT_EQ(mute.mute, dsp::MuteState::Muted);
 }
 
-// uses-cert: stamp GOLD A7AC-0B93-F3CD-00AF
+// uses-cert: stamp GOLD F1C6-9FC5-E7B0-58D4
 TEST(MixerApi, ARefusalIs409WithItsName)
 {
     Rig rig;
@@ -133,7 +133,7 @@ TEST(MixerApi, ARefusalIs409WithItsName)
     EXPECT_EQ(response.body, R"({"error":"fixed_level"})");
 }
 
-// uses-cert: stamp GOLD 6A80-0E10-F57C-AC53
+// uses-cert: stamp GOLD D5AC-AE00-C2D7-DB92
 TEST(MixerApi, ALevelBeyondEveryStripIsStillALevel)
 {
     Rig rig;
@@ -146,7 +146,7 @@ TEST(MixerApi, ALevelBeyondEveryStripIsStillALevel)
               api_test::kBoundDeciDb);
 }
 
-// uses-cert: stamp GOLD A692-194F-84B2-A034
+// uses-cert: stamp GOLD 5F4B-F016-C6BD-0699
 TEST(MixerApi, AnUnreadableBodyOrAnUnknownStripAsksNothing)
 {
     expectBadRequest("{", "invalid_json");
@@ -165,7 +165,7 @@ TEST(MixerApi, AnUnreadableBodyOrAnUnknownStripAsksNothing)
     expectBadRequest(R"({"inputs":{"id":"radio"}})", "missing_field");
 }
 
-// uses-cert: stamp GOLD 736D-D3F0-61BF-0377
+// uses-cert: stamp GOLD 75D5-9A91-3850-38D8
 TEST(MixerApi, TheSameStripTwiceAsksNothing)
 {
     expectBadRequest(R"({"inputs":[{"id":"radio","muted":true},)"
@@ -173,7 +173,7 @@ TEST(MixerApi, TheSameStripTwiceAsksNothing)
                      "missing_field");
 }
 
-// uses-cert: stamp GOLD 952C-0541-D142-0919
+// uses-cert: stamp GOLD 0999-3F63-88DD-D270
 TEST(MixerApi, ARefusedCommandAsksNothing)
 {
     Rig rig;

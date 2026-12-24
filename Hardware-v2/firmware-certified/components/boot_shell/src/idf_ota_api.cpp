@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F25E-0739-4885-B08B
+// uses-cert: stamp-file GOLD 6EB2-FC25-ABDF-A4D8
 /// @file
 /// ESP-IDF forwarders of the OTA seam. Each method is one ESP-IDF call; no
 /// decision is taken here.
@@ -20,7 +20,7 @@ namespace boot_shell {
 namespace {
 
 /// Partition pointer that a reference stands for.
-// uses-cert: stamp GOLD 3536-5323-A885-32EA
+// uses-cert: stamp GOLD FEE6-6E92-22FC-6C5A
 const esp_partition_t* partitionOf(PartitionRef partition) noexcept
 {
     return reinterpret_cast<const esp_partition_t*>(partition);
@@ -28,7 +28,7 @@ const esp_partition_t* partitionOf(PartitionRef partition) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 5F17-EAF2-7AA3-5024
+// uses-cert: stamp GOLD 3CAB-8FF1-B236-71B1
 PartitionRef IdfOtaApi::findOtaPartition(std::uint8_t subtype) const
 {
     return reinterpret_cast<PartitionRef>(esp_partition_find_first(
@@ -36,7 +36,7 @@ PartitionRef IdfOtaApi::findOtaPartition(std::uint8_t subtype) const
         nullptr));
 }
 
-// uses-cert: stamp GOLD ACC9-7539-91E3-237D
+// uses-cert: stamp GOLD 7D6E-9896-7181-D83C
 EspCode IdfOtaApi::describePartition(PartitionRef partition) const
 {
     esp_app_desc_t description{};
@@ -44,7 +44,7 @@ EspCode IdfOtaApi::describePartition(PartitionRef partition) const
                                              &description);
 }
 
-// uses-cert: stamp GOLD 014B-3BD5-7797-CBEE
+// uses-cert: stamp GOLD 2855-ED8C-D1B4-CBFE
 EspCode IdfOtaApi::readPartition(PartitionRef partition, std::size_t offset,
                                  std::span<std::uint8_t> out) const
 {
@@ -52,14 +52,14 @@ EspCode IdfOtaApi::readPartition(PartitionRef partition, std::size_t offset,
                               out.size());
 }
 
-// uses-cert: stamp GOLD 03B7-7E88-08C4-4310
+// uses-cert: stamp GOLD 8180-7CE3-1AAF-47DF
 std::uint8_t IdfOtaApi::runningSubtype() const
 {
     return static_cast<std::uint8_t>(
         esp_ota_get_running_partition()->subtype);
 }
 
-// uses-cert: stamp GOLD DEEE-D105-459F-1EDE
+// uses-cert: stamp GOLD 24DC-8786-7E7F-421B
 EspResult<OtaSessionId> IdfOtaApi::beginSequentialWrite(
     PartitionRef partition)
 {
@@ -69,44 +69,44 @@ EspResult<OtaSessionId> IdfOtaApi::beginSequentialWrite(
     return valueOf(code, session);
 }
 
-// uses-cert: stamp GOLD 4296-6F7A-8872-A48B
+// uses-cert: stamp GOLD E5F3-A068-58D2-688C
 EspResult<void> IdfOtaApi::writeBlock(OtaSessionId session,
                                       std::span<const std::uint8_t> block)
 {
     return statusOf(esp_ota_write(session, block.data(), block.size()));
 }
 
-// uses-cert: stamp GOLD B643-7C5D-3CA4-1344
+// uses-cert: stamp GOLD 6763-4820-3343-4E94
 EspResult<void> IdfOtaApi::endWrite(OtaSessionId session)
 {
     return statusOf(esp_ota_end(session));
 }
 
-// uses-cert: stamp GOLD 365D-3051-53ED-BDAD
+// uses-cert: stamp GOLD EEE4-8483-B72D-B785
 void IdfOtaApi::abortWrite(OtaSessionId session)
 {
     static_cast<void>(esp_ota_abort(session));
 }
 
-// uses-cert: stamp GOLD 4105-22C9-82DA-7337
+// uses-cert: stamp GOLD F9A7-A4F2-7646-5A4C
 EspResult<void> IdfOtaApi::setBootPartition(PartitionRef partition)
 {
     return statusOf(esp_ota_set_boot_partition(partitionOf(partition)));
 }
 
-// uses-cert: stamp GOLD FBE8-C8D0-9672-3749
+// uses-cert: stamp GOLD F2B1-8D1E-62F0-04AD
 EspResult<void> IdfOtaApi::markRunningValid()
 {
     return statusOf(esp_ota_mark_app_valid_cancel_rollback());
 }
 
-// uses-cert: stamp GOLD 83FE-2131-1D05-1B46
+// uses-cert: stamp GOLD 3449-A182-EE04-3075
 EspResult<void> IdfOtaApi::markRunningInvalidAndReboot()
 {
     return statusOf(esp_ota_mark_app_invalid_rollback_and_reboot());
 }
 
-// uses-cert: stamp GOLD 06A0-7421-9EE0-5E86
+// uses-cert: stamp GOLD D75F-A77B-1309-7EC9
 EspResult<EspCode> IdfOtaApi::runningImageState() const
 {
     esp_ota_img_states_t state{};

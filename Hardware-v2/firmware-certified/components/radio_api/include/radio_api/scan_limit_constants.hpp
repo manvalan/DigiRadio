@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6836-955C-4F8F-4467
+// uses-cert: stamp-file GOLD E18B-8F1C-7682-1200
 /// @file
 /// How long each scan route may wait, and the time its job may take.
 #pragma once
@@ -12,7 +12,7 @@ namespace radio_api {
 
 /// Limit of a route and budget of the job, which ends first and answers
 /// what it has.
-// uses-cert: stamp GOLD 8834-3DCC-42F4-F486
+// uses-cert: stamp GOLD B60E-447D-BFAD-F3D9
 struct ScanLimits {
     /// The caller waits at most this long.
     core::Delay<core::ms> route;

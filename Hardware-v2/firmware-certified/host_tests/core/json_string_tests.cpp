@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8354-9E9B-065A-6A6C
+// uses-cert: stamp-file GOLD 7C05-1AA1-0581-CFA3
 /// @file
 /// Host tests of the JSON recogniser: strings, escapes and UTF-8.
 
@@ -14,7 +14,7 @@ using core::json::SyntaxError;
 using std::string_view_literals::operator""sv;
 using namespace core_test;
 
-// uses-cert: stamp GOLD E45B-5705-397C-A22F
+// uses-cert: stamp GOLD 29C1-DCAF-E7CA-95EA
 TEST(JsonString, AcceptsPlainAndEveryOneLetterEscape)
 {
     for (const char *text :
@@ -24,7 +24,7 @@ TEST(JsonString, AcceptsPlainAndEveryOneLetterEscape)
     }
 }
 
-// uses-cert: stamp GOLD D4C1-A83C-4F75-9391
+// uses-cert: stamp GOLD 080F-3CA8-6CFC-D352
 TEST(JsonString, AcceptsUnicodeEscapesAndSurrogatePairs)
 {
     for (const char *text :
@@ -35,7 +35,7 @@ TEST(JsonString, AcceptsUnicodeEscapesAndSurrogatePairs)
     }
 }
 
-// uses-cert: stamp GOLD 706B-8BD9-73B8-F652
+// uses-cert: stamp GOLD 8198-33A2-4A1D-88C4
 TEST(JsonString, RefusesBadEscapes)
 {
     for (const char *text :
@@ -47,7 +47,7 @@ TEST(JsonString, RefusesBadEscapes)
     }
 }
 
-// uses-cert: stamp GOLD FD3E-C86F-BE30-30DE
+// uses-cert: stamp GOLD 855D-07E5-DFC5-1FDC
 TEST(JsonString, ReportsStringsThatEndTooSoon)
 {
     for (const char *text : {R"(")", R"("abc)", R"("\)", R"("\")",
@@ -56,7 +56,7 @@ TEST(JsonString, ReportsStringsThatEndTooSoon)
     }
 }
 
-// uses-cert: stamp GOLD F2EA-3D38-79C2-1C6A
+// uses-cert: stamp GOLD 57FD-CA6E-B5AD-EFDB
 TEST(JsonString, RefusesRawControlCharacters)
 {
     expectRefused("\"a\nb\"", SyntaxError::Unexpected);
@@ -65,7 +65,7 @@ TEST(JsonString, RefusesRawControlCharacters)
     expectValid("\"\x20\x7F\"");
 }
 
-// uses-cert: stamp GOLD E71D-9EBE-A9ED-CEEE
+// uses-cert: stamp GOLD DC8D-6325-B9D0-7DF5
 TEST(JsonString, AcceptsTheEndsOfEveryUtf8Form)
 {
     for (const char *text :
@@ -76,7 +76,7 @@ TEST(JsonString, AcceptsTheEndsOfEveryUtf8Form)
     }
 }
 
-// uses-cert: stamp GOLD D101-A85D-A433-F9D6
+// uses-cert: stamp GOLD 268E-0171-395A-FAEF
 TEST(JsonString, RefusesMalformedUtf8)
 {
     for (const char *text :

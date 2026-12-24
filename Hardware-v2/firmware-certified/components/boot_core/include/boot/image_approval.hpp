@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1909-603B-1D3A-B707
+// uses-cert: stamp-file GOLD 8676-285E-F389-E9FA
 /// @file
 /// Port that tells whether the release site approves an image.
 #pragma once
@@ -16,7 +16,7 @@ enum class ApprovalVerdict : std::uint8_t { Approved, Withheld };
 /// The approval of an image, as published with the release. The confirm task
 /// asks at every step, so the source it is given must answer without
 /// waiting: composition gives it what the site read job has already found.
-// uses-cert: stamp GOLD 541E-F311-3765-8F36
+// uses-cert: stamp GOLD 2384-7647-7151-D629
 class IImageApproval {
 public:
     /// Lets the concrete source release its resources.
@@ -29,7 +29,7 @@ public:
 };
 
 /// Approves nothing: stands in while the board has no way to read the site.
-// uses-cert: stamp GOLD 357F-F0DA-E877-87CB
+// uses-cert: stamp GOLD 035A-D59D-4172-5507
 class NoImageApproval final : public IImageApproval {
 public:
     /// Always Withheld.

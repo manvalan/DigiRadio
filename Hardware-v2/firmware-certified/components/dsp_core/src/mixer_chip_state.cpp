@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AE36-5A7B-8D0B-CFDF
+// uses-cert: stamp-file GOLD 37F9-6113-A028-D6D7
 /// @file
 /// The mixer cells of the chip.
 
@@ -21,7 +21,7 @@ namespace dsp {
 namespace {
 
 /// The gain a trim word stands for, held within the range of a trim.
-// uses-cert: stamp GOLD 5BC5-8C36-0D70-1BCB
+// uses-cert: stamp GOLD C962-2F99-35B9-AFC0
 std::expected<TrimGain, DspError> gainOf(std::int32_t word)
 {
     using Tenth = core::ddB::Scale;
@@ -40,7 +40,7 @@ std::expected<TrimGain, DspError> gainOf(std::int32_t word)
 }
 
 /// The gain of one trimmed input.
-// uses-cert: stamp GOLD 8A5D-944E-97BE-89C4
+// uses-cert: stamp GOLD 048B-DEFD-91C3-F956
 std::expected<TrimGain, DspError> readTrim(IAdauBus& bus, TrimInput input)
 {
     const auto& cells = kTrimCells[static_cast<std::size_t>(input)];
@@ -48,7 +48,7 @@ std::expected<TrimGain, DspError> readTrim(IAdauBus& bus, TrimInput input)
 }
 
 /// Muted only with both cells of the output mute closed.
-// uses-cert: stamp GOLD 56A1-8E1A-BC51-C5F2
+// uses-cert: stamp GOLD 5A3A-58FD-E509-F2DB
 std::expected<MuteState, DspError> readOutputMute(IAdauBus& bus)
 {
     return readCellWord(bus, kOutputMuteCells.left)
@@ -64,7 +64,7 @@ std::expected<MuteState, DspError> readOutputMute(IAdauBus& bus)
 
 }  // namespace
 
-// uses-cert: stamp GOLD EA5C-8F0F-7CF6-D366
+// uses-cert: stamp GOLD 4B1F-3F6A-C77D-525F
 std::expected<MixerChipState, DspError> readMixerChipState(IAdauBus& bus)
 {
     const TrimGain unity = *TrimGain::make(0);

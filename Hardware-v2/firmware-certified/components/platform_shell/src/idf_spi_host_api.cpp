@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 68CD-ED20-02E9-DB84
+// uses-cert: stamp-file GOLD 2C0B-F6ED-72D9-AC03
 /// @file
 /// ESP-IDF calls of one SPI host.
 
@@ -16,7 +16,7 @@ namespace platform_shell {
 namespace {
 
 /// The driver number of a host of the board.
-// uses-cert: stamp GOLD 6DFC-0E19-1A92-BCD4
+// uses-cert: stamp GOLD CD9C-C9BF-C7A4-B58B
 spi_host_device_t hostOf(platform::SpiHostId host) noexcept
 {
     return host == platform::SpiHostId::ExtFlash ? SPI3_HOST : SPI2_HOST;
@@ -24,13 +24,13 @@ spi_host_device_t hostOf(platform::SpiHostId host) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD DD12-937A-6EA1-004A
+// uses-cert: stamp GOLD AC98-22CA-9569-D398
 IdfSpiHostApi::IdfSpiHostApi(platform::SpiHostId host) noexcept
     : host_{hostOf(host)}
 {
 }
 
-// uses-cert: stamp GOLD AAB5-BF62-1464-2EF8
+// uses-cert: stamp GOLD C47F-CD9F-0E8B-90C0
 platform::PlatformStatus IdfSpiHostApi::initialize(
     const platform::SpiBusSetup& setup)
 {
@@ -45,13 +45,13 @@ platform::PlatformStatus IdfSpiHostApi::initialize(
         spi_bus_initialize(host_, &config, SPI_DMA_CH_AUTO)));
 }
 
-// uses-cert: stamp GOLD A666-5F98-2B59-EAA1
+// uses-cert: stamp GOLD 35C7-4369-A51C-E14B
 platform::PlatformStatus IdfSpiHostApi::release()
 {
     return statusOf(espCodeOf(spi_bus_free(host_)));
 }
 
-// uses-cert: stamp GOLD 8531-6B9A-242C-7269
+// uses-cert: stamp GOLD 1C62-5DC9-6B5B-95AB
 platform::PlatformResult<platform::SpiHandleId> IdfSpiHostApi::addDevice(
     const platform::SpiDeviceConfig& config)
 {
@@ -71,7 +71,7 @@ platform::PlatformResult<platform::SpiHandleId> IdfSpiHostApi::addDevice(
         .transform([id] { return id; });
 }
 
-// uses-cert: stamp GOLD 330F-88C6-3708-67C3
+// uses-cert: stamp GOLD 456B-4BD7-04EB-3D2A
 platform::PlatformStatus IdfSpiHostApi::removeDevice(
     platform::SpiHandleId device)
 {
@@ -87,7 +87,7 @@ platform::PlatformStatus IdfSpiHostApi::removeDevice(
     return removed;
 }
 
-// uses-cert: stamp GOLD 341F-60EC-92B0-30F2
+// uses-cert: stamp GOLD 9470-589B-F463-1022
 platform::PlatformResult<core::Size<core::bytes>> IdfSpiHostApi::transfer(
     platform::SpiHandleId device, const platform::SpiFrame& frame)
 {
@@ -98,7 +98,7 @@ platform::PlatformResult<core::Size<core::bytes>> IdfSpiHostApi::transfer(
     return IdfSpiDevice{handle}.transfer(frame.out, frame.in);
 }
 
-// uses-cert: stamp GOLD 6F01-668D-2387-F57A
+// uses-cert: stamp GOLD ADC3-1652-0AED-74B2
 spi_device_handle_t IdfSpiHostApi::handleOf(
     platform::SpiHandleId device) const noexcept
 {

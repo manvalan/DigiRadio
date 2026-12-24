@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D568-8696-06B1-D41B
+// uses-cert: stamp-file GOLD 66A1-5DAD-8DE5-5BC3
 /// @file
 /// Gains and cells of the trim glide tests.
 #pragma once

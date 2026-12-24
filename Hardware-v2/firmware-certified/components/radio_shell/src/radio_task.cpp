@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D532-E729-C39F-F196
+// uses-cert: stamp-file GOLD 3FD9-DBFA-A9F6-8D95
 /// @file
 /// The loop of the radio task.
 
@@ -10,12 +10,12 @@
 
 namespace radio_shell {
 
-// uses-cert: stamp GOLD D5C0-F9C7-1707-3B32
+// uses-cert: stamp GOLD ADCE-FCBE-5187-F0B3
 RadioTask::RadioTask(const RadioTaskParts& parts) noexcept : parts_(parts)
 {
 }
 
-// uses-cert: stamp GOLD 9421-89CD-D0A0-344E
+// uses-cert: stamp GOLD 9D61-4442-B130-9DAF
 void RadioTask::step()
 {
     if (parts_.service.scanActivity() == radio::ScanActivity::Running) {
@@ -30,14 +30,14 @@ void RadioTask::step()
     serve(wait);
 }
 
-// uses-cert: stamp GOLD FF62-B058-BD78-A8B8
+// uses-cert: stamp GOLD F6DE-28AB-21FA-A4C3
 core::Delay<core::ms> RadioTask::dueIn() const
 {
     return std::min(nextRefresh_, parts_.activities.nextDue()) -
            parts_.clock.now();
 }
 
-// uses-cert: stamp GOLD 9192-BD52-C4B9-A00B
+// uses-cert: stamp GOLD 7874-E236-338E-BF13
 void RadioTask::runPeriodic()
 {
     if (parts_.clock.now() >= nextRefresh_) {
@@ -47,7 +47,7 @@ void RadioTask::runPeriodic()
     parts_.activities.runDue(parts_.service);
 }
 
-// uses-cert: stamp GOLD AB7F-1537-E390-FBC1
+// uses-cert: stamp GOLD E74A-00BA-C234-AFD0
 void RadioTask::serve(core::Delay<core::ms> most)
 {
     if (const auto taken = parts_.mailbox.take(most)) {
@@ -55,7 +55,7 @@ void RadioTask::serve(core::Delay<core::ms> most)
     }
 }
 
-// uses-cert: stamp GOLD 543B-F00A-D01F-96D1
+// uses-cert: stamp GOLD AFE6-2209-1F04-0C06
 void RadioTask::run(const boot::IRunCondition& condition)
 {
     while (condition.keepRunning()) {
@@ -63,7 +63,7 @@ void RadioTask::run(const boot::IRunCondition& condition)
     }
 }
 
-// uses-cert: stamp GOLD DEFF-55BB-7BD3-6E4E
+// uses-cert: stamp GOLD 8FDA-FDEB-2D72-551C
 void RadioTask::scanTurn()
 {
     const core::Delay<core::ms> noWait{0};
@@ -75,14 +75,14 @@ void RadioTask::scanTurn()
     static_cast<void>(execute(radio::command::AdvanceScan{}));
 }
 
-// uses-cert: stamp GOLD ADF1-660A-2E35-5333
+// uses-cert: stamp GOLD 6503-C7BA-F052-466C
 void RadioTask::answer(const TakenCommand& taken)
 {
     parts_.activities.beforeCommand(parts_.service, taken.command);
     parts_.mailbox.complete(taken.ticket, execute(taken.command));
 }
 
-// uses-cert: stamp GOLD 57FB-2D38-07F2-A4EF
+// uses-cert: stamp GOLD 5FF8-80B0-0276-1741
 void RadioTask::refresh()
 {
     // The health carries the outcome: there is no caller to answer.
@@ -93,7 +93,7 @@ void RadioTask::refresh()
                                 core::Delay<core::ms>{1});
 }
 
-// uses-cert: stamp GOLD 45D5-7DD0-B45C-FC2D
+// uses-cert: stamp GOLD 2732-B7E6-674E-26AC
 radio::CommandStatus RadioTask::execute(const radio::RadioCommand& command)
 {
     const radio::CommandStatus status = parts_.service.handle(command);

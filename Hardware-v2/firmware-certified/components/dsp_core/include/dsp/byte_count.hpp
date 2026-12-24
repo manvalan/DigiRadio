@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3135-6971-BE89-8F13
+// uses-cert: stamp-file GOLD C17F-3E9A-35C0-791E
 /// @file
 /// A length in bytes. A type of its own until core::Size<bytes> exists.
 #pragma once
@@ -9,19 +9,19 @@
 namespace dsp {
 
 /// A number of bytes.
-// uses-cert: stamp GOLD FDC3-5104-6951-90B4
+// uses-cert: stamp GOLD 412F-7C25-601B-00F1
 class ByteCount {
 public:
     /// No bytes.
     constexpr ByteCount() noexcept = default;
 
     /// This many bytes.
-    // uses-cert: stamp GOLD CF00-81C5-11B4-2C73
+    // uses-cert: stamp GOLD 01DC-CC54-EB6A-7410
     explicit constexpr ByteCount(std::size_t bytes) noexcept
         : bytes_(bytes) {}
 
     /// The number of bytes.
-    // uses-cert: stamp GOLD 52EE-10AE-A5C3-ECB3
+    // uses-cert: stamp GOLD F2AB-9DD3-C723-BE87
     [[nodiscard]] constexpr std::size_t value() const noexcept
     {
         return bytes_;

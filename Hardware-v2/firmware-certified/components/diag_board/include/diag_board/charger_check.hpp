@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 49D8-356D-5C94-1C34
+// uses-cert: stamp-file GOLD 35A0-EE41-81D4-3B5B
 /// @file
 /// Check of the BQ25896 charger.
 #pragma once
@@ -29,12 +29,12 @@ enum class SafeConfig : std::uint8_t { NotTried, Applied, Failed };
 /// An error NotPowered means the I2C bus was not opened. onSafeConfig()
 /// runs in the start, before the task that calls onStatus() exists; read()
 /// may run in any task. It writes to no chip.
-// uses-cert: stamp GOLD 965F-8400-4303-7030
+// uses-cert: stamp GOLD 4BB1-D323-524D-2713
 class ChargerCheck final : public IDiagCheck,
                            public power::IChargerObserver {
 public:
     /// The declaration that counts in this start.
-    // uses-cert: stamp GOLD F0CF-3FF7-54A8-FED2
+    // uses-cert: stamp GOLD 3027-AA9C-0779-64C7
     explicit ChargerCheck(power::BatteryFitted fitted) noexcept
         : fitted_(fitted)
     {

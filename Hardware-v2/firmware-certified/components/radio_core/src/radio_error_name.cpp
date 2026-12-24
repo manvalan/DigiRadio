@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E1D3-CAB7-9237-A532
+// uses-cert: stamp-file GOLD 0C5F-FA27-8C7B-057B
 /// @file
 /// Table of the error names.
 
@@ -10,7 +10,7 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 82F4-31E7-6473-EDCD
+// uses-cert: stamp GOLD C379-77C7-73FC-7AFE
 std::string_view radioErrorName(RadioError error) noexcept
 {
     return kRadioErrorNames[std::to_underlying(error)];

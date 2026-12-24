@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9BBD-C3C4-36F0-A020
+// uses-cert: stamp-file GOLD CDFB-4B1A-7F73-4292
 /// @file
 /// JSON of /api/audio/mixer.
 #pragma once

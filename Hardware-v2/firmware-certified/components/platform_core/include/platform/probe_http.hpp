@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3A68-AE94-9AE1-52B0
+// uses-cert: stamp-file GOLD 1316-0903-2CAD-8AA6
 /// @file
 /// HTTP answer of a pin probe request.
 #pragma once
@@ -9,7 +9,7 @@
 namespace platform {
 
 /// True when the request was refused by the present state of the board.
-// uses-cert: stamp GOLD D0A1-29FD-5D7E-E3B2
+// uses-cert: stamp GOLD 4185-AFD5-B5C2-1343
 [[nodiscard]] inline bool isStateConflict(PlatformError error) noexcept
 {
     return error == PlatformError::Busy || error == PlatformError::NotPowered
@@ -18,7 +18,7 @@ namespace platform {
 }
 
 /// HTTP status that reports the outcome of a probe request.
-// uses-cert: stamp GOLD 11A6-C97F-610B-81A4
+// uses-cert: stamp GOLD 6C14-B687-6318-61AC
 [[nodiscard]] inline int probeHttpStatus(
     const PlatformStatus& status) noexcept
 {

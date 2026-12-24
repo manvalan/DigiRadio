@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E5F3-9D37-72A1-7994
+// uses-cert: stamp-file GOLD 57FF-E731-81A2-5524
 /// @file
 /// Host tests of the mixer state the DSP task reads from the chip.
 
@@ -14,7 +14,7 @@ namespace {
 using dsp::test::TaskBench;
 
 /// Puts the same word in both cells of a stereo pair.
-// uses-cert: stamp GOLD 67E9-223A-2AC0-6A9A
+// uses-cert: stamp GOLD A177-866E-A5FB-2CA6
 void hold(TaskBench& bench, const dsp::StereoCells& cells, std::int32_t word)
 {
     bench.preload(cells.left, word);
@@ -22,7 +22,7 @@ void hold(TaskBench& bench, const dsp::StereoCells& cells, std::int32_t word)
 }
 
 /// Puts a word in the left cell of the trim of an input.
-// uses-cert: stamp GOLD 4E30-62AC-1CCD-6A8F
+// uses-cert: stamp GOLD C5D7-1F50-587C-1AFD
 void holdTrim(TaskBench& bench, dsp::TrimInput input, std::int32_t word)
 {
     const auto& cells = dsp::kTrimCells[static_cast<std::size_t>(input)];
@@ -32,7 +32,7 @@ void holdTrim(TaskBench& bench, dsp::TrimInput input, std::int32_t word)
 }  // namespace
 
 /// Each trim is shown in dB, held within its range.
-// uses-cert: stamp GOLD 410A-C775-21F8-BF50
+// uses-cert: stamp GOLD 3194-0426-DB6B-939E
 TEST(MixerChipState, IsPublishedAfterTheFirstTick)
 {
     TaskBench bench;
@@ -49,7 +49,7 @@ TEST(MixerChipState, IsPublishedAfterTheFirstTick)
 }
 
 /// A command is answered with what it left.
-// uses-cert: stamp GOLD 6AD3-3323-AD68-FA5E
+// uses-cert: stamp GOLD C50A-F087-4C78-9850
 TEST(MixerChipState, FollowsTheCommands)
 {
     TaskBench bench;
@@ -62,7 +62,7 @@ TEST(MixerChipState, FollowsTheCommands)
 }
 
 /// Without the supply nothing is known.
-// uses-cert: stamp GOLD 548F-DC44-3601-E1AC
+// uses-cert: stamp GOLD DD7E-12CC-FB41-C297
 TEST(MixerChipState, IsDroppedWithTheSupply)
 {
     TaskBench bench;

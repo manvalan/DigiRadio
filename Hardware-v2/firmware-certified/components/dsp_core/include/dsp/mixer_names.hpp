@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DD24-CA6A-1E46-DBED
+// uses-cert: stamp-file GOLD E21A-CF26-B158-D976
 /// @file
 /// The names of the mixer in the JSON of the app.
 #pragma once

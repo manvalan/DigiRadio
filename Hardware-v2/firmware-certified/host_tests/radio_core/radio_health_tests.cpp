@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 184B-DFDB-2E3D-B655
+// uses-cert: stamp-file GOLD 6284-A43B-07E9-CB1E
 /// @file
 /// Host tests of the radio health value and of its source seam.
 
@@ -9,7 +9,7 @@
 
 namespace {
 
-// uses-cert: stamp GOLD FA38-084E-B4D6-D759
+// uses-cert: stamp GOLD E500-59C0-3E9D-631E
 TEST(RadioHealth, startsWithTheAnalogSideOff)
 {
     const radio::RadioHealth health{};
@@ -21,7 +21,7 @@ TEST(RadioHealth, startsWithTheAnalogSideOff)
     EXPECT_FALSE(health.dab.has_value());
 }
 
-// uses-cert: stamp GOLD 5668-6432-0515-3588
+// uses-cert: stamp GOLD 2EA4-CF44-363D-17C0
 TEST(RadioHealthSource, givesTheHealthItHolds)
 {
     radio_test::FakeRadioHealthSource fake;

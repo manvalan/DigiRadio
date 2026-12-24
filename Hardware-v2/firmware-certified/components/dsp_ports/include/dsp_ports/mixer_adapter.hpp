@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6CDF-42A1-642E-4804
+// uses-cert: stamp-file GOLD 2368-93FD-5EFD-F897
 /// @file
 /// The mixer of the HTTP layer over the DSP task.
 #pragma once
@@ -17,7 +17,7 @@
 namespace dsp_ports {
 
 /// What the mixer reads and drives; all must outlive it.
-// uses-cert: stamp GOLD DE62-CFA9-DA85-5E56
+// uses-cert: stamp GOLD 10B7-69F4-8BE2-2290
 struct MixerAdapterPorts {
     /// Commands of the DSP task.
     dsp::AudioMailbox& mailbox;
@@ -33,11 +33,11 @@ struct MixerAdapterPorts {
 /// of the listened input exists, as the mute of the source; the other inputs
 /// have none, and no input has one while the beep plays. It records nothing:
 /// that belongs to the services.
-// uses-cert: stamp GOLD EC20-617A-0608-F2D6
+// uses-cert: stamp GOLD D0BE-2082-6CD5-2F9C
 class MixerAdapter final : public api::IMixer {
 public:
     /// Every port must outlive the adapter.
-    // uses-cert: stamp GOLD 1582-806D-4C4F-D8AE
+    // uses-cert: stamp GOLD C3C7-4570-D3DB-85B0
     explicit MixerAdapter(MixerAdapterPorts ports) noexcept
         : ports_(ports) {}
 

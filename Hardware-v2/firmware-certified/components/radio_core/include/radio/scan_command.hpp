@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5879-867E-E7E7-5D75
+// uses-cert: stamp-file GOLD 40D3-579D-10BE-D673
 /// @file
 /// What the radio task can be asked about the long operations.
 #pragma once
@@ -10,18 +10,18 @@
 namespace radio::command {
 
 /// Start a seek or a scan.
-// uses-cert: stamp GOLD F4B0-CD4B-49F2-34C2
+// uses-cert: stamp GOLD A8E3-BB08-7783-7C28
 struct StartScan {
     /// What to do.
     ScanRequest request;
 };
 
 /// Stop the operation under way, giving back what played.
-// uses-cert: stamp GOLD 6B8D-2190-5DE9-BB75
+// uses-cert: stamp GOLD 01F3-B34D-5315-D9BC
 struct CancelScan {};
 
 /// Give the operation under way its next turn.
-// uses-cert: stamp GOLD 5A2B-2569-B74D-9696
+// uses-cert: stamp GOLD F749-D46B-FB68-1FDB
 struct AdvanceScan {};
 
 /// Whether a command type is one of these.

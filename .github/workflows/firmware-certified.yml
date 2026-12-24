@@ -31,7 +31,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install git+https://github.com/manvalan/uses-certifier
+      - run: pip install "git+https://github.com/manvalan/uses-certifier@f23ede6b3a9fdbbaa5fe67dc768fdd72edb64720"  # 0.9.0
       - run: uses-certifier fetch-rules --ref "$(cat RULES_REF)"
         env:
           USES_RULES_CACHE: ${{ github.workspace }}/Hardware-v2/firmware-certified/.uses-rules
@@ -50,7 +50,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install git+https://github.com/manvalan/uses-certifier
+      - run: pip install "git+https://github.com/manvalan/uses-certifier@f23ede6b3a9fdbbaa5fe67dc768fdd72edb64720"  # 0.9.0
       - run: uses-certifier fetch-rules --ref "$(cat RULES_REF)"
         env:
           USES_RULES_CACHE: ${{ github.workspace }}/Hardware-v2/firmware-certified/.uses-rules

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F326-55D5-7309-7BB8
+// uses-cert: stamp-file GOLD 0206-2736-8391-C63E
 /// @file
 /// Sizes of the files and volumes of the file store tests. Values only.
 #pragma once

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EC72-E5D1-2BA8-C4A8
+// uses-cert: stamp-file GOLD 4FB0-A5E2-0F7A-CAC2
 /// @file
 /// Asks for the audio again.
 
@@ -8,7 +8,7 @@
 
 namespace bt1058 {
 
-// uses-cert: stamp GOLD 9121-8E90-FDE5-8CC7
+// uses-cert: stamp GOLD 73B0-62F3-09D8-CA86
 void BtAudioKick::tick(core::Instant<core::ms> now,
                        A2dpState state) noexcept
 {
@@ -22,7 +22,7 @@ void BtAudioKick::tick(core::Instant<core::ms> now,
     }
 }
 
-// uses-cert: stamp GOLD 0008-D9A2-6AA8-ADE8
+// uses-cert: stamp GOLD 5900-F2A2-9638-F70D
 std::optional<BtJobLine> BtAudioKick::nextLine(
     core::Instant<core::ms> now) const noexcept
 {
@@ -33,7 +33,7 @@ std::optional<BtJobLine> BtAudioKick::nextLine(
     return BtJobLine{kAtStartAudio};
 }
 
-// uses-cert: stamp GOLD E880-EDE6-ED3C-BBDD
+// uses-cert: stamp GOLD 0D44-713E-AE78-3CF6
 void BtAudioKick::markSent(core::Instant<core::ms> now) noexcept
 {
     ++kicks_;

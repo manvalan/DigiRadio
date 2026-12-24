@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 588C-0ED7-B1AD-7999
+// uses-cert: stamp-file GOLD 3677-53BD-0861-BD7F
 /// @file
 /// The mixer of the HTTP layer over the DSP task.
 
@@ -29,7 +29,7 @@ static_assert((kMixerCommandsPerRequest - 1) * kSoundCommandTimeout
               "apply must answer within the reply time of the port");
 
 /// A level in dB as the typed level of the services, held in the range.
-// uses-cert: stamp GOLD C590-3A36-F620-C659
+// uses-cert: stamp GOLD 6F17-A761-2FD4-54D9
 core::Level<core::ddB> tenthsOf(double db, const dsp::LevelSpan& span)
 {
     using Tenth = core::ddB::Scale;
@@ -40,7 +40,7 @@ core::Level<core::ddB> tenthsOf(double db, const dsp::LevelSpan& span)
 }
 
 /// The strip the chosen source plays through; the beep has none.
-// uses-cert: stamp GOLD 15B8-2254-1C37-47A3
+// uses-cert: stamp GOLD B9C2-2B08-FF12-432F
 std::optional<dsp::MixerInput> stripOf(svc::AudioSource source)
 {
     switch (source) {
@@ -58,7 +58,7 @@ std::optional<dsp::MixerInput> stripOf(svc::AudioSource source)
 }
 
 /// The program's capabilities, with a mute only for the listened input.
-// uses-cert: stamp GOLD 4AEB-903A-068E-871F
+// uses-cert: stamp GOLD B371-417B-0979-83E0
 dsp::MixerCapabilities capabilitiesFor(
     std::optional<dsp::MixerInput> listened)
 {
@@ -72,14 +72,14 @@ dsp::MixerCapabilities capabilitiesFor(
 }
 
 /// What the chip was last read to hold of the mixer.
-// uses-cert: stamp GOLD BE7E-F78A-D643-E9AD
+// uses-cert: stamp GOLD EE0E-5346-F11C-A9E7
 struct Held {
     dsp::AudioSettings audio;
     dsp::MixerChipState mixer;
 };
 
 /// Known only on a running chip.
-// uses-cert: stamp GOLD D139-B49D-9B5A-579A
+// uses-cert: stamp GOLD 0A9F-32AC-FA86-3376
 std::optional<Held> heldOf(const dsp::AudioSnapshot& snapshot)
 {
     const dsp::DspSnapshot status = snapshot.latest();
@@ -92,7 +92,7 @@ std::optional<Held> heldOf(const dsp::AudioSnapshot& snapshot)
 
 /// Every input at the trim the program ships and every mute open, with the
 /// chosen volume on the speaker.
-// uses-cert: stamp GOLD 7669-A079-644B-835A
+// uses-cert: stamp GOLD 4309-C9D3-DDC5-1FF0
 dsp::MixerStateParts storedParts(core::VolumeLevel volume)
 {
     const dsp::InputStrip input{
@@ -107,7 +107,7 @@ dsp::MixerStateParts storedParts(core::VolumeLevel volume)
 }
 
 /// Puts what the chip holds over the stored parts.
-// uses-cert: stamp GOLD 257D-A126-720F-FEDD
+// uses-cert: stamp GOLD 9FFE-A593-05BA-FF44
 void overlay(dsp::MixerStateParts& parts, const Held& held,
              const dsp::MixerCapabilities& capabilities)
 {
@@ -122,7 +122,7 @@ void overlay(dsp::MixerStateParts& parts, const Held& held,
 }
 
 /// The command of the DSP task that carries the action out.
-// uses-cert: stamp GOLD EE7B-2B15-E1C2-984C
+// uses-cert: stamp GOLD 2464-C777-1924-97B4
 dsp::AudioCommand commandOf(const dsp::MixerAction& action)
 {
     return std::visit(
@@ -138,7 +138,7 @@ dsp::AudioCommand commandOf(const dsp::MixerAction& action)
 }
 
 /// What the app is told about a command that failed.
-// uses-cert: stamp GOLD 9004-B5F3-64BF-F41A
+// uses-cert: stamp GOLD 726C-92F2-250B-01B2
 dsp::MixerRefusal refusalOf(dsp::DspError cause)
 {
     return cause == dsp::DspError::NotPowered ? dsp::MixerRefusal::AnalogOff
@@ -147,13 +147,13 @@ dsp::MixerRefusal refusalOf(dsp::DspError cause)
 
 }  // namespace
 
-// uses-cert: stamp GOLD C903-1C39-2233-D7F1
+// uses-cert: stamp GOLD 516D-925F-1319-C413
 api::MixerView MixerAdapter::view() const
 {
     return seen(ports_.source.hold());
 }
 
-// uses-cert: stamp GOLD 77DD-25B4-E76E-D17E
+// uses-cert: stamp GOLD F3B7-2B2C-7A86-7C58
 std::expected<void, dsp::MixerRefusal> MixerAdapter::apply(
     std::span<const dsp::MixerChange> changes)
 {
@@ -175,7 +175,7 @@ std::expected<void, dsp::MixerRefusal> MixerAdapter::apply(
 }
 
 /// The mixer with the source held as given.
-// uses-cert: stamp GOLD DE41-C8FC-D84D-8FE0
+// uses-cert: stamp GOLD CBEF-557D-BE33-9C62
 api::MixerView MixerAdapter::seen(const svc::SourceHold& held) const
 {
     const auto listened = stripOf(held.current);
@@ -196,7 +196,7 @@ api::MixerView MixerAdapter::seen(const svc::SourceHold& held) const
 }
 
 /// Whether a change may be asked of the chip now.
-// uses-cert: stamp GOLD C52F-98D0-07B1-2277
+// uses-cert: stamp GOLD 41A9-5EDC-1B81-E4A5
 std::expected<void, dsp::MixerRefusal> MixerAdapter::ready() const
 {
     if (ports_.snapshot.latest().state == dsp::DspState::AnalogOff) {
@@ -209,7 +209,7 @@ std::expected<void, dsp::MixerRefusal> MixerAdapter::ready() const
 }
 
 /// Carries out one action.
-// uses-cert: stamp GOLD C4FC-CFCF-D259-B6BC
+// uses-cert: stamp GOLD 6480-5850-ADEE-EF4E
 std::expected<void, dsp::MixerRefusal> MixerAdapter::send(
     const dsp::MixerAction& action)
 {

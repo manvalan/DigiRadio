@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 115B-8173-931F-3795
+// uses-cert: stamp-file GOLD B32C-8AD9-A026-76A6
 /// @file
 /// JSON of the sleep.
 
@@ -14,19 +14,19 @@
 
 namespace svc_shell {
 
-// uses-cert: stamp GOLD C62B-7F82-B34A-007A
+// uses-cert: stamp GOLD 723A-4390-BD15-F7C4
 SleepHealthPart::SleepHealthPart(const svc::ISleepControl& control) noexcept
     : control_(control)
 {
 }
 
-// uses-cert: stamp GOLD 5D46-8F8E-7840-E872
+// uses-cert: stamp GOLD A037-4BFB-73B7-0769
 boot::SectionName SleepHealthPart::name() const
 {
     return boot::SectionName::fixed(kSleepPartName);
 }
 
-// uses-cert: stamp GOLD B271-78B9-CE9A-593E
+// uses-cert: stamp GOLD 7603-89C7-CCF5-4658
 std::optional<boot::SectionValue> SleepHealthPart::renderValue() const
 {
     const svc::SleepStatus status = control_.status();

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5399-8042-627E-4DFF
+// uses-cert: stamp-file GOLD C8C0-1B2E-9806-B894
 /// @file
 /// The audio profile sent by the app, validated as the legacy firmware.
 
@@ -21,7 +21,7 @@ namespace {
 using Step = std::expected<void, ApiError>;
 
 /// Reads the active source.
-// uses-cert: stamp GOLD 6D5F-2AD2-D2A5-35C0
+// uses-cert: stamp GOLD 641F-B6EB-49B1-826D
 Step readSource(const JsonObject &body, AudioSource &source)
 {
     const auto token = body.text(keys::kActiveSource);
@@ -38,7 +38,7 @@ Step readSource(const JsonObject &body, AudioSource &source)
 }
 
 /// Reads both channels of the master volume.
-// uses-cert: stamp GOLD 4960-C7F9-666C-88EA
+// uses-cert: stamp GOLD 11FB-B9B6-26FE-4F4C
 Step readMaster(const JsonObject &body, MasterView &master)
 {
     const auto object = body.object(keys::kMaster);
@@ -53,7 +53,7 @@ Step readMaster(const JsonObject &body, MasterView &master)
 }
 
 /// Reads a centre frequency, dropping its fraction as the legacy does.
-// uses-cert: stamp GOLD AC78-95D5-6B13-AE1F
+// uses-cert: stamp GOLD 5BC9-C3C9-F934-7475
 Step readCenter(const JsonObject &object, std::uint32_t &centerHz)
 {
     const auto number = object.decimal(keys::kCenterHz);
@@ -69,7 +69,7 @@ Step readCenter(const JsonObject &object, std::uint32_t &centerHz)
 }
 
 /// Reads one band.
-// uses-cert: stamp GOLD 45FE-7AD6-EE06-C985
+// uses-cert: stamp GOLD 1F54-F312-9C57-8893
 Step readBand(const JsonObject &object, EqBandView &band)
 {
     return readWithin(object, keys::kGainDb, kGainDbRange, band.gainDb)
@@ -80,7 +80,7 @@ Step readBand(const JsonObject &object, EqBandView &band)
 }
 
 /// Reads the bands of the list, in order.
-// uses-cert: stamp GOLD 688B-94E1-981E-8B95
+// uses-cert: stamp GOLD 550F-5E02-4C7E-8B20
 Step readBands(const JsonArray &list,
                std::array<EqBandView, kEqBandCount> &eq)
 {
@@ -94,7 +94,7 @@ Step readBands(const JsonArray &list,
 }
 
 /// Reads the equalizer.
-// uses-cert: stamp GOLD BD06-6D00-EB53-998F
+// uses-cert: stamp GOLD CA9D-36E4-7C4A-B1B1
 Step readEq(const JsonObject &body,
             std::array<EqBandView, kEqBandCount> &eq)
 {
@@ -104,7 +104,7 @@ Step readEq(const JsonObject &body,
 }
 
 /// Reads one level of the enhancements.
-// uses-cert: stamp GOLD 6536-56DA-78AF-B2D4
+// uses-cert: stamp GOLD ADD0-BAA2-D149-7378
 Step readLevel(const JsonObject &object, std::string_view name,
                std::uint8_t &level)
 {
@@ -115,7 +115,7 @@ Step readLevel(const JsonObject &object, std::string_view name,
 }
 
 /// Reads both levels; an absent object leaves them at zero.
-// uses-cert: stamp GOLD 93AB-709B-00B0-BF09
+// uses-cert: stamp GOLD 39E4-4E4E-C534-BDAE
 Step readEnhancements(const JsonObject &body, EnhancementsView &levels)
 {
     const auto object = body.object(keys::kEnhancements);
@@ -131,7 +131,7 @@ Step readEnhancements(const JsonObject &body, EnhancementsView &levels)
 }
 
 /// The whole profile of a body.
-// uses-cert: stamp GOLD ED10-EC5B-5256-3377
+// uses-cert: stamp GOLD DDAC-B8B7-0A3A-2DA5
 std::expected<AudioProfileView, ApiError> profileOf(const JsonObject &body)
 {
     AudioProfileView profile;
@@ -145,7 +145,7 @@ std::expected<AudioProfileView, ApiError> profileOf(const JsonObject &body)
 
 }  // namespace
 
-// uses-cert: stamp GOLD B1F1-E86E-BC27-4E1A
+// uses-cert: stamp GOLD DAE9-04E7-1804-858B
 std::expected<AudioProfileView, ApiError> parseAudioProfile(
     std::string_view body)
 {

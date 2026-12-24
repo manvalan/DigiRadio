@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C7DA-49DD-0FBF-6ED4
+// uses-cert: stamp-file GOLD B31E-507A-DA16-99FD
 /// @file
 /// Host tests of the 24AA025E64 EEPROM driver.
 
@@ -23,7 +23,7 @@ using Bytes = std::vector<std::uint8_t>;
 using Frames = std::vector<Bytes>;
 
 /// A driver over a fake EEPROM.
-// uses-cert: stamp GOLD D7F1-1EE6-A72E-80FE
+// uses-cert: stamp GOLD 138B-D2DD-A4E0-3483
 struct Rig {
     /// The fake bus and device.
     storage_test::FakeEepromBus bus;
@@ -35,7 +35,7 @@ struct Rig {
 
 /// Expects a failure with the given error.
 template <typename Result>
-// uses-cert: stamp GOLD 215E-145D-F776-AA13
+// uses-cert: stamp GOLD 2805-DDD8-E8A3-EEF1
 void expectError(const Result& result, PlatformError error)
 {
     ASSERT_FALSE(result.has_value());
@@ -43,14 +43,14 @@ void expectError(const Result& result, PlatformError error)
 }
 
 /// Bytes of a frame or range.
-// uses-cert: stamp GOLD 5A08-A91F-0609-EAD5
+// uses-cert: stamp GOLD 438C-3FB3-93B4-905A
 Bytes bytesOf(std::span<const std::uint8_t> raw)
 {
     return {raw.begin(), raw.end()};
 }
 
 /// Puts the bytes into the memory of the device.
-// uses-cert: stamp GOLD F49E-400B-6CC0-20D5
+// uses-cert: stamp GOLD D400-6F22-F0BD-CFF4
 void preload(Rig& rig, std::uint8_t address,
              std::span<const std::uint8_t> bytes)
 {
@@ -59,7 +59,7 @@ void preload(Rig& rig, std::uint8_t address,
 
 }  // namespace
 
-// uses-cert: stamp GOLD FF6C-EF55-A2FC-DB2E
+// uses-cert: stamp GOLD 64FB-97E3-414F-0490
 TEST(Eeprom24ChangedPages, IsEmptyForEqualBytes)
 {
     EXPECT_TRUE(changedPages(storage_test::kEepromData,
@@ -68,7 +68,7 @@ TEST(Eeprom24ChangedPages, IsEmptyForEqualBytes)
                     .none());
 }
 
-// uses-cert: stamp GOLD DEFF-E056-0BD1-47D8
+// uses-cert: stamp GOLD FC97-4F90-FE04-C512
 TEST(Eeprom24ChangedPages, MarksOnlyThePageOfADifferentByte)
 {
     const auto changed = changedPages(storage_test::kEepromData,
@@ -78,7 +78,7 @@ TEST(Eeprom24ChangedPages, MarksOnlyThePageOfADifferentByte)
     EXPECT_TRUE(changed.test(storage_test::kEepromInPageNumber));
 }
 
-// uses-cert: stamp GOLD 50F2-BB7F-48CD-9ECD
+// uses-cert: stamp GOLD 4522-A25F-4156-94AD
 TEST(Eeprom24ChangedPages, MarksBothPagesOfARangeThatCrosses)
 {
     const auto changed = changedPages(storage_test::kEepromBlank,
@@ -89,7 +89,7 @@ TEST(Eeprom24ChangedPages, MarksBothPagesOfARangeThatCrosses)
     EXPECT_TRUE(changed.test(2));
 }
 
-// uses-cert: stamp GOLD EE9B-BC1C-62C0-0E21
+// uses-cert: stamp GOLD B3DA-4E4F-ABCA-E7AA
 TEST(Eeprom24, ReadsFromTheWordAddress)
 {
     Rig rig;
@@ -99,7 +99,7 @@ TEST(Eeprom24, ReadsFromTheWordAddress)
     EXPECT_EQ(out, bytesOf(storage_test::kEepromData));
 }
 
-// uses-cert: stamp GOLD ED1B-E35F-EC79-DD99
+// uses-cert: stamp GOLD 88A2-1101-4595-D9D7
 TEST(Eeprom24, AShortReadFails)
 {
     Rig rig;
@@ -108,7 +108,7 @@ TEST(Eeprom24, AShortReadFails)
     expectError(rig.eeprom.read(0, out), PlatformError::Driver);
 }
 
-// uses-cert: stamp GOLD 43A8-AE4C-8A61-79AE
+// uses-cert: stamp GOLD 0985-8F84-5EFC-F485
 TEST(Eeprom24, ABusErrorInReadIsReported)
 {
     Rig rig;
@@ -117,7 +117,7 @@ TEST(Eeprom24, ABusErrorInReadIsReported)
     expectError(rig.eeprom.read(0, out), PlatformError::Nack);
 }
 
-// uses-cert: stamp GOLD 9814-3E67-D65E-4DF3
+// uses-cert: stamp GOLD 73CF-35E8-0115-ED4A
 TEST(Eeprom24, RefusesAReadOfNothingOrBeyondTheDevice)
 {
     Rig rig;
@@ -128,7 +128,7 @@ TEST(Eeprom24, RefusesAReadOfNothingOrBeyondTheDevice)
     EXPECT_EQ(rig.bus.calls(), 0U);
 }
 
-// uses-cert: stamp GOLD 044F-EF75-2E5D-2868
+// uses-cert: stamp GOLD 1ED9-6B97-09D5-6874
 TEST(Eeprom24, ReadsTheEui64)
 {
     Rig rig;
@@ -138,7 +138,7 @@ TEST(Eeprom24, ReadsTheEui64)
     EXPECT_TRUE(std::ranges::equal(eui->bytes(), storage_test::kEui));
 }
 
-// uses-cert: stamp GOLD 9C48-B653-5A63-821D
+// uses-cert: stamp GOLD 5898-4E82-C355-26BC
 TEST(Eeprom24, ABlankEui64Fails)
 {
     Rig rig;
@@ -146,7 +146,7 @@ TEST(Eeprom24, ABlankEui64Fails)
     expectError(rig.eeprom.readEui64(), PlatformError::BadArgument);
 }
 
-// uses-cert: stamp GOLD 1988-1A55-244E-8A06
+// uses-cert: stamp GOLD 8ED3-A5DA-CB1B-EB58
 TEST(Eeprom24, AFailedEui64ReadKeepsItsError)
 {
     Rig rig;
@@ -154,7 +154,7 @@ TEST(Eeprom24, AFailedEui64ReadKeepsItsError)
     expectError(rig.eeprom.readEui64(), PlatformError::Timeout);
 }
 
-// uses-cert: stamp GOLD CCC6-C710-142D-ECFD
+// uses-cert: stamp GOLD D612-9742-B88E-332E
 TEST(Eeprom24, IdenticalDataIsNotWritten)
 {
     Rig rig;
@@ -165,7 +165,7 @@ TEST(Eeprom24, IdenticalDataIsNotWritten)
     EXPECT_EQ(rig.bus.calls(), 1U);
 }
 
-// uses-cert: stamp GOLD 3341-C90C-970F-8AFD
+// uses-cert: stamp GOLD 20A0-0C81-0CA3-A96D
 TEST(Eeprom24, OneDifferentByteWritesOnePage)
 {
     Rig rig;
@@ -176,7 +176,7 @@ TEST(Eeprom24, OneDifferentByteWritesOnePage)
               Frames{bytesOf(storage_test::kEepromOneOffFrame)});
 }
 
-// uses-cert: stamp GOLD 5B4A-18EF-70D6-80E4
+// uses-cert: stamp GOLD 28D0-8AC8-A318-5433
 TEST(Eeprom24, ARangeOverTwoPagesWritesEachOfThem)
 {
     Rig rig;
@@ -187,7 +187,7 @@ TEST(Eeprom24, ARangeOverTwoPagesWritesEachOfThem)
     EXPECT_EQ(rig.bus.writes(), expected);
 }
 
-// uses-cert: stamp GOLD 8F05-4A7A-6CFC-DC34
+// uses-cert: stamp GOLD 207E-5CB1-8945-8E78
 TEST(Eeprom24, APageThatAlreadyMatchesIsSkipped)
 {
     Rig rig;
@@ -199,7 +199,7 @@ TEST(Eeprom24, APageThatAlreadyMatchesIsSkipped)
               Frames{bytesOf(storage_test::kEepromSecondFrame)});
 }
 
-// uses-cert: stamp GOLD CE12-136A-0E9B-CC03
+// uses-cert: stamp GOLD AE04-8432-FE75-F508
 TEST(Eeprom24, WritesUpToTheEndOfTheWritableHalf)
 {
     Rig rig;
@@ -207,7 +207,7 @@ TEST(Eeprom24, WritesUpToTheEndOfTheWritableHalf)
         storage_test::kEepromLastWritable, storage_test::kEepromData));
 }
 
-// uses-cert: stamp GOLD 6A52-BD7F-4EE1-0B08
+// uses-cert: stamp GOLD 14EA-2F8E-E62A-2BA7
 TEST(Eeprom24, RefusesTheProtectedHalfWithoutTraffic)
 {
     Rig rig;
@@ -221,7 +221,7 @@ TEST(Eeprom24, RefusesTheProtectedHalfWithoutTraffic)
     EXPECT_EQ(rig.bus.calls(), 0U);
 }
 
-// uses-cert: stamp GOLD 1FB3-86A2-AD3F-891D
+// uses-cert: stamp GOLD 7D00-DB32-F7C4-69A6
 TEST(Eeprom24, RefusesNoDataAndMoreThanTheDevice)
 {
     Rig rig;
@@ -233,7 +233,7 @@ TEST(Eeprom24, RefusesNoDataAndMoreThanTheDevice)
     EXPECT_EQ(rig.bus.calls(), 0U);
 }
 
-// uses-cert: stamp GOLD 9225-D219-B0B3-CC57
+// uses-cert: stamp GOLD 38E9-3CC2-932E-80FB
 TEST(Eeprom24, AFailedFirstReadWritesNothing)
 {
     Rig rig;
@@ -244,7 +244,7 @@ TEST(Eeprom24, AFailedFirstReadWritesNothing)
     EXPECT_TRUE(rig.bus.writes().empty());
 }
 
-// uses-cert: stamp GOLD CDC0-D129-FC60-59B2
+// uses-cert: stamp GOLD 1C1A-42BC-8E4F-8EF3
 TEST(Eeprom24, AFailedWriteIsReportedWithoutPolling)
 {
     Rig rig;
@@ -255,7 +255,7 @@ TEST(Eeprom24, AFailedWriteIsReportedWithoutPolling)
     EXPECT_EQ(rig.time.yields(), 0U);
 }
 
-// uses-cert: stamp GOLD 105D-0BA9-1873-71E3
+// uses-cert: stamp GOLD 6401-5222-7C20-0E42
 TEST(Eeprom24, YieldsWhileTheDeviceWrites)
 {
     Rig rig;
@@ -265,7 +265,7 @@ TEST(Eeprom24, YieldsWhileTheDeviceWrites)
     EXPECT_EQ(rig.time.yields(), storage_test::kEepromBusyPolls);
 }
 
-// uses-cert: stamp GOLD 0F83-5C86-D62A-0895
+// uses-cert: stamp GOLD 9109-C23D-79F5-FE1F
 TEST(Eeprom24, ADriverErrorWhilePollingMeansStillBusy)
 {
     Rig rig;
@@ -275,7 +275,7 @@ TEST(Eeprom24, ADriverErrorWhilePollingMeansStillBusy)
         rig.eeprom.writeIfDifferent(0, storage_test::kEepromData));
 }
 
-// uses-cert: stamp GOLD 8D53-7829-F95D-0C6D
+// uses-cert: stamp GOLD 4A89-CF92-9AC3-03ED
 TEST(Eeprom24, AnotherPollingErrorIsReportedAtOnce)
 {
     Rig rig;
@@ -287,7 +287,7 @@ TEST(Eeprom24, AnotherPollingErrorIsReportedAtOnce)
     EXPECT_EQ(rig.time.yields(), 0U);
 }
 
-// uses-cert: stamp GOLD 26C4-C9A1-8745-35E5
+// uses-cert: stamp GOLD E74D-92A2-2118-F970
 TEST(Eeprom24, ADeviceThatNeverAnswersTimesOut)
 {
     Rig rig;
@@ -299,7 +299,7 @@ TEST(Eeprom24, ADeviceThatNeverAnswersTimesOut)
               storage::kEepromWriteTimeoutMs / storage::kEepromAckPollMs);
 }
 
-// uses-cert: stamp GOLD 1D25-6C21-E403-86A3
+// uses-cert: stamp GOLD 3A3C-C9EB-5DCE-92DA
 TEST(Eeprom24, AReadBackThatDiffersFails)
 {
     Rig rig;

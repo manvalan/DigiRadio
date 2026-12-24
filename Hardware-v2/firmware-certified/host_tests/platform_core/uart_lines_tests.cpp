@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5D09-0A05-F8A6-5596
+// uses-cert: stamp-file GOLD 6B02-4F59-3E48-C74A
 /// @file
 /// Tests of the validation of a UART link.
 #include <gtest/gtest.h>
@@ -15,7 +15,7 @@ constexpr UartLinkFields kFields{
     platform::UartPort{1}, platform_test::kLinkTx, platform_test::kLinkRx,
     platform_test::kLinkBaud, platform_test::kLinkRxBuffer};
 
-// uses-cert: stamp GOLD 0351-029A-48E7-3480
+// uses-cert: stamp GOLD 13DB-6A7D-89AE-52FE
 TEST(UartLinkConfigTest, KeepsTheFieldsOfAGoodLink)
 {
     const auto config = UartLinkConfig::make(kFields);
@@ -26,7 +26,7 @@ TEST(UartLinkConfigTest, KeepsTheFieldsOfAGoodLink)
     EXPECT_EQ(config->fields().rxBuffer, platform_test::kLinkRxBuffer);
 }
 
-// uses-cert: stamp GOLD 92F7-D1A1-F8D6-E718
+// uses-cert: stamp GOLD E459-0837-2DC2-8626
 TEST(UartLinkConfigTest, RefusesOneGpioForBothLines)
 {
     UartLinkFields fields = kFields;

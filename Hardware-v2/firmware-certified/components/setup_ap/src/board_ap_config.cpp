@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1801-3C0E-6B59-1EB5
+// uses-cert: stamp-file GOLD ED07-59B8-A5BF-AFE1
 /// @file
 /// Composes the configuration of the board.
 
@@ -8,14 +8,14 @@
 
 namespace setup_ap {
 
-// uses-cert: stamp GOLD 2537-0050-7633-5704
+// uses-cert: stamp GOLD DC88-44EC-AF77-8D2C
 BoardApConfig::BoardApConfig(const boot::IBoardApSecret& secret,
                              const core::MacAddress& mac) noexcept
     : secret_(secret), mac_(mac)
 {
 }
 
-// uses-cert: stamp GOLD B7FA-2836-F770-3B20
+// uses-cert: stamp GOLD 73CB-FE86-BF04-7335
 std::expected<ApConfig, ApError> BoardApConfig::config() const
 {
     const auto stored = secret_.read();

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 028B-7DA6-F7F6-ED22
+// uses-cert: stamp-file GOLD 5436-6BA3-13F1-D7C3
 /// @file
 /// One translation of NVS codes, shared by every passphrase reader.
 
@@ -8,7 +8,7 @@
 
 namespace boot_shell {
 
-// uses-cert: stamp GOLD 039B-1281-37EC-4B84
+// uses-cert: stamp GOLD 8BE7-94C9-BEDA-A758
 boot::CredError passphraseFailure(EspCode code) noexcept
 {
     if (code == kEspErrNvsNotFound) {

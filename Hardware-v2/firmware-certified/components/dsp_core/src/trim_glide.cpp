@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BE61-841D-4978-62E3
+// uses-cert: stamp-file GOLD F882-6FBF-A3B5-972F
 /// @file
 /// The steps of a trim.
 
@@ -10,14 +10,14 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD 9F53-327D-96D5-48CC
+// uses-cert: stamp GOLD DCF3-D934-EBF8-7D06
 void TrimGlide::assume(TrimGain held)
 {
     held_.gain = held;
     target_ = held;
 }
 
-// uses-cert: stamp GOLD 89D2-548B-313A-0F85
+// uses-cert: stamp GOLD EDA4-1C80-A4DF-8385
 std::expected<void, DspError> TrimGlide::step()
 {
     if (idle() || ports_.gate.permit() == TrimPermit::Wait) {
@@ -32,7 +32,7 @@ std::expected<void, DspError> TrimGlide::step()
 }
 
 /// The gain one step closer to the target, or the target itself.
-// uses-cert: stamp GOLD EEA5-0BD0-6689-5B60
+// uses-cert: stamp GOLD 0850-F250-ED5A-0593
 std::expected<TrimGain, DspError> TrimGlide::next() const
 {
     const double from = held_.gain.decibels();
@@ -44,7 +44,7 @@ std::expected<TrimGain, DspError> TrimGlide::next() const
 }
 
 /// Writes the gain and, once written, holds it.
-// uses-cert: stamp GOLD 94FD-9AA1-B261-8A7C
+// uses-cert: stamp GOLD 73B8-79A1-10C1-BEEE
 std::expected<void, DspError> TrimGlide::write(TrimGain gain)
 {
     return ports_.trims.set({held_.input, gain}).transform(

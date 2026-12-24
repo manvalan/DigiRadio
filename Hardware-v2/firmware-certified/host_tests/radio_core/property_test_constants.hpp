@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D8FA-B825-631B-743D
+// uses-cert: stamp-file GOLD 0914-4750-4DA7-3DF1
 /// @file
 /// Values that the property tests expect, written by hand.
 #pragma once

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C46D-F5B8-2909-B5F2
+// uses-cert: stamp-file GOLD 2B4D-95BB-D6A3-46C4
 /// @file
 /// Waits between the reads of the release site. Values only.
 #pragma once

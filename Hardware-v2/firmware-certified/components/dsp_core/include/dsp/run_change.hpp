@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3DAA-AF28-0812-1807
+// uses-cert: stamp-file GOLD 4CF9-4291-6C20-1B29
 /// @file
 /// The shared step of the command owners: ask the core, then carry out the
 /// change held by the variant.
@@ -14,7 +14,7 @@ namespace dsp {
 
 /// Gives the alternative of `command` to `apply`, only while the core runs.
 template <typename Command, typename Apply>
-// uses-cert: stamp GOLD E90C-4F60-CC96-235E
+// uses-cert: stamp GOLD 097D-1FC1-86A8-B8E0
 [[nodiscard]] std::expected<void, DspError> runChange(
     const ICoreProbe& probe, const Command& command, Apply apply)
 {

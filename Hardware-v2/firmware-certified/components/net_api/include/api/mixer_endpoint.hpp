@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3D2D-C80D-124E-026F
+// uses-cert: stamp-file GOLD 12ED-A0DF-D93E-AA22
 /// @file
 /// GET and PUT /api/audio/mixer.
 #pragma once
@@ -11,7 +11,7 @@
 namespace api {
 
 /// What the route reaches.
-// uses-cert: stamp GOLD 69B0-1E57-C8D7-519F
+// uses-cert: stamp GOLD 7B90-908E-994A-7DD0
 struct MixerPorts {
     /// The mixer.
     IMixer& mixer;
@@ -22,11 +22,11 @@ struct MixerPorts {
 /// GET answers the mixer and changes nothing: it always answers, with the
 /// meters null when they cannot be read. PUT makes all the changes or
 /// answers 409 {"error":refusal}.
-// uses-cert: stamp GOLD C52B-1D65-C9E2-F082
+// uses-cert: stamp GOLD 4086-91EB-0759-13EC
 class MixerEndpoint final : public boot::IEndpoint {
 public:
     /// The ports and the gate must outlive the endpoint.
-    // uses-cert: stamp GOLD F07B-9C82-08D6-6D71
+    // uses-cert: stamp GOLD 3A32-3E59-2A7E-E317
     MixerEndpoint(const MixerPorts& ports, const ICommandGate& gate) noexcept
         : ports_(ports), gate_(gate)
     {

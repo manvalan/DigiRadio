@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3BDB-5628-0D1D-E858
+// uses-cert: stamp-file GOLD C466-0BF7-9EEE-B09A
 /// @file
 /// Reads the running image through its seams.
 
@@ -11,14 +11,14 @@ namespace boot_shell {
 namespace {
 
 /// The names of the descriptor, checked.
-// uses-cert: stamp GOLD 7287-90C4-2FA2-5F6E
+// uses-cert: stamp GOLD B9F6-9BFE-11C8-DE38
 struct CheckedNames {
     api::ProjectName project;
     api::ImageVersion version;
 };
 
 /// The names, unless one breaks its rules.
-// uses-cert: stamp GOLD E257-D284-BA24-BB05
+// uses-cert: stamp GOLD 4962-82CF-1C71-2D81
 std::optional<CheckedNames> checked(const EspAppNames& names)
 {
     const auto project = api::ProjectName::make(names.project);
@@ -30,7 +30,7 @@ std::optional<CheckedNames> checked(const EspAppNames& names)
 }
 
 /// The application slot of a partition subtype.
-// uses-cert: stamp GOLD 1DB0-A754-4B47-FC5D
+// uses-cert: stamp GOLD 34A9-A7E0-0864-8FBB
 std::optional<api::BootSlot> slotOf(std::uint8_t subtype)
 {
     if (subtype == kFirstOtaSubtype) {
@@ -44,7 +44,7 @@ std::optional<api::BootSlot> slotOf(std::uint8_t subtype)
 
 /// Only an image awaiting its first confirm is on trial. One with no OTA
 /// record has nothing to roll back; another failed read says nothing.
-// uses-cert: stamp GOLD EC51-41D6-1E4E-C769
+// uses-cert: stamp GOLD 2F7B-E8F9-49D8-6A1B
 std::optional<api::TrialState> trialOf(const EspResult<EspCode>& state)
 {
     if (state) {
@@ -60,7 +60,7 @@ std::optional<api::TrialState> trialOf(const EspResult<EspCode>& state)
 }  // namespace
 
 std::expected<api::RunningImageView, api::PortFailure>
-// uses-cert: stamp GOLD 318A-EED4-B21F-81C3
+// uses-cert: stamp GOLD 4CBD-F953-D4E6-9EAC
 IdfRunningImage::current() const
 {
     const auto names = checked(sources_.release.runningNames());
@@ -79,7 +79,7 @@ IdfRunningImage::current() const
                                  sources_.release.runningElfSha256()};
 }
 
-// uses-cert: stamp GOLD 13AF-9B26-152D-3C65
+// uses-cert: stamp GOLD 9601-A870-6189-D3C0
 std::optional<api::ImageDigest> IdfRunningImage::digest() const
 {
     const std::scoped_lock lock(mutex_);

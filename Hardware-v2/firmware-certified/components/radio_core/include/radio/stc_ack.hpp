@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9D0F-3061-23C8-B312
+// uses-cert: stamp-file GOLD 93B3-96BD-052B-D945
 /// @file
 /// What a status query does with the tune-complete interrupt.
 #pragma once

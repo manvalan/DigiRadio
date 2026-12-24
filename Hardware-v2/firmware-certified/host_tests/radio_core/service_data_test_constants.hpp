@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 900A-BAF8-649D-9EBC
+// uses-cert: stamp-file GOLD 37A4-0178-9D58-3E27
 /// @file
 /// Numbers of the data block tests.
 #pragma once

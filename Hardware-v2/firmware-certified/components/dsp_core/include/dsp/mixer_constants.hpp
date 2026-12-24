@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 57F6-C317-2223-23FF
+// uses-cert: stamp-file GOLD E27E-D945-B596-1312
 /// @file
 /// Sizes and fixed levels of the mixer. Values only: no function lives here.
 #pragma once

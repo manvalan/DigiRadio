@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E3A6-C4E7-BE0D-DF1A
+// uses-cert: stamp-file GOLD A0EB-248C-0801-A699
 /// @file
 /// Translation of a sound profile into the command of the DSP task.
 
@@ -21,7 +21,7 @@ static_assert(core::kEqStageCount == dsp::kEqStageCount
 namespace {
 
 /// The level in the dB of the DSP values.
-// uses-cert: stamp GOLD 5FF0-2A36-AB9A-5455
+// uses-cert: stamp GOLD A82B-7C31-2453-35A6
 double decibelsOf(core::Level<core::ddB> level)
 {
     return static_cast<double>(level.value()) * core::ddB::Scale::num
@@ -29,14 +29,14 @@ double decibelsOf(core::Level<core::ddB> level)
 }
 
 /// Every cause here is a value the DSP cannot hold.
-// uses-cert: stamp GOLD 0B19-B494-AA22-8464
+// uses-cert: stamp GOLD 143C-90B8-7444-D06B
 svc::SinkError refused(dsp::DspError /*cause*/)
 {
     return svc::SinkError::Rejected;
 }
 
 /// The input the source comes in by.
-// uses-cert: stamp GOLD 450E-1610-43B7-7877
+// uses-cert: stamp GOLD 2A8F-2098-C58B-76A5
 dsp::TrimInput trimInputOf(svc::ProfiledSource source)
 {
     switch (source) {
@@ -52,7 +52,7 @@ dsp::TrimInput trimInputOf(svc::ProfiledSource source)
 }
 
 /// The setting of one stage; none for the factory stage.
-// uses-cert: stamp GOLD E3FF-147A-B937-61CA
+// uses-cert: stamp GOLD 9BE3-037A-0A94-09FA
 std::expected<dsp::EqStageSetting, svc::SinkError> settingOf(
     const core::EqStage& stage)
 {
@@ -71,7 +71,7 @@ std::expected<dsp::EqStageSetting, svc::SinkError> settingOf(
 }
 
 /// The stage of the profile with this number.
-// uses-cert: stamp GOLD D11D-65F0-DEF8-4965
+// uses-cert: stamp GOLD E6D9-6788-35B1-414F
 core::EqStage stageOf(const core::SoundProfile& profile, std::size_t number)
 {
     // Callers count within the block, so the number is always a stage.
@@ -81,7 +81,7 @@ core::EqStage stageOf(const core::SoundProfile& profile, std::size_t number)
 
 /// Fills the settings from the stages of the profile starting at `first`.
 template <std::size_t N>
-// uses-cert: stamp GOLD 0F03-D92D-CEBB-11B1
+// uses-cert: stamp GOLD C3FC-3B13-C426-F6DF
 std::expected<void, svc::SinkError> fill(
     std::array<dsp::EqStageSetting, N>& settings,
     const core::SoundProfile& profile, std::size_t first)
@@ -97,7 +97,7 @@ std::expected<void, svc::SinkError> fill(
 }
 
 /// Every band of the profile but the locked one.
-// uses-cert: stamp GOLD B276-C263-F000-8216
+// uses-cert: stamp GOLD E206-59EB-E1B6-C5DF
 std::expected<dsp::EqBands, svc::SinkError> bandsOf(
     const core::SoundProfile& profile)
 {
@@ -114,7 +114,7 @@ std::expected<dsp::EqBands, svc::SinkError> bandsOf(
 }
 
 /// The command of the bass enhancer of the profile.
-// uses-cert: stamp GOLD 24EA-0353-D7C5-791A
+// uses-cert: stamp GOLD B67E-3162-8E26-E960
 std::expected<dsp::SetBassEnhancer, svc::SinkError> bassOf(
     const core::BassEnhancer& bass)
 {
@@ -130,7 +130,7 @@ std::expected<dsp::SetBassEnhancer, svc::SinkError> bassOf(
 
 }  // namespace
 
-// uses-cert: stamp GOLD 1453-857E-4528-98D1
+// uses-cert: stamp GOLD 76D5-9419-1CD9-17FA
 std::expected<void, svc::SinkError> checkLocked(const core::EqStage& stage)
 {
     if (std::holds_alternative<core::EqBand>(stage)) {
@@ -139,7 +139,7 @@ std::expected<void, svc::SinkError> checkLocked(const core::EqStage& stage)
     return {};
 }
 
-// uses-cert: stamp GOLD 8DAC-46B0-1ECC-E575
+// uses-cert: stamp GOLD 4AB0-D737-615A-B85D
 std::expected<dsp::TrimGain, svc::SinkError> trimOf(
     core::TrimGain level, core::Level<core::ddB> calibration)
 {
@@ -150,7 +150,7 @@ std::expected<dsp::TrimGain, svc::SinkError> trimOf(
     return dsp::TrimGain::make(decibelsOf(wanted)).transform_error(refused);
 }
 
-// uses-cert: stamp GOLD 268E-7470-378E-D16F
+// uses-cert: stamp GOLD CD18-761B-D86D-097A
 std::expected<dsp::ApplySourceSound, svc::SinkError> sourceSoundOf(
     svc::ProfiledSource source, const core::SoundProfile& profile)
 {
@@ -170,7 +170,7 @@ std::expected<dsp::ApplySourceSound, svc::SinkError> sourceSoundOf(
         *bands, {input, *trim}, {loudness}, *bass};
 }
 
-// uses-cert: stamp GOLD 3887-6139-DE67-7E0F
+// uses-cert: stamp GOLD 857F-9CC9-467C-855C
 svc::SinkError sinkErrorOf(dsp::DspError cause)
 {
     if (cause == dsp::DspError::NotPowered) {

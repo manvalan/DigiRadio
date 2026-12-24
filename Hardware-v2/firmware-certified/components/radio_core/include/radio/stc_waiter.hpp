@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 316C-C196-817A-505C
+// uses-cert: stamp-file GOLD 1B59-EC6E-069B-D9B4
 /// @file
 /// Wait for the tune-complete flag (STCINT) of the Si4684.
 #pragma once
@@ -15,7 +15,7 @@ namespace radio {
 /// Where a tune in two steps stands.
 enum class TuneProgress : std::uint8_t { Pending, Done };
 
-// uses-cert: stamp GOLD DD54-0255-4502-1338
+// uses-cert: stamp GOLD CE08-5DD2-F014-EC83
 class StcWaiter {
 public:
     /// The references must outlive the waiter.

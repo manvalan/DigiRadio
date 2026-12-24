@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A3D5-4F07-2FE9-F1F6
+// uses-cert: stamp-file GOLD E688-2B83-9CFB-2A36
 /// @file
 /// The legacy key read through a read-only session.
 
@@ -26,7 +26,7 @@ namespace {
 using Text = std::expected<std::optional<std::string>, svc::LegacyReadError>;
 
 /// What a failed open or read says about the list.
-// uses-cert: stamp GOLD 6062-031D-C5CF-4655
+// uses-cert: stamp GOLD 11BC-25AB-5D49-FAE4
 Text failureOf(boot_shell::EspCode code)
 {
     if (code == boot_shell::kEspErrNvsNotFound) {
@@ -39,13 +39,13 @@ Text failureOf(boot_shell::EspCode code)
 
 }  // namespace
 
-// uses-cert: stamp GOLD D8EA-464D-9E29-7F33
+// uses-cert: stamp GOLD AF31-5B7F-FE8D-2C06
 NvsLegacyStations::NvsLegacyStations(boot_shell::IEspNvsApi& nvs) noexcept
     : nvs_(nvs)
 {
 }
 
-// uses-cert: stamp GOLD E4A2-3888-229E-26C0
+// uses-cert: stamp GOLD 94B4-096B-32CE-D7DB
 Text NvsLegacyStations::read() const
 {
     const auto session = nvs_.open(svc::kLegacyNamespace,

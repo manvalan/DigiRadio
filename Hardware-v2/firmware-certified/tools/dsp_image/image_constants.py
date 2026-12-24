@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD C004-5E06-9E34-AA4E
+# uses-cert: stamp-file GOLD F05B-8232-D31E-35EB
 """Values of the DSP program image converter. Values only, no function."""
 
 MAGIC = b"ADSP"

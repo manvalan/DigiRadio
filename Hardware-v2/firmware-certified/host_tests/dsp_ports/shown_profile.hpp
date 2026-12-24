@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0F57-3B5D-FA37-D1C9
+// uses-cert: stamp-file GOLD F5A5-CF98-7D20-8322
 /// @file
 /// A profile with the sound the device shows, shared by the adapter tests.
 #pragma once
@@ -9,7 +9,7 @@
 namespace dsp_ports::test {
 
 /// Radio at full volume with the sound of the program.
-// uses-cert: stamp GOLD 1E51-C32E-1CA1-7F29
+// uses-cert: stamp GOLD 6F15-BDC2-AFC6-C7D3
 inline api::AudioProfileView shownProfile()
 {
     FactorySound factory;

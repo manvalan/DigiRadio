@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0E0F-782D-A2C8-8135
+// uses-cert: stamp-file GOLD E45A-CEB7-64EA-5DEB
 /// @file
 /// Ranges and cells of the image and path commands. Values only: no function
 /// lives here.
@@ -13,7 +13,7 @@
 namespace dsp {
 
 /// A closed range of a value.
-// uses-cert: stamp GOLD D401-D03D-044E-2605
+// uses-cert: stamp GOLD 9FD3-3809-84E2-2B9C
 struct ValueRange {
     /// Lowest value accepted.
     double lowest;

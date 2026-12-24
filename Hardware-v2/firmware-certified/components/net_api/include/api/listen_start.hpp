@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 11F4-26D9-8A74-1E1D
+// uses-cert: stamp-file GOLD 158C-9483-788C-0227
 /// @file
 /// Port between the listening routes and the analog switch-on: a listening
 /// command with the analog domain off asks for the switch-on first.
@@ -25,7 +25,7 @@ enum class ListenStart : std::uint8_t {
 };
 
 /// What a listening route asks before it tunes or plays.
-// uses-cert: stamp GOLD 33B0-00CB-98FE-3856
+// uses-cert: stamp GOLD 30B2-7E44-FAB7-8DDB
 class IListenStart {
 public:
     /// Lets the concrete starter release its resources.

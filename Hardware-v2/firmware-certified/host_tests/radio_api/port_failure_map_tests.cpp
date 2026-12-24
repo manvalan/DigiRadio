@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 03E2-B207-7531-24E2
+// uses-cert: stamp-file GOLD F439-87E8-3DD3-29A1
 /// @file
 /// Host tests of the failures the tuner port answers.
 
@@ -38,7 +38,7 @@ constexpr auto kExpected =
 static_assert(kExpected.size() ==
               std::to_underlying(radio::kLastRadioError) + 1);
 
-// uses-cert: stamp GOLD 6C2A-267D-6B13-C4C1
+// uses-cert: stamp GOLD 9EC8-8A01-6410-FC41
 TEST(PortFailureMap, mapsEveryRadioError)
 {
     for (const auto& [error, failure] : kExpected) {
@@ -47,7 +47,7 @@ TEST(PortFailureMap, mapsEveryRadioError)
     }
 }
 
-// uses-cert: stamp GOLD BA56-A2AA-AC37-1F66
+// uses-cert: stamp GOLD 41B1-0235-55EA-8A8D
 TEST(PortFailureMap, mapsTheFailuresOfTheQueue)
 {
     EXPECT_EQ(portFailureOf(radio_api::QueueFailure::Timeout),

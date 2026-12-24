@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 41B9-A0D3-A068-0578
+// uses-cert: stamp-file GOLD E4C7-F651-1B59-9433
 /// @file
 /// Values of the tests of the mixer adapter.
 #pragma once

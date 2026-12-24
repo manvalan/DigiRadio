@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0076-7C17-7843-A337
+// uses-cert: stamp-file GOLD 8266-7205-334B-F5E9
 /// @file
 /// An analog side the test switches.
 #pragma once
@@ -10,14 +10,14 @@
 namespace radio_shell_test {
 
 /// Answers what the test set; off and never powered at the start.
-// uses-cert: stamp GOLD 5969-5EF7-FC82-E3DE
+// uses-cert: stamp GOLD E131-731B-9CC0-6F97
 struct SetAnalog final : public radio::IAnalogState {
     /// What the test set.
-    // uses-cert: stamp GOLD 3270-D770-F9E9-A97A
+    // uses-cert: stamp GOLD C3FF-7EC3-1B26-14AA
     [[nodiscard]] bool analogOn() const override { return on; }
 
     /// The power-ons the test counted.
-    // uses-cert: stamp GOLD B1F7-E9D9-567F-ECC5
+    // uses-cert: stamp GOLD D3B8-DD9B-4E04-4342
     [[nodiscard]] core::PowerEpoch powerCycles() const override
     {
         return cycles;

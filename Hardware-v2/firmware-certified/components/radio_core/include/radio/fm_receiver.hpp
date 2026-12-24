@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CBFA-E9DA-1675-2112
+// uses-cert: stamp-file GOLD 5D25-BCDC-604E-EFF0
 /// @file
 /// The FM side of the radio: the tuner and the RDS of its station.
 #pragma once
@@ -21,7 +21,7 @@ namespace radio {
 
 /// Forgets the RDS of a station before it leaves it. The scan asks it who
 /// the tuned station is.
-// uses-cert: stamp GOLD 39B4-5918-6E4C-D479
+// uses-cert: stamp GOLD CABF-3DCB-D524-ACE0
 class FmReceiver final : public IStationIdentity {
 public:
     /// The collaborators must outlive the receiver.

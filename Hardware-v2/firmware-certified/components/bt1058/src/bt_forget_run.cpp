@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 97D3-A1D0-8B24-DA7D
+// uses-cert: stamp-file GOLD E660-B88B-DCD8-EECA
 /// @file
 /// The removal of the pairing of a speaker.
 
@@ -10,14 +10,14 @@
 
 namespace bt1058 {
 
-// uses-cert: stamp GOLD A3A6-7516-8CF0-0373
+// uses-cert: stamp GOLD ACE3-79C6-2FCF-B2A3
 BtForgetRun::BtForgetRun(const BtForgetOrder& order)
     : line_(kAtUnpairPrefix + btMacText(order.mac) + kBtLineEnd),
       list_(order.mac)
 {
 }
 
-// uses-cert: stamp GOLD 03F0-3000-3F72-AE63
+// uses-cert: stamp GOLD 17A0-D5DF-2A6B-379C
 std::optional<BtJobLine> BtForgetRun::nextLine(
     core::Instant<core::ms> now) const
 {
@@ -38,7 +38,7 @@ std::optional<BtJobLine> BtForgetRun::nextLine(
     }
 }
 
-// uses-cert: stamp GOLD ADA1-75E6-0503-9437
+// uses-cert: stamp GOLD A8D0-7DBF-0418-4428
 void BtForgetRun::markSent(core::Instant<core::ms> now)
 {
     switch (step_) {
@@ -59,7 +59,7 @@ void BtForgetRun::markSent(core::Instant<core::ms> now)
     }
 }
 
-// uses-cert: stamp GOLD AAF6-07FD-A628-16EB
+// uses-cert: stamp GOLD 603B-7003-9244-60DE
 void BtForgetRun::onEvent(const BtEvent& event)
 {
     probe_.onEvent(event);
@@ -68,7 +68,7 @@ void BtForgetRun::onEvent(const BtEvent& event)
     }
 }
 
-// uses-cert: stamp GOLD B9E1-B59A-1446-0764
+// uses-cert: stamp GOLD 9C7E-4834-DB95-1FB9
 void BtForgetRun::onAnswer(BtAnswerOutcome outcome)
 {
     if (step_ == Step::AwaitDrop) {
@@ -80,7 +80,7 @@ void BtForgetRun::onAnswer(BtAnswerOutcome outcome)
     }
 }
 
-// uses-cert: stamp GOLD 1E28-5127-B9FD-5EEB
+// uses-cert: stamp GOLD 183F-322C-3AE9-4169
 void BtForgetRun::tick(core::Instant<core::ms> now)
 {
     if (step_ == Step::Settle && probe_.isFree(now)) {
@@ -88,16 +88,16 @@ void BtForgetRun::tick(core::Instant<core::ms> now)
     }
 }
 
-// uses-cert: stamp GOLD 0567-040F-43C7-A6EA
+// uses-cert: stamp GOLD 7D9D-F52B-2382-EBF0
 void BtForgetRun::stop()
 {
     settleOnce(outcome_, std::unexpected(BtJobFailure::Aborted));
 }
 
-// uses-cert: stamp GOLD 8F40-2869-BAF4-0CA1
+// uses-cert: stamp GOLD ABC8-5D12-04E8-7440
 std::optional<BtJobReport> BtForgetRun::report() const { return outcome_; }
 
-// uses-cert: stamp GOLD 6E2D-C65F-9125-6855
+// uses-cert: stamp GOLD AA13-F390-6485-8E74
 void BtForgetRun::readBack(BtAnswerOutcome outcome)
 {
     if (outcome != BtAnswerOutcome::Ok) {

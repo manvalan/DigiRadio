@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7FCC-4382-7B73-465F
+// uses-cert: stamp-file GOLD AD24-D451-60AD-DC59
 /// @file
 /// The command queue of the radio task.
 
@@ -6,7 +6,7 @@
 
 namespace radio_shell {
 
-// uses-cert: stamp GOLD C632-F244-1D14-3D01
+// uses-cert: stamp GOLD E4DE-82AB-771C-29D9
 RadioMailbox::RadioMailbox(IRadioSignals& signals,
                            const core::IMonotonicClock& clock) noexcept
     : signals_(signals), clock_(clock)
@@ -14,7 +14,7 @@ RadioMailbox::RadioMailbox(IRadioSignals& signals,
 }
 
 std::expected<radio::CommandStatus, radio_api::QueueFailure>
-// uses-cert: stamp GOLD 5006-13F0-4DD4-F3A2
+// uses-cert: stamp GOLD 713C-91EF-4154-C42D
 RadioMailbox::submit(const radio::RadioCommand& command,
                      core::Instant<core::ms> deadline)
 {
@@ -32,7 +32,7 @@ RadioMailbox::submit(const radio::RadioCommand& command,
     return awaitReply(ticket->slot, deadline);
 }
 
-// uses-cert: stamp GOLD 5092-C28C-79B9-5961
+// uses-cert: stamp GOLD 9AF4-5CA5-1D28-655D
 std::optional<TakenCommand> RadioMailbox::take(core::Delay<core::ms> most)
 {
     if (auto ready = claimNow()) {
@@ -42,7 +42,7 @@ std::optional<TakenCommand> RadioMailbox::take(core::Delay<core::ms> most)
     return claimNow();
 }
 
-// uses-cert: stamp GOLD 037C-DEE4-1BA2-C695
+// uses-cert: stamp GOLD 9223-F4AE-1EA3-FC19
 void RadioMailbox::complete(const CommandTicket& ticket,
                             const radio::CommandStatus& status)
 {
@@ -55,7 +55,7 @@ void RadioMailbox::complete(const CommandTicket& ticket,
 }
 
 std::expected<radio::CommandStatus, radio_api::QueueFailure>
-// uses-cert: stamp GOLD ADA0-5D55-F80F-5B2B
+// uses-cert: stamp GOLD 1731-CB1E-5579-960A
 RadioMailbox::awaitReply(ReplySlot slot, core::Instant<core::ms> deadline)
 {
     std::unique_lock lock(mutex_);
@@ -75,14 +75,14 @@ RadioMailbox::awaitReply(ReplySlot slot, core::Instant<core::ms> deadline)
     return *reply;
 }
 
-// uses-cert: stamp GOLD A66B-59D5-791F-CE72
+// uses-cert: stamp GOLD 2EAB-487C-8115-364B
 std::optional<TakenCommand> RadioMailbox::claimNow()
 {
     const std::lock_guard lock(mutex_);
     return slots_.claim(now());
 }
 
-// uses-cert: stamp GOLD F26E-1599-748B-DCA5
+// uses-cert: stamp GOLD 0F11-46AF-2FC6-FC73
 core::Instant<core::ms> RadioMailbox::now() const
 {
     return clock_.now();

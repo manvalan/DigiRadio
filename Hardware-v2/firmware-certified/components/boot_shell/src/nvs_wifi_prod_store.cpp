@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A845-9964-7A3F-A7DD
+// uses-cert: stamp-file GOLD 2C72-4F34-E712-4E3F
 /// @file
 /// Production Wi-Fi credentials in NVS: one record, wiped after use.
 
@@ -18,11 +18,11 @@ namespace {
 
 /// Buffer of the record that erases itself, so no copy of the passphrase
 /// stays on the stack of the task.
-// uses-cert: stamp GOLD 4602-28B8-10FF-2224
+// uses-cert: stamp GOLD 9320-A329-22F8-686C
 class RecordBuffer {
 public:
     /// Erases the bytes.
-    // uses-cert: stamp GOLD 4F20-FB4E-4654-9A44
+    // uses-cert: stamp GOLD FC91-0B89-19FA-248F
     ~RecordBuffer() { bytes.fill(0); }
 
     /// Bytes of the longest record.
@@ -31,14 +31,14 @@ public:
 
 }  // namespace
 
-// uses-cert: stamp GOLD 81ED-63C7-CD36-D5CD
+// uses-cert: stamp GOLD C49E-DF72-DF9A-9887
 NvsWifiProdStore::NvsWifiProdStore(NvsBlobStore& blobs) noexcept
     : blobs_(blobs)
 {
 }
 
 std::expected<boot::WifiCredentials, boot::CredError>
-// uses-cert: stamp GOLD E655-CECE-B963-64AD
+// uses-cert: stamp GOLD 9FD5-7208-F483-9802
 NvsWifiProdStore::read() const
 {
     RecordBuffer buffer;
@@ -53,7 +53,7 @@ NvsWifiProdStore::read() const
         std::span<const std::uint8_t>(buffer.bytes).first(**size));
 }
 
-// uses-cert: stamp GOLD 947F-EE58-5FC7-DAC0
+// uses-cert: stamp GOLD C773-15F1-4513-9415
 std::expected<void, boot::CredError> NvsWifiProdStore::save(
     const boot::WifiCredentials& credentials)
 {

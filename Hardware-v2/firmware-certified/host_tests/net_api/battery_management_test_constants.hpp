@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1232-1CAD-D1ED-7C76
+// uses-cert: stamp-file GOLD 7A18-D35D-D3A3-5F3E
 /// @file
 /// Values of the tests of the battery management members.
 #pragma once

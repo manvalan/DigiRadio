@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F1D9-5485-8032-7F22
+// uses-cert: stamp-file GOLD E2A4-151A-0362-3AED
 /// @file
 /// Tests of the channel of the AT commands of the BT1058.
 #include <gtest/gtest.h>
@@ -23,14 +23,14 @@ using bt1058_test::at;
 using bt1058_test::kStartMs;
 
 /// Gives the channel the event of one line of the module.
-// uses-cert: stamp GOLD 4C54-A5CB-F002-F324
+// uses-cert: stamp GOLD B28B-C67B-7783-0451
 void feed(BtCommandChannel& channel, std::string_view line)
 {
     channel.onEvent(bt1058::parseBtLine(line));
 }
 
 /// A channel with a command of the owner written at kStartMs.
-// uses-cert: stamp GOLD 4551-A167-9AF4-14FB
+// uses-cert: stamp GOLD 5959-3A27-4DFC-9471
 BtCommandChannel busyWith(BtCommandOwner owner)
 {
     BtCommandChannel channel;
@@ -39,7 +39,7 @@ BtCommandChannel busyWith(BtCommandOwner owner)
 }
 
 /// Checks the answer of the channel.
-// uses-cert: stamp GOLD 8E6A-4190-7CF9-DD7E
+// uses-cert: stamp GOLD C91C-F111-D6C4-98F6
 void expectAnswer(const BtCommandChannel& channel, BtCommandOwner owner,
                   BtAnswerOutcome outcome)
 {
@@ -48,7 +48,7 @@ void expectAnswer(const BtCommandChannel& channel, BtCommandOwner owner,
     EXPECT_EQ(channel.answer()->outcome, outcome);
 }
 
-// uses-cert: stamp GOLD B1DF-E0CC-C0DC-581E
+// uses-cert: stamp GOLD 5BC5-80E5-BFF4-D32E
 TEST(BtCommandChannel, StartsIdleWithNoAnswer)
 {
     const BtCommandChannel channel;
@@ -58,7 +58,7 @@ TEST(BtCommandChannel, StartsIdleWithNoAnswer)
     EXPECT_EQ(channel.unexpected(), 0);
 }
 
-// uses-cert: stamp GOLD 58EC-3B81-74A6-2F36
+// uses-cert: stamp GOLD A6B5-B349-DAFC-9A89
 TEST(BtCommandChannel, OkEndsTheCommandOfItsOwner)
 {
     BtCommandChannel channel = busyWith(BtCommandOwner::Pairing);
@@ -68,7 +68,7 @@ TEST(BtCommandChannel, OkEndsTheCommandOfItsOwner)
     expectAnswer(channel, BtCommandOwner::Pairing, BtAnswerOutcome::Ok);
 }
 
-// uses-cert: stamp GOLD 7BEF-F027-C8E0-9A66
+// uses-cert: stamp GOLD EFF0-AB85-0588-F330
 TEST(BtCommandChannel, ErrorEndsTheCommandOfItsOwner)
 {
     BtCommandChannel channel = busyWith(BtCommandOwner::Settings);
@@ -77,7 +77,7 @@ TEST(BtCommandChannel, ErrorEndsTheCommandOfItsOwner)
     expectAnswer(channel, BtCommandOwner::Settings, BtAnswerOutcome::Error);
 }
 
-// uses-cert: stamp GOLD 6403-6AA3-07EA-E138
+// uses-cert: stamp GOLD 2649-37EC-8F62-8EFA
 TEST(BtCommandChannel, AConsumedAnswerIsGone)
 {
     BtCommandChannel channel = busyWith(BtCommandOwner::Ping);
@@ -86,7 +86,7 @@ TEST(BtCommandChannel, AConsumedAnswerIsGone)
     EXPECT_FALSE(channel.answer().has_value());
 }
 
-// uses-cert: stamp GOLD E143-C5A5-07C0-7DB1
+// uses-cert: stamp GOLD 750A-A13B-67C8-65C2
 TEST(BtCommandChannel, ASecondSubmitIsRejected)
 {
     BtCommandChannel channel = busyWith(BtCommandOwner::Audio);
@@ -96,7 +96,7 @@ TEST(BtCommandChannel, ASecondSubmitIsRejected)
     expectAnswer(channel, BtCommandOwner::Audio, BtAnswerOutcome::Ok);
 }
 
-// uses-cert: stamp GOLD 05BD-8FE7-4EA7-48AB
+// uses-cert: stamp GOLD A9DB-9591-D268-A993
 TEST(BtCommandChannel, ARejectedSubmitDoesNotRenewTheTime)
 {
     BtCommandChannel channel = busyWith(BtCommandOwner::Audio);
@@ -105,7 +105,7 @@ TEST(BtCommandChannel, ARejectedSubmitDoesNotRenewTheTime)
     expectAnswer(channel, BtCommandOwner::Audio, BtAnswerOutcome::TimedOut);
 }
 
-// uses-cert: stamp GOLD 42CE-5D41-0BAB-2D85
+// uses-cert: stamp GOLD 0A52-E337-42D5-5553
 TEST(BtCommandChannel, TimesOutExactlyAtItsTime)
 {
     BtCommandChannel channel = busyWith(BtCommandOwner::Ping);
@@ -117,7 +117,7 @@ TEST(BtCommandChannel, TimesOutExactlyAtItsTime)
     expectAnswer(channel, BtCommandOwner::Ping, BtAnswerOutcome::TimedOut);
 }
 
-// uses-cert: stamp GOLD 9481-FB36-F3C1-4921
+// uses-cert: stamp GOLD 30ED-DFC7-CBB3-69B2
 TEST(BtCommandChannel, TimesOutAcrossTheWrapOfTheTime)
 {
     const std::int64_t startMs =
@@ -133,7 +133,7 @@ TEST(BtCommandChannel, TimesOutAcrossTheWrapOfTheTime)
                  BtAnswerOutcome::TimedOut);
 }
 
-// uses-cert: stamp GOLD DDD8-B01F-35C1-2477
+// uses-cert: stamp GOLD F793-116A-3E5F-774A
 TEST(BtCommandChannel, TickWhenIdleGivesNoAnswer)
 {
     BtCommandChannel channel;
@@ -141,7 +141,7 @@ TEST(BtCommandChannel, TickWhenIdleGivesNoAnswer)
     EXPECT_FALSE(channel.answer().has_value());
 }
 
-// uses-cert: stamp GOLD 7567-BC94-43BF-B1D7
+// uses-cert: stamp GOLD 731D-FAB5-E174-8D3F
 TEST(BtCommandChannel, AnOkNotAwaitedIsCountedAndIgnored)
 {
     BtCommandChannel channel;
@@ -152,7 +152,7 @@ TEST(BtCommandChannel, AnOkNotAwaitedIsCountedAndIgnored)
     EXPECT_TRUE(channel.isIdle());
 }
 
-// uses-cert: stamp GOLD EB5A-16A7-A768-3A92
+// uses-cert: stamp GOLD 198C-F489-813F-16DB
 TEST(BtCommandChannel, ResetDropsTheCommandAndKeepsTheCounters)
 {
     BtCommandChannel channel;
@@ -167,7 +167,7 @@ TEST(BtCommandChannel, ResetDropsTheCommandAndKeepsTheCounters)
     EXPECT_EQ(channel.unexpected(), 1);
 }
 
-// uses-cert: stamp GOLD 45BC-807F-C96E-2BE7
+// uses-cert: stamp GOLD A989-B8EF-F0EB-A044
 TEST(BtCommandChannel, ResetDropsTheAnswer)
 {
     BtCommandChannel channel = busyWith(BtCommandOwner::Ping);
@@ -176,7 +176,7 @@ TEST(BtCommandChannel, ResetDropsTheAnswer)
     EXPECT_FALSE(channel.answer().has_value());
 }
 
-// uses-cert: stamp GOLD 1E8E-21C7-704A-4F8C
+// uses-cert: stamp GOLD 12F9-DF27-8C34-84D4
 TEST(BtCommandChannel, OtherLinesDoNotEndTheCommand)
 {
     BtCommandChannel channel = busyWith(BtCommandOwner::Settings);
@@ -190,7 +190,7 @@ TEST(BtCommandChannel, OtherLinesDoNotEndTheCommand)
     EXPECT_EQ(channel.unexpected(), 0);
 }
 
-// uses-cert: stamp GOLD 17F4-496F-2F53-714D
+// uses-cert: stamp GOLD 6040-D9CE-0792-EAE9
 TEST(BtCommandChannel, ASlowCommandEndsAtItsOwnBudget)
 {
     BtCommandChannel channel;

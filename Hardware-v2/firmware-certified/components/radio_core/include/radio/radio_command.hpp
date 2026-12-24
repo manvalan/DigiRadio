@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EBD6-773C-A4ED-C181
+// uses-cert: stamp-file GOLD 03C3-CA87-1119-58C4
 /// @file
 /// What the radio task can be asked to do.
 #pragma once
@@ -18,14 +18,14 @@ namespace radio {
 namespace command {
 
 /// Boot the application of a band, unless it already runs.
-// uses-cert: stamp GOLD 0A59-A098-7DEB-797A
+// uses-cert: stamp GOLD 55AD-FAFF-90ED-D86E
 struct Boot {
     /// The band wanted.
     Band band;
 };
 
 /// Tune an FM channel, booting FM when needed.
-// uses-cert: stamp GOLD A19B-BC19-7BA7-F917
+// uses-cert: stamp GOLD 64AA-03CC-1B54-7A4C
 struct TuneFm {
     /// The channel.
     FmFrequency frequency;
@@ -34,7 +34,7 @@ struct TuneFm {
 };
 
 /// Tune a DAB channel, booting DAB and giving it the plan when needed.
-// uses-cert: stamp GOLD 5239-AD24-7C46-42A8
+// uses-cert: stamp GOLD 42C3-937C-4179-9DC3
 struct TuneDab {
     /// The channel.
     DabChannel channel;
@@ -43,28 +43,28 @@ struct TuneDab {
 };
 
 /// Read the services of the tuned DAB ensemble.
-// uses-cert: stamp GOLD C781-75F7-A092-A6F3
+// uses-cert: stamp GOLD 4ADA-FB39-8BF3-1DD1
 struct LoadServices {};
 
 /// Play a service of the loaded list.
-// uses-cert: stamp GOLD 5311-0370-8576-1F8F
+// uses-cert: stamp GOLD EDEB-C061-006D-B78E
 struct StartService {
     /// The service and its component.
     DabServiceRef service;
 };
 
 /// Stop the service that plays, if any.
-// uses-cert: stamp GOLD 9A99-4CB5-E197-AD77
+// uses-cert: stamp GOLD 8D4A-940E-A652-F1D9
 struct StopService {};
 
 /// Read the signal of the running band again, for the health, and on DAB
 /// the service list when the chip has a new one. Ok, with nothing to do,
 /// when no application runs.
-// uses-cert: stamp GOLD A88D-90FD-E498-852C
+// uses-cert: stamp GOLD 7F2A-BB23-7800-4374
 struct Refresh {};
 
 /// Hold the chip in reset. Works with the analog side off too.
-// uses-cert: stamp GOLD BE49-1C2F-5337-200D
+// uses-cert: stamp GOLD E24D-4F18-EAEA-5B39
 struct Shutdown {};
 
 }  // namespace command

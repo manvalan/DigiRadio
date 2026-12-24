@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6488-9CB3-1CD8-471A
+// uses-cert: stamp-file GOLD CEEF-8DAC-7179-0D33
 /// @file
 /// Cells and words of the mixer state the chip holds.
 #pragma once

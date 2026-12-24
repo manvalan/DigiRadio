@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0BAD-36EC-CA02-883F
+// uses-cert: stamp-file GOLD 1669-DC38-A894-98D3
 /// @file
 /// The changes of the mixer the app sends.
 
@@ -25,7 +25,7 @@ using Step = std::expected<void, ApiError>;
 using Changes = std::vector<dsp::MixerChange>;
 
 /// A kind of strip: its ids and the changes that name one.
-// uses-cert: stamp GOLD 9F2D-5AA6-E8A1-04BC
+// uses-cert: stamp GOLD B1DF-C087-697E-98B9
 template <typename IdType, typename LevelType, typename MuteType>
 struct Kind {
     using Id = IdType;
@@ -40,7 +40,7 @@ using Outputs = Kind<dsp::MixerOutput, dsp::mixer::SetOutputLevel,
 
 /// The number of the strip with that name among those not yet read.
 template <typename Id>
-// uses-cert: stamp GOLD 60A8-CFD2-5751-2C63
+// uses-cert: stamp GOLD E3A3-2CDE-5BD3-8192
 std::expected<std::size_t, ApiError> takeStrip(
     const std::string& name, std::array<bool, dsp::kMixerStripCount>& read)
 {
@@ -54,7 +54,7 @@ std::expected<std::size_t, ApiError> takeStrip(
 }
 
 /// The level of a number of dB, to the tenth.
-// uses-cert: stamp GOLD 6074-F4CA-4479-1D18
+// uses-cert: stamp GOLD BFD0-369B-FA8B-CE9C
 core::Level<core::ddB> levelOf(double db)
 {
     using Tenth = core::ddB::Scale;
@@ -66,7 +66,7 @@ core::Level<core::ddB> levelOf(double db)
 
 /// Adds the level of an entry, if it has one.
 template <typename Strip>
-// uses-cert: stamp GOLD E912-4252-4204-53BF
+// uses-cert: stamp GOLD 6079-7DF7-354E-476B
 Step readLevel(const JsonObject& entry, typename Strip::Id id,
                Changes& changes)
 {
@@ -82,7 +82,7 @@ Step readLevel(const JsonObject& entry, typename Strip::Id id,
 
 /// Adds the mute of an entry, if it has one.
 template <typename Strip>
-// uses-cert: stamp GOLD CD3E-481E-ABFB-8518
+// uses-cert: stamp GOLD A10A-542C-23CE-2D51
 Step readMute(const JsonObject& entry, typename Strip::Id id,
               Changes& changes)
 {
@@ -99,7 +99,7 @@ Step readMute(const JsonObject& entry, typename Strip::Id id,
 
 /// Adds what one entry asks: at least one change.
 template <typename Strip>
-// uses-cert: stamp GOLD ADD2-0519-F1A8-F4E0
+// uses-cert: stamp GOLD 4CC5-B86D-1224-3AEC
 Step readEntry(const JsonObject& entry,
                std::array<bool, dsp::kMixerStripCount>& read,
                Changes& changes)
@@ -125,7 +125,7 @@ Step readEntry(const JsonObject& entry,
 
 /// Adds what every entry of a list asks.
 template <typename Strip>
-// uses-cert: stamp GOLD F84B-EB0A-5489-11F7
+// uses-cert: stamp GOLD CC72-E66E-FBEE-E2CA
 Step readEntries(const JsonArray& list, Changes& changes)
 {
     if (list.size() > dsp::kMixerStripCount) {
@@ -143,7 +143,7 @@ Step readEntries(const JsonArray& list, Changes& changes)
 
 /// Adds the changes of the list of that name; an absent one asks nothing.
 template <typename Strip>
-// uses-cert: stamp GOLD 8E2C-596B-B5F4-93CA
+// uses-cert: stamp GOLD E3FF-2317-9480-4637
 Step readList(const JsonObject& body, std::string_view name,
               Changes& changes)
 {
@@ -157,7 +157,7 @@ Step readList(const JsonObject& body, std::string_view name,
 }
 
 /// Every change of a body: at least one.
-// uses-cert: stamp GOLD CA0C-9212-BC09-31B6
+// uses-cert: stamp GOLD 5822-0EE2-950B-8FC3
 std::expected<Changes, ApiError> changesOf(const JsonObject& body)
 {
     Changes changes;
@@ -176,7 +176,7 @@ std::expected<Changes, ApiError> changesOf(const JsonObject& body)
 
 }  // namespace
 
-// uses-cert: stamp GOLD E1D4-9E3E-429A-0AC0
+// uses-cert: stamp GOLD 5B16-CD4B-4A0D-217F
 std::expected<std::vector<dsp::MixerChange>, ApiError> parseMixerChanges(
     std::string_view body)
 {

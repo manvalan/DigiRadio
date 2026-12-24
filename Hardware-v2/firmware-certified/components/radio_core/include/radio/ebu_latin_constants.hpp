@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1E5C-5E61-6921-7A95
+// uses-cert: stamp-file GOLD 56CF-3041-9833-50C7
 /// @file
 /// The complete EBU Latin repertoire (ETSI TS 101 756, annex C): the code
 /// point of each byte. The control codes keep their own value.

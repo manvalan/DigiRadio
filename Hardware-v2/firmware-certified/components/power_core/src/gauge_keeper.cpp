@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0A94-C360-EE13-9544
+// uses-cert: stamp-file GOLD 69FF-0755-9F76-6BD1
 /// @file
 /// Keeps the MAX17048 configured for this board and its alert line free.
 
@@ -8,13 +8,13 @@
 
 namespace power {
 
-// uses-cert: stamp GOLD 64D9-A8DC-C252-6C6C
+// uses-cert: stamp GOLD E283-1A96-04BB-D2F6
 platform::PlatformResult<GaugeReading> GaugeKeeper::read()
 {
     return gauge_.read();
 }
 
-// uses-cert: stamp GOLD 3597-7E19-759A-7525
+// uses-cert: stamp GOLD 14A8-87AF-6231-F227
 void GaugeKeeper::service()
 {
     const auto found = gauge_.flags();
@@ -26,20 +26,20 @@ void GaugeKeeper::service()
     last_ = GaugeService{.setup = setup_, .flags = flags, .rate = rateNow()};
 }
 
-// uses-cert: stamp GOLD DD7D-98C8-EB70-1E40
+// uses-cert: stamp GOLD A0F2-F2BA-CD6F-9F61
 void GaugeKeeper::forget() noexcept
 {
     setup_ = GaugeSetup::Unknown;
     last_ = GaugeService{};
 }
 
-// uses-cert: stamp GOLD BA43-877C-541D-A658
+// uses-cert: stamp GOLD EC41-371D-412B-3EED
 const GaugeService& GaugeKeeper::last() const noexcept
 {
     return last_;
 }
 
-// uses-cert: stamp GOLD 8A23-0414-FB15-572C
+// uses-cert: stamp GOLD EEF1-5937-E1C0-3508
 void GaugeKeeper::keepSetup(const GaugeFlags& found)
 {
     if (!rested()) {
@@ -59,13 +59,13 @@ void GaugeKeeper::keepSetup(const GaugeFlags& found)
     }
 }
 
-// uses-cert: stamp GOLD EF75-3F12-41EF-9A32
+// uses-cert: stamp GOLD 791D-93D0-82C6-D1A4
 bool GaugeKeeper::rested() const noexcept
 {
     return rounds_.value() >= kGaugeRestRounds;
 }
 
-// uses-cert: stamp GOLD 14E8-A302-4D97-E462
+// uses-cert: stamp GOLD 7250-9B1A-6C7D-468A
 void GaugeKeeper::configureNow()
 {
     rounds_ = Rounds{0};
@@ -73,7 +73,7 @@ void GaugeKeeper::configureNow()
                                             : GaugeSetup::Failed;
 }
 
-// uses-cert: stamp GOLD B6FD-D04E-5C6C-BEFA
+// uses-cert: stamp GOLD 3195-AD1A-7A18-632F
 bool GaugeKeeper::needsSetup(const GaugeFlags& found) const noexcept
 {
     const bool configLost =
@@ -83,7 +83,7 @@ bool GaugeKeeper::needsSetup(const GaugeFlags& found) const noexcept
         configLost;
 }
 
-// uses-cert: stamp GOLD 2602-52ED-9D14-33DA
+// uses-cert: stamp GOLD E572-7BC5-00B3-2F14
 std::optional<ChargeRate> GaugeKeeper::rateNow()
 {
     const auto rate = gauge_.rate();

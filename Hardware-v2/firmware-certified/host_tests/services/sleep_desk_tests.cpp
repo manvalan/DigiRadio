@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5EF7-ABE9-5118-78A3
+// uses-cert: stamp-file GOLD 69A3-F9F4-2E20-1034
 /// @file
 /// Tests of the mailbox between who asks for a sleep and who runs it.
 #include <gtest/gtest.h>
@@ -24,7 +24,7 @@ const SleepRequest kWake{SleepWake{}};
 const SleepRequest kYield{SleepYield{}};
 
 /// What is waiting after the first request and then the second.
-// uses-cert: stamp GOLD 6285-94FE-EF6A-0E34
+// uses-cert: stamp GOLD 514D-78AE-5804-3B70
 std::optional<SleepRequest> waitingAfter(const SleepRequest& first,
                                          const SleepRequest& second)
 {
@@ -35,7 +35,7 @@ std::optional<SleepRequest> waitingAfter(const SleepRequest& first,
     return desk.take();
 }
 
-// uses-cert: stamp GOLD 1E80-8829-873E-7AAD
+// uses-cert: stamp GOLD F407-CDB4-6B68-9ACC
 TEST(SleepDesk, AWakeReplacesNothing)
 {
     EXPECT_EQ(waitingAfter(kStart, kWake), kStart);
@@ -43,7 +43,7 @@ TEST(SleepDesk, AWakeReplacesNothing)
     EXPECT_EQ(waitingAfter(kYield, kWake), kYield);
 }
 
-// uses-cert: stamp GOLD B6A5-9D31-2076-C05B
+// uses-cert: stamp GOLD AFEA-F8AD-A080-A727
 TEST(SleepDesk, TheOtherRequestsReplaceWhatIsWaiting)
 {
     EXPECT_EQ(waitingAfter(kStart, kCancel), kCancel);
@@ -52,7 +52,7 @@ TEST(SleepDesk, TheOtherRequestsReplaceWhatIsWaiting)
     EXPECT_EQ(waitingAfter(kStart, kYield), kYield);
 }
 
-// uses-cert: stamp GOLD 6B6E-E783-590F-9B9B
+// uses-cert: stamp GOLD 0054-4364-3ECB-9622
 TEST(SleepDesk, ATakenRequestIsGone)
 {
     FakeSleepBoard board;
@@ -63,7 +63,7 @@ TEST(SleepDesk, ATakenRequestIsGone)
     EXPECT_FALSE(desk.take());
 }
 
-// uses-cert: stamp GOLD 2C29-6C9F-A6EE-7B5F
+// uses-cert: stamp GOLD 2277-C709-E3F9-7F2D
 TEST(SleepDesk, RefusesOnlyAStartWithTheAnalogSupplyOff)
 {
     FakeSleepBoard board;
@@ -77,7 +77,7 @@ TEST(SleepDesk, RefusesOnlyAStartWithTheAnalogSupplyOff)
     EXPECT_TRUE(desk.request(kYield));
 }
 
-// uses-cert: stamp GOLD 8B80-73E7-413F-F110
+// uses-cert: stamp GOLD 719D-FE60-1A59-3942
 TEST(SleepDesk, AnswersTheLastPublishedStatus)
 {
     FakeSleepBoard board;
@@ -87,7 +87,7 @@ TEST(SleepDesk, AnswersTheLastPublishedStatus)
     EXPECT_EQ(desk.status(), kFadingStatus);
 }
 
-// uses-cert: stamp GOLD 3DE4-EA39-D604-4F5C
+// uses-cert: stamp GOLD 4184-73D8-1984-5970
 TEST(SleepDesk, PassesRequestsAndStatusBetweenTasks)
 {
     FakeSleepBoard board;

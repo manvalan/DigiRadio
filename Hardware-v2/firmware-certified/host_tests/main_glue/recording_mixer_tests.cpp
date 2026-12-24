@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9EF8-6F06-6C8C-ADB1
+// uses-cert: stamp-file GOLD E904-66FA-9379-3731
 /// @file
 /// The recording port of the mixer: what counts as a volume command.
 
@@ -12,14 +12,14 @@
 namespace {
 
 /// A change of the level of the speaker.
-// uses-cert: stamp GOLD 7FC7-36A0-BF22-BE29
+// uses-cert: stamp GOLD 5ADD-E3ED-FA4A-8B1E
 std::vector<dsp::MixerChange> speakerAt(core::Level<core::ddB> level)
 {
     return {dsp::mixer::SetOutputLevel{dsp::MixerOutput::BtSpeaker, level}};
 }
 
 /// The volume the radio will save.
-// uses-cert: stamp GOLD 33B7-D329-1A9C-DF40
+// uses-cert: stamp GOLD D3D4-08E3-1BF0-7BF3
 core::Level<core::ddB> savedBy(const glue_test::Radio& radio)
 {
     return radio.side.library.playback.current().volume().value();
@@ -28,7 +28,7 @@ core::Level<core::ddB> savedBy(const glue_test::Radio& radio)
 }  // namespace
 
 /// A moved speaker level is recorded.
-// uses-cert: stamp GOLD 9066-028F-C2A0-B49C
+// uses-cert: stamp GOLD FF9B-8FE4-D898-5DE0
 TEST(RecordingMixer, RecordsAMovedSpeakerLevel)
 {
     glue_test::Board board;
@@ -41,7 +41,7 @@ TEST(RecordingMixer, RecordsAMovedSpeakerLevel)
 }
 
 /// The level it already has is no volume command.
-// uses-cert: stamp GOLD 3100-EA88-32FA-2EFC
+// uses-cert: stamp GOLD FD9B-A298-6B58-C2C3
 TEST(RecordingMixer, RecordsNothingForTheSameLevel)
 {
     glue_test::Board board;
@@ -56,7 +56,7 @@ TEST(RecordingMixer, RecordsNothingForTheSameLevel)
 }
 
 /// A refused request records nothing.
-// uses-cert: stamp GOLD 1DD3-9B23-5D83-3E6A
+// uses-cert: stamp GOLD F673-98F7-AB55-5B94
 TEST(RecordingMixer, RecordsNothingWhenRefused)
 {
     glue_test::Board board;

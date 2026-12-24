@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 58B0-BB8C-E410-7CB2
+// uses-cert: stamp-file GOLD 46B6-FB76-4828-816C
 /// @file
 /// Periodic service of the BT1058: the UART, the pins and the status around
 /// the power sequencer and the module session.
@@ -27,7 +27,7 @@
 namespace bt1058 {
 
 /// Where the commands leave their requests for the task of the module.
-// uses-cert: stamp GOLD E95B-BA50-C1EA-BBD8
+// uses-cert: stamp GOLD 3490-1A16-C5A1-F03E
 struct BtMailboxes {
     /// The request to open the pairing window.
     BtPairRequestCell& pairRequest;
@@ -36,7 +36,7 @@ struct BtMailboxes {
 };
 
 /// What the service leaves behind for others.
-// uses-cert: stamp GOLD 3A31-827F-AB7B-C513
+// uses-cert: stamp GOLD A504-7A11-2449-9A77
 struct BtServiceRecords {
     /// Where the service publishes the A2DP state and the pairing window.
     BtLinkStateCell& link;
@@ -46,7 +46,7 @@ struct BtServiceRecords {
 };
 
 /// What the service only looks at, outside the module.
-// uses-cert: stamp GOLD 12A1-A341-2F13-7914
+// uses-cert: stamp GOLD 6BD3-146E-3DCD-83CE
 struct BtBoardViews {
     /// The analog supply.
     const IBtAnalogView& analog;
@@ -55,7 +55,7 @@ struct BtBoardViews {
 };
 
 /// What the service works with. Every member must outlive the service.
-// uses-cert: stamp GOLD 3963-0BE9-017B-FB31
+// uses-cert: stamp GOLD 4A40-F3DB-1385-34F2
 struct Bt1058ServiceParts {
     /// The UART of the module.
     platform::IUart& uart;
@@ -78,7 +78,7 @@ struct Bt1058ServiceParts {
 /// bytes only while the lines are connected.
 /// A supply cut and raised between two ticks is taken as an Off and then an
 /// On in the same tick: lines, reset and session start over.
-// uses-cert: stamp GOLD 0FE9-6C11-C65C-0328
+// uses-cert: stamp GOLD B25B-4A9A-3196-6E8D
 class Bt1058Service final : public core::IPeriodic {
 public:
     /// Works with the given parts.

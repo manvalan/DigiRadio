@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0133-125D-D079-1730
+// uses-cert: stamp-file GOLD 5F7F-7964-6996-C015
 /// @file
 /// Wi-Fi network name and passphrase, checked once when they are built.
 #pragma once
@@ -25,7 +25,7 @@ enum class CredError {
 
 /// Valid Wi-Fi credentials. An object exists only when both values passed
 /// the rules, so every later user can rely on them.
-// uses-cert: stamp GOLD BD74-07BE-98DE-673B
+// uses-cert: stamp GOLD A0FF-AED2-96D4-2357
 class WifiCredentials {
 public:
     /// Checks the network name and the password. An empty password means an
