@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1780-BB2F-6BA4-323A
+// uses-cert: stamp-file GOLD E78C-5B84-C726-D727
 /// @file
 /// Host tests of the whole radio over fakes of the board.
 
@@ -149,4 +149,34 @@ TEST(RadioStack, ServesFollowingFromItsStore)
     ASSERT_TRUE(rig.settings.following.kept.has_value());
     EXPECT_EQ(rig.settings.following.kept->follow, radio::AfFollow::Enabled);
     EXPECT_TRUE(rig.board.spi.host.frames.empty());
+}
+
+/// The stack starts on the internal copy, chosen by priority.
+// uses-cert: stamp GOLD 936F-8BF3-A60A-87F0
+TEST(RadioStack, StartsOnTheInternalCopyOfTheImages)
+{
+    const RadioStackRig rig;
+    const auto images = rig.stack.health().health().images;
+    ASSERT_TRUE(images.has_value());
+    EXPECT_EQ(images->source, radio::SourceChoice::internal(
+                                  radio::FallbackReason::Priority));
+}
+
+/// Before a boot the copy is chosen again, and still not read on U3.
+// uses-cert: stamp GOLD C6BC-3430-A7C7-AE86
+TEST(RadioStack, ChoosesTheCopyAgainBeforeABoot)
+{
+    RadioStackRig rig;
+    rig.board.u3.why.reset();
+    rig.board.u3.file.erase();
+    rig.powerOn();
+    rig.stack.task().step();
+    rig.system.signals.duringWait = [&] { rig.stack.task().step(); };
+    static_cast<void>(rig.stack.tuner().tune(
+        {.band = api::TunerBand::Dab, .freqIndex = kAnyChannel}));
+    const auto images = rig.stack.health().health().images;
+    ASSERT_TRUE(images.has_value());
+    EXPECT_EQ(images->source, radio::SourceChoice::internal(
+                                  radio::FallbackReason::Priority));
+    EXPECT_FALSE(rig.board.spi.host.frames.empty());
 }

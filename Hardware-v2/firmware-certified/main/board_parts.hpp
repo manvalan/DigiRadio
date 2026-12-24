@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 86F2-1074-A202-1F6C
+// uses-cert: stamp-file GOLD 3534-5B91-CBFC-2B2B
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -34,6 +34,7 @@
 #include "api/tuner_query_endpoints.hpp"
 #include "radio_health/radio_health_bridge.hpp"
 #include "radio_health/radio_health_section.hpp"
+#include "radio_shell/absent_u3_store.hpp"
 #include "radio_shell/eeprom_xtal_record.hpp"
 #include "radio_shell/idf_flash_chip_api.hpp"
 #include "radio_shell/idf_radio_signals.hpp"
@@ -211,13 +212,15 @@ struct RadioStores {
 };
 
 /// The IDF seams of the radio and the records it keeps.
-// uses-cert: stamp GOLD 791F-2068-63F7-37DB
+// uses-cert: stamp GOLD E8CA-7628-E5A9-0FEC
 struct RadioSeamParts {
     /// Builds the records over the NVS seam and the EEPROM U1.
     RadioSeamParts(boot_shell::IEspNvsApi& nvs, storage::Eeprom24& eeprom);
 
     /// Main flash, which holds the image store.
     radio_shell::IdfFlashChipApi flash;
+    /// The image file on U3: this image builds no filesystem yet.
+    radio_shell::AbsentU3Store u3;
     /// Ticks of the RTOS.
     radio_shell::IdfRtosTickApi ticks;
     /// Signals of the mailbox.

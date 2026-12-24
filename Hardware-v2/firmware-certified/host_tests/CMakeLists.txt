@@ -1640,6 +1640,9 @@ add_library(radio_shell_logic
   ../components/radio_shell/src/radio_task.cpp
   ../components/radio_shell/src/radio_delay.cpp
   ../components/radio_shell/src/store_flash_reader.cpp
+  ../components/radio_shell/src/u3_image_file.cpp
+  ../components/radio_shell/src/image_mirror.cpp
+  ../components/radio_shell/src/absent_u3_store.cpp
   ../components/radio_shell/src/radio_parts_board.cpp
   ../components/radio_shell/src/radio_stack.cpp
   ../components/radio_shell/src/nvs_af_settings_store.cpp
@@ -1656,6 +1659,12 @@ add_executable(radio_delay_tests radio_shell/radio_delay_tests.cpp)
 target_link_libraries(radio_delay_tests PRIVATE radio_shell_logic
   GTest::gtest_main)
 add_test(NAME radio_delay_tests COMMAND radio_delay_tests)
+
+add_executable(image_mirror_tests radio_shell/image_mirror_tests.cpp)
+target_include_directories(image_mirror_tests PRIVATE radio_core)
+target_link_libraries(image_mirror_tests PRIVATE radio_shell_logic
+  GTest::gtest_main)
+add_test(NAME image_mirror_tests COMMAND image_mirror_tests)
 
 add_executable(store_flash_reader_tests
   radio_shell/store_flash_reader_tests.cpp)

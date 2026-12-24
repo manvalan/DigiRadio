@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9240-FAC9-B349-3E18
+// uses-cert: stamp-file GOLD 8DA2-499E-5963-F4D5
 /// @file
 /// Composition of the radio: its seams, tuner and long routes, and start.
 #include "radio_wiring.hpp"
@@ -91,7 +91,7 @@ namespace {
 
 /// The lines, the SPI, the flash and the records of the radio. RSTB, SMODE
 /// and INTB are the objects of the analog bank, the ones the gate floats.
-// uses-cert: stamp GOLD AE47-B5B2-B2DC-E802
+// uses-cert: stamp GOLD 3577-90BB-6878-191F
 radio_shell::RadioBoardSeams radioBoardOf(Services& services,
                                           PlatformSide& side)
 {
@@ -105,7 +105,7 @@ radio_shell::RadioBoardSeams radioBoardOf(Services& services,
         .smode = pins.at<platform::kPinSi4684Smode.value()>(),
         .intb = pins.at<platform::kPinSi4684Intb.value()>(),
         .spi = services.audio.spi.tuner,
-        .flash = seams.flash,
+        .images = {seams.flash, seams.u3},
         .records = {{stores.crystal, stores.legacy},
                     stores.following,
                     stores.antennas}};
