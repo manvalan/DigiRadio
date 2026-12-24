@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 09AC-49A3-5E11-D2BD
+// uses-cert: stamp-file GOLD FEE2-DF56-575D-31CE
 /// @file
 /// A long operation done in turns, and what it works with.
 #pragma once
@@ -13,7 +13,7 @@
 namespace radio {
 
 /// What a job works with. All must outlive the job.
-// uses-cert: stamp GOLD 1ACF-BAF3-EDFA-CA80
+// uses-cert: stamp GOLD 2EC4-7E95-BB0D-F9C1
 struct ScanContext {
     /// The chip.
     RadioHardware& radio;
@@ -29,7 +29,7 @@ struct ScanContext {
 
 /// One long operation. step() does a short piece of it, so that commands
 /// get their turn in between.
-// uses-cert: stamp GOLD 6170-3B63-DDE1-81E3
+// uses-cert: stamp GOLD C50B-3115-C658-08C5
 class IScanJob {
 public:
     /// Lets the concrete job release its resources.
@@ -46,7 +46,7 @@ public:
 };
 
 /// Makes the job of a request.
-// uses-cert: stamp GOLD 1CD6-B273-94E5-D272
+// uses-cert: stamp GOLD 8450-02CA-A48A-9FFA
 class IScanJobFactory {
 public:
     /// Lets the concrete factory release its resources.

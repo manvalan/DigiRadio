@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AD25-FF57-751E-39B3
+// uses-cert: stamp-file GOLD 0070-3231-B51A-DA7C
 /// @file
 /// Seam over the ESP-IDF restart call, with the delay the caller asks for.
 #pragma once
@@ -10,7 +10,7 @@
 namespace boot_shell {
 
 /// Reboots the board after a delay.
-// uses-cert: stamp GOLD 5F08-10E3-FC40-79EF
+// uses-cert: stamp GOLD 6E4D-0051-47DA-A26C
 class IEspRestartApi {
 public:
     /// Lets the concrete seam release its resources.
@@ -23,7 +23,7 @@ public:
 
 /// Restart seam that only programs the reboot, and so can tell whether one
 /// is pending.
-// uses-cert: stamp GOLD 0B96-F0AB-573A-03F7
+// uses-cert: stamp GOLD F75F-0BB1-9066-581B
 class IEspDeferredRestart : public IEspRestartApi {
 public:
     /// What has been done about a restart so far.

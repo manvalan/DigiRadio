@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B214-542B-D2D4-A84F
+// uses-cert: stamp-file GOLD 3225-CAAE-A9BA-2D69
 /// @file
 /// Host tests of the BLE command filter: which commands the maintenance BLE
 /// may run, and which the HTTP interface runs without the same limit.
@@ -55,7 +55,7 @@ constexpr std::array kAdmittedOverBle{
 };
 
 /// The first command id beyond the enumeration.
-// uses-cert: stamp GOLD 6B8E-F45A-B64D-7807
+// uses-cert: stamp GOLD 4334-E070-10C4-07F3
 CommandId idOutsideTheEnumeration()
 {
     return static_cast<CommandId>(commands::kCommandCount);
@@ -63,7 +63,7 @@ CommandId idOutsideTheEnumeration()
 
 }  // namespace
 
-// uses-cert: stamp GOLD EB57-EA91-7FD9-DA46
+// uses-cert: stamp GOLD EED6-5020-6FB2-C0A2
 TEST(BleCommandFilter, EveryForbiddenCommandIsDeniedOverBle)
 {
     const BleCommandFilter filter;
@@ -72,7 +72,7 @@ TEST(BleCommandFilter, EveryForbiddenCommandIsDeniedOverBle)
     }
 }
 
-// uses-cert: stamp GOLD 1A37-4CA6-C0EC-9B84
+// uses-cert: stamp GOLD 7CBC-6568-0E20-AD8C
 TEST(BleCommandFilter, EveryAdmittedCommandIsAllowedOverBle)
 {
     const BleCommandFilter filter;
@@ -81,14 +81,14 @@ TEST(BleCommandFilter, EveryAdmittedCommandIsAllowedOverBle)
     }
 }
 
-// uses-cert: stamp GOLD 416F-81E3-977F-3E21
+// uses-cert: stamp GOLD 71FC-627F-723F-96DE
 TEST(BleCommandFilter, CommandOutsideTheEnumerationIsDenied)
 {
     const BleCommandFilter filter;
     EXPECT_EQ(filter.check(idOutsideTheEnumeration()), Verdict::Denied);
 }
 
-// uses-cert: stamp GOLD 9A1B-5CCE-F5A2-3072
+// uses-cert: stamp GOLD 9D5D-5F1B-F72B-294A
 TEST(BleCommandFilter, ForbiddenOverBleCommandsStayOnHttp)
 {
     for (const CommandId id : kForbiddenOverBle) {
@@ -96,7 +96,7 @@ TEST(BleCommandFilter, ForbiddenOverBleCommandsStayOnHttp)
     }
 }
 
-// uses-cert: stamp GOLD FD1F-CF27-97AC-F0B5
+// uses-cert: stamp GOLD D61A-AF41-9E04-2A84
 TEST(BleCommandFilter, FilterAgreesWithTheRegistryOnTheBleChannel)
 {
     const BleCommandFilter filter;

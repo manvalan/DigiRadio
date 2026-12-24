@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8B2D-AB7B-A4F9-24E7
+// uses-cert: stamp-file GOLD 0F6E-3F47-84D9-3F20
 /// @file
 /// Host tests of the audio control over the DSP task.
 
@@ -21,7 +21,7 @@ using dsp::SourceIndex;
 using dsp_ports::test::ScriptedDsp;
 
 /// Enhancement levels as a chip holding them would be read.
-// uses-cert: stamp GOLD 6974-513A-38E2-B284
+// uses-cert: stamp GOLD 8C5D-C00D-050C-3D9C
 dsp::EnhancementLevels levelsAt(int percent)
 {
     const auto level = dsp::EnhanceLevel::make(percent).value();
@@ -29,10 +29,10 @@ dsp::EnhancementLevels levelsAt(int percent)
 }
 
 /// An adapter over a status the test publishes.
-// uses-cert: stamp GOLD DF30-B745-B85B-2A84
+// uses-cert: stamp GOLD B569-D5C2-4B5E-6316
 struct AdapterBench {
     /// Publishes a state, with the chip on the radio input if it runs.
-    // uses-cert: stamp GOLD FF4B-8F29-4C69-C5FB
+    // uses-cert: stamp GOLD 566F-005F-859F-5D21
     void publish(DspState state,
                  int percent = dsp::test::kLevelFull)
     {
@@ -52,7 +52,7 @@ struct AdapterBench {
 };
 
 /// A profile the device can apply, from this source.
-// uses-cert: stamp GOLD 3457-F73A-F9B8-A307
+// uses-cert: stamp GOLD 6906-9517-5D97-4B1B
 api::AudioProfileView asking(api::AudioSource source)
 {
     api::AudioProfileView profile = dsp_ports::test::shownProfile();
@@ -63,7 +63,7 @@ api::AudioProfileView asking(api::AudioSource source)
 }
 
 /// Applies on a running chip that answers every command with this cause.
-// uses-cert: stamp GOLD 6B1F-485C-C987-FB91
+// uses-cert: stamp GOLD E36C-D225-CFB6-5DFD
 PortFailure failureFor(dsp::DspError cause)
 {
     AdapterBench bench;
@@ -73,7 +73,7 @@ PortFailure failureFor(dsp::DspError cause)
 }
 
 /// Both calls on a chip in this state give this failure and send nothing.
-// uses-cert: stamp GOLD 94AB-B5A3-C107-2F5E
+// uses-cert: stamp GOLD 2FA5-9FCB-FD7E-516F
 void expectRefused(DspState state, PortFailure failure)
 {
     AdapterBench bench;
@@ -87,7 +87,7 @@ void expectRefused(DspState state, PortFailure failure)
 }  // namespace
 
 /// The profile is the published status.
-// uses-cert: stamp GOLD 9C4D-B52C-522A-6C35
+// uses-cert: stamp GOLD A7B0-2E77-3B69-8C74
 TEST(AudioControlAdapter, ShowsThePublishedStatus)
 {
     AdapterBench bench;
@@ -100,7 +100,7 @@ TEST(AudioControlAdapter, ShowsThePublishedStatus)
 
 /// The levels shown are those read from the chip, and a profile that
 /// repeats them is accepted.
-// uses-cert: stamp GOLD 473B-D2B6-24BB-FA65
+// uses-cert: stamp GOLD 5E80-C7B4-0B8E-C3A6
 TEST(AudioControlAdapter, ShowsAndAcceptsTheLevelsReadFromTheChip)
 {
     AdapterBench bench;
@@ -114,7 +114,7 @@ TEST(AudioControlAdapter, ShowsAndAcceptsTheLevelsReadFromTheChip)
 }
 
 /// Reading the profile reaches neither the bus nor the mailbox.
-// uses-cert: stamp GOLD B1A7-ED2F-5080-3D06
+// uses-cert: stamp GOLD 59ED-F194-B4F3-0C0C
 TEST(AudioControlAdapter, ProfileNeverTouchesTheBus)
 {
     dsp::test::TaskBench bench;
@@ -131,7 +131,7 @@ TEST(AudioControlAdapter, ProfileNeverTouchesTheBus)
 }
 
 /// Without a running chip nothing is shown or sent.
-// uses-cert: stamp GOLD AEB4-10E1-9849-2545
+// uses-cert: stamp GOLD C586-B656-45EC-FA07
 TEST(AudioControlAdapter, TellsWhyTheChipIsNotThere)
 {
     expectRefused(DspState::AnalogOff, PortFailure::AnalogOff);
@@ -141,7 +141,7 @@ TEST(AudioControlAdapter, TellsWhyTheChipIsNotThere)
 }
 
 /// A running chip whose audio could not be read is not invented.
-// uses-cert: stamp GOLD 7E15-9317-53F4-1E58
+// uses-cert: stamp GOLD 5FB7-8C4F-C7F7-F2FB
 TEST(AudioControlAdapter, UnknownAudioIsUnavailable)
 {
     AdapterBench bench;
@@ -151,7 +151,7 @@ TEST(AudioControlAdapter, UnknownAudioIsUnavailable)
 }
 
 /// A changed source sends the selector, then the volume.
-// uses-cert: stamp GOLD 6F25-5544-F9D0-007D
+// uses-cert: stamp GOLD CFB0-D15C-382D-98F8
 TEST(AudioControlAdapter, AppliesSourceThenVolume)
 {
     AdapterBench bench;
@@ -167,7 +167,7 @@ TEST(AudioControlAdapter, AppliesSourceThenVolume)
 }
 
 /// An unchanged source sends the volume alone.
-// uses-cert: stamp GOLD F7BC-9493-9597-8C9F
+// uses-cert: stamp GOLD CEC8-55E7-BDB1-3629
 TEST(AudioControlAdapter, DoesNotSelectTheSameSourceAgain)
 {
     AdapterBench bench;
@@ -180,7 +180,7 @@ TEST(AudioControlAdapter, DoesNotSelectTheSameSourceAgain)
 }
 
 /// A rejected profile sends no command, even for its valid parts.
-// uses-cert: stamp GOLD 4743-6C4E-24DF-5BD4
+// uses-cert: stamp GOLD 066C-87F9-F5B5-C11A
 TEST(AudioControlAdapter, RejectedProfileWritesNothing)
 {
     AdapterBench bench;
@@ -195,7 +195,7 @@ TEST(AudioControlAdapter, RejectedProfileWritesNothing)
 }
 
 /// The failure of a command reaches the app.
-// uses-cert: stamp GOLD AAA5-4680-3474-22BB
+// uses-cert: stamp GOLD C8D6-A611-67B3-5DEA
 TEST(AudioControlAdapter, PassesOnTheFailureOfACommand)
 {
     EXPECT_EQ(failureFor(dsp::DspError::NotPowered), PortFailure::AnalogOff);
@@ -203,7 +203,7 @@ TEST(AudioControlAdapter, PassesOnTheFailureOfACommand)
 }
 
 /// A full mailbox is Unavailable; no answer at all is Timeout.
-// uses-cert: stamp GOLD 7EEA-A49A-26AD-61DC
+// uses-cert: stamp GOLD 5A8C-479F-30CC-CA73
 TEST(AudioControlAdapter, TellsABusyFromASilentTask)
 {
     AdapterBench bench;

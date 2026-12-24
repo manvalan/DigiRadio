@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F6D7-2713-CAE5-C9C4
+// uses-cert: stamp-file GOLD 8DF7-DCDC-E1F7-7C21
 /// @file
 /// Values that the tests of the radio transport use. Expected values come
 /// from the datasheet and the task, not from the code under test.

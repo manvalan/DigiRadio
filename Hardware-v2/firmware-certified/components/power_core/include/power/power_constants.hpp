@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 43C0-3080-81CB-E19C
+// uses-cert: stamp-file GOLD 5329-C301-0BAD-80B8
 /// @file
 /// Times of the power chapter. This file holds values only, so that every
 /// number has one name.

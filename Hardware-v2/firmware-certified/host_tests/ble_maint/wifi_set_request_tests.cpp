@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EB92-A979-9166-4044
+// uses-cert: stamp-file GOLD 5BDC-6283-C519-10AA
 /// @file
 /// Host tests of the Wi-Fi settings request: a small JSON object turns into
 /// valid boot::WifiCredentials, or into an error that never holds the text.
@@ -22,14 +22,14 @@ constexpr char kSsid[] = "test-ssid";
 constexpr char kPassphrase[] = "fake-pass-for-tests";
 
 /// Text of the given length made of the letter a.
-// uses-cert: stamp GOLD 5769-CCBF-365C-7BBF
+// uses-cert: stamp GOLD 613C-C778-2160-82D5
 std::string textOfLength(std::size_t length)
 {
     return std::string(length, 'a');
 }
 
 /// Request body with the given values, escaped by the caller when needed.
-// uses-cert: stamp GOLD 4E0C-F45F-C1D5-3F93
+// uses-cert: stamp GOLD D62A-5839-73DE-15D0
 std::string body(std::string_view ssid, std::string_view password)
 {
     return "{\"ssid\":\"" + std::string(ssid) + "\",\"password\":\"" +
@@ -37,7 +37,7 @@ std::string body(std::string_view ssid, std::string_view password)
 }
 
 /// The reason a body is refused, or nothing when it is accepted.
-// uses-cert: stamp GOLD 669C-3A64-DEEB-F4A5
+// uses-cert: stamp GOLD 0F5E-7B08-7A28-A68B
 std::optional<WifiSetError> refusalOf(const std::string& json)
 {
     const auto parsed = ble_maint::parseWifiSet(json);
@@ -52,7 +52,7 @@ std::optional<WifiSetError> refusalOf(const std::string& json)
 // The error carries no text at all, so it cannot leak a password.
 static_assert(std::is_enum_v<WifiSetError>);
 
-// uses-cert: stamp GOLD A1EC-C771-93FD-8798
+// uses-cert: stamp GOLD 978B-AA8F-FF54-7372
 TEST(WifiSetRequest, ValidBodyGivesTheCredentials)
 {
     const auto parsed = ble_maint::parseWifiSet(body(kSsid, kPassphrase));
@@ -61,7 +61,7 @@ TEST(WifiSetRequest, ValidBodyGivesTheCredentials)
     EXPECT_EQ(parsed->password().reveal(), kPassphrase);
 }
 
-// uses-cert: stamp GOLD 0B54-FDD6-E61D-B8A5
+// uses-cert: stamp GOLD 4F59-73FC-3A90-5190
 TEST(WifiSetRequest, SpacesAndKeyOrderDoNotMatter)
 {
     const std::string json = std::string("  { \"password\" : \"") +
@@ -72,13 +72,13 @@ TEST(WifiSetRequest, SpacesAndKeyOrderDoNotMatter)
     EXPECT_EQ(parsed->ssid(), kSsid);
 }
 
-// uses-cert: stamp GOLD 5CDD-1435-7905-1A99
+// uses-cert: stamp GOLD 399E-5264-037D-1CDC
 TEST(WifiSetRequest, EmptyPassphraseIsAnOpenNetwork)
 {
     EXPECT_FALSE(refusalOf(body(kSsid, "")).has_value());
 }
 
-// uses-cert: stamp GOLD 152E-6658-C31F-D541
+// uses-cert: stamp GOLD 1E84-125A-4756-6FA4
 TEST(WifiSetRequest, QuoteAndBackslashEscapesAreRead)
 {
     const auto parsed = ble_maint::parseWifiSet(
@@ -87,13 +87,13 @@ TEST(WifiSetRequest, QuoteAndBackslashEscapesAreRead)
     EXPECT_EQ(parsed->ssid(), "a\"b\\c");
 }
 
-// uses-cert: stamp GOLD 19B5-FE42-5B61-6FED
+// uses-cert: stamp GOLD 5D9F-4D3B-26C6-5E0E
 TEST(WifiSetRequest, OtherEscapesAreMalformed)
 {
     EXPECT_EQ(refusalOf(body("a\\nb", kPassphrase)), WifiSetError::Malformed);
 }
 
-// uses-cert: stamp GOLD AE3D-D479-83D0-F66A
+// uses-cert: stamp GOLD BB18-0D01-6A9D-087D
 TEST(WifiSetRequest, EmptyNetworkNameIsRejectedByTheCredentialRules)
 {
     const auto parsed = ble_maint::parseWifiSet(body("", kPassphrase));
@@ -102,7 +102,7 @@ TEST(WifiSetRequest, EmptyNetworkNameIsRejectedByTheCredentialRules)
     EXPECT_EQ(parsed.error().rejection, boot::CredError::SsidEmpty);
 }
 
-// uses-cert: stamp GOLD A126-D652-5381-8541
+// uses-cert: stamp GOLD 5C4F-B8EC-B2BB-020C
 TEST(WifiSetRequest, TooLongNetworkNameIsRejected)
 {
     const auto parsed = ble_maint::parseWifiSet(
@@ -111,7 +111,7 @@ TEST(WifiSetRequest, TooLongNetworkNameIsRejected)
     EXPECT_EQ(parsed.error().rejection, boot::CredError::SsidTooLong);
 }
 
-// uses-cert: stamp GOLD C9FE-26F6-CF89-3A95
+// uses-cert: stamp GOLD 7DA0-93BB-7F7E-7B8D
 TEST(WifiSetRequest, PassphraseLengthLimitsAreTheWpa2Ones)
 {
     EXPECT_FALSE(refusalOf(body(kSsid, textOfLength(
@@ -124,7 +124,7 @@ TEST(WifiSetRequest, PassphraseLengthLimitsAreTheWpa2Ones)
         boot::kWifiPskHexDigits + 1))), WifiSetError::Rejected);
 }
 
-// uses-cert: stamp GOLD F46D-7E0D-96A2-BFC6
+// uses-cert: stamp GOLD 6C5F-6BFA-57F1-0543
 TEST(WifiSetRequest, MissingKeysAreReportedApart)
 {
     EXPECT_EQ(refusalOf(std::string("{\"password\":\"") + kPassphrase + "\"}"),
@@ -133,7 +133,7 @@ TEST(WifiSetRequest, MissingKeysAreReportedApart)
               WifiSetError::MissingPassphrase);
 }
 
-// uses-cert: stamp GOLD 07D3-9731-074A-AE56
+// uses-cert: stamp GOLD CB2A-E7C3-477C-40AA
 TEST(WifiSetRequest, BrokenJsonIsMalformed)
 {
     for (const char* json :
@@ -143,14 +143,14 @@ TEST(WifiSetRequest, BrokenJsonIsMalformed)
     }
 }
 
-// uses-cert: stamp GOLD 12E1-83E1-0912-7606
+// uses-cert: stamp GOLD 5F03-E16C-5136-2523
 TEST(WifiSetRequest, TrailingTextAfterTheObjectIsMalformed)
 {
     EXPECT_EQ(refusalOf(body(kSsid, kPassphrase) + "x"),
               WifiSetError::Malformed);
 }
 
-// uses-cert: stamp GOLD 8A2F-2785-8A46-C299
+// uses-cert: stamp GOLD E495-69B9-D767-A1D4
 TEST(WifiSetRequest, DuplicateKeyIsMalformed)
 {
     const std::string json = std::string("{\"ssid\":\"") + kSsid +
@@ -159,7 +159,7 @@ TEST(WifiSetRequest, DuplicateKeyIsMalformed)
     EXPECT_EQ(refusalOf(json), WifiSetError::Malformed);
 }
 
-// uses-cert: stamp GOLD F016-723A-57C8-D4BA
+// uses-cert: stamp GOLD 299D-6027-2CB0-6BB0
 TEST(WifiSetRequest, UnknownKeyIsMalformed)
 {
     const std::string json = std::string("{\"ssid\":\"") + kSsid +

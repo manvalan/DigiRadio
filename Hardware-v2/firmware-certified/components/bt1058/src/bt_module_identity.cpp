@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A853-F846-9067-4AB2
+// uses-cert: stamp-file GOLD 72F0-0F51-C8C1-6FB8
 /// @file
 /// The question of the firmware of the BT1058.
 
@@ -8,14 +8,14 @@
 
 namespace bt1058 {
 
-// uses-cert: stamp GOLD A927-334C-5BDA-9462
+// uses-cert: stamp GOLD EC36-2D2F-B238-782A
 void BtModuleIdentity::ask() noexcept
 {
     action_ = ReconcileAction::Send;
     firmware_ = UnknownFirmware{};
 }
 
-// uses-cert: stamp GOLD 3E93-99F5-B656-B02C
+// uses-cert: stamp GOLD 74BA-1ED9-C560-0AE8
 void BtModuleIdentity::markSent() noexcept
 {
     if (action_ == ReconcileAction::Send) {
@@ -23,7 +23,7 @@ void BtModuleIdentity::markSent() noexcept
     }
 }
 
-// uses-cert: stamp GOLD 086F-CCEB-487F-EE83
+// uses-cert: stamp GOLD 9683-5448-824B-26E2
 void BtModuleIdentity::onLine(const BtEvent& event)
 {
     if (action_ == ReconcileAction::AwaitReply &&
@@ -32,23 +32,23 @@ void BtModuleIdentity::onLine(const BtEvent& event)
     }
 }
 
-// uses-cert: stamp GOLD 7E09-65D6-9BD1-2B14
+// uses-cert: stamp GOLD 036D-4E6E-143C-39DB
 void BtModuleIdentity::conclude() noexcept { action_ = ReconcileAction::Done; }
 
-// uses-cert: stamp GOLD A4B7-9BB4-4D25-87E4
+// uses-cert: stamp GOLD C6E5-4650-E878-361E
 ReconcileAction BtModuleIdentity::action() const noexcept
 {
     return action_;
 }
 
-// uses-cert: stamp GOLD A81B-83BA-288D-6368
+// uses-cert: stamp GOLD 7FAB-D9CB-6331-AEF7
 std::string_view BtModuleIdentity::lineToSend() const noexcept
 {
     return action_ == ReconcileAction::Send ? atLine(BtAtCommand::Version)
                                             : std::string_view{};
 }
 
-// uses-cert: stamp GOLD 9F4C-38D8-D82B-C34F
+// uses-cert: stamp GOLD 2CFE-01CA-882D-BD5F
 const ModuleFirmware& BtModuleIdentity::firmware() const noexcept
 {
     return firmware_;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 27CB-CC7D-48A6-63DC
+// uses-cert: stamp-file GOLD DEA0-0DC7-D3B1-7D8B
 /// @file
 /// Host tests of what U3 is doing before and after it has an owner.
 
@@ -11,24 +11,24 @@ namespace {
 using storage::U3Activity;
 
 /// An owner that is erasing U3.
-// uses-cert: stamp GOLD 7180-3182-F41E-7D4F
+// uses-cert: stamp GOLD CE7C-A7CE-1003-45E4
 class ErasingOwner final : public storage::IU3Activity {
 public:
-    // uses-cert: stamp GOLD C61D-9E75-A362-4B08
+    // uses-cert: stamp GOLD E094-B76D-4C04-32EA
     [[nodiscard]] U3Activity activity() const override
     {
         return U3Activity::Erasing;
     }
 };
 
-// uses-cert: stamp GOLD B9F7-9711-84CA-BDDA
+// uses-cert: stamp GOLD 77A6-BF4D-81BB-76F6
 TEST(LateU3Activity, IsIdleWithoutAnOwner)
 {
     const storage::LateU3Activity late;
     EXPECT_EQ(late.activity(), U3Activity::Idle);
 }
 
-// uses-cert: stamp GOLD EFDF-CFDB-DB5E-6ED9
+// uses-cert: stamp GOLD 3169-CA1C-DB00-CA33
 TEST(LateU3Activity, AsksTheOwnerOnceBound)
 {
     const ErasingOwner owner;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 42E7-B6D2-7654-8C60
+// uses-cert: stamp-file GOLD 57AD-4A44-6807-D849
 /// @file
 /// Host tests of the follow desk.
 
@@ -10,14 +10,14 @@ namespace {
 
 using namespace radio_test;
 
-// uses-cert: stamp GOLD 06F8-32AF-0113-28FF
+// uses-cert: stamp GOLD 7807-2E7A-E09D-6B93
 radio::DabChannel channel(std::size_t index)
 {
     return radio::DabChannel::fromIndex(index).value();
 }
 
 /// The tune is sent, then each look is one look.
-// uses-cert: stamp GOLD 1354-A240-697D-37EC
+// uses-cert: stamp GOLD E63A-35E1-6428-7E2C
 TEST(FollowDesk, DabTuneTakesOneLookAtATime)
 {
     FollowRig rig;
@@ -29,7 +29,7 @@ TEST(FollowDesk, DabTuneTakesOneLookAtATime)
     EXPECT_EQ(rig.desk.listening().dab, channel(kHomeChannel));
 }
 
-// uses-cert: stamp GOLD 8C06-C08D-B177-0B3D
+// uses-cert: stamp GOLD DEEC-108E-0528-2F28
 TEST(FollowDesk, PlaysAServiceOfTheListAndRefusesOthers)
 {
     FollowRig rig;
@@ -47,7 +47,7 @@ TEST(FollowDesk, PlaysAServiceOfTheListAndRefusesOthers)
     EXPECT_EQ(absent.error(), radio::RadioError::UnknownService);
 }
 
-// uses-cert: stamp GOLD 0020-E1B5-CEF4-2ABF
+// uses-cert: stamp GOLD 22EC-ED10-9BCF-BACB
 TEST(FollowDesk, MutesOnlyARunningChip)
 {
     FollowRig rig;

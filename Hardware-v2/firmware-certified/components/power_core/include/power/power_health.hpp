@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B2A0-5013-5242-308F
+// uses-cert: stamp-file GOLD 69E1-C6E8-6B31-A062
 /// @file
 /// The "power" member of the health card.
 #pragma once
@@ -22,12 +22,12 @@ namespace power {
 /// null until the preference is bound), then listening (off, starting,
 /// listening, idle or stopping), idle_off_in_s (seconds before the idle
 /// switch-off, null when none is counting) and last_off (none, person,
-/// idle, battery_critical, ota or restart), all three null until the
+/// idle, battery_critical, ota, restart or sleep), all three null until the
 /// listening is bound.
 /// What was not read is null, and so is the whole member before the first
 /// round. It owns the cell the power monitor publishes
 /// into, which the battery reading of the API shares.
-// uses-cert: stamp GOLD 02DA-C405-9785-84DB
+// uses-cert: stamp GOLD 5047-93BF-E83E-0E04
 class PowerHealth final : public boot::IHealthSection {
 public:
     /// The name of the member.

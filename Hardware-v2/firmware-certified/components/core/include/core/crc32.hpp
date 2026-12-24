@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3988-0D9C-2AF9-A12B
+// uses-cert: stamp-file GOLD 40B1-1DC6-4B48-187E
 /// @file
 /// CRC-32 of a byte sequence, used to detect corruption of stored data.
 #pragma once

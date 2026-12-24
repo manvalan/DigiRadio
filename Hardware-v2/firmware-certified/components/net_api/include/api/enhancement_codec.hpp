@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2AD0-A2A0-8B9C-E0E0
+// uses-cert: stamp-file GOLD AF11-A85E-299A-967E
 /// @file
 /// Bodies of the enhancement and beep routes.
 #pragma once

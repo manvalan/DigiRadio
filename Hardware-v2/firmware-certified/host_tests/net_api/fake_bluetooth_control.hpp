@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3D9E-69DD-18F1-B8DD
+// uses-cert: stamp-file GOLD 7920-98D6-8839-D2DF
 /// @file
 /// Fake of the port that drives the Bluetooth module.
 #pragma once
@@ -13,7 +13,7 @@
 namespace api_test {
 
 /// What the module was asked.
-// uses-cert: stamp GOLD 54AE-C39E-80E4-EBA9
+// uses-cert: stamp GOLD 5A32-F51C-A697-5AFF
 struct BtControlCalls {
     /// Power requests, in order.
     std::vector<api::BtPower> powers;
@@ -30,7 +30,7 @@ struct BtControlCalls {
 };
 
 /// A module that records what it was asked.
-// uses-cert: stamp GOLD D9E9-288D-876F-AC0A
+// uses-cert: stamp GOLD E604-FE4A-9E70-2533
 class FakeBluetoothControl final : public api::IBluetoothControl {
 public:
     /// Failure every call answers, when set.
@@ -41,7 +41,7 @@ public:
     std::size_t writes = 0;
 
     /// Records the switch.
-    // uses-cert: stamp GOLD 4FAF-6B11-BE2C-6568
+    // uses-cert: stamp GOLD 78A7-D1B9-0A07-B7C8
     [[nodiscard]] std::expected<void, api::PortFailure> power(
         api::BtPower target, core::Delay<core::ms> deadline) override
     {
@@ -51,7 +51,7 @@ public:
     }
 
     /// Records the request.
-    // uses-cert: stamp GOLD 2536-0BB1-3925-8407
+    // uses-cert: stamp GOLD 3B27-8D50-D9DB-ED4B
     [[nodiscard]] std::expected<void, api::PortFailure> pairing(
         api::PairingRequest request) override
     {
@@ -60,7 +60,7 @@ public:
     }
 
     /// Counts the disconnection.
-    // uses-cert: stamp GOLD DB00-1524-577F-6084
+    // uses-cert: stamp GOLD CD21-13CC-4647-329E
     [[nodiscard]] std::expected<void, api::PortFailure> disconnect() override
     {
         ++calls.disconnects;
@@ -68,7 +68,7 @@ public:
     }
 
     /// Records the attempts.
-    // uses-cert: stamp GOLD 831A-19BC-EE99-545E
+    // uses-cert: stamp GOLD F322-A38B-A840-C680
     [[nodiscard]] std::expected<void, api::PortFailure> autoReconnect(
         api::ReconnectAttempts times) override
     {
@@ -77,7 +77,7 @@ public:
     }
 
     /// Records the mask.
-    // uses-cert: stamp GOLD DCFF-8F7D-2987-FA41
+    // uses-cert: stamp GOLD 0FDB-1A72-5334-B521
     [[nodiscard]] std::expected<void, api::PortFailure> codecs(
         api::A2dpCodecMask mask) override
     {
@@ -86,7 +86,7 @@ public:
     }
 
 private:
-    // uses-cert: stamp GOLD 5529-B10F-46FB-4FEB
+    // uses-cert: stamp GOLD E7C2-A1B0-4742-2879
     std::expected<void, api::PortFailure> outcome()
     {
         ++writes;

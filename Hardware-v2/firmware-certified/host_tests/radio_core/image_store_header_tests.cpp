@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F855-EC86-F797-51C8
+// uses-cert: stamp-file GOLD E4E3-A237-CBF9-80EA
 /// @file
 /// Host tests of the reading of the image store header.
 
@@ -16,7 +16,7 @@
 #include "radio/radio_constants.hpp"
 
 /// A header written by the legacy firmware is read as it was written.
-// uses-cert: stamp GOLD D3C3-F56F-C81B-3632
+// uses-cert: stamp GOLD 1757-CF1B-4277-5B55
 TEST(ImageStoreHeader, ReadsTheLegacyLayout)
 {
     const auto header = radio::parseStoreHeader(radio_test::kLegacyHeader);
@@ -35,7 +35,7 @@ TEST(ImageStoreHeader, ReadsTheLegacyLayout)
 namespace {
 
 /// Asserts that the bytes are refused as a store without images.
-// uses-cert: stamp GOLD 002C-7C60-25B2-B754
+// uses-cert: stamp GOLD E0E6-D54A-C40D-1D24
 void expectNoStore(std::span<const std::uint8_t> bytes)
 {
     const auto header = radio::parseStoreHeader(bytes);
@@ -44,7 +44,7 @@ void expectNoStore(std::span<const std::uint8_t> bytes)
 }
 
 /// The legacy header with one word replaced.
-// uses-cert: stamp GOLD 814B-C098-0CF1-F00C
+// uses-cert: stamp GOLD 8FE6-AB03-7358-113E
 std::array<std::uint8_t, radio::kStoreHeaderSize> headerWith(
     std::size_t at, std::uint32_t word)
 {
@@ -58,7 +58,7 @@ std::array<std::uint8_t, radio::kStoreHeaderSize> headerWith(
 
 /// The legacy header with one word replaced and the header CRC redone, so
 /// that only the replaced word can be the reason to refuse it.
-// uses-cert: stamp GOLD C96B-AAF9-2A7A-0568
+// uses-cert: stamp GOLD 8B16-F3BD-CB80-E79A
 std::array<std::uint8_t, radio::kStoreHeaderSize> resealedWith(
     std::size_t at, std::uint32_t word)
 {
@@ -73,7 +73,7 @@ std::array<std::uint8_t, radio::kStoreHeaderSize> resealedWith(
 }
 
 /// Position in the header of one field of one entry.
-// uses-cert: stamp GOLD FB8D-E4F6-8451-0AEC
+// uses-cert: stamp GOLD 2E77-B50F-DDCF-41E5
 std::size_t fieldAt(radio::BlobId id, std::size_t field)
 {
     return radio::kStoreEntriesAt +
@@ -81,7 +81,7 @@ std::size_t fieldAt(radio::BlobId id, std::size_t field)
 }
 
 /// Asserts that an entry with this offset is refused.
-// uses-cert: stamp GOLD 1597-C94B-E05B-B558
+// uses-cert: stamp GOLD B97D-059D-1D0A-7CE3
 void expectBadOffset(std::uint32_t offset)
 {
     expectNoStore(
@@ -89,7 +89,7 @@ void expectBadOffset(std::uint32_t offset)
 }
 
 /// Asserts that an entry of this image with this size is refused.
-// uses-cert: stamp GOLD F562-7E3D-A345-3C30
+// uses-cert: stamp GOLD 873A-831A-A4A1-F3AC
 void expectBadSize(radio::BlobId id, std::uint32_t size)
 {
     expectNoStore(resealedWith(fieldAt(id, radio::kEntrySizeAt), size));
@@ -98,7 +98,7 @@ void expectBadSize(radio::BlobId id, std::uint32_t size)
 }  // namespace
 
 /// Erased flash reads all ones: there is no store.
-// uses-cert: stamp GOLD F9D7-4C8F-8EF8-583E
+// uses-cert: stamp GOLD A47D-9CF7-3BF2-CD60
 TEST(ImageStoreHeader, ErasedFlashHasNoImage)
 {
     std::array<std::uint8_t, radio::kStoreHeaderSize> erased{};
@@ -107,7 +107,7 @@ TEST(ImageStoreHeader, ErasedFlashHasNoImage)
 }
 
 /// Fewer bytes than a header cannot describe a store.
-// uses-cert: stamp GOLD 4583-32C8-0342-BDD3
+// uses-cert: stamp GOLD A008-05C6-9BAB-9F50
 TEST(ImageStoreHeader, ShortReadHasNoImage)
 {
     expectNoStore(std::span(radio_test::kLegacyHeader)
@@ -115,7 +115,7 @@ TEST(ImageStoreHeader, ShortReadHasNoImage)
 }
 
 /// A format version this code does not know is not read.
-// uses-cert: stamp GOLD 53DA-21E7-950A-8683
+// uses-cert: stamp GOLD 9BEE-E36B-5F57-3B71
 TEST(ImageStoreHeader, UnknownVersionIsRefused)
 {
     expectNoStore(resealedWith(radio::kStoreVersionAt,
@@ -123,7 +123,7 @@ TEST(ImageStoreHeader, UnknownVersionIsRefused)
 }
 
 /// A header whose CRC does not match its bytes is not read.
-// uses-cert: stamp GOLD 51BC-952F-D572-7DDB
+// uses-cert: stamp GOLD ADB3-F7E1-7C42-8BD0
 TEST(ImageStoreHeader, DamagedHeaderIsRefused)
 {
     expectNoStore(headerWith(radio::kStoreEntriesAt,
@@ -131,7 +131,7 @@ TEST(ImageStoreHeader, DamagedHeaderIsRefused)
 }
 
 /// An image must start after the header, on a sector, inside the store.
-// uses-cert: stamp GOLD A359-A3E6-83A2-A139
+// uses-cert: stamp GOLD 2FC5-8ECE-8C8B-0C73
 TEST(ImageStoreHeader, BadOffsetIsRefused)
 {
     expectBadOffset(radio_test::kOffsetInHeader);
@@ -140,7 +140,7 @@ TEST(ImageStoreHeader, BadOffsetIsRefused)
 }
 
 /// An image must have bytes and end inside the store.
-// uses-cert: stamp GOLD 8077-88AD-C2D5-80CF
+// uses-cert: stamp GOLD 1A5C-9E26-1F81-38EE
 TEST(ImageStoreHeader, BadSizeIsRefused)
 {
     expectBadSize(radio::BlobId::DabImage, radio_test::kNoSize);
@@ -149,7 +149,7 @@ TEST(ImageStoreHeader, BadSizeIsRefused)
 }
 
 /// Two images must not share bytes. The legacy layout never does.
-// uses-cert: stamp GOLD 62CC-9932-6B28-CDAC
+// uses-cert: stamp GOLD D76D-7B6B-965C-0605
 TEST(ImageStoreHeader, OverlappingImagesAreRefused)
 {
     expectBadSize(radio::BlobId::RomPatch, radio_test::kOverlappingSize);

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 00F3-17F1-EA30-4883
+// uses-cert: stamp-file GOLD 1A85-DBF2-B25F-249B
 /// @file
 /// Values the radio shell tests use.
 #pragma once

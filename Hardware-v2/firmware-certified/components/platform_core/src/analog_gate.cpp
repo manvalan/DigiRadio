@@ -1,11 +1,11 @@
-// uses-cert: stamp-file GOLD 0EE7-9810-0C7E-9A71
+// uses-cert: stamp-file GOLD 4B7C-D7DF-11D8-5F8F
 /// @file
 /// Ordering of the analog power switch and the pins wired to the domain.
 #include "platform/analog_gate.hpp"
 
 namespace platform {
 
-// uses-cert: stamp GOLD 6F26-89AC-6EBC-D237
+// uses-cert: stamp GOLD 8BA2-D04F-F79C-7EA6
 PlatformStatus AnalogGate::bootSafe()
 {
     const std::lock_guard held{writer_};
@@ -16,7 +16,7 @@ PlatformStatus AnalogGate::bootSafe()
     return off.has_value() ? released : off;
 }
 
-// uses-cert: stamp GOLD 8000-CE3D-F015-29EC
+// uses-cert: stamp GOLD 3C16-52F5-5740-DB3A
 PlatformStatus AnalogGate::shutDown()
 {
     const std::lock_guard held{writer_};
@@ -26,20 +26,20 @@ PlatformStatus AnalogGate::shutDown()
     return released.has_value() ? off : released;
 }
 
-// uses-cert: stamp GOLD 9952-97D9-E924-DB3A
+// uses-cert: stamp GOLD 3CA8-8AA4-16AD-14DD
 bool AnalogGate::analogEnabled() const noexcept
 {
     return rails_.analogEnabled();
 }
 
-// uses-cert: stamp GOLD 119B-A351-F660-4835
+// uses-cert: stamp GOLD 147D-49FB-6AE0-9B5D
 bool AnalogGate::mayUseAnalogPins(
     core::Instant<core::ms> now) const noexcept
 {
     return !record_.pinsWithdrawn() && rails_.settled(now);
 }
 
-// uses-cert: stamp GOLD 1068-E7A4-338B-8AD7
+// uses-cert: stamp GOLD 1512-15F6-496B-BFEC
 PlatformResult<PowerChange> AnalogGate::enableAnalog(
     const ExplicitCommand& command, core::Instant<core::ms> now)
 {
@@ -54,7 +54,7 @@ PlatformResult<PowerChange> AnalogGate::enableAnalog(
     return raised;
 }
 
-// uses-cert: stamp GOLD 6C72-A6A0-D484-3371
+// uses-cert: stamp GOLD 01A2-D039-63DB-EFB8
 PlatformResult<PowerChange> AnalogGate::raise(
     const ExplicitCommand& command, core::Instant<core::ms> now)
 {
@@ -71,33 +71,33 @@ PlatformResult<PowerChange> AnalogGate::raise(
         [change] { return change; });
 }
 
-// uses-cert: stamp GOLD 8E91-58B5-14F0-E67D
+// uses-cert: stamp GOLD 0500-D345-3D25-D0A5
 core::PowerEpoch AnalogGate::powerEpoch() const noexcept
 {
     return record_.powerEpoch();
 }
 
-// uses-cert: stamp GOLD 277B-0E92-3357-2E85
+// uses-cert: stamp GOLD 891A-5BB4-FDA2-F946
 void AnalogGate::lockForOta() noexcept
 {
     const std::lock_guard held{writer_};
     record_.lockForOta(rails_);
 }
 
-// uses-cert: stamp GOLD 5147-7BAA-FF5B-525B
+// uses-cert: stamp GOLD 9034-6473-A64D-AB94
 void AnalogGate::unlockAfterOta() noexcept
 {
     const std::lock_guard held{writer_};
     record_.unlockAfterOta();
 }
 
-// uses-cert: stamp GOLD 9F2D-4DC9-3903-07DB
+// uses-cert: stamp GOLD D936-1B9A-66CA-6076
 bool AnalogGate::analogOffByOta() const noexcept
 {
     return !rails_.analogEnabled() && record_.heldOffByOta();
 }
 
-// uses-cert: stamp GOLD 0753-995A-FAA7-6F47
+// uses-cert: stamp GOLD 4C10-996D-A3CC-7042
 bool AnalogGate::otaLocked() const noexcept
 {
     return record_.otaLocked();

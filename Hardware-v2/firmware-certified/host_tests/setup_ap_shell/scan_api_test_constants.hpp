@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 919C-1045-847D-D8F5
+// uses-cert: stamp-file GOLD AEAA-04A3-0FEB-B37F
 /// @file
 /// Values of the tests of the non-blocking scan.
 #pragma once

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5741-0C9E-956D-8A33
+// uses-cert: stamp-file GOLD D869-5B68-D93D-5547
 /// @file
 /// The read-only check of the self boot EEPROM, on a person's command.
 #pragma once
@@ -22,11 +22,11 @@ namespace dsp {
 
 /// The request to read U14 and compare it. Only a command sent over HTTP
 /// makes one.
-// uses-cert: stamp GOLD A522-E0D5-1145-7AF2
+// uses-cert: stamp GOLD 94A7-9E39-C7DF-AFD3
 class U14Check {
 public:
     /// WrongSource for any other channel.
-    // uses-cert: stamp GOLD 5DB1-8BE9-FC9D-4E69
+    // uses-cert: stamp GOLD 9A70-4BDE-092C-144F
     [[nodiscard]] static std::expected<U14Check, U14Refusal> make(
         const platform::ExplicitCommand& command) noexcept
     {
@@ -44,7 +44,7 @@ private:
 using U14Failure = std::variant<U14Error, U14Refusal>;
 
 /// What is known of U14. It lives in RAM: after a restart nothing is known.
-// uses-cert: stamp GOLD 64E8-9E21-6A9A-4955
+// uses-cert: stamp GOLD 207A-F589-B1BF-02EA
 struct U14Report {
     /// Verdict of the last complete read.
     U14State state = U14State::NotVerified;
@@ -63,7 +63,7 @@ struct U14Report {
 };
 
 /// The steps the operation is made of.
-// uses-cert: stamp GOLD 1C37-4ADA-4DDD-8195
+// uses-cert: stamp GOLD 7B63-28BE-E900-7872
 struct U14Jobs {
     /// Puts the writer program in the DSP.
     U14WriterSession& writer;
@@ -74,11 +74,11 @@ struct U14Jobs {
 /// Lends the DSP, loads the writer, reads U14, compares and gives the DSP
 /// back, whatever happened. step() belongs to the task that owns the bus;
 /// request(), report() and activity() may be called from any task.
-// uses-cert: stamp GOLD 9EEE-DDA3-D841-56DC
+// uses-cert: stamp GOLD CFCD-05CD-E0CA-ADD8
 class U14Service final : public IDspJob, public IU14Activity {
 public:
     /// Everything referred to must outlive the service.
-    // uses-cert: stamp GOLD C475-08DF-3725-6AE9
+    // uses-cert: stamp GOLD DD6A-B90E-8538-075D
     U14Service(U14Gate gate, U14Jobs jobs, const SelfBootImage& image,
         IDspMaintenance& dsp) noexcept
         : gate_(gate), jobs_(jobs), image_(image), dsp_(dsp) {}

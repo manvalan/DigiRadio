@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4D10-0924-5BDE-ABA3
+// uses-cert: stamp-file GOLD 01A6-3021-066E-4DDB
 /// @file
 /// Lending the chip without a pop.
 #pragma once
@@ -13,11 +13,11 @@ namespace dsp {
 
 /// Ramps the source to silence before the service lends the chip, whose reset
 /// would otherwise be heard. Only for the task that owns the bus.
-// uses-cert: stamp GOLD DE10-EB83-5188-C1E9
+// uses-cert: stamp GOLD 4031-C27D-6D88-42B4
 class MutedMaintenance final : public IDspMaintenance {
 public:
     /// Uses the service and its controls, which must outlive this object.
-    // uses-cert: stamp GOLD 79B8-6A62-CED0-6521
+    // uses-cert: stamp GOLD 0A5A-0058-BF75-B212
     MutedMaintenance(DspService& service, AudioControls& controls) noexcept
         : service_(service), controls_(controls) {}
 

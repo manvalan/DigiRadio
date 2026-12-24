@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 67D1-4DED-D846-1133
+// uses-cert: stamp-file GOLD B7B3-9FE1-4C04-E70A
 /// @file
 /// Values used by the tests of the sound profiles of the services.
 #pragma once

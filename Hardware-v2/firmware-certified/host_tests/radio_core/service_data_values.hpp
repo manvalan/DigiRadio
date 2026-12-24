@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7BEB-A3E6-0A0F-58F3
+// uses-cert: stamp-file GOLD FEC8-40BB-B61B-4091
 /// @file
 /// Replies of GET_DIGITAL_SERVICE_DATA for the host tests.
 #pragma once
@@ -14,7 +14,7 @@
 namespace radio_test {
 
 /// What the header of a reply says.
-// uses-cert: stamp GOLD D00E-DFA3-1739-6AF4
+// uses-cert: stamp GOLD 9CBF-87C0-B04E-E1F6
 struct HeaderFields {
     /// RESP4.
     std::uint8_t flags{0};
@@ -33,7 +33,7 @@ struct HeaderFields {
 };
 
 /// Adds a number, low byte first.
-// uses-cert: stamp GOLD 2786-8ECA-0B00-A5D7
+// uses-cert: stamp GOLD D0DE-4D59-D807-22DA
 inline void addLe16(Bytes& out, std::uint16_t value)
 {
     out.push_back(static_cast<std::uint8_t>(value));
@@ -41,7 +41,7 @@ inline void addLe16(Bytes& out, std::uint16_t value)
 }
 
 /// Adds a number, low byte first.
-// uses-cert: stamp GOLD FD14-CE86-6324-FB29
+// uses-cert: stamp GOLD F2B0-2BD6-6BD3-5C09
 inline void addLe32(Bytes& out, std::uint32_t value)
 {
     addLe16(out, static_cast<std::uint16_t>(value));
@@ -49,7 +49,7 @@ inline void addLe32(Bytes& out, std::uint32_t value)
 }
 
 /// Lead-in, status and header; the BYTE_COUNT it announces.
-// uses-cert: stamp GOLD F057-868D-D89B-F6F4
+// uses-cert: stamp GOLD 4D6D-BFF9-72BB-FC5A
 inline Bytes dataHeader(const HeaderFields& fields, std::uint16_t count)
 {
     Bytes out = {0, kCtsOk, 0, 0, 0};
@@ -65,7 +65,7 @@ inline Bytes dataHeader(const HeaderFields& fields, std::uint16_t count)
 }
 
 /// A whole block reply.
-// uses-cert: stamp GOLD B030-5247-7DEA-8FF3
+// uses-cert: stamp GOLD 9ECC-1A73-3F51-1AC9
 inline Bytes blockReply(const HeaderFields& fields,
                         std::span<const std::uint8_t> payload)
 {

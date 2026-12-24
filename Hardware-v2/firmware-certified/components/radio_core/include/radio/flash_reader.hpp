@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3156-1D37-95F5-D042
+// uses-cert: stamp-file GOLD B69D-79FF-C0E1-F4CD
 /// @file
 /// Read access to the flash region of the image store. There is no write:
 /// the certified firmware only reads the store.
@@ -14,7 +14,7 @@
 namespace radio {
 
 /// The flash region that holds the image store.
-// uses-cert: stamp GOLD F09C-032C-6CE4-A685
+// uses-cert: stamp GOLD AC07-A52B-EC87-8AFF
 class IFlashReader {
 public:
     virtual ~IFlashReader() = default;

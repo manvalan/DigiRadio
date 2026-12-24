@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AC88-E636-D1F1-B303
+// uses-cert: stamp-file GOLD B8E5-4BAF-6480-6A42
 /// @file
 /// Vectors of the DAB text tests.
 #pragma once
@@ -11,7 +11,7 @@ namespace radio_test {
 
 /// The bytes of a vector.
 template <typename... Byte>
-// uses-cert: stamp GOLD CCA4-2BDE-79B2-4449
+// uses-cert: stamp GOLD 5FB5-D6E8-4A25-5988
 constexpr std::array<std::byte, sizeof...(Byte)> bytesOf(Byte... value)
 {
     return {static_cast<std::byte>(value)...};

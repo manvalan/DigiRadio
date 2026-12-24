@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1A62-FC57-1446-28C0
+// uses-cert: stamp-file GOLD EA85-D8C3-039F-7520
 /// @file
 /// Host tests of the board health source: every field of the report comes
 /// from its live or recorded source, and a read changes nothing.
@@ -45,7 +45,7 @@ using boot_shell_test::productionImage;
 }  // namespace
 
 /// The cells that other tasks write and the health card reads.
-// uses-cert: stamp GOLD 8C40-B335-E03B-8544
+// uses-cert: stamp GOLD 1E0C-0038-8C9E-3976
 struct StatusCells {
     /// Where the maintenance BLE is.
     boot::BleStatusCell ble;
@@ -56,19 +56,19 @@ struct StatusCells {
 
 /// Fixture: a board whose sources the tests drive. The slots are the real
 /// slot table over the fake flash, so the slot facts read the flash.
-// uses-cert: stamp GOLD 6B94-C01A-C05B-F3DB
+// uses-cert: stamp GOLD 380A-D6F0-ECD6-03DE
 class BoardHealthFixture : public boot_shell_test::OtaFixture {
 protected:
     /// Reads the health report of the board.
-    // uses-cert: stamp GOLD 8D8C-EB98-AB8C-4EA9
+    // uses-cert: stamp GOLD 748D-5F4E-9AB3-5ACE
     boot::HealthReport report() const { return health_.report(); }
 
     /// Starts the HTTP server and expects success.
-    // uses-cert: stamp GOLD 3C63-610E-30DA-7329
+    // uses-cert: stamp GOLD AC3D-739E-3877-14D1
     void startServer() { ASSERT_TRUE(rig_.server.start().has_value()); }
 
     /// Serves one request to the health route, as a client would.
-    // uses-cert: stamp GOLD F6BA-29F7-BDF7-6ABB
+    // uses-cert: stamp GOLD 7F1C-C7D3-748E-190C
     void serveHealthRequest()
     {
         FakeHttpExchange exchange{std::string()};
@@ -78,14 +78,14 @@ protected:
     }
 
     /// Refreshes the slot facts and expects success.
-    // uses-cert: stamp GOLD AB24-F0B2-1469-2345
+    // uses-cert: stamp GOLD 2A78-7CB6-CE5F-A0C2
     void refreshSlots()
     {
         ASSERT_TRUE(health_.refreshSlotFacts().has_value());
     }
 
     /// Image that holds the safe marker, for the other slot.
-    // uses-cert: stamp GOLD BBEE-3124-D203-D1D3
+    // uses-cert: stamp GOLD C4D0-3A87-7944-A349
     static std::vector<std::uint8_t> safeImage()
     {
         return boot_shell_test::imageWithMarkerAt(
@@ -110,7 +110,7 @@ protected:
 
 
 /// The uptime in the report is the uptime of the clock.
-// uses-cert: stamp GOLD C43B-7087-B622-AAC6
+// uses-cert: stamp GOLD C3C3-28FF-E4AA-7F41
 TEST_F(BoardHealthFixture, UptimeComesFromTheClock)
 {
     runtime_.clock.setUptime(boot_shell_test::kSampleUptime);
@@ -119,7 +119,7 @@ TEST_F(BoardHealthFixture, UptimeComesFromTheClock)
 }
 
 /// The Wi-Fi flag follows the link of the station.
-// uses-cert: stamp GOLD 79F6-55E9-3395-67EC
+// uses-cert: stamp GOLD EA60-F421-C373-8944
 TEST_F(BoardHealthFixture, WifiFlagFollowsTheStation)
 {
     EXPECT_FALSE(report().snapshot.wifiConnected);
@@ -130,7 +130,7 @@ TEST_F(BoardHealthFixture, WifiFlagFollowsTheStation)
 }
 
 /// The HTTP flag is set only after the server has answered a request.
-// uses-cert: stamp GOLD F417-2357-F1C9-81CE
+// uses-cert: stamp GOLD 9E9A-B91E-3F64-53B4
 TEST_F(BoardHealthFixture, HttpFlagNeedsAServedRequest)
 {
     startServer();
@@ -140,7 +140,7 @@ TEST_F(BoardHealthFixture, HttpFlagNeedsAServedRequest)
 }
 
 /// A supervised task that has been silent past the timeout is stuck.
-// uses-cert: stamp GOLD B010-57BC-4D92-3D98
+// uses-cert: stamp GOLD 0292-79FD-98C1-C2C4
 TEST_F(BoardHealthFixture, StuckTaskComesFromTheMonitor)
 {
     ASSERT_TRUE(runtime_.monitor.registerTask(boot_shell::kConfirmTaskId,
@@ -154,7 +154,7 @@ TEST_F(BoardHealthFixture, StuckTaskComesFromTheMonitor)
 }
 
 /// A failed write of the counter shows in the history flag of the report.
-// uses-cert: stamp GOLD 5AF3-E855-7433-92EC
+// uses-cert: stamp GOLD 7F1C-C7D5-68CC-1B5F
 TEST_F(BoardHealthFixture, FailedCounterWriteIsReported)
 {
     EXPECT_EQ(report().snapshot.historyWrite, HistoryHealth::Ok);
@@ -165,7 +165,7 @@ TEST_F(BoardHealthFixture, FailedCounterWriteIsReported)
 }
 
 /// The reset cause and the abnormal count come from the reset history.
-// uses-cert: stamp GOLD B0C3-1234-8D2C-E333
+// uses-cert: stamp GOLD 0244-478E-02C2-3406
 TEST_F(BoardHealthFixture, ResetAndCountComeFromTheHistory)
 {
     records_.history.setLastReset(ResetKind::Watchdog);
@@ -175,7 +175,7 @@ TEST_F(BoardHealthFixture, ResetAndCountComeFromTheHistory)
 }
 
 /// Before the first refresh no slot is known: empty, and no safe slot.
-// uses-cert: stamp GOLD A3EF-9055-34AC-1DB8
+// uses-cert: stamp GOLD E61D-952B-1E03-7596
 TEST_F(BoardHealthFixture, SlotFactsAreEmptyBeforeTheFirstRefresh)
 {
     EXPECT_EQ(report().slot.content, SlotContent::Empty);
@@ -183,7 +183,7 @@ TEST_F(BoardHealthFixture, SlotFactsAreEmptyBeforeTheFirstRefresh)
 }
 
 /// A production image on both slots: nothing safe is available.
-// uses-cert: stamp GOLD AF8C-4CFB-4892-C788
+// uses-cert: stamp GOLD 867D-E3C7-A62C-7F9D
 TEST_F(BoardHealthFixture, RefreshSeesProductionAndNoSafeSlot)
 {
     installSlot(boot_shell_test::kRunningSlotIndex, productionImage());
@@ -194,7 +194,7 @@ TEST_F(BoardHealthFixture, RefreshSeesProductionAndNoSafeSlot)
 }
 
 /// A safe image on the other slot is reported as available.
-// uses-cert: stamp GOLD CD27-D70A-BE28-19EE
+// uses-cert: stamp GOLD 8F25-2526-B9D2-4CBE
 TEST_F(BoardHealthFixture, RefreshSeesASafeSlotOnTheOtherSlot)
 {
     installSlot(boot_shell_test::kRunningSlotIndex, productionImage());
@@ -205,7 +205,7 @@ TEST_F(BoardHealthFixture, RefreshSeesASafeSlotOnTheOtherSlot)
 
 /// Reading the report many times changes no state: the only calls it makes
 /// are the reads of the reset cause, and no write reaches the history.
-// uses-cert: stamp GOLD B4C3-140E-1581-2646
+// uses-cert: stamp GOLD 5659-53B9-D56A-D33B
 TEST_F(BoardHealthFixture, ReportIsAReadThatChangesNothing)
 {
     for (std::size_t read = 0; read < boot_shell_test::kRepeatedProbes;
@@ -219,7 +219,7 @@ TEST_F(BoardHealthFixture, ReportIsAReadThatChangesNothing)
 
 /// The report says the image is confirmed exactly when its boot state is
 /// Valid.
-// uses-cert: stamp GOLD E062-38F8-4A80-8D60
+// uses-cert: stamp GOLD E8D3-F1FD-0B86-6D0F
 TEST_F(BoardHealthFixture, ConfirmedComesFromTheValidImageState)
 {
     image_.setState(boot::BootImageState::Valid);
@@ -227,7 +227,7 @@ TEST_F(BoardHealthFixture, ConfirmedComesFromTheValidImageState)
 }
 
 /// An image awaiting its first confirm is not confirmed.
-// uses-cert: stamp GOLD BB71-9DFC-A0F2-6107
+// uses-cert: stamp GOLD 09AE-DD84-8CD4-89F2
 TEST_F(BoardHealthFixture, PendingVerifyIsNotConfirmed)
 {
     image_.setState(boot::BootImageState::PendingVerify);
@@ -235,7 +235,7 @@ TEST_F(BoardHealthFixture, PendingVerifyIsNotConfirmed)
 }
 
 /// Any other state is not confirmed.
-// uses-cert: stamp GOLD A2B8-6C76-F197-C0A3
+// uses-cert: stamp GOLD 6609-188A-8C74-251E
 TEST_F(BoardHealthFixture, OtherStateIsNotConfirmed)
 {
     image_.setState(boot::BootImageState::Other);
@@ -244,7 +244,7 @@ TEST_F(BoardHealthFixture, OtherStateIsNotConfirmed)
 
 /// The guard's stable mark does not confirm the image: only the Valid state
 /// does, so a stable mark alone leaves the report unconfirmed.
-// uses-cert: stamp GOLD 9E62-4442-3EBA-E1CA
+// uses-cert: stamp GOLD DF25-7D7E-8010-EB2F
 TEST_F(BoardHealthFixture, StableMarkAloneDoesNotConfirm)
 {
     image_.setState(boot::BootImageState::PendingVerify);
@@ -253,7 +253,7 @@ TEST_F(BoardHealthFixture, StableMarkAloneDoesNotConfirm)
 }
 
 /// A counter that cannot be read is shown as no value, not as the limit.
-// uses-cert: stamp GOLD C6F1-FA1C-0FA7-0C58
+// uses-cert: stamp GOLD 09E3-2296-428D-D665
 TEST_F(BoardHealthFixture, UnreadableCounterShowsNoValue)
 {
     records_.history.failReads();
@@ -261,7 +261,7 @@ TEST_F(BoardHealthFixture, UnreadableCounterShowsNoValue)
 }
 
 /// Without any failed access of the boot history there is no history error.
-// uses-cert: stamp GOLD 6B78-E45C-743C-01EF
+// uses-cert: stamp GOLD 304B-0803-018C-2878
 TEST_F(BoardHealthFixture, HistoryErrorIsNullWithoutFailure)
 {
     records_.guard.recordBoot();
@@ -269,7 +269,7 @@ TEST_F(BoardHealthFixture, HistoryErrorIsNullWithoutFailure)
 }
 
 /// A failed read of the counter at boot is reported as the read error.
-// uses-cert: stamp GOLD 682F-FC69-7445-2545
+// uses-cert: stamp GOLD FC49-BCF8-F7E1-E05E
 TEST_F(BoardHealthFixture, FailedCounterReadIsReportedAsError)
 {
     records_.history.failReads();
@@ -278,7 +278,7 @@ TEST_F(BoardHealthFixture, FailedCounterReadIsReportedAsError)
 }
 
 /// A failed write of the counter at boot is reported as the write error.
-// uses-cert: stamp GOLD 8921-4DFB-2914-C364
+// uses-cert: stamp GOLD EE58-4518-B13D-0260
 TEST_F(BoardHealthFixture, FailedCounterWriteIsReportedAsError)
 {
     records_.history.setLastReset(ResetKind::Panic);
@@ -288,7 +288,7 @@ TEST_F(BoardHealthFixture, FailedCounterWriteIsReportedAsError)
 }
 
 /// The joined node in the report comes from the roaming seam.
-// uses-cert: stamp GOLD 4572-6C02-CEAF-8AC1
+// uses-cert: stamp GOLD 7B12-04BC-3D5E-6659
 TEST_F(BoardHealthFixture, TheLinkComesFromTheRoamingSeam)
 {
     EXPECT_FALSE(report().radio.link.has_value());
@@ -299,7 +299,7 @@ TEST_F(BoardHealthFixture, TheLinkComesFromTheRoamingSeam)
 }
 
 /// The failures of the roaming service are in the report.
-// uses-cert: stamp GOLD 0EBC-5ABB-6B3B-812F
+// uses-cert: stamp GOLD EF65-390C-852D-145F
 TEST_F(BoardHealthFixture, TheRoamingFailureIsReported)
 {
     roaming_.api.state.link = boot::LinkInfo{
@@ -311,7 +311,7 @@ TEST_F(BoardHealthFixture, TheRoamingFailureIsReported)
 }
 
 /// The roaming part of the report is what the cell holds.
-// uses-cert: stamp GOLD 7FDF-FD2C-B4C3-A1F7
+// uses-cert: stamp GOLD D382-843F-EC05-7B7B
 TEST_F(BoardHealthFixture, RoamingStatsComeFromTheStatusCell)
 {
     roaming_.status.publishRoaming(
@@ -321,7 +321,7 @@ TEST_F(BoardHealthFixture, RoamingStatsComeFromTheStatusCell)
 }
 
 /// The report carries the status the BLE service published.
-// uses-cert: stamp GOLD EBE1-2D17-21EB-C6DF
+// uses-cert: stamp GOLD DC69-40D2-2BE8-9951
 TEST_F(BoardHealthFixture, BleStatusComesFromTheSharedCell)
 {
     EXPECT_EQ(report().radio.ble, boot::BleStatus::NotStarted);
@@ -332,7 +332,7 @@ TEST_F(BoardHealthFixture, BleStatusComesFromTheSharedCell)
 }
 
 /// The report shows what the start published about the credentials.
-// uses-cert: stamp GOLD C096-37F7-C5E0-41D5
+// uses-cert: stamp GOLD 8EB8-6F05-03A5-B86F
 TEST_F(BoardHealthFixture, CredentialPresenceComesFromTheCell)
 {
     cells_.presence.set(boot::CredentialPresence::Missing);
@@ -340,7 +340,7 @@ TEST_F(BoardHealthFixture, CredentialPresenceComesFromTheCell)
 }
 
 /// The stack status on the card is the one the start published.
-// uses-cert: stamp GOLD BE88-32AC-7C9A-9098
+// uses-cert: stamp GOLD 9B28-9D1D-5CFB-A445
 TEST_F(BoardHealthFixture, StackStatusComesFromTheCell)
 {
     cells_.stack.set(boot::NetworkStackStatus::Failed);

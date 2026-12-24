@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0E53-FD4D-12B9-01E8
+// uses-cert: stamp-file GOLD F796-709E-2538-8796
 /// @file
 /// The level and VU reads of the app: the routes, the meter port and the DSP
 /// task on a fake chip.
@@ -17,11 +17,11 @@
 namespace {
 
 /// The two meter routes composed over a fake DSP.
-// uses-cert: stamp GOLD 6C0A-0773-72D7-8985
+// uses-cert: stamp GOLD A44E-0477-DE9B-59B5
 class AppMeterContract : public ::testing::Test {
 protected:
     /// A running chip with half scale on the radio and on Bluetooth out.
-    // uses-cert: stamp GOLD EB50-9427-13F5-EA13
+    // uses-cert: stamp GOLD E614-A606-884A-53B9
     AppMeterContract()
     {
         for (const dsp::CellAddress cell : {dsp::kCellMeterRadioLeft,
@@ -32,14 +32,14 @@ protected:
     }
 
     /// GET of one of the two routes.
-    // uses-cert: stamp GOLD F33B-B4B8-A0CA-A436
+    // uses-cert: stamp GOLD 751C-0B4E-2D7C-0F71
     static boot::HttpResponse get(boot::IEndpoint& route, const char* path)
     {
         return route.handle({boot::HttpMethod::Get, path, {}});
     }
 
     /// Lets the quiet time pass and ticks.
-    // uses-cert: stamp GOLD 2713-9FC3-2D7A-CA73
+    // uses-cert: stamp GOLD D251-46D9-342B-1872
     void tickAfterQuiet()
     {
         bench_.board.clock.advance(dsp::kMeterQuietAfterCommand);
@@ -54,7 +54,7 @@ protected:
     api::VuEndpoint vu_{meters_, gate_};
 };
 
-// uses-cert: stamp GOLD 6597-1B02-A51E-71E2
+// uses-cert: stamp GOLD 58B2-D343-2378-6865
 TEST_F(AppMeterContract, TheFirstReadAsksForASweepThatTheNextOneShows)
 {
     const auto first = get(levels_, api::kAudioLevelsPath);
@@ -68,7 +68,7 @@ TEST_F(AppMeterContract, TheFirstReadAsksForASweepThatTheNextOneShows)
               std::string::npos) << levels.body;
 }
 
-// uses-cert: stamp GOLD 04C7-DEB0-F6AA-99C0
+// uses-cert: stamp GOLD 9A51-BCE9-BD7C-7873
 TEST_F(AppMeterContract, TheVuShowsTheMetersAndTheBands)
 {
     EXPECT_EQ(get(vu_, api::kDspVuPath).body,

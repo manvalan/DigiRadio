@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E89B-5CE5-EA63-5382
+// uses-cert: stamp-file GOLD EA57-1D7F-39D0-81F6
 /// @file
 /// Times of the Si4684 transport. Nothing else in the transport holds a
 /// number.

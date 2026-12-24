@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F840-2FA0-D075-68C1
+// uses-cert: stamp-file GOLD CE02-232B-370E-BD38
 /// @file
 /// Streaming search of the safe-image marker in a firmware image.
 #pragma once
@@ -17,7 +17,7 @@ namespace boot {
 /// A marker may be split across two blocks, so the scanner keeps the last
 /// bytes of each block. At most kScanLimitBytes of the image are searched,
 /// the size of a whole OTA slot.
-// uses-cert: stamp GOLD 6E0A-0687-7865-F739
+// uses-cert: stamp GOLD 6C9D-F281-9354-5C1A
 class SafeImageScanner {
 public:
     /// Decodes the marker. A new scanner has seen no bytes.

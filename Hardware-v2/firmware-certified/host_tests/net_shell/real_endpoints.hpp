@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4087-EF99-277D-E125
+// uses-cert: stamp-file GOLD 25A4-3A83-7E57-D0C6
 /// @file
 /// Every real endpoint of net_api over its fake port, as ApiServer tests use.
 #pragma once
@@ -74,7 +74,7 @@ namespace net_shell_test {
 using boot_shell_test::FakeEndpoint;
 
 /// The ports only the listening commands use.
-// uses-cert: stamp GOLD 6DF2-5A39-A108-AC00
+// uses-cert: stamp GOLD ABC1-81D4-2394-AEED
 struct RecallPorts {
     api_test::FakeStoredAudioProfile profile;
     api_test::FakeLastStation last;
@@ -82,7 +82,7 @@ struct RecallPorts {
 };
 
 /// The fake ports and gate under the real endpoints.
-// uses-cert: stamp GOLD 7526-6B9F-DC70-FE9F
+// uses-cert: stamp GOLD 24BF-92C1-5D76-D489
 struct Ports {
     api_test::FakeTunerControl tuner;
     api_test::FakeAudioControl audio;
@@ -94,9 +94,9 @@ struct Ports {
 };
 
 /// The real tuner endpoints of net_api.
-// uses-cert: stamp GOLD BB53-C754-EEED-0DC2
+// uses-cert: stamp GOLD C9C4-87A0-FC85-0A0E
 struct TunerSide {
-    // uses-cert: stamp GOLD 27B9-F89D-EC33-F76C
+    // uses-cert: stamp GOLD 9333-D721-7768-8B2B
     explicit TunerSide(Ports& ports)
         : status(ports.tuner, ports.gate),
           services(ports.tuner, ports.gate),
@@ -114,9 +114,9 @@ struct TunerSide {
 };
 
 /// The real station endpoints of net_api.
-// uses-cert: stamp GOLD CD7A-DD57-9887-5DE7
+// uses-cert: stamp GOLD 1299-B70B-C000-AC49
 struct StationSide {
-    // uses-cert: stamp GOLD 1FB9-33C3-651B-1175
+    // uses-cert: stamp GOLD 4C91-1E40-D69A-7B0D
     explicit StationSide(Ports& ports)
         : list(ports.stations, ports.gate),
           remove(ports.stations, ports.gate),
@@ -136,9 +136,9 @@ struct StationSide {
 };
 
 /// The real Wi-Fi endpoints of net_api and their fake ports.
-// uses-cert: stamp GOLD A7E6-082A-C7DA-FBA6
+// uses-cert: stamp GOLD 64AB-A92A-89F7-C10E
 struct WifiSide {
-    // uses-cert: stamp GOLD 6C6B-1E05-E725-5276
+    // uses-cert: stamp GOLD 8E83-5484-1BDB-7DFE
     explicit WifiSide(Ports& ports)
         : provision(setup, ports.gate),
           reset(setup, ports.gate),
@@ -154,7 +154,7 @@ struct WifiSide {
 };
 
 /// The fakes the version route reads.
-// uses-cert: stamp GOLD AADE-4758-D15B-D257
+// uses-cert: stamp GOLD 2969-10CA-3DCF-7084
 struct VersionFakes {
     api_test::FakeRunningImage image;
     api_test::FakeStationAddress station;
@@ -166,9 +166,9 @@ struct VersionFakes {
 };
 
 /// The real alias of the recovery over a fake recovery.
-// uses-cert: stamp GOLD 2873-F259-EAA9-BB85
+// uses-cert: stamp GOLD F027-B39F-C577-E43B
 struct SystemSide {
-    // uses-cert: stamp GOLD 836E-2938-135F-AF7C
+    // uses-cert: stamp GOLD 3109-98B2-B064-4DC9
     explicit SystemSide(Ports& ports)
         : safe(recovery, ports.gate), power(standby, ports.gate),
           version({about.image, about.station, ports.gate, about.safeAp,
@@ -186,9 +186,9 @@ struct SystemSide {
 };
 
 /// The real battery endpoints over a fake declaration.
-// uses-cert: stamp GOLD E4F9-ABC1-2BC8-3E58
+// uses-cert: stamp GOLD 12AF-C852-7302-1CFE
 struct BatterySide {
-    // uses-cert: stamp GOLD C4F1-E930-077C-EB1C
+    // uses-cert: stamp GOLD 8501-2484-7D71-3D6D
     explicit BatterySide(Ports& ports)
         : ports_{dispatcher, fitment, ports.gate},
           reading{{fitment, status, ports.gate}}
@@ -205,9 +205,9 @@ struct BatterySide {
 };
 
 /// The real clock endpoint over its fake view and sink.
-// uses-cert: stamp GOLD E287-A866-7A9E-8A40
+// uses-cert: stamp GOLD D100-243D-E32A-E478
 struct ClockSide {
-    // uses-cert: stamp GOLD C437-713E-B6A9-A4C8
+    // uses-cert: stamp GOLD 4107-B24C-FD05-F101
     explicit ClockSide(Ports& ports) : api(view, sink, uptime, ports.gate) {}
 
     api_test::FakeClockView view;
@@ -217,9 +217,9 @@ struct ClockSide {
 };
 
 /// The real timer endpoints over fakes.
-// uses-cert: stamp GOLD 101D-15CB-D3D1-D89A
+// uses-cert: stamp GOLD 9C05-7C4B-54D8-FD25
 struct TimerSide {
-    // uses-cert: stamp GOLD EF76-46A5-695C-915D
+    // uses-cert: stamp GOLD 845B-40F5-163C-44A4
     explicit TimerSide(Ports& ports)
         : sleepTimer(sleep, ports.gate), clock(ports),
           alarms(clock.view, clock.uptime, ports.gate),
@@ -235,9 +235,9 @@ struct TimerSide {
 };
 
 /// The real scan endpoints over their fake port.
-// uses-cert: stamp GOLD 79E5-28B5-D6E7-2703
+// uses-cert: stamp GOLD 9B49-F531-1CF9-911A
 struct RadioSide {
-    // uses-cert: stamp GOLD A412-1EE2-B8D8-4B1A
+    // uses-cert: stamp GOLD 3AA1-042C-8F32-72F4
     explicit RadioSide(Ports& ports)
         : stationScan(scanner, ports.gate), bandScan(scanner, ports.gate)
     {
@@ -249,9 +249,9 @@ struct RadioSide {
 };
 
 /// The real follow, signal and sweep endpoints over their fake ports.
-// uses-cert: stamp GOLD 19C3-E2C4-FE90-B8FE
+// uses-cert: stamp GOLD 4442-2C3B-20E9-5C60
 struct MeterSide {
-    // uses-cert: stamp GOLD F57B-DAFD-E95B-60A6
+    // uses-cert: stamp GOLD 5706-BD88-9320-A3ED
     explicit MeterSide(Ports& ports)
         : af(follow, ports.gate), signal(meter, ports.gate),
           spectrum(sweeper, ports.gate)
@@ -268,9 +268,9 @@ struct MeterSide {
 };
 
 /// The real calibration endpoints over their fake port.
-// uses-cert: stamp GOLD 378D-AC9A-52A1-B921
+// uses-cert: stamp GOLD 6EFC-E905-65A5-3662
 struct CalibrationSide {
-    // uses-cert: stamp GOLD 7FB4-C6FB-ACFE-6069
+    // uses-cert: stamp GOLD 194B-28EA-9A1D-6A4B
     explicit CalibrationSide(Ports& ports)
         : antenna(port, ports.gate), measure(port, ports.gate),
           apply(port, ports.gate, update)
@@ -285,9 +285,9 @@ struct CalibrationSide {
 };
 
 /// The real enhancement endpoints over their fake port.
-// uses-cert: stamp GOLD E7D6-9891-9CCE-77BD
+// uses-cert: stamp GOLD 5BB9-AB3A-32A8-CA42
 struct SoundSide {
-    // uses-cert: stamp GOLD FE26-60F0-D648-D9B4
+    // uses-cert: stamp GOLD DA68-C989-9170-8ACB
     explicit SoundSide(Ports& ports)
         : stereo(port, ports.gate, api::EnhanceKind::Stereo),
           bass(port, ports.gate, api::EnhanceKind::Bass),
@@ -304,7 +304,7 @@ struct SoundSide {
     api::AudioProfileEndpoint profile;
 
     /// The enhancement endpoints.
-    // uses-cert: stamp GOLD A641-2ACC-28AC-CEC3
+    // uses-cert: stamp GOLD 7A6C-C6FE-57FD-5CF2
     net_shell::EnhancementApiEndpoints effects()
     {
         return {stereo, bass, beep, reset};
@@ -312,9 +312,9 @@ struct SoundSide {
 };
 
 /// The bridge and EEPROM endpoints over their fakes.
-// uses-cert: stamp GOLD 725D-9BF1-C14E-1DCA
+// uses-cert: stamp GOLD 556F-EA2D-486F-68CE
 struct BridgeSide {
-    // uses-cert: stamp GOLD 51B7-390E-0E5F-4734
+    // uses-cert: stamp GOLD CA30-412D-B800-67FC
     explicit BridgeSide(const api::ICommandGate& gate)
         : on({dispatcher, service, gate}, api::BridgeSwitch::On),
           off({dispatcher, service, gate}, api::BridgeSwitch::Off),
@@ -331,9 +331,9 @@ struct BridgeSide {
 };
 
 /// The board option endpoints over their fake.
-// uses-cert: stamp GOLD C3F4-97A8-2D5B-243C
+// uses-cert: stamp GOLD 09D3-15E0-5EB1-7426
 struct EspI2sSide {
-    // uses-cert: stamp GOLD 0E7A-5053-7CEA-B6AF
+    // uses-cert: stamp GOLD 31B7-DE69-A00A-10E2
     explicit EspI2sSide(const api::ICommandGate& gate)
         : query(option, gate),
           on({dispatcher, option, gate}, dsp::Esp32I2s::On),
@@ -348,14 +348,14 @@ struct EspI2sSide {
     api::EspI2sSwitchEndpoint off;
 
     /// The references the server takes.
-    // uses-cert: stamp GOLD 71E6-0D8A-F733-04D2
+    // uses-cert: stamp GOLD 390B-090A-9EE2-1A38
     net_shell::EspI2sApiEndpoints all() { return {query, on, off}; }
 };
 
 /// The real DSP endpoints over their fake ports.
-// uses-cert: stamp GOLD 1203-3D78-0AB8-FEAB
+// uses-cert: stamp GOLD 320D-FFB0-D053-50DC
 struct DspSide {
-    // uses-cert: stamp GOLD FDAC-2CA1-60EF-A24B
+    // uses-cert: stamp GOLD BA3D-FB62-BD99-BD81
     explicit DspSide(Ports& ports)
         : levels(meters, ports.gate), vu(meters, ports.gate),
           params(cells, ports.gate), features(settings, ports.gate)
@@ -371,7 +371,7 @@ struct DspSide {
     api::DspFeaturesEndpoint features;
 
     /// The references the server takes.
-    // uses-cert: stamp GOLD 366E-8503-EDE5-398F
+    // uses-cert: stamp GOLD 9E72-E3F9-BE35-39FB
     net_shell::DspApiEndpoints all(BridgeSide& bridge)
     {
         return {levels, vu, params, features,
@@ -380,9 +380,9 @@ struct DspSide {
 };
 
 /// The preset endpoints over their fake bank.
-// uses-cert: stamp GOLD 9EC7-2774-1175-83AB
+// uses-cert: stamp GOLD E7FB-6D3B-56D1-D20B
 struct PresetSide {
-    // uses-cert: stamp GOLD 7981-7490-0B7E-8344
+    // uses-cert: stamp GOLD 53CF-A6BB-40A4-51C0
     explicit PresetSide(Ports& ports)
         : list(bank, ports.gate), apply(bank, ports.gate),
           save(bank, ports.gate), erase(bank, ports.gate),
@@ -398,7 +398,7 @@ struct PresetSide {
     api::PresetDefaultsEndpoint defaults;
 
     /// The references the server takes.
-    // uses-cert: stamp GOLD 3A45-5053-590E-24F2
+    // uses-cert: stamp GOLD E08B-DA66-566C-8C70
     net_shell::PresetApiEndpoints all()
     {
         return {list, apply, save, erase, defaults};
@@ -406,9 +406,9 @@ struct PresetSide {
 };
 
 /// The sides of the sound and of the DSP.
-// uses-cert: stamp GOLD 8CDB-4A0B-114E-BDB2
+// uses-cert: stamp GOLD 33E3-4A5F-1482-3922
 struct SoundSides {
-    // uses-cert: stamp GOLD 84F0-AD59-8EAC-11A5
+    // uses-cert: stamp GOLD 6120-9EFC-D3D5-17D4
     explicit SoundSides(Ports& ports)
         : sound(ports), dsp(ports), presets(ports), bridge(ports.gate),
           espI2s(ports.gate), bluetooth(ports.gate)
@@ -423,7 +423,7 @@ struct SoundSides {
     BluetoothSide bluetooth;
 
     /// The references the server takes.
-    // uses-cert: stamp GOLD E6A1-5B6F-ACDB-28C8
+    // uses-cert: stamp GOLD EAEE-C51B-CBA1-B329
     net_shell::AudioApiEndpoints all()
     {
         return {sound.profile, sound.effects(), dsp.all(bridge),
@@ -432,9 +432,9 @@ struct SoundSides {
 };
 
 /// The sides of the extended routes.
-// uses-cert: stamp GOLD 9695-DF42-1013-A66B
+// uses-cert: stamp GOLD 4BEF-4BE5-92E6-A955
 struct ExtendedSide {
-    // uses-cert: stamp GOLD 5A95-4DFA-F14B-1F97
+    // uses-cert: stamp GOLD 12CF-AE51-6EE8-C890
     explicit ExtendedSide(Ports& ports)
         : wifi(ports), system(ports), battery(ports), timer(ports),
           radio(ports), meters(ports), calibration(ports)
@@ -451,12 +451,12 @@ struct ExtendedSide {
 };
 
 /// The worker and the holding seam behind the long routes.
-// uses-cert: stamp GOLD 01A3-2523-91A3-BDBA
+// uses-cert: stamp GOLD 7620-B09A-4C05-10EB
 struct LongSide {
     net_shell_test::InlineWorker worker;
     net_shell_test::FakeDeferringApi deferring;
 
-    // uses-cert: stamp GOLD E4E1-98DD-ADFD-BD86
+    // uses-cert: stamp GOLD F42C-2897-0BBA-D593
     net_shell::LongApiParts parts(
         api::ILongEndpoint& wifiScan,
         const net_shell::RadioLongEndpoints& radio,
@@ -467,7 +467,7 @@ struct LongSide {
 };
 
 /// Every real endpoint over its fake port.
-// uses-cert: stamp GOLD 6EB6-EB21-D706-1F5F
+// uses-cert: stamp GOLD E2F7-72E5-234C-DAF2
 struct RealEndpoints {
     Ports ports;
     TunerSide tuner{ports};
@@ -478,7 +478,7 @@ struct RealEndpoints {
     ExtendedSide extended{ports};
 
     /// The long radio endpoints the server takes.
-    // uses-cert: stamp GOLD 048C-94F8-032F-1C53
+    // uses-cert: stamp GOLD 7B2D-1584-D160-0140
     net_shell::RadioLongEndpoints radioLong()
     {
         return {tuner.seek, extended.radio.stationScan,
@@ -488,7 +488,7 @@ struct RealEndpoints {
     }
 
     /// The tuner references the server takes.
-    // uses-cert: stamp GOLD BC02-F036-D266-C2E8
+    // uses-cert: stamp GOLD 25CF-391F-1A61-0AC2
     net_shell::TunerApiEndpoints tunerEndpoints()
     {
         return {tuner.status, tuner.services, tuner.tune, tuner.play,
@@ -499,7 +499,7 @@ struct RealEndpoints {
     }
 
     /// The references the server takes, over the given page sources.
-    // uses-cert: stamp GOLD A73E-DCAD-AA57-0F76
+    // uses-cert: stamp GOLD 151C-4A29-2F1D-DB4E
     net_shell::ApiEndpoints all(
         const net_shell::PageContents& pages = fakePages())
     {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6DFA-CF93-04B2-9CE1
+// uses-cert: stamp-file GOLD 7D48-8D9F-E01A-5EEF
 /// @file
 /// The declared battery, accepted only for an identified charger.
 #pragma once
@@ -16,11 +16,11 @@ namespace power {
 /// charger check: a later read of REG14 does not accept the battery. It is
 /// also refused before the start. "No battery" and the reading of the
 /// declaration pass through.
-// uses-cert: stamp GOLD DEF3-A092-53A7-7E75
+// uses-cert: stamp GOLD AA2B-38CC-755B-142C
 class IdentifiedBatteryFitment final : public IBatteryFitment {
 public:
     /// Both must outlive this object.
-    // uses-cert: stamp GOLD 7084-B73A-FA9A-5598
+    // uses-cert: stamp GOLD 4324-7370-1DC2-4547
     IdentifiedBatteryFitment(IBatteryFitment& store,
                              const Bq25896& charger) noexcept
         : store_{store}, charger_{charger}

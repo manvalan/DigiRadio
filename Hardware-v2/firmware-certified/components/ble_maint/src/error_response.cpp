@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8A86-989E-F6B5-E4EE
+// uses-cert: stamp-file GOLD 0B0C-235A-E4CF-CFFF
 /// @file
 /// Error answer: a status and a code.
 
@@ -9,7 +9,7 @@
 
 namespace ble_maint {
 
-// uses-cert: stamp GOLD 8049-7042-C576-B3A7
+// uses-cert: stamp GOLD 7783-EE0D-0460-4AA4
 boot::HttpResponse errorResponse(boot::HttpStatus status,
                                  std::string_view code)
 {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5AB3-EE5D-5751-91E1
+// uses-cert: stamp-file GOLD 7D2E-F9D6-A585-AF91
 /// @file
 /// Room left in the ESP-IDF heap.
 
@@ -8,7 +8,7 @@
 
 namespace sigma_shell {
 
-// uses-cert: stamp GOLD 2753-1FEB-6BD5-1FDE
+// uses-cert: stamp GOLD 9B85-B66C-FA34-36D4
 dsp::ByteCount HeapMemoryBudget::largestFreeBlock() const
 {
     return dsp::ByteCount{heap_caps_get_largest_free_block(MALLOC_CAP_8BIT)};

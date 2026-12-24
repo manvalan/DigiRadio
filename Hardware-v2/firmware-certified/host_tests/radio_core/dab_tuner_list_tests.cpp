@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DC0B-7FCE-4FF0-694F
+// uses-cert: stamp-file GOLD 1512-569A-4D2C-D9B4
 /// @file
 /// Host tests of the DAB service list read through the tuner.
 
@@ -15,7 +15,7 @@ namespace {
 using radio_test::DabRig;
 
 /// The whole reply of GET_DIGITAL_SERVICE_LIST with two services.
-// uses-cert: stamp GOLD 4076-8D70-942F-9E21
+// uses-cert: stamp GOLD 9D22-F7B5-974A-F239
 radio_test::Bytes twoServicesReply()
 {
     radio_test::Bytes reply = radio_test::bytesOf(radio_test::kReplyHead);
@@ -25,7 +25,7 @@ radio_test::Bytes twoServicesReply()
 }
 
 /// Replies: command taken, then the list, read twice.
-// uses-cert: stamp GOLD A293-4813-C8F8-10A4
+// uses-cert: stamp GOLD DC08-6A25-7424-D054
 void scriptList(radio_test::FakeRadioSpi& spi)
 {
     spi.addReply(radio_test::kStcPending);
@@ -33,7 +33,7 @@ void scriptList(radio_test::FakeRadioSpi& spi)
 }
 
 /// Bytes asked by each read, oldest first.
-// uses-cert: stamp GOLD 3155-44B4-F433-A2C7
+// uses-cert: stamp GOLD 31D6-65AE-F042-693F
 std::vector<std::size_t> readSizes(const radio_test::FakeRadioSpi& spi)
 {
     std::vector<std::size_t> sizes;
@@ -46,7 +46,7 @@ std::vector<std::size_t> readSizes(const radio_test::FakeRadioSpi& spi)
 }
 
 /// The load fails with BadReply after reading only SIZE.
-// uses-cert: stamp GOLD C214-5B13-1879-6A77
+// uses-cert: stamp GOLD 4FFD-57D9-E176-7855
 void expectBadSize(std::span<const std::uint8_t> head)
 {
     DabRig rig;
@@ -62,7 +62,7 @@ void expectBadSize(std::span<const std::uint8_t> head)
 }  // namespace
 
 /// One command, SIZE first, then SIZE and the bytes it counts.
-// uses-cert: stamp GOLD 0790-CEFB-2EB2-8693
+// uses-cert: stamp GOLD FB79-6FC2-90A9-41FE
 TEST(DabTunerList, ReadsSizeThenTheWholeList)
 {
     DabRig rig;
@@ -78,7 +78,7 @@ TEST(DabTunerList, ReadsSizeThenTheWholeList)
 }
 
 /// serviceList() answers a copy of what was read.
-// uses-cert: stamp GOLD CDCA-AB8B-D607-1B76
+// uses-cert: stamp GOLD AB7B-8E51-6B59-672A
 TEST(DabTunerList, KeepsTheServices)
 {
     DabRig rig;
@@ -92,21 +92,21 @@ TEST(DabTunerList, KeepsTheServices)
 }
 
 /// A list the buffer cannot hold is not read.
-// uses-cert: stamp GOLD 3BEC-F56C-9EAF-C3A1
+// uses-cert: stamp GOLD A498-5EEF-0945-5EA1
 TEST(DabTunerList, ListLargerThanTheBufferIsBadReply)
 {
     expectBadSize(radio_test::kHugeListHead);
 }
 
 /// Neither is a SIZE that cannot hold the list header.
-// uses-cert: stamp GOLD 41AD-C602-9F1D-C909
+// uses-cert: stamp GOLD 0E55-980F-F113-417D
 TEST(DabTunerList, ListSmallerThanItsHeaderIsBadReply)
 {
     expectBadSize(radio_test::kTinyListHead);
 }
 
 /// A failed load drops the list of before.
-// uses-cert: stamp GOLD 17FB-3722-3CD5-8853
+// uses-cert: stamp GOLD 3409-2322-3893-F7A0
 TEST(DabTunerList, FailedLoadDropsTheOldList)
 {
     DabRig rig;
@@ -118,7 +118,7 @@ TEST(DabTunerList, FailedLoadDropsTheOldList)
 }
 
 /// The services belong to the ensemble: a new tune drops them.
-// uses-cert: stamp GOLD DABF-4014-0DC1-4093
+// uses-cert: stamp GOLD 34CF-D3A3-B429-44E3
 TEST(DabTunerList, TuneDropsTheList)
 {
     DabRig rig;
@@ -132,7 +132,7 @@ TEST(DabTunerList, TuneDropsTheList)
 
 /// The chip tells of a list once: a read that fails is owed and made at
 /// the next refresh, though the chip tells of nothing new.
-// uses-cert: stamp GOLD A29C-2D4B-4C6D-2F15
+// uses-cert: stamp GOLD DAF6-7FEE-01BF-383E
 TEST(DabTunerList, AToldListThatFailsIsReadAtTheNextRefresh)
 {
     DabRig rig;
@@ -151,7 +151,7 @@ TEST(DabTunerList, AToldListThatFailsIsReadAtTheNextRefresh)
 }
 
 /// Once read, the list is not read again until the chip tells of another.
-// uses-cert: stamp GOLD 4A15-971D-A58B-9771
+// uses-cert: stamp GOLD 5DF8-1273-0A0E-AA83
 TEST(DabTunerList, AListReadIsNotReadAgainWithoutNews)
 {
     DabRig rig;
@@ -167,7 +167,7 @@ TEST(DabTunerList, AListReadIsNotReadAgainWithoutNews)
 }
 
 /// A new tune forgets a list owed by the ensemble of before.
-// uses-cert: stamp GOLD EAD7-0FAD-C7B4-5070
+// uses-cert: stamp GOLD EA4E-61D4-61F1-3FB1
 TEST(DabTunerList, ATuneForgetsTheOwedList)
 {
     DabRig rig;
@@ -187,7 +187,7 @@ TEST(DabTunerList, ATuneForgetsTheOwedList)
 }
 
 /// A chip that has not booted DAB is not touched.
-// uses-cert: stamp GOLD 8024-E0F8-61B2-E27E
+// uses-cert: stamp GOLD A0E6-702B-D140-2139
 TEST(DabTunerList, WrongStateUsesNoBus)
 {
     DabRig off{radio::BootState{}};
@@ -203,7 +203,7 @@ TEST(DabTunerList, WrongStateUsesNoBus)
 }
 
 /// START and STOP name the service and the component.
-// uses-cert: stamp GOLD A12B-EFF7-2423-F962
+// uses-cert: stamp GOLD 6A48-8083-EE01-A36E
 TEST(DabTunerService, StartAndStopSendTheCommands)
 {
     DabRig rig;
@@ -221,7 +221,7 @@ TEST(DabTunerService, StartAndStopSendTheCommands)
 }
 
 /// The chip can refuse a service.
-// uses-cert: stamp GOLD 6272-BF56-C7FB-5B6F
+// uses-cert: stamp GOLD 874E-323F-107B-33FD
 TEST(DabTunerService, RefusedStartIsCommandRejected)
 {
     DabRig rig;
@@ -232,7 +232,7 @@ TEST(DabTunerService, RefusedStartIsCommandRejected)
 }
 
 /// Neither command reaches a chip that does not run DAB.
-// uses-cert: stamp GOLD 4C3E-EE8C-9574-674D
+// uses-cert: stamp GOLD A34F-82C9-02E5-609C
 TEST(DabTunerService, WrongStateUsesNoBus)
 {
     DabRig off{radio::BootState{}};

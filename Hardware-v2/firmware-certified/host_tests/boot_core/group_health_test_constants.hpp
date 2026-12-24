@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1810-3B1E-1848-F4DB
+// uses-cert: stamp-file GOLD 4C94-4979-A38A-5430
 /// @file
 /// Values used only by the tests of the grouped health section.
 #pragma once

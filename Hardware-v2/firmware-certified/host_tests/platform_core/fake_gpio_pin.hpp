@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E6C5-A4D0-1320-9B3A
+// uses-cert: stamp-file GOLD 2766-D837-B2C8-F3AB
 /// @file
 /// Test double of one GPIO pin. It records the calls the driver made, in
 /// order, and returns the levels and the single forced error that the test
@@ -21,44 +21,44 @@ constexpr char kCallReadLevel[] = "readLevel";
 constexpr char kCallReleaseToHighZ[] = "releaseToHighZ";
 
 /// GPIO pin fake: a pin that is either floating or driven to a level.
-// uses-cert: stamp GOLD CAF9-B576-2EB8-66AE
+// uses-cert: stamp GOLD 48A0-5A32-BE5F-4929
 class FakeGpioPin final : public platform::IGpioPin {
 public:
     /// Direction the pin is in.
     enum class PinState { HighZ, Output };
 
     /// Sets the level an input pin reads from now on.
-    // uses-cert: stamp GOLD 2463-6266-6AAA-0556
+    // uses-cert: stamp GOLD 85A9-2FC4-E226-E489
     void setInputLevel(core::PinLevel level) noexcept { inputLevel_ = level; }
 
     /// Makes the next call fail with the given error, leaving the pin as it
     /// is. Only that one call is affected.
-    // uses-cert: stamp GOLD 3605-DDC3-DF42-8F08
+    // uses-cert: stamp GOLD 3224-B68D-6F02-F5B7
     void failNext(platform::PlatformError error) noexcept
     {
         forced_ = error;
     }
 
     /// Direction the pin is in now.
-    // uses-cert: stamp GOLD FBD3-4EF4-BF98-DA63
+    // uses-cert: stamp GOLD 751B-8420-ACB8-5174
     [[nodiscard]] PinState state() const noexcept { return state_; }
 
     /// Level the pin drives, as the last setOutput left it.
-    // uses-cert: stamp GOLD E023-2039-FFA1-3D93
+    // uses-cert: stamp GOLD 58F9-7063-8C9E-BBC4
     [[nodiscard]] core::PinLevel outputLevel() const noexcept
     {
         return outputLevel_;
     }
 
     /// Names of the calls made so far, oldest first.
-    // uses-cert: stamp GOLD 320C-5CB9-C738-7798
+    // uses-cert: stamp GOLD DB9A-60EA-5919-52F8
     [[nodiscard]] const std::vector<std::string>& calls() const noexcept
     {
         return calls_;
     }
 
     /// Records the call and drives the level, unless a failure is forced.
-    // uses-cert: stamp GOLD BB11-5DDE-B60B-4993
+    // uses-cert: stamp GOLD 8023-7D1D-3259-431B
     [[nodiscard]] platform::PlatformStatus setOutput(
         core::PinLevel level) override
     {
@@ -73,7 +73,7 @@ public:
 
     /// Records the call and reads the pin: the drive level when it is an
     /// output, the configured level otherwise.
-    // uses-cert: stamp GOLD 1027-7376-B4CE-758D
+    // uses-cert: stamp GOLD 30E6-AEC3-3E16-8CBC
     [[nodiscard]] platform::PlatformResult<core::PinLevel> readLevel()
         const override
     {
@@ -85,7 +85,7 @@ public:
     }
 
     /// Records the call and puts the pin back in input with no pull.
-    // uses-cert: stamp GOLD DCB6-A3C6-896E-5298
+    // uses-cert: stamp GOLD 24C3-ADF4-BF69-7DD9
     [[nodiscard]] platform::PlatformStatus releaseToHighZ() override
     {
         calls_.emplace_back(kCallReleaseToHighZ);
@@ -98,7 +98,7 @@ public:
 
 private:
     /// Returns the forced error, if any, and clears it.
-    // uses-cert: stamp GOLD 5EF3-17B5-2A17-D06D
+    // uses-cert: stamp GOLD A978-34C6-22C6-ABF1
     [[nodiscard]] std::optional<platform::PlatformError> takeForcedError()
         const noexcept
     {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BDF9-CDFE-6A52-F6A5
+// uses-cert: stamp-file GOLD 693D-08D9-87A3-A717
 /// @file
 /// POST /api/listen/stop and POST /api/analog/off: the stop of a person.
 
@@ -20,11 +20,11 @@ using boot::HttpStatus;
 using platform::PlatformError;
 
 /// The stopper, the clock and the gate behind the endpoint.
-// uses-cert: stamp GOLD 881F-4BC6-0687-AFA1
+// uses-cert: stamp GOLD 97AE-6680-09E7-156E
 class ListenStopTest : public ::testing::Test {
 protected:
     /// The answer to one POST.
-    // uses-cert: stamp GOLD A2FD-CF4E-1AA8-2A51
+    // uses-cert: stamp GOLD C6DE-0525-F30B-0596
     boot::HttpResponse post()
     {
         return endpoint.handle(api_test::requestOf(HttpMethod::Post, ""));
@@ -39,7 +39,7 @@ protected:
 
 }  // namespace
 
-// uses-cert: stamp GOLD E869-3ADB-DE11-236B
+// uses-cert: stamp GOLD C476-861B-4824-C19C
 TEST_F(ListenStopTest, AStopThatMutesFirstAnswersStopping)
 {
     clock.uptimeMs = api_test::kCommandAtMs;
@@ -55,7 +55,7 @@ TEST_F(ListenStopTest, AStopThatMutesFirstAnswersStopping)
     EXPECT_EQ(gate.asked, commands::CommandId::AnalogOff);
 }
 
-// uses-cert: stamp GOLD 1D6F-1220-70A5-A728
+// uses-cert: stamp GOLD 4C35-ABA6-E492-2B3E
 TEST_F(ListenStopTest, ADomainAlreadyOffAnswersOff)
 {
     stopper.answer = ListenStopped::AlreadyOff;
@@ -66,7 +66,7 @@ TEST_F(ListenStopTest, ADomainAlreadyOffAnswersOff)
     EXPECT_EQ(response.body, R"({"status":"off"})");
 }
 
-// uses-cert: stamp GOLD 140B-62FB-0625-EB5F
+// uses-cert: stamp GOLD 3A0C-EE11-292D-343C
 TEST_F(ListenStopTest, AFailureAnswersAsTheAnalogRoutes)
 {
     stopper.answer = std::unexpected(PlatformError::OtaInProgress);
@@ -78,7 +78,7 @@ TEST_F(ListenStopTest, AFailureAnswersAsTheAnalogRoutes)
               R"({"status":"error","reason":"ota_in_progress"})");
 }
 
-// uses-cert: stamp GOLD 4ACA-BB78-7F5A-0CA8
+// uses-cert: stamp GOLD D308-CD8E-9E8B-BFEB
 TEST_F(ListenStopTest, ARefusedCommandReachesNoStopper)
 {
     gate.answer = commands::Verdict::Denied;
@@ -87,7 +87,7 @@ TEST_F(ListenStopTest, ARefusedCommandReachesNoStopper)
     EXPECT_TRUE(stopper.calls.empty());
 }
 
-// uses-cert: stamp GOLD CD7A-17AA-CACA-E55D
+// uses-cert: stamp GOLD FAE3-A5B9-4055-2237
 TEST_F(ListenStopTest, GetAndPutAreNotServed)
 {
     api_test::expectNotServed(endpoint, HttpMethod::Get);

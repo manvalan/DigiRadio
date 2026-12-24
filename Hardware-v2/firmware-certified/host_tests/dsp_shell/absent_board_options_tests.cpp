@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9FE3-1ED1-9946-5055
+// uses-cert: stamp-file GOLD D00C-3684-F503-5D71
 /// @file
 /// Tests of the board options of a board that has no store yet.
 #include <gtest/gtest.h>
@@ -8,7 +8,7 @@
 
 namespace {
 
-// uses-cert: stamp GOLD A894-066F-F91E-5F20
+// uses-cert: stamp GOLD 9E8C-BA7A-0B95-EDD9
 TEST(AbsentBoardOptions, ResolvesToI2sOffBecauseAbsent)
 {
     const dsp_shell::AbsentBoardOptions options;

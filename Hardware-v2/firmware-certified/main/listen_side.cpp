@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 05DA-B52B-67BC-AA54
+// uses-cert: stamp-file GOLD 0CBA-C709-26DA-A715
 /// @file
 /// The listening side over its parts.
 #include "listen_side.hpp"
@@ -8,7 +8,7 @@
 
 namespace firmware {
 
-// uses-cert: stamp GOLD 9E7A-10A7-804C-EF0C
+// uses-cert: stamp GOLD 34B6-EDB1-B5F1-7177
 ListenSideParts listenPartsOf(
     const core::IMonotonicClock& uptime, AudioSide& audio, PowerStores& power,
     const boot::IOtaState& update) noexcept
@@ -20,7 +20,7 @@ ListenSideParts listenPartsOf(
 }
 
 /// The station asked with a switch-on goes to the memory the resume reads.
-// uses-cert: stamp GOLD C209-F87A-1C0D-23EA
+// uses-cert: stamp GOLD A9F1-90FE-3CBC-399B
 ListenSide::ListenSide(const ListenSideParts& parts) noexcept
     : clock(parts.uptime),
       last(parts.choice, clock),

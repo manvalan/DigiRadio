@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FC24-9DAC-6B14-FA81
+// uses-cert: stamp-file GOLD 45E0-CA76-5AE6-E7C3
 /// @file
 /// Reading U14 in steps short enough for the DSP task.
 #pragma once
@@ -19,11 +19,11 @@ namespace dsp {
 /// The signature and the status first, then the bytes chunk by chunk, then
 /// the signature again: a chip that stopped answering halfway gives an error,
 /// never a content.
-// uses-cert: stamp GOLD 063E-6085-4EE2-9F2A
+// uses-cert: stamp GOLD 642F-DFA0-7284-F37E
 class U14ReadJob {
 public:
     /// Uses the chip, which must outlive this object.
-    // uses-cert: stamp GOLD A3FC-4693-2254-16DD
+    // uses-cert: stamp GOLD F143-A4DA-56C9-8A73
     explicit U14ReadJob(Eeprom25aa1024& eeprom) noexcept : eeprom_(eeprom) {}
 
     /// Forgets what was read and aims at this many bytes from address 0.

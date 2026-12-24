@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FAAF-8F77-A0FD-1063
+// uses-cert: stamp-file GOLD AE3B-EC0A-6B66-6D1F
 /// @file
 /// Host tests of the identifiers, the fixed byte values and the pin level.
 
@@ -17,13 +17,13 @@ namespace {
 using namespace core;
 using namespace core_test;
 
-// uses-cert: stamp GOLD BCFA-F5AE-FC60-2AB1
+// uses-cert: stamp GOLD D136-5F60-FD7C-9AC9
 struct NarrowChip {
     using RegisterRep = std::uint8_t;
     using ValueRep = std::uint16_t;
 };
 
-// uses-cert: stamp GOLD DF7D-12DC-5308-2B16
+// uses-cert: stamp GOLD 1DFF-F322-0539-81F7
 struct OtherChip {
     using RegisterRep = std::uint8_t;
     using ValueRep = std::uint16_t;
@@ -32,15 +32,15 @@ struct OtherChip {
 using Address = RegisterAddress<NarrowChip>;
 
 template <typename A, typename B>
-// uses-cert: stamp GOLD 6F28-4C41-E92D-8C7B
+// uses-cert: stamp GOLD 6183-B53E-32E7-7E86
 concept Addable = requires(A a, B b) { a + b; };
 
 template <typename A, typename B>
-// uses-cert: stamp GOLD 05A2-1CAC-E202-1626
+// uses-cert: stamp GOLD F8EB-96BB-53D2-E8A3
 concept Subtractable = requires(A a, B b) { a - b; };
 
 template <typename A, typename B>
-// uses-cert: stamp GOLD 06EE-669F-CCC9-67D2
+// uses-cert: stamp GOLD 72C4-A66C-2987-CBA7
 concept EqualComparable = requires(A a, B b) { a == b; };
 
 static_assert(!Addable<Address, Address>);
@@ -63,7 +63,7 @@ static_assert(MacAddressTag::kLength == kMacBytes);
 static_assert(std::is_same_v<std::underlying_type_t<PinLevel>,
                              std::uint8_t>);
 
-// uses-cert: stamp GOLD 3514-6805-F47E-C979
+// uses-cert: stamp GOLD D0B3-26D2-281F-8FBD
 TEST(Id, KeepsItsRawNumberAndOrders)
 {
     constexpr Address low{kLowRegister};
@@ -74,7 +74,7 @@ TEST(Id, KeepsItsRawNumberAndOrders)
     EXPECT_NE(low, high);
 }
 
-// uses-cert: stamp GOLD F721-3102-3CA8-9FDA
+// uses-cert: stamp GOLD 2BB3-5FA6-F9E1-3F57
 TEST(Id, TakesItsWidthFromTheChip)
 {
     constexpr RegisterValue<NarrowChip> content{kWideContent};
@@ -82,7 +82,7 @@ TEST(Id, TakesItsWidthFromTheChip)
     EXPECT_EQ(Crc32{kSampleCrc}.value(), kSampleCrc);
 }
 
-// uses-cert: stamp GOLD 8584-484A-023B-FE25
+// uses-cert: stamp GOLD 90FF-74B0-D48D-AAFB
 TEST(FixedBytes, ComparesEveryByte)
 {
     constexpr MacAddress mac{kSampleMac};
@@ -90,7 +90,7 @@ TEST(FixedBytes, ComparesEveryByte)
     EXPECT_NE(mac, MacAddress{kOtherMac});
 }
 
-// uses-cert: stamp GOLD 0D4E-FA3F-FE96-06E4
+// uses-cert: stamp GOLD 5BAE-4F75-142A-3FDA
 TEST(FixedBytes, ReadsBackItsBytes)
 {
     constexpr MacAddress mac{kSampleMac};
@@ -98,7 +98,7 @@ TEST(FixedBytes, ReadsBackItsBytes)
     EXPECT_TRUE(std::ranges::equal(mac.bytes(), kSampleMac));
 }
 
-// uses-cert: stamp GOLD D50C-0A75-CF39-5477
+// uses-cert: stamp GOLD 5001-C702-0301-D1AC
 TEST(PinLevel, LowAndHighDiffer)
 {
     EXPECT_NE(PinLevel::Low, PinLevel::High);

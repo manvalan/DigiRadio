@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6314-B9BB-67BA-FF9C
+// uses-cert: stamp-file GOLD 366D-5868-B541-DEE2
 /// @file
 /// Numbers of the net_shell tests.
 #pragma once
@@ -132,7 +132,7 @@ constexpr std::size_t kBatteryReadingFake = 57;
 constexpr std::size_t kListenStopFake = 58;
 
 /// One request the app sends.
-// uses-cert: stamp GOLD 1F48-638A-65C1-1933
+// uses-cert: stamp GOLD 98F9-DAAB-0B2B-0361
 struct Sent {
     /// Its method.
     boot::HttpMethod method;

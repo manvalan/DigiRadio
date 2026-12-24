@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C14C-0CB2-2C08-3FF9
+// uses-cert: stamp-file GOLD 41BB-43FF-D9C2-61C6
 /// @file
 /// ESP-IDF implementation of the audio SPI host.
 #pragma once
@@ -16,7 +16,7 @@ namespace platform_shell {
 
 /// One SPI host through the ESP-IDF master driver: Audio is SPI2, ExtFlash
 /// is SPI3. Compiled for the target only.
-// uses-cert: stamp GOLD 74B9-E590-DC82-0690
+// uses-cert: stamp GOLD 6383-DDC6-5FFD-4BFF
 class IdfSpiHostApi final : public platform::ISpiHostApi {
 public:
     /// Names the host without touching it.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4B2C-F097-7A3A-4180
+// uses-cert: stamp-file GOLD CF84-7C13-FC28-9BF0
 /// @file
 /// Host tests of the store reader: addresses, bounds and flash failure.
 
@@ -29,7 +29,7 @@ constexpr auto kStoreLength = static_cast<std::uint64_t>(
 }  // namespace
 
 /// An offset counts from the start of the store.
-// uses-cert: stamp GOLD E593-5787-928B-1EDE
+// uses-cert: stamp GOLD 3606-1BC3-4334-CB8F
 TEST(StoreFlashReaderTest, ReadsFromTheStoreStart)
 {
     FakeFlashChipApi chip;
@@ -46,7 +46,7 @@ TEST(StoreFlashReaderTest, ReadsFromTheStoreStart)
 namespace {
 
 /// One refused read: its error, and the chip untouched.
-// uses-cert: stamp GOLD 45EF-3D32-CA45-32D6
+// uses-cert: stamp GOLD 38D1-FED4-657C-1FE9
 void expectRefused(std::size_t offset, std::size_t size)
 {
     FakeFlashChipApi chip;
@@ -60,7 +60,7 @@ void expectRefused(std::size_t offset, std::size_t size)
 }  // namespace
 
 /// No byte outside the store is ever read.
-// uses-cert: stamp GOLD 5177-8961-C910-EF0D
+// uses-cert: stamp GOLD 1AEA-6AB0-BA67-42D4
 TEST(StoreFlashReaderTest, RefusesAReadThatCrossesTheStoreEnd)
 {
     expectRefused(kStoreLength - kSampleSize + 1, kSampleSize);
@@ -69,14 +69,14 @@ TEST(StoreFlashReaderTest, RefusesAReadThatCrossesTheStoreEnd)
 }
 
 /// An offset near the integer limit cannot wrap back into the store.
-// uses-cert: stamp GOLD 87F7-1F44-6098-275A
+// uses-cert: stamp GOLD DC87-F106-2125-6299
 TEST(StoreFlashReaderTest, RefusesAnOffsetThatWouldWrap)
 {
     expectRefused(std::numeric_limits<std::size_t>::max(), kSampleSize);
 }
 
 /// The last bytes of the store can be read.
-// uses-cert: stamp GOLD B656-0819-AF81-C666
+// uses-cert: stamp GOLD E334-3B41-7485-D9CC
 TEST(StoreFlashReaderTest, ReadsUpToTheStoreEnd)
 {
     FakeFlashChipApi chip;
@@ -88,7 +88,7 @@ TEST(StoreFlashReaderTest, ReadsUpToTheStoreEnd)
 }
 
 /// A chip that fails the read is a bus error, not a read of bytes.
-// uses-cert: stamp GOLD 4C35-BF56-54C8-8D5C
+// uses-cert: stamp GOLD 972F-A5E9-4DAE-4071
 TEST(StoreFlashReaderTest, ReportsAFailedReadAsBusError)
 {
     FakeFlashChipApi chip;

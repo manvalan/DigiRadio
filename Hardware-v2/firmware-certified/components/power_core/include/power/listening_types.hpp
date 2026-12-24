@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 66F8-7E13-32BA-A337
+// uses-cert: stamp-file GOLD 82E3-4B31-DAE6-3D34
 /// @file
 /// What "listening" is made of and what the radio reports about it.
 #pragma once
@@ -32,9 +32,9 @@ enum class OutputMode : std::uint8_t { Open, Standby };
 /// What feeds the radio.
 enum class SupplyKind : std::uint8_t { Usb, Battery };
 
-/// Whether the TOSLINK output, which cannot tell whether anyone listens,
-/// counts as listening on battery.
-enum class ToslinkRule : std::uint8_t { NotListening, Listening };
+/// Whether the radio switches off by itself on battery with nobody
+/// listening.
+enum class IdleOffRule : std::uint8_t { Disabled, Enabled };
 
 /// Whether the radio comes back by itself after a restart.
 enum class ResumeRule : std::uint8_t { Resume, StayOff };
@@ -61,13 +61,15 @@ enum class OffCause : std::uint8_t {
     BatteryCritical,
     Ota,
     Restart,
+    /// The sleep timer of a listener ran out.
+    Sleep,
 };
 
 /// Whether the idle rule asks for the switch-off.
 enum class IdleVerdict : std::uint8_t { Keep, SwitchOff };
 
 /// What is read of the radio at one moment.
-// uses-cert: stamp GOLD 4EE0-EC26-B0AA-6E49
+// uses-cert: stamp GOLD 2F12-CC5C-6FE8-5958
 struct ListeningReadings {
     /// Power of the analog domain.
     AnalogState analog;
@@ -80,7 +82,7 @@ struct ListeningReadings {
 };
 
 /// What the health card reads about the listening.
-// uses-cert: stamp GOLD 62EE-2AEB-5BA4-7304
+// uses-cert: stamp GOLD E18C-E00D-B71C-D4AA
 struct ListeningView {
     /// Where the listening stands.
     ListeningState state;
@@ -91,7 +93,7 @@ struct ListeningView {
 };
 
 /// Read side of the listening; any task may ask.
-// uses-cert: stamp GOLD 199D-FE61-BB45-520A
+// uses-cert: stamp GOLD 9D43-AC12-BA6F-BE3D
 class IListeningView {
 public:
     /// Lets the concrete view release its resources.

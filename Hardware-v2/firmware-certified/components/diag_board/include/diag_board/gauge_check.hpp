@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 044D-2B6C-1798-D74A
+// uses-cert: stamp-file GOLD FC6D-9507-2FEC-2575
 /// @file
 /// Check of the MAX17048 fuel gauge.
 #pragma once
@@ -14,7 +14,7 @@ namespace diag {
 /// of the first second is "warming", as the charge it gives is not valid
 /// yet. It passes only for a MAX17048 with a plausible cell voltage and
 /// charge register. It is expected only with a battery declared.
-// uses-cert: stamp GOLD D9E9-DA85-E692-C5B5
+// uses-cert: stamp GOLD 05F7-91A8-7BDD-E4B2
 class GaugeCheck final : public IDiagCheck, public power::IGaugeObserver {
 public:
     /// Records one real reading of the gauge.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 072A-6B90-CB47-788A
+// uses-cert: stamp-file GOLD D190-109E-2E02-49C4
 /// @file
 /// Time of Rome computed from UTC, with the EU summer time rules.
 #pragma once
@@ -9,7 +9,7 @@
 namespace svc {
 
 /// The Europe/Rome time zone.
-// uses-cert: stamp GOLD B359-6F6A-4B6F-DBE6
+// uses-cert: stamp GOLD 8A2D-F509-77AB-799F
 class RomeTime {
 public:
     /// Weekday, hour and minute in Rome at the instant.

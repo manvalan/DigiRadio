@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9102-055D-817E-3654
+// uses-cert: stamp-file GOLD 5154-0E00-1289-2A4C
 /// @file
 /// The running image of the version route, read from the chip.
 #pragma once
@@ -15,7 +15,7 @@
 namespace boot_shell {
 
 /// What the running image is read through; all outlive the adapter.
-// uses-cert: stamp GOLD E72E-AF5E-EFFC-2952
+// uses-cert: stamp GOLD E271-1064-35E1-951C
 struct RunningImageSources {
     /// Names and ELF digest.
     const IEspReleaseApi& release;
@@ -30,11 +30,11 @@ struct RunningImageSources {
 /// Describes the running image. The appended digest is read by the first
 /// request that needs it and kept: the running image does not change while it
 /// runs.
-// uses-cert: stamp GOLD 3708-899B-85BB-5084
+// uses-cert: stamp GOLD 04A7-2C1D-04C5-BD77
 class IdfRunningImage final : public api::IRunningImage {
 public:
     /// Reads through the given seams.
-    // uses-cert: stamp GOLD 91D7-873B-3310-F67C
+    // uses-cert: stamp GOLD 9451-1E7F-00AA-D494
     explicit IdfRunningImage(const RunningImageSources& sources) noexcept
         : sources_(sources)
     {

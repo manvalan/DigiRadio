@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D6B7-51BD-2DCA-5C78
+// uses-cert: stamp-file GOLD 6FC1-B805-E975-9520
 /// @file
 /// The alternate frequency and signal routes of the tuner.
 #pragma once
@@ -11,11 +11,11 @@
 namespace api {
 
 /// GET and POST /api/tuner/af. A POST answers the counters after it.
-// uses-cert: stamp GOLD 0E34-90D9-43C5-4814
+// uses-cert: stamp GOLD DCE0-4DCC-AA8C-2916
 class AfFollowEndpoint final : public boot::IEndpoint {
 public:
     /// Serves the route over the port, which must outlive the endpoint.
-    // uses-cert: stamp GOLD E70A-2B83-1870-003E
+    // uses-cert: stamp GOLD CE56-B628-892B-9957
     AfFollowEndpoint(IAfFollow& port, const ICommandGate& gate) noexcept
         : port_(port), gate_(gate)
     {
@@ -36,11 +36,11 @@ private:
 };
 
 /// GET /api/tuner/signal.
-// uses-cert: stamp GOLD A3AD-FB33-5444-8204
+// uses-cert: stamp GOLD 0759-0BF1-773C-13E2
 class SignalEndpoint final : public boot::IEndpoint {
 public:
     /// Serves the route over the port, which must outlive the endpoint.
-    // uses-cert: stamp GOLD DF99-D588-665F-72BC
+    // uses-cert: stamp GOLD B458-2F2C-D152-472A
     SignalEndpoint(const ISignalMeter& port,
                    const ICommandGate& gate) noexcept
         : port_(port), gate_(gate)

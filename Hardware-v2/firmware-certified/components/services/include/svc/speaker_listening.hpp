@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4732-1554-A796-862F
+// uses-cert: stamp-file GOLD 5D84-EEE3-D1FB-EDC1
 /// @file
 /// Port to what the Bluetooth speaker says about listening: whether a
 /// speaker is linked and plays the audio of the radio. Director B provides
@@ -27,7 +27,7 @@ enum class SpeakerListening : std::uint8_t {
 };
 
 /// Read side of the speaker state; any task may ask.
-// uses-cert: stamp GOLD 41EE-6A7E-5455-B5BD
+// uses-cert: stamp GOLD A51B-86FC-2A12-EB3D
 class ISpeakerListening {
 public:
     /// Lets the concrete view release its resources.

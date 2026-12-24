@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A16C-33D1-EC71-DF2E
+// uses-cert: stamp-file GOLD 27FF-0EDF-7174-6A91
 /// @file
 /// Signed 8.24 fixed point of the ADAU1452 parameter cells.
 #pragma once

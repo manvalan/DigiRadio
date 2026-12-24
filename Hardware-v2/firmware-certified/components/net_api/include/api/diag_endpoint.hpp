@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 75BD-CD08-44A4-1D7B
+// uses-cert: stamp-file GOLD 5A20-71DD-5B99-4D6E
 /// @file
 /// The endpoint of the diagnostics.
 #pragma once
@@ -13,11 +13,11 @@ namespace api {
 /// every other method is not served. A source with more checks or tasks
 /// than the limits is refused as "rejected", so that no failing check is
 /// ever cut off the list.
-// uses-cert: stamp GOLD 24F3-A0CA-D660-19C2
+// uses-cert: stamp GOLD 68EA-C968-406F-9681
 class DiagEndpoint final : public boot::IEndpoint {
 public:
     /// Uses the source and the gate, which must outlive the endpoint.
-    // uses-cert: stamp GOLD D5B3-6676-B266-6F3F
+    // uses-cert: stamp GOLD 8EC6-C4AA-AE4F-3682
     DiagEndpoint(const IDiagSource &source, const ICommandGate &gate) noexcept
         : source_(source), gate_(gate)
     {

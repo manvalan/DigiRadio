@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9081-564C-034E-D224
+// uses-cert: stamp-file GOLD DE42-50C8-D46F-3A12
 /// @file
 /// Numbers of the tests of the release adapters.
 #pragma once

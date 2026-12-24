@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E90B-E6FB-7669-DBE3
+// uses-cert: stamp-file GOLD 2F8C-B10E-0929-356A
 /// @file
 /// Values used by the tests of the alarms.
 #pragma once

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6ACB-5455-D10A-CCC1
+// uses-cert: stamp-file GOLD 3BDF-CE5B-4B31-FFBA
 /// @file
 /// Every meter is the cell of the export the cell map was made from.
 
@@ -11,7 +11,7 @@ namespace {
 
 using dsp::MeterId;
 
-// uses-cert: stamp GOLD A2BA-B6F4-10C1-D1EA
+// uses-cert: stamp GOLD 62E0-52CC-B388-0A0B
 TEST(MeterIdTest, InputMetersAreTheCellsOfTheExport)
 {
     EXPECT_EQ(meterCell(MeterId::RadioLeft), dsp::kCellMeterRadioLeft);
@@ -24,7 +24,7 @@ TEST(MeterIdTest, InputMetersAreTheCellsOfTheExport)
     EXPECT_EQ(meterCell(MeterId::Esp32Right), dsp::kCellMeterEsp32Right);
 }
 
-// uses-cert: stamp GOLD 1904-000F-DC0F-568E
+// uses-cert: stamp GOLD 0E86-8FB9-4383-01F5
 TEST(MeterIdTest, OutputMetersAreTheCellsOfTheExport)
 {
     EXPECT_EQ(meterCell(MeterId::OutBluetoothLeft),

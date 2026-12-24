@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3DFB-438C-1512-2BFF
+// uses-cert: stamp-file GOLD AE7F-853F-B6C1-C69A
 /// @file
 /// The JSON of the last power report.
 #include "power/power_health.hpp"
@@ -48,11 +48,12 @@ constexpr auto kListeningWords = std::to_array<std::string_view>(
 
 /// Words of OffCause, in its order.
 constexpr auto kOffCauseWords = std::to_array<std::string_view>(
-    {"none", "person", "idle", "battery_critical", "ota", "restart"});
+    {"none", "person", "idle", "battery_critical", "ota", "restart",
+     "sleep"});
 
 /// The word of a value, from the table in the order of its type.
 template <typename Value, std::size_t Size>
-// uses-cert: stamp GOLD BDA9-277D-97EB-8340
+// uses-cert: stamp GOLD 2FD7-6F4B-A4DD-DD6D
 std::string_view wordOf(
     const std::array<std::string_view, Size>& words, Value value) noexcept
 {
@@ -60,7 +61,7 @@ std::string_view wordOf(
 }
 
 /// The byte as "0x" and two digits.
-// uses-cert: stamp GOLD FF7D-410E-57CF-853A
+// uses-cert: stamp GOLD EB4A-6821-8858-1905
 std::string hexOf(ChargerByte byte)
 {
     std::string text{kHexPrefix};
@@ -70,7 +71,7 @@ std::string hexOf(ChargerByte byte)
 }
 
 /// The declaration, the charge and why it is held.
-// uses-cert: stamp GOLD 87F6-D5C5-21D2-B19A
+// uses-cert: stamp GOLD C145-28DD-DE58-775F
 void addCharge(boot::JsonObjectBuilder& json, const PowerReport& report)
 {
     json.addText("battery_fitted",
@@ -82,7 +83,7 @@ void addCharge(boot::JsonObjectBuilder& json, const PowerReport& report)
 }
 
 /// The present faults and the input; null for what was not read.
-// uses-cert: stamp GOLD FEE7-502B-4364-96DB
+// uses-cert: stamp GOLD A984-1314-EBD4-B79F
 void addCharger(boot::JsonObjectBuilder& json,
                 const std::optional<ChargerReading>& reading)
 {
@@ -100,7 +101,7 @@ void addCharger(boot::JsonObjectBuilder& json,
 }
 
 /// Charge and voltage of the cell; null without a gauge that was read.
-// uses-cert: stamp GOLD C3C0-614E-7E40-6CFD
+// uses-cert: stamp GOLD 4811-007E-8AA5-EE0D
 void addLevel(boot::JsonObjectBuilder& json,
               const std::optional<BatteryLevel>& level)
 {
@@ -116,7 +117,7 @@ void addLevel(boot::JsonObjectBuilder& json,
 }
 
 /// The low battery, and whether it holds the analog domain off.
-// uses-cert: stamp GOLD 51E8-A125-1589-84F6
+// uses-cert: stamp GOLD D984-C4A1-7078-3356
 void addBattery(boot::JsonObjectBuilder& json, BatteryState state)
 {
     json.addText("battery", wordOf(kBatteryWords, state));
@@ -125,7 +126,7 @@ void addBattery(boot::JsonObjectBuilder& json, BatteryState state)
 }
 
 /// The stored automatic power-on; null while no preference is bound.
-// uses-cert: stamp GOLD 4DC4-9D30-1B4B-AFB0
+// uses-cert: stamp GOLD 866B-6DC0-D6F2-DB1B
 void addPreference(boot::JsonObjectBuilder& json,
                    const IAnalogPreference* preference)
 {
@@ -138,7 +139,7 @@ void addPreference(boot::JsonObjectBuilder& json,
 }
 
 /// Where the listening stands, and why it last went off.
-// uses-cert: stamp GOLD 34D3-56EA-4277-A939
+// uses-cert: stamp GOLD 1EAF-AEEA-D253-8BAB
 void addListening(boot::JsonObjectBuilder& json, const ListeningView& view)
 {
     json.addText("listening", wordOf(kListeningWords, view.state));
@@ -154,7 +155,7 @@ void addListening(boot::JsonObjectBuilder& json, const ListeningView& view)
 }
 
 /// The three listening members; null while no view is bound.
-// uses-cert: stamp GOLD 302C-8743-E19A-A34F
+// uses-cert: stamp GOLD 2AFB-DE97-9D79-F1F0
 void addListeningOf(boot::JsonObjectBuilder& json,
                     const IListeningView* listening,
                     const core::IMonotonicClock* clock)
@@ -170,13 +171,13 @@ void addListeningOf(boot::JsonObjectBuilder& json,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 63E4-61F7-C7C7-3285
+// uses-cert: stamp GOLD 45AD-3BD7-254D-37D0
 boot::SectionName PowerHealth::name() const
 {
     return boot::SectionName::fixed(kPowerSectionName);
 }
 
-// uses-cert: stamp GOLD 0CAD-8A9A-D276-A8EC
+// uses-cert: stamp GOLD D448-AF3E-3E5E-33D2
 std::optional<boot::SectionValue> PowerHealth::renderValue() const
 {
     const auto report = cell_.report();
@@ -194,19 +195,19 @@ std::optional<boot::SectionValue> PowerHealth::renderValue() const
     return boot::sectionValueOrNone(json.str());
 }
 
-// uses-cert: stamp GOLD 0E25-444B-EDDE-9045
+// uses-cert: stamp GOLD 2A8B-67E8-315A-1C19
 PowerStatusCell& PowerHealth::cell() noexcept
 {
     return cell_;
 }
 
-// uses-cert: stamp GOLD D49C-28B1-5310-6370
+// uses-cert: stamp GOLD 54D3-4075-BD9B-15A7
 void PowerHealth::bindPreference(const IAnalogPreference& preference) noexcept
 {
     preference_ = &preference;
 }
 
-// uses-cert: stamp GOLD 63E1-1731-B3BD-03BE
+// uses-cert: stamp GOLD 3579-5CCD-140D-797F
 void PowerHealth::bindListening(const IListeningView& view,
                                 const core::IMonotonicClock& clock) noexcept
 {

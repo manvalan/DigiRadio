@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 50BA-9DDB-665C-EFB1
+// uses-cert: stamp-file GOLD 4856-7431-8A49-5F66
 /// @file
 /// The wait for a scan.
 
@@ -8,12 +8,12 @@
 
 namespace radio_api {
 
-// uses-cert: stamp GOLD 7C5E-DF36-A0FA-E092
+// uses-cert: stamp GOLD 5AC0-B408-0AA1-FA07
 ScanCall::ScanCall(const ScanCallPorts& ports) noexcept : ports_(ports)
 {
 }
 
-// uses-cert: stamp GOLD 3A1C-123F-F2A1-EDE9
+// uses-cert: stamp GOLD A702-1E54-1913-1763
 std::expected<radio::ScanReport, api::PortFailure> ScanCall::run(
     const radio::ScanRequest& request, core::Delay<core::ms> limit)
 {
@@ -23,7 +23,7 @@ std::expected<radio::ScanReport, api::PortFailure> ScanCall::run(
     });
 }
 
-// uses-cert: stamp GOLD BCEC-FFF2-B6D7-666B
+// uses-cert: stamp GOLD 6D77-28E0-9E1D-9F39
 std::expected<radio::ScanReport, api::PortFailure> ScanCall::runKeepingPartial(
     const radio::ScanRequest& request, core::Delay<core::ms> limit)
 {
@@ -40,7 +40,7 @@ std::expected<radio::ScanReport, api::PortFailure> ScanCall::runKeepingPartial(
     });
 }
 
-// uses-cert: stamp GOLD 8CDC-521F-0003-0595
+// uses-cert: stamp GOLD 9592-EF42-CE2A-426A
 std::expected<void, api::PortFailure> ScanCall::launch(
     const radio::ScanRequest& request, core::Delay<core::ms> limit)
 {
@@ -48,13 +48,13 @@ std::expected<void, api::PortFailure> ScanCall::launch(
                 ports_.clock.now() + limit);
 }
 
-// uses-cert: stamp GOLD 9191-47B0-2D13-0947
+// uses-cert: stamp GOLD D262-025A-E6E5-602D
 const radio::IScanSource& ScanCall::source() const noexcept
 {
     return ports_.source;
 }
 
-// uses-cert: stamp GOLD 8A5E-FF08-BA39-41F4
+// uses-cert: stamp GOLD 8AAC-8F33-E044-4366
 std::expected<void, api::PortFailure> ScanCall::send(
     const radio::RadioCommand& command, core::Instant<core::ms> until)
 {
@@ -66,7 +66,7 @@ std::expected<void, api::PortFailure> ScanCall::send(
         [](radio::RadioError error) { return portFailureOf(error); });
 }
 
-// uses-cert: stamp GOLD E6A1-6314-78E7-FF01
+// uses-cert: stamp GOLD 37AF-A1F6-B884-1AEE
 std::expected<radio::ScanReport, api::PortFailure> ScanCall::await(
     core::Instant<core::ms> until)
 {

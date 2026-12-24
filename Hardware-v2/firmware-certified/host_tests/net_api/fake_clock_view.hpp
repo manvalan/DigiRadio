@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9730-7A3B-0309-647A
+// uses-cert: stamp-file GOLD 2A1A-5071-6E68-44CA
 /// @file
 /// A fake of the view of the time of the device.
 #pragma once
@@ -12,7 +12,7 @@
 namespace api_test {
 
 /// A clock that knows the UTC time the test set, or none.
-// uses-cert: stamp GOLD 4512-1297-16D1-290F
+// uses-cert: stamp GOLD 727A-0A43-D6DC-5225
 class FakeClockView final : public svc::IClockView {
 public:
     /// The time known; nothing means not synchronized.
@@ -21,7 +21,7 @@ public:
     svc::ClockStatus said{svc::ClockState::NotSynced, {}, {}};
 
     /// The time of Rome of the known instant.
-    // uses-cert: stamp GOLD 5A2E-5665-C06D-AB42
+    // uses-cert: stamp GOLD 6861-74C8-6907-FB69
     [[nodiscard]] std::expected<svc::LocalTime, svc::ClockError> now(
         core::Instant<core::ms> at) const override
     {
@@ -29,7 +29,7 @@ public:
     }
 
     /// The known instant.
-    // uses-cert: stamp GOLD 8E3D-B59A-33BB-CEED
+    // uses-cert: stamp GOLD CADD-0330-D193-254D
     [[nodiscard]] std::expected<svc::UtcTime, svc::ClockError> utc(
         core::Instant<core::ms> /*at*/) const override
     {
@@ -40,7 +40,7 @@ public:
     }
 
     /// The chosen status.
-    // uses-cert: stamp GOLD 2259-43A8-C197-1A37
+    // uses-cert: stamp GOLD 6138-9E84-3BDC-0508
     [[nodiscard]] svc::ClockStatus status(
         core::Instant<core::ms> /*at*/) const override
     {
@@ -49,7 +49,7 @@ public:
 };
 
 /// The instant of UTC a test wrote in seconds from 1970.
-// uses-cert: stamp GOLD B497-6FAD-0783-3CE0
+// uses-cert: stamp GOLD BFD0-941A-A2DE-410C
 inline svc::UtcTime utcOf(std::int64_t seconds)
 {
     return svc::UtcTime{core::Delay<core::s>{seconds}};

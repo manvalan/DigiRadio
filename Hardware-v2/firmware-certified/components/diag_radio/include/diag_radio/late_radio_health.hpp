@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2811-3F98-2406-B013
+// uses-cert: stamp-file GOLD C12F-8AFF-792C-B69E
 /// @file
 /// The health of a radio that the start may or may not build.
 #pragma once
@@ -13,7 +13,7 @@ namespace diag {
 
 /// Tells apart a radio that was never built from one that reports nothing.
 /// Bind once; any task may read.
-// uses-cert: stamp GOLD 2399-30E9-6FB4-5FC9
+// uses-cert: stamp GOLD 1DC2-3E8A-E3F1-FF54
 class LateRadioHealth final {
 public:
     /// Reads this source from now on; it must outlive this object.

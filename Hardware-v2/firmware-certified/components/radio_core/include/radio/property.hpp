@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4907-D1FB-523B-B6FF
+// uses-cert: stamp-file GOLD CBD4-8C1F-000C-394D
 /// @file
 /// A setting of the running firmware of the Si4684: identifier and value.
 #pragma once
@@ -19,18 +19,18 @@ class DabProperties;
 
 /// The 16-bit code of a property, readable only as the two bytes that go
 /// on the bus. Only the property factories can make one.
-// uses-cert: stamp GOLD 411D-3A77-8412-E5AB
+// uses-cert: stamp GOLD 82E2-E097-BCD4-980A
 class PropertyValue {
 public:
     /// Low byte, sent first.
-    // uses-cert: stamp GOLD 7752-5BAD-27CF-26D5
+    // uses-cert: stamp GOLD 987F-8C14-6650-394E
     [[nodiscard]] constexpr std::byte low() const noexcept
     {
         return static_cast<std::byte>(bits_ & kByteMask);
     }
 
     /// High byte, sent second.
-    // uses-cert: stamp GOLD 4C2D-A620-5E70-F426
+    // uses-cert: stamp GOLD 4382-94E9-32BE-D932
     [[nodiscard]] constexpr std::byte high() const noexcept
     {
         return static_cast<std::byte>(bits_ >> kBitsPerByte);
@@ -43,7 +43,7 @@ private:
     friend class FmProperties;
     friend class DabProperties;
 
-    // uses-cert: stamp GOLD 6976-812A-3265-6214
+    // uses-cert: stamp GOLD 93FF-9AC9-D40B-91BB
     constexpr explicit PropertyValue(std::uint16_t bits) noexcept
         : bits_(bits)
     {
@@ -53,15 +53,15 @@ private:
 };
 
 /// Identifier and value that belong together.
-// uses-cert: stamp GOLD 1579-E03A-3C1E-4618
+// uses-cert: stamp GOLD CFD8-6501-F7FB-9F1C
 class Property {
 public:
     /// Which property is set.
-    // uses-cert: stamp GOLD EF4A-A388-A08B-DEE8
+    // uses-cert: stamp GOLD E198-5522-BDBA-3737
     [[nodiscard]] constexpr PropertyId id() const noexcept { return id_; }
 
     /// What it is set to.
-    // uses-cert: stamp GOLD F7A0-7509-56FA-5A7E
+    // uses-cert: stamp GOLD AA46-CE84-55B7-4F7B
     [[nodiscard]] constexpr PropertyValue value() const noexcept
     {
         return value_;
@@ -74,7 +74,7 @@ private:
     friend class FmProperties;
     friend class DabProperties;
 
-    // uses-cert: stamp GOLD 9508-CCF9-DB2D-B59B
+    // uses-cert: stamp GOLD EF53-7D7B-D4C3-0E6A
     constexpr Property(PropertyId id, PropertyValue value) noexcept
         : id_(id), value_(value)
     {

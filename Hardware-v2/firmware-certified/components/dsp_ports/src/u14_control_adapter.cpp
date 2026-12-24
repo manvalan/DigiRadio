@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 45F5-B7F5-A5C6-7AB7
+// uses-cert: stamp-file GOLD AA93-19B0-5BAD-1C4F
 /// @file
 /// The U14 service as the port of the HTTP layer.
 
@@ -34,7 +34,7 @@ constexpr std::array kRefusalReasons{Reason::AnalogOff,
     Reason::WrongSource};
 
 /// The reason of a failure.
-// uses-cert: stamp GOLD 60EE-BE31-3CF6-C4C7
+// uses-cert: stamp GOLD 47FE-8951-7420-F210
 Reason reasonOf(const dsp::U14Failure& failure)
 {
     if (const auto* error = std::get_if<dsp::U14Error>(&failure)) {
@@ -45,7 +45,7 @@ Reason reasonOf(const dsp::U14Failure& failure)
 }
 
 /// The port failure of a refusal.
-// uses-cert: stamp GOLD 9432-DCD7-A52E-9B80
+// uses-cert: stamp GOLD DAB8-A416-F47E-2B22
 api::PortFailure failureOf(dsp::U14Refusal refusal)
 {
     return refusal == dsp::U14Refusal::AnalogOff
@@ -54,7 +54,7 @@ api::PortFailure failureOf(dsp::U14Refusal refusal)
 }
 
 /// The report as the HTTP layer sees it.
-// uses-cert: stamp GOLD 49CE-93C8-97DE-33F2
+// uses-cert: stamp GOLD B34B-6880-1179-4C81
 api::U14View viewOf(const dsp::U14Report& report)
 {
     api::U14View view{
@@ -74,13 +74,13 @@ api::U14View viewOf(const dsp::U14Report& report)
 
 }  // namespace
 
-// uses-cert: stamp GOLD D577-0F51-3A96-3E03
+// uses-cert: stamp GOLD B845-0EE8-09F3-5987
 std::expected<api::U14View, api::PortFailure> U14ControlAdapter::status() const
 {
     return viewOf(service_.report());
 }
 
-// uses-cert: stamp GOLD 2746-097F-E519-FCED
+// uses-cert: stamp GOLD 0E2B-6149-7167-1DD6
 std::expected<void, api::PortFailure> U14ControlAdapter::read(
     const platform::ExplicitCommand& command)
 {

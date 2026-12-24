@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C6F5-E05D-63E2-CC9D
+// uses-cert: stamp-file GOLD 2F46-DEF5-EEDB-DD14
 /// @file
 /// Firmware versions of the FSC-BT1058 this firmware knows by name.
 #pragma once

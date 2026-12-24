@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EAE0-3611-ED5B-102E
+// uses-cert: stamp-file GOLD BBDB-C590-92FE-537E
 /// @file
 /// Status lines of the boot path, one per status code it uses. The table is
 /// data only: the lookup lives in http_status_line.cpp.
@@ -13,7 +13,7 @@
 namespace boot_shell {
 
 /// A status code with the line the server sends for it.
-// uses-cert: stamp GOLD B802-4295-AB12-071F
+// uses-cert: stamp GOLD 1B91-FED2-F429-F036
 struct StatusLineEntry {
     /// Numeric status code.
     std::uint16_t code;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8972-01D5-9B48-EDC4
+// uses-cert: stamp-file GOLD 8032-9D09-DCC6-11BF
 /// @file
 /// Seam over the ESP-IDF calls that start the network stack.
 #pragma once
@@ -8,7 +8,7 @@
 namespace boot_shell {
 
 /// The two calls that bring up the TCP/IP stack of the chip.
-// uses-cert: stamp GOLD 5EF4-745D-6981-BB09
+// uses-cert: stamp GOLD 8A45-89C8-14B9-34EC
 class IEspNetifApi {
 public:
     /// Lets the concrete seam release its resources.

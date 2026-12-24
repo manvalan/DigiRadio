@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4FCD-DD06-3C28-8926
+// uses-cert: stamp-file GOLD 02E3-2DEA-5EF0-3D97
 /// @file
 /// Rules of the automatic power-on of the analog domain.
 #include "power/analog_auto_policy.hpp"
@@ -7,7 +7,7 @@
 
 namespace power {
 
-// uses-cert: stamp GOLD E8C2-3F65-5FA1-7A62
+// uses-cert: stamp GOLD 5484-DC8C-F09B-46D3
 platform::PlatformStatus AnalogAutoPolicy::markBootComplete(
     core::Instant<core::ms> now) noexcept
 {
@@ -18,7 +18,7 @@ platform::PlatformStatus AnalogAutoPolicy::markBootComplete(
     return {};
 }
 
-// uses-cert: stamp GOLD 03DB-3DC7-8467-BAFB
+// uses-cert: stamp GOLD 5D97-E47E-CE50-D59F
 bool AnalogAutoPolicy::mayAutoEnable(core::Instant<core::ms> now) const
 {
     return parts_.resume == ResumeRule::Resume
@@ -26,7 +26,7 @@ bool AnalogAutoPolicy::mayAutoEnable(core::Instant<core::ms> now) const
         && mayAlarmEnable(now);
 }
 
-// uses-cert: stamp GOLD 1E51-3B01-290E-E054
+// uses-cert: stamp GOLD DBB2-53EF-F5E3-6F4A
 bool AnalogAutoPolicy::mayAlarmEnable(core::Instant<core::ms> now) const
 {
     // The delay comes first: during the boot the preference is not read.
@@ -36,7 +36,7 @@ bool AnalogAutoPolicy::mayAlarmEnable(core::Instant<core::ms> now) const
         && parts_.guard == boot::GuardAction::ContinueBoot;
 }
 
-// uses-cert: stamp GOLD 9E58-906F-3BA1-4ED5
+// uses-cert: stamp GOLD D671-2736-87D9-F0F6
 bool AnalogAutoPolicy::delayElapsed(core::Instant<core::ms> now) const noexcept
 {
     return marked_ && now - mark_.load() >= kAnalogAutoDelay;

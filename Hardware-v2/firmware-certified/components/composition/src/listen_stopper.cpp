@@ -1,18 +1,18 @@
-// uses-cert: stamp-file GOLD C867-64B1-A978-FFC4
+// uses-cert: stamp-file GOLD 791D-D4B6-9889-E42F
 /// @file
 /// The stop of a person.
 #include "composition/listen_stopper.hpp"
 
 namespace composition {
 
-// uses-cert: stamp GOLD 17E2-7897-68E6-C91A
+// uses-cert: stamp GOLD 3A50-4039-32B7-05D9
 ListenStopper::ListenStopper(const StopPorts& ports) noexcept
     : ports_{ports}
 {
 }
 
 std::expected<api::ListenStopped, platform::PlatformError>
-// uses-cert: stamp GOLD 768F-E998-9AEA-FC08
+// uses-cert: stamp GOLD 02C1-BC6B-15C3-7001
 ListenStopper::stop(commands::Channel channel, core::Instant<core::ms> now)
 {
     if (!ports_.dispatcher.token(commands::CommandId::AnalogOff, channel)) {

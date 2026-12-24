@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6AC5-A1C6-F1CE-4AE9
+// uses-cert: stamp-file GOLD B6ED-1B26-3319-0FC0
 /// @file
 /// The diag check of the DSP, answered from the published status.
 #pragma once
@@ -22,7 +22,7 @@ namespace dsp_ports {
 /// the chip is lent. That reading carries the instant of the status, which
 /// the DSP task publishes at every period: the registry finds the pass of a
 /// stalled task stale. Any task may ask: the bus is never used.
-// uses-cert: stamp GOLD F7C1-21A1-35C0-BF28
+// uses-cert: stamp GOLD F989-A4C1-415B-2138
 class DspDiagCheck final : public diag::IDiagCheck {
 public:
     /// Both must outlive the object.

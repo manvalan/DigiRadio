@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DC22-B0F8-7B99-039C
+// uses-cert: stamp-file GOLD 40C8-1D76-383F-B904
 /// @file
 /// Limits of the health sections and the names they cannot take.
 #pragma once

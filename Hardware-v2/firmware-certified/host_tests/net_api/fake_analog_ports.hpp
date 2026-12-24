@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A616-AB83-3F42-965E
+// uses-cert: stamp-file GOLD 4D01-81D4-A72A-A081
 /// @file
 /// Fakes of the dispatcher's analog ports and of the clock.
 #pragma once
@@ -14,14 +14,14 @@
 namespace api_test {
 
 /// A clock that reads what the test set.
-// uses-cert: stamp GOLD 3E97-14BD-3F55-8F12
+// uses-cert: stamp GOLD 5E4A-FBCA-3D45-5A44
 class FakeClock final : public core::IMonotonicClock {
 public:
     /// Reading answered.
     std::uint32_t uptimeMs = 0;
 
     /// The set reading.
-    // uses-cert: stamp GOLD 4466-9303-92FB-D122
+    // uses-cert: stamp GOLD A046-850D-AED5-C036
     [[nodiscard]] core::Instant<core::ms> now() const override
     {
         return core::Instant<core::ms>{core::Delay<core::ms>{uptimeMs}};
@@ -29,7 +29,7 @@ public:
 };
 
 /// What a switch of the analog domain was asked.
-// uses-cert: stamp GOLD 99B4-15C9-8C76-C8D5
+// uses-cert: stamp GOLD 96D8-1E13-F113-B75D
 struct AnalogCalls {
     /// Power-on commands.
     std::size_t ons = 0;
@@ -42,7 +42,7 @@ struct AnalogCalls {
 };
 
 /// A control that answers success, or the failure when one is set.
-// uses-cert: stamp GOLD 2E17-EF59-5B3A-12E5
+// uses-cert: stamp GOLD 6BF2-E23C-DFA4-B965
 class FakeAnalogSwitch final : public power::IAnalogControl {
 public:
     /// Failure every command answers, when set.
@@ -51,7 +51,7 @@ public:
     AnalogCalls calls;
 
     /// Notes a power-on.
-    // uses-cert: stamp GOLD 5E9B-3D65-F96A-8A9F
+    // uses-cert: stamp GOLD 9825-CEE9-7DE9-C087
     [[nodiscard]] platform::PlatformStatus turnOn(
         const platform::ExplicitCommand& command,
         core::Instant<core::ms> now) override
@@ -64,7 +64,7 @@ public:
     }
 
     /// Notes a power-off.
-    // uses-cert: stamp GOLD 64C6-AAEA-5B30-2C85
+    // uses-cert: stamp GOLD 290F-E1B8-A030-26A2
     [[nodiscard]] platform::PlatformStatus turnOff(
         const platform::ExplicitCommand& command) override
     {
@@ -74,7 +74,7 @@ public:
     }
 
     /// Not used by the endpoints.
-    // uses-cert: stamp GOLD 920D-2EEA-ABC2-FE4C
+    // uses-cert: stamp GOLD 1BB3-9B41-DB3C-C826
     [[nodiscard]] power::AnalogStatus state(
         core::Instant<core::ms> /*now*/) const override
     {
@@ -84,7 +84,7 @@ public:
 
 private:
     /// The scripted outcome.
-    // uses-cert: stamp GOLD 8751-5224-B8F2-68BB
+    // uses-cert: stamp GOLD 9BA2-43D8-8623-47E8
     [[nodiscard]] platform::PlatformStatus answer() const
     {
         if (failure) {
@@ -95,7 +95,7 @@ private:
 };
 
 /// A preference held in memory that can refuse to be written.
-// uses-cert: stamp GOLD 82F2-1885-FBA5-70CD
+// uses-cert: stamp GOLD 5B25-0BCB-91EC-F98D
 class FakeAutoStore final : public power::IAnalogPreference {
 public:
     /// Failure set() answers, when set.
@@ -106,14 +106,14 @@ public:
     std::size_t writes = 0;
 
     /// The value held.
-    // uses-cert: stamp GOLD 9ECA-8649-C397-1E85
+    // uses-cert: stamp GOLD C61B-091A-8F3F-1A60
     [[nodiscard]] power::AutoPreference current() const override
     {
         return value;
     }
 
     /// Stores the value unless a failure is set.
-    // uses-cert: stamp GOLD B2C2-4B9E-8340-1BA4
+    // uses-cert: stamp GOLD 5928-DA69-D285-9DBE
     [[nodiscard]] platform::PlatformStatus set(
         const platform::ExplicitCommand& /*command*/,
         power::AutoPreference preference) override

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EE12-F9F2-3FC2-B038
+// uses-cert: stamp-file GOLD F569-60B6-9AEE-780F
 /// @file
 /// Rules that let a sample of the time replace the one in use.
 #pragma once
@@ -12,7 +12,7 @@ namespace svc {
 
 /// The sources rank network, DAB, app, retained; a worse one takes over
 /// only when the one in use has been silent for too long.
-// uses-cert: stamp GOLD 4F83-2CA8-C834-9BEC
+// uses-cert: stamp GOLD 5ECD-D4DA-66BF-93D2
 class SyncPolicy {
 public:
     /// Whether the incoming sample replaces the current one, and why not.

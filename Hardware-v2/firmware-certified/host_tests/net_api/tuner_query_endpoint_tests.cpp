@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EF52-04E8-4AA1-75E0
+// uses-cert: stamp-file GOLD 7679-9B22-EDA8-275F
 /// @file
 /// GET /api/tuner/status and GET /api/tuner/services.
 
@@ -16,7 +16,7 @@ using api_test::requestOf;
 using boot::HttpMethod;
 
 /// The fakes and the two endpoints over them.
-// uses-cert: stamp GOLD 56E1-B905-4E56-BF6D
+// uses-cert: stamp GOLD 77E5-F976-7CCC-BD95
 class TunerQueryEndpointTest : public ::testing::Test {
 protected:
     api_test::FakeTunerControl tuner;
@@ -26,7 +26,7 @@ protected:
 };
 
 /// The status is the JSON of the codec, read once and changing nothing.
-// uses-cert: stamp GOLD A0F1-2712-C262-6630
+// uses-cert: stamp GOLD F06C-E9F6-0FE1-DF55
 TEST_F(TunerQueryEndpointTest, StatusAnswersTheStateOfThePort)
 {
     tuner.view.booted = true;
@@ -42,7 +42,7 @@ TEST_F(TunerQueryEndpointTest, StatusAnswersTheStateOfThePort)
 }
 
 /// The services are the list of the port, read once and changing nothing.
-// uses-cert: stamp GOLD 7A6F-35BA-0935-22A3
+// uses-cert: stamp GOLD 7F5A-63CB-1671-57A8
 TEST_F(TunerQueryEndpointTest, ServicesAnswersTheListOfThePort)
 {
     tuner.list = {{api_test::kListedService, api_test::kListedComponent,
@@ -58,7 +58,7 @@ TEST_F(TunerQueryEndpointTest, ServicesAnswersTheListOfThePort)
 }
 
 /// Every failure of the port has its row, for both queries.
-// uses-cert: stamp GOLD 8F8B-EEE2-31AE-8D16
+// uses-cert: stamp GOLD 6FC8-B909-D201-267A
 TEST_F(TunerQueryEndpointTest, EveryPortFailureIsAnswered)
 {
     for (const api::PortFailure failure : api_test::kAllFailures) {
@@ -73,7 +73,7 @@ TEST_F(TunerQueryEndpointTest, EveryPortFailureIsAnswered)
 }
 
 /// Only GET is served.
-// uses-cert: stamp GOLD 46B6-0E00-987E-7A5A
+// uses-cert: stamp GOLD A3A5-71DD-F820-7CAE
 TEST_F(TunerQueryEndpointTest, OtherMethodsAreNotServed)
 {
     for (const HttpMethod method : {HttpMethod::Post, HttpMethod::Put}) {
@@ -84,7 +84,7 @@ TEST_F(TunerQueryEndpointTest, OtherMethodsAreNotServed)
 }
 
 /// A refused command never reaches the port.
-// uses-cert: stamp GOLD E454-808B-25DE-125E
+// uses-cert: stamp GOLD 8A95-AE64-5FFC-66E8
 TEST_F(TunerQueryEndpointTest, DeniedCommandDoesNotReachThePort)
 {
     gate.answer = commands::Verdict::Denied;

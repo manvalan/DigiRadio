@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F6BB-C674-ACE8-3D83
+// uses-cert: stamp-file GOLD 421C-9C4C-22BE-E4B1
 /// @file
 /// Where a register sits inside the bytes of one write.
 #pragma once

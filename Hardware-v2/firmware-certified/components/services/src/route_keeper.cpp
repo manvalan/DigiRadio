@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4B51-4100-2F2A-C553
+// uses-cert: stamp-file GOLD 9D42-7593-E729-B8A4
 /// @file
 /// Which source is really connected to the output.
 
@@ -9,7 +9,7 @@ namespace svc {
 namespace {
 
 /// True for the two bands of the radio.
-// uses-cert: stamp GOLD 28CE-DB87-F202-8154
+// uses-cert: stamp GOLD C4FF-831D-4FEB-4620
 bool isRadio(AudioSource source)
 {
     return source == AudioSource::Fm || source == AudioSource::Dab;
@@ -17,7 +17,7 @@ bool isRadio(AudioSource source)
 
 }  // namespace
 
-// uses-cert: stamp GOLD E99D-59F0-8865-E8C0
+// uses-cert: stamp GOLD 328F-FF4F-5B6E-F875
 RouteKeeper::RouteKeeper(ISourceRoute& route, ISourceProfile& profile,
                          AudioSource initial)
     : route_(route),
@@ -27,13 +27,13 @@ RouteKeeper::RouteKeeper(ISourceRoute& route, ISourceProfile& profile,
 {
 }
 
-// uses-cert: stamp GOLD DE80-EE82-E8B4-B025
+// uses-cert: stamp GOLD C907-DB7E-3D52-683F
 bool RouteKeeper::holds(AudioSource source) const noexcept
 {
     return state_ == RouteState::Routed && source == current_;
 }
 
-// uses-cert: stamp GOLD 4ADB-0E2F-2FA0-3D56
+// uses-cert: stamp GOLD EFEC-8C30-8857-4D59
 void RouteKeeper::suspend() noexcept
 {
     if (state_ == RouteState::Routed ||
@@ -42,7 +42,7 @@ void RouteKeeper::suspend() noexcept
     }
 }
 
-// uses-cert: stamp GOLD 9A08-89F9-96C3-5400
+// uses-cert: stamp GOLD 33B1-DCBA-810D-C2DF
 std::expected<void, SourceError> RouteKeeper::route(AudioSource target)
 {
     if (!route_.route(target)) {
@@ -56,7 +56,7 @@ std::expected<void, SourceError> RouteKeeper::route(AudioSource target)
     return shape();
 }
 
-// uses-cert: stamp GOLD 2554-61AD-8BAF-7228
+// uses-cert: stamp GOLD 7A5A-ECD0-B809-CBE6
 std::expected<void, SourceError> RouteKeeper::shape()
 {
     if (!profile_.apply(current_)) {
@@ -67,7 +67,7 @@ std::expected<void, SourceError> RouteKeeper::shape()
     return {};
 }
 
-// uses-cert: stamp GOLD 51A6-27ED-D59F-CC4A
+// uses-cert: stamp GOLD 1F4D-C7EA-525D-C89D
 void RouteKeeper::restore()
 {
     const bool shaped = state_ == RouteState::Routed;

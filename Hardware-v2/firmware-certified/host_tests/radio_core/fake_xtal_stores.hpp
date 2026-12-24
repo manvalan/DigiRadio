@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8307-6317-48CA-09A4
+// uses-cert: stamp-file GOLD 16FB-6D1F-10AD-A29A
 /// @file
 /// The two crystal records in memory.
 #pragma once
@@ -10,7 +10,7 @@
 namespace radio_test {
 
 /// The NVS record.
-// uses-cert: stamp GOLD C3AA-A59D-832E-7C8B
+// uses-cert: stamp GOLD 1F9F-33FD-BEE8-8E51
 class FakeXtalStore final : public radio::IXtalStore {
 public:
     /// What the next read returns.
@@ -22,14 +22,14 @@ public:
     std::optional<radio::XtalError> saveError;
 
     /// See the interface.
-    // uses-cert: stamp GOLD 324D-301C-6BA4-569C
+    // uses-cert: stamp GOLD 311B-7DED-05E1-36D9
     [[nodiscard]] radio::RecordRead read() const noexcept override
     {
         return held;
     }
 
     /// See the interface.
-    // uses-cert: stamp GOLD E22F-8558-C9D9-CCD5
+    // uses-cert: stamp GOLD CDD8-6B67-6EE0-B780
     [[nodiscard]] std::expected<void, radio::XtalError> save(
         const radio::PowerUpParams& params) noexcept override
     {
@@ -43,7 +43,7 @@ public:
 };
 
 /// The EEPROM record.
-// uses-cert: stamp GOLD 12D2-6928-0885-910D
+// uses-cert: stamp GOLD A322-C5F5-ABCE-EA99
 class FakeLegacyXtal final : public radio::ILegacyXtalRecord {
 public:
     /// What the next read returns.
@@ -51,7 +51,7 @@ public:
         radio::RecordRead::failed(radio::RecordState::Absent);
 
     /// See the interface.
-    // uses-cert: stamp GOLD 39AB-DB75-0AC1-5E52
+    // uses-cert: stamp GOLD 3123-9BA8-BE5F-0BAA
     [[nodiscard]] radio::RecordRead read() const noexcept override
     {
         return held;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2F27-AE54-0855-66D5
+// uses-cert: stamp-file GOLD 1249-F75D-ADA2-0F4A
 /// @file
 /// The Bluetooth commands: gate, body, one call of the port, answer.
 #include "api/bluetooth_command_endpoints.hpp"
@@ -18,7 +18,7 @@ constexpr Route kCommandRoute{boot::HttpMethod::Post,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 9DBA-1FFC-F023-BE9C
+// uses-cert: stamp GOLD C66B-E9B2-5C18-2B28
 boot::HttpResponse BtActionEndpoint::handle(const boot::HttpRequest& request)
 {
     if (const auto refusal = refusalOf(request, kCommandRoute, gate_)) {
@@ -27,7 +27,7 @@ boot::HttpResponse BtActionEndpoint::handle(const boot::HttpRequest& request)
     return run();
 }
 
-// uses-cert: stamp GOLD E444-BAA7-4611-44B0
+// uses-cert: stamp GOLD AD6B-7B78-AAAE-0FD6
 boot::HttpResponse BtActionEndpoint::run()
 {
     if (action_ == BtAction::Pair) {
@@ -42,7 +42,7 @@ boot::HttpResponse BtActionEndpoint::run()
                                    tokens::kOk);
 }
 
-// uses-cert: stamp GOLD 6750-023B-8600-64ED
+// uses-cert: stamp GOLD 5FA8-3B48-EFE8-ECA7
 boot::HttpResponse AutoReconnectEndpoint::handle(
     const boot::HttpRequest& request)
 {

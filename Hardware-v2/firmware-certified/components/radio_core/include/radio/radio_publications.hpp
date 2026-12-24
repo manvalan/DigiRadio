@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2040-5EB8-3069-014E
+// uses-cert: stamp-file GOLD DBF9-C76D-7ED1-9265
 /// @file
 /// What the radio task read and other tasks may show.
 #pragma once
@@ -12,7 +12,7 @@
 namespace radio {
 
 /// The lists and texts of the station. About 3 KB.
-// uses-cert: stamp GOLD 4494-9A50-8C2A-5F6E
+// uses-cert: stamp GOLD 7CAF-A765-A2BF-7439
 struct RadioPublications {
     /// The DAB services read since the last tune.
     std::optional<ServiceList> services{};

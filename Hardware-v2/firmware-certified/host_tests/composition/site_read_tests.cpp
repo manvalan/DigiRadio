@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D5CA-C38E-8E60-065D
+// uses-cert: stamp-file GOLD E7C7-B5D3-10A7-2449
 /// @file
 /// The read of the release site as a background job: its cell, its schedule
 /// and the periodic work that submits it.
@@ -24,13 +24,13 @@ using composition_test::listedDigest;
 const core::Instant<core::ms> kStart{composition_test::kFirstTurn};
 
 /// A job whose site answers with a manifest listing the given digest.
-// uses-cert: stamp GOLD A607-3C72-9E94-0247
+// uses-cert: stamp GOLD FAFB-8094-2C59-1AE6
 void listIn(JobRig& rig, std::string_view hex)
 {
     rig.site.body = composition_test::manifestApproving(hex);
 }
 
-// uses-cert: stamp GOLD FED5-8FF8-BB1F-8C48
+// uses-cert: stamp GOLD F575-9D62-4AC1-2CB2
 TEST(SiteReadJob, NothingIsApprovedBeforeTheReadAndNothingIsAsked)
 {
     JobRig rig;
@@ -41,7 +41,7 @@ TEST(SiteReadJob, NothingIsApprovedBeforeTheReadAndNothingIsAsked)
     EXPECT_EQ(rig.site.asked.times, 0);
 }
 
-// uses-cert: stamp GOLD E735-581B-3A19-5956
+// uses-cert: stamp GOLD CF08-9D45-0DE6-E340
 TEST(SiteReadJob, AListedImageIsApprovedAndOnlyThatOne)
 {
     JobRig rig;
@@ -55,7 +55,7 @@ TEST(SiteReadJob, AListedImageIsApprovedAndOnlyThatOne)
               ApprovalVerdict::Withheld);
 }
 
-// uses-cert: stamp GOLD 25B6-D348-5A33-BEA2
+// uses-cert: stamp GOLD 4E9B-18BC-D8E2-5B45
 TEST(SiteReadJob, AnImageNotListedIsReadOnce)
 {
     JobRig rig;
@@ -69,7 +69,7 @@ TEST(SiteReadJob, AnImageNotListedIsReadOnce)
     EXPECT_EQ(rig.site.asked.times, 1);
 }
 
-// uses-cert: stamp GOLD 4897-7CEC-A0E9-66C5
+// uses-cert: stamp GOLD CAF5-C351-BF63-003B
 TEST(SiteReadJob, ABadManifestIsReadOnce)
 {
     JobRig rig;
@@ -82,7 +82,7 @@ TEST(SiteReadJob, ABadManifestIsReadOnce)
     EXPECT_EQ(rig.site.asked.times, 1);
 }
 
-// uses-cert: stamp GOLD 3DC9-AE9F-8EA6-74D6
+// uses-cert: stamp GOLD 9742-B21C-166F-7421
 TEST(SiteReadJob, AnUnreachableSiteIsReadAgain)
 {
     JobRig rig;
@@ -98,7 +98,7 @@ TEST(SiteReadJob, AnUnreachableSiteIsReadAgain)
     EXPECT_EQ(rig.site.asked.times, 2);
 }
 
-// uses-cert: stamp GOLD 8A09-35AD-5D46-C59A
+// uses-cert: stamp GOLD DDEA-B5C2-F626-2138
 TEST(SiteReadJob, ADigestThatCanNotBeReadAsksNothing)
 {
     JobRig rig;
@@ -112,7 +112,7 @@ TEST(SiteReadJob, ADigestThatCanNotBeReadAsksNothing)
 
 /// The running image does not change during a boot, so the digest of the
 /// first read is the one asked about again: a whole image is hashed once.
-// uses-cert: stamp GOLD 9F35-F1EC-0495-BEEE
+// uses-cert: stamp GOLD 9F79-555B-8CC8-D54E
 TEST(SiteReadJob, TheDigestOfTheFirstReadIsKept)
 {
     JobRig rig;
@@ -128,7 +128,7 @@ TEST(SiteReadJob, TheDigestOfTheFirstReadIsKept)
     EXPECT_EQ(rig.job.approvalOf(listedDigest()), ApprovalVerdict::Approved);
 }
 
-// uses-cert: stamp GOLD 2B58-38DB-78A9-6CB2
+// uses-cert: stamp GOLD B9C5-28A4-D795-479D
 TEST(SiteReadJob, ADigestThatCanNotBeReadIsReadAgain)
 {
     JobRig rig;
@@ -142,7 +142,7 @@ TEST(SiteReadJob, ADigestThatCanNotBeReadIsReadAgain)
     EXPECT_EQ(rig.job.outcome(), SiteApprovalOutcome::Approved);
 }
 
-// uses-cert: stamp GOLD 97F9-446C-AC20-EC96
+// uses-cert: stamp GOLD A551-E064-5768-6BD6
 TEST(SiteReadJob, TheCellIsReadWhileTheJobRuns)
 {
     JobRig rig;
@@ -159,7 +159,7 @@ TEST(SiteReadJob, TheCellIsReadWhileTheJobRuns)
     EXPECT_EQ(rig.job.approvalOf(listedDigest()), ApprovalVerdict::Approved);
 }
 
-// uses-cert: stamp GOLD 5894-F113-3184-B0EE
+// uses-cert: stamp GOLD EAF5-DEB0-A8A6-F77D
 TEST(SiteReadSchedule, TheFirstTurnSubmits)
 {
     const composition::SiteReadSchedule schedule;
@@ -168,7 +168,7 @@ TEST(SiteReadSchedule, TheFirstTurnSubmits)
               SiteReadTurn::Submit);
 }
 
-// uses-cert: stamp GOLD A28D-090F-EAB0-318B
+// uses-cert: stamp GOLD 4C0B-3C1F-B3CE-D833
 TEST(SiteReadSchedule, ADefinitiveOutcomeEndsTheReads)
 {
     const composition::SiteReadSchedule schedule;
@@ -181,7 +181,7 @@ TEST(SiteReadSchedule, ADefinitiveOutcomeEndsTheReads)
     }
 }
 
-// uses-cert: stamp GOLD 1DB6-26AD-71C6-05ED
+// uses-cert: stamp GOLD DC57-5AD6-D9DE-19DE
 TEST(SiteReadSchedule, AnUnreachableSiteWaitsLongerThenEveryQuarter)
 {
     composition::SiteReadSchedule schedule;
@@ -200,7 +200,7 @@ TEST(SiteReadSchedule, AnUnreachableSiteWaitsLongerThenEveryQuarter)
 }
 
 /// The periodic work over the fakes.
-// uses-cert: stamp GOLD EB56-A151-F6BF-FA55
+// uses-cert: stamp GOLD B62E-BEFA-6974-B4C4
 class SiteReadPeriodicTest : public ::testing::Test {
 protected:
     JobRig rig;
@@ -210,7 +210,7 @@ protected:
     composition::SiteReadPeriodic work{{image, station, slot, rig.job}};
 };
 
-// uses-cert: stamp GOLD 6AEC-9CC8-5DB4-5B11
+// uses-cert: stamp GOLD 82E1-8294-B95B-88A3
 TEST_F(SiteReadPeriodicTest, AConfirmedImageAsksNothing)
 {
     image.state = boot::BootImageState::Valid;
@@ -220,7 +220,7 @@ TEST_F(SiteReadPeriodicTest, AConfirmedImageAsksNothing)
     EXPECT_EQ(slot.taken, 0);
 }
 
-// uses-cert: stamp GOLD 69ED-62D0-5447-0233
+// uses-cert: stamp GOLD B0C0-65F0-D9B2-0F43
 TEST_F(SiteReadPeriodicTest, NothingIsSubmittedBeforeTheNetworkIsUp)
 {
     station.address.clear();
@@ -233,7 +233,7 @@ TEST_F(SiteReadPeriodicTest, NothingIsSubmittedBeforeTheNetworkIsUp)
     EXPECT_EQ(slot.taken, 1);
 }
 
-// uses-cert: stamp GOLD FEBC-6BAB-886E-AEC0
+// uses-cert: stamp GOLD 3261-F27A-0F16-CCFB
 TEST_F(SiteReadPeriodicTest, ABusyWorkerIsAskedAgainAtTheNextTurn)
 {
     slot.answer = std::unexpected(api::PortFailure::Busy);
@@ -245,7 +245,7 @@ TEST_F(SiteReadPeriodicTest, ABusyWorkerIsAskedAgainAtTheNextTurn)
     EXPECT_EQ(slot.taken, 1);
 }
 
-// uses-cert: stamp GOLD 174E-49CA-8DBA-4761
+// uses-cert: stamp GOLD 6A21-8394-2F98-51E4
 TEST_F(SiteReadPeriodicTest, TheNextReadComesAfterTheFirstWait)
 {
     rig.site.failure = api::SiteFetchError::Unreachable;

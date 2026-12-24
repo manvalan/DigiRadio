@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8C16-E3FA-BBDB-B9A7
+// uses-cert: stamp-file GOLD 8B3F-FB08-E3BB-0303
 /// @file
 /// Tests of the servers of the time and of what the client is given.
 #include <gtest/gtest.h>
@@ -9,7 +9,7 @@
 
 namespace {
 
-// uses-cert: stamp GOLD CDF3-F115-0A93-0164
+// uses-cert: stamp GOLD D835-0890-AEA9-AFB3
 TEST(SntpSettings, PrefersTheDhcpServerAndHasTheTwoInrimServers)
 {
     const auto settings = svc_shell::defaultSntpSettings();
@@ -19,7 +19,7 @@ TEST(SntpSettings, PrefersTheDhcpServerAndHasTheTwoInrimServers)
     EXPECT_EQ(settings->fixed.back().text(), "ntp2.inrim.it");
 }
 
-// uses-cert: stamp GOLD A3F2-5C99-1894-B5CA
+// uses-cert: stamp GOLD 696F-880A-7635-C874
 TEST(SntpPlan, LeavesTheFirstPlaceToTheDhcpServer)
 {
     const auto settings = svc_shell::defaultSntpSettings();

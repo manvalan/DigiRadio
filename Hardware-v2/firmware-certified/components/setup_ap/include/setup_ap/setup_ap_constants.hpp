@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 91DE-173A-2F40-F14D
+// uses-cert: stamp-file GOLD 5B48-EC45-ADAD-E983
 /// @file
 /// Values of the access point of the production firmware.
 #pragma once

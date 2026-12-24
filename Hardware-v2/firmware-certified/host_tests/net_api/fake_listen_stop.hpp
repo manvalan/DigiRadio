@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 93E0-2E20-FF65-48F6
+// uses-cert: stamp-file GOLD FEE7-F611-D04D-BCAA
 /// @file
 /// A fake of the stop of a person, for the tests of the stop routes.
 #pragma once
@@ -11,7 +11,7 @@
 namespace api_test {
 
 /// One stop asked of the fake stopper.
-// uses-cert: stamp GOLD 30F5-7F30-5CFF-762A
+// uses-cert: stamp GOLD 547E-9077-C14E-DB19
 struct StopCall {
     /// The channel it came from.
     commands::Channel channel;
@@ -20,11 +20,11 @@ struct StopCall {
 };
 
 /// A stopper that answers what the test sets and records the calls.
-// uses-cert: stamp GOLD E2B3-F595-D1CD-B5FD
+// uses-cert: stamp GOLD FD02-2619-631D-4944
 class FakeListenStop final : public api::IListenStop {
 public:
     /// The chosen answer, noting the channel and the time.
-    // uses-cert: stamp GOLD CF7A-3F03-8F6F-1D37
+    // uses-cert: stamp GOLD 554C-F366-32D7-B5B5
     std::expected<api::ListenStopped, platform::PlatformError> stop(
         commands::Channel channel, core::Instant<core::ms> now) override
     {
@@ -41,7 +41,7 @@ public:
 private:
     /// The scripted outcome.
     [[nodiscard]] std::expected<api::ListenStopped, platform::PlatformError>
-    // uses-cert: stamp GOLD C6F0-FFB0-9810-607E
+    // uses-cert: stamp GOLD EC11-25CD-2370-6176
     scripted() const
     {
         return answer;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F47E-4EF9-D06E-C1A8
+// uses-cert: stamp-file GOLD 060E-0CD0-9BA4-44C4
 /// @file
 /// Commands on the parametric EQ of the running program.
 
@@ -10,7 +10,7 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD 48A2-B920-B6FB-39D5
+// uses-cert: stamp GOLD 6920-B15D-2484-4808
 std::expected<void, DspError> EqWriter::setBand(
     EqStage stage, const EqBandSetting& setting)
 {
@@ -27,7 +27,7 @@ std::expected<void, DspError> EqWriter::setBand(
         });
 }
 
-// uses-cert: stamp GOLD 2501-53FC-4443-ECFE
+// uses-cert: stamp GOLD 2B52-0273-C160-4991
 std::expected<void, DspError> EqWriter::restoreBand(EqStage stage)
 {
     return stages_.write(stage, kEqStageDefaults[stage.index()]);

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9FE8-758B-F65E-3DF2
+// uses-cert: stamp-file GOLD 7C01-D2B9-F70B-10EB
 /// @file
 /// Port to the saved stations, used by the parts that show and change them.
 #pragma once
@@ -27,7 +27,7 @@ enum class StationListCondition : std::uint8_t {
 enum class StationLoadError : std::uint8_t { ReadFailed, Corrupt };
 
 /// Loading of the saved list, and whether it succeeded.
-// uses-cert: stamp GOLD 646A-8C3C-AB86-AB1E
+// uses-cert: stamp GOLD 6870-C531-E482-A610
 class IStationLoad {
 public:
     /// Lets the concrete loader release its resources.
@@ -41,7 +41,7 @@ public:
 };
 
 /// The saved stations. A change that returns success is durable.
-// uses-cert: stamp GOLD 9C14-8F8E-72D9-8D97
+// uses-cert: stamp GOLD 030D-D30A-A8C5-0CD3
 class IStationStore {
 public:
     /// Lets the concrete store release its resources.
@@ -69,7 +69,7 @@ public:
 };
 
 /// Proof that the reset of the station list was asked for on purpose.
-// uses-cert: stamp GOLD 33B9-4D4E-5E91-AC0B
+// uses-cert: stamp GOLD 314C-7008-A0C3-B99D
 class ResetConfirmation {
 public:
     /// A confirmation when the text is kStationsResetConfirmation, or
@@ -83,7 +83,7 @@ private:
 
 /// The explicit reset of a saved list that cannot be read, kept apart from
 /// IStationStore so that only the parts allowed to reset see it.
-// uses-cert: stamp GOLD E100-DAC4-5584-6271
+// uses-cert: stamp GOLD 49FE-ACFC-32FB-79D2
 class IStationReset {
 public:
     /// Lets the concrete store release its resources.

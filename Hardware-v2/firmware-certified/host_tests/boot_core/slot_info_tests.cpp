@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 860A-39D3-2FCF-1568
+// uses-cert: stamp-file GOLD D410-0DCE-AB32-59AE
 /// @file
 /// Host tests of the description of one OTA slot.
 
@@ -23,7 +23,7 @@ constexpr std::uint8_t kMissingSlot = boot::kOtaSlotCount;
 
 }  // namespace
 
-// uses-cert: stamp GOLD E1E2-A68D-D514-B907
+// uses-cert: stamp GOLD 78F1-8A39-CFDE-A499
 TEST(SlotInfo, FirstAndLastExistingSlotAreAccepted)
 {
     EXPECT_TRUE(boot::SlotInfo::create(boot::SlotNumber{kFirstSlot},
@@ -36,7 +36,7 @@ TEST(SlotInfo, FirstAndLastExistingSlotAreAccepted)
                     .has_value());
 }
 
-// uses-cert: stamp GOLD 0F8A-D1E4-FA9B-41B5
+// uses-cert: stamp GOLD 2D41-5AAD-BD1D-7FEE
 TEST(SlotInfo, IndexOutsideTheSlotsIsRefused)
 {
     const auto made = boot::SlotInfo::create(
@@ -46,7 +46,7 @@ TEST(SlotInfo, IndexOutsideTheSlotsIsRefused)
     EXPECT_EQ(made.error(), boot::SlotError::IndexOutOfRange);
 }
 
-// uses-cert: stamp GOLD 9555-6445-D13C-AFE1
+// uses-cert: stamp GOLD BF32-AD45-1903-FA9D
 TEST(SlotInfo, KeepsIndexContentAndRunningState)
 {
     const auto made = boot::SlotInfo::create(boot::SlotNumber{kSecondSlot},
@@ -58,7 +58,7 @@ TEST(SlotInfo, KeepsIndexContentAndRunningState)
     EXPECT_TRUE(made->isRunning());
 }
 
-// uses-cert: stamp GOLD F01B-BB6D-FD1B-7EED
+// uses-cert: stamp GOLD B789-F377-6583-AEDF
 TEST(SlotInfo, SlotNotRunningReportsSo)
 {
     const auto made = boot::SlotInfo::create(boot::SlotNumber{kFirstSlot},

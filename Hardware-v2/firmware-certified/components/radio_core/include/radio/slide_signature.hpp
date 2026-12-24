@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 83FD-1733-1D5D-1515
+// uses-cert: stamp-file GOLD 97EC-7049-F1AB-2D48
 /// @file
 /// Whether the bytes of a picture are of the format its header says.
 #pragma once

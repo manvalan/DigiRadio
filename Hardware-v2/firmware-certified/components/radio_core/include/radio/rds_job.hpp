@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7FFB-880A-3F57-9670
+// uses-cert: stamp-file GOLD 1E97-C082-06EA-DBF0
 /// @file
 /// The periodic read of the RDS of the FM station.
 #pragma once
@@ -10,7 +10,7 @@ namespace radio {
 
 /// Empties the RDS FIFO while the chip runs FM and publishes what it says;
 /// no byte on the bus otherwise.
-// uses-cert: stamp GOLD 095A-8CB5-FBC0-A267
+// uses-cert: stamp GOLD 4679-D67E-E42C-3678
 class RdsJob final : public IFollowingWork {
 public:
     /// The box must outlive the job.

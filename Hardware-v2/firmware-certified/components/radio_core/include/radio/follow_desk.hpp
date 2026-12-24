@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EC26-F7A0-F586-BDEA
+// uses-cert: stamp-file GOLD 1BE6-891E-A9A8-830B
 /// @file
 /// The only things service following may do to the chip.
 #pragma once
@@ -21,7 +21,7 @@
 namespace radio {
 
 /// The steps of following, on the radio task only.
-// uses-cert: stamp GOLD 6C46-724C-AA7D-AE5A
+// uses-cert: stamp GOLD 31F7-CDBB-8AF7-BF41
 class FollowDesk {
 public:
     /// All must outlive the desk.
@@ -68,7 +68,7 @@ private:
 
 /// Ends a search that runs, giving its origin back.
 template <typename Hunt>
-// uses-cert: stamp GOLD 9FA6-A302-201A-7CFF
+// uses-cert: stamp GOLD 14E0-63D0-CCAF-0505
 void endHunt(std::optional<Hunt>& hunt, FollowDesk& desk)
 {
     if (hunt) {

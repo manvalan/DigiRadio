@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F842-834B-52EE-31B5
+// uses-cert: stamp-file GOLD 2A82-719F-219B-6615
 /// @file
 /// Limits used by the tests of the JSON recogniser.
 #pragma once

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0AA3-C890-89C0-D607
+// uses-cert: stamp-file GOLD 61E7-4FFB-319B-C3C5
 /// @file
 /// Fields of a stored station, found by name.
 
@@ -18,13 +18,13 @@
 
 namespace svc {
 
-// uses-cert: stamp GOLD A405-C29A-93B3-FD89
+// uses-cert: stamp GOLD 250E-9D86-3ECE-73EC
 LegacyStationJson::LegacyStationJson(std::string_view object) noexcept
     : object_(object)
 {
 }
 
-// uses-cert: stamp GOLD DBD4-8017-E565-2A00
+// uses-cert: stamp GOLD 1A7E-E6FB-6F48-B7E3
 std::string_view LegacyStationJson::valueOf(
     std::string_view field) const noexcept
 {
@@ -37,7 +37,7 @@ std::string_view LegacyStationJson::valueOf(
         std::min(rest.find_first_not_of(kLegacySpaces), rest.size()));
 }
 
-// uses-cert: stamp GOLD 0E0C-BA8B-C6E7-20A1
+// uses-cert: stamp GOLD 18D4-8E4D-993D-624B
 std::optional<std::string> LegacyStationJson::text(
     std::string_view field) const
 {
@@ -52,7 +52,7 @@ std::optional<std::string> LegacyStationJson::text(
     return unescapeLegacyText(value.substr(1, end - 1));
 }
 
-// uses-cert: stamp GOLD 44C3-4DEF-1FB8-B48B
+// uses-cert: stamp GOLD FE5E-3295-31C8-50B6
 std::optional<std::uint32_t> LegacyStationJson::number(
     std::string_view field) const noexcept
 {

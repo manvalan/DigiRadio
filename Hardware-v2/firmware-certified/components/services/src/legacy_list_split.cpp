@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7D88-11FE-A835-413E
+// uses-cert: stamp-file GOLD DBD1-EC8D-B22E-4CEB
 /// @file
 /// Structure of the legacy list. Objects are delimited by counting braces,
 /// as the legacy firmware did.
@@ -18,7 +18,7 @@ namespace svc {
 
 namespace {
 
-// uses-cert: stamp GOLD D0C2-3714-A51A-8F18
+// uses-cert: stamp GOLD CEE9-741B-28B5-F361
 std::string_view withoutSpaces(std::string_view text) noexcept
 {
     return text.substr(
@@ -27,7 +27,7 @@ std::string_view withoutSpaces(std::string_view text) noexcept
 
 /// What follows the tokens, spaces allowed between them; nothing when the
 /// text does not start with them.
-// uses-cert: stamp GOLD 3973-8A8B-F731-505C
+// uses-cert: stamp GOLD E90A-80A1-1B67-756E
 std::optional<std::string_view> after(
     std::string_view text, std::initializer_list<std::string_view> tokens)
 {
@@ -42,7 +42,7 @@ std::optional<std::string_view> after(
 }
 
 /// Change of brace depth that the character makes.
-// uses-cert: stamp GOLD 2228-E36C-DED9-651F
+// uses-cert: stamp GOLD 5624-7BED-BF6E-3209
 int depthStep(char character) noexcept
 {
     if (character == kLegacyObjectOpen[0]) {
@@ -52,7 +52,7 @@ int depthStep(char character) noexcept
 }
 
 /// Length of the object that starts the text, if it is closed.
-// uses-cert: stamp GOLD B751-B37B-751F-C57D
+// uses-cert: stamp GOLD D1D9-E5B0-BA4D-FFA6
 std::optional<std::size_t> objectLength(std::string_view text) noexcept
 {
     if (!text.starts_with(kLegacyObjectOpen)) {
@@ -70,7 +70,7 @@ std::optional<std::size_t> objectLength(std::string_view text) noexcept
 
 /// Collects the comma-separated objects at the front of the text and returns
 /// what follows them; nothing when one is missing or not closed.
-// uses-cert: stamp GOLD ECA5-621D-73C9-D553
+// uses-cert: stamp GOLD EDF1-BFA3-5E9D-A8A4
 std::optional<std::string_view> takeObjects(
     std::string_view rest, std::vector<std::string_view>& objects)
 {
@@ -90,7 +90,7 @@ std::optional<std::string_view> takeObjects(
 
 }  // namespace
 
-// uses-cert: stamp GOLD A19D-3560-2E83-4509
+// uses-cert: stamp GOLD 02C3-86AF-8F3A-7EF8
 std::optional<std::vector<std::string_view>> splitLegacyList(
     std::string_view json)
 {

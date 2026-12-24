@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6C3B-90A4-73C0-4B1C
+// uses-cert: stamp-file GOLD 23EF-C0F6-0FA2-3784
 /// @file
 /// Start, bounded wait and give-up of a scan.
 
@@ -10,14 +10,14 @@
 
 namespace setup_ap_shell {
 
-// uses-cert: stamp GOLD 47BC-33E8-CF14-2A1C
+// uses-cert: stamp GOLD 5764-6E09-BD21-5419
 RadioScanner::RadioScanner(IEspScanApi& api,
                            boot_shell::ScanTurn& turn) noexcept
     : api_(api), turn_(turn)
 {
 }
 
-// uses-cert: stamp GOLD D7B2-6DBD-45D3-65B7
+// uses-cert: stamp GOLD 39A8-B584-0ADB-73AC
 setup_ap::ScanRecords RadioScanner::scanAll(core::Delay<core::ms> limit)
 {
     const auto number = turn_.tryTake();
@@ -29,7 +29,7 @@ setup_ap::ScanRecords RadioScanner::scanAll(core::Delay<core::ms> limit)
     return records;
 }
 
-// uses-cert: stamp GOLD 8D8D-3649-410D-CAA3
+// uses-cert: stamp GOLD 8241-6788-B0EA-A3E7
 setup_ap::ScanRecords RadioScanner::scanInTurn(
     boot_shell::TurnNumber number, core::Delay<core::ms> limit)
 {

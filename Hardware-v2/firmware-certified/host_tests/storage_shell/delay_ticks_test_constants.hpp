@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 62B4-6990-BD98-6D36
+// uses-cert: stamp-file GOLD C839-74D2-6572-6F92
 /// @file
 /// Rates and waits of the tick rounding tests.
 #pragma once

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9814-B76D-8705-1EF3
+// uses-cert: stamp-file GOLD 4B53-8C1C-B9B2-2E57
 /// @file
 /// Host tests of the Band III channel value.
 
@@ -11,7 +11,7 @@ namespace {
 
 using radio::DabChannel;
 
-// uses-cert: stamp GOLD 9D1D-ACBB-A41A-D14B
+// uses-cert: stamp GOLD 45C7-2A71-B4A5-8764
 TEST(DabChannel, refusesAnIndexPastThePlan)
 {
     const auto channel = DabChannel::fromIndex(radio_test::kPastLastIndex);
@@ -19,7 +19,7 @@ TEST(DabChannel, refusesAnIndexPastThePlan)
     EXPECT_EQ(channel.error(), radio::RadioError::BadArgument);
 }
 
-// uses-cert: stamp GOLD 4EAA-1CAA-3492-747F
+// uses-cert: stamp GOLD 7455-DB04-A601-4876
 TEST(DabChannel, keepsAnIndexOfThePlan)
 {
     const auto channel = DabChannel::fromIndex(radio_test::kLastIndex);
@@ -28,7 +28,7 @@ TEST(DabChannel, keepsAnIndexOfThePlan)
               radio::DabChannelIndex{radio_test::kLastIndex});
 }
 
-// uses-cert: stamp GOLD 8AB4-58A4-89D9-530C
+// uses-cert: stamp GOLD 910F-5A21-096B-50C9
 TEST(DabChannel, knowsItsNameAndFrequency)
 {
     const auto first = DabChannel::fromIndex(radio_test::kFirstIndex);
@@ -44,7 +44,7 @@ TEST(DabChannel, knowsItsNameAndFrequency)
 }  // namespace
 
 /// Two channels are equal when they are the same position.
-// uses-cert: stamp GOLD E355-79AF-A390-EAE7
+// uses-cert: stamp GOLD E081-356C-4EBF-2CA5
 TEST(DabChannel, ComparesByPosition)
 {
     const auto first = DabChannel::fromIndex(radio_test::kFirstIndex);

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7B8A-A251-B1AC-70A6
+// uses-cert: stamp-file GOLD 7EBD-E259-3AA5-05B3
 /// @file
 /// Ports through which samples of the time travel.
 #pragma once
@@ -11,7 +11,7 @@
 namespace svc {
 
 /// Takes samples of the time; it may be called from any task.
-// uses-cert: stamp GOLD 505A-4AA0-2558-09F1
+// uses-cert: stamp GOLD D746-FDFB-8832-AFD3
 class ITimeSink {
 public:
     /// Lets the concrete sink release its resources.
@@ -23,7 +23,7 @@ public:
 };
 
 /// Keeps the last sample of one origin of the time.
-// uses-cert: stamp GOLD 8D62-62E5-F2FB-0666
+// uses-cert: stamp GOLD AF4A-A2AF-C097-984A
 class ITimeSource {
 public:
     /// Lets the concrete source release its resources.

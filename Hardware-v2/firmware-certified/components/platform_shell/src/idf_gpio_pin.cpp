@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 64CB-C53D-7AC4-225B
+// uses-cert: stamp-file GOLD D5AD-6DC1-856C-ADEB
 /// @file
 /// ESP-IDF forwarders of one GPIO pin.
 
@@ -10,7 +10,7 @@
 
 namespace platform_shell {
 
-// uses-cert: stamp GOLD 4CA3-2926-7B55-931F
+// uses-cert: stamp GOLD 9686-3F8C-9385-2ECC
 platform::PlatformStatus IdfGpioPin::setOutput(core::PinLevel level)
 {
     const auto pin = static_cast<gpio_num_t>(gpio_.value());
@@ -30,7 +30,7 @@ platform::PlatformStatus IdfGpioPin::setOutput(core::PinLevel level)
         espCodeOf(gpio_set_direction(pin, GPIO_MODE_INPUT_OUTPUT)));
 }
 
-// uses-cert: stamp GOLD 38C4-8851-B710-BACA
+// uses-cert: stamp GOLD 0DB3-448F-F2CF-119E
 platform::PlatformResult<core::PinLevel> IdfGpioPin::readLevel() const
 {
     const int read =
@@ -38,7 +38,7 @@ platform::PlatformResult<core::PinLevel> IdfGpioPin::readLevel() const
     return read == 0 ? core::PinLevel::Low : core::PinLevel::High;
 }
 
-// uses-cert: stamp GOLD ED99-6417-F405-4BA3
+// uses-cert: stamp GOLD 8F53-1D70-CBFB-E583
 platform::PlatformStatus IdfGpioPin::releaseToHighZ()
 {
     const auto pin = static_cast<gpio_num_t>(gpio_.value());

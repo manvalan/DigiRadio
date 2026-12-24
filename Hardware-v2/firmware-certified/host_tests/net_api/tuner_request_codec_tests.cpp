@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 915D-0493-8750-09B1
+// uses-cert: stamp-file GOLD DC43-B259-6F2A-39F6
 /// @file
 /// Contract tests of the tune, play and seek requests.
 
@@ -12,7 +12,7 @@ namespace {
 using api::ApiError;
 
 /// Why the tune request is refused.
-// uses-cert: stamp GOLD 9F45-E42C-8244-A7DB
+// uses-cert: stamp GOLD 2A5C-1892-CD8A-7FE6
 ApiError tuneError(const char *body)
 {
     const auto request = api::parseTuneRequest(body);
@@ -21,7 +21,7 @@ ApiError tuneError(const char *body)
 }
 
 /// Why the play request is refused.
-// uses-cert: stamp GOLD 7412-3513-5A12-D491
+// uses-cert: stamp GOLD 7A1C-135E-9903-C19D
 ApiError playError(const char *body)
 {
     const auto request = api::parsePlayRequest(body);
@@ -29,7 +29,7 @@ ApiError playError(const char *body)
     return request.error_or(ApiError::TooLarge);
 }
 
-// uses-cert: stamp GOLD F009-E36C-55DD-82AF
+// uses-cert: stamp GOLD FE31-5EA7-2F74-BD1C
 TEST(TuneRequestCodec, ReadsTheLegacyDabBody)
 {
     const auto request =
@@ -40,7 +40,7 @@ TEST(TuneRequestCodec, ReadsTheLegacyDabBody)
     EXPECT_FALSE(request->antCap.has_value());
 }
 
-// uses-cert: stamp GOLD F938-57B7-7612-82A3
+// uses-cert: stamp GOLD 29CE-C106-2F75-1E84
 TEST(TuneRequestCodec, ReadsTheLegacyFmBody)
 {
     const auto request =
@@ -50,7 +50,7 @@ TEST(TuneRequestCodec, ReadsTheLegacyFmBody)
     EXPECT_EQ(request->frequencyKhz, api_test::kFmKhz);
 }
 
-// uses-cert: stamp GOLD E1F0-F291-E854-E2A8
+// uses-cert: stamp GOLD B357-9EBE-181A-05D3
 TEST(TuneRequestCodec, AcceptsTheEndsOfTheRanges)
 {
     const auto low = api::parseTuneRequest(
@@ -68,7 +68,7 @@ TEST(TuneRequestCodec, AcceptsTheEndsOfTheRanges)
     EXPECT_EQ(dab->freqIndex, api_test::kHighestDabIndex);
 }
 
-// uses-cert: stamp GOLD 9147-FF0A-9CEB-EC75
+// uses-cert: stamp GOLD 4D93-BFDB-BCD6-6D1B
 TEST(TuneRequestCodec, IgnoresAnUnusableAntcap)
 {
     for (const char *body :
@@ -81,7 +81,7 @@ TEST(TuneRequestCodec, IgnoresAnUnusableAntcap)
     }
 }
 
-// uses-cert: stamp GOLD B8CA-F57B-E3CC-EA7E
+// uses-cert: stamp GOLD 71E4-B822-791E-FD7C
 TEST(TuneRequestCodec, RefusesAFrequencyOutOfRange)
 {
     EXPECT_EQ(tuneError(R"({"band":"fm","frequency_khz":50000})"),
@@ -90,7 +90,7 @@ TEST(TuneRequestCodec, RefusesAFrequencyOutOfRange)
               ApiError::OutOfRange);
 }
 
-// uses-cert: stamp GOLD F9C0-1DA0-44A1-0879
+// uses-cert: stamp GOLD 45B4-9960-1F37-4CFE
 TEST(TuneRequestCodec, RefusesAnIndexOutOfRange)
 {
     EXPECT_EQ(tuneError(R"({"band":"dab","freq_index":38})"),
@@ -99,7 +99,7 @@ TEST(TuneRequestCodec, RefusesAnIndexOutOfRange)
               ApiError::OutOfRange);
 }
 
-// uses-cert: stamp GOLD 627D-78E8-65F0-CD50
+// uses-cert: stamp GOLD C233-02E7-3A1C-38C6
 TEST(TuneRequestCodec, RefusesAMissingField)
 {
     EXPECT_EQ(tuneError(R"({"frequency_khz":101500})"),
@@ -109,7 +109,7 @@ TEST(TuneRequestCodec, RefusesAMissingField)
     EXPECT_EQ(tuneError(R"({"band":"dab"})"), ApiError::MissingField);
 }
 
-// uses-cert: stamp GOLD 9950-E99C-6EF3-BB17
+// uses-cert: stamp GOLD 955C-2941-54AA-512E
 TEST(TuneRequestCodec, RefusesAWrongType)
 {
     EXPECT_EQ(tuneError(R"({"band":1})"), ApiError::WrongType);
@@ -117,14 +117,14 @@ TEST(TuneRequestCodec, RefusesAWrongType)
               ApiError::WrongType);
 }
 
-// uses-cert: stamp GOLD 7AE1-1511-46FF-F4B3
+// uses-cert: stamp GOLD 8803-7975-1BA6-F6F6
 TEST(TuneRequestCodec, RefusesAnUnknownBandAndBrokenJson)
 {
     EXPECT_EQ(tuneError(R"({"band":"am"})"), ApiError::InvalidJson);
     EXPECT_EQ(tuneError("not json"), ApiError::InvalidJson);
 }
 
-// uses-cert: stamp GOLD 2899-76E4-940F-884A
+// uses-cert: stamp GOLD ED6D-9552-BE6D-BBCA
 TEST(PlayRequestCodec, ReadsTheLegacyBody)
 {
     const auto request =
@@ -134,7 +134,7 @@ TEST(PlayRequestCodec, ReadsTheLegacyBody)
     EXPECT_EQ(request->componentId, api_test::kComponentId);
 }
 
-// uses-cert: stamp GOLD 09EB-4ABA-3BBB-253B
+// uses-cert: stamp GOLD 5EA4-9BE0-2218-59B3
 TEST(PlayRequestCodec, AcceptsTheLargestIdentifier)
 {
     const auto request = api::parsePlayRequest(
@@ -143,14 +143,14 @@ TEST(PlayRequestCodec, AcceptsTheLargestIdentifier)
     EXPECT_EQ(request->serviceId, api_test::kLargestId);
 }
 
-// uses-cert: stamp GOLD 2B8B-53AE-2ACB-8AAA
+// uses-cert: stamp GOLD 0711-50DB-EBE3-BB7C
 TEST(PlayRequestCodec, RefusesAMissingField)
 {
     EXPECT_EQ(playError(R"({"component_id":7})"), ApiError::MissingField);
     EXPECT_EQ(playError(R"({"service_id":42})"), ApiError::MissingField);
 }
 
-// uses-cert: stamp GOLD 8BEE-FFBB-E4B1-C470
+// uses-cert: stamp GOLD FFCE-CCA9-2947-B064
 TEST(PlayRequestCodec, RefusesAnIdentifierOutOfRange)
 {
     EXPECT_EQ(playError(R"({"service_id":4294967296,"component_id":7})"),
@@ -159,13 +159,13 @@ TEST(PlayRequestCodec, RefusesAnIdentifierOutOfRange)
               ApiError::OutOfRange);
 }
 
-// uses-cert: stamp GOLD 52A4-DEC6-B7FC-6FFC
+// uses-cert: stamp GOLD FB73-3A95-A10D-2AE7
 TEST(PlayRequestCodec, RefusesBrokenJson)
 {
     EXPECT_EQ(playError(""), ApiError::InvalidJson);
 }
 
-// uses-cert: stamp GOLD 6C02-256E-24A5-8D38
+// uses-cert: stamp GOLD 740B-BD7A-6C55-3D55
 TEST(SeekRequestCodec, ReadsBothDirections)
 {
     EXPECT_EQ(api::parseSeekRequest(R"({"direction":"up"})"),
@@ -174,7 +174,7 @@ TEST(SeekRequestCodec, ReadsBothDirections)
               api::SeekDirection::Down);
 }
 
-// uses-cert: stamp GOLD 2CE6-19FC-14E9-9946
+// uses-cert: stamp GOLD D02D-0623-D8C0-761B
 TEST(SeekRequestCodec, GoesUpWhenNothingIsAsked)
 {
     for (const char *body :
@@ -184,7 +184,7 @@ TEST(SeekRequestCodec, GoesUpWhenNothingIsAsked)
     }
 }
 
-// uses-cert: stamp GOLD 7CA8-5CD9-F7B9-7173
+// uses-cert: stamp GOLD 0580-C5FF-905F-31AE
 TEST(SeekRequestCodec, RefusesAnotherDirection)
 {
     const auto request =
@@ -193,7 +193,7 @@ TEST(SeekRequestCodec, RefusesAnotherDirection)
     EXPECT_EQ(request.error(), ApiError::InvalidJson);
 }
 
-// uses-cert: stamp GOLD 6A76-F32F-639C-CD82
+// uses-cert: stamp GOLD DEA3-2F83-9114-6AC4
 TEST(SeekRequestCodec, RefusesBrokenJson)
 {
     const auto request = api::parseSeekRequest(R"({"direction":)");

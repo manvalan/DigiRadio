@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ED52-2633-D0E6-7A7B
+// uses-cert: stamp-file GOLD 5C76-A5DD-C71A-03D8
 /// @file
 /// Member and value names of the "recovery" health section.
 #pragma once

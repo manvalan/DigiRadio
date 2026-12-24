@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3FD0-99E5-513B-7347
+// uses-cert: stamp-file GOLD 5D3B-678E-2AF6-28E2
 /// @file
 /// Tests of the reconciliation of the BT1058 settings on a fake module.
 #include <gtest/gtest.h>
@@ -22,7 +22,7 @@ using bt1058::ReconcileFailure;
 using Lines = std::vector<std::string_view>;
 
 /// The values the fake module holds, as the text it answers with.
-// uses-cert: stamp GOLD 1B5C-8CFD-B872-B0C1
+// uses-cert: stamp GOLD 968F-149B-E33E-603F
 struct ModuleValues {
     /// Value of MODCFG.
     std::string mode = "1";
@@ -33,7 +33,7 @@ struct ModuleValues {
 };
 
 /// Fixture: a reconciler and a module that answers what it is asked.
-// uses-cert: stamp GOLD 524C-8C54-5BC9-7D56
+// uses-cert: stamp GOLD 0213-5224-F66D-8E48
 class SettingsFixture : public ::testing::Test {
 protected:
     bt1058::BtSettingsReconciler reconciler_;
@@ -41,14 +41,14 @@ protected:
     Lines sent_;
 
     /// Gives one line of the module to the reconciler.
-    // uses-cert: stamp GOLD 9368-08D5-88A4-42F2
+    // uses-cert: stamp GOLD A08A-1ACE-B6A8-99AB
     void hear(std::string_view line)
     {
         reconciler_.onEvent(parseBtLine(line));
     }
 
     /// Writes the pending line down and marks it sent.
-    // uses-cert: stamp GOLD DD96-F5B5-EC76-DC42
+    // uses-cert: stamp GOLD A6AF-1B73-4FCB-AFCB
     void send()
     {
         sent_.push_back(reconciler_.lineToSend());
@@ -56,7 +56,7 @@ protected:
     }
 
     /// Answers a query as the module does: the value, then OK.
-    // uses-cert: stamp GOLD 0F9F-E57A-C66E-8F55
+    // uses-cert: stamp GOLD FD2E-229B-A874-2D5E
     void report(std::string_view key, const std::string& value)
     {
         hear("+" + std::string(key) + "=" + value);
@@ -64,7 +64,7 @@ protected:
     }
 
     /// Answers the last line sent, taking the value of a set.
-    // uses-cert: stamp GOLD D885-2397-0F4A-5AF2
+    // uses-cert: stamp GOLD 9927-471C-5E46-EAC6
     void answer()
     {
         const std::string_view line = sent_.back();
@@ -80,7 +80,7 @@ protected:
     }
 
     /// Sends and answers until there is nothing left to send.
-    // uses-cert: stamp GOLD 3046-E5B7-94B6-CE98
+    // uses-cert: stamp GOLD D34E-CA95-064E-B03B
     void runRound()
     {
         reconciler_.begin();
@@ -91,14 +91,14 @@ protected:
     }
 
     /// How many times the reboot line was sent.
-    // uses-cert: stamp GOLD D8F1-A677-E57C-E3BE
+    // uses-cert: stamp GOLD 4FF2-1631-484B-22DB
     std::ptrdiff_t reboots() const
     {
         return std::ranges::count(sent_, atLine(BtAtCommand::Reboot));
     }
 
     /// Goes up to the wait for the confirmation of the AUXCFG set.
-    // uses-cert: stamp GOLD 9995-A2F5-DC7B-5E94
+    // uses-cert: stamp GOLD D0C3-E86D-EA3B-1022
     void reachAuxSet()
     {
         reconciler_.begin();
@@ -110,7 +110,7 @@ protected:
     }
 
     /// Checks that the reconciliation failed for the reason.
-    // uses-cert: stamp GOLD 353D-8C98-A9BB-A4EC
+    // uses-cert: stamp GOLD 0449-6C02-C259-D72E
     void expectFailure(ReconcileFailure reason) const
     {
         EXPECT_EQ(reconciler_.action(), ReconcileAction::Failed);
@@ -122,7 +122,7 @@ protected:
 }  // namespace
 
 /// Settings already right: three queries, nothing written, no reboot.
-// uses-cert: stamp GOLD 84F2-85C2-8F3F-8D89
+// uses-cert: stamp GOLD 239D-4A68-4CBE-E942
 TEST_F(SettingsFixture, RightSettingsAreOnlyAsked)
 {
     runRound();
@@ -135,7 +135,7 @@ TEST_F(SettingsFixture, RightSettingsAreOnlyAsked)
 }
 
 /// One wrong setting: one set, one reboot, then the check finds it right.
-// uses-cert: stamp GOLD 4F18-E58E-6692-99CA
+// uses-cert: stamp GOLD E208-F721-669F-D97E
 TEST_F(SettingsFixture, AWrongSettingIsWrittenThenRebooted)
 {
     values_.aux = "1";
@@ -156,7 +156,7 @@ TEST_F(SettingsFixture, AWrongSettingIsWrittenThenRebooted)
 }
 
 /// Every wrong setting is written with its own line, with one reboot.
-// uses-cert: stamp GOLD 6A4C-1B33-EEE3-148A
+// uses-cert: stamp GOLD 09FB-D3DF-5E2E-59C7
 TEST_F(SettingsFixture, AllWrongSettingsShareOneReboot)
 {
     values_ = ModuleValues{"0", "0", "0"};
@@ -172,7 +172,7 @@ TEST_F(SettingsFixture, AllWrongSettingsShareOneReboot)
 }
 
 /// A refused set ends the reconciliation without a reboot.
-// uses-cert: stamp GOLD DE3A-D43E-5BF5-D683
+// uses-cert: stamp GOLD 00EE-00E0-0D48-5576
 TEST_F(SettingsFixture, ARefusedSetFailsWithoutReboot)
 {
     reachAuxSet();
@@ -184,7 +184,7 @@ TEST_F(SettingsFixture, ARefusedSetFailsWithoutReboot)
 }
 
 /// A refused reboot is a refusal too.
-// uses-cert: stamp GOLD 3395-EF7B-EFCF-1DE1
+// uses-cert: stamp GOLD 5C46-094D-9EF5-AC44
 TEST_F(SettingsFixture, ARefusedRebootFails)
 {
     values_.aux = "1";
@@ -196,7 +196,7 @@ TEST_F(SettingsFixture, ARefusedRebootFails)
 }
 
 /// No answer to a query in time.
-// uses-cert: stamp GOLD 980D-28F7-F009-ABA0
+// uses-cert: stamp GOLD 88A5-38B9-8B27-2049
 TEST_F(SettingsFixture, ATimeoutWhileAwaitingAReplyFails)
 {
     reconciler_.begin();
@@ -208,7 +208,7 @@ TEST_F(SettingsFixture, ATimeoutWhileAwaitingAReplyFails)
 }
 
 /// The module not coming back from the reboot is no answer as well.
-// uses-cert: stamp GOLD 8668-A23F-5FD3-EC78
+// uses-cert: stamp GOLD 6C33-BF54-713E-A758
 TEST_F(SettingsFixture, ATimeoutWhileAwaitingTheRestartFails)
 {
     values_.aux = "1";
@@ -220,7 +220,7 @@ TEST_F(SettingsFixture, ATimeoutWhileAwaitingTheRestartFails)
 }
 
 /// A timeout when nothing is awaited changes nothing.
-// uses-cert: stamp GOLD 0761-D536-86C7-1107
+// uses-cert: stamp GOLD 9B04-71D5-8E0D-0983
 TEST_F(SettingsFixture, ATimeoutAfterDoneIsIgnored)
 {
     runRound();
@@ -231,7 +231,7 @@ TEST_F(SettingsFixture, ATimeoutAfterDoneIsIgnored)
 }
 
 /// Values lost across the reboot: failure, no write and no second reboot.
-// uses-cert: stamp GOLD 629B-48AF-A76D-8129
+// uses-cert: stamp GOLD 7D53-F7E2-83E3-BE41
 TEST_F(SettingsFixture, ValuesLostAfterTheRebootDoNotRebootAgain)
 {
     values_.aux = "1";
@@ -249,7 +249,7 @@ TEST_F(SettingsFixture, ValuesLostAfterTheRebootDoNotRebootAgain)
 }
 
 /// A new power-up gives the reboot back.
-// uses-cert: stamp GOLD A142-B360-AFAF-C5F5
+// uses-cert: stamp GOLD DE21-7FE6-2872-917A
 TEST_F(SettingsFixture, ANewPowerUpAllowsOneRebootAgain)
 {
     values_.aux = "1";
@@ -266,7 +266,7 @@ TEST_F(SettingsFixture, ANewPowerUpAllowsOneRebootAgain)
 }
 
 /// Lines that are not the awaited answer neither advance nor fail.
-// uses-cert: stamp GOLD 41E3-5953-EEB6-3353
+// uses-cert: stamp GOLD 282A-2FA6-5776-CEFA
 TEST_F(SettingsFixture, UnrelatedLinesAreIgnored)
 {
     reconciler_.begin();
@@ -281,7 +281,7 @@ TEST_F(SettingsFixture, UnrelatedLinesAreIgnored)
 }
 
 /// The OK closing the query, read before the set is sent, is not of the set.
-// uses-cert: stamp GOLD E2E6-967C-9A53-1E61
+// uses-cert: stamp GOLD F9D6-23CB-C0CA-726E
 TEST_F(SettingsFixture, TheOkOfTheQueryDoesNotConfirmTheSet)
 {
     reconciler_.begin();
@@ -297,7 +297,7 @@ TEST_F(SettingsFixture, TheOkOfTheQueryDoesNotConfirmTheSet)
 }
 
 /// A query answered without its OK: the first OK after the set is the set's.
-// uses-cert: stamp GOLD BC80-F955-3D34-EE46
+// uses-cert: stamp GOLD 19DE-DA43-043F-47EC
 TEST_F(SettingsFixture, AQueryWithoutOkLeavesTheOkToTheSet)
 {
     reconciler_.begin();
@@ -312,7 +312,7 @@ TEST_F(SettingsFixture, AQueryWithoutOkLeavesTheOkToTheSet)
 }
 
 /// An OK confirms a set.
-// uses-cert: stamp GOLD 3773-BCC1-F24D-C352
+// uses-cert: stamp GOLD 7C19-5795-17EE-A2D8
 TEST_F(SettingsFixture, OkConfirmsASet)
 {
     reachAuxSet();
@@ -323,7 +323,7 @@ TEST_F(SettingsFixture, OkConfirmsASet)
 }
 
 /// The new value of the key confirms a set, another one does not.
-// uses-cert: stamp GOLD F7D7-8762-429B-98D9
+// uses-cert: stamp GOLD D9CD-4E8B-6BFE-5E20
 TEST_F(SettingsFixture, TheExpectedValueConfirmsASet)
 {
     reachAuxSet();
@@ -337,7 +337,7 @@ TEST_F(SettingsFixture, TheExpectedValueConfirmsASet)
 }
 
 /// There is a line only while the action is Send, and it waits to be sent.
-// uses-cert: stamp GOLD 6D71-4771-5184-D904
+// uses-cert: stamp GOLD 91D5-F6C9-1327-C002
 TEST_F(SettingsFixture, ThereIsALineOnlyToSend)
 {
     EXPECT_EQ(reconciler_.action(), ReconcileAction::AwaitRestart);
@@ -355,7 +355,7 @@ TEST_F(SettingsFixture, ThereIsALineOnlyToSend)
 /// A setting written in a round that then failed still owes its reboot: the
 /// next round, finding every value right, reboots so that the module applies
 /// what was written.
-// uses-cert: stamp GOLD 9D22-96C4-491D-F809
+// uses-cert: stamp GOLD 9C30-4856-268D-BE84
 TEST_F(SettingsFixture, AWriteBeforeAFailureStillOwesTheReboot)
 {
     reachAuxSet();

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BAC0-C633-7339-A752
+// uses-cert: stamp-file GOLD 8664-2C85-7F88-A29A
 /// @file
 /// State machine that opens and parks the ESP32 I2S link.
 #pragma once
@@ -17,7 +17,7 @@
 namespace aio {
 
 /// The four GPIO lines of the bus.
-// uses-cert: stamp GOLD 8602-7E70-1810-83B7
+// uses-cert: stamp GOLD 537C-3DB3-8581-03FE
 struct I2sPins {
     /// Bit clock.
     platform::IGpioPin& bclk;
@@ -44,11 +44,11 @@ enum class I2sLinkState : std::uint8_t {
 
 /// The ESP32 side of the audio bus. It never powers the analog section: it
 /// only opens the channel once others have brought the DSP up.
-// uses-cert: stamp GOLD 873C-1F4F-041C-06C3
+// uses-cert: stamp GOLD 4F83-DB82-EBA0-2595
 class I2sLink {
 public:
     /// The driver, the conditions and the pins outlive the link.
-    // uses-cert: stamp GOLD C0DE-B9C6-3D14-9ED0
+    // uses-cert: stamp GOLD DD93-E534-36FA-3351
     I2sLink(
         II2sApi& api, const II2sPreconditions& conditions,
         const I2sPins& pins, const I2sLinkConfig& config) noexcept

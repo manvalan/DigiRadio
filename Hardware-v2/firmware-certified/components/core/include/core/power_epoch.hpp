@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6C5A-31B3-52D8-CD98
+// uses-cert: stamp-file GOLD 1B69-756C-75DB-9D00
 /// @file
 /// Which power-up of a supply something belongs to.
 #pragma once
@@ -9,18 +9,18 @@ namespace core {
 
 /// An epoch of the analog supply. Epochs only tell whether two things saw
 /// the same power-up: they have no order and no number.
-// uses-cert: stamp GOLD 107E-CE79-5FAE-A428
+// uses-cert: stamp GOLD 39E5-4489-88D1-F82D
 class PowerEpoch {
 public:
     /// The epoch of the first power-up.
-    // uses-cert: stamp GOLD F0D5-B131-E4CD-F694
+    // uses-cert: stamp GOLD E615-330A-629B-66F4
     [[nodiscard]] static constexpr PowerEpoch first() noexcept
     {
         return PowerEpoch(0);
     }
 
     /// The epoch after this one; the count wraps, as only equality matters.
-    // uses-cert: stamp GOLD 0AB6-0950-0174-0FAA
+    // uses-cert: stamp GOLD 485F-91EF-1DEC-DF2F
     [[nodiscard]] constexpr PowerEpoch next() const noexcept
     {
         return PowerEpoch(count_ + 1);
@@ -31,7 +31,7 @@ public:
         const PowerEpoch &) const noexcept = default;
 
 private:
-    // uses-cert: stamp GOLD 89D7-CE75-7498-A747
+    // uses-cert: stamp GOLD 3781-E52C-5AC9-F5C6
     constexpr explicit PowerEpoch(std::uint32_t count) noexcept
         : count_(count)
     {

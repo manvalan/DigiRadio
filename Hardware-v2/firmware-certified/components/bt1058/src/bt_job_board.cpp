@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 02A6-6646-39BB-3171
+// uses-cert: stamp-file GOLD D58B-CA7C-9ADC-902A
 /// @file
 /// Where the tasks that ask for an order and the module task meet.
 
@@ -12,7 +12,7 @@ namespace bt1058 {
 namespace {
 
 /// What the status calls an order.
-// uses-cert: stamp GOLD 95D4-5133-2450-F0F8
+// uses-cert: stamp GOLD E841-AAE8-67D8-E4DC
 BtJobActivity activityOf(const BtOrder& order) noexcept
 {
     if (std::holds_alternative<BtScanOrder>(order)) {
@@ -25,7 +25,7 @@ BtJobActivity activityOf(const BtOrder& order) noexcept
 }
 
 /// The wish to stay disconnected after an order of the user.
-// uses-cert: stamp GOLD 9820-F4E5-F633-5116
+// uses-cert: stamp GOLD E55A-B2DE-5D9E-23E9
 UserStop stopAfter(const BtOrder& order, UserStop before) noexcept
 {
     if (std::holds_alternative<BtDisconnectOrder>(order)) {
@@ -39,7 +39,7 @@ UserStop stopAfter(const BtOrder& order, UserStop before) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 4C2E-23D6-4AE1-2F8A
+// uses-cert: stamp GOLD 98B4-F677-6144-0655
 void BtJobBoard::submit(const BtOrder& order, BtJobOrigin origin,
                         BtJobReceipt& receipt)
 {
@@ -52,7 +52,7 @@ void BtJobBoard::submit(const BtOrder& order, BtJobOrigin origin,
     receipt = BtJobId{lastId_};
 }
 
-// uses-cert: stamp GOLD C259-812A-AC72-15FF
+// uses-cert: stamp GOLD 05AB-005F-F725-FE2B
 std::optional<BtJobReport> BtJobBoard::collect(BtJobId id) const
 {
     const std::lock_guard guard(lock_);
@@ -64,7 +64,7 @@ std::optional<BtJobReport> BtJobBoard::collect(BtJobId id) const
     return std::nullopt;
 }
 
-// uses-cert: stamp GOLD C32E-6771-CFB3-6D46
+// uses-cert: stamp GOLD 99E8-1657-F84F-6C3A
 void BtJobBoard::cancel(BtJobId id)
 {
     const std::lock_guard guard(lock_);
@@ -76,7 +76,7 @@ void BtJobBoard::cancel(BtJobId id)
     }
 }
 
-// uses-cert: stamp GOLD B7B0-2F77-0DEC-90AB
+// uses-cert: stamp GOLD DAD6-FA64-809E-95BE
 void BtJobBoard::exchange(BtSpeakerJob& job)
 {
     const std::lock_guard guard(lock_);
@@ -89,21 +89,21 @@ void BtJobBoard::exchange(BtSpeakerJob& job)
     startPending(job);
 }
 
-// uses-cert: stamp GOLD E492-468B-0ACE-1732
+// uses-cert: stamp GOLD 5D2E-2EDE-589E-8005
 UserStop BtJobBoard::userStop() const
 {
     const std::lock_guard guard(lock_);
     return userStop_;
 }
 
-// uses-cert: stamp GOLD A3BD-B505-A0E2-7248
+// uses-cert: stamp GOLD 47C1-0719-318F-1F22
 void BtJobBoard::rearm()
 {
     const std::lock_guard guard(lock_);
     userStop_ = UserStop::None;
 }
 
-// uses-cert: stamp GOLD 1698-230B-5F98-8C58
+// uses-cert: stamp GOLD 4B52-05D9-7B76-46D8
 BtJobActivity BtJobBoard::activity() const
 {
     const std::lock_guard guard(lock_);
@@ -111,7 +111,7 @@ BtJobActivity BtJobBoard::activity() const
     return ticket ? activityOf(ticket->order) : BtJobActivity::None;
 }
 
-// uses-cert: stamp GOLD 8B3A-0983-C1BB-2BF1
+// uses-cert: stamp GOLD F451-3F98-223C-2823
 void BtJobBoard::queue(const BtOrder& order, BtJobOrigin origin)
 {
     if (pending_) {
@@ -126,7 +126,7 @@ void BtJobBoard::queue(const BtOrder& order, BtJobOrigin origin)
     }
 }
 
-// uses-cert: stamp GOLD C25C-C9FD-58F5-982B
+// uses-cert: stamp GOLD B90F-F39D-07AA-CB3A
 bool BtJobBoard::refuses(BtJobOrigin origin) const
 {
     if (origin == BtJobOrigin::Auto) {
@@ -136,14 +136,14 @@ bool BtJobBoard::refuses(BtJobOrigin origin) const
            (running_ && running_->origin == BtJobOrigin::User);
 }
 
-// uses-cert: stamp GOLD 09E0-D161-C71D-EDDB
+// uses-cert: stamp GOLD 2F19-5C15-7388-ED24
 void BtJobBoard::settle(const Ticket& ticket, const BtJobReport& report)
 {
     done_[static_cast<std::size_t>(std::to_underlying(ticket.origin))] =
         Done{ticket.id, report};
 }
 
-// uses-cert: stamp GOLD C714-208C-BBAE-52EF
+// uses-cert: stamp GOLD 1B48-3B72-55C5-D878
 void BtJobBoard::harvest(BtSpeakerJob& job)
 {
     if (running_ && job.report()) {
@@ -153,7 +153,7 @@ void BtJobBoard::harvest(BtSpeakerJob& job)
     }
 }
 
-// uses-cert: stamp GOLD 74FF-96FA-7AB9-C073
+// uses-cert: stamp GOLD 4593-9AE5-BDA4-1040
 void BtJobBoard::startPending(BtSpeakerJob& job)
 {
     if (pending_ && !running_) {

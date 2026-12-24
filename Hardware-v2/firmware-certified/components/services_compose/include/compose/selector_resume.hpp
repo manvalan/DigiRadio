@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 27A8-7835-5F60-42A0
+// uses-cert: stamp-file GOLD 5A91-BAA0-AD53-8A39
 /// @file
 /// The source selection as the restore asks for it.
 #pragma once
@@ -12,7 +12,7 @@
 namespace compose {
 
 /// Puts the selector behind the port of the restore.
-// uses-cert: stamp GOLD 795F-42B7-077C-F1CF
+// uses-cert: stamp GOLD 3C91-5393-0AEA-3B3F
 class SelectorResume final : public svc::ISourceResume {
 public:
     /// Both must outlive this.

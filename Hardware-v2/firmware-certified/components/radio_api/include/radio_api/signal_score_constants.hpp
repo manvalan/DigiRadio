@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 44F8-82EB-1D77-D087
+// uses-cert: stamp-file GOLD 410F-8141-7182-73FF
 /// @file
 /// The score of a reception, as the legacy firmware computed it.
 #pragma once
@@ -8,7 +8,7 @@
 namespace radio_api {
 
 /// Values of a measure that score nothing and the most.
-// uses-cert: stamp GOLD 7934-7B6A-F6E6-E072
+// uses-cert: stamp GOLD 613A-D6A6-16CD-C665
 struct ScoreRange {
     /// Scores nothing at or below this.
     int low;
@@ -38,7 +38,7 @@ constexpr int kDabFicShare = 70;
 constexpr int kUnlockedFmCap = 20;
 
 /// The least score of a grade.
-// uses-cert: stamp GOLD E2E6-5D41-19E1-F27C
+// uses-cert: stamp GOLD 4926-C7F3-C0CB-4B88
 struct GradeFloor {
     /// The grade.
     api::SignalGrade grade;

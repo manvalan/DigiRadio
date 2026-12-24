@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D602-C548-2FE6-7D3B
+// uses-cert: stamp-file GOLD 5A2B-7628-A109-2F12
 /// @file
 /// A radio task queue that answers what the test scripted.
 #pragma once
@@ -15,10 +15,10 @@ using Submitted =
     std::expected<radio::CommandStatus, radio_api::QueueFailure>;
 
 /// Keeps what it is asked. With no answer scripted a command works.
-// uses-cert: stamp GOLD EA58-C4FD-4999-F022
+// uses-cert: stamp GOLD 872A-99A6-6163-4826
 class FakeRadioCommandQueue final : public radio_api::IRadioCommandQueue {
 public:
-    // uses-cert: stamp GOLD 905D-49F5-1785-9239
+    // uses-cert: stamp GOLD 261F-9C20-F2B0-B445
     Submitted submit(const radio::RadioCommand& command,
                      core::Instant<core::ms> deadline) override
     {

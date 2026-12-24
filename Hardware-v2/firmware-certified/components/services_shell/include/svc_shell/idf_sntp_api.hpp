@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5917-16DE-24C6-7794
+// uses-cert: stamp-file GOLD 8814-0C97-0A05-4D1C
 /// @file
 /// The SNTP client of ESP-IDF. Target only.
 #pragma once
@@ -17,7 +17,7 @@ namespace svc_shell {
 /// the fixed ones. One object per program, because the callback of ESP-IDF
 /// carries no context. Start it only after the network stack started, and
 /// before the address is acquired, or the server of the DHCP is ignored.
-// uses-cert: stamp GOLD 007B-F168-6B49-40C6
+// uses-cert: stamp GOLD 92EF-475B-4E8E-279F
 class IdfSntpApi final : public ISntpApi {
 public:
     [[nodiscard]] std::expected<void, SntpError> start(

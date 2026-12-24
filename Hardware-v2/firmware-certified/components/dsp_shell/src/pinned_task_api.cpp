@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7B7A-FA09-FA4D-3D53
+// uses-cert: stamp-file GOLD EFED-D71D-22C8-988D
 /// @file
 /// FreeRTOS forwarder of the pinned task seam.
 
@@ -10,7 +10,7 @@
 
 namespace dsp_shell {
 
-// uses-cert: stamp GOLD 62FE-CFC1-A575-6871
+// uses-cert: stamp GOLD 339E-CFDA-F549-4FA5
 boot_shell::EspResult<void> PinnedTaskApi::createTask(
     const boot_shell::TaskSpec& spec)
 {
@@ -19,7 +19,7 @@ boot_shell::EspResult<void> PinnedTaskApi::createTask(
         nullptr, cpu_.value().value()));
 }
 
-// uses-cert: stamp GOLD 9045-0F8F-1F2E-B572
+// uses-cert: stamp GOLD 15CA-6781-EE61-8893
 void PinnedTaskApi::suspendCurrent()
 {
     vTaskSuspend(nullptr);

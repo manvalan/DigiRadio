@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 24BC-FC7C-7A3F-451F
+// uses-cert: stamp-file GOLD 93A8-0444-7294-7074
 /// @file
 /// Numbers fixed by the chip and by the buses it drives.
 #pragma once

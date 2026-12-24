@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BF05-0961-9BDA-705B
+// uses-cert: stamp-file GOLD A611-486B-CF7D-6B9C
 /// @file
 /// The die sensor of the ESP32 through the ESP-IDF driver.
 
@@ -12,7 +12,7 @@
 namespace power_shell {
 
 platform::PlatformResult<temperature_sensor_handle_t>
-// uses-cert: stamp GOLD AF67-01BE-32BA-CABE
+// uses-cert: stamp GOLD 187F-B1C7-DF70-A1FB
 openDieSensor() noexcept
 {
     const temperature_sensor_config_t config =
@@ -29,7 +29,7 @@ openDieSensor() noexcept
     return sensor;
 }
 
-// uses-cert: stamp GOLD 58D4-CD0A-C903-F30F
+// uses-cert: stamp GOLD B648-DA35-3A41-C0AD
 std::optional<power::DieTemperature> IdfCoreTemperature::read()
 {
     float celsius = 0;

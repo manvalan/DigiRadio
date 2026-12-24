@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 77D2-1E44-A336-2FE5
+// uses-cert: stamp-file GOLD BD19-70AC-4772-8FB3
 /// @file
 /// Test values of the PBKDF2 iterations and of the version 2 record that does
 /// not store them.

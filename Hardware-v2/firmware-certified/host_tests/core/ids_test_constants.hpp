@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E218-C960-9185-DDAE
+// uses-cert: stamp-file GOLD 1FFD-B0EF-C948-3840
 /// @file
 /// Values used only by the tests of the identifiers.
 #pragma once

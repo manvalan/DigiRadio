@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EA7E-DAD1-DA1F-23B4
+// uses-cert: stamp-file GOLD 10C0-892A-8672-4402
 /// @file
 /// Empties the data queue of the chip.
 #pragma once
@@ -16,13 +16,13 @@
 namespace radio {
 
 /// The raw reply of one block. About 2 KB: keep it static.
-// uses-cert: stamp GOLD A5FF-9FAF-4DB5-505C
+// uses-cert: stamp GOLD 84DB-40C0-3D94-372D
 struct ServiceBlockBuffer {
     std::array<std::uint8_t, kServiceReplyBytes> bytes{};
 };
 
 /// The one reader of GET_DIGITAL_SERVICE_DATA. Only for the radio task.
-// uses-cert: stamp GOLD 97AE-9A08-2987-1E7B
+// uses-cert: stamp GOLD D525-62DB-1C9E-D151
 class ServiceDataReader {
 public:
     /// The buffer must outlive the reader.

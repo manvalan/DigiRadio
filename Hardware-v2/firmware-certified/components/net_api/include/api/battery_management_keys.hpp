@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 340A-780F-ECB4-6DDD
+// uses-cert: stamp-file GOLD BAAF-A325-60B8-E8CE
 /// @file
 /// Member names and tokens that the battery management adds to GET
 /// /api/system/battery. Values only.

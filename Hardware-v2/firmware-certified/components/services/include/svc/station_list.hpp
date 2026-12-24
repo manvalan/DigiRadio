@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A8CE-BBBD-F87A-9369
+// uses-cert: stamp-file GOLD F617-1719-E143-C39B
 /// @file
 /// The ordered list of saved stations.
 #pragma once
@@ -27,7 +27,7 @@ enum class StationListError : std::uint8_t {
 };
 
 /// Saved stations in the order chosen by the listener.
-// uses-cert: stamp GOLD 206F-5D51-7422-5B42
+// uses-cert: stamp GOLD DE0E-787D-2AB7-320E
 class StationList {
 public:
     /// The stations, first to last.

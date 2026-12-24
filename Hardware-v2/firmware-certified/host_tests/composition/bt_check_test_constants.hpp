@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 23AD-243F-387F-FE4B
+// uses-cert: stamp-file GOLD 4F66-9609-7591-9B91
 /// @file
 /// Numbers of the tests of the diag check of the Bluetooth module.
 #pragma once

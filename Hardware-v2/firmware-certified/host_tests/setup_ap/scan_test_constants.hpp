@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0DE2-AF22-9B59-59E9
+// uses-cert: stamp-file GOLD 34A5-56FD-D6E5-79A8
 /// @file
 /// Values of the tests of the network list.
 #pragma once

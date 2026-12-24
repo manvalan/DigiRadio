@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FD3F-F794-9812-9136
+// uses-cert: stamp-file GOLD 3EAA-261A-900D-1926
 /// @file
 /// Test double of one SPI device. It returns the scripted reply bytes and
 /// records every byte the driver sent. The chip select line is released
@@ -21,11 +21,11 @@ namespace platform_test {
 
 /// SPI device fake with a scripted reply and a record of the bytes sent.
 /// Bookkeeping is mutable, so that the transfer can stay a query.
-// uses-cert: stamp GOLD 5ED4-4D6F-6571-25BB
+// uses-cert: stamp GOLD BA4E-AD44-EF47-9B8B
 class FakeSpiDevice final : public platform::ISpiDevice {
 public:
     /// Sets the bytes the device answers with, oldest first.
-    // uses-cert: stamp GOLD FE56-DBD6-D090-31A4
+    // uses-cert: stamp GOLD 37F6-9B08-9CAC-F144
     void setReply(std::vector<std::uint8_t> bytes)
     {
         reply_ = std::move(bytes);
@@ -33,18 +33,18 @@ public:
 
     /// Makes the next transfer fail with the given error. The bytes it
     /// clocks out are still recorded.
-    // uses-cert: stamp GOLD 4B9D-7FC4-B1C3-6338
+    // uses-cert: stamp GOLD EAFF-DFDB-54B7-663E
     void failNext(platform::PlatformError error) noexcept { forced_ = error; }
 
     /// Every byte the driver sent, in order.
-    // uses-cert: stamp GOLD 043B-0EED-5D76-442C
+    // uses-cert: stamp GOLD A8FB-D5EF-DB87-E3A6
     [[nodiscard]] const std::vector<std::uint8_t>& sent() const noexcept
     {
         return sent_;
     }
 
     /// True once a transfer has ended, so the chip select is high again.
-    // uses-cert: stamp GOLD 79AE-75D7-B48D-6102
+    // uses-cert: stamp GOLD 1071-E8FF-EC0E-F92C
     [[nodiscard]] bool chipSelectReleased() const noexcept
     {
         return chipSelectReleased_;
@@ -52,7 +52,7 @@ public:
 
     /// Records the bytes sent, then returns the scripted reply, or the
     /// forced error. Chip select is released before either result.
-    // uses-cert: stamp GOLD 9D18-D6F0-9F8E-6AA1
+    // uses-cert: stamp GOLD F7B8-D824-E8E4-FADC
     [[nodiscard]] platform::PlatformResult<core::Size<core::bytes>> transfer(
         std::span<const std::uint8_t> out,
         std::span<std::uint8_t> in) override
@@ -68,14 +68,14 @@ public:
 
 private:
     /// Appends the bytes to the record of the bytes sent.
-    // uses-cert: stamp GOLD 4328-A99B-8CC3-C8C0
+    // uses-cert: stamp GOLD 2E75-0F95-4359-FAFE
     void recordSent(std::span<const std::uint8_t> out) const
     {
         sent_.insert(sent_.end(), out.begin(), out.end());
     }
 
     /// Returns the forced error, if any, and clears it.
-    // uses-cert: stamp GOLD 0880-D9E1-73F1-7EB7
+    // uses-cert: stamp GOLD D12D-3C94-16EE-DA91
     [[nodiscard]] std::optional<platform::PlatformError> takeForcedError()
         const noexcept
     {
@@ -83,12 +83,12 @@ private:
     }
 
     /// Marks the chip select as released at the end of a call.
-    // uses-cert: stamp GOLD B518-BEA6-6477-E124
+    // uses-cert: stamp GOLD 4364-A4DA-786B-D887
     void releaseChipSelect() const noexcept { chipSelectReleased_ = true; }
 
     /// Copies the scripted reply into the buffer. Returns the number of
     /// bytes copied, which is short when the reply is shorter.
-    // uses-cert: stamp GOLD A877-AFEE-9120-5526
+    // uses-cert: stamp GOLD 42EA-06B8-B64F-3D15
     [[nodiscard]] std::size_t deliver(std::span<std::uint8_t> in) const
     {
         const std::size_t count = std::min(in.size(), reply_.size());

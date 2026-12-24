@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1C1F-B047-AC96-8FFE
+// uses-cert: stamp-file GOLD 7663-052C-744F-EF62
 /// @file
 /// GET /api/tuner/slide: the picture of the playing DAB service, in blocks.
 #pragma once
@@ -18,11 +18,11 @@ namespace net_shell {
 /// server task. It needs no whole copy of the slide. A slide that goes away
 /// while it is sent ends the answer short, as the legacy firmware: the app
 /// then asks again for the new one.
-// uses-cert: stamp GOLD B3A5-DF4A-DCBB-3949
+// uses-cert: stamp GOLD 39A5-DFC6-A2FC-4FFB
 class SlideRoute final : public boot_shell::IEspHttpHandler {
 public:
     /// Serves the store, which, with the gate, must outlive the route.
-    // uses-cert: stamp GOLD D08A-3C5F-821D-D5A7
+    // uses-cert: stamp GOLD 01E1-6848-07A1-6210
     SlideRoute(const api::ISlideStore& slides,
                const api::ICommandGate& gate) noexcept
         : slides_(slides), gate_(gate)
@@ -33,7 +33,7 @@ public:
     void onRequest(boot_shell::IEspHttpExchange& exchange) override;
 
     /// True once at least one request has been answered whole.
-    // uses-cert: stamp GOLD 64E0-CA06-91DC-D9CF
+    // uses-cert: stamp GOLD 1238-F63A-3C5E-B815
     [[nodiscard]] bool served() const noexcept
     {
         return served_.load(std::memory_order_relaxed);

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C100-2E61-BA34-38DA
+// uses-cert: stamp-file GOLD ED06-8627-E677-A23D
 /// @file
 /// Failures of the radio and of its queue as the tuner port answers them.
 #pragma once

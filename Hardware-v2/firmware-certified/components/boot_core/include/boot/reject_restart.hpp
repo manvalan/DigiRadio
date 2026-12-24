@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FE98-0EBD-3632-2D60
+// uses-cert: stamp-file GOLD 196C-978A-B3E2-4FC8
 /// @file
 /// The one ordered restart of a trial image whose rejection failed: with no
 /// image the rollback can name, the bootloader still discards a trial image
@@ -15,7 +15,7 @@
 namespace boot {
 
 /// Puts the board quiet before a restart.
-// uses-cert: stamp GOLD 7394-70A9-D36D-AAB8
+// uses-cert: stamp GOLD 6BCD-B99E-E6FA-E946
 class IRestartQuiet {
 public:
     /// Lets the concrete adapter release its resources.
@@ -33,7 +33,7 @@ enum class RejectRestartMade : std::uint8_t { No, Yes };
 
 /// Persistent note of the restart made for a failed rejection. It belongs to
 /// the running image: the note of another image reads as No.
-// uses-cert: stamp GOLD 4A7D-2FF2-1D6F-BD35
+// uses-cert: stamp GOLD 475F-E45B-9C93-BA7A
 class IRejectRestartNote {
 public:
     /// Lets the concrete note release its resources.
@@ -49,7 +49,7 @@ public:
 };
 
 /// What the restart is decided and made ready with.
-// uses-cert: stamp GOLD 8028-9FD5-F8A1-3422
+// uses-cert: stamp GOLD F833-EE8F-BFB4-EC7F
 struct RejectRestartParts {
     /// State of the running image.
     const IBootStateQuery& image;
@@ -62,7 +62,7 @@ struct RejectRestartParts {
 /// Restarts a trial image once after its rejection failed. An image that is
 /// not on trial, a Valid one above all, is never restarted; nor is one whose
 /// note cannot be read or written, since its restarts could not be counted.
-// uses-cert: stamp GOLD EE1A-782C-A4AF-8B86
+// uses-cert: stamp GOLD 50FA-6C3A-FA9B-5E05
 class RejectRestart {
 public:
     /// The parts must outlive this.

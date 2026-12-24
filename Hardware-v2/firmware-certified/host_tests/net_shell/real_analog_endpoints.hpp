@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CC98-7395-51ED-FF87
+// uses-cert: stamp-file GOLD 5241-5983-A768-C647
 /// @file
 /// The real analog endpoints of net_api over their fake ports, for the
 /// tests of the API server.
@@ -13,7 +13,7 @@
 namespace net_shell_test {
 
 /// The fakes behind the analog endpoints.
-// uses-cert: stamp GOLD 2087-740A-F0DB-87AF
+// uses-cert: stamp GOLD 0969-2C80-C018-15A0
 struct AnalogFakes {
     /// The command layer.
     commands::CommandDispatcher dispatcher;
@@ -29,10 +29,10 @@ struct AnalogFakes {
 
 /// The real analog endpoints of net_api, composed as main composes them:
 /// power off is the ordered stop of a person.
-// uses-cert: stamp GOLD 81F5-4E11-B93C-0515
+// uses-cert: stamp GOLD B997-55D5-F652-CB17
 struct AnalogSide {
     /// Builds the endpoints over the fakes and the gate.
-    // uses-cert: stamp GOLD 5839-D931-5C75-7B08
+    // uses-cert: stamp GOLD 83FF-A295-B385-568B
     explicit AnalogSide(const api::ICommandGate& gate)
         : on{powerPorts(gate), api::AnalogSwitch::On},
           off{stopPorts(gate)},
@@ -58,21 +58,21 @@ struct AnalogSide {
 
 private:
     /// The ports of the power route.
-    // uses-cert: stamp GOLD B1AE-8121-C742-4E88
+    // uses-cert: stamp GOLD AC08-CA12-D853-7994
     api::AnalogPowerPorts powerPorts(const api::ICommandGate& gate)
     {
         return {fakes.dispatcher, fakes.control, fakes.clock, gate};
     }
 
     /// The ports of the preference routes.
-    // uses-cert: stamp GOLD 974C-2E42-ED95-50F0
+    // uses-cert: stamp GOLD E2B9-02FC-1B18-DB94
     api::AnalogAutoPorts autoPorts(const api::ICommandGate& gate)
     {
         return {fakes.dispatcher, fakes.store, gate};
     }
 
     /// The ports of the stop routes.
-    // uses-cert: stamp GOLD D0A8-DB29-436C-38A4
+    // uses-cert: stamp GOLD 13A8-DB20-CDE9-F005
     api::ListenStopPorts stopPorts(const api::ICommandGate& gate)
     {
         return {fakes.stopper, fakes.clock, gate};

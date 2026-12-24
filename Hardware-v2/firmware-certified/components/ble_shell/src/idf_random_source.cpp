@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 00F4-D5CE-1606-71D0
+// uses-cert: stamp-file GOLD 53BA-202C-0C18-6661
 /// @file
 /// Hardware random bytes forwarder.
 
@@ -8,7 +8,7 @@
 
 namespace ble_shell {
 
-// uses-cert: stamp GOLD 299D-4552-3576-65F3
+// uses-cert: stamp GOLD 0025-E227-F500-36C7
 std::expected<void, ble_maint::RandomError> IdfRandomSource::fill(
     std::span<std::uint8_t> bytes)
 {

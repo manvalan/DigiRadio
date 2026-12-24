@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3957-FA87-BB6A-153F
+// uses-cert: stamp-file GOLD 373B-1E76-7EAC-D496
 /// @file
 /// The JSON of the audio profile, member by member in the legacy order.
 
@@ -16,7 +16,7 @@ namespace {
 
 /// The token of a source. One without a token, as Esp32, is written "radio":
 /// the app fails to decode any other value.
-// uses-cert: stamp GOLD 2583-D3C3-8B36-BDBB
+// uses-cert: stamp GOLD 63A2-F7F5-3BA6-94EC
 std::string_view sourceToken(AudioSource source)
 {
     const auto found = std::ranges::find(kAudioSources, source,
@@ -26,7 +26,7 @@ std::string_view sourceToken(AudioSource source)
 }
 
 /// The object of the master volume.
-// uses-cert: stamp GOLD D978-219A-F0BB-F605
+// uses-cert: stamp GOLD 9558-5AB8-1A29-3500
 JsonBuilder masterObject(const MasterView &master)
 {
     JsonBuilder object;
@@ -36,7 +36,7 @@ JsonBuilder masterObject(const MasterView &master)
 }
 
 /// The object of one band.
-// uses-cert: stamp GOLD CDA8-749C-6485-2BBB
+// uses-cert: stamp GOLD 08AB-C4F1-144B-9651
 JsonBuilder bandObject(const EqBandView &band)
 {
     JsonBuilder object;
@@ -48,7 +48,7 @@ JsonBuilder bandObject(const EqBandView &band)
 }
 
 /// The object of the enhancements.
-// uses-cert: stamp GOLD FAF8-1567-7F7E-C8D1
+// uses-cert: stamp GOLD 2657-5C75-A773-7CF1
 JsonBuilder enhancementsObject(const EnhancementsView &levels)
 {
     JsonBuilder object;
@@ -59,7 +59,7 @@ JsonBuilder enhancementsObject(const EnhancementsView &levels)
 
 }  // namespace
 
-// uses-cert: stamp GOLD D698-7DBB-BC18-7E10
+// uses-cert: stamp GOLD 2B53-8105-9881-343F
 std::string serializeAudioProfile(const AudioProfileView &profile)
 {
     JsonArrayBuilder eq;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B5C5-CDD9-6BC5-D0A9
+// uses-cert: stamp-file GOLD AD0E-0EB6-FD21-9535
 /// @file
 /// Hand over of one bridge request from the network task to the DSP task.
 #pragma once
@@ -17,7 +17,7 @@
 namespace dsp {
 
 /// What the DSP task answers to one request.
-// uses-cert: stamp GOLD FB85-5FD5-26D5-7EF3
+// uses-cert: stamp GOLD B5B1-8DB6-FB39-723D
 struct BridgeReply {
     /// Whether it was carried out.
     std::expected<void, DspError> outcome{};
@@ -27,7 +27,7 @@ struct BridgeReply {
 
 /// Room for one request: there is one client and it waits for each answer.
 /// The network task calls exchange(), the DSP task the rest.
-// uses-cert: stamp GOLD 1DDA-EA42-8259-8F71
+// uses-cert: stamp GOLD 0C3B-0178-1B5E-E62A
 class BridgeExchange {
 public:
     /// Hands over the request and waits for its reply. Busy while an
@@ -59,7 +59,7 @@ private:
     };
 
     /// The one request and its answer.
-    // uses-cert: stamp GOLD FE33-7A9B-1625-C322
+    // uses-cert: stamp GOLD AF4E-C653-4F1A-7AA5
     struct Slot {
         Stage stage = Stage::Empty;
         std::optional<SigmaRequest> request{};

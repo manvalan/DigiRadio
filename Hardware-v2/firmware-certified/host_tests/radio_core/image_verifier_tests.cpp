@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3EA1-39FC-7910-4898
+// uses-cert: stamp-file GOLD 64F7-F454-0BCD-7CA8
 /// @file
 /// Host tests of the check of an image against its CRC-32.
 
@@ -18,7 +18,7 @@ namespace {
 
 /// Verifies one image of the fake store, as the legacy header places it,
 /// with a scratch buffer much smaller than the image.
-// uses-cert: stamp GOLD FD09-18D7-D2D2-1BFE
+// uses-cert: stamp GOLD 311B-1B19-AD1E-5A98
 radio::RadioStatus verifyImage(const radio_test::FakeFlashReader& flash,
                                radio::BlobId id)
 {
@@ -31,7 +31,7 @@ radio::RadioStatus verifyImage(const radio_test::FakeFlashReader& flash,
 }  // namespace
 
 /// The images the legacy firmware stored pass the check.
-// uses-cert: stamp GOLD 6BB3-CAF3-9100-7531
+// uses-cert: stamp GOLD 178A-CAB0-BD6C-0BA4
 TEST(ImageVerifier, AcceptsTheStoredImages)
 {
     const radio_test::FakeFlashReader flash;
@@ -41,7 +41,7 @@ TEST(ImageVerifier, AcceptsTheStoredImages)
 }
 
 /// One changed byte is enough to refuse the image.
-// uses-cert: stamp GOLD A02D-8BFF-E314-F9C4
+// uses-cert: stamp GOLD F05A-308C-62F3-40B2
 TEST(ImageVerifier, RefusesAChangedImage)
 {
     radio_test::FakeFlashReader flash;
@@ -52,7 +52,7 @@ TEST(ImageVerifier, RefusesAChangedImage)
 }
 
 /// An image of size 0 is no image, whatever CRC it claims.
-// uses-cert: stamp GOLD 999D-7637-3F9F-7780
+// uses-cert: stamp GOLD B89C-8F19-3F8D-5EE8
 TEST(ImageVerifier, EmptyImageIsMissing)
 {
     const radio_test::FakeFlashReader flash;
@@ -69,7 +69,7 @@ TEST(ImageVerifier, EmptyImageIsMissing)
 
 /// A flash that stops giving bytes in the middle of an image is a bus
 /// failure, not a corrupt image.
-// uses-cert: stamp GOLD B5FA-0754-27A1-92E5
+// uses-cert: stamp GOLD 2D87-C9EE-9508-39BB
 TEST(ImageVerifier, ShortReadHalfwayIsABusError)
 {
     radio_test::FakeFlashReader flash;
@@ -80,7 +80,7 @@ TEST(ImageVerifier, ShortReadHalfwayIsABusError)
 }
 
 /// With no room to read into, the check cannot run.
-// uses-cert: stamp GOLD ACFC-A022-35D0-8E46
+// uses-cert: stamp GOLD 3CE9-ACA6-C837-726E
 TEST(ImageVerifier, EmptyScratchIsABadArgument)
 {
     const radio_test::FakeFlashReader flash;

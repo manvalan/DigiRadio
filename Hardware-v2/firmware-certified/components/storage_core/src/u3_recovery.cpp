@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 75C2-F449-7389-4C34
+// uses-cert: stamp-file GOLD FDFA-A33F-1F91-DB85
 /// @file
 /// Sample, leave the wide modes, reset, wake.
 #include "storage/u3_recovery.hpp"
@@ -12,7 +12,7 @@ namespace storage {
 namespace {
 
 /// DO with one pull, once it has settled.
-// uses-cert: stamp GOLD D49E-D78C-85D8-B857
+// uses-cert: stamp GOLD 8E85-8F4A-47D7-D8B4
 core::PinLevel pulled(IU3BitBang& pins, MisoPull pull)
 {
     pins.pullMiso(pull);
@@ -21,7 +21,7 @@ core::PinLevel pulled(IU3BitBang& pins, MisoPull pull)
 }
 
 /// DO while U3 is deselected; leaves no pull behind.
-// uses-cert: stamp GOLD 73E9-0D2A-C1FF-9A65
+// uses-cert: stamp GOLD 6CF3-BD7F-3CC5-3C47
 DoSample sampleIdle(IU3BitBang& pins)
 {
     const core::PinLevel down = pulled(pins, MisoPull::Down);
@@ -31,7 +31,7 @@ DoSample sampleIdle(IU3BitBang& pins)
 }
 
 /// One frame between two edges of CS.
-// uses-cert: stamp GOLD 1A39-0275-3ECB-0EAB
+// uses-cert: stamp GOLD 4A6F-4A78-3915-61DF
 void sendFrame(IU3BitBang& pins, std::span<const std::uint8_t> frame)
 {
     pins.setCs(core::PinLevel::Low);
@@ -42,7 +42,7 @@ void sendFrame(IU3BitBang& pins, std::span<const std::uint8_t> frame)
 }
 
 /// FF FF with DO high too; IO2 and IO3 sit on their pull-ups.
-// uses-cert: stamp GOLD 290A-C4DB-2230-F6C7
+// uses-cert: stamp GOLD 638D-BCF8-2039-50A1
 void leaveWideModes(IU3BitBang& pins)
 {
     pins.driveMiso(core::PinLevel::High);
@@ -53,7 +53,7 @@ void leaveWideModes(IU3BitBang& pins)
 
 }  // namespace
 
-// uses-cert: stamp GOLD D6D1-05DA-6B84-DE9E
+// uses-cert: stamp GOLD C5A0-CB77-25ED-284D
 platform::PlatformResult<DoSample> recoverU3(IU3BitBang& pins)
 {
     if (const auto claimed = pins.claim(); !claimed) {

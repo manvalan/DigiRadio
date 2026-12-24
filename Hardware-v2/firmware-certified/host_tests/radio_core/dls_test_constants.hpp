@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 04DA-8503-92A5-6736
+// uses-cert: stamp-file GOLD 0306-F1BD-4F18-E393
 /// @file
 /// Numbers of the DLS tests.
 #pragma once

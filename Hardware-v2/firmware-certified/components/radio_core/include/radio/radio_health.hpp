@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E13A-19EA-7538-E1CA
+// uses-cert: stamp-file GOLD 1B65-9046-8A5A-EBAB
 /// @file
 /// Health of the radio at one instant, as plain values.
 #pragma once
@@ -33,7 +33,7 @@ enum class ChipRun : std::uint8_t {
 };
 
 /// What the chip was asked to do at its last boot, and how it went.
-// uses-cert: stamp GOLD A3C3-5B9E-8A7A-6EBB
+// uses-cert: stamp GOLD 823D-E4AC-D8C3-0DE8
 struct RadioBoot {
     /// Band of the last boot, empty when none was chosen.
     std::optional<Band> band{};
@@ -46,7 +46,7 @@ struct RadioBoot {
 /// Health of the radio. With the analog side off only the store and the
 /// crystal mean something: they are read from the ESP32 memories and the
 /// EEPROM, while no one may touch the bus of the chip for the rest.
-// uses-cert: stamp GOLD 872F-EDD6-4CF7-4907
+// uses-cert: stamp GOLD 261A-1842-C007-018A
 struct RadioHealth {
     /// Power of the analog side.
     AnalogSupply analog = AnalogSupply::Off;

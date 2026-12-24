@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6342-390A-8EF7-1939
+// uses-cert: stamp-file GOLD 5C6B-A570-D43A-6DC5
 // The project's site: the manifest and the image, over https with CORS.
 "use strict";
 {
@@ -8,13 +8,13 @@
     "telefono sia collegato a Internet e riprova.";
 
   class Site {
-    // uses-cert: stamp GOLD 3F0A-653E-AD27-FE72
+    // uses-cert: stamp GOLD 4372-AF91-8250-B310
     constructor(fetchImpl) {
       this.fetch = fetchImpl;
     }
 
     // `request` holds url, limit, timeoutMs and, optionally, onProgress.
-    // uses-cert: stamp GOLD DAE9-D770-5168-897C
+    // uses-cert: stamp GOLD 68B8-4013-38F9-D881
     async bytes(request) {
       const options = { mode: "cors", redirect: "error",
         credentials: "omit", cache: "no-store" };
@@ -32,7 +32,7 @@
       throw new DR.UpdateError(unreachable);
     }
 
-    // uses-cert: stamp GOLD A6A4-47F9-8A1A-2716
+    // uses-cert: stamp GOLD 4F5C-0DD4-9F9B-30E1
     async manifest() {
       const url = DR.config.siteBase + DR.config.firmwarePath +
         DR.config.manifestName;
@@ -42,11 +42,11 @@
     }
 
     // The announced file; onProgress(done, total).
-    // uses-cert: stamp GOLD 54FD-5912-C8CC-4F2A
+    // uses-cert: stamp GOLD 89FC-605E-C2D8-E4ED
     image(manifest, onProgress) {
       return this.bytes({ url: manifest.url, limit: manifest.size,
         timeoutMs: DR.times.stallTimeoutMs,
-        // uses-cert: stamp GOLD 2A80-7ED5-FD1C-521A
+        // uses-cert: stamp GOLD E74D-4A92-D4A8-C193
         onProgress: (done) => onProgress(done, manifest.size) });
     }
   }

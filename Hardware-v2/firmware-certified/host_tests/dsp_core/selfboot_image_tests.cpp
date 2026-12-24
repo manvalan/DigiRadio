@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9B5B-B6C9-57E4-E4F3
+// uses-cert: stamp-file GOLD E37D-A559-0845-7BFC
 /// @file
 /// Host tests of the self boot image and of the U14 words.
 
@@ -18,7 +18,7 @@ using dsp::SelfBootImage;
 using dsp::test::Buffer;
 
 /// The committed image with one byte changed.
-// uses-cert: stamp GOLD 2D95-235E-4F64-C26E
+// uses-cert: stamp GOLD 506E-3D27-4BFB-7A44
 Buffer damagedAt(std::size_t at)
 {
     Buffer bytes = dsp::test::committedSelfBoot();
@@ -27,7 +27,7 @@ Buffer damagedAt(std::size_t at)
 }
 
 /// The download image of the program the self boot image holds: v5.
-// uses-cert: stamp GOLD 056F-00C0-0DCB-5DD9
+// uses-cert: stamp GOLD ECA9-330A-1D11-35B1
 Buffer selfBootProgram()
 {
     return dsp::test::fileBytes(SELFBOOT_PROGRAM_PATH);
@@ -36,7 +36,7 @@ Buffer selfBootProgram()
 }  // namespace
 
 /// The committed image parses and is the file of the recorded digest.
-// uses-cert: stamp GOLD BF1C-8F06-90E1-5256
+// uses-cert: stamp GOLD D610-73CA-FA88-EF62
 TEST(SelfBootImage, TheCommittedImageIsAccepted)
 {
     const Buffer bytes = dsp::test::committedSelfBoot();
@@ -47,7 +47,7 @@ TEST(SelfBootImage, TheCommittedImageIsAccepted)
 }
 
 /// The writer program is the recorded file and a valid program image.
-// uses-cert: stamp GOLD 0E30-C203-F921-3262
+// uses-cert: stamp GOLD 6F1F-3340-993B-B9FD
 TEST(SelfBootImage, TheWriterProgramIsAValidImage)
 {
     const Buffer bytes = dsp::test::committedWriter();
@@ -56,7 +56,7 @@ TEST(SelfBootImage, TheWriterProgramIsAValidImage)
 }
 
 /// The self boot image carries the program of the v5 export.
-// uses-cert: stamp GOLD 3F27-FB3F-E7C1-7A63
+// uses-cert: stamp GOLD D6B3-6E46-47AE-3334
 TEST(SelfBootImage, HoldsTheProgramOfTheV5Export)
 {
     const Buffer download = selfBootProgram();
@@ -72,7 +72,7 @@ TEST(SelfBootImage, HoldsTheProgramOfTheV5Export)
 }
 
 /// Sentinel, header, data and footer are all covered; so is the length.
-// uses-cert: stamp GOLD D046-2BE6-C094-EEE0
+// uses-cert: stamp GOLD 1EC0-7F24-D766-F54E
 TEST(SelfBootImage, ADamagedImageIsRefused)
 {
     for (const std::size_t at : {std::size_t{0}, dsp::test::kImageHeaderByte,
@@ -87,7 +87,7 @@ TEST(SelfBootImage, ADamagedImageIsRefused)
 }
 
 /// An address is always inside the chip.
-// uses-cert: stamp GOLD 8CE1-CCBC-F344-8CF1
+// uses-cert: stamp GOLD 9680-50B5-3210-5470
 TEST(U14Words, AnAddressStaysInsideTheChip)
 {
     using Offset = core::Size<core::bytes>;
@@ -97,7 +97,7 @@ TEST(U14Words, AnAddressStaysInsideTheChip)
 }
 
 /// The status bits have names; a floating line is no status.
-// uses-cert: stamp GOLD 41CF-5974-D3E0-CAB0
+// uses-cert: stamp GOLD A3CE-0362-19B8-5CAD
 TEST(U14Words, TheStatusRegisterIsParsed)
 {
     const auto status =

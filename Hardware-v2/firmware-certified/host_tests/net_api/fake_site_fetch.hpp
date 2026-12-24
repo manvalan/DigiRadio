@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C79F-D3DF-5A09-76A0
+// uses-cert: stamp-file GOLD 87A9-3F2F-836D-9A59
 /// @file
 /// A release site that answers with what the test chose.
 #pragma once
@@ -14,10 +14,10 @@
 namespace api_test {
 
 /// What was last asked of the site.
-// uses-cert: stamp GOLD BE6D-5872-C94C-095F
+// uses-cert: stamp GOLD 9968-814D-D7EF-E70F
 struct SiteAsked {
     /// Keeps one question.
-    // uses-cert: stamp GOLD 4A37-5CE3-EEE0-A08C
+    // uses-cert: stamp GOLD 60F0-8DD2-291E-5946
     void note(const api::SiteUrl& asked, std::size_t room)
     {
         url = asked.text();
@@ -34,7 +34,7 @@ struct SiteAsked {
 };
 
 /// Serves one body, or one failure, and keeps what was asked.
-// uses-cert: stamp GOLD E0A7-4E4E-4150-013D
+// uses-cert: stamp GOLD 703B-D77F-7EEC-E779
 class FakeSiteFetch final : public api::ISiteFetch {
 public:
     /// The body served.
@@ -47,7 +47,7 @@ public:
     /// The body in the buffer; TooLarge when it fills it, as the port says.
     [[nodiscard]] std::expected<std::span<const std::byte>,
                                 api::SiteFetchError>
-        // uses-cert: stamp GOLD 0841-08D0-3A07-BAD2
+        // uses-cert: stamp GOLD F738-3A41-0FCA-505F
         fetch(const api::SiteUrl& url,
           std::span<std::byte> buffer) const override
     {

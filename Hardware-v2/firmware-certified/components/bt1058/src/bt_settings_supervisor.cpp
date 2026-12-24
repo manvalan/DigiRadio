@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 11AE-491E-4738-971A
+// uses-cert: stamp-file GOLD 0081-63BF-E1E9-DCDD
 /// @file
 /// Waits around the reconciliation of the settings of the BT1058.
 
@@ -11,10 +11,10 @@
 
 namespace bt1058 {
 
-// uses-cert: stamp GOLD 6EA1-D928-D378-7B50
+// uses-cert: stamp GOLD 49D2-672E-1604-0B75
 void BtSettingsSupervisor::begin() noexcept { identity_.ask(); }
 
-// uses-cert: stamp GOLD B045-EB55-CCDF-AD86
+// uses-cert: stamp GOLD EED6-E0AC-066F-460A
 void BtSettingsSupervisor::newPowerUp() noexcept
 {
     identity_.conclude();
@@ -22,7 +22,7 @@ void BtSettingsSupervisor::newPowerUp() noexcept
     backoff_.reset();
 }
 
-// uses-cert: stamp GOLD 4A43-4D70-325F-62BF
+// uses-cert: stamp GOLD 8699-2935-97F3-1391
 void BtSettingsSupervisor::onLine(const BtEvent& event)
 {
     if (isAsking()) {
@@ -32,7 +32,7 @@ void BtSettingsSupervisor::onLine(const BtEvent& event)
     }
 }
 
-// uses-cert: stamp GOLD 19D0-F836-597B-DFB6
+// uses-cert: stamp GOLD 92A7-4621-63B9-7D17
 void BtSettingsSupervisor::onAnswer(BtAnswerOutcome outcome,
                                     core::Instant<core::ms> now)
 {
@@ -58,7 +58,7 @@ void BtSettingsSupervisor::onAnswer(BtAnswerOutcome outcome,
     }
 }
 
-// uses-cert: stamp GOLD 3A0C-5C72-3A20-95ED
+// uses-cert: stamp GOLD 65F6-421B-014E-5796
 void BtSettingsSupervisor::markSent(core::Instant<core::ms> now) noexcept
 {
     if (isAsking()) {
@@ -69,7 +69,7 @@ void BtSettingsSupervisor::markSent(core::Instant<core::ms> now) noexcept
     since_ = now;
 }
 
-// uses-cert: stamp GOLD 3FFA-FBF7-3B44-71DE
+// uses-cert: stamp GOLD DA1C-3B63-B803-3DAD
 void BtSettingsSupervisor::tick(core::Instant<core::ms> now,
                                 DspClock clock) noexcept
 {
@@ -87,31 +87,31 @@ void BtSettingsSupervisor::tick(core::Instant<core::ms> now,
     }
 }
 
-// uses-cert: stamp GOLD 3DC7-26B0-82D9-8648
+// uses-cert: stamp GOLD A09B-DD2E-8FED-05E7
 ReconcileAction BtSettingsSupervisor::action() const noexcept
 {
     return isAsking() ? identity_.action() : reconciler_.action();
 }
 
-// uses-cert: stamp GOLD 1541-2ECA-1789-572D
+// uses-cert: stamp GOLD A7DC-AF1B-6421-04B4
 ReconcileFailure BtSettingsSupervisor::failure() const noexcept
 {
     return isAsking() ? ReconcileFailure::None : reconciler_.failure();
 }
 
-// uses-cert: stamp GOLD 8441-4D04-28A5-24F3
+// uses-cert: stamp GOLD 5E61-9F2B-C89E-6122
 std::string_view BtSettingsSupervisor::lineToSend() const noexcept
 {
     return isAsking() ? identity_.lineToSend() : reconciler_.lineToSend();
 }
 
-// uses-cert: stamp GOLD 6541-065E-0702-DD85
+// uses-cert: stamp GOLD 014A-7FB1-5518-3A6B
 bool BtSettingsSupervisor::isHeld() const noexcept
 {
     return clock_ == DspClock::Absent && action() == ReconcileAction::Send;
 }
 
-// uses-cert: stamp GOLD 8587-87C7-4029-54F4
+// uses-cert: stamp GOLD A339-86D6-959F-F668
 void BtSettingsSupervisor::giveUp(core::Instant<core::ms> now) noexcept
 {
     reconciler_.onTimeout();
@@ -119,7 +119,7 @@ void BtSettingsSupervisor::giveUp(core::Instant<core::ms> now) noexcept
     since_ = now;
 }
 
-// uses-cert: stamp GOLD 09B2-424E-98CC-C8BA
+// uses-cert: stamp GOLD AEF8-C5FB-B8B2-B90E
 bool BtSettingsSupervisor::isAsking() const noexcept
 {
     return identity_.action() != ReconcileAction::Done;

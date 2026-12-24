@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2212-C183-CEB2-6E65
+// uses-cert: stamp-file GOLD F6DC-89C2-033E-F62A
 /// @file
 /// The RDS published by the radio task for the other tasks.
 #pragma once
@@ -14,7 +14,7 @@
 namespace radio {
 
 /// One writer, any reader. About 1 KB.
-// uses-cert: stamp GOLD BCF6-E06D-9AFF-EE04
+// uses-cert: stamp GOLD 3F1F-CF93-1C80-FFC3
 class RdsBox final : public IRdsSource, public IFmTimeSource {
 public:
     /// Replaces the published picture and counters.

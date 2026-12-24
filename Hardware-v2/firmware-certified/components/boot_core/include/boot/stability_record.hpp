@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BD30-E0C9-3D36-2B50
+// uses-cert: stamp-file GOLD B65F-2F56-6E6C-C797
 /// @file
 /// What became of the write that marks the boot as stable, shared by the
 /// confirm task, which makes it, and the health card, which shows it.
@@ -15,7 +15,7 @@ namespace boot {
 enum class StableWrite : std::uint8_t { Pending, Failed, Recorded };
 
 /// Last outcome of the write; Pending until the stable uptime is reached.
-// uses-cert: stamp GOLD 343F-E85E-CB6A-07F7
+// uses-cert: stamp GOLD CC28-5337-EC7B-A881
 class StabilityRecord {
 public:
     /// Takes the outcome of the write just tried.

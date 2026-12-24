@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 391F-4275-F34E-736D
+// uses-cert: stamp-file GOLD 4B0F-76DB-25C5-ACE0
 /// @file
 /// Replacement of the start word of a pair of parameter cells of the DSP
 /// program image.
@@ -17,7 +17,7 @@ namespace dsp {
 
 /// The loader sends `word` wherever the program writes one of the two cells;
 /// the value of the image never reaches the chip.
-// uses-cert: stamp GOLD C214-5AC9-BE4D-00F7
+// uses-cert: stamp GOLD 6CFB-E42B-29A3-8325
 struct CellOverride {
     /// Left and right cell.
     StereoCells cells;

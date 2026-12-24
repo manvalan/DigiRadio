@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 41F8-BFDD-10CE-BD19
+// uses-cert: stamp-file GOLD CB71-9F5D-CAFC-AA58
 /// @file
 /// Words of GET /api/clock.
 #pragma once

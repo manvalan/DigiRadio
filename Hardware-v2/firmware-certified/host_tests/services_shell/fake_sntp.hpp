@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 944C-6967-46CC-5647
+// uses-cert: stamp-file GOLD 90C9-79AB-5FFB-97FC
 /// @file
 /// Doubles of the SNTP client and of the monotonic clock.
 #pragma once
@@ -13,18 +13,18 @@
 namespace svc_shell_test {
 
 /// Counts the starts, answers what the test chose and keeps the listener.
-// uses-cert: stamp GOLD E0C5-C890-A8C2-427A
+// uses-cert: stamp GOLD 225D-C0B0-C539-4FA1
 class FakeSntpApi final : public svc_shell::ISntpApi {
 public:
     /// Makes the next starts fail.
-    // uses-cert: stamp GOLD 73C8-4281-11E8-BCC1
+    // uses-cert: stamp GOLD 3738-94C3-8898-E31A
     void refuse() { result_ = std::unexpected(Error::StartFailed); }
 
     /// Makes the next starts succeed.
-    // uses-cert: stamp GOLD 42FF-9425-E811-F386
+    // uses-cert: stamp GOLD 6A4A-D251-9FB0-0E9E
     void accept() { result_ = {}; }
 
-    // uses-cert: stamp GOLD 7CCE-01F7-2BC9-BF93
+    // uses-cert: stamp GOLD FD02-5CE8-5304-31FA
     std::expected<void, svc_shell::SntpError> start(
         const svc_shell::SntpSettings& settings,
         svc_shell::ISntpListener& listener) override
@@ -36,18 +36,18 @@ public:
     }
 
     /// How many times the client was started.
-    // uses-cert: stamp GOLD 6E26-EC44-AA35-9F1A
+    // uses-cert: stamp GOLD 14BA-2CB0-0413-BD98
     [[nodiscard]] int starts() const { return starts_; }
 
     /// The settings of the last start.
-    // uses-cert: stamp GOLD B629-AE73-86FF-C308
+    // uses-cert: stamp GOLD E919-60C4-F58D-08A1
     [[nodiscard]] const svc_shell::SntpSettings& settings() const
     {
         return settings_.value();
     }
 
     /// The listener of the last start, or null.
-    // uses-cert: stamp GOLD 8400-98E8-7477-0CD2
+    // uses-cert: stamp GOLD A2A9-7B26-4C7F-78CC
     [[nodiscard]] svc_shell::ISntpListener* listener() const
     {
         return listener_;
@@ -62,10 +62,10 @@ private:
 };
 
 /// A monotonic clock that always shows the instant of the tests.
-// uses-cert: stamp GOLD 89AF-6A3D-D78D-ADF0
+// uses-cert: stamp GOLD 3482-E6C3-7E9C-BC8A
 class StillClock final : public core::IMonotonicClock {
 public:
-    // uses-cert: stamp GOLD 7686-2C92-E237-86C3
+    // uses-cert: stamp GOLD F68D-225A-D2EC-F6B3
     [[nodiscard]] core::Instant<core::ms> now() const override
     {
         return core::Instant<core::ms>{core::Delay<core::ms>{kReadAtMs}};

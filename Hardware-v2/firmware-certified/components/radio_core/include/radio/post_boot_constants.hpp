@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 65DE-342C-AAE6-AADF
+// uses-cert: stamp-file GOLD 6121-7970-8360-83B0
 /// @file
 /// Settings the plan gives the running application. Source: legacy driver
 /// Si4684Driver.cpp, configureAfterBoot (lines 572 to 733). Page numbers are

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 75BC-39E0-F6DB-15E0
+// uses-cert: stamp-file GOLD B639-C906-9596-8774
 /// @file
 /// Helpers that fill a command, shared by the command builders.
 #pragma once

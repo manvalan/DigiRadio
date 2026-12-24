@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C850-97BE-DCB9-F77D
+// uses-cert: stamp-file GOLD 1201-C607-D7DC-6262
 /// @file
 /// Expected values of the EEPROM endpoint tests.
 #pragma once

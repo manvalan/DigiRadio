@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6B84-94DA-D13A-BFC5
+// uses-cert: stamp-file GOLD 5C0B-E6DA-807C-CC49
 /// @file
 /// The calculations of the calibration.
 
@@ -18,7 +18,7 @@ namespace radio {
 namespace {
 
 /// Errors of the good readings, the first count of them.
-// uses-cert: stamp GOLD C10A-003C-57E2-8456
+// uses-cert: stamp GOLD FE0B-063A-4972-623F
 struct Offsets {
     /// Errors in ppm.
     std::array<std::int32_t, kOffsetSamples> ppm{};
@@ -27,7 +27,7 @@ struct Offsets {
 };
 
 /// Whether a reading has a signal and an offset that can be trusted.
-// uses-cert: stamp GOLD 0EED-86B2-7579-E540
+// uses-cert: stamp GOLD 5F69-42DF-8FC0-6180
 bool isGood(const FmSignal& reading) noexcept
 {
     const bool inRange = reading.freqOffset > kOffsetBottom &&
@@ -39,7 +39,7 @@ bool isGood(const FmSignal& reading) noexcept
 }
 
 /// The errors of the good readings, lowest first.
-// uses-cert: stamp GOLD 8240-4F18-4C23-93FE
+// uses-cert: stamp GOLD 1928-75E9-E23A-7F1A
 Offsets sortedGood(std::span<const FmSignal> readings) noexcept
 {
     Offsets good;
@@ -54,7 +54,7 @@ Offsets sortedGood(std::span<const FmSignal> readings) noexcept
 }
 
 /// The quotient rounded to the nearest whole number; divisor positive.
-// uses-cert: stamp GOLD A5C8-897D-D50A-5711
+// uses-cert: stamp GOLD C446-F777-5DA0-6761
 std::int64_t roundedQuotient(std::int64_t dividend,
                              std::int64_t divisor) noexcept
 {
@@ -63,7 +63,7 @@ std::int64_t roundedQuotient(std::int64_t dividend,
 }
 
 /// The mean of the errors, when they are close enough together.
-// uses-cert: stamp GOLD F8DC-5DE4-F9B0-2DD9
+// uses-cert: stamp GOLD 9D8E-B49E-324B-1329
 OffsetResult meanOf(std::span<const std::int32_t> kept) noexcept
 {
     if (kept.back() - kept.front() > kMaxSpread.value()) {
@@ -77,7 +77,7 @@ OffsetResult meanOf(std::span<const std::int32_t> kept) noexcept
 }
 
 /// The frequency that corrects a share of the error.
-// uses-cert: stamp GOLD D559-F09E-B94E-3C9C
+// uses-cert: stamp GOLD 892D-1860-4A4E-C181
 std::int64_t correctedHertz(CrystalFrequency current,
                             core::Deviation<core::ppm> measured) noexcept
 {
@@ -91,7 +91,7 @@ std::int64_t correctedHertz(CrystalFrequency current,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 251C-8400-52D0-9AD6
+// uses-cert: stamp GOLD E3EB-3FEF-3BF2-BAE0
 OffsetResult estimateOffset(std::span<const FmSignal> readings) noexcept
 {
     const Offsets good = sortedGood(readings);
@@ -103,7 +103,7 @@ OffsetResult estimateOffset(std::span<const FmSignal> readings) noexcept
     return meanOf(kept);
 }
 
-// uses-cert: stamp GOLD DFA2-DCFD-85F1-DD84
+// uses-cert: stamp GOLD 3449-DB6B-1ECC-115C
 OffsetResult combineStations(core::Deviation<core::ppm> first,
                              core::Deviation<core::ppm> second) noexcept
 {
@@ -116,7 +116,7 @@ OffsetResult combineStations(core::Deviation<core::ppm> first,
         static_cast<std::int32_t>(roundedQuotient(sum, 2)));
 }
 
-// uses-cert: stamp GOLD B2E3-D520-B15F-7332
+// uses-cert: stamp GOLD D60E-6D03-3167-CAC2
 std::expected<PowerUpParams, XtalError> proposeCrystal(
     const PowerUpParams& current,
     core::Deviation<core::ppm> measured) noexcept

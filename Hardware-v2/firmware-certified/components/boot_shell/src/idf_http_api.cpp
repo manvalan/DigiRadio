@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 456B-A6FB-803D-13E7
+// uses-cert: stamp-file GOLD 4C9C-0263-EEB1-7BE5
 /// @file
 /// ESP-IDF forwarders of the HTTP server seam: start, register, loopback GET.
 
@@ -26,7 +26,7 @@ namespace boot_shell {
 namespace {
 
 /// Runs the handler of a route for one request the ESP-IDF server received.
-// uses-cert: stamp GOLD E002-8374-0A0A-8645
+// uses-cert: stamp GOLD 8DB7-1F81-4A5E-4B2A
 esp_err_t dispatchRequest(httpd_req_t* request)
 {
     auto* handler = static_cast<IEspHttpHandler*>(request->user_ctx);
@@ -36,7 +36,7 @@ esp_err_t dispatchRequest(httpd_req_t* request)
 }
 
 /// Address of the path on the loopback host and port.
-// uses-cert: stamp GOLD 3453-2742-3E79-F9F5
+// uses-cert: stamp GOLD A843-B6ED-8291-075D
 std::string loopbackUrl(std::uint16_t port, std::string_view path)
 {
     return std::string("http://") + kLoopbackHost + ":" +
@@ -45,7 +45,7 @@ std::string loopbackUrl(std::uint16_t port, std::string_view path)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 7605-BC2A-429C-E81B
+// uses-cert: stamp GOLD 48DB-CEDC-D586-26B6
 EspResult<void> IdfHttpApi::start(std::uint16_t port)
 {
     httpd_config_t config = HTTPD_DEFAULT_CONFIG();
@@ -55,7 +55,7 @@ EspResult<void> IdfHttpApi::start(std::uint16_t port)
     return statusOf(httpd_start(&server_, &config));
 }
 
-// uses-cert: stamp GOLD D6CB-623B-E5C3-15E5
+// uses-cert: stamp GOLD D849-D246-75D8-24D5
 EspResult<void> IdfHttpApi::registerRoute(std::string_view path,
                                           boot::HttpMethod method,
                                           IEspHttpHandler& handler)
@@ -69,7 +69,7 @@ EspResult<void> IdfHttpApi::registerRoute(std::string_view path,
     return statusOf(httpd_register_uri_handler(server_, &uri));
 }
 
-// uses-cert: stamp GOLD CE0F-7EA1-9B1C-435E
+// uses-cert: stamp GOLD 01A6-DDC2-D97C-7ACD
 EspResult<std::uint16_t> IdfHttpApi::requestStatus(std::uint16_t port,
                                                    std::string_view path) const
 {

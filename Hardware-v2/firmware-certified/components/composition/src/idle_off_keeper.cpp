@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3A29-A9C8-E10C-AC40
+// uses-cert: stamp-file GOLD 6A66-AAD1-42E1-0717
 /// @file
 /// The idle switch-off over its readings.
 #include "composition/idle_off_keeper.hpp"
@@ -21,14 +21,14 @@ static_assert(std::to_underlying(svc::SpeakerListening::Paused) + 1 ==
               "one power state for each speaker state");
 
 /// The speaker state in the terms of the power rule.
-// uses-cert: stamp GOLD DC59-34B0-2FC5-3E49
+// uses-cert: stamp GOLD 6F89-95E2-A1B3-1624
 power::SpeakerState speakerOf(svc::SpeakerListening said) noexcept
 {
     return kSpeakerStates[std::to_underlying(said)];
 }
 
 /// Battery only when the charger says nothing feeds the board.
-// uses-cert: stamp GOLD E83B-6BC6-EC0E-9343
+// uses-cert: stamp GOLD 69F6-BD85-B23D-0CD4
 power::SupplyKind supplyOf(const power::PowerStatus& status) noexcept
 {
     if (!status.reading) {
@@ -42,14 +42,14 @@ power::SupplyKind supplyOf(const power::PowerStatus& status) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 637B-2CBF-38F3-B60A
+// uses-cert: stamp GOLD 43CA-2318-CBC8-A71B
 IdleOffKeeper::IdleOffKeeper(
     const IdleSensors& sensors, QuietSequence& quiet) noexcept
-    : sensors_{sensors}, quiet_{quiet}
+    : sensors_{sensors}, quiet_{quiet}, policy_{sensors.rule}
 {
 }
 
-// uses-cert: stamp GOLD 23BC-F253-EFDF-618A
+// uses-cert: stamp GOLD 58FF-6BAC-818C-3013
 void IdleOffKeeper::tick(core::Instant<core::ms> now)
 {
     const power::ListeningReadings readings = read(now);
@@ -62,7 +62,7 @@ void IdleOffKeeper::tick(core::Instant<core::ms> now)
     judge(readings, now);
 }
 
-// uses-cert: stamp GOLD 56D8-15F5-A519-6D2E
+// uses-cert: stamp GOLD E902-51D5-5015-8AF3
 power::ListeningView IdleOffKeeper::view(core::Instant<core::ms> now) const
 {
     const std::lock_guard held{mutex_};
@@ -73,7 +73,7 @@ power::ListeningView IdleOffKeeper::view(core::Instant<core::ms> now) const
     return {state_, policy_.remaining(now), quiet_.lastOff()};
 }
 
-// uses-cert: stamp GOLD 2BCB-2966-54E9-274C
+// uses-cert: stamp GOLD F90F-12AA-35F1-036F
 power::ListeningReadings IdleOffKeeper::read(
     core::Instant<core::ms> now) const
 {
@@ -84,7 +84,7 @@ power::ListeningReadings IdleOffKeeper::read(
             supplyOf(sensors_.power.latest())};
 }
 
-// uses-cert: stamp GOLD 2222-BA49-99C5-3057
+// uses-cert: stamp GOLD 7371-2A0A-E7A6-7139
 void IdleOffKeeper::noteOtherOff(power::AnalogState analog)
 {
     const bool wentOff = analog == power::AnalogState::Off &&
@@ -100,7 +100,7 @@ void IdleOffKeeper::noteOtherOff(power::AnalogState analog)
     }
 }
 
-// uses-cert: stamp GOLD 13FD-C813-E5A9-F7BF
+// uses-cert: stamp GOLD 1574-4DD8-8BFB-2D02
 void IdleOffKeeper::judge(
     const power::ListeningReadings& readings, core::Instant<core::ms> now)
 {
@@ -115,7 +115,7 @@ void IdleOffKeeper::judge(
     }
 }
 
-// uses-cert: stamp GOLD CB1A-7C90-7DFB-38AB
+// uses-cert: stamp GOLD 81DA-81E9-F6DE-0ED2
 void IdleOffKeeper::restartOnPlay()
 {
     const PlayCount plays = quiet_.plays();

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C06F-9D2C-CDBC-93E1
+// uses-cert: stamp-file GOLD 8DFE-B734-FDD0-ADBC
 /// @file
 /// The linking reader.
 
@@ -13,7 +13,7 @@ namespace radio {
 namespace {
 
 /// One query and where its reply goes.
-// uses-cert: stamp GOLD 1514-C42B-AD8A-AC44
+// uses-cert: stamp GOLD 4BAF-62C1-6211-D95B
 struct Query {
     SiCommand command;
     std::span<std::uint8_t> buffer;
@@ -21,7 +21,7 @@ struct Query {
 
 /// Sends the query, parses the reply and keeps it.
 template <typename Parsed>
-// uses-cert: stamp GOLD 4A62-E5E9-D5B4-AD17
+// uses-cert: stamp GOLD ABE2-8EE4-6374-7045
 RadioStatus keepReply(TunerLink& link, const Query& query,
                       RadioResult<Parsed> (*parse)(const SiReply&) noexcept,
                       DabLinkStore& store)
@@ -33,7 +33,7 @@ RadioStatus keepReply(TunerLink& link, const Query& query,
 
 }  // namespace
 
-// uses-cert: stamp GOLD F7D9-A9D4-5073-064F
+// uses-cert: stamp GOLD ED3F-C0BB-6985-485A
 RadioStatus DabLinkReader::read(TunerLink& link, DabServiceId service,
                                 DabLinkStore& store)
 {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0D70-056D-DC06-E36C
+// uses-cert: stamp-file GOLD C8E1-3A42-5767-A722
 /// @file
 /// Tests of the chip reset codes: each code maps to one raw cause, and the
 /// boot core turns that cause into the kind the guard uses.
@@ -30,7 +30,7 @@ constexpr std::array<ResetKind, kCodeCount> kExpectedKinds = {
     ResetKind::Brownout,   ResetKind::Other,
 };
 
-// uses-cert: stamp GOLD 4C47-BB9D-B87B-EB28
+// uses-cert: stamp GOLD 155D-E488-70BF-D60C
 TEST(ResetCause, EveryChipCodeMapsToItsKind)
 {
     for (std::size_t code = 0; code < kCodeCount; ++code) {
@@ -41,21 +41,21 @@ TEST(ResetCause, EveryChipCodeMapsToItsKind)
     }
 }
 
-// uses-cert: stamp GOLD EE30-7F4C-DC32-1918
+// uses-cert: stamp GOLD 94C9-28E0-A5A7-132F
 TEST(ResetCause, CodeOutsideTheTableIsUnknown)
 {
     EXPECT_EQ(boot_shell::rawResetFromChip(boot_shell_test::kUnknownChipCode),
               RawResetReason::Unknown);
 }
 
-// uses-cert: stamp GOLD 922A-A18D-DAA7-899B
+// uses-cert: stamp GOLD 5885-5CEB-C74E-B355
 TEST(ResetCause, NegativeCodeIsUnknown)
 {
     EXPECT_EQ(boot_shell::rawResetFromChip(boot_shell_test::kNegativeChipCode),
               RawResetReason::Unknown);
 }
 
-// uses-cert: stamp GOLD 73E2-5B9B-A1F4-ADE7
+// uses-cert: stamp GOLD 56E8-23D3-C9DB-22AA
 TEST(ResetCause, TableHasOneEntryPerChipCode)
 {
     EXPECT_EQ(boot_shell::kChipResetTable.size(), kCodeCount);

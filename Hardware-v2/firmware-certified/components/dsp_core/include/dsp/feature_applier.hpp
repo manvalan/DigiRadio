@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DDA5-35F4-FD2B-27A0
+// uses-cert: stamp-file GOLD 06B1-FF72-8BBF-F435
 /// @file
 /// Keeps the wanted sound and writes it on the running program.
 #pragma once
@@ -17,12 +17,12 @@ namespace dsp {
 /// Owner of the wanted sound. It belongs to the task that owns the bus. A
 /// stage whose cells may not hold the wanted filter is marked, and written
 /// again by reapply().
-// uses-cert: stamp GOLD D1DF-E57F-4258-772F
+// uses-cert: stamp GOLD 0971-E420-A90E-51AA
 class FeatureApplier {
 public:
     /// Uses the EQ writer, which must outlive this object. Nothing is wanted
     /// yet: the sound is the one of the program.
-    // uses-cert: stamp GOLD 3E6C-9CE2-C5BB-4A8E
+    // uses-cert: stamp GOLD B045-250B-69A1-EF9C
     explicit FeatureApplier(EqWriter& eq) noexcept : eq_(eq) {}
 
     /// Writes the stages the change alters and adopts it. On the first
@@ -39,7 +39,7 @@ public:
     void invalidate() noexcept;
 
     /// The wanted sound.
-    // uses-cert: stamp GOLD 1FF2-D350-091B-9269
+    // uses-cert: stamp GOLD F353-79D4-D0D2-3DFC
     [[nodiscard]] const SoundSettings& desired() const noexcept
     {
         return desired_;

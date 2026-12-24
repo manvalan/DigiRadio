@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3A34-BCC6-2561-6F3F
+// uses-cert: stamp-file GOLD 3C61-EDCA-870C-2D42
 /// @file
 /// Values of the per-board option "ESP32 I2S off". Values only: no function
 /// lives here.

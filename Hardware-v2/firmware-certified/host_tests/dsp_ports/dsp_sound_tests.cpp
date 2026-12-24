@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CC13-C5B6-A1E7-E0B7
+// uses-cert: stamp-file GOLD AE44-1039-85CB-0784
 /// @file
 /// Host tests of the writable sound section, against a published status and
 /// against the real DSP task.
@@ -31,7 +31,7 @@ using dsp_ports::test::runTask;
 using dsp_ports::test::ScriptedDsp;
 
 /// The section over a status the test publishes.
-// uses-cert: stamp GOLD FD74-B4DD-8088-7776
+// uses-cert: stamp GOLD C199-6506-25E2-F20F
 struct SectionBench {
     /// Commands of the section.
     dsp::AudioMailbox mailbox;
@@ -42,7 +42,7 @@ struct SectionBench {
 };
 
 /// The sound of the program with one profile band changed.
-// uses-cert: stamp GOLD E8A9-38F1-94EB-147D
+// uses-cert: stamp GOLD D5E6-033E-6211-7A98
 dsp_ports::SoundView changed(const dsp_ports::SoundView& from)
 {
     dsp_ports::SoundView asked = from;
@@ -51,7 +51,7 @@ dsp_ports::SoundView changed(const dsp_ports::SoundView& from)
 }
 
 /// The settings of the command the chip saw last.
-// uses-cert: stamp GOLD A82F-54CD-1526-02D9
+// uses-cert: stamp GOLD 92CE-59B1-9DAA-0123
 dsp::ProfileBands sentBands(ScriptedDsp& chip)
 {
     const auto seen = chip.commands();
@@ -60,7 +60,7 @@ dsp::ProfileBands sentBands(ScriptedDsp& chip)
 }
 
 /// The adapter over the real task on a fake chip.
-// uses-cert: stamp GOLD CE1F-C5EC-09F9-53B6
+// uses-cert: stamp GOLD B445-04B3-28BE-CC79
 struct LiveBench : dsp::test::TaskBench {
     /// Sound section over the task.
     dsp_ports::DspSound section{mailbox, snapshot};
@@ -69,7 +69,7 @@ struct LiveBench : dsp::test::TaskBench {
 };
 
 /// Applies the profile while the task runs.
-// uses-cert: stamp GOLD 4AA1-E797-77D8-9626
+// uses-cert: stamp GOLD F40C-ABD9-C57A-267D
 std::expected<void, PortFailure> appliedLive(
     LiveBench& bench, const api::AudioProfileView& profile)
 {
@@ -78,7 +78,7 @@ std::expected<void, PortFailure> appliedLive(
 }
 
 /// The profile shown, with one band changed.
-// uses-cert: stamp GOLD 45F0-DA99-C4EB-27A4
+// uses-cert: stamp GOLD 262A-4F7C-3514-65F9
 api::AudioProfileView changedProfile(LiveBench& bench)
 {
     api::AudioProfileView profile = bench.adapter.profile().value();
@@ -90,7 +90,7 @@ api::AudioProfileView changedProfile(LiveBench& bench)
 
 /// With nothing wanted the app sees the sound of the program, and sending it
 /// back commands nothing.
-// uses-cert: stamp GOLD 15FE-090D-4FDC-B43D
+// uses-cert: stamp GOLD BF1C-F1B1-C7B2-AF6B
 TEST(DspSound, TheShippedSoundNeedsNoCommand)
 {
     SectionBench bench;
@@ -102,7 +102,7 @@ TEST(DspSound, TheShippedSoundNeedsNoCommand)
 }
 
 /// A changed band is sent as custom, the others as the program's.
-// uses-cert: stamp GOLD 6F72-A831-873B-9D31
+// uses-cert: stamp GOLD AE0B-0303-2E91-1965
 TEST(DspSound, SendsOnlyTheChangedBandAsCustom)
 {
     SectionBench bench;
@@ -118,7 +118,7 @@ TEST(DspSound, SendsOnlyTheChangedBandAsCustom)
 
 /// The high pass, the enhancements and a gain out of the EQ's range are
 /// refused before any command.
-// uses-cert: stamp GOLD 56B2-A9C5-85F9-4B9E
+// uses-cert: stamp GOLD 3AFE-F1B3-D044-B35F
 TEST(DspSound, RefusesWhatCannotBeMade)
 {
     SectionBench bench;
@@ -138,7 +138,7 @@ TEST(DspSound, RefusesWhatCannotBeMade)
 }
 
 /// The failure of the command reaches the app.
-// uses-cert: stamp GOLD 919F-CE7D-ED70-14DC
+// uses-cert: stamp GOLD 18B4-0725-6103-6E95
 TEST(DspSound, PassesOnTheFailureOfTheCommand)
 {
     SectionBench bench;
@@ -151,7 +151,7 @@ TEST(DspSound, PassesOnTheFailureOfTheCommand)
 
 /// The applied band reaches the chip, shows in the profile and can be taken
 /// back.
-// uses-cert: stamp GOLD 8CBF-FBCD-E9EC-D348
+// uses-cert: stamp GOLD 6835-068D-D456-2B47
 TEST(DspSoundEndToEnd, AppliesShowsAndRestoresABand)
 {
     LiveBench bench;
@@ -170,7 +170,7 @@ TEST(DspSoundEndToEnd, AppliesShowsAndRestoresABand)
 }
 
 /// The whole apply answers within the reply time of the port.
-// uses-cert: stamp GOLD 4333-3F1E-5704-DBD5
+// uses-cert: stamp GOLD B8BE-EFD5-C137-C05E
 TEST(DspSoundEndToEnd, AnswersInTimeEvenWithoutATask)
 {
     LiveBench bench;
@@ -183,7 +183,7 @@ TEST(DspSoundEndToEnd, AnswersInTimeEvenWithoutATask)
 }
 
 /// A bus failure while writing leaves the profile as it was.
-// uses-cert: stamp GOLD 0654-8464-1990-CB58
+// uses-cert: stamp GOLD 2973-1D61-1C07-068A
 TEST(DspSoundEndToEnd, AFailedWriteChangesNothing)
 {
     LiveBench bench;
@@ -197,7 +197,7 @@ TEST(DspSoundEndToEnd, AFailedWriteChangesNothing)
 }
 
 /// Without the supply no EQ command is sent.
-// uses-cert: stamp GOLD 9313-0B75-2C4E-EB79
+// uses-cert: stamp GOLD 705C-9FB7-7D50-C802
 TEST(DspSoundEndToEnd, SendsNothingWithoutSupply)
 {
     LiveBench bench;
@@ -209,7 +209,7 @@ TEST(DspSoundEndToEnd, SendsNothingWithoutSupply)
 
 /// The levels shown are those of the chip: with them a band can be changed,
 /// and another level is refused.
-// uses-cert: stamp GOLD 01FA-FFC9-7823-D328
+// uses-cert: stamp GOLD 7C92-B1C4-FA57-2A15
 TEST(DspSoundEndToEnd, ChangesABandUnderTheLevelsOfTheChip)
 {
     LiveBench bench;

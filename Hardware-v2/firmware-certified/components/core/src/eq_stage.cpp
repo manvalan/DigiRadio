@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EE01-8FBA-E83E-AC5C
+// uses-cert: stamp-file GOLD 22F8-DE2D-CECE-8C59
 /// @file
 /// Checks of the quality factor.
 
@@ -8,7 +8,7 @@
 
 namespace core {
 
-// uses-cert: stamp GOLD C072-89FC-BB83-477F
+// uses-cert: stamp GOLD 360F-B153-1D65-A56B
 std::expected<QFactor, RangeError> QFactor::make(
     Ratio<percent> hundredths) noexcept
 {
@@ -21,7 +21,7 @@ std::expected<QFactor, RangeError> QFactor::make(
     return QFactor(hundredths);
 }
 
-// uses-cert: stamp GOLD BC7D-452C-72D8-435B
+// uses-cert: stamp GOLD 0C96-D208-C581-9CFE
 std::expected<QFactor, RangeError> QFactor::make(double factor) noexcept
 {
     const double steps = std::round(factor * kQStepsPerUnit);

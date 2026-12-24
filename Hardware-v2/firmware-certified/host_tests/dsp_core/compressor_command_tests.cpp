@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1417-FA58-B0DD-3B2D
+// uses-cert: stamp-file GOLD 8F3D-CFB1-1AE8-5372
 /// @file
 /// Host tests of the compressor curve command.
 
@@ -19,7 +19,7 @@ using dsp::test::TaskBench;
 
 /// Factory puts the v1 curve in the four bands of both channels, Bypass
 /// puts back the flat tables; the source comes back.
-// uses-cert: stamp GOLD 34EB-2CA6-324C-E6FB
+// uses-cert: stamp GOLD E678-5AA7-8F2D-8A7D
 TEST(CompressorCommand, LoadsEveryBandOfBothChannels)
 {
     TaskBench bench;
@@ -34,7 +34,7 @@ TEST(CompressorCommand, LoadsEveryBandOfBothChannels)
 }
 
 /// A failure halfway reports it and leaves the source muted.
-// uses-cert: stamp GOLD 9468-3DE7-FEF6-E2E8
+// uses-cert: stamp GOLD 83FC-8399-78B5-25CE
 TEST(CompressorCommand, FailureHalfwayLeavesTheSourceMuted)
 {
     TaskBench bench;
@@ -49,7 +49,7 @@ TEST(CompressorCommand, FailureHalfwayLeavesTheSourceMuted)
 }
 
 /// A word that does not read back fails the load and keeps the mute.
-// uses-cert: stamp GOLD 8C30-2C87-7C51-5673
+// uses-cert: stamp GOLD 0B52-8519-A47B-3048
 TEST(CompressorCommand, WordThatDoesNotReadBackFails)
 {
     TaskBench bench;

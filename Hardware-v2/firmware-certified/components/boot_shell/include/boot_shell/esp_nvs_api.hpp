@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F01E-8DFB-C5E0-03F3
+// uses-cert: stamp-file GOLD 8F00-E6F3-C6F5-2B19
 /// @file
 /// Seam over the ESP-IDF NVS calls used for the abnormal-reset counter.
 #pragma once
@@ -13,7 +13,7 @@ namespace boot_shell {
 
 /// Access to the NVS namespaces of the board. The interface has no erase
 /// operation: the boot shell cannot erase NVS through it.
-// uses-cert: stamp GOLD 93E3-243B-5317-C16E
+// uses-cert: stamp GOLD 2099-3BA9-DF11-49DA
 class IEspNvsApi {
 public:
     /// Lets the concrete seam release its resources.

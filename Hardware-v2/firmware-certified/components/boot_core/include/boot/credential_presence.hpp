@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B578-4963-0F2C-A998
+// uses-cert: stamp-file GOLD 2C2F-A84B-EB56-24F6
 /// @file
 /// Whether the boot found Wi-Fi credentials, shared between the start that
 /// reads them and the health card that shows it.
@@ -19,7 +19,7 @@ enum class CredentialPresence : std::uint8_t {
 
 /// The presence, written by the main task and read by the HTTP and confirm
 /// tasks.
-// uses-cert: stamp GOLD A0E9-9E13-4552-15E4
+// uses-cert: stamp GOLD 8962-E39B-BD17-B8D5
 class CredentialPresenceCell {
 public:
     /// Starts at Present: nothing is missing before the read.

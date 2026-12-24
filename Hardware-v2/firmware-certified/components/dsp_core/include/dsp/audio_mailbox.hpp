@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8843-35C9-E324-E5E3
+// uses-cert: stamp-file GOLD 4AB0-2881-AC9E-7145
 /// @file
 /// Hand over of audio commands from other tasks to the DSP task.
 #pragma once
@@ -19,14 +19,14 @@ namespace dsp {
 
 /// Bounded queue of commands and their answers. Any task submits and waits;
 /// only the DSP task takes and completes. It never touches the chip.
-// uses-cert: stamp GOLD BC95-25C5-0E38-B5AA
+// uses-cert: stamp GOLD 8AA9-1DDC-AF00-6004
 class AudioMailbox {
 public:
     /// Name of one submitted command; it is never given twice.
     enum class Ticket : std::uint64_t {};
 
     /// A command the DSP task has to carry out.
-    // uses-cert: stamp GOLD F86D-3582-5C4A-1F2C
+    // uses-cert: stamp GOLD 6016-9CC4-A200-67D2
     struct Pending {
         /// What complete() is told.
         Ticket ticket;
@@ -65,7 +65,7 @@ private:
     enum class Stage : std::uint8_t { Free, Queued, Taken, Answered };
 
     /// Room for one command and its answer.
-    // uses-cert: stamp GOLD 9142-A64A-E57C-0D94
+    // uses-cert: stamp GOLD 5705-A8E2-3132-363D
     struct Slot {
         /// Where its command stands.
         Stage stage = Stage::Free;

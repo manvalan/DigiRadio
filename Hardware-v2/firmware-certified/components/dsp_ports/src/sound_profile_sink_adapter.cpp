@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FF42-3911-0864-016D
+// uses-cert: stamp-file GOLD 52C6-56F5-899B-F9ED
 /// @file
 /// The sound profile of a source over the DSP task.
 
@@ -13,7 +13,7 @@ namespace dsp_ports {
 static_assert(kProfileCommandTimeout < kProfileReplyBound,
               "the sink must answer within the time the selector allows");
 
-// uses-cert: stamp GOLD EDD2-F3BE-044B-30AA
+// uses-cert: stamp GOLD 716C-40E5-AFB6-BF96
 std::expected<void, svc::SinkError> SoundProfileSinkAdapter::apply(
     svc::ProfiledSource source, const core::SoundProfile& profile)
 {
@@ -27,7 +27,7 @@ std::expected<void, svc::SinkError> SoundProfileSinkAdapter::apply(
 }
 
 /// Whether the last status lets a command be carried out.
-// uses-cert: stamp GOLD 555E-D197-1B67-C5D4
+// uses-cert: stamp GOLD 146D-EADD-F0D4-B737
 std::expected<void, svc::SinkError> SoundProfileSinkAdapter::ready() const
 {
     const dsp::DspState state = snapshot_.latest().state;
@@ -41,7 +41,7 @@ std::expected<void, svc::SinkError> SoundProfileSinkAdapter::ready() const
 }
 
 /// Carries out the command and translates its failure.
-// uses-cert: stamp GOLD F5BC-A95A-1D22-2547
+// uses-cert: stamp GOLD 966D-2152-EFAB-72C5
 std::expected<void, svc::SinkError> SoundProfileSinkAdapter::send(
     const dsp::ApplySourceSound& command)
 {
@@ -53,7 +53,7 @@ std::expected<void, svc::SinkError> SoundProfileSinkAdapter::send(
 
 /// The DSP task answers Unhealthy to what waits when it stops running, so
 /// the status says which of the two it was.
-// uses-cert: stamp GOLD 9C71-1947-1455-4610
+// uses-cert: stamp GOLD A055-FC7B-16B2-C9E2
 svc::SinkError SoundProfileSinkAdapter::failureOf(dsp::DspError cause) const
 {
     if (cause == dsp::DspError::Unhealthy) {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4E57-4EC7-DDFA-6C4E
+// uses-cert: stamp-file GOLD 32DD-7DB2-CB49-7754
 /// @file
 /// Where the settings of following live in NVS, and their layout.
 #pragma once

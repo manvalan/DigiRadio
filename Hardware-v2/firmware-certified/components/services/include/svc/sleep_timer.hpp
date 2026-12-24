@@ -1,6 +1,6 @@
-// uses-cert: stamp-file GOLD 40B5-763D-25E5-CF17
+// uses-cert: stamp-file GOLD 7A0A-0E9A-F6CF-0B95
 /// @file
-/// Countdown to standby, with a fade out at its end.
+/// Countdown to the switch-off, with a fade out at its end.
 #pragma once
 
 #include <cstdint>
@@ -16,7 +16,7 @@
 namespace svc {
 
 /// Lengths a sleep can have.
-// uses-cert: stamp GOLD 5DDA-828B-4AF8-6ECD
+// uses-cert: stamp GOLD EB13-F3B4-AB71-8098
 struct SleepRange {
     /// The shortest sleep.
     static constexpr core::Delay<minute> kMin = kMinSleep;
@@ -28,14 +28,14 @@ struct SleepRange {
 using SleepMinutes = core::Bounded<core::Delay<minute>, SleepRange>;
 
 /// Nothing to do on this tick.
-// uses-cert: stamp GOLD C9AF-BD75-70C0-ED30
+// uses-cert: stamp GOLD E690-64DC-475B-5343
 struct NoStep {
     /// There is only one.
     bool operator==(const NoStep&) const = default;
 };
 
 /// The volume has to be that far down the fade out.
-// uses-cert: stamp GOLD 80E9-6E02-480D-C887
+// uses-cert: stamp GOLD FE51-793F-A3F2-BDD0
 struct FadeStep {
     FadeProgress progress;
 
@@ -44,17 +44,17 @@ struct FadeStep {
 };
 
 /// The time is up.
-// uses-cert: stamp GOLD DDA4-F373-C9F4-0B69
-struct StandbyStep {
+// uses-cert: stamp GOLD 4E4F-884F-B984-046E
+struct EndStep {
     /// There is only one.
-    bool operator==(const StandbyStep&) const = default;
+    bool operator==(const EndStep&) const = default;
 };
 
 /// What one tick asks for.
-using SleepStep = std::variant<NoStep, FadeStep, StandbyStep>;
+using SleepStep = std::variant<NoStep, FadeStep, EndStep>;
 
-/// Counts down to standby on the monotonic clock.
-// uses-cert: stamp GOLD F445-3E70-7138-F383
+/// Counts down to the switch-off on the monotonic clock.
+// uses-cert: stamp GOLD E5F2-2732-D94C-41E8
 class SleepTimer {
 public:
     /// Starts, or restarts, a sleep.
@@ -64,7 +64,7 @@ public:
     /// up to the caller.
     void cancel() noexcept;
 
-    /// What to do now. Standby is answered once, then the timer is stopped.
+    /// What to do now. The end is answered once, then the timer is stopped.
     [[nodiscard]] SleepStep tick(core::Instant<core::ms> now);
 
     /// Whether a sleep is running.
@@ -74,12 +74,15 @@ public:
     [[nodiscard]] std::optional<core::Delay<core::ms>> remaining(
         core::Instant<core::ms> now) const;
 
+    /// The length asked of the running sleep; zero with none.
+    [[nodiscard]] core::Delay<minute> chosen() const noexcept;
+
 private:
     /// A running sleep.
-    // uses-cert: stamp GOLD 50FA-9984-0E80-7674
+    // uses-cert: stamp GOLD 9FCF-214D-71BE-16F9
     struct Countdown {
         core::Instant<core::ms> start;
-        core::Delay<core::ms> duration;
+        core::Delay<minute> length;
     };
 
     /// The time left of that sleep; an instant before its start counts as

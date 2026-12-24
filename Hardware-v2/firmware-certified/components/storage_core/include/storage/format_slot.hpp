@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6591-BA93-0B6A-8A93
+// uses-cert: stamp-file GOLD 0611-00C3-6CE5-643B
 /// @file
 /// At most one format request, handed from the asking task to the one that
 /// formats.
@@ -25,7 +25,7 @@ enum class FormatActivity : std::uint8_t {
 };
 
 /// The one format request. Safe between tasks.
-// uses-cert: stamp GOLD 87F2-4E7D-4234-BC95
+// uses-cert: stamp GOLD D1FA-6821-CB65-3A0A
 class FormatSlot {
 public:
     /// Keeps the command, or AlreadyRunning.

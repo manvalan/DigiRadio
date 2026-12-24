@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EBEE-DF69-51F5-F713
+// uses-cert: stamp-file GOLD ED59-362F-B973-35F9
 /// @file
 /// The answers the radio asks of the rest of the board, while the parts that
 /// own them are not composed.
@@ -12,7 +12,7 @@ namespace composition {
 
 /// The analog state of the radio, read from the view of the gate: one rule
 /// for the radio and the confirmation.
-// uses-cert: stamp GOLD 9BB4-CC65-93E4-127F
+// uses-cert: stamp GOLD E7A1-696D-40A4-B16E
 class RadioAnalogState final : public radio::IAnalogState {
 public:
     /// Reads the view, which must outlive this state.
@@ -31,7 +31,7 @@ private:
 /// The use of the radio until the source selector is composed: always
 /// another source, so the following never retunes on its own. Listening
 /// would let it act while the user hears Bluetooth.
-// uses-cert: stamp GOLD 5887-AAEF-47FA-562D
+// uses-cert: stamp GOLD E7BA-1689-3ED2-C8EE
 class RadioUseBeforeSelector final : public radio::IRadioUse {
 public:
     /// Always OtherSource.

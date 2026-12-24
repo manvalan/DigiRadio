@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9CAC-7809-B43C-74C4
+// uses-cert: stamp-file GOLD 492C-3816-D339-CC45
 /// @file
 /// Byte layout of the stored profiles.
 
@@ -23,7 +23,7 @@ using Bytes = std::span<const std::uint8_t>;
 using Bands = std::array<core::EqStage, core::kEqStageCount>;
 
 /// Appends two little-endian bytes.
-// uses-cert: stamp GOLD C2EE-A6A6-7654-52A7
+// uses-cert: stamp GOLD 1DE9-CDBF-D80F-FE03
 void appendU16(std::vector<std::uint8_t>& out, std::uint16_t value)
 {
     out.push_back(static_cast<std::uint8_t>(value));
@@ -31,7 +31,7 @@ void appendU16(std::vector<std::uint8_t>& out, std::uint16_t value)
 }
 
 /// The number in the two little-endian bytes at the offset.
-// uses-cert: stamp GOLD B020-A0C1-C61E-5FEB
+// uses-cert: stamp GOLD A162-C728-09EE-06C5
 std::uint16_t readU16(Bytes bytes, std::size_t at)
 {
     return static_cast<std::uint16_t>(bytes[at] |
@@ -39,7 +39,7 @@ std::uint16_t readU16(Bytes bytes, std::size_t at)
 }
 
 /// The signed number in the two bytes at the offset.
-// uses-cert: stamp GOLD 1FE5-65D5-CD11-C321
+// uses-cert: stamp GOLD 8785-E7F8-F7B5-AF19
 core::Level<core::ddB> levelAt(Bytes bytes, std::size_t at)
 {
     return core::Level<core::ddB>(
@@ -47,7 +47,7 @@ core::Level<core::ddB> levelAt(Bytes bytes, std::size_t at)
 }
 
 /// Appends a level as two bytes.
-// uses-cert: stamp GOLD CEED-5066-76B9-63BD
+// uses-cert: stamp GOLD BEEF-0AC9-6E6C-41CE
 void appendLevel(std::vector<std::uint8_t>& out,
                  core::Level<core::ddB> level)
 {
@@ -55,7 +55,7 @@ void appendLevel(std::vector<std::uint8_t>& out,
 }
 
 /// Appends a stage; a factory one is all zeros.
-// uses-cert: stamp GOLD 6E7D-D064-212E-627B
+// uses-cert: stamp GOLD 7E45-116A-F382-F466
 void appendStage(std::vector<std::uint8_t>& out, const core::EqStage& stage)
 {
     const auto* band = std::get_if<core::EqBand>(&stage);
@@ -70,7 +70,7 @@ void appendStage(std::vector<std::uint8_t>& out, const core::EqStage& stage)
 }
 
 /// Appends the record of one profile.
-// uses-cert: stamp GOLD CBA8-0A17-1DD8-71AA
+// uses-cert: stamp GOLD 223B-45C5-F308-3BB2
 void appendProfile(std::vector<std::uint8_t>& out,
                    const core::SoundProfile& profile)
 {
@@ -86,7 +86,7 @@ void appendProfile(std::vector<std::uint8_t>& out,
 }
 
 /// The band of a stored stage, if its three values are valid.
-// uses-cert: stamp GOLD 9D22-D286-9F44-C048
+// uses-cert: stamp GOLD 8EE2-F2D8-B7CE-54CD
 std::optional<core::EqStage> bandAt(Bytes stage)
 {
     const auto frequency = core::EqFrequency::make(core::Frequency<core::Hz>(
@@ -101,7 +101,7 @@ std::optional<core::EqStage> bandAt(Bytes stage)
 }
 
 /// The stored stage, if it is one encode writes.
-// uses-cert: stamp GOLD 59B1-50CE-13A0-7F8B
+// uses-cert: stamp GOLD CCD7-9F57-6390-F2D0
 std::optional<core::EqStage> stageAt(Bytes stage)
 {
     if (stage[kStageKindOffset] == kBandStageKind) {
@@ -116,7 +116,7 @@ std::optional<core::EqStage> stageAt(Bytes stage)
 }
 
 /// All the stages of a record, or nothing when one is refused.
-// uses-cert: stamp GOLD 7E0D-159C-140B-3030
+// uses-cert: stamp GOLD A5CF-0F32-8BE5-E7EC
 std::optional<Bands> bandsAt(Bytes record)
 {
     Bands bands;
@@ -132,7 +132,7 @@ std::optional<Bands> bandsAt(Bytes record)
 }
 
 /// The bass setting of a record.
-// uses-cert: stamp GOLD 2239-08C7-B243-AD92
+// uses-cert: stamp GOLD F9E9-A056-9262-32BF
 std::optional<core::BassEnhancer> bassAt(Bytes record)
 {
     const std::uint8_t mode = record[kRecordBassModeOffset];
@@ -147,7 +147,7 @@ std::optional<core::BassEnhancer> bassAt(Bytes record)
 }
 
 /// The parts of a record, each inside its range.
-// uses-cert: stamp GOLD D1B5-CAB8-791E-EDD2
+// uses-cert: stamp GOLD 316B-08E0-667D-258F
 std::optional<core::SoundProfileParts> partsAt(Bytes record)
 {
     const auto bands = bandsAt(record);
@@ -164,7 +164,7 @@ std::optional<core::SoundProfileParts> partsAt(Bytes record)
 }
 
 /// The profile of a record, through the checks of SoundProfile.
-// uses-cert: stamp GOLD 4E84-8A8D-F59B-E437
+// uses-cert: stamp GOLD D2CA-04CB-DCD2-FE1C
 std::optional<core::SoundProfile> profileAt(Bytes record)
 {
     const auto parts = partsAt(record);
@@ -180,7 +180,7 @@ std::optional<core::SoundProfile> profileAt(Bytes record)
 
 /// The records of the frame, after checking the version first, then the
 /// length and the CRC-32.
-// uses-cert: stamp GOLD E020-CA42-2380-E7E4
+// uses-cert: stamp GOLD DB78-1179-879E-FD61
 std::expected<Bytes, ProfileDecodeError> recordsOf(Bytes bytes)
 {
     if (!bytes.empty() && bytes.front() != kProfileBlobVersion) {
@@ -197,7 +197,7 @@ std::expected<Bytes, ProfileDecodeError> recordsOf(Bytes bytes)
 }
 
 /// All the records, or Corrupt: never part of them.
-// uses-cert: stamp GOLD 1512-5E10-D0D1-8A34
+// uses-cert: stamp GOLD A976-5B6C-48B4-A165
 std::expected<ProfileSet, ProfileDecodeError> readRecords(Bytes records)
 {
     ProfileSet set = ProfileSet::factory();
@@ -215,7 +215,7 @@ std::expected<ProfileSet, ProfileDecodeError> readRecords(Bytes records)
 
 }  // namespace
 
-// uses-cert: stamp GOLD E688-A0F1-F023-13AD
+// uses-cert: stamp GOLD B82E-D10C-D1B8-9CF0
 std::vector<std::uint8_t> ProfileCodec::encode(const ProfileSet& set)
 {
     std::vector<std::uint8_t> bytes{kProfileBlobVersion};
@@ -226,7 +226,7 @@ std::vector<std::uint8_t> ProfileCodec::encode(const ProfileSet& set)
     return bytes;
 }
 
-// uses-cert: stamp GOLD 3603-D9F3-155C-D23F
+// uses-cert: stamp GOLD 2403-5D5C-69C0-98A8
 std::expected<ProfileSet, ProfileDecodeError> ProfileCodec::decode(
     std::span<const std::uint8_t> bytes)
 {

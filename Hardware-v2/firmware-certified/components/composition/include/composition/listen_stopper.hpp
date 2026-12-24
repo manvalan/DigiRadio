@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 371B-270E-6714-FB27
+// uses-cert: stamp-file GOLD 1521-0CAB-3DEF-B603
 /// @file
 /// The stop of a person: forget the pending switch-on, then the ordered
 /// switch-off.
@@ -15,7 +15,7 @@
 namespace composition {
 
 /// What the stopper acts through. All of it outlives the stopper.
-// uses-cert: stamp GOLD EE01-EAB7-EDB1-7608
+// uses-cert: stamp GOLD ADD0-F3EC-4598-0DFC
 struct StopPorts {
     /// Forgets the switch-on still settling.
     ListenStarter& starter;
@@ -28,7 +28,7 @@ struct StopPorts {
 };
 
 /// Stops for the routes and the keys.
-// uses-cert: stamp GOLD 8B02-EE41-695A-7095
+// uses-cert: stamp GOLD DE18-2B8A-4FDB-D141
 class ListenStopper final : public api::IListenStop {
 public:
     /// Takes the ports; touches nothing.

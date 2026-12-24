@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3128-50DA-1BA5-39BB
+// uses-cert: stamp-file GOLD D641-7F1D-DF4D-3933
 /// @file
 /// Switch of the analog power domain of the board.
 #pragma once
@@ -21,12 +21,12 @@ class AnalogGate;
 ///
 /// The gate switches it under its lock, one command at a time; any task may
 /// read the state meanwhile.
-// uses-cert: stamp GOLD C470-5659-FB69-A2A9
+// uses-cert: stamp GOLD 2339-E6D0-BEF8-E1C5
 class PowerRails {
 public:
     /// Takes the enable line without touching it; the state is off. Call
     /// AnalogGate::bootSafe() at boot to drive the line low.
-    // uses-cert: stamp GOLD D2AF-EC16-EE12-4D14
+    // uses-cert: stamp GOLD 75FD-125D-B043-4DE2
     explicit PowerRails(IGpioPin& enablePin) noexcept : enablePin_{enablePin}
     {
     }

@@ -1,4 +1,4 @@
-# uses-cert: stamp-file GOLD 7BFB-0DFF-ABA9-016A
+# uses-cert: stamp-file GOLD 8780-B155-F66B-6DDA
 """A synthetic PARAM header and the lines it must give, for the cell map
 tests. Values only, no function."""
 

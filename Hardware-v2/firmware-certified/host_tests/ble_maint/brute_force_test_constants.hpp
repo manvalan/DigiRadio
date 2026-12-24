@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FE33-C223-DD2C-779D
+// uses-cert: stamp-file GOLD 8A2C-58CC-8745-2A49
 /// @file
 /// Test values of the brute-force guard tests: sizes of the failure runs and
 /// the offsets around the wrap of the millisecond counter.

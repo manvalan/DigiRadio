@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5E3C-DD42-2CFD-1F42
+// uses-cert: stamp-file GOLD 649A-CE7C-47BD-DCAE
 /// @file
 /// SPI mode 0 master over four cells of the writer program, which passes them
 /// to MP0-MP3, where U14 is wired.
@@ -17,7 +17,7 @@
 namespace dsp {
 
 /// The chip whose cells are addressed.
-// uses-cert: stamp GOLD 7084-B5D8-720B-3BA1
+// uses-cert: stamp GOLD 4B06-A0D8-08A0-099A
 struct Adau1452Chip {
     /// Width of an address.
     using RegisterRep = std::uint16_t;
@@ -29,7 +29,7 @@ struct Adau1452Chip {
 using CellAddress = core::RegisterAddress<Adau1452Chip>;
 
 /// The four cells behind the SPI lines of U14.
-// uses-cert: stamp GOLD 3B6A-612F-124D-C2C7
+// uses-cert: stamp GOLD E7E6-C17F-C76B-4607
 struct WriterCells {
     /// Slave select.
     CellAddress ss;
@@ -51,11 +51,11 @@ enum class LineLevel : std::uint8_t { Low, High };
 
 /// Bit-bangs a transaction, one cell write for each level change. It works
 /// only while the writer program runs.
-// uses-cert: stamp GOLD 22EE-A19C-38A7-DF5D
+// uses-cert: stamp GOLD 2E5B-6500-0493-F9E7
 class CellSpiLink final : public IU14Link {
 public:
     /// Uses the bus and the delay, which must outlive this object.
-    // uses-cert: stamp GOLD 951A-72A5-C97A-17D0
+    // uses-cert: stamp GOLD 8E2A-910D-C463-100C
     CellSpiLink(IAdauBus& bus, IDspDelay& delay, WriterCells cells) noexcept
         : bus_(bus), delay_(delay), cells_(cells) {}
 

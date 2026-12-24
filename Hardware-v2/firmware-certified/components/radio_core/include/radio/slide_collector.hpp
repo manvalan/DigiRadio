@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FDEE-7FEB-5D49-F91A
+// uses-cert: stamp-file GOLD 3E02-C402-1D88-D5DE
 /// @file
 /// From the data groups of the slideshow to the pictures on show.
 #pragma once
@@ -17,7 +17,7 @@
 namespace radio {
 
 /// What became of the slideshow data. Written by the radio task only.
-// uses-cert: stamp GOLD 863B-70E8-65DE-F1BE
+// uses-cert: stamp GOLD 7BBC-54A3-B974-9304
 struct SlideCounters {
     /// Whole pictures.
     std::uint32_t completed{0};
@@ -27,7 +27,7 @@ struct SlideCounters {
 
 /// Reads the MOT data groups, header mode only, and hands each whole
 /// picture to the presenter. Only for the radio task.
-// uses-cert: stamp GOLD 3DB0-F5D1-29C7-2972
+// uses-cert: stamp GOLD B239-0EA9-A7CE-C097
 class SlideCollector final : public SlideIntake {
 public:
     /// The shelf, the presenter and the counters must outlive it.

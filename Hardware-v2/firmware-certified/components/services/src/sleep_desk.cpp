@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 55D1-77A5-A321-3981
+// uses-cert: stamp-file GOLD 729E-5A1A-5A92-31FE
 /// @file
 /// The mailbox of the sleep.
 
@@ -8,10 +8,10 @@
 
 namespace svc {
 
-// uses-cert: stamp GOLD 6174-A9E1-CCC3-B9D9
+// uses-cert: stamp GOLD 2898-9A58-112D-363F
 SleepDesk::SleepDesk(const IAnalogStatus& analog) noexcept : analog_(analog) {}
 
-// uses-cert: stamp GOLD 49E9-FBB1-EF68-8A9C
+// uses-cert: stamp GOLD 2479-3F63-3A8C-C75D
 std::expected<void, SleepRequestError> SleepDesk::request(
     const SleepRequest& asked)
 {
@@ -19,27 +19,25 @@ std::expected<void, SleepRequestError> SleepDesk::request(
         return std::unexpected(SleepRequestError::AnalogOff);
     }
     const std::scoped_lock lock(mutex_);
-    if (!std::holds_alternative<SleepWake>(asked) || !pending_) {
-        pending_ = asked;
-    }
+    pending_ = asked;
     return {};
 }
 
-// uses-cert: stamp GOLD 53C4-43FE-B9F6-10A0
+// uses-cert: stamp GOLD 9CFC-0B02-4841-890D
 SleepStatus SleepDesk::status() const
 {
     const std::scoped_lock lock(mutex_);
     return status_;
 }
 
-// uses-cert: stamp GOLD 5951-0705-DF19-8706
+// uses-cert: stamp GOLD 008F-87D4-03D6-0114
 std::optional<SleepRequest> SleepDesk::take()
 {
     const std::scoped_lock lock(mutex_);
     return std::exchange(pending_, std::nullopt);
 }
 
-// uses-cert: stamp GOLD E16E-8364-205C-3555
+// uses-cert: stamp GOLD 2307-36B6-0C12-EC80
 void SleepDesk::publish(const SleepStatus& status)
 {
     const std::scoped_lock lock(mutex_);

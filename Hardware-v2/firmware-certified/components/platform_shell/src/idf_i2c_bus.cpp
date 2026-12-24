@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 71C8-E46C-6A26-6D5D
+// uses-cert: stamp-file GOLD 6F78-695F-CE4A-1362
 /// @file
 /// ESP-IDF forwarders of the I2C bus.
 
@@ -34,14 +34,14 @@ static_assert(
 namespace {
 
 /// The wait as the ESP-IDF driver takes it.
-// uses-cert: stamp GOLD C25F-D599-BB24-5EB1
+// uses-cert: stamp GOLD 31D6-B35D-DBF9-3130
 int millisecondsOf(platform::I2cTimeout timeout)
 {
     return static_cast<int>(timeout.value().value());
 }
 
 /// Configuration of the bus on the pins, with no internal pull-ups.
-// uses-cert: stamp GOLD 1691-C7D0-8A0B-9BF8
+// uses-cert: stamp GOLD DA78-02CD-57EA-A69E
 i2c_master_bus_config_t busConfig(const I2cBusPins& pins)
 {
     i2c_master_bus_config_t config{};
@@ -55,7 +55,7 @@ i2c_master_bus_config_t busConfig(const I2cBusPins& pins)
 }
 
 /// Configuration of the device at a 7-bit address.
-// uses-cert: stamp GOLD 81FA-781D-7DD4-98FA
+// uses-cert: stamp GOLD CDEE-C1E0-C8D9-3D84
 i2c_device_config_t deviceConfig(core::I2cAddress address)
 {
     i2c_device_config_t config{};
@@ -66,7 +66,7 @@ i2c_device_config_t deviceConfig(core::I2cAddress address)
 }
 
 /// Adds the device at the address to the bus and hands out its handle.
-// uses-cert: stamp GOLD D8F5-A252-FAC2-850F
+// uses-cert: stamp GOLD B60C-AFFD-A536-F1CF
 esp_err_t addDevice(i2c_master_bus_handle_t bus, core::I2cAddress address,
     i2c_master_dev_handle_t& device)
 {
@@ -77,7 +77,7 @@ esp_err_t addDevice(i2c_master_bus_handle_t bus, core::I2cAddress address,
 /// Adds the device, runs the transfer on it and removes it again. Returns
 /// the first error.
 template <typename Transfer>
-// uses-cert: stamp GOLD 714F-C388-9FB2-BEE8
+// uses-cert: stamp GOLD C412-029E-BD1F-9A52
 esp_err_t onDevice(
     i2c_master_bus_handle_t bus, core::I2cAddress address, Transfer transfer)
 {
@@ -92,7 +92,7 @@ esp_err_t onDevice(
 }
 
 /// Number of bytes read, when the transfer succeeded.
-// uses-cert: stamp GOLD D57A-6DF5-5848-CF63
+// uses-cert: stamp GOLD FAAD-8A06-DF41-155A
 platform::PlatformResult<core::Size<core::bytes>> bytesRead(
     const platform::PlatformStatus& status, std::size_t count)
 {
@@ -102,7 +102,7 @@ platform::PlatformResult<core::Size<core::bytes>> bytesRead(
 
 }  // namespace
 
-// uses-cert: stamp GOLD 8C81-F097-D01E-B972
+// uses-cert: stamp GOLD 52CF-C86C-D8A7-7803
 platform::PlatformResult<IdfI2cBus> IdfI2cBus::open(const I2cBusPins& pins)
 {
     const i2c_master_bus_config_t config = busConfig(pins);
@@ -115,14 +115,14 @@ platform::PlatformResult<IdfI2cBus> IdfI2cBus::open(const I2cBusPins& pins)
     return platform::PlatformResult<IdfI2cBus>{std::in_place, bus};
 }
 
-// uses-cert: stamp GOLD 2398-A0F6-9675-EF6A
+// uses-cert: stamp GOLD F7F3-209D-BDC7-55E6
 IdfI2cBus::~IdfI2cBus()
 {
     // A destructor has nobody to report to.
     static_cast<void>(i2c_del_master_bus(bus_));
 }
 
-// uses-cert: stamp GOLD DB28-DEFA-3093-874E
+// uses-cert: stamp GOLD 87B4-3EB5-7B99-D196
 platform::PlatformStatus IdfI2cBus::probe(
     core::I2cAddress address, platform::I2cTimeout timeout)
 {
@@ -130,7 +130,7 @@ platform::PlatformStatus IdfI2cBus::probe(
         bus_, address.value().value(), millisecondsOf(timeout))));
 }
 
-// uses-cert: stamp GOLD 20EB-FBA0-D4C4-8800
+// uses-cert: stamp GOLD 4669-EE5A-9C5B-05B2
 platform::PlatformStatus IdfI2cBus::write(
     core::I2cAddress address, std::span<const std::uint8_t> data,
     platform::I2cTimeout timeout)
@@ -142,7 +142,7 @@ platform::PlatformStatus IdfI2cBus::write(
     return transferStatus(code, address, timeout);
 }
 
-// uses-cert: stamp GOLD 3C4B-4397-02BD-EAC2
+// uses-cert: stamp GOLD 9FED-B7DA-C714-2821
 platform::PlatformResult<core::Size<core::bytes>> IdfI2cBus::read(
     core::I2cAddress address, std::span<std::uint8_t> buffer,
     platform::I2cTimeout timeout)
@@ -155,7 +155,7 @@ platform::PlatformResult<core::Size<core::bytes>> IdfI2cBus::read(
         transferStatus(code, address, timeout), buffer.size());
 }
 
-// uses-cert: stamp GOLD 0192-5D4C-BAF8-9878
+// uses-cert: stamp GOLD 14F5-79A8-E954-DDF9
 platform::PlatformResult<core::Size<core::bytes>> IdfI2cBus::writeRead(
     const platform::I2cExchange& exchange)
 {
@@ -171,7 +171,7 @@ platform::PlatformResult<core::Size<core::bytes>> IdfI2cBus::writeRead(
         exchange.reply.size());
 }
 
-// uses-cert: stamp GOLD 65DF-92BC-B0B9-F2E9
+// uses-cert: stamp GOLD A57F-BD6F-4FB8-3D74
 platform::PlatformStatus IdfI2cBus::transferStatus(
     esp_err_t code, core::I2cAddress address, platform::I2cTimeout timeout)
 {

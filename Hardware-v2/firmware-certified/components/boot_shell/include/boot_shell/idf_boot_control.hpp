@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9886-6D8D-971A-1ED5
+// uses-cert: stamp-file GOLD D74D-30C2-729C-999E
 /// @file
 /// Selection and confirmation of the booted image, through the OTA seam.
 #pragma once
@@ -14,7 +14,7 @@ namespace boot_shell {
 
 /// Decides nothing: it forwards the commands of the boot core to the OTA
 /// seam. Only confirmRunning() marks the running image valid.
-// uses-cert: stamp GOLD 71C9-77D9-4395-AE38
+// uses-cert: stamp GOLD 67E7-FF1A-16AC-1931
 class IdfBootControl final : public boot::IBootControl {
 public:
     /// Works through the OTA and restart seams, which must outlive the

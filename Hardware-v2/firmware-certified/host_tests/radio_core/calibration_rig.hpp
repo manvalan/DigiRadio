@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E66B-AB25-D64C-195E
+// uses-cert: stamp-file GOLD 111E-6D06-3F59-4512
 /// @file
 /// The commands of the calibration on a ServiceRig.
 #pragma once
@@ -16,14 +16,14 @@
 namespace radio_test {
 
 /// The channel of a test frequency.
-// uses-cert: stamp GOLD BF26-E0A5-CB4F-ACB9
+// uses-cert: stamp GOLD B8CB-BD69-FEF4-3BEC
 inline radio::FmFrequency station(std::uint32_t khz)
 {
     return *radio_test::fmAt(khz);
 }
 
 /// A measure on the first station, and on the second when given.
-// uses-cert: stamp GOLD 03ED-C97E-110A-1629
+// uses-cert: stamp GOLD F69A-2A2E-DB75-F3BE
 inline radio::RadioCommand measure(
     radio::ListeningPolicy policy,
     std::optional<radio::FmFrequency> second = std::nullopt)
@@ -33,14 +33,14 @@ inline radio::RadioCommand measure(
 }
 
 /// An application of these values.
-// uses-cert: stamp GOLD 0E23-9B9B-BAC0-EAA6
+// uses-cert: stamp GOLD 1DF8-8F0B-B4E1-CD92
 inline radio::RadioCommand apply(const radio::command::ApplyCrystal& values)
 {
     return radio::command::Calibration{values};
 }
 
 /// The application of the bias of the tests only.
-// uses-cert: stamp GOLD 959C-3300-0C1F-22B5
+// uses-cert: stamp GOLD BA5C-FE66-B55C-5B84
 inline radio::RadioCommand applyBias()
 {
     return apply({radio::CrystalBias::fixed(kAppliedBias), std::nullopt,
@@ -48,21 +48,21 @@ inline radio::RadioCommand applyBias()
 }
 
 /// The proposal of a measure that worked.
-// uses-cert: stamp GOLD 5233-0BB8-B6E6-879F
+// uses-cert: stamp GOLD 24B4-36C9-168A-0A8F
 inline radio::CrystalProposal proposalOf(const radio::CommandStatus& status)
 {
     return std::get<radio::CrystalProposal>(**status.calibration);
 }
 
 /// The report of an application that worked.
-// uses-cert: stamp GOLD 36BC-DCB8-1782-F782
+// uses-cert: stamp GOLD B211-C0A2-988D-68CF
 inline radio::ApplyReport reportOf(const radio::CommandStatus& status)
 {
     return std::get<radio::ApplyReport>(**status.calibration);
 }
 
 /// Why a calibration failed.
-// uses-cert: stamp GOLD 042B-B363-5F6A-D953
+// uses-cert: stamp GOLD D4FE-08EC-692A-DC2A
 inline radio::XtalError errorOf(const radio::CommandStatus& status)
 {
     EXPECT_TRUE(status.calibration.has_value());
@@ -71,16 +71,16 @@ inline radio::XtalError errorOf(const radio::CommandStatus& status)
 }
 
 /// A rig whose first station is kSteps off.
-// uses-cert: stamp GOLD 6D3A-F0F6-4D84-2757
+// uses-cert: stamp GOLD 1593-0D50-722A-AE23
 struct CalibrationRig : ServiceRig {
-    // uses-cert: stamp GOLD A125-39FF-1038-3268
+    // uses-cert: stamp GOLD 574C-5D2E-3148-8E4B
     CalibrationRig()
     {
         chip.replies().hearStation(kFirstStationUnits, kSteps);
     }
 
     /// Carries out the command.
-    // uses-cert: stamp GOLD B292-05A5-951B-2FF9
+    // uses-cert: stamp GOLD 1CF9-6B21-0E67-905F
     radio::CommandStatus run(const radio::RadioCommand& command)
     {
         return service.handle(command);

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BAEA-86D0-7F90-9D04
+// uses-cert: stamp-file GOLD B81D-8815-D0B3-0864
 /// @file
 /// The band switch.
 
@@ -12,7 +12,7 @@ namespace {
 
 /// The name of a band in the health.
 /// Whether the store holds an image that can be loaded.
-// uses-cert: stamp GOLD D74E-7E5A-F24E-96F2
+// uses-cert: stamp GOLD 9DC9-A812-1F1E-029E
 bool isLoadable(const StoreReport& store, BlobId id) noexcept
 {
     return store.images[static_cast<std::size_t>(id)].verdict ==
@@ -21,7 +21,7 @@ bool isLoadable(const StoreReport& store, BlobId id) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD B1C0-871A-3A1A-DD4E
+// uses-cert: stamp GOLD 62EF-4562-A8FF-E24C
 BandSwitch::BandSwitch(BootLoader& loader,
                        RadioTuners& tuners,
                        HealthBox& box) noexcept
@@ -29,7 +29,7 @@ BandSwitch::BandSwitch(BootLoader& loader,
 {
 }
 
-// uses-cert: stamp GOLD 88FC-174B-45B4-BD72
+// uses-cert: stamp GOLD 39A3-A456-1262-928A
 RadioStatus BandSwitch::ensure(Band band)
 {
     if (loader_.state().isBooted(band)) {
@@ -44,13 +44,13 @@ RadioStatus BandSwitch::ensure(Band band)
     });
 }
 
-// uses-cert: stamp GOLD CE7A-131E-A90D-3873
+// uses-cert: stamp GOLD 5F6A-E622-1865-A889
 RadioStatus BandSwitch::ensureDabPlan()
 {
     return ensure(Band::Dab).and_then([&] { return sendPlan(); });
 }
 
-// uses-cert: stamp GOLD BF7A-E231-0054-CDCB
+// uses-cert: stamp GOLD 31FD-E97D-71B0-1D25
 RadioStatus BandSwitch::shutdown()
 {
     asked_.reset();
@@ -59,7 +59,7 @@ RadioStatus BandSwitch::shutdown()
     return loader_.shutdown();
 }
 
-// uses-cert: stamp GOLD 1E49-9F4B-01B9-4677
+// uses-cert: stamp GOLD 0477-7698-3A82-D91F
 RadioBoot BandSwitch::chip() const noexcept
 {
     const BootState state = loader_.state();
@@ -74,7 +74,7 @@ RadioBoot BandSwitch::chip() const noexcept
     return chip;
 }
 
-// uses-cert: stamp GOLD 3755-8D76-0CED-FF6F
+// uses-cert: stamp GOLD 0431-2147-3F60-6346
 RadioStatus BandSwitch::sendPlan()
 {
     if (plan_ == PlanState::Sent) {
@@ -85,7 +85,7 @@ RadioStatus BandSwitch::sendPlan()
     return sent;
 }
 
-// uses-cert: stamp GOLD E1EA-FA8F-4619-5138
+// uses-cert: stamp GOLD 11AE-7567-F626-92BC
 RadioStatus BandSwitch::checkStore(Band band) const noexcept
 {
     const StoreReport& store = box_.storeReport();

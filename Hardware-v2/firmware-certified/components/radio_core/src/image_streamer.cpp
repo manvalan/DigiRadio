@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 46AE-C9C7-9571-AA0E
+// uses-cert: stamp-file GOLD D991-1E53-E888-1070
 /// @file
 /// Host load of one firmware image.
 
@@ -11,7 +11,7 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD BDBF-D092-4692-FAC5
+// uses-cert: stamp GOLD 93E2-3A1D-EAFC-EC4E
 ImageStreamer::ImageStreamer(SiTransport& transport,
                              const BootDeadline& deadline,
                              std::span<std::uint8_t> scratch) noexcept
@@ -19,14 +19,14 @@ ImageStreamer::ImageStreamer(SiTransport& transport,
 {
 }
 
-// uses-cert: stamp GOLD EE37-2277-4565-74B4
+// uses-cert: stamp GOLD 6807-9FFA-99C0-ED75
 core::Size<core::bytes> ImageStreamer::pieceBytes() const noexcept
 {
     return core::Size<core::bytes>(
         std::min(scratch_.size(), kHostLoadChunkBytes));
 }
 
-// uses-cert: stamp GOLD AC6B-A126-7FE0-8F0C
+// uses-cert: stamp GOLD A1C7-FF75-B9FD-DEF8
 RadioStatus ImageStreamer::load(const IImageSource& image)
 {
     RadioStatus outcome;
@@ -39,7 +39,7 @@ RadioStatus ImageStreamer::load(const IImageSource& image)
     return outcome;
 }
 
-// uses-cert: stamp GOLD 9D91-D48F-0D53-03E9
+// uses-cert: stamp GOLD E1FD-E5D7-639D-93C7
 RadioStatus ImageStreamer::sendPiece(const IImageSource& image,
                                      ImageOffset offset)
 {
@@ -51,7 +51,7 @@ RadioStatus ImageStreamer::sendPiece(const IImageSource& image,
     });
 }
 
-// uses-cert: stamp GOLD 3A6F-36B3-FFA2-9989
+// uses-cert: stamp GOLD 6B8F-65B4-DC28-4BBF
 RadioResult<std::span<const std::uint8_t>> ImageStreamer::readPiece(
     const IImageSource& image, ImageOffset offset)
 {

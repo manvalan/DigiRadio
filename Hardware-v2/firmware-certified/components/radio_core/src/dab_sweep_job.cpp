@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D70C-3F53-9878-11FC
+// uses-cert: stamp-file GOLD 2353-C40D-1815-95DE
 /// @file
 /// The sweep of the Band III.
 
@@ -11,7 +11,7 @@ namespace radio {
 namespace {
 
 /// Whether the chip cannot be talked to any more.
-// uses-cert: stamp GOLD BEF1-30D9-C14A-5089
+// uses-cert: stamp GOLD 331C-5C1C-BF55-4ADA
 bool isLost(const RadioStatus& status) noexcept
 {
     return !status && (status.error() == RadioError::ChipMute ||
@@ -19,7 +19,7 @@ bool isLost(const RadioStatus& status) noexcept
 }
 
 /// Whether the tuned channel carries an ensemble worth reading.
-// uses-cert: stamp GOLD 2F71-80DB-448F-69F6
+// uses-cert: stamp GOLD F40F-AE14-5471-230A
 bool isReceived(const std::optional<DabSignal>& signal) noexcept
 {
     return signal && signal->lock.validity == SignalValidity::Valid &&
@@ -27,7 +27,7 @@ bool isReceived(const std::optional<DabSignal>& signal) noexcept
 }
 
 /// Channels a request examines.
-// uses-cert: stamp GOLD 3D70-9913-B9CD-C96D
+// uses-cert: stamp GOLD 4076-9CBD-8CB5-D6D2
 std::size_t channelsOf(const ScanRequest& request) noexcept
 {
     if (request.kind != ScanKind::Find) {
@@ -37,7 +37,7 @@ std::size_t channelsOf(const ScanRequest& request) noexcept
 }
 
 /// The entry of the list for a service of an ensemble.
-// uses-cert: stamp GOLD 3A2D-FC55-361F-4C11
+// uses-cert: stamp GOLD 2F9A-9923-EC52-ADC1
 FoundDab foundIn(const DabChannel& channel, const DabService& service,
                  DabEnsembleId ensemble) noexcept
 {
@@ -47,7 +47,7 @@ FoundDab foundIn(const DabChannel& channel, const DabService& service,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 9D75-1F4D-F047-BB08
+// uses-cert: stamp GOLD DBE0-E872-8D5D-43B1
 DabSweepJob::DabSweepJob(const ScanContext& context,
                          const ScanRequest& request) noexcept
     : context_(context),
@@ -57,7 +57,7 @@ DabSweepJob::DabSweepJob(const ScanContext& context,
 {
 }
 
-// uses-cert: stamp GOLD C2D7-DECD-20DA-80F6
+// uses-cert: stamp GOLD 03FA-6761-42D3-301E
 StepStatus DabSweepJob::step()
 {
     if (budget_.isSpent(context_.clock.now())) {
@@ -66,19 +66,19 @@ StepStatus DabSweepJob::step()
     return cursor_.since ? await() : open();
 }
 
-// uses-cert: stamp GOLD 6474-A306-DE93-F506
+// uses-cert: stamp GOLD 008F-2132-07AD-1142
 void DabSweepJob::abort() noexcept
 {
     cursor_.since.reset();
 }
 
-// uses-cert: stamp GOLD 0F1A-C7FE-5212-4827
+// uses-cert: stamp GOLD 2A43-34B4-37CA-1441
 ScanTally DabSweepJob::tally() const noexcept
 {
     return {.steps = cursor_.channel, .match = match_};
 }
 
-// uses-cert: stamp GOLD 183E-4CF6-8AEB-8474
+// uses-cert: stamp GOLD B163-59EC-15B5-2B76
 StepStatus DabSweepJob::open()
 {
     const auto channel = DabChannel::fromIndex(cursor_.channel);
@@ -93,7 +93,7 @@ StepStatus DabSweepJob::open()
     return ScanStep::Continue;
 }
 
-// uses-cert: stamp GOLD C0B8-3EE5-5698-BCFF
+// uses-cert: stamp GOLD 7582-EF14-6294-18E4
 StepStatus DabSweepJob::await()
 {
     DabTuner& tuner = context_.radio.tuners.dab();
@@ -111,7 +111,7 @@ StepStatus DabSweepJob::await()
     return ScanStep::Continue;
 }
 
-// uses-cert: stamp GOLD 244E-6C98-AAD9-ED28
+// uses-cert: stamp GOLD 7F5D-827C-93BC-C514
 StepStatus DabSweepJob::publish(const ServiceList& list)
 {
     const auto channel = DabChannel::fromIndex(cursor_.channel);
@@ -129,7 +129,7 @@ StepStatus DabSweepJob::publish(const ServiceList& list)
     return next();
 }
 
-// uses-cert: stamp GOLD 25E9-9C95-7D26-73B2
+// uses-cert: stamp GOLD 691D-69F0-324B-1244
 StepStatus DabSweepJob::take(const FoundDab& service)
 {
     context_.box.add(service);
@@ -144,7 +144,7 @@ StepStatus DabSweepJob::take(const FoundDab& service)
                                                       : ScanStep::Failed;
 }
 
-// uses-cert: stamp GOLD EDF9-B07F-CF46-7FF3
+// uses-cert: stamp GOLD 1B81-A1F4-37BF-33FF
 StepStatus DabSweepJob::next()
 {
     cursor_.since.reset();

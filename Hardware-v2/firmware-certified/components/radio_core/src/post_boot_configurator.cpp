@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DDE0-2317-9867-E3C9
+// uses-cert: stamp-file GOLD 5146-260A-9280-3B27
 /// @file
 /// Sends the properties of a band to the chip.
 
@@ -9,13 +9,13 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 5749-DC0E-3C87-A2D0
+// uses-cert: stamp GOLD 694A-3386-FE7C-8139
 PostBootConfigurator::PostBootConfigurator(SiTransport& transport) noexcept
     : transport_(transport)
 {
 }
 
-// uses-cert: stamp GOLD 73AC-D86D-700D-2FDC
+// uses-cert: stamp GOLD 8A2A-FF1E-6EC7-A285
 RadioStatus PostBootConfigurator::apply(const RunningApplication& application,
                                         const BootDeadline& deadline)
 {
@@ -31,14 +31,14 @@ RadioStatus PostBootConfigurator::apply(const RunningApplication& application,
     return {};
 }
 
-// uses-cert: stamp GOLD 25DC-9B2F-F1B7-55D2
+// uses-cert: stamp GOLD 2190-3474-E8F2-3875
 std::optional<PropertyId> PostBootConfigurator::failedProperty()
     const noexcept
 {
     return failed_;
 }
 
-// uses-cert: stamp GOLD F9C1-D5B6-9AE0-645F
+// uses-cert: stamp GOLD 0BD0-3DCF-7BB9-4AF3
 RadioStatus PostBootConfigurator::send(const Property& property,
                                        const BootDeadline& deadline)
 {

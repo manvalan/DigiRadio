@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E74E-F1BC-B28C-D8C9
+// uses-cert: stamp-file GOLD 98B6-6983-73CC-EF6F
 /// @file
 /// Streaming search of the safe-image marker.
 
@@ -10,7 +10,7 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD 9E36-582E-0DF9-1F0A
+// uses-cert: stamp GOLD 701C-E445-B057-40C3
 SafeImageScanner::SafeImageScanner() noexcept
     : marker_(decodeMarker()),
       tail_{},
@@ -20,7 +20,7 @@ SafeImageScanner::SafeImageScanner() noexcept
 {
 }
 
-// uses-cert: stamp GOLD 3B7B-74E9-EC93-079D
+// uses-cert: stamp GOLD 4066-4ACD-92FC-B7F9
 void SafeImageScanner::feed(std::span<const std::uint8_t> block) noexcept
 {
     if (found_) {
@@ -32,19 +32,19 @@ void SafeImageScanner::feed(std::span<const std::uint8_t> block) noexcept
     scanned_ += readable.size();
 }
 
-// uses-cert: stamp GOLD F483-521B-5EE4-E5B8
+// uses-cert: stamp GOLD 4856-BBE5-DB55-3AC2
 bool SafeImageScanner::found() const noexcept
 {
     return found_;
 }
 
-// uses-cert: stamp GOLD 8A3F-FCC8-4CE3-0A17
+// uses-cert: stamp GOLD 1E22-B59A-913D-857B
 std::size_t SafeImageScanner::scanned() const noexcept
 {
     return scanned_;
 }
 
-// uses-cert: stamp GOLD 728C-937C-FBDF-B9F6
+// uses-cert: stamp GOLD 5FD9-86F8-C329-DF18
 void SafeImageScanner::reset() noexcept
 {
     tailLen_ = 0;
@@ -52,7 +52,7 @@ void SafeImageScanner::reset() noexcept
     found_ = false;
 }
 
-// uses-cert: stamp GOLD 0B84-F74D-1E55-0CF1
+// uses-cert: stamp GOLD B749-84EF-E7C7-2382
 std::array<char, kSafeMarkerLength> SafeImageScanner::decodeMarker() noexcept
 {
     std::array<char, kSafeMarkerLength> decoded{};
@@ -62,7 +62,7 @@ std::array<char, kSafeMarkerLength> SafeImageScanner::decodeMarker() noexcept
     return decoded;
 }
 
-// uses-cert: stamp GOLD FFCC-7F17-033E-5E75
+// uses-cert: stamp GOLD 3389-2615-3BB2-553E
 std::span<const std::uint8_t> SafeImageScanner::withinScanLimit(
     std::span<const std::uint8_t> block) const noexcept
 {
@@ -70,7 +70,7 @@ std::span<const std::uint8_t> SafeImageScanner::withinScanLimit(
     return block.first(std::min(block.size(), remaining));
 }
 
-// uses-cert: stamp GOLD EE2A-2899-CCD5-8539
+// uses-cert: stamp GOLD CA10-B2C3-0E75-2196
 char SafeImageScanner::byteAt(
     std::size_t index, std::span<const std::uint8_t> block) const noexcept
 {
@@ -80,7 +80,7 @@ char SafeImageScanner::byteAt(
     return static_cast<char>(block[index - tailLen_]);
 }
 
-// uses-cert: stamp GOLD 2D44-3F63-9F7F-7817
+// uses-cert: stamp GOLD 946C-1A7B-39E6-89FE
 bool SafeImageScanner::markerIn(
     std::span<const std::uint8_t> block) const noexcept
 {
@@ -94,7 +94,7 @@ bool SafeImageScanner::markerIn(
     return false;
 }
 
-// uses-cert: stamp GOLD A0A8-6977-F33B-A5E7
+// uses-cert: stamp GOLD 0F33-1A70-4238-86D9
 bool SafeImageScanner::markerAt(
     std::size_t start, std::span<const std::uint8_t> block) const noexcept
 {
@@ -106,7 +106,7 @@ bool SafeImageScanner::markerAt(
     return true;
 }
 
-// uses-cert: stamp GOLD 83EC-E350-EBC4-E82C
+// uses-cert: stamp GOLD 228B-F705-A73D-04C8
 void SafeImageScanner::keepTail(std::span<const std::uint8_t> block) noexcept
 {
     const std::size_t windowLen = tailLen_ + block.size();

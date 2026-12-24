@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5C0B-D5A7-1AF0-52DD
+// uses-cert: stamp-file GOLD 7750-99A1-75DF-D45F
 /// @file
 /// Tests of NvsBoardApSecret: the access point secret in NVS.
 #include <gtest/gtest.h>
@@ -25,16 +25,16 @@ using boot_shell_test::FakeEspNvsApi;
 using Buffer = boot_shell::WipedText<boot_shell::kBoardApPassBufferBytes>;
 
 /// Fixture: an NVS fake that holds the secret as the tests need.
-// uses-cert: stamp GOLD 8B40-3C94-8778-A3DB
+// uses-cert: stamp GOLD 2AB7-CE0D-5A0F-1CAC
 class BoardApSecretFixture : public ::testing::Test {
 protected:
-    // uses-cert: stamp GOLD E182-1624-696D-E7ED
+    // uses-cert: stamp GOLD 6EC8-A471-FC9D-0150
     void store(const std::string& value)
     {
         nvs_.state.blobs.values[key()].assign(value.begin(), value.end());
     }
 
-    // uses-cert: stamp GOLD 146E-8927-E34F-CF26
+    // uses-cert: stamp GOLD F3D5-048E-AFD5-8091
     void expectRefusal(ApSecretError reason)
     {
         const auto secret = source_.read();
@@ -42,7 +42,7 @@ protected:
         EXPECT_EQ(secret.error(), reason);
     }
 
-    // uses-cert: stamp GOLD 2F8A-F004-9EDF-2CC0
+    // uses-cert: stamp GOLD 864A-435B-70ED-B7B5
     void expectWhole(const std::string& value)
     {
         store(value);
@@ -51,7 +51,7 @@ protected:
         EXPECT_EQ(secret->view(), value);
     }
 
-    // uses-cert: stamp GOLD AA9B-2584-6C97-BB5C
+    // uses-cert: stamp GOLD 2F7C-7407-998C-721D
     static std::string key()
     {
         return std::string(boot_shell::kBoardApNamespace) + "/" +
@@ -65,26 +65,26 @@ protected:
 
 }  // namespace
 
-// uses-cert: stamp GOLD 1E25-E03D-2614-945E
+// uses-cert: stamp GOLD EBE6-CCC7-27C0-70BD
 TEST_F(BoardApSecretFixture, TheShortestPassphraseIsReadWhole)
 {
     expectWhole(std::string(boot::kBoardApPassphraseMinBytes, 's'));
 }
 
-// uses-cert: stamp GOLD F54A-4488-1CC4-CD59
+// uses-cert: stamp GOLD 4B31-7BB8-EB29-9489
 TEST_F(BoardApSecretFixture, TheLongestPassphraseIsReadWhole)
 {
     expectWhole(std::string(boot::kBoardApPassphraseMaxBytes, 'l'));
 }
 
-// uses-cert: stamp GOLD BD88-AEFF-F45A-F428
+// uses-cert: stamp GOLD 83D0-8A10-B564-2636
 TEST_F(BoardApSecretFixture, AMissingKeyIsAMissingPassphrase)
 {
     expectRefusal(ApSecretError::Missing);
 }
 
 /// A board never provisioned has no namespace: a read-only open says so.
-// uses-cert: stamp GOLD 6825-823C-91E5-79FA
+// uses-cert: stamp GOLD 1399-7FAD-8CD1-2F82
 TEST_F(BoardApSecretFixture, AMissingNamespaceIsAMissingPassphrase)
 {
     nvs_.state.faults.open = boot_shell::kEspErrNvsNotFound;
@@ -92,7 +92,7 @@ TEST_F(BoardApSecretFixture, AMissingNamespaceIsAMissingPassphrase)
     expectRefusal(ApSecretError::Missing);
 }
 
-// uses-cert: stamp GOLD 906B-F6A5-6ED3-265A
+// uses-cert: stamp GOLD E127-47C9-1485-631C
 TEST_F(BoardApSecretFixture, AShortPassphraseIsRefused)
 {
     store(std::string(boot::kBoardApPassphraseMinBytes - 1, 's'));
@@ -100,7 +100,7 @@ TEST_F(BoardApSecretFixture, AShortPassphraseIsRefused)
     expectRefusal(ApSecretError::Invalid);
 }
 
-// uses-cert: stamp GOLD 6707-325F-4262-D604
+// uses-cert: stamp GOLD 15A8-88A4-39F7-395E
 TEST_F(BoardApSecretFixture, AnOverlongPassphraseIsRefused)
 {
     store(std::string(boot::kBoardApPassphraseMaxBytes + 1, 'l'));
@@ -108,7 +108,7 @@ TEST_F(BoardApSecretFixture, AnOverlongPassphraseIsRefused)
     expectRefusal(ApSecretError::Invalid);
 }
 
-// uses-cert: stamp GOLD E40D-E6F8-92F9-3717
+// uses-cert: stamp GOLD DFAD-29C1-B43E-DBDA
 TEST_F(BoardApSecretFixture, AStoredControlByteIsRefused)
 {
     store(std::string(boot::kBoardApPassphraseMinBytes, 's') + "\n");
@@ -117,7 +117,7 @@ TEST_F(BoardApSecretFixture, AStoredControlByteIsRefused)
 }
 
 /// A namespace that cannot be opened is not a board without a secret.
-// uses-cert: stamp GOLD DF5B-6CCA-33FC-C0FF
+// uses-cert: stamp GOLD 142B-F439-59DF-D1BF
 TEST_F(BoardApSecretFixture, AnUnopenableNamespaceIsUnavailable)
 {
     nvs_.state.faults.open = boot_shell_test::kEspErrNvsFailed;
@@ -125,7 +125,7 @@ TEST_F(BoardApSecretFixture, AnUnopenableNamespaceIsUnavailable)
     expectRefusal(ApSecretError::StoreUnavailable);
 }
 
-// uses-cert: stamp GOLD C9CD-B94D-505B-2EB6
+// uses-cert: stamp GOLD 6810-1A4A-DD0A-D7DC
 TEST_F(BoardApSecretFixture, AnUnreadableValueIsUnavailable)
 {
     nvs_.state.faults.get = boot_shell_test::kEspErrNvsFailed;
@@ -133,7 +133,7 @@ TEST_F(BoardApSecretFixture, AnUnreadableValueIsUnavailable)
     expectRefusal(ApSecretError::StoreUnavailable);
 }
 
-// uses-cert: stamp GOLD A9E5-2B63-2321-B1F9
+// uses-cert: stamp GOLD AF10-7C9B-7CDC-DD00
 TEST_F(BoardApSecretFixture, ReadOpensItsNamespaceReadOnlyAndClosesIt)
 {
     store(std::string(boot::kBoardApPassphraseMinBytes, 's'));
@@ -147,13 +147,13 @@ TEST_F(BoardApSecretFixture, ReadOpensItsNamespaceReadOnlyAndClosesIt)
     EXPECT_EQ(nvs_.state.counts.closes, 1);
 }
 
-// uses-cert: stamp GOLD 8C74-C2EE-F125-0168
+// uses-cert: stamp GOLD 74EB-7692-0400-9CFE
 TEST_F(BoardApSecretFixture, TheProductionMayWriteItsNamespace)
 {
     EXPECT_TRUE(boot_shell::isProductionNamespace("board_ap"));
 }
 
-// uses-cert: stamp GOLD 0D43-6531-2FBD-7ABF
+// uses-cert: stamp GOLD 7C21-BC33-D3B5-2D63
 TEST_F(BoardApSecretFixture, ASavedPassphraseIsDurableAndReadBack)
 {
     const std::string value(boot::kBoardApPassphraseMaxBytes, 'w');
@@ -167,7 +167,7 @@ TEST_F(BoardApSecretFixture, ASavedPassphraseIsDurableAndReadBack)
     EXPECT_EQ(secret->view(), value);
 }
 
-// uses-cert: stamp GOLD 4802-FCFA-1FB2-DC36
+// uses-cert: stamp GOLD 75ED-FCDA-CD2D-405D
 TEST_F(BoardApSecretFixture, AFailedCommitIsReported)
 {
     nvs_.state.faults.commit = boot_shell_test::kEspErrNvsFailed;
@@ -180,7 +180,7 @@ TEST_F(BoardApSecretFixture, AFailedCommitIsReported)
     EXPECT_EQ(saved.error(), ApSecretError::StoreUnavailable);
 }
 
-// uses-cert: stamp GOLD 3B8B-5312-9753-AB14
+// uses-cert: stamp GOLD 7EF1-B470-C03A-ACBB
 TEST_F(BoardApSecretFixture, AnErasedPassphraseIsMissing)
 {
     store(std::string(boot::kBoardApPassphraseMinBytes, 's'));
@@ -190,7 +190,7 @@ TEST_F(BoardApSecretFixture, AnErasedPassphraseIsMissing)
     expectRefusal(ApSecretError::Missing);
 }
 
-// uses-cert: stamp GOLD F6B8-C438-F164-0C79
+// uses-cert: stamp GOLD B40C-FCD4-BB2C-2B49
 TEST_F(BoardApSecretFixture, AFailedEraseIsReported)
 {
     nvs_.state.faults.open = boot_shell_test::kEspErrNvsFailed;
@@ -201,7 +201,7 @@ TEST_F(BoardApSecretFixture, AFailedEraseIsReported)
     EXPECT_EQ(erased.error(), ApSecretError::StoreUnavailable);
 }
 
-// uses-cert: stamp GOLD 7301-225D-0E3A-E747
+// uses-cert: stamp GOLD 3351-9D76-2752-9150
 TEST(WipedText, LeavesOnlyZerosBehind)
 {
     alignas(Buffer) std::array<char, sizeof(Buffer)> memory{};

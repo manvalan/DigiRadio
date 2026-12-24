@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 72F9-7770-63C5-978C
+// uses-cert: stamp-file GOLD A4B0-9A39-2C75-D898
 /// @file
 /// Sizes of the command mailbox of the radio task.
 #pragma once

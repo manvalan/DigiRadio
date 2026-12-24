@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E869-1C5C-EA65-7C0D
+// uses-cert: stamp-file GOLD 9BE9-452C-B686-1033
 /// @file
 /// Part "stations" of the "services" health section.
 #pragma once
@@ -13,7 +13,7 @@
 namespace compose {
 
 /// Condition of the list, number of stations and what the migration did.
-// uses-cert: stamp GOLD A72B-B93D-667B-0BA9
+// uses-cert: stamp GOLD 1D09-7F69-E1D1-AFB0
 class StationsHealth final : public boot::IHealthSection {
 public:
     /// All must outlive the part.

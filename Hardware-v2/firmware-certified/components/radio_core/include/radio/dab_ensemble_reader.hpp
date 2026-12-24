@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 10A8-715C-788C-A2C2
+// uses-cert: stamp-file GOLD A910-93C4-38EF-3E8F
 /// @file
 /// Reads the identity of the tuned DAB ensemble.
 #pragma once
@@ -10,7 +10,7 @@
 namespace radio {
 
 /// DAB_GET_ENSEMBLE_INFO over the DAB link.
-// uses-cert: stamp GOLD 4C6F-BDD3-20E6-AAB6
+// uses-cert: stamp GOLD CC36-AB5C-B309-47AA
 class DabEnsembleReader {
 public:
     /// The way to the DAB commands.

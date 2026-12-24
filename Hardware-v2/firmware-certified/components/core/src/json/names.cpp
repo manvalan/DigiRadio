@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8E59-3260-C122-D773
+// uses-cert: stamp-file GOLD 4BFC-B45A-CD35-9595
 /// @file
 /// Whether an object already holds a name. Nothing is stored: the members
 /// read so far are read again, so no memory is allocated.
@@ -14,7 +14,7 @@ namespace {
 
 /// Whether two string contents, both already accepted, write the same
 /// characters, however each of them spells them.
-// uses-cert: stamp GOLD 2D9B-DF5F-732C-3005
+// uses-cert: stamp GOLD C421-4319-B65F-3E5A
 bool sameCharacters(std::string_view left, std::string_view right)
 {
     while (!left.empty() && !right.empty()) {
@@ -26,7 +26,7 @@ bool sameCharacters(std::string_view left, std::string_view right)
 }
 
 /// How the character changes the number of containers that are open.
-// uses-cert: stamp GOLD FDCE-F8C7-D9F2-8371
+// uses-cert: stamp GOLD 318F-015C-12AB-71EB
 int nestingChange(char symbol)
 {
     if (symbol == kObjectOpen || symbol == kArrayOpen) {
@@ -40,7 +40,7 @@ int nestingChange(char symbol)
 
 }  // namespace
 
-// uses-cert: stamp GOLD C0C1-D0A5-72F3-A48F
+// uses-cert: stamp GOLD 1268-D4D7-4932-6543
 bool isNameUsed(std::string_view members, std::string_view name)
 {
     int inside = 0;

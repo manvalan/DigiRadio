@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0E71-A762-C7B7-712B
+// uses-cert: stamp-file GOLD DCA3-A685-D88A-510B
 /// @file
 /// Tests of the source of the network time.
 #include <gtest/gtest.h>
@@ -15,7 +15,7 @@ using namespace svc_shell_test;
 using svc_shell::SntpState;
 
 /// A source over the doubles.
-// uses-cert: stamp GOLD A1B9-B60B-A24F-2FAB
+// uses-cert: stamp GOLD 5501-67C4-8BB5-FE67
 struct Rig {
     FakeSntpApi api;
     StillClock clock;
@@ -23,13 +23,13 @@ struct Rig {
 };
 
 /// The UTC time of the tests.
-// uses-cert: stamp GOLD C456-3D05-C893-7C1F
+// uses-cert: stamp GOLD 3F05-3EDA-4112-50A6
 svc::UtcTime noon()
 {
     return svc::UtcTime{core::Delay<core::s>{kWednesdayNoonUtc}};
 }
 
-// uses-cert: stamp GOLD 38CB-31DD-55B3-5152
+// uses-cert: stamp GOLD 2D66-D634-5252-067A
 TEST(SntpTimeSource, IsStoppedAndSilentBeforeTheStart)
 {
     const Rig rig;
@@ -38,7 +38,7 @@ TEST(SntpTimeSource, IsStoppedAndSilentBeforeTheStart)
     EXPECT_EQ(rig.source.invalidCount(), 0U);
 }
 
-// uses-cert: stamp GOLD 107A-9537-9B83-F581
+// uses-cert: stamp GOLD 27D3-874D-424F-7A14
 TEST(SntpTimeSource, StartsTheClientOnceWithTheConfiguredServers)
 {
     Rig rig;
@@ -50,7 +50,7 @@ TEST(SntpTimeSource, StartsTheClientOnceWithTheConfiguredServers)
     EXPECT_EQ(rig.api.listener(), &rig.source);
 }
 
-// uses-cert: stamp GOLD 20E9-F3F4-3D1D-B51E
+// uses-cert: stamp GOLD 99C4-1187-2FDF-9462
 TEST(SntpTimeSource, IsFailedUntilAStartSucceeds)
 {
     Rig rig;
@@ -62,7 +62,7 @@ TEST(SntpTimeSource, IsFailedUntilAStartSucceeds)
     EXPECT_EQ(rig.source.state(), SntpState::Running);
 }
 
-// uses-cert: stamp GOLD 1E62-9E80-5A34-E933
+// uses-cert: stamp GOLD 08E2-FE59-0938-C589
 TEST(SntpTimeSource, KeepsTheTimeWithTheInstantItArrived)
 {
     Rig rig;
@@ -72,7 +72,7 @@ TEST(SntpTimeSource, KeepsTheTimeWithTheInstantItArrived)
     EXPECT_EQ(rig.source.latest(), expected);
 }
 
-// uses-cert: stamp GOLD CA57-F92D-A3BC-551E
+// uses-cert: stamp GOLD 9B24-A53C-7CAA-0E6F
 TEST(SntpTimeSource, CountsTheInvalidTimes)
 {
     Rig rig;
@@ -82,7 +82,7 @@ TEST(SntpTimeSource, CountsTheInvalidTimes)
     EXPECT_FALSE(rig.source.latest().has_value());
 }
 
-// uses-cert: stamp GOLD A008-5971-9E38-FC00
+// uses-cert: stamp GOLD 5C8C-0D62-6DAB-FB25
 TEST(SntpTimeSource, IsSharedWithTheTaskOfTheClient)
 {
     Rig rig;

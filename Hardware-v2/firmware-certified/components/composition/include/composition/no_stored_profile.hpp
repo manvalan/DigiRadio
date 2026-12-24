@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7860-9A5C-F66D-5737
+// uses-cert: stamp-file GOLD 90C7-102B-5293-6E1D
 /// @file
 /// The saved audio profile of an image that keeps none yet.
 #pragma once
@@ -13,7 +13,7 @@ namespace composition {
 /// Stands for api::IStoredAudioProfile until the sound profiles are
 /// composed: there is nothing saved to apply again, so a station recall
 /// leaves the sound as it is and goes on.
-// uses-cert: stamp GOLD E5F8-D08D-01AA-21E5
+// uses-cert: stamp GOLD F460-D8D2-0A68-9448
 class NoStoredProfile final : public api::IStoredAudioProfile {
 public:
     /// Succeeds with nothing sent to the DSP.

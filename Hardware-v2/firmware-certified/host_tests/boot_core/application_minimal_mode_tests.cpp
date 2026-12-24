@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D53C-8200-31D1-FEC4
+// uses-cert: stamp-file GOLD C4A6-B6A9-BE76-B099
 /// @file
 /// Host tests of the minimal mode: the safe image is needed and cannot be
 /// had, so the board stays up, confirms nothing and never restarts by itself.
@@ -16,14 +16,14 @@ namespace {
 using test_time::at;
 
 /// A board whose safe image cannot be activated.
-// uses-cert: stamp GOLD 32C2-ADEC-6745-9BAC
+// uses-cert: stamp GOLD 4F52-9980-46C6-962A
 class MinimalModeTest : public ApplicationTest {
 protected:
-    // uses-cert: stamp GOLD D00E-ED61-2902-E62D
+    // uses-cert: stamp GOLD 588C-D79B-3407-013D
     MinimalModeTest() { recovery_.control.failSelect(); }
 
     /// Makes this boot the one at which the guard asks for the safe image.
-    // uses-cert: stamp GOLD 0DD3-57CA-4584-111C
+    // uses-cert: stamp GOLD 2E3E-9A46-CF52-BFB3
     void reachTheLimit()
     {
         guarding_.history.setLastReset(boot::ResetKind::Panic);
@@ -31,7 +31,7 @@ protected:
     }
 
     /// The boot ended in minimal mode: published, and no restart asked.
-    // uses-cert: stamp GOLD 2A99-1E24-2B40-E92A
+    // uses-cert: stamp GOLD 106E-CED0-B67E-3CCE
     void expectMinimal(
         const std::expected<boot::StartOutcome, boot::BootError>& outcome)
     {
@@ -43,7 +43,7 @@ protected:
     }
 
     /// Ticks far past the stability window: nothing is decided on the image.
-    // uses-cert: stamp GOLD 5A85-48C3-81E9-297F
+    // uses-cert: stamp GOLD 737B-D737-7328-78B1
     static void expectNothingDecided(boot::Application& app,
                                      const fakes::CallLog& log)
     {
@@ -61,7 +61,7 @@ protected:
 
 /// The guard asks for safe and the activation is refused: the network starts
 /// and no restart is asked.
-// uses-cert: stamp GOLD 77C6-DA89-50A5-104D
+// uses-cert: stamp GOLD 1C99-9C12-BD7B-64D3
 TEST_F(MinimalModeTest, GuardWithoutSafeStaysUpAndServes)
 {
     reachTheLimit();
@@ -72,7 +72,7 @@ TEST_F(MinimalModeTest, GuardWithoutSafeStaysUpAndServes)
 }
 
 /// A healthy board in minimal mode is never confirmed.
-// uses-cert: stamp GOLD BF30-7B83-39F1-C9E6
+// uses-cert: stamp GOLD 1265-2960-BD48-A58D
 TEST_F(MinimalModeTest, HealthyBoardIsNeverConfirmed)
 {
     reachTheLimit();
@@ -82,7 +82,7 @@ TEST_F(MinimalModeTest, HealthyBoardIsNeverConfirmed)
 }
 
 /// The stable uptime does not clear a count held at the limit.
-// uses-cert: stamp GOLD D0F7-553B-A455-E354
+// uses-cert: stamp GOLD 0BBB-71A6-5CB9-3B79
 TEST_F(MinimalModeTest, HeldCountOutlivesTheStableUptime)
 {
     reachTheLimit();
@@ -94,7 +94,7 @@ TEST_F(MinimalModeTest, HeldCountOutlivesTheStableUptime)
 }
 
 /// A fault in minimal mode does not reject the image, which would restart.
-// uses-cert: stamp GOLD 3D7F-780B-541B-3BBD
+// uses-cert: stamp GOLD CCCF-266D-0E61-E57B
 TEST_F(MinimalModeTest, FaultyBoardIsNeverRejected)
 {
     reachTheLimit();
@@ -107,7 +107,7 @@ TEST_F(MinimalModeTest, FaultyBoardIsNeverRejected)
 }
 
 /// Without credentials and BLE, the safe image is not asked for again.
-// uses-cert: stamp GOLD D684-B96F-904F-91D2
+// uses-cert: stamp GOLD 63F7-53C6-15AE-11B0
 TEST_F(MinimalModeTest, MissingCredentialsAskForNothing)
 {
     reachTheLimit();
@@ -119,7 +119,7 @@ TEST_F(MinimalModeTest, MissingCredentialsAskForNothing)
 }
 
 /// A network that cannot start does not end the minimal mode in an error.
-// uses-cert: stamp GOLD 2163-F522-3CAD-2B3A
+// uses-cert: stamp GOLD 80D0-0AD9-9BC7-13DC
 TEST_F(MinimalModeTest, FailingNetworkStillEndsInMinimalMode)
 {
     reachTheLimit();
@@ -128,7 +128,7 @@ TEST_F(MinimalModeTest, FailingNetworkStillEndsInMinimalMode)
 }
 
 /// A counter that cannot be read, with no safe image to go to.
-// uses-cert: stamp GOLD B9F9-4DF4-5272-CB36
+// uses-cert: stamp GOLD 1B26-3A32-D612-A778
 TEST_F(MinimalModeTest, UnreadableCounterEndsInMinimalMode)
 {
     guarding_.history.failReads();
@@ -137,7 +137,7 @@ TEST_F(MinimalModeTest, UnreadableCounterEndsInMinimalMode)
 
 /// After the limit, a power cycle, a RESET press or a fault finds the safe
 /// image still missing: minimal again, with no restart.
-// uses-cert: stamp GOLD ACF8-06DB-13BE-4DFB
+// uses-cert: stamp GOLD DEB1-9A62-702A-CA90
 TEST_F(MinimalModeTest, LaterBootsStayMinimal)
 {
     reachTheLimit();
@@ -153,7 +153,7 @@ TEST_F(MinimalModeTest, LaterBootsStayMinimal)
 
 /// A restart asked by a command does not free the image that was held: only
 /// an update, which is another image, gets a new trial.
-// uses-cert: stamp GOLD 5CFC-51B6-615C-3C7F
+// uses-cert: stamp GOLD B17D-B028-B9F0-0270
 TEST_F(MinimalModeTest, CommandedRestartStaysMinimal)
 {
     reachTheLimit();
@@ -166,7 +166,7 @@ TEST_F(MinimalModeTest, CommandedRestartStaysMinimal)
 
 /// Server and safe image both failing below the limit: a restart is asked,
 /// and the next boot finds it counted.
-// uses-cert: stamp GOLD 96DC-1807-9B20-23CE
+// uses-cert: stamp GOLD E235-19BF-272C-1521
 TEST_F(MinimalModeTest, FailedBootRestartsAndIsCounted)
 {
     network_.http.failStart();
@@ -177,7 +177,7 @@ TEST_F(MinimalModeTest, FailedBootRestartsAndIsCounted)
 }
 
 /// Boot after boot, the restarts stop before the limit: never a loop.
-// uses-cert: stamp GOLD 9B65-7AF0-AB1C-43AB
+// uses-cert: stamp GOLD 85D4-1B53-AF67-7537
 TEST_F(MinimalModeTest, FailedBootsEndInMinimalModeNotInALoop)
 {
     network_.stack.failStart();
@@ -193,7 +193,7 @@ TEST_F(MinimalModeTest, FailedBootsEndInMinimalModeNotInALoop)
 }
 
 /// A failed boot that cannot be counted is not restarted.
-// uses-cert: stamp GOLD D6A6-E873-8648-5C72
+// uses-cert: stamp GOLD 68B9-6BA0-A2E8-44D0
 TEST_F(MinimalModeTest, UncountableFailedBootIsNotRestarted)
 {
     guarding_.history.failWrites();

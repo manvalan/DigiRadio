@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 45C8-7270-984B-7EFA
+// uses-cert: stamp-file GOLD 2F03-98C1-9481-FFC1
 /// @file
 /// Host tests of the proof that a person asked for a command.
 
@@ -20,13 +20,13 @@ using platform::ExplicitCommand;
 
 /// Whether code outside the command layer can build a T from a channel.
 template <typename T>
-// uses-cert: stamp GOLD B518-4545-4C75-646E
+// uses-cert: stamp GOLD 9D38-5CBB-93EC-D812
 concept BuildableFromSource = requires(CommandSource source) { T{source}; };
 
 /// Whether it can do so by writing the passkey as empty braces.
 template <typename T>
 concept BuildableWithBracedKey =
-    // uses-cert: stamp GOLD CCCA-16A2-0C37-8698
+    // uses-cert: stamp GOLD FF24-8D15-66E1-A427
     requires(CommandSource source) { T{{}, source}; };
 
 static_assert(!std::is_default_constructible_v<ExplicitCommand>);
@@ -41,16 +41,16 @@ static_assert(!std::is_default_constructible_v<CommandLayerKey>);
 /// written as empty braces, or with no key.
 template <typename T>
 concept ReachableWithoutKey =
-    // uses-cert: stamp GOLD 480F-0968-625F-C943
+    // uses-cert: stamp GOLD 9CBA-CBEF-0EAD-853A
     requires(CommandSource source) { T::fromCommand({}, source); }
-    // uses-cert: stamp GOLD 1BC5-2C07-BEC1-0D42
+    // uses-cert: stamp GOLD 1455-DFB4-B63B-2316
     || requires(CommandSource source) { T::fromCommand(source); };
 
 static_assert(!ReachableWithoutKey<CommandAuthority>);
 
 }  // namespace
 
-// uses-cert: stamp GOLD 0B76-E6FB-3E55-FF7B
+// uses-cert: stamp GOLD 18D1-9A43-8B95-6DFD
 TEST(ExplicitCommand, KeepsTheSourceItWasBuiltWith)
 {
     const auto http = CommandAuthority::fromCommand(

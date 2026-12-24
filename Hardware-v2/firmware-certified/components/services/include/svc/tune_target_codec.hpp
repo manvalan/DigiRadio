@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2D6B-48BD-F789-0318
+// uses-cert: stamp-file GOLD 8556-501F-AD44-588C
 /// @file
 /// Stored form of a tuning target, shared by the station list and by the
 /// playback state.
@@ -14,7 +14,7 @@
 namespace svc {
 
 /// Turns a tuning target into its kTuneTargetBytes stored bytes and back.
-// uses-cert: stamp GOLD 0A85-973A-C68C-C2F1
+// uses-cert: stamp GOLD EAE9-1090-F61C-6E12
 class TuneTargetCodec {
 public:
     /// Appends the bytes of the target.

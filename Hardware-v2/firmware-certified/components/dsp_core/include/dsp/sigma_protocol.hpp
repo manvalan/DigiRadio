@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E00F-21F8-D7E9-D11D
+// uses-cert: stamp-file GOLD 7A06-EEC7-36C8-4210
 /// @file
 /// Requests and answers of the SigmaStudio+ TCP/IP protocol. Pure.
 #pragma once
@@ -18,7 +18,7 @@ enum class SigmaWriteMode : std::uint8_t {
 };
 
 /// Write request.
-// uses-cert: stamp GOLD D06F-0595-785C-2DB6
+// uses-cert: stamp GOLD D093-3A9D-0EC7-9A68
 struct SigmaWrite {
     /// First register or memory address.
     std::uint16_t address;
@@ -31,7 +31,7 @@ struct SigmaWrite {
 };
 
 /// Read request.
-// uses-cert: stamp GOLD FF44-1EDD-360A-7861
+// uses-cert: stamp GOLD 8F51-55C5-C4C3-34B9
 struct SigmaRead {
     /// First register or memory address.
     std::uint16_t address;

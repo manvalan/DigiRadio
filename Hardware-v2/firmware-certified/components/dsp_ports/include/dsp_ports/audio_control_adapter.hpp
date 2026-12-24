@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 249D-42F6-412B-AA35
+// uses-cert: stamp-file GOLD BD09-DB3A-626B-FF03
 /// @file
 /// Audio control of the HTTP layer over the DSP task.
 #pragma once
@@ -19,11 +19,11 @@ namespace dsp_ports {
 /// which a profile cannot change yet. It never touches the bus. A change of
 /// source is written with no mute around it and is not told to
 /// svc::SourceSelector.
-// uses-cert: stamp GOLD 8744-466D-4911-2EDA
+// uses-cert: stamp GOLD 78D8-3712-7044-EAAD
 class AudioControlAdapter final : public api::IAudioControl {
 public:
     /// All three must outlive the adapter.
-    // uses-cert: stamp GOLD 4FE7-A922-8F53-43FA
+    // uses-cert: stamp GOLD 5D50-F8B1-7180-36C4
     AudioControlAdapter(dsp::AudioMailbox& mailbox,
                         const dsp::AudioSnapshot& snapshot,
                         ISoundSection& sound) noexcept

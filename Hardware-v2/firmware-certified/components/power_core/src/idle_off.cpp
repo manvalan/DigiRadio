@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F4C2-E55B-3381-67F3
+// uses-cert: stamp-file GOLD 44E8-5E38-CC7D-40F2
 /// @file
 /// The idle switch-off rule and its times.
 #include "power/idle_off.hpp"
@@ -8,25 +8,20 @@ namespace power {
 namespace {
 
 /// Whether someone hears the radio.
-// uses-cert: stamp GOLD AF51-3432-422A-02AB
+// uses-cert: stamp GOLD EB92-7ADB-2DE9-CB3E
 bool heard(const IdleInputs& inputs) noexcept
 {
     const ListeningReadings& now = inputs.readings;
-    if (now.output == OutputMode::Standby) {
-        return false;
-    }
-    if (now.supply == SupplyKind::Battery &&
-        inputs.toslink == ToslinkRule::Listening) {
+    // A module that says nothing never gets the radio switched off.
+    if (now.speaker == SpeakerState::Unknown) {
         return true;
     }
-    if (now.speaker == SpeakerState::Unknown) {
-        return inputs.sinceOn < kListenGrace;
-    }
-    return now.speaker == SpeakerState::Listening;
+    return now.output == OutputMode::Open &&
+        now.speaker == SpeakerState::Listening;
 }
 
 /// Time from the mark to now; a clock gone back moves the mark to now.
-// uses-cert: stamp GOLD FEBC-627E-207B-9E9C
+// uses-cert: stamp GOLD 4087-20AF-F12F-7971
 core::Delay<core::ms> elapsed(
     std::optional<core::Instant<core::ms>>& mark,
     core::Instant<core::ms> now) noexcept
@@ -39,7 +34,7 @@ core::Delay<core::ms> elapsed(
 
 }  // namespace
 
-// uses-cert: stamp GOLD 259E-54B2-4CB7-9919
+// uses-cert: stamp GOLD BD8A-C334-19BF-E38D
 ListeningState judgeListening(const IdleInputs& inputs) noexcept
 {
     if (inputs.readings.analog == AnalogState::Off) {
@@ -51,23 +46,24 @@ ListeningState judgeListening(const IdleInputs& inputs) noexcept
     return heard(inputs) ? ListeningState::Listening : ListeningState::Idle;
 }
 
-// uses-cert: stamp GOLD 8381-B203-4064-B190
+// uses-cert: stamp GOLD 44E5-AA25-BFCC-965B
 IdleVerdict decideIdle(const IdleInputs& inputs) noexcept
 {
-    const bool due = judgeListening(inputs) == ListeningState::Idle &&
+    const bool due = inputs.rule == IdleOffRule::Enabled &&
+        judgeListening(inputs) == ListeningState::Idle &&
         inputs.readings.supply == SupplyKind::Battery &&
         inputs.idleFor >= kIdleOffDelay;
     return due ? IdleVerdict::SwitchOff : IdleVerdict::Keep;
 }
 
-// uses-cert: stamp GOLD 08A4-2737-E587-E6DB
+// uses-cert: stamp GOLD B86C-584E-4909-B114
 void IdleOffPolicy::observe(
     const ListeningReadings& readings, core::Instant<core::ms> now)
 {
-    IdleInputs inputs{readings, sinceOn(readings.analog, now),
-                      core::Delay<core::ms>{0}};
+    IdleInputs inputs{readings, core::Delay<core::ms>{0}, rule_};
     step_ = {judgeListening(inputs), IdleVerdict::Keep};
-    if (step_.state != ListeningState::Idle ||
+    if (rule_ == IdleOffRule::Disabled ||
+        step_.state != ListeningState::Idle ||
         readings.supply == SupplyKind::Usb) {
         restart();
         return;
@@ -81,7 +77,7 @@ void IdleOffPolicy::observe(
     step_.verdict = asked_;
 }
 
-// uses-cert: stamp GOLD 7C81-96CE-9B9D-308B
+// uses-cert: stamp GOLD 5602-0218-2E45-D3D4
 std::optional<core::Delay<core::ms>> IdleOffPolicy::remaining(
     core::Instant<core::ms> now) const noexcept
 {
@@ -93,25 +89,14 @@ std::optional<core::Delay<core::ms>> IdleOffPolicy::remaining(
                                 : core::Delay<core::ms>{0};
 }
 
-// uses-cert: stamp GOLD B73B-C717-52E7-71CD
+// uses-cert: stamp GOLD 535C-0DB5-43C7-D29A
 void IdleOffPolicy::restart() noexcept
 {
     idleSince_.reset();
     asked_ = IdleVerdict::Keep;
 }
 
-// uses-cert: stamp GOLD C7AD-52EA-CC54-39AE
-core::Delay<core::ms> IdleOffPolicy::sinceOn(
-    AnalogState analog, core::Instant<core::ms> now) noexcept
-{
-    if (analog == AnalogState::Off) {
-        onSince_.reset();
-        return core::Delay<core::ms>{0};
-    }
-    return elapsed(onSince_, now);
-}
-
-// uses-cert: stamp GOLD 81BE-8122-174C-DE92
+// uses-cert: stamp GOLD 17A5-614F-71CB-DA60
 core::Delay<core::ms> IdleOffPolicy::idleFor(
     core::Instant<core::ms> now) noexcept
 {

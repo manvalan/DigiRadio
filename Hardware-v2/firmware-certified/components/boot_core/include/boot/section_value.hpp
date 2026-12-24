@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6899-0411-AC89-EE48
+// uses-cert: stamp-file GOLD B1C8-6AA7-4DAF-DC83
 /// @file
 /// The value of a member a chapter adds to the health card.
 #pragma once
@@ -19,7 +19,7 @@ enum class SectionValueError : std::uint8_t { Empty, TooLarge, NotJson };
 
 /// A value a section can write: one JSON value (RFC 8259), at most
 /// kMaxHealthSectionBytes long and kMaxSectionValueDepth containers deep.
-// uses-cert: stamp GOLD C91C-45F5-A650-F005
+// uses-cert: stamp GOLD 87FC-D07C-482A-F7A9
 class SectionValue {
 public:
     /// The value, or why the text cannot be one. Pure.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5672-0E47-9739-B658
+// uses-cert: stamp-file GOLD 0252-835C-5001-C297
 /// @file
 /// Whether the radio is what the user listens to now.
 #pragma once
@@ -12,7 +12,7 @@ enum class RadioUse : std::uint8_t { Listening, OtherSource, Scanning };
 
 /// The port following asks before acting. The composition answers it from
 /// the source selector and the scans.
-// uses-cert: stamp GOLD 360E-ADA9-0923-55FC
+// uses-cert: stamp GOLD B511-AAED-F6A9-1E2A
 class IRadioUse {
 public:
     virtual ~IRadioUse() = default;

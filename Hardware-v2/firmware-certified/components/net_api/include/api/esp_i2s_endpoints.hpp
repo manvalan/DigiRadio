@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4BB5-A6B4-7ADE-4DCE
+// uses-cert: stamp-file GOLD 73B8-CFE6-4DF1-E7AB
 /// @file
 /// GET /api/board/esp-i2s and POST on and off. A change is stored and takes
 /// effect at the next restart.
@@ -12,7 +12,7 @@
 namespace api {
 
 /// What the writes use; everything outlives the endpoints.
-// uses-cert: stamp GOLD F17F-425D-2920-8F73
+// uses-cert: stamp GOLD 958E-D437-B89E-E6E6
 struct EspI2sPorts {
     /// The command layer.
     const commands::CommandDispatcher& dispatcher;
@@ -23,11 +23,11 @@ struct EspI2sPorts {
 };
 
 /// GET: the value in use, the stored one and whether a restart is needed.
-// uses-cert: stamp GOLD 6D0F-51D7-2938-5CF8
+// uses-cert: stamp GOLD ABC6-D7F8-0BD3-8AEE
 class EspI2sQueryEndpoint final : public boot::IEndpoint {
 public:
     /// Reads the option, which, with the gate, must outlive the endpoint.
-    // uses-cert: stamp GOLD 42CA-84CD-85BC-DB5F
+    // uses-cert: stamp GOLD F3AD-DA18-B97B-0EE9
     EspI2sQueryEndpoint(const IEspI2sSetting& option,
                         const ICommandGate& gate) noexcept
         : option_(option), gate_(gate)
@@ -45,11 +45,11 @@ private:
 
 /// POST on or off. On needs {"confirm":"esp-i2s-on"}, else 409
 /// not_confirmed; off reads no body.
-// uses-cert: stamp GOLD E173-E97F-877A-166E
+// uses-cert: stamp GOLD C25F-F1BE-B851-9BB8
 class EspI2sSwitchEndpoint final : public boot::IEndpoint {
 public:
     /// Serves the route of one value over the ports.
-    // uses-cert: stamp GOLD 0599-44E8-F5AA-0875
+    // uses-cert: stamp GOLD D723-808A-A34A-63BA
     EspI2sSwitchEndpoint(const EspI2sPorts& ports,
                          dsp::Esp32I2s wanted) noexcept
         : ports_(ports), wanted_(wanted)

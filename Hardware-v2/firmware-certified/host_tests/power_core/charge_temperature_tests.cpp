@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 83E0-3641-66B5-8337
+// uses-cert: stamp-file GOLD 148D-0A98-D594-57F3
 /// @file
 /// Host tests of the temperature rule of the charge.
 
@@ -16,7 +16,7 @@ namespace {
 using power::TemperatureVerdict;
 
 /// The verdict after these readings, in order.
-// uses-cert: stamp GOLD 57BF-D6B8-7B3F-E72D
+// uses-cert: stamp GOLD 9D3D-CEF8-9094-6CFA
 TemperatureVerdict after(
     std::initializer_list<std::optional<power::DieTemperature>> readings)
 {
@@ -29,7 +29,7 @@ TemperatureVerdict after(
 
 }  // namespace
 
-// uses-cert: stamp GOLD FD21-9003-1E6E-31FA
+// uses-cert: stamp GOLD ABBB-8938-956D-F35C
 TEST(ChargeTemperatureRule, NoReadingHoldsNothing)
 {
     EXPECT_EQ(power::ChargeTemperatureRule{}.verdict(),
@@ -37,7 +37,7 @@ TEST(ChargeTemperatureRule, NoReadingHoldsNothing)
     EXPECT_EQ(after({std::nullopt}), TemperatureVerdict::Unknown);
 }
 
-// uses-cert: stamp GOLD 0FE3-7D0D-D275-EA8F
+// uses-cert: stamp GOLD A2BB-3BA1-3816-17EF
 TEST(ChargeTemperatureRule, AFailedReadKeepsTheHold)
 {
     EXPECT_EQ(after({power_test::kAboveHotStop, std::nullopt}),
@@ -47,13 +47,13 @@ TEST(ChargeTemperatureRule, AFailedReadKeepsTheHold)
               TemperatureVerdict::TooHot);
 }
 
-// uses-cert: stamp GOLD ECB1-ECAD-B8E7-9C8F
+// uses-cert: stamp GOLD B994-6BB6-2FBD-29A1
 TEST(ChargeTemperatureRule, ARoomTemperatureAllows)
 {
     EXPECT_EQ(after({power_test::kWarmRoomDie}), TemperatureVerdict::Allowed);
 }
 
-// uses-cert: stamp GOLD EDB1-BC09-5C28-60BD
+// uses-cert: stamp GOLD 4CB7-2858-1294-CB2C
 TEST(ChargeTemperatureRule, ColdStopsAndResumesOnlyPastTheMargin)
 {
     EXPECT_EQ(after({power_test::kBelowColdStop}),
@@ -66,7 +66,7 @@ TEST(ChargeTemperatureRule, ColdStopsAndResumesOnlyPastTheMargin)
     EXPECT_EQ(after({power_test::kInColdBand}), TemperatureVerdict::Allowed);
 }
 
-// uses-cert: stamp GOLD 0BAD-4EFF-6A16-6787
+// uses-cert: stamp GOLD 98BF-0E01-AF46-F7CF
 TEST(ChargeTemperatureRule, HeatStopsAndResumesOnlyPastTheMargin)
 {
     EXPECT_EQ(after({power_test::kAboveHotStop}), TemperatureVerdict::TooHot);
@@ -77,7 +77,7 @@ TEST(ChargeTemperatureRule, HeatStopsAndResumesOnlyPastTheMargin)
     EXPECT_EQ(after({power_test::kInHotBand}), TemperatureVerdict::Allowed);
 }
 
-// uses-cert: stamp GOLD FA41-F0AC-65CF-4C4F
+// uses-cert: stamp GOLD CA94-43C0-37CA-52A9
 TEST(DieWatch, ReadsTheDieOnceARound)
 {
     power_test::FakeCoreTemperature sensor;

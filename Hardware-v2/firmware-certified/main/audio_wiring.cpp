@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AB5A-55D1-41CD-CF79
+// uses-cert: stamp-file GOLD 72BF-7C40-588D-1395
 /// @file
 /// The audio side of the board: SPI2 shared by the tuner and the DSP, and
 /// the DSP with its own task.
@@ -20,7 +20,7 @@
 namespace firmware {
 
 /// The tuner and the DSP are the two chips of the host.
-// uses-cert: stamp GOLD C1C5-C2D8-53B7-6402
+// uses-cert: stamp GOLD 8ACB-E89D-CD47-4E1C
 AudioSpi::AudioSpi(const platform::IPowerEpochSource& power) noexcept
     : host(platform::SpiHostId::Audio),
       bus({host, power},
@@ -33,7 +33,7 @@ AudioSpi::AudioSpi(const platform::IPowerEpochSource& power) noexcept
 
 /// RESET and SELFBOOT are the objects of the analog bank, the ones the gate
 /// floats.
-// uses-cert: stamp GOLD 78CC-E621-47C2-ECF4
+// uses-cert: stamp GOLD 28C4-57D1-5158-54BE
 DspChip::DspChip(platform::ISpiDevice& device, PlatformSide& side,
                  const dsp::IAnalogPower& power)
     : spiBus(device),
@@ -48,7 +48,7 @@ DspChip::DspChip(platform::ISpiDevice& device, PlatformSide& side,
 namespace {
 
 /// The embedded program, or nothing when it does not parse.
-// uses-cert: stamp GOLD 7DCF-0323-0B12-5689
+// uses-cert: stamp GOLD CD4F-0148-BBAB-AFF9
 std::optional<dsp::ProgramImage> parsedProgram()
 {
     auto parsed = dsp::ProgramImage::parse(dsp_shell::embeddedProgram());
@@ -61,7 +61,7 @@ std::optional<dsp::ProgramImage> parsedProgram()
 }  // namespace
 
 /// The program is parsed once, at the build of the board.
-// uses-cert: stamp GOLD 2FC1-9A75-5740-5991
+// uses-cert: stamp GOLD 251A-5AC8-93A3-EB0F
 DspProgram::DspProgram(DspChip& chip, const dsp::IAnalogPower& power)
     : registers(chip.bus),
       boot(registers, dsp::BootPorts{chip.pins, chip.delay, power}),
@@ -71,7 +71,7 @@ DspProgram::DspProgram(DspChip& chip, const dsp::IAnalogPower& power)
 }
 
 /// Every writer goes through the gated slave port.
-// uses-cert: stamp GOLD 5F62-3A9C-9E68-EB1C
+// uses-cert: stamp GOLD 2E39-8ADE-1D90-2051
 DspSoundParts::DspSoundParts(DspChip& chip,
                              const dsp::AdauRegisters& registers) noexcept
     : probe(registers),
@@ -85,7 +85,7 @@ DspSoundParts::DspSoundParts(DspChip& chip,
 }
 
 /// The image of the program part must hold a value.
-// uses-cert: stamp GOLD 3BFE-6028-12F6-339F
+// uses-cert: stamp GOLD 3B29-CE15-5F45-6F8D
 DspCore::DspCore(const DspCoreParts& parts) noexcept
     : service(dsp::DspServicePorts{parts.power, parts.program.boot,
                                    parts.program.loader,
@@ -107,7 +107,7 @@ DspCore::DspCore(const DspCoreParts& parts) noexcept
 }
 
 /// The port notes the demand it shares with the sweeper.
-// uses-cert: stamp GOLD 2D7E-73F4-B149-6435
+// uses-cert: stamp GOLD 9143-EF2B-3137-318A
 DspMeterSide::DspMeterSide(const dsp::AudioSnapshot& snapshot,
                            const dsp::IDspClock& clock) noexcept
     : port(snapshot, demand, clock)
@@ -115,14 +115,14 @@ DspMeterSide::DspMeterSide(const dsp::AudioSnapshot& snapshot,
 }
 
 /// Each port only queues its command.
-// uses-cert: stamp GOLD 8C95-0E36-889D-5CDB
+// uses-cert: stamp GOLD D06E-5D2A-8F4C-E19A
 DspSourcePorts::DspSourcePorts(dsp::AudioMailbox& mailbox) noexcept
     : volume(mailbox), mute(mailbox), route(mailbox)
 {
 }
 
 /// The port reads and writes only through the mailbox and the snapshot.
-// uses-cert: stamp GOLD 4F8B-1DC2-8FFA-A237
+// uses-cert: stamp GOLD 439D-8C0C-DF6D-D3F4
 DspExchange::DspExchange(const dsp::IDspClock& clock) noexcept
     : sound(mailbox, snapshot),
       control(mailbox, snapshot, sound),
@@ -132,7 +132,7 @@ DspExchange::DspExchange(const dsp::IDspClock& clock) noexcept
 }
 
 /// The task is pinned to the core of the DSP and fed to the heartbeat.
-// uses-cert: stamp GOLD EFDB-297E-EB85-8777
+// uses-cert: stamp GOLD EDF6-A66C-825E-D1D2
 DspTask::DspTask(const DspTaskParts& parts)
     : tick(dsp::DspTaskPorts{
           parts.core.service, parts.core.controls, parts.exchange.mailbox,
@@ -152,7 +152,7 @@ DspTask::DspTask(const DspTaskParts& parts)
 }
 
 /// The DSP asks the analog supply from the view of the gate.
-// uses-cert: stamp GOLD 6D06-673A-8A8C-0617
+// uses-cert: stamp GOLD 55C4-F7D2-9E33-6B91
 DspSide::DspSide(platform::ISpiDevice& device, PlatformSide& side,
                  const analog_views::AnalogGateView& analog,
                  const core::IMonotonicClock& uptime)
@@ -168,7 +168,7 @@ DspSide::DspSide(platform::ISpiDevice& device, PlatformSide& side,
 /// The DSP device is the one of the shared host; the Bluetooth has its own
 /// UART. The services sit on the ports of the DSP and on the tuner port that
 /// startAudio attaches to the radio.
-// uses-cert: stamp GOLD 706C-E990-4FC3-A4D3
+// uses-cert: stamp GOLD 2F62-EF25-EEA8-D313
 AudioSide::AudioSide(const ServicesParts& parts,
                      const analog_views::AnalogGateView& analog,
                      core::IPeriodic& upkeep)
@@ -183,14 +183,14 @@ AudioSide::AudioSide(const ServicesParts& parts,
 {
 }
 
-// uses-cert: stamp GOLD 0091-3D11-39D2-C86F
+// uses-cert: stamp GOLD 6733-ACEC-5030-3BE7
 void registerDspCheck(Board& board)
 {
     static_cast<void>(board.diagnostics.peripherals.add(
         diag::PeripheralCheck::Dsp, board.services.audio.dsp.health));
 }
 
-// uses-cert: stamp GOLD 3D55-F84A-8B94-1305
+// uses-cert: stamp GOLD 2338-0C94-D8B2-775E
 void startDsp(Board& board)
 {
     Services& services = board.services;
@@ -214,7 +214,7 @@ void startDsp(Board& board)
     static_cast<void>(started.task->task.start());
 }
 
-// uses-cert: stamp GOLD 902D-E660-22B8-0F21
+// uses-cert: stamp GOLD 9C19-5005-9607-5C32
 void startAudio(Board& board)
 {
     startRadio(board);

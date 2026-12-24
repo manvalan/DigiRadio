@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7D33-CB3C-E5E1-5CB5
+// uses-cert: stamp-file GOLD 9D79-D2D0-E264-567B
 /// @file
 /// Lowering of the programme under the beep.
 #pragma once
@@ -12,11 +12,11 @@
 namespace dsp {
 
 /// Writes the two duck gains; the chip ramps them.
-// uses-cert: stamp GOLD C568-3E01-D1F3-6E76
+// uses-cert: stamp GOLD 0CBC-D898-10C3-ABC0
 class Ducking {
 public:
     /// Uses the writer, which must outlive this object.
-    // uses-cert: stamp GOLD 6FB6-FB1B-7AA8-7DD5
+    // uses-cert: stamp GOLD FB9F-A2EE-8633-BDE2
     explicit Ducking(SafeloadWriter& writer) noexcept : writer_(writer) {}
 
     /// On lowers by the depth, Off goes back to unity.

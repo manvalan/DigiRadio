@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8B34-D2CD-2AEA-4F4B
+// uses-cert: stamp-file GOLD 7945-A70E-692D-7CBF
 /// @file
 /// The platform groups of the board: the analog power switch and pins, the
 /// gate over them, the I2C bus, the charger and the EEPROM.
@@ -29,7 +29,7 @@ namespace firmware {
 
 /// The I2C bus as ESP-IDF opened it, or the error of the open. Built only
 /// by the start step that opens the bus, never with the board.
-// uses-cert: stamp GOLD A500-2888-1F0D-3B6D
+// uses-cert: stamp GOLD 6266-A31D-E38F-1311
 struct OpenedI2cBus {
     /// Opens the bus on the board pins.
     explicit OpenedI2cBus(const platform_shell::I2cBusPins& pins);
@@ -39,7 +39,7 @@ struct OpenedI2cBus {
 
 /// The I2C bus of the board: the drivers are built over the late bus, which
 /// the start attaches to the real one once it is open.
-// uses-cert: stamp GOLD ECAF-14DB-2A33-DB89
+// uses-cert: stamp GOLD DFF4-39DE-8493-9F68
 struct BusSide {
     /// What the drivers use.
     composition::LateI2cBus late;
@@ -49,7 +49,7 @@ struct BusSide {
 
 /// The charger and the power boot that leaves the analog domain off and
 /// the charge configured and off, with the gauge and the alert line.
-// uses-cert: stamp GOLD 8C3D-0B08-0F75-E32D
+// uses-cert: stamp GOLD 2DD5-2018-F686-12CF
 struct ChargeSide {
     /// Builds the charger over the bus and the boot over the gate.
     ChargeSide(platform::AnalogGate& gate, platform::II2cBus& bus);
@@ -70,7 +70,7 @@ struct ChargeSide {
 };
 
 /// The EEPROM of the identifier, with the time it waits with.
-// uses-cert: stamp GOLD 1084-6F91-5834-9E23
+// uses-cert: stamp GOLD ED50-1B2D-23B6-78BA
 struct MemorySide {
     /// Builds the EEPROM over the bus.
     explicit MemorySide(platform::II2cBus& bus);
@@ -84,7 +84,7 @@ struct MemorySide {
 
 /// The platform: the analog power switch and pins, the gate over them, the
 /// I2C bus, the charger and the EEPROM. Built without any I/O.
-// uses-cert: stamp GOLD F0AC-57DA-1093-12D2
+// uses-cert: stamp GOLD 2A5D-9E5B-E690-0CDA
 struct PlatformSide {
     /// Builds the platform pieces in dependency order.
     PlatformSide();

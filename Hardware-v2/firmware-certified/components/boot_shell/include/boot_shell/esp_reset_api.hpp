@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1253-239E-5F18-3CF7
+// uses-cert: stamp-file GOLD CBF7-72CE-0E16-1836
 /// @file
 /// Seam over the ESP-IDF call that reports why the chip was reset.
 #pragma once
@@ -8,7 +8,7 @@
 namespace boot_shell {
 
 /// Reads the raw reset cause of the chip. A read changes nothing.
-// uses-cert: stamp GOLD CE7B-039B-1EBD-5552
+// uses-cert: stamp GOLD 4F9C-64B4-5E29-7732
 class IEspResetApi {
 public:
     /// Lets the concrete seam release its resources.

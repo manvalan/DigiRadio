@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7345-B791-91E8-C246
+// uses-cert: stamp-file GOLD 1469-682A-FB8E-0B9C
 /// @file
 /// Host tests of the consent from the release site: asked at every step until
 /// the yes, only on trial, after the hour, the checks and the network.
@@ -32,7 +32,7 @@ using test_time::at;
 enum class Network { Down, Up };
 
 /// Health of a working board at one hour, over the given network.
-// uses-cert: stamp GOLD 8B5D-B635-B374-E3AE
+// uses-cert: stamp GOLD ABA5-D5D6-54B4-F16B
 boot::HealthReport hourlyHealth(Network network)
 {
     boot::HealthReport report{};
@@ -44,12 +44,12 @@ boot::HealthReport hourlyHealth(Network network)
 
 /// A board that tells the two digests of its image apart: the ELF one of
 /// the descriptor and the one appended to the binary.
-// uses-cert: stamp GOLD 0B91-8694-6ABC-D600
+// uses-cert: stamp GOLD E38D-F7B4-24C9-73DB
 class TwoDigestBoard final : public boot_shell::IEspAppApi,
                              public boot::IRunningImage {
 public:
     /// The ELF digest of the descriptor.
-    // uses-cert: stamp GOLD 69C1-160C-B189-6FB9
+    // uses-cert: stamp GOLD 9334-953D-49AF-564E
     [[nodiscard]] core::Sha256Digest runningImageDigest() const override
     {
         std::array<std::uint8_t, core::Sha256Tag::kLength> raw{};
@@ -59,7 +59,7 @@ public:
 
     /// The digest appended to the binary.
     [[nodiscard]] std::expected<core::Sha256Digest, boot::BootError>
-    // uses-cert: stamp GOLD 0A46-88C1-B158-49DC
+    // uses-cert: stamp GOLD 88C9-F764-C5E6-E269
     appendedDigest() const override
     {
         return fakes::runningImage();
@@ -67,11 +67,11 @@ public:
 };
 
 /// Clock that stays at the start.
-// uses-cert: stamp GOLD 23B5-A3B3-F30E-7A79
+// uses-cert: stamp GOLD 8FEC-888A-C923-FF82
 class StartClock final : public core::IMonotonicClock {
 public:
     /// The start.
-    // uses-cert: stamp GOLD 6984-0024-A976-2AD5
+    // uses-cert: stamp GOLD 0140-8D5A-41E2-D824
     [[nodiscard]] core::Instant<core::ms> now() const override
     {
         return at(core::Delay<core::ms>{0});
@@ -83,18 +83,18 @@ enum class SeenProgress { NotAsked, Free, Held };
 
 /// Approval that, while it is asked, lets another thread take the progress,
 /// as the consent route does.
-// uses-cert: stamp GOLD 2134-1697-D894-3F2A
+// uses-cert: stamp GOLD 9D14-06BD-99D8-F3A9
 class ProgressProbingApproval final : public boot::IImageApproval {
 public:
     /// Probes this progress.
-    // uses-cert: stamp GOLD ED02-7291-4FCE-7A68
+    // uses-cert: stamp GOLD EBC9-1541-B8B1-4575
     explicit ProgressProbingApproval(boot::ConfirmProgress& progress)
         : progress_(progress)
     {
     }
 
     /// Withheld, after the probe of the progress.
-    // uses-cert: stamp GOLD BC24-18FD-AB44-BC15
+    // uses-cert: stamp GOLD 9F15-EE9A-7B44-8BFB
     [[nodiscard]] boot::ApprovalVerdict approvalOf(
         const core::Sha256Digest&) const override
     {
@@ -103,12 +103,12 @@ public:
     }
 
     /// What the probe found.
-    // uses-cert: stamp GOLD 6514-BFAB-7547-4213
+    // uses-cert: stamp GOLD A7FD-116C-B937-F54A
     [[nodiscard]] SeenProgress seen() const noexcept { return seen_; }
 
 private:
     /// Keeps the thread: it ends only once the progress is released.
-    // uses-cert: stamp GOLD 5938-4207-CFA8-9D43
+    // uses-cert: stamp GOLD EFE9-FDEC-3ECA-A558
     void probe() const
     {
         taker_ = std::async(std::launch::async, [this] {
@@ -126,10 +126,10 @@ private:
 
 /// Fixture: the real cycle over a healthy board on trial, with the analog
 /// domain on since the boot and no consent.
-// uses-cert: stamp GOLD DC5E-AD02-D752-8776
+// uses-cert: stamp GOLD EAEB-AF1A-6E7E-1F6D
 class SiteConsentTest : public ::testing::Test {
 protected:
-    // uses-cert: stamp GOLD 7008-D319-0567-DB4B
+    // uses-cert: stamp GOLD 82D4-92AC-C1DD-2BA0
     SiteConsentTest()
     {
         health_.setReport(hourlyHealth(Network::Up));
@@ -141,14 +141,14 @@ protected:
     }
 
     /// One step of the cycle at one hour.
-    // uses-cert: stamp GOLD 21B0-E93E-BC01-A6BF
+    // uses-cert: stamp GOLD 8BFF-FE52-01B1-708B
     void step()
     {
         static_cast<void>(cycle_.step(at(boot_test::kOneHourMs)));
     }
 
     /// Many steps at one hour.
-    // uses-cert: stamp GOLD 995B-80EE-8DF5-048A
+    // uses-cert: stamp GOLD C217-DD36-018D-9E05
     void stepOften()
     {
         for (std::size_t tick = 0; tick < boot_test::kRaceRounds; ++tick) {
@@ -157,7 +157,7 @@ protected:
     }
 
     /// Confirmations asked of the boot control.
-    // uses-cert: stamp GOLD B202-30FD-BA30-BCF8
+    // uses-cert: stamp GOLD C2F0-ACAA-A139-28BF
     [[nodiscard]] std::size_t confirmations() const
     {
         return log_.countOf("control.confirm");
@@ -176,7 +176,7 @@ protected:
 
 }  // namespace
 
-// uses-cert: stamp GOLD 99E9-D563-29D5-D951
+// uses-cert: stamp GOLD B73C-9F8B-E739-B420
 TEST_F(SiteConsentTest, AValidImageIsNeverAskedAbout)
 {
     board_.image.setState(boot::BootImageState::Valid);
@@ -184,7 +184,7 @@ TEST_F(SiteConsentTest, AValidImageIsNeverAskedAbout)
     EXPECT_EQ(board_.site.approval.reads(), 0U);
 }
 
-// uses-cert: stamp GOLD 4538-BC61-C599-530C
+// uses-cert: stamp GOLD D52B-BA6B-F0C6-491A
 TEST_F(SiteConsentTest, WithTheNetworkDownTheSiteIsNotAsked)
 {
     health_.setReport(hourlyHealth(Network::Down));
@@ -193,7 +193,7 @@ TEST_F(SiteConsentTest, WithTheNetworkDownTheSiteIsNotAsked)
     EXPECT_EQ(board_.site.hook.answer(), boot::SiteAnswer::NotAsked);
 }
 
-// uses-cert: stamp GOLD 43B3-DE3F-5A6C-177D
+// uses-cert: stamp GOLD A382-1C72-CB6B-8EDA
 TEST_F(SiteConsentTest, BeforeTheHourTheSiteIsNotAsked)
 {
     static_cast<void>(
@@ -201,7 +201,7 @@ TEST_F(SiteConsentTest, BeforeTheHourTheSiteIsNotAsked)
     EXPECT_EQ(board_.site.approval.reads(), 0U);
 }
 
-// uses-cert: stamp GOLD 9DCB-59F5-B958-FAFC
+// uses-cert: stamp GOLD 94A8-06E3-B848-AC62
 TEST_F(SiteConsentTest, AReadyBoardAsksAtEveryStepWhileThereIsNoYes)
 {
     stepOften();
@@ -209,7 +209,7 @@ TEST_F(SiteConsentTest, AReadyBoardAsksAtEveryStepWhileThereIsNoYes)
     EXPECT_TRUE(board_.site.approval.askedTheRunningImage());
 }
 
-// uses-cert: stamp GOLD 656A-2ABB-5F83-D955
+// uses-cert: stamp GOLD 855B-8CA6-6465-8622
 TEST_F(SiteConsentTest, TheDigestIsReadOnceForAllTheQuestions)
 {
     stepOften();
@@ -217,7 +217,7 @@ TEST_F(SiteConsentTest, TheDigestIsReadOnceForAllTheQuestions)
     EXPECT_EQ(board_.site.approval.reads(), boot_test::kRaceRounds);
 }
 
-// uses-cert: stamp GOLD F03E-EFF5-5B4A-F94A
+// uses-cert: stamp GOLD FC19-740E-3AC2-CECE
 TEST_F(SiteConsentTest, ALateYesIsReadAndGivesTheConsentOnce)
 {
     step();
@@ -231,7 +231,7 @@ TEST_F(SiteConsentTest, ALateYesIsReadAndGivesTheConsentOnce)
     EXPECT_EQ(board_.site.hook.answer(), boot::SiteAnswer::Approved);
 }
 
-// uses-cert: stamp GOLD 4327-1D1D-C391-76FB
+// uses-cert: stamp GOLD 99F1-459C-DFBA-99ED
 TEST_F(SiteConsentTest, AfterTheYesTheSiteIsNotAskedAgain)
 {
     board_.site.approval.approve();
@@ -242,7 +242,7 @@ TEST_F(SiteConsentTest, AfterTheYesTheSiteIsNotAskedAgain)
     EXPECT_EQ(board_.consent.writes(), 1U);
 }
 
-// uses-cert: stamp GOLD 7E71-7671-3C46-F751
+// uses-cert: stamp GOLD C7CB-987A-ECD7-170B
 TEST_F(SiteConsentTest, AnApprovalGivesTheConsentThatTheNextStepUses)
 {
     board_.site.approval.approve();
@@ -253,7 +253,7 @@ TEST_F(SiteConsentTest, AnApprovalGivesTheConsentThatTheNextStepUses)
     EXPECT_EQ(confirmations(), 1U);
 }
 
-// uses-cert: stamp GOLD D750-6B58-E200-FF9E
+// uses-cert: stamp GOLD FB65-7A1C-3DD7-EAAF
 TEST_F(SiteConsentTest, AnApprovalStillNeedsTheOtherConditions)
 {
     board_.site.approval.approve();
@@ -263,7 +263,7 @@ TEST_F(SiteConsentTest, AnApprovalStillNeedsTheOtherConditions)
     EXPECT_EQ(confirmations(), 0U);
 }
 
-// uses-cert: stamp GOLD F5CE-0CA7-B26B-B5DC
+// uses-cert: stamp GOLD 4C95-522A-0F88-75BD
 TEST_F(SiteConsentTest, AWithheldAnswerGivesNoConsent)
 {
     stepOften();
@@ -272,7 +272,7 @@ TEST_F(SiteConsentTest, AWithheldAnswerGivesNoConsent)
     EXPECT_EQ(board_.site.hook.answer(), boot::SiteAnswer::Withheld);
 }
 
-// uses-cert: stamp GOLD 07D6-03F9-3B0C-FBBC
+// uses-cert: stamp GOLD B931-AF91-25F2-D85B
 TEST_F(SiteConsentTest, TheOwnerCanTakeTheApprovedConsentBack)
 {
     board_.site.approval.approve();
@@ -287,7 +287,7 @@ TEST_F(SiteConsentTest, TheOwnerCanTakeTheApprovedConsentBack)
     EXPECT_EQ(board_.site.approval.reads(), 1U);
 }
 
-// uses-cert: stamp GOLD C4A6-E765-9191-8FA2
+// uses-cert: stamp GOLD A2F3-1A83-D77E-755B
 TEST_F(SiteConsentTest, AConsentThatCannotBeKeptReadsWithheld)
 {
     board_.consent.failGrant();
@@ -297,7 +297,7 @@ TEST_F(SiteConsentTest, AConsentThatCannotBeKeptReadsWithheld)
     EXPECT_EQ(board_.site.approval.reads(), 1U);
 }
 
-// uses-cert: stamp GOLD EEEE-B763-1F63-8279
+// uses-cert: stamp GOLD 6343-8AD3-4B63-D35A
 TEST_F(SiteConsentTest, ANewBootAsksAgain)
 {
     step();
@@ -306,7 +306,7 @@ TEST_F(SiteConsentTest, ANewBootAsksAgain)
     EXPECT_EQ(nextBoot.approval.reads(), 1U);
 }
 
-// uses-cert: stamp GOLD 57EA-0A31-E03B-9C54
+// uses-cert: stamp GOLD DD6C-36C1-98CB-3FDE
 TEST_F(SiteConsentTest, TheSiteIsAskedAboutTheAppendedNotTheElfDigest)
 {
     const TwoDigestBoard two;
@@ -318,7 +318,7 @@ TEST_F(SiteConsentTest, TheSiteIsAskedAboutTheAppendedNotTheElfDigest)
     EXPECT_NE(two.runningImageDigest(), fakes::runningImage());
 }
 
-// uses-cert: stamp GOLD 1FE9-239D-13BD-C63B
+// uses-cert: stamp GOLD 777B-1511-8E8E-38E1
 TEST_F(SiteConsentTest, ADigestThatCannotBeReadGivesNoConsent)
 {
     board_.site.image.failRead();
@@ -338,7 +338,7 @@ TEST_F(SiteConsentTest, ADigestThatCannotBeReadGivesNoConsent)
               std::string_view::npos);
 }
 
-// uses-cert: stamp GOLD A3CA-58A5-270A-7B7E
+// uses-cert: stamp GOLD BC46-DA61-E3FB-1565
 TEST_F(SiteConsentTest, AFailedDigestReadIsNotTriedAgainInThisBoot)
 {
     board_.site.image.failRead();
@@ -352,7 +352,7 @@ TEST_F(SiteConsentTest, AFailedDigestReadIsNotTriedAgainInThisBoot)
 
 /// The consent route and the cycle change the consent while they hold the
 /// progress: so does the hook.
-// uses-cert: stamp GOLD 93F4-D025-160F-DEB0
+// uses-cert: stamp GOLD 2A27-B587-BBF0-07E1
 TEST_F(SiteConsentTest, TheConsentWaitsForTheHeldProgress)
 {
     board_.site.approval.approve();
@@ -368,7 +368,7 @@ TEST_F(SiteConsentTest, TheConsentWaitsForTheHeldProgress)
 
 /// A slow site must not hold the consent route: the read of the site is made
 /// with the progress released.
-// uses-cert: stamp GOLD 2C94-23A9-B7F7-9AD1
+// uses-cert: stamp GOLD 2FD1-ADE2-12DF-B625
 TEST_F(SiteConsentTest, TheSiteIsAskedWithTheProgressReleased)
 {
     const ProgressProbingApproval approval{board_.progress};
@@ -386,7 +386,7 @@ TEST_F(SiteConsentTest, TheSiteIsAskedWithTheProgressReleased)
     EXPECT_EQ(approval.seen(), SeenProgress::Free);
 }
 
-// uses-cert: stamp GOLD 9508-4A38-269E-32C1
+// uses-cert: stamp GOLD B23E-3E58-F419-F836
 TEST(NoImageApproval, ApprovesNothing)
 {
     const boot::NoImageApproval none;

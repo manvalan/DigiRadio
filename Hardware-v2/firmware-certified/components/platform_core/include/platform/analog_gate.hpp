@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C6FB-DA41-16B6-F3C9
+// uses-cert: stamp-file GOLD 61C4-214C-445B-5C51
 /// @file
 /// Keeps the ESP32 pins wired to the analog domain floating while it is off.
 #pragma once
@@ -23,7 +23,7 @@ namespace platform {
 
 /// True when the list names the GPIO.
 template <std::size_t Count>
-// uses-cert: stamp GOLD 4181-B4C5-1263-FE2C
+// uses-cert: stamp GOLD 203B-1F33-EC17-5108
 [[nodiscard]] constexpr bool containsPin(
     const std::array<core::GpioNumber, Count>& pins,
     core::GpioNumber gpio) noexcept
@@ -41,7 +41,7 @@ static_assert(!containsPin(kAnalogDomainPins, kPinEnableAnalog));
 static_assert(!containsPin(kAnalogDomainPins, kPinBootButton));
 
 /// True when the GPIO is wired to the analog domain.
-// uses-cert: stamp GOLD 328E-F73A-AEAA-060C
+// uses-cert: stamp GOLD C96A-254B-4030-D419
 [[nodiscard]] inline bool isAnalogDomainPin(
     core::GpioNumber gpio) noexcept
 {
@@ -56,12 +56,12 @@ static_assert(!containsPin(kAnalogDomainPins, kPinBootButton));
 /// const queries meanwhile; they do not wait. The grant of mayUseAnalogPins
 /// is withdrawn before the first pin floats, but a task already between
 /// asking and driving a pin is not waited for.
-// uses-cert: stamp GOLD 0B2F-E7C4-7D28-6B5A
+// uses-cert: stamp GOLD 048D-5302-265E-2683
 class AnalogGate {
 public:
     /// Takes the power switch and the analog pins. The pins and the switch
     /// outlive the gate.
-    // uses-cert: stamp GOLD DC69-6240-4A08-D5D1
+    // uses-cert: stamp GOLD BF14-3AE8-F121-B4AB
     AnalogGate(PowerRails& rails, AnalogPins analogPins) noexcept
         : rails_{rails}, analogPins_{analogPins}
     {

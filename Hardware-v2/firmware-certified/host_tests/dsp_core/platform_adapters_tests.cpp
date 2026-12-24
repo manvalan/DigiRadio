@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D47A-AE7A-55DD-8E62
+// uses-cert: stamp-file GOLD 6ABD-BFFA-0FA6-4BC9
 /// @file
 /// Host tests of the DSP ports over the platform interfaces, run through the
 /// platform fakes.
@@ -48,15 +48,15 @@ constexpr auto kAnalogOnAt =
 using Bytes = std::vector<std::uint8_t>;
 
 /// Fake SPI device that also records the two lengths of every transfer.
-// uses-cert: stamp GOLD 3960-AAE2-588F-7202
+// uses-cert: stamp GOLD F004-94C3-382F-9192
 class CountingSpi final : public platform::ISpiDevice {
 public:
     /// The device that records the bytes and answers.
-    // uses-cert: stamp GOLD 10DB-84D8-83B8-7665
+    // uses-cert: stamp GOLD 2E69-F134-452A-B3C9
     FakeSpiDevice& device() noexcept { return device_; }
 
     /// Lengths (clocked out, asked for) of every transfer, oldest first.
-    // uses-cert: stamp GOLD CAAE-8B56-1929-73DB
+    // uses-cert: stamp GOLD 4902-A1E0-3BCC-15B1
     [[nodiscard]] const std::vector<std::array<std::size_t, 2>>& lengths()
         const noexcept
     {
@@ -64,7 +64,7 @@ public:
     }
 
     /// Records the lengths and passes the transfer to the fake device.
-    // uses-cert: stamp GOLD EFF5-2681-AD1E-7D93
+    // uses-cert: stamp GOLD A322-C63E-D8B2-F4DF
     [[nodiscard]] platform::PlatformResult<core::Size<core::bytes>> transfer(
         std::span<const std::uint8_t> out,
         std::span<std::uint8_t> in) override
@@ -79,7 +79,7 @@ private:
 };
 
 /// Bytes of the header of a transfer at kDistinctAddress, then the rest.
-// uses-cert: stamp GOLD 9D55-7E48-717B-F333
+// uses-cert: stamp GOLD 8811-FC2C-2CB8-8D35
 Bytes framed(std::uint8_t first, std::span<const std::uint8_t> rest)
 {
     Bytes frame{first, kDistinctHigh, kDistinctLow};
@@ -89,7 +89,7 @@ Bytes framed(std::uint8_t first, std::span<const std::uint8_t> rest)
 
 }  // namespace
 
-// uses-cert: stamp GOLD F892-6D09-6997-DC0D
+// uses-cert: stamp GOLD B063-A000-75F9-B984
 TEST(SpiAdauBus, WriteIsHeaderAndDataInOneTransfer)
 {
     CountingSpi spi;
@@ -100,7 +100,7 @@ TEST(SpiAdauBus, WriteIsHeaderAndDataInOneTransfer)
     EXPECT_EQ(spi.lengths().front().back(), 0U);
 }
 
-// uses-cert: stamp GOLD 3082-76BB-8C6C-B674
+// uses-cert: stamp GOLD 4541-D698-1DFC-18E0
 TEST(SpiAdauBus, ReadDropsTheBytesClockedUnderTheHeader)
 {
     CountingSpi spi;
@@ -114,7 +114,7 @@ TEST(SpiAdauBus, ReadDropsTheBytesClockedUnderTheHeader)
     EXPECT_EQ(spi.lengths().front().back(), kAdapterReply.size());
 }
 
-// uses-cert: stamp GOLD A5FF-2749-10BE-CDAA
+// uses-cert: stamp GOLD 50AA-DFB4-351A-3612
 TEST(SpiAdauBus, ReadClocksZerosAfterTheHeader)
 {
     CountingSpi spi;
@@ -130,7 +130,7 @@ TEST(SpiAdauBus, ReadClocksZerosAfterTheHeader)
     EXPECT_TRUE(std::equal(expected.rbegin(), expected.rend(), sent.rbegin()));
 }
 
-// uses-cert: stamp GOLD EEF8-C6C1-E0A6-8D1D
+// uses-cert: stamp GOLD 3983-2314-D1E4-D3D1
 TEST(SpiAdauBus, LongestWriteIsSent)
 {
     CountingSpi spi;
@@ -141,7 +141,7 @@ TEST(SpiAdauBus, LongestWriteIsSent)
     EXPECT_EQ(spi.lengths().size(), 1U);
 }
 
-// uses-cert: stamp GOLD 7504-F1E8-141A-3353
+// uses-cert: stamp GOLD 04D4-55C3-C549-EDD6
 TEST(SpiAdauBus, OversizeTransfersAreRefusedUnsent)
 {
     CountingSpi spi;
@@ -156,7 +156,7 @@ TEST(SpiAdauBus, OversizeTransfersAreRefusedUnsent)
     EXPECT_TRUE(spi.lengths().empty());
 }
 
-// uses-cert: stamp GOLD 252A-21D5-283E-45B5
+// uses-cert: stamp GOLD D358-425C-B2FE-61CE
 TEST(SpiAdauBus, ShortReadIsAnSpiErrorAndLeavesTheBuffer)
 {
     CountingSpi spi;
@@ -169,7 +169,7 @@ TEST(SpiAdauBus, ShortReadIsAnSpiErrorAndLeavesTheBuffer)
     EXPECT_EQ(out, Bytes(kAdapterData.size(), kUntouched));
 }
 
-// uses-cert: stamp GOLD 0A98-67D5-37BD-B1E0
+// uses-cert: stamp GOLD F540-802F-6153-0068
 TEST(SpiAdauBus, TimeoutStaysTimeout)
 {
     CountingSpi spi;
@@ -185,7 +185,7 @@ TEST(SpiAdauBus, TimeoutStaysTimeout)
     EXPECT_EQ(read.error(), DspError::Timeout);
 }
 
-// uses-cert: stamp GOLD C98B-A424-FF2D-AF59
+// uses-cert: stamp GOLD 65E2-97A4-76E2-59AD
 TEST(PlatformErrors, MapToTheDspCauses)
 {
     EXPECT_EQ(dsp::toDspError(PlatformError::Timeout), DspError::Timeout);
@@ -198,7 +198,7 @@ TEST(PlatformErrors, MapToTheDspCauses)
     EXPECT_EQ(dsp::toDspError(PlatformError::Driver), DspError::Spi);
 }
 
-// uses-cert: stamp GOLD 61A2-8E6E-DDAE-6622
+// uses-cert: stamp GOLD A8A9-4AFC-84B7-74FF
 TEST(GpioDspPins, DriveTheirOwnLineToTheRightLevel)
 {
     FakeGpioPin reset;
@@ -217,7 +217,7 @@ TEST(GpioDspPins, DriveTheirOwnLineToTheRightLevel)
 }
 
 /// After the start SELFBOOT floats and the board pull-up takes it.
-// uses-cert: stamp GOLD 9DB1-3796-C705-4EF5
+// uses-cert: stamp GOLD CAD1-5C09-18DE-3AA5
 TEST(GpioDspPins, ReleasesSelfBootOnly)
 {
     FakeGpioPin reset;
@@ -230,7 +230,7 @@ TEST(GpioDspPins, ReleasesSelfBootOnly)
 }
 
 /// Both lines end floating: input with no pull.
-// uses-cert: stamp GOLD 45EE-7385-BFEE-EF29
+// uses-cert: stamp GOLD DAF0-B360-36CF-9AD0
 TEST(GpioDspPins, ReleasesBothLines)
 {
     FakeGpioPin reset;
@@ -244,7 +244,7 @@ TEST(GpioDspPins, ReleasesBothLines)
 }
 
 /// A failing line never stops the release of the other one.
-// uses-cert: stamp GOLD A3A2-0756-ECCA-738C
+// uses-cert: stamp GOLD A09F-3356-31A5-6413
 TEST(GpioDspPins, ReleaseAllTriesBothLines)
 {
     FakeGpioPin reset;
@@ -262,7 +262,7 @@ TEST(GpioDspPins, ReleaseAllTriesBothLines)
     EXPECT_EQ(second.error(), DspError::Spi);
 }
 
-// uses-cert: stamp GOLD A0AD-7F59-13F9-9FC9
+// uses-cert: stamp GOLD 93E8-62A4-BFEB-528E
 TEST(GpioDspPins, PinErrorsAreReported)
 {
     FakeGpioPin reset;
@@ -278,7 +278,7 @@ TEST(GpioDspPins, PinErrorsAreReported)
     EXPECT_EQ(low.error(), DspError::Spi);
 }
 
-// uses-cert: stamp GOLD E5AB-7A91-F4ED-EDA7
+// uses-cert: stamp GOLD 19DD-A1B3-0DC0-6FD1
 TEST(RailsAnalogPower, OnOnlyOnceTheSupplyHasSettled)
 {
     platform_test::FakePowerDomain domain;
@@ -298,7 +298,7 @@ TEST(RailsAnalogPower, OnOnlyOnceTheSupplyHasSettled)
     EXPECT_TRUE(power.analogOn());
 }
 
-// uses-cert: stamp GOLD AC63-A032-341C-1904
+// uses-cert: stamp GOLD 2D71-D95A-6E11-8A48
 TEST(RailsAnalogPower, NeverSwitchesTheSupply)
 {
     FakeGpioPin enable;

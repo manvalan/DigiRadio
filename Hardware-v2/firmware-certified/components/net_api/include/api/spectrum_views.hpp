@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 99DA-F338-B866-6D79
+// uses-cert: stamp-file GOLD 586D-7CDC-88A1-3825
 /// @file
 /// The band sweep as the HTTP layer sees it.
 #pragma once
@@ -18,7 +18,7 @@ enum class SpectrumState : std::uint8_t { Idle, Running, Done, Failed };
 
 /// One measured channel. The app requires the level: a port gives it for
 /// every point it lists.
-// uses-cert: stamp GOLD D3F0-6A6B-A109-2B3A
+// uses-cert: stamp GOLD 8CFD-4FB3-B2C1-606D
 struct SpectrumPoint {
     /// Frequency of the channel.
     core::Frequency<core::kHz> frequency{0};
@@ -35,7 +35,7 @@ struct SpectrumPoint {
 };
 
 /// The sweep and the points it has so far.
-// uses-cert: stamp GOLD 2EC5-D097-8FC7-30B1
+// uses-cert: stamp GOLD 66A3-9FB3-58AD-8CE9
 struct SpectrumView {
     /// Where it is.
     SpectrumState state = SpectrumState::Idle;

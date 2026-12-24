@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BA8F-7562-5A68-EB31
+// uses-cert: stamp-file GOLD DCB8-9943-0D5B-1B4B
 /// @file
 /// Port through which the rest of the radio reads and changes the sound of
 /// the source in use.
@@ -14,7 +14,7 @@
 namespace svc {
 
 /// A profile and the source it belongs to, read together.
-// uses-cert: stamp GOLD A85F-F207-2A22-C752
+// uses-cert: stamp GOLD 870D-822D-12CA-DEE5
 struct ActiveProfile {
     /// The source.
     ProfiledSource source;
@@ -38,7 +38,7 @@ enum class ProfileEditError : std::uint8_t {
 };
 
 /// Reads and changes the profile of the source in use.
-// uses-cert: stamp GOLD DCD6-D42C-8038-67A6
+// uses-cert: stamp GOLD 67D6-670C-6AA7-1EEB
 class IProfileEditor {
 public:
     /// Lets the concrete editor release its resources.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5B8E-D146-BEA5-70B4
+// uses-cert: stamp-file GOLD B9C6-DFBB-DEFB-3778
 /// @file
 /// One command for the DSP task, from submit to answer.
 #pragma once

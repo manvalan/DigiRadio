@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2A63-F65E-315D-3A48
+// uses-cert: stamp-file GOLD 4479-18AC-559A-93E4
 /// @file
 /// Which checks an image needs at this start.
 #pragma once
@@ -13,7 +13,7 @@ namespace diag {
 
 /// The set of checks expected at this start. Only expectedChecks() builds
 /// one, so it is the only place that can leave a check out.
-// uses-cert: stamp GOLD EF6F-B5D5-C9E5-384D
+// uses-cert: stamp GOLD 8B1E-5F01-C33B-DEF0
 class ExpectedChecks {
 public:
     /// True when the check is expected; false for an id outside the list.
@@ -31,7 +31,7 @@ public:
     [[nodiscard]] std::size_t count() const noexcept;
 
 private:
-    // uses-cert: stamp GOLD ACB9-C7BC-BCA2-E876
+    // uses-cert: stamp GOLD E0DB-0C65-76BA-5D82
     explicit ExpectedChecks(
         const std::bitset<kPeripheralCheckCount>& set) noexcept
         : set_(set)

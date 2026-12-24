@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D37B-A26B-51CE-C977
+// uses-cert: stamp-file GOLD 8948-3D65-CB3D-FE70
 /// @file
 /// Host tests of the radio service when the chip can no longer be talked
 /// to.
@@ -15,7 +15,7 @@ namespace {
 using radio_test::ServiceRig;
 
 /// The FM command of the tests.
-// uses-cert: stamp GOLD 8C50-D94C-5082-C5A8
+// uses-cert: stamp GOLD A7B2-4F84-0857-94A0
 radio::RadioCommand tuneFm()
 {
     return radio::command::TuneFm{
@@ -23,7 +23,7 @@ radio::RadioCommand tuneFm()
 }
 
 /// The command failed for this reason and left no booted chip behind.
-// uses-cert: stamp GOLD 675C-1CF1-81AA-1CE3
+// uses-cert: stamp GOLD 0DC3-7B6B-BFFB-8778
 void expectForgotten(const radio::CommandStatus& status,
                      radio::RadioError error)
 {
@@ -35,7 +35,7 @@ void expectForgotten(const radio::CommandStatus& status,
 }
 
 /// The next tune works and powers the chip up again, once.
-// uses-cert: stamp GOLD 27A0-C913-68A0-D64C
+// uses-cert: stamp GOLD 2DD8-C24B-3F99-7934
 void expectRebootOnNextTune(ServiceRig& rig)
 {
     rig.bench.journal.clear();
@@ -45,7 +45,7 @@ void expectRebootOnNextTune(ServiceRig& rig)
 }
 
 /// Writes of the reset line that hold the chip in reset.
-// uses-cert: stamp GOLD 31FF-183F-8D68-0837
+// uses-cert: stamp GOLD A642-F40B-97C7-BE26
 std::ptrdiff_t assertions(const radio_test::Journal& journal)
 {
     return std::ranges::count(
@@ -55,7 +55,7 @@ std::ptrdiff_t assertions(const radio_test::Journal& journal)
 }  // namespace
 
 /// A mute chip is held in reset; the next command boots it again.
-// uses-cert: stamp GOLD 12F4-DEC7-F529-958A
+// uses-cert: stamp GOLD FE44-8265-92DC-A8A9
 TEST(RadioServiceFault, AMuteChipIsBootedAgain)
 {
     ServiceRig rig;
@@ -72,7 +72,7 @@ TEST(RadioServiceFault, AMuteChipIsBootedAgain)
 }
 
 /// The same after a failed bus.
-// uses-cert: stamp GOLD 9C63-CF63-EE94-0813
+// uses-cert: stamp GOLD 1111-C79C-59DB-3F61
 TEST(RadioServiceFault, ABusFailureBootsTheChipAgain)
 {
     ServiceRig rig;
@@ -84,7 +84,7 @@ TEST(RadioServiceFault, ABusFailureBootsTheChipAgain)
 }
 
 /// Without a command nothing boots the chip again.
-// uses-cert: stamp GOLD 539F-A915-C0AF-A08E
+// uses-cert: stamp GOLD B286-3AA1-34B7-92F6
 TEST(RadioServiceFault, ARefreshDoesNotBootTheForgottenChip)
 {
     ServiceRig rig;
@@ -101,7 +101,7 @@ TEST(RadioServiceFault, ARefreshDoesNotBootTheForgottenChip)
 
 /// A boot that failed on a mute chip keeps the band it was asked for and
 /// gets no second reset from the service; the next command boots again.
-// uses-cert: stamp GOLD 3B44-A81D-475F-DB51
+// uses-cert: stamp GOLD 4C8F-C3C3-7F9C-17A1
 TEST(RadioServiceFault, AFailedBootKeepsTheAskedBand)
 {
     ServiceRig rig;

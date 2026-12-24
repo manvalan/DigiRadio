@@ -2476,9 +2476,9 @@ add_executable(sleep_runner_tests services/sleep_runner_tests.cpp)
 target_link_libraries(sleep_runner_tests PRIVATE svc_sleep GTest::gtest_main)
 add_test(NAME sleep_runner_tests COMMAND sleep_runner_tests)
 
-add_executable(sleep_standby_tests services/sleep_standby_tests.cpp)
-target_link_libraries(sleep_standby_tests PRIVATE svc_sleep GTest::gtest_main)
-add_test(NAME sleep_standby_tests COMMAND sleep_standby_tests)
+add_executable(sleep_end_tests services/sleep_end_tests.cpp)
+target_link_libraries(sleep_end_tests PRIVATE svc_sleep GTest::gtest_main)
+add_test(NAME sleep_end_tests COMMAND sleep_end_tests)
 
 add_library(svc_sleep_shell
   ../components/services_shell/src/sleep_health_part.cpp)
@@ -4389,6 +4389,7 @@ target_sources(composition PRIVATE
   ../components/composition/src/listen_starter.cpp
   ../components/composition/src/quiet_sequence.cpp
   ../components/composition/src/listen_stopper.cpp
+  ../components/composition/src/sleep_off.cpp
   ../components/composition/src/idle_off_keeper.cpp)
 target_link_libraries(composition PUBLIC compose_lib)
 add_executable(listen_starter_tests composition/listen_starter_tests.cpp)
@@ -4405,6 +4406,14 @@ target_include_directories(idle_listening_tests PRIVATE power_core
 target_link_libraries(idle_listening_tests PRIVATE composition compose_lib
   GTest::gtest_main)
 add_test(NAME idle_listening_tests COMMAND idle_listening_tests)
+
+add_executable(sleep_off_tests composition/sleep_off_tests.cpp)
+target_include_directories(sleep_off_tests PRIVATE power_core
+  platform_core services ${CMAKE_CURRENT_SOURCE_DIR}
+  ${CMAKE_CURRENT_SOURCE_DIR}/services)
+target_link_libraries(sleep_off_tests PRIVATE composition compose_lib
+  svc_sleep GTest::gtest_main)
+add_test(NAME sleep_off_tests COMMAND sleep_off_tests)
 
 add_executable(idle_off_tests power_core/idle_off_tests.cpp)
 target_link_libraries(idle_off_tests PRIVATE power_core GTest::gtest_main)

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C708-3066-DD41-F7B7
+// uses-cert: stamp-file GOLD AA8F-4D3D-F130-A2F1
 /// @file
 /// Interface of the HTTP server that serves the boot endpoints.
 #pragma once
@@ -10,7 +10,7 @@
 namespace boot {
 
 /// Starts the HTTP server on the boot port.
-// uses-cert: stamp GOLD 8E8F-7726-13F3-7D70
+// uses-cert: stamp GOLD 792A-5DAC-C840-014B
 class IHttpListener {
 public:
     /// Lets the concrete server release its resources.

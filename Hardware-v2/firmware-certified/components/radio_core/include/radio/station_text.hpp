@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FBCA-9CCB-B2F2-0305
+// uses-cert: stamp-file GOLD EE09-0D15-45A4-622C
 /// @file
 /// A short text that names a station, or a part of such a name.
 #pragma once
@@ -13,7 +13,7 @@
 namespace radio {
 
 /// At most kStationTextBytes bytes without control characters.
-// uses-cert: stamp GOLD 2E7F-1FA4-9DBA-9C41
+// uses-cert: stamp GOLD 5C04-03EB-ADC2-A461
 class StationText {
 public:
     /// The empty text.

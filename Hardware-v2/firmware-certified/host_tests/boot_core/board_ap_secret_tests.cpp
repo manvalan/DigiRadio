@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EF0C-D544-E903-CE0B
+// uses-cert: stamp-file GOLD 5DC4-A6D8-805E-C21B
 /// @file
 /// Tests of the rules of the access point passphrase of the board.
 #include <gtest/gtest.h>
@@ -14,7 +14,7 @@ using boot::ApSecretError;
 using boot::parseBoardApPassphrase;
 
 /// Expects the text to be refused as a passphrase of the board.
-// uses-cert: stamp GOLD 559E-FBC0-E66A-62FE
+// uses-cert: stamp GOLD 3B0C-A1A1-170B-6467
 void expectInvalid(const std::string& text)
 {
     const auto parsed = parseBoardApPassphrase(text);
@@ -23,7 +23,7 @@ void expectInvalid(const std::string& text)
 }
 
 /// Expects the text to be taken whole.
-// uses-cert: stamp GOLD E1E3-26E5-FFDA-1C82
+// uses-cert: stamp GOLD 27B0-6D63-918A-9D3F
 void expectTaken(const std::string& text)
 {
     const auto parsed = parseBoardApPassphrase(text);
@@ -33,33 +33,33 @@ void expectTaken(const std::string& text)
 
 }  // namespace
 
-// uses-cert: stamp GOLD A642-CAA2-838F-FF39
+// uses-cert: stamp GOLD CEC7-40D8-3162-6D0E
 TEST(BoardApPassphrase, TakesFromTwelveToSixtyThreeBytes)
 {
     expectTaken(std::string(boot_test::kExpectedApSecretMinBytes, 'a'));
     expectTaken(std::string(boot_test::kExpectedApSecretMaxBytes, 'a'));
 }
 
-// uses-cert: stamp GOLD 21D1-91D5-08AE-B8BC
+// uses-cert: stamp GOLD AB6F-787E-2B3F-90DC
 TEST(BoardApPassphrase, RefusesElevenBytes)
 {
     expectInvalid(std::string(boot_test::kExpectedApSecretMinBytes - 1, 'a'));
 }
 
-// uses-cert: stamp GOLD 5FE3-FCAF-3471-FCF5
+// uses-cert: stamp GOLD 1ADE-EF37-5B82-2FE4
 TEST(BoardApPassphrase, RefusesSixtyFourBytes)
 {
     expectInvalid(std::string(boot_test::kExpectedApSecretMaxBytes + 1, 'a'));
 }
 
-// uses-cert: stamp GOLD 3EB7-F70A-7F05-B9E5
+// uses-cert: stamp GOLD F7C6-5C5C-7184-D184
 TEST(BoardApPassphrase, TakesTheFirstAndTheLastPrintableByte)
 {
     expectTaken(std::string(boot_test::kExpectedApSecretMinBytes, ' '));
     expectTaken(std::string(boot_test::kExpectedApSecretMinBytes, '~'));
 }
 
-// uses-cert: stamp GOLD D277-7A90-6B96-6CC8
+// uses-cert: stamp GOLD 35E3-BB34-BB21-E670
 TEST(BoardApPassphrase, RefusesBytesOutsidePrintableAscii)
 {
     const std::string good(boot_test::kExpectedApSecretMinBytes, 'a');

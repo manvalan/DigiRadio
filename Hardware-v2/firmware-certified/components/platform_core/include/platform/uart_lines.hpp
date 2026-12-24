@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E3E2-400B-0418-988D
+// uses-cert: stamp-file GOLD 8DFF-E9CE-7A3C-844E
 /// @file
 /// The two lines of a UART port as the board wires them: connected to the
 /// port only while the chip at the other end has power.
@@ -24,7 +24,7 @@ enum class BaudRate : std::uint32_t {};
 enum class ByteCount : std::size_t {};
 
 /// What a UART link is made of.
-// uses-cert: stamp GOLD 2571-E99B-1785-4C38
+// uses-cert: stamp GOLD 70EE-0FDC-4572-E4BB
 struct UartLinkFields {
     /// The port.
     UartPort port;
@@ -39,7 +39,7 @@ struct UartLinkFields {
 };
 
 /// A UART link whose transmit and receive lines are two different GPIOs.
-// uses-cert: stamp GOLD 9CED-1622-7469-C861
+// uses-cert: stamp GOLD 08B9-43ED-A4C8-84F6
 class UartLinkConfig {
 public:
     /// The link, or BadArgument when TX and RX are the same GPIO.
@@ -57,7 +57,7 @@ private:
 
 /// The TX and RX lines of one UART port. A port starts with its lines
 /// released, so that it never feeds a chip without power.
-// uses-cert: stamp GOLD AA78-E320-9A69-8EFF
+// uses-cert: stamp GOLD 19B1-AD7C-3BF4-5758
 class IUartLines {
 public:
     /// Lets the concrete lines release their resources.

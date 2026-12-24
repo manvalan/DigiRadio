@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 727D-E8FE-FD09-81BF
+// uses-cert: stamp-file GOLD 18D6-9936-86A3-3FDD
 /// @file
 /// The tuner endpoints that only read.
 #pragma once
@@ -10,11 +10,11 @@
 namespace api {
 
 /// GET /api/tuner/status: the state of the tuner. Changes nothing.
-// uses-cert: stamp GOLD A6AC-56E6-D5FD-23C0
+// uses-cert: stamp GOLD 7348-37F7-289F-3A83
 class TunerStatusEndpoint final : public boot::IEndpoint {
 public:
     /// Uses the port and the gate, which must outlive the endpoint.
-    // uses-cert: stamp GOLD 0A11-60E0-DE3E-0261
+    // uses-cert: stamp GOLD 0968-A69B-86F1-C08C
     TunerStatusEndpoint(const ITunerControl &tuner,
         const ICommandGate &gate) noexcept
         : tuner_(tuner), gate_(gate)
@@ -31,11 +31,11 @@ private:
 };
 
 /// GET /api/tuner/services: the DAB programmes. Changes nothing.
-// uses-cert: stamp GOLD 05D8-E22B-2E2E-801D
+// uses-cert: stamp GOLD 8CCC-5A41-91D5-72CD
 class TunerServicesEndpoint final : public boot::IEndpoint {
 public:
     /// Uses the port and the gate, which must outlive the endpoint.
-    // uses-cert: stamp GOLD 00EF-5F30-F799-9823
+    // uses-cert: stamp GOLD 3344-A6D5-FDA1-3703
     TunerServicesEndpoint(const ITunerControl &tuner,
         const ICommandGate &gate) noexcept
         : tuner_(tuner), gate_(gate)

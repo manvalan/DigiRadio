@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EB41-97F5-ED22-C1D2
+// uses-cert: stamp-file GOLD 4BB7-297E-B510-9B91
 /// @file
 /// The one order the session is carrying out.
 #pragma once
@@ -16,7 +16,7 @@ namespace bt1058 {
 /// Holds at most one order and keeps its end until taken. While it holds
 /// one it is the only writer on the UART; without one it asks for the audio
 /// of a connected speaker.
-// uses-cert: stamp GOLD 7527-00D9-CB20-8448
+// uses-cert: stamp GOLD 0D6F-F1BB-02BC-8F1F
 class BtSpeakerJob {
 public:
     /// Starts the order; the one before it, if any, is dropped.

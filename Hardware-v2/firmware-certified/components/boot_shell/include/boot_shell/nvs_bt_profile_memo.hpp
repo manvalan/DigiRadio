@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6965-2612-05FB-BEF1
+// uses-cert: stamp-file GOLD 2817-F93C-2A81-793E
 /// @file
 /// The PROFILE to put back on the BT1058, stored in NVS.
 #pragma once
@@ -16,11 +16,11 @@ namespace boot_shell {
 constexpr char kBtProfilePrevKey[] = "profile_prev";
 /// The memo over a blob store of the namespace kBluetoothNamespace. The
 /// first value stored is never written over.
-// uses-cert: stamp GOLD 724D-D214-241E-BF3C
+// uses-cert: stamp GOLD 2668-6E9B-EC0B-9F95
 class NvsBtProfileMemo final : public bt1058::IBtProfileMemo {
 public:
     /// Works on the store, which must outlive the memo.
-    // uses-cert: stamp GOLD 3A61-0B64-11AC-2F75
+    // uses-cert: stamp GOLD F20C-24C1-1077-D430
     explicit NvsBtProfileMemo(NvsBlobStore& blobs) noexcept : blobs_{blobs} {}
 
     /// Stores the value when the key holds none.

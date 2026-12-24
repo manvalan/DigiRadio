@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F534-8AAD-ADEB-C742
+// uses-cert: stamp-file GOLD 34C7-DF91-693B-8716
 /// @file
 /// Names of the OTA slots and of the safe Wi-Fi credentials in NVS.
 #pragma once

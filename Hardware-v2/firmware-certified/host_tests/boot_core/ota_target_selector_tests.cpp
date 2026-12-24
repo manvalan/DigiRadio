@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6F69-1548-9939-BAB8
+// uses-cert: stamp-file GOLD DFBF-6B35-2ED5-5FB2
 /// @file
 /// Host tests of the choice of the OTA slot that receives a new image.
 
@@ -39,7 +39,7 @@ constexpr auto kSecondTarget =
 
 /// One row of the decision table: which slot runs, what each slot holds,
 /// and the outcome the selector must give.
-// uses-cert: stamp GOLD 3B43-249C-D99C-D5DD
+// uses-cert: stamp GOLD 72ED-3CB5-226F-E450
 struct Case {
     std::uint8_t runningIndex;
     SlotContent runningContent;
@@ -48,7 +48,7 @@ struct Case {
 };
 
 /// Outcome of a refusal, in the form the table rows need.
-// uses-cert: stamp GOLD 29A3-D356-6AD4-8AB8
+// uses-cert: stamp GOLD 606A-A0FB-E8C2-496C
 constexpr Outcome refusedWith(RefusalReason reason)
 {
     return std::unexpected(reason);
@@ -92,7 +92,7 @@ const Case kDecisionTable[] = {
 };
 
 /// Builds a slot description, failing the test if the index is invalid.
-// uses-cert: stamp GOLD 0DED-70E1-ACB4-3634
+// uses-cert: stamp GOLD 074A-28AA-2C8A-312B
 SlotInfo makeSlot(std::uint8_t index, SlotContent content, RunningState state)
 {
     auto made = SlotInfo::create(boot::SlotNumber{index}, content, state);
@@ -101,14 +101,14 @@ SlotInfo makeSlot(std::uint8_t index, SlotContent content, RunningState state)
 }
 
 /// Index of the slot that is not the given one.
-// uses-cert: stamp GOLD E4AF-5DDD-CF1A-1AB9
+// uses-cert: stamp GOLD F680-0EF7-96B8-917E
 std::uint8_t otherIndexOf(std::uint8_t index)
 {
     return index == kFirstSlot ? kSecondSlot : kFirstSlot;
 }
 
 /// The two slot descriptions of a table row, in slot order.
-// uses-cert: stamp GOLD FFAD-DE7D-09AB-DC0C
+// uses-cert: stamp GOLD 8270-1D52-0720-9CFA
 SlotPair pairFor(const Case& row)
 {
     const SlotInfo running = makeSlot(row.runningIndex, row.runningContent,
@@ -123,7 +123,7 @@ SlotPair pairFor(const Case& row)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 6BD7-0AB3-DF1A-9EE2
+// uses-cert: stamp GOLD 88CA-A1DC-4594-B7C8
 TEST(OtaTargetSelector, DecisionTableCoversEveryCombination)
 {
     for (std::size_t i = 0; i < std::size(kDecisionTable); ++i) {
@@ -134,7 +134,7 @@ TEST(OtaTargetSelector, DecisionTableCoversEveryCombination)
     }
 }
 
-// uses-cert: stamp GOLD 7216-516F-2E71-5051
+// uses-cert: stamp GOLD CC32-E799-8095-DD48
 TEST(OtaTargetSelector, OutcomeDoesNotDependOnTheOrderOfTheSlots)
 {
     for (std::size_t i = 0; i < std::size(kDecisionTable); ++i) {
@@ -145,7 +145,7 @@ TEST(OtaTargetSelector, OutcomeDoesNotDependOnTheOrderOfTheSlots)
     }
 }
 
-// uses-cert: stamp GOLD 4C61-A138-9F83-79BD
+// uses-cert: stamp GOLD 5672-A638-A9F4-519F
 TEST(OtaTargetSelector, EqualIndicesAreAnInvalidTable)
 {
     const SlotInfo first = makeSlot(kFirstSlot, SlotContent::Production,
@@ -156,7 +156,7 @@ TEST(OtaTargetSelector, EqualIndicesAreAnInvalidTable)
               refusedWith(RefusalReason::InvalidTable));
 }
 
-// uses-cert: stamp GOLD B378-34AD-97EB-0813
+// uses-cert: stamp GOLD 03CD-5853-15DC-437E
 TEST(OtaTargetSelector, TwoRunningSlotsAreAnInvalidTable)
 {
     const SlotInfo first = makeSlot(kFirstSlot, SlotContent::Safe,
@@ -167,7 +167,7 @@ TEST(OtaTargetSelector, TwoRunningSlotsAreAnInvalidTable)
               refusedWith(RefusalReason::InvalidTable));
 }
 
-// uses-cert: stamp GOLD DADB-5D1A-3312-D7C0
+// uses-cert: stamp GOLD 794A-5EA7-8F64-0491
 TEST(OtaTargetSelector, NoRunningSlotIsAnInvalidTable)
 {
     const SlotInfo first = makeSlot(kFirstSlot, SlotContent::Safe,

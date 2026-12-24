@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4400-D192-C69B-7F88
+// uses-cert: stamp-file GOLD 62B2-650D-2749-4840
 /// @file
 /// An access point whose state the test sets.
 #pragma once
@@ -8,11 +8,11 @@
 namespace net_shell_test {
 
 /// Answers the state it holds.
-// uses-cert: stamp GOLD 43AA-ECEA-C8F5-6D10
+// uses-cert: stamp GOLD C185-CED9-1272-3FD6
 class FakeAccessPointState final : public net_shell::IAccessPointState {
 public:
     /// The state last set.
-    // uses-cert: stamp GOLD DAE4-4C5E-9ED4-522D
+    // uses-cert: stamp GOLD 916B-3242-FDAB-2B30
     [[nodiscard]] net_shell::AccessPointState accessPoint()
         const noexcept override
     {

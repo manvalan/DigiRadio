@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D989-D70A-91DD-BB96
+// uses-cert: stamp-file GOLD AD2A-2947-85E4-2311
 /// @file
 /// Copies the proven home network into the safe Wi-Fi namespace.
 #pragma once
@@ -17,7 +17,7 @@
 namespace boot {
 
 /// What the job works over. All of them must outlive it.
-// uses-cert: stamp GOLD C2D1-ABA0-2DC0-CCF5
+// uses-cert: stamp GOLD 0551-9966-C339-C3F4
 struct MirrorJobParts {
     /// Whether the station holds an address.
     const IWifi& station;
@@ -40,7 +40,7 @@ struct MirrorJobParts {
 /// that join named, it copies that network into the safe
 /// namespace, unless it holds it already, and reads it back. Never during an
 /// update. After a failed write it writes no more until the next boot.
-// uses-cert: stamp GOLD FBC5-530E-A49C-4B4D
+// uses-cert: stamp GOLD 9587-6753-829D-3161
 class SafeNetworkMirrorJob final : public core::IPeriodic {
 public:
     /// Works over the parts.

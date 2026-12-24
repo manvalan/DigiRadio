@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D2A8-0DDA-0861-59B2
+// uses-cert: stamp-file GOLD 1ED9-FBD5-797C-5F19
 /// @file
 /// Credentials the safe image can read whole, the only ones that are copied.
 #pragma once
@@ -14,7 +14,7 @@ namespace boot {
 /// A network within the limits of the safe image: a name of one to
 /// kSafeImageSsidMaxBytes bytes, and no password or one of the WPA2 lengths
 /// up to kSafeImagePassMaxBytes, neither with a NUL byte.
-// uses-cert: stamp GOLD CBF6-AC45-BA67-C41C
+// uses-cert: stamp GOLD 839F-DA1E-9D30-D2F8
 class SafeCopyCredentials {
 public:
     /// The network, or why the safe image could not take it: SsidTooLong,

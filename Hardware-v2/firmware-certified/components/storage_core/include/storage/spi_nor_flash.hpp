@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D532-F9AF-C2FB-87F3
+// uses-cert: stamp-file GOLD AB40-2F27-074E-F80E
 /// @file
 /// Driver of one SPI NOR flash that is used only after its JEDEC ID has
 /// been read and accepted.
@@ -18,7 +18,7 @@
 namespace storage {
 
 /// What the driver knows of the device it talks to.
-// uses-cert: stamp GOLD 5084-30DF-7B45-9159
+// uses-cert: stamp GOLD FCBA-8FB2-6C1D-CED1
 struct FlashIdentity {
     /// The accepted part; nothing while the device is unidentified.
     std::optional<FlashPart> part;
@@ -28,7 +28,7 @@ struct FlashIdentity {
 
 /// What the flash must hold after a program or erase: repeats copies of
 /// pattern, one after the other, from address on.
-// uses-cert: stamp GOLD B879-ED09-6959-5DB4
+// uses-cert: stamp GOLD EC16-674A-43A8-0B4C
 struct ExpectedContent {
     /// First byte written.
     std::uint32_t address;
@@ -47,11 +47,11 @@ struct ExpectedContent {
 /// leaves the device unidentified, because the flash may still be busy or
 /// is not to be trusted. A flash that does not enable writing fails with
 /// WriteProtected, gets no command and stays identified.
-// uses-cert: stamp GOLD D802-E761-7ECE-C072
+// uses-cert: stamp GOLD 5A1D-FDC7-F3C8-4D3B
 class SpiNorFlash {
 public:
     /// What the driver works with. All must outlive the driver.
-    // uses-cert: stamp GOLD A46E-5B8D-5810-A83F
+    // uses-cert: stamp GOLD 79FF-090E-6F25-85CF
     struct Parts {
         /// The flash on its bus.
         platform::ISpiDevice& spi;
@@ -62,7 +62,7 @@ public:
     };
 
     /// Uses the parts without talking to the flash yet.
-    // uses-cert: stamp GOLD 80DF-64BB-A5C3-BF46
+    // uses-cert: stamp GOLD DDB8-F6A8-4695-26DC
     explicit SpiNorFlash(const Parts& parts) noexcept
         : spi_{parts.spi}, yield_{parts.yield}, clock_{parts.clock}
     {
@@ -78,7 +78,7 @@ public:
     /// the device is unidentified, and the ID bytes of the last answer,
     /// accepted or not, for the diagnostic. No ID before the first answer
     /// or after a failed exchange, so a missing read never looks real.
-    // uses-cert: stamp GOLD BA49-EF41-F8A1-9C4C
+    // uses-cert: stamp GOLD FFA0-1BD0-D7F1-5A8A
     [[nodiscard]] FlashIdentity identity() const noexcept
     {
         return {.part = part_, .readId = lastReadId_};

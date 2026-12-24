@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E920-868C-15A8-A934
+// uses-cert: stamp-file GOLD C349-44A8-0F81-22C4
 /// @file
 /// The commands of a sleep.
 
@@ -6,7 +6,7 @@
 
 namespace svc {
 
-// uses-cert: stamp GOLD 4E5B-F4C6-0561-E955
+// uses-cert: stamp GOLD CF39-0333-04CE-D64A
 SleepOutput::SleepOutput(IVolume& volume, IStandby& standby,
                          const IAnalogStatus& analog,
                          const IPlaybackView& view) noexcept
@@ -14,7 +14,7 @@ SleepOutput::SleepOutput(IVolume& volume, IStandby& standby,
 {
 }
 
-// uses-cert: stamp GOLD 345E-1EB1-1546-BD99
+// uses-cert: stamp GOLD 5AEC-3861-E202-B194
 std::expected<void, SleepOutputError> SleepOutput::fade(FadeProgress progress)
 {
     if (!powered()) {
@@ -23,27 +23,22 @@ std::expected<void, SleepOutputError> SleepOutput::fade(FadeProgress progress)
     return set(fadedVolume(view_.current().volume(), progress));
 }
 
-// uses-cert: stamp GOLD 8B50-4D6D-6417-BACB
-std::expected<SilenceOutcome, SleepOutputError> SleepOutput::silence()
+// uses-cert: stamp GOLD 9C8E-E423-E37F-4B2F
+std::expected<void, SleepOutputError> SleepOutput::restore()
 {
     if (!powered()) {
-        return SilenceOutcome::AnalogOff;
+        return {};
     }
-    if (!standby_.enter()) {
-        return std::unexpected(SleepOutputError::StandbyFailed);
-    }
-    return set(view_.current().volume()).transform([] {
-        return SilenceOutcome::Silenced;
-    });
+    return set(view_.current().volume());
 }
 
-// uses-cert: stamp GOLD FB7F-41D1-E264-50F2
+// uses-cert: stamp GOLD 71F9-E31F-3FDB-D7CB
 std::expected<void, SleepOutputError> SleepOutput::resume()
 {
     if (!powered()) {
         return {};
     }
-    const auto restored = set(view_.current().volume());
+    const auto restored = restore();
     if (!restored) {
         return restored;
     }
@@ -53,10 +48,10 @@ std::expected<void, SleepOutputError> SleepOutput::resume()
     return {};
 }
 
-// uses-cert: stamp GOLD 9B1C-6012-C361-9092
+// uses-cert: stamp GOLD 51EB-91CD-9593-6D69
 bool SleepOutput::powered() const { return analog_.analogOn(); }
 
-// uses-cert: stamp GOLD 0B93-9FE7-D8C8-27C3
+// uses-cert: stamp GOLD 1EF1-323D-9B7D-07D0
 std::expected<void, SleepOutputError> SleepOutput::set(
     core::VolumeLevel volume)
 {

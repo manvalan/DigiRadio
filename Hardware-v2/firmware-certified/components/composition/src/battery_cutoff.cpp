@@ -1,11 +1,11 @@
-// uses-cert: stamp-file GOLD C2EE-BB1D-303A-D695
+// uses-cert: stamp-file GOLD B834-73F8-D738-E696
 /// @file
 /// Acts on a critical battery: mute, then the analog off command.
 #include "composition/battery_cutoff.hpp"
 
 namespace composition {
 
-// uses-cert: stamp GOLD 0251-1D46-58D5-49D8
+// uses-cert: stamp GOLD 1329-DC67-2D93-1D7D
 void BatteryCutoff::apply(
     const power::PowerStatus& status, core::Instant<core::ms> now)
 {
@@ -19,7 +19,7 @@ void BatteryCutoff::apply(
     }
 }
 
-// uses-cert: stamp GOLD 54EA-30FF-3036-105B
+// uses-cert: stamp GOLD 4ED2-2BF5-70D8-8159
 void BatteryCutoff::shutDown(core::Instant<core::ms> now)
 {
     if (ports_.update.inProgress() ||

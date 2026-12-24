@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 966D-17A9-FD9C-AED2
+// uses-cert: stamp-file GOLD 595F-5943-9644-59A5
 /// @file
 /// Carries out safeload plans on the ADAU1452.
 
@@ -10,7 +10,7 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD 6B99-6AFA-D010-CAA6
+// uses-cert: stamp GOLD A9B2-C7A6-0CFD-70E3
 std::expected<void, DspError> SafeloadWriter::apply(const SafeloadPlan& plan)
 {
     for (const CellWrite& cell : plan.writes()) {
@@ -23,7 +23,7 @@ std::expected<void, DspError> SafeloadWriter::apply(const SafeloadPlan& plan)
     return {};
 }
 
-// uses-cert: stamp GOLD 4BCB-257F-3530-20FD
+// uses-cert: stamp GOLD C7D9-C0BC-8FA1-4EAF
 std::expected<void, DspError> SafeloadWriter::writeWord(
     std::uint16_t cell, std::int32_t value)
 {
@@ -32,7 +32,7 @@ std::expected<void, DspError> SafeloadWriter::writeWord(
         [this](const SafeloadPlan& plan) { return apply(plan); });
 }
 
-// uses-cert: stamp GOLD B385-5F6A-922B-258B
+// uses-cert: stamp GOLD 0268-3110-A4D1-C797
 std::expected<void, DspError> SafeloadWriter::writeStereo(
     const StereoCells& cells, std::int32_t value)
 {
