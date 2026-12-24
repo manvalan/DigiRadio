@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 471E-B51E-67EE-B6BB
+// uses-cert: stamp-file GOLD 4750-C682-63AC-72A0
 /// @file
 /// GET /api/system/version over fake ports.
 #include <gtest/gtest.h>
@@ -22,7 +22,7 @@ constexpr std::string_view kFeatureList =
     R"("features":["tuner","stations","audio","diag","analog","wifi",)"
     R"("system","timer","clock","radio_tools","dsp","bluetooth","speaker",)"
     R"("page",)"
-    R"("update","battery"]})";
+    R"("update","battery","mixer"]})";
 
 /// The members of the trial while the image is confirmed.
 const std::string kNoTrial =
