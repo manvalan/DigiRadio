@@ -61,6 +61,7 @@ idf_component_register(SRCS
     "src/net_address.cpp"
     "src/platform_errors.cpp"
     "src/sound_controls.cpp"
+    "src/program_file.cpp"
     "src/program_image.cpp"
     "src/program_loader.cpp"
     "src/rails_analog_power.cpp"
