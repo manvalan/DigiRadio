@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 359B-AFE1-CB9F-F56D
+// uses-cert: stamp-file GOLD B64C-DB1F-F1ED-D10A
 /// @file
 /// What is remembered of an installation across restarts.
 #pragma once
@@ -30,6 +30,8 @@ enum class InstallStage : std::uint8_t {
     Sealing,
     /// The slot is being read back.
     Checking,
+    /// The slot read back right; the record says so next.
+    Recording,
     /// The slot holds the image.
     Done,
     /// Every try failed.

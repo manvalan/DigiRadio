@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 964F-1DEF-F85E-4969
+// uses-cert: stamp-file GOLD D0DA-EE66-884D-82FD
 /// @file
 /// Values of the host tests of recovery_core.
 #pragma once
@@ -123,5 +123,24 @@ constexpr core::Size<core::bytes> kSector{0x1000};
 
 /// Length of the whole slot, as a count.
 constexpr std::size_t kSlotLength = 0x400000;
+
+}  // namespace recovery_test
+
+namespace recovery_test {
+
+/// Ticks of a whole installation: P0, P1, P2, the eight moves and P7.
+constexpr std::size_t kInstallTicks = 12;
+
+/// Ticks before the first erase: P0, P1 and P2.
+constexpr std::size_t kTicksBeforeErase = 3;
+
+/// Ticks after which the first sector is written.
+constexpr std::size_t kTicksUntilSealed = 10;
+
+/// Ticks after which the slot has been read back.
+constexpr std::size_t kTicksUntilChecked = 11;
+
+/// Ticks a test never needs more than.
+constexpr std::size_t kTickLimit = 32;
 
 }  // namespace recovery_test

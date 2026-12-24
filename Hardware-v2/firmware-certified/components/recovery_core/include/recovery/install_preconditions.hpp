@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1930-4CD2-E9B1-0BFE
+// uses-cert: stamp-file GOLD 3DF9-BD16-9F32-E25A
 /// @file
 /// The conditions an installation needs, as a pure function.
 #pragma once
@@ -27,12 +27,16 @@ struct InstallInputs {
 };
 
 /// Says whether an installation may start.
-// uses-cert: stamp GOLD 2F7D-595C-F59D-75A0
+// uses-cert: stamp GOLD 69AE-F424-3744-1920
 class InstallPreconditions {
 public:
     /// Nothing, or the first condition that does not hold.
     [[nodiscard]] static std::expected<void, InstallRefusal> check(
         const InstallInputs& inputs) noexcept;
+
+    /// The conditions of the board alone, which cost no read of the flash.
+    [[nodiscard]] static std::expected<void, InstallRefusal> checkBoard(
+        const BoardFacts& board) noexcept;
 
 private:
     using Verdict = std::expected<void, InstallRefusal>;

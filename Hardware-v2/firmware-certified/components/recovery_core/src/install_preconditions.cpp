@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B8A4-D3BA-BF02-062E
+// uses-cert: stamp-file GOLD 9FF6-8100-BBF6-62F4
 /// @file
 /// The conditions of an installation.
 
@@ -8,17 +8,24 @@
 
 namespace recovery {
 
-// uses-cert: stamp GOLD 5B78-A0B3-DCD6-BFFF
+// uses-cert: stamp GOLD 8E3E-2361-AB2B-7A2D
 std::expected<void, InstallRefusal> InstallPreconditions::check(
     const InstallInputs& inputs) noexcept
 {
-    return checkImage(inputs.board)
-        .and_then([&inputs] { return checkQuiet(inputs.board); })
-        .and_then([&inputs] { return checkMeans(inputs.board); })
-        .and_then([&inputs] { return checkHistory(inputs); });
+    return checkBoard(inputs.board).and_then(
+        [&inputs] { return checkHistory(inputs); });
 }
 
-// uses-cert: stamp GOLD 4CEE-1213-309B-A063
+// uses-cert: stamp GOLD 8523-AFE8-9CCF-F079
+std::expected<void, InstallRefusal> InstallPreconditions::checkBoard(
+    const BoardFacts& board) noexcept
+{
+    return checkImage(board)
+        .and_then([&board] { return checkQuiet(board); })
+        .and_then([&board] { return checkMeans(board); });
+}
+
+// uses-cert: stamp GOLD C5FD-45D6-16AE-A696
 InstallPreconditions::Verdict InstallPreconditions::checkImage(
     const BoardFacts& board) noexcept
 {
@@ -29,7 +36,7 @@ InstallPreconditions::Verdict InstallPreconditions::checkImage(
     return {};
 }
 
-// uses-cert: stamp GOLD 2505-8741-3DDD-077F
+// uses-cert: stamp GOLD 68B9-1C88-FD13-9659
 InstallPreconditions::Verdict InstallPreconditions::checkQuiet(
     const BoardFacts& board) noexcept
 {
@@ -45,7 +52,7 @@ InstallPreconditions::Verdict InstallPreconditions::checkQuiet(
     return {};
 }
 
-// uses-cert: stamp GOLD 5AB2-4E84-F04A-17B8
+// uses-cert: stamp GOLD 33F6-31ED-58CF-C0E9
 InstallPreconditions::Verdict InstallPreconditions::checkMeans(
     const BoardFacts& board) noexcept
 {
@@ -58,7 +65,7 @@ InstallPreconditions::Verdict InstallPreconditions::checkMeans(
     return {};
 }
 
-// uses-cert: stamp GOLD B977-49D0-B47F-0586
+// uses-cert: stamp GOLD 3020-6DE8-4F7F-B3DD
 InstallPreconditions::Verdict InstallPreconditions::checkHistory(
     const InstallInputs& inputs) noexcept
 {

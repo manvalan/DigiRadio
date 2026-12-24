@@ -1,0 +1,50 @@
+// uses-cert: stamp-file GOLD E027-EDFE-1612-D718
+/// @file
+/// Reading the conditions of an installation.
+
+#include "recovery/install_gate.hpp"
+
+#include "recovery/install_preconditions.hpp"
+#include "recovery/recovery_target.hpp"
+
+namespace recovery {
+
+// uses-cert: stamp GOLD 389F-714E-9247-589E
+std::expected<void, InstallRefusal> InstallGate::pass(
+    const InstallerPorts& ports, const RecoveryEntry& entry)
+{
+    const BoardFacts board = ports.facts.board();
+    return InstallPreconditions::checkBoard(board)
+        .and_then([&ports] { return checkTarget(ports.slots); })
+        .and_then([&] {
+            return InstallPreconditions::check(
+                {board, entry.digest(), ports.record.read(),
+                 slotDigest(ports.flash, entry.size())});
+        });
+}
+
+// uses-cert: stamp GOLD 3598-E53A-8E82-C838
+std::expected<void, InstallRefusal> InstallGate::checkTarget(
+    boot::ISlotTable& slots)
+{
+    const auto first = slots.describe(boot::SlotNumber{0});
+    const auto second = slots.describe(boot::SlotNumber{1});
+    if (!first || !second) {
+        return std::unexpected(InstallRefusal::TargetRunning);
+    }
+    return RecoveryTarget::select(*first, *second)
+        .transform([](core::SlotIndex) {});
+}
+
+// uses-cert: stamp GOLD B289-83BD-F041-4190
+std::optional<core::Sha256Digest> InstallGate::slotDigest(
+    const ISlotFlash& flash, ImageSize length)
+{
+    const auto held = flash.digest(length);
+    if (!held) {
+        return std::nullopt;
+    }
+    return *held;
+}
+
+}  // namespace recovery
