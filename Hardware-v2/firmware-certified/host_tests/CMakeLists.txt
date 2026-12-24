@@ -1227,6 +1227,18 @@ target_link_libraries(delay_ticks_tests PRIVATE storage_shell_host
   GTest::gtest_main)
 add_test(NAME delay_ticks_tests COMMAND delay_ticks_tests)
 
+add_library(storage_shell_bit_bang
+  ../components/storage_shell/src/bit_bang_flash_io.cpp)
+target_include_directories(storage_shell_bit_bang PUBLIC
+  ../components/storage_shell/include)
+target_link_libraries(storage_shell_bit_bang PUBLIC storage_core)
+
+add_executable(bit_bang_flash_io_tests
+  storage_shell/bit_bang_flash_io_tests.cpp)
+target_link_libraries(bit_bang_flash_io_tests PRIVATE storage_shell_bit_bang
+  GTest::gtest_main)
+add_test(NAME bit_bang_flash_io_tests COMMAND bit_bang_flash_io_tests)
+
 add_library(bt1058
   ../components/bt1058/src/bt_at_line.cpp
   ../components/bt1058/src/bt_device_name.cpp
