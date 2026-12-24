@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E463-739E-21FD-10B3
+// uses-cert: stamp-file GOLD DDF4-D11A-62DD-EC9F
 /// @file
 /// Every value of the installer of the recovery image.
 #pragma once
@@ -37,9 +37,11 @@ constexpr std::string_view kHexDigits = "0123456789abcdef";
 constexpr std::size_t kDigitsPerByte = 2;
 
 /// Range of the length of an image: one byte to the whole OTA slot.
-// uses-cert: stamp GOLD 1831-045E-437F-17BE
+// uses-cert: stamp GOLD BE31-3D84-5A70-8515
 struct ImageSizeRange {
+    /// Shortest and longest image.
     static constexpr core::Size<core::bytes> kMin{1};
+    /// The whole slot.
     static constexpr core::Size<core::bytes> kMax = boot::kOtaSlotCapacityBytes;
 };
 
@@ -51,9 +53,11 @@ namespace recovery {
 constexpr std::uint8_t kInstallAttemptsMax = 3;
 
 /// Range of the tries already spent on a digest.
-// uses-cert: stamp GOLD 37BF-9CD9-7B3F-5D0C
+// uses-cert: stamp GOLD 5E10-5E4F-14F9-52F7
 struct InstallAttemptsRange {
+    /// None spent yet.
     static constexpr std::uint8_t kMin = 0;
+    /// All spent.
     static constexpr std::uint8_t kMax = kInstallAttemptsMax;
 };
 
@@ -71,5 +75,16 @@ constexpr std::size_t kAppDescriptorOffset = 32;
 /// Magic of the app descriptor, 0xABCD5432, as it lies in flash.
 constexpr std::array<std::byte, 4> kAppDescriptorMagic = {
     std::byte{0x32}, std::byte{0x54}, std::byte{0xCD}, std::byte{0xAB}};
+
+}  // namespace recovery
+
+namespace recovery {
+
+/// Bytes of a flash sector; the first one of the slot is written last.
+constexpr core::Size<core::bytes> kSectorBytes{4096};
+
+/// Bytes erased, or written, in one move, so the caller can give a heartbeat
+/// between two of them: a 64 KB block of the flash.
+constexpr core::Size<core::bytes> kEraseChunkBytes{0x10000};
 
 }  // namespace recovery

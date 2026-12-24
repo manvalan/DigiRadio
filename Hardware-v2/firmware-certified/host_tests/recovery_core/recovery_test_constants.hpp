@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C3D1-A8AF-C168-73FD
+// uses-cert: stamp-file GOLD 964F-1DEF-F85E-4969
 /// @file
 /// Values of the host tests of recovery_core.
 #pragma once
@@ -99,5 +99,29 @@ constexpr std::byte kBodyFill{0x5C};
 constexpr std::uint64_t kFnvBasis = 0xCBF29CE484222325U;
 constexpr std::uint64_t kFnvPrime = 0x100000001B3U;
 constexpr std::size_t kByteBits = 8;
+
+}  // namespace recovery_test
+
+namespace recovery_test {
+
+/// Fill of the body of the image a slot held before.
+constexpr std::byte kOldFill{0x3A};
+
+/// Moves of a whole write: three erases, three of body, the first sector and
+/// the read back.
+constexpr std::size_t kWriteMoves = 8;
+
+/// Erases of the image of the tests.
+constexpr std::size_t kEraseMoves = 3;
+
+/// The move that writes the first sector, counted from one.
+constexpr std::size_t kSealingMove = 7;
+
+/// Offsets of the slot the writer must reach.
+constexpr core::Size<core::bytes> kChunk{0x10000};
+constexpr core::Size<core::bytes> kSector{0x1000};
+
+/// Length of the whole slot, as a count.
+constexpr std::size_t kSlotLength = 0x400000;
 
 }  // namespace recovery_test

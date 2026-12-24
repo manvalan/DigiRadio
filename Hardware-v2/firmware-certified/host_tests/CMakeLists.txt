@@ -4339,7 +4339,8 @@ add_library(recovery_core
   ../components/recovery_core/src/recovery_entry.cpp
   ../components/recovery_core/src/install_preconditions.cpp
   ../components/recovery_core/src/recovery_target.cpp
-  ../components/recovery_core/src/image_check.cpp)
+  ../components/recovery_core/src/image_check.cpp
+  ../components/recovery_core/src/slot_image_writer.cpp)
 target_include_directories(recovery_core PUBLIC
   ../components/recovery_core/include)
 target_link_libraries(recovery_core PUBLIC core boot_core)
@@ -4364,3 +4365,9 @@ add_executable(image_check_tests recovery_core/image_check_tests.cpp)
 target_link_libraries(image_check_tests PRIVATE recovery_core
   GTest::gtest_main)
 add_test(NAME image_check_tests COMMAND image_check_tests)
+
+add_executable(slot_image_writer_tests
+  recovery_core/slot_image_writer_tests.cpp)
+target_link_libraries(slot_image_writer_tests PRIVATE recovery_core
+  GTest::gtest_main)
+add_test(NAME slot_image_writer_tests COMMAND slot_image_writer_tests)

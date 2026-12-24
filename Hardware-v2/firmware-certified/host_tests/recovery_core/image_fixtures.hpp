@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 702D-D668-5007-0C81
+// uses-cert: stamp-file GOLD 5C71-45AE-43DC-A14B
 /// @file
 /// A recovery image built in memory, a fake SHA-256 and its entry.
 #pragma once
@@ -38,9 +38,10 @@ inline core::Sha256Digest fakeDigest(std::span<const std::byte> data)
 }
 
 /// The port over fakeDigest().
-// uses-cert: stamp GOLD 43CE-EBDA-E6A4-46F8
+// uses-cert: stamp GOLD A8B8-4DF7-C981-DD9F
 class FakeSha256 final : public recovery::ISha256 {
 public:
+    /// The fake digest of the bytes.
     // uses-cert: stamp GOLD 5E38-7B79-5B79-9E8F
     std::optional<core::Sha256Digest> of(
         std::span<const std::byte> data) const override
