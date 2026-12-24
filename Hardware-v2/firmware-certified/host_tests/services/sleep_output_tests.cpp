@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0E31-2467-B8C8-CCDC
+// uses-cert: stamp-file GOLD 35AE-1EAB-9FBC-7604
 /// @file
 /// Tests of the commands of a sleep: which ones, in which order.
 #include <gtest/gtest.h>
@@ -8,7 +8,6 @@
 namespace {
 
 using namespace svc_test;
-using svc::SilenceOutcome;
 using svc::SleepOutputError;
 using Commands = std::vector<Command>;
 
@@ -27,23 +26,15 @@ TEST(SleepOutput, FadesFromTheVolumeChosenNow)
     EXPECT_EQ(rig.memory.current().volume(), kFlatChoice);
 }
 
-// uses-cert: stamp GOLD D18C-5A6F-0B45-DAAC
-TEST(SleepOutput, EntersStandbyBeforeItRestoresTheVolume)
+// The end of a sleep sets the chosen volume back, and nothing else.
+// uses-cert: stamp GOLD 5C06-0B8B-A364-B30D
+TEST(SleepOutput, RestoresTheChosenVolume)
 {
     OutputRig rig;
-    EXPECT_EQ(rig.output.silence(), SilenceOutcome::Silenced);
-    EXPECT_EQ(rig.taken(), (Commands{kEnter, kRestore}));
-}
-
-// uses-cert: stamp GOLD 2F56-60FC-9776-30CA
-TEST(SleepOutput, KeepsTheFadedVolumeWhenStandbyFails)
-{
-    OutputRig rig;
-    rig.board.state().enterFailures = 1;
-    EXPECT_EQ(rig.output.silence().error(), SleepOutputError::StandbyFailed);
-    EXPECT_EQ(rig.taken(), (Commands{kEnter}));
+    EXPECT_TRUE(rig.output.restore());
+    EXPECT_EQ(rig.taken(), (Commands{kRestore}));
     rig.board.state().volumeFailures = 1;
-    EXPECT_EQ(rig.output.silence().error(), SleepOutputError::VolumeFailed);
+    EXPECT_EQ(rig.output.restore().error(), SleepOutputError::VolumeFailed);
 }
 
 // uses-cert: stamp GOLD 7424-1B47-2AFD-347E
@@ -65,14 +56,14 @@ TEST(SleepOutput, DoesNotWakeWithTheWrongVolume)
     EXPECT_EQ(rig.output.resume().error(), SleepOutputError::StandbyFailed);
 }
 
-// uses-cert: stamp GOLD 12AA-3EAC-4C29-E93A
+// uses-cert: stamp GOLD 6ED0-76FC-EBC6-229E
 TEST(SleepOutput, GivesNoCommandWithTheAnalogSupplyOff)
 {
     OutputRig rig;
     rig.board.state().analogOn = false;
     EXPECT_FALSE(rig.output.powered());
     EXPECT_TRUE(rig.output.fade(kHalfProgress));
-    EXPECT_EQ(rig.output.silence(), SilenceOutcome::AnalogOff);
+    EXPECT_TRUE(rig.output.restore());
     EXPECT_TRUE(rig.output.resume());
     EXPECT_TRUE(rig.taken().empty());
 }

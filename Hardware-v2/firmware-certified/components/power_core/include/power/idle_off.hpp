@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4A63-3113-07F2-D0E2
+// uses-cert: stamp-file GOLD A4E8-32AD-B1BB-EABA
 /// @file
 /// The one rule of the idle switch-off: who listens, and for how long
 /// nobody has.
@@ -13,23 +13,22 @@
 namespace power {
 
 /// Everything the decision is taken on.
-// uses-cert: stamp GOLD D696-A488-77A3-1E1B
+// uses-cert: stamp GOLD 0B93-20CE-8A03-AA01
 struct IdleInputs {
     /// What the radio is doing now.
     ListeningReadings readings;
-    /// Time since the analog domain was powered.
-    core::Delay<core::ms> sinceOn;
     /// Time nobody has been listening on battery.
     core::Delay<core::ms> idleFor;
-    /// Whether TOSLINK counts on battery.
-    ToslinkRule toslink{kToslinkCountsOnBattery};
+    /// Whether the rule switches anything off.
+    IdleOffRule rule{kIdleOffEnabled};
 };
 
-/// Off, Starting, Listening or Idle. A standby output is not listened to;
-/// an unknown speaker is, for kListenGrace after the power-on.
+/// Off, Starting, Listening or Idle. An unknown speaker always counts as
+/// listening; otherwise a standby output is not listened to.
 [[nodiscard]] ListeningState judgeListening(const IdleInputs& inputs) noexcept;
 
-/// SwitchOff only on battery, idle for at least kIdleOffDelay.
+/// SwitchOff only with the rule Enabled, on battery, idle for at least
+/// kIdleOffDelay.
 [[nodiscard]] IdleVerdict decideIdle(const IdleInputs& inputs) noexcept;
 
 /// What one observation found.
@@ -42,9 +41,16 @@ struct IdleStep {
 };
 
 /// Keeps the times of the idle rule, and nothing else.
-// uses-cert: stamp GOLD 8F61-C5AB-63D3-46F7
+// uses-cert: stamp GOLD 62C0-9C71-8168-3600
 class IdleOffPolicy {
 public:
+    /// With the rule Disabled no idle period is counted.
+    // uses-cert: stamp GOLD 5778-5608-AD3B-8884
+    explicit IdleOffPolicy(IdleOffRule rule = kIdleOffEnabled) noexcept
+        : rule_{rule}
+    {
+    }
+
     /// Notes the readings of this moment. Listening, USB and a domain not
     /// on end the idle period; a clock gone back starts it again.
     void observe(
@@ -64,15 +70,11 @@ public:
     void restart() noexcept;
 
 private:
-    /// Time since the domain was seen powered; forgotten once it is off.
-    [[nodiscard]] core::Delay<core::ms> sinceOn(
-        AnalogState analog, core::Instant<core::ms> now) noexcept;
-
     /// Time of the idle period, started by the first idle reading.
     [[nodiscard]] core::Delay<core::ms> idleFor(
         core::Instant<core::ms> now) noexcept;
 
-    std::optional<core::Instant<core::ms>> onSince_;
+    IdleOffRule rule_;
     std::optional<core::Instant<core::ms>> idleSince_;
     /// What the period already asked.
     IdleVerdict asked_{IdleVerdict::Keep};

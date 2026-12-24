@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5EF7-ABE9-5118-78A3
+// uses-cert: stamp-file GOLD 361C-A0C5-284A-E659
 /// @file
 /// Tests of the mailbox between who asks for a sleep and who runs it.
 #include <gtest/gtest.h>
@@ -14,13 +14,11 @@ using namespace svc_test;
 using svc::SleepCancel;
 using svc::SleepRequest;
 using svc::SleepStart;
-using svc::SleepWake;
 using svc::SleepYield;
 
 const SleepRequest kStart{SleepStart{kTwoMinutes}};
 const SleepRequest kOtherStart{SleepStart{kShortestSleep}};
 const SleepRequest kCancel{SleepCancel{}};
-const SleepRequest kWake{SleepWake{}};
 const SleepRequest kYield{SleepYield{}};
 
 /// What is waiting after the first request and then the second.
@@ -35,35 +33,27 @@ std::optional<SleepRequest> waitingAfter(const SleepRequest& first,
     return desk.take();
 }
 
-// uses-cert: stamp GOLD 1E80-8829-873E-7AAD
-TEST(SleepDesk, AWakeReplacesNothing)
-{
-    EXPECT_EQ(waitingAfter(kStart, kWake), kStart);
-    EXPECT_EQ(waitingAfter(kCancel, kWake), kCancel);
-    EXPECT_EQ(waitingAfter(kYield, kWake), kYield);
-}
-
-// uses-cert: stamp GOLD B6A5-9D31-2076-C05B
+// uses-cert: stamp GOLD 7CE0-2DEF-8C09-175F
 TEST(SleepDesk, TheOtherRequestsReplaceWhatIsWaiting)
 {
     EXPECT_EQ(waitingAfter(kStart, kCancel), kCancel);
     EXPECT_EQ(waitingAfter(kCancel, kOtherStart), kOtherStart);
-    EXPECT_EQ(waitingAfter(kWake, kCancel), kCancel);
+    EXPECT_EQ(waitingAfter(kYield, kCancel), kCancel);
     EXPECT_EQ(waitingAfter(kStart, kYield), kYield);
 }
 
-// uses-cert: stamp GOLD 6B6E-E783-590F-9B9B
+// uses-cert: stamp GOLD 2AC5-93FD-FEB4-A77E
 TEST(SleepDesk, ATakenRequestIsGone)
 {
     FakeSleepBoard board;
     svc::SleepDesk desk(board);
     EXPECT_FALSE(desk.take());
-    EXPECT_TRUE(desk.request(kWake));
-    EXPECT_EQ(desk.take(), kWake);
+    EXPECT_TRUE(desk.request(kCancel));
+    EXPECT_EQ(desk.take(), kCancel);
     EXPECT_FALSE(desk.take());
 }
 
-// uses-cert: stamp GOLD 2C29-6C9F-A6EE-7B5F
+// uses-cert: stamp GOLD D218-C6A4-2318-3D36
 TEST(SleepDesk, RefusesOnlyAStartWithTheAnalogSupplyOff)
 {
     FakeSleepBoard board;
@@ -73,7 +63,6 @@ TEST(SleepDesk, RefusesOnlyAStartWithTheAnalogSupplyOff)
               svc::SleepRequestError::AnalogOff);
     EXPECT_FALSE(desk.take());
     EXPECT_TRUE(desk.request(kCancel));
-    EXPECT_TRUE(desk.request(kWake));
     EXPECT_TRUE(desk.request(kYield));
 }
 

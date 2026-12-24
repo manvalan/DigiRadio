@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9A2C-5B6C-654E-26AF
+// uses-cert: stamp-file GOLD 4116-6E21-87A0-CA9A
 /// @file
 /// Watches who listens and switches the radio off on battery when nobody
 /// does.
@@ -19,7 +19,7 @@
 namespace composition {
 
 /// What the keeper only reads. All of it outlives the keeper.
-// uses-cert: stamp GOLD 3D37-5152-A6A6-CC5A
+// uses-cert: stamp GOLD 4B95-7D17-71B0-6DD2
 struct IdleSensors {
     /// The analog domain, only asked.
     const power::IAnalogControl& control;
@@ -33,10 +33,12 @@ struct IdleSensors {
     const power::BatteryLatch& battery;
     /// Whether an update is being received.
     const boot::IOtaState& update;
+    /// Whether the idle rule switches anything off.
+    power::IdleOffRule rule{power::kIdleOffEnabled};
 };
 
 /// A step of the services loop, and the view the health card reads.
-// uses-cert: stamp GOLD C724-5395-8E0D-9BD0
+// uses-cert: stamp GOLD F222-3226-FA46-395C
 class IdleOffKeeper final : public core::IPeriodic,
                             public power::IListeningView {
 public:

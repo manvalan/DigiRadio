@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 34AF-1ED2-1BFF-28BF
+// uses-cert: stamp-file GOLD 8DEF-8311-9014-F7C3
 /// @file
 /// Times of the idle and stop tests. Values only.
 #pragma once
@@ -17,6 +17,8 @@ inline constexpr core::Instant<core::ms> kStop{kRound};
 /// When the mute of that stop has settled.
 inline constexpr core::Instant<core::ms> kQuiet =
     kStop + power::kQuietSettle;
+/// The time of a radio left alone in the tests of the shipped rule.
+inline constexpr core::Delay<core::ms> kOneHour{3600000};
 /// Long after the boot.
 inline constexpr core::Instant<core::ms> kLater{
     core::Delay<core::ms>{100000}};

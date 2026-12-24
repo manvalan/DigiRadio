@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4D86-F08F-CFDB-CE6D
+// uses-cert: stamp-file GOLD 371B-F9BD-0B5B-D579
 /// @file
 /// Composition of the application API: its routes, the stand-ins of the
 /// parts not composed yet and the worker of the long routes.
@@ -91,9 +91,9 @@ net_shell::SystemApiEndpoints systemRoutesOf(ApiSide& api)
 }
 
 /// The routes of the application API: diagnostics, analog, tuner, audio
-/// profile, saved stations and system are composed; the long ones are in
-/// longPartsOf().
-// uses-cert: stamp GOLD 4873-0671-8D01-19CF
+/// profile, saved stations, system and the sleep timer are composed; the
+/// long ones are in longPartsOf().
+// uses-cert: stamp GOLD 90AB-2D3E-3C06-02E7
 net_shell::ApiEndpoints routesOf(ApiSide& api)
 {
     boot::IEndpoint& none = api.notComposed.plain;
@@ -107,7 +107,7 @@ net_shell::ApiEndpoints routesOf(ApiSide& api)
         .analog = {api.analog.on, api.analog.off, api.analog.autoOn,
                    api.analog.autoOff},
         .system = systemRoutesOf(api),
-        .timer = {none, none, none, none}};
+        .timer = {api.play.sleep, none, none, none}};
 }
 
 /// The long routes: the Wi-Fi scan, the seek, the station search and the

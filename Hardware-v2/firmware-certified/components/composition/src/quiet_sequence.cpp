@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 77FC-ED2F-0B54-AF51
+// uses-cert: stamp-file GOLD 71D4-C996-E91B-A022
 /// @file
 /// Mute, wait on the tick, switch off.
 #include "composition/quiet_sequence.hpp"
@@ -97,12 +97,15 @@ void QuietSequence::silence()
     hold_ = ports_.output.enter() ? Hold::Ours : Hold::None;
 }
 
-// uses-cert: stamp GOLD D204-AF70-F0F4-FD52
+// uses-cert: stamp GOLD FD83-AB57-DC8A-EDFB
 void QuietSequence::cut(
     const OffRequest& request, core::Instant<core::ms> now)
 {
-    // The supplies are cut even when a pin fails: the cause holds.
-    if (request.cause == power::OffCause::Person) {
+    // The supplies are cut even when a pin fails: the cause holds. A sleep
+    // is the choice of a person: the preference goes to Off.
+    const bool asked = request.cause == power::OffCause::Person ||
+        request.cause == power::OffCause::Sleep;
+    if (asked) {
         static_cast<void>(ports_.dispatcher.handleAnalog(
             commands::CommandId::AnalogOff, request.channel, ports_.control,
             now));

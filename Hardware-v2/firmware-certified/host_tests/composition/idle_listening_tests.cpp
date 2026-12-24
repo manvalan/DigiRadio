@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7470-9E32-5934-4EB3
+// uses-cert: stamp-file GOLD B78B-EE27-2919-7664
 /// @file
 /// Host tests of the ordered switch-off, of the stop of a person, of the
 /// idle switch-off and of the boot preset after them.
@@ -32,7 +32,7 @@ using namespace idle_test;
 const svc::TuneTarget kStation{svc::kFmMin};
 
 /// The listening rig with the idle keeper on top.
-// uses-cert: stamp GOLD F597-6F36-B5A8-A32F
+// uses-cert: stamp GOLD 9756-A93C-6FFB-0077
 struct IdleRig : ListenRig {
     /// The speaker.
     listen_test::SetSpeaker speaker{};
@@ -42,7 +42,9 @@ struct IdleRig : ListenRig {
     composition_test::FakeOtaState update{};
     /// The idle switch-off.
     composition::IdleOffKeeper keeper{
-        {control, speaker, ledger, supply, domain.battery, update}, quiet};
+        {control, speaker, ledger, supply, domain.battery, update,
+         power::IdleOffRule::Enabled},
+        quiet};
 };
 
 /// Says where the charger is fed from.
@@ -245,6 +247,37 @@ TEST(Idle, BatteryWithNoSpeakerCutsOnceAfterTheDelay)
     EXPECT_TRUE(rig.listening());
     EXPECT_TRUE(rig.domain.latch.spent());
     EXPECT_EQ(rig.quiet.lastOff(), OffCause::Idle);
+}
+
+// An unknown speaker counts as listening, however long it stays unknown.
+// uses-cert: stamp GOLD B9C0-7FBA-B1AE-86AE
+TEST(Idle, AnUnknownSpeakerNeverCuts)
+{
+    IdleRig rig;
+    playing(rig);
+    rig.speaker.said = svc::SpeakerListening::Unknown;
+    run(rig, kRound, power::kIdleOffDelay * 2);
+
+    EXPECT_EQ(rig.log, Calls{});
+}
+
+// The shipped keeper cuts nothing: an hour on battery with no speaker.
+// uses-cert: stamp GOLD 3C8F-2F61-0B68-3596
+TEST(Idle, ShippedKeeperNeverCuts)
+{
+    IdleRig rig;
+    playing(rig);
+    composition::IdleOffKeeper shipped{
+        {rig.control, rig.speaker, rig.ledger, rig.supply,
+         rig.domain.battery, rig.update},
+        rig.quiet};
+    for (Ms time = kRound; time <= kOneHour; time = time + kRound) {
+        rig.quiet.tick(core::Instant<core::ms>{time});
+        shipped.tick(core::Instant<core::ms>{time});
+    }
+
+    EXPECT_EQ(rig.log, Calls{});
+    EXPECT_FALSE(shipped.view(kLater).idleOffIn);
 }
 
 // uses-cert: stamp GOLD C327-42E1-C4B5-A4F2

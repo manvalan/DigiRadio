@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3A29-A9C8-E10C-AC40
+// uses-cert: stamp-file GOLD 5ED5-1008-88A4-9900
 /// @file
 /// The idle switch-off over its readings.
 #include "composition/idle_off_keeper.hpp"
@@ -42,10 +42,10 @@ power::SupplyKind supplyOf(const power::PowerStatus& status) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 637B-2CBF-38F3-B60A
+// uses-cert: stamp GOLD 6D5D-F141-5DCB-7274
 IdleOffKeeper::IdleOffKeeper(
     const IdleSensors& sensors, QuietSequence& quiet) noexcept
-    : sensors_{sensors}, quiet_{quiet}
+    : sensors_{sensors}, quiet_{quiet}, policy_{sensors.rule}
 {
 }
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AA23-7888-5A79-CED0
+// uses-cert: stamp-file GOLD 6552-4ED1-8BB3-043F
 /// @file
 /// What is asked of a sleep and what it says about itself.
 #pragma once
@@ -29,13 +29,6 @@ struct SleepCancel {
     bool operator==(const SleepCancel&) const = default;
 };
 
-/// The listener asks for sound again.
-// uses-cert: stamp GOLD 0003-1CCE-6686-58CD
-struct SleepWake {
-    /// There is only one.
-    bool operator==(const SleepWake&) const = default;
-};
-
 /// An alarm takes the output over: the sleep steps aside.
 // uses-cert: stamp GOLD 3B05-182E-F98A-98F3
 struct SleepYield {
@@ -44,27 +37,26 @@ struct SleepYield {
 };
 
 /// One request to the sleep.
-using SleepRequest =
-    std::variant<SleepStart, SleepCancel, SleepWake, SleepYield>;
+using SleepRequest = std::variant<SleepStart, SleepCancel, SleepYield>;
 
 /// Where the sleep is.
 enum class SleepPhase : std::uint8_t {
     Idle,
     Running,
     Fading,
-    Silencing,
-    Standby,
     Resuming,
 };
 
 /// What the sleep is doing.
-// uses-cert: stamp GOLD 9F92-BD0F-D24B-DC80
+// uses-cert: stamp GOLD 31A6-5E88-ECB5-07AD
 struct SleepStatus {
     SleepPhase phase{SleepPhase::Idle};
     /// Time left, rounded up.
     core::Delay<core::s> remaining{0};
     /// Commands that failed since the start of the radio.
     std::size_t failures{0};
+    /// Length chosen for the running sleep; zero with none.
+    core::Delay<minute> chosen{0};
 
     /// Equal when all are equal.
     bool operator==(const SleepStatus&) const = default;

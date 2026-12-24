@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E6DE-FE7A-0A57-A3ED
+// uses-cert: stamp-file GOLD 52B1-A18E-9835-B75C
 /// @file
 /// GET and POST /api/system/sleep.
 
@@ -18,7 +18,8 @@ using api_test::requestOf;
 using boot::HttpMethod;
 using boot::HttpStatus;
 
-constexpr char kIdle[] = R"({"active":false,"seconds_left":0})";
+constexpr char kIdle[] =
+    R"({"active":false,"seconds_left":0,"minutes":0})";
 
 /// Bodies the legacy firmware answers invalid_minutes to.
 constexpr auto kBadBodies = std::to_array<const char*>(
@@ -68,16 +69,18 @@ TEST(SleepTimerApi, AGetOfAnIdleTimerAsksNothing)
     EXPECT_EQ(rig.gate.asked, commands::CommandId::TimerRead);
 }
 
-// uses-cert: stamp GOLD A2D4-53AD-4893-3D29
+// uses-cert: stamp GOLD 0651-53D4-8F15-96C9
 TEST(SleepTimerApi, AGetOfARunningTimerAnswersTheTimeLeft)
 {
     Rig rig;
-    rig.sleep.said = {svc::SleepPhase::Fading, api_test::kSecondsLeft, 0};
+    rig.sleep.said = {svc::SleepPhase::Fading, api_test::kSecondsLeft, 0,
+                      core::Delay<svc::minute>{api_test::kSleepMinutes}};
 
-    EXPECT_EQ(rig.get().body, R"({"active":true,"seconds_left":25})");
+    EXPECT_EQ(rig.get().body,
+              R"({"active":true,"seconds_left":25,"minutes":30})");
 }
 
-// uses-cert: stamp GOLD 062A-BCB1-DA09-B682
+// uses-cert: stamp GOLD 56F3-B21C-2AA5-8792
 TEST(SleepTimerApi, AStartAnswersItsWholeLength)
 {
     Rig rig;
@@ -85,7 +88,8 @@ TEST(SleepTimerApi, AStartAnswersItsWholeLength)
     const auto response = rig.post(R"({"minutes":30})");
 
     EXPECT_EQ(response.status, HttpStatus::Ok);
-    EXPECT_EQ(response.body, R"({"active":true,"seconds_left":1800})");
+    EXPECT_EQ(response.body, 
+              R"({"active":true,"seconds_left":1800,"minutes":30})");
     ASSERT_EQ(rig.sleep.asked.size(), 1U);
     EXPECT_EQ(rig.sleep.asked.front(), startOf(api_test::kSleepMinutes));
     EXPECT_EQ(rig.gate.asked, commands::CommandId::TimerWrite);

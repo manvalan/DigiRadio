@@ -20,7 +20,7 @@ ListenSideParts listenPartsOf(
 }
 
 /// The station asked with a switch-on goes to the memory the resume reads.
-// uses-cert: stamp GOLD C209-F87A-1C0D-23EA
+// uses-cert: stamp GOLD 8F8F-D4C2-F378-75F4
 ListenSide::ListenSide(const ListenSideParts& parts) noexcept
     : clock(parts.uptime),
       last(parts.choice, clock),

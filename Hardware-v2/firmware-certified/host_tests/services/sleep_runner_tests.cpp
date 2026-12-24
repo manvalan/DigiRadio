@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FAAB-D24A-9F3A-6D06
+// uses-cert: stamp-file GOLD F229-EEA5-A19D-BA14
 /// @file
 /// Tests of the states of the sleep: running, fading and requests.
 #include <gtest/gtest.h>
@@ -13,7 +13,6 @@ using Commands = std::vector<Command>;
 
 const svc::SleepRequest kStart{svc::SleepStart{kTwoMinutes}};
 const svc::SleepRequest kCancel{svc::SleepCancel{}};
-const svc::SleepRequest kWake{svc::SleepWake{}};
 const svc::SleepRequest kYield{svc::SleepYield{}};
 
 /// A sleep of two minutes half way through its fade out.
@@ -40,24 +39,23 @@ TEST(SleepRunner, StartsAndRestartsWithoutCommands)
     EXPECT_TRUE(rig.taken().empty());
 }
 
-// uses-cert: stamp GOLD D069-AD05-94E4-A810
-TEST(SleepRunner, IgnoresCancelWakeAndYieldWhenIdle)
+// uses-cert: stamp GOLD E31B-1A72-0B43-242F
+TEST(SleepRunner, IgnoresCancelAndYieldWhenIdle)
 {
     RunnerRig rig;
-    for (const auto& asked : {kCancel, kWake, kYield}) {
+    for (const auto& asked : {kCancel, kYield}) {
         rig.askAt(kAtOnce, asked);
         EXPECT_EQ(rig.phase(), SleepPhase::Idle);
     }
     EXPECT_TRUE(rig.taken().empty());
 }
 
-// uses-cert: stamp GOLD 7870-EFAB-76C7-8B25
+// uses-cert: stamp GOLD 4A42-526C-A64E-3081
 TEST(SleepRunner, CancelAndYieldStopARunningSleepInSilence)
 {
     RunnerRig rig;
     for (const auto& asked : {kCancel, kYield}) {
         rig.askAt(kAtOnce, kStart);
-        rig.askAt(kAtOnce, kWake);
         EXPECT_EQ(rig.phase(), SleepPhase::Running);
         rig.askAt(kAtOnce, asked);
         EXPECT_EQ(rig.phase(), SleepPhase::Idle);
@@ -66,13 +64,13 @@ TEST(SleepRunner, CancelAndYieldStopARunningSleepInSilence)
     EXPECT_TRUE(rig.taken().empty());
 }
 
-// uses-cert: stamp GOLD 8D86-F048-B374-7BCA
+// uses-cert: stamp GOLD AAF1-B45A-76C6-CCEC
 TEST(SleepRunner, FadesFromTheVolumeChosenAtEachTick)
 {
     FadingRig rig;
     EXPECT_EQ(rig.phase(), SleepPhase::Fading);
     rig.choose(kFadeChoice);
-    rig.askAt(kHalfFadeAtMs, kWake);
+    rig.tickAt(kHalfFadeAtMs);
     EXPECT_EQ(rig.phase(), SleepPhase::Fading);
     EXPECT_EQ(rig.taken(),
               (Commands{{Order::Volume, kFadeChoiceAtHalf}}));
@@ -105,13 +103,13 @@ TEST(SleepRunner, YieldDuringTheFadeGivesNoCommand)
     EXPECT_TRUE(rig.taken().empty());
 }
 
-// uses-cert: stamp GOLD E262-C406-5B78-042B
+// uses-cert: stamp GOLD 5B9C-4298-AFA7-3B23
 TEST(SleepRunner, WaitsForTheResumeBeforeFadingAgain)
 {
     FadingRig rig;
     rig.board.state().leaveFailures = kThreeFailures;
     rig.askAt(kHalfFadeAtMs, kCancel);
-    rig.askAt(kHalfFadeAtMs, kWake);
+    rig.tickAt(kHalfFadeAtMs);
     rig.askAt(kHalfFadeAtMs, kCancel);
     EXPECT_EQ(rig.phase(), SleepPhase::Resuming);
     rig.tickAt(kHalfFadeAtMs);
@@ -151,6 +149,17 @@ TEST(SleepRunner, PublishesTheSecondsLeftRoundedUp)
     EXPECT_EQ(rig.desk.status().remaining, kTwoMinutesLeft);
     rig.tickAt(kHalfFadeAtMs);
     EXPECT_EQ(rig.desk.status().remaining, kSecondsAtHalfFade);
+}
+
+// The status says the minutes chosen, until the sleep is given up.
+// uses-cert: stamp GOLD E453-82CB-E3DC-5CD7
+TEST(SleepRunner, PublishesTheChosenMinutes)
+{
+    RunnerRig rig;
+    rig.askAt(kAtOnce, kStart);
+    EXPECT_EQ(rig.desk.status().chosen, kTwoMinutes.value());
+    rig.askAt(kOneMs, kCancel);
+    EXPECT_EQ(rig.desk.status().chosen, kNoMinutes);
 }
 
 }  // namespace

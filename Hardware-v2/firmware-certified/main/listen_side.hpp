@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 521D-1358-A000-543A
+// uses-cert: stamp-file GOLD 857A-3773-1452-A966
 /// @file
 /// The listening side: the switch-on by listening, the ordered switch-off
 /// and the idle switch-off.
@@ -60,16 +60,16 @@ struct PowerStores;
     const boot::IOtaState& update) noexcept;
 
 /// The starter, the stopper and the idle keeper over one quiet sequence.
-// uses-cert: stamp GOLD FFBE-C3DA-EB95-022D
+// uses-cert: stamp GOLD 8A03-6BC2-0C73-0368
 struct ListenSide {
     /// Builds them; touches nothing.
     explicit ListenSide(const ListenSideParts& parts) noexcept;
 
-    /// Start, stop and view, as the routes take them.
-    // uses-cert: stamp GOLD 05F7-B785-2DE5-BF78
-    [[nodiscard]] ListenControls controls() noexcept
+    /// Start, stop and view, with the sleep, as the routes take them.
+    // uses-cert: stamp GOLD 5AF5-DC0C-A767-1038
+    [[nodiscard]] ListenControls controls(svc::ISleepControl& sleep) noexcept
     {
-        return {starter, stopper, keeper};
+        return {starter, stopper, keeper, sleep};
     }
 
     /// The clock as the services ask it.

@@ -1,6 +1,6 @@
-// uses-cert: stamp-file GOLD F1F7-E7BC-ADCE-B42D
+// uses-cert: stamp-file GOLD 0D99-15F4-47AF-8C47
 /// @file
-/// What a sleep does to the output: fade, standby and wake.
+/// What a sleep does to the output: fade, restore and wake.
 #pragma once
 
 #include <cstdint>
@@ -17,16 +17,9 @@ namespace svc {
 /// A command of the sleep failed.
 enum class SleepOutputError : std::uint8_t { VolumeFailed, StandbyFailed };
 
-/// How going to standby ended.
-enum class SilenceOutcome : std::uint8_t {
-    Silenced,
-    /// The analog supply is off: there is nothing to silence.
-    AnalogOff,
-};
-
 /// Turns the steps of a sleep into commands. It reads the chosen volume and
 /// cannot change it.
-// uses-cert: stamp GOLD 9103-A002-C998-680E
+// uses-cert: stamp GOLD 31D0-C021-1B8B-0DFF
 class SleepOutput {
 public:
     /// All must outlive this.
@@ -38,9 +31,9 @@ public:
     [[nodiscard]] std::expected<void, SleepOutputError> fade(
         FadeProgress progress);
 
-    /// Enters standby, then restores the chosen volume. A standby that
-    /// fails leaves the volume faded.
-    [[nodiscard]] std::expected<SilenceOutcome, SleepOutputError> silence();
+    /// Sets the chosen volume back, leaving standby as it is; nothing with
+    /// the supply off.
+    [[nodiscard]] std::expected<void, SleepOutputError> restore();
 
     /// Restores the chosen volume, then leaves standby; nothing with the
     /// supply off.

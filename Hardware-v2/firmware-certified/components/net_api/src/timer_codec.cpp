@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 34C8-6EF3-4E75-D7AC
+// uses-cert: stamp-file GOLD 3BBF-B1A2-2A0A-32BE
 /// @file
 /// JSON of the timer routes.
 
@@ -47,12 +47,14 @@ std::expected<svc::SleepRequest, ApiError> parseSleepRequest(
     return requestOfMinutes(*minutes);
 }
 
-// uses-cert: stamp GOLD 3F0B-FA1D-9B0B-D11C
-std::string serializeSleepState(core::Delay<core::s> left)
+// uses-cert: stamp GOLD 66D5-0ABF-5E08-FF46
+std::string serializeSleepState(core::Delay<core::s> left,
+                                core::Delay<svc::minute> chosen)
 {
     JsonBuilder body;
     body.addBool(keys::kActive, JsonBool{left > core::Delay<core::s>{0}});
     body.addSigned(keys::kSecondsLeft, left.value());
+    body.addSigned(keys::kMinutes, chosen.value());
     return body.str();
 }
 

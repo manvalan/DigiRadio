@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C1F1-2669-96E9-D16B
+// uses-cert: stamp-file GOLD B5CE-C570-8555-CCC7
 /// @file
 /// The sleep route: gate, body, one request to the mailbox, answer.
 
@@ -25,15 +25,15 @@ boot::HttpResponse refusedBody(std::string_view token)
     return {boot::HttpStatus::BadRequest, legacyErrorAnswer(token)};
 }
 
-/// Time that will be left once the request is taken.
-// uses-cert: stamp GOLD 743F-996C-84E8-FA16
-core::Delay<core::s> leftAfter(const svc::SleepRequest& wanted)
+/// Length that will be chosen once the request is taken.
+// uses-cert: stamp GOLD 03E6-E60E-A022-8A39
+core::Delay<svc::minute> chosenBy(const svc::SleepRequest& wanted)
 {
     const auto* const start = std::get_if<svc::SleepStart>(&wanted);
     if (start == nullptr) {
-        return core::Delay<core::s>{0};
+        return core::Delay<svc::minute>{0};
     }
-    return core::convertTo<core::s>(start->minutes.value());
+    return start->minutes.value();
 }
 
 }  // namespace
@@ -48,7 +48,7 @@ boot::HttpResponse SleepTimerEndpoint::handle(
     return write(request);
 }
 
-// uses-cert: stamp GOLD AAB1-1F10-767E-5E09
+// uses-cert: stamp GOLD B2BF-7283-D3AF-E1E9
 boot::HttpResponse SleepTimerEndpoint::read(
     const boot::HttpRequest& request) const
 {
@@ -56,7 +56,9 @@ boot::HttpResponse SleepTimerEndpoint::read(
     if (const auto refusal = refusalOf(request, route, gate_)) {
         return *refusal;
     }
-    return okResponse(serializeSleepState(port_.status().remaining));
+    const svc::SleepStatus status = port_.status();
+    return okResponse(
+        serializeSleepState(status.remaining, status.chosen));
 }
 
 // uses-cert: stamp GOLD E564-9F57-F00D-9978
@@ -76,7 +78,7 @@ boot::HttpResponse SleepTimerEndpoint::write(const boot::HttpRequest& request)
     return ask(*wanted);
 }
 
-// uses-cert: stamp GOLD 764E-A013-9580-D4BA
+// uses-cert: stamp GOLD 2628-E366-269A-5857
 boot::HttpResponse SleepTimerEndpoint::ask(const svc::SleepRequest& wanted)
 {
     // The mailbox refuses only a start with the analog supply off.
@@ -84,7 +86,9 @@ boot::HttpResponse SleepTimerEndpoint::ask(const svc::SleepRequest& wanted)
         return portFailureResponse(PortDomain::System,
                                    PortFailure::AnalogOff);
     }
-    return okResponse(serializeSleepState(leftAfter(wanted)));
+    const core::Delay<svc::minute> chosen = chosenBy(wanted);
+    return okResponse(serializeSleepState(
+        core::convertTo<core::s>(chosen), chosen));
 }
 
 }  // namespace api

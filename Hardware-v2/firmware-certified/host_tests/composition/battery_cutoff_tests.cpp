@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8C7E-53DE-46DB-8A51
+// uses-cert: stamp-file GOLD C2B4-68C7-4843-FBAF
 /// @file
 /// Host tests of the low battery on the power side: a falling gauge, mute
 /// before the analog off, the cases without action, the refused power-on.
@@ -337,4 +337,54 @@ TEST(BatteryCutoff, HoldsTheStoredPreferenceUntilUsb)
     rig.plugUsb();
     rig.run(power_test::kSecondsShort);
     EXPECT_TRUE(rig.analogOn());
+}
+
+// A round that cannot read does not lift the hold of a critical cell.
+// uses-cert: stamp GOLD CF6F-CBD3-1214-9735
+TEST(BatteryCutoff, KeepsTheHoldOnARoundThatCannotRead)
+{
+    BatteryRig rig;
+    powerOn(rig);
+    fallToCritical(rig);
+    rig.chips.gaugeBus.failNext(PlatformError::Timeout);
+    rig.run(1);
+    ASSERT_EQ(rig.state(), BatteryState::Unknown);
+    EXPECT_EQ(rig.turnOn().error(), PlatformError::BatteryCritical);
+    rig.chips.chargerBus.inject({.refusedRead = power::kRegInputAdc});
+    rig.run(1);
+    EXPECT_EQ(rig.turnOn().error(), PlatformError::BatteryCritical);
+    EXPECT_FALSE(rig.analogOn());
+}
+
+// USB present lifts the hold even while the gauge cannot be read.
+// uses-cert: stamp GOLD 37AA-7C7F-0090-F85F
+TEST(BatteryCutoff, UsbLiftsTheHoldWithoutAGaugeReading)
+{
+    BatteryRig rig;
+    powerOn(rig);
+    fallToCritical(rig);
+    rig.plugUsb();
+    rig.chips.gaugeBus.failNext(PlatformError::Timeout);
+    rig.run(1);
+    EXPECT_TRUE(rig.turnOn().has_value());
+}
+
+// The latch keeps its holds until a valid reading.
+// uses-cert: stamp GOLD 8F90-B999-9E27-A5C1
+TEST(BatteryLatch, AnUnreadRoundChangesNoHold)
+{
+    power::BatteryLatch latch;
+    latch.note(BatteryState::Unknown);
+    EXPECT_FALSE(latch.holdsUpdate());
+    latch.note(BatteryState::Low);
+    latch.note(BatteryState::Unknown);
+    EXPECT_TRUE(latch.holdsUpdate());
+    EXPECT_FALSE(latch.holdsAnalog());
+    latch.note(BatteryState::Critical);
+    latch.note(BatteryState::Unknown);
+    EXPECT_TRUE(latch.holdsAnalog());
+    latch.note(BatteryState::Low);
+    EXPECT_FALSE(latch.holdsAnalog());
+    latch.note(BatteryState::Normal);
+    EXPECT_FALSE(latch.holdsUpdate());
 }

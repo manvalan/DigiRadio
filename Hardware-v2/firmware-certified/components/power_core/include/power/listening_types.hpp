@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 66F8-7E13-32BA-A337
+// uses-cert: stamp-file GOLD 1757-D600-FB24-D967
 /// @file
 /// What "listening" is made of and what the radio reports about it.
 #pragma once
@@ -32,9 +32,9 @@ enum class OutputMode : std::uint8_t { Open, Standby };
 /// What feeds the radio.
 enum class SupplyKind : std::uint8_t { Usb, Battery };
 
-/// Whether the TOSLINK output, which cannot tell whether anyone listens,
-/// counts as listening on battery.
-enum class ToslinkRule : std::uint8_t { NotListening, Listening };
+/// Whether the radio switches off by itself on battery with nobody
+/// listening.
+enum class IdleOffRule : std::uint8_t { Disabled, Enabled };
 
 /// Whether the radio comes back by itself after a restart.
 enum class ResumeRule : std::uint8_t { Resume, StayOff };
@@ -61,6 +61,8 @@ enum class OffCause : std::uint8_t {
     BatteryCritical,
     Ota,
     Restart,
+    /// The sleep timer of a listener ran out.
+    Sleep,
 };
 
 /// Whether the idle rule asks for the switch-off.

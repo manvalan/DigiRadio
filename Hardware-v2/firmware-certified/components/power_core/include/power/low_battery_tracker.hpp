@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A2BD-E0F4-E80C-0043
+// uses-cert: stamp-file GOLD 1BA7-2451-1EC8-BD3B
 /// @file
 /// Debounce and hysteresis of the low battery.
 #pragma once
@@ -58,11 +58,12 @@ private:
 
 /// Applies the tracker to a power status: only a cell read while VBUS_GD
 /// says there is no input counts.
-// uses-cert: stamp GOLD 64A6-E670-C0A0-23C8
+// uses-cert: stamp GOLD 83CF-2E26-D4B8-4CF6
 class BatteryWatch {
 public:
-    /// The state of this round. Unknown without the level of the gauge or
-    /// without VBUS_GD; Normal whenever the input is present.
+    /// The state of this round. Normal whenever the input is present, with
+    /// or without the gauge; Unknown without VBUS_GD, or without the level
+    /// of the gauge on battery.
     [[nodiscard]] BatteryState observe(
         const PowerStatus& status, core::Instant<core::ms> now) noexcept;
 

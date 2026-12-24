@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FE30-EB59-0E8D-C28A
+// uses-cert: stamp-file GOLD 19A9-C303-529A-2869
 /// @file
 /// Tests of the sleep timer.
 #include <gtest/gtest.h>
@@ -18,7 +18,7 @@ using svc::SleepTimer;
 const SleepStep kNothing{svc::NoStep{}};
 
 /// The step that asks for standby.
-const SleepStep kStandby{svc::StandbyStep{}};
+const SleepStep kStandby{svc::EndStep{}};
 
 // uses-cert: stamp GOLD 19EF-A220-96C6-4CE3
 TEST(SleepTimer, StartsOnlyWithinTheLimits)
@@ -33,8 +33,8 @@ TEST(SleepTimer, StartsOnlyWithinTheLimits)
     EXPECT_TRUE(timer.active());
 }
 
-// uses-cert: stamp GOLD 559A-1342-36C1-17BD
-TEST(SleepTimer, GoesToStandbyOnceWhenTheTimeIsUp)
+// uses-cert: stamp GOLD 0E27-936C-4EB8-EE7B
+TEST(SleepTimer, EndsOnceWhenTheTimeIsUp)
 {
     SleepTimer timer;
     timer.start(kTwoMinutes, kStartMs);
@@ -127,3 +127,15 @@ TEST(SleepTimer, TellsTheTimeLeftNeverBelowZero)
 }
 
 }  // namespace
+
+// The chosen length is told while the sleep runs, and only then.
+// uses-cert: stamp GOLD D67C-8EFE-6C22-2519
+TEST(SleepTimer, TellsTheChosenLengthWhileItRuns)
+{
+    SleepTimer timer;
+    EXPECT_EQ(timer.chosen(), kNoMinutes);
+    timer.start(kTwoMinutes, kStartMs);
+    EXPECT_EQ(timer.chosen(), kTwoMinutes.value());
+    static_cast<void>(timer.tick(kStartMs + kTwoMinutesMs));
+    EXPECT_EQ(timer.chosen(), kNoMinutes);
+}
