@@ -1,7 +1,10 @@
-// uses-cert: stamp-file GOLD 784A-B3E4-E36B-06E3
+// uses-cert: stamp-file GOLD 7EFD-F063-42B0-DEF4
 /// @file
 /// Member and value names of the "recovery" health section.
 #pragma once
+
+#include <array>
+#include <string_view>
 
 namespace boot {
 
@@ -28,10 +31,13 @@ constexpr char kRecoveryStageField[] = "stage";
 constexpr char kRecoveryLastField[] = "last";
 constexpr char kRecoverySlotField[] = "slot";
 
-/// The stage before the installer has moved.
-constexpr char kRecoveryStageIdle[] = "idle";
+/// The words of the stages, in the order of boot::InstallStage.
+constexpr auto kRecoveryStageNames = std::to_array<std::string_view>(
+    {"idle", "fetching", "verified", "erasing", "writing", "sealing",
+     "checking", "recording", "done", "failed", "restoring", "retrying"});
 
-/// The slot before it has been read.
-constexpr char kRecoverySlotUnknown[] = "unknown";
+/// The words of the slot, in the order of boot::CardSlot.
+constexpr auto kRecoverySlotNames = std::to_array<std::string_view>(
+    {"unknown", "empty", "production", "safe"});
 
 }  // namespace boot

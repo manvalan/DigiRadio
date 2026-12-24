@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0650-5C81-E066-0193
+// uses-cert: stamp-file GOLD 7448-CC96-44BA-DD01
 /// @file
 /// From the values of the installer to their names.
 
@@ -13,13 +13,8 @@ namespace recovery_shell {
 
 namespace {
 
-static_assert(kStageNames.size() ==
-              std::to_underlying(recovery::InstallStage::Retrying) + 1);
 static_assert(kRefusalNames.size() ==
               std::to_underlying(recovery::InstallRefusal::Backup) + 1);
-static_assert(kSlotNames.size() ==
-              std::to_underlying(boot::SlotContent::Safe) + 1);
-
 /// The name at the position of the value.
 template <typename Enum, std::size_t Count>
 // uses-cert: stamp GOLD ED53-C560-525E-9CDF
@@ -29,18 +24,33 @@ std::string_view nameOf(const std::array<std::string_view, Count>& names,
     return names[static_cast<std::size_t>(std::to_underlying(value))];
 }
 
+/// What the card says of the slot, once it has been read.
+// uses-cert: stamp GOLD 7047-ABED-DBE2-C000
+boot::CardSlot cardSlot(boot::SlotContent content) noexcept
+{
+    switch (content) {
+    case boot::SlotContent::Production:
+        return boot::CardSlot::Production;
+    case boot::SlotContent::Safe:
+        return boot::CardSlot::Safe;
+    case boot::SlotContent::Empty:
+        break;
+    }
+    return boot::CardSlot::Empty;
+}
+
 }  // namespace
 
-// uses-cert: stamp GOLD 3516-BA48-0125-8B99
+// uses-cert: stamp GOLD 7B48-2095-8D88-F6A5
 void HealthInstallReport::onInstall(const InstallSnapshot& snapshot)
 {
     boot::InstallStatus status;
-    status.stage = nameOf(kStageNames, snapshot.stage);
+    status.stage = snapshot.stage;
     if (snapshot.last) {
         status.last = nameOf(kRefusalNames, *snapshot.last);
     }
     if (snapshot.slot) {
-        status.slot = nameOf(kSlotNames, *snapshot.slot);
+        status.slot = cardSlot(*snapshot.slot);
     }
     cell_.set(status);
 }

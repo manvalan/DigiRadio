@@ -1,26 +1,73 @@
-// uses-cert: stamp-file GOLD AD15-5C57-ED72-CBAD
+// uses-cert: stamp-file GOLD 9E6C-1B32-BC5E-CF9E
 /// @file
 /// Where the installation of the recovery image is, shared between the task
 /// that installs and the health card.
 #pragma once
 
+#include <cstdint>
 #include <mutex>
 #include <optional>
 #include <string_view>
 
-#include "boot/recovery_section_constants.hpp"
-
 namespace boot {
 
-/// The three members of the card. Every text is a constant of the program.
-// uses-cert: stamp GOLD 5FF1-BC19-9EDB-0A72
+/// Where an installation is. In the record of a try that has not ended,
+/// Verified says the slot is untouched and Erasing that it was touched.
+/// Restoring and Retrying are never recorded.
+enum class InstallStage : std::uint8_t {
+    /// Nothing started.
+    Idle,
+    /// The image is being downloaded.
+    Fetching,
+    /// The downloaded image passed every check.
+    Verified,
+    /// The slot is being erased.
+    Erasing,
+    /// The image is being written after its first sector.
+    Writing,
+    /// The first sector is being written.
+    Sealing,
+    /// The slot is being read back.
+    Checking,
+    /// The slot read back right; the record says so next.
+    Recording,
+    /// The slot holds the image.
+    Done,
+    /// Every try failed; the slot holds what it held before.
+    Failed,
+    /// The old image is being written back after the last try.
+    Restoring,
+    /// The slot is touched: another try comes after a wait.
+    Retrying
+};
+
+/// What the card says the recovery slot holds.
+enum class CardSlot : std::uint8_t {
+    /// Not read yet.
+    Unknown,
+    /// No image.
+    Empty,
+    /// A production image.
+    Production,
+    /// The recovery image.
+    Safe
+};
+
+/// The word of the card for a stage.
+[[nodiscard]] std::string_view nameOf(InstallStage stage) noexcept;
+
+/// The word of the card for a slot.
+[[nodiscard]] std::string_view nameOf(CardSlot slot) noexcept;
+
+/// The three members of the card. The refusal is a constant of the program.
+// uses-cert: stamp GOLD B05D-B461-6472-622B
 struct InstallStatus {
     /// The stage of the installation.
-    std::string_view stage = kRecoveryStageIdle;
+    InstallStage stage = InstallStage::Idle;
     /// Why the last move stopped, if it did.
     std::optional<std::string_view> last;
     /// What the recovery slot holds.
-    std::string_view slot = kRecoverySlotUnknown;
+    CardSlot slot = CardSlot::Unknown;
 };
 
 /// The status, written by the installer task and read by the HTTP task.

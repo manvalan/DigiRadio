@@ -9,7 +9,7 @@
 namespace recovery_shell {
 
 /// Turns a snapshot into the names of the card.
-// uses-cert: stamp GOLD F0BD-F1AA-CAEA-CFFA
+// uses-cert: stamp GOLD 6C86-51C1-888A-5147
 class HealthInstallReport final : public IInstallObserver {
 public:
     /// The cell outlives the report.

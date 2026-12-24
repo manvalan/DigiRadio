@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CF8F-CB25-67DC-ED29
+// uses-cert: stamp-file GOLD 9EDB-A2A4-52EF-FD2D
 /// @file
 /// The installation as the health card names it.
 
@@ -7,7 +7,7 @@
 #include "recovery_shell/health_install_report.hpp"
 #include "recovery_shell/install_report_constants.hpp"
 
-// uses-cert: stamp GOLD 37EF-DB52-6165-6268
+// uses-cert: stamp GOLD 8837-6C06-8425-75B0
 TEST(HealthInstallReport, NamesTheStageTheRefusalAndTheSlot)
 {
     boot::InstallStatusCell cell;
@@ -18,12 +18,12 @@ TEST(HealthInstallReport, NamesTheStageTheRefusalAndTheSlot)
                       boot::SlotContent::Empty});
 
     const boot::InstallStatus status = cell.get();
-    EXPECT_EQ(status.stage, "failed");
+    EXPECT_EQ(status.stage, boot::InstallStage::Failed);
     EXPECT_EQ(status.last, "flash");
-    EXPECT_EQ(status.slot, "empty");
+    EXPECT_EQ(status.slot, boot::CardSlot::Empty);
 }
 
-// uses-cert: stamp GOLD EFFF-EFD0-B86C-B9A2
+// uses-cert: stamp GOLD 371F-A7BA-125A-F0B3
 TEST(HealthInstallReport, LeavesOutWhatIsNotKnown)
 {
     boot::InstallStatusCell cell;
@@ -33,12 +33,12 @@ TEST(HealthInstallReport, LeavesOutWhatIsNotKnown)
                       std::nullopt});
 
     const boot::InstallStatus status = cell.get();
-    EXPECT_EQ(status.stage, "done");
+    EXPECT_EQ(status.stage, boot::InstallStage::Done);
     EXPECT_FALSE(status.last.has_value());
-    EXPECT_EQ(status.slot, "unknown");
+    EXPECT_EQ(status.slot, boot::CardSlot::Unknown);
 }
 
-// uses-cert: stamp GOLD E5AE-35D2-066B-C5CE
+// uses-cert: stamp GOLD A049-E28E-A18F-CF3F
 TEST(HealthInstallReport, NamesTheWaitAndTheCopyThatFailed)
 {
     boot::InstallStatusCell cell;
@@ -47,6 +47,24 @@ TEST(HealthInstallReport, NamesTheWaitAndTheCopyThatFailed)
     report.onInstall({recovery::InstallStage::Retrying,
                       recovery::InstallRefusal::Backup, std::nullopt});
 
-    EXPECT_EQ(cell.get().stage, "retrying");
+    EXPECT_EQ(cell.get().stage, boot::InstallStage::Retrying);
     EXPECT_EQ(cell.get().last, "backup");
+}
+
+// uses-cert: stamp GOLD 1758-0A97-4B1D-539E
+TEST(HealthInstallReport, TellsEveryContentOfTheSlot)
+{
+    boot::InstallStatusCell cell;
+    recovery_shell::HealthInstallReport report{cell};
+    const std::pair<boot::SlotContent, boot::CardSlot> wanted[] = {
+        {boot::SlotContent::Empty, boot::CardSlot::Empty},
+        {boot::SlotContent::Production, boot::CardSlot::Production},
+        {boot::SlotContent::Safe, boot::CardSlot::Safe}};
+
+    for (const auto& [content, slot] : wanted) {
+        report.onInstall(
+            {recovery::InstallStage::Idle, std::nullopt, content});
+
+        EXPECT_EQ(cell.get().slot, slot);
+    }
 }

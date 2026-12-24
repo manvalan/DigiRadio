@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3A35-9791-5697-D284
+// uses-cert: stamp-file GOLD 00EF-4D38-80D4-4EEA
 /// @file
 /// JSON value of the "recovery" health section.
 
@@ -42,16 +42,16 @@ void addBrownoutCount(JsonObjectBuilder& json, const BrownoutTally& tally)
 }
 
 /// Writes where the installation is; "last" is null when nothing stopped.
-// uses-cert: stamp GOLD 1E02-D162-8CEB-FED1
+// uses-cert: stamp GOLD B173-1A70-AFE8-6A32
 void addInstall(JsonObjectBuilder& json, const InstallStatus& status)
 {
-    json.addText(kRecoveryStageField, status.stage);
+    json.addText(kRecoveryStageField, nameOf(status.stage));
     if (status.last) {
         json.addText(kRecoveryLastField, *status.last);
     } else {
         json.addLiteral(kRecoveryLastField, kJsonNull);
     }
-    json.addText(kRecoverySlotField, status.slot);
+    json.addText(kRecoverySlotField, nameOf(status.slot));
 }
 
 }  // namespace
