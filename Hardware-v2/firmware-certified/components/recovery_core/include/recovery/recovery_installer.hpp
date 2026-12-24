@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 734F-09DD-B1D2-B0FE
+// uses-cert: stamp-file GOLD 634F-68A8-1ED3-6887
 /// @file
 /// The installer of the recovery image, one move at a time.
 #pragma once
@@ -21,7 +21,8 @@ namespace recovery {
 /// one move, so the caller gives its heartbeat between two.
 ///
 /// Before the first erase the old image is copied into the backup. A last
-/// failed try writes it back and reads it; only then is the end Failed. A
+/// failed try writes it back and reads it; only then is the end Failed, for
+/// the reason attempts_exhausted, or deadline when the time ran out. A
 /// slot that stays touched, or empty, is tried again after kTouchedRetry,
 /// with no last try.
 ///
@@ -33,7 +34,7 @@ namespace recovery {
 /// starts from the conditions and finds where things are. A failed download,
 /// or a wrong image, costs no try but a wait of kFetchRetry, which a restart
 /// forgets.
-// uses-cert: stamp GOLD CA9E-BC19-6DBA-9CAB
+// uses-cert: stamp GOLD EF50-75CE-AA86-4970
 class RecoveryInstaller {
 public:
     /// The ports and the entry, which outlive the installer.
@@ -49,10 +50,12 @@ public:
 
 private:
     /// Why the installer stops.
-    // uses-cert: stamp GOLD A344-68F0-2EB0-6A20
+    // uses-cert: stamp GOLD 1DB8-FFFE-022D-818D
     struct Refusals {
         /// Why the move under way stopped, if it did.
         std::optional<InstallRefusal> move;
+        /// What the end says once the old image is back.
+        InstallRefusal restored = InstallRefusal::AttemptsExhausted;
     };
 
     void move();

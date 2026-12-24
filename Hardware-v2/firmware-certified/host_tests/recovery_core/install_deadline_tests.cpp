@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 390B-430B-9AF0-5E3E
+// uses-cert: stamp-file GOLD 01FD-3C91-1352-ADE1
 /// @file
 /// Host tests of the longest time an installation may take: what the
 /// installer does with the slot when it runs out.
@@ -157,6 +157,27 @@ TEST(InstallDeadline, PutsTheOldImageBackAfterTheLastTryWithItsOwnTime)
 
     EXPECT_EQ(trial.installer.stage(), InstallStage::Failed);
     EXPECT_TRUE(trial.radio.flash.holds(oldRecoveryImage()));
+}
+
+/// The tries are over because of the time: the end says so.
+// uses-cert: stamp GOLD 13DE-CF55-1AE4-D305
+TEST(InstallDeadline, NamesTheDeadlineOnceTheOldImageIsBack)
+{
+    Trial trial;
+    trial.leaveOneTry();
+    trial.reach(InstallStage::Writing);
+    trial.expire();
+    trial.reach(InstallStage::Restoring);
+
+    std::optional<InstallRefusal> ended;
+    for (std::size_t made = 0; made < kTickLimit && !ended; ++made) {
+        const auto moved = trial.installer.tick();
+        ended = moved ? std::nullopt : std::optional{moved.error()};
+    }
+
+    EXPECT_EQ(ended, InstallRefusal::Deadline);
+    EXPECT_EQ(trial.installer.stage(), InstallStage::Failed);
+    EXPECT_EQ(trial.radio.record.kept->stage, InstallStage::Failed);
 }
 
 // uses-cert: stamp GOLD 0644-F215-54B6-D5DC

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8652-6910-6118-A3BD
+// uses-cert: stamp-file GOLD AD3A-DCB1-E494-C3BC
 /// @file
 /// The moves of the installer.
 
@@ -131,7 +131,7 @@ void drop(std::optional<SlotImageWriter>& writer, const InstallerPorts& ports,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 90ED-E694-273E-849D
+// uses-cert: stamp GOLD FC63-6FE6-4369-0665
 RecoveryInstaller::RecoveryInstaller(const InstallerPorts& ports,
                                      const RecoveryEntry& entry) noexcept
     : ports_(ports), entry_(&entry), journal_(ports.record, entry.fileDigest()),
@@ -139,7 +139,7 @@ RecoveryInstaller::RecoveryInstaller(const InstallerPorts& ports,
 {
 }
 
-// uses-cert: stamp GOLD 1CC7-80BB-1320-4910
+// uses-cert: stamp GOLD E982-397A-A183-DA72
 std::expected<InstallStage, InstallRefusal> RecoveryInstaller::tick()
 {
     refusals_.move.reset();
@@ -154,7 +154,7 @@ std::expected<InstallStage, InstallRefusal> RecoveryInstaller::tick()
     return stage_;
 }
 
-// uses-cert: stamp GOLD 18A0-1D8A-A112-46E2
+// uses-cert: stamp GOLD B9B7-9281-3194-931E
 void RecoveryInstaller::move()
 {
     if (isResting(stage_)) {
@@ -180,7 +180,7 @@ void RecoveryInstaller::move()
     }
 }
 
-// uses-cert: stamp GOLD 204D-840F-DC9B-7787
+// uses-cert: stamp GOLD 9237-AA3E-15CD-D959
 void RecoveryInstaller::open()
 {
     if (timer_.waiting()) {
@@ -197,7 +197,7 @@ void RecoveryInstaller::open()
     stage_ = InstallStage::Fetching;
 }
 
-// uses-cert: stamp GOLD 0625-CBDE-D976-9309
+// uses-cert: stamp GOLD 32A0-4D8B-3994-A476
 void RecoveryInstaller::commit()
 {
     const auto counted =
@@ -220,13 +220,14 @@ void RecoveryInstaller::commit()
     stage_ = InstallStage::Erasing;
 }
 
-// uses-cert: stamp GOLD 26CC-960C-8BD2-6AD4
+// uses-cert: stamp GOLD 477B-EA4B-29D4-A4E1
 void RecoveryInstaller::write()
 {
     const auto moved = markedBeforeErase(journal_, stage_).and_then([this] {
         return writer_->step();
     });
     if (!moved) {
+        refusals_.restored = InstallRefusal::AttemptsExhausted;
         abandon(moved.error());
         return;
     }
@@ -235,7 +236,7 @@ void RecoveryInstaller::write()
 
 /// A failed write of a touched slot waits. After the last try, the old image
 /// goes back first, if this start still has it.
-// uses-cert: stamp GOLD C7A3-C42A-D4DE-6EFE
+// uses-cert: stamp GOLD CA2C-FCA3-D49B-033A
 void RecoveryInstaller::abandon(InstallRefusal refusal)
 {
     if (!journal_.touched()) {
@@ -253,8 +254,9 @@ void RecoveryInstaller::abandon(InstallRefusal refusal)
     stage_ = InstallStage::Restoring;
 }
 
-/// The old image read back: the slot is intact and the tries are over.
-// uses-cert: stamp GOLD 20D1-F5C2-E499-8C77
+/// The old image read back: the slot is intact and the tries are over. The
+/// end is that of exhausted tries, told with what spent the last one.
+// uses-cert: stamp GOLD 26ED-D5A1-0BB8-D9DC
 void RecoveryInstaller::restore()
 {
     const auto moved = writer_->step();
@@ -264,10 +266,13 @@ void RecoveryInstaller::restore()
     }
     if (*moved == InstallStage::Done) {
         halt(InstallRefusal::AttemptsExhausted);
+        if (refusals_.move == InstallRefusal::AttemptsExhausted) {
+            refusals_.move = refusals_.restored;
+        }
     }
 }
 
-// uses-cert: stamp GOLD D382-9FC0-0CCB-FEC3
+// uses-cert: stamp GOLD 5BB9-A44F-B3D4-3E3C
 void RecoveryInstaller::halt(InstallRefusal refusal)
 {
     const Rest rest = restAfter(refusal, journal_);
@@ -277,7 +282,7 @@ void RecoveryInstaller::halt(InstallRefusal refusal)
 }
 
 /// Goes on to the stage a move reached, or rests after its refusal.
-// uses-cert: stamp GOLD 8412-D304-6EB8-FFB3
+// uses-cert: stamp GOLD A5CF-0BC7-1609-74EA
 void RecoveryInstaller::settle(
     const std::expected<InstallStage, InstallRefusal>& moved)
 {
@@ -293,7 +298,7 @@ void RecoveryInstaller::settle(
 
 /// Time is up: what was under way ends as if its move had failed. A restore
 /// cut short is not started again here; the next try comes after the wait.
-// uses-cert: stamp GOLD 8345-2D3B-ACFB-AC7C
+// uses-cert: stamp GOLD A925-77CE-8B29-45A0
 void RecoveryInstaller::interrupt()
 {
     if (!writer_) {
@@ -306,6 +311,7 @@ void RecoveryInstaller::interrupt()
         halt(InstallRefusal::Deadline);
         return;
     }
+    refusals_.restored = InstallRefusal::Deadline;
     abandon(InstallRefusal::Deadline);
 }
 
