@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E1F9-288B-0F83-DFC1
+// uses-cert: stamp-file GOLD 4C65-42E5-50CC-EE4B
 /// @file
 /// Names and values of what the power chapter stores in NVS. Values only.
 #pragma once
@@ -24,5 +24,13 @@ constexpr std::uint8_t kStoredBatteryFitted = 1;
 
 /// Stored value of no battery.
 constexpr std::uint8_t kStoredNoBattery = 0;
+
+/// Lowest die temperature the sensor range must cover, in degrees Celsius:
+/// below the cold stop of temperature_constants.hpp with margin.
+constexpr int kDieRangeMin = -10;
+
+/// Highest die temperature the sensor range must cover, in degrees Celsius:
+/// above the hot stop of temperature_constants.hpp with margin.
+constexpr int kDieRangeMax = 80;
 
 }  // namespace power_shell

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4919-3748-FD41-994A
+// uses-cert: stamp-file GOLD 0EFF-0A10-4340-96E9
 /// @file
 /// The JSON of the last power report.
 #include "power/power_health.hpp"
@@ -28,7 +28,7 @@ constexpr auto kChargeWords =
 /// Words of ChargeHoldReason, in its order.
 constexpr auto kHoldWords = std::to_array<std::string_view>(
     {"none", "not_identified", "unsafe_session", "not_fitted", "fault",
-     "fault_cooling"});
+     "fault_cooling", "temperature", "full"});
 
 /// Words of GaugePresence, in its order.
 constexpr auto kGaugeWords =
@@ -62,13 +62,15 @@ std::string hexOf(ChargerByte byte)
 }
 
 /// The declaration, the charge and why it is held.
-// uses-cert: stamp GOLD 2FB3-73EF-904F-E243
+// uses-cert: stamp GOLD 87F6-D5C5-21D2-B19A
 void addCharge(boot::JsonObjectBuilder& json, const PowerReport& report)
 {
     json.addText("battery_fitted",
                  wordOf(kFittedWords, report.status.battery));
     json.addText("charge", wordOf(kChargeWords, report.charge.state));
     json.addText("hold_reason", wordOf(kHoldWords, report.charge.reason));
+    json.addNumber("reapplied", static_cast<std::uint64_t>(
+                                    report.charge.reapplied.value()));
 }
 
 /// The present faults and the input; null for what was not read.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 81EE-6175-4D66-CCD3
+// uses-cert: stamp-file GOLD B0CF-4218-1010-C154
 /// @file
 /// Status, error codes and texts of the boot endpoint answers.
 
@@ -46,6 +46,7 @@ constexpr auto kFailureTexts = std::to_array<FailureText>({
     {HttpStatus::Conflict, kErrorConsentNotReady, kMessageConsentNotReady},
     {HttpStatus::Conflict, kErrorAlreadyConfirmed, kMessageAlreadyConfirmed},
     {HttpStatus::BadRequest, kErrorBadConsent, kMessageBadConsent},
+    {HttpStatus::Conflict, kErrorBatteryLow, kMessageBatteryLow},
 });
 
 /// The status and texts of one failure.

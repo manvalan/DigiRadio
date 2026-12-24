@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1D65-D3DB-630A-E451
+// uses-cert: stamp-file GOLD 2D9F-B0B1-4F45-AED5
 /// @file
 /// Access to the registers of the BQ25896, with read back.
 #pragma once
@@ -23,10 +23,18 @@ enum class ChargerIdentity : std::uint8_t {
     OtherPart,
 };
 
+/// Whether a register holds the content of a field.
+enum class FieldMatch : std::uint8_t {
+    /// The bits of the field hold the content.
+    Same,
+    /// At least one bit of the field differs.
+    Differs,
+};
+
 /// Moves register bytes to and from the charger. A bus failure keeps its
 /// own error; a field that does not read back as written fails with Driver.
 /// Nothing is written until REG14 has named a BQ25896.
-// uses-cert: stamp GOLD 3A7A-223E-E32D-2BA9
+// uses-cert: stamp GOLD 2ED9-3B8E-B326-9650
 class Bq25896Io {
 public:
     /// Uses the bus without talking to the charger yet.
@@ -59,6 +67,11 @@ public:
 
     /// Ok when the register holds the field content.
     [[nodiscard]] platform::PlatformStatus verify(const FieldWrite& field);
+
+    /// Reads the register and says whether it holds the field content; a
+    /// failed read is its error. It writes nothing.
+    [[nodiscard]] platform::PlatformResult<FieldMatch> compare(
+        const FieldWrite& field);
 
 private:
     platform::II2cBus& bus_;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3F5F-7F1C-E32B-87C2
+// uses-cert: stamp-file GOLD 18A6-17B1-40DE-3505
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -85,6 +85,8 @@
 #include "boot_shell/safe_wifi_credentials.hpp"
 #include "boot_shell/wifi_station.hpp"
 #include "platform_side.hpp"
+#include "maintenance_stores.hpp"
+#include "roaming_side.hpp"
 #include "setup_ap/ap_state_cell.hpp"
 #include "setup_ap_wiring.hpp"
 #include "core/monotonic_clock.hpp"
@@ -188,50 +190,6 @@ struct Link {
     boot_shell::IdfTaskApi& tasks;
 };
 
-/// Roaming between the nodes of the network: the update state that it reads,
-/// the service and what the Wi-Fi task runs.
-// uses-cert: stamp GOLD CF57-7BD1-DCEF-C08F
-struct Roaming {
-    /// Builds the roaming over the radio seams, the station and the sink of
-    /// the firmware image.
-    Roaming(RadioSeams& radio, boot_shell::WifiStation& station,
-            boot::IOtaSink& sink);
-
-    /// Tells whether an update is being received: wraps the sink.
-    boot::OtaActivitySink update;
-    /// Roaming interface of the core over the seam.
-    boot_shell::EspWifiRoaming radio;
-    /// Wi-Fi status: written by the Wi-Fi task, read by the health card.
-    boot::WifiStatusCell status;
-    /// Looks at the signal and moves to a better node.
-    boot::RoamingService service;
-    /// The service, at most once in every roaming poll period.
-    boot::ThrottledPeriodic poll;
-    /// What the Wi-Fi task runs: the station, then the throttled service.
-    boot::PeriodicPair loop;
-};
-
-// uses-cert: stamp GOLD 4285-8D69-604C-1C2C
-struct MaintenanceStores {
-    /// Builds the stores over the NVS seam; the safe credentials are the
-    /// fallback of the production ones.
-    MaintenanceStores(StorageSeams& storage,
-                      const boot::IWifiCredentialSource& safe);
-
-    /// Record and access point secret of the password of the board.
-    BoardPasswordStores password;
-    /// Blobs of the production Wi-Fi namespace.
-    boot_shell::NvsBlobStore wifiBlobs;
-    /// Production Wi-Fi credentials; the safe namespace is never written.
-    boot_shell::NvsWifiProdStore wifi;
-    /// Number of the last save, from the BLE task to the Wi-Fi task.
-    boot::CredentialRevisionCell revisions;
-    /// What wifi-set writes through: saves, then announces.
-    boot::AnnouncingCredentialSink sink{wifi, revisions};
-    /// Credentials the boot uses: the production ones first, then the safe.
-    boot::FallbackCredentialSource credentials;
-};
-
 // uses-cert: stamp GOLD D6C0-F9FE-EF0B-D97C
 struct MaintenanceCrypto {
     /// Builds the ESP-IDF crypto, hashing and random pieces.
@@ -332,7 +290,7 @@ struct Bluetooth {
 
 /// HTTP side: the bridge the health route reads through, the three endpoints
 /// and the server that serves them.
-// uses-cert: stamp GOLD E01C-A1E9-5FDB-BE47
+// uses-cert: stamp GOLD 495D-40D2-BE16-39E0
 struct Web {
     /// Builds the endpoints and the server over the radio seams and the
     /// foundations: persistence, the roaming whose update state wraps the

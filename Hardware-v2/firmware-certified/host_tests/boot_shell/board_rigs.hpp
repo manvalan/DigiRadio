@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 05C6-4A71-A6E3-2B25
+// uses-cert: stamp-file GOLD DD79-7828-FE57-EAF3
 /// @file
 /// Groups of fakes and real boot-shell classes that the host tests of the
 /// board wire together. Each group keeps its members in dependency order.
@@ -6,6 +6,7 @@
 
 #include <cstdint>
 
+#include "../boot_core/fake_update_power.hpp"
 #include "../boot_core/brownout_fakes.hpp"
 #include "../boot_core/fakes.hpp"
 #include "../boot_core/fakes_io.hpp"
@@ -40,7 +41,7 @@ struct RouteFakes {
 
 /// Server side of the board: the HTTP server with its three routes, over the
 /// OTA seam and the slot table of the fixture.
-// uses-cert: stamp GOLD FB67-D6A2-C10A-6A1E
+// uses-cert: stamp GOLD 9687-61B0-2309-FCA8
 class ServerRig {
 public:
     /// Builds the upload path over the given OTA seam and slot table.
@@ -54,7 +55,9 @@ public:
     FakeBootControl control;
     /// Real sink writing through the OTA seam.
     boot_shell::IdfOtaSink sink;
-    /// Real upload endpoint over the slot table, sink and control.
+    /// Power for an update: always enough here.
+    fakes::FakeUpdatePower power;
+    /// Real upload endpoint over the slot table, sink, control and power.
     boot::OtaEndpoint upload;
     /// Real HTTP server with the three boot routes.
     boot_shell::HttpServer server;

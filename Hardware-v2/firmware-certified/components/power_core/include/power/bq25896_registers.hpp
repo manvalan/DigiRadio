@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C652-4D0C-B633-E8AC
+// uses-cert: stamp-file GOLD 2913-B947-C271-37D7
 /// @file
 /// Register addresses, fields and safe values of the BQ25896 charger, from
 /// TI datasheet SLUSC76. This file holds values only, so that every number
@@ -95,6 +95,35 @@ constexpr ChargerByte kTimerFieldsMask{0x0F};
 /// WATCHDOG code that disables the timer (p.40).
 constexpr std::uint8_t kWatchdogDisabledCode = 0;
 
+// REG05, p.38: pre-charge and termination currents.
+/// Address of REG05 (p.38).
+constexpr ChargerRegister kRegChargeTermination{0x05};
+/// Position of IPRECHG[3:0] in REG05, bits 7..4 (p.38).
+constexpr std::uint8_t kPrechargeShift = 4;
+/// Bits of IPRECHG[3:0] in REG05 (p.38).
+constexpr ChargerByte kPrechargeMask{0xF0};
+/// Bits of ITERM[3:0] in REG05; the field starts at bit 0 (p.38).
+constexpr ChargerByte kTerminationMask{0x0F};
+/// IPRECHG and ITERM of code 0 (p.38).
+constexpr core::Current<core::mA> kTermCurrentBase{64};
+/// IPRECHG and ITERM of one code step (p.38).
+constexpr core::Current<core::mA> kTermCurrentStep{64};
+// REG07, p.40: the safety timer fields.
+/// EN_TIMER bit of REG07: set, the charge safety timer runs (p.40).
+constexpr ChargerByte kTimerEnableBit{0x08};
+/// Position of CHG_TIMER[1:0] in REG07, bits 2..1 (p.40).
+constexpr std::uint8_t kChargeTimerShift = 1;
+/// Bits of CHG_TIMER[1:0] in REG07 (p.40).
+constexpr ChargerByte kChargeTimerMask{0x06};
+/// CHG_TIMER code of 8 hours (p.40: 00 5 h, 01 8 h, 10 12 h, 11 20 h).
+constexpr std::uint8_t kChargeTimer8hCode = 1;
+// REG08, p.41: thermal regulation.
+/// Address of REG08 (p.41).
+constexpr ChargerRegister kRegThermalControl{0x08};
+/// Bits of TREG[1:0] in REG08; the field starts at bit 0 (p.41).
+constexpr ChargerByte kThermalLimitMask{0x03};
+/// TREG code of 80 degrees Celsius (p.41: 00 60, 01 80, 10 100, 11 120).
+constexpr std::uint8_t kThermalLimit80Code = 1;
 // REG0B, p.44: status.
 
 /// Address of REG0B (p.44).
@@ -108,6 +137,18 @@ constexpr ChargerByte kStatusFixedOneBit{0x02};
 /// PG_STAT bit of REG0B: the input source is good (p.44).
 constexpr ChargerByte kPowerGoodBit{0x04};
 
+/// Position of VBUS_STAT[2:0] in REG0B, bits 7..5 (p.44).
+constexpr std::uint8_t kInputSourceShift = 5;
+/// Bits of VBUS_STAT[2:0] in REG0B (p.44).
+constexpr ChargerByte kInputSourceMask{0xE0};
+/// VBUS_STAT code of no input (p.44).
+constexpr std::uint8_t kInputNoneCode = 0;
+/// VBUS_STAT code of a USB host, SDP (p.44).
+constexpr std::uint8_t kInputUsbHostCode = 1;
+/// VBUS_STAT code of an adapter, 3.25 A (p.44).
+constexpr std::uint8_t kInputAdapterCode = 2;
+/// VBUS_STAT code of OTG (p.44).
+constexpr std::uint8_t kInputOtgCode = 7;
 // REG0C, p.45: faults. The first read returns the latched, earlier state.
 
 /// Address of REG0C (p.45).
@@ -140,6 +181,8 @@ constexpr std::uint8_t kNtcHotCode = 6;
 
 /// Address of REG0E, BATV[6:0] below THERM_STAT (p.46).
 constexpr ChargerRegister kRegBatteryAdc{0x0E};
+/// THERM_STAT bit of REG0E: the chip is in thermal regulation (p.46).
+constexpr ChargerByte kThermalRegulationBit{0x80};
 /// Address of REG0F, SYSV[6:0] (p.47).
 constexpr ChargerRegister kRegSystemAdc{0x0F};
 /// Address of REG11, VBUSV[6:0] below VBUS_GD (p.48).
@@ -161,6 +204,13 @@ constexpr core::Voltage<core::mV> kAdcInputStep{100};
 /// ICHGR of one code step; code 0 is 0 mA (p.48).
 constexpr core::Current<core::mA> kAdcCurrentStep{50};
 
+// REG13, p.49: dynamic power management status.
+/// Address of REG13 (p.49).
+constexpr ChargerRegister kRegDpmStatus{0x13};
+/// VDPM_STAT bit of REG13: the input voltage limit acts (p.49).
+constexpr ChargerByte kVoltageDpmBit{0x80};
+/// IDPM_STAT bit of REG13: the input current limit acts (p.49).
+constexpr ChargerByte kCurrentDpmBit{0x40};
 // REG14, p.49: part information. Only ever read: bit 7 is REG_RST, which
 // resets every register, the charge current and the charge enable too.
 

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3D8C-8FFF-07CD-217E
+// uses-cert: stamp-file GOLD E05F-B81F-1715-5833
 /// @file
 /// Host tests of the charge enable that follows the declared battery.
 
@@ -11,6 +11,7 @@
 #include "power/charge_keeper.hpp"
 #include "power/power_constants.hpp"
 #include "power_chapter_test_constants.hpp"
+#include "battery_management_test_constants.hpp"
 #include "power_core_test_constants.hpp"
 #include "recording_i2c_bus.hpp"
 
@@ -37,12 +38,13 @@ std::optional<power::FaultReading> present(power::ChargerByte raw)
 }
 
 /// A keeper over a charger left as the start-up leaves it.
-// uses-cert: stamp GOLD BA0D-5987-351A-2C51
+// uses-cert: stamp GOLD 35A2-B18B-B646-2183
 struct KeeperRig {
-    // uses-cert: stamp GOLD F37A-3524-7894-2E90
+    // uses-cert: stamp GOLD 5029-7961-1F33-6EE2
     explicit KeeperRig(const platform::PlatformResult<power::StartupReport>&
                            boot = power::StartupReport{})
-        : keeper{{charger, fitment, power::ChargeSafety::fromBoot(boot)}}
+        : keeper{{charger, fitment, power::ChargeSafety::fromBoot(boot),
+                  *power::ChargeLimit::make(power::kMaxCharge)}}
     {
         (void)charger.configureSafeCharge(
             *power::ChargeLimit::make(power::kMaxCharge));
@@ -119,16 +121,36 @@ TEST(ChargeKeeper, StopsTheChargeWhenTheDeclarationIsWithdrawn)
     EXPECT_FALSE(rig.charging());
 }
 
-// uses-cert: stamp GOLD 6426-D6B5-6BF8-5723
-TEST(ChargeKeeper, NeverChargesAboveTheLimit)
+// uses-cert: stamp GOLD 19FA-D4BC-20CC-8CB0
+TEST(ChargeKeeper, WritesTheLimitAgainBeforeChargingAResetCharger)
 {
     KeeperRig rig;
     rig.bus.setByte(power::kRegChargeCurrent, power_test::kResetChargeByte);
     rig.bus.setByte(power::kRegPowerOnConfig, power_test::kResetConfigByte);
-    expectRefusal(rig, PlatformError::Driver);
+    const std::size_t before = rig.bus.writes().size();
+    rig.fitment.value = BatteryFitted::Yes;
+    ASSERT_TRUE(rig.keeper.tick(healthy(), kStart).has_value());
+    const power_test::RegisterWrite first = rig.bus.writes().at(before);
+    EXPECT_EQ(first.reg, power::kRegPowerOnConfig);
+    EXPECT_EQ(first.value & power_test::kExpectedChargeEnableBit, 0);
+    EXPECT_EQ(rig.bus.byteAt(power::kRegChargeCurrent),
+              power_test::kSafeChargeByte);
+    EXPECT_EQ(rig.keeper.decision().reapplied.value(), 1U);
+    EXPECT_TRUE(rig.charging());
 }
 
-// uses-cert: stamp GOLD C7AE-988A-AE7C-F458
+// uses-cert: stamp GOLD 0B3D-A633-D908-DB25
+TEST(ChargeKeeper, NeverChargesAResetChargerThatTakesNoWrites)
+{
+    KeeperRig rig;
+    rig.bus.setByte(power::kRegChargeCurrent, power_test::kResetChargeByte);
+    rig.bus.inject({.stuckWrite = power::kRegChargeCurrent});
+    expectRefusal(rig, PlatformError::Driver);
+    EXPECT_EQ(rig.keeper.decision().reason,
+              power::ChargeHoldReason::UnsafeSession);
+}
+
+// uses-cert: stamp GOLD 64AC-4F6A-0E58-6A73
 TEST(ChargeKeeper, ChargesAtTheLimitCodeAndRefusesTheNextOne)
 {
     KeeperRig rig;
@@ -139,7 +161,10 @@ TEST(ChargeKeeper, ChargesAtTheLimitCodeAndRefusesTheNextOne)
     ASSERT_TRUE(rig.charging());
     rig.bus.setByte(power::kRegChargeCurrent,
                     power_test::kAboveMaxChargeCode);
-    expectRefusal(rig, PlatformError::Driver);
+    ASSERT_TRUE(rig.keeper.tick(healthy(), kStart).has_value());
+    EXPECT_EQ(rig.bus.byteAt(power::kRegChargeCurrent) &
+                  power::kIchgMask.value(),
+              power_test::kExpectedMaxChargeCode);
 }
 
 // uses-cert: stamp GOLD 2212-A668-FDE4-19DE
@@ -156,12 +181,74 @@ TEST(ChargeKeeper, FindsTheChargeOffRightAfterAFailedStartUp)
     EXPECT_FALSE(rig.charging());
 }
 
-// uses-cert: stamp GOLD 3789-03EB-E6AE-063F
-TEST(ChargeKeeper, NeverChargesWithTheWatchdogRunning)
+// uses-cert: stamp GOLD D474-EFE9-E50C-ACE2
+TEST(ChargeKeeper, TurnsARunningWatchdogOffAgain)
 {
     KeeperRig rig;
     rig.bus.setByte(power::kRegTimerControl, power_test::kResetTimerByte);
-    expectRefusal(rig, PlatformError::Driver);
+    rig.fitment.value = BatteryFitted::Yes;
+    ASSERT_TRUE(rig.keeper.tick(healthy(), kStart).has_value());
+    EXPECT_EQ(rig.bus.byteAt(power::kRegTimerControl),
+              power_test::kSafeTimerByte);
+}
+
+// uses-cert: stamp GOLD C0D9-9B8A-90F8-F1BE
+TEST(ChargeKeeper, AnExpiredWatchdogWritesTheConfigurationAgain)
+{
+    KeeperRig rig;
+    rig.fitment.value = BatteryFitted::Yes;
+    const power::FaultReading expired{
+        power::FaultSet{power::ChargerByte{power_test::kWatchdogFaultByte}},
+        power::FaultSet{}};
+    ASSERT_TRUE(rig.keeper.tick(expired, kStart).has_value());
+    EXPECT_EQ(rig.keeper.decision().reapplied.value(), 1U);
+}
+
+// uses-cert: stamp GOLD 16F2-3EC4-9DC4-2CDA
+TEST(ChargeKeeper, RetriesAFailedStartUpOnlyAfterTheWait)
+{
+    KeeperRig rig{std::unexpected(PlatformError::Busy)};
+    rig.fitment.value = BatteryFitted::Yes;
+    ASSERT_FALSE(rig.keeper.tick(healthy(), kStart).has_value());
+    const auto almost = kStart + power::kSafetyRetry -
+        core::Delay<core::ms>{1};
+    ASSERT_FALSE(rig.keeper.tick(healthy(), almost).has_value());
+    EXPECT_EQ(rig.keeper.decision().reapplied.value(), 0U);
+    ASSERT_TRUE(
+        rig.keeper.tick(healthy(), kStart + power::kSafetyRetry).has_value());
+    EXPECT_EQ(rig.keeper.decision().reapplied.value(), 1U);
+    EXPECT_TRUE(rig.charging());
+}
+
+// uses-cert: stamp GOLD 590A-6303-92C5-3390
+TEST(ChargeKeeper, TemperatureOutOfTheWindowHoldsTheChargeOnly)
+{
+    KeeperRig rig;
+    rig.fitment.value = BatteryFitted::Yes;
+    rig.keeper.noteTemperature(
+        {.verdict = power::TemperatureVerdict::TooHot});
+    ASSERT_TRUE(rig.keeper.tick(healthy(), kStart).has_value());
+    EXPECT_FALSE(rig.charging());
+    EXPECT_EQ(rig.keeper.decision().reason,
+              power::ChargeHoldReason::Temperature);
+    rig.keeper.noteTemperature({});
+    ASSERT_TRUE(rig.keeper.tick(healthy(), kStart).has_value());
+    EXPECT_TRUE(rig.charging());
+}
+
+// uses-cert: stamp GOLD 7F90-47CC-B399-5887
+TEST(ChargeKeeper, AFullCellHoldsTheChargeUntilItDropsBelowTheResume)
+{
+    KeeperRig rig;
+    rig.fitment.value = BatteryFitted::Yes;
+    rig.keeper.noteCharge(power::StateOfCharge{power_test::kStopCharge});
+    ASSERT_TRUE(rig.keeper.tick(healthy(), kStart).has_value());
+    EXPECT_FALSE(rig.charging());
+    EXPECT_EQ(rig.keeper.decision().reason, power::ChargeHoldReason::Full);
+    rig.keeper.noteCharge(
+        power::StateOfCharge{power_test::kBelowResumeCharge});
+    ASSERT_TRUE(rig.keeper.tick(healthy(), kStart).has_value());
+    EXPECT_TRUE(rig.charging());
 }
 
 // uses-cert: stamp GOLD 1F37-811C-92ED-DF22

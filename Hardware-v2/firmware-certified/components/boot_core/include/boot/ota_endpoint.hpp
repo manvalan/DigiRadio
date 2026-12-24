@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3C03-D297-00CB-A3EE
+// uses-cert: stamp-file GOLD 272D-AFCE-5F3F-FFA2
 /// @file
 /// Endpoint that receives a firmware image and boots it from the other slot.
 #pragma once
@@ -15,6 +15,7 @@
 #include "boot/ota_sink.hpp"
 #include "boot/slot_info.hpp"
 #include "boot/slot_table.hpp"
+#include "boot/update_power.hpp"
 
 namespace boot {
 
@@ -22,16 +23,19 @@ namespace boot {
 /// neither running nor safe. The write is checked twice, once when the slot
 /// is chosen and once right before the first byte, so a changed table can
 /// never send bytes into the safe image.
-// uses-cert: stamp GOLD ABD5-5B4E-CE2A-3E92
+// uses-cert: stamp GOLD 7433-156C-E144-79A3
 class OtaEndpoint {
 public:
-    /// Binds the endpoint to the slot table, the sink and the boot control.
-    OtaEndpoint(ISlotTable& slots, IOtaSink& sink,
-                IBootControl& control) noexcept;
+    /// Binds the endpoint to the slot table, the sink, the boot control and
+    /// the power an update needs; all outlive it.
+    OtaEndpoint(ISlotTable& slots, IOtaSink& sink, IBootControl& control,
+                const IUpdatePower& power) noexcept;
 
     /// Stores the body as the new image and boots it; answers the request.
     /// With a restart pending the answer is a conflict and nothing is
-    /// written: the slot just activated must stay as it is.
+    /// written: the slot just activated must stay as it is. On a low
+    /// battery the answer is a conflict too: an update cut short by a flat
+    /// cell would leave half an image.
     [[nodiscard]] HttpResponse upload(IBodyReader& body);
 
 private:
@@ -51,6 +55,7 @@ private:
     ISlotTable& slots_;
     IOtaSink& sink_;
     IBootControl& control_;
+    const IUpdatePower& power_;
 };
 
 }  // namespace boot
