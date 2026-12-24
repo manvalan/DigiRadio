@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B1C8-042F-3EDD-DF0D
+// uses-cert: stamp-file GOLD 269E-2C03-4628-AC1F
 // Every address, limit, time and offset of the update page: no code here.
 "use strict";
 {
@@ -17,6 +17,11 @@
     safeApPassword: "digiradio",
     // What the network is called when the radio did not say its name.
     safeApPrefix: "DigiRadio-SAFE",
+    // What /api/health says of a radio without its recovery image: the slot
+    // is empty, or its installation is being tried again, or the old safe
+    // is being written again and no slot is sure.
+    recoveryEmptySlot: "empty",
+    recoveryBusyStages: Object.freeze(["retrying", "restoring"]),
   });
 
   DR.limits = Object.freeze({

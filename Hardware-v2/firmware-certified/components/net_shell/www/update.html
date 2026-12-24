@@ -59,6 +59,11 @@
     safeApPassword: "digiradio",
     // What the network is called when the radio did not say its name.
     safeApPrefix: "DigiRadio-SAFE",
+    // What /api/health says of a radio without its recovery image: the slot
+    // is empty, or its installation is being tried again, or the old safe
+    // is being written again and no slot is sure.
+    recoveryEmptySlot: "empty",
+    recoveryBusyStages: Object.freeze(["retrying", "restoring"]),
   });
 
   DR.limits = Object.freeze({
@@ -689,6 +694,24 @@
       }
     }
 
+    // Whether the radio can be brought back if the update goes wrong: false
+    // when /api/health says the recovery slot is empty, or its installation
+    // is being retried or the old safe is being written again. A radio
+    // whose card has no such member, or that does
+    // not answer, is not refused here: its other steps decide.
+    async hasRecovery() {
+      try {
+        const reply = await this.send("/api/health", {});
+        const health = reply.status === DR.http.ok &&
+          DR.parseJson(reply.bytes);
+        const recovery = (health && health.recovery) || {};
+        return recovery.slot !== DR.config.recoveryEmptySlot &&
+          !DR.config.recoveryBusyStages.includes(recovery.stage);
+      } catch (error) {
+        return true;
+      }
+    }
+
     // True when the safe image on the page's own address stored the image.
     // Same origin: the answer can be read and no CORS is needed.
     async deliver(image) {
@@ -903,6 +926,8 @@
     trialText,
     silentRadio,
     notCopied,
+    noRecovery: "Recupero assente: aggiornamento non disponibile. La " +
+      "radio non ha ancora la sua immagine di recupero; riprova più tardi.",
     unheard: () => failed(silentRadio, true),
     notFound: (name) => joinAp("Non trovo la radio. Controlla che il " +
       `telefono sia collegato al${network(name)}, poi premi Continua.`),
@@ -1185,7 +1210,8 @@
         return { status: "redirect", url: `${origin}/update` };
       }
       return this.settle(running) ||
-        this.consider(running, await this.site.manifest());
+        this.consider(running, await this.site.manifest(),
+          await this.delivery.radio.hasRecovery());
     }
 
     // A radio that is not in production now: an update this phone started
@@ -1217,8 +1243,11 @@
       return null;
     }
 
-    consider(running, manifest) {
-      const reason = reasonToStop(manifest, running);
+    // Offers the release, unless it is not newer or the radio could not be
+    // brought back without its recovery image.
+    consider(running, manifest, recoverable = true) {
+      const reason = reasonToStop(manifest, running) ||
+        (recoverable ? null : DR.messages.noRecovery);
       this.offer = reason ? null : { running, manifest };
       return reason ? { status: "stop", running, manifest,
         message: stopMessage(reason, manifest, running) } :
