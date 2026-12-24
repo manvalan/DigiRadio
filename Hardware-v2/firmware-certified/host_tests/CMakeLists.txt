@@ -4388,3 +4388,41 @@ add_executable(install_cut_tests recovery_core/install_cut_tests.cpp)
 target_link_libraries(install_cut_tests PRIVATE recovery_core
   GTest::gtest_main)
 add_test(NAME install_cut_tests COMMAND install_cut_tests)
+
+# ---- board side of the recovery installer ----
+add_library(recovery_shell
+  ../components/recovery_shell/src/esp_sha256.cpp
+  ../components/recovery_shell/src/idf_slot_flash.cpp
+  ../components/recovery_shell/src/psram_image.cpp
+  ../components/recovery_shell/src/https_image_fetch.cpp
+  ../components/recovery_shell/src/slot_claim.cpp
+  ../components/recovery_shell/src/claiming_ota_sink.cpp
+  ../components/recovery_shell/src/install_lock.cpp
+  ../components/recovery_shell/src/nvs_install_record.cpp)
+target_include_directories(recovery_shell PUBLIC
+  ../components/recovery_shell/include)
+target_link_libraries(recovery_shell PUBLIC recovery_core boot_shell_logic
+  platform_core)
+
+add_executable(idf_slot_flash_tests
+  recovery_shell/idf_slot_flash_tests.cpp)
+target_link_libraries(idf_slot_flash_tests PRIVATE recovery_shell
+  boot_shell_fakes GTest::gtest_main)
+add_test(NAME idf_slot_flash_tests COMMAND idf_slot_flash_tests)
+
+add_executable(image_fetch_tests recovery_shell/image_fetch_tests.cpp)
+target_link_libraries(image_fetch_tests PRIVATE recovery_shell
+  boot_shell_fakes net_api GTest::gtest_main)
+add_test(NAME image_fetch_tests COMMAND image_fetch_tests)
+
+add_executable(slot_claim_tests recovery_shell/slot_claim_tests.cpp)
+target_include_directories(slot_claim_tests PRIVATE platform_core power_core)
+target_link_libraries(slot_claim_tests PRIVATE recovery_shell
+  GTest::gtest_main)
+add_test(NAME slot_claim_tests COMMAND slot_claim_tests)
+
+add_executable(install_record_tests
+  recovery_shell/install_record_tests.cpp)
+target_link_libraries(install_record_tests PRIVATE recovery_shell
+  boot_shell_fakes GTest::gtest_main)
+add_test(NAME install_record_tests COMMAND install_record_tests)

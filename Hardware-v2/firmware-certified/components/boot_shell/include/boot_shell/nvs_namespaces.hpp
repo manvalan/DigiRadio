@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 10EA-08C3-75B9-639E
+// uses-cert: stamp-file GOLD 4840-67C7-ECBA-1CAC
 /// @file
 /// The NVS namespaces the production may write. The namespace of the safe
 /// firmware is never in this list: the production only reads it.
@@ -31,11 +31,14 @@ constexpr char kRadioNamespace[] = "dr_radio";
 /// NVS namespace of the Bluetooth output (the saved speaker).
 constexpr char kBluetoothNamespace[] = "dr_bt";
 
+/// NVS namespace of the record of the installer of the recovery image.
+constexpr char kRecoveryInstallNamespace[] = "recovery_inst";
+
 /// The namespaces the production writes and erases keys of.
 constexpr auto kProductionNamespaces = std::to_array<std::string_view>(
     {kBootGuardNamespace, kWifiProdNamespace, kBleMaintNamespace,
      kServicesNamespace, kPlatformNamespace, kRadioNamespace,
-     kBluetoothNamespace, kBoardApNamespace});
+     kBluetoothNamespace, kBoardApNamespace, kRecoveryInstallNamespace});
 
 /// True for the namespaces the production writes and erases keys of.
 // uses-cert: stamp GOLD 28A5-5691-AD51-6109
@@ -53,6 +56,9 @@ static_assert(std::string_view(kRadioNamespace) !=
 static_assert(std::string_view(kBluetoothNamespace) !=
                   std::string_view(boot::kSafeWifiNamespace),
               "the Bluetooth must not share the safe Wi-Fi namespace");
+static_assert(std::string_view(kRecoveryInstallNamespace) !=
+                  std::string_view(boot::kSafeWifiNamespace),
+              "the installer must not share the safe Wi-Fi namespace");
 static_assert(std::string_view(kServicesNamespace) !=
                   std::string_view(boot::kSafeWifiNamespace),
               "the services must not share the safe Wi-Fi namespace");
