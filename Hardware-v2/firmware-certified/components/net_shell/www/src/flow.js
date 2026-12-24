@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AF8E-F050-AE06-9463
+// uses-cert: stamp-file GOLD E099-B211-0936-3FF0
 // The steps of an update, without the screen. Every dependency is given to
 // the constructor: fetch, sleep(ms) and now().
 "use strict";
@@ -33,10 +33,9 @@
   }
 
   // What to say when there is nothing to install.
-  // uses-cert: stamp GOLD C48F-4C67-F81A-2C4F
+  // uses-cert: stamp GOLD 6277-7C0A-0061-EECB
   function stopMessage(reason, manifest, running) {
-    const onTrial = running.trial && manifest.version === running.version &&
-      reason !== DR.messages.noRecovery;
+    const onTrial = running.trial && manifest.version === running.version;
     return onTrial ? `${reason} ${DR.messages.trialText(running)}` : reason;
   }
 
@@ -58,7 +57,7 @@
     // { status: "updated", message } after an update this phone started,
     // { status: "resumable" } while it is still in the safe image, or
     // { status: "available", running, manifest, note }.
-    // uses-cert: stamp GOLD 50DB-BBA1-868F-9668
+    // uses-cert: stamp GOLD EC19-782A-FD20-5772
     async start({ hostname, port }) {
       const answer = await this.delivery.radio.probe();
       if (answer.kind !== "production") {
@@ -70,7 +69,8 @@
       if (!isAddress(hostname) && origin) {
         return { status: "redirect", url: `${origin}/update` };
       }
-      return this.settle(running) || this.judge(running);
+      return this.settle(running) ||
+        this.consider(running, await this.site.manifest());
     }
 
     // A radio that is not in production now: an update this phone started
@@ -104,18 +104,9 @@
       return null;
     }
 
-    // Without a recovery image nothing is installed, whatever the site has.
-    // uses-cert: stamp GOLD B2C1-0A83-CA58-72F0
-    async judge(running) {
-      const manifest = await this.site.manifest();
-      const held = await this.delivery.radio.recoveryMissing();
-      const reason = held ? DR.messages.noRecovery :
-        reasonToStop(manifest, running);
-      return this.consider(running, manifest, reason);
-    }
-
-    // uses-cert: stamp GOLD 2172-3A23-A11A-01FF
-    consider(running, manifest, reason) {
+    // uses-cert: stamp GOLD 3956-EB05-BDE2-510E
+    consider(running, manifest) {
+      const reason = reasonToStop(manifest, running);
       this.offer = reason ? null : { running, manifest };
       return reason ? { status: "stop", running, manifest,
         message: stopMessage(reason, manifest, running) } :

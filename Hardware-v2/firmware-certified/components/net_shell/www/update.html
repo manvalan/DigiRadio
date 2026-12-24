@@ -647,12 +647,6 @@
     return info && info.board === DR.config.board ? info : null;
   }
 
-  // Whether the "recovery" of the health card says that there is no recovery
-  // image: the slot is empty, or the installer has still to fill it.
-  const missingIn = (recovery) => Boolean(recovery) &&
-    (recovery.slot === "empty" ||
-      ["retrying", "restoring"].includes(recovery.stage));
-
   class Radio {
     constructor(fetchImpl) {
       this.fetch = fetchImpl;
@@ -674,19 +668,6 @@
         return infoOf(reply);
       } catch (error) {
         return null;
-      }
-    }
-
-    // True when the radio says its recovery image is missing. A radio that
-    // does not say is not held back.
-    async recoveryMissing() {
-      try {
-        const reply = await this.send("/api/health", {});
-        const health = reply.status === DR.http.ok &&
-          DR.parseJson(reply.bytes);
-        return missingIn(health && health.recovery);
-      } catch (error) {
-        return false;
       }
     }
 
@@ -918,7 +899,6 @@
       false),
     error: () => failed("La radio ha risposto con un errore. Riprova.",
       true),
-    noRecovery: "recupero assente: aggiornamento non disponibile",
     sent: "Fatto. Ricollega il telefono alla rete di casa.",
     // The phases of the one tap, one sentence each.
     downloading: "Scarico e controllo l'aggiornamento…",
@@ -1160,8 +1140,7 @@
 
   // What to say when there is nothing to install.
   function stopMessage(reason, manifest, running) {
-    const onTrial = running.trial && manifest.version === running.version &&
-      reason !== DR.messages.noRecovery;
+    const onTrial = running.trial && manifest.version === running.version;
     return onTrial ? `${reason} ${DR.messages.trialText(running)}` : reason;
   }
 
@@ -1193,7 +1172,8 @@
       if (!isAddress(hostname) && origin) {
         return { status: "redirect", url: `${origin}/update` };
       }
-      return this.settle(running) || this.judge(running);
+      return this.settle(running) ||
+        this.consider(running, await this.site.manifest());
     }
 
     // A radio that is not in production now: an update this phone started
@@ -1225,16 +1205,8 @@
       return null;
     }
 
-    // Without a recovery image nothing is installed, whatever the site has.
-    async judge(running) {
-      const manifest = await this.site.manifest();
-      const held = await this.delivery.radio.recoveryMissing();
-      const reason = held ? DR.messages.noRecovery :
-        reasonToStop(manifest, running);
-      return this.consider(running, manifest, reason);
-    }
-
-    consider(running, manifest, reason) {
+    consider(running, manifest) {
+      const reason = reasonToStop(manifest, running);
       this.offer = reason ? null : { running, manifest };
       return reason ? { status: "stop", running, manifest,
         message: stopMessage(reason, manifest, running) } :

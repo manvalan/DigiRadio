@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A560-8699-9BEB-DD0E
+// uses-cert: stamp-file GOLD F0F3-BEDC-D65E-4168
 // The served file: built from its sources, self-contained.
 "use strict";
 const test = require("node:test");
@@ -280,56 +280,3 @@ test("the screen: what stays after each result", () => {
   assert.strictEqual(shown({ status: "failed", retry: false }), "");
   assert.strictEqual(shown({ status: "updated" }), "");
 });
-
-const noRecovery = "recupero assente: aggiornamento non disponibile";
-
-// The offer as the page opens it, with this "recovery" in the health card.
-// uses-cert: stamp GOLD CEE1-EBE9-ED94-A7E1
-async function openWithRecovery(recovery) {
-  const world = new FakeWorld();
-  world.recovery = recovery;
-  return { world, page: await open(world) };
-}
-
-for (const recovery of [{ stage: "idle", slot: "empty" },
-  { stage: "retrying", slot: "unknown" },
-  { stage: "restoring", slot: "unknown" },
-  { stage: "failed", slot: "empty" }]) {
-  test(`the screen: no recovery, no update (${recovery.stage})`,
-    // uses-cert: stamp GOLD 3D39-441C-C4AC-7F6F
-    async () => {
-      const { world, page } = await openWithRecovery(recovery);
-      assert.strictEqual(page.at("status").textContent, noRecovery);
-      for (const id of ["install", "resume", "save", "warning"]) {
-        assert.strictEqual(page.at(id).hidden, true, id);
-      }
-      assert.match(page.at("offer").textContent, /v1\.3\.0/);
-      assert.strictEqual(world.posts("/api/recovery/safe").length, 0);
-    });
-}
-
-for (const recovery of [{ stage: "done", slot: "safe" },
-  { stage: "idle", slot: "unknown" }, undefined]) {
-  test(`the screen: the update stays offered (${recovery?.stage})`,
-    // uses-cert: stamp GOLD 08CA-9D7D-5D50-DC20
-    async () => {
-      const { page } = await openWithRecovery(recovery);
-      assert.strictEqual(page.at("install").hidden, false);
-    });
-}
-
-test("the screen: a radio without a health card keeps the offer",
-  // uses-cert: stamp GOLD CE7A-E79D-3181-BA20
-  async () => {
-    const world = new FakeWorld();
-    const answer = world.production.bind(world);
-    // uses-cert: stamp GOLD AEDC-01EE-2281-FAB5
-    world.production = (method, path) => {
-      if (path === "/api/health") {
-        throw new TypeError("network error");
-      }
-      return answer(method, path);
-    };
-    const page = await open(world);
-    assert.strictEqual(page.at("install").hidden, false);
-  });

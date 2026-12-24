@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BB14-404E-1426-10B7
+// uses-cert: stamp-file GOLD 62FD-BFB2-6F6D-6F81
 // A fake radio, site and phone behind one fetch, on a fake clock. The
 // phone is on one network at a time: "home" or the safe image's "safeAp".
 // The safe image joins the home network on the radio's address unless
@@ -17,10 +17,6 @@ const json = (value, status = 200) =>
 const opaque = () => ({ type: "opaque", status: 0, body: null });
 // uses-cert: stamp GOLD 8898-3C4B-442A-EC31
 const unreachable = () => new TypeError("network error");
-
-// The "recovery" of a health card with nothing to say.
-const healthy = Object.freeze({ safe_return: "ok", brownout_count: 0,
-  stage: "done", last: null, slot: "safe" });
 
 // A localStorage that keeps its items in a Map.
 class FakeStorage {
@@ -46,11 +42,11 @@ class FakeStorage {
 }
 
 class FakeWorld {
-  // uses-cert: stamp GOLD F1E2-2D9A-A98C-47C3
+  // uses-cert: stamp GOLD EE96-75D6-6181-E932
   constructor({ image = makeImage(), manifest, running = "v1.2.0" } = {}) {
     Object.assign(this, { image, version: running, mode: "production",
       phone: "home", time: 0, pending: [], log: [], safeAtHome: true,
-      safeBootMs: 10000, storage: new FakeStorage(), recovery: healthy });
+      safeBootMs: 10000, storage: new FakeStorage() });
     this.manifest = manifest || makeManifest(image);
     // uses-cert: stamp GOLD A1C6-840F-4A2A-ECEA
     this.safeAnswer = () => {
@@ -114,7 +110,7 @@ class FakeWorld {
       : this.atHome(method, url.replace(home, ""), options);
   }
 
-  // uses-cert: stamp GOLD B1B7-1709-AA23-6A67
+  // uses-cert: stamp GOLD 1E44-F3BB-875D-7115
   production(method, path) {
     if (this.mode !== "production") {
       throw unreachable();
@@ -122,10 +118,8 @@ class FakeWorld {
     if (method === "POST" && path === "/api/recovery/safe") {
       return this.safeAnswer();
     }
-    const cards = { "/api/system/version": this.info(),
-      "/api/health": { slot: 0, recovery: this.recovery } };
-    if (method === "GET" && Object.hasOwn(cards, path)) {
-      return json(cards[path]);
+    if (method === "GET" && path === "/api/system/version") {
+      return json(this.info());
     }
     return new Response("Nothing matches the given URI", { status: 404 });
   }
