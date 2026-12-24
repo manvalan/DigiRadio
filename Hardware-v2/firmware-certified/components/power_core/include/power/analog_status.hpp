@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 22FE-33E9-8BFD-C3D7
+// uses-cert: stamp-file GOLD 565A-BBC8-F727-2507
 /// @file
 /// What the analog domain control reports, and its names for health.
 #pragma once
@@ -33,6 +33,8 @@ enum class Refusal : std::uint8_t {
     PresetSpent,
     /// The battery is critical and there is no input.
     BatteryCritical,
+    /// The board is about to reboot.
+    RestartPending,
 };
 
 /// Who asked for the last power-on.
@@ -56,7 +58,7 @@ enum class AutoPreference : std::uint8_t {
 };
 
 /// What health reports about the analog domain.
-// uses-cert: stamp GOLD C6C3-B2EC-4851-5F90
+// uses-cert: stamp GOLD D490-0F04-360B-1474
 struct AnalogStatus {
     /// Power of the domain now.
     AnalogState state;
@@ -86,6 +88,8 @@ constexpr char kRefusalPinText[] = "pin_error";
 constexpr char kRefusalPresetText[] = "preset_spent";
 /// Name of Refusal::BatteryCritical.
 constexpr char kRefusalBatteryText[] = "battery_critical";
+/// Name of Refusal::RestartPending.
+constexpr char kRefusalRestartText[] = "restart_pending";
 
 /// Name of PowerOrigin::None.
 constexpr char kOriginNoneText[] = "none";
@@ -125,31 +129,32 @@ constexpr std::array kRefusalTexts{
     static_cast<const char*>(kRefusalOtaText),
     static_cast<const char*>(kRefusalPinText),
     static_cast<const char*>(kRefusalPresetText),
-    static_cast<const char*>(kRefusalBatteryText)};
+    static_cast<const char*>(kRefusalBatteryText),
+    static_cast<const char*>(kRefusalRestartText)};
 
 /// Name of the state, as health reports it.
-// uses-cert: stamp GOLD B471-BE68-93D4-DC7C
+// uses-cert: stamp GOLD 51F6-F560-2284-2D91
 [[nodiscard]] constexpr const char* textOf(AnalogState state) noexcept
 {
     return kAnalogStateTexts[static_cast<std::size_t>(state)];
 }
 
 /// Name of the refusal, as health reports it.
-// uses-cert: stamp GOLD CEE2-B0EF-9D63-1B86
+// uses-cert: stamp GOLD BE73-6461-A4C6-5113
 [[nodiscard]] constexpr const char* textOf(Refusal refusal) noexcept
 {
     return kRefusalTexts[static_cast<std::size_t>(refusal)];
 }
 
 /// Name of the origin, as health reports it.
-// uses-cert: stamp GOLD 20D8-A7C2-AAC4-1790
+// uses-cert: stamp GOLD 858E-1A73-96A3-C2A0
 [[nodiscard]] constexpr const char* textOf(PowerOrigin origin) noexcept
 {
     return kPowerOriginTexts[static_cast<std::size_t>(origin)];
 }
 
 /// Name of the preference, as health reports it.
-// uses-cert: stamp GOLD E933-7BB2-6D5F-CE97
+// uses-cert: stamp GOLD 4813-8667-1443-EBA7
 [[nodiscard]] constexpr const char* textOf(AutoPreference preference) noexcept
 {
     return kAutoPreferenceTexts[static_cast<std::size_t>(preference)];

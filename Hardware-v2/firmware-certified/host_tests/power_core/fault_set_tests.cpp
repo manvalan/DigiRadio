@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A64A-92CE-641B-DDB3
+// uses-cert: stamp-file GOLD 4FEB-2770-B388-FC9A
 /// @file
 /// Host tests of the fault names of REG0C.
 
@@ -15,7 +15,7 @@ using power::FaultState;
 
 }  // namespace
 
-// uses-cert: stamp GOLD 8831-39CB-8552-6BDD
+// uses-cert: stamp GOLD 9A30-70D6-391C-9CAC
 TEST(FaultSet, TheDefaultHoldsNoFault)
 {
     const FaultSet faults;
@@ -26,7 +26,7 @@ TEST(FaultSet, TheDefaultHoldsNoFault)
     EXPECT_EQ(faults.thermistor(), FaultState::Clear);
 }
 
-// uses-cert: stamp GOLD 6055-AF20-6B0D-8832
+// uses-cert: stamp GOLD B97A-9283-7022-B95F
 TEST(FaultSet, EveryNameReadsItsOwnBits)
 {
     EXPECT_EQ(FaultSet{power::kWatchdogFaultBit}.watchdog(),

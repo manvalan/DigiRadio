@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8C2E-07E7-E71E-0C90
+// uses-cert: stamp-file GOLD E650-CECB-F5F7-51E7
 /// @file
 /// Trial of the running image: the image state first, then the published
 /// window and checks.
@@ -11,7 +11,7 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD CE9E-3742-7DC0-2277
+// uses-cert: stamp GOLD 2F10-5189-BBB6-CC71
 TrialSnapshot trialSnapshot(const AnalogOnWindow& window,
                             const ConfirmProgress& progress,
                             core::Instant<core::ms> now)

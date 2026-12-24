@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 555B-BDB5-02FF-3D90
+// uses-cert: stamp-file GOLD 3EE3-8894-2261-35ED
 /// @file
 /// Numbers of the text conversions: character set codes, control codes and
 /// the layout of UTF-8.

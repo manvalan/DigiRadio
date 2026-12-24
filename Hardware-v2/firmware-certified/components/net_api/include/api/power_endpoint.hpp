@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DFFC-F907-F323-5D07
+// uses-cert: stamp-file GOLD 03B2-64BC-19F5-0284
 /// @file
 /// GET and POST /api/system/power: the soft standby.
 #pragma once
@@ -12,11 +12,11 @@ namespace api {
 /// Reads and changes the standby. GET and a successful POST answer
 /// {"state":…}; a change the device refuses is 500 dsp_failed, waking with
 /// the analog section off 503 analog_off. It creates no command token.
-// uses-cert: stamp GOLD 7B0D-7FD5-17F3-ED35
+// uses-cert: stamp GOLD 3911-9B50-FF2E-797C
 class PowerEndpoint final : public boot::IEndpoint {
 public:
     /// Serves the route over the port, which must outlive the endpoint.
-    // uses-cert: stamp GOLD 84D7-2C23-6495-21B2
+    // uses-cert: stamp GOLD 1900-266B-71FA-2E33
     PowerEndpoint(IStandbyControl& port, const ICommandGate& gate) noexcept
         : port_(port), gate_(gate)
     {

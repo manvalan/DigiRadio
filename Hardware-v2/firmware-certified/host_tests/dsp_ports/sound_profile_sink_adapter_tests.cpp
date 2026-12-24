@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1BCD-8F9F-FD1C-A385
+// uses-cert: stamp-file GOLD 8F19-1A47-5791-9E2B
 /// @file
 /// Host tests of the profile sink, against a published status and against
 /// the real DSP task.
@@ -40,14 +40,14 @@ static_assert(std::is_constructible_v<SoundProfileSinkAdapter,
     dsp::AudioMailbox&, const dsp::AudioSnapshot&>);
 
 /// The sink over a status the test publishes.
-// uses-cert: stamp GOLD 2281-1937-DB79-B9A4
+// uses-cert: stamp GOLD C354-E39D-6BEF-6B11
 struct SinkBench {
     /// Publishes a running DSP.
-    // uses-cert: stamp GOLD EA10-6F7B-8480-2CEF
+    // uses-cert: stamp GOLD 3418-E89D-97F1-6AB7
     SinkBench() { publish(dsp::DspState::Running); }
 
     /// Publishes a status in this state.
-    // uses-cert: stamp GOLD B358-0320-1BFE-FDE1
+    // uses-cert: stamp GOLD 77B7-840E-EF8E-87C1
     void publish(dsp::DspState state)
     {
         dsp::DspSnapshot status;
@@ -56,7 +56,7 @@ struct SinkBench {
     }
 
     /// Applies the factory profile to the radio.
-    // uses-cert: stamp GOLD E548-3198-1C3C-D9E7
+    // uses-cert: stamp GOLD 9DC0-1C43-3BB0-05D9
     Result apply()
     {
         return sink.apply(ProfiledSource::Fm, core::SoundProfile::factory());
@@ -71,10 +71,10 @@ struct SinkBench {
 };
 
 /// The sink over the real task on a fake chip.
-// uses-cert: stamp GOLD 8D7B-D83E-FBE9-3735
+// uses-cert: stamp GOLD 36E3-A4EA-212A-D617
 struct LiveSink : dsp::test::TaskBench {
     /// Applies the profile while the task runs.
-    // uses-cert: stamp GOLD 435B-0203-28CC-6A5F
+    // uses-cert: stamp GOLD 8412-084B-45F4-D71F
     Result applied(const core::SoundProfile& profile)
     {
         std::jthread dspTask{values::runTask, std::ref(task)};
@@ -82,7 +82,7 @@ struct LiveSink : dsp::test::TaskBench {
     }
 
     /// The word the chip holds in a cell.
-    // uses-cert: stamp GOLD 2AFF-DAC1-9FCC-5DA4
+    // uses-cert: stamp GOLD 0044-8920-205D-2392
     std::int32_t held(std::uint16_t cell)
     {
         return dsp::readCellWord(board.bus, cell).value();
@@ -95,7 +95,7 @@ struct LiveSink : dsp::test::TaskBench {
 }  // namespace
 
 /// A whole profile is one command.
-// uses-cert: stamp GOLD CD04-505F-6399-7B83
+// uses-cert: stamp GOLD 11D7-1BB1-796D-BBA6
 TEST(SoundProfileSink, SendsOneCommand)
 {
     SinkBench bench;
@@ -107,7 +107,7 @@ TEST(SoundProfileSink, SendsOneCommand)
 }
 
 /// The failure of the command reaches the caller.
-// uses-cert: stamp GOLD E2B0-52A6-9F53-76F3
+// uses-cert: stamp GOLD D7BC-FBCC-53F9-E578
 TEST(SoundProfileSink, PassesOnTheFailureOfTheCommand)
 {
     for (const auto& [cause, failure] :
@@ -123,7 +123,7 @@ TEST(SoundProfileSink, PassesOnTheFailureOfTheCommand)
 }
 
 /// Without the supply or a running DSP nothing is sent.
-// uses-cert: stamp GOLD 5AEB-B537-669C-590E
+// uses-cert: stamp GOLD 9CAC-B154-49AA-ED7F
 TEST(SoundProfileSink, SendsNothingToADspThatDoesNotRun)
 {
     for (const auto& [state, failure] :
@@ -140,7 +140,7 @@ TEST(SoundProfileSink, SendsNothingToADspThatDoesNotRun)
 
 /// A DSP that leaves Running with the command queued abandons it as
 /// unhealthy: the caller is told it is not ready.
-// uses-cert: stamp GOLD DDC8-C31E-6FB7-FF7E
+// uses-cert: stamp GOLD 7189-4BBF-7DD5-EF96
 TEST(SoundProfileSink, ADspThatStopsMeanwhileIsNotReady)
 {
     SinkBench bench;
@@ -158,7 +158,7 @@ TEST(SoundProfileSink, ADspThatStopsMeanwhileIsNotReady)
 
 /// With no task to answer it gives up within the time the selector allows,
 /// and the command is never carried out.
-// uses-cert: stamp GOLD 719F-394F-D143-8DD2
+// uses-cert: stamp GOLD C29F-803F-4010-8E59
 TEST(SoundProfileSink, AnswersInTimeWithoutATask)
 {
     SinkBench bench;
@@ -170,7 +170,7 @@ TEST(SoundProfileSink, AnswersInTimeWithoutATask)
 }
 
 /// A full mailbox fails at once.
-// uses-cert: stamp GOLD AF13-DB9E-4318-8845
+// uses-cert: stamp GOLD B828-0D51-C3C0-9375
 TEST(SoundProfileSink, FailsAtOnceWithAFullMailbox)
 {
     SinkBench bench;
@@ -180,7 +180,7 @@ TEST(SoundProfileSink, FailsAtOnceWithAFullMailbox)
 }
 
 /// On the real task the profile reaches the cells, within the time.
-// uses-cert: stamp GOLD 093B-0386-FD26-4B02
+// uses-cert: stamp GOLD 5051-5103-D8FE-C696
 TEST(SoundProfileSinkEndToEnd, WritesTheProfileInTime)
 {
     LiveSink bench;

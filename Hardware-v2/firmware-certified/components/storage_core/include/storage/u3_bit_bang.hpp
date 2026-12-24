@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8A2F-A674-66E3-A254
+// uses-cert: stamp-file GOLD A342-6452-E5A2-9F24
 /// @file
 /// Seam to the pads of U3 driven by hand.
 #pragma once
@@ -23,7 +23,7 @@ enum class MisoPull : std::uint8_t {
 
 /// DO of U3 while CS is high, read with each pull. A released line reads
 /// Low and then High.
-// uses-cert: stamp GOLD 77B7-8BB3-AFAE-BB87
+// uses-cert: stamp GOLD 005B-954F-1146-F53C
 struct DoSample {
     /// Level with the pull-down.
     core::PinLevel pulledDown;
@@ -32,7 +32,7 @@ struct DoSample {
 };
 
 /// CS, SCLK, MOSI and MISO of U3, one step at a time.
-// uses-cert: stamp GOLD 2369-F1AF-D69D-3C96
+// uses-cert: stamp GOLD 3D0A-37CD-8619-983B
 class IU3BitBang {
 public:
     /// Lets the concrete object release its resources.
@@ -70,7 +70,7 @@ protected:
 };
 
 /// The pads of U3 when its answers are read too.
-// uses-cert: stamp GOLD DFFF-AB30-49CB-337C
+// uses-cert: stamp GOLD 2A87-71D9-029D-AEC6
 class IU3ReadPins : public IU3BitBang {
 public:
     /// Clocks one byte in from MISO with MOSI low, mode 0.

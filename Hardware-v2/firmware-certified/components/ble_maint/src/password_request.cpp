@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CE3C-27D4-C68B-B7AC
+// uses-cert: stamp-file GOLD 02CF-5723-1072-8E40
 /// @file
 /// Password request: flat JSON in, two valid passwords out.
 
@@ -22,7 +22,7 @@ constexpr std::string_view kPasswordKey = "password";
 constexpr std::string_view kCurrentKey = "current";
 
 /// True when every key of the request is one of the two known keys.
-// uses-cert: stamp GOLD 2226-3520-AE22-22EB
+// uses-cert: stamp GOLD 2A8D-F314-7FEA-FB98
 bool onlyKnownKeys(const std::vector<JsonField>& fields)
 {
     return std::all_of(fields.begin(), fields.end(), [](const JsonField& f) {
@@ -32,7 +32,7 @@ bool onlyKnownKeys(const std::vector<JsonField>& fields)
 
 /// The current password when the request has one, nothing otherwise.
 std::expected<std::optional<MaintenancePassword>, PasswordRequestError>
-// uses-cert: stamp GOLD 6DA4-3FDE-1942-B466
+// uses-cert: stamp GOLD BFA5-6818-4DF5-2A04
 currentOf(const std::vector<JsonField>& fields)
 {
     const std::string* text = findValue(fields, kCurrentKey);
@@ -47,7 +47,7 @@ currentOf(const std::vector<JsonField>& fields)
 }
 
 /// The password to store.
-// uses-cert: stamp GOLD B063-1D6B-484E-0685
+// uses-cert: stamp GOLD 17A3-75EE-919D-CDFA
 std::expected<MaintenancePassword, PasswordRequestError> passwordOf(
     const std::vector<JsonField>& fields)
 {
@@ -64,7 +64,7 @@ std::expected<MaintenancePassword, PasswordRequestError> passwordOf(
 
 }  // namespace
 
-// uses-cert: stamp GOLD B842-B4C5-B326-13C2
+// uses-cert: stamp GOLD 1C8D-07CE-E349-AA00
 std::expected<PasswordRequest, PasswordRequestError> parsePasswordRequest(
     std::string_view json)
 {

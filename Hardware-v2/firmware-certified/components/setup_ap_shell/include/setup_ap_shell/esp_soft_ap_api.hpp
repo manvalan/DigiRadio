@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D824-0B20-A08E-217B
+// uses-cert: stamp-file GOLD B5B5-8DDA-231A-D0CB
 /// @file
 /// Seam over the ESP-IDF calls of the access point.
 #pragma once
@@ -10,7 +10,7 @@ namespace setup_ap_shell {
 
 /// The access point side of the Wi-Fi driver. Only values of this project
 /// cross it; the decisions live in the class that uses it.
-// uses-cert: stamp GOLD EDD0-FB75-6A28-0B61
+// uses-cert: stamp GOLD 6DBE-4833-7487-C79C
 class IEspSoftApApi {
 public:
     /// Lets the concrete seam release its resources.

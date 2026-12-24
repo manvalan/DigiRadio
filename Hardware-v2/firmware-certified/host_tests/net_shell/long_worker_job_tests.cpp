@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C052-20C0-624C-032D
+// uses-cert: stamp-file GOLD 7213-9CF7-19BA-7F3E
 /// @file
 /// The background job in the slot of the long worker: it runs once, shares
 /// the one slot with the long routes and answers nobody.
@@ -18,24 +18,24 @@ namespace {
 using api::PortFailure;
 
 /// The signal and the stop condition of a single pass, on the test thread.
-// uses-cert: stamp GOLD 9418-4902-C462-C01B
+// uses-cert: stamp GOLD 1A1E-AAE8-11E5-C2ED
 class OnePass final : public net_shell::IWorkSignal,
                       public boot::IRunCondition {
 public:
     /// Nothing to wake.
-    // uses-cert: stamp GOLD D20E-7057-0919-8CC9
+    // uses-cert: stamp GOLD A0C5-E498-2161-820C
     void raise() override {}
 
     /// Ends the loop after this wait.
-    // uses-cert: stamp GOLD BB9F-4159-33CD-18B6
+    // uses-cert: stamp GOLD ABFC-0F1E-6E32-45F3
     void wait() override { waited_ = true; }
 
     /// True until the pass has waited.
-    // uses-cert: stamp GOLD C937-8D37-86CE-62CB
+    // uses-cert: stamp GOLD C4C3-985D-AD32-37BD
     [[nodiscard]] bool keepRunning() const override { return !waited_; }
 
     /// Allows one more pass.
-    // uses-cert: stamp GOLD 488B-23A0-D68D-7D4F
+    // uses-cert: stamp GOLD 933A-1224-E96D-210B
     void rearm() noexcept { waited_ = false; }
 
 private:
@@ -43,7 +43,7 @@ private:
 };
 
 /// Counts its runs and keeps what the slot answered while it ran.
-// uses-cert: stamp GOLD D753-52C7-8814-7432
+// uses-cert: stamp GOLD 356B-7BD1-64FA-EC93
 class CountedJob final : public net_shell::IBackgroundJob {
 public:
     /// Runs so far.
@@ -59,7 +59,7 @@ public:
     std::counting_semaphore<> ran{0};
 
     /// Counts.
-    // uses-cert: stamp GOLD A87C-BC53-56BD-DFC0
+    // uses-cert: stamp GOLD 76C8-B059-B6F2-CEEF
     void run() override
     {
         ++runs;
@@ -71,7 +71,7 @@ public:
 };
 
 /// A worker with a held request and a long endpoint beside the job.
-// uses-cert: stamp GOLD 5936-B1C2-C510-AB4D
+// uses-cert: stamp GOLD 59A7-2F9C-6093-14FC
 class LongWorkerJob : public ::testing::Test {
 protected:
     boot_shell_test::FakeEspTaskApi tasks;
@@ -82,7 +82,7 @@ protected:
     CountedJob job;
 
     /// One pass of the loop of the worker.
-    // uses-cert: stamp GOLD E7B5-C05D-ED72-D1BD
+    // uses-cert: stamp GOLD 67CA-ACB9-4851-FFF6
     void pass()
     {
         once.rearm();
@@ -90,14 +90,14 @@ protected:
     }
 
     /// A long work whose exchange is held.
-    // uses-cert: stamp GOLD 6085-E021-ADE5-9291
+    // uses-cert: stamp GOLD 9DFB-F755-CD5A-140B
     net_shell::LongWork routeWork(boot_shell::IDeferredExchange& exchange)
     {
         return net_shell::LongWork{endpoint, exchange, {}};
     }
 
     /// The exchange of one more held request.
-    // uses-cert: stamp GOLD BD1D-527B-87D8-3648
+    // uses-cert: stamp GOLD D878-DF9C-5FAC-A00F
     boot_shell::IDeferredExchange& held()
     {
         return deferring.held.emplace_back(released_,
@@ -108,7 +108,7 @@ private:
     std::counting_semaphore<> released_{0};
 };
 
-// uses-cert: stamp GOLD 2325-D82E-F8AF-DDC4
+// uses-cert: stamp GOLD 0CBD-E344-A677-72E6
 TEST_F(LongWorkerJob, AJobRunsOnce)
 {
     ASSERT_TRUE(worker.submitJob(job));
@@ -119,7 +119,7 @@ TEST_F(LongWorkerJob, AJobRunsOnce)
     EXPECT_EQ(job.runs, 1);
 }
 
-// uses-cert: stamp GOLD EF5C-2BA0-90AC-EF3B
+// uses-cert: stamp GOLD 2970-5EB7-C1E0-729D
 TEST_F(LongWorkerJob, ARouteIsBusyWhileAJobIsPending)
 {
     ASSERT_TRUE(worker.submitJob(job));
@@ -131,7 +131,7 @@ TEST_F(LongWorkerJob, ARouteIsBusyWhileAJobIsPending)
     EXPECT_EQ(deferring.held.front().releases, 0);
 }
 
-// uses-cert: stamp GOLD 75EB-2CC5-4812-173C
+// uses-cert: stamp GOLD AA91-51CB-9783-E9D7
 TEST_F(LongWorkerJob, AJobIsBusyWhileARouteIsPending)
 {
     ASSERT_TRUE(worker.submit(routeWork(held())));
@@ -144,7 +144,7 @@ TEST_F(LongWorkerJob, AJobIsBusyWhileARouteIsPending)
     EXPECT_EQ(job.runs, 0);
 }
 
-// uses-cert: stamp GOLD AC2C-9EB2-F3B2-90EC
+// uses-cert: stamp GOLD 0EE5-D970-B862-AC16
 TEST_F(LongWorkerJob, TheSlotIsHeldWhileTheJobRuns)
 {
     job.askedWhileRunning = &worker;
@@ -156,7 +156,7 @@ TEST_F(LongWorkerJob, TheSlotIsHeldWhileTheJobRuns)
     EXPECT_EQ(job.answer.error(), PortFailure::Busy);
 }
 
-// uses-cert: stamp GOLD 197A-A312-4548-5610
+// uses-cert: stamp GOLD 5D78-9F68-77D5-495B
 TEST_F(LongWorkerJob, ARouteStillWorksAfterAJob)
 {
     ASSERT_TRUE(worker.submitJob(job));
@@ -170,7 +170,7 @@ TEST_F(LongWorkerJob, ARouteStillWorksAfterAJob)
     EXPECT_EQ(job.runs, 1);
 }
 
-// uses-cert: stamp GOLD 535E-21CE-CE50-A0B2
+// uses-cert: stamp GOLD E5B5-A6D5-DC2F-B364
 TEST_F(LongWorkerJob, ARunningWorkerTakesAJobFromAnotherThread)
 {
     net_shell_test::StoppableRun run;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 91D7-D44A-F007-592A
+// uses-cert: stamp-file GOLD 5BCF-B6BF-3087-AA9C
 /// @file
 /// JSON value of the "recovery" health section.
 
@@ -15,7 +15,7 @@ namespace boot {
 namespace {
 
 /// The text of the state of the return to the safe image.
-// uses-cert: stamp GOLD 98F6-59E4-31B3-B390
+// uses-cert: stamp GOLD 85EE-ADAC-D7D1-D8C4
 const char* safeReturnText(SafeReturnStatus status) noexcept
 {
     switch (status) {
@@ -30,7 +30,7 @@ const char* safeReturnText(SafeReturnStatus status) noexcept
 }
 
 /// Writes the brownouts counted, or null when the count is not known.
-// uses-cert: stamp GOLD 5088-A989-B86E-AE4D
+// uses-cert: stamp GOLD C975-2076-28EF-2FBB
 void addBrownoutCount(JsonObjectBuilder& json, const BrownoutTally& tally)
 {
     const std::optional<std::uint8_t> counted = tally.count();
@@ -42,7 +42,7 @@ void addBrownoutCount(JsonObjectBuilder& json, const BrownoutTally& tally)
 }
 
 /// Writes whether a restart is pending.
-// uses-cert: stamp GOLD B2F8-6C65-56E9-6E8F
+// uses-cert: stamp GOLD 7BF8-C8AA-DB42-8B27
 void addRestartPending(JsonObjectBuilder& json, const IRestartPending& view)
 {
     const bool pending = view.pending() == RestartPending::Yes;
@@ -52,7 +52,7 @@ void addRestartPending(JsonObjectBuilder& json, const IRestartPending& view)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 8B43-0CD1-241E-48D7
+// uses-cert: stamp GOLD 2C70-CE07-5746-EBA5
 RecoverySection::RecoverySection(const SafeReturnStatusCell& safeReturn,
                                  const BrownoutTally& brownouts,
                                  const IRestartPending& restart)
@@ -60,13 +60,13 @@ RecoverySection::RecoverySection(const SafeReturnStatusCell& safeReturn,
 {
 }
 
-// uses-cert: stamp GOLD A368-8BAB-B7D4-12A8
+// uses-cert: stamp GOLD 0AA7-6815-FF7C-360A
 SectionName RecoverySection::name() const
 {
     return SectionName::fixed(kRecoverySectionName);
 }
 
-// uses-cert: stamp GOLD 66EC-8EF5-32F6-B4BB
+// uses-cert: stamp GOLD 9E33-3184-894B-54BE
 std::optional<SectionValue> RecoverySection::renderValue() const
 {
     JsonObjectBuilder json;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 999F-3DAB-5C30-F5FE
+// uses-cert: stamp-file GOLD 5ED8-4F40-E59C-95CA
 /// @file
 /// Translation of ESP-IDF results into the board results.
 
@@ -13,7 +13,7 @@
 
 namespace platform_shell {
 
-// uses-cert: stamp GOLD 13B4-AF57-8473-9A90
+// uses-cert: stamp GOLD E8A4-90BE-8160-F6A3
 platform::PlatformError toPlatformError(EspCode espCode) noexcept
 {
     auto error = platform::PlatformError::Driver;
@@ -36,7 +36,7 @@ platform::PlatformError toPlatformError(EspCode espCode) noexcept
     return error;
 }
 
-// uses-cert: stamp GOLD 5229-3E9C-0FE9-2EF0
+// uses-cert: stamp GOLD 306E-7353-6DC7-97C4
 platform::PlatformError classifyFailedTransfer(
     EspCode transferCode, EspCode probeCode) noexcept
 {
@@ -49,7 +49,7 @@ platform::PlatformError classifyFailedTransfer(
     return toPlatformError(probeCode);
 }
 
-// uses-cert: stamp GOLD 96FB-B849-FDBA-8D63
+// uses-cert: stamp GOLD 4A8D-388C-ABEF-7200
 platform::PlatformStatus statusOf(EspCode espCode) noexcept
 {
     if (espCode != EspCode::Ok) {
@@ -58,7 +58,7 @@ platform::PlatformStatus statusOf(EspCode espCode) noexcept
     return {};
 }
 
-// uses-cert: stamp GOLD 045B-6B0C-8E9D-CCDF
+// uses-cert: stamp GOLD 7BAA-312B-AC3B-B12B
 platform::PlatformResult<core::Size<core::bytes>> sentBytes(
     std::int32_t count) noexcept
 {
@@ -68,7 +68,7 @@ platform::PlatformResult<core::Size<core::bytes>> sentBytes(
     return core::Size<core::bytes>(count);
 }
 
-// uses-cert: stamp GOLD 2902-8D40-51B9-48B9
+// uses-cert: stamp GOLD E5AC-703E-02A2-11BF
 platform::PlatformResult<core::Size<core::bytes>> receivedBytes(
     std::int32_t count) noexcept
 {

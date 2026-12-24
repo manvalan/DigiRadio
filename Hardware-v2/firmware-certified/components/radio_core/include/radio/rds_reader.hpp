@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5BAF-BC07-E669-D929
+// uses-cert: stamp-file GOLD 6F3D-EF59-C6AD-2C8E
 /// @file
 /// Empties the RDS FIFO of the chip.
 #pragma once
@@ -14,7 +14,7 @@
 namespace radio {
 
 /// How one turn over the FIFO went.
-// uses-cert: stamp GOLD C0CE-BA93-CA2E-4E3D
+// uses-cert: stamp GOLD F98A-9947-430F-DEA9
 struct RdsDrain {
     /// Groups read.
     std::uint32_t read = 0;
@@ -28,7 +28,7 @@ struct RdsDrain {
 
 /// Reads FM_RDS_STATUS until the FIFO is empty, kRdsDrainLimit times at
 /// most.
-// uses-cert: stamp GOLD 90A3-C81C-5EEA-AD2F
+// uses-cert: stamp GOLD 8912-B9B8-F885-AF05
 class RdsReader {
 public:
     /// The collaborators of the link must outlive the reader.

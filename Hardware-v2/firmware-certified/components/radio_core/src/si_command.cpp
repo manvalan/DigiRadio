@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5EA2-50D3-F40B-167D
+// uses-cert: stamp-file GOLD AE6C-5FD5-CCAE-0D1C
 /// @file
 /// Bytes of the Si4684 commands.
 
@@ -10,13 +10,13 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD 6EFC-4708-6006-B550
+// uses-cert: stamp GOLD 6052-0EA8-404A-DA4E
 std::span<const std::uint8_t> SiCommand::bytes() const noexcept
 {
     return std::span<const std::uint8_t>(data_).first(size_);
 }
 
-// uses-cert: stamp GOLD 6F51-713D-C7D1-4199
+// uses-cert: stamp GOLD 9C3E-4043-392F-B53F
 void SiCommand::append(std::uint8_t value) noexcept
 {
     if (size_ < data_.size()) {
@@ -25,7 +25,7 @@ void SiCommand::append(std::uint8_t value) noexcept
     }
 }
 
-// uses-cert: stamp GOLD 6DB6-8687-7AF1-E150
+// uses-cert: stamp GOLD FED8-E5FF-E4C4-5C6C
 SiCommand powerUp(const PowerUpParams& params) noexcept
 {
     SiCommand command = withoutArguments(kOpPowerUp);
@@ -42,31 +42,31 @@ SiCommand powerUp(const PowerUpParams& params) noexcept
     return command;
 }
 
-// uses-cert: stamp GOLD 8F50-A192-2606-4E4E
+// uses-cert: stamp GOLD 1F52-8BFB-CAC9-AF3E
 SiCommand loadInit() noexcept
 {
     return withoutArguments(kOpLoadInit);
 }
 
-// uses-cert: stamp GOLD B8D3-8483-C130-1B81
+// uses-cert: stamp GOLD EABF-4B69-17B2-CD3A
 SiCommand boot() noexcept
 {
     return withoutArguments(kOpBoot);
 }
 
-// uses-cert: stamp GOLD FB52-4396-034D-927A
+// uses-cert: stamp GOLD FBD0-1F08-15A4-E7BB
 SiCommand getPartInfo() noexcept
 {
     return withoutArguments(kOpGetPartInfo);
 }
 
-// uses-cert: stamp GOLD 8DBA-0440-C4FA-D8BD
+// uses-cert: stamp GOLD D5A8-76A1-7B8D-C83A
 SiCommand getSysState() noexcept
 {
     return withoutArguments(kOpGetSysState);
 }
 
-// uses-cert: stamp GOLD 098B-E795-3E97-0975
+// uses-cert: stamp GOLD D0BA-16BD-99B6-3F36
 SiCommand setProperty(const Property& property) noexcept
 {
     SiCommand command = withoutArguments(kOpSetProperty);
@@ -76,7 +76,7 @@ SiCommand setProperty(const Property& property) noexcept
     return command;
 }
 
-// uses-cert: stamp GOLD 78A2-6B11-D19F-E5E0
+// uses-cert: stamp GOLD 0AC2-83DF-7598-F6EE
 RadioResult<SiCommand> hostLoadHeader(
     core::Size<core::bytes> payloadBytes) noexcept
 {

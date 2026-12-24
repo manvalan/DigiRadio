@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C658-B0F5-43D9-B50E
+// uses-cert: stamp-file GOLD 91BC-6937-30F7-8068
 /// @file
 /// MdnsAnnouncer over a fake responder.
 #include <gtest/gtest.h>
@@ -17,7 +17,7 @@ using net_shell_test::FakeMdnsApi;
 using net_shell_test::kBoardMac;
 using net_shell_test::kPaddedMac;
 
-// uses-cert: stamp GOLD 2C4F-977A-8CBE-1E49
+// uses-cert: stamp GOLD A6C9-5DAE-E022-3D51
 class MdnsAnnouncerTest : public ::testing::Test {
 protected:
     FakeMdnsApi api_;
@@ -26,19 +26,19 @@ protected:
 
 }  // namespace
 
-// uses-cert: stamp GOLD 4EF1-6BF2-E4D7-945F
+// uses-cert: stamp GOLD 62C9-46B9-CFF4-6CD6
 TEST(MdnsHostname, TakesTheLastThreeBytesAsTheLegacyFirmware)
 {
     EXPECT_EQ(net_shell::mdnsHostname(kBoardMac), "igiradio-CC4DB4");
 }
 
-// uses-cert: stamp GOLD A7DF-9934-199C-8AC6
+// uses-cert: stamp GOLD 917E-7CEF-C4D3-31CC
 TEST(MdnsHostname, PadsEveryByteToTwoDigits)
 {
     EXPECT_EQ(net_shell::mdnsHostname(kPaddedMac), "igiradio-0A0001");
 }
 
-// uses-cert: stamp GOLD FF7E-A283-FE5A-4A85
+// uses-cert: stamp GOLD 696A-6A02-4B44-6FC7
 TEST_F(MdnsAnnouncerTest, AnnouncesTheHostnameAndTheHttpService)
 {
     ASSERT_TRUE(announcer_.announce().has_value());
@@ -51,7 +51,7 @@ TEST_F(MdnsAnnouncerTest, AnnouncesTheHostnameAndTheHttpService)
     EXPECT_EQ(api_.state.service.port, boot::kHttpPort.value().value());
 }
 
-// uses-cert: stamp GOLD 0FC7-13F1-DAD6-C8F2
+// uses-cert: stamp GOLD 1BFB-13A5-51BA-5D08
 TEST_F(MdnsAnnouncerTest, AResponderThatDoesNotStartStopsTheAnnouncement)
 {
     api_.faults.init = net_shell_test::kMdnsFault;
@@ -65,7 +65,7 @@ TEST_F(MdnsAnnouncerTest, AResponderThatDoesNotStartStopsTheAnnouncement)
     EXPECT_EQ(api_.state.serviceAdds, 0);
 }
 
-// uses-cert: stamp GOLD BC53-2323-26AF-6C96
+// uses-cert: stamp GOLD A20F-6D9B-04F2-4A46
 TEST_F(MdnsAnnouncerTest, ARefusedHostnamePublishesNoService)
 {
     api_.faults.hostname = net_shell_test::kMdnsFault;
@@ -78,7 +78,7 @@ TEST_F(MdnsAnnouncerTest, ARefusedHostnamePublishesNoService)
     EXPECT_EQ(api_.state.serviceAdds, 0);
 }
 
-// uses-cert: stamp GOLD 9E45-08DC-7F04-CEEA
+// uses-cert: stamp GOLD 0BBF-E158-0350-A5D0
 TEST_F(MdnsAnnouncerTest, ARefusedServiceIsReported)
 {
     api_.faults.service = net_shell_test::kMdnsFault;
@@ -89,7 +89,7 @@ TEST_F(MdnsAnnouncerTest, ARefusedServiceIsReported)
     EXPECT_EQ(result.error(), MdnsError::ServiceFailed);
 }
 
-// uses-cert: stamp GOLD 55C4-8722-17AC-28AF
+// uses-cert: stamp GOLD 575F-E1B9-35C4-2AC4
 TEST_F(MdnsAnnouncerTest, ASecondAnnouncementCallsTheResponderNoMore)
 {
     ASSERT_TRUE(announcer_.announce().has_value());
@@ -101,7 +101,7 @@ TEST_F(MdnsAnnouncerTest, ASecondAnnouncementCallsTheResponderNoMore)
     EXPECT_EQ(api_.state.serviceAdds, 1);
 }
 
-// uses-cert: stamp GOLD 7C7E-CB15-1C55-8127
+// uses-cert: stamp GOLD 6A85-896E-CE52-C033
 TEST_F(MdnsAnnouncerTest, ARetryAfterAFailurePublishesTheService)
 {
     api_.faults.service = net_shell_test::kMdnsFault;
@@ -116,7 +116,7 @@ TEST_F(MdnsAnnouncerTest, ARetryAfterAFailurePublishesTheService)
     EXPECT_EQ(api_.state.service.type, "_http");
 }
 
-// uses-cert: stamp GOLD 7AC7-BECB-107B-F88B
+// uses-cert: stamp GOLD 5B44-7793-C08A-A40D
 TEST_F(MdnsAnnouncerTest, ARetryAfterARefusedHostnameStartsTheResponderOnce)
 {
     api_.faults.hostname = net_shell_test::kMdnsFault;
@@ -129,7 +129,7 @@ TEST_F(MdnsAnnouncerTest, ARetryAfterARefusedHostnameStartsTheResponderOnce)
     EXPECT_EQ(api_.state.inits, 1);
 }
 
-// uses-cert: stamp GOLD 2AAF-3177-9098-8A35
+// uses-cert: stamp GOLD 5E86-0F82-68DF-7183
 TEST_F(MdnsAnnouncerTest, ARetryAfterARefusedServiceStartsTheResponderOnce)
 {
     api_.faults.service = net_shell_test::kMdnsFault;
@@ -141,7 +141,7 @@ TEST_F(MdnsAnnouncerTest, ARetryAfterARefusedServiceStartsTheResponderOnce)
     EXPECT_EQ(api_.state.inits, 1);
 }
 
-// uses-cert: stamp GOLD 16BD-D3B1-A946-5F67
+// uses-cert: stamp GOLD 5F7F-532A-3339-DCA9
 TEST(FakeMdnsApi, RefusesASecondStartAsAStrictResponder)
 {
     FakeMdnsApi api;
@@ -153,13 +153,13 @@ TEST(FakeMdnsApi, RefusesASecondStartAsAStrictResponder)
     EXPECT_EQ(second.error(), net_shell_test::kMdnsAlreadyStarted);
 }
 
-// uses-cert: stamp GOLD 2F35-C9D1-4F9E-2992
+// uses-cert: stamp GOLD 4E09-AA1F-C528-29EF
 TEST_F(MdnsAnnouncerTest, NothingIsPublishedBeforeTheAnnouncement)
 {
     EXPECT_FALSE(announcer_.published());
 }
 
-// uses-cert: stamp GOLD 7C25-55D1-82B3-15BA
+// uses-cert: stamp GOLD 2BB3-8CD7-758E-327B
 TEST(FakeMdnsApi, RefusesTheSameServiceTwiceAsTheComponent)
 {
     FakeMdnsApi api;

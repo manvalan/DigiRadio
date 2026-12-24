@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F4A9-81FB-0789-3559
+// uses-cert: stamp-file GOLD 8294-DC21-D4D6-EFAE
 /// @file
 /// Physical presence: proof that someone is at the board.
 #pragma once
@@ -14,7 +14,7 @@ namespace ble_maint {
 /// kRecoveryWindow after a boot that followed a power-on: the power was
 /// taken away and given back. No network request and no software restart can
 /// cause that kind of reset.
-// uses-cert: stamp GOLD 7020-8589-5D69-19BE
+// uses-cert: stamp GOLD 5253-5D1F-5AC4-6DC3
 class PhysicalPresence {
 public:
     /// Reads the reset kind from the history, which must outlive this.

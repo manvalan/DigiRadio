@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 19AA-6BDD-7206-DFF2
+// uses-cert: stamp-file GOLD E5F1-C3F9-0BE5-89CE
 /// @file
 /// Values of the tests of the battery management (batteria/02-analisi-
 /// piano.md). Values only, so that every number has one name.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7F09-F3ED-1873-70BD
+// uses-cert: stamp-file GOLD F6CF-ED9F-AF75-B5F6
 /// @file
 /// Expected settings of the ADAU1452 port. This file holds values only.
 #pragma once

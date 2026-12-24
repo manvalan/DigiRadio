@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0915-B475-9D14-483F
+// uses-cert: stamp-file GOLD 8FE3-907E-0CF4-681A
 /// @file
 /// Composition of the services (chapter 10): their stores, the source
 /// selector with its wait after the mute, the resume of the saved playback
@@ -44,7 +44,7 @@
 namespace firmware {
 
 /// The tuner of each of the two who use it.
-// uses-cert: stamp GOLD 491D-74FC-60DC-535C
+// uses-cert: stamp GOLD 69DE-10F9-CBF1-A14D
 struct RadioAccess {
     /// For the routes: a call waits for its outcome.
     composition::LateTunerControl routes;
@@ -53,7 +53,7 @@ struct RadioAccess {
 };
 
 /// What the services are built over.
-// uses-cert: stamp GOLD E0F6-31F3-30A2-2821
+// uses-cert: stamp GOLD D652-3720-334D-F401
 struct ServicesSideParts {
     /// NVS seam; the services write only in their own namespace.
     boot_shell::IEspNvsApi& nvs;
@@ -72,11 +72,11 @@ struct ServicesSideParts {
 };
 
 /// The wait of the selector after the mute, on the delay of the board.
-// uses-cert: stamp GOLD 7864-D79E-C47F-678C
+// uses-cert: stamp GOLD AE0A-2859-66D9-AFC3
 class SourceWait final : public svc::IWait {
 public:
     /// The delay must outlive the wait.
-    // uses-cert: stamp GOLD 9EF3-3767-0167-BC12
+    // uses-cert: stamp GOLD 341E-4341-65AF-C21D
     explicit SourceWait(boot::IDelay& delay) noexcept : delay_(delay) {}
 
     /// Blocks the calling task for the given time.
@@ -93,11 +93,11 @@ private:
 /// running is not asked again, which would drop the list of services; past
 /// kResumeTuneWaitCalls it is a failed attempt. NotReady until then, and
 /// while there is no radio.
-// uses-cert: stamp GOLD 544E-4FCA-47E5-E774
+// uses-cert: stamp GOLD 71BE-E33E-9EC0-6447
 class TunerTarget final : public svc::ITuneTarget {
 public:
     /// The tuner must outlive the target.
-    // uses-cert: stamp GOLD 92DA-9630-8F7B-960A
+    // uses-cert: stamp GOLD 92BC-79E6-B518-C8BE
     explicit TunerTarget(api::ITunerControl& tuner) noexcept : tuner_(tuner)
     {
     }
@@ -109,7 +109,7 @@ public:
 
 private:
     /// A tune noted or running.
-    // uses-cert: stamp GOLD E4D4-DFC6-1EEE-F019
+    // uses-cert: stamp GOLD E7A2-804B-DEF6-700E
     struct Pending {
         /// What was asked.
         api::TuneRequest asked;
@@ -134,7 +134,7 @@ private:
 
 /// The source profile until the sound profiles are composed: a change of
 /// source writes no profile.
-// uses-cert: stamp GOLD E91E-7D94-333A-8F73
+// uses-cert: stamp GOLD BDDD-192B-0669-0E21
 class NoSourceProfile final : public svc::ISourceProfile {
 public:
     /// Succeeds without writing anything.
@@ -144,7 +144,7 @@ public:
 
 /// The "services" member of the health card for a card built before the
 /// services: null until bound. Bound once, read from any task.
-// uses-cert: stamp GOLD BD6B-ADF1-6535-14BF
+// uses-cert: stamp GOLD F725-E63A-6BAA-5A7D
 class ServicesHealthBridge final : public boot::IHealthSection {
 public:
     /// The section must outlive the bridge.
@@ -162,7 +162,7 @@ private:
 };
 
 /// The archives of the services in NVS.
-// uses-cert: stamp GOLD 6310-CC39-CAD4-DB75
+// uses-cert: stamp GOLD 4049-6D96-B881-33CF
 struct LibrarySide {
     /// Builds the archives; reads and writes nothing.
     explicit LibrarySide(boot_shell::IEspNvsApi& nvs);
@@ -185,7 +185,7 @@ struct LibrarySide {
 
 /// The ports of the selector and of the resume that the board does not give
 /// as they are.
-// uses-cert: stamp GOLD 3447-8375-CFD3-8295
+// uses-cert: stamp GOLD A9E3-25B6-DBF8-5698
 struct ListeningAdapters {
     /// Builds them over the ports of the board and the saved state.
     ListeningAdapters(const ServicesSideParts& parts,
@@ -204,7 +204,7 @@ struct ListeningAdapters {
 };
 
 /// The source selector and the resume of the saved state.
-// uses-cert: stamp GOLD 42FB-BEF1-0F8F-8F4F
+// uses-cert: stamp GOLD 036B-35EB-8CCF-EC89
 struct ListeningSide {
     /// Builds them; no command reaches the DSP nor the radio.
     ListeningSide(const ServicesSideParts& parts,
@@ -227,7 +227,7 @@ struct ListeningSide {
 /// The works of the services loop, in their order: reloader, write, resume,
 /// ramp, sync. The ramp comes after the resume, which ends it when the
 /// supply goes off.
-// uses-cert: stamp GOLD AFEE-A730-C46F-F9D9
+// uses-cert: stamp GOLD 4CC6-4178-A36E-70E7
 struct ServiceJobs {
     /// Builds the works and their list.
     ServiceJobs(LibrarySide& library, ListeningSide& listening);
@@ -243,7 +243,7 @@ struct ServiceJobs {
 };
 
 /// The "services" section of the health card and its parts.
-// uses-cert: stamp GOLD 5492-7FF9-2279-0860
+// uses-cert: stamp GOLD B397-2905-39B8-06CB
 struct ServicesSections {
     /// Builds the parts and the group.
     ServicesSections(const LibrarySide& library,
@@ -260,7 +260,7 @@ struct ServicesSections {
 };
 
 /// The services of the radio.
-// uses-cert: stamp GOLD D7BD-B2A6-4B97-05D8
+// uses-cert: stamp GOLD 82F2-9CA7-76A8-EAB0
 struct ServicesSide {
     /// Builds everything in order; reads, writes and commands nothing.
     explicit ServicesSide(const ServicesSideParts& parts);
@@ -278,7 +278,7 @@ struct ServicesSide {
 /// Acts on what the listener asked through a route: brings the source there
 /// through the selector and records the choice, which the loop writes to
 /// NVS once it has been quiet.
-// uses-cert: stamp GOLD 67C4-419D-1592-BEAD
+// uses-cert: stamp GOLD F79F-4771-67ED-6B53
 class ListenerDesk final {
 public:
     /// All four must outlive the desk.
@@ -311,7 +311,7 @@ private:
 
 /// The tuner port of the routes: what plays because of it is recorded. A DAB
 /// tune alone plays nothing; its programme is recorded when it plays.
-// uses-cert: stamp GOLD 5C9D-FA68-6F7C-CF44
+// uses-cert: stamp GOLD 54B1-21F7-23AA-06F2
 class RecordingTuner final : public api::ITunerControl {
 public:
     /// Both must outlive the port.
@@ -351,7 +351,7 @@ private:
 /// its source unchanged, the selector changes the source, and both are
 /// recorded. A profile with another master volume than the one shown is a
 /// volume command: it ends the resume ramp and is recorded.
-// uses-cert: stamp GOLD F5F7-6CD4-DE84-9406
+// uses-cert: stamp GOLD 3E4A-5D4E-5F02-C204
 class RecordingAudio final : public api::IAudioControl {
 public:
     /// Both must outlive the port.
@@ -371,7 +371,7 @@ private:
 };
 
 /// What the ports of the routes are built over.
-// uses-cert: stamp GOLD B85F-32E4-5959-CF4B
+// uses-cert: stamp GOLD 859D-D5DD-34BF-FF9D
 struct ListenerPortParts {
     /// The radio.
     api::ITunerControl& tuner;
@@ -384,7 +384,7 @@ struct ListenerPortParts {
 };
 
 /// The ports the routes are given in place of the radio and the DSP ones.
-// uses-cert: stamp GOLD 4C30-50C8-A813-5839
+// uses-cert: stamp GOLD E3FD-C52C-0534-231D
 struct ListenerPorts {
     /// Builds them; commands nothing.
     explicit ListenerPorts(const ListenerPortParts& parts) noexcept;

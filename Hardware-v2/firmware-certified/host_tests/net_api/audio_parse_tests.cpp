@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FA47-E7A2-89F2-8DDD
+// uses-cert: stamp-file GOLD 7093-0527-5D9F-715B
 /// @file
 /// Contract tests of PUT /api/audio/profile.
 
@@ -15,7 +15,7 @@ namespace {
 using api::ApiError;
 
 /// The factory body with one piece of it replaced.
-// uses-cert: stamp GOLD C130-65F3-2795-3DB7
+// uses-cert: stamp GOLD C322-3A29-B64A-A624
 std::string factoryWith(const std::string &from, const std::string &to)
 {
     std::string body = api_test::kFactoryBody;
@@ -25,7 +25,7 @@ std::string factoryWith(const std::string &from, const std::string &to)
 }
 
 /// Why the body is refused.
-// uses-cert: stamp GOLD B647-52ED-FCDA-3235
+// uses-cert: stamp GOLD E8F4-4973-409E-D13F
 ApiError refusal(const std::string &body)
 {
     const auto profile = api::parseAudioProfile(body);
@@ -34,7 +34,7 @@ ApiError refusal(const std::string &body)
 }
 
 /// The profile of a body that must be accepted.
-// uses-cert: stamp GOLD 8158-0597-5892-515E
+// uses-cert: stamp GOLD 7BA0-0886-2BDF-88B8
 api::AudioProfileView accepted(const std::string &body)
 {
     const auto profile = api::parseAudioProfile(body);
@@ -42,7 +42,7 @@ api::AudioProfileView accepted(const std::string &body)
     return profile.value_or(api::AudioProfileView{});
 }
 
-// uses-cert: stamp GOLD 09F4-DA61-D6BB-97B9
+// uses-cert: stamp GOLD F4CA-FC48-0A94-8B4A
 TEST(AudioProfileParser, ReadsBackWhatIsWritten)
 {
     api::AudioProfileView sent = api_test::factoryProfile();
@@ -58,7 +58,7 @@ TEST(AudioProfileParser, ReadsBackWhatIsWritten)
               api::serializeAudioProfile(expected));
 }
 
-// uses-cert: stamp GOLD 065A-EB5F-3CC4-B78D
+// uses-cert: stamp GOLD A077-29F9-2235-951B
 TEST(AudioProfileParser, ReadsTheBodyTheAppSends)
 {
     const api::AudioProfileView read = accepted(factoryWith(
@@ -68,7 +68,7 @@ TEST(AudioProfileParser, ReadsTheBodyTheAppSends)
     EXPECT_EQ(read.source, api::AudioSource::Radio);
 }
 
-// uses-cert: stamp GOLD 7DDE-E02A-05D3-FA13
+// uses-cert: stamp GOLD A2DA-28BD-EF6A-7774
 TEST(AudioProfileParser, AcceptsTheEndsOfTheRanges)
 {
     const api::AudioProfileView read = accepted(factoryWith(
@@ -81,7 +81,7 @@ TEST(AudioProfileParser, AcceptsTheEndsOfTheRanges)
     EXPECT_DOUBLE_EQ(loud.master.leftDb, api_test::kHighestDb);
 }
 
-// uses-cert: stamp GOLD 1F64-46EC-29A3-E682
+// uses-cert: stamp GOLD 402C-C80A-7931-E3E6
 TEST(AudioProfileParser, DefaultsAbsentEnhancements)
 {
     const api::AudioProfileView read = accepted(factoryWith(
@@ -90,34 +90,34 @@ TEST(AudioProfileParser, DefaultsAbsentEnhancements)
     EXPECT_EQ(read.enhancements.bassLevel, 0);
 }
 
-// uses-cert: stamp GOLD 8640-FF3E-E228-DD6F
+// uses-cert: stamp GOLD ABF4-94D2-9476-EC52
 TEST(AudioProfileParser, RefusesBrokenJson)
 {
     EXPECT_EQ(refusal("not json"), ApiError::InvalidJson);
 }
 
-// uses-cert: stamp GOLD 194B-07F1-0FCF-6AB4
+// uses-cert: stamp GOLD CCC4-503C-397E-1B7C
 TEST(AudioProfileParser, RefusesAMissingSource)
 {
     EXPECT_EQ(refusal(factoryWith("active_source", "source")),
               ApiError::MissingField);
 }
 
-// uses-cert: stamp GOLD F2EB-84E2-2C3E-DB0E
+// uses-cert: stamp GOLD 0399-8BBE-5F15-F67E
 TEST(AudioProfileParser, RefusesAnUnknownSource)
 {
     EXPECT_EQ(refusal(factoryWith("\"radio\"", "\"tape\"")),
               ApiError::OutOfRange);
 }
 
-// uses-cert: stamp GOLD 7574-95E3-D151-2CDC
+// uses-cert: stamp GOLD EFEF-99D9-7504-BDB5
 TEST(AudioProfileParser, RefusesTheEsp32SourceAsUnknown)
 {
     EXPECT_EQ(refusal(factoryWith("\"radio\"", "\"esp32\"")),
               ApiError::OutOfRange);
 }
 
-// uses-cert: stamp GOLD C6DF-138F-78F4-ACE5
+// uses-cert: stamp GOLD 0C48-2145-15CD-2B4B
 TEST(AudioProfileParser, ReadsBackEverySourceTheAppKnows)
 {
     for (const api::AudioSource source :
@@ -129,28 +129,28 @@ TEST(AudioProfileParser, ReadsBackEverySourceTheAppKnows)
     }
 }
 
-// uses-cert: stamp GOLD EFA9-180A-09B7-8FD3
+// uses-cert: stamp GOLD 39E4-10D5-9CCA-FCCE
 TEST(AudioProfileParser, RefusesAMissingMasterChannel)
 {
     EXPECT_EQ(refusal(factoryWith("right_db", "right")),
               ApiError::MissingField);
 }
 
-// uses-cert: stamp GOLD 3BB9-A339-1934-C534
+// uses-cert: stamp GOLD 6BE6-065E-8D71-E278
 TEST(AudioProfileParser, RefusesAMasterOutOfRange)
 {
     EXPECT_EQ(refusal(factoryWith(R"("left_db":0)", R"("left_db":12.5)")),
               ApiError::OutOfRange);
 }
 
-// uses-cert: stamp GOLD 19F1-E4EC-C5FE-A7E5
+// uses-cert: stamp GOLD 052D-6F05-DC16-10CB
 TEST(AudioProfileParser, RefusesAGainOutOfRange)
 {
     EXPECT_EQ(refusal(factoryWith(R"("gain_db":0)", R"("gain_db":-96.5)")),
               ApiError::OutOfRange);
 }
 
-// uses-cert: stamp GOLD 64ED-F19F-5F8F-4241
+// uses-cert: stamp GOLD BA4B-3189-4EFF-D73E
 TEST(AudioProfileParser, RefusesACentreOutOfRange)
 {
     EXPECT_EQ(refusal(factoryWith(R"(hz":20,)", R"(hz":19,)")),
@@ -159,7 +159,7 @@ TEST(AudioProfileParser, RefusesACentreOutOfRange)
               ApiError::OutOfRange);
 }
 
-// uses-cert: stamp GOLD 93F2-44CA-694F-8757
+// uses-cert: stamp GOLD 173C-BADB-6243-D82C
 TEST(AudioProfileParser, RefusesAQOutOfRange)
 {
     EXPECT_EQ(refusal(factoryWith(R"("q":1.414)", R"("q":0.1)")),
@@ -168,7 +168,7 @@ TEST(AudioProfileParser, RefusesAQOutOfRange)
               ApiError::OutOfRange);
 }
 
-// uses-cert: stamp GOLD 7497-B10B-5B69-2086
+// uses-cert: stamp GOLD DA3C-9DA5-B4CB-CAE9
 TEST(AudioProfileParser, RefusesFewerThanSixBands)
 {
     EXPECT_EQ(refusal(factoryWith(
@@ -177,7 +177,7 @@ TEST(AudioProfileParser, RefusesFewerThanSixBands)
               ApiError::MissingField);
 }
 
-// uses-cert: stamp GOLD CDAE-1C94-8A94-D23D
+// uses-cert: stamp GOLD 5C92-F8BE-CF73-E603
 TEST(AudioProfileParser, RefusesABandThatIsNotAnObject)
 {
     EXPECT_EQ(refusal(factoryWith(
@@ -186,7 +186,7 @@ TEST(AudioProfileParser, RefusesABandThatIsNotAnObject)
               ApiError::WrongType);
 }
 
-// uses-cert: stamp GOLD 2AAF-860C-6258-0579
+// uses-cert: stamp GOLD 1846-0057-A06E-175C
 TEST(AudioProfileParser, RefusesALevelOutOfRange)
 {
     EXPECT_EQ(refusal(factoryWith(R"("bass_level":0)",
@@ -197,7 +197,7 @@ TEST(AudioProfileParser, RefusesALevelOutOfRange)
               ApiError::OutOfRange);
 }
 
-// uses-cert: stamp GOLD 5165-E29D-9716-70AA
+// uses-cert: stamp GOLD A69D-2BD1-324D-259A
 TEST(AudioProfileParser, RefusesHalfOfTheEnhancements)
 {
     EXPECT_EQ(refusal(factoryWith(R"(,"bass_level":0)", "")),

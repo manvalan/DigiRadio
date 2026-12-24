@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 50A6-6D1B-9F6E-B59A
+// uses-cert: stamp-file GOLD 3389-19D0-CFCB-B904
 /// @file
 /// Carries the samples of the sources of the time to the clock.
 #pragma once
@@ -10,7 +10,7 @@
 namespace svc {
 
 /// One round offers to the sink the latest sample of every source.
-// uses-cert: stamp GOLD B0AD-0602-64EC-F4B3
+// uses-cert: stamp GOLD 2751-6E12-8374-F7E4
 class TimeSync {
 public:
     /// The sources, in the order they are asked, and the sink: the array

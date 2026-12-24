@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3565-3773-4D0C-6CFD
+// uses-cert: stamp-file GOLD 0200-C884-DEB0-E20F
 /// @file
 /// Port to the sound enhancements, the test tone and the factory sound,
 /// given by the owner of the DSP.
@@ -25,7 +25,7 @@ using EnhanceLevel = core::Bounded<std::uint8_t, EnhanceLevelRange>;
 /// Changes the sound. Every call answers within kPortReplyTimeoutMs and
 /// never powers the analog section: with it off the answer is AnalogOff. A
 /// value the DSP refuses is Rejected.
-// uses-cert: stamp GOLD AF66-FE6D-D142-66C2
+// uses-cert: stamp GOLD EAA3-5813-F3BD-8399
 class IEnhancementControl {
 public:
     /// Lets the concrete port release its resources.

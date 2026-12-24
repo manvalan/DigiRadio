@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8066-B28D-2DB5-08F8
+// uses-cert: stamp-file GOLD BA36-5123-CB74-DA21
 /// @file
 /// Tests of the slot table: what each slot holds, what the flash reads show,
 /// and that describing a slot never changes it.
@@ -28,7 +28,7 @@ using boot_shell_test::productionImage;
 using boot_shell_test::safeImage;
 
 /// Content of the slot with the given index, after describing it.
-// uses-cert: stamp GOLD 0A98-817A-053E-49CB
+// uses-cert: stamp GOLD 10A8-E20E-675D-9C2B
 SlotContent contentOf(boot_shell::IdfSlotTable& table, std::uint8_t index)
 {
     const auto slot = table.describe(boot::SlotNumber{index});
@@ -38,7 +38,7 @@ SlotContent contentOf(boot_shell::IdfSlotTable& table, std::uint8_t index)
 
 /// Installs a production image in the running slot and the given image in
 /// the other slot.
-// uses-cert: stamp GOLD 3A08-005C-7C0A-2C9F
+// uses-cert: stamp GOLD 27D9-C82F-62C1-568F
 void installPair(OtaFixture& fixture, std::vector<std::uint8_t> other)
 {
     fixture.installSlot(boot_shell_test::kRunningSlotIndex, productionImage());
@@ -47,7 +47,7 @@ void installPair(OtaFixture& fixture, std::vector<std::uint8_t> other)
 
 using SlotTableTest = OtaFixture;
 
-// uses-cert: stamp GOLD EB7A-306D-C621-7444
+// uses-cert: stamp GOLD 4C38-EF8D-D91F-60C1
 TEST_F(SlotTableTest, BlankSlotIsEmpty)
 {
     installPair(*this, blankImage());
@@ -55,7 +55,7 @@ TEST_F(SlotTableTest, BlankSlotIsEmpty)
               SlotContent::Empty);
 }
 
-// uses-cert: stamp GOLD 3332-BFB2-1D84-FC4A
+// uses-cert: stamp GOLD 6913-8323-1E48-478D
 TEST_F(SlotTableTest, SlotWithoutPartitionIsEmpty)
 {
     installSlot(boot_shell_test::kRunningSlotIndex, productionImage());
@@ -63,7 +63,7 @@ TEST_F(SlotTableTest, SlotWithoutPartitionIsEmpty)
               SlotContent::Empty);
 }
 
-// uses-cert: stamp GOLD 3C05-9285-71C7-38FA
+// uses-cert: stamp GOLD 5ECC-1A47-F37C-AFEA
 TEST_F(SlotTableTest, ImageWithoutMarkerIsProduction)
 {
     installPair(*this, productionImage());
@@ -71,7 +71,7 @@ TEST_F(SlotTableTest, ImageWithoutMarkerIsProduction)
               SlotContent::Production);
 }
 
-// uses-cert: stamp GOLD 4A3A-4983-AD37-EC1F
+// uses-cert: stamp GOLD 2425-A8D8-6735-60FF
 TEST_F(SlotTableTest, MarkerInsideScannedPartMakesSafe)
 {
     installPair(*this, safeImage());
@@ -79,7 +79,7 @@ TEST_F(SlotTableTest, MarkerInsideScannedPartMakesSafe)
               SlotContent::Safe);
 }
 
-// uses-cert: stamp GOLD A00A-0658-8C23-FD35
+// uses-cert: stamp GOLD 50F1-1617-41C4-2125
 TEST_F(SlotTableTest, MarkerSplitAcrossTwoBlocksIsFound)
 {
     const std::size_t split =
@@ -89,7 +89,7 @@ TEST_F(SlotTableTest, MarkerSplitAcrossTwoBlocksIsFound)
               SlotContent::Safe);
 }
 
-// uses-cert: stamp GOLD A271-0354-B6A3-A1B7
+// uses-cert: stamp GOLD D920-6804-A44A-F614
 TEST_F(SlotTableTest, MarkerPastThreeMegabytesMakesSafe)
 {
     installPair(*this,
@@ -98,7 +98,7 @@ TEST_F(SlotTableTest, MarkerPastThreeMegabytesMakesSafe)
               SlotContent::Safe);
 }
 
-// uses-cert: stamp GOLD 9556-4A1A-9A23-B3E6
+// uses-cert: stamp GOLD AEA3-1923-D41D-BF3A
 TEST_F(SlotTableTest, MarkerAtTheEndOfTheSlotMakesSafe)
 {
     installPair(*this, imageWithMarkerAt(boot::kScanLimitBytes
@@ -107,7 +107,7 @@ TEST_F(SlotTableTest, MarkerAtTheEndOfTheSlotMakesSafe)
               SlotContent::Safe);
 }
 
-// uses-cert: stamp GOLD 2315-1D29-96D7-8013
+// uses-cert: stamp GOLD 01C2-D714-6BED-D6ED
 TEST_F(SlotTableTest, RejectsIndexOutOfRange)
 {
     const auto slot = table_.describe(boot_shell_test::kMissingSlot);
@@ -115,7 +115,7 @@ TEST_F(SlotTableTest, RejectsIndexOutOfRange)
     EXPECT_EQ(slot.error(), SlotError::IndexOutOfRange);
 }
 
-// uses-cert: stamp GOLD A54B-284C-8986-2899
+// uses-cert: stamp GOLD 67B8-E18A-6F4A-42B7
 TEST_F(SlotTableTest, ReadFailureIsReadFailed)
 {
     installPair(*this, safeImage());
@@ -125,7 +125,7 @@ TEST_F(SlotTableTest, ReadFailureIsReadFailed)
     EXPECT_EQ(slot.error(), SlotError::ReadFailed);
 }
 
-// uses-cert: stamp GOLD 6F64-AA38-F882-D9DA
+// uses-cert: stamp GOLD 39CC-C4AA-D1B6-A5A0
 TEST_F(SlotTableTest, DescriptionFailureOtherThanNotFoundIsReadFailed)
 {
     installPair(*this, productionImage());
@@ -136,7 +136,7 @@ TEST_F(SlotTableTest, DescriptionFailureOtherThanNotFoundIsReadFailed)
     EXPECT_EQ(slot.error(), SlotError::ReadFailed);
 }
 
-// uses-cert: stamp GOLD 3F32-E8AB-3662-ACE7
+// uses-cert: stamp GOLD 7455-A29C-A819-871A
 TEST_F(SlotTableTest, MarksTheRunningSlot)
 {
     installPair(*this, productionImage());
@@ -148,14 +148,14 @@ TEST_F(SlotTableTest, MarksTheRunningSlot)
     EXPECT_FALSE(other->isRunning());
 }
 
-// uses-cert: stamp GOLD 9611-0FF8-DC1C-28A3
+// uses-cert: stamp GOLD 9D07-486C-41B6-6EA4
 TEST_F(SlotTableTest, ReportsTheRunningIndex)
 {
     EXPECT_EQ(table_.runningIndex(),
               boot_shell_test::kRunningSlot);
 }
 
-// uses-cert: stamp GOLD 598E-AA60-324E-4825
+// uses-cert: stamp GOLD D28D-C520-4D11-F849
 TEST_F(SlotTableTest, DescribingNeverWritesAnySlot)
 {
     installPair(*this, safeImage());

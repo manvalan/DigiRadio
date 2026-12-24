@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 54A3-8300-C62C-0BB0
+// uses-cert: stamp-file GOLD 222A-49E4-F6C7-7DEA
 /// @file
 /// The session with a module of each firmware, and with a mute one.
 #include <gtest/gtest.h>
@@ -23,7 +23,7 @@ using bt1058_test::SessionFixture;
 constexpr std::string_view kProfileSet = bt1058::kAtProfileSetSource;
 
 /// A module with these settings and this firmware.
-// uses-cert: stamp GOLD A282-DA8B-9349-2A88
+// uses-cert: stamp GOLD A149-D951-E437-A9A7
 ModuleModel module(bt1058_test::Firmware firmware,
                    bt1058_test::ModelSettings settings =
                        bt1058_test::rightSettings())
@@ -32,10 +32,10 @@ ModuleModel module(bt1058_test::Firmware firmware,
                        std::move(firmware));
 }
 
-// uses-cert: stamp GOLD 9D9F-F1F1-23C0-C903
+// uses-cert: stamp GOLD 2DAD-4A17-3A28-899E
 class CaseFixture : public SessionFixture {
 protected:
-    // uses-cert: stamp GOLD 5ED4-E4CC-6BDD-F376
+    // uses-cert: stamp GOLD 1061-17B5-7A34-7FFB
     void run(ModuleModel& model)
     {
         converse(model, bt1058_test::kManySteps);
@@ -43,7 +43,7 @@ protected:
 };
 
 /// V2.1.0: the role is MODCFG and the module gets ready.
-// uses-cert: stamp GOLD 0D16-8F08-5A37-8F72
+// uses-cert: stamp GOLD 0AA8-F9DE-4CAF-AEC7
 TEST_F(CaseFixture, V210IsReadyWithModcfg)
 {
     auto model = module(bt1058_test::v210(), bt1058_test::wrongSettings());
@@ -54,7 +54,7 @@ TEST_F(CaseFixture, V210IsReadyWithModcfg)
 }
 
 /// V2.1.2: the role is PROFILE, without one MODCFG line.
-// uses-cert: stamp GOLD C20D-2A05-3A8A-70A2
+// uses-cert: stamp GOLD 1526-5176-8AB4-AA06
 TEST_F(CaseFixture, V212IsReadyWithProfile)
 {
     auto model = module(bt1058_test::v212(), {"0", "0", "0"});
@@ -65,7 +65,7 @@ TEST_F(CaseFixture, V212IsReadyWithProfile)
 }
 
 /// A version never seen that takes MODCFG: nothing written when right.
-// uses-cert: stamp GOLD 03C6-094D-E360-4D78
+// uses-cert: stamp GOLD 4DB1-01DC-43DE-C37C
 TEST_F(CaseFixture, AnUnknownVersionUsesModcfg)
 {
     auto model = module(bt1058_test::v900(Roles::Modcfg));
@@ -76,7 +76,7 @@ TEST_F(CaseFixture, AnUnknownVersionUsesModcfg)
 }
 
 /// A version never seen that refuses both is declared unsupported, once.
-// uses-cert: stamp GOLD BEC4-E32A-6CCF-DD9B
+// uses-cert: stamp GOLD 5391-46AB-29D9-E4B8
 TEST_F(CaseFixture, AnUnknownVersionWithoutARoleIsDeclared)
 {
     auto model = module(bt1058_test::v900(Roles::Neither));
@@ -87,7 +87,7 @@ TEST_F(CaseFixture, AnUnknownVersionWithoutARoleIsDeclared)
 }
 
 /// Without a role the module still does not stay visible.
-// uses-cert: stamp GOLD E6F1-E3F9-48F9-EBE3
+// uses-cert: stamp GOLD 713A-8A92-1EA1-AD39
 TEST_F(CaseFixture, WithoutARoleThePairingWindowIsStillClosed)
 {
     auto model = module(bt1058_test::v900(Roles::Neither), {"0", "0", "0"});
@@ -97,7 +97,7 @@ TEST_F(CaseFixture, WithoutARoleThePairingWindowIsStillClosed)
 }
 
 /// A module that does not answer AT+VER is an unknown one.
-// uses-cert: stamp GOLD 87FD-FE0C-2664-A8C0
+// uses-cert: stamp GOLD F2F6-006D-9480-D1CC
 TEST_F(CaseFixture, ASilentVersionQueryIsAnUnknownFirmware)
 {
     tickAt(kStartMs);

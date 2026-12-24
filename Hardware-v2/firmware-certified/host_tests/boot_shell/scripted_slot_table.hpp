@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 49A8-3558-5F5C-D89F
+// uses-cert: stamp-file GOLD FE09-B5F7-A146-1F1C
 /// @file
 /// Slot table of the sink tests: it answers describe() with the content the
 /// test scripted, and counts the calls, so a test can see the double check.
@@ -16,7 +16,7 @@
 namespace boot_shell_test {
 
 /// Slot table whose contents the test scripts slot by slot.
-// uses-cert: stamp GOLD F1A0-E3FE-A8D4-2A25
+// uses-cert: stamp GOLD 8B31-0395-B5FC-E6AA
 class ScriptedSlotTable final : public boot::ISlotTable {
 public:
     /// Every slot starts empty, with the running index given.

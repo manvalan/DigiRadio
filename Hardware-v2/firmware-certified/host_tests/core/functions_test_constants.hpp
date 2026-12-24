@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D4A0-2B01-6E75-8EBD
+// uses-cert: stamp-file GOLD 09D0-DC2F-4007-563B
 /// @file
 /// Values used only by the tests of the core functions and flash regions.
 #pragma once

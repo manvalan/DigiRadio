@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2EAE-3954-9431-3CA4
+// uses-cert: stamp-file GOLD 9430-A86C-0CB0-66BE
 /// @file
 /// One RDS group with the error counts of its blocks.
 #pragma once
@@ -13,7 +13,7 @@
 namespace radio {
 
 /// A group as the chip gives it: RESP11 to RESP19 of FM_RDS_STATUS.
-// uses-cert: stamp GOLD 711F-2A2B-AD1E-F945
+// uses-cert: stamp GOLD 9089-D7BA-D747-44F9
 class RdsGroup {
 public:
     /// The error byte and the eight block bytes.

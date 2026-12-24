@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5887-4A08-14EE-D8A6
+// uses-cert: stamp-file GOLD 6E5C-5757-BE6B-E628
 /// @file
 /// Port through which the HTTP layer asks for a format of the filesystem.
 #pragma once
@@ -11,7 +11,7 @@
 namespace api {
 
 /// The filesystem, as far as HTTP may change it.
-// uses-cert: stamp GOLD BA08-8C85-0C0C-EAB4
+// uses-cert: stamp GOLD 4CBC-A1A9-AC63-5A21
 class IFsControl {
 public:
     /// Lets the concrete control release its resources.

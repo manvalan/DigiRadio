@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BF53-E259-F0D0-444E
+// uses-cert: stamp-file GOLD F4F5-0675-F60F-CC0E
 /// @file
 /// Factories of the I2S link configuration.
 #include "aio/i2s_link_config.hpp"
@@ -14,14 +14,14 @@ namespace aio {
 namespace {
 
 /// The four lines as a list, to check them one by one.
-// uses-cert: stamp GOLD D20F-5601-6FFB-5091
+// uses-cert: stamp GOLD ACDD-097A-6E7B-8493
 auto asList(const I2sGpioNumbers& pins) noexcept
 {
     return std::array{pins.bclk, pins.ws, pins.dout, pins.din};
 }
 
 /// True when two lines share one GPIO.
-// uses-cert: stamp GOLD 5DBC-2285-76C2-D388
+// uses-cert: stamp GOLD 8BD6-F8E9-8363-E594
 bool hasDuplicate(const I2sGpioNumbers& pins) noexcept
 {
     auto sorted = asList(pins);
@@ -30,14 +30,14 @@ bool hasDuplicate(const I2sGpioNumbers& pins) noexcept
 }
 
 /// True when the pin is wired to the analog domain.
-// uses-cert: stamp GOLD 0DC5-9DDC-2158-1392
+// uses-cert: stamp GOLD 761B-FBF3-4478-5BA5
 bool isAnalogLine(core::GpioNumber pin) noexcept
 {
     return platform::isAnalogDomainPin(pin);
 }
 
 /// True when every line is wired to the analog domain.
-// uses-cert: stamp GOLD EB54-55E9-22DC-BD6B
+// uses-cert: stamp GOLD 8A00-4127-7FB1-CAE1
 bool allInAnalogDomain(const I2sGpioNumbers& pins) noexcept
 {
     return std::ranges::all_of(asList(pins), isAnalogLine);
@@ -45,7 +45,7 @@ bool allInAnalogDomain(const I2sGpioNumbers& pins) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 6DD4-CC8B-E1BF-D7D3
+// uses-cert: stamp GOLD C2EE-10D9-2427-3701
 I2sLinkConfig I2sLinkConfig::forBoard() noexcept
 {
     const I2sGpioNumbers board{
@@ -56,7 +56,7 @@ I2sLinkConfig I2sLinkConfig::forBoard() noexcept
     return I2sLinkConfig{board, kI2sSampleRate};
 }
 
-// uses-cert: stamp GOLD 4D81-C4DE-55C8-012F
+// uses-cert: stamp GOLD 1844-7E6A-F587-9AD5
 std::expected<I2sLinkConfig, I2sConfigError> I2sLinkConfig::make(
     const I2sGpioNumbers& pins, core::Frequency<core::Hz> rate) noexcept
 {

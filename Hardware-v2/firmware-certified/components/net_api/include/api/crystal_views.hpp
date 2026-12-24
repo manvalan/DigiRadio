@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DD66-3AE8-9977-2F60
+// uses-cert: stamp-file GOLD 55CE-CC4C-AD91-F707
 /// @file
 /// The crystal calibration as the HTTP layer sees it.
 #pragma once
@@ -14,21 +14,21 @@
 namespace api {
 
 /// Family of the oscillator bias settings.
-// uses-cert: stamp GOLD 67FE-5100-D0E9-C939
+// uses-cert: stamp GOLD C1F0-EC1F-5D76-B28F
 struct CrystalBiasTag {
     /// Integer that holds the number.
     using Rep = std::uint8_t;
 };
 
 /// Family of the tuning capacitor settings.
-// uses-cert: stamp GOLD BFDB-7C37-E63D-BA33
+// uses-cert: stamp GOLD 3C86-3B29-02B9-D71A
 struct CrystalTrimTag {
     /// Integer that holds the number.
     using Rep = std::uint8_t;
 };
 
 /// Oscillator bias settings.
-// uses-cert: stamp GOLD CB5E-10F3-7810-DB5A
+// uses-cert: stamp GOLD 5675-9BBA-4CCB-F738
 struct CrystalBiasSettingRange {
     /// Lowest.
     static constexpr core::Id<CrystalBiasTag> kMin{kMinCrystalBias};
@@ -37,7 +37,7 @@ struct CrystalBiasSettingRange {
 };
 
 /// Tuning capacitor settings.
-// uses-cert: stamp GOLD 3D0E-BEFF-F94A-3CBC
+// uses-cert: stamp GOLD F5E2-0A2F-AF1C-438D
 struct CrystalTrimSettingRange {
     /// Lowest.
     static constexpr core::Id<CrystalTrimTag> kMin{kMinCrystalTrim};
@@ -46,7 +46,7 @@ struct CrystalTrimSettingRange {
 };
 
 /// Crystal frequencies taken.
-// uses-cert: stamp GOLD 1182-E644-B9A5-99E3
+// uses-cert: stamp GOLD 5D50-FE70-B696-C1C9
 struct CrystalFrequencySettingRange {
     /// Lowest.
     static constexpr core::Frequency<core::Hz> kMin{kMinCrystalHz};
@@ -67,7 +67,7 @@ using CrystalFrequencySetting =
     core::Bounded<core::Frequency<core::Hz>, CrystalFrequencySettingRange>;
 
 /// The three values of a crystal calibration.
-// uses-cert: stamp GOLD 751D-DAF1-62EF-A6D1
+// uses-cert: stamp GOLD C186-C26A-28F1-8A24
 struct CrystalChange {
     /// Crystal frequency.
     CrystalFrequencySetting frequency;
@@ -81,7 +81,7 @@ struct CrystalChange {
 enum class ListeningPolicy : std::uint8_t { Keep, Interrupt };
 
 /// What to measure the crystal against.
-// uses-cert: stamp GOLD 98E4-6837-0A60-1C73
+// uses-cert: stamp GOLD 1DC7-2432-C623-2B6C
 struct CrystalMeasureRequest {
     /// Strong FM station.
     core::Frequency<core::kHz> first{0};
@@ -101,7 +101,7 @@ enum class ProposalChange : std::uint8_t { Changed, Unchanged };
 enum class RestoreOutcome : std::uint8_t { Restored, Failed, Nothing };
 
 /// The result of a measure: a proposal that nothing has stored.
-// uses-cert: stamp GOLD 6BB6-C2B0-B041-AE24
+// uses-cert: stamp GOLD B929-C9F2-7425-C933
 struct CrystalProposalView {
     /// Measured offset of the reference.
     core::Deviation<core::ppm> offset{0};
@@ -119,7 +119,7 @@ struct CrystalProposalView {
 enum class PersistOutcome : std::uint8_t { Persisted, NotPersisted };
 
 /// A crystal calibration the radio runs with now.
-// uses-cert: stamp GOLD B3CE-66BD-FEA9-D70C
+// uses-cert: stamp GOLD 644F-B5A9-91CF-1EE4
 struct CrystalAppliedView {
     /// The values in use.
     CrystalChange applied;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C07B-AFAE-51AF-F28B
+// uses-cert: stamp-file GOLD A863-B2EE-1E77-4455
 /// @file
 /// The automatic power-on preference, stored in NVS.
 #pragma once
@@ -15,7 +15,7 @@
 namespace power_shell {
 
 /// The preference a stored byte means: On for kStoredAutoOn only.
-// uses-cert: stamp GOLD 7AC8-BE85-F95D-9406
+// uses-cert: stamp GOLD 6932-AE73-A89B-47B4
 [[nodiscard]] constexpr power::AutoPreference preferenceOf(
     std::uint8_t stored) noexcept
 {
@@ -24,7 +24,7 @@ namespace power_shell {
 }
 
 /// The byte that stores the preference.
-// uses-cert: stamp GOLD 5E22-3CF6-E684-AB8E
+// uses-cert: stamp GOLD 6A3C-F8B0-332D-DF5B
 [[nodiscard]] constexpr std::uint8_t storedValueOf(
     power::AutoPreference preference) noexcept
 {
@@ -34,11 +34,11 @@ namespace power_shell {
 
 /// Keeps the preference in the platform namespace. It reads the storage on
 /// every query and writes it only in set(). NVS must be started before.
-// uses-cert: stamp GOLD EE60-2FBF-2084-2D22
+// uses-cert: stamp GOLD A2E4-404B-6E81-24DF
 class NvsAnalogPreference final : public power::IAnalogPreference {
 public:
     /// Works through the NVS seam, which outlives the store.
-    // uses-cert: stamp GOLD 4C09-FE4E-A3D8-DF89
+    // uses-cert: stamp GOLD 4FB1-0501-8DC7-06C5
     explicit NvsAnalogPreference(boot_shell::IEspNvsApi& nvs) noexcept
         : nvs_{nvs}
     {

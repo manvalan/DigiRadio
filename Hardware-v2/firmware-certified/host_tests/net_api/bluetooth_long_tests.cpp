@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 145B-1251-7DB8-9C2C
+// uses-cert: stamp-file GOLD 9FB9-6949-3CED-4212
 /// @file
 /// POST /api/bluetooth/enable, disable, scan, connect and reconnect.
 
@@ -21,7 +21,7 @@ using boot::HttpMethod;
 using boot::HttpStatus;
 
 /// The fakes under the endpoints.
-// uses-cert: stamp GOLD 1A99-3CD3-ED06-6523
+// uses-cert: stamp GOLD A960-9BAA-A974-7ED5
 struct Fakes {
     api_test::FakeBluetoothControl control;
     api_test::FakeBluetoothDiscovery discovery;
@@ -29,7 +29,7 @@ struct Fakes {
 };
 
 /// The fakes and the five long endpoints over them.
-// uses-cert: stamp GOLD FEA0-BCEF-5A8C-BA3F
+// uses-cert: stamp GOLD 2512-F843-49E0-FA1A
 struct Rig {
     Fakes fakes;
     api::BluetoothPowerEndpoint on{fakes.control, fakes.gate,
@@ -41,7 +41,7 @@ struct Rig {
     api::BluetoothReconnectEndpoint reconnect{fakes.discovery, fakes.gate};
 };
 
-// uses-cert: stamp GOLD 2FC0-2247-1A21-A52E
+// uses-cert: stamp GOLD A4DA-1F34-45FA-F1DE
 boot::HttpResponse post(api::ILongEndpoint& endpoint,
                         const std::string& body = std::string())
 {
@@ -49,14 +49,14 @@ boot::HttpResponse post(api::ILongEndpoint& endpoint,
     return plain.handle(requestOf(HttpMethod::Post, body));
 }
 
-// uses-cert: stamp GOLD 60F5-6AF3-CBB6-5924
+// uses-cert: stamp GOLD 0312-066D-B6C7-DEB6
 std::string errorBody(const char* reason)
 {
     return std::string(R"({"status":"error","reason":")") + reason + R"("})";
 }
 
 /// A scan body and the seconds it asks.
-// uses-cert: stamp GOLD AE69-8F4B-82F1-0BB6
+// uses-cert: stamp GOLD BCE9-4D28-3259-D466
 struct Asked {
     const char* body;
     int seconds;
@@ -73,7 +73,7 @@ constexpr auto kScanBodies = std::to_array<Asked>({
 });
 
 /// A refused body and its reason.
-// uses-cert: stamp GOLD BE4F-B312-787B-2636
+// uses-cert: stamp GOLD 23AA-4F88-2839-E90F
 struct BadBody {
     const char* body;
     const char* reason;
@@ -91,7 +91,7 @@ constexpr auto kBadConnects = std::to_array<BadBody>({
 
 }  // namespace
 
-// uses-cert: stamp GOLD 3DA6-925D-8661-1F1A
+// uses-cert: stamp GOLD 2547-8B3A-085C-9E59
 TEST(BluetoothPower, OnAndOffAnswerAsTheLegacy)
 {
     Rig rig;
@@ -105,7 +105,7 @@ TEST(BluetoothPower, OnAndOffAnswerAsTheLegacy)
               api::kBtPowerDeadline);
 }
 
-// uses-cert: stamp GOLD A5B8-C9DB-F9BE-90B2
+// uses-cert: stamp GOLD 3198-D4AC-EE36-7BF7
 TEST(BluetoothPower, WithTheAnalogSectionOffItIs503)
 {
     Rig rig;
@@ -117,7 +117,7 @@ TEST(BluetoothPower, WithTheAnalogSectionOffItIs503)
     EXPECT_EQ(response.body, errorBody("analog_off"));
 }
 
-// uses-cert: stamp GOLD 4F44-F5A6-BD0E-2C39
+// uses-cert: stamp GOLD 2698-022F-FA63-6F27
 TEST(BluetoothScan, TheBodyChoosesTheSecondsAndTheDeadlineAddsTheMargin)
 {
     Rig rig;
@@ -134,7 +134,7 @@ TEST(BluetoothScan, TheBodyChoosesTheSecondsAndTheDeadlineAddsTheMargin)
     }
 }
 
-// uses-cert: stamp GOLD 128A-6FFA-96EA-EF72
+// uses-cert: stamp GOLD BBCB-4890-88CB-85AD
 TEST(BluetoothScan, AnUnreadableBodyOrAWrongTypeStartsNoScan)
 {
     Rig rig;
@@ -148,7 +148,7 @@ TEST(BluetoothScan, AnUnreadableBodyOrAWrongTypeStartsNoScan)
     EXPECT_TRUE(rig.fakes.discovery.calls.scans.empty());
 }
 
-// uses-cert: stamp GOLD 970A-90D5-7483-8071
+// uses-cert: stamp GOLD A222-6575-0E6E-A871
 TEST(BluetoothScan, TheDevicesAreListedWithTheirSignal)
 {
     Rig rig;
@@ -163,7 +163,7 @@ TEST(BluetoothScan, TheDevicesAreListedWithTheirSignal)
               R"("name":"Bose","rssi_dbm":-61}]})");
 }
 
-// uses-cert: stamp GOLD E782-A24D-285A-D564
+// uses-cert: stamp GOLD B9F0-14F0-4287-9D1A
 TEST(BluetoothConnect, TheSpeakerIsAskedWithItsNameAndMemory)
 {
     Rig rig;
@@ -181,7 +181,7 @@ TEST(BluetoothConnect, TheSpeakerIsAskedWithItsNameAndMemory)
               api::kBtConnectDeadline);
 }
 
-// uses-cert: stamp GOLD 09F7-6112-4B4E-2E1A
+// uses-cert: stamp GOLD 1AAC-3C5E-3887-7046
 TEST(BluetoothConnect, WithoutSaveTheSpeakerIsNotKept)
 {
     Rig rig;
@@ -192,7 +192,7 @@ TEST(BluetoothConnect, WithoutSaveTheSpeakerIsNotKept)
               api::SpeakerMemory::Forget);
 }
 
-// uses-cert: stamp GOLD 4E0F-0F24-A597-448C
+// uses-cert: stamp GOLD D934-697F-6417-9CE2
 TEST(BluetoothConnect, ABadBodyConnectsNothing)
 {
     Rig rig;
@@ -206,7 +206,7 @@ TEST(BluetoothConnect, ABadBodyConnectsNothing)
     EXPECT_TRUE(rig.fakes.discovery.calls.connections.empty());
 }
 
-// uses-cert: stamp GOLD 0576-40C6-A1AB-1862
+// uses-cert: stamp GOLD E32E-5934-AA20-8965
 TEST(BluetoothReconnect, TheSavedSpeakerIsAskedWithinTheDeadline)
 {
     Rig rig;
@@ -218,7 +218,7 @@ TEST(BluetoothReconnect, TheSavedSpeakerIsAskedWithinTheDeadline)
               api::kBtConnectDeadline);
 }
 
-// uses-cert: stamp GOLD C479-1E36-5A4F-17B4
+// uses-cert: stamp GOLD 9709-B253-9F74-8CB3
 TEST(BluetoothLong, TheFailuresKeepTheLegacyTokens)
 {
     Rig rig;
@@ -235,7 +235,7 @@ TEST(BluetoothLong, TheFailuresKeepTheLegacyTokens)
     EXPECT_EQ(busy.body, errorBody("busy"));
 }
 
-// uses-cert: stamp GOLD 402B-0ED3-6F88-8DE3
+// uses-cert: stamp GOLD 9B1C-A821-9699-0270
 TEST(BluetoothLong, ARefusedCommandReachesNoPort)
 {
     Rig rig;

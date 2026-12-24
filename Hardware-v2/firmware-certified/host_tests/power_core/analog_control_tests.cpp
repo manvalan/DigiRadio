@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0FB5-41A6-FCD0-C18B
+// uses-cert: stamp-file GOLD 225F-E6D4-BC27-D0EC
 /// @file
 /// Host tests of the explicit command control of the analog domain.
 
@@ -29,9 +29,9 @@ const platform::PlatformResult<power::StartupReport> kBootFailed{
     std::unexpected(PlatformError::Nack)};
 
 /// A control over the fake power domain, after a good or a bad start-up.
-// uses-cert: stamp GOLD AF96-11EF-20AA-10BC
+// uses-cert: stamp GOLD 13A1-E498-447B-5D1F
 struct ControlRig {
-    // uses-cert: stamp GOLD 7A5F-1A1D-3A80-469A
+    // uses-cert: stamp GOLD 0133-6907-2978-E2B6
     explicit ControlRig(
         const platform::PlatformResult<power::StartupReport>& boot = kBootOk)
         : control{domain.gate, power::ChargeSafety::fromBoot(boot),
@@ -40,20 +40,20 @@ struct ControlRig {
     }
 
     /// True when the enable line was never driven high and the domain is off.
-    // uses-cert: stamp GOLD ABF3-AE4F-B02F-EC6E
+    // uses-cert: stamp GOLD 0FFC-2BF5-3C7D-3DA3
     [[nodiscard]] bool stayedOff() const
     {
         return domain.enable.outputLevel() == core::PinLevel::Low &&
                !domain.rails.analogEnabled();
     }
 
-    // uses-cert: stamp GOLD 5011-4A14-9F2B-7830
+    // uses-cert: stamp GOLD 1655-5F4C-FE22-FA92
     [[nodiscard]] AnalogState stateNow() const
     {
         return control.state(kStart).state;
     }
 
-    // uses-cert: stamp GOLD 99A7-9745-53CE-8441
+    // uses-cert: stamp GOLD 8649-6268-B905-F1E8
     [[nodiscard]] Refusal refusal() const
     {
         return control.state(kStart).lastRefusal;
@@ -69,7 +69,7 @@ struct ControlRig {
 /// Powers the domain through the gate itself, as a charge-safe control
 /// would have done, and drives every analog pin high, so that a turnOff
 /// that does nothing leaves them driven.
-// uses-cert: stamp GOLD 2567-5BA3-3099-5AF8
+// uses-cert: stamp GOLD 52E0-2D03-A321-8F1E
 void powerOnAndDrivePins(ControlRig& rig)
 {
     ASSERT_TRUE(
@@ -81,7 +81,7 @@ void powerOnAndDrivePins(ControlRig& rig)
 }
 
 /// Checks that every analog pin floats and the enable line is low.
-// uses-cert: stamp GOLD BAAA-BFE6-7A07-91B7
+// uses-cert: stamp GOLD EC59-E84C-AA2F-6A36
 void expectDomainShutDown(const ControlRig& rig)
 {
     for (const FakeGpioPin& pin : rig.domain.analog.pins) {
@@ -93,7 +93,7 @@ void expectDomainShutDown(const ControlRig& rig)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 39FB-8801-F307-344B
+// uses-cert: stamp GOLD 3985-16AF-7EF1-52C4
 TEST(AnalogControl, ConstructionAndQueriesPowerNothing)
 {
     const ControlRig rig;
@@ -103,7 +103,7 @@ TEST(AnalogControl, ConstructionAndQueriesPowerNothing)
     EXPECT_TRUE(rig.domain.enable.calls().empty());
 }
 
-// uses-cert: stamp GOLD 5B9D-451C-32AC-5A1A
+// uses-cert: stamp GOLD 4CB3-A45E-801D-EB6C
 TEST(AnalogControl, BootTurnOffAndAFailedOtaPowerNothing)
 {
     ControlRig rig;
@@ -116,7 +116,7 @@ TEST(AnalogControl, BootTurnOffAndAFailedOtaPowerNothing)
     EXPECT_TRUE(rig.stayedOff());
 }
 
-// uses-cert: stamp GOLD 3BB0-4B3F-411D-3CCD
+// uses-cert: stamp GOLD 6307-13C9-6999-2C6E
 TEST(AnalogControl, UnsafeChargeRefusesWithoutTouchingThePin)
 {
     ControlRig rig{kBootFailed};
@@ -130,7 +130,7 @@ TEST(AnalogControl, UnsafeChargeRefusesWithoutTouchingThePin)
               PlatformError::Nack);
 }
 
-// uses-cert: stamp GOLD 4FC4-5712-1082-1042
+// uses-cert: stamp GOLD 7138-EDBB-F45D-62BF
 TEST(AnalogControl, TurnOffWithUnsafeChargeFloatsPinsAndCutsPower)
 {
     ControlRig rig{kBootFailed};
@@ -141,7 +141,7 @@ TEST(AnalogControl, TurnOffWithUnsafeChargeFloatsPinsAndCutsPower)
     expectDomainShutDown(rig);
 }
 
-// uses-cert: stamp GOLD 566B-E781-7D4A-EAD3
+// uses-cert: stamp GOLD A1D1-9B45-18B7-035C
 TEST(AnalogControl, TurnOffDuringAnOtaFloatsPinsAndCutsPower)
 {
     ControlRig rig{kBootFailed};
@@ -154,7 +154,7 @@ TEST(AnalogControl, TurnOffDuringAnOtaFloatsPinsAndCutsPower)
     expectDomainShutDown(rig);
 }
 
-// uses-cert: stamp GOLD 5CF7-1370-4B8E-6DC4
+// uses-cert: stamp GOLD D965-6105-E2E6-7C2A
 TEST(AnalogControl, AnOtaRefusesTurnOnButNotTurnOff)
 {
     ControlRig rig;
@@ -169,7 +169,7 @@ TEST(AnalogControl, AnOtaRefusesTurnOnButNotTurnOff)
     EXPECT_TRUE(rig.stayedOff());
 }
 
-// uses-cert: stamp GOLD A13B-E710-7424-C102
+// uses-cert: stamp GOLD DC5D-4D41-86A3-CA62
 TEST(AnalogControl, APinErrorIsReturnedAndRemembered)
 {
     ControlRig rig;
@@ -182,7 +182,7 @@ TEST(AnalogControl, APinErrorIsReturnedAndRemembered)
     EXPECT_TRUE(rig.stayedOff());
 }
 
-// uses-cert: stamp GOLD 4821-6F9D-33D1-B338
+// uses-cert: stamp GOLD 15EE-E270-39C2-B257
 TEST(AnalogControl, AnAcceptedTurnOnForgetsTheRefusal)
 {
     ControlRig rig;
@@ -194,7 +194,7 @@ TEST(AnalogControl, AnAcceptedTurnOnForgetsTheRefusal)
     EXPECT_EQ(rig.refusal(), Refusal::None);
 }
 
-// uses-cert: stamp GOLD 9928-BA35-59F6-E71F
+// uses-cert: stamp GOLD 629B-C382-F3B2-7DCB
 TEST(AnalogControl, StateGoesFromOffToSettlingToOnAndBack)
 {
     ControlRig rig;
@@ -210,7 +210,7 @@ TEST(AnalogControl, StateGoesFromOffToSettlingToOnAndBack)
     EXPECT_TRUE(rig.stayedOff());
 }
 
-// uses-cert: stamp GOLD A817-5266-5A90-5F77
+// uses-cert: stamp GOLD 5CB9-7C9F-C1A2-9D24
 TEST(AnalogControl, StatesAndRefusalsHaveTheirHealthNames)
 {
     EXPECT_STREQ(power::textOf(AnalogState::Off), "off");
@@ -223,7 +223,7 @@ TEST(AnalogControl, StatesAndRefusalsHaveTheirHealthNames)
     EXPECT_STREQ(power::textOf(Refusal::PresetSpent), "preset_spent");
 }
 
-// uses-cert: stamp GOLD 75B2-F33E-31FF-9C64
+// uses-cert: stamp GOLD 89B6-6D09-65D0-6B4A
 TEST(AnalogControl, RefusesAPowerOnWhileTheBatteryIsCritical)
 {
     ControlRig rig;
@@ -237,4 +237,39 @@ TEST(AnalogControl, RefusesAPowerOnWhileTheBatteryIsCritical)
     EXPECT_TRUE(rig.stayedOff());
     rig.battery.note(power::BatteryState::Low);
     EXPECT_TRUE(rig.control.turnOn(command(), kStart).has_value());
+}
+
+// The preset of the boot powers nothing while a restart is pending, and is
+// not spent by the refusal.
+// uses-cert: stamp GOLD AE34-870E-62AF-540B
+TEST(AnalogControl, APendingRestartRefusesTheBootPreset)
+{
+    ControlRig rig;
+    rig.domain.restart.value = boot::RestartPending::Yes;
+
+    const auto answer = rig.control.turnOn(
+        platform::CommandAuthority::fromCommand(
+            platform_test::CommandKeyForTests::make(),
+            platform::CommandSource::UserPreset),
+        kStart);
+
+    ASSERT_FALSE(answer.has_value());
+    EXPECT_EQ(answer.error(), PlatformError::RestartPending);
+    EXPECT_EQ(rig.refusal(), Refusal::RestartPending);
+    EXPECT_STREQ(power::textOf(rig.refusal()), "restart_pending");
+    EXPECT_TRUE(rig.domain.enable.calls().empty());
+    EXPECT_FALSE(rig.preset.spent());
+}
+
+// The turn-off of a person is always taken.
+// uses-cert: stamp GOLD F917-AFFD-3FC3-DF15
+TEST(AnalogControl, TurnsOffWithARestartPending)
+{
+    ControlRig rig;
+    powerOnAndDrivePins(rig);
+    rig.domain.restart.value = boot::RestartPending::Yes;
+
+    EXPECT_TRUE(rig.control.turnOff(command()).has_value());
+
+    expectDomainShutDown(rig);
 }

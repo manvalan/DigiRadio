@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0772-53A0-CAFA-FE14
+// uses-cert: stamp-file GOLD 8E91-A929-9660-0E76
 /// @file
 /// Values of the alert, monitor, OTA guard and boot tests. Every number of
 /// those tests has a name here.

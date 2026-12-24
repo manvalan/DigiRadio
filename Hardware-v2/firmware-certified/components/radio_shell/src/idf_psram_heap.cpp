@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD CB66-0EE2-73AA-CFE1
+// uses-cert: stamp-file GOLD 1880-A2FF-ABD5-2556
 /// @file
 /// The external RAM of the board.
 
@@ -8,7 +8,7 @@
 
 namespace radio_shell {
 
-// uses-cert: stamp GOLD 5592-CED4-4FF3-1042
+// uses-cert: stamp GOLD F969-7CA7-F327-5916
 std::span<std::byte> IdfPsramHeap::allocate(core::Size<core::bytes> size)
 {
     const auto bytes = static_cast<std::size_t>(size.value());
@@ -19,7 +19,7 @@ std::span<std::byte> IdfPsramHeap::allocate(core::Size<core::bytes> size)
     return {static_cast<std::byte*>(block), bytes};
 }
 
-// uses-cert: stamp GOLD 5174-4AD0-3251-0ACD
+// uses-cert: stamp GOLD F263-BD94-99F9-4933
 void IdfPsramHeap::release(std::span<std::byte> block)
 {
     heap_caps_free(block.data());

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2C19-88F6-CAA8-0CD4
+// uses-cert: stamp-file GOLD CCAF-7792-4CD9-5DB9
 /// @file
 /// Host tests of the adapter that reads the image state of the running
 /// firmware: each OTA state maps to PendingVerify, Valid or Other, a failed
@@ -21,11 +21,11 @@ using boot::BootImageState;
 }  // namespace
 
 /// Fixture: the adapter over the fake OTA seam of the OTA fixture.
-// uses-cert: stamp GOLD 61CC-2348-BC3A-6AEE
+// uses-cert: stamp GOLD 6BD8-7383-3294-0761
 class IdfBootStateQueryTest : public boot_shell_test::OtaFixture {
 protected:
     /// Sets the state the OTA seam reports and reads it through the adapter.
-    // uses-cert: stamp GOLD B6CC-1A16-6EEF-A35C
+    // uses-cert: stamp GOLD 916F-26AE-9ABC-CCC5
     BootImageState stateOf(boot_shell::EspCode code)
     {
         ota_.state.runningImage = code;
@@ -36,7 +36,7 @@ protected:
 };
 
 /// An image awaiting its first confirm is PendingVerify.
-// uses-cert: stamp GOLD CF36-9ECE-1760-C08D
+// uses-cert: stamp GOLD 120A-F0FB-DE4C-6CE9
 TEST_F(IdfBootStateQueryTest, PendingVerifyCodeIsPendingVerify)
 {
     EXPECT_EQ(stateOf(boot_shell_test::kEspOtaImgPendingVerify),
@@ -44,7 +44,7 @@ TEST_F(IdfBootStateQueryTest, PendingVerifyCodeIsPendingVerify)
 }
 
 /// A confirmed image is Valid.
-// uses-cert: stamp GOLD 3894-6817-925C-1F35
+// uses-cert: stamp GOLD 71A6-8C73-C983-E755
 TEST_F(IdfBootStateQueryTest, ValidCodeIsValid)
 {
     EXPECT_EQ(stateOf(boot_shell_test::kEspOtaImgValid),
@@ -53,7 +53,7 @@ TEST_F(IdfBootStateQueryTest, ValidCodeIsValid)
 
 /// Every other state, including a new or invalid image, is Other: none of
 /// them counts as confirmed.
-// uses-cert: stamp GOLD C59E-8FAB-591E-5D61
+// uses-cert: stamp GOLD BEF9-A816-8239-6B05
 TEST_F(IdfBootStateQueryTest, EveryOtherStateIsOther)
 {
     const boot_shell::EspCode others[] = {
@@ -66,7 +66,7 @@ TEST_F(IdfBootStateQueryTest, EveryOtherStateIsOther)
 }
 
 /// A state that cannot be read is Other, so the image is not confirmed.
-// uses-cert: stamp GOLD 1E6F-2DFE-0F5E-1C4A
+// uses-cert: stamp GOLD 87E4-8554-024A-009D
 TEST_F(IdfBootStateQueryTest, FailedReadIsOther)
 {
     ota_.state.partitionFaults.imageState = boot_shell_test::kEspErrFlashFailed;
@@ -75,7 +75,7 @@ TEST_F(IdfBootStateQueryTest, FailedReadIsOther)
 
 /// Reading the state many times calls no write, mark, boot or abort on the
 /// OTA seam, and the state the seam reports stays the same.
-// uses-cert: stamp GOLD FB85-4536-8513-A461
+// uses-cert: stamp GOLD 9848-8E88-AA6E-F898
 TEST_F(IdfBootStateQueryTest, ReadsChangeNoImage)
 {
     ota_.state.runningImage = boot_shell_test::kEspOtaImgValid;

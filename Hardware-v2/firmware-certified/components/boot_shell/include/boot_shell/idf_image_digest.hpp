@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8DB2-292C-8F7C-7455
+// uses-cert: stamp-file GOLD 2954-59C6-6A41-7173
 /// @file
 /// ESP-IDF read of the digest appended to the running image.
 #pragma once
@@ -8,7 +8,7 @@
 namespace boot_shell {
 
 /// Reads the running partition. Compiled for the target only.
-// uses-cert: stamp GOLD 3C64-F514-FBFC-81E8
+// uses-cert: stamp GOLD 6C10-53B4-57FA-FF6A
 class IdfImageDigest final : public boot::IRunningImage {
 public:
     /// The appended SHA-256, which ESP-IDF recomputes over the image in

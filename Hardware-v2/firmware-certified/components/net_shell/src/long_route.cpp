@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F39A-D14A-3F9B-261D
+// uses-cert: stamp-file GOLD 28C2-8D1E-13AA-6ABD
 /// @file
 /// Route of a long endpoint.
 
@@ -12,7 +12,7 @@
 
 namespace net_shell {
 
-// uses-cert: stamp GOLD D65B-5D42-BC84-A951
+// uses-cert: stamp GOLD 05D3-AB9D-238D-CAE0
 LongRoute::LongRoute(api::ILongEndpoint& endpoint, ILongWorker& worker,
                      boot_shell::IDeferringApi& deferring,
                      const api::ApiRoute& route) noexcept
@@ -21,7 +21,7 @@ LongRoute::LongRoute(api::ILongEndpoint& endpoint, ILongWorker& worker,
 {
 }
 
-// uses-cert: stamp GOLD E7D6-2650-0CEC-6DB4
+// uses-cert: stamp GOLD EAC7-A8DF-F137-A80D
 void LongRoute::onRequest(boot_shell::IEspHttpExchange& exchange)
 {
     auto body = boot_shell::readTextBody(exchange, block_, route_.maxBody);
@@ -39,7 +39,7 @@ void LongRoute::onRequest(boot_shell::IEspHttpExchange& exchange)
 }
 
 /// Busy and Unavailable answer the same in every port domain.
-// uses-cert: stamp GOLD 6EC1-7BFE-BBD9-2837
+// uses-cert: stamp GOLD 4F11-9EF6-E63D-E80F
 void LongRoute::handOver(boot_shell::IEspHttpExchange& exchange,
                          const boot::HttpRequest& request)
 {
@@ -60,13 +60,13 @@ void LongRoute::handOver(boot_shell::IEspHttpExchange& exchange,
     markServed();
 }
 
-// uses-cert: stamp GOLD A532-62B9-A5D1-B4C0
+// uses-cert: stamp GOLD 1527-0F87-0AE4-DE20
 bool LongRoute::served() const noexcept
 {
     return served_.load(std::memory_order_relaxed);
 }
 
-// uses-cert: stamp GOLD 9B26-A7AA-3528-FB0C
+// uses-cert: stamp GOLD 76D2-1DAE-485F-8425
 void LongRoute::answerNow(boot_shell::IEspHttpExchange& exchange,
                           const boot::HttpResponse& response)
 {
@@ -75,7 +75,7 @@ void LongRoute::answerNow(boot_shell::IEspHttpExchange& exchange,
     }
 }
 
-// uses-cert: stamp GOLD 0E3D-C96D-B53F-3708
+// uses-cert: stamp GOLD 235E-02B5-4222-ED35
 void LongRoute::markServed() noexcept
 {
     served_.store(true, std::memory_order_relaxed);

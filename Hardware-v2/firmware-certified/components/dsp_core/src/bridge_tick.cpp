@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 37D1-901A-9E34-2EE2
+// uses-cert: stamp-file GOLD D1BD-5502-5C62-8496
 /// @file
 /// The part of the bridge that runs in the DSP task.
 
@@ -6,7 +6,7 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD D751-548F-B821-D971
+// uses-cert: stamp GOLD 982E-A5EE-8F69-AC1B
 void BridgeTick::serveFor(std::chrono::milliseconds wait)
 {
     const auto request = exchange_.take(wait);
@@ -16,7 +16,7 @@ void BridgeTick::serveFor(std::chrono::milliseconds wait)
     }
 }
 
-// uses-cert: stamp GOLD 91F0-F374-1252-EC9F
+// uses-cert: stamp GOLD 6208-8BA4-2D47-532B
 void BridgeTick::answer(const SigmaRequest& request)
 {
     const BridgeStatusView status = control_.status();

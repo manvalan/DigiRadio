@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 28C8-DEA7-0630-9402
+// uses-cert: stamp-file GOLD 84F8-C945-4FB5-DB48
 /// @file
 /// The two sides of the mailbox of the sleep.
 #pragma once
@@ -11,7 +11,7 @@
 namespace svc {
 
 /// The side of who asks: the API, the alarms and the health card.
-// uses-cert: stamp GOLD 094F-093C-386A-498B
+// uses-cert: stamp GOLD 3041-539D-C26F-9600
 class ISleepControl {
 public:
     /// Lets the concrete control release its resources.
@@ -27,7 +27,7 @@ public:
 };
 
 /// The side of the task that runs the sleep.
-// uses-cert: stamp GOLD 7C51-BFA3-A02F-14BE
+// uses-cert: stamp GOLD D920-D656-11A7-3FFE
 class ISleepInbox {
 public:
     /// Lets the concrete inbox release its resources.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 56E5-3019-2486-D13B
+// uses-cert: stamp-file GOLD E2E3-0D11-1DB1-9306
 /// @file
 /// Host tests of the stepped read of U14 and of its verdict.
 
@@ -17,7 +17,7 @@ using dsp::test::Buffer;
 using dsp::U14State;
 
 /// A chip, the job on it and the image it is compared with.
-// uses-cert: stamp GOLD E97B-226F-3CB3-189F
+// uses-cert: stamp GOLD 7B31-96CC-047D-25F9
 struct Reader {
     dsp::test::FakeU14Link link;
     dsp::Eeprom25aa1024 eeprom{link};
@@ -26,7 +26,7 @@ struct Reader {
     dsp::SelfBootImage image{*dsp::SelfBootImage::parse(bytes)};
 
     /// Steps the job until it ends; the error, if it ended in one.
-    // uses-cert: stamp GOLD 259F-EDA4-43DC-89EF
+    // uses-cert: stamp GOLD 6C51-7D62-F32C-E338
     std::expected<U14State, dsp::U14Error> verdict()
     {
         job.start(image.size());
@@ -44,7 +44,7 @@ struct Reader {
 }  // namespace
 
 /// Every byte equal is Same, and only then.
-// uses-cert: stamp GOLD 19EC-3900-26A6-9CF0
+// uses-cert: stamp GOLD EFA3-D40E-B9C8-63BA
 TEST(U14Read, TheImageInTheChipIsSame)
 {
     Reader reader;
@@ -54,7 +54,7 @@ TEST(U14Read, TheImageInTheChipIsSame)
 }
 
 /// One byte is enough, wherever it is, the last one included.
-// uses-cert: stamp GOLD A011-4761-031C-6111
+// uses-cert: stamp GOLD 319E-133E-5585-6A99
 TEST(U14Read, OneByteMakesItDifferent)
 {
     Reader reader;
@@ -67,7 +67,7 @@ TEST(U14Read, OneByteMakesItDifferent)
 }
 
 /// An erased chip (all 0xFF) is Blank, never Same.
-// uses-cert: stamp GOLD AF01-7A74-7C61-E5B5
+// uses-cert: stamp GOLD 3983-8C17-E8DB-6C9B
 TEST(U14Read, AnErasedChipIsBlank)
 {
     Reader reader;
@@ -75,7 +75,7 @@ TEST(U14Read, AnErasedChipIsBlank)
 }
 
 /// All 0x00 is a bus that answers nothing: Unreadable, never writable.
-// uses-cert: stamp GOLD 1C59-3C69-90EC-C8E4
+// uses-cert: stamp GOLD 9845-50C4-91CD-74D4
 TEST(U14Read, AllZeroIsUnreadable)
 {
     Reader reader;
@@ -84,7 +84,7 @@ TEST(U14Read, AllZeroIsUnreadable)
 }
 
 /// Another signature ends the read at once, without reading a byte.
-// uses-cert: stamp GOLD 2028-42CE-0E08-97A3
+// uses-cert: stamp GOLD A2F1-3E80-F618-960D
 TEST(U14Read, AnotherChipIsUnreadable)
 {
     Reader reader;
@@ -98,7 +98,7 @@ TEST(U14Read, AnotherChipIsUnreadable)
 }
 
 /// The chunks follow each other up to the last byte of the image.
-// uses-cert: stamp GOLD 2306-4CCC-5C4D-8798
+// uses-cert: stamp GOLD 450C-B878-0216-BC39
 TEST(U14Read, ReadsInChunks)
 {
     Reader reader;
@@ -111,7 +111,7 @@ TEST(U14Read, ReadsInChunks)
 }
 
 /// A bus error, a floating status or a chip gone before the end is an error.
-// uses-cert: stamp GOLD 5919-0780-2735-478E
+// uses-cert: stamp GOLD 77B2-E5E5-71CE-0516
 TEST(U14Read, AFailureIsAnError)
 {
     Reader reader;

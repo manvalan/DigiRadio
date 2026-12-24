@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D7B6-E6CC-767C-A818
+// uses-cert: stamp-file GOLD A87F-52FA-63DD-D70C
 /// @file
 /// The values of the fs task, and the margin of its heartbeat.
 #include "storage_shell/fs_task_plan.hpp"
@@ -15,7 +15,7 @@ static_assert(kBlockEraseWorstMs + kFormatYieldMs +
                   boot::kHeartbeatTimeout.value() / 2,
               "a format must beat well inside the heartbeat timeout");
 
-// uses-cert: stamp GOLD B0FF-5EB4-DF12-9627
+// uses-cert: stamp GOLD 229B-0C00-22D5-7BA5
 boot_shell::PeriodicPlan fsTaskPlan() noexcept
 {
     return boot_shell::PeriodicPlan{boot::TaskId::Fs, kFsTaskName,

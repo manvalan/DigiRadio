@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 62E9-A66D-E3AC-650E
+// uses-cert: stamp-file GOLD FC88-C3FC-BC7E-B49F
 /// @file
 /// Limits of the roaming between the nodes of a mesh with one network name.
 #pragma once

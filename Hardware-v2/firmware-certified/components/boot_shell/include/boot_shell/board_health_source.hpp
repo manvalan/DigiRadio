@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1248-AD8D-FC8D-C6FA
+// uses-cert: stamp-file GOLD 9C8F-FE50-4BB0-2C08
 /// @file
 /// Health of the running board, gathered from the live sources and from the
 /// boot records. Reading it changes nothing.
@@ -30,7 +30,7 @@ namespace boot_shell {
 
 /// Sources read at every report: the clock, the station, the HTTP server and
 /// the heartbeats of the tasks.
-// uses-cert: stamp GOLD ECA5-2C89-7DF3-949A
+// uses-cert: stamp GOLD E1A7-C970-2F0C-B6ED
 struct LiveSources {
     /// Uptime of the board.
     const core::IMonotonicClock& clock;
@@ -49,7 +49,7 @@ struct LiveSources {
 };
 
 /// Records read at every report: the guard, the reset history and the slots.
-// uses-cert: stamp GOLD FDE0-B2B8-4562-C899
+// uses-cert: stamp GOLD 187D-4ABB-3C21-1793
 struct RecordSources {
     /// Guard whose last counter write is reported.
     const boot::BootLoopGuard& guard;
@@ -67,7 +67,7 @@ struct RecordSources {
 
 /// What the slots held at the last refresh. The flash is scanned only at a
 /// refresh, never at every health read.
-// uses-cert: stamp GOLD 9A6F-ADA8-70E1-95E5
+// uses-cert: stamp GOLD 1195-87B2-B433-304C
 struct ShellSlotFacts {
     /// Content of the slot the firmware runs from.
     boot::SlotContent runningContent = boot::SlotContent::Empty;
@@ -78,7 +78,7 @@ struct ShellSlotFacts {
 /// Reports the health of the board. The live values are read at each report;
 /// the slot facts are refreshed by a command, so that a health read never
 /// scans the flash.
-// uses-cert: stamp GOLD CA65-E379-2014-06BF
+// uses-cert: stamp GOLD BE91-29E6-7AE1-2210
 class BoardHealthSource final : public boot::IHealthSource {
 public:
     /// Reads the sources it is given, which must outlive the source.

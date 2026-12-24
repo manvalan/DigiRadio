@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2B39-404B-D9C3-934E
+// uses-cert: stamp-file GOLD BC4E-74D7-7243-E521
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -99,7 +99,7 @@ struct Foundations;
 
 /// ESP-IDF seams of the storage: OTA partitions, NVS, reset cause, restart,
 /// running app.
-// uses-cert: stamp GOLD 0858-628B-F021-105D
+// uses-cert: stamp GOLD 4B2D-AEAA-00C3-48C1
 struct StorageSeams {
     /// OTA partition calls.
     boot_shell::IdfOtaApi ota;
@@ -118,7 +118,7 @@ struct StorageSeams {
 };
 
 /// ESP-IDF seams of the radio and of the pins: GPIO, Wi-Fi, HTTP server.
-// uses-cert: stamp GOLD 3316-1D9D-28E6-AD7C
+// uses-cert: stamp GOLD 4FED-B328-D6E3-0DCF
 struct RadioSeams {
     /// BOOT pin.
     boot_shell::IdfGpioApi gpio;
@@ -135,7 +135,7 @@ struct RadioSeams {
 };
 
 /// ESP-IDF seams of time and tasks: timer, delay, task creation.
-// uses-cert: stamp GOLD 034A-9445-B16B-08DD
+// uses-cert: stamp GOLD EFC8-8F3D-8513-5720
 struct TimeSeams {
     /// Timer that counts the uptime.
     boot_shell::IdfClockApi clock;
@@ -147,7 +147,7 @@ struct TimeSeams {
 
 /// Flash-backed state of the boot: slots, boot control, OTA sink, reset
 /// history with its guard, safe credentials and the BOOT button.
-// uses-cert: stamp GOLD 30F7-9680-BD55-A1E2
+// uses-cert: stamp GOLD 32C6-3BAC-0E6F-4187
 struct Persistence {
     /// Builds the state over the storage and radio seams.
     Persistence(StorageSeams& storage, RadioSeams& radio);
@@ -170,7 +170,7 @@ struct Persistence {
 
 /// Link and loopback pieces: station, loopback probe, heartbeats, adapters
 /// of the clock and of the delay, and the task seam of the confirm loop.
-// uses-cert: stamp GOLD DC56-F74D-187B-7959
+// uses-cert: stamp GOLD 94EC-26F5-C1AC-5688
 struct Link {
     /// Builds the link over the radio and time seams.
     Link(RadioSeams& radio, TimeSeams& time);
@@ -191,7 +191,7 @@ struct Link {
     boot_shell::IdfTaskApi& tasks;
 };
 
-// uses-cert: stamp GOLD D6C0-F9FE-EF0B-D97C
+// uses-cert: stamp GOLD FDE2-6A09-8BD2-2234
 struct MaintenanceCrypto {
     /// Builds the ESP-IDF crypto, hashing and random pieces.
     MaintenanceCrypto();
@@ -208,7 +208,7 @@ struct MaintenanceCrypto {
     ble_maint::HashPasswordCheck check;
 };
 
-// uses-cert: stamp GOLD 6B8E-9B68-D2AB-9CE1
+// uses-cert: stamp GOLD 4FF3-C17D-0E67-CF5F
 struct MaintenanceGuard {
     /// Builds the guard and the presence it reads, over the board clock.
     MaintenanceGuard(const boot::IResetHistory& resets,
@@ -222,7 +222,7 @@ struct MaintenanceGuard {
     ble_maint::PhysicalPresence presence;
 };
 
-// uses-cert: stamp GOLD C0A0-3AD3-1D4A-CEEC
+// uses-cert: stamp GOLD 8275-B129-B226-AB57
 struct Maintenance {
     /// Builds the maintenance pieces over the storage, the persistence and
     /// the board clock.
@@ -246,7 +246,7 @@ struct Maintenance {
 
 /// What reads the published state of the module by itself: its two routes of
 /// the boot server and its diag check.
-// uses-cert: stamp GOLD 9394-85E0-6E04-C9D1
+// uses-cert: stamp GOLD 6FFA-4078-A4EA-C942
 struct BtModuleViews {
     /// Builds them over the cells.
     BtModuleViews(const boot::BtStatusCell& status,
@@ -265,7 +265,7 @@ struct BtModuleViews {
 /// The Bluetooth module as the rest of the board sees it: where it is, the
 /// member of the health card that shows it, the orders to its task and the
 /// speaker side.
-// uses-cert: stamp GOLD 5176-8B1C-A14E-29EC
+// uses-cert: stamp GOLD 3BA9-7F0F-D775-7186
 struct Bluetooth {
     /// Builds the views and the speaker side over the cells; reads and
     /// writes nothing.
@@ -291,7 +291,7 @@ struct Bluetooth {
 
 /// HTTP side: the bridge the health route reads through, the three endpoints
 /// and the server that serves them.
-// uses-cert: stamp GOLD DBD2-E4CB-613B-0208
+// uses-cert: stamp GOLD 71F0-5754-9646-4CCF
 struct Web {
     /// Builds the endpoints and the server over the radio seams and the
     /// foundations: persistence, the roaming whose update state wraps the
@@ -315,7 +315,7 @@ struct Web {
 };
 
 /// Groups the decisions of the boot are built over, passed as one object.
-// uses-cert: stamp GOLD 66FB-5E61-A3C5-83E1
+// uses-cert: stamp GOLD A40B-5509-C750-19F5
 struct SupervisionParts {
     /// ESP-IDF seams of the storage, which the image state is read through.
     StorageSeams& storage;
@@ -335,7 +335,7 @@ struct SupervisionParts {
 
 /// Decisions of the boot: the health source, the application, the stop
 /// condition of the loops, the confirm task and the Wi-Fi sampling task.
-// uses-cert: stamp GOLD 664D-526F-D186-B5A1
+// uses-cert: stamp GOLD 7890-545F-6BB1-CA0F
 struct Supervision {
     /// Builds the decisions over the parts they are given and over what the
     /// confirmation waits for.
@@ -358,7 +358,7 @@ struct Supervision {
 };
 
 /// The ESP-IDF seams, built first and kept for the whole boot.
-// uses-cert: stamp GOLD 83DD-6EBA-8316-69DD
+// uses-cert: stamp GOLD A416-A419-D60A-3166
 struct Seams {
     /// Storage seams.
     StorageSeams storage;
@@ -370,7 +370,7 @@ struct Seams {
 
 /// The groups every other group stands on: persistence, link, roaming,
 /// maintenance, Bluetooth, platform and confirmation.
-// uses-cert: stamp GOLD 5080-1C13-08AA-B29A
+// uses-cert: stamp GOLD 768C-8556-49DB-031E
 struct Foundations {
     /// Builds the groups every other group stands on, over the seams.
     explicit Foundations(Seams& seams);
@@ -392,7 +392,7 @@ struct Foundations {
 };
 
 /// What the BLE maintenance is built over, passed as one object.
-// uses-cert: stamp GOLD 992D-3D4B-EF15-54F4
+// uses-cert: stamp GOLD 290A-64C5-FF89-5DFD
 struct BleSideParts {
     /// Password store, Wi-Fi credential sink and guard of the maintenance.
     Maintenance& maintenance;
@@ -407,7 +407,7 @@ struct BleSideParts {
 };
 
 /// BLE maintenance: its endpoints, router, service and task.
-// uses-cert: stamp GOLD B001-F786-7AF7-C6FD
+// uses-cert: stamp GOLD 29C0-05FA-D80B-C8E2
 struct BleSide {
     /// Builds the BLE maintenance over the parts it is given.
     explicit BleSide(const BleSideParts& parts);
@@ -429,7 +429,7 @@ struct BleSide {
 };
 
 /// The whole board; it lives in the frame of the parking entry point.
-// uses-cert: stamp GOLD 1BE6-F5FF-BECA-E8F2
+// uses-cert: stamp GOLD 4BF6-3F9A-F144-B30F
 struct Board {
     /// Builds every group over the seams it holds.
     Board();

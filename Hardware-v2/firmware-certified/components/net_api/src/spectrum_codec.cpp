@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1CE4-8275-BB56-FAA0
+// uses-cert: stamp-file GOLD EDD4-9D9B-C837-A0B2
 /// @file
 /// The sweep bodies of the app contract.
 
@@ -23,7 +23,7 @@ constexpr std::array kStateWords{tokens::kSweepIdle, tokens::kSweepRunning,
 
 /// Adds a level when it was measured.
 template <typename Unit>
-// uses-cert: stamp GOLD 7BE6-4EBE-53ED-A5D0
+// uses-cert: stamp GOLD 21EC-63BA-9A3C-5D2E
 void addLevel(JsonBuilder& object, std::string_view name,
               const std::optional<core::Level<Unit>>& level)
 {
@@ -33,7 +33,7 @@ void addLevel(JsonBuilder& object, std::string_view name,
 }
 
 /// One point of the sweep.
-// uses-cert: stamp GOLD C56A-D581-843C-6B54
+// uses-cert: stamp GOLD B5B5-29E8-E4FB-81A6
 JsonBuilder pointOf(const SpectrumPoint& point)
 {
     JsonBuilder object;
@@ -50,7 +50,7 @@ JsonBuilder pointOf(const SpectrumPoint& point)
 
 }  // namespace
 
-// uses-cert: stamp GOLD A3B4-68CA-8C65-E274
+// uses-cert: stamp GOLD AE04-B944-A992-7778
 std::expected<TunerBand, ApiError> parseSpectrumRequest(std::string_view body)
 {
     const auto object = JsonReader::parse(body);
@@ -68,7 +68,7 @@ std::expected<TunerBand, ApiError> parseSpectrumRequest(std::string_view body)
     return *band;
 }
 
-// uses-cert: stamp GOLD 66A9-A127-1E63-1ED5
+// uses-cert: stamp GOLD 067C-683A-5740-E806
 std::string serializeSpectrum(const SpectrumView& sweep)
 {
     JsonArrayBuilder points;

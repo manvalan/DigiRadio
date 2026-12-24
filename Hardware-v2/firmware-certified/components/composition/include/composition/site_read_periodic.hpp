@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 84F2-317B-06A1-A1BB
+// uses-cert: stamp-file GOLD 5520-839F-9D19-9898
 /// @file
 /// The read of the release site, submitted from a periodic task.
 #pragma once
@@ -13,7 +13,7 @@
 namespace composition {
 
 /// Collaborators of the work, which must outlive it.
-// uses-cert: stamp GOLD 0420-0574-4B19-A4FC
+// uses-cert: stamp GOLD BA25-ABA8-F888-CB83
 struct SiteReadParts {
     /// State of the running image: only a trial asks the site.
     const boot::IBootStateQuery& image;
@@ -27,11 +27,11 @@ struct SiteReadParts {
 
 /// Submits the read while the image is on trial, the network is up and the
 /// schedule says so. It never blocks: the read runs on the long worker.
-// uses-cert: stamp GOLD 040D-B879-FBA6-DA3C
+// uses-cert: stamp GOLD 47F3-6E75-18D3-F1BD
 class SiteReadPeriodic final : public core::IPeriodic {
 public:
     /// Binds the work to its collaborators.
-    // uses-cert: stamp GOLD DAF0-2395-F356-DEF3
+    // uses-cert: stamp GOLD C01C-A68B-0E29-0064
     explicit SiteReadPeriodic(SiteReadParts parts) noexcept : parts_(parts) {}
 
     /// Submits the read when it is due.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D727-FC98-BE65-9F40
+// uses-cert: stamp-file GOLD 067E-BCC5-5E29-8137
 /// @file
 /// Serves one client of the bridge until it goes or the bridge closes.
 #pragma once
@@ -18,11 +18,11 @@ namespace dsp {
 /// Runs in the network task and never touches the bus. The protocol has no
 /// answer to a write, so a write that is refused or fails ends the
 /// connection; a refused read is answered with its failure.
-// uses-cert: stamp GOLD 26BD-EB66-6431-E670
+// uses-cert: stamp GOLD 78F3-8A08-C146-6F76
 class SigmaConnectionLoop {
 public:
     /// Both must outlive this object.
-    // uses-cert: stamp GOLD 9FDB-72DF-D62E-B44A
+    // uses-cert: stamp GOLD 5A90-A797-B2B2-F978
     SigmaConnectionLoop(
         BridgeExchange& exchange, BridgeController& control) noexcept
         : exchange_(exchange), control_(control) {}
@@ -33,12 +33,12 @@ public:
 
 private:
     /// The connection must end.
-    // uses-cert: stamp GOLD ED45-80D2-13F6-DFC1
+    // uses-cert: stamp GOLD 1031-C076-DB4C-DCBA
     struct Drop {};
     using Kept = std::expected<void, Drop>;
 
     /// The client and what was read of its stream.
-    // uses-cert: stamp GOLD 737D-0B4C-DF1C-3890
+    // uses-cert: stamp GOLD F0B9-2479-BC0E-48A9
     struct Stream {
         ISigmaConnection& connection;
         SigmaFrameParser parser{};

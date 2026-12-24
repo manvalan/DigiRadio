@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8357-034C-74A9-EBCB
+// uses-cert: stamp-file GOLD 7AEB-DAB8-BB00-FD8D
 /// @file
 /// Host tests of the command queue of the radio task.
 
@@ -23,13 +23,13 @@ constexpr core::Instant<core::ms> kDeadline{
     core::Delay<core::ms>{kDeadlineMs}};
 
 /// The mailbox over the fakes.
-// uses-cert: stamp GOLD E919-5532-160A-B79C
+// uses-cert: stamp GOLD 9BC6-D6D9-3055-E2CC
 struct Rig {
     radio_shell_test::FakeRadioSignals signals;
     radio_shell::RadioMailbox mailbox{signals, signals};
 
     /// Takes one command and answers it with this outcome.
-    // uses-cert: stamp GOLD 3DB3-3490-8F70-34A8
+    // uses-cert: stamp GOLD 2B3E-0568-0953-EB1B
     void serve(const radio::RadioStatus& outcome)
     {
         const auto taken = mailbox.take(kNoWait);
@@ -38,7 +38,7 @@ struct Rig {
     }
 };
 
-// uses-cert: stamp GOLD 03D1-6A54-6C67-1155
+// uses-cert: stamp GOLD EAEA-04C1-4FEA-11E0
 TEST(RadioMailbox, HandsTheReplyOfTheRadioTaskToTheCaller)
 {
     Rig rig;
@@ -52,7 +52,7 @@ TEST(RadioMailbox, HandsTheReplyOfTheRadioTaskToTheCaller)
     EXPECT_EQ(rig.signals.replies.size(), 1);
 }
 
-// uses-cert: stamp GOLD E10B-D6EB-C2ED-EF37
+// uses-cert: stamp GOLD 7AA3-31E5-364A-F740
 TEST(RadioMailbox, NeverRunsACommandWhoseCallerTimedOut)
 {
     Rig rig;
@@ -62,7 +62,7 @@ TEST(RadioMailbox, NeverRunsACommandWhoseCallerTimedOut)
     EXPECT_FALSE(rig.mailbox.take(kNoWait).has_value());
 }
 
-// uses-cert: stamp GOLD 683D-04A3-04FE-6541
+// uses-cert: stamp GOLD AD87-FCD2-AA31-811D
 TEST(RadioMailbox, NeverStartsACommandPastItsDeadline)
 {
     Rig rig;
@@ -76,7 +76,7 @@ TEST(RadioMailbox, NeverStartsACommandPastItsDeadline)
     EXPECT_FALSE(taken);
 }
 
-// uses-cert: stamp GOLD 3C56-6C79-7E19-3F94
+// uses-cert: stamp GOLD 5F36-F46C-6433-2DA6
 TEST(RadioMailbox, RefusesADeadlineAlreadyPassed)
 {
     Rig rig;
@@ -86,7 +86,7 @@ TEST(RadioMailbox, RefusesADeadlineAlreadyPassed)
     EXPECT_EQ(rig.signals.workRaised, 0);
 }
 
-// uses-cert: stamp GOLD B4BD-91B1-4AA1-F410
+// uses-cert: stamp GOLD DC80-297B-E97D-D13A
 TEST(RadioMailbox, AReplyAfterTheCallerLeftIsDroppedAndTheSlotFreed)
 {
     Rig rig;
@@ -100,7 +100,7 @@ TEST(RadioMailbox, AReplyAfterTheCallerLeftIsDroppedAndTheSlotFreed)
 }
 
 /// Posts from inside the waits until every slot is taken, then once more.
-// uses-cert: stamp GOLD FFD0-8758-E693-C35A
+// uses-cert: stamp GOLD F3B6-C96A-CFDA-4225
 void fill(Rig& rig, std::size_t held, QueueFailure& refused)
 {
     if (held == radio_shell::kRadioQueueDepth) {
@@ -117,7 +117,7 @@ void fill(Rig& rig, std::size_t held, QueueFailure& refused)
     static_cast<void>(rig.mailbox.submit(command::Refresh{}, kDeadline));
 }
 
-// uses-cert: stamp GOLD 00F8-E76B-70A2-7136
+// uses-cert: stamp GOLD D4E9-932E-9720-E61F
 TEST(RadioMailbox, AnswersFullAtOnceWhenEverySlotIsTaken)
 {
     Rig rig;
@@ -127,7 +127,7 @@ TEST(RadioMailbox, AnswersFullAtOnceWhenEverySlotIsTaken)
     EXPECT_EQ(rig.signals.workRaised, radio_shell::kRadioQueueDepth);
 }
 
-// uses-cert: stamp GOLD 90AB-18E7-F7C4-DB66
+// uses-cert: stamp GOLD E1A6-8EC1-8C71-7D21
 TEST(RadioMailbox, GivesTheCommandsInTheOrderTheyCame)
 {
     Rig rig;

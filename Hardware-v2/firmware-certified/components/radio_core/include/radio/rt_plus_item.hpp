@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0225-6754-BE22-7B73
+// uses-cert: stamp-file GOLD BD22-DE60-7707-0040
 /// @file
 /// Title and artist of what is on air.
 #pragma once
@@ -10,7 +10,7 @@
 namespace radio {
 
 /// What RT+ tags in the RadioText; absent parts are not tagged.
-// uses-cert: stamp GOLD D07B-6B88-BA71-CDC8
+// uses-cert: stamp GOLD EC52-1300-7390-B372
 struct RtPlusItem {
     /// Title of the item.
     std::optional<RadioText> title{};

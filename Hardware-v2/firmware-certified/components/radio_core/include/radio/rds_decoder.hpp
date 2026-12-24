@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DE8A-2C36-E539-420B
+// uses-cert: stamp-file GOLD 11B7-F290-0682-B994
 /// @file
 /// Gives each RDS group to the decoders.
 #pragma once
@@ -16,7 +16,7 @@
 namespace radio {
 
 /// What has been decoded of one station. Pure logic.
-// uses-cert: stamp GOLD E544-CC8C-D201-C433
+// uses-cert: stamp GOLD 2F14-91AB-8CAC-34C3
 class RdsDecoder {
 public:
     /// Takes one group read at this instant; a group whose block B is lost

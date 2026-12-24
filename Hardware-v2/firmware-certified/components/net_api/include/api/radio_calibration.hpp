@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EC46-E124-5F4A-CCD1
+// uses-cert: stamp-file GOLD CFE6-AB3D-8C85-5972
 /// @file
 /// Port to the radio calibrations, given by the owner of the radio.
 #pragma once
@@ -15,7 +15,7 @@ namespace api {
 
 /// Stores the calibrations of the board. It writes the NVS only, never an
 /// EEPROM, and never powers the analog section.
-// uses-cert: stamp GOLD DC7F-0E35-6A47-2F16
+// uses-cert: stamp GOLD C015-76EB-87FF-3B74
 class IRadioCalibration {
 public:
     /// Lets the concrete port release its resources.

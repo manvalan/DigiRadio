@@ -1,6 +1,6 @@
-// uses-cert: stamp-file GOLD E4EC-4070-E753-B533
+// uses-cert: stamp-file GOLD AEED-1B9C-F2A2-96E2
 /// @file
-/// GET and POST /api/system/sleep: the timer to standby.
+/// GET and POST /api/system/sleep: the timer to the switch-off.
 #pragma once
 
 #include "api/command_gate.hpp"
@@ -13,11 +13,11 @@ namespace api {
 /// sleep task takes the request later; an empty body is 400 empty_body, any
 /// other refused one 400 invalid_minutes, a start with the analog section
 /// off 503 analog_off.
-// uses-cert: stamp GOLD 3877-F054-CDE5-CF57
+// uses-cert: stamp GOLD FBB0-F802-6BAD-5673
 class SleepTimerEndpoint final : public boot::IEndpoint {
 public:
     /// Serves the route over the mailbox, which must outlive the endpoint.
-    // uses-cert: stamp GOLD ADB0-FC53-9E3B-4B10
+    // uses-cert: stamp GOLD CC1A-09CC-65C1-2E56
     SleepTimerEndpoint(svc::ISleepControl& port,
                        const ICommandGate& gate) noexcept
         : port_(port), gate_(gate)

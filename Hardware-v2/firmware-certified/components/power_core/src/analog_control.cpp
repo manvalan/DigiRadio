@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 40F3-390C-46EF-5954
+// uses-cert: stamp-file GOLD 1ABC-DFCC-BB3B-D0E9
 /// @file
 /// Rules of the explicit switching of the analog domain.
 #include "power/analog_control.hpp"
@@ -8,11 +8,14 @@ namespace power {
 namespace {
 
 /// Why the gate refused to power the domain on.
-// uses-cert: stamp GOLD 47ED-7417-4C2F-A97A
+// uses-cert: stamp GOLD 2A80-0449-4732-2973
 Refusal refusalOf(const platform::PlatformStatus& answer) noexcept
 {
     if (answer.has_value()) {
         return Refusal::None;
+    }
+    if (answer.error() == platform::PlatformError::RestartPending) {
+        return Refusal::RestartPending;
     }
     return answer.error() == platform::PlatformError::OtaInProgress
         ? Refusal::Ota
@@ -20,7 +23,7 @@ Refusal refusalOf(const platform::PlatformStatus& answer) noexcept
 }
 
 /// The origin health reports for a power-on from this source.
-// uses-cert: stamp GOLD DDD3-C7B0-598D-1AD4
+// uses-cert: stamp GOLD 83DF-DBF1-0EAE-A5A0
 PowerOrigin originOf(platform::CommandSource source) noexcept
 {
     if (platform::isPersonCommand(source)) {
@@ -31,7 +34,7 @@ PowerOrigin originOf(platform::CommandSource source) noexcept
 }
 
 /// The error a turn-on stopped before the gate answers with.
-// uses-cert: stamp GOLD 7088-6618-1280-21F2
+// uses-cert: stamp GOLD F61D-4F51-CB9B-D662
 platform::PlatformError errorOf(Refusal barrier) noexcept
 {
     if (barrier == Refusal::BatteryCritical) {
@@ -44,7 +47,7 @@ platform::PlatformError errorOf(Refusal barrier) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD AF79-2C8E-2327-18D3
+// uses-cert: stamp GOLD 1B30-8D67-422D-3454
 platform::PlatformStatus AnalogControl::turnOn(
     const platform::ExplicitCommand& command, core::Instant<core::ms> now)
 {
@@ -59,7 +62,7 @@ platform::PlatformStatus AnalogControl::turnOn(
     return answer;
 }
 
-// uses-cert: stamp GOLD D184-1D45-7FC9-0645
+// uses-cert: stamp GOLD 1D25-2F71-6B72-38D0
 Refusal AnalogControl::barrierTo(platform::CommandSource source) const noexcept
 {
     if (charge_.failure()) {
@@ -73,7 +76,7 @@ Refusal AnalogControl::barrierTo(platform::CommandSource source) const noexcept
     return overPreset ? Refusal::PresetSpent : Refusal::None;
 }
 
-// uses-cert: stamp GOLD A266-9056-FCA3-F886
+// uses-cert: stamp GOLD 76B4-770C-800B-9FE7
 platform::PlatformStatus AnalogControl::enableThroughGate(
     const platform::ExplicitCommand& command, core::Instant<core::ms> now)
 {
@@ -91,25 +94,26 @@ platform::PlatformStatus AnalogControl::enableThroughGate(
     return {};
 }
 
-// uses-cert: stamp GOLD 65D9-44F1-41C6-9F69
+// uses-cert: stamp GOLD 4819-FFDF-12A3-85AD
 platform::PlatformStatus AnalogControl::turnOff(
     const platform::ExplicitCommand& command)
 {
     const std::lock_guard held{commands_};
-    if (platform::isPersonCommand(command.source())) {
+    if (platform::isPersonCommand(command.source()) ||
+        command.source() == platform::CommandSource::IdleGuard) {
         preset_.latch.spend();
     }
     return gate_.shutDown();
 }
 
-// uses-cert: stamp GOLD CF5B-48EC-B3DA-BA84
+// uses-cert: stamp GOLD 7E1A-297F-8254-CEEE
 AnalogStatus AnalogControl::state(core::Instant<core::ms> now) const
 {
     return AnalogStatus{powerAt(now), lastRefusal_, lastOrigin_,
                         preset_.preference.current()};
 }
 
-// uses-cert: stamp GOLD 5889-2FCF-2E2D-62C2
+// uses-cert: stamp GOLD 9153-59DF-AE00-4628
 AnalogState AnalogControl::powerAt(
     core::Instant<core::ms> now) const noexcept
 {

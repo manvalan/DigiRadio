@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1292-DC03-DBEC-6D3C
+// uses-cert: stamp-file GOLD F0A5-BCB4-BC8A-0BED
 /// @file
 /// One order being carried out with the module, one AT line at a time.
 #pragma once
@@ -16,7 +16,7 @@
 namespace bt1058 {
 
 /// A line of an order, and how long its answer may take.
-// uses-cert: stamp GOLD BD7E-9C53-FB98-9979
+// uses-cert: stamp GOLD 30DE-8B08-E886-CE88
 struct BtJobLine {
     /// The line, with its line end; it lives as long as the order.
     std::string_view text;
@@ -27,7 +27,7 @@ struct BtJobLine {
 /// An order as the session drives it: it says the line to write, takes what
 /// the module says and, at the end, tells how it went. No input or output.
 /// An answer is taken only for a line this order wrote.
-// uses-cert: stamp GOLD FAE3-119B-3CA1-685E
+// uses-cert: stamp GOLD 98AB-DA69-BFBB-7029
 class IBtJobRun {
 public:
     /// Lets the concrete order release its resources.
@@ -56,7 +56,7 @@ public:
     [[nodiscard]] virtual std::optional<BtJobReport> report() const = 0;
 
     /// Lines of the module the order could not read, and dropped.
-    // uses-cert: stamp GOLD F910-97A6-9ECA-5C8B
+    // uses-cert: stamp GOLD D2FA-6271-66BD-C64F
     [[nodiscard]] virtual std::size_t discarded() const { return 0; }
 };
 

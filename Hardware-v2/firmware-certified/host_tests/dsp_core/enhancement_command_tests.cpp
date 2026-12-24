@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9AB6-D061-6145-5EA2
+// uses-cert: stamp-file GOLD 321B-28E2-954E-2993
 /// @file
 /// Host tests of the bass enhancer, bass boost and spread commands.
 
@@ -20,14 +20,14 @@ namespace {
 using dsp::test::TaskBench;
 
 /// The word the chip holds in a cell.
-// uses-cert: stamp GOLD 63E8-A7E2-FAD0-B527
+// uses-cert: stamp GOLD 8A8D-A68D-86E7-821F
 std::int32_t held(TaskBench& bench, std::uint16_t cell)
 {
     return dsp::readCellWord(bench.parts.bus, cell).value();
 }
 
 /// A level of the right range.
-// uses-cert: stamp GOLD 69D8-7AF4-857D-ABF1
+// uses-cert: stamp GOLD 477C-7759-7C20-0E14
 dsp::EnhanceLevel level(int percent)
 {
     return dsp::EnhanceLevel::make(percent).value();
@@ -36,7 +36,7 @@ dsp::EnhanceLevel level(int percent)
 }  // namespace
 
 /// Outside the range there is no level.
-// uses-cert: stamp GOLD 437C-7505-14BB-30C2
+// uses-cert: stamp GOLD D7B9-14FE-79ED-232F
 TEST(EnhancementCommand, LevelsOutsideTheRangeAreRefused)
 {
     EXPECT_FALSE(dsp::EnhanceLevel::make(dsp::test::kLevelOver));
@@ -47,7 +47,7 @@ TEST(EnhancementCommand, LevelsOutsideTheRangeAreRefused)
 }
 
 /// Level 0 is a flat filter and curve, level 100 the compiled words.
-// uses-cert: stamp GOLD DE7C-FB75-C9F5-0AD1
+// uses-cert: stamp GOLD 48DD-E936-5465-9176
 TEST(EnhancementCommand, BassBoostGoesBetweenFlatAndCompiled)
 {
     TaskBench bench;
@@ -70,7 +70,7 @@ TEST(EnhancementCommand, BassBoostGoesBetweenFlatAndCompiled)
 
 /// The bass boost is written with the source muted and lets it through
 /// afterwards.
-// uses-cert: stamp GOLD E50A-D964-08DB-E478
+// uses-cert: stamp GOLD C4DD-D02E-2C4F-9DB2
 TEST(EnhancementCommand, BassBoostMutesAroundTheTable)
 {
     TaskBench bench;
@@ -87,7 +87,7 @@ TEST(EnhancementCommand, BassBoostMutesAroundTheTable)
 }
 
 /// A mute the user asked for stays.
-// uses-cert: stamp GOLD 4DF9-2218-EAAF-D211
+// uses-cert: stamp GOLD FD82-C053-86B8-2444
 TEST(EnhancementCommand, BassBoostKeepsTheUsersMute)
 {
     TaskBench bench;
@@ -97,7 +97,7 @@ TEST(EnhancementCommand, BassBoostKeepsTheUsersMute)
 }
 
 /// A failed write leaves the source muted and reports the failure.
-// uses-cert: stamp GOLD C148-270A-AB23-70EB
+// uses-cert: stamp GOLD FA13-2272-14EF-ABEE
 TEST(EnhancementCommand, BassBoostFailureLeavesTheSourceMuted)
 {
     TaskBench bench;
@@ -111,7 +111,7 @@ TEST(EnhancementCommand, BassBoostFailureLeavesTheSourceMuted)
 }
 
 /// The spread scales both of its cells.
-// uses-cert: stamp GOLD 798F-0BFB-2C94-BB04
+// uses-cert: stamp GOLD 2D83-1413-C561-178B
 TEST(EnhancementCommand, SpreadScalesLevelAndFilter)
 {
     TaskBench bench;
@@ -124,7 +124,7 @@ TEST(EnhancementCommand, SpreadScalesLevelAndFilter)
 }
 
 /// The enhancer: switch and intensity.
-// uses-cert: stamp GOLD 674A-75AF-8F01-6DF7
+// uses-cert: stamp GOLD 6693-F467-6D66-9183
 TEST(EnhancementCommand, BassEnhancerSwitchAndIntensity)
 {
     TaskBench bench;
@@ -142,7 +142,7 @@ TEST(EnhancementCommand, BassEnhancerSwitchAndIntensity)
 }
 
 /// The snapshot shows what the chip holds, also after a change.
-// uses-cert: stamp GOLD C37F-9767-E880-139C
+// uses-cert: stamp GOLD CCD1-8151-DBAB-F70D
 TEST(EnhancementCommand, SnapshotShowsTheLevelsReadBack)
 {
     TaskBench bench;
@@ -155,7 +155,7 @@ TEST(EnhancementCommand, SnapshotShowsTheLevelsReadBack)
 }
 
 /// A word no level gives is not turned into a level.
-// uses-cert: stamp GOLD 97CB-F125-34F3-D337
+// uses-cert: stamp GOLD B565-C7EA-1086-9364
 TEST(EnhancementCommand, ImplausibleWordIsUnhealthy)
 {
     TaskBench bench;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4423-52EA-9155-9E2A
+// uses-cert: stamp-file GOLD E712-E416-4810-163E
 /// @file
 /// Parameter words between two settings of a cell. Pure functions.
 #pragma once

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EDFF-599D-12F2-757F
+// uses-cert: stamp-file GOLD 794B-8323-28A8-9E29
 /// @file
 /// Values used only by the tests of the secret text.
 #pragma once

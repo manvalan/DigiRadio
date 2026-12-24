@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BCB3-DCE7-1A37-0079
+// uses-cert: stamp-file GOLD 4C62-3948-A0E6-AF77
 /// @file
 /// Host tests of the calibration port over a fake radio queue.
 
@@ -18,7 +18,7 @@ using radio_api_test::kInBand;
 using Failure = api::CalibrationFailure;
 
 /// A queue that records the request and answers what the test set.
-// uses-cert: stamp GOLD 4B4C-54AB-388C-6800
+// uses-cert: stamp GOLD 045E-D320-8305-E17A
 class ScriptedQueue final : public radio_api::IRadioCommandQueue {
 public:
     std::optional<radio::CalibrationOutcome> answer;
@@ -29,7 +29,7 @@ public:
 
     [[nodiscard]] std::expected<radio::CommandStatus,
                                 radio_api::QueueFailure>
-    // uses-cert: stamp GOLD DD04-BCEA-90DA-0050
+    // uses-cert: stamp GOLD 4190-3A0B-CC2E-9DF1
     submit(const radio::RadioCommand& command,
            core::Instant<core::ms> until) override
     {
@@ -42,7 +42,7 @@ public:
 
 private:
     /// Keeps what was asked.
-    // uses-cert: stamp GOLD 5047-74CB-56E1-073A
+    // uses-cert: stamp GOLD 2AD3-E28E-FCC8-4EB1
     void note(const radio::RadioCommand& command, core::Instant<core::ms> until)
     {
         got = command;
@@ -51,10 +51,10 @@ private:
 };
 
 /// A clock that stands still.
-// uses-cert: stamp GOLD 7A29-A197-1968-8AFA
+// uses-cert: stamp GOLD ACBC-0D68-D3D0-C16F
 class StillClock final : public core::IMonotonicClock {
 public:
-    // uses-cert: stamp GOLD 0994-F2A9-4D6A-2600
+    // uses-cert: stamp GOLD B58F-0D7F-516E-C8FC
     [[nodiscard]] core::Instant<core::ms> now() const override
     {
         return core::Instant<core::ms>{
@@ -63,7 +63,7 @@ public:
 };
 
 /// The values of kProposed as a request writes them.
-// uses-cert: stamp GOLD 5247-16FE-6620-DBD1
+// uses-cert: stamp GOLD 3E18-8191-5589-E429
 api::CrystalChange accepted()
 {
     const core::Id<api::CrystalBiasTag> bias{radio_api_test::kBiasSetting};
@@ -75,7 +75,7 @@ api::CrystalChange accepted()
 }
 
 /// The adapter over the fakes.
-// uses-cert: stamp GOLD C080-1205-2686-C463
+// uses-cert: stamp GOLD 2A3F-6224-DE86-84BD
 struct Rig {
     ScriptedQueue queue;
     StillClock clock;
@@ -85,7 +85,7 @@ struct Rig {
                                                  antennas};
 
     /// A measure of one station in band.
-    // uses-cert: stamp GOLD 774D-0F4A-F0C6-18D9
+    // uses-cert: stamp GOLD A7BB-74F6-5AB0-EE84
     [[nodiscard]] std::expected<api::CrystalProposalView, Failure> measure()
     {
         return adapter.measureCrystal(
@@ -94,7 +94,7 @@ struct Rig {
     }
 
     /// Measures the proposal and leaves the report as the next answer.
-    // uses-cert: stamp GOLD 4862-3A4A-976B-F31C
+    // uses-cert: stamp GOLD 734B-7BB9-3247-DDA6
     void propose()
     {
         queue.answer = radio_api_test::kProposal;
@@ -103,7 +103,7 @@ struct Rig {
     }
 
     /// The change that confirms the proposal.
-    // uses-cert: stamp GOLD 00A4-5CCE-9117-7E05
+    // uses-cert: stamp GOLD 6AF0-D5F4-2DEA-32E7
     [[nodiscard]] std::expected<api::CrystalAppliedView, Failure> apply()
     {
         return adapter.applyCrystal(accepted(), radio_api_test::kApplyWithin);
@@ -112,7 +112,7 @@ struct Rig {
 
 }  // namespace
 
-// uses-cert: stamp GOLD 7445-98AD-C844-CA66
+// uses-cert: stamp GOLD 4DDF-B99C-38D3-D77C
 TEST(CalibrationAdapter, MapsAProposalWithinTheMeasureBudget)
 {
     Rig rig;
@@ -126,7 +126,7 @@ TEST(CalibrationAdapter, MapsAProposalWithinTheMeasureBudget)
     EXPECT_EQ(rig.queue.deadline, radio_api_test::kMeasureDeadline);
 }
 
-// uses-cert: stamp GOLD 9A2B-E64A-A32E-08A9
+// uses-cert: stamp GOLD 011E-93EF-FC1E-5797
 TEST(CalibrationAdapter, MapsAReportWithinTheApplyBudget)
 {
     Rig rig;
@@ -137,7 +137,7 @@ TEST(CalibrationAdapter, MapsAReportWithinTheApplyBudget)
     EXPECT_EQ(rig.queue.deadline, radio_api_test::kApplyDeadline);
 }
 
-// uses-cert: stamp GOLD 8E3D-276D-2A5C-91D2
+// uses-cert: stamp GOLD 113A-0E2C-6243-6C0E
 TEST(CalibrationAdapter, SendsTheValuesOfTheChange)
 {
     Rig rig;
@@ -149,7 +149,7 @@ TEST(CalibrationAdapter, SendsTheValuesOfTheChange)
     EXPECT_EQ(sent.crystal->value(), radio_api_test::kAccepted);
 }
 
-// uses-cert: stamp GOLD 1D0F-8306-E1A6-FD3E
+// uses-cert: stamp GOLD BB03-71ED-C412-F1A9
 TEST(CalibrationAdapter, RefusesAStationOutsideTheBandWithoutAsking)
 {
     Rig rig;
@@ -161,7 +161,7 @@ TEST(CalibrationAdapter, RefusesAStationOutsideTheBandWithoutAsking)
     EXPECT_FALSE(rig.queue.got.has_value());
 }
 
-// uses-cert: stamp GOLD 26D7-C84E-93B7-47C8
+// uses-cert: stamp GOLD ECAF-E94E-D920-75E6
 TEST(CalibrationAdapter, TellsTheErrorOfTheRadio)
 {
     Rig rig;
@@ -173,7 +173,7 @@ TEST(CalibrationAdapter, TellsTheErrorOfTheRadio)
     EXPECT_EQ(rig.apply().error(), Failure::AnalogOff);
 }
 
-// uses-cert: stamp GOLD 76CA-21E0-F174-DE78
+// uses-cert: stamp GOLD C663-3710-6CA2-04E5
 TEST(CalibrationAdapter, TellsWhenTheRadioDoesNotAnswer)
 {
     Rig rig;
@@ -183,7 +183,7 @@ TEST(CalibrationAdapter, TellsWhenTheRadioDoesNotAnswer)
     EXPECT_EQ(rig.measure().error(), Failure::Unavailable);
 }
 
-// uses-cert: stamp GOLD EB22-28E6-7B6C-F1ED
+// uses-cert: stamp GOLD 9ACA-D18B-49CA-DA92
 TEST(CalibrationAdapter, TellsThatAScanHoldsTheRadio)
 {
     Rig rig;
@@ -191,7 +191,7 @@ TEST(CalibrationAdapter, TellsThatAScanHoldsTheRadio)
     EXPECT_EQ(rig.measure().error(), Failure::Busy);
 }
 
-// uses-cert: stamp GOLD 5A30-83DF-B3B2-317F
+// uses-cert: stamp GOLD F870-5943-3548-1D50
 TEST(CalibrationAdapter, AsksNothingToTheRadioWithTheAnalogSideOff)
 {
     Rig rig;
@@ -202,7 +202,7 @@ TEST(CalibrationAdapter, AsksNothingToTheRadioWithTheAnalogSideOff)
     EXPECT_FALSE(rig.queue.got.has_value());
 }
 
-// uses-cert: stamp GOLD 8EEB-9F50-F1CB-0499
+// uses-cert: stamp GOLD 5E48-F91F-BE3B-7319
 TEST(CalibrationAdapter, KeepsTheAntennaCapacitorOfABand)
 {
     Rig rig;
@@ -214,7 +214,7 @@ TEST(CalibrationAdapter, KeepsTheAntennaCapacitorOfABand)
     EXPECT_FALSE(rig.antennas.load(radio::Band::Fm));
 }
 
-// uses-cert: stamp GOLD 4421-19B2-3555-43B2
+// uses-cert: stamp GOLD 795C-58FE-F39D-38BD
 TEST(CalibrationAdapter, TellsThatTheCapacitorWasNotStored)
 {
     Rig rig;

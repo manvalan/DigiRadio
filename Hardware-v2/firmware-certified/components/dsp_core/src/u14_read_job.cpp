@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3E10-A20E-76BB-DF25
+// uses-cert: stamp-file GOLD 1193-FC9E-2680-A59D
 /// @file
 /// Reading U14 in steps.
 
@@ -11,7 +11,7 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD A1BC-F7B6-A9EA-3F17
+// uses-cert: stamp GOLD BCC4-64C1-B65C-0AF4
 void U14ReadJob::start(core::Size<core::bytes> length)
 {
     buffer_.assign(static_cast<std::size_t>(length.value()), 0);
@@ -19,7 +19,7 @@ void U14ReadJob::start(core::Size<core::bytes> length)
     signature_.reset();
 }
 
-// uses-cert: stamp GOLD 49A3-7789-D2FE-1DB6
+// uses-cert: stamp GOLD F5AD-C788-A9D3-3ACB
 std::expected<U14Progress, U14Error> U14ReadJob::step()
 {
     if (!signature_) {
@@ -34,14 +34,14 @@ std::expected<U14Progress, U14Error> U14ReadJob::step()
     return confirm().transform([] { return U14Progress::Done; });
 }
 
-// uses-cert: stamp GOLD 7111-56AB-DD70-FC43
+// uses-cert: stamp GOLD E859-CAB3-E680-6023
 U14Sample U14ReadJob::sample() const
 {
     return {signature_.value_or(U14Signature{std::byte{0}}),
         std::span{buffer_}.first(next_)};
 }
 
-// uses-cert: stamp GOLD 9D4D-6230-7E13-024E
+// uses-cert: stamp GOLD 88C6-60B2-C7BB-1518
 core::Ratio<core::percent> U14ReadJob::done() const
 {
     if (buffer_.empty()) {
@@ -54,7 +54,7 @@ core::Ratio<core::percent> U14ReadJob::done() const
 
 /// The status is read only to refuse a line that floats after a good
 /// signature.
-// uses-cert: stamp GOLD E87B-D4D5-0E0E-438F
+// uses-cert: stamp GOLD C6B2-D9D7-235F-D67B
 std::expected<void, U14Error> U14ReadJob::probe()
 {
     const auto signature = eeprom_.signature();
@@ -68,7 +68,7 @@ std::expected<void, U14Error> U14ReadJob::probe()
     return eeprom_.status().transform([](const U14Status&) {});
 }
 
-// uses-cert: stamp GOLD 9FCA-8972-4DDA-15DA
+// uses-cert: stamp GOLD 1849-F354-AF31-7CC5
 std::expected<void, U14Error> U14ReadJob::chunk()
 {
     const std::size_t count =
@@ -83,7 +83,7 @@ std::expected<void, U14Error> U14ReadJob::chunk()
     return read;
 }
 
-// uses-cert: stamp GOLD 7C50-135E-7713-BC29
+// uses-cert: stamp GOLD 3DC7-AF62-9414-04FA
 std::expected<void, U14Error> U14ReadJob::confirm()
 {
     const auto again = eeprom_.signature();

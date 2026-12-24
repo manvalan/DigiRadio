@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7564-395A-CB56-7C0B
+// uses-cert: stamp-file GOLD 2761-F82F-85A4-09C4
 /// @file
 /// Failure causes of the ADAU1452 code.
 #pragma once

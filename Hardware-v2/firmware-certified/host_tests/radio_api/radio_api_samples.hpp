@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F89E-0861-D61C-FD44
+// uses-cert: stamp-file GOLD 98EC-32DB-10D3-B697
 /// @file
 /// Sample service lists of the radio adapter tests.
 #pragma once
@@ -12,7 +12,7 @@
 namespace radio_api_test {
 
 /// A list with one service that can play.
-// uses-cert: stamp GOLD 9768-1CEC-A988-5F40
+// uses-cert: stamp GOLD 431F-7E2B-E8CE-7A97
 inline radio::ServiceList sampleList()
 {
     radio::DabService service{};

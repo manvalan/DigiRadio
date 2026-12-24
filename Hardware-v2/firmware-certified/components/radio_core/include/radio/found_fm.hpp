@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 543A-8607-AAAA-231A
+// uses-cert: stamp-file GOLD A859-EFF9-C3EA-0825
 /// @file
 /// The station of the list that a measure describes.
 #pragma once

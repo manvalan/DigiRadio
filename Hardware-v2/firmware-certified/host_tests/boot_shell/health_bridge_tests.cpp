@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0F0C-B98B-961D-0AD2
+// uses-cert: stamp-file GOLD 457E-FFE4-0355-93AF
 /// @file
 /// Host tests of the health bridge: reads go to the bound source, and a read
 /// before the binding is a zeroed health.
@@ -16,7 +16,7 @@ namespace {
 using test_time::at;
 
 /// Health report with the given uptime and nothing else set.
-// uses-cert: stamp GOLD C7ED-B26C-B96B-BB0D
+// uses-cert: stamp GOLD F0AD-2983-59E5-604A
 boot::HealthReport reportWithUptime(core::Delay<core::ms> uptime)
 {
     boot::HealthReport report{};
@@ -27,7 +27,7 @@ boot::HealthReport reportWithUptime(core::Delay<core::ms> uptime)
 }  // namespace
 
 /// Before any binding the bridge reports a zeroed health.
-// uses-cert: stamp GOLD 71D3-37B1-698F-8A7A
+// uses-cert: stamp GOLD 8A27-481A-E46A-353D
 TEST(HealthBridgeTest, UnboundReadIsZeroed)
 {
     const boot_shell::HealthBridge bridge;
@@ -38,7 +38,7 @@ TEST(HealthBridgeTest, UnboundReadIsZeroed)
 }
 
 /// Once bound, every read is the bound source's report.
-// uses-cert: stamp GOLD 559F-16DD-A47F-20B7
+// uses-cert: stamp GOLD 169A-8FC8-CF89-70F8
 TEST(HealthBridgeTest, BoundReadIsTheSourceReport)
 {
     fakes::FakeHealthSource source;

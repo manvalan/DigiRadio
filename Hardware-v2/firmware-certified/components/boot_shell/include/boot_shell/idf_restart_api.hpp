@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FFC7-4C77-0853-37D3
+// uses-cert: stamp-file GOLD DACC-9ED0-9CC8-A029
 /// @file
 /// ESP-IDF implementation of the restart seam.
 #pragma once
@@ -11,7 +11,7 @@ namespace boot_shell {
 
 /// Waits in the calling task, then reboots through ESP-IDF. Compiled for the
 /// target only.
-// uses-cert: stamp GOLD 8F42-731F-DD95-7C7C
+// uses-cert: stamp GOLD 15BA-F1F7-4B38-9B43
 class IdfRestartApi final : public IEspRestartApi {
 public:
     /// Waits for the delay, then reboots the board.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1810-4E2C-3BFC-D75E
+// uses-cert: stamp-file GOLD 7B59-0F0C-EB26-E07B
 /// @file
 /// The exact comparison of the network name of the record.
 
@@ -9,13 +9,13 @@
 
 namespace boot_shell {
 
-// uses-cert: stamp GOLD 9818-FC77-301B-5106
+// uses-cert: stamp GOLD 2C1B-799F-2A23-B603
 IdfLinkedNetwork::IdfLinkedNetwork(const IEspApRecordApi& api) noexcept
     : api_(api)
 {
 }
 
-// uses-cert: stamp GOLD 4BD0-2CD1-870E-6AD6
+// uses-cert: stamp GOLD DAA7-8290-3050-DF4C
 bool IdfLinkedNetwork::carries(const boot::WifiCredentials& credentials) const
 {
     const auto field = api_.ssidField();

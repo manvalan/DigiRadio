@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 997D-67E1-F5F1-C602
+// uses-cert: stamp-file GOLD E98D-A7AC-5746-6EE7
 /// @file
 /// Tests of NvsBlobStore and of the list of namespaces the production may
 /// write: the safe Wi-Fi namespace is readable, never writable.
@@ -32,7 +32,7 @@ constexpr std::size_t kBlobBytes = boot_shell_test::kTestBlobBytes;
 const std::vector<std::uint8_t> kBlob(kBlobBytes, 1);
 
 /// Name the fake stores a blob under.
-// uses-cert: stamp GOLD 7A35-6CA3-204E-2B91
+// uses-cert: stamp GOLD 7399-3A97-BB57-15E0
 std::string stored(const char* nameSpace, const char* key)
 {
     return std::string(nameSpace) + "/" + key;
@@ -41,11 +41,11 @@ std::string stored(const char* nameSpace, const char* key)
 }  // namespace
 
 /// Fixture: a store over the fake NVS, in a namespace of the production.
-// uses-cert: stamp GOLD 7409-44ED-4E9B-95BA
+// uses-cert: stamp GOLD 9F8D-BB97-0F6F-8BC4
 class NvsBlobStoreFixture : public ::testing::Test {
 protected:
     /// Reads the blob into a buffer of the given size.
-    // uses-cert: stamp GOLD 5B0D-4790-189C-6A9F
+    // uses-cert: stamp GOLD E064-6A17-D747-107D
     std::expected<std::optional<std::size_t>, BlobError> readInto(
         std::size_t capacity)
     {
@@ -58,7 +58,7 @@ protected:
     std::vector<std::uint8_t> buffer_;
 };
 
-// uses-cert: stamp GOLD 2976-9BE5-0219-6EE0
+// uses-cert: stamp GOLD 230C-6696-BD35-699D
 TEST(NvsNamespaces, TheProductionNamespacesAreWritable)
 {
     EXPECT_TRUE(boot_shell::isProductionNamespace("wifi_prod"));
@@ -66,7 +66,7 @@ TEST(NvsNamespaces, TheProductionNamespacesAreWritable)
     EXPECT_TRUE(boot_shell::isProductionNamespace("boot_guard"));
 }
 
-// uses-cert: stamp GOLD A078-3E1D-90AA-AB16
+// uses-cert: stamp GOLD 7F44-FDD4-CA2E-5FA2
 TEST(NvsNamespaces, TheServicesNamespaceIsWritableAndIsNotTheSafeOne)
 {
     EXPECT_TRUE(boot_shell::isProductionNamespace("dr_svc"));
@@ -75,7 +75,7 @@ TEST(NvsNamespaces, TheServicesNamespaceIsWritableAndIsNotTheSafeOne)
 }
 
 /// The radio calibration has a writable namespace of its own.
-// uses-cert: stamp GOLD 88AB-3860-9EF8-1F88
+// uses-cert: stamp GOLD AB93-BD13-96DD-15D1
 TEST(NvsNamespaces, TheRadioNamespaceIsWritableAndIsNotTheSafeOne)
 {
     EXPECT_TRUE(boot_shell::isProductionNamespace("dr_radio"));
@@ -83,7 +83,7 @@ TEST(NvsNamespaces, TheRadioNamespaceIsWritableAndIsNotTheSafeOne)
     EXPECT_STRNE(boot_shell::kRadioNamespace, boot::kSafeWifiNamespace);
 }
 
-// uses-cert: stamp GOLD BD8E-3705-7143-7825
+// uses-cert: stamp GOLD 850F-D49E-BF6A-4992
 TEST(NvsNamespaces, TheSafeAndUnknownNamespacesAreNot)
 {
     EXPECT_FALSE(boot_shell::isProductionNamespace(boot::kSafeWifiNamespace));
@@ -92,7 +92,7 @@ TEST(NvsNamespaces, TheSafeAndUnknownNamespacesAreNot)
     EXPECT_FALSE(boot_shell::isProductionNamespace("ble_main"));
 }
 
-// uses-cert: stamp GOLD D281-44B3-06A0-6F71
+// uses-cert: stamp GOLD 4744-083A-09BC-4735
 TEST_F(NvsBlobStoreFixture, WriteStoresTheBlobAndCommits)
 {
     ASSERT_TRUE(store_.write(kKey, kBlob).has_value());
@@ -101,7 +101,7 @@ TEST_F(NvsBlobStoreFixture, WriteStoresTheBlobAndCommits)
     EXPECT_EQ(nvs_.state.blobs.commits, 1);
 }
 
-// uses-cert: stamp GOLD 607F-5234-4F46-634F
+// uses-cert: stamp GOLD 6D12-4149-5A82-8B3A
 TEST_F(NvsBlobStoreFixture, ReadReturnsWhatWasWritten)
 {
     ASSERT_TRUE(store_.write(kKey, kBlob).has_value());
@@ -114,7 +114,7 @@ TEST_F(NvsBlobStoreFixture, ReadReturnsWhatWasWritten)
     EXPECT_EQ(buffer_, kBlob);
 }
 
-// uses-cert: stamp GOLD CF5E-C849-F371-6A87
+// uses-cert: stamp GOLD E58B-8668-6CDC-7662
 TEST_F(NvsBlobStoreFixture, MissingKeyReadsAsNothingNotAsAnError)
 {
     const auto size = readInto(kBlob.size());
@@ -123,7 +123,7 @@ TEST_F(NvsBlobStoreFixture, MissingKeyReadsAsNothingNotAsAnError)
     EXPECT_FALSE(size->has_value());
 }
 
-// uses-cert: stamp GOLD 845C-10D8-7714-405C
+// uses-cert: stamp GOLD A6D3-30A5-317E-357E
 TEST_F(NvsBlobStoreFixture, BufferThatIsTooSmallIsReported)
 {
     ASSERT_TRUE(store_.write(kKey, kBlob).has_value());
@@ -134,7 +134,7 @@ TEST_F(NvsBlobStoreFixture, BufferThatIsTooSmallIsReported)
     EXPECT_EQ(size.error(), BlobError::TooLarge);
 }
 
-// uses-cert: stamp GOLD A577-05C6-DFD4-5C2D
+// uses-cert: stamp GOLD 4F6A-9F8A-50EA-FC18
 TEST_F(NvsBlobStoreFixture, ReadFaultIsReported)
 {
     nvs_.state.faults.get = boot_shell_test::kEspErrNvsFailed;
@@ -145,7 +145,7 @@ TEST_F(NvsBlobStoreFixture, ReadFaultIsReported)
     EXPECT_EQ(size.error(), BlobError::ReadFailed);
 }
 
-// uses-cert: stamp GOLD 5CAF-11F9-F274-7C7F
+// uses-cert: stamp GOLD 1CE9-7C6E-9EB2-5BD4
 TEST_F(NvsBlobStoreFixture, FailedOpenIsReportedAndNothingIsLeftOpen)
 {
     nvs_.state.faults.open = boot_shell_test::kEspErrNvsFailed;
@@ -157,7 +157,7 @@ TEST_F(NvsBlobStoreFixture, FailedOpenIsReportedAndNothingIsLeftOpen)
     EXPECT_TRUE(nvs_.state.openSessions.empty());
 }
 
-// uses-cert: stamp GOLD AFA5-F87C-D71D-4EDA
+// uses-cert: stamp GOLD 5D33-DB1E-424E-E0AE
 TEST_F(NvsBlobStoreFixture, FailedSetIsReportedWithoutCommitAndClosesTheSession)
 {
     nvs_.state.faults.set = boot_shell_test::kEspErrNvsFailed;
@@ -170,7 +170,7 @@ TEST_F(NvsBlobStoreFixture, FailedSetIsReportedWithoutCommitAndClosesTheSession)
     EXPECT_TRUE(nvs_.state.openSessions.empty());
 }
 
-// uses-cert: stamp GOLD 94D6-499B-3AD1-7E50
+// uses-cert: stamp GOLD 96D0-A80B-738B-E3B0
 TEST_F(NvsBlobStoreFixture, FailedCommitIsReportedAndClosesTheSession)
 {
     nvs_.state.faults.commit = boot_shell_test::kEspErrNvsFailed;
@@ -182,7 +182,7 @@ TEST_F(NvsBlobStoreFixture, FailedCommitIsReportedAndClosesTheSession)
     EXPECT_TRUE(nvs_.state.openSessions.empty());
 }
 
-// uses-cert: stamp GOLD 4926-EE9F-B92C-D180
+// uses-cert: stamp GOLD E6A8-3BF2-88B4-47D0
 TEST_F(NvsBlobStoreFixture, EraseRemovesOnlyThatKey)
 {
     ASSERT_TRUE(store_.write(kKey, kBlob).has_value());
@@ -195,13 +195,13 @@ TEST_F(NvsBlobStoreFixture, EraseRemovesOnlyThatKey)
               1U);
 }
 
-// uses-cert: stamp GOLD F4B5-6E64-92DA-C106
+// uses-cert: stamp GOLD F681-A928-72AE-3518
 TEST_F(NvsBlobStoreFixture, ErasingAMissingKeyIsNotAnError)
 {
     EXPECT_TRUE(store_.erase(kKey).has_value());
 }
 
-// uses-cert: stamp GOLD 252C-8C5B-1923-EFB4
+// uses-cert: stamp GOLD 2088-EF8C-CA5B-0EC2
 TEST(NvsBlobStore, TheSafeNamespaceIsNeverWrittenNorErased)
 {
     FakeEspNvsApi nvs;
@@ -218,7 +218,7 @@ TEST(NvsBlobStore, TheSafeNamespaceIsNeverWrittenNorErased)
     EXPECT_TRUE(nvs.state.openedNamespaces.empty());
 }
 
-// uses-cert: stamp GOLD E748-75C8-89F0-FD8B
+// uses-cert: stamp GOLD 91C4-74C6-274E-9B4D
 TEST(NvsBlobStore, TheSafeNamespaceCanBeRead)
 {
     FakeEspNvsApi nvs;
@@ -233,7 +233,7 @@ TEST(NvsBlobStore, TheSafeNamespaceCanBeRead)
     EXPECT_EQ(**size, kBlob.size());
 }
 
-// uses-cert: stamp GOLD 843A-3AEE-D8EE-6F8B
+// uses-cert: stamp GOLD 6686-22BF-A39F-6121
 TEST_F(NvsBlobStoreFixture, ANamespaceThatDoesNotExistYetReadsAsNothing)
 {
     nvs_.state.faults.open = boot_shell::kEspErrNvsNotFound;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9650-0EB1-0B1D-8163
+// uses-cert: stamp-file GOLD 1C4A-A3A6-B3CD-4D02
 /// @file
 /// Tests of the only writer of the safe Wi-Fi namespace.
 #include <gtest/gtest.h>
@@ -22,11 +22,11 @@ using boot_shell_test::kEspErrNvsFailed;
 constexpr int kOpenAndCommit = 2;
 
 /// The mirror over the fake NVS.
-// uses-cert: stamp GOLD 7AEF-D64F-1BAD-6FF2
+// uses-cert: stamp GOLD 9B66-3673-251E-F6DB
 class NvsSafeNetworkMirrorFixture : public ::testing::Test {
 protected:
     /// Stores the test network.
-    // uses-cert: stamp GOLD 0755-6BD2-85D5-0C13
+    // uses-cert: stamp GOLD 381E-9D44-57DC-E6EB
     std::expected<void, MirrorError> storeHome()
     {
         return mirror_.store(*boot::SafeCopyCredentials::make(
@@ -40,7 +40,7 @@ protected:
 
 }  // namespace
 
-// uses-cert: stamp GOLD A065-D177-9CC4-186F
+// uses-cert: stamp GOLD 4766-DC29-FB47-8018
 TEST_F(NvsSafeNetworkMirrorFixture, StoresNameThenPasswordThenCommitsOnce)
 {
     ASSERT_TRUE(storeHome().has_value());
@@ -52,7 +52,7 @@ TEST_F(NvsSafeNetworkMirrorFixture, StoresNameThenPasswordThenCommitsOnce)
     EXPECT_EQ(nvs_.state.blobs.commits, 1);
 }
 
-// uses-cert: stamp GOLD 83A9-303E-E633-C396
+// uses-cert: stamp GOLD FB13-424B-B15C-F624
 TEST_F(NvsSafeNetworkMirrorFixture, TheSafeImageReadsWhatWasStored)
 {
     ASSERT_TRUE(storeHome().has_value());
@@ -65,7 +65,7 @@ TEST_F(NvsSafeNetworkMirrorFixture, TheSafeImageReadsWhatWasStored)
     EXPECT_EQ(read->password().reveal(), boot_shell_test::kTestPassphrase);
 }
 
-// uses-cert: stamp GOLD E491-7A5B-9B4F-3C4E
+// uses-cert: stamp GOLD 8F60-ECDD-BF4A-2BD0
 TEST_F(NvsSafeNetworkMirrorFixture, AnOpenNetworkStoresAnEmptyPassword)
 {
     const auto open = boot::SafeCopyCredentials::make("net", "");
@@ -79,7 +79,7 @@ TEST_F(NvsSafeNetworkMirrorFixture, AnOpenNetworkStoresAnEmptyPassword)
 }
 
 /// Nothing but the open and the commit touches the storage: no erase.
-// uses-cert: stamp GOLD 1ED1-0CD4-D101-95F8
+// uses-cert: stamp GOLD 44C5-40C9-4995-DC3E
 TEST_F(NvsSafeNetworkMirrorFixture, OpensOnlyTheSafeNamespaceAndErasesNothing)
 {
     ASSERT_TRUE(storeHome().has_value());
@@ -90,7 +90,7 @@ TEST_F(NvsSafeNetworkMirrorFixture, OpensOnlyTheSafeNamespaceAndErasesNothing)
     EXPECT_TRUE(nvs_.state.openSessions.empty());
 }
 
-// uses-cert: stamp GOLD E6C8-8244-96F8-316B
+// uses-cert: stamp GOLD D3BD-015D-13C1-03F9
 TEST_F(NvsSafeNetworkMirrorFixture, AFailedOpenWritesNothing)
 {
     nvs_.state.faults.open = kEspErrNvsFailed;
@@ -102,7 +102,7 @@ TEST_F(NvsSafeNetworkMirrorFixture, AFailedOpenWritesNothing)
     EXPECT_TRUE(text_.state.keys.empty());
 }
 
-// uses-cert: stamp GOLD 69B5-AE04-9A02-E8A5
+// uses-cert: stamp GOLD D37C-2C13-8250-7671
 TEST_F(NvsSafeNetworkMirrorFixture, AFailedNameLeavesThePasswordUnwritten)
 {
     text_.state.failingKey = boot::kSafeWifiSsidKey;
@@ -116,7 +116,7 @@ TEST_F(NvsSafeNetworkMirrorFixture, AFailedNameLeavesThePasswordUnwritten)
     EXPECT_TRUE(nvs_.state.openSessions.empty());
 }
 
-// uses-cert: stamp GOLD 8E5F-18DF-8872-C754
+// uses-cert: stamp GOLD B8F9-F9EE-9008-8D54
 TEST_F(NvsSafeNetworkMirrorFixture, AFailedPasswordIsNotCommitted)
 {
     text_.state.failingKey = boot::kSafeWifiPassKey;
@@ -129,7 +129,7 @@ TEST_F(NvsSafeNetworkMirrorFixture, AFailedPasswordIsNotCommitted)
     EXPECT_TRUE(nvs_.state.openSessions.empty());
 }
 
-// uses-cert: stamp GOLD 04EF-B29E-5AF7-F394
+// uses-cert: stamp GOLD 9CD2-EE1F-09E7-84EB
 TEST_F(NvsSafeNetworkMirrorFixture, AFailedCommitIsReported)
 {
     nvs_.state.faults.commit = kEspErrNvsFailed;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4A6F-2717-885B-20D9
+// uses-cert: stamp-file GOLD 4061-BB50-9DC5-91AA
 /// @file
 /// Host tests of the RadioText.
 
@@ -15,7 +15,7 @@ using radio_test::feedRt;
 using radio_test::RtFlag;
 
 /// The published text, or "-".
-// uses-cert: stamp GOLD E50E-6A6A-CDAE-D134
+// uses-cert: stamp GOLD D875-3E03-ACCF-A8AE
 std::string shown(const radio::RtAssembler& rt)
 {
     const auto text = rt.text();
@@ -23,7 +23,7 @@ std::string shown(const radio::RtAssembler& rt)
 }
 
 /// Sixteen segments of four: a text with no end marker.
-// uses-cert: stamp GOLD BB19-BA2F-4B10-5102
+// uses-cert: stamp GOLD 9D48-0702-DF00-D7E7
 std::string fullText()
 {
     std::string text;
@@ -36,7 +36,7 @@ std::string fullText()
 }  // namespace
 
 /// The text is complete at its end marker.
-// uses-cert: stamp GOLD CEA6-9A34-764E-78E7
+// uses-cert: stamp GOLD BAD6-A6A7-093D-93C4
 TEST(RtAssembler, CompleteAtTheEndMarker)
 {
     radio::RtAssembler rt;
@@ -48,7 +48,7 @@ TEST(RtAssembler, CompleteAtTheEndMarker)
 }
 
 /// Without a marker all sixteen segments are needed.
-// uses-cert: stamp GOLD 7DC7-DFE9-62EE-3CCC
+// uses-cert: stamp GOLD A683-ACBF-5FD1-D845
 TEST(RtAssembler, SixtyFourCharacters)
 {
     radio::RtAssembler rt;
@@ -58,7 +58,7 @@ TEST(RtAssembler, SixtyFourCharacters)
 }
 
 /// A segment missing before the marker leaves nothing.
-// uses-cert: stamp GOLD 54B1-2897-447A-813E
+// uses-cert: stamp GOLD 030B-7B70-1D80-8331
 TEST(RtAssembler, GapIsNotPublished)
 {
     radio::RtAssembler rt;
@@ -69,7 +69,7 @@ TEST(RtAssembler, GapIsNotPublished)
 }
 
 /// 2B carries two characters per segment in block D.
-// uses-cert: stamp GOLD D260-6E09-FAFB-0102
+// uses-cert: stamp GOLD DF99-3DB7-A0F0-D281
 TEST(RtAssembler, VersionB)
 {
     radio::RtAssembler rt;
@@ -79,7 +79,7 @@ TEST(RtAssembler, VersionB)
 }
 
 /// A change of the A/B flag clears the text at once.
-// uses-cert: stamp GOLD B1A8-3765-7769-BE59
+// uses-cert: stamp GOLD 5867-7416-E646-D559
 TEST(RtAssembler, FlagChangeClears)
 {
     radio::RtAssembler rt;
@@ -94,7 +94,7 @@ TEST(RtAssembler, FlagChangeClears)
 }
 
 /// The first group restarts nothing.
-// uses-cert: stamp GOLD 23E6-88B1-5E9F-D2F0
+// uses-cert: stamp GOLD 98FF-B839-FC4F-61D2
 TEST(RtAssembler, FirstGroupIsNoRestart)
 {
     radio::RtAssembler rt;
@@ -103,7 +103,7 @@ TEST(RtAssembler, FirstGroupIsNoRestart)
 }
 
 /// A corrected segment counts when it arrives twice alike.
-// uses-cert: stamp GOLD E6F2-9B5E-09EE-C982
+// uses-cert: stamp GOLD 2B78-BEBC-5E7B-E642
 TEST(RtAssembler, CorrectedNeedsASecondRead)
 {
     radio::RtAssembler rt;
@@ -116,7 +116,7 @@ TEST(RtAssembler, CorrectedNeedsASecondRead)
 }
 
 /// Badly corrected and lost blocks carry no text.
-// uses-cert: stamp GOLD C309-A86A-3C82-68FB
+// uses-cert: stamp GOLD 01BB-F007-3337-53A2
 TEST(RtAssembler, RejectedIsIgnored)
 {
     radio::RtAssembler rt;
@@ -126,7 +126,7 @@ TEST(RtAssembler, RejectedIsIgnored)
 }
 
 /// reset() forgets the text and the flag.
-// uses-cert: stamp GOLD EE59-D919-32FE-CA6E
+// uses-cert: stamp GOLD 1976-42FD-0FEB-2A83
 TEST(RtAssembler, ResetForgets)
 {
     radio::RtAssembler rt;

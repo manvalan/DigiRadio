@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5980-689B-D8E8-4A87
+// uses-cert: stamp-file GOLD 3B5E-2E73-6CFD-8AC0
 /// @file
 /// Safe namespace and update state of the mirror job tests.
 #pragma once
@@ -16,7 +16,7 @@
 namespace boot_test {
 
 /// What the safe namespace of the fake holds and was asked.
-// uses-cert: stamp GOLD 5878-4987-C7C2-9F7F
+// uses-cert: stamp GOLD C7B3-03DA-D421-D898
 struct SafeState {
     /// The network it holds, none at first.
     std::optional<boot::WifiCredentials> stored;
@@ -35,7 +35,7 @@ struct SafeState {
 };
 
 /// The safe namespace: its reader and its writer.
-// uses-cert: stamp GOLD 3EBA-219B-6353-6DF5
+// uses-cert: stamp GOLD ECE8-B6D4-687A-4FF2
 class SafeFake final : public boot::IWifiCredentialSource,
                        public boot::ISafeNetworkMirror {
 public:
@@ -43,7 +43,7 @@ public:
     mutable SafeState state;
 
     /// The held network, or that there is none.
-    // uses-cert: stamp GOLD 57E6-D190-CD92-32BE
+    // uses-cert: stamp GOLD D69C-E43C-B1C1-4B88
     [[nodiscard]] std::expected<boot::WifiCredentials, boot::CredError> read()
         const override
     {
@@ -55,7 +55,7 @@ public:
     }
 
     /// Holds the network, unless told to fail or to lose it.
-    // uses-cert: stamp GOLD 1E79-35BC-8EB0-ECB1
+    // uses-cert: stamp GOLD C118-2FCA-86FE-D865
     [[nodiscard]] std::expected<void, boot::MirrorError> store(
         const boot::SafeCopyCredentials& credentials) override
     {
@@ -69,7 +69,7 @@ public:
 
 private:
     /// Takes the network when stores stick.
-    // uses-cert: stamp GOLD 6718-ED27-FB06-2520
+    // uses-cert: stamp GOLD 56CF-8FC1-A9FB-F5DD
     void keep(const boot::WifiCredentials& network)
     {
         if (state.sticks) {
@@ -79,14 +79,14 @@ private:
 };
 
 /// The association of the station, which the test moves.
-// uses-cert: stamp GOLD 68C9-65F6-5D5A-94F1
+// uses-cert: stamp GOLD E2D1-2581-C1B3-2DE4
 class LinkedFake final : public boot::ILinkedNetwork {
 public:
     /// Name of the associated network, empty for none.
     std::string ssid;
 
     /// Whether the associated network has that name.
-    // uses-cert: stamp GOLD C241-C95D-9E9C-F02B
+    // uses-cert: stamp GOLD F03A-5468-EBF8-F604
     [[nodiscard]] bool carries(
         const boot::WifiCredentials& credentials) const override
     {
@@ -95,14 +95,14 @@ public:
 };
 
 /// An update the test starts and ends.
-// uses-cert: stamp GOLD F642-E8F1-AFD1-44D4
+// uses-cert: stamp GOLD 1AA0-8715-0BE1-4FFD
 class UpdateFake final : public boot::IOtaState {
 public:
     /// Whether an update is being received.
     bool busy = false;
 
     /// Whether an update is being received.
-    // uses-cert: stamp GOLD 5182-FF7F-D181-0A8B
+    // uses-cert: stamp GOLD F3A1-EBA5-6205-FB5A
     [[nodiscard]] bool inProgress() const override { return busy; }
 };
 

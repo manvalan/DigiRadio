@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 58A5-DD10-8771-3EF1
+// uses-cert: stamp-file GOLD 84C2-57D3-D19F-CD8E
 /// @file
 /// Acts on a critical battery: mute, then the analog off command.
 #pragma once
@@ -11,21 +11,24 @@
 #include "power/low_battery_tracker.hpp"
 #include "power/power_observers.hpp"
 #include "power/power_status.hpp"
+#include "svc/sleep_ports.hpp"
 #include "svc/source_control.hpp"
 
 namespace composition {
 
-/// What the start gives the cut-off. Both outlive the power side.
-// uses-cert: stamp GOLD 1298-2DBE-16E4-42E1
+/// What the start gives the cut-off. All outlive the power side.
+// uses-cert: stamp GOLD AA08-B29E-AF3D-B445
 struct CutoffPorts {
     /// The standby every actor uses: it mutes.
     svc::IStandby& standby;
     /// Whether an update is being received.
     const boot::IOtaState& update;
+    /// The sleep timer the switch-off ends.
+    svc::ISleepControl& sleep;
 };
 
 /// The way of the analog off command. All outlive the cut-off.
-// uses-cert: stamp GOLD E32C-9745-092D-ACB5
+// uses-cert: stamp GOLD 2300-9A2F-5C91-C94A
 struct AnalogOffPath {
     /// The command layer, which alone makes the token.
     const commands::CommandDispatcher& dispatcher;
@@ -34,7 +37,7 @@ struct AnalogOffPath {
 };
 
 /// Who is told the state of the battery.
-// uses-cert: stamp GOLD 70C0-DEBE-6E20-55DA
+// uses-cert: stamp GOLD FBCB-94DB-1A80-71A7
 struct BatteryListeners {
     /// Read by the analog control before a power-on.
     power::BatteryLatch& latch;
@@ -45,11 +48,11 @@ struct BatteryListeners {
 /// Watches the battery each tick. While it is critical and the domain is
 /// powered, and no update is running, it mutes and then sends the analog off
 /// command. It never powers anything on.
-// uses-cert: stamp GOLD EFC3-E8E2-BB5C-ADBC
+// uses-cert: stamp GOLD E463-5E56-93BE-D194
 class BatteryCutoff {
 public:
     /// Takes its parts without touching them.
-    // uses-cert: stamp GOLD B91E-C6BE-3675-F524
+    // uses-cert: stamp GOLD DBC9-322A-AB2F-09FD
     BatteryCutoff(const CutoffPorts& ports, const AnalogOffPath& path,
                   const BatteryListeners& listeners) noexcept
         : ports_{ports}, path_{path}, listeners_{listeners}
@@ -60,7 +63,8 @@ public:
     void apply(const power::PowerStatus& status, core::Instant<core::ms> now);
 
 private:
-    /// Mute, then analog off, unless an update or nothing to shut.
+    /// Mute, then analog off, then end the sleep timer; nothing during an
+    /// update or with the domain off.
     void shutDown(core::Instant<core::ms> now);
 
     CutoffPorts ports_;

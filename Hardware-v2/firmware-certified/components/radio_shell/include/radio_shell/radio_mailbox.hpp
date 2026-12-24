@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A677-5BF8-0BBB-8F02
+// uses-cert: stamp-file GOLD B9D9-F503-AA57-1326
 /// @file
 /// The command queue of the radio task.
 #pragma once
@@ -16,7 +16,7 @@ namespace radio_shell {
 
 /// Implements radio_api::IRadioCommandQueue for any number of callers and
 /// one radio task, which uses take() and complete().
-// uses-cert: stamp GOLD 7DB2-A5E5-A776-C585
+// uses-cert: stamp GOLD F4CC-821A-7B1D-FBA8
 class RadioMailbox final : public radio_api::IRadioCommandQueue {
 public:
     /// Both must outlive the mailbox.

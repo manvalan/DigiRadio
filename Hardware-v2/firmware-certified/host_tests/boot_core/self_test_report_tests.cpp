@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B782-AD88-ABDF-5275
+// uses-cert: stamp-file GOLD 7954-8A79-7C89-10EE
 /// @file
 /// Host tests of the record of the boot self-test checks.
 
@@ -10,7 +10,7 @@
 #include "boot/self_test_report.hpp"
 #include "self_test_fixtures.hpp"
 
-// uses-cert: stamp GOLD D96E-3B33-7165-8EC5
+// uses-cert: stamp GOLD 0CC3-69E0-EE15-A38D
 TEST(SelfTestReport, EveryCheckStartsNotRun)
 {
     const boot::SelfTestReport report;
@@ -19,14 +19,14 @@ TEST(SelfTestReport, EveryCheckStartsNotRun)
     }
 }
 
-// uses-cert: stamp GOLD 6F64-BE38-FE5A-27B2
+// uses-cert: stamp GOLD 5C72-2CE3-F1AE-D27E
 TEST(SelfTestReport, EmptyReportDoesNotPass)
 {
     const boot::SelfTestReport report;
     EXPECT_FALSE(report.allPassed());
 }
 
-// uses-cert: stamp GOLD A7E7-B120-5093-D3C8
+// uses-cert: stamp GOLD B346-83F7-191A-D6BB
 TEST(SelfTestReport, RecordedResultBelongsToItsCheckOnly)
 {
     boot::SelfTestReport report;
@@ -35,7 +35,7 @@ TEST(SelfTestReport, RecordedResultBelongsToItsCheckOnly)
     EXPECT_EQ(report.result(boot::CheckId::Nvs), boot::CheckResult::NotRun);
 }
 
-// uses-cert: stamp GOLD D600-20EB-F54B-48C0
+// uses-cert: stamp GOLD 4560-FADC-8A58-681C
 TEST(SelfTestReport, LastRecordedResultReplacesThePrevious)
 {
     boot::SelfTestReport report;
@@ -44,13 +44,13 @@ TEST(SelfTestReport, LastRecordedResultReplacesThePrevious)
     EXPECT_EQ(report.result(boot::CheckId::Nvs), boot::CheckResult::Passed);
 }
 
-// uses-cert: stamp GOLD 0AC6-580A-7FC8-9A25
+// uses-cert: stamp GOLD 0867-FE65-4556-C917
 TEST(SelfTestReport, AllPassedWhenEveryCheckPassed)
 {
     EXPECT_TRUE(fixtures::passedReport().allPassed());
 }
 
-// uses-cert: stamp GOLD B125-9D36-6D16-4D04
+// uses-cert: stamp GOLD 77B3-C78A-85F1-5B84
 TEST(SelfTestReport, OneCheckThatIsNotPassedFailsTheReport)
 {
     for (const auto check : fixtures::kAllChecks) {
@@ -64,7 +64,7 @@ TEST(SelfTestReport, OneCheckThatIsNotPassedFailsTheReport)
     }
 }
 
-// uses-cert: stamp GOLD 261B-28AB-6C41-AB3B
+// uses-cert: stamp GOLD 5B33-F84C-37F8-558C
 TEST(SelfTestReport, CheckCountMatchesTheCheckIds)
 {
     EXPECT_EQ(static_cast<std::size_t>(boot::CheckId::Peripherals) + 1,

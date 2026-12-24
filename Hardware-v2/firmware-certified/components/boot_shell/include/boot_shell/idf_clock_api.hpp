@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3EBC-1D00-9104-D50E
+// uses-cert: stamp-file GOLD AEDF-138A-4700-4AC5
 /// @file
 /// ESP-IDF implementation of the clock seam. Compiled for the target only.
 #pragma once
@@ -10,7 +10,7 @@
 namespace boot_shell {
 
 /// Forwards the clock read to the ESP-IDF timer.
-// uses-cert: stamp GOLD 53BD-3E3A-612B-C7B7
+// uses-cert: stamp GOLD 3364-229B-53EF-E263
 class IdfClockApi final : public IEspClockApi {
 public:
     /// Microseconds since the boot, from the ESP-IDF timer.

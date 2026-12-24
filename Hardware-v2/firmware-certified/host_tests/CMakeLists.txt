@@ -758,7 +758,8 @@ add_library(platform_core
   ../components/platform_core/src/platform_core.cpp)
 target_include_directories(platform_core PUBLIC
   ../components/platform_core/include)
-target_link_libraries(platform_core PUBLIC core)
+# The gate asks the pending restart port of boot_core.
+target_link_libraries(platform_core PUBLIC core boot_core)
 
 add_executable(board_constants_tests platform_core/board_constants_tests.cpp)
 target_link_libraries(board_constants_tests PRIVATE platform_core
@@ -1108,6 +1109,7 @@ add_library(power_core
   ../components/power_core/src/power_boot.cpp
   ../components/power_core/src/analog_control.cpp
   ../components/power_core/src/analog_auto_policy.cpp
+  ../components/power_core/src/idle_off.cpp
   ../components/power_core/src/low_battery_tracker.cpp
   ../components/power_core/src/charger_upkeep.cpp
   ../components/power_core/src/charge_temperature.cpp
@@ -2019,7 +2021,9 @@ target_link_libraries(endpoint_route_limit_tests PRIVATE boot_shell_fakes
 add_test(NAME endpoint_route_limit_tests COMMAND endpoint_route_limit_tests)
 
 add_executable(analog_endpoint_tests net_api/analog_endpoint_tests.cpp)
-target_link_libraries(analog_endpoint_tests PRIVATE net_api GTest::gtest_main)
+target_include_directories(analog_endpoint_tests PRIVATE platform_core)
+target_link_libraries(analog_endpoint_tests PRIVATE net_api power_core
+  GTest::gtest_main)
 add_test(NAME analog_endpoint_tests COMMAND analog_endpoint_tests)
 
 add_executable(bluetooth_query_tests net_api/bluetooth_query_tests.cpp)
@@ -2473,9 +2477,9 @@ add_executable(sleep_runner_tests services/sleep_runner_tests.cpp)
 target_link_libraries(sleep_runner_tests PRIVATE svc_sleep GTest::gtest_main)
 add_test(NAME sleep_runner_tests COMMAND sleep_runner_tests)
 
-add_executable(sleep_standby_tests services/sleep_standby_tests.cpp)
-target_link_libraries(sleep_standby_tests PRIVATE svc_sleep GTest::gtest_main)
-add_test(NAME sleep_standby_tests COMMAND sleep_standby_tests)
+add_executable(sleep_end_tests services/sleep_end_tests.cpp)
+target_link_libraries(sleep_end_tests PRIVATE svc_sleep GTest::gtest_main)
+add_test(NAME sleep_end_tests COMMAND sleep_end_tests)
 
 add_library(svc_sleep_shell
   ../components/services_shell/src/sleep_health_part.cpp)
@@ -3431,7 +3435,7 @@ add_executable(power_side_tests composition/power_side_tests.cpp)
 target_include_directories(power_side_tests PRIVATE power_core
   platform_core)
 target_link_libraries(power_side_tests PRIVATE composition
-  GTest::gtest_main)
+  svc_sleep GTest::gtest_main)
 add_test(NAME power_side_tests COMMAND power_side_tests)
 
 target_sources(composition PRIVATE
@@ -4312,9 +4316,10 @@ add_test(NAME low_battery_tracker_tests COMMAND low_battery_tracker_tests)
 
 add_executable(battery_cutoff_tests composition/battery_cutoff_tests.cpp)
 target_include_directories(battery_cutoff_tests PRIVATE power_core
-  platform_core)
+  platform_core services ${CMAKE_CURRENT_SOURCE_DIR}
+  ${CMAKE_CURRENT_SOURCE_DIR}/services)
 target_link_libraries(battery_cutoff_tests PRIVATE composition
-  GTest::gtest_main)
+  svc_sleep GTest::gtest_main)
 add_test(NAME battery_cutoff_tests COMMAND battery_cutoff_tests)
 
 add_executable(gauge_setup_tests power_core/gauge_setup_tests.cpp)
@@ -4383,12 +4388,17 @@ add_test(NAME charge_level_tests COMMAND charge_level_tests)
 
 # ---- the switch-on by a listening command (v0.13.5) ----
 target_sources(composition PRIVATE
-  ../components/composition/src/listen_starter.cpp)
+  ../components/composition/src/listen_starter.cpp
+  ../components/composition/src/quiet_sequence.cpp
+  ../components/composition/src/listen_stopper.cpp
+  ../components/composition/src/sleep_off.cpp
+  ../components/composition/src/idle_off_keeper.cpp)
+target_link_libraries(composition PUBLIC compose_lib)
 add_executable(listen_starter_tests composition/listen_starter_tests.cpp)
 target_include_directories(listen_starter_tests PRIVATE power_core
   platform_core services ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(listen_starter_tests PRIVATE composition compose_lib
-  GTest::gtest_main)
+  svc_sleep GTest::gtest_main)
 add_test(NAME listen_starter_tests COMMAND listen_starter_tests)
 
 # ---- the pending restart port (job 8c) ----
@@ -4397,3 +4407,32 @@ add_executable(boot_restart_pending_tests
 target_link_libraries(boot_restart_pending_tests PRIVATE boot_core
   GTest::gtest_main)
 add_test(NAME boot_restart_pending_tests COMMAND boot_restart_pending_tests)
+
+# ---- ordered switch-off and idle switch-off (audio completo) ----
+add_executable(idle_listening_tests composition/idle_listening_tests.cpp)
+target_include_directories(idle_listening_tests PRIVATE power_core
+  platform_core services ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(idle_listening_tests PRIVATE composition compose_lib
+  svc_sleep GTest::gtest_main)
+add_test(NAME idle_listening_tests COMMAND idle_listening_tests)
+
+add_executable(sleep_off_tests composition/sleep_off_tests.cpp)
+target_include_directories(sleep_off_tests PRIVATE power_core
+  platform_core services ${CMAKE_CURRENT_SOURCE_DIR}
+  ${CMAKE_CURRENT_SOURCE_DIR}/services)
+target_link_libraries(sleep_off_tests PRIVATE composition compose_lib
+  svc_sleep GTest::gtest_main)
+add_test(NAME sleep_off_tests COMMAND sleep_off_tests)
+
+add_executable(idle_off_tests power_core/idle_off_tests.cpp)
+target_link_libraries(idle_off_tests PRIVATE power_core GTest::gtest_main)
+add_test(NAME idle_off_tests COMMAND idle_off_tests)
+
+# ---- the analog gate while a restart is pending (job 8c) ----
+add_executable(analog_gate_restart_tests
+  platform_core/analog_gate_restart_tests.cpp)
+target_include_directories(analog_gate_restart_tests PRIVATE platform_core
+  ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(analog_gate_restart_tests PRIVATE platform_core
+  GTest::gtest_main)
+add_test(NAME analog_gate_restart_tests COMMAND analog_gate_restart_tests)

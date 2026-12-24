@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ED03-380D-6777-90F1
+// uses-cert: stamp-file GOLD 7657-F6AC-23BA-09D9
 /// @file
 /// The bridge on fakes: guards, session control, exchange and DSP side.
 #pragma once
@@ -16,29 +16,29 @@
 namespace dsp::test {
 
 /// Update, heap and U14 as a test sets them.
-// uses-cert: stamp GOLD EC45-A73C-317C-8B12
+// uses-cert: stamp GOLD F335-68F1-789B-0FE4
 class FakeGuards final : public IUpdateActivity,
                          public IMemoryBudget,
                          public IU14Activity,
                          public IU14Trust {
 public:
     /// Whether an update runs.
-    // uses-cert: stamp GOLD 557C-DB40-86DA-0F0F
+    // uses-cert: stamp GOLD C990-42EB-BCC8-7AB3
     [[nodiscard]] bool inProgress() const override { return update; }
 
     /// The free block set by the test.
-    // uses-cert: stamp GOLD 6607-3E54-63FC-1045
+    // uses-cert: stamp GOLD 0AEB-B63D-72BE-BC7A
     [[nodiscard]] ByteCount largestFreeBlock() const override
     {
         return ByteCount{freeBytes};
     }
 
     /// The U14 work set by the test.
-    // uses-cert: stamp GOLD D7B4-5282-BE3E-0118
+    // uses-cert: stamp GOLD 0699-474B-203E-4A76
     [[nodiscard]] U14Activity activity() const override { return u14; }
 
     /// Counts the invalidations.
-    // uses-cert: stamp GOLD 0DE8-DA09-3E18-5ECE
+    // uses-cert: stamp GOLD 8E0F-3587-8456-8547
     void invalidate() override { ++invalidations; }
 
     /// An update is being received.
@@ -52,7 +52,7 @@ public:
 };
 
 /// The controller with its guards.
-// uses-cert: stamp GOLD D684-3089-72C2-861D
+// uses-cert: stamp GOLD 3665-3E57-00DA-876A
 struct ControlRig {
     fakes::FakeAnalogPower power;
     FakeGuards guards;
@@ -66,7 +66,7 @@ struct ControlRig {
             platform::CommandSource::Http);
 
     /// Opens for the test peer in this scope.
-    // uses-cert: stamp GOLD 21BE-1B20-F11B-7C1A
+    // uses-cert: stamp GOLD 908A-8982-5656-FEB0
     std::expected<void, BridgeError> open(
         BridgeScope scope = BridgeScope::Parameters)
     {
@@ -75,7 +75,7 @@ struct ControlRig {
 };
 
 /// The DSP side of the bridge on a fake chip.
-// uses-cert: stamp GOLD 6911-DB14-5D5D-3CEE
+// uses-cert: stamp GOLD 0CD6-4AB2-8AD6-4478
 struct DspSideRig : ControlRig {
     fakes::CallLog log;
     fakes::FakeAdauBus bus{log};
@@ -86,11 +86,11 @@ struct DspSideRig : ControlRig {
 };
 
 /// The DSP task serving the bridge until the end of the scope.
-// uses-cert: stamp GOLD A612-EE01-6C9D-7EC9
+// uses-cert: stamp GOLD A487-4967-20E8-FAAB
 class DspThread {
 public:
     /// Starts to serve.
-    // uses-cert: stamp GOLD 14F6-8100-7208-B5E8
+    // uses-cert: stamp GOLD 7A0A-2BF6-951C-5EFB
     explicit DspThread(BridgeTick& tick)
         : thread_([&tick](const std::stop_token& stop) {
               while (!stop.stop_requested()) {

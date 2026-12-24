@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5510-F24D-6830-60B7
+// uses-cert: stamp-file GOLD 3959-1347-B526-FD9B
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert");
@@ -6,30 +6,30 @@ const DR = require("./load.js")();
 const { makeImage, makeManifest } = require("./fixtures.js");
 
 const good = makeManifest(makeImage());
-// uses-cert: stamp GOLD 38ED-7195-B580-F4CC
+// uses-cert: stamp GOLD 40E3-744C-2765-4EA3
 const bytes = (value) => new TextEncoder().encode(
   typeof value === "string" ? value : JSON.stringify(value));
-// uses-cert: stamp GOLD 1EEF-7CC5-2F15-E203
+// uses-cert: stamp GOLD 6108-DDAC-2D18-1413
 const refused = (changes) => assert.throws(
-  // uses-cert: stamp GOLD FAF0-BB70-522F-1A92
+  // uses-cert: stamp GOLD 90D8-FEB5-B51B-0833
   () => DR.parseManifest(bytes({ ...good, ...changes })),
   DR.UpdateError, JSON.stringify(changes));
 
-// uses-cert: stamp GOLD 07A9-5058-A83B-2A13
+// uses-cert: stamp GOLD 15FF-4B6C-1347-C5B4
 test("the contract manifest is accepted", () => {
   const manifest = DR.parseManifest(bytes(good));
   assert.strictEqual(manifest.version, "v1.3.0");
   assert.strictEqual(manifest.sha256, good.sha256);
 });
 
-// uses-cert: stamp GOLD 9549-14B2-69C4-DDCE
+// uses-cert: stamp GOLD 8A0D-E1FD-0FE2-DEDB
 test("the approved digests are read in lowercase", () => {
   const manifest = DR.parseManifest(bytes(
     { ...good, approved: ["AB".repeat(32)] }));
   assert.deepStrictEqual(manifest.approved, ["ab".repeat(32)]);
 });
 
-// uses-cert: stamp GOLD B255-2F85-139B-1D74
+// uses-cert: stamp GOLD 8465-473A-6438-D11B
 test("another host, http and paths outside /firmware/v2/", () => {
   const site = "https://digiradio.michelebigi.it";
   ["https://example.org/firmware/v2/a.bin",
@@ -39,17 +39,17 @@ test("another host, http and paths outside /firmware/v2/", () => {
     `${site}/a.bin`, `${site}/firmware/v1/a.bin`,
     `${site}/firmware/v2/../a.bin`, `${site}/firmware/v2/%2e%2e/a.bin`,
     `${site}/firmware/v2/`, `${site}/firmware/v2/a.bin?x=1`,
-  // uses-cert: stamp GOLD B011-B4EB-7712-98B2
+  // uses-cert: stamp GOLD AAC9-B098-9897-C0BF
   ].forEach((url) => refused({ url }));
 });
 
-// uses-cert: stamp GOLD 4ECC-ABA0-4EB8-982B
+// uses-cert: stamp GOLD 431D-9761-061F-F19E
 test("every field is required", () => {
-  // uses-cert: stamp GOLD 483E-E5A9-4A27-F031
+  // uses-cert: stamp GOLD FF29-ABC4-4451-D24F
   Object.keys(good).forEach((key) => refused({ [key]: undefined }));
 });
 
-// uses-cert: stamp GOLD 972C-1EC6-4AEC-FF33
+// uses-cert: stamp GOLD 9A27-C3D9-65AB-B414
 test("wrong types and values", () => {
   [{ schema: 2 }, { schema: "1" }, { board: "digiradio-v1" },
     { project: "digiradio_v2" }, { version: "nuova" }, { size: "4096" },
@@ -60,12 +60,12 @@ test("wrong types and values", () => {
   ].forEach(refused);
 });
 
-// uses-cert: stamp GOLD D821-9B6E-2372-EB55
+// uses-cert: stamp GOLD F137-8B45-DC67-DE3C
 test("more than 4096 bytes, not JSON, not an object", () => {
   [bytes({ ...good, notes: "a".repeat(4096) }), bytes("{"), bytes("null"),
-    // uses-cert: stamp GOLD F4F7-7B8B-7A3C-D965
+    // uses-cert: stamp GOLD C40A-2213-B903-DC12
     bytes("[]")].forEach((body) => {
-    // uses-cert: stamp GOLD 463A-E1FB-CB3A-2733
+    // uses-cert: stamp GOLD EAC1-C5B7-89DE-9248
     assert.throws(() => DR.parseManifest(body), DR.UpdateError);
   });
 });

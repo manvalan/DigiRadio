@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3805-D953-14ED-3C69
+// uses-cert: stamp-file GOLD CAE1-B09D-D689-F834
 /// @file
 /// Timing values of the board buses. This file holds values only, so that
 /// every number has one name.
@@ -13,7 +13,7 @@
 namespace platform {
 
 /// Waits an I2C transfer may be given.
-// uses-cert: stamp GOLD 9A3F-1D76-67C8-DAE5
+// uses-cert: stamp GOLD 22AE-2405-B5AF-A502
 struct I2cTimeoutRange {
     /// No wait at all.
     static constexpr core::Delay<core::ms> kMin{0};
@@ -31,7 +31,7 @@ constexpr I2cTimeout kI2cDefaultTimeout =
     I2cTimeout::fixed(core::Delay<core::ms>{50});
 
 /// Waits a UART read may be given.
-// uses-cert: stamp GOLD A713-B007-A611-B1A8
+// uses-cert: stamp GOLD FA11-FBF1-77C3-D375
 struct RxTimeoutRange {
     /// Take only what has already arrived.
     static constexpr core::Delay<core::ms> kMin{0};

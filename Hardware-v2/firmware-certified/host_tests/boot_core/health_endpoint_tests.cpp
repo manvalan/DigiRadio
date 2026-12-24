@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5E0A-4B42-1ED2-116A
+// uses-cert: stamp-file GOLD 0FAD-FFE7-E2CD-0145
 /// @file
 /// Host tests of the health endpoint: a pure query that never changes the
 /// confirmation of the running image.
@@ -27,7 +27,7 @@ using test_time::at;
 constexpr char kSampleFirmware[] = "digiradio-v2";
 
 /// Health of a board that is working, past the stability window.
-// uses-cert: stamp GOLD 8E1A-27F1-396C-530E
+// uses-cert: stamp GOLD 1302-38D5-15CB-2BFC
 boot::HealthReport matureReport()
 {
     boot::HealthReport report{};
@@ -45,7 +45,7 @@ boot::HealthReport matureReport()
 }
 
 /// Request of the given method to the health path.
-// uses-cert: stamp GOLD CEFF-0235-9666-036F
+// uses-cert: stamp GOLD 4988-DF4B-B483-993A
 boot::HttpRequest healthRequest(boot::HttpMethod method)
 {
     return boot::HttpRequest{method, boot::kHealthPath, {}};
@@ -55,11 +55,11 @@ boot::HttpRequest healthRequest(boot::HttpMethod method)
 
 /// Fixture with the health endpoint and the fakes whose calls must not
 /// change: the boot control and the reset history behind the guard.
-// uses-cert: stamp GOLD 9094-BE9D-F3F1-B3B9
+// uses-cert: stamp GOLD 7B66-0BDA-D6C7-FDDA
 class HealthEndpointTest : public ::testing::Test {
 protected:
     /// Builds the endpoint over the fixture's health source.
-    // uses-cert: stamp GOLD 7FB9-6BF2-D7D1-FFC6
+    // uses-cert: stamp GOLD 5E63-8CF1-5713-19DC
     HealthEndpointTest() : endpoint_(health_, boot::BuildInfo{kSampleFirmware})
     {
         health_.setReport(matureReport());
@@ -74,7 +74,7 @@ protected:
 };
 
 /// The answer is the health card rendered from the report, with status Ok.
-// uses-cert: stamp GOLD A479-7AD0-E6C8-5970
+// uses-cert: stamp GOLD 6A02-C470-13DF-C412
 TEST_F(HealthEndpointTest, AnswersTheRenderedHealthCard)
 {
     const boot::HttpResponse response =
@@ -87,7 +87,7 @@ TEST_F(HealthEndpointTest, AnswersTheRenderedHealthCard)
 
 /// Reading the health a thousand times, past the stability window, never
 /// confirms, rejects, selects or restarts anything, and leaves the counter.
-// uses-cert: stamp GOLD 70A7-B8B6-DB2B-6B94
+// uses-cert: stamp GOLD 96A3-4A95-E47E-B6C9
 TEST_F(HealthEndpointTest, RepeatedReadsNeverChangeTheBootState)
 {
     for (std::size_t read = 0; read < boot_test::kRepeatedHealthReads;
@@ -100,7 +100,7 @@ TEST_F(HealthEndpointTest, RepeatedReadsNeverChangeTheBootState)
 }
 
 /// A POST is not a health query and gets no health card.
-// uses-cert: stamp GOLD 5B7B-2E93-801A-344B
+// uses-cert: stamp GOLD 8759-9A13-31F7-6BDC
 TEST_F(HealthEndpointTest, PostIsNotServed)
 {
     const boot::HttpResponse response =
@@ -109,7 +109,7 @@ TEST_F(HealthEndpointTest, PostIsNotServed)
 }
 
 /// A PUT is not a health query and gets no health card.
-// uses-cert: stamp GOLD 3BC1-5D00-22B0-E581
+// uses-cert: stamp GOLD 282A-9039-5C43-7CC3
 TEST_F(HealthEndpointTest, PutIsNotServed)
 {
     const boot::HttpResponse response =

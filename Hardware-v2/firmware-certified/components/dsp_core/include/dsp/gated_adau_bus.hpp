@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8871-A5C5-4FB9-3D62
+// uses-cert: stamp-file GOLD D8E9-588B-392C-6B85
 /// @file
 /// Chip bus that transfers only with the analog supply on.
 #pragma once
@@ -16,11 +16,11 @@ namespace dsp {
 /// Asks the supply before every transfer, so that a supply lost in the
 /// middle of a download ends it: the lines of an unpowered chip are not
 /// driven. A transfer already under way is not stopped.
-// uses-cert: stamp GOLD D21E-EE2C-2BA0-7243
+// uses-cert: stamp GOLD C23D-51F3-AAD0-F6D4
 class GatedAdauBus final : public IAdauBus {
 public:
     /// Both must outlive the object.
-    // uses-cert: stamp GOLD B258-2AF4-806B-88C5
+    // uses-cert: stamp GOLD FF77-858E-E8DD-D563
     GatedAdauBus(IAdauBus& inner, const IAnalogPower& power) noexcept
         : inner_(inner), power_(power) {}
 

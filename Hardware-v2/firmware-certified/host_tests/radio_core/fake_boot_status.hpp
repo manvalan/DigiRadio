@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 714E-2440-F50F-1273
+// uses-cert: stamp-file GOLD 1B2F-0A5A-C04A-776D
 /// @file
 /// Test double of the boot query: a state the test sets.
 #pragma once
@@ -8,18 +8,18 @@
 namespace radio_test {
 
 /// Boot state chosen by the test.
-// uses-cert: stamp GOLD 967A-3BEC-349C-6B6A
+// uses-cert: stamp GOLD BB8D-61E2-105E-E151
 class FakeBootStatus final : public radio::IBootStatus {
 public:
     /// Starts in the given state.
-    // uses-cert: stamp GOLD 74E1-9440-F83B-9E30
+    // uses-cert: stamp GOLD AD84-A611-7710-1290
     explicit FakeBootStatus(const radio::BootState& state) noexcept
         : state_(state)
     {
     }
 
     /// The state given to the constructor.
-    // uses-cert: stamp GOLD 1F99-8BD9-5B79-55B6
+    // uses-cert: stamp GOLD E014-DB43-8BBD-9602
     [[nodiscard]] radio::BootState state() const noexcept override
     {
         return state_;

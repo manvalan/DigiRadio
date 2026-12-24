@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E6DE-FE7A-0A57-A3ED
+// uses-cert: stamp-file GOLD 754D-6AB1-1BE2-339A
 /// @file
 /// GET and POST /api/system/sleep.
 
@@ -18,7 +18,8 @@ using api_test::requestOf;
 using boot::HttpMethod;
 using boot::HttpStatus;
 
-constexpr char kIdle[] = R"({"active":false,"seconds_left":0})";
+constexpr char kIdle[] =
+    R"({"active":false,"seconds_left":0,"minutes":0})";
 
 /// Bodies the legacy firmware answers invalid_minutes to.
 constexpr auto kBadBodies = std::to_array<const char*>(
@@ -26,19 +27,19 @@ constexpr auto kBadBodies = std::to_array<const char*>(
      R"({"minutes":1.5})", R"({"minutes":"30"})"});
 
 /// The endpoint over its fakes.
-// uses-cert: stamp GOLD AD62-714D-7464-B8A3
+// uses-cert: stamp GOLD A37E-7FDF-A2C6-B58A
 struct Rig {
     api_test::FakeSleepMailbox sleep;
     api_test::FakeCommandGate gate;
     api::SleepTimerEndpoint endpoint{sleep, gate};
 
-    // uses-cert: stamp GOLD D614-7120-CA21-9B7E
+    // uses-cert: stamp GOLD FDDC-75A8-7B0E-EE9C
     boot::HttpResponse get()
     {
         return endpoint.handle(requestOf(HttpMethod::Get));
     }
 
-    // uses-cert: stamp GOLD EBCE-6296-C90A-1444
+    // uses-cert: stamp GOLD A2F8-8ECD-FE10-6FC0
     boot::HttpResponse post(const std::string& body)
     {
         return endpoint.handle(requestOf(HttpMethod::Post, body));
@@ -46,7 +47,7 @@ struct Rig {
 };
 
 /// The request that starts a sleep of those minutes.
-// uses-cert: stamp GOLD F717-73FB-4534-D2C2
+// uses-cert: stamp GOLD 25FA-F67D-43BB-53FE
 svc::SleepRequest startOf(int minutes)
 {
     return svc::SleepStart{
@@ -55,7 +56,7 @@ svc::SleepRequest startOf(int minutes)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 4F51-8439-9D74-D1BD
+// uses-cert: stamp GOLD D477-AE4B-2AAC-5A56
 TEST(SleepTimerApi, AGetOfAnIdleTimerAsksNothing)
 {
     Rig rig;
@@ -68,16 +69,18 @@ TEST(SleepTimerApi, AGetOfAnIdleTimerAsksNothing)
     EXPECT_EQ(rig.gate.asked, commands::CommandId::TimerRead);
 }
 
-// uses-cert: stamp GOLD A2D4-53AD-4893-3D29
+// uses-cert: stamp GOLD A495-201E-B4DE-BB92
 TEST(SleepTimerApi, AGetOfARunningTimerAnswersTheTimeLeft)
 {
     Rig rig;
-    rig.sleep.said = {svc::SleepPhase::Fading, api_test::kSecondsLeft, 0};
+    rig.sleep.said = {svc::SleepPhase::Fading, api_test::kSecondsLeft, 0,
+                      core::Delay<svc::minute>{api_test::kSleepMinutes}};
 
-    EXPECT_EQ(rig.get().body, R"({"active":true,"seconds_left":25})");
+    EXPECT_EQ(rig.get().body,
+              R"({"active":true,"seconds_left":25,"minutes":30})");
 }
 
-// uses-cert: stamp GOLD 062A-BCB1-DA09-B682
+// uses-cert: stamp GOLD DDCB-E5C0-A0D6-F1BE
 TEST(SleepTimerApi, AStartAnswersItsWholeLength)
 {
     Rig rig;
@@ -85,13 +88,14 @@ TEST(SleepTimerApi, AStartAnswersItsWholeLength)
     const auto response = rig.post(R"({"minutes":30})");
 
     EXPECT_EQ(response.status, HttpStatus::Ok);
-    EXPECT_EQ(response.body, R"({"active":true,"seconds_left":1800})");
+    EXPECT_EQ(response.body, 
+              R"({"active":true,"seconds_left":1800,"minutes":30})");
     ASSERT_EQ(rig.sleep.asked.size(), 1U);
     EXPECT_EQ(rig.sleep.asked.front(), startOf(api_test::kSleepMinutes));
     EXPECT_EQ(rig.gate.asked, commands::CommandId::TimerWrite);
 }
 
-// uses-cert: stamp GOLD 44CC-B175-3349-A154
+// uses-cert: stamp GOLD 718E-8443-2543-5920
 TEST(SleepTimerApi, TheLimitsOfTheContractAreAccepted)
 {
     Rig rig;
@@ -101,7 +105,7 @@ TEST(SleepTimerApi, TheLimitsOfTheContractAreAccepted)
     EXPECT_EQ(rig.sleep.asked.back(), startOf(api_test::kLongestSleepMinutes));
 }
 
-// uses-cert: stamp GOLD F0D6-76CF-69F2-83DC
+// uses-cert: stamp GOLD 5CAC-325F-7DEC-D6B0
 TEST(SleepTimerApi, ZeroCancels)
 {
     Rig rig;
@@ -110,7 +114,7 @@ TEST(SleepTimerApi, ZeroCancels)
     EXPECT_EQ(rig.sleep.asked.front(), svc::SleepRequest{svc::SleepCancel{}});
 }
 
-// uses-cert: stamp GOLD C592-82A0-759F-0313
+// uses-cert: stamp GOLD 07CF-C3AF-20C3-B51F
 TEST(SleepTimerApi, AnEmptyBodyIsTheLegacyError)
 {
     Rig rig;
@@ -122,7 +126,7 @@ TEST(SleepTimerApi, AnEmptyBodyIsTheLegacyError)
     EXPECT_TRUE(rig.sleep.asked.empty());
 }
 
-// uses-cert: stamp GOLD 2000-4D48-B6A8-109A
+// uses-cert: stamp GOLD 3D20-00EC-D0D5-CAF8
 TEST(SleepTimerApi, AnyOtherBodyIsInvalidMinutes)
 {
     Rig rig;
@@ -136,7 +140,7 @@ TEST(SleepTimerApi, AnyOtherBodyIsInvalidMinutes)
     EXPECT_TRUE(rig.sleep.asked.empty());
 }
 
-// uses-cert: stamp GOLD 1E3E-9F33-AF3C-0F28
+// uses-cert: stamp GOLD 8388-BA20-FD04-098B
 TEST(SleepTimerApi, AStartWithTheAnalogSectionOffIsRefused)
 {
     Rig rig;
@@ -147,7 +151,7 @@ TEST(SleepTimerApi, AStartWithTheAnalogSectionOffIsRefused)
                             api::PortFailure::AnalogOff);
 }
 
-// uses-cert: stamp GOLD 1103-6E21-AF45-1C2E
+// uses-cert: stamp GOLD 1D50-E228-A194-CF14
 TEST(SleepTimerApi, ARefusedCommandAndAPutReachNoPort)
 {
     Rig rig;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 136B-C510-C736-4593
+// uses-cert: stamp-file GOLD D4A8-A668-07F8-824A
 /// @file
 /// ESP-IDF forwarder of one SPI device.
 
@@ -18,7 +18,7 @@
 
 namespace platform_shell {
 
-// uses-cert: stamp GOLD B3DC-DF59-ACC6-C210
+// uses-cert: stamp GOLD A8F3-751F-C4AC-1C06
 platform::PlatformResult<core::Size<core::bytes>> IdfSpiDevice::transfer(
     std::span<const std::uint8_t> out, std::span<std::uint8_t> in)
 {

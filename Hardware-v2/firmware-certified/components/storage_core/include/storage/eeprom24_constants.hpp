@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8A57-D4A5-5E76-41C1
+// uses-cert: stamp-file GOLD 8213-DE5C-DB87-F557
 /// @file
 /// Geometry and wait bounds of the 24AA025E64 I2C EEPROM (Microchip
 /// datasheet). This file holds values only.

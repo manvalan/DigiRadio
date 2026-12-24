@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D034-57C1-B63B-504B
+// uses-cert: stamp-file GOLD 508A-0BAA-3AE6-E7ED
 /// @file
 /// Host tests of the PI and PTY of a station.
 
@@ -10,7 +10,7 @@
 namespace {
 
 /// Gives the identity one group with this PI and block B.
-// uses-cert: stamp GOLD 24F3-F4B2-A5A4-821B
+// uses-cert: stamp GOLD DB07-C1BF-06F6-AD3A
 void feed(radio::RdsIdentity& identity, std::uint16_t pi,
           std::uint16_t blockB, std::uint8_t errors = 0)
 {
@@ -20,7 +20,7 @@ void feed(radio::RdsIdentity& identity, std::uint16_t pi,
 }  // namespace
 
 /// Values out of range make nothing.
-// uses-cert: stamp GOLD 87C5-5274-D66A-94C0
+// uses-cert: stamp GOLD B578-6F93-0564-4CEE
 TEST(RdsValues, RefuseOutOfRange)
 {
     EXPECT_FALSE(radio::RdsProgramId::make(0).has_value());
@@ -31,7 +31,7 @@ TEST(RdsValues, RefuseOutOfRange)
 }
 
 /// One group alone confirms nothing; two equal ones do.
-// uses-cert: stamp GOLD A800-1D2A-D42D-7977
+// uses-cert: stamp GOLD 9CAB-A824-E776-7F2D
 TEST(RdsIdentity, NeedsTwoEqualReads)
 {
     radio::RdsIdentity identity;
@@ -47,7 +47,7 @@ TEST(RdsIdentity, NeedsTwoEqualReads)
 }
 
 /// Two different reads confirm nothing and keep what was confirmed.
-// uses-cert: stamp GOLD ECD8-6320-9196-CFF7
+// uses-cert: stamp GOLD 793D-BD04-B0DE-0FAF
 TEST(RdsIdentity, DifferentReadsDoNotConfirm)
 {
     radio::RdsIdentity identity;
@@ -61,7 +61,7 @@ TEST(RdsIdentity, DifferentReadsDoNotConfirm)
 }
 
 /// A badly corrected block is not a read; a PI of zero neither.
-// uses-cert: stamp GOLD CFBE-64D5-01D9-BAFD
+// uses-cert: stamp GOLD A963-302E-7753-47A5
 TEST(RdsIdentity, IgnoresRejectedAndZero)
 {
     radio::RdsIdentity identity;
@@ -73,7 +73,7 @@ TEST(RdsIdentity, IgnoresRejectedAndZero)
 }
 
 /// reset() forgets the station, the pending read too.
-// uses-cert: stamp GOLD C0FF-3D5D-97B4-9E60
+// uses-cert: stamp GOLD 8C09-7318-B818-E572
 TEST(RdsIdentity, ResetForgets)
 {
     radio::RdsIdentity identity;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5409-EE31-62E2-23C3
+// uses-cert: stamp-file GOLD 1773-6E18-985B-1DBC
 /// @file
 /// /api/bluetooth/a2dp-codec (GET, POST) and speaker (GET, POST, DELETE).
 /// A GET reads cached values and changes nothing.
@@ -13,11 +13,11 @@
 namespace api {
 
 /// GET the negotiated codec and POST the codecs admitted.
-// uses-cert: stamp GOLD 5302-91F4-1C51-EF3F
+// uses-cert: stamp GOLD 0FAD-CDA6-DF8D-6B23
 class A2dpCodecEndpoint final : public boot::IEndpoint {
 public:
     /// Serves the route over the ports, which must outlive the endpoint.
-    // uses-cert: stamp GOLD 8BCD-B37A-72DF-2D2D
+    // uses-cert: stamp GOLD D1E5-5E9B-8696-668A
     A2dpCodecEndpoint(const IBluetoothState& state, IBluetoothControl& port,
                       const ICommandGate& gate) noexcept
         : state_(state), port_(port), gate_(gate)
@@ -38,11 +38,11 @@ private:
 };
 
 /// GET, POST and DELETE of the saved speaker; it works with the module off.
-// uses-cert: stamp GOLD 4B87-417B-AEEF-9119
+// uses-cert: stamp GOLD 9E39-9F09-5139-E678
 class SavedSpeakerEndpoint final : public boot::IEndpoint {
 public:
     /// Serves the route over the store, which must outlive the endpoint.
-    // uses-cert: stamp GOLD C71C-0452-FA56-EE97
+    // uses-cert: stamp GOLD 2916-73F0-3E21-E578
     SavedSpeakerEndpoint(IBluetoothSpeakerStore& store,
                          const ICommandGate& gate) noexcept
         : store_(store), gate_(gate)

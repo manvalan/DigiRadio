@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C35E-5AEA-F9B1-D6EF
+// uses-cert: stamp-file GOLD F52B-6EFD-0923-1800
 /// @file
 /// Curves of the four-band compressor.
 
@@ -20,7 +20,7 @@ namespace {
 using Words = std::array<std::int32_t, kCompressorCurveV1.size()>;
 
 /// Passes only when every cell from `first` holds its word.
-// uses-cert: stamp GOLD C9BB-8D4C-4758-0E05
+// uses-cert: stamp GOLD 5298-FCB3-2B82-9000
 std::expected<void, DspError> verifyTable(
     IAdauBus& bus, CellAddress first, const Words& words)
 {
@@ -39,7 +39,7 @@ std::expected<void, DspError> verifyTable(
 }
 
 /// The words this profile puts in a table.
-// uses-cert: stamp GOLD E19C-2BEF-EDE5-1E23
+// uses-cert: stamp GOLD 3A8D-24A0-099C-CED3
 Words wordsFor(CompressorProfile profile, const CompressorTable& table)
 {
     const CurveWords& curve = profile == CompressorProfile::Factory
@@ -53,7 +53,7 @@ Words wordsFor(CompressorProfile profile, const CompressorTable& table)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 3C6E-3D26-5988-C9A6
+// uses-cert: stamp GOLD 8E5A-5E12-60F2-0FBD
 std::expected<void, DspError> writeCurves(
     SafeloadWriter& writer, IAdauBus& bus, CompressorProfile profile)
 {
@@ -69,7 +69,7 @@ std::expected<void, DspError> writeCurves(
     return done;
 }
 
-// uses-cert: stamp GOLD 2E87-2DF3-0523-0E50
+// uses-cert: stamp GOLD 8E04-52D0-BE36-F951
 std::expected<void, DspError> Compressor::load(CompressorProfile profile)
 {
     return silent_.run([this, profile] {

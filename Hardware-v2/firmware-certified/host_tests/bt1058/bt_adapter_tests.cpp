@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 89E8-6B84-B952-1EE1
+// uses-cert: stamp-file GOLD 3813-6452-F135-C5E5
 /// @file
 /// Host tests of the adapters that join the BT1058 to the board layer: its
 /// control pins over GPIO and its view of the analog supply.
@@ -10,6 +10,7 @@
 
 #include <gtest/gtest.h>
 
+#include "../boot_core/fake_restart_pending.hpp"
 #include "bt1058/bt_gpio_pins.hpp"
 #include "bt1058/gate_analog_view.hpp"
 #include "bt_instants.hpp"
@@ -43,14 +44,14 @@ const platform::ExplicitCommand kCommand =
         platform::CommandSource::Ble);
 
 /// A clock that shows the time it is told.
-// uses-cert: stamp GOLD 6F61-0CD7-47AA-63D6
+// uses-cert: stamp GOLD D319-EFFA-A608-F1AC
 class SetClock final : public core::IMonotonicClock {
 public:
     /// The time the next reads see, in ms.
     std::uint32_t timeMs = kStartMs;
 
     /// The time it was told.
-    // uses-cert: stamp GOLD ACAA-A2D3-2F6E-CE6D
+    // uses-cert: stamp GOLD BB94-5C99-8790-6E9F
     [[nodiscard]] core::Instant<core::ms> now() const override
     {
         return core::Instant<core::ms>{core::Delay<core::ms>{timeMs}};
@@ -58,14 +59,14 @@ public:
 };
 
 /// A view that answers as told and notes when it was looked at.
-// uses-cert: stamp GOLD 9D18-789E-BF8F-63EC
+// uses-cert: stamp GOLD 9EEF-9968-2A58-E767
 class CountingView final : public bt1058::IBtAnalogView {
 public:
     /// What the next reads answer.
     AnalogState state = AnalogState::On;
 
     /// Answers and notes the time of the read.
-    // uses-cert: stamp GOLD 84C5-969D-6E8A-4E88
+    // uses-cert: stamp GOLD 4E5C-BDC2-E1BF-9BF8
     [[nodiscard]] AnalogState analog(core::Instant<core::ms> now) const override
     {
         reads_.push_back(now);
@@ -73,14 +74,14 @@ public:
     }
 
     /// Always the first power-up.
-    // uses-cert: stamp GOLD 9161-A27C-E9AC-D91C
+    // uses-cert: stamp GOLD 9511-BD2C-06E8-F374
     [[nodiscard]] core::PowerEpoch powerEpoch() const override
     {
         return core::PowerEpoch::first();
     }
 
     /// Times of the reads so far, in order.
-    // uses-cert: stamp GOLD A2A7-AFAB-627D-B9B9
+    // uses-cert: stamp GOLD D8C0-EA84-CABE-F4A0
     [[nodiscard]] const std::vector<core::Instant<core::ms>>& reads() const
     {
         return reads_;
@@ -91,7 +92,7 @@ private:
 };
 
 /// The two control pins and the adapter over them.
-// uses-cert: stamp GOLD 1BC5-F44D-05E2-F15C
+// uses-cert: stamp GOLD D538-C3FD-7D88-38C5
 struct PinsRig {
     FakeGpioPin reset;
     FakeGpioPin sysCtrl;
@@ -100,14 +101,14 @@ struct PinsRig {
     bt1058::BtGpioPins pins{reset, sysCtrl, view, clock};
 
     /// The fake behind the pin of the module.
-    // uses-cert: stamp GOLD 5050-C220-774E-A98D
+    // uses-cert: stamp GOLD B742-C539-A637-6EA8
     [[nodiscard]] FakeGpioPin& driven(BtPin pin)
     {
         return pin == BtPin::Reset ? reset : sysCtrl;
     }
 
     /// The fake of the other pin.
-    // uses-cert: stamp GOLD 4401-F346-5FE7-3726
+    // uses-cert: stamp GOLD A317-0EB9-2787-ED14
     [[nodiscard]] FakeGpioPin& other(BtPin pin)
     {
         return pin == BtPin::Reset ? sysCtrl : reset;
@@ -115,18 +116,19 @@ struct PinsRig {
 };
 
 /// A gate over fake lines, and the view of it.
-// uses-cert: stamp GOLD AB09-7DA2-BE2F-C5FE
+// uses-cert: stamp GOLD BA92-2B02-E71A-D37F
 struct ViewRig {
     FakeGpioPin enable;
     platform_test::FakeAnalogPins analog;
     platform::PowerRails rails{enable};
     platform::AnalogGate gate{
-        rails, platform::AnalogPins::fromSource(analog.source)};
+        rails, platform::AnalogPins::fromSource(analog.source),
+        fakes::kNoRestart};
     bt1058::GateAnalogView view{gate};
 };
 
 /// True when no call reached any of the analog pins.
-// uses-cert: stamp GOLD EAB9-7F09-F13C-7139
+// uses-cert: stamp GOLD E714-75DB-E2E0-C419
 [[nodiscard]] bool untouched(const platform_test::FakeAnalogPins& analog)
 {
     return std::ranges::all_of(analog.pins, [](const FakeGpioPin& pin) {
@@ -135,7 +137,7 @@ struct ViewRig {
 }
 
 /// Calls that reached the analog pins so far, all pins together.
-// uses-cert: stamp GOLD 336A-EAB1-3833-15DA
+// uses-cert: stamp GOLD 6D4E-DB57-AED4-930D
 [[nodiscard]] std::size_t callCount(const platform_test::FakeAnalogPins& analog)
 {
     std::size_t count = 0;
@@ -145,12 +147,12 @@ struct ViewRig {
     return count;
 }
 
-// uses-cert: stamp GOLD B0D3-8578-18FD-8149
+// uses-cert: stamp GOLD 5AC0-6E83-456F-26D3
 class BtGpioPinsEachPin : public ::testing::TestWithParam<BtPin> {};
 
 }  // namespace
 
-// uses-cert: stamp GOLD 9133-26DC-30BE-B501
+// uses-cert: stamp GOLD 60BF-8672-A8A9-8240
 TEST(BtGpioPins, BuildingTouchesNoPin)
 {
     const PinsRig rig;
@@ -161,7 +163,7 @@ TEST(BtGpioPins, BuildingTouchesNoPin)
     EXPECT_TRUE(rig.view.reads().empty());
 }
 
-// uses-cert: stamp GOLD 0ECD-6E5D-31F4-A0A6
+// uses-cert: stamp GOLD 5278-E02D-A400-2908
 TEST_P(BtGpioPinsEachPin, LowDrivesOnlyThatPinLow)
 {
     PinsRig rig;
@@ -176,7 +178,7 @@ TEST_P(BtGpioPinsEachPin, LowDrivesOnlyThatPinLow)
     EXPECT_TRUE(rig.other(GetParam()).calls().empty());
 }
 
-// uses-cert: stamp GOLD D4E5-63DA-21CE-EC18
+// uses-cert: stamp GOLD 3143-E7F0-7A5B-4954
 TEST_P(BtGpioPinsEachPin, HighDrivesOnlyThatPinHigh)
 {
     PinsRig rig;
@@ -188,7 +190,7 @@ TEST_P(BtGpioPinsEachPin, HighDrivesOnlyThatPinHigh)
     EXPECT_TRUE(rig.other(GetParam()).calls().empty());
 }
 
-// uses-cert: stamp GOLD EE7D-D31F-D8F2-63B9
+// uses-cert: stamp GOLD 966D-5FE7-6E79-7D68
 TEST_P(BtGpioPinsEachPin, FloatReleasesThatPinWithoutDrivingALevel)
 {
     PinsRig rig;
@@ -198,7 +200,7 @@ TEST_P(BtGpioPinsEachPin, FloatReleasesThatPinWithoutDrivingALevel)
     EXPECT_TRUE(rig.other(GetParam()).calls().empty());
 }
 
-// uses-cert: stamp GOLD B153-30B9-116B-A1AF
+// uses-cert: stamp GOLD 055F-E248-60A1-4154
 TEST_P(BtGpioPinsEachPin, FloatAfterADrivenLevelLeavesThePinFloating)
 {
     PinsRig rig;
@@ -209,7 +211,7 @@ TEST_P(BtGpioPinsEachPin, FloatAfterADrivenLevelLeavesThePinFloating)
     EXPECT_EQ(rig.driven(GetParam()).state(), FakeGpioPin::PinState::HighZ);
 }
 
-// uses-cert: stamp GOLD 9097-0622-2D79-6B9E
+// uses-cert: stamp GOLD 819E-9DD6-6C97-25AC
 TEST_P(BtGpioPinsEachPin, EveryRefusedCallIsCounted)
 {
     PinsRig rig;
@@ -222,7 +224,7 @@ TEST_P(BtGpioPinsEachPin, EveryRefusedCallIsCounted)
     }
 }
 
-// uses-cert: stamp GOLD 3203-97F1-7C85-F52E
+// uses-cert: stamp GOLD F9B0-34C4-F378-EEE7
 TEST_P(BtGpioPinsEachPin, ACallThatWorksIsNotCounted)
 {
     PinsRig rig;
@@ -232,7 +234,7 @@ TEST_P(BtGpioPinsEachPin, ACallThatWorksIsNotCounted)
     EXPECT_EQ(rig.pins.failures(), 0U);
 }
 
-// uses-cert: stamp GOLD 0D7C-DE68-08E5-1CA3
+// uses-cert: stamp GOLD 670B-A316-D8D5-E6DD
 TEST_P(BtGpioPinsEachPin, ALevelIsReleasedWhenTheSupplyIsOff)
 {
     PinsRig rig;
@@ -248,7 +250,7 @@ TEST_P(BtGpioPinsEachPin, ALevelIsReleasedWhenTheSupplyIsOff)
     EXPECT_EQ(rig.pins.failures(), 0U);
 }
 
-// uses-cert: stamp GOLD 1AFF-A151-B1CA-F03B
+// uses-cert: stamp GOLD B5BA-0CC8-CE1E-BEBD
 TEST_P(BtGpioPinsEachPin, ADrivenPinIsReleasedOnceTheSupplyGoesOff)
 {
     PinsRig rig;
@@ -260,7 +262,7 @@ TEST_P(BtGpioPinsEachPin, ADrivenPinIsReleasedOnceTheSupplyGoesOff)
     EXPECT_EQ(rig.driven(GetParam()).state(), FakeGpioPin::PinState::HighZ);
 }
 
-// uses-cert: stamp GOLD BE54-7102-FF0D-B79F
+// uses-cert: stamp GOLD E1A2-26A2-8D39-80D1
 TEST_P(BtGpioPinsEachPin, FloatReleasesWithoutLookingAtTheSupply)
 {
     PinsRig rig;
@@ -271,7 +273,7 @@ TEST_P(BtGpioPinsEachPin, FloatReleasesWithoutLookingAtTheSupply)
     EXPECT_EQ(rig.pins.refusedDrives(), 0U);
 }
 
-// uses-cert: stamp GOLD 1DDD-8BFB-864E-10D4
+// uses-cert: stamp GOLD 8232-035A-D2E2-547E
 TEST_P(BtGpioPinsEachPin, TheSupplyIsReadAgainBeforeEveryLevel)
 {
     PinsRig rig;
@@ -283,7 +285,7 @@ TEST_P(BtGpioPinsEachPin, TheSupplyIsReadAgainBeforeEveryLevel)
     EXPECT_EQ(rig.view.reads(), expected);
 }
 
-// uses-cert: stamp GOLD 0934-A543-4A8D-9E3C
+// uses-cert: stamp GOLD 6E0A-CBF7-5919-86C0
 TEST_P(BtGpioPinsEachPin, AFailedReleaseInPlaceOfALevelIsCountedInBoth)
 {
     PinsRig rig;
@@ -297,7 +299,7 @@ TEST_P(BtGpioPinsEachPin, AFailedReleaseInPlaceOfALevelIsCountedInBoth)
 INSTANTIATE_TEST_SUITE_P(Pins, BtGpioPinsEachPin,
     ::testing::Values(BtPin::Reset, BtPin::SysCtrl));
 
-// uses-cert: stamp GOLD A4AC-E720-6A6F-496C
+// uses-cert: stamp GOLD 4D0A-68D5-791B-7EDE
 TEST(GateAnalogView, IsOffWhileTheSupplyWasNeverSwitchedOn)
 {
     const ViewRig rig;
@@ -305,7 +307,7 @@ TEST(GateAnalogView, IsOffWhileTheSupplyWasNeverSwitchedOn)
     EXPECT_EQ(rig.view.analog(at(kSettledMs)), AnalogState::Off);
 }
 
-// uses-cert: stamp GOLD A642-B388-EB90-AC6F
+// uses-cert: stamp GOLD 0BD7-E2FA-D791-9756
 TEST(GateAnalogView, IsOnOnlyOnceTheSupplyHasSettled)
 {
     ViewRig rig;
@@ -315,7 +317,7 @@ TEST(GateAnalogView, IsOnOnlyOnceTheSupplyHasSettled)
     EXPECT_EQ(rig.view.analog(at(kSettledMs)), AnalogState::On);
 }
 
-// uses-cert: stamp GOLD C546-C393-3BDB-1F11
+// uses-cert: stamp GOLD EF2B-BEB9-FE2C-0F08
 TEST(GateAnalogView, IsOffAgainAfterTheSupplyIsCut)
 {
     ViewRig rig;
@@ -325,7 +327,7 @@ TEST(GateAnalogView, IsOffAgainAfterTheSupplyIsCut)
     EXPECT_EQ(rig.view.analog(at(kSettledMs)), AnalogState::Off);
 }
 
-// uses-cert: stamp GOLD 405C-B016-2250-4909
+// uses-cert: stamp GOLD 904D-178D-BE7E-B661
 TEST(GateAnalogView, CountsEachRaiseOfTheSupply)
 {
     ViewRig rig;
@@ -341,7 +343,7 @@ TEST(GateAnalogView, CountsEachRaiseOfTheSupply)
     EXPECT_NE(rig.view.powerEpoch(), raised);
 }
 
-// uses-cert: stamp GOLD 8A91-8C39-17EB-5272
+// uses-cert: stamp GOLD 64DC-7464-6991-6ADD
 TEST(GateAnalogView, LookingSwitchesAndDrivesNothing)
 {
     ViewRig rig;

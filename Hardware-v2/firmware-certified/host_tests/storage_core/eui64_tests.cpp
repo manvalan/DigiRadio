@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 774B-310F-477C-8FE5
+// uses-cert: stamp-file GOLD 9510-8C66-8821-015F
 /// @file
 /// Host tests of the EUI-64 identity.
 
@@ -14,7 +14,7 @@ namespace {
 using platform::PlatformError;
 using storage::Eui64;
 
-// uses-cert: stamp GOLD 9C2F-96C8-FE3C-7CA4
+// uses-cert: stamp GOLD AD7F-64B4-3ADA-4BF9
 TEST(Eui64, KeepsTheBytesOfARealRead)
 {
     const auto eui = Eui64::parse(storage_test::kEui);
@@ -22,7 +22,7 @@ TEST(Eui64, KeepsTheBytesOfARealRead)
     EXPECT_TRUE(std::ranges::equal(eui->bytes(), storage_test::kEui));
 }
 
-// uses-cert: stamp GOLD 3183-539F-CC86-BB59
+// uses-cert: stamp GOLD A7AA-75E4-53C6-7D53
 TEST(Eui64, WritesLowerCaseTextWithColons)
 {
     const auto eui = Eui64::parse(storage_test::kEui);
@@ -32,21 +32,21 @@ TEST(Eui64, WritesLowerCaseTextWithColons)
     EXPECT_STREQ(text.data(), storage_test::kEuiText);
 }
 
-// uses-cert: stamp GOLD 5AAF-A7CE-6D8C-6E65
+// uses-cert: stamp GOLD 1FC9-5E38-64D1-27F4
 TEST(Eui64, RefusesAnErasedRead)
 {
     EXPECT_EQ(Eui64::parse(storage_test::kEuiHigh).error(),
               PlatformError::BadArgument);
 }
 
-// uses-cert: stamp GOLD 8A74-B4EB-1DA0-3C3D
+// uses-cert: stamp GOLD D400-5328-07BD-0977
 TEST(Eui64, RefusesAReadHeldLow)
 {
     EXPECT_EQ(Eui64::parse(storage_test::kEuiLow).error(),
               PlatformError::BadArgument);
 }
 
-// uses-cert: stamp GOLD DF1C-C28E-9ADC-F061
+// uses-cert: stamp GOLD 5362-B954-A18B-94CC
 TEST(Eui64, AcceptsAValueWithOneByteThatIsNotBlank)
 {
     EXPECT_TRUE(Eui64::parse(storage_test::kEuiAlmostHigh));

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8F78-36B9-97C7-4748
+// uses-cert: stamp-file GOLD D274-8D6E-B000-FDBC
 /// @file
 /// Ensembles on the air: it answers the DAB commands of a sweep.
 #pragma once
@@ -15,7 +15,7 @@
 namespace radio_test {
 
 /// One ensemble of a channel.
-// uses-cert: stamp GOLD D171-6A55-3010-7AA9
+// uses-cert: stamp GOLD 3B84-CEA1-4649-45E2
 struct BandEnsemble {
     /// FIC quality of its signal.
     std::uint8_t fic = kGoodFic;
@@ -26,18 +26,18 @@ struct BandEnsemble {
 };
 
 /// The ensembles of a fake Band III, by channel index.
-// uses-cert: stamp GOLD 91CF-6D5F-C02D-495B
+// uses-cert: stamp GOLD 5F9D-E44D-CE5D-8C93
 class FakeDabBand {
 public:
     /// Puts an ensemble on a channel.
-    // uses-cert: stamp GOLD F8A2-721E-7E8B-231A
+    // uses-cert: stamp GOLD 7C38-CBA1-7776-EA00
     void air(std::uint8_t channel, const BandEnsemble& ensemble)
     {
         ensembles_[channel] = ensemble;
     }
 
     /// Takes the command the chip was written.
-    // uses-cert: stamp GOLD AE07-AF18-2A9A-FA3B
+    // uses-cert: stamp GOLD E480-4CC6-EFDE-FC4F
     void note(std::span<const std::uint8_t> out)
     {
         if (out.front() == kBandDabTuneOp) {
@@ -50,7 +50,7 @@ public:
     }
 
     /// Writes the reply of this query; whether it is a DAB query.
-    // uses-cert: stamp GOLD D6D5-07BE-70BD-5AAA
+    // uses-cert: stamp GOLD 1581-1412-8DAF-DDD4
     bool answer(std::uint8_t last, std::span<std::uint8_t> in)
     {
         const auto payload = payloadOf(last);
@@ -68,7 +68,7 @@ public:
 
 private:
     /// The payload of a query; empty for any other command.
-    // uses-cert: stamp GOLD B385-1679-03E4-CC14
+    // uses-cert: stamp GOLD 799C-BD23-4B73-8E42
     [[nodiscard]] std::vector<std::uint8_t> payloadOf(std::uint8_t last) const
     {
         if (last == kBandDigradOp) {
@@ -87,7 +87,7 @@ private:
     }
 
     /// The signal of the channel.
-    // uses-cert: stamp GOLD 83A7-AB79-98D4-BBDE
+    // uses-cert: stamp GOLD B699-46B1-EC3D-0639
     [[nodiscard]] std::vector<std::uint8_t> digrad() const
     {
         std::vector<std::uint8_t> reply(kBandDigradBytes, 0);
@@ -102,7 +102,7 @@ private:
     }
 
     /// Whether the list of the channel is complete.
-    // uses-cert: stamp GOLD 1359-F3E0-AC34-570F
+    // uses-cert: stamp GOLD 81B7-AE70-A5D2-C1DF
     [[nodiscard]] bool isReady() const
     {
         const auto found = ensembles_.find(channel_);
@@ -110,7 +110,7 @@ private:
     }
 
     /// The service list of the channel.
-    // uses-cert: stamp GOLD 9B83-0333-F456-8973
+    // uses-cert: stamp GOLD 80E1-E99C-54D1-6AB8
     [[nodiscard]] std::vector<std::uint8_t> list() const
     {
         const std::size_t count = ensembles_.at(channel_).services;
@@ -126,7 +126,7 @@ private:
     }
 
     /// Writes one service with one component and a lettered label.
-    // uses-cert: stamp GOLD ACC0-14D6-DA6C-4799
+    // uses-cert: stamp GOLD 33A4-7059-EA6B-1626
     void write(std::vector<std::uint8_t>& reply, std::size_t each) const
     {
         const std::size_t at = kBandListHead + each * kBandServiceBytes;

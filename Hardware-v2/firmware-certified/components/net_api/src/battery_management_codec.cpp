@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 926D-BD31-07B4-210A
+// uses-cert: stamp-file GOLD 398D-7AC6-796D-C923
 /// @file
 /// Writes the members of the battery management.
 
@@ -50,7 +50,7 @@ constexpr auto kVerdictWords = std::to_array<std::string_view>(
      tokens::kDieTooHot});
 
 /// One STATUS flag and its word.
-// uses-cert: stamp GOLD CA70-EB9E-AE74-E36A
+// uses-cert: stamp GOLD 8458-D824-962D-4D67
 struct AlertWord {
     /// The flag in STATUS.
     power::GaugeWord flag;
@@ -70,7 +70,7 @@ constexpr auto kAlertWords = std::to_array<AlertWord>({
 
 /// The word of an enum value, from the table in its order.
 template <typename Value, std::size_t Size>
-// uses-cert: stamp GOLD 98CB-85B6-3E3D-CB85
+// uses-cert: stamp GOLD 423C-6EFC-0E33-AFFF
 std::string_view wordOf(const std::array<std::string_view, Size>& words,
                         Value value) noexcept
 {
@@ -78,7 +78,7 @@ std::string_view wordOf(const std::array<std::string_view, Size>& words,
 }
 
 /// The raised flags of STATUS, by name.
-// uses-cert: stamp GOLD 9EB5-8437-73F4-1D95
+// uses-cert: stamp GOLD 1571-1751-17F7-4FBE
 JsonArrayBuilder alertNames(const power::GaugeFlags& flags)
 {
     JsonArrayBuilder list;
@@ -91,7 +91,7 @@ JsonArrayBuilder alertNames(const power::GaugeFlags& flags)
 }
 
 /// "time_to_empty_s" or "time_to_full_s", when there is an estimate.
-// uses-cert: stamp GOLD 43D9-C15F-C0BB-6834
+// uses-cert: stamp GOLD 9021-B9A6-87F2-A6AE
 void addRuntime(JsonBuilder& body, const power::BatteryLevel& level,
                 std::optional<power::VbusPresence> input)
 {
@@ -107,7 +107,7 @@ void addRuntime(JsonBuilder& body, const power::BatteryLevel& level,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 1990-E7AC-33CF-196E
+// uses-cert: stamp GOLD 9099-1669-377B-F304
 void addChargerManagement(JsonBuilder& body,
                           const power::ChargerReading& reading)
 {
@@ -123,7 +123,7 @@ void addChargerManagement(JsonBuilder& body,
                  wordOf(kLimitWords, reading.regulation->input));
 }
 
-// uses-cert: stamp GOLD 0F3D-6546-F168-CD08
+// uses-cert: stamp GOLD 6D4A-B754-6C0F-7B81
 void addGaugeManagement(JsonBuilder& body, const power::BatteryLevel& level,
                         std::optional<power::VbusPresence> input)
 {
@@ -142,7 +142,7 @@ void addGaugeManagement(JsonBuilder& body, const power::BatteryLevel& level,
     addRuntime(body, level, input);
 }
 
-// uses-cert: stamp GOLD 9877-FE84-A830-D1E7
+// uses-cert: stamp GOLD B79C-83FB-FEA5-E5A3
 void addKeeperDecision(JsonBuilder& body,
                        const power::ChargeDecision& decision)
 {

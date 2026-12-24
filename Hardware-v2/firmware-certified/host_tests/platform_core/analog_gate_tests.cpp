@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 963B-2333-465D-32B7
+// uses-cert: stamp-file GOLD 2091-2349-11CD-67D0
 /// @file
 /// Host tests of the analog gate, run through GPIO pin fakes that share one
 /// log, so that the order of the calls across pins shows.
@@ -17,6 +17,7 @@
 
 #include <gtest/gtest.h>
 
+#include "../boot_core/fake_restart_pending.hpp"
 #include "command_key_for_tests.hpp"
 #include "fake_gpio_pin.hpp"
 #include "listed_pin_source.hpp"
@@ -69,13 +70,13 @@ const ExplicitCommand kCommand =
         CommandKeyForTests::make(), CommandSource::Ble);
 
 /// Pin fake that also writes each command to a log shared with other pins.
-// uses-cert: stamp GOLD 2579-CB0E-89FF-D077
+// uses-cert: stamp GOLD 4F93-222D-B7D1-87E2
 class LoggedPin final : public IGpioPin {
 public:
-    // uses-cert: stamp GOLD 0AF6-40A1-E6D0-D850
+    // uses-cert: stamp GOLD 3783-B675-5C52-BBC4
     explicit LoggedPin(CallLog& log) : log_{log} {}
 
-    // uses-cert: stamp GOLD 0CE9-4E0B-055F-8F6E
+    // uses-cert: stamp GOLD 69CC-57FE-FE3D-C25D
     [[nodiscard]] platform::PlatformStatus setOutput(
         core::PinLevel level) override
     {
@@ -83,14 +84,14 @@ public:
         return pin.setOutput(level);
     }
 
-    // uses-cert: stamp GOLD 94CF-FAEC-05D7-05EA
+    // uses-cert: stamp GOLD 587B-0ECC-3601-3E57
     [[nodiscard]] platform::PlatformResult<core::PinLevel> readLevel()
         const override
     {
         return pin.readLevel();
     }
 
-    // uses-cert: stamp GOLD 801F-3A4E-AB20-0D2B
+    // uses-cert: stamp GOLD 204D-F80A-7A66-E70C
     [[nodiscard]] platform::PlatformStatus releaseToHighZ() override
     {
         log_.emplace_back(kRelease);
@@ -111,7 +112,7 @@ private:
 
 /// One logged pin for each index of the sequence, all on the same log.
 template <std::size_t... Index>
-// uses-cert: stamp GOLD E9E9-6808-A14B-71D0
+// uses-cert: stamp GOLD 13C4-E13E-B198-4553
 std::array<LoggedPin, sizeof...(Index)> loggedPins(
     CallLog& log, std::index_sequence<Index...> /*count*/)
 {
@@ -119,7 +120,7 @@ std::array<LoggedPin, sizeof...(Index)> loggedPins(
 }
 
 /// The pins as the gate takes them.
-// uses-cert: stamp GOLD 0B5C-983D-B239-72BB
+// uses-cert: stamp GOLD CB24-EA0C-30B3-49B3
 std::array<IGpioPin*, kPinCount> pointersTo(
     std::array<LoggedPin, kPinCount>& pins)
 {
@@ -130,7 +131,7 @@ std::array<IGpioPin*, kPinCount> pointersTo(
 }
 
 /// The enable line, the analog pins and the gate over them.
-// uses-cert: stamp GOLD D23C-C805-9EA5-B465
+// uses-cert: stamp GOLD A3BC-D45C-EE14-96EB
 struct GateRig {
     CallLog log;
     LoggedPin enable{log};
@@ -139,11 +140,12 @@ struct GateRig {
     std::array<IGpioPin*, kPinCount> analogPins{pointersTo(analog)};
     platform_test::ListedPinSource source{analogPins};
     PowerRails rails{enable};
-    AnalogGate gate{rails, AnalogPins::fromSource(source)};
+    AnalogGate gate{rails, AnalogPins::fromSource(source),
+                    fakes::kNoRestart};
 };
 
 /// Index of an analog domain GPIO in the list the gate takes.
-// uses-cert: stamp GOLD 8DF5-9FB6-F780-59DC
+// uses-cert: stamp GOLD 3277-39C3-5ED6-91CB
 std::size_t slotOf(core::GpioNumber gpio)
 {
     const auto found = std::ranges::find(kAnalogDomainPins, gpio);
@@ -151,7 +153,7 @@ std::size_t slotOf(core::GpioNumber gpio)
 }
 
 /// A request to drive the BT UART transmit line high for one second.
-// uses-cert: stamp GOLD BA00-AEA5-8889-F13E
+// uses-cert: stamp GOLD 3A19-AC85-82EB-1430
 platform::ProbeRequest driveUartTxHigh()
 {
     const std::string gpio = std::to_string(platform::kPinBtUartTx.value());
@@ -159,20 +161,20 @@ platform::ProbeRequest driveUartTxHigh()
 }
 
 /// The calls of one release of every analog pin.
-// uses-cert: stamp GOLD 1029-21CD-1427-F0FB
+// uses-cert: stamp GOLD 16A8-9D0E-0DCD-00AC
 CallLog releaseOfEveryPin()
 {
     return CallLog(kPinCount, kRelease);
 }
 
 /// Pin source that knows one pin, under the GPIO of the BT UART transmit.
-// uses-cert: stamp GOLD 1293-F18A-6513-A597
+// uses-cert: stamp GOLD 4456-9C65-1A41-73D9
 class OnePinSource final : public platform::IPinSource {
 public:
-    // uses-cert: stamp GOLD 79E6-32C7-9B35-E90A
+    // uses-cert: stamp GOLD 2115-6357-DD4F-671F
     explicit OnePinSource(IGpioPin& pin) : pin_{pin} {}
 
-    // uses-cert: stamp GOLD 672D-D2DB-E9FF-6E34
+    // uses-cert: stamp GOLD C0D7-08AF-83B9-CD1F
     [[nodiscard]] IGpioPin* pin(core::GpioNumber gpio) noexcept override
     {
         return gpio == platform::kPinBtUartTx ? &pin_ : nullptr;
@@ -183,7 +185,7 @@ private:
 };
 
 /// Drives every analog pin high, as a running driver would have left it.
-// uses-cert: stamp GOLD 1A06-1EAC-AF8E-1345
+// uses-cert: stamp GOLD 2A6A-A007-85C4-2924
 void driveAnalogPins(GateRig& rig)
 {
     for (LoggedPin& analog : rig.analog) {
@@ -191,7 +193,7 @@ void driveAnalogPins(GateRig& rig)
     }
 }
 
-// uses-cert: stamp GOLD EF72-1D7A-0733-05C2
+// uses-cert: stamp GOLD 0E3C-5F7C-A19B-36E3
 void expectAnalogPinsFloating(const GateRig& rig)
 {
     for (const LoggedPin& analog : rig.analog) {
@@ -200,7 +202,7 @@ void expectAnalogPinsFloating(const GateRig& rig)
 }
 
 /// Makes every analog pin append the grant it sees to the list.
-// uses-cert: stamp GOLD CD9D-9E4D-8B7C-74AF
+// uses-cert: stamp GOLD 0991-7EAA-CCCF-C5B8
 void recordGrantAtRelease(
     GateRig& rig, std::vector<bool>& seen, core::Instant<core::ms> now)
 {
@@ -212,7 +214,7 @@ void recordGrantAtRelease(
 }
 
 /// Reads everything another task may read, many times over.
-// uses-cert: stamp GOLD DC93-1B0B-F73A-52E2
+// uses-cert: stamp GOLD 6EE3-FA7F-9356-A1C7
 void pollGate(const GateRig& rig)
 {
     for (std::uint32_t i = 0; i < kConcurrentPolls; ++i) {
@@ -226,7 +228,7 @@ void pollGate(const GateRig& rig)
 
 }  // namespace
 
-// uses-cert: stamp GOLD C80A-7445-B8AB-CEE3
+// uses-cert: stamp GOLD F49D-6E4A-470F-34B0
 TEST(AnalogGate, BootSafeDrivesEnableLowAndFloatsEveryAnalogPin)
 {
     GateRig rig;
@@ -237,7 +239,7 @@ TEST(AnalogGate, BootSafeDrivesEnableLowAndFloatsEveryAnalogPin)
     expectAnalogPinsFloating(rig);
 }
 
-// uses-cert: stamp GOLD 195E-DEAA-F043-3385
+// uses-cert: stamp GOLD 0732-DD86-4092-F5DA
 TEST(AnalogGate, BootSafeDrivesEnableBeforeReleasingAnyPin)
 {
     GateRig rig;
@@ -247,7 +249,7 @@ TEST(AnalogGate, BootSafeDrivesEnableBeforeReleasingAnyPin)
     EXPECT_EQ(rig.log, expected);
 }
 
-// uses-cert: stamp GOLD 229C-3BA9-BF6A-E67F
+// uses-cert: stamp GOLD 590B-DE47-7848-5A64
 TEST(AnalogGate, ShutDownReleasesThePinsBeforeCuttingPower)
 {
     GateRig rig;
@@ -262,7 +264,7 @@ TEST(AnalogGate, ShutDownReleasesThePinsBeforeCuttingPower)
     expectAnalogPinsFloating(rig);
 }
 
-// uses-cert: stamp GOLD D6DD-17A6-021F-3398
+// uses-cert: stamp GOLD DBA5-25C2-9B53-CB61
 TEST(AnalogGate, PinErrorStillReleasesTheOthersAndCutsPower)
 {
     GateRig rig;
@@ -277,7 +279,7 @@ TEST(AnalogGate, PinErrorStillReleasesTheOthersAndCutsPower)
     EXPECT_FALSE(rig.rails.analogEnabled());
 }
 
-// uses-cert: stamp GOLD C702-9FDE-9DA1-6ED9
+// uses-cert: stamp GOLD B4FD-3674-BCA8-2D1C
 TEST(AnalogGate, BootSafeReportsTheEnableErrorAndStillReleases)
 {
     GateRig rig;
@@ -291,7 +293,7 @@ TEST(AnalogGate, BootSafeReportsTheEnableErrorAndStillReleases)
     EXPECT_EQ(rig.analog[2].pin.state(), FakeGpioPin::PinState::HighZ);
 }
 
-// uses-cert: stamp GOLD AA23-A63C-55AB-BF15
+// uses-cert: stamp GOLD 4160-E9EC-ED54-0B3C
 TEST(AnalogGate, AnalogPinsAreUsableOnlyOnceTheDomainHasSettled)
 {
     GateRig rig;
@@ -304,7 +306,7 @@ TEST(AnalogGate, AnalogPinsAreUsableOnlyOnceTheDomainHasSettled)
     EXPECT_FALSE(rig.gate.mayUseAnalogPins(settled));
 }
 
-// uses-cert: stamp GOLD 5D32-1E5F-5E24-D765
+// uses-cert: stamp GOLD EFFB-DEB2-BC95-912E
 TEST(AnalogGate, ShutDownFloatsAProbedPinBeforeCuttingPower)
 {
     GateRig rig;
@@ -324,14 +326,15 @@ TEST(AnalogGate, ShutDownFloatsAProbedPinBeforeCuttingPower)
     EXPECT_FALSE(probe.busy());
 }
 
-// uses-cert: stamp GOLD CF4F-CA02-15CF-CDBD
+// uses-cert: stamp GOLD 8D0E-A6E6-8443-AFFB
 TEST(AnalogGate, BootSafeWithAMissingPinCutsPowerAndRefuses)
 {
     GateRig rig;
     driveAnalogPins(rig);
     rig.log.clear();
     rig.analogPins.front() = nullptr;
-    AnalogGate gate{rig.rails, AnalogPins::fromSource(rig.source)};
+    AnalogGate gate{rig.rails, AnalogPins::fromSource(rig.source),
+                    fakes::kNoRestart};
     const auto result = gate.bootSafe();
     ASSERT_FALSE(result.has_value());
     EXPECT_EQ(result.error(), PlatformError::BadArgument);
@@ -341,7 +344,7 @@ TEST(AnalogGate, BootSafeWithAMissingPinCutsPowerAndRefuses)
     EXPECT_EQ(rig.analog.back().pin.state(), FakeGpioPin::PinState::HighZ);
 }
 
-// uses-cert: stamp GOLD E8D0-F5C6-8FB4-6E53
+// uses-cert: stamp GOLD FDBB-B142-FCEE-F321
 TEST(AnalogGate, ShutDownWithAMissingPinStillEndsOffAndRefuses)
 {
     GateRig rig;
@@ -349,7 +352,8 @@ TEST(AnalogGate, ShutDownWithAMissingPinStillEndsOffAndRefuses)
     driveAnalogPins(rig);
     rig.analog.front().pin.failNext(PlatformError::Busy);
     rig.analogPins[1] = nullptr;
-    AnalogGate gate{rig.rails, AnalogPins::fromSource(rig.source)};
+    AnalogGate gate{rig.rails, AnalogPins::fromSource(rig.source),
+                    fakes::kNoRestart};
     const auto result = gate.shutDown();
     ASSERT_FALSE(result.has_value());
     EXPECT_EQ(result.error(), PlatformError::BadArgument);
@@ -358,7 +362,7 @@ TEST(AnalogGate, ShutDownWithAMissingPinStillEndsOffAndRefuses)
     EXPECT_FALSE(rig.rails.analogEnabled());
 }
 
-// uses-cert: stamp GOLD BAD8-219D-6296-0BBC
+// uses-cert: stamp GOLD C9FE-FA8E-2774-AD2F
 TEST(AnalogGate, RefusesToPowerOnWhileLockedForAnOta)
 {
     GateRig rig;
@@ -370,7 +374,7 @@ TEST(AnalogGate, RefusesToPowerOnWhileLockedForAnOta)
     EXPECT_FALSE(rig.rails.analogEnabled());
 }
 
-// uses-cert: stamp GOLD 7962-7701-CB10-F0DF
+// uses-cert: stamp GOLD EF63-3337-804B-BB32
 TEST(AnalogGate, PowersOnAgainOnceUnlocked)
 {
     GateRig rig;
@@ -380,7 +384,7 @@ TEST(AnalogGate, PowersOnAgainOnceUnlocked)
     EXPECT_EQ(rig.enable.pin.outputLevel(), core::PinLevel::High);
 }
 
-// uses-cert: stamp GOLD 89FD-8277-8871-9951
+// uses-cert: stamp GOLD 2EF5-F915-0851-A55E
 TEST(AnalogGate, CountsOnlyOffToOnTransitions)
 {
     GateRig rig;
@@ -393,7 +397,7 @@ TEST(AnalogGate, CountsOnlyOffToOnTransitions)
     EXPECT_EQ(rig.gate.powerEpoch(), kFirstEpoch.next().next());
 }
 
-// uses-cert: stamp GOLD 47A5-CAC2-D902-1C6D
+// uses-cert: stamp GOLD B7D4-2942-87E0-C295
 TEST(AnalogGate, ARefusedPowerOnIsNotCounted)
 {
     GateRig rig;
@@ -402,7 +406,7 @@ TEST(AnalogGate, ARefusedPowerOnIsNotCounted)
     EXPECT_EQ(rig.gate.powerEpoch(), kFirstEpoch);
 }
 
-// uses-cert: stamp GOLD 654D-562A-3AA2-FD42
+// uses-cert: stamp GOLD 9AEE-7157-E723-92A4
 TEST(AnalogGate, WithdrawsThePinsBeforeReleasingTheFirstOne)
 {
     GateRig rig;
@@ -415,7 +419,7 @@ TEST(AnalogGate, WithdrawsThePinsBeforeReleasingTheFirstOne)
     EXPECT_EQ(seen, std::vector<bool>(kPinCount, false));
 }
 
-// uses-cert: stamp GOLD 140D-465F-7B82-998F
+// uses-cert: stamp GOLD 3313-1798-2A4A-4E05
 TEST(AnalogGate, BootSafeWithdrawsThePinsEvenIfThePowerStaysOn)
 {
     GateRig rig;
@@ -429,7 +433,7 @@ TEST(AnalogGate, BootSafeWithdrawsThePinsEvenIfThePowerStaysOn)
     EXPECT_FALSE(rig.gate.mayUseAnalogPins(settled));
 }
 
-// uses-cert: stamp GOLD 5D87-D3D6-656F-189C
+// uses-cert: stamp GOLD F80E-B14E-42E4-BF04
 TEST(AnalogGate, AFailedCutKeepsThePinsWithdrawnUntilAPowerOnCommand)
 {
     GateRig rig;
@@ -443,7 +447,7 @@ TEST(AnalogGate, AFailedCutKeepsThePinsWithdrawnUntilAPowerOnCommand)
     EXPECT_TRUE(rig.gate.mayUseAnalogPins(settled));
 }
 
-// uses-cert: stamp GOLD 8962-520E-395A-E88F
+// uses-cert: stamp GOLD DBEB-1AC1-C93F-42A0
 TEST(AnalogGate, ARefusedPowerOnKeepsThePinsWithdrawn)
 {
     GateRig rig;
@@ -456,7 +460,7 @@ TEST(AnalogGate, ARefusedPowerOnKeepsThePinsWithdrawn)
     EXPECT_FALSE(rig.gate.mayUseAnalogPins(settled));
 }
 
-// uses-cert: stamp GOLD 1AE0-81D2-347F-1455
+// uses-cert: stamp GOLD FA5E-8225-5365-B82E
 TEST(AnalogGate, PowersOnOnlyAfterReleasingEveryAnalogPin)
 {
     GateRig rig;
@@ -468,7 +472,7 @@ TEST(AnalogGate, PowersOnOnlyAfterReleasingEveryAnalogPin)
     expectAnalogPinsFloating(rig);
 }
 
-// uses-cert: stamp GOLD 1E31-F33B-B450-1F04
+// uses-cert: stamp GOLD 936C-36E0-3E49-218F
 TEST(AnalogGate, APinThatCannotBeReleasedKeepsThePowerOff)
 {
     for (std::size_t failing = 0; failing < kPinCount; ++failing) {
@@ -482,7 +486,7 @@ TEST(AnalogGate, APinThatCannotBeReleasedKeepsThePowerOff)
     }
 }
 
-// uses-cert: stamp GOLD 1D7D-0322-7B27-E849
+// uses-cert: stamp GOLD B56A-7966-F708-7499
 TEST(AnalogGate, ACommandWhileOnTouchesNoPin)
 {
     GateRig rig;
@@ -492,7 +496,7 @@ TEST(AnalogGate, ACommandWhileOnTouchesNoPin)
     EXPECT_TRUE(rig.log.empty());
 }
 
-// uses-cert: stamp GOLD C296-082C-FC78-A2F0
+// uses-cert: stamp GOLD 19E9-0D9A-51C1-2B9C
 TEST(AnalogGate, SaysWhetherTheCallPoweredTheDomain)
 {
     GateRig rig;
@@ -503,7 +507,7 @@ TEST(AnalogGate, SaysWhetherTheCallPoweredTheDomain)
 }
 
 // The thread sanitizer build turns a data race here into a failure.
-// uses-cert: stamp GOLD 2DC8-9E0E-3D05-A63E
+// uses-cert: stamp GOLD FE18-D95D-6344-EA3A
 TEST(AnalogGate, OtherTasksMayReadWhileTheDomainSwitches)
 {
     GateRig rig;
@@ -519,7 +523,7 @@ TEST(AnalogGate, OtherTasksMayReadWhileTheDomainSwitches)
 }
 
 // The lock query follows lock and unlock, not the state of the power.
-// uses-cert: stamp GOLD CB00-9DFD-9094-8224
+// uses-cert: stamp GOLD 2F1A-14CE-EF7E-091A
 TEST(AnalogGate, ReportsTheOtaLockOnlyWhileLocked)
 {
     GateRig rig;

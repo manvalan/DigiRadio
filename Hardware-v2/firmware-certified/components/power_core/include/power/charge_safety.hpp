@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 802C-5F12-C268-06C7
+// uses-cert: stamp-file GOLD 0AF3-9BD0-2FBF-AD0A
 /// @file
 /// Whether the start-up made the charging safe.
 #pragma once
@@ -12,11 +12,11 @@ namespace power {
 
 /// Outcome of PowerBoot::run(), kept for the whole run of the device. It can
 /// only be built from that outcome.
-// uses-cert: stamp GOLD A37B-FB82-A7E6-078E
+// uses-cert: stamp GOLD 720D-7015-29B3-C4E7
 class ChargeSafety {
 public:
     /// Takes the result of the start-up: safe when it succeeded.
-    // uses-cert: stamp GOLD D736-DC01-69CD-565D
+    // uses-cert: stamp GOLD 3F6C-A29C-590E-6744
     [[nodiscard]] static ChargeSafety fromBoot(
         const platform::PlatformResult<StartupReport>& boot) noexcept
     {
@@ -25,7 +25,7 @@ public:
     }
 
     /// Error of the start-up; nothing when the charging is safe.
-    // uses-cert: stamp GOLD 75EC-A225-833B-82B6
+    // uses-cert: stamp GOLD B3FE-6CCF-0CD2-50FB
     [[nodiscard]] std::optional<platform::PlatformError> failure()
         const noexcept
     {
@@ -33,7 +33,7 @@ public:
     }
 
 private:
-    // uses-cert: stamp GOLD E83E-CF47-0439-FE7F
+    // uses-cert: stamp GOLD 5CDE-7352-46E4-7D2F
     explicit ChargeSafety(
         std::optional<platform::PlatformError> failure) noexcept
         : failure_{failure}

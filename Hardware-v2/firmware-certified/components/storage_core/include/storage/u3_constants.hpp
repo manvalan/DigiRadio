@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5090-440B-F321-0038
+// uses-cert: stamp-file GOLD 6AFB-913B-C7E5-6D2A
 /// @file
 /// Bring-up command, waits and bus of U3. This file holds values only.
 #pragma once

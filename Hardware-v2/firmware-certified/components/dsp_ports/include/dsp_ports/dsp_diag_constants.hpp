@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5786-FAA0-9069-D6CF
+// uses-cert: stamp-file GOLD 8EE7-4832-7FED-A81A
 /// @file
 /// Words of the diag check of the DSP. This file holds values only.
 #pragma once

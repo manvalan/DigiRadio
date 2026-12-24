@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 902E-0167-9469-CF90
+// uses-cert: stamp-file GOLD C9E4-5284-6D95-345B
 /// @file
 /// What the routes do is routed by the selector and recorded.
 
@@ -14,9 +14,9 @@ using glue_test::Board;
 using glue_test::Radio;
 
 /// A board with the supply on and the services past their restore.
-// uses-cert: stamp GOLD 8FA9-4946-55E9-5236
+// uses-cert: stamp GOLD 1B33-0E78-626F-C57B
 struct Running {
-    // uses-cert: stamp GOLD D883-54B1-0C10-442A
+    // uses-cert: stamp GOLD 213C-F8D1-4506-65F8
     Running()
     {
         board.dsp.on = true;
@@ -26,7 +26,7 @@ struct Running {
     }
 
     /// What is remembered.
-    // uses-cert: stamp GOLD 9E3C-34FB-EADA-9C08
+    // uses-cert: stamp GOLD E443-5AD1-E675-A5E3
     svc::PlaybackState remembered() const
     {
         return radio->side.library.playback.current();
@@ -37,7 +37,7 @@ struct Running {
 };
 
 /// A profile at the quiet volume with that source.
-// uses-cert: stamp GOLD F5EB-1F12-1AF0-F0C7
+// uses-cert: stamp GOLD CDE5-61C7-82C1-FE8E
 api::AudioProfileView quiet(api::AudioSource source)
 {
     api::AudioProfileView profile{};
@@ -46,7 +46,7 @@ api::AudioProfileView quiet(api::AudioSource source)
     return profile;
 }
 
-// uses-cert: stamp GOLD 991A-3201-3226-394F
+// uses-cert: stamp GOLD 67CD-514F-8615-D5D5
 TEST(ListenerPorts, ARefusedProfileRoutesAndRecordsNothing)
 {
     Running run;
@@ -57,7 +57,7 @@ TEST(ListenerPorts, ARefusedProfileRoutesAndRecordsNothing)
     EXPECT_EQ(run.remembered(), before);
 }
 
-// uses-cert: stamp GOLD 6D75-87EF-2DAA-7D29
+// uses-cert: stamp GOLD 6570-FE98-4979-CCE4
 TEST(ListenerPorts, ASourceChangeGoesThroughTheSelector)
 {
     Running run;
@@ -72,7 +72,7 @@ TEST(ListenerPorts, ASourceChangeGoesThroughTheSelector)
     EXPECT_EQ(run.remembered().volume(), glue_test::kQuietLevel);
 }
 
-// uses-cert: stamp GOLD 5DCE-E2C8-4757-429F
+// uses-cert: stamp GOLD FD71-C734-1A1F-CAA5
 TEST(ListenerPorts, BluetoothIsNotASourceOfThisHardware)
 {
     Running run;
@@ -83,7 +83,7 @@ TEST(ListenerPorts, BluetoothIsNotASourceOfThisHardware)
     EXPECT_EQ(run.remembered().source(), svc::AudioSource::Fm);
 }
 
-// uses-cert: stamp GOLD 3082-3F5A-96D1-DF81
+// uses-cert: stamp GOLD 5EAF-B4F9-581B-4A37
 TEST(ListenerPorts, ADabProgrammeIsRecordedWithItsEnsembleAndSource)
 {
     Running run;
@@ -101,7 +101,7 @@ TEST(ListenerPorts, ADabProgrammeIsRecordedWithItsEnsembleAndSource)
     EXPECT_EQ(run.remembered().source(), svc::AudioSource::Dab);
 }
 
-// uses-cert: stamp GOLD 7A19-CB52-C595-DCF2
+// uses-cert: stamp GOLD 0FDD-3B09-C4F8-EDD4
 TEST(ListenerPorts, ASeekIsAChoiceAndAFailedTuneIsNot)
 {
     Running run;

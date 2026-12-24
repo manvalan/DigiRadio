@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7E7B-905E-6D70-319D
+// uses-cert: stamp-file GOLD ED1A-653E-E005-B59C
 /// @file
 /// Loads the five words of one EQ stage into the running program.
 #pragma once
@@ -17,12 +17,12 @@ namespace dsp {
 /// The only writer of the EQ cells. The five words go in one safeload, so
 /// they change in the same frame, and are then read back. With the core
 /// stopped it gives CoreNotRunning and writes nothing.
-// uses-cert: stamp GOLD 7414-42DE-5CCD-ACAF
+// uses-cert: stamp GOLD F7E7-2D5E-C505-7B74
 class VerifiedStageWriter {
 public:
     /// Uses the writer, the bus it writes on and the core probe, which must
     /// outlive this object.
-    // uses-cert: stamp GOLD 863D-C8B7-A983-989B
+    // uses-cert: stamp GOLD 4754-7150-3C0A-DE7D
     VerifiedStageWriter(SafeloadWriter& writer, IAdauBus& bus,
                         const ICoreProbe& probe) noexcept
         : writer_(writer), bus_(bus), probe_(probe) {}

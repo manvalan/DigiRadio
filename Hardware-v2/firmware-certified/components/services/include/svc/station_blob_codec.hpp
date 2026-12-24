@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DE62-7D4B-DB5F-B7B5
+// uses-cert: stamp-file GOLD F6A8-D096-21DC-8A39
 /// @file
 /// Stored form of the station list: version, count, fixed-length records
 /// and CRC-32.
@@ -17,7 +17,7 @@ namespace svc {
 enum class StationBlobError : std::uint8_t { UnknownVersion, Corrupt };
 
 /// Turns a station list into the bytes that are stored.
-// uses-cert: stamp GOLD C76A-78CC-6E1B-396A
+// uses-cert: stamp GOLD 8C3F-BB5C-8A0C-1FD6
 class StationBlobCodec {
 public:
     /// The bytes of the list.

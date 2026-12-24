@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1514-3A0F-9A77-D451
+// uses-cert: stamp-file GOLD 200D-886B-3001-330D
 /// @file
 /// The sleep countdown.
 
@@ -7,17 +7,17 @@
 #include <algorithm>
 
 namespace svc {
-// uses-cert: stamp GOLD 8F04-3DDC-A5B7-FB9D
+// uses-cert: stamp GOLD 9912-D938-4CFF-A601
 void SleepTimer::start(SleepMinutes length,
                        core::Instant<core::ms> now) noexcept
 {
-    countdown_ = Countdown{now, core::convertTo<core::ms>(length.value())};
+    countdown_ = Countdown{now, length.value()};
 }
 
-// uses-cert: stamp GOLD 2F6D-98F9-E76A-5D3F
+// uses-cert: stamp GOLD B595-D242-1418-4C1E
 bool SleepTimer::active() const noexcept { return countdown_.has_value(); }
 
-// uses-cert: stamp GOLD 9074-DB9E-36D2-546A
+// uses-cert: stamp GOLD B586-D3C8-C620-E2BD
 SleepStep SleepTimer::tick(core::Instant<core::ms> now)
 {
     if (!countdown_) {
@@ -28,10 +28,10 @@ SleepStep SleepTimer::tick(core::Instant<core::ms> now)
         return stepBeforeEnd(left);
     }
     countdown_.reset();
-    return StandbyStep{};
+    return EndStep{};
 }
 
-// uses-cert: stamp GOLD EA93-CFF4-B248-013D
+// uses-cert: stamp GOLD F463-B739-A5AC-038B
 std::optional<core::Delay<core::ms>> SleepTimer::remaining(
     core::Instant<core::ms> now) const
 {
@@ -41,16 +41,23 @@ std::optional<core::Delay<core::ms>> SleepTimer::remaining(
     return timeLeft(*countdown_, now);
 }
 
-// uses-cert: stamp GOLD 210E-C2A7-F135-1C03
+// uses-cert: stamp GOLD DC6B-2CDF-981B-0716
+core::Delay<minute> SleepTimer::chosen() const noexcept
+{
+    return countdown_ ? countdown_->length : core::Delay<minute>{0};
+}
+
+// uses-cert: stamp GOLD 3E9A-1DB4-DE83-E7DB
 core::Delay<core::ms> SleepTimer::timeLeft(const Countdown& countdown,
                                            core::Instant<core::ms> now)
 {
     const core::Delay<core::ms> nothing{0};
     const auto elapsed = std::max(now - countdown.start, nothing);
-    return std::max(countdown.duration - elapsed, nothing);
+    const auto duration = core::convertTo<core::ms>(countdown.length);
+    return std::max(duration - elapsed, nothing);
 }
 
-// uses-cert: stamp GOLD 319F-619D-134A-E193
+// uses-cert: stamp GOLD DC6D-62D7-0E3B-DBE3
 SleepStep SleepTimer::stepBeforeEnd(core::Delay<core::ms> remaining)
 {
     if (remaining > kSleepFadeOut) {
@@ -64,7 +71,7 @@ SleepStep SleepTimer::stepBeforeEnd(core::Delay<core::ms> remaining)
     return FadeStep{*FadeProgress::make(core::Ratio<core::percent>{percent})};
 }
 
-// uses-cert: stamp GOLD 223E-39C9-1632-8E63
+// uses-cert: stamp GOLD 1856-75FD-0A51-9E5E
 void SleepTimer::cancel() noexcept { countdown_.reset(); }
 
 }  // namespace svc

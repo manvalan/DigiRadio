@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9A87-1C8A-6545-55FA
+// uses-cert: stamp-file GOLD 5551-4141-0692-1336
 /// @file
 /// Gives an order and waits for its end.
 
@@ -24,7 +24,7 @@ constexpr auto kPortFailures = std::to_array<api::PortFailure>(
 static_assert(kPortFailures.size() ==
               std::to_underlying(bt1058::BtJobFailure::Aborted) + 1U);
 
-// uses-cert: stamp GOLD 9A0C-9148-5658-9D8A
+// uses-cert: stamp GOLD F664-8D5C-968A-7FF5
 api::PortFailure portFailureOf(bt1058::BtJobFailure failure) noexcept
 {
     return kPortFailures[static_cast<std::size_t>(
@@ -33,7 +33,7 @@ api::PortFailure portFailureOf(bt1058::BtJobFailure failure) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD 67D9-62BB-8C50-995A
+// uses-cert: stamp GOLD AB07-6C3B-FC6F-8064
 BtJobClient::BtJobClient(bt1058::BtJobBoard& board,
                          const core::IMonotonicClock& clock,
                          boot::IDelay& delay) noexcept
@@ -41,7 +41,7 @@ BtJobClient::BtJobClient(bt1058::BtJobBoard& board,
 {
 }
 
-// uses-cert: stamp GOLD AEC7-E8D0-AFE4-1C86
+// uses-cert: stamp GOLD 7FAB-A8D1-D400-C0C1
 std::expected<bt1058::BtScanList, api::PortFailure> BtJobClient::run(
     const bt1058::BtOrder& order, core::Delay<core::ms> limit)
 {
@@ -54,7 +54,7 @@ std::expected<bt1058::BtScanList, api::PortFailure> BtJobClient::run(
     return await(*receipt, limit);
 }
 
-// uses-cert: stamp GOLD DAF1-FEED-9EF9-7188
+// uses-cert: stamp GOLD 0007-7ACD-BE99-F006
 std::expected<bt1058::BtScanList, api::PortFailure> BtJobClient::await(
     bt1058::BtJobId id, core::Delay<core::ms> limit)
 {

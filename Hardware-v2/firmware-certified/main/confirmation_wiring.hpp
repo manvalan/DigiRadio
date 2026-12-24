@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0E49-3A3B-5434-00CE
+// uses-cert: stamp-file GOLD 6034-7B6F-D4F1-4B08
 /// @file
 /// Composition of the confirmation of the running image: its gate, the
 /// analog evidence, the site consent and the trial progress.
@@ -27,7 +27,7 @@ struct StorageSeams;
 
 /// The one restart of a trial image whose rejection failed: its mute and
 /// analog off, its note in NVS and the decision over them.
-// uses-cert: stamp GOLD 077B-3233-A987-0919
+// uses-cert: stamp GOLD DAF6-7B8C-4C6C-80A5
 struct RejectFallback {
     /// Mute, attached once the services exist, and the analog gate.
     composition::LateRestartQuiet quiet;
@@ -40,7 +40,7 @@ struct RejectFallback {
 /// State of the running image, the progress of its confirmation and the
 /// stable boot write, which the confirm task shares with the consent route
 /// and the health card.
-// uses-cert: stamp GOLD A294-D42B-382B-7422
+// uses-cert: stamp GOLD ED90-801D-6059-2423
 struct ConsentGate {
     /// Read-only state of the running image.
     boot_shell::IdfBootStateQuery image;
@@ -61,7 +61,7 @@ struct ConsentGate {
 /// What the confirmation of the image waits for, and how it is shown and
 /// given: the analog-on window, the consent, its route, the site, the health
 /// member and the trial progress of the version route.
-// uses-cert: stamp GOLD 3CF6-4F1B-FE67-20F1
+// uses-cert: stamp GOLD 533A-9E42-00F2-B437
 struct Confirmation {
     /// Builds the confirmation over the storage seams, the board clock and
     /// the analog gate.

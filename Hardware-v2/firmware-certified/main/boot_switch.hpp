@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 051E-1563-C031-ECA6
+// uses-cert: stamp-file GOLD F9CD-CD43-0947-7B34
 /// @file
 /// The boot control with the read-only view of its pending restart.
 #pragma once
@@ -11,10 +11,10 @@
 namespace firmware {
 
 /// The boot control and the view of the restart it has been asked for.
-// uses-cert: stamp GOLD 07FC-AA1D-EDEB-87C1
+// uses-cert: stamp GOLD 7657-FE68-113C-FA79
 struct BootSwitch {
     /// Builds the control over the seams and the view over the control.
-    // uses-cert: stamp GOLD D5C0-E020-65F4-7E6A
+    // uses-cert: stamp GOLD 81CB-8C9B-FB72-4F90
     BootSwitch(boot_shell::IEspOtaApi& ota,
                boot_shell::IEspDeferredRestart& restart) noexcept
         : control(ota, restart)

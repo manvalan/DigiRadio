@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 52F5-3EB3-1270-8058
+// uses-cert: stamp-file GOLD 47D4-3FC5-417B-1AE0
 /// @file
 /// What passes between the tasks that serve the commands and the task of the
 /// BT1058: single atomic values, so that neither side waits for the other.
@@ -15,7 +15,7 @@ namespace bt1058 {
 
 /// A request to open the pairing window, left by a command for the task of
 /// the module. Requests not yet taken count as one.
-// uses-cert: stamp GOLD DA16-D001-1B05-0D25
+// uses-cert: stamp GOLD 1F25-8795-1D26-8CAD
 class BtPairRequestCell {
 public:
     /// Starts with nothing asked.
@@ -34,7 +34,7 @@ private:
 
 /// The A2DP state and the pairing window, written by the task of the module
 /// and read by the commands.
-// uses-cert: stamp GOLD 7A87-F122-3CC5-482F
+// uses-cert: stamp GOLD 86CD-838A-EBD2-06B0
 class BtLinkStateCell {
 public:
     /// Starts at Unknown and Closed.

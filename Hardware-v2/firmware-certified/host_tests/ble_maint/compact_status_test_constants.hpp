@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 30B0-84F1-E17E-7240
+// uses-cert: stamp-file GOLD 859C-1011-2A9D-6645
 /// @file
 /// Values of the compact status tests.
 #pragma once

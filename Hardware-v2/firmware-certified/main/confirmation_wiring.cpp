@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9211-1F51-4D92-01BD
+// uses-cert: stamp-file GOLD E828-BA19-06B1-9D30
 /// @file
 /// Construction of the confirmation of the running image.
 #include "wiring.hpp"
@@ -9,7 +9,7 @@
 namespace firmware {
 
 /// The manifest must be of this board and of this project.
-// uses-cert: stamp GOLD C5AF-FD4E-69EC-0DB6
+// uses-cert: stamp GOLD 2CEC-94D7-8A4D-E806
 SiteReading::SiteReading(const core::IMonotonicClock& clock,
                          const boot::IRunningImage& image)
     : fetch(boot_shell::SiteFetchParts{http, clock, kTestSiteUrl}),
@@ -22,7 +22,7 @@ SiteReading::SiteReading(const core::IMonotonicClock& clock,
 
 /// The consent is in RAM and starts Withheld at every boot; the route and
 /// the release site give it, the health member reads it.
-// uses-cert: stamp GOLD C087-CFDB-D2EE-3350
+// uses-cert: stamp GOLD ABDA-DE2B-1386-DBE6
 Confirmation::Confirmation(StorageSeams& storage,
                            const core::IMonotonicClock& clock,
                            platform::AnalogGate& analogGate)

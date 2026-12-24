@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ADBF-198F-1D2C-EA4C
+// uses-cert: stamp-file GOLD 313F-1EF0-02A8-B3DB
 /// @file
 /// The sample that decides whether U3 is blank. This file holds values
 /// only.

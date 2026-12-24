@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DEE6-9DFA-25E6-B1C3
+// uses-cert: stamp-file GOLD CF8A-A3EB-9711-E5E2
 /// @file
 /// ESP-IDF implementation of the GPIO seam.
 #pragma once
@@ -10,7 +10,7 @@
 namespace boot_shell {
 
 /// Forwards the GPIO calls to ESP-IDF. Compiled for the target only.
-// uses-cert: stamp GOLD D556-BC1F-2371-D0F5
+// uses-cert: stamp GOLD A919-D894-DECE-61D8
 class IdfGpioApi final : public IEspGpioApi {
 public:
     /// Configures the pin as an input with the pull-up enabled.

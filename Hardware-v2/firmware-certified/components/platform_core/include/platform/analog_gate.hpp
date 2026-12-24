@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C6FB-DA41-16B6-F3C9
+// uses-cert: stamp-file GOLD 8621-279D-9B87-3009
 /// @file
 /// Keeps the ESP32 pins wired to the analog domain floating while it is off.
 #pragma once
@@ -8,6 +8,7 @@
 #include <cstddef>
 #include <mutex>
 
+#include "boot/restart_pending.hpp"
 #include "core/gpio_number.hpp"
 #include "core/point.hpp"
 #include "core/power_epoch.hpp"
@@ -23,7 +24,7 @@ namespace platform {
 
 /// True when the list names the GPIO.
 template <std::size_t Count>
-// uses-cert: stamp GOLD 4181-B4C5-1263-FE2C
+// uses-cert: stamp GOLD 203B-1F33-EC17-5108
 [[nodiscard]] constexpr bool containsPin(
     const std::array<core::GpioNumber, Count>& pins,
     core::GpioNumber gpio) noexcept
@@ -41,7 +42,7 @@ static_assert(!containsPin(kAnalogDomainPins, kPinEnableAnalog));
 static_assert(!containsPin(kAnalogDomainPins, kPinBootButton));
 
 /// True when the GPIO is wired to the analog domain.
-// uses-cert: stamp GOLD 328E-F73A-AEAA-060C
+// uses-cert: stamp GOLD C96A-254B-4030-D419
 [[nodiscard]] inline bool isAnalogDomainPin(
     core::GpioNumber gpio) noexcept
 {
@@ -56,14 +57,15 @@ static_assert(!containsPin(kAnalogDomainPins, kPinBootButton));
 /// const queries meanwhile; they do not wait. The grant of mayUseAnalogPins
 /// is withdrawn before the first pin floats, but a task already between
 /// asking and driving a pin is not waited for.
-// uses-cert: stamp GOLD 0B2F-E7C4-7D28-6B5A
+// uses-cert: stamp GOLD 924C-9F84-8993-3F08
 class AnalogGate {
 public:
-    /// Takes the power switch and the analog pins. The pins and the switch
-    /// outlive the gate.
-    // uses-cert: stamp GOLD DC69-6240-4A08-D5D1
-    AnalogGate(PowerRails& rails, AnalogPins analogPins) noexcept
-        : rails_{rails}, analogPins_{analogPins}
+    /// Takes the power switch, the analog pins and the view of a pending
+    /// restart. The pins, the switch and the view outlive the gate.
+    // uses-cert: stamp GOLD AEFC-3E81-B77F-656D
+    AnalogGate(PowerRails& rails, AnalogPins analogPins,
+               const boot::IRestartPending& restart) noexcept
+        : rails_{rails}, analogPins_{analogPins}, restart_{restart}
     {
     }
 
@@ -84,8 +86,9 @@ public:
     /// cannot be, the line is never driven high and that error is returned
     /// (BadArgument for a null entry). While it is already on, touches no pin
     /// and keeps the first time. While locked for an OTA it fails with
-    /// OtaInProgress and leaves the pin alone. On a pin error the domain stays
-    /// off.
+    /// OtaInProgress, and while the board is about to reboot with
+    /// RestartPending; either way no pin is touched. On a pin error the
+    /// domain stays off.
     /// A success says whether this call powered the domain on.
     [[nodiscard]] PlatformResult<PowerChange> enableAnalog(
         const ExplicitCommand& command, core::Instant<core::ms> now);
@@ -126,6 +129,7 @@ private:
 
     PowerRails& rails_;
     AnalogPins analogPins_;
+    const boot::IRestartPending& restart_;
     GateRecord record_;
     /// Held by every command, so that only one writes the pins at a time.
     std::mutex writer_;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BEE3-B095-30E4-5675
+// uses-cert: stamp-file GOLD F49D-788C-1AF0-B453
 /// @file
 /// Port through which the HTTP layer reaches the audio processing.
 #pragma once
@@ -15,7 +15,7 @@ namespace api {
 /// with Timeout past it. No call switches the analog supply on: with the
 /// supply off a call that needs it answers AnalogOff. The const calls change
 /// nothing.
-// uses-cert: stamp GOLD A29C-73B1-811F-65C2
+// uses-cert: stamp GOLD E5FD-56AD-ACDD-CEE3
 class IAudioControl {
 public:
     /// Lets the concrete port release its resources.

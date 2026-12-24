@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E077-6CF2-705D-9DD5
+// uses-cert: stamp-file GOLD 501D-B322-247B-876E
 /// @file
 /// The commands that change the signal paths and outputs of the program.
 #pragma once
@@ -11,14 +11,14 @@
 namespace dsp {
 
 /// Mute or let through the Bluetooth output.
-// uses-cert: stamp GOLD 15E7-192A-AC90-0226
+// uses-cert: stamp GOLD 8C57-E372-4486-04F4
 struct SetOutputMute {
     /// Wanted state.
     MuteState state;
 };
 
 /// Set the level trim of one input.
-// uses-cert: stamp GOLD C15F-8242-B350-152F
+// uses-cert: stamp GOLD 7DA9-9C66-39FE-8A1A
 struct SetSourceTrim {
     /// Input to trim.
     TrimInput input;
@@ -27,7 +27,7 @@ struct SetSourceTrim {
 };
 
 /// Lower the programme under the beep, or put it back.
-// uses-cert: stamp GOLD F8DE-48EB-C260-2E53
+// uses-cert: stamp GOLD E26B-5661-DDFE-37C7
 struct SetDucking {
     /// Lowered or not.
     DuckState state;
@@ -36,14 +36,14 @@ struct SetDucking {
 };
 
 /// Play the programme or a test signal.
-// uses-cert: stamp GOLD B747-B601-B13D-F0E8
+// uses-cert: stamp GOLD 3149-7690-2971-8522
 struct SelectTestSignal {
     /// Wanted signal.
     TestSignal signal;
 };
 
 /// Set the delay of the TOSLINK output.
-// uses-cert: stamp GOLD 98A6-FFCE-F580-559D
+// uses-cert: stamp GOLD DFD1-67E5-F63E-618D
 struct SetToslinkDelay {
     /// Wanted delay.
     ToslinkDelay delay;

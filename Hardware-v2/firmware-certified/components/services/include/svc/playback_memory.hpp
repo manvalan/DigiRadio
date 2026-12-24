@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E4C5-BA74-105A-434B
+// uses-cert: stamp-file GOLD F2F6-4F2A-7915-BBE1
 /// @file
 /// The playback state in RAM, written to storage only after a quiet time.
 #pragma once
@@ -18,7 +18,7 @@
 namespace svc {
 
 /// Remembers what is playing without wearing the flash.
-// uses-cert: stamp GOLD 455B-5236-4269-6959
+// uses-cert: stamp GOLD DAC9-1DEA-A404-AC38
 class PlaybackMemory final : public IListenerChoice, public IPlaybackView {
 public:
     /// Starts from the default state. The store must outlive the memory.

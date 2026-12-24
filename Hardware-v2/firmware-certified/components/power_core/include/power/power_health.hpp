@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 316B-4F43-C0E6-FD91
+// uses-cert: stamp-file GOLD 2A5D-3804-9CCA-0AFE
 /// @file
 /// The "power" member of the health card.
 #pragma once
@@ -21,7 +21,7 @@ namespace power {
 /// What was not read is null, and so is the whole member before the first
 /// round. It owns the cell the power monitor publishes
 /// into, which the battery reading of the API shares.
-// uses-cert: stamp GOLD FCB2-54FC-40A0-31A4
+// uses-cert: stamp GOLD 78CB-4238-C64A-D132
 class PowerHealth final : public boot::IHealthSection {
 public:
     /// The name of the member.

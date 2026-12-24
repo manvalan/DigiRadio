@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 311B-CBDF-F7F3-1B75
+// uses-cert: stamp-file GOLD 119B-F64A-9B67-4757
 /// @file
 /// Host tests of the DSP clock over the board clock.
 
@@ -11,10 +11,10 @@
 namespace {
 
 /// A board clock that reads what the test sets.
-// uses-cert: stamp GOLD 170C-A7B8-9486-0257
+// uses-cert: stamp GOLD 68DB-5C8A-D91D-C632
 class FakeClock final : public core::IMonotonicClock {
 public:
-    // uses-cert: stamp GOLD E7C5-DD83-E0D1-45E0
+    // uses-cert: stamp GOLD 322F-356E-D0D2-C0AB
     [[nodiscard]] core::Instant<core::ms> now() const override
     {
         return test_time::at(uptime);
@@ -27,7 +27,7 @@ public:
 }  // namespace
 
 /// The instant is the board's, without wrapping, read at each call.
-// uses-cert: stamp GOLD 66F3-F693-5EA0-8CC3
+// uses-cert: stamp GOLD 051C-16C4-9909-31C1
 TEST(DspClockAdapter, GivesTheInstantOfTheBoard)
 {
     FakeClock board;

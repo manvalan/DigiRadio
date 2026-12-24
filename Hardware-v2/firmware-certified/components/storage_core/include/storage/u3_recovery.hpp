@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 07DE-9C98-4F14-4681
+// uses-cert: stamp-file GOLD EFAC-0422-2ECC-9B08
 /// @file
 /// Brings U3 back to plain SPI whatever state an earlier run left it in,
 /// with the sequence of the safe firmware. It writes nothing.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3366-5897-7825-849D
+// uses-cert: stamp-file GOLD F18E-46BF-4B00-C6F4
 /// @file
 /// Host tests of the periodic power status.
 
@@ -26,14 +26,14 @@ using power_test::kStartMs;
 using power_test::MonitorRig;
 
 /// The byte of one answer of REG0C.
-// uses-cert: stamp GOLD 1C90-6B8B-4D9A-8150
+// uses-cert: stamp GOLD 9AF4-8CD9-6ED1-6471
 std::uint8_t byteOf(power::FaultSet faults)
 {
     return faults.raw().value();
 }
 
 /// Keeps every reading the monitor hands to its observers.
-// uses-cert: stamp GOLD 440B-E2CB-B954-7F09
+// uses-cert: stamp GOLD A94D-3D4C-CDB5-9131
 class ReadingRecorder final : public power::IChargerObserver,
                               public power::IGaugeObserver {
 public:
@@ -44,7 +44,7 @@ public:
     /// Clock reading of the latest one.
     std::uint32_t atMs = 0;
 
-    // uses-cert: stamp GOLD 5450-5E13-9CE5-C5CF
+    // uses-cert: stamp GOLD 3232-211B-4FF4-D0F3
     void onStatus(
         const platform::PlatformResult<power::ChargerStatus>& status,
         std::uint32_t nowMs) override
@@ -53,7 +53,7 @@ public:
         atMs = nowMs;
     }
 
-    // uses-cert: stamp GOLD 9F36-7656-A2F5-B34E
+    // uses-cert: stamp GOLD 90B3-EAB6-F3F2-D4E6
     void onReading(
         const platform::PlatformResult<power::GaugeReading>& reading,
         std::uint32_t nowMs) override
@@ -64,20 +64,20 @@ public:
 };
 
 /// Notes REG01 as it is when the monitor hands over a charger reading.
-// uses-cert: stamp GOLD 2B81-F6AA-85DA-895F
+// uses-cert: stamp GOLD F433-7985-4F0C-BE6A
 class ChargeConfigWitness final : public power::IChargerObserver {
 public:
     /// What REG01 held at the latest notification.
     std::optional<std::uint8_t> seen;
 
     /// Looks at the registers behind the bus.
-    // uses-cert: stamp GOLD E19F-D9E6-8423-4195
+    // uses-cert: stamp GOLD 3FA7-BAE7-E3DB-8C65
     explicit ChargeConfigWitness(power_test::RecordingI2cBus& bus) noexcept
         : bus_{bus}
     {
     }
 
-    // uses-cert: stamp GOLD 6600-7470-EAF0-30E2
+    // uses-cert: stamp GOLD 452E-8882-9937-B437
     void onStatus(const platform::PlatformResult<power::ChargerStatus>&,
                   std::uint32_t) override
     {
@@ -90,7 +90,7 @@ private:
 
 }  // namespace
 
-// uses-cert: stamp GOLD 614E-C684-D899-7EFC
+// uses-cert: stamp GOLD 3380-F895-6FE5-E28B
 TEST(PowerMonitor, KnowsNothingBeforeTheFirstPoll)
 {
     MonitorRig rig;
@@ -100,7 +100,7 @@ TEST(PowerMonitor, KnowsNothingBeforeTheFirstPoll)
     EXPECT_EQ(power::kPowerPoll.value(), kExpectedPollMs);
 }
 
-// uses-cert: stamp GOLD EFC7-8745-D53A-8919
+// uses-cert: stamp GOLD 0E8D-060F-6AC1-F055
 TEST(PowerMonitor, ReportsAHealthyBoard)
 {
     MonitorRig rig;
@@ -113,7 +113,7 @@ TEST(PowerMonitor, ReportsAHealthyBoard)
     EXPECT_EQ(rig.monitor.last().alert, AlertState::Idle);
 }
 
-// uses-cert: stamp GOLD E6D8-CA32-784F-B973
+// uses-cert: stamp GOLD E0FB-E0E2-CADC-DEA9
 TEST(PowerMonitor, ReportsAChargerFault)
 {
     MonitorRig rig;
@@ -125,7 +125,7 @@ TEST(PowerMonitor, ReportsAChargerFault)
               power_test::kBatteryFaultByte);
 }
 
-// uses-cert: stamp GOLD 1B89-FDA4-A5FF-98E6
+// uses-cert: stamp GOLD 5038-29C5-CEA3-25BC
 TEST(PowerMonitor, DoesNotKnowAChargerThatCannotBeRead)
 {
     MonitorRig rig;
@@ -138,7 +138,7 @@ TEST(PowerMonitor, DoesNotKnowAChargerThatCannotBeRead)
     EXPECT_EQ(rig.monitor.last().gauge, GaugePresence::Present);
 }
 
-// uses-cert: stamp GOLD 0C64-CB1A-47C0-2DD1
+// uses-cert: stamp GOLD C4E9-AFB3-F5E1-1328
 TEST(PowerMonitor, ReportsAnAbsentGauge)
 {
     MonitorRig rig;
@@ -146,7 +146,7 @@ TEST(PowerMonitor, ReportsAnAbsentGauge)
     EXPECT_EQ(rig.monitor.last().gauge, GaugePresence::Absent);
 }
 
-// uses-cert: stamp GOLD FAA7-C58E-CA5F-86CE
+// uses-cert: stamp GOLD F1D4-A409-89CE-8487
 TEST(PowerMonitor, DoesNotKnowAGaugeThatTimesOut)
 {
     MonitorRig rig;
@@ -160,7 +160,7 @@ TEST(PowerMonitor, DoesNotKnowAGaugeThatTimesOut)
     EXPECT_FALSE(rig.monitor.last().level.has_value());
 }
 
-// uses-cert: stamp GOLD AB4A-A847-0E6A-B728
+// uses-cert: stamp GOLD E37F-360B-2D29-EA4E
 TEST(PowerMonitor, ReadsTheBusOncePerPeriod)
 {
     MonitorRig rig;
@@ -173,7 +173,7 @@ TEST(PowerMonitor, ReadsTheBusOncePerPeriod)
     EXPECT_FALSE(rig.monitor.poll(kStartMs + kExpectedPollMs));
 }
 
-// uses-cert: stamp GOLD 0B75-ECD5-CB19-6E60
+// uses-cert: stamp GOLD 9213-27A7-00C0-A3D0
 TEST(PowerMonitor, RepeatsTheErrorOfTheLastReadWithinThePeriod)
 {
     MonitorRig rig;
@@ -183,7 +183,7 @@ TEST(PowerMonitor, RepeatsTheErrorOfTheLastReadWithinThePeriod)
     EXPECT_FALSE(rig.monitor.poll(kStartMs + 1));
 }
 
-// uses-cert: stamp GOLD CDA4-B250-5E6B-5FCB
+// uses-cert: stamp GOLD CCA2-3737-705C-6156
 TEST(PowerMonitor, DebouncesTheAlertOnEveryPoll)
 {
     MonitorRig rig;
@@ -195,7 +195,7 @@ TEST(PowerMonitor, DebouncesTheAlertOnEveryPoll)
     EXPECT_EQ(rig.monitor.last().alert, AlertState::Active);
 }
 
-// uses-cert: stamp GOLD 6893-AFC0-6218-6DB7
+// uses-cert: stamp GOLD F9F7-1879-8F3B-2661
 TEST(PowerMonitor, ReportsALatchedOnlyFaultWithoutCallingItAFault)
 {
     MonitorRig rig;
@@ -207,7 +207,7 @@ TEST(PowerMonitor, ReportsALatchedOnlyFaultWithoutCallingItAFault)
     EXPECT_EQ(byteOf(rig.monitor.last().reading->status.faults.present), 0);
 }
 
-// uses-cert: stamp GOLD 0833-8DA6-E8DF-5EC7
+// uses-cert: stamp GOLD 235C-2C1F-82CB-E27A
 TEST(PowerMonitor, ReadsTheFaultRegisterTwiceOnEveryRealPoll)
 {
     MonitorRig rig;
@@ -220,7 +220,7 @@ TEST(PowerMonitor, ReadsTheFaultRegisterTwiceOnEveryRealPoll)
     EXPECT_EQ(faultReads, 2 + 2);
 }
 
-// uses-cert: stamp GOLD 31BE-9089-E6A2-CFBB
+// uses-cert: stamp GOLD 8ADB-973A-F802-5276
 TEST(PowerMonitor, ForgetsTheFaultBytesOfAChargerThatCannotBeRead)
 {
     MonitorRig rig;
@@ -231,7 +231,7 @@ TEST(PowerMonitor, ForgetsTheFaultBytesOfAChargerThatCannotBeRead)
     EXPECT_FALSE(rig.monitor.last().reading.has_value());
 }
 
-// uses-cert: stamp GOLD 37C0-2059-D164-B9B3
+// uses-cert: stamp GOLD 3EFE-8B5C-C182-D37B
 TEST(PowerMonitor, KeepsAnUndeclaredBatteryUncharged)
 {
     MonitorRig rig;
@@ -242,7 +242,7 @@ TEST(PowerMonitor, KeepsAnUndeclaredBatteryUncharged)
               0);
 }
 
-// uses-cert: stamp GOLD 8AFB-D588-FEC6-EC57
+// uses-cert: stamp GOLD 6465-90FC-63CE-A58B
 TEST(PowerMonitor, FollowsANewDeclarationWithinAPeriod)
 {
     MonitorRig rig;
@@ -256,7 +256,7 @@ TEST(PowerMonitor, FollowsANewDeclarationWithinAPeriod)
               power_test::kChargingConfigByte);
 }
 
-// uses-cert: stamp GOLD 982E-DDA6-AF8C-0F86
+// uses-cert: stamp GOLD 2A44-3476-CFA7-1925
 TEST(PowerMonitor, ReportsAChargeThatCannotBeSet)
 {
     MonitorRig rig;
@@ -270,7 +270,7 @@ TEST(PowerMonitor, ReportsAChargeThatCannotBeSet)
     EXPECT_EQ(rig.monitor.last().charger, ChargerHealth::Ok);
 }
 
-// uses-cert: stamp GOLD 93CB-3297-7A29-41E3
+// uses-cert: stamp GOLD 34EA-2D7A-2603-B055
 TEST(PowerMonitorObservers, AreToldEveryRealReadingAndNeverTheCache)
 {
     MonitorRig rig;
@@ -287,7 +287,7 @@ TEST(PowerMonitorObservers, AreToldEveryRealReadingAndNeverTheCache)
     EXPECT_EQ(recorder.atMs, kStartMs + kExpectedPollMs);
 }
 
-// uses-cert: stamp GOLD 652D-6EBC-714A-8AA8
+// uses-cert: stamp GOLD 9AC6-2C20-09F1-CFA4
 TEST(PowerMonitorObservers, AreToldWhyAReadingFailed)
 {
     MonitorRig rig;
@@ -303,7 +303,7 @@ TEST(PowerMonitorObservers, AreToldWhyAReadingFailed)
     EXPECT_EQ(recorder.gauge.at(0).error(), PlatformError::WrongDevice);
 }
 
-// uses-cert: stamp GOLD 2651-26D2-3315-6ABC
+// uses-cert: stamp GOLD BF12-5CD0-B9AC-1B7D
 TEST(PowerMonitorObservers, AreToldAfterTheChargeHasBeenSet)
 {
     MonitorRig rig;
@@ -316,7 +316,7 @@ TEST(PowerMonitorObservers, AreToldAfterTheChargeHasBeenSet)
     EXPECT_EQ(witness.seen, power_test::kChargingConfigByte);
 }
 
-// uses-cert: stamp GOLD 94BF-B0AC-2EEE-72C3
+// uses-cert: stamp GOLD 28E6-6F56-84DD-2277
 TEST(PowerMonitor, ChargesNothingWhileTheChargerCannotBeRead)
 {
     MonitorRig rig;

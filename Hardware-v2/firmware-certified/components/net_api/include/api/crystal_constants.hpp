@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EE34-7CBB-05AC-17BC
+// uses-cert: stamp-file GOLD EB8A-57C6-362B-F6F8
 /// @file
 /// Values the POWER_UP command of the radio takes for its crystal.
 #pragma once

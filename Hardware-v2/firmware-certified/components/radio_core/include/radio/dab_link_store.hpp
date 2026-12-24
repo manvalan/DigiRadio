@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C148-D321-5642-5688
+// uses-cert: stamp-file GOLD C70E-A65F-C380-2AB0
 /// @file
 /// The linking of the service on air and where to look for it.
 #pragma once
@@ -13,7 +13,7 @@
 namespace radio {
 
 /// The service, or a hard linked one, on another DAB channel.
-// uses-cert: stamp GOLD A668-389E-C002-B44B
+// uses-cert: stamp GOLD F608-155E-4396-B549
 struct DabCandidate {
     DabChannel channel;
     DabServiceId service{0};
@@ -22,7 +22,7 @@ struct DabCandidate {
 };
 
 /// An FM station of a PI linked to the service.
-// uses-cert: stamp GOLD 3CBC-B48C-E0C2-D213
+// uses-cert: stamp GOLD 6FEA-081F-5F19-7CC1
 struct FmCandidate {
     FmFrequency frequency;
     RdsProgramId pi;
@@ -37,7 +37,7 @@ using FollowCandidate = std::variant<DabCandidate, FmCandidate>;
 using FollowCandidates = FixedList<FollowCandidate, kAfMaxCandidates>;
 
 /// Linking of one service. A different service forgets it all.
-// uses-cert: stamp GOLD 8332-F913-D019-82EE
+// uses-cert: stamp GOLD 3BC4-3854-3241-652A
 class DabLinkStore {
 public:
     /// Keeps what belongs to this service, forgets the rest.

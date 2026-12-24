@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A324-BD7C-9E47-E324
+// uses-cert: stamp-file GOLD 7722-1627-EB68-EDB3
 /// @file
 /// Alternative frequencies.
 
@@ -8,7 +8,7 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD D134-31CB-EDF4-45F3
+// uses-cert: stamp GOLD 1068-DA4D-E914-FD57
 void AfCollector::apply(const RdsGroup& group) noexcept
 {
     if (group.code() != kRdsAfGroup ||
@@ -26,7 +26,7 @@ void AfCollector::apply(const RdsGroup& group) noexcept
     add(std::to_integer<std::uint8_t>(codes.back()));
 }
 
-// uses-cert: stamp GOLD EB9A-DF42-D43B-CF1B
+// uses-cert: stamp GOLD B64A-4472-61CB-F4E8
 void AfCollector::add(std::uint8_t code) noexcept
 {
     if (code >= kAfFirstCode && code <= kAfLastCode) {
@@ -35,13 +35,13 @@ void AfCollector::add(std::uint8_t code) noexcept
     }
 }
 
-// uses-cert: stamp GOLD 47F5-AF7D-259E-F223
+// uses-cert: stamp GOLD 4C5D-C306-A247-9E2F
 AfList AfCollector::list() const noexcept
 {
     return list_;
 }
 
-// uses-cert: stamp GOLD 1955-AD19-6C88-C2E4
+// uses-cert: stamp GOLD DAC8-75F3-2001-9DD2
 void AfCollector::reset() noexcept
 {
     list_ = AfList{};

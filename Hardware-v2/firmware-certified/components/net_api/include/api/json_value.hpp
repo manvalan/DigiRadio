@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3769-9CF9-A1F8-EB1D
+// uses-cert: stamp-file GOLD BFCF-0050-CB68-769D
 /// @file
 /// The values of a JSON body, seen as views on its text.
 #pragma once
@@ -24,11 +24,11 @@ class JsonArray;
 
 /// One value of a body. It views the text of the body, so it lives no
 /// longer than that text.
-// uses-cert: stamp GOLD 513B-E4A8-7190-1973
+// uses-cert: stamp GOLD 93AF-FEB9-CCD0-42A8
 class JsonValue {
 public:
     /// Value of a kind; for a text the view excludes the quotes.
-        // uses-cert: stamp GOLD 8C63-7341-3D34-E327
+        // uses-cert: stamp GOLD 55EC-BB04-E3AF-00DF
         JsonValue(JsonKind kind, std::string_view raw) : kind_(kind), raw_(raw)
     {
     }
@@ -47,7 +47,7 @@ public:
     [[nodiscard]] std::expected<bool, ApiError> asBoolean() const;
 
     /// Whether it is the literal null.
-    // uses-cert: stamp GOLD F6F3-CB8A-4D39-2989
+    // uses-cert: stamp GOLD 2660-DBC1-D95D-9B89
     [[nodiscard]] bool isNull() const { return kind_ == JsonKind::Null; }
 
     /// The nested object. WrongType for another kind.
@@ -62,7 +62,7 @@ private:
 };
 
 /// One member of an object.
-// uses-cert: stamp GOLD 1CF3-660B-DE53-25FD
+// uses-cert: stamp GOLD 944E-051E-6315-3F2B
 struct JsonMember {
     /// Name of the member, with its escapes decoded.
     std::string name;
@@ -71,11 +71,11 @@ struct JsonMember {
 };
 
 /// An object of a body: its members, whose names are all different.
-// uses-cert: stamp GOLD 1A9A-8025-EF78-7FDB
+// uses-cert: stamp GOLD F743-1EDF-99DC-5D25
 class JsonObject {
 public:
     /// Object with the members that were read.
-        // uses-cert: stamp GOLD E597-CBCC-2B8F-39B1
+        // uses-cert: stamp GOLD 577A-E36A-DFD5-ABEF
         explicit JsonObject(std::vector<JsonMember> members)
         : members_(std::move(members))
     {
@@ -118,18 +118,18 @@ private:
 };
 
 /// A list of a body. It views the text of the body, like its values.
-// uses-cert: stamp GOLD 7782-C6F6-A644-32ED
+// uses-cert: stamp GOLD ACE0-5B74-F5D8-2423
 class JsonArray {
 public:
     /// List with the elements that were read.
-    // uses-cert: stamp GOLD 6F70-15A3-EB23-7070
+    // uses-cert: stamp GOLD A32E-39D0-18F4-E930
     explicit JsonArray(std::vector<JsonValue> elements)
         : elements_(std::move(elements))
     {
     }
 
     /// How many elements the list has.
-    // uses-cert: stamp GOLD A8A4-33DA-17AD-33B6
+    // uses-cert: stamp GOLD 0F0A-E753-143D-FF6B
     [[nodiscard]] std::size_t size() const { return elements_.size(); }
 
     /// The whole number at a position. MissingField past the end.

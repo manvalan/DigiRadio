@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3189-64E1-8378-BCED
+// uses-cert: stamp-file GOLD FDD6-D0E1-B8A5-3B71
 /// @file
 /// Design of the biquad filters of the parametric EQ. Pure arithmetic.
 #pragma once
@@ -7,7 +7,7 @@ namespace dsp {
 
 /// Coefficients normalised by a0, in the sign convention of the program:
 /// y = b0 x + b1 x1 + b2 x2 + a1 y1 + a2 y2.
-// uses-cert: stamp GOLD A227-AE53-B219-742C
+// uses-cert: stamp GOLD E455-36A1-CB58-7BC6
 struct Biquad {
     /// Weight of the input.
     double b0;

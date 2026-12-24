@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B870-69F1-D78B-9E66
+// uses-cert: stamp-file GOLD CC55-2279-4D10-DE29
 /// @file
 /// Host tests of the password of the board: one request writes the record of
 /// the maintenance link and the access point secret, both or neither.
@@ -26,14 +26,14 @@ constexpr char kFirst[] = "fake-first-password";
 constexpr char kSecond[] = "fake-second-password";
 
 /// A rig whose board already has the first password in both records.
-// uses-cert: stamp GOLD C848-6358-F274-0CA0
+// uses-cert: stamp GOLD 2D75-62E5-6B62-2290
 void provision(PasswordRig& rig)
 {
     ASSERT_EQ(rig.post(newOnlyBody(kFirst)).status, HttpStatus::Ok);
 }
 
 /// Expects the request to be refused as invalid, with nothing written.
-// uses-cert: stamp GOLD EA7E-76FC-7E57-D8B1
+// uses-cert: stamp GOLD 4EE5-471D-F7C2-C2DD
 void expectRefusedUnwritten(PasswordRig& rig, const std::string& password)
 {
     const auto response = rig.post(newOnlyBody(password));
@@ -46,7 +46,7 @@ void expectRefusedUnwritten(PasswordRig& rig, const std::string& password)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 07A1-EB70-F44F-34C6
+// uses-cert: stamp GOLD DB86-3269-273F-3DDC
 TEST(BoardPassword, OneRequestWritesBoth)
 {
     PasswordRig rig;
@@ -58,7 +58,7 @@ TEST(BoardPassword, OneRequestWritesBoth)
     EXPECT_EQ(rig.board.apSecret.held, kFirst);
 }
 
-// uses-cert: stamp GOLD 8E1E-CC0B-3753-A2D1
+// uses-cert: stamp GOLD 688E-E4CD-E1EB-8AE8
 TEST(BoardPassword, AChangeReplacesBoth)
 {
     PasswordRig rig;
@@ -72,7 +72,7 @@ TEST(BoardPassword, AChangeReplacesBoth)
     EXPECT_EQ(rig.board.apSecret.held, kSecond);
 }
 
-// uses-cert: stamp GOLD F67E-C88E-BBAB-BDE8
+// uses-cert: stamp GOLD 437A-9521-27C7-D021
 TEST(BoardPassword, AFailedRecordLeavesNoSecretOnANewBoard)
 {
     PasswordRig rig;
@@ -85,7 +85,7 @@ TEST(BoardPassword, AFailedRecordLeavesNoSecretOnANewBoard)
     EXPECT_FALSE(rig.board.apSecret.held.has_value());
 }
 
-// uses-cert: stamp GOLD 44B5-015F-9148-50DC
+// uses-cert: stamp GOLD E5A3-DD8D-B2B0-1C30
 TEST(BoardPassword, AFailedRecordPutsTheOldSecretBack)
 {
     PasswordRig rig;
@@ -98,7 +98,7 @@ TEST(BoardPassword, AFailedRecordPutsTheOldSecretBack)
     EXPECT_EQ(rig.board.apSecret.held, kFirst);
 }
 
-// uses-cert: stamp GOLD 9062-ABD3-ED01-3FCD
+// uses-cert: stamp GOLD B6C9-50BD-E401-DCBA
 TEST(BoardPassword, AFailedSecretLeavesTheRecordAlone)
 {
     PasswordRig rig;
@@ -115,7 +115,7 @@ TEST(BoardPassword, AFailedSecretLeavesTheRecordAlone)
 }
 
 /// Without knowing what to put back, nothing is written at all.
-// uses-cert: stamp GOLD 0675-96FF-B72A-8469
+// uses-cert: stamp GOLD 2A36-5275-6A96-E5DD
 TEST(BoardPassword, AnUnreadableSecretStoreStopsBeforeAnyWrite)
 {
     PasswordRig rig;
@@ -130,7 +130,7 @@ TEST(BoardPassword, AnUnreadableSecretStoreStopsBeforeAnyWrite)
 
 /// A stored secret that breaks the rules is replaced; if the record then
 /// fails, it is removed rather than kept.
-// uses-cert: stamp GOLD 3ED5-5C9F-2988-9D08
+// uses-cert: stamp GOLD 2E77-6B03-9EE8-8315
 TEST(BoardPassword, AnInvalidStoredSecretIsRemovedOnRollback)
 {
     PasswordRig rig;
@@ -142,7 +142,7 @@ TEST(BoardPassword, AnInvalidStoredSecretIsRemovedOnRollback)
     EXPECT_FALSE(rig.board.apSecret.held.has_value());
 }
 
-// uses-cert: stamp GOLD F4CC-BE95-43E4-B22C
+// uses-cert: stamp GOLD 64D8-7E4C-82D3-EB86
 TEST(BoardPassword, ElevenBytesAreRefused)
 {
     PasswordRig rig;
@@ -152,7 +152,7 @@ TEST(BoardPassword, ElevenBytesAreRefused)
 }
 
 /// The maintenance password takes 64 bytes; the access point does not.
-// uses-cert: stamp GOLD F8F0-03C0-8605-8024
+// uses-cert: stamp GOLD 7056-D3CE-8280-6822
 TEST(BoardPassword, SixtyFourBytesAreRefused)
 {
     PasswordRig rig;
@@ -161,7 +161,7 @@ TEST(BoardPassword, SixtyFourBytesAreRefused)
         rig, std::string(ble_maint_test::kExpectedBoardMaxBytes + 1, 'a'));
 }
 
-// uses-cert: stamp GOLD 32A7-B067-08AA-A5D8
+// uses-cert: stamp GOLD 338B-F80D-220E-01CD
 TEST(BoardPassword, SixtyThreeBytesAreTaken)
 {
     PasswordRig rig;
@@ -171,7 +171,7 @@ TEST(BoardPassword, SixtyThreeBytesAreTaken)
     EXPECT_EQ(rig.board.apSecret.held, longest);
 }
 
-// uses-cert: stamp GOLD 023E-DF17-4EED-BE27
+// uses-cert: stamp GOLD 96B2-BECA-8BDF-765E
 TEST(BoardPassword, AnUnprintableByteIsRefused)
 {
     PasswordRig rig;
@@ -181,7 +181,7 @@ TEST(BoardPassword, AnUnprintableByteIsRefused)
 
 /// Neither an answer, whatever happens, nor the health member of the record
 /// holds the password.
-// uses-cert: stamp GOLD 7DC9-06EF-D477-EEC8
+// uses-cert: stamp GOLD AFC9-43F4-7B1F-85F4
 TEST(BoardPassword, NeitherAnswersNorHealthHoldThePassword)
 {
     PasswordRig rig;

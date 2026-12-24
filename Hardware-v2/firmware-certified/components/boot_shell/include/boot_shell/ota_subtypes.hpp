@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B3EB-3FAA-125A-81BE
+// uses-cert: stamp-file GOLD 7F64-8CBE-4D38-F488
 /// @file
 /// Mapping between OTA slot indices and partition subtypes.
 #pragma once

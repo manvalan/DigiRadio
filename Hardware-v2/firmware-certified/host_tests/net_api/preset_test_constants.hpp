@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2E18-C432-856A-C95F
+// uses-cert: stamp-file GOLD 703A-E53E-7ED6-4579
 /// @file
 /// Bodies of the sound preset contract tests.
 #pragma once
@@ -15,7 +15,7 @@ constexpr double kMineFirstGain = -3;
 constexpr double kMineSecondGain = 1.5;
 
 /// A route, a good body and the write it asks for.
-// uses-cert: stamp GOLD 4C0E-3BFE-F3B7-855D
+// uses-cert: stamp GOLD B2AB-CF32-15CE-FCC7
 struct PresetWrite {
     /// Body sent.
     const char* body;

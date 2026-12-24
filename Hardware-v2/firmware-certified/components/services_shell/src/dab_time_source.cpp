@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5B7C-1B8B-3968-61D5
+// uses-cert: stamp-file GOLD FA37-CC13-45B0-0093
 /// @file
 /// From a DAB reading to a sample.
 
@@ -6,13 +6,13 @@
 
 namespace svc_shell {
 
-// uses-cert: stamp GOLD 3777-0AB8-A228-58D3
+// uses-cert: stamp GOLD 252E-43CC-A2D1-B240
 DabTimeSource::DabTimeSource(const radio::IDabTimeSource& radio)
     : radio_(radio)
 {
 }
 
-// uses-cert: stamp GOLD 7D56-B743-C619-1D36
+// uses-cert: stamp GOLD 5A1D-D2EC-9EBD-78DB
 std::optional<svc::TimeSample> DabTimeSource::latest() const
 {
     const std::optional<radio::DabTimeReading> reading = radio_.latestTime();

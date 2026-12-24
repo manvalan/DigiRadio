@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F1A6-DBEF-9661-B1C1
+// uses-cert: stamp-file GOLD 7900-1C87-E4E5-95D9
 /// @file
 /// Interface of one GPIO pin as the board drivers use it.
 #pragma once
@@ -10,7 +10,7 @@ namespace platform {
 
 /// One GPIO line. Output drives a level. Releasing the line puts it back in
 /// input with no pull, so the line floats (high impedance).
-// uses-cert: stamp GOLD 0DF0-0DDD-2CDC-5111
+// uses-cert: stamp GOLD C573-960C-8E3A-76EE
 class IGpioPin {
 public:
     /// Lets the concrete pin release its resources.

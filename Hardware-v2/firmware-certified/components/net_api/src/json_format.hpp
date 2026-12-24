@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 75D4-A741-0C0C-33E1
+// uses-cert: stamp-file GOLD CDEB-BC1F-1277-BC1E
 /// @file
 /// Writes single values as JSON text.
 #pragma once

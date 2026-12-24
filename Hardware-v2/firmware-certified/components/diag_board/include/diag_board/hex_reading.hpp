@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DE7A-4113-61F0-8B0A
+// uses-cert: stamp-file GOLD 9D50-0D12-2384-065D
 /// @file
 /// A reading whose detail ends with the bytes that a chip answered.
 #pragma once
@@ -12,7 +12,7 @@
 namespace diag {
 
 /// The words and then the bytes of a detail.
-// uses-cert: stamp GOLD BF56-F7BF-758B-4E4B
+// uses-cert: stamp GOLD A49B-3CF7-C332-3E23
 struct HexDetail {
     /// Words before the digits, the separator included.
     std::string_view words;

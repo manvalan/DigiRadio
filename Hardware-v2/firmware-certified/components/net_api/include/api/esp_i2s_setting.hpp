@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8BA1-60CC-D2EE-07FA
+// uses-cert: stamp-file GOLD BADA-BB79-08A0-91B4
 /// @file
 /// Port to the option "ESP32 I2S" of the board, given by the DSP owner.
 #pragma once
@@ -12,7 +12,7 @@
 namespace api {
 
 /// The option as the app sees it.
-// uses-cert: stamp GOLD 184F-9C77-E6BC-0B66
+// uses-cert: stamp GOLD 43F5-8E14-228D-442F
 struct EspI2sView {
     /// The value in use since this boot, and where it came from.
     dsp::EspI2sSetting applied;
@@ -23,7 +23,7 @@ struct EspI2sView {
 /// Reads and stores the option. Every call answers within
 /// kPortReplyTimeoutMs; no call touches the chip, whose value changes at the
 /// next restart.
-// uses-cert: stamp GOLD A5A7-6DB2-F80B-A64F
+// uses-cert: stamp GOLD 1D9F-8F04-5302-933B
 class IEspI2sSetting {
 public:
     /// Lets the concrete port release its resources.

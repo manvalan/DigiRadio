@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BC4F-7EDE-A1B2-A703
+// uses-cert: stamp-file GOLD DA66-465D-BAAA-9D7F
 /// @file
 /// The Bluetooth output of the board: the BT1058, always an A2DP source,
 /// with its UART, its control pins and its own supervised task.
@@ -26,7 +26,7 @@ struct Board;
 
 /// Where the value PROFILE had before the firmware wrote it is kept, in the
 /// namespace of the Bluetooth.
-// uses-cert: stamp GOLD 8A5F-37E2-B994-16CA
+// uses-cert: stamp GOLD 64F4-1874-E9BA-2C32
 struct BtProfileStore {
     /// Builds the memo over the NVS seam; reads and writes nothing.
     explicit BtProfileStore(boot_shell::IEspNvsApi& nvs);
@@ -38,7 +38,7 @@ struct BtProfileStore {
 };
 
 /// What runs on the task of the module, built at the start.
-// uses-cert: stamp GOLD FF87-DCA9-C1CD-795F
+// uses-cert: stamp GOLD 89AE-5B1B-7102-E787
 struct BtWork {
     /// The audio clock the service looks at.
     std::optional<bt_api::BtDspClockAdapter> dspClock;
@@ -50,7 +50,7 @@ struct BtWork {
 
 /// The BT1058: UART, view of the supply and control pins built with the
 /// board; lines, memo, service and task from the start on.
-// uses-cert: stamp GOLD BB99-E496-B235-881A
+// uses-cert: stamp GOLD 2B90-894F-18C5-6E50
 struct BtSide {
     /// Builds the port and the pins; touches no pin and installs nothing.
     BtSide(PlatformSide& side, const core::IMonotonicClock& uptime);

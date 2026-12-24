@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 50C4-273D-B163-3901
+// uses-cert: stamp-file GOLD 1CE1-54C3-9363-827D
 /// @file
 /// Maintenance password implementation: parsed once, wiped when released.
 #include "ble_maint/maintenance_password.hpp"
@@ -10,7 +10,7 @@
 
 namespace ble_maint {
 
-// uses-cert: stamp GOLD 2A81-A0C1-B268-2C0B
+// uses-cert: stamp GOLD 4DCB-5246-419D-D9B8
 std::expected<MaintenancePassword, PasswordError> MaintenancePassword::create(
     std::string_view text)
 {
@@ -21,26 +21,26 @@ std::expected<MaintenancePassword, PasswordError> MaintenancePassword::create(
     return MaintenancePassword(text);
 }
 
-// uses-cert: stamp GOLD 3B71-5DBD-2715-F48B
+// uses-cert: stamp GOLD 19AA-2D7F-3009-8020
 std::string_view MaintenancePassword::reveal() const
 {
     return std::string_view(text_.data(), length_);
 }
 
-// uses-cert: stamp GOLD DB4F-1C3B-BE49-C7D8
+// uses-cert: stamp GOLD 4453-9908-20E0-D888
 MaintenancePassword::~MaintenancePassword()
 {
     wipe();
 }
 
-// uses-cert: stamp GOLD 64FD-EF18-CC93-3E51
+// uses-cert: stamp GOLD 8193-FF52-711C-EBE6
 MaintenancePassword::MaintenancePassword(MaintenancePassword&& other) noexcept
     : text_(other.text_), length_(other.length_)
 {
     other.wipe();
 }
 
-// uses-cert: stamp GOLD 4FCA-1078-B411-B0E3
+// uses-cert: stamp GOLD E591-92C6-24A8-FCCC
 MaintenancePassword& MaintenancePassword::operator=(
     MaintenancePassword&& other) noexcept
 {
@@ -52,14 +52,14 @@ MaintenancePassword& MaintenancePassword::operator=(
     return *this;
 }
 
-// uses-cert: stamp GOLD 4149-8A38-8757-2FE9
+// uses-cert: stamp GOLD 8F0D-1D5E-7AFF-46B0
 MaintenancePassword::MaintenancePassword(std::string_view validText)
     : text_{}, length_(validText.size())
 {
     std::copy(validText.begin(), validText.end(), text_.begin());
 }
 
-// uses-cert: stamp GOLD 79A2-5BB1-B314-C78B
+// uses-cert: stamp GOLD 644E-F26B-D679-ED60
 std::expected<void, PasswordError> MaintenancePassword::checkText(
     std::string_view text)
 {
@@ -75,20 +75,20 @@ std::expected<void, PasswordError> MaintenancePassword::checkText(
     return {};
 }
 
-// uses-cert: stamp GOLD 69EF-FF3D-CA42-CD2F
+// uses-cert: stamp GOLD 4D22-C791-A101-5FA1
 bool MaintenancePassword::allPrintable(std::string_view text)
 {
     return std::all_of(text.begin(), text.end(), isPrintable);
 }
 
-// uses-cert: stamp GOLD F76D-569A-77D3-6DCC
+// uses-cert: stamp GOLD 83B0-7499-DF7F-4B04
 bool MaintenancePassword::isPrintable(char byte)
 {
     const auto value = static_cast<unsigned char>(byte);
     return value >= kFirstPrintable && value <= kLastPrintable;
 }
 
-// uses-cert: stamp GOLD B6E3-59ED-6E50-1B57
+// uses-cert: stamp GOLD E129-AD53-F46D-7123
 void MaintenancePassword::wipe() noexcept
 {
     // Volatile stores are not optimised away, so the bytes really are erased.

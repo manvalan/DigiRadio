@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F5A8-9740-C1B6-A2C9
+// uses-cert: stamp-file GOLD 6409-C244-103E-F618
 /// @file
 /// Read-only view of the analog supply, as the BT1058 service sees it.
 #pragma once
@@ -13,7 +13,7 @@ namespace bt1058 {
 
 /// Tells whether the module may be used. The service never switches the
 /// supply: it only looks at it.
-// uses-cert: stamp GOLD E937-111A-924E-CFA8
+// uses-cert: stamp GOLD FAA1-FA7A-D6B9-C2C6
 class IBtAnalogView {
 public:
     /// Lets the concrete view release its resources.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EB89-54E7-1F2C-CF7F
+// uses-cert: stamp-file GOLD FFE2-9E2D-9DE3-EE95
 /// @file
 /// The level of the fade out.
 
@@ -6,7 +6,7 @@
 
 namespace svc {
 
-// uses-cert: stamp GOLD 403B-DC03-86E9-30D7
+// uses-cert: stamp GOLD 3B9A-FA1B-22C3-94C9
 core::VolumeLevel fadedVolume(core::VolumeLevel user,
                               FadeProgress progress) noexcept
 {

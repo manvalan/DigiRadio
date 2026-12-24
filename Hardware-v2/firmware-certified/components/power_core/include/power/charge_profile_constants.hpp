@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 081D-DE55-8943-7313
+// uses-cert: stamp-file GOLD 8912-E9A9-7A9D-CC4A
 /// @file
 /// Charge profile of the board (batteria/02-analisi-piano.md, 2.b). Values
 /// only, so that every number has one name. VREG is not here: the factory

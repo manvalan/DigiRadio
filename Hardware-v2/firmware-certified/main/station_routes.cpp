@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD ABD2-F22D-1995-B703
+// uses-cert: stamp-file GOLD F2C6-12A3-A331-045D
 /// @file
 /// The saved-station routes over the station list.
 #include "station_routes.hpp"
@@ -6,7 +6,7 @@
 namespace firmware {
 
 /// The recaller stands on the memory and the profile built before it.
-// uses-cert: stamp GOLD DBF6-072B-D9FB-779A
+// uses-cert: stamp GOLD C39A-85E2-668C-1EE8
 StationRecallSide::StationRecallSide(const StationPorts& ports,
                                      const api::ICommandGate& gate,
                                      const api::ListenPorts& listen) noexcept
@@ -18,7 +18,7 @@ StationRecallSide::StationRecallSide(const StationPorts& ports,
 }
 
 /// Every route reads and writes the same list; the reset takes its own port.
-// uses-cert: stamp GOLD AA05-8124-0C75-CB43
+// uses-cert: stamp GOLD C030-F0FB-95BA-DAA7
 StationRoutes::StationRoutes(const StationPorts& ports,
                              const api::ICommandGate& gate,
                              const api::ListenPorts& listen) noexcept

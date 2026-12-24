@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD A8DC-B907-9D96-2C5B
+// uses-cert: stamp-file GOLD B44E-F6A5-6AFE-5756
 /// @file
 /// Volume of the wake-up fade-in.
 #pragma once

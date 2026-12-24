@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2C62-4346-CB08-06B6
+// uses-cert: stamp-file GOLD 0846-CAFE-DCD2-F959
 /// @file
 /// The body limit of an EndpointRoute.
 #include <gtest/gtest.h>
@@ -21,7 +21,7 @@ constexpr auto kDefaultLimit = static_cast<std::size_t>(
 
 /// Delivers a PUT with a body of the given size to a route with the limit,
 /// and returns the status answered.
-// uses-cert: stamp GOLD 66A3-3EED-304C-A0E0
+// uses-cert: stamp GOLD 9371-6E22-2432-D572
 std::uint16_t putStatus(boot::IEndpoint& endpoint, std::size_t size)
 {
     boot_shell::EndpointRoute route(endpoint, boot::HttpMethod::Put, "/api",
@@ -33,7 +33,7 @@ std::uint16_t putStatus(boot::IEndpoint& endpoint, std::size_t size)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 1810-015E-AE96-2182
+// uses-cert: stamp GOLD 3C3F-DC02-F0E7-807E
 TEST(EndpointRouteLimit, AcceptsABodyUpToItsOwnLimit)
 {
     boot_shell_test::FakeEndpoint endpoint;
@@ -43,7 +43,7 @@ TEST(EndpointRouteLimit, AcceptsABodyUpToItsOwnLimit)
     EXPECT_EQ(endpoint.log->count, 1);
 }
 
-// uses-cert: stamp GOLD 5D49-29C6-DCF9-5C77
+// uses-cert: stamp GOLD C28A-09FA-B8D0-502E
 TEST(EndpointRouteLimit, RefusesABodyOverItsOwnLimit)
 {
     boot_shell_test::FakeEndpoint endpoint;
@@ -53,7 +53,7 @@ TEST(EndpointRouteLimit, RefusesABodyOverItsOwnLimit)
     EXPECT_EQ(endpoint.log->count, 0);
 }
 
-// uses-cert: stamp GOLD B01D-62B2-A637-4CB6
+// uses-cert: stamp GOLD FD16-1B8E-3E06-253E
 TEST(EndpointRouteLimit, ARequestWithoutABodyStillReachesTheEndpoint)
 {
     boot_shell_test::FakeEndpoint endpoint;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E5F9-9DC0-58F7-9BDF
+// uses-cert: stamp-file GOLD A56F-8BB6-F366-611C
 /// @file
 /// Host tests of the "recovery" section of the health card.
 
@@ -30,7 +30,7 @@ const fakes::FakeRestartPending kNoRestart;
 }  // namespace
 
 /// The section has the fixed name of its member.
-// uses-cert: stamp GOLD 3050-2BBA-A1E9-0016
+// uses-cert: stamp GOLD 6946-D790-2E3A-7E85
 TEST(RecoverySectionTest, IsNamedRecovery)
 {
     const boot::SafeReturnStatusCell cell;
@@ -40,7 +40,7 @@ TEST(RecoverySectionTest, IsNamedRecovery)
 }
 
 /// With no failed request the return to the safe image is ok.
-// uses-cert: stamp GOLD 1CB5-268E-075B-AD6F
+// uses-cert: stamp GOLD 5EC8-6A94-E8EA-3E8D
 TEST(RecoverySectionTest, ReportsOkWhenNothingFailed)
 {
     const boot::SafeReturnStatusCell cell;
@@ -52,7 +52,7 @@ TEST(RecoverySectionTest, ReportsOkWhenNothingFailed)
 }
 
 /// A failure published after the composition is read at the next call.
-// uses-cert: stamp GOLD CB3E-1150-1B51-FDF5
+// uses-cert: stamp GOLD 1F8C-7DBC-4A98-8E59
 TEST(RecoverySectionTest, ReportsAFailedReturn)
 {
     boot::SafeReturnStatusCell cell;
@@ -65,7 +65,7 @@ TEST(RecoverySectionTest, ReportsAFailedReturn)
 }
 
 /// The minimal mode is told apart from a failed return.
-// uses-cert: stamp GOLD 4FD3-8B7F-A492-1D8A
+// uses-cert: stamp GOLD 3194-422E-A3D6-9386
 TEST(RecoverySectionTest, ReportsTheMinimalMode)
 {
     boot::SafeReturnStatusCell cell;
@@ -78,7 +78,7 @@ TEST(RecoverySectionTest, ReportsTheMinimalMode)
 }
 
 /// The brownouts counted at this boot are read only in the section.
-// uses-cert: stamp GOLD 6896-0E55-9E55-7512
+// uses-cert: stamp GOLD E539-1279-5E11-532A
 TEST(RecoverySectionTest, ReportsTheBrownoutCount)
 {
     const boot::SafeReturnStatusCell cell;
@@ -96,7 +96,7 @@ TEST(RecoverySectionTest, ReportsTheBrownoutCount)
 
 /// The whole answer of the health route carries the section, and the card
 /// accepts its name.
-// uses-cert: stamp GOLD 207F-E433-51A9-38F8
+// uses-cert: stamp GOLD 320F-1A8F-A1DA-2C31
 TEST(RecoverySectionTest, HealthAnswerContainsTheSection)
 {
     boot::SafeReturnStatusCell cell;
@@ -123,7 +123,7 @@ TEST(RecoverySectionTest, HealthAnswerContainsTheSection)
 }
 
 /// A restart asked after the composition shows at the next call.
-// uses-cert: stamp GOLD 999C-E74B-32D7-ACFE
+// uses-cert: stamp GOLD 70B1-6628-A3EC-5083
 TEST(RecoverySectionTest, ReportsAPendingRestart)
 {
     const boot::SafeReturnStatusCell cell;

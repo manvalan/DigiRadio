@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DAE9-0455-23C1-CEF2
+// uses-cert: stamp-file GOLD A888-10B7-52B1-D5A2
 /// @file
 /// Brings a SPI NOR to a state in which it can be asked and used: awake and
 /// with no write running. It never programs or erases.
@@ -13,11 +13,11 @@
 namespace storage {
 
 /// Wake-up and settling of one flash on its bus.
-// uses-cert: stamp GOLD 02FB-CEF9-E187-7E94
+// uses-cert: stamp GOLD A9E1-F3C6-217B-F61B
 class FlashBringUp {
 public:
     /// Works with the parts, which must outlive this object.
-    // uses-cert: stamp GOLD A9C4-4D1B-B92D-C918
+    // uses-cert: stamp GOLD 10BA-0BB9-34BA-5049
     explicit FlashBringUp(const SpiNorFlash::Parts& parts) noexcept
         : spi_{parts.spi}, yield_{parts.yield}, clock_{parts.clock}
     {

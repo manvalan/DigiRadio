@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E239-9C5D-F289-F50E
+// uses-cert: stamp-file GOLD B47C-BAD8-969C-820C
 /// @file
 /// The name of a speaker as the API takes it.
 
@@ -6,7 +6,7 @@
 
 namespace bt_api {
 
-// uses-cert: stamp GOLD EBB3-C327-D205-17BE
+// uses-cert: stamp GOLD BF65-241A-C3E3-C138
 api::BtPeerName peerNameOf(std::string_view text)
 {
     const auto name = api::BtPeerName::make(text);

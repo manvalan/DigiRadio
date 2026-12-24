@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B119-882A-F951-A481
+// uses-cert: stamp-file GOLD 2BBD-B0E7-3618-5287
 /// @file
 /// Names of the ESP-IDF interface the access point depends on.
 #pragma once

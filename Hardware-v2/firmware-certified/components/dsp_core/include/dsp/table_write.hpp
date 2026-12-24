@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 07D2-2D8D-EFCA-7315
+// uses-cert: stamp-file GOLD 2025-9DBF-5DAD-8A7F
 /// @file
 /// Safeload of a parameter longer than one safeload.
 #pragma once

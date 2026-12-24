@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BE7C-F174-77BE-DFC3
+// uses-cert: stamp-file GOLD A91A-1288-2088-383D
 /// @file
 /// The AT lines of the BT1058.
 
@@ -30,13 +30,13 @@ constexpr auto kLines = std::to_array<std::string_view>({
 
 }  // namespace
 
-// uses-cert: stamp GOLD 0A7E-1C31-A5F7-B1D1
+// uses-cert: stamp GOLD FA2C-C5E4-6B4C-B06E
 std::string_view atLine(BtAtCommand command) noexcept
 {
     return kLines[static_cast<std::size_t>(std::to_underlying(command))];
 }
 
-// uses-cert: stamp GOLD B6FD-D5FF-FB87-23F0
+// uses-cert: stamp GOLD DE94-969D-A737-39A6
 std::string nameSetLine(const BtDeviceName& name, NameSuffix suffix)
 {
     const std::string_view ending =

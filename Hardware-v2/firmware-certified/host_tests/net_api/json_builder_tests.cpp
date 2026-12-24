@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C8C4-B731-1E36-B43F
+// uses-cert: stamp-file GOLD A68D-D4A6-3AF7-C640
 /// @file
 /// The exact text the JSON builders write.
 
@@ -18,7 +18,7 @@ using api::JsonBool;
 using api::JsonBuilder;
 
 /// The text of an object holding one decimal.
-// uses-cert: stamp GOLD C866-F169-F119-02FA
+// uses-cert: stamp GOLD 1DA0-D0A9-43D2-0946
 std::string decimalText(double value)
 {
     JsonBuilder builder;
@@ -26,13 +26,13 @@ std::string decimalText(double value)
     return builder.str();
 }
 
-// uses-cert: stamp GOLD 3327-A653-280D-8A10
+// uses-cert: stamp GOLD 4A7B-5FFA-1AC8-27F6
 TEST(JsonBuilder, WritesAnEmptyObject)
 {
     EXPECT_EQ(JsonBuilder{}.str(), "{}");
 }
 
-// uses-cert: stamp GOLD 074C-BCE4-3E15-8C08
+// uses-cert: stamp GOLD 4EB8-BFF1-98DE-4CDA
 TEST(JsonBuilder, WritesMembersInOrder)
 {
     JsonBuilder builder;
@@ -42,7 +42,7 @@ TEST(JsonBuilder, WritesMembersInOrder)
     EXPECT_EQ(builder.str(), R"({"a":"x","t":true,"f":false})");
 }
 
-// uses-cert: stamp GOLD 07BF-E71D-9BF7-1F43
+// uses-cert: stamp GOLD 5D8D-E994-9F11-9262
 TEST(JsonBuilder, WritesSignedNumbers)
 {
     JsonBuilder builder;
@@ -51,7 +51,7 @@ TEST(JsonBuilder, WritesSignedNumbers)
     EXPECT_EQ(builder.str(), R"({"n":-42,"m":-9223372036854775808})");
 }
 
-// uses-cert: stamp GOLD 9592-6194-FB1A-6898
+// uses-cert: stamp GOLD BF31-9413-BA33-29C1
 TEST(JsonBuilder, WritesUnsignedNumbers)
 {
     JsonBuilder builder;
@@ -59,41 +59,41 @@ TEST(JsonBuilder, WritesUnsignedNumbers)
     EXPECT_EQ(builder.str(), R"({"u":18446744073709551615})");
 }
 
-// uses-cert: stamp GOLD 4716-E8B7-2543-EF6A
+// uses-cert: stamp GOLD 82B9-C893-C0CF-E64F
 TEST(JsonBuilder, WritesAWholeDecimalWithoutFraction)
 {
     EXPECT_EQ(decimalText(api_test::kWholeLevel), R"({"v":-20})");
     EXPECT_EQ(decimalText(api_test::kHundred), R"({"v":100})");
 }
 
-// uses-cert: stamp GOLD A75E-3A82-61BF-E071
+// uses-cert: stamp GOLD 71C1-244F-AADD-A055
 TEST(JsonBuilder, WritesADecimalWithoutTrailingZeros)
 {
     EXPECT_EQ(decimalText(api_test::kNegativeDecimal), R"({"v":-20.5})");
     EXPECT_EQ(decimalText(api_test::kQuarter), R"({"v":0.25})");
 }
 
-// uses-cert: stamp GOLD C936-EABD-07C2-0434
+// uses-cert: stamp GOLD 3E75-2F2B-6817-D604
 TEST(JsonBuilder, RoundsToTwoDecimals)
 {
     EXPECT_EQ(decimalText(api_test::kThreeDecimals), R"({"v":1.24})");
 }
 
-// uses-cert: stamp GOLD CA0F-7A68-710C-8D25
+// uses-cert: stamp GOLD ED27-693C-A9DD-0DAB
 TEST(JsonBuilder, NeverWritesNegativeZero)
 {
     EXPECT_EQ(decimalText(api_test::kNegativeZero), R"({"v":0})");
     EXPECT_EQ(decimalText(api_test::kTinyNegative), R"({"v":0})");
 }
 
-// uses-cert: stamp GOLD F4F9-C9DC-4233-F0FB
+// uses-cert: stamp GOLD 6864-2E5E-E346-35AA
 TEST(JsonBuilder, NeverWritesAnExponent)
 {
     EXPECT_EQ(decimalText(api_test::kHugeWhole),
               R"({"v":1000000000000000000000})");
 }
 
-// uses-cert: stamp GOLD 3869-5759-F678-E453
+// uses-cert: stamp GOLD FADA-FA0E-D9EC-BC18
 TEST(JsonBuilder, WritesNullForANumberJsonCannotHold)
 {
     using Limits = std::numeric_limits<double>;
@@ -101,7 +101,7 @@ TEST(JsonBuilder, WritesNullForANumberJsonCannotHold)
     EXPECT_EQ(decimalText(Limits::quiet_NaN()), R"({"v":null})");
 }
 
-// uses-cert: stamp GOLD AECA-73CA-9928-7C19
+// uses-cert: stamp GOLD 9C43-9C00-2148-C8F3
 TEST(JsonBuilder, EscapesTextsAndNames)
 {
     JsonBuilder builder;
@@ -110,7 +110,7 @@ TEST(JsonBuilder, EscapesTextsAndNames)
               R"({"a\"b":"\"\\/\n\t\r\b\f\u0001\u001f"})");
 }
 
-// uses-cert: stamp GOLD EBDD-36FA-D76D-EDC6
+// uses-cert: stamp GOLD 6CD1-9AFA-F50F-7F11
 TEST(JsonBuilder, WritesATextTheReaderDecodesBack)
 {
     JsonBuilder builder;
@@ -121,7 +121,7 @@ TEST(JsonBuilder, WritesATextTheReaderDecodesBack)
     EXPECT_EQ(read->text("a"), "Citt\u00e0 \"1\"\n\x02");
 }
 
-// uses-cert: stamp GOLD 7087-ADE0-61AA-5342
+// uses-cert: stamp GOLD 3006-F529-83F7-29A0
 TEST(JsonBuilder, NestsObjectsAndLists)
 {
     JsonBuilder inner;
@@ -134,13 +134,13 @@ TEST(JsonBuilder, NestsObjectsAndLists)
     EXPECT_EQ(builder.str(), R"({"o":{"n":1},"l":[2]})");
 }
 
-// uses-cert: stamp GOLD 89FD-A35F-FBF4-1CB5
+// uses-cert: stamp GOLD BC9B-75A4-09ED-B98F
 TEST(JsonArrayBuilder, WritesAnEmptyList)
 {
     EXPECT_EQ(JsonArrayBuilder{}.str(), "[]");
 }
 
-// uses-cert: stamp GOLD 8E8A-2318-831C-6525
+// uses-cert: stamp GOLD 35F2-DF31-83A2-082D
 TEST(JsonArrayBuilder, WritesElementsInOrder)
 {
     JsonBuilder object;
@@ -151,7 +151,7 @@ TEST(JsonArrayBuilder, WritesElementsInOrder)
     EXPECT_EQ(list.str(), R"([{"a":"x"},-1])");
 }
 
-// uses-cert: stamp GOLD 200A-78DB-22EE-CF6B
+// uses-cert: stamp GOLD C081-AD1C-1A7B-8907
 TEST(JsonBuilder, WritesAFineDecimalWithAtMostThreeDecimals)
 {
     api::JsonBuilder body;

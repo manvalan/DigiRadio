@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EAEE-EB18-A7F2-75E6
+// uses-cert: stamp-file GOLD 938E-D153-7642-3DCD
 /// @file
 /// The RDS FIFO.
 
@@ -11,7 +11,7 @@ namespace radio {
 namespace {
 
 /// Counts what a reply says and gives its group to the decoder.
-// uses-cert: stamp GOLD B1C5-ADBD-E7A9-E35E
+// uses-cert: stamp GOLD 7FA6-8F01-8EE3-F72E
 void take(const FmRdsReply& reply, RdsDecoder& decoder,
           core::Instant<core::ms> at, RdsDrain& drain) noexcept
 {
@@ -28,10 +28,10 @@ void take(const FmRdsReply& reply, RdsDecoder& decoder,
 
 }  // namespace
 
-// uses-cert: stamp GOLD 2977-3AC6-5722-25BD
+// uses-cert: stamp GOLD 92C7-DB54-8EF6-1899
 RdsReader::RdsReader(const TunerLink& link) noexcept : link_(link) {}
 
-// uses-cert: stamp GOLD F4C3-CB50-5BE5-C795
+// uses-cert: stamp GOLD CA5D-03BB-2249-9968
 RadioResult<RdsDrain> RdsReader::drain(RdsDecoder& decoder,
                                        core::Instant<core::ms> at)
 {
@@ -53,7 +53,7 @@ RadioResult<RdsDrain> RdsReader::drain(RdsDecoder& decoder,
     return drain;
 }
 
-// uses-cert: stamp GOLD E285-F564-3209-BE3D
+// uses-cert: stamp GOLD 82F4-B47D-498D-BD2A
 RadioResult<FmRdsReply> RdsReader::readOne()
 {
     std::array<std::uint8_t, kFmRdsReplyBytes> buffer{};

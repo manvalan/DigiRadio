@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3FDE-C40A-75D6-B11C
+// uses-cert: stamp-file GOLD 2834-4F4F-1C66-4484
 /// @file
 /// Checks of the value of a health section.
 
@@ -21,12 +21,12 @@ constexpr core::json::Limits kValueLimits{
 
 }  // namespace
 
-// uses-cert: stamp GOLD 171E-4916-147E-F78F
+// uses-cert: stamp GOLD 117F-4285-9EE8-3683
 SectionValue::SectionValue(std::string json) noexcept : json_(std::move(json))
 {
 }
 
-// uses-cert: stamp GOLD 550D-7405-0DA4-2641
+// uses-cert: stamp GOLD 68B3-827B-8873-505D
 std::expected<SectionValue, SectionValueError> SectionValue::make(
     std::string json)
 {
@@ -42,17 +42,17 @@ std::expected<SectionValue, SectionValueError> SectionValue::make(
     return SectionValue{std::move(json)};
 }
 
-// uses-cert: stamp GOLD 3A28-BBA9-DFF4-3C5E
+// uses-cert: stamp GOLD 3C8D-E2E8-6FD4-1AB3
 std::string_view SectionValue::text() const noexcept { return json_; }
 
-// uses-cert: stamp GOLD 2814-09D7-6D92-F3D4
+// uses-cert: stamp GOLD 7197-1F03-AA24-7B40
 core::Size<core::bytes> SectionValue::size() const noexcept
 {
     return core::Size<core::bytes>{
         static_cast<core::bytes::Rep>(json_.size())};
 }
 
-// uses-cert: stamp GOLD 62F2-1ED6-16E4-4256
+// uses-cert: stamp GOLD 9F6D-CD39-4990-4947
 std::optional<SectionValue> sectionValueOrNone(std::string json)
 {
     auto value = SectionValue::make(std::move(json));

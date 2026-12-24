@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0A1D-16D2-FBCD-F1A3
+// uses-cert: stamp-file GOLD E221-F60B-AB21-C86C
 /// @file
 /// Expected values of the ADAU1452 host tests, kept here so that the test
 /// sources hold no number.
@@ -128,7 +128,7 @@ constexpr std::size_t kValidRecords = 2;
 constexpr std::uint16_t kValidDelayCount = 0x00FF;
 
 /// One byte of kValidImage replaced to make it wrong.
-// uses-cert: stamp GOLD FD0A-CBB6-CBAF-9244
+// uses-cert: stamp GOLD 4334-A368-79FF-E496
 struct Patch {
     /// Position of the byte.
     std::size_t offset;
@@ -149,7 +149,7 @@ constexpr auto kOneRecordHead = std::to_array<std::uint8_t>(
     {'A', 'D', 'S', 'P', 0x01, 0x00, 0x01, 0x01});
 
 /// One write given by its target address and its length in bytes.
-// uses-cert: stamp GOLD E4A5-8755-52ED-7E7E
+// uses-cert: stamp GOLD 6E1C-C95C-2B6A-86A2
 struct WriteCase {
     /// Target address.
     std::uint16_t address;
@@ -402,7 +402,7 @@ constexpr std::array<std::int32_t, 5> kRefWords{
 constexpr std::array<std::int32_t, 5> kIdentityWords{0, 0, 0x01000000, 0, 0};
 
 /// A band given to EqBandSetting::make.
-// uses-cert: stamp GOLD 306F-A7CF-CCF4-3647
+// uses-cert: stamp GOLD 9C42-9D09-807A-87D7
 struct BandCase {
     /// Centre frequency.
     double centerHz;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D883-DEB7-82F5-4EE2
+// uses-cert: stamp-file GOLD 0978-BF69-6A65-EF83
 /// @file
 /// JSON rendering of the health report, as the health endpoint sends it.
 #pragma once

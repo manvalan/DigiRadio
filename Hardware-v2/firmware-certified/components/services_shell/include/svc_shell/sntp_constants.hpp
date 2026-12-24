@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 692A-7F2B-D9F4-7E5B
+// uses-cert: stamp-file GOLD 39EB-1FF6-F268-02F3
 /// @file
 /// Values of the network time.
 #pragma once

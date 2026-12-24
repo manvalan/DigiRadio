@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4A7E-58A9-5076-53F4
+// uses-cert: stamp-file GOLD 3118-D46E-72BE-96DC
 /// @file
 /// Host tests of the reads and writes of the I2S link.
 
@@ -19,7 +19,7 @@ using aio_test::LinkRig;
 using Frames = std::array<aio::PcmFrame, aio_test::kBufferFrames>;
 
 /// Cuts the analog supply and raises it again, with no start() in between.
-// uses-cert: stamp GOLD 3A8D-F7C0-8FA4-315C
+// uses-cert: stamp GOLD C44E-AE47-FB9D-2CE1
 void powerCycle(LinkRig& rig)
 {
     rig.conditions.running = false;
@@ -28,7 +28,7 @@ void powerCycle(LinkRig& rig)
 }
 
 /// Expects a write and a read refused without reaching the driver.
-// uses-cert: stamp GOLD 6DA1-9983-8349-0E97
+// uses-cert: stamp GOLD 71FA-DE3A-E0FB-C1A5
 void expectTransfersRefused(LinkRig& rig)
 {
     rig.api.calls.clear();
@@ -44,7 +44,7 @@ void expectTransfersRefused(LinkRig& rig)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 8331-DFED-3DE3-C48C
+// uses-cert: stamp GOLD F82F-B676-3FC9-A4A4
 TEST(I2sLinkTransfer, AfterAPowerCycleTransfersNeverReachTheDriver)
 {
     LinkRig rig;
@@ -53,7 +53,7 @@ TEST(I2sLinkTransfer, AfterAPowerCycleTransfersNeverReachTheDriver)
     expectTransfersRefused(rig);
 }
 
-// uses-cert: stamp GOLD 471E-F756-363C-0BDF
+// uses-cert: stamp GOLD 841C-595F-51DF-6A3C
 TEST(I2sLinkTransfer, WithTheDspOffTransfersNeverReachTheDriver)
 {
     LinkRig rig;
@@ -62,7 +62,7 @@ TEST(I2sLinkTransfer, WithTheDspOffTransfersNeverReachTheDriver)
     expectTransfersRefused(rig);
 }
 
-// uses-cert: stamp GOLD 60EA-BC10-A337-3776
+// uses-cert: stamp GOLD 7DDD-2E00-DB64-FDFD
 TEST(I2sLinkTransfer, AStartAfterAPowerCycleLetsTransfersThroughAgain)
 {
     LinkRig rig;
@@ -74,7 +74,7 @@ TEST(I2sLinkTransfer, AStartAfterAPowerCycleLetsTransfersThroughAgain)
     EXPECT_EQ(rig.link.write(frames), aio_test::kMovedFrames);
 }
 
-// uses-cert: stamp GOLD 984F-1661-CE4F-93FC
+// uses-cert: stamp GOLD 79EF-FFA5-1E50-DE41
 TEST(I2sLinkTransfer, WriteWhileNotOpenNeverReachesTheDriver)
 {
     LinkRig rig;
@@ -85,7 +85,7 @@ TEST(I2sLinkTransfer, WriteWhileNotOpenNeverReachesTheDriver)
     EXPECT_TRUE(rig.api.calls.empty());
 }
 
-// uses-cert: stamp GOLD FD37-A289-F453-E3B6
+// uses-cert: stamp GOLD 4F58-3DFC-1CFD-4853
 TEST(I2sLinkTransfer, WriteUsesTheConstantTimeout)
 {
     LinkRig rig;
@@ -97,7 +97,7 @@ TEST(I2sLinkTransfer, WriteUsesTheConstantTimeout)
     EXPECT_EQ(rig.api.lastTimeout, aio_test::kExpectedTimeout);
 }
 
-// uses-cert: stamp GOLD 4EBE-4D5E-FF7D-3FDF
+// uses-cert: stamp GOLD 4750-7879-DBF4-DC05
 TEST(I2sLinkTransfer, AWriteTimeoutIsReportedAsSuch)
 {
     LinkRig rig;
@@ -109,7 +109,7 @@ TEST(I2sLinkTransfer, AWriteTimeoutIsReportedAsSuch)
     EXPECT_EQ(written.error(), I2sError::Timeout);
 }
 
-// uses-cert: stamp GOLD C28B-6B90-4173-61C8
+// uses-cert: stamp GOLD E2EA-3235-8E4E-64D2
 TEST(I2sLinkTransfer, ReadWhileNotOpenNeverReachesTheDriver)
 {
     LinkRig rig;
@@ -123,7 +123,7 @@ TEST(I2sLinkTransfer, ReadWhileNotOpenNeverReachesTheDriver)
     EXPECT_TRUE(rig.api.calls.empty());
 }
 
-// uses-cert: stamp GOLD 5705-2F9E-F0BC-729F
+// uses-cert: stamp GOLD 5C16-D079-E359-A3E7
 TEST(I2sLinkTransfer, ReadUsesTheConstantTimeout)
 {
     LinkRig rig;
@@ -135,7 +135,7 @@ TEST(I2sLinkTransfer, ReadUsesTheConstantTimeout)
     EXPECT_EQ(rig.api.lastTimeout, aio_test::kExpectedTimeout);
 }
 
-// uses-cert: stamp GOLD B2AD-4F64-A4D2-4BD6
+// uses-cert: stamp GOLD C548-4A85-1A21-FD81
 TEST(I2sLinkTransfer, AReadTimeoutIsReportedAsSuch)
 {
     LinkRig rig;
@@ -147,7 +147,7 @@ TEST(I2sLinkTransfer, AReadTimeoutIsReportedAsSuch)
     EXPECT_EQ(received.error(), I2sError::Timeout);
 }
 
-// uses-cert: stamp GOLD 1385-71BA-39DA-6A63
+// uses-cert: stamp GOLD D1CC-39E3-A1E5-7DB0
 TEST(I2sLinkTransfer, AChannelThatLostItsClockReadsStaleWithoutBeingClosed)
 {
     LinkRig rig;

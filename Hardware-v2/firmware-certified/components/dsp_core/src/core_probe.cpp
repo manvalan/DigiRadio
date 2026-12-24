@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 58DB-262D-B4A4-F3AD
+// uses-cert: stamp-file GOLD 50A5-9B74-60AE-60CF
 /// @file
 /// Core probe over the core status register.
 
@@ -10,7 +10,7 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD 325D-29CC-9AF3-0BE3
+// uses-cert: stamp GOLD 5132-038F-86B0-8A0A
 std::expected<CoreStatusWord, DspError> CoreProbe::check() const
 {
     const RegisterRead read = registers_.read16(kRegCoreStatus);

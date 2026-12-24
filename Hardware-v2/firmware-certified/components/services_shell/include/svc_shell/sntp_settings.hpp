@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0104-DE86-3EAD-F4D4
+// uses-cert: stamp-file GOLD 2C87-9D18-5880-3A88
 /// @file
 /// The servers of the time of the product and what the client is given.
 #pragma once
@@ -12,7 +12,7 @@
 namespace svc_shell {
 
 /// The configuration of the client of the board, in plain values.
-// uses-cert: stamp GOLD E943-A0F8-0B7A-9AFC
+// uses-cert: stamp GOLD E01D-7526-7BDA-063B
 struct SntpPlan {
     /// Ask the home network for its server.
     bool serverFromDhcp;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 25E6-F415-CE6D-EB97
+// uses-cert: stamp-file GOLD F0FB-9998-6008-F694
 /// @file
 /// Interface that describes the OTA slots of the flash.
 #pragma once
@@ -12,7 +12,7 @@ namespace boot {
 
 /// Access to the description of the OTA slots. describe() reads the flash
 /// and fills the working storage of the concrete table; it changes no slot.
-// uses-cert: stamp GOLD 5B48-0C7D-C042-4C70
+// uses-cert: stamp GOLD C5B9-96C8-8EC5-B384
 class ISlotTable {
 public:
     /// Lets the concrete table release its resources.

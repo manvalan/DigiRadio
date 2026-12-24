@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 19FB-FCA6-12C5-F670
+// uses-cert: stamp-file GOLD 4236-7C3D-FB42-70B0
 /// @file
 /// Values and words of the setup page.
 "use strict";

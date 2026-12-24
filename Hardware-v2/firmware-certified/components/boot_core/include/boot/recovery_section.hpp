@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 35B1-0DF7-A01F-25D5
+// uses-cert: stamp-file GOLD 96E2-AE12-FA09-B2E2
 /// @file
 /// The "recovery" section of the health card: what the recovery gave.
 #pragma once
@@ -15,7 +15,7 @@ namespace boot {
 /// Tells whether a return to the safe image failed, how many boots followed
 /// a brownout and whether a restart is pending; all must outlive the
 /// section.
-// uses-cert: stamp GOLD 03D4-2B94-E2CF-578E
+// uses-cert: stamp GOLD B743-D075-08E8-F417
 class RecoverySection final : public IHealthSection {
 public:
     /// Reads the cell, the count and the restart view it is given.

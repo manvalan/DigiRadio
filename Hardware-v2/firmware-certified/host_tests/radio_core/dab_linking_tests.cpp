@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EB25-8F16-BE14-63B0
+// uses-cert: stamp-file GOLD C0BA-D9D8-A617-A47A
 /// @file
 /// Host tests of the linking parsers, store and reader.
 
@@ -17,20 +17,20 @@ namespace {
 using namespace radio_test;
 
 /// The reply of these bytes.
-// uses-cert: stamp GOLD ED98-2DEF-CF12-0E4C
+// uses-cert: stamp GOLD 63FC-F868-C431-A022
 radio::SiReply replyOf(std::span<const std::uint8_t> raw)
 {
     return radio::SiReply::parse(raw).value();
 }
 
-// uses-cert: stamp GOLD B1C0-0550-1B76-E6B4
+// uses-cert: stamp GOLD B8F0-30BB-CFE4-CB97
 radio::DabChannel channel(std::size_t index)
 {
     return radio::DabChannel::fromIndex(index).value();
 }
 
 /// A store with these linking and frequency replies.
-// uses-cert: stamp GOLD 3C80-B616-2C32-68BB
+// uses-cert: stamp GOLD 3517-E93D-084E-736E
 radio::DabLinkStore storeOf(std::span<const std::uint8_t> linking,
                             std::span<const std::uint8_t> frequencies)
 {
@@ -42,7 +42,7 @@ radio::DabLinkStore storeOf(std::span<const std::uint8_t> linking,
     return store;
 }
 
-// uses-cert: stamp GOLD 5ACC-015A-642D-2D51
+// uses-cert: stamp GOLD 506D-6ACD-CA8C-40CD
 TEST(DabLinking, ReadsSegmentsAndRefusesACutOne)
 {
     const auto sets = radio::parseServiceLinking(replyOf(kLinkingReply));
@@ -54,7 +54,7 @@ TEST(DabLinking, ReadsSegmentsAndRefusesACutOne)
     EXPECT_FALSE(radio::parseServiceLinking(replyOf(kCutLinkingReply)));
 }
 
-// uses-cert: stamp GOLD B8FE-AE9B-6AF4-A4CC
+// uses-cert: stamp GOLD FCD1-C73A-BA9B-B766
 TEST(DabLinking, FrequencyLengthInEntriesOrBytes)
 {
     const auto counted = radio::parseFreqInfo(replyOf(kFreqReply));
@@ -66,7 +66,7 @@ TEST(DabLinking, FrequencyLengthInEntriesOrBytes)
 }
 
 /// The same service first, then the linked one, then FM.
-// uses-cert: stamp GOLD 96DB-BC01-190C-8C78
+// uses-cert: stamp GOLD 27C8-51D4-5052-0E5F
 TEST(DabLinkStore, OrdersDabBeforeFm)
 {
     const auto found = storeOf(kLinkingReply, kFreqReply)
@@ -82,7 +82,7 @@ TEST(DabLinkStore, OrdersDabBeforeFm)
     EXPECT_EQ(fm->frequency.frequency(), kLinkedFm);
 }
 
-// uses-cert: stamp GOLD 15F6-6C24-CCB4-0342
+// uses-cert: stamp GOLD 595E-ECD3-DD4F-C9E6
 TEST(DabLinkStore, DeadLinkForbidsFm)
 {
     const auto found = storeOf(kDeadLinkReply, kFreqReply)
@@ -93,7 +93,7 @@ TEST(DabLinkStore, DeadLinkForbidsFm)
     }
 }
 
-// uses-cert: stamp GOLD DC7C-6294-2246-C332
+// uses-cert: stamp GOLD 2D7B-6EDC-6353-84E5
 TEST(DabLinkStore, ImplicitPiWhenNoSetNamesFm)
 {
     const auto found = storeOf(kNoSetsReply, kImplicitFreqReply)
@@ -102,7 +102,7 @@ TEST(DabLinkStore, ImplicitPiWhenNoSetNamesFm)
     EXPECT_TRUE(std::holds_alternative<radio::FmCandidate>(found.at(0)));
 }
 
-// uses-cert: stamp GOLD 1C02-3379-C0FA-800D
+// uses-cert: stamp GOLD 5C65-C21D-3AEF-2DA9
 TEST(DabLinkStore, ANewServiceForgetsTheOldOne)
 {
     radio::DabLinkStore store = storeOf(kLinkingReply, kFreqReply);
@@ -110,7 +110,7 @@ TEST(DabLinkStore, ANewServiceForgetsTheOldOne)
     EXPECT_EQ(store.candidates(channel(kHereChannel)).size(), 0U);
 }
 
-// uses-cert: stamp GOLD F64C-D7D0-A915-BDEC
+// uses-cert: stamp GOLD 2A17-03D5-AD8D-CC19
 TEST(DabLinkReader, AsksForTheEventsThenReadsThreeReplies)
 {
     DabRig rig;

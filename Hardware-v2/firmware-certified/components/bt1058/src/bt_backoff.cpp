@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9088-C93B-CDC4-5803
+// uses-cert: stamp-file GOLD A8E1-EEFF-6060-E573
 /// @file
 /// Growing pauses of the tries on the BT1058.
 
@@ -10,23 +10,23 @@
 
 namespace bt1058 {
 
-// uses-cert: stamp GOLD A631-D873-F383-B8AD
+// uses-cert: stamp GOLD 4A76-72C1-6766-F16F
 void BtBackoff::grow() noexcept
 {
     failures_ = std::min(failures_ + 1, kBtRetryPausesMs.size());
 }
 
-// uses-cert: stamp GOLD EBF7-6C3F-95B4-7933
+// uses-cert: stamp GOLD 864B-E40D-DB6B-46F6
 void BtBackoff::reset() noexcept { failures_ = 0; }
 
-// uses-cert: stamp GOLD F341-AF4B-417D-B152
+// uses-cert: stamp GOLD D476-9826-7C02-EAF6
 core::Delay<core::ms> BtBackoff::pause() const noexcept
 {
     const std::size_t index = hasFailed() ? failures_ - 1 : 0;
     return core::Delay<core::ms>{kBtRetryPausesMs[index]};
 }
 
-// uses-cert: stamp GOLD A163-32B2-BD08-62F8
+// uses-cert: stamp GOLD B802-C553-A3CE-5C53
 bool BtBackoff::hasFailed() const noexcept { return failures_ != 0; }
 
 }  // namespace bt1058

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0C50-CB1D-B0AE-E675
+// uses-cert: stamp-file GOLD 0C68-FA6F-439A-EFE4
 /// @file
 /// Stamps the recalled station with the time it was chosen.
 
@@ -8,14 +8,14 @@
 
 namespace svc {
 
-// uses-cert: stamp GOLD 137D-709D-68E2-3A9B
+// uses-cert: stamp GOLD F1C1-0F90-BC87-FDA3
 LastStationMemory::LastStationMemory(IListenerChoice& choice,
                                      const IMillisClock& clock)
     : choice_(choice), clock_(clock)
 {
 }
 
-// uses-cert: stamp GOLD 38DC-2027-E321-CF44
+// uses-cert: stamp GOLD A1BA-2A1B-AA8D-DE8C
 std::expected<void, PlaybackError> LastStationMemory::remember(
     const TuneTarget& target)
 {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9807-222C-693C-24D7
+// uses-cert: stamp-file GOLD 0B81-5C1A-14EE-665C
 /// @file
 /// The commanded format of a missing filesystem.
 #pragma once
@@ -14,11 +14,11 @@ namespace api {
 /// for a format and answers 202; the outcome shows in the health. 400
 /// invalid_json or not_confirmed, 403 refused, 409 rejected, 503
 /// unavailable.
-// uses-cert: stamp GOLD D6BD-3A2F-9935-E2A6
+// uses-cert: stamp GOLD 2879-2CB9-E50C-ED75
 class FsFormatEndpoint final : public boot::IEndpoint {
 public:
     /// Uses the parts, which must outlive the endpoint.
-    // uses-cert: stamp GOLD D049-4F32-213D-E360
+    // uses-cert: stamp GOLD 7A31-A8F1-87F1-4ACC
     FsFormatEndpoint(IFsControl& control, const ICommandGate& gate,
                      const commands::CommandDispatcher& dispatcher) noexcept
         : control_{control}, gate_{gate}, dispatcher_{dispatcher}

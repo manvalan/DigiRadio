@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 52B7-8765-F4BE-3FBD
+// uses-cert: stamp-file GOLD A3B8-B0B9-6A9B-0A03
 /// @file
 /// Host tests of the FM receiver: the tuner and the RDS together.
 
@@ -14,7 +14,7 @@
 namespace {
 
 /// A receiver over a chip that runs FM.
-// uses-cert: stamp GOLD AB8E-06C6-C882-7674
+// uses-cert: stamp GOLD A1DC-91BE-F8B4-5A68
 struct Rig {
     radio_test::TunerRig chip{radio::BootState::booted(radio::Band::Fm)};
     radio::FmReceiver receiver{chip.transport, chip.boot, chip.stc,
@@ -24,7 +24,7 @@ struct Rig {
 }  // namespace
 
 /// Tune and measure are those of the tuner.
-// uses-cert: stamp GOLD D075-CEC3-12F8-97B1
+// uses-cert: stamp GOLD F69C-1B25-7743-761D
 TEST(FmReceiver, TunesAsTheTuner)
 {
     Rig rig;

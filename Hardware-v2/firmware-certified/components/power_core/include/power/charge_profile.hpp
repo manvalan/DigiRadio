@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0B2A-E683-13C9-6C0F
+// uses-cert: stamp-file GOLD E2BE-A622-E3C3-9B8F
 /// @file
 /// The fields the board writes into the charger after the charge current
 /// and the watchdog, each read back: the system voltage, the pre-charge

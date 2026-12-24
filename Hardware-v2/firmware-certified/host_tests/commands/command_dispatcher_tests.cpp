@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5503-3F25-FE0F-443F
+// uses-cert: stamp-file GOLD F85B-633E-907C-E90F
 /// @file
 /// Host tests of the command dispatcher.
 
@@ -33,10 +33,10 @@ constexpr std::array kDspAndBoardCommands{
     CommandId::BridgeOpenProgram, CommandId::BridgeClose};
 
 /// Control that only counts what it is asked.
-// uses-cert: stamp GOLD 740B-0882-760B-CA6B
+// uses-cert: stamp GOLD 9F1A-7A86-0514-513E
 class FakeAnalogControl final : public power::IAnalogControl {
 public:
-    // uses-cert: stamp GOLD DD5A-56DD-C1ED-BC9B
+    // uses-cert: stamp GOLD 8F45-6541-BCDD-8221
     platform::PlatformStatus turnOn(
         const platform::ExplicitCommand& command,
         core::Instant<core::ms> /*now*/) override
@@ -46,7 +46,7 @@ public:
         return {};
     }
 
-    // uses-cert: stamp GOLD 1637-97C1-E506-FFD5
+    // uses-cert: stamp GOLD DCDA-E73D-6B5F-35E8
     platform::PlatformStatus turnOff(
         const platform::ExplicitCommand& command) override
     {
@@ -55,7 +55,7 @@ public:
         return {};
     }
 
-    // uses-cert: stamp GOLD CB9A-C09F-9DB8-6DFE
+    // uses-cert: stamp GOLD 2ED1-40B8-1886-FCE2
     power::AnalogStatus state(core::Instant<core::ms> /*now*/) const override
     {
         ++reads;
@@ -71,7 +71,7 @@ public:
 
 }  // namespace
 
-// uses-cert: stamp GOLD 35B9-25D8-4688-B954
+// uses-cert: stamp GOLD C7A5-0098-280F-1008
 TEST(CommandDispatcher, GivesATokenExactlyWhenTheTableAllows)
 {
     const CommandDispatcher dispatcher;
@@ -85,7 +85,7 @@ TEST(CommandDispatcher, GivesATokenExactlyWhenTheTableAllows)
     }
 }
 
-// uses-cert: stamp GOLD 4B6B-8A15-6F65-7B40
+// uses-cert: stamp GOLD 1ED3-02E2-1F55-F4A4
 TEST(CommandDispatcher, TheTokenNamesTheChannel)
 {
     const CommandDispatcher dispatcher;
@@ -96,7 +96,7 @@ TEST(CommandDispatcher, TheTokenNamesTheChannel)
               platform::CommandSource::Ble);
 }
 
-// uses-cert: stamp GOLD 5749-B478-7570-0837
+// uses-cert: stamp GOLD DF92-68BD-E231-5FD5
 TEST(CommandDispatcher, AnalogOnOverHttpTurnsOn)
 {
     FakeAnalogControl control;
@@ -109,7 +109,7 @@ TEST(CommandDispatcher, AnalogOnOverHttpTurnsOn)
     EXPECT_EQ(control.offs, 0);
 }
 
-// uses-cert: stamp GOLD 7957-34CE-83E8-6B95
+// uses-cert: stamp GOLD CD49-9C5A-5650-4B00
 TEST(CommandDispatcher, AnalogOffOverBleTurnsOff)
 {
     FakeAnalogControl control;
@@ -123,7 +123,7 @@ TEST(CommandDispatcher, AnalogOffOverBleTurnsOff)
     EXPECT_EQ(control.source, platform::CommandSource::Ble);
 }
 
-// uses-cert: stamp GOLD 5E96-315D-6826-98E1
+// uses-cert: stamp GOLD 9C10-6371-3405-336D
 TEST(CommandDispatcher, AnalogOnOverBleIsDeniedWithNoCall)
 {
     FakeAnalogControl control;
@@ -135,7 +135,7 @@ TEST(CommandDispatcher, AnalogOnOverBleIsDeniedWithNoCall)
     EXPECT_EQ(control.ons + control.offs + control.reads, 0);
 }
 
-// uses-cert: stamp GOLD C42B-C6B2-3E1D-474E
+// uses-cert: stamp GOLD 7BC5-C0D7-D66A-520B
 TEST(CommandDispatcher, AnotherCommandIsABadArgumentWithNoCall)
 {
     FakeAnalogControl control;
@@ -147,7 +147,7 @@ TEST(CommandDispatcher, AnotherCommandIsABadArgumentWithNoCall)
     EXPECT_EQ(control.ons + control.offs + control.reads, 0);
 }
 
-// uses-cert: stamp GOLD E788-9889-95A5-1A2A
+// uses-cert: stamp GOLD 25E4-A76E-DE7A-03C2
 TEST(CommandDispatcher, OnlyAnalogOnPowersTheRealDomain)
 {
     platform_test::FakePowerDomain domain;
@@ -168,7 +168,7 @@ TEST(CommandDispatcher, OnlyAnalogOnPowersTheRealDomain)
 }
 
 // The preference commands reach the preference port, never the domain.
-// uses-cert: stamp GOLD DCD9-AA43-A6E5-E353
+// uses-cert: stamp GOLD 6C3D-B44E-D173-0468
 TEST(CommandDispatcher, AnalogAutoOnOverHttpStoresOn)
 {
     power_test::FakeAnalogPreference preference;
@@ -180,7 +180,7 @@ TEST(CommandDispatcher, AnalogAutoOnOverHttpStoresOn)
     EXPECT_EQ(preference.value, power::AutoPreference::On);
 }
 
-// uses-cert: stamp GOLD BC3C-B5B3-52D9-C272
+// uses-cert: stamp GOLD 6B32-C17F-40D1-29ED
 TEST(CommandDispatcher, AnalogAutoOnOverBleIsDeniedWithNoCall)
 {
     power_test::FakeAnalogPreference preference;
@@ -192,7 +192,7 @@ TEST(CommandDispatcher, AnalogAutoOnOverBleIsDeniedWithNoCall)
     EXPECT_EQ(preference.writes, 0);
 }
 
-// uses-cert: stamp GOLD A1BC-50E7-2EC3-59D6
+// uses-cert: stamp GOLD BBC9-B2BA-3F7A-1704
 TEST(CommandDispatcher, AnalogAutoOffOverBleStoresOff)
 {
     power_test::FakeAnalogPreference preference;
@@ -206,7 +206,7 @@ TEST(CommandDispatcher, AnalogAutoOffOverBleStoresOff)
     EXPECT_EQ(preference.source, platform::CommandSource::Ble);
 }
 
-// uses-cert: stamp GOLD 7743-265F-2768-A7E6
+// uses-cert: stamp GOLD 745A-63D4-CC06-B8A0
 TEST(CommandDispatcher, AnotherCommandNeverTouchesThePreference)
 {
     power_test::FakeAnalogPreference preference;
@@ -218,7 +218,7 @@ TEST(CommandDispatcher, AnotherCommandNeverTouchesThePreference)
     EXPECT_EQ(preference.writes, 0);
 }
 
-// uses-cert: stamp GOLD F20D-5BE8-B961-823B
+// uses-cert: stamp GOLD 9520-329F-A7A2-9874
 TEST(CommandDispatcher, BatteryFittedOverHttpReachesThePreference)
 {
     power_test::FakeBatteryFitment fitment;
@@ -232,7 +232,7 @@ TEST(CommandDispatcher, BatteryFittedOverHttpReachesThePreference)
     EXPECT_EQ(fitment.source, platform::CommandSource::Http);
 }
 
-// uses-cert: stamp GOLD 24D8-8E8C-FD9F-088F
+// uses-cert: stamp GOLD 1760-36EF-D657-8B77
 TEST(CommandDispatcher, BatteryFittedOverBleIsDeniedWithNoCall)
 {
     power_test::FakeBatteryFitment fitment;
@@ -245,7 +245,7 @@ TEST(CommandDispatcher, BatteryFittedOverBleIsDeniedWithNoCall)
     EXPECT_EQ(fitment.writes, 0);
 }
 
-// uses-cert: stamp GOLD 7575-CED6-205F-CB98
+// uses-cert: stamp GOLD 5F39-48EC-DACB-954D
 TEST(CommandDispatcher, AnotherCommandNeverTouchesTheBatteryFitted)
 {
     power_test::FakeBatteryFitment fitment;
@@ -259,7 +259,7 @@ TEST(CommandDispatcher, AnotherCommandNeverTouchesTheBatteryFitted)
 }
 
 // Their token is a person's: never a stored preference or an alarm.
-// uses-cert: stamp GOLD 77E6-80EF-8C63-3C1F
+// uses-cert: stamp GOLD 40B0-A9FD-7D9C-7FA5
 TEST(CommandDispatcher, DspAndBoardCommandsGetAPersonTokenOverHttpOnly)
 {
     const CommandDispatcher dispatcher;
@@ -272,7 +272,7 @@ TEST(CommandDispatcher, DspAndBoardCommandsGetAPersonTokenOverHttpOnly)
 }
 
 // Not a person's command, so the pending boot preset is not cancelled.
-// uses-cert: stamp GOLD 4D1F-48CE-50EE-8104
+// uses-cert: stamp GOLD 1390-E3FC-3C44-2119
 TEST(CommandDispatcher, CutsTheAnalogForTheBatteryOnly)
 {
     const CommandDispatcher dispatcher;
@@ -285,7 +285,7 @@ TEST(CommandDispatcher, CutsTheAnalogForTheBatteryOnly)
 }
 
 // A person who switches off stays off at the next start.
-// uses-cert: stamp GOLD 9487-7A7E-06FD-EED9
+// uses-cert: stamp GOLD AE74-A68B-A2AF-5414
 TEST(CommandDispatcher, APersonsAnalogOffStoresThePreferenceOff)
 {
     power_test::FakeAnalogPreference preference;
@@ -300,7 +300,7 @@ TEST(CommandDispatcher, APersonsAnalogOffStoresThePreferenceOff)
     EXPECT_EQ(preference.writes, 1);
 }
 
-// uses-cert: stamp GOLD 7195-B230-89E6-1099
+// uses-cert: stamp GOLD A803-C39A-7441-5A06
 TEST(CommandDispatcher, AnalogOffWithThePreferenceOffWritesNothing)
 {
     power_test::FakeAnalogPreference preference;
@@ -312,7 +312,7 @@ TEST(CommandDispatcher, AnalogOffWithThePreferenceOffWritesNothing)
     EXPECT_EQ(preference.writes, 0);
 }
 
-// uses-cert: stamp GOLD 4923-E921-0278-D210
+// uses-cert: stamp GOLD 13E0-3FBF-B2C0-AD27
 TEST(CommandDispatcher, OnlyAPersonsOffTouchesThePreference)
 {
     power_test::FakeAnalogPreference preference;

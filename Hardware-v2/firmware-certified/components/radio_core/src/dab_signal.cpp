@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EEA6-F80F-1304-F6BE
+// uses-cert: stamp-file GOLD 776D-6CBF-9AC6-7AC0
 /// @file
 /// Reading of DAB_DIGRAD_STATUS.
 
@@ -13,7 +13,7 @@ namespace {
 
 using Payload = std::span<const std::uint8_t>;
 
-// uses-cert: stamp GOLD F273-1CF6-493B-CB41
+// uses-cert: stamp GOLD 25D6-2497-6AE7-BF1C
 DabLevels levelsOf(Payload payload) noexcept
 {
     return {{static_cast<std::int8_t>(payload[kDigradRssiAt])},
@@ -22,7 +22,7 @@ DabLevels levelsOf(Payload payload) noexcept
             core::Level<core::dB>{payload[kDigradCnrAt]}};
 }
 
-// uses-cert: stamp GOLD 8558-D8CB-C6EB-256C
+// uses-cert: stamp GOLD C33F-F66C-B8F5-24FD
 DabFic ficOf(Payload payload) noexcept
 {
     return {core::Ratio<core::percent>{payload[kDigradFicQualityAt]},
@@ -30,7 +30,7 @@ DabFic ficOf(Payload payload) noexcept
             (payload[kDigradFlagsAt] & kDigradFicErrorBit) != 0};
 }
 
-// uses-cert: stamp GOLD 3D21-DE54-8E5B-4AB6
+// uses-cert: stamp GOLD C27E-2D5B-1281-1C12
 DabLock lockOf(Payload payload) noexcept
 {
     const bool acquired =
@@ -43,7 +43,7 @@ DabLock lockOf(Payload payload) noexcept
 
 }  // namespace
 
-// uses-cert: stamp GOLD B01F-B7BC-57E7-E797
+// uses-cert: stamp GOLD E558-75CF-3333-1BBB
 RadioResult<DabSignal> parseDigradStatus(const SiReply& reply) noexcept
 {
     const Payload payload = reply.payload();

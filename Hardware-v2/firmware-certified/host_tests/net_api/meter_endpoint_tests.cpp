@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DEE8-4F5C-FC22-94EA
+// uses-cert: stamp-file GOLD 6D7F-9AEB-1AA7-89E5
 /// @file
 /// GET /api/audio/levels and /api/dsp/vu.
 #include <gtest/gtest.h>
@@ -27,7 +27,7 @@ constexpr char kVu[] =
     R"("bands":[0.0,-18.2,-12.3,-6.0,-120.0]})";
 
 /// The endpoints over their fakes.
-// uses-cert: stamp GOLD 9CBB-2A8F-A4C1-752D
+// uses-cert: stamp GOLD 2609-5DF2-C033-7BC1
 struct Rig {
     api_test::FakeLevelMeters meters;
     api_test::FakeCommandGate gate;
@@ -36,7 +36,7 @@ struct Rig {
 };
 
 /// Reads the route.
-// uses-cert: stamp GOLD 13B8-E8B2-DBEF-31DB
+// uses-cert: stamp GOLD F663-05A6-E85B-2469
 boot::HttpResponse get(boot::IEndpoint& endpoint)
 {
     return endpoint.handle(requestOf(HttpMethod::Get));
@@ -44,7 +44,7 @@ boot::HttpResponse get(boot::IEndpoint& endpoint)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 6821-EBD5-FCB6-A66B
+// uses-cert: stamp GOLD 0820-12D1-204D-E892
 TEST(LevelsApi, AnswersTheSixLevelsInTheLegacyFormat)
 {
     Rig rig;
@@ -58,7 +58,7 @@ TEST(LevelsApi, AnswersTheSixLevelsInTheLegacyFormat)
     EXPECT_EQ(rig.gate.asked, commands::CommandId::DspRead);
 }
 
-// uses-cert: stamp GOLD D8BA-56E3-13D0-00CA
+// uses-cert: stamp GOLD B02F-B40D-3AC4-105D
 TEST(VuApi, AnswersEveryPairAndTheBandsWithOneDecimal)
 {
     Rig rig;
@@ -68,7 +68,7 @@ TEST(VuApi, AnswersEveryPairAndTheBandsWithOneDecimal)
     EXPECT_EQ(rig.meters.reads, 1);
 }
 
-// uses-cert: stamp GOLD 1C77-48F1-383E-0C04
+// uses-cert: stamp GOLD C110-D800-6EAD-DF8C
 TEST(LevelsApi, AFailedReadIsDspFailed)
 {
     Rig rig;
@@ -80,7 +80,7 @@ TEST(LevelsApi, AFailedReadIsDspFailed)
     EXPECT_EQ(response.body, R"({"status":"error","reason":"dsp_failed"})");
 }
 
-// uses-cert: stamp GOLD 9859-2A29-74D5-1822
+// uses-cert: stamp GOLD 3370-0C33-B555-DBBE
 TEST(VuApi, ADspThatCannotBeReadIsTheLegacyUnavailableBody)
 {
     Rig rig;
@@ -92,7 +92,7 @@ TEST(VuApi, ADspThatCannotBeReadIsTheLegacyUnavailableBody)
     EXPECT_EQ(response.body, R"({"error":"dsp_unavailable"})");
 }
 
-// uses-cert: stamp GOLD A4E2-0D1C-6BA1-EF4B
+// uses-cert: stamp GOLD 15D6-3C0B-86B6-2BDA
 TEST(MeterApi, WithTheAnalogSectionOffBothAnswerAnalogOff)
 {
     Rig rig;
@@ -104,7 +104,7 @@ TEST(MeterApi, WithTheAnalogSectionOffBothAnswerAnalogOff)
                             api::PortFailure::AnalogOff);
 }
 
-// uses-cert: stamp GOLD 2B45-A567-FED4-E3C4
+// uses-cert: stamp GOLD FA3A-E537-96FE-A546
 TEST(MeterApi, ARefusedCommandAndAPostReadNothing)
 {
     Rig rig;

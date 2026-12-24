@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F0F9-CFA5-4ADC-3291
+// uses-cert: stamp-file GOLD 9A58-BEB8-944E-A7E5
 /// @file
 /// Ranged values of the image and path commands. Local to dsp_core, to be
 /// moved to the common typed units of core once they exist.
@@ -13,25 +13,25 @@
 namespace dsp {
 
 /// Balance: -1 all left, 0 centred, +1 all right.
-// uses-cert: stamp GOLD 126C-0E31-8F5E-431E
+// uses-cert: stamp GOLD DBAF-2EC2-646F-F0F6
 class Balance {
 public:
     /// From -1 to +1; else, and for NaN, DspError::BadArgument.
     [[nodiscard]] static std::expected<Balance, DspError> make(double side);
 
     /// The balance.
-    // uses-cert: stamp GOLD 05E7-152B-5FC4-2951
+    // uses-cert: stamp GOLD 7113-9470-D5AA-D836
     [[nodiscard]] double side() const noexcept { return side_; }
 
 private:
-    // uses-cert: stamp GOLD F895-C4DD-79B6-48C3
+    // uses-cert: stamp GOLD FFC6-D805-F44F-EF4B
     explicit Balance(double side) noexcept : side_(side) {}
 
     double side_;
 };
 
 /// Width of the stereo image: 0 mono, 1 as recorded, up to 1.5.
-// uses-cert: stamp GOLD 2127-DD85-BE50-B156
+// uses-cert: stamp GOLD 6F42-3FAC-4AFE-07C1
 class StereoWidth {
 public:
     /// From 0 to 1.5; else, and for NaN, DspError::BadArgument.
@@ -39,18 +39,18 @@ public:
         double factor);
 
     /// The factor.
-    // uses-cert: stamp GOLD 1331-40C3-7621-98D1
+    // uses-cert: stamp GOLD 05B2-6EDA-8EDD-AAEE
     [[nodiscard]] double factor() const noexcept { return factor_; }
 
 private:
-    // uses-cert: stamp GOLD 968B-5551-B6E5-EE30
+    // uses-cert: stamp GOLD C5D2-6D99-2A4A-A6FF
     explicit StereoWidth(double factor) noexcept : factor_(factor) {}
 
     double factor_;
 };
 
 /// Level trim of one input.
-// uses-cert: stamp GOLD CEAC-6769-690F-4845
+// uses-cert: stamp GOLD 827A-D99C-0FCD-2F85
 class TrimGain {
 public:
     /// From -24 to +12 dB; else, and for NaN, DspError::BadArgument.
@@ -58,18 +58,18 @@ public:
         double decibels);
 
     /// dB.
-    // uses-cert: stamp GOLD 04D1-4462-E112-17A1
+    // uses-cert: stamp GOLD E56E-53E9-0324-0869
     [[nodiscard]] double decibels() const noexcept { return decibels_; }
 
 private:
-    // uses-cert: stamp GOLD AF11-7C0F-FAA6-7570
+    // uses-cert: stamp GOLD 24BE-3676-3057-3235
     explicit TrimGain(double decibels) noexcept : decibels_(decibels) {}
 
     double decibels_;
 };
 
 /// How far the programme goes down under the beep.
-// uses-cert: stamp GOLD 3D47-6A2C-965B-872F
+// uses-cert: stamp GOLD 46DB-4039-505A-BF21
 class DuckDepth {
 public:
     /// From -40 to 0 dB; else, and for NaN, DspError::BadArgument.
@@ -77,18 +77,18 @@ public:
         double decibels);
 
     /// dB.
-    // uses-cert: stamp GOLD 1E38-0761-F7DC-8507
+    // uses-cert: stamp GOLD 2670-EC30-7B7E-800A
     [[nodiscard]] double decibels() const noexcept { return decibels_; }
 
 private:
-    // uses-cert: stamp GOLD 826A-D121-6C73-24A1
+    // uses-cert: stamp GOLD BA5B-7B94-99E0-165D
     explicit DuckDepth(double decibels) noexcept : decibels_(decibels) {}
 
     double decibels_;
 };
 
 /// Delay of the TOSLINK output.
-// uses-cert: stamp GOLD 633C-C68A-BD11-481F
+// uses-cert: stamp GOLD 3FD2-3E85-1EAD-89E8
 class ToslinkDelay {
 public:
     /// From 0 to 150 ms; else DspError::BadArgument.
@@ -99,7 +99,7 @@ public:
     [[nodiscard]] std::int32_t samples() const noexcept;
 
 private:
-    // uses-cert: stamp GOLD 97CB-128E-F92D-8528
+    // uses-cert: stamp GOLD 70B3-30F1-B6C6-A54F
     explicit ToslinkDelay(std::chrono::milliseconds time) noexcept
         : time_(time) {}
 

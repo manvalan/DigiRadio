@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4913-A919-C676-506A
+// uses-cert: stamp-file GOLD 5752-558B-7D16-4F8C
 /// @file
 /// The compressor curve as part of the DSP start-up.
 #pragma once
@@ -15,11 +15,11 @@ namespace dsp {
 
 /// Loads the v1 curve into the downloaded program, whose own tables are flat,
 /// and reads it back. It touches no mute and no volume.
-// uses-cert: stamp GOLD 6103-8A7C-B7AC-E7AE
+// uses-cert: stamp GOLD FEF3-3614-2CA9-C336
 class CompressorSetup final : public IProgramSetup {
 public:
     /// The bus and the delay must outlive this object.
-    // uses-cert: stamp GOLD 8E63-B038-8CAE-B775
+    // uses-cert: stamp GOLD 91F0-E465-6DB3-5015
     CompressorSetup(IAdauBus& bus, IDspDelay& delay) noexcept
         : bus_(bus), writer_(bus, delay) {}
 

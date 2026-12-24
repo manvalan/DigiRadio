@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 82DF-533D-DADE-2CAA
+// uses-cert: stamp-file GOLD 49CF-B387-63C8-CFA8
 /// @file
 /// Host tests of the pending restart read from the boot control.
 
@@ -11,7 +11,7 @@
 namespace {
 
 /// The answer of the adapter with the control in the given state.
-// uses-cert: stamp GOLD C816-EBC0-3BFA-C339
+// uses-cert: stamp GOLD 10F6-1BC4-8FE1-B63F
 boot::RestartPending pendingIn(boot::RestartState state)
 {
     fakes::CallLog calls;
@@ -23,20 +23,20 @@ boot::RestartPending pendingIn(boot::RestartState state)
 
 }  // namespace
 
-// uses-cert: stamp GOLD C5D1-E670-3E42-31A5
+// uses-cert: stamp GOLD F3C5-4F13-E289-7EFF
 TEST(BootRestartPendingTest, IdleIsNotPending)
 {
     EXPECT_EQ(pendingIn(boot::RestartState::Idle), boot::RestartPending::No);
 }
 
-// uses-cert: stamp GOLD 263D-85E7-A6E8-4D5F
+// uses-cert: stamp GOLD FE48-67F3-DFF5-079D
 TEST(BootRestartPendingTest, AScheduledRestartIsPending)
 {
     EXPECT_EQ(pendingIn(boot::RestartState::Scheduled),
               boot::RestartPending::Yes);
 }
 
-// uses-cert: stamp GOLD 890A-CA6C-0A19-E03A
+// uses-cert: stamp GOLD A796-27AC-4C65-2585
 TEST(BootRestartPendingTest, AnImmediateRestartIsPending)
 {
     EXPECT_EQ(pendingIn(boot::RestartState::Immediate),
@@ -44,7 +44,7 @@ TEST(BootRestartPendingTest, AnImmediateRestartIsPending)
 }
 
 /// The view is read at every call, not copied at construction.
-// uses-cert: stamp GOLD 9EE0-1B92-EA8A-BC89
+// uses-cert: stamp GOLD 4427-E114-E3A8-165D
 TEST(BootRestartPendingTest, ARestartAskedLaterIsSeen)
 {
     fakes::CallLog calls;

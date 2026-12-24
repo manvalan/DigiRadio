@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8B6E-6511-722B-811C
+// uses-cert: stamp-file GOLD B57D-E978-C6AD-3A78
 /// @file
 /// Interface of the transmit power of the Wi-Fi radio.
 #pragma once
@@ -9,7 +9,7 @@ namespace power {
 
 /// The two transmit powers the firmware uses. The adapter over ESP-IDF
 /// implements it in a shell component.
-// uses-cert: stamp GOLD B4DE-B0CA-D2D3-120B
+// uses-cert: stamp GOLD D180-7EBC-7F07-360A
 class IRadioPower {
 public:
     /// Lets the concrete radio release its resources.

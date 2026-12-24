@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6494-B794-9874-8413
+// uses-cert: stamp-file GOLD 4CEE-3195-B807-E005
 /// @file
 /// Values used by the tests of the composition of the services.
 #pragma once

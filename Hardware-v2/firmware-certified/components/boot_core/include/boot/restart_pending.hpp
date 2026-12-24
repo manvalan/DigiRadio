@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 032A-D716-7FB6-0FF6
+// uses-cert: stamp-file GOLD 0E6E-CF08-BBA6-65CA
 /// @file
 /// Read-only view of whether the board is about to reboot.
 #pragma once
@@ -16,7 +16,7 @@ enum class RestartPending : std::uint8_t {
 };
 
 /// What whoever starts something asks first.
-// uses-cert: stamp GOLD 03EC-0628-A6F6-894F
+// uses-cert: stamp GOLD A821-8735-E365-A74A
 class IRestartPending {
 public:
     /// Lets the concrete view release its resources.

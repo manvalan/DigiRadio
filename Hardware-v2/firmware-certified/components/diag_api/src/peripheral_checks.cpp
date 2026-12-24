@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F74A-A429-855B-6B6E
+// uses-cert: stamp-file GOLD F635-25E0-FA55-D42B
 /// @file
 /// Translation of the registry readings into the views of the API.
 
@@ -13,7 +13,7 @@ namespace diag {
 namespace {
 
 /// The API word for an outcome.
-// uses-cert: stamp GOLD 85ED-CE2E-2DCD-68CA
+// uses-cert: stamp GOLD 2A29-D825-4938-810B
 api::CheckOutcome apiOutcomeOf(Outcome outcome) noexcept
 {
     switch (outcome) {
@@ -29,7 +29,7 @@ api::CheckOutcome apiOutcomeOf(Outcome outcome) noexcept
 
 /// The view of one reading. The detail stops at its first NUL, or at the
 /// end of the buffer when a check left it unterminated.
-// uses-cert: stamp GOLD 9A0A-7CAD-040A-0E8E
+// uses-cert: stamp GOLD 5F1A-20F4-1A67-F6F8
 api::DiagCheck viewOf(PeripheralCheck check, const Reading& reading)
 {
     const auto end = std::ranges::find(reading.detail, '\0');
@@ -40,7 +40,7 @@ api::DiagCheck viewOf(PeripheralCheck check, const Reading& reading)
 }
 
 /// The extra view that says a registration was refused.
-// uses-cert: stamp GOLD BAEA-5854-FD67-6151
+// uses-cert: stamp GOLD 54B4-3635-785B-B3B3
 api::DiagCheck registryErrorView()
 {
     return api::DiagCheck{.name = kRegistryName,
@@ -50,7 +50,7 @@ api::DiagCheck registryErrorView()
 
 }  // namespace
 
-// uses-cert: stamp GOLD C89C-E5C9-2720-90E1
+// uses-cert: stamp GOLD 8577-02E2-AC10-9443
 std::vector<api::DiagCheck> peripheralChecks(const DiagRegistry& registry)
 {
     std::vector<api::DiagCheck> views;

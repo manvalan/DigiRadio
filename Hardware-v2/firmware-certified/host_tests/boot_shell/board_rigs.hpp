@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DD79-7828-FE57-EAF3
+// uses-cert: stamp-file GOLD 51DD-3882-2E63-8E3C
 /// @file
 /// Groups of fakes and real boot-shell classes that the host tests of the
 /// board wire together. Each group keeps its members in dependency order.
@@ -27,7 +27,7 @@
 namespace boot_shell_test {
 
 /// The fake endpoints behind the routes that are not the upload.
-// uses-cert: stamp GOLD B8D1-0E2C-192F-4996
+// uses-cert: stamp GOLD EC7A-20CB-2BF7-216C
 struct RouteFakes {
     /// Answers the health route.
     FakeEndpoint health;
@@ -41,7 +41,7 @@ struct RouteFakes {
 
 /// Server side of the board: the HTTP server with its three routes, over the
 /// OTA seam and the slot table of the fixture.
-// uses-cert: stamp GOLD 9687-61B0-2309-FCA8
+// uses-cert: stamp GOLD 8AFE-2999-DDCC-75E0
 class ServerRig {
 public:
     /// Builds the upload path over the given OTA seam and slot table.
@@ -64,7 +64,7 @@ public:
 };
 
 /// Reset history and guard, with the call log every fake writes to.
-// uses-cert: stamp GOLD 5BD4-1ADC-06C6-4B23
+// uses-cert: stamp GOLD 0A87-F162-B21E-5960
 class RecordRig {
 public:
     /// Builds the guard over the history, which writes to the shared log.
@@ -83,7 +83,7 @@ public:
 };
 
 /// Board runtime: the storage, the link, the clock and the heartbeats.
-// uses-cert: stamp GOLD 781C-4C7C-52CE-6993
+// uses-cert: stamp GOLD E2B1-D93F-1981-4FBC
 class RuntimeRig {
 public:
     /// Builds an empty runtime: no link, no time passed, no task beating.
@@ -100,7 +100,7 @@ public:
 };
 
 /// What the application rig is wired to, passed as one object.
-// uses-cert: stamp GOLD D26C-4E3A-1EC1-21DA
+// uses-cert: stamp GOLD 10F8-8087-693A-16E9
 struct AppWiring {
     /// Records of the board: the guard and the shared call log.
     RecordRig& records;
@@ -113,7 +113,7 @@ struct AppWiring {
 };
 
 /// Fakes of the network start, writing to the shared call log.
-// uses-cert: stamp GOLD A174-B16D-246D-5D06
+// uses-cert: stamp GOLD 21CF-06A1-C378-C9E3
 struct NetworkRig {
     /// Builds the fakes over the log.
     explicit NetworkRig(fakes::CallLog& log);
@@ -136,7 +136,7 @@ struct NetworkRig {
 
 /// Application over the rigs: the services of the boot path, with fake
 /// button, delay, credentials, station and listener on the shared log.
-// uses-cert: stamp GOLD 286B-0B46-C50B-26B9
+// uses-cert: stamp GOLD 3B26-CC1C-CBB1-5D11
 class AppRig {
 public:
     /// Builds the application over the wiring it is given.

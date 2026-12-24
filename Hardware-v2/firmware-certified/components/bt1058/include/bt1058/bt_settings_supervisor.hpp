@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F8A7-1456-C199-5B0B
+// uses-cert: stamp-file GOLD 8826-7013-2AA6-50F2
 /// @file
 /// The reconciliation of the settings of the BT1058, with its waits.
 #pragma once
@@ -21,7 +21,7 @@ namespace bt1058 {
 /// restart may take, and the growing pauses before trying again after no
 /// answer. A refusal or a setting that does not persist is final until
 /// begin() or newPowerUp().
-// uses-cert: stamp GOLD C0A0-E8C4-D64F-7937
+// uses-cert: stamp GOLD 2426-17DC-009A-1222
 class BtSettingsSupervisor {
 public:
     /// Starts a pass over the settings; see BtSettingsReconciler::begin().

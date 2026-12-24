@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7A3B-4620-CB97-3999
+// uses-cert: stamp-file GOLD 58EA-4606-4D90-72FC
 /// @file
 /// The address of the version route, read from the Wi-Fi station.
 #pragma once
@@ -9,11 +9,11 @@
 namespace boot_shell {
 
 /// Turns the dotted text of the station into an address.
-// uses-cert: stamp GOLD 4258-789A-4E8E-0E08
+// uses-cert: stamp GOLD EE56-49FC-CE8A-F294
 class WifiStationAddress final : public api::IStationAddress {
 public:
     /// Reads the station, which must outlive the adapter.
-    // uses-cert: stamp GOLD DBC6-0834-63D4-8E3F
+    // uses-cert: stamp GOLD B832-2948-F240-F586
     explicit WifiStationAddress(const boot::IWifi& station) noexcept
         : station_(station)
     {

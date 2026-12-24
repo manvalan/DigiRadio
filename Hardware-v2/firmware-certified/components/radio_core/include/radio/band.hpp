@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B4B8-090C-62D0-94A5
+// uses-cert: stamp-file GOLD EBBB-5DF7-010A-C57E
 /// @file
 /// The two bands of the tuner, each with its own application image.
 #pragma once

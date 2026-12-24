@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AA9C-4931-98B6-CE79
+// uses-cert: stamp-file GOLD CC13-8E84-B5CA-AB3F
 /// @file
 /// The peripheral checks of the diagnostics that this image composes.
 #pragma once

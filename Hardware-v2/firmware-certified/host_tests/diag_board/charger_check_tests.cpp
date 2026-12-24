@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6302-D8BA-DDC8-5A3A
+// uses-cert: stamp-file GOLD 872E-DA3D-A526-6793
 /// @file
 /// Host tests of the check of the charger.
 
@@ -30,7 +30,7 @@ constexpr core::Instant<core::ms> kStart{diag_test::kFirstReadAt};
 constexpr auto kKnown = power::ChargerIdentity::Confirmed;
 
 /// A status read with the given latched and present faults.
-// uses-cert: stamp GOLD AF3D-38BF-9FFA-DC34
+// uses-cert: stamp GOLD 8D4B-FB70-3DAC-AA56
 power::ChargerStatus withFaults(std::uint8_t latched, std::uint8_t present)
 {
     return {power::ChargePhase::NotCharging,
@@ -40,7 +40,7 @@ power::ChargerStatus withFaults(std::uint8_t latched, std::uint8_t present)
 }
 
 /// Tells the check that the safe configuration worked.
-// uses-cert: stamp GOLD 53F8-8BD0-7B06-8752
+// uses-cert: stamp GOLD 1611-EAB1-59C3-3A90
 void configure(ChargerCheck& check)
 {
     check.onSafeConfig(power::StartupReport{}, kKnown, kStart);
@@ -48,14 +48,14 @@ void configure(ChargerCheck& check)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 19BF-7C43-0ACA-102D
+// uses-cert: stamp GOLD 995E-A50E-1289-0664
 TEST(ChargerCheck, IsNotReadBeforeAnything)
 {
     const ChargerCheck check{BatteryFitted::No};
     expectReading(check, Outcome::NotRun, "not_read");
 }
 
-// uses-cert: stamp GOLD 0F62-0427-6131-27C1
+// uses-cert: stamp GOLD 6EC9-3358-BBE5-014E
 TEST(ChargerCheck, ConfiguredButNeverReadIsNotRead)
 {
     ChargerCheck check{BatteryFitted::No};
@@ -63,7 +63,7 @@ TEST(ChargerCheck, ConfiguredButNeverReadIsNotRead)
     expectReading(check, Outcome::NotRun, "not_read");
 }
 
-// uses-cert: stamp GOLD 0DE1-9F59-0684-7159
+// uses-cert: stamp GOLD C2A3-7A78-FE64-7101
 TEST(ChargerCheck, ACleanStatusWithoutAConfigurationIsNotAPass)
 {
     ChargerCheck check{BatteryFitted::No};
@@ -73,7 +73,7 @@ TEST(ChargerCheck, ACleanStatusWithoutAConfigurationIsNotAPass)
     expectReading(check, Outcome::NotRun, "not_read");
 }
 
-// uses-cert: stamp GOLD C91A-C082-6ED8-93E8
+// uses-cert: stamp GOLD 2480-124F-9360-D16B
 TEST(ChargerCheck, PassesWhenConfiguredAndReadClean)
 {
     ChargerCheck check{BatteryFitted::Yes};
@@ -84,7 +84,7 @@ TEST(ChargerCheck, PassesWhenConfiguredAndReadClean)
     EXPECT_EQ(check.read().takenAtMs, diag_test::kLaterReadMs);
 }
 
-// uses-cert: stamp GOLD 5C44-3564-5017-8C4D
+// uses-cert: stamp GOLD 31A3-4CEE-BAA5-504D
 TEST(ChargerCheck, FailsWithTheErrorOfTheConfiguration)
 {
     const std::pair<PlatformError, std::string_view> cases[] = {
@@ -109,7 +109,7 @@ TEST(ChargerCheck, FailsWithTheErrorOfTheConfiguration)
     }
 }
 
-// uses-cert: stamp GOLD 9130-1F29-6394-C60D
+// uses-cert: stamp GOLD B1F7-9F9D-463F-6D15
 TEST(ChargerCheck, AFailedConfigurationOutlivesACleanStatus)
 {
     ChargerCheck check{BatteryFitted::No};
@@ -119,7 +119,7 @@ TEST(ChargerCheck, AFailedConfigurationOutlivesACleanStatus)
     expectReading(check, Outcome::Failed, "safe_config_nack");
 }
 
-// uses-cert: stamp GOLD 7B18-9A1C-5B99-672B
+// uses-cert: stamp GOLD 2E89-2C30-E4CA-9311
 TEST(ChargerCheck, FailsWithTheErrorOfTheStatus)
 {
     const std::pair<PlatformError, std::string_view> cases[] = {
@@ -136,7 +136,7 @@ TEST(ChargerCheck, FailsWithTheErrorOfTheStatus)
     }
 }
 
-// uses-cert: stamp GOLD 75C4-BD03-EC92-9629
+// uses-cert: stamp GOLD 0F42-7B9F-4DE0-6794
 TEST(ChargerCheck, FailsOnAPresentFaultWithItsByte)
 {
     ChargerCheck check{BatteryFitted::No};
@@ -146,7 +146,7 @@ TEST(ChargerCheck, FailsOnAPresentFaultWithItsByte)
     expectReading(check, Outcome::Failed, "fault_0xC0");
 }
 
-// uses-cert: stamp GOLD 9C41-8929-9454-61D5
+// uses-cert: stamp GOLD CD44-3A66-EA3E-673B
 TEST(ChargerCheck, IgnoresTheBatteryFaultsWithoutABattery)
 {
     for (const auto faults : {diag_test::kBatteryFaultOnly,
@@ -158,7 +158,7 @@ TEST(ChargerCheck, IgnoresTheBatteryFaultsWithoutABattery)
     }
 }
 
-// uses-cert: stamp GOLD E526-E00E-AD32-A6C1
+// uses-cert: stamp GOLD CDE0-AD0A-A34D-46BF
 TEST(ChargerCheck, FailsOnABatteryFaultWithABattery)
 {
     ChargerCheck check{BatteryFitted::Yes};
@@ -168,7 +168,7 @@ TEST(ChargerCheck, FailsOnABatteryFaultWithABattery)
     expectReading(check, Outcome::Failed, "fault_0x08");
 }
 
-// uses-cert: stamp GOLD 9BC0-FB67-E604-F3D3
+// uses-cert: stamp GOLD 63D9-7036-4DDF-5285
 TEST(ChargerCheck, ReportsTheWholeByteWhenAnotherFaultRemains)
 {
     ChargerCheck check{BatteryFitted::No};
@@ -178,7 +178,7 @@ TEST(ChargerCheck, ReportsTheWholeByteWhenAnotherFaultRemains)
     expectReading(check, Outcome::Failed, "fault_0x18");
 }
 
-// uses-cert: stamp GOLD B552-D30A-5335-2CB1
+// uses-cert: stamp GOLD 8C94-2A5A-A679-24B6
 TEST(ChargerObservers, GivesTheChargerAndTheBatteryTheSameReading)
 {
     ChargerCheck charger{BatteryFitted::Yes};

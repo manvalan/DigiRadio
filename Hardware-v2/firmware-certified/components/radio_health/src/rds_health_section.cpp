@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8E7E-EBD4-862D-7E93
+// uses-cert: stamp-file GOLD 8E19-7CBC-4D34-BA0D
 /// @file
 /// The "rds" section.
 
@@ -10,19 +10,19 @@
 
 namespace radio_health {
 
-// uses-cert: stamp GOLD EBB6-7807-2A9A-CB8E
+// uses-cert: stamp GOLD 0BEF-7907-9EFE-9DFC
 RdsHealthSection::RdsHealthSection(const radio::IRdsSource& rds) noexcept
     : rds_(rds)
 {
 }
 
-// uses-cert: stamp GOLD 3D5B-0388-2756-DD67
+// uses-cert: stamp GOLD 49A2-9EE7-88CA-1D6D
 boot::SectionName RdsHealthSection::name() const
 {
     return boot::SectionName::fixed(kRdsSectionName);
 }
 
-// uses-cert: stamp GOLD 3FFB-7BAF-6EF9-C9D6
+// uses-cert: stamp GOLD E9E1-E441-2635-D8B7
 std::optional<boot::SectionValue> RdsHealthSection::renderValue() const
 {
     const radio::RdsStats counted = rds_.reception();

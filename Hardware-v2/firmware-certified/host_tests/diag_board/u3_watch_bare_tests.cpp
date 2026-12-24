@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1601-B58E-CCB0-DEE3
+// uses-cert: stamp-file GOLD F9FE-EA38-2BA3-C7BC
 /// @file
 /// Host tests of the watch of U3 in an image without a filesystem.
 
@@ -18,14 +18,14 @@ using u3_watch_test::FakeIdentity;
 using u3_watch_test::goodLook;
 
 /// The watch alone over its check and its chip.
-// uses-cert: stamp GOLD 77ED-0852-C9F1-E7E5
+// uses-cert: stamp GOLD 64E0-7287-416F-0156
 struct BareRig {
     diag::FlashU3Check flash;
     FakeIdentity identity;
     diag::U3Watch watch{flash, identity};
 };
 
-// uses-cert: stamp GOLD 615E-AAE3-07E3-7A73
+// uses-cert: stamp GOLD C56E-CD71-32A7-1F95
 TEST(U3WatchWithoutVolume, ReadsTheIdEveryPeriod)
 {
     BareRig rig;
@@ -38,7 +38,7 @@ TEST(U3WatchWithoutVolume, ReadsTheIdEveryPeriod)
     EXPECT_EQ(rig.flash.read().takenAtMs, diag_test::kAtRefreshMs);
 }
 
-// uses-cert: stamp GOLD 2719-E2B5-7D58-89A0
+// uses-cert: stamp GOLD B5C2-345B-A57C-B3C5
 TEST(U3WatchWithoutVolume, FailsWhenTheReadFails)
 {
     BareRig rig;
@@ -48,7 +48,7 @@ TEST(U3WatchWithoutVolume, FailsWhenTheReadFails)
     EXPECT_EQ(rig.flash.read().outcome, Outcome::Failed);
 }
 
-// uses-cert: stamp GOLD 9F86-A224-1C02-9249
+// uses-cert: stamp GOLD 11BE-78A5-70C6-4EE5
 TEST(U3WatchWithoutVolume, NeverReadsAfterAFailedBootLook)
 {
     BareRig rig;

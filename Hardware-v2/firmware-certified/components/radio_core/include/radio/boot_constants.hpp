@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 101F-7191-A76E-05CF
+// uses-cert: stamp-file GOLD 36E4-9959-9BB9-B08F
 /// @file
 /// Waits and reply layout of the boot of the Si4684 (AN649 and the legacy
 /// driver). Nothing else in the boot code holds a number.

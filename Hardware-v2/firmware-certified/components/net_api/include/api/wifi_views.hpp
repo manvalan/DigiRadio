@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5414-C8C5-DD02-B715
+// uses-cert: stamp-file GOLD BE10-151E-B860-97CC
 /// @file
 /// The networks a scan reports.
 #pragma once
@@ -28,7 +28,7 @@ enum class WifiSecurity : std::uint8_t {
 };
 
 /// Channels a network can be seen on.
-// uses-cert: stamp GOLD BA29-D3D5-ECC2-FA43
+// uses-cert: stamp GOLD 528E-E62E-B6BE-140E
 struct WifiChannelRange {
     /// The first channel.
     static constexpr std::uint8_t kMin = 1;
@@ -40,7 +40,7 @@ struct WifiChannelRange {
 using WifiChannel = core::Bounded<std::uint8_t, WifiChannelRange>;
 
 /// One network seen.
-// uses-cert: stamp GOLD 2C49-E288-B141-467B
+// uses-cert: stamp GOLD DCA8-189B-8CC0-0274
 struct WifiNetworkView {
     /// Name of the network.
     std::string ssid;
@@ -53,7 +53,7 @@ struct WifiNetworkView {
 };
 
 /// What a scan found.
-// uses-cert: stamp GOLD 4B6B-15DF-8B69-633F
+// uses-cert: stamp GOLD F8B9-F866-8F5F-BCA2
 struct WifiScanReport {
     /// The networks, one per name, strongest first, hidden ones left out.
     std::vector<WifiNetworkView> networks;

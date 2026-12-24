@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1372-FEE3-C98E-ECD3
+// uses-cert: stamp-file GOLD 4F59-DE5C-233B-E6A2
 /// @file
 /// The audio controls on a fake chip, shared by their host tests.
 #pragma once
@@ -15,7 +15,7 @@
 namespace dsp::test {
 
 /// The controls on fake ports, on a chip with the export volume.
-// uses-cert: stamp GOLD 4A8C-AC6F-5521-8BA6
+// uses-cert: stamp GOLD 6C24-CE44-B040-B644
 struct AudioBench {
     /// Shared call log.
     dsp::fakes::CallLog log;
@@ -29,11 +29,11 @@ struct AudioBench {
     dsp::AudioControls controls{{bus, delay, run}};
 
     /// Loads both volume cells with the export default.
-    // uses-cert: stamp GOLD ADC8-FE5B-C16E-E7B0
+    // uses-cert: stamp GOLD 2C86-C0FA-3C67-5EAD
     AudioBench() { chipHolds(dsp::test::kStartWord, dsp::test::kStartWord); }
 
     /// Puts words in the two master volume cells of the chip.
-    // uses-cert: stamp GOLD 5A72-0D62-85B9-3DD5
+    // uses-cert: stamp GOLD A39B-E347-C234-5365
     void chipHolds(std::int32_t left, std::int32_t right)
     {
         preload(dsp::test::kMasterVolLeftCell, left);
@@ -41,7 +41,7 @@ struct AudioBench {
     }
 
     /// Puts one word in a cell.
-    // uses-cert: stamp GOLD ACCB-9ED5-2BE8-C3A8
+    // uses-cert: stamp GOLD 838F-6861-23C4-74E4
     void preload(std::uint16_t cell, std::int32_t word)
     {
         const auto bytes = dsp::cellBytes(word);
@@ -50,14 +50,14 @@ struct AudioBench {
 };
 
 /// Every cell load of the bench, as (cell, word).
-// uses-cert: stamp GOLD 1D6A-AFC4-C3D1-95A2
+// uses-cert: stamp GOLD 85B3-B6E4-4DB7-84E6
 inline std::vector<Loaded> loads(const AudioBench& bench)
 {
     return dsp::test::loadedCells(bench.bus);
 }
 
 /// The loads that mute or unmute both source cells with a word.
-// uses-cert: stamp GOLD C623-945A-C47E-F3F7
+// uses-cert: stamp GOLD 13ED-D36F-3D77-6E7E
 inline std::vector<Loaded> sourceMute(std::int32_t word)
 {
     return {{dsp::test::kSourceMuteLeftCell, word},

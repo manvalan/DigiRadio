@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 911E-A2A2-1D01-63F9
+// uses-cert: stamp-file GOLD 30A5-060F-536C-B7F1
 /// @file
 /// Reading the factory identifier of a memory chip.
 #pragma once
@@ -20,7 +20,7 @@ enum class IdError : std::uint8_t {
 };
 
 /// The identifier held by the bytes, unless the read is blank.
-// uses-cert: stamp GOLD 522E-46D0-3F39-274C
+// uses-cert: stamp GOLD 58E0-F8BD-0F53-F2F5
 [[nodiscard]] constexpr std::expected<Eui64, IdError> parseEui64(
     const std::array<std::uint8_t, kEui64Length> &raw) noexcept
 {

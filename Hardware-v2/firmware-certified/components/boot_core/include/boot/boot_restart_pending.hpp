@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EBEF-05AD-B9FB-0A49
+// uses-cert: stamp-file GOLD 814C-A399-BB05-2D7F
 /// @file
 /// The pending restart as the boot control knows it.
 #pragma once
@@ -10,7 +10,7 @@ namespace boot {
 
 /// Answers from restartState(): every restart the board asks for goes
 /// through it, whether recovery, update or rejected image.
-// uses-cert: stamp GOLD EDC5-4E0A-C5D6-69C3
+// uses-cert: stamp GOLD F4EE-8BC2-C5C2-C323
 class BootRestartPending final : public IRestartPending {
 public:
     /// The control must outlive this.

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D995-058C-DB84-761E
+// uses-cert: stamp-file GOLD CF55-3E31-E812-A6F5
 /// @file
 /// Registers and scales of the MAX17048 fuel gauge, from the Analog Devices
 /// MAX17048/MAX17049 datasheet. This file holds values only, so that every
@@ -13,7 +13,7 @@
 namespace power {
 
 /// The MAX17048 as the owner of its registers.
-// uses-cert: stamp GOLD 704F-2F34-2DF2-B9A0
+// uses-cert: stamp GOLD 80BF-6B2D-8D18-9446
 struct Max17048Chip {
     /// Width of a register address.
     using RegisterRep = std::uint8_t;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 1154-EFE8-6078-A1C3
+// uses-cert: stamp-file GOLD 65AF-A698-88CB-5B36
 /// @file
 /// POST /api/tuner/tune, /api/tuner/play and /api/tuner/seek.
 
@@ -27,14 +27,14 @@ constexpr const char *kPlayBody = R"({"service_id":42,"component_id":7})";
 constexpr const char *kSeekBody = R"({"direction":"down"})";
 
 /// An endpoint and a body it accepts.
-// uses-cert: stamp GOLD 8A93-90C1-1FE5-440E
+// uses-cert: stamp GOLD 3206-D9FC-AD40-7A04
 struct Post {
     boot::IEndpoint *endpoint;
     const char *body;
 };
 
 /// The fakes and the three endpoints over them.
-// uses-cert: stamp GOLD 534A-B577-2F95-5D6D
+// uses-cert: stamp GOLD 8598-E4AE-FEB4-CE96
 class TunerCommandEndpointTest : public ::testing::Test {
 protected:
     api_test::FakeTunerControl tuner;
@@ -46,7 +46,7 @@ protected:
     api_test::LongAsEndpoint seek{longSeek};
 
     /// Every endpoint with a body it accepts.
-    // uses-cert: stamp GOLD 86AC-7C3C-02F2-A018
+    // uses-cert: stamp GOLD 4A41-6916-7000-47CC
     auto posts()
     {
         return std::to_array<Post>(
@@ -54,7 +54,7 @@ protected:
     }
 
     /// The reason answered to a body.
-    // uses-cert: stamp GOLD 0FEC-6B54-D407-586C
+    // uses-cert: stamp GOLD 5523-3062-9382-4329
     void expectRefused(boot::IEndpoint &endpoint, const char *body,
                        const std::string &reason)
     {
@@ -69,7 +69,7 @@ protected:
 };
 
 /// Tune passes the request on and answers the state after it.
-// uses-cert: stamp GOLD D340-6BDF-3C60-50DE
+// uses-cert: stamp GOLD 4B87-6211-A1D7-6600
 TEST_F(TunerCommandEndpointTest, TuneAnswersTheStatus)
 {
     tuner.view.booted = true;
@@ -86,7 +86,7 @@ TEST_F(TunerCommandEndpointTest, TuneAnswersTheStatus)
 }
 
 /// Play passes the identifiers on and answers "playing".
-// uses-cert: stamp GOLD CC4C-7E33-DCFA-2DB8
+// uses-cert: stamp GOLD C3A9-6B43-B195-A4DC
 TEST_F(TunerCommandEndpointTest, PlayAnswersPlaying)
 {
     const auto response =
@@ -101,7 +101,7 @@ TEST_F(TunerCommandEndpointTest, PlayAnswersPlaying)
 }
 
 /// Seek passes the direction on and answers the frequency reached.
-// uses-cert: stamp GOLD E71E-1033-316B-16C8
+// uses-cert: stamp GOLD F9B9-B1F3-1DE8-4B7A
 TEST_F(TunerCommandEndpointTest, SeekAnswersTheFrequency)
 {
     tuner.sought = core::Frequency<core::kHz>{api_test::kFmKhz};
@@ -118,7 +118,7 @@ TEST_F(TunerCommandEndpointTest, SeekAnswersTheFrequency)
 }
 
 /// No station by the deadline is 409 tune_failed, as the legacy firmware.
-// uses-cert: stamp GOLD 4C15-23E3-54B2-6E66
+// uses-cert: stamp GOLD F551-3427-140A-5C20
 TEST_F(TunerCommandEndpointTest, ASeekPastItsDeadlineIsTuneFailed)
 {
     tuner.failure = api::PortFailure::TuneFailed;
@@ -132,7 +132,7 @@ TEST_F(TunerCommandEndpointTest, ASeekPastItsDeadlineIsTuneFailed)
 }
 
 /// A refused seek is answered at once, without the tuner.
-// uses-cert: stamp GOLD 4452-8950-5C6E-758C
+// uses-cert: stamp GOLD B98C-19D0-7A13-F626
 TEST_F(TunerCommandEndpointTest, ARefusedSeekIsStoppedBeforeTheWorker)
 {
     const auto refused =
@@ -145,7 +145,7 @@ TEST_F(TunerCommandEndpointTest, ARefusedSeekIsStoppedBeforeTheWorker)
 }
 
 /// Bad bodies are refused with the legacy tokens, without a command.
-// uses-cert: stamp GOLD 483A-6A75-3C88-D198
+// uses-cert: stamp GOLD 3996-CBDA-4090-E83B
 TEST_F(TunerCommandEndpointTest, BadBodiesAreRefused)
 {
     expectRefused(tune, "", "invalid_json");
@@ -158,7 +158,7 @@ TEST_F(TunerCommandEndpointTest, BadBodiesAreRefused)
 }
 
 /// Every failure of the port has its row, for the three commands.
-// uses-cert: stamp GOLD B932-329F-D80C-BC9A
+// uses-cert: stamp GOLD 0807-B501-3061-C6E4
 TEST_F(TunerCommandEndpointTest, EveryPortFailureIsAnswered)
 {
     for (const api::PortFailure failure : api_test::kAllFailures) {
@@ -172,7 +172,7 @@ TEST_F(TunerCommandEndpointTest, EveryPortFailureIsAnswered)
 }
 
 /// Only POST is served.
-// uses-cert: stamp GOLD 4B30-9C53-137A-1CAE
+// uses-cert: stamp GOLD C8ED-D28C-668D-0C9B
 TEST_F(TunerCommandEndpointTest, OtherMethodsAreNotServed)
 {
     for (const auto &[endpoint, body] : posts()) {
@@ -183,7 +183,7 @@ TEST_F(TunerCommandEndpointTest, OtherMethodsAreNotServed)
 }
 
 /// A refused command never reaches the port.
-// uses-cert: stamp GOLD F6F3-A521-847F-D675
+// uses-cert: stamp GOLD 19A9-E2F1-9DBE-A986
 TEST_F(TunerCommandEndpointTest, DeniedCommandDoesNotReachThePort)
 {
     gate.answer = commands::Verdict::Denied;
@@ -199,7 +199,7 @@ TEST_F(TunerCommandEndpointTest, DeniedCommandDoesNotReachThePort)
 constexpr const char *kStartingBody = R"({"status":"starting"})";
 
 /// With the analog side off, a tune powers it on and keeps the frequency.
-// uses-cert: stamp GOLD 5217-04BE-ACBB-1DB0
+// uses-cert: stamp GOLD E2D6-8E4C-63E5-BA1F
 TEST_F(TunerCommandEndpointTest, ATuneWithTheAnalogOffAnswersStarting)
 {
     listen.start.answer = api::ListenStart::Starting;
@@ -217,7 +217,7 @@ TEST_F(TunerCommandEndpointTest, ATuneWithTheAnalogOffAnswersStarting)
 }
 
 /// A DAB tune keeps the ensemble, without a service.
-// uses-cert: stamp GOLD 7003-86F1-EBE2-435F
+// uses-cert: stamp GOLD 4E27-A112-2CB8-3090
 TEST_F(TunerCommandEndpointTest, ADabTuneKeepsTheEnsemble)
 {
     listen.start.answer = api::ListenStart::Starting;
@@ -235,7 +235,7 @@ TEST_F(TunerCommandEndpointTest, ADabTuneKeepsTheEnsemble)
 }
 
 /// With the analog side off, a play resumes the last station.
-// uses-cert: stamp GOLD A2FC-AAE0-3CF4-A196
+// uses-cert: stamp GOLD 3F5D-7276-F219-847B
 TEST_F(TunerCommandEndpointTest, APlayWithTheAnalogOffResumesTheLast)
 {
     listen.start.answer = api::ListenStart::Starting;
@@ -251,7 +251,7 @@ TEST_F(TunerCommandEndpointTest, APlayWithTheAnalogOffResumesTheLast)
 }
 
 /// A refused power-on answers as POST /api/analog/on, without the tuner.
-// uses-cert: stamp GOLD 6646-45F4-1C31-884F
+// uses-cert: stamp GOLD F71D-7CF2-A84A-69F0
 TEST_F(TunerCommandEndpointTest, ARefusedStartAnswersAsTheAnalogRoute)
 {
     listen.start.answer =
@@ -270,7 +270,7 @@ TEST_F(TunerCommandEndpointTest, ARefusedStartAnswersAsTheAnalogRoute)
 }
 
 /// A start refused for a pending restart answers 409 restart_pending.
-// uses-cert: stamp GOLD B700-5D04-7136-1AF4
+// uses-cert: stamp GOLD C3AF-E794-0AD0-C92B
 TEST_F(TunerCommandEndpointTest, APendingRestartAnswersRestartPending)
 {
     listen.start.answer =
@@ -286,7 +286,7 @@ TEST_F(TunerCommandEndpointTest, APendingRestartAnswersRestartPending)
 }
 
 /// A command run with the analog side on is listened over HTTP, once.
-// uses-cert: stamp GOLD CAA9-4F8A-AA6C-23AE
+// uses-cert: stamp GOLD E840-A01E-EFAA-728F
 TEST_F(TunerCommandEndpointTest, ACommandThatRanIsListened)
 {
     static_cast<void>(tune.handle(requestOf(HttpMethod::Post, kTuneBody)));
@@ -298,7 +298,7 @@ TEST_F(TunerCommandEndpointTest, ACommandThatRanIsListened)
 }
 
 /// A command the tuner refused is not listened.
-// uses-cert: stamp GOLD 3CC2-BCCA-5C8B-B8A2
+// uses-cert: stamp GOLD 353C-7B27-3B6A-542F
 TEST_F(TunerCommandEndpointTest, AFailedCommandIsNotListened)
 {
     tuner.failure = api::PortFailure::Rejected;
@@ -310,7 +310,7 @@ TEST_F(TunerCommandEndpointTest, AFailedCommandIsNotListened)
 }
 
 /// A bad body is refused before the analog side is asked.
-// uses-cert: stamp GOLD 350B-68BA-688C-8813
+// uses-cert: stamp GOLD 88CB-BBDA-0961-D7CC
 TEST_F(TunerCommandEndpointTest, ABadBodyDoesNotStart)
 {
     expectRefused(tune, "", "invalid_json");
@@ -320,7 +320,7 @@ TEST_F(TunerCommandEndpointTest, ABadBodyDoesNotStart)
 }
 
 /// A channel that may not switch on keeps the answer of a tuner off.
-// uses-cert: stamp GOLD 256D-4B36-C5C0-89E7
+// uses-cert: stamp GOLD F991-AFE3-5C58-C2F2
 TEST_F(TunerCommandEndpointTest, ADeniedStartAnswersAnalogOff)
 {
     listen.start.answer = std::unexpected(platform::PlatformError::Denied);
@@ -334,7 +334,7 @@ TEST_F(TunerCommandEndpointTest, ADeniedStartAnswersAnalogOff)
 }
 
 /// Without AnalogOn the command goes on as before and is not listened.
-// uses-cert: stamp GOLD 37A8-10B3-E09B-A88F
+// uses-cert: stamp GOLD 149C-CC47-D881-EF04
 TEST_F(TunerCommandEndpointTest, WithoutAnalogOnTheCommandGoesOnAsBefore)
 {
     listen.gate.answer = commands::Verdict::Denied;

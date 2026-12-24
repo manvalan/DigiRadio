@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B672-C058-83A2-4242
+// uses-cert: stamp-file GOLD 305C-CD64-9890-DF96
 /// @file
 /// Where the basic RDS character table (EN 50067 annex E, as transcribed by
 /// redsea b16943e, src/text/rdsstring.cc) differs from the EBU Latin table of
@@ -12,7 +12,7 @@
 namespace radio {
 
 /// One byte that RDS reads differently.
-// uses-cert: stamp GOLD 616B-DFC8-4EC3-524E
+// uses-cert: stamp GOLD E3F9-4333-815C-74DF
 struct RdsLatinOverride {
     /// The byte on air.
     std::uint8_t byte;

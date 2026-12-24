@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EF30-E51D-4890-25F7
+// uses-cert: stamp-file GOLD 4620-752C-225A-AE69
 /// @file
 /// Tests of the fields of one station object of the legacy firmware.
 #include <gtest/gtest.h>
@@ -15,7 +15,7 @@ using svc::LegacyStationJson;
 }  // namespace
 
 /// Text and number fields are read by name.
-// uses-cert: stamp GOLD 3C9C-BAE1-CFE0-C93D
+// uses-cert: stamp GOLD 7E98-F568-2439-A87A
 TEST(LegacyStationJsonTest, ReadsTextAndNumberFields)
 {
     const LegacyStationJson object(kFields);
@@ -24,7 +24,7 @@ TEST(LegacyStationJsonTest, ReadsTextAndNumberFields)
 }
 
 /// A field that is absent or of the other kind reads as nothing.
-// uses-cert: stamp GOLD 3009-5577-8544-5C00
+// uses-cert: stamp GOLD FD9E-5281-B439-68C6
 TEST(LegacyStationJsonTest, MissingOrWrongKindIsNothing)
 {
     const LegacyStationJson object(kWrongFields);

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E926-4843-E7CA-C751
+// uses-cert: stamp-file GOLD 88FC-7C25-5C5F-542C
 /// @file
 /// The following and signal bodies of the app contract.
 
@@ -23,7 +23,7 @@ constexpr std::array kGradeWords{tokens::kGradeNone, tokens::kGradePoor,
                                  tokens::kGradeExcellent};
 
 /// The change with the "enabled" of the body, when it states one.
-// uses-cert: stamp GOLD BBB1-402D-8E18-45B0
+// uses-cert: stamp GOLD E6EF-607B-B360-6608
 std::expected<AfSettings, ApiError> withFollow(const JsonObject& body,
                                                AfSettings settings)
 {
@@ -39,7 +39,7 @@ std::expected<AfSettings, ApiError> withFollow(const JsonObject& body,
 }
 
 /// The interval of a number of minutes; InvalidJson outside its range.
-// uses-cert: stamp GOLD 695B-4502-90C5-147A
+// uses-cert: stamp GOLD C15E-44F8-2BDB-BC2A
 std::expected<DabReturnInterval, ApiError> intervalOf(std::int64_t minutes)
 {
     return DabReturnInterval::make(core::Delay<svc::minute>{minutes})
@@ -48,7 +48,7 @@ std::expected<DabReturnInterval, ApiError> intervalOf(std::int64_t minutes)
 }
 
 /// The change with the "dab_return_min" of the body, when it states one.
-// uses-cert: stamp GOLD 6594-7620-68E4-C323
+// uses-cert: stamp GOLD BC31-0DB9-760E-ED2B
 std::expected<AfSettings, ApiError> withReturn(const JsonObject& body,
                                                AfSettings settings)
 {
@@ -68,7 +68,7 @@ std::expected<AfSettings, ApiError> withReturn(const JsonObject& body,
 }
 
 /// The whole change of a body that must hold one.
-// uses-cert: stamp GOLD 2AEF-2055-7C7E-2E44
+// uses-cert: stamp GOLD E5F5-7324-1273-EE88
 std::expected<AfSettings, ApiError> settingsOf(const JsonObject& body)
 {
     auto settings = withFollow(body, {}).and_then(
@@ -80,7 +80,7 @@ std::expected<AfSettings, ApiError> settingsOf(const JsonObject& body)
 }
 
 /// Adds the last change of frequency, both ends or none.
-// uses-cert: stamp GOLD A108-587F-3D1B-40EF
+// uses-cert: stamp GOLD 2416-F69B-145B-F2C9
 void addHop(JsonBuilder& body, const std::optional<AfHop>& hop)
 {
     if (!hop) {
@@ -91,7 +91,7 @@ void addHop(JsonBuilder& body, const std::optional<AfHop>& hop)
 }
 
 /// Adds the DAB counters and the return to DAB.
-// uses-cert: stamp GOLD 66A0-EDFE-087D-7EA9
+// uses-cert: stamp GOLD 3938-CFE9-2BF6-254F
 void addDabSide(JsonBuilder& body, const AfStatsView& stats)
 {
     body.addUnsigned(keys::kDabHunts, stats.dab.hunts);
@@ -104,7 +104,7 @@ void addDabSide(JsonBuilder& body, const AfStatsView& stats)
 }
 
 /// Adds the level and the noise ratio that are known.
-// uses-cert: stamp GOLD BEBB-5F8A-E6D9-6F11
+// uses-cert: stamp GOLD 43BA-20B9-0C51-C272
 void addStrength(JsonBuilder& body, const SignalQualityView& signal)
 {
     if (signal.level) {
@@ -116,7 +116,7 @@ void addStrength(JsonBuilder& body, const SignalQualityView& signal)
 }
 
 /// Adds the DAB measures that are known.
-// uses-cert: stamp GOLD E978-5494-4EB7-9043
+// uses-cert: stamp GOLD 6041-8DEB-2489-10C1
 void addDab(JsonBuilder& body, const DabReception& dab)
 {
     if (dab.ficQuality) {
@@ -133,7 +133,7 @@ void addDab(JsonBuilder& body, const DabReception& dab)
 
 }  // namespace
 
-// uses-cert: stamp GOLD DE6E-C24F-2A11-171B
+// uses-cert: stamp GOLD E08E-485E-DC38-98A1
 std::expected<AfSettings, ApiError> parseAfSettings(std::string_view body)
 {
     const auto object = JsonReader::parse(body);
@@ -143,7 +143,7 @@ std::expected<AfSettings, ApiError> parseAfSettings(std::string_view body)
     return settingsOf(*object);
 }
 
-// uses-cert: stamp GOLD BC86-8572-6C7B-88B2
+// uses-cert: stamp GOLD D8D9-801F-0E6D-AF20
 std::string serializeAfStats(const AfStatsView& stats)
 {
     JsonBuilder body;
@@ -156,7 +156,7 @@ std::string serializeAfStats(const AfStatsView& stats)
     return body.str();
 }
 
-// uses-cert: stamp GOLD 7A90-B82D-CE05-D277
+// uses-cert: stamp GOLD 8D86-DCF5-85EA-E4D9
 std::string serializeSignalQuality(const SignalQualityView& signal)
 {
     JsonBuilder body;

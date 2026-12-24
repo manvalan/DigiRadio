@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9633-011F-1D89-C495
+// uses-cert: stamp-file GOLD 250F-6504-E657-47FA
 /// @file
 /// The saved speaker in NVS.
 #pragma once
@@ -13,7 +13,7 @@ namespace bt_api {
 
 /// Keeps one speaker under kSpeakerKey of its namespace. A missing, broken
 /// or unknown blob is no speaker, never an error that blocks.
-// uses-cert: stamp GOLD 1CDD-53FE-4BEF-41DC
+// uses-cert: stamp GOLD A3ED-EFF7-21C2-F81D
 class BtSpeakerNvsStore final : public bt1058::IBtLastSpeaker {
 public:
     /// Works in the namespace of the Bluetooth, which outlives the store.

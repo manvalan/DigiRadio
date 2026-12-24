@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FB48-665D-56E7-4CD3
+// uses-cert: stamp-file GOLD DEAF-476C-9E35-9E63
 /// @file
 /// Seam over the ESP-IDF call that stores a text in NVS.
 #pragma once
@@ -9,7 +9,7 @@ namespace boot_shell {
 
 /// Stores a text in an open NVS namespace. It is kept apart from IEspNvsApi,
 /// so only the writer of the safe network is given it.
-// uses-cert: stamp GOLD E434-A20C-4EED-15E3
+// uses-cert: stamp GOLD 64C5-F92E-1408-59E1
 class IEspNvsTextWriter {
 public:
     /// Lets the concrete seam release its resources.

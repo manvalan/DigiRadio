@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4157-93AE-2C11-82A7
+// uses-cert: stamp-file GOLD CBD5-5B4A-5F5B-BE4C
 /// @file
 /// Tests of the pure calculations of the calibration.
 
@@ -16,7 +16,7 @@ namespace {
 using radio_test::kBody;
 
 /// A good reading with that error.
-// uses-cert: stamp GOLD 2B21-A84B-D52C-6D0F
+// uses-cert: stamp GOLD 7D85-7F98-5838-9A76
 radio::FmSignal reading(std::int32_t ppm)
 {
     return radio::FmSignal{.rssi = {radio_test::kGoodRssi},
@@ -26,14 +26,14 @@ radio::FmSignal reading(std::int32_t ppm)
 }
 
 /// A full set of equal readings.
-// uses-cert: stamp GOLD 9866-DD41-1811-C452
+// uses-cert: stamp GOLD 0C4A-6F28-3DEA-EAD9
 std::vector<radio::FmSignal> steady()
 {
     return {radio::kOffsetSamples, reading(kBody)};
 }
 
 /// The estimate as a number.
-// uses-cert: stamp GOLD 1039-1186-E326-9DA8
+// uses-cert: stamp GOLD 55EA-4311-3C69-8091
 std::int32_t estimated(const std::vector<radio::FmSignal>& readings)
 {
     const auto result = radio::estimateOffset(readings);
@@ -42,7 +42,7 @@ std::int32_t estimated(const std::vector<radio::FmSignal>& readings)
 }
 
 /// The error of an estimate.
-// uses-cert: stamp GOLD 5C23-3AC5-2AFC-0965
+// uses-cert: stamp GOLD A0AA-F9EA-B591-8B7E
 radio::XtalError refused(const std::vector<radio::FmSignal>& readings)
 {
     const auto result = radio::estimateOffset(readings);
@@ -51,7 +51,7 @@ radio::XtalError refused(const std::vector<radio::FmSignal>& readings)
 }
 
 /// Makes all readings but the first count bad.
-// uses-cert: stamp GOLD 567E-A907-9AF7-2A36
+// uses-cert: stamp GOLD 87CB-AADE-A16D-E3DD
 std::vector<radio::FmSignal> onlyGood(std::size_t count)
 {
     auto readings = steady();
@@ -62,7 +62,7 @@ std::vector<radio::FmSignal> onlyGood(std::size_t count)
 }
 
 /// The proposed frequency for that error.
-// uses-cert: stamp GOLD 6C04-89C9-6DC4-3117
+// uses-cert: stamp GOLD A0C7-5FD4-26FB-11B5
 std::int32_t proposed(std::int32_t ppm)
 {
     const auto next = radio::proposeCrystal(
@@ -73,7 +73,7 @@ std::int32_t proposed(std::int32_t ppm)
 
 }  // namespace
 
-// uses-cert: stamp GOLD E99D-9C51-1785-D2E3
+// uses-cert: stamp GOLD 0C1D-24CC-C172-CFB2
 TEST(EstimateOffset, DropsTheHighestAndTheLowest)
 {
     auto readings = steady();
@@ -84,7 +84,7 @@ TEST(EstimateOffset, DropsTheHighestAndTheLowest)
     EXPECT_EQ(estimated(readings), kBody);
 }
 
-// uses-cert: stamp GOLD A7FC-8A18-6EC1-E23F
+// uses-cert: stamp GOLD 59E7-E3D5-491C-358D
 TEST(EstimateOffset, NeedsEnoughGoodReadings)
 {
     EXPECT_EQ(refused(onlyGood(radio_test::kTooFewGood)),
@@ -92,7 +92,7 @@ TEST(EstimateOffset, NeedsEnoughGoodReadings)
     EXPECT_EQ(estimated(onlyGood(radio_test::kEnoughGood)), kBody);
 }
 
-// uses-cert: stamp GOLD C20F-2AB6-1B28-2EA7
+// uses-cert: stamp GOLD 7610-45AF-E4F5-04B8
 TEST(EstimateOffset, IgnoresReadingsThatCannotBeTrusted)
 {
     auto readings = onlyGood(radio_test::kEnoughGood);
@@ -103,7 +103,7 @@ TEST(EstimateOffset, IgnoresReadingsThatCannotBeTrusted)
     EXPECT_EQ(refused(readings), radio::XtalError::WeakSignal);
 }
 
-// uses-cert: stamp GOLD D34B-8F8D-D4F9-6E1B
+// uses-cert: stamp GOLD 8C80-7382-6567-DAD0
 TEST(EstimateOffset, IgnoresTheAfcRailAndTheFullScale)
 {
     auto readings = onlyGood(radio_test::kEnoughGood);
@@ -113,7 +113,7 @@ TEST(EstimateOffset, IgnoresTheAfcRailAndTheFullScale)
     EXPECT_EQ(refused(readings), radio::XtalError::WeakSignal);
 }
 
-// uses-cert: stamp GOLD 1D97-EAD0-0B23-4AD4
+// uses-cert: stamp GOLD 5D9F-F642-CAB4-43B2
 TEST(EstimateOffset, RefusesReadingsThatSpreadTooMuch)
 {
     auto readings = steady();
@@ -128,7 +128,7 @@ TEST(EstimateOffset, RefusesReadingsThatSpreadTooMuch)
     EXPECT_EQ(refused(readings), radio::XtalError::Unstable);
 }
 
-// uses-cert: stamp GOLD 4309-FC70-71B4-4ED2
+// uses-cert: stamp GOLD 4958-5787-7251-EB39
 TEST(CombineStations, TakesTheMeanOfTwoThatAgree)
 {
     const auto mean = radio::combineStations(
@@ -138,7 +138,7 @@ TEST(CombineStations, TakesTheMeanOfTwoThatAgree)
     EXPECT_EQ(mean->value(), radio_test::kStationMean);
 }
 
-// uses-cert: stamp GOLD E9DE-1344-0A42-4B8B
+// uses-cert: stamp GOLD 806B-25C7-AC65-3038
 TEST(CombineStations, RefusesTwoThatDisagree)
 {
     const auto mean = radio::combineStations(
@@ -148,7 +148,7 @@ TEST(CombineStations, RefusesTwoThatDisagree)
     EXPECT_EQ(mean.error(), radio::XtalError::StationsDisagree);
 }
 
-// uses-cert: stamp GOLD 3AF7-87A5-D1C9-0E40
+// uses-cert: stamp GOLD 0B03-E242-5D18-5E9F
 TEST(ProposeCrystal, MovesAgainstTheMeasuredError)
 {
     EXPECT_EQ(proposed(radio_test::kMeasured), radio_test::kCorrected);
@@ -158,13 +158,13 @@ TEST(ProposeCrystal, MovesAgainstTheMeasuredError)
               radio_test::kSmallCorrected);
 }
 
-// uses-cert: stamp GOLD 4B9E-684E-F554-DA1E
+// uses-cert: stamp GOLD B4E6-79CC-ABED-DF45
 TEST(ProposeCrystal, LeavesASmallErrorAsItIs)
 {
     EXPECT_EQ(proposed(radio_test::kUnchanged), radio_test::kRecordHertz);
 }
 
-// uses-cert: stamp GOLD ACFB-D128-511E-B40C
+// uses-cert: stamp GOLD 298F-F7E4-9393-227D
 TEST(ProposeCrystal, KeepsBiasAndTrim)
 {
     const auto next = radio::proposeCrystal(
@@ -175,7 +175,7 @@ TEST(ProposeCrystal, KeepsBiasAndTrim)
     EXPECT_EQ(next->trim, radio_test::kRecordParams.trim);
 }
 
-// uses-cert: stamp GOLD 967B-8B1E-914B-FBFA
+// uses-cert: stamp GOLD 6B67-F2EE-4901-7D3A
 TEST(ProposeCrystal, RefusesAnImplausibleMeasureOrFrequency)
 {
     const auto far = radio::proposeCrystal(
@@ -192,7 +192,7 @@ TEST(ProposeCrystal, RefusesAnImplausibleMeasureOrFrequency)
     EXPECT_EQ(beyond.error(), radio::XtalError::OutOfLimits);
 }
 
-// uses-cert: stamp GOLD BCA5-A97E-A2F1-A807
+// uses-cert: stamp GOLD 396D-6C4B-9E11-B9CE
 TEST(EstimateOffset, IgnoresTheBottomOfTheFieldWithoutTheRailFlag)
 {
     auto readings = onlyGood(radio_test::kEnoughGood);
@@ -200,7 +200,7 @@ TEST(EstimateOffset, IgnoresTheBottomOfTheFieldWithoutTheRailFlag)
     EXPECT_EQ(refused(readings), radio::XtalError::WeakSignal);
 }
 
-// uses-cert: stamp GOLD F18F-8E5E-EA27-E6F6
+// uses-cert: stamp GOLD CECB-95C8-16A3-CCE5
 TEST(ProposeCrystal, RefusesAnImplausibleMeasureThatStaysInRange)
 {
     auto high = radio_test::kRecordParams;

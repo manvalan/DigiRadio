@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F281-52EB-817D-2B54
+// uses-cert: stamp-file GOLD 5EA4-6765-97D6-8C33
 /// @file
 /// Sizes of network addresses. Values only: no function lives here.
 #pragma once

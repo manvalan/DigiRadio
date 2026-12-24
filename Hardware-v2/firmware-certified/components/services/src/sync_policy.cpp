@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D041-60C6-0B64-0EC4
+// uses-cert: stamp-file GOLD 5FD2-2022-D600-A787
 /// @file
 /// Plausibility, rank of the source and expiry of the sample in use.
 
@@ -8,7 +8,7 @@
 
 namespace svc {
 
-// uses-cert: stamp GOLD 9FD0-B2E8-B1F2-C5D0
+// uses-cert: stamp GOLD A66E-D2A5-7264-9750
 std::expected<void, SyncRefusal> SyncPolicy::verdict(
     const std::optional<TimeSample>& current, const TimeSample& incoming)
 {
@@ -28,13 +28,13 @@ std::expected<void, SyncRefusal> SyncPolicy::verdict(
     return std::unexpected(SyncRefusal::BetterSourceActive);
 }
 
-// uses-cert: stamp GOLD C0EC-388A-F160-0A4E
+// uses-cert: stamp GOLD 8D98-0215-B53B-5F94
 bool SyncPolicy::implausible(const TimeSample& sample)
 {
     return sample.utc < kMinPlausibleUtc || kMaxPlausibleUtc < sample.utc;
 }
 
-// uses-cert: stamp GOLD 82E1-F46E-784C-1381
+// uses-cert: stamp GOLD 22CB-2C57-81B2-A575
 bool SyncPolicy::outdated(const TimeSample& current,
                           const TimeSample& incoming)
 {
@@ -42,7 +42,7 @@ bool SyncPolicy::outdated(const TimeSample& current,
            incoming.takenAt <= current.takenAt;
 }
 
-// uses-cert: stamp GOLD CCDD-DCE6-B103-3045
+// uses-cert: stamp GOLD 5DC6-6DB9-2FFA-92BE
 bool SyncPolicy::expired(const TimeSample& current,
                          const TimeSample& incoming)
 {

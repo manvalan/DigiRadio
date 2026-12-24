@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 72A9-97F3-8C8E-2641
+// uses-cert: stamp-file GOLD 989B-860E-3787-C9E5
 /// @file
 /// The EEPROM check of the HTTP layer over the U14 service.
 #pragma once
@@ -12,11 +12,11 @@ namespace dsp_ports {
 
 /// Shows the report of the service and hands it the person's command. It
 /// never touches the bus, so any task may call it.
-// uses-cert: stamp GOLD C7FE-4C62-5700-7258
+// uses-cert: stamp GOLD 700B-F8EA-E2AB-DBE0
 class U14ControlAdapter final : public api::IU14Control {
 public:
     /// The service must outlive the adapter.
-    // uses-cert: stamp GOLD A7E9-658E-874E-B11E
+    // uses-cert: stamp GOLD 5733-5AA3-549E-6367
     explicit U14ControlAdapter(dsp::U14Service& service) noexcept
         : service_(service) {}
 

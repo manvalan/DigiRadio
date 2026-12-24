@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 448E-B15B-9D8B-1A29
+// uses-cert: stamp-file GOLD 58CF-9C9F-BFBA-AA44
 /// @file
 /// The DSP program image, checked as a whole before any step is used.
 #pragma once
@@ -22,7 +22,7 @@ enum class RecordKind : std::uint8_t {
 };
 
 /// One step of the download. The data lives in the parsed bytes.
-// uses-cert: stamp GOLD A591-0DC6-A647-72FD
+// uses-cert: stamp GOLD 7F55-B056-54BC-EC0E
 struct ImageRecord {
     /// Write or delay.
     RecordKind kind;
@@ -35,7 +35,7 @@ struct ImageRecord {
 /// A valid image (format in dsp_image_constants.hpp). It only exists when
 /// every record passed the checks; it refers to the parsed bytes, which
 /// must outlive it.
-// uses-cert: stamp GOLD 07E2-BCD8-D4F7-EBE0
+// uses-cert: stamp GOLD 17D0-9BFF-98A3-475B
 class ProgramImage {
 public:
     /// Checks magic, version, count, sizes and target zones of the whole
@@ -44,14 +44,14 @@ public:
         std::span<const std::uint8_t> bytes);
 
     /// The steps, in download order.
-    // uses-cert: stamp GOLD E32B-AA5F-5A3C-5BDF
+    // uses-cert: stamp GOLD 2AA9-7504-90DC-5601
     [[nodiscard]] std::span<const ImageRecord> records() const
     {
         return records_;
     }
 
 private:
-    // uses-cert: stamp GOLD 1E96-650A-772D-DF2E
+    // uses-cert: stamp GOLD 2A3A-306D-8009-CEEF
     explicit ProgramImage(std::vector<ImageRecord> records)
         : records_(std::move(records))
     {

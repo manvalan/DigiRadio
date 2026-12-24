@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4957-5420-AC18-1D68
+// uses-cert: stamp-file GOLD 6307-2511-70D0-3F2D
 /// @file
 /// What the user sets and reads of service following.
 #pragma once
@@ -19,7 +19,7 @@ enum class AfFollow : std::uint8_t { Disabled, Enabled };
 enum class AfStoreError : std::uint8_t { Unavailable, WriteFailed };
 
 /// The settings in force.
-// uses-cert: stamp GOLD 93F8-5668-564B-7623
+// uses-cert: stamp GOLD 5619-292A-6BD9-D331
 struct AfSettingsNow {
     AfFollow follow{AfFollow::Disabled};
     DabReturnInterval back{};
@@ -29,7 +29,7 @@ struct AfSettingsNow {
 };
 
 /// What a request changes; an empty member stays.
-// uses-cert: stamp GOLD 6954-4EE6-671A-9BB1
+// uses-cert: stamp GOLD B163-A3BA-42CB-23F0
 struct AfChange {
     std::optional<AfFollow> follow{};
     std::optional<DabReturnInterval> back{};
@@ -39,7 +39,7 @@ struct AfChange {
 enum class FallbackState : std::uint8_t { OnOrigin, OnFmFallback };
 
 /// Counters of the searches since boot.
-// uses-cert: stamp GOLD AE3E-0EFD-7A62-4D7C
+// uses-cert: stamp GOLD 21A2-396D-751A-DEA6
 struct AfCounters {
     std::uint32_t hunts{0};
     std::uint32_t switches{0};
@@ -49,7 +49,7 @@ struct AfCounters {
 };
 
 /// Everything that is read.
-// uses-cert: stamp GOLD E75F-F416-2340-9BE9
+// uses-cert: stamp GOLD 92A5-5C82-83C9-4D40
 struct AfStats {
     AfCounters counters{};
     std::optional<FmHop> last{};
@@ -57,7 +57,7 @@ struct AfStats {
 };
 
 /// Where the settings survive a restart.
-// uses-cert: stamp GOLD 12DA-30EE-8823-1896
+// uses-cert: stamp GOLD CFBD-23B0-2907-180D
 class IAfSettingsStore {
 public:
     virtual ~IAfSettingsStore() = default;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 34C6-E675-2982-1952
+// uses-cert: stamp-file GOLD B2DB-4B34-5A74-39E0
 /// @file
 /// What a BootLoader is given and what it learns.
 #pragma once
@@ -17,7 +17,7 @@
 namespace radio {
 
 /// Lines and time the boot uses. All must outlive the loader.
-// uses-cert: stamp GOLD 5FB7-420C-00C4-4747
+// uses-cert: stamp GOLD 715F-0BCA-24C9-10DA
 struct BootPorts {
     /// Commands to the chip.
     SiTransport& transport;
@@ -32,7 +32,7 @@ struct BootPorts {
 };
 
 /// Images the boot loads. All must outlive the loader.
-// uses-cert: stamp GOLD 3570-B3DC-57EC-4846
+// uses-cert: stamp GOLD 49EC-6F87-E767-66BF
 struct BootImages {
     /// Patch of the ROM of the chip.
     const IImageSource& patch;
@@ -46,21 +46,21 @@ struct BootImages {
 };
 
 /// Family of the chip revisions.
-// uses-cert: stamp GOLD 53D0-C49D-04A8-0CF8
+// uses-cert: stamp GOLD 0540-3C39-71EA-3292
 struct ChipRevisionTag {
     /// One byte of the reply.
     using Rep = std::uint8_t;
 };
 
 /// Family of the ROM identifiers.
-// uses-cert: stamp GOLD 6239-227F-B9AC-D81E
+// uses-cert: stamp GOLD 04FF-5EF5-80A5-FA8C
 struct RomIdTag {
     /// One byte of the reply.
     using Rep = std::uint8_t;
 };
 
 /// Family of the part numbers.
-// uses-cert: stamp GOLD 5371-9720-18BE-0F12
+// uses-cert: stamp GOLD 15D8-A94C-825A-2F51
 struct PartNumberTag {
     /// Two bytes of the reply.
     using Rep = std::uint16_t;
@@ -76,7 +76,7 @@ using RomId = core::Id<RomIdTag>;
 using PartNumber = core::Id<PartNumberTag>;
 
 /// Answer of GET_PART_INFO.
-// uses-cert: stamp GOLD 35F7-9726-A9B0-3B7E
+// uses-cert: stamp GOLD 54BD-0F68-683C-1ED4
 struct PartInfo {
     /// Revision of the chip.
     ChipRevision chipRevision;
@@ -87,7 +87,7 @@ struct PartInfo {
 };
 
 /// What the last successful boot measured and read.
-// uses-cert: stamp GOLD 258E-2B1B-4987-14B8
+// uses-cert: stamp GOLD 0412-950A-5959-6F1E
 struct BootReport {
     /// Time from reset to the running application.
     core::Delay<core::ms> duration{0};

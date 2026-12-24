@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 13A8-856A-E603-4AE1
+// uses-cert: stamp-file GOLD 8FC6-34F2-A57E-5ABD
 /// @file
 /// What JsonReader::parse accepts and refuses.
 
@@ -19,7 +19,7 @@ using api::ApiError;
 using api::JsonReader;
 
 /// The error of a parse that must fail.
-// uses-cert: stamp GOLD 24FD-1443-C554-BE92
+// uses-cert: stamp GOLD 566A-F69F-EE50-1D0E
 ApiError refusalOf(std::string_view text)
 {
     const auto parsed = JsonReader::parse(text);
@@ -28,7 +28,7 @@ ApiError refusalOf(std::string_view text)
 }
 
 /// An object whose member nests arrays to the wanted total depth.
-// uses-cert: stamp GOLD B907-5FC5-6E53-FF0C
+// uses-cert: stamp GOLD F786-6C42-6E4A-6C71
 std::string nestedToDepth(std::size_t depth)
 {
     return "{\"a\":" + std::string(depth - 1, '[') +
@@ -36,7 +36,7 @@ std::string nestedToDepth(std::size_t depth)
 }
 
 /// An object with the wanted number of distinct members.
-// uses-cert: stamp GOLD 2A53-C8EC-7047-9EB0
+// uses-cert: stamp GOLD BC76-E8F6-D645-89CF
 std::string objectWithMembers(std::size_t count)
 {
     std::string text = "{";
@@ -48,14 +48,14 @@ std::string objectWithMembers(std::size_t count)
 }
 
 /// An object whose member is a string of the given bytes.
-// uses-cert: stamp GOLD 67F2-4ACE-AB49-BA49
+// uses-cert: stamp GOLD 9699-0040-1D5D-1933
 std::string objectWithText(std::string_view bytes)
 {
     return "{\"a\":\"" + std::string(bytes) + "\"}";
 }
 
 /// Checks that a string of each of the byte sequences is refused.
-// uses-cert: stamp GOLD 1E40-43EE-A056-9D2E
+// uses-cert: stamp GOLD 6604-4366-0E4C-60BD
 void expectRefusedBytes(std::initializer_list<std::string_view> sequences)
 {
     for (const std::string_view bytes : sequences) {
@@ -64,57 +64,57 @@ void expectRefusedBytes(std::initializer_list<std::string_view> sequences)
 }
 
 /// A valid body padded with spaces to the wanted size.
-// uses-cert: stamp GOLD FA3C-352A-2A32-A5BB
+// uses-cert: stamp GOLD 9BD4-6B27-886E-46FC
 std::string bodyOfSize(std::size_t size)
 {
     return "{}" + std::string(size - 2, ' ');
 }
 
-// uses-cert: stamp GOLD E299-41E4-F502-116D
+// uses-cert: stamp GOLD 4E0F-6F88-E640-3724
 TEST(JsonReaderParse, AcceptsAnEmptyObject)
 {
     EXPECT_TRUE(JsonReader::parse("{}").has_value());
 }
 
-// uses-cert: stamp GOLD A0AF-D348-DE96-4CF4
+// uses-cert: stamp GOLD 085C-8862-B09C-AFF1
 TEST(JsonReaderParse, AcceptsWhitespaceAndNewlines)
 {
     EXPECT_TRUE(
         JsonReader::parse(" \r\n{\t\"a\" :\n1 , \"b\": [ 1 , 2 ] }\n"));
 }
 
-// uses-cert: stamp GOLD 92B0-0F90-A962-6890
+// uses-cert: stamp GOLD BE6F-0EFC-14C2-033D
 TEST(JsonReaderParse, AcceptsEveryKindOfValue)
 {
     EXPECT_TRUE(JsonReader::parse(
         R"({"s":"x","n":-1.5e+2,"t":true,"f":false,"z":null,"o":{},"a":[]})"));
 }
 
-// uses-cert: stamp GOLD 3E4D-5A08-39C9-FF16
+// uses-cert: stamp GOLD F150-0EA0-2799-2E77
 TEST(JsonReaderParse, RefusesADuplicateKey)
 {
     EXPECT_EQ(refusalOf(R"({"a":1,"a":2})"), ApiError::InvalidJson);
 }
 
-// uses-cert: stamp GOLD 46D0-2E4C-32D1-071E
+// uses-cert: stamp GOLD 0554-84C6-533E-83C9
 TEST(JsonReaderParse, RefusesADuplicateKeyInANestedObject)
 {
     EXPECT_EQ(refusalOf(R"({"o":{"a":1,"a":2}})"), ApiError::InvalidJson);
 }
 
-// uses-cert: stamp GOLD E338-ACCB-FDF8-1D41
+// uses-cert: stamp GOLD 4234-E1CF-EFAE-9216
 TEST(JsonReaderParse, RefusesATrailingCommaInAnObject)
 {
     EXPECT_EQ(refusalOf(R"({"a":1,})"), ApiError::InvalidJson);
 }
 
-// uses-cert: stamp GOLD 2D83-639D-7750-A1AE
+// uses-cert: stamp GOLD FD17-CB7F-0383-C6FE
 TEST(JsonReaderParse, RefusesATrailingCommaInAnArray)
 {
     EXPECT_EQ(refusalOf(R"({"a":[1,]})"), ApiError::InvalidJson);
 }
 
-// uses-cert: stamp GOLD 1EAF-B110-E8EA-0924
+// uses-cert: stamp GOLD 7BB2-1D8E-ABD0-4FF8
 TEST(JsonReaderParse, RefusesEveryTruncation)
 {
     const std::string whole = R"({"a":"x\n","b":[true,{"c":-1.5e2}]})";
@@ -123,19 +123,19 @@ TEST(JsonReaderParse, RefusesEveryTruncation)
     }
 }
 
-// uses-cert: stamp GOLD AAC5-C70C-663F-7DA7
+// uses-cert: stamp GOLD 268E-B8B9-9118-7E4D
 TEST(JsonReaderParse, RefusesGarbageAfterTheClosingBrace)
 {
     EXPECT_EQ(refusalOf("{} x"), ApiError::InvalidJson);
 }
 
-// uses-cert: stamp GOLD 503C-CDF5-71A0-9F4A
+// uses-cert: stamp GOLD 1717-F317-A4EC-FD58
 TEST(JsonReaderParse, RefusesATopLevelThatIsNotAnObject)
 {
     EXPECT_EQ(refusalOf("[1]"), ApiError::InvalidJson);
 }
 
-// uses-cert: stamp GOLD 8B0C-AEE3-4519-1BBC
+// uses-cert: stamp GOLD ED13-EE66-7193-FA67
 TEST(JsonReaderParse, RefusesMalformedNumbers)
 {
     for (const char *text : {"{\"a\":01}", "{\"a\":1.}", "{\"a\":.1}",
@@ -144,7 +144,7 @@ TEST(JsonReaderParse, RefusesMalformedNumbers)
     }
 }
 
-// uses-cert: stamp GOLD 4F9A-FFC1-6CBC-E1B9
+// uses-cert: stamp GOLD 3166-DFD0-8903-77B4
 TEST(JsonReaderParse, RefusesBadStrings)
 {
     for (const char *text :
@@ -154,13 +154,13 @@ TEST(JsonReaderParse, RefusesBadStrings)
     }
 }
 
-// uses-cert: stamp GOLD 338A-695D-A0EC-F88C
+// uses-cert: stamp GOLD 812C-473A-D53A-5790
 TEST(JsonReaderParse, RefusesASurrogate)
 {
     EXPECT_EQ(refusalOf(R"({"a":"\ud83d\ude00"})"), ApiError::InvalidJson);
 }
 
-// uses-cert: stamp GOLD 634B-D653-7877-4B67
+// uses-cert: stamp GOLD B8E3-0BD8-A752-9772
 TEST(JsonReaderParse, RefusesAnEscapedNulCharacter)
 {
     for (const char *text : {R"({"a":"\u0000"})", R"({"a":"x\u0000y"})",
@@ -169,7 +169,7 @@ TEST(JsonReaderParse, RefusesAnEscapedNulCharacter)
     }
 }
 
-// uses-cert: stamp GOLD 073D-EC70-53FA-46C4
+// uses-cert: stamp GOLD 3AA7-3549-9C30-39A3
 TEST(JsonReaderParse, AcceptsTheLimitsOfEveryUtf8Form)
 {
     for (const std::string_view bytes :
@@ -183,46 +183,46 @@ TEST(JsonReaderParse, AcceptsTheLimitsOfEveryUtf8Form)
     }
 }
 
-// uses-cert: stamp GOLD C0AF-7772-072F-DA76
+// uses-cert: stamp GOLD 489D-E2C5-C5F6-1CC0
 TEST(JsonReaderParse, RefusesALoneContinuationByte)
 {
     expectRefusedBytes({"\x80", "a\xBF", "\xC3\xA9\x80"});
 }
 
-// uses-cert: stamp GOLD 31B4-F7A3-A956-82B2
+// uses-cert: stamp GOLD 0D25-69DF-A5F9-F61C
 TEST(JsonReaderParse, RefusesAnOverlongSequence)
 {
     expectRefusedBytes({"\xC0\x80", "\xC1\xBF", "\xE0\x9F\xBF",
                         "\xF0\x8F\xBF\xBF"});
 }
 
-// uses-cert: stamp GOLD FDCB-40FE-7AF3-CEAD
+// uses-cert: stamp GOLD 4B96-DCB2-AFCF-121B
 TEST(JsonReaderParse, RefusesATruncatedSequence)
 {
     expectRefusedBytes({"\xC3", "\xC3z", "\xE2\x82", "\xF0\x9F\x98",
                         "\xE2\x82\xC3\xA9", "\xC3\\n"});
 }
 
-// uses-cert: stamp GOLD 3D31-33E2-C5D6-95A8
+// uses-cert: stamp GOLD 0979-49B4-E626-10D6
 TEST(JsonReaderParse, RefusesAnEncodedSurrogate)
 {
     expectRefusedBytes({"\xED\xA0\x80", "\xED\xBF\xBF"});
 }
 
-// uses-cert: stamp GOLD C1C5-7794-1CBD-8983
+// uses-cert: stamp GOLD ECD2-4D1F-F0CD-E494
 TEST(JsonReaderParse, RefusesACodePointPastTheLast)
 {
     expectRefusedBytes({"\xF4\x90\x80\x80", "\xF5\x80\x80\x80",
                         "\xFE", "\xFF"});
 }
 
-// uses-cert: stamp GOLD EF3A-76BB-4157-17E0
+// uses-cert: stamp GOLD E8B3-B844-D265-1428
 TEST(JsonReaderParse, RefusesBadUtf8InAMemberName)
 {
     EXPECT_EQ(refusalOf("{\"\xC3\":1}"), ApiError::InvalidJson);
 }
 
-// uses-cert: stamp GOLD 9AAC-F27F-260D-CA9B
+// uses-cert: stamp GOLD CDE3-12F0-83F0-41F6
 TEST(JsonReaderParse, AcceptsTheDeepestNesting)
 {
     EXPECT_TRUE(
@@ -230,35 +230,35 @@ TEST(JsonReaderParse, AcceptsTheDeepestNesting)
             nestedToDepth(api_test::kDeepestAccepted))).has_value());
 }
 
-// uses-cert: stamp GOLD 9667-4D52-AE9C-CDFA
+// uses-cert: stamp GOLD 341D-8EF7-4685-0F50
 TEST(JsonReaderParse, RefusesDeeperNesting)
 {
     EXPECT_EQ(refusalOf(nestedToDepth(api_test::kDeepestAccepted + 1)),
               ApiError::TooLarge);
 }
 
-// uses-cert: stamp GOLD 7529-88C7-F0FC-B182
+// uses-cert: stamp GOLD 1581-F7E5-BCF2-D9CF
 TEST(JsonReaderParse, AcceptsTheMostMembers)
 {
     const std::string text = objectWithMembers(api_test::kMostMembers);
     EXPECT_TRUE(JsonReader::parse(std::string_view(text)).has_value());
 }
 
-// uses-cert: stamp GOLD 28A4-BBD0-17AD-578B
+// uses-cert: stamp GOLD 9144-F2A4-4F77-B940
 TEST(JsonReaderParse, RefusesOneMemberTooMany)
 {
     EXPECT_EQ(refusalOf(objectWithMembers(api_test::kMostMembers + 1)),
               ApiError::TooLarge);
 }
 
-// uses-cert: stamp GOLD 88FB-DE9B-FD14-C29D
+// uses-cert: stamp GOLD 9842-9B03-0BAC-FDED
 TEST(JsonReaderParse, AcceptsTheLargestBody)
 {
     const std::string text = bodyOfSize(api_test::kLargestBody);
     EXPECT_TRUE(JsonReader::parse(std::string_view(text)).has_value());
 }
 
-// uses-cert: stamp GOLD A2A5-20CC-493F-595F
+// uses-cert: stamp GOLD AE90-9E21-3DB6-9C26
 TEST(JsonReaderParse, RefusesALargerBody)
 {
     EXPECT_EQ(refusalOf(bodyOfSize(api_test::kLargestBody + 1)),
@@ -271,7 +271,7 @@ namespace {
 
 /// True when a body of the size is read under the limit; a refusal must be
 /// TooLarge.
-// uses-cert: stamp GOLD 652D-B0E1-B2D3-92AD
+// uses-cert: stamp GOLD A298-F591-403D-4081
 bool readsUnder(std::size_t size, std::size_t limit)
 {
     const std::string text = bodyOfSize(size);
@@ -283,7 +283,7 @@ bool readsUnder(std::size_t size, std::size_t limit)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 66F6-C272-60B6-6ECC
+// uses-cert: stamp GOLD A62F-2CE9-95D7-E40C
 TEST(JsonReaderParse, AcceptsABodyExactlyAtTheGivenLimit)
 {
     EXPECT_TRUE(readsUnder(api_test::kSmallBodyLimit,
@@ -292,7 +292,7 @@ TEST(JsonReaderParse, AcceptsABodyExactlyAtTheGivenLimit)
                            api_test::kLargeBodyLimit));
 }
 
-// uses-cert: stamp GOLD 0EF9-0057-603E-4ECC
+// uses-cert: stamp GOLD 5534-9B18-5D77-BFA3
 TEST(JsonReaderParse, RefusesABodyOneByteOverTheGivenLimit)
 {
     EXPECT_FALSE(readsUnder(api_test::kSmallBodyLimit + 1,

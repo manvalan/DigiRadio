@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8541-BB53-3178-3337
+// uses-cert: stamp-file GOLD CC07-0CA8-032E-0CDE
 /// @file
 /// What the filesystem service publishes and answers.
 #pragma once
@@ -32,7 +32,7 @@ enum class VolumeIo : std::uint8_t {
 };
 
 /// The last published state.
-// uses-cert: stamp GOLD 396E-4BB9-A054-823A
+// uses-cert: stamp GOLD 8512-C031-27D3-6202
 struct FsSnapshot {
     /// The phase.
     FsState state{FsState::Starting};

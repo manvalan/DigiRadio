@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DBCF-0C8D-17C3-98BF
+// uses-cert: stamp-file GOLD 612C-2911-442A-DF30
 /// @file
 /// The sweep route: gate, body, one call of the port, legacy answer.
 
@@ -21,7 +21,7 @@ constexpr Route kStartRoute{boot::HttpMethod::Post,
                             commands::CommandId::RadioControl};
 
 /// An answer with the error body of the legacy firmware.
-// uses-cert: stamp GOLD 9F83-C1CC-1402-ABFE
+// uses-cert: stamp GOLD 3A81-EDFD-0E70-3838
 boot::HttpResponse legacyError(boot::HttpStatus status,
                                std::string_view token)
 {
@@ -29,7 +29,7 @@ boot::HttpResponse legacyError(boot::HttpStatus status,
 }
 
 /// The answer to a sweep the port did not start or read.
-// uses-cert: stamp GOLD 2446-31AC-ADF7-99F5
+// uses-cert: stamp GOLD 6044-D631-702D-D9E9
 boot::HttpResponse sweepFailure(PortFailure failure)
 {
     if (failure == PortFailure::Rejected) {
@@ -41,7 +41,7 @@ boot::HttpResponse sweepFailure(PortFailure failure)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 1F72-AC59-E904-CB9B
+// uses-cert: stamp GOLD AA3B-254A-C759-29A8
 boot::HttpResponse SpectrumEndpoint::handle(const boot::HttpRequest& request)
 {
     if (request.method == boot::HttpMethod::Post) {
@@ -50,7 +50,7 @@ boot::HttpResponse SpectrumEndpoint::handle(const boot::HttpRequest& request)
     return read(request);
 }
 
-// uses-cert: stamp GOLD BC94-0D3F-5F90-50F7
+// uses-cert: stamp GOLD 4483-A511-6B08-FA2E
 boot::HttpResponse SpectrumEndpoint::read(
     const boot::HttpRequest& request) const
 {
@@ -64,7 +64,7 @@ boot::HttpResponse SpectrumEndpoint::read(
     return okResponse(serializeSpectrum(*sweep));
 }
 
-// uses-cert: stamp GOLD 10E8-A107-2D8C-1B41
+// uses-cert: stamp GOLD 6D78-D6F4-D2AB-233D
 boot::HttpResponse SpectrumEndpoint::start(const boot::HttpRequest& request)
 {
     if (const auto refusal = refusalOf(request, kStartRoute, gate_)) {

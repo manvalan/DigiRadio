@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4103-8D04-785C-29F0
+// uses-cert: stamp-file GOLD BB82-E0EE-BBCB-8278
 /// @file
 /// The analog routes: gate, one command through the dispatcher, answer.
 
@@ -21,14 +21,14 @@ namespace {
 using commands::CommandId;
 
 /// 200 with the state or preference reached.
-// uses-cert: stamp GOLD 734D-3DFA-B88E-DA9C
+// uses-cert: stamp GOLD 4BB0-0A5E-0289-0483
 boot::HttpResponse switchResponse(std::string_view token)
 {
     return okResponse(statusAnswer(token));
 }
 
 /// The command of a power route.
-// uses-cert: stamp GOLD 387C-3752-B542-642D
+// uses-cert: stamp GOLD DAA3-1A71-01D2-C95F
 CommandId powerCommand(AnalogSwitch wanted)
 {
     return wanted == AnalogSwitch::On ? CommandId::AnalogOn
@@ -36,7 +36,7 @@ CommandId powerCommand(AnalogSwitch wanted)
 }
 
 /// The command of a preference route.
-// uses-cert: stamp GOLD CFB5-DD89-7E11-65A9
+// uses-cert: stamp GOLD 559F-D347-B1C7-5441
 CommandId autoCommand(AnalogSwitch wanted)
 {
     return wanted == AnalogSwitch::On ? CommandId::AnalogAutoOn
@@ -45,7 +45,7 @@ CommandId autoCommand(AnalogSwitch wanted)
 
 }  // namespace
 
-// uses-cert: stamp GOLD 5E5C-CF8E-7DCB-3B15
+// uses-cert: stamp GOLD 8352-E7A4-3B4A-C53C
 boot::HttpResponse AnalogPowerEndpoint::handle(
     const boot::HttpRequest& request)
 {
@@ -63,7 +63,7 @@ boot::HttpResponse AnalogPowerEndpoint::handle(
                                                       : tokens::kOff);
 }
 
-// uses-cert: stamp GOLD 5573-FA9F-F7C5-95FE
+// uses-cert: stamp GOLD 84F1-9882-3029-FB7C
 boot::HttpResponse AnalogAutoEndpoint::handle(
     const boot::HttpRequest& request)
 {

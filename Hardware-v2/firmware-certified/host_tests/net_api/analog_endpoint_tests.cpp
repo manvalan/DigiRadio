@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0E07-87FB-7B33-321A
+// uses-cert: stamp-file GOLD 3434-C3FA-B368-C2BC
 /// @file
 /// POST /api/analog/on, off, auto/on and auto/off.
 
@@ -10,6 +10,8 @@
 #include "api_test_constants.hpp"
 #include "endpoint_test_support.hpp"
 #include "fake_analog_ports.hpp"
+#include "gate_rig.hpp"
+#include "power/analog_control.hpp"
 
 namespace {
 
@@ -23,7 +25,7 @@ constexpr char kOnBody[] = R"({"status":"on"})";
 constexpr char kOffBody[] = R"({"status":"off"})";
 
 /// The answer each error of a port must get.
-// uses-cert: stamp GOLD A7DE-47C3-2C3A-F3E0
+// uses-cert: stamp GOLD 7FF7-8A69-B5EA-44C9
 struct ErrorRow {
     PlatformError error;
     HttpStatus status;
@@ -54,7 +56,7 @@ constexpr auto kErrorRows = std::to_array<ErrorRow>({
 });
 
 /// The fakes behind the four endpoints.
-// uses-cert: stamp GOLD E3AD-7EC6-A968-232D
+// uses-cert: stamp GOLD DB39-A4A4-676F-1326
 struct Fakes {
     commands::CommandDispatcher dispatcher;
     api_test::FakeAnalogSwitch control;
@@ -64,9 +66,9 @@ struct Fakes {
 };
 
 /// The four endpoints of the analog routes.
-// uses-cert: stamp GOLD F80E-DCA2-7025-23C1
+// uses-cert: stamp GOLD 24DF-0217-0187-E615
 struct Endpoints {
-    // uses-cert: stamp GOLD A3CF-0224-25A3-ACF1
+    // uses-cert: stamp GOLD AEDD-C8A2-4A2F-EFFE
     explicit Endpoints(Fakes& fakes)
         : power{fakes.dispatcher, fakes.control, fakes.clock, fakes.gate},
           autos{fakes.dispatcher, fakes.store, fakes.gate}
@@ -81,20 +83,20 @@ struct Endpoints {
     api::AnalogAutoEndpoint autoOff{autos, AnalogSwitch::Off};
 };
 
-// uses-cert: stamp GOLD DD63-567E-CD79-4D83
+// uses-cert: stamp GOLD 40D8-6A87-CA9D-305D
 class AnalogEndpointTest : public ::testing::Test {
 protected:
     Fakes fakes;
     Endpoints routes{fakes};
 
-    // uses-cert: stamp GOLD 0F02-2788-DAD9-FBF4
+    // uses-cert: stamp GOLD D16A-188C-3634-D5F6
     static boot::HttpResponse post(boot::IEndpoint& endpoint,
                                    const std::string& body = std::string())
     {
         return endpoint.handle(requestOf(HttpMethod::Post, body));
     }
 
-    // uses-cert: stamp GOLD 0541-779F-4624-0B25
+    // uses-cert: stamp GOLD 037D-839F-3AA5-9D2D
     auto all()
     {
         return std::to_array<boot::IEndpoint*>(
@@ -102,7 +104,7 @@ protected:
     }
 
     /// Nothing was switched or stored.
-    // uses-cert: stamp GOLD DA64-E215-2E6F-AE34
+    // uses-cert: stamp GOLD 3869-AACA-BB2A-7B07
     void expectUntouched() const
     {
         EXPECT_EQ(fakes.control.calls.ons, 0U);
@@ -111,7 +113,7 @@ protected:
     }
 };
 
-// uses-cert: stamp GOLD 454B-631D-462C-F38D
+// uses-cert: stamp GOLD A281-F19F-8F51-FBFD
 TEST_F(AnalogEndpointTest, OnPowersTheDomainAtTheClockReadingOverHttp)
 {
     fakes.clock.uptimeMs = api_test::kCommandAtMs;
@@ -126,7 +128,7 @@ TEST_F(AnalogEndpointTest, OnPowersTheDomainAtTheClockReadingOverHttp)
     EXPECT_EQ(fakes.gate.asked, commands::CommandId::AnalogOn);
 }
 
-// uses-cert: stamp GOLD 6EDE-EF0A-A6E1-4CDA
+// uses-cert: stamp GOLD 53C3-96A4-7851-AF5A
 TEST_F(AnalogEndpointTest, OffPowersTheDomainDown)
 {
     const auto response = post(routes.off);
@@ -138,7 +140,7 @@ TEST_F(AnalogEndpointTest, OffPowersTheDomainDown)
     EXPECT_EQ(fakes.gate.asked, commands::CommandId::AnalogOff);
 }
 
-// uses-cert: stamp GOLD 255B-AA9D-86BB-8B7C
+// uses-cert: stamp GOLD 86C6-7F04-4941-BFFE
 TEST_F(AnalogEndpointTest, AutoOnStoresThePreferenceAndSwitchesNothing)
 {
     const auto response = post(routes.autoOn);
@@ -149,7 +151,7 @@ TEST_F(AnalogEndpointTest, AutoOnStoresThePreferenceAndSwitchesNothing)
     EXPECT_EQ(fakes.gate.asked, commands::CommandId::AnalogAutoOn);
 }
 
-// uses-cert: stamp GOLD 2A74-709A-5827-688A
+// uses-cert: stamp GOLD 99EA-5FBF-B14E-C70E
 TEST_F(AnalogEndpointTest, AutoOffStoresThePreference)
 {
     fakes.store.value = power::AutoPreference::On;
@@ -162,13 +164,13 @@ TEST_F(AnalogEndpointTest, AutoOffStoresThePreference)
     EXPECT_EQ(fakes.gate.asked, commands::CommandId::AnalogAutoOff);
 }
 
-// uses-cert: stamp GOLD F6AC-3569-4C27-F825
+// uses-cert: stamp GOLD B61C-9ED1-A004-EC78
 TEST_F(AnalogEndpointTest, TheBodyIsNotRead)
 {
     EXPECT_EQ(post(routes.on, "not json").body, kOnBody);
 }
 
-// uses-cert: stamp GOLD 1EF3-AEA9-B964-1386
+// uses-cert: stamp GOLD 7AB3-B0D8-D9E6-556C
 TEST_F(AnalogEndpointTest, EveryErrorOfTheControlHasItsAnswer)
 {
     for (const ErrorRow& row : kErrorRows) {
@@ -181,7 +183,7 @@ TEST_F(AnalogEndpointTest, EveryErrorOfTheControlHasItsAnswer)
     }
 }
 
-// uses-cert: stamp GOLD F357-84A2-A248-6CB1
+// uses-cert: stamp GOLD 1410-69D7-0FFD-74B0
 TEST_F(AnalogEndpointTest, EveryErrorOfTheStoreHasItsAnswer)
 {
     for (const ErrorRow& row : kErrorRows) {
@@ -194,7 +196,7 @@ TEST_F(AnalogEndpointTest, EveryErrorOfTheStoreHasItsAnswer)
     }
 }
 
-// uses-cert: stamp GOLD AE9E-A12F-2DA6-CFE3
+// uses-cert: stamp GOLD CB97-E62D-335C-FB93
 TEST_F(AnalogEndpointTest, ARefusedCommandReachesNoPort)
 {
     fakes.gate.answer = commands::Verdict::Denied;
@@ -205,7 +207,7 @@ TEST_F(AnalogEndpointTest, ARefusedCommandReachesNoPort)
     expectUntouched();
 }
 
-// uses-cert: stamp GOLD 6E62-4B5F-489E-67C6
+// uses-cert: stamp GOLD 2F20-1E8E-EAFF-63C8
 TEST_F(AnalogEndpointTest, GetAndPutAreNotServed)
 {
     for (boot::IEndpoint* endpoint : all()) {
@@ -216,3 +218,27 @@ TEST_F(AnalogEndpointTest, GetAndPutAreNotServed)
 }
 
 }  // namespace
+
+// The whole chain: route, control, gate. A restart is pending, so the
+// domain stays off and the client is told why.
+// uses-cert: stamp GOLD 4643-834C-1C4D-5E86
+TEST_F(AnalogEndpointTest, OnWithARestartPendingIsAConflict)
+{
+    platform_test::FakePowerDomain domain;
+    domain.restart.value = boot::RestartPending::Yes;
+    power::BootPresetLatch latch;
+    power::BatteryLatch battery;
+    power::AnalogControl control{
+        domain.gate, power::ChargeSafety::fromBoot(power::StartupReport{}),
+        {fakes.store, latch, battery}};
+    api::AnalogPowerPorts ports{fakes.dispatcher, control, fakes.clock,
+                                fakes.gate};
+    api::AnalogPowerEndpoint on{ports, AnalogSwitch::On};
+
+    const auto response = post(on);
+
+    EXPECT_EQ(response.status, HttpStatus::Conflict);
+    EXPECT_EQ(response.body,
+              R"({"status":"error","reason":"restart_pending"})");
+    EXPECT_TRUE(domain.enable.calls().empty());
+}

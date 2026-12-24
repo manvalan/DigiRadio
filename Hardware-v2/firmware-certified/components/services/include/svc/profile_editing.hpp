@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 67E3-39B8-14AC-ADF3
+// uses-cert: stamp-file GOLD 5BCE-249B-9148-C907
 /// @file
 /// Changes to the profile of the source in use.
 #pragma once
@@ -15,7 +15,7 @@ namespace svc {
 
 /// Writes a change to the DSP first and records it only when it sounds. The
 /// source is held meanwhile, so the change cannot land on another one.
-// uses-cert: stamp GOLD E0DB-A45C-9D75-DA7F
+// uses-cert: stamp GOLD 685D-6A35-545C-3446
 class ProfileEditing final : public IProfileEditor {
 public:
     /// Everything given must outlive this.

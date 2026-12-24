@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 67A4-26FB-8DAF-9EAD
+// uses-cert: stamp-file GOLD 77B8-B58D-ED89-E8E0
 /// @file
 /// Builders of the MOT headers of the host tests.
 #pragma once
@@ -12,7 +12,7 @@
 namespace radio_test {
 
 /// Appends four bytes, the most significant first.
-// uses-cert: stamp GOLD 2B48-AF02-3CF7-1F6A
+// uses-cert: stamp GOLD 3D15-8225-57EE-5442
 inline void putLong(Octets& out, std::uint32_t value)
 {
     putWord(out, value >> (kByteBits + kByteBits));
@@ -20,7 +20,7 @@ inline void putLong(Octets& out, std::uint32_t value)
 }
 
 /// A ContentName parameter in the long form.
-// uses-cert: stamp GOLD C895-83E4-E4D1-2423
+// uses-cert: stamp GOLD CD3B-A0BB-C2D1-5877
 inline Octets nameParam(std::string_view name)
 {
     Octets out;
@@ -36,7 +36,7 @@ inline Octets nameParam(std::string_view name)
 }
 
 /// A TriggerTime parameter in the short form.
-// uses-cert: stamp GOLD F0AB-EF8D-63D4-0D8C
+// uses-cert: stamp GOLD 080E-1338-CCC3-F251
 inline Octets timeParam(std::uint32_t word)
 {
     Octets out;
@@ -46,7 +46,7 @@ inline Octets timeParam(std::uint32_t word)
 }
 
 /// A TriggerTime parameter with seconds.
-// uses-cert: stamp GOLD 5108-F754-363F-811A
+// uses-cert: stamp GOLD B945-90F1-7300-2500
 inline Octets longTimeParam(std::uint32_t word, std::uint16_t seconds)
 {
     Octets out;
@@ -58,7 +58,7 @@ inline Octets longTimeParam(std::uint32_t word, std::uint16_t seconds)
 }
 
 /// The core of a header.
-// uses-cert: stamp GOLD 68BD-F79D-F823-41CD
+// uses-cert: stamp GOLD CFAC-BBFC-D0FA-F934
 struct CoreSpec {
     /// BodySize.
     std::uint32_t body{kSomeBody};
@@ -69,7 +69,7 @@ struct CoreSpec {
 };
 
 /// A header: the core, with the size of the whole, and its parameters.
-// uses-cert: stamp GOLD 8B2E-1C05-3BB3-BC1C
+// uses-cert: stamp GOLD 7DE1-05A1-9C95-97A5
 inline Octets headerOf(const CoreSpec& spec, const Octets& params)
 {
     const std::uint32_t size = kCoreSize + params.size();
@@ -88,7 +88,7 @@ inline Octets headerOf(const CoreSpec& spec, const Octets& params)
 }
 
 /// Two parameter lists one after the other.
-// uses-cert: stamp GOLD CADA-A379-295D-6753
+// uses-cert: stamp GOLD 0C2C-B76C-540C-A716
 inline Octets joined(Octets first, const Octets& second)
 {
     first.insert(first.end(), second.begin(), second.end());

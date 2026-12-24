@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 056B-5166-8DFB-EE30
+// uses-cert: stamp-file GOLD B069-65A9-CB23-DE43
 /// @file
 /// The reception of the radio as the signal port of the HTTP layer.
 #pragma once
@@ -13,7 +13,7 @@ namespace radio_api {
 
 /// Scores the last measure of the band the chip runs. It sends nothing to
 /// the radio: the refresh of the radio task keeps the measure recent.
-// uses-cert: stamp GOLD 3E31-0C38-977F-EB31
+// uses-cert: stamp GOLD 9C38-7A31-2C29-3BCA
 class SignalMeterAdapter final : public api::ISignalMeter {
 public:
     /// @param health  Holds the last measures.

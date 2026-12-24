@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E066-6568-DF9A-82CF
+// uses-cert: stamp-file GOLD C313-4D20-0EA6-7B2A
 /// @file
 /// The power stores and the power side built over them.
 #pragma once
@@ -19,7 +19,7 @@ struct ServicesViews;
 
 /// The power stores and the power side: the declared battery, the stored
 /// preference, the dispatcher of the preset token and the side itself.
-// uses-cert: stamp GOLD D8F5-3C88-8A76-4E92
+// uses-cert: stamp GOLD F62B-ED6A-686A-F305
 struct PowerStores {
     /// Builds the stores over the NVS seam and the side over the platform;
     /// the status cell of the views is the one the health section reads.
@@ -39,12 +39,6 @@ struct PowerStores {
     /// Whether the board is about to reboot: what may switch the analog
     /// domain on asks it first.
     const boot::IRestartPending& restartPending;
-
-    /// What the listening side is built over; the clock and the choice come
-    /// from the link and the audio side.
-    [[nodiscard]] ListenSideParts listening(
-        const core::IMonotonicClock& uptime,
-        svc::IListenerChoice& choice) noexcept;
 };
 
 }  // namespace firmware

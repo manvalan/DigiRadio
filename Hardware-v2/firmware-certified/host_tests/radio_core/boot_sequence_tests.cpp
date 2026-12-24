@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 06E1-49C4-05A6-EBB6
+// uses-cert: stamp-file GOLD A7D3-7C94-2ADF-7104
 /// @file
 /// Host tests of the order of the boot: reset, commands, waits.
 
@@ -14,7 +14,7 @@ namespace {
 using radio_test::Step;
 
 /// The journal with the SET_PROPERTY commands of FM at its end.
-// uses-cert: stamp GOLD A996-DCEB-4722-6456
+// uses-cert: stamp GOLD 7FED-90F5-5C97-A309
 radio_test::Journal configured(radio_test::Journal journal)
 {
     journal.insert(journal.end(), radio_test::kFmProperties,
@@ -42,7 +42,7 @@ const radio_test::Journal kBootJournal = {
 
 /// The payload of a transfer starts with the byte at this place of the
 /// image and goes on with zeros only.
-// uses-cert: stamp GOLD 4B50-F8EF-4792-928E
+// uses-cert: stamp GOLD FB3D-223C-A6FF-910C
 void expectPadded(const std::vector<std::uint8_t>& transfer,
                   std::size_t lastAt)
 {
@@ -58,7 +58,7 @@ void expectPadded(const std::vector<std::uint8_t>& transfer,
 }  // namespace
 
 /// RSTB, waits and commands come in the legacy order.
-// uses-cert: stamp GOLD EDE3-3927-5015-9883
+// uses-cert: stamp GOLD 428F-1A39-3282-67B6
 TEST(BootSequence, FollowsTheLegacyOrder)
 {
     radio_test::LoaderRig rig;
@@ -68,7 +68,7 @@ TEST(BootSequence, FollowsTheLegacyOrder)
 }
 
 /// POWER_UP carries the crystal data that was passed in.
-// uses-cert: stamp GOLD 18FD-AACB-A8FD-C5FC
+// uses-cert: stamp GOLD 5B2A-C57B-C585-C168
 TEST(BootSequence, PowersUpWithTheBoardCrystal)
 {
     radio_test::LoaderRig rig;
@@ -78,7 +78,7 @@ TEST(BootSequence, PowersUpWithTheBoardCrystal)
 }
 
 /// A value that changes reaches the chip at the next boot.
-// uses-cert: stamp GOLD 4657-D949-1915-CCC0
+// uses-cert: stamp GOLD 8878-1DD4-81E2-C84E
 TEST(BootSequence, AsksTheSourceAtEveryBoot)
 {
     radio_test::LoaderRig rig;
@@ -90,7 +90,7 @@ TEST(BootSequence, AsksTheSourceAtEveryBoot)
 }
 
 /// Patch first, then the application of the band.
-// uses-cert: stamp GOLD 2C62-02AC-A737-F054
+// uses-cert: stamp GOLD 8367-94C2-237E-3472
 TEST(BootSequence, LoadsTheApplicationOfTheBand)
 {
     radio_test::LoaderRig rig;
@@ -104,7 +104,7 @@ TEST(BootSequence, LoadsTheApplicationOfTheBand)
 }
 
 /// The chip of a slow boot becomes ready within the CTS limit.
-// uses-cert: stamp GOLD 60E5-2B5C-6B9E-5FFC
+// uses-cert: stamp GOLD 551C-8071-07C2-B850
 TEST(BootSequence, WaitsForASlowBoot)
 {
     radio_test::LoaderRig rig;
@@ -115,7 +115,7 @@ TEST(BootSequence, WaitsForASlowBoot)
 }
 
 /// Part information is read and kept.
-// uses-cert: stamp GOLD 2FEE-99C1-BFE2-902C
+// uses-cert: stamp GOLD 5DEF-4D0B-5377-2C35
 TEST(BootSequence, KeepsThePartInfo)
 {
     radio_test::LoaderRig rig;
@@ -128,7 +128,7 @@ TEST(BootSequence, KeepsThePartInfo)
 }
 
 /// The duration is the time the clock moved.
-// uses-cert: stamp GOLD AB41-108F-C9CA-9F7A
+// uses-cert: stamp GOLD EE15-3AAC-464A-19D3
 TEST(BootSequence, ReportsTheDuration)
 {
     radio_test::LoaderRig rig;
@@ -139,7 +139,7 @@ TEST(BootSequence, ReportsTheDuration)
 
 /// The ROM patch goes in pieces of 124 bytes, as the legacy firmware sends
 /// it: the last one is padded with zeros to the full length.
-// uses-cert: stamp GOLD 38F8-2252-9CED-20C1
+// uses-cert: stamp GOLD 0478-2EB6-C2A5-5E56
 TEST(BootSequence, LoadsThePatchInPiecesOfTheLegacy)
 {
     radio_test::LoaderRig rig;
@@ -155,7 +155,7 @@ TEST(BootSequence, LoadsThePatchInPiecesOfTheLegacy)
 }
 
 /// The application goes in pieces of 2044 bytes, the last one padded too.
-// uses-cert: stamp GOLD A0A8-6199-5430-40FB
+// uses-cert: stamp GOLD 35DE-D185-C1BE-35B2
 TEST(BootSequence, LoadsTheApplicationInFullPieces)
 {
     radio_test::LoaderRig rig;

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9EF7-399F-BBE4-9955
+// uses-cert: stamp-file GOLD AD27-4B40-9AEE-0874
 /// @file
 /// Place where new Wi-Fi credentials are kept.
 #pragma once
@@ -10,7 +10,7 @@
 namespace boot {
 
 /// Stores valid Wi-Fi credentials, all or nothing.
-// uses-cert: stamp GOLD F90F-C901-4816-666A
+// uses-cert: stamp GOLD 85D1-9F8D-F0E4-02C2
 class IWifiCredentialSink {
 public:
     /// Lets the concrete sink release its resources.

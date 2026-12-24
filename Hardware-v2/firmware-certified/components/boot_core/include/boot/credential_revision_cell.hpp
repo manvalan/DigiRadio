@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EEB2-8636-696D-E4C7
+// uses-cert: stamp-file GOLD 99DB-5CFA-0A92-1A70
 /// @file
 /// Number of the last save of the Wi-Fi credentials, shared between tasks.
 #pragma once
@@ -12,7 +12,7 @@ namespace boot {
 enum class CredentialRevision : std::uint32_t {};
 
 /// Tells the Wi-Fi task that another task has saved new credentials.
-// uses-cert: stamp GOLD A41A-D960-FDA8-8D97
+// uses-cert: stamp GOLD 4570-0F88-F54E-98F2
 class CredentialRevisionCell {
 public:
     /// Records that new credentials have been saved.

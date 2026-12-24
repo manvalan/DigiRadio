@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6D8B-87EA-9BA9-8AB1
+// uses-cert: stamp-file GOLD 020F-BF6E-A249-AFD5
 /// @file
 /// Loads the five words of one EQ stage into the running program.
 
@@ -11,7 +11,7 @@
 
 namespace dsp {
 
-// uses-cert: stamp GOLD 4655-750C-FE36-4F58
+// uses-cert: stamp GOLD C671-9515-C7A4-FF58
 std::expected<void, DspError> VerifiedStageWriter::write(
     EqStage stage, const EqWords& words)
 {
@@ -25,7 +25,7 @@ std::expected<void, DspError> VerifiedStageWriter::write(
         .and_then([this, stage, &words] { return verify(stage, words); });
 }
 
-// uses-cert: stamp GOLD 9873-2866-5391-5305
+// uses-cert: stamp GOLD B6F6-EEB3-3892-D14A
 std::expected<void, DspError> VerifiedStageWriter::verify(
     EqStage stage, const EqWords& words)
 {

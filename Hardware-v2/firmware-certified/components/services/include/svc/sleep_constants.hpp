@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD EC28-B0E2-4E85-F152
+// uses-cert: stamp-file GOLD 154C-AEA1-5500-6417
 /// @file
 /// Values of the sleep timer.
 #pragma once
@@ -29,6 +29,6 @@ inline constexpr core::Delay<core::ms> kSleepTickPeriod{200};
 
 /// Words of svc::SleepPhase, indexed by its value.
 inline constexpr auto kSleepPhaseTokens = std::to_array<std::string_view>(
-    {"idle", "running", "fading", "silencing", "standby", "resuming"});
+    {"idle", "running", "fading", "resuming"});
 
 }  // namespace svc

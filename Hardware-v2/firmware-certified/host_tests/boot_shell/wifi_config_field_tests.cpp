@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2BB4-2DD1-95BD-D1E1
+// uses-cert: stamp-file GOLD 53B1-79EA-4776-09A5
 /// @file
 /// Host tests of the copy of SSID and passphrase into the driver fields.
 
@@ -24,7 +24,7 @@ using PassField =
 
 /// A field in which no byte has been written by a copy.
 template <class Field>
-// uses-cert: stamp GOLD 8FD9-525E-7F6E-1334
+// uses-cert: stamp GOLD 463C-39AE-1C2B-04B6
 Field unwritten()
 {
     Field field{};
@@ -33,7 +33,7 @@ Field unwritten()
 }
 
 /// The text of the first bytes of a field.
-// uses-cert: stamp GOLD DAB0-966D-A08B-5AB9
+// uses-cert: stamp GOLD ECB1-A24D-4B81-7E35
 std::string textOf(std::span<const std::uint8_t> bytes)
 {
     return std::string(bytes.begin(), bytes.end());
@@ -44,14 +44,14 @@ constexpr char kHexKey[] =
     "0123456789abcdef0123456789ABCDEF0123456789abcdef0123456789ABCDEF";
 
 /// The two driver fields after the copy of the given credentials.
-// uses-cert: stamp GOLD 59D6-C7BD-FC64-82AD
+// uses-cert: stamp GOLD A1C0-A59B-9787-0C08
 struct Fields {
     SsidField ssid = unwritten<SsidField>();
     PassField password = unwritten<PassField>();
 };
 
 /// Fields filled from credentials that the rules accept.
-// uses-cert: stamp GOLD 0AF5-9C72-8319-3606
+// uses-cert: stamp GOLD DC33-1D2D-E6E3-1020
 Fields filledWith(const std::string& ssid, const std::string& password)
 {
     const auto made = boot::WifiCredentials::create(ssid, password);
@@ -66,7 +66,7 @@ Fields filledWith(const std::string& ssid, const std::string& password)
 }
 
 /// True when every byte is zero.
-// uses-cert: stamp GOLD BC83-90FB-D558-6209
+// uses-cert: stamp GOLD 23D2-C1AE-15F1-CC31
 bool allZero(std::span<const std::uint8_t> bytes)
 {
     return std::ranges::all_of(bytes, [](std::uint8_t b) { return b == 0; });
@@ -75,7 +75,7 @@ bool allZero(std::span<const std::uint8_t> bytes)
 }  // namespace
 
 /// An SSID as long as the field arrives whole, with no terminator.
-// uses-cert: stamp GOLD C183-37DC-2F3D-B544
+// uses-cert: stamp GOLD E39A-6DF2-2728-0395
 TEST(WifiConfigField, AnSsidOfMaximumBytesArrivesWhole)
 {
     const std::string ssid =
@@ -87,7 +87,7 @@ TEST(WifiConfigField, AnSsidOfMaximumBytesArrivesWhole)
 }
 
 /// An SSID of one byte is followed by zeros only.
-// uses-cert: stamp GOLD BF2B-E06D-C442-9495
+// uses-cert: stamp GOLD 79ED-7B99-BCF7-C47A
 TEST(WifiConfigField, AnSsidOfOneByteIsFollowedByZeros)
 {
     auto field = unwritten<SsidField>();
@@ -97,7 +97,7 @@ TEST(WifiConfigField, AnSsidOfOneByteIsFollowedByZeros)
 }
 
 /// An SSID longer than the field is refused before any copy.
-// uses-cert: stamp GOLD C653-DBC2-1B8F-80BA
+// uses-cert: stamp GOLD 16CF-AC23-68BF-2336
 TEST(WifiConfigField, AnSsidLongerThanTheMaximumIsRefused)
 {
     const std::string ssid(boot::kWifiSsidMaxBytes + 1, 'a');
@@ -107,7 +107,7 @@ TEST(WifiConfigField, AnSsidLongerThanTheMaximumIsRefused)
 }
 
 /// The copy never writes past the field it was given.
-// uses-cert: stamp GOLD BCA9-F517-D67A-3A43
+// uses-cert: stamp GOLD 8253-D2C0-250C-2BD9
 TEST(WifiConfigField, ALongerTextStopsAtTheEndOfTheField)
 {
     auto field = unwritten<PassField>();
@@ -120,7 +120,7 @@ TEST(WifiConfigField, ALongerTextStopsAtTheEndOfTheField)
 }
 
 /// A key of 64 hex digits fills the password field, with no byte lost.
-// uses-cert: stamp GOLD B60A-F471-FD9C-80EB
+// uses-cert: stamp GOLD FCE3-4B02-CDEC-A66C
 TEST(WifiConfigField, AHexKeyFillsThePasswordField)
 {
     const Fields fields = filledWith("net", kHexKey);
@@ -129,7 +129,7 @@ TEST(WifiConfigField, AHexKeyFillsThePasswordField)
 }
 
 /// The longest passphrase arrives whole and ends with its terminator.
-// uses-cert: stamp GOLD 390B-7B0D-7F2B-923F
+// uses-cert: stamp GOLD A62A-A987-FE6C-FACA
 TEST(WifiConfigField, ThePassphraseKeepsItsTerminator)
 {
     const std::string pass(boot::kWifiPassphraseMaxBytes, 'p');
@@ -142,7 +142,7 @@ TEST(WifiConfigField, ThePassphraseKeepsItsTerminator)
 
 /// An SSID of maximum bytes and an open network's empty password: each text
 /// lands in its own field.
-// uses-cert: stamp GOLD 33BF-C5B3-760F-616E
+// uses-cert: stamp GOLD 22CC-92F1-A066-19A5
 TEST(WifiConfigField, EachTextLandsInItsOwnField)
 {
     const std::string ssid(boot::kWifiSsidMaxBytes, 's');

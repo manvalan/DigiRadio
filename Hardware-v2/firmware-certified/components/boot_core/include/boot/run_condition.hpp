@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9659-303B-49E0-B87F
+// uses-cert: stamp-file GOLD F35F-FDB1-FFB7-A7FF
 /// @file
 /// Condition that tells a periodic loop whether to run another period.
 #pragma once
@@ -7,7 +7,7 @@ namespace boot {
 
 /// Stop condition of a periodic loop. It is injected, so that a loop never
 /// runs forever by construction: the board decides it, the tests fake it.
-// uses-cert: stamp GOLD EE9E-15D0-EF09-51C7
+// uses-cert: stamp GOLD 4A9A-6381-8C9C-729D
 class IRunCondition {
 public:
     /// Lets the concrete condition release its resources.

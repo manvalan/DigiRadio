@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 7485-A91E-F9B8-4A33
+// uses-cert: stamp-file GOLD 8798-63EF-D6C9-41F4
 /// @file
 /// Reading of the Si4684 reply bytes.
 
@@ -8,14 +8,14 @@
 
 namespace radio {
 
-// uses-cert: stamp GOLD C7D4-3A03-2455-E5F7
+// uses-cert: stamp GOLD D0BE-F2CA-8058-678D
 SiReply::SiReply(const std::array<std::uint8_t, kStatusBytes>& status,
                  std::span<const std::uint8_t> payload) noexcept
     : status_(status), payload_(payload)
 {
 }
 
-// uses-cert: stamp GOLD 8D6C-F8F5-64D8-9C0B
+// uses-cert: stamp GOLD 3970-BF51-10AE-E5B8
 RadioResult<SiReply> SiReply::parse(
     std::span<const std::uint8_t> raw) noexcept
 {
@@ -31,19 +31,19 @@ RadioResult<SiReply> SiReply::parse(
     return SiReply(status, body.subspan(kStatusBytes));
 }
 
-// uses-cert: stamp GOLD FA0B-36B0-0E75-AB0B
+// uses-cert: stamp GOLD DAAC-3D53-887C-67AC
 const std::array<std::uint8_t, kStatusBytes>& SiReply::status() const noexcept
 {
     return status_;
 }
 
-// uses-cert: stamp GOLD 17DA-431A-75C2-73B8
+// uses-cert: stamp GOLD A726-6E9C-298E-E5BA
 std::span<const std::uint8_t> SiReply::payload() const noexcept
 {
     return payload_;
 }
 
-// uses-cert: stamp GOLD 58CB-6DA3-72D5-1642
+// uses-cert: stamp GOLD 307C-9158-FA12-31C9
 RadioStatus SiReply::accepted() const noexcept
 {
     const std::uint8_t first = status_.front();
