@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD FB63-F473-75FC-F4A0
+// uses-cert: stamp-file GOLD EB09-4879-58C2-367A
 /// @file
 /// Recovery endpoint: boot the idle safe image or refuse with a reason.
 
@@ -9,14 +9,15 @@
 
 namespace boot {
 
-// uses-cert: stamp GOLD 7B16-0917-3196-8719
-RecoveryEndpoint::RecoveryEndpoint(ISlotTable& slots,
-                                   IBootControl& control) noexcept
-    : slots_(slots), control_(control)
+// uses-cert: stamp GOLD C1F9-C776-7154-F531
+RecoveryEndpoint::RecoveryEndpoint(
+    ISlotTable& slots, IBootControl& control,
+    const InstallStatusCell& install) noexcept
+    : slots_(slots), control_(control), install_(install)
 {
 }
 
-// uses-cert: stamp GOLD B7AB-0660-7650-D8B0
+// uses-cert: stamp GOLD A0E1-CF7D-40B1-60A9
 HttpResponse RecoveryEndpoint::handle(const HttpRequest& request)
 {
     if (request.method != HttpMethod::Post) {
@@ -28,7 +29,7 @@ HttpResponse RecoveryEndpoint::handle(const HttpRequest& request)
     return bootSafeImage();
 }
 
-// uses-cert: stamp GOLD DDDB-876B-312F-1DA2
+// uses-cert: stamp GOLD F73A-95D3-6633-E4A0
 HttpResponse RecoveryEndpoint::bootSafeImage()
 {
     const auto safe = findRestorableSafeSlot(slots_);

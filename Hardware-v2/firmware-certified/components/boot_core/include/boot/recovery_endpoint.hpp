@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 585E-F099-1392-AE7D
+// uses-cert: stamp-file GOLD 3C96-8B8E-8F8E-6EA1
 /// @file
 /// Endpoint that asks the board to boot the safe image.
 #pragma once
@@ -6,6 +6,7 @@
 #include "boot/boot_control.hpp"
 #include "boot/endpoint.hpp"
 #include "boot/http_types.hpp"
+#include "boot/install_status.hpp"
 #include "boot/slot_table.hpp"
 
 namespace boot {
@@ -13,11 +14,13 @@ namespace boot {
 /// Boots the safe image on POST to the recovery path. The image is the one
 /// on the flash that is not running; with none, or with a restart already
 /// pending, the answer is a conflict.
-// uses-cert: stamp GOLD E823-3448-E8A5-722A
+// uses-cert: stamp GOLD FBDE-B2F6-493D-2ABC
 class RecoveryEndpoint : public IEndpoint {
 public:
-    /// Binds the endpoint to the slot table and to the boot control.
-    RecoveryEndpoint(ISlotTable& slots, IBootControl& control) noexcept;
+    /// Binds the endpoint to the slot table, to the boot control and to the
+    /// status of the installer.
+    RecoveryEndpoint(ISlotTable& slots, IBootControl& control,
+                     const InstallStatusCell& install) noexcept;
 
     /// Selects the safe image and restarts after the answer, or refuses.
     [[nodiscard]] HttpResponse handle(const HttpRequest& request) override;
@@ -27,6 +30,7 @@ private:
 
     ISlotTable& slots_;
     IBootControl& control_;
+    const InstallStatusCell& install_;
 };
 
 }  // namespace boot

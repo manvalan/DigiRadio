@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD AA55-EA0B-6CAC-6F94
+// uses-cert: stamp-file GOLD FF51-7EB9-F581-FE1D
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -208,13 +208,14 @@ Bluetooth::Bluetooth(boot_shell::IEspNvsApi& nvs,
 
 /// The web side reads the health through the bridge, bound later by the
 /// supervision that builds the health source.
-// uses-cert: stamp GOLD 3D03-6DAC-EBF4-69F4
+// uses-cert: stamp GOLD 3B9D-2BE6-B77C-1663
 Web::Web(Foundations& base, RadioSeams& radio)
     : members(base),
       healthEndpoint(bridge, boot::BuildInfo{kFirmwareName},
                      members.identity.source,
                      healthSections(base, members, power)),
-      recoveryEndpoint(base.persistence.table, base.persistence.control),
+      recoveryEndpoint(base.persistence.table, base.persistence.control,
+                       base.maintenance.start.install),
       upload(base.persistence.table, base.roaming.guard.sink,
              base.persistence.control, base.roaming.guard.power),
       server(radio.http,
