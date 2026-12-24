@@ -6,20 +6,20 @@
 
 namespace recovery_shell {
 
-// uses-cert: stamp GOLD 3D89-57E4-0A3F-3B15
+// uses-cert: stamp GOLD CDA3-9D70-80D6-2F92
 InstallLock::InstallLock(platform::AnalogGate& gate,
                          SlotClaim& claim) noexcept
     : gate_(gate), claim_(claim)
 {
 }
 
-// uses-cert: stamp GOLD 5695-33E8-35DC-2C18
+// uses-cert: stamp GOLD 3AB4-A1DB-FA2A-1238
 InstallLock::~InstallLock()
 {
     release();
 }
 
-// uses-cert: stamp GOLD 3141-0468-A1F6-220C
+// uses-cert: stamp GOLD 2BD5-BAF1-27EE-B8DC
 void InstallLock::take() noexcept
 {
     if (held_ || gate_.otaLocked() || !claim_.claim(FlashUser::Installer)) {
@@ -29,7 +29,7 @@ void InstallLock::take() noexcept
     held_ = true;
 }
 
-// uses-cert: stamp GOLD F88A-4AAF-28FF-0CF4
+// uses-cert: stamp GOLD 727D-63FB-B222-B7CF
 void InstallLock::release() noexcept
 {
     if (!held_) {
@@ -40,7 +40,7 @@ void InstallLock::release() noexcept
     held_ = false;
 }
 
-// uses-cert: stamp GOLD C54A-7F76-301D-C865
+// uses-cert: stamp GOLD EFD6-9AB9-946C-B105
 bool InstallLock::takenByOthers() const noexcept
 {
     return !held_ && (gate_.otaLocked() ||

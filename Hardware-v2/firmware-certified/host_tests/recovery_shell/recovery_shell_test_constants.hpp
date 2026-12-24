@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9BFD-931A-1ED0-261F
+// uses-cert: stamp-file GOLD 272E-D105-3CEE-388D
 /// @file
 /// Values of the host tests of recovery_shell.
 #pragma once
@@ -51,5 +51,15 @@ constexpr core::Size<core::bytes> kUploadBytes{1024};
 
 /// The instant the gate is commanded at.
 constexpr core::Delay<core::ms> kCommandedAt{1000};
+
+}  // namespace recovery_shell_test
+
+namespace recovery_shell_test {
+
+/// The tries of an installation that fails for good.
+constexpr std::size_t kAllTries = 3;
+
+/// An instant of the services loop.
+constexpr core::Delay<core::ms> kFirstTick{5000};
 
 }  // namespace recovery_shell_test

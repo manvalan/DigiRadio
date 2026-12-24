@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD E9BB-A951-A8DB-862B
+// uses-cert: stamp-file GOLD 4B97-1F73-BC03-7C75
 /// @file
 /// Member names and tokens of the app contract, taken from the legacy
 /// firmware.
@@ -243,6 +243,7 @@ constexpr std::string_view kSchema = "schema";
 constexpr std::string_view kBoard = "board";
 constexpr std::string_view kProject = "project";
 constexpr std::string_view kSha256 = "sha256";
+constexpr std::string_view kRecovery = "recovery";
 constexpr std::string_view kElfSha256 = "elf_sha256";
 constexpr std::string_view kSize = "size";
 constexpr std::string_view kUrl = "url";

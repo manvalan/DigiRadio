@@ -1736,13 +1736,15 @@ add_library(net_api
   ../components/net_api/src/release_types.cpp
   ../components/net_api/src/release_manifest.cpp
   ../components/net_api/src/site_approval.cpp
+  ../components/net_api/src/recovery_member.cpp
+  ../components/net_api/src/site_recovery.cpp
   ../components/net_api/src/route_features.cpp
   ../components/net_api/src/safe_ap_name.cpp
   ../components/net_api/src/version_codec.cpp
   ../components/net_api/src/version_endpoint.cpp)
 target_include_directories(net_api PUBLIC ../components/net_api/include)
 target_link_libraries(net_api PUBLIC commands core boot_core svc_stations svc_clock
-  power_core dsp_core bt1058)
+  power_core dsp_core bt1058 recovery_core)
 
 add_executable(release_types_tests net_api/release_types_tests.cpp)
 target_link_libraries(release_types_tests PRIVATE net_api GTest::gtest_main)
@@ -4398,11 +4400,15 @@ add_library(recovery_shell
   ../components/recovery_shell/src/slot_claim.cpp
   ../components/recovery_shell/src/claiming_ota_sink.cpp
   ../components/recovery_shell/src/install_lock.cpp
-  ../components/recovery_shell/src/nvs_install_record.cpp)
+  ../components/recovery_shell/src/nvs_install_record.cpp
+  ../components/recovery_shell/src/board_install_facts.cpp
+  ../components/recovery_shell/src/recovery_job.cpp
+  ../components/recovery_shell/src/recovery_periodic.cpp)
 target_include_directories(recovery_shell PUBLIC
-  ../components/recovery_shell/include)
+  ../components/recovery_shell/include
+  ../components/net_shell/include)
 target_link_libraries(recovery_shell PUBLIC recovery_core boot_shell_logic
-  platform_core)
+  platform_core power_core net_api)
 
 add_executable(idf_slot_flash_tests
   recovery_shell/idf_slot_flash_tests.cpp)
@@ -4426,3 +4432,29 @@ add_executable(install_record_tests
 target_link_libraries(install_record_tests PRIVATE recovery_shell
   boot_shell_fakes GTest::gtest_main)
 add_test(NAME install_record_tests COMMAND install_record_tests)
+
+add_executable(recovery_member_tests net_api/recovery_member_tests.cpp)
+target_link_libraries(recovery_member_tests PRIVATE net_api
+  GTest::gtest_main)
+add_test(NAME recovery_member_tests COMMAND recovery_member_tests)
+
+add_executable(board_install_facts_tests
+  recovery_shell/board_install_facts_tests.cpp)
+target_include_directories(board_install_facts_tests PRIVATE platform_core
+  power_core)
+target_link_libraries(board_install_facts_tests PRIVATE recovery_shell
+  GTest::gtest_main)
+add_test(NAME board_install_facts_tests COMMAND board_install_facts_tests)
+
+add_executable(recovery_job_tests recovery_shell/recovery_job_tests.cpp)
+target_include_directories(recovery_job_tests PRIVATE platform_core
+  power_core)
+target_link_libraries(recovery_job_tests PRIVATE recovery_shell
+  GTest::gtest_main)
+add_test(NAME recovery_job_tests COMMAND recovery_job_tests)
+
+add_executable(recovery_periodic_tests
+  recovery_shell/recovery_periodic_tests.cpp)
+target_link_libraries(recovery_periodic_tests PRIVATE recovery_shell
+  GTest::gtest_main)
+add_test(NAME recovery_periodic_tests COMMAND recovery_periodic_tests)
