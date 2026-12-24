@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 6F70-58FA-6A72-66DA
+// uses-cert: stamp-file GOLD D692-CD25-BC22-CBE8
 /// @file
 /// Host tests of the switch-on by a listening command: what it asks, what it
 /// refuses, what it records and when the preference is written.
@@ -313,4 +313,42 @@ TEST(ListenStarter, ACommandThatRanBeforeARestartStoresNothing)
     rig.starter.listened(commands::Channel::Http);
 
     EXPECT_EQ(rig.preference.writes, 0);
+}
+
+// uses-cert: stamp GOLD 3811-B111-349D-A198
+TEST(ListenStarter, TheButtonSwitchesOnAndItsPreferenceIsKept)
+{
+    ListenRig rig;
+
+    const auto answer = rig.starter.start(std::nullopt,
+                                          commands::Channel::Button, kAsked);
+    rig.starter.tick(kSettled);
+
+    EXPECT_EQ(answer, api::ListenStart::Starting);
+    EXPECT_EQ(rig.control.ons, 1);
+    EXPECT_TRUE(rig.listening());
+    EXPECT_EQ(rig.preference.source, platform::CommandSource::Button);
+}
+
+// uses-cert: stamp GOLD 64E1-686C-3782-A451
+TEST(ListenStarter, ACommandListenedFromTheButtonIsKept)
+{
+    ListenRig rig;
+
+    rig.starter.listened(commands::Channel::Button);
+
+    EXPECT_TRUE(rig.listening());
+    EXPECT_EQ(rig.preference.source, platform::CommandSource::Button);
+}
+
+// uses-cert: stamp GOLD 627F-338B-445C-990A
+TEST(ListenStarter, TheButtonStopsAsAPerson)
+{
+    ListenRig rig;
+    ASSERT_TRUE(rig.play(kFirst));
+
+    const auto stopped =
+        rig.stopper.stop(commands::Channel::Button, kSettled);
+
+    EXPECT_EQ(stopped, api::ListenStopped::Stopping);
 }

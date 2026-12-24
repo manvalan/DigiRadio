@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD C7FE-E645-78D9-D6EC
+// uses-cert: stamp-file GOLD 5C3C-1A2E-9054-EA83
 /// @file
 /// A listening command with the analog domain off switches it on; the
 /// preference to listen is stored once the domain has come up.
@@ -39,7 +39,7 @@ struct ListenPorts {
 /// Starts the listening for the routes. The requested station is only
 /// recorded: the resume of the saved state tunes it when the domain is up.
 /// Routes call it from their task, tick() runs on the services task.
-// uses-cert: stamp GOLD F2CE-F47A-4EC8-FD3C
+// uses-cert: stamp GOLD 883A-E72C-ADFF-374E
 class ListenStarter final : public api::IListenStart,
                             public core::IPeriodic {
 public:
@@ -49,15 +49,16 @@ public:
     /// RestartPending while the board is about to reboot, with nothing
     /// asked nor recorded and a switch-off still muting left to run.
     /// Otherwise that switch-off is dropped first: the last request of a
-    /// person wins. AlreadyOn with the domain on. Otherwise only HTTP may
-    /// switch it on (Denied for any other channel); while it settles the
-    /// switch-on is not asked again. A refusal is returned and records
+    /// person wins. AlreadyOn with the domain on. Otherwise only a channel
+    /// that may switch on does it (Denied for any other); while it settles
+    /// the switch-on is not asked again. A refusal is returned and records
     /// nothing.
     [[nodiscard]] std::expected<api::ListenStart, platform::PlatformError>
     start(const std::optional<svc::TuneTarget>& target,
           commands::Channel channel, core::Instant<core::ms> now) override;
 
-    /// Over HTTP stores the preference On, unless it is already stored.
+    /// From a channel that may switch on, stores the preference On, unless
+    /// it is already stored.
     void listened(commands::Channel channel) override;
 
     /// Forgets a switch-on still settling: a stop came, so its preference
@@ -70,23 +71,25 @@ public:
 
 private:
     /// Where the domain stands, switching it on when it is off, as POST
-    /// /api/analog/on does: over HTTP only, and not again while it settles.
+    /// /api/analog/on does, and not again while it settles.
     [[nodiscard]] std::expected<api::ListenStart, platform::PlatformError>
     raise(commands::Channel channel, core::Instant<core::ms> now);
 
     /// Keeps the station and waits for the domain to come up.
-    void expect(const std::optional<svc::TuneTarget>& target);
+    void expect(const std::optional<svc::TuneTarget>& target,
+                commands::Channel channel);
 
-    /// Writes the preference On only when it changes, and never while a
-    /// restart is pending.
-    void preferListening();
+    /// Writes the preference On in the name of the channel, only when it
+    /// changes, when the channel may switch on and never while a restart is
+    /// pending.
+    void preferListening(commands::Channel channel);
 
     /// Whether the board is about to reboot.
     [[nodiscard]] bool restarting() const noexcept;
 
     ListenPorts ports_;
-    /// A listening command waits for the domain to come up.
-    bool pending_{false};
+    /// Who asked the switch-on still waiting for the domain to come up.
+    std::optional<commands::Channel> asker_;
     std::mutex mutex_;
 };
 
