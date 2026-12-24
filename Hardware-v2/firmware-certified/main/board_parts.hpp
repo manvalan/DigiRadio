@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3023-95D7-FC7B-C0B1
+// uses-cert: stamp-file GOLD DD5D-62BC-365D-874E
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -39,6 +39,7 @@
 #include "composition/peripheral_diagnostics.hpp"
 #include "composition/platform_steps.hpp"
 #include "composition/power_side.hpp"
+#include "power_shell/nvs_full_charge.hpp"
 #include "net_shell/api_server.hpp"
 #include "net_shell/idf_work_signal.hpp"
 #include "net_shell/long_worker_task.hpp"
@@ -121,7 +122,7 @@ struct Diagnostics {
 
 /// The power stores and the power side: the declared battery, the stored
 /// preference, the dispatcher of the preset token and the side itself.
-// uses-cert: stamp GOLD 4666-A23D-7702-ADBB
+// uses-cert: stamp GOLD 057F-8E7F-4957-CB68
 struct PowerStores {
     /// Builds the stores over the NVS seam and the side over the platform;
     /// the status cell is the one the health section reads.
@@ -130,6 +131,8 @@ struct PowerStores {
 
     /// The declared battery, in NVS.
     power_shell::NvsBatteryFitment fitment;
+    /// The full charge the app shows as 100 %, in NVS.
+    power_shell::NvsFullCharge fullCharge;
     /// The automatic power-on preference, in NVS.
     power_shell::NvsAnalogPreference preference;
     /// Gives the token of the boot preset when the policy allows it.

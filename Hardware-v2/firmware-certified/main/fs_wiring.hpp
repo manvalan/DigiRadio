@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2181-46BA-4D2C-EE70
+// uses-cert: stamp-file GOLD C70E-B141-3F98-D5F1
 /// @file
 /// The filesystem on U3 over the transport by hand, the fs task that is the
 /// only writer of U3, and the services loop that mounts it.
@@ -12,6 +12,10 @@
 #include "boot/run_condition.hpp"
 #include "boot/wifi_roaming.hpp"
 #include "boot_shell/periodic_task.hpp"
+#include "composition/battery_update_power.hpp"
+#include "composition/boot_format_window.hpp"
+#include "boot/boot_state_query.hpp"
+#include "power/battery_state.hpp"
 #include "storage/file_store.hpp"
 #include "storage/flash_session.hpp"
 #include "storage/fs_access.hpp"
@@ -33,10 +37,15 @@
 #include "listen_side.hpp"
 #include "u3_wiring.hpp"
 
+namespace composition {
+class PowerSide;
+}  // namespace composition
+
 namespace firmware {
 
 struct FsSide;
 struct Link;
+struct SystemSources;
 
 /// The files of the volume and the lock that guards them. They exist from
 /// the boot on and answer NotMounted until the volume is mounted.
@@ -77,7 +86,7 @@ struct FsBlock {
 };
 
 /// The volume and its one owner.
-// uses-cert: stamp GOLD 5F1E-4442-0442-EBF6
+// uses-cert: stamp GOLD AA57-E08C-7BAF-1B97
 struct FsCore {
     /// The volume beats and yields between the erased blocks of a format.
     FsCore(FsSide& side, FsBlock& block,
@@ -95,7 +104,7 @@ struct FsCore {
 
 /// The fs task: the mount, the formats, and the hook once the volume is
 /// mounted.
-// uses-cert: stamp GOLD 4450-13E0-9F43-8188
+// uses-cert: stamp GOLD 77CA-2EF2-25A9-FCAB
 struct FsRunner {
     /// Builds the task; starts nothing.
     FsRunner(FsSide& side, FsCore& core, Link& link,
@@ -114,7 +123,7 @@ struct FsRunner {
 };
 
 /// What exists once U3 has been looked at.
-// uses-cert: stamp GOLD 51F0-7516-49D8-B3AA
+// uses-cert: stamp GOLD 4A97-8E91-4C05-4745
 struct FsStack {
     /// Builds the device, the volume and the task over the probe.
     FsStack(FsSide& side, const storage::U3Probe& probe, Link& link,
@@ -136,13 +145,32 @@ struct NoMountedWork final : public storage::IMountedHook {
                     const storage::IFileReader& reader) override;
 };
 
+/// What may hold a mount or a format: the update, and for a blank part the
+/// battery and the trial of the running image.
+// uses-cert: stamp GOLD 54C7-6793-925F-E621
+struct FsConditions {
+    /// Reads the sources, which must outlive the conditions.
+    FsConditions(const boot::IOtaState& update,
+                 const power::BatteryLatch& battery,
+                 const boot::IBootStateQuery& image) noexcept;
+
+    /// Whether an update is being received.
+    storage_health::BootOtaState ota;
+    /// TooLow on a battery too low for an update.
+    composition::BatteryUpdatePower power;
+    /// The window of the format of a blank part, over the power and the
+    /// state of the running image.
+    composition::BootFormatWindow window;
+};
+
 /// The filesystem of the board. Its tick, on the fs task, mounts the volume
 /// or hands over a format.
-// uses-cert: stamp GOLD 7FE6-BCF9-66E0-FF54
+// uses-cert: stamp GOLD 690A-031E-8ECF-6A51
 struct FsSide final : public core::IPeriodic {
     /// Builds what exists before the look at U3; touches nothing. U3 must
     /// outlive the filesystem.
-    FsSide(const boot::IOtaState& update, U3Side& u3) noexcept;
+    FsSide(const boot::IOtaState& update, const power::BatteryLatch& battery,
+           const boot::IBootStateQuery& image, U3Side& u3) noexcept;
 
     /// Registers the work of the first mount, which must outlive the side.
     /// Call it before start().
@@ -175,8 +203,8 @@ struct FsSide final : public core::IPeriodic {
     U3Side& u3;
     /// Carries a format to the fs task.
     storage_shell::FreeRtosFsQueue queue;
-    /// Whether an update is being received.
-    storage_health::BootOtaState ota;
+    /// The update, the battery and the trial.
+    FsConditions conditions;
     /// The files and the reader, from the boot on.
     FsFiles files;
     /// The hook when none is registered.
@@ -226,21 +254,22 @@ private:
 };
 
 /// What the services loop is built over. All of it outlives the loop.
-// uses-cert: stamp GOLD D81F-DE3A-BBA8-643C
+// uses-cert: stamp GOLD 61C5-9442-2871-176D
 struct ServicesLoopParts {
     /// Heartbeats, clock and tasks.
     Link& link;
-    /// Whether an update is being received.
-    const boot::IOtaState& update;
-    /// The power side, the first step.
-    core::IPeriodic& power;
+    /// The update and the trial of the running image, which hold the
+    /// filesystem.
+    const SystemSources& system;
+    /// The power side, the first step, whose battery holds a format.
+    composition::PowerSide& power;
     /// The audio loop, the second step.
     core::IPeriodic& audio;
 };
 
 /// What the services task ticks, with U3, one of its steps, and the
 /// filesystem it builds.
-// uses-cert: stamp GOLD F0AC-B17E-22D1-B21C
+// uses-cert: stamp GOLD F63F-420C-3154-7C7B
 struct ServicesLoop {
     /// Builds the loop; starts nothing.
     ServicesLoop(const ServicesLoopParts& parts,

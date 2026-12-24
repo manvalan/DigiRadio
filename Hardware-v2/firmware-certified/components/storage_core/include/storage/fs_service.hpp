@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 9F0C-ED97-A6C4-DDB9
+// uses-cert: stamp-file GOLD F08C-51E1-B178-C487
 /// @file
 /// The one owner of the filesystem: it mounts on the step of the services,
 /// formats on the fs task, and serves files and state to every task.
@@ -14,6 +14,7 @@
 #include "storage/file_store.hpp"
 #include "storage/fs_access.hpp"
 #include "storage/format_slot.hpp"
+#include "storage/format_window.hpp"
 #include "storage/fs_job.hpp"
 #include "storage/fs_mount.hpp"
 #include "storage/fs_state.hpp"
@@ -23,11 +24,11 @@
 namespace storage {
 
 /// Serialises mount, format and files.
-// uses-cert: stamp GOLD C685-5E92-7D24-ED4C
+// uses-cert: stamp GOLD AFFF-B3BD-59B2-C7ED
 class FsService final : public IFileStore {
 public:
     /// What the service works with. All must outlive it.
-    // uses-cert: stamp GOLD 3588-17E0-0177-14B3
+    // uses-cert: stamp GOLD 5D87-4510-5567-EE9D
     struct Parts {
         /// Decides, mounts and formats.
         FsMount& mount;
@@ -37,8 +38,8 @@ public:
         const IFsVolume& volume;
         /// Raw files, for the leftovers.
         IFileIo& io;
-        /// The firmware update.
-        const IOtaState& ota;
+        /// The update, the power and the trial.
+        FsGuards guards;
         /// Carries a format to the fs task.
         IFsJobQueue& jobs;
         /// The lock and the state, shared with the file ports.
@@ -52,11 +53,13 @@ public:
     /// Records the probe of U3. It calls no volume, so the boot may call it.
     void start(const U3Probe& probe);
 
-    /// One short step of the services cycle, after the boot: the first one
-    /// mounts, a later one hands a requested format to the fs task. When
-    /// the volume of a blank part does not mount, the first step hands its
-    /// format over too, once. It publishes Formatting and returns: it never
-    /// waits for an erase. During an update it does nothing.
+    /// One short step of the fs task: the first one mounts, a later one
+    /// hands a requested format over. When the volume of a blank part does
+    /// not mount, its format is handed over once, at the first step, that
+    /// one too, at which no update, low battery or trial holds it; a
+    /// person's format takes its place. It publishes Formatting and
+    /// returns: it never waits for an erase. During an update it does
+    /// nothing.
     [[nodiscard]] platform::PlatformStatus step();
 
     /// Runs a handed format, mounts and publishes the result. Only the fs
@@ -84,15 +87,14 @@ public:
         const FileName& name) override;
 
 private:
-    /// Mounts after the recorded probe and clears the leftovers, or hands
-    /// over the format of a blank part that does not mount. When it cannot
-    /// hand it over, also because an update has started, the probe is kept
-    /// and the next step begins again.
+    /// Mounts after the recorded probe and clears the leftovers. A blank
+    /// part that does not mount is left waiting for its format.
     [[nodiscard]] platform::PlatformStatus mountProbed();
 
-    /// Publishes Formatting and queues the job; a refused job leaves what
+    /// Publishes Formatting and queues the next format, if a person asked
+    /// for one or a blank part may start its own; a refused job leaves what
     /// was there before.
-    [[nodiscard]] platform::PlatformStatus handOver(FsJob job);
+    [[nodiscard]] platform::PlatformStatus handOverNext();
 
     /// Publishes what the mount and the volume say now.
     void publish();
@@ -100,6 +102,8 @@ private:
     Parts parts_;
     std::optional<U3Probe> probe_;
     FormatSlot slot_;
+    /// The format a blank part waits for, until it is handed over.
+    std::optional<FsJob> blank_;
 };
 
 }  // namespace storage

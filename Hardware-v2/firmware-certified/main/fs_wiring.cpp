@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD F79D-8F46-8713-F3EE
+// uses-cert: stamp-file GOLD 69E6-B568-DA3B-771C
 /// @file
 /// Composition of the filesystem on U3 (filesystem.md 4-bis, W6) and of
 /// the services loop.
@@ -7,12 +7,14 @@
 #include <cstddef>
 
 #include "boot/periodic_constants.hpp"
+#include "composition/power_side.hpp"
 #include "storage_health/fs_diag_check.hpp"
 #include "storage_health/fs_health_constants.hpp"
 #include "storage_health/fs_health_section.hpp"
 #include "storage_shell/fs_task_plan.hpp"
 #include "storage_shell/storage_shell_constants.hpp"
 
+#include "system_routes.hpp"
 #include "wiring.hpp"
 
 namespace firmware {
@@ -57,11 +59,11 @@ FsBlock::FsBlock(U3Transport& transport, const storage::U3Probe& probe,
 }
 
 /// The volume beats and yields between the erased blocks of a format.
-// uses-cert: stamp GOLD 57A9-5C4A-E21F-6B37
+// uses-cert: stamp GOLD 5CF2-59C8-0175-6985
 FsCore::FsCore(FsSide& side, FsBlock& block,
                const storage::U3Probe& probe) noexcept
-    : volume({block.attach, block.calls, side.u3.transport.yield, side.ota,
-              side.u3.transport.heart},
+    : volume({block.attach, block.calls, side.u3.transport.yield,
+              side.conditions.ota, side.u3.transport.heart},
              probe),
       mount(volume),
       files(side.files.io, volume),
@@ -69,19 +71,20 @@ FsCore::FsCore(FsSide& side, FsBlock& block,
                .files = files,
                .volume = volume,
                .io = side.files.io,
-               .ota = side.ota,
+               .guards = {.ota = side.conditions.ota,
+                          .window = side.conditions.window},
                .jobs = side.queue,
                .access = side.files.access})
 {
 }
 
 /// The task beats in the monitor of the link, under the Fs identity.
-// uses-cert: stamp GOLD E437-6659-9D1E-2B14
+// uses-cert: stamp GOLD A9F7-2F7A-C5F9-E8E8
 FsRunner::FsRunner(FsSide& side, FsCore& core, Link& link,
                    const boot::IRunCondition& run) noexcept
     : writer({.access = side.files.access,
               .temp = side.files.temp,
-              .ota = side.ota,
+              .ota = side.conditions.ota,
               .room = {.io = side.files.io, .volume = core.volume}}),
       worker(side.queue, core.service),
       hooks(side.files.access, side.mountedWork(),
@@ -95,10 +98,10 @@ FsRunner::FsRunner(FsSide& side, FsCore& core, Link& link,
 }
 
 /// Built in the order the parts depend on each other.
-// uses-cert: stamp GOLD 3736-21CB-C87E-2F1B
+// uses-cert: stamp GOLD 7949-03AE-C81B-06AC
 FsStack::FsStack(FsSide& side, const storage::U3Probe& probe, Link& link,
                  const boot::IRunCondition& run) noexcept
-    : block(side.u3.transport, probe, side.ota),
+    : block(side.u3.transport, probe, side.conditions.ota),
       core(side, block, probe),
       runner(side, core, link, run)
 {
@@ -111,15 +114,27 @@ void NoMountedWork::afterMount(storage::IFileWriter& /*writer*/,
 }
 
 /// Nothing here talks to U3.
-// uses-cert: stamp GOLD 8329-011D-9E8F-AE8B
-FsSide::FsSide(const boot::IOtaState& update, U3Side& u3) noexcept
-    : u3(u3), ota(update)
+/// The battery is read through the source an update reads too.
+// uses-cert: stamp GOLD 2C92-7DBB-7CC3-5A37
+FsConditions::FsConditions(const boot::IOtaState& update,
+                           const power::BatteryLatch& battery,
+                           const boot::IBootStateQuery& image) noexcept
+    : ota(update), window({.power = power, .image = image})
+{
+    power.attach(battery);
+}
+
+// uses-cert: stamp GOLD 6FD1-FA6B-791A-A957
+FsSide::FsSide(const boot::IOtaState& update,
+               const power::BatteryLatch& battery,
+               const boot::IBootStateQuery& image, U3Side& u3) noexcept
+    : u3(u3), conditions(update, battery, image)
 {
 }
 
 /// Without a look there is no probe, so nothing is built. A task that
 /// cannot start is not retried: its heartbeat stays registered and silent.
-// uses-cert: stamp GOLD FD63-C5CD-4FD1-514D
+// uses-cert: stamp GOLD 3AC6-83AA-E59E-75E0
 void FsSide::start(Link& link, const boot::IRunCondition& run)
 {
     if (!u3.found) {
@@ -135,7 +150,7 @@ void FsSide::start(Link& link, const boot::IRunCondition& run)
 
 /// Ticked by the fs task. A step that fails is tried again at a later one,
 /// as FsService decides; what failed is in the published state.
-// uses-cert: stamp GOLD B9B7-2F67-182B-B331
+// uses-cert: stamp GOLD E883-524D-704F-AC4B
 void FsSide::tick(core::Instant<core::ms> /*now*/)
 {
     if (stack) {
@@ -172,11 +187,12 @@ FsDiagEntry::diagnostics() const
 
 /// U3 comes after the power side and the audio: its read never delays
 /// them. The filesystem is not a step: the fs task mounts it.
-// uses-cert: stamp GOLD D656-7F8F-2C83-7025
+// uses-cert: stamp GOLD 44F0-D7DA-7ED0-408B
 ServicesLoop::ServicesLoop(const ServicesLoopParts& parts,
                            const ListenSideParts& listen) noexcept
     : u3(parts.link),
-      fs(parts.update, u3),
+      fs(parts.system.update, parts.power.battery(),
+         parts.system.confirmation.gate.image, u3),
       listening(listen),
       work(stepList({&parts.power, &parts.audio, &listening.starter, &u3}))
 {
