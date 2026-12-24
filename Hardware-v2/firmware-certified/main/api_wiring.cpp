@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3169-F4C4-094A-6816
+// uses-cert: stamp-file GOLD 2F79-37C9-C4A8-A15A
 /// @file
 /// Composition of the application API: its routes, the stand-ins of the
 /// parts not composed yet and the worker of the long routes.
@@ -150,22 +150,22 @@ LongSide::LongSide(boot_shell::IEspTaskApi& tasks,
 }
 
 /// The diagnostics read the self-test, the peripherals and the identity.
-// uses-cert: stamp GOLD 36CC-6B05-8C52-5FC2
+// uses-cert: stamp GOLD 53A6-6AF3-4207-9762
 DiagRoute::DiagRoute(const ServicesParts& parts,
-                     const api::ICommandGate& gate)
+                     const api::ICommandGate& gate, const FsSide& fs)
     : source(composition::DiagSources{parts.diagnostics.checks,
                                       parts.diagnostics.peripherals,
                                       parts.identity}),
-      endpoint(source, gate)
+      report(source, fs),
+      endpoint(report, gate)
 {
 }
 
 /// The diagnostics, system and battery routes share the command gate.
-// uses-cert: stamp GOLD 40E6-FCCF-5C6A-DA80
-BoardRoutes::BoardRoutes(const ServicesParts& parts,
-                         const SystemSources& start,
+// uses-cert: stamp GOLD 04EA-062C-E196-7C75
+BoardRoutes::BoardRoutes(const ServicesParts& parts, const ApiStart& start,
                          const api::ICommandGate& gate, PowerStores& power)
-    : diag(parts, gate), system(parts, start, gate),
+    : diag(parts, gate, start.fs), system(parts, start.system, gate),
       battery(api::BatteryDeclarationPorts{power.dispatcher, power.fitment,
                                            parts.platform.charge.charger,
                                            gate},
@@ -175,10 +175,10 @@ BoardRoutes::BoardRoutes(const ServicesParts& parts,
 
 /// The routes read the diagnostics and the analog side; the server takes
 /// every route, the long ones through the worker.
-// uses-cert: stamp GOLD FED4-6A10-877E-A5A0
+// uses-cert: stamp GOLD A8C0-A4BC-AE5D-E057
 ApiSide::ApiSide(const ServicesParts& parts, PowerStores& power,
                  const PlayPorts& ports, const ApiStart& start)
-    : board(parts, start.system, gate, power),
+    : board(parts, start, gate, power),
       analog(api::AnalogPowerPorts{power.dispatcher, power.side.control(),
                                    parts.link.clock, gate},
              api::AnalogAutoPorts{power.dispatcher, power.preference, gate}),

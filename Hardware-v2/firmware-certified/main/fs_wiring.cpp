@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2191-E323-B12B-0F3B
+// uses-cert: stamp-file GOLD 3C4A-88E6-849B-1B9F
 /// @file
 /// Composition of the filesystem on U3 (filesystem.md 4-bis, W6) and of
 /// the services loop.
@@ -7,6 +7,9 @@
 #include <cstddef>
 
 #include "boot/periodic_constants.hpp"
+#include "storage_health/fs_diag_check.hpp"
+#include "storage_health/fs_health_constants.hpp"
+#include "storage_health/fs_health_section.hpp"
 #include "storage_shell/fs_task_plan.hpp"
 #include "storage_shell/storage_shell_constants.hpp"
 
@@ -108,7 +111,7 @@ void NoMountedWork::afterMount(storage::IFileWriter& /*writer*/,
 }
 
 /// Nothing here talks to U3.
-// uses-cert: stamp GOLD 58FA-0391-AAD4-5C79
+// uses-cert: stamp GOLD 273B-FC0C-A000-64D0
 FsSide::FsSide(const boot::IOtaState& update, U3Side& u3) noexcept
     : u3(u3), ota(update)
 {
@@ -116,7 +119,7 @@ FsSide::FsSide(const boot::IOtaState& update, U3Side& u3) noexcept
 
 /// Without a look there is no probe, so nothing is built. A task that
 /// cannot start is not retried: its heartbeat stays registered and silent.
-// uses-cert: stamp GOLD D05C-7DA6-0FBC-2CC7
+// uses-cert: stamp GOLD 3C14-601A-1425-3DC9
 void FsSide::start(Link& link, const boot::IRunCondition& run)
 {
     if (!u3.found) {
@@ -133,12 +136,39 @@ void FsSide::start(Link& link, const boot::IRunCondition& run)
 
 /// A step that fails is tried again at a later one, as FsService decides;
 /// what failed is in the published state.
-// uses-cert: stamp GOLD 765D-DFA1-6705-04CD
+// uses-cert: stamp GOLD 076B-2798-5054-BF2B
 void FsSide::tick(core::Instant<core::ms> /*now*/)
 {
     if (stack) {
         static_cast<void>(stack->core.service.step());
     }
+}
+
+// uses-cert: stamp GOLD 58A7-D261-CBC2-CDD8
+boot::SectionName FsHealthCard::name() const
+{
+    return boot::SectionName::fixed(storage_health::kSectionName);
+}
+
+// uses-cert: stamp GOLD 1E71-DF00-966D-DBD4
+std::optional<boot::SectionValue> FsHealthCard::renderValue() const
+{
+    if (side_ == nullptr) {
+        return std::nullopt;
+    }
+    return boot::sectionValueOrNone(
+        storage_health::renderFsMember(side_->snapshot()));
+}
+
+std::expected<api::DiagReport, api::PortFailure>
+// uses-cert: stamp GOLD 4631-D89C-25F1-B4D7
+FsDiagEntry::diagnostics() const
+{
+    auto report = board_.diagnostics();
+    if (report) {
+        report->checks.push_back(storage_health::fsDiagOf(side_.snapshot()));
+    }
+    return report;
 }
 
 /// U3 and the filesystem come after the power side and the audio: a read

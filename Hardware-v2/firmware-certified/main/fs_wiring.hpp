@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DCFB-06B8-B407-1A90
+// uses-cert: stamp-file GOLD 3E96-895F-3DF8-10D1
 /// @file
 /// The filesystem on U3 over the transport by hand, the fs task that is the
 /// only writer of U3, and the services loop that mounts it.
@@ -6,6 +6,8 @@
 
 #include <optional>
 
+#include "api/diag_source.hpp"
+#include "boot/health_section.hpp"
 #include "boot/periodic_compose.hpp"
 #include "boot/run_condition.hpp"
 #include "boot/wifi_roaming.hpp"
@@ -135,7 +137,7 @@ struct NoMountedWork final : public storage::IMountedHook {
 
 /// The filesystem of the board. Its tick is the short step of the services
 /// loop.
-// uses-cert: stamp GOLD 64FE-DBC9-109A-56F6
+// uses-cert: stamp GOLD EAC1-DA2D-847D-6751
 struct FsSide final : public core::IPeriodic {
     /// Builds what exists before the look at U3; touches nothing. U3 must
     /// outlive the filesystem.
@@ -154,6 +156,13 @@ struct FsSide final : public core::IPeriodic {
 
     /// Mounts or hands over a format.
     void tick(core::Instant<core::ms> now) override;
+
+    /// The published state, Starting before start(). Any task may ask.
+    // uses-cert: stamp GOLD 79FD-139F-A636-41AC
+    [[nodiscard]] storage::FsSnapshot snapshot() const
+    {
+        return files.access.box().read();
+    }
 
     /// The work of the first mount: the registered one, or nothing.
     // uses-cert: stamp GOLD B1B9-7B16-1C33-7FB1
@@ -177,6 +186,43 @@ struct FsSide final : public core::IPeriodic {
 
 private:
     storage::IMountedHook* work_{&idle};
+};
+
+/// The "fs" member of the health card. The web side holds it, so it is bound
+/// to the filesystem once that exists, before any task starts.
+// uses-cert: stamp GOLD 37A4-C0CC-0D5A-4068
+class FsHealthCard final : public boot::IHealthSection {
+public:
+    /// Reads the given side, which must outlive the card.
+    // uses-cert: stamp GOLD 8283-56A4-44DB-B75C
+    void bind(const FsSide& side) noexcept { side_ = &side; }
+
+    [[nodiscard]] boot::SectionName name() const override;
+
+    [[nodiscard]] std::optional<boot::SectionValue> renderValue()
+        const override;
+
+private:
+    const FsSide* side_{nullptr};
+};
+
+/// The diagnostics of the board followed by the "filesystem" entry.
+// uses-cert: stamp GOLD 3675-85FE-C416-1369
+class FsDiagEntry final : public api::IDiagSource {
+public:
+    /// Both must outlive this object.
+    // uses-cert: stamp GOLD 1A3F-34DE-3F4D-AC6E
+    FsDiagEntry(const api::IDiagSource& board, const FsSide& side) noexcept
+        : board_{board}, side_{side}
+    {
+    }
+
+    [[nodiscard]] std::expected<api::DiagReport, api::PortFailure>
+    diagnostics() const override;
+
+private:
+    const api::IDiagSource& board_;
+    const FsSide& side_;
 };
 
 /// What the services loop is built over. All of it outlives the loop.
