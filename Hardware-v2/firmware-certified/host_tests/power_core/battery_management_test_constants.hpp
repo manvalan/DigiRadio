@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 19AA-6BDD-7206-DFF2
+// uses-cert: stamp-file GOLD 449A-93CE-9B27-3C06
 /// @file
 /// Values of the tests of the battery management (batteria/02-analisi-
 /// piano.md). Values only, so that every number has one name.
@@ -40,13 +40,25 @@ constexpr core::Temperature<core::degC> kWarmRoomDie{
     core::TemperatureInterval<core::degC>{40}};
 /// One degree below the cold stop.
 constexpr core::Temperature<core::degC> kBelowColdStop{
-    core::TemperatureInterval<core::degC>{14}};
+    core::TemperatureInterval<core::degC>{4}};
+/// The cold stop itself: the rule stops only below it.
+constexpr core::Temperature<core::degC> kAtColdStop{
+    core::TemperatureInterval<core::degC>{5}};
 /// Between the cold stop and the cold resume.
 constexpr core::Temperature<core::degC> kInColdBand{
-    core::TemperatureInterval<core::degC>{17}};
+    core::TemperatureInterval<core::degC>{6}};
+/// High in the cold band.
+constexpr core::Temperature<core::degC> kHighInColdBand{
+    core::TemperatureInterval<core::degC>{7}};
+/// The cold resume itself: the rule resumes only above it.
+constexpr core::Temperature<core::degC> kAtColdResume{
+    core::TemperatureInterval<core::degC>{8}};
 /// One degree above the cold resume.
 constexpr core::Temperature<core::degC> kAboveColdResume{
-    core::TemperatureInterval<core::degC>{19}};
+    core::TemperatureInterval<core::degC>{9}};
+/// The die of board 3 in a room of the house, held by the old rule.
+constexpr core::Temperature<core::degC> kHouseDie{
+    core::TemperatureInterval<core::degC>{15}};
 /// One degree above the hot stop.
 constexpr core::Temperature<core::degC> kAboveHotStop{
     core::TemperatureInterval<core::degC>{66}};

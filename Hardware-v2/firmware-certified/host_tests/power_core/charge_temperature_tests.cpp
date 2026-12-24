@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 83E0-3641-66B5-8337
+// uses-cert: stamp-file GOLD D7B9-411F-87FD-BF8C
 /// @file
 /// Host tests of the temperature rule of the charge.
 
@@ -53,7 +53,7 @@ TEST(ChargeTemperatureRule, ARoomTemperatureAllows)
     EXPECT_EQ(after({power_test::kWarmRoomDie}), TemperatureVerdict::Allowed);
 }
 
-// uses-cert: stamp GOLD EDB1-BC09-5C28-60BD
+// uses-cert: stamp GOLD 4E08-4712-868A-8CF6
 TEST(ChargeTemperatureRule, ColdStopsAndResumesOnlyPastTheMargin)
 {
     EXPECT_EQ(after({power_test::kBelowColdStop}),
@@ -61,9 +61,28 @@ TEST(ChargeTemperatureRule, ColdStopsAndResumesOnlyPastTheMargin)
     EXPECT_EQ(after({power_test::kBelowColdStop, power_test::kInColdBand}),
               TemperatureVerdict::TooCold);
     EXPECT_EQ(after({power_test::kBelowColdStop,
+                     power_test::kHighInColdBand}),
+              TemperatureVerdict::TooCold);
+    EXPECT_EQ(after({power_test::kBelowColdStop,
                      power_test::kAboveColdResume}),
               TemperatureVerdict::Allowed);
     EXPECT_EQ(after({power_test::kInColdBand}), TemperatureVerdict::Allowed);
+}
+
+// uses-cert: stamp GOLD AF86-6555-A090-5FFA
+TEST(ChargeTemperatureRule, TheColdEdgesBelongToTheBand)
+{
+    EXPECT_EQ(after({power_test::kAtColdStop}), TemperatureVerdict::Allowed);
+    EXPECT_EQ(after({power_test::kBelowColdStop, power_test::kAtColdResume}),
+              TemperatureVerdict::TooCold);
+}
+
+// uses-cert: stamp GOLD 560C-984F-6681-0539
+TEST(ChargeTemperatureRule, ARoomReadingOfBoardThreeAllows)
+{
+    EXPECT_EQ(after({power_test::kHouseDie}), TemperatureVerdict::Allowed);
+    EXPECT_EQ(after({power_test::kBelowColdStop, power_test::kHouseDie}),
+              TemperatureVerdict::Allowed);
 }
 
 // uses-cert: stamp GOLD 0BAD-4EFF-6A16-6787
