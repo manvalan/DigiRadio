@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 8FD2-E67D-077C-E8D5
+// uses-cert: stamp-file GOLD 0A21-67F5-0403-135D
 /// @file
 /// The starter over the real dispatcher, analog control and gate, with the
 /// playback memory and the restore that reads it.
@@ -7,6 +7,7 @@
 #include <variant>
 
 #include "commands/command_dispatcher.hpp"
+#include "../boot_core/fake_restart_pending.hpp"
 #include "composition/listen_starter.hpp"
 #include "fake_analog_preference.hpp"
 #include "fake_key_value_store.hpp"
@@ -30,7 +31,7 @@ inline constexpr core::Instant<core::ms> kSettled =
     kAsked + platform::kAnalogSettle;
 
 /// The real analog control, counting the power-ons asked of it.
-// uses-cert: stamp GOLD 10A0-8B73-A59D-DC8E
+// uses-cert: stamp GOLD B747-A2CB-975F-4B03
 class CountingControl final : public power::IAnalogControl {
 public:
     /// The control must outlive this.
@@ -59,15 +60,18 @@ public:
     }
 
     /// Passes on.
-    // uses-cert: stamp GOLD AB19-9F13-67C6-6820
+    // uses-cert: stamp GOLD 378B-AE87-6F59-4298
     [[nodiscard]] power::AnalogStatus state(
         core::Instant<core::ms> now) const override
     {
+        ++reads;
         return control_.state(now);
     }
 
     /// Power-ons asked.
     int ons{0};
+    /// Reads of the domain asked.
+    mutable int reads{0};
 
 private:
     power::IAnalogControl& control_;
@@ -108,7 +112,7 @@ struct Memory {
 };
 
 /// The starter over its real parts.
-// uses-cert: stamp GOLD 3113-BED3-40A8-A012
+// uses-cert: stamp GOLD FF5E-0527-500C-B150
 struct ListenRig {
     /// A charger start-up that worked, unless told otherwise.
     // uses-cert: stamp GOLD 270E-C6F1-130F-BE1B
@@ -123,8 +127,9 @@ struct ListenRig {
     Domain domain;
     CountingControl control{domain.control};
     Memory memory;
+    fakes::FakeRestartPending restart;
     composition::ListenStarter starter{composition::ListenPorts{
-        dispatcher, control, memory.last, preference}};
+        dispatcher, control, memory.last, preference, restart}};
 
     /// A listening command over HTTP at kAsked.
     // uses-cert: stamp GOLD EF8A-D44B-2C7D-433B

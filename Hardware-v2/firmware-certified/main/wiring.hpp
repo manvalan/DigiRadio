@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 18A6-17B1-40DE-3505
+// uses-cert: stamp-file GOLD 2B39-404B-D9C3-934E
 /// @file
 /// Composition root of the boot path: the ESP-IDF seams, the boot classes and
 /// the order in which they are wired. Each group is built from the groups
@@ -44,6 +44,7 @@
 #include "boot/recovery_endpoint.hpp"
 #include "boot/roaming_service.hpp"
 #include "board_parts.hpp"
+#include "boot_switch.hpp"
 #include "bt_speaker_side.hpp"
 #include "start_status.hpp"
 #include "composition/bt_check.hpp"
@@ -146,15 +147,15 @@ struct TimeSeams {
 
 /// Flash-backed state of the boot: slots, boot control, OTA sink, reset
 /// history with its guard, safe credentials and the BOOT button.
-// uses-cert: stamp GOLD DFCE-93F6-9E26-6180
+// uses-cert: stamp GOLD 30F7-9680-BD55-A1E2
 struct Persistence {
     /// Builds the state over the storage and radio seams.
     Persistence(StorageSeams& storage, RadioSeams& radio);
 
     /// Slot table over the OTA seam.
     boot_shell::IdfSlotTable table;
-    /// Boot control: select, confirm, reject, restart.
-    boot_shell::IdfBootControl control;
+    /// Boot control and its pending restart.
+    BootSwitch boot;
     /// Sink of the firmware upload, which checks the slots first.
     boot_shell::IdfOtaSink sink;
     /// Reset history in the boot guard's NVS namespace.
@@ -290,7 +291,7 @@ struct Bluetooth {
 
 /// HTTP side: the bridge the health route reads through, the three endpoints
 /// and the server that serves them.
-// uses-cert: stamp GOLD 495D-40D2-BE16-39E0
+// uses-cert: stamp GOLD DBD2-E4CB-613B-0208
 struct Web {
     /// Builds the endpoints and the server over the radio seams and the
     /// foundations: persistence, the roaming whose update state wraps the

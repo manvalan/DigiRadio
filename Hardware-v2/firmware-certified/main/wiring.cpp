@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD B771-B1B2-BE8C-F8BB
+// uses-cert: stamp-file GOLD 678A-3333-43E8-4414
 /// @file
 /// The boot path groups, built in dependency order, and the start of the boot.
 
@@ -121,7 +121,7 @@ boot::HealthSections healthSections(const Foundations& base,
 }
 
 /// Every collaborator of the boot path.
-// uses-cert: stamp GOLD D71F-82FC-2471-8EA1
+// uses-cert: stamp GOLD DD36-807D-BADF-180C
 boot::Services bootServices(const SupervisionParts& parts,
                             boot::IHealthSource& health,
                             Confirmation& confirmation)
@@ -130,7 +130,7 @@ boot::Services bootServices(const SupervisionParts& parts,
         parts.persistence.guard,
         boot::RecoveryServices{parts.persistence.button, parts.link.delay,
                                parts.persistence.table,
-                               parts.persistence.control,
+                               parts.persistence.boot.control,
                                parts.maintenance.start.safeReturn,
                                {parts.persistence.history,
                                 parts.persistence.history,
@@ -145,10 +145,10 @@ boot::Services bootServices(const SupervisionParts& parts,
 }  // namespace
 
 /// The state is built from the seams it reads and writes through.
-// uses-cert: stamp GOLD 62C5-F631-860A-9BFC
+// uses-cert: stamp GOLD E2A0-41D6-2BEB-387D
 Persistence::Persistence(StorageSeams& storage, RadioSeams& radio)
     : table(storage.ota),
-      control(storage.ota, storage.restart),
+      boot(storage.ota, storage.restart),
       sink(storage.ota, table),
       history(storage.reset, storage.nvs, storage.app),
       guard(history, boot::kMaxAbnormalResets),
@@ -185,11 +185,12 @@ Roaming::Roaming(RadioSeams& radio, boot_shell::WifiStation& station,
 
 /// The identity is read from the app descriptor in flash, so the route
 /// never reads it on a request.
-// uses-cert: stamp GOLD 297B-8C69-6E1E-34FC
+// uses-cert: stamp GOLD 76DA-4A65-80D3-37D3
 HealthMembers::HealthMembers(const Foundations& base)
     : identity(composition::readRunningImage()),
       recovery(base.maintenance.start.safeReturn,
-               base.maintenance.start.brownouts),
+               base.maintenance.start.brownouts,
+               base.persistence.boot.restartPending),
       apSection(base.maintenance.start.apState)
 {
 }
@@ -219,15 +220,15 @@ Bluetooth::Bluetooth(boot_shell::IEspNvsApi& nvs,
 
 /// The web side reads the health through the bridge, bound later by the
 /// supervision that builds the health source.
-// uses-cert: stamp GOLD AAC1-B5E4-68D4-FD6E
+// uses-cert: stamp GOLD 3F63-0098-2264-441E
 Web::Web(Foundations& base, RadioSeams& radio)
     : members(base),
       healthEndpoint(bridge, boot::BuildInfo{kFirmwareName},
                      members.identity.source,
                      healthSections(base, members, power)),
-      recoveryEndpoint(base.persistence.table, base.persistence.control),
+      recoveryEndpoint(base.persistence.table, base.persistence.boot.control),
       upload(base.persistence.table, base.roaming.update,
-             base.persistence.control, base.roaming.updatePower),
+             base.persistence.boot.control, base.roaming.updatePower),
       server(radio.http,
              boot_shell::ServerEndpoints{
                  healthEndpoint, recoveryEndpoint, upload,
@@ -276,37 +277,14 @@ Supervision::Supervision(SupervisionParts parts, Confirmation& confirmation)
     parts.web.members.identity.source.bind(parts.diagnostics.peripherals);
 }
 
-/// The stores read and write through the NVS seam; the side is built over
-/// the platform drivers and touches nothing until the start.
-// uses-cert: stamp GOLD EE0B-D53E-A65D-08E8
-PowerStores::PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs,
-                         power::PowerStatusCell& cell)
-    : fitment(nvs),
-      preference(nvs),
-      dispatcher(preference),
-      side(composition::PowerParts{.charger = platform.charge.charger,
-                                   .limit = platform.charge.limit,
-                                   .gauge = platform.charge.gauge,
-                                   .alert = platform.charge.alert,
-                                   .conditions =
-                                       {fitment,
-                                        platform.charge.dieTemperature},
-                                   .gate = platform.gate,
-                                   .preference = preference},
-           dispatcher),
-      status(cell)
-{
-}
-
 /// The task beats in the link monitor and ticks the power side.
-// uses-cert: stamp GOLD 79FA-B72B-5CB4-244C
+// uses-cert: stamp GOLD A113-756B-DC25-8624
 Services::Services(const ServicesParts& parts, const ServicesViews& views)
-    : power(parts.platform, parts.storage.nvs, views.power),
+    : power(parts.platform, parts.storage.nvs, views),
       upkeep(parts, views),
       audio(parts, views.analog, upkeep.work),
       loop(power.side, audio.loop,
-           {parts.link.clock, audio.services.library.playback,
-            power.dispatcher, power.side.control(), power.preference}),
+           power.listening(parts.link.clock, audio.services.library.playback)),
       task(parts.link.tasks,
            boot_shell::PeriodicParts{loop.work, parts.link.monitor,
                                      parts.link.clock, parts.link.delay,
@@ -366,7 +344,7 @@ BleSide::BleSide(const BleSideParts& parts)
 namespace {
 
 /// What the services read of the groups built before them.
-// uses-cert: stamp GOLD 0B82-9D72-325D-2C57
+// uses-cert: stamp GOLD 0F46-D138-FAC3-5FD0
 ServicesViews servicesViews(Foundations& base, Web& web, Seams& seams)
 {
     return ServicesViews{base.maintenance.start.stackStatus,
@@ -380,7 +358,8 @@ ServicesViews servicesViews(Foundations& base, Web& web, Seams& seams)
                                        base.maintenance.start.safeCopy.cell},
                          base.confirmation.gate.site.job,
                          base.bluetooth.speaker.ports(),
-                         web.power.cell()};
+                         web.power.cell(),
+                         base.persistence.boot.restartPending};
 }
 
 }  // namespace

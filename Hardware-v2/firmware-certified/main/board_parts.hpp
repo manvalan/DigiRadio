@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 86F2-1074-A202-1F6C
+// uses-cert: stamp-file GOLD AF0E-28CC-A407-4841
 /// @file
 /// Parts of the board that the start steps feed: the members of the health
 /// route the web side owns, and the self-test with the platform steps.
@@ -12,6 +12,7 @@
 #include "boot/run_condition.hpp"
 #include "boot/analog_view.hpp"
 #include "boot/recovery_section.hpp"
+#include "boot/restart_pending.hpp"
 #include "boot_shell/idf_nvs_api.hpp"
 #include "boot_shell/periodic_task.hpp"
 #include "boot_shell/self_test_runner.hpp"
@@ -62,6 +63,7 @@
 #include "audio_wiring.hpp"
 #include "battery_routes.hpp"
 #include "bt_speaker_side.hpp"
+#include "power_stores.hpp"
 #include "u3_wiring.hpp"
 #include "station_routes.hpp"
 #include "system_routes.hpp"
@@ -152,27 +154,6 @@ struct Diagnostics {
     diag::AnalogGateCheck analogGate;
     /// The power checks, from the reading of the declared battery on.
     std::optional<PowerChecks> power;
-};
-
-/// The power stores and the power side: the declared battery, the stored
-/// preference, the dispatcher of the preset token and the side itself.
-// uses-cert: stamp GOLD 4236-6DFA-6717-DC41
-struct PowerStores {
-    /// Builds the stores over the NVS seam and the side over the platform;
-    /// the status cell is the one the health section reads.
-    PowerStores(PlatformSide& platform, boot_shell::IEspNvsApi& nvs,
-                power::PowerStatusCell& cell);
-
-    /// The declared battery, in NVS.
-    power_shell::NvsBatteryFitment fitment;
-    /// The automatic power-on preference, in NVS.
-    power_shell::NvsAnalogPreference preference;
-    /// Gives the token of the boot preset when the policy allows it.
-    commands::CommandDispatcher dispatcher;
-    /// Charge keeper, power monitor and analog control.
-    composition::PowerSide side;
-    /// The last report of the monitor, for the battery reading and health.
-    power::PowerStatusCell& status;
 };
 
 /// What the services task is built over.
@@ -439,7 +420,7 @@ struct ApiSide {
 
 /// What the services read of the start: the network stack, the analog gate
 /// and the Bluetooth speaker.
-// uses-cert: stamp GOLD 9954-1896-68A6-D238
+// uses-cert: stamp GOLD FB7E-CD50-C242-E7D1
 struct ServicesViews {
     /// Whether the network stack started.
     const boot::NetworkStackStatusCell& stack;
@@ -453,6 +434,8 @@ struct ServicesViews {
     BtPorts bluetooth;
     /// Where the power monitor publishes.
     power::PowerStatusCell& power;
+    /// Whether the board is about to reboot.
+    const boot::IRestartPending& restartPending;
 };
 
 /// The announcement of the board on the local network, tried again at a slow

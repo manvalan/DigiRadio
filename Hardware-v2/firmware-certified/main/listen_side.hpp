@@ -1,9 +1,10 @@
-// uses-cert: stamp-file GOLD 5AA5-7079-2B61-F8F9
+// uses-cert: stamp-file GOLD 9212-0D93-1142-8C57
 /// @file
 /// The listening commands with the analog domain off: the switch-on, and the
 /// preference stored once it has come up.
 #pragma once
 
+#include "boot/restart_pending.hpp"
 #include "commands/command_dispatcher.hpp"
 #include "compose/monotonic_millis_clock.hpp"
 #include "composition/listen_starter.hpp"
@@ -16,7 +17,7 @@
 namespace firmware {
 
 /// What the listening side is built over. All of it outlives the side.
-// uses-cert: stamp GOLD A458-9B60-6D51-2674
+// uses-cert: stamp GOLD DCD1-D1A4-4717-0A6F
 struct ListenSideParts {
     /// Dates the last station.
     const core::IMonotonicClock& uptime;
@@ -28,10 +29,12 @@ struct ListenSideParts {
     power::IAnalogControl& control;
     /// The stored automatic power-on preference.
     power::IAnalogPreference& preference;
+    /// Whether the board is about to reboot.
+    const boot::IRestartPending& restart;
 };
 
 /// The starter and the memory it records the requested station in.
-// uses-cert: stamp GOLD 2F31-670B-5623-7243
+// uses-cert: stamp GOLD BA93-72C9-DE22-A14C
 struct ListenSide {
     /// Builds them; touches nothing.
     explicit ListenSide(const ListenSideParts& parts) noexcept;

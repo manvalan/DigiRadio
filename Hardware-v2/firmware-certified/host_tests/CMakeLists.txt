@@ -149,6 +149,7 @@ add_library(boot_core
   ../components/boot_core/src/network_stack_status.cpp
   ../components/boot_core/src/safe_return_status.cpp
   ../components/boot_core/src/recovery_section.cpp
+  ../components/boot_core/src/boot_restart_pending.cpp
   ../components/boot_core/src/brownout_tally.cpp
   ../components/boot_core/src/app_identity.cpp
   ../components/boot_core/src/board_ap_secret.cpp
@@ -4389,3 +4390,10 @@ target_include_directories(listen_starter_tests PRIVATE power_core
 target_link_libraries(listen_starter_tests PRIVATE composition compose_lib
   GTest::gtest_main)
 add_test(NAME listen_starter_tests COMMAND listen_starter_tests)
+
+# ---- the pending restart port (job 8c) ----
+add_executable(boot_restart_pending_tests
+  boot_core/boot_restart_pending_tests.cpp)
+target_link_libraries(boot_restart_pending_tests PRIVATE boot_core
+  GTest::gtest_main)
+add_test(NAME boot_restart_pending_tests COMMAND boot_restart_pending_tests)

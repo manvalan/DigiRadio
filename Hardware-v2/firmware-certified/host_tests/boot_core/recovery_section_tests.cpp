@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 2687-54C9-3396-934D
+// uses-cert: stamp-file GOLD E5F9-9DC0-58F7-9BDF
 /// @file
 /// Host tests of the "recovery" section of the health card.
 
@@ -14,6 +14,7 @@
 #include "boot/recovery_section.hpp"
 #include "boot/safe_return_status.hpp"
 #include "brownout_fakes.hpp"
+#include "fake_restart_pending.hpp"
 #include "fakes.hpp"
 #include "fakes_io.hpp"
 #include "health_sections_test_constants.hpp"
@@ -23,54 +24,61 @@ namespace {
 /// A count that no boot has recorded.
 const boot::BrownoutTally kNothingCounted;
 
+/// No restart is pending.
+const fakes::FakeRestartPending kNoRestart;
+
 }  // namespace
 
 /// The section has the fixed name of its member.
-// uses-cert: stamp GOLD 69C8-5B1E-C1AC-0CDF
+// uses-cert: stamp GOLD 3050-2BBA-A1E9-0016
 TEST(RecoverySectionTest, IsNamedRecovery)
 {
     const boot::SafeReturnStatusCell cell;
-    const boot::RecoverySection section{cell, kNothingCounted};
+    const boot::RecoverySection section{cell, kNothingCounted,
+                                        kNoRestart};
     EXPECT_EQ(section.name().text(), "recovery");
 }
 
 /// With no failed request the return to the safe image is ok.
-// uses-cert: stamp GOLD 248C-23FA-4EA4-F23B
+// uses-cert: stamp GOLD 1CB5-268E-075B-AD6F
 TEST(RecoverySectionTest, ReportsOkWhenNothingFailed)
 {
     const boot::SafeReturnStatusCell cell;
-    const boot::RecoverySection section{cell, kNothingCounted};
+    const boot::RecoverySection section{cell, kNothingCounted,
+                                        kNoRestart};
     EXPECT_EQ(section.renderValue().value().text(),
               "{\"safe_return\":\"ok\","
-              "\"brownout_count\":null}");
+              "\"brownout_count\":null,\"restart_pending\":false}");
 }
 
 /// A failure published after the composition is read at the next call.
-// uses-cert: stamp GOLD 2061-D5BF-00D8-BBFF
+// uses-cert: stamp GOLD CB3E-1150-1B51-FDF5
 TEST(RecoverySectionTest, ReportsAFailedReturn)
 {
     boot::SafeReturnStatusCell cell;
-    const boot::RecoverySection section{cell, kNothingCounted};
+    const boot::RecoverySection section{cell, kNothingCounted,
+                                        kNoRestart};
     cell.set(boot::SafeReturnStatus::Failed);
     EXPECT_EQ(section.renderValue().value().text(),
               "{\"safe_return\":\"failed\","
-              "\"brownout_count\":null}");
+              "\"brownout_count\":null,\"restart_pending\":false}");
 }
 
 /// The minimal mode is told apart from a failed return.
-// uses-cert: stamp GOLD A5C6-A897-3DD5-18DA
+// uses-cert: stamp GOLD 4FD3-8B7F-A492-1D8A
 TEST(RecoverySectionTest, ReportsTheMinimalMode)
 {
     boot::SafeReturnStatusCell cell;
-    const boot::RecoverySection section{cell, kNothingCounted};
+    const boot::RecoverySection section{cell, kNothingCounted,
+                                        kNoRestart};
     cell.set(boot::SafeReturnStatus::MinimalMode);
     EXPECT_EQ(section.renderValue().value().text(),
               "{\"safe_return\":\"minimal_mode\","
-              "\"brownout_count\":null}");
+              "\"brownout_count\":null,\"restart_pending\":false}");
 }
 
 /// The brownouts counted at this boot are read only in the section.
-// uses-cert: stamp GOLD 28BA-4C79-C6CE-8E30
+// uses-cert: stamp GOLD 6896-0E55-9E55-7512
 TEST(RecoverySectionTest, ReportsTheBrownoutCount)
 {
     const boot::SafeReturnStatusCell cell;
@@ -80,19 +88,21 @@ TEST(RecoverySectionTest, ReportsTheBrownoutCount)
     fakes::FakeBrownoutLog log;
     boot::BrownoutTally tally;
     tally.recordBoot(resets, log);
-    const boot::RecoverySection section{cell, tally};
+    const boot::RecoverySection section{cell, tally, kNoRestart};
     EXPECT_EQ(section.renderValue().value().text(),
-              "{\"safe_return\":\"ok\",\"brownout_count\":1}");
+              "{\"safe_return\":\"ok\",\"brownout_count\":1,"
+              "\"restart_pending\":false}");
 }
 
 /// The whole answer of the health route carries the section, and the card
 /// accepts its name.
-// uses-cert: stamp GOLD B818-BE5D-A6FD-0EE4
+// uses-cert: stamp GOLD 207F-E433-51A9-38F8
 TEST(RecoverySectionTest, HealthAnswerContainsTheSection)
 {
     boot::SafeReturnStatusCell cell;
     cell.set(boot::SafeReturnStatus::Failed);
-    const boot::RecoverySection section{cell, kNothingCounted};
+    const boot::RecoverySection section{cell, kNothingCounted,
+                                        kNoRestart};
     const std::array<const boot::IHealthSection*, 1> list{&section};
     const auto sections = boot::HealthSections::create(list);
     ASSERT_TRUE(sections.has_value());
@@ -105,8 +115,22 @@ TEST(RecoverySectionTest, HealthAnswerContainsTheSection)
 
     EXPECT_NE(response.body.find(
                   ",\"recovery\":{\"safe_return\":\"failed\","
-                  "\"brownout_count\":null}}"),
+                  "\"brownout_count\":null,"
+                  "\"restart_pending\":false}}"),
               std::string::npos)
         << response.body;
     EXPECT_TRUE(api::JsonReader::parse(response.body).has_value());
+}
+
+/// A restart asked after the composition shows at the next call.
+// uses-cert: stamp GOLD 999C-E74B-32D7-ACFE
+TEST(RecoverySectionTest, ReportsAPendingRestart)
+{
+    const boot::SafeReturnStatusCell cell;
+    fakes::FakeRestartPending restart;
+    const boot::RecoverySection section{cell, kNothingCounted, restart};
+    restart.value = boot::RestartPending::Yes;
+    EXPECT_EQ(section.renderValue().value().text(),
+              "{\"safe_return\":\"ok\",\"brownout_count\":null,"
+              "\"restart_pending\":true}");
 }

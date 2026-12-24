@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 0135-D7A1-7551-50C0
+// uses-cert: stamp-file GOLD 6E9A-6425-0A30-D7DD
 /// @file
 /// One table for the failures of every command of the platform.
 
@@ -35,6 +35,8 @@ constexpr auto kPlatformFailureRows = std::to_array<PlatformFailureRow>({
      tokens::kChargeNotSafe},
     {PlatformError::BatteryCritical, HttpStatus::Conflict,
      tokens::kBatteryCritical},
+    {PlatformError::RestartPending, HttpStatus::Conflict,
+     tokens::kRestartPending},
 });
 
 /// The answer of every other error.

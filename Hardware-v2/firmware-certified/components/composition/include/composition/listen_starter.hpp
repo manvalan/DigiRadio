@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD BFEE-F144-5A58-5D41
+// uses-cert: stamp-file GOLD 90C3-7190-1695-C3C6
 /// @file
 /// A listening command with the analog domain off switches it on; the
 /// preference to listen is stored once the domain has come up.
@@ -9,6 +9,7 @@
 #include <optional>
 
 #include "api/listen_start.hpp"
+#include "boot/restart_pending.hpp"
 #include "commands/command_dispatcher.hpp"
 #include "core/periodic.hpp"
 #include "power/i_analog_control.hpp"
@@ -18,7 +19,7 @@
 namespace composition {
 
 /// What the starter acts through. All of it outlives the starter.
-// uses-cert: stamp GOLD B501-1459-A24E-BD44
+// uses-cert: stamp GOLD 42AF-ED5E-3966-3DD1
 struct ListenPorts {
     /// Gives the tokens, so the refusals are those of the analog routes.
     const commands::CommandDispatcher& dispatcher;
@@ -28,21 +29,25 @@ struct ListenPorts {
     svc::ILastStation& lastStation;
     /// The stored automatic power-on preference.
     power::IAnalogPreference& preference;
+    /// Whether the board is about to reboot.
+    const boot::IRestartPending& restart;
 };
 
 /// Starts the listening for the routes. The requested station is only
 /// recorded: the resume of the saved state tunes it when the domain is up.
 /// Routes call it from their task, tick() runs on the services task.
-// uses-cert: stamp GOLD 3823-493F-399F-9149
+// uses-cert: stamp GOLD E1F6-A4F4-7B8C-DD64
 class ListenStarter final : public api::IListenStart,
                             public core::IPeriodic {
 public:
     /// Takes the ports; touches nothing.
     explicit ListenStarter(const ListenPorts& ports) noexcept;
 
-    /// AlreadyOn with the domain on. Otherwise only HTTP may switch it on
-    /// (Denied for any other channel); while it settles the switch-on is not
-    /// asked again. A refusal is returned and records nothing.
+    /// RestartPending while the board is about to reboot, with nothing
+    /// asked nor recorded. AlreadyOn with the domain on. Otherwise only
+    /// HTTP may switch it on (Denied for any other channel); while it
+    /// settles the switch-on is not asked again. A refusal is returned and
+    /// records nothing.
     [[nodiscard]] std::expected<api::ListenStart, platform::PlatformError>
     start(const std::optional<svc::TuneTarget>& target,
           commands::Channel channel, core::Instant<core::ms> now) override;
@@ -63,8 +68,12 @@ private:
     /// Keeps the station and waits for the domain to come up.
     void expect(const std::optional<svc::TuneTarget>& target);
 
-    /// Writes the preference On only when it changes.
+    /// Writes the preference On only when it changes, and never while a
+    /// restart is pending.
     void preferListening();
+
+    /// Whether the board is about to reboot.
+    [[nodiscard]] bool restarting() const noexcept;
 
     ListenPorts ports_;
     /// A listening command waits for the domain to come up.
