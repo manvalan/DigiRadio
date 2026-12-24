@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 4725-BDBC-127A-0233
+// uses-cert: stamp-file GOLD 35E2-CFD9-8627-03EE
 /// @file
 /// Verdict of the flash U3.
 
@@ -10,7 +10,7 @@
 
 #include "diag_board/diag_board_constants.hpp"
 #include "diag_board/hex_reading.hpp"
-#include "diag_board/reading_stamp.hpp"
+#include "diag/reading_stamp.hpp"
 
 namespace diag {
 

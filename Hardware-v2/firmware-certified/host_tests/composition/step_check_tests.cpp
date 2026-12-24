@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD D0B3-46B6-389B-7D92
+// uses-cert: stamp-file GOLD CAF7-F2D2-4F10-8D9A
 /// @file
 /// Host tests of the check a start step records.
 
@@ -8,8 +8,12 @@
 #include <gtest/gtest.h>
 
 #include "composition/step_check.hpp"
+#include "diag/reading_stamp.hpp"
 
 namespace {
+
+/// The instant the steps of these tests end at.
+constexpr core::Instant<core::ms> kStepAt{core::Delay<core::ms>{1}};
 
 /// The detail of a reading as text.
 // uses-cert: stamp GOLD 99F3-51BC-D5C1-C297
@@ -27,49 +31,63 @@ TEST(StepCheck, ReadsNotRunBeforeTheStepRecords)
     EXPECT_EQ(check.read().outcome, diag::Outcome::NotRun);
 }
 
-// uses-cert: stamp GOLD BE6A-8EBD-3715-095A
+// uses-cert: stamp GOLD 9189-48FA-76FA-F62D
 TEST(StepCheck, KeepsTheLastReading)
 {
     composition::StepCheck check;
     check.record(composition::readingOf(
-        std::unexpected(platform::PlatformError::Nack)));
-    check.record(composition::readingOf(platform::PlatformStatus{}));
+        std::unexpected(platform::PlatformError::Nack), kStepAt));
+    check.record(composition::readingOf(platform::PlatformStatus{}, kStepAt));
     EXPECT_EQ(check.read().outcome, diag::Outcome::Passed);
 }
 
-// uses-cert: stamp GOLD 367F-7C93-F0B2-B4AE
+// uses-cert: stamp GOLD D0F7-0C88-6E57-9EDF
 TEST(StepCheck, ASuccessReadsPassedWithOk)
 {
     const diag::Reading reading =
-        composition::readingOf(platform::PlatformStatus{});
+        composition::readingOf(platform::PlatformStatus{}, kStepAt);
     EXPECT_EQ(reading.outcome, diag::Outcome::Passed);
     EXPECT_EQ(detailOf(reading), "ok");
 }
 
-// uses-cert: stamp GOLD 7BCC-28C4-D05D-DD1F
+// uses-cert: stamp GOLD 7C68-03E3-E2B5-4976
 TEST(StepCheck, AnErrorReadsFailedWithItsName)
 {
     const diag::Reading reading = composition::readingOf(
-        std::unexpected(platform::PlatformError::Denied));
+        std::unexpected(platform::PlatformError::Denied), kStepAt);
     EXPECT_EQ(reading.outcome, diag::Outcome::Failed);
     EXPECT_EQ(detailOf(reading), "denied");
 }
 
-// uses-cert: stamp GOLD AB6B-FF24-AE67-604E
+// uses-cert: stamp GOLD 0ADF-860E-81AC-503B
 TEST(StepCheck, EveryErrorHasAName)
 {
     const diag::Reading first = composition::readingOf(
-        std::unexpected(platform::PlatformError::Timeout));
+        std::unexpected(platform::PlatformError::Timeout), kStepAt);
     EXPECT_EQ(detailOf(first), "timeout");
     const diag::Reading wrong = composition::readingOf(
-        std::unexpected(platform::PlatformError::WrongDevice));
+        std::unexpected(platform::PlatformError::WrongDevice), kStepAt);
     EXPECT_EQ(detailOf(wrong), "wrong_device");
 }
 
-// uses-cert: stamp GOLD AD22-1C25-AD40-42A8
+// uses-cert: stamp GOLD 1272-C6AA-9EFE-699D
 TEST(StepCheck, AnUnidentifiedChargerHasItsName)
 {
     const diag::Reading reading = composition::readingOf(
-        std::unexpected(platform::PlatformError::ChargerNotIdentified));
+        std::unexpected(platform::PlatformError::ChargerNotIdentified),
+        kStepAt);
     EXPECT_EQ(detailOf(reading), "charger_not_identified");
+}
+
+/// Every reading carries the instant of the step, so that the registry can
+/// judge its age; a pass without one would never count for the confirm.
+// uses-cert: stamp GOLD 600D-DF1D-7B1E-E593
+TEST(StepCheck, AReadingKeepsTheInstantOfTheStep)
+{
+    const diag::Reading passed =
+        composition::readingOf(platform::PlatformStatus{}, kStepAt);
+    EXPECT_EQ(passed.takenAtMs, diag::stampOf(kStepAt));
+    const diag::Reading failed = composition::readingOf(
+        std::unexpected(platform::PlatformError::Nack), kStepAt);
+    EXPECT_EQ(failed.takenAtMs, diag::stampOf(kStepAt));
 }

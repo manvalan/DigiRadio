@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 5AB7-258B-BCFD-5E94
+// uses-cert: stamp-file GOLD 3C2A-6AAB-6FA4-2174
 /// @file
 /// The instant of the clock as a reading keeps it.
 #pragma once
@@ -11,7 +11,7 @@ namespace diag {
 
 /// The 32 bits of a Reading instant, as the registry reads its clock; they
 /// wrap with them and the ages stay right across the wrap.
-// uses-cert: stamp GOLD E934-C138-C1B9-9755
+// uses-cert: stamp GOLD 61A2-2CC6-D255-43DF
 [[nodiscard]] constexpr std::uint32_t stampOf(
     core::Instant<core::ms> at) noexcept
 {

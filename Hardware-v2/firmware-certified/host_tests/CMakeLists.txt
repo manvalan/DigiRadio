@@ -3374,7 +3374,7 @@ target_link_libraries(late_i2c_bus_tests PRIVATE composition
 add_test(NAME late_i2c_bus_tests COMMAND late_i2c_bus_tests)
 
 add_executable(platform_steps_tests composition/platform_steps_tests.cpp)
-target_include_directories(platform_steps_tests PRIVATE storage_core
+target_include_directories(platform_steps_tests PRIVATE storage_core diag_core
   platform_core)
 target_link_libraries(platform_steps_tests PRIVATE composition
   GTest::gtest_main)

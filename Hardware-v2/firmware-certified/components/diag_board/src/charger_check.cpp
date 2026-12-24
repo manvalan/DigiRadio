@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 58F0-A37B-AEF1-B232
+// uses-cert: stamp-file GOLD B5C4-204E-B5FA-CBEE
 /// @file
 /// Verdict of the charger.
 
@@ -9,7 +9,7 @@
 #include "diag_board/bus_error_detail.hpp"
 #include "diag_board/diag_board_constants.hpp"
 #include "diag_board/hex_reading.hpp"
-#include "diag_board/reading_stamp.hpp"
+#include "diag/reading_stamp.hpp"
 #include "power/fault_set.hpp"
 
 namespace diag {

@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD DC4F-B023-4D36-837B
+// uses-cert: stamp-file GOLD 2E5C-532A-9F29-990E
 /// @file
 /// Host tests of the platform steps of the start.
 
@@ -8,6 +8,9 @@
 
 #include "composition/late_i2c_bus.hpp"
 #include "composition/platform_steps.hpp"
+#include "diag/diag_registry.hpp"
+#include "diag_fakes.hpp"
+#include "diag_test_constants.hpp"
 #include "fake_eeprom_bus.hpp"
 #include "fake_spi_nor.hpp"
 #include "gate_rig.hpp"
@@ -46,15 +49,16 @@ struct MemoryRig {
 };
 
 /// The steps over the power and memory sides.
-// uses-cert: stamp GOLD 595F-0371-47BC-0112
+// uses-cert: stamp GOLD 59EA-A05F-8825-869A
 struct StepsRig {
     PowerRig side;
     MemoryRig memory;
     composition::PlatformChecks checks;
+    diag_test::FakeClock clock;
     composition::AppIdentityCache identity{testImage()};
     composition::PlatformSteps steps{composition::PlatformStepParts{
         .power = side.power, .eeprom = memory.eeprom, .checks = checks,
-        .identity = identity}};
+        .identity = identity, .clock = clock}};
 };
 
 /// Puts the test identifier where the EEPROM keeps it.
@@ -121,4 +125,22 @@ TEST(PlatformSteps, WritesNothingToTheEeprom)
     const auto before = rig.memory.eepromBus.memory();
     rig.steps.run();
     EXPECT_EQ(rig.memory.eepromBus.memory(), before);
+}
+
+/// The identifier read at the start still counts for the confirm when the
+/// hour of the trial is over: its pass has an instant and no age limit.
+// uses-cert: stamp GOLD 9FC5-89B4-F0B8-AAC9
+TEST(PlatformSteps, TheIdentifierStillCountsAfterTheHourOfTheTrial)
+{
+    StepsRig rig;
+    preloadEui(rig);
+    rig.steps.run();
+    diag::DiagRegistry registry{rig.clock, diag_test::allExpected()};
+    ASSERT_TRUE(registry.add(diag::PeripheralCheck::Eui64, rig.checks.eui64));
+    rig.clock.uptime = diag_test::kTenMinutesMs;
+    EXPECT_EQ(registry.reading(diag::PeripheralCheck::Eui64).outcome,
+              diag::Outcome::Passed);
+    rig.clock.uptime = diag_test::kSixtyOneMinutesMs;
+    EXPECT_EQ(registry.reading(diag::PeripheralCheck::Eui64).outcome,
+              diag::Outcome::Passed);
 }

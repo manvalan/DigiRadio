@@ -1,4 +1,4 @@
-// uses-cert: stamp-file GOLD 3163-65CF-D036-990D
+// uses-cert: stamp-file GOLD D6F9-BF77-F63D-45A8
 /// @file
 /// Host tests of the registry of the peripheral checks.
 
@@ -147,6 +147,45 @@ TEST(DiagRegistryAge, APassCountsUpToItsMaximumAgeAndNotBeyond)
         const auto stale = filled.registry.reading(check);
         EXPECT_EQ(stale.outcome, Outcome::NotRun);
         EXPECT_STREQ(stale.detail.data(), "stale");
+    }
+}
+
+/// The passes done once per start, the analog gate and the factory
+/// identifier, still count when the hour of the trial is over.
+// uses-cert: stamp GOLD 0BF0-5D31-C6FD-5884
+TEST(DiagRegistryAge, APassThatNeverExpiresCountsAfterTheHourOfTheTrial)
+{
+    for (std::size_t at = 0; at < diag::kPeripheralCheckCount; ++at) {
+        if (diag_test::kSheetAgesMs[at] != diag_test::kNeverExpiresMs) {
+            continue;
+        }
+        diag_test::FilledRegistry filled;
+        filled.clock.uptime = diag_test::kSixtyOneMinutesMs;
+        const auto check = diag::kExpectedChecks[at];
+        EXPECT_EQ(filled.registry.reading(check).outcome, Outcome::Passed);
+    }
+}
+
+/// A pass of the services loop held for its call bound leaves the power
+/// readings fresh: the hour of the trial goes on.
+// uses-cert: stamp GOLD C799-8F0F-3F6B-C161
+TEST(DiagRegistryAge, AHeldServicesLoopDoesNotExpireThePowerChecks)
+{
+    diag_test::FilledRegistry filled;
+    filled.clock.uptime = diag_test::kHeldLoopAgeMs;
+    for (const auto check : diag_test::kPowerChecks) {
+        EXPECT_EQ(filled.registry.reading(check).outcome, Outcome::Passed);
+    }
+}
+
+/// A loop held past the age of a power pass still drops it.
+// uses-cert: stamp GOLD 5DEC-DC0E-97F4-B085
+TEST(DiagRegistryAge, ALoopHeldPastTheirAgeExpiresThePowerChecks)
+{
+    diag_test::FilledRegistry filled;
+    filled.clock.uptime = diag::kPowerMaxAgeMs + 1;
+    for (const auto check : diag_test::kPowerChecks) {
+        EXPECT_EQ(filled.registry.reading(check).outcome, Outcome::NotRun);
     }
 }
 
